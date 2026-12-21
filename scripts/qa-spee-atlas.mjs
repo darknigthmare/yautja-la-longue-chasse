@@ -17,7 +17,7 @@ try {
   await page.route(url,r=>r.fulfill({path:target}));
   await page.goto(url);
   await page.locator('body[data-ready="true"]').waitFor({timeout:90000});
-  assert.match(await page.title(),/SPEE 14/);
+  assert.match(await page.title(),/SPEE 15/);
   assert.equal(await page.locator('#jump optgroup option').count(),2409);
   for(const [width,height] of [[1280,920],[390,844]]){
     await page.setViewportSize({width,height});
@@ -59,7 +59,7 @@ try {
     assert.equal(await page.locator('#zoom').innerText(),'×65536');
     assert.ok(await page.locator('#in').isDisabled());
     assert.match(await page.locator('#moment').innerText(),/13:00:31 UTC · Poursuite/);
-    assert.match(await page.locator('#story').innerText(),/190° à 77 m/);
+    assert.match(await page.locator('#story').innerText(),/192° à 78 m.*20 m/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
     if(output)await page.screenshot({path:join(output,'Poursuite-'+width+'.png'),fullPage:true});
     await page.locator('#play').tap();

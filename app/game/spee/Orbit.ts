@@ -1,3 +1,4 @@
+import {earthDayMap,marbleAsset} from './blueMarble';
 import {zoomCenter} from './globeZoom.ts';
 import {satelliteShader} from './globeDetail.ts';
 import { earthSampling } from './earthSampling';
@@ -13,7 +14,7 @@ import { isRivieraOrigin, rivieraFrame } from './RivieraAtlas';
 
 // The optional offline build embeds the local, licensed resources.
 declare const SPEE_EMBEDDED: Record<string,string> | undefined;
-export const earthAsset=(name:string)=>typeof SPEE_EMBEDDED==='undefined'
+export const earthAsset=(name:string)=>name.startsWith('may/')?marbleAsset(name):typeof SPEE_EMBEDDED==='undefined'
   ? '/game/spee/'+(['blue-marble-200405.jpg','night-2012.png','stars.json'].includes(name)?'earth/':'solar/')+name : SPEE_EMBEDDED[name];
 const RAD = Math.PI / 180;
 const FOV = 43;
@@ -217,7 +218,7 @@ void main() {
   vec2 degrees = (uv-.5)*vec2(360.,180.);
   float lambert = sqrt(max(incidence,.0));
   float rim = clamp(1.-dot(-ray,n),0.,1.);
-  vec3 day = imagery ? earthSample(dayMap,uv) : vec3(.065,.14,.22);
+  vec3 day = imagery ? marbleDay(uv,earthSample(dayMap,uv)) : vec3(.065,.14,.22);
   vec3 night = imagery ? earthSample(nightMap,uv) : vec3(0.);
   float detail = 1.-smoothstep(.13,.75,dist);
   float grain = detail>.0 ? surfaceGrain(uv) : .0;
@@ -289,7 +290,12 @@ void main() {
     night *= 1.-blend*max(wet,.80*smoothstep(.15,.55,hill.b));
   }
   if(satelliteFrame.w>.5) {
-    vec4 survey=satellitePatch(uv);
+    // Recover the near hit from the long root and the camera's double
+    // precision norm. The local tangent projection preserves street detail.
+    float farHit=t0+sqrt(max(0.,(1.-edge)/dot(rd,rd)));
+    float nearHit=eyeNorm/max(1.e-9,dot(rd,rd)*farHit);
+    vec3 localHit=(satelliteAxes*ray)*(6378137.*nearHit);
+    vec4 survey=satelliteNear(uv,vec3(localHit.x,0.,localHit.z));
     day=mix(day,survey.rgb,survey.a);
     // Sentinel-2 supplies colour. Land/water selection remains geodetic.
     ocean*=1.-survey.a*.8;
@@ -563,7 +569,7 @@ export class Orbit {
       texture.wrapS = THREE.RepeatWrapping;
       return texture;
     };
-    this.dayMap = load('blue-marble-200405.jpg');
+    this.dayMap = load(earthDayMap(renderer.capabilities.maxTextureSize));
     this.nightMap = load('night-2012.png');
     this.moonMap = loader.load(earthAsset('moon.jpg'), map => {
       if (this.disposed) map.dispose();
@@ -911,7 +917,7 @@ export class Orbit {
       uniforms.galacticCore.value.copy(direction(-28.9362,266.4051)).applyMatrix4(frame.stars);
     }
     uniforms.mappedMoon.value = this.mappedMoon;
-    this.ground.update(this.distance,this.lat,this.lon,point??this.destination,this.camera.position,2*this.halfView*Math.max(1,aspect));
+    this.ground.update(this.distance,this.lat,this.lon,point??this.destination,this.camera.position,2*this.halfView*Math.max(1,aspect),this.renderer.capabilities.maxTextureSize);
     uniforms.shift.value = this.shift;
     uniforms.viewSize.value.set(this.halfView*aspect,this.halfView);
     uniforms.basis.value.setFromMatrix4(this.camera.matrixWorld);

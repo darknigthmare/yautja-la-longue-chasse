@@ -1,5 +1,5 @@
 import {useState,type ReactNode} from 'react';
-import {Satellite} from './SpaceHud';
+import {Satellite,ImageryPanel} from './SpaceHud';
 import {Icon,Preferences} from './InstrumentPanel';
 import type {Frame,Expedition} from './Expedition';
 import {PlanetChart} from './PlanetChart';
@@ -73,7 +73,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
     info.pad&&s.agl<100?'Pente '+info.pad.slope.toFixed(1)+'° · Écart '+Math.round(info.pad.spread*100)+' cm':
     (terrain?.source??RELIEF_SOURCE)+' · Sol ≈ '+format(altitude);
   const sun=localSun(s.jd,s.lat,s.lon);
-  const act=(action:FlightAction|'day'|'chart'|'scan'|'dig',label:string,key:string,active?:boolean,disabled=false)=>
+  const act=(action:FlightAction|'day'|'chart'|'scan',label:string,key:string,active?:boolean,disabled=false)=>
     <button data-planet-action={action} aria-pressed={active} disabled={disabled}
       onClick={e=>{game.planetAction(action);e.currentTarget.blur();}}><kbd>{key}</kbd>{label}</button>;
   if(f.paused)return <div className={base.overlay}>
@@ -83,7 +83,9 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <button className={base.primary} onClick={()=>game.resume()}>Reprendre</button>
       <button disabled={planet.linked&&(locked||recall.active)} onClick={()=>game.closePlanet()}>{planet.linked?'Rejoindre l’espace':'Retour à la carte'}</button>
       <Satellite game={game} f={f}/>
+      <ImageryPanel game={game} f={f}/>
       <Preferences game={game} f={f}/>
+      {planet.biosphere&&<details data-biosphere="earth"><summary>Écosystème · {planet.biosphere.line}</summary><p>{planet.biosphere.details}</p></details>}
       <PlanetRecords planet={planet} game={game}/>
       <PlanetDemPanel locked={locked} position={s}/>
       <PlanetStreetPanel locked={locked}/>
@@ -145,9 +147,9 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         <meter min={0} max={100} value={s.charge} aria-label="Charge"/>
       </section>
       {scanning&&<div className={css.scanPulse}/>}
-      {planet.earthTool&&<div className={css.contact} role="status">{planet.earthTool}</div>}
-      {!planet.earthTool&&(scanning||contact)&&<div className={css.contact} data-contact={sight?.kind??'fix'}>
+      {(scanning||contact)&&<div className={css.contact} data-contact={sight?.kind??'fix'}>
         {scanning?scanResult+' · Archivé':contact+' · '+format(sight!.target.distance)}
+        {scanning&&planet.biosphere&&<small data-biosphere-scan="earth">{planet.biosphere.line}</small>}
         {!scanning&&sight?.kind==='animal'&&<small>{sight.target.juvenile?'Jeune · ':''}
           {{rest:'Au repos',graze:'Pâture',walk:'En marche',alert:'Aux aguets',flee:'En fuite',
             stalk:'À l’approche',chase:'Poursuite',feed:'Repas',display:'Parade'}[sight.target.state]}</small>}
@@ -187,7 +189,6 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         {!recall.active&&<button data-planet-action="register" onClick={()=>game.directoryMode('earth')}><kbd>Y</kbd>Registre</button>}
         {s.onFoot&&act('recall',recall.label,'H',recall.active,!recall.enabled)}
         {!recall.active&&act('operation',op.label,'O',op.active,!op.enabled)}
-        {s.onFoot&&!recall.active&&!op.active&&!f.register.trip&&act('dig','Creuser '+(s.cuts?.length??0)+'/48','N',false,!s.mask||s.charge<8||scanning||s.auto)}
         {!recall.active&&act('scan',contact?'Identifier':'Scanner','L',scanning,!s.mask||s.charge<SCAN_COST||scanning)}
       </div>
       {!recall.active&&<div className={css.main}>

@@ -1,22 +1,38 @@
 import {satelliteShader} from './globeDetail.ts';
 import { earthSampling } from './earthSampling.ts';
+import {cloudFunctions} from './planetWeather.ts';
 
 export const globeVertex=`
   varying vec3 look;
-  varying vec2 depthRange;
+  varying vec2 depthRange,skyUV;
   uniform mat3 toEarth;
   void main(){
+    skyUV=position.xy*.5+.5;
     look=toEarth*transpose(mat3(viewMatrix))*vec3(
       position.x/projectionMatrix[0][0],position.y/projectionMatrix[1][1],-1.);
     depthRange=vec2(.5-.5*projectionMatrix[2][2],.5*projectionMatrix[3][2]);
     gl_Position=vec4(position.xy,1.,1.);
   }`;
 
+// Bilinear taps on a rotated square reduce residual stratification noise at
+// grazing angles. Premultiplication preserves thin, sunlit cloud edges.
+const resolveCloud=`
+vec4 cloudAt(vec2 uv){
+  vec2 texel=1./vec2(textureSize(cloudImage,0));
+  vec2 x=vec2(.82,.36)*texel,y=vec2(-.36,.82)*texel;
+  return texture2D(cloudImage,uv)*.32+.17*(
+    texture2D(cloudImage,uv+x)+texture2D(cloudImage,uv-x)+
+    texture2D(cloudImage,uv+y)+texture2D(cloudImage,uv-y));
+}`;
+
 // All distances in this shader are in units of the WGS84 equatorial radius.
 // Scale z only for intersections. Keep lighting and angles in physical ECEF.
 export const globeFragment=`
 varying vec3 look;
-varying vec2 depthRange;
+varying vec2 depthRange,skyUV;
+uniform sampler2D cloudImage,cloudRange;
+${resolveCloud}
+uniform vec3 cloudSolar;
 uniform sampler2D dayMap,nightMap,noiseMap,reliefMap,landMap;
 uniform vec3 eye,sun,moon,galacticPole,galacticCore,haze;
 uniform vec2 landCenter;
@@ -25,6 +41,7 @@ uniform bool thermal,mapped,deferred;
 const float PI=3.14159265359;
 const float R=6378137.;
 ${earthSampling}
+${cloudFunctions}
 ${satelliteShader}
 
 vec2 coords(vec3 n){
@@ -136,7 +153,7 @@ vec3 surface(vec3 origin,vec3 ray,vec3 stepDir,vec3 axis,float t,float b,float i
       shore=shoreAt(uv);
     }
   }
-  vec3 albedo=mapped?earthSample(dayMap,uv):mix(vec3(.036,.16,.28),vec3(.37,.45,.255),smoothstep(.0,.012,relief.r));
+  vec3 albedo=mapped?marbleDay(uv,earthSample(dayMap,uv)):mix(vec3(.036,.16,.28),vec3(.37,.45,.255),smoothstep(.0,.012,relief.r));
   float blue=albedo.b-albedo.r;
   float water=max(smoothstep(.04,.18,blue),smoothstep(.005,.08,relief.g));
   float pole=smoothstep(.947,.986,abs(normal.z));
@@ -211,15 +228,15 @@ vec3 surface(vec3 origin,vec3 ray,vec3 stepDir,vec3 axis,float t,float b,float i
     reflected+=mix(vec3(1.,.92,.76),vec3(1.,.51,.18),dusk)*glint*openWater*(.34+.87*rim)*sparkle;
     lit=mix(lit,reflected,water);
   }
-  // Project the same rotating cloud field toward the Sun. The local
-  // height estimate lets summits rise above the 4.5 km deck. Avoid a
-  // second lookup for the night side or for an unobstructed high peak.
-  float belowCloud=max(0.,4500.-max(relief.r*9000.,shore.z));
-  if(height>6500.&&solar>.015&&belowCloud>0.){
-    vec3 reach=normal+sun*(belowCloud/R/max(.12,solar));
-    float shade=clouds(coords(normalize(reach)));
-    float weight=smoothstep(.015,.16,solar)*smoothstep(6500.,19000.,height);
-    lit*=1.-vec3(.29,.26,.18)*shade*weight*smoothstep(0.,850.,belowCloud);
+  // Project the same moving volume to the ellipsoid. The high-altitude
+  // view converges to the cloud atlas as individual cells become subpixel.
+  float groundH=mix(relief.r*9000.,shore.z,shore.y);
+  if(solar>.012&&groundH<cloudTop&&height>46000.){
+    vec3 reach=normal+sun*(max(0.,3450.-groundH)/R/max(.115,solar));
+    float cover=clouds(coords(normalize(reach)));
+    float shade=overcast(point*R,cloudSolar,groundH,cover);
+    shade=mix(shade,cover*smoothstep(0.,880.,cloudTop-groundH),smoothstep(52000.,181000.,height));
+    lit*=1.-vec3(.31,.28,.22)*shade*smoothstep(46000.,67000.,height);
   }
   // Confine the subpixel light structure to the VIIRS footprints and avoid
   // painting city lights on a lake whose width is below one NASA texel.
@@ -262,53 +279,32 @@ void main(){
   vec3 nearest=origin-rd*min(0.,b);
   float impact=R*(eyeNorm-min(0.,b)*min(0.,b))/(length(nearest)+1.);
   float solar=dot(normalize(nearest*axis),sun);
-  #ifdef CLOUD_PASS
-    vec3 color=vec3(0.);
-    float alpha=0.;
-    gl_FragDepth=1.;
-  #else
-    vec3 color=ground?surface(origin,ray,rd,axis,t,b,incidence):sky(ray,b,impact,solar);
-    if(deferred){gl_FragColor=vec4(color,globeOpacity);return;}
-  #endif
-
-  // One moving bank at 4.5 km, seen from below, through its base or above.
-  // Intersect in ECEF even at the poles. No screen-space transition layer.
-  float shell=4500./R;
-  float delta=eyeNorm-shell*(2.+shell);
-  float chord=b*b-delta;
-  if(chord>0.){
-    float cloudT=-b+(delta<0.?1.:-1.)*sqrt(chord);
-    if(cloudT>0.&&cloudT<t){
-      vec3 n=normalize((origin+cloudT*rd)*axis);
-      vec2 uv=coords(n);
-      float cover=clouds(uv);
-      float day=smoothstep(-.14,.20,dot(n,sun));
-      float fine=(1.-smoothstep(.01,.17,cloudT));
-      vec2 p=(uv-vec2(cloudOffset,0.))*vec2(8192.,4096.);
-      float tuft=.51*noise(p)+.28*noise(p*3.)+.14*noise(p*7.)+.07*noise(p*19.);
-      float broken=smoothstep(.44,.85,.39*cover+.61*tuft);
-      cover=clamp(mix(cover,broken,fine*.72),0.,1.);
-      float contrast=clamp((tuft-.46)*fine-.7*dFdy(cover),-.23,.22);
-      vec3 white=mix(vec3(.064,.103,.155),vec3(.91,.947,.985),day)*(.95+contrast);
-      white+=vec3(.62,.27,.10)*exp(-abs(dot(n,sun)+.015)*14.);
-      if(thermal)white=vec3(.23,.41,.49);
-      float transparency=mix(.53,.87,smoothstep(130000.,940000.,height));
-      float fade=1.-exp(-cloudT*R/1800.);
-      if(!ground)fade*=mix(1.,.23,smoothstep(.008,.052,cloudT));
-      #ifdef CLOUD_PASS
-        // The intervening terrain pass may have drawn a peak above the bank.
-        float reach=cloudT*R/length(look*axis);
-        gl_FragDepth=clamp(depthRange.x+depthRange.y/max(.1,reach),0.,1.);
-        color=white;
-        alpha=cover*transparency*fade;
-      #else
-        color=mix(color,white,cover*transparency*fade);
-      #endif
-    }
+  vec3 color=ground?surface(origin,ray,rd,axis,t,b,incidence):sky(ray,b,impact,solar);
+  if(!deferred){
+    vec4 cloud=cloudAt(skyUV);
+    color=color*(1.-cloud.a)+cloud.rgb;
   }
-  #ifdef CLOUD_PASS
-    gl_FragColor=vec4(color,alpha);
-  #else
-    gl_FragColor=vec4(color,globeOpacity);
-  #endif
+  gl_FragColor=vec4(color,globeOpacity);
+}`;
+
+// The volume is already integrated and premultiplied. Test its first
+// significant optical depth against terrain and hulls at full resolution.
+export const cloudComposite=`
+varying vec2 depthRange,skyUV;
+uniform sampler2D cloudImage,cloudRange;
+${resolveCloud}
+void main(){
+  vec4 cloud=cloudAt(skyUV);
+  if(cloud.a<.001)discard;
+  // Use the nearest visible contribution within the reconstruction kernel.
+  // Empty samples have the far plane, so they cannot punch holes in a
+  // translucent bank where it intersects a distant ridge or a high lake.
+  vec2 texel=1./vec2(textureSize(cloudImage,0));
+  vec2 x=vec2(.82,.36)*texel,y=vec2(-.36,.82)*texel;
+  float depth=min(texture2D(cloudRange,skyUV).r,
+                  min(min(texture2D(cloudRange,skyUV+x).r,texture2D(cloudRange,skyUV-x).r),
+                      min(texture2D(cloudRange,skyUV+y).r,texture2D(cloudRange,skyUV-y).r)));
+  float reach=exp2(depth*28.)-1.;
+  gl_FragDepth=clamp(depthRange.x+depthRange.y/max(.1,reach),0.,1.);
+  gl_FragColor=cloud;
 }`;

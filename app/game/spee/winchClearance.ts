@@ -72,6 +72,7 @@ export function winchBlock(m:TerrainModel,p:Point,insertion:Insertion,stage:Oper
   const {x,y,z}=p;
   if(![x,y,z].every(Number.isFinite)||Math.max(Math.abs(x),Math.abs(z))>m.limit) return 'Hors du secteur reconnu';
   if(stage==='release'&&insertion==='ship') return m.landing(x,z);
+  if(m.excavation&&Number.isFinite(m.ceiling(x,z,y)))return 'Sors de la galerie avant le treuillage';
   const pod=insertion==='pod';
   // The open jaws hang over the pilot's rear lug, displaced by 36 cm from
   // the vertical axis. A capsule's own lug is centred on the pressure dome.

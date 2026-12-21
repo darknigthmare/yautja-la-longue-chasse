@@ -11,6 +11,7 @@ import { createWildlife, isHerdMemory, rememberHerd, type HerdMemory, inspectWil
 import { checked, skiffOnly, stops, stopCount, resolveSite, validReport } from './places';
 import { LAUNCH_SECONDS, bayPose, bayInstruction } from './launch';
 import { hangarBlocked, hangarFloor } from './Hangar';
+import {validSolarCuts,type SolarCut} from './solarExcavation';
 import { createTerrain, type TerrainModel } from './terrainModel';
 import { atmosphere, orbitArc, BURN_TIME, INTERFACE, START_JD, timeRate, vehicle, verticalStep, type Insertion } from './physics';
 import { weather } from './weather';
@@ -44,6 +45,7 @@ const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 export const SOCKET=WINCH_SOCKET;
 export const ORBIT_HEIGHT=408000;
 export interface SpeeState {
+  solarCuts?:SolarCut[];
   sortie?:import('./planetFlight').PlanetFlight;
   space?:SpaceLog;
   version:1; manifest:typeof manifest; phase:Phase; time:number; siteId:string;
@@ -129,6 +131,7 @@ let verification:{site:string;terrain:TerrainModel}|undefined;
 export function isSpeeState(value:unknown):value is SpeeState {
   if (!value||typeof value!=='object') return false;
   const s=value as SpeeState;
+  if(s.solarCuts!==undefined&&!validSolarCuts(s.solarCuts))return false;
   const mapped=s.phase==='flight'&&roaming(s);
   const pitchLimit=mapped||s.phase==='landing'&&roaming(s)?1.57:1.45;
   if (s.version!==1 || typeof s.phase!=='string'|| !Object.hasOwn(phaseNames,s.phase) || !siteFor(s) || !s.manifest ||
@@ -206,6 +209,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
   if(localTerrain(s)){
     if(verification?.site!==s.siteId) verification={site:s.siteId,terrain:createTerrain(siteFor(s))};
     const m=verification.terrain;
+    m.setCuts(s.solarCuts);
     if(s.wildlife?!isWildlife(s.wildlife,m):(s.traces||s.tracker)&&trail(m).length!==3) return false;
     if(remoteFlight(s)&&s.ship.y>localGate(s,m.site)+.001)return false;
     if (Math.max(Math.abs(s.ship.x),Math.abs(s.ship.z))>m.limit || s.ship.y<m.height(s.ship.x,s.ship.z)-.001) return false;
@@ -219,6 +223,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
     if(s.phase==='foot'){
       const {x,y,z}=s.player, floor=m.floor(x,z,y);
       if(y<floor-.01||y>floor+20||Math.abs(s.vertical)>150||m.blocked(x,z,y)) return false;
+      if(m.excavation&&y+1.75>m.ceiling(x,z,y)+.001)return false;
       if(crossing&&(!m.bridge||s.pathIndex>=crossingPath(s,m.bridge).length||
         y+1.75>m.ceiling(x,z,y)+.001||!s.vertical&&Math.abs(y-floor)>.01)) return false;
     }
@@ -638,11 +643,13 @@ function walk(s:SpeeState,c:Controls,dt:number,m?:TerrainModel) {
       if (hangarBlocked(x,z)) return;
       p.y=hangarFloor(x,z);
     } else if (m) {
+      if(m.excavation&&!m.excavation.canMove(p,x,z))return;
       const floor=m.floor(x,z,p.y);
       if (floor>p.y+.36||m.blocked(x,z,Math.max(floor,p.y))||
         s.insertion==='pod'&&Math.hypot(x-s.zone.x,z-s.zone.z)<1.9||
         s.ship.y<=p.y+3&&Math.abs(x-s.ship.x)<4.4 && Math.abs(z-s.ship.z)<6.8) return;
     }
+    if(!hangar&&m?.excavation&&s.vertical===0)p.y=m.excavation.follow(p,x,z);
     p.x=x;p.z=z;
   };
   move(p.x+span*(c.forward*Math.sin(s.yaw)+c.right*Math.cos(s.yaw)),p.z);
@@ -651,7 +658,7 @@ function walk(s:SpeeState,c:Controls,dt:number,m?:TerrainModel) {
     s.vertical-=Math.max(g,.85)*dt;
     if(s.vertical>0 && m.blocked(p.x,p.z,p.y+s.vertical*dt)) s.vertical=0;
     const floor=m.floor(p.x,p.z,p.y);
-    if(m.bridge&&s.vertical>0&&p.y+s.vertical*dt+1.75>m.ceiling(p.x,p.z,p.y)) s.vertical=0;
+    if((m.bridge||m.excavation)&&s.vertical>0&&p.y+s.vertical*dt+1.75>m.ceiling(p.x,p.z,p.y)) s.vertical=0;
     p.y+=s.vertical*dt;
     if(p.y<=floor) {p.y=floor;s.vertical=0;}
   }

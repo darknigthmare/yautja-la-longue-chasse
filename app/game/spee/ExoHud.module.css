@@ -13,3 +13,8 @@
   .notice {max-width:calc(100% - 180px);left:auto;right:14px;transform:none}
   .notice strong {font-size:12px}
 }
+.layer {color:#ffd69c;font:12px/1.6 ui-monospace,monospace}
+@media(max-width:700px) {
+  .layer {font-size:10px}
+  .compass span {display:none}
+}

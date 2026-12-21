@@ -5,6 +5,7 @@ import type { EarthAnimal, EarthSpecies, EarthTrack, EcologyFrame } from './plan
 import { tangent, type Chart } from './planetGrid.ts';
 import { planetDemRevision } from './planetDEM.ts';
 import { inverseGeo } from './planetGeodesy.ts';
+import { PlanetPasture } from './PlanetPasture.ts';
 
 const {sin,cos,PI}=Math;
 const {clamp,smoothstep}=T.MathUtils;
@@ -172,6 +173,7 @@ export class PlanetFauna {
   private thermal=false;
   private tone=1;
   private bodyHeat=hot;
+  private pasture?:PlanetPasture;
 
   constructor(){
     this.root.name='Faune terrestre';
@@ -512,10 +514,15 @@ export class PlanetFauna {
     const stats=this.stats;
     stats.resident=stats.drawn=stats.tracks=stats.visibleTracks=stats.near=stats.detailed=0;
     this.thermal=frame.thermal;
+    if(this.pasture)this.pasture.root.visible=false;
     for(const pose of this.poses.values())pose.seen=false;
     for(const mesh of this.meshes)mesh.count=0;
     if(snapshot&&frame.agl<240){
       const here=tangent(frame.lat,frame.lon);
+      if(snapshot.patches?.length&&frame.agl<55){
+        if(!this.pasture){this.pasture=new PlanetPasture();this.root.add(this.pasture.root);}
+        this.pasture.update(frame,here,snapshot.patches,visibility);
+      }
       const season=sin(2*PI*(frame.jd-2451545-79)/365.2422);
       for(const animal of snapshot.animals){
         const range=Math.hypot(animal.distance,animal.altitude-frame.altitude);
@@ -551,7 +558,7 @@ export class PlanetFauna {
       }
     }
     for(const [id,pose] of this.poses)if(!pose.seen)this.poses.delete(id);
-    this.root.visible=false;
+    this.root.visible=!!this.pasture?.root.visible;
     for(const mesh of this.meshes){
       mesh.visible=mesh.count>0;
       if(!mesh.visible)continue;
@@ -569,6 +576,7 @@ export class PlanetFauna {
   }
 
   dispose(){
+    this.pasture?.dispose();
     this.poses.clear();
     this.stamps.length=0;
     this.root.removeFromParent();

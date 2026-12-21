@@ -1,6 +1,9 @@
 import type {ReactNode} from 'react';
 import {BOARD_RANGE,LAND_HEIGHT,DIG_LIMIT,type ExoAction} from './exoSurface';
-import {rangeTo} from './exoTerrain';
+import {makeTerrain,rangeTo} from './exoTerrain';
+import {MAX_SECTIONS,galleryFront} from './gallery';
+import {GALLERY_REACH} from './exoGalleries';
+import {BiosphereReadout} from './BiosphereReadout';
 import {starLanding} from './starflight';
 import type {SpeeState} from './simulation';
 import base from './SpeeMode.module.css';
@@ -16,34 +19,50 @@ export function ExoHud({s,act,view,pad}:Props){
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
   const ship=e.ship&&rangeTo(e,e.ship,b.radius);
   const ground=e.floor;
+  const tunnel=onFoot&&log.exoGalleries?.length?
+    makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries).passage(e,e.underground):null;
+  const blocked=tunnel?.site.blocked;
+  const remaining=tunnel?galleryFront(tunnel.local)-tunnel.d:0;
+  const instruction=tunnel?.open?'Rampe · Suivez les repères ambrés vers le front de taille':
+    tunnel?blocked?'Éboulement · G à moins de 3 m pour déblayer':
+    tunnel.site.sections===MAX_SECTIONS?'Longueur maximale · Suivez les flèches cyan pour sortir':
+    'B à moins de 3 m pour prolonger · Flèches cyan vers la sortie':
+    'B · Ouvrir une galerie à 3 m G · Forer à 5 m';
   const action=(a:ExoAction,key:string,name:string,active=false,disabled=false)=>
     <button className={active?base.primary:undefined} data-exo-action={a} disabled={disabled}
       onClick={event=>{act(a);event.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
   return <section aria-label="Exploration planétaire" data-exo-body={b.id}
+    data-exo-galleries={log.exoGalleries?.length??0} data-exo-layer={tunnel?e.underground?'tunnel':'ramp':'surface'}
+    data-exo-sections={tunnel?.site.sections} data-exo-blocked={blocked}
     data-exo-altitude={e.altitude} data-exo-ground={ground} data-exo-lat={e.lat} data-exo-lon={e.lon}>
     <div className={base.mission+' '+css.place}>
       <div className={base.eyebrow}>{b.kind==='moon'?'Lune':'Planète'} · {phaseName[phase]}</div>
       <h2>{b.name}</h2>
       <small>{b.environment}</small>
       <small>{e.lat.toFixed(5)}° · {e.lon.toFixed(5)}°</small>
+      <BiosphereReadout log={log}/>
     </div>
     <div className={base.telemetry}>
-      <small>{onFoot?'Navette':'Hauteur sol'}</small>
-      <strong>{distance(ship?.distance??e.altitude)}</strong>
+      <small>{tunnel?blocked?'Éboulement':'Front de taille':onFoot?'Navette':'Hauteur sol'}</small>
+      <strong>{tunnel?remaining.toFixed(1)+' m':distance(ship?.distance??e.altitude)}</strong>
+      {tunnel&&<div className={css.layer}>↓ {(-tunnel.floor).toFixed(1)} m · Tronçon {tunnel.site.sections}/{MAX_SECTIONS}</div>}
       <small>Cap {heading(e.heading)} · {e.motion.toFixed(1)} m/s</small>
       <small>{onFoot?'Forages '+(log.exoDigs?.length??0)+' / '+DIG_LIMIT:'Rayon '+distance(b.radius)}</small>
       {ship&&<div className={css.compass}>
+        {tunnel&&<span>Navette · {distance(ship.distance)}</span>}
         <b style={{transform:'rotate('+(ship.bearing-e.heading)+'rad)'}}>↑</b> {heading(ship.bearing)}
       </div>}
     </div>
     <div className={base.prompt+' '+css.notice}>
-      {f.warning?<strong role="status">{f.warning}</strong>:onFoot?<small>Forage à 5 m · Répétez pour approfondir</small>:
+      {f.warning?<strong role="status">{f.warning}</strong>:onFoot?<small>{instruction}</small>:
         assist?<small>Guidage vertical · Cap libre</small>:landed?null:
         <small>{e.altitude>LAND_HEIGHT?'Descendez à moins de 40 m pour vous poser':'Pose possible'}</small>}
     </div>
     <div className={base.actions}>
-      {onFoot&&action('dig','G','Forer',true)}
-      {(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
+      {onFoot&&(!tunnel||blocked)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,remaining>GALLERY_REACH)}
+      {onFoot&&!blocked&&action('bore','B',tunnel?'Prolonger':'Percer une galerie',true,
+        remaining>GALLERY_REACH||tunnel?.site.sections===MAX_SECTIONS)}
+      {!tunnel&&(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
         ship?ship.distance>BOARD_RANGE:e.altitude>LAND_HEIGHT)}
       {!onFoot&&action('land','N',assist?'Pilotage libre':'Rejoindre l’orbite')}
       <button onClick={event=>{view();event.currentTarget.blur();}}><kbd>V</kbd>{s.third?'Vue interne':'Vue arrière'}</button>

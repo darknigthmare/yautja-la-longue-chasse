@@ -3,7 +3,7 @@
 import { useState, type KeyboardEvent } from 'react';
 import { earthAsset } from './Orbit';
 import { OSM_SITES, wrapLongitude } from './geo';
-import { finnmarkCentre } from './planetEcology';
+import { migrationDestinations,speciesNames } from './planetEcology';
 import { advanceGeo, inverseGeo, type LatLon } from './planetGeodesy';
 import { surfacePoint } from './planetSurface';
 import { landingPad } from './planetFlight';
@@ -73,9 +73,8 @@ function trace(start:LatLon,end:LatLon,path:ReturnType<typeof inverseGeo>) {
 
 export function PlanetChart({here,onGo,onClose}:Props) {
   // Use the herd’s scheduled position at the chart epoch, never a live lock.
-  const centreRennes=finnmarkCentre(here.jd);
-  const finnmark={name:'Finnmark',lat:+centreRennes.lat.toFixed(6),lon:+centreRennes.lon.toFixed(6)};
-  const destinations=[...landmarks,finnmark];
+  const herds=migrationDestinations(here.jd);
+  const destinations=[...landmarks,...herds];
   const [span,setSpan]=useState(0);
   const [advice,setAdvice]=useState('');
   // Keep the unrounded surveyed position for the autopilot until the first edit.
@@ -212,7 +211,13 @@ export function PlanetChart({here,onGo,onClose}:Props) {
         }}>
           <div className={css.presets}>
             {destinations.map(p=><button type="button" key={p.name} aria-pressed={p===selected}
-              onClick={()=>{select(p);if(p===finnmark)setAdvice('Rennes · repère à l’ouverture de la carte. Approche à pied depuis 55 m.');}}>{p.name}</button>)}
+              onClick={()=>{
+                select(p);
+                const herd=herds.find(h=>h===p);
+                if(herd)setAdvice((herd.species==='reindeer'?'Rennes':speciesNames[herd.species])+
+                  (herd.held?' · passage bloqué, dernier camp accessible.':' · repère à l’ouverture de la carte.')+
+                  ' Approche à pied depuis 55 m.');
+              }}>{p.name}</button>)}
           </div>
           <div className={css.coordinates}>
             {field('lat','Latitude',lat)}

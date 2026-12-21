@@ -1,4 +1,5 @@
 /** Continuous planetary flight and landing, offline, using the player's controls only. */
+import {serveStandalone} from './spee-qa-page.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -11,8 +12,8 @@ const browser=await chromium.launch({
   executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader'],
 });
-const page=await browser.newPage({offline:true,viewport:{width:1152,height:720}});
-const url='http://localhost/SPEE.html';
+const page=await browser.newPage({viewport:{width:1152,height:720}});
+const {url,isolate,close}=await serveStandalone(target);
 const errors=[];
 page.setDefaultTimeout(240000);
 page.on('pageerror',error=>errors.push(error.message));
@@ -29,7 +30,7 @@ const pause=async()=>{
   await page.getByRole('dialog',{name:'SPEE en pause'}).waitFor();
 };
 try {
-  await page.route(url,route=>route.fulfill({path:target}));
+  await isolate(page);
   await page.goto(url);await phase('atlas');
   await pause();
   await page.getByText('Affichage et performances',{exact:true}).click();
@@ -122,5 +123,5 @@ try {
   console.error(errors,(await page.locator('body').innerText()).slice(-1400));
   throw error;
 } finally {
-  await browser.close();
+  close();await browser.close();
 }

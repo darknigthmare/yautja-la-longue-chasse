@@ -1,3 +1,4 @@
+import {SolarExcavationView} from './SolarExcavationView';
 import * as T from 'three';
 import { BODY } from './solar';
 import { bodyCameraOffset, bodyFineRelief, bodyHeight, bodyPatch } from './bodyDEM';
@@ -151,6 +152,8 @@ function release(group:T.Group){
 
 export class RemoteTerrain {
   private surface=new T.Mesh(surfaceGeometry(),regolith());
+  private cuts=new SolarExcavationView(this.surface.material);
+  private revision=-1;
   private sky=twilight();
   private scene=new T.Scene();
   private rocks=new T.Group();
@@ -171,6 +174,7 @@ export class RemoteTerrain {
   }
 
   hide(){
+    this.cuts.detach();
     this.lights.removeFromParent();
     this.rocks.removeFromParent();
   }
@@ -178,7 +182,7 @@ export class RemoteTerrain {
   foreground(scene:T.Scene,s:SpeeState,m:TerrainModel,sun:T.Vector3){
     const agl=s.ship.y-m.height(s.ship.x,s.ship.z);
     const high=smoothstep(agl,30,510);
-    if(!this.lights.parent)scene.add(this.lights,this.rocks);
+    if(!this.lights.parent)scene.add(this.lights,this.rocks,this.cuts.root);
     this.sun.position.copy(sun).lerp(new T.Vector3(-5,4,9).normalize(),high);
     this.sun.color.setHex(0xfff9ed).lerp(new T.Color(0xffdcc0),high);
     this.sun.intensity=T.MathUtils.lerp(3.2*smoothstep(sun.y,-.02,.16),2.1,high);
@@ -186,7 +190,8 @@ export class RemoteTerrain {
     this.fill.intensity=s.thermal?2.1:T.MathUtils.lerp(.65+smoothstep(sun.y,-.12,.18)*.4,1.36,high);
     this.rocks.visible=agl<91;
     if(!this.rocks.visible)return;
-    if(this.site!==s.siteId){
+    if(this.site!==s.siteId||this.revision!==m.excavation!.revision){
+      this.revision=m.excavation!.revision;
       release(this.rocks);
       outcrops(this.rocks,m,m.offworld!);
       this.sample=deposits(this.rocks,m);
@@ -221,7 +226,7 @@ export class RemoteTerrain {
         const dx=x+r*directions[j].x,dz=z+r*directions[j].z;
         const point=patch(dx,dz);
         const elevation=point.height+(micro?micro*fine(dx,dz):0);
-        const height=detail&&m?T.MathUtils.lerp(elevation,m.height(dx,dz),detail):elevation;
+        const height=detail&&m?T.MathUtils.lerp(elevation,m.nativeHeight(dx,dz),detail):elevation;
         const scale=1+smoothstep(r,320,1500)*(base+point.height)/radius;
         position.setXYZ(index,dx*scale,height,dz*scale);
         shade.setX(index++,point.shade);
@@ -239,6 +244,7 @@ export class RemoteTerrain {
 
   render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,site:Site,jd:number,height:number,s:SpeeState,m?:TerrainModel){
     const local=!!m;
+    this.cuts.update(height<110?m:undefined,s.time);
     this.field(site,c.position.x,c.position.z,height,height<500?m:undefined);
     const id=site.bodyId!,u=this.surface.material.uniforms;
     const air=id==='venus'?1-smoothstep(height,45000,FAR_SURFACE)
@@ -283,6 +289,7 @@ export class RemoteTerrain {
 
   dispose(){
     this.hide();
+    this.cuts.dispose();
     release(this.rocks);
     this.surface.geometry.dispose();this.surface.material.dispose();
     this.sky.geometry.dispose();this.sky.material.dispose();

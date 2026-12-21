@@ -18,7 +18,7 @@ const tileID=(n:number,x:number,y:number)=>n*n+y*n+x;
 
 export function terrariumAt(lat:number,lon:number,zoom:number){
   if(!Number.isFinite(lat)||Math.abs(lat)>=mercatorLimit||!Number.isFinite(lon)||
-    !Number.isInteger(zoom)||zoom<1||zoom>15)return null;
+    !Number.isInteger(zoom)||zoom<1||zoom>20)return null;
   const n=2**zoom;
   const x=Math.min(n-1,Math.floor(xOf(lon)*n));
   const y=Math.min(n-1,Math.max(0,Math.floor(yOf(lat)*n)));
@@ -30,10 +30,10 @@ export function indexTerrarium(files:ArrayLike<File>){
   const levels=new Set<number>();
   for(let i=0;i<files.length;i++){
     const file=files[i];
-    const match=/(?:^|\/)(\d{1,2})[-/](\d{1,5})[-/](\d{1,5})\.png$/i.exec(file.webkitRelativePath||file.name);
+    const match=/(?:^|\/)(\d{1,2})[-/](\d{1,7})[-/](\d{1,7})\.png$/i.exec(file.webkitRelativePath||file.name);
     if(!match)continue;
     const zoom=+match[1],x=+match[2],y=+match[3],n=2**zoom;
-    if(zoom<1||zoom>15||x>=n||y>=n)throw RangeError('Tuile XYZ hors limites · '+file.name);
+    if(zoom<1||zoom>20||x>=n||y>=n)throw RangeError('Tuile XYZ hors limites · '+file.name);
     const id=tileID(n,x,y);
     if(found.has(id))throw RangeError('Tuile Terrarium en double · '+zoom+'/'+x+'/'+y);
     if(file.size<24||file.size>maxBytes)throw RangeError('Taille PNG invalide · '+file.name);
@@ -133,7 +133,7 @@ function sample(w:Window,m:Mosaic,xPos:number,yPos:number,lat:number,source:stri
   if(!valid||!confidence)return null;
   const t=confidence/fade;
   return {height:weighted/valid,weight:t*t*(3-2*t),
-    resolutionM:Math.max(1,Math.round(Math.cos(lat*rad)*40075016.686/(size*w.n))),source};
+    resolutionM:Math.max(.01,Math.round(Math.cos(lat*rad)*40075016.686/(size*w.n)*(w.zoom>15?100:1))/(w.zoom>15?100:1)),source};
 }
 
 export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.now()){
@@ -203,7 +203,7 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
   // Every boundary for a coarser 2 × 2 window lies on a half-tile
   // boundary of the finest level. Replan only on a crossing or tier change.
   function plan(p:DemPosition,time:number){
-    const limit=p.agl>30000?9:p.agl>1200?12:local?15:14;
+    const limit=p.agl>30000?9:p.agl>1200?12:!local?14:p.agl>250?15:p.agl>60?17:20;
     const xPos=xOf(p.lon),yPos=yOf(p.lat),scale=2**(limit+1);
     const cellX=Math.floor(xPos*scale),cellY=Math.floor(yPos*scale);
     if(limit===lastZoom&&cellX===lastX&&cellY===lastY)return false;
@@ -296,5 +296,5 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
     }
     return {online,files:local?.files.size??0,tiles,levels,cached:cache.size,bytes,loading:!!inFlight&&!reset,pending:pending||reset,errors};
   }
-  return {toggle,select,update,revision:()=>revision,sample:detail,hasData:()=>active,status};
+  return {toggle,select,update,revision:()=>revision,sample:detail,hasData:()=>active,isLocal:()=>!!local,status};
 }

@@ -78,7 +78,8 @@ export class World {
       this.ground=undefined;
       this.modelSite=s.siteId;
     }
-    if (!this.ground && (checkPad||s.phase==='launch'||s.phase==='descent'||s.phase==='ascent'||localTerrain(s))) this.ground=createTerrain(siteFor(s));
+    if (!this.ground && (checkPad||s.phase==='launch'||s.phase==='descent'||s.phase==='ascent'||localTerrain(s))) this.ground=createTerrain(siteFor(s),s.solarCuts);
+    else this.ground?.setCuts(s.solarCuts);
   }
 
   // Same planet-fixed relief, sun and parent-body sky on either side of

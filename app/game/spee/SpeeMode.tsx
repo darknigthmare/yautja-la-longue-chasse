@@ -22,7 +22,7 @@ import {StreetMap} from './StreetMap';
 import {EVA_CAPACITY,createSpeeState, phaseNames as phases, type Action, type Phase} from './simulation';
 import {StationInteriorHud} from './StationInteriorHud';
 import {ExoHud} from './ExoHud';
-import {SpaceHud,GroundTools,GroundScale,ImageryCredit} from './SpaceHud';
+import {SpaceHud,GroundTools,GroundScale,ImageryCredit,ImageryPanel} from './SpaceHud';
 import {FieldKitPanel} from './FieldKitPanel';
 import {helm} from './space';
 import Archives from './Archives';
@@ -236,6 +236,7 @@ function Hud({f,game}:View) {
       {flying&&<small>{s.auto?regional?'Guidage · ×'+f.elapsedRate+' · F pour changer l’allure':'Retour automatique vers l’aire centrale':regional?'N pour la prochaine aire · R pour le guidage':'Espace pour monter · C pour descendre'}</small>}
       {transit&&<small>{p==='fall'&&s.abort?'Extraction demandée à la pose':p==='docking'?s.abort?'Éloignement du sas':'Caméra arrière':modes[p==='fall'?s.insertion:'ship']+' · '+Math.floor(s.physical)+' s simulées'}</small>}
       {p==='release'&&<small>{f.id==='earth'?desc[s.insertion]:'Largage · '+measure(releaseHeight(f.id,s.insertion))}</small>}
+      {eva&&<small data-solar-reading={s.solarCuts?.length??0}>{f.mining}</small>}
       {foot&&(s.observed||f.pickup!==undefined)&&f.rescue&&!s.auto&&<small>{f.rescue}</small>}
       {foot&&f.rescue&&f.pickup!==undefined&&!s.auto&&<small data-spee-pickup>{f.pickup?'Treuil possible · '+Math.ceil(f.pickupRange)+' m · Cap '+String(f.pickupBearing%360).padStart(3,'0')+'°':'Aucune verticale dégagée à proximité'}</small>}
       {['launch','winch','board','opening','recall','disembark'].includes(p)&&<progress max={1} value={s.progress}/>}
@@ -246,6 +247,11 @@ function Hud({f,game}:View) {
       {p==='cockpit'&&!s.space?.free&&f.id==='earth'&&<button data-spee-action="free" onClick={()=>game.pilot('free')}>Sans destination</button>}
       {(walk||flying)&&button('view','V','Vue')}
       {walk&&button('turn','B','Demi-tour')}
+      {eva&&<>
+        <button data-solar-action="dig" onClick={()=>game.mine('dig')}><kbd>N</kbd>Creuser</button>
+        <button data-solar-action="tunnel" onClick={()=>game.mine('tunnel')}><kbd>J</kbd>Galerie</button>
+        <button data-solar-action="collapse" onClick={()=>game.mine('collapse')}>Éboulement</button>
+      </>}
       {foot&&regional&&f.stopDone&&!s.observed&&button('field','N','Continuer à pied')}
       {foot&&s.walkFrom>=0&&<>
         {button('guide','R','Guidage',s.auto)}
@@ -302,8 +308,10 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
       </div>
       <Logbook f={f} game={game}/>
       <Preferences f={f} game={game}/>
+      {f.id==='earth'&&<ImageryPanel f={f} game={game}/>}
       <details>
         <summary>Commandes et objectif</summary>
+        <p>La Terre est protégée. Sur les autres mondes solides du système solaire, N creuse à pied et J perce une galerie. Le panneau de forage permet de provoquer un éboulement. Sur les mondes extérieurs, B perce ou prolonge le passage.</p>
         <p>En orbite d’une planète solide distante, N permet de descendre. E te fait passer de la navette au sol. À pied, G creuse. De retour en vol, N permet de reprendre de l’altitude. À quai, I ouvre le sas de la station et H te ramène à la cabine.</p>
         <p>Y ouvre le Registre sur Terre ou la carte de la galaxie en vol spatial. Depuis l’orbite terrestre, Galaxie permet aussi de viser un site du Registre. Dans un autre système, E prend le quai, J engage le saut local, L relève la cible et K rejoint le Soleil.</p>
         <p>Pour rejoindre la baie depuis la navette, approche à moins de 3 km et presse U. R oriente le nez, X freine. Pilote jusqu’à 3,25 m du berceau. H lance le retour guidé.</p>
@@ -371,6 +379,7 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
   const {f,game}=view??{};
   const log=f?.s.phase==='space'?f.s.space:undefined;
   return <main className={css.root} data-gamepad-scene-v1="spee" data-site={f?.s.siteId}
+    data-exo-level={log?.exo?.underground?'below':log?.exo?'surface':undefined} data-galleries={log?.exoGalleries?.length}
     data-exo-phase={log?.exo?.phase} data-excavations={log?.exoDigs?.length} data-stellar={log?.interstellar?.mode} data-system-id={log?.interstellar?.systemId} data-berth={log?.berth}
     data-body={log&&(log.body??'earth')} data-voyage={log?.voyage?.mode} data-star={log?.voyage?.target??log?.star}
     data-phase={f?.s.phase} data-pulse={log?.pulse} data-craft={log?log.skiff?'skiff':'carrier':undefined} data-space-order={log?.order}
@@ -379,7 +388,7 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
     data-camera={f?.firstPerson?'internal':f&&['descent','launch','flight','ascent','transfer','docking','space'].includes(f.s.phase)?'chase':undefined}
     data-time-rate={f?.elapsedRate} data-spee={f?.planet?'planet':f?.solar?'solar':f?.atlas?'atlas':f?.s.phase??'loading'}>
     <canvas className={css.canvas} tabIndex={-1} ref={canvas} aria-label="SPEE · Exploration spatiale et planétaire en 3D"/>
-    {f?.detail.online&&f.id==='earth'&&!f.solar&&<ImageryCredit/>}
+    {f?.detail.active&&f.id==='earth'&&!f.solar&&<ImageryCredit detail={f.detail}/>}
     {error||!f||!game?<div className={css.overlay}><div className={css.dialog}>
       <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>
       {error&&<p role="alert">{error} Le mode 3D nécessite WebGL 2.</p>}

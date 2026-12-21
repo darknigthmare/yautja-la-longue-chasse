@@ -1,4 +1,5 @@
 /** A physical route through Verdant, using only the player's controls. */
+import {serveStandalone} from './spee-qa-page.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -9,9 +10,9 @@ const output=process.env.SPEE_QA_CAPTURE;
 if(output)await mkdir(output,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
-const page=await browser.newPage({offline:true,viewport:{width:1280,height:720}});
+const page=await browser.newPage({viewport:{width:1280,height:720}});
 const errors=[];
-const url='http://localhost/SPEE.html';
+const {url,isolate,close}=await serveStandalone(target);
 page.setDefaultTimeout(145000);
 page.on('pageerror',e=>errors.push(e.message));
 page.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,320));});
@@ -51,7 +52,7 @@ async function camera() {
   await key('Escape');await page.locator('[data-spee-photo]').waitFor({state:'hidden'});
 }
 try {
-  await page.route(url,r=>r.fulfill({path:target}));
+  await isolate(page);
   await page.goto(url);await wait('atlas');
   await page.waitForTimeout(1700);await capture('Terre');
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(500);await capture('Mobile');
@@ -100,4 +101,4 @@ try {
   await capture('Incident');
   console.error(errors,(await page.locator('body').innerText()).slice(-900));
   throw error;
-} finally {await browser.close();}
+} finally {close();await browser.close();}

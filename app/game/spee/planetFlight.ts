@@ -3,8 +3,8 @@ import {floodAt,floodBlock,floodFor,type Flood} from './earthFlood.ts';
 import { beginRecall, cancelRecall, insideShip, rebaseRecall, recallInfo, recallMotion, stepRecall,
   validRecall, type FlightRecall, type RecallHazard } from './planetRecall.ts';
 import { ATMOSPHERE, bankAngle, MAX_BANK, MAX_PITCH, SKIFF_LIMIT, WINCH_HOVER } from './planetFrame.ts';
-import {cutAhead,setCuts,withCuts,validCuts,type EarthCut} from './earthCuts.ts';
-import { cityPaving,cityRoof } from './planetObstacles.ts';
+import {withCuts,validCuts,type EarthCut} from './earthCuts.ts';
+import { cityRoof } from './planetObstacles.ts';
 import {fieldKit} from './fieldKit.ts';
 import {baseBlocks,baseRoof,bays,walkSurface} from './fieldHabitat.ts';
 import { hasPlanetDEM, withoutPlanetDEM } from './planetDEM.ts';
@@ -782,28 +782,11 @@ function checkFlight(value:unknown,legacy:boolean,ignoreBuildings:boolean) {
     &&(ignoreBuildings||!s.operation||!('post' in s.operation)||!wet(s.operation.post)&&!building(s.operation.post));
 }
 
-/** Excavation belongs to this sortie. Check the footprint before altering
- * either the persisted centres or the live elevation sampler. */
-export function excavateEarth(s:PlanetFlight):string {
-  if(!s.onFoot||!s.ship||s.operation||s.recall||s.auto)return 'Arrête le guidage et descends à pied';
-  if(!s.mask||s.charge<8)return 'Masque actif et 8 unités de charge requis';
-  if((s.cuts?.length??0)>=48)return 'Limite de 48 excavations atteinte';
-  const p=cutAhead(s);
-  if(inverseGeo(s.ship,p).metres<18)return 'Éloigne-toi de la coque';
-  if(fieldKit().snapshot().sites.some(site=>inverseGeo(p,site).metres<24))return 'Installation protégée';
-  if(s.cuts?.some(q=>inverseGeo(p,q).metres<8))return 'Sol déjà excavé';
-  if(cityRoof(p.lat,p.lon,4.5)!==null)return 'Bâtiment protégé';
-  for(let i=0;i<17;i++){
-    const q=i?advanceGeo(p,i*Math.PI/8,4):p;
-    const ground=surfacePoint(q.lat,q.lon);
-    if(ground.wet||ground.harbour||ground.shore<12||ground.height<1.8)return 'Cherche un sol sec, loin de la rive';
-    if(cityPaving(q.lat,q.lon))return 'Chaussée protégée';
-  }
-  s.cuts=[...s.cuts??[],p];
-  setCuts(s.cuts);
-  s.charge-=8;
-  if(!s.charge)s.thermal=s.cloak=false;
-  return '';
+// Terrain edits from a version 14 save are read-only. Keep the old public
+// command inert, including when invoked directly by an older controller.
+export function excavateEarth(_s:PlanetFlight):string {
+  void _s;
+  return 'Terre protégée · excavation indisponible';
 }
 
 export function isPlanetFlight(value:unknown):value is PlanetFlight {

@@ -1,7 +1,9 @@
+import {galleryMove,gallerySample,galleryLength,galleryLocal,GALLERY_WIDTH,RAMP,type Gallery} from './gallery';
 import {V,add,mul,sub,norm,dot,cross,unit,clamp,seedOf,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
 
 export type ExoPoint={lat:number;lon:number};
+export type ExoGallery=ExoPoint&Pick<Gallery,'heading'|'sections'|'blocked'>&{system:string;body:string};
 export type ExoDig=ExoPoint&{system:string;body:string;depth:number};
 export const CUT_RADIUS=4.2;
 const rad=Math.PI/180;
@@ -58,13 +60,58 @@ function noise(x:number,y:number,z:number,seed:number,scale:number){
   return mix(mix(line(j,k),line(j+1,k),b),mix(line(j,k+1),line(j+1,k+1),b),c)-.5;
 }
 
+// A tunnel belongs to a geographic entrance, never to the transient render
+// chart. Projection onto that entrance's tangent plane works at both poles.
+export function galleryFrame(site:ExoGallery,radius:number){
+  const axes=surfaceFrame(site),origin=mul(axes.up,radius);
+  const local:Gallery={x:0,z:0,heading:site.heading,sections:site.sections,blocked:site.blocked};
+  const length=galleryLength(local);
+  function project(p:ExoPoint){
+    const delta=sub(mul(surfaceFrame(p).up,radius),origin);
+    return {x:dot(delta,axes.east),z:-dot(delta,axes.north),range:norm(delta)};
+  }
+  function distance(p:ExoPoint){
+    const {x,z,range}=project(p);
+    if(range>length+100)return range-length;
+    const {d,t}=galleryLocal(local,x,z);
+    return Math.hypot(d-clamp(d,0,length),t);
+  }
+  function opening(x:number,y:number,z:number){
+    const delta=V(x-origin.x,y-origin.y,z-origin.z);
+    if(dot(delta,delta)>(RAMP+GALLERY_WIDTH)**2)return false;
+    const {d,t}=galleryLocal(local,dot(delta,axes.east),-dot(delta,axes.north));
+    return d>0&&d<RAMP&&Math.abs(t)<GALLERY_WIDTH;
+  }
+  return {site,local,length,project,distance,opening};
+}
+
 /** One continuous 3D field sampled on a sphere. No UV seam, polar cap or
  * world-size height map. Digs use short chords to retain centimetre precision. */
-export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:string){
+export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:string,
+  galleries:readonly ExoGallery[]=[]){
   const seed=seedOf(body.id),radius=body.radius;
   const rugged=body.biome==='volcano'?1.5:body.biome==='ice'||body.biome==='desert'?.75:1;
   const holes=digs.filter(d=>d.body===body.id&&(!system||d.system===system))
     .map(d=>({...mul(surfaceFrame(d).up,radius),depth:d.depth}));
+  const passages=galleries.filter(g=>g.body===body.id&&(!system||g.system===system))
+    .map(g=>galleryFrame(g,radius));
+  function opening(x:number,y:number,z:number){
+    return passages.some(g=>g.opening(x,y,z));
+  }
+  function openAt(p:ExoPoint){
+    if(!passages.length)return false;
+    const a=mul(surfaceFrame(p).up,radius);
+    return opening(a.x,a.y,a.z);
+  }
+  function passage(p:ExoPoint,underground=false){
+    for(const g of passages){
+      const {x,z,range}=g.project(p);
+      if(range>g.length+GALLERY_WIDTH)continue;
+      const at=gallerySample(g.local,x,z,underground);
+      if(at.underground||at.open)return {...at,site:g.site,local:g.local};
+    }
+    return null;
+  }
   function cut(x:number,y:number,z:number){
     let depth=0;
     for(const h of holes){
@@ -83,7 +130,19 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     const {x,y,z}=mul(surfaceFrame(p).up,radius);
     return base(x,y,z)-cut(x,y,z);
   };
-  return {radius,seed,base,cut,sample};
+  function step(from:ExoPoint,to:ExoPoint,below=false){
+    for(const g of passages){
+      const a=g.project(from);
+      if(a.range>g.length+GALLERY_WIDTH+1)continue;
+      const b=g.project(to);
+      const move=galleryMove(g.local,a.x,a.z,b.x,b.z,below);
+      if(!move.allowed||move.underground||move.floor!==0){
+        return {allowed:move.allowed,underground:move.underground,height:sample(to)+move.floor};
+      }
+    }
+    return {allowed:true,underground:false,height:sample(to)};
+  }
+  return {radius,seed,base,cut,sample,passages,opening,openAt,passage,step};
 }
 export type ExoTerrain=ReturnType<typeof makeTerrain>;
 export function plantSite(x:number,y:number,z:number,radius:number){

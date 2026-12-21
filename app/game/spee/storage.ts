@@ -35,7 +35,7 @@ function checkSize(text: string) {
 
 // Keep unknown fields out of portable files, including values inherited from
 // a different game mode. The simulation owns the actual gameplay constraints.
-const shape = {...createSpeeState(),space:undefined,sortie:undefined};
+const shape = {...createSpeeState(),space:undefined,sortie:undefined,solarCuts:undefined};
 function checkState(state: unknown): asserts state is SpeeState {
   const known = (obj: object, model: object) => Object.keys(obj).every(k => Object.hasOwn(model, k));
   if (!isSpeeState(state) || (state.sortie!==undefined&&(state.space?.order!=='surface'||!withoutPlanetDEM(()=>isPlanetFlight(state.sortie)))) || !known(state, shape) || !known(state.manifest, shape.manifest) ||

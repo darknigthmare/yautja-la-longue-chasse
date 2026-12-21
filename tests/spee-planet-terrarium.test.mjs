@@ -203,7 +203,7 @@ test('Terrarium folders use bounded XYZ addresses, reject duplicates and support
   assert.equal(index.files.size,2);
   assert.throws(()=>indexTerrarium([...files,png('4-2-7.png')]),/double/);
   assert.throws(()=>indexTerrarium([png('1-0-2.png')]),/limites/);
-  assert.throws(()=>indexTerrarium([png('16-0-0.png')]),/limites/);
+  assert.throws(()=>indexTerrarium([png('21-0-0.png')]),/limites/);
   assert.throws(()=>indexTerrarium([{name:'1-0-0.png',size:524289}]),/Taille/);
   assert.throws(()=>indexTerrarium([png('N23E000.hgt')]),/attendues/);
 });
@@ -269,4 +269,20 @@ test('Moving the fine window keeps correctly located old pixels until the next c
   near(stream.sample(0,.015).height,8192);
   near(stream.sample(0,0).height,100);
   assert.equal(stream.status().bytes,6.75*1024**2);
+});
+
+test('Local z20 works across the antimeridian with seven-digit x and sub-metre spacing',async()=>{
+  const {stream,load}=run(async x=>flat(x===0?102:100));
+  const names=[0,1048575].flatMap(x=>[524287,524288].map(y=>png('20-'+x+'-'+y+'.png')));
+  const p={...position(0,180),agl:12};
+  assert.equal(terrariumAt(0,179.99999,20),'20/1048575/524288.png');
+  assert.equal(terrariumAt(0,179.99999,21),null);
+  stream.select(names);
+  await load({...p,agl:80});
+  assert.equal(stream.sample(0,180),null);
+  await load(p);
+  assert.deepEqual(stream.sample(0,-180),{height:101,weight:1,resolutionM:.15,source:'Terrarium local'});
+  assert.equal(stream.isLocal(),true);
+  stream.select(null);
+  assert.equal(stream.isLocal(),false);
 });

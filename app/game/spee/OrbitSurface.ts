@@ -6,6 +6,7 @@ import { isRiviera, rivieraFrame } from './RivieraAtlas';
 import { bridgeFrame } from './BridgeAtlas';
 import { BRIDGE_ROAD_ID } from './bridge';
 import {globeTopography,paintGeography,topographySize} from './globeGeography';
+import {marble} from './blueMarble';
 import {satelliteUniforms,setGlobeDetailOnline,updateGlobeDetail} from './globeDetail';
 import coast from './data/elevationRiviera.json' with { type: 'json' };
 import vaduz from './data/elevationVaduz.json' with { type: 'json' };
@@ -197,9 +198,10 @@ export class OrbitSurface {
     localCoast:{value:false}, regional:{value:false}, urban:{value:false},
   };
 
-  update(distance:number,lat:number,lon:number,target:GeoPoint & {id?:string},eye?:THREE.Vector3,viewRatio=1.5){
+  update(distance:number,lat:number,lon:number,target:GeoPoint & {id?:string},eye?:THREE.Vector3,viewRatio=1.5,maxSize=4096){
     const u=this.uniforms;
-    updateGlobeDetail(lat,lon,distance*viewRatio);
+    if(eye)u.eyeNorm.value=(eye.x**2+eye.y**2)/WGS84.a**2+eye.z**2/WGS84.b**2-1;
+    updateGlobeDetail(lat,lon,distance*viewRatio,maxSize);
     u.localCoast.value=distance<2_400_000;
     u.regional.value=u.urban.value=u.riviera.value=u.crossing.value=false;
     if(distance>18000)this.windowMap=undefined;
@@ -261,7 +263,6 @@ export class OrbitSurface {
           0,0,0).multiplyScalar(WGS84.a/detail.span);
         const offset=detail.origin.toENU(eye);
         u.bridgeOffset.value.set(offset.east,-offset.north,0).divideScalar(detail.span);
-        u.eyeNorm.value=(eye.x**2+eye.y**2)/WGS84.a**2+eye.z**2/WGS84.b**2-1;
         u.crossing.value=true;
       }
       u.urban.value=true;
@@ -301,7 +302,6 @@ export class OrbitSurface {
     if(cropped){
       const offset=this.origin.toENU(eye);
       u.bridgeOffset.value.set(offset.east,-offset.north,0).divideScalar(bridgeFrame.span);
-      u.eyeNorm.value=(eye.x**2+eye.y**2)/WGS84.a**2+eye.z**2/WGS84.b**2-1;
       u.crossing.value=true;
     }
     u.urban.value=true;
@@ -310,6 +310,7 @@ export class OrbitSurface {
 
   dispose() {
     setGlobeDetailOnline(false);
+    marble.close();
     this.topography?.dispose();
     this.coastTile?.texture.dispose();
     this.cityTile?.texture.dispose();

@@ -1,4 +1,5 @@
 /** Offline Verdant field journal. Only the player's controls touch the game. */
+import {serveStandalone} from './spee-qa-page.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -11,8 +12,8 @@ const browser=await chromium.launch({
   executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader'],
 });
-const page=await browser.newPage({offline:true,viewport:{width:960,height:640}});
-const url='http://localhost/SPEE.html';
+const page=await browser.newPage({viewport:{width:960,height:640}});
+const {url,isolate,close}=await serveStandalone(target);
 const errors=[];
 page.setDefaultTimeout(45000);
 page.on('pageerror',error=>errors.push(error.message));
@@ -39,7 +40,7 @@ async function notebook() {
 }
 
 try {
-  await page.route(url,route=>route.fulfill({path:target}));
+  await isolate(page);
   await page.goto(url);
   await phase('atlas');
   await key('Escape');
@@ -93,5 +94,5 @@ try {
   console.error(errors,(await page.locator('body').innerText()).slice(-1200));
   throw error;
 } finally {
-  await browser.close();
+  close();await browser.close();
 }

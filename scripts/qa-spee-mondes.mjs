@@ -1,3 +1,4 @@
+import {serveStandalone} from './spee-qa-page.mjs';
 /** Offline, standalone SPEE. Use only visible player controls and the HUD. */
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
@@ -11,8 +12,8 @@ const browser=await chromium.launch({
   executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader'],
 });
-const page=await browser.newPage({offline:true,serviceWorkers:'block',viewport:process.env.SPEE_QA_PORTRAIT?{width:390,height:844}:{width:1240,height:760}});
-const url='http://localhost/SPEE.html';
+const page=await browser.newPage({serviceWorkers:'block',viewport:process.env.SPEE_QA_PORTRAIT?{width:390,height:844}:{width:1240,height:760}});
+const {url,isolate,close}=await serveStandalone(target);
 const errors=[];
 page.setDefaultTimeout(155000);
 page.on('pageerror',error=>errors.push(error.message));
@@ -28,7 +29,7 @@ const capture=async name=>{
   console.log(name);
 };
 try{
-  await page.route(url,r=>r.fulfill({path:target}));
+  await isolate(page);
   await page.goto(url);await phase('atlas');
   await key('Escape');
   await page.getByText('Affichage et performances',{exact:true}).click();
@@ -62,20 +63,43 @@ try{
   await key('n');await local('approach');await capture('07-Descente');
   await local('flight');await capture('08-Surface');
   await key('e');await local('landed');await key('e');await local('foot');await capture('09-Pied');
-  await key('g');await wait('[data-excavations="1"]');await capture('10-Forage');
+  const galleries=!!process.env.SPEE_QA_GALLERIES;
+  const walk=async (key,selector)=>{
+    await page.keyboard.down(key);
+    try{await wait(selector);}finally{await page.keyboard.up(key);}
+  };
+  if(galleries){
+    await wait('[data-biosphere]');
+    const audit=page.getByLabel('Bilan de la biosphère');
+    await audit.click();await capture('10-Biosphere');await audit.click();
+    await key('b');await wait('[data-exo-galleries="1"]');await capture('11-Rampe');
+    await walk('w','[data-exo-layer=tunnel] [data-exo-action=bore]:enabled');
+    await capture('12-Galerie');await key('b');await wait('[data-exo-sections="2"]');
+    await walk('w','[data-exo-layer=tunnel] [data-exo-action=bore]:enabled');
+    await key('b');await wait('[data-exo-blocked=true]');await capture('13-Eboulement');
+  }else{
+    await key('g');await wait('[data-excavations="1"]');await capture('10-Forage');
+  }
   await key('Escape');
   await page.getByRole('button',{name:'Reprendre',exact:true}).waitFor();
-  await page.reload();await local('foot');await wait('[data-excavations="1"]');
-  await capture('10-Reprise');
+  await page.reload();await local('foot');
+  if(galleries){
+    await wait('[data-exo-layer=tunnel][data-exo-blocked=true]');await capture('14-Reprise');
+    await walk('w','[data-exo-action=dig]:enabled');await key('g');await wait('[data-exo-blocked=false]');
+    await capture('15-Deblaiement');await walk('s','[data-exo-action=interact]:enabled');
+    await capture('16-Sortie');
+  }else{
+    await wait('[data-excavations="1"]');await capture('10-Reprise');
+  }
   await key('e');await local('landed');await key('n');await local('ascent');
   await wait('[data-stellar=coast]:not([data-exo-phase])');
   await key('k');await stellar('transit');await wait('[data-craft=carrier]:not([data-stellar])');
-  assert.equal(await root.getAttribute('data-excavations'),'1');
-  await capture('11-Retour');
+  assert.equal(await root.getAttribute(galleries?'data-galleries':'data-excavations'),'1');
+  await capture(galleries?'17-Retour':'11-Retour');
   assert.deepEqual(errors,[]);
-  console.log('SPEE 14 OK');
+  console.log('SPEE 15 OK');
 }catch(e){
-  console.error(errors,(await page.locator('body').innerText()).slice(-900));
-  await capture('incident');
+  console.error(e,errors); if(!page.isClosed())console.error((await page.locator('body').innerText()).slice(-900));
+  if(!page.isClosed())await capture('incident');
   throw e;
-}finally{await browser.close();}
+}finally{close();await browser.close();}

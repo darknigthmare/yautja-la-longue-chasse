@@ -55,9 +55,22 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
           bins.add(y|0);
           hash=Math.imul(hash^pixels[i],16777619);
         }
+        let waterHash=0,cloudHash=0,opacity=0;
+        if(options.measureWeather){
+          // Test-only readback. The flight loop never synchronises the GPU.
+          const {width,height}=p.weatherStats;
+          const layer=new Uint8Array(width*height*4);
+          r.readRenderTargetPixels(p.weather.target,0,0,width,height,layer);
+          for(let i=3;i<layer.length;i+=4){
+            opacity+=layer[i];
+            cloudHash=Math.imul(cloudHash^layer[i],16777619);
+          }
+          opacity/=255*width*height;
+          for(let i=0;i<4*w*h/3;i+=4)waterHash=Math.imul(waterHash^pixels[i+1],16777619);
+        }
         const eye=p.camera.position;
         const dir=p.camera.getWorldDirection(new T.Vector3()).toArray();
-        return {hash,bright:sum*10/(w*h),ink:ink*10/(w*h),spread:bins.size,
+        return {hash,waterHash,cloudHash,opacity,weather:p.weatherStats,glError:gl.getError(),bright:sum*10/(w*h),ink:ink*10/(w*h),spread:bins.size,
           eye:eye.toArray(),altitude:f.altitude,dir,footprint:p.ground.root.visible,
           stars:p.stars.visible,clouds:p.clouds.visible,sky:p.globe.visible,
           clear:r.autoClear,phase:p.globe.material.uniforms.eyeNorm.value,
@@ -103,6 +116,7 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
       await page.locator('canvas').screenshot({path:process.env.SPEE_QA_CAPTURE+'/planet-view-'+name+'.png'});
     }
     assert.deepEqual(errors,[]);
+    assert.equal(data.glError,0,name);
     assert.ok(data.sky&&data.clear&&data.phase>0&&data.spread>30,name+' '+JSON.stringify(data));
     return data;
   };
@@ -129,6 +143,30 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   assert.deepEqual((await page.evaluate(()=>sample(0,0))).rgba,[0,0,0,255]);
   const sea=await frame('ocean',{lat:7,lon:-26,pitch:0,agl:22});
   assert.ok(!sea.clouds&&sea.footprint&&!sea.stars);
+  const bank=await frame('atlantic',{lat:44.8,lon:-1.23901,heading:4.19,pitch:-.27,agl:0,onFoot:true,third:false});
+  assert.ok(bank.altitude>0&&bank.altitude<1&&bank.footprint,'standing just above the Atlantic strand');
+  const surface={lat:7,lon:-26,pitch:.10,agl:12,onFoot:true,third:false,measureWeather:true};
+  const calm=await frame('surface',surface);
+  const swell=await frame('swell',surface);
+  assert.notEqual(calm.waterHash,swell.waterHash,'wind waves move in local simulation seconds');
+  assert.equal(calm.cloudHash,swell.cloudHash,'same geographic pose and Julian date give a stable cloud layer');
+  assert.equal(calm.weather.immersion,0);
+  assert.ok(calm.opacity>.005&&calm.opacity<.65,'the sky contains clouds and clear regions');
+  const inside={...surface,lon:-25.69,agl:3458,third:true,onFoot:false};
+  await page.evaluate(()=>p.quality('eco'));
+  const low=await frame('weather-eco',inside);
+  await page.evaluate(()=>p.quality('high'));
+  const high=await frame('weather-high',inside);
+  const wind=await frame('weather-wind',{...inside,jd:jd+.002});
+  await page.evaluate(()=>p.quality('auto'));
+  assert.ok(low.weather.width<calm.weather.width&&calm.weather.width<high.weather.width);
+  assert.equal(low.weather.steps,8);
+  assert.equal(high.weather.steps,24);
+  if(process.env.SPEE_QA_CAPTURE){
+    for(const f of [calm,low,high,wind])console.log('weather',f.weather,'opacity',f.opacity);
+  }
+  assert.ok(high.weather.immersion>.15&&high.opacity>calm.opacity);
+  assert.notEqual(wind.cloudHash,high.cloudHash,'the wind carries the 3D cloud field');
   const sunset=await frame('sunset',{lat:0,lon:74,heading:4.71,pitch:0,agl:840});
   assert.notEqual(sea.hash,sunset.hash);
   const basin={lat:-15.75,lon:-69.45,jd:jd+.15};

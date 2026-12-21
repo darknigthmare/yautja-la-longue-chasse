@@ -12,3 +12,9 @@ export function planetHaze(frame:PlanetFrame,sun:T.Vector3) {
   const density=1/(29_000+height*(3+height/2300));
   return {color,density};
 }
+
+/** The integrated sky already contains extinction. Apply this short-range
+ * addition only to geometry passing through the same local water droplets. */
+export function cloudMist(clearDensity:number,immersion:number){
+  return Math.hypot(clearDensity,immersion*.00108);
+}

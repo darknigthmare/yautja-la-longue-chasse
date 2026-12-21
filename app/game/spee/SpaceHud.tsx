@@ -1,4 +1,5 @@
-import type {ReactNode} from 'react';
+import {useState,type ReactNode} from 'react';
+import panel from './PlanetDemPanel.module.css';
 import {streetCredits} from './planetStreets';
 import {StellarHud} from './ExpeditionAtlas';
 import {BayHud,BayButton} from './BayHud';
@@ -20,13 +21,46 @@ const orders={manual:'Vol libre',brake:'Freinage',route:'Guidage',approach:'Appr
 
 export function Satellite({f,game}:View){
   const d=f.detail;
+  if(d.local)return <button aria-pressed="true" data-spee-action="satellite" onClick={()=>game.detail(false)}
+    title="Désactiver les orthophotos locales">Photos locales · {d.loaded?'z'+d.zoom:d.files+' tuiles'}</button>;
   return <button aria-pressed={d.online} data-spee-action="satellite" onClick={()=>game.detail(!d.online)}
     title="Imagerie Sentinel-2 · Envoie les numéros de tuiles de la zone visible à EOX">
     {d.online?d.loading?'EOX '+d.loaded+'/'+d.total:d.errors?'EOX · repli':d.loaded?'EOX · z'+d.zoom:'EOX · zoomer':'Satellite HD · en ligne'}
   </button>;
 }
 
-export function ImageryCredit(){
+export function ImageryPanel({game,f}:View){
+  const [message,setMessage]=useState('');
+  const d=f.detail;
+  return <details className={panel.panel}>
+    <summary data-imagery-mode={d.mode}>Photos aériennes · {d.local?d.files+' locales':d.online?'Sentinel-2':'Atlas intégré'}</summary>
+    <p data-marble-ready={d.marble.ready}>NASA · Blue Marble · Mai 2004 · Monde 21 600 × 10 800
+      {d.marble.ready?' · Détail actif':d.marble.loading?' · Lecture en cours':' · Zoom pour le détail'}</p>
+    <p>Charge tes orthophotos XYZ dans un dossier z/x/y.jpg ou sous forme de fichiers z-x-y.png. Niveaux 3 à 22, JPEG, PNG ou WebP, côtés de 256 ou 512 pixels. Conserve les droits et crédits du fournisseur.</p>
+    <p>Le lot local remplace la source en ligne. Les images restent sur l’appareil pour cette session.</p>
+    <div className={panel.tools}>
+      {[true,false].map(directory=><label key={String(directory)}>
+        {directory?'Dossier XYZ':'Fichiers XYZ'}
+        <input type="file" multiple accept=".jpg,.jpeg,.png,.webp" data-ortho-input={directory?'folder':'files'}
+          {...(directory?{webkitdirectory:''}:{})} onChange={event=>{
+            const input=event.currentTarget;
+            if(!input.files?.length)return;
+            try{game.localImages(input.files);setMessage('');}
+            catch(err){setMessage(err instanceof Error?err.message:'Lot illisible.');}
+            finally{input.value='';}
+          }}/>
+      </label>)}
+      {d.active&&<button onClick={()=>{game.detail(false);setMessage('');}}>Revenir à l’atlas intégré</button>}
+    </div>
+    {d.active&&<p data-imagery-source={d.mode}>{d.source} · {d.loaded} / {d.total} tuiles
+      {d.loaded>0&&d.metresPerPixel>0&&' · '+d.metresPerPixel.toLocaleString('fr-FR',{maximumFractionDigits:2})+' m/px'}
+      {d.fallback>0&&' · '+d.fallback+' tuiles de repli'}</p>}
+    {message&&<p role="alert">{message}</p>}
+  </details>;
+}
+
+export function ImageryCredit({detail}:{detail:Frame['detail']}){
+  if(detail.local)return <details className={css.credit}><summary>Orthophotos locales</summary>{detail.credit}</details>;
   return <details className={css.credit}>
     <summary>EOxCloudless · CC BY 4.0</summary>
     <a target="_blank" rel="noreferrer" href="https://cloudless.eox.at/">EOxCloudless</a> by <a target="_blank" rel="noreferrer" href="https://eox.at/">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016) · <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br/>

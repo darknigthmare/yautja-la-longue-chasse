@@ -16,8 +16,11 @@ import type {ShuttleFrame} from './ShuttleView.ts';
 import { PlanetActors } from './PlanetRig.ts';
 import { PlanetGround } from './PlanetTerrain.ts';
 import { PlanetMaps } from './PlanetMaps.ts';
-import { planetHaze } from './PlanetLighting.ts';
-import { globeFragment, globeVertex } from './PlanetShader.ts';
+import { cloudMist,planetHaze } from './PlanetLighting.ts';
+import {PlanetClouds} from './PlanetClouds.ts';
+import type {Quality} from './fieldCamera.ts';
+import {cloudBase} from './planetWeather.ts';
+import { globeFragment, globeVertex, cloudComposite } from './PlanetShader.ts';
 import { tangent, type Chart } from './planetGrid.ts';
 import { START_JD, sunPosition } from './physics.ts';
 import { BODY, J2000, position } from './solar.ts';
@@ -118,6 +121,7 @@ export class PlanetView {
   private fog=new T.FogExp2(0xaccfe4);
   private maps:PlanetMaps;
   private globe:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
+  private readonly weather:PlanetClouds;
   private clouds:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private stars=catalog();
   private actors=new PlanetActors();
@@ -138,7 +142,6 @@ export class PlanetView {
   constructor(private renderer:T.WebGLRenderer,borrowed?:Orbit['bayMaps']){
     this.pass=new VisibilityPass(renderer);
     const maps=this.maps=new PlanetMaps(borrowed,renderer.capabilities.maxTextureSize);
-    this.ground=new PlanetGround(maps.day,maps.night,maps.shore);
     const uniforms={
       ...satelliteUniforms,
       dayMap:{value:maps.day},nightMap:{value:maps.night},reliefMap:{value:maps.relief},noiseMap:{value:maps.noise},
@@ -151,9 +154,11 @@ export class PlanetView {
       galacticPole:{value:new T.Vector3()},galacticCore:{value:new T.Vector3()},
     };
     const screen=new T.PlaneGeometry(2,2);
+    this.weather=new PlanetClouds(screen,globeVertex,uniforms);
+    this.ground=new PlanetGround(maps.day,maps.night,maps.shore,this.weather.shared);
     const settings={uniforms,vertexShader:globeVertex,fragmentShader:globeFragment,depthWrite:false,depthTest:false};
     this.globe=new T.Mesh(screen,new T.ShaderMaterial(settings));
-    this.clouds=new T.Mesh(screen,new T.ShaderMaterial({...settings,transparent:true,depthTest:true,defines:{CLOUD_PASS:1}}));
+    this.clouds=new T.Mesh(screen,new T.ShaderMaterial({...settings,fragmentShader:cloudComposite,transparent:true,depthTest:true,premultipliedAlpha:true}));
     this.globe.renderOrder=-1000;
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
@@ -253,6 +258,8 @@ export class PlanetView {
 
   }
 
+  quality(mode:Quality){this.weather.setQuality(mode);}
+  get weatherStats(){return this.weather.stats;}
   get visibilityStats(){
     return {gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
       terrain:this.ground.stats,fauna:this.fauna.stats,stream:planetStreets.metrics,view:this.visibility.stats};
@@ -294,11 +301,10 @@ export class PlanetView {
     }
     this.viewpoint(visual,here);
     // Keep a useful approach footprint even when the camera is at eye level.
-    const span=Math.max(5000,2.4*agl*Math.max(1,c.aspect));
-    updateGlobeDetail(lat,lon,span);
+    const span=Math.max(frame.onFoot?20:95,2.4*agl*Math.max(1,c.aspect),frame.speed*2);
+    updateGlobeDetail(lat,lon,span,r.capabilities.maxTextureSize);
     const fog=planetHaze(frame,this.sun);
     this.fog.color.copy(fog.color);
-    this.fog.density=fog.density;
     u.haze.value.copy(fog.color).convertLinearToSRGB();
     u.mist.value=fog.density;
     u.mapped.value=!!(this.maps.day.image&&this.maps.night.image);
@@ -330,8 +336,11 @@ export class PlanetView {
       +Math.sqrt(Math.max(0,u.eyeNorm.value));
     const direct=T.MathUtils.smoothstep(elevation,-u.solarRadius.value,.017);
     this.key.color.set(0xff9254).lerp(warmSun,T.MathUtils.smoothstep(elevation,-.005,.19));
-    this.key.intensity=3.1*direct;
-    this.ambient.intensity=.54+daylight*.94;
+    this.weather.update(r,c,lat,lon,frame.altitude-agl);
+    const air=this.weather.stats;
+    this.fog.density=cloudMist(fog.density,air.immersion);
+    this.key.intensity=3.1*direct*(1-.59*air.shade);
+    this.ambient.intensity=.54+daylight*(.94-.08*air.shade);
     this.fill.position.set(-.6,.4,-.78).normalize();
     this.fill.color.set(0x9dcafb);
     this.fill.intensity=.55+.47*(1-daylight);
@@ -360,7 +369,7 @@ export class PlanetView {
     this.field.update(frame);
     this.fauna.update(frame,eco,this.visibility);
     this.visibility.finish();
-    this.clouds.visible=u.deferred.value=split&&c.position.y>4500&&agl<110000;
+    this.clouds.visible=u.deferred.value=c.position.y>cloudBase-220&&agl<110000;
     if(!split){r.render(this.scene,c);this.pass.end();return;}
     // Fit the near plane to the terrain while high above it. A second depth
     // range keeps the instruments, pilot and ship precise even at 20,000 km.
@@ -407,6 +416,7 @@ export class PlanetView {
     this.ground.dispose();
     this.stars.geometry.dispose();
     this.stars.material.dispose();
+    this.weather.dispose();
     this.globe.geometry.dispose();
     this.globe.material.dispose();
     this.clouds.material.dispose();

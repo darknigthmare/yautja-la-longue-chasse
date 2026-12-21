@@ -1,3 +1,4 @@
+import {SolarExcavationView} from './SolarExcavationView';
 import * as T from "three";
 import { WGS84, type Site } from "./geo";
 import { hash, noise, type TerrainModel } from "./terrainModel";
@@ -46,7 +47,7 @@ function groundGeometry(model: TerrainModel, site: Site, sag: ReturnType<typeof 
   const paint=model.offworld?strata(model.offworld,model.seed):null;
   const projection=model.offworld?.horizontalScale;
   let inside = 0;
-  const sample = (x:number,z:number) => model.height(x,z) - sag(x,z);
+  const sample = (x:number,z:number) => model.nativeHeight(x,z) - sag(x,z);
   const {tileRadius,tileStep}=model;
   for (let step=tileStep; step<=2048; step*=2) {
     const radius = step === tileStep ? tileRadius : step === tileStep*2 ? step*64 : 48*step;
@@ -293,6 +294,8 @@ export class Terrain {
   private grove = new T.Group();
   private sky = atmosphere();
   private clouds?: ReturnType<typeof cirrus>;
+  private cuts?:SolarExcavationView;
+  private model:TerrainModel;
   private minerals?: ReturnType<typeof mineralScene>;
   private fill = new T.HemisphereLight(0xfff5e4,0x928571,1.6);
   private sun = new T.DirectionalLight(0xffe3ae,2);
@@ -343,6 +346,7 @@ export class Terrain {
 
   constructor(private scene:T.Scene, site:Site, model:TerrainModel) {
     this.site=site;
+    this.model=model;
     this.updateWeather=localWeather(this.root,model);
     this.horizon = new T.Color(palettes[site.biome][4]);
     const sag=model.offworld?()=>0:curvature(site,model.tileRadius);
@@ -370,6 +374,9 @@ export class Terrain {
     this.root.add(this.sky,this.sun,this.fill,this.grove);
     if (model.offworld) {
       regolith(this.ground,model.offworld);
+      this.cuts=new SolarExcavationView(this.ground);
+      this.cuts.update(model);
+      this.grove.add(this.cuts.root);
       this.minerals=mineralScene(this.root,this.grove,site,model,model.offworld);
     } else if (model.city?.id==='riviera') {
       this.region=rivieraBlocks(model.city);
@@ -456,6 +463,7 @@ export class Terrain {
     this.ground.emissive.setHex(thermal?0x06183b:0);
     this.updateAnimal?.(time,thermal,s?.wildlife);
     if(s) this.tracking?.update(s);
+    this.cuts?.update(this.model,time);
     this.minerals?.update(time,camera,thermal,sampleIndex,this.sun,this.fill,this.fog,this.sky.material,jd);
     const conditions=weather(this.site,jd??2451545);
     this.vegetation?.(time,camera,conditions);
@@ -484,6 +492,7 @@ export class Terrain {
     this.region?.dispose();
     this.ground.aoMap?.dispose();
     this.clouds?.material.uniforms.source.value.dispose();
+    this.cuts?.dispose();
     this.minerals?.dispose();
     this.tracking?.dispose();
     const geometries=new Set<T.BufferGeometry>(), materials=new Set<T.Material>();

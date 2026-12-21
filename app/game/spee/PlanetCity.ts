@@ -9,7 +9,7 @@ import {localSun} from './physics.ts';
 
 type Resident={probe:object;bounds:T.Box3;world:T.Box3;revision:number;group:T.Group;lod:number;bytes:number;buildings:number;pieces:number};
 type District={chart:Chart;group:T.Group;cells:Map<CityCell,Resident>};
-type Request={data:CitySurvey;area:District;cell:CityCell;lod:number;distance:number;x:number;z:number};
+type Request={preview:boolean;data:CitySurvey;area:District;cell:CityCell;lod:number;distance:number;x:number;z:number};
 const budget=20*1024*1024;
 const maximum=90;
 const maxSteps=64;
@@ -120,7 +120,7 @@ function release(cell:Resident) {
 
 export class PlanetCity {
   readonly root=new T.Group();
-  readonly stats={resident:0,drawn:0,preloaded:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
+  readonly stats={previews:0,resident:0,drawn:0,preloaded:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
     steps:0,maxSteps,indexing:0,painting:false,frameBudget};
   private readonly districts=new Map<CitySurvey,District>();
   private readonly costs=new WeakMap<CityCell,number[]>();
@@ -255,9 +255,12 @@ export class PlanetCity {
         if(distance>radius)continue;
         const old=area.cells.get(cell);
         const d=Math.hypot(agl,distance);
-        const lod=d<(old?.lod===2?215:160)?2:d<(old?.lod?1050:900)?1:0;
-        if(!lod&&!cell.buildings.length)continue;
-        queue.push({data,area,cell,distance,lod,x,z});
+        const desired=d<(old?.lod===2?215:160)?2:d<(old?.lod?1050:900)?1:0;
+        if(!desired&&!cell.buildings.length)continue;
+        // Put a cheap silhouette in every direction before refining the
+        // second belt. Close streets and the landing area take priority.
+        const preview=!!visibility&&!old&&desired===1&&distance>240&&cell.buildings.length>0;
+        queue.push({data,area,cell,distance,lod:preview?0:desired,x,z,preview});
       }
     }
     queue.sort((a,b)=>a.distance-b.distance);
@@ -292,6 +295,10 @@ export class PlanetCity {
       const resident=q.area.cells.get(q.cell);
       return resident?.lod!==q.lod||resident.revision!==revision;
     });
+    if(visibility){
+      const refining=(q:Request)=>Number(q.distance>240&&q.area.cells.has(q.cell));
+      todo.sort((a,b)=>refining(a)-refining(b));
+    }
     this.stats.queued=todo.length+this.stats.indexing+Number(this.stats.painting);
     while(todo.length&&count<3&&this.stats.steps<maxSteps){
       if(this.stats.steps&&performance.now()>=deadline)break;
@@ -324,7 +331,8 @@ export class PlanetCity {
       this.stats.buildings+=next.buildings;
       this.stats.pieces+=next.pieces;
       this.stats.built++;
-      this.stats.queued--;
+      if(request.preview)this.stats.previews++;
+      else this.stats.queued--;
     }
     // Apply visibility even when no build was needed this frame. Keep
     // current geometry in memory for instant turns and LOD handovers.

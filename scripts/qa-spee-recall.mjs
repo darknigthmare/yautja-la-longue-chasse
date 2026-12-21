@@ -1,11 +1,11 @@
 /** Offline, standalone SPEE. Use only visible player controls and the HUD. */
+import {serveStandalone} from './spee-qa-page.mjs';
 import assert from 'node:assert/strict';
-import {mkdir,readFile} from 'node:fs/promises';
+import {mkdir} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {chromium} from 'playwright-core';
 
 const target=resolve(process.argv[2]||'out/spee/SPEE.html');
-const html=await readFile(target);
 const output=resolve(process.env.SPEE_QA_CAPTURE||'work/spee-recall');
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({
@@ -13,8 +13,8 @@ const browser=await chromium.launch({
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader'],
 });
 const width=Number(process.env.SPEE_QA_WIDTH||1152);
-const page=await browser.newPage({offline:true,serviceWorkers:'block',viewport:{width,height:Math.round(width*.625)}});
-const url='http://localhost/SPEE.html';
+const page=await browser.newPage({serviceWorkers:'block',viewport:{width,height:Math.round(width*.625)}});
+const {url,isolate,close}=await serveStandalone(target);
 const errors=[];
 page.setDefaultTimeout(180000);
 page.on('pageerror',error=>errors.push(error.message));
@@ -48,7 +48,7 @@ const clock=page.locator('meter[aria-label="Rappel de la navette"]');
 const progress=()=>clock.evaluate(el=>el.value);
 const pause=page.getByRole('dialog',{name:'Vol planétaire en pause'});
 try{
-  await page.route(url,r=>r.fulfill({body:html,contentType:'text/html; charset=utf-8'}));
+  await isolate(page);
   await page.goto(url);await phase('atlas');
   await key('Escape');
   await page.getByText('Affichage et performances',{exact:true}).click();
@@ -135,4 +135,4 @@ try{
   console.error(errors,(await page.locator('body').innerText()).slice(-900));
   await capture('Incident').catch(()=>{});
   throw e;
-} finally {await browser.close();}
+} finally {close();await browser.close();}

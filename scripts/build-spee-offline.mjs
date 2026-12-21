@@ -9,10 +9,11 @@ import { build } from 'esbuild';
 const folder='public/game/spee/earth';
 const target=process.argv[2]||'out/spee';
 const manifest=JSON.parse(await readFile(join(folder,'manifest.json'),'utf8'));
+const marble=JSON.parse(await readFile(join(folder,'may/index.json'),'utf8'));
 const solar=JSON.parse(await readFile('public/game/spee/solar/manifest.json','utf8'));
 const media={jpg:'image/jpeg',png:'image/png',json:'application/json',pdf:'application/pdf'};
 const files={};
-for(const source of [...manifest.sources,{file:manifest.licenseFile,sha256:manifest.licenseSha256},...solar.sources]) {
+for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseFile,sha256:manifest.licenseSha256},...solar.sources]) {
   const {file,sha256}=source;
   const data=await readFile(join(solar.sources.includes(source)?'public/game/spee/solar':folder,file));
   if(createHash('sha256').update(data).digest('hex')!==sha256) throw Error('Empreinte invalide · '+file);
@@ -28,7 +29,7 @@ const lakes=JSON.parse(await readFile('app/game/spee/data/planetLakes.json','utf
 const dem=JSON.parse(await readFile('app/game/spee/data/planetDEM.json','utf8'));
 const altimetry=await Promise.all(['moon','mars','mercury','venus','ceres','enceladus'].map(async name=>
   JSON.parse(await readFile('app/game/spee/data/'+name+'DEM.json','utf8')).credit));
-const credits=[...notices,...altimetry,relief,lakes.credit,dem.credit,planet.credit,planet.licenseText,'Blue Marble · classes de couleurs de surface dérivées pour SPEE','© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · Extraits disponibles dans la pause.','Natural Earth · terres, lacs et cours d’eau au 1:10 M, 1:50 M et 1:110 M · NACIS · Domaine public',manifest.copyright,
+const credits=[...notices,marble.credit,marble.reference,...altimetry,relief,lakes.credit,dem.credit,planet.credit,planet.licenseText,'Blue Marble · classes de couleurs de surface dérivées pour SPEE','© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · Extraits disponibles dans la pause.','Natural Earth · terres, lacs et cours d’eau au 1:10 M, 1:50 M et 1:110 M · NACIS · Domaine public',manifest.copyright,
   ...manifest.sources.map(source=>source.attribution),manifest.repository,solar.copyright,solar.terms,solar.repository,...solar.sources.map(source=>source.attribution)].join('\n\n');
 const code=`
 import {createRoot} from 'react-dom/client';

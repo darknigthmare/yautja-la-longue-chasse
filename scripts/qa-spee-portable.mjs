@@ -1,3 +1,4 @@
+import {serveStandalone} from './spee-qa-page.mjs';
 /** Two isolated offline profiles. Transfer only the file the player downloads. */
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -5,7 +6,7 @@ import {resolve} from 'node:path';
 import {chromium} from 'playwright-core';
 
 const target=resolve(process.argv[2]||'out/spee/SPEE.html');
-const url='http://localhost/SPEE.html';
+const {url,isolate,close}=await serveStandalone(target);
 const browser=await chromium.launch({
   executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader'],
@@ -34,7 +35,7 @@ function progress({mission,equipment,register}){
 
 async function profile(name,play){
   const context=await browser.newContext({
-    offline:true,serviceWorkers:'block',acceptDownloads:true,viewport:{width:1240,height:760},
+    serviceWorkers:'block',acceptDownloads:true,viewport:{width:1240,height:760},
   });
   const page=await context.newPage();
   const errors=[];
@@ -65,7 +66,7 @@ async function profile(name,play){
     await chooser.setFiles({name:'expedition.json',mimeType:'application/json',buffer:Buffer.from(text)});
   };
   try{
-    await page.route(url,r=>r.fulfill({path:target}));
+    await isolate(page);
     await page.goto(url,{timeout:85000});
     await phase('atlas');
     await pause();
@@ -169,4 +170,4 @@ try{
     console.log('B · après rechargement du navigateur et sélection de la copie, progression conservée');
   });
   console.log('SPEE · transfert entre deux profils hors ligne réussi');
-}finally{await browser.close();}
+}finally{close();await browser.close();}

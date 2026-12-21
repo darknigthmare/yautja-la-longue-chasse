@@ -201,3 +201,13 @@ test('The local HGT reader allocates a distance byte only when needed, including
   }
   t.diagnostic('1″ HGT · '+2*bytes+' bytes dense · '+3*bytes+' bytes with voids');
 });
+
+test('Half-arcsecond HGT reads 7201 posts per side in bounded strips',async t=>{
+  t.after(closePlanetDEM);
+  const a=tile('N24E009.hgt',(x,y)=>x+y,7200);
+  selectPlanetDEM([a]);
+  assert.equal(await load(sahara),true);
+  assert.deepEqual(demDetail(sahara.lat,sahara.lon),{height:8640,weight:1,resolutionM:15,source:'HGT local'});
+  assert.ok(a.stats.max<=1048576);
+  assert.ok(a.stats.total<a.size/2);
+});

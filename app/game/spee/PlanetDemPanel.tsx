@@ -8,7 +8,7 @@ import css from './PlanetDemPanel.module.css';
 
 export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position?:{lat:number;lon:number}}) {
   const hgt=position&&hgtAt(position.lat,position.lon);
-  const xyz=position&&[9,12,14].map(z=>terrariumAt(position.lat,position.lon,z)).filter(Boolean);
+  const xyz=position&&[9,12,14,20].map(z=>terrariumAt(position.lat,position.lon,z)).filter(Boolean);
   const [status,setStatus]=useState(planetDemStatus);
   const [error,setError]=useState('');
   function select(event?:ChangeEvent<HTMLInputElement>,png=false) {
@@ -27,7 +27,7 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
   }
   return <details className={css.panel}>
     <summary data-testid="planet-dem-toggle">Relief local · {status.total?status.total+' HGT':'Dalles HGT'}{status.pngFiles?' · '+status.pngFiles+' PNG':status.online?' · Mapzen actif':''}</summary>
-    <p>Choisis un dossier ou plusieurs fichiers .hgt décompressés, à 1 ou 3 secondes d’arc.</p>
+    <p>Choisis un dossier ou plusieurs fichiers .hgt décompressés, à 0,5, 1 ou 3 secondes d’arc.</p>
     <p data-testid="planet-dem-hgt-name">{hgt?'Dalle sous la coque':'Exemple de nom'} · <code>{hgt??'N43E007.hgt'}</code></p>
     <p>Les données restent sur ton appareil. La lecture suit ta position en vol. La sélection remplace le lot précédent et dure jusqu’au retour à l’atlas.</p>
     <div className={css.tools}>
@@ -51,7 +51,7 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
     {!!status.errors&&<p role="alert">Lecture incomplète. Le relief intégré couvre les dalles inaccessibles. Sélectionne à nouveau les fichiers pour réessayer.</p>}
     <details>
       <summary data-testid="planet-dem-png-toggle">Relief hors connexion · PNG Terrarium</summary>
-      <p>Choisis des tuiles d’altitude Terrarium de 256 × 256 pixels, niveaux 1 à 15. Organise-les en dossiers z/x/y.png ou nomme-les z-x-y.png. Les images satellite et Terrain-RGB utilisent un autre codage.</p>
+      <p>Choisis des tuiles d’altitude Terrarium de 256 × 256 pixels, niveaux 1 à 20. Organise-les en dossiers z/x/y.png ou nomme-les z-x-y.png. Les images satellite et Terrain-RGB utilisent un autre codage.</p>
       {xyz&&<p data-testid="planet-dem-xyz-names">{xyz.length?'Sous la coque · '+xyz.join(' · '):'Hors couverture Web Mercator'}</p>}
       <p>La sélection remplace le lot PNG précédent et désactive Mapzen. Le HGT local reste prioritaire.</p>
       <div className={css.tools}>

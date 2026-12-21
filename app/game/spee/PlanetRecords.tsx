@@ -51,7 +51,7 @@ export function PlanetStreetPanel({locked}:{locked:boolean}){
   const label=status.mode==='world'?'OpenFreeMap':status.mode==='local'?(status.files===1?'1 tuile locale':status.files+' tuiles locales'):'Cartes embarquées';
   return <details className={css.streets}>
     <summary data-testid="planet-streets">Routes et bâtiments · {label}</summary>
-    <p>En vol libre, les extraits OSM intégrés et importés ont priorité. Choisis des tuiles vectorielles OpenMapTiles au zoom 14, au format 14/x/y.pbf ou 14-x-y.mvt.</p>
+    <p>En vol libre, les extraits OSM intégrés et importés ont priorité. Choisis des tuiles vectorielles OpenMapTiles aux niveaux 14 à 17, au format z/x/y.pbf ou z-x-y.mvt. Le jeu retient le niveau le plus fin disponible au centre de la zone.</p>
     <div><label>Dossier <input data-testid="planet-street-folder" type="file" disabled={locked} multiple {...{webkitdirectory:''}} onChange={change}/></label>
     <label>Tuiles <input data-testid="planet-street-files" type="file" accept=".pbf,.mvt,.gz" multiple disabled={locked} onChange={change}/></label></div>
     <p>En activant le service en ligne, ton navigateur demande à OpenFreeMap les tuiles de ta position ou de ta destination. Les coordonnées de ces tuiles et ton adresse IP sont alors visibles par ce service. Ce choix dure jusqu’à la sortie du vol.</p>

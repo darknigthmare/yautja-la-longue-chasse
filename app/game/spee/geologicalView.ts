@@ -88,7 +88,7 @@ export function outcrops(root:T.Group, model:TerrainModel,world:Geology) {
   chips.name='regolith-gravel';
   for (let i=0;i<chips.count;i++) {
     const x=hash(i,11,model.seed)*116-58, z=hash(i,12,model.seed)*118-30;
-    const size=.04+.21*hash(i,13,model.seed)**3;
+    const size=model.excavation?.near({x,z},.22,true)?0:.04+.21*hash(i,13,model.seed)**3;
     transform.position.set(x,model.height(x,z),z);
     transform.scale.set(size,size*.56,size*.88);
     transform.rotation.y=i*2.39;
@@ -223,7 +223,10 @@ function companion(root:T.Group,site:Site,world:Geology) {
 }
 
 export function mineralScene(root:T.Group,ground:T.Group,site:Site,model:TerrainModel,world:Geology) {
-  const scree=outcrops(ground,model,world);
+  const rocks=new T.Group();
+  ground.add(rocks);
+  let scree=outcrops(rocks,model,world);
+  let revision=model.excavation!.revision;
   const sample=deposits(ground,model);
   const field=stars();
   root.add(field);
@@ -236,6 +239,16 @@ export function mineralScene(root:T.Group,ground:T.Group,site:Site,model:Terrain
     update(time:number,camera:T.PerspectiveCamera,thermal:boolean,index:number,
       sun:T.DirectionalLight,fill:T.HemisphereLight,fog:T.FogExp2,skyMaterial:T.ShaderMaterial,jd=J2000) {
       const local=frame(jd);
+      if(revision!==model.excavation!.revision){
+        for(const node of rocks.children)if(node instanceof T.InstancedMesh){
+          node.geometry.dispose();
+          node.dispose();
+        }
+        scree.material.dispose();
+        rocks.clear();
+        scree=outcrops(rocks,model,world);
+        revision=model.excavation!.revision;
+      }
       scree.visible=camera.position.lengthSq()<180**2;
       center.copy(position(world.body.id,jd));
       const day=T.MathUtils.smoothstep(sun.position.y,-.13,.14);

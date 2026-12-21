@@ -1,4 +1,5 @@
 /** Offline carrier flight through the public HUD, without a test save or a GPS override. */
+import {serveStandalone} from './spee-qa-page.mjs';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -11,9 +12,9 @@ const browser=await chromium.launch({
   executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader'],
 });
-const page=await browser.newPage({offline:true,serviceWorkers:'block',
+const page=await browser.newPage({serviceWorkers:'block',
   viewport:process.env.SPEE_QA_PORTRAIT?{width:390,height:844}:{width:960,height:600}});
-const url='http://localhost/SPEE.html';
+const {url,isolate,close}=await serveStandalone(target);
 const errors=[];
 page.setDefaultTimeout(180000);
 page.on('pageerror',error=>errors.push(error.message));
@@ -42,7 +43,7 @@ async function jump(body,image){
 }
 
 try{
-  await page.route(url,r=>r.fulfill({path:target}));
+  await isolate(page);
   await page.goto(url);await stage('atlas');
   await key('Escape');
   await page.getByText('Affichage et performances',{exact:true}).click();
@@ -74,5 +75,5 @@ try{
   throw error;
 }finally{
   if(errors.length)console.error(errors);
-  await browser.close();
+  close();await browser.close();
 }

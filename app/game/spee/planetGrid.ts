@@ -233,7 +233,8 @@ export class GroundRing {
           tile.box.expandByPoint(vertexPoint.fromBufferAttribute(this.position,k));
           tile.box.expandByPoint(vertexPoint.fromBufferAttribute(this.coarser,k));
         }
-        tile.box.expandByScalar(.04);
+        // Include the ±0.35 m visual sea displacement.
+        tile.box.expandByScalar(.40);
       }
     }
     this.stats.triangles=count/3;

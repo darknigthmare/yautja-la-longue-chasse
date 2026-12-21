@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {earthDayMap,marble} from './blueMarble.ts';
 import { earthAsset, type Orbit } from './Orbit.ts';
 import { RELIEF_STEP_DEG, planetGrid } from './planetRelief.ts';
 import { wrapLongitude } from './geo.ts';
@@ -104,13 +105,14 @@ export class PlanetMaps {
       texture.wrapS=T.RepeatWrapping;
       return texture;
     };
-    this.day=borrowed?.day??load('blue-marble-200405.jpg');
+    this.day=borrowed?.day??load(earthDayMap(limit));
     this.night=borrowed?.night??load('night-2012.png');
     this.noise=borrowed?.noise??noiseTexture();
   }
   dispose(){
     this.disposed=true;
     if(!this.borrowed){
+      marble.close();
       this.day.dispose();this.night.dispose();this.noise.dispose();
     }
     this.relief.dispose();

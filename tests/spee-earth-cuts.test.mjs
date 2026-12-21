@@ -97,7 +97,7 @@ test('A streamed HGT is excavated once, without changing its stored elevation',a
   near(point(site).height,257);
 });
 
-test('A pilot can walk through a cut, save at the bottom and restore the same altitude',t=>{
+test('Earth is protected, including on dry land. A version 14 cut remains walkable after saving',t=>{
   const previous=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
   const storage=new Map();
   Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
@@ -113,15 +113,20 @@ test('A pilot can walk through a cut, save at the bottom and restore the same al
   flightAction(f,'interact');
   for(let i=0;i<2400&&!f.onFoot;i++)stepFlight(f,c,1/60);
   assert.ok(f.onFoot);
-  assert.match(excavateEarth(f),/coque/);
+  assert.match(excavateEarth(f),/protégée/);
   assert.equal(f.cuts,undefined);
   c.forward=1;
   for(let i=0;i<560;i++)stepFlight(f,c,1/60);
-  const charge=f.charge;
-  assert.equal(excavateEarth(f),'');
-  assert.match(excavateEarth(f),/déjà/);
-  assert.equal(f.charge,charge-8);
-  assert.equal(f.cuts.length,1);
+  const before=structuredClone(f);
+  assert.match(excavateEarth(f),/protégée/);
+  assert.deepEqual(f,before);
+  assert.equal(read(cutAhead(f)),0);
+  // Import the same centre a pilot could have created in SPEE 14.
+  f.cuts=[cutAhead(f)];
+  setCuts(f.cuts);
+  const old=structuredClone(f);
+  assert.match(excavateEarth(f),/protégée/);
+  assert.deepEqual(f,old);
   for(let i=0;i<180&&read(f)<1.599;i++)stepFlight(f,c,1/60);
   assert.ok(read(f)>1.599&&isPlanetFlight(f));
   near(f.altitude-f.agl,point(f).height,.001);

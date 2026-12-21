@@ -1,4 +1,5 @@
 /** Offline, standalone SPEE. Use only visible player controls and the HUD. */
+import {serveStandalone} from './spee-qa-page.mjs';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -11,8 +12,8 @@ const browser=await chromium.launch({
   executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader'],
 });
-const page=await browser.newPage({offline:true,serviceWorkers:'block',viewport:process.env.SPEE_QA_PORTRAIT?{width:390,height:844}:{width:1040,height:650}});
-const url='http://localhost/SPEE.html';
+const page=await browser.newPage({serviceWorkers:'block',viewport:process.env.SPEE_QA_PORTRAIT?{width:390,height:844}:{width:1040,height:650}});
+const {url,isolate,close}=await serveStandalone(target);
 const errors=[];
 page.setDefaultTimeout(180000);
 page.on('pageerror',error=>errors.push(error.message));
@@ -28,7 +29,7 @@ const capture=async name=>{
   console.log(name);
 };
 try{
-  await page.route(url,r=>r.fulfill({path:target}));
+  await isolate(page);
   await page.goto(url);await phase('atlas');
   await key('Escape');
   await page.getByText('Affichage et performances',{exact:true}).click();
@@ -61,4 +62,4 @@ try{
   console.error(errors,(await page.locator('body').innerText()).slice(-900));
   await capture('incident');
   throw e;
-}finally{await browser.close();}
+}finally{close();await browser.close();}

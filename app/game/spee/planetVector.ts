@@ -3,20 +3,23 @@ import type {Survey} from './planetObstacles.ts';
 // MVT 2.1 / OpenMapTiles. Only read structures and transport. All coordinates
 // stay in tile space until clipping, so adjacent edges share the same posts.
 const decoder=new TextDecoder();
-type Tile={x:number;y:number};
+type Tile={x:number;y:number;z?:number};
 type Point=[number,number];
-const size=2**14;
+const level=(z:number)=>Number.isInteger(z)&&z>=14&&z<=17;
 export const vectorLimit=4*1024*1024;
 const invalid=()=>new RangeError('Tuile vectorielle invalide ou trop dense.');
 
-export function vectorCell(lat:number,lon:number):Tile|null{
+export function vectorCell(lat:number,lon:number,z=14):Tile|null{
+  if(!level(z))return null;
+  const size=2**z;
   if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>85.05112877)return null;
   const x=((lon+180)%360+360)%360/360;
   const y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2;
-  return {x:x*size,y:y*size};
+  return {x:x*size,y:y*size,z};
 }
-export function vectorTileName(x:number,y:number){return '14/'+x+'/'+y;}
+export function vectorTileName(x:number,y:number,z=14){return z+'/'+x+'/'+y;}
 function geo(p:Tile,u:number,v:number):Point{
+  const size=2**(p.z??14);
   return [(p.x+u)/size*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(p.y+v)/size)))*180/Math.PI];
 }
 
@@ -119,8 +122,11 @@ function segment(a:Point,b:Point):[Point,Point]|null{
 const widths=new Map(Object.entries({motorway:14,trunk:12,primary:10,secondary:8,tertiary:7,minor:5,
   street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2}));
 export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
+  const z=p.z??14;
+  if(!level(z))throw invalid();
+  const size=2**z;
   if(!Number.isInteger(p.x)||!Number.isInteger(p.y)||Math.min(p.x,p.y)<0||Math.max(p.x,p.y)>=size||bytes.length>vectorLimit)throw invalid();
-  const id=vectorTileName(p.x,p.y);
+  const id=vectorTileName(p.x,p.y,z);
   const survey:Survey={id:'mvt-'+id,name:'OSM · '+id,date:'inconnue',bounds:[...geo(p,0,1),...geo(p,1,0)],
     origin:geo(p,.5,.5),buildings:[],parks:[],water:[],roads:[],trees:[]};
   const point=([x,y]:Point)=>geo(p,x,y);

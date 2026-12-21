@@ -1,4 +1,5 @@
 /** Browser test for the bundled build, with no network or developer hooks. */
+import {serveStandalone} from './spee-qa-page.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -10,9 +11,9 @@ const mars=process.env.SPEE_QA_MARS==='1';
 if(output) await mkdir(output,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
-const page=await browser.newPage({offline:true,viewport:{width:1280,height:720}});
+const page=await browser.newPage({viewport:{width:1280,height:720}});
 const errors=[];
-const url='http://localhost/SPEE.html';
+const {url,isolate,close}=await serveStandalone(target);
 page.setDefaultTimeout(150000);
 page.on('pageerror',e=>errors.push(e.message));
 page.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,320));});
@@ -28,7 +29,7 @@ async function walk(text) {
   finally {await page.keyboard.up('w');}
 }
 try {
-  await page.route(url,r=>r.fulfill({path:target}));
+  await isolate(page);
   await page.goto(url);
   await wait('atlas');
   await page.getByRole('button',{name:'Système solaire',exact:true}).click();
@@ -107,4 +108,4 @@ try {
   await capture('Incident');
   console.error(errors,(await page.locator('body').innerText()).slice(-800));
   throw error;
-} finally {await browser.close();}
+} finally {close();await browser.close();}

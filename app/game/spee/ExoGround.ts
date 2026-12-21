@@ -1,5 +1,7 @@
 import * as T from 'three';
-import {surfaceFrame,shadeSoil,spatialHash,type ExoPoint,type ExoTerrain} from './exoTerrain';
+import {buildGallery,galleryOpenings,releaseGallery} from './GalleryMesh';
+import type {Gallery} from './gallery';
+import {surfaceFrame,shadeSoil,spatialHash,type ExoPoint,type ExoTerrain,type ExoGallery} from './exoTerrain';
 import {add,dot,mul,sub,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
 
@@ -32,7 +34,14 @@ export function localChart(origin:ExoPoint,terrain:ExoTerrain){
     const f=surfaceFrame(p),forward=add(mul(f.north,Math.cos(heading)),f.east,Math.sin(heading));
     return Math.atan2(dot(forward,axes.east),dot(forward,axes.north));
   }
-  return {axes,centre,project,position,yaw,terrain};
+  function surface(x:number,z:number){
+    const r=terrain.radius,r2=x*x+z*z;
+    const axis=mul(axes.up,Math.sqrt(r*r-r2));
+    const a=add(add(axis,axes.east,x),axes.north,-z);
+    const h=terrain.base(a.x,a.y,a.z)-terrain.cut(a.x,a.y,a.z);
+    return Math.sqrt((r+h)**2-r2)-r;
+  }
+  return {axes,centre,project,position,yaw,terrain,surface};
 }
 export type ExoChart=ReturnType<typeof localChart>;
 
@@ -61,6 +70,9 @@ export class ExoGround{
   private terrain?:ExoTerrain;
 
   private readonly origin=new T.Vector3();
+  private readonly galleries=new T.Group();
+  private readonly openings:ReturnType<typeof galleryOpenings>;
+  private readonly resident=new Map<ExoGallery,{root:T.Group;sections:number;blocked:boolean}>();
   private readonly basis=new T.Matrix3();
   constructor(noise:T.Texture){
     this.mesh.frustumCulled=false;
@@ -81,6 +93,46 @@ export class ExoGround{
           diffuseColor.rgb*=.46+.33*grit+.4*stria+.35*grains;
         `);
     };
+    this.mesh.add(this.galleries);
+    this.openings=galleryOpenings(this.mesh.material);
+  }
+  private tunnels(chart:ExoChart,origin:ExoPoint,biome:string){
+    const keep=new Set<ExoGallery>();
+    const visible:Gallery[]=[];
+    const kind=biome==='ice'||biome==='volcano'?biome:
+      ['jungle','fungal','swamp'].includes(biome)?'organic':'rock';
+    for(const g of chart.terrain.passages){
+      const site=g.site;
+      let saved=this.resident.get(site);
+      if(g.project(origin).range>(saved?245:220))continue;
+      keep.add(site);
+      if(!saved||saved.sections!==site.sections||saved.blocked!==site.blocked){
+        if(saved){this.galleries.remove(saved.root);releaseGallery(saved.root);}
+        // Bake once in the entrance's tangent frame. The vertices remain
+        // valid until an extension, collapse or removal of the rubble.
+        const root=buildGallery(g.local,localChart(site,chart.terrain).surface,kind);
+        root.matrixAutoUpdate=false;
+        this.galleries.add(root);
+        saved={root,sections:site.sections,blocked:site.blocked};
+        this.resident.set(site,saved);
+      }
+      // Exact rigid change of tangent frame, including curvature and poles.
+      const a=surfaceFrame(site),b=chart.axes,q=chart.project(mul(a.up,chart.terrain.radius),0);
+      saved.root.matrix.set(
+         dot(a.east,b.east), dot(a.up,b.east),-dot(a.north,b.east),q.x,
+         dot(a.east,b.up),   dot(a.up,b.up),  -dot(a.north,b.up),  q.y,
+        -dot(a.east,b.north),-dot(a.up,b.north),dot(a.north,b.north),q.z,
+        0,0,0,1);
+      saved.root.matrixWorldNeedsUpdate=true;
+      const p=chart.position(site);
+      visible.push({...g.local,x:p.x,z:p.z,heading:chart.yaw(site,site.heading)});
+    }
+    for(const [site,saved] of this.resident)if(!keep.has(site)){
+      this.galleries.remove(saved.root);
+      releaseGallery(saved.root);
+      this.resident.delete(site);
+    }
+    this.openings(visible);
   }
   update(e:ExoPoint,body:StarNode,terrain:ExoTerrain,altitude:number){
     const r=body.radius,center=mul(surfaceFrame(e).up,r);
@@ -111,6 +163,7 @@ export class ExoGround{
     }
     pos.needsUpdate=tints.needsUpdate=true;
     this.geo.computeVertexNormals();
+    this.tunnels(chart,e,body.biome);
     return chart;
   }
 }

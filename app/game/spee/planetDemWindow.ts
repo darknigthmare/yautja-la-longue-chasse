@@ -29,7 +29,7 @@ export function indexHGT(files:ArrayLike<File>) {
     const west = +match[4] * (match[3].toUpperCase()==='E'?1:-1);
     if (south < -90 || south > 89 || west < -180 || west > 179) throw new RangeError(file.name+' hors de la Terre.');
     const intervals = Math.sqrt(file.size/2)-1;
-    if (intervals!==1200 && intervals!==3600) throw new RangeError(file.name+' doit contenir 1 201 ou 3 601 points par côté.');
+    if (intervals!==1200 && intervals!==3600 && intervals!==7200) throw new RangeError(file.name+' doit contenir 1 201, 3 601 ou 7 201 points par côté.');
     const id = demKey(south,west);
     if (index.has(id)) throw new RangeError('Deux dalles couvrent '+file.name.slice(0,7)+'. Garde une seule résolution.');
     index.set(id,{file,intervals});
@@ -76,9 +76,10 @@ async function cropHGT(request:Request,south:number,west:number,tile:SurveyFile,
   const height = Math.min(n,((south+1)*10-request.y+1)*step+halo)-y+1;
   const posts = new Int16Array(width*height);
   // Read only row ranges intersecting the window. One read in flight at a
-  // time, below 1 MiB even on 3601-wide rasters. Never retain a whole HGT.
-  for(let row=0;row<height;row+=128) {
-    const rows=Math.min(128,height-row);
+  // time, below 1 MiB even on 7201-wide rasters. Never retain a whole HGT.
+  const batch=Math.min(128,Math.floor(524288/(n+1)));
+  for(let row=0;row<height;row+=batch) {
+    const rows=Math.min(batch,height-row);
     const offset=((y+row)*(n+1)+x)*2;
     const bytes=((rows-1)*(n+1)+width)*2;
     const data=new DataView(await file.slice(offset,offset+bytes).arrayBuffer());

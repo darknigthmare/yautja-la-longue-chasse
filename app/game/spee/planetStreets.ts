@@ -2,9 +2,9 @@ import {advanceGeo} from './planetGeodesy.ts';
 import {streamedRegions,type Survey} from './planetObstacles.ts';
 import {readVectorTile,vectorCell,vectorLimit,vectorTileName} from './planetVector.ts';
 
-const side=16384,limit=9,cacheLimit=3;
+const limit=9,cacheLimit=3;
 type Position={lat:number;lon:number;agl:number;speed:number;course?:number;onFoot:boolean;landing:boolean;auto:boolean;target:{lat:number;lon:number}|null};
-type Request={key:string;x:number;y:number};
+type Request={key:string;x:number;y:number;z:number};
 const endpoint='https://tiles.openfreemap.org/planet';
 const credits='© OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · ODbL 1.0';
 export {credits as streetCredits};
@@ -33,14 +33,16 @@ export function streetFiles(files:ArrayLike<File>){
   const found=new Map<string,File>();
   for(let i=0;i<files.length;i++){
     const file=files[i];
-    const tile=/(?:^|\/)14[-/](\d{1,5})[-/](\d{1,5})(?:\.vector)?\.(?:pbf|mvt)(?:\.gz)?$/i.exec(file.webkitRelativePath||file.name);
-    if(!tile||+tile[1]>=side||+tile[2]>=side)continue;
+    const tile=/(?:^|\/)(1[4-7])[-/](\d{1,6})[-/](\d{1,6})(?:\.vector)?\.(?:pbf|mvt)(?:\.gz)?$/i.exec(file.webkitRelativePath||file.name);
+    if(!tile)continue;
+    const z=+tile[1],x=+tile[2],y=+tile[3],side=2**z;
+    if(x>=side||y>=side)continue;
     if(file.size>vectorLimit)throw RangeError('Tuile de plus de 4 Mio');
-    const key=vectorTileName(+tile[1],+tile[2]);
+    const key=vectorTileName(x,y,z);
     if(found.has(key))throw RangeError('Tuile en double · '+key);
     found.set(key,file);
   }
-  if(!found.size)throw RangeError('Fichiers attendus au format 14-x-y.pbf ou 14/x/y.mvt');
+  if(!found.size)throw RangeError('Fichiers attendus au format z-x-y.pbf ou z/x/y.mvt · niveaux 14 à 17');
   return found;
 }
 
@@ -57,13 +59,13 @@ async function onlineSource(signal:AbortSignal){
   return pattern;
 }
 
-export function streetWindow(lat:number,lon:number){
-  const point=vectorCell(lat,lon);
+export function streetWindow(lat:number,lon:number,z=14){
+  const side=2**z,point=vectorCell(lat,lon,z);
   const items:Request[]=[];
   if(!point)return items;
   for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
     const x=(Math.floor(point.x)+side+i)%side,y=Math.floor(point.y)+j;
-    if(y>=0&&y<side)items.push({x,y,key:vectorTileName(x,y)});
+    if(y>=0&&y<side)items.push({x,y,z,key:vectorTileName(x,y,z)});
   }
   const distance=(t:Request)=>{
     const dx=Math.abs(t.x+.5-point.x);
@@ -85,6 +87,8 @@ export class StreetStream {
   // The decoder caps each survey at 12,000 building and 4,000 road points.
   private readonly retired=new Map<string,Survey>();
   private readonly totals={requested:0,committed:0,evicted:0,aborted:0,reused:0};
+  private zoom=14;
+  private levels=[14];
   private fresh=false;
   private wake=0;
   private failures=0;
@@ -93,7 +97,7 @@ export class StreetStream {
   get metrics(){
     const queued=this.queue.filter(t=>!this.failed.has(t.key)&&!this.active.has(t.key)&&
       !this.waiting.has(t.key)&&!streamedRegions.has(t.key)).length;
-    return {...this.totals,waiting:this.waiting.size,queued,limit,active:this.active.size,
+    return {...this.totals,zoom:this.zoom,waiting:this.waiting.size,queued,limit,active:this.active.size,
       cached:this.retired.size,cacheLimit,resident:streamedRegions.size};
   }
 
@@ -105,6 +109,8 @@ export class StreetStream {
     const indexed=files&&files!=='world'?streetFiles(files):new Map<string,File>();
     for(const a of this.active.values())a.abort();
     this.retired.clear();
+    this.levels=indexed.size?[...new Set(Array.from(indexed.keys(),key=>Number(key.slice(0,2))))].sort((a,b)=>b-a):[14];
+    this.zoom=this.levels[0];
     this.files=indexed;
     this.mode=files==='world'?'world':files?'local':'off';
     this.active.clear();this.waiting.clear();this.failed.clear();
@@ -116,7 +122,7 @@ export class StreetStream {
   }
 
   private async load(item:Request){
-    const {x,y,key}=item;
+    const {x,y,z,key}=item;
     const c=new AbortController();
     this.active.set(key,c);
     this.totals.requested++;
@@ -136,7 +142,7 @@ export class StreetStream {
         raw=await bytes(new Blob([new Uint8Array(raw)]).stream().pipeThrough(new DecompressionStream('gzip')));
       }
       if(c.signal.aborted)return;
-      this.waiting.set(key,readVectorTile({x,y},raw));
+      this.waiting.set(key,readVectorTile({x,y,z},raw));
       this.failures=0;
     }catch{
       if(this.active.get(key)===c){
@@ -165,18 +171,23 @@ export class StreetStream {
     const flying=!target&&f.speed>=24&&f.speed<1500&&f.agl<8500&&Number.isFinite(f.course);
     if(!target&&!flying&&f.speed>350)return changed;
     const p=target||(flying?advanceGeo(f,f.course!,Math.min(1200,f.speed*1.6)):f);
-    const address=(p:{lat:number;lon:number})=>{
-      const c=vectorCell(p.lat,p.lon);
-      return c?vectorTileName(Math.floor(c.x),Math.floor(c.y)):'polar';
+    const address=(p:{lat:number;lon:number},z:number)=>{
+      const c=vectorCell(p.lat,p.lon,z);
+      return c?vectorTileName(Math.floor(c.x),Math.floor(c.y),z):'polar';
     };
-    const here=address(f),ahead=address(p);
+    // Never stack two zooms over the same ground. Read the finest locally
+    // available centre tile, keeping OpenFreeMap on its native level 14.
+    const z=this.levels.length===1?this.levels[0]:
+      this.levels.find(level=>this.files.has(address(target||f,level)))??this.zoom;
+    this.zoom=z;
+    const here=address(f,z),ahead=address(p,z);
     const focus=(target?'guide':'flight')+here+'>'+ahead;
     if(focus!==this.focus){
       this.focus=focus;
       // Preserve the tile under the ship when guidance changes destination.
       // During manual flight, read the current tile and then the forward
       // corridor. Keep the nine-tile cap, including across longitude 180°.
-      const current=streetWindow(f.lat,f.lon),next=streetWindow(p.lat,p.lon);
+      const current=streetWindow(f.lat,f.lon,z),next=streetWindow(p.lat,p.lon,z);
       const order=here===ahead?next:target
         ?[...next.slice(0,1),...current.slice(0,1),...current.filter(t=>streamedRegions.has(t.key)).slice(0,2),...next]
         :[...current.slice(0,1),...next.slice(0,1),...current,...next];

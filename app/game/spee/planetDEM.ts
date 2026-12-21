@@ -170,7 +170,7 @@ function rasterSampler(tiles:Map<number,Grid>,source:string,budgetBytes:number,i
     const sum = aa + bb + cc + dd;
     if (!sum) return null;
     const height = (aa*heights[i] + bb*heights[i+1] + cc*heights[i+stride] + dd*heights[i+stride+1]) / sum;
-    return {height,weight:smooth(confidence),resolutionM:grid.samplesPerDegree === 1200 ? 93 : 31,source};
+    return {height,weight:smooth(confidence),resolutionM:Math.round(111320/grid.samplesPerDegree),source};
   }
 
   function regional(lat:number, lon:number) {
@@ -293,7 +293,9 @@ function combine(hit:DemDetail|null,backup:DemDetail|null):DemDetail|null {
 
 function permanentAndOnline(lat:number,lon:number){
   const local=atlas.sample(lat,lon);
-  if(suppressed||!online.hasData()||local?.weight===1)return local;
+  if(suppressed||!online.hasData())return local;
+  if(online.isLocal())return combine(online.sample(lat,lon),local);
+  if(local?.weight===1)return local;
   return combine(local,online.sample(lat,lon));
 }
 

@@ -191,6 +191,7 @@ test('Hidden city cells retain their meshes, with bounded vertex preloading and 
   }
   for(let i=0;i<700;i++){draw(0);if(!city.stats.queued)break;}
   assert.equal(city.stats.queued,0);
+  assert.ok(city.stats.previews>0);
   const {resident,drawn,preloaded,built}=city.stats;
   assert.deepEqual([resident,drawn,preloaded],[3,1,1]);
   const groups=city.root.children[0].children;

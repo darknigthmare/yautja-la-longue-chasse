@@ -1,3 +1,6 @@
+import {disturbBiosphere,stepBiosphere} from './biosphere';
+import {clearOfGalleries,excavateGallery,validFloor,validGalleries} from './exoGalleries';
+import {GALLERY_WIDTH} from './gallery';
 import {V,mul,dot,unit,norm,clamp,starSystem,type StarNode} from './starCatalog';
 import {starLanding,type StarFlight} from './starflight';
 import {stepTraffic} from './starTraffic';
@@ -5,11 +8,11 @@ import {CUT_RADIUS,makeTerrain,rangeTo,rotateBody,surfaceFrame,surfacePoint,trav
 import type {Controls} from './simulation';
 import type {SpaceLog} from './space';
 
-export type {ExoDig} from './exoTerrain';
-export type ExoAction='land'|'interact'|'dig';
+export type {ExoDig,ExoGallery} from './exoTerrain';
+export type ExoAction='land'|'interact'|'dig'|'bore';
 type Skiff=ExoPoint&{heading:number};
 export type ExoSurface=Skiff&{
-  body:string;phase:'approach'|'flight'|'landed'|'foot'|'ascent';onFoot:boolean;
+  body:string;phase:'approach'|'flight'|'landed'|'foot'|'ascent';onFoot:boolean;underground?:boolean;
   pitch:number;altitude:number;floor:number;motion:number;alert:number;ship:Skiff|null;
 };
 export const DIG_LIMIT=128;
@@ -54,10 +57,19 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
   }
   if(e.body!==b.id)return false;
   f.warning='';
+  const terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);
+  const passage=e.onFoot&&terrain.passage(e,e.underground);
+  if(action==='bore'||action==='dig'&&passage){
+    const changed=excavateGallery(log,terrain,action==='dig');
+    if(changed&&!passage)disturbBiosphere(log,log.exoGalleries![log.exoGalleries!.length-1]);
+    return changed;
+  }
   if(action==='dig'){
     if(!e.onFoot||!e.ship)return block('Le forage se commande à pied.');
     const site=drillSite(e,b);
     if(rangeTo(site,e.ship,b.radius).distance<6+CUT_RADIUS)return block('Forage bloqué sous le train de pose.');
+    if(terrain.passages.some(g=>g.distance(site)<CUT_RADIUS+GALLERY_WIDTH))
+      return block('Forage bloqué à proximité de la galerie.');
     const cuts=log.exoDigs??=[];
     const previous=cuts.find(d=>d.body===b.id&&d.system===f.systemId&&rangeTo(site,d,b.radius).distance<.85);
     if(previous){
@@ -71,10 +83,12 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
     // targeting point was slightly offset from the original centre.
     e.floor=makeTerrain(b,cuts,f.systemId).sample(e);
     e.alert=6;
+    disturbBiosphere(log,site);
     f.warning='Forage effectué · '+(previous?.depth??2)+' m';
     return true;
   }
   if(e.onFoot&&e.ship){
+    if(passage)return block('Remontez la rampe avant d’embarquer.');
     if(action!=='interact'||rangeTo(e,e.ship,b.radius).distance>BOARD_RANGE)return block('Rejoignez la navette pour embarquer.');
     Object.assign(e,e.ship);
     e.floor=makeTerrain(b,log.exoDigs,f.systemId).sample(e);
@@ -97,6 +111,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
     return true;
   }
   if(e.altitude>LAND_HEIGHT)return block('Descendez à moins de 40 m du sol.');
+  if(!clearOfGalleries(terrain,e))return block('Galerie sous la zone de pose. Décalez la navette.');
   if(log.exoDigs?.some(d=>d.body===b.id&&d.system===f.systemId&&rangeTo(e,d,b.radius).distance<6+CUT_RADIUS))
     return block('Sol excavé sous le train. Décalez la navette.');
   e.phase='landed';e.pitch=0;e.altitude=0;e.motion=0;
@@ -142,16 +157,21 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
   const bearing=e.heading+Math.atan2(c.right,c.forward);
   const radius=b.radius+e.floor+e.altitude;
   let next=travel(e,bearing,e.motion*dt,radius);
-  const terrain=makeTerrain(b,log.exoDigs,f.systemId);
+  const terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);
   let ground=terrain.sample(next);
   if(e.onFoot){
     // A metre walked on a crater wall covers less horizontal distance.
     const ds=e.motion*dt;
-    e.motion*=ds/Math.hypot(ds,ground-e.floor);
+    const trial=terrain.step(e,next,e.underground);
+    if(!trial.allowed){e.motion=0;return;}
+    e.motion*=ds/Math.hypot(ds,trial.height-e.floor);
     next=travel(e,bearing,e.motion*dt,radius);
-    ground=terrain.sample(next);
+    const step=terrain.step(e,next,e.underground);
+    if(!step.allowed||e.ship&&rangeTo(next,e.ship,b.radius).distance<6){e.motion=0;return;}
+    ground=step.height;
+    if(step.underground)e.underground=true;
+    else delete e.underground;
   }
-  if(e.ship&&rangeTo(next,e.ship,b.radius).distance<6){e.motion=0;return;}
   e.floor=ground;e.lat=next.lat;e.lon=next.lon;e.heading=wrap(e.heading+next.turn);
 }
 
@@ -161,6 +181,7 @@ export function stepExo(log:SpaceLog,c:Controls,seconds:number){
     ![seconds,c.yaw,c.pitch,c.lift,c.right,c.forward].every(Number.isFinite))return;
   const duration=Math.min(60,seconds),steps=Math.ceil(duration*60);
   for(let i=0;i<steps&&log.exo;i++)tick(log,b,c,duration/steps);
+  if(log.exo)stepBiosphere(log,duration);
 }
 
 function finite(v:number,lo:number,hi:number){return Number.isFinite(v)&&v>=lo&&v<=hi;}
@@ -174,12 +195,13 @@ function validDig(d:ExoDig){
 export function validExo(log:SpaceLog):boolean{
   const digs=log.exoDigs,e=log.exo,f=log.interstellar;
   if(digs!==undefined&&(!Array.isArray(digs)||digs.length>DIG_LIMIT||!digs.every(validDig)))return false;
+  if(!validGalleries(log.exoGalleries))return false;
   if(e===undefined)return true;
   const b=f&&starLanding(f);
-  if(!b||!f||log.interior||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,12)||!point(e)||b.id!==e.body||
+  if(!b||!f||log.interior||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,e?.underground===undefined?12:13)||!point(e)||b.id!==e.body||
     !['approach','ascent','flight','landed','foot'].includes(e.phase)||!finite(e.heading,-pi,pi)||
     !finite(e.pitch,-1.28,1.26)||!finite(e.alert,0,6)||!finite(e.altitude,0,b.radius*2+1000)||
-    !finite(e.floor,-1000,1000)||Math.abs(makeTerrain(b,digs,f.systemId).sample(e)-e.floor)>.0001||
+    !finite(e.floor,-1000,1000)||!validFloor(log,b)||
     !finite(e.motion,0,e.onFoot?7.4:135000)||e.onFoot!==(e.phase==='foot'))return false;
   if(e.onFoot)return e.altitude===0&&!!e.ship&&record(e.ship,3)&&point(e.ship)&&
     finite(e.ship.heading,-pi,pi)&&rangeTo(e,e.ship,b.radius).distance>=6;

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {ExoGround,palette,type ExoChart} from './ExoGround';
+import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
 import {ExoHabitat} from './ExoHabitat';
 import {makeTerrain,rangeTo,travel,type ExoTerrain} from './exoTerrain';
 import {drillSite,surfaceOrbit,type ExoSurface} from './exoSurface';
@@ -62,6 +63,7 @@ export class ExoView{
   private readonly camera=new T.PerspectiveCamera(63,1,.08,48000);
   private readonly size=new T.Vector2();
   private readonly ground:ExoGround;
+  private readonly galleries=new ExoGalleryView();
   private readonly life=new ExoHabitat();
   private readonly craft=createShip();
   private readonly hunter=createHunter(true);
@@ -74,7 +76,7 @@ export class ExoView{
   private readonly sky:StarView;
   private readonly haze:ReturnType<typeof canopy>;
   private terrain?:ExoTerrain;
-  private revision=-1;
+  private revision='';
   private clearance=0;
   private touchdown=0;
 
@@ -85,6 +87,7 @@ export class ExoView{
     this.haze=canopy(noise);
     this.atmosphere.add(this.haze.mesh);
     this.scene.fog=this.fog;
+    this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.life.root,this.hunter,this.craft,this.sun,this.ambient,this.shadow,this.aim);
   }
 
@@ -115,9 +118,10 @@ export class ExoView{
     const h=this.clearance*(1-T.MathUtils.smoothstep(this.touchdown,0,1));
     const flying=!foot&&h>.01;
     const terrainFade=1-T.MathUtils.smoothstep(h,5100,11700);
-    const revision=log.exoDigs?.reduce((n,d)=>n+d.depth,0)??0;
+    const revision=(log.exoDigs?.reduce((n,d)=>n+d.depth,0)??0)+'|'+
+      (log.exoGalleries?.map(g=>g.sections+(g.blocked?'x':'')).join(',')??'');
     if(!this.terrain||this.revision!==revision){
-      this.terrain=makeTerrain(b,log.exoDigs,f.systemId);this.revision=revision;
+      this.terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);this.revision=revision;
     }
     const chart=terrainFade>0?this.ground.update(e,b,this.terrain,h):undefined;
     this.ground.mesh.visible=!!chart;
@@ -125,20 +129,26 @@ export class ExoView{
     soil.opacity=terrainFade;
     if(soil.transparent!==(terrainFade<1)){soil.transparent=terrainFade<1;soil.needsUpdate=true;}
     const pos=chart?.position(e)??new T.Vector3();
+    const at=foot&&this.terrain.passage(e,e.underground);
+    if(at)pos.y+=at.floor;
     const yaw=chart?.yaw(e,e.heading)??e.heading;
     const cameraTarget=pos.clone().add(new T.Vector3(0,h,0));
     const downward=T.MathUtils.smoothstep(Math.log10(h+1),1.2,5);
-    const pitch=T.MathUtils.clamp(e.pitch-(s.third?(foot?.32:.27):foot?.2:.12)-downward*1.04,-1.47,1.3);
-    const arm=s.third?(foot?4.7:23)*Math.max(1,.95/c.aspect):0;
+    const tilt=at?(at.open?.38:.13):s.third?(foot?.32:.27):foot?.2:.12;
+    const pitch=T.MathUtils.clamp(e.pitch-tilt-downward*1.04,-1.47,1.3);
+    const arm=s.third?at?3.05:(foot?4.7:23)*Math.max(1,.95/c.aspect):0;
     const reach=arm*Math.cos(pitch);
     c.rotation.set(pitch,-yaw,0,'YXZ');
     c.position.set(-Math.sin(yaw)*reach,(foot?(s.third?1.5:1.88):(s.third?2:2.55))-arm*Math.sin(pitch),
       Math.cos(yaw)*reach);
     if(foot&&s.third){
-      c.position.x+=Math.cos(yaw)*1.13;
-      c.position.z+=Math.sin(yaw)*1.13;
+      const shoulder=at?.64:1.13;
+      c.position.x+=Math.cos(yaw)*shoulder;
+      c.position.z+=Math.sin(yaw)*shoulder;
     }
-    if(chart&&s.third){
+    if(chart&&foot&&s.third&&this.terrain.passages.some(g=>g.distance(e)<reach+5)){
+      this.world.firstPerson=!galleryCamera(c.position,e,this.terrain,yaw);
+    }else if(chart&&s.third){
       const lookBehind=travel(e,e.heading+Math.PI,reach,b.radius);
       c.position.y=Math.max(c.position.y,chart.position(lookBehind).y-cameraTarget.y+.9);
     }
@@ -170,19 +180,20 @@ export class ExoView{
         this.craft.rotation.y=-(chart?.yaw(vehicle,vehicle.heading)??yaw);
         setShipFlying(this.craft,flying,foot,true,landingConfiguration(h),f.time*5);
       }
-      this.hunter.visible=foot&&s.third;
+      this.galleries.update(e,chart,pos);
+      this.hunter.visible=foot&&!this.world.firstPerson;
       if(this.hunter.visible){
         this.hunter.position.copy(pos);this.hunter.rotation.y=-yaw;
         animateHunter(this.hunter,f.time,e.motion>.05,false);
       }
-      this.shadow.visible=h<48&&(!foot||s.third);
+      this.shadow.visible=h<48&&(!foot||!this.world.firstPerson);
       this.shadow.position.copy(pos);this.shadow.position.y+=.074;
       this.shadow.scale.set(foot?.57:5.7,1,foot?.43:7);
       this.shadow.rotation.y=-yaw;
       this.shadow.material.opacity=.38*(1-h/48);
-      this.aim.visible=foot;
-      if(foot&&chart)this.target(e,b,chart);
-      if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time);
+      this.aim.visible=foot&&!at;
+      if(this.aim.visible&&chart)this.target(e,b,chart);
+      if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere);
       else this.life.root.visible=false;
       renderer.clearDepth();
       renderer.render(this.scene,c);

@@ -7,6 +7,7 @@ import { createOSM, hasOSM, nearestPad, OSM_LIMIT, RIVIERA_DISTRICTS, RIVIERA_ID
 import { createBridge } from './bridge.ts';
 import { createElevation } from './elevation.ts';
 import { geology } from './geology.ts';
+import {solarField,type SolarCut} from './solarExcavation.ts';
 import { hasBodyDEM } from './bodyDEM.ts';
 export { hasOSM, osmOrigin } from './osm.ts';
 
@@ -67,7 +68,7 @@ export function noise(x: number, z: number, seed: number) {
     mix(hash(i, j + 1, seed), hash(i + 1, j + 1, seed), u), ease(z - j));
 }
 
-export function createTerrain(site: Site) {
+export function createTerrain(site: Site, cuts?:readonly SolarCut[]) {
   let seed = 0;
   for (const c of site.id) seed = Math.imul(31, seed) + c.charCodeAt(0) | 0;
   const offworld=site.bodyId && site.bodyId!=='earth'?geology(site.bodyId,seed,hash,noise,site):null;
@@ -145,7 +146,7 @@ export function createTerrain(site: Site) {
     if(Number.isNaN(row[i]))row[i]=reliefAt(i*tileStep-tileRadius,j*tileStep-tileRadius);
     return row[i];
   }
-  function height(x: number, z: number): number {
+  function nativeHeight(x: number, z: number): number {
     if (Math.max(Math.abs(x), Math.abs(z)) >= tileRadius) return reliefAt(x, z);
     const u = (x + tileRadius) / tileStep, v = (z + tileRadius) / tileStep;
     const i = Math.min(n-2,Math.floor(u)), j = Math.min(n-2,Math.floor(v)), index = j * n + i;
@@ -155,6 +156,9 @@ export function createTerrain(site: Site) {
     return s + t <= 1 ? a + s * (b - a) + t * (c - a) : d + (1 - s) * (c - d) + (1 - t) * (b - d);
   }
 
+  const excavation=offworld?solarField(site,nativeHeight):null;
+  excavation?.set(cuts);
+  const height=excavation?.height??nativeHeight;
   const samples:Point[] = offworld?[[0,38],[36,48],[-34,56]].map(([x,z])=>({x,y:height(x,z),z})):[];
   const features: Feature[] = [];
   const buckets = new Map<number, Feature[]>();
@@ -210,7 +214,9 @@ export function createTerrain(site: Site) {
       // The widening approach keeps all three deposits mutually visible.
       if (Math.hypot(x,z)<18 || (Math.abs(x)<Math.min(44,Math.max(0,z-8)+7) && z>-8 && z<66)) return;
       const size=hash(i,j,seed+4)**2;
-      const radius=.32+1.68*size, y=height(x,z);
+      const radius=.32+1.68*size;
+      if(excavation?.near({x,z},radius,true))return;
+      const y=height(x,z);
       // Keep loose stones off steep cliff faces.
       if (Math.abs(height(x-radius,z)-height(x+radius,z))>radius ||
         Math.abs(height(x,z-radius)-height(x,z+radius))>radius) return;
@@ -241,14 +247,26 @@ export function createTerrain(site: Site) {
   }
   if(!streaming)allFeatures();
 
+  function setCuts(cuts?:readonly SolarCut[]){
+    if(!excavation?.set(cuts))return false;
+    // Remove excavated stones from both the render instances and the
+    // collision buckets. Rebuild only when a consumer needs them.
+    for(const sample of samples)sample.y=height(sample.x,sample.z);
+    features.length=0;
+    buckets.clear();
+    scattered=false;
+    if(!streaming)allFeatures();
+    return true;
+  }
   function ceiling(x:number,z:number,y:number,radius=.34) {
-    return bridge?.ceiling(x,z,y,radius)??Infinity;
+    return excavation?.ceiling(x,z,y)??bridge?.ceiling(x,z,y,radius)??Infinity;
   }
   function floor(x: number, z: number, y?:number) {
     if (bridge && y!==undefined) return Math.max(height(x,z),bridge.floor(x,z,y));
     if (city) return height(x,z);
     if (!offworld && inside({x, z, y: 0}, ledge)) return ledge.height;
-    let floorY = height(x, z);
+    let floorY = excavation?excavation.height(x,z,y):height(x,z);
+    if(excavation&&y!==undefined&&Number.isFinite(excavation.ceiling(x,z,y)))return floorY;
     // Use the same footprint during descent as on the approach to a stone.
     nearby(x, z, .34, f => {
       if (f.kind === "stone") floorY = Math.max(floorY, f.y + f.height);
@@ -260,7 +278,7 @@ export function createTerrain(site: Site) {
     const p = {x, y, z};
     if (![x, y, z].every(Number.isFinite) || Math.max(Math.abs(x), Math.abs(z)) > limit ||
       height(x,z) < seaLevel-.3 || waterAt?.(x,z) || intersects(p,.34,1.9)) return true;
-    if (bridge?.blocked(x,z,y)) return true;
+    if (excavation?.blocked(x,z,y)||bridge?.blocked(x,z,y)) return true;
     if (city) return !city.covers(x,z,.34) || city.wet(x,z,.34) || city.occupied(x,z,y,.34);
     if (offworld) return false;
     return shelter.some(b => inside(p, b, .34, 1.9)) || inside(p, ledge, 0, 0);
@@ -275,6 +293,7 @@ export function createTerrain(site: Site) {
     if (bridge && bridge.top(x,z,9)>-Infinity) return "Viaduc dans l’approche";
     if (intersects({...p, y: p.y - 5}, 9, 15)) return "Aire encombrée";
     if (offworld) {
+      if (excavation?.near(p,9)) return "Chantier d’extraction";
       if (samples.some(sample=>Math.hypot(x-sample.x,z-sample.z)<12)) return "Aire de prélèvement";
     } else if (city) {
       if (city.occupied(x,z,-Infinity,9) || beacon && Math.hypot(x-beacon.x,z-beacon.z)<9 ||
@@ -342,16 +361,17 @@ export function createTerrain(site: Site) {
     if (![from.x, from.y, from.z, target.x, target.y, target.z].every(Number.isFinite)
       || Math.max(Math.abs(from.x), Math.abs(from.z)) > limit) return false;
     if (bridge?.occludes(from,target)) return false;
-    const steps = Math.ceil(Math.hypot(target.x - from.x, target.z - from.z) / .16);
+    const vertical=excavation?.galleries.length?target.y-from.y:0;
+    const steps = Math.ceil(Math.hypot(target.x - from.x, target.z - from.z,vertical) / .16);
     for (let i = 0; i < steps; i++) {
       const t = i / steps;
       const p = {x: mix(from.x, target.x, t), y: mix(from.y, target.y, t), z: mix(from.z, target.z, t)};
-      if (p.y < height(p.x, p.z) || intersects(p, 0, 0)) return false;
+      if ((excavation?excavation.occludes(p.x,p.z,p.y):p.y < height(p.x, p.z)) || intersects(p, 0, 0)) return false;
       if (!offworld && (city ? city.occupied(p.x,p.z,p.y) : inside(p,ledge) || shelter.some(b=>inside(p,b)))) return false;
     }
     return true;
   }
-  return {seed, site, seaLevel, waterAt, kindAt, get features(){return allFeatures();}, height, floor, blocked, landing, animal, visible, visiblePoint,
+  return {seed, site, seaLevel, waterAt, kindAt, nativeHeight, excavation, setCuts, get features(){return allFeatures();}, height, floor, blocked, landing, animal, visible, visiblePoint,
     osm, city, pad, limit, elevation, clearance, tileRadius, tileStep, offworld, samples,
     districts:Object.freeze(districts),districtAt,bridge,ceiling,intersects,nearby};
 }

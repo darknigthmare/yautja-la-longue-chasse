@@ -1,6 +1,8 @@
 import * as T from 'three';
 import type { PlanetFrame } from './planetFrame.ts';
 import { tangent, GroundRing, type Chart } from './planetGrid.ts';
+import type {PlanetClouds} from './PlanetClouds.ts';
+import {updateSwell} from './planetOcean.ts';
 import { soilShader, type ShoreTile } from './planetSoil.ts';
 import { geoToECEF } from './geo.ts';
 import { portEdges } from './planetBanks.ts';
@@ -161,8 +163,8 @@ export class PlanetGround {
     this.root.add(this.quay,this.basin);
   }
 
-  constructor(day?:T.Texture,night?:T.Texture,shore?:ShoreTile) {
-    this.material=soilShader(this.cover.contacts,this.cover.center,day,night,shore);
+  constructor(day?:T.Texture,night?:T.Texture,shore?:ShoreTile,weather?:PlanetClouds['shared']) {
+    this.material=soilShader(this.cover.contacts,this.cover.center,day,night,shore,weather);
     this.root.name='Terre · relief WGS84';
     this.root.matrixAutoUpdate=false;
     this.root.add(this.cover.root);
@@ -207,6 +209,7 @@ export class PlanetGround {
     u.hasNight.value=Number(u.earthNight.value!==u.noiseMap.value && !!u.earthNight.value.image);
     u.heightScale.value=scale;
     u.clockTime.value=time;
+    updateSwell(u.swell.value,here.matrix,time);
     u.thermal.value=frame.thermal?1:0;
     u.fadeStart.value=fade;
     u.opacity.value=1-T.MathUtils.smoothstep(agl,55000,110000);

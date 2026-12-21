@@ -1,5 +1,8 @@
 import {satelliteShader,satelliteUniforms} from './globeDetail.ts';
 import * as T from 'three';
+import type {PlanetClouds} from './PlanetClouds.ts';
+import {cloudFunctions} from './planetWeather.ts';
+import {swellUniforms,oceanModes,oceanReflection} from './planetOcean.ts';
 
 export type ShoreTile={map:T.Texture;center:T.Vector2};
 
@@ -50,6 +53,11 @@ varying vec2 metric;
 varying vec4 palette,waterData;
 varying vec3 soil;
 varying vec2 dock;
+varying float cloudShade;
+uniform vec3 cloudSolar,dockCenter;
+uniform bool hasWeather;
+${cloudFunctions}
+${oceanModes}
 #include <fog_pars_vertex>
 void main(){
   float stepM=groundData.x;
@@ -66,6 +74,20 @@ void main(){
   waterData=mix(stream,coarseStream,blend);
   dock=mix(harbour.xy,harbour.zw,blend);
   metric=p.xz;
+  cloudShade=0.;
+  if(hasWeather){
+    vec3 surface=geo*vec3(1.,1.,.99664719);
+    cloudShade=overcast(surface,cloudSolar,dock.x,localCover);
+  }
+  // Bank and harbour geometry stays at chart level. Coincident ring
+  // vertices use world position, never the ring index, for phase and fade.
+  float wet=smoothstep(.35,6.8,-soil.x)*(1.-smoothstep(.0,.4,dock.y));
+  float reach=length(cameraPosition-world);
+  if(wet>.0&&reach<240.){
+    float sheltered=1.-.86*smoothstep(.0,.42,waterData.y);
+    if(dockCenter.z>0.)sheltered*=smoothstep(dockCenter.z,dockCenter.z+16.,length(metric-dockCenter.xy));
+    world.y+=wet*waveProfile(world.xz,vec2(0.)).z*sheltered*(1.-smoothstep(42.,240.,reach));
+  }
   vec4 mvPosition=viewMatrix*vec4(world,1.);
   gl_Position=projectionMatrix*mvPosition;
   #include <fog_vertex>
@@ -86,6 +108,10 @@ varying vec2 metric;
 varying vec4 palette,waterData;
 varying vec3 soil;
 varying vec2 dock;
+varying float cloudShade;
+uniform int weatherTier;
+${oceanModes}
+${oceanReflection}
 #include <fog_pars_fragment>
 void main(){
   vec3 view=cameraPosition-world;
@@ -146,11 +172,16 @@ void main(){
       lights=city*city*farMix*(1.-day);
     }
   }
-  if(satelliteFrame.w>.5&&reach>24.&&thermal<.5){
+  if(satelliteFrame.w>.5&&thermal<.5&&dry>0.){
     vec3 n=normalize(geo);
     vec2 uv=vec2(atan(n.y,n.x+1.e-10)*.15915494,asin(clamp(n.z,-1.,1.))*.31830989)+.5;
-    vec4 survey=satellitePatch(uv);
-    base=mix(base,survey.rgb,survey.a*dry*.93*smoothstep(24.,380.,reach));
+    vec4 survey=satelliteNear(uv,world);
+    // At walking height preserve real colours where close photographs
+    // resolve them. Coarser imagery contributes only at longer distances.
+    float texel=satelliteCurve.w;
+    float closeWeight=1.-smoothstep(.20,2.,texel);
+    float resolved=mix(smoothstep(2.*texel,35.*texel,reach),.96,closeWeight);
+    base=mix(base,survey.rgb,survey.a*dry*.93*resolved);
   }
   vec3 sum=vec3(0.);
   float detail=1.-farMix;
@@ -211,7 +242,7 @@ void main(){
     float diffuse=max(0.,dot(sunlight,normal));
     float bounce=.33+.24*normal.y;
     vec3 warm=mix(vec3(1.,.61,.38),vec3(1.,.99,.91),smoothstep(.0,.42,light));
-    sum=base*base*(vec3(.014,.025,.054)+day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94))+lights;
+    sum=base*base*(vec3(.014,.025,.054)+day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94*(1.-.59*cloudShade)))+lights;
     if(farMix>0.) {
       vec2 broad=metric/118000.;
       vec2 undulation=vec2(texture2D(noiseMap,broad).r,texture2D(noiseMap,twist*broad*.63).r);
@@ -251,20 +282,34 @@ void main(){
         b=mix(b,mix(a1,a0,1.-abs(2.*u-1.)),river);
       }
       vec2 ripple=a.gb-.5+(.49+river*.68)*(b.gb-.5);
-      wave=normalize(up+vec3(ripple.x,0.,ripple.y)*(.21-.1*inland)*detail);
+      vec3 swellSample=waveProfile(world.xz,fwidth(world.xz));
+      vec2 broadSlope=swellSample.xy*(1.-smoothstep(240.,830.,reach))*(1.-.8*inland);
+      vec2 gradient=ripple*(.23-.13*inland)-broadSlope;
+      wave=normalize(up+vec3(gradient.x,0.,gradient.y)*detail);
       water*=.81+.28*a.r+.12*b.r;
       float fringe=1.-smoothstep(.01,.27+surf,abs(shore));
       froth=smoothstep(.65,.89,.54*b.r+.46*a.a)*beach*(1.-.72*inland);
+      // Broken shallow fronts travel along signed distance towards the
+      // shoreline. Derivative filtering suppresses far-distance aliasing.
+      float coast=(1.-inland)*(1.-masonry)*(1.-smoothstep(1.,11.,abs(shore)));
+      float resolved=1.-smoothstep(.18,1.3,surf);
+      float phase=shore*1.22-t*1.91+2.7*a.r+.88*b.r;
+      float breaker=smoothstep(.53,.99,sin(phase)+.43*(b.r-.5));
+      float wash=smoothstep(.31,.77,.44*a.r+.24*b.r+.32*a.a);
+      froth+=coast*resolved*(.54*breaker+.26*fringe)*(.3+.70*wash);
       froth+=inland*fringe*(.05+.14*river)*smoothstep(.35,.71,a.r+b.r*.18);
     }
     if(hasMap>.5) water=mix(water,base,farMix*(.47-.39*inland));
     float fresnel=pow(1.-clamp(dot(view,wave),0.,1.),4.);
     vec3 reflected=reflect(-view,wave);
-    float glitter=pow(max(0.,dot(sunlight,reflected)),220.);
-    vec3 sky=mix(vec3(.48,.68,.82),vec3(.14,.34,.61),smoothstep(.0,.68,dot(reflected,up)));
+    float specular=clamp(dot(sunlight,reflected),0.,1.);
+    float glitter=pow(specular,220.)+.37*pow(specular,38.)+.8*pow(specular,680.);
+    vec3 sky=reflectSky(reflected,up,light);
     vec3 sea=mix(water*water,sky,.065-.035*inland+(.68+.06*inland)*fresnel);
     sea*=1.+gust*.34;
-    sea=(sea+vec3(.57,.74,.77)*froth+vec3(1.,.81,.58)*glitter*1.65)*(.025+day*.94);
+    vec3 sunTint=mix(vec3(1.,.42,.13),vec3(1.,.88,.69),smoothstep(.0,.34,light));
+    sea=(sea+vec3(.67,.81,.84)*min(1.,froth))*(1.-.29*cloudShade);
+    sea=(sea+sunTint*glitter*(1.-.85*cloudShade)*1.5)*(.025+day*.94);
     // Floating pack ice is a visual cover. Water remains non-landable.
     float polar=(1.-inland)*smoothstep(.963,.988,normalize(geo).z);
     if(polar>0.) {
@@ -286,10 +331,13 @@ void main(){
   #include <fog_fragment>
 }`;
 
-export function soilShader(contacts:T.Texture,center:T.Vector2,day?:T.Texture,night?:T.Texture,tile?:ShoreTile) {
+export function soilShader(contacts:T.Texture,center:T.Vector2,day?:T.Texture,night?:T.Texture,tile?:ShoreTile,weather?:PlanetClouds['shared']) {
   const noise=reliefNoise();
   const uniforms={
     ...T.UniformsUtils.clone(T.UniformsLib.fog),...satelliteUniforms,
+    ...weather??{weatherTier:{value:0},cloudSolar:{value:new T.Vector3()},cloudImage:{value:null},
+      cloudNoise:{value:null},cloudSpin:{value:new T.Vector2(1,0)},localCover:{value:0}},
+    hasWeather:{value:!!weather},swell:{value:swellUniforms()},
     earthBasis:{value:new T.Matrix4()},center:{value:new T.Vector2()},heightScale:{value:0},
     noiseMap:{value:noise},earthDay:{value:day??noise},earthNight:{value:night??noise},
     contacts:{value:contacts},coverCenter:{value:center},dockCenter:{value:new T.Vector3()},
