@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "hulls": [
+    {
+      "id": "classic-predator-spaceship",
+      "label": "Skiff classique",
+      "dimensions": { "length": 12, "beam": 7.4, "height": 3.6 },
+      "silhouette": {
+        "sections": [
+          { "z": -7, "halfWidth": 0.2, "top": 0.12, "bottom": -0.18 },
+          { "z": -5.5, "halfWidth": 0.85, "top": 0.58, "bottom": -0.62 },
+          { "z": -4, "halfWidth": 1.3, "top": 1.05, "bottom": -1.1 },
+          { "z": -2, "halfWidth": 1.7, "top": 1.6, "bottom": -1.48 },
+          { "z": 0, "halfWidth": 1.95, "top": 1.8, "bottom": -1.62 },
+          { "z": 1, "halfWidth": 2.28, "top": 1.66, "bottom": -1.7 },
+          { "z": 2.45, "halfWidth": 3.7, "top": 1.5, "bottom": -1.8 },
+          { "z": 3.3, "halfWidth": 2.35, "top": 1.32, "bottom": -1.4 },
+          { "z": 5, "halfWidth": 2, "top": 1.05, "bottom": -1.05 }
+        ],
+        "features": ["tapered-fuselage", "segmented-plates", "ribbed-spine", "downturned-blade-wings", "twin-aft-thrusters", "amber-lights"]
+      },
+      "palette": { "hull": "#373b40", "plate": "#93633e", "trim": "#c5955f", "glow": "#ffad32", "thruster": "#a6deff" },
+      "anchors": {
+        "aftHatch": { "x": 0, "y": -0.1, "z": 4.9 },
+        "ramp": { "x": 0, "y": -1, "z": 5 },
+        "pilotSeat": { "x": 0, "y": -0.6, "z": -2.1 },
+        "pilotEye": { "x": 0, "y": 0.62, "z": -2.28 },
+        "cockpitViewport": { "x": 0, "y": 0.64, "z": -4.35 },
+        "thrusters": [
+          { "x": -1.45, "y": 0.12, "z": 5 },
+          { "x": 1.45, "y": 0.12, "z": 5 }
+        ],
+        "landingPads": [
+          { "x": 0, "y": -1.8, "z": -3.1 },
+          { "x": -1.54, "y": -1.8, "z": 2.65 },
+          { "x": 1.54, "y": -1.8, "z": 2.65 }
+        ]
+      },
+      "cockpit": {
+        "seat": "single-tall",
+        "displays": ["#fa3024", "#ffb134"],
+        "props": ["holographic-consoles", "triangular-aim-projector", "yautja-glyphs"]
+      },
+      "interior": {
+        "theme": "classic",
+        "light": "#ffae52",
+        "wall": "curved-bronze-bulkheads",
+        "floor": "gunmetal-grating",
+        "props": ["aft-trophy-skulls", "bronze-console-frames"]
+      },
+      "flight": { "thrust": 1, "turn": 1, "drag": 1, "hover": 1, "mass": 1 },
+      "flightNote": "Le fuselage effilé et les deux moteurs équilibrés du skiff servent de référence."
+    },
+    {
+      "id": "wolf-ship",
+      "label": "Intercepteur de Wolf",
+      "dimensions": { "length": 8, "beam": 4.6, "height": 3.2 },
+      "silhouette": {
+        "sections": [
+          { "z": -4.4, "halfWidth": 0.55, "top": 0.36, "bottom": -0.32 },
+          { "z": -3.6, "halfWidth": 1.25, "top": 0.78, "bottom": -0.75 },
+          { "z": -2.6, "halfWidth": 1.12, "top": 0.95, "bottom": -0.85 },
+          { "z": -1, "halfWidth": 1.86, "top": 1.6, "bottom": -1.25 },
+          { "z": 0.6, "halfWidth": 2.3, "top": 1.45, "bottom": -1.6 },
+          { "z": 2.2, "halfWidth": 1.96, "top": 1.35, "bottom": -1.28 },
+          { "z": 3.6, "halfWidth": 1.28, "top": 1.28, "bottom": -1.12 }
+        ],
+        "features": ["compact-interceptor", "curved-nose-petals", "single-large-aft-thruster", "ventral-drop-pod-cradle"]
+      },
+      "palette": { "hull": "#21272d", "plate": "#424b54", "trim": "#86949f", "glow": "#76caff", "thruster": "#e0f7ff" },
+      "anchors": {
+        "aftHatch": { "x": 0, "y": -0.64, "z": 3.45 },
+        "ramp": { "x": 0, "y": -1.1, "z": 3.6 },
+        "pilotSeat": { "x": 0, "y": -0.62, "z": -1.1 },
+        "pilotEye": { "x": 0, "y": 0.54, "z": -1.25 },
+        "cockpitViewport": { "x": 0, "y": 0.58, "z": -2.5 },
+        "thrusters": [
+          { "x": 0, "y": 0.44, "z": 3.6 }
+        ],
+        "landingPads": [
+          { "x": 0, "y": -1.6, "z": -2 },
+          { "x": -1.5, "y": -1.6, "z": 1.85 },
+          { "x": 1.5, "y": -1.6, "z": 1.85 }
+        ],
+        "dropPodCradle": { "x": 0, "y": -1.52, "z": 0.6 }
+      },
+      "cockpit": {
+        "seat": "single-tall",
+        "displays": ["#88d8ff", "#e3f8ff"],
+        "props": ["close-set-military-panels", "yautja-glyphs"]
+      },
+      "interior": {
+        "theme": "wolf",
+        "light": "#92cfff",
+        "wall": "dark-armour-plates",
+        "floor": "blackened-steel",
+        "props": ["weapon-racks", "drop-pod-floor-hatch"]
+      },
+      "flight": { "thrust": 1.08, "turn": 1.2, "drag": 0.9, "hover": 0.92, "mass": 0.8 },
+      "flightNote": "La coque courte et légère vire vite ; sa grande tuyère privilégie la poussée axiale."
+    },
+    {
+      "id": "feral-spaceship",
+      "label": "Scarabée du Feral",
+      "dimensions": { "length": 10, "beam": 10.8, "height": 2.6 },
+      "silhouette": {
+        "sections": [
+          { "z": -5, "halfWidth": 1.45, "top": 0.35, "bottom": -0.56 },
+          { "z": -4, "halfWidth": 2.96, "top": 0.76, "bottom": -0.86 },
+          { "z": -2, "halfWidth": 4.55, "top": 1.12, "bottom": -1.18 },
+          { "z": 0, "halfWidth": 5.4, "top": 1.3, "bottom": -1.3 },
+          { "z": 2, "halfWidth": 4.55, "top": 1.12, "bottom": -1.18 },
+          { "z": 4, "halfWidth": 2.96, "top": 0.76, "bottom": -0.86 },
+          { "z": 5, "halfWidth": 1.45, "top": 0.35, "bottom": -0.56 }
+        ],
+        "features": ["flat-scarab", "ventral-carapace", "rotating-side-thrusters", "wingless", "aft-airlock", "bone-trim"]
+      },
+      "palette": { "hull": "#34261e", "plate": "#65442c", "trim": "#d6c196", "glow": "#ff650b", "thruster": "#ff9744" },
+      "anchors": {
+        "aftHatch": { "x": 0, "y": -0.08, "z": 4.9 },
+        "ramp": { "x": 0, "y": -0.56, "z": 5 },
+        "pilotSeat": { "x": 0, "y": -0.64, "z": -1.25 },
+        "pilotEye": { "x": 0, "y": 0.48, "z": -1.45 },
+        "cockpitViewport": { "x": 0, "y": 0.5, "z": -3.9 },
+        "thrusters": [
+          { "x": -5, "y": 0, "z": 0 },
+          { "x": 5, "y": 0, "z": 0 }
+        ],
+        "landingPads": [
+          { "x": -2.35, "y": -1.3, "z": -2 },
+          { "x": 2.35, "y": -1.3, "z": -2 },
+          { "x": -2.35, "y": -1.3, "z": 2 },
+          { "x": 2.35, "y": -1.3, "z": 2 }
+        ]
+      },
+      "cockpit": {
+        "seat": "single-tall",
+        "displays": ["#ff6e12", "#ffac46"],
+        "props": ["bone-inlaid-controls", "rotor-levers"]
+      },
+      "interior": {
+        "theme": "feral",
+        "light": "#ff5f08",
+        "wall": "engraved-dark-bronze",
+        "floor": "overlapping-bronze-plates",
+        "props": ["engraved-wall-yautja-glyphs", "engraved-ceiling-yautja-glyphs", "bone-inlays", "bronze-trim"]
+      },
+      "flight": { "thrust": 0.86, "turn": 1.04, "drag": 1.14, "hover": 1.2, "mass": 1.06 },
+      "flightNote": "Les nacelles latérales pivotent pour stabiliser le vol stationnaire au détriment de la poussée avant."
+    },
+    {
+      "id": "kwei-ship",
+      "label": "Chasseur de Kwei",
+      "dimensions": { "length": 15, "beam": 12, "height": 5 },
+      "silhouette": {
+        "sections": [
+          { "z": -8, "halfWidth": 4.65, "top": 0.14, "bottom": -0.25 },
+          { "z": -6, "halfWidth": 5.35, "top": 0.5, "bottom": -0.66 },
+          { "z": -3, "halfWidth": 5.9, "top": 0.85, "bottom": -1.12 },
+          { "z": -1.2, "halfWidth": 6, "top": 1.55, "bottom": -1.74 },
+          { "z": 0, "halfWidth": 5.95, "top": 2.28, "bottom": -2.2 },
+          { "z": 2, "halfWidth": 5.65, "top": 2.5, "bottom": -2.5 },
+          { "z": 4.8, "halfWidth": 4.86, "top": 2.04, "bottom": -2.2 },
+          { "z": 7, "halfWidth": 3.6, "top": 1.52, "bottom": -1.6 }
+        ],
+        "features": ["open-u", "forward-prong-wings", "twin-aft-thrusters", "ventral-lift-rings"]
+      },
+      "palette": { "hull": "#282325", "plate": "#60483b", "trim": "#be8943", "glow": "#ff710e", "thruster": "#ffbd38" },
+      "anchors": {
+        "aftHatch": { "x": 0, "y": -0.38, "z": 6.85 },
+        "ramp": { "x": 0, "y": -1.55, "z": 7 },
+        "pilotSeat": { "x": 0, "y": -0.34, "z": 0.5 },
+        "pilotEye": { "x": 0, "y": 0.95, "z": 0.3 },
+        "cockpitViewport": { "x": 0, "y": 0.96, "z": -1.2 },
+        "thrusters": [
+          { "x": -2.55, "y": 0.15, "z": 7 },
+          { "x": 2.55, "y": 0.15, "z": 7 },
+          { "x": -3.6, "y": -2.5, "z": 2 },
+          { "x": 3.6, "y": -2.5, "z": 2 }
+        ],
+        "landingPads": [
+          { "x": -4.25, "y": -2.5, "z": -0.5 },
+          { "x": 4.25, "y": -2.5, "z": -0.5 },
+          { "x": -2.9, "y": -2.5, "z": 4.8 },
+          { "x": 2.9, "y": -2.5, "z": 4.8 }
+        ]
+      },
+      "cockpit": {
+        "seat": "command-chair",
+        "displays": ["#ff3638", "#419cff"],
+        "props": ["wide-angular-viewport", "holographic-screens", "yautja-glyphs"]
+      },
+      "interior": {
+        "theme": "kwei",
+        "light": "#ff791b",
+        "wall": "dark-ribbed-metal",
+        "floor": "bronze-edged-slab",
+        "props": ["high-ceiling-arches", "orange-control-nodes"]
+      },
+      "flight": { "thrust": 1.2, "turn": 0.86, "drag": 1.08, "hover": 1.1, "mass": 1.18 },
+      "flightNote": "Les deux moteurs arrière poussent fort, mais les longues pointes alourdissent les virages."
+    }
+  ]
+}
