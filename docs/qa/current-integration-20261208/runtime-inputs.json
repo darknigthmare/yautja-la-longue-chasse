@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9341,
-  "bytes": 3621480795,
+  "files": 9342,
+  "bytes": 3621492551,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -10752,6 +10752,11 @@
       "path": "app/game/sound.ts",
       "bytes": 57115,
       "sha256": "709377aafc9c067a56c5765b59297a88e386c57a14f44a6d40c14560b795c56f"
+    },
+    {
+      "path": "app/game/spee/adapters/base/readOnlyA03.ts",
+      "bytes": 11756,
+      "sha256": "c13e96f83641525dbd1764bb56cdbc1361ebb2190b90b9416e64fa978585125d"
     },
     {
       "path": "app/game/spee/core/entryA02.ts",
