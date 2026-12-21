@@ -2478,8 +2478,10 @@ function solvePlayerRigFrame(
     facing: player.facing,
     speed: player.velocityX,
     verticalVelocity: player.velocityY,
-    aimAngle: casterMotion ? casterMotion.active ? player.aimAngle : casterMotion.aimAngle
-      : player.aiming ? player.aimAngle : undefined,
+    // Outside aiming the shoulder cannon returns to rest, as on main; the
+    // servo motion only steers it while the hunter actually aims.
+    aimAngle: !player.aiming ? undefined
+      : casterMotion && !casterMotion.active ? casterMotion.aimAngle : player.aimAngle,
     handAimAngle,
     wristAimAngle,
     recoil: casterMotion?.recoil ?? hunterWeaponRecoilV285(player),
@@ -14368,7 +14370,7 @@ function playerWeapon(
   const nativeBowMuzzle = weapon.id === "yautja-bow" && !!producedArsenalVisualFor(appearance ?? {}, weapon.id)?.muzzle;
   const independentShoulder = weapon.id !== "plasma-caster" && player.casterMotionV1 &&
     producedArsenalVisualFor(appearance ?? {}, weapon.id)?.registration.anchor === "shoulder-cannon";
-  const rigFrame = independentShoulder ? solveIndependentShoulderWeaponRigV1(state, player, appearance) : solvePlayerRigFrame(
+  const rigFrame = solvePlayerRigFrame(
     state,
     player,
     weapon.id === "yautja-bow" && !nativeBowMuzzle || ((hunterWeaponUsesHandAim(weapon.id) || profile.rangedPrimary) && player.aiming)
@@ -14376,12 +14378,18 @@ function playerWeapon(
     hunterModelUsesWristAimV275(weapon.id, appearance) ? wristCannonAimAngle(state) : undefined,
     appearance,
   );
-  const projectileOrigin = hunterWeaponProjectileOrigin(rigFrame, weapon.id,
-    player.aiming || hunterModelUsesWristAimV275(weapon.id, appearance) ? player.aimAngle : undefined, appearance)!;
+  const originAngle = player.aiming || hunterModelUsesWristAimV275(weapon.id, appearance) ? player.aimAngle : undefined;
+  // A second shoulder weapon fires from its own independent mount (#330).
+  const projectileOrigin = independentShoulder
+    ? hunterWeaponProjectileOrigin(solveIndependentShoulderWeaponRigV1(state, player, appearance), weapon.id, originAngle, appearance)!
+    : hunterWeaponProjectileOrigin(rigFrame, weapon.id, originAngle, appearance)!;
   recordHunterMuzzleFlashV258(state, state.elapsed, weapon.id, modelId);
-  // Lock assists the desired servo angle in updateAimState. A shot always
-  // follows the current cannon axis, including its finite tracking movement.
-  const angle = player.aimAngle;
+  const plasmaLock = weapon.id === "plasma-caster" && player.aiming && player.maskOn
+    ? state.plasmaLock
+    : null;
+  const angle = plasmaLock?.progress === 1
+    ? Math.atan2(plasmaLock.point.y - projectileOrigin.y, plasmaLock.point.x - projectileOrigin.x)
+    : player.aimAngle;
   for (let burstIndex = 0; burstIndex < profile.burstCount; burstIndex += 1) state.projectiles.push({
     id: state.nextProjectileId++,
     x: projectileOrigin.x,

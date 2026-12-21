@@ -105,7 +105,7 @@ test("climbing, field work and treatment retract and interrupt the caster; missi
   }
 });
 
-test("a locked target cannot snap a shot away from the finite-speed barrel orientation", () => {
+test("the drawn cannon turns at servo speed while a completed lock still sends the shot to its point", () => {
   const f = fixture("wolf-plasma-caster-avpr"); f.aim(.1);
   f.state.player.casterMotionV1 = { deployment: 1, recoil: 0, aimAngle: 0, facing: 1, active: true };
   f.input.pointerScreen = { x: 1950 - f.state.cameraX, y: 210 - f.state.cameraY };
@@ -113,13 +113,15 @@ test("a locked target cannot snap a shot away from the finite-speed barrel orien
   const angle = f.state.player.casterMotionV1.aimAngle;
   assert.ok(angle < 0 && Math.abs(angle) <= api.HUNT_CASTER_MOTION_V1.turnRadiansPerSecond / 120 + 1e-8,
     "the cannon can only move through its allowed servo arc this frame");
+  // Main's lock contract: a completed lock with the mask worn fires at the
+  // locked point from the real mouth (user decision for the #330 reprise).
+  f.state.player.maskOn = true;
   f.state.plasmaLock = { targetId: "tracked-prey", progress: 1, point: { x: 1880, y: 120 } };
   f.fire(); const shot = f.state.projectiles[0]; assert.ok(shot);
-  near(Math.atan2(shot.velocityY, shot.velocityX), angle, "emission follows the barrel while tracking");
   const frame = api.solvePlayerRigFrame(f.state, f.state.player, undefined, undefined, f.appearance);
-  nearPoint(shot, api.hunterWeaponProjectileOrigin(frame, "plasma-caster", angle, f.appearance), "tracking mouth");
-  assert.ok(Math.abs(Math.atan2(f.state.plasmaLock.point.y - shot.y, f.state.plasmaLock.point.x - shot.x) - angle) > .3,
-    "the outstanding lock correction was not applied invisibly to the projectile");
+  nearPoint(shot, api.hunterWeaponProjectileOrigin(frame, "plasma-caster", f.state.player.aimAngle, f.appearance), "real mouth");
+  near(Math.atan2(shot.velocityY, shot.velocityX),
+    Math.atan2(f.state.plasmaLock.point.y - shot.y, f.state.plasmaLock.point.x - shot.x), "the completed lock aims the shot");
 });
 
 test("a wall between the shoulder and the real mouth refuses emission without consuming resources", () => {
