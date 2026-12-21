@@ -82,7 +82,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check types in the actual integrations and lab
         env:
-          NODE_OPTIONS: --max-old-space-size=4096
+          NODE_OPTIONS: --max-old-space-size=6144
         run: node node_modules/typescript/bin/tsc --project tsconfig.jh87-appearance-v5.json --pretty false
       - name: Verify shared choices, renderer routing, skins, drafts and fit contracts
         env:
