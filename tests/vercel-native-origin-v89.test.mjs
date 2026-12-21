@@ -23,7 +23,7 @@ test('every script actually invoked by the Vercel build is retained by its deplo
  const paths=[
   'scripts/build-production-v94.mjs',
   ...productionBuildStepsV94(project,path.join(project,'node_modules/next/dist/bin/next'))
-   .filter(step=>step.id!=='next').map(step=>path.relative(project,step.args[0]).split(path.sep).join('/')),
+   .filter(step=>!['next','typegen','typecheck'].includes(step.id)).map(step=>path.relative(project,step.args[0]).split(path.sep).join('/')),
  ];
  assert(paths.includes('scripts/vercel-native-origin-v89.mjs'));
  for(const script of paths){
