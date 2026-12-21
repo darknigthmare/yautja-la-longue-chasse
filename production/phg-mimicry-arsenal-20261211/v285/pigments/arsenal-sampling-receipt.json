@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "method": "opaque-pixel-weighted-clusters-v2",
-  "sourceCatalogueSha256": "df92998cabea14544341d6a8c7043ac73f2179519284a287896e7511ff6a45dd",
+  "sourceCatalogueSha256": "fe119cab9d23d910307b4b8ad2697f6d862a11c295492ff37221d3021095ba0a",
   "inputSha256": {
-    "app/game/data/producedArsenal.json": "df92998cabea14544341d6a8c7043ac73f2179519284a287896e7511ff6a45dd",
+    "app/game/data/producedArsenal.json": "fe119cab9d23d910307b4b8ad2697f6d862a11c295492ff37221d3021095ba0a",
     "app/game/data/spidermanSkinnerArsenalV1.json": "6bc13034ba3596278080c0f17cc0038d28ec72ad35d635610407d3e61ca18032"
   },
   "sourceLabelCatalogueSha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24",

@@ -102,7 +102,7 @@ jobs:
         run: npm run typecheck
       - name: Strict lint
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/BuriedCradleReturnPanel.tsx app/game/ClanShipOperationsPanel.tsx
           app/game/ClanShipCrewDialogue.tsx app/game/ClanShipHuntConversation.tsx
           app/game/systems/clanShipDialogue.ts app/game/systems/clanShipHuntDialogue.ts

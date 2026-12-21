@@ -281,7 +281,7 @@ jobs:
           npm run typecheck
       - name: Strict lint of changed presentation, registry, test and QA sources
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/GameClient.tsx app/game/HomeworldHub.tsx
           app/game/HomeworldPassageV67.tsx app/game/HomeworldRegionV68.tsx
           app/game/environmentPropRegistry.ts

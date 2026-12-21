@@ -60,9 +60,9 @@ jobs:
       - name: Validate distinct film identities and no gameplay admission
         run: node --experimental-strip-types --test tests/alien-base-archive-v1.test.mjs tests/alien-base-hunters-v1.test.mjs
       - name: Typecheck
-        run: npx --no-install tsc --noEmit --incremental false
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit --incremental false
       - name: Lint affected components and tests
-        run: npx --no-install eslint app/game/AlienBaseArchiveV1.tsx app/game/alienBaseReferenceDataV1.ts app/game/alienBaseYautjaBindingsV1.ts app/game/EnemyBestiaryV8.tsx app/game/CatalogueHunterBrowser.tsx tests/alien-base-archive-v1.test.mjs tests/alien-base-hunters-v1.test.mjs tests/browser/alien-base-archive-v1.fixture.tsx scripts/qa-alien-base-archive-v1.mjs
+        run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/AlienBaseArchiveV1.tsx app/game/alienBaseReferenceDataV1.ts app/game/alienBaseYautjaBindingsV1.ts app/game/EnemyBestiaryV8.tsx app/game/CatalogueHunterBrowser.tsx tests/alien-base-archive-v1.test.mjs tests/alien-base-hunters-v1.test.mjs tests/browser/alien-base-archive-v1.fixture.tsx scripts/qa-alien-base-archive-v1.mjs
       - name: Install Chromium
         run: npx --no-install playwright-core install --with-deps chromium
       - name: Inspect real bestiary and catalogue in Chromium

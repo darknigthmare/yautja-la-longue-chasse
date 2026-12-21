@@ -42,7 +42,7 @@
     "app/game/data/yautjaExpandedUniverseColorContinuation.json": "f268017bee1788f3d922b02c15eeb2d171f666d111edcd044b9adfa45c934234",
     "app/game/data/yautjaColorReferenceLinks.json": "09291fd5c81a6091c6e27e6b32d598a22e393057e8e1c04fa1eda4370c8a515a",
     "app/game/data/userHunterVariants.json": "aaf7c4756dfc21827b4f2c43cc0bb25f6949a005e5d4d87b13152d8cb6e5620e",
-    "app/game/data/producedArsenal.json": "df92998cabea14544341d6a8c7043ac73f2179519284a287896e7511ff6a45dd",
+    "app/game/data/producedArsenal.json": "fe119cab9d23d910307b4b8ad2697f6d862a11c295492ff37221d3021095ba0a",
     "app/game/hunterColorCatalog.ts": "83d9f561a71904d6c55924af707355cc790632cb93845234d766aa973117d24c",
     "app/game/hunterLore.ts": "777f726452ba1761355ab421cf2f7e30dc5ce2b7297c37f4cb63a02da7ae5d18",
     "app/game/hunterSkinTones.ts": "ce6af68185b0ac609340c9bfb685fcbb65aa5ea31a8bc357205f4d6c4e8e312d",
@@ -50,12 +50,12 @@
     "app/game/data/spidermanSkinnerArsenalV1.json": "6bc13034ba3596278080c0f17cc0038d28ec72ad35d635610407d3e61ca18032",
     "public/assets/comics/spiderman-skinner/manifest.json": "5080e7f9b0ec1149a7abee736621b8a3e04b05a94b3b605ecea3be808be8611a",
     "app/game/userHunterSourceRectV1.ts": "653f80a78520164676fcd59f94b1822c72692e7b92378e46aeac92f0d0684bc1",
-    "app/game/userHunterVariants.ts": "18921575c7ec500ccd202eb1fd95127a493288db71e1eed5edf8764cb0a1be8a",
-    "app/game/producedArsenal.ts": "b197110fe6c76fb84986caa5ffa9777aaffee777ccb179d51ca9692fc3851e86",
+    "app/game/userHunterVariants.ts": "63dcab22afc092703c6ec659ee3d231e699a19875b7126a859ab0847490d6fb2",
+    "app/game/producedArsenal.ts": "735da58737b3b1f6f6151873c9d1950ccdf7e0c11fbe348ba654027c3595c6df",
     "app/game/userHunterColors.ts": "3903388f41be839bd3da1471e8e55d125c98bf44712f798aca2de23faa59ac62",
     "production/yautja-colors-20261207/sampling-receipt.json": "78a1c0b027168d3c68ecfa2cf10200ca33abd8a8822c400f13b4d3adb70a7266",
-    "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json": "b98d369b71d173804227fcf593f3d72e75b0d4da7c3a502a19327c414982f814",
-    "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json": "79505ee7b7ec14aa3b8c91bd1299d4d9d9bd2bddf2cafa6d7c36f947586af9f6"
+    "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json": "5d06136c420d88d7dfda2ef7f64c0fad736e89122b3b9a868158d47b41ee77f0",
+    "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json": "6a65032f3986582260513ebf82bb7f3238bad16f9387d9bd8d5da63e0e7328ea"
   },
   "palettes": [
     {

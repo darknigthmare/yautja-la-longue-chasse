@@ -197,11 +197,17 @@ try{
   };
   const audioReady=async page=>{await awaitRecentIslesUpdateV272([page]);await page.waitForFunction(()=>window.__islesV1.remoteAudio().peers.some(p=>p.ready)&&window.__islesV1.remotePresentation().peers[0]?.view?.fresh);};
   // A remote roar can end within one slow SwiftShader frame (CI: active on one completed render,
-  // ended on the next ~1.1 s later), so a separate readback after this wait could see the voice
-  // already finished. The asserted face/audio state is the same snapshot that satisfied the wait;
-  // the predicate and the page's default bound are unchanged.
-  const voiceActive=async(page,cue)=>(await page.waitForFunction(cue=>{const q=window.__islesV1,audio=q.remoteAudio();
-    return audio.peers.some(p=>p.cue===cue&&p.age!==null)&&q.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.vocalCue===cue&&v.vocalAge!==null)?{face:q.face(),audio}:null;},cue)).jsonValue();
+  // ended on the next ~1.1 s later). A page poll runs at the start of the next frame, so on such
+  // frames it can miss the only image where the voice was active (run 50577192234: played and
+  // ended, never read). The same predicate is now read right after each completed render, through
+  // the bounded afterRender hook of the runtime observer, armed before the key press; the first
+  // snapshot that satisfies it is kept and returned. Predicate and the page's default bound unchanged.
+  const armVoiceActive=(page,cue)=>page.evaluate(cue=>{window.__qaVoiceActiveV277=null;const off=window.__islesRuntimeTraceV272.afterRender(()=>{
+    if(window.__qaVoiceActiveV277)return;const q=window.__islesV1,audio=q.remoteAudio();
+    if(audio.peers.some(p=>p.cue===cue&&p.age!==null)&&q.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.vocalCue===cue&&v.vocalAge!==null)){window.__qaVoiceActiveV277={face:q.face(),audio};off();}});
+    return off!==null;},cue);
+  const voiceActive=async(page,cue,armed)=>{assert.equal(await armed,true,'the render hook of the voice witness is armed before the press');
+    return (await page.waitForFunction(()=>window.__qaVoiceActiveV277)).jsonValue();};
   await join(a,'Classique cuivre');await join(b,'Feral turquoise');await focus(a);await focus(b);
   await waitPeer(a);await waitPeer(b);await settle();
   const identities=await Promise.all(pages.map(page=>page.evaluate(()=>({local:window.__islesV1.nativeAppearance(),remote:window.__islesV1.remotePresentation().peers[0].view.profile}))));
@@ -251,7 +257,7 @@ try{
   await key(a,'press','KeyC');check('optical cloak and per-piece spectral response belong to each observer');
   await key(b,'press','KeyO');await a.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.maskWorn===false));
   await shot(a,'10-native-bare-feral',(await peerB()).id);await audioReady(a);await audioReady(b);
-  await key(b,'press','Backslash');const aVoice=await voiceActive(a,'roar');
+  const aArmed=armVoiceActive(a,'roar');await aArmed;await key(b,'press','Backslash');const aVoice=await voiceActive(a,'roar',aArmed);
   assert.notEqual(aVoice.face.cue,'roar');assert.equal(aVoice.audio.active,1);
   check('a public roar from a complete client plays remotely and drives its native face',{audio:aVoice.audio});
   // Preserve the remote-only check, then let that first public roar finish naturally.
@@ -383,7 +389,7 @@ try{
   await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt===null);
   await key(a,'press','KeyL');await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt!==null);
   await shot(b,'14-local-ws-native-peer',(await peerA()).id);check('local WS carries admitted motion, mask and transient lens state',{maskCycle:{stowed:stowedMask,equipped:equippedMask}});
-  await audioReady(a);await audioReady(b);await key(a,'press','Backslash');const localVoice=await voiceActive(b,'roar');
+  await audioReady(a);await audioReady(b);const bArmed=armVoiceActive(b,'roar');await bArmed;await key(a,'press','Backslash');const localVoice=await voiceActive(b,'roar',bArmed);
   assert.notEqual(localVoice.face.cue,'roar');assert.equal(localVoice.audio.active,1);
   check('real local WS voice playback drives the native observer face',{audio:localVoice.audio});
   await key(a,'press','KeyC');await b.waitForFunction(()=>window.__islesV1.localRoom().view.players[0].cloaked);

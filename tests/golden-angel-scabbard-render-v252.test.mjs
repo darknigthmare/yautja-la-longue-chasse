@@ -37,6 +37,7 @@ const bundle = await build({
     export * from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/visionCanvas.ts";
     export * from "./app/game/hunterEquipmentColors.ts";
+    export * from "./app/game/hunterAssembliesV188.ts";
     export * from "./app/game/hunterNativeColorCanvas.ts";
     export * from "./app/game/huntFacePerformance.ts";
     export * from "./app/game/systems/medicompPresentationV270.ts";
@@ -80,7 +81,7 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 // path. An inactive carry still calls its native selector; admitted flaying
 // uses the V281 source anchors and solver rather than a legacy stand-in.
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS",
-  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112", "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "huntFieldWorkSourceV281", "drawHarvestedSkullInHandV270", "currentFieldTrophyVictoryV282", "externalCrossboltLoadedV282", "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
+  "externalHunterFrames", "huntCasterAssetBanksV1", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112", "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "huntFieldWorkSourceV281", "drawHarvestedSkullInHandV270", "currentFieldTrophyVictoryV282", "externalCrossboltLoadedV282", "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer",
   "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon", "drawHunterWristCannon",
   "drawHunterWeaponMechanisms", "hunterBackWristTentacleV266", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275",

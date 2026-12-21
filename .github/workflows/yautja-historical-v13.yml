@@ -115,7 +115,7 @@ jobs:
         run: npm run typecheck
       - name: Lint V13 modules and character panels
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/historicalCompanionDeadlinesV13.ts
           app/game/systems/temporalDepartureWarningV1.ts
           app/game/systems/historicalDepartureV1.ts

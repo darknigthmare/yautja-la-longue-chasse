@@ -101,7 +101,7 @@ jobs:
         run: npm run typecheck
       - name: Lint operational map UI and pure contracts
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/GalaxyMapPanel.tsx
           app/game/GalaxyOperationalRadarV4.tsx
           app/game/systems/galaxyOperationalRadarV4.ts

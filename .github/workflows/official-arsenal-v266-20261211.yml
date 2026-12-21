@@ -61,7 +61,7 @@
         },
         {
           "name": "Scoped lint",
-          "run": "npx eslint --max-warnings=0 app/game/hunterClanLeaderTentacleV266.ts app/game/hunterOfficialArsenalReferencesV266.ts app/game/hunterOfficialArsenalLinksV251.ts app/game/producedArsenal.ts app/game/HunterRigPreview.tsx app/game/hunterMountedCarry.ts app/game/homeworldTraversalAvatarV246.ts tests/hunter-clan-leader-right-v266.test.mjs tests/browser/official-arsenal-v266.fixture.tsx scripts/qa-official-arsenal-v266.mjs"
+          "run": "node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/hunterClanLeaderTentacleV266.ts app/game/hunterOfficialArsenalReferencesV266.ts app/game/hunterOfficialArsenalLinksV251.ts app/game/producedArsenal.ts app/game/HunterRigPreview.tsx app/game/hunterMountedCarry.ts app/game/homeworldTraversalAvatarV246.ts tests/hunter-clan-leader-right-v266.test.mjs tests/browser/official-arsenal-v266.fixture.tsx scripts/qa-official-arsenal-v266.mjs"
         },
         {
           "name": "Actual Forge wrists, eight anatomies and delayed seventh decoded image",

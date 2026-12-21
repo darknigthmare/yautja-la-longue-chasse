@@ -103,7 +103,7 @@ jobs:
         run: npm run typecheck
       - name: Lint updated files
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/biomaskProductionV24.ts
           app/game/systems/biomaskSourceReconciliationV241.ts
           app/dev/biomask-production-v24.tsx

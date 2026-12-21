@@ -159,12 +159,14 @@ function scenario(bodyId = 'planet-oseris-ii', routeId = 'low', index = 1, previ
     fresh.planetarySceneV1 = identity;
     game = api.restoreCheckpoint(fresh, decoded.checkpoint, 'resume');
     assert.equal(game.paused, true);
-    // The native serializer intentionally omits the visual dreadlock drive.
+    // The native serializer intentionally omits the visual dreadlock drive
+    // and the shoulder-cannon servo, which redeploys after a resume.
     // Compare every retained player field, including physics and consumables.
     const restoredView = plain({ player: api.captureCheckpoint(game, 'resume').player, elapsed: game.elapsed, objectives: [...game.completedObjectives],
       authoredRuntime: game.authoredRuntimeV1, insertion: game.insertion, phase: game.phase });
     const expectedView = structuredClone(before);
     delete expectedView.player.dreadDriveV1;
+    delete expectedView.player.casterMotionV1;
     assert.deepEqual(restoredView, expectedView,
       'fresh engine restores exact native position, health, energy, ammo, hold timer and observations');
     press('pause');
