@@ -69,8 +69,12 @@ test("legacy migration is deterministic, read-only and never requests randomness
     assert.deepEqual(first.appearanceIdentityV3, recolored.appearanceIdentityV3);
     assert.equal(first.profile.honor, 83);
     assert.deepEqual(first.appearance.piecesV146, api.normalizeHunterAppearanceV146(legacy.appearance).piecesV146);
+    // Another owner date is another campaign: its planetary clock belongs to
+    // the original owner, so main's ownership check must not see it here.
+    const otherOwner = { ...legacy };
+    delete otherOwner.planetaryClockV1;
     assert.notEqual(first.appearanceIdentityV3.actorInstanceId,
-      api.normalizeSave({ ...legacy, createdAt: "2026-12-11T09:00:01.000Z" }).appearanceIdentityV3.actorInstanceId);
+      api.normalizeSave({ ...otherOwner, createdAt: "2026-12-11T09:00:01.000Z" }).appearanceIdentityV3.actorInstanceId);
     const imported = api.parseSaveImport(api.exportSave(legacy));
     assert.ok(imported.save);
     assert.deepEqual(imported.save.appearanceIdentityV3, first.appearanceIdentityV3);
@@ -79,6 +83,22 @@ test("legacy migration is deterministic, read-only and never requests randomness
     if (cryptoDescriptor) Object.defineProperty(globalThis, "crypto", cryptoDescriptor);
     else delete globalThis.crypto;
   }
+});
+
+test("save V14 migrates a V13 campaign to its deterministic owner identity and keeps an existing one", () => {
+  assert.equal(api.defaultSave(OWNER).version, 14);
+  const v13 = fixture();
+  delete v13.appearanceIdentityV3;
+  v13.version = 13;
+  const migrated = api.normalizeSave(v13);
+  assert.equal(migrated.version, 14);
+  assert.deepEqual(migrated.appearanceIdentityV3, api.normalizeHunterAppearanceIdentityV3(undefined, OWNER));
+  assert.deepEqual(api.normalizeSave(v13).appearanceIdentityV3, migrated.appearanceIdentityV3, "the migration is repeatable");
+  const kept = fixture("kept");
+  const v13WithIdentity = { ...kept, version: 13 };
+  assert.deepEqual(api.normalizeSave(v13WithIdentity).appearanceIdentityV3, kept.appearanceIdentityV3);
+  assert.equal(api.normalizeSave({ ...kept, version: 15 }).appearanceIdentityV3.actorInstanceId === kept.appearanceIdentityV3.actorInstanceId, false,
+    "a save from a newer build is never reinterpreted as this campaign");
 });
 
 test("write, reload and portable import retain identity, exact local null overrides and the visual revision", () => {

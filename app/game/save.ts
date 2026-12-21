@@ -260,7 +260,7 @@ import type {
 // Storage schema and defaults
 // ---------------------------------------------------------------------------
 
-export const SAVE_VERSION = 13;
+export const SAVE_VERSION = 14;
 export const SAVE_STORAGE_KEY = "yautja-long-hunt.save";
 export { SAVE_MAX_SERIALIZED_BYTES } from './systems/campaignSaveLimitsV1';
 const SAVE_EXPORT_FORMAT = "yautja-long-hunt.save-export";
@@ -752,6 +752,18 @@ const SAVE_MIGRATIONS: Readonly<
   11: (input) => ({ ...input, version: 12 }),
   // Never auto-award archive studies or fabricate research evidence in legacy V12 saves.
   12: (input) => ({ ...input, version: 13 }),
+  // V14 gives every campaign one shared appearance identity. A V13 campaign
+  // receives the deterministic owner-based actor derived from its creation date,
+  // never a random one, so the same save always loads as the same hunter.
+  13: (input) => {
+    const ownerCreatedAt = typeof input.createdAt === "string" && !Number.isNaN(Date.parse(input.createdAt))
+      ? input.createdAt : null;
+    return ownerCreatedAt === null ? { ...input, version: 14 } : {
+      ...input,
+      version: 14,
+      appearanceIdentityV3: normalizeHunterAppearanceIdentityV3(input.appearanceIdentityV3, ownerCreatedAt),
+    };
+  },
 };
 
 function migrateSavePayload(value: unknown): UnknownRecord | null {
