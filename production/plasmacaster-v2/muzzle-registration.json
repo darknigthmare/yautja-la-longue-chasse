@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Inspected native mouth position of the Boar shoulder cannon carried forward from plasmacaster V1; Jungle keeps the mouth already measured by V258 on main. Additive metadata, no modification of historical masters or source catalogue snapshots.",
+  "muzzles": [
+    {
+      "assetId": "boar-removable-shoulder-cannon-neca",
+      "sourceSha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "muzzle": {
+        "x": 128,
+        "y": 313
+      }
+    }
+  ]
+}
