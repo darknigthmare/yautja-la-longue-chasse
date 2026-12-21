@@ -1,0 +1,456 @@
+{
+  "type": "FeatureCollection",
+  "name": "SPEE · Larvotto · Sous le viaduc",
+  "sources": {
+    "osm": "https://raw.githubusercontent.com/Project-OSRM/osrm-backend/c694f3e9cf8c389b7fe20fdc3740ca91aca91618/test/data/monaco.osm.pbf",
+    "osm_sha256": "36c0f0029ed838897322382611b67e8e5e7bcb07d5b17a25f3574dec54f1c23c",
+    "region_sha256": "35a8724c4ddad196afdc36772d22ecf4d143f338ff7963ca72c60caa5237bae1",
+    "relief": "SRTM3 v2.1 N43E007, EGM96, grille du jeu",
+    "archive_relief": "https://raw.githubusercontent.com/graphhopper/graphhopper/0259d12b51ec924f397cdcbf4d6f2f49cec6e562/core/files/N43E007.hgt.zip",
+    "origine_lon_lat": [
+      7.422074,
+      43.735143
+    ],
+    "hauteurs": "Mètres relatifs au sol du jeu au port Hercule. Profil du tablier, piles et accès simulés.",
+    "limites": "Instantané historique et géométrie de jeu. Impropre à la navigation réelle."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "aire",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Aire de pose",
+        "kind": "aire",
+        "niveau": "sol",
+        "sol_relatif_m": 40.16
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.42895125,
+          43.74012897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rampe",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Rampe du vaisseau",
+        "kind": "rampe",
+        "niveau": "sol",
+        "sol_relatif_m": 40.72
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.42895124,
+          43.74005697
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "balise-haute",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Relevé supérieur",
+        "kind": "balise",
+        "niveau": "tablier",
+        "sol_relatif_m": 24.31,
+        "ecart_vertical_m": 6.69,
+        "hauteur_libre_m": 5.84
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.42996931,
+          43.74106494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "balise-basse",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Relevé inférieur",
+        "kind": "balise",
+        "niveau": "sous le tablier",
+        "sol_relatif_m": 17.62,
+        "ecart_vertical_m": 6.69,
+        "hauteur_libre_m": 5.84
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.42996931,
+          43.74106494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sortie",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Zone de récupération",
+        "kind": "sortie",
+        "niveau": "sol",
+        "sol_relatif_m": 1.65
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.43106188,
+          43.74198289
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pile-1",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Pile 1",
+        "kind": "pile",
+        "niveau": "sol au tablier",
+        "sol_relatif_m": 16.28,
+        "rayon_m": 0.76,
+        "base_y_m": 15.83,
+        "sommet_y_m": 20.91
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.4299556,
+          43.7408487
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pile-2",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Pile 2",
+        "kind": "pile",
+        "niveau": "sol au tablier",
+        "sol_relatif_m": 19.84,
+        "rayon_m": 0.76,
+        "base_y_m": 19.39,
+        "sommet_y_m": 25.39
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.4299715,
+          43.741287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pile-3",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Pile 3",
+        "kind": "pile",
+        "niveau": "sol au tablier",
+        "sol_relatif_m": 23.07,
+        "rayon_m": 0.76,
+        "base_y_m": 22.62,
+        "sommet_y_m": 25.57
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.4299299,
+          43.7415674
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "axe-osm",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Boulevard du Larvotto",
+        "kind": "axe",
+        "niveau": "tablier",
+        "longueur_plan_m": 150.59,
+        "longueur_3d_m": 151.05,
+        "denivele_net_m": 5.9,
+        "profil_y_m": [
+          18.28,
+          20.36,
+          21.64,
+          25.3,
+          26.12,
+          26.3,
+          24.18
+        ],
+        "voie_osm": "w92627405.0",
+        "version_osm": 6,
+        "largeur_estimee_m": 8,
+        "epaisseur_simulee_m": 0.85
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.4299268,
+            43.740565
+          ],
+          [
+            7.4299402,
+            43.7407438
+          ],
+          [
+            7.4299556,
+            43.7408487
+          ],
+          [
+            7.4299739,
+            43.7411456
+          ],
+          [
+            7.4299715,
+            43.741287
+          ],
+          [
+            7.4299299,
+            43.7415674
+          ],
+          [
+            7.4298766,
+            43.7419154
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "marche-1",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Rampe → relevé supérieur",
+        "kind": "marche",
+        "niveau": "sol puis tablier",
+        "longueur_plan_m": 157.28,
+        "longueur_3d_m": 160.29,
+        "denivele_net_m": -16.4,
+        "profil_y_m": [
+          40.72,
+          39.35,
+          18.59,
+          18.28,
+          20.36,
+          21.64,
+          24.31
+        ],
+        "ordre": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.42895124,
+            43.74005697
+          ],
+          [
+            7.42914986,
+            43.74005696
+          ],
+          [
+            7.4299233,
+            43.74052492
+          ],
+          [
+            7.4299268,
+            43.740565
+          ],
+          [
+            7.4299402,
+            43.7407438
+          ],
+          [
+            7.4299556,
+            43.7408487
+          ],
+          [
+            7.42996931,
+            43.74106494
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "marche-2",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Relevé supérieur → relevé inférieur",
+        "kind": "marche",
+        "niveau": "tablier puis sol",
+        "longueur_plan_m": 222.71,
+        "longueur_3d_m": 223.71,
+        "denivele_net_m": -6.69,
+        "profil_y_m": [
+          24.31,
+          25.3,
+          26.12,
+          26.3,
+          24.18,
+          24.11,
+          23,
+          23.11,
+          22.08,
+          17.16,
+          14.43,
+          17.62
+        ],
+        "ordre": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.42996931,
+            43.74106494
+          ],
+          [
+            7.4299739,
+            43.7411456
+          ],
+          [
+            7.4299715,
+            43.741287
+          ],
+          [
+            7.4299299,
+            43.7415674
+          ],
+          [
+            7.4298766,
+            43.7419154
+          ],
+          [
+            7.42987011,
+            43.74195598
+          ],
+          [
+            7.42996942,
+            43.74195597
+          ],
+          [
+            7.42996942,
+            43.74189297
+          ],
+          [
+            7.43004389,
+            43.74184796
+          ],
+          [
+            7.43013073,
+            43.74135294
+          ],
+          [
+            7.43013069,
+            43.74106493
+          ],
+          [
+            7.42996931,
+            43.74106494
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "marche-3",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "date_osm": "2016-03-05T00:26:02Z",
+        "usage": "SPEE · simulation uniquement",
+        "name": "Relevé inférieur → récupération",
+        "kind": "marche",
+        "niveau": "sol",
+        "longueur_plan_m": 139.61,
+        "longueur_3d_m": 140.63,
+        "denivele_net_m": -15.97,
+        "profil_y_m": [
+          17.62,
+          14.43,
+          1.65
+        ],
+        "ordre": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.42996931,
+            43.74106494
+          ],
+          [
+            7.43013069,
+            43.74106493
+          ],
+          [
+            7.43106188,
+            43.74198289
+          ]
+        ]
+      }
+    }
+  ]
+}

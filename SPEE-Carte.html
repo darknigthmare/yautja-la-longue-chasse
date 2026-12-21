@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPEE 13 · Atlas de la Terre</title>
+<style>
+*{box-sizing:border-box}html{background:#041017;color:#f2fbff;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
+body{max-width:1512px;margin:auto;padding:clamp(16px,3vw,42px)}
+header,nav,.legend,.stats,.zoom,form,.row,#shortcuts,.wordmark,.brand{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin-bottom:22px;gap:18px;flex-wrap:wrap}
+.brand{gap:16px}.wordmark{font:600 11px/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.16em;color:#84e4d7}
+svg{width:53px;color:#75e8d8}h1{font-size:clamp(29px,3vw,42px);font-weight:550;letter-spacing:-.04em;margin:4px 0 0;line-height:1.13}
+h2{font-size:clamp(20px,2.2vw,30px);margin:2px 0;font-weight:550;line-height:1.14;letter-spacing:-.03em;overflow-wrap:anywhere}
+small,label,summary,.tag{font:600 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#78dfcd}
+button,select,input{font:inherit;color:#dcf6fc;background:#0b202b;border:1px solid #2d4d57;border-radius:4px;padding:9px 13px;min-height:42px}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#81e7d2}button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true]{color:#03141a;background:#83efd7;border-color:#83efd7;font-weight:650}nav{gap:4px;flex-wrap:wrap}
+:focus-visible{outline:2px solid #ffca7e;outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(266px,23vw,314px);gap:22px;align-items:start}
+.map{position:relative;background:#0a2335;outline:1px solid #355168;border-radius:5px}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none;border-radius:5px}
+#aim{position:absolute;width:18px;height:18px;border:2px solid #ffe590;border-radius:50%;box-shadow:0 0 0 2px #011321,inset 0 0 0 1px #011321;transform:translate(-50%,-50%);pointer-events:none}
+#aim::after{content:'';position:absolute;inset:5px;background:#ffe590;border-radius:50%;box-shadow:0 0 2px black}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#09202a;color:#83efd7;text-align:center;padding:20px}
+.zoom{gap:5px;flex-wrap:wrap}.zoom button{font-size:14px;min-width:42px;background:#0a1d27;padding:8px 11px}
+#zoom{min-width:52px;text-align:center;color:#8ce5dc;font:600 14px ui-monospace,monospace}
+.row{margin-top:15px;justify-content:space-between;flex-wrap:wrap}
+.legend{gap:6px 15px;flex-wrap:wrap;font-size:13px;color:#cae3e8}
+.legend span{display:flex;align-items:center;gap:6px}
+i{width:11px;height:11px;border:1px solid #ffffff50;display:inline-block;border-radius:2px}
+aside{background:#091c24;border-top:2px solid #74dfce;padding:18px;min-width:0}
+select{max-width:100%;width:100%;font-size:14px;margin:6px 0 20px}
+#readings{border-top:1px solid #284651;padding-top:16px}
+#pos{color:#ffdc9b;font:500 clamp(12px,1.1vw,15px) ui-monospace,monospace;display:block;margin:10px 0 12px}
+.stats{align-items:flex-start;justify-content:space-between;border-top:1px solid #284651;padding-top:12px}
+.stats output{display:block;font-variant-numeric:tabular-nums;font-size:20px;letter-spacing:-.025em}
+#extra,#hint,#tile{color:#b7d7e5;font-size:13px;margin:5px 0}
+#shortcuts{flex-wrap:wrap;gap:5px;margin-top:8px}
+#shortcuts button{padding:5px 9px;min-height:34px;font-size:13px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #284651;margin-top:16px;padding-top:14px}
+input{display:block;width:100%;min-width:0;padding:7px;margin-top:5px;font:14px/1.45 ui-monospace,monospace}
+#herd{margin-top:12px;padding:12px 14px;border:1px solid #33515b;background:#0a1e26;border-radius:6px}
+#herd summary{font-weight:550;color:#a0fff9}#herd select{width:auto;margin:8px 10px 0 0}
+#moment{display:block;margin:10px 0 0}#herd p{margin:4px 0 0}
+#story{color:#def6ff;font-size:15px}#huntKey span{font-weight:650}
+.timeline{display:flex;align-items:center;gap:14px}#play{min-width:76px;color:#90f2dd;font-size:14px;padding:5px 11px;min-height:36px}
+#stage{padding:0;accent-color:#86f6e5;cursor:ew-resize}#moment{font:13px ui-monospace,monospace;color:#ffcb84}
+form button{grid-column:span 2;color:#86e6d4;font-size:14px}
+p,footer{font-size:14px;color:#a8c7d2;margin:13px 0 0}
+footer{padding-top:16px;border-top:1px solid #284651;margin-top:20px}summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#97bcc7}
+.footnote{font-size:13px;max-width:100ch}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:14px}header{margin-bottom:16px}nav{width:100%}nav button{flex:auto}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}aside>section{min-width:0}
+#readings{padding-top:0;border-top:none}form{grid-column:span 2;display:flex;align-items:end;margin:0}form label{flex:1;min-width:0}
+.brand{gap:10px}svg{width:41px}}
+@media(max-width:600px){header{gap:14px}nav button{padding:7px 8px;font-size:13px}.row{margin-top:10px;gap:10px}
+.legend{font-size:11px;gap:4px 9px}.legend i{width:9px;height:9px}aside{display:flex;flex-direction:column;padding:14px;gap:12px}
+aside>section{width:100%}select{margin-bottom:0}form{padding-top:12px}form button{padding:7px 9px}#pos{font-size:14px}
+.wordmark{font-size:10px}.help{font-size:12px}.footnote{font-size:12px}.stats output{font-size:19px}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+<circle cx="30" cy="30" r="20"/><ellipse cx="30" cy="30" rx="30" ry="9" transform="rotate(-32 30 30)"/>
+<ellipse cx="30" cy="30" rx="9" ry="20" transform="rotate(-32 30 30)"/><circle cx="49" cy="13" r="3" fill="currentColor"/></svg>
+<div><div class="wordmark">S P E E　 /　 Exploration　 10</div><h1>Atlas de la Terre</h1></div></div>
+<nav aria-label="Couches"><button data-layer id="hydro" aria-pressed="true">Hydrographie</button><button data-layer id="cover" aria-pressed="false">Milieux</button><button data-layer id="height" aria-pressed="false">Relief et fonds marins</button></nav>
+</header>
+<main>
+<section>
+<div class="map"><canvas width="1440" height="720" tabindex="0" aria-label="Atlas de la Terre. Touche ou clique pour sonder, utilise les flèches pour déplacer le repère."></canvas><div id="aim"></div><div id="loading">Préparation de la carte locale…</div></div>
+<div class="row"><div class="zoom"><button id="home">Monde</button><button id="out" aria-label="Réduire">−</button><output id="zoom">×1</output><button id="in" aria-label="Agrandir">+</button></div><div class="legend" id="legend"></div></div>
+<div id="shortcuts" aria-label="Sauts vers les eaux intérieures"></div>
+<details id="herd"><summary>Faune · Deux migrations et une poursuite</summary>
+<select id="route" aria-label="Parcours animalier">
+<option value="finnmark">Finnmark · 28,19 km</option>
+<option value="alaska">Alaska · 25,46 km</option>
+<option value="hunt">Alaska · Poursuite du loup</option>
+</select>
+<select id="season" aria-label="Sens de migration"><option value="0">Avril · Vers le nord</option><option value="1">Septembre · Retour</option></select>
+<output for="stage" id="moment"></output><div class="timeline"><button id="play" aria-controls="stage">Lire</button><input type="range" min="0" max="99" step="1" value="12" id="stage" aria-label="Instant du trajet"></div>
+<p id="story" aria-live="polite"></p>
+<p id="trailKey">Déplace le curseur pour suivre le troupeau simulé en 2026. Quatre étapes de deux heures, sans les pauses. Les haltes sont en orange, le groupe en turquoise.</p>
+<p id="huntKey" hidden>Déplace le curseur seconde par seconde. <span style="color:#ff977b">Loup</span> · <span style="color:#a0fff9">Jeune renne</span> · <span style="color:#ffe590">Point de pose</span>. En jeu, pose-toi à ce repère, cap nord, puis regarde au sud. Les deux passages de mars 2026 sont simulés sans intervention.</p>
+</details>
+<p class="help">Clique ou touche pour sonder. Agrandis autour du repère, puis fais glisser la carte pour explorer. Les flèches déplacent le repère. Maj multiplie le pas par dix. Les touches + et − règlent le zoom.</p>
+</section>
+<aside>
+<section><label for="jump">Explorer les eaux</label><select id="jump"><option value="">Choisir un plan d’eau…</option></select></section>
+<section id="readings" aria-live="polite">
+<small id="land"></small><h2 id="name">Lecture du point…</h2><output id="pos"></output>
+<div class="stats"><div><label for="floor">Surface du jeu</label><output id="floor"></output></div><div><label for="dem">NOAA</label><output id="dem"></output></div></div>
+<div id="extra"></div><div id="tile"></div><div id="hint"></div></section>
+<form id="locate">
+<label>Latitude<input required type="number" step="any" min="-90" max="90" value="46.45" id="lat"></label>
+<label>Longitude<input required type="number" step="any" min="-180" max="180" value="6.45" id="lon"></label>
+<button type="submit">Rejoindre</button>
+</form>
+</aside>
+</main>
+<footer>
+<details><summary>Mesures, sources et licences</summary>
+<p>Les mesures correspondent à la position du repère. La vue mondiale utilise 1 036 800 sondes espacées de 0,25° (environ 28 km à l’équateur). Les agrandissements recalculent le terrain. En hydrographie, les rivières fines et les petits lacs sont épaissis pour rester visibles. Une touche très proche peut déplacer le repère sur leur tracé. Dans le plan de vol du jeu, utilise P pour reporter les deux coordonnées.</p>
+<p>Océan · 693 175　 Glaces · 148 177　 Montagne · 10 566　 Désert · 44 806　 Prairie · 76 053　 Forêt · 59 706　 Zone humide · 970　 Lac · 2 832　 Réservoir · 380　 Cours d’eau · 135</p>
+<p>La grille NOAA donne le relief et les profondeurs historiques. Les milieux, largeurs et niveaux simulés sont indicatifs. Une cote historique sous le niveau marin peut différer de la surface jouable. Usage ludique uniquement.</p>
+<pre>Lacs et réservoirs · Natural Earth 1:10M · Nathaniel V. Kelso, Tom Patterson, NACIS · Domaine public.
+Niveaux historiques, sélection et rapprochement SPEE · Wolfgang May, MONDIAL, Université de Göttingen. https://www.dbis.informatik.uni-goettingen.de/Mondial/ · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Cote de Smallwood · contributeurs de Wikipédia, Smallwood Reservoir. https://en.wikipedia.org/wiki/Smallwood_Reservoir
+Rivières et rivages · Natural Earth 1:10M · Domaine public.
+Couleurs dérivées de NASA Earth Observatory, Blue Marble Next Generation, mai 2004 via NASA World Wind.
+Ports · © OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/</pre>
+<pre id="credits"></pre>
+</details>
+</footer>
+<script>window.speeData=[]</script>
+<script src="Donnees/Terre-01.js"></script>
+<script src="Donnees/Terre-02.js"></script>
+<script src="Donnees/Terre-03.js"></script>
+<script src="Donnees/Terre-04.js"></script>
+<script src="Donnees/Terre-05.js"></script>
+<script>
+(async()=>{
+ try{
+   if(window.speeData.length!==5)throw Error('Archive incomplète');
+   const packed=Uint8Array.from(atob(window.speeData.join('')),c=>c.charCodeAt(0));
+   delete window.speeData;
+   const body=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
+   const buf=await new Response(body).arrayBuffer();
+   if(window.crypto?.subtle){
+     const hash=await crypto.subtle.digest('SHA-256',buf);
+     if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!=='154abd3dc601812b71852a31b39361805133539b011e81ba8ccf57e91e8f144f')throw Error('Fichier endommagé');
+   }
+   const script=document.createElement('script');
+   script.textContent=new TextDecoder().decode(buf);
+   document.body.appendChild(script);
+ }catch(e){
+   const msg=document.createElement('p');
+   msg.textContent='SPEE · Extrais toute l’archive avec le dossier Donnees puis ouvre le fichier dans un navigateur récent. '+e.message;
+   msg.style.cssText='position:fixed;inset:10%;color:white;background:#091724;padding:24px;z-index:10000';
+   document.body.appendChild(msg);
+ }
+})();
+</script></body></html>
