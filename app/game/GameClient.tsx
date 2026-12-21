@@ -9493,6 +9493,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 appearance={save.appearance}
                 loadout={save.loadout}
                 prostheticsVisualV1={hunterProstheticsVisualV1}
+                hullId={selectedShipId}
                 activeShipPaint={shipPaintForHullV15(save.shipAppearance, selectedShipId,
                   shipReceiptV161(save).receipt?.shipId === selectedShipId
                     ? shipReceiptV161(save).receipt?.instanceId : null)}
