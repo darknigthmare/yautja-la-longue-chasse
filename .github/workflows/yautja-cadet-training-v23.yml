@@ -133,7 +133,7 @@ jobs:
           node_modules/typescript/bin/tsc --noEmit --incremental false
       - name: Lint station, mentor, moving arena and owning reducer
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionTrainingV23.ts
           app/game/systems/companionMasteryV22.ts
           app/game/systems/cadetSparringV24.ts

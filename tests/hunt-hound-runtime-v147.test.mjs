@@ -55,6 +55,7 @@ export function restartGameForTest(game, mission, save, frozenHound) {
   let mimicryAudioV275 = makeMimicryAudioV275(), nativeDecisionNotifiedV13 = false;
   const attachNativeBoardingPersistenceV13 = () => undefined;
   const companionDeathCallbacksRefV4 = { current: { write: () => true } };
+  const assets = createEmptyHunterAssetBank();
   ${restartStatements}
   return game;
 }

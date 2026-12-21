@@ -834,7 +834,7 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         timeout-minutes: 8
         run: |
-          node_modules/.bin/eslint \
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js \
             app/game/save.ts \
             app/game/GameClient.tsx \
             app/game/ClanChroniclePanel.tsx \

@@ -47,6 +47,7 @@ const bundle = await build({ stdin: { contents: `
   import {hunterMuzzleFlashSampleV258} from './app/game/hunterMuzzleFlashV258';
   const companionRenderStatesV269=new WeakMap(),nativePredationRenderStateV3=new WeakMap();
   const hunterDeathVisionAtV269=new WeakMap(),externalHunterFrames=new WeakMap(),VIEW_WIDTH=1280;
+  const huntCasterAssetBanksV1=new WeakMap();
   function withHunterVisionSignalsV269(context,signals,paint){
     context.lastSignals=signals;return nativeVisionSignals(context,signals,paint);
   }

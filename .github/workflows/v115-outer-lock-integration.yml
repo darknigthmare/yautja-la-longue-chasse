@@ -47,8 +47,8 @@ jobs:
             tests/clan-war-v115-multitab-v148.test.mjs \
             tests/clan-war-operations-v115.test.mjs \
             tests/clan-war-four-modes-v{137,138,139,140,141,142,143,144,145,147}.test.mjs
-      - run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v146.json
-      - run: npx --no-install eslint app/game/ClanWarOperationsV115.tsx app/game/systems/clanWarOperationsV115.ts app/game/systems/clanWarOuterPaceV144.ts scripts/qa-outer-pace-browser.mjs
+      - run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v146.json
+      - run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx app/game/systems/clanWarOperationsV115.ts app/game/systems/clanWarOuterPaceV144.ts scripts/qa-outer-pace-browser.mjs
       - name: Fetch PR57 trees for source-verified test archives
         run: git fetch --no-tags --depth=1 --filter=blob:none origin f25cd7a33e04f789e7c6df231ccad9116a50b38c
       - name: Install Chromium

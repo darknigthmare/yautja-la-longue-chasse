@@ -186,5 +186,5 @@ jobs:
       - name: Lint bounded transport
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/cloudAccountRestV71.ts app/game/systems/cloudResponseV94.ts
