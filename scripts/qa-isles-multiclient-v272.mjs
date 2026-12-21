@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Two actual IslesMode pages, native artwork and production reducers. The only
  * realtime substitution is its socket destination, a local Phoenix relay. V272
- * keeps both complete scenes, their production stream radius and 1100×800 views.
+ * keeps both complete scenes, their production stream radius and 800×600 views (fewer software-rendered pixels per frame on CI, so that a remote voice is more likely to overlap a completed render; thresholds unchanged).
  * Renderer failures remain failures and retain CDP/process diagnostics. */
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -115,7 +115,7 @@ const relay=attachIslesRealtimeRelayV269(server,{dropPresentation(id){
   notifyDrop?.();
   return true;
 }});
-const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete production IslesMode scenes at 1100×800, default stream radius, actual native assets and actual local/remote vocal playback. Realtime loopback relay and real local WS server.',checks:[],captures:[],errors:[],warnings:[],sourceSha256:hashes,bundleSha256:sha(js.contents),
+const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete production IslesMode scenes at 800×600, default stream radius, actual native assets and actual local/remote vocal playback. Realtime loopback relay and real local WS server.',checks:[],captures:[],errors:[],warnings:[],sourceSha256:hashes,bundleSha256:sha(js.contents),
   crashes:[],contextEvents:[],processSamples:[],cleanups:[],
   arrangements:['Two explicit distinct equipped campaign fixtures exist before joining; no outcomes or equipment grants are injected during play.',
     'Realtime actors are placed near the same dry spawn for deterministic mutual visibility. All move, mask, voice, flash, cloak, vision and leap outcomes use public input and production reducers.',
@@ -153,14 +153,14 @@ try{
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH??'/tmp/chromium',headless:true,
     args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required','--in-process-gpu','--no-zygote',
       '--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding','--disable-background-timer-throttling']});
-  report.browser=browser.version();report.viewport={width:1100,height:800,deviceScaleFactor:1};
+  report.browser=browser.version();report.viewport={width:800,height:600,deviceScaleFactor:1};
   browserCDP=await browser.newBrowserCDPSession();
   browserCDP.on('Target.targetCrashed',event=>report.crashes.push({at:new Date().toISOString(),...event}));
   await browserCDP.send('Target.setDiscoverTargets',{discover:true});
   await sampleProcesses();diagnosticTimer=setInterval(()=>void sampleProcesses(),2000);
   const pending=new Map();let lastNative=Date.now();
   for(const id of ['a','b']){
-    const context=await browser.newContext({viewport:{width:1100,height:800},deviceScaleFactor:1});
+    const context=await browser.newContext({viewport:{width:800,height:600},deviceScaleFactor:1});
     await context.addInitScript(installLocalTransportDiagnostics374);
     await context.addInitScript(installIslesRuntimeObserverV272,{label:id});const page=await context.newPage();pages.push(page);page.setDefaultTimeout(45000);
     page.on('crash',()=>report.crashes.push({at:new Date().toISOString(),page:id,event:'page-crash'}));

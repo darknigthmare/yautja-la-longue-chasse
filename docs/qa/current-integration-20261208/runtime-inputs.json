@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9344,
-  "bytes": 3621533378,
+  "bytes": 3621553336,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -25,8 +25,8 @@
     },
     {
       "path": ".github/workflows/audit-v94.yml",
-      "bytes": 123950,
-      "sha256": "93c67b3874a52a7a6f90952892f37bfb42866d9bfe3ceada732b1ae753384d14"
+      "bytes": 123978,
+      "sha256": "e830334345e9676fa376403ed4b6539d375468195b04b465558aeabca1876f86"
     },
     {
       "path": ".github/workflows/badlands-prime-20261209.yml",
@@ -3530,8 +3530,8 @@
     },
     {
       "path": "app/game/IslesLevelDesignPlayMapV1.tsx",
-      "bytes": 4121,
-      "sha256": "67e835a993c116cbeab052c908737bbcef1110ae8f5e73cf15c7b6dbad74ffe5"
+      "bytes": 5002,
+      "sha256": "19b3c54a42e402848246233ec5230a1c7df13f6c4aace96850b5aab65598d6b2"
     },
     {
       "path": "app/game/IslesModeV1.module.css",
@@ -3540,8 +3540,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 657303,
-      "sha256": "d291769cdc5096af1b36152d3903778954eab53b2b3a58be3860fa0c60c3e7b2"
+      "bytes": 657375,
+      "sha256": "4ecdc20fdb005c512d10e1f937bb07f36034eea163d5ed521d9428f8a11bfba6"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -6695,8 +6695,8 @@
     },
     {
       "path": "app/game/data/islesBibleWorldV1.json",
-      "bytes": 119522,
-      "sha256": "1d22258fdf30aa299b06ae19c97d0babe5b339a8389afc7eae0f1229205f7952"
+      "bytes": 122008,
+      "sha256": "25d658703a2920b8f6d90f1be675b5e5d42ec31d6ec7c98317bf0d4b87b09d35"
     },
     {
       "path": "app/game/data/islesBossesV1.json",
@@ -6895,8 +6895,8 @@
     },
     {
       "path": "app/game/data/islesLevelDesignPlayMapV1.json",
-      "bytes": 4769,
-      "sha256": "0fca5864abc96e8043fb6517889c9ae6c4945d7f93523fb1fe223a920d64bed7"
+      "bytes": 5848,
+      "sha256": "53bfb68285dc0d4a44c69c5e7e7f07a41ce22c70517f42eee4cbcb60426e034c"
     },
     {
       "path": "app/game/data/islesLevelDesignPlayV1.json",
@@ -9695,13 +9695,13 @@
     },
     {
       "path": "app/game/isles/islesLevelDesignPlayHostV1.ts",
-      "bytes": 14464,
-      "sha256": "a3390477a593d79923093d94530e3cd3e7f607a35afd1186caa430562439c05c"
+      "bytes": 16254,
+      "sha256": "c1da5e8f99e9eccffa7ccbb03d48ff075935265d329c50bb11f8500a35e171b5"
     },
     {
       "path": "app/game/isles/islesLevelDesignPlayMapV1.ts",
-      "bytes": 13154,
-      "sha256": "11f6e112b8a5642c2f0a872cd086c64cefea1f7907115baecafc555c7459165b"
+      "bytes": 18599,
+      "sha256": "5e57cbbb1297327bce60126ac1f18f4f5c04bb4d14a8a6948209a6c21db809e2"
     },
     {
       "path": "app/game/isles/islesLevelDesignPlayV1.ts",
@@ -24360,8 +24360,8 @@
     },
     {
       "path": "next.config.ts",
-      "bytes": 1775,
-      "sha256": "be5bc895f6c2a839dbf502cdcc8741fbf23236ab65b06dfba9183105791b7b88"
+      "bytes": 2041,
+      "sha256": "302dd9c5eb1a3b09f3ecdbe779f18dffd86f40806cd785de03252a15684fc75f"
     },
     {
       "path": "package-lock.json",
@@ -39930,8 +39930,8 @@
     },
     {
       "path": "scripts/build-production-v94.mjs",
-      "bytes": 13237,
-      "sha256": "23b2cf2c8a3bf2db56b848a869d6e4add61da9432a16e9fbec38fdb7d9ffce5a"
+      "bytes": 16111,
+      "sha256": "567e200c2f657bba47536759a35b225902cf68279c95b6e8ece8d735306a715f"
     },
     {
       "path": "scripts/build-runtime-public-inputs-v112.mjs",
@@ -41210,8 +41210,8 @@
     },
     {
       "path": "scripts/qa-isles-multiclient-v272.mjs",
-      "bytes": 45190,
-      "sha256": "def26690a4ef04f9cc15ad0d1265bef6457bd7a7a9c9dd6be845c7f15b100b9e"
+      "bytes": 45326,
+      "sha256": "56d0ae22a6db6f91158c370ed0ff48a1fa64afc4b13976038b02b8041c1754c5"
     },
     {
       "path": "scripts/qa-isles-optics-upload-v275.mjs",
@@ -45985,8 +45985,8 @@
     },
     {
       "path": "tests/production-pipeline-v94.test.mjs",
-      "bytes": 28502,
-      "sha256": "07539f352ce2899bc97885ee3b4641d6fb988505b639d230d38ffe8ecbff9db4"
+      "bytes": 33403,
+      "sha256": "7b34f848661f41b12ec9e904201e4825dc79b639b55670050cc4399dc8e470c3"
     },
     {
       "path": "tests/quatza-rij.test.mjs",
