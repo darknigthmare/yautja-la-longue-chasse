@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9340,
-  "bytes": 3621471923,
+  "files": 9341,
+  "bytes": 3621480795,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -1035,8 +1035,8 @@
     },
     {
       "path": "app/game/CampaignFrontEnd.tsx",
-      "bytes": 13916,
-      "sha256": "90d3401242db309bbecb09f69c8c167653aef795b9d962891c0549be0f0c809f"
+      "bytes": 20789,
+      "sha256": "7a0480992ba82d93a6b5a0d35a3b45ea53a100b1071c74aab0253dd2b4a5113b"
     },
     {
       "path": "app/game/CampaignMainMenu.module.css",
@@ -1045,8 +1045,8 @@
     },
     {
       "path": "app/game/CampaignMainMenu.tsx",
-      "bytes": 54773,
-      "sha256": "42eccf3fef6bf639f7002d46913cb8cf12b664907db4ff3ab12bf856aa2b4f9d"
+      "bytes": 55337,
+      "sha256": "362b9ed2864702815d6c31d697a4ed74b574def80477734df8a89626861c2771"
     },
     {
       "path": "app/game/CampaignSignalV208.tsx",
@@ -10752,6 +10752,11 @@
       "path": "app/game/sound.ts",
       "bytes": 57115,
       "sha256": "709377aafc9c067a56c5765b59297a88e386c57a14f44a6d40c14560b795c56f"
+    },
+    {
+      "path": "app/game/spee/core/entryA02.ts",
+      "bytes": 1342,
+      "sha256": "b8a2e6485b78c16f66f2de70e4ef6983c47a8cea6f70952aa653a8a3320dd2de"
     },
     {
       "path": "app/game/spriteContact.ts",
@@ -24340,8 +24345,8 @@
     },
     {
       "path": "next.config.ts",
-      "bytes": 1775,
-      "sha256": "be5bc895f6c2a839dbf502cdcc8741fbf23236ab65b06dfba9183105791b7b88"
+      "bytes": 1868,
+      "sha256": "21600ec4d61fac1612e5cba1d8ec8d269281af0a3d37f5bd515ee21b9b351ebd"
     },
     {
       "path": "package-lock.json",
