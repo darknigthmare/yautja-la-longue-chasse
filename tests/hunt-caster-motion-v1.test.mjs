@@ -84,7 +84,7 @@ test("switching to a folded caster refuses a shot before spending energy, then e
   const shot = f.state.projectiles[0]; const frame = api.solvePlayerRigFrame(f.state, f.state.player, undefined, undefined, f.appearance);
   nearPoint(shot, api.hunterWeaponProjectileOrigin(frame, "plasma-caster", f.state.player.aimAngle, f.appearance), "rendered mouth");
   near(Math.atan2(shot.velocityY, shot.velocityX), f.state.player.aimAngle, "physical barrel axis");
-  assert.equal(shot.color, "#d743ab"); assert.equal(shot.coverGraceSeconds, 0);
+  assert.equal(shot.color, "#d743ab"); assert.equal(shot.coverGraceSeconds, 0.14); // same launch grace as every weapon (main)
   near(f.state.player.casterMotionV1.recoil, 1, "one emission pulse");
   const spent = f.state.player.energy; f.fire(); near(f.state.player.energy, spent, "cooldown cannot spend twice");
 });

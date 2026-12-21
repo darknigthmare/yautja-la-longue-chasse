@@ -14408,7 +14408,7 @@ function playerWeapon(
     weaponId: weapon.id,
     ...(modelId ? { weaponModelId: modelId } : {}),
     ...(burstIndex > 0 ? { launchDelaySeconds: burstIndex * profile.burstIntervalSeconds } : {}),
-    coverGraceSeconds: weapon.id === "plasma-caster" ? 0 : 0.14,
+    coverGraceSeconds: 0.14,
     launchGraceOriginV279: { ...projectileOrigin },
     weaponSlotIndex: slotIndex,
     maximumAmmo: weaponModelAmmunitionCapacity(weapon.id, modelId, weapon.ammo) ?? undefined,
