@@ -4,6 +4,9 @@ import { nativeAssetDestinationV1, readNativeAssetOriginV1 } from "./scripts/nat
 const nextConfig: NextConfig = {
   // Reduce Webpack string/buffer retention on the bounded production builder.
   experimental: { webpackMemoryOptimizations: true },
+  // scripts/build-production-v94.mjs runs the same `tsc` check as a separate blocking step after
+  // `next build`, with its own heap; only that pipeline sets this variable.
+  typescript: { ignoreBuildErrors: process.env.YAUTJA_TYPECHECK_V94 === "separate-step" },
   env: { NEXT_PUBLIC_YAUTJA_BUILD_ID: gameBuildIdentity() },
   // Independent local QA servers keep the compiled production build untouched.
   distDir: process.env.YAUTJA_NEXT_DIST_DIR || '.next',
