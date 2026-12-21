@@ -24,6 +24,11 @@ export function useState(initial) {
   return [slot.value,update=>{const next=typeof update==='function'?update(slot.value):update;
     if(!Object.is(next,slot.value)){slot.value=next;owner.changed=true;}}];
 }
+export function useId(){
+  const owner=active,index=owner.cursor++;
+  if(!(index in owner.slots)) owner.slots[index]={value:':forge-id-'+index+':'};
+  return owner.slots[index].value;
+}
 export function useMemo(create,deps){
   const owner=active,index=owner.cursor++,prior=owner.slots[index];
   if(!prior||!same(prior.deps,deps))owner.slots[index]={value:create(),deps};

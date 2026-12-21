@@ -103,7 +103,8 @@ test("the actual PIT drawing loop sends selected native skins to the compositor 
     assert.deepEqual(painted(records, bank.plan, "blades").colors, expected("field-patina"));
     assert.deepEqual(painted(records, bank.plan, "gear-netgun").colors, expected("tempered-steel"));
     assert.equal(painted(records, bank.plan, "gear-motion-sensor").colors, null);
-    assert.equal(painted(records, bank.plan, "body-torso").colors, null);
+    // Main's V264 skin continuity colors the body from its skin tone; no weapon skin may reach it.
+    assert.deepEqual(painted(records, bank.plan, "body-torso").colors, api.pieceZoneColorsV148(appearance, "skin"));
     assert.ok(context.calls.some(([name, source]) => name === "drawImage" && source.kind === "observed-painted-surface"),
       "the composed weapon surfaces reach the real screen draw calls");
   }

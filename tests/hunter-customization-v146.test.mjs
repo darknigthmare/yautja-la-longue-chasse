@@ -220,6 +220,6 @@ test("V146 renderers and campaign use the per-piece contract", () => {
   assert.match(departure, /const departure = captureHunterAppearanceForDepartureV3\(save, "campaign", normalizeHunterAppearanceV146\)/);
   assert.match(departure, /appearance: departure\.appearance/);
   assert.match(departure, /identity: departure\.identity/);
-  assert.match(client, /appearance=\{huntRuntimeSave\?\.appearance \?\? campaignAppearanceV146\(save\)\}/);
+  assert.match(client, /appearance=\{huntResumePayload\?\.biomaskAppearanceV2 \?\? huntRuntimeSave\?\.appearance \?\? campaignAppearanceV146\(activeMissionSave\)\}/);
   assert.match(client, /ClanPaletteContextV146\.Provider/);
 });
