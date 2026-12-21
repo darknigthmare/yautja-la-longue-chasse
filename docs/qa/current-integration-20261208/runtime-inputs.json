@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9356,
-  "bytes": 3621666949,
+  "files": 9358,
+  "bytes": 3621686321,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -6207,6 +6207,11 @@
       "path": "app/game/data/fieldSupplyArtV3.json",
       "bytes": 1401,
       "sha256": "74ef6c9747c3fc9ed22f51b6918bc5e03f1c3b87c472b1e34b947bdfaa5c8ea8"
+    },
+    {
+      "path": "app/game/data/flagshipHullsV1.json",
+      "bytes": 9066,
+      "sha256": "65a42b0cde312afded4f9e516daad73dbb79564792ecebdd302430d18f4ed19c"
     },
     {
       "path": "app/game/data/fpsEnemyFacingV1.json",
@@ -12807,6 +12812,11 @@
       "path": "app/game/systems/firstTracksSoloV66.ts",
       "bytes": 13900,
       "sha256": "12c0468b62dc9aac7edec31c9bbafd2d4a546aca4907d1ce76a4708db97d5cd2"
+    },
+    {
+      "path": "app/game/systems/flagshipHulls.ts",
+      "bytes": 10306,
+      "sha256": "b0b02480f1d370377be71f369be705c17dbed0dd4d6ff582efa516fa895d2c52"
     },
     {
       "path": "app/game/systems/galacticChronologyV1.ts",
