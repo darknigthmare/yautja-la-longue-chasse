@@ -8,7 +8,7 @@ import { nativeApprenticeQaV3 } from './helpers/apprentice-native-v3.mjs';
 import { apprenticeNativeFixtureV3 } from './fixtures/apprentice-native-v3/campaign.mjs';
 import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 
-const extra = ['systems/companionDeathV4', 'systems/companionDeathCampaignV4', 'systems/planetArrival',
+const extra = ['systems/hunterAppearanceIdentityV3', 'systems/companionDeathV4', 'systems/companionDeathCampaignV4', 'systems/planetArrival',
   'systems/activeHuntSave', 'systems/huntDepartureIdentityV5', 'systems/companionLoyaltyMasteryBridgeV26', 'systems/explorationProgress',
   'systems/galacticChronologyV1', 'systems/mimicrySaveReferencesV276', 'systems/playerProstheticsV1',
   'systems/clanShipOperations', 'systems/shipInsertionEnergy', 'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'biomaskCampaignBridgeV2', 'systems/biomaskIdentityV2', 'shipCatalogue'];
@@ -137,7 +137,7 @@ test('resuming a real casualty keeps the survivor field mastery, excludes the de
     assert.deepEqual(bridge.verifiedLoyaltyCombatForHuntV26(t.after, f.plan, f.shipId, session).fieldRecords, []);
   const modules = Object.assign({}, saves, triad, residence, campaign, load('app/game/systems/huntDepartureIdentityV5.ts'),
     ...['shipCatalogue', 'systems/playerProstheticsV1', 'systems/clanShipOperations', 'systems/shipInsertionEnergy',
-      'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'biomaskCampaignBridgeV2', 'systems/biomaskIdentityV2'].map(file => load(`app/game/${file}.ts`)));
+      'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'biomaskCampaignBridgeV2', 'systems/biomaskIdentityV2', 'systems/hunterAppearanceIdentityV3'].map(file => load(`app/game/${file}.ts`)));
   modules.isJsonObject = native('isJsonObject', {});
   const normalize = native('normalizeHuntConfiguration', modules);
   assert.ok(normalize(t.after, t.after.planetArrivalRun), 'actual resume gate accepts this ongoing expedition');
