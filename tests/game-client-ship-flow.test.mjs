@@ -60,6 +60,7 @@ const dependencies = await build({
     'export { activeSpaceRescuePresenceR1EF } from "./app/game/systems/spaceRescuePresenceR1EF.ts";',
     'export { companionDepartureOfferV29 } from "./app/game/systems/companionDepartureV29.ts";',
     'export { emptyCustomizationV146, outfitForModeV146 } from "./app/game/systems/hunterCustomizationV146.ts";',
+    'export { captureHunterAppearanceForDepartureV3, resolveHunterPresentationV3 } from "./app/game/systems/hunterAppearanceIdentityV3.ts";',
     'export { huntDepartureRunIdV5 } from "./app/game/systems/huntDepartureIdentityV5.ts";',
     'export { apprenticeTrialIntentForHuntV5, apprenticeTrialIntentForResumeV5, settleApprenticeTrialV5 } from "./app/game/systems/apprenticeTrialV5.ts";',
     'export { inspectApprenticeTrialIntentV5 } from "./app/game/systems/apprenticeTrialNativeV5.ts";',

@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/NASAWorldWind/WebWorldWind",
+  "acquired": "2026-12-20",
+  "copyright": "Copyright 2003-2006, 2009, 2017, 2020, 2022 United States Government, as represented by the Administrator of the National Aeronautics and Space Administration. All rights reserved.",
+  "licenseFile": "Apache-2.0.pdf",
+  "licensePath": "Apache License 2.0.pdf",
+  "licenseSha256": "b2ca63635b6cb2150785e1719f9157f8eb8b993f231fc4648e5101ef702e17b4",
+  "sources": [
+    {
+      "id": "blue-marble-200405",
+      "file": "blue-marble-200405.jpg",
+      "path": "images/BMNG_world.topo.bathy.200405.3.2048x1024.jpg",
+      "revision": "5ffe2dfc54ab4d744fc9e587af9639c9910db228",
+      "license": "Apache-2.0",
+      "attribution": "NASA Earth Observatory, Blue Marble Next Generation, May 2004 via NASA Web WorldWind",
+      "sha256": "7405c39a220bc37519474eba54625a0d1a02b6ad954895147c103a1bc8dd61fb",
+      "bbox": [-180, -90, 180, 90],
+      "crs": "OGC:CRS84",
+      "verticalDatum": "none",
+      "dimensions": [2048, 1024],
+      "resolutionM": 19567.879,
+      "redistribution": "allowed"
+    },
+    {
+      "id": "night-2012",
+      "file": "night-2012.png",
+      "path": "images/dnb_land_ocean_ice_2012.png",
+      "revision": "5ffe2dfc54ab4d744fc9e587af9639c9910db228",
+      "license": "Apache-2.0",
+      "attribution": "NASA Earth Observatory, Suomi NPP VIIRS, 2012 via NASA Web WorldWind",
+      "sha256": "c1893c1a97634f9d9dc45a62f83916c77cae742d5128551f8d7c4e4f5296ed36",
+      "bbox": [-180, -90, 180, 90],
+      "crs": "OGC:CRS84",
+      "verticalDatum": "none",
+      "dimensions": [2048, 1024],
+      "resolutionM": 19567.879,
+      "redistribution": "allowed"
+    },
+    {
+      "id": "stars",
+      "file": "stars.json",
+      "path": "images/stars.json",
+      "revision": "5ffe2dfc54ab4d744fc9e587af9639c9910db228",
+      "license": "Apache-2.0",
+      "attribution": "NASA Web WorldWind, stars.json, Johnson V and ICRS positions, epoch J1991.25",
+      "sha256": "105f30e461243b6a96be2856e0cced071e2b75007b73142ab7b17d741ef93ea8",
+      "bbox": [0, -90, 360, 90],
+      "crs": "ICRS",
+      "verticalDatum": "none",
+      "resolutionM": null,
+      "redistribution": "allowed"
+    }
+  ]
+}

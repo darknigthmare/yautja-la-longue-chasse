@@ -1,0 +1,166 @@
+import {useState,type ReactNode} from 'react';
+import panel from './PlanetDemPanel.module.css';
+import {streetCredits} from './planetStreets';
+import {StellarHud} from './ExpeditionAtlas';
+import {BayHud,BayButton} from './BayHud';
+import {SpaceSurveyHud} from './SpaceSurveyHud';
+import {BODIES,BODY,AU} from './solar';
+import {missionJD} from './simulation';
+import {cellCount} from './fieldKit';
+import {voyageInfo} from './voyage';
+import {spaceInfo} from './space';
+import type {Expedition,Frame} from './Expedition';
+import type {Action} from './simulation';
+import base from './SpeeMode.module.css';
+import css from './SpaceHud.module.css';
+
+type View={f:Frame;game:Expedition};
+const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
+const distance=(n:number)=>n>=AU*.1?(n/AU).toLocaleString('fr-FR',{maximumFractionDigits:4})+' ua':n<10000?Math.round(n)+' m':Math.round(n/1000).toLocaleString('fr-FR')+' km';
+const orders={manual:'Vol libre',brake:'Freinage',route:'Guidage',approach:'Approche terrestre',return:'Retour au sas',align:'Alignement',surface:'Descente'};
+
+export function Satellite({f,game}:View){
+  const d=f.detail;
+  if(d.local)return <button aria-pressed="true" data-spee-action="satellite" onClick={()=>game.detail(false)}
+    title="Désactiver les orthophotos locales">Photos locales · {d.loaded?'z'+d.zoom:d.files+' tuiles'}</button>;
+  return <button aria-pressed={d.online} data-spee-action="satellite" onClick={()=>game.detail(!d.online)}
+    title="Imagerie Sentinel-2 · Envoie les numéros de tuiles de la zone visible à EOX">
+    {d.online?d.loading?'EOX '+d.loaded+'/'+d.total:d.errors?'EOX · repli':d.loaded?'EOX · z'+d.zoom:'EOX · zoomer':'Satellite HD · en ligne'}
+  </button>;
+}
+
+export function ImageryPanel({game,f}:View){
+  const [message,setMessage]=useState('');
+  const d=f.detail;
+  return <details className={panel.panel}>
+    <summary data-imagery-mode={d.mode}>Photos aériennes · {d.local?d.files+' locales':d.online?'Sentinel-2':'Atlas intégré'}</summary>
+    <p data-marble-ready={d.marble.ready}>NASA · Blue Marble · Mai 2004 · Monde 21 600 × 10 800
+      {d.marble.ready?' · Détail actif':d.marble.loading?' · Lecture en cours':' · Zoom pour le détail'}</p>
+    <p>Charge tes orthophotos XYZ dans un dossier z/x/y.jpg ou sous forme de fichiers z-x-y.png. Niveaux 3 à 22, JPEG, PNG ou WebP, côtés de 256 ou 512 pixels. Conserve les droits et crédits du fournisseur.</p>
+    <p>Le lot local remplace la source en ligne. Les images restent sur l’appareil pour cette session.</p>
+    <div className={panel.tools}>
+      {[true,false].map(directory=><label key={String(directory)}>
+        {directory?'Dossier XYZ':'Fichiers XYZ'}
+        <input type="file" multiple accept=".jpg,.jpeg,.png,.webp" data-ortho-input={directory?'folder':'files'}
+          {...(directory?{webkitdirectory:''}:{})} onChange={event=>{
+            const input=event.currentTarget;
+            if(!input.files?.length)return;
+            try{game.localImages(input.files);setMessage('');}
+            catch(err){setMessage(err instanceof Error?err.message:'Lot illisible.');}
+            finally{input.value='';}
+          }}/>
+      </label>)}
+      {d.active&&<button onClick={()=>{game.detail(false);setMessage('');}}>Revenir à l’atlas intégré</button>}
+    </div>
+    {d.active&&<p data-imagery-source={d.mode}>{d.source} · {d.loaded} / {d.total} tuiles
+      {d.loaded>0&&d.metresPerPixel>0&&' · '+d.metresPerPixel.toLocaleString('fr-FR',{maximumFractionDigits:2})+' m/px'}
+      {d.fallback>0&&' · '+d.fallback+' tuiles de repli'}</p>}
+    {message&&<p role="alert">{message}</p>}
+  </details>;
+}
+
+export function ImageryCredit({detail}:{detail:Frame['detail']}){
+  if(detail.local)return <details className={css.credit}><summary>Orthophotos locales</summary>{detail.credit}</details>;
+  return <details className={css.credit}>
+    <summary>EOxCloudless · CC BY 4.0</summary>
+    <a target="_blank" rel="noreferrer" href="https://cloudless.eox.at/">EOxCloudless</a> by <a target="_blank" rel="noreferrer" href="https://eox.at/">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016) · <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br/>
+    <a target="_blank" rel="noreferrer" href="https://maps.eox.at/">Tuiles EOX</a> · reprojection et éclairage du jeu
+  </details>;
+}
+
+export function GroundScale({f}:{f:Frame}){
+  if(!f.groundPoint||f.altitude>80000||!f.metresPerPixel)return null;
+  const max=f.metresPerPixel*112,unit=10**Math.floor(Math.log10(max));
+  const size=unit*(max/unit>=5?5:max/unit>=2?2:1);
+  return <div className={css.rule} style={{width:size/f.metresPerPixel}}>{distance(size)}</div>;
+}
+
+export function GroundTools({f,game}:View){
+  const ground=f.groundPoint,streets=f.streets,online=streets.mode==='world';
+  if(!ground)return null;
+  const chart=f.s.phase==='space',locked=f.s.space?.order==='surface';
+  return <div className={css.survey}>
+    <div><button data-spee-action="inspect" onClick={()=>game.inspect()}>Zoom local</button><Satellite game={game} f={f}/></div>
+    <button data-spee-action="streets" aria-pressed={online} onClick={()=>game.streets(!online)}
+      title="OpenFreeMap reçoit les numéros de tuiles de la sélection et de la vue rapprochée">
+      {online?streets.unavailable?'OSM indisponible · désactiver':streets.loading?'Chargement OSM…':'OpenFreeMap · '+streets.loaded+' / 9':'Routes et bâtiments en ligne'}</button>
+    {online&&<small>{streetCredits}</small>}
+    <small data-spee-surface={ground.wet?'water':'land'}>{ground.name||(ground.wet?'Eau · survol':'Sol')} · {Math.round(ground.height).toLocaleString('fr-FR')} m
+      {f.detail.online?' · '+(f.detail.errors?'Imagerie partielle':f.detail.source):' · '+f.detail.source}</small>
+    {chart?<>{!locked&&<div>
+      <button data-spee-action="course" onClick={()=>game.course()}>Marquer le point</button>
+      {f.s.space?.skiff&&<button data-spee-action="approach" onClick={()=>game.course(true)}>Approche assistée</button>}
+    </div>}
+      <button className={base.primary} data-spee-action="interact" onClick={()=>game.command('interact')}><kbd>E</kbd>{locked?'Reprendre sur Terre':'Reprendre le vol'}</button>
+    </>:f.canPlan&&<>
+      {(f.probe||f.altitude<30000)&&<button data-spee-action="flyover" onClick={()=>game.openPlanet(false,true)}>Survoler ce point en 3D</button>}
+      <div>
+        {f.s.phase!=='orbit'&&<button data-spee-action="carrier" onClick={()=>game.pilot('carrier')}>Vaisseau-mère</button>}
+        <button data-spee-action="free" onClick={()=>game.pilot('free')}>{f.s.phase==='orbit'?'Vol spatial':'Sans destination'}</button>
+      </div>
+    </>}
+  </div>;
+}
+
+export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
+  const log=f.s.space!,info=spaceInfo(log),{h,home,range,bearing,carrier}=info;
+  if(log.interstellar)return <StellarHud game={game} f={f} pad={pad}/>;
+  if(log.berth)return <BayHud game={game} log={log} pad={pad}/>;
+  const skiff=!!log.skiff,v=log.voyage,deep=v?voyageInfo(v,missionJD(f.s)):null;
+  const star=v?.target??log.star??(log.body?'earth':'moon'),charge=v?.charge??log.reserve??100;
+  const cells=cellCount(),pulse=v?v.mode==='boost':log.pulse;
+  const body=deep?.nearest??log.body??'earth';
+  const warning=v?.warning||log.warning;
+  const relative=(a:number)=>Math.round(a*180/Math.PI)+'°';
+  function button(action:Action,key:string,name:string,on?:boolean){
+    return <button data-spee-action={action} aria-pressed={on}
+      onClick={e=>{game.command(action);e.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
+  }
+  return <>
+    <div className={base.mission+' '+css.helm}>
+      <div className={base.eyebrow}>{skiff?'Navette':'Vaisseau-mère'} · {BODY[body].name}</div>
+      <h2>{v?.jump?'Hypersaut':pulse?'Impulsion':v?v.mode==='brake'?'Freinage':'Interplanétaire':orders[log.order]}</h2>
+      {deep?<div className={base.bearing}><span style={{transform:'rotate('+deep.bearing+'rad)'}}>↑</span>
+        {distance(deep.range)} · {relative(deep.pitch)}</div>:
+        range!==null&&bearing!==null?<div className={base.bearing}><span style={{transform:'rotate('+bearing+'rad)'}}>↑</span>
+        {home?'Sas':'Cible'} · {distance(home&&carrier!==null?carrier:range)}</div>:null}
+      {!v&&carrier!==null&&!home&&<small>Vaisseau-mère · {distance(carrier)}</small>}
+      <select aria-label="Destination du saut" data-spee-action="star" value={star} disabled={!!v?.jump}
+        onChange={e=>{game.jumpTarget(e.currentTarget.value);e.currentTarget.blur();}}>
+        {BODIES.map(b=><option key={b.id} value={b.id}>↗ {b.name}</option>)}
+      </select>
+      {deep&&<small>{deep.eta.toFixed(1)} s · {v?.jump?Math.round(deep.progress*100)+' %':'Coût '+deep.cost+' %'}</small>}
+      {v?.jump&&<progress value={deep?.progress} max="1" aria-label="Progression du saut"/>}
+    </div>
+    <div className={base.telemetry+' '+css.readout}>
+      <strong>{distance(deep?.altitude??h.altitude)}</strong>
+      <small>{deep?distance(deep.speed)+'/s':Math.round(info.velocity)+' m/s · ×'+info.rate}</small>
+      {!deep&&<><small>Cap {heading(h.heading)} · {h.up.toFixed(0)} m/s ↑</small>
+        <small>{h.lat.toFixed(4)}° · {h.lon.toFixed(4)}°</small></>}
+      <small>Énergie · {Math.floor(charge)} %</small>
+      {charge<100&&!v?.jump&&<button disabled={!cells} onClick={()=>game.drive('cell')} data-spee-action="cell" title="Recharge de 45 %">Cellule ×{cells}</button>}
+    </div>
+    {log.survey&&<SpaceSurveyHud log={log} onAction={action=>game.survey(action)}/>}
+    <div className={base.prompt+' '+css.centre}>
+      {warning&&!log.survey&&<strong role="status">{warning}</strong>}
+      {!home&&!log.survey&&!v&&!(skiff&&log.body)&&<button data-spee-action="interact" className={base.primary} onClick={e=>{game.command('interact');e.currentTarget.blur();}}>
+        <kbd>E</kbd>{skiff?'Approche assistée':'Rejoindre le hangar'}</button>}
+      {!v&&skiff&&log.body&&<small>C · Descendre vers {BODY[log.body].name}　 Espace · Monter</small>}
+    </div>
+    <div className={base.actions+' '+css.strip}>
+      {!v&&!log.body&&button('tracker','P','Carte')}
+      {button('view','V','Vue')}
+      {!v&&log.target&&!home&&button('guide','R','Cap',log.order==='route')}
+      {!v&&button('fast','F',log.boost?'×1':'Accélérer',log.boost)}
+      {!v?.jump&&button('turn','B','Impulsion',!!pulse)}
+      <button data-spee-action="jump" aria-pressed={!!v?.jump} onClick={e=>{game.drive('jump');e.currentTarget.blur();}}><kbd>J</kbd>{v?.jump?'Interrompre':'Hypersaut'}</button>
+      {!v?.jump&&<button data-spee-action="system" onClick={e=>{game.drive('system');e.currentTarget.blur();}}><kbd>K</kbd>{v?'Orbite locale':'Système'}</button>}
+      {!v&&!log.body&&!log.survey&&<button data-spee-action="scan" onClick={()=>game.survey('scan')}><kbd>L</kbd>Scanner</button>}
+      {button('back','X','Frein',v?v.mode==='brake':log.order==='brake')}
+      {!v&&<BayButton game={game} log={log}/>}
+      {skiff&&!v?.jump&&button('recall','H',v||log.body!==log.carrierBody?'Vaisseau-mère':'Amarrer',home)}
+    </div>
+    <div className={base.instructions}>ZQSD / WASD · Poussée　 Maj · Pleine puissance　 Espace / C · Altitude　 Flèches ou glisser · Cap　 , / . · Roulis</div>
+    {pad}
+  </>;
+}

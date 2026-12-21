@@ -27,8 +27,8 @@ function makeStorage(){
 }
 test("fresh V13 campaign uses an owner-scoped empty gauntlet, no fabricated study rewards",()=>{
   const save=defaultSave(owner);
-  assert.equal(SAVE_VERSION,13);
-  assert.equal(save.version,13);
+  assert.equal(SAVE_VERSION,14);
+  assert.equal(save.version,14);
   assert.deepEqual(save.gauntletV134,emptyGauntletCampaignV134(owner));
   assert.equal(save.gauntletV134?.claimedStudies.length,0);
   assert.equal(normalizeSave(save).gauntletV134?.equippedId,"jungle-hunter");
@@ -40,7 +40,7 @@ test("legacy V12 import upgrades to V13 without gifting any of 44 studies",()=>{
   old.profile.hunterName="Ancien chasseur";
   const parsed=parseSaveImport(JSON.stringify(old));
   assert.equal(parsed.failure,null);
-  assert.equal(parsed.save?.version,13);
+  assert.equal(parsed.save?.version,14);
   assert.equal(parsed.save?.profile.hunterName,"Ancien chasseur");
   assert.equal(parsed.save?.gauntletV134,undefined);
   assert.equal((parsed.save?.trophies??[]).length,0);

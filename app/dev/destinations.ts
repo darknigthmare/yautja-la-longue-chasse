@@ -7,6 +7,7 @@ import { createClanShipDockingState, type ClanShipRoomId } from '../game/systems
 import { CLAN_SHIP_INTERIOR_ROOM_ORDER, CLAN_SHIP_INTERIOR_ROOMS } from '../game/systems/clanShipInterior';
 import type { JsonObject } from '../game/systems/activeHuntSave';
 import { captureHuntGauntletV142 } from '../game/systems/huntGauntletIdentityV142';
+import { normalizeHunterAppearanceIdentityV3 } from '../game/systems/hunterAppearanceIdentityV3';
 import {
   createPlanetArrival, inspectPlanetArrival, type PlanetArrivalState,
 } from '../game/systems/planetArrival';
@@ -180,7 +181,9 @@ function devDestinationSeed(id: string) {
  * Equipment and rank are test configuration; no mission result is invented. */
 export function createDevSave(destination: DevDestination): SaveGame {
   const { canonical, owner } = devDestinationSeed(destination.id);
-  const save = structuredClone(defaultSave(owner));
+  // Reproducible fixture: the same destination always yields the same actor,
+  // derived from its owner date like a migrated campaign.
+  const save = structuredClone(defaultSave(owner, normalizeHunterAppearanceIdentityV3(undefined, owner)));
   save.profile = { ...save.profile, hunterName: 'Chasseur de test', rankId: 'elite', honor: RANK_THRESHOLDS.elite, clanMarks: 1000 };
   save.inventory = {
     ...save.inventory,

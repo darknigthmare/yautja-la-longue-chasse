@@ -13,7 +13,7 @@ const patternSlots = new Set<UserHunterPart['slot']>(USER_HUNTER_BODY_SLOTS);
 const rigPlacement = { x: 0, y: 0, width: 256, height: 384 };
 export type UserHunterPaintPartV251 = Pick<UserHunterPart, 'slot' | 'placement' | 'sourceRect' | 'carriedWeaponEntryId'>;
 export type UserHunterPaintAppearanceV251 = Pick<HunterAppearance,
-  'presetId' | 'biomaskId' | 'chromaticsV113' | 'piecesV146' | 'skinPatternIdV146' | 'userVariant'>
+  'presetId' | 'biomaskId' | 'chromaticsV113' | 'piecesV146' | 'skinPatternIdV146' | 'userVariant' | 'weaponSkinsV5'>
   & Partial<Pick<HunterAppearance,'skinId'|'dreadTintId'>>;
 
 /** A local original selection retains the exact authored anatomy, including its markings. */

@@ -3,7 +3,7 @@ import test from 'node:test';
 import { apprenticeTrialQaV5, apprenticeTrialFixtureV5, apprenticeTrialBrowserGlobalsV5 } from './helpers/apprentice-trial-v5-fixture.mjs';
 import { lifeClientSessionV5, nativeLifeCallbackV5 } from './helpers/game-client-life-v5.mjs';
 
-const extra = ['systems/activeHuntSave', 'systems/huntDepartureIdentityV5', 'systems/playerProstheticsV1',
+const extra = ['systems/activeHuntSave', 'systems/hunterAppearanceIdentityV3', 'systems/huntDepartureIdentityV5', 'systems/playerProstheticsV1',
   'systems/huntAccessibilityV112', 'systems/clanShipOperations', 'systems/shipInsertionEnergy',
   'systems/companionDeathCampaignV4', 'systems/huntGauntletIdentityV142', 'systems/explorationProgress',
   'systems/lifeActivitiesV2', 'systems/galacticChronologyV1', 'systems/mimicrySaveReferencesV276',

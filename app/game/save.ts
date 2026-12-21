@@ -12,6 +12,8 @@ import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { normalizeBiomaskFitProfilesV1 } from "./biomaskFitProfilesV1";
 import { normalizeClanLeaderTentacleMountV265 } from "./hunterClanLeaderTentacleV265";
+import { createHunterAppearanceIdentityV3, normalizeHunterAppearanceIdentityV3,
+  type HunterAppearanceIdentityV3 } from "./systems/hunterAppearanceIdentityV3";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
@@ -206,6 +208,7 @@ import { normalizeHunterKneeGuardsV259 } from "./hunterKneeGuardsV259";
 import { normalizeProducedArsenalSelections } from "./producedArsenal";
 import { normalizeClanLeaderTentacleMountV264 } from "./hunterClanLeaderTentacleV266";
 import { normalizeUserHunterVariant, userHunterAppearanceForStandingV1 } from "./userHunterVariants";
+import { normalizeHunterWeaponSkinsV5 } from "./hunterWeaponSkinsV5";
 import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
   normalizePieceColorsV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
@@ -257,7 +260,7 @@ import type {
 // Storage schema and defaults
 // ---------------------------------------------------------------------------
 
-export const SAVE_VERSION = 13;
+export const SAVE_VERSION = 14;
 export const SAVE_STORAGE_KEY = "yautja-long-hunt.save";
 export { SAVE_MAX_SERIALIZED_BYTES } from './systems/campaignSaveLimitsV1';
 const SAVE_EXPORT_FORMAT = "yautja-long-hunt.save-export";
@@ -477,10 +480,11 @@ function initialMissionProgress(): Record<MissionId, MissionProgress> {
 }
 
 /**
- * Create a fresh save. The optional timestamp makes deterministic tests easy
- * without forcing production callers to provide a clock.
+ * Create a fresh save. The optional timestamp and identity support reproducible
+ * fixtures; production creates a new actor even for two equal timestamps.
  */
-export function defaultSave(now = new Date().toISOString()): SaveGame {
+export function defaultSave(now = new Date().toISOString(),
+  appearanceIdentityV3: HunterAppearanceIdentityV3 = createHunterAppearanceIdentityV3()): SaveGame {
   return {
     version: SAVE_VERSION,
     prologue: null,
@@ -521,6 +525,7 @@ export function defaultSave(now = new Date().toISOString()): SaveGame {
       gearIds: [...DEFAULT_LOADOUT.gearIds],
     },
     appearance: { ...DEFAULT_HUNTER_APPEARANCE },
+    appearanceIdentityV3,
     missionProgress: initialMissionProgress(),
     trophies: [],
     exploration: defaultExplorationProgress(),
@@ -747,6 +752,18 @@ const SAVE_MIGRATIONS: Readonly<
   11: (input) => ({ ...input, version: 12 }),
   // Never auto-award archive studies or fabricate research evidence in legacy V12 saves.
   12: (input) => ({ ...input, version: 13 }),
+  // V14 gives every campaign one shared appearance identity. A V13 campaign
+  // receives the deterministic owner-based actor derived from its creation date,
+  // never a random one, so the same save always loads as the same hunter.
+  13: (input) => {
+    const ownerCreatedAt = typeof input.createdAt === "string" && !Number.isNaN(Date.parse(input.createdAt))
+      ? input.createdAt : null;
+    return ownerCreatedAt === null ? { ...input, version: 14 } : {
+      ...input,
+      version: 14,
+      appearanceIdentityV3: normalizeHunterAppearanceIdentityV3(input.appearanceIdentityV3, ownerCreatedAt),
+    };
+  },
 };
 
 function migrateSavePayload(value: unknown): UnknownRecord | null {
@@ -865,6 +882,8 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if (clanLeaderMount) appearance.clanLeaderTentacleMountV264 = clanLeaderMount;
   const clanLeaderShoulder = normalizeClanLeaderTentacleMountV265(source.clanLeaderTentacleMountV265, appearance);
   if (clanLeaderShoulder) appearance.clanLeaderTentacleMountV265 = clanLeaderShoulder;
+  const weaponSkinsV5 = normalizeHunterWeaponSkinsV5(source.weaponSkinsV5);
+  if (weaponSkinsV5) appearance.weaponSkinsV5 = weaponSkinsV5;
   const userVariant = normalizeUserHunterVariant(source.userVariant);
   if (userVariant) { appearance.userVariant = userVariant; appearance.presetId = "custom"; }
   const biomaskFitsV1 = normalizeBiomaskFitProfilesV1(source.biomaskFitsV1);
@@ -921,6 +940,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
       appearance.biomaskFitsV1 !== undefined || appearance.effectsV267 !== undefined || appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
       appearance.phgBodyReferenceIdV177 !== undefined ||
+      Object.values(weaponSkinsV5 ?? {}).some(skinId => skinId !== null) ||
       (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }
 
@@ -1272,7 +1292,9 @@ function normalizeLoadout(
  */
 export function normalizeSave(value: unknown): SaveGame {
   const now = new Date().toISOString();
-  const fallback = defaultSave(now);
+  // Loading must not mint a new random identity. Existing actors are retained;
+  // older readable campaigns receive a deterministic owner-based migration.
+  const fallback = defaultSave(now, normalizeHunterAppearanceIdentityV3(undefined, now));
   const source = migrateSavePayload(value);
   if (!source) {
     if (isRecord(value) && (value.supportFacilitiesV2 !== undefined || value.fieldSupplyV3 !== undefined || value.biomaskCampaignV2 !== undefined)) {
@@ -1446,6 +1468,8 @@ export function normalizeSave(value: unknown): SaveGame {
     planetaryClockV1,
     ...(planetaryExpeditionsV1 ? { planetaryExpeditionsV1 } : {}),
     ...(planetaryCampCargoV1 ? { planetaryCampCargoV1 } : {}),
+    appearanceIdentityV3: normalizeHunterAppearanceIdentityV3(source.appearanceIdentityV3,
+      validIsoDate(source.createdAt, fallback.createdAt)),
     updatedAt: validIsoDate(source.updatedAt, fallback.updatedAt),
     profile: {
       hunterName: stringValue(

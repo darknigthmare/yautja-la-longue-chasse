@@ -1,0 +1,11 @@
+✔ the actual ship hub renders the campaign outfit while keeping the real equipped armor (49.372802ms)
+✔ the Oseris actor receives both the outfit morphology and its matching modular appearance (6.58914ms)
+✔ regional hunts and Isles copy the same worn choices; Isles preserves identity without live snapshot writes (3.121399ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1843.18331

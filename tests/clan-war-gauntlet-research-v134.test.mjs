@@ -102,7 +102,8 @@ test("Save V13 path, transactional equip and source-protected campaign contracts
   const save=read("app/game/save.ts"),types=read("app/game/types.ts");
   const game=read("app/game/GameClient.tsx"),panel=read("app/game/ClanWarPanelV85.tsx");
   const locker=read("app/game/ClanWarGauntletLockerV132.tsx");
-  assert.match(save,/export const SAVE_VERSION = 13;/);
+  assert.match(save,/export const SAVE_VERSION = 14;/);
+  assert.match(save,/13: \(input\) => \{/);
   assert.match(save,/12: \(input\) => \(\{ \.\.\.input, version: 13 \}\)/);
   assert.match(save,/normalizeGauntletCampaignV134/);
   assert.match(save,/future-version/);

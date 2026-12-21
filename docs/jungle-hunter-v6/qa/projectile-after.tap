@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: actual DOM native weapons, arrow and netgun receive their own skin without manual pigment
+ok 1 - actual DOM native weapons, arrow and netgun receive their own skin without manual pigment
+  ---
+  duration_ms: 76.827081
+  type: 'test'
+  ...
+# Subtest: manual native colors override skin zones on drawn blades, housing and carried weapons
+ok 2 - manual native colors override skin zones on drawn blades, housing and carried weapons
+  ---
+  duration_ms: 5.558378
+  type: 'test'
+  ...
+# Subtest: native mounted carry retains the held weapon skin and all source placements
+ok 3 - native mounted carry retains the held weapon skin and all source placements
+  ---
+  duration_ms: 54.618414
+  type: 'test'
+  ...
+# Subtest: produced mounted carry keeps the exact selected visual and source-sized palette
+ok 4 - produced mounted carry keeps the exact selected visual and source-sized palette
+  ---
+  duration_ms: 6.961461
+  type: 'test'
+  ...
+# Subtest: actual Canvas hand painter applies skin alone to native weapons and the nocked arrow without moving them
+ok 5 - actual Canvas hand painter applies skin alone to native weapons and the nocked arrow without moving them
+  ---
+  duration_ms: 13.705084
+  type: 'test'
+  ...
+# Subtest: actual Canvas blade and netgun layers retain the right skin owner and manual priority
+ok 6 - actual Canvas blade and netgun layers retain the right skin owner and manual priority
+  ---
+  duration_ms: 3.20845
+  type: 'test'
+  ...
+# Subtest: the actual Dek modular bolts retain their weapon skin in flight and as recoverable spent pickups
+ok 7 - the actual Dek modular bolts retain their weapon skin in flight and as recoverable spent pickups
+  ---
+  duration_ms: 7.955168
+  type: 'test'
+  ...
+# Subtest: manual weapon pigment, finish and light remain authoritative on both actual modular bolts
+ok 8 - manual weapon pigment, finish and light remain authoritative on both actual modular bolts
+  ---
+  duration_ms: 1.468691
+  type: 'test'
+  ...
+# Subtest: explicit no-skin and inherited weapon colors retain unpainted source objects without another weapon's skin
+ok 9 - explicit no-skin and inherited weapon colors retain unpainted source objects without another weapon's skin
+  ---
+  duration_ms: 1.782184
+  type: 'test'
+  ...
+# Subtest: hostile shots never acquire the player's modular bow or its cosmetic palette
+ok 10 - hostile shots never acquire the player's modular bow or its cosmetic palette
+  ---
+  duration_ms: 0.728767
+  type: 'test'
+  ...
+# Subtest: a missing modular projectile image preserves the existing fallback without drawing half the bolt
+ok 11 - a missing modular projectile image preserves the existing fallback without drawing half the bolt
+  ---
+  duration_ms: 0.779303
+  type: 'test'
+  ...
+# Subtest: the existing monobloc disc keeps its skin, native registration and alpha outbound, returning and on the ground
+ok 12 - the existing monobloc disc keeps its skin, native registration and alpha outbound, returning and on the ground
+  ---
+  duration_ms: 4.165712
+  type: 'test'
+  ...
+# Subtest: legacy appearances keep their exact normalized shape when no skin was selected
+ok 13 - legacy appearances keep their exact normalized shape when no skin was selected
+  ---
+  duration_ms: 4.048666
+  type: 'test'
+  ...
+# Subtest: normalization admits only known equipment and skin IDs while retaining explicit original
+ok 14 - normalization admits only known equipment and skin IDs while retaining explicit original
+  ---
+  duration_ms: 0.202115
+  type: 'test'
+  ...
+# Subtest: choosing a finish never changes the weapon model, source, animation registration or combat profile
+ok 15 - choosing a finish never changes the weapon model, source, animation registration or combat profile
+  ---
+  duration_ms: 1.767181
+  type: 'test'
+  ...
+# Subtest: manual colors and light remain authoritative; original and inheritance remove only the extra skin
+ok 16 - manual colors and light remain authoritative; original and inheritance remove only the extra skin
+  ---
+  duration_ms: 0.424309
+  type: 'test'
+  ...
+# Subtest: all 17 camera plans carry the same selected weapon finish and existing model IDs
+ok 17 - all 17 camera plans carry the same selected weapon finish and existing model IDs
+  ---
+  duration_ms: 0.710299
+  type: 'test'
+  ...
+# Subtest: produced models use their real inventory binding and never tint effects or unrelated gear
+ok 18 - produced models use their real inventory binding and never tint effects or unrelated gear
+  ---
+  duration_ms: 0.702148
+  type: 'test'
+  ...
+# Subtest: native caster articulation overrides only its primary while retaining skin and manual zones
+ok 19 - native caster articulation overrides only its primary while retaining skin and manual zones
+  ---
+  duration_ms: 0.67737
+  type: 'test'
+  ...
+# Subtest: an explicit finish without pigment remains stronger than the skin default finish
+ok 20 - an explicit finish without pigment remains stronger than the skin default finish
+  ---
+  duration_ms: 0.243907
+  type: 'test'
+  ...
+# Subtest: save storage and portable import retain finish IDs, explicit originals and actor identity
+ok 21 - save storage and portable import retain finish IDs, explicit originals and actor identity
+  ---
+  duration_ms: 21.893284
+  type: 'test'
+  ...
+# Subtest: outfit assignment and mission departure retain their own finish snapshot
+ok 22 - outfit assignment and mission departure retain their own finish snapshot
+  ---
+  duration_ms: 2.767297
+  type: 'test'
+  ...
+# Subtest: two actors using the same weapon image do not share mutable skin results
+ok 23 - two actors using the same weapon image do not share mutable skin results
+  ---
+  duration_ms: 0.300603
+  type: 'test'
+  ...
+# Subtest: the multiplayer appearance packet preserves selected skins and rejects forged skin IDs
+ok 24 - the multiplayer appearance packet preserves selected skins and rejects forged skin IDs
+  ---
+  duration_ms: 2.016096
+  type: 'test'
+  ...
+# Subtest: the existing outfit share code includes original weapon finishes without granting locked materials
+ok 25 - the existing outfit share code includes original weapon finishes without granting locked materials
+  ---
+  duration_ms: 1.009159
+  type: 'test'
+  ...
+# Subtest: a linked carried cannon inherits its real weapon skin while local custom and original retain priority
+ok 26 - a linked carried cannon inherits its real weapon skin while local custom and original retain priority
+  ---
+  duration_ms: 0.725572
+  type: 'test'
+  ...
+# Subtest: weapon skins never spread to an unlinked body or decorative part of a user character
+ok 27 - weapon skins never spread to an unlinked body or decorative part of a user character
+  ---
+  duration_ms: 0.666524
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4158.356818

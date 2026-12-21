@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-11",
+  "base_local_commit": "f33be0d98eddace19d2e266935637e0813d3d7cf",
+  "status": "local_reviewable_not_published",
+  "unit_tests": {
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0,
+    "suites": {
+      "identity": 16,
+      "piece_palette": 13,
+      "views_v3": 15,
+      "views_v187": 11,
+      "routing_components": 3
+    }
+  },
+  "lint": "passed for all 7 changed/new TypeScript/JavaScript module, UI, test and QA files",
+  "short_browser_session": {
+    "version": "V4",
+    "scope": "short independent capture session of actual lab component; full gallery sequence not rerun here",
+    "browser": "153.0.8010.0",
+    "checks": [
+      "Two live renderers share the same actor",
+      "Colors invalidate the visual signature without changing the actor",
+      "Both live orientations visibly recolor",
+      "An individual chest color visibly reaches both existing rig orientations",
+      "The resolved chest descriptor retains the exact per-piece primary"
+    ],
+    "liveRecolorChangedPixels": [
+      51580,
+      51575
+    ],
+    "perPieceRecolorChangedPixels": [
+      7988,
+      6474
+    ],
+    "errors": [],
+    "missingFiles": []
+  },
+  "extended_browser_session": {
+    "status": "incomplete",
+    "completed_assertions": [
+      "Two live renderers share the same actor",
+      "Colors invalidate the visual signature without changing the actor",
+      "Both live orientations visibly recolor",
+      "An individual chest color visibly reaches both existing rig orientations",
+      "The resolved chest descriptor retains the exact per-piece primary",
+      "All 17 cameras preserve exactly the same choices, identity and profile",
+      "All 17 cameras resolve identical per-piece palettes from that profile",
+      "12 illustrated views and 5 missing views are reported without substitutions",
+      "Equipment changes use the same common profile and invalidate its visual revision",
+      "FPS reads the same changed loadout",
+      "Native inspection displays the independent source at 100 percent"
+    ],
+    "failure": "Chromium renderer Target crashed",
+    "cause": "not_established",
+    "attempts": 3,
+    "long_session_stability": "open"
+  },
+  "art": {
+    "active_masters": 13,
+    "illustrated_views": 12,
+    "declared_views": 17,
+    "new_v4_images": 0,
+    "missing_views": [
+      "F34R",
+      "B34R",
+      "B34L",
+      "PF",
+      "FPS-OBSERVED"
+    ],
+    "reason_no_new_base": "single official image generation attempt refused at output",
+    "modular_ready_views": 0,
+    "fidelity_1to1": "not_validated"
+  },
+  "global_validation": {
+    "typescript": "not_validated; previous global runs terminated without diagnostics",
+    "full_next_build": "not_executed",
+    "full_campaign": "not_exercised"
+  },
+  "publication": {
+    "state": "blocked_pending_explicit_approval",
+    "repo": "darknigthmare/yautja-la-longue-chasse",
+    "visibility": "public",
+    "merge_or_generalization_requested": false
+  }
+}
