@@ -167,7 +167,9 @@ test("produced caster models keep whole-piece colors and the selected canonical 
   const model = casterModels[0];
   a.producedArsenalSelections = { "plasma-caster": model.id };
   a.piecesV146.caster = pigment("#112233", "#334455", "#667788");
-  a.assembliesV188 = { caster: { colors: { cannon: "#ff0000" } } };
+  // Since the modular caster rework, a monobloc accepts only the cannon pigment;
+  // base and articulation pigments stay off the unsegmented image.
+  a.assembliesV188 = { caster: { colors: { articulation: "#ff0000", base: "#00ff00" } } };
   const snapshot = choices(a);
   const bound = binding({ kind: "produced-arsenal", equipmentId: "plasma-caster" }, model.id, "left");
   const visual = api.producedArsenalEntryVisual(model);

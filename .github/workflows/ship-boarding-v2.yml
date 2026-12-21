@@ -176,7 +176,7 @@ jobs:
         run: node scripts/qa-skinning-canopy-durable-browser-20261109.mjs --check-instrumentation
       - name: Lint changed boarding campaign sources and QA
         run: >-
-          node node_modules/eslint/bin/eslint.js
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js
           app/game/GameClient.tsx
           app/game/HuntCanvas.tsx
           app/game/ShipBoardingV1.tsx

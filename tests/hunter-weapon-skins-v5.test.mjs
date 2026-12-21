@@ -142,9 +142,12 @@ test("native caster articulation overrides only its primary while retaining skin
   assert.equal(cannon.accent, api.hunterWeaponSkinV5("clan-ochre").colors.accent);
   const mount = api.casterZoneColorsV188(a, "caster-mount");
   assert.equal(mount.primary, api.hunterWeaponSkinV5("clan-ochre").colors.primary);
-  const wholeProduced = api.producedArsenalZoneColors(a, api.producedArsenalEntryVisual(casters[0]));
+  const articulationOnly = { ...a, assembliesV188: { caster: { colors: { articulation: "#abcdef" } } } };
+  const wholeProduced = api.producedArsenalZoneColors(articulationOnly, api.producedArsenalEntryVisual(casters[0]));
   assert.equal(wholeProduced.primary, api.hunterWeaponSkinV5("clan-ochre").colors.primary,
     "native articulation does not recolor the monobloc model");
+  assert.deepEqual(api.producedArsenalZoneColors(a, api.producedArsenalEntryVisual(casters[0])), cannon,
+    "the monobloc takes the cannon pigment over the retained skin and manual zones");
 });
 
 test("an explicit finish without pigment remains stronger than the skin default finish", () => {

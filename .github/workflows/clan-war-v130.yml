@@ -49,4 +49,4 @@ jobs:
       - name: Check exact committed XLSX and 1200/24/125 source contracts
         run: node --test --test-reporter=spec tests/clan-war-production-v130.test.mjs
       - name: Lint source guard and workbook tests
-        run: npx --no-install eslint app/game/systems/clanWarRtsSourceMissionsV129.ts tests/clan-war-production-v130.test.mjs
+        run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/systems/clanWarRtsSourceMissionsV129.ts tests/clan-war-production-v130.test.mjs

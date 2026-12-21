@@ -51,4 +51,4 @@ jobs:
       - name: Run four-mode acceptance and persistence checks
         run: node --experimental-strip-types --test tests/clan-war-mission-modes-v114.test.mjs
       - name: Lint the new mission runtime and integration
-        run: npx eslint app/game/ClanWarMissionsV114.tsx app/game/systems/clanWarMissionModesV114.ts app/game/ClanWarPanelV85.tsx --max-warnings 0
+        run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarMissionsV114.tsx app/game/systems/clanWarMissionModesV114.ts app/game/ClanWarPanelV85.tsx --max-warnings 0

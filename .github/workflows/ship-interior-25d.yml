@@ -166,7 +166,7 @@ jobs:
           node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
       - name: Strictly lint the new scene, geometry, browser recipe and loading contract
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/ShipInterior25D.tsx app/game/systems/shipInterior25d.ts
           scripts/qa-ship-interior-25d.mjs tests/ship-interior-25d.test.mjs
           tests/game-client-code-splitting.test.mjs

@@ -59,7 +59,7 @@
         },
         {
           "name": "Scoped lint",
-          "run": "npx eslint --max-warnings=0 app/game/systems/harvestInventoryV112.ts app/game/systems/fieldToolsV111.ts app/game/systems/fieldToolServiceV1.ts app/game/systems/fieldToolServiceSaveGuardV1.ts app/game/systems/fieldToolForgeV1.ts app/game/systems/hunterCustomizationPersistenceV146.ts app/game/FieldToolServicePanelV1.tsx app/game/ConservationPanelV112.tsx app/game/HunterPieceForgeV146.tsx tests/browser/field-tool-service-v1.fixture.tsx scripts/qa-field-tool-service-v1.mjs app/game/HuntFieldGuideV112.tsx app/game/systems/fieldToolPostV2.ts app/game/systems/fieldToolPostAccessV2.ts tests/helpers/field-tool-post-v2.ts tests/field-tool-post-v2.test.mjs"
+          "run": "node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/systems/harvestInventoryV112.ts app/game/systems/fieldToolsV111.ts app/game/systems/fieldToolServiceV1.ts app/game/systems/fieldToolServiceSaveGuardV1.ts app/game/systems/fieldToolForgeV1.ts app/game/systems/hunterCustomizationPersistenceV146.ts app/game/FieldToolServicePanelV1.tsx app/game/ConservationPanelV112.tsx app/game/HunterPieceForgeV146.tsx tests/browser/field-tool-service-v1.fixture.tsx scripts/qa-field-tool-service-v1.mjs app/game/HuntFieldGuideV112.tsx app/game/systems/fieldToolPostV2.ts app/game/systems/fieldToolPostAccessV2.ts tests/helpers/field-tool-post-v2.ts tests/field-tool-post-v2.test.mjs"
         },
         {
           "name": "Typecheck source",

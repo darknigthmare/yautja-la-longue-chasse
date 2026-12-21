@@ -155,7 +155,7 @@ jobs:
       - name: Check types across fitting, saving and rendered integrations
         env:
           NODE_OPTIONS: --max-old-space-size=4096
-        run: node node_modules/typescript/bin/tsc --project tsconfig.biomask-fit-v1.json --pretty false
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --project tsconfig.biomask-fit-v1.json --pretty false
       - name: Check fitting, persistence and existing limb retargeting
         run: node --test --test-concurrency=1 tests/biomask-fit-profiles-v1.test.mjs tests/biomask-fit-editor-v1.test.mjs tests/biomask-modular-fit-v1.test.mjs tests/biomask-native-render-fit-v1.test.mjs tests/biomask-inspection-v1.test.mjs tests/biomask-clinical-inspection-v1.test.mjs tests/user-hunter-part-fit-v251.test.mjs
       - name: Check motion, source-bound heads and facial performance
