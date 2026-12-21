@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9340,
-  "bytes": 3621471190,
+  "files": 9344,
+  "bytes": 3621529233,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -280,8 +280,8 @@
     },
     {
       "path": ".github/workflows/produced-arsenal-assets.yml",
-      "bytes": 17830,
-      "sha256": "a7feaf1863010a3d792c848a77d555457730388ad24159a31f21b4dec71e06eb"
+      "bytes": 18019,
+      "sha256": "3c532a1087f0f8b0a00fc7ce1a5524ea76a1d23a46058a123d28dcbc3fe3d684"
     },
     {
       "path": ".github/workflows/reserve-hunt-tactics.yml",
@@ -3185,8 +3185,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1256990,
-      "sha256": "ed4c67330e81fede94af0e9e430f3a7e3dee035f0888b1da8d852c16404033ca"
+      "bytes": 1267490,
+      "sha256": "e0f8af7c1e7482126b64a80b5d9e7bed2e69936d6633d79f5d7831063dfadfcb"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -3280,8 +3280,8 @@
     },
     {
       "path": "app/game/HunterAssembliesForgeV188.tsx",
-      "bytes": 18902,
-      "sha256": "3d6f46434b90c7a3281a2c8808f75057350974348503ba352b53d9456ae2f7fb"
+      "bytes": 19046,
+      "sha256": "594909b1d76911c9236c2cb05ad0006d1773db656731199f33e39d40141bff18"
     },
     {
       "path": "app/game/HunterChromaticForgeV113.module.css",
@@ -3340,8 +3340,8 @@
     },
     {
       "path": "app/game/HunterLookBasics.tsx",
-      "bytes": 26910,
-      "sha256": "c708e843bf6fb18e14ebf017de91e63fba364c3356c727217b79dbad07f6889a"
+      "bytes": 27128,
+      "sha256": "cb0390db930e196f472c18fc3bf1591cada2f58cfe73af4de08fa4eefb8f694a"
     },
     {
       "path": "app/game/HunterMaskEyeOverlay.tsx",
@@ -3399,6 +3399,16 @@
       "sha256": "8c301930f29c076afe451754e9a06ab54b6ab251dfd64b5ebc0757aa1e0b6e9e"
     },
     {
+      "path": "app/game/HunterPlasmacasterWorkbenchV1.module.css",
+      "bytes": 3942,
+      "sha256": "9474f7fc2cfb738a6306782c264b5ee71fbf8124607145046762de0148895990"
+    },
+    {
+      "path": "app/game/HunterPlasmacasterWorkbenchV1.tsx",
+      "bytes": 12385,
+      "sha256": "92985d48096c79c9b6e489fa7940af38d290162c1ef6941269adccd58b7b49b7"
+    },
+    {
       "path": "app/game/HunterRearInspectionV180.module.css",
       "bytes": 1561,
       "sha256": "c718f32900051af9f541f2dadab62c3c0bf3aff201b6b5acc0886a523691ccf6"
@@ -3410,8 +3420,8 @@
     },
     {
       "path": "app/game/HunterRigPreview.tsx",
-      "bytes": 88467,
-      "sha256": "30d3783354859a8293eb0b8e2f2063cb8084bb769f5206676c25a92bfdbdf38e"
+      "bytes": 92980,
+      "sha256": "14ad0b104ac230a12e5615e1ba781c499fd70d0ac7ad164025cc4a6d13f1d35c"
     },
     {
       "path": "app/game/HunterWorkshopHairV264.tsx",
@@ -7575,8 +7585,8 @@
     },
     {
       "path": "app/game/data/producedArsenal.json",
-      "bytes": 557142,
-      "sha256": "df92998cabea14544341d6a8c7043ac73f2179519284a287896e7511ff6a45dd"
+      "bytes": 557204,
+      "sha256": "fe119cab9d23d910307b4b8ad2697f6d862a11c295492ff37221d3021095ba0a"
     },
     {
       "path": "app/game/data/producedBodyStudies.json",
@@ -8505,8 +8515,8 @@
     },
     {
       "path": "app/game/hunterAssembliesV188.ts",
-      "bytes": 26075,
-      "sha256": "d5589fe390fdc7d84e1fec3e519b693d4ccd2d387998f8f05821161bfe799a27"
+      "bytes": 26880,
+      "sha256": "c01421d9f2a69a177f212ccb8da0696d66725cfa5ca8fad0941b0fd0da0b6c53"
     },
     {
       "path": "app/game/hunterAssemblyEditingV249.ts",
@@ -8530,8 +8540,8 @@
     },
     {
       "path": "app/game/hunterCasterColorsV188.ts",
-      "bytes": 1810,
-      "sha256": "8ae0fcee49d0f5d6987e6ec855dfa2d515e080a6dc3aec73907bd6aaee82b44e"
+      "bytes": 3042,
+      "sha256": "6eadce72d18ca96fbaedbd815b88d49f2b927869fe1fd73cc4135ebc2c103295"
     },
     {
       "path": "app/game/hunterCasterKinematicsV1.ts",
@@ -8610,8 +8620,8 @@
     },
     {
       "path": "app/game/hunterEquipmentColors.ts",
-      "bytes": 1479,
-      "sha256": "576779bb78405f4104629fc6c8cb4773883124e392f815b3728b4aa3759e3233"
+      "bytes": 2248,
+      "sha256": "d749e07f99ff9a7003255e3d79892145a1b9b8dff6295722827218e6073a0d2c"
     },
     {
       "path": "app/game/hunterEquipmentReadinessV258.ts",
@@ -8665,8 +8675,8 @@
     },
     {
       "path": "app/game/hunterLookAppearance.ts",
-      "bytes": 2979,
-      "sha256": "d5db1413455b3bdd02e9a2aeba8e1edd314647b4f2dc980d18147f0542140f73"
+      "bytes": 3011,
+      "sha256": "517413271b2308b748ae1b1c0fe30f180784b5e3c7a59e990711630a4ea1a7a9"
     },
     {
       "path": "app/game/hunterLookOptions.ts",
@@ -8897,6 +8907,11 @@
       "path": "app/game/hunterPiecesV146.ts",
       "bytes": 17977,
       "sha256": "d1684d19ac5061983c3609d6309a475f1627dbb28b4e82efbab32b38fec872a7"
+    },
+    {
+      "path": "app/game/hunterPlasmacasterWorkshopV1.ts",
+      "bytes": 3628,
+      "sha256": "5813a641e1d4e7c6f6f84f7fd6f303db0be45fea972291e9a1a8698b9f4bef03"
     },
     {
       "path": "app/game/hunterRig.ts",
@@ -10220,8 +10235,8 @@
     },
     {
       "path": "app/game/modularWeapons.ts",
-      "bytes": 7129,
-      "sha256": "a27b561b0f703d2e13bf55eeadd3ecb94ee6cc7d0940c0b7b65e98095f859cfe"
+      "bytes": 7743,
+      "sha256": "38c8797f95ca4b02486f88046514114c4e2f17be0203ea374c04c63315be3596"
     },
     {
       "path": "app/game/mountAppearanceArt.ts",
@@ -10680,8 +10695,8 @@
     },
     {
       "path": "app/game/producedArsenal.ts",
-      "bytes": 30521,
-      "sha256": "b197110fe6c76fb84986caa5ffa9777aaffee777ccb179d51ca9692fc3851e86"
+      "bytes": 32606,
+      "sha256": "735da58737b3b1f6f6151873c9d1950ccdf7e0c11fbe348ba654027c3595c6df"
     },
     {
       "path": "app/game/producedBodyStudies.ts",
@@ -14269,6 +14284,11 @@
       "sha256": "5e45d0abb60b64cd95cbb84eb8e205f529c37910e3bbea95885248243844b8aa"
     },
     {
+      "path": "app/game/systems/huntCasterMotionV1.ts",
+      "bytes": 3410,
+      "sha256": "4320ef8e93cd85b9f0183bd6a0da01ac6e1519cd4ed639ff24cf14c167efbb15"
+    },
+    {
       "path": "app/game/systems/huntCodeV1.ts",
       "bytes": 4988,
       "sha256": "9fecab31d6438fd5974d784f3295e2f51ac59143641d9fcb08c7612b49e724f0"
@@ -17160,8 +17180,8 @@
     },
     {
       "path": "app/game/userHunterVariants.ts",
-      "bytes": 38339,
-      "sha256": "18921575c7ec500ccd202eb1fd95127a493288db71e1eed5edf8764cb0a1be8a"
+      "bytes": 39184,
+      "sha256": "63dcab22afc092703c6ec659ee3d231e699a19875b7126a859ab0847490d6fb2"
     },
     {
       "path": "app/game/v6Visuals.ts",
@@ -24350,8 +24370,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 14623,
-      "sha256": "39b143286ce69d830e2aa01e75c86674d9f7cbc620dd130d2995b6db97801592"
+      "bytes": 15261,
+      "sha256": "183e0f3dbf06c86a3633425e699ea2978fa5ea1aae6b58075b533ecf5a01894f"
     },
     {
       "path": "postcss.config.mjs",
@@ -25166,7 +25186,7 @@
     {
       "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json",
       "bytes": 220356,
-      "sha256": "79505ee7b7ec14aa3b8c91bd1299d4d9d9bd2bddf2cafa6d7c36f947586af9f6"
+      "sha256": "6a65032f3986582260513ebf82bb7f3238bad16f9387d9bd8d5da63e0e7328ea"
     },
     {
       "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json",
@@ -25236,7 +25256,7 @@
     {
       "path": "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
       "bytes": 2171616,
-      "sha256": "b98d369b71d173804227fcf593f3d72e75b0d4da7c3a502a19327c414982f814"
+      "sha256": "5d06136c420d88d7dfda2ef7f64c0fad736e89122b3b9a868158d47b41ee77f0"
     },
     {
       "path": "public/assets/comics/spiderman-skinner/bone-props.png",
@@ -39905,8 +39925,8 @@
     },
     {
       "path": "scripts/build-produced-arsenal-manifest.py",
-      "bytes": 99887,
-      "sha256": "306b5d59f7de1a4ae1d996480a4e3d05bbfcc8ef19753bed244b122752c998ee"
+      "bytes": 101963,
+      "sha256": "7f61f93630d4c5fe708ad55341b3d8a3b5c6ecf5d4e3225fa637d09c13124928"
     },
     {
       "path": "scripts/build-production-v94.mjs",
@@ -43745,8 +43765,8 @@
     },
     {
       "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
-      "bytes": 23738,
-      "sha256": "80a5337fb5062e450dcd1eb826740150412ec8dc9c8bf28d4df2f2dbb3ab6761"
+      "bytes": 23820,
+      "sha256": "d9f0a1b7f81577e168f48f6bc876847f9cb0774d4104d12675cb153f214ad509"
     },
     {
       "path": "tests/golden-angel-scabbard-v252.test.mjs",
@@ -44730,8 +44750,8 @@
     },
     {
       "path": "tests/hunt-face-actor-lifecycle-v283.test.mjs",
-      "bytes": 8698,
-      "sha256": "07cb98454b6af308e6034a87ccfa82bbfa3217862c5f87b51c0824257e7069e4"
+      "bytes": 8744,
+      "sha256": "570f9c68120454bfe4ec5e1f2e41ff465a0d879ad4dccaadb1c6d644de142e44"
     },
     {
       "path": "tests/hunt-field-audio-context-v275.test.mjs",
@@ -44790,13 +44810,13 @@
     },
     {
       "path": "tests/hunt-hound-runtime-v147.test.mjs",
-      "bytes": 14349,
-      "sha256": "e0abef9ba6cfe3f9fdedf6b8fed236154de0277d0659ce34fd398e67a1344249"
+      "bytes": 14396,
+      "sha256": "198b4d70a3a891e5391892b407cc63655080bf825ab18cfff01ac04d5807878a"
     },
     {
       "path": "tests/hunt-input-runtime.test.mjs",
-      "bytes": 15438,
-      "sha256": "59870884c3a1d86301da69c6cff37804d931cb71142875a16f1424b146f81fe1"
+      "bytes": 16105,
+      "sha256": "a7c326300c6fdef0d7a687109010fd4989d741abb9e3d8bcfa92e0994e6af3b9"
     },
     {
       "path": "tests/hunt-insertion.test.mjs",
@@ -44805,8 +44825,8 @@
     },
     {
       "path": "tests/hunt-jump-assist-runtime.test.mjs",
-      "bytes": 26247,
-      "sha256": "019b8a1a127f496c4e46205a63a0a07cf841162fbf9cf859c200a947efa19660"
+      "bytes": 26356,
+      "sha256": "ebd9703e6a2709a683ba719a5bf915b01b0982001243256dd852db940faf9dcc"
     },
     {
       "path": "tests/hunt-lifecycle-rite-wait-v112.test.mjs",
@@ -45015,8 +45035,8 @@
     },
     {
       "path": "tests/hunter-caster-colors-lot14.test.mjs",
-      "bytes": 11373,
-      "sha256": "c1492813fe2563e0874097d2130331bcb9b9c353151e764ea725433981a19420"
+      "bytes": 11439,
+      "sha256": "4d9489f628cf7f2a84f6fcbf6854571b7cce33bc7bb5861c2f0b3bff54c3efb6"
     },
     {
       "path": "tests/hunter-city-caster-catalogue-v259.test.mjs",
@@ -45065,8 +45085,8 @@
     },
     {
       "path": "tests/hunter-equipment-colors.test.mjs",
-      "bytes": 15225,
-      "sha256": "44427d320ab09b3a47ec74e37824ed3b936c8fb2ca9a404fb774929a18fe2748"
+      "bytes": 15302,
+      "sha256": "931887e5248880deb95813082f7bde537b4644560ea10eb6e38cc1db1cc40cf6"
     },
     {
       "path": "tests/hunter-equipment-hunt-integration-v258.test.mjs",
@@ -45280,8 +45300,8 @@
     },
     {
       "path": "tests/isles-optics-clock-v272.test.mjs",
-      "bytes": 13797,
-      "sha256": "e9b325e07fba1fe2392088fecdcd2c25246189e24ea7c500636a624dafcfa79e"
+      "bytes": 13836,
+      "sha256": "30354ae4266f71151bd9d26c2453f08efedb27a98abb25de0b9faafbfaf62416"
     },
     {
       "path": "tests/isles-parity-v268.test.mjs",
@@ -45845,13 +45865,13 @@
     },
     {
       "path": "tests/planetary-native-regions-v2.test.mjs",
-      "bytes": 28825,
-      "sha256": "77f072d20c410c3974c0a1c61d0a033399ceff7c9bbf885b4ea959650a13b1c9"
+      "bytes": 28941,
+      "sha256": "f92a598964cef5a7cedce995f71f95d0335a6485c301450d18bf000befc9d37b"
     },
     {
       "path": "tests/planetary-native-scene-v1.test.mjs",
-      "bytes": 20967,
-      "sha256": "cafbce73ff98f4480f544428044e458e1f4c4c026bba4a67407079b08b7b58ba"
+      "bytes": 21083,
+      "sha256": "97fbcedeab8fa18a04dbb644151cf6f7d84d31b4da2a241c213b9220f2b61e31"
     },
     {
       "path": "tests/planetary-navigation-live-v1.test.mjs",
@@ -45925,8 +45945,8 @@
     },
     {
       "path": "tests/produced-arsenal-aim.test.mjs",
-      "bytes": 93435,
-      "sha256": "a22ab24712ed2a35bef04d21b8a5f38429bf8fd79c6258003328e7327381c8e9"
+      "bytes": 101458,
+      "sha256": "3e1b1d5cc38566434e25823af056cadcb3a79b8443f4090a2a46b4ad0a7b20e9"
     },
     {
       "path": "tests/produced-arsenal-ci-inputs.test.mjs",
@@ -45935,8 +45955,8 @@
     },
     {
       "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
-      "bytes": 71221,
-      "sha256": "8c1e9108313faa1477cd812dbc5205eabccdbbad18a34070af9764ed24a38cc8"
+      "bytes": 71428,
+      "sha256": "879314f9f62a147f5f2f100b99389553947a1be1bf20e69303e865b8099d29b0"
     },
     {
       "path": "tests/produced-arsenal-render.test.mjs",
@@ -45945,8 +45965,8 @@
     },
     {
       "path": "tests/produced-arsenal-wrist-side.test.mjs",
-      "bytes": 28297,
-      "sha256": "4614964435b6946718f92d6a27aa9640e5efc66120bb9a5e588404470e974f76"
+      "bytes": 28582,
+      "sha256": "6605f62008cdcb5a2573e27dadc06950436da99ec1ba6c6cf4c47aaf4862e95d"
     },
     {
       "path": "tests/produced-bow-nocking-lot16.test.mjs",
@@ -46555,8 +46575,8 @@
     },
     {
       "path": "tests/user-hunter-variants.test.mjs",
-      "bytes": 59574,
-      "sha256": "c48e4bfa2727dc879169b94497b367eafe9ab93319102c2fcbff7a4c151361aa"
+      "bytes": 59650,
+      "sha256": "08b5abeae0e4ee65affc953f8440d8b4b340ee4b795b7e9b30787f28b44da104"
     },
     {
       "path": "tests/vercel-static-compaction-v87.test.mjs",
