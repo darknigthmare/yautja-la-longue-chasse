@@ -50,10 +50,10 @@ jobs:
             tests/clan-war-v115-multitab-v151.test.mjs \
             tests/clan-war-provenance-gate-v152.test.mjs \
             tests/clan-war-council-v146.test.mjs
-      - run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v152.json
+      - run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v152.json
       - name: Lint changed code
         run: |
-          npx --no-install eslint app/game/ClanWarOperationsV115.tsx \
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx \
             app/game/systems/clanWarOperationsV115.ts \
             app/game/systems/clanWarOuterInspectionV144.ts \
             app/game/systems/clanWarOuterRerouteV144.ts \

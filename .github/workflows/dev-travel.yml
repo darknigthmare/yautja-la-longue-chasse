@@ -194,7 +194,7 @@ jobs:
         run: npm run typecheck
       - name: Strict lint of developer travel and its controlled scenes
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/dev app/game/HomeworldHub.tsx
           scripts/qa-dev-travel-browser.mjs tests/dev-travel-*.test.mjs
       - name: Destination fixtures, controlled sessions, storage isolation and Clan Ship regressions

@@ -130,7 +130,7 @@ jobs:
       - name: Strict lint of changed ship training runtime
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/ShipHub.tsx app/game/TrainingDrill.tsx
           app/game/useShipTrainingV94.ts app/game/systems/shipTrainingReceiptV94.ts
           app/game/systems/shipTrainingRecoveryV94.ts

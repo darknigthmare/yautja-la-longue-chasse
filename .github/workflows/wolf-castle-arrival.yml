@@ -125,7 +125,7 @@ jobs:
         run: npm run typecheck
       - name: Strict lint of the castle and arrival integration
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/WolfCastleScene.tsx app/game/PlanetArrivalCinematic.tsx
           app/game/GameClient.tsx app/game/CampaignMainMenu.tsx app/game/save.ts app/game/types.ts
           app/game/worldScreens.ts

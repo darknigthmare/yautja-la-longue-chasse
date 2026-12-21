@@ -105,7 +105,7 @@ jobs:
           tests/mobility-forge-cooling-v1.test.mjs
       - name: Lint craft/reducer and tool widget
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/fieldToolForgeV1.ts
           app/game/systems/residenceForgeV1.ts
           app/game/systems/houndHarnessForgeV18.ts

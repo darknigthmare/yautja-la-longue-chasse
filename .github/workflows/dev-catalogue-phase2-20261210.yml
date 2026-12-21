@@ -58,7 +58,7 @@
         },
         {
           "name": "Scoped catalogue and recipe lint",
-          "run": "npx eslint --max-warnings=0 app/dev/regional-watch-exercise.tsx app/dev/exercise.tsx app/dev/updates.ts app/dev/recent-additions-panel.tsx app/dev/development-workstreams.ts app/dev/recent-additions.ts tests/dev-travel-recent-additions-20261210.test.mjs scripts/qa-dev-catalogue-browser-20261210.mjs"
+          "run": "node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0 app/dev/regional-watch-exercise.tsx app/dev/exercise.tsx app/dev/updates.ts app/dev/recent-additions-panel.tsx app/dev/development-workstreams.ts app/dev/recent-additions.ts tests/dev-travel-recent-additions-20261210.test.mjs scripts/qa-dev-catalogue-browser-20261210.mjs"
         },
         {
           "name": "Play real catalogue, verify pinned documents and return navigation",

@@ -101,7 +101,7 @@ jobs:
         run: npm run typecheck
       - name: Lint updated game modules and JSX
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionLoyaltyMasteryBridgeV26.ts
           app/game/GameClient.tsx
           app/game/HuntCanvas.tsx

@@ -127,7 +127,7 @@ jobs:
         run: npm run typecheck
       - name: Strict lint of the interior and docking integration
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/ClanShipHub.tsx app/game/ClanShipInterior.tsx
           app/game/ClanShipOperationsPanel.tsx app/game/ClanShipSpaceEncounter.tsx
           app/game/ClanShipIncidentPanel.tsx app/game/ClanShipIncidentScene.tsx

@@ -26,6 +26,7 @@ const common = [
   'export * from "./app/game/hunterVisionV269.ts";',
   'export * from "./app/game/visionCanvas.ts";',
   'export * from "./app/game/modularWeapons.ts";',
+  'export { casterMountSideV1 } from "./app/game/hunterAssembliesV188.ts";',
   'export { defaultSave, normalizeSave } from "./app/game/save.ts";',
   'export { createSpaceRoutesV159, SPACE_ROUTES_V159 } from "./app/game/systems/spaceRoutesV159.ts";',
   'export { WEAPONS, GEAR } from "./app/game/data.ts";',

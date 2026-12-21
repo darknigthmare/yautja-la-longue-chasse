@@ -61,7 +61,7 @@
         },
         {
           "name": "Scoped lint",
-          "run": "npx eslint --max-warnings=0 app/game/hunterOfficialArsenalReferencesV264.ts app/game/hunterOfficialArsenalLinksV251.ts tests/hunter-official-references-v264.test.mjs tests/browser/official-arsenal-v264.fixture.tsx scripts/qa-official-arsenal-v264.mjs"
+          "run": "node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/hunterOfficialArsenalReferencesV264.ts app/game/hunterOfficialArsenalLinksV251.ts tests/hunter-official-references-v264.test.mjs tests/browser/official-arsenal-v264.fixture.tsx scripts/qa-official-arsenal-v264.mjs"
         },
         {
           "name": "Actual Forge choices, confirmation, reload and decoded source-bound rendering",
