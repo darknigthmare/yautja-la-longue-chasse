@@ -595,6 +595,18 @@
    {"id": "PE.1-abri", "name": "Abri sous roche", "sub": "Petite Ember", "shape": "marker", "at": [-80, 40], "size": [8, 8], "point": "lair", "play": "Repaire possible."},
    {"id": "PE.1-aiguille", "name": "Aiguille de basalte", "sub": "Petite Ember", "shape": "mound", "at": [110, 30], "size": [20, 16], "h": 9, "ground": "rock", "point": "viewpoint", "play": "Du haut de l’aiguille, à 9 m : le Vieux Port, la passe et les caseyeurs qui la prennent.", "stone": "rail", "plateau": 0.5, "tiers": 1, "ramp": 180},
    {"id": "PE.1-sente", "name": "Sente des chèvres", "sub": "Petite Ember", "shape": "pad", "at": [-100, -40], "size": [24, 6], "angle": 45, "ground": "rock", "point": "meat", "who": "chèvres sauvages", "play": "Viande fraîche : les chèvres y passent à l’aube et au soir."}
+  ]},
+  "2.2": {"island": "hollowpine", "role": "plan", "summary": "La tour de guet des forestiers, au-dessus du lac de montagne : seule la volée qui monte à sa cabine est écrite ici, le reste est le lieu nommé.", "props": ["extincteurs", "jumelles"],
+   "note": "Lot AS : zone créée pour la seule volée de la tour (perchoir hp-tour) ; la tour, le refuge, le bivouac et le barrage restent ceux du lieu nommé `fire-tower`.", "places": [
+   {"id": "2.2-tour-escalier", "name": "Escalier de la tour de guet", "sub": "Tour de guet", "shape": "marker", "at": [1, 1], "size": [10, 10], "h": 21, "stair": 270, "stairLook": "passerelle", "existing": true, "play": "Lot AS : l’escalier métallique qui monte à la cabine de la tour (21 m), sur son flanc nord, hors de la piste qui arrive du sud-ouest ; bâti par le lieu, seuls ses paliers sont posés."}
+  ]},
+  "6.6": {"island": "eastbank", "role": "plan", "summary": "Le parking aérien d’Eastbank et sa rue commerçante : seul l’escalier de secours qui monte au dernier niveau est écrit ici, le reste est le lieu nommé.", "props": ["barrières", "horodateurs"],
+   "note": "Lot AS : zone créée pour le seul escalier du parking (perchoir eb-parking), taillé dans la façade du bloc qui borde la rue, à 20 m à l’est de l’ancre.", "places": [
+   {"id": "6.6-parking-escalier", "name": "Escalier de secours du parking", "sub": "Parking aérien", "shape": "marker", "at": [20, 2], "size": [4, 4], "h": 15, "stair": 0, "stairLook": "beton", "existing": true, "play": "Lot AS : deux redans de béton (9 et 3 m) dans la façade du parking qui donne sur la rue : du trottoir au toit (15 m). Bâti par le lieu, seuls ses paliers sont posés."}
+  ]},
+  "10.5": {"island": "shallows", "role": "plan", "summary": "Le phare des Shallows sur sa pointe de roche : seuls les degrés qui montent à la galerie sont écrits ici, le reste est le lieu nommé.", "props": ["bouées", "casiers"],
+   "note": "Lot AS : zone créée pour les seuls degrés du phare (perchoir sh-phare), comme ceux du phare de Highland (7.4-phare-degres).", "places": [
+   {"id": "10.5-phare-degres", "name": "Degrés du phare des Shallows", "sub": "Phare", "shape": "marker", "at": [1, 1], "size": [14, 14], "h": 33, "stair": 90, "stairLook": "pierre", "existing": true, "play": "Lot AS : les degrés de pierre qui montent à la galerie du phare (33 m) par son flanc sud, hors du gué qui arrive du nord ; bâti par le lieu, seuls ses paliers sont posés."}
   ]}
  },
  "plans": {

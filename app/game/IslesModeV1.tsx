@@ -1344,7 +1344,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     /** ISLES-LOT-B (LD5): the traversal corridor under the hunter this frame (null outside one). */
     let couloirIci: IslesTraverseeHereV1 | null = null;
     // ISLES-LOT-AE: the level-design grid in play (perches, alarm points, quiet traversals, extraction).
-    const grille = archipelago ? createIslesLevelDesignPlayHostV1(archipelago.sites) : null;
+    const grille = archipelago ? createIslesLevelDesignPlayHostV1(archipelago.sites, archipelago) : null; // ISLES-LOT-AS: the world gives an islet's plan its coast
     // Historical maskWorn is the electronics gate; physical rendering uses the lifecycle below.
     let maskWorn=false,selectedVision:VisionMode="normal",vision:VisionRenderMode="normal",maskFlashAt=-100;
     const maskOptics=createYautjaMaskOpticsV270();
