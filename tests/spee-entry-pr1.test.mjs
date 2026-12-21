@@ -41,6 +41,10 @@ test('SPEE éteint par défaut : menu natif, aucune fabrique SPEE ni E/S externe
   for (const process of [undefined, {}, {get env() { throw Error('denied'); }}]) {
     cases.push({defaultBuild: true, globals: {process}});
   }
+  // Bundles autonomes des recettes (esbuild sans define) : aucun process Node, le menu natif doit s'afficher.
+  for (const process of [undefined, {get env() { throw Error('denied'); }}]) {
+    cases.push({globals: {process}});
+  }
   for (const options of cases) {
     const host = mountFront(options), props = host.menuProps();
     assert.equal(props.onOpenSpee, undefined);
@@ -86,7 +90,7 @@ test('SPEE actif avec la chaîne 1 : ouverture différée et retour à la même 
   assert.equal(renderMenu(returned).render().props['data-campaign-menu'], 'modes');
 });
 
-test('AST : le seul import SPEE est dans la branche vraie de SPEE_BUILD', () => {
+test('AST : le seul import SPEE est dans la branche vraie du littéral de build, sous try', () => {
   const flags = [], literals = [];
   for (const path of ['app/game/CampaignFrontEnd.tsx', 'app/game/CampaignMainMenu.tsx']) {
     const source = readFileSync(path, 'utf8');
@@ -101,17 +105,19 @@ test('AST : le seul import SPEE est dans la branche vraie de SPEE_BUILD', () => 
         literals.push([path, literal]);
         const call = node.parent;
         assert.ok(ts.isCallExpression(call) && call.expression.kind === ts.SyntaxKind.ImportKeyword && call.arguments[0] === node, path);
-        const guard = ts.findAncestor(call, ts.isConditionalExpression);
-        assert.ok(guard && ts.isIdentifier(guard.condition), path);
-        assert.equal(guard.condition.text, 'SPEE_BUILD', path);
-        assert.ok(guard.whenTrue.pos <= call.pos && call.end <= guard.whenTrue.end, path);
+        const guard = ts.findAncestor(call, ts.isIfStatement);
+        assert.ok(guard, path);
+        assert.equal(guard.expression.getText(tree).replace(/\s/g, ''), "process.env.NEXT_PUBLIC_YAUTJA_SPEE==='1'", path);
+        assert.ok(guard.thenStatement.pos <= call.pos && call.end <= guard.thenStatement.end, path);
+        assert.equal(guard.elseStatement, undefined, path);
+        assert.ok(ts.findAncestor(guard, ts.isTryStatement), path);
       }
       ts.forEachChild(node, visit);
     }
     visit(tree);
   }
   assert.deepEqual(literals, [['app/game/CampaignFrontEnd.tsx', './spee/SpeeMode']]);
-  assert.deepEqual(flags, ["process.env.NEXT_PUBLIC_YAUTJA_SPEE==='1'"]);
+  assert.deepEqual(flags, ['SpeeMode!==null']);
 });
 
 test('Build par défaut : aucun fournisseur de tuiles SPEE dans le JS client ou serveur', {

@@ -14,12 +14,17 @@ import {activateCampaignCheckpoint,continueCampaignSlot,createCampaignSlot,creat
 const Mausoleum=lazy(()=>import("./Mausoleum"));
 const BonusModes=lazy(()=>import('./MainMenuBonusModesV81'));
 const ClanWarPanelV85=lazy(()=>import('./ClanWarPanelV85'));
-// Littéral de build normalisé en "1"/"0" (next.config env, vite define). Un littéral faux
-// permet au bundler d'éliminer import() : aucun chunk SPEE dans les builds par défaut.
-const SPEE_BUILD=process.env.NEXT_PUBLIC_YAUTJA_SPEE==='1';
-const SpeeMode=SPEE_BUILD?lazy(()=>import('./spee/SpeeMode').catch(()=>({default:function SpeeUnavailable({onExit}:{onExit:()=>void}){
- return <div role="alert">Module SPEE indisponible. <button onClick={onExit}>Revenir au menu</button></div>;
-}}))):null;
+// Littéral de build normalisé en "1"/"0" (next.config env, vite define). La condition
+// reste le littéral brut : un littéral faux permet au bundler d'éliminer import(), donc
+// aucun chunk SPEE dans les builds par défaut. Les bundles autonomes des recettes n'ont
+// pas de process Node : la lecture échoue et SPEE reste éteint (cf. buildInfo.ts).
+let SpeeMode:ComponentType<{onExit:()=>void}>|null=null;
+try{
+ if(process.env.NEXT_PUBLIC_YAUTJA_SPEE==='1')SpeeMode=lazy(()=>import('./spee/SpeeMode').catch(()=>({default:function SpeeUnavailable({onExit}:{onExit:()=>void}){
+  return <div role="alert">Module SPEE indisponible. <button onClick={onExit}>Revenir au menu</button></div>;
+ }})));
+}catch{/* Aucun process Node : SPEE éteint. */}
+const SPEE_BUILD=SpeeMode!==null;
 const IslesModeV1=lazy(()=>import('./IslesModeV1'));
 const RecentSpriteLibraryV85=lazy(()=>import('./RecentSpriteLibraryV85'));
 export interface CampaignSessionEntry {slotId:CampaignSlotId;ownerCreatedAt:string;token:string;location:CampaignResumeLocation;menuMode?:MainMenuGameModeV81}
