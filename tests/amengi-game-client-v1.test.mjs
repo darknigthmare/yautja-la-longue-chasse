@@ -13,6 +13,7 @@ const saves = qa.load('app/game/save.ts');
 const campaign = qa.load('app/game/systems/amengiCampaignV1.ts');
 const native = qa.load('app/game/systems/amengiNativeHuntV1.ts');
 const kit = qa.load('app/game/systems/amengiPlayerKitV1.ts');
+const identityV3 = qa.load('app/game/systems/hunterAppearanceIdentityV3.ts');
 const medical = qa.load('app/game/systems/amengiPlayerMedicalV1.ts');
 const activities = qa.load('app/game/systems/lifeActivitiesV2.ts');
 const { activeWarpPrototypeSearchV10 } = qa.load('app/game/systems/warpPrototypeSearchCampaignV10.ts');
@@ -162,6 +163,8 @@ function host(c) {
     setSortie: value => { h.sortie = value; }, setResult: value => { h.result = value; },
     setNotice: value => { h.notice = value; }, setSelectedId: value => { h.selectedId = value; },
     setEra: value => { h.era = value; },
+    // Same worn kit as the host's useMemo: the campaign look, loadout and inventory.
+    get wornKit() { const save = c.env.saveRef.current; return { appearance: identityV3.resolveHunterPresentationV3(save, 'campaign', saves.normalizeHunterAppearanceV146).appearance, loadout: save.loadout, inventory: save.inventory }; },
     props: { get save() { return c.env.saveRef.current; }, suspended: false,
       onBegin: (id, runId, startedAt) => execute(beginNode, clientAst, c.env)(id, runId, startedAt),
       onReport: (runId, result) => c.settle(runId, result) },
