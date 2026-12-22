@@ -37,5 +37,5 @@ Les 24 signatures sont dans `app/game/spee/data/exoIdentity.json`. Chacune règl
 ## Limites
 - Les rivières ne coulent pas vers un point bas : ce sont des rubans creusés, sans source ni embouchure.
 - Une grotte de cristal est un dôme posé sur le sol, pas un réseau souterrain.
-- Seize signatures sur vingt-quatre ont été regardées dans le navigateur ; les autres sont couvertes par les tests.
+- Quinze signatures sur vingt-quatre ont été regardées dans le navigateur ; les autres sont couvertes par les tests.
 - Aucune mesure sur une vraie carte graphique.
