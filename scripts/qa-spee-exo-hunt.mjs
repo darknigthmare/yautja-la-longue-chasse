@@ -245,6 +245,36 @@ const scenes={
       await g.context.close();
     }
   },
+  /** SPEE_QA_ARMES=id,poignet:id: each weapon at the instant asked by SPEE_QA_TEMPS (active by default). */
+  async arsenal(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',phase=process.env.SPEE_QA_TEMPS??'active';
+    for(const name of (process.env.SPEE_QA_ARMES??'great-axe,blade-glaive,poignet:scimitar').split(',')){
+      const wrist=name.startsWith('poignet:')&&name.slice(8),main=wrist||name;
+      const g=await open('arsenal-'+main),{page}=g;
+      await g.start({...home,third,arms:wrist?{wrist}:{main},animals:[stalker(main==='shock-gauntlet'?14:4.2)],surveyed:['stalker']});
+      await g.pause(60);
+      await page.evaluate(q=>window.speeHold(q),'[data-hunt-gesture='+phase+']');await g.key(wrist?'f':'2');
+      await page.waitForFunction(q=>document.querySelector(q)&&window.speeHeld(),'[data-hunt-gesture='+phase+']',{polling:30});
+      await g.shot((wrist?'245-':'240-')+main+(phase==='active'?'':'-'+phase)+tag);
+      if(process.env.SPEE_QA_REPOS){await g.go();await page.waitForFunction(()=>!document.querySelector('[data-hunt-gesture=active],[data-hunt-gesture=recovery]'),null,{polling:30});await g.pause(120);await g.shot('241-'+main+'-main'+tag);await g.pause(5200);await g.shot('242-'+main+'-repos'+tag);}
+      await g.context.close();
+    }
+  },
+  /** The rack: every picture drawn, a choice kept, refused while a beast hunts back. */
+  async ratelier(){
+    for(const [name,size,touch] of [['bureau',[1280,760],false],['tactile',[390,844],true]]){
+      const g=await open('ratelier-'+name,{size,touch}),{page}=g;
+      await g.start({...home,third:true,animals:[],surveyed:['stalker']});
+      await page.keyboard.press('l');await page.getByRole('button',{name:'Arsenal'}).click();
+      await page.waitForFunction(()=>document.querySelector('[data-armory="52"]'),null,{timeout:60000,polling:100});
+      assert.equal(await page.locator('[data-arm]').count(),52);await g.shot('243-ratelier-'+name);
+      await page.locator('[data-arm=great-axe]').click();await page.locator('[data-arm=great-axe][data-worn]').waitFor();
+      await page.locator('[data-arm=scimitar]').click();await page.locator('[data-arm=scimitar][data-worn]').waitFor();await g.shot('244-ratelier-choix-'+name);
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.arsenal'))),{version:1,main:'great-axe',wrist:'scimitar'});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await g.context.close();
+    }
+  },
   async parade(){
     const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',g=await open('parade'),{page}=g;
     await g.start({...home,third,animals:[stalker(9)],surveyed:['stalker']});

@@ -64,7 +64,7 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
         onPointerUp={()=>hold(false)} onPointerCancel={()=>hold(false)} onLostPointerCapture={()=>hold(false)}
         style={{'--fill':percent(h.trophy.progress)+'%'} as CSSProperties}>
         <kbd>E</kbd>{h.trophy.progress?'Prélèvement…':'Maintenir · Prélever le trophée'}</button>}
-      {h.spear&&!h.trophy&&<small className={css.spear}>Lance · {Math.round(h.spear.distance)} m <b aria-hidden="true" style={{transform:'rotate('+h.spear.turn+'rad)'}}>↑</b></small>}
+      {h.spear&&!h.trophy&&<small className={css.spear}>{h.weapon.name} · {Math.round(h.spear.distance)} m <b aria-hidden="true" style={{transform:'rotate('+h.spear.turn+'rad)'}}>↑</b></small>}
       {g?.near&&!h.trophy&&<small className={css.spear}><kbd>{g.near==='trap'?4:5}</kbd>{g.near==='trap'?'Reprendre le piège':'Reprendre le capteur'}</small>}
       {g?.holding&&!h.trophy&&<small className={css.spear} data-hot>Piège refermé · {Math.round(g.holding.distance)} m <b aria-hidden="true" style={{transform:'rotate('+g.holding.turn+'rad)'}}>↑</b></small>}
       {g?.mark&&!h.trophy&&<small className={css.spear} data-hot={g.mark.hunter||undefined}>Capteur · {g.mark.name} · {Math.round(g.mark.distance)} m{g.count>1?' · +'+(g.count-1):''} <b aria-hidden="true" style={{transform:'rotate('+g.mark.turn+'rad)'}}>↑</b></small>}
@@ -72,14 +72,14 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
     </div>
     <div className={css.touch}>
       {button('blade','Lames','⫽')}{button('plasma','Plasma','◉',false,h.charge<h.load)}
-      {button('heavy','Lourd','⚒')}{button('lance','Lance','⟋',false,!!h.spear)}{button('parry','Parade','⛨',h.gesture==='guard')}
+      {button('heavy','Lourd','⚒')}{button('lance',h.weapon.short,'⟋',false,!!h.spear)}{button('parry','Parade','⛨',h.gesture==='guard')}
       {button('dodge','Esquive','⤺')}{button('scan','Analyse','⌖')}
       {button('veil','Voile','◌',h.veil)}{button('thermal',lensOf(h.vision)?.label??'Vision','◐',h.vision!=='bare')}
       {button('decoy','Leurre','⌁',h.decoy.left>0,!h.decoy.ready)}
       {button('trap','Piège '+(g?.traps??0),'⛒',g?.near==='trap',!g||!g.traps&&g.near!=='trap')}{button('sensor','Capteur '+(g?.sensors??0),'⍟',g?.near==='sensor',!g||!g.sensors&&g.near!=='sensor')}
       {button('heal','Soin','✚',h.healing>0,!h.kits||h.health>=100)}{button('book','Trophées','◈')}
     </div>
-    <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>1</kbd>Lourd</span>{!h.spear&&<span><kbd>2</kbd>Lance</span>}<span><kbd>3</kbd>Parade</span><span><kbd>R</kbd>Plasma</span><span><kbd>Espace</kbd>Esquive</span><span><kbd>N</kbd>Bond</span>
+    <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>1</kbd>Lourd</span>{!h.spear&&<span><kbd>2</kbd>{h.weapon.short}</span>}<span><kbd>3</kbd>Parade</span><span><kbd>R</kbd>Plasma</span><span><kbd>Espace</kbd>Esquive</span><span><kbd>N</kbd>Bond</span>
       <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Vision</span>{h.decoy.ready&&<span><kbd>J</kbd>Leurre</span>}{!!g?.traps&&<span><kbd>4</kbd>Piège</span>}{!!g?.sensors&&<span><kbd>5</kbd>Capteur</span>}<span><kbd>L</kbd>Trophées</span></div>
   </div>;
 }

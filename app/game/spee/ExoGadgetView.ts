@@ -18,7 +18,7 @@ function plate(p: Panels, tone: number, r: number, y: number, h: number, sides: 
 }
 
 /** Rubbed metal: each vertex a little darker or lighter, the same way every time. */
-function worn(root: T.Object3D, depth: number) {
+export function worn(root: T.Object3D, depth: number) {
   root.traverse(o => {
     if (!(o instanceof T.Mesh) || !(o.material instanceof T.MeshStandardMaterial)) return;
     o.material.onBeforeCompile = shader => {

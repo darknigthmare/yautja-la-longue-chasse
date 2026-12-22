@@ -1,5 +1,6 @@
 import type {LeapCue} from './exoLeapSession';
 import type {ExoHuntEvent} from './exoHunt';
+import type {MainWeapon, SwingStyle} from './exoArsenal';
 import type {ExoSurface} from './exoSurface';
 import type {DuelCue} from './starDuel';
 import type {PlanetFlight} from './planetFlight';
@@ -24,6 +25,18 @@ const field = { tones: [tone(176, 176, 1, .019), tone(178.5, 178.5, 1, .012)] };
 const latch = { tones: [tone(142, 49, .24, .12)], noises: [noise(1600, 200, .19)] };
 const hatch = { noises: [noise(560, 2900, .55), noise(132, 65, .34)] };
 const status = (on: boolean) => ({ tones: [on ? tone(380, 710, .23) : tone(580, 194, .24)] });
+/** Each held weapon by the way it moves the air, then what it is made of. */
+const swings: Record<SwingStyle, SceneAudioSound> = {
+  thrust: { tones: [tone(1300, 520, .1, .02)], noises: [noise(4200, 1500, .12, .11)] },
+  sweep: { tones: [tone(1650, 560, .16, .022)], noises: [noise(3000, 760, .22, .15)] },
+  // The shaft passes three times.
+  spin: { tones: [tone(420, 300, .3, .018)], noises: [noise(900, 2700, .12, .12), noise(2700, 800, .24, .14)] },
+  chop: { tones: [tone(300, 74, .34, .06)], noises: [noise(1500, 220, .38, .22)] },
+  lash: { tones: [tone(5200, 900, .05, .045, .12)], noises: [noise(700, 6800, .2, .16)] },
+  stab: { tones: [tone(2100, 1200, .06, .018)], noises: [noise(4800, 2100, .08, .1)] },
+  punch: { tones: [tone(190, 58, .2, .11), tone(980, 420, .08, .03)], noises: [noise(1900, 300, .16, .18)] },
+};
+const hum = [tone(118, 236, .3, .05), tone(236, 118, .34, .035)];
 const cues: Partial<Record<Phase, SceneAudioSound>> = {
   cockpit: hatch, launch: hatch, docking: latch, landed: latch, release: latch, opening: hatch,
   landing: { tones: [tone(280, 139, .42, .057)], noises: [noise(450, 180, .39)] },
@@ -33,6 +46,9 @@ const cues: Partial<Record<Phase, SceneAudioSound>> = {
   transfer: { tones: [tone(58, 244, 1, .075), tone(174, 490, .98, .032, .15)] },
   orbit: { tones: [tone(330, 330, .29), tone(495, 495, .39, .037, .16)] },
 };
+/** The gesture, with the hum of held light or the blast of the great gauntlet. */
+export const swingSound = (m: Pick<MainWeapon, 'id' | 'style' | 'glow'>): SceneAudioSound =>
+  m.id === 'shock-gauntlet' ? hunt.shock : m.glow ? {...swings[m.style], tones: [...swings[m.style].tones ?? [], ...hum]} : swings[m.style];
 // Effort, metal and beasts of the hunt on foot. Pitch falls with body weight.
 const hunt = {
   blade: { tones: [tone(1900, 640, .12, .02)], noises: [noise(3400, 900, .17, .13)] },
@@ -56,6 +72,8 @@ const hunt = {
   toss: { noises: [noise(700, 2100, .16, .09)] },
   armed: { tones: [tone(1240, 1240, .05, .035), tone(1660, 1660, .07, .035, .09)], noises: [noise(3400, 1700, .06, .06)] },
   jaws: { tones: [tone(2100, 620, .16, .07), tone(140, 48, .3, .12)], noises: [noise(5600, 900, .12, .26), noise(420, 110, .3, .14)] },
+  shock: { tones: [tone(64, 26, .9, .16), tone(520, 70, .4, .07)], noises: [noise(3800, 90, .8, .3)] },
+  drag: { tones: [tone(1700, 900, .07, .03), tone(1500, 820, .07, .03, .12), tone(1600, 760, .07, .03, .24)], noises: [noise(2600, 900, .34, .11)] },
   loose: { tones: [tone(620, 190, .24, .06)], noises: [noise(2600, 500, .2, .14)] },
   ping: { tones: [tone(1480, 1480, .07, .04), tone(1480, 1480, .07, .04, .16), tone(1960, 1960, .1, .04, .32)] },
   tread: { tones: [tone(52, 24, .8, .17), tone(31, 21, 1, .12)], noises: [noise(190, 45, .8, .2)] },
@@ -214,7 +232,7 @@ export class AudioScene {
 
   /** Combat events, once each. Threats keep their own slot: a blade or a
    * footfall never hides the warning that a beast is about to charge. */
-  hunt(events: readonly ExoHuntEvent[], e: Pick<ExoSurface, 'onFoot' | 'motion'>, cloaked: boolean, dt: number) {
+  hunt(events: readonly ExoHuntEvent[], e: Pick<ExoSurface, 'onFoot' | 'motion'>, cloaked: boolean, dt: number, main?: Pick<MainWeapon, 'id' | 'style' | 'glow'>) {
     if (this.disposed || this.context?.state !== 'running') return;
     this.layer(this.equipment, 'field', field, cloaked ? .9 : 0, 0, 880);
     this.huntStride = e.onFoot && e.motion > .05 ? this.huntStride + e.motion * dt : 0;
@@ -223,7 +241,8 @@ export class AudioScene {
       this.cue(this.movement, { tones: [tone(105, 45, .16, .05)], noises: [noise(850, 260, .17, .09)] }, this.foot * .16);
     }
     for (const event of events) switch (event.type) {
-      case 'blade': if (event.phase === 'active') this.cue(this.movement, hunt[event.arm]); break;
+      case 'blade': if (event.phase === 'active') this.cue(this.movement, event.arm === 'lance' && main ? swingSound(main) : hunt[event.arm]); break;
+      case 'dragged': this.cue(this.surroundings, hunt.drag); break;
       case 'throw': case 'guard': this.cue(this.movement, hunt[event.type]); break;
       case 'parried': this.cue(this.feedback, hunt.parried); break;
       case 'spear': this.cue(this.feedback, hunt.scan); break;
