@@ -131,10 +131,7 @@ test('the skiff holds the same camera, solar lighting and framebuffer through 12
   page.on('console',m=>{if(/WebGLProgram|GL_INVALID|WebGL: INVALID|Shader Error/.test(m.text()))errors.push(m.text());});
   await page.route('https://spee.test/**',route=>{
     const path=new URL(route.request().url()).pathname;
-    if(/^\/game\/spee\/(earth|solar)\//.test(path)){
-      const file=root+'public'+path;
-      return existsSync(file) ? route.fulfill({path:file}) : route.fulfill({status:404, body:''});
-    }
+    if(/^\/game\/spee\/(earth|solar)\//.test(path))return route.fulfill({path:root+'public'+path});
     return route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0"></body>'});
   });
   await page.goto('https://spee.test/');

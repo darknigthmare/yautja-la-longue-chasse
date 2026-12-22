@@ -31,8 +31,7 @@ test('20 SPEE sessions release listeners, animation frames and WebGL without cha
     await page.route('https://spee.test/**', route => {
       const path = new URL(route.request().url()).pathname;
       if (path.startsWith('/game/spee/earth/')) {
-        const file = fileURLToPath(new URL('../public' + path, import.meta.url));
-        return existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404, body: '' });
+        return route.fulfill({ path: fileURLToPath(new URL('../public' + path, import.meta.url)) });
       }
       return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>SPEE</title>' });
     });
