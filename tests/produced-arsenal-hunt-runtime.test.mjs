@@ -75,7 +75,7 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const names = [
   "GRAVITY",
   "externalCrossboltLoadedV282", "hunterBackWristTentacleV266",
-  "nativeFpsGearReceiptsV1", "activateGearSlotResolvedV1",
+  "nativeFpsGearReceiptsV1", "nativeFpsRangedGestureV1", "activateGearSlotResolvedV1",
   "huntGroundBiomaskColliderV4", "hitHuntGroundBiomaskV5", "huntGroundBiomaskOcclusionV5", "settleSmartDiscReturnV277",
   "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
@@ -464,7 +464,11 @@ test("LOT16 PHG bow keeps its charge and the handheld caster fires immediately t
       assert.equal(f.state.player.weaponAmmo[1], initialAmmo - attack.ammoCost);
       assert.equal(f.state.player.weaponCooldown, attack.cooldownSeconds);
       assert.equal(f.state.player.weaponChargeSeconds, 0);
+      const release = runtime.nativeFpsRangedGestureV1.get(f.state);
+      assert.equal(release?.modelId, weaponId === "yautja-bow" ? id : undefined);
+      if (weaponId === "yautja-bow") assert.equal(release.at, f.state.elapsed);
       runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+      assert.equal(runtime.nativeFpsRangedGestureV1.get(f.state), release, "a refused shot does not restart the hand animation");
       assert.equal(f.state.projectiles.length, 1, "cooldown prevents a second free shot");
       f.state.enemies = weaponId === "yautja-bow"
         ? [prey("lot16-near", shot.x + facing * 45 - 5, shot.y - 10),

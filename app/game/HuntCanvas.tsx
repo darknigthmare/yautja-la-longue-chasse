@@ -248,6 +248,8 @@ import { huntCrowdSidesV1, paintHuntCrowdBodyV1 } from "./fps/huntCrowdV1";
 import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, HUNT_FIXED_POST_ACTIONS_V1, huntFirstPersonAimV1,
   huntFirstPersonCameraV1, huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, type HuntFirstPersonModeV1, type HuntFpsActorV1,
   projectHuntFirstPersonV1, type HuntFpsFrameV1, type HuntFpsPointV1 } from "./fps/huntFirstPersonV1";
+import { huntAmbientShadeV1 } from "./fps/fpsHandLightV1";
+import { huntHandSurfaceV1 } from "./fps/fpsHandSurfaceV1";
 import { drawHuntFpsRockV1, loadHuntFpsReliefV1, type HuntFpsReliefV1 } from "./fps/huntPassageReliefV1";
 import { drawFpsHandsV1, fpsHandsAssetPathsV1, resolveFpsHandsLayoutV1, projectFpsHandsPointV1, type FpsHandsFrameV1 } from "./fps/fpsHandsV1";
 import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentationV1";
@@ -10488,14 +10490,28 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const activeItem: FpsActiveItemV1 = gearId && !swing ? { kind: "gear", id: gearId }
     : { kind: "weapon", id: handsWeapon.id, modelId: handsModelId, state: stateForWeapon(handsWeapon.id) };
   const treatment = p.medicompTreatment;
+  const timedGesture = handsWeapon.id === "yautja-bow" || handsModelId === "oni-chain-whip-phg";
+  const release = timedGesture && !reducedMotion ? nativeFpsRangedGestureV1.get(state) : null;
+  const rangedGesture = release && release.modelId === (handsModelId ?? null) && state.elapsed >= release.at && state.elapsed - release.at < .50
+    ? Math.max(.001, (state.elapsed - release.at) / .50) : 0;
   const hands: FpsHandsFrameV1 = { appearance, weaponId: handsWeapon.id, modelId: handsModelId, seconds: state.elapsed,
+    surface: huntHandSurfaceV1({ player: p, track: activeSurface(state, p.x + p.width * .5),
+      hazards: state.world.hazards, active: hazard => hazardPhaseAt(hazard, state.elapsed) === "active",
+      particles: state.goreParticles, reducedMotion, reducedGore: state.reducedGore }),
+    stabilizer: { modelId: p.weaponMechanics?.stabilizerModelId ?? null, remainingSeconds: p.weaponMechanics?.stabilizerRemainingSeconds ?? 0 },
+    illumination: { night: huntAmbientShadeV1(mission.palette.haze),
+      flash: reducedMotion ? 0 : state.projectiles.reduce((light, projectile) => {
+        if (projectile.life <= 0 || (projectile.launchDelaySeconds ?? 0) > 0 || projectile.spentPickup ||
+          (projectile.weaponId !== "plasma-caster" && projectile.weaponId !== "energy-rifle" && projectile.weaponId !== "wrist-cannon")) return light;
+        return Math.max(light, 1 - Math.hypot(projectile.x - eye.x, projectile.y - eye.y) / 170);
+      }, 0) },
     activeItem, targetingPose, vanishingPoint: { x: .5, y: camera.horizon / camera.height },
     medicalAction: treatment && sampleMedicompV270(treatment) ? { kind: "medicomp",
       phase: treatment.phase === "preparation" ? "prepare" : "apply",
       progress: clamp(1 - treatment.remainingSeconds / MEDICOMP_PHASE_SECONDS[treatment.phase], 0, 1) } : null,
     aim: { ...(targetingPose.aimNormalized ?? (fireProjection ? { x: fireProjection.x / camera.width, y: fireProjection.y / camera.height } : { x: .5, y: camera.horizon / camera.height })),
       depth: fireProjection ? fireProjection.depth / NATIVE_FPS_PIXELS_PER_METRE_V1 : 80, locked: targetingPose.phase === "locked" },
-    attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : gearId ? gearAttack : p.attackFlash > 0 ? .4 : 0,
+    attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : gearId ? gearAttack : timedGesture ? rangedGesture : p.attackFlash > 0 ? .4 : 0,
     charge: meleeWeapon || gearId ? 0 : equippedCharge, bladeExtension: p.bladeExtension, cloaked: p.cloaked,
     held: gearId && !swing ? !(["audio-decoy", "snare", "motion-sensor"].includes(gearId) &&
       state.arsenal.slots[selectedSlot!].charges === 0 && !gearAttack)
@@ -10504,7 +10520,11 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     materials: state.customLevel?.materials, relief: assets.fpsReliefV1, passageWidth: state.world.width,
     backdropParallax: state.customLevel?.backdrop?.imageParallax ?? .06,
     backdrop: assets.customBackdropV1 ?? assets.background, groundTexture: assets.fpsGroundV1, platforms: state.world.platforms, actors, segments, hands,
-    projectiles: state.projectiles.filter(projectile => projectile.life > 0).map(projectile => ({ x: projectile.x, y: projectile.y,
+    // The local tether already has a visible chain. Keep the simulation
+    // contact, pickups and the reduced-motion marker independent of it.
+    projectiles: state.projectiles.filter(projectile => projectile.life > 0 && (reducedMotion || projectile.hostile ||
+      projectile.spentPickup || projectile.weaponModelId !== "oni-chain-whip-phg" || activeItem.kind !== "weapon" ||
+      activeItem.modelId !== projectile.weaponModelId)).map(projectile => ({ x: projectile.x, y: projectile.y,
       radius: projectile.radius, color: projectile.color, hostile: projectile.hostile })),
     markers: [...markers, { x: state.world.extraction.x, y: state.world.floorY - 38, label: state.phase === 'extraction' ? 'EXTRACTION' : 'ISSUE' },
       ...state.scanNodes.filter(node => !node.scanned).map(node => ({ ...node, label: 'RELEVÉ' })),
@@ -12269,6 +12289,7 @@ function deployHuntDeviceV275(state: GameState, slotIndex: 0 | 1,
 }
 
 /** Read-only animation receipts; never persisted, charged, or inferred from clicks. */
+const nativeFpsRangedGestureV1 = new WeakMap<GameState, { modelId: string | null; at: number }>();
 const nativeFpsGearReceiptsV1 = new WeakMap<GameState, { id: GameState["arsenal"]["slots"][number]["gearId"]; slot: 0 | 1; at: number }>();
 function activateGearSlot(state: GameState, slotIndex: 0 | 1, manualAim?: Vec2): void {
   const before = state.arsenal.slots[slotIndex];
@@ -14571,6 +14592,7 @@ function playerWeapon(
 
   disturbCloak(state, weaponDefinition.id);
   player.weaponCooldown = attack.cooldownSeconds;
+  if (weapon.id === "yautja-bow" || modelId === "oni-chain-whip-phg") nativeFpsRangedGestureV1.set(state, { modelId: modelId ?? null, at: state.elapsed });
   player.weaponChargeSeconds = 0;
   if (weapon.id === "plasma-caster") player.casterMotionV1 = pulseHuntCasterMotionV1(player.casterMotionV1, player.aimAngle, player.facing);
   if (hunterModelUsesWristAimV275(weapon.id, appearance) || profile.mechanism === "sonic") player.wristCannonFirePoseSeconds = 0.18;

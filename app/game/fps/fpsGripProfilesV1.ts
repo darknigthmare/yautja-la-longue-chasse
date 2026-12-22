@@ -125,6 +125,10 @@ interface InspectedContacts {readonly primary:readonly[number,number]|null;reado
  * A null entry must not fall back to a native point on an empty trigger guard.
  */
 const inspectedContacts:Readonly<Record<string,InspectedContacts>>=Object.freeze({
+  // The bone loop, loose grass and segmented artwork have distinct painted grips.
+  "dek-razor-grass-whip-coiled-neca": {"primary":[805,208],"support":null,"trigger":null,"uncertaintyPx":8,"sha256":"745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f"},
+  "dek-razor-grass-whip-extended-neca": {"primary":[85,655],"support":null,"trigger":null,"uncertaintyPx":6,"sha256":"4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba"},
+  "wolf-chain-whip-avpr": {"primary":[176,434],"support":null,"trigger":null,"uncertaintyPx":5,"sha256":"c4097671a39704dcdd4320c2721976fe3892a72cef7f3fc0c9bcace410cf604e"},
   // The five throwing stars have different hubs. In particular the Wolf and
   // Fugitive silhouettes have openings beside the solid contact.
   "alpha-bone-shuriken": {"primary":[577,733],"support":null,"trigger":null,"uncertaintyPx":8,"sha256":"076b47a8ce61e985aabaafe8470daad40d653a8db30adf285cb8226a6083ae41"},
@@ -206,7 +210,7 @@ const handleAxes:Readonly<Record<string,{readonly primary:HandleAxis|null;readon
   "emissary2-rifle-packout-view-neca":{"primary":{"axis":[[435,1204],[352,1263]],"widthPx":50},"support":{"axis":[[675,795],[675,896]],"widthPx":41},"uncertaintyPx":14},
 });
 const nocks:Readonly<Record<string,readonly[number,number]>>=Object.freeze({
-  "legacy-bow":[192.5,231], "yautja-bow-phg":[368,775],
+  "legacy-bow":[192.5,231], "yautja-bow-phg":[368,775], "dek-bow-badlands":[235,736],
 });
 
 type Appearance = Pick<HunterAppearance, "producedArsenalSelections">;
@@ -223,7 +227,8 @@ export function resolveFpsGripProfileV1(item: FpsActiveItemV1, appearance: Appea
     const poseState = item.state && item.state !== "default" ? item.state : resolved.resolvedState;
     // Most produced blade sets call their visible extended master "default".
     const braced = (mount === "wrist-blades" && (poseState === "extended" || poseState === "default")) ||
-      (mount === "wrist-shield" && ["extended", "deployed"].includes(poseState));
+      (mount === "wrist-shield" && ["extended", "deployed"].includes(poseState)) ||
+      (mount === "wrist-gauntlet" && (visual.id === "clan-leader-tentacle-neca" || visual.id === "oni-chain-whip-phg"));
     const controlsOpen = mount === "wrist-gauntlet" && resolved.modelId === "jungle-wrist-gauntlet" && resolved.resolvedState === "deployed";
     const wornHand = controlsOpen ? hand("wrist-control", "open") : braced ? hand("wrist-braced-fist", "fist") : relaxed;
     const otherHand = controlsOpen ? hand("wrist-control", "pinch") : relaxed;
