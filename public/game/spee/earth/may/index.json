@@ -1,0 +1,391 @@
+{
+  "credit": "NASA Earth Observatory · Blue Marble Next Generation · MODIS · mai 2004 · Reto Stöckli, NASA GSFC",
+  "reference": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/",
+  "crs": "OGC:CRS84",
+  "products": [
+    {
+      "width": 5400,
+      "height": 2700,
+      "sha256": "04310dba908ab5e24bf73fbd3ef0be01bb1b820c76ae05ad7489b81a714c69a1",
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/may/world.topo.bathy.200405.3x5400x2700.jpg"
+    },
+    {
+      "width": 21600,
+      "height": 10800,
+      "sha256": "7ea43b196400df9fd4b222dac6e144670a8329b865a3ddcec79987cb013cb353",
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/may/world.topo.bathy.200405.3x21600x10800.jpg"
+    }
+  ],
+  "files": [
+    {
+      "file": "may/earth.jpg",
+      "sha256": "04310dba908ab5e24bf73fbd3ef0be01bb1b820c76ae05ad7489b81a714c69a1",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        90
+      ]
+    },
+    {
+      "file": "may/0-0.jpg",
+      "sha256": "dbb3877aee27f97ae6c601f22a6d9c87451809f84e2e31df7850ad178ef13f5b",
+      "bbox": [
+        -180,
+        60,
+        -120,
+        90
+      ]
+    },
+    {
+      "file": "may/1-0.jpg",
+      "sha256": "1c27b0870e87901f6046623dd0f601445699628388f45d0b4881f50c84a043e5",
+      "bbox": [
+        -120,
+        60,
+        -60,
+        90
+      ]
+    },
+    {
+      "file": "may/2-0.jpg",
+      "sha256": "bc4b88eb40984da240fc57f8ef29ba9cce10ba53d73aa976552653661151a461",
+      "bbox": [
+        -60,
+        60,
+        0,
+        90
+      ]
+    },
+    {
+      "file": "may/3-0.jpg",
+      "sha256": "03243aab7c72758566b89b5f5c92b1232dbdfa442af58f2d9b95410bac380aa8",
+      "bbox": [
+        0,
+        60,
+        60,
+        90
+      ]
+    },
+    {
+      "file": "may/4-0.jpg",
+      "sha256": "e2ada42c238dc3fdace21536b88aa5af4111cada471311da9af2933643665d6e",
+      "bbox": [
+        60,
+        60,
+        120,
+        90
+      ]
+    },
+    {
+      "file": "may/5-0.jpg",
+      "sha256": "11cea9cdfb6096f883e0362d17cd0d1c5a49557b471a6e28e6e51a4dd7ac396e",
+      "bbox": [
+        120,
+        60,
+        180,
+        90
+      ]
+    },
+    {
+      "file": "may/0-1.jpg",
+      "sha256": "921008e82ed05328bad95b7d643d2c4a7f6f6374f3d1adf971eab32db0db31a0",
+      "bbox": [
+        -180,
+        30,
+        -120,
+        60
+      ]
+    },
+    {
+      "file": "may/1-1.jpg",
+      "sha256": "0ed72998b26c95dbe95b581fa56d67a29aba2a43f5bc9905e9948cb6113f25df",
+      "bbox": [
+        -120,
+        30,
+        -60,
+        60
+      ]
+    },
+    {
+      "file": "may/2-1.jpg",
+      "sha256": "fa545f8d2fc53a9936459b6e3ec630c66975f84f1d6cf290b52498513ac1ac37",
+      "bbox": [
+        -60,
+        30,
+        0,
+        60
+      ]
+    },
+    {
+      "file": "may/3-1.jpg",
+      "sha256": "da90b80d8fc7beb35f38014319469a7cb29cc7c437b6c0850e6651c785178cb7",
+      "bbox": [
+        0,
+        30,
+        60,
+        60
+      ]
+    },
+    {
+      "file": "may/4-1.jpg",
+      "sha256": "bdc63ec9599b0c964b5bc99ebe6216b4935cc82999be109ea7ecb3b86d9db398",
+      "bbox": [
+        60,
+        30,
+        120,
+        60
+      ]
+    },
+    {
+      "file": "may/5-1.jpg",
+      "sha256": "83f66a7ae1ff9cd305749d2e0f0b0a7722bb354a8009fec232252a9a963b688d",
+      "bbox": [
+        120,
+        30,
+        180,
+        60
+      ]
+    },
+    {
+      "file": "may/0-2.jpg",
+      "sha256": "3de5a2e0bdb627893251bc0d668fecfeac7dc5e653c7991a3a9079a6464bcf5c",
+      "bbox": [
+        -180,
+        0,
+        -120,
+        30
+      ]
+    },
+    {
+      "file": "may/1-2.jpg",
+      "sha256": "9f924c8b40135b32f1cacc5b1f4b3743f8193417844dd39b560dfbe00d21cd9f",
+      "bbox": [
+        -120,
+        0,
+        -60,
+        30
+      ]
+    },
+    {
+      "file": "may/2-2.jpg",
+      "sha256": "e3666e6a7531ee7127ec450c29b61bcd6bcc214ebdab178f8ed798a710af99db",
+      "bbox": [
+        -60,
+        0,
+        0,
+        30
+      ]
+    },
+    {
+      "file": "may/3-2.jpg",
+      "sha256": "0fa48afcbb31efc62fc18bc81ce16c1c7b3b42750ca649bbb5ae785fcfc353c0",
+      "bbox": [
+        0,
+        0,
+        60,
+        30
+      ]
+    },
+    {
+      "file": "may/4-2.jpg",
+      "sha256": "daf3f13223cb1b27b128e49801d3c62d8451204b45e3cd72c444fdd4c192e223",
+      "bbox": [
+        60,
+        0,
+        120,
+        30
+      ]
+    },
+    {
+      "file": "may/5-2.jpg",
+      "sha256": "573cd629d82a02b452fabb7c98abc5cc0b4f27c6b9e184d87d8b3b1ffb9a79fe",
+      "bbox": [
+        120,
+        0,
+        180,
+        30
+      ]
+    },
+    {
+      "file": "may/0-3.jpg",
+      "sha256": "7155d5372a563fa871a1367272ff1fe112679fb699ef987cb88a9ec6fc1d2065",
+      "bbox": [
+        -180,
+        -30,
+        -120,
+        0
+      ]
+    },
+    {
+      "file": "may/1-3.jpg",
+      "sha256": "a28e8d4c332cba65056ba9b1b511977b57ec9051e2e9cc8fd3a55489b7487db2",
+      "bbox": [
+        -120,
+        -30,
+        -60,
+        0
+      ]
+    },
+    {
+      "file": "may/2-3.jpg",
+      "sha256": "ed726e71db05c8dba2ceaf06a40c3025661396b4d38b5d520a27f44ee0adfb24",
+      "bbox": [
+        -60,
+        -30,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "may/3-3.jpg",
+      "sha256": "206ac1933ef26af39db2134ca59b4db177ba0b73f73f584825ea603dbe3f28aa",
+      "bbox": [
+        0,
+        -30,
+        60,
+        0
+      ]
+    },
+    {
+      "file": "may/4-3.jpg",
+      "sha256": "e3cc1c9ec259c68dfe933f9d1e5cec816f046d98d3fc1188498d8c0d38c9f39e",
+      "bbox": [
+        60,
+        -30,
+        120,
+        0
+      ]
+    },
+    {
+      "file": "may/5-3.jpg",
+      "sha256": "e53cc0c56b21fb653ca14bafdc750cf66711286962b38cb1c417222971e8abed",
+      "bbox": [
+        120,
+        -30,
+        180,
+        0
+      ]
+    },
+    {
+      "file": "may/0-4.jpg",
+      "sha256": "7c854f3721ade023b664fb2e03eb361f5eb9b1707a314a52e8963ff6db93ed4a",
+      "bbox": [
+        -180,
+        -60,
+        -120,
+        -30
+      ]
+    },
+    {
+      "file": "may/1-4.jpg",
+      "sha256": "e175c1d7cf083f30cb6b5ee1aa5597666b2d68d24497d353ea678af9bbf317f9",
+      "bbox": [
+        -120,
+        -60,
+        -60,
+        -30
+      ]
+    },
+    {
+      "file": "may/2-4.jpg",
+      "sha256": "121925792e60a0c0c80eb08147afe9d4aad8c5d1bf952b149bcc2c27e984cb97",
+      "bbox": [
+        -60,
+        -60,
+        0,
+        -30
+      ]
+    },
+    {
+      "file": "may/3-4.jpg",
+      "sha256": "778fded9b7e849c612e72f28dcfc04ae1a4a673c7ba1f43e0542c5df9f5d340d",
+      "bbox": [
+        0,
+        -60,
+        60,
+        -30
+      ]
+    },
+    {
+      "file": "may/4-4.jpg",
+      "sha256": "0905b74ead00d0a184443d6f66770ae84f7f9ab39342172f5132980d5d186757",
+      "bbox": [
+        60,
+        -60,
+        120,
+        -30
+      ]
+    },
+    {
+      "file": "may/5-4.jpg",
+      "sha256": "4dc4de3f51466666c85542b33e6a51da4a8d7e975282446469281ef5caf41c53",
+      "bbox": [
+        120,
+        -60,
+        180,
+        -30
+      ]
+    },
+    {
+      "file": "may/0-5.jpg",
+      "sha256": "fcf8da27de1e0792e79ed7ec8825c511eb21422022e2081c94b3cbbaa3ed8a6c",
+      "bbox": [
+        -180,
+        -90,
+        -120,
+        -60
+      ]
+    },
+    {
+      "file": "may/1-5.jpg",
+      "sha256": "0762189275e1b533afb521b342b1e1ba25c1cde572986f978d84cb8e5fdba70a",
+      "bbox": [
+        -120,
+        -90,
+        -60,
+        -60
+      ]
+    },
+    {
+      "file": "may/2-5.jpg",
+      "sha256": "1ac3dda331657c0e6a1d9ab4a14fc722e24c1331993c0417de46cd18bd2f8cf6",
+      "bbox": [
+        -60,
+        -90,
+        0,
+        -60
+      ]
+    },
+    {
+      "file": "may/3-5.jpg",
+      "sha256": "76996a23dcd386c5daf0ed99e8674f94c8d2bea66646a4dbd9bad4fd70f127ac",
+      "bbox": [
+        0,
+        -90,
+        60,
+        -60
+      ]
+    },
+    {
+      "file": "may/4-5.jpg",
+      "sha256": "c64f16dd192ef5170fcb313b1e606d1e71ac072d9ad8361d26eea0a85b007a2a",
+      "bbox": [
+        60,
+        -90,
+        120,
+        -60
+      ]
+    },
+    {
+      "file": "may/5-5.jpg",
+      "sha256": "c29589cabbcf4085dce265f4818457e80caaf8507e01c6ca8a9eac5da3c20639",
+      "bbox": [
+        120,
+        -90,
+        180,
+        -60
+      ]
+    }
+  ]
+}

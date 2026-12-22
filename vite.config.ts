@@ -45,7 +45,10 @@ export default defineConfig(async () => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
-    define: { "process.env.NEXT_PUBLIC_YAUTJA_BUILD_ID": JSON.stringify(gameBuildIdentity()) },
+    define: {
+      "process.env.NEXT_PUBLIC_YAUTJA_BUILD_ID": JSON.stringify(gameBuildIdentity()),
+      "process.env.NEXT_PUBLIC_YAUTJA_SPEE": JSON.stringify(process.env.NEXT_PUBLIC_YAUTJA_SPEE === "1" ? "1" : "0"),
+    },
     build: {
       // Preserve a pre-cleaned local output junction only when explicitly requested.
       emptyOutDir: process.env.YAUTJA_KEEP_BUILD_ROOT === "1" ? false : undefined,

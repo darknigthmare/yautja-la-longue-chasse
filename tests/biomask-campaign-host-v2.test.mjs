@@ -18,6 +18,7 @@ const identity = source.load('app/game/systems/biomaskIdentityV2.ts');
 const workshopAccess = source.load('app/game/systems/biomaskWorkshopAccessV2.ts');
 const shipInterior = source.load('app/game/systems/shipInterior25d.ts');
 const customization = source.load('app/game/systems/hunterCustomizationV146.ts');
+const appearanceIdentityV3 = source.load('app/game/systems/hunterAppearanceIdentityV3.ts');
 const tribunal = source.load('app/game/systems/honorTribunalV147.ts');
 const client = ts.createSourceFile('GameClient.tsx', readFileSync(new URL('../app/game/GameClient.tsx', import.meta.url), 'utf8'),
   ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -121,6 +122,8 @@ function mount({ legacy = false } = {}) {
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
     reserveCapturePendingUpdateRefV1: { current: null }, missionSettlementRef: { current: false },
     normalizeHunterAppearanceV146: saves.normalizeHunterAppearanceV146,
+    captureHunterAppearanceForDepartureV3: appearanceIdentityV3.captureHunterAppearanceForDepartureV3,
+    resolveHunterPresentationV3: appearanceIdentityV3.resolveHunterPresentationV3,
     hunterBiomaskIdentityV2: identity.hunterBiomaskIdentityV2,
     ACTIVE_HUNT_SAVE_VERSION: active.ACTIVE_HUNT_SAVE_VERSION,
     ACTIVE_HUNT_RUNTIME_REVISION: active.ACTIVE_HUNT_RUNTIME_REVISION,

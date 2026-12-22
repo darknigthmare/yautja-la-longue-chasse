@@ -1,0 +1,127 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createTerrain} from '../app/game/spee/terrainModel.ts';
+import {excavateSolar,solarReading,validSolarCuts,PIT_RADIUS} from '../app/game/spee/solarExcavation.ts';
+import {galleryWorld,galleryFront,galleryLength,DEPTH,RAMP} from '../app/game/spee/gallery.ts';
+import {SOLID_IDS,worldSite,sitePosition} from '../app/game/spee/worlds.ts';
+
+const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,a+' vs '+b);
+function astronaut(m,x=16,z=23){
+  return {siteId:m.site.id,phase:'foot',insertion:'ship',ship:{x:0,z:0,y:0},supply:100,mask:true,
+    charge:100,vertical:0,player:{x,y:m.height(x,z),z},yaw:Math.PI};
+}
+function under(m,g,d,t=0){
+  const {x,z}=galleryWorld(g,d,t);
+  return {x,z,y:m.nativeHeight(x,z)-DEPTH};
+}
+
+for(const id of SOLID_IDS){
+  test(id+' · four pit depths, rock removal and a walkable second floor',()=>{
+    const site=worldSite(id,-16.3,179.99999),m=createTerrain(site);
+    const s=astronaut(m),x=16,z=29.5;
+    const ground=m.height(x,z),edge=m.height(x+PIT_RADIUS,z);
+    for(let i=1;i<=4;i++){
+      assert.equal(excavateSolar(s,m),'');
+      near(ground-m.height(x,z),1.2*i);
+      near(ground-m.floor(x,z),1.2*i);
+      near(m.height(x+PIT_RADIUS,z),edge);
+      assert.equal(m.landing(x,z),'Chantier d’extraction');
+      assert.ok(validSolarCuts(s.solarCuts));
+      assert.ok(solarReading(s,m).includes(i+'/4'));
+    }
+    assert.ok(excavateSolar(s,m));
+    assert.equal(s.charge,84);
+    const saved=structuredClone(s.solarCuts);
+    m.setCuts();
+    near(m.height(x,z),ground);
+    m.setCuts(saved);
+    near(m.height(x,z),ground-4.8);
+    assert.ok(m.features.every(f=>Math.hypot(f.x-x,f.z-z)>=PIT_RADIUS+f.radius));
+    assert.ok(excavateSolar(s,m,'tunnel'),'refuse intersecting digs');
+    s.player={x:-16,z:23,y:m.height(-16,23)};
+    assert.equal(excavateSolar(s,m,'tunnel'),'');
+    const g=s.solarCuts[1].gallery;
+    const p=under(m,g,16),roof=m.nativeHeight(p.x,p.z);
+    near(m.floor(p.x,p.z,p.y),p.y);
+    near(m.floor(p.x,p.z,roof),roof);
+    near(m.ceiling(p.x,p.z,p.y),p.y+3.5);
+    assert.equal(m.ceiling(p.x,p.z,roof),Infinity);
+    assert.ok(!m.blocked(p.x,p.z,p.y));
+    assert.ok(m.blocked(p.x,p.z,p.y+2));
+    assert.ok(!m.visiblePoint({...p,y:p.y+1},{...p,y:roof+2}));
+    assert.ok(!m.excavation.canMove(p,p.x+2.2,p.z));
+    assert.ok(!m.excavation.canMove(p,p.x,g.z+galleryFront(g)));
+    const ramp=galleryWorld(g,RAMP/2,0);
+    near(m.height(ramp.x,ramp.z),m.nativeHeight(ramp.x,ramp.z)-DEPTH/2);
+    assert.equal(m.landing(0,0),null);
+  });
+}
+
+test('A collapse never entombs the pilot, a cleared face reopens and excavation stops at six sections',()=>{
+  const m=createTerrain(worldSite('mars',2,45)),s=astronaut(m);
+  const gallery=()=>s.solarCuts[0].gallery;
+  assert.equal(excavateSolar(s,m,'tunnel'),'');
+  s.player=under(m,gallery(),galleryLength(gallery())-1);
+  assert.ok(excavateSolar(s,m,'collapse'));
+  s.player=under(m,gallery(),RAMP);
+  assert.equal(excavateSolar(s,m,'collapse'),'');
+  assert.ok(gallery().blocked);
+  assert.equal(excavateSolar(s,m,'dig'),'');
+  for(let i=2;i<=6;i++){
+    s.player=under(m,gallery(),galleryFront(gallery())-1.6);
+    assert.equal(excavateSolar(s,m,'tunnel'),'');
+    assert.equal(gallery().sections,i);
+    assert.equal(gallery().blocked,i===3||i===5);
+    if(gallery().blocked){
+      const rock=under(m,gallery(),galleryLength(gallery())-1);
+      assert.ok(m.floor(rock.x,rock.z,rock.y)>rock.y+5);
+      assert.equal(excavateSolar(s,m,'dig'),'');
+      near(m.floor(rock.x,rock.z,rock.y),rock.y);
+    }
+  }
+  assert.equal(galleryLength(gallery()),54);
+  s.player=under(m,gallery(),53);
+  assert.ok(excavateSolar(s,m,'tunnel'));
+  assert.ok(!gallery().blocked);
+  assert.equal(gallery().sections,6);
+});
+
+test('Persistent metres survive a polar origin shift and remain isolated by body',()=>{
+  const site=worldSite('moon',89.99999,179.99999);
+  const m=createTerrain(site),s=astronaut(m);
+  s.yaw=0;
+  assert.equal(excavateSolar(s,m),'');
+  const p=s.solarCuts[0].pit;
+  const centre=sitePosition(site,{...p,y:0});
+  const nearby=worldSite('moon',centre.lat,centre.lon);
+  const moved=createTerrain(nearby,s.solarCuts);
+  const transformed=moved.excavation.pits[0];
+  assert.ok(Math.hypot(transformed.x,transformed.z)<.2);
+  near(moved.excavation.pitDepth(transformed.x,transformed.z),1.2);
+  assert.equal(createTerrain(worldSite('mars',centre.lat,centre.lon),s.solarCuts).excavation.pits.length,0);
+});
+
+test('Earth, untrusted saves, protected zones and insufficient power cannot authorize a cut',()=>{
+  const m=createTerrain(worldSite('mars',0,30)),s=astronaut(m);
+  const pit={x:22,z:31,level:2};
+  const gallery={x:15,z:14,heading:1,sections:1,blocked:false};
+  const site=m.site.id;
+  assert.ok(validSolarCuts([{site,pit},{site,gallery}]));
+  for(const entry of [null,{},[],{site:'earth',pit},{site:'earth@0,0',gallery},{site:'mars@-91,0',pit},
+    {site,pit:{...pit,level:1.2}},{site,pit:{...pit,x:Infinity}},{site,pit:{...pit,z:349}},
+    {site,pit:{...pit,y:5}},{site,gallery:{...gallery,heading:NaN}},{site,gallery:{...gallery,sections:7}},
+    {site,gallery:{...gallery,blocked:1}},{site,pit,gallery}])assert.equal(validSolarCuts([entry]),false);
+  assert.ok(!validSolarCuts([{site,pit},{site,pit}]));
+  assert.ok(!validSolarCuts(Array.from({length:33},(_,i)=>({site,pit:{...pit,x:i*15-240}}))));
+  assert.ok(!validSolarCuts(Array.from({length:17},(_,i)=>({site,gallery:{...gallery,x:i*30-240}}))));
+  const earth=createTerrain({...m.site,id:'earth',bodyId:'earth'},[{site,pit}]);
+  assert.equal(earth.excavation,null);
+  assert.equal(earth.setCuts([{site,pit}]),false);
+  for(const action of ['dig','tunnel','collapse'])assert.ok(excavateSolar(astronaut(earth),earth,action));
+  assert.ok(excavateSolar(astronaut(m,0,2),m));
+  assert.ok(excavateSolar(astronaut(m,0,31.5),m));
+  s.charge=1;
+  assert.ok(excavateSolar(s,m));
+  assert.equal(s.charge,1);
+  assert.equal(s.solarCuts,undefined);
+});

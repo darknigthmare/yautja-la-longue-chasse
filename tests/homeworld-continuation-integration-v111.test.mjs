@@ -10,6 +10,8 @@ import {getHistoricalHomeworldExcelContextV112} from '../scripts/historical-exce
 
 const route=archiveContinuationRouteV111(),initial=structuredClone(route.state()),{qa,owner,b}=route;
 const saves=qa.load('app/game/save.ts');
+// Save V14 derives a legacy campaign's shared appearance identity from its owner date.
+const identityV3=qa.load('app/game/systems/hunterAppearanceIdentityV3.ts');
 const {emptyHarvestInventoryV112}=qa.load('app/game/systems/harvestInventoryV112.ts');
 const {normalizeHuntAccessibilityV112}=qa.load('app/game/systems/huntAccessibilityV112.ts');
 const {DEFAULT_CHROMATICS_V113}=qa.load('app/game/hunterChromaticsV113.ts');
@@ -240,7 +242,7 @@ test('V111 actual interact refuses an available doorway while A carries the frag
 
 test('V111 Save11 to13 preserves the genuine V110 campaign and B document while initializing additive hunting and appearance defaults',async()=>{
   const history=await getHistoricalHomeworldExcelContextV111(),old=homeworldSceneSsrV78(history.root).load('app/game/save.ts');
-  assert.equal(old.SAVE_VERSION,11);assert.equal(saves.SAVE_VERSION,13);
+  assert.equal(old.SAVE_VERSION,11);assert.equal(saves.SAVE_VERSION,14);
   const state=stateAt('working'),legacy=old.defaultSave(owner);
   legacy.profile.hunterName='Migration · constat B conservé';legacy.settings.masterVolume=.37;
   legacy.homeworld.visitedDistrictIds=['port'];legacy.homeworld.archivePlaqueV109=state.base;
@@ -248,7 +250,8 @@ test('V111 Save11 to13 preserves the genuine V110 campaign and B document while 
   legacy.homeworld.locationV77=oldLocation.createHomeworldCheckpointV77(owner,'0',state.actor,null,state.actor);
   const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
   const migrated=saves.parseSaveImport(JSON.stringify(previous)).save;assert(migrated);
-  assert.deepEqual(migrated,{...previous,version:13,
+  assert.deepEqual(migrated,{...previous,version:14,
+    appearanceIdentityV3:identityV3.normalizeHunterAppearanceIdentityV3(undefined,previous.createdAt),
     planetaryClockV1:{version:1,ownerCreatedAt:owner,elapsedGameMs:0},
     profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
@@ -267,12 +270,13 @@ test('V111 Save11 to13 preserves the genuine V110 campaign and B document while 
 
 test('V111 genuine Save12 carried continuation migrates to13 without changing either document or inventing a gauntlet archive',async()=>{
   const history=await getHistoricalHomeworldExcelContextV112(),old=homeworldSceneSsrV78(history.root).load('app/game/save.ts');
-  assert.equal(old.SAVE_VERSION,12);assert.equal(saves.SAVE_VERSION,13);
+  assert.equal(old.SAVE_VERSION,12);assert.equal(saves.SAVE_VERSION,14);
   const legacy=campaign(stateAt('carried'),old);
   legacy.profile.hunterName='Migration · fragment A porté';legacy.settings.masterVolume=.41;
   const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
   const exact=JSON.stringify(previous),migrated=saves.parseSaveImport(exact);assert.equal(migrated.failure,null);
-  assert.deepEqual(migrated.save,{...previous,version:13,
+  assert.deepEqual(migrated.save,{...previous,version:14,
+    appearanceIdentityV3:identityV3.normalizeHunterAppearanceIdentityV3(undefined,previous.createdAt),
     planetaryClockV1:{version:1,ownerCreatedAt:owner,elapsedGameMs:0},
     profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
@@ -323,7 +327,7 @@ test('V111 genuine Save11 and Save12 preserve custom X controls through pod migr
 test('V111 actual V110 client refuses genuine Save12 and current Save13 continuations without overwriting primary or backup',async()=>{
   const history=await getHistoricalHomeworldExcelContextV111(),old=homeworldSceneSsrV78(history.root).load('app/game/save.ts');
   const history12=await getHistoricalHomeworldExcelContextV112(),previousClient=homeworldSceneSsrV78(history12.root).load('app/game/save.ts');
-  assert.equal(old.SAVE_VERSION,11);assert.equal(previousClient.SAVE_VERSION,12);assert.equal(saves.SAVE_VERSION,13);
+  assert.equal(old.SAVE_VERSION,11);assert.equal(previousClient.SAVE_VERSION,12);assert.equal(saves.SAVE_VERSION,14);
   for(const writer of [previousClient,saves]){
     const values=new Map(),key='v111-downgrade-protection-'+writer.SAVE_VERSION;
     const storage={getItem:name=>values.get(name)??null,setItem:(name,value)=>values.set(name,value),removeItem:name=>values.delete(name)};
@@ -339,7 +343,7 @@ test('V111 actual V110 client refuses genuine Save12 and current Save13 continua
     assert.equal(old.writeSaveWithStatus(denied.save,storage,key).persisted,false);
     assert.equal(old.writeSaveWithStatus(actual,storage,key).persisted,false);
     assert.deepEqual([...values],durable,'the older client cannot change either durable slot through its normal load/write APIs');
-    const loaded=saves.loadSaveWithStatus(storage,key);assert(loaded.loaded);assert.equal(loaded.save.version,13);
+    const loaded=saves.loadSaveWithStatus(storage,key);assert(loaded.loaded);assert.equal(loaded.save.version,14);
     assert.equal(JSON.stringify(loaded.save.homeworld.archivePlaqueV109),JSON.stringify(actual.homeworld.archivePlaqueV109));
     assert.equal(JSON.stringify(loaded.save.homeworld.archiveContinuationV111),JSON.stringify(actual.homeworld.archiveContinuationV111));
   }
@@ -357,7 +361,7 @@ test('V111 integrated main keeps a real field-tool purchase through Save11 migra
   assert.equal(purchase.save.profile.clanMarks,120);assert.deepEqual(purchase.save.inventory.fieldToolIds,['flaying-tool']);
   assert.equal(purchase.save.homeworld.archiveContinuationV111,undefined);
   const migrated=saves.parseSaveImport(JSON.stringify(purchase.save));assert.equal(migrated.failure,null);
-  assert.equal(migrated.save.version,13);assert.deepEqual(migrated.save.inventory.fieldToolIds,['flaying-tool']);
+  assert.equal(migrated.save.version,14);assert.deepEqual(migrated.save.inventory.fieldToolIds,['flaying-tool']);
   assert.equal(migrated.save.gauntletV134,undefined);
   assert.equal(migrated.save.profile.clanMarks,120);assert.deepEqual(migrated.save.loadout,purchase.save.loadout);
   assert.equal(JSON.stringify(migrated.save.homeworld.archivePlaqueV109),JSON.stringify(state.base));

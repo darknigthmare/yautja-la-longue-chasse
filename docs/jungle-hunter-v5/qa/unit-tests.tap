@@ -1,0 +1,892 @@
+TAP version 13
+# Subtest: another morphology alone requires an adaptation or an explicitly reviewed reuse
+ok 1 - another morphology alone requires an adaptation or an explicitly reviewed reuse
+  ---
+  duration_ms: 3.296462
+  type: 'test'
+  ...
+# Subtest: an exact reviewed dedicated drawing wins over a valid reuse of the same logical mask
+ok 2 - an exact reviewed dedicated drawing wins over a valid reuse of the same logical mask
+  ---
+  duration_ms: 1.893781
+  type: 'test'
+  ...
+# Subtest: a dedicated candidate remains unreviewed without falling back to another morphology
+ok 3 - a dedicated candidate remains unreviewed without falling back to another morphology
+  ---
+  duration_ms: 0.606173
+  type: 'test'
+  ...
+# Subtest: reviewed reuse retains the original PNG, dimensions, material mask and source body
+ok 4 - reviewed reuse retains the original PNG, dimensions, material mask and source body
+  ---
+  duration_ms: 1.214478
+  type: 'test'
+  ...
+# Subtest: source capture is independent and binds the exact asset, source body and alpha-zone registration
+ok 5 - source capture is independent and binds the exact asset, source body and alpha-zone registration
+  ---
+  duration_ms: 0.313532
+  type: 'test'
+  ...
+# Subtest: a source asset, body, offset or material revision change invalidates the reuse certificate
+ok 6 - a source asset, body, offset or material revision change invalidates the reuse certificate
+  ---
+  duration_ms: 1.411536
+  type: 'test'
+  ...
+# Subtest: a certificate for another target body revision never authorizes reuse
+ok 7 - a certificate for another target body revision never authorizes reuse
+  ---
+  duration_ms: 0.708527
+  type: 'test'
+  ...
+# Subtest: reuse needs a review record and all fit checks, including silhouette, clearance and native scale
+ok 8 - reuse needs a review record and all fit checks, including silhouette, clearance and native scale
+  ---
+  duration_ms: 0.871422
+  type: 'test'
+  ...
+# Subtest: no unreviewed source, fake transformation or undeclared morphology becomes reusable
+ok 9 - no unreviewed source, fake transformation or undeclared morphology becomes reusable
+  ---
+  duration_ms: 0.90325
+  type: 'test'
+  ...
+# Subtest: reuse cannot substitute another view, pose, state, frame, anatomical side, layer, slot or piece
+ok 10 - reuse cannot substitute another view, pose, state, frame, anatomical side, layer, slot or piece
+  ---
+  duration_ms: 1.619668
+  type: 'test'
+  ...
+# Subtest: the target placement must preserve an integer unchanged pixel rectangle inside its body canvas
+ok 11 - the target placement must preserve an integer unchanged pixel rectangle inside its body canvas
+  ---
+  duration_ms: 0.823159
+  type: 'test'
+  ...
+# Subtest: tinting a reused drawing still requires its exact authored material map
+ok 12 - tinting a reused drawing still requires its exact authored material map
+  ---
+  duration_ms: 0.944963
+  type: 'test'
+  ...
+# Subtest: duplicate or ambiguous proofs fail closed, while an obsolete source proof cannot override a current one
+ok 13 - duplicate or ambiguous proofs fail closed, while an obsolete source proof cannot override a current one
+  ---
+  duration_ms: 0.821256
+  type: 'test'
+  ...
+# Subtest: all camera plans preserve the exact common model, skin, pigments and actor snapshot
+ok 14 - all camera plans preserve the exact common model, skin, pigments and actor snapshot
+  ---
+  duration_ms: 5.277705
+  type: 'test'
+  ...
+# Subtest: missing or malformed targets stay explicit; no production body or source is fabricated
+ok 15 - missing or malformed targets stay explicit; no production body or source is fabricated
+  ---
+  duration_ms: 0.453693
+  type: 'test'
+  ...
+# Subtest: new actors have distinct instance and profile IDs even with identical creation time and look
+ok 16 - new actors have distinct instance and profile IDs even with identical creation time and look
+  ---
+  duration_ms: 6.333115
+  type: 'test'
+  ...
+# Subtest: legacy migration is deterministic, read-only and never requests randomness
+ok 17 - legacy migration is deterministic, read-only and never requests randomness
+  ---
+  duration_ms: 22.277197
+  type: 'test'
+  ...
+# Subtest: write, reload and portable import retain identity, exact local null overrides and the visual revision
+ok 18 - write, reload and portable import retain identity, exact local null overrides and the visual revision
+  ---
+  duration_ms: 7.778179
+  type: 'test'
+  ...
+# Subtest: camera, pose, timestamps and account progress cannot change an actor's profile or appearance key
+ok 19 - camera, pose, timestamps and account progress cannot change an actor's profile or appearance key
+  ---
+  duration_ms: 1.37476
+  type: 'test'
+  ...
+# Subtest: pigment, part, actual equipment and worn surface changes invalidate content without replacing actor IDs
+ok 20 - pigment, part, actual equipment and worn surface changes invalidate content without replacing actor IDs
+  ---
+  duration_ms: 0.986315
+  type: 'test'
+  ...
+# Subtest: canonical keys ignore object ordering while retaining array order and explicit null inheritance choices
+ok 21 - canonical keys ignore object ordering while retaining array order and explicit null inheritance choices
+  ---
+  duration_ms: 0.309656
+  type: 'test'
+  ...
+# Subtest: the resolved outfit slot owns its profile across modes; explicit outfit snapshots keep their priority
+ok 22 - the resolved outfit slot owns its profile across modes; explicit outfit snapshots keep their priority
+  ---
+  duration_ms: 1.190833
+  type: 'test'
+  ...
+# Subtest: unchanged presentations keep appearance references so parent renders do not restart gameplay
+ok 23 - unchanged presentations keep appearance references so parent renders do not restart gameplay
+  ---
+  duration_ms: 0.680144
+  type: 'test'
+  ...
+# Subtest: normalization cache observes actual snapshot edits and never crosses normalizer rules
+ok 24 - normalization cache observes actual snapshot edits and never crosses normalizer rules
+  ---
+  duration_ms: 0.672101
+  type: 'test'
+  ...
+# Subtest: selecting or removing the real Feral backpack changes the complete visual key, not the actor or camera identity
+ok 25 - selecting or removing the real Feral backpack changes the complete visual key, not the actor or camera identity
+  ---
+  duration_ms: 1.85349
+  type: 'test'
+  ...
+# Subtest: a cached outfit observes V181 backpack edits and removals while a captured departure keeps its original layer
+ok 26 - a cached outfit observes V181 backpack edits and removals while a captured departure keeps its original layer
+  ---
+  duration_ms: 0.745923
+  type: 'test'
+  ...
+# Subtest: PHG references that choose distinct installed body-study images are retained in the visual key
+ok 27 - PHG references that choose distinct installed body-study images are retained in the visual key
+  ---
+  duration_ms: 0.643138
+  type: 'test'
+  ...
+# Subtest: Golden Angel rendering remains keyed by its actual sword model and equipped weapon, without a phantom scabbard
+ok 28 - Golden Angel rendering remains keyed by its actual sword model and equipped weapon, without a phantom scabbard
+  ---
+  duration_ms: 0.853685
+  type: 'test'
+  ...
+# Subtest: departure captures the worn outfit and equipment once, isolated from all later live edits
+ok 29 - departure captures the worn outfit and equipment once, isolated from all later live edits
+  ---
+  duration_ms: 0.785072
+  type: 'test'
+  ...
+# Subtest: base-profile departure stays JSON-safe with absent optional wear and does not share nested paint data
+ok 30 - base-profile departure stays JSON-safe with absent optional wear and does not share nested paint data
+  ---
+  duration_ms: 0.308644
+  type: 'test'
+  ...
+# Subtest: malformed identity metadata repairs deterministically without changing appearance or campaign progress
+ok 31 - malformed identity metadata repairs deterministically without changing appearance or campaign progress
+  ---
+  duration_ms: 1.139145
+  type: 'test'
+  ...
+# Subtest: native skin and head use the same existing skin palette in all 17 views
+ok 32 - native skin and head use the same existing skin palette in all 17 views
+  ---
+  duration_ms: 3.604066
+  type: 'test'
+  ...
+# Subtest: native primary:null means inherit, while user slot:null explicitly keeps source colors
+ok 33 - native primary:null means inherit, while user slot:null explicitly keeps source colors
+  ---
+  duration_ms: 0.642207
+  type: 'test'
+  ...
+# Subtest: user parts preserve local > piece > channel priority without duplicating its implementation
+ok 34 - user parts preserve local > piece > channel priority without duplicating its implementation
+  ---
+  duration_ms: 0.650249
+  type: 'test'
+  ...
+# Subtest: a same source photo used by two actors never shares mutable colors
+ok 35 - a same source photo used by two actors never shares mutable colors
+  ---
+  duration_ms: 0.346001
+  type: 'test'
+  ...
+# Subtest: native biomask preserves its appearance gate and avoids duplicate shell tint
+ok 36 - native biomask preserves its appearance gate and avoids duplicate shell tint
+  ---
+  duration_ms: 0.400353
+  type: 'test'
+  ...
+# Subtest: chest and native wristblades retain their exact piece zones and channel owner
+ok 37 - chest and native wristblades retain their exact piece zones and channel owner
+  ---
+  duration_ms: 0.448786
+  type: 'test'
+  ...
+# Subtest: native caster articulation owns its specific primary and preserves the other zones
+ok 38 - native caster articulation owns its specific primary and preserves the other zones
+  ---
+  duration_ms: 0.764661
+  type: 'test'
+  ...
+# Subtest: produced caster models keep whole-piece colors and the selected canonical model across cameras
+ok 39 - produced caster models keep whole-piece colors and the selected canonical model across cameras
+  ---
+  duration_ms: 0.696609
+  type: 'test'
+  ...
+# Subtest: produced wristblades inherit their inventory-bound family rather than caster or generic metal
+ok 40 - produced wristblades inherit their inventory-bound family rather than caster or generic metal
+  ---
+  duration_ms: 0.313662
+  type: 'test'
+  ...
+# Subtest: missing models, foreign visuals and effect-only imagery are never assigned pretend equipment colors
+ok 41 - missing models, foreign visuals and effect-only imagery are never assigned pretend equipment colors
+  ---
+  duration_ms: 0.343106
+  type: 'test'
+  ...
+# Subtest: native V139 gauntlet keeps its livery, display light and model instead of borrowing armorHex
+ok 42 - native V139 gauntlet keeps its livery, display light and model instead of borrowing armorHex
+  ---
+  duration_ms: 0.660945
+  type: 'test'
+  ...
+# Subtest: declared anatomy stays unchanged even when a user slot says front/back
+ok 43 - declared anatomy stays unchanged even when a user slot says front/back
+  ---
+  duration_ms: 0.627825
+  type: 'test'
+  ...
+# Subtest: unsupported color owners fail closed without adding approved assets or masks
+ok 44 - unsupported color owners fail closed without adding approved assets or masks
+  ---
+  duration_ms: 0.363247
+  type: 'test'
+  ...
+# Subtest: the actual ship hub renders the campaign outfit while keeping the real equipped armor
+ok 45 - the actual ship hub renders the campaign outfit while keeping the real equipped armor
+  ---
+  duration_ms: 42.01432
+  type: 'test'
+  ...
+# Subtest: the Oseris actor receives both the outfit morphology and its matching modular appearance
+ok 46 - the Oseris actor receives both the outfit morphology and its matching modular appearance
+  ---
+  duration_ms: 6.425093
+  type: 'test'
+  ...
+# Subtest: regional hunts and Isles copy the same worn choices; Isles preserves identity without live snapshot writes
+ok 47 - regional hunts and Isles copy the same worn choices; Isles preserves identity without live snapshot writes
+  ---
+  duration_ms: 2.806845
+  type: 'test'
+  ...
+# Subtest: 17 view IDs preserve the V187 contract and keep both FPS contexts explicit
+ok 48 - 17 view IDs preserve the V187 contract and keep both FPS contexts explicit
+  ---
+  duration_ms: 1.250152
+  type: 'test'
+  ...
+# Subtest: all 17 views receive one immutable appearance, equipment and color snapshot
+ok 49 - all 17 views receive one immutable appearance, equipment and color snapshot
+  ---
+  duration_ms: 1.980171
+  type: 'test'
+  ...
+# Subtest: two actors using the same preset keep independent colors and identities
+ok 50 - two actors using the same preset keep independent colors and identities
+  ---
+  duration_ms: 0.273051
+  type: 'test'
+  ...
+# Subtest: an inspection may remove equipment without inventing items to fill campaign tuples
+ok 51 - an inspection may remove equipment without inventing items to fill campaign tuples
+  ---
+  duration_ms: 0.18591
+  type: 'test'
+  ...
+# Subtest: exact reviewed piece resolves without changing its logical ID
+ok 52 - exact reviewed piece resolves without changing its logical ID
+  ---
+  duration_ms: 0.195764
+  type: 'test'
+  ...
+# Subtest: view, pose, state and frame are exact: a front image never pretends to be a missing view
+ok 53 - view, pose, state and frame are exact: a front image never pretends to be a missing view
+  ---
+  duration_ms: 0.168955
+  type: 'test'
+  ...
+# Subtest: morph, slot, body version and body SHA mismatches fail explicitly
+ok 54 - morph, slot, body version and body SHA mismatches fail explicitly
+  ---
+  duration_ms: 0.182776
+  type: 'test'
+  ...
+# Subtest: a near/far rig slot cannot imply anatomical left or right
+ok 55 - a near/far rig slot cannot imply anatomical left or right
+  ---
+  duration_ms: 0.1857
+  type: 'test'
+  ...
+# Subtest: detachable crops retain integer offsets on the exact native body canvas
+ok 56 - detachable crops retain integer offsets on the exact native body canvas
+  ---
+  duration_ms: 0.549487
+  type: 'test'
+  ...
+# Subtest: generated or merely technically tested candidates await artistic review
+ok 57 - generated or merely technically tested candidates await artistic review
+  ---
+  duration_ms: 0.434344
+  type: 'test'
+  ...
+# Subtest: recoloring requires an authored material mask tied to the exact layer
+ok 58 - recoloring requires an authored material mask tied to the exact layer
+  ---
+  duration_ms: 0.733404
+  type: 'test'
+  ...
+# Subtest: an asymmetric piece cannot use a mirrored image or equal left/right source hashes
+ok 59 - an asymmetric piece cannot use a mirrored image or equal left/right source hashes
+  ---
+  duration_ms: 0.260853
+  type: 'test'
+  ...
+# Subtest: duplicate IDs and ambiguous registrations never pick whichever array entry comes first
+ok 60 - duplicate IDs and ambiguous registrations never pick whichever array entry comes first
+  ---
+  duration_ms: 0.169925
+  type: 'test'
+  ...
+# Subtest: Jungle Hunter masters remain individual unreviewed studies, never tintable equipment
+ok 61 - Jungle Hunter masters remain individual unreviewed studies, never tintable equipment
+  ---
+  duration_ms: 0.446432
+  type: 'test'
+  ...
+# Subtest: the 13 copied master files preserve their registered SHA, native pixels and CU-FACE alpha
+ok 62 - the 13 copied master files preserve their registered SHA, native pixels and CU-FACE alpha
+  ---
+  duration_ms: 341.895616
+  type: 'test'
+  ...
+# Subtest: confirmed owner-only paint retains gameplay progress and does not mutate source
+ok 63 - confirmed owner-only paint retains gameplay progress and does not mutate source
+  ---
+  duration_ms: 1.821873
+  type: 'test'
+  ...
+# Subtest: foreign owner never reaches writer
+ok 64 - foreign owner never reaches writer
+  ---
+  duration_ms: 0.135845
+  type: 'test'
+  ...
+# Subtest: blocked write never publishes the cosmetic candidate
+ok 65 - blocked write never publishes the cosmetic candidate
+  ---
+  duration_ms: 0.160933
+  type: 'test'
+  ...
+# Subtest: ambiguous readback can only recover exact owner's receipt
+ok 66 - ambiguous readback can only recover exact owner's receipt
+  ---
+  duration_ms: 0.135784
+  type: 'test'
+  ...
+# Subtest: unconfirmed, conflicted and unreadable readbacks refuse
+ok 67 - unconfirmed, conflicted and unreadable readbacks refuse
+  ---
+  duration_ms: 0.29891
+  type: 'test'
+  ...
+# Subtest: throwing writer or wrong-owner receipt are refused
+ok 68 - throwing writer or wrong-owner receipt are refused
+  ---
+  duration_ms: 0.171689
+  type: 'test'
+  ...
+# Subtest: null modern palette is an explicit reset, not a legacy PR25 import
+ok 69 - null modern palette is an explicit reset, not a legacy PR25 import
+  ---
+  duration_ms: 0.332351
+  type: 'test'
+  ...
+# Subtest: V135: Alpha's first skin change preserves biomask lineage in durable save
+ok 70 - V135: Alpha's first skin change preserves biomask lineage in durable save
+  ---
+  duration_ms: 0.242465
+  type: 'test'
+  ...
+# Subtest: V135: Samurai remains identifiable but an unrelated Yautja cannot forge mask rights
+ok 71 - V135: Samurai remains identifiable but an unrelated Yautja cannot forge mask rights
+  ---
+  duration_ms: 0.235305
+  type: 'test'
+  ...
+# Subtest: mask paint updates the inherited primary but keeps material, decal and independently painted zones
+ok 72 - mask paint updates the inherited primary but keeps material, decal and independently painted zones
+  ---
+  duration_ms: 0.696979
+  type: 'test'
+  ...
+# Subtest: V146 piece colours are normalised per zone the piece really has
+ok 73 - V146 piece colours are normalised per zone the piece really has
+  ---
+  duration_ms: 1051.675534
+  type: 'test'
+  ...
+# Subtest: V146 a piece colour replaces its channel colour for that layer only
+ok 74 - V146 a piece colour replaces its channel colour for that layer only
+  ---
+  duration_ms: 0.706724
+  type: 'test'
+  ...
+# Subtest: V146 zone recolouring keeps volumes: 50 % grey takes exactly the chosen colour
+ok 75 - V146 zone recolouring keeps volumes: 50 % grey takes exactly the chosen colour
+  ---
+  duration_ms: 0.827635
+  type: 'test'
+  ...
+# Subtest: V146 multiplayer readability lifts near-black colours, team outline is fixed
+ok 76 - V146 multiplayer readability lifts near-black colours, team outline is fixed
+  ---
+  duration_ms: 0.407784
+  type: 'test'
+  ...
+# Subtest: V146 biome camouflage only counts in solo and coop, capped at 10 %
+ok 77 - V146 biome camouflage only counts in solo and coop, capped at 10 %
+  ---
+  duration_ms: 1.043822
+  type: 'test'
+  ...
+# Subtest: V146 outfits: ten slots, one per mode, delete clears the mode
+ok 78 - V146 outfits: ten slots, one per mode, delete clears the mode
+  ---
+  duration_ms: 1.538596
+  type: 'test'
+  ...
+# Subtest: V146 share codes round-trip and never grant unearned marks
+ok 79 - V146 share codes round-trip and never grant unearned marks
+  ---
+  duration_ms: 0.89677
+  type: 'test'
+  ...
+# Subtest: V146 cosmetics are earned by play and stay earned
+ok 80 - V146 cosmetics are earned by play and stay earned
+  ---
+  duration_ms: 0.913154
+  type: 'test'
+  ...
+# Subtest: V146 wear: mission wear from damage, heavy hits crack pieces until a paid repair
+ok 81 - V146 wear: mission wear from damage, heavy hits crack pieces until a paid repair
+  ---
+  duration_ms: 0.671091
+  type: 'test'
+  ...
+# Subtest: V146 clan palette gives each NPC a small, stable variation
+ok 82 - V146 clan palette gives each NPC a small, stable variation
+  ---
+  duration_ms: 0.625071
+  type: 'test'
+  ...
+# Subtest: V146 save: appearance fields survive, preset becomes custom, mission wear and marks are recorded
+ok 83 - V146 save: appearance fields survive, preset becomes custom, mission wear and marks are recorded
+  ---
+  duration_ms: 11.412751
+  type: 'test'
+  ...
+# Subtest: V146 renderers and campaign use the per-piece contract
+ok 84 - V146 renderers and campaign use the per-piece contract
+  ---
+  duration_ms: 9.228734
+  type: 'test'
+  ...
+# Subtest: actual DOM native weapons, arrow and netgun receive their own skin without manual pigment
+ok 85 - actual DOM native weapons, arrow and netgun receive their own skin without manual pigment
+  ---
+  duration_ms: 57.161121
+  type: 'test'
+  ...
+# Subtest: manual native colors override skin zones on drawn blades, housing and carried weapons
+ok 86 - manual native colors override skin zones on drawn blades, housing and carried weapons
+  ---
+  duration_ms: 5.239383
+  type: 'test'
+  ...
+# Subtest: native mounted carry retains the held weapon skin and all source placements
+ok 87 - native mounted carry retains the held weapon skin and all source placements
+  ---
+  duration_ms: 42.647763
+  type: 'test'
+  ...
+# Subtest: produced mounted carry keeps the exact selected visual and source-sized palette
+ok 88 - produced mounted carry keeps the exact selected visual and source-sized palette
+  ---
+  duration_ms: 6.957094
+  type: 'test'
+  ...
+# Subtest: actual Canvas hand painter applies skin alone to native weapons and the nocked arrow without moving them
+ok 89 - actual Canvas hand painter applies skin alone to native weapons and the nocked arrow without moving them
+  ---
+  duration_ms: 11.097977
+  type: 'test'
+  ...
+# Subtest: actual Canvas blade and netgun layers retain the right skin owner and manual priority
+ok 90 - actual Canvas blade and netgun layers retain the right skin owner and manual priority
+  ---
+  duration_ms: 1.934622
+  type: 'test'
+  ...
+# Subtest: V187 : 15 vues, profils sur la toile du rig 256×384
+ok 91 - V187 : 15 vues, profils sur la toile du rig 256×384
+  ---
+  duration_ms: 1.415741
+  type: 'test'
+  ...
+# Subtest: V187 : 26 familles uniques, identiques à la matrice de la bible
+ok 92 - V187 : 26 familles uniques, identiques à la matrice de la bible
+  ---
+  duration_ms: 0.746384
+  type: 'test'
+  ...
+# Subtest: V187 : familles asymétriques attendues
+ok 93 - V187 : familles asymétriques attendues
+  ---
+  duration_ms: 0.160331
+  type: 'test'
+  ...
+# Subtest: V187 : vues obligatoires — biomask inclut dessus, 2.5D et gros plan visage
+ok 94 - V187 : vues obligatoires — biomask inclut dessus, 2.5D et gros plan visage
+  ---
+  duration_ms: 0.181564
+  type: 'test'
+  ...
+# Subtest: V187 : ordre des calques — le caster passe devant le corps en profil, la cape au fond
+ok 95 - V187 : ordre des calques — le caster passe devant le corps en profil, la cape au fond
+  ---
+  duration_ms: 0.115875
+  type: 'test'
+  ...
+# Subtest: V187 : SL miroir d'une pièce asymétrique refusé
+ok 96 - V187 : SL miroir d'une pièce asymétrique refusé
+  ---
+  duration_ms: 0.358841
+  type: 'test'
+  ...
+# Subtest: V187 : famille asymétrique déclarée symétrique ou mirrorable refusée
+ok 97 - V187 : famille asymétrique déclarée symétrique ou mirrorable refusée
+  ---
+  duration_ms: 0.09998
+  type: 'test'
+  ...
+# Subtest: V187 : art-reviewed exige toutes les vues obligatoires et le masque de zones
+ok 98 - V187 : art-reviewed exige toutes les vues obligatoires et le masque de zones
+  ---
+  duration_ms: 0.168434
+  type: 'test'
+  ...
+# Subtest: V187 : pas de certification 1:1 prématurée
+ok 99 - V187 : pas de certification 1:1 prématurée
+  ---
+  duration_ms: 0.885943
+  type: 'test'
+  ...
+# Subtest: V187 : repli sur la pièce par défaut quand la vue n'est pas prête
+ok 100 - V187 : repli sur la pièce par défaut quand la vue n'est pas prête
+  ---
+  duration_ms: 0.263066
+  type: 'test'
+  ...
+# Subtest: V187 : chemin d'asset versionné
+ok 101 - V187 : chemin d'asset versionné
+  ---
+  duration_ms: 0.126831
+  type: 'test'
+  ...
+# Subtest: trying an outfit then changing one weapon skin preserves its other skins, pigments and draft-only state
+ok 102 - trying an outfit then changing one weapon skin preserves its other skins, pigments and draft-only state
+  ---
+  duration_ms: 30.781077
+  type: 'test'
+  ...
+# Subtest: cancel after trying and recoloring a weapon restores the saved appearance and selector without a write
+ok 103 - cancel after trying and recoloring a weapon restores the saved appearance and selector without a write
+  ---
+  duration_ms: 4.766496
+  type: 'test'
+  ...
+# Subtest: refused confirmation keeps the edited skin draft and exact durable save, then retry persists the complete outfit
+ok 104 - refused confirmation keeps the edited skin draft and exact durable save, then retry persists the complete outfit
+  ---
+  duration_ms: 12.703914
+  type: 'test'
+  ...
+# Subtest: the first weapon skin keeps the effective Alpha or Samurai mask origin in the Forge draft
+ok 105 - the first weapon skin keeps the effective Alpha or Samurai mask origin in the Forge draft
+  ---
+  duration_ms: 6.037284
+  type: 'test'
+  ...
+# Subtest: preview origin inheritance never equips a removed mask or admits an unrelated shell
+ok 106 - preview origin inheritance never equips a removed mask or admits an unrelated shell
+  ---
+  duration_ms: 0.402186
+  type: 'test'
+  ...
+# Subtest: legacy appearances keep their exact normalized shape when no skin was selected
+ok 107 - legacy appearances keep their exact normalized shape when no skin was selected
+  ---
+  duration_ms: 4.280664
+  type: 'test'
+  ...
+# Subtest: normalization admits only known equipment and skin IDs while retaining explicit original
+ok 108 - normalization admits only known equipment and skin IDs while retaining explicit original
+  ---
+  duration_ms: 0.239901
+  type: 'test'
+  ...
+# Subtest: choosing a finish never changes the weapon model, source, animation registration or combat profile
+ok 109 - choosing a finish never changes the weapon model, source, animation registration or combat profile
+  ---
+  duration_ms: 2.061794
+  type: 'test'
+  ...
+# Subtest: manual colors and light remain authoritative; original and inheritance remove only the extra skin
+ok 110 - manual colors and light remain authoritative; original and inheritance remove only the extra skin
+  ---
+  duration_ms: 0.500374
+  type: 'test'
+  ...
+# Subtest: all 17 camera plans carry the same selected weapon finish and existing model IDs
+ok 111 - all 17 camera plans carry the same selected weapon finish and existing model IDs
+  ---
+  duration_ms: 0.706434
+  type: 'test'
+  ...
+# Subtest: produced models use their real inventory binding and never tint effects or unrelated gear
+ok 112 - produced models use their real inventory binding and never tint effects or unrelated gear
+  ---
+  duration_ms: 0.59824
+  type: 'test'
+  ...
+# Subtest: native caster articulation overrides only its primary while retaining skin and manual zones
+ok 113 - native caster articulation overrides only its primary while retaining skin and manual zones
+  ---
+  duration_ms: 0.695617
+  type: 'test'
+  ...
+# Subtest: an explicit finish without pigment remains stronger than the skin default finish
+ok 114 - an explicit finish without pigment remains stronger than the skin default finish
+  ---
+  duration_ms: 0.249927
+  type: 'test'
+  ...
+# Subtest: save storage and portable import retain finish IDs, explicit originals and actor identity
+ok 115 - save storage and portable import retain finish IDs, explicit originals and actor identity
+  ---
+  duration_ms: 19.085883
+  type: 'test'
+  ...
+# Subtest: outfit assignment and mission departure retain their own finish snapshot
+ok 116 - outfit assignment and mission departure retain their own finish snapshot
+  ---
+  duration_ms: 2.483969
+  type: 'test'
+  ...
+# Subtest: two actors using the same weapon image do not share mutable skin results
+ok 117 - two actors using the same weapon image do not share mutable skin results
+  ---
+  duration_ms: 0.248474
+  type: 'test'
+  ...
+# Subtest: the multiplayer appearance packet preserves selected skins and rejects forged skin IDs
+ok 118 - the multiplayer appearance packet preserves selected skins and rejects forged skin IDs
+  ---
+  duration_ms: 1.723705
+  type: 'test'
+  ...
+# Subtest: the existing outfit share code includes original weapon finishes without granting locked materials
+ok 119 - the existing outfit share code includes original weapon finishes without granting locked materials
+  ---
+  duration_ms: 0.875418
+  type: 'test'
+  ...
+# Subtest: a linked carried cannon inherits its real weapon skin while local custom and original retain priority
+ok 120 - a linked carried cannon inherits its real weapon skin while local custom and original retain priority
+  ---
+  duration_ms: 0.705042
+  type: 'test'
+  ...
+# Subtest: weapon skins never spread to an unlinked body or decorative part of a user character
+ok 121 - weapon skins never spread to an unlinked body or decorative part of a user character
+  ---
+  duration_ms: 1.780571
+  type: 'test'
+  ...
+# Subtest: PIT native weapons, blade housing, blades and netgun retain explicit logical pigment owners
+ok 122 - PIT native weapons, blade housing, blades and netgun retain explicit logical pigment owners
+  ---
+  duration_ms: 5.507191
+  type: 'test'
+  ...
+# Subtest: the actual PIT drawing loop sends selected native skins to the compositor in both directions
+ok 123 - the actual PIT drawing loop sends selected native skins to the compositor in both directions
+  ---
+  duration_ms: 14.212396
+  type: 'test'
+  ...
+# Subtest: skin edits repaint the same art bank without changing source keys, geometry, animation or bounds
+ok 124 - skin edits repaint the same art bank without changing source keys, geometry, animation or bounds
+  ---
+  duration_ms: 8.44332
+  type: 'test'
+  ...
+# Subtest: manual native dyes remain above skin defaults and original removes only the extra finish
+ok 125 - manual native dyes remain above skin defaults and original removes only the extra finish
+  ---
+  duration_ms: 2.761196
+  type: 'test'
+  ...
+# Subtest: legacy layers with no owner never infer a skin from their ID or filename
+ok 126 - legacy layers with no owner never infer a skin from their ID or filename
+  ---
+  duration_ms: 0.816439
+  type: 'test'
+  ...
+# Subtest: the native caster and produced models retain their existing specialized palette paths
+ok 127 - the native caster and produced models retain their existing specialized palette paths
+  ---
+  duration_ms: 1.719328
+  type: 'test'
+  ...
+# Subtest: V147 the Pit wears its own outfit, else the campaign look
+ok 128 - V147 the Pit wears its own outfit, else the campaign look
+  ---
+  duration_ms: 1987.009832
+  type: 'test'
+  ...
+# Subtest: V147 outfit snapshots are normalised like any saved appearance
+ok 129 - V147 outfit snapshots are normalised like any saved appearance
+  ---
+  duration_ms: 0.98997
+  type: 'test'
+  ...
+# Subtest: V147 the personal slot carries the campaign name and stays out of chronicle modes
+ok 130 - V147 the personal slot carries the campaign name and stays out of chronicle modes
+  ---
+  duration_ms: 0.485731
+  type: 'test'
+  ...
+# Subtest: V147 the name is shown on the live J1 slot only, never in a replay
+ok 131 - V147 the name is shown on the live J1 slot only, never in a replay
+  ---
+  duration_ms: 0.159901
+  type: 'test'
+  ...
+# Subtest: V147 replays record the base fighter: no new id, validation unchanged
+ok 132 - V147 replays record the base fighter: no new id, validation unchanged
+  ---
+  duration_ms: 10.955703
+  type: 'test'
+  ...
+# Subtest: V147 every tinted rig layer maps to its customisable piece
+ok 133 - V147 every tinted rig layer maps to its customisable piece
+  ---
+  duration_ms: 2.53117
+  type: 'test'
+  ...
+# Subtest: V147 the personal slot draws each piece with its own colour
+ok 134 - V147 the personal slot draws each piece with its own colour
+  ---
+  duration_ms: 7.841835
+  type: 'test'
+  ...
+# Subtest: V147 wiring: Pit outfit from the save, personal draw limited to J1, roster art untouched
+ok 135 - V147 wiring: Pit outfit from the save, personal draw limited to J1, roster art untouched
+  ---
+  duration_ms: 2.903812
+  type: 'test'
+  ...
+# Subtest: every installed variant anatomy and equipment slot has an explicit common-colour binding
+ok 136 - every installed variant anatomy and equipment slot has an explicit common-colour binding
+  ---
+  duration_ms: 2.166992
+  type: 'test'
+  ...
+# Subtest: legacy selections keep their exact shape; only known slots and valid hex pigments survive
+ok 137 - legacy selections keep their exact shape; only known slots and valid hex pigments survive
+  ---
+  duration_ms: 0.641216
+  type: 'test'
+  ...
+# Subtest: local colours persist through serialisation, changing a donor part and changing the whole variant
+ok 138 - local colours persist through serialisation, changing a donor part and changing the whole variant
+  ---
+  duration_ms: 0.646534
+  type: 'test'
+  ...
+# Subtest: local original, inherited and explicit pigment states remain distinct
+ok 139 - local original, inherited and explicit pigment states remain distinct
+  ---
+  duration_ms: 0.700214
+  type: 'test'
+  ...
+# Subtest: clearing the final local pigment restores the original instead of unexpectedly reapplying a shared tint
+ok 140 - clearing the final local pigment restores the original instead of unexpectedly reapplying a shared tint
+  ---
+  duration_ms: 0.173531
+  type: 'test'
+  ...
+# Subtest: far-side limbs have their own override while inheriting old single-greave palettes
+ok 141 - far-side limbs have their own override while inheriting old single-greave palettes
+  ---
+  duration_ms: 0.216186
+  type: 'test'
+  ...
+# Subtest: cloth, carried casters and skin retain the correct material channel and texture coordinate space
+ok 142 - cloth, carried casters and skin retain the correct material channel and texture coordinate space
+  ---
+  duration_ms: 1.844166
+  type: 'test'
+  ...
+# Subtest: local pigment and part changes preserve arsenal, body, gameplay and all unrelated colours
+ok 143 - local pigment and part changes preserve arsenal, body, gameplay and all unrelated colours
+  ---
+  duration_ms: 0.155825
+  type: 'test'
+  ...
+# Subtest: material compositing keeps source alpha and shading, including transparent edges
+ok 144 - material compositing keeps source alpha and shading, including transparent edges
+  ---
+  duration_ms: 0.307754
+  type: 'test'
+  ...
+# Subtest: pigment zones change colour while retaining bitmap alpha exactly
+ok 145 - pigment zones change colour while retaining bitmap alpha exactly
+  ---
+  duration_ms: 0.728837
+  type: 'test'
+  ...
+# Subtest: native cropped compositor preserves a wide weapon rectangle, caches a hit and leaves uncoloured art untouched
+ok 146 - native cropped compositor preserves a wide weapon rectangle, caches a hit and leaves uncoloured art untouched
+  ---
+  duration_ms: 8.326425
+  type: 'test'
+  ...
+# Subtest: one body and two UHD weapons remain cached together through repeated frames
+ok 147 - one body and two UHD weapons remain cached together through repeated frames
+  ---
+  duration_ms: 191.263086
+  type: 'test'
+  ...
+1..147
+# tests 147
+# suites 0
+# pass 147
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13193.214131

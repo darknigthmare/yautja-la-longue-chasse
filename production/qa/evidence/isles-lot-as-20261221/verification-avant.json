@@ -1,0 +1,300 @@
+{
+  "story": "ISLES-LOT-AS",
+  "etat": "avant",
+  "startedAt": "2026-12-21T09:35:40.954Z",
+  "viewport": "960x540@1",
+  "fichiersLusDansHEAD": [
+    "app/game/IslesLevelDesignPlayMapV1.tsx",
+    "app/game/IslesModeV1.tsx",
+    "app/game/data/islesBibleWorldV1.json",
+    "app/game/data/islesLevelDesignPlayMapV1.json",
+    "app/game/isles/islesLevelDesignPlayHostV1.ts",
+    "app/game/isles/islesLevelDesignPlayMapV1.ts",
+    "tests/isles-lot-aj-perchoirs-lisibilite.test.mjs",
+    "tests/isles-lot-al-acces-perchoirs.test.mjs",
+    "tests/isles-lot-an-ilots-volees.test.mjs",
+    "tests/isles-lot-aq-phare-cadre.test.mjs"
+  ],
+  "hoteDuLotAP": "celui de l’arbre",
+  "scenes": {
+    "volee-2.2": {
+      "zone": "2.2",
+      "ancre": [
+        21601,
+        8401
+      ],
+      "sol": 261,
+      "hauteurs": []
+    },
+    "volee-6.6": {
+      "zone": "6.6",
+      "ancre": [
+        36633,
+        34137
+      ],
+      "sol": 0,
+      "hauteurs": []
+    },
+    "volee-10.5": {
+      "zone": "10.5",
+      "ancre": [
+        30521,
+        46241
+      ],
+      "sol": 0,
+      "hauteurs": []
+    },
+    "ilot": {
+      "terre": "navigator",
+      "hunter": {
+        "x": 10,
+        "z": 50
+      },
+      "debarcadereMetres": 602,
+      "plan": {
+        "terre": "navigator",
+        "cadre": "41801,27201,400",
+        "ouvert": true,
+        "cadrePx": [
+          226,
+          226
+        ],
+        "marks": [
+          {
+            "id": "NV.1-statue",
+            "rubrique": "perchoirs",
+            "u": 0.5,
+            "v": 0.5,
+            "hors": false,
+            "texte": "1",
+            "title": "Statue du Navigateur",
+            "inside": true
+          },
+          {
+            "id": "NV.1-debarcadere",
+            "rubrique": "extraction",
+            "u": 0.05,
+            "v": 0.5,
+            "hors": true,
+            "texte": "2602 m",
+            "title": "Débarcadère · 602 m",
+            "inside": true
+          }
+        ],
+        "chasseur": {
+          "u": 0.525,
+          "v": 0.625,
+          "dehors": false
+        },
+        "legende": [
+          "Perchoirs1",
+          "Extractions1"
+        ],
+        "proches": [
+          "1Perchoir · Statue du Navigateur · 51 m N",
+          "2Extraction · Débarcadère · 602 m O"
+        ],
+        "vide": null
+      },
+      "carteOuverte": true,
+      "shots": [
+        "2-plan-ilot-avant.jpg",
+        "2-plan-ilot-plan-avant.png"
+      ]
+    },
+    "ile": {
+      "terre": "halcyon-cay",
+      "plan": {
+        "terre": "halcyon-cay",
+        "cadre": "22912.4,36756.4,4881.3",
+        "ouvert": true,
+        "cadrePx": [
+          226,
+          226
+        ],
+        "marks": [
+          {
+            "id": "8.1-belvedere",
+            "rubrique": "perchoirs",
+            "u": 0.497,
+            "v": 0.491,
+            "hors": false,
+            "texte": "",
+            "title": "Belvédère de la butte",
+            "inside": true
+          },
+          {
+            "id": "8.3-passerelle",
+            "rubrique": "perchoirs",
+            "u": 0.655,
+            "v": 0.524,
+            "hors": false,
+            "texte": "",
+            "title": "Passerelle de la fosse",
+            "inside": true
+          },
+          {
+            "id": "8.4-fanal",
+            "rubrique": "perchoirs",
+            "u": 0.091,
+            "v": 0.475,
+            "hors": false,
+            "texte": "2",
+            "title": "Fanal de l’embarcadère",
+            "inside": true
+          },
+          {
+            "id": "hc-toits",
+            "rubrique": "perchoirs",
+            "u": 0.382,
+            "v": 0.532,
+            "hors": false,
+            "texte": "",
+            "title": "Toits du manoir",
+            "inside": true
+          },
+          {
+            "id": "hc-corniche-haut",
+            "rubrique": "perchoirs",
+            "u": 0.413,
+            "v": 0.401,
+            "hors": false,
+            "texte": "",
+            "title": "Corniche nord",
+            "inside": true
+          },
+          {
+            "id": "hc-pavillons",
+            "rubrique": "perchoirs",
+            "u": 0.259,
+            "v": 0.585,
+            "hors": false,
+            "texte": "4",
+            "title": "Toits des pavillons d’invités",
+            "inside": true
+          },
+          {
+            "id": "hc-corniche",
+            "rubrique": "traversees",
+            "u": 0.165,
+            "v": 0.567,
+            "hors": false,
+            "texte": "3",
+            "title": "Sentier de la corniche nord, de l’embarcadère au-dessus du parc",
+            "inside": true
+          },
+          {
+            "id": "halcyon-aven",
+            "rubrique": "extraction",
+            "u": 0.601,
+            "v": 0.596,
+            "hors": false,
+            "texte": "",
+            "title": "L’aven sous le figuier de la jungle privée",
+            "inside": true
+          },
+          {
+            "id": "hc-bateau",
+            "rubrique": "extraction",
+            "u": 0.069,
+            "v": 0.568,
+            "hors": false,
+            "texte": "1",
+            "title": "Bateau privé vers Verdant",
+            "inside": true
+          },
+          {
+            "id": "hc-nage",
+            "rubrique": "extraction",
+            "u": 0.931,
+            "v": 0.599,
+            "hors": false,
+            "texte": "",
+            "title": "Plage privée, vers Verdant",
+            "inside": true
+          }
+        ],
+        "chasseur": {
+          "u": 0.07,
+          "v": 0.484,
+          "dehors": false
+        },
+        "legende": [
+          "Perchoirs6",
+          "Traversées1",
+          "Extractions3"
+        ],
+        "proches": [
+          "1Extraction · Bateau privé vers Verdant · 8 m NO",
+          "2Perchoir · Fanal de l’embarcadère · 114 m NE",
+          "3Traversée · Sentier de la corniche nord, de l’embarcadère au-dessus du parc · 767 m E",
+          "4Perchoir · Toits des pavillons d’invités · 1 km SE"
+        ],
+        "vide": null
+      },
+      "carteOuverte": true,
+      "shots": [
+        "3-plan-halcyon-avant.jpg",
+        "3-plan-halcyon-plan-avant.png"
+      ]
+    }
+  },
+  "errors": [],
+  "assertions": [
+    {
+      "name": "volée 2.2 (avant) : paliers relevés",
+      "ok": true,
+      "detail": {
+        "hauteurs": []
+      }
+    },
+    {
+      "name": "volée 6.6 (avant) : paliers relevés",
+      "ok": true,
+      "detail": {
+        "hauteurs": []
+      }
+    },
+    {
+      "name": "volée 10.5 (avant) : paliers relevés",
+      "ok": true,
+      "detail": {
+        "hauteurs": []
+      }
+    },
+    {
+      "name": "îlot (avant) : état du plan relevé",
+      "ok": true,
+      "detail": {
+        "planPresent": true,
+        "cadre": "41801,27201,400",
+        "marques": [
+          [
+            "NV.1-statue",
+            0.5,
+            0.5
+          ],
+          [
+            "NV.1-debarcadere",
+            0.05,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "île : le plan s’ouvre sur Halcyon Cay, ses marques dans le cadre, aucune hors cadre",
+      "ok": true,
+      "detail": {
+        "marques": 10
+      }
+    },
+    {
+      "name": "aucune erreur de page",
+      "ok": true
+    }
+  ],
+  "note": "SwiftShader (rendu logiciel) : captures de ce qui est construit et dessiné, pas une mesure de performance.",
+  "reussies": 6,
+  "echecs": []
+}

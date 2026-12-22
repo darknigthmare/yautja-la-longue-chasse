@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-11",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 331,
+  "requestedHead": "d2906c569058b82703ff31b6926b0c249ea6d02d",
+  "scope": {
+    "runIds": [
+      48879649433,
+      48879649362
+    ],
+    "method": "Lecture des métadonnées et logs des seuls jobs en échec via les outils GitHub ; lecture de trois extraits GameClient au SHA exact.",
+    "excluded": "Aucun autre workflow inspecté, aucun workflow relancé, aucune modification de code produit.",
+    "laterAuthorizedChange": "Après diagnostic, correction locale des deux assertions de routage obsolètes, sur instruction de root."
+  },
+  "summary": {
+    "sameCauseForBothRuns": false,
+    "v114": "Les deux TS2367 déjà signalées par root, dans HunterAppearanceSyncPreviewV3.tsx ; job integrity réussi.",
+    "universalPigments": "Deux assertions de texte source anciennes : la campagne doit utiliser la capture de départ et PIT doit passer par resolveHunterPresentationV3.",
+    "limit": "Les échecs de regex n'établissent pas une régression de pixels. Les étapes Chromium et parcours navigateur de ce run n'ont pas été exécutées.",
+    "remoteStatus": "Les deux runs V4 restent failure ; aucune nouvelle validation CI produite par cet audit."
+  },
+  "runs": [
+    {
+      "id": 48879649433,
+      "name": "Yautja universal pigments and native rendering",
+      "headSha": "d2906c569058b82703ff31b6926b0c249ea6d02d",
+      "event": "pull_request",
+      "attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48879649433",
+      "workflow": ".github/workflows/yautja-universal-colors.yml",
+      "failedJob": {
+        "id": 150317537782,
+        "name": "Pigment saves, renderer contracts and Chromium pixels",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48879649433/job/150317537782",
+        "failedStep": {
+          "name": "Verify colours, saves, local overrides and existing renderers",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        "counts": {
+          "tests": 204,
+          "pass": 202,
+          "fail": 2,
+          "cancelled": 0,
+          "skippedTests": 0
+        },
+        "failures": [
+          {
+            "header": "not ok 61 - V146 renderers and campaign use the per-piece contract",
+            "logLine": 883,
+            "evidence": [
+              "  location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunter-customization-v146.test.mjs:186:1'",
+              "  failureType: 'testCodeFailure'",
+              "    The input did not match the regular expression /campaignAppearanceV146\\(activeMissionSave\\)/. Input:",
+              "  code: 'ERR_ASSERTION'",
+              "  name: 'AssertionError'",
+              "  operator: 'match'",
+              "    TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunter-customization-v146.test.mjs:209:10)"
+            ]
+          },
+          {
+            "header": "not ok 112 - V147 wiring: Pit outfit from the save, personal draw limited to J1, roster art untouched",
+            "logLine": 12818,
+            "evidence": [
+              "  location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/pit-personal-fighter-v147.test.mjs:190:1'",
+              "  failureType: 'testCodeFailure'",
+              "    The input did not match the regular expression /appearanceForModeV147\\(save, \"pit\", normalizeHunterAppearanceV146\\)/. Input:",
+              "  code: 'ERR_ASSERTION'",
+              "  name: 'AssertionError'",
+              "  operator: 'match'",
+              "    TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/pit-personal-fighter-v147.test.mjs:192:10)"
+            ]
+          }
+        ],
+        "sameAsKnownTs2367": false,
+        "diagnosis": "Les assertions imposent des appels directs supprimés par le routage d'apparence V3. Le commit exact contient déjà la capture de mission et le résolveur partagé.",
+        "skippedSteps": [
+          "Install Chromium from the locked Playwright version",
+          "Verify native arsenal pixels, texture mixing and alpha",
+          "Verify modular source sizes and DOM/Canvas pixel parity",
+          "Exercise the palette browser, per-part editor and saved appearance",
+          "Exercise the personal Pit fighter with native and modular appearances",
+          "Post Node 22"
+        ]
+      }
+    },
+    {
+      "id": 48879649362,
+      "name": "V114 Yautja PHG material integrity and channel contract",
+      "headSha": "d2906c569058b82703ff31b6926b0c249ea6d02d",
+      "event": "pull_request",
+      "attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48879649362",
+      "workflow": ".github/workflows/hunter-chromatics-v114.yml",
+      "failedJob": {
+        "id": 150317537901,
+        "name": "TypeScript and lint on the complete game source",
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48879649362/job/150317537901",
+        "failedStep": {
+          "name": "Run npm run typecheck",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5
+        },
+        "errors": [
+          "##[error]app/game/HunterAppearanceSyncPreviewV3.tsx(82,64): error TS2367: This comparison appears to be unintentional because the types '2' and '1' have no overlap.",
+          "##[error]app/game/HunterAppearanceSyncPreviewV3.tsx(82,146): error TS2367: This comparison appears to be unintentional because the types '2' and '1' have no overlap.",
+          "##[error]Process completed with exit code 2."
+        ],
+        "sameAsKnownTs2367": true,
+        "diagnosis": "Comparaisons longueur du tuple à deux éléments avec 1 dans HunterAppearanceSyncPreviewV3.tsx aux positions 82:64 et 82:146 ; aucun autre diagnostic TypeScript dans ce log.",
+        "localFixStatus": "Root indique avoir déjà corrigé les pluriels fixes ; non revérifié ni réexécuté dans cet audit.",
+        "skippedSteps": [
+          "Run node --test tests/save-storage-status.test.mjs",
+          "Run npx eslint app/game/hunterChromaticsV113.ts app/game/hunterChromaticCanvasV113.ts app/game/systems/hunterChromaticPersistenceV116.ts app/game/HunterChromaticForgeV113.tsx app/game/ChromaticSurfaceV113.tsx app/game/HomeworldModularHunter.tsx app/game/GameClient.tsx app/game/HuntCanvas.tsx app/game/HomeworldHub.tsx",
+          "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+        ]
+      },
+      "successfulJobs": [
+        {
+          "id": 150317538564,
+          "name": "integrity",
+          "steps": [
+            "Set up job",
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "Run npm ci --ignore-scripts --no-audit --no-fund",
+            "Audit all 44 original local files by SHA and PNG header",
+            "Validate V120 installed-file safety and source catalog",
+            "Validate saved palette IDs, category isolation and Canvas descriptors",
+            "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "Complete job"
+          ]
+        }
+      ]
+    }
+  ],
+  "exactSourceEvidence": [
+    {
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d2906c569058b82703ff31b6926b0c249ea6d02d/app/game/GameClient.tsx#L786-L806",
+      "finding": "huntConfiguration capture une fois appearance, loadout et identity via captureHunterAppearanceForDepartureV3."
+    },
+    {
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d2906c569058b82703ff31b6926b0c249ea6d02d/app/game/GameClient.tsx#L1227-L1244",
+      "finding": "campaignAppearanceV146 et pitPersonalFighterV147 passent par resolveHunterPresentationV3 ; PIT transmet appearance, appearanceSource et outfitName."
+    },
+    {
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d2906c569058b82703ff31b6926b0c249ea6d02d/app/game/GameClient.tsx#L10588-L10596",
+      "finding": "HuntCanvas reçoit huntRuntimeSave?.appearance, avec repli sur campaignAppearanceV146(save)."
+    }
+  ],
+  "localTestPatch": {
+    "files": [
+      "tests/hunter-customization-v146.test.mjs",
+      "tests/pit-personal-fighter-v147.test.mjs"
+    ],
+    "campaign": "Vérifie le résolveur commun dans l'adaptateur campagne, la capture de départ avec apparence et identité, puis la priorité du snapshot mission transmis à HuntCanvas.",
+    "pit": "Vérifie le résolveur commun dans l'adaptateur PIT et la transmission du résultat à createPitPersonalFighterV147, avec nom et équipement réels ; les assertions J1/replay/roster restent en place.",
+    "existingBehaviorCoverageConsulted": [
+      "tests/hunter-appearance-routing-v3.test.mjs",
+      "tests/hunter-appearance-identity-v3.test.mjs"
+    ],
+    "duplicationAvoided": "Aucun nouveau bundle ni test de simulation ajouté : les suites V3 existantes exercent la résolution des tenues, l'identité et l'isolation des captures ; ces deux gates restent des contrôles de raccordement GameClient.",
+    "execution": "Les deux fichiers passent node --check et git diff --check. Après le diagnostic SIGKILL signalé par root, hunter-customization-v146 a été exécuté seul avec son nouveau harness et passe 12/12. Le fichier PIT n'a pas été réexécuté par cet agent."
+  },
+  "localHarnessDiagnostic": {
+    "initialObservation": "Root a reproduit seul un SIGKILL de hunter-customization-v146 ; aucun diagnostic de cause mémoire établi.",
+    "initialTrace": "/tmp/jh87-v5-customization-rerun.tap",
+    "authorizedChange": "Seul le harness de hunter-customization-v146 importe maintenant un vrai fichier .mjs temporaire produit par esbuild et nettoyé par after(); mêmes modules et assertions, aucun import data:base64.",
+    "command": "node --test --test-concurrency=1 --test-reporter=tap tests/hunter-customization-v146.test.mjs",
+    "trace": "/tmp/jh87-v5-customization-file-import.tap",
+    "exitCode": 0,
+    "results": { "tests": 12, "pass": 12, "fail": 0, "skipped": 0, "durationMs": 1931.888977 },
+    "additionalAssertionChanges": false,
+    "interpretation": "Le run réussit après changement de harness. Ce résultat ne démontre pas à lui seul la cause système du SIGKILL initial."
+  }
+}

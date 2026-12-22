@@ -1,0 +1,297 @@
+import * as T from 'three';
+import type { World } from './World';
+import { missionJD, type SpeeState } from './simulation';
+import { bayHeading, carrierENU, sameOrbit, helm, speed, type Helm, type SpaceLog } from './space';
+import { BayCorridor } from './BayCorridor';
+import { voyageInfo } from './voyage';
+import { starInfo } from './starflight';
+import {StationInteriorView} from './StationInteriorView';
+import {ExoView} from './ExoView';
+import { StarView } from './StarView';
+import { VoyageMarker } from './VoyageMarker';
+import { VoyageSky, voyageBasis } from './VoyageSky';
+import { SpaceTrails } from './SpaceTrails';
+import { SpaceSurveyView } from './SpaceSurveyView';
+import type { PlanetView } from './PlanetView';
+import { orbitalFrame } from './ShuttleView';
+import { spacePanel } from './SpacePanel';
+import { Hangar } from './Hangar';
+import { createShip, Panels, setShipFlying } from './models';
+import { PilotSeat } from './PilotSeat';
+import { Deployment } from './Deployment';
+import { chaseArm } from './launch';
+import { dockingCamera, dockingPose } from './docking';
+
+const {clamp,smoothstep,lerp}=T.MathUtils;
+const home=dockingPose(0);
+const sides=[-1,1];
+const bronze=0xac7852,iron=0x203546,steel=0x52667a,ice=0x76fff0,amber=0xffb160;
+
+// A wide, armoured canopy for the command bridge. The skiff retains its
+// original canopy and articulated controls. Both have a live orbital dial.
+function bridge(){
+  const b=new Panels();
+  for(const s of sides){
+    b.beam(iron,[s*.68,1.14,-1.92],[s*.48,1.48,-1.86],.14);
+    b.beam(bronze,[s*1.36,.88,-1.82],[s*.67,1.14,-1.82],.046);
+    for(let i=0;i<5;i++){
+      const x=.84+.107*i;
+      b.box(ice,s*x,1.054-.04*i,-1.774,.032,.011,.014,true);
+    }
+    b.beam(iron,[s*1.73,-1,-1.92],[s*1.38,.88,-1.92],.18);
+    b.beam(bronze,[s*1.63,-1,-1.84],[s*1.28,.88,-1.84],.071);
+    b.beam(ice,[s*1.59,-1,-1.82],[s*1.49,-.46,-1.82],.019,true);
+    b.beam(steel,[s*1.38,.88,-1.92],[s*.68,1.14,-1.92],.14);
+    b.beam(bronze,[s*.85,-.83,-1.72],[s*1.66,-.42,-1.86],.13);
+    b.beam(iron,[s*.72,-.83,-1.72],[s*1.61,-.57,-1.86],.29);
+    for(let i=0;i<8;i++){
+      b.box(i%4?ice:amber,s*(1.07+i*.063),-.655+i*.022,-1.64,.031,.042,.02,true);
+    }
+    b.box(steel,s*1.65,-.79,-1.72,.22,.33,.32);
+    b.box(iron,s*1.65,-.78,-1.55,.18,.28,.05);
+    b.box(0x0d1a26,s*1.07,-.967,-1.482,.68,.39,.16);
+    b.box(steel,s*1.07,-.948,-1.398,.655,.27,.016);
+    for(let i=0;i<10;i++){
+      const u=s*(.807+.059*i);
+      b.box(iron,u,-.96,-1.375,.046,.202,.04);
+      b.box(i%3?steel:bronze,u,-.955+Math.cos(i*4.9)*.053,-1.352,.04,.044,.025);
+      b.box(i%3?ice:amber,u,-.847,-1.364,.034,.011,.02,true);
+    }
+    b.beam(steel,[s*1.58,-.62,-1.69],[s*2.35,-.67,-1.57],.31);
+    b.beam(bronze,[s*1.58,-.52,-1.52],[s*2.35,-.57,-1.40],.031);
+    b.box(iron,s*1.91,-.94,-1.72,.92,.59,.38);
+  }
+  b.box(iron,0,-1.114,-1.76,5.9,.61,.45);
+  b.box(bronze,0,-.832,-1.52,2.95,.016,.026);
+  return b.build('carrier-bridge');
+}
+
+/** Metres around the active helm. The globe and both vehicle passes share
+ * one viewing direction, with independent depth ranges for each scale. */
+export class SpaceView {
+  private readonly camera=new T.PerspectiveCamera(64,1,.05,1600);
+  private readonly size=new T.Vector2();
+  private readonly bayScene=new T.Scene();
+  private readonly carrier=new T.Group();
+  private readonly corridor=new BayCorridor();
+  private readonly room:Hangar;
+  private readonly scene=new T.Scene();
+  private readonly skiff=createShip();
+  private readonly seat=new PilotSeat(this.skiff);
+  private readonly drive=new Deployment(this.scene);
+  private readonly cockpit=bridge();
+  private readonly dial=spacePanel();
+  private readonly attitude=new T.Quaternion();
+  private readonly angles=new T.Euler();
+  private readonly world:World;
+  private readonly survey=new SpaceSurveyView();
+  private readonly trails=new SpaceTrails();
+  private readonly marker=new VoyageMarker();
+  private readonly key=new T.DirectionalLight(0xffdcc0,2.1);
+  private readonly solarKey=new T.DirectionalLight(0xffeddb,0);
+  private sky?:VoyageSky;
+  private stars?:StarView;
+  private interior?:StationInteriorView;
+  private exo?:ExoView;
+
+  constructor(world:World){
+    this.world=world;
+    const deck=new T.Scene();
+    this.room=new Hangar(deck,world.orbit.bayMaps);
+    this.room.departure(0,0,false,0);
+    this.carrier.add(...deck.children,this.corridor.root);
+    // Keep the hangar rim lights aimed at their deck as it recedes from
+    // the floating origin. Three's default target stays at the world origin.
+    const targets:T.Object3D[]=[];
+    this.carrier.traverse(node=>{if(node instanceof T.DirectionalLight)targets.push(node.target);});
+    for(const target of targets)this.carrier.add(target);
+    this.bayScene.add(this.carrier);
+    this.bayScene.add(this.solarKey);
+    const key=this.key;
+    key.position.set(-5,4,9);
+    const rim=new T.DirectionalLight(0x9fe0ff,2.7);
+    rim.position.set(6,9,-8);
+    this.camera.add(this.cockpit,this.dial.root);
+    this.scene.add(this.camera,this.skiff,key,rim,new T.HemisphereLight(0xc9dfff,0x737289,1.36));
+  }
+
+  private aimCamera(log:SpaceLog,h:Helm,third:boolean,fast:number,distance:number,pulse:number,jump:number){
+    const c=this.camera,shuttle=log.voyage?.skiff??!!log.skiff;
+    const dock=!log.voyage&&shuttle&&(log.order==='return'||log.order==='align');
+    const align=dock?1-smoothstep(distance,855,1220):0;
+    if(log.voyage)this.attitude.identity();
+    else this.attitude.setFromEuler(this.angles.set(h.pitch,-h.heading,-(h.roll??0),'YXZ'));
+    this.skiff.quaternion.copy(this.attitude);
+    this.cockpit.visible=!third&&!shuttle;
+
+    if(!third){
+      c.fov=64+fast*4;
+      c.position.set(0,shuttle?2.67:46,shuttle?0:20).applyQuaternion(this.attitude);
+      c.quaternion.copy(this.attitude);
+      c.rotateX(-.075);
+    }else if(shuttle){
+      // Start on the same arm as the launch shot. On return, converge
+      // to dockingCamera(0) before the autopilot hands back to the bay.
+      const arm=chaseArm(c.aspect,1,h.altitude,h.altitude,0);
+      const lens=dockingCamera(0,c.aspect);
+      const back=lerp(arm.length*Math.cos(arm.elevation),home.z-lens.z,align);
+      const rise=lerp(2+arm.length*Math.sin(arm.elevation),lens.y-home.y,align);
+      const look=lerp(2+arm.aim,lens.lookY-home.y,align);
+      c.position.set(0,rise,back).applyQuaternion(this.attitude);
+      c.quaternion.copy(this.attitude);
+      c.rotateX(-Math.atan2(rise-look,back));
+      c.fov=lerp(64+fast*9,lens.fov,align);
+    }else{
+      c.fov=50+6*fast;
+      const back=Math.max(650,185+342/(Math.tan(c.fov*Math.PI/360)*c.aspect));
+      const rise=130+(back-650)*.24;
+      c.position.set(0,rise,back).applyQuaternion(this.attitude);
+      c.quaternion.copy(this.attitude);
+      c.rotateX(-Math.atan2(rise-15,back-103));
+    }
+    c.fov+=pulse*(third?7:4)+jump*(third?22:14);
+    const lens=Math.tan(c.fov*Math.PI/360)/Math.tan(64*Math.PI/360);
+    this.cockpit.scale.set(clamp(c.aspect/1.76,.23,2.2)*lens,lens,1);
+    c.updateProjectionMatrix();
+    // The cockpit is parented to this camera in the near scene. Refresh
+    // its world transform before rendering the separate carrier scene.
+    c.updateMatrixWorld();
+  }
+
+  private drawCarrier(c:T.PerspectiveCamera){
+    const range=this.carrier.position.distanceTo(c.position);
+    const {renderer}=this.world;
+    const {near,far}=c;
+    c.near=clamp(range/230,.12,500);
+    c.far=range+1000;
+    c.updateProjectionMatrix();
+    renderer.clearDepth();
+    renderer.render(this.bayScene,c);
+    c.near=near;c.far=far;
+    c.updateProjectionMatrix();
+  }
+
+  render(s:SpeeState,dt:number,globalView?:PlanetView){
+    const log=s.space;
+    if(log?.exo){
+      (this.exo??=new ExoView(this.world)).render(s,dt);
+      return;
+    }
+    if(this.exo){this.exo.dispose();this.exo=undefined;}
+    if(!log||!this.world.fit(dt))return;
+    if(log.interior){
+      (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise));
+      return;
+    }
+    if(this.interior){this.interior.dispose();this.interior=undefined;}
+    this.corridor.update(log,s.time);
+    const {renderer,orbit}=this.world;
+    const c=this.camera,size=renderer.getSize(this.size);
+    c.aspect=size.x/Math.max(1,size.y);
+    const h=helm(log),v=log.voyage,stellar=log.interstellar,jd=missionJD(s);
+    const shuttle=v?.skiff??!!log.skiff;
+    const info=stellar?starInfo(stellar):v?voyageInfo(v,jd):undefined;
+    const mode=stellar?.mode??v?.mode;
+    const velocity=info?.speed??speed(h);
+    const fast=smoothstep(velocity,45,shuttle?11500:8300);
+    const pulse=Number(v?mode==='boost':!!log.pulse);
+    const jump=(mode==='jump'||mode==='transit')&&info?Math.sin(Math.PI*clamp(info.progress,0,1)):0;
+    const brake=Number(v?mode==='brake':log.order==='brake');
+    const motion={velocity:info?.relativeVelocity??{x:h.east,y:h.up,z:-h.north},
+      basis:stellar?voyageBasis(stellar):v?voyageBasis(v):undefined,brake:!!brake,cockpit:!s.third};
+    const power=brake?0:clamp(.06+.55*smoothstep(velocity,0,180)+fast*.39+pulse+jump,0,1);
+    const bodyId=log.body??'earth';
+    const terrestrial=!v&&bodyId==='earth';
+    const together=v?!shuttle:sameOrbit(log);
+    if(!v&&together&&shuttle){
+      const fix=carrierENU(log);
+      this.carrier.position.set(fix.east,fix.up,-fix.north);
+      this.carrier.rotation.set(0,-(log.berth?bayHeading(log):log.carrier.heading),0,'YXZ');
+    }else this.carrier.position.set(0,0,0);
+    this.world.firstPerson=!s.third;
+    this.aimCamera(log,h,s.third,fast,this.carrier.position.length(),pulse,jump);
+    if(!shuttle)this.carrier.quaternion.copy(this.attitude);
+    const visible=together&&(s.third||shuttle)&&this.carrier.position.distanceTo(c.position)<150000;
+    if(visible)this.room.update(s.time,jd,log.carrier,shuttle,shuttle?.1:power);
+    this.solarKey.intensity=0;
+    if(globalView&&terrestrial&&shuttle){
+      const entry=orbitalFrame(s,dt);
+      globalView.renderOrbital(entry,orbit,eye=>{
+        this.trails.render(renderer,eye,this.attitude,s.time,entry.orbital?.pulse??0,0,motion);
+        this.survey.render(log,renderer,eye);
+        if(visible)this.drawCarrier(eye);
+      });
+      return;
+    }
+    this.skiff.visible=shuttle;
+    if(shuttle){
+      setShipFlying(this.skiff,true,false,true,undefined,s.time*(3+8*power));
+      this.seat.update(!s.third,!s.third,c.aspect,power,0,brake);
+      this.drive.update({time:s.time,ship:{model:this.skiff,thrust:power*.16,cruise:power,brake,
+        velocity:v?{x:0,y:0,z:-velocity}:{x:h.east,y:h.up,z:-h.north}}});
+    }else this.drive.hide();
+    this.dial.update(s,h,shuttle,c.aspect,power,v&&info?{speed:info.speed,range:info.range,charge:stellar?.charge??v.charge}:undefined);
+    if(!shuttle&&!s.third){
+      const lens=Math.tan(c.fov*Math.PI/360)/Math.tan(64*Math.PI/360);
+      this.dial.root.position.y*=lens;
+      this.dial.root.scale.multiply(new T.Vector3(lens,lens,1));
+    }
+    const reset=renderer.info.autoReset,clear=renderer.autoClear;
+    renderer.info.autoReset=false;
+    renderer.info.reset();
+    try{
+      this.key.position.set(-5,4,9);this.key.intensity=2.1;
+      if(stellar){
+        const sky=this.stars??=new StarView(orbit.bayMaps.noise);
+        sky.render(renderer,c,stellar);
+        this.key.position.copy(sky.sunlight);
+        this.solarKey.position.copy(sky.sunlight);
+        this.solarKey.intensity=2.1;
+      }else if(v){
+        const sky=this.sky??=new VoyageSky(orbit.bayMaps);
+        sky.render(renderer,c,v,jd,s.time);
+        this.key.position.copy(sky.sunlight);
+        this.key.intensity=.3+3.1*sky.shadow;
+        this.solarKey.position.copy(sky.sunlight);
+        this.solarKey.intensity=2.25*sky.shadow;
+      }else if(terrestrial)orbit.render(dt,h.altitude,h,jd,c);
+      else this.world.remoteSky(s,c,dt);
+      renderer.autoClear=false;
+      this.trails.render(renderer,c,this.attitude,s.time,pulse,jump,motion);
+      const activeSky=stellar?this.stars:this.sky;
+      if(v&&activeSky)this.marker.render(renderer,c,activeSky.destination,s.third,shuttle,size.y);
+      if(terrestrial)this.survey.render(log,renderer,c);
+      if(visible)this.drawCarrier(c);
+      if(shuttle||!s.third){
+        c.near=.04;c.far=160;
+        c.updateProjectionMatrix();
+        renderer.clearDepth();
+        renderer.render(this.scene,c);
+      }
+    }finally{
+      renderer.autoClear=clear;
+      renderer.info.autoReset=reset;
+    }
+  }
+
+  dispose(){
+    this.interior?.dispose();this.exo?.dispose();
+    this.survey.dispose();
+    this.sky?.dispose();
+    this.stars?.dispose();
+    this.marker.dispose();
+    this.trails.dispose();
+    this.corridor.dispose();
+    this.room.dispose();
+    this.drive.dispose();
+    this.dial.map.dispose();
+    this.scene.traverse(node=>{
+      if(node instanceof T.Mesh){
+        node.geometry.dispose();
+        node.material.dispose();
+      }
+    });
+    this.scene.clear();
+    this.bayScene.clear();
+  }
+}

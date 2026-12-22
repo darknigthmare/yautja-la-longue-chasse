@@ -1,0 +1,15 @@
+{
+  "status": "failed",
+  "checksPassedBeforeFailure": [
+    "Two live renderers share the same actor",
+    "Colors invalidate the visual signature without changing the actor",
+    "Both live orientations visibly recolor",
+    "An individual chest color visibly reaches both existing rig orientations",
+    "The resolved chest descriptor retains the exact per-piece primary",
+    "Changing the shared armor pigment preserves the chest override",
+    "Head and body resolve exactly the same skin colors"
+  ],
+  "error": "Error: locator.evaluate: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('[data-jh87-shared-appearance]').locator('[data-jh87-master-image]')\u001b[22m\n\u001b[2m    - locator resolved to visible <img width=\"1254\" height=\"1254\" data-jh87-master-image=\"true\" alt=\"Gros plan visage démasqué — candidat V003\" src=\"/game/assets/jh87-standard-v3/masters/JH87_CU_FACE_unmasked_neutral_v003_candidate.png\"/>\u001b[22m\n",
+  "browserErrors": [],
+  "missingFiles": []
+}

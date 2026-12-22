@@ -26,7 +26,10 @@ test("Homeworld custom hero forwards the same owned appearance and loadout",()=>
   assert.equal(heroes.length,1,"the owned Homeworld hero has one modular renderer");
   const hero = heroes[0][0];
   assert.match(hero,/\bshowArmor\s/);
-  assert.match(hero,/appearance=\{save\.appearance\}/);
+  // V3: the hero wears the campaign's shared appearance identity, resolved
+  // from the same save as its loadout.
+  assert.match(hero,/appearance=\{wornAppearance\}/);
+  assert.match(hub,/const wornAppearance = useMemo\(\(\) => resolveHunterPresentationV3\(save, "campaign", normalizeHunterAppearanceV146\)\.appearance, \[save\]\);/);
   assert.match(hero,/armorId=\{save\.loadout\.armorId\}/);
   assert.match(hero,/reducedGore=\{save\.settings\.reducedGore\}/);
   assert.match(hero,/hasWristblades=\{save\.loadout\.weaponIds\.includes\("wristblades"\)\}/);

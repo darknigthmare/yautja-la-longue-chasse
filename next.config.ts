@@ -7,7 +7,10 @@ const nextConfig: NextConfig = {
   // scripts/build-production-v94.mjs runs the same `tsc` check as a separate blocking step after
   // `next build`, with its own heap; only that pipeline sets this variable.
   typescript: { ignoreBuildErrors: process.env.YAUTJA_TYPECHECK_V94 === "separate-step" },
-  env: { NEXT_PUBLIC_YAUTJA_BUILD_ID: gameBuildIdentity() },
+  env: {
+    NEXT_PUBLIC_YAUTJA_BUILD_ID: gameBuildIdentity(),
+    NEXT_PUBLIC_YAUTJA_SPEE: process.env.NEXT_PUBLIC_YAUTJA_SPEE === "1" ? "1" : "0",
+  },
   // Independent local QA servers keep the compiled production build untouched.
   distDir: process.env.YAUTJA_NEXT_DIST_DIR || '.next',
   async rewrites() {

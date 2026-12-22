@@ -1,4 +1,5 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
 
 import stationStyles from "./StationReadouts.module.css";
 import { rankCampaignReceiptsV168 } from "./systems/rankRiteDossierV168";
@@ -13,7 +14,7 @@ import {
   useState,
 } from "react";
 import { controlActionShortcut } from "./controlBindingLabels";
-import { SAVE_STORAGE_KEY } from "./save";
+import { SAVE_STORAGE_KEY, normalizeHunterAppearanceV146 } from "./save";
 import HunterRigPreview from "./HunterRigPreview";
 import TrainingDrill from "./TrainingDrill";
 import { canPracticeClanPlasma } from "./systems/trainingDrill";
@@ -28,15 +29,20 @@ import { shipReceiptV161 } from "./systems/shipReceiptV161";
 import ShipOperationsPanelV85, { type ShipOperationPresentationV85 } from "./ShipOperationsPanelV85";
 import DialogueBibleReaderV85, { type DialogueBibleSourceV85 } from "./DialogueBibleReaderV85";
 import {
-  DEFAULT_SHIP_ID,
   SHIP_CATALOGUE,
   SHIP_CATALOGUE_PAGE_SIZE,
   shipProfileAssetPath,
   shipForId,
   shipTopAssetPath,
   type ShipId,
-  type ShipMedia,
 } from "./shipCatalogue";
+import {
+  flagshipHangarCard,
+  hangarPageForShip,
+  hangarSelection,
+  hangarShips,
+  type HangarFilter,
+} from "./systems/flagshipHangar";
 import {
   DEFAULT_CONTROL_BINDINGS,
   matchingControlActions,
@@ -150,6 +156,7 @@ interface HubActionDefinition {
   label: string;
   detail: string;
   disabled?: boolean;
+  pressed?: boolean;
   run: () => void | Promise<void>;
 }
 
@@ -276,13 +283,10 @@ export default function ShipHub({
   onTrainingRequested,
   onNotify,
 }: ShipHubProps) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const [activeRoomId, setActiveRoomId] =
     useState<ShipRoomId>(initialRoomId);
-  const [actionIndex, setActionIndex] = useState(0);
-  const [hangarMedia, setHangarMedia] = useState<ShipMedia | "all">("all");
-  const [hangarPage, setHangarPage] = useState(0);
-  const [inspectedShipId, setInspectedShipId] =
-    useState<ShipId>(controlledProgression?.selectedShipId ?? DEFAULT_SHIP_ID);
+  const [focusedActionId, setFocusedActionId] = useState<string | null>(null);
   const [localProgression, setLocalProgression] =
     useState<ShipProgressionState>(() =>
       createDefaultShipProgression(save, save.updatedAt),
@@ -301,6 +305,9 @@ export default function ShipHub({
 
   const progression =
     controlledProgression ?? localProgression;
+  const [{ media: hangarMedia, inspectedShipId }, setHangar] = useState(
+    () => hangarSelection(progression.selectedShipId),
+  );
   const selectedShipSyncRef = useRef(progression.selectedShipId);
 
   const notify = useCallback(
@@ -387,14 +394,7 @@ export default function ShipHub({
   useEffect(() => {
     if (selectedShipSyncRef.current === progression.selectedShipId) return;
     selectedShipSyncRef.current = progression.selectedShipId;
-    setInspectedShipId(progression.selectedShipId);
-    setHangarMedia("all");
-    const selectedIndex = SHIP_CATALOGUE.findIndex(
-      ({ id }) => id === progression.selectedShipId,
-    );
-    setHangarPage(
-      Math.max(0, Math.floor(selectedIndex / SHIP_CATALOGUE_PAGE_SIZE)),
-    );
+    setHangar(hangarSelection(progression.selectedShipId));
   }, [progression.selectedShipId]);
 
   useEffect(() => {
@@ -428,18 +428,13 @@ export default function ShipHub({
     [progression, save],
   );
   const activeRoom = SHIP_ROOMS[roomIndex(activeRoomId)];
-  const hangarFilteredShips = useMemo(
-    () =>
-      hangarMedia === "all"
-        ? SHIP_CATALOGUE
-        : SHIP_CATALOGUE.filter(({ media }) => media === hangarMedia),
-    [hangarMedia],
-  );
+  const hangarFilteredShips = useMemo(() => hangarShips(hangarMedia), [hangarMedia]);
   const hangarPageCount = Math.max(
     1,
     Math.ceil(hangarFilteredShips.length / SHIP_CATALOGUE_PAGE_SIZE),
   );
-  const safeHangarPage = Math.min(hangarPage, hangarPageCount - 1);
+  // La page suit la fiche inspectée, y compris avant le premier effet de synchronisation.
+  const safeHangarPage = hangarPageForShip(hangarFilteredShips, inspectedShipId);
   const visibleHangarShips = useMemo(
     () =>
       hangarFilteredShips.slice(
@@ -453,11 +448,12 @@ export default function ShipHub({
     (roomId: ShipRoomId) => {
       if (roomLocked && roomId !== initialRoomId) return;
       setActiveRoomId(roomId);
-      setActionIndex(0);
+      if (roomId === "hangar") setHangar(hangarSelection(progression.selectedShipId));
+      setFocusedActionId(null);
       onRoomChange?.(roomId);
       notify(`${SHIP_ROOMS[roomIndex(roomId)].label} sélectionné.`);
     },
-    [initialRoomId, notify, onRoomChange, roomLocked],
+    [initialRoomId, notify, onRoomChange, progression.selectedShipId, roomLocked],
   );
 
   const moveRoom = useCallback(
@@ -562,7 +558,8 @@ export default function ShipHub({
     }
 
     if (activeRoomId === "hangar") {
-      const mediaLabels: Readonly<Record<ShipMedia | "all", string>> = {
+      const mediaLabels: Readonly<Record<HangarFilter, string>> = {
+        flagship: "Coques de chasse",
         all: "Tous",
         film: "Films",
         game: "Jeux",
@@ -571,8 +568,13 @@ export default function ShipHub({
         collectible: "Produits dérivés",
         project: "Créations du projet",
       };
+      const openPage = (media: HangarFilter, page: number) => {
+        const firstShip = hangarShips(media)[page * SHIP_CATALOGUE_PAGE_SIZE];
+        if (firstShip) setHangar({ media, inspectedShipId: firstShip.id });
+      };
       const filterActions = (
         [
+          "flagship",
           "all",
           "film",
           "game",
@@ -584,16 +586,9 @@ export default function ShipHub({
       ).map<HubActionDefinition>((media) => ({
         id: `hangar-filter-${media}`,
         label: `${media === hangarMedia ? "● " : ""}${mediaLabels[media]}`,
+        pressed: media === hangarMedia,
         detail: `Filtrer le registre de flotte : ${mediaLabels[media].toLowerCase()}.`,
-        run: () => {
-          setHangarMedia(media);
-          setHangarPage(0);
-          const firstMatch =
-            media === "all"
-              ? SHIP_CATALOGUE[0]
-              : SHIP_CATALOGUE.find((ship) => ship.media === media);
-          if (firstMatch) setInspectedShipId(firstMatch.id);
-        },
+        run: () => openPage(media, 0),
       }));
       const pageActions: HubActionDefinition[] =
         hangarPageCount > 1
@@ -603,33 +598,14 @@ export default function ShipHub({
                 label: "Page précédente",
                 detail: `Page ${safeHangarPage + 1}/${hangarPageCount}`,
                 disabled: safeHangarPage === 0,
-                run: () => {
-                  const nextPage = Math.max(0, safeHangarPage - 1);
-                  setHangarPage(nextPage);
-                  const firstShip =
-                    hangarFilteredShips[
-                      nextPage * SHIP_CATALOGUE_PAGE_SIZE
-                    ];
-                  if (firstShip) setInspectedShipId(firstShip.id);
-                },
+                run: () => openPage(hangarMedia, safeHangarPage - 1),
               },
               {
                 id: "hangar-page-next",
                 label: "Page suivante",
                 detail: `Page ${safeHangarPage + 1}/${hangarPageCount}`,
                 disabled: safeHangarPage >= hangarPageCount - 1,
-                run: () => {
-                  const nextPage = Math.min(
-                    hangarPageCount - 1,
-                    safeHangarPage + 1,
-                  );
-                  setHangarPage(nextPage);
-                  const firstShip =
-                    hangarFilteredShips[
-                      nextPage * SHIP_CATALOGUE_PAGE_SIZE
-                    ];
-                  if (firstShip) setInspectedShipId(firstShip.id);
-                },
+                run: () => openPage(hangarMedia, safeHangarPage + 1),
               },
             ]
           : [];
@@ -662,7 +638,7 @@ export default function ShipHub({
                 ? `${ship.originLabel} · ${ship.kind} · ${ship.aliases.join(" / ")}`
                 : `Verrouillé · ${availability.unmetLabels.join(" · ")}`,
             run: () => {
-              setInspectedShipId(ship.id);
+              setHangar({ media: hangarMedia, inspectedShipId: ship.id });
               if (!ship.selectable) {
                 notify(`${ship.name} affiché comme entrée annexe.`);
                 return;
@@ -804,7 +780,6 @@ export default function ShipHub({
     clan.prestige,
     commitProgression,
     hasPendingService,
-    hangarFilteredShips,
     hangarMedia,
     hangarPageCount,
     lockShipSelection,
@@ -824,22 +799,23 @@ export default function ShipHub({
     selectRoom,
     visibleHangarShips,
   ]);
-  const safeActionIndex = Math.min(
-    actionIndex,
-    Math.max(0, actions.length - 1),
-  );
+  // Une coque peut changer de rang quand sa sélection recale le filtre et la page.
+  const actionIndex = actions.findIndex(action => action.id === focusedActionId);
+  const safeActionIndex = actionIndex >= 0
+    ? actionIndex
+    : Math.max(0, actions.findIndex(action => action.pressed));
 
   const focusAction = useCallback(
     (nextIndex: number) => {
       const count = actions.length;
       if (count === 0) return;
       const normalized = (nextIndex + count) % count;
-      setActionIndex(normalized);
+      setFocusedActionId(actions[normalized].id);
       actionButtonRefs.current[normalized]?.focus({
-        preventScroll: true,
+        preventScroll: activeRoomId !== "hangar",
       });
     },
-    [actions.length],
+    [actions, activeRoomId],
   );
 
   const invokeAction = useCallback(
@@ -1137,9 +1113,11 @@ export default function ShipHub({
                     actionButtonRefs.current[index] = node;
                   }}
                   type="button"
+                  id={activeRoomId === "hangar" ? action.id : undefined}
+                  aria-pressed={action.pressed}
                   className={`hub-action${index === safeActionIndex ? " selected" : ""}`}
                   disabled={action.disabled || !sidecarReady || !recoveryReady}
-                  onFocus={() => setActionIndex(index)}
+                  onFocus={() => setFocusedActionId(action.id)}
                   onClick={() => invokeAction(index)}
                   style={styles.actionButton}
                 >
@@ -1161,7 +1139,7 @@ export default function ShipHub({
 
         <HunterRigPreview
           className="hub-hunter-rig"
-          appearance={save.appearance}
+          appearance={wornAppearance}
           armorId={save.loadout.armorId}
           weaponIds={save.loadout.weaponIds}
           gearIds={save.loadout.gearIds}
@@ -1309,6 +1287,7 @@ function RoomSummary({
 
   if (roomId === "hangar") {
     const inspectedShip = shipForId(inspectedShipId);
+    const hullCard = flagshipHangarCard(inspectedShip.id);
     const isActive = progression.selectedShipId === inspectedShip.id;
     const fidelityLabel =
       inspectedShip.visualConfidence === "reference-locked"
@@ -1342,6 +1321,26 @@ function RoomSummary({
             Fidélité : {fidelityLabel}
           </p>
         </article>
+        {hullCard && (
+          <article className="equipment-card" style={styles.flagshipCard} aria-labelledby="hangar-hull-title">
+            <h3 id="hangar-hull-title">Coque de chasse · {hullCard.label}</h3>
+            <div><strong>Dimensions :</strong> {hullCard.dimensions}</div>
+            <div><strong>Silhouette :</strong> {hullCard.silhouette}.</div>
+            <div><strong>Poste de pilotage :</strong> {hullCard.cockpit}</div>
+            <div><strong>Ambiance intérieure :</strong> {hullCard.interior}</div>
+            <strong id="hangar-flight-title">Écarts de vol par rapport au skiff classique</strong>
+            <dl aria-labelledby="hangar-flight-title" style={{ ...styles.statGrid, margin: 0 }}>
+              {hullCard.flight.map(([label, delta]) => (
+                <div className="meta-cell" key={label}>
+                  <dt>{label}</dt>
+                  <dd style={{ margin: 0, fontWeight: 700 }}>{delta}</dd>
+                </div>
+              ))}
+            </dl>
+            <div>{hullCard.flightNote}</div>
+            <strong>Ces écarts de vol ne s’appliquent pas encore en jeu.</strong>
+          </article>
+        )}
         <div
           className="ship-visual-comparison"
           aria-label={`Comparaison des vues de ${inspectedShip.name}`}
@@ -1680,6 +1679,13 @@ const styles = {
     position: "static",
     width: "100%",
     margin: "0.75rem 0",
+  },
+  flagshipCard: {
+    display: "grid",
+    gap: "0.5rem",
+    marginTop: "0.75rem",
+    fontSize: "0.875rem",
+    lineHeight: 1.5,
   },
   statGrid: {
     display: "grid",

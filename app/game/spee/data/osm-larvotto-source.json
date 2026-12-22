@@ -1,0 +1,186 @@
+{
+  "id": "larvotto",
+  "region": "riviera",
+  "regionSha256": "35a8724c4ddad196afdc36772d22ecf4d143f338ff7963ca72c60caa5237bae1",
+  "source": "OpenStreetMap",
+  "date": "2016-03-05T00:26:02Z",
+  "url": "https://raw.githubusercontent.com/Project-OSRM/osrm-backend/c694f3e9cf8c389b7fe20fdc3740ca91aca91618/test/data/monaco.osm.pbf",
+  "sourceSha256": "36c0f0029ed838897322382611b67e8e5e7bcb07d5b17a25f3574dec54f1c23c",
+  "licence": "ODbL-1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "© OpenStreetMap contributors",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "origin": [
+    7.422074,
+    43.735143
+  ],
+  "deck": {
+    "id": "w92627405.0",
+    "lengthM": 150.586,
+    "version": 6,
+    "tags": {
+      "bridge": "yes",
+      "highway": "primary",
+      "lanes": "2",
+      "layer": "1",
+      "maxspeed": "50",
+      "name": "Boulevard du Larvotto"
+    },
+    "widthM": 8,
+    "widthSource": "estimate",
+    "nodes": [
+      252418705,
+      1736929948,
+      1736930335,
+      1736930348,
+      1074584778,
+      252828849,
+      21918838
+    ],
+    "lineXZ": [
+      [
+        632.581,
+        -602.453
+      ],
+      [
+        633.659,
+        -622.319
+      ],
+      [
+        634.898,
+        -633.974
+      ],
+      [
+        636.369,
+        -666.962
+      ],
+      [
+        636.174,
+        -682.673
+      ],
+      [
+        632.82,
+        -713.827
+      ],
+      [
+        628.523,
+        -752.492
+      ]
+    ]
+  },
+  "crossings": [
+    {
+      "id": "w161882804.0",
+      "alongM": 46.405,
+      "x": 635.557,
+      "z": -648.748,
+      "version": 2,
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "widthM": 1.8,
+      "widthSource": "estimate"
+    },
+    {
+      "id": "w25103769.0",
+      "alongM": 55.746,
+      "x": 635.973,
+      "z": -658.08,
+      "version": 11,
+      "tags": {
+        "highway": "residential",
+        "name": "Avenue des Spélugues",
+        "oneway": "yes"
+      },
+      "widthM": 5,
+      "widthSource": "estimate"
+    },
+    {
+      "id": "w353889272.0",
+      "alongM": 58.32,
+      "x": 636.088,
+      "z": -660.651,
+      "version": 2,
+      "tags": {
+        "highway": "primary",
+        "junction": "roundabout",
+        "lanes": "2",
+        "maxspeed": "50",
+        "name": "Rond-Point du Portier"
+      },
+      "widthM": 8,
+      "widthSource": "estimate"
+    },
+    {
+      "id": "w353889276.0",
+      "alongM": 128.187,
+      "x": 630.997,
+      "z": -730.23,
+      "version": 2,
+      "tags": {
+        "highway": "primary",
+        "junction": "roundabout",
+        "lanes": "2",
+        "maxspeed": "50",
+        "name": "Rond-Point du Portier"
+      },
+      "widthM": 8,
+      "widthSource": "estimate"
+    },
+    {
+      "id": "w156251967.0",
+      "alongM": 129.865,
+      "x": 630.812,
+      "z": -731.898,
+      "version": 3,
+      "tags": {
+        "FIXME": "incomplete",
+        "highway": "service",
+        "oneway": "yes"
+      },
+      "widthM": 3.5,
+      "widthSource": "estimate"
+    },
+    {
+      "id": "w161733901.0",
+      "alongM": 134.756,
+      "x": 630.272,
+      "z": -736.759,
+      "version": 1,
+      "tags": {
+        "highway": "footway"
+      },
+      "widthM": 1.8,
+      "widthSource": "estimate"
+    }
+  ],
+  "connections": [
+    {
+      "node": 21918838,
+      "way": 4230074,
+      "tags": {
+        "bridge": "yes",
+        "highway": "primary",
+        "lanes": "2",
+        "layer": "1",
+        "maxspeed": "50",
+        "name": "Boulevard du Larvotto"
+      },
+      "inRegion": true
+    },
+    {
+      "node": 252418705,
+      "way": 254596487,
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "layer": "-1",
+        "maxspeed": "50",
+        "name": "Boulevard du Larvotto",
+        "tunnel": "yes"
+      },
+      "inRegion": false
+    }
+  ]
+}

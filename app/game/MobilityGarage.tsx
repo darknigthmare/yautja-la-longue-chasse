@@ -1,4 +1,6 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 import {useEffect,useMemo,useRef,useState} from 'react';
 import type {SaveGame} from './types';
 import {playerProstheticsVisualV1} from './playerProstheticsVisualV1';
@@ -50,6 +52,7 @@ export interface MobilityGarageProps {openWorld?:MobilityOpenWorldPortV225;save:
 const modeLabels:Record<string,string>={purchase:'Échange aux Forges',quest:'Quête / recrutement',craft:'Fabrication',faction:'Réservé à une faction','training-loan':'Formation / remise du clan','clan-service':'Service du clan',insertion:'Insertion',narrative:'Narration','non-pilotable':'Non pilotable'};
 export default function MobilityGarage({openWorld,save,suspended=false,onCommand,onMountCommand,onRideCommand,onSaddleForge,onClose,onSound,createSceneAudio}:MobilityGarageProps){
  const prostheticsVisualV1=useMemo(()=>playerProstheticsVisualV1(save.prostheticsV1,save.createdAt),[save.prostheticsV1,save.createdAt]);
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
  const [travel,setTravel]=useState<(OpenTravelDepartureV229&{convoy?:OpenConvoyIdV225;resume?:TraversalResumeV236;baseline?:TraversalCheckpointV236["baseline"]})|null>(null);
  const checkpointRef=useRef<TraversalCheckpointV236|null>(null);
  const pendingCheckpointRef=useRef<{previous:TraversalCheckpointV236;next:TraversalCheckpointV236}|null>(null);
@@ -235,7 +238,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
     onCommand={onCommand} onClose={line=>{setCanopySchool(false);setSelected(CANOPY_TRAINING_V262.modelId);setTravelPick(CANOPY_TRAINING_V262.modelId);setMessage(line);}}/>
   : travel&&openWorld ? <HomeworldOpenWorldV225 canopyEquipmentVersionV265={265} key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
      companionArtV251={save.houndsV147?.hounds}
-     playerVisualV246={{appearance:save.appearance,prostheticsVisualV1,armorId:save.loadout.armorId,weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,gauntletVariantId:save.gauntletV134?.equippedId,reducedGore:save.settings.reducedGore}}
+     playerVisualV246={{appearance:wornAppearance,prostheticsVisualV1,armorId:save.loadout.armorId,weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,gauntletVariantId:save.gauntletV134?.equippedId,reducedGore:save.settings.reducedGore}}
      immersive knownDiscoveries={openWorld.wilds?.discovered} runId={travel.runId} resume={travel.resume}
      huntsSetupV242={huntsSetupFromSaveV242(save)}
      huntContentSetupV243={huntContentSetupFromSaveV243(save)}
@@ -247,7 +250,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
      condition={travel.baseline?.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}
      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}
      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>
-  : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} riderAppearance={save.appearance} riderProstheticsVisualV1={prostheticsVisualV1} riderArmorId={save.loadout.armorId} riderGauntletVariantId={save.gauntletV134?.equippedId} riderWeaponIds={save.loadout.weaponIds} riderGearIds={save.loadout.gearIds} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>
+  : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} riderAppearance={wornAppearance} riderProstheticsVisualV1={prostheticsVisualV1} riderArmorId={save.loadout.armorId} riderGauntletVariantId={save.gauntletV134?.equippedId} riderWeaponIds={save.loadout.weaponIds} riderGearIds={save.loadout.gearIds} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>
    <section className={styles.notice} aria-label="Postes des utilitaires du clan" data-utility-entry-v263>
     <strong>Artisans et opérateurs des convois</strong>
     <p>Présente un engin aux deux artisans de la Forge mobile, ou demande aux opérateurs du Grand Trophy Hauler le contrôle de leur plateforme vide.</p>

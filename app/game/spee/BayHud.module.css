@@ -1,0 +1,47 @@
+.reading,.align {
+  --signal:#ffc789;
+  position:absolute;top:93px;pointer-events:none;color:#f5fcff;
+  background:linear-gradient(110deg,#03131ae6,#071a21b8);
+  font:13px/1.48 ui-monospace,monospace;font-variant-numeric:tabular-nums;
+  border:1px solid #9deee225;backdrop-filter:blur(6px)
+}
+.reading[data-safe=true],.align[data-safe=true]{--signal:var(--mint)}
+.reading{left:var(--gutter);padding:11px 15px;border-left:2px solid var(--signal);min-width:216px}
+.reading strong{font:500 24px/1.4 ui-monospace,monospace;letter-spacing:-.05em}
+.reading span{color:#b4cad3;font:12px system-ui}
+.title,.cue{color:var(--signal);font:600 13px/1.5 system-ui,sans-serif}
+.title{text-transform:uppercase;letter-spacing:.13em;font-size:11px}
+.cue{margin-top:5px;border-top:1px solid #94cec030;padding-top:5px}
+.velocity{color:var(--mint)}
+.align{right:var(--gutter);display:flex;align-items:center;padding:8px 13px;gap:12px}
+.align svg{width:98px;color:var(--signal)}
+.align>div{min-width:106px}
+.align [data-alert=true],.velocity[data-alert=true]{color:#ffcca2}
+.controls{position:absolute;display:flex;justify-content:center;bottom:54px;gap:7px;left:50%;transform:translateX(-50%)}
+.controls button{pointer-events:auto}
+@media (pointer:coarse),(max-width:900px){
+  .controls{transform:none;right:13px;left:auto;bottom:18px;max-width:calc(100% - 180px);gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .controls.controls button{min-height:40px;padding:5px 9px;font-size:13px}
+}
+@media(max-width:620px),(max-height:520px){
+  .reading,.align{font-size:11px;top:80px;padding:7px 9px}
+  .reading{left:11px;min-width:0;width:45vw;max-width:187px}
+  .align{right:11px;gap:5px}
+  .align>div{min-width:89px}
+  .align svg{width:68px}
+  .reading strong{font-size:19px}
+  .reading span,.title,.cue{font-size:11px}
+}
+@media(max-width:520px){
+  .align{flex-direction:column;max-width:43vw;gap:1px}
+  .align>div{text-align:center}
+  .reading span{display:none}
+  .controls.controls button{padding:5px 7px;font-size:12px}
+}
+@media(max-width:365px){.controls.controls button{padding:4px 5px;min-height:37px;font-size:11px}}
+@media(max-height:460px){
+  .reading,.align{top:58px;font-size:10px;line-height:1.35}
+  .align svg{width:64px}
+  .cue{margin-top:2px;padding-top:2px}
+  .controls.controls button{padding:4px 8px;min-height:35px;font-size:12px}
+}

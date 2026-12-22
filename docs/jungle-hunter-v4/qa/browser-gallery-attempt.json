@@ -1,0 +1,19 @@
+{
+  "status": "failed",
+  "checksPassedBeforeFailure": [
+    "Two live renderers share the same actor",
+    "Colors invalidate the visual signature without changing the actor",
+    "Both live orientations visibly recolor",
+    "An individual chest color visibly reaches both existing rig orientations",
+    "The resolved chest descriptor retains the exact per-piece primary",
+    "All 17 cameras preserve exactly the same choices, identity and profile",
+    "All 17 cameras resolve identical per-piece palettes from that profile",
+    "12 illustrated views and 5 missing views are reported without substitutions",
+    "Equipment changes use the same common profile and invalidate its visual revision",
+    "FPS reads the same changed loadout",
+    "Native inspection displays the independent source at 100 percent"
+  ],
+  "error": "Error: locator.selectOption: Target crashed \nCall log:\n\u001b[2m  - waiting for getByLabel('Pièce à personnaliser', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <select aria-label=\"Pièce à personnaliser\">…</select>\u001b[22m\n",
+  "browserErrors": [],
+  "missingFiles": []
+}
