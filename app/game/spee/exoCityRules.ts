@@ -91,7 +91,7 @@ const turn = (f: Foe, x: number, z: number, k: number) => { f.yaw = wrap(f.yaw +
 const chestOf = (f: Foe) => f.y + kindOf(f).tall * .62;
 
 export type CityInput = {
-  at: Spot & {yaw: number; pitch: number}; inside: boolean; veiled: boolean; dodging: boolean; weapon?: 'blade' | 'plasma'; reachM: number; arc: number; rangeM: number; damage: number; holding: boolean; still: boolean;
+  at: Spot & {yaw: number; pitch: number}; inside: boolean; veiled: boolean; dodging: boolean; weapon?: 'blade' | 'plasma'; /** Thrown, not fired. */ quiet?: boolean; reachM: number; arc: number; rangeM: number; damage: number; holding: boolean; still: boolean;
 };
 export type CityHarm = {id: string; damage: number};
 
@@ -134,9 +134,9 @@ function blow(s: CityState, o: CityInput, cues: CityCue[]) {
     hurt(s, f, o.damage, at, f.mode === 'calm' && !wild, cues);
   }
   // A shot rings through the streets; a blade is heard by those beside it.
-  const ear = weapon === 'plasma' ? alarm.hearShotM : alarm.hearBladeM;
+  const loud = weapon === 'plasma' && !o.quiet, ear = loud ? alarm.hearShotM : alarm.hearBladeM;
   if (!s.foes.some(f => f.mode !== 'dead' && !isWanted(f.kind) && Math.hypot(f.x - at.x, f.z - at.z) < ear)) return;
-  if (o.inside && (weapon === 'plasma' || s.losses)) { s.last = {x: at.x, y: at.y, z: at.z}; s.seen = s.tick; raise(s, Math.max(1, s.losses > 4 ? 3 : s.losses ? 2 : 1), cues); }
+  if (o.inside && (loud || s.losses)) { s.last = {x: at.x, y: at.y, z: at.z}; s.seen = s.tick; raise(s, Math.max(1, s.losses > 4 ? 3 : s.losses ? 2 : 1), cues); }
 }
 
 function sees(s: CityState, f: Foe, o: CityInput) {

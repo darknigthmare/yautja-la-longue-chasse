@@ -111,6 +111,20 @@ async function stage(o:Stage){
   // Rotation and orbit are pure functions of the clock.
   if(place)f.time=place.time;
   exoCommand(log,'land');
+  // A staged fight is played on level ground, facing the open: hills would hide the beast from the reticle.
+  if(!place&&!o.ruin&&o.heading===undefined&&o.animals?.length){
+    const ground=makeTerrain(body,[],o.system);let best={miss:9e9,lat:o.lat,lon:o.lon,heading:0};
+    for(let i=0;i<220;i++){
+      const p=travel(o,i*2.4,i*6,body.radius),h=ground.sample(p);
+      if(ground.footing(p)-h>.2)continue;
+      for(let k=0;k<8;k++){
+        const heading=(k-4)*Math.PI/4;let miss=i*.01;
+        for(const [off,far] of [[0,4],[0,9],[0,15],[0,25],[.7,7],[-.7,7],[Math.PI,6]])miss+=Math.abs(ground.sample(travel(p,heading+off,far,body.radius))-h);
+        if(miss<best.miss)best={miss,lat:p.lat,lon:p.lon,heading};
+      }
+    }
+    Object.assign(o,{lat:best.lat,lon:best.lon,heading:best.heading});
+  }
   Object.assign(log.exo!,{lat:o.lat,lon:o.lon});
   stepExo(log,idle,13);exoCommand(log,'interact');exoCommand(log,'interact');
   const e=log.exo!,w={system:o.system,body:body.id};

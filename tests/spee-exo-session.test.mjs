@@ -175,12 +175,19 @@ test('hunt keys and pad never fire their flight meaning, and give it back', asyn
     input.setMode('hunt');
     all.forEach(press);
     assert.deepEqual(heard.splice(0), ['blade', 'plasma', 'dodge', 'scan', 'veil', 'heal', 'book', 'cloak', 'turn', 'view', 'interact']);
+    for (const code of ['Digit1', 'Digit2', 'Digit3']) press(code);
+    input.hold('ShiftLeft', true); input.hold('KeyF', true); input.hold('KeyF', false); input.hold('ShiftLeft', false);
+    assert.deepEqual(heard.splice(0), ['heavy', 'lance', 'parry', 'heavy']);
     input.hold('KeyE', true); assert.equal(input.holding, true);
     input.hold('KeyE', false); assert.equal(input.holding, false);
     heard.length = 0;
     input.read(); buttons[7].pressed = true; input.read(); buttons[7].pressed = false; input.read();
     buttons[0].pressed = true; input.read();
     assert.deepEqual(heard.splice(0), ['blade', 'interact']);
+    buttons[10].pressed = true;
+    for (const i of [7, 6, 4]) { buttons[i].pressed = true; input.read(); buttons[i].pressed = false; input.read(); }
+    buttons[10].pressed = false;
+    assert.deepEqual(heard.splice(0), ['heavy', 'lance', 'parry']);
     assert.equal(input.holding, true);
     assert.equal(input.read().lift, 0);
     buttons[0].pressed = false;

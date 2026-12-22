@@ -28,7 +28,7 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
   const upwind=t&&Math.cos(h.wind)>.45;
   return <div className={css.hud} data-hunt-health={Math.round(h.health)} data-hunt-honor={h.honor} data-hunt-kits={h.kits}
     data-hunt-veil={h.cloaked} data-hunt-thermal={h.thermal} data-hunt-vision={h.vision} data-hunt-threats={h.threats.length}
-    data-hunt-gesture={h.gesture} data-hunt-decoy={h.decoy.left?h.decoy.left.toFixed(2):undefined} data-hunt-drawn={t?.drawn||undefined}
+    data-hunt-gesture={h.gesture} data-hunt-arm={h.arm} data-hunt-riposte={h.riposte||undefined} data-hunt-spear={h.spear?h.spear.distance.toFixed(1):undefined} data-hunt-decoy={h.decoy.left?h.decoy.left.toFixed(2):undefined} data-hunt-drawn={t?.drawn||undefined}
     data-hunt-target={t?.card.niche} data-hunt-known={known||undefined} data-hunt-mode={t?.mode??undefined}
     data-hunt-distance={t?.distance.toFixed(1)} data-hunt-trophy={h.trophy?percent(h.trophy.progress):undefined}>
     <div key={h.vision} className={css.lens} data-vision={h.vision} aria-hidden="true"/>
@@ -62,16 +62,18 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
         onPointerUp={()=>hold(false)} onPointerCancel={()=>hold(false)} onLostPointerCapture={()=>hold(false)}
         style={{'--fill':percent(h.trophy.progress)+'%'} as CSSProperties}>
         <kbd>E</kbd>{h.trophy.progress?'Prélèvement…':'Maintenir · Prélever le trophée'}</button>}
+      {h.spear&&!h.trophy&&<small className={css.spear}>Lance · {Math.round(h.spear.distance)} m <b aria-hidden="true" style={{transform:'rotate('+h.spear.turn+'rad)'}}>↑</b></small>}
       {!h.trophy&&h.left>0&&!h.threats.length&&<small>Un corps vous attend · Repère vert</small>}
     </div>
     <div className={css.touch}>
       {button('blade','Lames','⫽')}{button('plasma','Plasma','◉',false,h.charge<h.load)}
+      {button('heavy','Lourd','⚒')}{button('lance','Lance','⟋',false,!!h.spear)}{button('parry','Parade','⛨',h.gesture==='guard')}
       {button('dodge','Esquive','⤺')}{button('scan','Analyse','⌖')}
       {button('veil','Voile','◌',h.veil)}{button('thermal',lensOf(h.vision)?.label??'Vision','◐',h.vision!=='bare')}
       {button('decoy','Leurre','⌁',h.decoy.left>0,!h.decoy.ready)}
       {button('heal','Soin','✚',h.healing>0,!h.kits||h.health>=100)}{button('book','Trophées','◈')}
     </div>
-    <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>R</kbd>Plasma</span><span><kbd>Espace</kbd>Esquive</span>
+    <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>1</kbd>Lourd</span>{!h.spear&&<span><kbd>2</kbd>Lance</span>}<span><kbd>3</kbd>Parade</span><span><kbd>R</kbd>Plasma</span><span><kbd>Espace</kbd>Esquive</span>
       <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Vision</span>{h.decoy.ready&&<span><kbd>J</kbd>Leurre</span>}<span><kbd>L</kbd>Trophées</span></div>
   </div>;
 }

@@ -1,6 +1,6 @@
 import {exoHuntBody, type ExoWorld} from './exoBestiary';
 import {exoWorldOf} from './exoHuntSession';
-import type {ExoHuntEvent} from './exoHunt';
+import {blowIn, type ExoHuntEvent} from './exoHunt';
 import type {Harm} from './exoNaturalist';
 import type {WildTurn} from './exoWildSession';
 import {
@@ -19,6 +19,7 @@ const {place, watch, fight, clock, ride: climbing} = titanTuning;
 function browserStore(): Store | null { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; } }
 /** Where the hunter holds, for the drawing: a point and two directions of the body, or a drop beside it. */
 export type TitanSeat = {id: string; at: [number, number, number]; out: [number, number, number]; up: [number, number, number]; high: number; limb: boolean; brace: boolean; shaken: boolean; pace: number; travelled: number; drop: boolean};
+const idle = {reachM: tuning.blade.range, arc: tuning.blade.halfArcDeg * Math.PI / 180, damage: tuning.blade.damage};
 export type TitanScene = {states: TitanState[]; tick: number; seat: TitanSeat | null};
 const words: Partial<Record<TitanCue['type'], [string, boolean]>> = {
   warn: ['Le colosse vous a vu · Reculez ou voilez-vous', false], rage: ['Le colosse se retourne contre vous', false], glance: ['La peau tient · Visez les nœuds', false],
@@ -128,14 +129,13 @@ export class ExoTitanSession {
     if (!p || !p.e.onFoot) { this.ride = null; this.drop = null; }
     if (!p) { this.titans = newTitans(); this.seen = undefined; return null; }
     const {world, e, radius} = p, sites = this.around(log, world, e, jd), aboard = !e.onFoot;
-    const shot = hunt.events.some(v => v.type === 'plasma'), cut = hunt.events.some(v => v.type === 'blade' && v.phase === 'active'), weapon = aboard ? undefined : shot ? 'plasma' as const : cut ? 'blade' as const : undefined;
-    const struck = weapon && hunt.events.some(v => v.type === 'wound' && v.weapon === weapon), arm = tuning[weapon ?? 'blade'];
+    const blow = blowIn(hunt.events), weapon = aboard ? undefined : blow?.weapon, struck = blow?.struck, cut = blow?.weapon === 'blade', arm = blow ?? idle;
     const mounted = this.mounted, r = this.ride, turned = mounted?.heading;
     if (r && !mounted) this.ride = null;
     const rider = r && mounted ? {id: r.id, spot: toSpot(mounted, r) <= climbing.spotM, knot: besideKnot(mounted, r, radius, this.titans.tick)} : undefined;
-    if (rider && cut) r!.grip -= climbing.drain.stab;
+    if (rider && cut) r!.grip -= climbing.drain.stab * arm.damage / idle.damage;
     const next = stepTitans(this.titans, seconds, {rider, at: e, still: !aboard && !e.motion, dodging: hunt.dodging, veiled: hunt.veiled || aboard, sight: hunt.sight, sites, radius,
-      strike: struck && !rider ? undefined : weapon, reachM: arm.range, arc: arm.halfArcDeg * Math.PI / 180, damage: arm.damage, holding: hunt.holding});
+      strike: struck && !rider ? undefined : weapon, reachM: arm.reachM, arc: arm.arc, damage: arm.damage, holding: hunt.holding});
     const ticks = next.titans.tick - this.titans.tick;
     this.titans = next.titans;
     // The eyes turn with the beast.
@@ -181,6 +181,13 @@ export class ExoTitanSession {
   under(log: SpaceLog) {
     const p = this.place(log);
     return !!p && Object.values(this.titans.awake).some(s => rangeTo(p.e, s.at, p.radius).distance < girth(s) + 14);
+  }
+  /** Distance to the flank of a colossus in the axis, for a spear. */
+  ahead(log: SpaceLog) {
+    const p = this.place(log), reach = tuning.throw.range;
+    if (!p?.e.onFoot || this.aloft) return;
+    const n = this.near(log, reach + 40).find(({s}) => s.mode !== 'dead' && inAxis(s, p.e, p.radius));
+    return n && Math.max(0, n.distance - girth(n.s));
   }
   private near(log: SpaceLog, reach: number) {
     const p = this.place(log);

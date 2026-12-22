@@ -7,13 +7,14 @@ import {exoHuntBody, type ExoWorld} from './exoBestiary';
 import {ecologyOf, lineage, type People, type Snare} from './exoLineages';
 import {exoWorldOf} from './exoHuntSession';
 import {makeTerrain, rangeTo, travel, wrap, type ExoPoint} from './exoTerrain';
-import type {ExoHuntEvent} from './exoHunt';
+import {blowIn, type ExoHuntEvent} from './exoHunt';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 import type {TitanReadout, TitanScene} from './exoTitanSession';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 const {snares, peoples} = naturalistTuning;
+const idle = {reachM: tuning.blade.range, arc: tuning.blade.halfArcDeg * Math.PI / 180, damage: tuning.blade.damage};
 function browserStore(): Store | null {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
 }
@@ -78,17 +79,16 @@ export class ExoWildSession {
     const {world, e, body} = p, {sites, hamlets} = this.around(log, world, e, jd), {radius} = body;
     let turn: WildTurn | null = null;
     if (e.onFoot) {
-      const shot = hunt.events.some(v => v.type === 'plasma'), cut = hunt.events.some(v => v.type === 'blade' && v.phase === 'active');
-      const weapon = shot ? 'plasma' : cut ? 'blade' : undefined, struck = weapon && hunt.events.some(v => v.type === 'wound' && v.weapon === weapon), arm = tuning[weapon ?? 'blade'];
+      const blow = blowIn(hunt.events), arm = blow ?? idle;
       const near = e.ship ? sites.filter(s => rangeTo(s, e.ship!, radius).distance > snares.shipM) : sites;
       const next = stepWild(this.wild, seconds, {at: e, motion: e.motion, dodging: hunt.dodging, quiet: hunt.quiet, sites: near, radius,
-        strike: struck ? undefined : weapon, reachM: arm.range, arc: arm.halfArcDeg * Math.PI / 180, damage: arm.damage});
+        strike: blow?.struck ? undefined : blow?.weapon, reachM: arm.reachM, arc: arm.arc, damage: arm.damage});
       this.wild = next.wild; this.cues.push(...next.cues); this.harm.push(...next.harm);
       if (this.cues.length > 32) this.cues.splice(0, this.cues.length - 32);
       const gathering = stepSpecimen(this.wild, this.fallen(log), hunt.holding && !e.motion && !next.harm.length, seconds), of = gathering.done && this.fallen(log);
       this.wild = gathering.wild;
       if (of) turn = this.gather(world, of, jd);
-      if (shot || cut) for (const h of hamlets) if (rangeTo(e, h, radius).distance < peoples.scareM) this.fear.set(h.id, peoples.scareS);
+      if (blow) for (const h of hamlets) if (rangeTo(e, h, radius).distance < peoples.scareM) this.fear.set(h.id, peoples.scareS);
       if (next.cues.some(c => c.type === 'caught')) turn ??= {text: 'Prise par les jambes · F pour trancher', good: false};
       turn ??= this.greet(world, p.e, hamlets, radius, jd, hunt);
     }

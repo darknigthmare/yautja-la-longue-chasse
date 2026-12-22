@@ -223,6 +223,53 @@ const scenes={
     await g.gesture('f','active','08-lames-arriere');
     await g.context.close();
   },
+  /** Heavy cut, then spear in hand: each begins as soon as the beast stands ahead. */
+  async armes(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne';
+    for(const [key,from,shots] of [['1',4.2,[['startup','190-lourd-leve'],['active','191-lourd-tombe']]],['2',4.4,[['startup','192-lance-armee'],['recovery','193-lance']]]]){
+      const g=await open('armes'+key),{page}=g;
+      await g.start({...home,third,animals:[stalker(from)],surveyed:['stalker']});
+      await g.pause(60);await g.key(key);
+      for(const [phase,label] of shots){
+        await page.evaluate(q=>{window.speeHold(null);window.speeHold(q);},'[data-hunt-gesture='+phase+']');
+        await page.waitForFunction(q=>document.querySelector(q)&&window.speeHeld(),'[data-hunt-gesture='+phase+']',{polling:30});await g.shot(label+tag);
+      }
+      await g.context.close();
+    }
+  },
+  async parade(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',g=await open('parade'),{page}=g;
+    await g.start({...home,third,animals:[stalker(9)],surveyed:['stalker']});
+    await g.meet('tell');await g.go();
+    await page.evaluate(()=>window.speeHold('[data-mode=charge]'));await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});
+    await g.key('3');await page.evaluate(()=>{window.speeHold(null);window.speeHold('[data-hunt-gesture=guard]');});
+    await page.waitForFunction(()=>document.querySelector('[data-hunt-gesture=guard]')&&window.speeHeld(),null,{polling:30});
+    await g.shot('194-garde'+tag);await g.go();
+    await g.at('[data-hunt-riposte]','195-paree'+tag);
+    assert.equal((await g.hud()).huntHealth,'100');
+    await g.context.close();
+  },
+  async lancer(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',g=await open('lancer'),{page}=g;
+    await g.start({...home,third,animals:[stalker(24)],surveyed:['stalker']});
+    await page.evaluate(()=>window.speeHold('[data-hunt-mode]'));await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});
+    await g.key('2');await page.evaluate(()=>{window.speeHold(null);window.speeHold('[data-hunt-spear]');});
+    await page.waitForFunction(()=>document.querySelector('[data-hunt-spear]')&&window.speeHeld(),null,{polling:30});await g.shot('196-lance-partie'+tag);await g.go();
+    await g.pause(500);await g.shot('197-lance-plantee'+tag);
+    await page.keyboard.down('Shift');await page.keyboard.down('w');
+    await page.waitForFunction(()=>!document.querySelector('[data-hunt-spear]'),null,{polling:100});
+    await page.keyboard.up('w');await page.keyboard.up('Shift');await g.shot('198-lance-reprise'+tag);
+    await g.context.close();
+  },
+  async armestactile(){
+    const g=await open('armestactile',{size:[390,844],touch:true});
+    await g.start({...home,third:true,animals:[stalker(12)],hunt:{health:62},surveyed:['stalker']});
+    for(const a of ['heavy','lance','parry'])await g.page.locator('[data-hunt-action='+a+']').waitFor();
+    await g.page.evaluate(()=>window.speeHold('[data-hunt-gesture=guard]'));await g.page.locator('[data-hunt-action=parry]').tap();
+    await g.page.waitForFunction(()=>window.speeHeld(),null,{polling:30});await g.shot('199-armes-390');
+    const over=await g.overlaps();await g.go();assert.deepEqual(over,[]);
+    await g.context.close();
+  },
   async plasma(){
     const g=await open('plasma');
     await g.start({...home,third:false,animals:[stalker(24)],surveyed:['stalker']});

@@ -35,6 +35,11 @@ const cues: Partial<Record<Phase, SceneAudioSound>> = {
 // Effort, metal and beasts of the hunt on foot. Pitch falls with body weight.
 const hunt = {
   blade: { tones: [tone(1900, 640, .12, .02)], noises: [noise(3400, 900, .17, .13)] },
+  heavy: { tones: [tone(620, 120, .3, .05)], noises: [noise(2100, 320, .34, .2)] },
+  lance: { tones: [tone(1300, 520, .1, .02)], noises: [noise(4200, 1500, .12, .11)] },
+  throw: { tones: [tone(360, 150, .3, .03)], noises: [noise(1500, 3600, .22, .12), noise(700, 160, .2, .09)] },
+  guard: { tones: [tone(1500, 1380, .1, .02)], noises: [noise(3000, 2200, .08, .06)] },
+  parried: { tones: [tone(2350, 2200, .5, .05), tone(3170, 3010, .42, .03), tone(170, 60, .22, .09)], noises: [noise(5200, 1800, .1, .2)] },
   plasma: { tones: [tone(980, 92, .27, .075), tone(210, 58, .34, .06)], noises: [noise(2600, 240, .3, .15)] },
   dodge: { noises: [noise(420, 1500, .2, .15)] },
   wound: { tones: [tone(190, 74, .18, .08)], noises: [noise(900, 260, .16, .17)] },
@@ -204,7 +209,10 @@ export class AudioScene {
       this.cue(this.movement, { tones: [tone(105, 45, .16, .05)], noises: [noise(850, 260, .17, .09)] }, this.foot * .16);
     }
     for (const event of events) switch (event.type) {
-      case 'blade': if (event.phase === 'active') this.cue(this.movement, hunt.blade); break;
+      case 'blade': if (event.phase === 'active') this.cue(this.movement, hunt[event.arm]); break;
+      case 'throw': case 'guard': this.cue(this.movement, hunt[event.type]); break;
+      case 'parried': this.cue(this.feedback, hunt.parried); break;
+      case 'spear': this.cue(this.feedback, hunt.scan); break;
       case 'plasma': this.cue(this.movement, hunt.plasma); break;
       case 'dodge': this.cue(this.movement, hunt.dodge); break;
       case 'wound': this.cue(this.feedback, event.weak ? hunt.weak : hunt.wound); break;

@@ -220,7 +220,7 @@ export class Expedition {
     }
     if(action==='veil')this.hunting.toggleVeil();
     else if(action==='thermal'){this.hunting.cycleVision();this.sound.toggled(this.hunting.vision!=='bare');}
-    else if(this.titans.aloft&&action!=='blade'){if(action==='dodge'&&this.titans.leap(log))this.sound.toggled(false);}
+    else if(this.titans.aloft&&action!=='blade'&&action!=='heavy'){if(action==='dodge'&&this.titans.leap(log))this.sound.toggled(false);}
     else this.hunting.act(action);
   }
   private get deeds(){return {hunt:this.hunting.hunt.save,ruins:this.ruins.register};}
@@ -1289,6 +1289,7 @@ export class Expedition {
             this.hunting.gear=this.gear.effects;
             if(wild&&s.space?.exo){
               this.hunting.suffer(this.wild.takeHarm());this.hunting.suffer(this.titans.takeHarm());this.hunting.suffer(this.cities.takeHarm());
+              this.hunting.mark=Math.min(this.cities.ahead(s.space)??Infinity,this.titans.ahead(s.space)??Infinity);
               s.space=this.hunting.step(s.space,missionJD(s),1/60,this.inputs.holding&&!this.titans.aloft,this.titans.aloft);
               this.roots(s.space,missionJD(s),1/60);
             }

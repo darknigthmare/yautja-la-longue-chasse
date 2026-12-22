@@ -1,6 +1,6 @@
 import {exoHuntBody} from './exoBestiary';
 import {exoWorldOf} from './exoHuntSession';
-import type {ExoHuntEvent} from './exoHunt';
+import {blowIn, type ExoHuntEvent} from './exoHunt';
 import type {WildTurn} from './exoWildSession';
 import {
   CITY_KEY, cityAim, fallenHere, isWanted, kindOf, markWanted, newCityRegister, periodOf, readCities, stepCity, takeContract, visitCity, wakeCity, wantedIn,
@@ -56,6 +56,11 @@ export class ExoCitySession {
     const body = exoHuntBody(world)!, terrain = makeTerrain(body, log.exoDigs, world.system, log.exoGalleries);
     return terrain.cities.lived ? {world, e, radius: body.radius, terrain} : null;
   }
+  /** Distance to an armed citizen in the axis, for a spear. */
+  ahead(log: SpaceLog) {
+    const p = this.place(log), s = this.state;
+    return p?.e.onFoot && s ? cityAim(s, this.spot(s.city, p.e, p.radius), tuning.throw.range)?.distance : undefined;
+  }
   private nearest(p: {e: ExoPoint; radius: number; terrain: ExoTerrain}, reach: number) { return p.terrain.cities.near(mul(surfaceFrame(p.e).up, p.radius), reach)[0]; }
   /** The hunter in the plan of the city. Heights are over its streets. */
   private spot(c: City, e: ExoPoint & {heading: number; pitch: number; floor: number}, radius: number) {
@@ -76,9 +81,10 @@ export class ExoCitySession {
     const s = this.state!, at = this.spot(city, e, radius), inside = e.onFoot && distance < city.radius;
     let turn: WildTurn | null = null;
     if (!e.onFoot) { this.crowd(city, at, seconds); return null; }
-    const shot = hunt.events.some(v => v.type === 'plasma'), cut = hunt.events.some(v => v.type === 'blade' && v.phase === 'active'), weapon = shot ? 'plasma' as const : cut ? 'blade' as const : undefined;
-    const struck = weapon && hunt.events.some(v => v.type === 'wound' && v.weapon === weapon), arm = tuning[weapon ?? 'blade'];
-    const next = stepCity(s, seconds, {at, inside, veiled: hunt.veiled, dodging: hunt.dodging, weapon: struck ? undefined : weapon, reachM: tuning.blade.range, arc: tuning.blade.halfArcDeg * Math.PI / 180, rangeM: tuning.plasma.range, damage: arm.damage, holding: hunt.holding, still: !e.motion});
+    const blow = blowIn(hunt.events), weapon = blow?.weapon, arm = blow ?? {reachM: tuning.blade.range, arc: 1, damage: 0, quiet: true, struck: false};
+    // A guard that closed on a blow of the street leaves its author open.
+    for (const v of hunt.events) if (v.type === 'parried') { const f = s.foes.find(n => n.id === v.id); if (f && f.mode !== 'dead' && !kindOf(f).bolt) { f.mode = 'recover'; f.since = s.tick; f.until = s.tick + tuning.parry.stunTicks; } }
+    const next = stepCity(s, seconds, {at, inside, veiled: hunt.veiled, dodging: hunt.dodging, weapon: arm.struck ? undefined : weapon, quiet: arm.quiet, reachM: arm.reachM, arc: arm.arc, rangeM: arm.reachM, damage: arm.damage, holding: hunt.holding, still: !e.motion});
     this.harm.push(...next.harm); this.cues.push(...next.cues);
     if (this.cues.length > 48) this.cues.splice(0, this.cues.length - 48);
     if (weapon && inside || s.level) this.fear = crowd.fearS;

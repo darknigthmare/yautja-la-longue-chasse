@@ -6,12 +6,12 @@ import {exoHonorValue, exoMassacre, exoResidentId, type ExoTake} from './exoTrop
 
 /** Deliberately stable key: a future format must be recognised, not overwritten as missing. */
 export const EXO_HUNT_KEY = 'spee.exo.hunt';
-const VERSION = 2;
+const VERSION = 3;
 const {hunter, mask, trophy, limits} = tuning;
 
 /** Standalone durable state. Nothing is appended to SpaceLog, Resident or the campaign. */
 export type ExoHuntState = {
-  version: 2; tick: number; health: number; stamina: number; charge: number; kits: number;
+  version: 3; tick: number; health: number; stamina: number; charge: number; kits: number;
   honor: number; catalogue: ExoSurvey[]; takes: ExoTake[];
 };
 
@@ -66,7 +66,7 @@ function validLedger(state: ExoHuntState) {
     if (!keys(row, ['system', 'body', 'id', 'lat', 'lon', 'niche', 'tick', 'jd', 'weapon', 'style', 'value', 'takenJd', 'hungJd']) ||
         !count(row.tick, state.tick) || row.tick < (prior.at(-1)?.tick ?? 0) || !validHuntDate(row.jd) ||
         !Number.isFinite(row.lat) || Math.abs(row.lat) > 90 || !Number.isFinite(row.lon) || Math.abs(row.lon) > 180 ||
-        (row.weapon !== 'blade' && row.weapon !== 'plasma') || seen.has(row.id) || !validOrigin(row)) return false;
+        !['blade', 'plasma', 'lance'].includes(row.weapon) || seen.has(row.id) || !validOrigin(row)) return false;
     const card = exoSpecies(row, row.niche);
     if (!card || !['pregnant', 'nursing', 'helpless', 'massacre', 'duel', 'ordinary', 'stalk'].includes(row.style)) return false;
     const protectedPrey = ['pregnant', 'nursing', 'helpless'].includes(row.style);
@@ -100,8 +100,11 @@ export function validExoHuntState(value: unknown): value is ExoHuntState {
 
 /** V1 had no wall: every trophy it holds is still aboard the shuttle. The result
  * goes through the same strict check, and a row that already claims a wall is refused. */
-function upgraded(value: ExoHuntState | {version: 1; takes: object[]}) {
-  if (value?.version !== 1 || !list(value.takes, limits.takes)) return value;
+function upgraded(value: ExoHuntState | {version: 1 | 2; takes: ExoTake[]}) {
+  if (value?.version !== 1 && value?.version !== 2 || !list(value.takes, limits.takes)) return value;
+  // V2 did not know the spear. A row that claims one was not written by it.
+  if (value.takes.some(t => t?.weapon === 'lance')) return value;
+  if (value.version === 2) return {...value, version: VERSION};
   if (value.takes.some(t => !t || Object.hasOwn(t, 'hungJd'))) return value;
   return {...value, version: VERSION, takes: value.takes.map(t => ({...t, hungJd: null}))};
 }

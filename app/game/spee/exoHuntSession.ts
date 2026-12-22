@@ -31,7 +31,7 @@ const HOLD = 3.4;
 const refusal: Partial<Record<string, string>> = {
   charge: 'Charge du masque insuffisante', stamina: 'Souffle court', kits: 'Plus aucun soin',
   healthy: 'Aucune blessure', target: 'Aucune bête dans l’axe', full: 'Registre de chasse plein',
-  core: 'Aucune carotte exploitable ici', decoy: 'Leurre en recharge',
+  core: 'Aucune carotte exploitable ici', decoy: 'Leurre en recharge', spear: 'Lance plantée au loin · Allez la reprendre',
 };
 /** Why a kill or a trophy brings no honour. Shown before striking, once analysed. */
 export const protectionNote: Record<ExoProtection, string> = {
@@ -84,6 +84,8 @@ export class ExoHuntSession {
   sight?: ExoSight;
   private veil = false;
   private action?: ExoHuntAction;
+  /** Distance of a foe in the axis that the rules of the fauna do not know. */
+  mark?: number;
   private dodge = {forward: -1, right: 0};
   private last = {forward: 0, right: 0};
   private events: ExoHuntEvent[] = [];
@@ -132,7 +134,11 @@ export class ExoHuntSession {
   /** A leap carries the body: the rules only grant the opening, not the distance. */
   controls(c: Controls, log: SpaceLog): Controls {
     this.last = {forward: c.forward, right: c.right};
-    if (!log.exo?.onFoot || this.hunt.save.tick >= this.hunt.dodgeUntil) return c;
+    if (!log.exo?.onFoot) return c;
+    // The weight of the heavy cut carries the body into it, up to arm's length.
+    const swing = this.hunt.blade;
+    if (swing?.arm === 'heavy' && swing.phase !== 'recovery') return {...c, forward: (this.sight?.distance ?? 9) > tuning.heavy.stepUntilM ? 1 : 0, right: 0, sprint: true};
+    if (this.hunt.save.tick >= this.hunt.dodgeUntil) return c;
     return {...c, ...this.dodge, sprint: true};
   }
   /** Fractional rule tick, to draw a gesture between two of them. */
@@ -164,7 +170,7 @@ export class ExoHuntSession {
     // Running water carries the scent away, and drowns the prints.
     if (this.wading) this.air = {...this.air, scent: Math.min(this.air.scent, streamTuning.scent), marks: Math.min(this.air.marks, streamTuning.scent)};
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm, air: this.air, perched};
+      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm, air: this.air, perched, mark: this.mark};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
     if (turn.hunt.save.tick !== this.hunt.save.tick || !world) this.harm = [];
@@ -201,6 +207,8 @@ export class ExoHuntSession {
           : event.bonus ? event.card.name + ' · Premier relevé' : event.card.name + ' · ' + protectionNote[event.protection],
           event.bonus ? 'good' : 'plain');
         break;
+      case 'parried': this.say('Coup paré · Ripostez', 'good'); break;
+      case 'spear': this.say('Lance en main', 'good'); break;
       case 'decoy': this.say(event.on ? 'Leurre posé · Il attire les prédateurs' : 'Leurre éteint'); break;
       case 'core': this.say('Carotte analysée · Un soin composé', 'good'); break;
       case 'healed': this.say('Blessures refermées', 'good'); break;
@@ -290,7 +298,7 @@ export class ExoHuntSession {
     const {hz} = tuning.clock;
     return {
       ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: save.honor,
-      gesture: this.hunt.blade?.phase ?? (this.hunt.nextShot - save.tick > tuning.plasma.cooldown - 14 ? 'shot' : undefined),
+      gesture: this.hunt.blade?.phase ?? (this.hunt.guard ? save.tick < this.hunt.guard.until ? 'guard' : 'open' : undefined) ?? (this.hunt.nextShot - save.tick > tuning.plasma.cooldown - 14 ? 'shot' : undefined),
       veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
       healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0,
       trophy: target ? {value: target.value, progress: (taking?.ticks ?? 0) / tuning.trophy.holdTicks} : null,
@@ -298,6 +306,8 @@ export class ExoHuntSession {
       wind: world && log.exo ? wrap(exoWind(world, jd) - log.exo.heading) : 0,
       hurt: seen.threats.length > 0 || save.health < tuning.hunter.health,
       air: airNote(this.air), decoy: {ready: save.tick >= this.hunt.nextDecoy && save.charge >= decoyTuning.charge, left: this.hunt.decoy ? (this.hunt.decoy.until - save.tick) / decoyTuning.lifeTicks : 0},
+      arm: this.hunt.blade?.arm, riposte: save.tick < this.hunt.riposteUntil,
+      spear: this.hunt.spear && world && log.exo ? (({distance, bearing}) => ({distance, turn: wrap(bearing - log.exo!.heading)}))(rangeTo(log.exo, this.hunt.spear, exoHuntBody(world)!.radius)) : null,
       notice: this.notice && this.notice.until > this.time ? this.notice : null,
       left: world ? save.takes.filter(t => t.value > 0 && t.takenJd === null && sameExoWorld(t, world)).length : 0,
       second: save.tick / hz,

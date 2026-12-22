@@ -2,10 +2,11 @@ import * as T from 'three';
 import tuning from './data/exoHuntTuning.json';
 import {Panels} from './Panels';
 import {animateHunter} from './models';
+import type {ExoArm} from './exoHunt';
 import type {HuntScene} from './exoHuntSession';
 import type {ExoSurface} from './exoSurface';
 
-const {blade, plasma, hunter: body} = tuning;
+const {blade, plasma, parry, hunter: body} = tuning;
 const steel = 0x617584, bronze = 0xbb8153, dark = 0x233440, hide = 0x6b6a45, spot = 0x37382a, claw = 0x1b1713;
 const edge = 0xc9dbe2, red = 0xff4a35, mint = 0x89efdc;
 const SPARKS = 140;
@@ -21,6 +22,46 @@ function twinBlades(length: number, spread = 1) {
     for (let i = 1; i < 6; i++) p.beam(steel, [x, .003 * tall, -i * .13 * length], [x, -.013 * tall, (-i * .13 + .03) * length], .0045 * spread);
   }
   return p.build('hunt-blades', {roughness: .3, metalness: .55});
+}
+
+/** Telescopic spear, held a third from the rear, head towards -z. */
+function warSpear(thick = 1) {
+  const p = new Panels();
+  const tube = (z0: number, z1: number, r: number, tone: number) =>
+    p.add(new T.CylinderGeometry(r * thick, r * thick, z0 - z1, 10).rotateX(Math.PI / 2), tone, 0, 0, (z0 + z1) / 2);
+  tube(.72, .28, .012, steel); tube(.28, -.32, .0175, dark); tube(-.32, -.86, .0125, steel); tube(-.86, -1.12, .0095, steel);
+  for (const z of [.72, .28, .02, -.32, -.86]) p.add(new T.TorusGeometry(.0165 * thick, .0045 * thick, 6, 16), bronze, 0, 0, z);
+  for (let i = 0; i < 9; i++) p.add(new T.TorusGeometry(.0182 * thick, .0022 * thick, 5, 14), hide, 0, 0, .22 - i * .045);
+  const head = (z: number, way: number, long: number) => {
+    p.loft(edge, [[0, .012, .008], [.2, .034, .009], [.55, .024, .006], [1, .0012, .001]].map(([t, x, y]) => [
+      [-x * thick, 0, z + way * t * long], [0, y * thick, z + way * t * long], [x * thick, 0, z + way * t * long], [0, -y * thick, z + way * t * long]]));
+    for (const s of [-1, 1]) p.beam(bronze, [s * .012 * thick, 0, z], [s * .05 * thick, 0, z + way * long * .3], .006 * thick);
+  };
+  head(-1.12, -1, .42); head(.72, 1, .2);
+  return p.build('hunt-spear', {roughness: .32, metalness: .55});
+}
+
+/** The trace of an edge in the air: a crescent that opens with the blow and thins out behind it. */
+function crescent() {
+  const at: number[] = [], fade: number[] = [], index: number[] = [], n = 36;
+  for (let i = 0; i <= n; i++) for (const [r, k] of [[.62, 0], [.9, .55], [1, 1]]) {
+    const a = i / n * Math.PI * 2;
+    at.push(Math.cos(a) * r, Math.sin(a) * r, 0); fade.push(i / n, k);
+  }
+  for (let i = 0; i < n; i++) for (let k = 0; k < 2; k++) { const p = i * 3 + k, q = p + 3; index.push(p, q, p + 1, p + 1, q, q + 1); }
+  const geo = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(at, 3)).setAttribute('along', new T.Float32BufferAttribute(fade, 2));
+  geo.setIndex(index);
+  const mesh = new T.Mesh(geo, new T.ShaderMaterial({
+    uniforms: {uSpan: {value: 0}, uHead: {value: 0}, uGlow: {value: 0}, uTint: {value: new T.Color(0xcfe9f2)}},
+    vertexShader: `attribute vec2 along; uniform float uSpan,uHead; varying vec2 vAlong;
+      void main(){ vAlong=along; float a=uHead-(1.-along.x)*uSpan, r=length(position.xy);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(cos(a)*r,sin(a)*r,0.,1.); }`,
+    fragmentShader: `uniform float uGlow; uniform vec3 uTint; varying vec2 vAlong;
+      void main(){ float k=vAlong.y*vAlong.y*pow(vAlong.x,1.7)*smoothstep(1.,.96,vAlong.x); gl_FragColor=vec4(uTint*k*uGlow,1.); }`,
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, fog: false,
+  }));
+  mesh.frustumCulled = false; mesh.renderOrder = 6;
+  return mesh;
 }
 
 type Ring = [z: number, x: number, y: number, rx: number, ry: number];
@@ -107,6 +148,16 @@ export class ExoCombatView {
   private readonly near = twinBlades(.5);
   private readonly far = twinBlades(.62, 1.9);
   private readonly worn = caster();
+  private readonly lance = warSpear();
+  private readonly farLance = warSpear(1.7);
+  /** The one that was thrown, in the air then in the ground. */
+  private readonly flown = warSpear(1.9);
+  /** Folded between the shoulders while it waits. */
+  private readonly slung = warSpear(1.7);
+  private readonly arc = crescent();
+  private cast?: {from: T.Vector3; to: T.Vector3; age: number; hit: boolean};
+  private leap = 0;
+  private ring = 0;
   private readonly aim = reticle();
   private readonly bolt = new T.Mesh(new T.OctahedronGeometry(1, 1), new T.MeshBasicMaterial({color: 0xbdf6ff, fog: false, toneMapped: false}));
   private readonly trail = new T.Mesh(new T.CylinderGeometry(.5, .12, 1, 8, 1, true).rotateX(Math.PI / 2).translate(0, 0, -.5),
@@ -130,12 +181,14 @@ export class ExoCombatView {
     new T.MeshBasicMaterial({color: 0xffc98a, fog: false, transparent: true, depthWrite: false, depthTest: false, side: T.DoubleSide, blending: T.AdditiveBlending})));
 
   constructor() {
-    this.right.add(forearm(1), this.near);
+    this.right.add(forearm(1), this.near, this.lance);
+    this.lance.position.set(.004, -.05, -.17); this.lance.visible = false;
     this.near.position.set(0, .052, .075);
     this.left.add(forearm(-1));
     this.rig.add(this.right, this.left);
     this.sparks.count = 0; this.sparks.frustumCulled = false;
-    this.root.add(this.rig, this.aim, this.bolt, this.trail, this.sparks);
+    this.root.add(this.rig, this.aim, this.bolt, this.trail, this.sparks, this.arc, this.flown);
+    this.flown.visible = this.arc.visible = false;
     this.bolt.visible = this.trail.visible = false;
     const shell = new Panels();
     for (let i = 0; i < 3; i++) {
@@ -170,7 +223,10 @@ export class ExoCombatView {
   /** The far body wears the same weapons as the near arm. */
   equip(hunter: T.Group) {
     this.far.position.set(.06, -.13, -.09); this.far.rotation.set(-Math.PI / 2, 0, 0);
-    hunter.getObjectByName('elbow1')!.add(this.far);
+    this.farLance.position.set(0, -.36, -.03); this.farLance.rotation.set(-Math.PI / 2, 0, 0); this.farLance.visible = false;
+    hunter.getObjectByName('elbow1')!.add(this.far, this.farLance);
+    this.slung.position.set(.03, .5, .37); this.slung.rotation.set(Math.PI / 2, -.62, 0); this.slung.scale.set(1.15, 1.15, .62);
+    hunter.children[0].add(this.slung);
     this.worn.position.set(-.3, .86, .02); this.worn.scale.setScalar(1.25);
     hunter.children[0].add(this.worn);
   }
@@ -191,9 +247,12 @@ export class ExoCombatView {
     }
   }
 
-  private contacts(scene: HuntScene, places: ReadonlyMap<string, T.Vector3>, muzzle: T.Vector3, away: T.Vector3) {
+  private contacts(scene: HuntScene, places: ReadonlyMap<string, T.Vector3>, muzzle: T.Vector3, away: T.Vector3, hand: T.Vector3, spear?: T.Vector3) {
     for (const event of scene.events) {
       if (event.type === 'plasma') this.shot = {from: muzzle.clone(), to: away.clone(), age: 0, hit: false};
+      if (event.type === 'throw') { const down = scene.session.hunt.spear && spear; this.cast = {from: hand.clone(), to: (down || away).clone(), age: 0, hit: false}; this.leap = 1; }
+      if (event.type === 'parried') { this.ring = 1; this.jolt = Math.max(this.jolt, .5); this.burst(hand, 30, 0xffe2a4, 6.5, .035); }
+      if (event.type === 'stagger') this.jolt = Math.max(this.jolt, .6);
       if (event.type === 'scan') this.scan = 1;
       if (event.type === 'hurt') this.jolt = 1;
       if (event.type === 'charge') this.jolt = Math.max(this.jolt, .4);
@@ -203,6 +262,8 @@ export class ExoCombatView {
         const strike = at.clone(); strike.y += 1;
         if (event.weapon === 'plasma' && this.shot) { this.shot.to.copy(strike); this.shot.hit = true; this.shot.weak = event.weak; }
         if (event.weapon === 'plasma') continue;
+        if (event.weapon === 'lance' && this.cast?.age === 0) { this.cast.to.copy(strike); this.cast.hit = true; continue; }
+        if (event.riposte) this.burst(strike, 16, 0xffe2a4, 5.5, .035);
         this.burst(strike, event.weak ? 26 : 14, event.weak ? 0xffc36b : 0x9c1a26, 4.2);
         this.jolt = Math.max(this.jolt, .45);
       }
@@ -226,17 +287,18 @@ export class ExoCombatView {
 
   update(e: ExoSurface, scene: HuntScene, camera: T.PerspectiveCamera, view: {
     dt: number; time: number; first: boolean; yaw: number; feet: T.Vector3; hunter: T.Group;
-    places: ReadonlyMap<string, T.Vector3>; decoy?: T.Vector3;
+    places: ReadonlyMap<string, T.Vector3>; decoy?: T.Vector3; spear?: T.Vector3;
   }) {
     const {dt, time, first, yaw, feet, hunter, places} = view, {session} = scene, {hunt} = session;
     const shown = e.onFoot && !e.underground;
     this.root.visible = shown;
     if (!shown) this.flash.intensity = 0;
     this.worn.visible = shown;
-    if (!shown) this.far.visible = false;
+    this.slung.visible = shown && !hunt.spear && hunt.blade?.arm !== 'lance';
+    if (!shown) this.far.visible = this.farLance.visible = false;
     this.jolt = Math.max(0, this.jolt - dt * 2.7);
     this.scan = Math.max(0, this.scan - dt * 1.3);
-    if (!shown) { this.shot = undefined; this.pool = []; return; }
+    if (!shown) { this.shot = undefined; this.cast = undefined; this.pool = []; return; }
 
     const now = session.now, cos = Math.cos(e.pitch);
     const axis = new T.Vector3(Math.sin(yaw) * cos, Math.sin(e.pitch), -Math.cos(yaw) * cos);
@@ -245,19 +307,25 @@ export class ExoCombatView {
     const muzzle = eye.clone().addScaledVector(side, first ? -.34 : -.4).addScaledVector(axis, first ? .62 : .3);
     muzzle.y += .08;
     this.call(scene, view.decoy, feet);
-    this.contacts(scene, places, muzzle, eye.clone().addScaledVector(axis, plasma.range));
+    this.contacts(scene, places, muzzle, eye.clone().addScaledVector(axis, plasma.range),
+      eye.clone().addScaledVector(side, first ? .16 : .3).addScaledVector(axis, first ? .95 : .7).add(new T.Vector3(0, -.12, 0)), view.spear);
 
     // One swing: drawn back, slashed across the view, returned to guard.
-    const swing = hunt.blade, length = swing ? blade[swing.phase] : 1;
+    const swing = hunt.blade, length = swing ? tuning[swing.arm][swing.phase] : 1;
     const u = swing ? T.MathUtils.clamp(1 - (swing.until - now) / length, 0, 1) : 0;
     const back = swing?.phase === 'startup' ? smoothstep(u, 0, 1) : swing ? 1 - (swing.phase === 'active' ? u : 1) : 0;
     const across = swing?.phase === 'active' ? smoothstep(u, 0, 1) : swing?.phase === 'recovery' ? 1 - smoothstep(u, 0, 1) : 0;
     const threatened = Object.values(hunt.actors).some(a => a.mode === 'circle' || a.mode === 'tell' || a.mode === 'charge' || a.mode === 'recover');
-    const ready = swing || hunt.taking || threatened ? 1 : 0;
+    const thrust = swing?.arm === 'lance', heavy = swing?.arm === 'heavy', guard = hunt.guard ? now < hunt.guard.until ? 1 : Math.max(0, (hunt.guard.free - now) / parry.recovery) : 0;
+    this.leap = Math.max(0, this.leap - dt * 3.4); this.ring = Math.max(0, this.ring - dt * 3.2);
+    const ready = thrust ? 0 : guard || now < hunt.riposteUntil || swing || hunt.taking || threatened ? 1 : 0;
     this.reach = lerp(this.reach, ready, 1 - Math.exp(-dt * 16));
     this.near.scale.z = this.far.scale.z = Math.max(.02, this.reach);
     this.near.visible = this.far.visible = this.reach > .04;
 
+    this.lance.visible = this.farLance.visible = thrust;
+    this.sweep(eye, side, axis, camera, first, swing?.arm, swing?.phase, u);
+    this.fly(dt, hunt.spear ? view.spear : undefined);
     this.rig.visible = first;
     if (first) {
       const narrow = Math.min(1, camera.aspect / 1.15), bob = e.motion > .05 ? Math.sin(time * 9) * .012 : Math.sin(time * 1.6) * .004;
@@ -267,12 +335,45 @@ export class ExoCombatView {
       this.right.position.set(lerp(.24, .3, back) * narrow - .42 * across + take * -.12, -.235 + bob + .1 * back - .06 * across - dodge * .09,
         -.47 + .13 * back - .16 * across - take * .1);
       this.right.rotation.set(.2 + .32 * back - .2 * across - take * .35, .2 - .5 * back + 1.05 * across, .16 - .7 * back + .5 * across);
+      if (heavy) {
+        // Both arms go up, then the whole weight falls.
+        this.right.position.set((.17 - .05 * across) * narrow, -.23 + bob + .3 * back - .2 * across, -.46 + .1 * back - .2 * across);
+        this.right.rotation.set(.2 + 1.05 * back - .55 * across, .12, -.12);
+      } else if (thrust) {
+        this.right.position.set((.25 - .1 * across) * narrow, -.24 + bob + .06 * back + .05 * across, -.42 + .24 * back - .5 * across);
+        this.right.rotation.set(.12 * back + .06 * across, .1 + .06 * across, .1);
+      }
+      if (guard) {
+        this.right.position.lerp(new T.Vector3(.13 * narrow, -.12, -.44), guard); this.right.rotation.set(.75 * guard + .2 * (1 - guard), .5 * guard, .85 * guard);
+      }
+      if (this.ring && !guard) { const k = this.ring; this.right.position.set((.13 + .2 * k) * narrow, -.12 - .1 * (1 - k), -.44 - .1 * k); this.right.rotation.set(.75, .5 - .9 * k, .85 - 1.3 * k); }
+      if (this.leap) { const k = this.leap; this.right.position.set((.3 - .22 * k) * narrow, -.3 + .22 * k, -.5 - .22 * k); this.right.rotation.set(-.3 * k, .3 * k, 0); }
       const raised = Math.max(heal, take, Math.min(1, this.scan * 2.4));
       this.left.position.set(-.25 * narrow + .12 * raised * narrow, -.3 - bob + .13 * raised, -.52);
       this.left.rotation.set(.12 + .2 * raised, -.24 - .75 * raised, -.12 - .3 * raised);
+      if (heavy) { this.left.position.set((-.15 + .05 * across) * narrow, -.27 + .28 * back - .2 * across, -.5 - .14 * across); this.left.rotation.set(.2 + .95 * back - .5 * across, -.12, .12); }
+      if (thrust) { this.left.position.set((-.02 - .1 * across) * narrow, -.33, -.62 + .1 * back - .1 * across); this.left.rotation.set(.16, -.6, .3); }
+      if (guard) { this.left.position.lerp(new T.Vector3(-.13 * narrow, -.17, -.42), guard); this.left.rotation.set(.75 * guard, -.5 * guard, -.85 * guard); }
     } else {
       const arm = hunter.getObjectByName('shoulder1')!, elbow = hunter.getObjectByName('elbow1')!;
-      if (swing) { arm.rotation.set(1.05 + .75 * back - .1 * across, -.6 * back + .9 * across, .25 + .5 * back); elbow.rotation.x = .45 + .75 * back; }
+      const other = hunter.getObjectByName('shoulder-1')!, bend = hunter.getObjectByName('elbow-1')!;
+      if (heavy) {
+        for (const [a, b, s] of [[arm, elbow, 1], [other, bend, -1]] as const) { a.rotation.set(1.1 + 1.75 * back - .35 * across, -.25 * s, .1 * s); b.rotation.x = .35 + .8 * back; }
+        hunter.children[0].rotation.x += .16 * back - .3 * across; hunter.children[0].position.y -= .12 * across;
+      } else if (thrust) {
+        arm.rotation.set(.55 - .9 * back + .95 * across, -.1, .12); elbow.rotation.x = .75 + .75 * back - .65 * across; elbow.rotation.z = 0;
+        // The shaft stays level whatever the arm does.
+        this.farLance.rotation.x = -Math.PI / 2 - (arm.rotation.x + elbow.rotation.x) + Math.PI / 2;
+        other.rotation.set(1.05 + .2 * across, -.5, -.1); bend.rotation.x = .5;
+        hunter.children[0].rotation.x -= .22 * across;
+      } else if (guard) {
+        for (const [a, b, s] of [[arm, elbow, 1], [other, bend, -1]] as const) { a.rotation.set(1.15 * guard, 0, (.124 - .65 * guard) * s); b.rotation.x = .22 + 1.35 * guard; }
+        hunter.children[0].rotation.x -= .1 * guard;
+      } else if (this.ring) {
+        // Thrown outwards by the turned blow, blades still high.
+        arm.rotation.set(1.25, -.2, .1 + .75 * this.ring); elbow.rotation.x = .5; other.rotation.set(.95, 0, -.2 * this.ring); bend.rotation.x = 1.1;
+      } else if (this.leap) { arm.rotation.set(1.5 * this.leap, -.4, .1); elbow.rotation.x = .15; hunter.children[0].rotation.x -= .2 * this.leap; }
+      else if (swing) { arm.rotation.set(1.05 + .75 * back - .1 * across, -.6 * back + .9 * across, .25 + .5 * back); elbow.rotation.x = .45 + .75 * back; }
       else if (hunt.taking) { arm.rotation.x = 1.05; elbow.rotation.x = .5; }
       if (hunt.taking || hunt.healUntil) { hunter.children[0].rotation.x -= .24; hunter.children[0].position.y -= .05; }
       if (now < hunt.dodgeUntil) hunter.children[0].rotation.x -= .34 * Math.sin(Math.PI * (1 - (hunt.dodgeUntil - now) / body.dodgeTicks));
@@ -282,7 +383,7 @@ export class ExoCombatView {
     this.aim.position.copy(eye).addScaledVector(axis, distance);
     this.aim.quaternion.copy(camera.quaternion);
     this.aim.scale.setScalar(this.aim.position.distanceTo(camera.position) * (target ? .021 : .017));
-    this.aim.material.color.setHex(!target ? mint : target.protection !== 'worthy' ? 0xf4f1df : target.distance <= blade.range ? red : 0xffc36b);
+    this.aim.material.color.setHex(!target ? mint : target.protection !== 'worthy' ? 0xf4f1df : target.distance <= blade.range ? red : target.distance <= tuning.lance.range ? 0xff8a4a : 0xffc36b);
 
     this.bolt.visible = this.trail.visible = false; this.flash.intensity = 0;
     if (this.shot) {
@@ -306,6 +407,48 @@ export class ExoCombatView {
       if (s.age > span + .3) this.shot = undefined;
     }
     this.drawSparks(dt);
+  }
+
+  /** Trace of the edge, in front of the eye or around the body. */
+  private sweep(eye: T.Vector3, side: T.Vector3, axis: T.Vector3, camera: T.PerspectiveCamera, first: boolean, arm?: ExoArm, phase?: string, u = 0) {
+    const {arc} = this, {uSpan, uHead, uGlow, uTint} = arc.material.uniforms, live = phase === 'active' ? u : phase === 'recovery' ? 1 : 0;
+    const glow = phase === 'active' ? .9 : phase === 'recovery' ? Math.max(0, 1 - u * 2.6) * .9 : 0, ring = this.ring;
+    arc.visible = (ring > 0 || glow > 0 && arm !== 'lance') && !this.motion?.matches;
+    if (!arc.visible) return;
+    arc.quaternion.copy(camera.quaternion);
+    if (ring > 0) {
+      // A turned blow rings outwards.
+      arc.position.copy(eye).addScaledVector(axis, first ? 1.3 : .8); arc.position.y -= .1;
+      arc.scale.setScalar(.25 + 1.15 * (1 - ring)); uSpan.value = Math.PI * 2; uHead.value = 9 * ring; uGlow.value = ring * 1.5; uTint.value.setHex(0xffd894);
+      return;
+    }
+    const heavy = arm === 'heavy';
+    arc.position.copy(eye).addScaledVector(axis, first ? 1.15 : .75); arc.position.y -= heavy ? .2 : .32;
+    if (!first) arc.position.addScaledVector(side, heavy ? .1 : 0);
+    // Seen from the mask the plane of the blow leans away; the crescent keeps its thickness.
+    arc.rotateX(heavy ? 0 : first ? -.95 : -1.1); if (heavy) arc.rotateY(first ? .95 : .75);
+    arc.scale.setScalar(heavy ? 1.15 : 1);
+    uSpan.value = (heavy ? 2.1 : 2) * live; uHead.value = heavy ? 2.1 - 2.6 * live : .2 + 2.6 * live; uGlow.value = glow * (heavy ? 1 : .7);
+    uTint.value.setHex(heavy ? 0xffe0b8 : 0xcfe9f2);
+    if (heavy) uSpan.value *= -1;
+  }
+
+  /** Straight out of the hand, a shallow drop, then upright in the ground until someone pulls it out. */
+  private fly(dt: number, rest?: T.Vector3) {
+    const {flown, cast} = this;
+    if (cast) {
+      const span = Math.max(.08, cast.from.distanceTo(cast.to) / 46);
+      cast.age += dt;
+      const k = Math.min(1, cast.age / span);
+      flown.visible = true;
+      flown.position.lerpVectors(cast.from, cast.to, k); flown.position.y += Math.sin(k * Math.PI) * cast.from.distanceTo(cast.to) * .035;
+      flown.lookAt(this.object.position.copy(cast.from).multiplyScalar(2).sub(cast.to)); flown.rotateZ(cast.age * 14);
+      if (k < 1) return;
+      if (cast.hit) { this.burst(cast.to, 18, 0x9c1a26, 4.8); this.jolt = Math.max(this.jolt, .3); } else this.burst(cast.to, 10, 0x8d7f66, 2.6);
+      this.cast = undefined;
+    }
+    flown.visible = !!rest;
+    if (rest) { flown.position.copy(rest); flown.position.y += 1.2; flown.rotation.set(-Math.PI / 2 + .3, .35, 0); }
   }
 
   /** Same veil on the arms as on the body. */

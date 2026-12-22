@@ -9,7 +9,7 @@ import {
 import type {ExoHuntState} from './exoHuntState';
 
 const rules = tuning.trophy;
-export type ExoWeapon = 'blade' | 'plasma';
+export type ExoWeapon = 'blade' | 'plasma' | 'lance';
 export type ExoStyle = Exclude<ExoProtection, 'worthy'> | 'massacre' | 'stalk' | 'duel' | 'ordinary';
 /** A single row changes hands, never a copy. jd is the fall, takenJd the acquisition,
  * hungJd the day it joined the wall of the mother ship. */
@@ -31,7 +31,7 @@ export function exoResidentId(h: ExoWorld & RegionIndex, seed: number) {
 export function exoHonorValue(base: number, style: ExoStyle, weapon: ExoWeapon) {
   if (style !== 'ordinary' && style !== 'duel' && style !== 'stalk') return 0;
   const approach = style === 'duel' ? rules.duelFactor : style === 'stalk' ? rules.stalkFactor : 1;
-  const arm = weapon === 'blade' ? rules.bladeFactor : rules.plasmaFactor;
+  const arm = weapon === 'blade' ? rules.bladeFactor : weapon === 'lance' ? rules.lanceFactor : rules.plasmaFactor;
   return Math.round(base * approach * arm);
 }
 
@@ -51,7 +51,7 @@ export function recordExoTake(state: ExoHuntState, habitat: Habitat, animal: Res
       !habitat.animals.some(a => a.seed === animal.seed && a.energy > 0) ||
       state.takes.some(row => row.id === id) || state.takes.length >= tuning.limits.takes) return state;
   const {card, protection} = analysis;
-  const duel = approach.challenged && !approach.cloaked && approach.distance <= tuning.blade.range;
+  const duel = approach.challenged && !approach.cloaked && approach.distance <= (weapon === 'lance' ? tuning.lance : tuning.blade).range;
   const style: ExoStyle = protection !== 'worthy' ? protection : exoMassacre(state.takes, state.tick) ? 'massacre'
     : duel ? 'duel' : approach.unseen ? 'stalk' : 'ordinary';
   const row: ExoTake = {

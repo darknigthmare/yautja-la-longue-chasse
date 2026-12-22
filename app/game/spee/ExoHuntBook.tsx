@@ -27,7 +27,7 @@ type Props={wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:Cit
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
-const arms={blade:'Lames',plasma:'Plasma'};
+const arms={blade:'Lames',plasma:'Plasma',lance:'Lance'};
 
 /** One skull per niche: brow, muzzle and horns change, never the framing. */
 function Skull({niche}:{niche:Niche}){
