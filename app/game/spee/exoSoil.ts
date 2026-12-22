@@ -30,20 +30,25 @@ export const SOIL_COLOR=`
   soilNear=1.-smoothstep(14.,70.,soilRange);
   float pixelSize=length(fwidth(rock));
   float coarse=soilRelief(rock/16.,pixelSize/16.),fine=soilRelief(rock,pixelSize),grit=soilRelief(rock*8.,pixelSize*8.);
+  // Grains and crumbs: only where a pixel is smaller than they are.
+  float crumb=.5,grain=.5;
+  if(pixelSize<.03)crumb=mix(exoSmooth(grainMap,rock*32.+3.),.5,smoothstep(.3,.95,pixelSize*32.));
+  if(pixelSize<.01)grain=mix(exoSmooth(grainMap,rock*96.+9.),.5,smoothstep(.3,.95,pixelSize*96.));
+  float micro=.6*crumb+.4*grain;
   // Angle to the vertical of the chart: cliffs are bare rock, flats hold soil.
   soilUp=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
   float flatness=dot(normalize(vNormal),soilUp);
   float cliff=1.-smoothstep(.76,.93,flatness+.16*(coarse-.5));
   vec3 soilBase=diffuseColor.rgb;
-  vec3 earth=soilBase*(.5+.5*coarse+.4*fine+.75*(grit-.5));
-  vec3 bare=mix(vec3(dot(soilBase,vec3(.33))),soilBase,.55)*(.42+.62*fine+.5*smoothstep(.42,.62,coarse));
+  vec3 earth=soilBase*(.5+.5*coarse+.4*fine+.75*(grit-.5)+1.9*(micro-.5));
+  vec3 bare=mix(vec3(dot(soilBase,vec3(.33))),soilBase,.55)*(.42+.62*fine+.5*smoothstep(.42,.62,coarse)+1.1*(micro-.5));
   vec3 c=mix(earth,bare,cliff);
   // Small stones break the surface close to the eye.
   float edge=min(.16,pixelSize*9.);
   float pebble=smoothstep(.72-edge,.8+edge,exoSmooth(grainMap,rock*4.+23.))*soilNear*(1.-cliff)*(1.-smoothstep(.12,.4,pixelSize*4.));
   c=mix(c,bare*(.8+.5*grit),pebble*.8);
-  float grown=turfAmount*exoTurf(grainMap,rock)*(1.-cliff)*(1.-pebble);
-  c=mix(c,turf*(.34+.46*fine+.4*coarse+.7*(grit-.5)),grown*.85);
+  float grown=turfAmount*max(exoTurf(grainMap,rock),.45*turfAmount)*(1.-cliff)*(1.-pebble);
+  c=mix(c,turf*(.34+.46*fine+.4*coarse+.7*(grit-.5)+1.7*(micro-.5)),grown*.85);
   float cover=loose*smoothstep(.55,.9,flatness)*smoothstep(.25,.6,coarse*.7+.45*loose+.12*(fine-.5));
   c=mix(c,looseTint*(.82+.2*fine+.1*(grit-.5)),cover);
   // Hollows fill first when it rains.
@@ -51,7 +56,7 @@ export const SOIL_COLOR=`
   float pool=soilWet*smoothstep(.55,.4,coarse+.3*(fine-.5))*smoothstep(.93,.985,flatness)*soilNear;
   c*=1.-.42*soilWet;c=mix(c,c*.55,pool);
   float wave=ripples*soilNear*(1.-cliff)*sin((rock.x*.8+rock.z*.6+rock.y*.5+3.*coarse)*5.6+4.*fine);
-  soilHeight=(.44*coarse+.1*fine+.03*grit*soilNear+.05*pebble*(1.-smoothstep(.004,.016,pixelSize)))*(1.-pool)+.012*wave;
+  soilHeight=(.44*coarse+.1*fine+.03*grit*soilNear+.011*crumb*(1.-smoothstep(.3,.95,pixelSize*32.))+.003*grain*(1.-smoothstep(.3,.95,pixelSize*96.))+.05*pebble*(1.-smoothstep(.004,.016,pixelSize)))*(1.-pool)+.012*wave;
   soilWet=max(soilWet*.35,pool);
   diffuseColor.rgb=c;
 `;

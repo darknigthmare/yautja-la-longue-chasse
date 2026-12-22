@@ -60,12 +60,14 @@ export class ExoGrass{
         {
           vec3 foot=(instanceMatrix*vec4(transformed,1.)).xyz,anchorAt=exoOrigin+exoBasis*foot;
           float range=distance(foot,cameraPosition),t=shape.y,seed=shape.w;
-          float grown=min(1.,turfAmount*1.15)*exoTurf(grainMap,anchorAt)*thick*smoothstep(5.,8.,distance(foot,craft.xyz)+craft.w);
+          // Between the lawns a short stubble still covers a living soil.
+          float rich=exoTurf(grainMap,anchorAt);
+          float grown=min(1.,turfAmount*1.15)*max(rich,.6*turfAmount)*thick*smoothstep(5.,8.,distance(foot,craft.xyz)+craft.w);
           // Fewer, wider blades with distance: the lawn keeps its cover and its cost falls.
-          float kept=grown*mix(1.,.36,smoothstep(8.,14.,range))*(1.-smoothstep(reach*.5,reach,range));
+          float kept=grown*mix(1.,.36,smoothstep(8.,14.,range))*(1.-(1.-rich)*smoothstep(12.,26.,range))*(1.-smoothstep(reach*.5,reach,range));
           float life=smoothstep(0.,.12,kept-position.z);
-          float tall=lawn.x*life*(.5+.75*seed)*(.55+.8*exoSmooth(grainMap,anchorAt/3.));
-          float wide=lawn.y*(.7+.6*fract(seed*7.3))*(1.+range*.055);
+          float tall=lawn.x*life*mix(.42,1.,rich)*(.5+.75*seed)*(.55+.8*exoSmooth(grainMap,anchorAt/3.));
+          float wide=lawn.y*(.7+.6*fract(seed*7.3))*(1.+range*.055)*mix(.36,1.,rich);
           // Gusts run over the field as one wave, then each blade trembles.
           float gust=exoSmooth(grainMap,anchorAt/8.-exoDrift);
           vec2 lean=exoWindTo*(min(.95,.05*exoGust)*(.25+1.1*gust*gust)+.05*sin(exoClock*5.+seed*40.)*min(1.,exoGust*.2));

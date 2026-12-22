@@ -601,6 +601,16 @@ const scenes={
       await g.context.close();
     }
   },
+  /** The fauna from close by: calm grazers, a stalker, an alpha that warns. */
+  async faune(){
+    const sky={biome:'jungle',sun:.7,cover:.3};
+    const g=await open('faune',{size:[1280,720]});
+    await g.start({...home,sky,third:false,quality:'high',animals:[{niche:'grazer',distance:6,bearing:.32,heading:1.5},{niche:'runner',distance:8,bearing:-.4,heading:-1.2},{niche:'grazer',distance:17,bearing:-.05,heading:.6}]});
+    await g.pause(400);await g.shot('90-herbivores');await g.context.close();
+    const h=await open('faune',{size:[1280,720]});
+    await h.start({...home,sky,third:false,quality:'high',animals:[stalker(7,.3),{niche:'alpha',distance:9,bearing:-.25,heading:2.2}]});
+    await h.pause(250);await h.shot('91-chasseurs');await h.pause(900);await h.shot('92-menace');await h.context.close();
+  },
   async cadence(){
     const g=await open('cadence');
     await g.start({...home,animals:[]});
