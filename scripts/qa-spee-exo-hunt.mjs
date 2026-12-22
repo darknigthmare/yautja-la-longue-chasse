@@ -1,0 +1,337 @@
+/** SPEE « Premier sang » in Chromium, real mode, keyboard, mouse and touch.
+ * Usage: SPEE_QA_CHROMIUM_PATH=… node scripts/qa-spee-exo-hunt.mjs [scene…]
+ * Every scene is independent: descent (a genuine trip) or a staged encounter. */
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {join,resolve,extname} from 'node:path';
+import {build} from 'esbuild';
+import {chromium} from 'playwright-core';
+
+const output=resolve(process.env.SPEE_QA_CAPTURE||'work/spee-premier-sang');
+await mkdir(output,{recursive:true});
+const {outputFiles}=await build({entryPoints:['tests/browser/spee-exo-hunt.fixture.tsx'],bundle:true,write:false,outdir:'x',
+  jsx:'automatic',minify:true,target:'es2022',define:{'process.env.NODE_ENV':'"production"'}});
+const js=outputFiles.find(f=>f.path.endsWith('.js')).contents,css=outputFiles.find(f=>f.path.endsWith('.css')).contents;
+const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"><style>body{margin:0;background:#020911}</style><div id="game"></div><script src="/app.js"></script>';
+const types={'.json':'application/json','.jpg':'image/jpeg','.png':'image/png'};
+const server=createServer(async (req,res)=>{
+  const path=new URL(req.url,'http://x').pathname;
+  const send=(type,body)=>{res.writeHead(200,{'Content-Type':type});res.end(body);};
+  if(path==='/')return send('text/html;charset=utf-8',html);
+  if(path==='/app.js')return send('text/javascript;charset=utf-8',js);
+  if(path==='/app.css')return send('text/css;charset=utf-8',css);
+  try{
+    if(!path.startsWith('/game/spee/')||path.includes('..'))throw 0;
+    send(types[extname(path)]??'application/octet-stream',await readFile(join('public',path)));
+  }catch{res.writeHead(404);res.end();}
+});
+await new Promise(done=>server.listen(0,'127.0.0.1',done));
+const url='http://127.0.0.1:'+server.address().port+'/';
+const browser=await chromium.launch({executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
+  args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
+const report={},errors=[],pages=new Map();
+
+async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview=!touch&&full[0]>1000}={}){
+  // Play in a small window, photograph in the real one: three times faster here.
+  let size=preview?[640,360]:full;
+  const context=await browser.newContext({viewport:{width:size[0],height:size[1]},hasTouch:touch,isMobile:touch,
+    reducedMotion:reduced?'reduce':'no-preference',serviceWorkers:'block'});
+  const page=await context.newPage();
+  page.setDefaultTimeout(20000);pages.set(name,page);
+  page.on('pageerror',e=>errors.push(name+' · '+e.message));
+  page.on('console',m=>{if(m.type()==='error')errors.push(name+' · '+m.text().slice(0,300));});
+  // Hold the game on the exact frame that a selector first matches.
+  await page.addInitScript(()=>{
+    const raf=window.requestAnimationFrame.bind(window),queue=[];let held=false,until=null,real=0,game=0;
+    // Software WebGL may draw five frames a second. The game never sees a step above
+    // 50 ms, so a slow machine plays in slow motion instead of skipping gestures.
+    window.speeTime=()=>game;
+    window.requestAnimationFrame=f=>raf(now=>{
+      if(now!==real){game+=Math.min(50,now-real);real=now;}
+      const t=game;
+      if(!held&&until&&document.querySelector(until)){held=true;until=null;}
+      if(held)queue.push(f);else f(t);
+    });
+    window.speeHold=selector=>{until=selector;if(selector===null){held=false;for(const f of queue.splice(0))window.requestAnimationFrame(f);}};
+    window.speeHeld=()=>held;
+    window.speeFreeze=()=>{held=true;};
+    window.speeRedraw=()=>new Promise(done=>raf(()=>{for(const f of queue.splice(0))f(game);done();}));
+  });
+  await page.goto(url);
+  const hud=()=>page.evaluate(()=>({...document.querySelector('[data-hunt-health]')?.dataset}));
+  const key=k=>page.keyboard.press(k);
+  const pause=async ms=>{
+    const from=await page.evaluate(()=>window.speeTime());
+    await page.waitForFunction(t=>window.speeTime()>=t,from+ms,{polling:30});
+  };
+  const resize=async wanted=>{
+    size=wanted;await page.setViewportSize({width:size[0],height:size[1]});
+    for(let i=0;i<3;i++)await page.evaluate(()=>window.speeRedraw());
+  };
+  /** Freeze time, open the real window, look, then go back to playing. */
+  const framed=async look=>{
+    const held=await page.evaluate(()=>{const h=window.speeHeld();window.speeFreeze();return h;});
+    if(preview)await resize(full);else await page.evaluate(()=>window.speeRedraw());
+    const seen=await look();
+    if(preview)await resize([640,360]);
+    if(!held)await page.evaluate(()=>window.speeHold(null));
+    return seen;
+  };
+  const shot=label=>framed(async ()=>{
+    await page.screenshot({path:join(output,label+'.jpg'),type:'jpeg',quality:84});console.log(label);
+  });
+  const at=async (selector,label)=>{
+    await page.evaluate(s=>window.speeHold(s),selector);
+    await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});
+    if(label)await shot(label);
+    await page.evaluate(()=>window.speeHold(null));
+  };
+  /** Drag the view by an angle, like a player. */
+  const turn=async (yaw,pitch=0)=>{
+    const [w,h]=size,scale=Math.max(360,h)/Math.PI,x=w*.5,y=h*.45,most=w*.42;
+    const strokes=Math.max(1,Math.ceil(Math.abs(yaw*scale)/most));
+    for(let i=0;i<strokes;i++){
+      await page.mouse.move(x,y);await page.mouse.down();
+      await page.mouse.move(x+yaw*scale/strokes,y-pitch*scale/strokes);await page.mouse.up();
+    }
+  };
+  /** Freeze on a threat, turn to it while frozen, then photograph it under the reticle. */
+  const meet=async (threat,label)=>{
+    await page.evaluate(s=>window.speeHold(s),'[data-mode='+threat+']');
+    await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});
+    await face();
+    await page.evaluate(()=>{window.speeHold(null);window.speeHold('[data-hunt-mode]');});
+    await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});
+    if(label)await shot(label);
+  };
+  const go=()=>page.evaluate(()=>window.speeHold(null));
+  const face=async ()=>{
+    const bearing=await page.evaluate(()=>{
+      const all=[...document.querySelectorAll('[data-bearing]')].sort((a,b)=>a.dataset.range-b.dataset.range);
+      return all.length?Number(all[0].dataset.bearing):null;
+    });
+    if(bearing!==null&&Math.abs(bearing)>.03)await turn(bearing);
+    return bearing;
+  };
+  const mount=async ()=>{
+    await page.evaluate(()=>window.speeMount());
+    await page.waitForFunction(()=>document.querySelector('[data-hunt-health]')||
+      [...document.querySelectorAll('button')].some(b=>b.textContent==='Reprendre'));
+    const resume=page.getByRole('button',{name:'Reprendre',exact:true});
+    if(await resume.count())await resume.click();
+    await page.locator('[data-hunt-health]').waitFor({state:'attached'});
+  };
+  const start=async stage=>{await page.evaluate(s=>window.speeStage(s),stage);await mount();};
+  const save=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.hunt')));
+  /** Freeze a gesture that lasts a tenth of a second. */
+  const gesture=async (press,name,label)=>{
+    await page.evaluate(s=>window.speeHold(s),'[data-hunt-gesture='+name+']');
+    await key(press);
+    await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});
+    await shot(label);await go();
+  };
+  /** Walk with W towards a point, steering on the coordinates shown by the HUD. */
+  const walkTo=async p=>{
+    for(let i=0;i<60;i++){
+      const e=await page.evaluate(()=>{const d=document.querySelector('[data-exo-lat]').dataset;return {lat:+d.exoLat,lon:+d.exoLon,heading:+d.exoHeading};});
+      if(await page.locator('[data-hunt-take]').count())return;
+      const north=p.lat-e.lat,east=(p.lon-e.lon)*Math.cos(e.lat*Math.PI/180);
+      const a=Math.atan2(east,north)-e.heading;await turn(Math.atan2(Math.sin(a),Math.cos(a)));
+      await page.keyboard.down('w');await pause(180);await page.keyboard.up('w');await pause(110);
+    }
+    throw Error('Corps hors d’atteinte');
+  };
+  /** Interface blocks that collide or leave the screen. */
+  const overlaps=()=>framed(()=>page.evaluate(()=>{
+    const names=['vitals','card','centre','touch','keys','mission','telemetry','actions','pad'],out=[];
+    const boxes=names.flatMap(n=>[...document.querySelectorAll('[class*='+n+']')].filter(e=>e.children.length&&e.getClientRects().length)
+      .slice(0,1).map(e=>({n,r:e.getBoundingClientRect()}))).filter(b=>b.r.width>2&&b.r.height>2);
+    boxes.forEach((a,i)=>{
+      if(a.r.left<-1||a.r.right>innerWidth+1||a.r.top<-1||a.r.bottom>innerHeight+1)out.push(a.n+' hors écran');
+      for(const b of boxes.slice(i+1))if(a.r.left<b.r.right-2&&b.r.left<a.r.right-2&&a.r.top<b.r.bottom-2&&b.r.top<a.r.bottom-2)out.push(a.n+'×'+b.n);
+    });
+    return out;
+  }));
+  return {page,context,hud,key,shot,at,turn,face,start,mount,save,gesture,walkTo,overlaps,meet,go,pause};
+}
+const home={system:'sys-c0de2a7b104f',lat:12,lon:Number(process.env.SPEE_QA_LON??-50)};
+const stalker=(distance,bearing=0)=>({niche:'stalker',distance,bearing,heading:Math.PI});
+/** Strike until the prey falls. Aim comes from the threat markers, as on screen. */
+async function kill(g,limit=40){
+  for(let i=0;i<limit;i++){
+    await g.face();
+    const h=await g.hud();
+    if(h.huntHealth==='55')throw Error('Défaite inattendue');
+    await g.key(Number(h.huntDistance)<3?'f':'r');
+    await g.pause(330);
+    const save=await g.save();
+    if(save.takes.length)return save;
+  }
+  throw Error('Proie toujours debout');
+}
+const scenes={
+  async pied(){
+    const g=await open('pied');
+    await g.start({...home,animals:[{niche:'grazer',distance:18,bearing:.2,heading:1.2},stalker(46,-.25)]});
+    await g.pause(900);await g.shot('01-pied');
+    await g.key('v');await g.pause(500);await g.shot('02-vue-interne');
+    await g.turn(.2);await g.at('[data-hunt-target]','03-espece-inconnue');
+    await g.key('x');await g.at('[data-hunt-known]','04-analyse');
+    assert.equal((await g.save()).catalogue[0].sightings.length,1);
+    await g.context.close();
+  },
+  async charge(){
+    const g=await open('charge');
+    await g.start({...home,animals:[stalker(13)],surveyed:['stalker']});
+    await g.meet('tell','05-annonce');await g.go();
+    await g.at('[data-mode=charge]','06-charge');
+    await g.context.close();
+  },
+  async lames(){
+    const g=await open('lames');
+    await g.start({...home,third:false,animals:[stalker(5)],surveyed:['stalker']});
+    await g.meet('recover');await g.go();
+    await g.gesture('f','active','07-lames-interne');
+    await g.key('v');await g.pause(500);
+    await g.meet('recover');await g.go();
+    await g.gesture('f','active','08-lames-arriere');
+    await g.context.close();
+  },
+  async plasma(){
+    const g=await open('plasma');
+    await g.start({...home,third:false,animals:[stalker(24)],surveyed:['stalker']});
+    await g.pause(300);
+    await g.gesture('r','shot','09-plasma');
+    await g.meet('recover');await g.go();await g.gesture('r','shot','10-impact');
+    await g.context.close();
+  },
+  async trophee(){
+    const g=await open('trophee');
+    await g.start({...home,animals:[stalker(9)],hunt:{kits:3},surveyed:['stalker']});
+    const [take]=(await kill(g)).takes;
+    report.trophee={style:take.style,value:take.value};
+    assert.ok(take.value>0);
+    await g.pause(700);await g.shot('11-proie-abattue');
+    await g.walkTo(take);
+    await g.page.locator('[data-hunt-take]').waitFor();
+    await g.page.keyboard.down('e');await g.pause(700);await g.page.keyboard.up('e');
+    await g.pause(300);
+    const before=(await g.save()).honor;
+    await g.page.keyboard.down('e');
+    await g.page.waitForFunction(()=>Number(document.querySelector('[data-hunt-trophy]')?.dataset.huntTrophy)>=45);
+    await g.shot('12-prelevement');
+    await g.page.waitForFunction(n=>Number(document.querySelector('[data-hunt-honor]')?.dataset.huntHonor)>n,before);
+    await g.page.keyboard.up('e');
+    await g.pause(400);await g.shot('13-trophee');
+    assert.equal((await g.save()).honor,before+take.value);
+    await g.key('l');await g.page.locator('[data-book-trophy]').waitFor();await g.shot('14-mur');
+    await g.page.getByRole('button',{name:'Espèces'}).click();await g.shot('15-especes');
+    await g.key('l');await g.page.locator('[data-hunt-health]').waitFor({state:'attached'});
+    // A closed tab keeps the trophy, the place and the honour.
+    await g.page.reload();await g.mount();
+    assert.equal(Number((await g.hud()).huntHonor),before+take.value);
+    await g.pause(700);await g.shot('16-reprise');
+    await g.context.close();
+  },
+  async masque(){
+    const g=await open('masque');
+    await g.start({...home,third:false,animals:[{niche:'grazer',distance:15,bearing:.22,heading:1.3},{niche:'runner',distance:21,bearing:-.28,heading:.4},stalker(48,.02)],surveyed:['grazer','runner']});
+    await g.key('t');await g.at('[data-hunt-thermal=true]');await g.pause(400);await g.shot('17-thermique');
+    await g.key('t');await g.key('c');await g.at('[data-hunt-veil=true]');await g.pause(300);await g.shot('18-voile-interne');
+    await g.key('v');await g.pause(400);await g.shot('19-voile-arriere');
+    await g.context.close();
+  },
+  async defaite(){
+    const g=await open('defaite');
+    await g.start({...home,animals:[{niche:'alpha',distance:7,bearing:0,heading:Math.PI}],hunt:{health:30},surveyed:['alpha']});
+    await g.at('[data-mode=tell]','20-blesse');
+    await g.page.locator('[data-exo-phase=landed]').waitFor({state:'attached'});
+    await g.pause(500);await g.shot('21-defaite');
+    const save=await g.save();
+    assert.equal(save.health,55);assert.equal(save.catalogue[0].sightings.length,1);
+    await g.context.close();
+  },
+  async tactile(){
+    const g=await open('tactile',{size:[390,844],touch:true});
+    await g.start({...home,animals:[stalker(12)],hunt:{health:62},surveyed:['stalker']});
+    await g.page.locator('[data-hunt-action=scan]').tap();
+    await g.page.locator('[data-hunt-action=blade]').tap();
+    await g.meet('tell','22-portrait-390');
+    const over=await g.overlaps();await g.go();assert.deepEqual(over,[]);
+    await g.page.locator('[data-hunt-action=book]').tap();await g.page.getByRole('button',{name:'Espèces'}).tap();
+    await g.shot('23-portrait-especes');
+    await g.context.close();
+  },
+  async moyen(){
+    const g=await open('moyen',{size:[800,600],reduced:true});
+    await g.start({...home,animals:[stalker(12)],hunt:{health:62},surveyed:['stalker']});
+    await g.meet('tell','24-800');
+    const over=await g.overlaps();await g.go();assert.deepEqual(over,[]);
+    await g.context.close();
+  },
+  async descente(){
+    // A genuine trip: no staged save, every control a player uses.
+    const g=await open('descente'),{page,key,pause}=g;
+    page.setDefaultTimeout(60000);
+    const wait=s=>page.locator(s).first().waitFor({state:'attached'});
+    await page.evaluate(()=>window.speeMount());await wait('[data-spee="atlas"]');
+    await page.locator('[data-spee-action="carrier"]').click();await wait('[data-spee="space"]');
+    await key('y');await page.locator('[data-frontier-address]').fill('C0DE-2A7B-104F');
+    await page.locator('[data-frontier-open]').click();await page.locator('[data-spee-action="interstellar"]').click();
+    await wait('[data-stellar="transit"]');await wait('[data-stellar="coast"]');
+    await page.locator('[data-spee-action="stellar-target"]').selectOption('sys-c0de2a7b104f-b00');
+    await key('j');await wait('[data-stellar="jump"]');await wait('[data-stellar="coast"]');
+    await key('n');await wait('[data-exo-phase="flight"]');await g.shot('25-descente');
+    await key('e');await wait('[data-exo-phase="landed"]');await key('e');await wait('[data-hunt-health]');
+    // Sweep the horizon until the mask reads a wild animal, then analyse it.
+    for(let i=0;i<150&&!(await g.hud()).huntTarget;i++){await g.turn(.09,i%25===24?.03:0);await pause(110);}
+    if((await g.hud()).huntTarget){await key('x');await pause(300);await g.shot('26-faune-sauvage');}
+    report.descente={wild:(await g.hud()).huntTarget??null};
+    // The drill keeps G, the shuttle keeps E.
+    await key('g');await wait('[data-excavations="1"]');
+    await key('e');await wait('[data-exo-phase="landed"]');
+    await g.context.close();
+  },
+  async cadence(){
+    const g=await open('cadence');
+    await g.start({...home,animals:[]});
+    const measure=async()=>{
+      const t=[];let last=performance.now();
+      for(let i=0;i<60;i++){await new Promise(requestAnimationFrame);const n=performance.now();t.push(n-last);last=n;}
+      t.sort((a,b)=>a-b);return {median:t[30],p95:t[56]};
+    };
+    await g.pause(500);const calm=await g.page.evaluate(measure);
+    await g.context.close();
+    const h=await open('cadence');
+    await h.start({...home,animals:[stalker(12),stalker(16,.6),stalker(18,-.7),{niche:'grazer',distance:14,bearing:1}],hunt:{health:100}});
+    await h.pause(500);const fight=await h.page.evaluate(measure);
+    report.cadence={calm,fight};
+    await h.context.close();
+  },
+};
+const wanted=process.argv.slice(2);
+try{
+  // Two at a time; the frame measurement runs alone, last.
+  const queue=Object.entries(scenes).filter(([name])=>name!=='cadence'&&(!wanted.length||wanted.includes(name))),failed=[];
+  const one=async ([name,run])=>{
+    const t=Date.now();
+    try{await run();report[name]={...report[name],seconds:(Date.now()-t)/1000};}
+    catch(e){
+      failed.push(name+' · '+String(e.message).slice(0,300));
+      const page=pages.get(name);
+      if(page&&!page.isClosed()){
+        failed.push(name+' · '+JSON.stringify(await page.evaluate(()=>({...document.querySelector('[data-hunt-health]')?.dataset}))));
+        await page.screenshot({path:join(output,'echec-'+name+'.jpg'),type:'jpeg',quality:70}).catch(()=>{});
+        await page.context().close();
+      }
+    }
+  };
+  const worker=async ()=>{for(let next;next=queue.shift();)await one(next);};
+  await Promise.all([worker(),worker()]);
+  if(!wanted.length||wanted.includes('cadence'))await one(['cadence',scenes.cadence]);
+  assert.deepEqual(failed,[]);
+  assert.deepEqual(errors,[]);
+  console.log('SPEE PREMIER SANG OK');
+}catch(e){console.error(errors);throw e;}
+finally{await writeFile(join(output,'rapport.json'),JSON.stringify({report,errors},null,1));server.close();await browser.close();}

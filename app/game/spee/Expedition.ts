@@ -1,7 +1,11 @@
 import {enterStation,stationAction,stationLook,type StationAction} from './stationInterior';
-import {exoCommand,exoLook,type ExoAction} from './exoSurface';
+import {ExoHuntSession,exoWorldOf} from './exoHuntSession';
+import type {ExoHuntEvent} from './exoHunt';
+import {rangeTo} from './exoTerrain';
+import type {SpaceLog} from './space';
+import {BOARD_RANGE,exoCommand,exoLook,type ExoAction} from './exoSurface';
 import {activeSite,advanceRegister,fieldReading,acceptOrder,abandonField,assignSite,earthSites,inspectMark,keepRegister,readRegister} from './earthRegister';
-import {starCommand,starLook,starTarget,type StarAction} from './starflight';
+import {starCommand,starLanding,starLook,starTarget,type StarAction} from './starflight';
 import {logAction} from './galaxyRoutes';
 import {departSystem} from './navigation';
 import {voyagelook} from './voyage';
@@ -44,7 +48,7 @@ import { BODY, julianDay } from './solar';
 import { hasOSM } from './osm';
 import { createElevation, elevationMSL } from './elevation';
 import { type Insertion } from './physics';
-import { Inputs } from './inputs';
+import { Inputs,isHuntCommand,type HuntCommand } from './inputs';
 import { expeditionHull } from './hull';
 import { prepareHangarHull, pilotSpace, chooseSite, selectStop, cruising, destination, act, canInteract, clamp, localTerrain, message, missionJD, trajectory, rate, rescueBlock, isOutside, siteFor, step, target, wrap,
   type Action, type SpeeState } from './simulation';
@@ -60,6 +64,9 @@ function nearest(point:GeoPoint) {
   }
   return nearest;
 }
+
+/** A trophy, a survey or a rescue must survive a closed tab. */
+const keptAtOnce=(e:ExoHuntEvent)=>e.type==='trophy'||e.type==='defeat'||e.type==='core'||e.type==='fall'||e.type==='scan'&&e.bonus>0;
 
 export type Frame = ReturnType<Expedition['snapshot']>;
 export class Expedition {
@@ -87,6 +94,9 @@ export class Expedition {
   private planned=false;
   private guided=false;
   private outfitting=false;
+  /** Rules, register and transient gestures of the hunt on foot. */
+  private readonly hunting=new ExoHuntSession();
+  private book=false;
   private directory:'earth'|'galaxy'|null=null;
   private register=readRegister();
   private registerWarning=false;
@@ -143,6 +153,23 @@ export class Expedition {
     if(!log||this.directory||log.interior||!log.interstellar)return;
     exoCommand(log,action);
     this.refresh();void this.save();
+  }
+  /** Trophies, catalogue and honour. Reading them suspends the hunt. */
+  huntBook(){
+    if(!this.book&&(this.paused||this.busy||this.framing||!this.active||!this.bridge?.exo))return;
+    this.book=!this.book;this.last=0;this.refresh();
+  }
+  hunter(action:HuntCommand|'thermal'|'core'){
+    const log=this.bridge;
+    if(!log?.exo?.onFoot||!exoWorldOf(log)||this.directory||this.framing)return;
+    if(action==='book'){this.huntBook();return;}
+    if(action==='veil')this.hunting.toggleVeil();
+    else if(action==='thermal'){this.hunting.toggleThermal();this.sound.toggled(this.hunting.thermal);}
+    else this.hunting.act(action);
+  }
+  private boards(log:SpaceLog){
+    const e=log.exo!,b=log.interstellar&&starLanding(log.interstellar);
+    return !!b&&!!e.ship&&rangeTo(e,e.ship,b.radius).distance<=BOARD_RANGE;
   }
   stellar(action:StarAction|'scan'|'job'|'abandon'){
     const log=this.bridge,f=log?.interstellar;
@@ -674,7 +701,9 @@ export class Expedition {
     // Exports are made from the pause frame and must retain the full archive.
     const hudState=!this.paused&&s.space?.biosphere?
       {...s,space:{...s.space,biosphere:biosphereForHud(s.space)}}:s;
-    return {directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
+    const wild=s.phase==='space'&&s.space?.exo&&exoWorldOf(s.space)?s.space:null;
+    return {hunt:wild?this.hunting.readout(wild,missionJD(s)):null,
+      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
       visibility:this.counter?this.globalView?.visibilityStats:undefined,
@@ -703,10 +732,11 @@ export class Expedition {
       // until the site changes so moving the GPS cursor doesn't rebuild it.
       this.world.prepare(this.state,true);
     }
-    this.inputs.setMode(this.paused||this.directory||this.outfitting||this.chart?'paused':this.framing?'photo':this.globeFlight?this.globeFlight.onFoot?'walk':'flight':this.onGlobe?'orbit':
+    this.inputs.setMode(this.paused||this.book||this.directory||this.outfitting||this.chart?'paused':this.framing?'photo':this.globeFlight?this.globeFlight.onFoot?'walk':'flight':this.onGlobe?'orbit':
+      phase==='space'&&this.state.space?.exo?.onFoot&&exoWorldOf(this.state.space)?'hunt':
       this.state.space?.interior||this.state.space?.exo?.onFoot||phase==='foot'||phase==='hangar'?'walk':phase==='flight'||phase==='space'||phase==='landed'&&this.state.space?.free?'flight':'transit');
     const live=!this.paused&&!this.directory&&this.onGlobe&&!this.solarOpen;
-    if(this.paused||this.directory||this.outfitting||this.chart||(!this.active&&!this.globeFlight)||this.solarOpen) this.sound.mute();
+    if(this.paused||this.book||this.directory||this.outfitting||this.chart||(!this.active&&!this.globeFlight)||this.solarOpen) this.sound.mute();
     this.world.orbit.setActive(live&&this.globeView===this.world.orbit);
     this.world.other.setActive(live&&this.globeView===this.world.other);
     this.solar?.setActive(!this.paused&&this.solarOpen);
@@ -782,7 +812,7 @@ export class Expedition {
   pause() {
     if(this.paused||this.disposed||this.busy) return;
     this.framing=undefined;this.shutter=false;
-    this.directory=null;this.outfitting=false;this.paused=true;
+    this.directory=null;this.outfitting=this.book=false;this.paused=true;
     if(this.globeFlight)this.rememberFlight();
     this.refresh();
     if(this.started&&!this.globeFlight) void this.save();
@@ -801,7 +831,7 @@ export class Expedition {
   }
   load(s:SpeeState,register?:ReturnType<typeof readRegister>) {
     if(register){this.register=register;this.registerWarning=false;}
-    this.state=s;this.syncHull();this.framing=undefined;this.solarOpen=false;
+    this.state=s;this.book=false;this.hunting.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
     this.active=!!(s.space?.free&&(s.space.body||s.space.voyage));this.started=true;this.paused=true;this.problem='';
     this.home();this.refresh();
@@ -809,6 +839,7 @@ export class Expedition {
   async save() {
     const state=this.state;
     this.savedAt=state.time;
+    this.hunting.persist();
     try {
       await this.store.save(state);
       if (state===this.state&&this.problem) {this.problem='';this.refresh();}
@@ -840,8 +871,9 @@ export class Expedition {
     this.refresh();
     if(!refusal)void this.save();
   }
-  command=(action:Action|'pause')=>{
+  command=(action:Action|'pause'|HuntCommand)=>{
     if(this.disposed||this.busy||this.exiting) return;
+    if(this.book){if(action==='pause'||action==='back'||action==='book')this.huntBook();return;}
     if(this.directory){if(action==='pause'||action==='back')this.directoryMode(null);return;}
     if(this.outfitting){if(action==='pause'||action==='back')this.equipment();return;}
     if(this.framing&&!this.paused) {
@@ -856,6 +888,7 @@ export class Expedition {
     }
     if(action==='pause') {if(this.paused)this.resume();else this.pause();return;}
     if(this.paused) return;
+    if(isHuntCommand(action)){this.hunter(action);return;}
     if(this.globeFlight){
       if(action==='field'&&this.globeFlight.onFoot)return;
       else if(action==='tracker')this.planetAction(this.globeFlight.onFoot?'fast':'chart');
@@ -893,7 +926,12 @@ export class Expedition {
         return;
       }
       if(s.space.exo&&action!=='view'){
-        if(action==='interact')this.exo('interact');
+        if(action==='interact'){
+          // A held gesture on a fallen prey, then the ship, then the drilled core.
+          if(this.hunting.trophy(s.space))return;
+          if(s.space.exo.onFoot&&!this.boards(s.space)&&this.hunting.coreReady(s.space))this.hunter('core');
+          else this.exo('interact');
+        }else if(action==='thermal')this.hunter('thermal');
         else if(action==='field'||action==='recall')this.exo('land');
         else if(action==='cloak')this.exo('dig');
         else if(action==='turn')this.exo('bore');
@@ -951,7 +989,7 @@ export class Expedition {
       const piloted=!this.globeFlight&&this.active&&!this.onGlobe&&['launch','descent','ascent','transfer'].includes(this.state.phase);
       const dt=this.last?Math.min(piloted&&this.state.realtime&&!this.state.fast?1:.25,(now-this.last)/1000):0;
       this.last=now;
-      if(this.directory||this.outfitting){this.raf=requestAnimationFrame(this.tick);return;}
+      if(this.directory||this.outfitting||this.book){this.raf=requestAnimationFrame(this.tick);return;}
       if(!this.paused&&!this.chart&&!document.hidden) {
         this.frames++;
         if(now-this.measureStart>=1000) {
@@ -1061,7 +1099,10 @@ export class Expedition {
           const localPhase=s.space?.exo?.phase;
           this.accumulator+=dt;
           while(this.accumulator>=1/60) {
-            step(s,controls,this.world.ground,time=>{this.accumulator+=time;});
+            const wild=s.phase==='space'&&s.space?.exo?s.space:undefined;
+            step(s,wild?this.hunting.controls(controls,wild):controls,this.world.ground,
+              time=>{this.accumulator+=time;},wild&&this.hunting.control(wild));
+            if(wild&&s.space?.exo)s.space=this.hunting.step(s.space,missionJD(s),1/60,this.inputs.holding);
             if(this.world.ground&&this.world.ground.site.id!==s.siteId)this.world.prepare(s);
             this.accumulator-=1/60;
             if(before!==s.phase) {
@@ -1078,13 +1119,18 @@ export class Expedition {
         const low=s.phase==='space'&&!!s.space?.skiff&&!s.space.body&&!s.space.voyage&&s.space.skiff.altitude<=230000;
         if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();planetStreets.close();}
         if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
+        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain()}:undefined;
+        if(hunted?.events.some(keptAtOnce))void this.save();
         const moving=!!(controls.forward||controls.right||s.auto&&s.phase==='foot');
-        if(this.audible&&this.active&&!this.solarOpen&&!frame) this.sound.render(s,moving,dt,this.world.ground);
+        if(this.audible&&this.active&&!this.solarOpen&&!frame){
+          this.sound.render(s,moving,dt,this.world.ground);
+          if(hunted)this.sound.hunt(hunted.events,s.space!.exo!,this.hunting.hunt.cloaked,dt);
+        }
         if(this.solarOpen) this.solar!.render(dt,this.date);
         else if(this.active&&s.phase==='space'){
           this.spaceView??=new SpaceView(this.world);
           if(low)this.ensurePlanetView();
-          this.spaceView.render(s,dt,low?this.globalView:undefined);
+          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted);
         }else if(this.active&&s.phase==='transfer') {
           this.transit??=new TransitView(this.world.renderer,this.world.hull);
           this.transit.render(s);

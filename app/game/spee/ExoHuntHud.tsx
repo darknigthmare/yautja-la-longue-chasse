@@ -1,0 +1,74 @@
+import type {CSSProperties} from 'react';
+import type {HuntCommand} from './inputs';
+import {protectionNote,type HuntReadout} from './exoHuntSession';
+import {exoHuntBody} from './exoBestiary';
+import css from './ExoHunt.module.css';
+
+type Props={hunt:HuntReadout;act:(a:HuntCommand|'thermal')=>void;hold:(down:boolean)=>void};
+const percent=(n:number)=>Math.round(Math.min(1,Math.max(0,n))*100);
+const modes:Record<string,string>={circle:'Vous encercle',tell:'Va charger',charge:'Charge',recover:'À découvert',flee:'En fuite',lost:'A perdu votre trace'};
+
+function Meter({name,value,low}:{name:string;value:number;low:number}){
+  if(value>=99.5)return null;
+  return <div className={css.meter} data-low={value<=low||undefined}>
+    <span>{name}</span>
+    <i role="meter" aria-label={name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value)}
+      style={{'--fill':value+'%'} as CSSProperties}/>
+    <b>{Math.ceil(value)}</b>
+  </div>;
+}
+
+/** The mask on a hunt. Nothing stays on screen that the moment does not need. */
+export function ExoHuntHud({hunt:h,act,hold}:Props){
+  const {sight:t}=h,known=!!t?.known;
+  const button=(a:HuntCommand|'thermal',label:string,glyph:string,on=false,disabled=false)=>
+    <button data-hunt-action={a} aria-label={label} aria-pressed={on||undefined} disabled={disabled}
+      onClick={e=>{act(a);e.currentTarget.blur();}}><i aria-hidden="true">{glyph}</i>{label}</button>;
+  const upwind=t&&Math.cos(h.wind)>.45;
+  return <div className={css.hud} data-hunt-health={Math.round(h.health)} data-hunt-honor={h.honor} data-hunt-kits={h.kits}
+    data-hunt-veil={h.cloaked} data-hunt-thermal={h.thermal} data-hunt-threats={h.threats.length}
+    data-hunt-gesture={h.gesture}
+    data-hunt-target={t?.card.niche} data-hunt-known={known||undefined} data-hunt-mode={t?.mode??undefined}
+    data-hunt-distance={t?.distance.toFixed(1)} data-hunt-trophy={h.trophy?percent(h.trophy.progress):undefined}>
+    {h.health<=35&&<div className={css.edge} data-threat={h.threats.length>0||undefined} aria-hidden="true"/>}
+    {h.threats.map(a=><div key={a.id} className={css.threat} data-mode={a.mode} data-bearing={a.bearing.toFixed(3)} data-range={a.distance.toFixed(1)} aria-hidden="true"
+      style={{transform:'rotate('+a.bearing+'rad)'}}><i/></div>)}
+    <div className={css.vitals} aria-label="État du chasseur">
+      <Meter name="Vie" value={h.health} low={35}/>
+      <Meter name="Souffle" value={h.stamina} low={26}/>
+      <Meter name="Charge" value={h.charge} low={32}/>
+      {(h.health<99.5||h.healing>0)&&<div className={css.kits}>{h.healing>0?'Soin '+percent(h.healing)+' %':
+        h.kits?<><kbd>H</kbd>Soins {h.kits}</>:'Plus aucun soin'}</div>}
+      {(h.cloaked||h.thermal)&&<div className={css.modes}>{h.cloaked&&<span>Voile actif</span>}{h.thermal&&<span>Vision thermique</span>}</div>}
+    </div>
+    {t&&<div className={css.card} data-known={known} aria-live="off">
+      <div><strong>{known?t.card.name:'Espèce inconnue'}</strong><span>{Math.round(t.distance)} m</span></div>
+      {t.hp<1&&<i className={css.wound} style={{'--fill':percent(t.hp)+'%'} as CSSProperties}/>}
+      {known?<>
+        <small data-worthy={t.protection==='worthy'}>{protectionNote[t.protection]}{t.mode?' · '+modes[t.mode]:' · '+t.card.temperament}</small>
+        <small>{t.card.weakSpot}</small>
+      </>:<small><kbd>X</kbd>Analyser</small>}
+      {!t.mode&&t.distance>8&&<small className={css.wind} data-bad={upwind||undefined}>
+        <b style={{transform:'rotate('+h.wind+'rad)'}} aria-hidden="true">↑</b>{upwind?'Le vent porte votre odeur vers elle':'Vent favorable'}</small>}
+    </div>}
+    <div className={css.centre}>
+      {h.notice&&<strong role="status" data-tone={h.notice.tone}>{h.notice.text}</strong>}
+      {h.warning&&<strong role="alert" data-tone="warn">{h.warning}</strong>}
+      {h.trophy&&<button className={css.take} data-hunt-take aria-label="Maintenir pour prélever le trophée"
+        onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);hold(true);}}
+        onPointerUp={()=>hold(false)} onPointerCancel={()=>hold(false)} onLostPointerCapture={()=>hold(false)}
+        style={{'--fill':percent(h.trophy.progress)+'%'} as CSSProperties}>
+        <kbd>E</kbd>{h.trophy.progress?'Prélèvement…':'Maintenir · Prélever le trophée'}</button>}
+      {!h.trophy&&h.left>0&&!h.threats.length&&<small>Un corps vous attend · Repère vert</small>}
+    </div>
+    <div className={css.touch}>
+      {button('blade','Lames','⫽')}{button('plasma','Plasma','◉',false,h.charge<32)}
+      {button('dodge','Esquive','⤺')}{button('scan','Analyse','⌖')}
+      {button('veil','Voile','◌',h.veil)}{button('thermal','Chaleur','◐',h.thermal)}
+      {button('heal','Soin','✚',h.healing>0,!h.kits||h.health>=100)}{button('book','Trophées','◈')}
+    </div>
+    <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>R</kbd>Plasma</span><span><kbd>Espace</kbd>Esquive</span>
+      <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Thermique</span><span><kbd>L</kbd>Trophées</span></div>
+  </div>;
+}
+export const worldName=(w:{system:string;body:string})=>exoHuntBody(w)?.name??w.body;

@@ -1,4 +1,7 @@
 import type {ReactNode} from 'react';
+import {ExoHuntHud} from './ExoHuntHud';
+import type {HuntReadout} from './exoHuntSession';
+import type {HuntCommand} from './inputs';
 import {BOARD_RANGE,LAND_HEIGHT,DIG_LIMIT,type ExoAction} from './exoSurface';
 import {makeTerrain,rangeTo} from './exoTerrain';
 import {MAX_SECTIONS,galleryFront} from './gallery';
@@ -13,8 +16,8 @@ import css from './ExoHud.module.css';
 const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',landed:'Au sol',foot:'Exploration'};
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
-type Props={s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({s,act,view,pad}:Props){
+type Props={hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({s,act,view,pad,hunt,hunter,hold}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -29,13 +32,15 @@ export function ExoHud({s,act,view,pad}:Props){
     tunnel.site.sections===MAX_SECTIONS?'Longueur maximale · Suivez les flèches cyan pour sortir':
     'B à moins de 3 m pour prolonger · Flèches cyan vers la sortie':
     'B · Ouvrir une galerie à 3 m G · Forer à 5 m';
+  const hunting=!!hunt&&onFoot&&!tunnel,busy=hunting&&(hunt.threats.length>0||!!hunt.sight||!!hunt.trophy);
+  const boards=!ship||ship.distance<=BOARD_RANGE;
   const action=(a:ExoAction,key:string,name:string,active=false,disabled=false)=>
     <button className={active?base.primary:undefined} data-exo-action={a} disabled={disabled}
       onClick={event=>{act(a);event.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
   return <section aria-label="Exploration planétaire" data-exo-body={b.id}
     data-exo-galleries={log.exoGalleries?.length??0} data-exo-layer={tunnel?e.underground?'tunnel':'ramp':'surface'}
     data-exo-sections={tunnel?.site.sections} data-exo-blocked={blocked}
-    data-exo-altitude={e.altitude} data-exo-ground={ground} data-exo-lat={e.lat} data-exo-lon={e.lon}>
+    data-exo-altitude={e.altitude} data-exo-ground={ground} data-exo-lat={e.lat} data-exo-lon={e.lon} data-exo-heading={e.heading}>
     <div className={base.mission+' '+css.place}>
       <div className={base.eyebrow}>{b.kind==='moon'?'Lune':'Planète'} · {phaseName[phase]}</div>
       <h2>{b.name}</h2>
@@ -54,21 +59,23 @@ export function ExoHud({s,act,view,pad}:Props){
         <b style={{transform:'rotate('+(ship.bearing-e.heading)+'rad)'}}>↑</b> {heading(ship.bearing)}
       </div>}
     </div>
-    <div className={base.prompt+' '+css.notice}>
-      {f.warning?<strong role="status">{f.warning}</strong>:onFoot?<small>{instruction}</small>:
+    {!onFoot&&hunt?.notice&&<strong role="status" className={css.brief} data-tone={hunt.notice.tone}>{hunt.notice.text}</strong>}
+    {hunting&&hunter&&hold&&<ExoHuntHud hunt={hunt} act={hunter} hold={hold}/>}
+    <div className={base.prompt+' '+css.notice} data-hunting={hunting||undefined}>
+      {f.warning?<strong role="status">{f.warning}</strong>:onFoot?hunting?hunt.core&&!busy?<small>E · Analyser la carotte profonde</small>:null:<small>{instruction}</small>:
         assist?<small>Guidage vertical · Cap libre</small>:landed?null:
         <small>{e.altitude>LAND_HEIGHT?'Descendez à moins de 40 m pour vous poser':'Pose possible'}</small>}
     </div>
-    <div className={base.actions}>
-      {onFoot&&(!tunnel||blocked)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,remaining>GALLERY_REACH)}
-      {onFoot&&!blocked&&action('bore','B',tunnel?'Prolonger':'Percer une galerie',true,
+    <div className={base.actions+' '+(hunting?css.hunting:'')}>
+      {onFoot&&!busy&&(!tunnel||blocked)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,remaining>GALLERY_REACH)}
+      {onFoot&&!busy&&!blocked&&action('bore','B',tunnel?'Prolonger':'Percer une galerie',!hunting,
         remaining>GALLERY_REACH||tunnel?.site.sections===MAX_SECTIONS)}
-      {!tunnel&&(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
+      {!tunnel&&(!hunting||boards&&!hunt.trophy)&&(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
         ship?ship.distance>BOARD_RANGE:e.altitude>LAND_HEIGHT)}
       {!onFoot&&action('land','N',assist?'Pilotage libre':'Rejoindre l’orbite')}
       <button onClick={event=>{view();event.currentTarget.blur();}}><kbd>V</kbd>{s.third?'Vue interne':'Vue arrière'}</button>
     </div>
-    <div className={base.instructions}>ZQSD · Déplacement Maj · Accélérer {!onFoot&&'Espace / C · Monter / Descendre'}</div>
+    {!hunting&&<div className={base.instructions}>ZQSD · Déplacement Maj · Accélérer {!onFoot&&'Espace / C · Monter / Descendre'}</div>}
     {pad}
   </section>;
 }

@@ -1,0 +1,209 @@
+import tuning from './data/exoHuntTuning.json';
+import {spatialHash, wrap} from './exoTerrain';
+import {seedOf} from './starCatalog';
+import {exoHuntBody, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
+import {
+  createExoHunt, exoCoreReady, exoResidentControl, readExoSight, stepExoHunt,
+  type ExoHunt, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
+} from './exoHunt';
+import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
+import {exoTrophyTarget} from './exoTrophies';
+import type {ResidentControl} from './biosphere';
+import type {SpaceLog} from './space';
+import type {Controls} from './simulation';
+
+type Store = Pick<Storage, 'getItem' | 'setItem'>;
+export type HuntNotice = {text: string; tone: 'plain' | 'good' | 'warn'; until: number};
+
+const HOLD = 3.4;
+const refusal: Partial<Record<string, string>> = {
+  charge: 'Charge du masque insuffisante', stamina: 'Souffle court', kits: 'Plus aucun soin',
+  healthy: 'Aucune blessure', target: 'Aucune bête dans l’axe', full: 'Registre de chasse plein',
+  core: 'Aucune carotte exploitable ici',
+};
+/** Why a kill or a trophy brings no honour. Shown before striking, once analysed. */
+export const protectionNote: Record<ExoProtection, string> = {
+  young: 'Jeune · à laisser vivre', pregnant: 'Femelle gestante · aucun honneur',
+  nursing: 'Mère allaitante · aucun honneur', helpless: 'Sans défense · aucun honneur', worthy: 'Proie digne',
+};
+export const styleNote: Record<string, string> = {
+  duel: 'Affrontée de face', stalk: 'Approchée sans être vu', ordinary: 'Chasse',
+  massacre: 'Massacre', pregnant: 'Gestante', nursing: 'Allaitante', helpless: 'Sans défense',
+};
+
+/** Steady local wind with a slow swing, so that an approach can be planned.
+ * Radians, bearing towards which it blows. Same world and date, same wind. */
+export function exoWind(w: ExoWorld, jd: number) {
+  const base = spatialHash(seedOf(w.system), seedOf(w.body), 0, seedOf('spee-wind-v1')) * Math.PI * 2;
+  return wrap(base + .8 * Math.sin(jd * 60));
+}
+
+export function exoWorldOf(log: SpaceLog | null | undefined): ExoWorld | undefined {
+  const f = log?.interstellar, e = log?.exo;
+  if (!f || !e) return;
+  const world = {system: f.systemId, body: e.body};
+  return exoHuntBody(world) ? world : undefined;
+}
+
+function browserStore(): Store | null {
+  try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
+}
+
+/** Joins the pure rules to the running expedition: one clock, one register, and a
+ * queue of events that the sound and the scene consume once. Never draws. */
+export class ExoHuntSession {
+  hunt: ExoHunt;
+  thermal = false;
+  /** Last animal read in the axis, refreshed with the interface. */
+  sight?: ExoSight;
+  private veil = false;
+  private action?: ExoHuntAction;
+  private dodge = {forward: -1, right: 0};
+  private last = {forward: 0, right: 0};
+  private events: ExoHuntEvent[] = [];
+  private time = 0;
+  private notice: HuntNotice | null = null;
+  private unsaved = false;
+  /** Bytes that this version cannot read are never replaced. */
+  private locked = false;
+
+  constructor(private readonly store: Store | null = browserStore()) {
+    let raw: string | null = null;
+    try { raw = store?.getItem(EXO_HUNT_KEY) ?? null; } catch { this.unsaved = true; }
+    const slot = readExoHuntState(raw);
+    this.locked = !('state' in slot);
+    this.hunt = createExoHunt('state' in slot ? slot.state : undefined);
+  }
+
+  get warning() {
+    return this.locked ? 'Registre de chasse illisible par cette version. Il est conservé ; cette chasse ne sera pas enregistrée.'
+      : this.unsaved ? 'Registre de chasse non enregistré.' : '';
+  }
+
+  private say(text: string, tone: HuntNotice['tone'] = 'plain') {
+    this.notice = {text, tone, until: this.time + HOLD};
+  }
+
+  /** Edges. The rules decide whether the gesture is accepted on their next tick. */
+  act(action: ExoHuntAction) {
+    this.action = action;
+    if (action !== 'dodge') return;
+    const {forward, right} = this.last;
+    const size = Math.hypot(forward, right);
+    this.dodge = size > .1 ? {forward: forward / size, right: right / size} : {forward: -1, right: 0};
+  }
+  toggleVeil() {
+    this.veil = !this.veil;
+    if (this.veil && !this.hunt.save.charge) { this.veil = false; this.say(refusal.charge!, 'warn'); }
+  }
+  toggleThermal() { this.thermal = !this.thermal; }
+
+  /** A leap carries the body: the rules only grant the opening, not the distance. */
+  controls(c: Controls, log: SpaceLog): Controls {
+    this.last = {forward: c.forward, right: c.right};
+    if (!log.exo?.onFoot || this.hunt.save.tick >= this.hunt.dodgeUntil) return c;
+    return {...c, ...this.dodge, sprint: true};
+  }
+  /** Fractional rule tick, to draw a gesture between two of them. */
+  get now() { return this.hunt.save.tick + this.hunt.units * tuning.clock.hz / tuning.clock.unitsPerSecond; }
+  control(log: SpaceLog): ResidentControl | undefined { return exoResidentControl(this.hunt, log); }
+
+  trophy(log: SpaceLog) {
+    const world = log.exo?.onFoot && !log.exo.underground && exoWorldOf(log);
+    return world ? exoTrophyTarget(this.hunt.save, {...world, lat: log.exo!.lat, lon: log.exo!.lon}, this.hunt.taking?.id) : undefined;
+  }
+  coreReady(log: SpaceLog) { return exoCoreReady(this.hunt, log); }
+
+  /** Returns the log to adopt. Same object when nothing changed. */
+  step(log: SpaceLog, jd: number, seconds: number, holding = false): SpaceLog {
+    this.time += seconds;
+    if (!log.exo?.onFoot) this.thermal = this.veil = false;
+    const world = exoWorldOf(log);
+    const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
+      wind: world && exoWind(world, jd)};
+    this.action = undefined;
+    const turn = stepExoHunt(this.hunt, log, input, seconds);
+    this.hunt = turn.hunt;
+    for (const event of turn.events) this.read(event);
+    this.events.push(...turn.events);
+    if (this.events.length > 64) this.events.splice(0, this.events.length - 64);
+    return turn.log;
+  }
+
+  private read(event: ExoHuntEvent) {
+    switch (event.type) {
+      case 'refused': {
+        const text = refusal[event.reason];
+        if (text) this.say(text, 'warn');
+        break;
+      }
+      case 'cloak': if (!event.on && !this.hunt.save.charge) this.veil = false; break;
+      case 'scan':
+        this.say(event.completed ? 'Quatre espèces relevées · Monde recensé'
+          : event.bonus ? event.card.name + ' · Premier relevé' : event.card.name + ' · ' + protectionNote[event.protection],
+          event.bonus ? 'good' : 'plain');
+        break;
+      case 'core': this.say('Carotte analysée · Un soin composé', 'good'); break;
+      case 'healed': this.say('Blessures refermées', 'good'); break;
+      case 'taking': this.notice = null; break;
+      case 'healCancel': this.say('Soin interrompu', 'warn'); break;
+      case 'interrupted': this.say('Prélèvement interrompu', 'warn'); break;
+      case 'fall':
+        this.say(event.take.value ? 'Proie abattue · Rejoindre le corps' : styleNote[event.take.style] + ' · Aucun honneur dans cette mort',
+          event.take.value ? 'good' : 'warn');
+        break;
+      case 'trophy': this.say('Trophée prélevé · Honneur +' + event.trophy.value, 'good'); break;
+      case 'defeat':
+        this.veil = this.thermal = false;
+        this.say('Blessure grave · Ramené à la navette. Trophées conservés.', 'warn');
+        break;
+    }
+  }
+
+  /** Consumable once per drawn frame. Reading never advances the clock. */
+  drain() { const events = this.events; this.events = []; return events; }
+
+  /** Transient gestures do not survive a load, the register does. */
+  reset() {
+    this.hunt = createExoHunt(this.hunt.save);
+    this.action = undefined; this.events = []; this.notice = null; this.veil = this.thermal = false;
+  }
+
+  persist() {
+    if (this.locked || !this.store) return !this.locked;
+    try {
+      const current = this.store.getItem(EXO_HUNT_KEY);
+      // Someone who never set foot on a distant world leaves no trace of a hunt.
+      if (current === null && !this.hunt.save.tick) return true;
+      const text = encodeExoHuntState(this.hunt.save, current);
+      if (text !== null && text !== current) this.store.setItem(EXO_HUNT_KEY, text);
+      this.unsaved = text === null;
+    } catch { this.unsaved = true; }
+    return !this.unsaved;
+  }
+
+  /** Plain copy for the interface, at HUD rate. */
+  readout(log: SpaceLog, jd: number) {
+    const {save, taking, healUntil} = this.hunt;
+    const world = exoWorldOf(log), target = this.trophy(log);
+    const seen = readExoSight(this.hunt, log);
+    this.sight = seen.sight;
+    const {hz} = tuning.clock;
+    return {
+      ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: save.honor,
+      gesture: this.hunt.blade?.phase ?? (this.hunt.nextShot - save.tick > tuning.plasma.cooldown - 14 ? 'shot' : undefined),
+      veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal,
+      healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0,
+      trophy: target ? {value: target.value, progress: (taking?.ticks ?? 0) / tuning.trophy.holdTicks} : null,
+      core: this.coreReady(log), warning: this.warning,
+      wind: world && log.exo ? wrap(exoWind(world, jd) - log.exo.heading) : 0,
+      hurt: seen.threats.length > 0 || save.health < tuning.hunter.health,
+      notice: this.notice && this.notice.until > this.time ? this.notice : null,
+      left: world ? save.takes.filter(t => t.value > 0 && t.takenJd === null && sameExoWorld(t, world)).length : 0,
+      second: save.tick / hz,
+    };
+  }
+}
+/** What the scene consumes once per drawn frame. */
+export type HuntScene = {session: ExoHuntSession; events: ExoHuntEvent[]};
+export type HuntReadout = ReturnType<ExoHuntSession['readout']>;
