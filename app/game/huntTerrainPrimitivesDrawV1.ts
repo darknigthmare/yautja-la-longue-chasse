@@ -4,6 +4,7 @@ import {
   type HuntTerrainStateV1,
 } from "./systems/huntCustomRuntimeV1";
 import { drawHuntCustomBasaltFaceV1 } from "./huntCustomMaterialsV1";
+import { drawHuntLiquidV1 } from "./huntLiquidsV1.ts";
 import { shipElevatorFrameV8 } from "./systems/shipElevatorCabinV8";
 
 /**
@@ -60,19 +61,26 @@ export function drawHuntTerrainPrimitivesBackV1(
     switch (p.kind) {
       case "lava-flow": {
         const active = huntTerrainCycleActiveV1(p.cycle, elapsed);
+        if (active) {
+          drawHuntLiquidV1(context, "lava", { x: p.x, y: floorY - 8, width: p.width, depth: 40 }, { time, alpha: 1, view: { left: viewLeft, right: viewRight }, taper: { width: Math.min(26, p.width / 5), drop: 10 }, fade: true });
+          const haze = context.createLinearGradient(0, floorY - 8, 0, floorY - 80);
+          haze.addColorStop(0, `rgba(255, 122, 42, ${0.26 + 0.06 * Math.sin(time * 2)})`); haze.addColorStop(1, "rgba(255, 122, 42, 0)");
+          context.fillStyle = haze; context.beginPath(); context.ellipse(p.x + p.width / 2, floorY - 8, p.width * 0.55, 72, 0, Math.PI, 0); context.fill();
+          break;
+        }
+        // Between two flows the crust is dark: it must not be mistaken for the melt.
         const crust = context.createLinearGradient(0, floorY - 10, 0, floorY + 30);
-        crust.addColorStop(0, active ? "#ffd166" : "#7a3b1d");
-        crust.addColorStop(0.35, active ? "#ff6a1a" : "#3d1c12");
+        crust.addColorStop(0, "#7a3b1d");
+        crust.addColorStop(0.35, "#3d1c12");
         crust.addColorStop(1, "#1a0905");
         context.fillStyle = crust;
-        irregularStrip(context, p.x, p.width, floorY - 8, floorY + 32, 7, p.x * 0.013, active ? time * 1.5 : 0);
-        // Cooled crust plates drifting on the melt, with glowing seams between them.
+        irregularStrip(context, p.x, p.width, floorY - 8, floorY + 32, 7, p.x * 0.013, 0);
         let plateX = p.x + 4;
         for (let n = 0; plateX < p.x + p.width - 14; n += 1) {
           const plateW = 18 + ((n * 37 + Math.round(p.x)) % 23);
           const drift = Math.sin(time * 0.8 + n * 1.9) * 2;
           const w = Math.min(plateW, p.x + p.width - 6 - plateX);
-          context.fillStyle = active ? "#3a1a0e" : "#2a140b";
+          context.fillStyle = "#2a140b";
           context.beginPath();
           context.moveTo(plateX + drift, floorY - 4);
           context.lineTo(plateX + w * 0.2 + drift, floorY - 9 - (n % 3));
@@ -84,35 +92,28 @@ export function drawHuntTerrainPrimitivesBackV1(
         }
         // Bubbles rise, swell and pop at deterministic spots.
         for (let b = 0; b < Math.max(2, Math.floor(p.width / 45)); b += 1) {
-          const phase = ((time * (active ? 0.9 : 0.35) + b * 0.37) % 1 + 1) % 1;
+          const phase = ((time * 0.35 + b * 0.37) % 1 + 1) % 1;
           const bx = p.x + 12 + ((b * 61 + Math.round(p.x)) % Math.max(1, p.width - 24));
-          const r = 2 + phase * (active ? 7 : 4);
+          const r = 2 + phase * 4;
           context.globalAlpha = 1 - phase * 0.8;
-          context.fillStyle = active ? "#ffe08a" : "#ff8a3a";
+          context.fillStyle = "#ff8a3a";
           context.beginPath(); context.arc(bx, floorY - 7 - r * 0.6, r, Math.PI, 0); context.fill();
           context.globalAlpha = 1;
         }
-        if (active) {
-          // Heat haze: a soft glow fading upward, no hard box.
-          const haze = context.createLinearGradient(0, floorY - 8, 0, floorY - 80);
-          haze.addColorStop(0, `rgba(255, 122, 42, ${0.32 + 0.1 * Math.sin(time * 6)})`);
-          haze.addColorStop(1, "rgba(255, 122, 42, 0)");
-          context.fillStyle = haze;
-          context.beginPath(); context.ellipse(p.x + p.width / 2, floorY - 8, p.width * 0.55, 72, 0, Math.PI, 0); context.fill();
-        }
         break;
       }
-      case "sinking-sand":
-      case "mud-depth-floor": {
-        const sand = p.kind === "sinking-sand";
+      case "mud-depth-floor":
+        drawHuntLiquidV1(context, "mud", { x: p.x, y: floorY - 11, width: p.width, depth: 44 }, { time, alpha: 0.96, view: { left: viewLeft, right: viewRight }, taper: { width: Math.min(30, p.width / 5), drop: 12 }, fade: true });
+        break;
+      case "sinking-sand": {
         // Loose fill heaped above the floor line, fading into the ground below it (no hard bottom edge).
         const fill = context.createLinearGradient(0, floorY - 14, 0, floorY + 34);
-        fill.addColorStop(0, sand ? "#d9b77c" : "#4a3a29");
-        fill.addColorStop(0.45, sand ? "#b8925a" : "#33281c");
-        fill.addColorStop(1, sand ? "rgba(184, 146, 90, 0)" : "rgba(51, 40, 28, 0)");
+        fill.addColorStop(0, "#d9b77c");
+        fill.addColorStop(0.45, "#b8925a");
+        fill.addColorStop(1, "rgba(184, 146, 90, 0)");
         context.fillStyle = fill;
-        irregularStrip(context, p.x, p.width, floorY - 12, floorY + 34, sand ? 10 : 6, p.x * 0.017, 0);
-        context.strokeStyle = sand ? "#8d6b3c" : "#22190f";
+        irregularStrip(context, p.x, p.width, floorY - 12, floorY + 34, 10, p.x * 0.017, 0);
+        context.strokeStyle = "#8d6b3c";
         context.lineWidth = 2;
         for (let ring = 0; ring < 3; ring += 1) {
           const r = ((time * 14 + ring * 20) % 60) + 6;
@@ -396,35 +397,9 @@ export function drawHuntTerrainPrimitivesFrontV1(
           }
           context.clip("evenodd");
         }
-        // Wavy surface; the ends round down to the floor so the body has soft edges, not a box.
-        const surface = (x: number) => {
-          const u = (x - p.x) / p.width;
-          const taper = Math.min(1, Math.min(u, 1 - u) * (p.width / 36));
-          return floorY - (floorY - top) * Math.sqrt(Math.max(0, taper)) + Math.sin(time * 2.4 + x * 0.05) * 3 * taper +
-            Math.sin(time * 1.3 + x * 0.013) * 2 * taper;
-        };
-        const water = context.createLinearGradient(0, top, 0, floorY + 30);
-        water.addColorStop(0, p.kind === "tide-pool" ? "rgba(90, 170, 180, 0.5)" : "rgba(40, 110, 140, 0.55)");
-        water.addColorStop(0.7, p.kind === "tide-pool" ? "rgba(40, 100, 120, 0.7)" : "rgba(14, 50, 70, 0.78)");
-        water.addColorStop(1, "rgba(8, 30, 44, 0)");
-        context.fillStyle = water;
-        context.beginPath();
-        context.moveTo(p.x, floorY + 30);
-        for (let x = p.x; x <= p.x + p.width; x += 8) context.lineTo(x, surface(x));
-        context.lineTo(p.x + p.width, surface(p.x + p.width));
-        context.lineTo(p.x + p.width, floorY + 30);
-        context.closePath(); context.fill();
-        context.strokeStyle = "rgba(220, 250, 255, 0.7)";
-        context.lineWidth = 2;
-        context.beginPath();
-        for (let x = p.x + 6; x <= p.x + p.width - 6; x += 8) { if (x === p.x + 6) context.moveTo(x, surface(x)); else context.lineTo(x, surface(x)); }
-        context.stroke();
-        context.strokeStyle = "rgba(220, 250, 255, 0.25)";
+        // The ends round down to the floor so the body has soft edges, not a box.
+        if (depth > 1) drawHuntLiquidV1(context, "water", { x: p.x, y: top, width: p.width, depth: depth + 30 }, { time, alpha: p.kind === "tide-pool" ? 0.6 : 0.7, view: { left: viewLeft, right: viewRight }, taper: { width: 36, drop: depth }, fade: true });
         context.lineWidth = 1;
-        for (let x = p.x + 30; x < p.x + p.width - 30; x += 70) {
-          const y = surface(x) + 10 + ((x * 3) % 17);
-          context.beginPath(); context.moveTo(x, y); context.lineTo(x + 26, y + Math.sin(time + x) * 1.5); context.stroke();
-        }
         if (p.kind === "rising-tide") {
           context.strokeStyle = "rgba(220, 250, 255, 0.35)";
           context.setLineDash([6, 6]);

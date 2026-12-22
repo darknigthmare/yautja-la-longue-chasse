@@ -1,4 +1,5 @@
 import type { HazardKind, HazardPhase, WorldHazard } from "./systems/worldBlueprints";
+import { drawHuntLiquidV1, drawHuntSurgeV1 } from "./huntLiquidsV1.ts";
 
 type Effect = "surface" | "wave" | "ice" | "drift" | "column" | "electric" | "spores" | "gravity" | "laser";
 
@@ -30,6 +31,8 @@ const PROFILES = {
 const TURN = Math.PI * 2;
 
 interface Paint {
+  /** World x of the rectangle: the liquids are anchored to it. */
+  x: number;
   kind: HazardKind;
   width: number;
   height: number;
@@ -61,8 +64,13 @@ function ellipse(ctx: CanvasRenderingContext2D, x: number, y: number, width: num
 function ground(ctx: CanvasRenderingContext2D, p: Paint): void {
   const { kind, width, height, active, time } = p;
   const branching = kind === "predatory-flora" || kind === "mycelial-snare";
-  const liquid = kind === "lava" || kind === "acid-bloom" || kind === "deep-mud";
-  ctx.globalAlpha = active ? 0.62 : 0.18;
+  const liquid = kind === "lava" ? "lava" : kind === "acid-bloom" ? "acid" : kind === "deep-mud" ? "mud" : null;
+  if (liquid) {
+    // At rest the pool only shows under a skin; the warning marks around it stay the same as for the other grounds.
+    drawHuntLiquidV1(ctx, liquid, { x: 0, y: height * 0.36, width, depth: height * 0.64 }, { time, alpha: active ? 0.92 : 0.3 + p.warning * 0.2, originX: p.x });
+    if (active) return;
+  }
+  ctx.globalAlpha = active ? 0.62 : liquid ? 0 : 0.18;
   ctx.fillStyle = p.tint;
   ctx.fillRect(0, height * 0.33, width, height);
   ctx.strokeStyle = p.color;
@@ -83,11 +91,6 @@ function ground(ctx: CanvasRenderingContext2D, p: Paint): void {
     } else if (liquid) {
       ellipse(ctx, x, y, 7 + age * 8, 2 + age * 2.3);
       ctx.stroke();
-      if (active && kind !== "deep-mud") {
-        ctx.globalAlpha = (1 - age) * 0.73;
-        ellipse(ctx, x + 6 * age, y - age * height * 0.64, 2.2, 2.2);
-        ctx.fill();
-      }
     } else {
       ellipse(ctx, x, y, width * (0.037 + 0.009 * age), Math.max(2, height * 0.1));
       ctx.stroke();
@@ -104,29 +107,17 @@ function wave(ctx: CanvasRenderingContext2D, p: Paint): void {
   const crestHeight = kind === "rogue-wave" ? 0.72 : kind === "tidal-surge" ? 0.47 : 0.56;
   const front = active ? width : width * (0.12 + p.warning * 0.88);
   const lift = active ? crestHeight : crestHeight * 0.44;
-  ctx.beginPath();
-  ctx.moveTo(0, height);
-  for (let i = 0; i <= 32; i++) {
-    const x = front * i / 32;
-    const crest = 0.77 + 0.16 * Math.sin(i / 32 * TURN * 3 - p.time * 6);
-    ctx.lineTo(x, height * (1 - lift * crest));
-  }
-  ctx.lineTo(front, height);
-  ctx.closePath();
-  ctx.globalAlpha = active ? 0.69 : 0.25;
-  ctx.fillStyle = p.tint;
-  ctx.fill();
-  ctx.globalAlpha = active ? 0.76 : 0.50;
+  drawHuntSurgeV1(ctx, { width, height, front, lift, originX: p.x }, active, p.time, { line: p.color, tint: p.tint });
+  if (active) return;
   ctx.strokeStyle = p.color;
-  ctx.lineWidth = active ? 2.7 : 1.6;
-  ctx.stroke();
+  ctx.lineWidth = 1.6;
 
-  if (kind === "flash-flood" && !active) return;
+  if (kind === "flash-flood") return;
   for (let i = 0; i < 8; i++) {
     const age = unit(p.time * 0.85 + i * 0.618);
     const x = front * (i + 0.8) / 9;
     const y = height * (0.82 - age * lift * 0.58);
-    ctx.globalAlpha = (1 - age) * (active ? 0.78 : 0.51);
+    ctx.globalAlpha = (1 - age) * 0.51;
     ellipse(ctx, x, y, 4 + age * 13, 1.4 + age * 3.3);
     ctx.stroke();
   }
@@ -352,7 +343,7 @@ export function drawWorldHazard(
   ctx.rect(0, 0, width, height);
   ctx.clip();
   PAINTERS[effect](ctx, {
-    kind: hazard.kind, width, height, active, warning, time: reducedMotion ? 0.5 : elapsed,
+    x, kind: hazard.kind, width, height, active, warning, time: reducedMotion ? 0.5 : elapsed,
     windX: reducedMotion ? 0 : windX, color, tint,
   });
 

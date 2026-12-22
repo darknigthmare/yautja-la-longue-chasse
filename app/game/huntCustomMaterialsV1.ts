@@ -1,5 +1,6 @@
 import type { HuntCustomMaterialThemeV1 } from "./systems/huntCustomLevelV1";
 import type { HuntBossMotionPhaseV1, HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
+import { drawHuntLiquidV1 } from "./huntLiquidsV1.ts";
 
 /**
  * Canvas drawing of the hosted-level V1.1 extensions: per-level material looks
@@ -498,33 +499,9 @@ export function drawHuntCustomGroundV1(
  */
 export function drawHuntCustomWaterV1(
   context: CanvasRenderingContext2D, strip: { x: number; width: number }, depth: number, floorY: number,
-  elapsed: number, reducedMotion: boolean, alpha = 0.78,
+  elapsed: number, reducedMotion: boolean, alpha = 0.78, view?: { left: number; right: number },
 ): void {
-  const line = floorY - 6;
-  const t = reducedMotion ? 0 : elapsed;
-  context.save();
-  context.globalAlpha = alpha;
-  const body = context.createLinearGradient(0, line, 0, line + depth);
-  body.addColorStop(0, "#3e93a8"); body.addColorStop(1, "#0b2a36");
-  context.fillStyle = body;
-  context.fillRect(strip.x, line, strip.width, depth);
-  context.globalAlpha = Math.min(1, alpha + 0.15);
-  context.strokeStyle = "#cdf4ff";
-  context.lineWidth = 2;
-  context.beginPath();
-  for (let x = strip.x; x <= strip.x + strip.width; x += 8) {
-    const y = line + Math.sin(x * 0.06 + t * 2.6) * 2;
-    if (x === strip.x) context.moveTo(x, y); else context.lineTo(x, y);
-  }
-  context.stroke();
-  context.fillStyle = "#e9fbff";
-  for (let ripple = strip.x + 20; ripple < strip.x + strip.width - 20; ripple += 56) {
-    context.globalAlpha = 0.25 + 0.2 * Math.sin(t * 2 + ripple);
-    context.fillRect(ripple + Math.sin(t + ripple) * 8, line + 10 + (ripple % 3) * 6, 22, 2);
-  }
-  context.globalAlpha = 0.7;
-  context.beginPath(); context.arc(strip.x + 4, line, 7, Math.PI, 0); context.arc(strip.x + strip.width - 4, line, 7, Math.PI, 0); context.fill();
-  context.restore();
+  drawHuntLiquidV1(context, "water", { x: strip.x, y: floorY - 6, width: strip.width, depth }, { time: reducedMotion ? 0 : elapsed, alpha: Math.min(1, alpha + 0.08), banks: true, view });
 }
 
 /**
