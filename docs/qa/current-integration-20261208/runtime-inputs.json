@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9590,
-  "bytes": 3647516978,
+  "files": 9591,
+  "bytes": 3647524778,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -695,8 +695,8 @@
     },
     {
       "path": "app/dev/session.tsx",
-      "bytes": 38847,
-      "sha256": "058a5e5732e51dcacc1ddbb218637247161667fd30ef57f6ffa03183dcb9ff49"
+      "bytes": 38885,
+      "sha256": "ec031a95c990a3b914c30c2c6acdc06998b6ff245515b3dd41a72dc416a9388a"
     },
     {
       "path": "app/dev/strategic-exercise.tsx",
@@ -2300,8 +2300,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 782933,
-      "sha256": "c7281f392753bc2181b14e649c77b9ed4e3394b6e683d4cf67a6a8791fc0861b"
+      "bytes": 782973,
+      "sha256": "15dee7333389c6adc70637922f9322cfada2dde43eeec8625d966502989e085a"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -4745,13 +4745,13 @@
     },
     {
       "path": "app/game/ShipInterior25D.module.css",
-      "bytes": 14479,
-      "sha256": "9adbae507c1fd4b72d0574eab0386ab6b90889d8932f37287736e253aec11346"
+      "bytes": 17018,
+      "sha256": "796f3713396f463f08f82b6e4b25c85ec29b7236e9aca11a2703b3ce5f0f7a8c"
     },
     {
       "path": "app/game/ShipInterior25D.tsx",
-      "bytes": 47100,
-      "sha256": "290c3c160a0f5fa92fc636eb2e7c3a6a0aeb7bf336e06bda930d640b078efc2f"
+      "bytes": 51373,
+      "sha256": "4b54cf452a8182283299f2f3255f789596d66c9f2e81c8f6454d9aa2d6875b1d"
     },
     {
       "path": "app/game/ShipLevelScene.tsx",
@@ -17607,6 +17607,11 @@
       "path": "app/game/systems/shipInteriorPlanV5.ts",
       "bytes": 4743,
       "sha256": "e6a3920e83c5cfe439a15d6215e2680fb28d6aaa771f067a4318dd7cc3a977b3"
+    },
+    {
+      "path": "app/game/systems/shipInteriorTheme.ts",
+      "bytes": 910,
+      "sha256": "5ec8259ec22c41714653fb7829e38559db66f7976a1475ec8faedb568c413664"
     },
     {
       "path": "app/game/systems/shipLevelLayout.ts",

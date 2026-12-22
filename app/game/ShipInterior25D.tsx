@@ -1,11 +1,13 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- game sprites use their measured native alpha bounds */
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import HunterRigPreview from "./HunterRigPreview";
 import type { PlayerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import { ShipBanner } from "./ShipAppearancePanel";
+import type { ShipId } from "./shipCatalogue";
 import type { ShipPaint } from "./systems/shipAppearance";
+import { interiorThemeFor, type ShipInteriorTheme } from "./systems/shipInteriorTheme";
 import { HUNTER_RIG_CANVAS } from "./hunterRig";
 import type { PhysicalShipDeckProps } from "./PhysicalShipDeck";
 import type { ShipTrophyExhibitV147 } from "./trophyHallExhibitsV147";
@@ -115,6 +117,7 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
   trophyDisplays?: readonly ShipTrophyExhibitV147[];
   onOpenLegacyArchive?: () => void;
   campaignVoyages?: CampaignVoyages;
+  hullId?: ShipId;
   activeShipPaint?: ShipPaint;
   rescueTransfer?: ShipRescueTransferR1EE;
 }) {
@@ -147,6 +150,7 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
   const helpId = useId();
   const planId = useId();
   const room = ROOMS[frame.roomId];
+  const hullTheme = useMemo(() => interiorThemeFor(props.hullId), [props.hullId]);
   const galleryLight = frame.roomId === "trophy-hall" ? props.activeShipPaint?.trophyLight : null;
   const nearby = nearbyShipInterior25dInteraction(frame.roomId, frame.actor);
   const serviceNearby = nearby?.type === "service" ? nearby.station.id : null;
@@ -515,12 +519,20 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
     aria-label="Intérieur du vaisseau Yautja en 2,5D, huit salles reliées sur deux ponts" aria-describedby={helpId}
     tabIndex={suspended ? -1 : 0} inert={suspended} aria-hidden={suspended || undefined} data-screen-focus
     data-ship-interior="2.5d" data-ship-room={frame.roomId} data-ship-deck={room.deck} data-suspended={suspended}
+    data-ship-hull-theme={hullTheme?.theme}
     data-trophy-hall-slots={frame.roomId === "trophy-hall" ? trophyHallSlots : undefined}
     data-player-x={frame.actor.x.toFixed(2)} data-player-y={frame.actor.y.toFixed(2)} data-ship-navigation={frame.path.length > 0}
     data-ship-projection="homeworld-35" data-ship-nearby={serviceNearby ?? nearby?.type ?? "none"}
     style={{
       "--ship-accent": highContrast ? "#ffffff" : room.accent,
       "--ship-gallery-light": galleryLight ?? undefined,
+      "--ship-hull-light": hullTheme?.light,
+      "--ship-hull-wall": hullTheme?.palette.plate,
+      "--ship-hull-floor": hullTheme?.palette.hull,
+      "--ship-hull-trim": hullTheme?.palette.trim,
+      "--ship-hull-glow": hullTheme?.palette.glow,
+      "--ship-hull-display": hullTheme?.displays[0],
+      "--ship-hull-display-alt": hullTheme?.displays[1],
     } as CSSProperties}>
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>VAISSEAU DE CHASSE · {rankLabel}</p><h2>{room.label}</h2></div>
@@ -531,6 +543,7 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
       onPointerUp={floorPointerUp} onPointerCancel={() => { tapRef.current = null; }} aria-label="Salle parcourable en profondeur, caméra suivant le chasseur">
       <div ref={worldRef} className={styles.world} data-ship-world style={{ width: room.width, height: roomHeight, transform: "translate(" + -camera.x * zoom + "px," + -camera.y * zoom + "px) scale(" + zoom + ")" }}>
         <div className={styles.wall} style={{ height: WALL_HEIGHT, backgroundImage: "url('" + wall.src + "')" }} aria-hidden="true" />
+        {hullTheme && <HullBulkheads theme={hullTheme.theme} />}
         <div className={styles.floor} style={{ top: WALL_HEIGHT, width: room.width, height: room.depth, transform: "scaleY(" + projectShipInterior25d({ x: 0, y: 1 }).y + ")" }} aria-hidden="true">
           <img data-ship-floor src={SHIP_INTERIOR_25D_FLOOR.src} alt="" draggable={false} />
         </div>
@@ -674,6 +687,63 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
     </nav></details>}
   </section>;
 }
+
+/** Demi-travée réfléchie sur les joints de 400 px du mur, hors du plan de marche. */
+const HullBulkheads = memo(function HullBulkheads({ theme }: { theme: ShipInteriorTheme["theme"] }) {
+  const id = useId();
+  return <svg className={styles.hullWall} width="100%" height={WALL_HEIGHT} aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id={`${id}-metal`} x2="0" y2="1">
+        <stop stopColor="#090d10" />
+        <stop offset=".16" stopColor="var(--ship-hull-wall)" />
+        <stop offset=".54" stopColor="var(--ship-hull-floor)" />
+        <stop offset=".86" stopColor="var(--ship-hull-wall)" />
+        <stop offset="1" stopColor="#090d10" />
+      </linearGradient>
+      <g id={`${id}-rib`} fill={`url(#${id}-metal)`} strokeLinejoin="round">
+        {theme === "classic" && <>
+          <path d="M0 0H147C28 48 20 173 136 240H0Z" />
+          <path className={styles.hullTrim} d="M147 0C28 48 20 173 136 240M120 0C16 56 12 174 113 240" />
+          <path d="M82 0C-10 60 -10 180 82 240" fill="none" stroke="#130e0b" strokeWidth="15" strokeDasharray="3 9" />
+          <path className={styles.hullLight} d="M103 6C11 62 11 174 103 234" />
+        </>}
+        {theme === "wolf" && <>
+          <path d="M4 4H197V19L175 41H116L86 71H4ZM4 78H72L87 93V153L72 168H4ZM4 175H99L156 232V238H4Z"
+            stroke="var(--ship-hull-trim)" strokeOpacity=".6" strokeWidth="2" />
+          <path d="M14 91H65L74 100V147L65 156H14Z" fill="#080f16" />
+          <path d="M25 103H63M25 116H63M25 129H63M25 142H63" stroke="var(--ship-hull-wall)" strokeWidth="6" />
+          <path className={styles.hullLight} d="M14 57H80L110 27H181M18 199H97L123 225" />
+          <path d="M15 100V146" stroke="var(--ship-hull-display-alt)" strokeWidth="5" />
+        </>}
+        {theme === "feral" && <>
+          <path d="M0 0H194L157 25L85 42L57 92L70 154L64 192L113 240H0Z" />
+          <path className={styles.hullTrim} d="M40 0L36 118L49 193L94 240M52 23L133 7" />
+          <path fill="var(--ship-hull-trim)" stroke="var(--ship-hull-wall)" strokeWidth="3"
+            d="M49 47Q54 26 80 35Q116 45 128 94Q94 57 63 61Q46 60 49 47Z
+               M46 89Q47 69 73 76Q101 86 110 134Q84 103 56 101Q44 100 46 89Z
+               M49 131Q50 114 70 120Q92 128 98 170Q77 144 57 142Q48 141 49 131Z" />
+          <path className={styles.hullLight} d="M13 37L30 48L14 59M13 68L30 59M21 82L31 95L21 108L11 95Z
+            M12 122V139L29 129V147M11 156L24 165L36 155M18 192L33 208L17 225M66 29L142 14" />
+        </>}
+        {theme === "kwei" && <>
+          <path d="M0 0H200V37C120 60 64 104 64 168V240H0Z" fill="#090a0e" />
+          <path d="M4 240V151C4 64 116 8 176 0H200V12C120 35 28 86 28 158V240Z" />
+          <path className={styles.hullTrim} d="M16 240V156C16 70 129 14 191 4M63 240V168C63 104 120 60 200 37" />
+          <path className={styles.hullLight} d="M49 229V164C49 99 113 46 198 23" />
+          <path d="M172 0H200V65L181 41Z" />
+          <path d="M192 9H200V51L192 39Z" fill="var(--ship-hull-light)" />
+        </>}
+        <path d="M10 14H34" stroke="var(--ship-hull-display)" strokeWidth="4" strokeDasharray="6 3" />
+        <path d="M10 22H24" stroke="var(--ship-hull-display-alt)" strokeWidth="3" />
+      </g>
+      <pattern id={`${id}-bay`} width="400" height={WALL_HEIGHT} patternUnits="userSpaceOnUse">
+        <use href={`#${id}-rib`} />
+        <use href={`#${id}-rib`} transform="translate(400 0) scale(-1 1)" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill={`url(#${id}-bay)`} />
+  </svg>;
+});
 
 function Art({ asset, width, height }: { asset: NativeArt; width: number; height: number }) {
   const bounds = asset.alphaBounds;

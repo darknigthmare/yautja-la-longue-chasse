@@ -491,6 +491,7 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
               } : exitSession}
               onOpenSettings={() => openService("settings")} onOpenCradle={() => leaveSession("cradle-entry")} />}
             {destination.kind === "ship" && !trophyGarage && <ShipInterior25D
+              hullId={selectedShipId}
               appearance={save.appearance}
               loadout={save.loadout}
               trophyDisplays={exhibition}
