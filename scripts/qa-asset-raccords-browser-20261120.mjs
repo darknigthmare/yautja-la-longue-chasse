@@ -363,6 +363,7 @@ try{
     fittedNativeEquipment:nativeEquipmentPreloads20261209(api,admissions),
     passageV67:[api.HOMEWORLD_PASSAGES_V67['ash-marches'],api.HOMEWORLD_PASSAGE_BRIDGE_V67],
     regionV68:[api.HOMEWORLD_REGIONS_V68['luminous-marshes'],api.REGION_FAUNA_ART_V68['luminous-marshes'],api.homeworldFaunaSourceUrlsV77('luminous-marshes')],
+    hunterSpeeder:['identity-r1','antigrav-activation-r1','drive-tilt-r1'].map(id=>'/game/vehicles/v34/hunter-speeder/'+id+'.png'),
     regionalNativeArtV64:[api.HOMEWORLD_BUILDING_ART_V64,api.HOMEWORLD_PROP_ART_V64,api.HOMEWORLD_GROUND_ART_V64,api.HOMEWORLD_INTERIOR_ART_V64],
   },nativePreloadPaths={};
   const collectUrls=(value,urls=new Set())=>{
