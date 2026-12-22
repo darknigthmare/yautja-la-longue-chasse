@@ -310,7 +310,7 @@ const scenes={
     await key('v');await pause(300);
     // Out from between the two consoles, sideways, then face the aft wall.
     await walk('w',420);
-    for(let i=0;i<12&&!await page.getByText('Accrocher les 3 trophées').count();i++){await walk('d',220);await pause(130);}
+    for(let i=0;i<40&&!await page.getByText('Accrocher les 3 trophées').count();i++){await walk('d',220);await pause(130);}
     await key('b');await pause(300);await g.shot('28-approche');
     await page.getByText('Accrocher les 3 trophées').waitFor();await g.shot('29-devant-le-mur');
     await key('e');await wait('[data-wall-carried="0"][data-wall-hung="19"]');await pause(330);await g.shot('30-accrochage');
@@ -392,6 +392,46 @@ const scenes={
     const box=await page.locator('[data-stela]').boundingBox();
     assert.ok(box.x>=0&&box.x+box.width<=390);
     await page.locator('[data-stela] button').tap();await page.locator('[data-stela]').waitFor({state:'detached'});
+    await g.context.close();
+  },
+  async appels(){
+    // Promise on the deck, then a kept word: accept, reload the page with the deed done, report.
+    const g=await open('appels'),{page,pause}=g;
+    page.setDefaultTimeout(40000);
+    const calls=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.calls')));
+    const aboard=async()=>{
+      await page.evaluate(()=>window.speeMount());await page.locator('[data-spee-action="interact"]').click();
+      await page.locator('[data-spee-action="trophies"]').click();
+    };
+    await page.evaluate(s=>window.speeHangar(s),{hung:0,carried:0,systems:[home.system]});
+    await aboard();await page.locator('[data-call-offer]').first().waitFor();
+    assert.equal(await page.locator('[data-call-offer]').count(),3);
+    await g.shot('45-appels');
+    await page.locator('[data-call-offer] button').first().click();await page.locator('[data-call-active][data-call-met=false]').waitFor();
+    await g.shot('46-appel-accepte');
+    const promised=await calls();assert.equal(promised.active.start.takes,0);
+    // Three trophies later. Only the register of the hunt changes.
+    await page.evaluate(()=>window.speeHangar({hung:0,carried:8,systems:['sys-c0de2a7b104f']}));
+    await page.evaluate(r=>localStorage.setItem('spee.exo.calls',JSON.stringify(r)),{...promised,active:{...promised.active,kind:'alpha'}});
+    await page.reload();await aboard();
+    const honor=(await g.save()).honor;
+    await page.locator('[data-call-met=true]').waitFor();await g.shot('47-parole-tenue');
+    await page.locator('[data-call-report]').click();await page.locator('[data-call-marks="1"]').waitFor();
+    await g.shot('48-marque');
+    await page.getByRole('button',{name:'Fermer'}).click();await pause(200);
+    const saved=await calls(),hunt=await g.save();
+    assert.equal(saved.active,null);assert.equal(saved.done.length,1);assert.equal(hunt.honor,honor);assert.equal(hunt.kits,3);
+    await g.context.close();
+  },
+  async appelstactile(){
+    const g=await open('appelstactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(40000);
+    await g.start({...home,animals:[],call:'stones'});
+    await page.locator('[data-call-line="stones"]').waitFor({state:'attached'});await g.shot('51-chasse-390');
+    await page.locator('[data-hunt-action="book"]').tap();await page.getByRole('button',{name:'Appels',exact:true}).tap();
+    await page.locator('[data-call-active="stones"]').waitFor();await g.pause(400);await g.shot('49-appel-390');
+    assert.equal(await page.evaluate(()=>{const p=document.querySelector('[role=dialog]');return p.scrollWidth>p.clientWidth;}),false);
+    await page.locator('[data-call-drop]').tap();await page.locator('[data-call-offer]').first().waitFor();await g.shot('50-appels-390');
     await g.context.close();
   },
   async cadence(){

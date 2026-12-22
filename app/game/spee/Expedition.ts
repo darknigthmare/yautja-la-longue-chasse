@@ -1,5 +1,7 @@
 import {enterStation,stationAction,stationLook,type StationAction} from './stationInterior';
 import {ExoHuntSession,exoWorldOf} from './exoHuntSession';
+import {CallSlot,acceptCall,callProgress,callRank,dropCall,reportCall} from './exoCalls';
+import type {CallAction} from './ClanCalls';
 import {ExoRuinSession} from './exoRuinSession';
 import type {ExoHuntEvent} from './exoHunt';
 import {rangeTo} from './exoTerrain';
@@ -99,6 +101,8 @@ export class Expedition {
   private readonly hunting=new ExoHuntSession();
   /** Ancient sites of distant worlds: what stands nearby and what has been read. */
   private readonly ruins=new ExoRuinSession();
+  /** Promises made to the elders of the ship. */
+  private readonly calls=new CallSlot();
   private book=false;
   private directory:'earth'|'galaxy'|null=null;
   private register=readRegister();
@@ -169,6 +173,21 @@ export class Expedition {
     if(action==='veil')this.hunting.toggleVeil();
     else if(action==='thermal'){this.hunting.toggleThermal();this.sound.toggled(this.hunting.thermal);}
     else this.hunting.act(action);
+  }
+  private get deeds(){return {hunt:this.hunting.hunt.save,ruins:this.ruins.register};}
+  /** Accepting and dropping work anywhere. Reporting needs the deck under your feet. */
+  answer(action:CallAction){
+    if(!this.book||this.calls.locked)return;
+    const before=this.calls.register,jd=missionJD(this.state);
+    if(action.type==='report'){
+      if(this.state.phase!=='hangar')return;
+      this.calls.register=reportCall(before,this.deeds,jd);
+      if(this.calls.register===before)return;
+      this.hunting.refit('Parole tenue · '+callRank(this.calls.register.done.length).name);
+      this.sound.trophy();
+    }else this.calls.register=action.type==='accept'?acceptCall(before,action.kind,this.deeds,jd):dropCall(before);
+    if(this.calls.register===before)return;
+    this.refresh();void this.save();
   }
   /** Opens or closes the stela at hand. False when there is nothing to read. */
   stela(){
@@ -718,8 +737,8 @@ export class Expedition {
     const wild=s.phase==='space'&&s.space?.exo&&exoWorldOf(s.space)?s.space:null;
     const deck=this.active&&s.phase==='hangar'?this.hunting.gallery(s.player,this.world.sighted):null;
     const hang=!!deck?.near&&deck.carried>0;
-    return {gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,ruins:wild?this.ruins.readout(wild):null,
-      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
+    return {gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,ruins:wild?this.ruins.readout(wild):null,call:wild?callProgress(this.calls.register,this.deeds):null,
+      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
       visibility:this.counter?this.globalView?.visibilityStats:undefined,
@@ -855,7 +874,7 @@ export class Expedition {
   async save() {
     const state=this.state;
     this.savedAt=state.time;
-    this.hunting.persist();this.ruins.persist();
+    this.hunting.persist();this.ruins.persist();this.calls.persist();
     try {
       await this.store.save(state);
       if (state===this.state&&this.problem) {this.problem='';this.refresh();}

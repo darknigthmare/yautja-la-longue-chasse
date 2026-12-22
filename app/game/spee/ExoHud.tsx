@@ -1,5 +1,7 @@
 import type {ReactNode} from 'react';
 import {ExoHuntHud} from './ExoHuntHud';
+import {CallLine} from './ClanCalls';
+import type {CallProgress} from './exoCalls';
 import {RuinBearing,StelaPanel} from './ExoRuinHud';
 import type {RuinReadout} from './exoRuinSession';
 import type {HuntReadout} from './exoHuntSession';
@@ -18,8 +20,8 @@ import css from './ExoHud.module.css';
 const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',landed:'Au sol',foot:'Exploration'};
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
-type Props={ruins?:RuinReadout|null;stela?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela}:Props){
+type Props={call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -49,6 +51,7 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela}:Props){
       <h2>{b.name}</h2>
       <small>{b.environment}</small>
       <small>{e.lat.toFixed(5)}° · {e.lon.toFixed(5)}°</small>
+      {call&&<CallLine call={call}/>}
       <BiosphereReadout log={log}/>
     </div>
     <div className={base.telemetry}>

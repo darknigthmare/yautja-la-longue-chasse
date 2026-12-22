@@ -174,6 +174,11 @@ export class ExoHuntSession {
     this.say((count > 1 ? count + ' trophées rejoignent' : 'Le trophée rejoint') + ' le mur · Honneur ' + save.honor, 'good');
     return true;
   }
+  /** The ship looks after a hunter who kept a word: dressings and wounds, never honour. */
+  refit(text: string) {
+    this.hunt = {...this.hunt, save: {...this.hunt.save, kits: tuning.hunter.kits, health: tuning.hunter.health}};
+    this.say(text, 'good');
+  }
   /** The hangar has no rule tick: its notices follow the time on deck. */
   aboard(dt: number) { this.time += dt; if (this.notice && this.time > this.notice.until) this.notice = null; }
   gallery(at: {x: number; z: number}, sight?: ExoTrophy): HangarTrophies {

@@ -12,6 +12,7 @@ import {exoCommand,stepExo} from '../../app/game/spee/exoSurface';
 import {mul,starSystem} from '../../app/game/spee/starCatalog';
 import {makeTerrain,rangeTo,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
+import {CALLS_KEY,newCallRegister,type CallKind} from '../../app/game/spee/exoCalls';
 import {plotIndex,regionKey,regionOf} from '../../app/game/spee/habitatCells';
 import {exoNiche,exoProtection,type ExoProtection,type Niche} from '../../app/game/spee/exoBestiary';
 import {newExoHuntState,encodeExoHuntState,EXO_HUNT_KEY} from '../../app/game/spee/exoHuntState';
@@ -20,7 +21,7 @@ import {exoSpecies} from '../../app/game/spee/exoBestiary';
 import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
-type Stage={system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];
+type Stage={system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -72,6 +73,7 @@ async function stage(o:Stage){
     h.plots[plot]??={...home,food:.9,stress:0,litter:0};
     h.animals.push({...specimen(w,animal,index),...home,home,plot,heading:animal.heading??0,stride:0,activity:'rest'} as Resident);
   });
+  if(o.call)localStorage.setItem(CALLS_KEY,JSON.stringify({...newCallRegister(),active:{kind:o.call,jd,start:{takes:0,worlds:[],sites:0}}}));
   s.phase='space';s.space=log;s.third=o.third??true;
   await createSpeeStore().save(s);
   const catalogue=o.surveyed?[{...w,sightings:o.surveyed.map(niche=>({niche,jd})),core:false}]:[];
@@ -81,7 +83,7 @@ async function stage(o:Stage){
   localStorage.setItem(EXO_HUNT_KEY,text);
 }
 /** An honest register: every row passes the strict reader, as if it had been hunted. */
-async function hangar({hung,carried,systems}:{hung:number;carried:number;systems:string[]}){
+async function trophies({hung,carried,systems}:{hung:number;carried:number;systems:string[]}){
   const takes:ExoTake[]=[],styles=['duel','stalk','ordinary'] as const;
   for(let i=0;i<hung+carried;i++){
     const system=systems[i%systems.length],planets=starSystem(system)!.bodies.filter(b=>b.kind==='planet');
@@ -96,6 +98,6 @@ async function hangar({hung,carried,systems}:{hung:number;carried:number;systems
   if(!text)throw Error('Registre du mur refusé');
   localStorage.setItem(EXO_HUNT_KEY,text);
 }
-Object.assign(globalThis,{speeStage:stage,speeHangar:hangar,speeMount:()=>{
+Object.assign(globalThis,{speeStage:stage,speeHangar:trophies,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});
