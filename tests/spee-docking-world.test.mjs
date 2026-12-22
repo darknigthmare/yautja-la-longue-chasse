@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,10 +19,7 @@ test('WebGL follows the same skiff into the carrier with a free orbital horizon,
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
     await page.route('https://spee.test/**',route=>{
       const path=new URL(route.request().url()).pathname;
-      if(path.startsWith('/game/spee/')){
-        const file=fileURLToPath(new URL('../public'+path,import.meta.url));
-        return existsSync(file) ? route.fulfill({path:file}) : route.fulfill({status:404, body:''});
-      }
+      if(path.startsWith('/game/spee/'))return route.fulfill({path:fileURLToPath(new URL('../public'+path,import.meta.url))});
       return route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0"><canvas style="width:100vw;height:100vh"></canvas>'});
     });
     await page.goto('https://spee.test/');

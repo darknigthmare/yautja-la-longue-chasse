@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: all data references and intake policies are structurally valid
+ok 1 - all data references and intake policies are structurally valid
+  ---
+  duration_ms: 49.443598
+  type: 'test'
+  ...
+# Subtest: malformed top-level collections report validation errors
+ok 2 - malformed top-level collections report validation errors
+  ---
+  duration_ms: 38.342383
+  type: 'test'
+  ...
+# Subtest: shared data rejects imported gameplay balance
+ok 3 - shared data rejects imported gameplay balance
+  ---
+  duration_ms: 69.343244
+  type: 'test'
+  ...
+# Subtest: broken evidence and unjustified visual certification fail validation
+ok 4 - broken evidence and unjustified visual certification fail validation
+  ---
+  duration_ms: 50.64638
+  type: 'test'
+  ...
+# Subtest: fan entries are opt-in and excluded bindings cannot reintroduce them
+ok 5 - fan entries are opt-in and excluded bindings cannot reintroduce them
+  ---
+  duration_ms: 57.596042
+  type: 'test'
+  ...
+# Subtest: verified-only exports retain no provisional entity or trait
+ok 6 - verified-only exports retain no provisional entity or trait
+  ---
+  duration_ms: 26.993491
+  type: 'test'
+  ...
+# Subtest: adapter preserves one-to-many identities and isolates caller mutations
+ok 7 - adapter preserves one-to-many identities and isolates caller mutations
+  ---
+  duration_ms: 62.100775
+  type: 'test'
+  ...
+# Subtest: consumer exports are deterministic and contain no unrelated bindings
+ok 8 - consumer exports are deterministic and contain no unrelated bindings
+  ---
+  duration_ms: 168.274912
+  type: 'test'
+  ...
+# Subtest: full export retains the complete bibliography and coverage including works without entities
+ok 9 - full export retains the complete bibliography and coverage including works without entities
+  ---
+  duration_ms: 26.790102
+  type: 'test'
+  ...
+# Subtest: missing trait fields and private or incomplete binding provenance are rejected
+ok 10 - missing trait fields and private or incomplete binding provenance are rejected
+  ---
+  duration_ms: 59.510867
+  type: 'test'
+  ...
+# Subtest: review issues cite existing fiches and sources and never correct games
+ok 11 - review issues cite existing fiches and sources and never correct games
+  ---
+  duration_ms: 28.953397
+  type: 'test'
+  ...
+# Subtest: project-only evidence never promotes a licensed fiche or trait
+ok 12 - project-only evidence never promotes a licensed fiche or trait
+  ---
+  duration_ms: 22.381768
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 693.276998

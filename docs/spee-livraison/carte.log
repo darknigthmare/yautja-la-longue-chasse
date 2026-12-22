@@ -1,0 +1,85 @@
+
+> yautja-la-longue-chasse@1.0.0 test:space-map:v14
+> node --experimental-strip-types --test --test-concurrency=1 tests/galaxy-operational-radar-v4.test.mjs tests/galaxy-ship-scale-v4.test.mjs tests/space-checkpoint-rebalance-v4.test.mjs tests/galaxy-survey-v1.test.mjs tests/interstellar-atlas-v2.test.mjs tests/space-hunts-v4.test.mjs tests/space-traffic-patrol-v3.test.mjs tests/space-fleet-interception-v14.test.mjs
+
+✔ tests/galaxy-operational-radar-v4.test.mjs (873.987983ms)
+✔ tests/galaxy-ship-scale-v4.test.mjs (495.438637ms)
+file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:27
+   if(!next)throw Error('Missing SSR source: '+candidate);
+                  ^
+
+Error: Missing SSR source: /workspace/spee-v11/public/game/assets/v15/trophies/manifest.json
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:27:19)
+    at eval (eval at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:3), <anonymous>:11:41)
+    at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:50)
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:28:11)
+    at eval (eval at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:3), <anonymous>:39:32)
+    at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:50)
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:28:11)
+    at eval (eval at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:3), <anonymous>:30:25)
+    at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:50)
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:28:11)
+
+Node.js v24.19.0
+✖ tests/galaxy-survey-v1.test.mjs (5081.400837ms)
+✔ tests/interstellar-atlas-v2.test.mjs (1676.352453ms)
+✔ tests/space-checkpoint-rebalance-v4.test.mjs (1277.349731ms)
+✔ tests/space-fleet-interception-v14.test.mjs (667.02666ms)
+file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:27
+   if(!next)throw Error('Missing SSR source: '+candidate);
+                  ^
+
+Error: Missing SSR source: /workspace/spee-v11/public/game/assets/v15/trophies/manifest.json
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:27:19)
+    at eval (eval at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:3), <anonymous>:11:41)
+    at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:50)
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:28:11)
+    at eval (eval at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:3), <anonymous>:39:32)
+    at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:50)
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:28:11)
+    at eval (eval at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:3), <anonymous>:30:25)
+    at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:50)
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:28:11)
+
+Node.js v24.19.0
+✖ tests/space-hunts-v4.test.mjs (4584.715209ms)
+file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:27
+   if(!next)throw Error('Missing SSR source: '+candidate);
+                  ^
+
+Error: Missing SSR source: /workspace/spee-v11/public/game/assets/v15/trophies/manifest.json
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:27:19)
+    at eval (eval at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:3), <anonymous>:11:41)
+    at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:50)
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:28:11)
+    at eval (eval at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:3), <anonymous>:39:32)
+    at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:50)
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:28:11)
+    at eval (eval at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:3), <anonymous>:30:25)
+    at load (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:30:50)
+    at localRequire (file:///workspace/spee-v11/tests/helpers/homeworld-scene-ssr-v78.mjs:28:11)
+
+Node.js v24.19.0
+✖ tests/space-traffic-patrol-v3.test.mjs (4167.224036ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18834.284748
+
+✖ failing tests:
+
+test at tests/galaxy-survey-v1.test.mjs:1:1
+✖ tests/galaxy-survey-v1.test.mjs (5081.400837ms)
+  'test failed'
+
+test at tests/space-hunts-v4.test.mjs:1:1
+✖ tests/space-hunts-v4.test.mjs (4584.715209ms)
+  'test failed'
+
+test at tests/space-traffic-patrol-v3.test.mjs:1:1
+✖ tests/space-traffic-patrol-v3.test.mjs (4167.224036ms)
+  'test failed'

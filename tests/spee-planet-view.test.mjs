@@ -101,8 +101,7 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   await page.route('https://spee.test/**',route=>{
     const path=new URL(route.request().url()).pathname;
     if(path.startsWith('/game/spee/earth/')){
-      const file=fileURLToPath(new URL('public'+path,root));
-      return existsSync(file) ? route.fulfill({path:file}) : route.fulfill({status:404, body:''});
+      return route.fulfill({path:fileURLToPath(new URL('public'+path,root))});
     }
     return route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0"></body>'});
   });
