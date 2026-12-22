@@ -4,6 +4,7 @@ import {lineage,type Snare} from './exoLineages';
 import {naturalistTuning,type NaturalistRegister} from './exoNaturalist';
 import type {WildReadout} from './exoWildSession';
 import {RidePanel,TitanBearing,TitanCard,TitanWarning} from './ExoTitanHud';
+import {CityBearing,CityPanel} from './ExoCityHud';
 import camp from './ExoCamp.module.css';
 import css from './ExoHunt.module.css';
 
@@ -12,15 +13,16 @@ const signs:Record<string,string>={tell:'Elle vous a senti',strike:'Elle frappe'
 const place=(w:{system:string;body:string})=>exoHuntBody(w)?.name??w.body;
 
 /** Toits d'un peuple au loin, tant que rien ne presse. */
-export function HamletBearing({wild:{hamlet:h,titan}}:{wild:WildReadout}){
-  if(!h&&!titan)return null;
+export function HamletBearing({wild:{hamlet:h,titan,city}}:{wild:WildReadout}){
+  if(!h&&!titan&&(!city||city.inside||city.level))return null;
   return <div className={camp.bearings} style={{marginTop:38}}>{h&&<div data-hamlet-range={Math.round(h.distance)} data-hamlet-turn={h.turn.toFixed(3)}>
-    <span>{h.known?h.name:'Toits habités'} · {Math.round(h.distance/10)*10} m</span><b aria-hidden="true" style={{transform:'rotate('+h.turn+'rad)'}}>↑</b></div>}{titan&&titan.mode!=='dead'&&<TitanBearing titan={titan}/>}</div>;
+    <span>{h.known?h.name:'Toits habités'} · {Math.round(h.distance/10)*10} m</span><b aria-hidden="true" style={{transform:'rotate('+h.turn+'rad)'}}>↑</b></div>}{titan&&titan.mode!=='dead'&&<TitanBearing titan={titan}/>}{city&&<CityBearing city={city}/>}</div>;
 }
 /** The plant in the axis, the root around the legs, the specimen at hand. */
-export function WildPanel({wild:w,hold,quiet}:{wild:WildReadout;hold:(down:boolean)=>void;quiet:boolean}){
+export function WildPanel({wild:w,hold,quiet,consult}:{wild:WildReadout;hold:(down:boolean)=>void;quiet:boolean;consult:()=>void}){
   const {snare:t,gather:g}=w;
   return <>
+    {w.city&&<CityPanel city={w.city} quiet={quiet&&!t} consult={consult}/>}
     {t&&quiet&&!w.titan?.ride&&<div className={css.card} data-known={t.known} data-snare={t.mode} data-snare-distance={t.distance.toFixed(1)} data-snare-hp={t.hp.toFixed(2)}>
       <div><strong>{t.name}</strong><span>{Math.round(t.distance)} m</span></div>
       {t.hp<1&&<i className={css.wound} style={{'--fill':percent(t.hp)+'%'} as CSSProperties}/>}
@@ -35,7 +37,7 @@ export function WildPanel({wild:w,hold,quiet}:{wild:WildReadout;hold:(down:boole
       {g&&<button className={css.take} data-snare-gather aria-label={'Maintenir pour cueillir '+g.name}
         onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);hold(true);}}
         onPointerUp={()=>hold(false)} onPointerCancel={()=>hold(false)} onLostPointerCapture={()=>hold(false)}
-        style={{'--fill':percent(g.progress)+'%'} as CSSProperties}><kbd>E</kbd>{g.progress?'Cueillette…':'Maintenir · Cueillir le spécimen'}</button>}
+        style={{'--fill':percent(g.progress)+'%'} as CSSProperties}><kbd>E</kbd>{g.label?'Maintenir · '+g.label:g.progress?'Cueillette…':'Maintenir · Cueillir le spécimen'}</button>}
       {w.warning&&<small>{w.warning}</small>}
     </div>}
   </>;

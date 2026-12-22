@@ -56,7 +56,7 @@ export function validFloor(log:SpaceLog,b:StarNode){
   const at=e.onFoot&&terrain.passage(e,e.underground);
   if(e.underground!==undefined&&(e.underground!==true||!at||!at.underground))return false;
   if(at&&(at.d>.91&&Math.abs(at.t)>GALLERY_WIDTH-WALL_MARGIN||at.d>galleryFront(at.local)-WALL_MARGIN))return false;
-  if(Math.abs(terrain.sample(e)+(at?at.floor:0)-e.floor)>.0001)return false;
+  if(Math.abs((e.onFoot&&!at?terrain.footing(e):terrain.sample(e))+(at?at.floor:0)-e.floor)>.0001)return false;
   return e.onFoot?!!e.ship&&clearOfGalleries(terrain,e.ship):e.phase!=='landed'||clearOfGalleries(terrain,e);
 }
 

@@ -612,6 +612,52 @@ const scenes={
       await g.pause(500);await g.shot(name);await g.context.close();
     }
   },
+  /** Cities: SPEE_QA_CITY=neon:rue:-.4,ivoire:toit:.5 … (style:view:sun). */
+  async cites(){
+    const spots={rue:{at:[0,-120],look:[0,0]},place:{at:[0,-37],look:[0,0]},toit:{at:'roof',look:[0,0]},porte:{at:[3,-430],look:[0,0]},loin:{at:[300,-1500],look:[0,0]},ciel:{at:[200,-900],look:[0,0]}};
+    for(const [style,view,sun='.45'] of (process.env.SPEE_QA_CITY||'neon:rue:-.4').split(',').map(v=>v.split(':'))){
+      const name=`cite-${style}-${view}-${+sun<0?'nuit':'jour'}`,g=await open(name,{size:[1280,720]});
+      await (view==='ciel'?skyStart(g):g.start)({...home,city:{style,sun:+sun,...spots[view]},animals:[],third:true,quality:process.env.SPEE_QA_QUALITY||'high',...view==='ciel'?{altitude:420}:{}});
+      await g.turn(0,{rue:.1,place:.12,toit:-.02,porte:.12,loin:.05,ciel:-.25}[view]);
+      await g.pause(700);await g.shot(name);
+      (report.cites??={})[name]=await g.page.evaluate(()=>({...document.querySelector('[data-city]')?.dataset,range:document.querySelector('[data-city-range]')?.dataset.cityRange}));
+      await g.context.close();
+    }
+  },
+  /** The law of the streets: a notice taken at a terminal, then a sentinel that aims, fires and falls. */
+  async citeloi(){
+    const g=await open('citeloi',{size:[1280,720]}),{page}=g,style=process.env.SPEE_QA_STYLE||'neon';page.setDefaultTimeout(60000);
+    await g.start({...home,city:{style,sun:-.4,at:[5,2.6],look:[5,8]},animals:[],third:true,quality:'high',hunt:{health:100,kits:3}});
+    await page.locator('[data-exo-action=consult]').waitFor();await g.shot('200-borne');
+    await g.key('e');await page.locator('[data-city-notice]').waitFor();await g.shot('201-avis');
+    await g.key('e');await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.cities')||'{}').contract);
+    await page.keyboard.down('s');await page.locator('[data-city-wanted]').waitFor();await g.pause(500);await page.keyboard.up('s');await g.pause(400);await g.shot('202-piste');
+    report.avis=await page.evaluate(()=>({...document.querySelector('[data-city-wanted]').dataset}));
+    await g.context.close();
+  },
+  async citecombat(){
+    const g=await open('citecombat',{size:[1280,720]}),{page}=g,style=process.env.SPEE_QA_STYLE||'neon';page.setDefaultTimeout(60000);
+    await g.start({...home,city:{style,sun:-.4,at:[0,-120],look:[0,0]},animals:[],third:true,quality:'high',hunt:{health:100,kits:3}});
+    const seen=()=>page.evaluate(()=>{const f=document.querySelector('[data-city-foe]')?.dataset;return {hp:f?+f.cityFoeHp:null,mode:f?.cityFoeMode,kind:f?.cityFoe,level:document.querySelector('[data-city]')?.dataset.cityLevel};});
+    await page.waitForFunction(()=>document.querySelector('[data-city-foe-mode=tell]'));await g.shot('203-vise');
+    let hurt=false,s=await seen();
+    for(let i=0;i<26;i++){
+      await g.key('r');await g.pause(140);if(i===1)await g.shot('204-echange');await g.pause(260);
+      const n=await seen();if(n.hp!==null&&n.hp<1&&!hurt){hurt=true;await g.shot('205-touche');}
+      if(hurt&&(n.hp===null||n.hp===1)&&s.hp<1)break;
+      s=n;
+    }
+    assert.ok(hurt,'la sentinelle est touchée');report.combat=await seen();await g.shot('206-apres');
+    await g.context.close();
+  },
+  async citetactile(){
+    const g=await open('citetactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(60000);
+    await g.start({...home,city:{style:'ivoire',sun:.45,at:[5,2.6],look:[5,8]},animals:[],quality:'eco'});
+    await page.locator('[data-exo-action=consult]').tap();await page.locator('[data-city-notice]').waitFor();await g.shot('207-avis-390');
+    await page.locator('[data-city-notice] button').tap();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.cities')||'{}').contract);
+    await g.pause(400);await g.shot('208-apres-390');report.citetactile=await g.overlaps();
+    await g.context.close();
+  },
   /** Sky, light and weather: each view stands under a real sky of the catalogue. */
   async ciel(){
     const wanted=(process.env.SPEE_QA_SKY||Object.keys(skies).join()).split(',');

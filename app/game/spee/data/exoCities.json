@@ -1,0 +1,35 @@
+{
+  "worlds": 0.34,
+  "cell": 11000, "share": 0.6, "radiusM": [270, 350], "blendM": 170, "unevenM": 150, "quietM": 60,
+  "pitchM": 46, "blockM": 32, "plazaM": 40, "edgeM": 20,
+  "signalM": 5200, "overflyM": 60000, "drawM": 9000, "peopleM": 130, "ceilingM": 40, "liftM": 130, "landM": 30,
+  "clock": {"hz": 40, "unitsPerSecond": 3600000},
+  "starts": ["Ax", "Vey", "Oru", "Kel", "Nah", "Sy", "Tho", "Qir", "Il", "Zan", "Mor", "Ez"],
+  "links": ["ara", "ith", "o", "une", "éka", "is", "ule", "ona"],
+  "ends": ["dré", "x", "vane", "th", "lis", "gar", "men", "sha", "kor", "phe"],
+  "styles": {
+    "neon":      {"name": "Mégapole néon", "note": "Tours noires, enseignes vives, circulation sur trois niveaux", "wall": "#1b2030", "trim": "#3a4258", "ground": "#1d2029", "lights": ["#ff3fa4", "#27e0ff", "#ffc24a"], "round": 0.18, "tall": 1, "signs": 1},
+    "ivoire":    {"name": "Cité d’ivoire", "note": "Flèches pâles, jardins suspendus, lumière douce", "wall": "#d8d2c4", "trim": "#a98f5c", "ground": "#8f8a80", "lights": ["#ffd98a", "#8fe6d8", "#fff3d2"], "round": 0.62, "tall": 1.12, "signs": 0.35},
+    "forge":     {"name": "Cité-fonderie", "note": "Cuivre, vapeur et fours qui ne s’éteignent jamais", "wall": "#4a3328", "trim": "#8a5a36", "ground": "#2c2622", "lights": ["#ff7a2e", "#ffc06a", "#ff4326"], "round": 0.34, "tall": 0.74, "signs": 0.55},
+    "corail":    {"name": "Cité vivante", "note": "Coques cultivées comme un récif, veinées de lumière", "wall": "#2b5a5c", "trim": "#6fb2a0", "ground": "#22383b", "lights": ["#4dffd0", "#9a7bff", "#d6ff7a"], "round": 0.86, "tall": 0.82, "signs": 0.4},
+    "prisme":    {"name": "Cité de verre", "note": "Façades de cristal qui changent avec le ciel", "wall": "#41476e", "trim": "#9ba4d8", "ground": "#2d3046", "lights": ["#b08cff", "#6ad0ff", "#ffa6e4"], "round": 0.1, "tall": 1.22, "signs": 0.6},
+    "monolithe": {"name": "Cité-forteresse", "note": "Blocs de basalte, lignes rouges, peu de fenêtres", "wall": "#26242a", "trim": "#50484a", "ground": "#1c1a1d", "lights": ["#ff3b30", "#ff8a5c", "#e8e2d8"], "round": 0.04, "tall": 0.9, "signs": 0.5}
+  },
+  "crowd": {"perBlock": 3, "walkMps": 1.25, "runMps": 5.2, "fearS": 22, "fearM": 60, "stepM": 0.55},
+  "traffic": {"count": 84, "lanes": [15, 23, 33], "speedMps": [9, 19]},
+  "alarm": {
+    "seeM": 34, "alertSeeM": 78, "nearM": 7, "halfArcDeg": 62, "perSecond": 1.15, "calmPerSecond": 0.22,
+    "hearShotM": 95, "hearBladeM": 16, "callM": 170, "forgetS": 14, "stepDownS": 13, "raiseS": 24, "maxLevel": 3, "roofM": 7
+  },
+  "foes": {
+    "garde":     {"name": "Sentinelle", "note": "Fusil à impulsion · Quittez sa ligne au signal", "hp": 78, "speed": 4.3, "calm": 1.3, "near": 11, "far": 26, "range": 46, "tell": 26, "recover": 34, "damage": 9, "bolt": 58, "body": 0.45, "tall": 1.9, "front": 1, "back": 1.5},
+    "drone":     {"name": "Drone de guet", "note": "Il voit les toits · Fragile", "hp": 44, "speed": 8.5, "calm": 3.4, "near": 12, "far": 24, "range": 44, "tell": 22, "recover": 42, "damage": 6, "bolt": 64, "body": 0.7, "tall": 0.7, "front": 1, "back": 1},
+    "executeur": {"name": "Exécuteur", "note": "Blindage de face · Frappez de dos", "hp": 270, "speed": 3.6, "calm": 0, "near": 5, "far": 18, "range": 40, "tell": 34, "recover": 46, "damage": 19, "bolt": 46, "body": 1.4, "tall": 4.4, "front": 0.4, "back": 1.7},
+    "lame":      {"name": "Lame bannie", "note": "Se rue au contact · Esquivez au signal", "hp": 190, "speed": 6.2, "calm": 0, "near": 0, "far": 6, "range": 7.5, "tell": 24, "recover": 40, "damage": 24, "bolt": 0, "body": 0.5, "tall": 2, "front": 1, "back": 1.35},
+    "tireur":    {"name": "Tireur des toits", "note": "Vise longtemps, frappe fort · Coupez sa ligne", "hp": 130, "speed": 3.4, "calm": 0, "near": 20, "far": 60, "range": 80, "tell": 50, "recover": 52, "damage": 27, "bolt": 120, "body": 0.45, "tall": 1.9, "front": 1, "back": 1.5},
+    "cuirasse":  {"name": "Seigneur cuirassé", "note": "Plaque de face, onde de choc · Tournez autour", "hp": 250, "speed": 4.1, "calm": 0, "near": 0, "far": 5, "range": 5.5, "tell": 32, "recover": 52, "damage": 30, "bolt": 0, "body": 0.8, "tall": 2.4, "front": 0.32, "back": 1.8}
+  },
+  "guards": 12, "drones": 5, "escort": 2, "wakeM": 55, "leaveM": 1400,
+  "strike": {"liftM": 2.7, "silent": 2.2, "assistDeg": 5, "assistLiftDeg": 13, "missM": 1.15},
+  "contract": {"readM": 3.2, "markM": 3, "holdTicks": 40, "kits": 1, "charge": 45, "emptyDays": 30, "register": 256}
+}

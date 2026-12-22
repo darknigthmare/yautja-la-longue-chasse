@@ -8,6 +8,7 @@ import {starLanding,type StarFlight} from './starflight';
 import {stepTraffic} from './starTraffic';
 import {CUT_RADIUS,makeTerrain,rangeTo,rotateBody,surfaceFrame,surfacePoint,travel,wrap,type ExoDig,type ExoPoint,type ExoTerrain} from './exoTerrain';
 import {ruinBlocks,ruinHere} from './exoRuins';
+import {citySky} from './exoCityPlan';
 import type {Controls} from './simulation';
 import type {SpaceLog} from './space';
 
@@ -65,6 +66,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
   const remains=()=>ruinHere({system:f.systemId,body:b.id},e,terrain);
   // Whoever built these stones, nobody digs under them.
   if((action==='bore'||action==='dig')&&!passage&&remains())return block('Vestiges sous vos pieds. Le forage reste au repos.');
+  if((action==='bore'||action==='dig')&&!passage&&terrain.builtOver(e,12))return block('Dalle de la cité sous vos pieds. Le forage reste au repos.');
   if(action==='bore'||action==='dig'&&passage){
     const changed=excavateGallery(log,terrain,action==='dig');
     if(changed&&!passage)disturbBiosphere(log,log.exoGalleries![log.exoGalleries!.length-1]);
@@ -117,6 +119,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
     return true;
   }
   if(e.altitude>LAND_HEIGHT)return block('Descendez à moins de 40 m du sol.');
+  if(terrain.builtOver(e,130))return block('Espace aérien de la cité. Posez-vous hors de ses murs.');
   if(remains())return block('Vestiges sous la zone de pose. Décalez la navette.');
   if(!clearOfGalleries(terrain,e))return block('Galerie sous la zone de pose. Décalez la navette.');
   if(log.exoDigs?.some(d=>d.body===b.id&&d.system===f.systemId&&rangeTo(e,d,b.radius).distance<6+CUT_RADIUS))
@@ -156,6 +159,9 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
       return;
     }
   }
+  // Towers rise under the hull: the pilot assistance climbs over them.
+  const clear=()=>{if(!e.onFoot&&e.phase!=='landed')e.altitude=Math.max(e.altitude,citySky(makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries).cityAt(e)));};
+  clear();
   const input=Math.min(1,Math.hypot(c.right,c.forward));
   const top=e.onFoot?(c.sprint?7.4:3.85):(c.sprint?3:1)*Math.min(45000,32+.56*e.altitude);
   e.motion=input*top;
@@ -189,6 +195,7 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
     else delete e.underground;
   }
   e.floor=ground;e.lat=next.lat;e.lon=next.lon;e.heading=wrap(e.heading+next.turn);
+  clear();
 }
 
 /** An active hunt passes its controller so that engaged animals are steered once. */
@@ -203,9 +210,11 @@ export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:Resid
 
 /** The wall under the hands: its slope (rise over run) and the bearing that climbs it. */
 export function wallAt(e:ExoPoint,terrain:ExoTerrain){
-  const m=relief.climb.reachM,at=(bearing:number)=>terrain.sample(travel(e,bearing,m,terrain.radius));
+  const m=relief.climb.reachM,at=(bearing:number)=>terrain.footing(travel(e,bearing,m,terrain.radius));
   const north=(at(0)-at(pi))/(2*m),east=(at(pi/2)-at(-pi/2))/(2*m);
-  return {slope:Math.hypot(north,east),bearing:Math.atan2(east,north),steep:Math.hypot(north,east)>relief.climb.walkSlope};
+  const slope=Math.hypot(north,east),bearing=Math.atan2(east,north),{walkSlope}=relief.climb;
+  // At the edge of a drop the ground falls but nothing rises: one stands there, one does not cling.
+  return {slope,bearing,steep:slope>walkSlope&&at(bearing)-terrain.footing(e)>.5*walkSlope*m};
 }
 /** The relief of a world can gain detail between two versions of the game. The saved height follows
  * the ground at load; every other field still has to pass the strict checks. */
@@ -214,7 +223,7 @@ export function resettleExo(log:SpaceLog){
     const e=log.exo,f=log.interstellar,b=f&&starLanding(f);
     if(!e||!b||b.id!==e.body||!Number.isFinite(e.floor)||!Number.isFinite(e.lat)||!Number.isFinite(e.lon))return;
     const terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries),at=e.onFoot&&terrain.passage(e,e.underground);
-    const floor=terrain.sample(e)+(at?at.floor:0);
+    const floor=(e.onFoot&&!at?terrain.footing(e):terrain.sample(e))+(at?at.floor:0);
     if(Number.isFinite(floor))e.floor=floor;
   }catch{/* A damaged record is left as it is: validation refuses it. */}
 }

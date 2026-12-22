@@ -5,6 +5,8 @@ import {lineageBody} from '../../app/game/spee/exoBodies';
 import {peopleHome} from '../../app/game/spee/exoPeoples';
 import {landmarkBody} from '../../app/game/spee/ExoLandmarkView';
 import {landmarkTuning, type LandmarkKind} from '../../app/game/spee/exoLandmarks';
+import {citizens, machines} from '../../app/game/spee/ExoCityView';
+import type {CityStyle} from '../../app/game/spee/exoCityPlan';
 import {livingMaterial, livingShade, LIVE_SLOTS} from '../../app/game/spee/exoLiving';
 
 const size = 256, noise = new Uint8Array(size * size * 4);
@@ -26,6 +28,13 @@ function landmark(id: string) {
   const [, kind, form] = id.split('/'), biome = landmarkTuning.biomes[kind === 'lanternes' || kind === 'ronces' || kind === 'ilots' ? 'jungle' : kind === 'geode' ? 'ice' : 'desert'];
   return {id, name: kind, note: form, kingdom: 'plant', pattern: 0, hues: [biome.rock, biome.live, biome.glow], sculpt: (d: number) => landmarkBody(kind as LandmarkKind, +form, biome, d)} as unknown as Lineage & {sculpt(d: number): T.BufferGeometry};
 }
+/** The law of a city and its passers-by: `cite/<style>/<seed>/<role>`. */
+function townsman(id: string) {
+  const [, style, seed, role] = id.split('/');
+  if (role in machines) return {id, name: role, note: style, kingdom: 'plant', pattern: 0, hues: ['#6d7078', '#6d7078', '#ff3a22'], sculpt: machines[role as keyof typeof machines]} as unknown as Lineage;
+  return {...citizens({style: style as CityStyle, seed: +seed})[role], id, name: role, note: style};
+}
+const town = ['neon/11', 'ivoire/42', 'forge/7'].flatMap(c => ['c0', 'c1', 'c2', 'garde', 'lame', 'tireur', 'cuirasse', 'drone', 'trunk', 'shank'].map(r => 'cite/' + c + '/' + r));
 type Pose = {gait?: number[]; mood?: number[]; yaw?: number; detail?: number; zoom?: number; high?: number; home?: boolean};
 function draw(l: Lineage, [x, y, w, h]: number[], {gait = [1.1, .5, .05, .1], mood = [0, 0, .3, .6], yaw = .72, detail = 1, zoom = 1, high = .3, home}: Pose) {
   const started = performance.now(), g = home && l.kingdom === 'people' ? peopleHome(l, detail) : 'sculpt' in l ? (l as ReturnType<typeof landmark>).sculpt(detail) : lineageBody(l, detail), took = performance.now() - started, mesh = new T.InstancedMesh(g, !home && (l.kingdom === 'beast' || l.kingdom === 'people') ? closed : open, 1);
@@ -46,10 +55,10 @@ function draw(l: Lineage, [x, y, w, h]: number[], {gait = [1.1, .5, .05, .1], mo
   return {id: l.id, name: l.name, note: l.note, triangles, took: Math.round(took * 10) / 10};
 }
 Object.assign(window, {
-  ids: (k: keyof ReturnType<typeof lineages> | 'landmark') => k === 'landmark' ? marks : lineages()[k].map(l => l.id), individual,
+  ids: (k: keyof ReturnType<typeof lineages> | 'landmark' | 'city') => k === 'landmark' ? marks : k === 'city' ? town : lineages()[k].map(l => l.id), individual,
   sheet(ids: string[], columns: number, cell: number, pose: Pose = {}) {
     const rows = Math.ceil(ids.length / columns), w = columns * cell, h = rows * Math.round(cell * .8), ch = Math.round(cell * .8);
     renderer.setPixelRatio(1); renderer.setSize(w, h); document.body.style.margin = '0';
-    return ids.map((id, i) => draw(id.startsWith('repere/') ? landmark(id) : lineage(id)!, [i % columns * cell, h - (Math.floor(i / columns) + 1) * ch, cell, ch], pose));
+    return ids.map((id, i) => draw(id.startsWith('repere/') ? landmark(id) : id.startsWith('cite/') ? townsman(id) : lineage(id)!, [i % columns * cell, h - (Math.floor(i / columns) + 1) * ch, cell, ch], pose));
   },
 });

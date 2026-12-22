@@ -16,6 +16,9 @@ import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../.
 import {banishedIn} from '../../app/game/spee/starDuel';
 import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
 import {NATURALIST_KEY,hamletsNear,newNaturalist,snaresNear} from '../../app/game/spee/exoNaturalist';
+import {hasCities,type City} from '../../app/game/spee/exoCityPlan';
+import {cityGround} from '../../app/game/spee/exoCitySession';
+import {CITY_KEY} from '../../app/game/spee/exoCityRules';
 import {identityOf} from '../../app/game/spee/exoIdentity';
 import {titanBuild} from '../../app/game/spee/exoTitans';
 import {TITAN_KEY,newTitanRegister,onTitan,titanOf,titansNear,wakeTitan} from '../../app/game/spee/exoTitanRules';
@@ -24,7 +27,7 @@ import {ecologyOf,lineage,type Snare} from '../../app/game/spee/exoLineages';
 import {GEAR_KEY,newGearRegister,veinsNear,type GearRegister} from '../../app/game/spee/exoGear';
 import {CALLS_KEY,newCallRegister,type CallKind} from '../../app/game/spee/exoCalls';
 import {plotIndex,regionKey,regionOf} from '../../app/game/spee/habitatCells';
-import {exoNiche,exoProtection,type ExoProtection,type Niche} from '../../app/game/spee/exoBestiary';
+import {exoHuntBody,exoNiche,exoProtection,type ExoProtection,type Niche} from '../../app/game/spee/exoBestiary';
 import {newExoHuntState,encodeExoHuntState,EXO_HUNT_KEY} from '../../app/game/spee/exoHuntState';
 import {exoHonorValue,exoResidentId,type ExoTake} from '../../app/game/spee/exoTrophies';
 import {exoSpecies} from '../../app/game/spee/exoBestiary';
@@ -34,7 +37,9 @@ type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protecti
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
 type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** One of the signatures of exoIdentity. */own?:string};
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
-type Stage={nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+/** A real city of this style. `at` and `look`: metres of its plan, or 'roof' for the nearest tall terrace. */
+type CityStage={style?:string;sun:number;at:[number,number]|'roof';look?:[number,number]};
+type Stage={city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -66,8 +71,30 @@ function skyPlace({biome,sun,cover,fall,west,settled,titan,own}:Sky){
   if(best.miss>.7)throw Error('Aucun ciel '+JSON.stringify({biome,sun,cover,fall,best}));
   return best;
 }
+function cityPlace({style,sun}:CityStage){
+  for(const {id} of STAR_SYSTEMS){
+    const system=starSystem(id)!,bodies=system.bodies.filter(b=>b.kind==='planet'||b.kind==='moon');
+    for(const [body,b] of bodies.entries()){
+      if(!hasCities(b)||!exoHuntBody({system:id,body:b.id}))continue;
+      const ground=makeTerrain(b,[],id);
+      for(let k=0;k<24;k++){
+        const c=ground.cities.near(mul(surfaceFrame({lat:-50+k*4.3,lon:k*31-170}).up,b.radius),40000).map(n=>n.city).find(c=>!style||c.style===style);
+        if(!c)continue;
+        // The hour is free: wait for the wanted height of the star.
+        let best={miss:9,time:0};
+        for(let i=0;i<240;i++){
+          const time=5e6+i*1800,at=stellarPositions(system,time),star=at.get(system.suns[0].id)!,q=at.get(b.id)!,ray=rotateBody({x:star.x-q.x,y:star.y-q.y,z:star.z-q.z},b,time,true),up=surfaceFrame(c).up;
+          const miss=Math.abs((ray.x*up.x+ray.y*up.y+ray.z*up.z)/Math.hypot(ray.x,ray.y,ray.z)-sun)+.15*exoWeather(b,c,time).cover;
+          if(miss<best.miss)best={miss,time};
+        }
+        if(best.miss<.3){const p=travel(c,2,c.radius+900,b.radius);return {c,place:{system:id,body,lat:p.lat,lon:p.lon,heading:0,time:best.time}};}
+      }
+    }
+  }
+  throw Error('Aucune cité '+style);
+}
 async function stage(o:Stage){
-  const place=o.sky&&skyPlace(o.sky);
+  const town=o.city&&cityPlace(o.city),place=town?town.place:o.sky&&skyPlace(o.sky);
   if(place)Object.assign(o,place);
   if(o.quality)localStorage.setItem('yautja.spee.visual-v1',o.quality);
   const s=createSpeeState();s.siteId=MONACO.id;s.realtime=true;
@@ -76,7 +103,7 @@ async function stage(o:Stage){
   if(!departSystem(log,o.system,jd))throw Error('Départ refusé');
   const f=log.interstellar!;
   stepStarflight(f,idle,f.leg!.duration);
-  const planets=starSystem(o.system)!.bodies.filter(b=>b.kind==='planet'||o.sky?.own&&b.kind==='moon'),body=planets[o.body??0];
+  const planets=starSystem(o.system)!.bodies.filter(b=>b.kind==='planet'||(o.sky?.own||o.city)&&b.kind==='moon'),body=planets[o.body??0];
   if(f.anchor!==body.id){
     if(!starTarget(f,body.id)||!starCommand(f,'jump'))throw Error('Cible refusée');
     stepStarflight(f,idle,f.leg!.duration);
@@ -178,9 +205,19 @@ async function stage(o:Stage){
   // Clear ground around the hunter: only the staged residents remain in reach.
   const biosphere=log.biosphere!;
   for(const h of biosphere.regions)h.animals=[];
+  let spot:[number,number]=[0,0];
+  if(town&&o.city){
+    localStorage.removeItem(CITY_KEY);
+    const {c}=town,near=(l:City['lots'][number])=>Math.hypot(l.x-70,l.z-70),at=o.city.at;
+    const roof=c.lots.filter(l=>l.parts[0]?.h>9&&l.parts[0].h<24&&!l.parts[0].round).sort((a,b)=>near(a)-near(b))[0];
+    spot=typeof at==='string'?[roof.x-roof.parts[0].w+1.2,roof.z-roof.parts[0].d+1.2]:at;
+    const p=cityGround(c,...spot,body.radius),l=cityGround(c,...(o.city.look??[0,0] as [number,number]),body.radius);
+    Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=rangeTo(e,l,body.radius).bearing;
+  }
   // A ship 26 m behind leaves the whole view to the encounter.
   e.ship={...travel(e,e.heading+Math.PI,26,body.radius),heading:e.heading};delete (e.ship as {turn?:number}).turn;
-  e.floor=makeTerrain(body,log.exoDigs,o.system,log.exoGalleries).sample(e);
+  if(town){const a=Math.hypot(...spot)||1,out=town.c.radius+60;const q=cityGround(town.c,spot[0]/a*out,(spot[1]||1)/a*out,body.radius);e.ship={lat:q.lat,lon:q.lon,heading:0};}
+  e.floor=makeTerrain(body,log.exoDigs,o.system,log.exoGalleries).footing(e);
   o.animals.forEach((animal,index)=>{
     const p=travel(e,e.heading+animal.bearing,animal.distance,body.radius),pos=mul(surfaceFrame(p).up,body.radius);
     const cell=regionOf(pos),plot=plotIndex(pos),home={lat:p.lat,lon:p.lon};

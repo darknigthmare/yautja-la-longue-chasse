@@ -16,20 +16,23 @@ export function peopleBody(l: People, detail = 1) {
   // Legs.
   // A long garment hangs clear of the knees.
   const loose = l.garment === 0 || l.garment === 2 || l.garment === 5;
+  // City dress covers the legs too: a fitted suit, or the plates of a guard.
+  const fitted = l.garment > 5, sleeve = fitted ? dark.clone().lerp(cloth, l.garment === 7 ? .35 : .7) : skin;
   for (const e of [-1, 1]) {
-    const at: V = [e * wide * .5, hip - .02, 0], rig: Rig = {kind: RIG.leg, at, phase: e > 0 ? Math.PI : 0, power: l.garment === 1 || l.garment === 4 ? .85 : l.garment === 3 ? .5 : .3}, x = e * wide * .56, r = .082 * build;
+    const at: V = [e * wide * .5, hip - .02, 0], rig: Rig = {kind: RIG.leg, at, phase: e > 0 ? Math.PI : 0, power: l.garment === 1 || l.garment === 4 ? .85 : l.garment === 3 ? .5 : fitted ? .8 : .3}, x = e * wide * .56, r = .082 * build;
     const path: V[] = l.digitigrade ? [at, [x, hip * .58, loose ? -.05 : -.15], [x, hip * .27, loose ? .09 : .13], [x, .07, -.02]] : [at, [x, hip * .52, -.025], [x, hip * .25, .025], [x, .06, .02]];
-    m.tube(path, [[0, r * 1.1], [.2, r * 1.12], [.46, r * .72], [.58, r * .78], [.85, r * .46], [1, r * .56]], {sides: 11, steps: 15, up: [0, 0, -1], paint: skin, hollow: t => .84 - .2 * t, rig});
-    m.ball([x, .045, -.05], [r * .72, .045, r * 1.6], {sides: 9, steps: 6, paint: l.garment === 1 || l.garment === 3 ? dark : skin, coat: l.garment === 1 || l.garment === 3 ? COAT.cloth : COAT.skin, hollow: () => .66, rig: rigid(rig)});
+    m.tube(path, [[0, r * 1.1], [.2, r * 1.12], [.46, r * .72], [.58, r * .78], [.85, r * .46], [1, r * .56]], {sides: 11, steps: 15, up: [0, 0, -1], paint: sleeve, coat: fitted ? COAT.cloth : COAT.skin, hollow: t => .84 - .2 * t, rig});
+    m.ball([x, .045, -.05], [r * .72, .045, r * 1.6], {sides: 9, steps: 6, paint: l.garment === 1 || l.garment === 3 || fitted ? dark : skin, coat: l.garment === 1 || l.garment === 3 || fitted ? COAT.cloth : COAT.skin, hollow: () => .66, rig: rigid(rig)});
     for (let i = -1; i < 2; i++) m.spike([x + i * .035, .04, -.13], [x + i * .055, .012, -.215], .02, {paint: bone, rig: rigid(rig), sides: 5});
-    if (l.garment !== 4) for (let i = 0; i < 4; i++) m.tube([[x, hip * (.33 - .045 * i) - .012, .1 * (l.digitigrade ? 1 : .1) - .004 * i], [x, hip * (.33 - .045 * i) + .012, .1 * (l.digitigrade ? 1 : .1)]], [[0, r * .72], [1, r * .74]], {sides: 9, steps: 2, paint: i % 2 ? dark : cloth, coat: COAT.cloth, rig: {...rig, weight: () => .68}});
+    if (fitted) m.tube([[x * 1.02 + e * r * .8, hip * .9, 0], [x + e * r * .75, hip * .5, -.02], [x + e * r * .5, hip * .16, .02]], [[0, .008], [1, .006]], {sides: 4, steps: 8, paint: accent, coat: COAT.flesh, glow: 1.2, rig});
+    else if (l.garment !== 4) for (let i = 0; i < 4; i++) m.tube([[x, hip * (.33 - .045 * i) - .012, .1 * (l.digitigrade ? 1 : .1) - .004 * i], [x, hip * (.33 - .045 * i) + .012, .1 * (l.digitigrade ? 1 : .1)]], [[0, r * .72], [1, r * .74]], {sides: 9, steps: 2, paint: i % 2 ? dark : cloth, coat: COAT.cloth, rig: {...rig, weight: () => .68}});
   }
   // Arms. A second pair sits lower, slighter.
   let hand: V = [0, 0, 0], grip: Rig = {kind: RIG.arm};
   for (let k = 0; k < l.arms / 2; k++) for (const e of [-1, 1]) {
     const y = chest + .06 - .2 * k, q = 1 - .16 * k, at: V = [e * wide * (1.02 - .1 * k), y, .01], rig: Rig = {kind: RIG.arm, at, phase: (e > 0 ? 0 : Math.PI) + k * .8, power: .7 - .3 * k}, r = .054 * build * q;
     const end: V = [e * (wide * 1.28 + .05), y - .6 * tall * q, -.14 - .12 * k];
-    m.tube([at, [e * (wide * 1.24 + .03), y - .27 * tall * q, .045], end], [[0, r * 1.25], [.2, r * 1.2], [.46, r * .74], [.62, r * .86], [1, r * .48]], {sides: 10, steps: 12, up: [0, 0, -1], paint: skin, hollow: t => .86 - .14 * t, rig});
+    m.tube([at, [e * (wide * 1.24 + .03), y - .27 * tall * q, .045], end], [[0, r * 1.25], [.2, r * 1.2], [.46, r * .74], [.62, r * .86], [1, r * .48]], {sides: 10, steps: 12, up: [0, 0, -1], paint: sleeve, coat: fitted ? COAT.cloth : COAT.skin, hollow: t => .86 - .14 * t, rig});
     for (let i = 0; i < 4; i++) {
       const s = (i - 1.5) * .02, far: V = [end[0] + s * 1.5, end[1] - .1, end[2] - .035];
       m.tube([[end[0] + s * .7, end[1] + .015, end[2]], [end[0] + s * 1.5, end[1] - .055, end[2] - .02], far], [[0, .015], [.6, .012], [1, .006]], {sides: 5, steps: 3, paint: skin, rig: rigid(rig)});
@@ -56,6 +59,21 @@ export function peopleBody(l: People, detail = 1) {
     }
     if (k === 3) { shirt(hip + .06, chest + .12, 1.05, dark); hem(hip + .12, .58 * tall, wide * .96, .3, 8); for (let r = 0; r < 5; r++) for (let i = 0; i < 6; i++) { const a = (i - 2.5) * .46 + (r % 2) * .2, w = wide * (1.12 - .05 * Math.abs(r - 1.5)), y = chest + .06 - r * .078; m.ball([Math.sin(a) * w, y, -Math.cos(a) * .145 * build], [.045, .052, .016], {sides: 7, steps: 4, paint: r % 2 ? metal : bone, coat: COAT.shell}); } belt(hip + .12); }
     if (k === 4) { belt(hip + .06); hem(hip + .06, .6 * tall, wide * .96, .16, 5); m.leaf([0, hip + .05, -.14 * build], [0, -1, -.05], [0, 0, -1], .56 * tall, .11, {paint: (t: number) => t > .85 ? metal : cloth, coat: COAT.cloth, fall: 0, fold: .05, wide: () => 1, rows: 6, both: true, rig: {...sway, power: .3}}); for (const e of [-1, 1]) m.tube([[e * wide * .75, chest + .13, .02], [e * wide * .5, chest - .1, -.15 * build], [e * wide * .55, hip + .08, -.11]], [[0, .028, .01], [1, .028, .01]], {sides: 6, steps: 8, up: [0, 0, -1], paint: dark, coat: COAT.cloth}); }
+    if (k === 6) {
+      shirt(hip - .04, chest + .14, 1.05, cloth); belt(hip + .1, 1);
+      for (const e of [-1, 1]) m.tube([[e * wide * .3, chest + .13, -.05], [e * wide * .72, chest - .06, -.15 * build], [e * wide * .5, hip + .1, -.135 * build]], [[0, .008], [1, .008]], {sides: 4, steps: 9, paint: accent, coat: COAT.flesh, glow: 1.3});
+      m.tube([[0, chest + .12, .03], [0, neck + .02, .02]], [[0, wide * .62, .12], [1, .085, .085]], {sides: 16, steps: 4, up: [0, 0, 1], paint: dark, coat: COAT.shell}); hem(hip + .1, .7 * tall, wide * .9, .3, 5, 1);
+    }
+    if (k === 7) {
+      const plate = cloth.clone().lerp(new T.Color(0x9aa0a8), .5), rigHead: Rig = {kind: RIG.head, weight: () => 1};
+      shirt(hip - .02, chest + .15, 1.16, dark, COAT.shell); belt(hip + .09, 1.1);
+      m.ball([0, chest - .04, -.075], [wide * .98, .19, .13 * build], {sides: 16, steps: 10, paint: plate, coat: COAT.shell}); m.ball([0, chest - .03, .15], [wide * .7, .22, .1], {sides: 12, steps: 8, paint: dark, coat: COAT.shell});
+      m.ball([0, chest - .02, -.075 - .13 * build], [.05, .012, .012], {sides: 8, steps: 4, paint: accent, coat: COAT.flesh, glow: 1.6});
+      for (const e of [-1, 1]) { m.ball([e * wide * 1.12, chest + .1, .01], [.105 * build, .075, .115], {sides: 12, steps: 8, paint: plate, coat: COAT.shell}); m.ball([e * wide * .56, hip * .52, -.06], [.07, .085, .05], {sides: 9, steps: 6, paint: plate, coat: COAT.shell}); }
+      // A closed helmet: one band of light instead of a face.
+      m.ball([0, head + .035, -.012], [.142, .178, .158], {sides: 20, steps: 14, paint: plate, coat: COAT.shell, rig: rigHead, shape: d => 1 - .1 * Math.max(0, -d.y) + .07 * bump(d.y, .35, .2) * Math.max(0, -d.z)});
+      m.tube([[-.115, head + .045, -.1], [0, head + .035, -.182], [.115, head + .045, -.1]], [[0, .014, .02], [.5, .016, .026], [1, .014, .02]], {sides: 6, steps: 9, up: [0, 1, 0], paint: accent, coat: COAT.flesh, glow: 1.7, rig: rigHead});
+    }
     if (k === 5) { hem(chest + .06, .34 * tall, wide * 1.1, .36, 10); m.tube([[-wide * 1.0, chest + .02, .1], [-wide * .3, chest + .05, -.15 * build], [wide * .75, chest + .16, -.02], [wide * .6, chest + .02, .14]], [[0, .06, .03], [.5, .085, .035], [1, .05, .03]], {sides: 9, steps: 14, up: [0, 0, -1], paint: cloth.clone().lerp(accent, .2), coat: COAT.cloth, shape: (_, a) => 1 + .2 * Math.cos(a * 5)}); m.ball([wide * .72, chest + .15, -.06], [.045, .045, .03], {sides: 9, steps: 5, paint: metal, coat: COAT.shell}); }
   }
   function face() {
@@ -83,7 +101,7 @@ export function peopleBody(l: People, detail = 1) {
     if (k < 5 && k !== 3) m.tube([at(-.034, -.066, .087), at(0, -.063, .102), at(.034, -.066, .087)], [[0, .003], [.5, .006], [1, .003]], {sides: 5, steps: 5, paint: black, rig});
   }
   function crest() {
-    if (l.garment === 2) return;
+    if (l.garment === 2 || l.garment === 7) return;
     const rig: Rig = {kind: RIG.head, weight: () => 1}, y = head, top = .15 + (l.head === 0 ? .03 : 0), blend = (t: number) => skin.clone().lerp(accent, .62 * t);
     if (l.crest === 0) for (let i = 0; i < 7; i++) { const a = (i / 6) * 2 - .55; m.spike([0, y + .03 + Math.cos(a) * top * .8, Math.sin(a) * .1], [0, y + .03 + Math.cos(a) * (top + .1), Math.sin(a) * .2 + .02], .026, {paint: blend(.4), coat: COAT.horn, rig}); }
     if (l.crest === 1) for (let i = 0; i < 18; i++) { const a = (i / 17 - .5) * 4.1, long = .3 + .16 * ((i * .618) % 1); m.tube([[Math.sin(a) * .088, y + .09 + .02 * Math.cos(a), Math.cos(a) * .07], [Math.sin(a) * .135, y - .02, .06 + Math.cos(a) * .09], [Math.sin(a) * .15, y - long, .08 + Math.cos(a) * .07]], [[0, .015], [.8, .012], [1, .005]], {sides: 6, steps: 7, paint: (t: number) => t > .82 ? metal : skin.clone().multiplyScalar(.55), rig}); }
@@ -97,6 +115,9 @@ export function peopleBody(l: People, detail = 1) {
     if (l.tool === 1) { m.tube([[x, y - .06, z - .05], [x, y - .06, z - .3]], [[0, .015], [1, .015]], {sides: 6, steps: 2, paint: wood, coat: COAT.bark, rig}); m.spike([x, y - .06, z - .29], [x, y - .26, z - .42], .035, {paint: metal, bend: [0, .02, -.14], coat: COAT.shell, rig}); }
     if (l.tool === 2) m.turned([x + .02, y - .34, z], [[.02, 0], [.1, .01], [.13, .1], [.145, .2], [.13, .2], [.1, .05]], {sides: 14, paint: (t, a) => Math.sin(a * 14) * Math.sin(t * 24) > 0 ? wood : dark, coat: COAT.cloth, rig});
     if (l.tool === 4) { m.tube([[x, y - .05, z], [x, y - .2, z]], [[0, .004], [1, .004]], {sides: 4, steps: 2, paint: metal, coat: COAT.shell, rig}); m.ball([x, y - .27, z], [.055, .075, .055], {sides: 9, steps: 7, paint: new T.Color(0xffc56a), coat: COAT.flesh, glow: 1.5, rig}); for (const e of [-1, 1]) m.ball([x, y - .27 + e * .075, z], [.045, .014, .045], {sides: 8, steps: 3, paint: metal, coat: COAT.shell, rig}); }
+    // A pulse rifle, held low; a blade of light for those who fight close.
+    if (l.tool === 6) { m.tube([[x - .02, y - .03, z + .2], [x - .03, y - .02, z - .12], [x - .04, y, z - .62]], [[0, .035, .06], [.4, .045, .065], [1, .018, .022]], {sides: 7, steps: 8, paint: dark, coat: COAT.shell, rig}); m.ball([x - .03, y + .05, z - .12], [.02, .03, .1], {sides: 7, steps: 5, paint: metal, coat: COAT.shell, rig}); m.ball([x - .04, y, z - .63], [.018, .018, .03], {sides: 7, steps: 4, paint: accent, coat: COAT.flesh, glow: 1.6, rig}); }
+    if (l.tool === 7) { m.tube([[x, y - .05, z + .06], [x, y - .05, z - .14]], [[0, .022], [1, .024]], {sides: 7, steps: 3, paint: dark, coat: COAT.shell, rig}); m.tube([[x, y - .05, z - .14], [x, y + .06, z - .7], [x, y + .22, z - 1.12]], [[0, .012, .034], [.7, .01, .03], [1, .002, .004]], {sides: 6, steps: 9, paint: accent, coat: COAT.flesh, glow: 1.4, rig}); }
     if (l.tool === 5) m.tube([[x + .02, .04, z - .02], [x, 1.3, z - .03], [x - .04, 2.45 * tall, z + .02]], [[0, .014], [1, .011]], {sides: 6, steps: 7, up: [0, 0, 1], paint: wood, coat: COAT.bark});
   }
 }

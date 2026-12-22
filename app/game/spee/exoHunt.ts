@@ -125,7 +125,7 @@ function prepare(frame: Frame, body: StarNode, old: ExoHunt) {
       const id = exoResidentId(h, resident.seed);
       if (!(resident.energy > 0) || dead.has(id)) continue;
       const index = h.animals.push(resident) - 1;
-      if (!(resident.age >= MATURITY) || rangeTo(e, resident, body.radius).distance > SENSE_RANGE) continue;
+      if (!(resident.age >= MATURITY) || rangeTo(e, resident, body.radius).distance > SENSE_RANGE || frame.terrain.builtOver(resident)) continue;
       const niche = exoNiche(world, resident);
       const card = cards.get(niche) ?? exoSpecies(world, niche)!;
       cards.set(niche, card);

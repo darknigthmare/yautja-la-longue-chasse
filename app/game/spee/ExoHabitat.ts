@@ -17,6 +17,8 @@ import {LivingPools,WildLife,dress,type LivePose} from './ExoLife';
 import {ecologyOf,plantAt,type Ecology,type Plant as Growth} from './exoLineages';
 import {hamletsNear,naturalistTuning} from './exoNaturalist';
 import type {WildScene} from './exoWildSession';
+import type {CityView} from './ExoCityView';
+import {cityLocal} from './exoCityPlan';
 import tuning from './data/exoHuntTuning.json';
 import vision from './data/exoVisionTuning.json';
 import {heatContrast,printLeft} from './exoVision';
@@ -105,6 +107,8 @@ export class ExoHabitat{
   }
   /** Nothing grows through the paved ground of a ruin. */
   clearings:readonly ExoClearing[]=[];
+  /** The city in sight draws its people with the living things of its world. */
+  cities?:CityView;
   private cleared='';
   /** The scene casts real shadows: keep close growth behind the eye, drop the painted discs. */
   cast=false;
@@ -119,7 +123,7 @@ export class ExoHabitat{
   private load(chart:ExoChart,body:StarNode,world:ExoWorld){
     this.chart=chart;this.revision++;
     const {centre,terrain}=chart;
-    const bare=this.clearings.map(p=>({...chart.position(p),r:(p.clear??16)+1}));
+    const bare=this.clearings.filter(p=>(p.clear??16)<200).map(p=>({...chart.position(p),r:(p.clear??16)+1}));
     const life=this.settle(world,body);
     this.plants=[];
     const own=identityOf(body),{density,size:lofty}=own.plants,lush=['jungle','fungal','swamp'].includes(body.biome)||density>.8;
@@ -131,6 +135,9 @@ export class ExoHabitat{
     for(const {position,seed} of habitatSites(centre,terrain.radius,terrain.seed)){
       const {x,y,z}=position;
       if(seed>=.038&&(seed<.2||seed*53.7%1<density)&&Math.abs(terrain.stream(x,y,z))>1.3&&!terrain.cut(x,y,z)&&!terrain.opening?.(x,y,z)&&this.plants.length<1600){
+        // In a city, only the gardens are planted.
+        const town=terrain.cities.at(x,y,z);
+        if(town){const q=cityLocal(town,position);if(Math.hypot(q.x,q.z)<town.radius+3&&!town.lots.some(l=>l.kind==='jardin'&&Math.max(Math.abs(q.x-l.x),Math.abs(q.z-l.z))<14))continue;}
         const p=chart.project(position,terrain.base(x,y,z));
         if(bare.some(c=>(c.x-p.x)**2+(c.z-p.z)**2<c.r**2))continue;
         const patch=Math.floor(spatialHash(Math.floor(x/26),Math.floor(y/26),Math.floor(z/26),7141)*1e6);
@@ -286,6 +293,7 @@ export class ExoHabitat{
     // motion and interactions have already advanced on the fixed clock.
     const up=surfaceFrame(entity).up,r=chart.terrain.radius,c=chart.centre;
     if((up.x*r-c.x)**2+(up.y*r-c.y)**2+(up.z*r-c.z)**2>206**2)return;
+    if(chart.terrain.builtOver(entity))return;
     const g=residentPose(entity,fraction),alarm=entity.activity==='flee';
     const {age,activity}=entity,session=this.hunted?.session;
     const p=chart.position(g);
@@ -383,6 +391,7 @@ export class ExoHabitat{
     }
     this.ambient(chart,time);
     this.wilds.update(wild,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief'});
+    this.cities?.people(wild?.city,this.living,{visibility:this.visibility,time,reach:this.lean?leanDetail:detail});
     this.landmarks.update(world,e,body,chart,this.visibility,this.lean);
     this.titans.update(wild?.titans,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief',dust:tints[1]});
     if(hunted){this.fallen(chart,camera.position,time);this.blood(chart);this.prints(chart);}

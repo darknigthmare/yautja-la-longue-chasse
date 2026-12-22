@@ -55,6 +55,7 @@ export function campSite({world, terrain, at, ship, digs}: Ground): (ExoPoint & 
   const near = (q: ExoPoint, m: number) => rangeTo(site, q, terrain.radius).distance < m;
   if (ship && near(ship, kit.shipM)) return 'Trop près de la navette pour un camp';
   if (ruinsNear(world, site, kit.quietM, terrain).length) return 'Personne ne campe parmi les stèles';
+  if (terrain.builtOver(site, 20)) return 'Une cité veille ici · Campez hors de ses murs';
   if (digs.some(d => near(d, kit.holeM)) || terrain.passages.some(g => g.distance(site) < kit.holeM)) return 'Sol creusé · Cherchez un terrain ferme';
   if (roughness(site, terrain, 3) > kit.slopeM) return 'Terrain trop pentu pour l’abri';
   return site;
@@ -77,7 +78,7 @@ export function fireIn(w: ExoWorld, x: number, y: number, z: number, span: numbe
     const onto = mul(at, terrain.radius / Math.hypot(at.x, at.y, at.z)), p = surfacePoint(onto);
     // The projection must stay in its own cell, or a neighbour could claim the same ground.
     if (Math.floor(onto.x / CELL) === x && Math.floor(onto.y / CELL) === y && Math.floor(onto.z / CELL) === z &&
-        !ruinsNear(w, p, fires.quietM, terrain).length && roughness(p, terrain, 3.5, true) <= fires.slopeM)
+        !ruinsNear(w, p, fires.quietM, terrain).length && !terrain.builtOver(p, 60) && roughness(p, terrain, 3.5, true) <= fires.slopeM)
       fire = {...p, id, span, heading: (2 * roll(4) - 1) * Math.PI, who: people[Math.floor(roll(5) * people.length)]};
   }
   memory.set(key, fire);

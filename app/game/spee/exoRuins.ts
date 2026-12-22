@@ -45,7 +45,7 @@ function survey(w: ExoWorld, c: RuinCell, terrain: ExoTerrain): RuinSite | null 
   const relief = (q: ExoPoint) => { const v = mul(surfaceFrame(q).up, terrain.radius); return terrain.base(v.x, v.y, v.z); };
   const p = surfacePoint(onto), heights = [relief(p)];
   for (let i = 0; i < 12; i++) heights.push(relief(travel(p, i * Math.PI / 6, i % 2 ? RUIN_RADIUS : 7, terrain.radius)));
-  if (Math.max(...heights) - Math.min(...heights) > data.slope) return null;
+  if (Math.max(...heights) - Math.min(...heights) > data.slope || terrain.builtOver(p, data.quiet)) return null;
   return {...p, ...c, kind: (['circle', 'sanctuary', 'gate'] as const)[Math.floor(roll(4) * 3)], heading: (2 * roll(5) - 1) * Math.PI, seed: roll(6)};
 }
 

@@ -98,7 +98,7 @@ export class ExoTitanSession {
     const settle = (at: ExoPoint) => {
       const ship = e.ship, d = ship && rangeTo(ship, at, radius), q = d && d.distance < climbing.shipM ? travel(ship, d.bearing, climbing.shipM, radius) : at;
       e.lat = q.lat; e.lon = q.lon; e.motion = 0;
-      e.floor = makeTerrain(exoHuntBody(p.world)!, log.exoDigs, p.world.system, log.exoGalleries).sample(e);
+      e.floor = makeTerrain(exoHuntBody(p.world)!, log.exoDigs, p.world.system, log.exoGalleries).footing(e);
     };
     for (let i = 0; i < ticks && this.aloft; i++) {
       if (this.drop) {

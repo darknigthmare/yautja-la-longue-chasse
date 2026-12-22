@@ -13,6 +13,7 @@ import {ExoCampView} from './ExoCampView';
 import {ExoCombatView} from './ExoCombatView';
 import {ExoRuinView} from './ExoRuinView';
 import {ExoVeinView} from './ExoVeinView';
+import {CityView} from './ExoCityView';
 import {makeTerrain,rangeTo,travel,type ExoTerrain} from './exoTerrain';
 import {drillSite,surfaceOrbit,type ExoSurface,wallAt} from './exoSurface';
 import {ExoAtmosphere} from './ExoAtmosphere';
@@ -68,6 +69,7 @@ export class ExoView{
   private readonly ruins:ExoRuinView;
   private readonly veins=new ExoVeinView();
   private readonly camps=new ExoCampView();
+  private readonly cities=new CityView();
   private readonly tone=new T.Color();
   private readonly jolt=new T.Vector3();
   private readonly fog=new T.FogExp2(0x87ceeb,.001);
@@ -90,12 +92,13 @@ export class ExoView{
     this.life=new ExoHabitat(this.ground.flora);
     this.grass=new ExoGrass(this.ground.flora);
     this.ruins=new ExoRuinView(noise);
+    this.life.cities=this.cities;
     this.sky=new StarView(noise);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
     this.scene.add(this.combat.root,this.combat.flash);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
-    this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
+    this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.shadow,this.aim);
   }
 
@@ -180,6 +183,9 @@ export class ExoView{
     const pos=chart?.position(e)??new T.Vector3();
     const at=foot&&this.terrain.passage(e,e.underground);
     if(at)pos.y+=at.floor;
+    // On a wall or a roof of a city, the feet leave the ground.
+    else if(foot&&chart)pos.y+=this.terrain.footing(e)-this.terrain.sample(e);
+    const surface=(x:number,z:number)=>chart!.surface(x,z)+this.cities.roof(x,z);
     const yaw=chart?.yaw(e,e.heading)??e.heading;
     const hang=mount&&chart?this.life.titans.hang(hunt?.wild?.titans,e,{chart,radius:b.radius,time:f.time}):undefined;
     if(!hang)this.life.titans.hang(undefined,e,{chart:chart!,radius:b.radius,time:f.time});
@@ -199,7 +205,7 @@ export class ExoView{
       // Along a wall the view passes to the open shoulder.
       const wide=at?.64:hunt?1.55:1.13;
       if(!at&&chart){
-        const room=(side:number)=>{const x=c.position.x+Math.cos(yaw)*wide*side,z=c.position.z+Math.sin(yaw)*wide*side;return c.position.y-(chart.surface(pos.x+x*.6,pos.z+z*.6)-cameraTarget.y);};
+        const room=(side:number)=>{const x=c.position.x+Math.cos(yaw)*wide*side,z=c.position.z+Math.sin(yaw)*wide*side;return c.position.y-(surface(pos.x+x*.6,pos.z+z*.6)-cameraTarget.y);};
         const here=room(this.side);if(here<.7&&room(-this.side)>here+.9)this.side*=-1;
       }else this.side=1;
       this.over+=(this.side-this.over)*(1-Math.exp(-dt*7));
@@ -212,7 +218,7 @@ export class ExoView{
     }else if(chart&&third){
       // A wall behind the hunter brings the camera closer instead of lifting it over the edge.
       const full=c.position.clone(),near=new T.Vector3(full.x*.4,Math.max(1.9,full.y*.75),full.z*.4);
-      const room=(k:number)=>c.position.lerpVectors(near,full,k).y-(chart.surface(pos.x+c.position.x,pos.z+c.position.z)-cameraTarget.y);
+      const room=(k:number)=>c.position.lerpVectors(near,full,k).y-(surface(pos.x+c.position.x,pos.z+c.position.z)-cameraTarget.y);
       let k=1;
       if(foot)while(k>0&&room(k)<.55)k=Math.max(0,k-.125);
       const short=.55-room(k);
@@ -281,9 +287,12 @@ export class ExoView{
       this.aim.visible=foot&&!at&&!session?.sight&&!(session&&Object.keys(session.hunt.actors).length);
       if(this.aim.visible&&chart)this.target(e,b,chart);
       this.ruins.root.visible=!!chart&&!e.underground;
+      const town=hunt?.wild?.city;
+      if(chart)this.cities.update(town,chart,{time:f.time,night:masked?.35:1-T.MathUtils.smoothstep(this.sky.sunlight.y,-.05,.24),sky:air.horizon,turf:tint[3],feet:pos,still:this.world.still.matches,high:h});
+      else this.cities.root.visible=false;
       const halts=[...hunt?.camp?.fires.map(n=>n.fire)??[],...hunt?.camp?.camp?[hunt.camp.camp]:[]]
         .filter(p=>rangeTo(e,p,b.radius).distance<260).map(({lat,lon})=>({lat,lon,clear:4.6}));
-      this.life.clearings=[...hunt?.ruins?.sites.map(r=>r.site)??[],...halts];
+      this.life.clearings=[...town?[{lat:town.city.lat,lon:town.city.lon,clear:town.city.radius+3}]:[],...hunt?.ruins?.sites.map(r=>r.site)??[],...halts];
       if(chart)this.ruins.update(hunt?.ruins,chart,b,f.time,vision,this.world.still.matches);
       if(chart&&!e.underground&&h<1200)this.camps.update(hunt?.camp,chart,{time:f.time,feet:pos,radius:b.radius,veiled:!!session?.hunt.cloaked,sun:air.key.color});
       else this.camps.hide();
@@ -320,7 +329,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){
