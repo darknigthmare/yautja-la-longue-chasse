@@ -31,6 +31,8 @@ export interface CasterAssemblyV188 {
   readonly cannonSegmentIds: readonly string[]; // 1..4 segments (corps, fût, bouche, carénage…)
   readonly mountSide: "left" | "right" | "reference"; // côté anatomique, ou fixation propre au modèle
   readonly colors?: Partial<Record<"base" | "articulation" | "cannon" | "energy", HexColorV188>>;
+  /** Explicit two-cannon Wolf configuration. Absent preserves every single-cannon save. */
+  readonly wolfPairV2?: { readonly fireMode: "alternate" | "salvo" };
 }
 
 // --------------------------------------------------------------- tri-laser
@@ -323,6 +325,8 @@ export function validateAssembliesV188(a: HunterAssembliesV188, p?: PlayerProgre
     if (!Array.isArray(c.cannonSegmentIds) || c.cannonSegmentIds.length < L.cannonSegments.min || c.cannonSegmentIds.length > L.cannonSegments.max
       || c.cannonSegmentIds.some(id => typeof id !== "string" || !id)) add("caster-cannon", "segments invalides");
     if (c.mountSide !== "left" && c.mountSide !== "right" && c.mountSide !== "reference") add("caster-side", "fixation invalide");
+    if (c.wolfPairV2 !== undefined && (!c.wolfPairV2 ||
+      (c.wolfPairV2.fireMode !== "alternate" && c.wolfPairV2.fireMode !== "salvo"))) add("caster-pair", "mode double canon invalide");
     colors(c.colors, "caster");
   }
   if (a.triLaser) {
@@ -397,7 +401,14 @@ export function normalizeAssembliesV188(raw: unknown, p?: PlayerProgressV188): H
   const a = raw as HunterAssembliesV188;
   const out: { -readonly [K in keyof HunterAssembliesV188]: HunterAssembliesV188[K] } = {};
   const ok = (x: HunterAssembliesV188) => validateAssembliesV188(x, p).length === 0;
-  if (a.caster && ok({ caster: a.caster })) out.caster = a.caster;
+  if (a.caster) {
+    const { wolfPairV2, ...caster } = a.caster;
+    if (ok({ caster })) out.caster = {
+      ...caster,
+      ...(wolfPairV2 && (wolfPairV2.fireMode === "alternate" || wolfPairV2.fireMode === "salvo")
+        ? { wolfPairV2: { fireMode: wolfPairV2.fireMode } } : {}),
+    };
+  }
   if (a.triLaser && ok({ triLaser: a.triLaser })) out.triLaser = a.triLaser;
   if (Array.isArray(a.wristblades)) {
     const keep = a.wristblades.filter(w => ok({ wristblades: [w] }));

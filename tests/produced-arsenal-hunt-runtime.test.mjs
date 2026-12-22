@@ -620,8 +620,9 @@ test("charged energy-rifle splash uses the real cover-aware collision path", () 
 test("native thrown sprites retain their art and airborne plasma excludes muzzle flashes", () => {
   const runtime = nativeRuntime(), f = fixture("shuriken");
   const commands = [];
-  const context = Object.fromEntries(["save", "restore", "translate", "rotate", "scale", "transform", "beginPath", "moveTo", "lineTo", "stroke", "arc", "fill", "drawImage"]
+  const context = Object.fromEntries(["save", "restore", "translate", "rotate", "scale", "transform", "beginPath", "moveTo", "lineTo", "stroke", "arc", "fill", "drawImage", "quadraticCurveTo", "ellipse"]
     .map(name => [name, (...args) => commands.push([name, ...args])]));
+  for (const name of ["createRadialGradient", "createLinearGradient"]) context[name] = () => ({ addColorStop() {} });
   const bank = { hunterProducedArsenal: Object.fromEntries(m.PRODUCED_ARSENAL_ASSETS.map(asset => [asset.id, { id: asset.id }])) };
   runtime.drawHunterProjectile(context, f.state, {}, bank, projectile("shuriken"));
   assert.equal(commands.find(command => command[0] === "drawImage")[1].id, "alpha-bone-shuriken");

@@ -98,7 +98,7 @@ function visualAssemblies(raw: unknown) {
     return out;
   };
   const candidate = {
-    caster: withColors(raw.caster, ["baseId", "articulationIds", "cannonSegmentIds", "mountSide"], ["base", "articulation", "cannon", "energy"]),
+    caster: withColors(raw.caster, ["baseId", "articulationIds", "cannonSegmentIds", "mountSide", "wolfPairV2"], ["base", "articulation", "cannon", "energy"]),
     triLaser: select(raw.triLaser, ["color", "dotColors", "intensity"]),
     wristblades: Array.isArray(raw.wristblades) ? raw.wristblades.slice(0, 2).map(v => withColors(v, ["side", "housingId", "bladeIds", "bladeStaggerMs"], ["housing", "blade", "edge"])) : undefined,
     backpack: islesRecordV269(raw.backpack) ? {...withColors(raw.backpack, ["modelId"], ["shell", "lid", "straps", "interior"]), state: "closed", contents: {}} : undefined,

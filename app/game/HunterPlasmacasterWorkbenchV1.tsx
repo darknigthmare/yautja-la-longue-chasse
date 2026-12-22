@@ -8,7 +8,8 @@ import { producedArsenalCasterIncludesMount, producedArsenalVisualFor, selectedP
 import { casterEnergyColorV1 } from "./hunterCasterColorsV188";
 import { setCasterMountV188, type CasterAssemblyV188 } from "./hunterAssembliesV188";
 import { CASTER_PREVIEW_DURATION_V1, CASTER_WORKSHOP_MODELS_V1, CASTER_WORKSHOP_PALETTES_V1,
-  casterPigmentInputV1, casterWorkshopSelectionV1, clearCasterPigmentsV1, sampleCasterPreviewV1, setCasterPigmentsV1 } from "./hunterPlasmacasterWorkshopV1";
+  casterPigmentInputV1, casterWorkshopSelectionV1, clearCasterPigmentsV1, sampleCasterPreviewV1, sampleCasterPairPreviewV2,
+  setCasterPigmentsV1, setWolfCasterPairV2 } from "./hunterPlasmacasterWorkshopV1";
 import type { HunterLookField } from "./hunterLookAppearance";
 import type { HunterAppearance, Loadout } from "./types";
 import type { HunterRigPose } from "./hunterRig";
@@ -31,6 +32,8 @@ export default function HunterPlasmacasterWorkbenchV1({ appearance, loadout, dis
   const entry = selectedProducedArsenal(appearance, "plasma-caster");
   const visual = producedArsenalVisualFor(appearance, "plasma-caster");
   const kit = visual ? modularWeaponKit(visual.id) : null;
+  const isWolf = entry?.id === "wolf-plasma-caster-avpr";
+  const pairMode = isWolf ? appearance.assembliesV188?.caster?.wolfPairV2?.fireMode : undefined;
   const hasSeparateMount = !visual || !producedArsenalCasterIncludesMount(visual) || !!kit?.includesMount;
   const hasArticulatedDeployment = hasSeparateMount;
   const sample = sampleCasterPreviewV1(playback.time);
@@ -80,6 +83,7 @@ export default function HunterPlasmacasterWorkbenchV1({ appearance, loadout, dis
             framing="contain" size="100%" maskWorn={mask && hunterAppearanceHasMask(appearance)} facing={facing} pose={pose} speed={pose === "run" ? 200 : 0}
             phase={playback.time * .5} aiming={sample.deployment > .1} aimAngle={facing > 0 ? aimDegrees * Math.PI / 180 : Math.PI - aimDegrees * Math.PI / 180}
             casterDeployment={sample.deployment} casterCharge={sample.charge} recoil={sample.recoil} debugBones={debug}
+            casterPairPreviewV2={pairMode ? sampleCasterPairPreviewV2(playback.time, pairMode) : undefined}
             label={`Essai du plasmacaster : ${entry?.label ?? "assemblage standard"}`} />
         </div>
         <div className={styles.timeline}>
@@ -108,12 +112,24 @@ export default function HunterPlasmacasterWorkbenchV1({ appearance, loadout, dis
             <optgroup label="Créations et références personnelles">{customModels.map(model => <option value={model.id} key={model.id}>{model.label}</option>)}</optgroup>
           </select>
         </label>
-        <label className={styles.control}>Fixation
-          <select data-caster-mount disabled={disabled} value={appearance.assembliesV188?.caster?.mountSide ?? "reference"}
+        {isWolf && <label className={styles.control}>Configuration de Wolf
+          <select data-caster-pair-v2 disabled={disabled} value={pairMode ?? "single"}
+            onChange={event => updateAssemblies(setWolfCasterPairV2(appearance.assembliesV188,
+              event.target.value as "single" | "alternate" | "salvo"))}>
+            <option value="single">Un canon</option>
+            <option value="alternate">Deux canons · tirs alternés</option>
+            <option value="salvo">Deux canons · salve</option>
+          </select>
+        </label>}
+        {!pairMode && <label className={styles.control}>Fixation
+          <select data-caster-mount disabled={disabled || !!pairMode} value={appearance.assembliesV188?.caster?.mountSide ?? "reference"}
             onChange={event => updateAssemblies(setCasterMountV188(appearance.assembliesV188, event.target.value as CasterAssemblyV188["mountSide"]))}>
             <option value="reference">Fixation du modèle</option><option value="left">Épaule gauche</option><option value="right">Épaule droite</option>
           </select>
-        </label>
+        </label>}
+        {pairMode && <p className={styles.note}>Un canon sur chaque épaule. {pairMode === "salvo"
+          ? "La salve exige deux canons prêts et l’énergie des deux tirs."
+          : "Chaque tir passe d’un canon à l’autre ; leur chauffe reste indépendante."}</p>}
         {loadout && !loadout.weaponIds.includes("plasma-caster") && <p className={styles.note}>Le modèle est conservé dans ta tenue. Équipe le plasmacaster à l’armurerie pour l’emporter en chasse.</p>}
         <fieldset className={styles.pigments} disabled={disabled}><legend>Matières et énergie</legend>
           <div className={styles.swatches}>
