@@ -1,13 +1,21 @@
 import tuning from './data/exoVisionTuning.json';
 
 /** What the mask shows on a distant world. Every channel stops at the first obstacle. */
-export type ExoVision = 'bare' | 'heat' | 'trace' | 'relief';
+export type ExoVision = 'bare' | 'heat' | 'trace' | 'relief' | 'current' | 'living';
 export type Lens = typeof tuning.heat;
 const order = tuning.order as ExoVision[];
 
 export function nextVision(v: ExoVision): ExoVision { return order[(order.indexOf(v) + 1) % order.length]; }
 export function lensOf(v: ExoVision): Lens | undefined { return v === 'bare' ? undefined : tuning[v]; }
 export const visionName = (v: ExoVision) => lensOf(v)?.label ?? 'Vision nue';
+
+/** The lenses that show bodies in a colour of their own, whatever the light does. */
+export const readsBodies = (v: ExoVision) => v === 'heat' || v === 'current' || v === 'living';
+/** What a body shows through the lens of the living: anger is hot, fear is cold, and whoever must be spared is pale. */
+export function livingTone(mode: string | undefined, spared: boolean) {
+  const {tones} = tuning;
+  return Number.parseInt((spared ? tones.spared : mode === 'flee' || mode === 'held' ? tones.fear : mode && mode !== 'lost' ? tones.anger : tones.calm).slice(1), 16);
+}
 
 /** Share of a body's heat that the mask still separates from its background, 0 to 1.
  * Rain cools a coat down to the temperature of the ground. */

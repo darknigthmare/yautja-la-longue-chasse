@@ -14,6 +14,7 @@ import {ExoCampView} from './ExoCampView';
 import {ExoCombatView} from './ExoCombatView';
 import {ExoGadgetView} from './ExoGadgetView';
 import {gadgetMarks} from './exoGadgets';
+import {ExoTechView} from './ExoTechView';
 import {ExoRuinView} from './ExoRuinView';
 import {ExoVeinView} from './ExoVeinView';
 import {CityView} from './ExoCityView';
@@ -72,6 +73,7 @@ export class ExoView{
   private readonly hunter:T.Group;
   private readonly combat=new ExoCombatView();
   private readonly gadgets=new ExoGadgetView();
+  private readonly tech=new ExoTechView();
   private readonly leap=new LeapView();
   private readonly ruins:ExoRuinView;
   private readonly veins=new ExoVeinView();
@@ -104,7 +106,7 @@ export class ExoView{
     this.sky=new StarView(noise);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
-    this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root);
+    this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.shadow,this.aim,this.leap.mark);
@@ -333,8 +335,11 @@ export class ExoView{
         spear:session.hunt.spear?chart.position(session.hunt.spear).setY(surface(chart.position(session.hunt.spear).x,chart.position(session.hunt.spear).z)):undefined});
       else{this.combat.root.visible=false;this.combat.flash.intensity=0;}
       if(session&&chart&&foot&&!e.underground)this.gadgets.update(session.hunt.gadgets,session.now,{chart,ground:surface,feet:pos,camera:c,places:this.life.places,
-        marks:gadgetMarks(session.hunt.gadgets,log,{system:f.systemId,body:b.id},session.hunt.save.tick),still:this.world.still.matches});
+        marks:gadgetMarks(session.hunt.tech.falcon?[...session.hunt.gadgets,session.hunt.tech.falcon]:session.hunt.gadgets,log,{system:f.systemId,body:b.id},session.hunt.save.tick),still:this.world.still.matches});
       else this.gadgets.root.visible=false;
+      if(session&&chart&&foot&&!e.underground)this.tech.update(hunt!,{chart,surface,feet,camera:c,hunter:this.hunter,combat:this.combat,first:this.world.firstPerson,yaw,dt,time:f.time,
+        places:this.life.places,ship:e.ship?chart.position(e.ship):undefined,world:{system:f.systemId,body:b.id},still:this.world.still.matches});
+      else this.tech.hide();
       // Blades, bolt and blood are hidden on arrival. Build their shaders now, not at the first shot.
       air.key.castShadow=cast;
       this.life.cast=cast;this.life.lean=tier==='eco';
@@ -361,7 +366,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

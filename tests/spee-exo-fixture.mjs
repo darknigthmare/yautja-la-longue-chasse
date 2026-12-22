@@ -23,6 +23,8 @@ const {outputFiles} = await build({
     export * from './exoMonsters';
     export * from './exoLeap';
     export * from './exoGadgets';
+    export * from './exoTech';
+    export {behindShield} from './exoTechRules';
     export * from './exoLaunchers';
     export * from './exoArsenal';
     export {ExoLeapSession} from './exoLeapSession';

@@ -6,9 +6,12 @@ import {hamletPlan, naturalistTuning, attackOf, type SnareState} from './exoNatu
 import {localPoint, type WildScene} from './exoWildSession';
 import {individual, lineage, type Lineage, type People, type Snare} from './exoLineages';
 import type {FloraUniforms} from './exoFlora';
+import {livingTone} from './exoVision';
+import visionTuning from './data/exoVisionTuning.json';
 import type {ExoChart} from './ExoGround';
 import type {Visibility} from './Visibility';
 
+const calm = livingTone(undefined, false), charged = Number.parseInt(visionTuning.tones.current.slice(1), 16);
 /** Fineness of a body by distance, and how many of each may be drawn at once. */
 const GRAIN = [1, .42, .16], ROOM = {plant: [110, 320, 900], beast: [40, 70, 90], people: [24, 32, 32], snare: [28, 40, 60], titan: [4, 6, 8]};
 export type LivePose = {stride?: number; walk?: number; pitch?: number; gape?: number; stir?: number; crouch?: number; seed?: number; warn?: number; /** Code of the scars of a named beast. */ scars?: number};
@@ -22,11 +25,11 @@ export class LivingPools {
   private readonly closed: T.Material;
   private readonly open: T.Material;
   private readonly shade: T.Material;
-  private readonly heat: T.Material;
+  private readonly films: Record<'heat' | 'current' | 'living', T.Material>;
   /** The mask reads temperature: warm bodies change material, plants keep theirs. */
-  thermal = false;
+  film: 'heat' | 'current' | 'living' | null = null;
   constructor(uniforms: FloraUniforms) {
-    this.closed = livingMaterial(uniforms); this.open = livingMaterial(uniforms, true); this.shade = livingShade(uniforms); this.heat = livingHeat(uniforms);
+    this.closed = livingMaterial(uniforms); this.open = livingMaterial(uniforms, true); this.shade = livingShade(uniforms); this.films = {heat: livingHeat(uniforms), current: livingHeat(uniforms, 'current'), living: livingHeat(uniforms, 'living')};
   }
   private pool(key: string, room: number, open: boolean, sculpt: () => T.BufferGeometry) {
     let p = this.pools.get(key);
@@ -49,12 +52,12 @@ export class LivingPools {
     pattern.setXYZW(i, l.pattern, Math.min(3, .8 / scale + .3), Math.min(1, .8 * mark), l.kingdom === 'beast' || l.kingdom === 'titan' ? (pose.scars ?? 0) / 130 : 1);
     second.set(l.hues[1]); tone.setXYZW(i, second.r, second.g, second.b, l.kingdom === 'titan' ? scale * .62 : 1);
   }
-  /** Draws one individual. `heat` is the colour of its warmth when the mask reads it. */
-  add(l: Lineage, lod: number, o: T.Matrix4, tint: T.Color, pose: LivePose, mark = 1, scale = 1, heat?: number) {
+  /** Draws one individual. `heat` is the colour of its warmth when the mask reads it; `mind` what the lens of the living finds. */
+  add(l: Lineage, lod: number, o: T.Matrix4, tint: T.Color, pose: LivePose, mark = 1, scale = 1, heat?: number, mind = calm) {
     const p = this.pool(l.id + '/' + lod, ROOM[l.kingdom][lod], l.kingdom === 'plant' || l.kingdom === 'snare' || l.kingdom === 'titan', () => lineageBody(l, GRAIN[lod]));
-    const hot = this.thermal && heat !== undefined;
-    p.draw.material = hot ? this.heat : p.lit;
-    this.put(p, o, hot ? warmth.setHex(heat) : tint, l, pose, mark, scale);
+    const {film} = this, hot = film !== null && heat !== undefined;
+    p.draw.material = hot ? this.films[film] : p.lit;
+    this.put(p, o, hot ? warmth.setHex(film === 'heat' ? heat : film === 'current' ? charged : mind) : tint, l, pose, mark, scale);
   }
   home(l: People, lod: number, o: T.Matrix4) {
     this.put(this.pool('home/' + l.id + '/' + lod, 24, true, () => peopleHome(l, GRAIN[lod])), o, warmth.setRGB(1, 1, 1), l, {}, 0, 1);
@@ -78,7 +81,7 @@ export class LivingPools {
     for (const {draw} of this.pools.values()) { this.root.remove(draw); draw.geometry.dispose(); draw.dispose(); }
     this.pools.clear();
   }
-  dispose() { this.clear(); for (const m of [this.closed, this.open, this.shade, this.heat]) m.dispose(); }
+  dispose() { this.clear(); for (const m of [this.closed, this.open, this.shade, ...Object.values(this.films)]) m.dispose(); }
 }
 const second = new T.Color(), warmth = new T.Color(), tint = new T.Color(), o = new T.Object3D(), spot = new T.Vector3(), goal = new T.Vector3();
 /** Each individual keeps its own build and shade. The tint never leaves its species. */

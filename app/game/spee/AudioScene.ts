@@ -108,6 +108,26 @@ export const blastSound = (w: Launcher): SceneAudioSound => w.hold
   : { tones: [tone(92, 24, .9, .19)], noises: [noise(w.bleed ? 1300 : 2600, 60, w.bleed ? 1.1 : .8, .34)] };
 const caughtSound: SceneAudioSound = { tones: [tone(1500, 1380, .12, .05)], noises: [noise(3200, 900, .07, .15)] };
 const nettedSound: SceneAudioSound = { tones: [tone(160, 70, .2, .06)], noises: [noise(1900, 500, .34, .19)] };
+/** The bracelet: relays, blades that unfold, a line that sings, a charge that counts. */
+const reelSound: SceneAudioSound = { tones: [tone(310, 780, .7, .035)], noises: [noise(3800, 1500, .8, .13)] };
+const meltSound: SceneAudioSound = { tones: [tone(740, 210, .5, .02)], noises: [noise(5200, 900, 1.9, .2)] };
+const burstSound: Record<'mine' | 'shock' | 'destruct', SceneAudioSound> = {
+  mine: { tones: [tone(96, 26, .7, .2)], noises: [noise(2800, 70, .7, .34)] },
+  shock: { tones: [tone(58, 19, 1.3, .28), tone(1900, 240, .22, .05)], noises: [noise(420, 60, .9, .2)] },
+  destruct: { tones: [tone(70, 17, 3.2, .3), tone(41, 20, 3.6, .24)], noises: [noise(2100, 40, 3.1, .42)] },
+};
+/** Faster to the ear and higher as the end comes near. */
+const countSound = (left: number): SceneAudioSound => { const f = 620 + 55 * (13 - left); return { tones: [tone(f, f * .92, .07, .06), tone(f * 1.5, f * 1.4, .06, .045, .11), ...(left < 5 ? [tone(f * 2, f * 2.2, .12, .05, .24)] : [])] }; };
+function techSound(kind: string, state: string): SceneAudioSound | undefined {
+  if (kind === 'shield') return { tones: [tone(state === 'used' ? 900 : 1500, state === 'used' ? 1900 : 640, .16, .03)], noises: [noise(state === 'used' ? 2400 : 5200, state === 'used' ? 6800 : 1500, .24, .22)] };
+  if (kind === 'drone') return { tones: [tone(190, 420, .5, .05), tone(385, 830, .5, .025)], noises: [noise(900, 2600, .5, .1)] };
+  if (kind === 'sift') return { tones: [tone(state === 'used' ? 60 : 240, state === 'used' ? 240 : 50, .9, .1)], noises: [noise(600, 3200, .7, .08)] };
+  if (kind === 'hook') return { noises: [noise(5200, 900, .16, .26)] };
+  if (kind === 'map') return { tones: [tone(1200, 1650, .1, .02), tone(1650, 2100, .1, .018, .1)] };
+  if (kind === 'destruct') return state === 'used' ? { tones: [tone(300, 1300, .6, .06)] } : { tones: [tone(1300, 300, .4, .05)] };
+  if (state === 'ready') return hunt.armed;
+  return state === 'used' ? hunt.toss : hunt.scan;
+}
 const warning = { tones: [tone(550, 418, .17), tone(550, 418, .17, .045, .18)] };
 /** One creature heard from here. */
 export type CreatureSound = {sound: SceneAudioSound; gain: number; pan: number; cutoff: number; role: 'step' | 'voice' | 'warning'};
@@ -289,6 +309,12 @@ export class AudioScene {
       case 'stuck': this.cue(this.surroundings, hunt.armed); break;
       case 'netted': this.cue(this.surroundings, nettedSound); break;
       case 'blast': this.cue(this.surroundings, blastSound(launcherOf(event.by)!)); break;
+      case 'tech': { const s = techSound(event.kind, event.state); if (s) this.cue(event.state === 'ready' ? this.surroundings : this.feedback, s); break; }
+      case 'burst': this.cue(this.surroundings, burstSound[event.kind]); break;
+      case 'blocked': this.cue(this.feedback, hunt.parried); break;
+      case 'hauled': this.cue(this.movement, reelSound); break;
+      case 'melt': this.cue(this.surroundings, meltSound); break;
+      case 'count': this.cue(this.alert, countSound(event.left)); break;
       case 'dodge': this.cue(this.movement, hunt.dodge); break;
       case 'wound': this.cue(this.feedback, event.weak ? hunt.weak : hunt.wound); break;
       case 'hurt': this.cue(this.feedback, hunt.hurt); break;

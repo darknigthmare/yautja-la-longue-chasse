@@ -1085,6 +1085,91 @@ const scenes={
     assert.deepEqual(await g.overlaps(),[]);
     await g.context.close();
   },
+  // The bracelet: its panel, then each device at the moment that shows it.
+  async bracelet(){
+    const g=await open('bracelet',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'jungle',sun:.6,fall:0},third:true,quality:'high',animals:[{niche:'grazer',distance:34,bearing:.4,heading:1.2}],surveyed:['grazer'],hunt:{health:62,charge:60}});
+    await g.key('7');await page.locator(panel).waitFor();await g.pause(900);await g.shot('200-bracelet');await g.key('Escape');await g.key('v');await g.pause(600);await g.key('7');await g.pause(900);await g.shot('207-bracelet-vue');await g.key('Escape');await g.key('v');await g.pause(500);await g.key('7');await page.locator(panel).waitFor();
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.key('4');await page.locator('[data-tech-shield]').waitFor({state:'attached'});await g.pause(900);await g.shot('201-bouclier-dos');
+    await g.key('v');await g.pause(700);await g.shot('202-bouclier-vue');
+    await g.context.close();
+  },
+  async carte(){
+    const g=await open('carte',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'jungle',sun:.6,fall:0},third:false,quality:'high',animals:[{niche:'grazer',distance:34,bearing:.4,heading:1.2}],surveyed:['grazer'],hunt:{health:62,charge:4}});
+    await wield(8);await g.turn(0,-.5);await g.pause(1200);await g.shot('206-puits');await g.turn(0,.5);
+    await wield(7);await page.locator('[data-tech-map]').waitFor({state:'attached'});await g.pause(1600);await g.shot('203-carte-vue');
+    await g.key('v');await g.pause(900);await g.shot('204-carte-dos');await wield(7);await g.key('v');await g.pause(500);await g.key('h');await g.pause(1000);await g.shot('208-soin-vue');
+    await g.context.close();
+  },
+  async mines(){
+    const g=await open('mines',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'desert',sun:.12,fall:0},third:false,quality:'high',animals:[stalker(46,.05)],surveyed:['stalker'],hunt:{health:100}});
+    await g.turn(0,-.3);await wield(1);await g.pause(250);await g.shot('210-mine-vol');await g.pause(1500);await g.shot('211-mine-posee');
+    await wield(6);await g.pause(120);await g.shot('212-faucon');
+    await wield(2);await g.pause(1700);await g.shot('213-filet');
+    await wield(3);await g.pause(780);await g.shot('214-onde');
+    await g.context.close();
+  },
+  // On open ground: the knee that heals, the line, the mine under a charge, the liquid.
+  async outils(){
+    const g=await open('outils',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'desert',sun:.4,fall:0},third:true,quality:'high',animals:[stalker(24,.02)],surveyed:['stalker'],hunt:{health:62}});
+    await g.key('h');await g.pause(1000);await g.shot('205-soin-dos');await g.pause(1300);
+    await wield(5);await g.pause(130);await g.shot('217-grappin');await g.pause(6000);
+    await wield(4);await g.pause(900);await g.shot('218-bouclier-face');await wield(4);
+    await g.context.close();
+  },
+  async embuscade(){
+    const g=await open('embuscade',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'desert',sun:.12,fall:0},third:false,quality:'high',animals:[stalker(20,.02)],surveyed:['stalker'],hunt:{health:100}});
+    await g.turn(0,-.42);await wield(1);await g.turn(0,.3);
+    await page.waitForFunction(()=>/Mine déclenchée/.test(document.body.textContent),null,{polling:30});await g.pause(60);await g.shot('219-mine-saute');
+    await g.turn(0,-1);await wield(9);await g.pause(420);await g.shot('209-dissolvant');
+    await g.context.close();
+  },
+  async bombe(){
+    const g=await open('bombe',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'desert',sun:.3,fall:0},third:true,quality:'high',animals:[stalker(20,.6)],surveyed:['stalker'],hunt:{health:100},away:70});
+    await wield(0);await page.locator('[data-tech-count]').waitFor({state:'attached'});await g.pause(1300);await g.shot('215-bombe');
+    assert.deepEqual(await g.overlaps(),[]);
+    // Run out of the blast, then look back at it.
+    await g.turn(Math.PI,0);await page.keyboard.down('ShiftLeft');await page.keyboard.down('KeyW');
+    await page.waitForFunction(()=>+document.querySelector('[data-tech-count]')?.dataset.techCount<2.2,null,{polling:30});
+    await page.keyboard.up('KeyW');await page.keyboard.up('ShiftLeft');await g.turn(Math.PI,.1);
+    await page.waitForFunction(()=>document.querySelector('[data-tech-lost]')||document.querySelector('[data-hunt-health="0"]'),null,{polling:30});await g.pause(420);await g.shot('216-souffle');
+    await g.context.close();
+  },
+  async visions(){
+    const g=await open('visions',{size:[1280,720]}),{page}=g;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'jungle',sun:.5,fall:0},quality:'high',animals:[stalker(15,.12),{niche:'grazer',distance:18,bearing:-.25,heading:1.2}],surveyed:['stalker','grazer'],hunt:{health:100}});
+    await g.key('c');
+    for(const name of ['chaleur','traces','relief','courant','vivant']){await g.key('t');await g.pause(700);await g.shot('22'+['chaleur','traces','relief','courant','vivant'].indexOf(name)+'-'+name);}
+    await g.context.close();
+  },
+  async braceletactile(){
+    const g=await open('braceletactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,animals:[stalker(40,.1)],surveyed:['stalker'],hunt:{health:62}});
+    await page.locator('[data-hunt-action=gauntlet]').tap();await page.locator('[data-tech-panel]').waitFor();await g.pause(700);await g.shot('230-bracelet-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await page.locator('[data-tech=shield]').tap();await page.locator('[data-tech-shield]').waitFor({state:'attached'});await g.pause(700);await g.shot('231-bouclier-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
   async leurretactile(){
     const g=await open('leurretactile',{size:[390,844],touch:true}),{page}=g;
     page.setDefaultTimeout(60000);

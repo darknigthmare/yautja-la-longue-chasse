@@ -26,6 +26,7 @@ import {campTuning} from './exoCamp';
 import {ExoGearSession,type GearAction} from './exoGearSession';
 import {ArsenalSession,type ArmSlot} from './exoArsenal';
 import {HunterSession} from './exoHunter';
+import {TECHS,techTuning,type TechKind} from './exoTech';
 import type {ExoHuntEvent} from './exoHunt';
 import {rangeTo} from './exoTerrain';
 import type {SpaceLog} from './space';
@@ -239,9 +240,31 @@ export class Expedition {
     if(!this.book&&(this.paused||this.busy||this.framing||!this.active||!this.bridge?.exo&&this.state.phase!=='hangar'))return;
     this.book=!this.book;this.last=0;this.refresh();
   }
-  hunter(action:HuntCommand|'thermal'|'core'){
+  /** The lid of the wrist computer: the world goes on while the hunter reads it. */
+  private wrist={open:false,pick:0,last:null as TechKind|null};
+  /** Fingers on the wrist: a digit chooses at once, a pad walks the list then confirms. */
+  gauntlet=(kind?:TechKind|null)=>{
+    this.wrist.open=false;
+    if(kind){this.wrist.pick=TECHS.indexOf(kind);this.wrist.last=kind;this.hunter(`tech:${kind}`);}
+    this.sound.toggled(!!kind);this.refresh();
+  };
+  hunter(action:HuntCommand|'thermal'|'core'|`tech:${TechKind}`){
     const log=this.bridge;
     if(!log?.exo?.onFoot||!exoWorldOf(log)||this.directory||this.framing)return;
+    if(this.wrist.open){
+      const n=TECHS.length;
+      if(action==='heal'){this.wrist.pick=(this.wrist.pick+n-1)%n;this.refresh();return;}
+      if(action==='scan'||action==='gauntlet'){this.gauntlet();return;}
+      // Any other gesture snaps the lid shut and goes through.
+      this.wrist.open=false;this.refresh();
+    }
+    if(action==='gauntlet'){
+      if(this.camps.talking||this.titans.aloft||log.exo.underground)return;
+      if(this.hunting.hunt.tech.lost){this.hunting.act('tech:map');return;}
+      this.wrist.open=true;this.sound.toggled(true);this.refresh();return;
+    }
+    if(action==='again'){if(this.wrist.last)this.hunter(`tech:${this.wrist.last}`);else this.hunter('gauntlet');return;}
+    if(action==='tech:destruct')this.hunting.crowd=this.wild.scene(log,missionJD(this.state)).hamlets.some(h=>rangeTo(log.exo!,h.site,exoHuntBody(exoWorldOf(log)!)!.radius).distance<techTuning.destruct.reachM+40)||this.cities.lived(log,techTuning.destruct.reachM);
     if(action==='book'){this.huntBook();return;}
     if(this.camps.talking){
       // Around a fire the same pad chooses an answer instead of a weapon.
@@ -270,7 +293,7 @@ export class Expedition {
     if(action==='veil')this.hunting.toggleVeil();
     else if(action==='thermal'){this.hunting.cycleVision();this.sound.toggled(this.hunting.vision!=='bare');}
     else if(this.titans.aloft&&action!=='blade'&&action!=='heavy'){if(action==='dodge'&&this.titans.leap(log))this.sound.toggled(false);}
-    else if(this.leaps.busy&&action!=='plasma'&&action!=='launch'&&action!=='scan'){if(action==='blade'||action==='heavy'||action==='lance')this.leaps.ready();}
+    else if(this.leaps.busy&&action!=='plasma'&&action!=='launch'&&action!=='scan'&&action!=='tech:hook'){if(action==='blade'||action==='heavy'||action==='lance')this.leaps.ready();}
     else this.hunting.act(action);
   }
   /** Bends the legs. The breath only counts where the hunt keeps it. */
@@ -972,7 +995,7 @@ export class Expedition {
     const deck=this.active&&s.phase==='hangar'?this.hunting.gallery(s.player,this.world.sighted):null;
     const hang=!!deck?.near&&deck.carried>0;
     const stellar=s.phase==='space'&&!s.space?.exo&&!s.space?.interior?s.space?.interstellar:null;
-    return {duel:stellar?this.duels.readout(stellar):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,leap:s.phase==='space'&&s.space?.exo?.onFoot?this.leaps.readout(s.space):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.gear.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,wild:wild?this.outdoors(wild,missionJD(s)):null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,mount:wild?this.mounts.readout(wild,this.hunting.hunt):null,mountBook:this.book?{list:this.mounts.book(),warning:this.mounts.warning,free:!this.mounts.aloft}:null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
+    return {duel:stellar?this.duels.readout(stellar):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,wrist:wild?{...this.wrist}:null,leap:s.phase==='space'&&s.space?.exo?.onFoot?this.leaps.readout(s.space):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.gear.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,wild:wild?this.outdoors(wild,missionJD(s)):null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,mount:wild?this.mounts.readout(wild,this.hunting.hunt):null,mountBook:this.book?{list:this.mounts.book(),warning:this.mounts.warning,free:!this.mounts.aloft}:null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
       huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.away?'Reprenez d’abord ce que vous avez lancé':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,kinBook:this.book?{id:this.hunters.id,warning:this.hunters.warning}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
@@ -1101,7 +1124,7 @@ export class Expedition {
   }
   load(s:SpeeState,register?:ReturnType<typeof readRegister>) {
     if(register){this.register=register;this.registerWarning=false;}
-    this.state=s;this.book=false;this.hunting.reset();this.duels.reset();this.ruins.close();this.camps.close();this.wild.reset();this.rivals.reset();this.titans.reset();this.mounts.reset();this.leaps.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
+    this.state=s;this.book=false;this.hunting.reset();this.wrist={open:false,pick:0,last:null};this.duels.reset();this.ruins.close();this.camps.close();this.wild.reset();this.rivals.reset();this.titans.reset();this.mounts.reset();this.leaps.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
     this.active=!!(s.space?.free&&(s.space.body||s.space.voyage));this.started=true;this.paused=true;this.problem='';
     this.home();this.refresh();
@@ -1203,6 +1226,7 @@ export class Expedition {
           if(this.titans.aloft)return;
           if(this.mounts.aloft){this.saddle(s.space);return;}
           if(this.leaps.busy){this.climbOn(s.space);return;}
+          if(this.wrist.open){this.gauntlet(TECHS[this.wrist.pick]);return;}
           if(this.camps.talking){this.fire();return;}
           if(this.climbOn(s.space)||this.saddle(s.space)||this.mounts.courting(s.space))return;
           if(this.stela()||this.consult())return;
@@ -1210,6 +1234,7 @@ export class Expedition {
           if(this.fire())return;
           if(s.space.exo.onFoot&&!this.boards(s.space)&&this.hunting.coreReady(s.space))this.hunter('core');
           else this.exo('interact');
+        }else if(this.wrist.open&&action==='cloak'){this.wrist.pick=(this.wrist.pick+1)%TECHS.length;this.refresh();
         }else if(this.camps.talking){if(action==='cloak'){this.camps.move(1);this.refresh();}}
         else if(action==='jump')this.spring(s.space);
         else if(action==='thermal')this.hunter('thermal');
@@ -1409,6 +1434,8 @@ export class Expedition {
               if(landing?.harm)this.hunting.suffer([{id:'fall',damage:Math.round(landing.harm*(this.mounts.riding?.5:1))}]);
               if(landing?.blade&&landing.fallen>=leapTuning.plunge.minM)this.hunting.act('plunge');
               s.space=this.hunting.step(s.space,missionJD(s),1/60,this.inputs.holding&&!this.titans.aloft&&!this.leaps.busy&&!this.mounts.aloft,this.titans.aloft,this.leaps.body,{saddle:this.mounts.saddle,ram:this.mounts.ram});
+              for(const v of this.hunting.turn)if(v.type==='hauled'){this.leaps.reel(s.space,v.to,v.height,techTuning.hook.mps);if(this.mounts.riding)this.leaps.reset();}
+              if(!s.space.exo?.onFoot)this.wrist.open=false;
               this.roots(s.space,missionJD(s),1/60);
             }
             if(this.world.ground&&this.world.ground.site.id!==s.siteId)this.world.prepare(s);
@@ -1427,7 +1454,7 @@ export class Expedition {
         const low=s.phase==='space'&&!!s.space?.skiff&&!s.space.body&&!s.space.voyage&&s.space.skiff.altitude<=230000;
         if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();planetStreets.close();}
         if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
-        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),leap:this.leaps.scene(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)}}:undefined;
+        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),leap:this.leaps.scene(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),wrist:this.wrist.open,wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)}}:undefined;
         if(hunted)this.hunting.follow(s.space!,hunted.events,dt);
         if(hunted?.events.some(keptAtOnce))void this.save();
         const moving=!!(controls.forward||controls.right||s.auto&&s.phase==='foot');

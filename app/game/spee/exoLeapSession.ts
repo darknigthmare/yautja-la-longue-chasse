@@ -1,5 +1,5 @@
 import {chargeOf, crouch, foresee, gravityOf, leapCost, leapTuning, roomToLeap, stepLeap, EARTH_G, type Landing, type Leap, type LeapInput} from './exoLeap';
-import {makeTerrain, rangeTo, wrap, type ExoPoint, type ExoTerrain} from './exoTerrain';
+import {makeTerrain, rangeTo, travel, wrap, type ExoPoint, type ExoTerrain} from './exoTerrain';
 import {ruinBlocks, ruinHere} from './exoRuins';
 import {starLanding} from './starflight';
 import type {Controls} from './simulation';
@@ -8,12 +8,15 @@ import type {SpaceLog} from './space';
 /** What the ear and the eye receive, once each. */
 export type LeapCue = {type: 'leap'; charge: number} | ({type: 'land'} & Landing) | {type: 'dive'};
 export type LeapScene = {phase: Leap['phase']; high: number; speed: number; charge: number; ticks: number; pace: number; bearing: number; dive: boolean; blade: boolean; /** Where the feet would land. */ aim: ExoPoint | null};
+/** A line pulls the body to a point. */
+type Cable = {to: ExoPoint; y: number; mps: number; left: number};
 type Breath = {tied: boolean; spend(cost: number, restTicks: number): boolean} | null;
 
 /** Joins the rules of the leap to the running expedition. Never draws, never saves: the log keeps the
  * ground point under the feet, so that every record made in the air is a valid one. */
 export class ExoLeapSession {
   private leap: Leap | null = null;
+  private cable?: Cable;
   private height = 0;
   private drive: LeapInput = {forward: 0, right: 0, sprint: false, heading: 0, held: false};
   private way?: number;
@@ -42,6 +45,8 @@ export class ExoLeapSession {
   begin(log: SpaceLog, breath: Breath) {
     // A tap can fall between two steps: the press itself decides, not the key read later.
     if (this.leap?.phase === 'air') {
+      // On the line, the same key lets go: the body keeps what speed it had.
+      if (this.cable) { this.cable = undefined; this.leap = {...this.leap, free: false}; return true; }
       if (this.leap.dive) return false;
       this.leap = {...this.leap, dive: true}; this.cues.push({type: 'dive'});
       return true;
@@ -50,6 +55,33 @@ export class ExoLeapSession {
     if (!p || this.leap || p.e.underground || p.terrain.passage(p.e, p.e.underground) || !roomToLeap(p.e, p.e.ship, p.b.radius) || breath?.tied) return false;
     this.leap = crouch();
     return true;
+  }
+  /** A taut line takes the hunter off the ground, or catches them in the air. */
+  reel(log: SpaceLog, to: ExoPoint, height: number, mps: number) {
+    const p = this.place(log);
+    if (!p || p.e.underground) return false;
+    const air = this.leap?.phase === 'air' ? this.leap : null, y = air?.y ?? p.terrain.footing(p.e) + .1;
+    this.leap = {phase: 'air', ticks: 0, y, top: y, speed: 0, bearing: rangeTo(p.e, to, p.b.radius).bearing, pace: 0, charge: 0, blade: !!air?.blade, dive: false, free: false};
+    this.cable = {to: {lat: to.lat, lon: to.lon}, y: height, mps, left: leapTuning.hz * 5};
+    return true;
+  }
+  get reeled() { return !!this.cable; }
+  /** One tick on the line. The body slides up a face that stands in its way; it never passes through it. */
+  private haul(e: ExoPoint & {heading: number; floor: number; motion: number}, terrain: ExoTerrain, radius: number, blocked: (a: ExoPoint, b: ExoPoint) => boolean) {
+    const c = this.cable!, l = {...this.leap!} as Extract<Leap, {phase: 'air'}>, {distance, bearing} = rangeTo(e, c.to, radius), rise = c.y + .12 - l.y, far = Math.hypot(distance, rise), step = c.mps / leapTuning.hz;
+    if (far <= Math.max(.7, step) || --c.left <= 0) {
+      this.cable = undefined;
+      if (far > 1.6 || Math.abs(terrain.footing(c.to) - c.y) > 1) { this.leap = {...l, speed: 0, pace: 0}; return; }
+      e.lat = c.to.lat; e.lon = c.to.lon; e.floor = terrain.footing(e); this.leap = null; this.height = 0;
+      this.done = {kind: 'ledge', speed: 0, fallen: 0, harm: 0, thud: 0, blade: l.blade}; this.cues.push({type: 'land', ...this.done});
+      return;
+    }
+    const next = travel(e, bearing, step * distance / far, radius), ground = terrain.footing(next);
+    l.ticks++; l.bearing = bearing; l.speed = c.mps * rise / far; l.pace = c.mps * distance / far;
+    if (blocked(e, next)) { this.cable = undefined; l.pace = 0; }
+    else if (ground > l.y + leapTuning.stepUpM) { l.y += step; l.speed = c.mps; l.pace = 0; }
+    else { l.y = Math.max(ground + .02, l.y + step * rise / far); e.lat = next.lat; e.lon = next.lon; e.heading = wrap(e.heading + next.turn); }
+    l.top = l.y; e.floor = terrain.footing(e); e.motion = 0; this.leap = l; this.height = Math.max(0, l.y - e.floor);
   }
   /** Any blade called in the air waits for the landing. */
   ready() { if (this.leap?.phase !== 'air' || this.leap.blade) return false; this.leap = {...this.leap, blade: true}; return true; }
@@ -71,6 +103,7 @@ export class ExoLeapSession {
     const {e, terrain, g, b, world} = p, ticks = Math.max(1, Math.round(seconds * leapTuning.hz)), near = ruinHere(world, e, terrain);
     const blocked = (from: ExoPoint, to: ExoPoint) => !!e.ship && rangeTo(to, e.ship, b.radius).distance < leapTuning.shipM || !!near && ruinBlocks(near, from, to, b.radius) || !!terrain.passages.length && !!terrain.passage(to, false);
     for (let n = 0; n < ticks && this.leap; n++) {
+      if (this.cable) { this.haul(e, terrain, b.radius, blocked); continue; }
       const dived: boolean = this.leap.phase === 'air' && this.leap.dive;
       const next = stepLeap(this.leap, e, terrain, g, {...this.drive, heading: this.way ?? e.heading, held}, blocked);
       if (next.left) {
@@ -84,7 +117,7 @@ export class ExoLeapSession {
     }
   }
   /** Another rule moved the body back during this step: walls of a camp, the foot of a colossus. */
-  halt() { if (this.leap?.phase === 'air') this.leap = {...this.leap, pace: 0}; }
+  halt() { this.cable = undefined; if (this.leap?.phase === 'air') this.leap = {...this.leap, pace: 0}; }
   /** What the last step ended with. */
   get landing() { return this.done; }
   /** What the rules of the hunt need to know of it. */
@@ -103,6 +136,6 @@ export class ExoLeapSession {
       dive: this.leap?.phase === 'air' && this.leap.dive};
   }
   drain() { const {cues} = this; this.cues = []; return cues; }
-  reset() { this.leap = null; this.height = 0; this.done = undefined; this.cues = []; }
+  reset() { this.leap = null; this.cable = undefined; this.height = 0; this.done = undefined; this.cues = []; }
 }
 export type LeapReadout = NonNullable<ReturnType<ExoLeapSession['readout']>>;

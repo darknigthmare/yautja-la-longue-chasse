@@ -7,6 +7,7 @@ import {
   type CityCue, type CityHarm, type CityRegister, type CityState, type Foe, type Spot,
 } from './exoCityRules';
 import {cityLocal, cityPoint, cityTuning, cityYaw, roofAt, type City, type CityStyle} from './exoCityPlan';
+import {techTuning} from './exoTech';
 import {makeTerrain, rangeTo, surfaceFrame, surfacePoint, wrap, type ExoPoint, type ExoTerrain} from './exoTerrain';
 import {spatialHash} from './exoRelief';
 import {mul} from './starCatalog';
@@ -67,6 +68,8 @@ export class ExoCitySession {
     const frame = surfaceFrame(e), {x, z} = cityLocal(c, mul(frame.up, radius));
     return {x, z, y: e.floor - c.level, yaw: cityYaw(c, frame, e.heading), pitch: e.pitch};
   }
+  /** Within the last blast of a bracelet. */
+  lived(log: SpaceLog, reach: number) { const p = this.place(log), near = p && this.nearest(p, 900); return !!near && near.distance < near.city.radius + reach; }
   takeHarm() { const {harm} = this; this.harm = []; return harm; }
   drain() { const {cues} = this; this.cues = []; return cues; }
   reset() { this.state = null; this.cues = []; this.harm = []; this.folk.clear(); this.fear = 0; this.reading = null; }
@@ -84,6 +87,11 @@ export class ExoCitySession {
     const blow = blowIn(hunt.events), weapon = blow?.weapon, arm = blow ?? {reachM: tuning.blade.range, arc: 1, damage: 0, quiet: true, struck: false};
     // A guard that closed on a blow of the street leaves its author open.
     for (const v of hunt.events) if (v.type === 'parried') { const f = s.foes.find(n => n.id === v.id); if (f && f.mode !== 'dead' && !kindOf(f).bolt) { f.mode = 'recover'; f.since = s.tick; f.until = s.tick + tuning.parry.stunTicks; } }
+    // A pulse stops every engine of the street, and leaves the living one deaf.
+    for (const v of hunt.events) if (v.type === 'burst' && v.kind === 'shock') {
+      const q = cityLocal(city, mul(surfaceFrame(v.at).up, radius));
+      for (const f of s.foes) if (f.mode !== 'dead' && Math.hypot(f.x - q.x, f.z - q.z) <= techTuning.shock.reachM) { f.mode = 'recover'; f.since = s.tick; f.until = s.tick + techTuning.shock.machineTicks; }
+    }
     const next = stepCity(s, seconds, {at, inside, veiled: hunt.veiled, dodging: hunt.dodging, weapon: arm.struck ? undefined : weapon, quiet: arm.quiet, reachM: arm.reachM, arc: arm.arc, rangeM: arm.reachM, damage: arm.damage, holding: hunt.holding, still: !e.motion});
     this.harm.push(...next.harm); this.cues.push(...next.cues);
     if (this.cues.length > 48) this.cues.splice(0, this.cues.length - 48);

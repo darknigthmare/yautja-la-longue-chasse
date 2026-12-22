@@ -193,18 +193,26 @@ export function livingShade(uniforms: FloraUniforms) {
   return m;
 }
 /** A body read by its heat: hot where the flesh is thick, cooler along its edges. */
-export function livingHeat(uniforms: FloraUniforms) {
-  const m = new T.MeshBasicMaterial({side: T.DoubleSide});
+/** The film of the living looks through the hide, down to the ribs and the beat under them. */
+export function livingHeat(uniforms: FloraUniforms, film: 'heat' | 'current' | 'living' = 'heat') {
+  // Out of the fog, and so out of the lens: these colours are its own.
+  const own = film !== 'heat', m = new T.MeshBasicMaterial({side: T.DoubleSide, fog: !own});
   m.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = 'varying float vHeat;\n' + LIVE_GLSL + shader.vertexShader
+    shader.vertexShader = 'varying float vHeat,vFar;\n' + LIVE_GLSL + shader.vertexShader
       .replace('#include <begin_vertex>', 'vec3 transformed=position,liveN=normal;livePose(transformed,liveN);vLive=live;vMark=mark;vTone=tone;vWarn=0.;hide=position;')
       .replace('#include <project_vertex>', `#include <project_vertex>
+      vFar=length(mvPosition.xyz);
       vec3 heatNormal=normalize((modelViewMatrix*instanceMatrix*vec4(liveN,0.)).xyz);
       vHeat=abs(dot(heatNormal,normalize(-mvPosition.xyz)))*(rig.x>.5&&rig.x<2.5?1.-.45*rig.z:1.)*(live.y>.5&&live.y<2.5?.3:1.);`);
-    shader.fragmentShader = 'varying float vHeat;\n' + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-      diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.42,.1,.3)+vec3(.02,0.,.07),diffuseColor.rgb,smoothstep(.12,.92,vHeat));`);
+    shader.fragmentShader = 'varying float vHeat,vFar;varying vec3 hide;varying vec4 vMark;uniform float exoClock;\n' + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.42,.1,.3)+vec3(.02,0.,.07),diffuseColor.rgb,smoothstep(.12,.92,vHeat));${film === 'living' ? `
+      // Ribs, spine and the beat under them, through a hide that no longer stops the eye.
+      float along=mix(hide.z,hide.y,step(.99,vMark.w))*15.,rib=smoothstep(.5,.95,sin(along))*smoothstep(.3,.75,vHeat);
+      float spine=(1.-smoothstep(.012,.05,abs(hide.x)))*smoothstep(.25,.6,vHeat),beat=pow(.5+.5*sin(exoClock*5.2),4.);
+      diffuseColor.rgb=diffuseColor.rgb*(.42+.25*(1.-vHeat)+.95*max(rib,spine))+vec3(1.,.62,.3)*pow(vHeat,9.)*(.1+.3*beat);` : ''}${own ? `
+      diffuseColor.rgb=mix(diffuseColor.rgb,${film === 'living' ? 'vec3(.14,.17,.03)' : 'vec3(.008,.06,.058)'},smoothstep(${film === 'living' ? '80.,150.' : '42.,84.'},vFar)*.94);` : ''}`);
   };
-  m.customProgramCacheKey = () => 'exo-living-heat';
+  m.customProgramCacheKey = () => 'exo-living-' + film;
   return m;
 }

@@ -1,0 +1,26 @@
+{
+  "order": ["mine", "laser", "shock", "shield", "hook", "drone", "map", "sift", "solvent", "destruct"],
+  "useTicks": 16, "pickM": 2.4, "setM": 1.5, "leaveM": 420,
+  "devices": {
+    "mine":     {"name": "Mine de proximité", "short": "Mine", "note": "Lames repliées au sol. Elle ne saute que sous une proie digne.", "source": "Film de 2022", "carry": 3, "charge": 0},
+    "laser":    {"name": "Mine à filet laser", "short": "Filet laser", "note": "Un éventail de rayons coupe ce qui le traverse. S’éteint seule.", "source": "Film de 2007", "carry": 2, "charge": 8},
+    "shock":    {"name": "Mine sonique", "short": "Mine sonique", "note": "Assomme sans blesser, coupe les machines, et votre voile si vous restez près.", "source": "Jeu de 2005", "carry": 3, "charge": 0},
+    "shield":   {"name": "Bouclier de poignet", "short": "Bouclier", "note": "Éventail de lames. Arrête de face, tranche en s’ouvrant de près.", "source": "Film de 2022", "charge": 0},
+    "hook":     {"name": "Grappin", "short": "Grappin", "note": "Vous hisse vers la roche ou un toit. Sur une proie, il la tire à vous.", "source": "Jeu de 1999, films de 2025", "charge": 6},
+    "drone":    {"name": "Faucon", "short": "Faucon", "note": "Tourne au-dessus du terrain et marque ce qui y vit. Rappelable.", "source": "Film de 2010", "charge": 18},
+    "map":      {"name": "Carte holographique", "short": "Carte", "note": "Le relief alentour, projeté au-dessus du poignet.", "source": "Films de 2004 et 2010", "charge": 0},
+    "sift":     {"name": "Puits d’énergie", "short": "Puits", "note": "Recharge le masque. Bruyant, et il coupe le voile.", "source": "Jeu de 2001", "charge": 0},
+    "solvent":  {"name": "Liquide dissolvant", "short": "Dissolvant", "note": "Efface corps, sang et odeur. Au contact, il ronge une bête.", "source": "Film de 2007", "carry": 2, "charge": 0},
+    "destruct": {"name": "Autodestruction", "short": "Bombe", "note": "Le bracelet reste au sol et compte. Éloignez-vous. Aucun honneur.", "source": "Film de 1987", "charge": 0}
+  },
+  "mine": {"throwM": 11, "armTicks": 44, "treadM": 3.6, "reachM": 5.2, "damage": 62, "staggerTicks": 40, "selfM": 3.4, "selfHarm": 28, "noise": 34},
+  "laser": {"throwM": 9, "armTicks": 40, "reachM": 3.7, "damage": 15, "everyTicks": 14, "lifeTicks": 1600},
+  "shock": {"throwM": 22, "armTicks": 26, "reachM": 8.5, "holdTicks": {"alpha": 62, "stalker": 92}, "veilTicks": 80, "machineTicks": 200},
+  "shield": {"openTicks": 5, "halfArcDeg": 78, "cost": 13, "stunTicks": 24, "leak": 0.3, "heavyFrom": 34, "pace": 0.62, "slash": {"range": 2.7, "halfArcDeg": 70, "damage": 34, "noise": 9, "staggerTicks": 30}},
+  "hook": {"rangeM": 40, "leastM": 4, "mps": 17, "flyMps": 60, "damage": 9, "dragTicks": 46, "preyM": 26, "halfArcDeg": 9, "noise": 7, "lipM": 3.2},
+  "drone": {"lifeTicks": 2200, "riseTicks": 60, "aheadM": 24, "orbitM": 24, "highM": 13, "turnTicks": 520, "reachM": 78, "everyTicks": 16, "markTicks": 60, "restTicks": 900},
+  "sift": {"nearM": 2.6, "perSecond": 11, "noise": 24, "warmTicks": 24},
+  "solvent": {"reachM": 2.8, "halfArcDeg": 40, "damage": 96, "noise": 8, "wipeM": 14, "bodyM": 3.4, "scent": 0.25, "cleanTicks": 1600, "meltTicks": 130},
+  "destruct": {"countTicks": 520, "reachM": 46, "shipM": 62, "cancelM": 3},
+  "map": {"spanM": 150}
+}

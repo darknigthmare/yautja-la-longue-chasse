@@ -9,7 +9,7 @@ const TAU = Math.PI * 2, MARKS = 10, RING = 72;
 type XYZ = [number, number, number];
 
 /** Flat plate of `sides`, bevelled, with an optional well in its middle. */
-function plate(p: Panels, tone: number, r: number, y: number, h: number, sides: number, hole = 0, turn = 0) {
+export function plate(p: Panels, tone: number, r: number, y: number, h: number, sides: number, hole = 0, turn = 0) {
   const at = (radius: number, k: number) => { const a = k / sides * TAU + turn; return new T.Vector2(Math.cos(a) * radius, Math.sin(a) * radius); };
   const shape = new T.Shape(Array.from({length: sides}, (_, k) => at(r, k)));
   if (hole) shape.holes.push(new T.Path(Array.from({length: 40}, (_, k) => { const a = -k / 40 * TAU; return new T.Vector2(Math.cos(a) * hole, Math.sin(a) * hole); })));
@@ -185,8 +185,8 @@ export class ExoGadgetView {
   }
 
   update(all: readonly Gadget[], now: number, v: {chart: Chart; ground: (x: number, z: number) => number; feet: T.Vector3; camera: T.PerspectiveCamera; places: ReadonlyMap<string, T.Vector3>; marks: readonly GadgetMark[]; still: boolean}) {
-    this.root.visible = all.length > 0;
-    if (!all.length) return;
+    this.root.visible = all.length + v.marks.length > 0;
+    if (!this.root.visible) return;
     const {hz} = tuning.clock;
     for (const kind of ['trap', 'sensor'] as const) {
       const pool = kind === 'trap' ? this.traps : this.sensors, mine = all.filter(g => g.kind === kind);

@@ -202,7 +202,7 @@ export class ExoRuinView {
       b.stelae.forEach((mesh, i) => {
         const open = scene!.reading?.site === site && scene!.reading.stela === i;
         mesh.material.color.setHex(open ? active : read.includes(i) ? known : waiting).multiplyScalar(open ? 1 : read.includes(i) ? .62 : breath);
-        if (vision === 'relief') mesh.material.color.multiplyScalar(1.9);
+        if (vision === 'relief' || vision === 'current') mesh.material.color.multiplyScalar(1.9);
         else if (vision !== 'bare') mesh.material.color.lerp(this.wake.setHex(0x3f55e8), .55);
       });
       b.bands.material.color.setHex(done ? known : 0x6b5438).multiplyScalar(done ? .55 + .3 * breath : .5 + .18 * read.length);

@@ -48,7 +48,7 @@ export class ExoVeinView {
     this.list = list; this.chart = chart; this.vision = vision;
     const {rock, shards, seam} = this;
     rock.count = shards.count = seam.count = 0;
-    const bright = vision === 'relief' ? 2.6 : vision === 'bare' ? .38 : .12;
+    const bright = vision === 'relief' ? 2.6 : vision === 'current' ? 1.7 : vision === 'bare' ? .38 : .12;
     for (const v of list.slice(0, LIMIT)) {
       const {x, y, z} = chart.position(v), m = data.materials[v.material], size = .55 + .2 * v.amount, turn = v.seed * 40;
       this.put(rock, 0x4b4a50, 1, x, y + .02, z, .95 * size, .36 * size, .8 * size, turn);

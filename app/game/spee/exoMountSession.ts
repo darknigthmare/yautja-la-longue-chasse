@@ -272,7 +272,7 @@ export class ExoMountSession {
     if (old?.key !== key) this.wilds = {};
     if (!old || old.key !== key || old.mounts !== this.register.mounts || rangeTo(old.at, e, radius).distance > 60) this.seen = {key, at: {lat: e.lat, lon: e.lon}, mounts: this.register.mounts, sites: steedsNear(world, e, wild.senseM, terrain, this.register.mounts).map(n => n.site)};
     const riding = this.rodeo?.from.type === 'steed' ? this.rodeo.from.site.id : '', next: Record<string, WildSteed> = {}, blow = blowIn(hunt.events);
-    const noise = !!blow && !blow.quiet || hunt.events.some(v => v.type === 'blast');
+    const noise = !!blow && !blow.quiet || hunt.events.some(v => v.type === 'blast' || v.type === 'burst');
     // From the saddle of its own kind the hunter frightens it less, but offers nothing.
     const visitor = {at: e, motion: this.up ? e.motion * .5 : e.motion, veiled: hunt.veiled, offering: hunt.holding && !this.aloft, noise};
     for (const site of this.seen!.sites) if (site.id !== riding) {
