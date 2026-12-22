@@ -2,6 +2,8 @@ import { paintFpsBowV1, poseFpsBowV1, type FpsBowPoseV1 } from "./fpsBowV1";
 import {fpsHandLightFilterV1, type FpsHandLightV1} from "./fpsHandLightV1";
 import type { FpsHandSurfaceV1 } from "./fpsHandSurfaceV1";
 import { beginFpsHandSurfaceV1, finishFpsHandSurfaceV1 } from "./fpsHandDepositsV1";
+import { fpsGripWristV1, sampleFpsGripV1, type FpsGripGestureV1, type FpsGripMotionV1 } from "./fpsGripGestureV1";
+import type { FpsImmersionV1 } from "./fpsImmersionV1";
 import type { HunterAppearance, WeaponId } from "../types";
 import type { ProducedArsenalRegistration } from "../producedArsenal";
 import { modularWeaponKit, solveModularWeapon } from "../modularWeapons";
@@ -30,6 +32,8 @@ export interface FpsHandsFrameV1 {
   stabilizer?: Readonly<{modelId:string|null;remainingSeconds:number}>;
   illumination?: FpsHandLightV1;
   surface?: FpsHandSurfaceV1;
+  gesture?: FpsGripGestureV1 | null;
+  immersion?: FpsImmersionV1 | null;
   activeItem?:FpsActiveItemV1;
   /** Actual firing point in normalised viewport units; may leave 0..1. Depth is camera-local metres. */
   aim?:{x:number;y:number;depth?:number;locked?:boolean};
@@ -40,13 +44,13 @@ export interface FpsHandsFrameV1 {
 }
 export interface FpsHandsPointV1 { x: number; y: number; z: number }
 export type FpsHandsQuadV1 = readonly [FpsHandsPointV1,FpsHandsPointV1,FpsHandsPointV1,FpsHandsPointV1];
-interface Camera { width:number; height:number; focal:number }
+interface Camera { width:number; height:number; focal:number; dropPixels?:number }
 type NativeVisual=FpsArsenalVisualV1;
 export interface FpsHandsPortV1 {
   side:"left"|"right"; pose:FpsHandPoseV1; grip:FpsHandsPointV1; wrist:FpsHandsPointV1;
   requestedRole:FpsGripRoleV1;
   /** Registration provenance only. The image loader must still verify the pixels. */
-  artSource:"specialized"|"legacy-fallback"|"missing";
+  artSource:"specialized"|"legacy-fallback"|"gesture-atlas"|"missing";
   contactBasis:"inspected-handle"|"native-pivot"|"legacy-layout-estimate"|"none";
   /** Distinct from the palm anchor; pointing at a wrist panel must not size the arm by its fingertip. */
   interactionTip:FpsHandsPointV1|null;
@@ -86,6 +90,7 @@ export interface FpsHandsItemV1 {
   boreRear:FpsHandsPointV1|null; boreCalibrationId:string|null;
 }
 export interface FpsHandsLayoutV1 {
+  gesture?:FpsGripMotionV1;
   camera:Camera; family:FpsHandFamilyV1; left:FpsHandsPortV1; right:FpsHandsPortV1;
   gripProfile:FpsGripProfileV1|null;
   items:readonly FpsHandsItemV1[]; bow: FpsBowPoseV1|{style?:undefined;tips:readonly [FpsHandsPointV1,FpsHandsPointV1]|null;nock:FpsHandsPointV1;arrowTip:FpsHandsPointV1}|null;
@@ -102,7 +107,7 @@ const mix=(a:FpsHandsPointV1,b:FpsHandsPointV1,t:number)=>add(scale(a,1-t),scale
 const quadPoint=(q:FpsHandsQuadV1,u:number,v:number)=>mix(mix(q[0],q[1],u),mix(q[3],q[2],u),v);
 export function projectFpsHandsPointV1(p:FpsHandsPointV1,camera:Camera){
   if(![p.x,p.y,p.z].every(Number.isFinite)||p.z<.075)return null;
-  const s=camera.focal/p.z;return {x:camera.width*.5+p.x*s,y:camera.height*.53-p.y*s,scale:s};
+  const s=camera.focal/p.z;return {x:camera.width*.5+p.x*s,y:camera.height*.53-p.y*s+(camera.dropPixels??0),scale:s};
 }
 const registered="/game/assets/v3/actors/yautja/hunter/weapons/registered/";
 function activeFor(frame:FpsHandsFrameV1):FpsActiveItemV1 {
@@ -464,8 +469,44 @@ function resolveForegroundPlan(frame:FpsHandsFrameV1,width:number,height:number)
   return {width,height,camera,family,active,activeId,effectiveAnchor,visuals,anchor,aimScreenNormalized,foreground};
 }
 
+/** Use the actual wrist in each atlas cell as pivot, so switching finger
+ * silhouettes cannot detach a hand from its own cuff. */
+function transitionHand(side:"left"|"right",motion:FpsGripMotionV1,family:FpsHandFamilyV1,camera:Camera):FpsHandsPortV1 {
+  const pose=motion.poses![side],art=fpsHandArtV1(family,side,pose)!;
+  const path=fpsGripWristV1(motion,side),wrist=handAnchor(camera,path.x,path.above,path.depth);
+  const size=.49;
+  const source=artQuad(wrist,art,size,path.roll);
+  const grip=add(wrist,sub(wrist,quadPoint(source,...art.wrist)));
+  const quad=artQuad(grip,art,size,path.roll);
+  const exit:[FpsHandsPointV1,FpsHandsPointV1]=[quadPoint(quad,...art.exit[0]),quadPoint(quad,...art.exit[1])];
+  return {side,pose,grip,wrist,quad,art,exit,cutBoundary:exit,interactionTip:null,fitScale:size/.52,
+    artSource:"gesture-atlas",requestedRole:"free-open",contactBasis:"none"};
+}
+
+function gripFrame(frame:FpsHandsFrameV1,motion:FpsGripMotionV1|null) {
+  if(motion?.phase!=="lower"||!frame.gesture)return frame;
+  return {...frame,...frame.gesture.previous,attack:0,charge:0};
+}
+
+function emptyGrip(plan:ReturnType<typeof resolveForegroundPlan>,gesture:FpsGripMotionV1):FpsHandsLayoutV1 {
+  const {camera,family,aimScreenNormalized}=plan;
+  return {camera,family,gesture,gripProfile:null,aimScreenNormalized,
+    aimPoint3D:{x:(aimScreenNormalized.x-.5)*camera.width/camera.focal*80,
+      y:(.53-aimScreenNormalized.y)*camera.height/camera.focal*80,z:80},
+    left:transitionHand("left",gesture,family,camera),right:transitionHand("right",gesture,family,camera),
+    items:[],bow:null,foreground:null};
+}
+
 export function resolveFpsHandsLayoutV1(frame:FpsHandsFrameV1,width:number,height:number):FpsHandsLayoutV1 {
-  return resolveLayeredHands(frame,resolveForegroundPlan(frame,width,height));
+  const gesture=sampleFpsGripV1(frame,width,height),pose=gripFrame(frame,gesture);
+  const plan=resolveForegroundPlan(pose,width,height);
+  if(gesture?.poses)return emptyGrip(plan,gesture);
+  const layout=resolveLayeredHands(pose,plan);
+  if(!gesture)return layout;
+  const {dropPixels}=gesture,fg=layout.foreground;
+  return {...layout,gesture,camera:{...layout.camera,dropPixels},foreground:fg?{...fg,
+    transform:{...fg.transform,translateY:fg.transform.translateY+dropPixels},
+    anchorPixels:{...fg.anchorPixels,y:fg.anchorPixels.y+dropPixels}}:null};
 }
 
 function resolveLayeredHands(frame:FpsHandsFrameV1,plan:ReturnType<typeof resolveForegroundPlan>):FpsHandsLayoutV1 {
@@ -790,14 +831,27 @@ function drawItem(ctx:CanvasRenderingContext2D,model:FpsHandsItemV1,frame:FpsHan
   }finally{ctx.restore();}
 }
 export interface FpsHandsPaintReceiptV1 { readonly foregroundDrawn:boolean; readonly foregroundId:string|null; readonly foregroundSrc:string|null }
-export function drawFpsHandsV1(target:CanvasRenderingContext2D,frame:FpsHandsFrameV1,imageFor:(src:string)=>HTMLImageElement|null):FpsHandsPaintReceiptV1 {
+export function drawFpsHandsV1(target:CanvasRenderingContext2D,current:FpsHandsFrameV1,imageFor:(src:string)=>HTMLImageElement|null):FpsHandsPaintReceiptV1 {
+  const motion=sampleFpsGripV1(current,target.canvas.width,target.canvas.height);
+  const frame=gripFrame(current,motion),drop=motion?.dropPixels??0;
   const layer=beginFpsHandSurfaceV1(target,frame.surface),ctx=layer?.ctx??target;
   const plan=resolveForegroundPlan(frame,ctx.canvas.width,ctx.canvas.height),c=plan.camera;
+  const deposited=drop?{...c,dropPixels:drop}:c;
   const projectArm=(arm:Pick<FpsHandsPortV1,"grip"|"wrist">)=>({
-    grip:projectFpsHandsPointV1(arm.grip,c),wrist:projectFpsHandsPointV1(arm.wrist,c),
+    grip:projectFpsHandsPointV1(arm.grip,deposited),wrist:projectFpsHandsPointV1(arm.wrist,deposited),
   });
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=frame.cloaked?.35:1;ctx.globalCompositeOperation="source-over";
+  ctx.save();ctx.setTransform(1,0,0,1,0,drop);ctx.globalAlpha=frame.cloaked?.35:1;ctx.globalCompositeOperation="source-over";
   const light=fpsHandLightFilterV1(frame.illumination);
+  if(motion?.poses){
+    const {left,right}=emptyGrip(plan,motion),atlas=imageFor(left.art!.src);
+    if(validImage(atlas,left.art!.width,left.art!.height)){
+      for(const hand of motion.lead==="left"?[right,left]:[left,right])drawArt(ctx,hand,c,()=>atlas,false,light);
+      ctx.restore();
+      if(layer)finishFpsHandSurfaceV1(target,layer,projectArm(left),projectArm(right),frame.seconds);
+      return {foregroundDrawn:false,foregroundId:null,foregroundSrc:null};
+    }
+    // If the atlas is unavailable, the selected native pose remains usable.
+  }
   const foreground=plan.foreground,foregroundImage=foreground?imageFor(foreground.src):null;
   if(foreground&&foreground.framingStatus==="ready"&&validImage(foregroundImage,foreground.width,foreground.height)){
     const t=foreground.transform,cos=Math.cos(t.rotationRadians),sin=Math.sin(t.rotationRadians);

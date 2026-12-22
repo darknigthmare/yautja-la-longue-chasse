@@ -189,6 +189,10 @@ import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type Isles
 import {islesFirstPersonMoveV1,islesFirstPersonRayV1} from "./isles/islesFirstPersonV1";
 import {aimIslesFpsV1,createIslesFpsControlV1,islesFpsAimViewV1,islesFpsStickLookV1,islesFpsViewV1,lookIslesFpsV1,releaseMovedIslesPostV1,selectIslesPresentationV1,type IslesPresentationV1} from "./isles/islesFpsControlsV1";
 import {drawFpsHandsV1,fpsHandsAssetPathsV1,resolveFpsHandsLayoutV1,projectFpsHandsPointV1,type FpsHandsFrameV1} from "./fps/fpsHandsV1";
+import {drawFpsImmersionMeterV1,fpsImmersionV1} from "./fps/fpsImmersionV1";
+import {drawFpsRiteHandsV1} from "./fps/fpsRiteHandsV1";
+import {clearFpsGripV1,observeFpsGripV1} from "./fps/fpsGripGestureV1";
+import {riteOperationSecondsV77} from "./systems/ritesOfHuntV77";
 import {islesHandSurfaceV1,islesHumanBladeContactV1} from "./fps/fpsHandSurfaceV1";
 import { clearFpsHudBottomOcclusionV1, fpsHandsDiagnosticsV1, fpsHudBottomOcclusionV1,
   measureFpsHudBottomOcclusionV1 } from "./fps/fpsHandsDiagnosticsV1";
@@ -197,7 +201,7 @@ import {stepIslesFpsPlasmaLockV1,type IslesFpsPlasmaLockV1} from "./isles/islesF
 import {resolveFpsTargetingPresentationV1,type FpsTargetingPoseV1} from "./fps/fpsTargetingPresentationV1";
 import {currentHuntMeleeAttack} from "./systems/huntMeleeCombat";
 import {weaponModelChargeRatio,resolveWeaponModelAttack} from "./systems/weaponModelGameplay";
-import {drawFpsBiomaskHudV1,fpsBiomaskHudChargeBarV1,type FpsBiomaskHudFrameV1} from "./fps/fpsBiomaskHudV1";
+import {drawFpsBiomaskHudV1,fpsBiomaskHudChargeBarV1,fpsBiomaskHudReadoutBottomV1,type FpsBiomaskHudFrameV1} from "./fps/fpsBiomaskHudV1";
 import {hunterLaserHex} from "./hunterLaserOptics";
 import cloudConfigJson from "./data/cloudAccountConfigV71.json";
 import {CLOUD_SESSION_KEY_V71, parseCloudSessionV71} from "./systems/cloudAccountRestV71";
@@ -2812,6 +2816,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         illumination:{night:Math.max(0,Math.min(1,nightFactor)),flash:reducedMotion?0:lightning?1:Math.min(1,shotLight)},
         stabilizer:{modelId:equipment.weaponMechanics?.stabilizerModelId??null,
           remainingSeconds:equipment.weaponMechanics?.stabilizerRemainingSeconds??0},
+        immersion:fpsImmersionV1({health:health(),islesHealing:equipment.healRemaining,reducedMotion,
+          rites:fieldcraft.rites,duration:riteOperationSecondsV77}),
         medicalAction:equipment.healRemaining>0&&Number.isFinite(equipment.healRemaining)?{kind:"medicomp",phase:"apply",
           progress:Math.max(0,Math.min(1,1-equipment.healRemaining/2))}:null,
         attack:gearPose?gearPose.attack
@@ -2904,7 +2910,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const selected=selectIslesPresentationV1(fpsControl,mode,actor,fpsContext());
       if(selected.reason){equipment.message=selected.reason;setHud(value=>value?{...value,notice:selected.reason!}:value);return;}
       updateFpsControl(selected.state);fpsAim=null;fpsPlasmaLock=null;fpsFirePoint=null;fpsTargetingPose=null;
-      if(selected.state.mode==="isometric"){fpsHeldSlot="weapon";fpsGearReceipt=null;setFpsHeldObject("weapon");}
+      if(selected.state.mode==="isometric"){clearFpsGripV1(equipment);fpsHeldSlot="weapon";fpsGearReceipt=null;setFpsHeldObject("weapon");}
       if(document.pointerLockElement===canvas)document.exitPointerLock();
       if(!pausedNow)setPause(true);
     };
@@ -6071,12 +6077,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const cameraRay=islesFirstPersonRayV1(fpsControl.post??actor,islesFpsViewV1(fpsControl,movement.bodyHeight*.85));
           const point=fpsFirePoint??fpsAim?.point,depth=point?(point.x-cameraRay.origin.x)*cameraRay.direction.x+(point.y-cameraRay.origin.y)*cameraRay.direction.y+(point.z-cameraRay.origin.z)*cameraRay.direction.z:80;
           fpsHands={...hands,aim:{x:firePixels.x/w,y:firePixels.y/h,depth,locked:!heldGear&&fpsPlasmaLock?.progress===1},targetingPose:fpsTargetingPose};
+          fpsHands.gesture=observeFpsGripV1(equipment,fpsHands,health()<=0||equipment.melee.phase!=="idle"||
+            (heldGear&&(fpsHeldSlot==="weapon"||hunter.loadout.gearIds[fpsHeldSlot]!==activeItem.id)));
           const preloadKey=activeItem.kind+":"+activeItem.id+":"+(activeItem.modelId??"");
           if(!preparedFpsItems.has(preloadKey)){
             fpsHandsAssetPathsV1(fpsHands).forEach(fpsImage);
             preparedFpsItems.add(preloadKey);
           }
-          drawFpsHandsV1(overlayContext,fpsHands,fpsImage);
+          if(!drawFpsRiteHandsV1(overlayContext,fpsHands,fpsImage))drawFpsHandsV1(overlayContext,fpsHands,fpsImage);
           const active=resolveFpsArsenalItemV1(activeItem,hunter.appearance);
           fpsHud={width:w,height:h,insetTop:120*h/Math.max(1,canvas.clientHeight),
             insetBottom:fpsHudBottomOcclusionV1(overlay,w,h).insetBottom,
@@ -6084,14 +6092,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             vision:biomaskVisionLabelV1(vision,maskWorn),zoom:fpsControl.zoom,fixed:fpsControl.mode==="fps-fixed",
             reticle:firePixels,
             health:health(),maxHealth:armor.maxHealth,energy:equipment.energy,maxEnergy:equipment.maxEnergy,stamina:equipment.stamina,maxStamina:equipment.maxStamina,
-            weaponName:active?.label??(activeItem.kind==="gear"?GEAR_BY_ID[activeItem.id].name:WEAPON_BY_ID[activeItem.id].name),
-            ammo:activeItem.kind==="gear"?equipment.charges[activeItem.id]??0:equipment.ammo[activeItem.id]??null,
-            charge:heldGear||hudProfile?.canCharge===false?null:weaponModelChargeRatio(hudWeapon,equipment.chargeSeconds,hudProfile?.modelId),
-            chargeWeapon:!heldGear&&hudWeapon==="plasma-caster"?"plasma-caster":undefined,
-            heat:heldGear?null:hudProfile?hudProfile.heatPerUse>0?islesWeaponHeatV283(equipment,hudWeapon).heat/100:null:hudWeapon==="plasma-caster"?islesWeaponHeatV283(equipment,hudWeapon).heat/freeRules.player.plasmaOverheat:null,cloaked:actor.cloaked,
+            weaponName:hands.immersion?(hands.immersion.kind==="medicomp"?"Médicomp":"Rite de chasse"):
+              active?.label??(activeItem.kind==="gear"?GEAR_BY_ID[activeItem.id].name:WEAPON_BY_ID[activeItem.id].name),
+            ammo:hands.immersion?(hands.immersion.kind==="medicomp"?equipment.medicomps:null):
+              activeItem.kind==="gear"?equipment.charges[activeItem.id]??0:equipment.ammo[activeItem.id]??null,
+            charge:hands.immersion||heldGear||hudProfile?.canCharge===false?null:weaponModelChargeRatio(hudWeapon,equipment.chargeSeconds,hudProfile?.modelId),
+            chargeWeapon:!hands.immersion&&!heldGear&&hudWeapon==="plasma-caster"?"plasma-caster":undefined,
+            heat:hands.immersion||heldGear?null:hudProfile?hudProfile.heatPerUse>0?islesWeaponHeatV283(equipment,hudWeapon).heat/100:null:hudWeapon==="plasma-caster"?islesWeaponHeatV283(equipment,hudWeapon).heat/freeRules.player.plasmaOverheat:null,cloaked:actor.cloaked,
             laser:{active:laserActive,colors:[laserColor,laserColor,laserColor]},plasmaLock,targetingPose:fpsTargetingPose,
             aimDistance:maskWorn&&!jammed&&fpsAim&&fpsAim.hit!=="range"?fpsAim.distance:null};
           drawFpsBiomaskHudV1(overlayContext,fpsHud);
+          if(fpsHands.immersion)drawFpsImmersionMeterV1(overlayContext,fpsHands.immersion,fpsBiomaskHudReadoutBottomV1(fpsHud)??0);
         }
       }
       spent("render", renderFrom);
@@ -6156,6 +6167,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           hudOcclusion:fpsHudBottomOcclusionV1(fpsOverlayRef.current??canvas,canvas.width,canvas.height),
           health:health(),maxHealth:armor.maxHealth,medicomps:equipment.medicomps,healRemaining:equipment.healRemaining,
           chargeSeconds:equipment.chargeSeconds,medicalAction:fpsHands?.medicalAction?{...fpsHands.medicalAction}:null,
+          immersion:fpsHands?.immersion?{...fpsHands.immersion}:null,
           hands:{weaponId:(fpsHands??fpsFrame()).weaponId,modelId:(fpsHands??fpsFrame()).modelId??null,held:(fpsHands??fpsFrame()).held??true,
             grips:fpsHands?fpsHandsDiagnosticsV1(fpsHands,canvas.width,canvas.height):null,
             aim:fpsHands?.aim?{...fpsHands.aim}:null,vanishingPoint:{x:.5,y:.5},bore:fpsHands?(()=>{

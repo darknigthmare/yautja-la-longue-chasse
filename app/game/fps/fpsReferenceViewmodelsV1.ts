@@ -299,9 +299,11 @@ export function layoutFpsReferenceViewmodelV1(entry: FpsReferenceViewmodelRegist
   let anchorPixels = aimPixels;
   let base = gateWidth / cw;
   if (computer) {
-    // Roll the panel towards the viewer and leave room for the tapping hand.
+    // The top of the free thumb on the wrist computer must also clear the
+    // centred Isles reticle, which sits lower than the hunt horizon.
+    const lift = entry.mode === "wrist-computer" ? .02 : .1;
     anchorPixels = { x: bodyAnchor.x * width - gateWidth * (.155 - .115 * portrait),
-      y: height * (.5 - .1 * portrait + bodyY) };
+      y: height * (.5 - lift * portrait + bodyY) };
     base = height / ch * 1.01;
   } else if (entry.mode === "medicomp") {
     // Both phases meet at the raised pose. The host owns the treatment clock.
