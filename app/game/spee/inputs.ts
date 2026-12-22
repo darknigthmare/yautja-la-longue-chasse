@@ -6,9 +6,9 @@ import type { Action, Controls } from './simulation';
 
 type Mode = 'photo' | 'walk' | 'hunt' | 'flight' | 'orbit' | 'paused' | 'transit';
 /** On foot on a distant world only. Everywhere else the keys keep their meaning. */
-export type HuntCommand = 'blade' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book';
+export type HuntCommand = 'blade' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp';
 type Command = Exclude<Action,'dock'> | 'pause' | HuntCommand;
-const huntCommands: readonly string[] = ['blade', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book'];
+const huntCommands: readonly string[] = ['blade', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp'];
 export const isHuntCommand = (action: string): action is HuntCommand => huntCommands.includes(action);
 const buttons: Record<Exclude<Command,'field' | HuntCommand>, number> = {
   pause: pad.START, back: pad.B, interact: pad.A, jump: pad.X, view: pad.Y,
@@ -21,11 +21,11 @@ const shortcuts: Partial<Record<string, Command>> = {
 };
 const huntButtons = {
   pause: pad.START, interact: pad.A, scan: pad.B, dodge: pad.X, view: pad.Y, veil: pad.LB, thermal: pad.RB,
-  plasma: pad.LT, blade: pad.RT, book: pad.BACK, heal: pad.UP, cloak: pad.DOWN, turn: pad.RIGHT,
+  plasma: pad.LT, blade: pad.RT, book: pad.BACK, heal: pad.UP, cloak: pad.DOWN, turn: pad.RIGHT, camp: pad.LEFT,
 } satisfies Partial<Record<Command, number>>;
 const huntShortcuts: Partial<Record<string, Command>> = {
   Escape: 'pause', KeyE: 'interact', KeyV: 'view', KeyG: 'cloak', KeyB: 'turn', KeyT: 'thermal',
-  KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book',
+  KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book', KeyK: 'camp',
 };
 const axes = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyZ', 'KeyQ', 'Comma','Period', 'KeyC', 'ShiftLeft', 'ShiftRight',
@@ -46,6 +46,7 @@ export class Inputs {
   private drag: { id: number; x: number; y: number } | null = null;
   private look = { yaw: 0, pitch: 0 };
   private padHold = false;
+  private padFire = false;
 
   constructor(private canvas: HTMLCanvasElement, private onAction: (action: Command) => void) {
     const options = { signal: this.listeners.signal };
@@ -83,10 +84,13 @@ export class Inputs {
   /** The confirm control is still down: a harvest is a held gesture, never an edge. */
   get holding() { return this.keys.has('KeyE') || this.touch.has('KeyE') || this.padHold; }
 
+  /** Trigger of a duel between ships. Held, it fires at the rate of the gun. */
+  get firing() { return this.mode === 'flight' && (this.keys.has('KeyR') || this.touch.has('KeyR') || this.padFire); }
+
   private reset() {
     this.keys.clear();
     this.touch.clear();
-    this.padHold = false;
+    this.padHold = this.padFire = false;
     this.padState = freshPadEdgeStateV1();
     if (this.drag && this.canvas.hasPointerCapture(this.drag.id)) this.canvas.releasePointerCapture(this.drag.id);
     this.drag = null;
@@ -119,7 +123,7 @@ export class Inputs {
 
   read(): Controls {
     const idle = { forward: 0, right: 0, lift: 0, yaw: 0, pitch: 0, sprint: false };
-    this.padHold = false;
+    this.padHold = this.padFire = false;
     if (editing(document.activeElement) || document.hidden) return idle;
     const device = pickPadV1(readPadsV1(navigator));
     const frame = stepPadActionsV1<Command>(this.padState, device,
@@ -131,6 +135,7 @@ export class Inputs {
       first==='tracker'&&this.mode==='flight'?'field':first);
     if (this.mode === 'paused' || this.mode === 'transit') return idle;
     this.padHold = this.mode === 'hunt' && frame.held.has('interact');
+    this.padFire = this.mode === 'flight' && frame.held.has('thermal');
     const held = (code: string) => this.keys.has(code) || this.touch.has(code);
     const axis = (i: number) => this.padState.needsNeutral ? 0 : padAxisV1(device, i, GAMEPAD_TUNING_V1.helmDeadzone);
     const button = (i: number) => !this.padState.needsNeutral && !!device?.buttons[i]?.pressed;

@@ -3,7 +3,7 @@
 import {createRoot} from 'react-dom/client';
 import SpeeMode from '../../app/game/spee/SpeeMode';
 import {createSpeeStore} from '../../app/game/spee/storage';
-import {createSpeeState} from '../../app/game/spee/simulation';
+import {createSpeeState,missionJD} from '../../app/game/spee/simulation';
 import {MONACO} from '../../app/game/spee/geo';
 import {newSpace,separate} from '../../app/game/spee/space';
 import {departSystem} from '../../app/game/spee/navigation';
@@ -13,6 +13,9 @@ import {exoWeather} from '../../app/game/spee/exoWeather';
 import {mul,starSystem,STAR_SYSTEMS,stellarPositions} from '../../app/game/spee/starCatalog';
 import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
+import {banishedIn} from '../../app/game/spee/starDuel';
+import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
+import {GEAR_KEY,newGearRegister,veinsNear,type GearRegister} from '../../app/game/spee/exoGear';
 import {CALLS_KEY,newCallRegister,type CallKind} from '../../app/game/spee/exoCalls';
 import {plotIndex,regionKey,regionOf} from '../../app/game/spee/habitatCells';
 import {exoNiche,exoProtection,type ExoProtection,type Niche} from '../../app/game/spee/exoBestiary';
@@ -24,7 +27,7 @@ import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
 type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean};
-type Stage={sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -87,6 +90,28 @@ async function stage(o:Stage){
     if(read)visits.push({...w,x:site.x,y:site.y,z:site.z,read,jd});
     localStorage.setItem(RUIN_KEY,JSON.stringify({version:1,visits} satisfies RuinRegister));
   }
+  if(o.gear)localStorage.setItem(GEAR_KEY,JSON.stringify({...newGearRegister(),...o.gear}));
+  if(o.vein){
+    // Three metres short of the nearest outcrop, facing it.
+    const {vein}=veinsNear(newGearRegister(),w,e,400,makeTerrain(body))[0];
+    Object.assign(e,travel(vein,2,2.8,body.radius));delete (e as {turn?:number}).turn;
+    e.heading=rangeTo(e,vein,body.radius).bearing;
+  }
+  if(o.fire==='none'){
+    // Level ground, for a shelter of one's own.
+    const terrain=makeTerrain(body),from={lat:e.lat,lon:e.lon};
+    for(let i=0;i<900;i++){
+      const p=travel(from,i*2.4,i*4,body.radius),at={lat:p.lat,lon:p.lon,heading:e.heading};
+      if(typeof campSite({world:w,terrain,at,ship:null,digs:[]})!=='string'&&!firesNear(newCampRegister(),w,at,80,missionJD(s),terrain).length){Object.assign(e,at);break;}
+    }
+  }else if(o.fire){
+    // At the edge of this person's fire, facing the seat.
+    const terrain=makeTerrain(body),hit=firesNear(newCampRegister(),w,e,9000,missionJD(s),terrain).find(n=>n.fire.who===o.fire);
+    if(!hit)throw Error('Aucun feu '+o.fire+' '+fireSpan(missionJD(s)));
+    const p=travel(hit.fire,hit.fire.heading+1.95,3.1,body.radius);
+    Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=rangeTo(e,hit.fire,body.radius).bearing;
+    localStorage.removeItem(CAMP_KEY);
+  }
   // Clear ground around the hunter: only the staged residents remain in reach.
   const biosphere=log.biosphere!;
   for(const h of biosphere.regions)h.animals=[];
@@ -111,6 +136,25 @@ async function stage(o:Stage){
   if(!text)throw Error('Registre de départ refusé');
   localStorage.setItem(EXO_HUNT_KEY,text);
 }
+/** Free flight beside the roost of a banished hunter of this rank. */
+async function star({rank,third=false}:{rank:number;third?:boolean}){
+  localStorage.setItem('yautja.spee.visual-v1','eco');
+  for(const {id} of STAR_SYSTEMS)for(const foe of banishedIn(id)){
+    const body=starSystem(id)!.bodies.find(b=>b.id===foe.body)!;
+    if(foe.rank!==rank||body.kind!=='planet')continue;
+    const s=createSpeeState();s.siteId=MONACO.id;s.realtime=true;
+    const log=newSpace({lat:43.72,lon:7.42});separate(log);
+    if(!departSystem(log,id,jd))continue;
+    const f=log.interstellar!;stepStarflight(f,idle,f.leg!.duration);
+    if(f.anchor!==body.id&&(!starTarget(f,body.id)||!starCommand(f,'jump')))continue;
+    if(f.leg)stepStarflight(f,idle,f.leg.duration);
+    f.charge=100;f.warning='';
+    s.phase='space';s.space=log;s.third=third;
+    await createSpeeStore().save(s);
+    return foe.name;
+  }
+  throw Error('Aucun repaire');
+}
 /** An honest register: every row passes the strict reader, as if it had been hunted. */
 async function trophies({hung,carried,systems}:{hung:number;carried:number;systems:string[]}){
   const takes:ExoTake[]=[],styles=['duel','stalk','ordinary'] as const;
@@ -127,6 +171,6 @@ async function trophies({hung,carried,systems}:{hung:number;carried:number;syste
   if(!text)throw Error('Registre du mur refusé');
   localStorage.setItem(EXO_HUNT_KEY,text);
 }
-Object.assign(globalThis,{speeStage:stage,speeHangar:trophies,speeMount:()=>{
+Object.assign(globalThis,{speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});

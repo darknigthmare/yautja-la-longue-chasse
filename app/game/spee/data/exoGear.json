@@ -1,0 +1,20 @@
+{
+  "cell": 36, "share": 0.3, "drawM": 130, "reachM": 3.4, "faceDeg": 75, "quietM": 34,
+  "bag": 24, "taken": 2048, "alertS": 6,
+  "materials": {
+    "metal": {"name": "Métal noir", "color": "#56627c", "glow": "#8fb4ff"},
+    "crystal": {"name": "Cristal chantant", "color": "#7fd6e6", "glow": "#b7fbff"},
+    "resin": {"name": "Résine fossile", "color": "#c8792c", "glow": "#ffc065"}
+  },
+  "biomes": {
+    "jungle": [2, 2, 6], "fungal": [1, 4, 5], "desert": [5, 3, 2], "ice": [2, 7, 1],
+    "volcano": [7, 2, 1], "ocean": [3, 4, 3], "swamp": [2, 1, 7], "ruins": [5, 4, 1], "other": [4, 3, 3]
+  },
+  "gear": {
+    "coil": {"name": "Bobine de canon", "text": "Un tir de plasma demande 26 de charge au lieu de 32.", "cost": [3, 5, 0], "effect": {"plasmaCharge": 0.8125}},
+    "plates": {"name": "Plaques de poitrine", "text": "Les charges des prédateurs blessent 15 % de moins.", "cost": [7, 0, 3], "effect": {"harm": 0.85}},
+    "soles": {"name": "Semelles de chasse", "text": "Vos pas portent 30 % moins loin.", "cost": [0, 1, 7], "effect": {"steps": 0.7}},
+    "core": {"name": "Cœur d’énergie", "text": "Le masque se recharge 25 % plus vite.", "cost": [4, 6, 1], "effect": {"recharge": 1.25}},
+    "lens": {"name": "Lentille de piste", "text": "La vision Traces garde les pas deux fois plus longtemps.", "cost": [1, 6, 3], "effect": {"prints": 2}}
+  }
+}

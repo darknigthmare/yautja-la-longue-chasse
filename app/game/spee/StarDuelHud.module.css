@@ -1,0 +1,46 @@
+.note {position:absolute;left:50%;top:158px;transform:translateX(-50%);padding:7px 16px;background:#01101bcc;color:#eff9f7;font-size:17px;font-weight:570;pointer-events:none;max-width:88vw;text-align:center}
+.note[data-tone=good] {color:#89efdc}
+.note[data-tone=warn] {color:#ffb59d}
+.call {position:absolute;left:50%;bottom:205px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:7px 8px 7px 16px;background:#120a08d9;border-left:2px solid #ff7a52;white-space:nowrap}
+.call b {color:#ffc3ac}
+.call button {pointer-events:auto}
+.duel {position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 3px #000}
+.duel button {pointer-events:auto;text-shadow:none;touch-action:none}
+.foe {position:absolute;left:50%;top:78px;transform:translateX(-50%);width:min(340px,46vw);display:grid;gap:5px;padding:8px 14px;background:#120a08c4}
+.foe header {display:flex;justify-content:space-between;align-items:baseline}
+.foe header strong {font-size:16px;font-weight:570;color:#ffd8c8}
+.foe header span {font:14px ui-monospace,monospace}
+.duel .foe small {text-align:center;color:#e9f3f1;font:570 14px system-ui,sans-serif;letter-spacing:0}
+.duel .foe small[data-alert] {color:#ff9d80}
+.foe .bar span {position:absolute;clip-path:inset(50%)}
+.foe .bar {grid-template-columns:1fr}
+.bar {display:grid;grid-template-columns:82px 1fr;align-items:center;gap:9px;font-size:12.5px;position:relative}
+.bar i {height:7px;background:#ffffff24;display:block;overflow:hidden}
+.bar b {display:block;height:100%;background:#89efdc;transform-origin:left}
+.bar[data-tone=foe] b {background:#ff7a52}
+.bar[data-tone=hull] b {background:#e8f1ef}
+.bar[data-tone=heat] b {background:#ffb45e}
+.bar[data-tone=jam] {color:#ffb59d}
+.bar[data-tone=jam] b {background:#ff5d3d}
+.own {position:absolute;left:var(--gutter);bottom:96px;width:min(250px,40vw);display:grid;gap:6px;padding:10px 12px;background:#03131b99}
+.keys {position:absolute;right:var(--gutter);bottom:96px;display:grid;gap:7px;justify-items:end}
+.keys .fire {background:#ff7a52;color:#160704;border-color:#ff7a52;font-weight:620}
+.ring {position:absolute;left:50%;top:50%;width:min(300px,54vh);aspect-ratio:1}
+.ring i {position:absolute;left:50%;top:0;margin-left:-11px;border:11px solid transparent;border-top:0;border-bottom:19px solid #ff7a52}
+.help {position:absolute;left:50%;bottom:22px;transform:translateX(-50%);margin:0;white-space:nowrap;font-size:12.5px;color:#d9e6e4}
+@media (pointer:coarse),(max-width:900px) {
+  .help {display:none}
+  .foe {width:min(340px,76vw)}
+  .note {top:252px;font-size:15px;width:max-content}
+  .own {bottom:auto;top:160px;width:min(210px,52vw);padding:7px 9px}
+  .keys {bottom:150px}
+  .keys button {min-height:46px;min-width:96px}
+  .call {white-space:normal;width:max-content;max-width:92vw;bottom:225px}
+}
+@media (max-height:520px) {
+  .foe {top:54px}
+  .own {top:104px}
+  .keys {bottom:62px}
+  .call {bottom:104px}
+  .note {top:22%;font-size:14px}
+}

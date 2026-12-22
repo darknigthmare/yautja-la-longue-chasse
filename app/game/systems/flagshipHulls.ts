@@ -9,7 +9,7 @@ export const FLAGSHIP_HULL_IDS = Object.freeze([
 /** Sous-ensemble des identifiants persistés doté d'une coque de chasse. */
 export type FlagshipHullId = (typeof FLAGSHIP_HULL_IDS)[number];
 
-/** Multiplicateurs du skiff de référence, sans modification du vol. */
+/** Multiplicateurs de la coque de référence : le vol manuel de SPEE reste celui d’origine. */
 export const NEUTRAL_FLIGHT = Object.freeze({ thrust: 1, turn: 1, drag: 1, hover: 1, mass: 1 });
 
 /** Coefficients sans unité, limités à ±20 % du skiff. */

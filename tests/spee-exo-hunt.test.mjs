@@ -286,3 +286,25 @@ test('équilibre mesuré : temps de combat et survie sur 24 mondes par profil, a
   assert.ok(metrics.alpha[1].wins > metrics.alpha[0].wins);
   assert.ok(metrics.grazer[1].mean < metrics.stalker[1].mean && metrics.stalker[1].mean < metrics.alpha[1].mean);
 });
+
+test('la lumière d’un feu tient les prédateurs à distance, sauf celui que le chasseur a blessé', () => {
+  for (const niche of ['stalker', 'alpha']) {
+    const s = scene(niche, {distance: 9}), fires = [{lat: s.log.exo.lat, lon: s.log.exo.lon}];
+    let turn = s;
+    for (let i = 0; i < 30 * clock.hz; i++) {
+      turn = play(turn, {fires});
+      assert.equal(eventsOf(turn, 'hurt').length + eventsOf(turn, 'tell').length, 0);
+    }
+    assert.equal(turn.hunt.save.health, hunter.health);
+    assert.ok(rangeTo(turn.log.exo, animals(turn.log)[0], radius).distance > 12, niche);
+    // The same wait in the dark is not safe.
+    let dark = scene(niche, {distance: 9}), hurt = 0;
+    for (let i = 0; i < 30 * clock.hz && !hurt; i++) { dark = play(dark); hurt += eventsOf(dark, 'hurt').length; }
+    assert.ok(hurt, niche);
+  }
+  // A shot fired from the light ends the truce.
+  const shot = scene('stalker', {distance: 9}), fires = [{lat: shot.log.exo.lat, lon: shot.log.exo.lon}];
+  let turn = play(shot, {fires, action: 'plasma'}), told = 0;
+  for (let i = 0; i < 40 * clock.hz && !told; i++) { turn = play(turn, {fires}); told += eventsOf(turn, 'tell').length; }
+  assert.ok(told);
+});

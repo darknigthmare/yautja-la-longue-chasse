@@ -1,9 +1,11 @@
 import tuning from './data/exoHuntTuning.json';
+import {light as fireLight} from './data/exoCamp.json';
 import {localHabitats, MATURITY, SENSE_RANGE, type Habitat, type Resident, type ResidentControl} from './biosphere';
 import {REGION_SIZE} from './habitatCells';
 import {clamp, mul, seedOf, type StarNode} from './starCatalog';
 import {makeTerrain, rangeTo, surfaceFrame, travel, wrap, type ExoPoint, type ExoTerrain} from './exoTerrain';
 import type {ExoSurface} from './exoSurface';
+import type {GearEffects} from './exoGear';
 import type {SpaceLog} from './space';
 import {
   exoHuntBody, exoNiche, exoProtection, exoSpecies, fileExoSurvey, sameExoWorld, validHuntDate,
@@ -26,6 +28,10 @@ type Behaviour = 'circle' | 'tell' | 'charge' | 'recover' | 'flee' | 'lost';
 /** action is an edge, harvest and cloak are held. Wind blows towards this bearing in radians. */
 export type ExoHuntInput = {
   jd: number; action?: ExoHuntAction; harvest?: boolean; cloak?: boolean; maskOn?: boolean; wind?: number;
+  /** What the hunter wears. Absent, every factor is 1. */
+  gear?: GearEffects;
+  /** Fires burning nearby. No unhurt predator walks into their light. */
+  fires?: readonly ExoPoint[];
 };
 /** Transient encounter information, separate from the resident's metabolic energy. */
 export type ExoEncounter = {
@@ -170,7 +176,7 @@ function detect(frame: Frame, target: Target) {
   const {e, terrain, input, hunt, noise} = frame;
   const {distance, bearing} = rangeTo(e, target.a, terrain.radius);
   const wind = input.wind === undefined ? 0 : sense.windM * Math.max(0, Math.cos(input.wind - bearing));
-  const sound = Math.max(noise, e.alert > 0 ? sense.drillM : 0, e.motion * sense.footstepFactor);
+  const sound = Math.max(noise, e.alert > 0 ? sense.drillM : 0, e.motion * sense.footstepFactor * (input.gear?.steps ?? 1));
   if (distance <= Math.max(wind, sound)) return true;
   const sight = (target.a.hunter ? sense.visionM : sense.grazerM) * (hunt.cloaked ? sense.cloakFactor : 1);
   if (distance > sight) return false;
@@ -305,13 +311,15 @@ function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alp
     Math.abs(terrain.sample(a) - e.floor) <= p.reachM;
   if (!reached && moved && tick + 1 < actor.until) return;
   if (reached && tick >= hunt.dodgeUntil) {
-    const damage = Math.min(hunt.save.health, p.damage);
+    const damage = Math.min(hunt.save.health, p.damage * (frame.input.gear?.harm ?? 1));
     hunt.save.health -= damage; frame.hurt = true;
     reveal(frame);
     emit(frame, {type: 'hurt', id, damage, health: hunt.save.health});
   } else emit(frame, {type: 'evaded', id});
   actor.mode = 'recover'; actor.until = tick + p.recoverTicks;
 }
+
+const firelit = ({input, e, terrain}: Frame) => !!input.fires?.some(f => rangeTo(e, f, terrain.radius).distance <= fireLight.hunterM);
 
 function react(frame: Frame, target: Target) {
   const {hunt, e} = frame;
@@ -335,6 +343,12 @@ function react(frame: Frame, target: Target) {
     const profile = tuning.bestiary.species[niche];
     const speed = 'flightMps' in profile ? (actor.hp < card.hp ? wound.limpMps : profile.flightMps) : wound.flightMps;
     move(frame, target, rangeTo(a, actor.lastSeen, frame.terrain.radius).bearing + Math.PI, speed);
+  } else if ((niche === 'stalker' || niche === 'alpha') && actor.hp === card.hp && actor.mode !== 'charge' && firelit(frame)) {
+    // It keeps its distance and stops being a threat. Blood drawn first ends the truce.
+    const away = rangeTo(a, e, frame.terrain.radius);
+    a.activity = 'migrate';
+    delete hunt.actors[id];
+    if (away.distance < fireLight.awayM) move(frame, target, away.bearing + Math.PI, fireLight.retreatMps);
   } else if (niche === 'stalker' || niche === 'alpha') {
     a.activity = 'hunt';
     predator(frame, target, actor, niche);
@@ -431,10 +445,11 @@ function command(frame: Frame, action: ExoHuntAction) {
   }
   if (action === 'core') return core(frame);
   if (input.maskOn === false) return emit(frame, {type: 'refused', reason: 'mask'});
-  if (!s.charge || (action === 'plasma' && s.charge < plasma.charge)) return emit(frame, {type: 'refused', reason: 'charge'});
+  const load = plasma.charge * (input.gear?.plasmaCharge ?? 1);
+  if (!s.charge || (action === 'plasma' && s.charge < load)) return emit(frame, {type: 'refused', reason: 'charge'});
   if (action === 'scan') return scan(frame);
   if (action === 'plasma') {
-    s.charge -= plasma.charge;
+    s.charge -= load;
     hunt.rechargeAt = s.tick + mask.rechargeDelay; hunt.nextShot = s.tick + plasma.cooldown;
     emit(frame, {type: 'plasma'});
     if (!strike(frame, 'plasma')) emit(frame, {type: 'miss', weapon: 'plasma'});
@@ -506,7 +521,7 @@ function tick(frame: Frame) {
     s.charge = Math.max(0, s.charge - mask.cloakPerSecond / clock.hz);
     hunt.rechargeAt = now + mask.rechargeDelay;
     if (!s.charge) reveal(frame);
-  } else if (now >= hunt.rechargeAt) s.charge = Math.min(mask.charge, s.charge + mask.chargePerSecond / clock.hz);
+  } else if (now >= hunt.rechargeAt) s.charge = Math.min(mask.charge, s.charge + mask.chargePerSecond * (input.gear?.recharge ?? 1) / clock.hz);
   while (hunt.tracks.length && now - hunt.tracks[0].tick >= wound.fadeTicks) hunt.tracks.shift();
 }
 

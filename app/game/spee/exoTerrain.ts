@@ -3,6 +3,9 @@ import {V,add,mul,sub,norm,dot,cross,unit,clamp,seedOf,type StarNode} from './st
 import type {Vec3} from './solar';
 
 export type ExoPoint={lat:number;lon:number};
+/** Ground kept free of plants: 16 m around a ruin, less around a halt. */
+export type ExoClearing=ExoPoint&{clear?:number};
+export const clearingKey=(list:readonly ExoClearing[])=>list.map(c=>c.lat+','+c.lon).join('|');
 export type ExoGallery=ExoPoint&Pick<Gallery,'heading'|'sections'|'blocked'>&{system:string;body:string};
 export type ExoDig=ExoPoint&{system:string;body:string;depth:number};
 export const CUT_RADIUS=4.2;

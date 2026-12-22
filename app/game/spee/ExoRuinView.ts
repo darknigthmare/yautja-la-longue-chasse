@@ -4,6 +4,7 @@ import {ruinPlan, signStrokes, type RuinPart, type RuinSite} from './exoRuins';
 import type {RuinScene} from './exoRuinSession';
 import type {StarNode} from './starCatalog';
 import {spatialHash} from './exoTerrain';
+import type {ExoVision} from './exoVision';
 
 const waiting = 0xffa84d, known = 0x5fcfbd, active = 0xc9fff2;
 /** One horizontal section of a stone: height, then half width and half depth. */
@@ -184,7 +185,7 @@ export class ExoRuinView {
     return {root, stones, stelae, bands: glow};
   }
 
-  update(scene: RuinScene | undefined, chart: ExoChart, body: StarNode, time: number, thermal: boolean, still = false) {
+  update(scene: RuinScene | undefined, chart: ExoChart, body: StarNode, time: number, vision: ExoVision, still = false) {
     const keep = new Set<RuinSite>();
     for (const {site, read} of scene?.sites ?? []) {
       let b = this.built.get(site);
@@ -201,10 +202,12 @@ export class ExoRuinView {
       b.stelae.forEach((mesh, i) => {
         const open = scene!.reading?.site === site && scene!.reading.stela === i;
         mesh.material.color.setHex(open ? active : read.includes(i) ? known : waiting).multiplyScalar(open ? 1 : read.includes(i) ? .62 : breath);
-        if (thermal) mesh.material.color.lerp(this.wake.setHex(0x3f55e8), .55);
+        if (vision === 'relief') mesh.material.color.multiplyScalar(1.9);
+        else if (vision !== 'bare') mesh.material.color.lerp(this.wake.setHex(0x3f55e8), .55);
       });
       b.bands.material.color.setHex(done ? known : 0x6b5438).multiplyScalar(done ? .55 + .3 * breath : .5 + .18 * read.length);
-      if (thermal) b.bands.material.color.lerp(this.wake.setHex(0x2c3bb0), .7);
+      if (vision === 'relief') b.bands.material.color.setHex(known).multiplyScalar(.9);
+      else if (vision !== 'bare') b.bands.material.color.lerp(this.wake.setHex(0x2c3bb0), .7);
     }
     for (const [site, b] of this.built) if (!keep.has(site)) { this.release(b); this.built.delete(site); }
   }

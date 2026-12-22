@@ -489,3 +489,31 @@ test('Un pilote v1 sur un nouveau lac ou des appuis dangereux reprend le vol san
     assert.equal(data.get(oldKey),original);
   });
 });
+
+test('Each hull flies the way its hangar card says, and the classic one exactly as before',()=>{
+  const at=(id,controls,frames=30,start={})=>{
+    const s=Object.assign(newFlight(paris,START_JD),{agl:900,manual:true,fast:0,heading:0,course:0,pitch:0,roll:0},start);
+    s.altitude=ground(s)+s.agl;
+    for(let i=0;i<frames;i++)stepFlight(s,{...idle,...controls},1/60,false,undefined,id&&flagshipHull(id));
+    return s;
+  };
+  const [classic,wolf,feral,kwei]=['classic-predator-spaceship','wolf-ship','feral-spaceship','kwei-ship'];
+  const mixed={forward:1,right:.4,lift:.3,yaw:.5,roll:.2};
+  assert.deepEqual(at(classic,mixed),at(undefined,mixed));
+  const speed=id=>at(id,{forward:1}).speed,climb=id=>at(id,{lift:1}).vertical,turn=id=>at(id,{yaw:1}).heading;
+  assert.ok(speed(wolf)>speed(kwei)&&speed(kwei)>speed(classic)&&speed(classic)>speed(feral));
+  assert.ok(climb(wolf)>climb(classic)&&climb(feral)>climb(classic)&&climb(kwei)<climb(classic));
+  assert.ok(turn(wolf)>turn(feral)&&turn(feral)>turn(classic)&&turn(classic)>turn(kwei));
+  for(const id of [wolf,feral,kwei])for(const measure of [speed,climb,turn]){
+    const ratio=measure(id)/measure(classic);
+    assert.ok(ratio>=.79&&ratio<=1.21,`${id} ${ratio}`);
+  }
+  // Air resistance settles each hull at its own pace, against the same soft limit.
+  for(const id of [classic,wolf,feral,kwei]){
+    const s=at(id,{forward:1,sprint:true},900),ratio=s.speed/at(classic,{forward:1,sprint:true},900).speed;
+    assert.ok(ratio>.79&&ratio<1.21,`${id} ${ratio}`);
+  }
+  // A guided approach does not depend on the hull.
+  const guided=id=>at(id,{},240,{assist:'descend',guideAltitude:0,manual:false});
+  assert.equal(guided(kwei).altitude,guided(classic).altitude);
+});

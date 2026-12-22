@@ -1,0 +1,16 @@
+.forge {display:grid;gap:26px}
+.forge h3 span {font:14px ui-monospace,monospace;color:var(--mint)}
+.forge .bag {grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px 28px}
+.bag li {display:flex;align-items:center;gap:10px}
+.bag i {width:9px;height:18px;clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}
+.bag b {font:600 17px ui-monospace,monospace;color:#eff9f7;margin-left:auto}
+.forge .gear {gap:0}
+.gear li {display:flex;justify-content:space-between;align-items:center;gap:20px;padding:13px 0;border-top:1px solid #94dacc26}
+.gear strong {font-size:16px;font-weight:570}
+.gear p {margin:2px 0 3px;color:#d3e3e1}
+.forge .gear small {display:block;color:#b9d0d0}
+.gear [data-short] {color:#ffb59d}
+.gear em {font-style:normal;color:var(--mint)}
+.gear button {flex:none}
+.forge .note {margin:0;color:#b9d0d0;font-size:13px}
+.warn {margin:0;color:#ffc9a0}

@@ -9,6 +9,7 @@ import {StationInteriorView} from './StationInteriorView';
 import {ExoView} from './ExoView';
 import type {HuntScene} from './exoHuntSession';
 import { StarView } from './StarView';
+import type {DuelScene} from './starDuelSession';
 import { VoyageMarker } from './VoyageMarker';
 import { VoyageSky, voyageBasis } from './VoyageSky';
 import { SpaceTrails } from './SpaceTrails';
@@ -179,7 +180,7 @@ export class SpaceView {
     c.updateProjectionMatrix();
   }
 
-  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene){
+  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene){
     const log=s.space;
     if(log?.exo){
       (this.exo??=new ExoView(this.world)).render(s,dt,hunt);
@@ -251,7 +252,7 @@ export class SpaceView {
       this.key.position.set(-5,4,9);this.key.intensity=2.1;
       if(stellar){
         const sky=this.stars??=new StarView(orbit.bayMaps.noise);
-        sky.render(renderer,c,stellar);
+        sky.render(renderer,c,stellar,duel);
         this.key.position.copy(sky.sunlight);
         this.solarKey.position.copy(sky.sunlight);
         this.solarKey.intensity=2.1;
@@ -267,7 +268,7 @@ export class SpaceView {
       renderer.autoClear=false;
       this.trails.render(renderer,c,this.attitude,s.time,pulse,jump,motion);
       const activeSky=stellar?this.stars:this.sky;
-      if(v&&activeSky)this.marker.render(renderer,c,activeSky.destination,s.third,shuttle,size.y);
+      if(v&&activeSky&&!duel)this.marker.render(renderer,c,activeSky.destination,s.third,shuttle,size.y);
       if(terrestrial)this.survey.render(log,renderer,c);
       if(visible)this.drawCarrier(c);
       if(shuttle||!s.third){

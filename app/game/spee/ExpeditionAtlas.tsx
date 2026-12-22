@@ -6,6 +6,7 @@ import {STAR_SYSTEMS,starLanding,starEntryCost,starInfo,starSystem,type StarSyst
 import {stellarPositions} from './starCatalog';
 import {chartObject,stationJob,surveyRange} from './galaxyRoutes';
 import {cellCount} from './fieldKit';
+import {StarDuelHud} from './StarDuelHud';
 import {AU} from './solar';
 import type {Expedition,Frame} from './Expedition';
 import base from './SpeeMode.module.css';
@@ -161,11 +162,15 @@ function Routes({game,f}:Props){
 export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
   const log=f.s.space!,flight=log.interstellar!,info=starInfo(flight);
   const {system,target,speed,range,bearing,pitch,traffic,station,returning}=info;
+  const fight=!!f.duel?.fight;
   const berthed=flight.mode==='docked',job=log.charts?.contract,offer=stationJob(log);
   const goal=job&&chartObject(job.sampled?job.station:job.object);
   const labels={docked:'À quai',coast:'Vol libre',jump:'Hypersaut',boost:'Impulsion',transit:returning?flight.origin?'Retour · '+starSystem(flight.origin.systemId)?.starName:'Retour solaire':'Transit',brake:'Freinage'};
   const action=(id:StarAction|'scan'|'job'|'abandon',key:string,label:string,disabled=false)=>
     <button disabled={disabled} data-star-action={id} onClick={e=>{game.stellar(id);e.currentTarget.blur();}}>{key&&<kbd>{key}</kbd>}{label}</button>;
+  const duel=f.duel&&<StarDuelHud duel={f.duel} challenge={()=>game.challenge()} flee={()=>game.stellar('boost')} sweep={()=>game.stellar('scan')} fire={down=>game.inputs.hold('KeyR',down)}/>;
+  // A duel leaves the glass to its own instruments.
+  if(fight)return <>{duel}{pad}</>;
   return <>
     <div className={base.mission+' '+css.helm}>
       <div className={base.eyebrow}>{system.name}</div>
@@ -207,6 +212,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
         {flight.mode!=='transit'&&action('return','K','Soleil')}
       </>}
     </div>
+    {duel}
     <div className={base.instructions}>ZQSD / WASD · Poussée　 Flèches · Orienter　 Espace / C · Altitude　 X · Frein</div>
     {pad}
   </>;

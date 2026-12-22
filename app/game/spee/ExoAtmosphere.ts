@@ -3,6 +3,7 @@ import tuning from './data/exoSky.json';
 import {AIR_GLSL,CLOUD_GLSL,CLOUD_PERIOD,daylight,duskExtinction,exoAir,skyFill,type Rgb} from './exoSky';
 import type {ExoWeather} from './exoWeather';
 import type {Vec3} from './solar';
+import type {Lens} from './exoVision';
 
 export type SkyTier=keyof typeof tuning.quality;
 const screen=`
@@ -75,7 +76,9 @@ export type SkyFrame={
   world:{centre:Vec3;axes:{east:Vec3;up:Vec3;north:Vec3};radius:number};
   sun:T.Vector3;tint:number;weather:ExoWeather;bearing:number;time:number;dt:number;
   /** 1 on the ground, 0 once the world is seen from space. */
-  coverage:number;thermal:boolean;tier:SkyTier;
+  coverage:number;lens?:Lens;
+  /** How much hotter than its animals the soil is, 0 to 1. */
+  warmth?:number;tier:SkyTier;
 };
 
 /** Sky, clouds, light and distance of a distant world, all from the same air and weather. */
@@ -94,11 +97,12 @@ export class ExoAtmosphere{
     exoNoise:{value:this.blank as T.Texture},exoCloudOrigin:{value:new T.Vector3()},exoCloudBasis:{value:new T.Matrix3()},
     exoLayer:{value:new T.Vector4(1500,1500,.4,6e6)},
     exoHaze:{value:.0008},exoMist:{value:0},exoCold:{value:0},exoColdAir:{value:new T.Color(0x0b0f43)},
+    exoLens:{value:new T.Vector4()},exoLines:{value:0},
   };
   private readonly own={
     march:{value:26},lightSteps:{value:3},keyLight:{value:new T.Color()},above:{value:new T.Color()},below:{value:new T.Color()},
     clouds:{value:null as T.Texture|null},pixel:{value:new T.Vector2()},frame:{value:0},flash:{value:0},
-    coverage:{value:1},night:{value:new T.Color(0x02040b)},hasClouds:{value:0},
+    coverage:{value:1},exoZenith:{value:new T.Vector3()},exoRim:{value:new T.Vector3()},night:{value:new T.Color(0x02040b)},hasClouds:{value:0},
   };
   private readonly scene=new T.Scene();
   private readonly quad=quad();
@@ -196,7 +200,7 @@ export class ExoAtmosphere{
     this.skyPass=pass(`
       varying vec3 sky;varying vec2 at;
       ${AIR_GLSL}${CLOUD_GLSL}${composite}
-      uniform vec3 keyLight,above,below,night;uniform float coverage,exoCold,flash;
+      uniform vec3 keyLight,above,below,night;uniform vec3 exoZenith,exoRim;uniform float coverage,exoCold,flash;
       void main(){
         vec3 d=normalize(sky);
         float day=smoothstep(-.2,.14,exoSun.y);
@@ -222,7 +226,7 @@ export class ExoAtmosphere{
         color+=vec3(.5,.6,.8)*flash*.12;
         // At night the true stars of the chart shine through the clear parts.
         float veil=coverage*max(max(smoothstep(0.,.45,day),1.-c.a),.86*exp(-max(0.,d.y)*7.));
-        vec3 frozen=mix(vec3(.004,.006,.045),vec3(.03,.035,.17),exp(-max(0.,d.y)*3.2))+vec3(.018,.024,.08)*(1.-c.a);
+        vec3 frozen=mix(exoZenith,exoRim,exp(-max(0.,d.y)*3.2));
         color=mix(color,frozen,exoCold);veil=mix(veil,coverage,exoCold);
         gl_FragColor=vec4(color,veil);
         #include <tonemapping_fragment>
@@ -271,7 +275,7 @@ export class ExoAtmosphere{
     this.horizon.setRGB(...low);
     u.exoGrey.value.fromArray(low);
     o.above.value.setRGB(...lift(zenith,1,.12));o.below.value.setRGB(...lift(bounce,.9,.04));
-    o.flash.value=w.flash;o.coverage.value=f.coverage;u.exoCold.value=f.thermal?1:0;
+    o.flash.value=w.flash;o.coverage.value=f.coverage;u.exoCold.value=f.lens?1:0;
     const {east,north,up}=f.world.axes,wind=w.wind*f.dt,P=CLOUD_PERIOD;
     if(!this.started){this.started=true;this.drift.setScalar((f.time*3.1)%P);}
     const s=Math.sin(f.bearing)*wind*1.8,c=Math.cos(f.bearing)*wind*1.8;
@@ -284,14 +288,18 @@ export class ExoAtmosphere{
     // The eye opens under a storm or at night, and never all the way.
     const lum=(c:T.Color)=>.21*c.r+.72*c.g+.07*c.b;
     const level=(lum(this.fill.color)*1.75+lum(this.key.color)*4.1*Math.max(.25,u.exoKey.value.y)*(1-.75*w.cover))/Math.PI;
-    const wanted=f.thermal?1.25:T.MathUtils.clamp(.98*Math.pow(1.1/Math.max(.02,level),.55),.9,2.5);
+    const wanted=f.lens?1.25:T.MathUtils.clamp(.98*Math.pow(1.1/Math.max(.02,level),.55),.9,2.5);
     this.exposure=this.exposure?this.exposure+(wanted-this.exposure)*(1-Math.exp(-f.dt*1.6)):wanted;
-    if(f.thermal){
+    if(f.lens){
+      const {lens}=f,warm=f.warmth??0,hot=this.ember;
       this.exposure=wanted;
-      this.key.color.setHex(0x4a62ff);this.key.intensity=.8;
-      this.fill.color.setHex(0x3a49d8);this.fill.groundColor.setHex(0x130a3c);this.fill.intensity=2;
-      this.horizon.setHex(0x0b0f43);
-    }
+      this.key.color.set(lens.key).lerp(hot.set(0xff6a3a),warm*.8);this.key.intensity=.8;
+      this.fill.color.set(lens.fill).lerp(hot.set(0xd8443a),warm*.8);this.fill.groundColor.set(lens.floor).lerp(hot.set(0x5a1424),warm*.8);
+      this.fill.intensity=2;
+      this.horizon.set(lens.air);u.exoColdAir.value.set(lens.air);
+      u.exoLens.value.fromArray(lens.lens);u.exoLines.value=lens.lines;
+      o.exoZenith.value.fromArray(lens.zenith);o.exoRim.value.fromArray(lens.rim);
+    }else{u.exoLens.value.w=0;u.exoLines.value=0;}
     const q=tuning.quality[f.tier];
     o.march.value=q.steps;o.lightSteps.value=q.light;
     if(this.key.castShadow!==!!q.shadow)this.key.castShadow=!!q.shadow;
@@ -324,7 +332,7 @@ export class ExoAtmosphere{
     m.onBeforeCompile=(shader,renderer)=>{
       before.call(m,shader,renderer);
       Object.assign(shader.uniforms,this.uniforms);
-      const head=`${AIR_GLSL}uniform float exoHaze,exoMist,exoCold;uniform vec3 exoColdAir;\n`;
+      const head=`${AIR_GLSL}uniform float exoHaze,exoMist,exoCold,exoLines;uniform vec3 exoColdAir;uniform vec4 exoLens;\n`;
       if(!lambert){
         shader.fragmentShader=head+shader.fragmentShader.replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>',`
           gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(exoGrey,exoColdAir,exoCold),1.-exp(-pow(vFogDepth*exoHaze,1.35)));
@@ -339,6 +347,19 @@ export class ExoAtmosphere{
         .replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>',`
           float exoRange=length(exoFrom);
           vec3 exoDir=exoFrom/max(.001,exoRange);
+          if(exoLens.w>0.){
+            // One sensor, one hue: only light and shape remain.
+            float exoLum=dot(gl_FragColor.rgb,vec3(.21,.72,.07));
+            vec3 exoSeen=exoLens.rgb*(.03+1.5*pow(exoLum,.8));
+            if(exoLines>0.){
+              // Edges where the surface turns, and a level every metre and a half.
+              float exoTurn=smoothstep(.22,.75,length(fwidth(normal)))*exp(-exoRange*.022);
+              float exoLevel=(cameraPosition.y+exoFrom.y)/1.5,exoWide=fwidth(exoLevel);
+              float exoLine=(1.-smoothstep(exoWide*.7,exoWide*1.7,abs(fract(exoLevel-.5)-.5)))*(1.-smoothstep(.05,.2,exoWide))*exp(-exoRange*.012);
+              exoSeen+=exoLens.rgb*exoLines*(.5*exoTurn+.42*exoLine);
+            }
+            gl_FragColor.rgb=mix(gl_FragColor.rgb,exoSeen,exoLens.w);
+          }
           float exoVeil=1.-exp(-pow(exoRange*exoHaze,1.35));
           // Mist lies in the hollows and thins with height.
           float exoLow=exoMist*exp(-max(0.,cameraPosition.y+exoFrom.y-exoFloor)*.045);
@@ -348,16 +369,17 @@ export class ExoAtmosphere{
       shader.fragmentShader='uniform float exoFloor;\n'+shader.fragmentShader;
       shader.uniforms.exoFloor=this.floor;
     };
-    m.customProgramCacheKey=()=>key+'-exo-air-1';
+    m.customProgramCacheKey=()=>key+'-exo-air-2';
     m.needsUpdate=true;
   }
+  private readonly ember=new T.Color();
   /** Height of the ground at the hunter's feet: the mist starts there. */
   readonly floor={value:0};
 
   /** Clouds in a reduced buffer, then the sky. The scene is drawn over them. */
-  sky(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,thermal:boolean){
+  sky(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,masked:boolean){
     if(!this.noise){this.noise=bakeNoise(renderer);this.uniforms.exoNoise.value=this.noise.texture;}
-    const q=tuning.quality[this.tier],o=this.own,volume=q.steps>0&&!thermal;
+    const q=tuning.quality[this.tier],o=this.own,volume=q.steps>0&&!masked;
     o.hasClouds.value=volume?1:0;
     if(volume){
       const size=renderer.getDrawingBufferSize(this.size),w=Math.max(8,Math.ceil(size.x*q.scale)),h=Math.max(8,Math.ceil(size.y*q.scale));
