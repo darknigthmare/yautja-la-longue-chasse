@@ -4,7 +4,7 @@ import { biomaskLifecycleProfileV1, normalizeBiomaskLifecycleV1,
   type BiomaskLifecycleV1 } from "../systems/biomaskLifecycleV1";
 import type { IslesBiomaskEntryV1 } from "./islesBiomaskV1";
 
-export const ISLES_BIOMASK_NETWORK_LIMITS_V3 = Object.freeze({ bytes: 2048, samples: 8,
+export const ISLES_BIOMASK_NETWORK_LIMITS_V3 = Object.freeze({ bytes: 2560, legacyBytes: 2048, samples: 8,
   intervalMs: 75, viewDelayMs: 150, interpolateGapMs: 250, futureMs: 250, replayAgeMs: 60000 });
 export interface IslesBiomaskSnapshotV3 {
   /** Terrain of the actor; a dropped piece can still belong to another terrain. */
@@ -36,11 +36,20 @@ const identifier = (v: unknown, max: number): v is string => typeof v === "strin
   v.trim() === v && !/[\u0000-\u001f\u007f]/.test(v) && !/(?:https?:|data:|blob:|file:|\/\/|\\|\.\.\/|^\/)/i.test(v);
 function record(v: unknown, allowed: readonly string[]): v is Record<string, unknown> {
   if (!v || typeof v !== "object" || Array.isArray(v)) return false;
-  const prototype = Object.getPrototypeOf(v), descriptors = Object.getOwnPropertyDescriptors(v);
-  return (prototype === Object.prototype || prototype === null) && Reflect.ownKeys(v).length === Object.keys(v).length &&
-    Object.keys(descriptors).every(key => allowed.includes(key) && descriptors[key].enumerable && "value" in descriptors[key]);
+  try {
+    const prototype = Object.getPrototypeOf(v), descriptors = Object.getOwnPropertyDescriptors(v);
+    return (prototype === Object.prototype || prototype === null) && Reflect.ownKeys(v).length === Object.keys(v).length &&
+      Object.keys(descriptors).every(key => allowed.includes(key) && descriptors[key].enumerable && "value" in descriptors[key]);
+  } catch { return false; }
 }
 const point = (v: unknown) => record(v, ["x", "y"]) && finite(v.x, -1e7, 1e7) && finite(v.y, -1e7, 1e7);
+/** Reserve the additive bytes only for actual motion/retained pickup rotation.
+ * An absent legacy field keeps both its old wire shape and its old budget. */
+function byteLimit(snapshot: IslesBiomaskSnapshotV3): number {
+  const mask = snapshot.item?.mask;
+  return mask?.groundMotionV6 || mask?.operation?.groundAngleV6 !== undefined
+    ? ISLES_BIOMASK_NETWORK_LIMITS_V3.bytes : ISLES_BIOMASK_NETWORK_LIMITS_V3.legacyBytes;
+}
 
 /** Closed shape before lifecycle normalization, so unknown action/owner/source
  * fields cannot survive as an innocent-looking normalized snapshot. */
@@ -49,11 +58,13 @@ export function parseIslesBiomaskSnapshotV3(value: unknown, expectedMaskId?: str
   if (value.item === null) return { world: value.world, paused: value.paused, item: null };
   const item = value.item;
   if (!record(item, ["mask", "world", "elevation"]) ||
-      !record(item.mask, ["version", "maskId", "location", "condition", "ground", "operation"]) ||
+      !record(item.mask, ["version", "maskId", "location", "condition", "ground", "operation", "groundMotionV6"]) ||
       !identifier(item.mask.maskId, 256) || expectedMaskId !== undefined && item.mask.maskId !== expectedMaskId ||
       item.mask.ground !== null && !point(item.mask.ground)) return null;
+  const motion = item.mask.groundMotionV6;
+  if (motion != null && !record(motion, ["version", "vx", "vy", "lift", "vz", "angle", "spin", "age", "remainder"])) return null;
   const op = item.mask.operation;
-  if (op !== null && (!record(op, ["kind", "elapsed", "destination", "forced", "fromStowed", "ground"]) ||
+  if (op !== null && (!record(op, ["kind", "elapsed", "destination", "forced", "fromStowed", "ground", "groundAngleV6"]) ||
       op.ground !== undefined && !point(op.ground))) return null;
   const mask = normalizeBiomaskLifecycleV1(item.mask);
   if (!mask) return null;
@@ -62,7 +73,7 @@ export function parseIslesBiomaskSnapshotV3(value: unknown, expectedMaskId?: str
     : item.world !== null || item.elevation !== null) return null;
   const snapshot: IslesBiomaskSnapshotV3 = { world: value.world, paused: value.paused,
     item: { mask, world: onTerrain ? item.world as string : null, elevation: onTerrain ? item.elevation as number : null } };
-  return new TextEncoder().encode(JSON.stringify(snapshot)).byteLength <= ISLES_BIOMASK_NETWORK_LIMITS_V3.bytes ? snapshot : null;
+  return new TextEncoder().encode(JSON.stringify(snapshot)).byteLength <= byteLimit(snapshot) ? snapshot : null;
 }
 export function parseIslesBiomaskPacketV3(value: unknown): IslesBiomaskPacketV3 | null {
   if (!record(value, ["v", "session", "revision", "seq", "t", "baseline", "ageMs", "snapshot"]) || value.v !== 1 ||
@@ -74,7 +85,7 @@ export function parseIslesBiomaskPacketV3(value: unknown): IslesBiomaskPacketV3 
   const packet: IslesBiomaskPacketV3 = { v: 1, session: value.session, revision: value.revision,
     seq: value.seq, t: value.t, snapshot,
     ...(value.baseline ? { baseline: true, ...(value.ageMs !== undefined ? { ageMs: value.ageMs as number } : {}) } : {}) };
-  return new TextEncoder().encode(JSON.stringify(packet)).byteLength <= ISLES_BIOMASK_NETWORK_LIMITS_V3.bytes ? packet : null;
+  return new TextEncoder().encode(JSON.stringify(packet)).byteLength <= byteLimit(snapshot) ? packet : null;
 }
 export function createIslesBiomaskTrackV3(): IslesBiomaskTrackV3 {
   return { seq: 0, t: -1, arrivalAt: -Infinity, receivedAt: -Infinity, offset: null, samples: [] };

@@ -3,13 +3,18 @@ import { earthSampling } from './earthSampling';
 import { START_JD, sunPosition } from './physics';
 import { Panels } from './models';
 import { Carrier } from './Carrier';
+import type { FlagshipHullSpec } from '../systems/flagshipHulls';
+import { CLASSIC_HULL } from './hull';
 
 // The outboard lanes are reserved for the docking arms. A pilot can enter
 // the central aisle only from the ramp foot, never through a wing or nose.
-export function hangarBlocked(x: number, z: number) {
+export function hangarBlocked(x: number, z: number, spec:FlagshipHullSpec=CLASSIC_HULL) {
   if (Math.abs(x) > 10 || z > 19 || z < -11) return true;
   if (Math.abs(Math.abs(x) - 2.7) < .96 && Math.abs(z - 17.4) < .83) return true;
-  return z < 7 && z > -7.5 && Math.abs(x) < 5.2 && (z < .64 || Math.abs(x) > .83);
+  const sections=spec.silhouette.sections,side=Math.abs(x);
+  const end=Math.max(7,sections[sections.length-1].z+.5);
+  return z<end && z>sections[0].z-.5 && side<spec.dimensions.beam/2+.5 &&
+    (z<.64 || side>.83 && (z<7 || side>1.4));
 }
 
 export function hangarFloor(x: number, z: number) {
@@ -144,17 +149,17 @@ function berth() {
   return room;
 }
 
-// The skid shoes run from |x|=1.75 to 2.59 m. The outer chocks move
-// inward only after touchdown, then hold the shoe beneath a short lip.
-function chocks(side:number){
+// Une mâchoire extérieure par semelle de 59 cm, une paire sur le patin
+// axial des tricycles. Les lèvres passent au-dessus des 17,4 cm de semelle.
+function chocks(side:number,spec:FlagshipHullSpec){
   const b=new Panels();
-  for(const z of [-2.32,2.82]){
-    b.box(iron,side*2.85,.115,z,.51,.23,1.14);
-    b.box(bronze,side*2.67,.253,z,.45,.071,1.01);
-    b.box(blue,side*2.76,.295,z,.066,.023,.82,true);
-    for(const d of [-.38,.38]){
-      b.box(steel,side*2.97,.2,z+d,.23,.12,.17);
-      b.add(new T.CylinderGeometry(.053,.053,.08,8),charcoal,side*2.97,.26,z+d);
+  for(const {x,z} of spec.anchors.landingPads){
+    if(side*x<0)continue;
+    b.box(iron,x+side*.47,.094,z,.32,.188,.77);
+    b.box(bronze,x+side*.373,.21,z,.28,.052,.716);
+    b.box(blue,x+side*.41,.24,z,.053,.016,.64,true);
+    for(const d of [-.27,.27]){
+      b.add(new T.CylinderGeometry(.043,.043,.038,8),steel,x+side*.56,.2,z+d);
     }
   }
   return b.build('skid-chocks-'+side);
@@ -176,7 +181,7 @@ function stars() {
 export class Hangar {
   readonly root = new T.Group();
   private carrier?:Carrier;
-  private locks=[chocks(-1),chocks(1)];
+  private locks:T.Group[];
   private lamp = new T.PointLight(0xff9a5d, 25, 9);
   private solar=new T.Vector3();
   private shadow=new T.Mesh(new T.CircleGeometry(1,40),new T.MeshBasicMaterial({
@@ -187,7 +192,8 @@ export class Hangar {
   private sky=new T.Group();
   private axes=new T.Matrix3();
   private drift={value:0};
-  constructor(scene: T.Scene,maps:{day:T.Texture;night:T.Texture;noise:T.Texture}) {
+  constructor(scene: T.Scene,maps:{day:T.Texture;night:T.Texture;noise:T.Texture},spec:FlagshipHullSpec=CLASSIC_HULL) {
+    this.locks=[chocks(-1,spec),chocks(1,spec)];
     // At 408 km the Earth's limb spans about 140 degrees. The scaled sphere
     // follows the eye, so walking on the deck introduces no local parallax.
     const scale=180/(6371+408);
@@ -250,7 +256,7 @@ export class Hangar {
     pad.position.set(0, 4, 10);
     this.shadow.rotation.x=-Math.PI/2;
     this.shadow.position.y=.017;
-    this.shadow.scale.set(4.78,4.89,1);
+    this.shadow.scale.set(spec.dimensions.beam*.55,spec.dimensions.length*.47,1);
     this.sky.add(stars(),planet);
     this.lights.add(skylight,rim,fill,this.lamp,pad);
     this.structure.add(...this.locks);

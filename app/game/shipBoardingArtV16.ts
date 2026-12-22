@@ -1,4 +1,5 @@
 import catalogue from "./data/shipBoardingArtV16.json";
+import { CARGO_LOG_SECONDS_V19 } from "./systems/shipBoardingCargoLogV19";
 import type { BoardingCaptiveActorV10 } from "./systems/shipBoardingCaptivesV10";
 import { boardingNativePassengerStatusV13, type BoardingNativeSessionV13 } from "./systems/shipBoardingNativeSessionV13";
 import type { ShipBoardingDeckV1 } from "./systems/shipBoardingV1";
@@ -157,7 +158,7 @@ export function drawBoardingCaptivesV16(
 }
 
 export interface BoardingMechanismV16 {
-  kind: "hatch" | "reactor" | "valve";
+  kind: "hatch" | "reactor" | "valve" | "cargo-log";
   x: number;
   y: number;
   active: boolean;
@@ -173,6 +174,10 @@ export function boardingMechanismsV16(scene: BoardingArtSceneV16, decks: readonl
     y: scene.world.floorY, active: escape?.hatchSealed === true, label: escape?.hatchSealed ? "SAS SCELLÉ" : "SAS D’AMARRAGE",
     seal: escape?.hatchSealed ? 1 : escape && escape.hatchRequiredSeconds > 0
       ? clamp(escape.hatchSeconds / escape.hatchRequiredSeconds, 0, 1) : 0 }];
+  const log = escape?.cargoLogV19;
+  if (log) result.push({ kind: "cargo-log", x: scene.world.width - log.at, y: scene.world.floorY,
+    active: false, label: log.copiedAt === null ? "REGISTRE DE SOUTE" : "REGISTRE COPIÉ",
+    seal: clamp(log.holdSeconds / CARGO_LOG_SECONDS_V19, 0, 1) });
   let reverseProgress = 0;
   for (const deck of [...decks].reverse()) {
     if (deck.kind === "engine-room" || deck.kind === "bridge") {
@@ -207,12 +212,24 @@ export function drawBoardingMechanismsV16(
       drawSprite(context, "airlock-leaf", images, mechanism.x + (1 - mechanism.seal) * 78, mechanism.y, 78, "width");
       context.restore();
       drawSprite(context, "airlock-frame", images, mechanism.x, mechanism.y, height, "height");
+    } else if (mechanism.kind === "cargo-log") {
+      const { x, y, seal } = mechanism;
+      context.fillStyle = "#132426";
+      context.fillRect(x - 9, y - 64, 18, 64);
+      context.fillRect(x - 28, y - 88, 56, 44);
+      context.strokeStyle = seal === 1 ? "#83e4c2" : "#ffd58e";
+      context.lineWidth = 2;
+      context.strokeRect(x - 28, y - 88, 56, 44);
+      context.fillStyle = "#91afac";
+      for (let i = 0; i < 3; i++) context.fillRect(x - 20, y - 79 + 6 * i, 36 - 5 * i, 3);
+      context.fillStyle = "#83e4c2";
+      context.fillRect(x - 20, y - 56, 40 * seal, 5);
     } else drawSprite(context, mechanism.kind === "reactor" ? "reactor-console" : "pressure-valve",
       images, mechanism.x, mechanism.y, height, "height");
     // Keep instructions above standing actors and use separate lines for the
     // nearby console and valve, so passenger names cannot cover the controls.
     const labelY = mechanism.y - (mechanism.kind === "hatch" ? height + 12
-      : mechanism.kind === "reactor" ? 164 : 198);
+      : mechanism.kind === "reactor" ? 164 : mechanism.kind === "cargo-log" ? 146 : 198);
     context.font = "bold 11px system-ui, sans-serif"; context.textAlign = "center";
     const labelWidth = Math.min(240, context.measureText(mechanism.label).width) + 12;
     context.fillStyle = "rgba(9, 15, 17, .9)";

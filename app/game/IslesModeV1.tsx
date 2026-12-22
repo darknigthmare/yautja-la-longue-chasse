@@ -22,10 +22,12 @@ import { cycleVisionMode, type VisionMode, type VisionRenderMode } from "./visio
 import { biomaskConditionLabelV1, biomaskOnlineV1, biomaskWornV1, type BiomaskCommandV1, type BiomaskLifecycleV1 } from "./systems/biomaskLifecycleV1";
 import { sampleBiomaskPresentationV1 } from "./biomaskPresentationV1";
 import { biomaskVisionLabelV1 } from "./biomaskVisionV1";
-import { createIslesBiomaskV1, commandIslesBiomaskV1, stepIslesBiomaskV1, damageIslesBiomaskV1,
-  exportIslesBiomasksV1, islesGroundBiomaskV1, islesBiomaskCanvasStateV1, islesBiomaskVisionV1,
+import { createIslesBiomaskV1, commandIslesBiomaskV1, stepIslesBiomaskV1, damageIslesBiomaskV1, damageIslesGroundBiomaskV5,
+  exportIslesBiomasksV1, islesGroundBiomaskV1, islesBiomaskCanvasStateV1, islesBiomaskVisionV1, islesBiomaskContactSessionV5,
   type IslesBiomaskInputV1, type IslesBiomaskResultV1 } from "./isles/islesBiomaskV1";
 import { mitigateIslesBiomaskHitV3 } from "./isles/islesBiomaskCombatV3";
+import { createIslesGroundMaskSurfaceV5, type IslesGroundMaskContactV5 } from "./isles/islesGroundMaskGeometryV5";
+import { createIslesLocalGroundMaskAudioV5 } from "./isles/islesLocalGroundMaskAudioV5";
 import { islesShotTargetV3, type IslesShotContactV3 } from "./isles/islesShotContactV3";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
 import { solvePredatorLeapRig } from "./hunterLeapPose";
@@ -1344,6 +1346,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let pendingRecon:"recall"|"hold"|"follow"|"recover"|"scout"|"patrol"|undefined;
     reconCommandRef.current=command=>{if(!pausedNow){pendingRecon=command;canvas.focus({preventScroll:true});}};
     const remoteMaskAudio=createIslesRemoteBiomaskAudioV4({createChannel:()=>audio.createSceneAudio(),nowMs:()=>performance.now()});
+    const localGroundMaskAudio=createIslesLocalGroundMaskAudioV5({createChannel:()=>audio.createSceneAudio(),nowMs:()=>performance.now()});
     const effects=normalizeYautjaEffectsPreferences(hunter.appearance.effectsV267);
     const cloakProfile=effects.cloakProfile==="auto"?yautjaCloakStyleForMaskV267(hunter.appearance.biomaskId):effects.cloakProfile;
     /** ISLES-LOT-B (LD5): the traversal corridor under the hunter this frame (null outside one). */
@@ -2858,6 +2861,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       }
       remoteAudio.update({nowMs:peerNow,listener:{x:actor.x,y:actor.y,z:actor.z,yaw},peers:audioPeers,paused:pausedNow,hidden:document.hidden});
       remoteMaskAudio.update({nowMs:peerNow,world:biomask.world,listener:{x:actor.x,y:actor.y,z:actor.z,yaw},peers:audioPeers,paused:pausedNow,hidden:document.hidden});
+      localGroundMaskAudio.update({x:actor.x,y:actor.y,z:actor.z,yaw},pausedNow||document.hidden);
       return{peerNow,audioPeers};
     };
     onRemoteChange=()=>{refreshRemoteAudio();localHandshakeV277?.statusChanged(localNet?.status);};
@@ -2866,7 +2870,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const setPause=(next:boolean)=>{
       pausedNow=next;keys.clear();pressed.clear();keyboardCodes.clear();gamepadCodes.clear();gamepadNeedsNeutral=true;acc=0;last=performance.now();
       leap=suspendPredatorLeap(leap);suspendIslesEquipmentV268(equipment);faceCue=null;
-      stopNetworkVocal();stopNetworkBiomaskSfx();remoteAudio.suspend();remoteMaskAudio.suspend();maskOptics.clear();maskFlashAt=-100;
+      stopNetworkVocal();stopNetworkBiomaskSfx();remoteAudio.suspend();remoteMaskAudio.suspend();localGroundMaskAudio.stop();maskOptics.clear();maskFlashAt=-100;
       holdToggles=stepHoldTogglesV112(holdToggles,{up:false,aim:false},true);gripDirection=null;aiming=false;aimTarget=undefined;
       pendingField.length=0;pendingSupport.length=0;pendingBiomask.length=0;pendingRecon=undefined;plasmaLock=null;
       audio.setPaused(next);sound.setPaused(next);setPaused(next);
@@ -3139,7 +3143,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return entaillesPerchoirs.concat(entaillesChasse.filter(mark=>Math.abs(mark.x-actor.x)<near&&Math.abs(mark.z-actor.z)<near));
     };
     const supportGround=(x:number,z:number)=>{const [tx,tz]=tileAtV1(map,x,z);return tx>=0&&tz>=0&&tx<map.width&&tz<map.depth&&isWalkableV1(map,tx,tz)&&kindAtV1(map,tx,tz)!=="water"?groundHeight(x,z):null;};
-    const biomaskInput=(currentActor=actor):IslesBiomaskInputV1=>({actor:{...currentActor,health:health()},paused:pausedNow,groundAt:supportGround,clear:lineClear,
+    const biomaskInput=(currentActor=actor):IslesBiomaskInputV1=>({actor:{...currentActor,health:health()},paused:pausedNow,groundAt:supportGround,clear:lineClear,groundSurfaceV6:groundBiomaskSurfaceV5,
       busy:currentActor.swimming||currentActor.wading||!!living?.riding||equipment.healRemaining>0||equipment.melee.phase!=="idle"||
         equipment.melee.defensePhase!=="neutral"||equipment.chargeSeconds>0||!!fieldcraft.rites.operation||!!fieldcraft.rites.carryingCorpseId||
         !!match?.yautja.trophy||!!free?.player.trophy||!!living?.trophies.taking});
@@ -3151,12 +3155,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       thermal=online&&vision==="thermal";
       // The scrambled or blind biomask of Grayhaven holds here too (islesGrayhavenBiomaskViewV1, set at the frame's start).
       if(online&&(grayScrambled||grayBlind)&&!grayScramble.visionOn){vision="normal";thermal=false;}
-      for(const cue of result.sounds)audio.playSfx(cue);
+      const groundImpact=result.events.some(event=>event.type==="ground-impact"||event.type==="ground-damage"||event.type==="ground-failure");
+      if(!groundImpact)for(const cue of result.sounds)audio.playSfx(cue);
       if(result.events.length){
         const interrupted=result.events.some(event=>event.type==="interrupted");
         if(interrupted)stopNetworkBiomaskSfx();
         const physicalSound=islesBiomaskSfxEventV4(biomask,result.events,currentActor,{paused:pausedNow,hidden:document.hidden,
           groundAt:supportGround,nativeFrame:localHunterFrame(),appearance:hunter.appearance});
+        if(physicalSound?.action==="events"&&groundImpact)localGroundMaskAudio.play(physicalSound.events,physicalSound.maskId,{x:currentActor.x,y:currentActor.y,z:currentActor.z,yaw},pausedNow||document.hidden);
         if(physicalSound&&(!interrupted||physicalSound.action!=="stop")){realtime?.sendBiomaskSfx(physicalSound);localNet?.sendBiomaskSfx(physicalSound);}
       }
       if(result.events.some(event=>event.type==="boot"))flashMask("activation");
@@ -3164,6 +3170,30 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(biomask.message&&(result.changed||!result.accepted))equipment.message=biomask.message;
       return result.accepted;
     };
+    // This current-session gate is deliberately separate from the last rendered
+    // copy: recovery, terrain travel and an appearance change invalidate it at once.
+    const groundBiomaskSurfaceV5=()=>{
+      const surface=scene.groundBiomaskSurfaceV5(),at=islesGroundBiomaskV1(biomask);
+      return surface&&at&&surface.ownerId==="me"&&surface.session===islesBiomaskContactSessionV5(biomask)&&surface.world===biomask.world&&surface.maskId===biomask.item?.mask.maskId&&
+        createIslesGroundMaskSurfaceV5({ownerId:surface.ownerId,session:surface.session,world:surface.world,maskId:surface.maskId,
+          ground:at,...surface.source,motion:biomask.item?.mask.groundMotionV6})||null;
+    };
+    const groundMaskContactsV5:{seconds:number;sourceId:string;kind:string;amount:number;before:number;after:number;contact:IslesGroundMaskContactV5;surface:ReturnType<typeof groundBiomaskSurfaceV5>;events:string[]}[]=[];
+    const receiveGroundMaskHitV5=(amount:number,contact:IslesGroundMaskContactV5,sourceId:string,kind:string,currentActor=actor)=>{
+      if(health()<=0||match?.outcome||free?.player.dead||pausedNow)return false;
+      const before=biomask.item?.mask.condition??0,surface=groundBiomaskSurfaceV5();
+      if(!surface)return false;
+      const result=damageIslesGroundBiomaskV5(biomask,{amount,contact},biomaskInput(currentActor));
+      if(result.accepted&&result.events.length){
+        groundMaskContactsV5.push({seconds,sourceId,kind,amount,before,after:biomask.item!.mask.condition,contact:structuredClone(contact),surface,events:result.events.map(event=>event.type)});
+        if(groundMaskContactsV5.length>16)groundMaskContactsV5.shift();
+      }
+      return biomaskResult(result,currentActor);
+    };
+    if(match){match.groundBiomaskV5=groundBiomaskSurfaceV5;match.damageGroundBiomaskV5=(amount,contact)=>receiveGroundMaskHitV5(amount,contact,contact.sourceId,"hitscan",match.yautja.actor);
+      match.damageGroundBiomaskV6=(amount,contact)=>receiveGroundMaskHitV5(amount,contact,contact.sourceId,contact.kind,match.yautja.actor);}
+    if(free){free.groundBiomaskV5=groundBiomaskSurfaceV5;free.damageGroundBiomaskV5=(amount,contact)=>receiveGroundMaskHitV5(amount,contact,contact.sourceId,"hitscan",free.player.actor);
+      free.damageGroundBiomaskV6=(amount,contact)=>receiveGroundMaskHitV5(amount,contact,contact.sourceId,contact.kind,free.player.actor);}
     let biomaskFailureInStepV3=false;
     const receiveHunterHitV3=(amount:number,id:string|undefined,contact?:IslesShotContactV3,currentActor=actor)=>{
       if(health()<=0||match?.outcome||free?.player.dead)return 0;
@@ -3207,7 +3237,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         clear:eyeClear,groundHeight,surfaceAt:(x,z)=>kindAtV1(map,...tileAtV1(map,x,z)),supports,heatIntensity:kindAtV1(map,tx,tz)==="lava"?1:0};
     };
     const supportInput=(dt=0):IslesHunterSupportInputV268=>({dt,actor:{...actor,health:health()},targets:subjects(),clear:lineClear,groundAt:supportGround,
-      paused:pausedNow,locked:health()<=0||!!match?.outcome||match?.yautja.duel.phase==="active"});
+      groundBiomaskV6:groundBiomaskSurfaceV5,paused:pausedNow,locked:health()<=0||!!match?.outcome||match?.yautja.duel.phase==="active"});
     /** ISLES-LOT-K: what justifies the clan, and the subjects as the companions' code reads them. */
     const compagnonContexte=(sujets:ReturnType<typeof subjects>):IslesCompagnonsContexteV1=>({
       alerte:living?islesPeopleAlertV1(living.people).level:free?free.alert.level:match?.city?.people.alert.level??0,
@@ -3410,7 +3440,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if(out.fault)bibleFaults.push({kind:out.fault,witnesses:1,place:reach.name});
         }
       }
-      const arsenal=stepIslesEquipmentV268(equipment,{dt,actor,loadout:hunter.loadout,targets:weaponTargets(),
+      const arsenal=stepIslesEquipmentV268(equipment,{dt,actor,loadout:hunter.loadout,targets:weaponTargets(),groundBiomaskV5:groundBiomaskSurfaceV5(),
         clear:(a,b)=>islesProjectileSegmentClearV283(map,a,b),visible:lineClear,groundHeight,health:beforeHealth,maxHealth:armor.maxHealth,
         melee:meleeNow,firePressed:(!fpsActive||fpsHeldSlot==="weapon"&&!gearInHand&&gear===undefined)&&first&&once("KeyF"),
         fireHeld:(!fpsActive||fpsHeldSlot==="weapon"&&!gearInHand&&gear===undefined)&&held("KeyF"),
@@ -3436,10 +3466,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       }
       if(arsenal.acceptedGear?.length){fpsGearReceipt={id:arsenal.acceptedGear[arsenal.acceptedGear.length-1],startedAt:seconds};fpsPlasmaLock=null;fpsFirePoint=fpsAim?.point??null;}
       if(arsenal.fired.length)fpsFiredReceipt={id:arsenal.fired[arsenal.fired.length-1],startedAt:seconds};
+      for(const hit of arsenal.groundBiomaskHitsV5)receiveGroundMaskHitV5(hit.amount,hit.contact,hit.sourceId,hit.kind);
       const previousSupport=support.companions.map(member=>({id:member.id,x:member.x,z:member.z}));
       const supportFrom = nowMs();
       const supported=stepIslesHunterSupportV268(support,supportInput(dt));
       spent("support", supportFrom);
+      for(const hit of supported.groundBiomaskHitsV6)receiveGroundMaskHitV5(hit.amount,hit.contact,hit.sourceId,hit.kind);
       for(const member of support.companions){const before=previousSupport.find(previous=>previous.id===member.id);
         supportSpeeds.set(member.id,before&&dt>0?Math.hypot(member.x-before.x,member.z-before.z)/dt:0);}
       for(const hit of supported.hits)arsenal.hits.push({targetId:hit.targetId,amount:hit.amount,weapon:"wristblades",melee:true,restrain:0,pull:0,source:hit.source});
@@ -3786,7 +3818,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         qaScentAir = scentAir;
         const faunaBeforeArena = new Map(living.fauna.animals.map(animal => [animal.id, {x: animal.x, z: animal.z}]));
         const stepped = stepIslesFaunaV1(living.fauna, islesAiFaunaRulesV1(faunaRules, aiMultipliers()), archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
-          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets()}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, wind: scentAir}, dt);
+          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(),groundBiomaskV6:groundBiomaskSurfaceV5}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, wind: scentAir}, dt);
         living.fauna = stepped.state;
         // Lot AR: while a mission boss fights or waits for its choice, no beast enters its arena (those inside walk out).
         const bossArena = islesBossArenaV1(living.boss, living.boss ? bossRules.bosses[living.boss.boss] as unknown as IslesBossArenaDefV1 | undefined : null);
@@ -3873,6 +3905,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         spent("fauna", faunaFrom);
         const peopleFrom = nowMs();
         for (const event of stepped.events) {
+          if(event.type==="ground-hit")receiveGroundMaskHitV5(event.hit.amount,event.hit.contact,event.hit.sourceId,event.hit.kind);
           if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding&&!islesBossArenaInsideV1(qaBossArena,actor)){living.health -= recordIslesDamageV1(damageLedger,"bete",hudHitV1(receiveHunterHitV3(event.damage,"animal:"+event.animalId),"animal:"+event.animalId),living.fauna.animals.find(animal=>animal.id===event.animalId)?.species??"inconnue"); living.hurtAt = seconds;} }
           if (event.type === "flushed") note("Envol : " + islesVieLabelV1(vieRules, event.species));
           if (event.type === "scented" && event.drift > 0.35 && seconds - scentNoteAt >= (ISLES_FAUNA_SENSES_V2.wind?.noteSeconds ?? 20)) { scentNoteAt = seconds; note(islesScentNoteV2(ISLES_FAUNA_SENSES_V2.scentReaction, islesVieLabelV1(vieRules, event.species), event.outcome)); }
@@ -3917,7 +3950,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           ISLES_CIVILS_MEMOIRE_V1, vieResidents as unknown as IslesCivilsResidentsV1, living.civilsMemoire, islesCivilsZoneAtV1(archipelago, actor.x, actor.z), worldHour() * 60,
           !islesPeopleDayV1(worldHour() % 24), archipelago.sites);
         if (seconds < qaRevealUntil) living.people = {...living.people, people: islesQaRevealV1(living.people.people, peopleRules.types, actor, qaRevealRadius).people};
-        const lived = stepIslesPeopleV1(living.people, civilRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
+        const lived = stepIslesPeopleV1(living.people, civilRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),groundBiomaskV6:groundBiomaskSurfaceV5,
           // Birds taking off near the hunter betray him (lot H): their flight carries as far as a noise.
           noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, islesTraverseeWeatherV1({humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility, wind: scentAir}, couloirIci), w.type), dt,
           living.vehicles);
@@ -3925,6 +3958,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (grille) { const rung = grille.alarm(living.people, peopleRules, seconds); living.people = rung.people; if (rung.text) note(rung.text); }
         spent("people", peopleFrom);
         for (const event of lived.events) {
+          if(event.type==="shot"&&event.groundHitV5)receiveGroundMaskHitV5(event.groundHitV5.amount,event.groundHitV5.contact,"person:"+event.by,"hitscan");
+          if(event.type==="shot"&&event.groundHitV6)receiveGroundMaskHitV5(event.groundHitV6.amount,event.groundHitV6.contact,event.groundHitV6.sourceId,event.groundHitV6.kind);
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= recordIslesDamageV1(damageLedger,"humain",hudHitV1(receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3),"person:"+event.by),living.people.people.find(person=>person.id===event.by)?.type??"inconnu"); living.hurtAt = seconds;} }
           if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; zoneIncident("signalement", actor.x, actor.z);
             if (islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, "appel", worldHour() * 60, peopleRules.alert.max).state; }
@@ -5339,7 +5374,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         cloakProfile,cloakChangedAt,cloakFromAmount,cloakRupture,signature:{material:"yautja",heat:shimmer?.8:undefined,alive:!hunterDown,deadFor:hunterDeadFor,mud:fieldcraft.mud.coating},
         hunterFrame:localHunterFrame()});
       const groundMask=islesGroundBiomaskV1(biomask);
-      if(groundMask)list.push({id:"local-biomask",kind:"biomask",...groundMask,facing:0,
+      if(groundMask)list.push({id:"local-biomask",kind:"biomask",...groundMask,facing:0,biomaskWorldV5:biomask.world,biomaskSessionV5:islesBiomaskContactSessionV5(biomask),
+        biomaskMotionV6:biomask.item?.mask.groundMotionV6,
         hunterKit:{appearance:hunter.appearance,loadout:hunter.loadout},signature:{material:"metal",heat:.08,electrical:0,predtech:0},
         hunterFrame:{seconds,paused:pausedNow,pose:"idle",facing:1,maskWorn:false,biomaskObjectOnlyV1:true,
           biomaskV1:islesBiomaskCanvasStateV1(biomask,groundMask,yaw,true)}});
@@ -6095,6 +6131,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         remoteAudio:()=>remoteAudio.stats(),
         remoteBiomaskAudio:()=>remoteMaskAudio.stats(),
         kind, hunterVisuals:()=>scene.hunterVisuals(),nativeCapture:(id:string)=>scene.nativeHunterCapture(id),nativeAppearance:()=>nativeAppearance,localRoom:()=>localNet&&({id:localNet.id,status:localNet.status,view:localNet.view(ISLES_REALTIME_TIMING_V1.viewDelayMs)}),remotePresentation:()=>({slots:remoteHunters.size(),peers:(realtime?.remotes(performance.now()).map(peer=>({id:peer.id,view:realtime.presentation(peer.id)}))??localNet?.view(150).players.map(peer=>({id:peer.id,view:localNet!.presentation(peer.id)}))??[])}), equipment:()=>equipment,leap:()=>leap,vision:()=>vision,biomask:()=>structuredClone(biomask.item),biomaskCommand:(type:BiomaskCommandV1["type"])=>runBiomaskCommand({type}),
+        biomaskGroundSurfaceV5:()=>groundBiomaskSurfaceV5(),biomaskGroundContactsV5:()=>structuredClone(groundMaskContactsV5),
         biomaskHeadImpact:(amount:number)=>biomaskResult(damageIslesBiomaskV1(biomask,{amount,hit:"head"},biomaskInput())),paused:()=>pausedNow,mask:()=>maskWorn,seconds:()=>seconds,
         face:()=>({cue:faceCue?.cue,audioAge:faceCue?.receipt?.time()??null,vocalStartedAt:faceCue?.receipt?.startedAt??null,vocalSource:faceCue?.receipt?.source??null,maskFlashAt,cloakChangedAt,cloakProfile}),
         actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(),
@@ -6415,7 +6452,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       localHandshakeV277?.dispose();
       frameSchedulerV277.dispose();
       observer.disconnect();
-      pauseRef.current=()=>{};commandRef.current=()=>{};biomaskCommandRef.current=()=>{};reconCommandRef.current=()=>{};clearIslesWeaponStatusesV284(weaponStatuses);stopNetworkVocal();stopNetworkBiomaskSfx();remoteAudio.dispose();remoteMaskAudio.dispose();vocals.dispose();audio.dispose();maskOptics.clear();
+      pauseRef.current=()=>{};commandRef.current=()=>{};biomaskCommandRef.current=()=>{};reconCommandRef.current=()=>{};clearIslesWeaponStatusesV284(weaponStatuses);stopNetworkVocal();stopNetworkBiomaskSfx();remoteAudio.dispose();remoteMaskAudio.dispose();localGroundMaskAudio.dispose();vocals.dispose();audio.dispose();maskOptics.clear();
       presentationRef.current=()=>{};lockPointerRef.current=()=>{};fpsHeldObjectRef.current=()=>{};fpsImages.clear();fpsHud=null;fpsHands=null;fpsTargetingPose=null;
       if(document.pointerLockElement===canvas)document.exitPointerLock();
       document.removeEventListener("visibilitychange",visibility);

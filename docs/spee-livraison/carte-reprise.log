@@ -1,0 +1,20 @@
+
+> yautja-la-longue-chasse@1.0.0 test:space-map:v14
+> node --experimental-strip-types --test --test-concurrency=1 tests/galaxy-operational-radar-v4.test.mjs tests/galaxy-ship-scale-v4.test.mjs tests/space-checkpoint-rebalance-v4.test.mjs tests/galaxy-survey-v1.test.mjs tests/interstellar-atlas-v2.test.mjs tests/space-hunts-v4.test.mjs tests/space-traffic-patrol-v3.test.mjs tests/space-fleet-interception-v14.test.mjs
+
+✔ tests/galaxy-operational-radar-v4.test.mjs (673.324238ms)
+✔ tests/galaxy-ship-scale-v4.test.mjs (429.910979ms)
+✔ tests/galaxy-survey-v1.test.mjs (8690.943321ms)
+✔ tests/interstellar-atlas-v2.test.mjs (2341.88271ms)
+✔ tests/space-checkpoint-rebalance-v4.test.mjs (1191.349856ms)
+✔ tests/space-fleet-interception-v14.test.mjs (752.084546ms)
+✔ tests/space-hunts-v4.test.mjs (13821.186776ms)
+✔ tests/space-traffic-patrol-v3.test.mjs (12080.57811ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39999.437849

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { chaseArm } from './launch';
+import { expeditionHull,pilotEye } from './hull';
 import { SKIFF_LIMIT } from './planetFrame';
 import type { SpeeState } from './simulation';
 import type { TerrainModel } from './terrainModel';
@@ -28,7 +29,7 @@ export function remoteCamera(s:SpeeState,m:TerrainModel,c:T.PerspectiveCamera,cr
       c.lookAt(a.x,a.y+2+arm.aim,a.z);
     }
   }else{
-    c.position.set(0,2.67,0).applyQuaternion(craft.quaternion).add(craft.position);
+    c.position.copy(pilotEye(expeditionHull(s))).applyQuaternion(craft.quaternion).add(craft.position);
     c.rotateX(-.075);
   }
   c.updateProjectionMatrix();

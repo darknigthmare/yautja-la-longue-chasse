@@ -1,0 +1,31 @@
+
+> yautja-la-longue-chasse@1.0.0 test:space:v14
+> node --experimental-strip-types --test --test-concurrency=1 tests/ship-elevator-cabin-v8.test.mjs tests/ship-pressure-network-v8.test.mjs tests/station-residents-v8.test.mjs tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs tests/ship-boarding-escape-v9.test.mjs tests/ship-boarding-return-v10.test.mjs tests/ship-boarding-pressure-return-v10.test.mjs tests/ship-escape-crew-v10.test.mjs tests/space-travel-boarding-v1.test.mjs tests/ship-escape-decks-v11.test.mjs tests/ship-boarding-continuity-v12.test.mjs tests/ship-escape-bulkhead-vision-v13.test.mjs tests/ship-escape-cloak-v14.test.mjs
+
+✔ tests/ship-atmosphere-crews-v6.test.mjs (2871.868438ms)
+✔ tests/ship-boarding-continuity-v12.test.mjs (5498.006557ms)
+✔ tests/ship-boarding-escape-v9.test.mjs (2170.538998ms)
+✔ tests/ship-boarding-interiors-v5.test.mjs (2170.513048ms)
+✔ tests/ship-boarding-pressure-return-v10.test.mjs (1680.598308ms)
+✔ tests/ship-boarding-return-v10.test.mjs (2120.95188ms)
+✔ tests/ship-elevator-cabin-v8.test.mjs (1607.869754ms)
+✔ tests/ship-escape-bulkhead-vision-v13.test.mjs (675.784105ms)
+✔ tests/ship-escape-cloak-v14.test.mjs (1158.753655ms)
+✔ tests/ship-escape-crew-v10.test.mjs (1310.79185ms)
+✔ tests/ship-escape-decks-v11.test.mjs (1842.826494ms)
+✔ tests/ship-pressure-network-v8.test.mjs (1537.799344ms)
+✔ tests/skull-alien-rigs-v6.test.mjs (1816.311235ms)
+✔ tests/space-hunts-v4.test.mjs (11625.307207ms)
+✔ tests/space-station-port-v6.test.mjs (12857.62286ms)
+✔ tests/space-travel-boarding-v1.test.mjs (524.318388ms)
+✔ tests/station-interior-traversal-v7.test.mjs (886.351584ms)
+✔ tests/station-residents-v8.test.mjs (751.655528ms)
+✔ tests/station-room-services-v7.test.mjs (10781.452139ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63910.25487

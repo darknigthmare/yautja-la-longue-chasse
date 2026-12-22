@@ -1,0 +1,22 @@
+Native mask evidence {"source":"/game/sprites/v62/masks/jungle.png","sha256":"8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709","width":1254,"height":1254}
+✔ the real authored alpha is measured once and follows the native fit without owner-facing drift (820.109914ms)
+✔ a fast actual projectile damages only the grounded shell and keeps its identity/contact point (8.027226ms)
+✔ the nearest physical contact wins with a thin cover before the mask (5.557991ms)
+✔ the nearest physical contact wins with a thin cover after the mask (4.15456ms)
+✔ an actual hunter body in front receives the hit before the ground object (10.733156ms)
+✔ the mutating device resolver wins before the mask (3.970403ms)
+✔ the mutating device resolver does not mutate behind the mask (3.57566ms)
+✔ alpha padding and absent/unreadable images do not create a phantom plate (6.218595ms)
+✔ condition zero remains a solid recoverable piece and survives the real checkpoint codec (22.994843ms)
+✔ pickup transfers the exact object once: ground hits apply before transfer, never after (4.599569ms)
+✔ a friendly recoverable projectile keeps its pickup path on mask contact (3.300976ms)
+✔ a friendly recoverable projectile keeps its return path on mask contact (2.629706ms)
+✔ the real fixed-step host forwards its loaded assets to the projectile collision (16.738231ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7891.805439

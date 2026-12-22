@@ -1,0 +1,50 @@
+
+> yautja-la-longue-chasse@1.0.0 qa:menu-controls:v94
+> node scripts/qa-menu-controls-browser-v94.mjs
+
+{
+  "scope": "Actual menu controller hook and native inputs; emulated pad, not a hardware or full-game test",
+  "results": [
+    {
+      "name": "an enabled slider adjusts once and emits native events",
+      "status": "PASS"
+    },
+    {
+      "name": "an aria-disabled focused slider cannot change",
+      "status": "PASS"
+    },
+    {
+      "name": "a disabled ARIA ancestor prevents slider adjustment",
+      "status": "PASS"
+    },
+    {
+      "name": "disabled tabindex controls cannot trap initial focus",
+      "status": "PASS"
+    },
+    {
+      "name": "a disabled fieldset does not make its slider focusable",
+      "status": "PASS"
+    },
+    {
+      "name": "selection skips disabled optgroups",
+      "status": "PASS"
+    },
+    {
+      "name": "selection skips hidden choices",
+      "status": "PASS"
+    },
+    {
+      "name": "slider at its bound emits no spurious save events",
+      "status": "PASS"
+    },
+    {
+      "name": "selection at its bound emits no spurious save events",
+      "status": "PASS"
+    },
+    {
+      "name": "left selection uses the previous available option",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

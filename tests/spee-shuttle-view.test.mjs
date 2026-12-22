@@ -131,10 +131,7 @@ test('the skiff holds the same camera, solar lighting and framebuffer through 12
   page.on('console',m=>{if(/WebGLProgram|GL_INVALID|WebGL: INVALID|Shader Error/.test(m.text()))errors.push(m.text());});
   await page.route('https://spee.test/**',route=>{
     const path=new URL(route.request().url()).pathname;
-    if(/^\/game\/spee\/(earth|solar)\//.test(path)){
-      const file=root+'public'+path;
-      return existsSync(file) ? route.fulfill({path:file}) : route.fulfill({status:404, body:''});
-    }
+    if(/^\/game\/spee\/(earth|solar)\//.test(path))return route.fulfill({path:root+'public'+path});
     return route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0"></body>'});
   });
   await page.goto('https://spee.test/');
@@ -201,14 +198,14 @@ test('roll lowers the right wing and the re-entry flow follows course independen
   const sun=new Vector3(.3,.48,.12).normalize();
   const draw=patch=>{
     const f={...frame,...patch};
-    camera.position.set(0,f.altitude+2.67,0);
+    camera.position.set(0,f.altitude+2.42,0);
     camera.rotation.set(f.pitch,-f.heading,0,'YXZ');
     actors.update(Object.freeze(f),sun,camera);
     actors.root.updateMatrixWorld(true);
   };
   draw({});
   const ship=actors.ship;
-  const eye=ship.localToWorld(new Vector3(0,2.67,0));
+  const eye=ship.localToWorld(new Vector3(0,2.42,-2.28)); // ancre classique
   assert.ok(eye.distanceTo(camera.position)<1e-6);
   const right=new Vector3(1,0,0).applyQuaternion(ship.quaternion);
   assert.ok(Math.abs(right.y+Math.cos(frame.pitch)*Math.sin(frame.roll))<1e-8);

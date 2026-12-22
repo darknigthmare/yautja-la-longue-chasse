@@ -3,6 +3,7 @@ import {Satellite,ImageryPanel} from './SpaceHud';
 import {Icon,Preferences} from './InstrumentPanel';
 import type {Frame,Expedition} from './Expedition';
 import {PlanetChart} from './PlanetChart';
+import {expeditionHull} from './hull';
 import {utc} from './SolarPanel';
 import {surfaceBiome,surfacePoint} from './planetSurface';
 import {PlanetRecords,PlanetStreetPanel} from './PlanetRecords';
@@ -110,7 +111,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <div className={css.quality}>{(['auto','eco','high'] as const).map((quality,i)=><button key={quality} aria-pressed={quality===f.quality} onClick={()=>game.setQuality(quality)}>{['Adaptatif','Économie','Haute définition'][i]}</button>)}</div>
     </section>
   </div>;
-  if(chart)return <PlanetChart here={s} onGo={p=>game.planetTarget(p)} onClose={()=>game.planetAction('chart')}/>;
+  if(chart)return <PlanetChart here={s} hull={expeditionHull(f.s)} onGo={p=>game.planetTarget(p)} onClose={()=>game.planetAction('chart')}/>;
   const status=s.onFoot?'À pied':s.landing?'Atterrissage':s.assist==='ascend'?'Ascension':s.assist==='descend'?'Descente':s.braking?'Freinage':s.auto?'Guidage':s.agl>=100000?'Vol spatial':s.agl>=11000?'Haute atmosphère':'Vol libre';
   return <section className={css.hud} data-planet-water={water} data-operation={op.phase} data-recall={recall.phase}
     data-street-tiles={streets.loaded} data-dem-source={terrain?.source} data-records={planet.recordCount} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-manual={s.manual} data-flight-altitude={s.altitude} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
@@ -164,7 +165,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         data-planet-distance={info.distance!==null?Math.round(info.distance):undefined}>
         {distance!==null&&!winching&&<span style={{transform:'rotate('+(angle??0)+'rad)'}}>↑</span>}
         <div>
-          {recall.active&&<><b>{recall.hint}</b><meter min={0} max={1} value={recall.progress} aria-label="Rappel de la navette"/></>}
+          {recall.active&&<><b>{recall.hint}</b><meter min={0} max={1} value={recall.progress} aria-label={`Rappel · ${expeditionHull(f.s).label}`}/></>}
           {!recall.active&&op.phase!=='idle'&&<b data-testid="operation-hint">{op.hint}</b>}
           {recall.safety&&<strong className={css.winchAlarm} role="alert">{recall.safety}</strong>}
           {winching?<dl aria-label="Treuil" className={css.winch} data-caution={recall.caution}>

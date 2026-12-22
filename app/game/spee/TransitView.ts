@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type {FlagshipHullSpec} from '../systems/flagshipHulls';
 import { createShip, setShipFlying } from './models';
 import { SolarMaterials } from './solarMaterials';
 import { BODY, rotation } from './solar';
@@ -14,13 +15,14 @@ export class TransitView {
   private orb?:ReturnType<SolarMaterials['create']>;
   private focus='';
   private stars=new T.BufferGeometry();
-  private ship=createShip();
+  private ship:T.Group;
   private sun=new T.Vector3(-.84,.32,.49).normalize();
   private dims=new T.Vector2();
   private jets:T.Mesh[]=[];
   private streaks=new T.BufferGeometry();
 
-  constructor(private renderer:T.WebGLRenderer) {
+  constructor(private renderer:T.WebGLRenderer,spec:FlagshipHullSpec) {
+    this.ship=createShip(false,spec);
     this.scene.background=new T.Color(0x020712);
     const sunlight=new T.DirectionalLight(0xffefd7,4.7);
     sunlight.position.copy(this.sun);
@@ -28,11 +30,16 @@ export class TransitView {
     rim.position.set(1,1,-1);
     setShipFlying(this.ship,true);
     this.scene.add(this.ship,new T.HemisphereLight(0xc9e6ff,0x354570,1.7),sunlight,rim);
-    for(const side of [-1,1]) {
-      const nozzle=new T.Mesh(new T.ConeGeometry(.54,1,18,1,true).rotateX(Math.PI/2).translate(0,0,.5),
-        new T.MeshBasicMaterial({color:0x65e5ff,transparent:true,opacity:.56,blending:T.AdditiveBlending,depthWrite:false}));
-      nozzle.position.set(side*3.35,2,4.87);
-      this.ship.add(nozzle);this.jets.push(nozzle);
+    for(const fan of this.ship.getObjectByName('in-flight')!.children) {
+      const {radius,thruster,lift}=fan.userData;
+      const nozzle=new T.Mesh(new T.ConeGeometry(radius*.63,1,18,1,true).rotateX(Math.PI/2).translate(0,0,.5),
+        new T.MeshBasicMaterial({color:thruster,transparent:true,opacity:.56,blending:T.AdditiveBlending,depthWrite:false}));
+      nozzle.userData.lift=lift;
+      nozzle.name='transit-plume';
+      const light=new T.PointLight(thruster,3,4);
+      // Repère de la lèvre, pas du centre de la boîte de la coque.
+      fan.add(nozzle,light);
+      this.jets.push(nozzle);
     }
     const dots:number[]=[];
     for(let i=1;i<=9500;i++) {
@@ -71,7 +78,7 @@ export class TransitView {
     this.ship.scale.setScalar(.87*k);
     this.ship.position.set((-5.2+3.4*u)*k*k,-2.85,-27+2*power);
     this.ship.rotation.set(.25,-.42+.2*u,-.15*Math.sin(2*Math.PI*u));
-    for(const nozzle of this.jets) nozzle.scale.z=.22+power*(5.2+.22*Math.sin(s.time*35));
+    for(const nozzle of this.jets) nozzle.scale.z=(nozzle.userData.lift?.13:1)*(.22+power*(5.2+.22*Math.sin(s.time*35)));
     const stars=this.streaks.getAttribute('position');
     for(let i=0;i<stars.count/2;i++) {
       const d=9+(i*79.345%26),a=i*2.39996;
@@ -86,6 +93,7 @@ export class TransitView {
   dispose() {
     if(this.orb) {this.scene.remove(this.orb.sphere);this.orb.dispose();}
     this.scene.traverse(obj=>{
+      if(obj instanceof T.PointLight)obj.dispose();
       if(obj instanceof T.Mesh||obj instanceof T.Points||obj instanceof T.LineSegments) {
         obj.geometry.dispose();
         for(const m of [obj.material].flat()) m.dispose();

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=550",
+    "node_modules/eslint/bin/eslint.js",
+    "tests/gauntlet-mission-resume-v142.test.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 2.238,
+  "sourceSha256": "7e62828f5ba6996c80be405505aa04d31af3c2236c3285fffa17cbd209ff3492",
+  "finishedAt": "2026-12-11T16:46:35.101028+00:00"
+}

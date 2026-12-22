@@ -2,11 +2,13 @@ import * as T from 'three';
 import {bayInfo,type SpaceLog} from './space';
 import {bayLimits,GATES} from './bayPilot';
 import {BAY_CLEARANCE} from './launch';
+import type {FlagshipHullSpec} from '../systems/flagshipHulls';
+import {CLASSIC_HULL} from './hull';
 
 // Brackets stay outside the hull envelope. Only corners and short ticks are
 // lit so the pilot can still see the sill and the moving skids through them.
-function gate(z:number){
-  const limit=bayLimits(z),w=6.85+limit.x,h=2.78+limit.y;
+function gate(z:number,{dimensions}:FlagshipHullSpec){
+  const limit=bayLimits(z),w=dimensions.beam/2+.84+limit.x,h=dimensions.height/2+.92+limit.y;
   const vertices:number[]=[];
   const thickness=Math.max(.052,w*.009);
   for(const a of [-1,1])for(const b of [-1,1]){
@@ -28,13 +30,14 @@ function gate(z:number){
   const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({color:0x84ffde,transparent:true,
     toneMapped:false,side:T.DoubleSide,depthWrite:false,forceSinglePass:true}));
   mesh.name='bay-gate-'+Math.abs(z);
-  mesh.position.set(0,BAY_CLEARANCE+1.86,z);
+  mesh.position.set(0,BAY_CLEARANCE+dimensions.height/2,z);
   return mesh;
 }
 export class BayCorridor {
   readonly root=new T.Group();
-  private gates=GATES.map(gate);
-  constructor(){
+  private gates:ReturnType<typeof gate>[];
+  constructor(spec:FlagshipHullSpec=CLASSIC_HULL){
+    this.gates=GATES.map(z=>gate(z,spec));
     this.root.name='manual-docking-corridor';
     this.root.visible=false;
     this.root.add(...this.gates);

@@ -1,6 +1,8 @@
 import * as T from 'three';
 import type {ShuttleFrame} from './ShuttleView';
 import {spacePanel} from './SpacePanel';
+import type {FlagshipHullSpec} from '../systems/flagshipHulls';
+import {CLASSIC_HULL,pilotEye} from './hull';
 import { Panels } from './models';
 import type { PlanetFrame } from './planetFrame';
 
@@ -106,10 +108,11 @@ export class PlanetOptics {
 // The chart and numeric telemetry live in the global HUD. The physical
 // instrument shows attitude, motion, clearance and gear travel without text.
 export class PlanetConsole {
+  private readonly eye:T.Vector3;
   private dial?:ReturnType<typeof spacePanel>;
   readonly root=new T.Group();
   private readonly glass=new T.ShaderMaterial({
-    uniforms:{orbital:{value:null as T.Texture|null},swap:{value:0},pitch:{value:0},bank:{value:0},heading:{value:0},power:{value:0},clearance:{value:0},gear:{value:0},brake:{value:0},entry:{value:0},sweep:{value:0},charge:{value:1}},
+    uniforms:{mint:{value:new T.Color()},amber:{value:new T.Color()},orbital:{value:null as T.Texture|null},swap:{value:0},pitch:{value:0},bank:{value:0},heading:{value:0},power:{value:0},clearance:{value:0},gear:{value:0},brake:{value:0},entry:{value:0},sweep:{value:0},charge:{value:1}},
     vertexShader:`
       varying vec2 coord;
       void main(){
@@ -121,8 +124,7 @@ export class PlanetConsole {
       uniform sampler2D orbital;
       uniform float swap;
       uniform float pitch,bank,heading,power,clearance,gear,brake,entry,sweep,charge;
-      const vec3 mint=vec3(.28,.99,.76);
-      const vec3 amber=vec3(1.,.36,.068);
+      uniform vec3 mint,amber;
       float line(float d,float width){return 1.-smoothstep(width,width+max(.012,fwidth(d)),abs(d));}
       void main(){
         vec2 p=coord;
@@ -170,23 +172,28 @@ export class PlanetConsole {
         #include <colorspace_fragment>
       }`,
   });
-  constructor() {
+  constructor(private readonly spec:FlagshipHullSpec=CLASSIC_HULL) {
     this.root.name='planet-console';
+    this.eye=new T.Vector3().copy(pilotEye(spec));
+    const {palette,cockpit:{displays}}=spec;
+    const u=this.glass.uniforms;
+    u.mint.value.set(displays[1]);u.amber.value.set(displays[0]);
     const b=new Panels();
-    b.box(0x10212e,0,0,-.046,1.64,.45,.082);
-    b.box(0x556676,0,0,-.091,1.71,.31,.12);
+    b.box(new T.Color(palette.hull).getHex(),0,0,-.046,1.64,.45,.082);
+    b.box(new T.Color(palette.plate).getHex(),0,0,-.091,1.71,.31,.12);
     for(const s of [-1,1]){
-      b.box(0xb87545,0,s*.22,-.027,1.52,.021,.023);
-      b.box(0x67f2e7,s*.79,0,0,.013,.26,.011,true);
+      b.box(new T.Color(palette.trim).getHex(),0,s*.22,-.027,1.52,.021,.023);
+      b.box(u.mint.value.getHex(),s*.79,0,0,.013,.26,.011,true);
       for(let i=0;i<4;i++) b.box(0x8db6bc,s*(.634+.03*i),-.208,-.008,.016,.024,.021);
     }
     const screen=new T.Mesh(new T.PlaneGeometry(1.51,.376),this.glass);
     screen.name='planet-attitude';
     this.root.add(b.build('instrument-frame'),screen);
-    this.root.position.set(0,2.214,-1.23);
+    this.root.position.set(0,-.456,-1.23).add(this.eye);
     this.root.rotation.x=-.312;
   }
-  update(f:ShuttleFrame,aspect:number,power:number,gear:number,brake:number) {
+  update(f:Pick<ShuttleFrame,'time'|'heading'|'pitch'|'roll'|'onFoot'|'third'|'agl'|'altitude'|'orbital'|'recall'|'entryHeat'|'scan'|'mask'|'charge'>,
+    aspect:number,power:number,gear:number,brake:number) {
     this.root.visible=!f.onFoot&&!f.third||!!f.recall?.seat;
     if(!this.root.visible) return;
     const u=this.glass.uniforms;
@@ -194,7 +201,7 @@ export class PlanetConsole {
     u.swap.value=swap;
     if(orbit&&swap>0){
       if(!this.dial){
-        this.dial=spacePanel();
+        this.dial=spacePanel(this.spec);
         this.root.add(this.dial.root);
         u.orbital.value=this.dial.map;
       }
@@ -206,8 +213,8 @@ export class PlanetConsole {
       T.MathUtils.lerp(1,.2344/.376*(.78+.22*compact),swap),1);
     // Convert the camera-relative orbital dial to the fixed seat pose.
     const co=Math.cos(.075),si=Math.sin(.075);
-    this.root.position.set(0,T.MathUtils.lerp(2.214,2.67-.493*co-1.17*si,swap),
-      T.MathUtils.lerp(-1.23,.493*si-1.17*co,swap));
+    this.root.position.set(0,T.MathUtils.lerp(-.456,-.493*co-1.17*si,swap),
+      T.MathUtils.lerp(-1.23,.493*si-1.17*co,swap)).add(this.eye);
     this.root.rotation.x=T.MathUtils.lerp(-.312,-.39,swap);
     u.pitch.value=f.pitch;
     u.bank.value=f.roll??0;

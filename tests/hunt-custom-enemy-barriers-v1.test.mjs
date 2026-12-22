@@ -89,7 +89,7 @@ test("no barrier, no change; the hunter's own barrier list is unchanged (no low 
 
 test("HuntCanvas holds regular hostiles at barriers after their update, only on hosted levels with primitives", async () => {
   const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
-  const loop = source.indexOf("updateRegularEnemy(state, enemy, mission, delta);");
+  const loop = source.indexOf("updateRegularEnemy(state, enemy, mission, delta, assets);");
   assert.ok(loop > 0);
   const hook = source.indexOf("huntTerrainEnemyBarriersV1(", loop);
   assert.ok(hook > loop && hook - loop < 1200, "hook right after the regular-enemy update");

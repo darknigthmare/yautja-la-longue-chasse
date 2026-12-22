@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-11T16:11:08.324188+00:00",
+  "status": "SCOPED_VALIDATION_PASS",
+  "baseCommit": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "node": {
+    "distinctTestFiles": 13,
+    "distinctTests": 231,
+    "passed": 231,
+    "failed": 0,
+    "skipped": 0,
+    "v5AndRegressionCases": 211,
+    "independentWeaponContractCases": 20,
+    "evidence": [
+      "v5-behavior.json",
+      "../resume-20261211-regressions/verification.json"
+    ]
+  },
+  "existingBrowser": {
+    "nativeSurface": 20,
+    "actualFreeHunt": 8,
+    "sourcesRevalidated": true,
+    "rerunDuringThisResume": false
+  },
+  "existingTypeScript": {
+    "explicitTargets": 18,
+    "diagnostics": 0,
+    "sourcesRevalidated": true
+  },
+  "eslint": {
+    "previousExplicitFiles": 23,
+    "newChangedTestFiles": 1,
+    "diagnostics": 0
+  },
+  "evidenceReadback": "existing-evidence-readback.json",
+  "limits": [
+    "No full local Next build; inspect published-commit remote build.",
+    "No claim of human artistic or cinema-sound 1:1 approval.",
+    "Existing initial 204/208 report remains an immutable historical result."
+  ]
+}

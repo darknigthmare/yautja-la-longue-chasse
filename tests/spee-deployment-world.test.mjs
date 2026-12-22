@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { build } from 'esbuild';
@@ -17,8 +16,7 @@ test('one WebGL context spans lunar approach, EVA sampling, retrieval and a norm
     await page.route('https://spee.test/**', route => {
       const path = new URL(route.request().url()).pathname;
       if (path.startsWith('/game/spee/')) {
-        const file = fileURLToPath(new URL('../public' + path, import.meta.url));
-        return existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404, body: '' });
+        return route.fulfill({ path: fileURLToPath(new URL('../public' + path, import.meta.url)) });
       }
       return route.fulfill({ contentType: 'text/html', body: '<!doctype html><canvas style="width:320px;height:180px"></canvas>' });
     });

@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: intact boarding no longer completes in a menu: a real journey starts at the boss
+ok 1 - intact boarding no longer completes in a menu: a real journey starts at the boss
+  ---
+  duration_ms: 4.927234
+  type: 'test'
+  ...
+# Subtest: return intact physically crosses a real sealed gate before reaching own shuttle
+ok 2 - return intact physically crosses a real sealed gate before reaching own shuttle
+  ---
+  duration_ms: 14.851417
+  type: 'test'
+  ...
+# Subtest: crouching reduces guard detection while sacrificing travel speed
+ok 3 - crouching reduces guard detection while sacrificing travel speed
+  ---
+  duration_ms: 1.088637
+  type: 'test'
+  ...
+# Subtest: a stealth retreat can fail without inventing a reactor explosion
+ok 4 - a stealth retreat can fail without inventing a reactor explosion
+  ---
+  duration_ms: 0.664718
+  type: 'test'
+  ...
+# Subtest: V9 closure reader accepts new withdrawal loss but rejects forged fate/extra rewards
+ok 5 - V9 closure reader accepts new withdrawal loss but rejects forged fate/extra rewards
+  ---
+  duration_ms: 1.818649
+  type: 'test'
+  ...
+# Subtest: legacy V10 presentation and native departure callbacks preserve both physical trajectories
+ok 6 - legacy V10 presentation and native departure callbacks preserve both physical trajectories
+  ---
+  duration_ms: 1547.375233
+  type: 'test'
+  ...
+# Subtest: new original ship classes preserve distinct physical return routes
+ok 7 - new original ship classes preserve distinct physical return routes
+  ---
+  duration_ms: 8.194949
+  type: 'test'
+  ...
+# Subtest: actual acquired player ship asset is used for the departure film, not a stolen enemy or invented hull
+not ok 8 - actual acquired player ship asset is used for the departure film, not a stolen enemy or invented hull
+  ---
+  duration_ms: 37.423309
+  type: 'test'
+  location: '/workspace/scratch/spee-a01/game/tests/ship-boarding-return-v10.test.mjs:201:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert(fs.existsSync("public/game/ships/v13/classic-predator-spaceship-top.webp"))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/spee-a01/game/tests/ship-boarding-return-v10.test.mjs:228:3)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3446.514207

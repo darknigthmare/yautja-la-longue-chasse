@@ -185,13 +185,20 @@ function verifySupportContract(weapon,contract){
   }
 }
 
+// The contract above is completed by the ordinary fallback checks below: these
+// selections keep the ordinary wristblade melee (see data.ts roles and the
+// independently specified weapon-model gameplay contract).
+const supportMeleeFallback=new Set(Object.keys(supportContracts));
 for(const weapon of G.WEAPONS) test(`equipped ${weapon.id} reaches a real target with its shared weapon identity`,()=>{
-  if(supportContracts[weapon.id]){verifySupportContract(weapon,supportContracts[weapon.id]);return;}
+  if(supportContracts[weapon.id])verifySupportContract(weapon,supportContracts[weapon.id]);
   const loadout=kit(weapon.id),state=G.createIslesEquipmentV268(loadout),input=base(loadout);
+  const supportMelee=supportMeleeFallback.has(weapon.id),expectedWeapon=supportMelee?'wristblades':weapon.id;
+  const initialEnergy=state.energy,initialStamina=state.stamina,initialAmmo={...state.ammo},initialLoadout=structuredClone(loadout);
   const results=[];
   if(weapon.projectileSpeedPx<=0){
     input.targets[0].z=11.2;
     results.push(G.stepIslesEquipmentV268(state,{...input,melee:true}));
+    if(supportMelee)assert.ok(state.stamina<initialStamina,'ordinary wristblade melee consumes stamina');
     results.push(...ticks(state,input,1.5));
   }else{
     results.push(G.stepIslesEquipmentV268(state,{...input,firePressed:true,fireHeld:true}));
@@ -201,8 +208,16 @@ for(const weapon of G.WEAPONS) test(`equipped ${weapon.id} reaches a real target
   }
   const hits=results.flatMap(r=>r.hits).filter(h=>h.targetId==='prey');
   assert.ok(hits.length>0,`${weapon.id} must damage through the real runtime adapter`);
-  assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id));
-  if(weapon.energyCost>0)assert.ok(state.energy<state.maxEnergy,'energy is consumed');
+  assert.ok(hits.every(h=>h.amount>0&&h.weapon===expectedWeapon));
+  if(supportMelee){
+    assert.ok(hits.every(h=>h.melee),'a support selection produces ordinary melee hits');
+    assert.equal(state.energy,initialEnergy,'ordinary melee cannot spend the selected support activation energy');
+    assert.deepEqual(state.ammo,initialAmmo,'ordinary melee cannot consume support ammunition');
+    assert.deepEqual(results.flatMap(r=>r.fired),[],'ordinary melee cannot launch the selected support');
+    assert.equal(state.projectiles.length,0);
+    assert.deepEqual(loadout,initialLoadout,'fallback does not replace the equipped support');
+    assert.equal(state.selected,0,'fallback does not change the selected slot');
+  }else if(weapon.energyCost>0)assert.ok(state.energy<state.maxEnergy,'energy is consumed');
   if(weapon.ammo!==null)assert.ok(results.some(r=>r.fired.includes(weapon.id)),'a finite-ammo projectile was launched');
 });
 

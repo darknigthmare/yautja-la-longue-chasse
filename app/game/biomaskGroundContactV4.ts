@@ -76,7 +76,7 @@ export function createBiomaskGroundColliderV4(frame: HunterRigFrame,
   const source = sourceBounds === undefined
     ? placement.width > 160 || placement.height > 180 ? null : placement : sourceBounds;
   if (!source || !boundsValid(source) || !contains(placement, source)) return null;
-  const matrix = biomaskGroundMatrixV1(frame, mask.ground, attachment);
+  const matrix = biomaskGroundMatrixV1(frame, mask.ground, attachment, mask.groundMotionV6);
   if (![matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f].every(Number.isFinite) ||
     Math.abs(matrix.a * matrix.d - matrix.b * matrix.c) < EPSILON) return null;
   const corners = [

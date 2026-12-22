@@ -16,6 +16,7 @@ import type { PlanetView } from './PlanetView';
 import { orbitalFrame } from './ShuttleView';
 import { spacePanel } from './SpacePanel';
 import { Hangar } from './Hangar';
+import { CLASSIC_HULL } from './hull';
 import { createShip, Panels, setShipFlying } from './models';
 import { PilotSeat } from './PilotSeat';
 import { Deployment } from './Deployment';
@@ -73,14 +74,14 @@ export class SpaceView {
   private readonly size=new T.Vector2();
   private readonly bayScene=new T.Scene();
   private readonly carrier=new T.Group();
-  private readonly corridor=new BayCorridor();
+  private readonly corridor:BayCorridor;
   private readonly room:Hangar;
   private readonly scene=new T.Scene();
-  private readonly skiff=createShip();
-  private readonly seat=new PilotSeat(this.skiff);
+  private readonly skiff:T.Group;
+  private readonly seat:PilotSeat;
   private readonly drive=new Deployment(this.scene);
   private readonly cockpit=bridge();
-  private readonly dial=spacePanel();
+  private readonly dial:ReturnType<typeof spacePanel>;
   private readonly attitude=new T.Quaternion();
   private readonly angles=new T.Euler();
   private readonly world:World;
@@ -96,8 +97,13 @@ export class SpaceView {
 
   constructor(world:World){
     this.world=world;
+    const spec=world.hull??CLASSIC_HULL;
+    this.skiff=createShip(false,spec);
+    this.seat=new PilotSeat(this.skiff,spec);
+    this.corridor=new BayCorridor(spec);
+    this.dial=spacePanel(spec);
     const deck=new T.Scene();
-    this.room=new Hangar(deck,world.orbit.bayMaps);
+    this.room=new Hangar(deck,world.orbit.bayMaps,world.hull);
     this.room.departure(0,0,false,0);
     this.carrier.add(...deck.children,this.corridor.root);
     // Keep the hangar rim lights aimed at their deck as it recedes from
@@ -126,14 +132,15 @@ export class SpaceView {
 
     if(!third){
       c.fov=64+fast*4;
-      c.position.set(0,shuttle?2.67:46,shuttle?0:20).applyQuaternion(this.attitude);
+      if(shuttle)c.position.copy(this.seat.eye);else c.position.set(0,46,20);
+      c.position.applyQuaternion(this.attitude);
       c.quaternion.copy(this.attitude);
       c.rotateX(-.075);
     }else if(shuttle){
       // Start on the same arm as the launch shot. On return, converge
       // to dockingCamera(0) before the autopilot hands back to the bay.
       const arm=chaseArm(c.aspect,1,h.altitude,h.altitude,0);
-      const lens=dockingCamera(0,c.aspect);
+      const lens=dockingCamera(0,c.aspect,undefined,this.world.hull);
       const back=lerp(arm.length*Math.cos(arm.elevation),home.z-lens.z,align);
       const rise=lerp(2+arm.length*Math.sin(arm.elevation),lens.y-home.y,align);
       const look=lerp(2+arm.aim,lens.lookY-home.y,align);

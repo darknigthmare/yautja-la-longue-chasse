@@ -1,4 +1,5 @@
 import type { ShipBoardingOutcomeIdV1, ShipBoardingResultV1 } from "./shipBoardingV1";
+import { CARGO_LOG_CAPTIVE_V19, CARGO_LOG_SECONDS_V19, type BoardingCargoReturnV19 } from "./shipBoardingCargoLogV19";
 import { spaceRouteV159 } from "./spaceRoutesV159";
 
 /**
@@ -38,6 +39,8 @@ export interface ShipBoardingJournalEntryV2 {
   captivesRescuedV10?: number;
   captivesMissingV10?: number;
   captivesDeadV10?: number;
+  /** A receipt at the player's ship, separate from recruitment and fleet rights. */
+  cargoReceptionV19?: BoardingCargoReturnV19 & { version: 1; captiveId: string };
 }
 export interface ShipBoardingJournalV2 {
   version: 1;
@@ -70,7 +73,7 @@ function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
         !["hostileAlertsV2", "contactsEvadedV3", "contactsRepelledV3",
           "routeId", "atLeg", "fromSystemId", "toSystemId", "reactorDisarmedV5",
           "crewExtractedV6", "crewMissingV6",
-          "captivesRescuedV10","captivesMissingV10","captivesDeadV10"].includes(key))) return false;
+          "captivesRescuedV10","captivesMissingV10","captivesDeadV10","cargoReceptionV19"].includes(key))) return false;
   const hasRouteFields = ["routeId", "atLeg", "fromSystemId", "toSystemId"]
     .filter(key => Object.hasOwn(raw, key)).length;
   if (hasRouteFields !== 0 && hasRouteFields !== 4) return false;
@@ -98,6 +101,20 @@ function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
          (raw.captivesDeadV10 as number)>3||
        (raw.captivesRescuedV10 as number)+(raw.captivesMissingV10 as number)+
          (raw.captivesDeadV10 as number)<1)return false;
+  }
+  if (Object.hasOwn(raw, "cargoReceptionV19")) {
+    const cargo = raw.cargoReceptionV19;
+    if (!record(cargo) || !hasOnly(cargo, ["version", "captiveId", "captiveHealth", "copiedAt", "elapsed", "separation"]) ||
+        cargo.version !== 1 || cargo.captiveId !== CARGO_LOG_CAPTIVE_V19 || raw.shipClassId !== "barge-ecorcheuse" ||
+        hasRouteFields !== 4 || captiveCount !== 3 || raw.outcome === "lost" || raw.outcome === "repelled" ||
+        Number(raw.captivesRescuedV10) + Number(raw.captivesMissingV10) + Number(raw.captivesDeadV10) !== 1 ||
+        (cargo.captiveHealth === null ? raw.captivesRescuedV10 !== 0 :
+          raw.captivesRescuedV10 !== 1 || typeof cargo.captiveHealth !== "number" ||
+          !Number.isFinite(cargo.captiveHealth) || cargo.captiveHealth < 0 || cargo.captiveHealth > 60) ||
+        !validInteger(cargo.separation, 250, 100_000) || typeof cargo.elapsed !== "number" ||
+        !Number.isFinite(cargo.elapsed) || cargo.elapsed > 100_000 || cargo.elapsed < cargo.separation / 345 ||
+        (cargo.copiedAt !== null && (typeof cargo.copiedAt !== "number" || !Number.isFinite(cargo.copiedAt) ||
+          cargo.copiedAt < CARGO_LOG_SECONDS_V19 || cargo.copiedAt > cargo.elapsed - cargo.separation / 345))) return false;
   }
   if (Object.hasOwn(raw, "reactorDisarmedV5") && (raw.reactorDisarmedV5 !== true ||
       raw.outcome !== "extracted" || raw.fate !== "spared" || raw.sabotageMethod !== null)) return false;
@@ -140,7 +157,9 @@ export function inspectShipBoardingJournalV2(raw: unknown, ownerCreatedAt: strin
   }
   return { status: "valid", state: {
     version: 1, ownerCreatedAt,
-    entries: raw.entries.map(entry => ({ ...entry })) as ShipBoardingJournalEntryV2[],
+    entries: raw.entries.map(entry => ({ ...entry,
+      ...(entry.cargoReceptionV19 ? { cargoReceptionV19: { ...entry.cargoReceptionV19 } } : {}),
+    })) as ShipBoardingJournalEntryV2[],
   } };
 }
 
@@ -196,6 +215,9 @@ export function appendShipBoardingJournalV2(
       captivesMissingV10:recordInput.result.boardingCaptivesOutcomeV10.missing.length,
       captivesDeadV10:recordInput.result.boardingCaptivesOutcomeV10.dead.length,
     } : {}),
+    ...(recordInput.result.cargoReturnV19 ? { cargoReceptionV19: {
+      ...recordInput.result.cargoReturnV19, version: 1 as const, captiveId: CARGO_LOG_CAPTIVE_V19,
+    } } : {}),
     ...(recordInput.result.hostileAlertsV2 === undefined ? {} :
       { hostileAlertsV2: recordInput.result.hostileAlertsV2 }),
     ...(recordInput.result.returnContactsV3 === undefined ? {} : {

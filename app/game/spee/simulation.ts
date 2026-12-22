@@ -11,6 +11,8 @@ import { createWildlife, isHerdMemory, rememberHerd, type HerdMemory, inspectWil
 import { checked, skiffOnly, stops, stopCount, resolveSite, validReport } from './places';
 import { LAUNCH_SECONDS, bayPose, bayInstruction } from './launch';
 import { hangarBlocked, hangarFloor } from './Hangar';
+import { isFlagshipHullId, type FlagshipHullId } from '../systems/flagshipHulls';
+import { expeditionHull, selectedHullId } from './hull';
 import {validSolarCuts,type SolarCut} from './solarExcavation';
 import { createTerrain, type TerrainModel } from './terrainModel';
 import { atmosphere, orbitArc, BURN_TIME, INTERFACE, START_JD, timeRate, vehicle, verticalStep, type Insertion } from './physics';
@@ -35,7 +37,8 @@ export type Action='dock'|'interact'|'back'|'jump'|'view'|'mask'|'thermal'|'cloa
 export interface Controls { roll?:number; forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
 export const neutral=():Controls=>({forward:0,right:0,lift:0,sprint:false,yaw:0,pitch:0});
 type Point={x:number;y:number;z:number};
-const manifest={carrier:'clan-ship-01',hull:'skiff-01',hunter:'scout-01',cargo:'survey-kit-01'} as const;
+export const SPEE_STATE_VERSION=2;
+const manifest={carrier:'clan-ship-01',hunter:'scout-01',cargo:'survey-kit-01'} as const;
 const point=(z=0):Point=>({x:0,y:0,z});
 export const clamp=(n:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,n));
 export const wrap=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -48,7 +51,7 @@ export interface SpeeState {
   solarCuts?:SolarCut[];
   sortie?:import('./planetFlight').PlanetFlight;
   space?:SpaceLog;
-  version:1; manifest:typeof manifest; phase:Phase; time:number; siteId:string;
+  version:typeof SPEE_STATE_VERSION; manifest:typeof manifest & {hull:FlagshipHullId}; phase:Phase; time:number; siteId:string;
   player:Point; ship:Point; yaw:number; pitch:number; third:boolean; vertical:number;
   charge:number; cloak:boolean; thermal:boolean; mask:boolean;
   auto:boolean; fast:boolean; elapsed:number; scan:number; observed:boolean; visited:boolean;
@@ -60,8 +63,18 @@ export interface SpeeState {
   zone:Point; origin:Point; abort:boolean; heat:number; thrust:number; vx:number; vz:number;
   ceiling:number; progress:number; surveyedAt:number;
 }
-export function createSpeeState():SpeeState {
-  return {version:1,manifest:{...manifest},phase:'hangar',time:0,siteId:VERDANT.id,
+// Un retour avec rapport à déposer fait encore partie de l'expédition.
+// Ne jamais échanger l'appareil au poste de pilotage ou hors du hangar.
+export function prepareHangarHull(s:SpeeState,selectedShipId?:string) {
+  if(s.phase!=='hangar'||s.visited||!s.manifest)return;
+  const hull=selectedHullId(selectedShipId);
+  if(s.manifest.hull===hull)return;
+  s.manifest={...s.manifest,hull};
+  // Le pilote peut avoir été sauvegardé à côté de l'ancienne aile.
+  if(hangarBlocked(s.player.x,s.player.z,expeditionHull(s)))s.player=point(17);
+}
+export function createSpeeState(selectedShipId?:string):SpeeState {
+  return {version:SPEE_STATE_VERSION,manifest:{...manifest,hull:selectedHullId(selectedShipId)},phase:'hangar',time:0,siteId:VERDANT.id,
     player:point(17),ship:point(),yaw:0,pitch:-.08,third:true,vertical:0,
     charge:100,cloak:false,thermal:false,mask:true,auto:false,fast:false,elapsed:0,
     scan:0,observed:false,visited:false,reports:[],herd:null,...missionDefaults()};
@@ -134,7 +147,8 @@ export function isSpeeState(value:unknown):value is SpeeState {
   if(s.solarCuts!==undefined&&!validSolarCuts(s.solarCuts))return false;
   const mapped=s.phase==='flight'&&roaming(s);
   const pitchLimit=mapped||s.phase==='landing'&&roaming(s)?1.57:1.45;
-  if (s.version!==1 || typeof s.phase!=='string'|| !Object.hasOwn(phaseNames,s.phase) || !siteFor(s) || !s.manifest ||
+  if (s.version!==SPEE_STATE_VERSION || typeof s.phase!=='string'|| !Object.hasOwn(phaseNames,s.phase) || !siteFor(s) ||
+    !s.manifest || !isFlagshipHullId(s.manifest.hull) ||
     !Object.entries(manifest).every(([key,id])=>s.manifest[key as keyof typeof manifest]===id) ||
     ![s.auto,s.fast,s.cloak,s.thermal,s.mask,s.third,s.observed,s.visited,s.abort,s.realtime].every(v=>typeof v==='boolean') ||
     !['ship','pod','drop'].includes(s.insertion) || !finite(s.epoch,2378497,2469808) ||
@@ -202,7 +216,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
     if(s.visited||s.ship.x!==0||Math.abs(s.ship.z-pose.z)>.0001||Math.abs(s.ship.y-pose.y)>.0001||
       s.elapsed+.0001<s.progress*LAUNCH_SECONDS||s.player.z<.64||Math.hypot(s.player.x,s.player.z-.7)>1.1)return false;
   }
-  if(s.phase==='hangar'&&(hangarBlocked(s.player.x,s.player.z)||Math.abs(hangarFloor(s.player.x,s.player.z)-s.player.y)>.01)) return false;
+  if(s.phase==='hangar'&&(hangarBlocked(s.player.x,s.player.z,expeditionHull(s))||Math.abs(hangarFloor(s.player.x,s.player.z)-s.player.y)>.01)) return false;
   if (['release','fall'].includes(s.phase)&&s.insertion==='ship'||s.phase==='opening'&&s.insertion!=='pod'||
     ['flight','landing','landed'].includes(s.phase)&&s.insertion!=='ship'||
     ['foot','disembark','board','landed','recall','winch','opening'].includes(s.phase)&&!s.visited) return false;
@@ -299,7 +313,7 @@ export function message(s:SpeeState,m?:TerrainModel) {
       : distance(s.player,point(.7))<1.1?'Prendre les commandes':s.player.z<6&&Math.abs(s.player.x)<.84?'Avance jusqu’au siège':'Rejoins le vaisseau par la rampe';
     case 'space':return !s.space?.skiff?'Rejoindre le hangar':s.space.body?'Descendre vers '+BODY[s.space.body].name:'Descendre vers la Terre';
     case 'cockpit':return s.space?.free?'Décoller sans destination':'Décoller vers '+siteFor(s).name;
-    case 'launch':return bayInstruction(s.progress,s.abort);
+    case 'launch':return bayInstruction(s.progress,s.abort,expeditionHull(s));
     case 'transfer':return s.abort?'Déroutement vers '+BODY[s.location].name:'Transfert vers '+BODY[transferCourse(s).destination].name;
     case 'orbit':
       if(s.visited) return s.location==='earth'?'Retourner au Clan Ship':'Retour vers la Terre';
@@ -307,7 +321,7 @@ export function message(s:SpeeState,m?:TerrainModel) {
       return profile(s.location).vacuum?'Amorcer la descente':'Entrer dans l’atmosphère';
     case 'descent':return s.progress<1&&s.ship.y>=profile(destination(s)).interfaceHeight?'Freinage orbital':'Approche guidée';
     case 'ascent':return s.abort?'Abandon · fin du freinage orbital':s.progress?'Circularisation':'Remontée vers l’orbite';
-    case 'docking':return dockingInstruction(s.progress,s.abort,capture(s));
+    case 'docking':return dockingInstruction(s.progress,s.abort,capture(s),expeditionHull(s));
     case 'flight':return m?.landing(s.ship.x,s.ship.z)??'Poser le vaisseau';
     case 'landing':return 'Train déployé';
     case 'landed':return s.siteId==='riviera'&&!s.observed&&checked(s.verified,s.waypoint)?'Décoller vers '+stops[nextStop(s)]:s.observed?'Décoller':'Sortir par la rampe';
@@ -640,7 +654,7 @@ function walk(s:SpeeState,c:Controls,dt:number,m?:TerrainModel) {
   const span=(c.sprint&&s.supply?7.2:4.2)*dt/Math.max(1,Math.hypot(c.right,c.forward));
   const move=(x:number,z:number)=>{
     if (hangar) {
-      if (hangarBlocked(x,z)) return;
+      if (hangarBlocked(x,z,expeditionHull(s))) return;
       p.y=hangarFloor(x,z);
     } else if (m) {
       if(m.excavation&&!m.excavation.canMove(p,x,z))return;

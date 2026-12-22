@@ -1,0 +1,138 @@
+
+> @darknigthmare/yautja-base@0.1.0 check
+> npm run validate && npm test && node scripts/build.mjs --check
+
+
+> @darknigthmare/yautja-base@0.1.0 validate
+> node scripts/validate.mjs
+
+src-film-prey-script-cut-clamp: invalid source_type
+src-toy-prime1-jungle-hunter-1: invalid source_type
+src-toy-prime1-jungle-hunter-2: invalid source_type
+src-toy-prime1-jungle-hunter-3: invalid source_type
+src-toy-prime1-city-hunter-1: invalid source_type
+src-toy-prime1-city-hunter-2: invalid source_type
+src-toy-prime1-city-hunter-3: invalid source_type
+src-toy-prime1-berserker-1: invalid source_type
+src-toy-prime1-berserker-2: invalid source_type
+src-toy-prime1-wolf-1: invalid source_type
+src-toy-prime1-wolf-2: invalid source_type
+src-toy-prime1-feral-1: invalid source_type
+src-toy-prime1-feral-2: invalid source_type
+src-toy-prime1-big-game-1: invalid source_type
+src-toy-prime1-big-game-2: invalid source_type
+src-toy-prime1-big-game-cover-art-1: invalid source_type
+src-toy-prime1-big-game-cover-art-2: invalid source_type
+src-toy-prime1-big-game-cover-art-3: invalid source_type
+src-toy-prime1-assassin-1: invalid source_type
+src-toy-prime1-predator-killer-1: invalid source_type
+src-toy-prime1-cracked-tusk-1: invalid source_type
+src-toy-prime1-cracked-tusk-2: invalid source_type
+src-toy-prime1-fugitive-1: invalid source_type
+src-toy-prime1-fugitive-2: invalid source_type
+src-toy-prime1-fugitive-3: invalid source_type
+src-toy-prime1-fugitive-4: invalid source_type
+src-toy-prime1-scar-1: invalid source_type
+src-toy-prime1-scar-2: invalid source_type
+src-toy-prime1-celtic-1: invalid source_type
+src-toy-prime1-machiko-and-broken-tusk-1: invalid source_type
+src-toy-prime1-machiko-and-broken-tusk-2: invalid source_type
+src-toy-prime1-sengoku-1: invalid source_type
+src-toy-prime1-sengoku-2: invalid source_type
+src-toy-prime1-ahab-1: invalid source_type
+src-toy-prime1-ahab-2: invalid source_type
+src-toy-prime1-chopper-1: invalid source_type
+src-toy-prime1-elder-1: invalid source_type
+src-toy-prime1-elder-2: invalid source_type
+src-toy-prime1-dek-and-thia-1: invalid source_type
+src-toy-prime1-dek-and-thia-2: invalid source_type
+src-toy-neca-ultimate-snake: invalid source_type
+src-toy-neca-armored-combat-lost-series-11: invalid source_type
+src-toy-neca-guardian-quarter-scale: invalid source_type
+src-toy-neca-elder-greyback-quarter-scale: invalid source_type
+src-toy-neca-ultimate-kwei: invalid source_type
+src-toy-neca-ultimate-dek-bone-bison: invalid source_type
+src-toy-neca-ultimate-dek-training: invalid source_type
+src-toy-neca-stone-heart: invalid source_type
+src-toy-neca-ultramate-feral: invalid source_type
+src-toy-neca-ultramate-feral-alternate: invalid source_type
+work-toy-hot-toys-samurai-901696: year must be integer or null
+work-toy-hot-toys-jungle-deluxe-9136652: year must be integer or null
+work-toy-hot-toys-broken-tusk-special-9148751: year must be integer or null
+work-toy-hot-toys-broken-tusk-914875: year must be integer or null
+work-toy-hot-toys-machiko-mms74: year must be integer or null
+work-toy-sideshow-machiko-200251: year must be integer or null
+work-toy-hot-toys-akaoni-913809: year must be integer or null
+work-toy-hot-toys-alien-girl-has002: year must be integer or null
+work-toy-prime1-jungle-hunter: year must be integer or null
+work-toy-prime1-city-hunter: year must be integer or null
+work-toy-prime1-berserker: year must be integer or null
+work-toy-prime1-wolf: year must be integer or null
+work-toy-prime1-feral: year must be integer or null
+work-toy-prime1-big-game-cover-art: year must be integer or null
+work-toy-prime1-big-game: year must be integer or null
+work-toy-prime1-assassin: year must be integer or null
+work-toy-prime1-predator-killer: year must be integer or null
+work-toy-prime1-cracked-tusk: year must be integer or null
+work-toy-prime1-fugitive: year must be integer or null
+work-toy-prime1-scar: year must be integer or null
+work-toy-prime1-celtic: year must be integer or null
+work-toy-prime1-machiko-and-broken-tusk: year must be integer or null
+work-toy-prime1-sengoku: year must be integer or null
+work-toy-prime1-ahab: year must be integer or null
+work-toy-prime1-chopper: year must be integer or null
+work-toy-prime1-elder: year must be integer or null
+work-toy-prime1-dek-and-thia: year must be integer or null
+work-toy-hiya-jungle-hunter-battle-damaged: year must be integer or null
+work-toy-hiya-city-hunter-battle-damaged: year must be integer or null
+work-toy-hiya-berserker-battle-damaged: year must be integer or null
+work-toy-hiya-wolf-battle-damage: year must be integer or null
+work-toy-hiya-jungle-hunter-v2: year must be integer or null
+work-toy-hiya-jungle-hunter-invisible: year must be integer or null
+work-toy-hiya-jungle-hunter-water-emergence: year must be integer or null
+work-toy-hiya-jungle-hunter-open-mouth: year must be integer or null
+work-toy-hiya-jungle-hunter-classic: year must be integer or null
+work-toy-hiya-city-hunter-invisible: year must be integer or null
+work-toy-hiya-temple-guard: year must be integer or null
+work-toy-hiya-chopper: year must be integer or null
+work-toy-hiya-celtic-battle-damage: year must be integer or null
+work-toy-hiya-scar-final-battle: year must be integer or null
+work-toy-hiya-celtic-invisible: year must be integer or null
+work-toy-hiya-scar-invisible: year must be integer or null
+work-toy-hiya-wolf-classic: year must be integer or null
+work-toy-hiya-wolf-unmasked: year must be integer or null
+work-toy-hiya-wolf-invisible: year must be integer or null
+work-toy-hiya-wolf-active-camouflage: year must be integer or null
+work-toy-hiya-berserker-classic: year must be integer or null
+work-toy-hiya-berserker-unmasked: year must be integer or null
+work-toy-hiya-berserker-active-camouflage: year must be integer or null
+work-toy-hiya-falconer-invisible: year must be integer or null
+work-toy-hiya-tracker-invisible: year must be integer or null
+work-toy-hiya-crucified-predator: year must be integer or null
+work-toy-hiya-hound: year must be integer or null
+work-toy-hiya-falconer-classic: year must be integer or null
+work-toy-hiya-tracker-classic: year must be integer or null
+work-toy-hiya-avp-warrior-predator: year must be integer or null
+work-toy-hiya-predator-hounds-2018: year must be integer or null
+work-toy-hiya-chopper-invisible: year must be integer or null
+work-toy-hiya-predalien-avpr: year must be integer or null
+work-toy-hiya-queen-avp: year must be integer or null
+work-toy-hiya-queen-aliens: year must be integer or null
+work-toy-hiya-queen-avp-battle-damaged: year must be integer or null
+work-toy-hiya-queen-cloned-resurrection: year must be integer or null
+work-toy-neca-ultimate-snake: year must be integer or null
+work-toy-neca-armored-combat-lost-series-11: year must be integer or null
+work-toy-neca-guardian-quarter-scale: year must be integer or null
+work-toy-neca-ultimate-shaman: year must be integer or null
+work-toy-neca-ultimate-boar: year must be integer or null
+work-toy-neca-ultimate-scout: year must be integer or null
+work-toy-neca-ultimate-stalker: year must be integer or null
+work-toy-neca-elder-greyback-quarter-scale: year must be integer or null
+work-toy-neca-ahab-sdcc-2014: year must be integer or null
+work-toy-neca-ultimate-kwei: year must be integer or null
+work-toy-neca-ultimate-dek-bone-bison: year must be integer or null
+work-toy-neca-ultimate-dek-training: year must be integer or null
+work-toy-neca-stone-heart: year must be integer or null
+work-toy-neca-ultramate-feral: year must be integer or null
+yautja-toy-prime1-ryushi-warrior-alien: invalid kind creature
+yautja-toy-prime1-ahab-giant-centipede: invalid kind creature

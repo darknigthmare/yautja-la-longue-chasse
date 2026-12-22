@@ -1,3 +1,4 @@
+import { CARGO_LOG_REACH_V19 } from "./shipBoardingCargoLogV19";
 import type { WorldBlueprint, WorldRect } from "./worldBlueprints";
 import { overlapsSolidPlatform, resolvePlatformMotion } from "./platformCollision";
 import { huntInsertionLineOfSight, type HuntInsertionState } from "./huntInsertion";
@@ -15,6 +16,7 @@ export interface BoardingNativeSessionV13 {
   escape: BoardingEscapeStateV2 | null;
 }
 export interface BoardingNativeInputV13 extends BoardingEscapeInputV2 {
+  copyCargoLog?: boolean;
   /** Renunciation is possible only before physically arming the console. */
   cancelSabotage?: boolean;
   /** Return the current casualty to a real support, without healing or boarding. */
@@ -31,6 +33,7 @@ export interface BoardingNativePhysicalV13 {
   progress: number;
   atHatch: boolean;
   atFloorConsole: boolean;
+  cargoLogVisibleV19?: boolean;
   stationary: boolean;
   integrity: number;
   energyPercent: number;
@@ -264,6 +267,11 @@ export function boardingNativePhysicalV13(
 ): BoardingNativePhysicalV13 {
   return {
     progress: escape.progress, atHatch: boardingNativeAtHatchV13(actors),
+    cargoLogVisibleV19: !!escape.cargoLogV19 && escape.cargoLogV19.copiedAt === null &&
+      Math.abs(escape.progress - escape.cargoLogV19.at) <= CARGO_LOG_REACH_V19 &&
+      huntInsertionLineOfSight(center(actors.player),
+        { x: actors.world.width - escape.cargoLogV19.at, y: actors.world.floorY - 60 }, actors.world,
+        actors.world.covers.filter(cover => !actors.brokenPillarIds?.has(cover.id))),
     atFloorConsole: actors.player.grounded && !actors.player.climbing &&
       Math.abs(actors.player.y + actors.player.height - actors.world.floorY) <= 3,
     stationary: Math.abs(actors.player.velocityX) < 1 && Math.abs(actors.player.velocityY) < 1,

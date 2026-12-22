@@ -701,6 +701,9 @@ export function inspectShipBoardingNativeResumeV14(raw: unknown, ownerCreatedAt:
   const cp = isObj(snapshot) && isObj(snapshot.checkpoint) ? snapshot.checkpoint : null;
   if (cp && [cp.boardingReturnV13, cp.insertion, cp.huntRites, cp.ecosystem, cp.customLevelV1].some(value =>
     isObj(value) && typeof value.version === "number" && value.version > 1)) return future;
+  const cargo = cp && isObj(cp.boardingReturnV13) && isObj(cp.boardingReturnV13.escape)
+    ? cp.boardingReturnV13.escape.cargoLogV19 : null;
+  if (isObj(cargo) && typeof cargo.version === "number" && cargo.version > 1) return future;
   if (cp && isObj(cp.arsenal) && typeof cp.arsenal.schemaVersion === "number" && cp.arsenal.schemaVersion > 1) return future;
   if(cp&&[cp.fieldGadgetsV1,cp.laserMineNetwork,isObj(cp.player)?cp.player.weaponMechanics:null].some(value=>
     isObj(value)&&typeof value.version==="number"&&value.version>1))return future;
