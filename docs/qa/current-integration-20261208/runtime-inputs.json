@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9589,
-  "bytes": 3647509518,
+  "files": 9590,
+  "bytes": 3647516978,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -4725,8 +4725,8 @@
     },
     {
       "path": "app/game/ShipHub.tsx",
-      "bytes": 62309,
-      "sha256": "d5791a58eb8d874cd8247d12496efb528e2f0af34dbec22d7d44e217f283e370"
+      "bytes": 63306,
+      "sha256": "c16b0ab9f87032ae7295ce66a26e327e66950065eabd70632dc7803a77b30580"
     },
     {
       "path": "app/game/ShipHullImage.tsx",
@@ -13967,6 +13967,11 @@
       "path": "app/game/systems/firstTracksSoloV66.ts",
       "bytes": 13900,
       "sha256": "12c0468b62dc9aac7edec31c9bbafd2d4a546aca4907d1ce76a4708db97d5cd2"
+    },
+    {
+      "path": "app/game/systems/flagshipHangar.ts",
+      "bytes": 6463,
+      "sha256": "a6e80ae1bd5f5f24723c5018f0c25e92f826270d71b596ef12221c402f67dc54"
     },
     {
       "path": "app/game/systems/flagshipHulls.ts",
