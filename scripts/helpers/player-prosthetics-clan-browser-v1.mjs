@@ -173,7 +173,7 @@ export async function runClanMedicalQa({ browser, origin, q, check, report, outp
     const entry = await position();
     check('Clan: the physician has not been reached by fixture injection',
       q.nearestHomeworldInteriorTargetV64(room, entry)?.pointId !== 'medbay-service', entry);
-    const walk = async targetId => {
+    const walk = async (targetId, detours = 0) => {
       const route = q.homeworldInteriorRouteV112(room, await position(), targetId);
       assert.equal(route.status, 'reachable', `native route to ${targetId}`);
       await viewport.focus();
@@ -190,7 +190,16 @@ export async function runClanMedicalQa({ browser, origin, q, check, report, outp
           for (const key of keys) await clan.keyboard.up(key);
           const after = await position();
           stagnant = Math.hypot(after.x - before.x, after.y - before.y) < .5 ? stagnant + 1 : 0;
-          assert(stagnant < 35, `native movement blocked before ${targetId}: ${JSON.stringify(after)}`);
+          if (stagnant >= 35) {
+            const state = await clan.evaluate(() => ({ focused: document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.tagName,
+              dialogs: [...document.querySelectorAll('[role=dialog]')].map(node => node.getAttribute('aria-label') ?? node.textContent?.slice(0, 60)),
+              loading: !!document.querySelector('[data-homeworld-motion-loading-v74]'), visibility: document.visibilityState }));
+            // One long image carries the avatar past a turn, against a corner: a player looks again and walks around it.
+            // A place that is really blocked still fails, after three routes planned from where the avatar stands.
+            report.clanDetours = [...(report.clanDetours ?? []), { targetId, ...after, target, keys, ...state }];
+            if (detours < 3) return walk(targetId, detours + 1);
+            assert.fail(`native movement blocked before ${targetId}: ${JSON.stringify({ ...after, target, keys, ...state })}`);
+          }
           assert(step < 299, `native route timeout to ${targetId}`);
         }
       }

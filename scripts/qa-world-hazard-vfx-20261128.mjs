@@ -8,9 +8,7 @@ import { chromium } from "playwright-core";
 
 const runtimePath = path.resolve("app/game/HuntCanvas.tsx");
 const source = await readFile(runtimePath, "utf8");
-const assetStart = "    const assets: AssetBank = {";
-assert.equal(source.split(assetStart).length, 2, "exact native asset-default anchor");
-const assetDefaults = source.split(assetStart)[1].split("\n    };")[0];
+assert.equal(source.split("function createEmptyHunterAssetBank(): AssetBank {").length, 2, "exact native asset-default anchor");
 const effectImport = 'import { drawMudFootstep, drawWorldHazard } from "./worldHazardRendering";';
 assert.equal(source.split(effectImport).length, 2, "exact native world-effects import");
 
@@ -33,7 +31,7 @@ const native = source.replace(effectImport,
   'import { drawMudFootstep, drawWorldHazard as renderWorldHazard } from "./worldHazardRendering";'
 ) + "\n" + qaBoundary + "\n" +
   "export { makeGameState, renderGame, updateHuntSignals, VIEW_WIDTH, VIEW_HEIGHT };\n" +
-  "export function hazardQaAssets(): AssetBank { return {" + assetDefaults + "\n}; }\n";
+  "export function hazardQaAssets(): AssetBank { return createEmptyHunterAssetBank(); }\n";
 
 const bundled = await build({external:['/game/*'],
   stdin: { contents: entry, resolveDir: process.cwd(), loader: "ts" },

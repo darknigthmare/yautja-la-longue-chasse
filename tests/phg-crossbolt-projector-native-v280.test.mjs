@@ -13,6 +13,7 @@ class Renderer {
   shadowMap = {}; info = { render: { calls: 0 } }; width = 320; height = 180; ratio = 1;
   constructor() { renderers.push(this); }
   setClearColor() {}
+  resetState() {}
   setPixelRatio(value) { this.ratio = value; }
   setSize(width, height) { this.width = width; this.height = height; }
   getDrawingBufferSize(value) { return value.set(this.width * this.ratio, this.height * this.ratio); }
