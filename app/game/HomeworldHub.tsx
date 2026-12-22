@@ -2424,7 +2424,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
                 closeDialog(); skiffRefV77.current = ride; setSkiffV77(ride); setAnnouncement('Traversée progressive du canyon volcanique.');
               } else if (recordLocationV77() && onRegionV68(point.regionId)) closeDialog();
               else setDialog(current => current ? { ...current, message: "Départ non confirmé. La position et les demandes restent conservées." } : current);
-            }}>{selectedRegion.id === 'thermal-caves' ? 'Embarquer · traversée du canyon' : 'Suivre le sentier vers le village'}</button>}
+            }}>{selectedRegion.id === 'thermal-caves' ? 'Embarquer · traversée du canyon' : selectedRegion.id === 'luminous-marshes' ? 'Chaussée des Racines · à pied ou en Hunter Speeder' : 'Suivre le sentier vers le village'}</button>}
           {selectedRegion && !canEnterHomeworldRegionV68(save, selectedRegion.id).allowed && <p>{canEnterHomeworldRegionV68(save, selectedRegion.id).reason}</p>}
           {pendingVisitCount > 0 && <button type="button" disabled={suspended} onClick={retryPendingVisits}>Réessayer l’enregistrement des visites</button>}
           {selectedRegion?.id === "ash-marches" && onExpedition && <button type="button" className={styles.primary}
