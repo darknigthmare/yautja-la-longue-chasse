@@ -248,8 +248,13 @@ import { huntCrowdSidesV1, paintHuntCrowdBodyV1 } from "./fps/huntCrowdV1";
 import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, HUNT_FIXED_POST_ACTIONS_V1, huntFirstPersonAimV1,
   huntFirstPersonCameraV1, huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, type HuntFirstPersonModeV1, type HuntFpsActorV1,
   projectHuntFirstPersonV1, type HuntFpsFrameV1, type HuntFpsPointV1 } from "./fps/huntFirstPersonV1";
+import { huntAmbientShadeV1 } from "./fps/fpsHandLightV1";
+import { huntHandSurfaceV1 } from "./fps/fpsHandSurfaceV1";
 import { drawHuntFpsRockV1, loadHuntFpsReliefV1, type HuntFpsReliefV1 } from "./fps/huntPassageReliefV1";
 import { drawFpsHandsV1, fpsHandsAssetPathsV1, resolveFpsHandsLayoutV1, projectFpsHandsPointV1, type FpsHandsFrameV1 } from "./fps/fpsHandsV1";
+import { fpsImmersionV1 } from "./fps/fpsImmersionV1";
+import { drawFpsRiteHandsV1 } from "./fps/fpsRiteHandsV1";
+import { clearFpsGripV1, observeFpsGripV1 } from "./fps/fpsGripGestureV1";
 import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentationV1";
 import { clearFpsHudBottomOcclusionV1, fpsHandsDiagnosticsV1, fpsHudBottomOcclusionV1,
   measureFpsHudBottomOcclusionV1 } from "./fps/fpsHandsDiagnosticsV1";
@@ -10488,28 +10493,55 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const activeItem: FpsActiveItemV1 = gearId && !swing ? { kind: "gear", id: gearId }
     : { kind: "weapon", id: handsWeapon.id, modelId: handsModelId, state: stateForWeapon(handsWeapon.id) };
   const treatment = p.medicompTreatment;
+  const medicomp = sampleMedicompV270(treatment, { reducedMotion });
+  const timedGesture = handsWeapon.id === "yautja-bow" || handsModelId === "oni-chain-whip-phg";
+  const release = timedGesture && !reducedMotion ? nativeFpsRangedGestureV1.get(state) : null;
+  const rangedGesture = release && release.modelId === (handsModelId ?? null) && state.elapsed >= release.at && state.elapsed - release.at < .50
+    ? Math.max(.001, (state.elapsed - release.at) / .50) : 0;
   const hands: FpsHandsFrameV1 = { appearance, weaponId: handsWeapon.id, modelId: handsModelId, seconds: state.elapsed,
+    surface: huntHandSurfaceV1({ player: p, track: activeSurface(state, p.x + p.width * .5),
+      hazards: state.world.hazards, active: hazard => hazardPhaseAt(hazard, state.elapsed) === "active",
+      particles: state.goreParticles, reducedMotion, reducedGore: state.reducedGore }),
+    stabilizer: { modelId: p.weaponMechanics?.stabilizerModelId ?? null, remainingSeconds: p.weaponMechanics?.stabilizerRemainingSeconds ?? 0 },
+    illumination: { night: huntAmbientShadeV1(mission.palette.haze),
+      flash: reducedMotion ? 0 : state.projectiles.reduce((light, projectile) => {
+        if (projectile.life <= 0 || (projectile.launchDelaySeconds ?? 0) > 0 || projectile.spentPickup ||
+          (projectile.weaponId !== "plasma-caster" && projectile.weaponId !== "energy-rifle" && projectile.weaponId !== "wrist-cannon")) return light;
+        return Math.max(light, 1 - Math.hypot(projectile.x - eye.x, projectile.y - eye.y) / 170);
+      }, 0) },
     activeItem, targetingPose, vanishingPoint: { x: .5, y: camera.horizon / camera.height },
-    medicalAction: treatment && sampleMedicompV270(treatment) ? { kind: "medicomp",
+    immersion: fpsImmersionV1({ health: p.health, reducedMotion, medical: medicomp,
+      trophy: state.trophyExtracting ? state.trophyRitual : null,
+      cueMeter: !state.trophyRitual ? 0 : state.huntAccessibility?.ritualTiming === "unlimited"
+        ? Math.min(.5, state.trophyRitual.cueElapsedSeconds * .8)
+        : trophyRitualMeterV112(state.trophyRitual, state.huntAccessibility?.ritualTiming),
+      rites: state.huntRites, duration: riteOperationSecondsV77 }),
+    medicalAction: treatment && medicomp ? { kind: "medicomp",
       phase: treatment.phase === "preparation" ? "prepare" : "apply",
       progress: clamp(1 - treatment.remainingSeconds / MEDICOMP_PHASE_SECONDS[treatment.phase], 0, 1) } : null,
     aim: { ...(targetingPose.aimNormalized ?? (fireProjection ? { x: fireProjection.x / camera.width, y: fireProjection.y / camera.height } : { x: .5, y: camera.horizon / camera.height })),
       depth: fireProjection ? fireProjection.depth / NATIVE_FPS_PIXELS_PER_METRE_V1 : 80, locked: targetingPose.phase === "locked" },
-    attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : gearId ? gearAttack : p.attackFlash > 0 ? .4 : 0,
+    attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : gearId ? gearAttack : timedGesture ? rangedGesture : p.attackFlash > 0 ? .4 : 0,
     charge: meleeWeapon || gearId ? 0 : equippedCharge, bladeExtension: p.bladeExtension, cloaked: p.cloaked,
     held: gearId && !swing ? !(["audio-decoy", "snare", "motion-sensor"].includes(gearId) &&
       state.arsenal.slots[selectedSlot!].charges === 0 && !gearAttack)
       : !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) && p.weaponAmmo[p.activeWeaponSlot] === 0) };
+  hands.gesture = observeFpsGripV1(state, hands, !!swing || p.health <= 0);
   return { camera, seconds: state.elapsed, floorY: state.world.floorY, palette: mission.palette,
     materials: state.customLevel?.materials, relief: assets.fpsReliefV1, passageWidth: state.world.width,
     backdropParallax: state.customLevel?.backdrop?.imageParallax ?? .06,
     backdrop: assets.customBackdropV1 ?? assets.background, groundTexture: assets.fpsGroundV1, platforms: state.world.platforms, actors, segments, hands,
-    projectiles: state.projectiles.filter(projectile => projectile.life > 0).map(projectile => ({ x: projectile.x, y: projectile.y,
+    // The local tether already has a visible chain. Keep the simulation
+    // contact, pickups and the reduced-motion marker independent of it.
+    projectiles: state.projectiles.filter(projectile => projectile.life > 0 && (reducedMotion || projectile.hostile ||
+      projectile.spentPickup || projectile.weaponModelId !== "oni-chain-whip-phg" || activeItem.kind !== "weapon" ||
+      activeItem.modelId !== projectile.weaponModelId)).map(projectile => ({ x: projectile.x, y: projectile.y,
       radius: projectile.radius, color: projectile.color, hostile: projectile.hostile })),
     markers: [...markers, { x: state.world.extraction.x, y: state.world.floorY - 38, label: state.phase === 'extraction' ? 'EXTRACTION' : 'ISSUE' },
       ...state.scanNodes.filter(node => !node.scanned).map(node => ({ ...node, label: 'RELEVÉ' })),
       ...state.recoveryNodes.filter(node => !node.recovered).map(node => ({ ...node, label: 'RÉCUPÉRATION' })),
-      ...state.regularTrophyDrops.filter(drop => !drop.collected).map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))],
+      ...state.regularTrophyDrops.filter(drop => !drop.collected && (!state.trophyExtracting || state.regularTrophyDropId !== drop.id))
+        .map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))],
     aim, mode: presentation.mode, maskOn: p.maskOn && !!appearance.biomaskId,
     vision: huntBiomaskVisionV1(state), health: p.health, maxHealth: p.maxHealth,
     energy: p.energy, maxEnergy: p.maxEnergy, ammo: heldAmmo, weapon: heldName,
@@ -10526,10 +10558,11 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       worn: p.maskOn && !!appearance.biomaskId, vision: huntBiomaskVisionV1(state),
       zoom, fixed: presentation.mode === "fixed", reticle: fireProjection ?? aim, health: p.health, maxHealth: p.maxHealth,
       energy: p.energy, maxEnergy: p.maxEnergy, stamina: p.stamina, maxStamina: p.maxStamina,
-      weaponName: heldName, ammo: heldAmmo,
-      charge: !gearId && profile.canCharge ? equippedCharge : null,
-      chargeWeapon: !gearId && weapon.id === "plasma-caster" ? "plasma-caster" : undefined,
-      heat: !gearId && profile.heatPerUse > 0 && mechanism ? clamp(mechanism.heat / 100, 0, 1) : null, cloaked: p.cloaked,
+      weaponName: hands.immersion ? hands.immersion.kind === "medicomp" ? "Médicomp" : "Rite de chasse" : heldName,
+      ammo: hands.immersion ? hands.immersion.kind === "medicomp" ? p.medicomps : null : heldAmmo,
+      charge: !hands.immersion && !gearId && profile.canCharge ? equippedCharge : null,
+      chargeWeapon: !hands.immersion && !gearId && weapon.id === "plasma-caster" ? "plasma-caster" : undefined,
+      heat: !hands.immersion && !gearId && profile.heatPerUse > 0 && mechanism ? clamp(mechanism.heat / 100, 0, 1) : null, cloaked: p.cloaked,
       laser: { active: laserActive, colors: [laserColor, laserColor, laserColor] },
       plasmaLock, targetingPose,
       aimDistance },
@@ -10537,7 +10570,16 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       label: state.trophyRitual.phase === 'ready' ? 'RITE · OBSERVEZ LE GESTE' : 'RITE · CONFIRMEZ AU BON INSTANT',
       meter: trophyRitualMeterV112(state.trophyRitual, state.huntAccessibility?.ritualTiming), errors: state.trophyRitual.mistakes,
     } : undefined,
-    drawHands: ctx => drawFpsHandsV1(ctx, hands, path => assets.fpsHandsV1?.[path] ?? null) };
+    drawHands: ctx => {
+      const image = (path: string) => assets.fpsHandsV1?.[path] ?? null;
+      let trophy: HTMLImageElement | null | undefined;
+      if (hands.immersion?.cue && canContinueTrophyHarvestV111(state)) {
+        const drop = state.regularTrophyDrops.find(item => item.id === state.regularTrophyDropId);
+        const exact = drop ? undefined : trophyHuntVisualForDefinitionId(mission.trophy.id);
+        trophy = drop ? assets.enemyTrophies[drop.claim.definitionId] : exact ? assets.campaignTrophies[exact.definitionId] : null;
+      }
+      if (!drawFpsRiteHandsV1(ctx, hands, image, trophy)) drawFpsHandsV1(ctx, hands, image);
+    } };
 }
 
 function renderGame(
@@ -12269,6 +12311,7 @@ function deployHuntDeviceV275(state: GameState, slotIndex: 0 | 1,
 }
 
 /** Read-only animation receipts; never persisted, charged, or inferred from clicks. */
+const nativeFpsRangedGestureV1 = new WeakMap<GameState, { modelId: string | null; at: number }>();
 const nativeFpsGearReceiptsV1 = new WeakMap<GameState, { id: GameState["arsenal"]["slots"][number]["gearId"]; slot: 0 | 1; at: number }>();
 function activateGearSlot(state: GameState, slotIndex: 0 | 1, manualAim?: Vec2): void {
   const before = state.arsenal.slots[slotIndex];
@@ -14571,6 +14614,7 @@ function playerWeapon(
 
   disturbCloak(state, weaponDefinition.id);
   player.weaponCooldown = attack.cooldownSeconds;
+  if (weapon.id === "yautja-bow" || modelId === "oni-chain-whip-phg") nativeFpsRangedGestureV1.set(state, { modelId: modelId ?? null, at: state.elapsed });
   player.weaponChargeSeconds = 0;
   if (weapon.id === "plasma-caster") player.casterMotionV1 = pulseHuntCasterMotionV1(player.casterMotionV1, player.aimAngle, player.facing);
   if (hunterModelUsesWristAimV275(weapon.id, appearance) || profile.mechanism === "sonic") player.wristCannonFirePoseSeconds = 0.18;
@@ -20377,7 +20421,12 @@ function stepHuntSimulation(
     input.pressed.clear();
     return;
   }
-  if (input.firstPersonFixedV1) for (const action of HUNT_FIXED_POST_ACTIONS_V1) input.pressed.delete(action as Action);
+  if (input.firstPersonFixedV1) for (const action of HUNT_FIXED_POST_ACTIONS_V1) {
+    // The ritual consumes directional edges as glyphs. Held motion remains
+    // disabled at a fixed post, including on the tick the ritual finishes.
+    if (state.trophyExtracting && state.trophyRitual?.status === "active" && (action === "left" || action === "right")) continue;
+    input.pressed.delete(action as Action);
+  }
   if (wasPaused || interruption || input.pressed.has("pause")) {
     clearHuntScoutTargetV4(state);
     input.gamepadHoundOrderV147 = null;
@@ -21727,6 +21776,7 @@ export default function HuntCanvas({
         setFirstPersonNoticeV1("Le poste demande un appui immobile, hors corde, monture et transition. Immobilisez-vous puis ouvrez de nouveau la pause."); return;
       }
       setFirstPersonNoticeV1("");
+      if (mode === "classic") clearFpsGripV1(game);
       firstPersonPresentationRefV1.current = { mode, pointer: null, zoom: mode === "classic" ? 1 : firstPersonPresentationRefV1.current.zoom ?? 1,
         gearSlot: mode === "classic" ? null : firstPersonPresentationRefV1.current.gearSlot };
       setFirstPersonZoomV1(firstPersonPresentationRefV1.current.zoom ?? 1);
@@ -23086,6 +23136,7 @@ export default function HuntCanvas({
             weaponChargeSeconds: game.player.weaponChargeSeconds,
             medicompTreatment: game.player.medicompTreatment ? { ...game.player.medicompTreatment } : null,
             medicalAction: view.hands?.medicalAction ? { ...view.hands.medicalAction } : null,
+            immersion: view.hands?.immersion ? { ...view.hands.immersion } : null,
             grips: view.hands ? fpsHandsDiagnosticsV1(view.hands, view.camera.width, view.camera.height) : null,
             bore: (() => { if (!view.hands) return []; const layout = resolveFpsHandsLayoutV1(view.hands, view.camera.width, view.camera.height);
               return layout.items.filter(item => item.boreRear && item.muzzle).map(item => ({ id: item.visual.id,
@@ -23957,6 +24008,9 @@ export default function HuntCanvas({
           {ui.paused ? "Reprendre" : "Pause · carte et sac"}
         </button>
         <span>Passage · hauteur réelle</span>
+        {frozenCustomLevel?.restrictions?.medicomp !== false && (treatment || ui.health < ui.maxHealth && ui.medicomps > 0) &&
+          <button type="button" data-hunt-fps-heal disabled={ui.paused || ui.health <= 0 || !!ui.trophyCue}
+            onClick={() => pressAction("heal")}>{medicompLabel} · {controlActionShortcut("hunt.heal", activeBindings)}</button>}
         <label>En main <select aria-label="Objet tenu en FPS" value={firstPersonGearV1 ?? "weapon"}
           disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}
           onChange={event => { const slot = event.target.value === "weapon" ? null : Number(event.target.value) as 0 | 1;

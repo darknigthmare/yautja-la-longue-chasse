@@ -189,6 +189,11 @@ import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type Isles
 import {islesFirstPersonMoveV1,islesFirstPersonRayV1} from "./isles/islesFirstPersonV1";
 import {aimIslesFpsV1,createIslesFpsControlV1,islesFpsAimViewV1,islesFpsStickLookV1,islesFpsViewV1,lookIslesFpsV1,releaseMovedIslesPostV1,selectIslesPresentationV1,type IslesPresentationV1} from "./isles/islesFpsControlsV1";
 import {drawFpsHandsV1,fpsHandsAssetPathsV1,resolveFpsHandsLayoutV1,projectFpsHandsPointV1,type FpsHandsFrameV1} from "./fps/fpsHandsV1";
+import {drawFpsImmersionMeterV1,fpsImmersionV1} from "./fps/fpsImmersionV1";
+import {drawFpsRiteHandsV1} from "./fps/fpsRiteHandsV1";
+import {clearFpsGripV1,observeFpsGripV1} from "./fps/fpsGripGestureV1";
+import {riteOperationSecondsV77} from "./systems/ritesOfHuntV77";
+import {islesHandSurfaceV1,islesHumanBladeContactV1} from "./fps/fpsHandSurfaceV1";
 import { clearFpsHudBottomOcclusionV1, fpsHandsDiagnosticsV1, fpsHudBottomOcclusionV1,
   measureFpsHudBottomOcclusionV1 } from "./fps/fpsHandsDiagnosticsV1";
 import {fpsArsenalAssetPathsV1,resolveFpsArsenalItemV1,type FpsActiveItemV1} from "./fps/fpsArsenalV1";
@@ -196,7 +201,7 @@ import {stepIslesFpsPlasmaLockV1,type IslesFpsPlasmaLockV1} from "./isles/islesF
 import {resolveFpsTargetingPresentationV1,type FpsTargetingPoseV1} from "./fps/fpsTargetingPresentationV1";
 import {currentHuntMeleeAttack} from "./systems/huntMeleeCombat";
 import {weaponModelChargeRatio,resolveWeaponModelAttack} from "./systems/weaponModelGameplay";
-import {drawFpsBiomaskHudV1,fpsBiomaskHudChargeBarV1,type FpsBiomaskHudFrameV1} from "./fps/fpsBiomaskHudV1";
+import {drawFpsBiomaskHudV1,fpsBiomaskHudChargeBarV1,fpsBiomaskHudReadoutBottomV1,type FpsBiomaskHudFrameV1} from "./fps/fpsBiomaskHudV1";
 import {hunterLaserHex} from "./hunterLaserOptics";
 import cloudConfigJson from "./data/cloudAccountConfigV71.json";
 import {CLOUD_SESSION_KEY_V71, parseCloudSessionV71} from "./systems/cloudAccountRestV71";
@@ -2761,7 +2766,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let fpsPlasmaLock:IslesFpsPlasmaLockV1|null=null,fpsFirePoint:{x:number;y:number;z:number}|null=null;
     let fpsTargetingPose:FpsTargetingPoseV1|null=null,fpsHands:FpsHandsFrameV1|null=null;
     let fpsHeldSlot:"weapon"|0|1="weapon",fpsGearReceipt:FpsGearReceipt|null=null;
-    let fpsFiredReceipt:{id:typeof hunter.loadout.weaponIds[number];startedAt:number}|null=null;
+    let fpsFiredReceipt:{id:typeof hunter.loadout.weaponIds[number];modelId?:string;startedAt:number}|null=null;
+    let fpsHumanContactAt=-Infinity;
     queueMicrotask(()=>{setPresentation("isometric");setFpsHeldObject("weapon");});
     const lookFps=(right:number,up:number)=>{fpsControl=lookIslesFpsV1(fpsControl,right,up,canvas.clientWidth/Math.max(1,canvas.clientHeight));};
     const fpsImages=new Map<string,HTMLImageElement>();
@@ -2770,7 +2776,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const preparedFpsItems=new Set<string>();
     const fpsContext=()=>({riding:!!living?.riding,networked:!!room||!!localNetRoom,unavailable:health()<=0,placeId:inside?.placeId??null});
     const updateFpsControl=(next:typeof fpsControl)=>{const changed=next.mode!==fpsControl.mode;fpsControl=next;if(changed)setPresentation(next.mode);};
-    const fpsFrame=():FpsHandsFrameV1=>{
+    const fpsFrame=(nightFactor=0):FpsHandsFrameV1=>{
       const selected=hunter.loadout.weaponIds[equipment.selected],swing=currentHuntMeleeAttack(equipment.melee);
       const duration=swing?swing.startupSeconds+swing.activeSeconds+swing.recoverySeconds:0;
       const elapsed=!swing?0:equipment.melee.phase==="startup"?swing.startupSeconds-equipment.melee.phaseRemainingSeconds
@@ -2794,11 +2800,29 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           :weaponId==="wrist-gauntlet"&&fired?"deployed":undefined;
         if(state&&available.includes(state))activeItem={...activeItem,state};
       }
+      // Share the scene clock. A short reflection follows an accepted luminous
+      // action or a weather flash, never a pending input or an animation loop.
+      const timedGesture=weaponId==="yautja-bow"||modelId==="oni-chain-whip-phg";
+      const sinceRelease=fpsFiredReceipt?.id===weaponId&&fpsFiredReceipt.modelId===modelId
+        ?seconds-fpsFiredReceipt.startedAt:Infinity;
+      const rangedGesture=!reducedMotion&&sinceRelease>=0&&sinceRelease<.5?Math.max(.001,sinceRelease/.5):0;
+      const shotLight=fpsFiredReceipt&&["plasma-caster","wrist-cannon","energy-rifle"].includes(fpsFiredReceipt.id)
+        ?Math.max(0,1-(seconds-fpsFiredReceipt.startedAt)/.18):0;
+      const lightning=living?.weather&&!inside&&islesLightningAtV1(living.weather,worldHour(),seed);
       return {appearance:hunter.appearance,weaponId,modelId,seconds,
+        surface:islesHandSurfaceV1({health:health(),maxHealth:armor.maxHealth,reducedMotion,reducedGore:hunter.settings.reducedGore,
+          climate:living?.weather?.type??(match?.rain?"pluie":match?.fog?"brouillard":"clair"),sheltered:!!inside,
+          swimming:actor.swimming,wading:actor.wading,secondsSinceContact:seconds-fpsHumanContactAt}),
+        illumination:{night:Math.max(0,Math.min(1,nightFactor)),flash:reducedMotion?0:lightning?1:Math.min(1,shotLight)},
+        stabilizer:{modelId:equipment.weaponMechanics?.stabilizerModelId??null,
+          remainingSeconds:equipment.weaponMechanics?.stabilizerRemainingSeconds??0},
+        immersion:fpsImmersionV1({health:health(),islesHealing:equipment.healRemaining,reducedMotion,
+          rites:fieldcraft.rites,duration:riteOperationSecondsV77}),
         medicalAction:equipment.healRemaining>0&&Number.isFinite(equipment.healRemaining)?{kind:"medicomp",phase:"apply",
           progress:Math.max(0,Math.min(1,1-equipment.healRemaining/2))}:null,
         attack:gearPose?gearPose.attack
-          :swing&&duration>0?Math.max(.001,Math.min(1,elapsed/duration)):seconds-lastFpsAttack<.5?Math.max(.001,(seconds-lastFpsAttack)/.5):0,
+          :swing&&duration>0?Math.max(.001,Math.min(1,elapsed/duration))
+          :timedGesture?rangedGesture:seconds-lastFpsAttack<.5?Math.max(.001,(seconds-lastFpsAttack)/.5):0,
         charge:heldGear?0:weaponModelChargeRatio(weaponId,equipment.chargeSeconds,modelId),bladeExtension:extension,cloaked:actor.cloaked,activeItem,
         held:gearPose?gearPose.held:!["combistick","smart-disc","shuriken"].includes(weaponId)||(equipment.ammo[weaponId]??1)>0,
         vanishingPoint:{x:.5,y:.5}};
@@ -2886,7 +2910,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const selected=selectIslesPresentationV1(fpsControl,mode,actor,fpsContext());
       if(selected.reason){equipment.message=selected.reason;setHud(value=>value?{...value,notice:selected.reason!}:value);return;}
       updateFpsControl(selected.state);fpsAim=null;fpsPlasmaLock=null;fpsFirePoint=null;fpsTargetingPose=null;
-      if(selected.state.mode==="isometric"){fpsHeldSlot="weapon";fpsGearReceipt=null;setFpsHeldObject("weapon");}
+      if(selected.state.mode==="isometric"){clearFpsGripV1(equipment);fpsHeldSlot="weapon";fpsGearReceipt=null;setFpsHeldObject("weapon");}
       if(document.pointerLockElement===canvas)document.exitPointerLock();
       if(!pausedNow)setPause(true);
     };
@@ -3284,6 +3308,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     };
     const confirmWeaponContact=(hit:IslesWeaponHitV268,healthBefore:number,accepted:boolean)=>{
       const after=nativeTarget(hit.targetId);
+      // A trace on the hands: only a direct, accepted blow of the hunter on a known adult. Companions, pulses,
+      // blocked strikes, dogs and unclassified bodies leave none; a child or a minor never does.
+      const type=after&&hit.targetId.startsWith("person:")&&"type" in after?(match?.city?reversePeople:peopleRules).types[after.type]:undefined;
+      if(!hunter.settings.reducedGore&&islesHumanBladeContactV1({hit,accepted,healthBefore,healthAfter:after?.health??0,
+        human:type?!type.dog&&!type.child&&!type.minor:!!match?.humans.some(person=>person.id===hit.targetId)||
+          !!free?.npcs.some(person=>person.id===hit.targetId&&person.role==="human")}))fpsHumanContactAt=seconds;
       confirmIslesWeaponHitV268(equipment,hit,{accepted,healthBefore,healthAfter:after?.health??0,
         active:!!after,dead:!after||after.health<=0});
       if(accepted&&hit.amount>0&&(!hit.source||hit.source==="hunter"))recordIslesOutgoingHitV1(hudFeedV1,{at:seconds,kill:healthBefore>0&&(!after||after.health<=0),melee:hit.melee});
@@ -3401,7 +3431,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         first&&["KeyH","KeyE","KeyJ","KeyP","AltLeft","KeyU"].some(once);
       fpsPlasmaLock=fpsAim?stepIslesFpsPlasmaLockV1(fpsPlasmaLock,{enabled:fpsActive&&!gearInHand&&gear===undefined&&selectedWeapon==="plasma-caster"&&aiming&&maskWorn&&
         !(match&&match.yautja.jammedFor>0)&&!dueling&&!actionLocked&&!fieldBusy&&!maskBusy&&!plasmaBusy,origin:eye,aimPoint:fpsAim.point,targetId:fpsAim.targetId,
-        targets:fpsTargets,maximumRange:lockAttack.rangePx/40,deltaSeconds:dt,clear:(a,b)=>lineOfSightFreeV1(map,a,b,freeRules.perception.bushCover)}):null;
+        targets:fpsTargets,maximumRange:lockAttack.rangePx/40,deltaSeconds:dt,
+        stabilized:islesWeaponAssistanceV284(equipment).remainingSeconds>0,clear:(a,b)=>lineOfSightFreeV1(map,a,b,freeRules.perception.bushCover)}):null;
       // Acquisition never redirects a manual shot. Only the native completed lock commits to its body point.
       fpsFirePoint=fpsAim?(fpsPlasmaLock?.progress===1?{...fpsPlasmaLock.point}:{...fpsAim.point}):null;
       if(fpsActive&&(gear!==undefined||gearInHand)){equipment.chargeSeconds=0;equipment.chargeWeapon=null;}
@@ -3465,7 +3496,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         arsenal.hits=arsenal.hits.filter(hit=>hit.contact!=="status"||currentStatusTargets.some(target=>target.id===hit.targetId&&target.identity===hit.identity));
       }
       if(arsenal.acceptedGear?.length){fpsGearReceipt={id:arsenal.acceptedGear[arsenal.acceptedGear.length-1],startedAt:seconds};fpsPlasmaLock=null;fpsFirePoint=fpsAim?.point??null;}
-      if(arsenal.fired.length)fpsFiredReceipt={id:arsenal.fired[arsenal.fired.length-1],startedAt:seconds};
+      if(arsenal.fired.length){
+        const id=arsenal.fired[arsenal.fired.length-1];
+        fpsFiredReceipt={id,modelId:selectedProducedArsenal(hunter.appearance,id)?.id,startedAt:seconds};
+      }
       for(const hit of arsenal.groundBiomaskHitsV5)receiveGroundMaskHitV5(hit.amount,hit.contact,hit.sourceId,hit.kind);
       const previousSupport=support.companions.map(member=>({id:member.id,x:member.x,z:member.z}));
       const supportFrom = nowMs();
@@ -5300,6 +5334,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       }
       if(beforeActor.grounded&&!actor.grounded&&actor.vy>0)audio.playSfx("jump");
       if(!beforeActor.grounded&&actor.grounded)audio.playSfx("footstep");
+      if(actor.swimming||health()<=0)fpsHumanContactAt=-Infinity;
       if(health()<beforeHealth){
         // Localised gunshots were resolved at contact above. Other health deltas
         // only interrupt the hands. Let a failure created by this very hit play
@@ -5404,9 +5439,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(archipelago&&!inside&&maskWorn&&vision!=="normal")for(const mark of islesEntaillesVisiblesV1(entaillesRules,entaillesAutour(),{maskWorn,vision,x:actor.x,z:actor.z,}))
         for(const [index,trait] of mark.traits.entries())list.push({id:mark.id+":"+index,kind:"projectile",x:mark.x+Math.sin(mark.yaw)*trait.offset,y:groundHeight(mark.x,mark.z)+mark.hauteur,
           z:mark.z+Math.cos(mark.yaw)*trait.offset,facing:mark.yaw,size:[.02,trait.longueur,.03],color:islesEntailleCouleurV1(entaillesRules,mark),signature:{material:"terrain",heat:.12}});
-      for(const projectile of equipment.projectiles)list.push({id:"arsenal:"+projectile.id,kind:"projectile",x:projectile.x,y:projectile.y,z:projectile.z,
-        facing:Math.atan2(projectile.vx,projectile.vz),color:WEAPON_BY_ID[projectile.weapon].color,size:[projectile.dropped?.16:.11,.1,.1],
-        signature:huntProjectileVisionV276({weaponId:projectile.weapon,weaponModelId:projectile.weaponModelId,spentPickup:projectile.dropped})});
+      for(const projectile of equipment.projectiles){
+        // The FPS wrist draws this live contact as links, not a second orb.
+        if(!reducedMotion&&fpsControl.mode!=="isometric"&&!projectile.dropped&&projectile.weaponModelId==="oni-chain-whip-phg"&&
+          fpsHeldSlot==="weapon"&&hunter.loadout.weaponIds[equipment.selected]==="whip"&&
+          selectedProducedArsenal(hunter.appearance,"whip")?.id===projectile.weaponModelId)continue;
+        list.push({id:"arsenal:"+projectile.id,kind:"projectile",x:projectile.x,y:projectile.y,z:projectile.z,
+          facing:Math.atan2(projectile.vx,projectile.vz),color:WEAPON_BY_ID[projectile.weapon].color,size:[projectile.dropped?.16:.11,.1,.1],
+          signature:huntProjectileVisionV276({weaponId:projectile.weapon,weaponModelId:projectile.weaponModelId,spentPickup:projectile.dropped})});
+      }
       for(const gadget of equipment.gadgets)list.push({id:"gadget:"+gadget.id,kind:"piece",x:gadget.x,y:gadget.y,z:gadget.z,facing:0,signature:{material:"technology",predtech:1}});
       if(leap.phase==="aim"&&leapPreview.landing)list.push({id:"leap-landing",kind:"marker",...leapPreview.landing,facing:0,color:leapPreview.valid?"#a3f07b":"#ed6e5f"});
       for(const [index,point] of (leap.phase==="aim"?leapPreview.points:[]).entries())list.push({id:"arc:"+index,kind:"projectile",...point,facing:0,color:leapPreview.valid?"#a3f07b":"#ed6e5f",size:[.06,.06,.06],signature:{material:"technology",predtech:1}});
@@ -6023,7 +6064,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           };
           const projected=physical(fpsAim?.point??null),shot=physical(fpsFirePoint??fpsAim?.point??null),center={x:w*.5,y:h*.5};
           const reticle=projected?{x:projected.x,y:projected.y}:center;
-          const hands=fpsFrame(),activeItem=hands.activeItem!,heldGear=activeItem.kind==="gear";
+          const hands=fpsFrame(nightFactor),activeItem=hands.activeItem!,heldGear=activeItem.kind==="gear";
           const hudWeapon=hunter.loadout.weaponIds[equipment.selected],hudProfile=equipment.modelProfiles?.[hudWeapon],laserColor=hunterLaserHex(hunter.appearance);
           const jammed=!!match&&match.yautja.jammedFor>0;
           const laserActive=maskWorn&&!jammed&&aiming&&health()>0;
@@ -6036,12 +6077,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const cameraRay=islesFirstPersonRayV1(fpsControl.post??actor,islesFpsViewV1(fpsControl,movement.bodyHeight*.85));
           const point=fpsFirePoint??fpsAim?.point,depth=point?(point.x-cameraRay.origin.x)*cameraRay.direction.x+(point.y-cameraRay.origin.y)*cameraRay.direction.y+(point.z-cameraRay.origin.z)*cameraRay.direction.z:80;
           fpsHands={...hands,aim:{x:firePixels.x/w,y:firePixels.y/h,depth,locked:!heldGear&&fpsPlasmaLock?.progress===1},targetingPose:fpsTargetingPose};
+          fpsHands.gesture=observeFpsGripV1(equipment,fpsHands,health()<=0||equipment.melee.phase!=="idle"||
+            (heldGear&&(fpsHeldSlot==="weapon"||hunter.loadout.gearIds[fpsHeldSlot]!==activeItem.id)));
           const preloadKey=activeItem.kind+":"+activeItem.id+":"+(activeItem.modelId??"");
           if(!preparedFpsItems.has(preloadKey)){
             fpsHandsAssetPathsV1(fpsHands).forEach(fpsImage);
             preparedFpsItems.add(preloadKey);
           }
-          drawFpsHandsV1(overlayContext,fpsHands,fpsImage);
+          if(!drawFpsRiteHandsV1(overlayContext,fpsHands,fpsImage))drawFpsHandsV1(overlayContext,fpsHands,fpsImage);
           const active=resolveFpsArsenalItemV1(activeItem,hunter.appearance);
           fpsHud={width:w,height:h,insetTop:120*h/Math.max(1,canvas.clientHeight),
             insetBottom:fpsHudBottomOcclusionV1(overlay,w,h).insetBottom,
@@ -6049,14 +6092,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             vision:biomaskVisionLabelV1(vision,maskWorn),zoom:fpsControl.zoom,fixed:fpsControl.mode==="fps-fixed",
             reticle:firePixels,
             health:health(),maxHealth:armor.maxHealth,energy:equipment.energy,maxEnergy:equipment.maxEnergy,stamina:equipment.stamina,maxStamina:equipment.maxStamina,
-            weaponName:active?.label??(activeItem.kind==="gear"?GEAR_BY_ID[activeItem.id].name:WEAPON_BY_ID[activeItem.id].name),
-            ammo:activeItem.kind==="gear"?equipment.charges[activeItem.id]??0:equipment.ammo[activeItem.id]??null,
-            charge:heldGear||hudProfile?.canCharge===false?null:weaponModelChargeRatio(hudWeapon,equipment.chargeSeconds,hudProfile?.modelId),
-            chargeWeapon:!heldGear&&hudWeapon==="plasma-caster"?"plasma-caster":undefined,
-            heat:heldGear?null:hudProfile?hudProfile.heatPerUse>0?islesWeaponHeatV283(equipment,hudWeapon).heat/100:null:hudWeapon==="plasma-caster"?islesWeaponHeatV283(equipment,hudWeapon).heat/freeRules.player.plasmaOverheat:null,cloaked:actor.cloaked,
+            weaponName:hands.immersion?(hands.immersion.kind==="medicomp"?"Médicomp":"Rite de chasse"):
+              active?.label??(activeItem.kind==="gear"?GEAR_BY_ID[activeItem.id].name:WEAPON_BY_ID[activeItem.id].name),
+            ammo:hands.immersion?(hands.immersion.kind==="medicomp"?equipment.medicomps:null):
+              activeItem.kind==="gear"?equipment.charges[activeItem.id]??0:equipment.ammo[activeItem.id]??null,
+            charge:hands.immersion||heldGear||hudProfile?.canCharge===false?null:weaponModelChargeRatio(hudWeapon,equipment.chargeSeconds,hudProfile?.modelId),
+            chargeWeapon:!hands.immersion&&!heldGear&&hudWeapon==="plasma-caster"?"plasma-caster":undefined,
+            heat:hands.immersion||heldGear?null:hudProfile?hudProfile.heatPerUse>0?islesWeaponHeatV283(equipment,hudWeapon).heat/100:null:hudWeapon==="plasma-caster"?islesWeaponHeatV283(equipment,hudWeapon).heat/freeRules.player.plasmaOverheat:null,cloaked:actor.cloaked,
             laser:{active:laserActive,colors:[laserColor,laserColor,laserColor]},plasmaLock,targetingPose:fpsTargetingPose,
             aimDistance:maskWorn&&!jammed&&fpsAim&&fpsAim.hit!=="range"?fpsAim.distance:null};
           drawFpsBiomaskHudV1(overlayContext,fpsHud);
+          if(fpsHands.immersion)drawFpsImmersionMeterV1(overlayContext,fpsHands.immersion,fpsBiomaskHudReadoutBottomV1(fpsHud)??0);
         }
       }
       spent("render", renderFrom);
@@ -6121,6 +6167,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           hudOcclusion:fpsHudBottomOcclusionV1(fpsOverlayRef.current??canvas,canvas.width,canvas.height),
           health:health(),maxHealth:armor.maxHealth,medicomps:equipment.medicomps,healRemaining:equipment.healRemaining,
           chargeSeconds:equipment.chargeSeconds,medicalAction:fpsHands?.medicalAction?{...fpsHands.medicalAction}:null,
+          immersion:fpsHands?.immersion?{...fpsHands.immersion}:null,
           hands:{weaponId:(fpsHands??fpsFrame()).weaponId,modelId:(fpsHands??fpsFrame()).modelId??null,held:(fpsHands??fpsFrame()).held??true,
             grips:fpsHands?fpsHandsDiagnosticsV1(fpsHands,canvas.width,canvas.height):null,
             aim:fpsHands?.aim?{...fpsHands.aim}:null,vanishingPoint:{x:.5,y:.5},bore:fpsHands?(()=>{
