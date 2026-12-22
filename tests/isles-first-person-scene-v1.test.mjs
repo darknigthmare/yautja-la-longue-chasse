@@ -182,6 +182,19 @@ test("eye-level surfaces preserve colliders, shadows, thermal bands and the over
     scene.render(state([], {firstPerson, nightFactor: 1}));
     assert.equal(sky(), originalSky); assert.notDeepEqual(renderer.scene.fog.color, noon);
     assert.equal(sky().material.uniforms.night.value, 1);
+    // Story ISLES-RENDU-A: the hour turns the sun, the weather closes the air, and a biomask vision keeps its own light.
+    const sunLight = renderer.scene.children.find(node => node.isDirectionalLight), air = sky().material.uniforms;
+    const usualFar = renderer.scene.fog.far, daylight = (hour, weather, flash = 0) => ({hour, weather, flash});
+    scene.render(state([], {firstPerson, seconds: 2, daylight: daylight(8, "clair")})); const east = sunLight.position.x, bright = sunLight.intensity;
+    assert.ok(east > 8); assert.equal(renderer.scene.fog.far, usualFar); assert.equal(uniforms.uIslesWet.value, 0);
+    scene.render(state([], {firstPerson, seconds: 60, daylight: daylight(17, "orage", 1)}));
+    assert.ok(sunLight.position.x < 8); assert.ok(sunLight.intensity < bright * .6); assert.ok(renderer.scene.fog.far < usualFar);
+    assert.equal(uniforms.uIslesWet.value, 1); assert.equal(air.uIslesFlash.value, 1); assert.deepEqual(air.mist.value, renderer.scene.fog.color);
+    scene.render(state([], {firstPerson, seconds: 61, daylight: daylight(17, "clair")}));
+    assert.ok(air.uIslesCover.value > .3 && air.uIslesCover.value < .95, "the weather turns, it does not jump");
+    assert.ok(air.uIslesDrift.value.x > 0);
+    scene.render(state([], {firstPerson, seconds: 62, vision: "thermal", daylight: daylight(17, "orage")}));
+    assert.equal(sunLight.position.x, 8 - 30); assert.equal(uniforms.uIslesWet.value, 0);
     for (const extra of [{firstPerson, vision: "thermal"}, {firstPerson, vision: "electro"}, {firstPerson, vision: "predtech"},
       {firstPerson, underground: {kind: "cave", floor: -10}}, {}]) {
       scene.render(state([], extra));

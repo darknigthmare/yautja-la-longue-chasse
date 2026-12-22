@@ -42,6 +42,8 @@ import {renderAnimalAppearance} from "../animalAppearanceCanvas";
 import type {AnimalAppearance} from "../systems/animalAppearance";
 import undergroundLook from "../data/islesUndergroundLookV1.json";
 import ambientJson from "../data/islesAmbientV1.json";
+import freeHuntJson from "../data/islesFreeHuntV1.json";
+import {ISLES_DAYLIGHT_V1, islesDaylightEaseV1, islesDaylightWeatherV1, islesSunV1, type IslesDaylightInputV1} from "./islesDaylightV1";
 import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
 import terrainLook from "../data/islesTerrainLookV1.json";
 import natureData from "../data/islesTerrainNatureV1.json";
@@ -57,6 +59,7 @@ import {createIslesBuiltGroupsV1, createIslesSurfaceV1, islesBuiltHashV1, islesG
 
 /** Night lights and level of detail (app/game/data/islesAmbientV1.json, decisions of 6 December 2026). */
 const NIGHT = ambientJson.night;
+const ambientClock = freeHuntJson.clock;
 const LOD = ambientJson.lod as IslesLodRulesV1;
 /** Inland shallow water stands this far above the sea before it takes its own sheet, drawn this far over its bed (metres). */
 const POND_OVER_SEA = 0.5, POND_SHEET = 0.27;
@@ -154,6 +157,9 @@ export interface IslesViewStateV1 {
   night?: boolean;
   /** 0 day … 1 night, with the twilights (islesAmbientV1.islesNightFactorV1); `night` alone stands for 0 or 1. */
   nightFactor?: number;
+  /** Hour and weather of the place (islesDaylightV1): the sun, the clouds, the haze and the wet ground follow them. Absent: the fixed
+   * light of the first versions. */
+  daylight?: IslesDaylightInputV1 | null;
   seconds: number;
   /** Below or inside (islesUndergroundV1): the kind of the place and the floor under the hunter in metres. Dark sky and fog,
    * low light, a lamp over the hunter, and every wall above the floor + capAboveFloor (islesUndergroundLookV1.json) cut at
@@ -2056,7 +2062,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   }
 
   /** Light, fog and cut plane below or inside (state.underground), or back to the surface. Runs after the surface lighting. */
-  function applyUnderground(state: IslesViewStateV1, horizon: Color) {
+  function applyUnderground(state: IslesViewStateV1, horizon: Color, clear = 1) {
     const under = state.underground ?? null, settings = ISLES_UNDERGROUND_LOOK_V1;
     const look = under ? islesUndergroundLookV1(under.kind) : null;
     if (look && !undergroundReady) { scene.add(lamp, lavaGlow); scene.fog = fog; undergroundReady = true; }
@@ -2076,7 +2082,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       if (state.firstPerson) {
         // The native streamed terrain stays opaque; only its distant edge fades into the existing sky.
         const distance = Math.max(ISLES_ZONE_TILES_V1 * t, streamRadius * ISLES_ZONE_TILES_V1 * t);
-        fog.color.copy(horizon); fog.near = Math.max(24, distance * .4); fog.far = Math.max(fog.near + 24, distance * .85);
+        fog.color.copy(horizon); fog.near = Math.max(24 * clear, distance * .4 * clear * clear); fog.far = Math.max(fog.near + 24, distance * .85 * clear);
       }
       uniforms.uIslesUnder.value = [0, 0, 0, 0]; uniforms.uIslesAccent.value = [0, 0, 0, 0];
       wasUnderground = false; glowKey = ""; glowAt = null;
@@ -2140,6 +2146,36 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }
   }
 
+  const dayHorizon = new Color(), dayTint = new Color(), daySun = new Color();
+  const air = {cover: 0.3, gloom: 0, clear: 1, wet: 0, wind: 4, share: 0, tint: new Color(), at: -1};
+  /** Story ISLES-RENDU-A: sun of the hour and air of the weather. Returns how clear the air is (1: the usual range), or null
+   * without `daylight` or in a biomask vision, where the light of the first versions is kept. */
+  function applyDaylight(state: IslesViewStateV1, eyeLevel: boolean, night: number, plain: boolean): number | null {
+    const u = surfaces.air, day = state.daylight;
+    if (!day || !plain) { u.uIslesWet.value = 0; return null; }
+    const want = islesDaylightWeatherV1(day.weather), look = ISLES_DAYLIGHT_V1, dt = state.seconds - air.at;
+    // A first image, a loaded game or a long pause shows the weather at once.
+    const ease = air.at < 0 || dt < 0 || dt > 20 ? 1 : islesDaylightEaseV1(dt), towards = (from: number, to: number) => from + (to - from) * ease;
+    air.at = state.seconds;
+    air.cover = towards(air.cover, want.cover); air.gloom = towards(air.gloom, want.gloom); air.clear = towards(air.clear, want.clear);
+    air.wet = towards(air.wet, want.wet); air.wind = towards(air.wind, want.wind); air.share = towards(air.share, want.tintShare);
+    air.tint.lerp(dayTint.set(want.tint), ease);
+    const at = islesSunV1(day.hour, ambientClock, !eyeLevel), reach = look.sun.distance;
+    sun.position.set(state.target.x + at.x * reach, state.target.y + at.y * reach, state.target.z + at.z * reach);
+    const low = at.up ? at.low : 1, veil = 1 - 0.72 * Math.min(1, air.gloom + 0.35 * Math.max(0, air.cover - 0.6));
+    daySun.set(look.sunNoon).lerp(dayTint.set(look.sunDusk), low * 0.8);
+    sun.color.copy(daySun).lerp(moonColor.set(NIGHT.moonColor), night);
+    sun.intensity *= veil;
+    hemi.intensity *= 1 - 0.3 * air.gloom + (day.flash ?? 0) * 0.9;
+    dayHorizon.set(look.horizonDay).lerp(dayTint.set(look.horizonDusk), at.up ? low * 0.8 * (1 - air.gloom) : 0).lerp(dayTint.copy(air.tint).multiplyScalar(1 - 0.35 * air.gloom), air.share)
+      .lerp(dayTint.set(look.horizonNight), night);
+    u.uIslesSun.value.set(at.x, at.y, at.z); u.uIslesSunTint.value.copy(daySun); u.uIslesLow.value = low;
+    u.uIslesCover.value = air.cover; u.uIslesGloom.value = air.gloom; u.uIslesFlash.value = day.flash ?? 0;
+    u.uIslesAirTint.value.copy(air.tint); u.uIslesAirShare.value = air.share; u.uIslesWet.value = air.wet;
+    if (ease < 1) u.uIslesDrift.value.set((u.uIslesDrift.value.x + air.wind * dt * 0.006) % 128, (u.uIslesDrift.value.y + air.wind * dt * 0.0022) % 128);
+    return air.clear;
+  }
+
   function render(state: IslesViewStateV1) {
     if(disposed)return;
     const firstPerson = state.firstPerson ? normalizeIslesFirstPersonV1(state.firstPerson) : null;
@@ -2191,6 +2227,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     sun.intensity = 1.8 + (NIGHT.moonIntensity - 1.8) * nightFactor;
     sun.color.set("#fff1d6").lerp(moonColor.set(NIGHT.moonColor), nightFactor);
     renderer.setClearColor(skyColor.set(NIGHT.skyDay).lerp(nightSky.set(NIGHT.skyNight), nightFactor));
+    const airClear = applyDaylight(state, !!firstPerson, nightFactor, vision === "normal" && !state.underground);
     const lightsOn = nightFactor >= NIGHT.lightsOn && !state.underground;
     if (lightsOn !== lightsShown) {
       lightsShown = lightsOn;
@@ -2200,8 +2237,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }
     if (lightsOn) for (const zone of loaded.values()) for (const beam of zone.beams) beam.rotation.y = state.seconds / NIGHT.beamTurnSeconds * Math.PI * 2;
     const plainSight = vision === "normal" && !state.underground;
-    const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight);
-    applyUnderground(state, horizon);
+    const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight, airClear === null ? undefined : dayHorizon);
+    applyUnderground(state, horizon, airClear ?? 1);
     applyUnderwater(state, firstPerson ? 0 : camera.distance, billboardYaw);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;

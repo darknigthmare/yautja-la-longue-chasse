@@ -1,0 +1,20 @@
+{
+ "story": "ISLES-RENDU-A",
+ "before": true,
+ "renderer": "Chromium headless, WebGL2 SwiftShader",
+ "scenes": {
+  "couchant": {
+   "x": 32051,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 58
+  },
+  "orage": {
+   "x": 32051,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 72
+  }
+ },
+ "errors": []
+}

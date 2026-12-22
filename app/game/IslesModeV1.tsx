@@ -6047,6 +6047,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       suiteShake = stepIslesSuiteShakeV1(suiteShake, shakeRules, Math.min(0.25, Math.max(0, seconds - suiteShakeAt))); suiteShakeAt = seconds;
       const suiteRamp = suite && vision === "thermal" ? islesSuiteThermalRampV1(suite.settings.accessibility.colorMode) : null;
       scene.render({thermalRamp: suiteRamp, cameraShake: islesSuiteShakeOffsetV1(suiteShake, shakeRules, seconds, suiteShakeSetting()), target: {x: actor.x + lead.x, y: archipelago ? actor.y : Math.max(0, actor.y) * 0.85, z: actor.z + lead.z}, feet: fpsControl.post??{x: actor.x, y: actor.y, z: actor.z},
+        // Story ISLES-RENDU-A: hour and weather of the light. The reverse hunt has no clock: early afternoon or deep night.
+        daylight: {hour: match ? (match.night ? 23 : 14) : free ? freeHuntClockV1(free, freeRules).hour : hourNow, weather: living?.weather?.type ?? (match?.rain ? "pluie" : match?.fog ? "brouillard" : "clair"),
+          flash: !inside && !reducedMotion && living?.weather && islesLightningAtV1(living.weather, worldHour(), seed) ? suite?.settings.accessibility.effects.flashes ?? 1 : 0},
         yaw, zoomHalfHeight: zoomShown, entities: list, thermal, vision, night, nightFactor, seconds, infestationResin: infestationResinView,
         firstPerson:fpsControl.mode==="isometric"?undefined:islesFpsViewV1(fpsControl,movement.bodyHeight*.85),
         // Below or inside: dark background, a lamp on the hunter, walls cut 4 m above his floor (islesSceneV1).

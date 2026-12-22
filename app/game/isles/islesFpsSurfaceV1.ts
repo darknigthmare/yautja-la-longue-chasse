@@ -59,7 +59,28 @@ float islesLine(float d, float width, float feather) {
   return 1.0 - smoothstep(width, width + feather, abs(d));
 }
 `;
+// Rain (story ISLES-RENDU-A): the ground darkens, and at eye level its hollows mirror the air at grazing angles.
+const WET_COLOR = `
+float islesPool = 0.;
+if (uIslesWet > 0.01 && vIslesUpright < 0.5) {
+  float islesKind = floor(vIslesFinish.x + 0.5);
+  if (islesKind != 8.) {
+    if (uIslesSurface > 0.5) {
+      float hollow = islesGrain(vIslesSurfaceUV * 0.55).r * 0.7 + islesGrain(vIslesSurfaceUV * 2.3).g * 0.3;
+      islesPool = uIslesWet * smoothstep(0.5, 0.66, hollow) * (islesKind == 2. ? 1. : 0.5);
+    }
+    diffuseColor.rgb *= 1. - 0.3 * uIslesWet - 0.25 * islesPool;
+  }
+}
+`;
+const WET_SHEEN = `
+if (islesPool > 0.01) {
+  float islesGraze = 1. - max(0., dot(normalize(vNormal), normalize(vViewPosition)));
+  outgoingLight += uIslesAirTint * mix(0.75, 0.08, uIslesNight) * islesPool * (0.03 + 0.8 * pow(islesGraze, 4.));
+}
+`;
 const TERRAIN = `
+uniform float uIslesWet, uIslesNight; uniform vec3 uIslesAirTint;
 varying vec4 vIslesFinish;
 varying float vIslesUpright;
 float islesEdge(float flags, vec4 edges) {
@@ -259,10 +280,19 @@ const INSTANCE: Record<Exclude<Finish, "terrain">, string> = {
     return paint * (0.56 + 0.41 * ripple) + 0.23 * smoothstep(1.28, 1.92, ripple);`,
 };
 
-function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value: number}) {
+/** Weather and hour as the sky and the ground read them, shared by reference (story ISLES-RENDU-A). */
+function createAirUniforms() {
+  return {uIslesSun: {value: new Vector3(-3, 6, 2).normalize()}, uIslesSunTint: {value: new Color("#fff1d6")}, uIslesLow: {value: 0}, uIslesCover: {value: 0.3},
+    uIslesGloom: {value: 0}, uIslesFlash: {value: 0}, uIslesAirTint: {value: new Color("#8fb0b8")}, uIslesAirShare: {value: 0},
+    uIslesDrift: {value: new Vector2()}, uIslesWet: {value: 0}};
+}
+/** Air of the view, written by the scene at each image. */
+export type IslesAirUniformsV1 = ReturnType<typeof createAirUniforms>;
+
+function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value: number}, air: IslesAirUniformsV1) {
   const material = new ShaderMaterial({
     depthWrite: false,
-    uniforms: {uIslesNoise: {value: noise}, sky: {value: skyColor}, mist: {value: horizon}, night},
+    uniforms: {uIslesNoise: {value: noise}, sky: {value: skyColor}, mist: {value: horizon}, night, ...air},
     vertexShader: `
       varying vec3 vRay;
       void main() {
@@ -271,19 +301,42 @@ function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value:
       }`,
     fragmentShader: NOISE + `
       varying vec3 vRay;
-      uniform vec3 sky; uniform vec3 mist; uniform float night;
+      uniform vec3 sky, mist, uIslesSun, uIslesSunTint, uIslesAirTint; uniform vec2 uIslesDrift;
+      uniform float night, uIslesLow, uIslesCover, uIslesGloom, uIslesFlash, uIslesAirShare;
+      float islesCloud(vec2 p) {
+        vec4 mass = islesGrain(p);
+        float d = mass.r * 0.5 + islesGrain(p * 2.31 + mass.xy).g * 0.27 + islesGrain(p * 5.3 + uIslesDrift * .4).b * 0.15 + islesGrain(p * 13.7).a * 0.08;
+        float edge = mix(.72, .2, uIslesCover);
+        return smoothstep(edge, edge + .26, d);
+      }
       void main() {
         vec3 ray = normalize(vRay);
-        float h = max(0., ray.y);
-        vec2 p = ray.xz * (2.75 / (0.105 + h));
-        vec4 mass = islesGrain(p);
-        float cloud = mass.r * 0.48 + islesGrain(p * 2.31 + mass.xy).g * 0.28
-          + islesGrain(p * 5.3).b * 0.16 + islesGrain(p * 13.7).a * 0.08;
-        float sun = max(0., dot(ray, normalize(vec3(-3., 6., 2.))));
-        vec3 veil = mix(vec3(0.23, 0.295, 0.29), vec3(0.009, 0.016, 0.038), night);
-        vec3 blue = sky * (1.5 - h * 0.62) + vec3(0.19, 0.16, 0.12) * pow(sun, 14.) * (1. - night);
-        blue = mix(blue, veil, smoothstep(0.34, 0.74, cloud) * (0.63 + 0.27 * mass.g));
-        gl_FragColor = vec4(mix(mist, blue, smoothstep(0., 0.29, h)), 1.);
+        float h = max(0., ray.y), day = 1. - night;
+        float sun = max(0., dot(ray, uIslesSun));
+        // Clear air: deep above, pale and warm near a low sun.
+        vec3 blue = sky * (1.7 - h * 0.75) + mix(vec3(.13, .23, .27), vec3(.03, .105, .21), pow(h, .45)) * day * (1. - .45 * uIslesLow);
+        blue += uIslesSunTint * day * (.16 * pow(sun, 9.) + .3 * pow(sun, 90.)) * (1. + uIslesLow);
+        blue = mix(blue, uIslesSunTint * .95, min(1., day * 1.6) * uIslesLow * .85 * pow(1. - h, 4.) * (.3 + .7 * pow(sun, 2.)));
+        // The disc of the sun, or the moon with its halo and the stars.
+        blue += uIslesSunTint * day * 2.4 * smoothstep(.99935, .99965, sun);
+        blue += vec3(.55, .62, .75) * night * (smoothstep(.99945, .9997, sun) * .9 + .1 * pow(sun, 60.));
+        vec2 star = ray.xz / (.4 + h) * 90.; vec4 dust = islesGrain(floor(star) + .5);
+        blue += night * step(.982, dust.r) * dust.g * .5 * smoothstep(.42, .1, length(fract(star) - .5)) * smoothstep(.03, .3, h);
+        // A layer of clouds, thinned and lit by what stands between them and the light.
+        vec2 p = ray.xz * (2.75 / (0.105 + h)) + uIslesDrift;
+        float cloud = islesCloud(p);
+        if (cloud > .003) {
+          float behind = islesCloud(p + uIslesSun.xz * 1.5);
+          float lit = exp(-1.7 * behind) * (1. - .75 * uIslesGloom);
+          vec3 light = mix(vec3(.78, .8, .8), uIslesSunTint * .9, .35 + .65 * uIslesLow);
+          vec3 shade = mix(vec3(.3, .35, .38), vec3(.085, .1, .12), uIslesGloom);
+          vec3 mass = mix(mix(shade, light, lit * (.35 + .65 * (1. - cloud * .5))), mix(vec3(.009, .016, .038), vec3(.05, .06, .085), lit * (1. - uIslesGloom)), night);
+          mass += uIslesSunTint * day * .45 * pow(sun, 24.) * (1. - cloud) * (1. - uIslesGloom);
+          blue = mix(blue, mass, cloud * .94);
+        }
+        blue = mix(blue, uIslesAirTint * mix(1., .1, night) * mix(.62, .42, uIslesGloom), uIslesAirShare * .55);
+        blue += vec3(.5, .56, .7) * uIslesFlash * (.35 + .65 * cloud);
+        gl_FragColor = vec4(mix(mist, blue, smoothstep(0., mix(.24, .5, uIslesAirShare), h)), 1.);
         #include <colorspace_fragment>
       }`,
   });
@@ -297,7 +350,7 @@ function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value:
 /** `groundDetail`: nine (mottle, metres, stain, verge) of the overview ground, by finish code (Story ISLES-LOT-T); none: plain. */
 export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceScopeV270, tileMeters: number, skyColor: Color, groundDetail?: readonly (readonly number[])[],
   antiTiling: IslesAntiTilingLevelV1 = ISLES_ANTI_TILING_V1.quality) {
-  const horizon = new Color(), nightMist = new Color("#101d2a"), night = {value: 0};
+  const horizon = new Color(), nightMist = new Color("#101d2a"), night = {value: 0}, air = createAirUniforms();
   // Story ISLES-LOT-AA: anti-tiling of the ground (islesAntiTilingV1.json); detail textures load with the eye-level view.
   const at = ISLES_ANTI_TILING_V1, detailLoaded = ISLES_ANTI_TILING_FINISHES_V1.map(() => false);
   let atLevel = antiTiling;
@@ -314,16 +367,17 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
   const uniforms = {
     uIslesSurface: {value: 0}, uIslesOverview: {value: 0}, uIslesTile: {value: tileMeters},
     uIslesGround: {value: Array.from({length: 9}, (_, i) => new Vector4(...((groundDetail?.[i] ?? [0, 1, 0, 0]) as [number, number, number, number])))},
+    uIslesWet: air.uIslesWet, uIslesAirTint: air.uIslesAirTint, uIslesNight: night,
     uIslesNoise: {value: null as Texture | null}, uIslesPlate: {value: null as Texture | null}, uIslesFern: {value: null as Texture | null},
   };
   let sky: ReturnType<typeof makeSky> | undefined;
   /** Eye-level finish and sky when `enabled`; otherwise the overview finish of built volumes when `overview`. */
-  function enable(enabled: boolean, nightFactor: number, overview = false) {
+  function enable(enabled: boolean, nightFactor: number, overview = false, day?: Color) {
     uniforms.uIslesOverview.value = overview && !enabled ? 1 : 0;
     if (enabled && !sky) {
       const noise = resources.texture(valueNoise());
       uniforms.uIslesNoise.value = uniforms.uIslesPlate.value = noise;
-      sky = resources.tree(makeSky(noise, skyColor, horizon, night));
+      sky = resources.tree(makeSky(noise, skyColor, horizon, night, air));
       scene.add(sky);
       if (typeof document !== "undefined" && typeof document.createElementNS === "function") {
         const loader = new TextureLoader();
@@ -344,7 +398,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
     if (enabled && sky && atLevel !== "off") loadDetails();
     uniforms.uIslesSurface.value = enabled ? 1 : 0;
     night.value = nightFactor;
-    if (enabled) horizon.set("#648181").lerp(nightMist, nightFactor);
+    if (enabled) { if (day) horizon.copy(day); else horizon.set("#648181").lerp(nightMist, nightFactor); }
     return enabled ? horizon : skyColor;
   }
   let detailsRequested = false;
@@ -396,9 +450,10 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
         + (terrain ? ISLES_ANTI_TILING_GLSL_V1 + TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
           "#include <color_fragment>\n" + (terrain ? "islesViewDistance = length(vViewPosition);\nislesATPrepare(vIslesSurfaceUV);\n" : "") + "if (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
-          + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);" : ""));
+          + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);" + WET_COLOR : ""));
+      if (terrain) shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", WET_SHEEN + "#include <opaque_fragment>");
     };
     return material;
   }
-  return {finish, enable, setAntiTiling, antiTiling: () => ({level: atLevel, detailLoaded: [...detailLoaded]})};
+  return {finish, enable, air, setAntiTiling, antiTiling: () => ({level: atLevel, detailLoaded: [...detailLoaded]})};
 }

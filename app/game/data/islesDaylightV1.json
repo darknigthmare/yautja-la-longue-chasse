@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "note": "ISLES-RENDU-A : lumière du jour de la vue 3D selon l'heure et le temps qu'il fait. Rendu seulement : aucune règle de vue, de bruit, de camouflage ou de déplacement ne lit ce fichier. `cover` part du ciel couverte, `gloom` assombrissement des nuages et du soleil, `clear` part de la portée de la brume en vue subjective, `wet` sol mouillé, `wind` vitesse des nuages en mètres par seconde, `tint` couleur que prend l'air et `tintShare` sa part.",
+ "sun": {"noonDegrees": 68, "lowestDegrees": 7, "lowestOverviewDegrees": 30, "warmUnderDegrees": 42, "distance": 70},
+ "easePerSecond": 0.35,
+ "horizonDay": "#8aa5a8", "horizonDusk": "#d1804c", "horizonNight": "#101d2a",
+ "sunNoon": "#fff1d6", "sunDusk": "#ff9a55",
+ "weather": {
+  "clair": {"cover": 0.3, "gloom": 0, "clear": 1, "wet": 0, "wind": 4, "tint": "#8fb0b8", "tintShare": 0},
+  "canicule": {"cover": 0.06, "gloom": 0, "clear": 0.92, "wet": 0, "wind": 2, "tint": "#d3b98a", "tintShare": 0.3},
+  "pluie": {"cover": 0.84, "gloom": 0.42, "clear": 0.72, "wet": 0.8, "wind": 9, "tint": "#6d7c80", "tintShare": 0.6},
+  "orage": {"cover": 0.95, "gloom": 0.68, "clear": 0.6, "wet": 1, "wind": 15, "tint": "#4d5b63", "tintShare": 0.75},
+  "tempete": {"cover": 1, "gloom": 0.74, "clear": 0.5, "wet": 1, "wind": 24, "tint": "#4b5a5e", "tintShare": 0.8},
+  "brouillard": {"cover": 0.9, "gloom": 0.18, "clear": 0.36, "wet": 0.25, "wind": 1, "tint": "#a3b0ae", "tintShare": 0.85},
+  "neige": {"cover": 0.88, "gloom": 0.2, "clear": 0.66, "wet": 0.1, "wind": 5, "tint": "#aebbc4", "tintShare": 0.7},
+  "blizzard": {"cover": 1, "gloom": 0.4, "clear": 0.32, "wet": 0, "wind": 22, "tint": "#b3bec6", "tintShare": 0.9},
+  "tempete-de-sable": {"cover": 0.8, "gloom": 0.36, "clear": 0.34, "wet": 0, "wind": 20, "tint": "#b98d56", "tintShare": 0.9},
+  "cendres": {"cover": 0.94, "gloom": 0.6, "clear": 0.46, "wet": 0, "wind": 6, "tint": "#6f625c", "tintShare": 0.85}
+ }
+}
