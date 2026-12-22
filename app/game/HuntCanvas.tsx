@@ -256,7 +256,8 @@ import { huntAmbientShadeV1 } from "./fps/fpsHandLightV1";
 import { huntHandSurfaceV1 } from "./fps/fpsHandSurfaceV1";
 import { drawHuntFpsRockV1, loadHuntFpsReliefV1, type HuntFpsReliefV1 } from "./fps/huntPassageReliefV1";
 import { drawFpsHandsV1, fpsHandsAssetPathsV1, resolveFpsHandsLayoutV1, projectFpsHandsPointV1, type FpsHandsFrameV1 } from "./fps/fpsHandsV1";
-import { fpsImmersionV1 } from "./fps/fpsImmersionV1";
+import { fpsImmersionV1, fpsMaskSignalV1, type FpsMaskSignalV1 } from "./fps/fpsImmersionV1";
+import { FpsMaskEchoV1 } from "./fps/FpsMaskEchoV1";
 import { drawFpsRiteHandsV1 } from "./fps/fpsRiteHandsV1";
 import { clearFpsGripV1, observeFpsGripV1 } from "./fps/fpsGripGestureV1";
 import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentationV1";
@@ -1910,6 +1911,7 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 type CompanionMeleeReadoutV27 = Pick<ReturnType<typeof evaluateCompanionMeleeV27>, 'reason' | 'cooldownSeconds'>;
 
 interface UiSnapshot {
+  fpsMaskSignalV1?: FpsMaskSignalV1 | null;
   enforcerPursuitV5?: EnforcerPursuitMarkerV5;
   enforcerPursuitBlockedV5?: boolean;
   companionDeathBlockedV4?: boolean;
@@ -5951,6 +5953,18 @@ function firstHuntObservation(state: GameState): FirstHuntObservation {
   };
 }
 
+function currentMaskSignalV1(state: GameState, mission: MissionDefinition) {
+  // The clan-war exercise uses Cinder's terrain for a different story.
+  return fpsMaskSignalV1({
+    campaignCinder: mission.id === "volcano-bad-blood" && mission.title === MISSION_BY_ID[mission.id].title &&
+      !state.customLevel && !state.badBloodNativeV3 && !state.enforcerPursuitV5 && !state.nativeBoardingV13,
+    phase: state.phase, range: WRISTCOMP_SCAN.signatures.traceRange, player: state.player, nodes: state.scanNodes,
+    busy: !!state.huntRites.operation || !!state.riteMenuCorpseId || state.trophyExtracting ||
+      !!sampleMedicompV270(state.player.medicompTreatment) || !!state.scoutTargetV4?.selecting ||
+      (state.bossMechanics.missionId === "volcano-bad-blood" && state.bossMechanics.purgeSeconds !== null),
+  });
+}
+
 function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   const objective = currentObjective(state, mission);
   const bossPhase = activeBossPhase(mission, state.boss);
@@ -5978,6 +5992,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   };
   const apprenticeGuidanceV7 = apprenticeTrialFieldGuidanceV7(state.insertion, companionCombatInputV27);
   return {
+    fpsMaskSignalV1: currentMaskSignalV1(state, mission),
     enforcerPursuitBlockedV5: state.enforcerPursuitBlockedV5,
     enforcerPursuitV5: state.enforcerPursuitV5 ? { ...state.enforcerPursuitV5 } : undefined,
     nativePredationBlockedV3: state.nativePredationBlockedV3,
@@ -21372,6 +21387,8 @@ export default function HuntCanvas({
   const firstPersonUnavailableV1 = nativeHuntFpsUnavailableV1(mission, frozenCustomLevel, isShipBoardingHost, !!frozenNativePredationV3 || !!frozenEnforcerPursuitV5, frozenProstheticsVisualV1);
   const firstPersonPresentationRefV1 = useRef<NativeHuntFpsPresentationV1>({ mode: "classic", pointer: null });
   const firstPersonChoiceRefV1 = useRef<(mode: HuntFirstPersonModeV1) => void>(() => undefined);
+  const [maskReadingV1, setMaskReadingV1] = useState<FpsMaskSignalV1 | null>(null);
+  const readMaskRefV1 = useRef<() => void>(() => undefined);
   const [fpsEncounterV1, setFpsEncounterV1] = useState<HuntFpsOfferV1 | HuntFpsSessionV1 | null>(null);
   const activeEncounterV1 = fpsEncounterV1 && "origin" in fpsEncounterV1 ? fpsEncounterV1 : null;
   const fpsEncounterChoiceRefV1 = useRef<(offer: HuntFpsOfferV1 | null) => void>(() => undefined);
@@ -21836,6 +21853,7 @@ export default function HuntCanvas({
     // Transient for this mount only, including after a checkpoint restore.
     let encounterV1: HuntFpsSessionV1 | null = null;
     const heldWavesV1 = new Set<string>();
+    setMaskReadingV1(null);
     const publishEncounterV1 = () => {
       const blocked = presentationUnavailableV1() || game.scoutTargetV4?.selecting || postTransitionV1();
       setFpsEncounterV1(encounterV1 ?? (blocked ? null : huntFpsOfferV1(game, heldWavesV1)));
@@ -22867,6 +22885,7 @@ export default function HuntCanvas({
     input.scoutCommandV1 = null;
       game.paused = !game.paused;
       stopMimicryPreviewV277();
+      if (!game.paused) setMaskReadingV1(null);
       if (game.paused) stopVocals();
       if (!game.paused) {
         input.gamepadHeld.clear();
@@ -22880,6 +22899,15 @@ export default function HuntCanvas({
       publishEncounterV1();
       setUi(snapshot(game, mission));
       emitPersistence(persistHuntRef.current);
+    };
+    readMaskRefV1.current = () => {
+      if (game.paused || !assetsLoaded || openingActive || externallyPausedRef.current || !runtimeAppearance.biomaskId ||
+          firstPersonPresentationRefV1.current.mode === "classic") return;
+      const signal = currentMaskSignalV1(game, mission);
+      if (!signal) return;
+      // The native pause may refuse while a save or a pursuit holds the hunt.
+      togglePauseRef.current();
+      if (game.paused) setMaskReadingV1(signal);
     };
     reportFailureRef.current = () => {
       if (game.companionDeathBlockedV4) return;
@@ -23412,6 +23440,7 @@ export default function HuntCanvas({
       }
       if (game.paused !== lastObservedPaused) {
         lastObservedPaused = game.paused;
+        if (!game.paused) setMaskReadingV1(null);
         emitPersistence(persistHuntRef.current);
       } else if (
         capturePersistenceKeyV2() !== lastCapturePersistenceKeyV2 ||
@@ -23466,6 +23495,7 @@ export default function HuntCanvas({
     return () => {
       alive = false;
       firstPersonChoiceRefV1.current = () => undefined;
+      readMaskRefV1.current = () => undefined;
       firstPersonOpticsRefV1.current = () => undefined;
       canvas.removeEventListener("wheel", onFirstPersonWheelV1);
       delete (canvas as unknown as { __huntQaFirstPerson?: () => unknown }).__huntQaFirstPerson;
@@ -24118,6 +24148,9 @@ export default function HuntCanvas({
         </button>
         <span data-hunt-fps-progress={activeEncounterV1?.stage}>{activeEncounterV1?.progress ??
           (fpsEncounterV1 ? `${fpsEncounterV1.title} · ${fpsEncounterV1.blocked ?? "Pause"}` : "Passage · hauteur réelle")}</span>
+        {ui.fpsMaskSignalV1 && maskAvailable && !huntDialogOpen &&
+          <button type="button" data-hunt-fps-memory-open={ui.fpsMaskSignalV1.id}
+            onClick={() => readMaskRefV1.current()}>Lire le biomask · marque {ui.fpsMaskSignalV1.number}</button>}
         {frozenCustomLevel?.restrictions?.medicomp !== false && (treatment || ui.health < ui.maxHealth && ui.medicomps > 0) &&
           <button type="button" data-hunt-fps-heal disabled={ui.paused || ui.health <= 0 || !!ui.trophyCue}
             onClick={() => pressAction("heal")}>{medicompLabel} · {controlActionShortcut("hunt.heal", activeBindings)}</button>}
@@ -24301,7 +24334,12 @@ export default function HuntCanvas({
         {!ui.companionDeathBlockedV4 && !ui.nativePredationBlockedV3 && !ui.enforcerPursuitBlockedV5 && !externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
           <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
-            <div
+            {maskReadingV1 && ui.fpsMaskSignalV1?.id === maskReadingV1.id
+              ? <div ref={huntDialogRef} role="dialog" aria-modal="true" tabIndex={-1} aria-labelledby="hunt-memory-title">
+                  <FpsMaskEchoV1 signal={maskReadingV1} appearance={appearance} weaponId={weapon.id}
+                    fallback={backgroundPath(mission)} onReturn={() => togglePauseRef.current()} />
+                </div>
+              : <div
               ref={huntDialogRef}
               role="dialog"
               aria-modal="true"
@@ -24469,7 +24507,7 @@ export default function HuntCanvas({
                 />
               </>}
               </fieldset>
-            </div>
+            </div>}
           </div>
           </HuntViewportDialogV79>
         ) : null}
