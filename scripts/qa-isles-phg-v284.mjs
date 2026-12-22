@@ -376,11 +376,38 @@ async function crossbolt({page,wait,key,snapshot,capture,check,observe,report}){
     if(!report.reloadTimingV285)report.reloadTimingV285=await reloadObserver.evaluate(observer=>observer.evidence());
     await reloadObserver.evaluate(observer=>observer.stop());await reloadObserver.dispose();
   }
-  await key("Backslash");await wait(()=>window.__islesV1.face().cue==="roar"&&window.__islesV1.face().audioAge!==null);
-  const voice=await snapshot();await key("o");await wait(()=>!window.__islesV1.mask());
-  const unmasked=await snapshot();assert.equal(unmasked.face.vocalStartedAt,voice.face.vocalStartedAt);
-  assert.equal(unmasked.face.cue,"roar");assert.ok(unmasked.face.audioAge!==null&&unmasked.face.audioAge>=voice.face.audioAge);
-  check("removing the biomask through public input preserves the running vocal receipt",{before:voice.face,after:unmasked.face});
+  // The recorded roar lasts a fixed real time; the removal follows the game clock, slower than real time on a loaded software renderer.
+  // Every frame is therefore observed until the mask is off: the voice may only fall silent at its own natural end.
+  const roarBytes=execFileSync("git",["show",report.sourceCommit+":public/audio/sfx/yautja-roar/signal.wav"],{cwd:root,maxBuffer:8*1024*1024});
+  const roarSeconds=(roarBytes.length-44)/roarBytes.readUInt32LE(28);assert.ok(roarSeconds>1&&roarSeconds<4,"The roar is a plain PCM recording");
+  const voiceObserver=await page.evaluateHandle(()=>{
+    let frame=0,stopped=false;const trace=[];
+    const sample=()=>{
+      if(stopped)return;
+      const q=window.__islesV1,face=q.face();
+      if(face.cue==="roar")trace.push({at:performance.now()/1000,age:face.audioAge,startedAt:face.vocalStartedAt,source:face.vocalSource,mask:!!q.mask(),operation:q.biomask()?.mask.operation?.kind??null});
+      if(trace.length<1200)frame=requestAnimationFrame(sample);
+    };
+    frame=requestAnimationFrame(sample);
+    return{evidence:()=>trace,stop:()=>{stopped=true;cancelAnimationFrame(frame);}};
+  });
+  try{
+    await key("Backslash");await wait(()=>window.__islesV1.face().cue==="roar"&&window.__islesV1.face().audioAge!==null);
+    const voice=await snapshot();await key("o");await wait(()=>!window.__islesV1.mask());
+    const unmasked=await snapshot();
+    await page.waitForFunction(observer=>observer.evidence().some(row=>!row.mask),voiceObserver,{timeout:45000,polling:50});
+    const rows=await voiceObserver.evaluate(observer=>observer.evidence());report.vocalTraceV285=rows;
+    assert.equal(voice.face.vocalSource,"recording");
+    assert.equal(unmasked.face.vocalStartedAt,voice.face.vocalStartedAt);assert.equal(unmasked.face.cue,"roar");
+    assert.ok(rows.every(row=>row.startedAt===voice.face.vocalStartedAt&&row.source==="recording"),"One vocal receipt during the whole removal");
+    const heard=rows.filter(row=>row.age!==null),last=heard.at(-1),next=rows[rows.indexOf(last)+1];
+    assert.ok(heard.some(row=>row.operation==="remove"),"The voice is heard while the mask is being removed");
+    assert.ok(heard.every((row,i)=>i===0||row.age>=heard[i-1].age),"The voice never restarts");
+    assert.ok(rows.slice(0,rows.indexOf(last)).every(row=>row.age!==null),"The voice has no gap");
+    if(unmasked.face.audioAge!==null)assert.ok(unmasked.face.audioAge>=voice.face.audioAge);
+    else assert.ok(next&&last.age+(next.at-last.at)+.05>=roarSeconds,"A silent voice has reached the end of its recording");
+    check("removing the biomask through public input preserves the running vocal receipt",{before:voice.face,after:unmasked.face,roarSeconds,rows});
+  }finally{await voiceObserver.evaluate(observer=>observer.stop());await voiceObserver.dispose();}
   // The removal is still running when the optics go offline: a toggle during it is refused as busy. Wait for it to end.
   await wait(()=>!window.__islesV1.biomask()?.mask.operation);
   await key("o");await wait(()=>window.__islesV1.mask());
