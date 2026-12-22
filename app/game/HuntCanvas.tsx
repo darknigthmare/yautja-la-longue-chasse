@@ -24,6 +24,8 @@ import { createEnforcerPursuitHuntV5, enforcerAppearanceV5, validEnforcerMarkerV
   type EnforcerPursuitPersistenceV5, type EnforcerPursuitResultV5, type EnforcerPursuitOutcomeV5, type EnforcerPursuitRunV5 } from "./systems/enforcerPursuitV5";
 
 import { normalizePlayerRecoverySpeedV1, playerRecoveryVelocityV1 } from "./systems/playerProstheticsV1";
+import { huntPlanetCodeBrokenV1, huntPlanetCodeEventIdV1, huntPlanetCodeEventV1, huntPlanetCodeV1, hydraHeadLeftWoundedV1 } from "./systems/huntPlanetCodeV1";
+import { wornTrophyDecisionV1, type WornTrophyHuntV1 } from "./systems/wornTrophyHuntV1";
 import { MISSION_BY_ID } from "./data";
 import { isPlayerAnatomicalTraumaV1, normalizePlayerInjuryModeV1, observePlayerAnatomicalTraumaV1,
   PLAYER_ANATOMICAL_ATTACK_V1, type PlayerAnatomicalTraumaV1 } from "./systems/playerProstheticsCombatV1";
@@ -780,6 +782,8 @@ interface HuntCanvasProps {
   huntAccessibility?: HuntAccessibilityV112;
   appearance: HunterAppearance;
   heavyWearV146?: CustomizationV146["heavyWear"];
+  /** Trophies worn at departure, frozen for the hunt. Prey reacts only to what it can see. */
+  wornTrophiesV1?: WornTrophyHuntV1 | null;
   /** Cosmetic-only wrist model chosen before mission entry; never a combat stat. */
   gauntletVariantId?: string;
   /** V147: hunting hound chosen at the kennel (ready only); frozen for the hunt. */
@@ -1723,6 +1727,11 @@ interface GameState {
   lastBossHitAtV209?: number;
   /** Constant sortie factor, applied to the fresh movement target, never compounded. */
   playerRecoverySpeedV1: number;
+  /** Trophies worn at departure, given again by the host on resume. Never serialized. */
+  wornTrophiesV1?: WornTrophyHuntV1 | null;
+  wornTrophyReactionsV1?: ReadonlySet<string>;
+  /** Observations of the current step for the planet's own honour trial. A fault is kept in the honour journal. */
+  planetFactsV1?: { heard?: number; hazardTouched?: boolean; headLeftWounded?: boolean; bossStruckFromRange?: boolean };
   /** Hosted custom terrain, or null on the mission's campaign world. Never serialized. */
   customLevel: HuntCustomLevelV1 | null;
   reserveCaptureV2?: HuntCaptureRuntimeV2;
@@ -6189,6 +6198,27 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   };
 }
 
+/** The planet's own trial (hunts 4 to 8): a fault is written at once, so checkpoints keep it. */
+function stepHuntPlanetCodeV1(state: GameState, mission: MissionDefinition): void {
+  const code = state.customLevel ? null : huntPlanetCodeV1(mission.id);
+  if (!code) return;
+  const facts = state.planetFactsV1;
+  state.planetFactsV1 = undefined;
+  if (state.honorEvents.some((event) => event.id === huntPlanetCodeEventIdV1(mission.id))) return;
+  const scan = mission.objectives.find((objective) => objective.kind === "scan");
+  if (!huntPlanetCodeBrokenV1(mission.id, {
+    scanComplete: !scan || state.completedObjectives.has(scan.id),
+    heard: facts?.heard ?? 0,
+    hazardTouched: facts?.hazardTouched === true,
+    energyWeaponUsed: state.playerUsedEnergyWeapon,
+    headLeftWounded: facts?.headLeftWounded === true,
+    bossStruckFromRange: facts?.bossStruckFromRange === true,
+  })) return;
+  const lost = huntPlanetCodeEventV1(mission.id, false);
+  if (lost) state.honorEvents.push(lost);
+  announce(state, `Épreuve manquée : ${code.broken}`, 4);
+}
+
 function resolveMissionHonorRules(
   state: GameState,
   mission: MissionDefinition,
@@ -6296,6 +6326,8 @@ function resultFor(
     : null;
   if (outcome === "success") {
     resolveMissionHonorRules(state, mission);
+    const planetTrial = state.customLevel ? null : huntPlanetCodeEventV1(mission.id, true);
+    if (planetTrial) addHonor(state, planetTrial.id, planetTrial.label, planetTrial.value, planetTrial.kind);
   }
   const timeRatio = clamp(mission.parTimeSeconds / Math.max(1, state.elapsed), 0, 1);
   const healthRatio = clamp(state.player.health / state.player.maxHealth, 0, 1);
@@ -12780,6 +12812,7 @@ function updateHuntSignals(
       continue;
     }
     activeHazardDamage += hazard.damagePerSecond;
+    if (hazard.damagePerSecond > 0) state.planetFactsV1 = { ...state.planetFactsV1, hazardTouched: true };
     if (hazard.revealsCloak && player.cloaked) {
       forceDecloak(state, /flash-flood|tidal-surge|rogue-wave/.test(hazard.kind) ? "water" : "damage");
       announce(state, "Le danger environnemental révèle le camouflage.", 1.8);
@@ -13739,6 +13772,8 @@ function damageEnemy(
   if (enemy.boss && mission.id === "swamp-hydra") {
     const previousHeads = enemy.hydraHeads ?? initialHydraVitals(enemy.health);
     enemy.hydraHitHead = struckHead ?? previousHeads.target;
+    if (attacker === "player" && appliedAmount > 0 && hydraHeadLeftWoundedV1(previousHeads, enemy.hydraHitHead, enemy.maxHealth))
+      state.planetFactsV1 = { ...state.planetFactsV1, headLeftWounded: true };
     const heads = strikeHydraHead(struckHead ? { ...previousHeads, target: struckHead } : previousHeads, appliedAmount);
     if (struckHead && heads[previousHeads.target] > 0) heads.target = previousHeads.target;
     enemy.hydraHeads = heads;
@@ -13754,6 +13789,8 @@ function damageEnemy(
   }
   if (enemy.boss && appliedAmount > 0) state.lastBossHitAtV209 = state.elapsed;
   if (enemy.boss && appliedAmount > 0) state.preyReengagedV1 = true;
+  if (enemy.boss && appliedAmount > 0 && attacker === "player" && source === "weapon")
+    state.planetFactsV1 = { ...state.planetFactsV1, bossStruckFromRange: true };
   enemy.hitFlash = 0.12;
   spawnGore(state, enemy, "hit");
   recordApprenticeTrialStrikeV5(state.insertion?.apprenticeTrialV5, state.insertion, { elapsed: state.elapsed,
@@ -17284,6 +17321,8 @@ function updateRegularEnemy(
         huntStructuralBarrierV94(selfPosition, noise, state.world.platforms) ? 1 : 0),
       wind,
     });
+    if (perception && !podNoise && !targetCompanion) state.planetFactsV1 = { ...state.planetFactsV1,
+      heard: Math.max(state.planetFactsV1?.heard ?? 0, perception.strength) };
     if (
       perception &&
       (!heardNoise || perception.strength > heardNoise.strength)
@@ -17394,6 +17433,21 @@ function updateRegularEnemy(
     previousBrain.lastKnownTarget.y===searchOrder.observed.y&&
     previousBrain.lostContactSeconds+delta+1e-6>=state.elapsed-searchOrder.observedAt
     ? searchOrder:null;
+  let decisionConfig = aiConfig;
+  if (state.wornTrophiesV1 && !targetCompanion) {
+    const archetype = enemy.archetype.toLowerCase();
+    const species = archetype.includes("xeno") || ecologyDefinition?.id.includes("xeno") ? "xenomorph"
+      : enemy.kind === "human" && enemy.damage > 0 && enemyCoordinationGroup(enemy.archetype, enemy.kind) === "human" ? "soldier" : "other";
+    const decision = wornTrophyDecisionV1(state.wornTrophiesV1, { species, boss: !!enemy.boss, visualContact, targetDistance,
+      alliesInRange: alliesInRange.length, healthRatio: enemy.health / enemy.maxHealth }, aiConfig, previousBrain);
+    decisionConfig = decision.config; previousBrain = decision.brain;
+    if (decision.reaction && !state.wornTrophyReactionsV1?.has(decision.reaction)) {
+      state.wornTrophyReactionsV1 = new Set([...state.wornTrophyReactionsV1 ?? [], decision.reaction]);
+      state.message = decision.reaction === "flee" ? "Seule face au crâne de reine que tu portes, la bête recule."
+        : "Les soldats ont vu les insignes des leurs à ton armure : ils ne se replient plus.";
+      state.messageTimer = 4;
+    }
+  }
   const aiStep = stepAiBrain(previousBrain, {
     deltaSeconds: delta,
     elapsedSeconds: state.elapsed,
@@ -17417,7 +17471,7 @@ function updateRegularEnemy(
     ).length,
     nearbyCovers,
   }, pursuingOrder&&!pursuingOrder.checked
-    ? {...aiConfig,searchSeconds:HUNT_RADIO_SEARCH_V1.budgetSeconds}:aiConfig);
+    ? {...decisionConfig,searchSeconds:HUNT_RADIO_SEARCH_V1.budgetSeconds}:decisionConfig);
   state.aiBrains[enemy.id] = aiStep.brain;
 
   if (aiStep.raisedAlert) {
@@ -20690,6 +20744,7 @@ function stepHuntSimulation(
     stepHuntCustomExtensionsV1(state, mission, delta, bossXBeforeUpdate);
   }
   if (mission.id === "ruins-ancient-guardian") updateGuardianArena(state, delta);
+  stepHuntPlanetCodeV1(state, mission);
   state.playerUsedRangedWeapon = false;
   state.playerUsedEnergyWeapon = false;
   updateProjectiles(state, mission, delta, assets);
@@ -21132,6 +21187,7 @@ export default function HuntCanvas({
   huntAccessibility,
   appearance,
   heavyWearV146,
+  wornTrophiesV1,
   gauntletVariantId,
   houndV147,
   supportSortieV2,
@@ -21173,6 +21229,7 @@ export default function HuntCanvas({
   // update must not restart the same simulation or replace assets mid-combat.
   const [gauntletVisualId]=useState(()=>gauntletVariantId ?? "jungle-hunter");
   const [frozenHeavyWear] = useState(() => ({ ...heavyWearV146 }));
+  const [frozenWornTrophiesV1] = useState(() => wornTrophiesV1 ?? null);
   const [frozenPlayerRecoverySpeedV1] = useState(() => normalizePlayerRecoverySpeedV1(playerRecoverySpeedV1));
   const [frozenPlayerInjuryModeV1] = useState(() => normalizePlayerInjuryModeV1(playerInjuryModeV1));
   const [frozenPlayerTraumaEnabledV1] = useState(() => playerTraumaEnabledV1 === true);
@@ -21648,6 +21705,7 @@ export default function HuntCanvas({
     const invalidApprenticeTrialV5 = frozenApprenticeTrialV5 !== undefined &&
       !configureApprenticeTrialV5(game, frozenApprenticeTrialV5, encounterRun);
     game.nativeBoardingV13 = frozenNativeBoardingV13;
+    game.wornTrophiesV1 = frozenWornTrophiesV1;
     game.mimicryAvailableClipIdsV275 = frozenMimicryClipIdsV275;
     game.mimicryProgramV275 = resolveMimicryProgramV276({ mode: "new", profile: frozenMimicryProfileV276,
       availableClipIds: frozenMimicryClipIdsV275 });
@@ -22594,6 +22652,7 @@ export default function HuntCanvas({
       const previousMimicryProgramV275=game.mimicryProgramV275;
       const houndBeforeRetry = game.houndFieldV147;
       const visitedBeforeRetry = game.visitedScreenIds;
+      const wornBeforeRetryV1 = game.wornTrophiesV1;
       const explorationBeforeRetry = game.exploration;
       const anatomicalTraumaBeforeRetryV1 = game.playerAnatomicalTraumaV1;
       const mortalityBeforeRetryV4 = game.insertion.mortalityV4 ? cloneCompanionMortalityV4(game.insertion.mortalityV4) : undefined;
@@ -22628,6 +22687,7 @@ export default function HuntCanvas({
         game.player.biomaskV1 = biomaskBeforeRetryV1; game.player.maskOn = biomaskOnlineV1(biomaskBeforeRetryV1);
       }
       huntCasterAssetBanksV1.set(game, assets);
+      game.wornTrophiesV1 = wornBeforeRetryV1;
       game.mimicryAvailableClipIdsV275=frozenMimicryClipIdsV275;
       game.mimicryProgramV275 = resolveMimicryProgramV276({ mode: "retry", profile: frozenMimicryProfileV276,
         currentProgram: previousMimicryProgramV275, checkpointProgram: game.mimicryProgramV275,
@@ -23566,6 +23626,7 @@ export default function HuntCanvas({
     frozenLoyaltyMasteryV26,
     frozenLoyaltyPledges,
     frozenHeavyWear,
+    frozenWornTrophiesV1,
     frozenCustomLevel,
     frozenPlanetarySceneV1,
     frozenPlanetarySceneV3,

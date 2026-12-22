@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "heardFrom": 0.3,
+  "headScratch": 1,
+  "missions": {
+    "swamp-hydra": {
+      "condition": "one-head-at-a-time",
+      "label": "Une tête après l’autre",
+      "description": "Coupe chaque tête de l’Hydre avant de frapper la suivante.",
+      "broken": "Tu as laissé une tête blessée pour en frapper une autre.",
+      "bonus": 30
+    },
+    "desert-sandmaw": {
+      "condition": "unheard-crossing",
+      "label": "La mer de silice en silence",
+      "description": "Termine les relevés sans qu’aucune proie ne t’entende.",
+      "broken": "Le sable a porté ton bruit jusqu’à une proie.",
+      "bonus": 30
+    },
+    "ocean-leviathan": {
+      "condition": "clear-of-the-abyss",
+      "label": "Hors de la fosse",
+      "description": "Ne laisse ni les lames, ni les décharges, ni l’évent abyssal te toucher.",
+      "broken": "L’océan t’a pris : la traversée n’est plus sans faute.",
+      "bonus": 30
+    },
+    "fungal-hivemind": {
+      "condition": "no-energy-weapon",
+      "label": "Sans arme à énergie",
+      "description": "Le réseau mycélien se souvient de la chaleur : n’utilise que lames, flèches et armes lancées.",
+      "broken": "Une arme à énergie a parlé dans la forêt.",
+      "bonus": 30
+    },
+    "ruins-ancient-guardian": {
+      "condition": "guardian-hand-to-hand",
+      "label": "Le Gardien au corps à corps",
+      "description": "Vaincs le Gardien d’obsidienne sans le toucher à distance.",
+      "broken": "Le Gardien a été touché à distance.",
+      "bonus": 35
+    }
+  }
+}
