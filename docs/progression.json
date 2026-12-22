@@ -38,7 +38,7 @@
         {"titre": "Saut et gravité locale", "etat": "fait"},
         {"titre": "Troisième arme, attaque lourde, parade", "etat": "fait"},
         {"titre": "Arsenal A · lames et armes tenues", "etat": "fait"},
-        {"titre": "Arsenal B · canons, disques, arcs, filets", "etat": "reste"},
+        {"titre": "Arsenal B · canons, disques, arcs, filets", "etat": "fait"},
         {"titre": "Arsenal C · mines, sondes, soins, outils", "etat": "reste"},
         {"titre": "Arsenal D · masques, armures, corps du chasseur", "etat": "reste"},
         {"titre": "Missions situées : détresse, épave, sauvetage", "etat": "reste"},

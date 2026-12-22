@@ -1,6 +1,7 @@
 import type {LeapCue} from './exoLeapSession';
 import type {ExoHuntEvent} from './exoHunt';
 import type {MainWeapon, SwingStyle} from './exoArsenal';
+import {launcherOf, type Launcher} from './exoLaunchers';
 import type {ExoSurface} from './exoSurface';
 import type {DuelCue} from './starDuel';
 import type {PlanetFlight} from './planetFlight';
@@ -82,6 +83,29 @@ const hunt = {
   heal: { tones: [tone(290, 434, .3, .035)], noises: [noise(2200, 600, .4, .06)] },
   defeat: { tones: [tone(120, 28, 1.1, .13)], noises: [noise(300, 60, 1, .16)] },
 };
+/** What a launcher says: heavy light falls low, light bolts snap, steel whistles, a string hums. */
+export function shotSound(w: Launcher): SceneAudioSound {
+  const heavy = clamp((w.damage - 8) / 62), v = w.volley ? .6 : 1;
+  switch (w.shot) {
+    case 'bolt': return w.tint === '#a6ff4a' ? { tones: [tone(2100, 620, .09, .05 * v), tone(480, 210, .1, .04)], noises: [noise(4200, 1600, .07, .08)] }
+      : { tones: [tone(1250 - 420 * heavy, 92, (.16 + .16 * heavy) * (v < 1 ? .7 : 1), .075 * v), tone(260 - 90 * heavy, 58, .2 + .24 * heavy, .065 * v)], noises: [noise(2900 - 700 * heavy, 240, .14 + .22 * heavy, .15 * v)] };
+    case 'beam': return w.volley ? { tones: [tone(310, 340, .13, .045), tone(622, 655, .13, .03)], noises: [noise(3200, 2400, .12, .06)] }
+      : { tones: [tone(2400, 130, .3, .06), tone(130, 44, .55, .11)], noises: [noise(5200, 260, .4, .19)] };
+    case 'disc': case 'star': return { tones: [tone(1750, 2350, .28, .03), tone(1180, 1560, .34, .025)], noises: [noise(2300, 5200, .3, .12)] };
+    case 'bolas': return { tones: [tone(310, 520, .3, .03)], noises: [noise(500, 1700, .16, .1), noise(420, 1900, .33, .07)] };
+    case 'arrow': return { tones: [tone(196, 118, .34, .09), tone(392, 240, .16, .03)], noises: [noise(3600, 1300, .14, .11)] };
+    case 'net': return { tones: [tone(240, 96, .12, .09)], noises: [noise(1200, 4200, .26, .17)] };
+    case 'spear': return { tones: [tone(520, 104, .09, .1), tone(2300, 1500, .16, .025)], noises: [noise(3800, 700, .13, .2)] };
+    case 'grenade': return hunt.toss;
+    case 'missile': return { tones: [tone(120, 320, .5, .06)], noises: [noise(500, 2600, .55, .22)] };
+  }
+}
+/** The burst of a charge: a boom, a breath of fire, or ice that cracks. */
+export const blastSound = (w: Launcher): SceneAudioSound => w.hold
+  ? { tones: [tone(2900, 1200, .4, .05), tone(3700, 1900, .3, .03, .08)], noises: [noise(6200, 1400, .5, .22)] }
+  : { tones: [tone(92, 24, .9, .19)], noises: [noise(w.bleed ? 1300 : 2600, 60, w.bleed ? 1.1 : .8, .34)] };
+const caughtSound: SceneAudioSound = { tones: [tone(1500, 1380, .12, .05)], noises: [noise(3200, 900, .07, .15)] };
+const nettedSound: SceneAudioSound = { tones: [tone(160, 70, .2, .06)], noises: [noise(1900, 500, .34, .19)] };
 const warning = { tones: [tone(550, 418, .17), tone(550, 418, .17, .045, .18)] };
 /** One creature heard from here. */
 export type CreatureSound = {sound: SceneAudioSound; gain: number; pan: number; cutoff: number; role: 'step' | 'voice' | 'warning'};
@@ -246,7 +270,12 @@ export class AudioScene {
       case 'throw': case 'guard': this.cue(this.movement, hunt[event.type]); break;
       case 'parried': this.cue(this.feedback, hunt.parried); break;
       case 'spear': this.cue(this.feedback, hunt.scan); break;
-      case 'plasma': this.cue(this.movement, hunt.plasma); break;
+      case 'plasma': case 'launch': { const w = event.by ? launcherOf(event.by) : undefined; this.cue(this.movement, w ? shotSound(w) : hunt.plasma); break; }
+      case 'swell': { const w = launcherOf(event.by)!, t = w.swell!.ticks / 40; this.cue(this.feedback, w.charge === undefined ? { noises: [noise(500, 900, t, .05)] } : { tones: [tone(120, 620, t, .045), tone(181, 935, t, .025)] }); break; }
+      case 'caught': case 'fetched': this.cue(this.feedback, caughtSound); break;
+      case 'stuck': this.cue(this.surroundings, hunt.armed); break;
+      case 'netted': this.cue(this.surroundings, nettedSound); break;
+      case 'blast': this.cue(this.surroundings, blastSound(launcherOf(event.by)!)); break;
       case 'dodge': this.cue(this.movement, hunt.dodge); break;
       case 'wound': this.cue(this.feedback, event.weak ? hunt.weak : hunt.wound); break;
       case 'hurt': this.cue(this.feedback, hunt.hurt); break;

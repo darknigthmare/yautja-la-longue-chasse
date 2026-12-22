@@ -4,8 +4,8 @@ import {worn} from './ExoGadgetView';
 
 /** Weapons of the hunter. `u` runs from the grip towards the point (drawn towards -z), `v` upwards, `w` sideways.
  * The cutting edge faces down unless both sides cut. Metres, at the size of a hunter. */
-type UV = readonly [u: number, v: number];
-type UVW = readonly [u: number, v: number, w: number];
+export type UV = readonly [u: number, v: number];
+export type UVW = readonly [u: number, v: number, w: number];
 export const tone = {
   steel: 0x7d8791, dark: 0x3d444c, black: 0x24282d, pale: 0xb9c2c8, silver: 0xa9b1b5, bronze: 0x8a5a38, copper: 0x9a5a3a, gold: 0xa8843c,
   bone: 0xb8a37c, ivory: 0xcdbf9d, horn: 0x8f7650, wrap: 0x2c2521, hide: 0xa38a63, leather: 0x4b3124, wood: 0x33302c, redwood: 0x6b2a22,
@@ -14,8 +14,8 @@ export const tone = {
 const TAU = Math.PI * 2;
 const at = ([u, v]: UV, w = 0): [number, number, number] => [w, v, -u];
 /** Same outline seen from the other side of the axis. */
-const flip = (pts: readonly UV[]): UV[] => pts.map(([u, v]) => [u, -v]);
-const scaled = (pts: readonly UV[], k: number, du = 0, dv = 0, kv = k): UV[] => pts.map(([u, v]) => [u * k + du, v * kv + dv]);
+export const flip = (pts: readonly UV[]): UV[] => pts.map(([u, v]) => [u, -v]);
+export const scaled = (pts: readonly UV[], k: number, du = 0, dv = 0, kv = k): UV[] => pts.map(([u, v]) => [u * k + du, v * kv + dv]);
 /** Bends a straight outline: the point rises or falls by `rise` along `span`. */
 const bent = (pts: readonly UV[], rise: number, from: number, span: number): UV[] => pts.map(([u, v]) => {
   const t = Math.max(0, u - from) / span; return [u - Math.abs(rise) * .25 * t * t, v + rise * t * t];
@@ -38,7 +38,7 @@ function eased(pts: readonly UV[], steps = 4): UV[] {
   return out;
 }
 
-class Smith extends Panels {
+export class Smith extends Panels {
   /** Flat steel cut to an outline, ground along its edges: the bevel is brighter than the flat. */
   blade(outline: readonly UV[], o: {color?: number; edge?: number; thick?: number; bevel?: number; w?: number; holes?: readonly (readonly UV[])[]} = {}) {
     const {color = tone.steel, edge = tone.pale, thick = .012, bevel = .006, w = 0} = o;

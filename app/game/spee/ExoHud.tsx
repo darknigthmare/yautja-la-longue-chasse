@@ -29,8 +29,8 @@ const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',lande
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
 type Fires={fire:()=>void;fireAnswer:(index:number)=>void;fireConfirm:()=>void;fireLeave:()=>void};
-type Props={leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap}:Props){
+type Props={leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({s,act,view,pad,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -89,7 +89,7 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
       </div>}
     </div>
     {!onFoot&&hunt?.notice&&<strong role="status" className={css.brief} data-tone={hunt.notice.tone}>{hunt.notice.text}</strong>}
-    {hunting&&!camp?.talk&&hunter&&hold&&<ExoHuntHud hunt={hunt} act={hunter} hold={hold}/>}
+    {hunting&&!camp?.talk&&hunter&&hold&&<ExoHuntHud hunt={hunt} act={hunter} hold={hold} pull={pull}/>}
     {wild&&hunting&&(!reading||town?.notice)&&hold&&<WildPanel wild={wild} hold={hold} consult={()=>consult?.()} quiet={!hunt.sight&&!hunt.threats.length}/>}
     {wild&&!tunnel&&!busy&&<HamletBearing wild={wild}/>}
     {ruins&&!tunnel&&!busy&&<RuinBearing ruins={ruins}/>}

@@ -16,6 +16,7 @@ import {Inscription} from './ExoRuinHud';
 import stones from './ExoRuins.module.css';
 import {styleNote} from './exoHuntSession';
 import {worldName} from './ExoHuntHud';
+import type {ArmSlot} from './exoArsenal';
 import {Naturalist} from './ExoWildHud';
 import {TitanBook} from './ExoTitanHud';
 import type {TitanRegister} from './exoTitanRules';
@@ -25,7 +26,7 @@ import type {NaturalistRegister} from './exoNaturalist';
 import {adviseVision,visionName} from './exoVision';
 import css from './ExoHunt.module.css';
 
-type Props={arms?:ArmsBook|null;arm?:(slot:'main'|'wrist',id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+type Props={arms?:ArmsBook|null;arm?:(slot:ArmSlot,id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';

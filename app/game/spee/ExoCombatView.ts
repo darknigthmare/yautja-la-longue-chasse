@@ -5,6 +5,8 @@ import {animateHunter} from './models';
 import {decoyCase} from './ExoGadgetView';
 import {weaponModel, wristModel} from './ExoArsenalModels';
 import {armProfile, kitOf, newLoadout, type ArmsKit, type SwingStyle} from './exoArsenal';
+import {ExoLauncherView} from './ExoLauncherView';
+import type {ExoPoint} from './exoTerrain';
 import type {HuntScene} from './exoHuntSession';
 import type {ExoSurface} from './exoSurface';
 
@@ -115,15 +117,6 @@ function forearm(side: number) {
   return p.build('hunt-arm' + side, {roughness: .55, metalness: .12});
 }
 
-function caster() {
-  const p = new Panels();
-  p.shell(dark, [[-.21, 0, 0, .032, .032], [-.19, 0, 0, .042, .042], [.02, 0, 0, .05, .055], [.16, 0, -.01, .038, .044]]);
-  p.shell(bronze, [[-.05, 0, .012, .056, .052], [.05, 0, .012, .06, .058]]);
-  p.beam(steel, [0, -.03, .04], [0, -.16, .1], .036);
-  p.box(mint, 0, 0, -.213, .026, .026, .008, true);
-  return p.build('hunt-caster');
-}
-
 function reticle() {
   const v: number[] = [];
   for (let i = 0; i < 3; i++) {
@@ -150,7 +143,8 @@ export class ExoCombatView {
   private body?: T.Group;
   private near = new T.Group();
   private far = new T.Group();
-  private readonly worn = caster();
+  /** Everything that strikes from afar, on the body and in the air. */
+  private readonly launchers = new ExoLauncherView(this.right, this.left, (at, count, color, speed, size) => this.burst(at, count, color, speed, size), k => { this.jolt = Math.max(this.jolt, k); });
   /** Main weapon: before the eye, in the fist of the far body, in the air or the ground, at rest on the back. */
   private held!: Hold;
   private farHeld!: Hold;
@@ -163,14 +157,10 @@ export class ExoCombatView {
   private leap = 0;
   private ring = 0;
   private readonly aim = reticle();
-  private readonly bolt = new T.Mesh(new T.OctahedronGeometry(1, 1), new T.MeshBasicMaterial({color: 0xbdf6ff, fog: false, toneMapped: false}));
-  private readonly trail = new T.Mesh(new T.CylinderGeometry(.5, .12, 1, 8, 1, true).rotateX(Math.PI / 2).translate(0, 0, -.5),
-    new T.MeshBasicMaterial({color: 0x58d8ff, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false}));
   /** Lives in the scene for good: a light that comes and goes rebuilds every shader. */
   readonly flash = new T.PointLight(0x9beaff, 0, 16, 1.6);
   private readonly sparks = new T.InstancedMesh(new T.TetrahedronGeometry(1), new T.MeshBasicMaterial(), SPARKS);
   private pool: Spark[] = [];
-  private shot?: {from: T.Vector3; to: T.Vector3; age: number; hit: boolean; weak?: boolean};
   private readonly motion = typeof matchMedia === 'undefined' ? undefined : matchMedia('(prefers-reduced-motion: reduce)');
   private jolt = 0;
   private scan = 0;
@@ -189,9 +179,8 @@ export class ExoCombatView {
     this.left.add(forearm(-1));
     this.rig.add(this.right, this.left);
     this.sparks.count = 0; this.sparks.frustumCulled = false;
-    this.root.add(this.rig, this.aim, this.bolt, this.trail, this.sparks, this.arc);
+    this.root.add(this.rig, this.aim, this.launchers.root, this.sparks, this.arc);
     this.arc.visible = false;
-    this.bolt.visible = this.trail.visible = false;
     this.decoy.add(...this.waves);
     this.decoy.scale.setScalar(1.35); this.decoy.visible = false; this.root.add(this.decoy);
     this.wear(this.kit);
@@ -217,13 +206,13 @@ export class ExoCombatView {
   /** The far body wears the same weapons as the near arm. */
   equip(hunter: T.Group) {
     this.body = hunter;
-    this.worn.position.set(-.3, .86, .02); this.worn.scale.setScalar(1.25);
-    hunter.children[0].add(this.worn);
+    this.launchers.equip(hunter);
     this.mount();
   }
 
   /** Changes the weapons for good: the old ones leave the memory of the card. */
   private wear(kit: ArmsKit) {
+    if (this.launchers.wear(kit)) this.rig.userData.cloaked = undefined;
     const made = kit.main.id + '/' + kit.wrist.id;
     if (made === this.made) return;
     const [main, wrist] = this.made.split('/');
@@ -279,9 +268,8 @@ export class ExoCombatView {
     }
   }
 
-  private contacts(scene: HuntScene, places: ReadonlyMap<string, T.Vector3>, muzzle: T.Vector3, away: T.Vector3, hand: T.Vector3, spear?: T.Vector3) {
+  private contacts(scene: HuntScene, places: ReadonlyMap<string, T.Vector3>, away: T.Vector3, hand: T.Vector3, spear?: T.Vector3) {
     for (const event of scene.events) {
-      if (event.type === 'plasma') this.shot = {from: muzzle.clone(), to: away.clone(), age: 0, hit: false};
       if (event.type === 'bleeding') { const at = places.get(event.id); if (at) this.burst(at.clone().setY(at.y + .8), 12, 0x7c0f1c, 2.2, .06); }
       if (event.type === 'throw') { const down = scene.session.hunt.spear && spear; this.cast = {from: hand.clone(), to: (down || away).clone(), age: 0, hit: false}; this.leap = 1; }
       if (event.type === 'parried') { this.ring = 1; this.jolt = Math.max(this.jolt, .5); this.burst(hand, 30, 0xffe2a4, 6.5, .035); }
@@ -293,8 +281,7 @@ export class ExoCombatView {
         const at = places.get(event.id);
         if (!at) continue;
         const strike = at.clone(); strike.y += 1;
-        if (event.weapon === 'plasma' && this.shot) { this.shot.to.copy(strike); this.shot.hit = true; this.shot.weak = event.weak; }
-        if (event.weapon === 'plasma') continue;
+        if (event.by || event.weapon === 'plasma') continue;
         if (event.weapon === 'lance' && this.cast?.age === 0) { this.cast.to.copy(strike); this.cast.hit = true; continue; }
         if (event.riposte) this.burst(strike, 16, 0xffe2a4, 5.5, .035);
         this.burst(strike, event.weak ? 26 : 14, event.weak ? 0xffc36b : 0x9c1a26, 4.2);
@@ -320,7 +307,7 @@ export class ExoCombatView {
 
   update(e: ExoSurface, scene: HuntScene, camera: T.PerspectiveCamera, view: {
     dt: number; time: number; first: boolean; yaw: number; feet: T.Vector3; hunter: T.Group;
-    places: ReadonlyMap<string, T.Vector3>; decoy?: T.Vector3; spear?: T.Vector3;
+    places: ReadonlyMap<string, T.Vector3>; decoy?: T.Vector3; spear?: T.Vector3; at: (p: ExoPoint) => T.Vector3;
   }) {
     const {dt, time, first, yaw, feet, hunter, places} = view, {session} = scene, {hunt} = session;
     const shown = e.onFoot && !e.underground;
@@ -328,20 +315,17 @@ export class ExoCombatView {
     const {main} = this.kit;
     this.root.visible = shown;
     if (!shown) this.flash.intensity = 0;
-    this.worn.visible = shown;
     if (!shown) this.far.visible = this.farHeld.model.visible = this.slung.model.visible = false;
     this.jolt = Math.max(0, this.jolt - dt * 2.7);
     this.scan = Math.max(0, this.scan - dt * 1.3);
-    if (!shown) { this.shot = undefined; this.cast = undefined; this.pool = []; this.drawn = 0; return; }
+    if (!shown) { this.launchers.root.visible = false; this.cast = undefined; this.pool = []; this.drawn = 0; return; }
 
     const now = session.now, cos = Math.cos(e.pitch);
     const axis = new T.Vector3(Math.sin(yaw) * cos, Math.sin(e.pitch), -Math.cos(yaw) * cos);
     const eye = feet.clone().setY(feet.y + tuning.aim.eyeM);
     const side = new T.Vector3(Math.cos(yaw), 0, Math.sin(yaw));
-    const muzzle = eye.clone().addScaledVector(side, first ? -.34 : -.4).addScaledVector(axis, first ? .62 : .3);
-    muzzle.y += .08;
     this.call(scene, view.decoy, feet);
-    this.contacts(scene, places, muzzle, eye.clone().addScaledVector(axis, plasma.range),
+    this.contacts(scene, places, eye.clone().addScaledVector(axis, plasma.range),
       eye.clone().addScaledVector(side, first ? .16 : .3).addScaledVector(axis, first ? .95 : .7).add(new T.Vector3(0, -.12, 0)), view.spear);
 
     // One swing: drawn back, slashed across the view, returned to guard.
@@ -357,6 +341,11 @@ export class ExoCombatView {
     this.near.scale.z = this.far.scale.z = Math.max(.02, this.reach);
     this.near.visible = this.far.visible = this.reach > .04;
 
+    const busy = !!swing || !!guard || !!hunt.taking || !!hunt.healUntil;
+    this.launchers.root.visible = true;
+    this.launchers.update(scene, {eye, side, axis, first, pitch: e.pitch, dt, time, still: !!this.motion?.matches, camera, places, at: view.at}, true, busy);
+    const gun = busy ? undefined : this.launchers.held(scene);
+    if (gun) { this.drawn = 0; this.reach = 0; this.near.visible = this.far.visible = false; }
     // A blow keeps the weapon in hand for a while. Blades, guard or knife work put it away.
     if (thrust) this.drawn = now + DRAWN;
     else if (swing || guard || hunt.taking || hunt.healUntil || hunt.spear) this.drawn = 0;
@@ -404,6 +393,7 @@ export class ExoCombatView {
       else if (style === 'spin') { this.left.position.set((-.2 + .06 * across) * narrow, -.24, -.7); this.left.rotation.set(.35, -.45, .2); }
       else if (main.two && style) { this.left.position.set((-.02 - .3 * across) * narrow, -.3 + .26 * back - .16 * across, -.5 - .12 * across); this.left.rotation.set(.2 + .9 * back - .5 * across, -.12, .2); }
       else if (style === 'thrust') { this.left.position.set((-.02 - .1 * across) * narrow, -.33, -.62 + .1 * back - .1 * across); this.left.rotation.set(.16, -.6, .3); }
+      if (gun) this.launchers.near(gun, narrow, bob);
       if (guard) { this.left.position.lerp(new T.Vector3(-.13 * narrow, -.17, -.42), guard); this.left.rotation.set(.75 * guard, -.5 * guard, -.85 * guard); }
     } else {
       const arm = hunter.getObjectByName('shoulder1')!, elbow = hunter.getObjectByName('elbow1')!;
@@ -430,6 +420,7 @@ export class ExoCombatView {
       else if (swing) { arm.rotation.set(1.05 + .75 * back - .1 * across, -.6 * back + .9 * across, .25 + .5 * back); elbow.rotation.x = .45 + .75 * back; }
       else if (idle) { arm.rotation.set(.42 + arm.rotation.x * .3, 0, .16); elbow.rotation.x = .75; }
       else if (hunt.taking) { arm.rotation.x = 1.05; elbow.rotation.x = .5; }
+      if (gun) this.launchers.far(gun, hunter, e.pitch);
       if (hunt.taking || hunt.healUntil) { hunter.children[0].rotation.x -= .24; hunter.children[0].position.y -= .05; }
       if (now < hunt.dodgeUntil) hunter.children[0].rotation.x -= .34 * Math.sin(Math.PI * (1 - (hunt.dodgeUntil - now) / body.dodgeTicks));
       // The weapon follows the fist and keeps its own bearing, whatever the arm does.
@@ -442,28 +433,10 @@ export class ExoCombatView {
     this.aim.scale.setScalar(this.aim.position.distanceTo(camera.position) * (target ? .021 : .017));
     this.aim.material.color.setHex(!target ? mint : target.protection !== 'worthy' ? 0xf4f1df : target.distance <= armProfile('blade', session.kit).range ? red : target.distance <= main.range ? 0xff8a4a : 0xffc36b);
 
-    this.bolt.visible = this.trail.visible = false; this.flash.intensity = 0;
-    if (main.glow && this.held.model.visible && !this.shot) { this.flash.position.copy(eye).addScaledVector(side, .3).addScaledVector(axis, first ? .9 : .6); this.flash.intensity = this.motion?.matches ? 2 : style ? 9 : 4; }
-    if (this.shot) {
-      const s = this.shot, span = Math.max(.05, s.from.distanceTo(s.to) / 130);
-      s.age += dt;
-      const k = Math.min(1, s.age / span);
-      this.bolt.visible = k < 1;
-      this.bolt.position.lerpVectors(s.from, s.to, k); this.bolt.lookAt(s.to); // Thickness grows with range so the bolt stays readable on a small screen.
-      const girth = Math.max(.1, this.bolt.position.distanceTo(camera.position) * .011);
-      this.bolt.scale.set(girth, girth, .6);
-      const tail = Math.min(9, s.from.distanceTo(this.bolt.position));
-      this.trail.visible = k < 1 && tail > .2;
-      this.trail.position.copy(this.bolt.position); this.trail.lookAt(s.to); this.trail.scale.set(girth * 1.7, girth * 1.7, tail);
-      this.flash.position.copy(k < 1 ? this.bolt.position : s.to);
-      this.flash.intensity = this.motion?.matches ? 0 : k < 1 ? 22 : Math.max(0, 30 * (1 - (s.age - span) * 7));
-      if (k === 1 && s.hit) {
-        this.burst(s.to, 20, 0xa8f3ff, 5.5, .05);
-        this.burst(s.to, s.weak ? 18 : 9, s.weak ? 0xffc36b : 0x9c1a26, 4.2);
-        s.hit = false;
-      }
-      if (s.age > span + .3) this.shot = undefined;
-    }
+    this.flash.intensity = 0;
+    if (main.glow && this.held.model.visible) { this.flash.position.copy(eye).addScaledVector(side, .3).addScaledVector(axis, first ? .9 : .6); this.flash.intensity = this.motion?.matches ? 2 : style ? 9 : 4; }
+    const {light} = this.launchers;
+    if (light.power) { this.flash.position.copy(light.at); this.flash.color.copy(light.color); this.flash.intensity = light.power; } else this.flash.color.setHex(0x9beaff);
     this.drawSparks(dt);
   }
 
@@ -552,5 +525,5 @@ export class ExoCombatView {
       m.transparent = cloaked; m.opacity = cloaked ? .22 : 1; m.depthWrite = !cloaked; m.needsUpdate = true;
     });
   }
-  dispose() { this.sparks.dispose(); for (const g of [this.near, this.far, this.held.model, this.farHeld.model, this.flown.model, this.slung.model]) discard(g); }
+  dispose() { this.sparks.dispose(); this.launchers.dispose(); for (const g of [this.near, this.far, this.held.model, this.farHeld.model, this.flown.model, this.slung.model]) discard(g); }
 }

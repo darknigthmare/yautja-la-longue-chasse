@@ -21,7 +21,7 @@ import type {TitanCue} from './exoTitanRules';
 import type {SnareCue} from './exoNaturalist';
 import {campTuning} from './exoCamp';
 import {ExoGearSession,type GearAction} from './exoGearSession';
-import {ArsenalSession} from './exoArsenal';
+import {ArsenalSession,type ArmSlot} from './exoArsenal';
 import type {ExoHuntEvent} from './exoHunt';
 import {rangeTo} from './exoTerrain';
 import type {SpaceLog} from './space';
@@ -234,7 +234,7 @@ export class Expedition {
     if(action==='veil')this.hunting.toggleVeil();
     else if(action==='thermal'){this.hunting.cycleVision();this.sound.toggled(this.hunting.vision!=='bare');}
     else if(this.titans.aloft&&action!=='blade'&&action!=='heavy'){if(action==='dodge'&&this.titans.leap(log))this.sound.toggled(false);}
-    else if(this.leaps.busy&&action!=='plasma'&&action!=='scan'){if(action==='blade'||action==='heavy'||action==='lance')this.leaps.ready();}
+    else if(this.leaps.busy&&action!=='plasma'&&action!=='launch'&&action!=='scan'){if(action==='blade'||action==='heavy'||action==='lance')this.leaps.ready();}
     else this.hunting.act(action);
   }
   /** Bends the legs. The breath only counts where the hunt keeps it. */
@@ -334,9 +334,9 @@ export class Expedition {
     this.refresh();void this.save();
   }
   /** Straps on another weapon. Never while something hunts back. */
-  arm(slot:'main'|'wrist',id:string){
+  arm(slot:ArmSlot,id:string){
     if(!this.book)return;
-    const log=this.bridge,busy=!!log?.exo&&(this.hunting.hunted(log)||!!this.hunting.hunt.spear||this.titans.aloft);
+    const log=this.bridge,busy=!!log?.exo&&(this.hunting.hunted(log)||this.hunting.away||this.titans.aloft);
     if(busy||!this.arsenal.choose(slot,id))return;
     this.hunting.kit=this.arsenal.kit;this.sound.toggled(true);this.refresh();
   }
@@ -898,7 +898,7 @@ export class Expedition {
     const hang=!!deck?.near&&deck.carried>0;
     const stellar=s.phase==='space'&&!s.space?.exo&&!s.space?.interior?s.space?.interstellar:null;
     return {duel:stellar?this.duels.readout(stellar):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,leap:s.phase==='space'&&s.space?.exo?.onFoot?this.leaps.readout(s.space):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.gear.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,wild:wild?this.outdoors(wild,missionJD(s)):null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
-      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.hunt.spear?'Reprenez d’abord l’arme lancée':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
+      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.away?'Reprenez d’abord ce que vous avez lancé':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
       visibility:this.counter?this.globalView?.visibilityStats:undefined,
@@ -1322,7 +1322,8 @@ export class Expedition {
             this.hunting.gear=this.gear.effects;this.hunting.kit=this.arsenal.kit;
             if(wild&&s.space?.exo){
               this.hunting.suffer(this.wild.takeHarm());this.hunting.suffer(this.titans.takeHarm());this.hunting.suffer(this.cities.takeHarm());
-              this.hunting.mark=Math.min(this.cities.ahead(s.space)??Infinity,this.titans.ahead(s.space)??Infinity);
+              this.hunting.mark=Math.min(this.cities.ahead(s.space,this.hunting.kit.ranged.range)??Infinity,this.titans.ahead(s.space,this.hunting.kit.ranged.range)??Infinity);
+              this.hunting.draw=this.inputs.drawing;
               this.hunting.rival=this.rivals.edge(s.space);this.hunting.known=this.rivals.mark;
               const {landing}=this.leaps;
               if(landing?.harm)this.hunting.suffer([{id:'fall',damage:landing.harm}]);

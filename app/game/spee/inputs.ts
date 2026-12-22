@@ -6,9 +6,9 @@ import type { Action, Controls } from './simulation';
 
 type Mode = 'photo' | 'walk' | 'hunt' | 'flight' | 'orbit' | 'paused' | 'transit';
 /** On foot on a distant world only. Everywhere else the keys keep their meaning. */
-export type HuntCommand = 'blade' | 'heavy' | 'lance' | 'parry' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp' | 'decoy' | 'leap' | 'trap' | 'sensor';
+export type HuntCommand = 'blade' | 'heavy' | 'lance' | 'parry' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp' | 'decoy' | 'leap' | 'trap' | 'sensor' | 'launch';
 type Command = Exclude<Action,'dock'> | 'pause' | HuntCommand;
-const huntCommands: readonly string[] = ['blade', 'heavy', 'lance', 'parry', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp', 'decoy', 'leap', 'trap', 'sensor'];
+const huntCommands: readonly string[] = ['blade', 'heavy', 'lance', 'parry', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp', 'decoy', 'leap', 'trap', 'sensor', 'launch'];
 export const isHuntCommand = (action: string): action is HuntCommand => huntCommands.includes(action);
 const buttons: Record<Exclude<Command,'field' | HuntCommand>, number> = {
   pause: pad.START, back: pad.B, interact: pad.A, jump: pad.X, view: pad.Y,
@@ -25,7 +25,7 @@ const huntButtons = {
 } satisfies Partial<Record<Command, number>>;
 const huntShortcuts: Partial<Record<string, Command>> = {
   Escape: 'pause', KeyE: 'interact', KeyV: 'view', KeyG: 'cloak', KeyB: 'turn', KeyT: 'thermal',
-  Digit1: 'heavy', Digit2: 'lance', Digit3: 'parry', Digit4: 'trap', Digit5: 'sensor',
+  Digit1: 'heavy', Digit2: 'lance', Digit3: 'parry', Digit4: 'trap', Digit5: 'sensor', Digit6: 'launch',
   KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book', KeyK: 'camp', KeyJ: 'decoy', KeyN: 'leap',
 };
 const axes = new Set([
@@ -50,6 +50,7 @@ export class Inputs {
   private padFire = false;
   private padLeap = false;
   private padLeaping = false;
+  private padDraw: 'caster' | 'ranged' | undefined;
 
   constructor(private canvas: HTMLCanvasElement, private onAction: (action: Command) => void) {
     const options = { signal: this.listeners.signal };
@@ -96,13 +97,20 @@ export class Inputs {
     return this.padLeap || (this.mode === 'hunt' ? down('KeyN') || down('Space') && (down('ShiftLeft') || down('ShiftRight')) : this.mode === 'walk' && down('Space'));
   }
 
+  /** The trigger of a distant weapon still held on a hunt: it loads until it is let go. */
+  get drawing(): 'caster' | 'ranged' | undefined {
+    if (this.mode !== 'hunt') return;
+    const down = (code: string) => this.keys.has(code) || this.touch.has(code);
+    return down('KeyR') ? 'caster' : down('Digit6') ? 'ranged' : this.padDraw;
+  }
+
   /** Trigger of a duel between ships. Held, it fires at the rate of the gun. */
   get firing() { return this.mode === 'flight' && (this.keys.has('KeyR') || this.touch.has('KeyR') || this.padFire); }
 
   private reset() {
     this.keys.clear();
     this.touch.clear();
-    this.padHold = this.padFire = this.padLeap = false;
+    this.padHold = this.padFire = this.padLeap = false; this.padDraw = undefined;
     this.padState = freshPadEdgeStateV1();
     if (this.drag && this.canvas.hasPointerCapture(this.drag.id)) this.canvas.releasePointerCapture(this.drag.id);
     this.drag = null;
@@ -145,7 +153,7 @@ export class Inputs {
     // Pause and back win over confirm if two buttons arrive in the same frame.
     const first = frame.pressed.values().next().value;
     // Left stick pressed, the weapon and mask buttons take their second meaning.
-    const second = this.mode === 'hunt' && !!device?.buttons[pad.LS]?.pressed && first && ({blade: 'heavy', plasma: 'lance', veil: 'parry', dodge: 'leap', scan: 'trap', thermal: 'sensor'} as Partial<Record<Command, Command>>)[first];
+    const second = this.mode === 'hunt' && !!device?.buttons[pad.LS]?.pressed && first && ({blade: 'heavy', plasma: 'lance', veil: 'parry', dodge: 'leap', scan: 'trap', thermal: 'sensor', decoy: 'launch'} as Partial<Record<Command, Command>>)[first];
     if (second) this.dispatch(second);
     else if (first) this.dispatch(first==='fast'&&this.mode==='walk'?'field':
       first==='tracker'&&this.mode==='flight'?'field':first);
@@ -154,6 +162,10 @@ export class Inputs {
     // X, with the left stick pressed on a hunt: the same button keeps its hold when the stick is let go.
     this.padLeap = this.mode === 'walk' ? frame.held.has('jump') : this.mode === 'hunt' && frame.held.has('dodge') && (this.padLeaping ||= second === 'leap');
     if (!frame.held.has('dodge')) this.padLeaping = false;
+    // The left stick is let go long before the trigger: the first meaning of the button stays.
+    if (this.mode !== 'hunt' || !frame.held.has('plasma') && !frame.held.has('decoy')) this.padDraw = undefined;
+    else if (second === 'launch') this.padDraw = 'ranged';
+    else if (first === 'plasma' && !second) this.padDraw = 'caster';
     this.padFire = this.mode === 'flight' && frame.held.has('thermal');
     const held = (code: string) => this.keys.has(code) || this.touch.has(code);
     const axis = (i: number) => this.padState.needsNeutral ? 0 : padAxisV1(device, i, GAMEPAD_TUNING_V1.helmDeadzone);

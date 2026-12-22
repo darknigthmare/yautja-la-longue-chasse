@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {weaponModel, wristModel} from './ExoArsenalModels';
+import {launcherModel} from './ExoLauncherModels';
 
 const WIDTH = 360, HEIGHT = 132;
 /** Drawn once per session: the rack opens at once the next time. */
@@ -32,7 +33,7 @@ function studio() {
   key.position.set(3, 4, -1); rim.position.set(2, -1.5, 3); scene.add(new T.HemisphereLight(0xcfd8e6, 0x30343c, 2.4), key, rim);
   return {
     draw(name: string) {
-      const [slot, id] = name.split('/'), model = slot === 'main' ? weaponModel(id) : wristModel(id), yaw = .28, wide = WIDTH / HEIGHT;
+      const [slot, id] = name.split('/'), model = slot === 'main' ? weaponModel(id) : slot === 'shot' ? launcherModel(id) : wristModel(id), yaw = slot === 'shot' ? .4 : .28, wide = WIDTH / HEIGHT;
       scene.add(model); model.updateMatrixWorld(true);
       const box = new T.Box3().setFromObject(model), mid = box.getCenter(new T.Vector3()), size = box.getSize(new T.Vector3());
       const half = Math.max(size.y * 1.15 + size.x * .3, (size.z * Math.cos(yaw) + size.x) * 1.08 / wide) / 2;
@@ -41,7 +42,7 @@ function studio() {
       renderer.render(scene, camera);
       const url = canvas.toDataURL('image/webp', .86);
       model.removeFromParent();
-      model.traverse(o => { if (o instanceof T.Mesh) { o.geometry.dispose(); (o.material as T.Material).dispose(); if (o instanceof T.InstancedMesh) o.dispose(); } });
+      model.traverse(o => { if (o instanceof T.Mesh || o instanceof T.Line) { o.geometry.dispose(); (o.material as T.Material).dispose(); if (o instanceof T.InstancedMesh) o.dispose(); } });
       return url;
     },
     close() { renderer.dispose(); renderer.forceContextLoss(); },

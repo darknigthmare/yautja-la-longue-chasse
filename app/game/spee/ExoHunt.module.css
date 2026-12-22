@@ -106,6 +106,8 @@
 .seam {fill:none;stroke-width:.9;opacity:.6}
 .hud .centre .spear {background:#03131bb8;padding:3px 10px}
 .hud .centre .spear[data-hot] {color:#ffb3a1}
+.swell {display:block;width:min(180px,46vw);height:4px;margin:2px auto;background:linear-gradient(90deg,var(--mint) var(--fill),#03131bb8 var(--fill));box-shadow:0 0 0 1px #94dacc40}
+.swell[data-full] {background:#ffd894}
 .spear b {display:inline-block;margin-left:6px;color:var(--mint)}
 .empty {max-width:46ch;color:#d0e2e0;font-size:15px}
 .book article+article {margin-top:26px}

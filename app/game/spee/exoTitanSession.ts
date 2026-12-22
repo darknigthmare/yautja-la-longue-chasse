@@ -183,8 +183,8 @@ export class ExoTitanSession {
     return !!p && Object.values(this.titans.awake).some(s => rangeTo(p.e, s.at, p.radius).distance < girth(s) + 14);
   }
   /** Distance to the flank of a colossus in the axis, for a spear. */
-  ahead(log: SpaceLog) {
-    const p = this.place(log), reach = tuning.throw.range;
+  ahead(log: SpaceLog, far = 0) {
+    const p = this.place(log), reach = Math.max(far, tuning.throw.range);
     if (!p?.e.onFoot || this.aloft) return;
     const n = this.near(log, reach + 40).find(({s}) => s.mode !== 'dead' && inAxis(s, p.e, p.radius));
     return n && Math.max(0, n.distance - girth(n.s));

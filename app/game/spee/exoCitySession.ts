@@ -57,9 +57,9 @@ export class ExoCitySession {
     return terrain.cities.lived ? {world, e, radius: body.radius, terrain} : null;
   }
   /** Distance to an armed citizen in the axis, for a spear. */
-  ahead(log: SpaceLog) {
+  ahead(log: SpaceLog, far = 0) {
     const p = this.place(log), s = this.state;
-    return p?.e.onFoot && s ? cityAim(s, this.spot(s.city, p.e, p.radius), tuning.throw.range)?.distance : undefined;
+    return p?.e.onFoot && s ? cityAim(s, this.spot(s.city, p.e, p.radius), Math.max(far, tuning.throw.range))?.distance : undefined;
   }
   private nearest(p: {e: ExoPoint; radius: number; terrain: ExoTerrain}, reach: number) { return p.terrain.cities.near(mul(surfaceFrame(p.e).up, p.radius), reach)[0]; }
   /** The hunter in the plan of the city. Heights are over its streets. */

@@ -3,6 +3,7 @@
  * Every scene is independent: descent (a genuine trip) or a staged encounter. */
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
+import {readFileSync} from 'node:fs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve,extname} from 'node:path';
 import {build} from 'esbuild';
@@ -260,17 +261,32 @@ const scenes={
       await g.context.close();
     }
   },
+  /** Launchers, named in SPEE_QA_ARMES: at rest, on the shot, then what the shot leaves behind. */
+  async tirs(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',far=+process.env.SPEE_QA_LOIN,{caster:casters,ranged:rangeds}=JSON.parse(readFileSync('app/game/spee/data/exoLaunchers.json','utf8'));
+    for(const id of (process.env.SPEE_QA_ARMES??'jungle-caster,hunter-disc,net-launcher').split(',')){
+      const slot=casters.some(w=>w.id===id)?'caster':'ranged',w=[...casters,...rangeds].find(v=>v.id===id),g=await open('tirs-'+id),{page}=g;
+      await g.start({...home,third,arms:{[slot]:id},animals:[stalker(far||Math.min(24,w.range*.85),.04)],surveyed:['stalker']});
+      await g.pause(400);if(process.env.SPEE_QA_REPOS)await g.shot('252-'+id+'-repos'+tag);
+      await g.face();await g.pause(180);await g.face();await g.pause(60);
+      await page.evaluate(()=>window.speeHold('[data-hunt-gesture=shot]'));await g.key(slot==='caster'?'r':'6');
+      await page.waitForFunction(()=>document.querySelector('[data-hunt-gesture=shot]')&&window.speeHeld(),null,{polling:30});
+      await g.shot('250-'+id+'-tir'+tag);await g.go();await g.pause(+(process.env.SPEE_QA_APRES??(w.blast?w.blast[1]*1000+60:w.hold?700:260)));await g.shot('251-'+id+'-effet'+tag);
+      await g.context.close();
+    }
+  },
   /** The rack: every picture drawn, a choice kept, refused while a beast hunts back. */
   async ratelier(){
     for(const [name,size,touch] of [['bureau',[1280,760],false],['tactile',[390,844],true]]){
       const g=await open('ratelier-'+name,{size,touch}),{page}=g;
       await g.start({...home,third:true,animals:[],surveyed:['stalker']});
       await page.keyboard.press('l');await page.getByRole('button',{name:'Arsenal'}).click();
-      await page.waitForFunction(()=>document.querySelector('[data-armory="52"]'),null,{timeout:60000,polling:100});
-      assert.equal(await page.locator('[data-arm]').count(),52);await g.shot('243-ratelier-'+name);
+      await page.waitForFunction(()=>document.querySelector('[data-armory="100"]'),null,{timeout:60000,polling:100});
+      assert.equal(await page.locator('[data-arm]').count(),100);await g.shot('243-ratelier-'+name);
       await page.locator('[data-arm=great-axe]').click();await page.locator('[data-arm=great-axe][data-worn]').waitFor();
-      await page.locator('[data-arm=scimitar]').click();await page.locator('[data-arm=scimitar][data-worn]').waitFor();await g.shot('244-ratelier-choix-'+name);
-      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.arsenal'))),{version:1,main:'great-axe',wrist:'scimitar'});
+      await page.locator('[data-arm=scimitar]').click();await page.locator('[data-arm=scimitar][data-worn]').waitFor();
+      await page.locator('[data-arm=great-bow]').click();await page.locator('[data-arm=great-bow][data-worn]').waitFor();await g.shot('244-ratelier-choix-'+name);
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.arsenal'))),{version:2,main:'great-axe',wrist:'scimitar',caster:'jungle-caster',ranged:'great-bow'});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await g.context.close();
     }
