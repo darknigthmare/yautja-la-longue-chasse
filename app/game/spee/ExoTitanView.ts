@@ -14,7 +14,7 @@ const smooth = (t: number) => { const k = Math.min(1, Math.max(0, t)); return k 
 const o = new T.Object3D(), spot = new T.Vector3(), tone = new T.Color(), up = new T.Vector3(), along = new T.Vector3(), side = new T.Vector3(), basis = new T.Matrix4(), size3 = new T.Vector3();
 const {attacks, fight} = titanTuning, earth = new T.Color(0x7d6a54);
 /** A soft disc, ragged for dust, plain for a glow. */
-function disc(ragged: number) {
+export function disc(ragged: number) {
   const n = 64, data = new Uint8Array(n * n * 4);
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const u = (x + .5) / n * 2 - 1, v = (y + .5) / n * 2 - 1, a = Math.atan2(v, u), wave = Math.sin(a * 3 + 5 * u) * .5 + Math.sin(a * 7 - 4 * v) * .3 + Math.sin(9 * u + 7 * v) * .4;
@@ -24,7 +24,7 @@ function disc(ragged: number) {
   const map = new T.DataTexture(data, n, n); map.magFilter = map.minFilter = T.LinearFilter; map.needsUpdate = true; return map;
 }
 /** Cards turned to the eye. Their normals lean up, so that they take the light of the sky. */
-function card() { const g = new T.PlaneGeometry(2, 2), n = g.getAttribute('normal'); for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, .9, .44); return g; }
+export function card() { const g = new T.PlaneGeometry(2, 2), n = g.getAttribute('normal'); for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, .9, .44); return g; }
 
 /** Draws the colossi: a body laid on the slope, its footfalls, and the ground it is about to strike. */
 export class TitanView {

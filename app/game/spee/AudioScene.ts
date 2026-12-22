@@ -58,6 +58,8 @@ const hunt = {
   defeat: { tones: [tone(120, 28, 1.1, .13)], noises: [noise(300, 60, 1, .16)] },
 };
 const warning = { tones: [tone(550, 418, .17), tone(550, 418, .17, .045, .18)] };
+/** One creature heard from here. */
+export type CreatureSound = {sound: SceneAudioSound; gain: number; pan: number; cutoff: number; role: 'step' | 'voice' | 'warning'};
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
 // Retain values rather than a mutable game-state reference. No sound event
@@ -100,7 +102,12 @@ export class AudioScene {
   private readonly movement = new GameSceneAudio(this.owner);
   private readonly feedback = new GameSceneAudio(this.owner);
   private readonly surroundings = new GameSceneAudio(this.owner);
-  private readonly voices = [this.engine, this.wind, this.helmet, this.equipment,
+  /** Beasts, colossi and hunting plants: two mouths and two feet at once. */
+  private readonly mouths = [new GameSceneAudio(this.owner), new GameSceneAudio(this.owner)];
+  private readonly feet = [new GameSceneAudio(this.owner), new GameSceneAudio(this.owner)];
+  private readonly loud = [0, 0];
+  private pace = 0;
+  private readonly voices = [...this.mouths, ...this.feet, this.engine, this.wind, this.helmet, this.equipment,
     this.alert, this.movement, this.feedback, this.surroundings, this.precipitation, this.beacon];
 
   unlock(): void {
@@ -127,9 +134,9 @@ export class AudioScene {
     }
   }
 
-  private cue(slot: GameSceneAudio, sound: SceneAudioSound, pan = 0, cutoff = 10000) {
+  private cue(slot: GameSceneAudio, sound: SceneAudioSound, pan = 0, cutoff = 10000, gain = 1) {
     slot.stop();
-    slot.setSpatial(1, pan, cutoff);
+    slot.setSpatial(gain, pan, cutoff);
     slot.play(sound);
   }
 
@@ -228,6 +235,19 @@ export class AudioScene {
       case 'defeat': this.cue(this.alert, hunt.defeat); break;
       case 'cloak': this.cue(this.feedback, status(event.on)); break;
       case 'refused': if (event.reason !== 'busy') this.cue(this.feedback, hunt.refused); break;
+    }
+  }
+
+  /** Each creature speaks from where it stands. A warning is never masked by a call. */
+  creatures(sounds: readonly CreatureSound[]) {
+    if (this.disposed || this.context?.state !== 'running' || !sounds.length) return;
+    const by = [...sounds].sort((a, b) => b.gain - a.gain);
+    for (const s of by.filter(v => v.role === 'step').slice(0, this.feet.length)) if (s.gain > .02) this.cue(this.feet[this.pace++ % this.feet.length], s.sound, s.pan, s.cutoff, s.gain);
+    const warning = by.find(v => v.role === 'warning'); if (warning) this.cue(this.alert, warning.sound, warning.pan, warning.cutoff, Math.max(.5, warning.gain));
+    for (const s of by.filter(v => v.role === 'voice').slice(0, this.mouths.length)) {
+      const free = this.mouths.findIndex(m => !m.isPlaying()), i = free >= 0 ? free : this.loud[0] < this.loud[1] ? 0 : 1;
+      if (s.gain < .02 || free < 0 && this.loud[i] > s.gain) continue;
+      this.loud[i] = s.gain; this.cue(this.mouths[i], s.sound, s.pan, s.cutoff, s.gain);
     }
   }
 

@@ -1,3 +1,5 @@
+import {MonsterMotion} from './exoMonsters';
+import {ecologyOf} from './exoLineages';
 import type {RivalEdge} from './exoRivals';
 import type {RivalMark} from './exoRivalSession';
 import tuning from './data/exoHuntTuning.json';
@@ -91,6 +93,8 @@ export class ExoHuntSession {
   /** The enemy of this world: what it knows, then what is shown of it. */
   rival?: RivalEdge;
   known?: RivalMark;
+  /** Gaits, blows and voices of the beasts, for the eye and the ear. */
+  readonly monsters = new MonsterMotion();
   private dodge = {forward: -1, right: 0};
   private last = {forward: 0, right: 0};
   private events: ExoHuntEvent[] = [];
@@ -271,13 +275,18 @@ export class ExoHuntSession {
     return {carried, hung: exoTrophies(save).length - carried, near: atTrophyWall(at), sight, notice: this.notice};
   }
 
+  /** Once per drawn frame, with what just happened. */
+  follow(log: SpaceLog, events: readonly ExoHuntEvent[], dt: number) {
+    const world = exoWorldOf(log); if (!world) return this.monsters.reset();
+    this.monsters.update(world, ecologyOf(world, exoHuntBody(world)!.biome), log, this.hunt, events, dt);
+  }
   drain() { const events = this.events; this.events = []; return events; }
 
   /** Transient gestures do not survive a load, the register does. */
   reset() {
     this.hunt = createExoHunt(this.hunt.save);
     this.action = undefined; this.harm = []; this.turn = []; this.events = []; this.notice = null; this.veil = false; this.vision = 'bare';
-    this.steps.clear();
+    this.steps.clear(); this.monsters.reset();
   }
 
   persist() {

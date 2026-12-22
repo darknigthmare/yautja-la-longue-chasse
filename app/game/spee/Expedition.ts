@@ -6,6 +6,10 @@ import {ExoRuinSession} from './exoRuinSession';
 import {StarDuelSession} from './starDuelSession';
 import {banishedAt} from './starDuel';
 import {ExoCampSession,type CampTurn} from './exoCampSession';
+import {creatureSounds,giantSounds,snareTimbre,titanTimbre} from './exoMonsters';
+import {lineage,type Snare} from './exoLineages';
+import {titanOf} from './exoTitanRules';
+import {exoHuntBody} from './exoBestiary';
 import {ExoRivalSession} from './exoRivalSession';
 import {ExoWildSession} from './exoWildSession';
 import {ExoTitanSession} from './exoTitanSession';
@@ -83,10 +87,10 @@ function nearest(point:GeoPoint) {
 
 /** A trophy, a survey or a rescue must survive a closed tab. */
 /** A plant speaks with the voices the hunt already has. */
-const wildSound=({type,id}:SnareCue):ExoHuntEvent[]=>type==='tell'?[{type:'tell',id,tick:0}]:type==='strike'?[{type:'charge',id,tick:0}]:
-  type==='wound'?[{type:'wound',id,weapon:'blade',hp:1,damage:1,weak:false,tick:0}]:[];
-const titanSound=({type,id}:TitanCue):ExoHuntEvent[]=>type==='tell'||type==='warn'?[{type:'tell',id,tick:0}]:type==='rage'||type==='rise'?[{type:'charge',id,tick:0}]:
-  type==='shake'?[{type:'charge',id,tick:0}]:type==='wound'||type==='knot'||type==='stab'?[{type:'wound',id,weapon:'blade',hp:1,damage:1,weak:type==='knot'||type==='stab',tick:0}]:[];
+/** A blade still sounds as a blade, whatever it cuts. */
+const struck=({type,id}:SnareCue|TitanCue):ExoHuntEvent[]=>type==='wound'||type==='knot'||type==='stab'?[{type:'wound',id,weapon:'blade',hp:1,damage:1,weak:type!=='wound',tick:0}]:[];
+/** Beasts speak with their own voice: see `creatures`. */
+const spoken=new Set(['alert','tell','feint','charge','fall']);
 /** The law of a city borrows the same voices. */
 const citySound=({type,id}:CityCue):ExoHuntEvent[]=>type==='tell'||type==='seen'||type==='alert'?[{type:'tell',id,tick:0}]:type==='machine'||type==='near'?[{type:'charge',id,tick:0}]:
   type==='wound'||type==='silent'||type==='fall'?[{type:'wound',id,weapon:'blade',hp:1,damage:1,weak:type!=='wound',tick:0}]:[];
@@ -1314,6 +1318,7 @@ export class Expedition {
         if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();planetStreets.close();}
         if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
         const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)}}:undefined;
+        if(hunted)this.hunting.follow(s.space!,hunted.events,dt);
         if(hunted?.events.some(keptAtOnce))void this.save();
         const moving=!!(controls.forward||controls.right||s.auto&&s.phase==='foot');
         if(this.audible&&this.active&&!this.solarOpen&&!frame){
@@ -1321,7 +1326,13 @@ export class Expedition {
           this.sound.duel(this.duels.drain());
           const giants=this.titans.drain();
           if(giants.some(c=>c.type==='step'||c.type==='impact'||c.type==='down'))this.sound.tread();
-          if(hunted)this.sound.hunt([...hunted.events,...this.wild.drain().flatMap(wildSound),...giants.flatMap(titanSound),...this.cities.drain().flatMap(citySound)],s.space!.exo!,this.hunting.hunt.cloaked,dt);
+          if(hunted){
+            const e=s.space!.exo!,roots=this.wild.drain(),radius=exoHuntBody(exoWorldOf(s.space)!)?.radius,{wild}=hunted;
+            this.sound.hunt([...hunted.events.filter(v=>!spoken.has(v.type)),...roots.flatMap(struck),...giants.flatMap(struck),...this.cities.drain().flatMap(citySound)],e,this.hunting.hunt.cloaked,dt);
+            if(radius&&e.onFoot)this.sound.creatures([...creatureSounds(this.hunting.monsters.cues,e.heading),...giantSounds([...roots,...giants],[
+              ...wild.snares.map(n=>({id:n.site.id,at:n.at,size:n.site.size,seed:n.site.seed,timbre:snareTimbre((lineage(n.site.lineage) as Snare).attack)})),
+              ...wild.titans.states.map(n=>({id:n.site.id,at:n.at,size:n.site.size,seed:n.site.seed,timbre:titanTimbre(titanOf(n.site).plan)}))],e,radius)]);
+          }
         }
         if(this.solarOpen) this.solar!.render(dt,this.date);
         else if(this.active&&s.phase==='space'){

@@ -45,6 +45,14 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   page.on('console',m=>{if(m.type()==='error')errors.push(name+' · '+m.text().slice(0,300));});
   // Hold the game on the exact frame that a selector first matches.
   await page.addInitScript(()=>{
+    // Counts the sounds that start, and reads the level that reaches the speakers.
+    let voices=0,peak=0;const start=AudioScheduledSourceNode.prototype.start,connect=AudioNode.prototype.connect;
+    AudioScheduledSourceNode.prototype.start=function(...a){voices++;return start.apply(this,a);};
+    AudioNode.prototype.connect=function(to,...a){
+      if(to instanceof AudioDestinationNode){const ear=this.context.createAnalyser(),b=new Float32Array(ear.fftSize);connect.call(this,ear);setInterval(()=>{ear.getFloatTimeDomainData(b);for(const x of b)peak=Math.max(peak,Math.abs(x));},20);}
+      return connect.call(this,to,...a);
+    };
+    window.speeSound=()=>({voices,peak});
     const raf=window.requestAnimationFrame.bind(window),queue=[];let held=false,until=null,real=0,game=0;
     // Software WebGL may draw five frames a second. The game never sees a step above
     // 50 ms, so a slow machine plays in slow motion instead of skipping gestures.
@@ -247,6 +255,18 @@ const scenes={
     await g.shot('194-garde'+tag);await g.go();
     await g.at('[data-hunt-riposte]','195-paree'+tag);
     assert.equal((await g.hud()).huntHealth,'100');
+    await g.context.close();
+  },
+  /** A fight seen from the mask, sound on: gestures, dust, and what really leaves the mixer. */
+  async monstres(){
+    const g=await open('monstres'),{page}=g;
+    await g.start({...home,third:false,animals:[stalker(11)],surveyed:['stalker'],hunt:{health:100,kits:1}});
+    const mute=page.getByRole('button',{name:/son/i}).first();await mute.click();
+    const count=()=>page.evaluate(()=>window.speeSound());
+    await g.meet('tell','220-annonce');const told=await count();assert.ok(told.voices>4,'annonce muette '+JSON.stringify(told));await g.go();
+    await g.at('[data-mode=charge]','221-charge');await g.pause(180);await g.shot('222-charge-lancee');
+    await g.at('[data-mode=recover]','223-coup-porte');await g.pause(90);await g.shot('223-coup');await g.pause(500);await g.shot('224-essouffle');
+    const all=await count();console.log('sons',JSON.stringify({told,all}));assert.ok(all.voices>told.voices);assert.ok(all.peak>.02&&all.peak<1,'niveau '+all.peak);
     await g.context.close();
   },
   async rivale(){
