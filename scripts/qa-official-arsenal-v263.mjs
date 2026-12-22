@@ -149,7 +149,14 @@ try {
     context = await browser.newContext({ viewport: { width: 1340, height: 980 }, deviceScaleFactor: 1,
       storageState: previousStorage });
     const after = storageProof(await context.storageState());
-    assert.equal(after, before, "a fresh browser preserves every localStorage/cookie value exactly");
+    if (after !== before) {
+      // The two proofs weigh hundreds of kilobytes: name the values that differ, the truncated strings hide them.
+      const values = proof => new Map(JSON.parse(proof).origins.flatMap(entry => entry.localStorage.map(row => [entry.origin + " " + row.name, row.value])));
+      const was = values(before), is = values(after);
+      const differences = [...new Set([...was.keys(), ...is.keys()])].filter(name => was.get(name) !== is.get(name))
+        .map(name => `${name}: ${was.get(name)?.length ?? "absent"} -> ${is.get(name)?.length ?? "absent"} characters`);
+      assert.fail(`a fresh browser preserves every localStorage/cookie value exactly; ${was.size} -> ${is.size} values; ${differences.join("; ") || "cookies or origins differ"}`);
+    }
     storageTransfers.push({ scenario, sourceSha256: sha(before), restoredSha256: sha(after),
       origins: previousStorage.origins.length, keys: previousStorage.origins.reduce((sum, row) => sum + row.localStorage.length, 0) });
     page = await context.newPage();
