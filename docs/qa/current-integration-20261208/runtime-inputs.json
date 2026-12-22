@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9628,
-  "bytes": 3664528937,
+  "bytes": 3664529025,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -42425,8 +42425,8 @@
     },
     {
       "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
-      "bytes": 42945,
-      "sha256": "7b0f36e906051a2190f93139a8ad6da43199b4d6615b3ef42f53fe98ffb24263"
+      "bytes": 43033,
+      "sha256": "fd5a79c58c81367a661cefd85b39bf503ab382ad50410038bbe78ce02d6583a1"
     },
     {
       "path": "scripts/qa-hunt-mechanics-browser-v112.mjs",
