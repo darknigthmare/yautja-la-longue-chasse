@@ -26,6 +26,7 @@ import type { SoloV68Campaign } from "./systems/campaignSoloV68";
 import type { SoloV69Campaign } from "./systems/campaignSoloV69";
 import type { SoloV70Campaign } from "./systems/campaignSoloV70";
 import type { SoloV90Campaign } from "./systems/campaignSoloV90";
+import type { HunterSpeeder } from "./systems/hunterSpeeder";
 import type { HomeworldRegionStateV68 } from "./systems/homeworldRegionsV68";
 import type { HomeworldPassageStateV67 } from "./systems/homeworldPassageV67";
 import type { GameReserveV66State } from "./systems/gameReserveV66";
@@ -965,6 +966,7 @@ export interface SaveGame {
   eliteRecognitionV174?: import("./systems/eliteRecognitionV174").EliteRecognitionV174 | null;
   quatzaRij?: import("./systems/quatzaRij").QuatzaRijCampaign | null;
   homeworldRegionV68?: HomeworldRegionStateV68 | null;
+  parkedSpeeder?: HunterSpeeder | null;
   /** Physical city/biome connector; separate from expedition evidence. */
   homeworldPassageV67?: HomeworldPassageStateV67 | null;
   gameReserveV66?: GameReserveV66State | null;

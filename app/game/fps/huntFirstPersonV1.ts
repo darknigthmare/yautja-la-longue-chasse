@@ -1,4 +1,5 @@
 import { drawHuntGroundV1 } from "./huntGroundV1.ts";
+import { drawFpsImmersionMeterV1 } from "./fpsImmersionV1.ts";
 import { drawHuntFpsLedgeV1, drawHuntFpsPlatformShadowV1, shadeHuntFpsPlatformV1, type HuntFpsReliefV1 } from "./huntPassageReliefV1.ts";
 import type { HuntCustomMaterialsV1 } from "../systems/huntCustomLevelV1.ts";
 import type { FpsHandsFrameV1 } from "./fpsHandsV1.ts";
@@ -394,7 +395,8 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
     frame.alerts.forEach((alert, index) => context.fillText(alert, w / 2, top + index * gap, w - pad * 3));
     noticesBottom = top - alertFont + gap * frame.alerts.length + 6;
   }
-  if (frame.ritual) {
+  if (frame.hands?.immersion) drawFpsImmersionMeterV1(context, frame.hands.immersion, noticesBottom);
+  else if (frame.ritual) {
     const boxWidth = Math.min(w * .7, 420), x = (w - boxWidth) / 2, y = Math.max(h * .22, noticesBottom + font * 1.8 + 4);
     context.fillStyle = '#09140fe8'; context.fillRect(x - 12, y - font * 1.8, boxWidth + 24, font * 4.1);
     context.textAlign = 'center'; context.fillStyle = '#e9d8ae'; context.fillText(frame.ritual.label, w / 2, y - font * .4);

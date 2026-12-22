@@ -1,0 +1,11 @@
+.vehicle,.quay,.ford{position:absolute;pointer-events:none}
+.vehicle{width:240px;height:170px;transform:translate(-50%,-100%)}
+.quay{z-index:2}
+.quay::before{content:"";position:absolute;inset:-56px -134px;border:3px solid #d5bc83ba;border-radius:48%;box-shadow:0 0 0 8px #12211b99,inset 0 0 35px #06120fe6;background:#16332daa}
+.quay>span:last-child{position:absolute;top:43px;transform:translateX(-50%);white-space:nowrap;font-size:15px;letter-spacing:.08em;text-transform:uppercase;background:#0a1a1af2;border-top:2px solid #e6ca8e;padding:5px 12px;color:#ffdf9a}
+.ford{z-index:1;overflow:hidden;background:linear-gradient(180deg,#0d3d38e6,#377a6ee0 38%,#104e4cee 80%,#78dfcfaa);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);box-shadow:inset 0 12px 30px #052b25}
+.ripples{position:absolute;inset:0;background:repeating-radial-gradient(ellipse 180px 22px at 48% 55%,transparent 0 19px,#b8ffeba1 22px,transparent 25px 56px);opacity:.36}
+.lane{position:absolute;width:380px;color:#b0ffef;font-weight:800;font-size:32px;text-align:center;transform:translate(-50%,-50%);border-block:3px dashed #baefe480;background:#90ffe426}
+.readout{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+.readout strong{font-size:clamp(21px,3vw,34px);line-height:1;color:#92e7cc;white-space:nowrap}
+.readout small{font-size:12px}

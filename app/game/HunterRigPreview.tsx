@@ -109,6 +109,7 @@ import {
   type HunterRigBoneId,
   type HunterRigFacing,
   type HunterRigFrame,
+  type HunterRigInput,
   type HunterRigPose,
 } from "./hunterRig";
 
@@ -153,6 +154,7 @@ export interface HunterRigPreviewProps {
   aiming?: boolean;
   trophyCarried?: boolean;
   pose?: HunterRigPose;
+  jointRotations?: HunterRigInput["jointRotations"];
   phase?: number;
   facing?: HunterRigFacing;
   speed?: number;
@@ -471,6 +473,7 @@ export function HunterRigPreview({
   aiming = false,
   trophyCarried = false,
   pose = "idle",
+  jointRotations,
   phase = 0,
   facing = 1,
   speed = 0,
@@ -690,6 +693,7 @@ export function HunterRigPreview({
   };
   let frame = rigFrame ?? solveHunterRig({
     pose,
+    jointRotations,
     phase,
     facing,
     speed,

@@ -14,7 +14,7 @@ export interface IslesFpsPlasmaTargetingInputV1 {
   readonly origin:IslesFpsPlasmaPointV1; readonly aimPoint:IslesFpsPlasmaPointV1;
   /** Only the body actually intersected by the FPS ray can enter acquisition. */
   readonly targetId:string|null; readonly targets:readonly IslesFpsPlasmaTargetV1[];
-  readonly maximumRange:number; readonly deltaSeconds:number;
+  readonly maximumRange:number; readonly deltaSeconds:number; readonly stabilized?:boolean;
   readonly clear:(from:IslesFpsPlasmaPointV1,to:IslesFpsPlasmaPointV1)=>boolean;
 }
 const finitePoint=(point:IslesFpsPlasmaPointV1)=>!!point&&[point.x,point.y,point.z].every(Number.isFinite);
@@ -49,7 +49,7 @@ export function stepIslesFpsPlasmaLockV1(previous:IslesFpsPlasmaLockV1|null,
   const retained=previous?.targetId===target.id&&Number.isFinite(previous.progress)&&previous.progress>=0&&previous.progress<=1
     ?{targetId:target.id,point:center,progress:previous.progress}:null;
   const lock=stepHuntPlasmaLock(retained,{origin:{x:0,y:0},aimPoint:{x:length*px,y:0},
-    maximumRange:input.maximumRange*px,deltaSeconds:Number.isFinite(input.deltaSeconds)?Math.max(0,input.deltaSeconds):0,
+    maximumRange:input.maximumRange*px,deltaSeconds:Number.isFinite(input.deltaSeconds)?Math.max(0,input.deltaSeconds)*(input.stabilized?1.4:1):0,
     targets:[{id:target.id,x:center.x-diameter/2,y:center.y-diameter*.42,width:diameter,height:diameter,active:true,alive:true}],
     isBlocked:(from,to)=>!input.clear(fromNative(from),fromNative(to))});
   return lock?{targetId:lock.targetId,point,progress:lock.progress}:null;
