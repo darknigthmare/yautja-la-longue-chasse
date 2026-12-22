@@ -19765,6 +19765,7 @@ function beginBoardingReturnV13(state: GameState, request: BoardingNativeReturnR
 
 function boardingNativeCommitKeyV13(escape: BoardingEscapeStateV2): string {
   return `${escape.sabotageArmed}|${escape.reactorDisarmedV5 === true}|${escape.hatchSealed}|` +
+    `${escape.cargoLogV19?.copiedAt ?? ""}|` +
     `${escape.sealedBreaches.join(",")}|` +
     `${escape.crewV6?.map(actor => `${actor.id}:${actor.status}`).join(",")}|` +
     `${escape.captivesV10?.map(actor => `${actor.id}:${actor.status}`).join(",")}`;

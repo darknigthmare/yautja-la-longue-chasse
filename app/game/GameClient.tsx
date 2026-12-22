@@ -219,7 +219,7 @@ import { inspectSpaceRoutesV159 } from './systems/spaceRoutesV159';
 import { pendingSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, spaceRescueContactBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import { actSpaceHullDockServiceR1D, type SpaceHullDockActionR1D } from './systems/spaceHullDockServiceR1D';
 import { spaceRescueCrewProofR1E } from './systems/spaceRescueCrewProofR1E';
-import { activeSpaceRescuePresenceR1EF, currentSpaceRescueMissionR1EF } from './systems/spaceRescuePresenceR1EF';
+import { activeSpaceRescuePresenceR1EF, currentSpaceRescueMissionR1EF, rescueRankChangeRefusalR1EF } from './systems/spaceRescuePresenceR1EF';
 import { rescueInterventionClearForDepartureR1EF, rescueSortieReturnRequiredR1EB } from './systems/spaceRescueSortieR1EB';
 import { spaceRescueClanVisitRefusalR1E } from './systems/spaceRescueContinuityR1E';
 import { spaceRescuePlayerPresenceR1EE, spaceRescueCampaignArrivalR1EE, spaceRescuePlayerEntryRefusalR1EE } from './systems/spaceRescuePresenceR1EE';
@@ -2888,6 +2888,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (current.planetaryExpeditionsV1?.active || planetaryWriteStateRefV1.current.pending) return false;
+    if (current.spaceRoutesV159?.trip?.distressR1C && update.profile && update.profile.rankId !== current.profile.rankId) {
+      const refusal = rescueRankChangeRefusalR1EF(current, current.profile.rankId, update.profile.rankId);
+      if (refusal) { setToast(refusal); return false; }
+    }
     if (current.amengiCampaignV1?.activeRun && update.amengiCampaignV1 === undefined) {
       setToast("Termine le parcours Amengi engagé avant de modifier les activités de ta campagne."); return false;
     }
@@ -4112,6 +4116,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const refused = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: current.spaceRoutesV159 ?? null, message });
     if (current.planetaryExpeditionsV1?.active || planetaryWriteStateRefV1.current.pending)
       return refused('La reconnaissance engagée conserve le vaisseau : reprends-la et confirme son retour.');
+    if ((action.kind === 'engage' || action.kind === 'w3-engage') && current.mountRidesV156?.active)
+      return refused('Reviens au sas et descends de ta monture avant de prendre une route spatiale.');
     const fingerprint=temporalWarningFingerprintV1(current);
     // A previous confirmation belongs to one precise owner, roster, mission
     // history and journey. A new save/reload/rank invalidates it.

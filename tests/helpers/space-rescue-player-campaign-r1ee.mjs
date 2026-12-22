@@ -85,6 +85,7 @@ export function createRescuePlayerJourneyR1EE(qa, {hullLeft = 0, kitCount = 0, c
     save = take(save, {kind:'rescue-homing', command:'band', direction:1});
   for (const command of ['scan', 'transmit', 'request-clan'])
     save = take(save, {kind:'rescue-homing', command});
+  const acknowledged = save;
   let prepared = null;
   for (const command of ['reserve', 'configure-pilot', 'launch']) {
     save = take(save, order(command));
@@ -124,7 +125,7 @@ export function createRescuePlayerJourneyR1EE(qa, {hullLeft = 0, kitCount = 0, c
   save = take(save, order('player-reception-step', {observation:observe('reception', 1)}));
   const reception1 = save;
   save = take(save, order('player-reception-step', {observation:observe('reception', 2)}));
-  return {base, prepared, open, transfer, inbound, atClan, reception1, received:save,
+  return {base, acknowledged, prepared, open, transfer, inbound, atClan, reception1, received:save,
     snapshots, read, propose, order, observe, enter, ship};
 }
 
