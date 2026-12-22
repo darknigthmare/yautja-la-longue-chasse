@@ -188,7 +188,7 @@ import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, recordIsl
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type IslesViewEntityV1} from "./isles/islesSceneV1";
 import {islesFirstPersonMoveV1,islesFirstPersonRayV1} from "./isles/islesFirstPersonV1";
-import {aimIslesFpsV1,createIslesFpsControlV1,islesFpsAimViewV1,islesFpsStickLookV1,islesFpsViewV1,lookIslesFpsV1,releaseMovedIslesPostV1,selectIslesPresentationV1,type IslesPresentationV1} from "./isles/islesFpsControlsV1";
+import {aimIslesFpsV1,createIslesFpsControlV1,islesFpsAimViewV1,islesFpsStickLookV1,islesFpsEyeHeightV1,islesFpsViewV1,lookIslesFpsV1,releaseMovedIslesPostV1,selectIslesPresentationV1,type IslesPresentationV1} from "./isles/islesFpsControlsV1";
 import {drawFpsHandsV1,fpsHandsAssetPathsV1,resolveFpsHandsLayoutV1,projectFpsHandsPointV1,type FpsHandsFrameV1} from "./fps/fpsHandsV1";
 import {drawFpsImmersionMeterV1,fpsImmersionV1} from "./fps/fpsImmersionV1";
 import {drawFpsRiteHandsV1} from "./fps/fpsRiteHandsV1";
@@ -3408,7 +3408,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const fpsActive=fpsControl.mode!=="isometric",fpsTargets=weaponTargets().filter(t=>!match||thermal||!match.humans.some(h=>h.id===t.id&&reverseHumanConcealedV1(match,map,rules,h)));
       // The eye and the bodies are drawn on the soft ground: each target is tested where it is seen from the eye.
       const fpsFeet=fpsControl.post??actor,fpsEyeLift=fpsActive?scene.standingLift(fpsFeet.x,fpsFeet.y,fpsFeet.z):0;
-      fpsAim=fpsActive?aimIslesFpsV1(fpsFeet,islesFpsAimViewV1(fpsControl,movement.bodyHeight*.85),fpsTargets.map(t=>({...t,y:t.y+scene.standingLift(t.x,t.y,t.z)-fpsEyeLift})),
+      fpsAim=fpsActive?aimIslesFpsV1(fpsFeet,islesFpsAimViewV1(fpsControl,islesFpsEyeHeightV1(movement.bodyHeight,actor.diveDepth)),fpsTargets.map(t=>({...t,y:t.y+scene.standingLift(t.x,t.y,t.z)-fpsEyeLift})),
         (a,b)=>lineOfSightFreeV1(map,a,b,freeRules.perception.bushCover)):null;
       aimTarget=fpsActive?fpsTargets.find(t=>t.id===fpsAim?.targetId):aiming&&maskWorn?weaponTargets().filter(t=>Math.hypot(t.x-actor.x,t.z-actor.z)<35&&((t.x-actor.x)*Math.sin(actor.facing)+(t.z-actor.z)*Math.cos(actor.facing)>0)&&eyeClear(actor,t)&&(!match||thermal||!match.humans.some(h=>h.id===t.id&&reverseHumanConcealedV1(match,map,rules,h))))
         .sort((a,b)=>Math.hypot(a.x-actor.x,a.y-actor.y,a.z-actor.z)-Math.hypot(b.x-actor.x,b.y-actor.y,b.z-actor.z))[0]:undefined;
@@ -3431,7 +3431,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const selectedWeapon=hunter.loadout.weaponIds[first&&once("KeyU")&&!actionLocked?(equipment.selected===0?1:0):equipment.selected],selectedModel=equipment.modelProfiles?.[selectedWeapon];
       const lockAttack=selectedModel?resolveWeaponModelAttack(selectedWeapon,equipment.weapons[selectedWeapon],equipment.chargeSeconds,selectedModel.modelId)
         :resolveHunterWeaponAttack(selectedWeapon,equipment.weapons[selectedWeapon],equipment.chargeSeconds);
-      const eye={x:(fpsControl.post??actor).x,y:(fpsControl.post??actor).y+movement.bodyHeight*.85,z:(fpsControl.post??actor).z};
+      const eye={x:(fpsControl.post??actor).x,y:(fpsControl.post??actor).y+islesFpsEyeHeightV1(movement.bodyHeight,actor.diveDepth),z:(fpsControl.post??actor).z};
       const plasmaBusy=equipment.healRemaining>0||equipment.melee.phase!=="idle"||equipment.melee.defensePhase!=="neutral"||
         first&&["KeyH","KeyE","KeyJ","KeyP","AltLeft","KeyU"].some(once);
       fpsPlasmaLock=fpsAim?stepIslesFpsPlasmaLockV1(fpsPlasmaLock,{enabled:fpsActive&&!gearInHand&&gear===undefined&&selectedWeapon==="plasma-caster"&&aiming&&maskWorn&&
@@ -6058,7 +6058,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         daylight: {hour: match ? (match.night ? 23 : 14) : free ? freeHuntClockV1(free, freeRules).hour : hourNow, weather: living?.weather?.type ?? (match?.rain ? "pluie" : match?.fog ? "brouillard" : "clair"),
           flash: !inside && !reducedMotion && living?.weather && islesLightningAtV1(living.weather, worldHour(), seed) ? suite?.settings.accessibility.effects.flashes ?? 1 : 0, still: reducedMotion}, quality: suiteQuality,
         yaw, zoomHalfHeight: zoomShown, entities: list, thermal, vision, night, nightFactor, seconds, infestationResin: infestationResinView,
-        firstPerson:fpsControl.mode==="isometric"?undefined:islesFpsViewV1(fpsControl,movement.bodyHeight*.85),
+        firstPerson:fpsControl.mode==="isometric"?undefined:islesFpsViewV1(fpsControl,islesFpsEyeHeightV1(movement.bodyHeight,actor.diveDepth)),
         // Below or inside: dark background, a lamp on the hunter, walls cut 4 m above his floor (islesSceneV1).
         underground: inside ? {kind: inside.kind, floor: heightAtV1(map, ...tileAtV1(map, actor.x, actor.z))} : null,
         underwater: inside ? null : (() => { const reading = diveReading(); return reading ? {depth: reading.depth, light: reading.light, visibility: reading.visibilityMeters} : null; })()});
@@ -6084,7 +6084,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           fpsReticle={x:firePixels.x*Math.max(1,canvas.clientWidth)/w,y:firePixels.y*Math.max(1,canvas.clientHeight)/h};
           fpsTargetingPose=resolveFpsTargetingPresentationV1({width:w,height:h,seconds,reticle,firePoint:shot&&!shot.visible?{x:NaN,y:NaN}:firePixels,
             worn:maskWorn,jammed,laserActive,plasmaLock});
-          const cameraRay=islesFirstPersonRayV1(fpsControl.post??actor,islesFpsViewV1(fpsControl,movement.bodyHeight*.85));
+          const cameraRay=islesFirstPersonRayV1(fpsControl.post??actor,islesFpsViewV1(fpsControl,islesFpsEyeHeightV1(movement.bodyHeight,actor.diveDepth)));
           const point=fpsFirePoint??fpsAim?.point,depth=point?(point.x-cameraRay.origin.x)*cameraRay.direction.x+(point.y-cameraRay.origin.y)*cameraRay.direction.y+(point.z-cameraRay.origin.z)*cameraRay.direction.z:80;
           fpsHands={...hands,aim:{x:firePixels.x/w,y:firePixels.y/h,depth,locked:!heldGear&&fpsPlasmaLock?.progress===1},targetingPose:fpsTargetingPose};
           fpsHands.gesture=observeFpsGripV1(equipment,fpsHands,health()<=0||equipment.melee.phase!=="idle"||
@@ -6168,7 +6168,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       // Browser QA hooks (scripts/qa-isles-browser-v1.mjs); absent for players.
       window.__islesV1 = {
         firstPerson:()=>({mode:fpsControl.mode,yaw:fpsControl.yaw,pitch:fpsControl.pitch,zoom:fpsControl.zoom,post:fpsControl.post?{...fpsControl.post}:null,
-          camera:{x:fpsControl.post?.x??actor.x,y:(fpsControl.post?.y??actor.y)+movement.bodyHeight*.85,z:fpsControl.post?.z??actor.z,yaw:islesFpsViewV1(fpsControl).yaw,pitch:islesFpsViewV1(fpsControl).pitch},
+          camera:{x:fpsControl.post?.x??actor.x,y:(fpsControl.post?.y??actor.y)+islesFpsEyeHeightV1(movement.bodyHeight,actor.diveDepth),z:fpsControl.post?.z??actor.z,yaw:islesFpsViewV1(fpsControl).yaw,pitch:islesFpsViewV1(fpsControl).pitch},
           reticle:fpsReticle?{...fpsReticle}:null,aimPoint:fpsAim?{...fpsAim.point}:null,targetId:fpsAim?.targetId??null,
           rayHit:fpsAim?.hit??null,laser:fpsHud?.laser?{...fpsHud.laser}:null,plasmaLock:fpsPlasmaLock?{...fpsPlasmaLock,point:{...fpsPlasmaLock.point}}:null,
           firePoint:fpsFirePoint?{...fpsFirePoint}:null,targetingPose:fpsTargetingPose?structuredClone(fpsTargetingPose):null,aimDistance:fpsHud?.aimDistance??null,

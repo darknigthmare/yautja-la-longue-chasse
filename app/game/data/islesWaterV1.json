@@ -1,0 +1,10 @@
+{
+ "version": 1,
+ "note": "ISLES-RENDU-C : l'eau, la lave et ce qui s'y voit. Rendu seulement : nage, gués, bateaux et marées gardent leurs règles. `map` : carte de profondeur autour du chasseur, `tiles` de côté, `rowsPerFrame` lignes relues par image, `recenterTiles` écart qui la recentre, `depthMeters` et `shoreMeters` plus grandes valeurs gardées. `swell` : hauteur de la houle en mètres par mètre par seconde de vent, entre `calm` et `storm`. `mesh` : anneaux et secteurs de la mer vue à hauteur d'œil, jusqu'à `radius` mètres. Couleurs en sRGB ; `absorb` : part de lumière perdue par mètre, rouge, vert, bleu.",
+ "map": {"tiles": 160, "rowsPerFrame": 6, "recenterTiles": 20, "depthMeters": 8, "shoreMeters": 16},
+ "swell": {"perWind": 0.012, "calm": 0.035, "storm": 0.24},
+ "mesh": {"rings": 56, "sectors": 72, "near": 0.6, "radius": 760},
+ "deep": "#0a3a58", "shallow": "#2f94a2", "still": "#4c5b38", "foam": "#e8f0ee",
+ "absorb": [0.5, 0.2, 0.13], "stillMurk": 5,
+ "lava": {"crust": "#120a08", "hot": "#ff3c08", "core": "#ffc861"}
+}

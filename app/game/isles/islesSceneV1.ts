@@ -49,6 +49,7 @@ import natureLook from "../data/islesFpsNatureV1.json";
 import {islesFpsLeafMaterialV1, islesFpsNatureGeometryV1, islesFpsNatureLeafyV1, type IslesFpsNatureShapeV1, type IslesFpsWindUniformsV1} from "./islesFpsNatureV1";
 import {createIslesFpsFallV1} from "./islesFpsFallV1";
 import freeHuntJson from "../data/islesFreeHuntV1.json";
+import {createIslesSeaMeshV1, createIslesWaterMapV1, islesSwellV1, ISLES_WATER_V1} from "./islesWaterV1";
 import {ISLES_DAYLIGHT_V1, islesDaylightEaseV1, islesDaylightWeatherV1, islesSunV1, type IslesDaylightFallV1, type IslesDaylightInputV1} from "./islesDaylightV1";
 import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
 import terrainLook from "../data/islesTerrainLookV1.json";
@@ -69,6 +70,8 @@ const ambientClock = freeHuntJson.clock;
 const LOD = ambientJson.lod as IslesLodRulesV1;
 /** Inland shallow water stands this far above the sea before it takes its own sheet, drawn this far over its bed (metres). */
 const POND_OVER_SEA = 0.5, POND_SHEET = 0.27;
+/** Height of the drawn sea at high water (metres). */
+const SEA_LEVEL_V1 = -0.06;
 /** Doors of the buildings (islesDoorsV1.ts). */
 const DOORS = terrainLook.doors as IslesDoorRulesV1;
 
@@ -533,6 +536,8 @@ uniform vec4 uIslesUnder; uniform float uIslesUnderCut; uniform vec3 uIslesUnder
 varying vec3 vIslesWorld; varying float vIslesCapTop;
 bool islesHidden() {
   if (uIslesCut.w < 0.5 || vIslesWorld.y <= uIslesFeet.y + uIslesCut.z) return false;
+  // A swimmer is low: neither the water nor the bed before him hides him.
+  if (uIslesUnder.x < 0.5 && vIslesWorld.y < 0.02) return false;
   vec3 v = vIslesWorld - (uIslesFeet + vec3(0.0, ${BODY_BELOW_CHEST_V1.toFixed(2)}, 0.0));
   float t = dot(v, uIslesToCam);
   float sx = dot(v, uIslesRight);
@@ -1124,9 +1129,18 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     (window as unknown as {__islesAntiTilingV1?: unknown}).__islesAntiTilingV1 = {set: (level: IslesAntiTilingLevelV1) => surfaces.setAntiTiling(level), state: () => surfaces.antiTiling()};
   // The water tiles are drawn flat at -1.5 m: a low tide never lowers the sea down to them.
   const SEA_DROP_MAX = 1.2;
-  const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), withCutaway(new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}), uniforms, false, false, false, false, {material: "water"}));
+  const sea = new Mesh<BufferGeometry, MeshLambertMaterial>(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), withCutaway(new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72, side: DoubleSide, forceSinglePass: true}), uniforms, false, false, false, false, {material: "water"}));
   surfaces.finish(sea.material, "water");
-  sea.rotation.x = -Math.PI / 2; sea.position.set(width / 2, -0.06, depth / 2); sea.receiveShadow = true;
+  // Story ISLES-RENDU-C: depth of the water around the hunter, and the sea at eye level, whose rings follow the swell.
+  const flatSea = sea.geometry, islesWater = createIslesWaterMapV1(t, (tx, tz) => {
+    const ground = groundOfV1(map, tx, tz);
+    if (tx < 0 || tz < 0 || tx >= map.width || tz >= map.depth) return ISLES_WATER_V1.map.depthMeters;
+    if (kindAtV1(map, tx, tz) === "ford" && ground.top > POND_OVER_SEA) return POND_SHEET;
+    return Math.max(0, SEA_LEVEL_V1 - ground.top);
+  });
+  let eyeSea: BufferGeometry | undefined, wadeX = 0, wadeZ = 0, wadeAt = -1, wade = 0;
+  sharedResources.own(islesWater.texture, "texture");
+  sea.rotation.x = -Math.PI / 2; sea.position.set(width / 2, SEA_LEVEL_V1, depth / 2); sea.receiveShadow = true;
   scene.add(sea); sharedResources.tree(scene);
   // Under the sea (state.underwater): specks drifting around the hunter (a few pixels whatever the zoom: the camera is orthographic) and shafts of light from the surface, both additive
   // and shown only while he dives; the fog and the clear colour take the tint of the water at his depth.
@@ -1137,17 +1151,18 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const speckGeometry = new BufferGeometry(); speckGeometry.setAttribute("position", new Float32BufferAttribute(new Float32Array(WATER_SPECKS * 3), 3));
   const speckPositions = speckGeometry.getAttribute("position").array as Float32Array;
   const speckMaterial = new PointsMaterial({color: "#d8efe6", size: 2.5, sizeAttenuation: false, transparent: true, opacity: 0.6, depthWrite: false, fog: false});
-  const specks = new Points(speckGeometry, speckMaterial); specks.frustumCulled = false; waterBox.add(specks);
-  // A shaft: a soft vertical band, brightest at the top, fading to nothing at its foot and along its two edges.
+  const specks = new Points(speckGeometry, speckMaterial); specks.frustumCulled = false; specks.renderOrder = 1; waterBox.add(specks);
+  // Drawn after the surface, which is opaque from below.
+  // A shaft: a soft vertical band, brightest under the surface, fading to nothing at its head, its foot and along its two edges.
   const shaftPixels = new Uint8Array(16 * 64 * 4);
   for (let v = 0; v < 64; v++) for (let u = 0; u < 16; u++) {
-    const across = Math.sin((u + 0.5) / 16 * Math.PI), down = Math.pow((v + 0.5) / 64, 1.6), i = (v * 16 + u) * 4;
+    const across = Math.sin((u + 0.5) / 16 * Math.PI), down = Math.pow((v + 0.5) / 64, 1.6) * Math.min(1, (63.5 - v) / 22), i = (v * 16 + u) * 4;
     shaftPixels[i] = 255; shaftPixels[i + 1] = 255; shaftPixels[i + 2] = 255; shaftPixels[i + 3] = Math.round(255 * across * across * down);
   }
   const shaftTexture = new DataTexture(shaftPixels, 16, 64, RGBAFormat); shaftTexture.magFilter = LinearFilter; shaftTexture.minFilter = LinearFilter; shaftTexture.needsUpdate = true;
   const shaftMaterial = new MeshBasicMaterial({color: "#cdeedd", map: shaftTexture, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, side: DoubleSide, fog: false});
   const shaftGeometry = new PlaneGeometry(1, 1); shaftGeometry.translate(0, -0.5, 0);
-  const shafts = Array.from({length: 7}, (_, i) => { const shaft = new Mesh(shaftGeometry, shaftMaterial); shaft.userData.seed = islesCellHashV1(i, 41, 7); waterBox.add(shaft); return shaft; });
+  const shafts = Array.from({length: 7}, (_, i) => { const shaft = new Mesh(shaftGeometry, shaftMaterial); shaft.userData.seed = islesCellHashV1(i, 41, 7); shaft.renderOrder = 1; waterBox.add(shaft); return shaft; });
   sharedResources.own(speckGeometry, "geometry"); sharedResources.own(speckMaterial, "material"); sharedResources.own(shaftGeometry, "geometry");
   sharedResources.own(shaftMaterial, "material"); sharedResources.own(shaftTexture, "texture");
   scene.add(waterBox);
@@ -2312,6 +2327,28 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     return air.clear;
   }
 
+  /** The water of this image (islesWaterV1): its map follows the hunter, the wind raises it, the rain and the hunter ring it. */
+  function applyWater(state: IslesViewStateV1, eyeLevel: boolean) {
+    const u = surfaces.water, still = !!state.daylight?.still;
+    islesWater.update(state.feet.x, state.feet.z);
+    u.uIslesShore.value = islesWater.texture; u.uIslesShoreFrame.value.copy(islesWater.frame);
+    u.uIslesFine.value = state.quality === "low" ? 0 : 1;
+    const rain = falling && surfaces.air.uIslesWet.value > 0.3 ? falling.amount : 0;
+    u.uIslesTide.value.set((still ? 0 : state.seconds) % 3600, islesSwellV1(air.wind), still ? 0 : rain, air.wind);
+    // Rings around the hunter who wades or swims, wider with his pace.
+    const dt = state.seconds - wadeAt, pace = dt > 0 && dt < 1 ? Math.hypot(state.feet.x - wadeX, state.feet.z - wadeZ) / dt : 0;
+    if (dt !== 0) {
+      const tile = [Math.floor(state.feet.x / t), Math.floor(state.feet.z / t)], wet = !state.underground && ["water", "ford"].includes(kindAtV1(map, tile[0], tile[1])) && state.feet.y < heightAtV1(map, tile[0], tile[1]) + 1.2;
+      wade += ((wet ? Math.min(1, 0.12 + pace * 0.22) : 0) - wade) * Math.min(1, Math.max(0, dt) * 3);
+      wadeX = state.feet.x; wadeZ = state.feet.z; wadeAt = state.seconds;
+    }
+    u.uIslesWake.value.set(state.feet.x, state.feet.z, still || state.underwater ? 0 : wade, sea.position.y);
+    if (eyeLevel && !eyeSea) eyeSea = sharedResources.own(createIslesSeaMeshV1(), "geometry");
+    sea.geometry = eyeLevel && eyeSea ? eyeSea : flatSea; sea.frustumCulled = !eyeLevel;
+    // At eye level the rings stay centred on the eye; two metres at a time, so that the crests do not crawl.
+    sea.position.x = eyeLevel ? Math.round(state.feet.x / 2) * 2 : state.target.x; sea.position.z = eyeLevel ? Math.round(state.feet.z / 2) * 2 : state.target.z;
+  }
+
   function render(state: IslesViewStateV1) {
     if(disposed)return;
     const firstPerson = state.firstPerson ? normalizeIslesFirstPersonV1(state.firstPerson) : null;
@@ -2381,7 +2418,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
     applyNature(!!firstPerson && !state.underground, activeView.position, air.wind, state.seconds, !!state.daylight?.still, state.quality ?? "medium");
-    sea.position.x = state.target.x; sea.position.z = state.target.z;
+    applyWater(state, !!firstPerson && plainSight);
 
     const seen = new Set<string>();
     const nativeOwners=new Map(state.entities.filter(entity=>entity.kind==="yautja").map(entity=>[entity.id,entity]));
@@ -2559,7 +2596,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         visible: Math.abs(v.x) <= 1.1 && Math.abs(v.y) <= 1.1 && v.z < 1 && (activeView !== firstPersonView || v.z >= -1)};
     },
     setCutaway(enabled) { cutEnabled = enabled; },
-    setSeaDrop(metres) { sea.position.y = -0.06 - Math.max(0, Math.min(SEA_DROP_MAX, metres)); },
+    setSeaDrop(metres) { sea.position.y = SEA_LEVEL_V1 - Math.max(0, Math.min(SEA_DROP_MAX, metres)); },
     setLod(enabled) { lodEnabled = enabled; },
     modelDimensions(id){return modelDimensions.get(id)??null;},
     stats() {
