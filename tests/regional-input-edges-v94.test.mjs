@@ -33,7 +33,9 @@ function fixture(kind) {
   const controller = { id: 'qa-pad', index: 0, connected: true, axes: [0, 0], buttons: Array.from({length:16},()=>({pressed:false})) };
   const inputs = [], published = [], motion = [], frames = new Map(); let nextId = 0;
   const interact = { current: false }, held = { current: new Set() }, touch = { current: new Set() };
-  const clear = () => { interact.current = false; held.current.clear(); touch.current.clear(); padState.current = createHomeworldGamepadState(); };
+  // The region loop also queues the Speeder's cargo control.
+  const cargo = { current: false }, padCargoHeld = { current: false };
+  const clear = () => { interact.current = cargo.current = padCargoHeld.current = false; held.current.clear(); touch.current.clear(); padState.current = createHomeworldGamepadState(); };
   const step = (value, input) => { inputs.push({ ...input }); return { ...value, tick: value.tick + 1 }; };
   const env = {
     createHomeworldGamepadState, stepHomeworldGamepad, homeworldYouthDirectionV74, regionId: 'ash-marches',
@@ -46,7 +48,7 @@ function fixture(kind) {
     latest: { current: { suspended: false, save: { settings: { controlBindings: {} } } } },
     readyRef: { current: true }, codexRef: { current: false },
     stateRef: current, current, pausedRef: paused, pauseRef: paused, pad: padState, gamepad: padState,
-    held, touch, interact, matchesControlAction: () => false,
+    held, touch, interact, cargo, padCargoHeld, matchesControlAction: () => false,
     canEnterHomeworldPassageV67: () => ({allowed:true}), canEnterHomeworldRegionV68: () => ({allowed:true}),
     stepHomeworldPassageV67: step, stepHomeworldRegionV68: step,
     homeworldRegionInteractionV68: () => null, bibleCulturalNearbyV86: () => false,
@@ -119,4 +121,17 @@ test('region: RAF publication copies the current motion before publishing its ma
     f.env.youthTravel.current.direction = 's';
     assert.equal(f.motion.at(-1).direction, 'nw', 'The rendered motion frame is a copy, not a mutable motor ref');
   } finally { f.cleanup(); }
+});
+
+test('region: a held cargo button transfers once, and only beside a Speeder crossing', () => {
+  const run = speeder => {
+    const f = fixture('region');
+    try {
+      Object.assign(f.env.current.current, speeder && { speeder: { cargo: null, trained: false } });
+      f.tick(1); f.controller.buttons[2].pressed = true; f.tick(51); f.tick(101);
+      return f.inputs.filter(input => input.cargo).length;
+    } finally { f.cleanup(); }
+  };
+  assert.equal(run(true), 1);
+  assert.equal(run(false), 0);
 });

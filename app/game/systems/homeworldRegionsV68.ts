@@ -1,4 +1,5 @@
 import residentNames from '../data/homeworldResidentNames.json';
+import { createSpeeder, driveSpeeder, handleCargo, nearSpeeder, speederAction, speederCentre, speederTravel, interactWithSpeeder, validSpeeder, type HunterSpeeder } from './hunterSpeeder';
 import type { SaveGame, HunterBodyMorphId, DreadStyleId } from '../types';
 import { canVisitHomeworldVillagesV69, type HomeworldAccessSaveV69 } from './homeworldAccessV69';
 import { HOMEWORLD_ACTOR, pointInHomeworldPolygon, stepHomeworldActorOnFloor, type HomeworldActor, type HomeworldVec2 } from './homeworldCity';
@@ -28,6 +29,8 @@ export interface HomeworldRegionStateV68 {
   fauna: { x: number; y: number; phase: 'quiet' | 'warning' | 'charge' | 'recovery' | 'retreated'; ticks: number; targetY: number; evaded: number; touches: number; touchedThisRecovery: boolean; hitThisCharge: boolean };
   pendingFieldEvent: RegionFieldEventV68 | null; eventReceipts: RegionFieldActionV68[];
   status: 'walking' | 'at-city';
+  speeder?: HunterSpeeder;
+  speederStartDistance?: number;
 }
 export interface RegionBuildingV68 {
   id: string; label: string; x: number; y: number; width: number; height: number;
@@ -246,18 +249,27 @@ export function isHomeworldRegionWalkableV68(id: HomeworldRegionIdV68, zone: Hom
     && (zone === 'passage' || regionCollisionV68(id, point, tick, visits) === null);
 }
 const actorAt = (point: HomeworldVec2, facing: -1 | 1 = 1): HomeworldActor => ({ ...point, vx: 0, vy: 0, grounded: true, facing });
-export function createHomeworldRegionV68(regionId: HomeworldRegionIdV68, runId = `${regionId}-journey`, startAtVillage = false, skiffArrivalW3S09?: HomeworldSkiffReceiptW3S09): HomeworldRegionStateV68 {
+export function createHomeworldRegionV68(regionId: HomeworldRegionIdV68, runId = `${regionId}-journey`, startAtVillage = false, skiffArrivalW3S09?: HomeworldSkiffReceiptW3S09, parked?: HunterSpeeder | null): HomeworldRegionStateV68 {
   const definition = HOMEWORLD_REGIONS_V68[regionId];
-  return { version: 1, regionId, runId, tick: 0, walked: 0, ...(skiffArrivalW3S09 ? { skiffArrivalW3S09 } : {}), zone: startAtVillage ? 'village' : 'passage', direction: 'outbound', actor: actorAt(startAtVillage ? { x: 520, y: 2800 } : definition.route[0]), routeVisited: startAtVillage ? definition.route.map((_, n) => n) : [0], villageEntered: startAtVillage, buildingId: null, visitedBuildings: [], greeted: [], traces: [], recovered: false, reported: false, evaded: 0, hazardArmed: false, observedTicks: 0, protectedPosts: [], fauna: { x: 7450, y: 1940, phase: 'quiet', ticks: 0, targetY: 1940, evaded: 0, touches: 0, touchedThisRecovery: false, hitThisCharge: false }, pendingFieldEvent: null, eventReceipts: [], status: 'walking' };
+  const machine = regionId === 'luminous-marshes' ? normalizeParkedSpeeder(parked) ?? createSpeeder(definition.route) : null;
+  const speeder = machine ? { speeder: machine, speederStartDistance: machine.distance } : {};
+  return { ...speeder, version: 1, regionId, runId, tick: 0, walked: 0, ...(skiffArrivalW3S09 ? { skiffArrivalW3S09 } : {}), zone: startAtVillage ? 'village' : 'passage', direction: 'outbound', actor: actorAt(startAtVillage ? { x: 520, y: 2800 } : definition.route[0]), routeVisited: startAtVillage ? definition.route.map((_, n) => n) : [0], villageEntered: startAtVillage, buildingId: null, visitedBuildings: [], greeted: [], traces: [], recovered: false, reported: false, evaded: 0, hazardArmed: false, observedTicks: 0, protectedPosts: [], fauna: { x: 7450, y: 1940, phase: 'quiet', ticks: 0, targetY: 1940, evaded: 0, touches: 0, touchedThisRecovery: false, hitThisCharge: false }, pendingFieldEvent: null, eventReceipts: [], status: 'walking' };
+}
+export function normalizeParkedSpeeder(value: unknown) {
+  return validSpeeder(value, HOMEWORLD_REGIONS_V68['luminous-marshes'].route) && !value.mounted ? structuredClone(value) : null;
 }
 export function regionHazardPhaseV68(tick: number) {
   const h = HOMEWORLD_REGION_HAZARD_V68, phase = tick % (h.warningTicks + h.activeTicks + h.calmTicks);
   return phase < h.warningTicks ? 'warning' : phase < h.warningTicks + h.activeTicks ? 'active' : 'calm';
 }
-export interface RegionInteractionV68 { kind: 'village' | 'city' | 'departure' | 'door' | 'exit-interior' | 'resident' | 'trace' | 'cache' | 'service' | 'fauna' | 'ward'; id: string; label: string }
+export interface RegionInteractionV68 { kind: 'speeder' | 'village' | 'city' | 'departure' | 'door' | 'exit-interior' | 'resident' | 'trace' | 'cache' | 'service' | 'fauna' | 'ward'; id: string; label: string }
 export function homeworldRegionInteractionV68(state: HomeworldRegionStateV68, visits: readonly RegionResidentVisitV68[] = []): RegionInteractionV68 | null {
   const a = state.actor, definition = HOMEWORLD_REGIONS_V68[state.regionId], near = (p: HomeworldVec2, d: number) => Math.hypot(a.x - p.x, a.y - p.y) <= d;
   if (state.zone === 'passage') {
+    if (state.speeder && nearSpeeder(state.speeder, a)) {
+      const label = speederAction(state.speeder);
+      return label ? { kind: 'speeder', id: state.speeder.briefed ? 'hunter-speeder' : 'briefing', label } : null;
+    }
     if (near(definition.route[0], 95) && (state.direction === 'outbound' || state.routeVisited.length === definition.route.length)) return { kind: 'city', id: 'city', label: 'Revenir à la cité' };
     if (state.direction === 'outbound' && state.routeVisited.length === definition.route.length && near(definition.route.at(-1)!, 95)) return { kind: 'village', id: 'village', label: `Entrer : ${definition.village}` };
     return null;
@@ -290,13 +302,34 @@ export function acknowledgeHomeworldRegionEventV68(state: HomeworldRegionStateV6
   if (!state.pendingFieldEvent) return state;
   return { ...state, pendingFieldEvent: null, eventReceipts: [...new Set([...state.eventReceipts, state.pendingFieldEvent.action])] };
 }
-export function stepHomeworldRegionV68(state: HomeworldRegionStateV68, input: { x?: number; y?: number; interact?: boolean } = {}, paused = false, visitsAt?: RegionVisitsAtV68): HomeworldRegionStateV68 {
+export function stepHomeworldRegionV68(state: HomeworldRegionStateV68, input: { x?: number; y?: number; interact?: boolean; cargo?: boolean } = {}, paused = false, visitsAt?: RegionVisitsAtV68): HomeworldRegionStateV68 {
   if (paused || state.pendingFieldEvent || state.status !== 'walking') return state;
   const visits = visitsAt?.(state);
   const next = structuredClone(state);
-  next.actor = stepHomeworldActorOnFloor(state.actor, { moveX: input.x ?? 0, climb: input.y ?? 0, jumpPressed: false }, 1 / 60, point => isHomeworldRegionWalkableV68(state.regionId, state.zone, point, state.tick, state.buildingId, visits), () => state.actor);
-  next.tick++; next.walked += Math.hypot(next.actor.x - state.actor.x, next.actor.y - state.actor.y);
   const definition = HOMEWORLD_REGIONS_V68[state.regionId];
+  const speeder = next.zone === 'passage' ? next.speeder : undefined;
+  next.tick++;
+  if (speeder && nearSpeeder(speeder, state.actor) && (input.interact || input.cargo && !speeder.mounted)) {
+    if (input.interact) interactWithSpeeder(speeder);
+    else handleCargo(speeder);
+    if (speeder.mounted) {
+      next.actor = actorAt({ x: speeder.x, y: speeder.y }, speeder.facing);
+    } else if (state.speeder?.mounted) {
+      // Prefer the foreground beside the saddle. On narrow bridges, keep the
+      // rider's feet inside the deck even when stopped against the railing.
+      const exit = { x: speeder.x + 82 * speeder.facing, y: speeder.y + 58 };
+      next.actor = actorAt(isHomeworldRegionWalkableV68(next.regionId, 'passage', exit, next.tick)
+        ? exit : { x: speeder.x, y: speederCentre(definition.route, speeder.x) }, speeder.facing);
+    } else {
+      next.actor.vx = next.actor.vy = 0;
+    }
+  } else if (speeder?.mounted) {
+    driveSpeeder(speeder, definition.route, input);
+    next.actor = actorAt({ x: speeder.x, y: speeder.y }, speeder.facing);
+  } else {
+    next.actor = stepHomeworldActorOnFloor(state.actor, { moveX: input.x ?? 0, climb: input.y ?? 0, jumpPressed: false }, 1 / 60, point => isHomeworldRegionWalkableV68(state.regionId, state.zone, point, state.tick, state.buildingId, visits), () => state.actor);
+    next.walked += Math.hypot(next.actor.x - state.actor.x, next.actor.y - state.actor.y);
+  }
   if (next.zone === 'passage') {
     const target = next.routeVisited.at(-1)! + (next.direction === 'outbound' ? 1 : -1);
     if (definition.route[target] && Math.hypot(next.actor.x - definition.route[target].x, next.actor.y - definition.route[target].y) < 175) next.routeVisited.push(target);
@@ -361,6 +394,9 @@ export function stepHomeworldRegionV68(state: HomeworldRegionStateV68, input: { 
 }
 export function regionInteractionDialogueV68(state: HomeworldRegionStateV68, interaction: RegionInteractionV68) {
   const d = HOMEWORLD_REGIONS_V68[state.regionId];
+  if (interaction.kind === 'speeder' && interaction.id === 'briefing') {
+    return 'Le Speeder suit la chaussée. Accélère vers la droite puis freine dès que le voyant le demande pour libérer la pleine puissance. Dans les gués, dirige-toi vers le haut ou le bas pour éviter les racines. Arrête-toi sur la terre ferme avant de descendre. Si tu veux aider le poste, charge le capteur avant de monter et rapporte le relevé du village.';
+  }
   if (interaction.kind === 'resident') {
     if (interaction.id === 'guide' && state.reported) return 'Le relevé est reçu. Les balises du territoire seront rétablies ; personne ne transforme cet engagement tenu en trophée de chasse.';
     return d.residents.find(n => n.id === interaction.id)?.greeting ?? '';
@@ -426,7 +462,17 @@ export function normalizeHomeworldRegionV68(value: unknown, reportAt?: Homeworld
     const event = normalizeRegionFieldEventV68(value.pendingFieldEvent, reportAt);
     if (!event || event.regionId !== id || event.runId !== value.runId || event.tick !== value.tick || event.walked !== value.walked || event.actor.x !== a.x || event.actor.y !== a.y || event.trailCount !== traces.length || event.evaded !== (event.action === 'challenge' ? f.evaded : value.evaded) || event.observedTicks !== value.observedTicks || event.touches !== f.touches || event.interventions !== (value.protectedPosts as string[]).length || event.action !== 'report' && receipts.includes(event.action)) return null;
   }
-  return structuredClone(value) as unknown as HomeworldRegionStateV68;
+  const result = structuredClone(value) as unknown as HomeworldRegionStateV68;
+  if (id === 'luminous-marshes') {
+    const s = value.speeder === undefined ? createSpeeder(definition.route) : value.speeder;
+    if (!validSpeeder(s, definition.route) || (s.mounted && (value.zone !== 'passage' || value.status !== 'walking'
+      || a.x !== s.x || a.y !== s.y || a.facing !== s.facing || a.vx !== 0 || a.vy !== 0))) return null;
+    const start = value.speederStartDistance ?? 0;
+    if (!finite(start) || start < 0 || start > s.distance) return null;
+    result.speederStartDistance = start;
+    result.speeder = structuredClone(s);
+  } else if (value.speeder !== undefined || value.speederStartDistance !== undefined) return null;
+  return result;
 }
 /** Save ownership is enforced by GameClient; this guard protects movement/evidence against stale callbacks. */
 export function canAdvanceHomeworldRegionV68(previous: unknown, next: unknown, reportAt?: HomeworldVec2 | null): boolean {
@@ -435,9 +481,14 @@ export function canAdvanceHomeworldRegionV68(previous: unknown, next: unknown, r
   const a = normalizeHomeworldRegionV68(previous); if (!a || a.regionId !== b.regionId || a.runId !== b.runId || b.tick < a.tick || b.walked < a.walked || a.recovered && !b.recovered || a.reported && !b.reported || b.evaded < a.evaded || b.traces.length < a.traces.length || a.greeted.some(n => !b.greeted.includes(n)) || a.visitedBuildings.some(n => !b.visitedBuildings.includes(n)) || a.eventReceipts.some(n => !b.eventReceipts.includes(n))) return false;
   if (JSON.stringify(a.skiffArrivalW3S09) !== JSON.stringify(b.skiffArrivalW3S09)) return false;
   if (a.status === 'at-city') return JSON.stringify(a) === JSON.stringify(b);
-  const maximum = (b.tick - a.tick) * HOMEWORLD_ACTOR.walkSpeed / 60 + .1;
+  const elapsed = b.tick - a.tick;
+  const travel = a.speeder && b.speeder ? speederTravel(a.speeder, b.speeder, elapsed) : { ticks: 0, distance: 0 };
+  if (a.speederStartDistance !== b.speederStartDistance || !travel || (travel.distance && (a.zone !== 'passage' || b.zone !== 'passage'))) return false;
+  if (a.speeder && b.speeder && (a.speeder.cargo !== b.speeder.cargo || !a.speeder.briefed && b.speeder.briefed)
+    && (b.zone !== 'passage' || !nearSpeeder(b.speeder, b.actor))) return false;
+  const maximum = (elapsed - travel.ticks) * HOMEWORLD_ACTOR.walkSpeed / 60 + .1;
   if (b.walked - a.walked > maximum || b.evaded - a.evaded > Math.ceil((b.tick - a.tick) / 360)) return false;
-  if (a.zone === b.zone && a.buildingId === b.buildingId && a.direction === b.direction && Math.hypot(b.actor.x - a.actor.x, b.actor.y - a.actor.y) > maximum) return false;
+  if (a.zone === b.zone && a.buildingId === b.buildingId && a.direction === b.direction && Math.hypot(b.actor.x - a.actor.x, b.actor.y - a.actor.y) > maximum + travel.distance) return false;
   if (a.zone !== b.zone || a.buildingId !== b.buildingId || a.direction !== b.direction) {
     // Handoffs have authored thresholds, never arbitrary spawn coordinates.
     if (a.zone === 'passage' && b.zone === 'village') { if (b.direction !== 'outbound' || b.actor.x !== 520 || b.actor.y !== 2800 || !b.villageEntered || b.routeVisited.length !== HOMEWORLD_REGIONS_V68[b.regionId].route.length) return false; }
