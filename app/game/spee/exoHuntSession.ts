@@ -1,5 +1,7 @@
 import tuning from './data/exoHuntTuning.json';
-import {rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerrain';
+import {makeTerrain, rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerrain';
+import {stream as streamTuning} from './data/exoIdentity.json';
+import {inStream} from './exoNaturalist';
 import {seedOf} from './starCatalog';
 import {exoHuntBody, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
 import {
@@ -75,6 +77,8 @@ export class ExoHuntSession {
   turn: readonly ExoHuntEvent[] = [];
   /** What the weather lets through where the hunter stands. */
   air: SenseAir = clearAir;
+  /** The hunter walks in a river. */
+  wading = false;
   private harm: {id: string; damage: number}[] = [];
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
@@ -156,6 +160,9 @@ export class ExoHuntSession {
     const world = exoWorldOf(log);
     this.watch(log, world);
     this.air = world && log.exo ? senseAir(exoWeather(exoHuntBody(world)!, log.exo, log.interstellar!.time)) : clearAir;
+    this.wading = !!world && !!log.exo?.onFoot && !log.exo.underground && inStream(log.exo, makeTerrain(exoHuntBody(world)!), 1);
+    // Running water carries the scent away, and drowns the prints.
+    if (this.wading) this.air = {...this.air, scent: Math.min(this.air.scent, streamTuning.scent), marks: Math.min(this.air.marks, streamTuning.scent)};
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
       wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm, air: this.air, perched};
     this.action = undefined;

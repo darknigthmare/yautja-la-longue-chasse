@@ -1,4 +1,5 @@
 import relief from './data/exoRelief.json';
+import {stream as water} from './data/exoIdentity.json';
 import {disturbBiosphere,stepBiosphere,type ResidentControl} from './biosphere';
 import {clearOfGalleries,excavateGallery,validFloor,validGalleries} from './exoGalleries';
 import {GALLERY_WIDTH} from './gallery';
@@ -174,6 +175,8 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
     // Beyond a steep slope the hunter climbs with hands and claws, sprint or not.
     const rise=(trial.height-e.floor)/ds,{walkSlope,upFactor,downFactor}=relief.climb;
     e.motion*=ds/Math.hypot(ds,trial.height-e.floor)*(trial.underground?1:rise>walkSlope?upFactor:rise<-walkSlope?downFactor:1);
+    const at=mul(surfaceFrame(e).up,b.radius);
+    if(!trial.underground&&Math.abs(terrain.stream(at.x,at.y,at.z))<1)e.motion*=water.wade;
     next=travel(e,bearing,e.motion*dt,radius);
     const step=terrain.step(e,next,e.underground);
     if(!step.allowed||e.ship&&rangeTo(next,e.ship,b.radius).distance<6){e.motion=0;return;}

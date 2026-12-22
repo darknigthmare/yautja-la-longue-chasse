@@ -2,6 +2,7 @@ import data from './data/exoLineages.json';
 import giants from './data/exoTitans.json';
 import {spatialHash} from './exoTerrain';
 import {seedOf} from './starCatalog';
+import {blend, hex, identityOf, identityTuning, type Identity} from './exoIdentity';
 import type {ExoWorld, Niche} from './exoBestiary';
 
 /** The living catalogue. A lineage is one kind of being: a body plan, its features, its colours.
@@ -131,19 +132,32 @@ export type Ecology = {
   /** Most worlds, never all of them, carry one or two kinds of colossus. */
   titans: Titan[];
 };
+const {coat, province} = identityTuning;
+/** The same kind, as this world grew it: other branches on the same trunk, other colours on the same body.
+ * Its name, its size and its habits never move. */
+function adapt<L extends Lineage>(l: L, i: Identity): L {
+  const [soil, crest, , leaf, bloom] = i.tones[1], [a, b, c] = l.hues.map(h => parseInt(h.slice(1), 16)), plant = l.kingdom === 'plant' || l.kingdom === 'snare';
+  const own = plant ? coat.leaf : coat.skin, home = plant ? leaf : l.seed & 1 ? blend(soil, crest, .45) : blend(leaf, soil, .4);
+  const hues: Lineage['hues'] = [hex(blend(a, home, own)), hex(blend(b, plant ? blend(leaf, bloom, .3) : crest, plant ? own * .7 : coat.second)), hex(blend(c, bloom, coat.accent))];
+  if (l.kingdom !== 'plant') return {...l, hues};
+  const looks = i.looks ?? (i.plants.glow ? [11] : undefined), pick = spatialHash(l.seed, i.seed & 0xffff, 3, seedOf('spee-graft-v1'));
+  return {...l, hues, seed: Math.floor(pick * 1e6) + 1, look: looks && pick < .72 ? looks[Math.floor(pick / .72 * looks.length)] : l.look};
+}
 const known = new Map<string, Ecology>();
 /** What lives on a world. Everything drawn for it belongs to its biome, nothing repeats within it. */
 export function ecologyOf(w: ExoWorld, biome: string): Ecology {
   const key = w.system + '/' + w.body + '/' + biome, seen = known.get(key);
   if (seen) return seen;
   if (known.size > 24) known.clear();
-  const home = biomes.includes(biome) ? biome : 'other', all = lineages();
+  const home = biomes.includes(biome) ? biome : 'other', all = lineages(), i = identityOf({id: w.body, biome});
+  // What this world favours comes first, whatever its biome usually grows.
+  const loved = new Set<string>([...i.plans ?? [], ...i.beasts ?? []]);
   const roll = (tag: string, n = 0) => spatialHash(seedOf(w.system), seedOf(w.body), n, seedOf('spee-ecology-v1/' + tag));
   const used = new Set<string>(), plans = new Set<string>();
   function draw<L extends Lineage>(list: readonly L[], tag: string, count: number): L[] {
     // Those of the biome first; then those that can also live here.
-    const rank = (l: L) => (l.biomes[0] === home ? .55 : 0) + roll(tag + '/' + l.id);
-    const taken = list.filter(l => l.biomes.includes(home) && !used.has(l.id)).map(l => [l, rank(l)] as const).sort((a, b) => b[1] - a[1]);
+    const rank = (l: L) => (l.biomes[0] === home ? .55 : 0) + (loved.has(l.plan) ? 1.1 : 0) + roll(tag + '/' + l.id);
+    const taken = list.filter(l => (l.biomes.includes(home) || loved.has(l.plan)) && !used.has(l.id)).map(l => [l, rank(l)] as const).sort((a, b) => b[1] - a[1]);
     const out: L[] = [];
     // One body plan at a time: two neighbours never look alike.
     for (const pass of [0, 1]) for (const [l] of taken) {
@@ -162,18 +176,23 @@ export function ecologyOf(w: ExoWorld, biome: string): Ecology {
     beasts: {alpha: beast('alpha')[0], stalker: beast('stalker')[0], runner: beast('runner')[0], grazer: beast('grazer')[0]},
     sky: beast('sky', 2), floor: beast('floor', 2),
     people: roll('people') < .62 ? draw(all.people, 'people', 1)[0] : null,
-    plants: [0, 1, 2].map(s => draw(all.plant.filter(p => p.storey === s), 'plant' + s, [3, 4, 4][s])) as Ecology['plants'],
-    snares: draw(all.snare, 'snare', 3),
-    titans: roll('titan') < giants.place.worlds ? draw(all.titan, 'titan', giants.place.kinds) : [],
+    plants: [0, 1, 2].map(s => draw(all.plant.filter(p => p.storey === s), 'plant' + s, [5, 6, 6][s]).map(l => adapt(l, i))) as Ecology['plants'],
+    snares: draw(all.snare, 'snare', 3).map(l => adapt(l, i)),
+    titans: i.titan ? draw(all.titan.filter(t => i.titan!.plans.includes(t.plan) && i.titan!.crowns.includes(t.ornament)).map(t => ({...t, biomes: [home, home]})), 'titan', giants.place.kinds)
+      : roll('titan') < giants.place.worlds ? draw(all.titan, 'titan', giants.place.kinds) : [],
   };
+  for (const n of Object.keys(life.beasts) as Niche[]) life.beasts[n] = adapt(life.beasts[n], i);
+  life.sky = life.sky.map(l => adapt(l, i)); life.floor = life.floor.map(l => adapt(l, i));
   known.set(key, life);
   return life;
 }
 
 /** Growth gathers: one or two kinds rule a patch of ground, the others are visitors. */
-export function plantAt(life: Ecology, seed: number, patch: number) {
+export function plantAt(life: Ecology, seed: number, patch: number, land = 1) {
   const roll = spatialHash(Math.floor(seed * 1e6), patch, 7, seedOf('spee-grove-v1'));
-  const height = spatialHash(Math.floor(seed * 1e6), patch, 9, seedOf('spee-storey-v1')), list = life.plants[height < .3 ? 0 : height < .58 ? 1 : 2];
+  const height = spatialHash(Math.floor(seed * 1e6), patch, 9, seedOf('spee-storey-v1')), all = life.plants[height < .3 ? 0 : height < .58 ? 1 : 2];
+  // Each province has its own share of the kinds: two meet at a border, none is everywhere.
+  const count = Math.max(1, Math.ceil(all.length * province.share)), first = Math.round(land * all.length / 3), list = Array.from({length: count}, (_, k) => all[(first + k) % all.length]);
   const lead = Math.floor(spatialHash(patch, list[0].seed, 1, 77) * list.length);
   return list[roll < .5 ? lead : roll < .76 ? (lead + 1) % list.length : Math.floor((roll - .76) / .24 * list.length)];
 }

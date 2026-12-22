@@ -1,5 +1,6 @@
 import data from './data/exoNaturalist.json';
 import {exoHuntBody, sameExoWorld, validHuntDate, type ExoWorld} from './exoBestiary';
+import {stream as streamTuning} from './data/exoIdentity.json';
 import {ecologyOf, lineage, type Snare} from './exoLineages';
 import {ruinsNear} from './exoRuins';
 import {mul, seedOf} from './starCatalog';
@@ -39,6 +40,8 @@ export function slope(p: ExoPoint, terrain: ExoTerrain, reach: number) {
   });
   return Math.max(...heights) - Math.min(...heights);
 }
+/** A river runs through here: nothing is built nor rooted in it. */
+export const inStream = (p: ExoPoint, terrain: ExoTerrain, margin = streamTuning.clear) => { const v = mul(surfaceFrame(p).up, terrain.radius); return Math.abs(terrain.stream(v.x, v.y, v.z)) < margin; };
 export function around<S extends ExoPoint>(p: ExoPoint, reach: number, cell: number, radius: number, find: (x: number, y: number, z: number) => S | null) {
   const o = mul(surfaceFrame(p).up, radius), out: {site: S; distance: number; bearing: number}[] = [];
   const lo = (v: number) => Math.floor((v - reach) / cell), hi = (v: number) => Math.floor((v + reach) / cell);
@@ -59,7 +62,7 @@ function snareIn(w: ExoWorld, x: number, y: number, z: number, terrain: ExoTerra
   if (snareMemory.size > 8192) snareMemory.clear();
   const body = exoHuntBody(w), found = body && cellSite(w, x, y, z, snares.cell, snares.share, 'spee-snares-v1', terrain.radius);
   let site: SnareSite | null = null;
-  if (found && !ruinsNear(w, found.p, snares.quietM, terrain).length && slope(found.p, terrain, 1.6) <= snares.slopeM &&
+  if (found && !ruinsNear(w, found.p, snares.quietM, terrain).length && slope(found.p, terrain, 1.6) <= snares.slopeM && !inStream(found.p, terrain) &&
       !hamletsNear(w, found.p, peoples.clearM + 14, terrain).length) {
     const kinds = ecologyOf(w, body!.biome).snares, l = kinds[Math.floor(found.roll(4) * kinds.length)];
     if (l) site = {...found.p, id, lineage: l.id, heading: (2 * found.roll(5) - 1) * Math.PI, size: l.size * (.86 + .3 * found.roll(6)), seed: found.roll(7)};
@@ -85,7 +88,7 @@ function hamletIn(w: ExoWorld, x: number, y: number, z: number, terrain: ExoTerr
   const body = exoHuntBody(w), settled = body && ecologyOf(w, body.biome).people;
   const found = settled && cellSite(w, x, y, z, peoples.cell, peoples.share, 'spee-hamlets-v1', terrain.radius);
   const count = ([a, b]: number[], t: number) => a + Math.floor(t * (b - a + .999));
-  const site = found && !ruinsNear(w, found.p, peoples.quietM, terrain).length && slope(found.p, terrain, 12) <= peoples.slopeM
+  const site = found && !ruinsNear(w, found.p, peoples.quietM, terrain).length && slope(found.p, terrain, 12) <= peoples.slopeM && !inStream(found.p, terrain, 4)
     ? {...found.p, id, heading: (2 * found.roll(4) - 1) * Math.PI, homes: count(peoples.homes, found.roll(5)), adults: count(peoples.adults, found.roll(6)), seed: found.roll(7)} : null;
   hamletMemory.set(id, site);
   return site;

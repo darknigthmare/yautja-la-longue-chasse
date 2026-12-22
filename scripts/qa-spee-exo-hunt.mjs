@@ -600,6 +600,18 @@ const scenes={
         await g.context.close();
       }
   },
+  /** One world per signature: SPEE_QA_OWN=fleuves:fleuve,cristal:repere0,cristal:dedans … (signature:view[:sun]). */
+  async mondes(){
+    const views=(process.env.SPEE_QA_OWN||'fleuves:fleuve,cristal:repere-geode,cristal:dedans-geode,cathedrale:plaine,dos:colosse,ilots:repere-ilots').split(',').map(v=>v.split(':'));
+    for(const [own,vista,sun='.45'] of views){
+      const [view,mark]=vista.split('-');
+      const name=`monde-${own}-${vista}`,g=await open(name,{size:[1280,720]});
+      await g.start({...home,sky:{own,sun:+sun,cover:.35},...view==='colosse'?{titan:{plan:mark||'montagne',distance:150,side:1}}:{vista:view,mark},animals:[],third:view!=='dedans',quality:'high'});
+      assert.equal(await g.page.locator('[data-exo-signature]').getAttribute('data-exo-signature'),own);
+      await g.turn(0,{fleuve:.1,repere:.2,dedans:.22,plaine:.08,colosse:.14}[view]);
+      await g.pause(500);await g.shot(name);await g.context.close();
+    }
+  },
   /** Sky, light and weather: each view stands under a real sky of the catalogue. */
   async ciel(){
     const wanted=(process.env.SPEE_QA_SKY||Object.keys(skies).join()).split(',');

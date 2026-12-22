@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {blend,identityOf} from './exoIdentity';
 import {voyageBasis} from './VoyageSky';
 import {starScene,type StarFlight,type StarNode,type StarSystem} from './starflight';
 import {seedOf} from './starCatalog';
@@ -80,7 +81,9 @@ const palette:Record<string,[number,number,number]>={
   fungal:[0x3e2651,0xa27ca7,0xf5ace4],ruins:[0x2a4156,0xc2a582,0x9de2ff],
 };
 function globe(b:StarNode,noise:T.Texture,geometry:T.SphereGeometry){
-  const [sea,rock,air]=palette[b.biome]??palette.ruins;
+  // A solid world shows from orbit the colours its ground will have.
+  const i=b.kind==='gas-giant'?undefined:identityOf(b),t=i?.tones[1];
+  const [sea,rock,air]=t?[i.stream?blend(t[0],parseInt(i.stream.hues[0].slice(1),16),.6):blend(t[0],t[3],.35),blend(t[1],t[3],.42*i.plants.density),t[2]]:palette[b.biome]??palette.ruins;
   const u={noiseMap:{value:noise},star:{value:vec()},sea:{value:new T.Color(sea)},rock:{value:new T.Color(rock)},
     air:{value:new T.Color(air)},base:{value:seedOf(b.id)%191},gas:{value:Number(b.kind==='gas-giant')},
     moon:{value:Number(b.kind==='moon')},phase:{value:0}};

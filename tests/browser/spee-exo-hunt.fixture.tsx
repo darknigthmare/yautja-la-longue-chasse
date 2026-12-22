@@ -16,6 +16,7 @@ import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../.
 import {banishedIn} from '../../app/game/spee/starDuel';
 import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
 import {NATURALIST_KEY,hamletsNear,newNaturalist,snaresNear} from '../../app/game/spee/exoNaturalist';
+import {identityOf} from '../../app/game/spee/exoIdentity';
 import {titanBuild} from '../../app/game/spee/exoTitans';
 import {TITAN_KEY,newTitanRegister,onTitan,titanOf,titansNear,wakeTitan} from '../../app/game/spee/exoTitanRules';
 import {landmarksNear} from '../../app/game/spee/exoLandmarks';
@@ -31,9 +32,9 @@ import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
-type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string};
+type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** One of the signatures of exoIdentity. */own?:string};
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
-type Stage={nth?:number;vista?:'foot'|'crest'|'wall'|'repere';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -47,12 +48,12 @@ function specimen(w:{system:string;body:string},{niche,protection}:Animal,index:
   }
   throw Error('Aucun spécimen');
 }
-function skyPlace({biome,sun,cover,fall,west,settled,titan}:Sky){
+function skyPlace({biome,sun,cover,fall,west,settled,titan,own}:Sky){
   const time=5e6;let best={miss:9,system:'',body:0,lat:0,lon:0,heading:0,time};
   for(const {id} of STAR_SYSTEMS){
-    const system=starSystem(id)!,at=stellarPositions(system,time),planets=system.bodies.filter(b=>b.kind==='planet');
+    const system=starSystem(id)!,at=stellarPositions(system,time),planets=system.bodies.filter(b=>b.kind==='planet'||own&&b.kind==='moon');
     planets.forEach((b,body)=>{
-      if(b.biome!==biome||settled&&!ecologyOf({system:id,body:b.id},b.biome).people||titan&&!ecologyOf({system:id,body:b.id},b.biome).titans.some(l=>l.plan===titan))return;
+      if((own?identityOf(b).key!==own:b.biome!==biome)||settled&&!ecologyOf({system:id,body:b.id},b.biome).people||titan&&!ecologyOf({system:id,body:b.id},b.biome).titans.some(l=>l.plan===titan))return;
       const star=at.get(system.suns[0].id)!,p=at.get(b.id)!;
       const ray=rotateBody({x:star.x-p.x,y:star.y-p.y,z:star.z-p.z},b,time,true),n=Math.hypot(ray.x,ray.y,ray.z);
       for(let lat=-60;lat<61;lat+=5)for(let lon=-180;lon<180;lon+=5){
@@ -75,7 +76,7 @@ async function stage(o:Stage){
   if(!departSystem(log,o.system,jd))throw Error('Départ refusé');
   const f=log.interstellar!;
   stepStarflight(f,idle,f.leg!.duration);
-  const planets=starSystem(o.system)!.bodies.filter(b=>b.kind==='planet'),body=planets[o.body??0];
+  const planets=starSystem(o.system)!.bodies.filter(b=>b.kind==='planet'||o.sky?.own&&b.kind==='moon'),body=planets[o.body??0];
   if(f.anchor!==body.id){
     if(!starTarget(f,body.id)||!starCommand(f,'jump'))throw Error('Cible refusée');
     stepStarflight(f,idle,f.leg!.duration);
@@ -114,11 +115,24 @@ async function stage(o:Stage){
     }
     if(!done)throw Error('Aucun colosse '+o.titan.plan);
   }
-  if(o.vista==='repere'){
-    const ground=makeTerrain(body),from={lat:e.lat,lon:e.lon},all=landmarksNear(w,from,6000,ground).filter((n,i,l)=>l.findIndex(k=>k.site.kind===n.site.kind)===i),{site}=all[(o.nth??0)%all.length];
+  if(o.vista==='fleuve'){
+    // On the bank of the nearest river, looking along it.
+    const ground=makeTerrain(body),at=(p:{lat:number;lon:number})=>{const v=mul(surfaceFrame(p).up,body.radius);return ground.stream(v.x,v.y,v.z);};
+    const flat=(p:{lat:number;lon:number})=>Math.abs(ground.sample(travel(p,0,20,body.radius))-ground.sample(travel(p,Math.PI,20,body.radius)));
+    let done=false;
+    for(let i=0;i<9000&&!done;i++){
+      const p=travel(e,i*2.4,i*.8,body.radius),v=Math.abs(at(p));
+      if(v<1.5||v>1.8||flat(p)>7)continue;
+      const along=[...Array(24).keys()].map(k=>k*Math.PI/12).sort((a,b)=>[15,35,70].reduce((n,d)=>n+Math.min(3,Math.abs(at(travel(p,a,d,body.radius))))-Math.min(3,Math.abs(at(travel(p,b,d,body.radius)))),0))[0];
+      Object.assign(e,{lat:p.lat,lon:p.lon,heading:Math.atan2(Math.sin(along),Math.cos(along))});done=true;
+    }
+    if(!done)throw Error('Aucun fleuve');
+  }else if(o.vista==='repere'||o.vista==='dedans'){
+    const ground=makeTerrain(body),from={lat:e.lat,lon:e.lon},all=landmarksNear(w,from,6000,ground).filter((n,i,l)=>l.findIndex(k=>k.site.kind===n.site.kind)===i),{site}=(o.mark?all.find(n=>n.site.kind===o.mark):all[(o.nth??0)%all.length])!;
+    if(o.vista==='dedans'){const p=travel(site,site.heading+Math.PI,1.1*site.size,body.radius);Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=site.heading;}
     const far=5.5*site.size,ok=[...Array(12).keys()].map(k=>travel(site,k*.5236,far,body.radius)).sort((a,b)=>Math.abs(ground.sample(a)-site.floor)-Math.abs(ground.sample(b)-site.floor))[0];
-    Object.assign(e,{lat:ok.lat,lon:ok.lon});e.heading=rangeTo(e,site,body.radius).bearing;
-  }else if(o.vista){
+    if(o.vista==='repere'){Object.assign(e,{lat:ok.lat,lon:ok.lon});e.heading=rangeTo(e,site,body.radius).bearing;}
+  }else if(o.vista&&o.vista!=='plaine'){
     const ground=makeTerrain(body),from={lat:e.lat,lon:e.lon};let best=-1;
     for(let i=0;i<900;i++){
       const at=travel(from,i*2.4,i*5,body.radius),h=ground.sample(at);

@@ -17,6 +17,7 @@ import {MAX_SECTIONS,galleryFront} from './gallery';
 import {GALLERY_REACH} from './exoGalleries';
 import {BiosphereReadout} from './BiosphereReadout';
 import {exoWeather} from './exoWeather';
+import {identityOf} from './exoIdentity';
 import {starLanding} from './starflight';
 import type {SpeeState} from './simulation';
 import {expeditionHull} from './hull';
@@ -54,7 +55,7 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
   const tent=outside&&!hunt?.sight&&!ruins?.here&&!camp?.host&&(camp?.fold||camp?.afford)&&hunter;
   // Nobody drills next to a fire: its own gestures take the row.
   const halt=outside&&!!(camp?.host||camp?.home||camp?.fold);
-  const sky=exoWeather(b,e,f.time);
+  const sky=exoWeather(b,e,f.time),own=identityOf(b);
   const action=(a:ExoAction,key:string,name:string,active=false,disabled=false)=>
     <button className={active?base.primary:undefined} data-exo-action={a} disabled={disabled}
       onClick={event=>{act(a);event.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
@@ -65,7 +66,8 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
     <div className={base.mission+' '+css.place}>
       <div className={base.eyebrow}>{b.kind==='moon'?'Lune':'Planète'} · {phaseName[phase]}</div>
       <h2>{b.name}</h2>
-      <small>{b.environment}</small>
+      <small data-exo-signature={own.key}><b>{own.name}</b></small>
+      {!onFoot&&<small>{own.note}</small>}
       {!tunnel&&<small data-exo-weather={sky.kind}>{sky.name} · Vent {Math.round(sky.wind)} m/s</small>}
       {hunting&&hunt.air&&<small data-exo-air>{hunt.air}</small>}
       <small className={onFoot&&!tunnel?css.coordinates:undefined}>{e.lat.toFixed(5)}° · {e.lon.toFixed(5)}°</small>

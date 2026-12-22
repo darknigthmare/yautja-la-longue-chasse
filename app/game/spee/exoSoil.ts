@@ -15,6 +15,7 @@ float exoTurf(sampler2D m,vec3 r){
 export const SOIL_GLSL=TURF_GLSL+`
 uniform vec3 turf,looseTint;uniform float turfAmount,wet,loose,ripples;
 uniform mat3 exoBasis;varying float exoHigh;
+uniform vec3 streamDeep,streamLit;uniform float streamGlow,exoClock;varying float exoStream;float water;vec3 streamShine=vec3(0.);
 float soilWet,soilHeight,soilNear,soilRange,wallHeight;vec3 soilUp;
 // Four octaves; each one settles to its mean before it gets finer than a pixel.
 float soilRelief(vec3 p,float width){
@@ -72,6 +73,19 @@ export const SOIL_COLOR=`
   float wave=ripples*soilNear*(1.-cliff)*sin((rock.x*.8+rock.z*.6+rock.y*.5+3.*coarse)*5.6+4.*fine);
   soilHeight=(.44*coarse+.1*fine+.03*grit*soilNear+.011*crumb*(1.-smoothstep(.3,.95,pixelSize*32.))+.003*grain*(1.-smoothstep(.3,.95,pixelSize*96.))+.05*pebble*(1.-smoothstep(.004,.016,pixelSize)))*(1.-pool)+.012*wave;
   soilWet=max(soilWet*.35,pool);
+  // The river: a dark bed, threads of light drawn along the current, a bright and broken edge.
+  float bank=abs(exoStream);water=1.-smoothstep(.86,1.02,bank+.14*(fine-.5));
+  if(water>0.){
+    vec3 run=rock/3.+vec3(.0,.35,.0)*exoClock;
+    float slow=mix(exoSmooth(grainMap,rock/9.+vec3(exoClock*.11,0.,exoClock*.07)),.5,smoothstep(.4,1.2,pixelSize/9.));
+    float quick=mix(exoSmooth(grainMap,run+slow*1.7),.5,smoothstep(.4,1.2,pixelSize/3.));
+    float thread=pow(1.-abs(2.*quick-1.),5.)*(.45+.9*slow);
+    float lip=smoothstep(.62,.95,bank)*(.5+.5*fine);
+    vec3 body=mix(streamDeep*.34,streamDeep,.25+.75*slow*(1.-.5*bank));
+    streamShine=water*(streamDeep*(.22+.3*slow)+streamLit*(thread*1.1+lip*.75));
+    c=mix(c,body*.5+streamLit*.1*thread,water);
+    soilHeight=mix(soilHeight,.05*quick+.04*slow,water);soilWet=max(soilWet,water*.85);
+  }
   diffuseColor.rgb=c;
 `;
 export const SOIL_NORMAL=`
@@ -93,4 +107,5 @@ export const SOIL_SHEEN=`
     vec3 glint=directionalLights[0].color*pow(max(0.,dot(reflect(-toEye,still),directionalLights[0].direction)),240.)*exoSunShade;
     outgoingLight+=soilWet*(grazing*mix(exoSky(normalize(vec3(mirror.x,abs(mirror.y),mirror.z))),exoGrey,.8*exoCover)+glint*.5);
   }
+  outgoingLight+=streamShine*streamGlow;
 `;

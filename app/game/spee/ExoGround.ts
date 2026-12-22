@@ -5,21 +5,11 @@ import {rangeTo,surfaceFrame,shadeSoil,spatialHash,type ExoPoint,type ExoTerrain
 import type {FloraUniforms} from './exoFlora';
 import {SOIL_COLOR,SOIL_GLSL,SOIL_NORMAL,SOIL_SHEEN} from './exoSoil';
 import {add,dot,mul,sub,type StarNode} from './starCatalog';
+import {identityOf,tonesAt} from './exoIdentity';
 import type {Vec3} from './solar';
 
-// Soil, crests, atmosphere, foliage, flowers. The body determines both
-// the habitat and the terrain seed independently of the observer.
-const palettes:Record<string,number[]>={
-  jungle:[0x374a2e,0xb3b963,0x83cbd3,0x28966c,0xfea557],
-  fungal:[0x432952,0xaa7b8d,0xc680c8,0x6860d4,0xfd96cd],
-  desert:[0x915535,0xffcb87,0xeeb26e,0x4d9b8a,0xff6d42],
-  ice:[0x426081,0xd3f6f7,0x8acff4,0x387585,0x60ffe8],
-  volcano:[0x362d39,0x93685f,0xeb8358,0x964a58,0xff9858],
-  ocean:[0x19526d,0xa1d8be,0x78bafb,0x19867d,0xfd7f61],
-  swamp:[0x414126,0x9eae61,0xafdcbd,0x66823f,0xddf682],
-  ruins:[0x554240,0xc4a785,0x79bad4,0x467268,0xace47f],
-};
-export const palette=(b:StarNode)=>palettes[b.biome]??palettes.ruins;
+/** Soil, crests, atmosphere, foliage, flowers of a world, read at a place: `where` is its province, 0 to 2. */
+export const palette=(b:StarNode,where=1)=>tonesAt(identityOf(b),where);
 
 /** Tangent chart in double precision. Only these small differences are
  * converted to Float32 for WebGL. Heights are relative to the geoid. */
@@ -70,6 +60,7 @@ function blank(count:number){
   const geo=new T.BufferGeometry();
   for(const name of ['position','color','normal'])
     geo.setAttribute(name,new T.BufferAttribute(new Float32Array(count*3),3).setUsage(T.DynamicDrawUsage));
+  geo.setAttribute('stream',new T.BufferAttribute(new Float32Array(count).fill(9),1).setUsage(T.DynamicDrawUsage));
   return geo;
 }
 /** Closed disc: centre, rings, then one more ring that hangs down to hide the seam. */
@@ -108,7 +99,7 @@ export class ExoGround{
   private readonly farBasis=new T.Matrix3();
   /** Where the far mesh on screen was sampled, and the one being prepared. */
   private farSite?:ExoPoint;
-  private work?:{site:ExoPoint;chart:ExoChart;next:number;pos:Float32Array;tint:Float32Array};
+  private work?:{site:ExoPoint;chart:ExoChart;next:number;pos:Float32Array;tint:Float32Array;flow:Float32Array};
 
   private readonly origin=new T.Vector3();
   private readonly galleries=new T.Group();
@@ -116,7 +107,7 @@ export class ExoGround{
   private readonly resident=new Map<ExoGallery,{root:T.Group;sections:number;blocked:boolean}>();
   private readonly basis=new T.Matrix3();
   /** Turf colour and amount, wet ground, loose cover (snow, ash, sand) and its colour. */
-  readonly soil={turf:{value:new T.Color()},turfAmount:{value:0},wet:{value:0},loose:{value:0},looseTint:{value:new T.Color()},ripples:{value:0}};
+  readonly soil={turf:{value:new T.Color()},turfAmount:{value:0},wet:{value:0},loose:{value:0},looseTint:{value:new T.Color()},ripples:{value:0},streamDeep:{value:new T.Color()},streamLit:{value:new T.Color()},streamGlow:{value:0}};
   /** World anchor, soil and wind, for everything that grows on this ground. */
   readonly flora:FloraUniforms;
   constructor(noise:T.Texture){
@@ -126,9 +117,9 @@ export class ExoGround{
     // Keep detail anchored in body coordinates when the chart is rebased.
     const dress=(material:T.MeshLambertMaterial,anchor:Record<string,T.IUniform>)=>{material.onBeforeCompile=shader=>{
       Object.assign(shader.uniforms,this.flora,anchor);
-      shader.vertexShader='varying float exoHigh;varying vec3 rock;uniform vec3 exoOrigin;uniform mat3 exoBasis;\n'+
+      shader.vertexShader='attribute float stream;varying float exoStream;varying float exoHigh;varying vec3 rock;uniform vec3 exoOrigin;uniform mat3 exoBasis;\n'+
         shader.vertexShader.replace('#include <begin_vertex>',
-          '#include <begin_vertex>\nrock=exoOrigin+exoBasis*position;exoHigh=position.y;');
+          '#include <begin_vertex>\nrock=exoOrigin+exoBasis*position;exoHigh=position.y;exoStream=stream;');
       shader.fragmentShader='varying vec3 rock;uniform sampler2D grainMap;\n'+SOIL_GLSL+
         shader.fragmentShader.replace('#include <color_fragment>',`
           #include <color_fragment>
@@ -204,14 +195,17 @@ export class ExoGround{
     basis.set(east.x,up.x,-north.x,east.y,up.y,-north.y,east.z,up.z,-north.z);
   }
   /** Position and tint of the ground at a point of the tangent frame of a chart. */
-  private painter(chart:ExoChart,body:StarNode,pos:Float32Array,tint:Float32Array,far:boolean){
+  private painter(chart:ExoChart,body:StarNode,pos:Float32Array,tint:Float32Array,flow:Float32Array,far:boolean){
     const {terrain,axes:{east,north,up}}=chart,r=terrain.radius;
-    const [soil,crest]=palette(body),light=new T.Color(crest),dark=new T.Color(soil),color=new T.Color();
+    const lands=[0,1,2].map(w=>palette(body,w).slice(0,2).map(c=>new T.Color(c))),light=new T.Color(),dark=new T.Color(),color=new T.Color();
     return (index:number,u:number,v:number,t:number)=>{
       const x=east.x*u+north.x*v+up.x*t,y=east.y*u+north.y*v+up.y*t,z=east.z*u+north.z*v+up.z*t;
       const base=terrain.base(x,y,z,far),cut=far?0:terrain.cut(x,y,z),h=base-cut,k=1+h/r,n=index*3;
       pos[n]=u*k;pos[n+1]=t*k-r;pos[n+2]=-v*k;
       const grit=far?.5:spatialHash(Math.floor(x*1.6),Math.floor(y*1.6),Math.floor(z*1.6),terrain.seed);
+      const w=terrain.province(x,y,z),from=Math.min(1,Math.floor(w)),[soil,crest]=lands[from],[soil2,crest2]=lands[from+1];
+      dark.copy(soil).lerp(soil2,w-from);light.copy(crest).lerp(crest2,w-from);
+      flow[index]=terrain.stream(x,y,z);
       color.copy(dark).lerp(light,shadeSoil(base)+.132*(grit-.5)).multiplyScalar(1-.72*Math.min(1,cut*1.6));
       tint[n]=color.r;tint[n+1]=color.g;tint[n+2]=color.b;
     };
@@ -223,12 +217,12 @@ export class ExoGround{
     const drift=this.farSite?rangeTo(this.farSite,e,terrain.radius).distance:Infinity;
     if(this.work&&rangeTo(this.work.site,e,terrain.radius).distance>step*2)this.work=undefined;
     if(!this.work&&drift>step*.5)this.work={site:{lat:e.lat,lon:e.lon},chart:localChart(e,terrain),next:0,
-      pos:new Float32Array(count*3),tint:new Float32Array(count*3)};
+      pos:new Float32Array(count*3),tint:new Float32Array(count*3),flow:new Float32Array(count)};
     const {work}=this;
     if(work){
       // The coarse mesh must reach the near disc from wherever it was sampled.
       const all=drift>(LOD.near.reach-LOD.far.from)*this.scale-6,end=all?count:Math.min(count,work.next+LOD.slice);
-      const put=this.painter(work.chart,body,work.pos,work.tint,true),r=terrain.radius;
+      const put=this.painter(work.chart,body,work.pos,work.tint,work.flow,true),r=terrain.radius;
       for(;work.next<end;work.next++){
         const i=Math.floor(work.next/spokes),angle=(work.next%spokes)*2*Math.PI/spokes,d=farRing(i,this.scale);
         const horizontal=r*Math.sin(d/r);
@@ -238,7 +232,8 @@ export class ExoGround{
         const {geometry:geo}=this.far;
         (geo.getAttribute('position').array as Float32Array).set(work.pos);
         (geo.getAttribute('color').array as Float32Array).set(work.tint);
-        for(const n of ['position','color'])geo.getAttribute(n).needsUpdate=true;
+        (geo.getAttribute('stream').array as Float32Array).set(work.flow);
+        for(const n of ['position','color','stream'])geo.getAttribute(n).needsUpdate=true;
         geo.computeVertexNormals();
         this.farSite=work.site;this.anchor(work.chart,this.farOrigin,this.farBasis);
         this.work=undefined;
@@ -260,7 +255,7 @@ export class ExoGround{
     const chart=this.chart=localChart(e,terrain),{spokes,rings}=LOD.near;
     this.anchor(chart,this.origin,this.basis);
     const pos=this.geo.getAttribute('position'),tints=this.geo.getAttribute('color');
-    const at=pos.array as Float32Array,tint=tints.array as Float32Array,put=this.painter(chart,body,at,tint,false);
+    const at=pos.array as Float32Array,tint=tints.array as Float32Array,flows=this.geo.getAttribute('stream'),flow=flows.array as Float32Array,put=this.painter(chart,body,at,tint,flow,false);
     put(0,0,0,r);
     for(let i=0;i<rings;i++){
       const d=nearRing(i)*scale,horizontal=r*Math.sin(d/r),vertical=r*Math.cos(d/r);
@@ -271,9 +266,9 @@ export class ExoGround{
     }
     // The skirt hangs from the last ring.
     const last=(1+(rings-1)*spokes)*3,hang=(1+rings*spokes)*3;
-    at.copyWithin(hang,last,hang);tint.copyWithin(hang,last,hang);
+    at.copyWithin(hang,last,hang);tint.copyWithin(hang,last,hang);flow.copyWithin(hang/3,last/3,hang/3);
     for(let j=0;j<spokes;j++)at[hang+j*3+1]-=LOD.skirt*scale;
-    pos.needsUpdate=tints.needsUpdate=true;
+    pos.needsUpdate=tints.needsUpdate=flows.needsUpdate=true;
     this.geo.computeVertexNormals();
     // Its own slope must not darken the rim.
     const normal=this.geo.getAttribute('normal').array as Float32Array,inner=(1+(rings-2)*spokes)*3;

@@ -2,6 +2,7 @@ import {galleryMove,gallerySample,galleryLength,galleryLocal,GALLERY_WIDTH,RAMP,
 import {V,add,mul,sub,norm,dot,cross,unit,clamp,seedOf,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
 import {makeRelief,octave,spatialHash} from './exoRelief';
+import {identityOf} from './exoIdentity';
 export {spatialHash};
 
 export type ExoPoint={lat:number;lon:number};
@@ -111,11 +112,13 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     return depth;
   }
   const swell=octave(seed,7300),hill=octave(seed+1,720),knoll=octave(seed+2,91),lump=octave(seed+3,17),clod=octave(seed+4,3.8);
-  const relief=makeRelief(body.biome,seed);
+  const relief=makeRelief(body.biome,seed,identityOf(body));
+  // Water lies smooth: no clod shows through it.
+  const calm=(s:number)=>{const d=Math.abs(s);return d>=2?1:d<=.9?.08:.08+.92*(d-.9)/1.1;};
   /** `far` leaves out what is smaller than a cell of the distant mesh. */
   function base(x:number,y:number,z:number,far=false){
     return relief.height(x,y,z,rugged*(swell(x,y,z)*940+hill(x,y,z)*125+knoll(x,y,z)*16))+
-      (far?0:rugged*(lump(x,y,z)*1.8+clod(x,y,z)*.21));
+      (far?0:rugged*(lump(x,y,z)*1.8+clod(x,y,z)*.21)*calm(relief.stream(x,y,z)));
   }
   const sample=(p:ExoPoint)=>{
     const {x,y,z}=mul(surfaceFrame(p).up,radius);
@@ -133,7 +136,7 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     }
     return {allowed:true,underground:false,height:sample(to)};
   }
-  return {radius,seed,base,wild:relief.wild,cut,sample,passages,opening,openAt,passage,step};
+  return {radius,seed,base,wild:relief.wild,stream:relief.stream,province:relief.province,cut,sample,passages,opening,openAt,passage,step};
 }
 export type ExoTerrain=ReturnType<typeof makeTerrain>;
 export function plantSite(x:number,y:number,z:number,radius:number){

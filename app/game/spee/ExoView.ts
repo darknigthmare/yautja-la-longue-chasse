@@ -23,6 +23,7 @@ import tuning from './data/exoSky.json';
 import {exoWeather} from './exoWeather';
 import {exoWind} from './exoHuntSession';
 import {surfaceFrame} from './exoTerrain';
+import {identityOf} from './exoIdentity';
 import {StarView} from './StarView';
 import {mul} from './starCatalog';
 import {starLanding,type StarNode} from './starflight';
@@ -223,15 +224,17 @@ export class ExoView{
       this.sky.render(renderer,c,{...f,...surfaceOrbit(e,b,f.time)});
       const session=foot?hunt?.session:undefined,vision=session?.vision??'bare',lens=lensOf(vision),masked=!!lens,{air}=this;
       const tier=this.world.tier,weather=exoWeather(b,e,f.time);
+      const own=identityOf(b),at3=mul(surfaceFrame(e).up,b.radius),land=palette(b,this.terrain.province(at3.x,at3.y,at3.z));
       const axes=chart?.axes??surfaceFrame(e),bearing=exoWind({system:f.systemId,body:b.id},missionJD(s));
-      air.update({world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:palette(b)[2],
+      air.update({world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:land[2],
         weather,bearing,time:f.time,dt,coverage:1-T.MathUtils.smoothstep(h,9000,26000),lens,
         warmth:session?.thermal?groundWarmth(groundContrast(b.biome)):0,tier});
       air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit)/(3100+h*4.8);
       air.uniforms.exoMist.value=masked?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
       air.floor.value=pos.y;
-      const {soil}=this.ground,tint=palette(b),frosty=weather.falling==='snow',dusty=weather.falling==='ash'||weather.falling==='sand';
-      soil.turf.value.setHex(tint[3]).lerp(this.tone.setHex(tint[1]),.24);soil.turfAmount.value=(tuning.turf as Record<string,number>)[b.biome]??.4;
+      const {soil}=this.ground,tint=land,frosty=weather.falling==='snow',dusty=weather.falling==='ash'||weather.falling==='sand';
+      soil.turf.value.setHex(tint[3]).lerp(this.tone.setHex(tint[1]),.24);soil.turfAmount.value=own.turf??(tuning.turf as Record<string,number>)[b.biome]??.4;
+      if(own.stream){soil.streamDeep.value.set(own.stream.hues[0]);soil.streamLit.value.set(own.stream.hues[1]);soil.streamGlow.value=masked?0:own.stream.glow;}
       soil.wet.value=weather.wet;soil.ripples.value=weather.falling==='sand'?1:0;
       soil.loose.value=frosty?.45+.4*weather.fall:dusty?.18+.3*weather.fall:0;
       soil.looseTint.value.setHex(frosty?0xe9f3f8:weather.falling==='ash'?0x4a4443:tint[1]);

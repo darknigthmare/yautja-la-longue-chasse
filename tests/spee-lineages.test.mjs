@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 
 const {outputFiles} = await build({stdin: {resolveDir: fileURLToPath(new URL('../app/game/spee/', import.meta.url)), contents: `
-  export * from './exoLineages'; export * from './exoBodies'; export * from './exoPeoples'; export * from './exoBestiary';
+  export * from './exoLineages'; export {identityOf} from './exoIdentity'; export * from './exoBodies'; export * from './exoPeoples'; export * from './exoBestiary';
   export * from './ExoLife'; export {LIVE_SLOTS} from './exoLiving'; export {STAR_SYSTEMS, starSystem} from './starCatalog'; export {Matrix4, Color, DataTexture} from 'three';
 `}, bundle: true, format: 'esm', platform: 'node', write: false, loader: {'.css': 'empty'}});
 const api = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
@@ -33,7 +33,9 @@ test('un monde garde toujours les mêmes espèces, et deux mondes voisins ne se 
     assert.deepEqual(again, life);
     assert.equal(new Set(Object.values(life.beasts).map(l => l.id)).size, 4);
     assert.ok(life.snares.length >= 3 && life.plants.length === 3 && life.sky.length && life.floor.length);
-    for (const l of [...life.plants.flat(), ...life.snares]) assert.ok(l.biomes?.includes(b.biome) ?? true, l.name + ' hors de son biome');
+    // A world only borrows from other biomes the plants its signature is known for.
+    const loved = api.identityOf(b).plans ?? [];
+    for (const l of [...life.plants.flat(), ...life.snares]) assert.ok(!l.biomes || l.biomes.includes(b.biome) || loved.includes(l.plan), l.name + ' hors de son biome');
     seen.add([...Object.values(life.beasts), ...life.plants.flat(), ...life.snares].map(l => l.id).join());
   }
   assert.equal(seen.size, worlds.length);

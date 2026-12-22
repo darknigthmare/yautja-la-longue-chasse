@@ -23,7 +23,7 @@ renderer.shadowMap.enabled = true; renderer.toneMapping = T.ACESFilmicToneMappin
 const marks = Object.keys(landmarkTuning.kinds).flatMap(kind => [0, 1, 2].map(form => 'repere/' + kind + '/' + form));
 /** A landmark takes the shape of a catalogue entry for the sheet. */
 function landmark(id: string) {
-  const [, kind, form] = id.split('/'), biome = Object.values(landmarkTuning.biomes).find(b => kind in b.of)!;
+  const [, kind, form] = id.split('/'), biome = landmarkTuning.biomes[kind === 'lanternes' || kind === 'ronces' || kind === 'ilots' ? 'jungle' : kind === 'geode' ? 'ice' : 'desert'];
   return {id, name: kind, note: form, kingdom: 'plant', pattern: 0, hues: [biome.rock, biome.live, biome.glow], sculpt: (d: number) => landmarkBody(kind as LandmarkKind, +form, biome, d)} as unknown as Lineage & {sculpt(d: number): T.BufferGeometry};
 }
 type Pose = {gait?: number[]; mood?: number[]; yaw?: number; detail?: number; zoom?: number; high?: number; home?: boolean};

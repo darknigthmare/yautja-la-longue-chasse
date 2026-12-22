@@ -1,11 +1,13 @@
 import * as T from 'three';
-import {COAT, Morph, RIG, bump, type Profile, type V} from './exoMorph';
+import {COAT, Morph, RIG, back, bump, type Profile, type V} from './exoMorph';
 import type {LivingPools} from './ExoLife';
-import {caps, landmarkTuning, landmarksNear, pillars, stones, type Landmark, type LandmarkKind} from './exoLandmarks';
+import {hex, identityOf, blend} from './exoIdentity';
+import {caps, landmarkTuning, landmarksNear, pillars, stones, thorns, type Landmark, type LandmarkKind} from './exoLandmarks';
 import type {ExoChart} from './ExoGround';
 import type {ExoWorld} from './exoBestiary';
 import type {ExoSurface} from './exoSurface';
 import type {Visibility} from './Visibility';
+import type {StarNode} from './starCatalog';
 
 type Hues = {rock: string; live: string; glow: string};
 const mix = (a: string, b: string, k: number) => new T.Color(a).lerp(new T.Color(b), k);
@@ -109,6 +111,100 @@ export function landmarkBody(kind: LandmarkKind, form: number, {rock, live, glow
       for (let i = 0; i < 7; i++) { const a = i * 2.4; const d = .9 + .13 * i; m.ball([Math.sin(a) * d, -.03, Math.cos(a) * d], [.5 - .03 * i, .13, .36 + .02 * i], {sides: 22, steps: 9, paint: mix(live, rock, .45 + .06 * i), coat: COAT.shell, shape: v => 1 + .12 * ridge(v.x * 9 + i) * Math.cos(v.z * 8) + .1 * Math.sin(Math.atan2(v.x, v.z) * 3 + i)}); }
       break;
     }
+    case 'geode': {
+      // A vault of rock, split on its front: outside a hill, inside a sky of crystal.
+      const gate = .5 + .06 * form, rise = 1.18 + .1 * form, open = (y: number, a: number) => Math.abs(a) < gate * Math.sqrt(Math.max(0, 1 - (y / 1.35) ** 2));
+      // Heaped blocks, each resting on its neighbours: no course of bricks, no seam.
+      for (let i = 0; i < 118; i++) {
+        const y = (i + .5) / 118, a = i * 2.39996 % (2 * Math.PI) - Math.PI, c = Math.sqrt(1 - y * y), h = y * 2.3 * rise; if (open(h, a)) continue;
+        const k = .5 + .2 * ((i * .618) % 1), out = 2.32 + .16 * ((i * .377) % 1);
+        m.ball([Math.sin(a) * c * out, h - .1, -Math.cos(a) * c * out], [k, k * (.8 + .3 * ((i * .27) % 1)), k], {sides: 11, steps: 7, coat: COAT.shell, paint: (t: number, b: number) => mix(rock, live, .16 + .22 * t + .1 * ridge(b * 3 + i)).multiplyScalar(.66 + .34 * t), shape: v => 1 + .2 * ridge(v.x * 2.3 + i) + .16 * ridge(v.y * 3.1 + v.z * 2.2 + i * 1.7), hollow: () => .8});
+      }
+      for (let i = 0; i < 74; i++) {
+        const y = .06 + .88 * ((i * .618) % 1), a = i * 2.39996 % (2 * Math.PI) - Math.PI, e = y * Math.PI / 2; if (open(y * 2.3 * rise, a)) continue;
+        const r = 1.98, x: V = [Math.sin(a) * Math.cos(e) * r, Math.sin(e) * r * rise - .1, -Math.cos(a) * Math.cos(e) * r], l = (.3 + .62 * ((i * .377) % 1) ** 2) * (i % 9 ? 1 : 1.7), d: V = [-x[0] / r + .3 * Math.sin(i), -x[1] / r * .8 + .24 * Math.cos(i * 1.7), -x[2] / r + .3 * Math.cos(i)], w = .05 + .075 * l;
+        m.tube([x, [x[0] + d[0] * l * .74, x[1] + d[1] * l * .74, x[2] + d[2] * l * .74], [x[0] + d[0] * l, x[1] + d[1] * l, x[2] + d[2] * l]], [[0, w * .9], [.74, w], [1, .008]], {sides: 6, steps: 3, paint: (t: number) => mix(live, glow, .4 + .6 * t), coat: COAT.shell, glow: t => .22 + .5 * t, hollow: () => .95});
+      }
+      // Clusters stand on the floor against the wall; the middle stays free.
+      for (let i = 0; i < 26; i++) { const a = .75 + i / 25 * (2 * Math.PI - 1.5), d = 1.72 - .3 * ((i * .618) % 1), h = .22 + .85 * ((i * .377) % 1) ** 1.6, x = Math.sin(a) * d, z = -Math.cos(a) * d; m.tube([[x, -.15, z], [x * (1 - .1 * h), h * .75, z * (1 - .1 * h)], [x * (1 - .14 * h), h, z * (1 - .14 * h)]], [[0, .07 + .05 * h], [.75, .07 + .06 * h], [1, .01]], {sides: 6, steps: 3, paint: (t: number) => mix(live, glow, .3 + .6 * t), coat: COAT.shell, glow: t => .14 + .42 * t}); }
+      for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, d = .3 + .14 * i; m.ball([s * (1.15 + .1 * i % .4), .02, -2.2 - d * .4], [.26 - .012 * i, .2, .24], {sides: 9, steps: 6, paint: stone(i, .3), coat: COAT.shell, shape: v => 1 + .18 * ridge(v.x * 3 + i)}); }
+      break;
+    }
+    case 'ilots': {
+      // One wide isle, two satellites: each a turf plate over a hanging keel of rock.
+      const isles: [number, number, number, number][] = [[0, 3.6 + .3 * form, 0, 1.35], [1.9, 2.7 + .4 * form, .8, .6], [-1.5, 4.7 - .3 * form, -1, .72]];
+      isles.forEach(([x, y, z, r], i) => {
+        m.tube([[x, y, z], [x + .06 * r, y - r * .5, z], [x - .1 * r, y - r * 1.15, z + .08 * r], [x, y - r * 1.75, z]], [[0, r * .98], [.12, r * .94], [.42, r * .56], [.72, r * .3], [1, .03]], {sides: 26, steps: 22, up: [0, 0, 1], paint: stone(i * 3 + form, .16), coat: COAT.shell, shape: (t, a) => 1 + .16 * ridge(a * 2 + i + t * 3) + .1 * ridge(a * 5 + t * 11), hollow: (t, a) => .42 + .4 * (1 - t) + .16 * ridge(a * 4)});
+        m.ball([x, y + .02 * r, z], [r * 1.03, r * .17, r * 1.03], {sides: 26, steps: 9, paint: (t: number, a: number) => mix(live, rock, .12 + .2 * ridge(a * 3 + t * 5)), coat: COAT.foliage, shape: v => 1 + .1 * Math.sin(Math.atan2(v.x, v.z) * 3 + i) + .06 * Math.sin(Math.atan2(v.x, v.z) * 7)});
+        for (let j = 0; j < (i ? 4 : 11); j++) {
+          const a = j * 2.4 + i, d = r * .72 * Math.sqrt((j + .4) / (i ? 4 : 11)), h = r * (.34 + .3 * ((j * .618) % 1)), p: V = [x + Math.sin(a) * d, y + .1 * r, z + Math.cos(a) * d];
+          m.tube([p, [p[0] + .03, p[1] + h * .6, p[2]]], [[0, .05 * r], [1, .025 * r]], {sides: 6, steps: 2, paint: mix('#54422f', rock, .2), coat: COAT.bark});
+          for (let k = 0; k < 3; k++) m.ball([p[0] + .1 * r * Math.sin(k * 2.1 + j), p[1] + h * (.72 + .16 * k), p[2] + .1 * r * Math.cos(k * 2.1 + j)], [h * .42, h * .26, h * .42], {sides: 11, steps: 7, paint: mix(live, '#2f4a24', .2 + .1 * k), coat: COAT.foliage, soft: .6, shape: v => 1 + .2 * Math.sin(v.x * 7 + j) * Math.cos(v.z * 6 + k)});
+        }
+        // Roots and lianas hang under the rim.
+        for (let j = 0; j < (i ? 7 : 16); j++) { const a = j * 2.4 + i * 2, d = r * (.6 + .3 * ((j * .618) % 1)), l = r * (.7 + 1.3 * ((j * .377) % 1)), q: V = [x + Math.sin(a) * d, y - .12 * r, z + Math.cos(a) * d]; m.tube([q, [q[0] * .98, q[1] - l * .5, q[2] * .98], [q[0], q[1] - l, q[2]]], [[0, .022 * r], [1, .007 * r]], {sides: 4, steps: 7, paint: j % 3 ? mix(live, rock, .3) : mix(live, glow, .5), coat: COAT.bark, glow: j % 3 ? 0 : t => .5 * t, rig: {kind: RIG.sway, phase: j, power: .22}}); }
+      });
+      // The scar they left on the ground.
+      for (let i = 0; i < 7; i++) { const a = i * 2.4, d = i ? .5 + .16 * i : 0, s = i ? .12 + .05 * (i % 3) : .34; m.ball([Math.sin(a) * d, s * .3, Math.cos(a) * d], [s * 1.2, s, s], {sides: 10, steps: 7, paint: stone(i), coat: COAT.shell, shape: v => 1 + .2 * ridge(v.x * 2.4 + i) + .1 * ridge(v.z * 3 + v.y * 2)}); }
+      break;
+    }
+    case 'tronc': {
+      const wood = mix(rock, '#8a7a72', .3), ring = (t: number, a: number) => wood.clone().multiplyScalar(.7 + .24 * ridge(a * 7 + t * 3) + .12 * Math.sin(t * 60)), grain = (k: number) => (t: number, a: number) => 1 + k * (.13 * Math.cos(a * 8 + t * 5) + .07 * ridge(a * 13 + t * 4));
+      if (form === 2) { m.tube([[-2.1, .34, .15], [-.4, .42, 0], [1.9, .3, .1]], [[0, .5], [.5, .44], [.96, .4], [1, .3]], {sides: 26, steps: 22, up: [0, 1, 0], paint: ring, coat: COAT.shell, shape: grain(1)}); for (const x of [-1, .1, 1.1]) m.tube([[x, .6, 0], [x + .3, 1.1, -.2 + .3 * x], [x + .7, 1.5, -.5 + .4 * x]], [[0, .16], [1, .05]], {sides: 9, steps: 8, paint: ring, coat: COAT.shell, shape: grain(.7)}); }
+      else {
+        const tall = 3.3 + 1.1 * form;
+        m.tube([[0, -.6, 0], [.05, tall * .4, .05], [-.08, tall * .8, 0], [.02, tall, .05]], [[0, 1.02], [.14, .62], [.5, .44], [.93, .36], [1, .27]], {sides: 28, steps: 30, up: [0, 0, 1], paint: ring, coat: COAT.shell, shape: (t, a) => grain(1)(t, a) + (t > .9 ? .2 * ridge(a * 4) : 0) + .4 * Math.max(0, .2 - t) * 3 * Math.cos(a * 6), hollow: (t, a) => .66 + .3 * Math.cos(a * 8 + t * 5) ** 2});
+        for (let i = 0; i < 6; i++) { const a = i * 2.4 + form, y = tall * (.42 + .085 * i), l = 1.35 - .12 * i, s = Math.sin(a), c = Math.cos(a); m.tube([[s * .2, y, c * .2], [s * l * .6, y + .3, c * l * .6], [s * l, y + .75, c * l], [s * l * 1.2, y + .85 + .2 * (i % 2), c * l * 1.2]], [[0, .19], [.6, .1], [1, .035]], {sides: 9, steps: 12, paint: ring, coat: COAT.shell, shape: grain(.7)}); if (i % 2) m.tube([[s * l * .62, y + .32, c * l * .62], [s * l * .7 + c * .4, y + .8, c * l * .7 - s * .4]], [[0, .07], [1, .02]], {sides: 7, steps: 6, paint: ring, coat: COAT.shell}); }
+        for (let i = 0; i < 6; i++) { const a = i / 6 * 2 * Math.PI + form, s = Math.sin(a), c = Math.cos(a); m.tube([[s * .4, .5, c * .4], [s, .1, c], [s * 1.6, -.16, c * 1.6]], [[0, .2], [.5, .15], [1, .04]], {sides: 9, steps: 8, paint: ring, coat: COAT.shell, shape: grain(.6)}); }
+      }
+      // What the bark became.
+      for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 1 + .13 * i; m.ball([Math.sin(a) * d, .02, Math.cos(a) * d], [.2, .1, .15], {sides: 8, steps: 5, paint: mix(wood.getStyle(), glow, i % 3 ? .1 : .4), coat: COAT.shell, shape: v => 1 + .2 * ridge(v.x * 4 + i)}); }
+      break;
+    }
+    case 'coquille': {
+      // A logarithmic spiral, half buried, its mouth open to the wind.
+      const turns = 2.72 + .04 * form, path: V[] = [], n = 40, grow = (t: number) => .14 * Math.exp(.8 * t * turns), tilt = .16 + .1 * form;
+      for (let i = 0; i <= n; i++) { const t = i / n, a = t * turns * 2 * Math.PI, r = grow(t); path.push([Math.cos(a) * r, 1.24 + Math.sin(a) * r, .12 * (1 - t) + tilt * Math.sin(a) * r]); }
+      m.tube(path, Array.from({length: 9}, (_, i): [number, number, number] => { const t = i / 8, r = grow(t) * .5; return [t, r * .9, r]; }), {sides: 24, steps: 120, up: [0, 0, 1], coat: COAT.shell, paint: (t: number, a: number) => mix(live, '#efe6dc', .45 + .2 * Math.sin(t * 170) + .15 * Math.cos(a * 2)).multiplyScalar(.8 + .2 * Math.cos(a)), shape: t => 1 + .07 * Math.max(0, Math.sin(t * 170)) + .16 * Math.max(0, t - .96) / .04, hollow: (t, a) => .62 + .3 * back(a)});
+      // The dark of the empty chamber.
+      const end = path[n], last = path[n - 1], r = grow(1) * .5, step = [end[0] - last[0], end[1] - last[1], end[2] - last[2]].map(v => v * .16 / Math.hypot(end[0] - last[0], end[1] - last[1], end[2] - last[2]));
+      m.tube([[end[0] - step[0], end[1] - step[1], end[2] - step[2]], [end[0] + step[0] * .5, end[1] + step[1] * .5, end[2] + step[2] * .5]], [[0, r * .84, r * .94], [1, r * .84, r * .94]], {sides: 22, steps: 2, up: [0, 0, 1], paint: mix(glow, '#0c0a10', .9), coat: COAT.flesh, hollow: () => .3});
+      for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 1.3 + .1 * i; m.ball([Math.sin(a) * d, -.02, Math.cos(a) * d], [.26, .1, .2], {sides: 9, steps: 5, paint: mix(live, '#e8dcd0', .5), coat: COAT.shell}); }
+      break;
+    }
+    case 'ronces':
+      thorns(form).forEach(([x0, z0, x1, z1, h, r], j) => {
+        const mid: V = [(x0 + x1) / 2 + .3 * Math.sin(j + form), h, (z0 + z1) / 2 + .3 * Math.cos(j)], path: V[] = [[x0, -.4, z0], [x0 * .92, h * .55, z0 * .9], mid, [x1 * .9, h * .5, x1 ? z1 * .92 : z1], [x1, -.4, z1]], line = new T.CatmullRomCurve3(path.map(v => new T.Vector3(...v)), false, 'centripetal');
+        const bark = (t: number, a: number) => mix(live, rock, .3 + .22 * ridge(a * 3 + t * 9)).multiplyScalar(.66 + .3 * Math.cos(a) ** 2);
+        m.tube(path, [[0, r * 1.6], [.18, r], [.5, r * .72], [.82, r], [1, r * 1.5]], {sides: 16, steps: 46, up: [0, 0, 1], paint: bark, coat: COAT.bark, shape: (t, a) => 1 + .12 * Math.cos(a * 5 + t * 34) + .05 * ridge(t * 40), hollow: (t, a) => .66 + .34 * Math.cos(a * 5 + t * 34) ** 2});
+        for (let i = 0; i < 20; i++) { const t = .06 + .88 * i / 19, p = line.getPoint(t), a = i * 2.4, q = line.getTangent(t), d = new T.Vector3(Math.sin(a), Math.cos(a), Math.sin(a * 1.7)).cross(q).normalize(), l = r * (1.5 + 1.1 * ((i * .618) % 1)); m.spike([p.x + d.x * r * .6, p.y + d.y * r * .6, p.z + d.z * r * .6], [p.x + d.x * (r + l) + q.x * l * .4, p.y + d.y * (r + l) + q.y * l * .4, p.z + d.z * (r + l) + q.z * l * .4], r * .3, {paint: mix('#d8c49a', glow, .25), sides: 6}); }
+        for (let i = 0; i < 7; i++) { const p = line.getPoint(.24 + .08 * i), a = i * 2.4; m.ball([p.x + Math.sin(a) * r, p.y + r * .6, p.z + Math.cos(a) * r], [r * .5, r * .42, r * .5], {sides: 9, steps: 6, paint: new T.Color(glow), coat: COAT.flesh, glow: .35, shape: v => 1 + .2 * Math.cos(Math.atan2(v.x, v.z) * 5)}); }
+      });
+      break;
+    case 'lanternes': {
+      // A weeping giant: threads of light fall from every bough, down to a hunter's height.
+      const tall = 3.9 + .45 * form, wood = mix('#6a6070', rock, .3);
+      m.tube([[0, -.6, 0], [.12, tall * .3, .06], [-.1, tall * .66, -.05], [.04, tall, 0]], [[0, .98], [.14, .52], [.5, .32], [1, .18]], {sides: 20, steps: 24, up: [0, 0, 1], paint: wood, coat: COAT.bark, glow: (t, a) => .3 * Math.max(0, Math.cos(a * 4 + t * 14)) ** 12, shape: (t, a) => 1 + (.34 * Math.max(0, 1 - t * 4.5) + .1) * Math.cos(a * 5 + form + t * 6)});
+      for (let i = 0; i < 6; i++) { const a = i / 6 * 2 * Math.PI + form, s = Math.sin(a), c = Math.cos(a); m.tube([[s * .4, .6, c * .4], [s * .95, .14, c * .95], [s * 1.7, -.12, c * 1.7]], [[0, .14, .2], [.5, .1, .13], [1, .03]], {sides: 7, steps: 8, paint: wood, coat: COAT.bark}); }
+      for (let i = 0; i < 11; i++) {
+        const a = i * 2.4 + form, y = tall * (.66 + .034 * i), d = 2.15 - .11 * i, s = Math.sin(a), c = Math.cos(a), tip: V = [s * d, y - .1, c * d], line = new T.CatmullRomCurve3([new T.Vector3(0, y - .4, 0), new T.Vector3(s * d * .5, y + .42, c * d * .5), new T.Vector3(...tip)]);
+        m.tube([[0, y - .4, 0], [s * d * .5, y + .42, c * d * .5], tip], [[0, .13], [.6, .06], [1, .02]], {sides: 6, steps: 9, paint: wood, coat: COAT.bark});
+        for (let j = 0; j < 9; j++) {
+          const p = line.getPoint(.3 + .085 * j), l = (y - .55) * (.35 + .5 * ((i * .377 + j * .618) % 1)), x = p.x + .12 * Math.sin(j * 2.4), z = p.z + .12 * Math.cos(j * 2.4), light = mix(glow, live, .25 * ((j * .37) % 1));
+          m.tube([[x, p.y, z], [x + .02, p.y - l * .5, z], [x, p.y - l, z]], [[0, .012], [.9, .008], [1, .022]], {sides: 4, steps: 9, paint: light, coat: COAT.flesh, glow: t => .3 + .7 * t, rig: {kind: RIG.sway, phase: i + j * .4, power: .24}});
+        }
+        m.ball([s * d * .55, y + .4, c * d * .55], [.62, .2, .62], {sides: 13, steps: 8, paint: mix(live, glow, .18), coat: COAT.foliage, soft: .6, shape: v => 1 + .24 * Math.sin(v.x * 7 + i) * Math.cos(v.z * 6), rig: {kind: RIG.sway, phase: i, power: .05, weight: () => 1}});
+      }
+      break;
+    }
+    case 'anneau': {
+      // Pierced by the wind, polished on its inner side.
+      const path: V[] = Array.from({length: 17}, (_, i): V => { const a = -Math.PI / 2 + .16 + i / 16 * (2 * Math.PI - .32); return [Math.cos(a) * 1.75, 1.72 + Math.sin(a) * (1.85 + .16 * form), .12 * Math.sin(a * 2 + form)]; });
+      m.tube(path, [[0, .5, .62], [.2, .4, .42], [.5, .26 + .05 * form, .3], [.8, .4, .46], [1, .52, .6]], {sides: 22, steps: 70, up: [0, 0, 1], paint: stone(form * 5 + 2, .2), coat: COAT.shell, shape: (t, a) => worn(form * 3 + 1, .8)(t * 2, a), hollow: (t, a) => .74 + .7 * (worn(form * 3 + 1)(t * 2, a) - 1)});
+      m.ball([0, -.1, 0], [1.1, .42, .8], {sides: 20, steps: 10, paint: stone(3, .3), coat: COAT.shell, shape: v => 1 + .14 * ridge(v.x * 3) + .1 * ridge(v.z * 5 + v.y)});
+      for (let i = 0; i < 8; i++) { const a = i * 2.4, d = 1.3 + .12 * i; m.ball([Math.sin(a) * d, .03, Math.cos(a) * d], [.22, .13, .18], {sides: 9, steps: 5, paint: stone(i), coat: COAT.shell, shape: v => 1 + .2 * ridge(v.x * 3 + i)}); }
+      break;
+    }
     case 'demoiselles':
       pillars(form).forEach(([x, z, h, r], i) => {
         column([[x, -.8, z], [x + .06, h * .45, z], [x - .05, h, z + .05]], [[0, r * 1.7], [.22, r * 1.15], [.5, r * .86], [.8, r * .6], [.9, r * .5], [1, r * .56]], i * 2 + form, .1);
@@ -138,10 +234,16 @@ export class LandmarkView {
     if (this.chart !== chart) { this.chart = chart; this.places.clear(); }
     return this.around;
   }
-  update(world: ExoWorld, e: ExoSurface, biome: string, chart: ExoChart, visibility: Visibility, lean: boolean) {
-    const look = landmarkTuning.biomes[biome as keyof typeof landmarkTuning.biomes];
+  /** Rock, growth and light take the colours of the world. */
+  private dressed(body: StarNode): Hues {
+    if (this.owner !== body.id) { const base = landmarkTuning.biomes[body.biome as keyof typeof landmarkTuning.biomes] ?? landmarkTuning.biomes.ruins, [soil, crest, , leaf, bloom] = identityOf(body).tones[1], own = (a: string, b: number, k: number) => hex(blend(parseInt(a.slice(1), 16), b, k)); this.owner = body.id; this.hues = {rock: own(base.rock, blend(soil, crest, .55), .72), live: own(base.live, leaf, .75), glow: own(base.glow, bloom, .85)}; }
+    return this.hues!;
+  }
+  private owner = '';
+  private hues?: Hues;
+  update(world: ExoWorld, e: ExoSurface, body: StarNode, chart: ExoChart, visibility: Visibility, lean: boolean) {
+    const look = this.dressed(body);
     this.drawn = 0;
-    if (!look) return;
     for (const l of this.near(world, e, chart)) {
       let p = this.places.get(l.id);
       if (!p) { p = chart.position(l); p.y += l.floor - chart.terrain.sample(l); this.places.set(l.id, p); }

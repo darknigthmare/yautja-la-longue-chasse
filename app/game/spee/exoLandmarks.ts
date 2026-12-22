@@ -1,6 +1,7 @@
 import data from './data/exoLandmarks.json';
 import {exoHuntBody, type ExoWorld} from './exoBestiary';
-import {around, cellSite, hamletsNear, slope} from './exoNaturalist';
+import {identityOf} from './exoIdentity';
+import {around, cellSite, hamletsNear, inStream, slope} from './exoNaturalist';
 import {ruinsNear} from './exoRuins';
 import {newTitanRegister, titansNear} from './exoTitanRules';
 import {makeTerrain, rangeTo, travel, type ExoPoint, type ExoTerrain} from './exoTerrain';
@@ -23,10 +24,19 @@ export function feet(kind: LandmarkKind, form: number): Foot[] {
     case 'chapeaux': return caps(form).map(([x, z, h]) => [x, z, .1 + .075 * h]);
     case 'stele': return stones(form).map(s => [s.x, s.z, .34]);
     case 'corail': return [[0, 0, .5]];
+    // A ring of wall with one way in, before it.
+    case 'geode': return Array.from({length: 13}, (_, i): Foot => { const a = .62 + i / 12 * (2 * Math.PI - 1.24); return [Math.sin(a) * 2.25, -Math.cos(a) * 2.25, .52]; });
+    case 'ilots': return [[0, 0, .3]];
+    case 'tronc': return form === 2 ? [-1.5, -.9, -.3, .3, .9, 1.5].map((x): Foot => [x, .1, .42]) : [[0, 0, .66]];
+    case 'coquille': return [[-.7, 0, .75], [.35, 0, .75]];
+    case 'ronces': return thorns(form).flatMap(([x0, z0, x1, z1, , r]): Foot[] => [[x0, z0, r * 1.5], [x1, z1, r * 1.5]]);
+    case 'lanternes': return [[0, 0, .6]];
+    case 'anneau': return [[0, 0, .85]];
     case 'demoiselles': return pillars(form).map(([x, z, , r]) => [x, z, r * 1.1]);
   }
 }
 /** Shared by the collider and the sculptor. */
+export const thorns = (form: number): [number, number, number, number, number, number][] => ([[-2.4, .4, 1.9, -.6, 3.4 - .3 * form, .3], [-1.2, -1.9, 1.3, 1.9, 2.2 + .5 * form, .22], [-.4, 2.2, 2.5, 1.2, 1.5, .16]]);
 export const caps = (form: number): [number, number, number][] => ([[0, 0, 4.6 - .5 * form], [1.35, .5, 2.6], [-1.05, .95, 2 + .4 * form], [.35, -1.3, 1.4]]);
 export const pillars = (form: number): [number, number, number, number][] => ([[0, 0, 3.8 - .3 * form, .44], [1.5, .6, 2.9, .36], [-1.3, .9, 2.3 + .3 * form, .34], [.5, -1.6, 1.7, .3]]);
 export const stones = (form: number) => Array.from({length: 5 + form}, (_, i) => {
@@ -39,15 +49,15 @@ function siteIn(w: ExoWorld, x: number, y: number, z: number, ground: () => ExoT
   const id = [w.system, w.body, x, y, z].join('/'), old = memory.get(id);
   if (old !== undefined) return old;
   if (memory.size > 4096) memory.clear();
-  const body = exoHuntBody(w), biome = body && data.biomes[body.biome as keyof typeof data.biomes];
+  const body = exoHuntBody(w), biome = body && identityOf(body).landmarks;
   const found = biome && cellSite(w, x, y, z, data.cell, data.share, 'spee-landmarks-v1', body.radius);
   let site: Landmark | null = null;
   if (found) {
-    const {p, roll} = found, terrain = ground(), kinds = Object.entries(biome.of) as [LandmarkKind, number][];
+    const {p, roll} = found, terrain = ground(), kinds = Object.entries(biome) as [LandmarkKind, number][];
     let pick = roll(4); const [kind] = kinds.find(([, share]) => (pick -= share) < 0) ?? kinds[0];
     const {size: [low, high], wide} = data.kinds[kind], size = low + (high - low) * roll(5) ** 1.5, reach = wide * size;
     // Out of the way of paved ground, of roofs, and of the round of a colossus.
-    if (slope(p, terrain, reach) <= reach * 2 * data.slopeM && !ruinsNear(w, p, data.quietM + reach, terrain).length && !hamletsNear(w, p, data.quietM + reach, terrain).length &&
+    if (!inStream(p, terrain, 5) && slope(p, terrain, reach) <= reach * 2 * data.slopeM && !ruinsNear(w, p, data.quietM + reach, terrain).length && !hamletsNear(w, p, data.quietM + reach, terrain).length &&
       !titansNear(newTitanRegister(), w, p, 200, terrain, 0).some(t => t.distance < t.site.roam + data.titanM + reach)) {
       const heading = roll(6) * 2 * Math.PI - Math.PI, form = Math.floor(roll(7) * data.forms);
       const at = {...p, id, kind, form, heading, size, seed: roll(8), floor: 0};

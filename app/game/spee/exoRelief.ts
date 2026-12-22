@@ -1,4 +1,5 @@
 import tuning from './data/exoRelief.json';
+import {province as provinces,stream as waters} from './data/exoIdentity.json';
 
 /** Large forms of the distant worlds: ranges, stepped cliffs, gorges with a flat floor, stone
  * needles and craters. A slow mask keeps plains between them, where camps and hamlets settle. */
@@ -52,9 +53,17 @@ function scatter(cell:number,share:number,low:number,high:number,small:number,wi
 }
 
 type Biome=keyof typeof tuning.biomes;
+/** What one world changes to the forms of its biome: factors, and a river when it has one. */
+export type Character={relief?:Partial<Record<'peaks'|'cliffs'|'gorges'|'spires'|'needle'|'craters'|'strata',number>>;stream?:{width:number}};
+function shaped(t:(typeof tuning.biomes)[Biome],own:Character['relief']={}){
+  const f=(k:keyof NonNullable<Character['relief']>)=>own[k]??1,[share,low,high,small,wide]=t.spires;
+  return {peaks:t.peaks*f('peaks'),strata:[t.strata[0]*f('strata'),t.strata[1]],cliffs:[t.cliffs[0],t.cliffs[1]*f('cliffs')],
+    gorges:[t.gorges[0]*Math.min(1.6,f('gorges')),t.gorges[1]*Math.sqrt(f('gorges')),t.gorges[2]*Math.sqrt(f('gorges'))],
+    spires:[Math.min(.8,share*f('spires')),low*f('needle'),high*f('needle'),small,wide],craters:[Math.min(.7,t.craters[0]*f('craters')),...t.craters.slice(1)]};
+}
 /** Height added to the rolling ground, in metres. `wild` says how broken the country is, 0 to 1. */
-export function makeRelief(biome:string,seed:number){
-  const t=tuning.biomes[(biome in tuning.biomes?biome:'ruins') as Biome];
+export function makeRelief(biome:string,seed:number,own?:Character){
+  const t=shaped(tuning.biomes[(biome in tuning.biomes?biome:'ruins') as Biome],own?.relief);
   const [levels,rise]=t.cliffs,[deep,bed,wall]=t.gorges,[needles,...needle]=t.spires,[bowls,pit,...bowl]=t.craters;
   const country=octave(seed+11,tuning.wild.scale),crest=octave(seed+12,tuning.peaks.scale),rib=octave(seed+13,tuning.peaks.detail);
   const shelf=octave(seed+14,tuning.cliffs.scale),bend=octave(seed+15,tuning.gorges.bend),river=octave(seed+16,tuning.gorges.scale);
@@ -63,6 +72,17 @@ export function makeRelief(biome:string,seed:number){
   const {from,to}=tuning.wild,{edge}=tuning.cliffs,{sharp}=tuning.peaks;
   const wild=(x:number,y:number,z:number)=>step(country(x,y,z),from,to);
   const fold=octave(seed+17,tuning.strata.bend),[band,firm]=t.strata,{from:low,to:high}=tuning.strata;
+  const course=octave(seed+18,waters.scale),reach=octave(seed+19,waters.bend),width=own?.stream?.width??0;
+  /** Signed distance to the middle of the river, in half widths. Large where there is none. */
+  const stream=(x:number,y:number,z:number)=>{
+    if(!width)return 9;
+    // It keeps to the low country and dries at the foot of the ranges.
+    const v=(course(x,y,z)+waters.sway*reach(x,y,z))/(width*Math.max(.02,1-1.5*wild(x,y,z)));
+    return v>9?9:v<-9?-9:v;
+  };
+  const area=octave(seed+21,provinces.scale),{edges:[west,east],blend}=provinces;
+  /** Which of the three provinces: 0, 1 or 2, with a short passage from one to the next. */
+  const province=(x:number,y:number,z:number)=>{const v=area(x,y,z);return step(v,west-blend,west+blend)+step(v,east-blend,east+blend);};
   /** `ground` is the rolling country under it all. Beds of hard rock break every slope into ledges. */
   function height(x:number,y:number,z:number,ground=0){
     let h=ground;
@@ -91,10 +111,11 @@ export function makeRelief(biome:string,seed:number){
       }
     }
     h-=deep*cut;
+    if(width){const s=Math.abs(stream(x,y,z));if(s<waters.bank)h-=waters.depth*(1-step(s,.55,waters.bank));}
     const keep=firm*Math.max(open,cut);
     if(keep<=0)return h;
     const v=h/band+1.3*fold(x,y,z),n=Math.floor(v);
     return h+keep*band*(n+step(v-n,low,high)-v);
   }
-  return {height,wild};
+  return {height,wild,stream,province};
 }
