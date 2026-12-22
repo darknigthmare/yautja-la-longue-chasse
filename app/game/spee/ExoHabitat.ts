@@ -7,6 +7,7 @@ import {MATURITY,SENSE_RANGE,localHabitats,residentPose,type Biosphere,type Plot
 import {plantSite,rangeTo,surfaceFrame,wrap,type ExoPoint} from './exoTerrain';
 import {exoNiche,exoSpecies,sameExoWorld,type ExoSpecies,type ExoWorld,type Niche} from './exoBestiary';
 import {exoResidentId} from './exoTrophies';
+import {boulderGeometry,capGeometry,columnGeometry,crownGeometry,floraMaterial,frondGeometry,trunkGeometry,type FloraUniforms} from './exoFlora';
 import tuning from './data/exoHuntTuning.json';
 import type {ExoHuntSession} from './exoHuntSession';
 import type {ExoSurface} from './exoSurface';
@@ -15,14 +16,14 @@ import type {Vec3} from './solar';
 export {habitatSites} from './habitatCells';
 export {graze} from './biosphere';
 
-const detail=[33,83,SENSE_RANGE];
+const detail=[33,83,SENSE_RANGE],leanDetail=[15,46,SENSE_RANGE];
 type Plant={p:T.Vector3;size:number;seed:number;region:string;plot:number;tufts:T.Vector3[]};
 
 /** What the hunt changes in the drawing of the wildlife. */
 export type HuntedWildlife={session:ExoHuntSession;world:ExoWorld;dt:number};
 
-function pool(geometry:T.BufferGeometry,capacity:number,glow=false){
-  const draw=new T.InstancedMesh(geometry,glow?new T.MeshBasicMaterial():new T.MeshLambertMaterial(),capacity);
+function pool(geometry:T.BufferGeometry,capacity:number,glow=false,material:T.MeshBasicMaterial|T.MeshLambertMaterial=glow?new T.MeshBasicMaterial():new T.MeshLambertMaterial()){
+  const draw=new T.InstancedMesh(geometry,material,capacity);
   draw.instanceMatrix.setUsage(T.DynamicDrawUsage);
   draw.frustumCulled=false;
   draw.count=0;
@@ -37,7 +38,13 @@ export class ExoHabitat{
   private readonly glow=pool(new T.OctahedronGeometry(1),1400,true);
   private readonly shadow=pool(new T.CircleGeometry(1,10).rotateX(-Math.PI/2),1500,true);
   private readonly heat=pool(new T.IcosahedronGeometry(1,1),1600,true);
-  private readonly pools=[this.stone,this.stem,this.blade,this.skin,this.glow,this.shadow,this.heat];
+  private readonly boulder:T.InstancedMesh;
+  private readonly trunk:T.InstancedMesh;
+  private readonly column:T.InstancedMesh;
+  private readonly cap:T.InstancedMesh;
+  private readonly crown:T.InstancedMesh;
+  private readonly frond:T.InstancedMesh;
+  private readonly pools:T.InstancedMesh[];
   /** Feet of every drawn or recently drawn resident, in chart metres. */
   readonly places=new Map<string,T.Vector3>();
   private hunted?:HuntedWildlife;
@@ -53,7 +60,15 @@ export class ExoHabitat{
   private plants:Plant[]=[];
   private revision=0;
 
-  constructor(){
+  constructor(flora:FloraUniforms={}){
+    const leaf=floraMaterial('leaf',flora),solid=floraMaterial('solid',flora);
+    this.boulder=pool(boulderGeometry(),700,false,solid);
+    this.trunk=pool(trunkGeometry(),900,false,solid);
+    this.column=pool(columnGeometry(),500,false,solid);
+    this.cap=pool(capGeometry(),700,false,solid);
+    this.crown=pool(crownGeometry(),900,false,leaf);
+    this.frond=pool(frondGeometry(),2600,false,leaf);
+    this.pools=[this.stone,this.stem,this.blade,this.skin,this.glow,this.shadow,this.heat,this.boulder,this.trunk,this.column,this.cap,this.crown,this.frond];
     this.root.add(...this.pools);
     const m=this.shadow.material;
     m.transparent=true;m.opacity=.28;m.depthWrite=false;
@@ -79,6 +94,8 @@ export class ExoHabitat{
   clearings:readonly ExoPoint[]=[];
   /** The scene casts real shadows: keep close growth behind the eye, drop the painted discs. */
   cast=false;
+  /** Economy: detailed plants stay close to the eye. */
+  lean=false;
   private load(chart:ExoChart,body:StarNode){
     this.chart=chart;this.revision++;
     const {centre,terrain}=chart;
@@ -114,14 +131,14 @@ export class ExoHabitat{
       if(size<.09)continue;
       for(let k=0;k<4;k++){
         const a=angle+k*2.4;
-        this.part(this.blade,k===3&&j%2?tints[4]:tints[3],origin.x+.17*Math.sin(a),origin.y+.37*size,
+        this.part(this.frond,k===3&&j%2?tints[4]:tints[3],origin.x+.17*Math.sin(a),origin.y+.37*size,
           origin.z+.17*Math.cos(a),.12*size,.68*size,.18*size,a,.32+.1*k+.13*Math.cos(time*2+phase));
       }
     }
     let h=plant.size;
     if(seed<.26){
-      this.part(this.stone,tints[0],x,y,z,h*.42,h*.34,h*.68,phase,.13);
-      if(!lod)this.part(this.stone,tints[1],x+.6*h,y,z-.3*h,h*.25,h*.2,h*.2,phase,.4);
+      this.part(lod<2?this.boulder:this.stone,tints[0],x,y,z,h*.42,h*.34,h*.68,phase,.13);
+      if(!lod)this.part(this.boulder,tints[1],x+.6*h,y,z-.3*h,h*.25,h*.2,h*.2,phase,.4);
       return;
     }
     h*=.34+.66*vigor;
@@ -131,22 +148,22 @@ export class ExoHabitat{
     const thorn=biome==='desert'||biome==='volcano'||biome==='ice'&&variant<.7||biome==='ruins'&&variant>.65;
     const sway=lod?0:Math.sin(time*1.35+phase)*h*.028;
     if(thorn){
-      this.part(this.stem,leaves,x,y+.31*h,z,.16*h,h*.83,.16*h,phase,.13);
+      this.part(lod<2?this.column:this.stem,leaves,x,y+.31*h,z,.16*h,h*.83,.16*h,phase,.13);
       if(lod===2)return;
       for(let i=0;i<(lod?3:6);i++){
         const a=i*2.4+phase,dx=Math.sin(a)*h,dz=Math.cos(a)*h;
-        this.part(this.blade,tints[3],x+.21*dx,y+.32*h,z+.21*dz,.106*h,.38*h,.13*h,a,.78);
+        this.part(this.frond,tints[3],x+.21*dx,y+.32*h,z+.21*dz,.106*h,.38*h,.13*h,a,.78);
       }
       if(flowering)this.part(this.glow,tints[4],x,y+.77*h,z,.11*h,.12*h,.11*h,phase);
       return;
     }
     const crown=y+h*.79;
-    this.part(this.stem,0x523d3a,x,y+.29*h,z,h*.094,h*.96,h*.094,phase);
-    this.part(this.stone,leaves,x+sway,crown,z,(fungus?.63:.42)*h,(fungus?.17:.32)*h,(fungus?.62:.49)*h,phase);
+    this.part(lod<2?this.trunk:this.stem,0x6a5048,x,y+.29*h,z,h*.094,h*.96,h*.094,phase);
+    if(lod>=2)this.part(this.stone,leaves,x+sway,crown,z,(fungus?.63:.42)*h,(fungus?.17:.32)*h,(fungus?.62:.49)*h,phase);
+    else if(fungus)this.part(this.cap,leaves,x+sway,crown,z,.63*h,.2*h,.62*h,phase);
     if(!lod)this.part(this.shadow,0x08131d,x,y+.054,z,h*.65,1,h*.5,phase);
     if(lod>=2)return;
     if(fungus){
-      this.part(this.blade,tints[3],x+sway,crown-.12*h,z,.51*h,.1*h,.51*h,phase);
       if(!lod&&flowering)for(let i=0;i<5;i++){
         const a=phase+i*1.257;
         this.part(this.glow,tints[4],x+sway+Math.sin(a)*h*.35,crown+.13*h,z+Math.cos(a)*h*.35,
@@ -154,15 +171,18 @@ export class ExoHabitat{
       }
       return;
     }
-    const count=lod?3:7;
-    for(let i=0;i<count;i++){
+    // One main crown and lower boughs. Each one is a volume of leaves.
+    this.part(this.crown,leaves,x+sway,crown,z,.47*h,.36*h,.53*h,phase);
+    for(let i=0;i<(lod?2:4);i++){
+      const a=i*2.4+phase,r=(.26+.05*i)*h;
+      this.part(this.crown,i%2?leaves:tints[3],x+sway+Math.cos(a)*r,y+h*(.6+.09*i),z+Math.sin(a)*r,h*(.29-.02*i),h*(.2+.01*i),h*(.29-.02*i),a+i);
+    }
+    if(!lod)for(let i=0;i<7;i+=2){
       const a=i*2.4+phase;
       const dx=Math.cos(a)*h,dz=Math.sin(a)*h;
       const k=.48+i*.043;
-      this.part(this.blade,tints[3],x+sway+.21*dx,y+h*k,z+.21*dz,h*.39,h*.058,h*.127,-a,0,i%2?.28:-.24);
-      if(!lod&&flowering&&i%2===0)this.part(this.glow,tints[4],x+.36*dx,y+h*(k+.12),z+.36*dz,h*.046,h*.084,h*.04,-a);
+      if(flowering)this.part(this.glow,tints[4],x+.36*dx,y+h*(k+.12),z+.36*dz,h*.046,h*.084,h*.04,-a);
     }
-    if(!lod&&flowering)this.part(this.blade,tints[4],x+sway,y+h*1.01,z,h*.112,h*.22,h*.11,phase);
   }
   /** A living part: lit skin, or its heat when the mask reads temperature. */
   private flesh(mesh:T.InstancedMesh,color:number,heat:number,x:number,y:number,z:number,
@@ -314,7 +334,7 @@ export class ExoHabitat{
       const plant=this.plants[i],p=plant.p;
       if(!mask[i]&&!(this.cast&&p.distanceToSquared(camera.position)<45*45))continue;
       if(p.distanceToSquared(ship)<95||p.distanceToSquared(camera.position)<5)continue;
-      const lod=this.visibility.lod(plant,p.distanceTo(camera.position),detail);
+      const lod=this.visibility.lod(plant,p.distanceTo(camera.position),this.lean?leanDetail:detail);
       if(lod<3)this.flora(plant,lod,tints,body.biome,plots.get(plant.region)?.[plant.plot],time);
     }
     for(const region of regions)for(const animal of region.animals){

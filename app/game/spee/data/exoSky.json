@@ -1,10 +1,15 @@
 {
   "turf": {"jungle": 1, "swamp": 0.85, "ocean": 0.7, "ruins": 0.55, "fungal": 0.6, "desert": 0.08, "ice": 0.12, "volcano": 0.1},
+  "grass": {
+    "jungle": {"height": 0.5, "width": 0.026}, "swamp": {"height": 0.74, "width": 0.022}, "ocean": {"height": 0.42, "width": 0.024},
+    "ruins": {"height": 0.34, "width": 0.022}, "fungal": {"height": 0.24, "width": 0.034}, "desert": {"height": 0.42, "width": 0.016},
+    "ice": {"height": 0.17, "width": 0.02}, "volcano": {"height": 0.2, "width": 0.022}
+  },
   "front": {"degrees": 1.9, "minutes": 19},
   "quality": {
-    "eco": {"steps": 0, "scale": 0.25, "shadow": 0, "light": 0},
-    "auto": {"steps": 26, "scale": 0.4, "shadow": 1024, "light": 3},
-    "high": {"steps": 46, "scale": 0.5, "shadow": 2048, "light": 5}
+    "eco": {"steps": 0, "scale": 0.25, "shadow": 0, "light": 0, "grass": 0},
+    "auto": {"steps": 26, "scale": 0.4, "shadow": 1024, "light": 3, "grass": 34},
+    "high": {"steps": 46, "scale": 0.5, "shadow": 2048, "light": 5, "grass": 50}
   },
   "shadowRadius": 62,
   "biomes": {

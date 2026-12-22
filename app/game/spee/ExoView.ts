@@ -4,6 +4,7 @@ import {PlanetConsole} from './PlanetOptics';
 import {Deployment} from './Deployment';
 import {ExoGround,palette,type ExoChart} from './ExoGround';
 import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
+import {ExoGrass} from './ExoGrass';
 import {ExoHabitat} from './ExoHabitat';
 import {fieldScout} from './PlanetScout';
 import {ExoCombatView} from './ExoCombatView';
@@ -27,7 +28,7 @@ import {missionJD,type SpeeState} from './simulation';
 /** Solid parts throw and receive shade; glows, glass and flat marks do not. */
 function shadowed(mesh:T.Mesh){
   const solid=[mesh.material].flat().every(m=>!(m instanceof T.MeshBasicMaterial)&&!m.transparent&&!(m instanceof T.ShaderMaterial));
-  mesh.castShadow=mesh.receiveShadow=solid;
+  mesh.receiveShadow=solid;mesh.castShadow=solid&&!mesh.userData.lawn;
 }
 
 function loop(count:number,color:number,opacity:number){
@@ -48,7 +49,8 @@ export class ExoView{
   private readonly size=new T.Vector2();
   private readonly ground:ExoGround;
   private readonly galleries=new ExoGalleryView();
-  private readonly life=new ExoHabitat();
+  private readonly life:ExoHabitat;
+  private readonly grass:ExoGrass;
   private readonly craft:T.Group;
   private readonly seat:PilotSeat;
   private readonly instruments:PlanetConsole;
@@ -76,13 +78,15 @@ export class ExoView{
     this.craft.add(this.instruments.root);
     const noise=world.orbit.bayMaps.noise;
     this.ground=new ExoGround(noise);
+    this.life=new ExoHabitat(this.ground.flora);
+    this.grass=new ExoGrass(this.ground.flora);
     this.ruins=new ExoRuinView(noise);
     this.sky=new StarView(noise);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
     this.scene.add(this.combat.root,this.combat.flash);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
-    this.scene.add(this.ground.mesh,this.ruins.root,this.life.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
+    this.scene.add(this.ground.mesh,this.ruins.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.shadow,this.aim);
   }
 
@@ -161,7 +165,7 @@ export class ExoView{
       air.uniforms.exoMist.value=thermal?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
       air.floor.value=pos.y;
       const {soil}=this.ground,tint=palette(b),frosty=weather.falling==='snow',dusty=weather.falling==='ash'||weather.falling==='sand';
-      soil.turf.value.setHex(tint[3]);soil.turfAmount.value=(tuning.turf as Record<string,number>)[b.biome]??.4;
+      soil.turf.value.setHex(tint[3]).lerp(this.tone.setHex(tint[1]),.24);soil.turfAmount.value=(tuning.turf as Record<string,number>)[b.biome]??.4;
       soil.wet.value=weather.wet;soil.ripples.value=weather.falling==='sand'?1:0;
       soil.loose.value=frosty?.45+.4*weather.fall:dusty?.18+.3*weather.fall:0;
       soil.looseTint.value.setHex(frosty?0xe9f3f8:weather.falling==='ash'?0x4a4443:tint[1]);
@@ -213,9 +217,14 @@ export class ExoView{
       else{this.combat.root.visible=false;this.combat.flash.intensity=0;}
       // Blades, bolt and blood are hidden on arrival. Build their shaders now, not at the first shot.
       air.key.castShadow=cast;
-      this.life.cast=cast;
+      this.life.cast=cast;this.life.lean=tier==='eco';
       air.follow(pos.clone().add(new T.Vector3(0,Math.min(h,160),0)));
       const yawOf=chart?chart.yaw(e,bearing):bearing;
+      this.ground.breeze(yawOf,weather.wind,weather.gust,f.time,dt);
+      const reach=chart&&!at?tuning.quality[tier].grass:0;
+      if(chart&&reach)this.grass.update({chart,at:e,biome:b.biome,bloom:tint[4],camera:c,feet:foot?pos:undefined,reach,height:h,
+        craft:this.craft.visible?this.craft.position:undefined,clearings:this.life.clearings});
+      else this.grass.root.visible=false;
       this.tone.copy(air.fill.color).lerp(air.key.color,.35);
       this.rain.update(weather,yawOf,pos.y,this.tone,f.time,dt,!thermal&&!(at&&at.underground)&&h<700,tier==='eco');
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;

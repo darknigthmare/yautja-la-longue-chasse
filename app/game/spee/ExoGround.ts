@@ -2,6 +2,7 @@ import * as T from 'three';
 import {buildGallery,galleryOpenings,releaseGallery} from './GalleryMesh';
 import type {Gallery} from './gallery';
 import {surfaceFrame,shadeSoil,spatialHash,type ExoPoint,type ExoTerrain,type ExoGallery} from './exoTerrain';
+import type {FloraUniforms} from './exoFlora';
 import {SOIL_COLOR,SOIL_GLSL,SOIL_NORMAL,SOIL_SHEEN} from './exoSoil';
 import {add,dot,mul,sub,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
@@ -88,14 +89,15 @@ export class ExoGround{
   private readonly basis=new T.Matrix3();
   /** Turf colour and amount, wet ground, loose cover (snow, ash, sand) and its colour. */
   readonly soil={turf:{value:new T.Color()},turfAmount:{value:0},wet:{value:0},loose:{value:0},looseTint:{value:new T.Color()},ripples:{value:0}};
+  /** World anchor, soil and wind, for everything that grows on this ground. */
+  readonly flora:FloraUniforms;
   constructor(noise:T.Texture){
+    this.flora={exoOrigin:{value:this.origin},exoBasis:{value:this.basis},grainMap:{value:noise},...this.soil,
+      exoClock:{value:0},exoGust:{value:0},exoWindTo:{value:new T.Vector2(0,1)},exoDrift:{value:new T.Vector3()}};
     this.mesh.frustumCulled=false;
     // Keep detail anchored in body coordinates when the chart is rebased.
     this.mesh.material.onBeforeCompile=shader=>{
-      shader.uniforms.exoOrigin={value:this.origin};
-      shader.uniforms.exoBasis={value:this.basis};
-      shader.uniforms.grainMap={value:noise};
-      Object.assign(shader.uniforms,this.soil);
+      Object.assign(shader.uniforms,this.flora);
       shader.vertexShader='varying vec3 rock;uniform vec3 exoOrigin;uniform mat3 exoBasis;\n'+
         shader.vertexShader.replace('#include <begin_vertex>',
           '#include <begin_vertex>\nrock=exoOrigin+exoBasis*position;');
@@ -145,6 +147,15 @@ export class ExoGround{
       this.resident.delete(site);
     }
     this.openings(visible);
+  }
+  private readonly gale=new T.Vector3();
+  /** The wind blows towards `bearing` in the chart; gusts travel over the ground, not over the screen. */
+  breeze(bearing:number,speed:number,gust:number,time:number,dt:number){
+    const {exoClock,exoGust,exoWindTo,exoDrift}=this.flora;
+    exoClock.value=time%4096;exoGust.value=gust;
+    (exoWindTo.value as T.Vector2).set(Math.sin(bearing),-Math.cos(bearing));
+    const d=exoDrift.value as T.Vector3,go=this.gale.set(Math.sin(bearing),0,-Math.cos(bearing)).applyMatrix3(this.basis).multiplyScalar(speed*dt/8);
+    d.add(go);d.set(d.x%256,d.y%256,d.z%256);
   }
   update(e:ExoPoint,body:StarNode,terrain:ExoTerrain,altitude:number){
     const r=body.radius,center=mul(surfaceFrame(e).up,r);

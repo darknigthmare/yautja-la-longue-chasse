@@ -39,7 +39,8 @@ export const SOIL_COLOR=`
   vec3 bare=mix(vec3(dot(soilBase,vec3(.33))),soilBase,.55)*(.42+.62*fine+.5*smoothstep(.42,.62,coarse));
   vec3 c=mix(earth,bare,cliff);
   // Small stones break the surface close to the eye.
-  float pebble=smoothstep(.72,.8,exoSmooth(grainMap,rock*4.+23.))*soilNear*(1.-cliff);
+  float edge=min(.16,pixelSize*9.);
+  float pebble=smoothstep(.72-edge,.8+edge,exoSmooth(grainMap,rock*4.+23.))*soilNear*(1.-cliff)*(1.-smoothstep(.12,.4,pixelSize*4.));
   c=mix(c,bare*(.8+.5*grit),pebble*.8);
   float grown=turfAmount*exoTurf(grainMap,rock)*(1.-cliff)*(1.-pebble);
   c=mix(c,turf*(.34+.46*fine+.4*coarse+.7*(grit-.5)),grown*.85);
@@ -50,7 +51,7 @@ export const SOIL_COLOR=`
   float pool=soilWet*smoothstep(.55,.4,coarse+.3*(fine-.5))*smoothstep(.93,.985,flatness)*soilNear;
   c*=1.-.42*soilWet;c=mix(c,c*.55,pool);
   float wave=ripples*soilNear*(1.-cliff)*sin((rock.x*.8+rock.z*.6+rock.y*.5+3.*coarse)*5.6+4.*fine);
-  soilHeight=(.44*coarse+.1*fine+.03*grit*soilNear+.05*pebble)*(1.-pool)+.012*wave;
+  soilHeight=(.44*coarse+.1*fine+.03*grit*soilNear+.05*pebble*(1.-smoothstep(.004,.016,pixelSize)))*(1.-pool)+.012*wave;
   soilWet=max(soilWet*.35,pool);
   diffuseColor.rgb=c;
 `;
