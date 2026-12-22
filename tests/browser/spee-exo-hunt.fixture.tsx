@@ -13,6 +13,7 @@ import {exoWeather} from '../../app/game/spee/exoWeather';
 import {mul,starSystem,STAR_SYSTEMS,stellarPositions} from '../../app/game/spee/starCatalog';
 import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
+import {GEAR_KEY,newGearRegister,veinsNear,type GearRegister} from '../../app/game/spee/exoGear';
 import {CALLS_KEY,newCallRegister,type CallKind} from '../../app/game/spee/exoCalls';
 import {plotIndex,regionKey,regionOf} from '../../app/game/spee/habitatCells';
 import {exoNiche,exoProtection,type ExoProtection,type Niche} from '../../app/game/spee/exoBestiary';
@@ -24,7 +25,7 @@ import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
 type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean};
-type Stage={sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -86,6 +87,13 @@ async function stage(o:Stage){
     const visits=all.filter(n=>n!==site).slice(0,others).map(({x,y,z})=>({...w,x,y,z,read:[0,1,2,3],jd}));
     if(read)visits.push({...w,x:site.x,y:site.y,z:site.z,read,jd});
     localStorage.setItem(RUIN_KEY,JSON.stringify({version:1,visits} satisfies RuinRegister));
+  }
+  if(o.gear)localStorage.setItem(GEAR_KEY,JSON.stringify({...newGearRegister(),...o.gear}));
+  if(o.vein){
+    // Three metres short of the nearest outcrop, facing it.
+    const {vein}=veinsNear(newGearRegister(),w,e,400,makeTerrain(body))[0];
+    Object.assign(e,travel(vein,2,2.8,body.radius));delete (e as {turn?:number}).turn;
+    e.heading=rangeTo(e,vein,body.radius).bearing;
   }
   // Clear ground around the hunter: only the staged residents remain in reach.
   const biosphere=log.biosphere!;

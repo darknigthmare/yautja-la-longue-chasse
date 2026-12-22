@@ -38,7 +38,7 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
     <div className={css.vitals} aria-label="État du chasseur">
       <Meter name="Vie" value={h.health} low={35}/>
       <Meter name="Souffle" value={h.stamina} low={26}/>
-      <Meter name="Charge" value={h.charge} low={32}/>
+      <Meter name="Charge" value={h.charge} low={h.load}/>
       {(h.health<99.5||h.healing>0)&&<div className={css.kits}>{h.healing>0?'Soin '+percent(h.healing)+' %':
         h.kits?<><kbd>H</kbd>Soins {h.kits}</>:'Plus aucun soin'}</div>}
       {(h.cloaked||h.vision!=='bare')&&<div className={css.modes}>{h.cloaked&&<span>Voile actif</span>}{h.vision!=='bare'&&<span>Vision · {visionName(h.vision)}</span>}</div>}
@@ -65,7 +65,7 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
       {!h.trophy&&h.left>0&&!h.threats.length&&<small>Un corps vous attend · Repère vert</small>}
     </div>
     <div className={css.touch}>
-      {button('blade','Lames','⫽')}{button('plasma','Plasma','◉',false,h.charge<32)}
+      {button('blade','Lames','⫽')}{button('plasma','Plasma','◉',false,h.charge<h.load)}
       {button('dodge','Esquive','⤺')}{button('scan','Analyse','⌖')}
       {button('veil','Voile','◌',h.veil)}{button('thermal',lensOf(h.vision)?.label??'Vision','◐',h.vision!=='bare')}
       {button('heal','Soin','✚',h.healing>0,!h.kits||h.health>=100)}{button('book','Trophées','◈')}

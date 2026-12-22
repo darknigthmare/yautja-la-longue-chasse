@@ -90,8 +90,8 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
     await page.evaluate(()=>window.speeHold(null));
   };
   /** Drag the view by an angle, like a player. */
-  const turn=async (yaw,pitch=0)=>{
-    const [w,h]=size,scale=Math.max(360,h)/Math.PI,x=w*.5,y=h*.45,most=w*.42;
+  const turn=async (yaw,pitch=0,from=.45)=>{
+    const [w,h]=size,scale=Math.max(360,h)/Math.PI,x=w*.5,y=h*from,most=w*.42;
     const strokes=Math.max(1,Math.ceil(Math.abs(yaw*scale)/most));
     for(let i=0;i<strokes;i++){
       await page.mouse.move(x,y);await page.mouse.down();
@@ -270,6 +270,47 @@ const scenes={
     await g.turn(0,-.12);await g.pause(200);await g.shot('22-pas-frais');
     await g.key('l');await g.page.getByRole('button',{name:'Espèces'}).click();
     assert.equal(await g.page.locator('[data-book-species]').count(),4);await g.shot('23-bestiaire');
+    await g.context.close();
+  },
+  async recolte(){
+    // Dig one outcrop, read the bag far from the ship, then forge on the deck.
+    const g=await open('recolte'),{page}=g,gear=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')));
+    page.setDefaultTimeout(40000);
+    await g.start({...home,third:false,vein:true,animals:[]});
+    await page.locator('[data-exo-action="harvest"]').waitFor();await g.turn(0,-.3,.3);await g.pause(200);await g.shot('60-filon');
+    await g.key('t');await g.key('t');await g.key('t');await g.at('[data-hunt-vision=relief]');await g.pause(300);await g.shot('61-releve');
+    await g.key('e');await page.waitForFunction(()=>localStorage.getItem('spee.exo.gear'));
+    const dug=await gear(),n=Object.values(dug.bag).reduce((a,b)=>a+b,0);
+    assert.equal(dug.taken.length,1);assert.ok(n>0);
+    assert.equal(await page.locator('[data-exo-action="harvest"]').count(),0);await g.shot('62-extrait');
+    await g.key('l');await page.getByRole('button',{name:'Équipement',exact:true}).click();
+    await page.locator('[data-forge-bag="'+n+'"]').waitFor();assert.equal(await page.getByRole('button',{name:'Forger'}).count(),0);
+    await g.shot('63-paquetage');
+    await g.context.close();
+    // A new expedition starts on the deck.
+    const deck=await open('recolte-bord'),ship=deck.page;
+    ship.setDefaultTimeout(40000);
+    await ship.evaluate(s=>window.speeHangar(s),{hung:0,carried:0,systems:[home.system]});
+    await ship.evaluate(r=>localStorage.setItem('spee.exo.gear',JSON.stringify(r)),{...dug,bag:{metal:8,crystal:8,resin:4}});
+    await ship.evaluate(()=>window.speeMount());
+    await ship.locator('[data-spee-action="interact"]').click();await ship.locator('[data-spee-action="trophies"]').click();
+    await ship.getByRole('button',{name:'Équipement',exact:true}).click();
+    await ship.locator('[data-gear=coil]').getByRole('button',{name:'Forger'}).click();await ship.locator('[data-gear=coil][data-owned=true]').waitFor();
+    await deck.shot('64-forge');
+    const made=await ship.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')));assert.deepEqual(made.gear,['coil']);assert.deepEqual(made.bag,{metal:5,crystal:3,resin:4});
+    await deck.context.close();
+  },
+  async recoltetactile(){
+    const g=await open('recoltetactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(40000);
+    await g.start({...home,vein:true,animals:[],gear:{bag:{metal:4,crystal:2,resin:1},gear:['soles']}});
+    await page.locator('[data-exo-action="harvest"]').waitFor();await g.pause(300);await g.shot('65-filon-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await page.locator('[data-exo-action="harvest"]').tap();await page.locator('[data-exo-action="harvest"]').waitFor({state:'detached'});
+    await page.locator('[data-hunt-action="book"]').tap();await page.getByRole('button',{name:'Équipement',exact:true}).tap();
+    await page.locator('[data-forge-gear="1"]').waitFor();await g.pause(400);await g.shot('66-forge-390');
+    assert.deepEqual(await page.evaluate(()=>{const r=document.querySelector('[role=dialog]').getBoundingClientRect();return [r.left>=0,r.right<=innerWidth,r.top>=0,r.bottom<=innerHeight].join();}),'true,true,true,true');
+    assert.equal(await page.evaluate(()=>{const p=document.querySelector('[role=dialog]');return p.scrollWidth>p.clientWidth;}),false);
     await g.context.close();
   },
   async defaite(){

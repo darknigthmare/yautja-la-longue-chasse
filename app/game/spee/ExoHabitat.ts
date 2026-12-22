@@ -252,7 +252,7 @@ export class ExoHabitat{
     if(session.vision!=='trace')return;
     const {prints}=session.steps,eye=this.visibility.camera.position,far=vision.prints.drawM;
     for(let i=0;i<prints.length;i++){
-      const t=prints[i],left=printLeft(now-t.tick,wet);
+      const t=prints[i],left=printLeft(now-t.tick,wet,session.steps.keep);
       if(left<=.03)continue;
       const p=chart.position(t);
       if(p.distanceToSquared(eye)>far*far||!this.visibility.sphereVisible(p.x,p.y,p.z,.6))continue;

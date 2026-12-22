@@ -28,9 +28,9 @@ export function adviseVision(deltaK: number): ExoVision {
 }
 
 /** A footprint from 1 (fresh) to 0 (gone). Wet ground washes it away sooner. */
-export function printLeft(ageTicks: number, wet: number) {
+export function printLeft(ageTicks: number, wet: number, keep = 1) {
   const {fadeTicks, wash} = tuning.prints;
-  return Math.max(0, 1 - ageTicks / (fadeTicks * (1 - wash * Math.min(1, Math.max(0, wet)))));
+  return Math.max(0, 1 - ageTicks / (fadeTicks * keep * (1 - wash * Math.min(1, Math.max(0, wet)))));
 }
 
 export type Print = {lat: number; lon: number; heading: number; tick: number; hunter: boolean};
@@ -44,6 +44,8 @@ export class PrintBook {
   private due = 0;
 
   get waiting() { return this.due; }
+  /** Longer memory of a better lens. */
+  keep = 1;
   /** `range` measures metres between two points of the world. */
   note(tick: number, viewer: {lat: number; lon: number}, walkers: Iterable<readonly [string, Walker]>,
     range: (a: {lat: number; lon: number}, b: {lat: number; lon: number}) => number) {
@@ -62,7 +64,7 @@ export class PrintBook {
     }
     for (const id of this.last.keys()) if (!near.has(id)) this.last.delete(id);
     if (this.prints.length > t.limit) this.prints.splice(0, this.prints.length - t.limit);
-    while (this.prints.length && tick - this.prints[0].tick > t.fadeTicks) this.prints.shift();
+    while (this.prints.length && tick - this.prints[0].tick > t.fadeTicks * this.keep) this.prints.shift();
   }
   clear() { this.prints.length = 0; this.last.clear(); this.due = 0; }
 }

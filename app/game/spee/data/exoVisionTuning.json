@@ -11,7 +11,7 @@
     "key": "#cbb8ff", "fill": "#8f78cf", "floor": "#1d1230", "haze": 5, "lens": [0.46, 0.33, 0.78, 0.94], "lines": 0
   },
   "relief": {
-    "label": "Relevé", "note": "Relevé · formes, points faibles et inscriptions",
+    "label": "Relevé", "note": "Relevé · filons, points faibles et inscriptions",
     "air": "#04190f", "zenith": [0.001, 0.007, 0.005], "rim": [0.008, 0.045, 0.028],
     "key": "#b9ffdc", "fill": "#58a888", "floor": "#0a2219", "haze": 3, "lens": [0.16, 0.62, 0.42, 0.95], "lines": 1
   },

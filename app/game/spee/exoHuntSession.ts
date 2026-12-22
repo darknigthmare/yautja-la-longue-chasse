@@ -9,6 +9,7 @@ import {
 import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
 import {atTrophyWall, exoCarried, exoResidentId, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
 import type {ResidentControl} from './biosphere';
+import type {GearEffects, Vein} from './exoGear';
 import type {RuinScene} from './exoRuinSession';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
@@ -63,6 +64,8 @@ export class ExoHuntSession {
   /** Steps of the animals, as walked since the hunter set foot here. */
   readonly steps = new PrintBook();
   private ground = '';
+  /** Set by the expedition from the tools that the hunter wears. */
+  gear?: GearEffects;
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
@@ -135,7 +138,7 @@ export class ExoHuntSession {
     const world = exoWorldOf(log);
     this.watch(log, world);
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd)};
+      wind: world && exoWind(world, jd), gear: this.gear};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
     this.hunt = turn.hunt;
@@ -150,6 +153,7 @@ export class ExoHuntSession {
     const e = log.exo, {tick} = this.hunt.save, place = world ? world.system + '/' + world.body : '';
     if (place !== this.ground || !e?.onFoot) { this.ground = place; this.steps.clear(); }
     if (!world || !e?.onFoot || e.underground || tick < this.steps.waiting) return;
+    this.steps.keep = this.gear?.prints ?? 1;
     const {radius} = exoHuntBody(world)!;
     const walkers = (log.biosphere?.regions ?? []).filter(h => h.system === world.system && h.body === world.body)
       .flatMap(h => h.animals.map(a => [exoResidentId(h, a.seed), a] as const));
@@ -196,6 +200,8 @@ export class ExoHuntSession {
     this.say((count > 1 ? count + ' trophées rejoignent' : 'Le trophée rejoint') + ' le mur · Honneur ' + save.honor, 'good');
     return true;
   }
+  /** Word from another part of the expedition, on the same line of the mask. */
+  tell(text: string, good: boolean) { this.say(text, good ? 'good' : 'warn'); }
   /** The ship looks after a hunter who kept a word: dressings and wounds, never honour. */
   refit(text: string) {
     this.hunt = {...this.hunt, save: {...this.hunt.save, kits: tuning.hunter.kits, health: tuning.hunter.health}};
@@ -245,7 +251,7 @@ export class ExoHuntSession {
       veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
       healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0,
       trophy: target ? {value: target.value, progress: (taking?.ticks ?? 0) / tuning.trophy.holdTicks} : null,
-      core: this.coreReady(log), warning: this.warning,
+      core: this.coreReady(log), warning: this.warning, load: tuning.plasma.charge * (this.gear?.plasmaCharge ?? 1),
       wind: world && log.exo ? wrap(exoWind(world, jd) - log.exo.heading) : 0,
       hurt: seen.threats.length > 0 || save.health < tuning.hunter.health,
       notice: this.notice && this.notice.until > this.time ? this.notice : null,
@@ -255,5 +261,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene};
+export type HuntScene = {session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;
