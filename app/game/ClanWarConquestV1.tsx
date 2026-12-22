@@ -49,6 +49,7 @@ import type { PitVersusFighterId } from "./systems/pitRosterExpansion";
 import type { PitArenaId } from "./systems/pitCombat";
 import { clanWarFieldActionKindForModeV1, clanWarFieldActionRaidKindForModeV1, clanWarFieldActionTheatreKindForModeV1 } from "./systems/clanWarFieldActionV1";
 import type { MissionResult } from "./types";
+import { wornTrophyHuntV1 } from "./systems/wornTrophyHuntV1";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
 const PitCanvas = lazy(() => import("./PitCanvas"));
@@ -471,7 +472,7 @@ function HuntMission({ save, biome, point, onConclude }: { save: SaveGame; biome
   const outfit = outfitForModeV146(save.customizationV146 ?? emptyCustomizationV146(), "campaign");
   const appearance = outfit ? normalizeHunterAppearanceV146(outfit.appearance) : save.appearance;
   return <Suspense fallback={<p role="status">Insertion sur le territoire…</p>}>
-    <HuntCanvas mission={mission} encounterRun={point.attempts} loadout={save.loadout} inventory={save.inventory} appearance={appearance}
+    <HuntCanvas mission={mission} encounterRun={point.attempts} wornTrophiesV1={wornTrophyHuntV1(save)} loadout={save.loadout} inventory={save.inventory} appearance={appearance}
       difficulty={save.settings.difficultyId} controlBindings={save.settings.controlBindings} huntAccessibility={save.settings.huntAccessibility}
       reducedGore={save.settings.reducedGore} screenShake={save.settings.screenShake} highContrastVision={save.settings.highContrastVision}
       onFinish={(result: MissionResult) => onConclude(conquestOutcomeFromHuntV1(result))}

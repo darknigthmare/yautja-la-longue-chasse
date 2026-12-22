@@ -163,6 +163,8 @@ import { applyBiomaskPigmentV116, commitHunterChromaticsV116 } from "./systems/h
 import { HUNTER_SKIN_TONES as SKIN_OPTIONS, appearanceWithSkinTone } from "./hunterSkinTones";
 import { commitHunterCustomizationV146 } from "./systems/hunterCustomizationPersistenceV146";
 import { TrophyHallRefitPanel, TrophyUsageControlsV147, TrophyUsageSummaryV147 } from "./TrophyUsagesV147";
+import { huntPlanetCodeV1 } from "./systems/huntPlanetCodeV1";
+import { wornTrophyHuntV1 } from "./systems/wornTrophyHuntV1";
 import { applyTrophyUsageV147, isPersonalShipTrophyDisplayV147, type TrophyUsageActionV147 } from "./systems/trophyUsagesV147";
 import CloudAccountV71, { openCloudAccountV71 } from "./CloudAccountV71";
 import HomeworldModularHunter from "./HomeworldModularHunter";
@@ -9919,6 +9921,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                         </div>
                       </li>
                     ))}
+                    {[huntPlanetCodeV1(selectedMission.id)].map((trial) => trial && (
+                      <li key="planet-code" data-planet-code-v1={trial.condition}>
+                        <span>+{trial.bonus}</span>
+                        <div>
+                          <strong>{trial.label}</strong>
+                          <small>{trial.description} · épreuve facultative de {selectedMission.planetName}</small>
+                        </div>
+                      </li>
+                    ))}
                   </ul>
                 </section>
                 <p className="source-badge">
@@ -11394,6 +11405,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             appearance={huntResumePayload?.biomaskAppearanceV2 ?? huntRuntimeSave?.appearance ?? campaignAppearanceV146(activeMissionSave)}
             prostheticsVisualV1={missionProstheticsVisualV1}
             heavyWearV146={activeMissionSave.customizationV146?.heavyWear}
+            wornTrophiesV1={wornTrophyHuntV1(activeMissionSave)}
             playerRecoverySpeedV1={playerProstheticsEffectsV1(activeMissionSave.prostheticsV1, activeMissionSave.createdAt).moveSpeedMultiplier}
             playerInjuryModeV1={inspectPlayerProstheticsV1(activeMissionSave.prostheticsV1, activeMissionSave.createdAt).state?.mode ?? "standard"}
             playerTraumaEnabledV1={evaluateClanShipAccess(activeMissionSave).allowed &&

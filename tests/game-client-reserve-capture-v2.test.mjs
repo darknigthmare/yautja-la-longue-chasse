@@ -334,6 +334,7 @@ function captureWrapperRenderer(c) {
     reserveCaptureBiomaskEntryIssueV3: c.fixture.source.load('app/game/systems/biomaskReserveEntryV3.ts').reserveCaptureBiomaskEntryIssueV3,
     previewReserveCaptureBiomaskReconciliationV4: c.fixture.source.load('app/game/systems/biomaskReserveReconciliationV4.ts').previewReserveCaptureBiomaskReconciliationV4,
     mimicryCapturedGoalsV276: c.environment.mimicryCapturedGoalsV276,
+    wornTrophyHuntV1: c.fixture.source.load('app/game/systems/wornTrophyHuntV1.ts').wornTrophyHuntV1,
   };
   const wrapper = new Function(...Object.keys(bindings), compiled)(...Object.values(bindings));
   return props => { cursor = 0; const element = wrapper(props); assert.equal(element.type, Canvas); return element.props; };
