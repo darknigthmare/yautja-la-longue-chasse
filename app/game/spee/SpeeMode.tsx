@@ -166,7 +166,7 @@ function Pad({game,flight}:{game:Expedition;flight:boolean}) {
 function Hud({f,game}:View) {
   const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
   if(p==='space'&&f.s.space?.interior)return <StationInteriorHud log={f.s.space} onAction={a=>game.station(a)} pad={<Pad game={game} flight={false}/>}/>;
-  if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} call={f.call} ruins={f.ruins} stela={()=>game.stela()} gear={f.gear} harvest={()=>game.harvest()} hunt={f.hunt} hunter={a=>game.hunter(a)} hold={down=>game.inputs.hold('KeyE',down)} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot}/>}/>;
+  if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} call={f.call} ruins={f.ruins} stela={()=>game.stela()} gear={f.gear} camp={f.camp} fires={game} harvest={()=>game.harvest()} hunt={f.hunt} hunter={a=>game.hunter(a)} hold={down=>game.inputs.hold('KeyE',down)} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot}/>}/>;
   if(p==='space')return <SpaceHud f={f} game={game} pad={<Pad game={game} flight/>}/>;
   if(f.crossing) return <Transit game={game} f={f}/>;
   const crossing=!!f.bridge&&foot;

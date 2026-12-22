@@ -6,9 +6,9 @@ import type { Action, Controls } from './simulation';
 
 type Mode = 'photo' | 'walk' | 'hunt' | 'flight' | 'orbit' | 'paused' | 'transit';
 /** On foot on a distant world only. Everywhere else the keys keep their meaning. */
-export type HuntCommand = 'blade' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book';
+export type HuntCommand = 'blade' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp';
 type Command = Exclude<Action,'dock'> | 'pause' | HuntCommand;
-const huntCommands: readonly string[] = ['blade', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book'];
+const huntCommands: readonly string[] = ['blade', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp'];
 export const isHuntCommand = (action: string): action is HuntCommand => huntCommands.includes(action);
 const buttons: Record<Exclude<Command,'field' | HuntCommand>, number> = {
   pause: pad.START, back: pad.B, interact: pad.A, jump: pad.X, view: pad.Y,
@@ -21,11 +21,11 @@ const shortcuts: Partial<Record<string, Command>> = {
 };
 const huntButtons = {
   pause: pad.START, interact: pad.A, scan: pad.B, dodge: pad.X, view: pad.Y, veil: pad.LB, thermal: pad.RB,
-  plasma: pad.LT, blade: pad.RT, book: pad.BACK, heal: pad.UP, cloak: pad.DOWN, turn: pad.RIGHT,
+  plasma: pad.LT, blade: pad.RT, book: pad.BACK, heal: pad.UP, cloak: pad.DOWN, turn: pad.RIGHT, camp: pad.LEFT,
 } satisfies Partial<Record<Command, number>>;
 const huntShortcuts: Partial<Record<string, Command>> = {
   Escape: 'pause', KeyE: 'interact', KeyV: 'view', KeyG: 'cloak', KeyB: 'turn', KeyT: 'thermal',
-  KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book',
+  KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book', KeyK: 'camp',
 };
 const axes = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyZ', 'KeyQ', 'Comma','Period', 'KeyC', 'ShiftLeft', 'ShiftRight',

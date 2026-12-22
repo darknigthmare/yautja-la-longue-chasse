@@ -6,6 +6,7 @@ import {
   GEAR_KEY, BAG, carried, forge, dropMaterial, gearEffects, materialCard, newGearRegister, readGearRegister, stow, takeVein, veinAt, veinsNear,
   type Bag, type Gear, type GearEffects, type GearRegister, type Material, type Vein,
 } from './exoGear';
+import {barter, type Cost} from './exoCamp';
 import type {SpaceLog} from './space';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
@@ -59,6 +60,13 @@ export class ExoGearSession {
     if (!this.adopt(takeVein(this.register, vein))) return {text: 'Paquetage plein · ' + carried(this.register.bag) + ' / ' + BAG, done: false};
     log.exo!.alert = data.alertS;
     return {text: materialCard(vein.material).name + ' +' + vein.amount + ' · Paquetage ' + carried(this.register.bag) + ' / ' + BAG, done: true};
+  }
+  /** Pays and receives in one gesture. False when the bag cannot do both. */
+  trade(cost: Cost, gain: Cost) {
+    const next = barter(this.register, cost, gain);
+    if (typeof next === 'string') return false;
+    this.adopt(next);
+    return true;
   }
   /** Salvage of a wreck. Returns the number of units that found room. */
   salvage(found: Bag) {

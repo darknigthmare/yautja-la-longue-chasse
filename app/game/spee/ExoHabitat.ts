@@ -4,7 +4,7 @@ import {FrustumBatch} from './FrustumBatch';
 import {palette,type ExoChart} from './ExoGround';
 import {habitatSites,plotIndex,regionKey,regionOf} from './habitatCells';
 import {MATURITY,SENSE_RANGE,localHabitats,residentPose,type Biosphere,type Plot,type Resident} from './biosphere';
-import {plantSite,rangeTo,surfaceFrame,wrap,type ExoPoint} from './exoTerrain';
+import {clearingKey,plantSite,rangeTo,surfaceFrame,wrap,type ExoClearing} from './exoTerrain';
 import {exoNiche,exoSpecies,sameExoWorld,type ExoSpecies,type ExoWorld,type Niche} from './exoBestiary';
 import {exoResidentId} from './exoTrophies';
 import {boulderGeometry,capGeometry,columnGeometry,crownGeometry,floraMaterial,frondGeometry,trunkGeometry,type FloraUniforms} from './exoFlora';
@@ -112,7 +112,8 @@ export class ExoHabitat{
     this.bounds.set([p.x,p.y+size*.5,p.z,Math.max(size*1.6,tufts.length?7:0)],i*4);
   }
   /** Nothing grows through the paved ground of a ruin. */
-  clearings:readonly ExoPoint[]=[];
+  clearings:readonly ExoClearing[]=[];
+  private cleared='';
   /** The scene casts real shadows: keep close growth behind the eye, drop the painted discs. */
   cast=false;
   /** Economy: detailed plants stay close to the eye. */
@@ -120,14 +121,14 @@ export class ExoHabitat{
   private load(chart:ExoChart,body:StarNode){
     this.chart=chart;this.revision++;
     const {centre,terrain}=chart;
-    const bare=this.clearings.map(p=>chart.position(p));
+    const bare=this.clearings.map(p=>({...chart.position(p),r:(p.clear??16)+1}));
     this.plants=[];
     const lush=['jungle','fungal','swamp'].includes(body.biome);
     for(const {position,seed} of habitatSites(centre,terrain.radius,terrain.seed)){
       const {x,y,z}=position;
       if(seed>=.038&&!terrain.cut(x,y,z)&&!terrain.opening?.(x,y,z)&&this.plants.length<1600){
         const p=chart.project(position,terrain.base(x,y,z));
-        if(bare.some(c=>(c.x-p.x)**2+(c.z-p.z)**2<17**2))continue;
+        if(bare.some(c=>(c.x-p.x)**2+(c.z-p.z)**2<c.r**2))continue;
         const size=.7+(seed*119%1)**2*(lush?7:3.7);
         this.plant(seed,p,size,position,chart);
       }
@@ -375,7 +376,10 @@ export class ExoHabitat{
     this.hunted=hunted;this.viewer=e;
     this.root.visible=e.altitude<180&&!e.underground;
     if(!this.root.visible)return;
-    if(this.chart!==chart){this.load(chart,body);this.places.clear();}
+    const cleared=clearingKey(this.clearings);
+    if(this.chart!==chart){this.cleared=cleared;this.load(chart,body);this.places.clear();}
+    // A camp was raised or folded: only the plants change.
+    else if(this.cleared!==cleared){this.cleared=cleared;this.load(chart,body);}
     this.surveyed();
     for(const m of this.pools)m.count=0;
     this.visibility.begin(camera);

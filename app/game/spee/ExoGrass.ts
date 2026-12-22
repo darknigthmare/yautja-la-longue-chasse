@@ -3,7 +3,7 @@ import tuning from './data/exoSky.json';
 import type {ExoChart} from './ExoGround';
 import type {FloraUniforms} from './exoFlora';
 import {TURF_GLSL} from './exoSoil';
-import {spatialHash,surfaceFrame,type ExoPoint} from './exoTerrain';
+import {clearingKey,spatialHash,surfaceFrame,type ExoClearing,type ExoPoint} from './exoTerrain';
 
 type Lawn={height:number;width:number};
 type Cell={p:ExoPoint;h:number[];seed:number;bare:boolean};
@@ -107,12 +107,13 @@ export class ExoGrass{
   }
 
   /** Cells of 2.4 m on parallels of the world. Terrain is sampled once per cell, not per frame. */
-  private load(chart:ExoChart,e:ExoPoint,reach:number,clearings:readonly ExoPoint[]){
+  private cleared='';
+  private load(chart:ExoChart,e:ExoPoint,reach:number,clearings:readonly ExoClearing[]){
     const {terrain}=chart,{radius}=terrain,rad=Math.PI/180;
     if(this.chart?.terrain!==terrain||this.cells.size>9000)this.cells.clear();
     this.chart=chart;this.span=reach;this.patches=[];
     const n=Math.ceil((reach+7)/cellSize),row0=Math.floor(e.lat*rad*radius/cellSize);
-    const bare=clearings.map(p=>chart.position(p));
+    const bare=clearings.map(p=>({...chart.position(p),r:p.clear??16}));
     const a=new T.Vector3(),b=new T.Vector3(),x=new T.Vector3(),y=new T.Vector3(),z=new T.Vector3();
     for(let i=row0-n;i<=row0+n;i++){
       const lat=(i+.5)*cellSize/radius;
@@ -136,7 +137,7 @@ export class ExoGrass{
         const f=surfaceFrame(cell.p),k=1.2/radius,at=(u:number,v:number,h:number)=>chart.project({x:(f.up.x+f.east.x*u*k+f.north.x*v*k)*radius,
           y:(f.up.y+f.east.y*u*k+f.north.y*v*k)*radius,z:(f.up.z+f.east.z*u*k+f.north.z*v*k)*radius},h);
         const c=at(0,0,cell.h[0]);
-        if(bare.some(q=>(q.x-c.x)**2+(q.z-c.z)**2<16**2))continue;
+        if(bare.some(q=>(q.x-c.x)**2+(q.z-c.z)**2<q.r**2))continue;
         x.copy(a.copy(at(1,0,cell.h[1])).sub(c)).normalize();b.copy(at(0,1,cell.h[2])).sub(c);
         y.crossVectors(x,b).normalize();z.crossVectors(x,y);
         const thick=T.MathUtils.smoothstep(y.y,.78,.93);
@@ -149,11 +150,12 @@ export class ExoGrass{
   }
 
   update(o:{chart:ExoChart;at:ExoPoint;biome:string;bloom:number;camera:T.PerspectiveCamera;feet?:T.Vector3;craft?:T.Vector3;
-    reach:number;height:number;clearings:readonly ExoPoint[]}){
+    reach:number;height:number;clearings:readonly ExoClearing[]}){
     const lawn=(tuning.grass as Record<string,Lawn>)[o.biome]??tuning.grass.ruins,{own}=this;
     this.root.visible=o.reach>0&&o.height<70;
     if(!this.root.visible)return;
-    if(this.chart!==o.chart||this.span!==o.reach)this.load(o.chart,o.at,o.reach,o.clearings);
+    const cleared=clearingKey(o.clearings);
+    if(this.chart!==o.chart||this.span!==o.reach||this.cleared!==cleared){this.cleared=cleared;this.load(o.chart,o.at,o.reach,o.clearings);}
     own.reach.value=o.reach;own.lawn.value.set(lawn.height,lawn.width);own.bloom.value.setHex(o.bloom);
     own.feet.value.set(o.feet?.x??0,o.feet?.y??0,o.feet?.z??0,o.feet?1:0);
     own.craft.value.set(o.craft?.x??0,o.craft?.y??0,o.craft?.z??0,o.craft?0:99);

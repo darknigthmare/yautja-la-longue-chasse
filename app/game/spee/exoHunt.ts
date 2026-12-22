@@ -1,4 +1,5 @@
 import tuning from './data/exoHuntTuning.json';
+import {light as fireLight} from './data/exoCamp.json';
 import {localHabitats, MATURITY, SENSE_RANGE, type Habitat, type Resident, type ResidentControl} from './biosphere';
 import {REGION_SIZE} from './habitatCells';
 import {clamp, mul, seedOf, type StarNode} from './starCatalog';
@@ -29,6 +30,8 @@ export type ExoHuntInput = {
   jd: number; action?: ExoHuntAction; harvest?: boolean; cloak?: boolean; maskOn?: boolean; wind?: number;
   /** What the hunter wears. Absent, every factor is 1. */
   gear?: GearEffects;
+  /** Fires burning nearby. No unhurt predator walks into their light. */
+  fires?: readonly ExoPoint[];
 };
 /** Transient encounter information, separate from the resident's metabolic energy. */
 export type ExoEncounter = {
@@ -316,6 +319,8 @@ function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alp
   actor.mode = 'recover'; actor.until = tick + p.recoverTicks;
 }
 
+const firelit = ({input, e, terrain}: Frame) => !!input.fires?.some(f => rangeTo(e, f, terrain.radius).distance <= fireLight.hunterM);
+
 function react(frame: Frame, target: Target) {
   const {hunt, e} = frame;
   const {a, id, h, card} = target;
@@ -338,6 +343,12 @@ function react(frame: Frame, target: Target) {
     const profile = tuning.bestiary.species[niche];
     const speed = 'flightMps' in profile ? (actor.hp < card.hp ? wound.limpMps : profile.flightMps) : wound.flightMps;
     move(frame, target, rangeTo(a, actor.lastSeen, frame.terrain.radius).bearing + Math.PI, speed);
+  } else if ((niche === 'stalker' || niche === 'alpha') && actor.hp === card.hp && actor.mode !== 'charge' && firelit(frame)) {
+    // It keeps its distance and stops being a threat. Blood drawn first ends the truce.
+    const away = rangeTo(a, e, frame.terrain.radius);
+    a.activity = 'migrate';
+    delete hunt.actors[id];
+    if (away.distance < fireLight.awayM) move(frame, target, away.bearing + Math.PI, fireLight.retreatMps);
   } else if (niche === 'stalker' || niche === 'alpha') {
     a.activity = 'hunt';
     predator(frame, target, actor, niche);

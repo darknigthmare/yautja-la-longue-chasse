@@ -313,6 +313,41 @@ const scenes={
     assert.equal(await page.evaluate(()=>{const p=document.querySelector('[role=dialog]');return p.scrollWidth>p.clientWidth;}),false);
     await g.context.close();
   },
+  async camp(){
+    // A talk at someone's fire, then a shelter of one's own under a night sky.
+    const g=await open('camp'),{page}=g,book=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.camp')));
+    page.setDefaultTimeout(40000);
+    const who=process.env.SPEE_QA_WHO||'varekh',sky={biome:'jungle',sun:-.18,cover:.3};
+    await g.start({...home,sky,fire:who,animals:[],third:true,quality:'high',gear:{bag:{metal:4,crystal:2,resin:5},gear:[]}});
+    await page.locator('[data-exo-action="talk"]').waitFor();await g.pause(400);await g.shot('80-feu');
+    await g.key('e');await page.locator('[data-fire-who]').waitFor();await g.pause(200);await g.shot('81-parole');
+    await g.key('1');await page.locator('[data-fire-answered]').waitFor();await g.shot('82-reponse');
+    const said=await book();assert.equal(said.met[0].who,who);assert.equal(said.met[0].choice,0);
+    await g.key('e');await page.locator('[data-fire-who]').waitFor({state:'detached'});
+    await g.context.close();
+    const own=await open('camp-abri'),p=own.page;p.setDefaultTimeout(40000);
+    await own.start({...home,sky,fire:'none',animals:[],third:true,quality:'high',hunt:{health:40,kits:1,charge:20},gear:{bag:{metal:4,crystal:2,resin:5},gear:[]}});
+    await p.locator('[data-exo-action="camp"]').waitFor();await own.key('k');
+    await p.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.camp')||'{}').camp);await own.pause(500);await own.shot('83-camp');
+    const bag=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')).bag);
+    assert.deepEqual(await bag(),{metal:2,crystal:2,resin:2});
+    await p.keyboard.down('w');await own.pause(900);await p.keyboard.up('w');
+    await p.locator('[data-exo-action="rest"]').waitFor();await own.key('e');await p.waitForFunction(()=>document.querySelector('[data-hunt-health]')?.dataset.huntHealth==='100');
+    assert.equal((await bag()).resin,1);await own.shot('84-veille');
+    await own.key('k');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.camp')).camp===null);
+    assert.equal((await bag()).metal,4);
+    await own.context.close();
+  },
+  async camptactile(){
+    const g=await open('camptactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(40000);
+    await g.start({...home,sky:{biome:'desert',sun:.3,cover:.2},fire:'oumak',animals:[],third:true,gear:{bag:{metal:4,crystal:2,resin:5},gear:[]}});
+    await page.locator('[data-exo-action="talk"]').waitFor();await g.pause(300);await g.shot('85-feu-390');
+    await page.locator('[data-exo-action="talk"]').tap();await page.locator('[data-fire-choice="1"]').waitFor();await g.shot('86-parole-390');
+    assert.equal(await page.evaluate(()=>{const p=document.querySelector('[data-fire-who]').getBoundingClientRect();return p.left>=0&&p.right<=innerWidth&&p.bottom<=innerHeight;}),true);
+    await page.locator('[data-fire-choice="1"]').tap();await page.locator('[data-fire-answered]').waitFor();await g.shot('87-reponse-390');
+    await g.context.close();
+  },
   async duel(){
     // A challenge, a pierced veil, a dodge, then the gun: played with the real keys and the mouse.
     const g=await open('duel'),{page}=g;

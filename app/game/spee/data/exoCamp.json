@@ -1,0 +1,49 @@
+{
+  "camp": {"cost": {"metal": 2, "crystal": 0, "resin": 3}, "back": {"metal": 2, "crystal": 0, "resin": 0}, "rest": {"metal": 0, "crystal": 0, "resin": 1},
+    "aheadM": 2.6, "slopeM": 1.1, "quietM": 34, "shipM": 13, "holeM": 8, "reachM": 2.9, "senseM": 3000, "kits": 1},
+  "light": {"hunterM": 7, "awayM": 24, "retreatMps": 3.2},
+  "fires": {"cell": 1000, "share": 0.42, "days": 3, "slopeM": 1.4, "quietM": 45, "senseM": 900, "reachM": 3.4, "leaveM": 6},
+  "layout": {"fire": 0.55, "shelter": 1.4, "shelterZ": -2.7, "seat": 0.5, "seatX": -1.7, "seatZ": -0.35},
+  "people": {
+    "varekh": {
+      "name": "Varekh", "role": "Pisteuse sans clan, un genou raide", "tint": "#d9c7a8", "size": 0.98,
+      "words": "Mon frère de chasse a suivi une bête blessée vers l’est, il y a deux nuits. Mon genou ne le suit plus. S’il voit la fumée, il rentre.",
+      "choices": [
+        {"label": "Nourrir son feu", "cost": {"resin": 3}, "gain": {"crystal": 3}, "reply": "La fumée épaissit. Varekh pose trois cristaux de votre côté du feu. « Il les gardait pour le retour. S’il rentre, il comprendra. »", "again": "Un second couchage est défait près du feu. Varekh garde la voix basse : « Il dort. La fumée a suffi. »"},
+        {"label": "Veiller à sa place", "heal": true, "reply": "Vous gardez le feu pendant que Varekh dort enfin. Au réveil, elle a refait vos bandages sans rien demander.", "again": "Varekh est seule. Elle a taillé une béquille. « Demain je marche vers l’est. Doucement, mais je marche. »"}
+      ]
+    },
+    "tarno": {
+      "name": "Tarno", "role": "Jeune adulte, premier hiver seul", "tint": "#b9a27e", "size": 0.95,
+      "words": "Trois jours que je suis la même piste. Ce matin j’ai vu les petites traces à côté des grandes. Au foyer, on m’attend avec quelque chose dans les mains.",
+      "choices": [
+        {"label": "Parler d’une bête que vous avez laissée", "gain": {"metal": 3}, "reply": "Tarno écoute jusqu’au bout, puis défait la pointe de sa lance de rechange et vous la tend. « Pour l’histoire. Je la raconterai avant la mienne. »", "again": "Tarno a changé de vallée. « Au foyer, ils ont demandé où était la prise. J’ai raconté les petites traces. Une ancienne a hoché la tête. Une seule. »"},
+        {"label": "Lui rendre sa question", "gain": {"resin": 2}, "reply": "Il reste longtemps tourné vers la piste. « Alors j’irai compter les petits. Après, je saurai. » Il vous laisse la résine prévue pour sa torche.", "again": "« J’en ai compté quatre », dit Tarno. Il n’a pas de trophée, et il n’a pas l’air de le cacher."}
+      ]
+    },
+    "ysra": {
+      "name": "Ysra", "role": "Forgeuse itinérante", "tint": "#c98f63", "size": 1.04, "trade": true,
+      "words": "Je répare ce que les vaisseaux jettent. Ici le métal vaut mieux que chez vous, et la résine aussi. Pose ce que tu as en trop.",
+      "choices": [
+        {"label": "Échanger du métal", "cost": {"metal": 4}, "gain": {"crystal": 3}, "reply": "Ysra pèse le métal dans sa paume, le fait sonner, et compte trois cristaux.", "again": "« Encore toi. Ton métal sonnait juste, la dernière fois. »"},
+        {"label": "Échanger de la résine", "cost": {"resin": 4}, "gain": {"metal": 3}, "reply": "Elle chauffe un éclat de résine, sent la fumée, et pousse trois lingots vers vous.", "again": "« Ta résine brûle encore. J’en ai fait deux gardes de lame. »"}
+      ]
+    },
+    "drenn": {
+      "name": "Drenn", "role": "Chasseur au masque fendu", "tint": "#9fb0a6", "size": 1.06,
+      "words": "Le masque ne voit plus que du gris. Je chasse à l’oreille depuis la dernière lune. Je ne demande rien, je réponds seulement à ta question.",
+      "choices": [
+        {"label": "Poser deux cristaux près de lui", "cost": {"crystal": 2}, "heal": true, "kits": 3, "reply": "Drenn les laisse là un long moment. Puis il ouvre sa trousse et la pousse à égale distance entre vous deux. « Comme ça, personne ne donne. »", "again": "Le masque de Drenn luit d’un trait neuf. « Il voit. J’ai failli regretter le gris, on y écoute mieux. »"},
+        {"label": "Écouter la nuit avec lui", "gain": {"resin": 2}, "reply": "Il nomme chaque bruit avant que votre masque ne l’affiche. À la fin il vous donne la résine de ses bouchons d’oreille. « Essaie sans. »", "again": "« Le grand rôdeur boite de l’avant gauche », dit Drenn sans se retourner. Il vous a reconnu au pas."}
+      ]
+    },
+    "oumak": {
+      "name": "Oumak", "role": "Porteur, en route vers un foyer en deuil", "tint": "#8d7d74", "size": 1.09,
+      "words": "Cette armure n’est pas à moi. Son porteur est mort dans une crue, sans combat. Son foyer a le droit de la recevoir quand même.",
+      "choices": [
+        {"label": "Redresser les plaques avec lui", "gain": {"metal": 3}, "reply": "Vous travaillez jusqu’à ce que l’armure tienne debout seule. Oumak vous laisse les rivets de rechange. « Ils la verront droite. »", "again": "Les mains d’Oumak sont vides. « Sa mère a gardé l’armure devant la porte. Droite. »"},
+        {"label": "Demander le nom du mort", "gain": {"crystal": 1}, "reply": "« Saarn. Il chantait faux. » Oumak détache un petit cristal de la lanière. « Il en semait partout, pour retrouver son chemin. »", "again": "« Tu te souviens de son nom ? » demande Oumak. Vous le dites. Il remet une branche au feu."}
+      ]
+    }
+  }
+}

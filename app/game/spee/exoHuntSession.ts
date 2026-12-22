@@ -1,5 +1,5 @@
 import tuning from './data/exoHuntTuning.json';
-import {rangeTo, spatialHash, wrap} from './exoTerrain';
+import {rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerrain';
 import {seedOf} from './starCatalog';
 import {exoHuntBody, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
 import {
@@ -11,6 +11,7 @@ import {atTrophyWall, exoCarried, exoResidentId, exoTrophies, exoTrophyTarget, h
 import type {ResidentControl} from './biosphere';
 import type {GearEffects, Vein} from './exoGear';
 import type {RuinScene} from './exoRuinSession';
+import type {CampScene} from './exoCampSession';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exoVision';
@@ -66,6 +67,8 @@ export class ExoHuntSession {
   private ground = '';
   /** Set by the expedition from the tools that the hunter wears. */
   gear?: GearEffects;
+  /** Set by the expedition: the hunter's own fire and those of others. */
+  fires?: readonly ExoPoint[];
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
@@ -138,7 +141,7 @@ export class ExoHuntSession {
     const world = exoWorldOf(log);
     this.watch(log, world);
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd), gear: this.gear};
+      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
     this.hunt = turn.hunt;
@@ -207,6 +210,20 @@ export class ExoHuntSession {
     this.hunt = {...this.hunt, save: {...this.hunt.save, kits: tuning.hunter.kits, health: tuning.hunter.health}};
     this.say(text, 'good');
   }
+  /** Someone tracked by a beast neither rests nor talks. */
+  hunted(log: SpaceLog) { return readExoSight(this.hunt, log).threats.length > 0; }
+  get veiled() { return this.veil; }
+  private get rested() { return {health: tuning.hunter.health, stamina: tuning.hunter.stamina, charge: tuning.mask.charge}; }
+  /** `kits` that a halt would still add count as a reason to stop. */
+  whole(kits: number) {
+    const {save} = this.hunt, full = this.rested;
+    return save.health >= full.health && save.stamina >= full.stamina && save.charge >= full.charge && (!kits || save.kits >= tuning.hunter.kits);
+  }
+  /** A watch by a fire. Honour never changes here. */
+  rest(kits: number) {
+    const {save} = this.hunt;
+    this.hunt = {...this.hunt, save: {...save, ...this.rested, kits: Math.min(tuning.hunter.kits, save.kits + kits)}};
+  }
   /** The hangar has no rule tick: its notices follow the time on deck. */
   aboard(dt: number) { this.time += dt; if (this.notice && this.time > this.notice.until) this.notice = null; }
   gallery(at: {x: number; z: number}, sight?: ExoTrophy): HangarTrophies {
@@ -261,5 +278,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]};
+export type HuntScene = {session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;
