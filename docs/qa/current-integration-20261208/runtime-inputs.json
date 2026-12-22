@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9649,
-  "bytes": 3664702393,
+  "files": 9651,
+  "bytes": 3667704335,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -41044,6 +41044,16 @@
       "sha256": "0b794f20ba61e85ae705729b3298065847b000798677a7e66cd2b308f0b7513f"
     },
     {
+      "path": "public/game/vehicles/v34/hunter-speeder/antigrav-activation-r1.png",
+      "bytes": 1521388,
+      "sha256": "273ef99af94be8ead999b129b9048810e1fbce0f5584af999a9d77c265e13d92"
+    },
+    {
+      "path": "public/game/vehicles/v34/hunter-speeder/drive-tilt-r1.png",
+      "bytes": 1480415,
+      "sha256": "3e9611bc59d72443d229948a3dd02c6e2ef36d8cc75a2eabbb6ac81dfb1602bb"
+    },
+    {
       "path": "public/game/vfx/v209/oseris-iv/ambiance.webp",
       "bytes": 48060,
       "sha256": "6b434249eb8627d8a1320f713010d3b04a41377067fc5bf697d42330ec60629a"
@@ -43440,8 +43450,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 393608,
-      "sha256": "90a6d800f0beb45dd23783b85fa68e362ac271943748bccb3e2e21ce209ccfdc"
+      "bytes": 393747,
+      "sha256": "8d85a446cd77b1ccfaa95a1b06a009d591e66881e3c45f2eae210055a71e64df"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
