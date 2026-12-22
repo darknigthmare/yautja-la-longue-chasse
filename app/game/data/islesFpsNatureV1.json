@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "note": "ISLES-RENDU-B : végétation et rochers de la vue subjective. Dessin seulement, posé sur les mêmes instances que la vue de dessus : aucune collision, cachette ou ligne de vue n'en dépend. `quality` suit le réglage de qualité du joueur : `reach` distance en mètres jusqu'où une zone reçoit le dessin fin, `keep` distance où elle le rend, `grass` portée de l'herbe (0 : aucune). `shadowReach` distance jusqu'où le feuillage d'une zone porte ombre. `grassCell` côté, en tuiles, d'un carré d'herbe affiché ou caché d'un bloc. `grass` : touffes par tuile et hauteur en mètres, selon le sol.",
+ "perFrame": 1,
+ "quality": {
+  "low": {"reach": 12, "keep": 40, "grass": 0},
+  "medium": {"reach": 34, "keep": 64, "grass": 26},
+  "high": {"reach": 58, "keep": 90, "grass": 44}
+ },
+ "shadowReach": 30, "grassCell": 8,
+ "grass": {
+  "grass": {"perTile": 5, "height": [0.22, 0.5]},
+  "jungle": {"perTile": 4, "height": [0.24, 0.6]},
+  "savanna": {"perTile": 5, "height": [0.35, 0.85]},
+  "mud": {"perTile": 1, "height": [0.25, 0.6]}
+ }
+}

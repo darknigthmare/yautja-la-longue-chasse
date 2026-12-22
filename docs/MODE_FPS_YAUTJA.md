@@ -405,3 +405,86 @@ Le masque affiche la vitalité en rouge et l’énergie en cyan sur ses bords. L
 ### Vérification
 
 Depuis la racine du dépôt, `node scripts/measure-fps-facing-20261212.mjs` contrôle les dimensions, les empreintes des sources et les marges des poses. Les tests de rendu à exécuter sont `fps-enemy-facing-v1`, `fps-targeting-host-v1`, `fps-hunt-passage-relief-v1`, `fps-biomask-hud-v1` et `isles-first-person-scene-v1` dans `tests/*.test.mjs`.
+
+## 25. Traques, affûts et duels
+
+### Entrer dans une rencontre
+
+Pendant la mission, un avis près de l’objectif annonce une occasion. Ouvrir **Pause**, puis choisir **Prendre le poste fixe** ou **Suivre en FPS mobile**. Le jeu vérifie à nouveau l’objectif, les acteurs et la stabilité de l’appui. Si le départ est indisponible, le texte indique le déplacement à faire. La simulation reste en pause jusqu’à la reprise.
+
+**Quitter la rencontre** rend la vue précédente. Un changement de vue manuel interrompt le suivi. Quand le poste d’origine a perdu son appui, le retour se fait en mouvement. Une transition forcée garde la vue de sécurité du jeu. Les rencontres ne donnent aucune récompense supplémentaire. Les ennemis, les étapes, les pertes du convoi et les résultats de mission restent sous le contrôle de la chasse. Le suivi et la liste des affûts tenus durent jusqu’à la fin de la session ou la reprise d’un point de contrôle.
+
+| Occasion | Quand l’ouvrir | Ce que le chasseur voit et fait |
+| --- | --- | --- |
+| Traque sur la corniche · AME-P-M01 | Pendant les trois premiers objectifs | En mouvement, suivre le nombre d’adversaires de la patrouille puis les repères de la borne et des traces. L’indication change selon la hauteur, le sens et la distance au site. |
+| Guet du chemin de halage · AME-P-M04 | Pendant l’escorte, dépasser un relais que le convoi doit encore rejoindre, puis s’arrêter à proximité | Couvrir le chargement depuis le poste fixe. Lire son intégrité. Repartir en FPS mobile quand le relais est sûr ou si une menace déborde le poste par l’arrière. Le chasseur choisit quand se retourner. |
+| Descente de la Reine | À l’approche d’un groupe actif devant soi | Trois affûts possibles, pour les éclaireurs, le couvain et l’arrière-garde. Le cri à la reprise alerte les ennemis. Tenir douze secondes de simulation ou éliminer le groupe. Les retardataires du même groupe sont comptés. Les survivants continuent d’agir quand le temps est écoulé. |
+| Champion à vue nue · AME-A-M08 | Quatrième objectif, Champion actif | Rejoindre le cercle en vue mobile et suivre la vitalité de l’adversaire à portée du duel. |
+| Prétendant de cendre · AME-P-M10 | Troisième objectif, Prétendant actif | Garder le rival en vue pendant l’approche et le combat. L’indication de demi-tour suit le côté où se trouve le rival. |
+| Duel de la forge · Guerre des clans | Cible active de la forge volcanique, avant la purge | Se déplacer librement tant que le duel est ouvert. La purge ou la sortie du combat ferme la proposition. |
+
+### Suivre les gestes du premier plan
+
+- **Wolf** tient une boucle serrée. Les 44 sections de sa texture se déplient sur le mouvement de mêlée, gardent leurs points de jonction et reviennent à la main.
+- **Oni** garde le boîtier au poignet gauche. Après une action acceptée, jusqu’à 17 maillons sortent, rejoignent l’axe du viseur et rentrent en une demi-seconde de simulation. Le repère de contact du jeu disparaît du rendu pendant cette présentation. La réduction des mouvements conserve un repère simple.
+- **Jungle, Wolf, Scar, Celtic et Chopper** ont chacun un ancrage de bras articulé du côté gauche. La racine continue hors cadre sous la jauge. À la rotation, une bande de matière de la plaque fixe couvre le jour entre les pièces. Le dessin complet prend le relais si une pièce manque.
+
+### Ce que laissent les intempéries et les contacts
+
+La pluie perle sur les mains. La brume laisse de fines gouttes. La neige, le sable et les cendres déposent des grains différents. En campagne, le sol sous les pieds et les zones actives traversées règlent l’exposition. Dans les Îles, la météo, la mise à l’abri, le passage à gué et la nage interviennent. Un abri coupe les effets du ciel. La nage rince les traces de contact.
+
+L’usure suit la santé du chasseur. En campagne, seules les particules récentes à proximité peuvent laisser une trace. Dans les Îles, le contact direct confirmé avec un humain peut laisser une marque pendant quatre secondes, réduites à 1,6 seconde sous la pluie. Les marques suivent la pose et son opacité, y compris en camouflage. L’option de réduction du sang conserve l’usure du matériel. La réduction des mouvements immobilise les gouttes.
+
+### Tendre les arcs de Dek et PHG
+
+La main gauche tient la poignée, le poignet droit s’approche de la corde. Les premiers 10 % du cycle servent à la prise. Ensuite les doigts, l’encoche et les deux segments de corde suivent un même point. Le trait passe au-dessus du pouce gauche. À pleine tension, le regard reste dégagé entre la poignée et la corde. Après une action acceptée, la main s’écarte et revient au repos en une demi-seconde. La perte de la charge efface le trait tenu. Le dessin ne consomme aucune ressource.
+
+Les six pièces de Dek fournissent les deux branches mobiles, la poignée, la corde énergétique et les deux portions du trait. Sur PHG, le moteur masque la corde peinte de la vue de profil et trace celle qui rejoint les doigts. Les attaches de PHG restent fixes. En cas de chargement incomplet, le rendu conserve le mécanisme de repli sur la source disponible. Les poses sont des projections des illustrations du jeu. Les faces cachées ne sont pas documentées par cette vue.
+
+## 26. Gestes, duels et mémoire du biomask
+
+La campagne, les actions de clan prises en charge et les Îles gardent leur caméra habituelle. Le joueur peut passer en vue mobile ou s’immobiliser en poste fixe là où le terrain le permet. Les deux vues partagent la même partie. Une pose de main, un changement d’optique ou une animation de boss ne valide aucun objectif.
+
+### Choisir un duel dans la chasse
+
+Les quatre propositions suivantes complètent les six rencontres de la section 25. Une fois la cible active, ouvrir **Pause** puis choisir **Suivre en FPS mobile**. Le suivi indique d’abord l’approche et affiche la vitalité de l’adversaire à proximité. Le joueur peut quitter la présentation en cours de duel. L’hôte de la mission reste responsable de la victoire et du retour.
+
+| Mission | Déclencheur | Cible |
+| --- | --- | --- |
+| AME-P-M05 | Observer les accès, actionner les deux treuils et atteindre la galerie basse | Maître des tunnels |
+| AME-A-M03 | Franchir le palier, détourner le flux et vaincre les deux vigiles | Assaillant de la carrière |
+| AME-A-M09 | Baliser les accès, neutraliser les trois secteurs et empêcher la reprise des machines | Régent de la fosse |
+| Descente de la Reine | Troisième palier, cible active, priorité à la garde si un front de vague est encore proposé | Alpha du palier |
+
+Le Champion de la cour, le Prétendant de cendre, le Maître des tunnels, l’Assaillant, le Régent, le Bad Blood de la forge, l’Alpha et Vey ont chacun neuf vues. Vey apparaît dans les hôtes compatibles qui emploient son identité. L’exploration libre de sa mission d’origine garde ses règles. Ces dessins prolongent les huit portraits du jeu. Les trois angles sont la face, le trois-quarts et le dos. Pour chaque angle, une pose de garde, un pas et une anticipation s’enchaînent selon l’allure et la préparation réelle. Le recul, l’entrave, la réaction au contact, la charge et la reprise utilisent ces mêmes dessins. L’appui mesuré sur chaque image reste au sol ou sur la plateforme. Une pose spéciale de scénario, une mort ou une image indisponible redonne la main au rendu d’origine.
+
+Aux Îles, Kost et Hale ont deux modèles articulés originaux. Kost traverse les phases thermique, gaz et lame. L’état des pièces de Hale, sa rupture et l’attente du choix final se lisent sur son corps. Le mouvement d’action suit l’événement observé dans la simulation. La caméra isométrique conserve ses figurines.
+
+### Changer de prise
+
+Choisir une arme ou un objet, notamment avec **Changer** au tactile. Sur un changement accepté, les mains s’abaissent, s’ouvrent, rejoignent la prise et se referment. Le passage dure 0,48 seconde. Le lâcher du dernier consommable dure 0,32 seconde et la reprise 0,38 seconde. Les poignets se déplacent en continu. Les doigts passent par quatre positions dessinées de chaque côté pour les silhouettes classique, AVP et Feral, soit 24 cellules existantes. La main directrice et le retour dépendent de la sélection effective.
+
+Les sélections rapides se regroupent avant la remontée. La pause fige le geste. Une visée prioritaire, une action ou la réduction des mouvements laisse immédiatement voir l’état utile. Aucun délai supplémentaire ne s’applique aux commandes.
+
+### Lire le terrain
+
+En chasse, le paysage lointain, les deux bords du passage et les appuis proches défilent à des vitesses différentes. Les roches, racines et pans de maçonnerie prennent leur matière dans les ressources locales. Les flancs restent en arrière des acteurs. Les creux et la limite praticable restent liés au terrain de la mission.
+
+Les portes scellées et dalles reliées ouvrent les deux vues dans **AME-P-M05, P-M06, P-M09, A-M01, A-M04, A-M07 et A-M09**. La dalle change d’aspect une fois pressée. La porte s’enfonce au rythme du mécanisme de la mission, en 0,6 seconde. Les repères et cibles situés derrière la partie encore pleine restent masqués. La réduction des mouvements affiche directement l’état ouvert dès validation. Les terrains mixtes, les liaisons manquantes et l’eau gardent les restrictions existantes. Cette extension ne concerne aucune autre porte.
+
+Aux Îles, les parois et le sol changent avec la matière. Les voûtes distinguent grotte, lave, métro et intérieur bâti. Elles utilisent le ciel et les parois déjà opaques. Le joueur retrouve les mêmes escaliers, obstacles et passages. La voûte est un décor sans nouvelle collision.
+
+### Se soigner, accomplir un rite et consulter une trace
+
+- **Médicomp**. Blessé, au sol et immobile, utiliser la commande de soin configurée ou le bouton de soin. Aux Îles, la touche par défaut est **H**. Les mains suivent la préparation et le contact en chasse, ou les deux secondes d’application aux Îles. Le stock, les interruptions et la santé relèvent du soin existant.
+- **Rite**. Approcher une prise admissible et engager l’opération proposée par le terrain ou le trophée. Le geste accompagne l’examen, la marque, le prélèvement ou l’effacement lorsque l’action existe. Pour un trophée à glyphes, observer le signe puis confirmer à la commande indiquée. En poste fixe, gauche et droite répondent au rite sans déplacer le chasseur. Les options de temps et de confirmation restent actives.
+- **Mémoire d’une marque**. Dans **Le dernier rite** sur Cinder-12, garder le masque, scanner une marque de clan et rester à portée de lecture, dans les 430 unités du terrain. En suivi ou en confrontation, hors action occupante, choisir **Lire le biomask · marque N** dans la barre FPS. La chasse se met en pause. Le fragment de sept secondes peut être quitté à tout instant par **Reprendre la chasse**. Les trois stèles recadrent une même reconstitution du paysage de Cinder. Aucun nom, témoignage, équipement ou gain n’est attribué au porteur. L’exercice de clan de la forge ne donne pas accès à ces traces.
+
+### Vérification de la reprise du 22 décembre 2026
+
+- `node scripts/qa-fps-boss-encounters-20261222.mjs` : boss et quatre des dix rencontres, à l’écran.
+- `node scripts/qa-fps-passage-gate-20261222.mjs` : porte et profondeur du passage.
+- `node scripts/qa-fps-mask-memory-20261222.mjs` : relevé, lecture, pause et retour sur Cinder-12, bureau, mouvements réduits et portrait. Captures : `production/qa/evidence/reprise-323-lot6-20261222/`.
+- `tests/fps-immersion-v1.test.mjs` : une marque relevée et proche, un masque porté, aucun accès dans l’exercice de clan.
+
+Le chasseur est placé près de la marque par l’état de contrôle : aucune partie complète n’est annoncée. Les vues de trois quarts et de dos des boss sont des interprétations. Les galeries d’origine (175 Mo) restent sur la branche de la PR 323.

@@ -173,7 +173,7 @@ vec4 islesATSample${suffix}(${sampler} tex, float layer, vec2 uv, vec4 mean, flo
 
 /**
  * GLSL of the system (fragment, WebGL2 / GLSL ES 3.00 as compiled by three). The caller sets `islesViewDistance` from
- * vViewPosition, then calls islesATPrepare(world uv) in uniform control flow, before any sample. Needs uIslesSurface (SURFACE).
+ * vViewPosition, then calls islesATPrepare(world uv) in uniform control flow, before any sample. Needs uIslesSurface and uIslesRoom (SURFACE).
  * uIslesAT.x: 0 off, 1 low, 2 high.
  */
 export const ISLES_ANTI_TILING_GLSL_V1 = `
@@ -214,7 +214,7 @@ vec2 islesATOrient(vec2 v, vec3 o) { v = o.x > 0.5 ? v.yx : v; return v * vec2(o
 void islesATPrepare(vec2 p) {
   vec2 dx = dFdx(p), dy = dFdy(p);
   islesATLodBase = 0.5 * log2(max(max(dot(dx, dx), dot(dy, dy)), 1e-12)) + uIslesATTune.y;
-  if (uIslesAT.x < 1.5 || uIslesSurface < 0.5) return;
+  if (uIslesAT.x < 1.5 || uIslesSurface + uIslesRoom < 0.5) return;
   vec3 w; vec2 v1, v2, v3;
   islesHexGrid(p * uIslesAT.y, w, v1, v2, v3);
   w = exp2(log2(max(w, 1e-5)) * uIslesAT.z); w /= dot(w, vec3(1.));

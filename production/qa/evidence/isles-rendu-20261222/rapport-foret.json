@@ -1,0 +1,39 @@
+{
+ "story": "ISLES-RENDU-A",
+ "before": false,
+ "renderer": "Chromium headless, WebGL2 SwiftShader",
+ "scenes": {
+  "orage": {
+   "x": 31891,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 189,
+   "triangles": 1576786,
+   "msPerImage": 547
+  },
+  "midi": {
+   "x": 31891,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 190,
+   "triangles": 1570684,
+   "msPerImage": 622
+  },
+  "neige": {
+   "x": 31891,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 191,
+   "triangles": 1574844,
+   "msPerImage": 531
+  }
+ },
+ "errors": [],
+ "place": {
+  "kind": "tree",
+  "x": 31891,
+  "z": 43219,
+  "ground": "jungle",
+  "wanted": 16
+ }
+}

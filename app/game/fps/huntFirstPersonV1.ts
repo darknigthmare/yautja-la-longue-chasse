@@ -1,3 +1,4 @@
+import { drawHuntPassageDepthV1, type HuntFpsSceneryV1 } from "./huntPassageDepthV1.ts";
 import { drawHuntGroundV1 } from "./huntGroundV1.ts";
 import { drawFpsImmersionMeterV1 } from "./fpsImmersionV1.ts";
 import { drawHuntFpsLedgeV1, drawHuntFpsPlatformShadowV1, shadeHuntFpsPlatformV1, type HuntFpsReliefV1 } from "./huntPassageReliefV1.ts";
@@ -30,7 +31,7 @@ export function huntFirstPersonUnavailableV1(facts: { primitives?: boolean; wate
 export interface HuntFpsPointV1 { x: number; y: number }
 export interface HuntFpsRectV1 extends HuntFpsPointV1 { width: number; height: number; side?: number }
 export type HuntFirstPersonZoomV1 = 1 | 2 | 4;
-export interface HuntFpsPlatformV1 extends HuntFpsRectV1 { collision?: "solid" | "one-way" }
+export interface HuntFpsPlatformV1 extends HuntFpsRectV1 { id?: string; material?: string; collision?: "solid" | "one-way" }
 export interface HuntFpsCameraV1 {
   x: number; eyeY: number; facing: -1 | 1;
   width: number; height: number; focal: number; horizon: number; near: number; far: number;
@@ -53,6 +54,7 @@ export interface HuntFpsFrameV1 {
   backdropParallax?: number;
   materials?: HuntCustomMaterialsV1;
   relief?: HuntFpsReliefV1;
+  scenery?: HuntFpsSceneryV1;
   groundTexture?: HTMLImageElement | null;
   platforms: readonly HuntFpsPlatformV1[];
   actors: readonly HuntFpsActorV1[]; projectiles: readonly HuntFpsProjectileV1[];
@@ -301,6 +303,7 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
   sky.addColorStop(0, palette.sky); sky.addColorStop(.55, palette.haze); sky.addColorStop(1, palette.ground);
   context.fillStyle = sky; context.fillRect(0, 0, w, h);
   drawHuntGroundV1(context, frame);
+  drawHuntPassageDepthV1(context, frame);
   for (const platform of frame.platforms) drawHuntFpsPlatformShadowV1(context, frame, platform, platformHalfWidth(platform));
   type Layer = { depth: number; paint(): void };
   const layers: Layer[] = frame.platforms.flatMap(platform => projectHuntFirstPersonPlatformV1(c, platform).map(face => ({
@@ -389,11 +392,18 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
   let noticesBottom = frame.hud ? fpsBiomaskHudReadoutBottomV1(frame.hud) ?? 0 : 0;
   if (frame.alerts?.length) {
     const alertFont = Math.max(10, Math.min(w, h) * .023), gap = alertFont * 1.6;
-    const top = Math.max(h * .31, noticesBottom + alertFont + 4);
-    context.fillStyle = '#171710dc'; context.fillRect(pad, top - alertFont, w - pad * 2, gap * frame.alerts.length + 6);
-    context.font = `700 ${alertFont}px monospace`; context.textAlign = 'center'; context.fillStyle = '#ffd2a0';
-    frame.alerts.forEach((alert, index) => context.fillText(alert, w / 2, top + index * gap, w - pad * 3));
-    noticesBottom = top - alertFont + gap * frame.alerts.length + 6;
+    // On a wide screen the boss phase sits between the two mask gauges and
+    // leaves the adversary visible. Narrow or jammed views stack it below.
+    const betweenGauges = !!frame.hud && !frame.hud.jammed && w >= h * 1.35;
+    const top = betweenGauges ? (frame.hud?.insetTop ?? 0) + gap * 1.4
+      : Math.max(h * .08, noticesBottom + alertFont + 4);
+    context.font = `700 ${alertFont}px monospace`; context.textAlign = 'center';
+    const width = Math.min(betweenGauges ? w * .36 : w - pad * 2,
+      Math.max(...frame.alerts.map(text => context.measureText(text).width)) + gap * 2);
+    context.fillStyle = '#171710dc'; context.fillRect((w - width) / 2, top - alertFont, width, gap * frame.alerts.length + 4);
+    context.fillStyle = '#ffd2a0';
+    frame.alerts.forEach((alert, index) => context.fillText(alert, w / 2, top + index * gap, width - gap));
+    noticesBottom = Math.max(noticesBottom, top - alertFont + gap * frame.alerts.length + 4);
   }
   if (frame.hands?.immersion) drawFpsImmersionMeterV1(context, frame.hands.immersion, noticesBottom);
   else if (frame.ritual) {

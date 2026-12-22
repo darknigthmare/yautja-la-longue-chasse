@@ -20,6 +20,7 @@ export * from './app/game/userHunterVariants';
 export * from './app/game/homeworldTraversalAvatarV246';
 export * from './app/game/hunterMountedPose';
 export { HunterRigPreview } from './app/game/HunterRigPreview';
+export { mappedHuntGatesV1 } from './app/game/fps/huntGateV1';
 export { defaultSave, normalizeSave, writeSaveWithStatus, loadSaveWithStatus } from './app/game/save';
 ` }, bundle: true, packages: "external", platform: "node", format: "cjs", jsx: "automatic", write: false, logLevel: "silent" });
 const loaded = { exports: {} };
@@ -77,7 +78,7 @@ test("only this owner's inspected legs change presentation; disabled tissue stay
     arms: [{ slot: "left-arm", modelId: "clan-arm", damaged: false }], missingArms: [] });
   assert.equal(project({ cyberneticsV180: { leftLeg: "bionic-hunter" } }), null);
   const fpsAdmission = canvasFunction("nativeHuntFpsUnavailableV1", {
-    huntFirstPersonUnavailableV1: () => null, isExplorationMission: () => false,
+    huntFirstPersonUnavailableV1: () => null, isExplorationMission: () => false, mappedHuntGatesV1: m.mappedHuntGatesV1,
   });
   assert.equal(fpsAdmission({ id: "jungle-vey" }, null, false, false, project(medicalLeg("left-leg").repaired.state)), null,
     "a reconstructed leg does not restrict an arms-only subjective view");

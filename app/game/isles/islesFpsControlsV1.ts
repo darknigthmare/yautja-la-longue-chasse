@@ -38,6 +38,11 @@ export function lookIslesFpsV1(current:IslesFpsControlV1,right:number,up:number,
   }
   return {...current,yaw:v.yaw,pitch:v.pitch};
 }
+/** Height of the eye above the feet: a diver lies flat in the water, so the eye comes down to the body within the first metre. */
+export function islesFpsEyeHeightV1(bodyHeight:number,diveDepth=0):number {
+  const standing=bodyHeight*.85,flat=Math.max(0,Math.min(1,diveDepth/.8));
+  return standing+(Math.min(standing,.7)-standing)*flat*flat*(3-2*flat);
+}
 export function islesFpsViewV1(current:IslesFpsControlV1,eyeHeight=1.9):IslesFirstPersonViewV1 {
   // Optical zoom changes only the projection, never the actor or aim direction.
   const fovDegrees=2*Math.atan(Math.tan(82*Math.PI/360)/current.zoom)*180/Math.PI;

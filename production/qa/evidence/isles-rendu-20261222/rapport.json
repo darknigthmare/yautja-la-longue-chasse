@@ -1,0 +1,38 @@
+{
+ "story": "ISLES-RENDU-A",
+ "before": false,
+ "renderer": "Chromium headless, WebGL2 SwiftShader",
+ "scenes": {
+  "matin": {
+   "x": 32051,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 54
+  },
+  "midi": {
+   "x": 32051,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 71
+  },
+  "couchant": {
+   "x": 32051,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 57
+  },
+  "nuit": {
+   "x": 32051,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 72
+  },
+  "orage": {
+   "x": 32051,
+   "z": 43219,
+   "hidden": false,
+   "drawCalls": 72
+  }
+ },
+ "errors": []
+}
