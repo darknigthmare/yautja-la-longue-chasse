@@ -1,3 +1,6 @@
+import type { FlagshipHullSpec } from '../systems/flagshipHulls';
+import { CLASSIC_HULL } from './hull.ts';
+
 /** Metres in carrier space. The aperture is centred at z=-12.55, sill y=.89.
  * A symmetric profile also permits recalling a departure before separation.
  * Only simulation time drives the clamps, skids, shadows and camera. */
@@ -22,13 +25,21 @@ export function bayPose(progress:number){
     pitch:-.045*bayEase(t,2.66,3.6)*(1-clear),shadow:(1-lift*.64)*(1-bayEase(-z,6,12.5))};
 }
 
-export function bayInstruction(progress:number,abort:boolean){
+// La trajectoire est commune. C'est le passage du nez puis de la poupe,
+// et non celui de l'origine du modèle, qui détermine le dégagement du sas.
+export function crossing(z:number,spec:FlagshipHullSpec) {
+  const sections=spec.silhouette.sections;
+  return z+sections[0].z>0?'before':z+sections[sections.length-1].z>0?'inside':'clear';
+}
+
+export function bayInstruction(progress:number,abort:boolean,spec:FlagshipHullSpec=CLASSIC_HULL){
   if(abort)return 'Retour au berceau';
   const p=bayPose(progress);
   if(p.door>0)return 'Fermeture de la rampe';
   if(p.velocity===0)return 'Sustentation';
-  if(p.z>SILL_Z+6)return 'Avance vers le sas';
-  if(p.z>SILL_Z-6)return 'Franchissement du sas';
+  const stage=crossing(p.z-SILL_Z,spec);
+  if(stage==='before')return 'Avance vers le sas';
+  if(stage==='inside')return 'Franchissement du sas';
   return 'Dégagement du vaisseau-mère';
 }
 

@@ -1,5 +1,7 @@
 import { CATCH_Z,type BayMode,type Capture } from './bayPilot.ts';
-import { BAY_CLEARANCE, SILL_Z, bayEase as ease } from './launch.ts';
+import type {FlagshipHullSpec} from '../systems/flagshipHulls';
+import { BAY_CLEARANCE, SILL_Z, bayEase as ease, crossing } from './launch.ts';
+import { CLASSIC_HULL } from './hull.ts';
 
 /** Metres and seconds in the moving carrier frame. The berth is at (0,0,0).
  * A positive Z velocity enters the aperture. +Y is the deck normal. */
@@ -78,7 +80,7 @@ export function dockingPose(progress:number,catchAt?:Capture) {
 /** The boom stays behind the moving shuttle. During the half-turn it
  * shortens laterally to clear the gantries. Lens compensation prevents the
  * transition to the shorter radius from clipping a wing in portrait mode. */
-export function dockingCamera(progress:number,aspect:number,contact?:Capture) {
+export function dockingCamera(progress:number,aspect:number,contact?:Capture,spec?:FlagshipHullSpec) {
   const p=dockingPose(progress,contact);
   const side=Math.sin(Math.PI*p.turn),aft=Math.cos(Math.PI*p.turn);
   const portrait=Math.max(0,1/Math.max(.32,aspect)-1);
@@ -89,18 +91,38 @@ export function dockingCamera(progress:number,aspect:number,contact?:Capture) {
   const y=p.y+4.85+3.1*p.clear+1.32*side*side+.45*landing;
   const lookX=p.x,lookY=p.y+2.03+1.4*p.clear,lookZ=p.z;
   const radius=Math.hypot(x-lookX,z-lookZ,y-lookY);
-  const fov=Math.max(64+14*side*side,
-    Math.min(147,2*Math.atan((7.7+1.9*side*side)/(Math.max(.32,aspect)*radius))*180/Math.PI));
+  // Kwei's stern passes very close to the boom at mid-turn. Fit the lens
+  // to the projected section corners, not to a fixed five-metre skiff.
+  let field=(7.7+1.9*side*side)/(Math.max(.32,aspect)*radius);
+  if(spec){
+    const reach=Math.hypot(x-lookX,z-lookZ),tilt=(y-lookY)/radius,forward=reach/radius;
+    const angle=p.yaw-Math.atan2(x-lookX,z-lookZ),sin=Math.sin(angle),cos=Math.cos(angle);
+    for(const section of spec.silhouette.sections){
+      for(const sign of [-1,1]){
+        const lateral=sign*section.halfWidth;
+        const along=section.z*cos-lateral*sin;
+        const width=Math.abs(lateral*cos+section.z*sin)/Math.max(.32,aspect);
+        for(const edge of [section.top,section.bottom]){
+          const up=p.y+spec.dimensions.height/2+edge-lookY;
+          const depth=radius-along*forward-up*tilt;
+          const half=Math.max(width,Math.abs(up*forward-along*tilt));
+          field=Math.max(field,1.11*half/Math.max(.1,depth));
+        }
+      }
+    }
+  }
+  const fov=Math.max(64+14*side*side,Math.min(163,2*Math.atan(field)*180/Math.PI));
   return {x,y,z,lookX,lookY,lookZ,fov};
 }
 
-export function dockingInstruction(progress:number,abort=false,contact?:Capture) {
+export function dockingInstruction(progress:number,abort=false,contact?:Capture,spec:FlagshipHullSpec=CLASSIC_HULL) {
   if(abort)return contact?'Dégagement du berceau':'Dégagement vers l’orbite';
   const p=dockingPose(progress,contact);
   if(contact&&p.velocity>0)return 'Prise mécanique du berceau';
   if(p.clear>.01)return 'Alignement sur le vaisseau-mère';
-  if(p.z<SILL_Z-7)return 'Freinage devant le sas';
-  if(p.z<SILL_Z+7)return 'Franchissement du sas';
+  const stage=crossing(SILL_Z-p.z,spec);
+  if(stage==='before')return 'Freinage devant le sas';
+  if(stage==='inside')return 'Franchissement du sas';
   if(p.velocity>0)return 'Centrage sur le berceau';
   if(p.turn<1)return 'Demi-tour sur le berceau';
   if(p.y>0)return 'Pose sur les patins';

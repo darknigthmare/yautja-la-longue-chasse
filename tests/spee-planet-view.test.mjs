@@ -203,7 +203,7 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   const thermal=await frame('thermal',{...ground,thermal:true,third:true});
   assert.notEqual(thermal.hash,walker.hash);
   const cockpit=await frame('cockpit',{lat:28,lon:13,pitch:-.17,agl:780,third:false});
-  assert.equal(cockpit.eye[1],cockpit.altitude+2.67);
+  assert.equal(cockpit.eye[1],cockpit.altitude+2.42); // œil classique, y = 3.60/2 + .62
   assert.notEqual(cockpit.hash,sea.hash);
   await page.evaluate(()=>r.setSize(330,554));
   await frame('polar',{lat:90,lon:-180,agl:75000,pitch:-1.1});

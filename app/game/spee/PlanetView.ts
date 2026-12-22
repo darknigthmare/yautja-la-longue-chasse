@@ -124,7 +124,7 @@ export class PlanetView {
   private readonly weather:PlanetClouds;
   private clouds:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private stars=catalog();
-  private actors=new PlanetActors();
+  private actors:PlanetActors;
   private readonly visibility=new Visibility();
   private readonly pass:VisibilityPass;
   private city=new PlanetCity();
@@ -139,7 +139,8 @@ export class PlanetView {
   private actorTime=0;
   private offset=0;
 
-  constructor(private renderer:T.WebGLRenderer,borrowed?:Orbit['bayMaps']){
+  constructor(private renderer:T.WebGLRenderer,borrowed?:Orbit['bayMaps'],spec?:import('../systems/flagshipHulls').FlagshipHullSpec){
+    this.actors=new PlanetActors(spec);
     this.pass=new VisibilityPass(renderer);
     const maps=this.maps=new PlanetMaps(borrowed,renderer.capabilities.maxTextureSize);
     const uniforms={
@@ -213,7 +214,7 @@ export class PlanetView {
     c.updateProjectionMatrix();
     const h=f.altitude;
     if(!f.third){
-      c.position.set(0,h+(f.onFoot?1.86:2.67),0);
+      c.position.set(0,h+(f.onFoot?1.86:this.actors.eye.y),0);
       c.rotation.set(f.pitch,-f.heading,0,'YXZ');
     }else{
       // Follow the look direction without clipping through the ground when

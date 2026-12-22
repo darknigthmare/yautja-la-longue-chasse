@@ -3,7 +3,8 @@ import verdant from '../data/islesVerdantWorldV1.json' with {type:'json'};
 import {isPlanetFlight} from './planetFlight';
 import {withoutPlanetDEM} from './planetDEM';
 import {beginDocking} from './docking';
-import { destination, expeditionDefaults, trackingDefaults, explorationDefaults, createSpeeState, isSpeeState, missionDefaults, type SpeeState } from './simulation';
+import { expeditionHull, selectedHullId } from './hull';
+import { SPEE_STATE_VERSION, destination, expeditionDefaults, trackingDefaults, explorationDefaults, createSpeeState, isSpeeState, missionDefaults, type SpeeState } from './simulation';
 
 // No campaign, Isles, PIT or clan-war storage is opened by this module.
 // Discarding an experimental profile never grants or removes native progress.
@@ -36,11 +37,35 @@ function checkSize(text: string) {
 // Keep unknown fields out of portable files, including values inherited from
 // a different game mode. The simulation owns the actual gameplay constraints.
 const shape = {...createSpeeState(),space:undefined,sortie:undefined,solarCuts:undefined};
-function checkState(state: unknown): asserts state is SpeeState {
+function checkState(state: unknown, legacy=false): asserts state is SpeeState {
   const known = (obj: object, model: object) => Object.keys(obj).every(k => Object.hasOwn(model, k));
-  if (!isSpeeState(state) || (state.sortie!==undefined&&(state.space?.order!=='surface'||!withoutPlanetDEM(()=>isPlanetFlight(state.sortie)))) || !known(state, shape) || !known(state.manifest, shape.manifest) ||
+  if (!isSpeeState(state) || !known(state, shape) || !known(state.manifest, shape.manifest) ||
       !known(state.player, shape.player) || !known(state.ship, shape.ship) ||
       !known(state.zone, shape.zone) || !known(state.origin, shape.origin)) throw invalid();
+  if (legacy && state.phase === 'hangar') {
+    // La classique est plus étroite ; ne pas rendre valides des positions
+    // qui traversaient l'ancien skiff lors de l'import d'un fichier v1.
+    const { x, z } = state.player;
+    if (z < 7 && z > -7.5 && Math.abs(x) < 5.2 && (z < .64 || Math.abs(x) > .83)) throw invalid();
+  }
+  if (state.sortie !== undefined && (state.space?.order !== 'surface' ||
+      !withoutPlanetDEM(() => isPlanetFlight(state.sortie, legacy ? null : expeditionHull(state))))) throw invalid();
+}
+
+/** Après contrôle d'intégrité et mise à niveau du catalogue. Aucune écriture,
+ * aucune sélection de campagne et aucune réparation d'un manifeste inconnu. */
+export function migrateSpeeState(value: unknown): SpeeState {
+  if (!value || typeof value !== 'object' || !('version' in value)) throw invalid();
+  if (typeof value.version === 'number' && value.version > SPEE_STATE_VERSION)
+    throw new Error('Version SPEE plus récente non prise en charge. Le fichier est conservé.');
+  let state: unknown = value;
+  if (value.version === 1) {
+    const manifest = 'manifest' in value && value.manifest;
+    if (!manifest || typeof manifest !== 'object' || !('hull' in manifest) || manifest.hull !== 'skiff-01') throw invalid();
+    state = { ...value, version: SPEE_STATE_VERSION, manifest: { ...manifest, hull: selectedHullId() } };
+  }
+  checkState(state,value.version === 1);
+  return state;
 }
 
 // The v1 orbit camera used ship.y as a zoom distance. It cannot be reused
@@ -121,16 +146,16 @@ async function decode(text: string, profileId: string, expectedSlot?: string): P
     state = { ...state, ...defaults };
   } else if (migrated) state = migrateMission(state);
   // Legacy saves held the skiff in orbit during the entire docking timer.
-  if(state?.phase==='docking'&&!state.space&&state.progress===0&&state.ship?.y===408000&&state.thrust===0&&!state.abort)
+  if(state?.version===1&&state.phase==='docking'&&!state.space&&state.progress===0&&state.ship?.y===408000&&state.thrust===0&&!state.abort)
     beginDocking(state);
-  checkState(state);
-  if(body.activeGameSeconds !== state.time) throw invalid();
+  const current = migrateSpeeState(state);
+  if(body.activeGameSeconds !== current.time) throw invalid();
   if(migrated&&body.catalog!==RIVIERA){
     const preTracking=body.catalog!==TRACKING;
-    if(state.siteId==='riviera'||preTracking&&body.catalog!==EXPLORATION&&destination(state)!=='earth'||
-      state.reports.some(r=>r.startsWith('riviera/')||/\/(wild|sighting)/.test(r)||preTracking&&r.endsWith('/trail'))) throw invalid();
+    if(current.siteId==='riviera'||preTracking&&body.catalog!==EXPLORATION&&destination(current)!=='earth'||
+      current.reports.some(r=>r.startsWith('riviera/')||/\/(wild|sighting)/.test(r)||preTracking&&r.endsWith('/trail'))) throw invalid();
   }
-  return { slotId: body.slotId, revision: body.revision, state, migrated };
+  return { slotId: body.slotId, revision: body.revision, state: current, migrated: migrated || state.version === 1 };
 }
 
 function storageError(error: unknown) {

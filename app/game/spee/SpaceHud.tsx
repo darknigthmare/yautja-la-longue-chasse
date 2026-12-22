@@ -6,6 +6,7 @@ import {BayHud,BayButton} from './BayHud';
 import {SpaceSurveyHud} from './SpaceSurveyHud';
 import {BODIES,BODY,AU} from './solar';
 import {missionJD} from './simulation';
+import {expeditionHull} from './hull';
 import {cellCount} from './fieldKit';
 import {voyageInfo} from './voyage';
 import {spaceInfo} from './space';
@@ -118,7 +119,7 @@ export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
   }
   return <>
     <div className={base.mission+' '+css.helm}>
-      <div className={base.eyebrow}>{skiff?'Navette':'Vaisseau-mère'} · {BODY[body].name}</div>
+      <div className={base.eyebrow}>{skiff?expeditionHull(f.s).label:'Vaisseau-mère'} · {BODY[body].name}</div>
       <h2>{v?.jump?'Hypersaut':pulse?'Impulsion':v?v.mode==='brake'?'Freinage':'Interplanétaire':orders[log.order]}</h2>
       {deep?<div className={base.bearing}><span style={{transform:'rotate('+deep.bearing+'rad)'}}>↑</span>
         {distance(deep.range)} · {relative(deep.pitch)}</div>:

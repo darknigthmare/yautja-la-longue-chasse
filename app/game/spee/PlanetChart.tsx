@@ -12,6 +12,7 @@ import { surveyPad } from './planetSurvey';
 import css from './PlanetChart.module.css';
 
 type Props = {
+  hull?:import('../systems/flagshipHulls').FlagshipHullSpec;
   here:LatLon & {manual?:boolean;jd:number;heading:number;target:LatLon|null};
   onGo:(p:LatLon)=>void;
   onClose:()=>void;
@@ -71,7 +72,7 @@ function trace(start:LatLon,end:LatLon,path:ReturnType<typeof inverseGeo>) {
   return d;
 }
 
-export function PlanetChart({here,onGo,onClose}:Props) {
+export function PlanetChart({here,hull,onGo,onClose}:Props) {
   // Use the herd’s scheduled position at the chart epoch, never a live lock.
   const herds=migrationDestinations(here.jd);
   const destinations=[...landmarks,...herds];
@@ -91,7 +92,7 @@ export function PlanetChart({here,onGo,onClose}:Props) {
   const sample=target&&surfacePoint(target.lat,target.lon);
   const canGo=!!path&&path.metres>.01;
   const arrival=path&&canGo?advanceGeo(here,path.heading,path.metres).heading:here.heading;
-  const pad=target&&!sample?.wet?landingPad({...target,heading:arrival}):null;
+  const pad=target&&!sample?.wet?landingPad({...target,heading:arrival},false,hull):null;
   const search=sample&&(sample.shore<85||sample.wet||pad?.block);
   function setValues(next:typeof values){
     setAdvice('');
@@ -100,7 +101,7 @@ export function PlanetChart({here,onGo,onClose}:Props) {
   }
   function findBank(){
     if(!target)return;
-    const result=surveyPad(target,arrival);
+    const result=surveyPad(target,arrival,hull);
     if(!result)return setAdvice('Aucune aire repérée à 250 km');
     if(!result.distance)return setAdvice('Pose possible ici');
     centre(result);

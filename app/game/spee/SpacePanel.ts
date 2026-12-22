@@ -5,9 +5,9 @@ import { Panels } from './models';
 import { AU } from './solar';
 
 type FlightDial={speed:number;range:number;charge:number};
-const bronze=0xac7852,iron=0x203546;
-
-export function spacePanel(){
+export function spacePanel(spec?:import('../systems/flagshipHulls').FlagshipHullSpec){
+  const bronze=spec?new T.Color(spec.palette.trim).getHex():0xac7852;
+  const iron=spec?new T.Color(spec.palette.hull).getHex():0x203546;
   const canvas=document.createElement('canvas');
   canvas.width=1024;
   canvas.height=192;
@@ -36,7 +36,7 @@ export function spacePanel(){
     g.strokeStyle='#2d6270';g.lineWidth=3;g.strokeRect(4,4,1016,184);
     const heading=(Math.round(h.heading*180/Math.PI)%360+360)%360;
     const group=(x:number,name:string,value:string)=>{
-      g.fillStyle='#7ed6d0';g.font='600 25px sans-serif';g.fillText(name,x,45);
+      g.fillStyle=shuttle&&spec?spec.cockpit.displays[1]:'#7ed6d0';g.font='600 25px sans-serif';g.fillText(name,x,45);
       g.fillStyle='#defff9';g.font='bold 54px monospace';g.fillText(value,x,110,296);
     };
     if(flight){
@@ -51,7 +51,8 @@ export function spacePanel(){
       group(690,'VITESSE · M/S',String(Math.round(speed(h))));
     }
     for(let i=0;i<48;i++){
-      g.fillStyle=i/48<power?i<37?'#7bfff1':'#ffc178':'#21404c';
+      const tones=shuttle?spec?.cockpit.displays:undefined;
+      g.fillStyle=i/48<power?i<37?tones?.[1]??'#7bfff1':tones?.[0]??'#ffc178':'#21404c';
       g.fillRect(33+20*i,140,15,20);
     }
     map.needsUpdate=true;
