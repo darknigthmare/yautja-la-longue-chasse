@@ -1,11 +1,12 @@
 import data from './data/exoLineages.json';
+import giants from './data/exoTitans.json';
 import {spatialHash} from './exoTerrain';
 import {seedOf} from './starCatalog';
 import type {ExoWorld, Niche} from './exoBestiary';
 
 /** The living catalogue. A lineage is one kind of being: a body plan, its features, its colours.
  * It is written by rules from fixed data, never saved, and the same everywhere. */
-export type Kingdom = 'beast' | 'people' | 'plant' | 'snare';
+export type Kingdom = 'beast' | 'people' | 'plant' | 'snare' | 'titan';
 export type BeastPlan = keyof typeof data.beast.plans;
 export type PlantPlan = keyof typeof data.plant.plans;
 export type SnarePlan = keyof typeof data.snare.plans;
@@ -18,7 +19,11 @@ export type People = Common & {kingdom: 'people'; plan: 'people'; head: number; 
   arms: number; digitigrade: boolean; stature: number};
 export type Plant = Common & {kingdom: 'plant'; plan: PlantPlan; storey: number; look: number};
 export type Snare = Common & {kingdom: 'snare'; plan: SnarePlan; look: number; attack: string};
-export type Lineage = Beast | People | Plant | Snare;
+/** A colossus. `ornament` is what grew on its back over the centuries. */
+export type TitanPlan = keyof typeof giants.plans;
+export type Titan = Common & {kingdom: 'titan'; plan: TitanPlan; head: number; ornament: number; tail: number; eyes: number; temper: keyof typeof giants.temper;
+  gait: string; attacks: string[]};
+export type Lineage = Beast | People | Plant | Snare | Titan;
 
 const {biomes} = data;
 /** Independent named sample of a lineage: a new feature never reshuffles the older ones. */
@@ -99,16 +104,32 @@ function snares(): Snare[] {
   });
   return out;
 }
+function titans(): Titan[] {
+  const name = namer(giants), out: Titan[] = [], moods = {doux: 'Paisible tant qu’on ne le blesse pas', farouche: 'Farouche · Garde ses distances', predateur: 'Chasse ce qu’il voit'};
+  Object.entries(giants.plans).forEach(([plan, p], i) => {
+    for (let f = 0; f < giants.forms; f++) {
+      const seed = 60000 + i * 64 + f, l = {seed}, where = homes(f * 2 + i), hues = data.beast.hues[where[0] as keyof typeof data.beast.hues];
+      const ornament = (3 * f + (f >> 3) + i) % 8, pattern = (5 * f + 3 * i) % 8, tint = Math.floor(gene(l, 'hue') * hues.length);
+      out.push({kingdom: 'titan', id: `titan-${plan}-${f}`, plan: plan as TitanPlan, seed, name: `${name(seed)} ${giants.crowns[ornament]}`, label: p.label,
+        note: p.gait === 'fly' ? 'Dérive hors de portée des lames' : moods[p.temper as keyof typeof moods], biomes: where, head: at(p.heads, f), ornament, pattern, tail: ((f >> 2) + i) % 4, eyes: at([2, 4, 6, 2], f + i),
+        temper: p.temper as Titan['temper'], gait: p.gait, attacks: p.attacks, size: between(p.size, gene(l, 'size')),
+        hues: [hues[tint], at(hues, tint + 1 + Math.floor(gene(l, 'second') * 4)), at(data.beast.accents, f * 3 + i)]});
+    }
+  });
+  return out;
+}
 
-type Catalogue = {beast: Beast[]; people: People[]; plant: Plant[]; snare: Snare[]};
+type Catalogue = {beast: Beast[]; people: People[]; plant: Plant[]; snare: Snare[]; titan: Titan[]};
 let written: Catalogue | undefined, index: Map<string, Lineage> | undefined;
-export const lineages = (): Catalogue => written ??= {beast: beasts(), people: peoples(), plant: plants(), snare: snares()};
+export const lineages = (): Catalogue => written ??= {beast: beasts(), people: peoples(), plant: plants(), snare: snares(), titan: titans()};
 export const lineage = (id: string) => (index ??= new Map(Object.values(lineages()).flat().map(l => [l.id, l] as const))).get(id);
 
 export type Ecology = {
   beasts: Record<Niche, Beast>; sky: Beast[]; floor: Beast[]; people: People | null;
   /** By storey: low growth, middle, canopy. */
   plants: [Plant[], Plant[], Plant[]]; snares: Snare[];
+  /** Most worlds, never all of them, carry one or two kinds of colossus. */
+  titans: Titan[];
 };
 const known = new Map<string, Ecology>();
 /** What lives on a world. Everything drawn for it belongs to its biome, nothing repeats within it. */
@@ -143,6 +164,7 @@ export function ecologyOf(w: ExoWorld, biome: string): Ecology {
     people: roll('people') < .62 ? draw(all.people, 'people', 1)[0] : null,
     plants: [0, 1, 2].map(s => draw(all.plant.filter(p => p.storey === s), 'plant' + s, [3, 4, 4][s])) as Ecology['plants'],
     snares: draw(all.snare, 'snare', 3),
+    titans: roll('titan') < giants.place.worlds ? draw(all.titan, 'titan', giants.place.kinds) : [],
   };
   known.set(key, life);
   return life;

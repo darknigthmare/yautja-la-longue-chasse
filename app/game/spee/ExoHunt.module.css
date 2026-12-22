@@ -58,6 +58,7 @@
   .vitals {top:auto;bottom:62px}
   .centre {bottom:74px}
   .card {top:112px;transform:none}
+  .hud .card .extra {display:none}
   .threat i {top:-23vh}
 }
 @media (max-height:590px) and (max-width:969px) {

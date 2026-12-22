@@ -46,6 +46,7 @@ const hunt = {
   fall: { tones: [tone(140, 31, .75, .1)], noises: [noise(500, 90, .55, .19)] },
   scan: { tones: [tone(660, 660, .09, .03), tone(990, 990, .16, .035, .1)] },
   decoy: { tones: [tone(430, 720, .16, .05), tone(410, 690, .16, .05, .3), tone(360, 250, .34, .045, .6)] },
+  tread: { tones: [tone(52, 24, .8, .17), tone(31, 21, 1, .12)], noises: [noise(190, 45, .8, .2)] },
   trophy: { tones: [tone(196, 196, .5, .06), tone(294, 294, .8, .055, .22)] },
   refused: { tones: [tone(210, 160, .12, .035)] },
   heal: { tones: [tone(290, 434, .3, .035)], noises: [noise(2200, 600, .4, .06)] },
@@ -221,6 +222,9 @@ export class AudioScene {
       case 'refused': if (event.reason !== 'busy') this.cue(this.feedback, hunt.refused); break;
     }
   }
+
+  /** One footfall of a colossus: lower and longer than any beast. */
+  tread() { if (!this.disposed && this.context?.state === 'running') this.cue(this.surroundings, hunt.tread); }
 
   render(s: SpeeState, moving: boolean, dt: number, ground?: TerrainModel): void {
     if (this.disposed || this.context?.state !== 'running' || !this.master) return;

@@ -23,7 +23,7 @@ export type NaturalistRegister = {version: 1; cut: Cut[]; flora: Specimen[]; met
 export const newNaturalist = (): NaturalistRegister => ({version: 1, cut: [], flora: [], met: []});
 
 /** One place at most per cell of a cube grid: no pole or seam is special. */
-function cellSite(w: ExoWorld, x: number, y: number, z: number, cell: number, share: number, tag: string, radius: number) {
+export function cellSite(w: ExoWorld, x: number, y: number, z: number, cell: number, share: number, tag: string, radius: number) {
   const seed = seedOf(w.body) ^ seedOf(w.system) ^ seedOf(tag), roll = (n: number) => spatialHash(x, y, z, seed + n);
   if (roll(0) > share) return;
   const at = {x: cell * (x + .15 + .7 * roll(1)), y: cell * (y + .15 + .7 * roll(2)), z: cell * (z + .15 + .7 * roll(3))};
@@ -32,14 +32,14 @@ function cellSite(w: ExoWorld, x: number, y: number, z: number, cell: number, sh
   if (Math.floor(onto.x / cell) !== x || Math.floor(onto.y / cell) !== y || Math.floor(onto.z / cell) !== z) return;
   return {p: surfacePoint(onto), roll};
 }
-function slope(p: ExoPoint, terrain: ExoTerrain, reach: number) {
+export function slope(p: ExoPoint, terrain: ExoTerrain, reach: number) {
   const heights = [0, 1, 2, 3, 4, 5, 6].map(i => {
     const q = i ? travel(p, i * Math.PI / 3, reach, terrain.radius) : p, v = mul(surfaceFrame(q).up, terrain.radius);
     return terrain.base(v.x, v.y, v.z);
   });
   return Math.max(...heights) - Math.min(...heights);
 }
-function around<S extends ExoPoint>(p: ExoPoint, reach: number, cell: number, radius: number, find: (x: number, y: number, z: number) => S | null) {
+export function around<S extends ExoPoint>(p: ExoPoint, reach: number, cell: number, radius: number, find: (x: number, y: number, z: number) => S | null) {
   const o = mul(surfaceFrame(p).up, radius), out: {site: S; distance: number; bearing: number}[] = [];
   const lo = (v: number) => Math.floor((v - reach) / cell), hi = (v: number) => Math.floor((v + reach) / cell);
   for (let x = lo(o.x); x <= hi(o.x); x++) for (let y = lo(o.y); y <= hi(o.y); y++) for (let z = lo(o.z); z <= hi(o.z); z++) {

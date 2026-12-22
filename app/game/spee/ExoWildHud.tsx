@@ -3,6 +3,7 @@ import {exoHuntBody} from './exoBestiary';
 import {lineage,type Snare} from './exoLineages';
 import {naturalistTuning,type NaturalistRegister} from './exoNaturalist';
 import type {WildReadout} from './exoWildSession';
+import {TitanBearing,TitanCard,TitanWarning} from './ExoTitanHud';
 import camp from './ExoCamp.module.css';
 import css from './ExoHunt.module.css';
 
@@ -11,10 +12,10 @@ const signs:Record<string,string>={tell:'Elle vous a senti',strike:'Elle frappe'
 const place=(w:{system:string;body:string})=>exoHuntBody(w)?.name??w.body;
 
 /** Toits d'un peuple au loin, tant que rien ne presse. */
-export function HamletBearing({wild:{hamlet:h}}:{wild:WildReadout}){
-  if(!h)return null;
-  return <div className={camp.bearings} style={{marginTop:38}}><div data-hamlet-range={Math.round(h.distance)} data-hamlet-turn={h.turn.toFixed(3)}>
-    <span>{h.known?h.name:'Toits habités'} · {Math.round(h.distance/10)*10} m</span><b aria-hidden="true" style={{transform:'rotate('+h.turn+'rad)'}}>↑</b></div></div>;
+export function HamletBearing({wild:{hamlet:h,titan}}:{wild:WildReadout}){
+  if(!h&&!titan)return null;
+  return <div className={camp.bearings} style={{marginTop:38}}>{h&&<div data-hamlet-range={Math.round(h.distance)} data-hamlet-turn={h.turn.toFixed(3)}>
+    <span>{h.known?h.name:'Toits habités'} · {Math.round(h.distance/10)*10} m</span><b aria-hidden="true" style={{transform:'rotate('+h.turn+'rad)'}}>↑</b></div>}{titan&&titan.mode!=='dead'&&<TitanBearing titan={titan}/>}</div>;
 }
 /** The plant in the axis, the root around the legs, the specimen at hand. */
 export function WildPanel({wild:w,hold,quiet}:{wild:WildReadout;hold:(down:boolean)=>void;quiet:boolean}){
@@ -24,9 +25,11 @@ export function WildPanel({wild:w,hold,quiet}:{wild:WildReadout;hold:(down:boole
       <div><strong>{t.name}</strong><span>{Math.round(t.distance)} m</span></div>
       {t.hp<1&&<i className={css.wound} style={{'--fill':percent(t.hp)+'%'} as CSSProperties}/>}
       <small data-worthy={t.mode==='tell'||undefined}>{signs[t.mode]??t.label}</small>
-      <small>{t.habit}</small>
+      <small className={css.extra}>{t.habit}</small>
       {t.mode==='still'&&<small>Elle sent les pas · Immobile, elle vous oublie</small>}
     </div>}
+    {w.titan?.near&&quiet&&!t&&<TitanCard titan={w.titan}/>}
+    {w.titan&&!w.held&&!g&&!w.warning&&<TitanWarning titan={w.titan}/>}
     {(w.held||g||w.warning)&&<div className={css.centre} data-snare-held={w.held||undefined}>
       {w.held&&<strong role="alert" data-tone="warn"><kbd>F</kbd> Trancher la prise</strong>}
       {g&&<button className={css.take} data-snare-gather aria-label={'Maintenir pour cueillir '+g.name}
@@ -50,6 +53,6 @@ export function Naturalist({register:r,page}:{register:NaturalistRegister;page:'
     <ul className={css.species}>{[...r.met].reverse().map(m=>{const l=lineage(m.lineage)!;return <li key={m.system+m.body} data-seen={true} data-book-people={m.lineage}>
       <Swatch hues={l.hues}/><div><strong>{l.name}</strong><small>{place(m)}</small><small>{l.note}</small></div></li>;})}</ul></>;
 }
-const Swatch=({hues}:{hues:readonly (string|number)[]})=><svg viewBox="0 0 64 66" aria-hidden="true" className={css.skull}>
+export const Swatch=({hues}:{hues:readonly (string|number)[]})=><svg viewBox="0 0 64 66" aria-hidden="true" className={css.skull}>
   {hues.slice(0,3).map((h,i)=><path key={i} d={'M32 60C'+(10+i*7)+' '+(44-i*3)+' '+(12+i*7)+' '+(20+i*8)+' 32 '+(6+i*11)+'c'+(20-i*7)+' '+(14-i*3)+' '+(22-i*7)+' '+(38-i*8)+' 0 '+(54-i*11)+'z'}
     style={{fill:typeof h==='number'?'#'+h.toString(16).padStart(6,'0'):h,stroke:'none'}}/>)}</svg>;

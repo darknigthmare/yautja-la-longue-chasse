@@ -9,6 +9,7 @@ import {exoNiche,exoSpecies,sameExoWorld,type ExoSpecies,type ExoWorld,type Nich
 import {exoResidentId} from './exoTrophies';
 import {boulderGeometry,floraMaterial,frondGeometry,type FloraUniforms} from './exoFlora';
 import {beastBuild} from './exoBeasts';
+import {TitanView} from './ExoTitanView';
 import {LivingPools,WildLife,dress,type LivePose} from './ExoLife';
 import {ecologyOf,plantAt,type Ecology,type Plant as Growth} from './exoLineages';
 import {hamletsNear,naturalistTuning} from './exoNaturalist';
@@ -49,6 +50,7 @@ export class ExoHabitat{
   /** One batch per species: every plant and animal of this world. */
   private readonly living:LivingPools;
   private readonly wilds:WildLife;
+  readonly titans:TitanView;
   private ecology?:Ecology;
   private native='';
   private readonly pools:T.InstancedMesh[];
@@ -74,9 +76,9 @@ export class ExoHabitat{
     const leaf=floraMaterial('leaf',flora),solid=floraMaterial('solid',flora);
     this.boulder=pool(boulderGeometry(),700,false,solid);
     this.frond=pool(frondGeometry(),2600,false,leaf);
-    this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);
+    this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);
     this.pools=[this.stone,this.glow,this.shadow,this.marks,this.boulder,this.frond];
-    this.root.add(...this.pools,this.living.root,this.wilds.root);
+    this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root);
     const m=this.shadow.material;
     m.transparent=true;m.opacity=.28;m.depthWrite=false;
   }
@@ -370,6 +372,7 @@ export class ExoHabitat{
     }
     this.ambient(chart,time);
     this.wilds.update(wild,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief'});
+    this.titans.update(wild?.titans,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief',dust:tints[1]});
     if(hunted){this.fallen(chart,camera.position,time);this.blood(chart);this.prints(chart);}
     if(this.places.size>400)this.places.clear();
     this.visibility.finish();this.living.finish();
@@ -385,5 +388,5 @@ export class ExoHabitat{
       }
     }
   }
-  dispose(){this.living.dispose();this.wilds.dispose();this.batch.dispose();this.visibility.dispose();}
+  dispose(){this.living.dispose();this.wilds.dispose();this.titans.dispose();this.batch.dispose();this.visibility.dispose();}
 }

@@ -1,0 +1,37 @@
+{
+  "clock": {"hz": 40, "unitsPerSecond": 3600000},
+  "place": {"cell": 1500, "share": 0.62, "quietM": 90, "slopeM": 16, "slopeReachM": 40, "worlds": 0.78, "kinds": 2, "emptyDays": 60, "roamM": [70, 150], "calmMps": 2.1, "senseM": 1050, "drawM": 900, "shipM": 60, "wakeM": 420},
+  "watch": {"farM": 260, "ticks": 200, "arc": 0.42},
+  "temper": {
+    "doux": {"noticeM": 0, "patience": 0},
+    "farouche": {"noticeM": 34, "patience": 190},
+    "predateur": {"noticeM": 95, "patience": 60}
+  },
+  "fight": {"mps": 3.5, "turn": 0.011, "leashM": 260, "forgetTicks": 560, "forgetM": 170, "bladeHighM": 3.4, "nodeM": 1.15, "nodeHp": 78, "coreHp": 150, "downTicks": 440, "settleTicks": 44, "flinchTicks": 34, "holdTicks": 90, "charge": 45, "kits": 1, "bodyM": 0.55, "herdM": 60},
+  "attacks": {
+    "stomp": {"tell": 46, "strike": 10, "recover": 74, "damage": 34, "splash": 6.4},
+    "sweep": {"tell": 52, "strike": 16, "recover": 88, "damage": 27, "splash": 0},
+    "hurl": {"tell": 44, "strike": 40, "recover": 80, "damage": 22, "splash": 3.6, "rangeM": 75}
+  },
+  "forms": 16,
+  "starts": ["Ombra", "Karg", "Thal", "Mor", "Vael", "Dhur", "Ogu", "Sarn", "Hel", "Bao", "Ryn", "Zhul", "Aeth", "Grom", "Ixa", "Nau"],
+  "links": ["no", "va", "du", "ro", "gha", "li", "mu", "to", "ze", "ka", "ri", "ou"],
+  "ends": ["tarn", "mont", "gor", "dûn", "lith", "vast", "kar", "rok", "mar", "thos", "bral", "nym", "vor"],
+  "crowns": ["porte-forêt", "à aiguilles", "à coraux", "à champignons", "à cristaux", "moussu", "à évents", "nu"],
+  "patterns": ["uni", "rayé", "ocellé", "réticulé", "à dos sombre", "chevronné", "marbré", "à lignes vives"],
+  "plans": {
+    "longcou": {"label": "Colosse au long cou", "temper": "doux", "size": [4.6, 6.6], "heads": [1, 2, 6, 5], "gait": "walk", "attacks": ["stomp", "sweep"]},
+    "montagne": {"label": "Montagne à six pattes", "temper": "doux", "size": [5, 7.4], "heads": [2, 1, 5, 7], "gait": "walk", "attacks": ["stomp", "hurl"]},
+    "brumes": {"label": "Marcheur des brumes", "temper": "farouche", "size": [3.6, 5.2], "heads": [5, 4, 6, 3], "gait": "walk", "attacks": ["stomp", "hurl"]},
+    "serpent": {"label": "Serpent colossal", "temper": "predateur", "size": [4, 5.6], "heads": [0, 5, 7, 4], "gait": "glide", "attacks": ["stomp", "sweep"]},
+    "abime": {"label": "Gueule enracinée", "temper": "predateur", "size": [3.4, 5], "heads": [0, 0, 0, 0], "gait": "still", "attacks": ["stomp", "hurl"]},
+    "poing": {"label": "Marcheur sur les poings", "temper": "farouche", "size": [3.6, 5], "heads": [7, 1, 5, 3], "gait": "walk", "attacks": ["stomp", "hurl"]},
+    "cloche": {"label": "Dérive céleste", "temper": "doux", "size": [11, 19], "heads": [5, 5, 5, 5], "gait": "fly", "attacks": []},
+    "voilure": {"label": "Voilure des hauteurs", "temper": "doux", "size": [8, 14], "heads": [2, 0, 6, 3], "gait": "fly", "attacks": []},
+    "bastion": {"label": "Bastion à pinces", "temper": "farouche", "size": [4.2, 6], "heads": [4, 4, 4, 4], "gait": "walk", "attacks": ["stomp", "sweep"]},
+    "defenses": {"label": "Géant à défenses", "temper": "doux", "size": [4.2, 6], "heads": [6, 6, 6, 6], "gait": "walk", "attacks": ["stomp", "sweep"]},
+    "belier": {"label": "Bélier cuirassé", "temper": "farouche", "size": [4, 5.6], "heads": [1, 7, 3, 2], "gait": "walk", "attacks": ["stomp", "hurl"]},
+    "ossuaire": {"label": "Porteur d’arches", "temper": "predateur", "size": [4, 5.6], "heads": [0, 7, 5, 2], "gait": "walk", "attacks": ["stomp", "sweep"]},
+    "recif": {"label": "Récif marcheur", "temper": "doux", "size": [3.8, 5.6], "heads": [0, 0, 0, 0], "gait": "walk", "attacks": ["stomp", "hurl"]}
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "note": "Écarts relevés lors de la relecture des deux bibles, le 22 décembre 2026. Un écart passe à « fait » seulement quand son lot est écrit, testé et vu à l’écran.",
+  "parties": [
+    {
+      "nom": "Partie 1 · campagne",
+      "ecarts": [
+        {"titre": "Trophées portés visibles", "etat": "fait"},
+        {"titre": "Codes d’honneur par planète", "etat": "fait"},
+        {"titre": "Contrats de ruche sans reine", "etat": "reste"},
+        {"titre": "Chasses 4 à 8 : déroulé propre", "etat": "reste"},
+        {"titre": "Boss 4 à 8 : comportements propres", "etat": "reste"},
+        {"titre": "Reine mère en temps réel", "etat": "reste"},
+        {"titre": "Trois fins Bad Blood", "etat": "reste"},
+        {"titre": "Échos Warp", "etat": "reste"},
+        {"titre": "Arbre d’amélioration des armes", "etat": "reste"},
+        {"titre": "Option Réalisme en campagne", "etat": "reste"},
+        {"titre": "Proies qui fuient entre les secteurs", "etat": "reste"},
+        {"titre": "Chasse inversée en réseau", "etat": "reste"},
+        {"titre": "Vieillissement", "etat": "reste"},
+        {"titre": "Éditeur de glyphes de clan", "etat": "reste"},
+        {"titre": "Campagne en coopération", "etat": "reste"}
+      ]
+    },
+    {
+      "nom": "Partie 2 · SPEE",
+      "ecarts": [
+        {"titre": "Leurre sonore", "etat": "fait"},
+        {"titre": "La météo change la perception", "etat": "fait"},
+        {"titre": "Observation patiente", "etat": "fait"},
+        {"titre": "Capteur et piège posés", "etat": "reste"},
+        {"titre": "Exposition et abri", "etat": "reste"},
+        {"titre": "Bête nommée persistante", "etat": "reste"},
+        {"titre": "Saut et gravité locale", "etat": "reste"},
+        {"titre": "Troisième arme, attaque lourde, parade", "etat": "reste"},
+        {"titre": "Missions situées : détresse, épave, sauvetage", "etat": "reste"},
+        {"titre": "Compagnon de chasse", "etat": "reste"},
+        {"titre": "Événements de monde datés", "etat": "reste"},
+        {"titre": "Retrait du masque", "etat": "reste"},
+        {"titre": "Anomalies, ceintures et épaves dans l’espace", "etat": "reste"},
+        {"titre": "Blessures localisées", "etat": "reste"},
+        {"titre": "Dégâts et réparation du vaisseau", "etat": "reste"},
+        {"titre": "Contrats de station", "etat": "reste"},
+        {"titre": "Cérémonie et vie à bord", "etat": "reste"}
+      ]
+    }
+  ]
+}

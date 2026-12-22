@@ -1,5 +1,5 @@
 /** Contact sheets of the SPEE catalogue in Chromium.
- * Usage: SPEE_QA_CHROMIUM_PATH=… SPEE_QA_CAPTURE=<dir> node scripts/qa-spee-lineages.mjs <beast|people|plant|snare> [first] [count] [columns] [step] [pose JSON] */
+ * Usage: SPEE_QA_CHROMIUM_PATH=… SPEE_QA_CAPTURE=<dir> node scripts/qa-spee-lineages.mjs <beast|people|plant|snare|titan> [first] [count] [columns] [step] [pose JSON] */
 import {mkdir} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {build} from 'esbuild';

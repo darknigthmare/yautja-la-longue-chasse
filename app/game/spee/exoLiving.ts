@@ -9,14 +9,15 @@ export const LIVE_SLOTS = {
   mood: 4,
   /** Pattern, repeats per metre, depth, 1 when the body stands upright. */
   mark: 4,
-  tone: 3,
+  /** Second colour, then how many times larger than a beast the grain of the skin is. */
+  tone: 4,
 } as const;
 
 /** The skeleton lives in the vertices. Nothing is posed on the processor. */
 const LIVE_GLSL = `
-attribute vec4 live,rig,joint,gait,mood,mark;attribute vec3 tone;
+attribute vec4 live,rig,joint,gait,mood,mark,tone;
 uniform float exoClock,exoGust;
-varying vec4 vLive,vMark;varying vec3 hide,vTone;varying float vWarn;
+varying vec4 vLive,vMark,vTone;varying vec3 hide;varying float vWarn;
 vec3 liveX(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(v.x,c*v.y-s*v.z,s*v.y+c*v.z);}
 vec3 liveZ(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(c*v.x-s*v.y,s*v.x+c*v.y,v.z);}
 vec3 liveAxis(vec3 v,vec3 k,float a){float c=cos(a);return v*c+cross(k,v)*sin(a)+k*dot(k,v)*(1.-c);}
@@ -65,9 +66,9 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
     shader.vertexShader = LIVE_GLSL + shader.vertexShader.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
       vec3 liveAt=position;livePose(liveAt,objectNormal);
       vLive=live;vMark=mark;vTone=tone;vWarn=mood.w;
-      hide=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));`)
+      hide=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz))/tone.w;`)
       .replace('#include <begin_vertex>', 'vec3 transformed=liveAt;');
-    shader.fragmentShader = `varying vec4 vLive,vMark;varying vec3 hide,vTone;varying float vWarn;uniform sampler2D grainMap;uniform float wet,loose;uniform vec3 looseTint;
+    shader.fragmentShader = `varying vec4 vLive,vMark,vTone;varying vec3 hide;varying float vWarn;uniform sampler2D grainMap;uniform float wet,loose;uniform vec3 looseTint;
       float hideHeight,hideGloss,hideThin;
       float hideNoise(vec3 p){
         vec3 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
@@ -96,7 +97,7 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       }
     ` + shader.fragmentShader.replace('#include <color_fragment>', `
       #include <color_fragment>
-      float hideFar=length(vViewPosition),hideNear=1.-smoothstep(5.,20.,hideFar),kind=vLive.y,up=vLive.x;
+      float hideFar=length(vViewPosition)/vTone.w,hideNear=1.-smoothstep(5.,20.,hideFar),kind=vLive.y,up=vLive.x;
       vec3 hideFace=abs(normalize(cross(dFdx(hide),dFdy(hide)))),coat=diffuseColor.rgb,upright=vMark.w>.5?hide.xzy:hide;
       vec2 hidePlane=hideFace.x>max(hideFace.y,hideFace.z)?hide.zy:hideFace.y>hideFace.z?hide.xz:hide.xy;
       float hideWide=hideNoise(hide*3.+7.),hideMid=hideNoise(hide*11.),hideFine=.5,hideCell=.55;
@@ -109,7 +110,7 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       hideThin=0.;hideGloss=.05;hideHeight=0.;
       if(kind<.5||kind>5.5&&kind<6.5||kind>7.5){
         float drawn=hideMark(upright*vMark.y,hidePlane,hideWide,up);
-        if(vMark.x>6.5&&kind<.5){glowLine=drawn*.5*(.6+.4*vWarn);coat*=1.-.4*drawn;}else coat=mix(coat,vTone,drawn*vMark.z);
+        if(vMark.x>6.5&&kind<.5){glowLine=drawn*.5*(.6+.4*vWarn);coat*=1.-.4*drawn;}else coat=mix(coat,vTone.rgb,drawn*vMark.z);
         if(kind<.5)coat=mix(coat,vec3(dot(coat,vec3(.33)))*vec3(1.4,1.28,1.1)+.03,.45*(1.-smoothstep(.5,.78,up)));
         coat*=1.22*(.62+.36*hideMid+.24*hideFine*hideNear)*(.8+.26*hideCell)*(.5+.5*up);
         hideHeight=(.0024*hideCell+.009*hideMid)*hideNear;hideGloss=.03+.04*hideCell*hideNear;
@@ -120,7 +121,7 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       else if(kind<2.5){coat*=1.4*(.5+.6*hideNoise(hide*vec3(60.,9.,60.)))*(.4+.7*up);hideThin=.5;}
       else if(kind<4.5){
         float vein=hideNoise(hide*vec3(34.,7.,34.));
-        coat=mix(coat,vTone,.4*smoothstep(.45,.8,hideWide)*vMark.z);
+        coat=mix(coat,vTone.rgb,.4*smoothstep(.45,.8,hideWide)*vMark.z);
         coat*=1.3*(.66+.5*hideWide)*(.8+.35*mix(.5,vein,hideNear))*up;
         hideThin=1.;hideGloss=.08+.16*wet;
       }else if(kind<5.5){
@@ -133,8 +134,8 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       }
       vec3 hideUp=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
       if(kind>1.5&&kind<5.5)coat=mix(coat,looseTint*(.8+.25*hideFine),.75*loose*smoothstep(.25,.8,dot(normalize(vNormal),hideUp)));
-      diffuseColor.rgb=coat*(1.-.28*wet);hideGloss+=.25*wet*step(kind,1.5);
-      totalEmissiveRadiance+=vColor.rgb*vLive.z*(.55+.45*vWarn)+vTone*glowLine;`)
+      diffuseColor.rgb=coat*(1.-.28*wet);hideGloss=hideGloss*(vTone.w>1.5?.4:1.)+.25*wet*step(kind,1.5);
+      totalEmissiveRadiance+=vColor.rgb*vLive.z*(.55+.45*vWarn)+vTone.rgb*glowLine;`)
       .replace('#include <normal_fragment_maps>', `{
       if(kind>2.5&&kind<3.5)normal=normalize(vNormal);
       vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);

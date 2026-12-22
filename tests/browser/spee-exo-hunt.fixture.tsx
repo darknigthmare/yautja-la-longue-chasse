@@ -16,6 +16,7 @@ import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../.
 import {banishedIn} from '../../app/game/spee/starDuel';
 import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
 import {NATURALIST_KEY,hamletsNear,newNaturalist,snaresNear} from '../../app/game/spee/exoNaturalist';
+import {TITAN_KEY,newTitanRegister,titanOf,titansNear,wakeTitan} from '../../app/game/spee/exoTitanRules';
 import {ecologyOf,lineage,type Snare} from '../../app/game/spee/exoLineages';
 import {GEAR_KEY,newGearRegister,veinsNear,type GearRegister} from '../../app/game/spee/exoGear';
 import {CALLS_KEY,newCallRegister,type CallKind} from '../../app/game/spee/exoCalls';
@@ -28,8 +29,8 @@ import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
-type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean};
-type Stage={snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string};
+type Stage={titan?:{plan:string;distance:number;side?:number};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -43,12 +44,12 @@ function specimen(w:{system:string;body:string},{niche,protection}:Animal,index:
   }
   throw Error('Aucun spécimen');
 }
-function skyPlace({biome,sun,cover,fall,west,settled}:Sky){
+function skyPlace({biome,sun,cover,fall,west,settled,titan}:Sky){
   const time=5e6;let best={miss:9,system:'',body:0,lat:0,lon:0,heading:0,time};
   for(const {id} of STAR_SYSTEMS){
     const system=starSystem(id)!,at=stellarPositions(system,time),planets=system.bodies.filter(b=>b.kind==='planet');
     planets.forEach((b,body)=>{
-      if(b.biome!==biome||settled&&!ecologyOf({system:id,body:b.id},b.biome).people)return;
+      if(b.biome!==biome||settled&&!ecologyOf({system:id,body:b.id},b.biome).people||titan&&!ecologyOf({system:id,body:b.id},b.biome).titans.some(l=>l.plan===titan))return;
       const star=at.get(system.suns[0].id)!,p=at.get(b.id)!;
       const ray=rotateBody({x:star.x-p.x,y:star.y-p.y,z:star.z-p.z},b,time,true),n=Math.hypot(ray.x,ray.y,ray.z);
       for(let lat=-60;lat<61;lat+=5)for(let lon=-180;lon<180;lon+=5){
@@ -98,6 +99,17 @@ async function stage(o:Stage){
     const {vein}=veinsNear(newGearRegister(),w,e,400,makeTerrain(body))[0];
     Object.assign(e,travel(vein,2,2.8,body.radius));delete (e as {turn?:number}).turn;
     e.heading=rangeTo(e,vein,body.radius).bearing;
+  }
+  if(o.titan){
+    // The nearest colossus of this plan, on the round it walks there, seen from this far.
+    localStorage.removeItem(TITAN_KEY);
+    const date=missionJD(s),ground=makeTerrain(body);let at={lat:e.lat,lon:e.lon},done=false;
+    for(let i=0;i<220&&!done;i++){
+      const hit=titansNear(newTitanRegister(),w,at,2600,ground,date).find(n=>titanOf(n.site).plan===o.titan!.plan);
+      if(hit){const t=wakeTitan(hit.site,body.radius),p=travel(t.at,t.heading+(o.titan.side??.5),o.titan.distance,body.radius);Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=rangeTo(e,t.at,body.radius).bearing;done=true;}
+      else{const p=travel(at,i*2.4,3000,body.radius);at={lat:p.lat,lon:p.lon};}
+    }
+    if(!done)throw Error('Aucun colosse '+o.titan.plan);
   }
   if(o.snare||o.hamlet){
     // The nearest plant of this habit, or the hamlet at this distance: found on real worlds, never invented.

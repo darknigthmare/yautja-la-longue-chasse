@@ -13,8 +13,9 @@ const all = api.lineages(), kingdoms = Object.keys(all);
 const worlds = api.STAR_SYSTEMS.flatMap(({id}) => api.starSystem(id).bodies.map(b => ({w: {system: id, body: b.id}, b}))).filter(({w}) => api.exoHuntBody(w));
 
 test('chaque règne compte plus de deux cents espèces, toutes différentes', () => {
-  assert.deepEqual(kingdoms.sort(), ['beast', 'people', 'plant', 'snare']);
+  assert.deepEqual(kingdoms.sort(), ['beast', 'people', 'plant', 'snare', 'titan']);
   const names = new Set(), ids = new Set();
+  assert.ok(all.titan.length >= 200 && all.titan.every(l => l.size >= 3.4), 'colosses');
   for (const k of kingdoms) {
     assert.ok(all[k].length > 200, `${k} : ${all[k].length}`);
     for (const l of all[k]) {
@@ -61,14 +62,14 @@ test('tous les corps sont pleins, tournés vers l’extérieur et tiennent leur 
   for (const k of kingdoms) for (const l of all[k]) {
     const far = api.lineageBody(l, .16), triangles = far.index.count / 3;
     sound(far, l.name);
-    assert.ok(triangles < 2700, `${l.name} de loin : ${triangles}`);
+    assert.ok(triangles < (k === 'titan' ? 6500 : 2700), `${l.name} de loin : ${triangles}`);
     if (k === 'beast' || k === 'people') assert.ok(volume(far) > 0, l.name + ' retourné');
     far.dispose();
   }
   for (const k of kingdoms) for (const l of all[k].filter((_, i) => i % 9 === 0)) {
     const near = api.lineageBody(l, 1), triangles = near.index.count / 3;
     sound(near, l.name);
-    assert.ok(triangles > 600 && triangles < 16000, `${l.name} de près : ${triangles}`);
+    assert.ok(triangles > 600 && triangles < (k === 'titan' ? 26000 : 16000), `${l.name} de près : ${triangles}`);
     near.dispose();
   }
   for (const l of all.people.filter((_, i) => i % 5 === 0)) { const home = api.peopleHome(l, 1); sound(home, 'maison ' + l.name); assert.ok(home.index.count / 3 < 9000); home.dispose(); }

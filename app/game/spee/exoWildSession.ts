@@ -10,6 +10,7 @@ import {makeTerrain, rangeTo, travel, wrap, type ExoPoint} from './exoTerrain';
 import type {ExoHuntEvent} from './exoHunt';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
+import type {TitanReadout, TitanScene} from './exoTitanSession';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 const {snares, peoples} = naturalistTuning;
@@ -18,7 +19,7 @@ function browserStore(): Store | null {
 }
 /** An adult of a settled people, in metres of their hamlet. */
 export type Folk = {x: number; z: number; yaw: number; stride: number; walk: number; stop: number; wait: number; inside: number; watch: number};
-export type WildScene = {snares: SnareState[]; hamlets: {site: Hamlet; people: People; folk: Folk[]}[]; tick: number};
+export type WildScene = {snares: SnareState[]; hamlets: {site: Hamlet; people: People; folk: Folk[]}[]; tick: number; titans?: TitanScene};
 export type WildTurn = {text: string; good: boolean; kits?: number; charge?: number};
 export const localPoint = (h: Hamlet, x: number, z: number, radius: number) => travel(h, h.heading + Math.atan2(x, z), Math.hypot(x, z), radius);
 
@@ -201,4 +202,4 @@ export class ExoWildSession {
     } catch { this.failed = true; return false; }
   }
 }
-export type WildReadout = NonNullable<ReturnType<ExoWildSession['readout']>>;
+export type WildReadout = NonNullable<ReturnType<ExoWildSession['readout']>> & {titan?: TitanReadout | null};

@@ -1,15 +1,15 @@
 import * as T from 'three';
 import {Morph, COAT, RIG, back, bump, flank, radii, type Profile, type Rig, type V} from './exoMorph';
-import {gene, type Beast} from './exoLineages';
+import {gene, type Beast, type Titan} from './exoLineages';
 
 /** Metres, feet at 0, facing -z. The frame keeps its own measures: rules, camera and weak points read them. */
-type Frame = {
+export type Frame = {
   /** Half length, half width and half height of the trunk, height of its middle. */
   L: number; W: number; H: number; hip: number; rows: Profile; arch: number;
   neck: {length: number; rise: number; width: number}; skull: number; tail: number;
 };
-const lean: Profile = [[0, .02], [.05, .34, .36], [.19, .72, .66], [.35, .6, .55], [.5, .66, .68], [.69, .84, .88], [.84, .76, .8], [.95, .46, .5], [1, .02]];
-const stout: Profile = [[0, .02], [.06, .5, .48], [.25, .86, .8], [.47, .98, .88], [.68, .9, .9], [.83, .7, .82], [.95, .42, .5], [1, .02]];
+export const lean: Profile = [[0, .02], [.05, .34, .36], [.19, .72, .66], [.35, .6, .55], [.5, .66, .68], [.69, .84, .88], [.84, .76, .8], [.95, .46, .5], [1, .02]];
+export const stout: Profile = [[0, .02], [.06, .5, .48], [.25, .86, .8], [.47, .98, .88], [.68, .9, .9], [.83, .7, .82], [.95, .42, .5], [1, .02]];
 const frames: Record<string, Frame> = {
   rodeur: {L: 1.04, W: .4, H: .44, hip: .9, rows: lean, arch: .04, neck: {length: .36, rise: .1, width: .25}, skull: .29, tail: 1.3},
   griffeur: {L: .98, W: .36, H: .43, hip: 1.02, rows: lean, arch: .07, neck: {length: .42, rise: .2, width: .23}, skull: .28, tail: 1.2},
@@ -22,16 +22,16 @@ const frames: Record<string, Frame> = {
   echassier: {L: .56, W: .34, H: .4, hip: 1.86, rows: stout, arch: .06, neck: {length: .86, rise: .5, width: .13}, skull: .21, tail: .5},
   trotteur: {L: .8, W: .36, H: .4, hip: .86, rows: stout, arch: .06, neck: {length: .22, rise: .1, width: .24}, skull: .3, tail: .8},
 };
-const mixed = (a: string, b: string, k: number) => new T.Color(a).lerp(new T.Color(b), k);
+export const mixed = (a: string, b: string, k: number) => new T.Color(a).lerp(new T.Color(b), k);
 
-class Sculptor {
+export class Sculptor {
   readonly m: Morph;
   readonly skin: T.Color;
   readonly bone: T.Color;
   readonly crest: T.Color;
   readonly dark = new T.Color(0x14100e);
   readonly eye: T.Color;
-  constructor(readonly l: Beast, detail: number) {
+  constructor(readonly l: Beast | Titan, detail: number) {
     this.m = new Morph(detail);
     this.skin = new T.Color(l.hues[0]);
     this.bone = mixed('#c9b48c', l.hues[0], .3 * gene(l, 'bone'));

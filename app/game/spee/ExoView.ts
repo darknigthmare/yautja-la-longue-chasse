@@ -180,6 +180,8 @@ export class ExoView{
 
       c.position.add(cameraTarget);
       if(session)c.position.add(this.combat.shake(f.time,this.jolt));
+      // The tread of a colossus is felt before it is seen.
+      if(foot&&!this.world.still.matches){const q=this.life.titans.tremor**2*.16;c.position.x+=q*Math.sin(f.time*41);c.position.y+=q*Math.sin(f.time*53+1);}
       c.updateMatrixWorld();
       // Everything lit on this world shares one exposure and one film curve.
       renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=air.exposure;

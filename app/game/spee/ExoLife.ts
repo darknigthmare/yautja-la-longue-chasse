@@ -10,7 +10,7 @@ import type {ExoChart} from './ExoGround';
 import type {Visibility} from './Visibility';
 
 /** Fineness of a body by distance, and how many of each may be drawn at once. */
-const GRAIN = [1, .42, .16], ROOM = {plant: [110, 320, 900], beast: [40, 70, 90], people: [24, 32, 32], snare: [28, 40, 60]};
+const GRAIN = [1, .42, .16], ROOM = {plant: [110, 320, 900], beast: [40, 70, 90], people: [24, 32, 32], snare: [28, 40, 60], titan: [4, 6, 8]};
 export type LivePose = {stride?: number; walk?: number; pitch?: number; gape?: number; stir?: number; crouch?: number; seed?: number; warn?: number};
 type Pool = {draw: T.InstancedMesh; lit: T.Material; slots: T.InstancedBufferAttribute[]};
 const SLOTS = Object.entries(LIVE_SLOTS);
@@ -46,12 +46,12 @@ export class LivingPools {
     draw.setMatrixAt(i, o); draw.setColorAt(i, tint); draw.count++;
     gait.setXYZW(i, pose.stride ?? 0, pose.walk ?? 0, pose.pitch ?? 0, pose.gape ?? 0);
     mood.setXYZW(i, pose.stir ?? 0, (pose.crouch ?? 0) / scale, pose.seed ?? .5, pose.warn ?? 0);
-    pattern.setXYZW(i, l.pattern, Math.min(3, .8 / scale + .3), Math.min(1, .8 * mark), l.kingdom === 'beast' ? 0 : 1);
-    second.set(l.hues[1]); tone.setXYZ(i, second.r, second.g, second.b);
+    pattern.setXYZW(i, l.pattern, Math.min(3, .8 / scale + .3), Math.min(1, .8 * mark), l.kingdom === 'beast' || l.kingdom === 'titan' ? 0 : 1);
+    second.set(l.hues[1]); tone.setXYZW(i, second.r, second.g, second.b, l.kingdom === 'titan' ? scale * .62 : 1);
   }
   /** Draws one individual. `heat` is the colour of its warmth when the mask reads it. */
   add(l: Lineage, lod: number, o: T.Matrix4, tint: T.Color, pose: LivePose, mark = 1, scale = 1, heat?: number) {
-    const p = this.pool(l.id + '/' + lod, ROOM[l.kingdom][lod], l.kingdom === 'plant' || l.kingdom === 'snare', () => lineageBody(l, GRAIN[lod]));
+    const p = this.pool(l.id + '/' + lod, ROOM[l.kingdom][lod], l.kingdom === 'plant' || l.kingdom === 'snare' || l.kingdom === 'titan', () => lineageBody(l, GRAIN[lod]));
     const hot = this.thermal && heat !== undefined;
     p.draw.material = hot ? this.heat : p.lit;
     this.put(p, o, hot ? warmth.setHex(heat) : tint, l, pose, mark, scale);
@@ -164,7 +164,7 @@ export class WildLife {
   }
   dispose() { for (const m of this.all) { m.geometry.dispose(); (m.material as T.Material).dispose(); m.dispose(); } }
 }
-function shots(g: T.BufferGeometry, material: T.Material, room: number) {
+export function shots(g: T.BufferGeometry, material: T.Material, room: number) {
   const m = new T.InstancedMesh(g, material, room); m.frustumCulled = false; m.count = 0; m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.setColorAt(0, new T.Color(1, 1, 1)); m.castShadow = false;
   return m;
 }

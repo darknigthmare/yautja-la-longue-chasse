@@ -652,6 +652,34 @@ const scenes={
     await page.waitForFunction(()=>!document.querySelector('[data-hunt-decoy]'));
     await g.context.close();
   },
+  /** Colossi: watched from afar, then fought knot by knot. SPEE_QA_TITAN and SPEE_QA_BIOME choose another one. */
+  async colosse(){
+    const g=await open('colosse',{size:[1280,720]}),{page}=g,plan=process.env.SPEE_QA_TITAN||'longcou',biome=process.env.SPEE_QA_BIOME||'jungle';
+    page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{biome,sun:.5,cover:.35,titan:plan},titan:{plan,distance:+(process.env.SPEE_QA_RANGE||95),side:1},third:true,quality:'high',animals:[],hunt:{health:100}});
+    await page.locator('[data-titan]').waitFor();await g.pause(500);await g.shot('140-'+plan+'-horizon');
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.colossi')||'{}').seen?.length===1);
+    await g.shot('141-'+plan+'-observe');
+    await g.key('l');await page.getByRole('button',{name:'Colosses'}).click();await page.locator('[data-book-titan]').waitFor();await g.shot('142-registre');
+    await g.context.close();
+  },
+  async colosseduel(){
+    const g=await open('colosseduel',{size:[1280,720]}),{page}=g,plan=process.env.SPEE_QA_TITAN||'belier',biome=process.env.SPEE_QA_BIOME||'jungle';
+    page.setDefaultTimeout(230000);
+    await g.start({...home,sky:{biome,sun:.5,cover:.35,titan:plan},titan:{plan,distance:17,side:.4},third:true,quality:'high',animals:[],hunt:{health:100}});
+    await page.waitForFunction(()=>['hunt','tell'].includes(document.querySelector('[data-titan]')?.dataset.titan));
+    await page.waitForFunction(()=>document.querySelector('[data-titan]')?.dataset.titan==='tell');await g.pause(350);await g.shot('143-'+plan+'-menace');
+    await page.waitForFunction(()=>document.querySelector('[data-titan]')?.dataset.titan==='recover');await g.shot('144-'+plan+'-impact');
+    await g.context.close();
+  },
+  async colossetactile(){
+    const g=await open('colossetactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{biome:'desert',sun:.5,cover:.2,titan:'montagne'},titan:{plan:'montagne',distance:85,side:.8},animals:[],hunt:{health:62}});
+    await page.locator('[data-titan]').waitFor();await g.pause(700);await g.shot('145-colosse-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
   async leurretactile(){
     const g=await open('leurretactile',{size:[390,844],touch:true}),{page}=g;
     page.setDefaultTimeout(60000);
