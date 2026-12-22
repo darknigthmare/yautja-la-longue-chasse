@@ -58,7 +58,9 @@ function harness({available=true,...options}={}) {
 }
 
 test('only explicit public mechanical cues cross the boundary; Feral has no hose release or private HUD audio',()=>{
-  for(const type of ['boot','failure','interrupted','ground-failure'])assert.equal(M.islesBiomaskWorldSfxV4(type,'jungle'),null);
+  for(const type of ['boot','failure','interrupted'])assert.equal(M.islesBiomaskWorldSfxV4(type,'jungle'),null);
+  assert.equal(M.islesBiomaskWorldSfxV4('ground-damage','jungle'),'mask-damage');
+  assert.equal(M.islesBiomaskWorldSfxV4('ground-failure','jungle'),'mask-ground');
   assert.equal(M.islesBiomaskWorldSfxV4('air-release','feral'),null);
   assert.equal(M.islesBiomaskWorldSfxV4('air-release','wolf'),null);
   for(const id of ['classic','jungle'])assert.equal(M.islesBiomaskWorldSfxV4('air-release',id),'mask-air-release');

@@ -40,7 +40,7 @@ export function orbitalFrame(s:SpeeState,dt:number):ShuttleFrame {
 // A single camera and airframe throughout the transfer. Above 110 km its
 // local axes, arm and lens exactly match the skiff in carrier space.
 // The distant survey camera still needs enough room to see the whole disc.
-export function flightCamera(f:ShuttleFrame,c:T.PerspectiveCamera,craft:T.Group,bank:number){
+export function flightCamera(f:ShuttleFrame,c:T.PerspectiveCamera,craft:T.Group,bank:number,eye:T.Vector3Like){
   const high=smoothstep(f.altitude,16_000,110_000)*(1-smoothstep(f.altitude,420_000,1_600_000));
   const free=f.manual?smoothstep(f.agl,3,36):0;
   const follow=Math.max(free,high);
@@ -71,7 +71,7 @@ export function flightCamera(f:ShuttleFrame,c:T.PerspectiveCamera,craft:T.Group,
     arm.set(0,rise,back).applyQuaternion(lens);
     lens.multiply(new T.Quaternion().setFromAxisAngle(RIGHT,-Math.atan2(rise-2-chase.aim,back)));
   }else{
-    arm.set(0,2.67,0).applyQuaternion(aim);
+    arm.copy(eye).applyQuaternion(aim);
     lens.multiply(new T.Quaternion().setFromAxisAngle(RIGHT,-.075));
     craft.quaternion.slerp(aim,follow);
     craft.position.lerp(new T.Vector3(0,f.altitude,0),follow);

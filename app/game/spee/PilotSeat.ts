@@ -1,21 +1,25 @@
 import * as T from 'three';
 import {Panels} from './models';
+import type {FlagshipHullSpec} from '../systems/flagshipHulls';
+import {pilotEye} from './hull';
+import {cabinFrame} from './cabinFrame';
 
 const {clamp,smoothstep,lerp}=T.MathUtils;
 const blue=0x76f3fa,amber=0xf5ae58,iron=0x192a34,steel=0x5b7480,brass=0xb47c48;
 
 // Normalised time runs in either direction. The same seat is reached from
 // the hangar aisle and from the retrieval well. All points are craft-local.
-export function mounting(progress:number,x:number,z:number){
+const referenceEye={x:0,y:2.67,z:0};
+export function mounting(progress:number,x:number,z:number,eye:T.Vector3Like=referenceEye){
   const approach=smoothstep(progress,0,.68);
   const step=smoothstep(progress,.19,.56);
   const sit=smoothstep(progress,.55,.88);
   const grab=smoothstep(progress,.66,.99);
   const bob=.045*Math.sin(progress*Math.PI*6)*(1-step);
   return {
-    x:x*(1-approach),z:lerp(z,-.145,approach),step,sit,grab,
-    foot:1.021+.17*sit,
-    eye:2.881-.211*sit+bob,
+    x:lerp(x,eye.x,approach),z:lerp(z,eye.z-.145,approach),step,sit,grab,
+    foot:1.021+(.17+eye.y-referenceEye.y)*sit,
+    eye:lerp(2.881,eye.y,sit)+bob,
     rest:smoothstep(progress,.7,.98),
   };
 }
@@ -58,8 +62,23 @@ export class PilotSeat {
   private readonly cushion:T.Object3D;
   private readonly hood?:T.Object3D;
   private readonly controls=[-1,1].map(s=>({s,stick:stick(s),hand:glove(s)}));
-  constructor(ship:T.Group){
+  private readonly frame?:T.Group;
+  private readonly exterior:T.Object3D[];
+  private readonly base=new T.Vector3(0,1,0);
+  readonly eye=new T.Vector3().copy(referenceEye);
+  constructor(ship:T.Group,spec?:FlagshipHullSpec){
     this.root.name='pilot-grips';
+    this.exterior=spec?ship.children.filter(node=>node.userData.exterior):[];
+    if(spec){
+      this.eye.copy(pilotEye(spec));
+      this.base.copy(spec.anchors.pilotSeat);
+      this.base.y+=spec.dimensions.height/2;
+      this.root.position.copy(this.eye).sub(referenceEye);
+      this.frame=cabinFrame(spec);
+      this.frame.position.y=referenceEye.y;
+      this.frame.visible=false;
+      this.root.add(this.frame);
+    }
     this.rest=ship.getObjectByName('pilot-backrest')!;
     this.cushion=ship.getObjectByName('pilot-cushion')!;
     this.hood=ship.getObjectByName('boarding-hood');
@@ -82,10 +101,15 @@ export class PilotSeat {
   update(visible:boolean,subjective:boolean,aspect:number,power:number,roll:number,brake:number,
     grip=1,rest=1,scan=false){
     // Telescoping back clears the low seat before the pilot crosses the sill.
+    const seated=visible&&subjective;
+    // Le fauteuil de commandement se range en avant de l'allée libre.
+    const z=this.base.z>0&&!seated?0:this.base.z;
+    const base=lerp(1,this.base.y,rest);
     this.rest.scale.y=.126+.874*rest;
-    this.rest.position.y=1.42*(1-this.rest.scale.y);
+    this.rest.position.set(this.base.x,base-1+1.42*(1-this.rest.scale.y),z);
     this.cushion.scale.y=.035+.965*smoothstep(rest,0,.60);
-    this.cushion.position.y=1-this.cushion.scale.y;
+    this.cushion.position.set(this.base.x,base-this.cushion.scale.y,z);
+    for(const skin of this.exterior)skin.visible=!seated;
     // Optional telescopic roof on low craft. Clear the headroom on approach
     // from the aisle or through the well, not just because the ramp is down.
     if(this.hood){
@@ -100,6 +124,13 @@ export class PilotSeat {
     if(!visible)return;
     const compact=subjective?smoothstep(aspect,.4,1.28):1;
     this.root.scale.x=lerp(.415,1,compact);
+    if(this.frame){
+      this.frame.visible=seated;
+      // Jamais plus étroit que le poste commun : les accoudoirs
+      // masqueraient l'altitude et la vitesse sur un écran vertical.
+      this.root.scale.x=seated?Math.max(this.root.scale.x,clamp(aspect*.74,.24,1)):1;
+      this.frame.scale.x=aspect/(1.78*this.root.scale.x);
+    }
     for(const {s,stick,hand} of this.controls){
       const lock=smoothstep(grip,s<0?0:.18,s<0?.82:1);
       const fore=s<0?-clamp(power,-1,1)*.233:.27*brake;

@@ -123,3 +123,31 @@ test("Pause and rejected saves suppress live commands and retain a retry", () =>
   assert.match(blocked, /<button[^>]*disabled[^>]*data-native-intent="interact"/);
   assert.doesNotMatch(blocked, /data-bearing=/);
 });
+
+test("SYS19 cargo bearings, interrupted holds, carrying and a sealed hatch display separate states", () => {
+  const post = { ...home, progress: 376, nativeElapsedV5: 20,
+    captivesV10: [{ id: "barge-ecorcheuse-captive-01", status: "restrained", health: 60 }],
+    cargoLogV19: { version: 1, at: 376, holdSeconds: 0, copiedAt: null } };
+  const button = /data-native-intent="copy-cargo-log"/;
+  assert.doesNotMatch(render(home), button);
+  assert.match(render(post), button);
+  assert.match(render({ ...post, progress: 300 }), /Registre en soute à gauche/);
+  assert.match(render({ ...post, progress: 500 }), /Registre en soute à droite/);
+  assert.doesNotMatch(render({ ...post, returnBodyV7: { ...body, velocityX: 35 } }), button);
+  const loaded = render({ ...post, crewV6: [{ id: "karhek", status: "carried", health: 0 }] });
+  assert.doesNotMatch(loaded, button);
+  assert.match(loaded, /mains libres requises/);
+  const step = (state, visible, input = { copyCargoLog: true }) => hud.stepBoardingNativeSystemsV13(
+    { ...state, nativeElapsedV5: state.nativeElapsedV5 + .1 }, input, .1,
+    { progress: state.progress, atFloorConsole: true, stationary: true, cargoLogVisibleV19: visible,
+      atHatch: false, integrity: 100, energyPercent: 100, cloaked: false }).state;
+  let holding = step(post, true);
+  assert.match(render(holding), /aria-label="Copie du registre"/);
+  assert.equal(step(holding, false).cargoLogV19.holdSeconds, 0);
+  assert.equal(step(holding, true, { copyCargoLog: true, interact: true }).cargoLogV19.holdSeconds, 0);
+  for (let frame = 0; frame < 20; frame++) holding = step(holding, true);
+  assert.match(render(holding), /Registre copié/);
+  assert.doesNotMatch(render(holding), button);
+  assert.match(render({ ...post, hatchSealed: true }), /Registre laissé en soute/);
+  assert.equal(step(holding, true, {}).cargoLogV19.copiedAt, holding.cargoLogV19.copiedAt);
+});

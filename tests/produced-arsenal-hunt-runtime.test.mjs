@@ -22,6 +22,8 @@ const bundle = await build({
     export * from "./app/game/systems/phgCrossboltV282.ts";
     export { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame } from "./app/game/userHunterVariants.ts";
     export { sweepBiomaskGroundV4 } from "./app/game/biomaskGroundContactV4.ts";
+    export { biomaskGroundRadialContactV5, biomaskGroundRectContactV5 } from "./app/game/biomaskGroundAttacksV5.ts";
+    export { damageGroundBiomaskV6 } from "./app/game/biomaskGroundRuntimeV6.ts";
     export { clanLeaderShoulderMountV265 } from "./app/game/hunterClanLeaderTentacleV265.ts";
     export { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from "./app/game/hunterClanLeaderTentacleV266.ts";
     export { HUNTER_DREAD_ADORNMENT_ART_V264 } from "./app/game/hunterDreadAdornmentsV264.ts";
@@ -74,7 +76,7 @@ const names = [
   "GRAVITY",
   "externalCrossboltLoadedV282", "hunterBackWristTentacleV266",
   "nativeFpsGearReceiptsV1", "activateGearSlotResolvedV1",
-  "huntGroundBiomaskColliderV4", "settleSmartDiscReturnV277",
+  "huntGroundBiomaskColliderV4", "hitHuntGroundBiomaskV5", "huntGroundBiomaskOcclusionV5", "settleSmartDiscReturnV277",
   "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
@@ -620,8 +622,9 @@ test("charged energy-rifle splash uses the real cover-aware collision path", () 
 test("native thrown sprites retain their art and airborne plasma excludes muzzle flashes", () => {
   const runtime = nativeRuntime(), f = fixture("shuriken");
   const commands = [];
-  const context = Object.fromEntries(["save", "restore", "translate", "rotate", "scale", "transform", "beginPath", "moveTo", "lineTo", "stroke", "arc", "fill", "drawImage"]
+  const context = Object.fromEntries(["save", "restore", "translate", "rotate", "scale", "transform", "beginPath", "moveTo", "lineTo", "stroke", "arc", "fill", "drawImage", "quadraticCurveTo", "ellipse"]
     .map(name => [name, (...args) => commands.push([name, ...args])]));
+  for (const name of ["createRadialGradient", "createLinearGradient"]) context[name] = () => ({ addColorStop() {} });
   const bank = { hunterProducedArsenal: Object.fromEntries(m.PRODUCED_ARSENAL_ASSETS.map(asset => [asset.id, { id: asset.id }])) };
   runtime.drawHunterProjectile(context, f.state, {}, bank, projectile("shuriken"));
   assert.equal(commands.find(command => command[0] === "drawImage")[1].id, "alpha-bone-shuriken");

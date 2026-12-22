@@ -1,4 +1,6 @@
 import * as T from 'three';
+import type {FlagshipHullSpec} from '../systems/flagshipHulls';
+import {CLASSIC_HULL} from './hull';
 import {spacePanel} from './SpacePanel';
 import {roaming} from './remoteFlight';
 import {orbitalPower} from './ShuttleView';
@@ -11,8 +13,7 @@ import { drag, vehicle } from './physics';
 
 const {PI}=Math;
 const degree=180/PI;
-const mint='#89fada', chalk='#e7fbff', amber='#ffb469', dim='#80adbd';
-const steel=0x465b68, iron=0x0d1822, brass=0xad7550, cyan=0x86fff1;
+const chalk='#f3fcff';
 const bearing=(angle:number)=>String(Math.round((angle*degree+360)%360)%360).padStart(3,'0')+'°';
 
 // The panel is a read-only projection of the current simulation tick. The
@@ -49,7 +50,10 @@ export function readInstruments(s:SpeeState,m?:TerrainModel) {
       s.phase==='landed'?'RAMPE OUVERTE':approach?'ZONE LIBRE':s.phase==='ascent'?'MONTÉE':'DESCENTE')};
 }
 
-function bezel() {
+function bezel(spec:FlagshipHullSpec) {
+  const {palette,cockpit}=spec;
+  const steel=new T.Color(palette.plate).getHex(),brass=new T.Color(palette.trim).getHex();
+  const iron=new T.Color(palette.hull).multiplyScalar(.46).getHex(),cyan=new T.Color(cockpit.displays[1]).getHex();
   const b=new Panels();
   b.box(iron,0,0,-.045,1.56,.422,.075);
   b.box(steel,0,0,-.079,1.61,.34,.079);
@@ -65,7 +69,7 @@ function bezel() {
 }
 
 export class Cockpit {
-  private readonly plate=bezel();
+  private readonly plate:T.Group;
   private nav?:ReturnType<typeof spacePanel>;
   private readonly seat:PilotSeat;
   private readonly context:CanvasRenderingContext2D;
@@ -78,7 +82,9 @@ export class Cockpit {
   private waypoint=-1;
   private compact=false;
 
-  constructor(ship:T.Group) {
+  constructor(ship:T.Group,private readonly spec:FlagshipHullSpec=CLASSIC_HULL) {
+    this.seat=new PilotSeat(ship,spec);
+    this.plate=bezel(spec);
     const canvas=document.createElement('canvas');
     canvas.width=1440;
     canvas.height=360;
@@ -91,7 +97,7 @@ export class Cockpit {
       new T.MeshBasicMaterial({map:this.texture,toneMapped:false,fog:false}));
     screen.name='flight-display';
     this.plate.add(screen);
-    this.plate.position.set(0,2.224,-1.23);
+    this.plate.position.set(0,-.446,-1.23).add(this.seat.eye);
     this.plate.rotation.x=-.302;
     this.visor.width=768;this.visor.height=212;
     const glass=new T.CanvasTexture(this.visor);
@@ -102,16 +108,15 @@ export class Cockpit {
       map:glass,transparent:true,opacity:.94,depthWrite:false,toneMapped:false,fog:false,
     }));
     this.readout.name='radar-altimeter';
-    this.readout.position.set(0,2.935,-2.36);
-    this.seat=new PilotSeat(ship);
+    this.readout.position.set(0,.265,-2.36).add(this.seat.eye);
     ship.add(this.plate,this.readout);
   }
 
   update(s:SpeeState,aspect:number,seated:boolean,m?:TerrainModel,pose?:FlightPose,camera?:T.PerspectiveCamera) {
     const entering=s.phase==='cockpit';
     const progress=entering?T.MathUtils.clamp(s.elapsed/1.55,0,1):1;
-    const mount=mounting(progress,s.player.x,s.player.z);
-    const aisle=s.phase==='hangar'&&s.player.z<5;
+    const mount=mounting(progress,s.player.x,s.player.z,this.seat.eye);
+    const aisle=s.phase==='hangar'&&s.player.z>=.64&&s.player.z<5&&Math.abs(s.player.x)<=.83;
     const rest=aisle?T.MathUtils.smoothstep(s.player.z,2,4):mount.rest;
     const remote=seated&&roaming(s);
     const power=remote?orbitalPower(Math.hypot(s.vx,s.vz,s.vertical)):entering?0:pose?.drive??0;
@@ -121,13 +126,13 @@ export class Cockpit {
     if(remote&&m&&camera){
       // Keep the orbital display attached to the seat all the way down.
       this.plate.visible=this.readout.visible=false;
-      this.nav??=spacePanel();
+      this.nav??=spacePanel(this.spec);
       const dial=this.nav.root;
       const altitude=Math.max(0,s.ship.y-m.height(s.ship.x,s.ship.z));
       this.nav.update(s,{...s.space!.skiff!,altitude,heading:s.yaw,east:s.vx,north:-s.vz,up:s.vertical},true,aspect,power);
       if(!dial.parent)this.plate.parent!.add(dial);
       dial.position.applyAxisAngle(new T.Vector3(1,0,0),-.075);
-      dial.position.y+=2.67;
+      dial.position.add(this.seat.eye);
       dial.rotation.x=-.315-.075;
       return;
     }
@@ -138,7 +143,7 @@ export class Cockpit {
       camera.position.set(mount.x,mount.eye,mount.z+.145*mount.sit);
       camera.rotation.set(-.09+turn*(s.pitch+.09)-.203*Math.sin(progress*PI),-wrap(s.yaw)*turn,0,'YXZ');
     }
-    this.plate.visible=seated||s.phase==='hangar';
+    this.plate.visible=seated||aisle;
     this.plate.scale.x=seated?Math.min(1,aspect*.935):1;
     this.readout.visible=seated&&s.phase!=='cockpit';
     this.readout.scale.x=Math.min(1,aspect*1.48);
@@ -162,6 +167,7 @@ export class Cockpit {
     const c=this.visor.getContext('2d')!;
     const braking=d.braking||(pose?.brake??0)>.12;
     const near=d.margin!==null&&d.margin<2;
+    const [amber,mint]=this.spec.cockpit.displays;
     const tint=near||braking?amber:mint;
     const number=(meters:number)=>meters.toFixed(Math.abs(meters)<100?1:0);
     const readout=d.margin!==null?'MARGE '+number(d.margin)+' M':
@@ -193,6 +199,11 @@ export class Cockpit {
   private paint(d:ReturnType<typeof readInstruments>) {
     const c=this.context;
     const slim=this.compact;
+    const [accent,mint]=this.spec.cockpit.displays;
+    // Les traits emploient le pigment franc ; éclaircir le petit texte
+    // pour garder le cap et les graduations lisibles sur métal sombre.
+    const amber='#'+new T.Color(accent).lerp(new T.Color(chalk),.22).getHexString();
+    const dim='#'+new T.Color(mint).lerp(new T.Color(chalk),.44).getHexString();
     const box=(x:number,y:number,w:number,h:number,color:string)=>{
       c.fillStyle=color;c.fillRect(x,y,w,h);
     };
@@ -207,10 +218,10 @@ export class Cockpit {
       c.strokeStyle=color;c.lineWidth=width;c.stroke();
     };
     box(0,0,1440,360,'#041219');
-    box(0,0,1440,61,'#102b36');
-    box(0,0,9,61,mint);
+    box(0,0,1440,61,this.spec.palette.hull);
+    box(0,0,9,61,accent);
     label(d.mode,35,44,40,mint,'left',330);
-    label(d.target,720,44,40,chalk,'center',slim?596:700);
+    label(d.docked?this.spec.label.toUpperCase():d.target,720,44,40,chalk,'center',slim?596:700);
     label('CAP '+d.heading,1401,44,40,amber,'right');
     for(const x of [24,1004]){
       box(x,81,412,3,'#316170');box(x,237,412,3,'#316170');
@@ -239,7 +250,7 @@ export class Cockpit {
     stroke(amber,9,-14,-47,0,-68,14,-47);
     c.restore();
     box(641,142,158,51,'#041219');
-    label(d.docked?'S-01':(d.range>1000?(d.range/1000).toFixed(1)+' KM':Math.round(d.range)+' M'),720,181,35,amber,'center',144);
+    label(d.docked?'SPEE':(d.range>1000?(d.range/1000).toFixed(1)+' KM':Math.round(d.range)+' M'),720,181,35,amber,'center',144);
     label(d.status,720,329,40,d.blocked?'#ff785f':mint,'center',530);
   }
 

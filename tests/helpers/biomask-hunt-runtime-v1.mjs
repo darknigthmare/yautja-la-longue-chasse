@@ -17,7 +17,9 @@ export { makeGameState, commandHunterBiomaskV1, updateHunterBiomaskV1, updatePla
   hunterInitialMaskState, toggleHunterMask, updateAimState, drawHuntBiomaskObjectV1,
   solvePlayerRigFrame, hunterBiomaskAttachmentV1, createEmptyHunterAssetBank, hunterMaskFitV1,
   biomaskGroundMatrixV1, interact, configureEnforcerPursuitV5, enforcerPursuitRuntimeV5,
-  huntGroundBiomaskColliderV4, hunterMaskRigPath, stepGame, createMotionDetectorV275 };
+  huntGroundBiomaskColliderV4, hunterMaskRigPath, stepGame, createMotionDetectorV275,
+  playerWeapon, playerMelee, playerMeleeTechnique, updatePlayerMeleeCombat, updateRegularEnemy,
+  boardingNativeHuntPersistenceKeyV14, executeBossAttack, updateBoss, currentHuntMeleeAttack, resolveHuntMeleeHitbox, resolveHunterSplashDamage };
 export { defaultSave } from "./save";
 export { MISSION_BY_ID, DIFFICULTY_BY_ID } from "./data";
 export { createEnforcerPursuitHuntV5 } from "./systems/enforcerPursuitV5";
@@ -56,10 +58,10 @@ export const biomaskHuntInputV1 = () => ({ pressed: new Set(), keyboardHeld: new
   previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true,
   gamepadDialogActions: [], pointerScreen: null });
 
-export function createBiomaskHuntFixtureV1(appearance = {}) {
+export function createBiomaskHuntFixtureV1(appearance = {}, missionId = "jungle-vey") {
   const save = r.defaultSave("2026-12-10T12:00:00.000Z");
   Object.assign(save.appearance, { biomaskId: "jungle", bodyMorphId: "classic", userVariant: undefined }, appearance);
-  const mission = r.MISSION_BY_ID["jungle-vey"];
+  const mission = r.MISSION_BY_ID[missionId];
   const state = r.makeGameState(mission, save.loadout, save.inventory, "hunter", save.appearance,
     false, false, 0, save.exploration);
   state.world = { ...state.world, platforms: [], covers: [], hazards: [], climbables: [] };

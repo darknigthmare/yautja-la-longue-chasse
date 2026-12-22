@@ -53,6 +53,8 @@ export interface ShipBoardingResultV1 {
   escapeIntegrity?: number;
   /** V2: actual physical arrival at the original airlock. Absent on V1 results. */
   returnedToAirlock?: boolean;
+  /** Only a completed native separation can carry a copy of the cargo log. */
+  cargoReturnV19?: import("./shipBoardingCargoLogV19").BoardingCargoReturnV19;
   /** Count of unique enemy AI alerts actually raised in HuntCanvas. */
   hostileAlertsV2?: number;
   /** Actual health and energy at completion of the boarded-hull HuntCanvas. */

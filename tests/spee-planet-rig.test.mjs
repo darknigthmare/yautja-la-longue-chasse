@@ -1,4 +1,6 @@
 import {test} from 'node:test';
+import {flagshipHull} from '../app/game/systems/flagshipHulls.ts';
+const feral=flagshipHull('feral-spaceship');
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 import {fileURLToPath} from 'node:url';
@@ -36,8 +38,8 @@ test('the parked hull stays at the same geodetic fix across a pole and the date 
 const sun=new Vector3(.42,.55,.72).normalize();
 const place={lat:48.608,lon:2.331,heading:0};
 const altitude=surfaceHeight(place.lat,place.lon);
-function exercise(t) {
-  const rig=new PlanetActors(),camera=new PerspectiveCamera(64,16/9,.04,30000);
+function exercise(t,spec) {
+  const rig=new PlanetActors(spec),camera=new PerspectiveCamera(64,16/9,.04,30000);
   const scene=new Scene();
   scene.add(rig.root);
   const data={...place,pitch:-.08,altitude:altitude+3,agl:3,speed:0,thermal:false,cloak:false,
@@ -46,7 +48,7 @@ function exercise(t) {
     Object.assign(data,patch);
     data.time+=data.dt;
     camera.rotation.set(data.pitch,-data.heading,0,'YXZ');
-    camera.position.set(0,data.altitude+(data.onFoot?1.86:2.67),0);
+    camera.position.set(0,data.altitude+(data.onFoot?1.86:rig.eye.y),0);
     if(data.third) camera.position.add(new Vector3(0,data.onFoot?.74:4.33,data.onFoot?4.2:18)
       .applyAxisAngle(new Vector3(0,1,0),-data.heading));
     const copy=structuredClone(data);
@@ -69,7 +71,7 @@ test('the cockpit pivots about the pilot eye at altitude and the skids retract o
   assert.ok(part('landing-gear').visible);
   assert.ok(part('exhaust').visible);
   frame({third:false,pitch:.6,heading:2.1,speed:13000,agl:2e7,altitude:altitude+2e7});
-  const eye=rig.ship.localToWorld(new Vector3(0,2.67,0));
+  const eye=rig.ship.localToWorld(new Vector3(0,2.42,-2.28)); // œil classique
   assert.ok(eye.distanceTo(camera.position)<1e-7);
   assert.ok(part('planet-console').visible);
   assert.ok(!part('landing-gear').visible);
@@ -77,7 +79,8 @@ test('the cockpit pivots about the pilot eye at altitude and the skids retract o
   frame({third:true});
   assert.ok(!part('planet-console').visible);
   assert.ok(part('deployment').visible);
-  assert.equal(part('exhaust').count,14);
+  // Deux lèvres classiques, chacune avec plasma, cœur et halo (vide, sans traînée).
+  assert.equal(part('exhaust').count,6);
   const hull=rig.ship.children[0],normal=hull.material;
   frame({cloak:true});
   assert.ok(hull.material.uniforms.cloak.value>0);
@@ -122,8 +125,8 @@ function onSlope(ship,distance=9) {
 }
 
 test('all four pistons and the rigid ramp meet the same inclined terrain after restoring the hull',t=>{
-  const {rig,frame,part}=exercise(t);
-  const site=landingPad(hillside);
+  const {rig,frame,part}=exercise(t,feral);
+  const site=landingPad(hillside,false,feral);
   assert.equal(site.block,null);
   assert.ok(site.slope>6&&site.slope<8);
   const f=onSlope(hillside);
@@ -134,7 +137,8 @@ test('all four pistons and the rigid ramp meet the same inclined terrain after r
   assert.ok(Math.abs(Math.acos(up.y)*180/Math.PI-site.slope)<.001);
   const legs=part('landing-gear');
   const attr=legs.children[0].geometry.attributes.position;
-  for(const x of [-2.17,2.17]) for(const z of [-2.32,2.82]){
+  assert.equal(feral.anchors.landingPads.length,4);
+  for(const {x,z} of feral.anchors.landingPads){
     let bottom=Infinity;
     for(let i=0;i<attr.count;i++){
       if(x*attr.getX(i)>0&&z*attr.getZ(i)>0) bottom=Math.min(bottom,attr.getY(i));
@@ -185,13 +189,13 @@ test('the downhill boot remains planted, the swing leg clears the slope and the 
 });
 
 test('the approach ring responds to a change of heading and to water above sea level',t=>{
-  const {frame,part}=exercise(t);
+  const {frame,part}=exercise(t,feral);
   const marker=part('landing-projection').material.uniforms.fade;
   const high=surfaceHeight(hillside.lat,hillside.lon);
   frame({...hillside,altitude:high+3});
   assert.equal(marker.value,1);
   const across={...hillside,heading:hillside.heading+Math.PI/4};
-  assert.ok(landingPad(across).block);
+  assert.equal(landingPad(across,false,feral).block,'Appuis instables');
   frame(across);
   assert.equal(marker.value,0);
   const lake={lat:46.44,lon:6.53,heading:.8};
@@ -576,7 +580,7 @@ test('the lift enters a real opening, releases the harness and seals the deck in
     if(seat===1){
       assert.ok(slab.some(h=>h.object.parent.name==='belly-door1'));
       assert.equal(part('retrieval-platform').visible,false);
-      assert.ok(Math.abs(pilot.z+.145)<1e-6);
+      assert.ok(Math.abs(pilot.z-(-2.28-.145))<1e-6);
       for(const s of [-1,1]){
         const finger=part('elbow'+s).localToWorld(new Vector3(0,-.512,0));
         const grip=part('seat-stick'+s).localToWorld(new Vector3(0,.248,0));
@@ -599,7 +603,7 @@ test('the cockpit eye and both closed hands meet the sticks before the automatic
   assert.equal(part('planet-hands').visible,false);
   assert.ok(part('planet-console').visible);
   const eye=rig.ship.worldToLocal(camera.position.clone());
-  assert.ok(eye.distanceTo(new Vector3(0,2.67,0))<1e-6);
+  assert.ok(eye.distanceTo(new Vector3(0,2.42,-2.28))<1e-6);
   for(const s of [-1,1]){
     const hand=part('seat-glove'+s);
     assert.ok(hand.visible);

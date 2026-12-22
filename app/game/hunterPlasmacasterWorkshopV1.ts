@@ -36,6 +36,19 @@ export function clearCasterPigmentsV1(assemblies: HunterAssembliesV188 | undefin
   return { ...assemblies, caster };
 }
 
+/** A pair is an explicit loadout configuration for Wolf. The renderer and
+ * combat resolver still require that model and an equipped plasma family. */
+export function setWolfCasterPairV2(assemblies: HunterAssembliesV188 | undefined,
+  mode: "single" | "alternate" | "salvo"): HunterAssembliesV188 {
+  const caster: CasterAssemblyV188 = { ...(assemblies?.caster ?? { baseId: "caster-base",
+    articulationIds: ["caster-articulation-1"], cannonSegmentIds: ["caster-cannon-1"], mountSide: "reference" }) };
+  if (mode === "single") {
+    const single = { ...caster }; delete single.wolfPairV2;
+    return { ...assemblies, caster: single };
+  }
+  return { ...assemblies, caster: { ...caster, wolfPairV2: { fireMode: mode } } };
+}
+
 export const CASTER_PREVIEW_DURATION_V1 = 4;
 export function sampleCasterPreviewV1(seconds: number) {
   const t = Number.isFinite(seconds) ? Math.min(CASTER_PREVIEW_DURATION_V1, Math.max(0, seconds)) : 0;
@@ -47,6 +60,14 @@ export function sampleCasterPreviewV1(seconds: number) {
   if (t < 2.65) return { phase: "Tir", deployment: 1, charge: 1 - (t - 2.4) / .25, recoil: 1 - (t - 2.4) / .25 };
   if (t < 3.2) return { phase: "Retour en visée", deployment: 1, charge: 0, recoil: 0 };
   return { phase: "Repli", deployment: 1 - smooth((t - 3.2) / .65), charge: 0, recoil: 0 };
+}
+
+export function sampleCasterPairPreviewV2(seconds: number, mode: "alternate" | "salvo") {
+  const primary = sampleCasterPreviewV1(seconds);
+  // The workshop slows the cycle for inspection. Combat owns its own clocks.
+  const secondary = mode === "salvo" ? primary : sampleCasterPreviewV1(seconds - .18);
+  return { primary: { charge: primary.charge, recoil: primary.recoil },
+    secondary: { charge: secondary.charge, recoil: secondary.recoil } };
 }
 
 export function casterPigmentInputV1(value: string): HexColorV188 | undefined {

@@ -53,8 +53,15 @@ function deck(b: Panels, { colors: c, sill, fork }: HullFrame, recovery: boolean
   return doors;
 }
 
-function seat({ colors: c, scarab }: HullFrame) {
+function seat({ colors: c, scarab, spec }: HullFrame) {
   const pad = new Panels(), back = new Panels();
+  if (spec.cockpit.seat === 'command-chair') {
+    for (const s of sides) {
+      pad.box(c.plate, .55*s, 1.56, -.04, .145, .36, .84);
+      back.beam(c.trim, [.46*s, 1.54, .37], [.596*s, 2.43, .26], .133);
+      back.box(c.recess, .489*s, 2.45, .36, .22, .285, .233);
+    }
+  }
   pad.box(c.hull, 0, 1.29, 0, .98, .58, .84);
   pad.box(c.plate, 0, 1.46, 0, 1.04, .3, .97);
   const height = scarab ? .843 : 1.24;
@@ -302,11 +309,12 @@ function engines(b: Panels, f: HullFrame, leaves: Panels[], caps: Panels[]) {
   const vectoring = features.includes('rotating-side-thrusters');
   const single = features.includes('single-large-aft-thruster');
   fans.userData.vectoring = vectoring;
+  fans.userData.liftRings = features.includes('ventral-lift-rings');
   for (const [i, anchor] of spec.anchors.thrusters.entries()) {
     const p = new T.Vector3(anchor.x, anchor.y + lift, anchor.z);
     const s = Math.sign(p.x);
     // V1 : sur Kwei les deux sorties axiales précèdent les deux anneaux.
-    const ring = features.includes('ventral-lift-rings') && i >= 2;
+    const ring = fans.userData.liftRings && i >= 2;
     const pitch = ring ? PI / 2 : 0;
     const r = ring ? 1.095 : vectoring ? .39 : single ? .837 : f.fork ? 1.018 : .536;
     if (vectoring) {
@@ -334,6 +342,10 @@ function engines(b: Panels, f: HullFrame, leaves: Panels[], caps: Panels[]) {
     const fan = wheel.build((ring ? 'lift-ring' : 'reactor') + s);
     fan.position.copy(p);
     fan.rotation.x = pitch;
+    // La même bouche pilote rotor, flamme et éclairage, y compris sur cardan.
+    fan.userData.radius = r;
+    fan.userData.thruster = c.thruster;
+    fan.userData.lift = ring;
     fan.userData.overHatch = single;
     fans.add(fan);
   }
@@ -353,10 +365,14 @@ export function buildFlagshipShip(spec: FlagshipHullSpec, recoveryBay: boolean) 
   const drives = engines(hull, frame, leaves, caps);
   const doors = hatch(hull, frame, leaves);
   const ship = hull.build('survey-craft', finish);
+  // Coupe subjective : la verrière externe est fumée et les tôles sont
+  // opaques. Les lots de cabine restent indépendants du masque extérieur.
+  for (const surface of [...ship.children, canopy]) surface.userData.exterior = true;
   ship.add(landingGear(frame), boardingRamp(frame), ...drives, doors, canopy, ...seat(frame), ...belly);
   if (caps.length) {
     const hood = new T.Group();
     hood.name = 'boarding-hood';
+    hood.userData.exterior = true;
     for (const [i, batch] of caps.entries()) {
       // Les deux élytres se télescopent ensemble dans l'avant du scarabée.
       // Sur les intercepteurs, deux chariots latéraux sous les épaules.

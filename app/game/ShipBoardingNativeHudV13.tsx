@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
 import type { BoardingNativeInputV13 } from "./systems/shipBoardingNativeSessionV13";
+import { CARGO_LOG_REACH_V19, CARGO_LOG_SECONDS_V19, cargoLogInReachV19 } from "./systems/shipBoardingCargoLogV19";
 import { expeditionMember } from "./systems/planetInsertion";
 import { BOARDING_CAPTIVE_DEFINITIONS_V10 } from "./systems/shipBoardingCaptivesV10";
 import { BOARDING_BREACH_LABELS_V17, boardingAtmosphereV17 } from "./systems/shipBoardingAtmosphereV17";
@@ -44,6 +45,8 @@ function returnBearing(state: BoardingEscapeStateV2, preparing: boolean) {
 }
 
 function currentHold(state: BoardingEscapeStateV2) {
+  if (state.cargoLogV19?.copiedAt === null && state.cargoLogV19.holdSeconds > 0)
+    return { label: "Copie du registre", elapsed: state.cargoLogV19.holdSeconds, required: CARGO_LOG_SECONDS_V19 };
   if (state.hatchSeconds > 0)
     return { label: "Fermeture du sas", elapsed: state.hatchSeconds, required: state.hatchRequiredSeconds };
   if (state.sabotageArmed && state.disarmHoldSecondsV5)
@@ -151,6 +154,16 @@ export default function ShipBoardingNativeHudV13({ state, checkpointError, pause
       name: BOARDING_CAPTIVE_DEFINITIONS_V10.find(def => def.id === actor.id)?.name ?? actor.id })),
   ];
   const carrying = passengers.find(person => person.status === "carried");
+  const log = state.cargoLogV19;
+  const canCopy = log?.copiedAt === null && cargoLogInReachV19(state);
+  useEffect(() => {
+    if (!canCopy && held.current.delete("copyCargoLog")) emit();
+  }, [canCopy, emit]);
+  const cargoHint = !log ? null : log.copiedAt !== null ? "Registre copié"
+    : state.hatchSealed ? "Registre laissé en soute"
+      : Math.abs(log.at - state.progress) > CARGO_LOG_REACH_V19
+        ? (log.at > state.progress ? "Registre en soute à gauche" : "Registre en soute à droite")
+        : carrying ? "Registre · mains libres requises" : route.footing ? "Registre · " + route.footing : "Lecteur de la soute à portée";
   const left = passengers.filter(person => person.status === "left-behind");
   const waiting = crewPending || captivesPending;
   const canEmbark = !!carrying || crew.some(member => member.status === "active") ||
@@ -183,6 +196,7 @@ export default function ShipBoardingNativeHudV13({ state, checkpointError, pause
         </div>
       </div>
       <div className={styles.nativeReadings + " " + instruments.readings}>
+        {cargoHint && <span data-boarding-cargo-log-v19>{cargoHint}</span>}
         {state.hostileAlerts > 0 && <span data-boarding-alerts>Alertes déclenchées · {state.hostileAlerts}</span>}
         <span className={instruments.oxygen}>
           <span aria-hidden="true">O₂ <strong>{Math.ceil(state.oxygenPercent)} %</strong></span>
@@ -216,6 +230,8 @@ export default function ShipBoardingNativeHudV13({ state, checkpointError, pause
     </div> : <>
       <div className={styles.nativeActions + " " + instruments.operations}>
         <button type="button" disabled={!canAct} {...controls("interact")} data-native-intent="interact">Interagir · maintenir</button>
+        {canCopy && <button type="button" disabled={!canAct} {...controls("copyCargoLog")} data-native-intent="copy-cargo-log">
+          Copier le registre · maintenir</button>}
         {armed && <button type="button" disabled={!canAct} {...controls("disarm")} data-native-intent="disarm">
           Désarmer · {route.consoleDeck ?? "Console"} · maintenir</button>}
         {preparing && <button type="button" disabled={!canAct} onClick={() => pulse("cancelSabotage")}>Renoncer au sabotage</button>}

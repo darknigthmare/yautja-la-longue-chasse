@@ -6,6 +6,7 @@ import {GALLERY_REACH} from './exoGalleries';
 import {BiosphereReadout} from './BiosphereReadout';
 import {starLanding} from './starflight';
 import type {SpeeState} from './simulation';
+import {expeditionHull} from './hull';
 import base from './SpeeMode.module.css';
 import css from './ExoHud.module.css';
 
@@ -43,13 +44,13 @@ export function ExoHud({s,act,view,pad}:Props){
       <BiosphereReadout log={log}/>
     </div>
     <div className={base.telemetry}>
-      <small>{tunnel?blocked?'Éboulement':'Front de taille':onFoot?'Navette':'Hauteur sol'}</small>
+      <small>{tunnel?blocked?'Éboulement':'Front de taille':onFoot?expeditionHull(s).label:'Hauteur sol'}</small>
       <strong>{tunnel?remaining.toFixed(1)+' m':distance(ship?.distance??e.altitude)}</strong>
       {tunnel&&<div className={css.layer}>↓ {(-tunnel.floor).toFixed(1)} m · Tronçon {tunnel.site.sections}/{MAX_SECTIONS}</div>}
       <small>Cap {heading(e.heading)} · {e.motion.toFixed(1)} m/s</small>
       <small>{onFoot?'Forages '+(log.exoDigs?.length??0)+' / '+DIG_LIMIT:'Rayon '+distance(b.radius)}</small>
       {ship&&<div className={css.compass}>
-        {tunnel&&<span>Navette · {distance(ship.distance)}</span>}
+        {tunnel&&<span>{expeditionHull(s).label} · {distance(ship.distance)}</span>}
         <b style={{transform:'rotate('+(ship.bearing-e.heading)+'rad)'}}>↑</b> {heading(ship.bearing)}
       </div>}
     </div>

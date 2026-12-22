@@ -1,0 +1,6 @@
+{
+  "exitCode": 137,
+  "scope": "ESLint of ten listed modules plus app/game/HuntCanvas.tsx",
+  "status": "INTERRUPTED_NOT_VALIDATED",
+  "subsequentModuleOnlyExitCode": 0
+}

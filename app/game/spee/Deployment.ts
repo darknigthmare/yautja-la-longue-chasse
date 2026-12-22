@@ -359,22 +359,37 @@ export class Deployment {
     this.jets.setColorAt(i, this.tint.setHex(colour).multiplyScalar(light));
   }
 
-  private cruise(host:T.Group,command:number,braking:number,time:number) {
-    const level=unit(Math.abs(command));
-    if(level<.016&&braking<.016) return;
-    for(const s of sides) for(const sign of sides){
-      const reverse=command<0?-1:1;
-      const power=sign===reverse?level:braking;
-      if(power<.016) continue;
-      const fore=sign===-1;
-      this.origin.set((fore?2.71:3.35)*s,2,fore?-2.76:4.99)
-        .applyQuaternion(host.quaternion).add(host.position);
-      this.axis.set(0,0,sign).applyQuaternion(host.quaternion);
-      const reach=(.95+.05*sin(25*time+s*1.6))*Math.sqrt(power)*(fore?2.2:4.3);
-      const r=fore?.34:.53;
-      this.streak(r,reach,fore?0xff9632:0x3da9ff,1.12*power);
-      this.streak(r*.62,reach*.68,0xeaffff,1.4*power);
-      this.streak(r*1.62,reach*.36,fore?0xff8a15:0x33cfff,.24*power);
+  private readonly lights:T.PointLight[]=[];
+
+  // Les rotors sont construits directement sur anchors.thrusters. Leur +Z
+  // suit le cardan de Feral et pointe vers le sol sur les anneaux de Kwei.
+  // La rétro-poussée avive les lèvres au lieu d'inventer des sorties au nez.
+  private exhaust(ship:NonNullable<DeploymentFrame['ship']>,velocity:T.Vector3,time:number,ground?:Point) {
+    const {model,cruise=0,brake=0}=ship;
+    const fans=model.getObjectByName('in-flight')!;
+    for(const [i,fan] of fans.children.entries()){
+      if(!fan.visible)continue;
+      const {radius=.7,thruster=0x47caff,lift}=fan.userData;
+      const reverse=cruise<0||brake>Math.abs(cruise);
+      const drive=lift?0:Math.max(Math.abs(cruise),brake);
+      const vertical=lift||!fans.userData.liftRings?ship.thrust:0;
+      const power=unit(Math.max(drive,Math.abs(vertical)));
+      this.origin.copy(fan.position).applyQuaternion(model.quaternion).add(model.position);
+      const lamp=this.lights[i]??=new T.PointLight();
+      if(!lamp.parent){lamp.name='engine-light-'+i;this.root.add(lamp);}
+      lamp.position.copy(this.origin);
+      lamp.distance=4+radius;
+      lamp.color.setHex(thruster);
+      lamp.intensity=power*radius*9;
+      // Sur les propulseurs fixes le souffle de sustentation est défléchi
+      // vers le sol en sortie. Ne jamais projeter la poussière depuis le CG.
+      this.axis.set(0,0,1).applyQuaternion(fan.quaternion);
+      if(!fans.userData.vectoring&&!lift&&vertical>0&&ground){
+        this.axis.y=-vertical*3;
+        this.axis.normalize();
+      }
+      this.axis.applyQuaternion(model.quaternion);
+      this.plume(radius*.6,power,velocity,time,ground,thruster,reverse,drive);
     }
   }
 
@@ -406,16 +421,21 @@ export class Deployment {
   private jet(host: T.Object3D, x: number, y: number, z: number, radius: number, drive: Drive,
     velocity: T.Vector3, time: number, ground?: Point) {
     this.origin.set(x, y, z).applyQuaternion(host.quaternion).add(host.position);
-    const power = unit(Math.abs(drive.thrust));
+    this.axis.set(0,drive.thrust < 0 ? 1 : -1,0).applyQuaternion(host.quaternion);
+    this.plume(radius,unit(Math.abs(drive.thrust)),velocity,time,ground,0x47caff);
+  }
+
+  private plume(radius:number,power:number,velocity:T.Vector3,time:number,ground:Point|undefined,
+    colour:number,reverse=false,drive=0) {
     if (power > 0) {
-      this.axis.set(0,drive.thrust < 0 ? 1 : -1,0).applyQuaternion(host.quaternion);
-      const pulse = .9 + .1*sin(37*time + 4*x + z);
+      const pulse=.9+.1*sin(37*time+4*this.origin.x+this.origin.z);
       const height = ground ? Math.max(0, this.origin.y - ground.y) : Infinity;
       const impact = this.axis.y < -.15 ? height / -this.axis.y : Infinity;
-      const length = Math.min(impact, radius * 17 * power * pulse);
+      const length = Math.min(impact,(drive>0?(reverse?2.2:4.3)*Math.sqrt(power):radius*17*power)*pulse);
       if (length > .02) {
-        this.streak(radius, length, 0x47caff, .78*power);
+        this.streak(radius, length, reverse?0xff9632:colour, .78*power);
         this.streak(radius*.62, length*.65, 0xe7fbff, power);
+        if(drive>0)this.streak(radius*1.52,length*.36,colour,.24*power);
       }
       const strength = power * unit(1 - impact/(radius*45));
       if (ground && strength > .025) {
@@ -493,12 +513,10 @@ export class Deployment {
         for (const s of sides) this.jet(this.harness, .295*s, hunter.thrust < 0 ? .68 : .15, .36, .11, hunter, v, time, dust);
       }
     } else this.hunterMotion.reset();
+    for(const lamp of this.lights)lamp.intensity=0;
     if (ship) {
       const v = this.shipMotion.sample(ship.model.position, time, ship.velocity);
-      if(ship.model.visible) this.cruise(ship.model,ship.cruise??0,ship.brake??0,time);
-      if (ship.model.visible) for (const s of sides) for (const z of [.3,3.3]) {
-        this.jet(ship.model, s*3.35, ship.thrust < 0 ? 3.18 : 1.14, z, .34, ship, v, time, dust);
-      }
+      if(ship.model.visible)this.exhaust(ship,v,time,dust);
     } else this.shipMotion.reset();
 
     this.transmitter.visible = !!beacon;
@@ -548,7 +566,7 @@ export class Deployment {
   dispose() {
     this.root.removeFromParent();
     this.root.traverse(object => {
-      if (object instanceof T.InstancedMesh) object.dispose();
+      if (object instanceof T.InstancedMesh || object instanceof T.PointLight) object.dispose();
       if (object instanceof T.Mesh || object instanceof T.Points) {
         object.geometry.dispose();
         object.material.dispose();

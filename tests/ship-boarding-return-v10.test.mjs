@@ -138,7 +138,7 @@ test("legacy V10 presentation and native departure callbacks preserve both physi
   const resolution=qa.load("app/game/systems/shipBoardingResolutionV2.ts");
   const authored=ship.createDeepShipBoardingV5({direction:"attack",shipClassId:"escorte-coloniale",seed:42});
   const requests=[],inputChanges=[],checkpointFlags=[];
-  const requestBindings={nativeDurableV14:false,checkpointError:false,nativeRequestId:{current:0},
+  const requestBindings={nativeDurableV14:false,cargoLog:undefined,checkpointError:false,nativeRequestId:{current:0},
     setCheckpointError:value=>checkpointFlags.push(value),setNativeInput:value=>inputChanges.push(value),
     setNativeRequest:value=>requests.push(value)};
   const baseResult={outcome:"captured",dishonour:0,

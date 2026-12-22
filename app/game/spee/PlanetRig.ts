@@ -1,4 +1,6 @@
 import * as T from 'three';
+import type {FlagshipHullSpec} from '../systems/flagshipHulls';
+import {CLASSIC_HULL,footprintRadius,pilotEye} from './hull';
 import {flightCamera,orbitalPower,type ShuttleFrame} from './ShuttleView';
 import { geoToENU } from './geo';
 import { surfaceHeight, surfaceWet } from './planetSurface';
@@ -20,8 +22,17 @@ const rampGrade=Math.atan(1/3);
 const box=(x:number,y:number,z:number,w:number,h:number,d:number)=>
   new T.Box3(new T.Vector3(x-w,y-h,z-d),new T.Vector3(x+w,y+h,z+d));
 // Shorten only the camera arm. Walking collision remains in the simulation.
-const hull=[box(0,2.4,-1.45,2.31,2.19,5.6),box(0,.52,5.55,1.26,.62,1.6),
-  box(-3.2,2.2,1.1,1.67,1.54,4.14),box(3.2,2.2,1.1,1.67,1.54,4.14)];
+function cameraBounds({silhouette,dimensions}:FlagshipHullSpec){
+  const bounds=[box(0,.52,5.55,1.26,.62,1.6)];
+  const {sections}=silhouette;
+  for(let i=1;i<sections.length;i++){
+    const a=sections[i-1],b=sections[i];
+    const low=Math.min(a.bottom,b.bottom),high=Math.max(a.top,b.top);
+    bounds.push(box(0,(low+high+dimensions.height)/2,(a.z+b.z)/2,
+      Math.max(a.halfWidth,b.halfWidth),(high-low)/2,(b.z-a.z)/2));
+  }
+  return bounds;
+}
 
 // Map ship-local east/up/south to ECEF. Taking the relative rotation also
 // transports its nose correctly across a pole, where local north can flip.
@@ -37,8 +48,8 @@ export function parkedPose(observer:Pick<PlanetFrame,'lat'|'lon'>,anchor:Mooring
 
 // The simulation checks the pad once before committing. Fit the parked hull
 // to that same plane, then measure each pad's residual along its own strut.
-function suspension(anchor:Mooring) {
-  const pad=landingPad(anchor);
+function suspension(anchor:Mooring,spec:FlagshipHullSpec) {
+  const pad=landingPad(anchor,false,spec);
   const height=pad?.height??surfaceHeight(anchor.lat,anchor.lon);
   const normal=pad?new T.Vector3(-pad.dx,1,-pad.dz).normalize():UP;
   const tilt=new T.Quaternion().setFromUnitVectors(UP,normal);
@@ -54,7 +65,7 @@ function suspension(anchor:Mooring) {
     }
     return y;
   }
-  const struts=[-2.32,2.82].flatMap(z=>[-2.17,2.17].map(x=>clamp(offset(x,z),-.2,.2)));
+  const struts=spec.anchors.landingPads.map(({x,z})=>clamp(offset(x,z),-.2,.2));
   // The aft hinge stays at (0,1,4). Keep the original rigid ramp length.
   const length=Math.sqrt(10);
   let angle=rampGrade;
@@ -67,14 +78,25 @@ function suspension(anchor:Mooring) {
 
 // Keep the merged landing-gear mesh in one draw. Its upper cylinders are
 // fixed in the hull while each lower piston and its pad move as one piece.
-function strutDrive(ship:T.Group) {
+function strutDrive(ship:T.Group,spec:FlagshipHullSpec) {
   const mesh=ship.getObjectByName('landing-gear')!.children[0] as T.Mesh;
   const position=mesh.geometry.getAttribute('position') as T.BufferAttribute;
   const base=position.array.slice();
-  const travel=[0,0,0,0];
+  const pads=spec.anchors.landingPads;
+  const travel=pads.map(()=>0);
+  // Map each lower vertex once: three legs do not define four quadrants.
+  const legs=new Uint8Array(position.count);
+  for(let i=0;i<position.count;i++){
+    if(base[3*i+1]>.3)continue;
+    let min=Infinity;
+    for(const [index,{x,z}] of pads.entries()){
+      const d=(base[3*i]-x)**2+(base[3*i+2]-z)**2;
+      if(d<min){min=d;legs[i]=index;}
+    }
+  }
   return (berth:ReturnType<typeof suspension>|undefined,amount:number)=>{
     let changed=false;
-    for(let i=0;i<4;i++){
+    for(let i=0;i<pads.length;i++){
       const extension=amount*(berth?.struts[i]??0);
       if(extension!==travel[i]) changed=true;
       travel[i]=extension;
@@ -83,8 +105,7 @@ function strutDrive(ship:T.Group) {
     for(let i=0;i<position.count;i++){
       const y=base[i*3+1];
       if(y>.3) continue;
-      const index=(position.getZ(i)>0?2:0)+(position.getX(i)>0?1:0);
-      position.setY(i,y+travel[index]);
+      position.setY(i,y+travel[legs[i]]);
     }
     position.needsUpdate=true;
     mesh.geometry.computeBoundingSphere();
@@ -199,10 +220,10 @@ function footShadow() {
 
 // Frame the whole descent, close in as the clasp reaches the harness, then
 // pull back for the lift. The camera moves independently of the ground datum.
-function recoveryCamera(f:PlanetFrame,camera:T.PerspectiveCamera,ship:T.Group,scout:T.Group) {
+function recoveryCamera(f:PlanetFrame,camera:T.PerspectiveCamera,ship:T.Group,scout:T.Group,eyePoint:T.Vector3Like) {
   const {lift,cable,approach}=f.recall!;
   const path=recoveryPath(f.recall!);
-  const mount=mounting(path.walk,0,WELL_Z);
+  const mount=mounting(path.walk,0,WELL_Z,eyePoint);
   const x=scout.position.x,z=scout.position.z;
   if(path.seat>0&&f.third){
     // Cut to a camera inside the pressurised bay. Never fly the lens
@@ -257,21 +278,23 @@ function recoveryCamera(f:PlanetFrame,camera:T.PerspectiveCamera,ship:T.Group,sc
 
 export class PlanetActors {
   readonly root=new T.Group();
-  readonly ship=createShip(true);
+  readonly ship:T.Group;
+  readonly eye:ReturnType<typeof pilotEye>;
   private readonly observer=new PlanetScout();
   private readonly scout=this.observer.scout;
   private readonly wake=new EntryWake();
   private readonly plantFeet=walkingRig(this.scout);
-  private readonly struts=strutDrive(this.ship);
-  private readonly ramp=this.ship.getObjectByName('boarding-ramp')!;
-  private readonly seat=new PilotSeat(this.ship);
-  private readonly winch=new RescueWinch(this.ship);
-  private readonly shipVision=new PlanetOptics(this.ship,false,this.winch.root);
+  private readonly struts:ReturnType<typeof strutDrive>;
+  private readonly ramp:T.Object3D;
+  private readonly seat:PilotSeat;
+  private readonly winch:RescueWinch;
+  private readonly shipVision:PlanetOptics;
   private readonly hunterVision=new PlanetOptics(this.scout,true,this.observer.view);
-  private readonly instruments=new PlanetConsole();
+  private readonly instruments:PlanetConsole;
   private readonly contact=footShadow();
   private readonly attitude=new FlightPose();
   private readonly effects:Deployment;
+  private readonly bounds:T.Box3[];
   private readonly ray=new T.Ray();
   private readonly hit=new T.Vector3();
   private readonly inverse=new T.Quaternion();
@@ -291,7 +314,16 @@ export class PlanetActors {
   private cloak=0;
   private bank=0;
 
-  constructor() {
+  constructor(private readonly spec:FlagshipHullSpec=CLASSIC_HULL) {
+    this.bounds=cameraBounds(spec);
+    this.ship=createShip(true,spec);
+    this.eye=pilotEye(spec);
+    this.struts=strutDrive(this.ship,spec);
+    this.ramp=this.ship.getObjectByName('boarding-ramp')!;
+    this.seat=new PilotSeat(this.ship,spec);
+    this.winch=new RescueWinch(this.ship);
+    this.shipVision=new PlanetOptics(this.ship,false,this.winch.root);
+    this.instruments=new PlanetConsole(spec);
     this.root.name='planet-actors';
     this.scout.name='planet-scout';
     this.ship.add(this.instruments.root);
@@ -312,7 +344,7 @@ export class PlanetActors {
     this.ray.origin.copy(this.head).sub(this.ship.position).applyQuaternion(this.inverse);
     this.ray.direction.copy(this.arm).normalize().applyQuaternion(this.inverse);
     let distance=reach;
-    for(const bounds of hull) {
+    for(const bounds of this.bounds) {
       if(bounds.containsPoint(this.ray.origin)) distance=0;
       else if(this.ray.intersectBox(bounds,this.hit)) distance=Math.min(distance,
         Math.max(0,this.ray.origin.distanceTo(this.hit)-.24));
@@ -356,14 +388,15 @@ export class PlanetActors {
       hover=Math.max(0,ship.position.y-this.ground.y);
       ship.visible=ship.position.distanceToSquared(this.head.set(0,f.altitude,0))<4000**2;
       if(hover<3){
-        if(this.berth?.lat!==anchor.lat||this.berth.lon!==anchor.lon)this.berth=suspension(anchor);
+        if(this.berth?.lat!==anchor.lat||this.berth.lon!==anchor.lon||this.berth.heading!==anchor.heading)
+          this.berth=suspension(anchor,this.spec);
         const weight=1-smoothstep(hover,.1,3);
         ship.position.y+=(this.berth.height-surfaceHeight(anchor.lat,anchor.lon))*weight;
         ship.quaternion.multiply(new T.Quaternion().slerp(this.berth.tilt,weight));
       }else ship.rotateX((recall.phase==='returning'?.11:-.11)*smoothstep(recall.speed,0,32));
     }else if(anchor){
       if(this.berth?.lat!==anchor.lat||this.berth.lon!==anchor.lon||this.berth.heading!==anchor.heading) {
-        this.berth=suspension(anchor);
+        this.berth=suspension(anchor,this.spec);
       }
       const pose=parkedPose(f,anchor,this.berth.height);
       ship.position.copy(pose.position);
@@ -377,14 +410,14 @@ export class PlanetActors {
     scout.position.set(0,f.altitude+lift,0);
     scout.rotation.set(0,-f.heading,0);
     if(recall&&path&&lift>0){
-      const mount=mounting(path.walk,0,WELL_Z);
+      const mount=mounting(path.walk,0,WELL_Z,this.eye);
       scout.position.set(0,path.height+(mount.foot-1)*smoothstep(path.seat,.41,.53),path.rail+mount.z-WELL_Z)
         .applyQuaternion(ship.quaternion).add(this.head.set(recall.swayX??0,f.altitude+lift,recall.swayZ??0));
       scout.quaternion.slerp(ship.quaternion,path.slide);
     }
     scout.visible=f.third;
     if(f.third&&ship.visible&&lift===0) this.cameraArm(camera,f);
-    if(recall)recoveryCamera(f,camera,ship,scout);
+    if(recall)recoveryCamera(f,camera,ship,scout,this.eye);
     if(exiting&&this.berth) {
       const t=smoothstep(this.transition,.46,1.45);
       const z=4.08+4.92*t;
@@ -421,7 +454,7 @@ export class PlanetActors {
     for(const s of [-1,1])body.getObjectByName('hip'+s)!.rotation.x-=lean;
     body.position.x=moving?(.027+.01*sprint)*sin(this.stride*10):0;
     this.observer.update(f,camera,dt,reset,this.stride*10,turn);
-    if(path&&path.seat>0)this.observer.board(path.walk,mounting(path.walk,0,WELL_Z),path.seat);
+    if(path&&path.seat>0)this.observer.board(path.walk,mounting(path.walk,0,WELL_Z,this.eye),path.seat);
     if(exiting)this.observer.view.visible=false;
     this.hunterVision.update(f.thermal,this.cloak,f.time);
     this.contact.visible=scout.visible&&!f.thermal&&!exiting&&lift===0;
@@ -488,13 +521,17 @@ export class PlanetActors {
         // Pitch about the seat rather than displacing the pilot's eye.
         ship.quaternion.copy(camera.quaternion);
         if(this.seated<.61)ship.rotateX(.15*(1-smoothstep(this.seated,0,.61)));
-        ship.position.set(0,-2.67,0).applyQuaternion(ship.quaternion).add(camera.position);
+        // At the end of a winch the eye is already offset along the cabin
+        // axis. Keep it there as the camera leaves the level mooring.
+        camera.position.set(0,f.altitude+this.eye.y,0)
+          .add(this.arm.set(this.eye.x,0,this.eye.z).applyAxisAngle(UP,-f.heading));
       }
-      flightCamera(f,camera,ship,this.bank);
+      flightCamera(f,camera,ship,this.bank,this.eye);
+      if(!f.third)ship.position.copy(this.eye).negate().applyQuaternion(ship.quaternion).add(camera.position);
     }else agl=this.walk(f,camera,sun,dt,turn,!consecutive||!!switching,Math.atan2(vx,-vz));
     this.winch.update(f,ship,this.scout);
     const bay=recall&&recoveryPath(recall);
-    const mount=bay&&mounting(bay.walk,0,WELL_Z);
+    const mount=bay&&mounting(bay.walk,0,WELL_Z,this.eye);
     const indoor=!!bay&&bay.seat>0;
     const inside=flying&&!f.third||indoor;
     // Derive the same engine state on both sides of the atmospheric limit.
@@ -532,7 +569,7 @@ export class PlanetActors {
         this.grade=(x,z)=>this.ground.y+(x-this.ground.x)*dx+(z-this.ground.z)*dz;
         const {lat,lon,heading}=fix;
         const wet=surfaceWet(lat,lon);
-        this.fix={lat,lon,heading,wet,clear:!wet&&landingPad(fix)?.block===null};
+        this.fix={lat,lon,heading,wet,clear:!wet&&landingPad(fix,false,this.spec)?.block===null};
       }
       this.effects.update({
         time:f.time,dust:this.ground,
@@ -540,7 +577,7 @@ export class PlanetActors {
           vacuum:f.altitude>100000,ground:this.fix?.wet?'#99cad0':'#b59972'},
         ship:{model:ship,thrust:lift,cruise:flying||recall?drive:0,brake:flying||recall?brake:0,
           velocity:{x:dx*velocity,y:climb,z:dz*velocity}},
-        landing:projectPad?{ground:this.ground,height:this.grade!,clearance:agl,size:7.95,
+        landing:projectPad?{ground:this.ground,height:this.grade!,clearance:agl,size:footprintRadius(this.spec),
           active:active&&!!this.fix?.clear}:undefined,
       });
       // The ground's coordinates change in the floating frame even with a

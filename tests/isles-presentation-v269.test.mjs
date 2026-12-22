@@ -54,6 +54,18 @@ test('visual assemblies omit backpack inventory and constrain nested color keys 
   assert.equal(M.parseIslesAppearancePacketV269(bad),null);
 });
 
+test('the Wolf cannon pair is worn in the archipelago too, with only its validated fire mode on the wire',()=>{
+  const input=clone(local);input.appearance.assembliesV188={caster:{baseId:'caster-base',articulationIds:['caster-articulation-1'],
+    cannonSegmentIds:['caster-cannon-1'],mountSide:'reference',wolfPairV2:{fireMode:'salvo',inventory:'private-id'}}};
+  assert.equal(M.buildIslesHunterAppearanceV269(input),null);
+  input.appearance.assembliesV188.caster.wolfPairV2={fireMode:'salvo',note:'private-id'};
+  const result=M.buildIslesHunterAppearanceV269(input);assert.ok(result);
+  assert.deepEqual(clone(result.appearance.assembliesV188.caster.wolfPairV2),{fireMode:'salvo'});
+  assert.ok(M.parseIslesAppearancePacketV269(packet(1,result)));
+  const bad=packet(1,clone(result));bad.profile.appearance.assembliesV188.caster.wolfPairV2.fireMode='free-ammo';
+  assert.equal(M.parseIslesAppearancePacketV269(bad),null);
+});
+
 test('pose/aim/mask/leap/heat fields and finite numbers are bounded; optional legacy cosmetic data stays optional',()=>{
   const valid={...frame,pose:'jump',leap:{phase:'flight',charge:.7,elapsedSeconds:.2},maskFlash:{seq:1},faceCue:{seq:1,cue:'growl'}};
   assert.deepEqual(M.parseIslesPresentationFrameV269(valid),valid);

@@ -311,6 +311,18 @@ export interface SpaceRouteReturnV1 {
   setbacks: number;
 }
 /** Un retour n'est PAS une arrivée à la destination initialement réservée. */
+/** A hard correction at excessive speed strains the lateral thruster for
+ * this return. The journal already records that event. A legacy offset of
+ * two can always be reduced, and the next beacon can be on either side. */
+export function returnSteeringRefusalV159(back: SpaceRouteReturnV1, direction: -1 | 1): string | null {
+  if (back.phase !== 'align' || (direction !== -1 && direction !== 1))
+    return 'La correction latérale exige la phase d’alignement et une direction valide.';
+  const next = back.lateral + direction;
+  if (back.setbacks > 0 && Math.abs(next) >= Math.abs(back.lateral))
+    return 'Propulseur latéral endommagé. Seules les corrections vers la balise restent disponibles.';
+  return Math.abs(next) > 2 ? 'Butée latérale atteinte.' : null;
+}
+
 export interface SpaceRouteRetreatRecordV1 {
   tripId: string; routeId: string;
   originSystemId: string; avoidedSystemId: string; shipId: ShipId;
@@ -1398,12 +1410,10 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     const back = trip.returnV1;
     if (!back) return deny('Aucun repli piloté en cours sur cette route.');
     if (action.kind === 'return-steer') {
-      if (back.phase !== 'align' || (action.direction !== -1 && action.direction !== 1))
-        return deny('La correction latérale exige la phase d’alignement et une direction valide.');
-      const next = Math.max(-2, Math.min(2, back.lateral + action.direction));
-      if (next === back.lateral) return deny('Butée latérale atteinte.');
-      back.lateral = next;
-      return { accepted: true, changed: true, state, message: `Écart balise : ${next}.` };
+      const refusal = returnSteeringRefusalV159(back, action.direction);
+      if (refusal) return deny(refusal);
+      back.lateral += action.direction;
+      return { accepted: true, changed: true, state, message: `Écart balise : ${back.lateral}.` };
     }
     if (action.kind === 'return-align') {
       if (back.phase !== 'align' || back.lateral !== 0) return deny('Réalignez la coque sur la balise avant d’engager la poussée.');
@@ -1433,7 +1443,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
         back.phase = 'align';
         back.setbacks += 1;
         return { accepted: true, changed: true, state,
-          message: 'Fermeture trop rapide : écart de sécurité, retour au repère. Aucun segment récupéré.' };
+          message: 'Fermeture trop rapide. Le recul de sécurité a endommagé le propulseur latéral. Reviens dans l’axe de la balise.' };
       }
       back.legsRecovered += 1;
       back.speed = back.legsRecovered === back.startedFromLeg ? 1 : 0;

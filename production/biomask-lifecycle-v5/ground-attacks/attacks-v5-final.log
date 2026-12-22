@@ -1,0 +1,28 @@
+Native V5 attack asset {"source":"/game/sprites/v62/masks/jungle.png","sha256":"8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709","width":1254,"height":1254}
+✔ real plasma impact applies splash to the exposed shell without touching the hunter body (927.745042ms)
+✔ real splash is stopped by an intervening cover while the primary impact remains real (4.60861ms)
+✔ real splash is stopped by an intervening solid while the primary impact remains real (3.507725ms)
+✔ partial cover attenuates real splash and an out-of-radius impact leaves the object intact (5.919001ms)
+✔ a direct plasma-caster shell contact applies its direct dose once, without an extra splash dose (2.733521ms)
+✔ a direct energy-rifle shell contact applies its direct dose once, without an extra splash dose (3.832804ms)
+✔ an authored boss area attack affects the object in its real envelope and respects both obstruction paths (9.458394ms)
+✔ the authored neurospore cloud still harms a living body without wearing its detached shell (3.106881ms)
+✔ real aerial melee input damages the same object once per action and survives a mid-action checkpoint (75.921681ms)
+✔ two earlier bodies consume the actual two-target aerial budget before the shell (43.261771ms)
+✔ the real aerial hitbox cannot damage the shell through a cover (37.988773ms)
+✔ the real aerial hitbox cannot damage the shell through a solid (31.314668ms)
+✔ an executed boss melee can contact the shell, while an earlier hunter body keeps primary collision priority (5.719057ms)
+✔ a real regular-enemy telegraph resolves once against the nearer ground shell (2.920896ms)
+✔ a real regular-enemy telegraph resolves once against the earlier body (2.588876ms)
+✔ the actual terminal sanctuary purge breaks the detached shell before retaining the existing lethal body outcome (4.885262ms)
+✔ a broken shell stays recoverable and a later area attack cannot follow it across pickup transfer (2.581204ms)
+✔ missing native art and a paused fixed step create neither a phantom target nor a new attack (38.625241ms)
+✔ blast and hitbox contacts use the fitted polygon, reject empty corners and retain the exact pickup guard (3.041007ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8942.542603

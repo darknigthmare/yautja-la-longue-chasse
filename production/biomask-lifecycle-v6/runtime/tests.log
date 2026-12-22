@@ -1,0 +1,48 @@
+✔ the real Hunt projectile starts bounded translation, bounce and rotation on the same native object (797.424912ms)
+✔ Hunt checkpoint and resume preserve exact mid-flight position, angle and substep remainder (37.233427ms)
+✔ Hunt refuses moving pickup, then recovers the moved shell with condition intact (26.852037ms)
+✔ Hunt terrain support stops the shell at a ledge instead of placing it on an invented lower floor (4.649791ms)
+✔ Hunt physical cover uses the native shell edge and keeps body health separate (4.4568ms)
+✔ one material hit moves the same shell and landing never applies another condition loss (3.360404ms)
+✔ broken material remains mobile and recoverable without repeating failure or healing (1.374349ms)
+✔ a material hit cancels a hand recovery before pickup; no remote transfer follows (0.938346ms)
+✔ zero or invalid impulses and stale contact positions cannot modify the shell (0.264336ms)
+✔ the strict lifecycle reader preserves exact mid-flight state and rejects corrupted motion (0.878606ms)
+✔ a retained resting angle survives the pickup tick and is cleared from ground motion (0.926558ms)
+✔ Isles converts the admitted impact normal into planar motion without actor damage (2.318503ms)
+✔ Isles pauses, foreign terrains and death cannot advance motion or produce sounds (0.405888ms)
+✔ Isles will not slide a shell into water or across an unsupported height change (0.776002ms)
+✔ Isles uses the measured shell edge when a wall blocks motion (0.541782ms)
+✔ Isles ledger roundtrip resumes exact motion without mutating the live session (1.296993ms)
+✔ Isles object bitmap stays neutral while the carried rendering copy retains pickup angle (0.649934ms)
+✔ the measured alpha offset around x192 is retained in a fixed envelope, independent of view yaw (2.443421ms)
+✔ missing, empty, unreadable-size or invalid alpha cannot create a mask collider (0.609649ms)
+✔ the first ray contact is on the measured box and ties remain with an earlier solid (0.587365ms)
+✔ the real projectile radius keeps rounded corners, without an inflated square hit (0.637791ms)
+✔ hitscan chooses the ground piece before the body, while a body in front retains health contact (2.44988ms)
+✔ the actual crossed terrain column and range can reject a potential ground contact (0.996271ms)
+✔ ground damage reuses lifecycle condition, cues and broken recoverability without emergency removal (9.517206ms)
+✔ owner, session, identity, terrain and elevation prevent stale or foreign contacts (0.896721ms)
+✔ pause and the real pickup boundary invalidate damage; a material hit interrupts the earlier reach (1.910048ms)
+✔ real Free NPC fire damages the dropped mask once per shot and leaves hunter health intact (274.079992ms)
+✔ the actual living-world gunman emits a separate ground hit with its authored damage and no body hit (3.137276ms)
+✔ the actual Reverse standing rifle can strike the measured local piece (36.698301ms)
+✔ the actual Reverse downed pistol can strike the measured local piece (1.68594ms)
+✔ the actual rifle launch, flight and range hit the ground piece once using the authored projectile radius (3.614354ms)
+✔ earlier body and terrain contacts stop a single-hit round before a mask behind them (1.147769ms)
+✔ a charged plasma splash uses nearest measured surface, avoids direct+splash duplication, and respects cover (1.7594ms)
+✔ the real active melee window reaches the surface once; rear, out-of-reach and covered pieces are excluded (2.039593ms)
+✔ pause, absent alpha and harmless gear cannot damage a ground piece (0.740646ms)
+✔ returning and recoverable weapons keep their actual recovery after striking the piece (0.758172ms)
+✔ a penetrating recoverable weapon stops at a later wall, never back before the mask it crossed (0.559233ms)
+✔ ground events retain the terrain anchor and only the explicit physical cues cross the audio protocol (1.266337ms)
+✔ local object impacts use bounded spatial channels, immediate stop, and no unlock replay (0.858704ms)
+✔ the real host receiver rejects paused/dead/stale frames and records only successful local contacts (153.684939ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6772.537406

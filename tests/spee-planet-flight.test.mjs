@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { advanceGeo, inverseGeo } from '../app/game/spee/planetGeodesy.ts';
 import { surfaceHeight, surfaceHeightV7, surfaceWet } from '../app/game/spee/planetSurface.ts';
 import { localSun, START_JD } from '../app/game/spee/physics.ts';
+import { flagshipHull } from '../app/game/systems/flagshipHulls.ts';
 import {
   dayFlight, FLIGHT_KEY, flightAction, flightFrame, flightInfo, isPlanetFlight, landingPad,
   newFlight, restoreFlight, saveFlight, setFlightTarget, stepFlight,
@@ -21,14 +22,14 @@ function run(s,frames,controls={}) {
   for(let i=0;i<frames;i++) stepFlight(s,c,1/60);
   assert.ok(isPlanetFlight(s));
 }
-function wait(s,done,seconds=40) {
+function wait(s,done,seconds=40,spec) {
   for(let i=0;i<seconds*60&&!done(s);i++) {
-    stepFlight(s,idle,1/60);
+    stepFlight(s,idle,1/60,false,undefined,spec);
     if(!s.onFoot) assert.ok(s.agl>=3&&s.agl<=20_000_000);
     close(s.altitude-s.agl,ground(s));
   }
   assert.ok(done(s),'Transition non terminée '+JSON.stringify(s));
-  assert.ok(isPlanetFlight(s));
+  assert.ok(isPlanetFlight(s,spec));
 }
 function land(point=paris,heading=0) {
   const s=newFlight(point,START_JD);
@@ -279,27 +280,35 @@ test('La pose distingue forte pente et écart entre patins, puis revérifie le c
   flightAction(mountain,'interact');
   assert.ok(!mountain.landing);
 
+  // Le tricycle classique est stable sous ces deux caps. Kwei garde ici
+  // quatre appuis et la même alternance refus / pose autorisée.
+  const kwei=flagshipHull('kwei-ship');
   const s=newFlight(ridge,START_JD);
-  const info=flightInfo(s);
+  const info=flightInfo(s,kwei);
   assert.ok(info.pad.slope<8&&info.pad.spread>.8);
   assert.equal(info.prompt,'Appuis instables');
   s.heading=.5;
-  const pad=landingPad(s);
+  const pad=landingPad(s,false,kwei);
   assert.equal(pad.block,null);
   assert.ok(pad.spread<.8);
-  for(const x of [-2.17,2.17]) for(const z of [-2.32,2.82]) {
+  const pads=kwei.anchors.landingPads;
+  assert.equal(pads.length,4);
+  const errors=pads.map(({x,z})=>{
     const point=advanceGeo(s,s.heading+Math.atan2(x,-z),Math.hypot(x,z));
-    close(Math.abs(ground(point)-pad.height-pad.dx*x-pad.dz*z),pad.residual);
-  }
-  flightAction(s,'interact');
+    return ground(point)-pad.height-pad.dx*x-pad.dz*z;
+  });
+  // Traces avant et arrière inégales : vérifier le maximum et l'équilibre des résidus.
+  close(Math.max(...errors.map(Math.abs)),pad.residual);
+  for(const axis of ['x','z'])close(errors.reduce((sum,e,i)=>sum+pads[i][axis]*e,0),0);
+  flightAction(s,'interact',kwei);
   assert.ok(s.landing);
   s.heading=0;
-  wait(s,v=>!v.landing);
-  assert.ok(!s.onFoot&&s.agl>=3&&!flightInfo(s).enabled);
+  wait(s,v=>!v.landing,40,kwei);
+  assert.ok(!s.onFoot&&s.agl>=3&&!flightInfo(s,kwei).enabled);
   s.heading=.5;
-  flightAction(s,'interact');
-  wait(s,v=>v.onFoot);
-  assert.ok(isPlanetFlight(s));
+  flightAction(s,'interact',kwei);
+  wait(s,v=>v.onFoot,40,kwei);
+  assert.ok(isPlanetFlight(s,kwei));
 });
 
 test('Un arrêt contre la coque conserve le temps simulé de la dernière foulée accélérée',()=>{
