@@ -11,6 +11,8 @@ import {ExoHabitat} from './ExoHabitat';
 import {fieldScout} from './PlanetScout';
 import {ExoCampView} from './ExoCampView';
 import {ExoCombatView} from './ExoCombatView';
+import {ExoGadgetView} from './ExoGadgetView';
+import {gadgetMarks} from './exoGadgets';
 import {ExoRuinView} from './ExoRuinView';
 import {ExoVeinView} from './ExoVeinView';
 import {CityView} from './ExoCityView';
@@ -67,6 +69,7 @@ export class ExoView{
   private warmed=false;
   private readonly hunter=fieldScout().scout;
   private readonly combat=new ExoCombatView();
+  private readonly gadgets=new ExoGadgetView();
   private readonly leap=new LeapView();
   private readonly ruins:ExoRuinView;
   private readonly veins=new ExoVeinView();
@@ -98,7 +101,7 @@ export class ExoView{
     this.sky=new StarView(noise);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
-    this.scene.add(this.combat.root,this.combat.flash);
+    this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.shadow,this.aim,this.leap.mark);
@@ -311,6 +314,9 @@ export class ExoView{
         hunter:this.hunter,places:this.life.places,decoy:session.hunt.decoy?chart.position(session.hunt.decoy):undefined,
         spear:session.hunt.spear?chart.position(session.hunt.spear).setY(surface(chart.position(session.hunt.spear).x,chart.position(session.hunt.spear).z)):undefined});
       else{this.combat.root.visible=false;this.combat.flash.intensity=0;}
+      if(session&&chart&&foot&&!e.underground)this.gadgets.update(session.hunt.gadgets,session.now,{chart,ground:surface,feet:pos,camera:c,places:this.life.places,
+        marks:gadgetMarks(session.hunt.gadgets,log,{system:f.systemId,body:b.id},session.hunt.save.tick),still:this.world.still.matches});
+      else this.gadgets.root.visible=false;
       // Blades, bolt and blood are hidden on arrival. Build their shaders now, not at the first shot.
       air.key.castShadow=cast;
       this.life.cast=cast;this.life.lean=tier==='eco';

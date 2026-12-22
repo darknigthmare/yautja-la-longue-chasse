@@ -6,6 +6,6 @@
   "noteBelow": 0.8,
   "decoy": {
     "charge": 14, "throwM": 24, "lifeTicks": 560, "cooldownTicks": 960, "hearM": 72,
-    "stalkMps": 5.2, "crushM": 2.1, "crushTicks": 100, "herdM": 34, "herdMps": 2.6
+    "stalkMps": 5.2, "crushM": 1.7, "crushTicks": 100, "herdM": 34, "herdMps": 2.6
   }
 }

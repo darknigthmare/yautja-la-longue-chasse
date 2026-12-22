@@ -52,9 +52,9 @@
   .card {right:12px;top:250px;transform:none;width:190px;padding:8px 10px;gap:2px}
   .card strong {font-size:14px}
   .hud .card small {font-size:12px}
-  .centre {bottom:268px}
-  .ride {bottom:268px}
-  .hud:has(~ .ride) .centre {bottom:390px}
+  .centre {bottom:276px}
+  .ride {bottom:276px}
+  .hud:has(~ .ride) .centre {bottom:398px}
   .deck {top:206px}
   .threat i {top:-110px}
 }
@@ -70,8 +70,9 @@
   .threat i {top:-23vh}
 }
 @media (max-height:590px) and (max-width:969px) {
-  .touch {grid-template-columns:repeat(6,48px);gap:4px}
-  .vitals {top:112px;bottom:auto;left:12px}
+  .touch {grid-template-columns:repeat(7,45px);gap:4px}
+  .vitals {top:142px;bottom:auto;left:12px}
+  .card {top:58px;right:196px}
   .centre {bottom:132px;width:300px}
   .ride {bottom:132px}
   .hud:has(~ .ride) .centre {bottom:240px}
@@ -103,6 +104,8 @@
 .skull {width:94px;height:94px;fill:#d9c9a4;stroke:#3a2a1c;stroke-width:1.3;stroke-linejoin:round}
 .skull .socket {fill:#1a1210;stroke:none}
 .seam {fill:none;stroke-width:.9;opacity:.6}
+.hud .centre .spear {background:#03131bb8;padding:3px 10px}
+.hud .centre .spear[data-hot] {color:#ffb3a1}
 .spear b {display:inline-block;margin-left:6px;color:var(--mint)}
 .empty {max-width:46ch;color:#d0e2e0;font-size:15px}
 .book article+article {margin-top:26px}

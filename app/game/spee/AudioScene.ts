@@ -53,6 +53,11 @@ const hunt = {
   fall: { tones: [tone(140, 31, .75, .1)], noises: [noise(500, 90, .55, .19)] },
   scan: { tones: [tone(660, 660, .09, .03), tone(990, 990, .16, .035, .1)] },
   decoy: { tones: [tone(430, 720, .16, .05), tone(410, 690, .16, .05, .3), tone(360, 250, .34, .045, .6)] },
+  toss: { noises: [noise(700, 2100, .16, .09)] },
+  armed: { tones: [tone(1240, 1240, .05, .035), tone(1660, 1660, .07, .035, .09)], noises: [noise(3400, 1700, .06, .06)] },
+  jaws: { tones: [tone(2100, 620, .16, .07), tone(140, 48, .3, .12)], noises: [noise(5600, 900, .12, .26), noise(420, 110, .3, .14)] },
+  loose: { tones: [tone(620, 190, .24, .06)], noises: [noise(2600, 500, .2, .14)] },
+  ping: { tones: [tone(1480, 1480, .07, .04), tone(1480, 1480, .07, .04, .16), tone(1960, 1960, .1, .04, .32)] },
   tread: { tones: [tone(52, 24, .8, .17), tone(31, 21, 1, .12)], noises: [noise(190, 45, .8, .2)] },
   trophy: { tones: [tone(196, 196, .5, .06), tone(294, 294, .8, .055, .22)] },
   refused: { tones: [tone(210, 160, .12, .035)] },
@@ -232,6 +237,10 @@ export class AudioScene {
       case 'fall': this.cue(this.surroundings, hunt.fall); break;
       case 'scan': this.cue(this.feedback, hunt.scan); break;
       case 'decoy': if (event.on) this.cue(this.surroundings, hunt.decoy); break;
+      case 'gadget': this.cue(this.feedback, event.state === 'thrown' ? hunt.toss : event.state === 'ready' ? hunt.armed : hunt.scan); break;
+      case 'snared': this.cue(this.surroundings, hunt.jaws); break;
+      case 'freed': this.cue(this.surroundings, hunt.loose); break;
+      case 'sensed': if (event.hunter) this.cue(this.feedback, hunt.ping); break;
       case 'trophy': case 'core': this.cue(this.feedback, hunt.trophy); break;
       case 'healStart': case 'healed': this.cue(this.feedback, hunt.heal); break;
       case 'defeat': this.cue(this.alert, hunt.defeat); break;

@@ -948,6 +948,37 @@ const scenes={
     assert.deepEqual(await g.overlaps(),[]);
     await g.context.close();
   },
+  /** Two traps and a sensor thrown, a beast called over them, held, then freed. */
+  async pieges(){
+    const g=await open('pieges',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.5,cover:.2},third:true,quality:'high',animals:[{...stalker(46,.05)}],surveyed:['stalker'],hunt:{health:100}});
+    await g.key('c');
+    await g.key('4');await page.locator('[data-hunt-traps="2"]').waitFor({state:'attached'});
+    await g.pause(1300);await g.shot('170-piege-arme');
+    await g.key('5');await page.locator('[data-hunt-sensors="1"]').waitFor({state:'attached'});await g.pause(1300);await g.shot('171-capteur');
+    await g.key('4');await g.pause(500);await g.key('j');
+    await page.locator('[data-hunt-marks]').waitFor({state:'attached'});await g.shot('172-marque');
+    await g.context.close();
+  },
+  /** A call laid on a trap, both where the eye rests: the leg is caught, then torn loose. */
+  async prise(){
+    const g=await open('prise',{size:[960,600]}),{page}=g;page.setDefaultTimeout(95000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.5,cover:.2},third:true,quality:'eco',animals:[stalker(24,.05)],surveyed:['stalker'],hunt:{health:100}});
+    await page.keyboard.down('ArrowDown');await g.pause(420);await page.keyboard.up('ArrowDown');await g.key('c');await g.key('4');await page.locator('[data-hunt-traps="2"]').waitFor({state:'attached'});await g.pause(700);await g.key('j');
+    await page.locator('[data-hunt-held]').waitFor({state:'attached'});await g.pause(300);await g.shot('173-prise');
+    await page.waitForFunction(()=>!document.querySelector('[data-hunt-held]'),null,{polling:30});await g.shot('174-libre');
+    await g.context.close();
+  },
+  async piegestactile(){
+    for(const [name,size] of [['390',[390,844]],['844',[844,390]]]){
+      const g=await open('piegestactile-'+name,{size,touch:true}),{page}=g;page.setDefaultTimeout(60000);
+      await g.start({...home,animals:[stalker(34,.1)],surveyed:['stalker'],hunt:{health:62}});
+      await page.locator('[data-hunt-action=trap]').tap();await page.locator('[data-hunt-traps="2"]').waitFor({state:'attached'});await g.pause(700);
+      await page.locator('[data-hunt-action=sensor]').tap();await page.locator('[data-hunt-sensors="1"]').waitFor({state:'attached'});await g.pause(1200);await g.shot('175-pieges-'+name);
+      assert.deepEqual(await g.overlaps(),[]);
+      await g.context.close();
+    }
+  },
   async cadence(){
     const g=await open('cadence');
     await g.start({...home,animals:[]});

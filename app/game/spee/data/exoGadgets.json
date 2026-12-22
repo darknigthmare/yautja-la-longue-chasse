@@ -1,0 +1,8 @@
+{
+  "trap": {
+    "carry": 3, "throwM": 14, "armTicks": 40, "reachM": 1.9, "damage": 8,
+    "holdTicks": {"alpha": 150, "stalker": 210}, "woundTicks": 26, "rivalHold": 0.65
+  },
+  "sensor": {"carry": 2, "throwM": 24, "armTicks": 32, "reachM": 42, "everyTicks": 10, "markTicks": 320},
+  "throwTicks": 18, "leastM": 3.2, "pickM": 2.4, "leaveM": 420
+}

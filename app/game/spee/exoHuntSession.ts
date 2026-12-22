@@ -24,6 +24,7 @@ import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exoVision';
 import {exoWeather} from './exoWeather';
+import {readGadgets} from './exoGadgets';
 import {airNote, clearAir, decoyTuning, senseAir, type SenseAir} from './exoSenses';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
@@ -37,6 +38,7 @@ const refusal: Partial<Record<string, string>> = {
   charge: 'Charge du masque insuffisante', stamina: 'Souffle court', kits: 'Plus aucun soin',
   healthy: 'Aucune blessure', target: 'Aucune bête dans l’axe', full: 'Registre de chasse plein',
   core: 'Aucune carotte exploitable ici', decoy: 'Leurre en recharge', spear: 'Lance plantée au loin · Allez la reprendre',
+  trap: 'Vos trois pièges sont posés · Reprenez-en un', sensor: 'Vos deux capteurs sont posés · Reprenez-en un',
 };
 /** Why a kill or a trophy brings no honour. Shown before striking, once analysed. */
 export const protectionNote: Record<ExoProtection, string> = {
@@ -230,6 +232,15 @@ export class ExoHuntSession {
       case 'parried': this.say('Coup paré · Ripostez', 'good'); break;
       case 'spear': this.say('Lance en main', 'good'); break;
       case 'decoy': this.say(event.on ? 'Leurre posé · Il attire les prédateurs' : 'Leurre éteint'); break;
+      case 'gadget': {
+        const trap = event.kind === 'trap';
+        if (event.state === 'taken') this.say(trap ? 'Piège repris' : 'Capteur repris');
+        else if (event.state === 'ready') this.say(trap ? 'Piège armé' : 'Capteur en veille', 'good');
+        break;
+      }
+      case 'snared': this.say('Piège refermé · Une bête est prise', 'good'); break;
+      case 'freed': this.say('La bête s’est arrachée au piège', 'warn'); break;
+      case 'sensed': if (event.hunter) this.say('Capteur · Un prédateur entre dans le champ', 'warn'); break;
       case 'core': this.say('Carotte analysée · Un soin composé', 'good'); break;
       case 'healed': this.say('Blessures refermées', 'good'); break;
       case 'taking': this.notice = null; break;
@@ -331,6 +342,7 @@ export class ExoHuntSession {
       wind: world && log.exo ? wrap(exoWind(world, jd) - log.exo.heading) : 0,
       hurt: seen.threats.length > 0 || save.health < tuning.hunter.health,
       air: airNote(this.air), decoy: {ready: save.tick >= this.hunt.nextDecoy && save.charge >= decoyTuning.charge, left: this.hunt.decoy ? (this.hunt.decoy.until - save.tick) / decoyTuning.lifeTicks : 0},
+      gadgets: world && log.exo ? readGadgets(this.hunt.gadgets, log, world, log.exo, exoHuntBody(world)!.radius, save.tick) : null,
       rival: seen.sight && seen.sight.id === this.known?.id ? this.known : null,
       arm: this.hunt.blade?.arm, riposte: save.tick < this.hunt.riposteUntil,
       spear: this.hunt.spear && world && log.exo ? (({distance, bearing}) => ({distance, turn: wrap(bearing - log.exo!.heading)}))(rangeTo(log.exo, this.hunt.spear, exoHuntBody(world)!.radius)) : null,

@@ -7,7 +7,7 @@ import css from './ExoHunt.module.css';
 
 type Props={hunt:HuntReadout;act:(a:HuntCommand|'thermal')=>void;hold:(down:boolean)=>void};
 const percent=(n:number)=>Math.round(Math.min(1,Math.max(0,n))*100);
-const modes:Record<string,string>={circle:'Vous encercle',tell:'Va charger',charge:'Charge',recover:'À découvert',flee:'En fuite',lost:'A perdu votre trace'};
+const modes:Record<string,string>={circle:'Vous encercle',tell:'Va charger',charge:'Charge',recover:'À découvert',flee:'En fuite',lost:'A perdu votre trace',held:'Prise au piège'};
 
 function Meter({name,value,low}:{name:string;value:number;low:number}){
   if(value>=99.5)return null;
@@ -21,7 +21,7 @@ function Meter({name,value,low}:{name:string;value:number;low:number}){
 
 /** The mask on a hunt. Nothing stays on screen that the moment does not need. */
 export function ExoHuntHud({hunt:h,act,hold}:Props){
-  const {sight:t}=h,known=!!t?.known;
+  const {sight:t,gadgets:g}=h,known=!!t?.known;
   const button=(a:HuntCommand|'thermal',label:string,glyph:string,on=false,disabled=false)=>
     <button data-hunt-action={a} aria-label={label} aria-pressed={on||undefined} disabled={disabled}
       onClick={e=>{act(a);e.currentTarget.blur();}}><i aria-hidden="true">{glyph}</i>{label}</button>;
@@ -29,6 +29,7 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
   return <div className={css.hud} data-hunt-health={Math.round(h.health)} data-hunt-honor={h.honor} data-hunt-kits={h.kits}
     data-hunt-veil={h.cloaked} data-hunt-thermal={h.thermal} data-hunt-vision={h.vision} data-hunt-threats={h.threats.length}
     data-hunt-gesture={h.gesture} data-hunt-arm={h.arm} data-hunt-riposte={h.riposte||undefined} data-hunt-spear={h.spear?h.spear.distance.toFixed(1):undefined} data-hunt-decoy={h.decoy.left?h.decoy.left.toFixed(2):undefined} data-hunt-drawn={t?.drawn||undefined}
+    data-hunt-traps={g?.traps} data-hunt-sensors={g?.sensors} data-hunt-marks={g?.count||undefined} data-hunt-held={g?.holding?true:undefined}
     data-hunt-target={t?.card.niche} data-hunt-rival={h.rival?.name} data-hunt-known={known||undefined} data-hunt-mode={t?.mode??undefined}
     data-hunt-distance={t?.distance.toFixed(1)} data-hunt-trophy={h.trophy?percent(h.trophy.progress):undefined}>
     <div key={h.vision} className={css.lens} data-vision={h.vision} aria-hidden="true"/>
@@ -64,6 +65,9 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
         style={{'--fill':percent(h.trophy.progress)+'%'} as CSSProperties}>
         <kbd>E</kbd>{h.trophy.progress?'Prélèvement…':'Maintenir · Prélever le trophée'}</button>}
       {h.spear&&!h.trophy&&<small className={css.spear}>Lance · {Math.round(h.spear.distance)} m <b aria-hidden="true" style={{transform:'rotate('+h.spear.turn+'rad)'}}>↑</b></small>}
+      {g?.near&&!h.trophy&&<small className={css.spear}><kbd>{g.near==='trap'?4:5}</kbd>{g.near==='trap'?'Reprendre le piège':'Reprendre le capteur'}</small>}
+      {g?.holding&&!h.trophy&&<small className={css.spear} data-hot>Piège refermé · {Math.round(g.holding.distance)} m <b aria-hidden="true" style={{transform:'rotate('+g.holding.turn+'rad)'}}>↑</b></small>}
+      {g?.mark&&!h.trophy&&<small className={css.spear} data-hot={g.mark.hunter||undefined}>Capteur · {g.mark.name} · {Math.round(g.mark.distance)} m{g.count>1?' · +'+(g.count-1):''} <b aria-hidden="true" style={{transform:'rotate('+g.mark.turn+'rad)'}}>↑</b></small>}
       {!h.trophy&&h.left>0&&!h.threats.length&&<small>Un corps vous attend · Repère vert</small>}
     </div>
     <div className={css.touch}>
@@ -72,10 +76,11 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
       {button('dodge','Esquive','⤺')}{button('scan','Analyse','⌖')}
       {button('veil','Voile','◌',h.veil)}{button('thermal',lensOf(h.vision)?.label??'Vision','◐',h.vision!=='bare')}
       {button('decoy','Leurre','⌁',h.decoy.left>0,!h.decoy.ready)}
+      {button('trap','Piège '+(g?.traps??0),'⛒',g?.near==='trap',!g||!g.traps&&g.near!=='trap')}{button('sensor','Capteur '+(g?.sensors??0),'⍟',g?.near==='sensor',!g||!g.sensors&&g.near!=='sensor')}
       {button('heal','Soin','✚',h.healing>0,!h.kits||h.health>=100)}{button('book','Trophées','◈')}
     </div>
     <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>1</kbd>Lourd</span>{!h.spear&&<span><kbd>2</kbd>Lance</span>}<span><kbd>3</kbd>Parade</span><span><kbd>R</kbd>Plasma</span><span><kbd>Espace</kbd>Esquive</span><span><kbd>N</kbd>Bond</span>
-      <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Vision</span>{h.decoy.ready&&<span><kbd>J</kbd>Leurre</span>}<span><kbd>L</kbd>Trophées</span></div>
+      <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Vision</span>{h.decoy.ready&&<span><kbd>J</kbd>Leurre</span>}{!!g?.traps&&<span><kbd>4</kbd>Piège</span>}{!!g?.sensors&&<span><kbd>5</kbd>Capteur</span>}<span><kbd>L</kbd>Trophées</span></div>
   </div>;
 }
 export const worldName=(w:{system:string;body:string})=>exoHuntBody(w)?.name??w.body;

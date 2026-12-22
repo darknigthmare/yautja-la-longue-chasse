@@ -22,6 +22,7 @@ const {outputFiles} = await build({
     export {default as visionTuning} from './data/exoVisionTuning.json';
     export * from './exoMonsters';
     export * from './exoLeap';
+    export * from './exoGadgets';
     export {ExoLeapSession} from './exoLeapSession';
     export {STAR_SYSTEMS} from './starCatalog';
     export {ecologyOf, lineages} from './exoLineages';

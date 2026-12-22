@@ -2,6 +2,7 @@ import * as T from 'three';
 import tuning from './data/exoHuntTuning.json';
 import {Panels} from './Panels';
 import {animateHunter} from './models';
+import {decoyCase} from './ExoGadgetView';
 import type {ExoArm} from './exoHunt';
 import type {HuntScene} from './exoHuntSession';
 import type {ExoSurface} from './exoSurface';
@@ -174,11 +175,10 @@ export class ExoCombatView {
   private readonly object = new T.Object3D();
   private readonly tint = new T.Color();
 
-  /** A thrown device: three feet, a throat that glows, and the call spreading over the ground. */
-  private readonly decoy = new T.Group();
-  private readonly throat = new T.Mesh(new T.IcosahedronGeometry(.085, 1), new T.MeshBasicMaterial({color: 0xffb060, toneMapped: false, fog: false}));
+  /** A thrown case that speaks: its glyphs beat with the call, which spreads over the ground. */
+  private readonly decoy = decoyCase();
   private readonly waves = [0, 1, 2].map(() => new T.Mesh(new T.RingGeometry(.93, 1, 48).rotateX(-Math.PI / 2),
-    new T.MeshBasicMaterial({color: 0xffc98a, fog: false, transparent: true, depthWrite: false, depthTest: false, side: T.DoubleSide, blending: T.AdditiveBlending})));
+    new T.MeshBasicMaterial({color: 0xff8a6a, fog: false, transparent: true, depthWrite: false, depthTest: false, side: T.DoubleSide, blending: T.AdditiveBlending})));
 
   constructor() {
     this.right.add(forearm(1), this.near, this.lance);
@@ -190,17 +190,8 @@ export class ExoCombatView {
     this.root.add(this.rig, this.aim, this.bolt, this.trail, this.sparks, this.arc, this.flown);
     this.flown.visible = this.arc.visible = false;
     this.bolt.visible = this.trail.visible = false;
-    const shell = new Panels();
-    for (let i = 0; i < 3; i++) {
-      const a = i * Math.PI * 2 / 3, x = Math.cos(a), z = Math.sin(a);
-      shell.beam(bronze, [x * .05, .2, z * .05], [x * .24, 0, z * .24], .016);
-      shell.beam(dark, [x * .1, .24, z * .1], [x * .06, .42, z * .06], .02);
-    }
-    this.throat.position.y = .3;
-    this.decoy.add(shell.build('hunt-decoy', {roughness: .4, metalness: .5}), this.throat, ...this.waves);
-    // The mask outlines the call through the grass, as it does a trophy left behind.
-    this.throat.material.depthTest = false; this.throat.material.transparent = true;
-    this.decoy.scale.setScalar(1.5); this.decoy.visible = false; this.root.add(this.decoy);
+    this.decoy.add(...this.waves);
+    this.decoy.scale.setScalar(1.35); this.decoy.visible = false; this.root.add(this.decoy);
   }
 
   /** `from` 0 to 1 along the throw, then it stands and calls. */
@@ -211,7 +202,7 @@ export class ExoCombatView {
     const age = (scene.session.now - decoy.from) / tuning.clock.hz, fly = Math.min(1, age / .55), beat = age * .75;
     this.decoy.position.lerpVectors(feet, at, fly); this.decoy.position.y += (1 - fly) * 1.4 + 3.2 * fly * (1 - fly);
     this.decoy.rotation.y = fly * 9;
-    this.throat.scale.setScalar(1 + .45 * Math.max(0, Math.sin(beat * Math.PI * 2)));
+    this.decoy.userData.glyphs.color.setScalar(.65 + 1.1 * Math.max(0, Math.sin(beat * Math.PI * 2)));
     this.waves.forEach((wave, i) => {
       const t = (beat + i / 3) % 1;
       wave.visible = fly === 1 && !this.motion?.matches;

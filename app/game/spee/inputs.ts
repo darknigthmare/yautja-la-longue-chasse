@@ -6,9 +6,9 @@ import type { Action, Controls } from './simulation';
 
 type Mode = 'photo' | 'walk' | 'hunt' | 'flight' | 'orbit' | 'paused' | 'transit';
 /** On foot on a distant world only. Everywhere else the keys keep their meaning. */
-export type HuntCommand = 'blade' | 'heavy' | 'lance' | 'parry' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp' | 'decoy' | 'leap';
+export type HuntCommand = 'blade' | 'heavy' | 'lance' | 'parry' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp' | 'decoy' | 'leap' | 'trap' | 'sensor';
 type Command = Exclude<Action,'dock'> | 'pause' | HuntCommand;
-const huntCommands: readonly string[] = ['blade', 'heavy', 'lance', 'parry', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp', 'decoy', 'leap'];
+const huntCommands: readonly string[] = ['blade', 'heavy', 'lance', 'parry', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp', 'decoy', 'leap', 'trap', 'sensor'];
 export const isHuntCommand = (action: string): action is HuntCommand => huntCommands.includes(action);
 const buttons: Record<Exclude<Command,'field' | HuntCommand>, number> = {
   pause: pad.START, back: pad.B, interact: pad.A, jump: pad.X, view: pad.Y,
@@ -25,7 +25,7 @@ const huntButtons = {
 } satisfies Partial<Record<Command, number>>;
 const huntShortcuts: Partial<Record<string, Command>> = {
   Escape: 'pause', KeyE: 'interact', KeyV: 'view', KeyG: 'cloak', KeyB: 'turn', KeyT: 'thermal',
-  Digit1: 'heavy', Digit2: 'lance', Digit3: 'parry',
+  Digit1: 'heavy', Digit2: 'lance', Digit3: 'parry', Digit4: 'trap', Digit5: 'sensor',
   KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book', KeyK: 'camp', KeyJ: 'decoy', KeyN: 'leap',
 };
 const axes = new Set([
@@ -144,8 +144,8 @@ export class Inputs {
     this.padState = frame.state;
     // Pause and back win over confirm if two buttons arrive in the same frame.
     const first = frame.pressed.values().next().value;
-    // Left stick pressed, the three weapon buttons take their second meaning.
-    const second = this.mode === 'hunt' && !!device?.buttons[pad.LS]?.pressed && first && ({blade: 'heavy', plasma: 'lance', veil: 'parry', dodge: 'leap'} as Partial<Record<Command, Command>>)[first];
+    // Left stick pressed, the weapon and mask buttons take their second meaning.
+    const second = this.mode === 'hunt' && !!device?.buttons[pad.LS]?.pressed && first && ({blade: 'heavy', plasma: 'lance', veil: 'parry', dodge: 'leap', scan: 'trap', thermal: 'sensor'} as Partial<Record<Command, Command>>)[first];
     if (second) this.dispatch(second);
     else if (first) this.dispatch(first==='fast'&&this.mode==='walk'?'field':
       first==='tracker'&&this.mode==='flight'?'field':first);

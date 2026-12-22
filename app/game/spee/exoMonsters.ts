@@ -43,7 +43,12 @@ export function bodyPose({attack, gallop}: {attack: AttackStyle; gallop: number}
   }
   if (m.activity === 'flee') p.warn = .9;
   if (mode === 'circle') { p.warn = 1; p.head -= .12; p.crouch += .07; p.gape = .12 + .06 * Math.sin(time * 3 + seed * 9); }
-  if (mode === 'tell') {
+  if (mode === 'held') {
+    // The leg is caught: it hauls back in jerks, bites at the jaws, then gathers itself again.
+    const pull = Math.max(0, Math.sin(age * .23 + seed * 9)), jerk = pull * pull;
+    p.ahead = -.34 * jerk; p.rear = -.16 + .3 * jerk; p.yaw = .34 * Math.sin(age * .11 + seed * 5); p.roll += .2 * jerk * Math.sin(age * .9);
+    p.crouch = .16 + .1 * (1 - jerk); p.head = -.5 * (1 - jerk) + .3 * jerk; p.gape = .3 + .5 * jerk; p.stir = .6; p.warn = 1.5; p.walk = .16;
+  } else if (mode === 'tell') {
     const k = smooth(age / (predators[m.niche as 'alpha' | 'stalker'].tellTicks * .8)), shiver = Math.sin(time * 34) * k;
     p.gape = .62 * k; p.stir = .8 * k; p.warn = 1.9 + .6 * Math.sin(time * 22); p.walk = .03;
     if (attack === 'pounce') { p.crouch = .36 * k; p.rear = -.19 * k; p.roll += .05 * Math.sin(time * 13) * k; p.head = .16 * k; p.ahead = -.16 * k; }
@@ -124,6 +129,7 @@ export class MonsterMotion {
       case 'hurt': outcomes.set(v.id, 'hit'); break; case 'evaded': outcomes.set(v.id, 'miss'); break;
       case 'parried': outcomes.set(v.id, 'stun'); break; case 'stagger': outcomes.set(v.id, 'stagger'); break;
       case 'alert': case 'tell': case 'charge': told.push({id: v.id, kind: v.type}); break; case 'feint': told.push({id: v.id, kind: 'tell'}); break;
+      case 'snared': told.push({id: v.id, kind: 'pain'}); break;
       case 'wound': if (v.hp > 0) told.push({id: v.id, kind: 'pain'}); break;
     }
     let caller: MonsterCue | undefined;
