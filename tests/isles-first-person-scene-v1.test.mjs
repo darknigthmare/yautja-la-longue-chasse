@@ -195,6 +195,13 @@ test("eye-level surfaces preserve colliders, shadows, thermal bands and the over
     assert.ok(air.uIslesDrift.value.x > 0);
     scene.render(state([], {firstPerson, seconds: 62, vision: "thermal", daylight: daylight(17, "orage")}));
     assert.equal(sunLight.position.x, 8 - 30); assert.equal(uniforms.uIslesWet.value, 0);
+    // Story ISLES-RENDU-B: at eye level the plants near the hunter take leaves; from above the simple volumes come back untouched.
+    const dressed = () => renderer.scene.children.filter(node => node.name.startsWith("isles-fps-nature-")), plain = instances.filter(node => node.userData.islesNature);
+    scene.render(state([], {firstPerson, seconds: 63, quality: "high"}));
+    assert.ok(plain.length && plain.every(node => !node.visible)); assert.ok(dressed().some(node => node.name.endsWith("-tree") && node.visible));
+    const count = dressed().length; scene.render(state([], {firstPerson, seconds: 64, quality: "high"})); assert.equal(dressed().length, count, "built once");
+    scene.render(state([], {firstPerson, seconds: 65, quality: "low"})); assert.ok(dressed().every(node => !node.name.endsWith("-blades") || !node.visible));
+    scene.render(state([], {seconds: 66})); assert.ok(plain.every(node => node.visible)); assert.ok(dressed().every(node => !node.visible));
     for (const extra of [{firstPerson, vision: "thermal"}, {firstPerson, vision: "electro"}, {firstPerson, vision: "predtech"},
       {firstPerson, underground: {kind: "cave", floor: -10}}, {}]) {
       scene.render(state([], extra));

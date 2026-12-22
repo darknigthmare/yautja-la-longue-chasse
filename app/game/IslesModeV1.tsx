@@ -980,7 +980,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, 
     {hudDrawer==="fil"&&hud?.world?.fil?<IslesFilDeChassePanelV1 value={hud.world.fil} onClose={()=>setHudDrawer(null)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>:null}
     {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {hud?.world?.saisonTeinte ? <div className={styles.saison} data-isles-saison={hud.world.saison} aria-hidden="true" style={{"--isles-saison": hud.world.saisonTeinte} as CSSProperties} /> : null}
-    {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash && (hud.world.suite?.hud.effects.flashes ?? 1) > 0 ? "1" : "0"} aria-hidden="true"
+    {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-volume={presentation !== "isometric" && hud.vision === "normal" ? "1" : undefined} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash && (hud.world.suite?.hud.effects.flashes ?? 1) > 0 ? "1" : "0"} aria-hidden="true"
       style={{"--isles-fog": String(hud.world.fog), "--isles-flash": String(hud.world.suite?.hud.effects.flashes ?? 1)} as CSSProperties} /> : null}
     <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
     {r?.rain ? <div className={styles.rain} aria-hidden="true" /> : null}
@@ -6049,7 +6049,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       scene.render({thermalRamp: suiteRamp, cameraShake: islesSuiteShakeOffsetV1(suiteShake, shakeRules, seconds, suiteShakeSetting()), target: {x: actor.x + lead.x, y: archipelago ? actor.y : Math.max(0, actor.y) * 0.85, z: actor.z + lead.z}, feet: fpsControl.post??{x: actor.x, y: actor.y, z: actor.z},
         // Story ISLES-RENDU-A: hour and weather of the light. The reverse hunt has no clock: early afternoon or deep night.
         daylight: {hour: match ? (match.night ? 23 : 14) : free ? freeHuntClockV1(free, freeRules).hour : hourNow, weather: living?.weather?.type ?? (match?.rain ? "pluie" : match?.fog ? "brouillard" : "clair"),
-          flash: !inside && !reducedMotion && living?.weather && islesLightningAtV1(living.weather, worldHour(), seed) ? suite?.settings.accessibility.effects.flashes ?? 1 : 0},
+          flash: !inside && !reducedMotion && living?.weather && islesLightningAtV1(living.weather, worldHour(), seed) ? suite?.settings.accessibility.effects.flashes ?? 1 : 0, still: reducedMotion}, quality: suiteQuality,
         yaw, zoomHalfHeight: zoomShown, entities: list, thermal, vision, night, nightFactor, seconds, infestationResin: infestationResinView,
         firstPerson:fpsControl.mode==="isometric"?undefined:islesFpsViewV1(fpsControl,movement.bodyHeight*.85),
         // Below or inside: dark background, a lamp on the hunter, walls cut 4 m above his floor (islesSceneV1).

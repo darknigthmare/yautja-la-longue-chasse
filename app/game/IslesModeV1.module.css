@@ -121,6 +121,8 @@
 .weather[data-weather="canicule"] { background-color: rgb(255 214 150 / 0.08); }
 /* By night the fog and precipitation veil is a deep blue-black, not a pale grey wash. */
 .weather[data-night="1"] { background-color: rgb(14 20 34 / calc(var(--isles-fog, 0) * 0.6)); }
+/* ISLES-RENDU-B: at eye level the scene itself draws the haze and what falls; the flat veil steps back. */
+.weather[data-volume="1"][data-weather] { background: none; animation: none; }
 .weather[data-flash="1"] { background-color: rgb(255 255 255 / calc(0.45 * var(--isles-flash, 1))); transition: none; }
 @keyframes islesRain { to { background-position: -60px 220px; } }
 @keyframes islesSnow { to { background-position: 20px 46px; } }

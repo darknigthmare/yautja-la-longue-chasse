@@ -28,4 +28,4 @@ Rendu seulement : aucune règle de vue, de bruit, de camouflage ou de déplaceme
 - Dessin logiciel dans le conteneur : aucune mesure sur une vraie carte graphique.
 - Pas d'illumination globale : l'ambiance varie, la lumière ne rebondit pas.
 - La brume de la vue subjective raccourcit la vue du joueur par mauvais temps, pas celle des PNJ : leur perception suit ses propres règles de météo.
-- La pluie et la neige restent un calque à l'écran.
+- Vues de dessus, la pluie et la neige restent un calque à l’écran ; en vue subjective, voir ISLES-RENDU-B.

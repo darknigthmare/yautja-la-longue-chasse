@@ -2,7 +2,7 @@
 /** Story ISLES-RENDU-A: the light of the hour and of the weather in the real Isles mode (islesDaylightV1), at eye level and from above.
  * Hour, weather and place are set with the QA hooks; the game runs otherwise untouched. WebGL runs on SwiftShader: no performance claim.
  * Usage: [QA_SCENES=midi,couchant] [QA_AVANT=1] [QA_OUT=dir] node scripts/qa-isles-rendu-20261222.mjs
- * QA_AVANT=1 leaves `daylight` out of the view, to compare. */
+ * QA_AVANT=1 leaves `daylight` out of the view, and the eye-level plants of ISLES-RENDU-B, to compare. QA_SEEK=tree|pine|palm|bush|grass finds such a place. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
@@ -26,7 +26,9 @@ const bundle = await build({absWorkingDir: root, entryPoints: ["tests/browser/is
   define: {"process.env.NEXT_PUBLIC_ISLES_V1_QA": '"1"', "process.env.NODE_ENV": '"production"'},
   plugins: before ? [{name: "avant", setup(b) { b.onLoad({filter: /IslesModeV1\.tsx$/}, async args => {
     const text = await readFile(args.path, "utf8"); assert.ok(text.includes("daylight: {hour:")); undone.push("daylight");
-    return {contents: text.replace("daylight: {hour:", "daylight: undefined && {hour:"), loader: "tsx"}; }); }}] : []});
+    return {contents: text.replace("daylight: {hour:", "daylight: undefined && {hour:"), loader: "tsx"}; });
+    b.onLoad({filter: /islesSceneV1\.ts$/}, async args => { const text = await readFile(args.path, "utf8"), call = "applyNature(!!firstPerson && ";
+      assert.ok(text.includes(call)); undone.push("nature"); return {contents: text.replace(call, "applyNature(false && "), loader: "ts"}; }); }}] : []});
 const js = bundle.outputFiles.find(f => f.path.endsWith(".js")).contents, css = bundle.outputFiles.find(f => f.path.endsWith(".css"))?.contents ?? "", cache = new Map();
 /** A file of public/, from the disk or, in a sparse checkout, from the commit. */
 async function asset(url) {
@@ -52,10 +54,25 @@ try {
   const page = await browser.newPage({viewport: {width: 1100, height: 620}});
   page.on("pageerror", error => report.errors.push(String(error).slice(0, 400)));
   page.on("console", message => { if (/THREE|shader|GL_|WebGL/i.test(message.text()) && message.type() === "error") report.errors.push(message.text().slice(0, 600)); });
+  if (process.env.QA_QUALITY) await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [(await readFile(resolve(root, "app/game/IslesModeV1.tsx"), "utf8")).match(/SUITE_QUALITY_KEY = "([^"]+)"/)[1], process.env.QA_QUALITY]);
   await page.goto("http://127.0.0.1:" + server.address().port);
   await page.locator("[data-isles-start=world]").click({timeout: 60000});
   await page.waitForFunction(() => window.__islesV1?.living?.() && window.__islesV1.stats().drawCalls > 0, null, {timeout: 100000});
   if (process.env.QA_PLACE) await page.evaluate(([x, z]) => window.__islesV1.travel(x, z), process.env.QA_PLACE.split(",").map(Number));
+  // QA_SEEK=tree: a clearing beside trees of that kind (map tiles read by the hook), widening around the start or QA_PLACE.
+  if (process.env.QA_SEEK) report.place = await page.evaluate(kind => {
+    const q = window.__islesV1, a = q.actor(), t = 2, at = (x, z) => q.mapTileAt(x, z);
+    for (const from of [a, ...q.archipelago().sites]) for (let ring = 0; ring < 45; ring++) for (let n = 0; n < Math.max(1, Math.min(24, ring)); n++) {
+      const turn = n / Math.max(1, Math.min(24, ring)) * Math.PI * 2, x = Math.floor((from.x + Math.cos(turn) * ring * 8) / t) * t + 1, z = Math.floor((from.z + Math.sin(turn) * ring * 8) / t) * t + 1;
+      const here = at(x, z); if (!here || !["grass", "jungle", "savanna", "snow", "sand", "mud"].includes(here.kind)) continue;
+      let wanted = 0, near = 0, open = 0;
+      for (let dz = -7; dz <= 7; dz++) for (let dx = -7; dx <= 7; dx++) { const cell = at(x + dx * t, z + dz * t), far = Math.hypot(dx, dz); if (!cell) continue;
+        if (cell.kind === kind) { if (far < 3) near++; else wanted++; } else if (["grass", "jungle", "savanna", "sand", "snow", "mud"].includes(cell.kind)) open++; }
+      if (kind === "grass" ? wanted > 120 : wanted >= 6 && near === 0 && open > 60) { q.place(x, z, here.height); return {kind, x, z, ground: here.kind, wanted}; }
+    }
+    return null;
+  }, process.env.QA_SEEK);
+  if (process.env.QA_SEEK) { assert.ok(report.place, "no such place"); await page.waitForFunction(p => Math.hypot(window.__islesV1.actor().x - p.x, window.__islesV1.actor().z - p.z) < 6, report.place); await page.waitForTimeout(1500); }
   const mode = async label => { await page.keyboard.press("Escape"); await page.waitForFunction(() => window.__islesV1.paused());
     await page.getByRole("button", {name: label, exact: true}).click(); await page.getByRole("button", {name: "Reprendre la chasse", exact: true}).click(); await page.waitForFunction(() => !window.__islesV1.paused()); };
   let faced = 0;
@@ -66,13 +83,16 @@ try {
     // The jump of the clock is long: the view shows the new weather at once instead of easing towards it.
     const seconds = await page.evaluate(([h, w]) => { const q = window.__islesV1; q.forceWeather(w); q.setHour(h); return q.seconds(); }, [hour, weather]);
     await page.waitForFunction(from => window.__islesV1.seconds() > from + .5, seconds, {timeout: 30000});
-    await page.screenshot({path: resolve(out, (before ? "avant-" : "") + name + suffix + ".jpg"), type: "jpeg", quality: 78});
-    report.scenes[name + suffix] = await page.evaluate(() => { const q = window.__islesV1, a = q.actor(); return {x: Math.round(a.x), z: Math.round(a.z), hidden: document.hidden, drawCalls: q.stats().drawCalls}; });
+    const pace = await page.evaluate(() => new Promise(done => { let n = 0; const start = performance.now(), tick = () => ++n < 12 ? requestAnimationFrame(tick) : done(Math.round((performance.now() - start) / 12)); requestAnimationFrame(tick); }));
+    await page.screenshot({path: resolve(out, (before ? "avant-" : "") + (process.env.QA_SEEK ? process.env.QA_SEEK + "-" : "") + name + suffix + ".jpg"), type: "jpeg", quality: 78});
+    // Time between images of a software renderer: only useful to compare two runs of the same machine.
+    report.scenes[name + suffix] = await page.evaluate(() => { const q = window.__islesV1, a = q.actor(); return {x: Math.round(a.x), z: Math.round(a.z), hidden: document.hidden, drawCalls: q.stats().drawCalls, triangles: q.stats().renderTriangles}; });
+    report.scenes[name + suffix].msPerImage = pace;
   };
   if (process.env.QA_VUE !== "oeil") for (const name of wanted) await take(name, "-dessus");
   if (process.env.QA_VUE !== "dessus") { await mode("FPS mobile"); for (const name of wanted) await take(name, ""); }
   assert.deepEqual(report.errors, []);
-  if (before) assert.deepEqual(undone, ["daylight"]);
+  if (before) assert.deepEqual(undone.sort(), ["daylight", "nature"]);
 } finally {
   await writeFile(resolve(out, before ? "rapport-avant.json" : "rapport.json"), JSON.stringify(report, null, 1) + "\n");
   await browser.close(); server.close();

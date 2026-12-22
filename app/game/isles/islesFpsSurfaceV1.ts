@@ -64,13 +64,22 @@ const WET_COLOR = `
 float islesPool = 0.;
 if (uIslesWet > 0.01 && vIslesUpright < 0.5) {
   float islesKind = floor(vIslesFinish.x + 0.5);
-  if (islesKind != 8.) {
+  if (vIslesWorld.y > 0.05) {
     if (uIslesSurface > 0.5) {
       float hollow = islesGrain(vIslesSurfaceUV * 0.55).r * 0.7 + islesGrain(vIslesSurfaceUV * 2.3).g * 0.3;
       islesPool = uIslesWet * smoothstep(0.5, 0.66, hollow) * (islesKind == 2. ? 1. : 0.5);
     }
     diffuseColor.rgb *= 1. - 0.3 * uIslesWet - 0.25 * islesPool;
   }
+}
+`;
+// Snow, ash or sand that stays (story ISLES-RENDU-B): hollows and still places first, never on water.
+const LAY_COLOR = `
+if (uIslesLayShare > 0.01 && vIslesUpright < 0.5 && vIslesWorld.y > 0.05) {
+  // From above the noise plate is not loaded: slow waves make the drifts.
+  float islesHeap = uIslesSurface > 0.5 ? islesGrain(vIslesSurfaceUV * 0.21).b * 0.6 + islesGrain(vIslesSurfaceUV * 1.7).r * 0.4
+    : 0.5 + 0.14 * sin(vIslesSurfaceUV.x * 0.9 + sin(vIslesSurfaceUV.y * 0.7) * 1.6) * cos(vIslesSurfaceUV.y * 0.8 - vIslesSurfaceUV.x * 0.31);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uIslesLay * (0.86 + 0.2 * islesHeap), 0.93 * smoothstep(1.02 - uIslesLayShare, 1.3 - uIslesLayShare, islesHeap + 0.3 * uIslesLayShare));
 }
 `;
 const WET_SHEEN = `
@@ -80,7 +89,7 @@ if (islesPool > 0.01) {
 }
 `;
 const TERRAIN = `
-uniform float uIslesWet, uIslesNight; uniform vec3 uIslesAirTint;
+uniform float uIslesWet, uIslesNight, uIslesLayShare; uniform vec3 uIslesAirTint, uIslesLay;
 varying vec4 vIslesFinish;
 varying float vIslesUpright;
 float islesEdge(float flags, vec4 edges) {
@@ -284,7 +293,7 @@ const INSTANCE: Record<Exclude<Finish, "terrain">, string> = {
 function createAirUniforms() {
   return {uIslesSun: {value: new Vector3(-3, 6, 2).normalize()}, uIslesSunTint: {value: new Color("#fff1d6")}, uIslesLow: {value: 0}, uIslesCover: {value: 0.3},
     uIslesGloom: {value: 0}, uIslesFlash: {value: 0}, uIslesAirTint: {value: new Color("#8fb0b8")}, uIslesAirShare: {value: 0},
-    uIslesDrift: {value: new Vector2()}, uIslesWet: {value: 0}};
+    uIslesDrift: {value: new Vector2()}, uIslesWet: {value: 0}, uIslesLay: {value: new Color("#e6edf2")}, uIslesLayShare: {value: 0}};
 }
 /** Air of the view, written by the scene at each image. */
 export type IslesAirUniformsV1 = ReturnType<typeof createAirUniforms>;
@@ -367,7 +376,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
   const uniforms = {
     uIslesSurface: {value: 0}, uIslesOverview: {value: 0}, uIslesTile: {value: tileMeters},
     uIslesGround: {value: Array.from({length: 9}, (_, i) => new Vector4(...((groundDetail?.[i] ?? [0, 1, 0, 0]) as [number, number, number, number])))},
-    uIslesWet: air.uIslesWet, uIslesAirTint: air.uIslesAirTint, uIslesNight: night,
+    uIslesWet: air.uIslesWet, uIslesLay: air.uIslesLay, uIslesLayShare: air.uIslesLayShare, uIslesAirTint: air.uIslesAirTint, uIslesNight: night,
     uIslesNoise: {value: null as Texture | null}, uIslesPlate: {value: null as Texture | null}, uIslesFern: {value: null as Texture | null},
   };
   let sky: ReturnType<typeof makeSky> | undefined;
@@ -450,7 +459,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
         + (terrain ? ISLES_ANTI_TILING_GLSL_V1 + TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
           "#include <color_fragment>\n" + (terrain ? "islesViewDistance = length(vViewPosition);\nislesATPrepare(vIslesSurfaceUV);\n" : "") + "if (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
-          + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);" + WET_COLOR : ""));
+          + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);" + WET_COLOR + LAY_COLOR : ""));
       if (terrain) shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", WET_SHEEN + "#include <opaque_fragment>");
     };
     return material;

@@ -2,11 +2,15 @@
  * the light, the clouds, the haze and the ground. Pure and deterministic. Drawing only: no rule reads it. */
 import data from "../data/islesDaylightV1.json" with {type: "json"};
 
-/** One weather type, as the light sees it (islesDaylightV1.json explains each value). */
-export interface IslesDaylightWeatherV1 {cover: number; gloom: number; clear: number; wet: number; wind: number; tint: string; tintShare: number}
+/** What falls through the air at eye level: rain, snow, ash or sand (story ISLES-RENDU-B). */
+export interface IslesDaylightFallV1 {amount: number; speed: number; drift: number; sway: number; length: number; width: number; color: string; alpha: number}
 
-/** What the view is told: the hour, the weather type and the flash of a lightning (0 when flashes are reduced). */
-export interface IslesDaylightInputV1 {hour: number; weather: string; flash?: number}
+/** One weather type, as the light sees it (islesDaylightV1.json explains each value). */
+export interface IslesDaylightWeatherV1 {cover: number; gloom: number; clear: number; wet: number; wind: number; tint: string; tintShare: number; fall?: IslesDaylightFallV1; lay?: {share: number; color: string}}
+
+/** What the view is told: the hour, the weather type and the flash of a lightning (0 when flashes are reduced).
+ * `still`: reduced motion, nothing sways and nothing falls. */
+export interface IslesDaylightInputV1 {hour: number; weather: string; flash?: number; still?: boolean}
 
 /** Hours of the clock that open and close the day. */
 export interface IslesDaylightClockV1 {dawn: readonly number[]; dusk: readonly number[]}
@@ -31,6 +35,6 @@ export function islesSunV1(hour: number, clock: IslesDaylightClockV1, overview =
 }
 
 /** Share of the way towards a new weather after `seconds`: the sky turns, it never jumps. */
-export function islesDaylightEaseV1(seconds: number): number {
-  return 1 - Math.exp(-ISLES_DAYLIGHT_V1.easePerSecond * Math.max(0, seconds));
+export function islesDaylightEaseV1(seconds: number, perSecond = ISLES_DAYLIGHT_V1.easePerSecond): number {
+  return 1 - Math.exp(-perSecond * Math.max(0, seconds));
 }
