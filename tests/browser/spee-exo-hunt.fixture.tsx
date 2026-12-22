@@ -13,6 +13,7 @@ import {exoWeather} from '../../app/game/spee/exoWeather';
 import {mul,starSystem,STAR_SYSTEMS,stellarPositions} from '../../app/game/spee/starCatalog';
 import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
+import {banishedIn} from '../../app/game/spee/starDuel';
 import {GEAR_KEY,newGearRegister,veinsNear,type GearRegister} from '../../app/game/spee/exoGear';
 import {CALLS_KEY,newCallRegister,type CallKind} from '../../app/game/spee/exoCalls';
 import {plotIndex,regionKey,regionOf} from '../../app/game/spee/habitatCells';
@@ -119,6 +120,25 @@ async function stage(o:Stage){
   if(!text)throw Error('Registre de départ refusé');
   localStorage.setItem(EXO_HUNT_KEY,text);
 }
+/** Free flight beside the roost of a banished hunter of this rank. */
+async function star({rank,third=false}:{rank:number;third?:boolean}){
+  localStorage.setItem('yautja.spee.visual-v1','eco');
+  for(const {id} of STAR_SYSTEMS)for(const foe of banishedIn(id)){
+    const body=starSystem(id)!.bodies.find(b=>b.id===foe.body)!;
+    if(foe.rank!==rank||body.kind!=='planet')continue;
+    const s=createSpeeState();s.siteId=MONACO.id;s.realtime=true;
+    const log=newSpace({lat:43.72,lon:7.42});separate(log);
+    if(!departSystem(log,id,jd))continue;
+    const f=log.interstellar!;stepStarflight(f,idle,f.leg!.duration);
+    if(f.anchor!==body.id&&(!starTarget(f,body.id)||!starCommand(f,'jump')))continue;
+    if(f.leg)stepStarflight(f,idle,f.leg.duration);
+    f.charge=100;f.warning='';
+    s.phase='space';s.space=log;s.third=third;
+    await createSpeeStore().save(s);
+    return foe.name;
+  }
+  throw Error('Aucun repaire');
+}
 /** An honest register: every row passes the strict reader, as if it had been hunted. */
 async function trophies({hung,carried,systems}:{hung:number;carried:number;systems:string[]}){
   const takes:ExoTake[]=[],styles=['duel','stalk','ordinary'] as const;
@@ -135,6 +155,6 @@ async function trophies({hung,carried,systems}:{hung:number;carried:number;syste
   if(!text)throw Error('Registre du mur refusé');
   localStorage.setItem(EXO_HUNT_KEY,text);
 }
-Object.assign(globalThis,{speeStage:stage,speeHangar:trophies,speeMount:()=>{
+Object.assign(globalThis,{speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});

@@ -96,6 +96,12 @@ export function forge(r: GearRegister, g: Gear): GearRegister {
   for (const m of materials) bag[m] -= cost[m];
   return {...r, bag, gear: [...r.gear, g]};
 }
+/** What fits of a windfall, in the order of the list. */
+export function stow(r: GearRegister, found: Bag): GearRegister {
+  const bag = {...r.bag};
+  for (const m of materials) bag[m] += Math.min(found[m], data.bag - carried(bag));
+  return materials.some(m => bag[m] !== r.bag[m]) ? {...r, bag} : r;
+}
 /** Throws one unit away, to make room. */
 export function dropMaterial(r: GearRegister, m: Material): GearRegister {
   return r.bag[m] ? {...r, bag: {...r.bag, [m]: r.bag[m] - 1}} : r;

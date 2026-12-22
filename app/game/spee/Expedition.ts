@@ -3,6 +3,8 @@ import {ExoHuntSession,exoWorldOf} from './exoHuntSession';
 import {CallSlot,acceptCall,callProgress,callRank,dropCall,reportCall} from './exoCalls';
 import type {CallAction} from './ClanCalls';
 import {ExoRuinSession} from './exoRuinSession';
+import {StarDuelSession} from './starDuelSession';
+import {banishedAt} from './starDuel';
 import {ExoGearSession,type GearAction} from './exoGearSession';
 import type {ExoHuntEvent} from './exoHunt';
 import {rangeTo} from './exoTerrain';
@@ -103,6 +105,8 @@ export class Expedition {
   /** Ancient sites of distant worlds: what stands nearby and what has been read. */
   private readonly ruins=new ExoRuinSession();
   private readonly gear=new ExoGearSession();
+  private readonly duels=new StarDuelSession();
+  private sweeping=false;
   /** Promises made to the elders of the ship. */
   private readonly calls=new CallSlot();
   private book=false;
@@ -223,9 +227,28 @@ export class Expedition {
     const e=log.exo!,b=log.interstellar&&starLanding(log.interstellar);
     return !!b&&!!e.ship&&rangeTo(e,e.ship,b.radius).distance<=BOARD_RANGE;
   }
+  /** Only the pilot throws a challenge: a banished hunter waits, never ambushes. */
+  challenge(){
+    const log=this.bridge,f=log?.interstellar;
+    if(!f||log.exo||log.interior||this.directory||!this.duels.challenge(f))return;
+    this.refresh();
+  }
+  private duelStep(log:SpaceLog,dt:number){
+    if(!this.duels.duel)return;
+    const f=log.interstellar;
+    if(!f||log.exo||log.interior){this.duels.reset();return;}
+    const salvage=this.duels.step(f,{fire:this.inputs.firing,sweep:this.sweeping},dt,missionJD(this.state));
+    this.sweeping=false;
+    if(!salvage)return;
+    const n=this.gear.salvage(salvage);
+    this.duels.add(n?'Épave · '+n+' parts récupérées':'Paquetage plein');
+    this.sound.trophy();this.refresh();void this.save();
+  }
   stellar(action:StarAction|'scan'|'job'|'abandon'){
     const log=this.bridge,f=log?.interstellar;
     if(!log||!f||log.exo||log.interior||this.directory)return;
+    // The same scanner pierces a veil during a duel.
+    if(action==='scan'&&this.duels.active){this.sweeping=true;return;}
     if(action==='scan'||action==='job'||action==='abandon')logAction(log,action,missionJD(this.state));
     else starCommand(f,action);
     this.refresh();void this.save();
@@ -756,7 +779,8 @@ export class Expedition {
     const wild=s.phase==='space'&&s.space?.exo&&exoWorldOf(s.space)?s.space:null;
     const deck=this.active&&s.phase==='hangar'?this.hunting.gallery(s.player,this.world.sighted):null;
     const hang=!!deck?.near&&deck.carried>0;
-    return {gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.gear.readout(wild):null,call:wild?callProgress(this.calls.register,this.deeds):null,
+    const stellar=s.phase==='space'&&!s.space?.exo&&!s.space?.interior?s.space?.interstellar:null;
+    return {duel:stellar?this.duels.readout(stellar):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.gear.readout(wild):null,call:wild?callProgress(this.calls.register,this.deeds):null,
       huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
@@ -885,7 +909,7 @@ export class Expedition {
   }
   load(s:SpeeState,register?:ReturnType<typeof readRegister>) {
     if(register){this.register=register;this.registerWarning=false;}
-    this.state=s;this.book=false;this.hunting.reset();this.ruins.close();this.syncHull();this.framing=undefined;this.solarOpen=false;
+    this.state=s;this.book=false;this.hunting.reset();this.duels.reset();this.ruins.close();this.syncHull();this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
     this.active=!!(s.space?.free&&(s.space.body||s.space.voyage));this.started=true;this.paused=true;this.problem='';
     this.home();this.refresh();
@@ -893,7 +917,7 @@ export class Expedition {
   async save() {
     const state=this.state;
     this.savedAt=state.time;
-    this.hunting.persist();this.ruins.persist();this.gear.persist();this.calls.persist();
+    this.hunting.persist();this.ruins.persist();this.gear.persist();this.duels.persist();this.calls.persist();
     try {
       await this.store.save(state);
       if (state===this.state&&this.problem) {this.problem='';this.refresh();}
@@ -995,6 +1019,7 @@ export class Expedition {
       }
       if(s.space.interstellar&&action!=='view'){
         if(action==='turn')this.stellar('boost');
+        if(action==='fast')this.challenge();
         if(action==='interact'||action==='dock')this.stellar('dock');
         if(action==='back')this.stellar('brake');
         if(action==='recall')this.stellar('return');
@@ -1159,8 +1184,10 @@ export class Expedition {
           this.accumulator+=dt;
           while(this.accumulator>=1/60) {
             const wild=s.phase==='space'&&s.space?.exo?s.space:undefined;
-            step(s,wild?this.hunting.controls(controls,wild):controls,this.world.ground,
+            // Combat thrust is always full: a dodge must not depend on a second key.
+            step(s,wild?this.hunting.controls(controls,wild):this.duels.active?{...controls,sprint:true}:controls,this.world.ground,
               time=>{this.accumulator+=time;},wild&&this.hunting.control(wild));
+            if(s.space)this.duelStep(s.space,1/60);
             if(wild&&s.space?.exo)s.space=this.hunting.step(s.space,missionJD(s),1/60,this.inputs.holding);
             if(this.world.ground&&this.world.ground.site.id!==s.siteId)this.world.prepare(s);
             this.accumulator-=1/60;
@@ -1183,13 +1210,14 @@ export class Expedition {
         const moving=!!(controls.forward||controls.right||s.auto&&s.phase==='foot');
         if(this.audible&&this.active&&!this.solarOpen&&!frame){
           this.sound.render(s,moving,dt,this.world.ground);
+          this.sound.duel(this.duels.drain());
           if(hunted)this.sound.hunt(hunted.events,s.space!.exo!,this.hunting.hunt.cloaked,dt);
         }
         if(this.solarOpen) this.solar!.render(dt,this.date);
         else if(this.active&&s.phase==='space'){
           this.spaceView??=new SpaceView(this.world);
           if(low)this.ensurePlanetView();
-          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted);
+          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted,this.duels.scene());
         }else if(this.active&&s.phase==='transfer') {
           this.transit??=new TransitView(this.world.renderer,this.world.hull);
           this.transit.render(s);

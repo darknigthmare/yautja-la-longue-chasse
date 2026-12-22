@@ -3,8 +3,8 @@ import {exoHuntBody, type ExoWorld} from './exoBestiary';
 import {exoWorldOf} from './exoHuntSession';
 import {makeTerrain, rangeTo, type ExoPoint} from './exoTerrain';
 import {
-  GEAR_KEY, BAG, carried, forge, dropMaterial, gearEffects, materialCard, newGearRegister, readGearRegister, takeVein, veinAt, veinsNear,
-  type Gear, type GearEffects, type GearRegister, type Material, type Vein,
+  GEAR_KEY, BAG, carried, forge, dropMaterial, gearEffects, materialCard, newGearRegister, readGearRegister, stow, takeVein, veinAt, veinsNear,
+  type Bag, type Gear, type GearEffects, type GearRegister, type Material, type Vein,
 } from './exoGear';
 import type {SpaceLog} from './space';
 
@@ -60,6 +60,12 @@ export class ExoGearSession {
     log.exo!.alert = data.alertS;
     return {text: materialCard(vein.material).name + ' +' + vein.amount + ' · Paquetage ' + carried(this.register.bag) + ' / ' + BAG, done: true};
   }
+  /** Salvage of a wreck. Returns the number of units that found room. */
+  salvage(found: Bag) {
+    const before = carried(this.register.bag);
+    this.adopt(stow(this.register, found));
+    return carried(this.register.bag) - before;
+  }
   /** Forging needs the deck; throwing away does not. */
   answer(action: GearAction, aboard: boolean) {
     if (action.type === 'forge') return aboard && this.adopt(forge(this.register, action.gear));
@@ -87,7 +93,7 @@ export class ExoGearSession {
     if (this.locked || !this.store) return !this.locked;
     try {
       const current = this.store.getItem(GEAR_KEY);
-      if (current === null && !this.register.taken.length) return true;
+      if (current === null && !this.register.taken.length && !carried(this.register.bag)) return true;
       // Another tab may have written a newer format since.
       if (current !== null && !readGearRegister(current)) return false;
       const text = JSON.stringify(this.register);

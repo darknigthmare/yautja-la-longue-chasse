@@ -16,7 +16,7 @@ import {worldName} from './ExoHuntHud';
 import {adviseVision,visionName} from './exoVision';
 import css from './ExoHunt.module.css';
 
-type Props={gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+type Props={duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
@@ -51,7 +51,7 @@ function Ruins({register:r}:{register?:RuinRegister|null}){
     })}</div>;
 }
 
-export function ExoHuntBook({save,ruins,gear,equip,calls,aboard=false,answer,here,onClose}:Props){
+export function ExoHuntBook({save,ruins,duels,gear,equip,calls,aboard=false,answer,here,onClose}:Props){
   const close=here?'Reprendre la chasse':'Fermer';
   const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'>(aboard&&!exoTrophies(save).length||calls?.register.active&&aboard?'calls':'wall');
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
@@ -83,6 +83,7 @@ export function ExoHuntBook({save,ruins,gear,equip,calls,aboard=false,answer,her
       {calls&&<button aria-pressed={page==='calls'} onClick={()=>setPage('calls')}>Appels</button>}
     </nav>
     <div className={css.pages}>
+      {page==='wall'&&!!duels?.length&&<p className={css.tally} data-book-duels={duels.length}>Duels gagnés dans le vide {duels.length} · {duels.slice(-6).map(d=>d.name).join(', ')}</p>}
       {page==='calls'&&calls&&answer?<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
         <Skull niche={t.niche}/><strong>{exoSpecies(t,t.niche)?.name}</strong>
         <small>{styleNote[t.style]} · {arms[t.weapon]}</small><small>{worldName(t)}</small><b>+{t.value}</b></li>)}</ul>:

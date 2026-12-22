@@ -46,6 +46,7 @@ export class Inputs {
   private drag: { id: number; x: number; y: number } | null = null;
   private look = { yaw: 0, pitch: 0 };
   private padHold = false;
+  private padFire = false;
 
   constructor(private canvas: HTMLCanvasElement, private onAction: (action: Command) => void) {
     const options = { signal: this.listeners.signal };
@@ -83,10 +84,13 @@ export class Inputs {
   /** The confirm control is still down: a harvest is a held gesture, never an edge. */
   get holding() { return this.keys.has('KeyE') || this.touch.has('KeyE') || this.padHold; }
 
+  /** Trigger of a duel between ships. Held, it fires at the rate of the gun. */
+  get firing() { return this.mode === 'flight' && (this.keys.has('KeyR') || this.touch.has('KeyR') || this.padFire); }
+
   private reset() {
     this.keys.clear();
     this.touch.clear();
-    this.padHold = false;
+    this.padHold = this.padFire = false;
     this.padState = freshPadEdgeStateV1();
     if (this.drag && this.canvas.hasPointerCapture(this.drag.id)) this.canvas.releasePointerCapture(this.drag.id);
     this.drag = null;
@@ -119,7 +123,7 @@ export class Inputs {
 
   read(): Controls {
     const idle = { forward: 0, right: 0, lift: 0, yaw: 0, pitch: 0, sprint: false };
-    this.padHold = false;
+    this.padHold = this.padFire = false;
     if (editing(document.activeElement) || document.hidden) return idle;
     const device = pickPadV1(readPadsV1(navigator));
     const frame = stepPadActionsV1<Command>(this.padState, device,
@@ -131,6 +135,7 @@ export class Inputs {
       first==='tracker'&&this.mode==='flight'?'field':first);
     if (this.mode === 'paused' || this.mode === 'transit') return idle;
     this.padHold = this.mode === 'hunt' && frame.held.has('interact');
+    this.padFire = this.mode === 'flight' && frame.held.has('thermal');
     const held = (code: string) => this.keys.has(code) || this.touch.has(code);
     const axis = (i: number) => this.padState.needsNeutral ? 0 : padAxisV1(device, i, GAMEPAD_TUNING_V1.helmDeadzone);
     const button = (i: number) => !this.padState.needsNeutral && !!device?.buttons[i]?.pressed;

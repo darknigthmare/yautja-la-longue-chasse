@@ -313,6 +313,46 @@ const scenes={
     assert.equal(await page.evaluate(()=>{const p=document.querySelector('[role=dialog]');return p.scrollWidth>p.clientWidth;}),false);
     await g.context.close();
   },
+  async duel(){
+    // A challenge, a pierced veil, a dodge, then the gun: played with the real keys and the mouse.
+    const g=await open('duel'),{page}=g;
+    page.setDefaultTimeout(40000);
+    const state=()=>page.evaluate(()=>({...document.querySelector('[data-duel-mode]')?.dataset}));
+    const begin=async o=>{
+      await page.evaluate(o=>window.speeStar(o),o);await page.evaluate(()=>window.speeMount());
+      await page.waitForFunction(()=>document.querySelector('[data-duel-foe]')||[...document.querySelectorAll('button')].some(b=>b.textContent==='Reprendre'));
+      const resume=page.getByRole('button',{name:'Reprendre',exact:true});if(await resume.count())await resume.click();
+      await page.locator('[data-duel-foe]').waitFor();
+    };
+    await begin({rank:0,third:true});await g.pause(300);await g.shot('70-defi');
+    await g.key('f');await g.at('[data-duel-mode]');await g.pause(400);await g.shot('71-duel');
+    const aim=async()=>{const d=await state();if(!d.duelMode)return d;const off=+d.duelOff,t=+d.duelTurn;if(off>.02)await g.turn(off*Math.sin(t),off*Math.cos(t),.4);return d;};
+    const taken={};let last;
+    for(let i=0;i<260;i++){
+      const d=await aim();if(!d.duelMode)break;last=d;
+      if(d.duelMode==='tell'&&!taken.tell){taken.tell=1;await g.shot('72-alerte');}
+      if(d.duelMode==='stalk'&&d.duelSeen==='false'){if(!taken.veil){taken.veil=1;await g.shot('73-voile');}await g.key('l');}
+      if(d.duelMode==='volley'){await page.keyboard.down(i%2?'d':'a');await g.pause(420);await page.keyboard.up(i%2?'d':'a');}
+      if(d.duelMode==='recover'){await page.keyboard.down('r');await g.pause(260);if(!taken.fire){taken.fire=1;await g.shot('74-tir');}await page.keyboard.up('r');}
+      else await g.pause(90);
+    }
+    await page.locator('[data-duel-note]').waitFor();await g.pause(250);await g.shot('75-victoire');
+    console.log(JSON.stringify(last));
+    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.star.duels'))),gear=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')));
+    assert.equal(saved?.wins.length,1);assert.equal(gear.bag.metal,2);
+    await g.context.close();
+  },
+  async dueltactile(){
+    const g=await open('dueltactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(40000);
+    await page.evaluate(()=>window.speeStar({rank:1,third:true}));await page.evaluate(()=>window.speeMount());
+    await page.waitForFunction(()=>document.querySelector('[data-duel-foe]')||[...document.querySelectorAll('button')].some(b=>b.textContent==='Reprendre'));
+    const resume=page.getByRole('button',{name:'Reprendre',exact:true});if(await resume.count())await resume.click();
+    await page.locator('[data-duel-action=challenge]').waitFor();await g.pause(200);await g.shot('76-defi-390');
+    await page.locator('[data-duel-action=challenge]').tap();await page.locator('[data-duel-mode]').waitFor({state:'attached'});await g.pause(400);await g.shot('77-duel-390');
+    await page.locator('[data-duel-action=flee]').tap();await page.locator('[data-duel-mode]').waitFor({state:'detached'});
+    await g.context.close();
+  },
   async defaite(){
     const g=await open('defaite');
     await g.start({...home,animals:[{niche:'alpha',distance:7,bearing:0,heading:Math.PI}],hunt:{health:30},surveyed:['alpha']});
