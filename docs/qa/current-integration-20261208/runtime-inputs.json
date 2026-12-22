@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9598,
-  "bytes": 3647586889,
+  "files": 9599,
+  "bytes": 3647618868,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -2310,8 +2310,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 782973,
-      "sha256": "15dee7333389c6adc70637922f9322cfada2dde43eeec8625d966502989e085a"
+      "bytes": 783499,
+      "sha256": "5ebc3644f5766902bf60ae39a6ccba305abcca614ecaf9614b637d152774fcba"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -2720,8 +2720,8 @@
     },
     {
       "path": "app/game/HomeworldHub.tsx",
-      "bytes": 255807,
-      "sha256": "6c97c30c6971021d4aa8806e6fa9b9bf0e85c4f254530eabe25cd5305f88bf93"
+      "bytes": 256358,
+      "sha256": "9e5b7be67a28ff8ca2f69847b11693dfd6c3095a8504cd637942d29c6c0d08ba"
     },
     {
       "path": "app/game/HomeworldHuntDiscoveryPanelV243.module.css",
@@ -3210,8 +3210,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1268633,
-      "sha256": "1153c85c0a529fbc8bea7de745fed5383d19a3777c4861467778081652b6a209"
+      "bytes": 1268680,
+      "sha256": "51757d2d22774aa81d50fbff002b940f9cc8f2d4023202a230fad5b22a22b682"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -4710,8 +4710,8 @@
     },
     {
       "path": "app/game/ShipBoardingNativeHudV13.tsx",
-      "bytes": 17464,
-      "sha256": "54ce39f70f58f512a64f23e0b7eb5dc4549f2d2f4269f22dd9208eb44bb1b208"
+      "bytes": 18681,
+      "sha256": "7d6da7b767d75aac775ddd919c7aa77bffbf5a550b4c4dd809f89642a1f594c9"
     },
     {
       "path": "app/game/ShipBoardingV1.module.css",
@@ -4720,8 +4720,8 @@
     },
     {
       "path": "app/game/ShipBoardingV1.tsx",
-      "bytes": 48806,
-      "sha256": "e02267acade554800d916bde44dc41f188bbdb83b1baf2951b83b3ae2e40846b"
+      "bytes": 50128,
+      "sha256": "d0f947168d538afdb6698751e5ea696d788e8195aead58c4b5286a4e437016f8"
     },
     {
       "path": "app/game/ShipFlightDrillV87.module.css",
@@ -4945,8 +4945,8 @@
     },
     {
       "path": "app/game/SpaceRoutesPanelV159.tsx",
-      "bytes": 29155,
-      "sha256": "d839e5581c33a1af35a516ffa65075e1471cf273d2556b9a904c039b9cca84b8"
+      "bytes": 29832,
+      "sha256": "b33858103312439521b7d362ea54d228b10248960afd3d581de7c0830f591527"
     },
     {
       "path": "app/game/SpaceStationPortV6.module.css",
@@ -10805,8 +10805,8 @@
     },
     {
       "path": "app/game/shipBoardingArtV16.ts",
-      "bytes": 12249,
-      "sha256": "536374f5c93f0707a29587bd23f9c724a74b43e39abd0a47217fca14554c03f0"
+      "bytes": 13251,
+      "sha256": "96064a405332edac6f58c82607a2d9865f9069c00bdbc858e3655d9ef37c6a06"
     },
     {
       "path": "app/game/shipBoardingArtV17.ts",
@@ -17470,8 +17470,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingCampaignSettlementV15.ts",
-      "bytes": 13388,
-      "sha256": "9f51390e0b3a8891f1b01314c28704df4c28202404c4fb111aac5ec3777e9143"
+      "bytes": 14814,
+      "sha256": "c62c8e431ee20ec891ee0ce3995d18354ab1e3bf9bad57169f7c35fcfb16d13c"
     },
     {
       "path": "app/game/systems/shipBoardingCaptiveNavigationV11.ts",
@@ -17482,6 +17482,11 @@
       "path": "app/game/systems/shipBoardingCaptivesV10.ts",
       "bytes": 18218,
       "sha256": "c7ec3a77d88fd2392cc68a63ac72b29cd7dd5747c4804a45091c2190081e7e26"
+    },
+    {
+      "path": "app/game/systems/shipBoardingCargoLogV19.ts",
+      "bytes": 5710,
+      "sha256": "bc20d6aa9be16ae28e8d0d59b9e5eb0f90e19c11c14d4d907ffb8ecdb03ad44a"
     },
     {
       "path": "app/game/systems/shipBoardingContinuityV12.ts",
@@ -17530,8 +17535,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingJournalV2.ts",
-      "bytes": 11227,
-      "sha256": "ac539259a2b08220956a8294e21246f348e94187848444e7cc1f19b066b03776"
+      "bytes": 13079,
+      "sha256": "b44c416ec5fe5465680501763436e859822dc2c8621a2aa7b41f85b3fac2e931"
     },
     {
       "path": "app/game/systems/shipBoardingLayoutV14.ts",
@@ -17540,23 +17545,23 @@
     },
     {
       "path": "app/game/systems/shipBoardingNativeResumeV13.ts",
-      "bytes": 25150,
-      "sha256": "9320f8bb141ca7136d86a153f231d7d659a7cb3b6b67a7dfa4ee604126304943"
+      "bytes": 25437,
+      "sha256": "cc6af5f890ba65f89933c53a253985115be586f458633151da2288ba880f5075"
     },
     {
       "path": "app/game/systems/shipBoardingNativeResumeV14.ts",
-      "bytes": 65327,
-      "sha256": "61fde72422d802c7445abe3029dca13960de01bd49896c58cfda69a8c7f867e3"
+      "bytes": 65562,
+      "sha256": "5877d2a16bbed77048c81003aac5d3be8770658a06bb8509f7e7bde92fe02bda"
     },
     {
       "path": "app/game/systems/shipBoardingNativeSessionV13.ts",
-      "bytes": 14238,
-      "sha256": "e373acab6c7bdcf17c3fd366b66be506aa31362ccb2839160b80786db25534f3"
+      "bytes": 14773,
+      "sha256": "6c52f5ab652740dfffd588abef689666bd4a13e472fa226f4ab5db18674355e2"
     },
     {
       "path": "app/game/systems/shipBoardingNativeSystemsV13.ts",
-      "bytes": 9557,
-      "sha256": "8e3d2c65badd5a0225496a85b49d70c71270f1bb4246575f87b61ea2706e0170"
+      "bytes": 9765,
+      "sha256": "543f32f6c4b94d38c3a72645c6c82e6f4300edf27d81cb6d5d754a3e5f573d83"
     },
     {
       "path": "app/game/systems/shipBoardingProtectionV17.ts",
@@ -17565,13 +17570,13 @@
     },
     {
       "path": "app/game/systems/shipBoardingResolutionV2.ts",
-      "bytes": 52668,
-      "sha256": "2ced371e3ba98d27d69636c778e3c509e6b11ce33ed1f9cadd6c8307edc53a12"
+      "bytes": 53229,
+      "sha256": "8414e44d01297f26af69bf08bf1a88bf1e932ba453444a553caffe2aca397305"
     },
     {
       "path": "app/game/systems/shipBoardingResumeShapeV13.ts",
-      "bytes": 25965,
-      "sha256": "375eecc4ff4ff4e2d70ee2bcca8cefdf7b54bd6631d77c35d217ae6fbbc5fd11"
+      "bytes": 27248,
+      "sha256": "52af9aeff235abcb902d7c0e3184d99e4be4887e5617280d09c0bb7ebcb1bfe1"
     },
     {
       "path": "app/game/systems/shipBoardingResumeV4.ts",
@@ -17590,8 +17595,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingV1.ts",
-      "bytes": 38412,
-      "sha256": "d1487f5d725d42f8da5db03746d24418879eb62591639b791f63afe60a9e0dec"
+      "bytes": 38570,
+      "sha256": "3d6c268311b3c40853def55710986efa4fca6fc50afc2d3e4ef0125470e8b975"
     },
     {
       "path": "app/game/systems/shipCampaignOperationsV87.ts",
@@ -17775,8 +17780,8 @@
     },
     {
       "path": "app/game/systems/spaceRescuePresenceR1EF.ts",
-      "bytes": 8714,
-      "sha256": "04571aa3bbe479efb7c94df5d92b2e86bb3ef208eabb8a269116d3afdd43e4bd"
+      "bytes": 9168,
+      "sha256": "1a8efe6202e17b59d6fda3aca34d0f62df51900c4a832f45a8916c8b07a6dffc"
     },
     {
       "path": "app/game/systems/spaceRescueRecoveryPresenceR1EH.ts",
@@ -17805,8 +17810,8 @@
     },
     {
       "path": "app/game/systems/spaceRescueTransportContinuityR1EG.ts",
-      "bytes": 3688,
-      "sha256": "0aad1bdb6e627226241dd42cf5095971b41c6a03596fd868e8341bcffff40337"
+      "bytes": 3810,
+      "sha256": "664dd6609e7b7baa820fababcbddb8eb8bdc3d87c5afd8c07267defcec1c6b6f"
     },
     {
       "path": "app/game/systems/spaceRescueTransportR1EG.ts",
@@ -17830,8 +17835,8 @@
     },
     {
       "path": "app/game/systems/spaceRoutesV159.ts",
-      "bytes": 100647,
-      "sha256": "e373fc983244a784b2bb0b210903762691e3527ac7b8818bab614a7489c04a87"
+      "bytes": 101239,
+      "sha256": "6fd3d131e3518a0af6bed5df0bceb39870b784f9ce3e6b5e5108bb1efac338aa"
     },
     {
       "path": "app/game/systems/spaceStationOpsV3.ts",
@@ -47620,13 +47625,13 @@
     },
     {
       "path": "tests/ship-boarding-campaign-settlement-v15.test.mjs",
-      "bytes": 26867,
-      "sha256": "0b2837daadc0162e3a0418953d5e2c444d066c6e19466b5fc33ac0103893f2c7"
+      "bytes": 38174,
+      "sha256": "4b44313c4b10f8cf776b5968e7ce113a99369ab31c5d567ab9e288467290fa24"
     },
     {
       "path": "tests/ship-boarding-native-hud-v13.test.mjs",
-      "bytes": 7186,
-      "sha256": "c04c9d20d75690a5b10d2fb4ec14309ace406931ef756cdb6e79d55af9b13a25"
+      "bytes": 9093,
+      "sha256": "b2219361259e1cb915cbe034ea157d1a0f1289d61dc5a6cdc0cd0e42a37130c5"
     },
     {
       "path": "tests/ship-boarding-native-resume-v13.test.mjs",
