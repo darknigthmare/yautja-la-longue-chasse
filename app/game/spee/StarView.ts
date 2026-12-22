@@ -213,10 +213,10 @@ export class StarView{
       this.objects.push({id:b.id,model});this.local.add(model);
     }
     for(const ship of f.contacts){
-      const shape=contactModel(ship);this.contacts.push(shape);this.local.add(shape.root);
+      const shape=contactModel(ship);this.contacts.push(shape);this.local.add(shape.root,...shape.pods??[]);
     }
   }
-  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight,duel?:DuelScene){
+  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight,duel?:DuelScene,hull=''){
     const {system:s,relative}=starScene(f);
     // Chart validation may have evicted and regenerated an identical system.
     if(this.active?.id!==s.id)this.system(s,f);
@@ -275,17 +275,25 @@ export class StarView{
       }else model.rotation.y=f.time*.027;
     }
     f.contacts.forEach((ship,i)=>{
-      const {root,lamp}=this.contacts[i];
+      const {root,lamp,pods}=this.contacts[i];
       root.position.copy(ship.position).sub(eye);
       root.visible=root.position.length()<60000;
+      // A pod leaves the belly, turns its nose to the world and falls until it is lost to the eye.
+      pods?.forEach((pod,k)=>{
+        const t=(f.time/46+k/pods.length)%1,down=vec().copy(ship.position).normalize().negate();
+        pod.visible=root.visible;
+        pod.position.copy(root.position).addScaledVector(down,30+2600*t*t);
+        pod.lookAt(pod.position.clone().sub(down));
+      });
       if(root.visible){
         root.lookAt(root.position.clone().sub(ship.velocity));
         lamp.material.color.setHex(ship.state==='yield'?0xff7048:0x92fbff);
-        lamp.scale.setScalar(ship.state==='yield'?1.9:1);
+        // Seen from afar a 33 m hull is a point: its lamp keeps a constant size on the glass.
+        lamp.scale.setScalar(Math.max(1,root.position.length()/420)*(ship.state==='yield'?1.9:1)/root.scale.x);
       }
     });
     renderer.clearDepth();renderer.render(this.local,cam);
-    if(duel)(this.duels??=new StarDuelView()).render(renderer,cam,eye,f,duel,u.sunA.value);
+    if(duel)(this.duels??=new StarDuelView()).render(renderer,cam,eye,f,duel,u.sunA.value,hull);
     else if(this.duels){this.duels.dispose();this.duels=undefined;}
   }
   dispose(){

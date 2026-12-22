@@ -310,7 +310,7 @@ export class SpaceView {
       this.key.position.set(-5,4,9);this.key.intensity=2.1;
       if(stellar){
         const sky=this.stars??=new StarView(orbit.bayMaps.noise);
-        sky.render(renderer,c,stellar,duel);
+        sky.render(renderer,c,stellar,duel,(this.world.hull??CLASSIC_HULL).id);
         this.key.position.copy(sky.sunlight);
         this.solarKey.position.copy(sky.sunlight);
         this.solarKey.intensity=2.1;

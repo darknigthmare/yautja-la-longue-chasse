@@ -1,6 +1,6 @@
 import {cross, dot, norm, sub} from './starCatalog';
 import {
-  DUEL_KEY, banishedAt, beaten, canChallenge, duelRank, duelTuning, exposed, newDuelRegister, readDuelRegister, startDuel, stepDuel,
+  DUEL_KEY, banishedAt, beaten, canChallenge, duelRank, duelTuning, exposed, foeShip, holds, newDuelRegister, readDuelRegister, startDuel, stepDuel, wonLaunchers,
   type Banished, type DuelCue, type DuelInput, type DuelRegister, type StarDuel,
 } from './starDuel';
 import type {StarFlight} from './starflight';
@@ -48,7 +48,7 @@ export class StarDuelSession {
   private say(text: string, tone: Notice['tone'], seconds = 3) { this.notice = {text, tone, until: this.time + seconds}; }
 
   challenge(f: StarFlight) {
-    const foe = this.waiting(f), duel = foe && startDuel(f, foe);
+    const foe = this.waiting(f), duel = foe && startDuel(f, foe, wonLaunchers(this.register));
     if (!duel) return false;
     this.duel = duel; this.flashes = []; this.cues.push({type: 'tell'});
     f.warning = '';
@@ -66,8 +66,14 @@ export class StarDuelSession {
     }
     const cues = stepDuel(d, f, input, dt);
     let won = null;
+    const had = wonLaunchers(this.register);
     for (const c of cues) switch (c.type) {
       case 'hit': case 'hurt': this.flashes.push({kind: c.type, at: c.at, time: this.time}); break;
+      case 'held':
+        if (c.who === 'foe') this.say(c.kind === 'net' ? 'Filet refermé · Frappez' : 'Harpon planté · Il traîne le câble', 'good', 2);
+        else this.say(c.kind === 'net' ? 'Moteurs pris dans le filet' : 'Harponné · Frappez-le pour rompre le câble', 'warn', 2.6);
+        break;
+      case 'freed': this.say('Câble rompu', 'good', 2); break;
       case 'broken': this.say('Attaque rompue · Frappez', 'good', 2); break;
       case 'hot': this.say('Canon en surchauffe', 'warn', 2); break;
       case 'shield': this.say('Bouclier tombé', 'warn'); break;
@@ -75,7 +81,8 @@ export class StarDuelSession {
       case 'won':
         this.flashes.push({kind: 'wreck', at: c.at, time: this.time});
         if (!this.locked) this.register = {version: 1, wins: [...this.register.wins, {system: d.foe.system, body: d.foe.body, jd}]};
-        this.say(d.foe.name + ' est tombé', 'good', AFTER); won = duelRank(d.foe).salvage; break;
+        this.say(d.foe.name + ' est tombé', 'good', AFTER); won = duelRank(d.foe).salvage;
+        if (!had && wonLaunchers(this.register)) this.add('Harpon et filet montés sur votre vaisseau'); break;
       case 'lost': this.say(d.foe.name + ' vous laisse dériver. Revenez.', 'warn', AFTER); break;
       case 'fled': this.say('Duel rompu', 'warn'); break;
     }
@@ -100,11 +107,13 @@ export class StarDuelSession {
     return {
       foe: null, note, warning: this.warning,
       fight: {
-        name: d.foe.name, hull: d.hull / duelRank(d.foe).hull, mode: d.mode, seen, range: norm(delta),
+        name: d.foe.name, ship: foeShip(d.foe), sends: d.sends, hull: d.hull / duelRank(d.foe).hull, mode: d.mode, seen, range: norm(delta),
         // Bearing on the glass: 0 is up. The ring shows where to turn, even behind.
         turn: Math.atan2(across, over), off: Math.acos(Math.max(-1, Math.min(1, along / (norm(delta) || 1)))),
         shield: p.shield / duelTuning.pilot.shield, own: p.hull / duelTuning.pilot.hull, heat: p.heat / 100, jammed: p.jammed,
         sweep: Math.max(0, p.nextSweep - d.time),
+        specials: d.armed ? {harpoon: Math.max(0, d.ready.harpoon - d.time), net: Math.max(0, d.ready.net - d.time)} : null,
+        caught: holds(d, 'pilot', 'net') ? 'net' as const : holds(d, 'pilot', 'harpoon') ? 'harpoon' as const : null,
       },
     };
   }

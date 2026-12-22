@@ -47,7 +47,7 @@
         {"titre": "Retrait du masque", "etat": "reste"},
         {"titre": "Vol entre les mondes : visée, hyperespace, balayage", "etat": "fait"},
         {"titre": "Montures apprivoisées", "etat": "fait"},
-        {"titre": "Vaisseaux et leurs armes, fidélité 1:1", "etat": "reste"},
+        {"titre": "Vaisseaux et leurs armes, fidélité 1:1", "etat": "fait"},
         {"titre": "Anomalies, ceintures et épaves dans l’espace", "etat": "reste"},
         {"titre": "Blessures localisées", "etat": "reste"},
         {"titre": "Dégâts et réparation du vaisseau", "etat": "reste"},

@@ -4,6 +4,7 @@ import * as T from 'three';
 import {WELL_Z} from './planetFrame';
 import type { FlagshipHullSpec } from '../systems/flagshipHulls';
 import { buildFlagshipShip } from './flagshipShip';
+import { openFlightParts } from './flagshipFlight';
 import { Panels } from './Panels';
 export { Panels };
 
@@ -228,10 +229,13 @@ export class FlightPose {
 }
 
 export function setShipFlying(ship: T.Group, flying: boolean, hatchOpen = false, cruise = true,
-  configuration=landingConfiguration(flying?26:0), rotorAngle=0) {
+  configuration:ReturnType<typeof landingConfiguration>&{z?:number}=landingConfiguration(flying?26:0), rotorAngle=0) {
   const legs=ship.getObjectByName('landing-gear')!;
   legs.visible=configuration.gear>0;
   legs.position.y=.87*(1-configuration.gear);
+  // A pose with a place along the well stays folded until the stern is past the sill.
+  const clear=configuration.z===undefined?1:T.MathUtils.smoothstep(-configuration.z,24,31);
+  openFlightParts(ship,clear*(1-configuration.gear));
   const ramp=ship.getObjectByName('boarding-ramp')!;
   ramp.visible=configuration.ramp>0;
   // Slide horizontally out of its cassette before lowering the free end.

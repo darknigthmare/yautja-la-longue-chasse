@@ -4,6 +4,7 @@ import type { FlagshipHullSpec } from '../systems/flagshipHulls';
 import { Panels } from './Panels';
 import { patch, plating, type Surface } from './flagshipPlates';
 import { blades, claws, prongs, outriggers } from './flagshipWings';
+import { cannons, crest, folds, shoulderRing } from './flagshipFlight';
 
 const { lerp } = T.MathUtils;
 const { min, max, sin, cos, PI } = Math;
@@ -24,14 +25,17 @@ export function hullFrame(spec: FlagshipHullSpec) {
     scarab ? .114 : wolf ? .13 : .032);
   const gray = alloy.r * .26 + alloy.g * .57 + alloy.b * .17;
   alloy.lerp(new T.Color(gray, gray, gray), fork ? .64 : .32);
+  // The 1987 hull is pale blue grey on screen, the 1719 one almost black bronze.
+  if (classic) alloy.setHex(0x8a97a3);
+  if (scarab) alloy.multiplyScalar(.52);
   const colors = {
     hull: tint('hull').getHex(), plate: tint('plate').getHex(), trim: tint('trim').getHex(),
-    glow: tint('glow').getHex(), thruster: tint('thruster').getHex(),
+    glow: tint('glow').getHex(), thruster: classic ? 0xffc27a : tint('thruster').getHex(),
     recess: tint('hull').multiplyScalar(.21).getHex(),
     iron: tint('hull').lerp(alloy, .24).multiplyScalar(.68).getHex(),
     alloy: alloy.getHex(), dark: alloy.clone().multiplyScalar(.55).getHex(),
-    edge: alloy.clone().lerp(tint('trim'), scarab ? .464 : .26).getHex(),
-    plasma: tint('thruster').multiply(new T.Color(fork ? 0xff8737 : 0x559fff)).getHex(),
+    edge: alloy.clone().lerp(classic ? new T.Color(0xdfe5e6) : tint('trim'), scarab ? .2 : .26).getHex(),
+    plasma: tint('thruster').multiply(new T.Color(fork ? 0xff8737 : classic ? 0xff7a2c : 0x559fff)).getHex(),
   };
   function at(z: number) {
     let i = 1;
@@ -56,7 +60,7 @@ type Station = [number, number, number, number, number];
 function body(f: HullFrame) {
   const { bow, glass, end, classic, wolf, scarab } = f;
   const keys: Station[] = classic ? [
-    [bow, .036, 1.8, 1.83, 1.77], [-5.6, .66, 1.84, 2.19, 1.48], [glass, .99, 1.87, 2.47, 1.15],
+    [bow, .17, 1.78, 1.9, 1.64], [-6.3, .43, 1.8, 2.04, 1.53], [-5.6, .66, 1.84, 2.19, 1.48], [glass, .99, 1.87, 2.47, 1.15],
     [-3.57, 1.22, 1.92, 2.88, .99], [-2, 1.51, 1.96, 3.07, .77], [.12, 1.71, 2, 3.09, .56],
     [2.1, 1.72, 1.97, 2.93, .55], [3.47, 1.86, 1.94, 2.68, .72], [end, 1.72, 1.92, 2.52, .95],
   ] : wolf ? [
@@ -73,7 +77,7 @@ function body(f: HullFrame) {
     [5, 1.47, 2.43, 3.97, .73], [end, 1.28, 2.42, 3.73, 1.01],
   ];
   const start = keys[0][0], lip = f.fork ? keys[1][0] : glass;
-  const lintel = keys[scarab || f.fork ? 2 : 3][0];
+  const lintel = keys[scarab || f.fork ? 2 : classic ? 4 : 3][0];
   function section(z: number) {
     let i = 1;
     while (i < keys.length - 1 && keys[i][0] < z) i++;
@@ -179,7 +183,10 @@ function airframe(b: Panels, cap: Panels, s: number, f: HullFrame, shape: Body) 
   // Plaques décalées : le bord arrière recouvre le bord avant de la suivante.
   const joints = fork ? [lintel, .78, 2.22, 4.5, end] : wolf ? [lip, -1.21, .17, 1.54, end]
     : scarab ? [lip, -2.04, .07, 2.66, end] : [lip, -2.67, -1.07, .48, 1.79, 2.98, end];
-  for (let i = 1; i < joints.length; i++) {
+  if (f.classic) {
+    folds(b, cap, s, f, surface, lip - .1, lintel, end);
+    shoulderRing(b, s, f);
+  } else for (let i = 1; i < joints.length; i++) {
     fixed.tile(scarab ? c.edge : c.alloy, 4, 3, scarab ? .142 : .106, (u, v, h) => {
       const sweep = (wolf ? .42 : .61) * (v - .44 + .15 * sin(PI * v));
       const z = lerp(joints[i - 1] + (i === 1 ? 0 : sweep), joints[i] + (i === joints.length - 1 ? 0 : sweep + .051), u);
@@ -217,14 +224,7 @@ function spine(cap: Panels, s: number, f: HullFrame, shape: Body) {
     sheet(c.edge, 1, 6, (u, v) => arch((i + .69 + .073 * u) / 17, v, .135));
     sheet(c.recess, 1, 6, (u, v) => arch((i + .87 + .11 * u) / 17, v, .12));
   }
-  for (let i = 0; i < 5; i++) {
-    tile(c.alloy, 4, 4, .104, (u, v, h) => {
-      const t = (i + u) / 5;
-      const z = lerp(from, end, t) + .32 * (v - .35) * sin(PI * t);
-      const inside = .084 + .15 * sin(PI * t);
-      return surface(z, lerp(inside, .6, v), h);
-    });
-  }
+  crest(cap, s, f);
 }
 
 function backplate(cap: Panels, s: number, f: HullFrame, shape: Body) {
@@ -300,6 +300,7 @@ function elytra(cap: Panels, b: Panels, s: number, f: HullFrame, shape: Body) {
 export function buildShell(b: Panels, f: HullFrame, caps: Panels[]) {
   const shape = body(f), { surface, lip, lintel } = shape;
   const panes: T.BufferGeometry[] = [];
+  cannons(b, f);
   for (const [i, s] of sides.entries()) {
     const cap = f.fork ? b : caps[f.scarab ? 0 : i];
     airframe(b, cap, s, f, shape);

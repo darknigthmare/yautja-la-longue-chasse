@@ -172,7 +172,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
   const labels={docked:'À quai',coast:'Vol libre',jump:'Hypersaut',boost:'Hyperespace',transit:returning?flight.origin?'Retour · '+starSystem(flight.origin.systemId)?.starName:'Retour solaire':'Transit',brake:'Freinage'};
   const action=(id:StarAction|'scan'|'job'|'abandon',key:string,label:string,disabled=false)=>
     <button disabled={disabled} data-star-action={id} onClick={e=>{game.stellar(id);e.currentTarget.blur();}}>{key&&<kbd>{key}</kbd>}{label}</button>;
-  const duel=f.duel&&<StarDuelHud duel={f.duel} challenge={()=>game.challenge()} flee={()=>game.stellar('boost')} sweep={()=>game.stellar('scan')} fire={down=>game.inputs.hold('KeyR',down)}/>;
+  const duel=f.duel&&<StarDuelHud duel={f.duel} challenge={()=>game.challenge()} flee={()=>game.stellar('boost')} sweep={()=>game.stellar('scan')} fire={down=>game.inputs.hold('KeyR',down)} launch={kind=>game.launch(kind)}/>;
   // A duel leaves the glass to its own instruments.
   if(fight)return <>{duel}{pad}</>;
   return <>

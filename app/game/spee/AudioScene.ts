@@ -51,6 +51,8 @@ const cues: Partial<Record<Phase, SceneAudioSound>> = {
 export const swingSound = (m: Pick<MainWeapon, 'id' | 'style' | 'glow'>): SceneAudioSound =>
   m.id === 'shock-gauntlet' ? hunt.shock : m.glow ? {...swings[m.style], tones: [...swings[m.style].tones ?? [], ...hum]} : swings[m.style];
 // Effort, metal and beasts of the hunt on foot. Pitch falls with body weight.
+/** Steel dart, then the cable that runs off its drum. */
+const harpoonSound = { tones: [tone(310, 70, .2, .07)], noises: [noise(3800, 500, .16, .2), noise(1400, 2600, .7, .06)] };
 const hunt = {
   blade: { tones: [tone(1900, 640, .12, .02)], noises: [noise(3400, 900, .17, .13)] },
   heavy: { tones: [tone(620, 120, .3, .05)], noises: [noise(2100, 320, .34, .2)] },
@@ -251,7 +253,9 @@ export class AudioScene {
   duel(cues: readonly DuelCue[]) {
     if (this.disposed || this.context?.state !== 'running') return;
     for (const c of cues) switch (c.type) {
-      case 'shot': this.cue(c.from === 'pilot' ? this.movement : this.surroundings, hunt.plasma); break;
+      case 'shot': this.cue(c.from === 'pilot' ? this.movement : this.surroundings, c.kind === 'plasma' ? hunt.plasma : c.kind === 'net' ? hunt.toss : harpoonSound); break;
+      case 'held': this.cue(c.who === 'pilot' ? this.alert : this.surroundings, c.kind === 'net' ? nettedSound : hunt.jaws); break;
+      case 'freed': this.cue(this.surroundings, hunt.loose); break;
       case 'tell': this.cue(this.alert, hunt.tell); break;
       case 'veil': this.cue(this.surroundings, status(false)); break;
       case 'hit': this.cue(this.feedback, c.weak ? hunt.weak : hunt.wound); break;

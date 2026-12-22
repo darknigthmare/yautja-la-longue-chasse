@@ -8,9 +8,15 @@ import type {Vec3} from './solar';
  * only a victory is, by the session. The banished hunter never attacks first. */
 export type DuelMode = 'stalk' | 'tell' | 'volley' | 'recover';
 export type Banished = {system: string; body: string; name: string; rank: number};
-export type Bolt = {from: 'pilot' | 'foe'; position: Vec3; velocity: Vec3; left: number};
+/** The harpoon and the net exist on one ship only. `barrel` is the side that fired. */
+export type BoltKind = 'plasma' | 'harpoon' | 'net';
+export type DuelSpecial = Exclude<BoltKind, 'plasma'>;
+export type Bolt = {from: 'pilot' | 'foe'; kind: BoltKind; barrel: 1 | -1; position: Vec3; velocity: Vec3; left: number};
+export type FoeShip = 'conque' | 'carene' | 'reserve' | 'argent' | 'harponneur' | 'ecu';
 export type DuelCue =
-  | {type: 'shot'; from: 'pilot' | 'foe'}
+  | {type: 'shot'; from: 'pilot' | 'foe'; kind: BoltKind}
+  | {type: 'held'; who: 'pilot' | 'foe'; kind: DuelSpecial}
+  | {type: 'freed'}
   | {type: 'tell' | 'veil' | 'broken' | 'hot' | 'shield'}
   | {type: 'sweep'; found: boolean}
   | {type: 'hit'; weak: boolean; at: Vec3}
@@ -21,12 +27,23 @@ export type StarDuel = {
   mode: DuelMode; until: number; shots: number; nextShot: number; struck: number;
   position: Vec3; velocity: Vec3; hull: number; revealed: number;
   pilot: {shield: number; hull: number; heat: number; jammed: boolean; hurtAt: number; nextShot: number; nextSweep: number};
+  /** Harpoon and net of the pilot, when a wreck gave them. */
+  armed: boolean; ready: Record<DuelSpecial, number>;
+  /** What the foe will send after its warning. */
+  sends: BoltKind; barrel: 1 | -1;
+  /** Cable or mesh around each ship, until that time. `drift` is the last course of a netted pilot. */
+  held: {foe: Record<DuelSpecial, number>; pilot: Record<DuelSpecial, number>; drift: Vec3; hits: number};
   bolts: Bolt[]; over: 'won' | 'lost' | 'fled' | null;
 };
-export type DuelInput = {fire: boolean; sweep?: boolean};
+export type DuelInput = {fire: boolean; sweep?: boolean; harpoon?: boolean; net?: boolean; flee?: boolean};
 const {pilot, gun, sweep, foe: craft} = data;
 export const duelRank = (f: Banished) => data.ranks[f.rank];
 export const duelTuning = data;
+/** The ship of a banished hunter never changes. */
+export const foeShip = (f: Banished) => data.ships[seedOf(f.system + '/' + f.body + '/coque') % data.ships.length] as FoeShip;
+/** A wreck of the armed ship leaves its two launchers to the winner. */
+export const wonLaunchers = (r: DuelRegister) => r.wins.some(w => { const f = banishedAt(w.system, w.body); return !!f && foeShip(f) === data.armedShip; });
+export const holds = (d: StarDuel, who: 'foe' | 'pilot', kind: DuelSpecial) => d.time < d.held[who][kind];
 
 const roost = (kind: string) => kind !== 'station';
 /** Fixed by the catalogue: each system hides at least one, and never at a station. */
@@ -45,7 +62,7 @@ export const canChallenge = (f: StarFlight) => !f.leg && (f.mode === 'coast' || 
 function chance(d: StarDuel) { return spatialHash(++d.roll, d.foe.rank, 7, seedOf(d.foe.system + d.foe.body)); }
 const side = (axis: Vec3) => unit(cross(Math.abs(axis.y) > .9 ? V(1) : V(0, 1), axis));
 
-export function startDuel(f: StarFlight, foe: Banished): StarDuel | null {
+export function startDuel(f: StarFlight, foe: Banished, armed = false): StarDuel | null {
   if (!canChallenge(f) || f.anchor !== foe.body || f.systemId !== foe.system) return null;
   // Ahead and to the side, so that the first look finds it without a chase.
   const right = cross(f.forward, f.up);
@@ -53,6 +70,8 @@ export function startDuel(f: StarFlight, foe: Banished): StarDuel | null {
     foe, anchor: f.anchor, time: 0, roll: 0, mode: 'stalk', until: 3.2, shots: 0, nextShot: 0, struck: 0,
     position: add(add(f.position, f.forward, craft.spawnM), right, 210), velocity: f.velocity, hull: duelRank(foe).hull, revealed: 2.6,
     pilot: {shield: pilot.shield, hull: pilot.hull, heat: 0, jammed: false, hurtAt: -9, nextShot: 0, nextSweep: 0}, bolts: [], over: null,
+    armed, ready: {harpoon: 0, net: 0}, sends: 'plasma', barrel: 1,
+    held: {foe: {harpoon: 0, net: 0}, pilot: {harpoon: 0, net: 0}, drift: V(), hits: 0},
   };
   if (f.mode === 'brake') f.mode = 'coast';
   clear(d, f);
@@ -69,7 +88,8 @@ function clear(d: StarDuel, f: StarFlight) {
   d.velocity = add(d.velocity, out, -Math.min(0, dot(d.velocity, out)));
 }
 
-export const exposed = (d: StarDuel) => d.mode !== 'stalk' || d.time < d.revealed;
+/** A cable or a mesh shorts the veil. */
+export const exposed = (d: StarDuel) => d.mode !== 'stalk' || d.time < d.revealed || holds(d, 'foe', 'harpoon') || holds(d, 'foe', 'net');
 /** Direction that meets a target moving at a steady speed. */
 export function lead(from: Vec3, to: Vec3, relative: Vec3, speed: number) {
   const p = sub(to, from), a = dot(relative, relative) - speed * speed, b = 2 * dot(p, relative), c = dot(p, p);
@@ -85,23 +105,28 @@ function hunt(d: StarDuel, f: StarFlight, dt: number, cues: DuelCue[]) {
   const flow = add(mul(tangent, Math.cos(turn)), lift, Math.sin(turn));
   const inward = clamp((range - r.orbitM) / 160, -1, 1);
   const pace = d.mode === 'recover' ? .5 : d.mode === 'stalk' ? 1 : .72;
+  const bound = (holds(d, 'foe', 'harpoon') ? data.harpoon.drag : 1) * (holds(d, 'foe', 'net') ? .1 : 1);
   const chase = 1 + Math.max(0, range - r.orbitM * 1.6) / 300;
-  const goal = add(f.velocity, unit(add(flow, out, -inward * 1.5)), r.speed * pace * chase);
+  const goal = add(f.velocity, unit(add(flow, out, -inward * 1.5)), r.speed * pace * chase * bound);
   d.velocity = add(d.velocity, sub(goal, d.velocity), 1 - Math.exp(-dt / craft.settle));
   d.position = add(d.position, d.velocity, dt);
   if (d.mode === 'volley' && d.time >= d.nextShot) {
     // Fires where the pilot will be if nothing changes: a hard burn aside is enough.
-    const aim = lead(d.position, f.position, sub(f.velocity, d.velocity), craft.bolt);
-    d.bolts.push({from: 'foe', position: add(d.position, aim, 40), velocity: add(d.velocity, aim, craft.bolt), left: craft.life});
-    cues.push({type: 'shot', from: 'foe'});
+    const kind = d.sends, speed = kind === 'plasma' ? craft.bolt : data[kind].foeSpeed;
+    const aim = lead(d.position, f.position, sub(f.velocity, d.velocity), speed);
+    d.barrel = d.barrel > 0 ? -1 : 1;
+    d.bolts.push({from: 'foe', kind, barrel: d.barrel, position: add(d.position, aim, 40), velocity: add(d.velocity, aim, speed), left: craft.life});
+    cues.push({type: 'shot', from: 'foe', kind});
     d.nextShot += r.gap;
     if (!--d.shots) { d.mode = 'recover'; d.until = d.time + r.recover; }
   }
   if (d.time < d.until || d.mode === 'volley') return;
   if (d.mode === 'stalk') {
+    // Bolts, harpoon, bolts, net: the armed ship always keeps this order.
+    d.sends = foeShip(d.foe) === data.armedShip ? (['plasma', 'harpoon', 'plasma', 'net'] as const)[d.roll % 4] : 'plasma';
     d.mode = 'tell'; d.until = d.time + r.tell; d.struck = 0; cues.push({type: 'tell'});
   } else if (d.mode === 'tell') {
-    d.mode = 'volley'; d.shots = r.shots; d.nextShot = d.time;
+    d.mode = 'volley'; d.shots = d.sends === 'plasma' ? r.shots : 1; d.nextShot = d.time;
   } else {
     d.mode = 'stalk'; d.until = d.time + r.stalk[0] + (r.stalk[1] - r.stalk[0]) * chance(d); cues.push({type: 'veil'});
   }
@@ -113,13 +138,23 @@ function shoot(d: StarDuel, f: StarFlight, cues: DuelCue[]) {
   p.nextShot = d.time + gun.cooldown;
   p.heat += gun.heat;
   if (p.heat >= 100) { p.heat = 100; p.jammed = true; cues.push({type: 'hot'}); }
+  launch(d, f, 'plasma', gun.speed, gun.life, cues);
+}
+/** The two cannons fire in turn. The aim closes on a foe that can be seen near the nose. */
+function launch(d: StarDuel, f: StarFlight, kind: BoltKind, speed: number, left: number, cues: DuelCue[]) {
   let aim = f.forward;
   if (exposed(d)) {
-    const best = lead(f.position, d.position, sub(d.velocity, f.velocity), gun.speed);
+    const best = lead(f.position, d.position, sub(d.velocity, f.velocity), speed);
     if (dot(best, aim) >= Math.cos(gun.assistDeg * Math.PI / 180)) aim = best;
   }
-  d.bolts.push({from: 'pilot', position: add(add(f.position, aim, 34), f.up, -4), velocity: add(f.velocity, aim, gun.speed), left: gun.life});
-  cues.push({type: 'shot', from: 'pilot'});
+  d.barrel = d.barrel > 0 ? -1 : 1;
+  d.bolts.push({from: 'pilot', kind, barrel: d.barrel, position: add(add(f.position, aim, 34), f.up, -4), velocity: add(f.velocity, aim, speed), left});
+  cues.push({type: 'shot', from: 'pilot', kind});
+}
+function special(d: StarDuel, f: StarFlight, kind: DuelSpecial, cues: DuelCue[]) {
+  if (!d.armed || d.time < d.ready[kind]) return;
+  d.ready[kind] = d.time + data[kind].cooldown;
+  launch(d, f, kind, data[kind].speed, data[kind].life, cues);
 }
 
 /** Closest approach inside the step, in the frame of the target. */
@@ -132,23 +167,41 @@ function touches(b: Bolt, at: Vec3, velocity: Vec3, radius: number, dt: number) 
 function fly(d: StarDuel, f: StarFlight, dt: number, cues: DuelCue[]) {
   const r = duelRank(d.foe), p = d.pilot, kept: Bolt[] = [];
   for (const b of d.bolts) {
-    const ours = b.from === 'pilot';
+    const ours = b.from === 'pilot', kind = b.kind, extra = kind === 'plasma' ? 0 : data[kind].extra;
+    if (ours && kind !== 'plasma' && d.hull > 0 && touches(b, d.position, d.velocity, gun.radius + extra, dt)) {
+      // The barb goes through the raised plates; the mesh stops whatever was being prepared.
+      d.hull = Math.max(0, d.hull - data[kind].damage);
+      d.held.foe[kind] = d.time + data[kind].hold;
+      cues.push({type: 'hit', weak: kind === 'harpoon', at: d.position}, {type: 'held', who: 'foe', kind});
+      if (kind === 'net') {
+        const acting = d.mode === 'tell' || d.mode === 'volley';
+        d.mode = 'recover'; d.until = Math.max(acting ? 0 : d.until, d.time + data.net.hold);
+        if (acting) cues.push({type: 'broken'});
+      }
+      continue;
+    }
     if (ours && d.hull > 0 && touches(b, d.position, d.velocity, gun.radius, dt)) {
       // Its plates are up while it hunts. They drop to cool the engines after a volley.
       const weak = d.mode === 'recover';
       d.hull = Math.max(0, d.hull - gun.damage * (weak ? craft.recoverFactor : craft.guardFactor));
       d.revealed = Math.max(d.revealed, d.time + 1.4);
       cues.push({type: 'hit', weak, at: d.position});
+      // Hits on the winch free the pilot.
+      if (holds(d, 'pilot', 'harpoon') && ++d.held.hits >= data.harpoon.free) { d.held.pilot.harpoon = 0; cues.push({type: 'freed'}); }
       if (d.mode === 'tell' && ++d.struck >= craft.break) {
         d.mode = 'recover'; d.until = d.time + r.recover; cues.push({type: 'broken'});
       }
       continue;
     }
-    if (!ours && p.hull > 0 && touches(b, f.position, f.velocity, f.skiff ? pilot.radius : pilot.carrierRadius, dt)) {
-      const harm = r.damage * (f.skiff ? 1 : pilot.carrierHarm), taken = Math.min(p.shield, harm), had = p.shield > 0;
+    if (!ours && p.hull > 0 && touches(b, f.position, f.velocity, (f.skiff ? pilot.radius : pilot.carrierRadius) + extra / 2, dt)) {
+      const harm = (kind === 'plasma' ? r.damage : data[kind].foeDamage) * (f.skiff ? 1 : pilot.carrierHarm), taken = Math.min(p.shield, harm), had = p.shield > 0;
       p.shield -= taken; p.hull = Math.max(0, p.hull - (harm - taken)); p.hurtAt = d.time;
       cues.push({type: 'hurt', hull: harm > taken, at: b.position});
       if (had && !p.shield) cues.push({type: 'shield'});
+      if (kind !== 'plasma') {
+        d.held.pilot[kind] = d.time + data[kind].foeHold; d.held.hits = 0; d.held.drift = f.velocity;
+        cues.push({type: 'held', who: 'pilot', kind});
+      }
       continue;
     }
     b.position = add(b.position, b.velocity, dt); b.left -= dt;
@@ -162,13 +215,20 @@ function fly(d: StarDuel, f: StarFlight, dt: number, cues: DuelCue[]) {
 export function stepDuel(d: StarDuel, f: StarFlight, input: DuelInput, dt: number): DuelCue[] {
   const cues: DuelCue[] = [];
   if (d.over || !Number.isFinite(dt) || dt <= 0) return cues;
-  if (f.leg || f.mode === 'boost' || f.mode === 'docked' || f.anchor !== d.anchor || norm(sub(d.position, f.position)) > craft.maxM) {
+  if (input.flee || f.leg || f.mode === 'boost' || f.mode === 'docked' || f.anchor !== d.anchor || norm(sub(d.position, f.position)) > craft.maxM) {
     d.over = 'fled'; return [{type: 'fled', at: d.position}];
   }
   const p = d.pilot;
   d.time += dt;
   // Assisted flight: without thrust the ship comes to rest near the anchor.
   f.velocity = mul(f.velocity, Math.exp(-dt * pilot.settle));
+  if (holds(d, 'pilot', 'net')) {
+    // The mesh chokes the engines: the ship keeps its last course and slows.
+    d.held.drift = mul(d.held.drift, Math.exp(-dt * data.net.drift)); f.velocity = d.held.drift;
+  } else if (holds(d, 'pilot', 'harpoon')) {
+    const rope = sub(d.position, f.position);
+    if (norm(rope) > craft.clearM) f.velocity = add(f.velocity, unit(rope), data.harpoon.pull * dt);
+  }
   if (norm(f.velocity) > pilot.speed) f.velocity = mul(unit(f.velocity), pilot.speed);
   p.heat = Math.max(0, p.heat - gun.cool * dt);
   if (p.jammed && p.heat <= gun.resume) p.jammed = false;
@@ -182,6 +242,8 @@ export function stepDuel(d: StarDuel, f: StarFlight, input: DuelInput, dt: numbe
   hunt(d, f, dt, cues);
   clear(d, f);
   if (input.fire) shoot(d, f, cues);
+  if (input.harpoon) special(d, f, 'harpoon', cues);
+  if (input.net) special(d, f, 'net', cues);
   fly(d, f, dt, cues);
   if (!d.hull) { d.over = 'won'; cues.push({type: 'won', at: d.position}); }
   else if (!p.hull) {

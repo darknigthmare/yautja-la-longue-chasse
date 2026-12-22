@@ -3,6 +3,7 @@ import type { FlagshipHullSpec } from '../systems/flagshipHulls';
 import { Panels } from './Panels';
 import { patina, plating, type Surface } from './flagshipPlates';
 import { buildShell, hullFrame, type HullFrame } from './flagshipShell';
+import { flightParts } from './flagshipFlight';
 import { WELL_Z } from './planetFrame';
 
 const { PI, sin, cos } = Math;
@@ -369,6 +370,8 @@ export function buildFlagshipShip(spec: FlagshipHullSpec, recoveryBay: boolean) 
   // opaques. Les lots de cabine restent indépendants du masque extérieur.
   for (const surface of [...ship.children, canopy]) surface.userData.exterior = true;
   ship.add(landingGear(frame), boardingRamp(frame), ...drives, doors, canopy, ...seat(frame), ...belly);
+  const parts = flightParts(frame, finish);
+  if (parts) ship.add(parts);
   if (caps.length) {
     const hood = new T.Group();
     hood.name = 'boarding-hood';

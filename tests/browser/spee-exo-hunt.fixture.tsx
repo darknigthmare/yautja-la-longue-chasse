@@ -13,7 +13,7 @@ import {exoWeather} from '../../app/game/spee/exoWeather';
 import {mul,starSystem,STAR_SYSTEMS,stellarPositions} from '../../app/game/spee/starCatalog';
 import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
-import {banishedIn} from '../../app/game/spee/starDuel';
+import {banishedIn,foeShip,type FoeShip} from '../../app/game/spee/starDuel';
 import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
 import {NATURALIST_KEY,hamletsNear,newNaturalist,snaresNear} from '../../app/game/spee/exoNaturalist';
 import {hasCities,type City} from '../../app/game/spee/exoCityPlan';
@@ -277,11 +277,15 @@ async function stage(o:Stage){
   }
 }
 /** Free flight beside the roost of a banished hunter of this rank. */
-async function star({rank,third=false}:{rank:number;third?:boolean}){
+async function star({rank,third=false,ship,armed}:{rank?:number;third?:boolean;ship?:FoeShip;armed?:boolean}){
+  if(armed){
+    const w=STAR_SYSTEMS.flatMap(s=>banishedIn(s.id)).findLast(f=>foeShip(f)==='harponneur')!;
+    localStorage.setItem('spee.star.duels',JSON.stringify({version:1,wins:[{system:w.system,body:w.body,jd}]}));
+  }
   localStorage.setItem('yautja.spee.visual-v1','eco');
   for(const {id} of STAR_SYSTEMS)for(const foe of banishedIn(id)){
     const body=starSystem(id)!.bodies.find(b=>b.id===foe.body)!;
-    if(foe.rank!==rank||body.kind!=='planet')continue;
+    if(rank!==undefined&&foe.rank!==rank||ship&&foeShip(foe)!==ship||body.kind!=='planet')continue;
     const s=createSpeeState();s.siteId=MONACO.id;s.realtime=true;
     const log=newSpace({lat:43.72,lon:7.42});separate(log);
     if(!departSystem(log,id,jd))continue;

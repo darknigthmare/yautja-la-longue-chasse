@@ -4,7 +4,7 @@ import {CallSlot,acceptCall,callProgress,callRank,dropCall,reportCall} from './e
 import type {CallAction} from './ClanCalls';
 import {ExoRuinSession} from './exoRuinSession';
 import {StarDuelSession} from './starDuelSession';
-import {banishedAt} from './starDuel';
+import {banishedAt,type DuelSpecial} from './starDuel';
 import {ExoCampSession,type CampTurn} from './exoCampSession';
 import {creatureSounds,giantSounds,snareTimbre,titanTimbre} from './exoMonsters';
 import {lineage,type Snare} from './exoLineages';
@@ -146,6 +146,8 @@ export class Expedition {
   private readonly cities=new ExoCitySession();
   private readonly duels=new StarDuelSession();
   private sweeping=false;
+  private launching?:DuelSpecial;
+  private fleeing=false;
   /** Promises made to the elders of the ship. */
   private readonly calls=new CallSlot();
   private book=false;
@@ -383,12 +385,14 @@ export class Expedition {
     if(!f||log.exo||log.interior||this.directory||!this.duels.challenge(f))return;
     this.refresh();
   }
+  /** Harpoon or net of the ship, once a wreck has given them. */
+  launch(kind:DuelSpecial){if(this.duels.active)this.launching=kind;}
   private duelStep(log:SpaceLog,dt:number){
     if(!this.duels.duel)return;
     const f=log.interstellar;
     if(!f||log.exo||log.interior){this.duels.reset();return;}
-    const salvage=this.duels.step(f,{fire:this.inputs.firing,sweep:this.sweeping},dt,missionJD(this.state));
-    this.sweeping=false;
+    const salvage=this.duels.step(f,{fire:this.inputs.firing,sweep:this.sweeping,harpoon:this.launching==='harpoon',net:this.launching==='net',flee:this.fleeing},dt,missionJD(this.state));
+    this.sweeping=this.fleeing=false;this.launching=undefined;
     if(!salvage)return;
     const n=this.gear.salvage(salvage);
     this.duels.add(n?'Épave · '+n+' parts récupérées':'Paquetage plein');
@@ -422,7 +426,9 @@ export class Expedition {
     else{
       // The drive locks on the world under the nose, then leads there by itself.
       if(action==='boost'&&f.mode==='coast'){const seen=outlook(log,missionJD(this.state))?.sight;if(seen)starTarget(f,seen.id);}
-      starCommand(f,action);
+      // Breaking off always works, even when a world ahead holds the great drive back.
+      if(action==='boost'&&this.duels.active){this.fleeing=true;if(!starCommand(f,action))f.warning='';}
+      else starCommand(f,action);
     }
     this.refresh();void this.save();
   }
@@ -1207,6 +1213,8 @@ export class Expedition {
       if(s.space.interstellar&&action!=='view'){
         if(action==='turn')this.stellar('boost');
         if(action==='fast')this.challenge();
+        if(action==='cloak')this.launch('harpoon');
+        if(action==='thermal')this.launch('net');
         if(action==='interact'||action==='dock')this.stellar('dock');
         if(action==='back')this.stellar('brake');
         if(action==='recall')this.stellar('return');

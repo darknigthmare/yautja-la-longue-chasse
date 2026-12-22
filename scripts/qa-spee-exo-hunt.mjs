@@ -515,6 +515,33 @@ const scenes={
     assert.equal(saved?.wins.length,1);assert.equal(gear.bag.metal,2);
     await g.context.close();
   },
+  async flotte(){
+    // Each film ship met in a duel, then the harpoon and the net: SPEE_QA_NAVIRES=conque,ecu…
+    for(const ship of (process.env.SPEE_QA_NAVIRES??'conque,harponneur').split(',')){
+      const g=await open('flotte-'+ship),{page}=g;
+      page.setDefaultTimeout(40000);
+      await page.evaluate(o=>window.speeStar(o),{ship,third:!process.env.SPEE_QA_POSTE,armed:true});await page.evaluate(()=>window.speeMount());
+      await page.waitForFunction(()=>document.querySelector('[data-duel-foe]')||[...document.querySelectorAll('button')].some(b=>b.textContent==='Reprendre'));
+      const resume=page.getByRole('button',{name:'Reprendre',exact:true});if(await resume.count())await resume.click();
+      await page.locator('[data-duel-foe]').waitFor();await g.key('f');await g.at('[data-duel-mode]');
+      assert.equal(await page.locator('[data-duel-mode]').getAttribute('data-duel-ship'),ship);
+      const aim=async()=>{const d=await page.evaluate(()=>({...document.querySelector('[data-duel-mode]')?.dataset})),off=+d.duelOff,t=+d.duelTurn;if(off>.015)await g.turn(off*Math.sin(t),off*Math.cos(t),.4);return d;};
+      const taken={};
+      for(let i=0;i<200&&Object.keys(taken).length<7;i++){
+        const d=await aim();if(!d.duelMode)break;
+        const once=async label=>{if(!taken[label]){taken[label]=1;await g.shot('78-'+ship+'-'+label);}};
+        if(d.duelMode==='stalk'&&+d.duelOff<.03)await once('vu');
+        if(d.duelCaught)await once('pris-'+d.duelCaught);
+        if(d.duelMode==='tell')await once('alerte-'+d.duelSends);
+        if(+d.duelOff<.03&&!taken.harpon){await g.key('g');await g.pause(130);await once('harpon');await aim();await g.pause(250);await once('cable');}
+        else if(+d.duelOff<.03&&taken.cable&&!taken.filet){await g.key('t');await g.pause(260);await once('filet');await aim();await g.pause(500);await once('pris');}
+        else if(d.duelMode==='recover'){await page.keyboard.down('r');await g.pause(230);await once('plasma');await page.keyboard.up('r');}
+        else await g.pause(80);
+      }
+      console.log(ship,Object.keys(taken).join());
+      await g.context.close();
+    }
+  },
   async dueltactile(){
     const g=await open('dueltactile',{size:[390,844],touch:true}),{page}=g;
     page.setDefaultTimeout(40000);

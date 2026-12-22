@@ -13,15 +13,15 @@ const {outputFiles} = await build({
 const api = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
 const {
   STAR_SYSTEMS, starSystem, START_JD, V, add, cross, norm, sub, unit, banishedAt, banishedIn, beaten, canChallenge, duelRank, duelTuning,
-  exposed, lead, newDuelRegister, readDuelRegister, startDuel, stepDuel, DUEL_KEY, StarDuelSession,
+  exposed, lead, newDuelRegister, readDuelRegister, startDuel, stepDuel, DUEL_KEY, StarDuelSession, foeShip, holds, wonLaunchers,
 } = api;
-const idle = {forward: 0, right: 0, lift: 0, pitch: 0, yaw: 0, roll: 0, sprint: true}, dt = 1 / 60, jd = 2451000.5;
+const idle = {forward: 0, right: 0, lift: 0, pitch: 0, yaw: 0, roll: 0, sprint: true, duel: true}, dt = 1 / 60, jd = 2451000.5;
 const memory = (raw = null) => ({raw, writes: 0, getItem() { return this.raw; }, setItem(k, t) { assert.equal(k, DUEL_KEY); this.writes++; this.raw = t; }});
 
 /** Real arrival near a real roost of the catalogue. */
-function arrive(rank, skiff = true) {
+function arrive(rank, skiff = true, ship) {
   for (const s of STAR_SYSTEMS) for (const foe of banishedIn(s.id)) {
-    if (rank !== undefined && foe.rank !== rank) continue;
+    if (rank !== undefined && foe.rank !== rank || ship && foeShip(foe) !== ship) continue;
     const v = api.newVoyage({lat: 43.72, lon: 7.42, heading: 1.55, altitude: 408000, east: 28, north: 0, up: 0, pitch: .1}, START_JD, skiff);
     v.charge = 100;
     const f = api.newStarflight(v, s.id);
@@ -118,6 +118,7 @@ test('the veil hides from the aim, two hits during the warning break the attack,
 test('boost breaks the duel without loss; the foe stays out of the planet', () => {
   const {f, foe} = arrive(1), d = startDuel(f, foe), body = starSystem(f.systemId).bodies.find(b => b.id === f.anchor), {charge} = f;
   for (let i = 0; i < 600; i++) { stepDuel(d, f, {fire: false}, dt); assert.ok(body.kind === 'anomaly' || body.kind === 'asteroid-belt' || norm(d.position) >= body.radius + 200); }
+  assert.equal(stepDuel(startDuel(f, foe), f, {fire: false, flee: true}, dt)[0].type, 'fled', 'même face à un monde');
   f.mode = 'boost';
   assert.equal(stepDuel(d, f, {fire: true}, dt)[0].type, 'fled');
   assert.equal(d.over, 'fled'); assert.equal(f.charge, charge);
@@ -149,6 +150,91 @@ test('the session keeps a victory once, never honour, and refuses the same duel 
   assert.equal(s.scene(), undefined); assert.equal(s.waiting(f), null);
   assert.equal(s.persist(), true);
   assert.ok(beaten(new StarDuelSession(store).register, foe));
+});
+
+const owners = ship => STAR_SYSTEMS.flatMap(s => banishedIn(s.id)).filter(f => foeShip(f) === ship);
+
+test('each banished hunter keeps one ship, and all six scouts of the films are flown somewhere', () => {
+  assert.deepEqual(duelTuning.ships.filter(s => !owners(s).length), []);
+  for (const f of owners('argent')) assert.equal(foeShip({...f}), 'argent');
+});
+
+test('only the armed ship sends a harpoon and a net, always after its own warning', () => {
+  const see = ship => {
+    const {f, foe} = arrive(undefined, true, ship), d = startDuel(f, foe), sent = new Set(), told = new Set();
+    f.velocity = V();
+    for (let i = 0; i < 70 * 60; i++) {
+      d.pilot.hull = 100; api.stepStarflight(f, idle, dt);
+      for (const c of stepDuel(d, f, {fire: false}, dt)) {
+        if (c.type === 'tell') told.add(d.sends);
+        if (c.type === 'shot') { assert.ok(told.has(c.kind)); sent.add(c.kind); }
+      }
+    }
+    return [...sent].sort();
+  };
+  assert.deepEqual(see('harponneur'), ['harpoon', 'net', 'plasma']);
+  assert.deepEqual(see('conque'), ['plasma']);
+});
+
+test('harpoon and net stay shut until the armed ship is beaten; the save keeps its shape', () => {
+  const {f, foe} = arrive(0), plain = startDuel(f, foe);
+  assert.deepEqual(stepDuel(plain, f, {fire: false, harpoon: true, net: true}, dt).filter(c => c.type === 'shot'), []);
+  const prize = owners('harponneur')[0], store = memory(JSON.stringify({version: 1, wins: [{system: prize.system, body: prize.body, jd}]}));
+  const s = new StarDuelSession(store);
+  assert.ok(wonLaunchers(s.register)); assert.equal(wonLaunchers(newDuelRegister()), false);
+  const other = arrive(undefined, true, 'conque');
+  assert.ok(s.challenge(other.f)); assert.ok(s.duel.armed);
+  assert.deepEqual(s.readout(other.f).fight.specials, {harpoon: 0, net: 0});
+});
+
+/** One launcher used on a foe held in front, at 300 m. */
+function strike(kind, mode) {
+  const {f, foe} = arrive(1, true, 'conque'), d = startDuel(f, foe, true), cues = [];
+  f.velocity = V();
+  Object.assign(d, {mode, until: d.time + .9, revealed: 99, position: add(f.position, f.forward, 300), velocity: f.velocity});
+  for (let i = 0; i < 60; i++) { face(f, d.position); cues.push(...stepDuel(d, f, {fire: false, [kind]: true}, dt)); if (holds(d, 'foe', kind)) break; }
+  return {d, f, cues};
+}
+test('the harpoon pierces raised plates, slows and unveils; the net stops an attack; both must recharge', () => {
+  const h = strike('harpoon', 'stalk');
+  assert.ok(holds(h.d, 'foe', 'harpoon')); assert.equal(duelRank(h.d.foe).hull - h.d.hull, duelTuning.harpoon.damage);
+  h.d.mode = 'stalk'; h.d.until = 99; h.d.revealed = 0; assert.ok(exposed(h.d));
+  for (let i = 0; i < 120; i++) { api.stepStarflight(h.f, idle, dt); stepDuel(h.d, h.f, {fire: false}, dt); }
+  assert.ok(norm(sub(h.d.velocity, h.f.velocity)) < duelRank(h.d.foe).speed * .6);
+  assert.equal(h.cues.filter(c => c.type === 'shot').length, 1);
+  const n = strike('net', 'tell');
+  assert.equal(n.d.mode, 'recover'); assert.ok(n.cues.some(c => c.type === 'broken'));
+  assert.ok(n.d.until - n.d.time >= duelTuning.net.hold - .02);
+  assert.ok(duelTuning.net.cooldown > duelTuning.net.hold * 2 && duelTuning.harpoon.cooldown > duelTuning.harpoon.hold);
+});
+
+test('a netted pilot drifts, a harpooned one is dragged and shoots the cable loose', () => {
+  const {f, foe} = arrive(0, true, 'harponneur'), d = startDuel(f, foe);
+  Object.assign(d, {mode: 'stalk', until: 99, position: add(f.position, f.forward, 600)});
+  d.held.pilot.net = d.time + 1; d.held.drift = V(10);
+  f.velocity = V(0, 400); stepDuel(d, f, {fire: false}, dt);
+  assert.ok(f.velocity.y < 1 && f.velocity.x > 9);
+  d.held.pilot.net = 0; d.held.pilot.harpoon = 99; f.velocity = V();
+  for (let i = 0; i < 30; i++) stepDuel(d, f, {fire: false}, dt);
+  assert.ok(api.dot(f.velocity, unit(sub(d.position, f.position))) > 30);
+  const cues = [];
+  for (let i = 0; i < 240 && holds(d, 'pilot', 'harpoon'); i++) { d.revealed = 99; const c = pursue(d, f); api.stepStarflight(f, idle, dt); cues.push(...stepDuel(d, f, c, dt)); }
+  assert.ok(cues.some(c => c.type === 'freed'));
+  assert.ok(api.validStarFlight(JSON.parse(JSON.stringify(f))));
+});
+
+test('the armed ship is beaten by the same patience, at each rank it flies', () => {
+  for (const rank of new Set(owners('harponneur').map(f => f.rank))) {
+    const {f, foe} = arrive(rank, true, 'harponneur'), d = startDuel(f, foe);
+    for (let i = 0; i < 120 * 60 && !d.over; i++) { const c = pursue(d, f); api.stepStarflight(f, idle, dt); stepDuel(d, f, c, dt); }
+    assert.equal(d.over, 'won', 'rang ' + rank);
+  }
+});
+
+test('the two cannons fire in turn', () => {
+  const {f, foe} = arrive(0), d = startDuel(f, foe), sides = [];
+  for (let i = 0; i < 60; i++) { stepDuel(d, f, {fire: true}, dt); const b = d.bolts.at(-1); if (b && sides.at(-1) !== b.barrel) sides.push(b.barrel); }
+  assert.ok(sides.length >= 3, sides.join());
 });
 
 test('damaged or newer duel registers are kept as they are', () => {
