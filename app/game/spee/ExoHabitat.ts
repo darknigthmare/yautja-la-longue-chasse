@@ -9,6 +9,8 @@ import {exoNiche,exoSpecies,sameExoWorld,type ExoSpecies,type ExoWorld,type Nich
 import {exoResidentId} from './exoTrophies';
 import {boulderGeometry,capGeometry,columnGeometry,crownGeometry,floraMaterial,frondGeometry,trunkGeometry,type FloraUniforms} from './exoFlora';
 import tuning from './data/exoHuntTuning.json';
+import vision from './data/exoVisionTuning.json';
+import {heatContrast,printLeft} from './exoVision';
 import type {ExoHuntSession} from './exoHuntSession';
 import type {ExoSurface} from './exoSurface';
 import type {StarNode} from './starCatalog';
@@ -20,7 +22,7 @@ const detail=[33,83,SENSE_RANGE],leanDetail=[15,46,SENSE_RANGE];
 type Plant={p:T.Vector3;size:number;seed:number;region:string;plot:number;tufts:T.Vector3[]};
 
 /** What the hunt changes in the drawing of the wildlife. */
-export type HuntedWildlife={session:ExoHuntSession;world:ExoWorld;dt:number};
+export type HuntedWildlife={session:ExoHuntSession;world:ExoWorld;dt:number;fall:number;wet:number};
 
 function pool(geometry:T.BufferGeometry,capacity:number,glow=false,material:T.MeshBasicMaterial|T.MeshLambertMaterial=glow?new T.MeshBasicMaterial():new T.MeshLambertMaterial()){
   const draw=new T.InstancedMesh(geometry,material,capacity);
@@ -28,6 +30,20 @@ function pool(geometry:T.BufferGeometry,capacity:number,glow=false,material:T.Me
   draw.frustumCulled=false;
   draw.count=0;
   return draw;
+}
+/** A body read by its heat: hot where the flesh is thick, cooler along its edges. */
+function heatMaterial(){
+  const m=new T.MeshBasicMaterial();
+  m.onBeforeCompile=shader=>{
+    shader.vertexShader='varying float vHeat;\n'+shader.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+      vec3 heatScale=vec3(dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz),dot(instanceMatrix[1].xyz,instanceMatrix[1].xyz),dot(instanceMatrix[2].xyz,instanceMatrix[2].xyz));
+      vec3 heatNormal=normalize((modelViewMatrix*instanceMatrix*vec4(position/heatScale,0.)).xyz);
+      vHeat=max(0.,dot(heatNormal,normalize(-mvPosition.xyz)));`);
+    shader.fragmentShader='varying float vHeat;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.42,.1,.3)+vec3(.02,0.,.07),diffuseColor.rgb,smoothstep(.12,.92,vHeat));`);
+  };
+  m.customProgramCacheKey=()=>'exo-heat';
+  return m;
 }
 export class ExoHabitat{
   readonly root=new T.Group();
@@ -37,7 +53,10 @@ export class ExoHabitat{
   private readonly skin=pool(new T.IcosahedronGeometry(1,1),700);
   private readonly glow=pool(new T.OctahedronGeometry(1),1400,true);
   private readonly shadow=pool(new T.CircleGeometry(1,10).rotateX(-Math.PI/2),1500,true);
-  private readonly heat=pool(new T.IcosahedronGeometry(1,1),1600,true);
+  private readonly heat=pool(new T.IcosahedronGeometry(1,2),1600,true,heatMaterial());
+  /** Drawn on the ground: pulled towards the eye so that a slope never cuts a print. */
+  private readonly marks=pool(new T.CircleGeometry(1,12).rotateX(-Math.PI/2),2000,true,
+    new T.MeshBasicMaterial({polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-60}));
   private readonly boulder:T.InstancedMesh;
   private readonly trunk:T.InstancedMesh;
   private readonly column:T.InstancedMesh;
@@ -52,6 +71,8 @@ export class ExoHabitat{
   private viewer?:ExoSurface;
   private readonly object=new T.Object3D();
   private readonly tint=new T.Color();
+  private readonly other=new T.Color();
+  private readonly cards=new Map<string,ExoSpecies|undefined>();
   private readonly identity=new T.Matrix4();
   private readonly batch=new FrustumBatch();
   private readonly visibility=new Visibility();
@@ -68,7 +89,7 @@ export class ExoHabitat{
     this.cap=pool(capGeometry(),700,false,solid);
     this.crown=pool(crownGeometry(),900,false,leaf);
     this.frond=pool(frondGeometry(),2600,false,leaf);
-    this.pools=[this.stone,this.stem,this.blade,this.skin,this.glow,this.shadow,this.heat,this.boulder,this.trunk,this.column,this.cap,this.crown,this.frond];
+    this.pools=[this.stone,this.stem,this.blade,this.skin,this.glow,this.shadow,this.heat,this.marks,this.boulder,this.trunk,this.column,this.cap,this.crown,this.frond];
     this.root.add(...this.pools);
     const m=this.shadow.material;
     m.transparent=true;m.opacity=.28;m.depthWrite=false;
@@ -220,10 +241,37 @@ export class ExoHabitat{
     for(const t of session.hunt.tracks){
       const p=chart.position(t),left=1-(now-t.tick)/tuning.wound.fadeTicks;
       if(left<=0||!this.visibility.sphereVisible(p.x,p.y,p.z,.6))continue;
-      const color=session.thermal?left>.5?0xff9a3a:0xb0337a:0xa01626;
+      const mode=session.vision,color=mode==='heat'?left>.5?0xff9a3a:0xb0337a:mode==='trace'?0xff4fd0:mode==='relief'?0x2f7a58:0xa01626;
       for(let i=0;i<3;i++)this.part(this.glow,color,p.x+.24*Math.sin(t.tick+i*2.2),p.y+.05,p.z+.24*Math.cos(t.tick*1.3+i*2.4),
         (.16-.035*i)*(.4+.6*left),.012,(.2-.05*i)*(.4+.6*left),t.heading+i);
     }
+  }
+  /** Fresh steps, two by two, only through the lens that reads them. */
+  private prints(chart:ExoChart){
+    const {session,wet}=this.hunted!,now=session.hunt.save.tick;
+    if(session.vision!=='trace')return;
+    const {prints}=session.steps,eye=this.visibility.camera.position,far=vision.prints.drawM;
+    for(let i=0;i<prints.length;i++){
+      const t=prints[i],left=printLeft(now-t.tick,wet);
+      if(left<=.03)continue;
+      const p=chart.position(t);
+      if(p.distanceToSquared(eye)>far*far||!this.visibility.sphereVisible(p.x,p.y,p.z,.6))continue;
+      const a=chart.yaw(t,t.heading),s=i%2?.3:-.3,k=(t.hunter?1.6:1.3)*(.6+.4*left);
+      const color=this.tint.setHex(t.hunter?0xff7a12:0x1fd06a).multiplyScalar(.25+.75*left).getHex();
+      // The scent links the steps, faint and low.
+      this.part(this.marks,this.tint.setHex(color).multiplyScalar(.45).getHex(),p.x,p.y+.1,p.z,.05*k,1,.62,-a);
+      // A pad and two toes: the print points where the animal went.
+      for(const [ahead,side,size] of [[0,0,.17],[.24,-.1,.085],[.24,.1,.085]]){
+        const dx=Math.sin(a),dz=-Math.cos(a),v=s+side;
+        this.part(this.marks,color,p.x+dx*ahead*k-dz*v,p.y+.11,p.z+dz*ahead*k+dx*v,size*k,1,size*1.35*k,-a);
+      }
+    }
+  }
+  /** Colour of a living body. Warmer than its ground it glows, colder it sinks. */
+  private warm(card:ExoSpecies|undefined,color:number){
+    if(!card||!this.hunted)return color;
+    const c=heatContrast(card.thermalDeltaK,this.hunted.fall),cold=card.thermalDeltaK<0;
+    return this.tint.setHex(cold?0x5a3aa8:0x3b3fc4).lerp(this.other.setHex(cold?0x07103f:color),c).getHex();
   }
   /** Species whose weak side the mask may show, only once analysed on this world. */
   private surveyed(){
@@ -255,13 +303,18 @@ export class ExoHabitat{
     if(d>=need)return;
     p.x+=dx*(need/d-1);p.z+=dz*(need/d-1);
   }
+  private cardOf(niche:Niche){
+    const {world}=this.hunted!,key=world.system+'/'+world.body+'/'+niche;
+    if(!this.cards.has(key)){if(this.cards.size>32)this.cards.clear();this.cards.set(key,exoSpecies(world,niche));}
+    return this.cards.get(key);
+  }
   private animal(entity:Resident,chart:ExoChart,tints:number[],fraction:number,id='',time=0){
     // Reject far residents before evaluating local relief and cuts. Their
     // motion and interactions have already advanced on the fixed clock.
     const up=surfaceFrame(entity).up,r=chart.terrain.radius,c=chart.centre;
     if((up.x*r-c.x)**2+(up.y*r-c.y)**2+(up.z*r-c.z)**2>206**2)return;
     const g=residentPose(entity,fraction),alarm=entity.activity==='flee';
-    const {hunter,age,activity}=entity;
+    const {hunter,age,activity}=entity,session=this.hunted?.session;
     const p=chart.position(g);
     const actor=id?this.hunted!.session.hunt.actors[id]:undefined;
     if(id){
@@ -287,11 +340,12 @@ export class ExoHabitat{
     const coat=hurt?0xf0d9c4:niche==='alpha'?0x3b2f46:hunter?0x304559:entity.seed*37%1<.52?0xa6603b:0x58526a;
     const crest=tell||rush?0xff2f1c:alarm?0xff9f37:activity==='hunt'?0xfe6755:hunter?0x89e2db:tints[4];
     const head=tell?.62:rush?-.12:spent?-.3:alarm?.72:activity==='graze'?-.25:hunter?.1:.42;
-    const core=hurt?0xffffff:0xffd84a,limb=0xe8472e;
+    const body=session?.thermal?this.cardOf(exoNiche(this.hunted!.world,entity)):undefined;
+    const core=hurt?0xffffff:this.warm(body,0xffd84a),limb=this.warm(body,0xe8472e),face=this.warm(body,0xfff1b0);
     this.flesh(this.skin,coat,core,x,hip,z,.42*scale,.45*scale,(hunter?1.28:1.04)*scale*stretch,-a,tell?-.16:0);
-    this.flesh(this.skin,0x352e40,0xfff1b0,x+dx*scale*stretch,hip+head*scale,z+dz*scale*stretch,.28*scale,.27*scale,.48*scale,-a,tell?.3:0);
-    const card=niche&&this.known.get(niche);
-    if(card&&this.visibility.camera.position.distanceToSquared(p)<48*48)this.weakPoint(card,entity,p,dx,dz,scale,hip,time);
+    this.flesh(this.skin,0x352e40,face,x+dx*scale*stretch,hip+head*scale,z+dz*scale*stretch,.28*scale,.27*scale,.48*scale,-a,tell?.3:0);
+    const card=niche&&this.known.get(niche),reach=session?.vision==='relief'?vision.weakPointM.relief:vision.weakPointM.plain;
+    if(card&&this.visibility.camera.position.distanceToSquared(p)<reach*reach)this.weakPoint(card,entity,p,dx,dz,scale,hip,time);
     if(lod===2)return;
     this.part(this.shadow,0x08131d,x,y+.08,z,.71*scale,1,1.3*scale,-a);
     this.flesh(this.skin,coat,core,x+dx*.74*scale,hip+head*.46*scale,z+dz*.74*scale,.23*scale,.52*scale,.27*scale,-a,-.62);
@@ -340,7 +394,7 @@ export class ExoHabitat{
     for(const region of regions)for(const animal of region.animals){
       this.animal(animal,chart,tints,life!.fraction,hunted&&animal.age>=MATURITY?exoResidentId(region,animal.seed):'',time);
     }
-    if(hunted){this.fallen(chart,camera.position,time);this.blood(chart);}
+    if(hunted){this.fallen(chart,camera.position,time);this.blood(chart);this.prints(chart);}
     if(this.places.size>400)this.places.clear();
     this.visibility.finish();
     for(const m of this.pools){

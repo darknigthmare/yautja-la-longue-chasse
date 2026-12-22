@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import tuning from './data/exoHuntTuning.json';
 import {exoSpecies,exoSurveyProgress,sameExoWorld,type ExoWorld,type Niche} from './exoBestiary';
-import {exoTrophies} from './exoTrophies';
+import {exoHonorValue,exoTrophies} from './exoTrophies';
 import type {ExoHuntState} from './exoHuntState';
 import {SIGNS,STELAE,chronicleOf,decipher,learnedSigns,newRuinRegister,type RuinRegister} from './exoRuins';
 import {ExoCalls,type CallAction} from './ClanCalls';
@@ -10,11 +10,13 @@ import {Inscription} from './ExoRuinHud';
 import stones from './ExoRuins.module.css';
 import {styleNote} from './exoHuntSession';
 import {worldName} from './ExoHuntHud';
+import {adviseVision,visionName} from './exoVision';
 import css from './ExoHunt.module.css';
 
 type Props={save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
+const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
 const arms={blade:'Lames',plasma:'Plasma'};
 
 /** One skull per niche: brow, muzzle and horns change, never the framing. */
@@ -81,17 +83,26 @@ export function ExoHuntBook({save,ruins,calls,aboard=false,answer,here,onClose}:
         <Skull niche={t.niche}/><strong>{exoSpecies(t,t.niche)?.name}</strong>
         <small>{styleNote[t.style]} · {arms[t.weapon]}</small><small>{worldName(t)}</small><b>+{t.value}</b></li>)}</ul>:
         <p className={css.empty}>Le mur est nu. Abattez un rôdeur ou un dominant, rejoignez son corps et maintenez E pour prélever son crâne.</p>:
-        worlds.map(w=>{
+        <>{worlds.length>0&&<p className={css.tally}>Espèces relevées {worlds.reduce((n,w)=>n+w.sightings.length,0)} · Mondes complets {worlds.filter(w=>w.sightings.length===niches.length).length} / {worlds.length}</p>}
+        {!worlds.length&&<p className={css.empty}>Aucune espèce relevée. Sur un monde lointain, placez une bête dans l’axe et analysez-la.</p>}
+        {worlds.map(w=>{
           const p=exoSurveyProgress(save.catalogue,w);
           return <article key={w.system+w.body}>
             <h3>{worldName(w)}<span>{p.cards.length} / {niches.length}{w.core?' · Carotte analysée':''}</span></h3>
             <ul className={css.species}>{niches.map(n=>{
               const seen=w.sightings.some(s=>s.niche===n),card=seen?exoSpecies(w,n):undefined;
-              return <li key={n} data-seen={seen}><Skull niche={n}/><div><strong>{card?.name??'Non relevé'}</strong>
-                <small>{role[n]}{card&&' · '+card.temperament}</small>
-                {card&&<><small>{card.weakSpot}</small><small>{card.attack}</small></>}</div></li>;
+              if(!card)return <li key={n} data-seen={false}><Skull niche={n}/><div><strong>Non relevé</strong><small>{role[n]}</small></div></li>;
+              return <li key={n} data-seen={true} data-book-species={n}><Skull niche={n}/><div><strong>{card.name}</strong>
+                <small>{role[n]} · {card.temperament} · {(card.lengthCm/100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} m</small>
+                <dl>
+                  <dt>Régime</dt><dd>{card.diet}</dd>
+                  <dt>Attaque</dt><dd>{card.attack}</dd>
+                  <dt>Point faible</dt><dd>{card.weakSpot}</dd>
+                  <dt>Chaleur</dt><dd>{kelvin(card.thermalDeltaK)} sur le sol · vision conseillée : {visionName(adviseVision(card.thermalDeltaK))}</dd>
+                  {card.huntValue>0&&<><dt>Honneur</dt><dd>Jusqu’à {exoHonorValue(card.huntValue,'duel','blade')}, affrontée de face aux lames</dd></>}
+                </dl></div></li>;
             })}</ul></article>;
-        })}
+        })}</>}
     </div>
   </section></div>;
 }

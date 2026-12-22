@@ -171,7 +171,7 @@ export class Expedition {
     if(!log?.exo?.onFoot||!exoWorldOf(log)||this.directory||this.framing)return;
     if(action==='book'){this.huntBook();return;}
     if(action==='veil')this.hunting.toggleVeil();
-    else if(action==='thermal'){this.hunting.toggleThermal();this.sound.toggled(this.hunting.thermal);}
+    else if(action==='thermal'){this.hunting.cycleVision();this.sound.toggled(this.hunting.vision!=='bare');}
     else this.hunting.act(action);
   }
   private get deeds(){return {hunt:this.hunting.hunt.save,ruins:this.ruins.register};}

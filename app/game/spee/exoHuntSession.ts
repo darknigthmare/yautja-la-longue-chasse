@@ -1,5 +1,5 @@
 import tuning from './data/exoHuntTuning.json';
-import {spatialHash, wrap} from './exoTerrain';
+import {rangeTo, spatialHash, wrap} from './exoTerrain';
 import {seedOf} from './starCatalog';
 import {exoHuntBody, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
 import {
@@ -7,11 +7,13 @@ import {
   type ExoHunt, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
 } from './exoHunt';
 import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
-import {atTrophyWall, exoCarried, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
+import {atTrophyWall, exoCarried, exoResidentId, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
 import type {ResidentControl} from './biosphere';
 import type {RuinScene} from './exoRuinSession';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
+import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exoVision';
+import {exoWeather} from './exoWeather';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 export type HuntNotice = {text: string; tone: 'plain' | 'good' | 'warn'; until: number};
@@ -57,7 +59,10 @@ function browserStore(): Store | null {
  * queue of events that the sound and the scene consume once. Never draws. */
 export class ExoHuntSession {
   hunt: ExoHunt;
-  thermal = false;
+  vision: ExoVision = 'bare';
+  /** Steps of the animals, as walked since the hunter set foot here. */
+  readonly steps = new PrintBook();
+  private ground = '';
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
@@ -100,7 +105,12 @@ export class ExoHuntSession {
     this.veil = !this.veil;
     if (this.veil && !this.hunt.save.charge) { this.veil = false; this.say(refusal.charge!, 'warn'); }
   }
-  toggleThermal() { this.thermal = !this.thermal; }
+  get thermal() { return this.vision === 'heat'; }
+  /** Bare eye, heat, traces, relief, then the bare eye again. */
+  cycleVision() {
+    this.vision = nextVision(this.vision);
+    this.say(lensOf(this.vision)?.note ?? 'Vision nue');
+  }
 
   /** A leap carries the body: the rules only grant the opening, not the distance. */
   controls(c: Controls, log: SpaceLog): Controls {
@@ -121,8 +131,9 @@ export class ExoHuntSession {
   /** Returns the log to adopt. Same object when nothing changed. */
   step(log: SpaceLog, jd: number, seconds: number, holding = false): SpaceLog {
     this.time += seconds;
-    if (!log.exo?.onFoot) this.thermal = this.veil = false;
+    if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
     const world = exoWorldOf(log);
+    this.watch(log, world);
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
       wind: world && exoWind(world, jd)};
     this.action = undefined;
@@ -132,6 +143,17 @@ export class ExoHuntSession {
     this.events.push(...turn.events);
     if (this.events.length > 64) this.events.splice(0, this.events.length - 64);
     return turn.log;
+  }
+
+  /** Records footprints on the rule clock. A new world starts with a clean ground. */
+  private watch(log: SpaceLog, world?: ExoWorld) {
+    const e = log.exo, {tick} = this.hunt.save, place = world ? world.system + '/' + world.body : '';
+    if (place !== this.ground || !e?.onFoot) { this.ground = place; this.steps.clear(); }
+    if (!world || !e?.onFoot || e.underground || tick < this.steps.waiting) return;
+    const {radius} = exoHuntBody(world)!;
+    const walkers = (log.biosphere?.regions ?? []).filter(h => h.system === world.system && h.body === world.body)
+      .flatMap(h => h.animals.map(a => [exoResidentId(h, a.seed), a] as const));
+    this.steps.note(tick, e, walkers, (a, b) => rangeTo(a, b, radius).distance);
   }
 
   private read(event: ExoHuntEvent) {
@@ -158,7 +180,7 @@ export class ExoHuntSession {
         break;
       case 'trophy': this.say('Trophée prélevé · Honneur +' + event.trophy.value, 'good'); break;
       case 'defeat':
-        this.veil = this.thermal = false;
+        this.veil = false; this.vision = 'bare';
         this.say('Blessure grave · Ramené à la navette. Trophées conservés.', 'warn');
         break;
     }
@@ -191,7 +213,8 @@ export class ExoHuntSession {
   /** Transient gestures do not survive a load, the register does. */
   reset() {
     this.hunt = createExoHunt(this.hunt.save);
-    this.action = undefined; this.events = []; this.notice = null; this.veil = this.thermal = false;
+    this.action = undefined; this.events = []; this.notice = null; this.veil = false; this.vision = 'bare';
+    this.steps.clear();
   }
 
   persist() {
@@ -213,11 +236,13 @@ export class ExoHuntSession {
     const world = exoWorldOf(log), target = this.trophy(log);
     const seen = readExoSight(this.hunt, log);
     this.sight = seen.sight;
+    const contrast = this.thermal && seen.sight && world && log.exo
+      ? heatContrast(seen.sight.card.thermalDeltaK, exoWeather(exoHuntBody(world)!, log.exo, log.interstellar!.time).fall) : undefined;
     const {hz} = tuning.clock;
     return {
       ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: save.honor,
       gesture: this.hunt.blade?.phase ?? (this.hunt.nextShot - save.tick > tuning.plasma.cooldown - 14 ? 'shot' : undefined),
-      veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal,
+      veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
       healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0,
       trophy: target ? {value: target.value, progress: (taking?.ticks ?? 0) / tuning.trophy.holdTicks} : null,
       core: this.coreReady(log), warning: this.warning,

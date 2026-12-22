@@ -255,8 +255,21 @@ const scenes={
     const g=await open('masque');
     await g.start({...home,third:false,animals:[{niche:'grazer',distance:15,bearing:.22,heading:1.3},{niche:'runner',distance:21,bearing:-.28,heading:.4},stalker(48,.02)],surveyed:['grazer','runner']});
     await g.key('t');await g.at('[data-hunt-thermal=true]');await g.pause(400);await g.shot('17-thermique');
-    await g.key('t');await g.key('c');await g.at('[data-hunt-veil=true]');await g.pause(300);await g.shot('18-voile-interne');
+    // Each lens reads its own thing: steps need the animals to have walked first.
+    await g.key('t');await g.at('[data-hunt-vision=trace]');for(let i=0;i<4;i++)await g.pause(1800);await g.shot('17b-traces');
+    await g.key('t');await g.at('[data-hunt-vision=relief]');await g.pause(400);await g.shot('17c-releve');
+    await g.key('t');await g.at('[data-hunt-vision=bare]');await g.key('c');await g.at('[data-hunt-veil=true]');await g.pause(300);await g.shot('18-voile-interne');
     await g.key('v');await g.pause(400);await g.shot('19-voile-arriere');
+    await g.context.close();
+  },
+  async traces(){
+    const g=await open('traces');
+    await g.start({...home,third:false,animals:[{niche:'runner',distance:7,bearing:.3,heading:.5},{niche:'runner',distance:9,bearing:-.25,heading:-.3},stalker(30,.02)],surveyed:['grazer','runner','stalker','alpha']});
+    await g.key('t');await g.key('t');await g.at('[data-hunt-vision=trace]');
+    for(let i=0;i<4;i++)await g.pause(1500);
+    await g.turn(0,-.12);await g.pause(200);await g.shot('22-pas-frais');
+    await g.key('l');await g.page.getByRole('button',{name:'Espèces'}).click();
+    assert.equal(await g.page.locator('[data-book-species]').count(),4);await g.shot('23-bestiaire');
     await g.context.close();
   },
   async defaite(){
