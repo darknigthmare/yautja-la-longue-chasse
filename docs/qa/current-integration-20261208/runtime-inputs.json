@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9704,
-  "bytes": 3686285773,
+  "files": 9705,
+  "bytes": 3686310839,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -2765,8 +2765,8 @@
     },
     {
       "path": "app/game/HomeworldLavaSceneV77.tsx",
-      "bytes": 3868,
-      "sha256": "c6eccea40432222cc84da79ccc382c0f9088c92a7e396387c7d2334a049f2e3e"
+      "bytes": 5282,
+      "sha256": "3ac60d5988fa72806d782fb10ed6de60b4a978c3bc480e71da1f47542bd41a29"
     },
     {
       "path": "app/game/HomeworldLocalMapM003.tsx",
@@ -3210,8 +3210,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1307189,
-      "sha256": "988466ab15463f771a7dfd208858ae9617f94ca248880de28590ded7949fd35e"
+      "bytes": 1307495,
+      "sha256": "d3daceda5e6bd048226da6963f445ef2fcf4705676d11e7568eeae9e1f8bb6bd"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -8595,8 +8595,8 @@
     },
     {
       "path": "app/game/huntCustomMaterialsV1.ts",
-      "bytes": 36204,
-      "sha256": "0c7d753dfc7b93b65c7443df7be894b3590b68435e5a7c6ee51f5ba324c8777d"
+      "bytes": 35321,
+      "sha256": "63f8644bcc88619aa05b9a282a080e348840e1908ffa9c0b6107a589b5d3eabd"
     },
     {
       "path": "app/game/huntEffectsV209.ts",
@@ -8639,6 +8639,11 @@
       "sha256": "468ac919c7e6d4f288979e696d3a66b60ababc3b6ee450600da29c422ace4705"
     },
     {
+      "path": "app/game/huntLiquidsV1.ts",
+      "bytes": 15909,
+      "sha256": "fd1c32ae57158660f3180a59b3b847196a42c6521b91b764e711d77c1b3818be"
+    },
+    {
       "path": "app/game/huntPlanetaryFaunaSpriteV3.ts",
       "bytes": 4903,
       "sha256": "dd363799cce722ddfee91b20837755bc1a0296f520022f4c1531155dfc96a640"
@@ -8670,8 +8675,8 @@
     },
     {
       "path": "app/game/huntTerrainPrimitivesDrawV1.ts",
-      "bytes": 24919,
-      "sha256": "fc41fc037005b8fb41550872e286bfb4987651805cd407bb6ef454be9922e4c4"
+      "bytes": 23683,
+      "sha256": "193fccd40cfff7b1ceb2d8ca7acdbffe8298d31128dfac95bcf0bd56707ad7b6"
     },
     {
       "path": "app/game/hunter-appearance-sync-v3.module.css",
@@ -12140,8 +12145,8 @@
     },
     {
       "path": "app/game/spee/planetCover.ts",
-      "bytes": 12023,
-      "sha256": "12581310acf9016ddda1d535aafb5abbae8f773ca6772b8d1d781af3481416ce"
+      "bytes": 12190,
+      "sha256": "5b0790c940b865fa09c02d4b964ed7777fe993bb50091c452d211b2e22e804c5"
     },
     {
       "path": "app/game/spee/planetDEM.ts",
@@ -12195,8 +12200,8 @@
     },
     {
       "path": "app/game/spee/planetOcean.ts",
-      "bytes": 2612,
-      "sha256": "d4dc8a336c0667dbaaac6c5deaef3887c26f82a28e8d0de0cadb5fb537f82360"
+      "bytes": 3534,
+      "sha256": "49ac8310b6c3d70e6e7901dec48eba1702f50f76bf2f6b1261427f172a89b8f0"
     },
     {
       "path": "app/game/spee/planetOperation.ts",
@@ -12225,8 +12230,8 @@
     },
     {
       "path": "app/game/spee/planetSoil.ts",
-      "bytes": 16806,
-      "sha256": "5938346df78e7a74e9dc4300775a1fd83ee80f311b2dfcf7bc37ed2078de5a2d"
+      "bytes": 21488,
+      "sha256": "d3e15d6936c8550aab390cbcab95f647bb6372248139323da9bbc7af20f65c01"
     },
     {
       "path": "app/game/spee/planetStreets.ts",
@@ -18880,8 +18885,8 @@
     },
     {
       "path": "app/game/worldHazardRendering.ts",
-      "bytes": 13728,
-      "sha256": "6ba3f26ada916dd5100cdbe0e19c6b1944122056797ef95ef66e175648475b39"
+      "bytes": 13740,
+      "sha256": "03a1f181cb44b7cb2b32ea6af12db2ba58355e39e2c7bf154fb393196af9fa79"
     },
     {
       "path": "app/game/worldScreens.ts",
@@ -41870,8 +41875,8 @@
     },
     {
       "path": "scripts/helpers/player-prosthetics-clan-browser-v1.mjs",
-      "bytes": 16155,
-      "sha256": "8c4fa256fe890f0314e9531ead6171606837870b3e06413f502e699cb6725d7d"
+      "bytes": 17086,
+      "sha256": "75856d51f852516cd1ad888cfdf0600a5a973ebf7ace390674c4d5bbee927d50"
     },
     {
       "path": "scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs",
@@ -42965,8 +42970,8 @@
     },
     {
       "path": "scripts/qa-isles-phg-v284.mjs",
-      "bytes": 43519,
-      "sha256": "21097016717543d9162cc1e1195b45fd081b1239030cc07921c972f730a8b7fa"
+      "bytes": 45765,
+      "sha256": "9b51d9957ba326b3a27d3f1e1271e789f26ec6b5e323966a35d552f28a572c88"
     },
     {
       "path": "scripts/qa-isles-realtime-relay-v269.mjs",
@@ -43115,8 +43120,8 @@
     },
     {
       "path": "scripts/qa-official-arsenal-v263.mjs",
-      "bytes": 22517,
-      "sha256": "0455bf498c53db82188049c044a3d6a15e3882d9e8ee84190379e4317f321694"
+      "bytes": 23194,
+      "sha256": "06b7ae569f9d29fa29606773d06e497af81fc2d38c437353016a63a9aabde082"
     },
     {
       "path": "scripts/qa-official-arsenal-v264.mjs",
@@ -43650,8 +43655,8 @@
     },
     {
       "path": "scripts/qa-world-hazard-vfx-20261128.mjs",
-      "bytes": 11979,
-      "sha256": "91730d5e491831cfd176c403bfe6118b76f5c97855c09bad89f7e04dc9903750"
+      "bytes": 11898,
+      "sha256": "82aa86572591faae0e62e7f202d9503a036d063e7bde1f691245cb70b98579b1"
     },
     {
       "path": "scripts/qa-yautja-click-articulation-v285.mjs",
