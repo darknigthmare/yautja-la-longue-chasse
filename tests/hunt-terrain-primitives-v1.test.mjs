@@ -10,6 +10,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const bundle = await build({ stdin: {
   contents: `export * from './app/game/systems/huntCustomLevelV1';
 export * from './app/game/systems/huntCustomRuntimeV1';
+export { mappedHuntGatesV1 } from './app/game/fps/huntGateV1';
 export { createHomeworldRegionHuntV1 } from './app/game/systems/homeworldRegionHuntV1';`,
   resolveDir: root,
 }, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent", loader: { ".png": "empty", ".webp": "empty" } });
@@ -59,11 +60,23 @@ const ALL = [
   { kind: "rope-bridge", id: "p-bridge", x: 4720, width: 200, y: 624, sag: 18 },
   { kind: "canopy-sway", id: "p-canopy", x: 1350, width: 160, y: 380, amplitude: 16, periodSeconds: 4 },
   { kind: "dune-slope", id: "p-dune", x: 4300, width: 300, rise: 120 },
+  { kind: "ship-gravlift", id: "p-lift", x: 850, width: 100, height: 290, lift: 600, cycle: { periodSeconds: 6, activeSeconds: 2 } },
+  { kind: "ship-cabin-lift", id: "p-cabin", x: 1050, width: 90, rise: 262, periodSeconds: 14, travelSeconds: 4, dwellSeconds: 3, phase: 0 },
+  { kind: "vacuum-leak", id: "p-leak", x: 3640, width: 120, height: 240, force: -350, damagePerSecond: 17,
+    cycle: { periodSeconds: 10, activeSeconds: 9 }, sealPlateId: "p-repair" },
+  { kind: "pressure-plate", id: "p-repair", x: 3850, width: 60 },
 ];
 
 test("every primitive kind is listed and a level using all of them validates", () => {
   assert.deepEqual([...m.HUNT_TERRAIN_PRIMITIVE_KINDS_V1].sort(), [...new Set(ALL.map((p) => p.kind))].sort());
   assert.deepEqual(errorsOf(level(ALL)), []);
+});
+
+test("a mapped Amengi door never authorizes other terrain in FPS, even a second unpaired plate", () => {
+  const pair = ALL.filter(p => p.id === "p-plate" || p.id === "p-door");
+  const mapped = parts => m.mappedHuntGatesV1({ ...level(parts), authoredScene: { missionKey: "AME-P-M05" } });
+  assert.equal(mapped(pair), true);
+  for (const p of ALL) if (!pair.includes(p)) assert.equal(mapped([...pair, p]), false, p.kind);
 });
 
 test("malformed primitives are reported, never thrown", () => {

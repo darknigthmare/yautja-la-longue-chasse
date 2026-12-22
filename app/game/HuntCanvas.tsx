@@ -244,6 +244,7 @@ import {normalizeHuntAccessibilityV112,DEFAULT_HUNT_GAMEPAD_V112,stepHoldToggles
 import { missionOpeningV78, missionActionTextV78 } from "./missionOpeningV78";
 import presentationStyles from "./HuntCanvas.module.css";
 import { paintHuntEnemyFacingV1, type FpsEnemyImagesV1 } from "./fps/fpsEnemyFacingV1";
+import { huntGateLayersV1, mappedHuntGatesV1 } from "./fps/huntGateV1";
 import { huntCrowdSidesV1, paintHuntCrowdBodyV1 } from "./fps/huntCrowdV1";
 import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, HUNT_FIXED_POST_ACTIONS_V1, huntFirstPersonAimV1,
   huntFirstPersonCameraV1, huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, type HuntFirstPersonModeV1, type HuntFpsActorV1,
@@ -520,6 +521,7 @@ import {
 } from "./systems/worldBlueprints";
 import {
   backgroundPathForBiome,
+  backgroundSourceRectForBiome,
   getWorldScreenAtX,
   worldScreensFor,
   type WorldScreenSector,
@@ -10137,7 +10139,7 @@ function nativeHuntFpsUnavailableV1(mission: MissionDefinition, level?: HuntCust
   // Keep the native compositor instead of replacing a fitted or absent arm.
   if (clinical?.arms.length || clinical?.missingArms.length)
     return "Vue classique requise pour représenter le membre absent ou reconstruit.";
-  return huntFirstPersonUnavailableV1({ primitives: !!level?.terrain?.primitives?.length,
+  return huntFirstPersonUnavailableV1({ primitives: !!level?.terrain?.primitives?.length && !mappedHuntGatesV1(level),
     waters: !!level?.terrain?.waters?.length, shipInterior: !!level?.shipInterior || boarding,
     mounts: !!level?.mounts, bossMotion: !!level?.bossMotion,
     // Cinder's optional forge branch is explicitly mapped by native device callbacks below.
@@ -10194,7 +10196,9 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const p = state.player, zoom = p.maskOn && appearance.biomaskId ? presentation.zoom ?? 1 : 1;
   const camera = huntFirstPersonCameraV1(p, context.canvas.width, context.canvas.height, zoom);
   const eye = { x: camera.x, y: camera.eyeY };
-  const hidden = (point: HuntFpsPointV1) => huntStructuralBarrierV94(eye, point, state.world.platforms) ||
+  const gates = state.customLevel?.terrain?.primitives?.length ? huntGateLayersV1(state.customLevel, state.customTerrainV1?.state,
+    camera, state.world.floorY, state.elapsed, reducedMotion, assets.fpsEnemyViewsV1 ??= {}, loadImage) : null;
+  const hidden = (point: HuntFpsPointV1) => !!gates?.blocks(point) || huntStructuralBarrierV94(eye, point, state.world.platforms) ||
     state.world.covers.some(cover => !state.brokenPillarIds.has(cover.id) && sweptProjectileImpactTime(eye, point, 0, cover) !== null);
   const actors: HuntFpsActorV1[] = [...state.enemies, state.boss].filter(enemy =>
     (enemy.active || state.reserveCaptureV2?.secure && enemy.id === state.reserveCaptureV2.config.actorId) &&
@@ -10202,6 +10206,7 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     .map(enemy => ({ id: enemy.id, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height,
       hostile: true, alive: enemy.alive, occluded: hidden({ x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }),
       paint: (ctx, side) => drawNativeHuntEnemyV1(ctx, enemy, state, mission, assets, reducedMotion, true, side) }));
+  if (gates) actors.push(...gates.actors);
   if (actors.length > 1) {
     const sides = huntCrowdSidesV1(camera, actors, state.boss.id);
     for (const actor of actors) actor.side = sides.get(actor.id);
@@ -10527,7 +10532,21 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       state.arsenal.slots[selectedSlot!].charges === 0 && !gearAttack)
       : !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) && p.weaponAmmo[p.activeWeaponSlot] === 0) };
   hands.gesture = observeFpsGripV1(state, hands, !!swing || p.health <= 0);
+  const ground = state.customLevel?.materials?.ground ?? state.customLevel?.materials?.ledge;
+  const forest = ground ? ground === "jungle-wood" || ground === "marsh-root"
+    : !state.customLevel && (mission.biome === "jungle" || mission.biome === "swamp");
+  const stacked = !assets.customBackdropV1 && mission.biome === "jungle" && mission.presentation?.backgroundLayout !== "single";
   return { camera, seconds: state.elapsed, floorY: state.world.floorY, palette: mission.palette,
+    scenery: {
+      backdropBand: stacked ? backgroundSourceRectForBiome(mission.biome, getWorldScreenAtX(mission.id, camera.x).layers.background.band) : undefined,
+      placements: state.customLevel ? [] : [environmentDecorPlacementsForMission(mission.id, "world-back"), environmentDecorPlacementsForMission(mission.id, "actor-occluder")],
+      images: assets.environmentProps, pits: state.world.pits, ferns: forest ? assets.foregroundFerns : null, trunks: forest ? assets.treeTrunk : null,
+      root: assets.platformRoot, stone: assets.platformStone, metal: assets.platformExpedition,
+      platformImage: state.customLevel ? undefined : id => {
+        const placement = environmentGameplayPropForGeometryId(mission.id, id, encounterRun);
+        return placement?.asset.role === "platform" ? environmentPropImage(assets, placement.asset) : null;
+      },
+    },
     materials: state.customLevel?.materials, relief: assets.fpsReliefV1, passageWidth: state.world.width,
     backdropParallax: state.customLevel?.backdrop?.imageParallax ?? .06,
     backdrop: assets.customBackdropV1 ?? assets.background, groundTexture: assets.fpsGroundV1, platforms: state.world.platforms, actors, segments, hands,
@@ -10541,7 +10560,7 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       ...state.scanNodes.filter(node => !node.scanned).map(node => ({ ...node, label: 'RELEVÉ' })),
       ...state.recoveryNodes.filter(node => !node.recovered).map(node => ({ ...node, label: 'RÉCUPÉRATION' })),
       ...state.regularTrophyDrops.filter(drop => !drop.collected && (!state.trophyExtracting || state.regularTrophyDropId !== drop.id))
-        .map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))],
+        .map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))].filter(marker => !gates?.blocks(marker)),
     aim, mode: presentation.mode, maskOn: p.maskOn && !!appearance.biomaskId,
     vision: huntBiomaskVisionV1(state), health: p.health, maxHealth: p.maxHealth,
     energy: p.energy, maxEnergy: p.maxEnergy, ammo: heldAmmo, weapon: heldName,
@@ -10600,7 +10619,8 @@ function renderGame(
     // Defer this material until the first passage, outside normal mission loading.
     if (assets.fpsGroundV1 === undefined) {
       assets.fpsGroundV1 = null;
-      assets.fpsReliefV1 = loadHuntFpsReliefV1(state.customLevel?.materials, ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS, loadImage);
+      assets.fpsReliefV1 = loadHuntFpsReliefV1(state.customLevel?.materials, ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS, loadImage,
+        !state.customLevel && mission.biome === "volcano");
       void loadImage("/game/assets/fps/terrain-v1/surface.png").then(image => { assets.fpsGroundV1 = image; });
     }
     const spectral = createVisionCanvasContext(context, huntBiomaskVisionV1(state));

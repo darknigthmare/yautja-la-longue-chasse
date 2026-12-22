@@ -1,3 +1,4 @@
+import { drawHuntPassageDepthV1, type HuntFpsSceneryV1 } from "./huntPassageDepthV1.ts";
 import { drawHuntGroundV1 } from "./huntGroundV1.ts";
 import { drawFpsImmersionMeterV1 } from "./fpsImmersionV1.ts";
 import { drawHuntFpsLedgeV1, drawHuntFpsPlatformShadowV1, shadeHuntFpsPlatformV1, type HuntFpsReliefV1 } from "./huntPassageReliefV1.ts";
@@ -30,7 +31,7 @@ export function huntFirstPersonUnavailableV1(facts: { primitives?: boolean; wate
 export interface HuntFpsPointV1 { x: number; y: number }
 export interface HuntFpsRectV1 extends HuntFpsPointV1 { width: number; height: number; side?: number }
 export type HuntFirstPersonZoomV1 = 1 | 2 | 4;
-export interface HuntFpsPlatformV1 extends HuntFpsRectV1 { collision?: "solid" | "one-way" }
+export interface HuntFpsPlatformV1 extends HuntFpsRectV1 { id?: string; material?: string; collision?: "solid" | "one-way" }
 export interface HuntFpsCameraV1 {
   x: number; eyeY: number; facing: -1 | 1;
   width: number; height: number; focal: number; horizon: number; near: number; far: number;
@@ -53,6 +54,7 @@ export interface HuntFpsFrameV1 {
   backdropParallax?: number;
   materials?: HuntCustomMaterialsV1;
   relief?: HuntFpsReliefV1;
+  scenery?: HuntFpsSceneryV1;
   groundTexture?: HTMLImageElement | null;
   platforms: readonly HuntFpsPlatformV1[];
   actors: readonly HuntFpsActorV1[]; projectiles: readonly HuntFpsProjectileV1[];
@@ -301,6 +303,7 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
   sky.addColorStop(0, palette.sky); sky.addColorStop(.55, palette.haze); sky.addColorStop(1, palette.ground);
   context.fillStyle = sky; context.fillRect(0, 0, w, h);
   drawHuntGroundV1(context, frame);
+  drawHuntPassageDepthV1(context, frame);
   for (const platform of frame.platforms) drawHuntFpsPlatformShadowV1(context, frame, platform, platformHalfWidth(platform));
   type Layer = { depth: number; paint(): void };
   const layers: Layer[] = frame.platforms.flatMap(platform => projectHuntFirstPersonPlatformV1(c, platform).map(face => ({
