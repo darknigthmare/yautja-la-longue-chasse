@@ -633,7 +633,7 @@ test("the actual GameClient confirmation wears a new native mask and removes it 
 
 const huntSource = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", huntSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["selectedHandWeapon", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258", "requiredUserHunterPartsV258", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "hunterBiomaskWornV1", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentFieldTrophyVictoryV282", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
+const names = ["selectedHandWeapon", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258", "requiredUserHunterPartsV258", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "hunterBiomaskWornV1", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentFieldTrophyVictoryV282", "huntBiomaskDamageSourceV5", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
 const extracted = names.map(name => ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name).getText(ast));
 const nativeCode = ts.transpileModule(extracted.join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 const bindFrame = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });

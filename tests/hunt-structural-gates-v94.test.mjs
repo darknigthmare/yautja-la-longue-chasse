@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { biomaskGroundRectContactV5 } from '../app/game/biomaskGroundAttacksV5.ts';
 import ts from 'typescript';
 import { huntStructuralBarrierV94 as barrier } from '../app/game/systems/huntStructuralBarrierV94.ts';
 
@@ -28,7 +29,10 @@ function actual(name, globals = {}) {
   const fn = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
   assert.ok(fn, `missing live function ${name}`);
   const body = ts.transpileModule(fn.getText(ast), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
-  return runInNewContext(`${body}\n${name}`, { huntStructuralBarrierV94: barrier, ...globals });
+  return runInNewContext(`${body}\n${name}`, { huntStructuralBarrierV94: barrier,
+    // These gate fixtures drop no shell; biomask-ground-* covers its contacts.
+    huntGroundBiomaskColliderV4: () => null, biomaskGroundRectContactV5,
+    strikeHuntGroundBiomaskBeforeBodyV5: () => false, ...globals });
 }
 const fighter = (x, y = 0) => ({ id: 'fighter', x, y, width: 40, height: 80, facing: 1 });
 function boss(behavior, x, y, platforms = []) {

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
+import { biomaskGroundRectContactV5 } from "../app/game/biomaskGroundAttacksV5.ts";
 import ts from "typescript";
 import { calculateLineOfSightOcclusion, hunterMeleeWeaponFor } from "../app/game/systems/huntSystems.ts";
 
@@ -695,6 +696,9 @@ test("the native hunt routes a successful parry through normal melee collision a
     forceDecloak: (state) => { state.player.cloaked = false; },
     disturbCloak: (state, source) => { state.cloakDisturbances = [...(state.cloakDisturbances ?? []), source]; },
     huntStructuralBarrierV94: () => barrier,
+    // No shell lies on the ground here; its own contacts are covered by biomask-ground-*.
+    huntGroundBiomaskColliderV4: () => null,
+    biomaskGroundRectContactV5,
     calculateLineOfSightOcclusion,
     damageEnemy: (_state, _mission, enemy, damage, sourceKind) => {
       hits.push({ id: enemy.id, damage, sourceKind });
