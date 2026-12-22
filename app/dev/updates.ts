@@ -3,7 +3,7 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world" | "reference-parts" | "reserve-hunt" | "regional-watch";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world" | "reference-parts" | "reserve-hunt" | "regional-watch" | "flagship-ships";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
   {
@@ -269,5 +269,12 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     walkthrough: ["Choisis un clan par son nom ou son numéro. Sur les numéros, les flèches changent de poste, Début et Fin rejoignent le premier et le dernier.",
       "Revois l’attente, puis confirme le rapport du pisteur. Compare les vêtements et les deux repères de semelle.",
       "Marque les postes comparés. Les coches de cet essai disparaissent en quittant avec F8 ou en recommençant. Aucun rapport de campagne ne change."],
+  },
+  {
+    id: "dev-flagship-ships", category: "exercises", kind: "exercise", exercise: "flagship-ships",
+    label: "SPEE · Coques de chasse en 3D",
+    description: "Inspecte les quatre extérieurs, les tuyères et le train d’atterrissage sans lancer une expédition.",
+    walkthrough: ["Choisis une coque, passe du posé au vol, puis ouvre la baie de récupération en vue de dessous.",
+      "Fais glisser la vue ou utilise les flèches. La molette ou les touches + et − règlent le zoom."],
   },
 ];

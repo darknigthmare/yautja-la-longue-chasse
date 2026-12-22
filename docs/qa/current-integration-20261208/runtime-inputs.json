@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9591,
-  "bytes": 3647524778,
+  "files": 9598,
+  "bytes": 3647586889,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -555,8 +555,8 @@
     },
     {
       "path": "app/dev/exercise.tsx",
-      "bytes": 13817,
-      "sha256": "ba5da01ab127c00e31043f785217bf9943c333c252c7da7a63f4978769bb3d7c"
+      "bytes": 14003,
+      "sha256": "ee0ca732518da199c6c995ae51e348781c01b5f9465c5b47b46748ae9cfe827a"
     },
     {
       "path": "app/dev/face-fx/lab.tsx",
@@ -567,6 +567,16 @@
       "path": "app/dev/face-fx/page.tsx",
       "bytes": 408,
       "sha256": "0ee23e2647c06c7ac9193869dc938fc3ef58f06c8b81128179206d748cf5e95d"
+    },
+    {
+      "path": "app/dev/flagship-ships-exercise.module.css",
+      "bytes": 1849,
+      "sha256": "1d8bbdfb18ec59b3013d2f716fd2caea0bfd2cb071d65deedd45e1333a0af7ef"
+    },
+    {
+      "path": "app/dev/flagship-ships-exercise.tsx",
+      "bytes": 9146,
+      "sha256": "891f7c24f930ab52a4f69fe2fe1a9b3d0749ea389056b8ba0310650ee331a945"
     },
     {
       "path": "app/dev/guided-routes.module.css",
@@ -715,8 +725,8 @@
     },
     {
       "path": "app/dev/updates.ts",
-      "bytes": 28961,
-      "sha256": "456c2e632d280101883bf0e1bbe6dc51f40cf45ed2ff44c9a5f29c2fa9124b9c"
+      "bytes": 29484,
+      "sha256": "6f19715bc40a3f70ee6a792595cdc86a8d938cffc7e0cec567c7914f24618afc"
     },
     {
       "path": "app/dev/vision/page.tsx",
@@ -11054,9 +11064,14 @@
       "sha256": "d3d41abc1e0ddfd453ea6dc36af54e5278991c306d9a6f97602af926fa64164d"
     },
     {
+      "path": "app/game/spee/Panels.ts",
+      "bytes": 3592,
+      "sha256": "2064fe33e2be29e4a108cc60495ac65472ea4ed21b0858fc192de81680a63432"
+    },
+    {
       "path": "app/game/spee/PilotSeat.ts",
-      "bytes": 4353,
-      "sha256": "f8541ffda5e75a298aaeebb701f5caa8628e636729805f55b1e6ffdf12fae81f"
+      "bytes": 4908,
+      "sha256": "4d660aaf8c32d11aeced663d28a35c14fec28d69916f099bb6891664585ea48f"
     },
     {
       "path": "app/game/spee/PlanetApproach.tsx",
@@ -11574,6 +11589,26 @@
       "sha256": "841b65edd1097055fdfb05bd82aa8bb9d3db7d36b657c825d9304c50b9372de0"
     },
     {
+      "path": "app/game/spee/flagshipPlates.ts",
+      "bytes": 4163,
+      "sha256": "6b0ed0893296cbda893540cbb42f324a271c04238c9550cab4ea642c4e36fc5b"
+    },
+    {
+      "path": "app/game/spee/flagshipShell.ts",
+      "bytes": 16680,
+      "sha256": "6fb7081bcaaa86b29eef0491e8c59a0aa2a0f23deadfdf205a178f306fe71925"
+    },
+    {
+      "path": "app/game/spee/flagshipShip.ts",
+      "bytes": 18325,
+      "sha256": "81eeb80e6d9fe7763cb424d0d089ed87198149c10ca78da47a90b27c9b86518a"
+    },
+    {
+      "path": "app/game/spee/flagshipWings.ts",
+      "bytes": 9118,
+      "sha256": "ee06480e052b1a2a92d9f435cefbefaf6254d158df49d637361c80e301dc96a1"
+    },
+    {
       "path": "app/game/spee/frontier.ts",
       "bytes": 9069,
       "sha256": "dbf495c5c55b6882e3adb25027286ecaa5205d509895e0fb202d001c5070969c"
@@ -11660,8 +11695,8 @@
     },
     {
       "path": "app/game/spee/models.ts",
-      "bytes": 25636,
-      "sha256": "02e6ba2a46e6c69bb6f4722625fa8b90bdd538eade1f5fb014fcbd90c217e9ae"
+      "bytes": 23610,
+      "sha256": "fc95c1aeea2a8bd1d1cf6b17026a441e2a4d4525c9047e12a7c200e94a130cf4"
     },
     {
       "path": "app/game/spee/navigation.ts",
