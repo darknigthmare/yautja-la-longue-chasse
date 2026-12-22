@@ -2,6 +2,7 @@ import * as T from 'three';
 import {buildGallery,galleryOpenings,releaseGallery} from './GalleryMesh';
 import type {Gallery} from './gallery';
 import {surfaceFrame,shadeSoil,spatialHash,type ExoPoint,type ExoTerrain,type ExoGallery} from './exoTerrain';
+import {SOIL_COLOR,SOIL_GLSL,SOIL_NORMAL,SOIL_SHEEN} from './exoSoil';
 import {add,dot,mul,sub,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
 
@@ -85,6 +86,8 @@ export class ExoGround{
   private readonly openings:ReturnType<typeof galleryOpenings>;
   private readonly resident=new Map<ExoGallery,{root:T.Group;sections:number;blocked:boolean}>();
   private readonly basis=new T.Matrix3();
+  /** Turf colour and amount, wet ground, loose cover (snow, ash, sand) and its colour. */
+  readonly soil={turf:{value:new T.Color()},turfAmount:{value:0},wet:{value:0},loose:{value:0},looseTint:{value:new T.Color()},ripples:{value:0}};
   constructor(noise:T.Texture){
     this.mesh.frustumCulled=false;
     // Keep detail anchored in body coordinates when the chart is rebased.
@@ -92,16 +95,20 @@ export class ExoGround{
       shader.uniforms.exoOrigin={value:this.origin};
       shader.uniforms.exoBasis={value:this.basis};
       shader.uniforms.grainMap={value:noise};
+      Object.assign(shader.uniforms,this.soil);
       shader.vertexShader='varying vec3 rock;uniform vec3 exoOrigin;uniform mat3 exoBasis;\n'+
         shader.vertexShader.replace('#include <begin_vertex>',
           '#include <begin_vertex>\nrock=exoOrigin+exoBasis*position;');
-      shader.fragmentShader='varying vec3 rock;uniform sampler2D grainMap;\n'+
+      shader.fragmentShader='varying vec3 rock;uniform sampler2D grainMap;\n'+SOIL_GLSL+
         shader.fragmentShader.replace('#include <color_fragment>',`
           #include <color_fragment>
-          float grit=texture2D(grainMap,rock.xz*.25).r;
-          float stria=texture2D(grainMap,rock.yx*.0625).r;
-          float grains=texture2D(grainMap,rock.zy*.015625).r;
-          diffuseColor.rgb*=.46+.33*grit+.4*stria+.35*grains;
+          ${SOIL_COLOR}
+        `).replace('#include <normal_fragment_maps>',`
+          #include <normal_fragment_maps>
+          ${SOIL_NORMAL}
+        `).replace('#include <opaque_fragment>',`
+          ${SOIL_SHEEN}
+          #include <opaque_fragment>
         `);
     };
     this.mesh.add(this.galleries);

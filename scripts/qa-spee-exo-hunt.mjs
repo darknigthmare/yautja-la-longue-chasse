@@ -124,7 +124,8 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
     if(await resume.count())await resume.click();
     await page.locator('[data-hunt-health]').waitFor({state:'attached'});
   };
-  const start=async stage=>{await page.evaluate(s=>window.speeStage(s),stage);await mount();};
+  // Timed fights run on the light tier: software rendering must not decide them.
+  const start=async stage=>{await page.evaluate(s=>window.speeStage(s),{quality:process.env.SPEE_QA_QUALITY||'eco',...stage});await mount();};
   const save=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.hunt')));
   /** Freeze a gesture that lasts a tenth of a second. */
   const gesture=async (press,name,label)=>{
@@ -173,6 +174,19 @@ async function kill(g,limit=40){
   }
   throw Error('Proie toujours debout');
 }
+const skies={
+  jour:{sky:{biome:'jungle',sun:.6,cover:.45},pitch:.12},
+  couchant:{sky:{biome:'ruins',sun:.06,cover:.4,west:true},pitch:.1,third:true},
+  averse:{sky:{biome:'ocean',sun:.5,cover:.88,fall:.9},third:true},
+  neige:{sky:{biome:'ice',sun:.35,cover:.8,fall:.8},third:true},
+  sable:{sky:{biome:'desert',sun:.45,fall:.6},third:true},
+  desert:{sky:{biome:'desert',sun:.4,cover:.1},third:true},
+  cendre:{sky:{biome:'volcano',sun:.2,cover:.7,west:true},third:true},
+  marais:{sky:{biome:'swamp',sun:.25,cover:.6},third:true},
+  spores:{sky:{biome:'fungal',sun:.3,cover:.4},third:true},
+  nuit:{sky:{biome:'jungle',sun:-.5,cover:.4},pitch:.12,third:true},
+  survol:{sky:{biome:'ocean',sun:.5,cover:.55},altitude:6500,third:true},
+};
 const scenes={
   async pied(){
     const g=await open('pied');
@@ -311,13 +325,17 @@ const scenes={
     // Out from between the two consoles, sideways, then face the aft wall.
     await walk('w',420);
     for(let i=0;i<40&&!await page.getByText('Accrocher les 3 trophées').count();i++){await walk('d',220);await pause(130);}
-    await key('b');await pause(300);await g.shot('28-approche');
+    await key('b');await pause(300);
+    // A slow frame may overshoot the strip in front of the wall: come back to it.
+    const strip=()=>page.getByText('Accrocher les 3 trophées').count();
+    for(let i=0;i<30&&!await strip();i++){await walk('w',160);await pause(130);}
+    await g.shot('28-approche');
     await page.getByText('Accrocher les 3 trophées').waitFor();await g.shot('29-devant-le-mur');
     await key('e');await wait('[data-wall-carried="0"][data-wall-hung="19"]');await pause(330);await g.shot('30-accrochage');
     await pause(1200);await g.shot('31-mur-garni');
     const after=await g.save();
     assert.equal(after.honor,before.honor);assert.ok(after.takes.every(t=>t.hungJd!==null));
-    for(let i=0;i<30&&!await page.locator('[data-wall-sight]').count();i++){await g.turn(i%2?.12*i:-.12*i,i%6===5?-.08:0);await pause(120);}
+    for(let i=0;i<30&&!await page.locator('[data-wall-sight]').count();i++){await g.turn(i<10?.13:-.13,i%10===9?-.1:0);await pause(120);}
     await wait('[data-wall-sight]');await g.shot('32-lecture');
     await key('v');await pause(300);await g.shot('33-vue-arriere');
     await page.locator('[data-spee-action="trophies"]').click();await page.locator('[data-book-trophy]').first().waitFor();
@@ -433,6 +451,26 @@ const scenes={
     assert.equal(await page.evaluate(()=>{const p=document.querySelector('[role=dialog]');return p.scrollWidth>p.clientWidth;}),false);
     await page.locator('[data-call-drop]').tap();await page.locator('[data-call-offer]').first().waitFor();await g.shot('50-appels-390');
     await g.context.close();
+  },
+  /** Sky, light and weather: each view stands under a real sky of the catalogue. */
+  async ciel(){
+    const wanted=(process.env.SPEE_QA_SKY||Object.keys(skies).join()).split(',');
+    for(const name of wanted){
+      const {pitch=0,...stage}=skies[name],g=await open('ciel-'+name,{size:[1280,720]});
+      g.page.setDefaultTimeout(60000);
+      await g.page.evaluate(s=>window.speeStage(s),{...home,animals:[],quality:process.env.SPEE_QA_QUALITY||'high',third:false,...stage});
+      await g.page.evaluate(()=>window.speeMount());
+      await g.page.waitForFunction(()=>document.querySelector('[data-exo-phase]')||[...document.querySelectorAll('button')].some(b=>b.textContent==='Reprendre'));
+      const resume=g.page.getByRole('button',{name:'Reprendre',exact:true});
+      if(await resume.count())await resume.click();
+      await g.page.locator('[data-exo-phase]').waitFor({state:'attached'});
+      if(pitch)await g.turn(0,pitch);
+      await g.pause(300);await g.shot('ciel-'+name);
+      // Software rendering here: useful to compare tiers with each other, not as a real frame rate.
+      (report.ciel??={})[name]=await g.page.evaluate(()=>new Promise(done=>{let n=0;const from=performance.now();
+        const tick=()=>{n++;const t=performance.now()-from;if(t>2500)done(Math.round(t/n));else requestAnimationFrame(tick);};requestAnimationFrame(tick);}));
+      await g.context.close();
+    }
   },
   async cadence(){
     const g=await open('cadence');

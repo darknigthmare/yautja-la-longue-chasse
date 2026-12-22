@@ -11,6 +11,7 @@ import {makeTerrain,rangeTo} from './exoTerrain';
 import {MAX_SECTIONS,galleryFront} from './gallery';
 import {GALLERY_REACH} from './exoGalleries';
 import {BiosphereReadout} from './BiosphereReadout';
+import {exoWeather} from './exoWeather';
 import {starLanding} from './starflight';
 import type {SpeeState} from './simulation';
 import {expeditionHull} from './hull';
@@ -38,6 +39,7 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call}:Props)
     'B · Ouvrir une galerie à 3 m G · Forer à 5 m';
   const hunting=!!hunt&&onFoot&&!tunnel,reading=!!ruins?.text,facing=!!ruins?.stela&&onFoot&&!tunnel&&!hunt?.trophy,
     busy=reading||hunting&&(hunt.threats.length>0||!!hunt.sight||!!hunt.trophy);
+  const sky=exoWeather(b,e,f.time);
   const boards=!ship||ship.distance<=BOARD_RANGE;
   const action=(a:ExoAction,key:string,name:string,active=false,disabled=false)=>
     <button className={active?base.primary:undefined} data-exo-action={a} disabled={disabled}
@@ -50,6 +52,7 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call}:Props)
       <div className={base.eyebrow}>{b.kind==='moon'?'Lune':'Planète'} · {phaseName[phase]}</div>
       <h2>{b.name}</h2>
       <small>{b.environment}</small>
+      {!tunnel&&<small data-exo-weather={sky.kind}>{sky.name} · Vent {Math.round(sky.wind)} m/s</small>}
       <small>{e.lat.toFixed(5)}° · {e.lon.toFixed(5)}°</small>
       {call&&<CallLine call={call}/>}
       <BiosphereReadout log={log}/>

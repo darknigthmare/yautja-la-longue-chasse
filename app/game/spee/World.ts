@@ -30,6 +30,9 @@ export class World {
   private fastFrames=0;
   private nativeRatio=Math.min(window.devicePixelRatio || 1,1.5);
   private mode:'auto'|'eco'|'high'='auto';
+  /** Automatic play gives up volumes and cast shadows once the smallest buffer is still too slow. */
+  private strained=false;
+  get tier(){return this.mode==='auto'&&this.strained?'eco' as const:this.mode;}
   private instruments?:Cockpit;
   private size=new T.Vector2();
   readonly orbit:Orbit;
@@ -80,7 +83,7 @@ export class World {
   quality(mode:'auto'|'eco'|'high') {
     if(this.mode===mode) return;
     this.mode=mode;
-    this.slowFrames=this.fastFrames=0;
+    this.slowFrames=this.fastFrames=0;this.strained=false;
     this.nativeRatio=Math.min(window.devicePixelRatio||1,mode==='high'?2:mode==='eco'?.8:1.5);
     this.renderer.setPixelRatio(this.nativeRatio);
   }
@@ -431,6 +434,7 @@ export class World {
       this.renderer.setPixelRatio(Math.max(.6,ratio*.8));
       this.slowFrames=0;
     }
+    else if(this.mode==='auto'&&this.slowFrames>=9){this.strained=true;this.slowFrames=0;}
     if(this.mode==='auto'&&this.fastFrames>=180 && ratio<this.nativeRatio) {
       this.renderer.setPixelRatio(Math.min(this.nativeRatio,ratio*1.12));
       this.fastFrames=0;

@@ -77,6 +77,8 @@ export class ExoHabitat{
   }
   /** Nothing grows through the paved ground of a ruin. */
   clearings:readonly ExoPoint[]=[];
+  /** The scene casts real shadows: keep close growth behind the eye, drop the painted discs. */
+  cast=false;
   private load(chart:ExoChart,body:StarNode){
     this.chart=chart;this.revision++;
     const {centre,terrain}=chart;
@@ -303,13 +305,14 @@ export class ExoHabitat{
     this.surveyed();
     for(const m of this.pools)m.count=0;
     this.visibility.begin(camera);
+    this.shadow.visible=!this.cast;
     const mask=this.batch.mask(camera,this.identity,this.bounds,this.plants.length,this.revision);
     const tints=palette(body);
     const regions=localHabitats(life,e,body);
     const plots=new Map(regions.map(h=>[regionKey(h),h.plots]));
     for(let i=0;i<this.plants.length;i++){
-      if(!mask[i])continue;
       const plant=this.plants[i],p=plant.p;
+      if(!mask[i]&&!(this.cast&&p.distanceToSquared(camera.position)<45*45))continue;
       if(p.distanceToSquared(ship)<95||p.distanceToSquared(camera.position)<5)continue;
       const lod=this.visibility.lod(plant,p.distanceTo(camera.position),detail);
       if(lod<3)this.flora(plant,lod,tints,body.biome,plots.get(plant.region)?.[plant.plot],time);

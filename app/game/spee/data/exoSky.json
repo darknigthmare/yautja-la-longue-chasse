@@ -1,0 +1,20 @@
+{
+  "turf": {"jungle": 1, "swamp": 0.85, "ocean": 0.7, "ruins": 0.55, "fungal": 0.6, "desert": 0.08, "ice": 0.12, "volcano": 0.1},
+  "front": {"degrees": 1.9, "minutes": 19},
+  "quality": {
+    "eco": {"steps": 0, "scale": 0.25, "shadow": 0, "light": 0},
+    "auto": {"steps": 26, "scale": 0.4, "shadow": 1024, "light": 3},
+    "high": {"steps": 46, "scale": 0.5, "shadow": 2048, "light": 5}
+  },
+  "shadowRadius": 62,
+  "biomes": {
+    "jungle":  {"cover": [0.3, 0.86], "fall": "rain",   "from": 0.62, "fog": 0.3,  "wind": 5,  "base": 1300, "depth": 1900, "storm": 0.86},
+    "fungal":  {"cover": [0.24, 0.72], "fall": "spore", "from": 0.4,  "fog": 0.45, "wind": 3,  "base": 1200, "depth": 1300, "storm": 2},
+    "desert":  {"cover": [0.04, 0.42], "fall": "sand",  "from": 0.6,  "fog": 0.08, "wind": 9,  "base": 2300, "depth": 1000, "storm": 2},
+    "ice":     {"cover": [0.26, 0.88], "fall": "snow",  "from": 0.5,  "fog": 0.24, "wind": 7,  "base": 1200, "depth": 1300, "storm": 2},
+    "volcano": {"cover": [0.36, 0.84], "fall": "ash",   "from": 0.42, "fog": 0.4,  "wind": 6,  "base": 1700, "depth": 2100, "storm": 0.9},
+    "ocean":   {"cover": [0.22, 0.9],  "fall": "rain",  "from": 0.6,  "fog": 0.2,  "wind": 9,  "base": 1200, "depth": 2400, "storm": 0.8},
+    "swamp":   {"cover": [0.42, 0.88], "fall": "rain",  "from": 0.58, "fog": 0.75, "wind": 3,  "base": 1100, "depth": 1400, "storm": 0.92},
+    "ruins":   {"cover": [0.14, 0.72], "fall": "rain",  "from": 0.68, "fog": 0.2,  "wind": 5,  "base": 1500, "depth": 1500, "storm": 0.94}
+  }
+}

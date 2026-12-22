@@ -10,50 +10,24 @@ import {ExoCombatView} from './ExoCombatView';
 import {ExoRuinView} from './ExoRuinView';
 import {makeTerrain,rangeTo,travel,type ExoTerrain} from './exoTerrain';
 import {drillSite,surfaceOrbit,type ExoSurface} from './exoSurface';
+import {ExoAtmosphere} from './ExoAtmosphere';
+import {ExoPrecipitation} from './ExoPrecipitation';
+import tuning from './data/exoSky.json';
+import {exoWeather} from './exoWeather';
+import {exoWind} from './exoHuntSession';
+import {surfaceFrame} from './exoTerrain';
 import {StarView} from './StarView';
+import {mul} from './starCatalog';
 import {starLanding,type StarNode} from './starflight';
 import {createShip,landingConfiguration,setShipFlying} from './models';
 import type {World} from './World';
 import type {HuntScene} from './exoHuntSession';
-import type {SpeeState} from './simulation';
+import {missionJD,type SpeeState} from './simulation';
 
-function canopy(noise:T.Texture){
-  const u={light:{value:new T.Vector3()},air:{value:new T.Color()},sunset:{value:new T.Color()},cold:{value:0},
-    coverage:{value:0},mist:{value:noise},time:{value:0}};
-  const mesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    uniforms:u,depthTest:false,depthWrite:false,transparent:true,
-    vertexShader:`
-      varying vec3 sky;
-      void main(){
-        sky=vec3(position.xy/vec2(projectionMatrix[0][0],projectionMatrix[1][1]),-1.)*mat3(viewMatrix);
-        gl_Position=vec4(position.xy,1.,1.);
-      }`,
-    fragmentShader:`
-      varying vec3 sky;
-      uniform vec3 light,air,sunset;
-      uniform float coverage,time,cold;
-      uniform sampler2D mist;
-      void main(){
-        vec3 n=normalize(sky);
-        float day=smoothstep(-.28,.32,light.y);
-        float hz=exp(-max(0.,n.y)*3.2);
-        vec3 color=mix(air*.21,sunset,hz);
-        vec2 uv=n.xz/max(.08,n.y)*.035+time*.00024;
-        float vapor=.58*texture2D(mist,uv).r+.29*texture2D(mist,uv*2.7).r+.13*texture2D(mist,uv*7.9).r;
-        float cloud=smoothstep(.43,.7,vapor)*smoothstep(.0,.27,n.y);
-        color=mix(color,vec3(.63,.78,.85)*(.02+day*.98),cloud*.68);
-        float d=distance(n,light);
-        color+=vec3(1.,.79,.49)*(1.2*exp(-d*11.)+.35*exp(-d*3.)+1.9*(1.-smoothstep(.023,.026,d)));
-        float stars=pow(texture2D(mist,n.xy+n.z*.45).r,32.);
-        color+=(1.-day)*(1.-hz)*(vec3(.01,.02,.065)+.47*stars);
-        // Through the thermal mask the air is cold: clouds stay a faint veil.
-        color=mix(color,mix(vec3(.004,.006,.045),vec3(.03,.035,.17),hz)+vec3(.018,.024,.08)*cloud,cold);
-        gl_FragColor=vec4(color,coverage);
-        #include <colorspace_fragment>
-      }`,
-  }));
-  mesh.frustumCulled=false;
-  return {mesh,u};
+/** Solid parts throw and receive shade; glows, glass and flat marks do not. */
+function shadowed(mesh:T.Mesh){
+  const solid=[mesh.material].flat().every(m=>!(m instanceof T.MeshBasicMaterial)&&!m.transparent&&!(m instanceof T.ShaderMaterial));
+  mesh.castShadow=mesh.receiveShadow=solid;
 }
 
 function loop(count:number,color:number,opacity:number){
@@ -68,7 +42,8 @@ function loop(count:number,color:number,opacity:number){
  * metre-scale depth, with a floating chart origin and no cut to a loading UI. */
 export class ExoView{
   private readonly scene=new T.Scene();
-  private readonly atmosphere=new T.Scene();
+  private readonly air=new ExoAtmosphere();
+  private readonly rain=new ExoPrecipitation();
   private readonly camera=new T.PerspectiveCamera(63,1,.08,48000);
   private readonly size=new T.Vector2();
   private readonly ground:ExoGround;
@@ -82,15 +57,13 @@ export class ExoView{
   private readonly hunter=fieldScout().scout;
   private readonly combat=new ExoCombatView();
   private readonly ruins:ExoRuinView;
+  private readonly tone=new T.Color();
   private readonly jolt=new T.Vector3();
-  private readonly sun=new T.DirectionalLight(0xffecc9,2.4);
-  private readonly ambient=new T.HemisphereLight(0xd8efff,0x948295,1.8);
   private readonly fog=new T.FogExp2(0x87ceeb,.001);
   private readonly aim=loop(48,0x72ffeb,.88);
   private readonly shadow=new T.Mesh(new T.CircleGeometry(1,32).rotateX(-Math.PI/2),
     new T.MeshBasicMaterial({color:0x08121c,transparent:true,opacity:.48,depthWrite:false}));
   private readonly sky:StarView;
-  private readonly haze:ReturnType<typeof canopy>;
   private terrain?:ExoTerrain;
   private revision='';
   private clearance=0;
@@ -105,13 +78,12 @@ export class ExoView{
     this.ground=new ExoGround(noise);
     this.ruins=new ExoRuinView(noise);
     this.sky=new StarView(noise);
-    this.haze=canopy(noise);
-    this.atmosphere.add(this.haze.mesh);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
     this.scene.add(this.combat.root,this.combat.flash);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
-    this.scene.add(this.ground.mesh,this.ruins.root,this.life.root,this.hunter,this.craft,this.sun,this.ambient,this.shadow,this.aim);
+    this.scene.add(this.ground.mesh,this.ruins.root,this.life.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
+      this.rain.mesh,this.shadow,this.aim);
   }
 
   private target(e:ExoSurface,b:StarNode,chart:ExoChart){
@@ -148,9 +120,9 @@ export class ExoView{
     }
     const chart=terrainFade>0?this.ground.update(e,b,this.terrain,h):undefined;
     this.ground.mesh.visible=!!chart;
-    const soil=this.ground.mesh.material;
-    soil.opacity=terrainFade;
-    if(soil.transparent!==(terrainFade<1)){soil.transparent=terrainFade<1;soil.needsUpdate=true;}
+    const skin=this.ground.mesh.material;
+    skin.opacity=terrainFade;
+    if(skin.transparent!==(terrainFade<1)){skin.transparent=terrainFade<1;skin.needsUpdate=true;}
     const pos=chart?.position(e)??new T.Vector3();
     const at=foot&&this.terrain.passage(e,e.underground);
     if(at)pos.y+=at.floor;
@@ -180,32 +152,27 @@ export class ExoView{
     renderer.info.autoReset=false;renderer.info.reset();
     try{
       this.sky.render(renderer,c,{...f,...surfaceOrbit(e,b,f.time)});
-      const daylight=T.MathUtils.smoothstep(this.sky.sunlight.y,-.28,.32);
-      const {u}=this.haze;
-      u.light.value.copy(this.sky.sunlight);
-      u.coverage.value=1-T.MathUtils.smoothstep(h,3700,18000);
-      u.air.value.setHex(palette(b)[2]).multiplyScalar(.16+daylight*.84);
-      u.sunset.value.copy(u.air.value).lerp(new T.Color(0xe4f6fd),.37*daylight);
-      u.cold.value=foot&&hunt?.session.thermal?1:0;
-      u.time.value=f.time%1e5;
-      if(u.coverage.value>0)renderer.render(this.atmosphere,c);
-      this.sun.position.copy(this.sky.sunlight);
-      if(!daylight)this.sun.position.set(-.6,.57,-.8);
-      this.sun.color.setHex(daylight?0xffecc9:0x9ac4ff);
-      this.sun.intensity=daylight?2.7*daylight:.96;
-      this.ambient.intensity=1.45+daylight*.66;
-      this.fog.color.copy(u.sunset.value);
-      this.fog.density=.91/(1150+h*4.8);
-      const session=foot?hunt?.session:undefined,thermal=!!session?.thermal;
-      if(thermal){
-        // Cold ground and sky; only bodies, blood and the shuttle keep a heat trace.
-        this.sun.color.setHex(0x4a62ff);this.sun.intensity=.5;
-        this.ambient.color.setHex(0x3a49d8);this.ambient.groundColor.setHex(0x130a3c);this.ambient.intensity=1.25;
-        this.fog.color.setHex(0x0b0f43);this.fog.density*=4;
-      }else{this.ambient.color.setHex(0xd8efff);this.ambient.groundColor.setHex(0x948295);}
+      const session=foot?hunt?.session:undefined,thermal=!!session?.thermal,{air}=this;
+      const tier=this.world.tier,weather=exoWeather(b,e,f.time);
+      const axes=chart?.axes??surfaceFrame(e),bearing=exoWind({system:f.systemId,body:b.id},missionJD(s));
+      air.update({world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:palette(b)[2],
+        weather,bearing,time:f.time,dt,coverage:1-T.MathUtils.smoothstep(h,9000,26000),thermal,tier});
+      air.uniforms.exoHaze.value=(thermal?4:1)*(.62+1.1*weather.fog+2.6*weather.grit)/(1500+h*4.8);
+      air.uniforms.exoMist.value=thermal?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
+      air.floor.value=pos.y;
+      const {soil}=this.ground,tint=palette(b),frosty=weather.falling==='snow',dusty=weather.falling==='ash'||weather.falling==='sand';
+      soil.turf.value.setHex(tint[3]);soil.turfAmount.value=(tuning.turf as Record<string,number>)[b.biome]??.4;
+      soil.wet.value=weather.wet;soil.ripples.value=weather.falling==='sand'?1:0;
+      soil.loose.value=frosty?.45+.4*weather.fall:dusty?.18+.3*weather.fall:0;
+      soil.looseTint.value.setHex(frosty?0xe9f3f8:weather.falling==='ash'?0x4a4443:tint[1]);
+      this.fog.color.copy(air.horizon);this.fog.density=air.uniforms.exoHaze.value;
 
       c.position.add(cameraTarget);
       if(session)c.position.add(this.combat.shake(f.time,this.jolt));
+      c.updateMatrixWorld();
+      // Everything lit on this world shares one exposure and one film curve.
+      renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=air.exposure;
+      if(h<26000)air.sky(renderer,c,thermal);
       this.craft.visible=!e.ship||rangeTo(e,e.ship,b.radius).distance<1600;
       const seated=!foot&&!s.third;
       if(this.craft.visible){
@@ -227,7 +194,9 @@ export class ExoView{
         this.hunter.position.copy(pos);this.hunter.rotation.y=-yaw;
       }
       this.combat.veil(this.hunter,f.time,e.motion>.05,!!session?.hunt.cloaked);
-      this.shadow.visible=h<48&&(!foot||!this.world.firstPerson);
+      // A real shadow replaces the soft disc wherever the tier casts one.
+      const cast=air.key.castShadow&&!at&&!thermal&&h<220;
+      this.shadow.visible=h<48&&!cast&&(!foot||!this.world.firstPerson);
       this.shadow.position.copy(pos);this.shadow.position.y+=.074;
       this.shadow.scale.set(foot?.57:5.7,1,foot?.43:7);
       this.shadow.rotation.y=-yaw;
@@ -243,18 +212,28 @@ export class ExoView{
         hunter:this.hunter,places:this.life.places});
       else{this.combat.root.visible=false;this.combat.flash.intensity=0;}
       // Blades, bolt and blood are hidden on arrival. Build their shaders now, not at the first shot.
+      air.key.castShadow=cast;
+      this.life.cast=cast;
+      air.follow(pos.clone().add(new T.Vector3(0,Math.min(h,160),0)));
+      const yawOf=chart?chart.yaw(e,bearing):bearing;
+      this.tone.copy(air.fill.color).lerp(air.key.color,.35);
+      this.rain.update(weather,yawOf,pos.y,this.tone,f.time,dt,!thermal&&!(at&&at.underground)&&h<700,tier==='eco');
+      renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+      air.adopt(this.scene,shadowed);
       if(!this.warmed){this.warmed=true;renderer.compile(this.scene,c);}
       renderer.clearDepth();
       renderer.render(this.scene,c);
+      if(!at)air.veil(renderer,c);
     }finally{
+      renderer.toneMapping=T.NoToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.enabled=false;
       renderer.autoClear=clear;
       renderer.info.autoReset=reset;
     }
   }
 
   dispose(){
-    this.ruins.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
-    for(const root of [this.scene,this.atmosphere]){
+    this.air.dispose();this.ruins.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
+    for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){
           o.geometry.dispose();

@@ -1,0 +1,75 @@
+/** Ground of the distant worlds. `rock` is anchored to the world and repeats every 256 m, so
+ * each scale below divides 256. The noise is solid: cliffs are never stretched. The turf mask
+ * is shared with low growth, which stands where the ground is green. */
+export const TURF_GLSL=`
+float exoSmooth(sampler2D m,vec3 p){
+  // Value noise from the shared random tile, one texel per cell.
+  vec3 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
+  vec2 a=mod(i.xy+vec2(37.,17.)*i.z,256.),b=a+vec2(37.,17.);
+  return mix(textureLod(m,(a+u.xy+.5)/256.,0.).r,textureLod(m,(b+u.xy+.5)/256.,0.).r,u.z);
+}
+float exoTurf(sampler2D m,vec3 r){
+  return smoothstep(.36,.6,.62*exoSmooth(m,r/32.)+.38*exoSmooth(m,r/8.+11.));
+}
+`;
+export const SOIL_GLSL=TURF_GLSL+`
+uniform vec3 turf,looseTint;uniform float turfAmount,wet,loose,ripples;
+float soilWet,soilHeight,soilNear,soilRange;vec3 soilUp;
+// Four octaves; each one settles to its mean before it gets finer than a pixel.
+float soilRelief(vec3 p,float width){
+  float r=0.,k=1.,w=.5;
+  for(int i=0;i<4;i++){
+    r+=w*mix(exoSmooth(grainMap,p*k+float(i)*5.),.5,smoothstep(.35,1.,width*k));
+    k*=2.;w*=i==2?.55:.54;
+  }
+  return r;
+}
+`;
+export const SOIL_COLOR=`
+  soilRange=length(vViewPosition);
+  soilNear=1.-smoothstep(14.,70.,soilRange);
+  float pixelSize=length(fwidth(rock));
+  float coarse=soilRelief(rock/16.,pixelSize/16.),fine=soilRelief(rock,pixelSize),grit=soilRelief(rock*8.,pixelSize*8.);
+  // Angle to the vertical of the chart: cliffs are bare rock, flats hold soil.
+  soilUp=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
+  float flatness=dot(normalize(vNormal),soilUp);
+  float cliff=1.-smoothstep(.76,.93,flatness+.16*(coarse-.5));
+  vec3 soilBase=diffuseColor.rgb;
+  vec3 earth=soilBase*(.5+.5*coarse+.4*fine+.75*(grit-.5));
+  vec3 bare=mix(vec3(dot(soilBase,vec3(.33))),soilBase,.55)*(.42+.62*fine+.5*smoothstep(.42,.62,coarse));
+  vec3 c=mix(earth,bare,cliff);
+  // Small stones break the surface close to the eye.
+  float pebble=smoothstep(.72,.8,exoSmooth(grainMap,rock*4.+23.))*soilNear*(1.-cliff);
+  c=mix(c,bare*(.8+.5*grit),pebble*.8);
+  float grown=turfAmount*exoTurf(grainMap,rock)*(1.-cliff)*(1.-pebble);
+  c=mix(c,turf*(.34+.46*fine+.4*coarse+.7*(grit-.5)),grown*.85);
+  float cover=loose*smoothstep(.55,.9,flatness)*smoothstep(.25,.6,coarse*.7+.45*loose+.12*(fine-.5));
+  c=mix(c,looseTint*(.82+.2*fine+.1*(grit-.5)),cover);
+  // Hollows fill first when it rains.
+  soilWet=wet*(1.-cover)*(1.-.6*cliff);
+  float pool=soilWet*smoothstep(.55,.4,coarse+.3*(fine-.5))*smoothstep(.93,.985,flatness)*soilNear;
+  c*=1.-.42*soilWet;c=mix(c,c*.55,pool);
+  float wave=ripples*soilNear*(1.-cliff)*sin((rock.x*.8+rock.z*.6+rock.y*.5+3.*coarse)*5.6+4.*fine);
+  soilHeight=(.44*coarse+.1*fine+.03*grit*soilNear+.05*pebble)*(1.-pool)+.012*wave;
+  soilWet=max(soilWet*.35,pool);
+  diffuseColor.rgb=c;
+`;
+export const SOIL_NORMAL=`
+  {
+    // Bump from screen derivatives of the same relief that tints the ground.
+    vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);
+    vec3 r1=cross(sy,normal),r2=cross(normal,sx);
+    float det=dot(sx,r1),fade=1.-smoothstep(30.,140.,soilRange);
+    normal=normalize(abs(det)*normal-sign(det)*(dFdx(soilHeight)*r1+dFdy(soilHeight)*r2)*fade);
+  }
+`;
+/** Wet ground mirrors the sky at grazing angles and the key light in the puddles. */
+export const SOIL_SHEEN=`
+  if(soilWet>.01){
+    vec3 toEye=normalize(vViewPosition),still=normalize(mix(normal,soilUp,.8));
+    float grazing=.03+.97*pow(1.-max(0.,dot(still,toEye)),5.);
+    vec3 mirror=(vec4(reflect(-toEye,still),0.)*viewMatrix).xyz;
+    vec3 glint=directionalLights[0].color*pow(max(0.,dot(reflect(-toEye,still),directionalLights[0].direction)),240.)*exoSunShade;
+    outgoingLight+=soilWet*(grazing*mix(exoSky(normalize(vec3(mirror.x,abs(mirror.y),mirror.z))),exoGrey,.8*exoCover)+glint*.5);
+  }
+`;
