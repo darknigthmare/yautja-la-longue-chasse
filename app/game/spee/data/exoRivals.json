@@ -1,0 +1,18 @@
+{
+  "limits": {"living": 24, "kept": 96},
+  "naming": {"wounds": 2},
+  "back": {"firstS": 70, "againS": 260, "nearM": 62, "farM": 104, "stepM": 9, "liftM": 30, "stalkMps": 3.6, "calmM": 90, "restS": 90, "stalkM": 150},
+  "traits": {"feint": 3, "weave": 3, "nose": 1, "stout": 4},
+  "growth": {"bulk": 0.1, "bite": 0.08, "most": 4, "size": 0.045},
+  "feintTicks": 15, "weaveCircle": 1.5, "weaveTicks": 0.72, "noseCloak": 0.42, "noseWind": 1.5, "stoutStagger": 0.45, "retreat": 6,
+  "names": {
+    "blade": ["la Balafrée", "Flanc-Ouvert", "la Couturée", "Trois-Sillons"],
+    "plasma": ["la Brûlée", "Peau-de-Cendre", "la Calcinée", "Porte-Braise"],
+    "lance": ["la Percée", "Garde-Fer", "l’Embrochée", "Épaule-Trouée"],
+    "victor": ["Qui-Revient", "la Patiente", "Marche-sur-Toi", "la Debout"]
+  },
+  "words": {
+    "feint": "Elle feinte avant de charger", "weave": "Elle louvoie sous le canon",
+    "nose": "Le voile ne la trompe plus", "stout": "Elle encaisse les coups lourds"
+  }
+}

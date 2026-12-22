@@ -18,12 +18,13 @@ import {worldName} from './ExoHuntHud';
 import {Naturalist} from './ExoWildHud';
 import {TitanBook} from './ExoTitanHud';
 import type {TitanRegister} from './exoTitanRules';
+import {lessons,rivalName,rivalTuning,type RivalRegister} from './exoRivals';
 import {ecologyOf} from './exoLineages';
 import type {NaturalistRegister} from './exoNaturalist';
 import {adviseVision,visionName} from './exoVision';
 import css from './ExoHunt.module.css';
 
-type Props={wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+type Props={rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
@@ -58,9 +59,26 @@ function Ruins({register:r}:{register?:RuinRegister|null}){
     })}</div>;
 }
 
-export function ExoHuntBook({save,ruins,duels,gear,equip,calls,wild,titans,cities,aboard=false,answer,here,onClose}:Props){
+/** The beasts that remember the hunter: what each one carries, what each one learnt. */
+function Rivals({register,warning}:{register:RivalRegister;warning:string}){
+  const list=[...register.beasts].sort((a,b)=>Number(a.felled!==null)-Number(b.felled!==null)||b.seen-a.seen);
+  return <>{warning&&<p className={css.empty}>{warning}</p>}
+    {!list.length&&<p className={css.empty}>Aucune bête ne vous connaît. Un prédateur qui survit à deux blessures, ou qui vous laisse au sol, reçoit un nom et s’en souvient.</p>}
+    {list.map(b=>{
+      const {blade,plasma,lance}=b.scars,learnt=lessons(b);
+      return <article key={b.system+b.body+b.seed} data-book-rival={b.felled===null?'alive':'felled'}><h3>{rivalName(b)}<span>{b.felled===null?'En vie':'Abattue'}</span></h3>
+        <small>{role[b.niche]} · {worldName(b)}</small>
+        <ul className={css.species}><li data-seen={true}><Skull niche={b.niche}/><div><dl>
+          <dt>Rencontres</dt><dd>{b.meets}{b.wins?' · vous a vaincu '+b.wins+' fois':''}</dd>
+          <dt>Cicatrices</dt><dd>{[[blade,'lames'],[plasma,'plasma'],[lance,'lance']].filter(([n])=>n).map(([n,w])=>n+' '+w).join(' · ')||'Aucune'}</dd>
+          <dt>A appris</dt><dd>{learnt.map(l=>rivalTuning.words[l]).join(' · ')||'Rien encore'}</dd>
+        </dl></div></li></ul></article>;
+    })}</>;
+}
+
+export function ExoHuntBook({rivals,save,ruins,duels,gear,equip,calls,wild,titans,cities,aboard=false,answer,here,onClose}:Props){
   const close=here?'Reprendre la chasse':'Fermer';
-  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'|'flora'|'peoples'|'titans'|'cities'>(aboard&&!exoTrophies(save).length||calls?.register.active&&aboard?'calls':'wall');
+  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'|'flora'|'peoples'|'titans'|'cities'|'rivals'>(aboard&&!exoTrophies(save).length||calls?.register.active&&aboard?'calls':'wall');
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
   useEffect(()=>{back.current?.focus();},[]);
   useEffect(()=>{
@@ -86,6 +104,7 @@ export function ExoHuntBook({save,ruins,duels,gear,equip,calls,wild,titans,citie
       <button aria-pressed={page==='wall'} onClick={()=>setPage('wall')}>Trophées</button>
       <button aria-pressed={page==='species'} onClick={()=>setPage('species')}>Espèces</button>
       <button aria-pressed={page==='ruins'} onClick={()=>setPage('ruins')}>Vestiges</button>
+      {rivals&&<button aria-pressed={page==='rivals'} onClick={()=>setPage('rivals')}>Rivales</button>}
       {wild&&<button aria-pressed={page==='flora'} onClick={()=>setPage('flora')}>Herbier</button>}
       {wild&&<button aria-pressed={page==='peoples'} onClick={()=>setPage('peoples')}>Peuples</button>}
       {titans&&<button aria-pressed={page==='titans'} onClick={()=>setPage('titans')}>Colosses</button>}
@@ -95,7 +114,7 @@ export function ExoHuntBook({save,ruins,duels,gear,equip,calls,wild,titans,citie
     </nav>
     <div className={css.pages}>
       {page==='wall'&&!!duels?.length&&<p className={css.tally} data-book-duels={duels.length}>Duels gagnés dans le vide {duels.length} · {duels.slice(-6).map(d=>d.name).join(', ')}</p>}
-      {cities&&page==='cities'?<CityBook register={cities}/>:titans&&page==='titans'?<TitanBook register={titans}/>:wild&&(page==='flora'||page==='peoples')?<Naturalist register={wild} page={page}/>:page==='calls'&&calls&&answer?<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
+      {rivals&&page==='rivals'?<Rivals {...rivals}/>:cities&&page==='cities'?<CityBook register={cities}/>:titans&&page==='titans'?<TitanBook register={titans}/>:wild&&(page==='flora'||page==='peoples')?<Naturalist register={wild} page={page}/>:page==='calls'&&calls&&answer?<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
         <Skull niche={t.niche}/><strong>{exoSpecies(t,t.niche)?.name}</strong>
         <small>{styleNote[t.style]} · {arms[t.weapon]}</small><small>{worldName(t)}</small><b>+{t.value}</b></li>)}</ul>:
         <p className={css.empty}>Le mur est nu. Abattez un rôdeur ou un dominant, rejoignez son corps et maintenez E pour prélever son crâne.</p>:

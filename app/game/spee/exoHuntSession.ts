@@ -1,3 +1,5 @@
+import type {RivalEdge} from './exoRivals';
+import type {RivalMark} from './exoRivalSession';
 import tuning from './data/exoHuntTuning.json';
 import {makeTerrain, rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerrain';
 import {stream as streamTuning} from './data/exoIdentity.json';
@@ -86,6 +88,9 @@ export class ExoHuntSession {
   private action?: ExoHuntAction;
   /** Distance of a foe in the axis that the rules of the fauna do not know. */
   mark?: number;
+  /** The enemy of this world: what it knows, then what is shown of it. */
+  rival?: RivalEdge;
+  known?: RivalMark;
   private dodge = {forward: -1, right: 0};
   private last = {forward: 0, right: 0};
   private events: ExoHuntEvent[] = [];
@@ -170,7 +175,7 @@ export class ExoHuntSession {
     // Running water carries the scent away, and drowns the prints.
     if (this.wading) this.air = {...this.air, scent: Math.min(this.air.scent, streamTuning.scent), marks: Math.min(this.air.marks, streamTuning.scent)};
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm, air: this.air, perched, mark: this.mark};
+      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
     if (turn.hunt.save.tick !== this.hunt.save.tick || !world) this.harm = [];
@@ -207,6 +212,7 @@ export class ExoHuntSession {
           : event.bonus ? event.card.name + ' · Premier relevé' : event.card.name + ' · ' + protectionNote[event.protection],
           event.bonus ? 'good' : 'plain');
         break;
+      case 'feint': this.say('Feinte · Attendez la vraie charge', 'warn'); break;
       case 'parried': this.say('Coup paré · Ripostez', 'good'); break;
       case 'spear': this.say('Lance en main', 'good'); break;
       case 'decoy': this.say(event.on ? 'Leurre posé · Il attire les prédateurs' : 'Leurre éteint'); break;
@@ -291,7 +297,7 @@ export class ExoHuntSession {
   readout(log: SpaceLog, jd: number) {
     const {save, taking, healUntil} = this.hunt;
     const world = exoWorldOf(log), target = this.trophy(log);
-    const seen = readExoSight(this.hunt, log, this.air);
+    const seen = readExoSight(this.hunt, log, this.air, this.rival);
     this.sight = seen.sight;
     const contrast = this.thermal && seen.sight && world && log.exo
       ? heatContrast(seen.sight.card.thermalDeltaK, exoWeather(exoHuntBody(world)!, log.exo, log.interstellar!.time).fall) : undefined;
@@ -306,6 +312,7 @@ export class ExoHuntSession {
       wind: world && log.exo ? wrap(exoWind(world, jd) - log.exo.heading) : 0,
       hurt: seen.threats.length > 0 || save.health < tuning.hunter.health,
       air: airNote(this.air), decoy: {ready: save.tick >= this.hunt.nextDecoy && save.charge >= decoyTuning.charge, left: this.hunt.decoy ? (this.hunt.decoy.until - save.tick) / decoyTuning.lifeTicks : 0},
+      rival: seen.sight && seen.sight.id === this.known?.id ? this.known : null,
       arm: this.hunt.blade?.arm, riposte: save.tick < this.hunt.riposteUntil,
       spear: this.hunt.spear && world && log.exo ? (({distance, bearing}) => ({distance, turn: wrap(bearing - log.exo!.heading)}))(rangeTo(log.exo, this.hunt.spear, exoHuntBody(world)!.radius)) : null,
       notice: this.notice && this.notice.until > this.time ? this.notice : null,

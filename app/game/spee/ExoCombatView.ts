@@ -148,10 +148,10 @@ export class ExoCombatView {
   private readonly near = twinBlades(.5);
   private readonly far = twinBlades(.62, 1.9);
   private readonly worn = caster();
-  private readonly lance = warSpear();
-  private readonly farLance = warSpear(1.7);
+  private readonly lance = warSpear(1.55);
+  private readonly farLance = warSpear(3);
   /** The one that was thrown, in the air then in the ground. */
-  private readonly flown = warSpear(1.9);
+  private readonly flown = warSpear(3.4);
   /** Folded between the shoulders while it waits. */
   private readonly slung = warSpear(1.7);
   private readonly arc = crescent();
@@ -340,8 +340,9 @@ export class ExoCombatView {
         this.right.position.set((.17 - .05 * across) * narrow, -.23 + bob + .3 * back - .2 * across, -.46 + .1 * back - .2 * across);
         this.right.rotation.set(.2 + 1.05 * back - .55 * across, .12, -.12);
       } else if (thrust) {
-        this.right.position.set((.25 - .1 * across) * narrow, -.24 + bob + .06 * back + .05 * across, -.42 + .24 * back - .5 * across);
-        this.right.rotation.set(.12 * back + .06 * across, .1 + .06 * across, .1);
+        // Held low and wide: the whole shaft crosses the view instead of hiding behind the fist.
+        this.right.position.set((.46 - .12 * across) * narrow, -.33 + bob + .05 * back + .07 * across, -.3 + .22 * back - .42 * across);
+        this.right.rotation.set(.2 + .06 * back - .02 * across, .4 - .04 * across, .1);
       }
       if (guard) {
         this.right.position.lerp(new T.Vector3(.13 * narrow, -.12, -.44), guard); this.right.rotation.set(.75 * guard + .2 * (1 - guard), .5 * guard, .85 * guard);
@@ -361,9 +362,10 @@ export class ExoCombatView {
         for (const [a, b, s] of [[arm, elbow, 1], [other, bend, -1]] as const) { a.rotation.set(1.1 + 1.75 * back - .35 * across, -.25 * s, .1 * s); b.rotation.x = .35 + .8 * back; }
         hunter.children[0].rotation.x += .16 * back - .3 * across; hunter.children[0].position.y -= .12 * across;
       } else if (thrust) {
-        arm.rotation.set(.55 - .9 * back + .95 * across, -.1, .12); elbow.rotation.x = .75 + .75 * back - .65 * across; elbow.rotation.z = 0;
+        // Overarm, so that the shaft shows beside the head from behind.
+        arm.rotation.set(1.95 + .55 * back - .2 * across, -.1, .2); elbow.rotation.x = .5 + .95 * back - .45 * across; elbow.rotation.z = 0;
         // The shaft stays level whatever the arm does.
-        this.farLance.rotation.x = -Math.PI / 2 - (arm.rotation.x + elbow.rotation.x) + Math.PI / 2;
+        this.farLance.rotation.x = -Math.PI / 2 - (arm.rotation.x + elbow.rotation.x) + Math.PI / 2 + .1;
         other.rotation.set(1.05 + .2 * across, -.5, -.1); bend.rotation.x = .5;
         hunter.children[0].rotation.x -= .22 * across;
       } else if (guard) {

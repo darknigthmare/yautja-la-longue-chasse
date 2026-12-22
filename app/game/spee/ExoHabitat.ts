@@ -313,11 +313,12 @@ export class ExoHabitat{
     const a=chart.yaw(g,g.heading),dx=Math.sin(a),dz=-Math.cos(a);
     // The rules tell the four roles apart; the world decides which species plays each.
     const niche=exoNiche(world,entity),l=this.ecology!.beasts[niche],b=beastBuild(l),{me}=dress(l,entity.seed);
-    const scale=l.size*me.size*(.48+.52*Math.min(1,age/MATURITY))*(niche==='alpha'?1.24:1)*1.06;
+    const foe=id&&session?.known?.id===id?session.known:undefined;
+    const scale=(foe?.size??1)*l.size*me.size*(.48+.52*Math.min(1,age/MATURITY))*(niche==='alpha'?1.24:1)*1.06;
     const mode=actor?.mode,now=id?this.hunted!.session.now:0,hurt=!!actor?.woundTick&&now-actor.woundTick<7;
     const tell=mode==='tell',rush=mode==='charge',spent=mode==='recover',moving=!!actor&&!tell||['flee','hunt','migrate'].includes(activity),fled=activity==='flee';
     const crouch=(tell?.26+.02*Math.sin(time*34):rush?.1:spent?.18+.04*Math.sin(time*9):0)*b.hip*scale;
-    const pose:LivePose={stride:g.stride,walk:rush?.62:fled?.55:moving?.4:.05,crouch,seed:entity.seed,
+    const pose:LivePose={scars:foe?.scars,stride:g.stride,walk:rush?.62:fled?.55:moving?.4:.05,crouch,seed:entity.seed,
       pitch:tell?-.18:rush?.08:spent?-.3:alarm?.24:activity==='graze'?-.62-.1*Math.sin(time*2.3+entity.seed*40):.05*Math.sin(time*.8+entity.seed*50),
       gape:tell?.62:rush?.5:spent?.22+.08*Math.sin(time*7):activity==='graze'?.09+.08*Math.sin(time*5+entity.seed*30):.03,
       stir:tell?.8:rush?.2:alarm?.25:.03,warn:tell||rush?1.9+.6*Math.sin(time*22):alarm||activity==='hunt'?.9:.25};

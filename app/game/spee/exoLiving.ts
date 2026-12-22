@@ -17,7 +17,7 @@ export const LIVE_SLOTS = {
 const LIVE_GLSL = `
 attribute vec4 live,rig,joint,gait,mood,mark,tone;
 uniform float exoClock,exoGust;
-varying vec4 vLive,vMark,vTone;varying vec3 hide;varying float vWarn;
+varying vec4 vLive,vMark,vTone;varying vec3 hide,vScar;varying float vWarn;
 vec3 liveX(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(v.x,c*v.y-s*v.z,s*v.y+c*v.z);}
 vec3 liveZ(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(c*v.x-s*v.y,s*v.x+c*v.y,v.z);}
 vec3 liveAxis(vec3 v,vec3 k,float a){float c=cos(a);return v*c+cross(k,v)*sin(a)+k*dot(k,v)*(1.-c);}
@@ -65,10 +65,10 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = LIVE_GLSL + shader.vertexShader.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
       vec3 liveAt=position;livePose(liveAt,objectNormal);
-      vLive=live;vMark=mark;vTone=tone;vWarn=mood.w;
+      vLive=live;vMark=mark;vTone=tone;vWarn=mood.w;vScar=vec3(position.x,position.y,position.z-live.w)/max(.2,joint.w);
       hide=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz))/tone.w;`)
       .replace('#include <begin_vertex>', 'vec3 transformed=liveAt;');
-    shader.fragmentShader = `varying vec4 vLive,vMark,vTone;varying vec3 hide;varying float vWarn;uniform sampler2D grainMap;uniform float wet,loose;uniform vec3 looseTint;
+    shader.fragmentShader = `varying vec4 vLive,vMark,vTone;varying vec3 hide,vScar;varying float vWarn;uniform sampler2D grainMap;uniform float wet,loose;uniform vec3 looseTint;
       float hideHeight,hideGloss,hideThin;
       float hideNoise(vec3 p){
         vec3 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
@@ -79,6 +79,30 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       float hideScale(vec2 p,float blur){
         p.x+=.5*mod(floor(p.y),2.);vec2 c=fract(p)-.5;
         return mix(1.-smoothstep(.26,.66,length(c*vec2(1.,1.12))),.55,smoothstep(.25,.8,blur));
+      }
+      /** Healed wounds of a named beast, on its flanks and shoulders: three claw lines, burns, punctures. */
+      vec3 hideScar(vec3 coat,float code,float rough){
+        float cuts=mod(code,4.),burns=mod(floor(code/4.),4.),holes=floor(code/16.),side=vScar.x>0.?1.:0.;
+        vec2 q=vScar.zy+.02*(rough-.5);
+        for(float i=0.;i<3.;i++){
+          vec2 at=vec2(.2+.34*i+.1*side,.86-.1*mod(i+side,2.));
+          if(i<cuts){
+            vec2 d=q-at;d=vec2(d.x*.82+d.y*.57,d.y*.82-d.x*.57);
+            float inside=1.-smoothstep(.12,.19,abs(d.y)),line=abs(mod(d.x+.035,.07)-.035)/(.35+.65*inside);
+            float cut=(1.-smoothstep(.007,.013,line))*step(abs(d.x),.1)*inside,rim=(1.-smoothstep(.012,.026,line))*step(abs(d.x),.105)*inside;
+            coat=mix(mix(coat,vec3(.62,.36,.32),.75*rim),vec3(.86,.66,.6),cut);
+          }
+          if(i<burns){
+            float d=length((q-at-vec2(.16,-.12))*vec2(1.,1.15))+.09*(hideNoise(vScar*13.+i)-.5);
+            float core=1.-smoothstep(.05,.1,d),rim=smoothstep(.07,.1,d)*(1.-smoothstep(.1,.14,d));
+            coat=mix(coat,vec3(.035,.026,.024),core*.94);coat=mix(coat,vec3(.55,.24,.17),rim*.8);
+          }
+          if(i<holes){
+            float d=length(q-at-vec2(.17,.1));
+            coat=mix(coat,vec3(.74,.5,.44),(1.-smoothstep(.028,.05,d))*.9);coat=mix(coat,vec3(.08,.02,.02),1.-smoothstep(.012,.024,d));
+          }
+        }
+        return coat;
       }
       /** How much of the second colour lies here. */
       float hideMark(vec3 q,vec2 plane,float wide,float up){
@@ -111,6 +135,7 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       if(kind<.5||kind>5.5&&kind<6.5||kind>7.5){
         float drawn=hideMark(upright*vMark.y,hidePlane,hideWide,up);
         if(vMark.x>6.5&&kind<.5){glowLine=drawn*.5*(.6+.4*vWarn);coat*=1.-.4*drawn;}else coat=mix(coat,vTone.rgb,drawn*vMark.z);
+        if(kind<.5&&vMark.w>.004&&vMark.w<.5)coat=hideScar(coat,floor(vMark.w*130.+.5),hideMid);
         if(kind<.5)coat=mix(coat,vec3(dot(coat,vec3(.33)))*vec3(1.4,1.28,1.1)+.03,.45*(1.-smoothstep(.5,.78,up)));
         coat*=1.22*(.62+.36*hideMid+.24*hideFine*hideNear)*(.8+.26*hideCell)*(.5+.5*up);
         hideHeight=(.0024*hideCell+.009*hideMid)*hideNear;hideGloss=.03+.04*hideCell*hideNear;

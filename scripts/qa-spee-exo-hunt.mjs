@@ -249,6 +249,23 @@ const scenes={
     assert.equal((await g.hud()).huntHealth,'100');
     await g.context.close();
   },
+  async rivale(){
+    const g=await open('rivale'),{page}=g;
+    // An old enemy: scars on its hide, its name under the reticle, a feint before the charge.
+    await g.start({...home,third:false,animals:[stalker(11)],surveyed:['stalker'],rival:{wounds:{blade:1,plasma:1,lance:1},dodge:2,parry:1}});
+    await g.meet('circle');
+    const name=await page.locator('[data-hunt-rival]').getAttribute('data-hunt-rival');assert.ok(name);await g.shot('210-rivale-visee');await g.go();
+    await page.getByText('Feinte · Attendez la vraie charge').waitFor();await g.shot('211-rivale-feinte');
+    await page.keyboard.press('l');await page.getByRole('button',{name:'Rivales'}).click();
+    await page.locator('[data-book-rival=alive]').waitFor();assert.ok((await page.locator('[data-book-rival] h3').textContent()).startsWith(name));
+    await g.shot('212-rivale-registre');await g.context.close();
+    // A fresh predator leaves the hunter on the ground: it gets its name there.
+    const n=await open('rivale-nee');
+    await n.start({...home,third:true,animals:[{...stalker(9),niche:'alpha'}],surveyed:['alpha'],hunt:{health:14}});
+    await n.page.waitForFunction(()=>localStorage.getItem('spee.exo.rivals'),null,{timeout:90000,polling:100});
+    const [born]=await n.page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.rivals')).beasts);
+    assert.equal(born.origin,'victor');assert.equal(born.wins,1);await n.shot('213-rivale-nommee');await n.context.close();
+  },
   async lancer(){
     const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',g=await open('lancer'),{page}=g;
     await g.start({...home,third,animals:[stalker(24)],surveyed:['stalker']});

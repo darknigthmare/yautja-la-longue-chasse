@@ -6,6 +6,7 @@ import {ExoRuinSession} from './exoRuinSession';
 import {StarDuelSession} from './starDuelSession';
 import {banishedAt} from './starDuel';
 import {ExoCampSession,type CampTurn} from './exoCampSession';
+import {ExoRivalSession} from './exoRivalSession';
 import {ExoWildSession} from './exoWildSession';
 import {ExoTitanSession} from './exoTitanSession';
 import {ExoCitySession} from './exoCitySession';
@@ -124,6 +125,7 @@ export class Expedition {
   private readonly gear=new ExoGearSession();
   private readonly camps=new ExoCampSession(this.gear);
   private readonly wild=new ExoWildSession();
+  private readonly rivals=new ExoRivalSession();
   private readonly titans=new ExoTitanSession();
   private readonly cities=new ExoCitySession();
   private readonly duels=new StarDuelSession();
@@ -276,7 +278,8 @@ export class Expedition {
     const h=this.hunting,turn=this.wild.step(log,jd,dt,{events:h.turn,dodging:h.dodging||this.titans.aloft,quiet:h.gear?.steps??1,veiled:h.hunt.cloaked||this.titans.aloft,hunted:h.hunted(log),holding:this.inputs.holding&&!h.trophy(log)});
     const giant=this.titans.step(log,jd,dt,{events:h.turn,dodging:h.dodging,veiled:h.hunt.cloaked,sight:h.air.sight,holding:this.inputs.holding&&!h.trophy(log)&&!this.wild.target(log)});
     const law=this.cities.step(log,jd,dt,{events:h.turn,dodging:h.dodging,veiled:h.hunt.cloaked,holding:this.inputs.holding&&!h.trophy(log)});
-    for(const t of [turn,giant,law])if(t){
+    const foe=this.rivals.step(log,jd,dt,{events:h.turn,hunt:h.hunt,quiet:this.titans.aloft||h.trophy(log)!==undefined});
+    for(const t of [turn,giant,law,foe])if(t){
     h.tell(t.text,t.good);
     if(t.kits||t.charge)h.gain(t);
     if(t.good)void this.save();
@@ -870,7 +873,7 @@ export class Expedition {
     const deck=this.active&&s.phase==='hangar'?this.hunting.gallery(s.player,this.world.sighted):null;
     const hang=!!deck?.near&&deck.carried>0;
     const stellar=s.phase==='space'&&!s.space?.exo&&!s.space?.interior?s.space?.interstellar:null;
-    return {duel:stellar?this.duels.readout(stellar):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.gear.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,wild:wild?this.outdoors(wild,missionJD(s)):null,cityBook:this.book?structuredClone(this.cities.register):null,titanBook:this.book?structuredClone(this.titans.register):null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
+    return {duel:stellar?this.duels.readout(stellar):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.gear.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,wild:wild?this.outdoors(wild,missionJD(s)):null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
       huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
@@ -999,7 +1002,7 @@ export class Expedition {
   }
   load(s:SpeeState,register?:ReturnType<typeof readRegister>) {
     if(register){this.register=register;this.registerWarning=false;}
-    this.state=s;this.book=false;this.hunting.reset();this.duels.reset();this.ruins.close();this.camps.close();this.wild.reset();this.titans.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
+    this.state=s;this.book=false;this.hunting.reset();this.duels.reset();this.ruins.close();this.camps.close();this.wild.reset();this.rivals.reset();this.titans.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
     this.active=!!(s.space?.free&&(s.space.body||s.space.voyage));this.started=true;this.paused=true;this.problem='';
     this.home();this.refresh();
@@ -1007,7 +1010,7 @@ export class Expedition {
   async save() {
     const state=this.state;
     this.savedAt=state.time;
-    this.hunting.persist();this.ruins.persist();this.gear.persist();this.duels.persist();this.camps.persist();this.calls.persist();this.wild.persist();this.titans.persist();this.cities.persist();
+    this.hunting.persist();this.ruins.persist();this.gear.persist();this.duels.persist();this.camps.persist();this.calls.persist();this.wild.persist();this.rivals.persist();this.titans.persist();this.cities.persist();
     try {
       await this.store.save(state);
       if (state===this.state&&this.problem) {this.problem='';this.refresh();}
@@ -1290,6 +1293,7 @@ export class Expedition {
             if(wild&&s.space?.exo){
               this.hunting.suffer(this.wild.takeHarm());this.hunting.suffer(this.titans.takeHarm());this.hunting.suffer(this.cities.takeHarm());
               this.hunting.mark=Math.min(this.cities.ahead(s.space)??Infinity,this.titans.ahead(s.space)??Infinity);
+              this.hunting.rival=this.rivals.edge(s.space);this.hunting.known=this.rivals.mark;
               s.space=this.hunting.step(s.space,missionJD(s),1/60,this.inputs.holding&&!this.titans.aloft,this.titans.aloft);
               this.roots(s.space,missionJD(s),1/60);
             }

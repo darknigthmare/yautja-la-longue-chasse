@@ -35,10 +35,10 @@ function townsman(id: string) {
   return {...citizens({style: style as CityStyle, seed: +seed})[role], id, name: role, note: style};
 }
 const town = ['neon/11', 'ivoire/42', 'forge/7'].flatMap(c => ['c0', 'c1', 'c2', 'garde', 'lame', 'tireur', 'cuirasse', 'drone', 'trunk', 'shank'].map(r => 'cite/' + c + '/' + r));
-type Pose = {gait?: number[]; mood?: number[]; yaw?: number; detail?: number; zoom?: number; high?: number; home?: boolean};
-function draw(l: Lineage, [x, y, w, h]: number[], {gait = [1.1, .5, .05, .1], mood = [0, 0, .3, .6], yaw = .72, detail = 1, zoom = 1, high = .3, home}: Pose) {
+type Pose = {gait?: number[]; mood?: number[]; yaw?: number; detail?: number; zoom?: number; high?: number; home?: boolean; scars?: number};
+function draw(l: Lineage, [x, y, w, h]: number[], {gait = [1.1, .5, .05, .1], mood = [0, 0, .3, .6], yaw = .72, detail = 1, zoom = 1, high = .3, home, scars = 0}: Pose) {
   const started = performance.now(), g = home && l.kingdom === 'people' ? peopleHome(l, detail) : 'sculpt' in l ? (l as ReturnType<typeof landmark>).sculpt(detail) : lineageBody(l, detail), took = performance.now() - started, mesh = new T.InstancedMesh(g, !home && (l.kingdom === 'beast' || l.kingdom === 'people') ? closed : open, 1);
-  const values = {gait, mood, mark: [l.pattern, 1, .85, l.kingdom === 'beast' || l.kingdom === 'titan' ? 0 : 1], tone: [...new T.Color(l.hues[1]).toArray(), l.kingdom === 'titan' ? 3 : 1]};
+  const values = {gait, mood, mark: [l.pattern, 1, .85, l.kingdom === 'beast' || l.kingdom === 'titan' ? scars / 130 : 1], tone: [...new T.Color(l.hues[1]).toArray(), l.kingdom === 'titan' ? 3 : 1]};
   for (const [name, n] of Object.entries(LIVE_SLOTS)) g.setAttribute(name, new T.InstancedBufferAttribute(new Float32Array(values[name as keyof typeof values]), n));
   mesh.setMatrixAt(0, new T.Matrix4()); mesh.setColorAt(0, new T.Color(1, 1, 1)); mesh.customDepthMaterial = shade; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
   g.computeBoundingBox(); const box = g.boundingBox!, mid = box.getCenter(new T.Vector3()), r = box.getSize(new T.Vector3()).length() / 2;

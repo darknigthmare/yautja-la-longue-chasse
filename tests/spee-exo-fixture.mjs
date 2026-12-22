@@ -20,6 +20,9 @@ const {outputFiles} = await build({
     export * from './exoGearSession';
     export {default as gearData} from './data/exoGear.json';
     export {default as visionTuning} from './data/exoVisionTuning.json';
+    export * from './exoRivals';
+    export * from './exoRivalSession';
+    export {default as rivalData} from './data/exoRivals.json';
     export * from './exoCalls';
     export * from './exoRuins';
     export * from './exoRuinSession';

@@ -52,12 +52,12 @@ test('the wall accepts only skulls that were taken, on a real date', () => {
   for (const hungJd of [undefined, 0, Infinity, '1']) assert.equal(validExoHuntState({...save, takes: [a, {...b, hungJd}]}), false);
 });
 
-test('a V1 register keeps its trophies, aboard the shuttle, and is written back as V2', () => {
+test('a V1 register keeps its trophies, aboard the shuttle, and is written back in the current version', () => {
   const save = harvest();
   const old = copy({...save, version: 1, takes: save.takes.map(({hungJd, ...t}) => { assert.equal(hungJd, null); return t; })});
   const raw = JSON.stringify(old), read = readExoHuntState(raw);
   assert.deepEqual(read, {status: 'ok', state: save});
-  assert.equal(JSON.parse(encodeExoHuntState(read.state, raw)).version, 2);
+  assert.equal(JSON.parse(encodeExoHuntState(read.state, raw)).version, 3);
   assert.deepEqual(readExoHuntState(JSON.stringify({...old, takes: save.takes})), {status: 'invalid'});
   assert.deepEqual(readExoHuntState(JSON.stringify({...old, honor: old.honor + 1})), {status: 'invalid'});
   assert.deepEqual(readExoHuntState(JSON.stringify({...old, takes: [null]})), {status: 'invalid'});

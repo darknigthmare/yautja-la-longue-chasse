@@ -218,7 +218,7 @@ export class AudioScene {
       case 'wound': this.cue(this.feedback, event.weak ? hunt.weak : hunt.wound); break;
       case 'hurt': this.cue(this.feedback, hunt.hurt); break;
       case 'alert': this.cue(this.surroundings, hunt.alert); break;
-      case 'tell': this.cue(this.alert, hunt.tell); break;
+      case 'tell': case 'feint': this.cue(this.alert, hunt.tell); break;
       case 'charge': this.cue(this.alert, hunt.charge); break;
       case 'fall': this.cue(this.surroundings, hunt.fall); break;
       case 'scan': this.cue(this.feedback, hunt.scan); break;

@@ -29,7 +29,7 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
   return <div className={css.hud} data-hunt-health={Math.round(h.health)} data-hunt-honor={h.honor} data-hunt-kits={h.kits}
     data-hunt-veil={h.cloaked} data-hunt-thermal={h.thermal} data-hunt-vision={h.vision} data-hunt-threats={h.threats.length}
     data-hunt-gesture={h.gesture} data-hunt-arm={h.arm} data-hunt-riposte={h.riposte||undefined} data-hunt-spear={h.spear?h.spear.distance.toFixed(1):undefined} data-hunt-decoy={h.decoy.left?h.decoy.left.toFixed(2):undefined} data-hunt-drawn={t?.drawn||undefined}
-    data-hunt-target={t?.card.niche} data-hunt-known={known||undefined} data-hunt-mode={t?.mode??undefined}
+    data-hunt-target={t?.card.niche} data-hunt-rival={h.rival?.name} data-hunt-known={known||undefined} data-hunt-mode={t?.mode??undefined}
     data-hunt-distance={t?.distance.toFixed(1)} data-hunt-trophy={h.trophy?percent(h.trophy.progress):undefined}>
     <div key={h.vision} className={css.lens} data-vision={h.vision} aria-hidden="true"/>
     {h.health<=35&&<div className={css.edge} data-threat={h.threats.length>0||undefined} aria-hidden="true"/>}
@@ -44,8 +44,9 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
       {(h.cloaked||h.vision!=='bare')&&<div className={css.modes}>{h.cloaked&&<span>Voile actif</span>}{h.vision!=='bare'&&<span>Vision · {visionName(h.vision)}</span>}</div>}
     </div>
     {t&&<div className={css.card} data-known={known} aria-live="off">
-      <div><strong>{known?t.card.name:'Espèce inconnue'}</strong><span>{Math.round(t.distance)} m</span></div>
+      <div><strong>{h.rival?h.rival.name:known?t.card.name:'Espèce inconnue'}</strong><span>{Math.round(t.distance)} m</span></div>
       {t.hp<1&&<i className={css.wound} style={{'--fill':percent(t.hp)+'%'} as CSSProperties}/>}
+      {h.rival&&<small className={css.rival}>{h.rival.wounds} cicatrice{h.rival.wounds>1?'s':''} de votre main{h.rival.words.map(w=><b key={w}>{w}</b>)}</small>}
       {known?<>
         <small data-worthy={t.protection==='worthy'}>{protectionNote[t.protection]}{t.mode&&t.mode!=='lost'?' · '+modes[t.mode]:t.drawn?' · Attirée par le leurre':t.mode?' · '+modes[t.mode]:' · '+t.card.temperament}</small>
         <small>{t.card.weakSpot}</small>
