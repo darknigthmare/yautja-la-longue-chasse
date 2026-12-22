@@ -640,6 +640,27 @@ const scenes={
     await g.key('l');await page.getByRole('button',{name:'Peuples'}).click();await page.locator('[data-book-people]').waitFor();await g.shot('122-peuples');
     await g.context.close();
   },
+  /** A call in the rain: the beast leaves its path, reaches the device and breaks it. */
+  async leurre(){
+    const g=await open('leurre',{size:[1280,720]}),{page}=g;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'jungle',sun:.5,fall:.8},third:true,quality:'high',animals:[stalker(44,.12),{niche:'grazer',distance:27,bearing:-.3,heading:1.2}],surveyed:['stalker','grazer'],hunt:{health:100}});
+    await page.locator('[data-exo-air]').waitFor({state:'attached'});
+    await g.key('c');await g.key('j');await page.locator('[data-hunt-decoy]').waitFor({state:'attached'});
+    await g.pause(1500);await g.shot('130-leurre');
+    await g.pause(3500);await g.shot('131-attire');
+    await page.waitForFunction(()=>!document.querySelector('[data-hunt-decoy]'));
+    await g.context.close();
+  },
+  async leurretactile(){
+    const g=await open('leurretactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,animals:[stalker(40,.1)],surveyed:['stalker'],hunt:{health:62}});
+    await page.locator('[data-hunt-action=veil]').tap();await page.locator('[data-hunt-action=decoy]').tap();
+    await page.locator('[data-hunt-decoy]').waitFor({state:'attached'});await g.pause(900);await g.shot('132-leurre-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
   async cadence(){
     const g=await open('cadence');
     await g.start({...home,animals:[]});

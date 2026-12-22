@@ -7,6 +7,7 @@ import {makeTerrain, rangeTo, surfaceFrame, travel, wrap, type ExoPoint, type Ex
 import type {ExoSurface} from './exoSurface';
 import type {GearEffects} from './exoGear';
 import type {SpaceLog} from './space';
+import {clearAir, decoyTuning as lure, type SenseAir} from './exoSenses';
 import {
   exoHuntBody, exoNiche, exoProtection, exoSpecies, fileExoSurvey, sameExoWorld, validHuntDate,
   type ExoProtection, type ExoSpecies, type ExoWorld, type Niche,
@@ -22,7 +23,7 @@ const perTick = clock.unitsPerSecond / clock.hz;
 const rad = Math.PI / 180;
 const point = ({lat, lon}: ExoPoint) => ({lat, lon});
 
-export type ExoHuntAction = ExoWeapon | 'scan' | 'dodge' | 'heal' | 'core';
+export type ExoHuntAction = ExoWeapon | 'scan' | 'dodge' | 'heal' | 'core' | 'decoy';
 type BladePhase = 'startup' | 'active' | 'recovery';
 type Behaviour = 'circle' | 'tell' | 'charge' | 'recover' | 'flee' | 'lost';
 /** action is an edge, harvest and cloak are held. Wind blows towards this bearing in radians. */
@@ -34,7 +35,11 @@ export type ExoHuntInput = {
   fires?: readonly ExoPoint[];
   /** Wounds from what is not a resident, such as a plant that hunts. Applied once, on the next tick. */
   harm?: readonly {id: string; damage: number}[];
+  /** What the weather lets through. Absent, the air is calm and clear. */
+  air?: SenseAir;
 };
+/** A call left on the ground. It speaks to the ears only, and brings no honour. */
+export type ExoDecoy = ExoPoint & {from: number; until: number; drawn: Record<string, true>};
 /** Transient encounter information, separate from the resident's metabolic energy. */
 export type ExoEncounter = {
   hp: number; mode: Behaviour; until: number; lastSeen: ExoPoint; forget: number;
@@ -47,14 +52,16 @@ export type ExoHunt = {
   blade: {phase: BladePhase; until: number; hit: boolean} | null;
   dodgeUntil: number; nextDodge: number; nextShot: number; healUntil: number;
   restUntil: number; rechargeAt: number; revealedUntil: number; cloaked: boolean;
+  decoy: ExoDecoy | null; nextDecoy: number;
   taking: ExoTaking | null; actors: Record<string, ExoEncounter>; tracks: ExoTrack[];
 };
 type Cue =
   | {type: 'blade'; phase: BladePhase | 'idle'}
   | {type: 'plasma' | 'dodge' | 'healStart' | 'healed' | 'healCancel' | 'defeat' | 'core'}
   | {type: 'cloak'; on: boolean}
+  | {type: 'decoy'; on: boolean}
   | {type: 'miss'; weapon: ExoWeapon}
-  | {type: 'refused'; reason: 'busy' | 'mask' | 'charge' | 'stamina' | 'kits' | 'healthy' | 'target' | 'full' | 'core'}
+  | {type: 'refused'; reason: 'busy' | 'mask' | 'charge' | 'stamina' | 'kits' | 'healthy' | 'target' | 'full' | 'core' | 'decoy'}
   | {type: 'scan'; id: string; card: ExoSpecies; protection: ExoProtection; bonus: number; completed: boolean}
   | {type: 'alert' | 'tell' | 'charge' | 'evaded' | 'flee' | 'taking' | 'interrupted'; id: string}
   | {type: 'wound'; id: string; weapon: ExoWeapon; hp: number; damage: number; weak: boolean}
@@ -70,7 +77,7 @@ export function createExoHunt(save = newExoHuntState()): ExoHunt {
   return {
     save, world: null, units: 0, pending: null, blade: null, dodgeUntil: 0, nextDodge: 0,
     nextShot: 0, healUntil: 0, restUntil: 0, rechargeAt: 0, revealedUntil: 0, cloaked: false,
-    taking: null, actors: {}, tracks: [],
+    decoy: null, nextDecoy: 0, taking: null, actors: {}, tracks: [],
   };
 }
 
@@ -88,8 +95,8 @@ function field(log: SpaceLog) {
 export function exoResidentControl(hunt: ExoHunt, log: SpaceLog): ResidentControl | undefined {
   if (!field(log)) return;
   return (h, a) => {
-    const actor = hunt.actors[exoResidentId(h, a.seed)];
-    return !!actor && actor.mode !== 'lost';
+    const id = exoResidentId(h, a.seed), actor = hunt.actors[id];
+    return !!actor && actor.mode !== 'lost' || !!hunt.decoy?.drawn[id];
   };
 }
 
@@ -97,7 +104,7 @@ type Target = {id: string; h: Habitat; index: number; a: Resident; card: ExoSpec
 type Frame = {
   hunt: ExoHunt; log: SpaceLog; input: ExoHuntInput; e: ExoSurface; world: ExoWorld;
   terrain: ExoTerrain; targets: Target[]; events: ExoHuntEvent[]; noise: number; hurt: boolean;
-  harm?: ExoHuntInput['harm'];
+  harm?: ExoHuntInput['harm']; air: SenseAir;
 };
 const emit = (frame: Frame, cue: Cue) => frame.events.push({...cue, tick: frame.hunt.save.tick});
 
@@ -176,12 +183,12 @@ function reveal(frame: Frame) {
 }
 
 function detect(frame: Frame, target: Target) {
-  const {e, terrain, input, hunt, noise} = frame;
+  const {e, terrain, input, hunt, noise, air} = frame;
   const {distance, bearing} = rangeTo(e, target.a, terrain.radius);
-  const wind = input.wind === undefined ? 0 : sense.windM * Math.max(0, Math.cos(input.wind - bearing));
-  const sound = Math.max(noise, e.alert > 0 ? sense.drillM : 0, e.motion * sense.footstepFactor * (input.gear?.steps ?? 1));
+  const wind = input.wind === undefined ? 0 : sense.windM * air.scent * Math.max(0, Math.cos(input.wind - bearing));
+  const sound = air.sound * Math.max(noise, e.alert > 0 ? sense.drillM : 0, e.motion * sense.footstepFactor * (input.gear?.steps ?? 1));
   if (distance <= Math.max(wind, sound)) return true;
-  const sight = (target.a.hunter ? sense.visionM : sense.grazerM) * (hunt.cloaked ? sense.cloakFactor : 1);
+  const sight = (target.a.hunter ? sense.visionM : sense.grazerM) * (hunt.cloaked ? sense.cloakFactor : 1) * air.sight;
   if (distance > sight) return false;
   const rise = terrain.sample(target.a) + aim.targetM - e.floor - aim.eyeM;
   return clearRay(frame, distance, bearing, rise);
@@ -324,12 +331,45 @@ function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alp
 
 const firelit = ({input, e, terrain}: Frame) => !!input.fires?.some(f => rangeTo(e, f, terrain.radius).distance <= fireLight.hunterM);
 
+/** An animal that hears the call and does not sense the hunter. Predators come to it,
+ * herds move away from it: two ways of placing a prey where it is awaited. */
+function lured(frame: Frame, target: Target) {
+  const {hunt, terrain} = frame, {decoy} = hunt, {a, id, h, card} = target;
+  if (!decoy) return false;
+  const actor = hunt.actors[id], {tick} = hunt.save;
+  const to = rangeTo(a, decoy, terrain.radius);
+  const predator = target.protection === 'worthy' && (card.niche === 'stalker' || card.niche === 'alpha');
+  // A gesture already begun, a flight or a mother with her young: nothing distracts them.
+  if (actor && actor.mode !== 'circle' && actor.mode !== 'lost' || target.protection === 'young' ||
+      to.distance > (predator ? lure.hearM : lure.herdM) * frame.air.sound || a.hunter && !predator) {
+    delete decoy.drawn[id];
+    return false;
+  }
+  // The trail of the hunter is dropped. An unhurt beast keeps no memory of it.
+  if (actor) { if (actor.hp === card.hp) delete hunt.actors[id]; else actor.mode = 'lost'; }
+  decoy.drawn[id] = true;
+  h.animals[target.index] = a;
+  if (!predator) {
+    a.activity = 'migrate';
+    move(frame, target, to.bearing + Math.PI, lure.herdMps);
+  } else if (to.distance > lure.crushM) {
+    a.activity = 'hunt';
+    move(frame, target, to.bearing, lure.stalkMps);
+  } else {
+    // It turns the device over, then breaks it.
+    a.activity = 'rest'; a.heading = to.bearing;
+    decoy.until = Math.min(decoy.until, tick + lure.crushTicks);
+  }
+  return true;
+}
+
 function react(frame: Frame, target: Target) {
   const {hunt, e} = frame;
   const {a, id, h, card} = target;
   if (!a.energy) return;
   const {tick} = hunt.save;
   const sensed = detect(frame, target);
+  if (!sensed && lured(frame, target)) return;
   const actor = sensed ? engage(frame, target) : hunt.actors[id];
   if (!actor) return;
   if (sensed) {
@@ -362,7 +402,7 @@ function react(frame: Frame, target: Target) {
 
 function scan(frame: Frame) {
   const {hunt, input, world} = frame;
-  const hit = aimAt(frame, survey);
+  const hit = aimAt(frame, {...survey, range: survey.range * frame.air.sight});
   if (!hit) return emit(frame, {type: 'refused', reason: 'target'});
   const {card, protection, id} = hit.target;
   const filed = fileExoSurvey(hunt.save.catalogue, world, card.niche, input.jd);
@@ -384,17 +424,19 @@ export function exoCoreReady(hunt: ExoHunt, log: SpaceLog) {
 export type ExoSight = {
   id: string; distance: number; known: boolean; card: ExoSpecies; protection: ExoProtection;
   hp: number; mode: Behaviour | null;
+  /** Busy with the decoy. */
+  drawn: boolean;
 };
 export type ExoThreat = {id: string; bearing: number; distance: number; mode: Behaviour};
 
 /** What the mask reads now: the animal in the axis and the predators engaged,
  * bearings relative to the gaze. Same aim as the analysis; changes nothing. */
-export function readExoSight(hunt: ExoHunt, log: SpaceLog): {sight?: ExoSight; threats: ExoThreat[]} {
+export function readExoSight(hunt: ExoHunt, log: SpaceLog, air: SenseAir = clearAir): {sight?: ExoSight; threats: ExoThreat[]} {
   const site = field(log);
   if (!site) return {threats: []};
   const {e, body, world} = site;
   const frame: Frame = {hunt: {...hunt, actors: {}}, log: {...log}, input: {jd: 0}, e, world, events: [], targets: [],
-    terrain: makeTerrain(body, log.exoDigs, world.system, log.exoGalleries), noise: 0, hurt: false};
+    terrain: makeTerrain(body, log.exoDigs, world.system, log.exoGalleries), noise: 0, hurt: false, air};
   prepare(frame, body, hunt);
   const threats: ExoThreat[] = [];
   for (const {id, a, protection} of frame.targets) {
@@ -403,13 +445,13 @@ export function readExoSight(hunt: ExoHunt, log: SpaceLog): {sight?: ExoSight; t
     const {bearing, distance} = rangeTo(e, a, body.radius);
     threats.push({id, mode, distance, bearing: wrap(bearing - e.heading)});
   }
-  const hit = aimAt(frame, survey);
+  const hit = aimAt(frame, {...survey, range: survey.range * air.sight});
   if (!hit) return {threats};
   const {id, card, protection} = hit.target;
   const known = !!hunt.save.catalogue.find(s => sameExoWorld(s, world))?.sightings.some(s => s.niche === card.niche);
   const actor = hunt.actors[id];
   return {threats, sight: {id, card, protection, known, distance: hit.distance,
-    hp: (actor?.hp ?? card.hp) / card.hp, mode: actor?.mode ?? null}};
+    hp: (actor?.hp ?? card.hp) / card.hp, mode: actor?.mode ?? null, drawn: !!hunt.decoy?.drawn[id]}};
 }
 
 function core(frame: Frame) {
@@ -420,6 +462,22 @@ function core(frame: Frame) {
   hunt.save.catalogue = filed.catalogue;
   hunt.save.kits = Math.min(hunter.kits, hunt.save.kits + survey.coreKits);
   emit(frame, {type: 'core'});
+}
+
+/** Thrown along the gaze, it stops at the first rise. The veil holds: nothing here is a blow. */
+function throwDecoy(frame: Frame) {
+  const {hunt, e, terrain} = frame, s = hunt.save;
+  let at = point(e);
+  for (let d = 2; d <= lure.throwM; d += 2) {
+    const next = travel(e, e.heading, d, terrain.radius);
+    if (terrain.sample(next) > e.floor + aim.eyeM + 1 + .25 * d || blocked(terrain, next) ||
+        rangeTo(next, e.ship!, terrain.radius).distance < aim.shipRadius) break;
+    at = {lat: next.lat, lon: next.lon};
+  }
+  s.charge -= lure.charge; hunt.rechargeAt = s.tick + mask.rechargeDelay;
+  hunt.nextDecoy = s.tick + lure.cooldownTicks;
+  hunt.decoy = {...at, from: s.tick, until: s.tick + lure.lifeTicks, drawn: {}};
+  emit(frame, {type: 'decoy', on: true});
 }
 
 function command(frame: Frame, action: ExoHuntAction) {
@@ -451,6 +509,10 @@ function command(frame: Frame, action: ExoHuntAction) {
   const load = plasma.charge * (input.gear?.plasmaCharge ?? 1);
   if (!s.charge || (action === 'plasma' && s.charge < load)) return emit(frame, {type: 'refused', reason: 'charge'});
   if (action === 'scan') return scan(frame);
+  if (action === 'decoy') {
+    if (s.tick < hunt.nextDecoy) return emit(frame, {type: 'refused', reason: 'decoy'});
+    return s.charge < lure.charge ? emit(frame, {type: 'refused', reason: 'charge'}) : throwDecoy(frame);
+  }
   if (action === 'plasma') {
     s.charge -= load;
     hunt.rechargeAt = s.tick + mask.rechargeDelay; hunt.nextShot = s.tick + plasma.cooldown;
@@ -513,6 +575,7 @@ function tick(frame: Frame) {
   hunt.pending = null;
   advanceBlade(frame);
   if (action) command(frame, action);
+  if (hunt.decoy && now >= hunt.decoy.until) { hunt.decoy = null; emit(frame, {type: 'decoy', on: false}); }
   for (const target of frame.targets) {
     react(frame, target);
     if (!hunt.save.health) break;
@@ -533,7 +596,7 @@ function tick(frame: Frame) {
     hunt.rechargeAt = now + mask.rechargeDelay;
     if (!s.charge) reveal(frame);
   } else if (now >= hunt.rechargeAt) s.charge = Math.min(mask.charge, s.charge + mask.chargePerSecond * (input.gear?.recharge ?? 1) / clock.hz);
-  while (hunt.tracks.length && now - hunt.tracks[0].tick >= wound.fadeTicks) hunt.tracks.shift();
+  while (hunt.tracks.length && now - hunt.tracks[0].tick >= wound.fadeTicks * frame.air.marks) hunt.tracks.shift();
 }
 
 function rescue(frame: Frame) {
@@ -570,8 +633,9 @@ export function stepExoHunt(old: ExoHunt, log: SpaceLog, input: ExoHuntInput, se
   hunt.save = {...start.save};
   hunt.actors = {}; hunt.tracks = [...start.tracks];
   hunt.blade = start.blade && {...start.blade};
+  hunt.decoy = start.decoy && {...start.decoy, drawn: {...start.decoy.drawn}};
   const terrain = makeTerrain(body, log.exoDigs, world.system, log.exoGalleries);
-  const frame: Frame = {hunt, log: {...log}, world, input, e, terrain, targets: [], events, noise: 0, hurt: false, harm: input.harm};
+  const frame: Frame = {hunt, log: {...log}, world, input, e, terrain, targets: [], events, noise: 0, hurt: false, harm: input.harm, air: input.air ?? clearAir};
   prepare(frame, body, start);
   for (let n = 0; n < steps; n++) {
     tick(frame);

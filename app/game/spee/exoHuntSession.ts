@@ -17,6 +17,7 @@ import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exoVision';
 import {exoWeather} from './exoWeather';
+import {airNote, clearAir, decoyTuning, senseAir, type SenseAir} from './exoSenses';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 export type HuntNotice = {text: string; tone: 'plain' | 'good' | 'warn'; until: number};
@@ -28,7 +29,7 @@ const HOLD = 3.4;
 const refusal: Partial<Record<string, string>> = {
   charge: 'Charge du masque insuffisante', stamina: 'Souffle court', kits: 'Plus aucun soin',
   healthy: 'Aucune blessure', target: 'Aucune bête dans l’axe', full: 'Registre de chasse plein',
-  core: 'Aucune carotte exploitable ici',
+  core: 'Aucune carotte exploitable ici', decoy: 'Leurre en recharge',
 };
 /** Why a kill or a trophy brings no honour. Shown before striking, once analysed. */
 export const protectionNote: Record<ExoProtection, string> = {
@@ -72,6 +73,8 @@ export class ExoHuntSession {
   fires?: readonly ExoPoint[];
   /** What this step alone produced: the plants that hunt read the weapons here. */
   turn: readonly ExoHuntEvent[] = [];
+  /** What the weather lets through where the hunter stands. */
+  air: SenseAir = clearAir;
   private harm: {id: string; damage: number}[] = [];
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
@@ -152,8 +155,9 @@ export class ExoHuntSession {
     if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
     const world = exoWorldOf(log);
     this.watch(log, world);
+    this.air = world && log.exo ? senseAir(exoWeather(exoHuntBody(world)!, log.exo, log.interstellar!.time)) : clearAir;
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm};
+      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm, air: this.air};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
     if (turn.hunt.save.tick !== this.hunt.save.tick || !world) this.harm = [];
@@ -190,6 +194,7 @@ export class ExoHuntSession {
           : event.bonus ? event.card.name + ' · Premier relevé' : event.card.name + ' · ' + protectionNote[event.protection],
           event.bonus ? 'good' : 'plain');
         break;
+      case 'decoy': this.say(event.on ? 'Leurre posé · Il attire les prédateurs' : 'Leurre éteint'); break;
       case 'core': this.say('Carotte analysée · Un soin composé', 'good'); break;
       case 'healed': this.say('Blessures refermées', 'good'); break;
       case 'taking': this.notice = null; break;
@@ -271,7 +276,7 @@ export class ExoHuntSession {
   readout(log: SpaceLog, jd: number) {
     const {save, taking, healUntil} = this.hunt;
     const world = exoWorldOf(log), target = this.trophy(log);
-    const seen = readExoSight(this.hunt, log);
+    const seen = readExoSight(this.hunt, log, this.air);
     this.sight = seen.sight;
     const contrast = this.thermal && seen.sight && world && log.exo
       ? heatContrast(seen.sight.card.thermalDeltaK, exoWeather(exoHuntBody(world)!, log.exo, log.interstellar!.time).fall) : undefined;
@@ -285,6 +290,7 @@ export class ExoHuntSession {
       core: this.coreReady(log), warning: this.warning, load: tuning.plasma.charge * (this.gear?.plasmaCharge ?? 1),
       wind: world && log.exo ? wrap(exoWind(world, jd) - log.exo.heading) : 0,
       hurt: seen.threats.length > 0 || save.health < tuning.hunter.health,
+      air: airNote(this.air), decoy: {ready: save.tick >= this.hunt.nextDecoy && save.charge >= decoyTuning.charge, left: this.hunt.decoy ? (this.hunt.decoy.until - save.tick) / decoyTuning.lifeTicks : 0},
       notice: this.notice && this.notice.until > this.time ? this.notice : null,
       left: world ? save.takes.filter(t => t.value > 0 && t.takenJd === null && sameExoWorld(t, world)).length : 0,
       second: save.tick / hz,

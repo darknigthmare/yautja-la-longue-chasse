@@ -48,7 +48,7 @@
   .card {right:12px;top:250px;transform:none;width:190px;padding:8px 10px;gap:2px}
   .card strong {font-size:14px}
   .hud .card small {font-size:12px}
-  .centre {bottom:212px}
+  .centre {bottom:268px}
   .deck {top:206px}
   .threat i {top:-110px}
 }
@@ -61,7 +61,7 @@
   .threat i {top:-23vh}
 }
 @media (max-height:590px) and (max-width:969px) {
-  .touch {grid-template-columns:repeat(4,52px)}
+  .touch {grid-template-columns:repeat(5,52px)}
   .vitals {top:112px;bottom:auto;left:12px}
   .centre {bottom:132px;width:300px}
 }

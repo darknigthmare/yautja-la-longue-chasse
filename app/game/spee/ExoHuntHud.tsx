@@ -28,7 +28,7 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
   const upwind=t&&Math.cos(h.wind)>.45;
   return <div className={css.hud} data-hunt-health={Math.round(h.health)} data-hunt-honor={h.honor} data-hunt-kits={h.kits}
     data-hunt-veil={h.cloaked} data-hunt-thermal={h.thermal} data-hunt-vision={h.vision} data-hunt-threats={h.threats.length}
-    data-hunt-gesture={h.gesture}
+    data-hunt-gesture={h.gesture} data-hunt-decoy={h.decoy.left?h.decoy.left.toFixed(2):undefined} data-hunt-drawn={t?.drawn||undefined}
     data-hunt-target={t?.card.niche} data-hunt-known={known||undefined} data-hunt-mode={t?.mode??undefined}
     data-hunt-distance={t?.distance.toFixed(1)} data-hunt-trophy={h.trophy?percent(h.trophy.progress):undefined}>
     <div key={h.vision} className={css.lens} data-vision={h.vision} aria-hidden="true"/>
@@ -47,7 +47,7 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
       <div><strong>{known?t.card.name:'Espèce inconnue'}</strong><span>{Math.round(t.distance)} m</span></div>
       {t.hp<1&&<i className={css.wound} style={{'--fill':percent(t.hp)+'%'} as CSSProperties}/>}
       {known?<>
-        <small data-worthy={t.protection==='worthy'}>{protectionNote[t.protection]}{t.mode?' · '+modes[t.mode]:' · '+t.card.temperament}</small>
+        <small data-worthy={t.protection==='worthy'}>{protectionNote[t.protection]}{t.mode&&t.mode!=='lost'?' · '+modes[t.mode]:t.drawn?' · Attirée par le leurre':t.mode?' · '+modes[t.mode]:' · '+t.card.temperament}</small>
         <small>{t.card.weakSpot}</small>
         {h.contrast!==undefined&&<small data-hunt-contrast={h.contrast.toFixed(2)}>{t.card.thermalDeltaK<0?'Plus froide que le sol':'Plus chaude que le sol'}{h.contrast<.45?' · contraste faible':''}</small>}
       </>:<small><kbd>X</kbd>Analyser</small>}
@@ -68,10 +68,11 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
       {button('blade','Lames','⫽')}{button('plasma','Plasma','◉',false,h.charge<h.load)}
       {button('dodge','Esquive','⤺')}{button('scan','Analyse','⌖')}
       {button('veil','Voile','◌',h.veil)}{button('thermal',lensOf(h.vision)?.label??'Vision','◐',h.vision!=='bare')}
+      {button('decoy','Leurre','⌁',h.decoy.left>0,!h.decoy.ready)}
       {button('heal','Soin','✚',h.healing>0,!h.kits||h.health>=100)}{button('book','Trophées','◈')}
     </div>
     <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>R</kbd>Plasma</span><span><kbd>Espace</kbd>Esquive</span>
-      <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Vision</span><span><kbd>L</kbd>Trophées</span></div>
+      <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Vision</span>{h.decoy.ready&&<span><kbd>J</kbd>Leurre</span>}<span><kbd>L</kbd>Trophées</span></div>
   </div>;
 }
 export const worldName=(w:{system:string;body:string})=>exoHuntBody(w)?.name??w.body;

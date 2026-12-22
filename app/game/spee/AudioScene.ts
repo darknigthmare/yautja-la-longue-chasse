@@ -45,6 +45,7 @@ const hunt = {
   charge: { tones: [tone(230, 70, .42, .11)], noises: [noise(700, 180, .4, .17)] },
   fall: { tones: [tone(140, 31, .75, .1)], noises: [noise(500, 90, .55, .19)] },
   scan: { tones: [tone(660, 660, .09, .03), tone(990, 990, .16, .035, .1)] },
+  decoy: { tones: [tone(430, 720, .16, .05), tone(410, 690, .16, .05, .3), tone(360, 250, .34, .045, .6)] },
   trophy: { tones: [tone(196, 196, .5, .06), tone(294, 294, .8, .055, .22)] },
   refused: { tones: [tone(210, 160, .12, .035)] },
   heal: { tones: [tone(290, 434, .3, .035)], noises: [noise(2200, 600, .4, .06)] },
@@ -212,6 +213,7 @@ export class AudioScene {
       case 'charge': this.cue(this.alert, hunt.charge); break;
       case 'fall': this.cue(this.surroundings, hunt.fall); break;
       case 'scan': this.cue(this.feedback, hunt.scan); break;
+      case 'decoy': if (event.on) this.cue(this.surroundings, hunt.decoy); break;
       case 'trophy': case 'core': this.cue(this.feedback, hunt.trophy); break;
       case 'healStart': case 'healed': this.cue(this.feedback, hunt.heal); break;
       case 'defeat': this.cue(this.alert, hunt.defeat); break;

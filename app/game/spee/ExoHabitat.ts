@@ -196,7 +196,7 @@ export class ExoHabitat{
   private blood(chart:ExoChart){
     const {session}=this.hunted!,now=session.hunt.save.tick;
     for(const t of session.hunt.tracks){
-      const p=chart.position(t),left=1-(now-t.tick)/tuning.wound.fadeTicks;
+      const p=chart.position(t),left=1-(now-t.tick)/(tuning.wound.fadeTicks*session.air.marks);
       if(left<=0||!this.visibility.sphereVisible(p.x,p.y,p.z,.6))continue;
       const mode=session.vision,color=mode==='heat'?left>.5?0xff9a3a:0xb0337a:mode==='trace'?0xff4fd0:mode==='relief'?0x2f7a58:0x5e0b12;
 // Drops thrown along the flight: one wide, then smaller and further ones.

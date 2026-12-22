@@ -9,6 +9,7 @@ const {outputFiles} = await build({
     export {default as sky} from './data/exoSky.json';
     export * from './exoWeather';
     export * from './exoSky';
+    export * from './exoSenses';
     export * from './exoBestiary';
     export * from './exoTrophies';
     export * from './exoHuntState';

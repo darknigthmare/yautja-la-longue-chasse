@@ -123,6 +123,12 @@ export class ExoCombatView {
   private readonly object = new T.Object3D();
   private readonly tint = new T.Color();
 
+  /** A thrown device: three feet, a throat that glows, and the call spreading over the ground. */
+  private readonly decoy = new T.Group();
+  private readonly throat = new T.Mesh(new T.IcosahedronGeometry(.085, 1), new T.MeshBasicMaterial({color: 0xffb060, toneMapped: false, fog: false}));
+  private readonly waves = [0, 1, 2].map(() => new T.Mesh(new T.RingGeometry(.93, 1, 48).rotateX(-Math.PI / 2),
+    new T.MeshBasicMaterial({color: 0xffc98a, fog: false, transparent: true, depthWrite: false, depthTest: false, side: T.DoubleSide, blending: T.AdditiveBlending})));
+
   constructor() {
     this.right.add(forearm(1), this.near);
     this.near.position.set(0, .052, .075);
@@ -131,6 +137,34 @@ export class ExoCombatView {
     this.sparks.count = 0; this.sparks.frustumCulled = false;
     this.root.add(this.rig, this.aim, this.bolt, this.trail, this.sparks);
     this.bolt.visible = this.trail.visible = false;
+    const shell = new Panels();
+    for (let i = 0; i < 3; i++) {
+      const a = i * Math.PI * 2 / 3, x = Math.cos(a), z = Math.sin(a);
+      shell.beam(bronze, [x * .05, .2, z * .05], [x * .24, 0, z * .24], .016);
+      shell.beam(dark, [x * .1, .24, z * .1], [x * .06, .42, z * .06], .02);
+    }
+    this.throat.position.y = .3;
+    this.decoy.add(shell.build('hunt-decoy', {roughness: .4, metalness: .5}), this.throat, ...this.waves);
+    // The mask outlines the call through the grass, as it does a trophy left behind.
+    this.throat.material.depthTest = false; this.throat.material.transparent = true;
+    this.decoy.scale.setScalar(1.5); this.decoy.visible = false; this.root.add(this.decoy);
+  }
+
+  /** `from` 0 to 1 along the throw, then it stands and calls. */
+  private call(scene: HuntScene, at: T.Vector3 | undefined, feet: T.Vector3) {
+    const {decoy} = scene.session.hunt;
+    this.decoy.visible = !!decoy && !!at;
+    if (!decoy || !at) return;
+    const age = (scene.session.now - decoy.from) / tuning.clock.hz, fly = Math.min(1, age / .55), beat = age * .75;
+    this.decoy.position.lerpVectors(feet, at, fly); this.decoy.position.y += (1 - fly) * 1.4 + 3.2 * fly * (1 - fly);
+    this.decoy.rotation.y = fly * 9;
+    this.throat.scale.setScalar(1 + .45 * Math.max(0, Math.sin(beat * Math.PI * 2)));
+    this.waves.forEach((wave, i) => {
+      const t = (beat + i / 3) % 1;
+      wave.visible = fly === 1 && !this.motion?.matches;
+      wave.position.y = .5; wave.scale.setScalar(.4 + 5.2 * t);
+      wave.material.opacity = .55 * (1 - t) ** 2;
+    });
   }
 
   /** The far body wears the same weapons as the near arm. */
@@ -192,7 +226,7 @@ export class ExoCombatView {
 
   update(e: ExoSurface, scene: HuntScene, camera: T.PerspectiveCamera, view: {
     dt: number; time: number; first: boolean; yaw: number; feet: T.Vector3; hunter: T.Group;
-    places: ReadonlyMap<string, T.Vector3>;
+    places: ReadonlyMap<string, T.Vector3>; decoy?: T.Vector3;
   }) {
     const {dt, time, first, yaw, feet, hunter, places} = view, {session} = scene, {hunt} = session;
     const shown = e.onFoot && !e.underground;
@@ -210,6 +244,7 @@ export class ExoCombatView {
     const side = new T.Vector3(Math.cos(yaw), 0, Math.sin(yaw));
     const muzzle = eye.clone().addScaledVector(side, first ? -.34 : -.4).addScaledVector(axis, first ? .62 : .3);
     muzzle.y += .08;
+    this.call(scene, view.decoy, feet);
     this.contacts(scene, places, muzzle, eye.clone().addScaledVector(axis, plasma.range));
 
     // One swing: drawn back, slashed across the view, returned to guard.
