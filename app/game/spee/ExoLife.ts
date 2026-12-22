@@ -59,6 +59,13 @@ export class LivingPools {
   home(l: People, lod: number, o: T.Matrix4) {
     this.put(this.pool('home/' + l.id + '/' + lod, 24, true, () => peopleHome(l, GRAIN[lod])), o, warmth.setRGB(1, 1, 1), l, {}, 0, 1);
   }
+  /** What neither walks nor grows: same light, same weather. */
+  thing(name: string, lod: number, room: number, sculpt: (detail: number) => T.BufferGeometry, o: T.Matrix4, color: T.Color, hue: string, grain: number, seed: number) {
+    const {draw, slots: [gait, mood, pattern, tone]} = this.pool(name + '/' + lod, room, true, () => sculpt(GRAIN[lod])), i = draw.count;
+    if (i >= room) return;
+    draw.setMatrixAt(i, o); draw.setColorAt(i, color); draw.count++;
+    gait.setXYZW(i, 0, 0, 0, 0); mood.setXYZW(i, 0, 0, seed, 0); pattern.setXYZW(i, 0, .3, 0, 1); second.set(hue); tone.setXYZW(i, second.r, second.g, second.b, grain);
+  }
   finish() {
     for (const {draw, slots} of this.pools.values()) {
       draw.visible = draw.count > 0;

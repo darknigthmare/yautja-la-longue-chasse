@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {buildGallery,galleryOpenings,releaseGallery} from './GalleryMesh';
 import type {Gallery} from './gallery';
-import {surfaceFrame,shadeSoil,spatialHash,type ExoPoint,type ExoTerrain,type ExoGallery} from './exoTerrain';
+import {rangeTo,surfaceFrame,shadeSoil,spatialHash,type ExoPoint,type ExoTerrain,type ExoGallery} from './exoTerrain';
 import type {FloraUniforms} from './exoFlora';
 import {SOIL_COLOR,SOIL_GLSL,SOIL_NORMAL,SOIL_SHEEN} from './exoSoil';
 import {add,dot,mul,sub,type StarNode} from './starCatalog';
@@ -58,19 +58,38 @@ export function alignFrame(site:ExoPoint,chart:ExoChart,matrix:T.Matrix4){
     0,0,0,1);
 }
 
-const spokes=112,rings=129;
-function geometry(){
+/** Two nested meshes. The near one follows the walker; the far one covers the horizon, moves rarely
+ * and is rebuilt a slice at a time while the previous one stays on screen. */
+export const LOD={near:{spokes:176,rings:80,reach:190},far:{spokes:216,rings:104,from:140,to:46000},slice:2700,drift:44,skirt:26};
+const nearRing=(i:number)=>i<34?(i+1)*.5:17*Math.pow(LOD.near.reach/17,(i-33)/(LOD.near.rings-34));
+const farRing=(i:number,scale:number)=>{
+  const from=LOD.far.from*scale;
+  return from*Math.pow(Math.max(LOD.far.to,from*4)/from,i/(LOD.far.rings-1));
+};
+function blank(count:number){
   const geo=new T.BufferGeometry();
-  const indices=[];
-  for(let i=0;i<rings;i++)for(let j=0;j<spokes;j++){
+  for(const name of ['position','color','normal'])
+    geo.setAttribute(name,new T.BufferAttribute(new Float32Array(count*3),3).setUsage(T.DynamicDrawUsage));
+  return geo;
+}
+/** Closed disc: centre, rings, then one more ring that hangs down to hide the seam. */
+function geometry(){
+  const {spokes,rings}=LOD.near,geo=blank((rings+1)*spokes+1),indices=[];
+  for(let i=0;i<=rings;i++)for(let j=0;j<spokes;j++){
     const a=1+i*spokes+j,b=1+i*spokes+(j+1)%spokes;
     if(i===0)indices.push(0,b,a);
     else indices.push(a-spokes,b,a,a-spokes,b-spokes,b);
   }
   geo.setIndex(indices);
-  for(const name of ['position','color','normal']){
-    geo.setAttribute(name,new T.BufferAttribute(new Float32Array((rings*spokes+1)*3),3).setUsage(T.DynamicDrawUsage));
+  return geo;
+}
+function annulus(){
+  const {spokes,rings}=LOD.far,geo=blank(rings*spokes),indices=[];
+  for(let i=1;i<rings;i++)for(let j=0;j<spokes;j++){
+    const a=i*spokes+j,b=i*spokes+(j+1)%spokes;
+    indices.push(a-spokes,b,a,a-spokes,b-spokes,b);
   }
+  geo.setIndex(indices);
   return geo;
 }
 
@@ -79,8 +98,17 @@ function geometry(){
 export class ExoGround{
   private readonly geo=geometry();
   readonly mesh=new T.Mesh(this.geo,new T.MeshLambertMaterial({vertexColors:true}));
+  readonly far=new T.Mesh(annulus(),new T.MeshLambertMaterial({vertexColors:true}));
   chart?:ExoChart;
   private terrain?:ExoTerrain;
+  /** In flight both meshes grow by powers of two: same cost, wider cells. */
+  private scale=1;
+  private readonly rim={value:(LOD.near.reach-1)**2};
+  private readonly farOrigin=new T.Vector3();
+  private readonly farBasis=new T.Matrix3();
+  /** Where the far mesh on screen was sampled, and the one being prepared. */
+  private farSite?:ExoPoint;
+  private work?:{site:ExoPoint;chart:ExoChart;next:number;pos:Float32Array;tint:Float32Array};
 
   private readonly origin=new T.Vector3();
   private readonly galleries=new T.Group();
@@ -96,11 +124,11 @@ export class ExoGround{
       exoClock:{value:0},exoGust:{value:0},exoWindTo:{value:new T.Vector2(0,1)},exoDrift:{value:new T.Vector3()}};
     this.mesh.frustumCulled=false;
     // Keep detail anchored in body coordinates when the chart is rebased.
-    this.mesh.material.onBeforeCompile=shader=>{
-      Object.assign(shader.uniforms,this.flora);
-      shader.vertexShader='varying vec3 rock;uniform vec3 exoOrigin;uniform mat3 exoBasis;\n'+
+    const dress=(material:T.MeshLambertMaterial,anchor:Record<string,T.IUniform>)=>{material.onBeforeCompile=shader=>{
+      Object.assign(shader.uniforms,this.flora,anchor);
+      shader.vertexShader='varying float exoHigh;varying vec3 rock;uniform vec3 exoOrigin;uniform mat3 exoBasis;\n'+
         shader.vertexShader.replace('#include <begin_vertex>',
-          '#include <begin_vertex>\nrock=exoOrigin+exoBasis*position;');
+          '#include <begin_vertex>\nrock=exoOrigin+exoBasis*position;exoHigh=position.y;');
       shader.fragmentShader='varying vec3 rock;uniform sampler2D grainMap;\n'+SOIL_GLSL+
         shader.fragmentShader.replace('#include <color_fragment>',`
           #include <color_fragment>
@@ -112,9 +140,22 @@ export class ExoGround{
           ${SOIL_SHEEN}
           #include <opaque_fragment>
         `);
-    };
+    };};
+    dress(this.mesh.material,{});
     this.mesh.add(this.galleries);
     this.openings=galleryOpenings(this.mesh.material);
+    dress(this.far.material,{exoOrigin:{value:this.farOrigin},exoBasis:{value:this.farBasis},exoRim:this.rim});
+    this.far.material.customProgramCacheKey=()=>'exo-far';
+    // The near disc owns its circle: the coarse mesh is cut there, never blended through it.
+    const under=this.far.material.onBeforeCompile;
+    this.far.material.onBeforeCompile=(shader,renderer)=>{
+      under.call(this.far.material,shader,renderer);
+      shader.vertexShader='varying vec2 farXZ;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfarXZ=(modelMatrix*vec4(position,1.)).xz;');
+      shader.fragmentShader='varying vec2 farXZ;uniform float exoRim;\n'+shader.fragmentShader.replace('#include <color_fragment>',
+        'if(dot(farXZ,farXZ)<exoRim)discard;\n#include <color_fragment>');
+    };
+    this.far.frustumCulled=false;this.far.matrixAutoUpdate=false;
+    this.mesh.add(this.far);
   }
   private tunnels(chart:ExoChart,origin:ExoPoint,biome:string){
     const keep=new Set<ExoGallery>();
@@ -157,35 +198,87 @@ export class ExoGround{
     const d=exoDrift.value as T.Vector3,go=this.gale.set(Math.sin(bearing),0,-Math.cos(bearing)).applyMatrix3(this.basis).multiplyScalar(speed*dt/8);
     d.add(go);d.set(d.x%256,d.y%256,d.z%256);
   }
-  update(e:ExoPoint,body:StarNode,terrain:ExoTerrain,altitude:number){
-    const r=body.radius,center=mul(surfaceFrame(e).up,r);
-    if(this.terrain===terrain&&this.chart&&
-        new T.Vector3().copy(center).distanceTo(this.chart.centre)<Math.max(6,altitude*.33))return this.chart;
-    this.terrain=terrain;
-    const chart=this.chart=localChart(e,terrain),{east,north,up}=chart.axes;
-    this.origin.set(center.x%256,center.y%256,center.z%256);
-    this.basis.set(east.x,up.x,-north.x,east.y,up.y,-north.y,east.z,up.z,-north.z);
-    const pos=this.geo.getAttribute('position'),tints=this.geo.getAttribute('color');
+  private anchor(chart:ExoChart,origin:T.Vector3,basis:T.Matrix3){
+    const {axes:{east,north,up},centre}=chart;
+    origin.set(centre.x%256,centre.y%256,centre.z%256);
+    basis.set(east.x,up.x,-north.x,east.y,up.y,-north.y,east.z,up.z,-north.z);
+  }
+  /** Position and tint of the ground at a point of the tangent frame of a chart. */
+  private painter(chart:ExoChart,body:StarNode,pos:Float32Array,tint:Float32Array,far:boolean){
+    const {terrain,axes:{east,north,up}}=chart,r=terrain.radius;
     const [soil,crest]=palette(body),light=new T.Color(crest),dark=new T.Color(soil),color=new T.Color();
-    const update=(index:number,u:number,v:number,t:number)=>{
+    return (index:number,u:number,v:number,t:number)=>{
       const x=east.x*u+north.x*v+up.x*t,y=east.y*u+north.y*v+up.y*t,z=east.z*u+north.z*v+up.z*t;
-      const base=terrain.base(x,y,z),cut=terrain.cut(x,y,z),h=base-cut,k=1+h/r;
-      pos.setXYZ(index,u*k,t*k-r,-v*k);
-      const grit=spatialHash(Math.floor(x*1.6),Math.floor(y*1.6),Math.floor(z*1.6),terrain.seed);
+      const base=terrain.base(x,y,z,far),cut=far?0:terrain.cut(x,y,z),h=base-cut,k=1+h/r,n=index*3;
+      pos[n]=u*k;pos[n+1]=t*k-r;pos[n+2]=-v*k;
+      const grit=far?.5:spatialHash(Math.floor(x*1.6),Math.floor(y*1.6),Math.floor(z*1.6),terrain.seed);
       color.copy(dark).lerp(light,shadeSoil(base)+.132*(grit-.5)).multiplyScalar(1-.72*Math.min(1,cut*1.6));
-      tints.setXYZ(index,color.r,color.g,color.b);
+      tint[n]=color.r;tint[n+1]=color.g;tint[n+2]=color.b;
     };
-    update(0,0,0,r);
-    for(let i=0;i<rings;i++){
-      const d=i<38?(i+1)*.5:19*Math.pow(1.09,i-37);
-      const horizontal=r*Math.sin(d/r),vertical=r*Math.cos(d/r);
-      for(let j=0;j<spokes;j++){
-        const angle=j*(2*Math.PI/spokes);
-        update(1+i*spokes+j,Math.sin(angle)*horizontal,Math.cos(angle)*horizontal,vertical);
+  }
+  /** Distant relief. `all` fills it at once: arrival, a new world, or a jump further than the margin. */
+  private horizon(e:ExoPoint,body:StarNode,chart:ExoChart,fresh:boolean){
+    const {terrain}=chart,{spokes,rings}=LOD.far,count=spokes*rings,step=LOD.drift*this.scale;
+    if(fresh){this.farSite=undefined;this.work=undefined;}
+    const drift=this.farSite?rangeTo(this.farSite,e,terrain.radius).distance:Infinity;
+    if(this.work&&rangeTo(this.work.site,e,terrain.radius).distance>step*2)this.work=undefined;
+    if(!this.work&&drift>step*.5)this.work={site:{lat:e.lat,lon:e.lon},chart:localChart(e,terrain),next:0,
+      pos:new Float32Array(count*3),tint:new Float32Array(count*3)};
+    const {work}=this;
+    if(work){
+      // The coarse mesh must reach the near disc from wherever it was sampled.
+      const all=drift>(LOD.near.reach-LOD.far.from)*this.scale-6,end=all?count:Math.min(count,work.next+LOD.slice);
+      const put=this.painter(work.chart,body,work.pos,work.tint,true),r=terrain.radius;
+      for(;work.next<end;work.next++){
+        const i=Math.floor(work.next/spokes),angle=(work.next%spokes)*2*Math.PI/spokes,d=farRing(i,this.scale);
+        const horizontal=r*Math.sin(d/r);
+        put(work.next,Math.sin(angle)*horizontal,Math.cos(angle)*horizontal,r*Math.cos(d/r));
+      }
+      if(work.next===count){
+        const {geometry:geo}=this.far;
+        (geo.getAttribute('position').array as Float32Array).set(work.pos);
+        (geo.getAttribute('color').array as Float32Array).set(work.tint);
+        for(const n of ['position','color'])geo.getAttribute(n).needsUpdate=true;
+        geo.computeVertexNormals();
+        this.farSite=work.site;this.anchor(work.chart,this.farOrigin,this.farBasis);
+        this.work=undefined;
       }
     }
+    if(this.farSite){alignFrame(this.farSite,chart,this.far.matrix);this.far.matrixWorldNeedsUpdate=true;}
+  }
+  update(e:ExoPoint,body:StarNode,terrain:ExoTerrain,altitude:number){
+    const r=body.radius,center=mul(surfaceFrame(e).up,r),wide=altitude/60;
+    const scale=wide<=1?1:wide>this.scale||wide<this.scale*.4?2**Math.ceil(Math.log2(wide)):this.scale;
+    const fresh=this.terrain!==terrain||scale!==this.scale;
+    this.scale=scale;this.rim.value=(LOD.near.reach*scale-1)**2;
+    if(!fresh&&this.chart&&
+        new T.Vector3().copy(center).distanceTo(this.chart.centre)<Math.max(6,altitude*.33)){
+      this.horizon(e,body,this.chart,false);
+      return this.chart;
+    }
+    this.terrain=terrain;
+    const chart=this.chart=localChart(e,terrain),{spokes,rings}=LOD.near;
+    this.anchor(chart,this.origin,this.basis);
+    const pos=this.geo.getAttribute('position'),tints=this.geo.getAttribute('color');
+    const at=pos.array as Float32Array,tint=tints.array as Float32Array,put=this.painter(chart,body,at,tint,false);
+    put(0,0,0,r);
+    for(let i=0;i<rings;i++){
+      const d=nearRing(i)*scale,horizontal=r*Math.sin(d/r),vertical=r*Math.cos(d/r);
+      for(let j=0;j<spokes;j++){
+        const angle=j*(2*Math.PI/spokes);
+        put(1+i*spokes+j,Math.sin(angle)*horizontal,Math.cos(angle)*horizontal,vertical);
+      }
+    }
+    // The skirt hangs from the last ring.
+    const last=(1+(rings-1)*spokes)*3,hang=(1+rings*spokes)*3;
+    at.copyWithin(hang,last,hang);tint.copyWithin(hang,last,hang);
+    for(let j=0;j<spokes;j++)at[hang+j*3+1]-=LOD.skirt*scale;
     pos.needsUpdate=tints.needsUpdate=true;
     this.geo.computeVertexNormals();
+    // Its own slope must not darken the rim.
+    const normal=this.geo.getAttribute('normal').array as Float32Array,inner=(1+(rings-2)*spokes)*3;
+    normal.copyWithin(last,inner,last);normal.copyWithin(hang,inner,last);
+    this.horizon(e,body,chart,fresh);
     this.tunnels(chart,e,body.biome);
     return chart;
   }

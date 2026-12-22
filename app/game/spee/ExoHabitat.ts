@@ -10,6 +10,8 @@ import {exoResidentId} from './exoTrophies';
 import {boulderGeometry,floraMaterial,frondGeometry,type FloraUniforms} from './exoFlora';
 import {beastBuild} from './exoBeasts';
 import {TitanView} from './ExoTitanView';
+import {LandmarkView} from './ExoLandmarkView';
+import {feet} from './exoLandmarks';
 import {LivingPools,WildLife,dress,type LivePose} from './ExoLife';
 import {ecologyOf,plantAt,type Ecology,type Plant as Growth} from './exoLineages';
 import {hamletsNear,naturalistTuning} from './exoNaturalist';
@@ -51,6 +53,7 @@ export class ExoHabitat{
   private readonly living:LivingPools;
   private readonly wilds:WildLife;
   readonly titans:TitanView;
+  readonly landmarks:LandmarkView;
   private ecology?:Ecology;
   private native='';
   private readonly pools:T.InstancedMesh[];
@@ -76,7 +79,7 @@ export class ExoHabitat{
     const leaf=floraMaterial('leaf',flora),solid=floraMaterial('solid',flora);
     this.boulder=pool(boulderGeometry(),700,false,solid);
     this.frond=pool(frondGeometry(),2600,false,leaf);
-    this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);
+    this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);this.landmarks=new LandmarkView(this.living);
     this.pools=[this.stone,this.glow,this.shadow,this.marks,this.boulder,this.frond];
     this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root);
     const m=this.shadow.material;
@@ -121,13 +124,20 @@ export class ExoHabitat{
     const lush=['jungle','fungal','swamp'].includes(body.biome);
     // Paths and doorsteps stay open around the hearth of a hamlet.
     for(const {site} of hamletsNear(world,surfacePoint(centre),280,terrain))bare.push({...chart.position(site),r:naturalistTuning.peoples.clearM});
+    // Nor inside the foot of an arch or of a giant tree.
+    for(const l of this.landmarks.near(world,{...surfacePoint(centre)} as ExoSurface,chart))
+      bare.push({...chart.position(l),r:Math.max(...feet(l.kind,l.form).map(([x,z,r])=>Math.hypot(x,z)+r))*l.size+.6});
     for(const {position,seed} of habitatSites(centre,terrain.radius,terrain.seed)){
       const {x,y,z}=position;
       if(seed>=.038&&!terrain.cut(x,y,z)&&!terrain.opening?.(x,y,z)&&this.plants.length<1600){
         const p=chart.project(position,terrain.base(x,y,z));
         if(bare.some(c=>(c.x-p.x)**2+(c.z-p.z)**2<c.r**2))continue;
         const patch=Math.floor(spatialHash(Math.floor(x/26),Math.floor(y/26),Math.floor(z/26),7141)*1e6);
-        const kind=seed<.2?undefined:plantAt(life,seed,patch),grown=seed*119%1;
+        const rooted=seed<.2?undefined:plantAt(life,seed,patch),grown=seed*119%1;
+        // Bare walls: only what is small clings to a cliff.
+        const lean=rooted&&Math.max(Math.abs(terrain.base(x+1.2,y,z)-terrain.base(x-1.2,y,z)),Math.abs(terrain.base(x,y+1.2,z)-terrain.base(x,y-1.2,z)),Math.abs(terrain.base(x,y,z+1.2)-terrain.base(x,y,z-1.2)))/2.4;
+        const kind=rooted;
+        if(lean!==undefined&&lean>.95&&rooted!.storey)continue;
         const [low,high]=kind?[[.45,1.25],[1.5,3.9],lush?[5.6,13.5]:[3.6,8]][kind.storey]:[.7,lush?4.6:3.4];
         this.plant(seed,p,(low+(high-low)*grown**1.6)*(kind?.size??1),position,chart,kind);
       }
@@ -372,6 +382,7 @@ export class ExoHabitat{
     }
     this.ambient(chart,time);
     this.wilds.update(wild,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief'});
+    this.landmarks.update(world,e,body.biome,chart,this.visibility,this.lean);
     this.titans.update(wild?.titans,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief',dust:tints[1]});
     if(hunted){this.fallen(chart,camera.position,time);this.blood(chart);this.prints(chart);}
     if(this.places.size>400)this.places.clear();

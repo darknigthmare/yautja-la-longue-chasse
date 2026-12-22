@@ -159,6 +159,14 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   }));
   return {page,context,hud,key,shot,at,turn,face,start,mount,save,gesture,walkTo,overlaps,meet,go,pause};
 }
+/** In flight the hunt HUD is absent: wait for the surface readout instead. */
+const skyStart=g=>async stage=>{
+  await g.page.evaluate(s=>window.speeStage(s),stage);await g.page.evaluate(()=>window.speeMount());
+  await g.page.waitForFunction(()=>document.querySelector('[data-exo-phase]')||[...document.querySelectorAll('button')].some(b=>b.textContent==='Reprendre'));
+  const resume=g.page.getByRole('button',{name:'Reprendre',exact:true});
+  if(await resume.count())await resume.click();
+  await g.page.locator('[data-exo-phase]').waitFor({state:'attached'});
+};
 const home={system:'sys-c0de2a7b104f',lat:12,lon:Number(process.env.SPEE_QA_LON??-50)};
 const stalker=(distance,bearing=0)=>({niche:'stalker',distance,bearing,heading:Math.PI});
 /** Strike until the prey falls. Aim comes from the threat markers, as on screen. */
@@ -580,6 +588,17 @@ const scenes={
     assert.equal(await page.evaluate(()=>{const p=document.querySelector('[role=dialog]');return p.scrollWidth>p.clientWidth;}),false);
     await page.locator('[data-call-drop]').tap();await page.locator('[data-call-offer]').first().waitFor();await g.shot('50-appels-390');
     await g.context.close();
+  },
+  /** Relief of each biome, from the foot of the walls and from the crests. SPEE_QA_BIOME narrows the list. */
+  async relief(){
+    for(const biome of (process.env.SPEE_QA_BIOME||'jungle,fungal,desert,ice,volcano,ocean,swamp,ruins').split(','))
+      for(const vista of (process.env.SPEE_QA_VISTA||'foot,crest,wall,air').split(',')){
+        const name=`relief-${biome}-${vista}`,g=await open(name,{size:[1280,720]});
+        await (vista==='air'?skyStart(g):g.start)({...home,sky:{biome,sun:.45,cover:.35},vista:/^repere/.test(vista)?'repere':vista==='air'?'foot':vista,nth:+(vista.slice(6)||0),...vista==='air'&&{altitude:110},animals:[],third:true,quality:'high'});
+        await g.turn(0,{foot:.16,wall:.3,air:.1,crest:-.05}[vista]??.16);
+        await g.pause(500);await g.shot(name);
+        await g.context.close();
+      }
   },
   /** Sky, light and weather: each view stands under a real sky of the catalogue. */
   async ciel(){

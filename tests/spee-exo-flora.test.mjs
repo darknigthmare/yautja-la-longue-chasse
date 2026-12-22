@@ -11,7 +11,9 @@ const {outputFiles}=await build({stdin:{resolveDir:fileURLToPath(new URL('../app
   bundle:true,format:'esm',platform:'node',write:false});
 const api=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
 const {ExoGrass,ExoGround,localChart,makeTerrain,travel,starSystem,sky,PerspectiveCamera,Vector3,Matrix4}=api;
-const body=starSystem('sys-c0de2a7b104f').bodies.find(b=>b.kind==='planet'),site={lat:12,lon:-50};
+const body=starSystem('sys-c0de2a7b104f').bodies.find(b=>b.kind==='planet'),from={lat:12,lon:-50};
+// The relief has cliffs: grass is measured on a level meadow near the same place.
+const meadow=makeTerrain(body),site=Array.from({length:400},(_,i)=>travel(from,i*2.4,i*9,meadow.radius)).find(p=>[0,1,2,3,4,5].every(k=>[4,16,28].every(d=>Math.abs(meadow.sample(travel(p,k,d,meadow.radius))-meadow.sample(p))<d*.3)));
 
 test('chaque forme de plante est finie, bornée et éclairée par des normales unitaires',()=>{
   for(const name of ['crownGeometry','frondGeometry','boulderGeometry','trunkGeometry','columnGeometry','capGeometry']){

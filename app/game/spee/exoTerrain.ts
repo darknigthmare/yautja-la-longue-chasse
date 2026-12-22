@@ -1,6 +1,8 @@
 import {galleryMove,gallerySample,galleryLength,galleryLocal,GALLERY_WIDTH,RAMP,type Gallery} from './gallery';
 import {V,add,mul,sub,norm,dot,cross,unit,clamp,seedOf,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
+import {makeRelief,octave,spatialHash} from './exoRelief';
+export {spatialHash};
 
 export type ExoPoint={lat:number;lon:number};
 /** Ground kept free of plants: 16 m around a ruin, less around a halt. */
@@ -44,23 +46,6 @@ export function rotateBody(v:Vec3,b:StarNode,time:number,inverse=false){
   const x=(p:Vec3,a:number)=>V(p.x,p.y*Math.cos(a)-p.z*Math.sin(a),p.y*Math.sin(a)+p.z*Math.cos(a));
   const y=(p:Vec3,a:number)=>V(p.x*Math.cos(a)+p.z*Math.sin(a),p.y,p.z*Math.cos(a)-p.x*Math.sin(a));
   return inverse?y(x(v,-t),-w):x(y(v,w),t);
-}
-
-export function spatialHash(x:number,y:number,z:number,seed:number){
-  let h=seed^Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(z,83492791);
-  h=Math.imul(h^(h>>>16),0x7feb352d);
-  h=Math.imul(h^(h>>>15),0x846ca68b);
-  return ((h^(h>>>16))>>>0)/4294967296;
-}
-
-const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
-const smooth=(n:number)=>n*n*(3-2*n);
-function noise(x:number,y:number,z:number,seed:number,scale:number){
-  x/=scale;y/=scale;z/=scale;
-  const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);
-  const a=smooth(x-i),b=smooth(y-j),c=smooth(z-k);
-  const line=(u:number,v:number)=>mix(spatialHash(i,u,v,seed),spatialHash(i+1,u,v,seed),a);
-  return mix(mix(line(j,k),line(j+1,k),b),mix(line(j,k+1),line(j+1,k+1),b),c)-.5;
 }
 
 // A tunnel belongs to a geographic entrance, never to the transient render
@@ -125,9 +110,12 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     }
     return depth;
   }
-  function base(x:number,y:number,z:number){
-    return rugged*(noise(x,y,z,seed,7300)*940+noise(x,y,z,seed+1,720)*125+
-      noise(x,y,z,seed+2,91)*16+noise(x,y,z,seed+3,17)*1.8+noise(x,y,z,seed+4,3.8)*.21);
+  const swell=octave(seed,7300),hill=octave(seed+1,720),knoll=octave(seed+2,91),lump=octave(seed+3,17),clod=octave(seed+4,3.8);
+  const relief=makeRelief(body.biome,seed);
+  /** `far` leaves out what is smaller than a cell of the distant mesh. */
+  function base(x:number,y:number,z:number,far=false){
+    return relief.height(x,y,z,rugged*(swell(x,y,z)*940+hill(x,y,z)*125+knoll(x,y,z)*16))+
+      (far?0:rugged*(lump(x,y,z)*1.8+clod(x,y,z)*.21));
   }
   const sample=(p:ExoPoint)=>{
     const {x,y,z}=mul(surfaceFrame(p).up,radius);
@@ -145,7 +133,7 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     }
     return {allowed:true,underground:false,height:sample(to)};
   }
-  return {radius,seed,base,cut,sample,passages,opening,openAt,passage,step};
+  return {radius,seed,base,wild:relief.wild,cut,sample,passages,opening,openAt,passage,step};
 }
 export type ExoTerrain=ReturnType<typeof makeTerrain>;
 export function plantSite(x:number,y:number,z:number,radius:number){

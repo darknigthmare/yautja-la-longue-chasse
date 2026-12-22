@@ -1,0 +1,24 @@
+{
+  "cell": 430, "share": 0.86, "drawM": 1500, "senseM": 90, "quietM": 60, "titanM": 40, "slopeM": 0.42, "forms": 3, "bodyM": 0.45,
+  "kinds": {
+    "arche": {"name": "Arche", "size": [6, 11], "wide": 3},
+    "ossements": {"name": "Ossements anciens", "size": [4.5, 8], "wide": 3.4},
+    "geant": {"name": "Arbre géant", "size": [5, 8], "wide": 2.6},
+    "orgues": {"name": "Orgues de basalte", "size": [4, 7], "wide": 2.1},
+    "eclats": {"name": "Éclats dressés", "size": [4, 7.5], "wide": 1.9},
+    "chapeaux": {"name": "Chapeaux géants", "size": [4, 7], "wide": 2.6},
+    "stele": {"name": "Pierres dressées", "size": [2.6, 4.2], "wide": 3},
+    "corail": {"name": "Corail dressé", "size": [3.6, 6.4], "wide": 2.4},
+    "demoiselles": {"name": "Demoiselles coiffées", "size": [4, 7], "wide": 2.6}
+  },
+  "biomes": {
+    "jungle": {"rock": "#6f7363", "live": "#5d8f3a", "glow": "#9fe0a0", "of": {"geant": 0.6, "arche": 0.25, "ossements": 0.15}},
+    "fungal": {"rock": "#7c6a80", "live": "#a35f9a", "glow": "#ff9ed6", "of": {"chapeaux": 0.62, "arche": 0.16, "ossements": 0.22}},
+    "desert": {"rock": "#b57a4c", "live": "#c79a5a", "glow": "#ffbf7a", "of": {"arche": 0.4, "demoiselles": 0.36, "ossements": 0.24}},
+    "ice": {"rock": "#8ea6b8", "live": "#bfe4f4", "glow": "#8ee4ff", "of": {"eclats": 0.6, "arche": 0.25, "ossements": 0.15}},
+    "volcano": {"rock": "#544a4e", "live": "#6b5750", "glow": "#ff7a3a", "of": {"orgues": 0.55, "eclats": 0.22, "arche": 0.23}},
+    "ocean": {"rock": "#6f8580", "live": "#d08a6c", "glow": "#7fe0d0", "of": {"corail": 0.5, "arche": 0.35, "ossements": 0.15}},
+    "swamp": {"rock": "#676a55", "live": "#66763a", "glow": "#d4f08a", "of": {"geant": 0.6, "ossements": 0.28, "arche": 0.12}},
+    "ruins": {"rock": "#8f7f72", "live": "#79805c", "glow": "#a8e87c", "of": {"stele": 0.56, "arche": 0.28, "ossements": 0.16}}
+  }
+}

@@ -1,10 +1,11 @@
+import relief from './data/exoRelief.json';
 import {disturbBiosphere,stepBiosphere,type ResidentControl} from './biosphere';
 import {clearOfGalleries,excavateGallery,validFloor,validGalleries} from './exoGalleries';
 import {GALLERY_WIDTH} from './gallery';
 import {V,mul,dot,unit,norm,clamp,starSystem,type StarNode} from './starCatalog';
 import {starLanding,type StarFlight} from './starflight';
 import {stepTraffic} from './starTraffic';
-import {CUT_RADIUS,makeTerrain,rangeTo,rotateBody,surfaceFrame,surfacePoint,travel,wrap,type ExoDig,type ExoPoint} from './exoTerrain';
+import {CUT_RADIUS,makeTerrain,rangeTo,rotateBody,surfaceFrame,surfacePoint,travel,wrap,type ExoDig,type ExoPoint,type ExoTerrain} from './exoTerrain';
 import {ruinBlocks,ruinHere} from './exoRuins';
 import type {Controls} from './simulation';
 import type {SpaceLog} from './space';
@@ -169,7 +170,10 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
     const ds=e.motion*dt;
     const trial=terrain.step(e,next,e.underground);
     if(!trial.allowed){e.motion=0;return;}
-    e.motion*=ds/Math.hypot(ds,trial.height-e.floor);
+    // The floor of a gallery is cut in steps: only open rock is climbed.
+    // Beyond a steep slope the hunter climbs with hands and claws, sprint or not.
+    const rise=(trial.height-e.floor)/ds,{walkSlope,upFactor,downFactor}=relief.climb;
+    e.motion*=ds/Math.hypot(ds,trial.height-e.floor)*(trial.underground?1:rise>walkSlope?upFactor:rise<-walkSlope?downFactor:1);
     next=travel(e,bearing,e.motion*dt,radius);
     const step=terrain.step(e,next,e.underground);
     if(!step.allowed||e.ship&&rangeTo(next,e.ship,b.radius).distance<6){e.motion=0;return;}
@@ -194,6 +198,23 @@ export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:Resid
   if(log.exo)stepBiosphere(log,duration,controlled);
 }
 
+/** The wall under the hands: its slope (rise over run) and the bearing that climbs it. */
+export function wallAt(e:ExoPoint,terrain:ExoTerrain){
+  const m=relief.climb.reachM,at=(bearing:number)=>terrain.sample(travel(e,bearing,m,terrain.radius));
+  const north=(at(0)-at(pi))/(2*m),east=(at(pi/2)-at(-pi/2))/(2*m);
+  return {slope:Math.hypot(north,east),bearing:Math.atan2(east,north),steep:Math.hypot(north,east)>relief.climb.walkSlope};
+}
+/** The relief of a world can gain detail between two versions of the game. The saved height follows
+ * the ground at load; every other field still has to pass the strict checks. */
+export function resettleExo(log:SpaceLog){
+  try{
+    const e=log.exo,f=log.interstellar,b=f&&starLanding(f);
+    if(!e||!b||b.id!==e.body||!Number.isFinite(e.floor)||!Number.isFinite(e.lat)||!Number.isFinite(e.lon))return;
+    const terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries),at=e.onFoot&&terrain.passage(e,e.underground);
+    const floor=terrain.sample(e)+(at?at.floor:0);
+    if(Number.isFinite(floor))e.floor=floor;
+  }catch{/* A damaged record is left as it is: validation refuses it. */}
+}
 function finite(v:number,lo:number,hi:number){return Number.isFinite(v)&&v>=lo&&v<=hi;}
 const record=(o:object,n:number)=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===n;
 const point=(p:ExoPoint)=>finite(p.lat,-90,90)&&finite(p.lon,-180,180);
@@ -211,7 +232,7 @@ export function validExo(log:SpaceLog):boolean{
   if(!b||!f||log.interior||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,e?.underground===undefined?12:13)||!point(e)||b.id!==e.body||
     !['approach','ascent','flight','landed','foot'].includes(e.phase)||!finite(e.heading,-pi,pi)||
     !finite(e.pitch,-1.28,1.26)||!finite(e.alert,0,6)||!finite(e.altitude,0,b.radius*2+1000)||
-    !finite(e.floor,-1000,1000)||!validFloor(log,b)||
+    !finite(e.floor,-relief.floorLimit,relief.floorLimit)||!validFloor(log,b)||
     !finite(e.motion,0,e.onFoot?7.4:135000)||e.onFoot!==(e.phase==='foot'))return false;
   if(e.onFoot)return e.altitude===0&&!!e.ship&&record(e.ship,3)&&point(e.ship)&&
     finite(e.ship.heading,-pi,pi)&&rangeTo(e,e.ship,b.radius).distance>=6;

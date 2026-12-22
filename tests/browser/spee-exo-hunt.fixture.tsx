@@ -17,6 +17,7 @@ import {banishedIn} from '../../app/game/spee/starDuel';
 import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
 import {NATURALIST_KEY,hamletsNear,newNaturalist,snaresNear} from '../../app/game/spee/exoNaturalist';
 import {TITAN_KEY,newTitanRegister,titanOf,titansNear,wakeTitan} from '../../app/game/spee/exoTitanRules';
+import {landmarksNear} from '../../app/game/spee/exoLandmarks';
 import {ecologyOf,lineage,type Snare} from '../../app/game/spee/exoLineages';
 import {GEAR_KEY,newGearRegister,veinsNear,type GearRegister} from '../../app/game/spee/exoGear';
 import {CALLS_KEY,newCallRegister,type CallKind} from '../../app/game/spee/exoCalls';
@@ -30,7 +31,8 @@ import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
 type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string};
-type Stage={titan?:{plan:string;distance:number;side?:number};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+/** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
+type Stage={nth?:number;vista?:'foot'|'crest'|'wall'|'repere';titan?:{plan:string;distance:number;side?:number};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -110,6 +112,25 @@ async function stage(o:Stage){
       else{const p=travel(at,i*2.4,3000,body.radius);at={lat:p.lat,lon:p.lon};}
     }
     if(!done)throw Error('Aucun colosse '+o.titan.plan);
+  }
+  if(o.vista==='repere'){
+    const ground=makeTerrain(body),from={lat:e.lat,lon:e.lon},all=landmarksNear(w,from,6000,ground).filter((n,i,l)=>l.findIndex(k=>k.site.kind===n.site.kind)===i),{site}=all[(o.nth??0)%all.length];
+    const far=5.5*site.size,ok=[...Array(12).keys()].map(k=>travel(site,k*.5236,far,body.radius)).sort((a,b)=>Math.abs(ground.sample(a)-site.floor)-Math.abs(ground.sample(b)-site.floor))[0];
+    Object.assign(e,{lat:ok.lat,lon:ok.lon});e.heading=rangeTo(e,site,body.radius).bearing;
+  }else if(o.vista){
+    const ground=makeTerrain(body),from={lat:e.lat,lon:e.lon};let best=-1;
+    for(let i=0;i<900;i++){
+      const at=travel(from,i*2.4,i*5,body.radius),h=ground.sample(at);
+      if(Math.abs(ground.sample(travel(at,1,3,body.radius))-h)>1.2)continue;
+      for(let k=0;k<8;k++){
+        const bearing=k*Math.PI/4;let score=0;
+        const rise=(d:number)=>ground.sample(travel(at,bearing,d,body.radius))-h;
+        if(o.vista==='foot')score=Math.min(.6,rise(320)/320)+Math.min(.6,rise(480)/480)-Math.abs(rise(60))/40-Math.abs(rise(130))/80;
+        else if(o.vista==='wall')score=(rise(26)-rise(9))/17-Math.abs(rise(8))/8;
+        else for(const d of [45,90,160,260])score-=Math.max(-1.1,rise(d)/d);
+        if(score>best){best=score;Object.assign(e,{lat:at.lat,lon:at.lon,heading:Math.atan2(Math.sin(bearing),Math.cos(bearing))});}
+      }
+    }
   }
   if(o.snare||o.hamlet){
     // The nearest plant of this habit, or the hamlet at this distance: found on real worlds, never invented.

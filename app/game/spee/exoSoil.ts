@@ -14,7 +14,8 @@ float exoTurf(sampler2D m,vec3 r){
 `;
 export const SOIL_GLSL=TURF_GLSL+`
 uniform vec3 turf,looseTint;uniform float turfAmount,wet,loose,ripples;
-float soilWet,soilHeight,soilNear,soilRange;vec3 soilUp;
+uniform mat3 exoBasis;varying float exoHigh;
+float soilWet,soilHeight,soilNear,soilRange,wallHeight;vec3 soilUp;
 // Four octaves; each one settles to its mean before it gets finer than a pixel.
 float soilRelief(vec3 p,float width){
   float r=0.,k=1.,w=.5;
@@ -42,6 +43,19 @@ export const SOIL_COLOR=`
   vec3 soilBase=diffuseColor.rgb;
   vec3 earth=soilBase*(.5+.5*coarse+.4*fine+.75*(grit-.5)+1.9*(micro-.5));
   vec3 bare=mix(vec3(dot(soilBase,vec3(.33))),soilBase,.55)*(.42+.62*fine+.5*smoothstep(.42,.62,coarse)+1.1*(micro-.5));
+  // Walls: beds of harder and softer rock, cut by gullies that run down the face.
+  wallHeight=0.;
+  if(cliff>.01){
+    vec3 along=rock-exoBasis[1]*exoHigh*.88;
+    float bedding=exoHigh/2.4+2.2*coarse,thin=bedding*3.7;
+    float bed=mix(exoSmooth(grainMap,vec3(bedding,5.,9.)),.5,smoothstep(.3,1.,pixelSize/2.4));
+    float leaf=mix(exoSmooth(grainMap,vec3(thin,31.,3.)),.5,smoothstep(.3,1.,pixelSize/.65));
+    float gully=.6*mix(exoSmooth(grainMap,along/8.+7.),.5,smoothstep(.4,1.,pixelSize/8.))+.4*mix(exoSmooth(grainMap,along/2.+3.),.5,smoothstep(.4,1.,pixelSize/2.));
+    bare*=(.5+.62*bed+.3*leaf)*(.62+.76*gully);
+    bare=mix(bare,bare*vec3(1.2,.97,.78),smoothstep(.5,.72,bed)*.7);
+    bare*=1.-.45*smoothstep(.42,.3,gully);
+    wallHeight=cliff*(.62*smoothstep(.3,.68,bed)+.12*leaf+.8*gully);
+  }
   vec3 c=mix(earth,bare,cliff);
   // Small stones break the surface close to the eye.
   float edge=min(.16,pixelSize*9.);
@@ -66,7 +80,8 @@ export const SOIL_NORMAL=`
     vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);
     vec3 r1=cross(sy,normal),r2=cross(normal,sx);
     float det=dot(sx,r1),fade=1.-smoothstep(30.,140.,soilRange);
-    normal=normalize(abs(det)*normal-sign(det)*(dFdx(soilHeight)*r1+dFdy(soilHeight)*r2)*fade);
+    float broad=1.-smoothstep(120.,520.,soilRange);
+    normal=normalize(abs(det)*normal-sign(det)*((dFdx(soilHeight)*fade+dFdx(wallHeight)*broad)*r1+(dFdy(soilHeight)*fade+dFdy(wallHeight)*broad)*r2));
   }
 `;
 /** Wet ground mirrors the sky at grazing angles and the key light in the puddles. */

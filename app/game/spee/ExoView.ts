@@ -1,3 +1,4 @@
+import {climbPose,layAgainst} from './ExoClimb';
 import * as T from 'three';
 import {PilotSeat} from './PilotSeat';
 import {PlanetConsole} from './PlanetOptics';
@@ -12,7 +13,7 @@ import {ExoCombatView} from './ExoCombatView';
 import {ExoRuinView} from './ExoRuinView';
 import {ExoVeinView} from './ExoVeinView';
 import {makeTerrain,rangeTo,travel,type ExoTerrain} from './exoTerrain';
-import {drillSite,surfaceOrbit,type ExoSurface} from './exoSurface';
+import {drillSite,surfaceOrbit,type ExoSurface,wallAt} from './exoSurface';
 import {ExoAtmosphere} from './ExoAtmosphere';
 import {groundWarmth,lensOf} from './exoVision';
 import {groundContrast} from './exoBestiary';
@@ -96,6 +97,27 @@ export class ExoView{
       this.rain.mesh,this.shadow,this.aim);
   }
 
+  private side=1;
+  private over=1;
+  private cling=0;
+  private holds=0;
+  private readonly wall=new T.Vector3(0,0,-1);
+  /** Hands on the rock: the body lies along the face, and the holds follow the climb. */
+  private onWall(e:ExoSurface,chart:ExoChart,wall:ReturnType<typeof wallAt>|undefined,dt:number){
+    const held=!!wall?.steep;
+    this.cling+=((held?1:0)-this.cling)*(1-Math.exp(-dt*9));
+    if(this.cling<.02)return;
+    this.holds+=e.motion*dt*3.4;
+    if(held){const a=chart.yaw(e,wall!.bearing);this.wall.set(Math.sin(a),wall!.slope,-Math.cos(a)).normalize();}
+    const flat=new T.Vector3(this.wall.x,0,this.wall.z).normalize(),up=new T.Vector3(0,1,0).lerp(this.wall,this.cling).normalize();
+    const upright=this.hunter.quaternion.clone();
+    // Out of the rock by half a chest, whatever the steepness of the face.
+    this.hunter.position.addScaledVector(flat,-.34*this.cling*this.wall.y);
+    layAgainst(this.hunter,flat,up);
+    this.hunter.quaternion.slerpQuaternions(upright,this.hunter.quaternion.clone(),this.cling);
+    climbPose(this.hunter,this.holds,this.cling);
+  }
+
   private target(e:ExoSurface,b:StarNode,chart:ExoChart){
     const site=drillSite(e,b),line=this.aim.geometry.getAttribute('position');
     for(let i=0;i<line.count;i++){
@@ -130,9 +152,10 @@ export class ExoView{
     }
     const chart=terrainFade>0?this.ground.update(e,b,this.terrain,h):undefined;
     this.ground.mesh.visible=!!chart;
-    const skin=this.ground.mesh.material;
-    skin.opacity=terrainFade;
-    if(skin.transparent!==(terrainFade<1)){skin.transparent=terrainFade<1;skin.needsUpdate=true;}
+    for(const skin of [this.ground.mesh.material,this.ground.far.material]){
+      skin.opacity=terrainFade;
+      if(skin.transparent!==(terrainFade<1)){skin.transparent=terrainFade<1;skin.needsUpdate=true;}
+    }
     const pos=chart?.position(e)??new T.Vector3();
     const at=foot&&this.terrain.passage(e,e.underground);
     if(at)pos.y+=at.floor;
@@ -148,15 +171,27 @@ export class ExoView{
     else c.position.set(-Math.sin(yaw)*reach,(foot?(s.third?1.5:1.88):2)-arm*Math.sin(pitch),
       Math.cos(yaw)*reach);
     if(foot&&s.third){
-      const shoulder=at?.64:hunt?1.55:1.13;
+      // Along a wall the view passes to the open shoulder.
+      const wide=at?.64:hunt?1.55:1.13;
+      if(!at&&chart){
+        const room=(side:number)=>{const x=c.position.x+Math.cos(yaw)*wide*side,z=c.position.z+Math.sin(yaw)*wide*side;return c.position.y-(chart.surface(pos.x+x*.6,pos.z+z*.6)-cameraTarget.y);};
+        const here=room(this.side);if(here<.7&&room(-this.side)>here+.9)this.side*=-1;
+      }else this.side=1;
+      this.over+=(this.side-this.over)*(1-Math.exp(-dt*7));
+      const shoulder=wide*this.over;
       c.position.x+=Math.cos(yaw)*shoulder;
       c.position.z+=Math.sin(yaw)*shoulder;
     }
     if(chart&&foot&&s.third&&this.terrain.passages.some(g=>g.distance(e)<reach+5)){
       this.world.firstPerson=!galleryCamera(c.position,e,this.terrain,yaw);
     }else if(chart&&s.third){
-      const lookBehind=travel(e,e.heading+Math.PI,reach,b.radius);
-      c.position.y=Math.max(c.position.y,chart.position(lookBehind).y-cameraTarget.y+.9);
+      // A wall behind the hunter brings the camera closer instead of lifting it over the edge.
+      const full=c.position.clone(),near=new T.Vector3(full.x*.4,Math.max(1.9,full.y*.75),full.z*.4);
+      const room=(k:number)=>c.position.lerpVectors(near,full,k).y-(chart.surface(pos.x+c.position.x,pos.z+c.position.z)-cameraTarget.y);
+      let k=1;
+      if(foot)while(k>0&&room(k)<.55)k=Math.max(0,k-.125);
+      const short=.55-room(k);
+      if(short>0)c.position.y+=short;
     }
     const clear=renderer.autoClear,reset=renderer.info.autoReset;
     renderer.info.autoReset=false;renderer.info.reset();
@@ -168,7 +203,7 @@ export class ExoView{
       air.update({world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:palette(b)[2],
         weather,bearing,time:f.time,dt,coverage:1-T.MathUtils.smoothstep(h,9000,26000),lens,
         warmth:session?.thermal?groundWarmth(groundContrast(b.biome)):0,tier});
-      air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit)/(1500+h*4.8);
+      air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit)/(3100+h*4.8);
       air.uniforms.exoMist.value=masked?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
       air.floor.value=pos.y;
       const {soil}=this.ground,tint=palette(b),frosty=weather.falling==='snow',dusty=weather.falling==='ash'||weather.falling==='sand';
@@ -204,9 +239,10 @@ export class ExoView{
       this.galleries.update(e,chart,pos);
       this.hunter.visible=foot&&!this.world.firstPerson;
       if(this.hunter.visible){
-        this.hunter.position.copy(pos);this.hunter.rotation.y=-yaw;
+        this.hunter.position.copy(pos);this.hunter.rotation.set(0,-yaw,0);
       }
       this.combat.veil(this.hunter,f.time,e.motion>.05,!!session?.hunt.cloaked);
+      if(chart&&this.hunter.visible)this.onWall(e,chart,at?undefined:wallAt(e,this.terrain),dt);
       // A real shadow replaces the soft disc wherever the tier casts one.
       const cast=air.key.castShadow&&!at&&!masked&&h<220;
       this.shadow.visible=h<48&&!cast&&(!foot||!this.world.firstPerson);

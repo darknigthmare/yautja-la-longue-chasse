@@ -60,6 +60,7 @@ import { BODY, julianDay } from './solar';
 import { hasOSM } from './osm';
 import { createElevation, elevationMSL } from './elevation';
 import { type Insertion } from './physics';
+import {holdLandmarks,landmarkUnder} from './exoLandmarks';
 import { Inputs,isHuntCommand,type HuntCommand } from './inputs';
 import { expeditionHull } from './hull';
 import { prepareHangarHull, pilotSpace, chooseSite, selectStop, cruising, destination, act, canInteract, clamp, localTerrain, message, missionJD, trajectory, rate, rescueBlock, isOutside, siteFor, step, target, wrap,
@@ -179,8 +180,8 @@ export class Expedition {
     const log=this.bridge;
     if(!log||this.directory||log.interior||!log.interstellar)return;
     const e=log.exo;
-    if(action==='interact'&&e&&!e.onFoot&&e.phase!=='landed'&&e.altitude<=LAND_HEIGHT&&(this.camps.under(log,missionJD(this.state))||this.wild.under(log,missionJD(this.state))||this.titans.under(log)))
-      log.interstellar.warning=(this.camps.under(log,missionJD(this.state))?'Un feu brûle':'Des toits se dressent')+' sous la zone de pose. Décalez la navette.';
+    if(action==='interact'&&e&&!e.onFoot&&e.phase!=='landed'&&e.altitude<=LAND_HEIGHT&&(this.camps.under(log,missionJD(this.state))||this.wild.under(log,missionJD(this.state))||this.titans.under(log)||landmarkUnder(exoWorldOf(log)!,e)))
+      log.interstellar.warning=(this.camps.under(log,missionJD(this.state))?'Un feu brûle':'Un obstacle se dresse')+' sous la zone de pose. Décalez la navette.';
     else exoCommand(log,action);
     this.refresh();void this.save();
   }
@@ -1253,7 +1254,7 @@ export class Expedition {
             // Combat thrust is always full: a dodge must not depend on a second key.
             step(s,wild?this.wild.controls(this.hunting.controls(controls,wild)):this.duels.active?{...controls,sprint:true}:controls,this.world.ground,
               time=>{this.accumulator+=time;},wild&&this.hunting.control(wild));
-            if(from&&s.space?.exo){this.camps.hold(s.space,from,missionJD(s));this.wild.hold(s.space,from);this.titans.hold(s.space,from);}
+            if(from&&s.space?.exo){this.camps.hold(s.space,from,missionJD(s));this.wild.hold(s.space,from);this.titans.hold(s.space,from);const world=exoWorldOf(s.space);if(world&&s.space.exo.onFoot&&!s.space.exo.underground)holdLandmarks(world,s.space.exo,from);}
             if(s.space)this.duelStep(s.space,1/60);
             if(wild&&s.space?.exo){
               this.hunting.suffer(this.wild.takeHarm());this.hunting.suffer(this.titans.takeHarm());
