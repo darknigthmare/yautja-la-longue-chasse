@@ -23,7 +23,8 @@ export const thudOf = (speed: number) => Math.min(thud.most, Math.max(0, speed -
 /** Damage of a blade that falls with the hunter. */
 export const plungeDamage = (fallen: number) => Math.round(Math.min(plunge.most, plunge.damage + plunge.perM * fallen));
 
-export type LeapInput = {forward: number; right: number; sprint: boolean; heading: number; held: boolean};
+export type LeapInput = {forward: number; right: number; sprint: boolean; heading: number; held: boolean;
+  /** The legs of a mount instead of the hunter's: its pace, and its spring. */ mount?: {pace: number; power: number}};
 export type Landing = {
   kind: 'ground' | 'ledge' | 'wall'; /** Vertical speed on contact. */ speed: number; /** Metres from the top of the arc. */ fallen: number;
   harm: number; thud: number; /** A blade was held ready for the contact. */ blade: boolean;
@@ -48,16 +49,16 @@ function slopeAt(at: ExoPoint, terrain: ExoTerrain) {
 }
 
 export function launch(at: ExoPoint, terrain: ExoTerrain, g: number, charge: number, i: LeapInput): Extract<Leap, {phase: 'air'}> {
-  const y = terrain.footing(at), speed = takeOff(g, charge), drive = Math.min(1, Math.hypot(i.forward, i.right));
+  const y = terrain.footing(at), speed = takeOff(g, charge) * Math.sqrt(i.mount?.power ?? 1), drive = Math.min(1, Math.hypot(i.forward, i.right));
   let bearing = wrap(i.heading + (drive ? Math.atan2(i.right, i.forward) : 0));
-  let pace = drive * ((i.sprint ? 7.4 : 3.85) * tuning.runKeep + between(push, charge));
+  let pace = i.mount ? i.mount.pace + between(push, charge) * (i.mount.pace > .5 ? .5 : 0) : drive * ((i.sprint ? 7.4 : 3.85) * tuning.runKeep + between(push, charge));
   const face = slopeAt(at, terrain);
   if (face.slope > wall.slope) {
     // On a face: towards the rock the body bounds upwards along it, anything else kicks away.
     if (drive && Math.cos(bearing - face.bearing) > .5) { bearing = face.bearing; pace = wall.up * speed / face.slope; }
     else { if (!drive || Math.cos(bearing - face.bearing) > 0) bearing = wrap(face.bearing + pi); pace = Math.max(pace, wall.off); }
   }
-  return {phase: 'air', ticks: 0, y, top: y, speed, bearing, pace: Math.min(tuning.topMps, pace), charge, blade: false, dive: false, free: false};
+  return {phase: 'air', ticks: 0, y, top: y, speed, bearing, pace: Math.min(Math.max(tuning.topMps, i.mount?.pace ?? 0), pace), charge, blade: false, dive: false, free: false};
 }
 
 /** One tick. `blocked` says where a body cannot pass even in the air: old walls, a hull. */

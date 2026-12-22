@@ -970,6 +970,62 @@ const scenes={
     assert.ok(seen.on,'la prise a lâché');assert.equal(seen.mode,'down','les lames l’ont couché');
     await g.context.close();
   },
+  /** From the first steps to the gallop: trust, the wild ride, the saddle, a call, a blow in passing. */
+  async destrier(){
+    const g=await open('destrier'),{page}=g,sky={biome:process.env.SPEE_QA_BIOME||'jungle',sun:.45,cover:.3,steed:true};page.setDefaultTimeout(60000);
+    await g.start({...home,sky,steed:{distance:13},third:true,quality:'high',animals:[]});
+    await page.locator('[data-steed]').waitFor();await g.pause(400);await g.shot('300-sauvage');
+    await page.keyboard.down('w');await page.locator('[data-grasp=offer]').waitFor();await page.keyboard.up('w');await page.keyboard.down('e');
+    await page.waitForFunction(()=>Number(document.querySelector('[data-steed]')?.dataset.steedTrust)>.45,null,{polling:60});await page.evaluate(()=>window.speeFreeze());await g.shot('301-confiance');await g.go();await page.keyboard.up('e');
+    await page.keyboard.down('w');await page.locator('[data-exo-action=interact]').filter({hasText:'Sauter sur son dos'}).waitFor();await page.keyboard.up('w');await g.shot('302-a-portee');await g.key('e');
+    await page.locator('[data-buck]').waitFor();
+    const down=new Set(),hold=async(k,on)=>{if(on!==down.has(k)){await page.keyboard[on?'down':'up'](k);down[on?'add':'delete'](k);}},shown=new Set(),end=Date.now()+90000;let calm=0;
+    while(Date.now()<end){
+      const b=await page.evaluate(()=>{const d=document.querySelector('[data-buck]')?.dataset;return d&&{kick:d.buck,pull:!!d.buckPull,calm:+d.buckCalm,grip:+d.buckGrip};});
+      if(!b)break;calm=b.calm;
+      await hold('d',b.kick==='left');await hold('a',b.kick==='right');await hold('w',b.kick==='rear');
+      if(b.pull&&!shown.has(b.kick)){shown.add(b.kick);await page.evaluate(()=>window.speeFreeze());await g.shot('303-'+b.kick);await g.go();}
+      await g.pause(60);
+    }
+    for(const k of [...down])await hold(k,false);
+    await page.locator('[data-riding]').waitFor();report.destrier={calm,ecarts:[...shown]};await g.pause(500);await g.shot('304-apprivoise');
+    await page.keyboard.down('w');await g.pause(900);await g.shot('305-pas');await page.keyboard.down('Shift');await page.waitForFunction(()=>document.querySelector('[data-riding=gallop]'),null,{polling:40});await g.pause(900);await page.evaluate(()=>window.speeFreeze());await g.shot('306-galop');await g.go();
+    report.destrier.allure=Number(await page.locator('[data-riding]').getAttribute('data-riding-pace'));assert.ok(report.destrier.allure>12);
+    await page.keyboard.up('Shift');await page.keyboard.up('w');await g.pause(1800);await g.key('e');await page.locator('[data-mount-near]').waitFor();await g.pause(500);await g.shot('307-a-pied');
+    await g.key('l');await page.getByRole('button',{name:'Montures'}).click();await page.locator('[data-book-mount]').waitFor();await g.shot('308-ecurie');
+    await g.context.close();
+  },
+  /** A mount already won: horse or beast of the catalogue, seen from the side, in the first person and at the gallop. */
+  async selle(){
+    for(const kind of (process.env.SPEE_QA_MONTURE||'destrier').split(',')){
+      const g=await open('selle-'+kind),{page}=g,name='310-'+kind;page.setDefaultTimeout(60000);
+      await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.4,cover:.2},steed:{distance:3.2,own:kind},third:true,quality:'high',animals:[]});
+      await page.locator('[data-exo-action=interact]').filter({hasText:'Monter'}).waitFor();await g.pause(400);await g.shot(name+'-a-cote');await g.key('e');await page.locator('[data-riding]').waitFor();await g.pause(700);
+      await g.turn(1.3,.02);await g.pause(500);await g.shot(name+'-profil');await g.turn(-1.3,0);
+      await page.keyboard.down('w');await page.keyboard.down('Shift');await g.pause(2600);await page.evaluate(()=>window.speeFreeze());await g.shot(name+'-galop');await g.go();
+      await page.keyboard.down('Space');await g.pause(420);await page.keyboard.up('Space');await g.pause(360);await page.evaluate(()=>window.speeFreeze());await g.shot(name+'-saut');await g.go();await page.keyboard.up('Shift');await page.keyboard.up('w');
+      await g.key('v');await g.pause(600);await g.shot(name+'-interne');
+      await g.context.close();
+    }
+  },
+  async destriertactile(){
+    const g=await open('destriertactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
+    await g.start({...home,sky:{biome:'desert',sun:.4,cover:.2},steed:{distance:3.2,own:'destrier'},third:true,quality:'eco',animals:[]});
+    await page.locator('[data-exo-action=interact]').filter({hasText:'Monter'}).waitFor();await g.pause(500);await g.shot('320-monture-390');assert.deepEqual(await g.overlaps(),[]);
+    await page.locator('[data-exo-action=interact]').filter({hasText:'Monter'}).tap();await page.locator('[data-riding]').waitFor();await g.pause(700);await g.shot('321-en-selle-390');assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
+  async rodeotactile(){
+    const g=await open('rodeotactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
+    await g.start({...home,sky:{biome:'jungle',sun:.45,cover:.3,steed:true},steed:{distance:7},third:true,quality:'eco',animals:[]});
+    await page.locator('[data-steed]').waitFor();await g.pause(500);await g.shot('322-sauvage-390');assert.deepEqual(await g.overlaps(),[]);
+    // The finger stays down until trust is won: the button leaves, and the hand must open with it.
+    const box=await page.locator('[data-grasp=offer]').boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
+    await page.waitForFunction(()=>Number(document.querySelector('[data-steed]')?.dataset.steedTrust)>.12,null,{polling:60});await g.shot('323-main-tendue-390');assert.deepEqual(await g.overlaps(),[]);
+    await page.waitForFunction(()=>document.querySelector('[data-steed]')&&!document.querySelector('[data-grasp=offer]'),null,{polling:60});await page.mouse.up();
+    report.rodeotactile=Number(await page.locator('[data-steed]').getAttribute('data-steed-trust'));assert.ok(report.rodeotactile>=.3);
+    await g.context.close();
+  },
   async monturetactile(){
     const g=await open('monturetactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
     await g.start({...home,sky:{biome:'jungle',sun:.5,cover:.2,titan:'belier'},titan:{plan:'belier',grab:true,distance:9},quality:'eco',animals:[],hunt:{health:62}});

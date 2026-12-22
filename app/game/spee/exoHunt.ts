@@ -60,6 +60,10 @@ export type ExoHuntInput = {
   perched?: boolean;
   /** Height of the feet over the ground during a leap, how loud a landing was, and the metres a ready blade fell. */
   high?: number; thud?: number; fallen?: number;
+  /** In the saddle: height of the feet, share of a blow that the mount takes, and what its run adds to a blade. */
+  saddle?: {high: number; share: number; impetus: number};
+  /** The chest of a galloping mount, while it runs. Struck once, on contact. */
+  ram?: {range: number; halfArcDeg: number; damage: number; noise: number; staggerTicks: number};
 };
 /** A call left on the ground. It speaks to the ears only, and brings no honour. */
 export type ExoDecoy = ExoPoint & {from: number; until: number; drawn: Record<string, true>};
@@ -178,7 +182,7 @@ type Target = {id: string; h: Habitat; index: number; a: Resident; card: ExoSpec
 type Frame = {
   hunt: ExoHunt; log: SpaceLog; input: ExoHuntInput; e: ExoSurface; world: ExoWorld;
   terrain: ExoTerrain; targets: Target[]; events: ExoHuntEvent[]; noise: number; hurt: boolean;
-  harm?: ExoHuntInput['harm']; air: SenseAir;
+  harm?: ExoHuntInput['harm']; air: SenseAir; rammed?: boolean;
 };
 const emit = (frame: Frame, cue: Cue) => frame.events.push({...cue, tick: frame.hunt.save.tick});
 
@@ -211,11 +215,12 @@ function prepare(frame: Frame, body: StarNode, old: ExoHunt) {
   frame.targets.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 
+const above = ({input}: Frame) => (input.high ?? 0) + (input.saddle?.high ?? 0);
 function clearRay(frame: Frame, distance: number, bearing: number, rise: number) {
   const {e, terrain} = frame;
   for (let d = aim.rayStepM; d < distance; d += aim.rayStepM) {
     const p = travel(e, bearing, d, terrain.radius);
-    if (terrain.sample(p) >= e.floor + (frame.input.high ?? 0) + aim.eyeM + rise * d / distance ||
+    if (terrain.sample(p) >= e.floor + above(frame) + aim.eyeM + rise * d / distance ||
         rangeTo(p, e.ship!, terrain.radius).distance < aim.shipRadius) return false;
   }
   return true;
@@ -230,7 +235,7 @@ function aimAt(frame: Frame, profile: {range: number; halfArcDeg: number}, beyon
     if (distance > profile.range || (best && distance >= best.distance)) continue;
     const half = profile.halfArcDeg * rad;
     if (Math.abs(wrap(bearing - e.heading)) > half) continue;
-    const rise = terrain.sample(target.a) + aim.targetM - e.floor - (frame.input.high ?? 0) - aim.eyeM;
+    const rise = terrain.sample(target.a) + aim.targetM - e.floor - above(frame) - aim.eyeM;
     if (Math.abs(Math.atan2(rise, distance) - e.pitch) > half + Math.atan2(aim.toleranceM, distance)) continue;
     if (clearRay(frame, distance, bearing, rise)) best = {target, distance};
   }
@@ -267,7 +272,7 @@ function detect(frame: Frame, target: Target) {
   if (distance <= Math.max(wind, sound)) return true;
   const sight = (target.a.hunter ? sense.visionM : sense.grazerM) * (hunt.cloaked ? nose ? rivals.noseCloak : sense.cloakFactor : 1) * air.sight;
   if (distance > sight) return false;
-  const rise = terrain.sample(target.a) + aim.targetM - e.floor - (input.high ?? 0) - aim.eyeM;
+  const rise = terrain.sample(target.a) + aim.targetM - e.floor - above(frame) - aim.eyeM;
   return clearRay(frame, distance, bearing, rise);
 }
 
@@ -328,7 +333,8 @@ function wounded(frame: Frame, weapon: ExoWeapon, profile: Blow, family: ExoWeap
   if (unseen) { actor.ambushed = true; emit(frame, {type: 'stalked', id}); }
   const weak = weakContact(frame, target);
   const riposte = weapon !== 'plasma' && !by && hunt.save.tick < hunt.riposteUntil;
-  const damage = Math.min(actor.hp, Math.round(Math.max(profile.damage, full * (profile.share ?? 0)) * (weak ? aim.weakFactor : 1) * (riposte ? parry.riposte : 1)));
+  const run = weapon !== 'plasma' && !by ? frame.input.saddle?.impetus ?? 1 : 1;
+  const damage = Math.min(actor.hp, Math.round(Math.max(profile.damage, full * (profile.share ?? 0)) * (weak ? aim.weakFactor : 1) * (riposte ? parry.riposte : 1) * run));
   if (riposte) hunt.riposteUntil = 0;
   actor.hp -= damage;
   actor.woundTick = hunt.save.tick;
@@ -446,7 +452,7 @@ function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alp
     return;
   }
   if (reached && tick >= hunt.dodgeUntil) {
-    const damage = Math.min(hunt.save.health, p.damage * (edge?.bite ?? 1) * (frame.input.gear?.harm ?? 1));
+    const damage = Math.min(hunt.save.health, p.damage * (edge?.bite ?? 1) * (frame.input.gear?.harm ?? 1) * (1 - (frame.input.saddle?.share ?? 0)));
     hunt.save.health -= damage; frame.hurt = true;
     reveal(frame);
     emit(frame, {type: 'hurt', id, damage, health: hunt.save.health});
@@ -966,6 +972,7 @@ function tick(frame: Frame) {
     hunt.swell = null; if (w) pull(frame, slot, w, swollen(w, now - from));
   }
   fly(frame);
+  if (input.ram && !frame.rammed && aimAt(frame, input.ram)) { frame.rammed = true; strike(frame, 'blade', input.ram, 'blade', 'monture'); }
   if (hunt.decoy && now >= hunt.decoy.until) { hunt.decoy = null; emit(frame, {type: 'decoy', on: false}); }
   if (hunt.spear && now - hunt.spear.tick > cast.cooldown) {
     const {distance} = rangeTo(frame.e, hunt.spear, frame.terrain.radius);

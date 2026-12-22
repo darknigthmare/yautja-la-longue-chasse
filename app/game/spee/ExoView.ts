@@ -33,6 +33,7 @@ import {starLanding,type StarNode} from './starflight';
 import {createShip,landingConfiguration,setShipFlying} from './models';
 import type {World} from './World';
 import {LeapView,kicked} from './ExoLeapView';
+import {offer,sit,stand} from './ExoMountView';
 import type {HuntScene} from './exoHuntSession';
 import {missionJD,type SpeeState} from './simulation';
 
@@ -129,6 +130,9 @@ export class ExoView{
   }
 
   private mounted=false;
+  private seated=false;
+  private hand=0;
+  private readonly hop=new T.Vector3();
   private readonly last=new T.Vector3();
   private readonly slide=new T.Vector3();
   /** The jump to the hide, and the leap off it, are glides and never cuts. */
@@ -195,7 +199,10 @@ export class ExoView{
     const hang=mount&&chart?this.life.titans.hang(hunt?.wild?.titans,e,{chart,radius:b.radius,time:f.time}):undefined;
     if(!hang)this.life.titans.hang(undefined,e,{chart:chart!,radius:b.radius,time:f.time});
     const jump=foot?hunt?.leap:undefined,flown=jump?.phase==='air';
-    const feet=hang?this.carried(hang.p,dt):flown?pos.clone().setY(pos.y+jump.high):pos;
+    const ground=flown?pos.clone().setY(pos.y+jump.high):pos;
+    const seat=chart?this.life.mounts.update(foot?hunt?.mounts:undefined,{chart,surface,feet:ground,time:f.time,dt,veiled:!!hunt?.session.hunt.cloaked,thermal:!!hunt?.session.thermal,airborne:!!flown,inside:!third}):undefined;
+    // The view follows the height of the saddle, never its shaking.
+    const feet=hang?this.carried(hang.p,dt):seat?ground.clone().setY(ground.y+seat.high-.9):ground;
     const sunk=this.leap.update(jump,foot?hunt?.leapt:undefined,dt,this.world.still.matches);
     if(foot&&chart)for(const c of hunt?.leapt??[])this.life.fx.thump(c.type==='land'?pos:feet,kicked(c));
     this.mounted=!!hang;
@@ -203,7 +210,7 @@ export class ExoView{
     const downward=T.MathUtils.smoothstep(Math.log10(h+1),1.2,5);
     const tilt=at?(at.open?.38:.13):third?(hang?hang.seat.limb?.12:.42:foot?hunt?.2:.32:.27):foot?hunt?.06:.2:.12;
     const pitch=T.MathUtils.clamp(e.pitch-tilt-downward*1.04,-1.47,1.3);
-    const arm=third?at?3.05:(hang?6.8:foot?4.7:23)*Math.max(1,.95/c.aspect):0;
+    const arm=third?at?3.05:(hang?6.8:seat?6.3:foot?4.7:23)*Math.max(1,.95/c.aspect):0;
     const reach=arm*Math.cos(pitch);
     c.rotation.set(pitch,-yaw,0,'YXZ');
     if(!foot&&!third)c.position.copy(this.seat.eye).applyQuaternion(c.quaternion);
@@ -283,9 +290,17 @@ export class ExoView{
         this.hunter.position.copy(feet);this.hunter.rotation.set(0,-yaw,0);
       }
       this.combat.veil(this.hunter,f.time,e.motion>.05,!!session?.hunt.cloaked);
+      if(this.hunter.visible)stand(this.hunter);
       if(hang)this.onHide(hang);
+      else if(seat){if(this.hunter.visible)sit(this.hunter,seat,yaw,chart!.yaw(e,seat.rider.heading),f.time);}
       else if(chart&&this.hunter.visible)this.onWall(e,chart,at||flown?undefined:wallAt(e,this.terrain),dt);
-      if(!hang&&this.hunter.visible)this.leap.pose(this.hunter);
+      if(!hang&&!seat&&this.hunter.visible)this.leap.pose(this.hunter);
+      this.hand+=(Number(!!hunt?.mounts?.offering&&foot)-this.hand)*(1-Math.exp(-dt*5));
+      if(this.hand>.01&&!seat&&!hang)offer(this.hunter,this.hand);
+      // Up into the saddle and down from it: a bound, never a cut.
+      if(!!seat!==this.seated){this.seated=!!seat;if(foot&&!hang)this.hop.copy(this.last).sub(this.hunter.position).clampLength(0,4);}
+      this.hop.multiplyScalar(Math.exp(-dt*8));
+      if(!hang){this.hunter.position.add(this.hop);this.hunter.position.y+=.35*Math.min(1,this.hop.length());this.last.copy(this.hunter.position);}
       this.leap.draw(jump?.aim,chart,b.radius,(x,z)=>this.cities.roof(x,z),pos);
       // A real shadow replaces the soft disc wherever the tier casts one.
       const cast=air.key.castShadow&&!at&&!masked&&h<220;
@@ -343,7 +358,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

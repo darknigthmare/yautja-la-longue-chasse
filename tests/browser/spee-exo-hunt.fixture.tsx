@@ -22,6 +22,7 @@ import {CITY_KEY} from '../../app/game/spee/exoCityRules';
 import {identityOf} from '../../app/game/spee/exoIdentity';
 import {titanBuild} from '../../app/game/spee/exoTitans';
 import {TITAN_KEY,newTitanRegister,onTitan,titanOf,titansNear,wakeTitan} from '../../app/game/spee/exoTitanRules';
+import {MOUNT_KEY,adopt,newMountRegister,steedWorld,steedsNear} from '../../app/game/spee/exoMounts';
 import {landmarksNear} from '../../app/game/spee/exoLandmarks';
 import {ecologyOf,lineage,type Snare} from '../../app/game/spee/exoLineages';
 import {ARSENAL_KEY,newLoadout,type Loadout} from '../../app/game/spee/exoArsenal';
@@ -37,11 +38,11 @@ import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
-type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** One of the signatures of exoIdentity. */own?:string};
+type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** War horses graze here. */steed?:boolean;/** One of the signatures of exoIdentity. */own?:string};
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
 /** A real city of this style. `at` and `look`: metres of its plan, or 'roof' for the nearest tall terrace. */
 type CityStage={style?:string;sun:number;at:[number,number]|'roof';look?:[number,number]};
-type Stage={/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -55,12 +56,12 @@ function specimen(w:{system:string;body:string},{niche,protection}:Animal,index:
   }
   throw Error('Aucun spécimen');
 }
-function skyPlace({biome,sun,cover,fall,west,settled,titan,own}:Sky){
+function skyPlace({biome,sun,cover,fall,west,settled,titan,own,steed}:Sky){
   const time=5e6;let best={miss:9,system:'',body:0,lat:0,lon:0,heading:0,time};
   for(const {id} of STAR_SYSTEMS){
     const system=starSystem(id)!,at=stellarPositions(system,time),planets=system.bodies.filter(b=>b.kind==='planet'||own&&b.kind==='moon');
     planets.forEach((b,body)=>{
-      if((own?identityOf(b).key!==own:b.biome!==biome)||settled&&!ecologyOf({system:id,body:b.id},b.biome).people||titan&&!ecologyOf({system:id,body:b.id},b.biome).titans.some(l=>l.plan===titan))return;
+      if(steed&&!steedWorld({system:id,body:b.id})||(own?identityOf(b).key!==own:b.biome!==biome)||settled&&!ecologyOf({system:id,body:b.id},b.biome).people||titan&&!ecologyOf({system:id,body:b.id},b.biome).titans.some(l=>l.plan===titan))return;
       const star=at.get(system.suns[0].id)!,p=at.get(b.id)!;
       const ray=rotateBody({x:star.x-p.x,y:star.y-p.y,z:star.z-p.z},b,time,true),n=Math.hypot(ray.x,ray.y,ray.z);
       for(let lat=-60;lat<61;lat+=5)for(let lon=-180;lon<180;lon+=5){
@@ -158,6 +159,21 @@ async function stage(o:Stage){
       else{const p=travel(at,i*2.4,3000,body.radius);at={lat:p.lat,lon:p.lon};}
     }
     if(!done)throw Error('Aucun colosse '+o.titan.plan);
+  }
+  localStorage.removeItem(MOUNT_KEY);
+  if(o.steed){
+    const ground=makeTerrain(body),flat=(p:{lat:number;lon:number})=>[8,20,40].reduce((n,d)=>n+[0,1.57,3.14,4.71].reduce((m,a)=>m+Math.abs(ground.sample(travel(p,a,d,body.radius))-ground.sample(p))/d,0),0);
+    if(o.steed.own){
+      let at={lat:e.lat,lon:e.lon},best=9;
+      for(let i=0;i<500;i++){const p=travel(e,i*2.4,i*5,body.radius),n=flat(p);if(n<best&&ground.footing(p)-ground.sample(p)<.2){best=n;at={lat:p.lat,lon:p.lon};}}
+      Object.assign(e,at);const p=travel(e,e.heading+.25,o.steed.distance,body.radius);
+      localStorage.setItem(MOUNT_KEY,JSON.stringify(adopt(newMountRegister(),{id:'epreuve/1',kind:o.steed.own,seed:.37,from:w,at:{...w,lat:p.lat,lon:p.lon,heading:e.heading-1.3}},jd)));
+    }else{
+      let at={lat:e.lat,lon:e.lon},hit;
+      for(let i=0;i<120&&!hit;i++){hit=steedsNear(w,at,1500,ground).filter(n=>flat(n.site)<1.6)[0];if(!hit){const p=travel(at,i*2.4,1800,body.radius);at={lat:p.lat,lon:p.lon};}}
+      if(!hit)throw Error('Aucun destrier');
+      const p=travel(hit.site,2.1,o.steed.distance,body.radius);Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=rangeTo(e,hit.site,body.radius).bearing;
+    }
   }
   if(o.vista==='fleuve'){
     // On the bank of the nearest river, looking along it.

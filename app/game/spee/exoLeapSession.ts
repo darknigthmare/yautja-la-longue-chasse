@@ -16,6 +16,7 @@ export class ExoLeapSession {
   private leap: Leap | null = null;
   private height = 0;
   private drive: LeapInput = {forward: 0, right: 0, sprint: false, heading: 0, held: false};
+  private way?: number;
   private cues: LeapCue[] = [];
   private done?: Landing;
   private ground?: {key: unknown[]; terrain: ExoTerrain; g: number};
@@ -54,9 +55,12 @@ export class ExoLeapSession {
   ready() { if (this.leap?.phase !== 'air' || this.leap.blade) return false; this.leap = {...this.leap, blade: true}; return true; }
 
   /** The ground no longer answers the feet; the head still turns. */
-  controls(c: Controls): Controls {
-    this.drive = {...this.drive, forward: c.forward, right: c.right, sprint: c.sprint};
-    return this.leap ? {...c, forward: 0, right: 0, sprint: false} : c;
+  controls(c: Controls, legs?: {pace: number; heading: number; power: number}): Controls {
+    // A mount leaps along its own heading, whatever the rider looks at.
+    this.drive = {...this.drive, forward: legs ? 1 : c.forward, right: legs ? 0 : c.right, sprint: c.sprint, mount: legs && {pace: legs.pace, power: legs.power}};
+    this.way = legs?.heading;
+    if (!this.leap || legs && this.leap.phase === 'crouch') return c;
+    return {...c, forward: 0, right: 0, sprint: false, ...c.ride && {ride: {...c.ride, pace: 0}}};
   }
 
   step(log: SpaceLog, seconds: number, held: boolean, breath: Breath) {
@@ -68,7 +72,7 @@ export class ExoLeapSession {
     const blocked = (from: ExoPoint, to: ExoPoint) => !!e.ship && rangeTo(to, e.ship, b.radius).distance < leapTuning.shipM || !!near && ruinBlocks(near, from, to, b.radius) || !!terrain.passages.length && !!terrain.passage(to, false);
     for (let n = 0; n < ticks && this.leap; n++) {
       const dived: boolean = this.leap.phase === 'air' && this.leap.dive;
-      const next = stepLeap(this.leap, e, terrain, g, {...this.drive, heading: e.heading, held}, blocked);
+      const next = stepLeap(this.leap, e, terrain, g, {...this.drive, heading: this.way ?? e.heading, held}, blocked);
       if (next.left) {
         if (breath && !breath.spend(leapCost(next.left.charge), leapTuning.restTicks)) return this.reset();
         this.cues.push({type: 'leap', charge: next.left.charge});
@@ -91,7 +95,7 @@ export class ExoLeapSession {
     if (!l || !p) return null;
     const charge = chargeOf(l), air = l.phase === 'air' ? l : null;
     return {phase: l.phase, high: this.height, charge, ticks: l.ticks, speed: air?.speed ?? 0, pace: air?.pace ?? 0, bearing: air?.bearing ?? p.e.heading, dive: !!air?.dive, blade: !!air?.blade,
-      aim: air ? null : foresee(p.e, p.terrain, p.g, charge, {...this.drive, heading: p.e.heading})};
+      aim: air ? null : foresee(p.e, p.terrain, p.g, charge, {...this.drive, heading: this.way ?? p.e.heading})};
   }
   readout(log: SpaceLog) {
     const weight = this.weight(log);

@@ -1,5 +1,6 @@
 import relief from './data/exoRelief.json';
 import {stream as water} from './data/exoIdentity.json';
+import {ride as reins} from './data/exoMounts.json';
 import {disturbBiosphere,stepBiosphere,type ResidentControl} from './biosphere';
 import {clearOfGalleries,excavateGallery,validFloor,validGalleries} from './exoGalleries';
 import {GALLERY_WIDTH} from './gallery';
@@ -163,11 +164,11 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
   const clear=()=>{if(!e.onFoot&&e.phase!=='landed')e.altitude=Math.max(e.altitude,citySky(makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries).cityAt(e)));};
   clear();
   const input=Math.min(1,Math.hypot(c.right,c.forward));
-  const top=e.onFoot?(c.sprint?7.4:3.85):(c.sprint?3:1)*Math.min(45000,32+.56*e.altitude);
-  e.motion=input*top;
+  const top=e.onFoot?(c.sprint?7.4:3.85):(c.sprint?3:1)*Math.min(45000,32+.56*e.altitude),{ride}=c;
+  e.motion=ride&&e.onFoot?clamp(ride.pace,0,reins.topMps):input*top;
   if(!e.motion)return;
   f.warning='';
-  const bearing=e.heading+Math.atan2(c.right,c.forward);
+  const bearing=ride&&e.onFoot?ride.heading:e.heading+Math.atan2(c.right,c.forward);
   const radius=b.radius+e.floor+e.altitude;
   let next=travel(e,bearing,e.motion*dt,radius);
   const terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);
@@ -180,6 +181,8 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
     // The floor of a gallery is cut in steps: only open rock is climbed.
     // Beyond a steep slope the hunter climbs with hands and claws, sprint or not.
     const rise=(trial.height-e.floor)/ds,{walkSlope,upFactor,downFactor}=relief.climb;
+    // Hooves neither climb a wall nor go down a shaft.
+    if(ride&&(trial.underground||rise>ride.slope)){e.motion=0;return;}
     e.motion*=ds/Math.hypot(ds,trial.height-e.floor)*(trial.underground?1:rise>walkSlope?upFactor:rise<-walkSlope?downFactor:1);
     const at=mul(surfaceFrame(e).up,b.radius);
     if(!trial.underground&&Math.abs(terrain.stream(at.x,at.y,at.z))<1)e.motion*=water.wade;
@@ -245,7 +248,7 @@ export function validExo(log:SpaceLog):boolean{
     !['approach','ascent','flight','landed','foot'].includes(e.phase)||!finite(e.heading,-pi,pi)||
     !finite(e.pitch,-1.28,1.26)||!finite(e.alert,0,6)||!finite(e.altitude,0,b.radius*2+1000)||
     !finite(e.floor,-relief.floorLimit,relief.floorLimit)||!validFloor(log,b)||
-    !finite(e.motion,0,e.onFoot?7.4:135000)||e.onFoot!==(e.phase==='foot'))return false;
+    !finite(e.motion,0,e.onFoot?reins.topMps:135000)||e.onFoot!==(e.phase==='foot'))return false;
   if(e.onFoot)return e.altitude===0&&!!e.ship&&record(e.ship,3)&&point(e.ship)&&
     finite(e.ship.heading,-pi,pi)&&rangeTo(e,e.ship,b.radius).distance>=6;
   return e.ship===null&&(e.phase!=='landed'||e.altitude===0&&e.motion===0);

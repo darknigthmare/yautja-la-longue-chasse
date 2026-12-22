@@ -12,6 +12,7 @@ import {beastBuild} from './exoBeasts';
 import {bodyPose,monsterTuning,planOf} from './exoMonsters';
 import {MonsterFx,stance} from './ExoMonsterFx';
 import {TitanView} from './ExoTitanView';
+import {MountView} from './ExoMountView';
 import {LandmarkView} from './ExoLandmarkView';
 import {feet} from './exoLandmarks';
 import {identityOf} from './exoIdentity';
@@ -58,6 +59,7 @@ export class ExoHabitat{
   private readonly living:LivingPools;
   private readonly wilds:WildLife;
   readonly titans:TitanView;
+  readonly mounts=new MountView();
   readonly fx=new MonsterFx();
   readonly landmarks:LandmarkView;
   private ecology?:Ecology;
@@ -87,7 +89,7 @@ export class ExoHabitat{
     this.frond=pool(frondGeometry(),2600,false,leaf);
     this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);this.landmarks=new LandmarkView(this.living);
     this.pools=[this.stone,this.glow,this.shadow,this.marks,this.boulder,this.frond];
-    this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.fx.root);
+    this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.fx.root);
     const m=this.shadow.material;
     m.transparent=true;m.opacity=.28;m.depthWrite=false;
   }
@@ -398,6 +400,7 @@ export class ExoHabitat{
     this.cities?.people(wild?.city,this.living,{visibility:this.visibility,time,reach:this.lean?leanDetail:detail});
     this.landmarks.update(world,e,body,chart,this.visibility,this.lean);
     this.titans.update(wild?.titans,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief',dust:tints[1]});
+    this.mounts.draw(this.living,this.visibility,time,hunted?.session.thermal?0xffd84a:undefined);
     this.fx.update(hunted?.session.monsters.cues??[],{chart,camera,time,dust:tints[1],frost:body.biome==='ice'});
     if(hunted){this.fallen(chart,camera.position,time);this.blood(chart);this.prints(chart);}
     if(this.places.size>400)this.places.clear();

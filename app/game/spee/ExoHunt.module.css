@@ -14,6 +14,12 @@
 .meter i,.wound {height:5px;background:linear-gradient(90deg,var(--mint) var(--fill),#0a1a22b8 var(--fill));box-shadow:0 0 0 1px #00121a}
 .meter[data-low] i {background:linear-gradient(90deg,var(--hot) var(--fill),#0a1a22b8 var(--fill))}
 .meter b {font:600 13px ui-monospace,monospace;text-align:right}
+.saddle {position:absolute;left:var(--gutter);bottom:128px;display:grid;gap:6px;width:210px;padding:9px 12px;background:linear-gradient(90deg,#03131be0,#03131b8c);border-left:2px solid var(--mint)}
+.saddle>div:first-child {display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.saddle strong {font-size:16px;font-weight:600}
+.saddle .meter {grid-template-columns:54px 1fr}
+.saddle .meter span {font:inherit}
+.saddle small {color:#dcebea;font:13px/1.3 system-ui,sans-serif}
 .kits,.modes {font-size:13px;color:#dff3f0}
 .modes {display:flex;gap:12px;color:var(--mint)}
 .card {position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);width:248px;display:grid;gap:4px;padding:11px 14px;background:linear-gradient(270deg,#03131be0,#03131b8c);border-right:2px solid var(--amber)}
@@ -38,6 +44,7 @@
 .deck [data-tone=good] {color:var(--mint)}
 .ride {bottom:46px;gap:5px}
 .hud:has(~ .ride) .centre {bottom:166px}
+.hud:has(~ .ride[data-buck]) .centre {bottom:206px}
 .touch {display:none}
 .keys {position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:16px;white-space:nowrap;font-size:12px;color:#e2efee}
 @media (max-width:1100px) {.keys {gap:9px}.card {width:220px}}
@@ -54,11 +61,14 @@
   .hud .card small {font-size:12px}
   .centre {bottom:276px}
   .ride {bottom:276px}
-  .hud:has(~ .ride) .centre {bottom:398px}
+  .hud:has(~ .ride) .centre,.hud:has(~ .ride[data-buck]) .centre {bottom:410px}
   .deck {top:206px}
   .threat i {top:-110px}
 }
-@media (max-width:600px) {.vitals {top:206px}.card {top:228px}}
+@media (pointer:coarse),(max-width:900px) {.saddle {left:12px;bottom:auto;top:336px;width:150px;padding:7px 9px;gap:4px}}
+@media (max-width:600px) {.vitals {top:206px}.card {top:228px}.saddle {top:292px}}
+@media (max-height:590px) {.saddle {top:auto;bottom:118px}}
+@media (max-height:590px) and (max-width:969px) {.saddle {top:204px;bottom:auto}}
 @media (max-width:400px) {.touch {grid-template-columns:repeat(4,49px);gap:4px}}
 @media (max-height:590px) {
   .vitals {top:auto;bottom:62px}
