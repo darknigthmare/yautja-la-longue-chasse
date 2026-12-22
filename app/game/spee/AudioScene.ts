@@ -170,6 +170,10 @@ export class AudioScene {
     if (!this.disposed && this.context?.state === 'running') this.cue(this.feedback, status(on));
   }
 
+  trophy() {
+    if (!this.disposed && this.context?.state === 'running') this.cue(this.feedback, hunt.trophy);
+  }
+
   /** Combat events, once each. Threats keep their own slot: a blade or a
    * footfall never hides the warning that a beast is about to charge. */
   hunt(events: readonly ExoHuntEvent[], e: Pick<ExoSurface, 'onFoot' | 'motion'>, cloaked: boolean, dt: number) {

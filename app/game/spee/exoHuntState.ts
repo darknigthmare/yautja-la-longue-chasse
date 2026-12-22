@@ -6,12 +6,12 @@ import {exoHonorValue, exoMassacre, exoResidentId, type ExoTake} from './exoTrop
 
 /** Deliberately stable key: a future format must be recognised, not overwritten as missing. */
 export const EXO_HUNT_KEY = 'spee.exo.hunt';
-const VERSION = 1;
+const VERSION = 2;
 const {hunter, mask, trophy, limits} = tuning;
 
 /** Standalone durable state. Nothing is appended to SpaceLog, Resident or the campaign. */
 export type ExoHuntState = {
-  version: 1; tick: number; health: number; stamina: number; charge: number; kits: number;
+  version: 2; tick: number; health: number; stamina: number; charge: number; kits: number;
   honor: number; catalogue: ExoSurvey[]; takes: ExoTake[];
 };
 
@@ -63,7 +63,7 @@ function validLedger(state: ExoHuntState) {
   const prior: ExoTake[] = [];
   let sum = 0;
   for (const row of state.takes) {
-    if (!keys(row, ['system', 'body', 'id', 'lat', 'lon', 'niche', 'tick', 'jd', 'weapon', 'style', 'value', 'takenJd']) ||
+    if (!keys(row, ['system', 'body', 'id', 'lat', 'lon', 'niche', 'tick', 'jd', 'weapon', 'style', 'value', 'takenJd', 'hungJd']) ||
         !count(row.tick, state.tick) || row.tick < (prior.at(-1)?.tick ?? 0) || !validHuntDate(row.jd) ||
         !Number.isFinite(row.lat) || Math.abs(row.lat) > 90 || !Number.isFinite(row.lon) || Math.abs(row.lon) > 180 ||
         (row.weapon !== 'blade' && row.weapon !== 'plasma') || seen.has(row.id) || !validOrigin(row)) return false;
@@ -76,6 +76,7 @@ function validLedger(state: ExoHuntState) {
       if (!row.value || !validHuntDate(row.takenJd)) return false;
       sum += row.value;
     }
+    if (row.hungJd !== null && (row.takenJd === null || !validHuntDate(row.hungJd))) return false;
     seen.add(row.id);
     prior.push(row);
   }
@@ -97,6 +98,14 @@ export function validExoHuntState(value: unknown): value is ExoHuntState {
   return validLedger(s);
 }
 
+/** V1 had no wall: every trophy it holds is still aboard the shuttle. The result
+ * goes through the same strict check, and a row that already claims a wall is refused. */
+function upgraded(value: ExoHuntState | {version: 1; takes: object[]}) {
+  if (value?.version !== 1 || !list(value.takes, limits.takes)) return value;
+  if (value.takes.some(t => !t || Object.hasOwn(t, 'hungJd'))) return value;
+  return {...value, version: VERSION, takes: value.takes.map(t => ({...t, hungJd: null}))};
+}
+
 export type ExoHuntLoad = {status: 'empty' | 'ok'; state: ExoHuntState} | {status: 'future' | 'invalid'};
 
 /** Pure decode: only an absent key gets defaults. Neither error branch supplies a
@@ -105,7 +114,7 @@ export function readExoHuntState(raw: string | null | undefined): ExoHuntLoad {
   if (raw == null) return {status: 'empty', state: newExoHuntState()};
   if (typeof raw !== 'string' || raw.length > limits.saveChars) return {status: 'invalid'};
   try {
-    const value = JSON.parse(raw);
+    const value = upgraded(JSON.parse(raw));
     if (Number.isInteger(value?.version) && value.version > VERSION) return {status: 'future'};
     if (validExoHuntState(value)) return {status: 'ok', state: value};
   } catch { /* Keep malformed saves for explicit recovery. */ }

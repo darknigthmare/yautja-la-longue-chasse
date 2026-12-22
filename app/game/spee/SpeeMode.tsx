@@ -24,6 +24,7 @@ import {EVA_CAPACITY,createSpeeState, phaseNames as phases, type Action, type Ph
 import {StationInteriorHud} from './StationInteriorHud';
 import {ExoHud} from './ExoHud';
 import {ExoHuntBook} from './ExoHuntBook';
+import {TrophyHud} from './TrophyHud';
 import {exoWorldOf} from './exoHuntSession';
 import {SpaceHud,GroundTools,GroundScale,ImageryCredit,ImageryPanel} from './SpaceHud';
 import {FieldKitPanel} from './FieldKitPanel';
@@ -231,6 +232,7 @@ function Hud({f,game}:View) {
     </div>}
     {f.osm&&foot&&!s.mask&&<small className={css.attribution}>© OpenStreetMap contributors</small>}
     {sensors&&(foot||flying)&&<div className={css.cross} aria-hidden="true"/>}
+    {f.gallery&&<TrophyHud wall={f.gallery}/>}
     <div className={css.prompt} data-cockpit={cockpit} aria-live="polite">
       {f.enabled?<button className={css.primary} data-spee-action="interact" onClick={e=>{game.command('interact');e.currentTarget.blur();}}>
         <kbd>E</kbd>{f.prompt}<span>›</span></button>:<strong>{jump?'Saute ou contourne le tronc':f.prompt}</strong>}
@@ -246,6 +248,7 @@ function Hud({f,game}:View) {
     </div>
     <div className={css.actions}>
       {p==='hangar'&&<button data-spee-action="equipment" onClick={()=>game.equipment()}><kbd>U</kbd>Atelier</button>}
+      {f.gallery&&f.gallery.carried+f.gallery.hung>0&&<button data-spee-action="trophies" onClick={()=>game.huntBook()}>Trophées</button>}
       {p==='hangar'&&!s.visited&&f.id==='earth'&&<button data-spee-action="carrier" onClick={()=>game.pilot('carrier')}>Vaisseau-mère</button>}
       {p==='cockpit'&&!s.space?.free&&f.id==='earth'&&<button data-spee-action="free" onClick={()=>game.pilot('free')}>Sans destination</button>}
       {(walk||flying)&&button('view','V','Vue')}

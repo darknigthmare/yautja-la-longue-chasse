@@ -156,7 +156,7 @@ export class Expedition {
   }
   /** Trophies, catalogue and honour. Reading them suspends the hunt. */
   huntBook(){
-    if(!this.book&&(this.paused||this.busy||this.framing||!this.active||!this.bridge?.exo))return;
+    if(!this.book&&(this.paused||this.busy||this.framing||!this.active||!this.bridge?.exo&&this.state.phase!=='hangar'))return;
     this.book=!this.book;this.last=0;this.refresh();
   }
   hunter(action:HuntCommand|'thermal'|'core'){
@@ -702,7 +702,9 @@ export class Expedition {
     const hudState=!this.paused&&s.space?.biosphere?
       {...s,space:{...s.space,biosphere:biosphereForHud(s.space)}}:s;
     const wild=s.phase==='space'&&s.space?.exo&&exoWorldOf(s.space)?s.space:null;
-    return {hunt:wild?this.hunting.readout(wild,missionJD(s)):null,
+    const deck=this.active&&s.phase==='hangar'?this.hunting.gallery(s.player,this.world.sighted):null;
+    const hang=!!deck?.near&&deck.carried>0;
+    return {gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,
       huntBook:this.book?structuredClone(this.hunting.hunt.save):null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
@@ -721,7 +723,7 @@ export class Expedition {
       custom:probe&&this.canPlan?(earth?atlasSite(this.pin):probe):undefined,
       altitude:this.onGlobe?this.globeView.altitude:spatial?.altitude??altitude,
       clearance:m&&localTerrain(s)?p.y-m.height(p.x,p.z):null,
-      mapId:localTerrain(s)?m?.site.id:undefined,prompt:message(s,m),enabled:canInteract(s,m)};
+      mapId:localTerrain(s)?m?.site.id:undefined,prompt:hang?deck.carried>1?'Accrocher les '+deck.carried+' trophées':'Accrocher le trophée':message(s,m),enabled:hang||canInteract(s,m)};
   }
 
   private refresh() {
@@ -976,6 +978,9 @@ export class Expedition {
       this.refresh();
       return;
     }
+    if(s.phase==='hangar'&&action==='interact'&&this.hunting.hang(s.player,missionJD(s))){
+      this.sound.trophy();this.refresh();void this.save();return;
+    }
     if(action==='recall'||action==='guide'||action==='interact') this.pickup=undefined;
     act(s,action,terrain);
     if(s.phase==='hangar')this.syncHull();
@@ -1134,7 +1139,11 @@ export class Expedition {
         }else if(this.active&&s.phase==='transfer') {
           this.transit??=new TransitView(this.world.renderer,this.world.hull);
           this.transit.render(s);
-        } else this.world.render(frame??s,!this.active,frame?0:dt,!frame&&moving);
+        } else {
+          this.world.takes=this.hunting.hunt.save.takes;
+          if(s.phase==='hangar')this.hunting.aboard(dt);
+          this.world.render(frame??s,!this.active,frame?0:dt,!frame&&moving);
+        }
         if(frame)this.expose(frame);
         if(before!==s.phase) this.refresh();
         if(before!==s.phase||s.time-this.savedAt>=5) void this.save();

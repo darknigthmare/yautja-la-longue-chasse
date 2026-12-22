@@ -29,6 +29,9 @@
 .centre [data-tone=warn] {color:#ffc9a0}
 .hud .centre small {color:#e4f4f1;font:13px system-ui,sans-serif}
 .hud .take {pointer-events:auto;touch-action:none;min-height:46px;padding:9px 18px;text-shadow:none;border-color:var(--mint);background:linear-gradient(90deg,#1f7568 var(--fill),#06161df0 var(--fill))}
+.deck {position:absolute;left:50%;top:92px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.deck strong,.hud .deck small {display:block;background:#03131bd9;padding:7px 14px;font:570 15px/1.35 system-ui,sans-serif;color:#e4f4f1}
+.deck [data-tone=good] {color:var(--mint)}
 .touch {display:none}
 .keys {position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:16px;white-space:nowrap;font-size:12px;color:#e2efee}
 @media (max-width:1100px) {.keys {gap:9px}.card {width:220px}}
@@ -44,6 +47,7 @@
   .card strong {font-size:14px}
   .hud .card small {font-size:12px}
   .centre {bottom:212px}
+  .deck {top:206px}
   .threat i {top:-110px}
 }
 @media (max-width:600px) {.vitals {top:206px}.card {top:228px}}

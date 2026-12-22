@@ -29,6 +29,7 @@ function Skull({niche}:{niche:Niche}){
 }
 
 export function ExoHuntBook({save,here,onClose}:Props){
+  const close=here?'Reprendre la chasse':'Fermer';
   const [page,setPage]=useState<'wall'|'species'>('wall');
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
   useEffect(()=>{back.current?.focus();},[]);
@@ -49,7 +50,7 @@ export function ExoHuntBook({save,here,onClose}:Props){
   return <div className={css.shade}><section ref={panel} className={css.book} role="dialog" aria-modal="true" aria-label="Trophées et espèces">
     <header>
       <div><h2>Chasses lointaines</h2><p>Honneur <strong data-book-honor>{save.honor}</strong><span>{trophies.length} trophée{trophies.length>1?'s':''}</span></p></div>
-      <button ref={back} onClick={onClose}>Reprendre la chasse</button>
+      <button ref={back} onClick={onClose}>{close}</button>
     </header>
     <nav aria-label="Registre">
       <button aria-pressed={page==='wall'} onClick={()=>setPage('wall')}>Mur des trophées</button>

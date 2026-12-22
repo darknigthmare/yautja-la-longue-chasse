@@ -14,6 +14,8 @@ import {makeTerrain,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {plotIndex,regionKey,regionOf} from '../../app/game/spee/habitatCells';
 import {exoNiche,exoProtection,type ExoProtection,type Niche} from '../../app/game/spee/exoBestiary';
 import {newExoHuntState,encodeExoHuntState,EXO_HUNT_KEY} from '../../app/game/spee/exoHuntState';
+import {exoHonorValue,exoResidentId,type ExoTake} from '../../app/game/spee/exoTrophies';
+import {exoSpecies} from '../../app/game/spee/exoBestiary';
 import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
@@ -66,6 +68,22 @@ async function stage(o:Stage){
   if(!text)throw Error('Registre de départ refusé');
   localStorage.setItem(EXO_HUNT_KEY,text);
 }
-Object.assign(globalThis,{speeStage:stage,speeMount:()=>{
+/** An honest register: every row passes the strict reader, as if it had been hunted. */
+async function hangar({hung,carried,systems}:{hung:number;carried:number;systems:string[]}){
+  const takes:ExoTake[]=[],styles=['duel','stalk','ordinary'] as const;
+  for(let i=0;i<hung+carried;i++){
+    const system=systems[i%systems.length],planets=starSystem(system)!.bodies.filter(b=>b.kind==='planet');
+    const body=planets[i%planets.length],w={system,body:body.id},niche:Niche=i%3===1?'alpha':'stalker';
+    const lat=10+i*.02,lon=-40+i*.1,{seed}=specimen(w,{niche,distance:0,bearing:0},i),weapon=i%4===3?'plasma':'blade',style=styles[i%3];
+    const value=exoHonorValue(exoSpecies(w,niche)!.huntValue,style,weapon);
+    takes.push({id:exoResidentId({...w,...regionOf(mul(surfaceFrame({lat,lon}).up,body.radius))},seed),...w,niche,lat,lon,
+      tick:(i+1)*8000,jd,weapon,style,value,takenJd:jd,hungJd:i<hung?jd:null});
+  }
+  const save=Object.assign(newExoHuntState(),{tick:takes.length*8000,takes,honor:takes.reduce((n,t)=>n+t.value,0)});
+  const text=encodeExoHuntState(save,null);
+  if(!text)throw Error('Registre du mur refusé');
+  localStorage.setItem(EXO_HUNT_KEY,text);
+}
+Object.assign(globalThis,{speeStage:stage,speeHangar:hangar,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});

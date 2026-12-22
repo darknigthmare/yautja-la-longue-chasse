@@ -11,7 +11,8 @@ import {chromium} from 'playwright-core';
 const output=resolve(process.env.SPEE_QA_CAPTURE||'work/spee-premier-sang');
 await mkdir(output,{recursive:true});
 const {outputFiles}=await build({entryPoints:['tests/browser/spee-exo-hunt.fixture.tsx'],bundle:true,write:false,outdir:'x',
-  jsx:'automatic',minify:true,target:'es2022',define:{'process.env.NODE_ENV':'"production"'}});
+  // Class names stay readable: the overlap check looks blocks up by name.
+  jsx:'automatic',minifySyntax:true,minifyWhitespace:true,target:'es2022',define:{'process.env.NODE_ENV':'"production"'}});
 const js=outputFiles.find(f=>f.path.endsWith('.js')).contents,css=outputFiles.find(f=>f.path.endsWith('.css')).contents;
 const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"><style>body{margin:0;background:#020911}</style><div id="game"></div><script src="/app.js"></script>';
 const types={'.json':'application/json','.jpg':'image/jpeg','.png':'image/png'};
@@ -40,6 +41,7 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   const page=await context.newPage();
   page.setDefaultTimeout(20000);pages.set(name,page);
   page.on('pageerror',e=>errors.push(name+' · '+e.message));
+  page.on('response',r=>{if(r.status()===404)console.log('404',new URL(r.url()).pathname);});
   page.on('console',m=>{if(m.type()==='error')errors.push(name+' · '+m.text().slice(0,300));});
   // Hold the game on the exact frame that a selector first matches.
   await page.addInitScript(()=>{
@@ -147,6 +149,7 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
     const names=['vitals','card','centre','touch','keys','mission','telemetry','actions','pad'],out=[];
     const boxes=names.flatMap(n=>[...document.querySelectorAll('[class*='+n+']')].filter(e=>e.children.length&&e.getClientRects().length)
       .slice(0,1).map(e=>({n,r:e.getBoundingClientRect()}))).filter(b=>b.r.width>2&&b.r.height>2);
+    if(boxes.length<4)out.push('blocs introuvables : '+boxes.map(b=>b.n));
     boxes.forEach((a,i)=>{
       if(a.r.left<-1||a.r.right>innerWidth+1||a.r.top<-1||a.r.bottom>innerHeight+1)out.push(a.n+' hors écran');
       for(const b of boxes.slice(i+1))if(a.r.left<b.r.right-2&&b.r.left<a.r.right-2&&a.r.top<b.r.bottom-2&&b.r.top<a.r.bottom-2)out.push(a.n+'×'+b.n);
@@ -291,6 +294,49 @@ const scenes={
     // The drill keeps G, the shuttle keeps E.
     await key('g');await wait('[data-excavations="1"]');
     await key('e');await wait('[data-exo-phase="landed"]');
+    await g.context.close();
+  },
+  async mur(){
+    // Come aboard with three trophies: carry them to the wall, then read one.
+    const g=await open('mur'),{page,key,pause}=g;
+    page.setDefaultTimeout(40000);
+    const wait=s=>page.locator(s).first().waitFor({state:'attached'});
+    await page.evaluate(s=>window.speeHangar(s),{hung:16,carried:3,systems:[home.system]});
+    await page.evaluate(()=>window.speeMount());await wait('[data-spee="atlas"]');
+    await page.locator('[data-spee-action="interact"]').click();await wait('[data-wall-carried="3"]');
+    await pause(600);await g.shot('27-hangar');
+    const before=await g.save();
+    const walk=async (k,ms)=>{await page.keyboard.down(k);await pause(ms);await page.keyboard.up(k);};
+    await key('v');await pause(300);
+    // Out from between the two consoles, sideways, then face the aft wall.
+    await walk('w',420);
+    for(let i=0;i<12&&!await page.getByText('Accrocher les 3 trophées').count();i++){await walk('d',220);await pause(130);}
+    await key('b');await pause(300);await g.shot('28-approche');
+    await page.getByText('Accrocher les 3 trophées').waitFor();await g.shot('29-devant-le-mur');
+    await key('e');await wait('[data-wall-carried="0"][data-wall-hung="19"]');await pause(330);await g.shot('30-accrochage');
+    await pause(1200);await g.shot('31-mur-garni');
+    const after=await g.save();
+    assert.equal(after.honor,before.honor);assert.ok(after.takes.every(t=>t.hungJd!==null));
+    for(let i=0;i<30&&!await page.locator('[data-wall-sight]').count();i++){await g.turn(i%2?.12*i:-.12*i,i%6===5?-.08:0);await pause(120);}
+    await wait('[data-wall-sight]');await g.shot('32-lecture');
+    await key('v');await pause(300);await g.shot('33-vue-arriere');
+    await page.locator('[data-spee-action="trophies"]').click();await page.locator('[data-book-trophy]').first().waitFor();
+    assert.equal(await page.locator('[data-book-trophy]').count(),19);
+    await page.getByRole('button',{name:'Fermer'}).click();await wait('[data-wall-hung="19"]');
+    await g.context.close();
+  },
+  async murtactile(){
+    const g=await open('murtactile',{size:[390,844],touch:true}),{page,pause}=g;
+    page.setDefaultTimeout(40000);
+    await page.evaluate(s=>window.speeHangar(s),{hung:30,carried:1,systems:[home.system]});
+    await page.evaluate(()=>window.speeMount());await page.locator('[data-spee-action="interact"]').tap();
+    await page.locator('[data-wall-carried="1"]').waitFor({state:'attached'});await pause(500);
+    await g.shot('34-hangar-390');
+    const over=await page.evaluate(()=>{
+      const r=n=>document.querySelector('[class*='+n+']').getBoundingClientRect(),a=r('deck'),b=r('mission');
+      return a.top<b.bottom&&a.left<b.right||a.right>innerWidth;
+    });
+    assert.equal(over,false);
     await g.context.close();
   },
   async cadence(){

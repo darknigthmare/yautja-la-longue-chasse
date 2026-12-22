@@ -7,13 +7,16 @@ import {
   type ExoHunt, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
 } from './exoHunt';
 import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
-import {exoTrophyTarget} from './exoTrophies';
+import {atTrophyWall, exoCarried, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
 import type {ResidentControl} from './biosphere';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 export type HuntNotice = {text: string; tone: 'plain' | 'good' | 'warn'; until: number};
+
+/** What the hangar deck shows of the hunt. */
+export type HangarTrophies = {carried: number; hung: number; near: boolean; sight?: ExoTrophy; notice: HuntNotice | null};
 
 const HOLD = 3.4;
 const refusal: Partial<Record<string, string>> = {
@@ -161,6 +164,22 @@ export class ExoHuntSession {
   }
 
   /** Consumable once per drawn frame. Reading never advances the clock. */
+  /** Trophies wait for the hunter to carry them to the wall. Nothing hangs by itself. */
+  hang(at: {x: number; z: number}, jd: number) {
+    if (!atTrophyWall(at)) return false;
+    const count = exoCarried(this.hunt.save).length, save = hangExoTrophies(this.hunt.save, jd);
+    if (save === this.hunt.save) return false;
+    this.hunt = {...this.hunt, save};
+    this.say((count > 1 ? count + ' trophées rejoignent' : 'Le trophée rejoint') + ' le mur · Honneur ' + save.honor, 'good');
+    return true;
+  }
+  /** The hangar has no rule tick: its notices follow the time on deck. */
+  aboard(dt: number) { this.time += dt; if (this.notice && this.time > this.notice.until) this.notice = null; }
+  gallery(at: {x: number; z: number}, sight?: ExoTrophy): HangarTrophies {
+    const {save} = this.hunt, carried = exoCarried(save).length;
+    return {carried, hung: exoTrophies(save).length - carried, near: atTrophyWall(at), sight, notice: this.notice};
+  }
+
   drain() { const events = this.events; this.events = []; return events; }
 
   /** Transient gestures do not survive a load, the register does. */

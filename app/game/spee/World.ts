@@ -8,6 +8,8 @@ import { berthOffset, helm } from './space';
 import { BodyOrbit } from './BodyOrbit';
 import { Cockpit } from './Cockpit';
 import { Hangar, hangarBlocked } from './Hangar';
+import { TrophyWall } from './TrophyWall';
+import { atTrophyWall, type ExoTake } from './exoTrophies';
 import { animateHunter, createShip, createHunter, FlightPose, landingConfiguration, setShipFlying, showSamples } from './models';
 import { Deployment, type DeploymentFrame } from './Deployment';
 import { Terrain } from './Terrain';
@@ -37,6 +39,11 @@ export class World {
   private scene=new T.Scene();
   private hunter?:T.Group;
   private suited?:T.Group;
+  private wall?:TrophyWall;
+  private readonly still=window.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false};
+  /** Register of the hunt, shown on the aft wall of the hangar. */
+  takes:readonly ExoTake[]=[];
+  get sighted(){return this.wall?.sight;}
   private lamp=new T.SpotLight(0xe4fdff,145,30,.64,.78);
   private eva=false;
   private ship?:T.Group;
@@ -49,7 +56,7 @@ export class World {
   setHull(spec:FlagshipHullSpec) {
     if(spec===this.spec)return;
     this.instruments?.dispose();this.instruments=undefined;
-    this.room?.dispose();this.room=undefined;
+    this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.room=undefined;
     this.deployment?.dispose();this.deployment=undefined;
     this.ship?.removeFromParent();
     this.ship?.traverse(obj=>{
@@ -160,7 +167,7 @@ export class World {
     for (let d=.15;s.third && d<4.2;d+=.15) {
       const x=p.x+dx*d,z=p.z+dz*d,y=p.y+1.86+(.21-forward.y)*d;
       const {beam,height}=this.spec.dimensions;
-      if (hangar ? (z>20.04||hangarBlocked(x,Math.min(z,19),this.spec)||z<6.8 && Math.abs(x)<beam/2+.5||y<.25) :
+      if (hangar ? (z>(Math.abs(x)>3.5?19.45:20.04)||hangarBlocked(x,Math.min(z,19),this.spec)||z<6.8 && Math.abs(x)<beam/2+.5||y<.25) :
         (Math.abs(x-s.ship.x)<beam/2+.5 && Math.abs(z-s.ship.z)<Math.max(7,-this.spec.silhouette.sections[0].z) && y>s.ship.y-.2 && y<s.ship.y+height+.2 ||
           s.insertion==='pod' && Math.hypot(x-s.zone.x,z-s.zone.z)<1.76 && y<s.zone.y+3.9 ||
           this.ground!.blocked(x,z,y-1.6)||y<this.ground!.floor(x,z,p.y)+.2)) break;
@@ -500,10 +507,14 @@ export class World {
         this.firstPerson=true;
         // Cockpit.update interpole de l'allée à l'œil de cette coque.
       } else this.walk(s,moving,true);
+      if(this.takes.length||this.wall){
+        this.wall??=new TrophyWall(this.room!.root);
+        this.wall.update(this.takes,s.time,cam,s.phase==='hangar'&&atTrophyWall(s.player),this.still.matches);
+      }
     } else {
       this.prepare(s);
       if(!high){
-        this.room?.dispose();this.room=undefined;
+        this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.room=undefined;
         if(mapped){
           this.relief??=new RemoteTerrain();
           this.relief.foreground(this.scene,s,this.ground!,new T.Vector3().copy(surfaceSun(site,jd)));
@@ -592,7 +603,7 @@ export class World {
   dispose() {
     this.orbit.dispose();this.other.dispose();this.lamp.dispose();
     this.instruments?.dispose();
-    this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();this.relief?.dispose();
+    this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();this.relief?.dispose();
     this.scene.traverse(obj=>{
       if(obj instanceof T.Mesh) {
         obj.geometry.dispose();
