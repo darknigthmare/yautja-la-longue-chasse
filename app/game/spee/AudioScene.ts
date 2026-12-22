@@ -1,5 +1,6 @@
 import type {ExoHuntEvent} from './exoHunt';
 import type {ExoSurface} from './exoSurface';
+import type {DuelCue} from './starDuel';
 import type {PlanetFlight} from './planetFlight';
 import {inverseGeo} from './planetGeodesy';
 import { GameSceneAudio, type SceneAudioSound } from '../systems/sceneAudio';
@@ -172,6 +173,22 @@ export class AudioScene {
 
   trophy() {
     if (!this.disposed && this.context?.state === 'running') this.cue(this.feedback, hunt.trophy);
+  }
+
+  /** Guns, shields and warnings of a duel between ships. The lock keeps its own slot. */
+  duel(cues: readonly DuelCue[]) {
+    if (this.disposed || this.context?.state !== 'running') return;
+    for (const c of cues) switch (c.type) {
+      case 'shot': this.cue(c.from === 'pilot' ? this.movement : this.surroundings, hunt.plasma); break;
+      case 'tell': this.cue(this.alert, hunt.tell); break;
+      case 'veil': this.cue(this.surroundings, status(false)); break;
+      case 'hit': this.cue(this.feedback, c.weak ? hunt.weak : hunt.wound); break;
+      case 'hurt': this.cue(this.feedback, hunt.hurt); break;
+      case 'sweep': this.cue(this.feedback, hunt.scan); break;
+      case 'broken': case 'won': this.cue(this.surroundings, hunt.fall); break;
+      case 'hot': case 'shield': case 'fled': this.cue(this.feedback, hunt.refused); break;
+      case 'lost': this.cue(this.alert, hunt.defeat); break;
+    }
   }
 
   /** Combat events, once each. Threats keep their own slot: a blade or a

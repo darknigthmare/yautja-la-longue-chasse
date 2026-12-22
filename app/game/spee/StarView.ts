@@ -4,6 +4,8 @@ import {starScene,type StarFlight,type StarNode,type StarSystem} from './starfli
 import {seedOf} from './starCatalog';
 import {portModel,contactModel} from './starModels';
 import {globeDetail,hiddenGlobe} from './stellarVisibility';
+import {StarDuelView} from './StarDuelView';
+import type {DuelScene} from './starDuelSession';
 
 const vec=()=>new T.Vector3();
 const dust=/* glsl */`
@@ -175,6 +177,7 @@ export class StarView{
   private active?:StarSystem;
   private station?:ReturnType<typeof portModel>;
   private objects:{id:string;model:T.Object3D}[]=[];
+  private duels?:StarDuelView;
   constructor(noise:T.Texture){
     this.noise=noise;this.dust=sky(noise);
     this.background.add(this.dust.mesh,stars());
@@ -210,7 +213,7 @@ export class StarView{
       const shape=contactModel(ship);this.contacts.push(shape);this.local.add(shape.root);
     }
   }
-  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight){
+  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight,duel?:DuelScene){
     const {system:s,relative}=starScene(f);
     // Chart validation may have evicted and regenerated an identical system.
     if(this.active?.id!==s.id)this.system(s,f);
@@ -279,9 +282,11 @@ export class StarView{
       }
     });
     renderer.clearDepth();renderer.render(this.local,cam);
+    if(duel)(this.duels??=new StarDuelView()).render(renderer,cam,eye,f,duel,u.sunA.value);
+    else if(this.duels){this.duels.dispose();this.duels=undefined;}
   }
   dispose(){
-    this.clear();release(this.background);
+    this.clear();release(this.background);this.duels?.dispose();
     for(const geometry of this.shells)geometry.dispose();
   }
 }

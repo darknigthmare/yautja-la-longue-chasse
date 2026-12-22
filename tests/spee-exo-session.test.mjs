@@ -81,7 +81,7 @@ test('defeat returns to the shuttle with every trophy; the register survives, ge
   const store = memory(), s = new ExoHuntSession(store), {log: start} = land();
   start.biosphere = {regions: [], fraction: 0};
   s.hunt.save.health = 5;
-  s.toggleVeil(); s.toggleThermal();
+  s.toggleVeil(); s.cycleVision();
   let log = start;
   place(log, 'alpha', {distance: 5, heading: Math.PI});
   s.veil = false;

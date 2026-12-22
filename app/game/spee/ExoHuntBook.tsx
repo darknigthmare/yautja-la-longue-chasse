@@ -1,20 +1,25 @@
 import {useEffect,useRef,useState} from 'react';
 import tuning from './data/exoHuntTuning.json';
 import {exoSpecies,exoSurveyProgress,sameExoWorld,type ExoWorld,type Niche} from './exoBestiary';
-import {exoTrophies} from './exoTrophies';
+import {exoHonorValue,exoTrophies} from './exoTrophies';
 import type {ExoHuntState} from './exoHuntState';
 import {SIGNS,STELAE,chronicleOf,decipher,learnedSigns,newRuinRegister,type RuinRegister} from './exoRuins';
 import {ExoCalls,type CallAction} from './ClanCalls';
+import {ExoForge} from './ExoForge';
+import type {GearRegister} from './exoGear';
+import type {GearAction} from './exoGearSession';
 import type {CallRegister} from './exoCalls';
 import {Inscription} from './ExoRuinHud';
 import stones from './ExoRuins.module.css';
 import {styleNote} from './exoHuntSession';
 import {worldName} from './ExoHuntHud';
+import {adviseVision,visionName} from './exoVision';
 import css from './ExoHunt.module.css';
 
-type Props={save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+type Props={duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
+const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
 const arms={blade:'Lames',plasma:'Plasma'};
 
 /** One skull per niche: brow, muzzle and horns change, never the framing. */
@@ -46,9 +51,9 @@ function Ruins({register:r}:{register?:RuinRegister|null}){
     })}</div>;
 }
 
-export function ExoHuntBook({save,ruins,calls,aboard=false,answer,here,onClose}:Props){
+export function ExoHuntBook({save,ruins,duels,gear,equip,calls,aboard=false,answer,here,onClose}:Props){
   const close=here?'Reprendre la chasse':'Fermer';
-  const [page,setPage]=useState<'wall'|'species'|'ruins'|'calls'>(aboard&&!exoTrophies(save).length||calls?.register.active&&aboard?'calls':'wall');
+  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'>(aboard&&!exoTrophies(save).length||calls?.register.active&&aboard?'calls':'wall');
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
   useEffect(()=>{back.current?.focus();},[]);
   useEffect(()=>{
@@ -71,27 +76,38 @@ export function ExoHuntBook({save,ruins,calls,aboard=false,answer,here,onClose}:
       <button ref={back} onClick={onClose}>{close}</button>
     </header>
     <nav aria-label="Registre">
-      <button aria-pressed={page==='wall'} onClick={()=>setPage('wall')}>Mur des trophées</button>
+      <button aria-pressed={page==='wall'} onClick={()=>setPage('wall')}>Trophées</button>
       <button aria-pressed={page==='species'} onClick={()=>setPage('species')}>Espèces</button>
       <button aria-pressed={page==='ruins'} onClick={()=>setPage('ruins')}>Vestiges</button>
+      {gear&&<button aria-pressed={page==='forge'} onClick={()=>setPage('forge')}>Équipement</button>}
       {calls&&<button aria-pressed={page==='calls'} onClick={()=>setPage('calls')}>Appels</button>}
     </nav>
     <div className={css.pages}>
-      {page==='calls'&&calls&&answer?<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
+      {page==='wall'&&!!duels?.length&&<p className={css.tally} data-book-duels={duels.length}>Duels gagnés dans le vide {duels.length} · {duels.slice(-6).map(d=>d.name).join(', ')}</p>}
+      {page==='calls'&&calls&&answer?<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
         <Skull niche={t.niche}/><strong>{exoSpecies(t,t.niche)?.name}</strong>
         <small>{styleNote[t.style]} · {arms[t.weapon]}</small><small>{worldName(t)}</small><b>+{t.value}</b></li>)}</ul>:
         <p className={css.empty}>Le mur est nu. Abattez un rôdeur ou un dominant, rejoignez son corps et maintenez E pour prélever son crâne.</p>:
-        worlds.map(w=>{
+        <>{worlds.length>0&&<p className={css.tally}>Espèces relevées {worlds.reduce((n,w)=>n+w.sightings.length,0)} · Mondes complets {worlds.filter(w=>w.sightings.length===niches.length).length} / {worlds.length}</p>}
+        {!worlds.length&&<p className={css.empty}>Aucune espèce relevée. Sur un monde lointain, placez une bête dans l’axe et analysez-la.</p>}
+        {worlds.map(w=>{
           const p=exoSurveyProgress(save.catalogue,w);
           return <article key={w.system+w.body}>
             <h3>{worldName(w)}<span>{p.cards.length} / {niches.length}{w.core?' · Carotte analysée':''}</span></h3>
             <ul className={css.species}>{niches.map(n=>{
               const seen=w.sightings.some(s=>s.niche===n),card=seen?exoSpecies(w,n):undefined;
-              return <li key={n} data-seen={seen}><Skull niche={n}/><div><strong>{card?.name??'Non relevé'}</strong>
-                <small>{role[n]}{card&&' · '+card.temperament}</small>
-                {card&&<><small>{card.weakSpot}</small><small>{card.attack}</small></>}</div></li>;
+              if(!card)return <li key={n} data-seen={false}><Skull niche={n}/><div><strong>Non relevé</strong><small>{role[n]}</small></div></li>;
+              return <li key={n} data-seen={true} data-book-species={n}><Skull niche={n}/><div><strong>{card.name}</strong>
+                <small>{role[n]} · {card.temperament} · {(card.lengthCm/100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} m</small>
+                <dl>
+                  <dt>Régime</dt><dd>{card.diet}</dd>
+                  <dt>Attaque</dt><dd>{card.attack}</dd>
+                  <dt>Point faible</dt><dd>{card.weakSpot}</dd>
+                  <dt>Chaleur</dt><dd>{kelvin(card.thermalDeltaK)} sur le sol · vision conseillée : {visionName(adviseVision(card.thermalDeltaK))}</dd>
+                  {card.huntValue>0&&<><dt>Honneur</dt><dd>Jusqu’à {exoHonorValue(card.huntValue,'duel','blade')}, affrontée de face aux lames</dd></>}
+                </dl></div></li>;
             })}</ul></article>;
-        })}
+        })}</>}
     </div>
   </section></div>;
 }

@@ -29,6 +29,11 @@ export function exoHuntBody(world: ExoWorld) {
   if (b?.kind === 'planet' || b?.kind === 'moon') return b;
 }
 
+/** Kelvins between the soil of a biome and an ordinary coat. Negative: the soil is hotter. */
+export function groundContrast(biome: string) {
+  return (Object.hasOwn(data.biomes, biome) ? data.biomes[biome as keyof typeof data.biomes] : data.biomes.other).contrastK;
+}
+
 /** Keys shared by residents, surveys and evidence, also for authored worlds. */
 export function sameExoWorld(a: ExoWorld, b: ExoWorld) {
   return a.system === b.system && a.body === b.body;
