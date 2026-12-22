@@ -148,7 +148,8 @@ function harness(body:Panels){
   body.add(new T.CylinderGeometry(.033,.033,.052,6).rotateX(Math.PI/2),0x6edbd5,0,.392,-.292,true);
 }
 
-function fieldScout(){
+/** Full field suit: helmet, visor, harness, gauntlets and wrist display. */
+export function fieldScout(){
   const head=new Panels(),visor=new Panels();
   const scout=createHunter(false,{head,visor,fit:fieldKit,harness});
   const body=scout.children[0];

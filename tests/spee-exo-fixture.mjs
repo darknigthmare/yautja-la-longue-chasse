@@ -6,10 +6,17 @@ import assert from 'node:assert/strict';
 const {outputFiles} = await build({
   stdin: {resolveDir: fileURLToPath(new URL('../app/game/spee/', import.meta.url)), contents: `
     export {default as tuning} from './data/exoHuntTuning.json';
+    export {default as sky} from './data/exoSky.json';
+    export * from './exoWeather';
+    export * from './exoSky';
     export * from './exoBestiary';
     export * from './exoTrophies';
     export * from './exoHuntState';
     export * from './exoHunt';
+    export * from './exoHuntSession';
+    export * from './exoCalls';
+    export * from './exoRuins';
+    export * from './exoRuinSession';
     export * from './biosphere';
     export * from './habitatCells';
     export {makeTerrain, travel, wrap, surfaceFrame, rangeTo} from './exoTerrain';

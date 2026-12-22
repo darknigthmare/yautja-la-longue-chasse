@@ -20,12 +20,12 @@ const perTick = clock.unitsPerSecond / clock.hz;
 const rad = Math.PI / 180;
 const point = ({lat, lon}: ExoPoint) => ({lat, lon});
 
-type Action = ExoWeapon | 'scan' | 'dodge' | 'heal' | 'core';
+export type ExoHuntAction = ExoWeapon | 'scan' | 'dodge' | 'heal' | 'core';
 type BladePhase = 'startup' | 'active' | 'recovery';
 type Behaviour = 'circle' | 'tell' | 'charge' | 'recover' | 'flee' | 'lost';
 /** action is an edge, harvest and cloak are held. Wind blows towards this bearing in radians. */
 export type ExoHuntInput = {
-  jd: number; action?: Action; harvest?: boolean; cloak?: boolean; maskOn?: boolean; wind?: number;
+  jd: number; action?: ExoHuntAction; harvest?: boolean; cloak?: boolean; maskOn?: boolean; wind?: number;
 };
 /** Transient encounter information, separate from the resident's metabolic energy. */
 export type ExoEncounter = {
@@ -35,7 +35,7 @@ export type ExoEncounter = {
 export type ExoTrack = ExoPoint & {tick: number; id: string; heading: number};
 /** Keep between calls, but persist only save. No reference to a resident survives a frame. */
 export type ExoHunt = {
-  save: ExoHuntState; world: ExoWorld | null; units: number; pending: Action | null;
+  save: ExoHuntState; world: ExoWorld | null; units: number; pending: ExoHuntAction | null;
   blade: {phase: BladePhase; until: number; hit: boolean} | null;
   dodgeUntil: number; nextDodge: number; nextShot: number; healUntil: number;
   restUntil: number; rechargeAt: number; revealedUntil: number; cloaked: boolean;
@@ -355,11 +355,49 @@ function scan(frame: Frame) {
   if (filed.status === 'full') emit(frame, {type: 'refused', reason: 'full'});
 }
 
+/** A core deep enough, within reach, of a world not cored yet, with room for the kit. */
+export function exoCoreReady(hunt: ExoHunt, log: SpaceLog) {
+  const site = field(log);
+  if (!site || hunt.save.kits >= hunter.kits ||
+      hunt.save.catalogue.some(s => sameExoWorld(s, site.world) && s.core)) return false;
+  return !!log.exoDigs?.some(d => sameExoWorld(d, site.world) && d.depth >= survey.coreDepth &&
+    rangeTo(site.e, d, site.body.radius).distance <= survey.coreRange);
+}
+
+export type ExoSight = {
+  id: string; distance: number; known: boolean; card: ExoSpecies; protection: ExoProtection;
+  hp: number; mode: Behaviour | null;
+};
+export type ExoThreat = {id: string; bearing: number; distance: number; mode: Behaviour};
+
+/** What the mask reads now: the animal in the axis and the predators engaged,
+ * bearings relative to the gaze. Same aim as the analysis; changes nothing. */
+export function readExoSight(hunt: ExoHunt, log: SpaceLog): {sight?: ExoSight; threats: ExoThreat[]} {
+  const site = field(log);
+  if (!site) return {threats: []};
+  const {e, body, world} = site;
+  const frame: Frame = {hunt: {...hunt, actors: {}}, log: {...log}, input: {jd: 0}, e, world, events: [], targets: [],
+    terrain: makeTerrain(body, log.exoDigs, world.system, log.exoGalleries), noise: 0, hurt: false};
+  prepare(frame, body, hunt);
+  const threats: ExoThreat[] = [];
+  for (const {id, a, protection} of frame.targets) {
+    const mode = hunt.actors[id]?.mode;
+    if (protection !== 'worthy' || !mode || mode === 'lost' || mode === 'flee') continue;
+    const {bearing, distance} = rangeTo(e, a, body.radius);
+    threats.push({id, mode, distance, bearing: wrap(bearing - e.heading)});
+  }
+  const hit = aimAt(frame, survey);
+  if (!hit) return {threats};
+  const {id, card, protection} = hit.target;
+  const known = !!hunt.save.catalogue.find(s => sameExoWorld(s, world))?.sightings.some(s => s.niche === card.niche);
+  const actor = hunt.actors[id];
+  return {threats, sight: {id, card, protection, known, distance: hit.distance,
+    hp: (actor?.hp ?? card.hp) / card.hp, mode: actor?.mode ?? null}};
+}
+
 function core(frame: Frame) {
-  const {hunt, world, e, terrain, log, input} = frame;
-  const nearby = log.exoDigs?.some(d => sameExoWorld(d, world) && d.depth >= survey.coreDepth &&
-    rangeTo(e, d, terrain.radius).distance <= survey.coreRange);
-  if (!nearby || hunt.save.kits >= hunter.kits) return emit(frame, {type: 'refused', reason: 'core'});
+  const {hunt, world, log, input} = frame;
+  if (!exoCoreReady(hunt, log)) return emit(frame, {type: 'refused', reason: 'core'});
   const filed = fileExoSurvey(hunt.save.catalogue, world, 'core', input.jd);
   if (filed.status !== 'new') return emit(frame, {type: 'refused', reason: filed.status === 'full' ? 'full' : 'core'});
   hunt.save.catalogue = filed.catalogue;
@@ -367,7 +405,7 @@ function core(frame: Frame) {
   emit(frame, {type: 'core'});
 }
 
-function command(frame: Frame, action: Action) {
+function command(frame: Frame, action: ExoHuntAction) {
   const {hunt, input} = frame;
   const s = hunt.save;
   if (s.tick < hunt.dodgeUntil || hunt.healUntil ||
@@ -421,7 +459,7 @@ function advanceBlade(frame: Frame) {
   if (swing.phase === 'active' && !swing.hit) swing.hit = strike(frame, 'blade');
 }
 
-function support(frame: Frame, action: Action | null) {
+function support(frame: Frame, action: ExoHuntAction | null) {
   const {hunt, input, e} = frame;
   const s = hunt.save;
   if (hunt.healUntil) {

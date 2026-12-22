@@ -1,3 +1,5 @@
+import type {ExoHuntEvent} from './exoHunt';
+import type {ExoSurface} from './exoSurface';
 import type {PlanetFlight} from './planetFlight';
 import {inverseGeo} from './planetGeodesy';
 import { GameSceneAudio, type SceneAudioSound } from '../systems/sceneAudio';
@@ -29,6 +31,24 @@ const cues: Partial<Record<Phase, SceneAudioSound>> = {
   transfer: { tones: [tone(58, 244, 1, .075), tone(174, 490, .98, .032, .15)] },
   orbit: { tones: [tone(330, 330, .29), tone(495, 495, .39, .037, .16)] },
 };
+// Effort, metal and beasts of the hunt on foot. Pitch falls with body weight.
+const hunt = {
+  blade: { tones: [tone(1900, 640, .12, .02)], noises: [noise(3400, 900, .17, .13)] },
+  plasma: { tones: [tone(980, 92, .27, .075), tone(210, 58, .34, .06)], noises: [noise(2600, 240, .3, .15)] },
+  dodge: { noises: [noise(420, 1500, .2, .15)] },
+  wound: { tones: [tone(190, 74, .18, .08)], noises: [noise(900, 260, .16, .17)] },
+  weak: { tones: [tone(520, 1040, .13, .05), tone(150, 48, .3, .1)], noises: [noise(1500, 300, .24, .2)] },
+  hurt: { tones: [tone(96, 38, .38, .15)], noises: [noise(380, 120, .3, .24)] },
+  alert: { tones: [tone(128, 88, .5, .055), tone(191, 121, .5, .03)] },
+  tell: { tones: [tone(74, 168, .55, .1), tone(111, 240, .55, .05)], noises: [noise(260, 700, .5, .08)] },
+  charge: { tones: [tone(230, 70, .42, .11)], noises: [noise(700, 180, .4, .17)] },
+  fall: { tones: [tone(140, 31, .75, .1)], noises: [noise(500, 90, .55, .19)] },
+  scan: { tones: [tone(660, 660, .09, .03), tone(990, 990, .16, .035, .1)] },
+  trophy: { tones: [tone(196, 196, .5, .06), tone(294, 294, .8, .055, .22)] },
+  refused: { tones: [tone(210, 160, .12, .035)] },
+  heal: { tones: [tone(290, 434, .3, .035)], noises: [noise(2200, 600, .4, .06)] },
+  defeat: { tones: [tone(120, 28, 1.1, .13)], noises: [noise(300, 60, 1, .16)] },
+};
 const warning = { tones: [tone(550, 418, .17), tone(550, 418, .17, .045, .18)] };
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
@@ -50,6 +70,7 @@ export class AudioScene {
   private disposed = false;
   private previous?: ReturnType<typeof snapshot>;
   private stride = 0;
+  private huntStride = 0;
   private foot = 1;
   private nextNature = 0;
   private nextThunder = 0;
@@ -143,6 +164,43 @@ export class AudioScene {
       }
     }
     this.globalLast={onFoot:s.onFoot,mask:s.mask,thermal:s.thermal,cloak:s.cloak,auto:s.auto};
+  }
+
+  toggled(on: boolean) {
+    if (!this.disposed && this.context?.state === 'running') this.cue(this.feedback, status(on));
+  }
+
+  trophy() {
+    if (!this.disposed && this.context?.state === 'running') this.cue(this.feedback, hunt.trophy);
+  }
+
+  /** Combat events, once each. Threats keep their own slot: a blade or a
+   * footfall never hides the warning that a beast is about to charge. */
+  hunt(events: readonly ExoHuntEvent[], e: Pick<ExoSurface, 'onFoot' | 'motion'>, cloaked: boolean, dt: number) {
+    if (this.disposed || this.context?.state !== 'running') return;
+    this.layer(this.equipment, 'field', field, cloaked ? .9 : 0, 0, 880);
+    this.huntStride = e.onFoot && e.motion > .05 ? this.huntStride + e.motion * dt : 0;
+    if (this.huntStride > 1.75) {
+      this.huntStride = 0; this.foot *= -1;
+      this.cue(this.movement, { tones: [tone(105, 45, .16, .05)], noises: [noise(850, 260, .17, .09)] }, this.foot * .16);
+    }
+    for (const event of events) switch (event.type) {
+      case 'blade': if (event.phase === 'active') this.cue(this.movement, hunt.blade); break;
+      case 'plasma': this.cue(this.movement, hunt.plasma); break;
+      case 'dodge': this.cue(this.movement, hunt.dodge); break;
+      case 'wound': this.cue(this.feedback, event.weak ? hunt.weak : hunt.wound); break;
+      case 'hurt': this.cue(this.feedback, hunt.hurt); break;
+      case 'alert': this.cue(this.surroundings, hunt.alert); break;
+      case 'tell': this.cue(this.alert, hunt.tell); break;
+      case 'charge': this.cue(this.alert, hunt.charge); break;
+      case 'fall': this.cue(this.surroundings, hunt.fall); break;
+      case 'scan': this.cue(this.feedback, hunt.scan); break;
+      case 'trophy': case 'core': this.cue(this.feedback, hunt.trophy); break;
+      case 'healStart': case 'healed': this.cue(this.feedback, hunt.heal); break;
+      case 'defeat': this.cue(this.alert, hunt.defeat); break;
+      case 'cloak': this.cue(this.feedback, status(event.on)); break;
+      case 'refused': if (event.reason !== 'busy') this.cue(this.feedback, hunt.refused); break;
+    }
   }
 
   render(s: SpeeState, moving: boolean, dt: number, ground?: TerrainModel): void {

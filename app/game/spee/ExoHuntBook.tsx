@@ -1,0 +1,97 @@
+import {useEffect,useRef,useState} from 'react';
+import tuning from './data/exoHuntTuning.json';
+import {exoSpecies,exoSurveyProgress,sameExoWorld,type ExoWorld,type Niche} from './exoBestiary';
+import {exoTrophies} from './exoTrophies';
+import type {ExoHuntState} from './exoHuntState';
+import {SIGNS,STELAE,chronicleOf,decipher,learnedSigns,newRuinRegister,type RuinRegister} from './exoRuins';
+import {ExoCalls,type CallAction} from './ClanCalls';
+import type {CallRegister} from './exoCalls';
+import {Inscription} from './ExoRuinHud';
+import stones from './ExoRuins.module.css';
+import {styleNote} from './exoHuntSession';
+import {worldName} from './ExoHuntHud';
+import css from './ExoHunt.module.css';
+
+type Props={save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+const niches=Object.keys(tuning.bestiary.species) as Niche[];
+const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
+const arms={blade:'Lames',plasma:'Plasma'};
+
+/** One skull per niche: brow, muzzle and horns change, never the framing. */
+function Skull({niche}:{niche:Niche}){
+  const wide=niche==='grazer',thin=niche==='runner',big=niche==='alpha';
+  // Left half only, mirrored: a skull seen from the front.
+  const horn=big?'M24 17C13 19 5 12 7 2c4 7 10 9 19 8z':thin?'M28 13C24 9 23 5 26 0c1 5 2 8 5 11z':
+    wide?'M20 18c-4-2-7 0-8 4 4 0 6 1 8 2z':'M22 16 15 6l11 6z';
+  const bone=wide?'M32 9C23 9 17 15 17 23c0 4 2 5 3 8-1 3-1 5 0 8l3 11c1 5 4 8 9 9z':
+    thin?'M32 10c-8 0-12 5-12 12 0 4 2 6 3 9l3 14 3 14c1 2 2 3 3 3z':
+    'M32 9C22 9 16 15 15 23c0 4 3 6 5 8-1 3 0 5 1 8l4 9c2 3 4 4 7 4z';
+  const teeth=wide?'M27 58v4M30 59v4':thin?'M30 60v4':'M23 45l2 14 4-9zM29.5 51l1.2 6 1.3-6z';
+  const half=<><path d={horn}/><path d={bone}/><path d={teeth}/>
+    <path className={css.socket} d="M20 25c2-3 7-2 8.5 1 .5 3-1.5 6-4.5 6s-5-3-4-7zM32 40l-3 6 3 2z"/>
+    <path className={css.seam} d="M21 21c3-2 6-2 8 1"/></>;
+  return <svg viewBox="0 0 64 66" aria-hidden="true" className={css.skull}>{half}<g transform="matrix(-1 0 0 1 64 0)">{half}</g></svg>;
+}
+
+/** Everything read so far, with today's knowledge of the signs: old lines clear up by themselves. */
+function Ruins({register:r}:{register?:RuinRegister|null}){
+  if(!r?.visits.length)return <p className={css.empty}>Aucune inscription relevée. Le masque signale les vestiges proches quand vous marchez ou survolez un monde lointain.</p>;
+  const learned=learnedSigns(r);
+  return <div className={stones.pages}><p className={stones.count}>Signes compris {learned} / {SIGNS} · Bâtisseurs inconnus</p>
+    {[...r.visits].reverse().map(v=>{
+      const c=chronicleOf(r,v);
+      return <article key={[v.system,v.body,v.x,v.y,v.z].join('/')} data-book-ruin={v.read.length}><h3>{c.title}<span>{v.read.length} / {STELAE}</span></h3>
+        <small>{worldName(v)}</small>
+        {c.lines.map((line,i)=>v.read.includes(i)?<Inscription key={i} words={decipher(line,learned)}/>:<p key={i} className={stones.missing}>Stèle non lue</p>)}</article>;
+    })}</div>;
+}
+
+export function ExoHuntBook({save,ruins,calls,aboard=false,answer,here,onClose}:Props){
+  const close=here?'Reprendre la chasse':'Fermer';
+  const [page,setPage]=useState<'wall'|'species'|'ruins'|'calls'>(aboard&&!exoTrophies(save).length||calls?.register.active&&aboard?'calls':'wall');
+  const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
+  useEffect(()=>{back.current?.focus();},[]);
+  useEffect(()=>{
+    const key=(e:KeyboardEvent)=>{
+      if(e.code==='KeyL'&&!e.repeat){e.preventDefault();onClose();return;}
+      if(e.key!=='Tab')return;
+      const stops=[...panel.current?.querySelectorAll<HTMLElement>('button')??[]];
+      const edge=e.shiftKey?stops[0]:stops[stops.length-1];
+      if(document.activeElement===edge){e.preventDefault();(e.shiftKey?stops[stops.length-1]:stops[0]).focus();}
+    };
+    window.addEventListener('keydown',key);
+    return ()=>window.removeEventListener('keydown',key);
+  },[onClose]);
+  const trophies=exoTrophies(save).sort((a,b)=>b.value-a.value);
+  const worlds=[...save.catalogue].sort((a,b)=>Number(!!here&&sameExoWorld(b,here))-Number(!!here&&sameExoWorld(a,here)));
+  if(here&&!worlds.some(w=>sameExoWorld(w,here)))worlds.unshift({...here,sightings:[],core:false});
+  return <div className={css.shade}><section ref={panel} className={css.book} role="dialog" aria-modal="true" aria-label="Trophées et espèces">
+    <header>
+      <div><h2>Chasses lointaines</h2><p>Honneur <strong data-book-honor>{save.honor}</strong><span>{trophies.length} trophée{trophies.length>1?'s':''}</span></p></div>
+      <button ref={back} onClick={onClose}>{close}</button>
+    </header>
+    <nav aria-label="Registre">
+      <button aria-pressed={page==='wall'} onClick={()=>setPage('wall')}>Mur des trophées</button>
+      <button aria-pressed={page==='species'} onClick={()=>setPage('species')}>Espèces</button>
+      <button aria-pressed={page==='ruins'} onClick={()=>setPage('ruins')}>Vestiges</button>
+      {calls&&<button aria-pressed={page==='calls'} onClick={()=>setPage('calls')}>Appels</button>}
+    </nav>
+    <div className={css.pages}>
+      {page==='calls'&&calls&&answer?<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
+        <Skull niche={t.niche}/><strong>{exoSpecies(t,t.niche)?.name}</strong>
+        <small>{styleNote[t.style]} · {arms[t.weapon]}</small><small>{worldName(t)}</small><b>+{t.value}</b></li>)}</ul>:
+        <p className={css.empty}>Le mur est nu. Abattez un rôdeur ou un dominant, rejoignez son corps et maintenez E pour prélever son crâne.</p>:
+        worlds.map(w=>{
+          const p=exoSurveyProgress(save.catalogue,w);
+          return <article key={w.system+w.body}>
+            <h3>{worldName(w)}<span>{p.cards.length} / {niches.length}{w.core?' · Carotte analysée':''}</span></h3>
+            <ul className={css.species}>{niches.map(n=>{
+              const seen=w.sightings.some(s=>s.niche===n),card=seen?exoSpecies(w,n):undefined;
+              return <li key={n} data-seen={seen}><Skull niche={n}/><div><strong>{card?.name??'Non relevé'}</strong>
+                <small>{role[n]}{card&&' · '+card.temperament}</small>
+                {card&&<><small>{card.weakSpot}</small><small>{card.attack}</small></>}</div></li>;
+            })}</ul></article>;
+        })}
+    </div>
+  </section></div>;
+}

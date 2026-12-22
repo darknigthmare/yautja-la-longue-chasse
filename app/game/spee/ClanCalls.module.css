@@ -1,0 +1,19 @@
+.calls {display:grid;gap:22px}
+.calls h3 {display:flex;justify-content:space-between;gap:14px;margin:0;font-size:18px;font-weight:570}
+.calls h3 span {font:14px ui-monospace,monospace;color:var(--mint)}
+.calls blockquote {margin:6px 0 8px;font-size:16px;line-height:1.45;color:#ffd9ab;text-wrap:pretty}
+.calls p {margin:0;color:#d3e3e1}
+.calls ul {grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:24px 28px}
+.calls li {display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.calls li button {margin-top:auto}
+.calls li p {margin-bottom:14px}
+.rank {display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.rank strong {font-size:16px;font-weight:570;color:#eff9f7}
+.marks {display:flex;gap:4px}
+.marks i {width:4px;height:17px;background:#ffb45e;transform:skewX(-14deg)}
+.calls .active {display:grid;gap:4px;max-width:62ch}
+.calls footer {display:flex;gap:12px;align-items:center;margin-top:12px}
+.calls .broken {color:#ffab8f}
+.calls .primary {background:var(--mint);color:#04161a;border-color:var(--mint)}
+.calls .note,.note {color:#b9d0d0;font-size:13px}
+.line[data-met] {color:#89efdc}
