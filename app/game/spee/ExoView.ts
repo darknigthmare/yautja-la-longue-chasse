@@ -7,11 +7,15 @@ import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
 import {ExoGrass} from './ExoGrass';
 import {ExoHabitat} from './ExoHabitat';
 import {fieldScout} from './PlanetScout';
+import {ExoCampView} from './ExoCampView';
 import {ExoCombatView} from './ExoCombatView';
 import {ExoRuinView} from './ExoRuinView';
+import {ExoVeinView} from './ExoVeinView';
 import {makeTerrain,rangeTo,travel,type ExoTerrain} from './exoTerrain';
 import {drillSite,surfaceOrbit,type ExoSurface} from './exoSurface';
 import {ExoAtmosphere} from './ExoAtmosphere';
+import {groundWarmth,lensOf} from './exoVision';
+import {groundContrast} from './exoBestiary';
 import {ExoPrecipitation} from './ExoPrecipitation';
 import tuning from './data/exoSky.json';
 import {exoWeather} from './exoWeather';
@@ -59,6 +63,8 @@ export class ExoView{
   private readonly hunter=fieldScout().scout;
   private readonly combat=new ExoCombatView();
   private readonly ruins:ExoRuinView;
+  private readonly veins=new ExoVeinView();
+  private readonly camps=new ExoCampView();
   private readonly tone=new T.Color();
   private readonly jolt=new T.Vector3();
   private readonly fog=new T.FogExp2(0x87ceeb,.001);
@@ -86,7 +92,7 @@ export class ExoView{
     this.combat.equip(this.hunter);
     this.scene.add(this.combat.root,this.combat.flash);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
-    this.scene.add(this.ground.mesh,this.ruins.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
+    this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.shadow,this.aim);
   }
 
@@ -156,13 +162,14 @@ export class ExoView{
     renderer.info.autoReset=false;renderer.info.reset();
     try{
       this.sky.render(renderer,c,{...f,...surfaceOrbit(e,b,f.time)});
-      const session=foot?hunt?.session:undefined,thermal=!!session?.thermal,{air}=this;
+      const session=foot?hunt?.session:undefined,vision=session?.vision??'bare',lens=lensOf(vision),masked=!!lens,{air}=this;
       const tier=this.world.tier,weather=exoWeather(b,e,f.time);
       const axes=chart?.axes??surfaceFrame(e),bearing=exoWind({system:f.systemId,body:b.id},missionJD(s));
       air.update({world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:palette(b)[2],
-        weather,bearing,time:f.time,dt,coverage:1-T.MathUtils.smoothstep(h,9000,26000),thermal,tier});
-      air.uniforms.exoHaze.value=(thermal?4:1)*(.62+1.1*weather.fog+2.6*weather.grit)/(1500+h*4.8);
-      air.uniforms.exoMist.value=thermal?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
+        weather,bearing,time:f.time,dt,coverage:1-T.MathUtils.smoothstep(h,9000,26000),lens,
+        warmth:session?.thermal?groundWarmth(groundContrast(b.biome)):0,tier});
+      air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit)/(1500+h*4.8);
+      air.uniforms.exoMist.value=masked?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
       air.floor.value=pos.y;
       const {soil}=this.ground,tint=palette(b),frosty=weather.falling==='snow',dusty=weather.falling==='ash'||weather.falling==='sand';
       soil.turf.value.setHex(tint[3]).lerp(this.tone.setHex(tint[1]),.24);soil.turfAmount.value=(tuning.turf as Record<string,number>)[b.biome]??.4;
@@ -176,7 +183,7 @@ export class ExoView{
       c.updateMatrixWorld();
       // Everything lit on this world shares one exposure and one film curve.
       renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=air.exposure;
-      if(h<26000)air.sky(renderer,c,thermal);
+      if(h<26000)air.sky(renderer,c,masked);
       this.craft.visible=!e.ship||rangeTo(e,e.ship,b.radius).distance<1600;
       const seated=!foot&&!s.third;
       if(this.craft.visible){
@@ -199,7 +206,7 @@ export class ExoView{
       }
       this.combat.veil(this.hunter,f.time,e.motion>.05,!!session?.hunt.cloaked);
       // A real shadow replaces the soft disc wherever the tier casts one.
-      const cast=air.key.castShadow&&!at&&!thermal&&h<220;
+      const cast=air.key.castShadow&&!at&&!masked&&h<220;
       this.shadow.visible=h<48&&!cast&&(!foot||!this.world.firstPerson);
       this.shadow.position.copy(pos);this.shadow.position.y+=.074;
       this.shadow.scale.set(foot?.57:5.7,1,foot?.43:7);
@@ -208,9 +215,15 @@ export class ExoView{
       this.aim.visible=foot&&!at&&!session?.sight&&!(session&&Object.keys(session.hunt.actors).length);
       if(this.aim.visible&&chart)this.target(e,b,chart);
       this.ruins.root.visible=!!chart&&!e.underground;
-      this.life.clearings=hunt?.ruins?.sites.map(r=>r.site)??[];
-      if(chart)this.ruins.update(hunt?.ruins,chart,b,f.time,thermal,this.world.still.matches);
-      if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt});
+      const halts=[...hunt?.camp?.fires.map(n=>n.fire)??[],...hunt?.camp?.camp?[hunt.camp.camp]:[]]
+        .filter(p=>rangeTo(e,p,b.radius).distance<260).map(({lat,lon})=>({lat,lon,clear:4.6}));
+      this.life.clearings=[...hunt?.ruins?.sites.map(r=>r.site)??[],...halts];
+      if(chart)this.ruins.update(hunt?.ruins,chart,b,f.time,vision,this.world.still.matches);
+      if(chart&&!e.underground&&h<1200)this.camps.update(hunt?.camp,chart,{time:f.time,feet:pos,radius:b.radius,veiled:!!session?.hunt.cloaked,sun:air.key.color});
+      else this.camps.hide();
+      this.veins.root.visible=!!chart&&!e.underground&&!!hunt?.veins?.length;
+      if(chart&&hunt?.veins)this.veins.update(hunt.veins,chart,vision);
+      if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt,fall:weather.fall,wet:weather.wet});
       else this.life.root.visible=false;
       if(session&&chart)this.combat.update(e,hunt!,c,{dt,time:f.time,first:this.world.firstPerson,yaw,feet:pos,
         hunter:this.hunter,places:this.life.places});
@@ -226,7 +239,7 @@ export class ExoView{
         craft:this.craft.visible?this.craft.position:undefined,clearings:this.life.clearings});
       else this.grass.root.visible=false;
       this.tone.copy(air.fill.color).lerp(air.key.color,.35);
-      this.rain.update(weather,yawOf,pos.y,this.tone,f.time,dt,!thermal&&!(at&&at.underground)&&h<700,tier==='eco');
+      this.rain.update(weather,yawOf,pos.y,this.tone,f.time,dt,!masked&&!(at&&at.underground)&&h<700,tier==='eco');
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
       air.adopt(this.scene,shadowed);
       if(!this.warmed){this.warmed=true;renderer.compile(this.scene,c);}
@@ -241,7 +254,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

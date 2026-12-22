@@ -1,6 +1,7 @@
 import type {Register} from './earthRegister.ts';
 import type {FlagshipHullSpec} from '../systems/flagshipHulls';
 import {CLASSIC_HULL} from './hull.ts';
+import {clampFlightCoefficient} from '../systems/flagshipHulls.ts';
 import {floodAt,floodBlock,floodFor,type Flood} from './earthFlood.ts';
 import { beginRecall, cancelRecall, insideShip, rebaseRecall, recallInfo, recallMotion, stepRecall,
   validRecall, type FlightRecall, type RecallHazard } from './planetRecall.ts';
@@ -486,7 +487,7 @@ function verticalStep(s:PlanetFlight,lift:number,cap:number,dt:number) {
   return altitude;
 }
 
-function horizontalStep(s:PlanetFlight,c:FlightControls,limit:number,dt:number,path:ReturnType<typeof inverseGeo>|null) {
+function horizontalStep(s:PlanetFlight,c:FlightControls,limit:number,dt:number,path:ReturnType<typeof inverseGeo>|null,spec:FlagshipHullSpec) {
   const old=s.speed;
   if(path) {
     const gap=path.metres*(1+s.altitude/R);
@@ -498,7 +499,7 @@ function horizontalStep(s:PlanetFlight,c:FlightControls,limit:number,dt:number,p
     const heading=s.heading+Math.atan2(c.right,c.forward);
     const x=old*Math.sin(s.course), z=old*Math.cos(s.course);
     const dx=goal*Math.sin(heading)-x,dz=goal*Math.cos(heading)-z;
-    const acceleration=s.braking||s.assist||s.landing?200:clamp(limit*.26,16,75);
+    const acceleration=s.braking||s.assist||s.landing?200:clamp(limit*.26,16,75)*handling(spec).axial;
     const u=Math.min(1,acceleration*dt/Math.max(1e-10,Math.hypot(dx,dz)));
     const east=x+dx*u,north=z+dz*u;
     s.speed=Math.min(limit,Math.hypot(east,north));
@@ -556,7 +557,7 @@ function fly(s:PlanetFlight,c:FlightControls,elapsed:number,spec:FlagshipHullSpe
   if(path) s.rate=Math.min(s.rate,1+Math.floor(Math.sqrt(path.metres/5)));
   const dt=elapsed*s.rate;
   const altitude=verticalStep(s,c.lift,env.vertical,dt);
-  const distance=s.refusal==='Façade · remonte la coque'?0:horizontalStep(s,c,env.horizontal,dt,path);
+  const distance=s.refusal==='Façade · remonte la coque'?0:horizontalStep(s,c,env.horizontal,dt,path,spec);
   const arrived=path&&path.metres<=Math.max(.1,distance);
   if(!sweep(s,altitude,distance,path,arrived))return dt;
   if(arrived) {
@@ -601,10 +602,20 @@ function manualLimits(s:PlanetFlight){
 }
 
 const fringe=Math.exp(-ATMOSPHERE/8500);
-function stickMotion(s:PlanetFlight,c:FlightControls,wall:number,dt:number){
-  const heading=compass(s.heading+c.yaw*wall*.78);
-  const pitch=clamp(s.pitch+c.pitch*wall*.78,-MAX_PITCH,MAX_PITCH);
-  const roll=bankAngle(s.roll??0,c,wall);
+/** What the chosen hull changes under the pilot's hands, relative to the classic one. The card shown in the
+ * hangar gives forces and mass; the hand feels their ratio, kept inside the same ±20 % band. Speed limits,
+ * braking and every guided manoeuvre stay common to all hulls. */
+export function handling({flight}:FlagshipHullSpec){
+  const {thrust,turn,drag:air,hover,mass}=flight;
+  return {axial:clampFlightCoefficient(thrust/mass),lateral:clampFlightCoefficient(hover/mass),
+    turn:clampFlightCoefficient(turn),air:clampFlightCoefficient(air/mass),hold:clampFlightCoefficient(hover)};
+}
+
+function stickMotion(s:PlanetFlight,c:FlightControls,wall:number,dt:number,spec:FlagshipHullSpec){
+  const feel=handling(spec);
+  const heading=compass(s.heading+c.yaw*wall*.78*feel.turn);
+  const pitch=clamp(s.pitch+c.pitch*wall*.78*feel.turn,-MAX_PITCH,MAX_PITCH);
+  const roll=bankAngle(s.roll??0,c,wall*feel.turn);
   const oldEast=s.speed*Math.sin(s.course),oldNorth=s.speed*Math.cos(s.course);
   let east=oldEast,north=oldNorth,up=s.vertical;
   if(s.braking){
@@ -615,15 +626,15 @@ function stickMotion(s:PlanetFlight,c:FlightControls,wall:number,dt:number){
     // Lateral and lift jets keep a level reference for fine pad approaches.
     const precision=ramp((s.agl-FLOOR)/420);
     const acceleration=(10+38*precision)*(c.sprint?2+4*precision:1);
-    const thrust=dt*acceleration,forward=c.forward*Math.cos(pitch);
+    const thrust=dt*acceleration*feel.axial,jets=feel.lateral/feel.axial,forward=c.forward*Math.cos(pitch);
     const sin=Math.sin(heading),cos=Math.cos(heading);
-    east+=thrust*(forward*sin+c.right*cos);
-    north+=thrust*(forward*cos-c.right*sin);
-    up+=thrust*(c.lift+c.forward*Math.sin(pitch));
+    east+=thrust*(forward*sin+c.right*jets*cos);
+    north+=thrust*(forward*cos-c.right*jets*sin);
+    up+=thrust*(c.lift*jets+c.forward*Math.sin(pitch));
     // A bank curves the flight path in dense air, not the existing inertial
     // vector in vacuum. This rotation changes direction without adding energy.
     const density=Math.max(0,(Math.exp(-s.altitude/8500)-fringe)/(1-fringe));
-    const turn=9.80665*Math.tan(roll)*density*ramp(s.speed/45)*dt/Math.max(10,s.speed);
+    const turn=9.80665*Math.tan(roll)*feel.turn*density*ramp(s.speed/45)*dt/Math.max(10,s.speed);
     const x=east*Math.cos(turn)+north*Math.sin(turn);
     north=north*Math.cos(turn)-east*Math.sin(turn);east=x;
     // Integrate quadratic air resistance without reversing its sign at high
@@ -631,7 +642,7 @@ function stickMotion(s:PlanetFlight,c:FlightControls,wall:number,dt:number){
     const speed=Math.hypot(east,north,up);
     const hover=ramp(1-s.agl/70);
     const coast=!c.forward&&!c.right&&!c.lift;
-    const drag=density*(.04+.0012*speed)+hover*(coast?1.15:.24);
+    const drag=density*(.04+.0012*speed)*feel.air+hover*(coast?1.15:.24)*feel.hold;
     const factor=Math.max(speed/SKIFF_LIMIT,1+drag*dt);
     east/=factor;north/=factor;up/=factor;
     const env=manualLimits(s);
@@ -654,23 +665,23 @@ function stickMotion(s:PlanetFlight,c:FlightControls,wall:number,dt:number){
 
 /** Resolve the crossing in wall time. Evaluate trial steps from the same
  * state, then apply one position, orientation and velocity update. */
-function flyManual(s:PlanetFlight,c:FlightControls,seconds:number,linked:boolean){
+function flyManual(s:PlanetFlight,c:FlightControls,seconds:number,linked:boolean,spec:FlagshipHullSpec){
   if(linked&&s.altitude>=ATMOSPHERE&&s.vertical>0)return {wall:0,simulated:0,crossed:true};
   const moving=s.speed||s.vertical||c.forward||c.right||c.lift;
   s.rate=moving&&!s.braking?Math.min(caps[s.fast],manualLimits(s).rate):1;
   const count=Math.ceil(seconds*s.rate/.25),slice=seconds/count;
   for(let i=0;i<count;i++){
     let wall=slice;
-    let v=stickMotion(s,c,wall,wall*s.rate);
+    let v=stickMotion(s,c,wall,wall*s.rate,spec);
     const crossed=linked&&s.altitude<=ATMOSPHERE&&v.altitude>=ATMOSPHERE&&v.up>0;
     if(crossed){
       let lo=0,hi=wall;
       for(let j=0;j<36;j++){
         const mid=(lo+hi)*.5;
-        if(stickMotion(s,c,mid,mid*s.rate).altitude<ATMOSPHERE)lo=mid;
+        if(stickMotion(s,c,mid,mid*s.rate,spec).altitude<ATMOSPHERE)lo=mid;
         else hi=mid;
       }
-      wall=hi;v=stickMotion(s,c,wall,wall*s.rate);
+      wall=hi;v=stickMotion(s,c,wall,wall*s.rate,spec);
       v.altitude=ATMOSPHERE;
     }
     s.heading=v.heading;s.pitch=v.pitch;s.roll=v.roll;
@@ -717,9 +728,9 @@ export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number,linked=fals
     else {interruptOperation(s);release(s);s.braking=false;delete s.recovery;}
   }
   for(let i=0;i<count;i++) {
-    const motion=atControls(s)?flyManual(s,c,slice,linked):null;
+    const motion=atControls(s)?flyManual(s,c,slice,linked,spec):null;
     if(!motion){
-      s.heading=compass(s.heading+c.yaw*slice);
+      s.heading=compass(s.heading+c.yaw*slice*(s.onFoot?1:handling(spec).turn));
       const cap=s.manual?MAX_PITCH:1.55;
       s.pitch=clamp(s.pitch+c.pitch*slice,-cap,cap);
       if(s.roll)s.roll=bankAngle(s.roll,{yaw:0,right:0},slice);

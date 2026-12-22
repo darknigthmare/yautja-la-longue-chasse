@@ -15,13 +15,13 @@ function mesh(positions:number[],normals:number[],shade:number[],index:number[])
   return g;
 }
 /** Crown of folded leaves on a unit ball. Normals point outwards, so the crown is lit as one volume. */
-export function crownGeometry(leaves=92){
+export function crownGeometry(leaves=92,scale=1){
   const p:number[]=[],n:number[]=[],s:number[]=[],index:number[]=[];
   const out=new T.Vector3(),along=new T.Vector3(),side=new T.Vector3(),at=new T.Vector3(),v=new T.Vector3();
   for(let i=0;i<leaves;i++){
     const y=1-1.72*(i+.5)/leaves,r=Math.sqrt(1-y*y),a=i*golden;
     out.set(r*Math.cos(a),y,r*Math.sin(a));
-    const reach=.68+.34*hash(i),size=.22+.15*hash(i+.4);
+    const reach=.68+.34*hash(i),size=(.22+.15*hash(i+.4))*scale;
     along.set(hash(i+.1)-.5,-.35-.5*hash(i+.2),hash(i+.3)-.5).addScaledVector(out,.75).normalize();
     side.crossVectors(along,out).normalize();
     at.copy(out).multiplyScalar(reach-size*.4);

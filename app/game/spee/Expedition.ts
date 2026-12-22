@@ -3,10 +3,15 @@ import {ExoHuntSession,exoWorldOf} from './exoHuntSession';
 import {CallSlot,acceptCall,callProgress,callRank,dropCall,reportCall} from './exoCalls';
 import type {CallAction} from './ClanCalls';
 import {ExoRuinSession} from './exoRuinSession';
+import {StarDuelSession} from './starDuelSession';
+import {banishedAt} from './starDuel';
+import {ExoCampSession,type CampTurn} from './exoCampSession';
+import {campTuning} from './exoCamp';
+import {ExoGearSession,type GearAction} from './exoGearSession';
 import type {ExoHuntEvent} from './exoHunt';
 import {rangeTo} from './exoTerrain';
 import type {SpaceLog} from './space';
-import {BOARD_RANGE,exoCommand,exoLook,type ExoAction} from './exoSurface';
+import {BOARD_RANGE,LAND_HEIGHT,exoCommand,exoLook,type ExoAction} from './exoSurface';
 import {activeSite,advanceRegister,fieldReading,acceptOrder,abandonField,assignSite,earthSites,inspectMark,keepRegister,readRegister} from './earthRegister';
 import {starCommand,starLanding,starLook,starTarget,type StarAction} from './starflight';
 import {logAction} from './galaxyRoutes';
@@ -101,6 +106,10 @@ export class Expedition {
   private readonly hunting=new ExoHuntSession();
   /** Ancient sites of distant worlds: what stands nearby and what has been read. */
   private readonly ruins=new ExoRuinSession();
+  private readonly gear=new ExoGearSession();
+  private readonly camps=new ExoCampSession(this.gear);
+  private readonly duels=new StarDuelSession();
+  private sweeping=false;
   /** Promises made to the elders of the ship. */
   private readonly calls=new CallSlot();
   private book=false;
@@ -158,7 +167,10 @@ export class Expedition {
   exo(action:ExoAction){
     const log=this.bridge;
     if(!log||this.directory||log.interior||!log.interstellar)return;
-    exoCommand(log,action);
+    const e=log.exo;
+    if(action==='interact'&&e&&!e.onFoot&&e.phase!=='landed'&&e.altitude<=LAND_HEIGHT&&this.camps.under(log,missionJD(this.state)))
+      log.interstellar.warning='Un feu brûle sous la zone de pose. Décalez la navette.';
+    else exoCommand(log,action);
     this.refresh();void this.save();
   }
   /** Trophies, catalogue and honour. Reading them suspends the hunt. */
@@ -170,8 +182,18 @@ export class Expedition {
     const log=this.bridge;
     if(!log?.exo?.onFoot||!exoWorldOf(log)||this.directory||this.framing)return;
     if(action==='book'){this.huntBook();return;}
+    if(this.camps.talking){
+      // Around a fire the same pad chooses an answer instead of a weapon.
+      if(action==='heal')this.camps.move(-1);
+      else if(action==='scan')this.camps.close();
+      this.refresh();return;
+    }
+    if(action==='camp'){
+      const jd=missionJD(this.state);
+      this.camped(this.camps.pitch(log,jd,this.hunting.hunted(log)));return;
+    }
     if(action==='veil')this.hunting.toggleVeil();
-    else if(action==='thermal'){this.hunting.toggleThermal();this.sound.toggled(this.hunting.thermal);}
+    else if(action==='thermal'){this.hunting.cycleVision();this.sound.toggled(this.hunting.vision!=='bare');}
     else this.hunting.act(action);
   }
   private get deeds(){return {hunt:this.hunting.hunt.save,ruins:this.ruins.register};}
@@ -200,13 +222,67 @@ export class Expedition {
     if(turn==='new')void this.save();
     return true;
   }
+  /** Breaks the outcrop at hand. False when there is none. */
+  harvest(){
+    const log=this.bridge;
+    if(!log?.exo?.onFoot||this.directory||this.framing)return false;
+    const blow=this.gear.dig(log);
+    if(!blow)return false;
+    this.hunting.tell(blow.text,blow.done);this.sound.toggled(blow.done);
+    this.refresh();
+    if(blow.done)void this.save();
+    return true;
+  }
+  private camped(turn:CampTurn|null){
+    if(!turn)return false;
+    if(turn.rest)this.hunting.rest(turn.rest.kits);
+    if(turn.text)this.hunting.tell(turn.text,turn.done);
+    this.sound.toggled(turn.done);this.refresh();
+    if(turn.done)void this.save();
+    return true;
+  }
+  /** Rest at the hunter's own fire, a word at someone else's. False when there is none. */
+  fire(){
+    const log=this.bridge;
+    if(!log?.exo?.onFoot||this.directory||this.framing)return false;
+    return this.camped(this.camps.tend(log,missionJD(this.state),
+      {hunted:this.hunting.hunted(log),veiled:this.hunting.veiled,whole:this.hunting.whole(campTuning.kits)}));
+  }
+  fireAnswer=(index:number)=>{this.camps.point(index);this.refresh();};
+  fireConfirm=()=>{this.fire();};
+  fireLeave=()=>{this.camps.close();this.refresh();};
+  /** The forge works on the deck only. */
+  equip(action:GearAction){
+    if(!this.book||!this.gear.answer(action,this.state.phase==='hangar'))return;
+    if(action.type==='forge')this.sound.trophy();else this.sound.toggled(false);
+    this.refresh();void this.save();
+  }
   private boards(log:SpaceLog){
     const e=log.exo!,b=log.interstellar&&starLanding(log.interstellar);
     return !!b&&!!e.ship&&rangeTo(e,e.ship,b.radius).distance<=BOARD_RANGE;
   }
+  /** Only the pilot throws a challenge: a banished hunter waits, never ambushes. */
+  challenge(){
+    const log=this.bridge,f=log?.interstellar;
+    if(!f||log.exo||log.interior||this.directory||!this.duels.challenge(f))return;
+    this.refresh();
+  }
+  private duelStep(log:SpaceLog,dt:number){
+    if(!this.duels.duel)return;
+    const f=log.interstellar;
+    if(!f||log.exo||log.interior){this.duels.reset();return;}
+    const salvage=this.duels.step(f,{fire:this.inputs.firing,sweep:this.sweeping},dt,missionJD(this.state));
+    this.sweeping=false;
+    if(!salvage)return;
+    const n=this.gear.salvage(salvage);
+    this.duels.add(n?'Épave · '+n+' parts récupérées':'Paquetage plein');
+    this.sound.trophy();this.refresh();void this.save();
+  }
   stellar(action:StarAction|'scan'|'job'|'abandon'){
     const log=this.bridge,f=log?.interstellar;
     if(!log||!f||log.exo||log.interior||this.directory)return;
+    // The same scanner pierces a veil during a duel.
+    if(action==='scan'&&this.duels.active){this.sweeping=true;return;}
     if(action==='scan'||action==='job'||action==='abandon')logAction(log,action,missionJD(this.state));
     else starCommand(f,action);
     this.refresh();void this.save();
@@ -737,8 +813,9 @@ export class Expedition {
     const wild=s.phase==='space'&&s.space?.exo&&exoWorldOf(s.space)?s.space:null;
     const deck=this.active&&s.phase==='hangar'?this.hunting.gallery(s.player,this.world.sighted):null;
     const hang=!!deck?.near&&deck.carried>0;
-    return {gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,ruins:wild?this.ruins.readout(wild):null,call:wild?callProgress(this.calls.register,this.deeds):null,
-      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
+    const stellar=s.phase==='space'&&!s.space?.exo&&!s.space?.interior?s.space?.interstellar:null;
+    return {duel:stellar?this.duels.readout(stellar):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.gear.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,call:wild?callProgress(this.calls.register,this.deeds):null,
+      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
       visibility:this.counter?this.globalView?.visibilityStats:undefined,
@@ -866,7 +943,7 @@ export class Expedition {
   }
   load(s:SpeeState,register?:ReturnType<typeof readRegister>) {
     if(register){this.register=register;this.registerWarning=false;}
-    this.state=s;this.book=false;this.hunting.reset();this.ruins.close();this.syncHull();this.framing=undefined;this.solarOpen=false;
+    this.state=s;this.book=false;this.hunting.reset();this.duels.reset();this.ruins.close();this.camps.close();this.syncHull();this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
     this.active=!!(s.space?.free&&(s.space.body||s.space.voyage));this.started=true;this.paused=true;this.problem='';
     this.home();this.refresh();
@@ -874,7 +951,7 @@ export class Expedition {
   async save() {
     const state=this.state;
     this.savedAt=state.time;
-    this.hunting.persist();this.ruins.persist();this.calls.persist();
+    this.hunting.persist();this.ruins.persist();this.gear.persist();this.duels.persist();this.camps.persist();this.calls.persist();
     try {
       await this.store.save(state);
       if (state===this.state&&this.problem) {this.problem='';this.refresh();}
@@ -964,10 +1041,14 @@ export class Expedition {
         if(action==='interact'){
           // A held gesture on a fallen prey, then the ship, then the drilled core.
           if(this.hunting.trophy(s.space))return;
+          if(this.camps.talking){this.fire();return;}
           if(this.stela())return;
+          if(this.harvest())return;
+          if(this.fire())return;
           if(s.space.exo.onFoot&&!this.boards(s.space)&&this.hunting.coreReady(s.space))this.hunter('core');
           else this.exo('interact');
-        }else if(action==='thermal')this.hunter('thermal');
+        }else if(this.camps.talking){if(action==='cloak'){this.camps.move(1);this.refresh();}}
+        else if(action==='thermal')this.hunter('thermal');
         else if(action==='field'||action==='recall')this.exo('land');
         else if(action==='cloak')this.exo('dig');
         else if(action==='turn')this.exo('bore');
@@ -975,6 +1056,7 @@ export class Expedition {
       }
       if(s.space.interstellar&&action!=='view'){
         if(action==='turn')this.stellar('boost');
+        if(action==='fast')this.challenge();
         if(action==='interact'||action==='dock')this.stellar('dock');
         if(action==='back')this.stellar('brake');
         if(action==='recall')this.stellar('return');
@@ -1139,8 +1221,14 @@ export class Expedition {
           this.accumulator+=dt;
           while(this.accumulator>=1/60) {
             const wild=s.phase==='space'&&s.space?.exo?s.space:undefined;
-            step(s,wild?this.hunting.controls(controls,wild):controls,this.world.ground,
+            const from=wild?.exo?.onFoot?{lat:wild.exo.lat,lon:wild.exo.lon,floor:wild.exo.floor}:undefined;
+            this.hunting.gear=this.gear.effects;
+            this.hunting.fires=from&&wild?this.camps.fires(wild,missionJD(s)):undefined;
+            // Combat thrust is always full: a dodge must not depend on a second key.
+            step(s,wild?this.hunting.controls(controls,wild):this.duels.active?{...controls,sprint:true}:controls,this.world.ground,
               time=>{this.accumulator+=time;},wild&&this.hunting.control(wild));
+            if(from&&s.space?.exo)this.camps.hold(s.space,from,missionJD(s));
+            if(s.space)this.duelStep(s.space,1/60);
             if(wild&&s.space?.exo)s.space=this.hunting.step(s.space,missionJD(s),1/60,this.inputs.holding);
             if(this.world.ground&&this.world.ground.site.id!==s.siteId)this.world.prepare(s);
             this.accumulator-=1/60;
@@ -1158,18 +1246,19 @@ export class Expedition {
         const low=s.phase==='space'&&!!s.space?.skiff&&!s.space.body&&!s.space.voyage&&s.space.skiff.altitude<=230000;
         if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();planetStreets.close();}
         if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
-        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space)}:undefined;
+        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s))}:undefined;
         if(hunted?.events.some(keptAtOnce))void this.save();
         const moving=!!(controls.forward||controls.right||s.auto&&s.phase==='foot');
         if(this.audible&&this.active&&!this.solarOpen&&!frame){
           this.sound.render(s,moving,dt,this.world.ground);
+          this.sound.duel(this.duels.drain());
           if(hunted)this.sound.hunt(hunted.events,s.space!.exo!,this.hunting.hunt.cloaked,dt);
         }
         if(this.solarOpen) this.solar!.render(dt,this.date);
         else if(this.active&&s.phase==='space'){
           this.spaceView??=new SpaceView(this.world);
           if(low)this.ensurePlanetView();
-          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted);
+          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted,this.duels.scene());
         }else if(this.active&&s.phase==='transfer') {
           this.transit??=new TransitView(this.world.renderer,this.world.hull);
           this.transit.render(s);
