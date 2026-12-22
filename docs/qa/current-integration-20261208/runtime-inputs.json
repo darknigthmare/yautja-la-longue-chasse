@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9726,
-  "bytes": 3686456167,
+  "files": 9733,
+  "bytes": 3686536857,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -1380,8 +1380,8 @@
     },
     {
       "path": "app/game/ClanWarConquestV1.tsx",
-      "bytes": 45041,
-      "sha256": "f63eb76c36ce274f5860d7ea16a4e289cc7112d7e3b4dd9f553a2d52e0fb6c3d"
+      "bytes": 45144,
+      "sha256": "b4fb2ce26be79d5573392dd9e1ccddae71813a4f6a6a3ebe3879912676291ab4"
     },
     {
       "path": "app/game/ClanWarConsoleArt.module.css",
@@ -1430,8 +1430,8 @@
     },
     {
       "path": "app/game/ClanWarFieldActionV1.tsx",
-      "bytes": 22897,
-      "sha256": "db5df1c0c28fc22ac23034f60c914fda823ac744860c60e645308dd413d27192"
+      "bytes": 23000,
+      "sha256": "e259a2d8d8eb2104804e360bf89eb50f230bb1b2ce50471265c373f28c2838e4"
     },
     {
       "path": "app/game/ClanWarFieldShortcuts.tsx",
@@ -2310,8 +2310,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 783680,
-      "sha256": "f897645121b3e51fbb7d1968dddbb211d958344a56b75106b1c2b805fd663def"
+      "bytes": 784379,
+      "sha256": "45d5ae462b79b63ca264f42c851661661354670cebe136ce24a2fb52840ced2f"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -3210,8 +3210,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1307495,
-      "sha256": "d3daceda5e6bd048226da6963f445ef2fcf4705676d11e7568eeae9e1f8bb6bd"
+      "bytes": 1323652,
+      "sha256": "ea4bcbdf2d42ed7e5dd7dc3ae853104aee5f75623ed867db4e6f135ab23cb2a3"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -4410,8 +4410,8 @@
     },
     {
       "path": "app/game/PlanetaryExpeditionV1.tsx",
-      "bytes": 31633,
-      "sha256": "d48a2e72a9df52d7e765125c4fca4fbd69a7f2da4d00406b072c74939d7beb24"
+      "bytes": 31738,
+      "sha256": "760bf8a84f2b8e4673d781b966f825b5438ceef715c0a1dc8aed91c1eb8c3c30"
     },
     {
       "path": "app/game/PlayerAnchorage.module.css",
@@ -4545,8 +4545,8 @@
     },
     {
       "path": "app/game/ReserveCaptureExpeditionRunV2.tsx",
-      "bytes": 5946,
-      "sha256": "3df6b8cefb4a1c00709a5b6d43d642df871151e7bc4831b05f27b881dd77e5e5"
+      "bytes": 6055,
+      "sha256": "083bea1d4c405761f1301f302f6baffaef25b24cc2fb12da60c2a176af0badc0"
     },
     {
       "path": "app/game/ReserveHuntActorArtV5.tsx",
@@ -6654,6 +6654,16 @@
       "sha256": "972fbe2b73a5a4a8fe363c62ad91d6d28794b5c2ce7789db8afdec37ed796446"
     },
     {
+      "path": "app/game/data/huntCourseV1.json",
+      "bytes": 5243,
+      "sha256": "d6d72f486683b90db0744b8815873a158c113b19cda07d77cd127d8c5e92a380"
+    },
+    {
+      "path": "app/game/data/huntPlanetCodeV1.json",
+      "bytes": 1583,
+      "sha256": "702c1f11e4c169e752c2ace22e50f2a096c29d410c2d4ec21dcf014f0a1f627e"
+    },
+    {
       "path": "app/game/data/huntSupportArtV1.json",
       "bytes": 22154,
       "sha256": "0ba0d84e86631ca832b236764003003721867885f6b4f4564d84b49de0fb7875"
@@ -8340,8 +8350,8 @@
     },
     {
       "path": "app/game/fps/huntFirstPersonV1.ts",
-      "bytes": 28567,
-      "sha256": "c30c1fd76e964a09b1aff3ed65d43907804ca523b8abe73e42053cb9d924422c"
+      "bytes": 29162,
+      "sha256": "bd222fa7cf6e081d5e4aa081858004cd01d9e32913770e4db963373993807a34"
     },
     {
       "path": "app/game/fps/huntGateV1.ts",
@@ -8587,6 +8597,11 @@
       "path": "app/game/huntAuthoredSceneV1.ts",
       "bytes": 4989,
       "sha256": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030"
+    },
+    {
+      "path": "app/game/huntCourseDrawV1.ts",
+      "bytes": 8008,
+      "sha256": "02c8ed5138d274752aa86d0d63d9253812911ef56ef2ffca6a00879aefe23ad8"
     },
     {
       "path": "app/game/huntCustomBackdropV1.ts",
@@ -14389,6 +14404,11 @@
       "sha256": "cf732b5aca5477c4700f450901fbad8135e6be72b912a1ce51691a5bf5a9f526"
     },
     {
+      "path": "app/game/systems/expansionBossSignaturesV1.ts",
+      "bytes": 19423,
+      "sha256": "aa08d3f7fa79c2aaf0d86d978766374cd72c0899ed8fdfd9580db85f8759cfd9"
+    },
+    {
       "path": "app/game/systems/expansionExplorationRegions.ts",
       "bytes": 32609,
       "sha256": "68fdd79d727f8f9dc27386825360c30d3a311f2b1d076f6938c1582b09a12a4a"
@@ -16025,8 +16045,8 @@
     },
     {
       "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
-      "bytes": 40689,
-      "sha256": "af84353fe457979509bb6b78023bd277c5ae170b906e16a2987e20c14b8db4c5"
+      "bytes": 41190,
+      "sha256": "54a464a756be451de71dee097fd12662ee6205361327a538480672d698c3bea1"
     },
     {
       "path": "app/game/systems/huntCaptureReturnV2.ts",
@@ -16082,6 +16102,11 @@
       "path": "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
       "bytes": 3791,
       "sha256": "8fbba2bb26af9180c91d2ab7b9201950f833def0fd6db42d348996ef1e4aef0f"
+    },
+    {
+      "path": "app/game/systems/huntCourseV1.ts",
+      "bytes": 19594,
+      "sha256": "cd8c2c34ed87080d47749179db3c2c469e2ac4f43ed471f9844b4f62431a4817"
     },
     {
       "path": "app/game/systems/huntCustomLevelV1.ts",
@@ -16157,6 +16182,11 @@
       "path": "app/game/systems/huntMeleeCombat.ts",
       "bytes": 37878,
       "sha256": "bd005eed217411158e4333960700c10f669981c96dc5ea34ba5735d317240b02"
+    },
+    {
+      "path": "app/game/systems/huntPlanetCodeV1.ts",
+      "bytes": 3131,
+      "sha256": "c4def6221481bd3ce5daf739111684f4f59d4b066be8b75def953433023cacfb"
     },
     {
       "path": "app/game/systems/huntPlasmaTargeting.ts",
@@ -16235,8 +16265,8 @@
     },
     {
       "path": "app/game/systems/huntSystems.ts",
-      "bytes": 75469,
-      "sha256": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2"
+      "bytes": 76625,
+      "sha256": "1561fda451baa5cd98b62dd3fc38cf459f4c8ceae128a0fbefc11d7687892d42"
     },
     {
       "path": "app/game/systems/huntTacticalOrdersV25.ts",
@@ -18692,6 +18722,11 @@
       "path": "app/game/systems/worldBlueprints.ts",
       "bytes": 69196,
       "sha256": "85908c5e64d5633e67600ed8956739a422f32dd49aaec37046e8a2403f60d949"
+    },
+    {
+      "path": "app/game/systems/wornTrophyHuntV1.ts",
+      "bytes": 3985,
+      "sha256": "be399ff21e7caf22095fa40d405e4d15bc94e8ccd359a2c0ac7a8442eeb4e2b0"
     },
     {
       "path": "app/game/systems/yautjaPlaceNames.ts",
@@ -45560,8 +45595,8 @@
     },
     {
       "path": "tests/game-client-reserve-capture-v2.test.mjs",
-      "bytes": 31940,
-      "sha256": "113468083bd12cf53a6c265c78f3da7c3b0723db154d337c2b88dc929768ab27"
+      "bytes": 32042,
+      "sha256": "4d3f53fdb6038653ad5effc2ada3fcaef61d91cc1efbebd4323be1a0e62c2c47"
     },
     {
       "path": "tests/game-client-ship-flow.test.mjs",
@@ -46625,8 +46660,8 @@
     },
     {
       "path": "tests/hunt-exploration-save-runtime.test.mjs",
-      "bytes": 22179,
-      "sha256": "aa2da55f78bc72ad1848bb0b830308b2d6cec00db7b87134d4878fb5831042af"
+      "bytes": 22272,
+      "sha256": "5dc0697c420564d0b4c8268baca06ea8385e1c56d1d4d5233b240329bb35bdbc"
     },
     {
       "path": "tests/hunt-face-actor-lifecycle-v283.test.mjs",
