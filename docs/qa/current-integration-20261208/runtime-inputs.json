@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9628,
-  "bytes": 3664528362,
+  "bytes": 3664528937,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -46120,8 +46120,8 @@
     },
     {
       "path": "tests/hunt-custom-enemy-barriers-v1.test.mjs",
-      "bytes": 6514,
-      "sha256": "8a0df927ad7fcbdbfc30cec1fdfdb34cf97401fa45d6f645c96b0396a0577988"
+      "bytes": 6522,
+      "sha256": "d4453df0cba63f9bd9aa4d69bece113950a13e380c34bf69daf499627f9c3e81"
     },
     {
       "path": "tests/hunt-departure-identity-v5.test.mjs",
@@ -46235,8 +46235,8 @@
     },
     {
       "path": "tests/hunt-melee-combat.test.mjs",
-      "bytes": 31670,
-      "sha256": "49777960f23b0dca11212b8d96ed4fc067c29140c48ce36c7974dee4a05a88fc"
+      "bytes": 31922,
+      "sha256": "a9975b601d6597cdceaba3998ce3628da759f6ee8b22034d069f84fbab177d2b"
     },
     {
       "path": "tests/hunt-mimicry-native-v275.test.mjs",
@@ -47360,8 +47360,8 @@
     },
     {
       "path": "tests/produced-arsenal-aim.test.mjs",
-      "bytes": 101458,
-      "sha256": "3e1b1d5cc38566434e25823af056cadcb3a79b8443f4090a2a46b4ad0a7b20e9"
+      "bytes": 101487,
+      "sha256": "2a8d548b1a4d93ca12ae456198639881896a61aff4c1926b99b11a72e97f769b"
     },
     {
       "path": "tests/produced-arsenal-ci-inputs.test.mjs",
@@ -47370,8 +47370,8 @@
     },
     {
       "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
-      "bytes": 71577,
-      "sha256": "27f7fec553a3ee62678ba5966f0d09b050041ce5ea03974dbf3bc174b69c6ecd"
+      "bytes": 71834,
+      "sha256": "4b13cd5b38704cf1d7947ecc05ec25953e106e897b66ba27b49e2782c4fb1979"
     },
     {
       "path": "tests/produced-arsenal-pipeline.test.mjs",
@@ -47995,8 +47995,8 @@
     },
     {
       "path": "tests/user-hunter-variants.test.mjs",
-      "bytes": 59650,
-      "sha256": "08b5abeae0e4ee65affc953f8440d8b4b340ee4b795b7e9b30787f28b44da104"
+      "bytes": 59679,
+      "sha256": "bad4d9ef12bad332bc5ff31536cacf3b3c6fdbbbc14af41a90c10200c7934f48"
     },
     {
       "path": "tests/vercel-static-compaction-v87.test.mjs",
