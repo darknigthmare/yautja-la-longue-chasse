@@ -81,7 +81,7 @@ test('swapping, missing, expired and invalid models never borrow a City blast or
 
 test('airborne projectile renderer does not draw the muzzle source', () => {
   const calls = [];
-  const context = new Proxy({}, { get: (_, key) => (...args) => calls.push([key, ...args]), set: () => true });
+  const context = new Proxy({}, { get: (_, key) => (...args) => { calls.push([key, ...args]); return /^create\w+Gradient$/.test(key) ? { addColorStop() {} } : undefined; }, set: () => true });
   const fakeImage = { width: 724, height: 2172 };
   const state = { elapsed: 0, player: { height: 384 } };
   m.drawHunterProjectilePayloadV276(context, state, appearance,

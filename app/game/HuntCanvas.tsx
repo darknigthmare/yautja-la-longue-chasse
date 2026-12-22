@@ -97,7 +97,7 @@ import { companionCloseCombatKitV27, companionCloseCombatLabelV27 } from "./syst
 import { HUNT_TACTICAL_LABELS_V25, type HuntTacticalOrderV25 } from "./systems/huntTacticalOrdersV25";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { resolveWeaponModelGameplay, resolveWeaponModelAttack, normalizeWeaponMechanics,
-  isWeaponMechanicsSnapshot, selectWeaponMechanism, tickWeaponMechanics, requestWeaponMechanismFire, interruptWeaponMechanics,
+  isWeaponMechanicsSnapshot, selectWeaponMechanism, tickWeaponMechanics, requestWeaponMechanismFire, interruptWeaponMechanics, deferCasterPairRecoveryV2,
   weaponModelImpactControl, weaponSonicConeContains, resolveWeaponShieldBlock, weaponMechanismMessage, weaponMeleeDeploymentSeconds,
   weaponModelChargeRatio, weaponModelAmmunitionCapacity, weaponModelMeleeWeaponFor, stepWeaponModelProjectileV275,
   applyWeaponBleed, isWeaponBleedSnapshot, tickWeaponBleed,
@@ -640,6 +640,9 @@ import { casterEnergyColorV1, casterZoneColorsV188 } from "./hunterCasterColorsV
 import { casterMountSideV1 } from "./hunterAssembliesV188";
 import { huntCasterReadyV1, pulseHuntCasterMotionV1, stepHuntCasterMotionV1,
   type HuntCasterMotionV1 } from "./systems/huntCasterMotionV1";
+import { casterPairModeV2, resolveCasterPairGeometryV2, solveCasterPairAimAnglesV2, createHuntCasterUnitsV2, stepHuntCasterUnitsV2,
+  casterUnitCooldownV2, planCasterPairShotV2, WOLF_CASTER_MODEL_V2,
+  type HuntCasterUnitsV2, type CasterPairGeometryV2, type CasterUnitIdV2 } from "./systems/huntCasterPairV2";
 import { HuntWristcomp } from "./HuntWristcomp";
 import {
   EMPTY_WRISTCOMP, WRISTCOMP_SCAN, changeWristcompPin, isWristcompState, recordWristcompReading,
@@ -944,6 +947,7 @@ interface PlayerState extends Vec2 {
   weaponChargeSeconds: number;
   /** Transient servo/deployment state; checkpoint recovery keeps resources, not stale motion. */
   casterMotionV1?: HuntCasterMotionV1;
+  casterUnitsV2?: HuntCasterUnitsV2;
   /** Mechanical state belongs to model identity and survives a save or a slot change. */
   weaponMechanics?: WeaponMechanicsState;
   /** Brief arm presentation after a wrist-cannon shot; absent in older checkpoints. */
@@ -1049,6 +1053,7 @@ interface ProjectileState extends Vec2 {
   outboundSeconds?: number;
   flightSpeed?: number;
   weaponModelId?: string;
+  casterUnitIdV2?: CasterUnitIdV2;
   launchDelaySeconds?: number;
   /** Gear projectile; no synthetic WeaponId or weapon ammunition is granted. */
   netCaptureV275?: { durationSeconds: number; captureEffectIdV2?: string };
@@ -2572,7 +2577,7 @@ function wristCannonActionBlocked(state: GameState): boolean {
 function solveIndependentShoulderWeaponRigV1(state: GameState, player: PlayerState, appearance?: HunterAppearance): HunterRigFrame {
   const authoredAppearance = appearance?.assembliesV188?.caster ? { ...appearance,
     assembliesV188: { ...appearance.assembliesV188, caster: { ...appearance.assembliesV188.caster, mountSide: "reference" as const } } } : appearance;
-  return solvePlayerRigFrame(state, { ...player, casterMotionV1: undefined }, undefined, undefined, authoredAppearance);
+  return solvePlayerRigFrame(state, { ...player, casterMotionV1: undefined, casterUnitsV2: undefined }, undefined, undefined, authoredAppearance);
 }
 
 function wristCannonAimAngle(state: GameState): number | undefined {
@@ -3515,6 +3520,7 @@ function companionPlayerState(player: PlayerState, member: HuntCompanion): Playe
   return { ...player, ...member, previousY: member.y, cloaked: false, maskOn: true, biomaskV1: undefined, aiming: false,
     medicompTreatment: undefined,
     casterMotionV1: undefined,
+    casterUnitsV2: undefined,
     aimAngle: member.facing > 0 ? 0 : Math.PI, aimPoint: { x: member.x + member.facing * 100, y: member.y + 45 },
     climbZoneId: null, canopySwing: null, activeWeaponSlot: closeKitV27.weaponSlot, gauntletOpen: 0,
     bladeExtension: closeKitV27.bladeExtensionOnStrike ?
@@ -3685,6 +3691,7 @@ function clonePlayerState(player: PlayerState): PlayerState {
     dreadVelocities: [...player.dreadVelocities],
     dreadDriveV1: undefined,
     casterMotionV1: undefined,
+    casterUnitsV2: undefined,
     melee,
   };
 }
@@ -7074,6 +7081,31 @@ function drawHunterProjectilePayloadV276(
       ? nativeHunterColorCanvasSource(image, { channel: "armor", chromatics: appearance.chromaticsV113,
           colors: producedArsenalZoneColors(appearance, visual) }) : null;
     context.drawImage(painted ?? image, 0, 0, visual.width, visual.height);
+  } else if (weaponId === "plasma-caster") {
+    // Missing authored effect art still needs an emissive bolt, with a bright
+    // core and a fading corona. Collision radius and damage remain unchanged.
+    const color = /^#[0-9a-f]{6}$/i.test(projectile.color) ? projectile.color : "#80dfff";
+    const radius = Math.max(1, projectile.radius);
+    // A faint disc, soft at its rim, keeps the actual contact radius under the glow.
+    const contact = context.createRadialGradient(projectile.x, projectile.y, 0, projectile.x, projectile.y, radius);
+    contact.addColorStop(0, color + "40"); contact.addColorStop(.6, color + "26"); contact.addColorStop(1, color + "00");
+    context.fillStyle = contact; context.beginPath();
+    context.arc(projectile.x, projectile.y, projectile.radius, 0, Math.PI * 2); context.fill();
+    context.translate(projectile.x, projectile.y); context.rotate(heading);
+    context.save(); context.scale(1.35, .76);
+    const corona = context.createRadialGradient(0, 0, 0, 0, 0, radius * 1.4);
+    corona.addColorStop(0, color + "b8"); corona.addColorStop(.38, color + "73");
+    corona.addColorStop(.76, color + "20"); corona.addColorStop(1, color + "00");
+    context.fillStyle = corona; context.beginPath(); context.ellipse(0, 0, radius * 1.4, radius * 1.4, 0, 0, Math.PI * 2); context.fill();
+    context.restore();
+    const trail = context.createLinearGradient(-radius * 2.8, 0, radius * .55, 0);
+    trail.addColorStop(0, color + "00"); trail.addColorStop(.55, color + "96");
+    trail.addColorStop(.9, "#e8fbffff"); trail.addColorStop(1, "#ffffff");
+    context.fillStyle = trail; context.beginPath(); context.moveTo(-radius * 2.8, 0);
+    context.quadraticCurveTo(-radius * .15, -radius * .72, radius * .55, 0);
+    context.quadraticCurveTo(-radius * .15, radius * .72, -radius * 2.8, 0); context.fill();
+    context.fillStyle = "#f3fdff"; context.shadowColor = color; context.shadowBlur = 7;
+    context.beginPath(); context.ellipse(radius * .04, 0, radius * .43, radius * .21, 0, 0, Math.PI * 2); context.fill();
   } else if (weaponId === "rifle" || weaponId === "energy-rifle" || weaponId === "spear-gun") {
     context.translate(projectile.x, projectile.y);
     context.rotate(heading);
@@ -7776,6 +7808,7 @@ function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: G
     facing: enemy.facing, grounded: true, climbing: false, climbZoneId: null, canopySwing: null,
     cloaked: false, maskOn: !!visual.appearance.biomaskId, biomaskV1: undefined, aiming: false, medicompTreatment: undefined,
     casterMotionV1: undefined,
+    casterUnitsV2: undefined,
     aimAngle: enemy.facing > 0 ? 0 : Math.PI, aimPoint: { x: enemy.x + enemy.facing * 120, y: enemy.y + 45 },
     activeWeaponSlot: 0, gauntletOpen: 0, bladeExtension: state.badBloodNativeV3?.assault ? 1 : state.enforcerPursuitV5 ? .3 : .15,
     attackFlash: enemy.telegraph > 0 ? .15 : 0, melee: createHuntMeleeState(),
@@ -7974,6 +8007,10 @@ function drawUserHunterInHunt(
     now: state.elapsed, reduceMotion: reducedMotion, paused: state.paused, alive: state.phase !== "dead",
     maskWorn: layers.some(layer => layer.part.slot === "mask") });
   frame = equipmentFrame;
+  const casterPair = appearance.assembliesV188?.caster?.wolfPairV2
+    ? resolveCasterPairGeometryV2(frame, appearance, loadout.weaponIds, state.player.casterUnitsV2 &&
+      { primary: state.player.casterUnitsV2.primary.motion, secondary: state.player.casterUnitsV2.secondary.motion },
+      state.player.aiming) : [];
   const drawLayer = (layer: typeof layers[number]) => {
     const image = assets.hunterUserVariants[layer.part.id]!;
     markVisionImageImmutable(image);
@@ -8072,7 +8109,10 @@ function drawUserHunterInHunt(
       });
     });
   }
-  if (loadout.weaponIds.includes("plasma-caster")) {
+  if (casterPair.length) {
+    for (const unit of casterPair) add(unit.drawsBehindBody ? 24 : 35.5,
+      () => drawHuntCasterPairUnitV2(context, state, loadout, appearance, assets, unit, reducedMotion));
+  } else if (loadout.weaponIds.includes("plasma-caster")) {
     const caster = producedCaster;
     if (!loadout.weaponIds.includes("articulated-arm") && !producedArsenalCasterIncludesMount(caster)) {
       for (const [imageKey, bone, z] of [["mount", "casterShoulderMount", 56], ["upperArm", "casterUpperArm", 57],
@@ -8136,17 +8176,19 @@ const hunterDeathVisionAtV269 = new WeakMap<object, number>();
  * red targeting laser keeps its own emitter and never paints a damage beam.
  */
 function drawHuntCasterEmissionV1(context: CanvasRenderingContext2D, state: GameState,
-  loadout: Loadout, appearance: HunterAppearance, reducedMotion = false): void {
+  loadout: Loadout, appearance: HunterAppearance, reducedMotion = false,
+  unit?: { motion?: HuntCasterMotionV1; chargeSeconds: number; muzzle: Vec2 | null }): void {
   const player = state.player;
+  const motion = unit?.motion ?? player.casterMotionV1;
   if (state.paused || player.health <= 0 || wristCannonActionBlocked(state) || state.fieldGadgetsV1?.operation || state.energyWeaponsLocked ||
-    loadout.weaponIds[player.activeWeaponSlot] !== "plasma-caster" || !huntCasterReadyV1(player.casterMotionV1)) return;
-  const charge = weaponModelChargeRatio("plasma-caster", player.weaponChargeSeconds,
+    loadout.weaponIds[player.activeWeaponSlot] !== "plasma-caster" || !huntCasterReadyV1(motion)) return;
+  const charge = weaponModelChargeRatio("plasma-caster", unit?.chargeSeconds ?? player.weaponChargeSeconds,
     selectedProducedArsenal(appearance, "plasma-caster")?.id);
-  const pulse = player.casterMotionV1?.recoil ?? 0;
+  const pulse = motion?.recoil ?? 0;
   const intensity = Math.max(charge * .65, pulse * (reducedMotion ? .35 : .8));
   if (intensity <= 0) return;
-  const frame = solvePlayerRigFrame(state, player, undefined, undefined, appearance);
-  const muzzle = hunterWeaponProjectileOrigin(frame, "plasma-caster", player.aimAngle, appearance);
+  const muzzle = unit ? unit.muzzle : hunterWeaponProjectileOrigin(
+    solvePlayerRigFrame(state, player, undefined, undefined, appearance), "plasma-caster", player.aimAngle, appearance);
   if (!muzzle) return;
   const color = casterEnergyColorV1(appearance, WEAPON_BY_ID["plasma-caster"].color);
   withVisionSignature(context, { material: "plasma", heat: .98, electrical: 1, predtech: 1 }, () => {
@@ -8158,6 +8200,16 @@ function drawHuntCasterEmissionV1(context: CanvasRenderingContext2D, state: Game
     context.beginPath(); context.arc(muzzle.x, muzzle.y, .8 + charge, 0, Math.PI * 2); context.fill();
     context.restore();
   });
+}
+
+function drawHuntCasterPairUnitV2(context: CanvasRenderingContext2D, state: GameState, loadout: Loadout,
+  appearance: HunterAppearance, assets: AssetBank, unit: CasterPairGeometryV2, reducedMotion: boolean): void {
+  const visual = producedArsenalVisualFor(appearance, "plasma-caster");
+  if (!visual) return;
+  drawProducedArsenalLayer(context, assets, visual, unit.frame, "casterCannon", { appearance });
+  const transient = state.player.casterUnitsV2?.[unit.id];
+  drawHuntCasterEmissionV1(context, state, loadout, appearance, reducedMotion,
+    { motion: transient?.motion, chargeSeconds: transient?.chargeSeconds ?? 0, muzzle: unit.muzzle });
 }
 
 function drawHunterLayered(
@@ -8271,6 +8323,9 @@ function drawHunterLayeredParts(
         drawHunterOfficialEquipmentLayerV258(context, layer, assets.hunterProducedArsenal[layer.visual.id]));
     }
   };
+  const casterPair = hasPlasmaCaster && appearance.assembliesV188?.caster?.wolfPairV2
+    ? resolveCasterPairGeometryV2(frame, appearance, loadout.weaponIds, player.casterUnitsV2 &&
+      { primary: player.casterUnitsV2.primary.motion, secondary: player.casterUnitsV2.secondary.motion }, player.aiming) : [];
   const backpack = feralBackpackV253(appearance, frame);
   const fieldWork = currentHuntFieldWorkV112(state, player, reducedMotion);
   const victory = currentFieldTrophyVictoryV282(state, player);
@@ -8349,7 +8404,9 @@ function drawHunterLayeredParts(
   for (const adornment of dreadAdornments.filter(layer => layer.id.startsWith("rear-")))
     withHunterVisionPartV269(context, userHunterSlotVisionV269("dreads"), () =>
       drawHunterDreadAdornmentV264(context, assets.hunterProducedArsenal[adornment.src], adornment));
-  if (hasPlasmaCaster && producedCaster && casterBehindBody) {
+  for (const unit of casterPair.filter(unit => unit.drawsBehindBody))
+    drawHuntCasterPairUnitV2(context, state, loadout, appearance, assets, unit, reducedMotion);
+  if (!casterPair.length && hasPlasmaCaster && producedCaster && casterBehindBody) {
     drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon", { appearance });
     drawHuntCasterEmissionV1(context, state, loadout, appearance, reducedMotion);
   }
@@ -8519,6 +8576,10 @@ function drawHunterLayeredParts(
   // The collar connector sits over the chest, below head/front limbs; one draw only.
   if (shoulderTentacleV265 && !maskPresentation && !fieldWork && !medicomp && !suspension && !carry && !victory)
     drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
+
+  for (const unit of casterPair.filter(unit => !unit.drawsBehindBody))
+    drawHuntCasterPairUnitV2(context, state, loadout, appearance, assets, unit, reducedMotion);
+
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "head",
       hunterBiomaskWornV1(player) && assets.hunterMask ? assets.hunterCoveredHead : null,
@@ -8625,7 +8686,7 @@ function drawHunterLayeredParts(
   });
 
   // Toute la tête du caster suit la chaîne yoke > cannon > barrel > muzzle.
-  if (hasPlasmaCaster) {
+  if (hasPlasmaCaster && !casterPair.length) {
     if (!casterIncludesMount) headAttachment(59, () => {
       drawRegisteredLayer(context, assets.hunterPlasma.yoke, frame, "casterYoke", {
         pieceTint: { appearance, piece: "caster" },
@@ -13887,6 +13948,10 @@ function playerMeleeParry(state: GameState): void {
   forceDecloak(state);
   state.player.stamina -= staminaCost;
   state.player.weaponChargeSeconds = 0;
+  if (state.player.casterUnitsV2) {
+    state.player.casterUnitsV2.primary.chargeSeconds = 0;
+    state.player.casterUnitsV2.secondary.chargeSeconds = 0;
+  }
   state.plasmaLock = null;
   state.player.melee = request.state;
   announce(state, "Parade armée : réponds pendant l'impact.", 1.1, "routine");
@@ -14187,6 +14252,88 @@ function stepEnemyMeleeHitReaction(
   return true;
 }
 
+/** Both physical emitters share one battery transaction, with independently
+ * retained heat, recovery, charge and servo positions. */
+function playerCasterPairWeaponV2(state: GameState, mission: MissionDefinition, loadout: Loadout,
+  inventory: PlayerInventory, appearance: HunterAppearance): void {
+  const player = state.player;
+  const blocked = state.paused || player.health <= 0 || state.energyWeaponsLocked || wristCannonActionBlocked(state) ||
+    Boolean(state.fieldGadgetsV1?.operation) || loadout.weaponIds[player.activeWeaponSlot] !== "plasma-caster";
+  if (blocked || !casterPairModeV2(appearance, loadout.weaponIds)) return;
+  const units = player.casterUnitsV2 ?? createHuntCasterUnitsV2(true, false, player.aimAngle, player.facing);
+  const weapon = effectiveWeaponStats("plasma-caster", inventory.weaponUpgrades["plasma-caster"]);
+  const plan = planCasterPairShotV2({ appearance, weaponIds: loadout.weaponIds, units, mechanics: player.weaponMechanics,
+    base: weapon, energy: player.energy, stamina: player.stamina, totalAmmo: player.weaponAmmo[player.activeWeaponSlot],
+    legacyPrimaryCooldown: player.weaponCooldown });
+  if (!plan.accepted) {
+    if (plan.reason === "cooldown") return;
+    announce(state, plan.reason === "energy" ? "Énergie insuffisante pour ce tir."
+      : plan.reason === "stamina" ? "Endurance insuffisante."
+      : plan.reason === "deploying" ? "Plasmacasters en déploiement."
+      : plan.reason === "blocked" || plan.reason === "disabled" ? "Canons indisponibles."
+      : weaponMechanismMessage(plan.reason), 1.5, "routine");
+    return;
+  }
+  const fired = new Set(plan.shots.map(shot => shot.id));
+  const pulse = (id: CasterUnitIdV2) => fired.has(id)
+    ? { chargeSeconds: 0, motion: pulseHuntCasterMotionV1(units[id].motion, units[id].motion.aimAngle, player.facing) }
+    : units[id];
+  const nextUnits: HuntCasterUnitsV2 = { primary: pulse("primary"), secondary: pulse("secondary"), nextUnit: plan.nextUnit };
+  const frame = solvePlayerRigFrame(state, player, undefined, undefined, appearance);
+  const geometry = resolveCasterPairGeometryV2(frame, appearance, loadout.weaponIds,
+    { primary: nextUnits.primary.motion, secondary: nextUnits.secondary.motion }, player.aiming);
+  const emissions = plan.shots.map(shot => ({ ...shot, geometry: geometry.find(unit => unit.id === shot.id)! }));
+  for (const emission of emissions) {
+    const muzzle = emission.geometry?.muzzle;
+    const bone = emission.geometry?.side === "left" ? "armFrontUpper" : "armBackUpper";
+    const shoulder = { x: frame.bones[bone].e, y: frame.bones[bone].f };
+    if (!muzzle || huntStructuralBarrierV94(shoulder, muzzle, state.world.platforms) ||
+      state.world.covers.some(cover => !state.brokenPillarIds.has(cover.id) && sweptProjectileImpactTime(shoulder, muzzle, 0, cover) !== null)) {
+      announce(state, "Canon obstrué : dégage les bouches des plasmacasters.", 1.3, "routine");
+      return;
+    }
+  }
+  // Commit only after every requested mouth and mechanism has passed preflight.
+  player.weaponMechanics = plan.mechanics;
+  player.casterUnitsV2 = nextUnits;
+  player.casterMotionV1 = nextUnits.primary.motion;
+  player.weaponCooldown = Math.min(casterUnitCooldownV2(plan.mechanics, "primary"), casterUnitCooldownV2(plan.mechanics, "secondary"));
+  player.weaponChargeSeconds = nextUnits[nextUnits.nextUnit].chargeSeconds;
+  player.energy = Math.max(0, player.energy - plan.energyCost);
+  player.stamina = Math.max(0, player.stamina - plan.staminaCost);
+  disturbCloak(state, "plasma-caster");
+  // Same lock contract as the single cannon: a completed lock with the mask worn
+  // sends each shot from its own real mouth to the locked point.
+  const plasmaLock = player.aiming && player.maskOn && state.plasmaLock?.progress === 1 ? state.plasmaLock : null;
+  for (const { id, attack, geometry: unit } of emissions) {
+    const origin = unit.muzzle!;
+    const angle = plasmaLock ? Math.atan2(plasmaLock.point.y - origin.y, plasmaLock.point.x - origin.x)
+      : nextUnits[id].motion.aimAngle;
+    const speed = Math.max(420, attack.projectileSpeedPx);
+    state.projectiles.push({ id: state.nextProjectileId++, x: origin.x, y: origin.y,
+      velocityX: Math.cos(angle) * speed, velocityY: Math.sin(angle) * speed,
+      radius: attack.projectileRadius, damage: attack.damage, hostile: false,
+      color: casterEnergyColorV1(appearance, state.plasmaColorV146 ?? WEAPON_BY_ID["plasma-caster"].color),
+      life: Math.max(.8, attack.rangePx / speed), source: "weapon", weaponId: "plasma-caster",
+      weaponModelId: WOLF_CASTER_MODEL_V2, casterUnitIdV2: id, coverGraceSeconds: 0.14,
+      launchGraceOriginV279: { ...origin },
+      weaponSlotIndex: player.activeWeaponSlot, recovery: attack.recovery, spentPickup: false,
+      hitEnemyIds: [], maxTargetHits: attack.maxTargetHits, splashRadius: attack.splashRadius,
+      returning: false, flightSpeed: speed });
+    emitNoise(state, "weapon", attack.noiseLoudness, attack.noiseRadius, origin);
+  }
+  queueSound(state, "plasma");
+  requestHunterMaskFlash(state, appearance, "weapon");
+  state.playerUsedRangedWeapon = true;
+  state.playerUsedEnergyWeapon = true;
+  if (mission.id === ACHERON_VACUUM_MISSION) activeAcheronCues(state).plasmaUntil = state.elapsed + 2;
+  if (plan.shots.some(shot => shot.attack.chargeRatio >= .95)) {
+    announce(state, "Plasmacaster : charge maximale.", 1.2);
+    if (state.screenShakeEnabled) state.screenShake = Math.max(state.screenShake,
+      plan.mechanics.stabilizerRemainingSeconds > 0 ? 3 : 6);
+  }
+}
+
 function playerWeapon(
   state: GameState,
   mission: MissionDefinition,
@@ -14208,6 +14355,11 @@ function playerWeapon(
   const modelId = selectedProducedArsenal(appearance ?? state.fieldWorkAppearanceV270 ?? {}, weapon.id)?.id;
   const profile = resolveWeaponModelGameplay(weapon.id, modelId);
   if (state.phase === "dead" || state.phase === "finished") return;
+  const casterAppearance = appearance ?? state.fieldWorkAppearanceV270;
+  if (weapon.id === "plasma-caster" && casterAppearance?.assembliesV188?.caster?.wolfPairV2 && casterPairModeV2(casterAppearance, loadout.weaponIds)) {
+    playerCasterPairWeaponV2(state, mission, loadout, inventory, casterAppearance);
+    return;
+  }
   if (weaponDefinition.id === "smart-disc" || weaponDefinition.id === "grappling-hook") {
     const disc = state.projectiles.find(projectile =>
       !projectile.hostile && !projectile.spentPickup && projectile.life > 0 && projectile.weaponId === weaponDefinition.id &&
@@ -15327,16 +15479,24 @@ function selectWeaponSlot(
   appearance?: HunterAppearance,
 ): void {
   if (state.player.activeWeaponSlot === slotIndex) return;
+  const previousWeaponId = equippedWeapon(loadout, state.player.activeWeaponSlot).id;
   if (state.fieldGadgetsV1?.operation) state.fieldGadgetsV1 = { ...state.fieldGadgetsV1, operation: null };
   state.plasmaLock = null;
   state.player.activeWeaponSlot = slotIndex;
   state.player.weaponChargeSeconds = 0;
+  if (state.player.casterUnitsV2) {
+    state.player.casterUnitsV2.primary.chargeSeconds = 0;
+    state.player.casterUnitsV2.secondary.chargeSeconds = 0;
+  }
   const weapon = equippedWeapon(loadout, slotIndex);
   if (state.player.weaponMechanics) {
     const modelId = selectedProducedArsenal(appearance ?? {}, weapon.id)?.id;
     state.player.weaponMechanics = selectWeaponMechanism(state.player.weaponMechanics,
       resolveWeaponModelGameplay(weapon.id, modelId), state.player.weaponAmmo[slotIndex]);
   }
+  if (previousWeaponId !== "plasma-caster" && weapon.id === "plasma-caster" && state.player.weaponCooldown > 0 &&
+    appearance?.assembliesV188?.caster?.wolfPairV2 && casterPairModeV2(appearance, loadout.weaponIds))
+    state.player.weaponMechanics = deferCasterPairRecoveryV2(state.player.weaponMechanics, state.player.weaponCooldown);
   queueSound(state, "weapon-switch");
   announce(state, `${weapon.name} sélectionné.`, 1.2, "routine");
 }
@@ -15356,11 +15516,16 @@ function updateAimState(
     player.activeWeaponSlot,
   ).id;
   const plasmaSelected = activeWeaponId === "plasma-caster";
+  const pairMode = appearance.assembliesV188?.caster?.wolfPairV2 ? casterPairModeV2(appearance, loadout.weaponIds) : null;
   const activeVisual = producedArsenalVisualFor(appearance, activeWeaponId);
   const activeModelId = selectedProducedArsenal(appearance, activeWeaponId)?.id;
   const energySelected = resolveWeaponModelAttack(activeWeaponId,
     effectiveWeaponStats(activeWeaponId, inventory.weaponUpgrades[activeWeaponId]), 0, activeModelId).energyCost > 0;
   const plasmaBlocked = state.paused || player.health <= 0 || wristCannonActionBlocked(state) || Boolean(state.fieldGadgetsV1?.operation);
+  if (pairMode) {
+    player.casterUnitsV2 ??= createHuntCasterUnitsV2(plasmaSelected, plasmaBlocked, player.aimAngle, player.facing);
+    player.casterMotionV1 = player.casterUnitsV2.primary.motion;
+  } else player.casterUnitsV2 = undefined;
   const previousCasterMotion = player.casterMotionV1;
   if (loadout.weaponIds.includes("plasma-caster") && !previousCasterMotion) {
     // The first target solve must already use the same mounted geometry as the
@@ -15372,7 +15537,7 @@ function updateAimState(
   const weaponHeld = input.firstPersonGearV1 === undefined;
   const plasmaAiming = weaponHeld && player.aiming && plasmaSelected && plasmaReady;
   if (
-    player.aiming && weaponHeld &&
+    player.aiming && weaponHeld && !(pairMode && plasmaSelected) &&
     (!plasmaSelected || plasmaReady) &&
     (!energySelected || (!plasmaBlocked && !state.energyWeaponsLocked)) &&
     player.weaponCooldown <= 0 &&
@@ -15400,11 +15565,15 @@ function updateAimState(
     hunterModelUsesWristAimV275(activeWeaponId, appearance) ? wristCannonAimAngle(state) : undefined,
     appearance,
   );
-  const origin = hunterModelUsesWristAimV275(activeWeaponId, appearance)
+  const legacyOrigin = hunterModelUsesWristAimV275(activeWeaponId, appearance)
     ? hunterWeaponProjectileOrigin(frame, activeWeaponId, wristCannonAimAngle(state), appearance) ?? frame.anchors.handGrip
     : handWeaponId
     ? hunterWeaponProjectileOrigin(frame, handWeaponId, player.aiming ? player.aimAngle : undefined, appearance) ?? frame.anchors.handGrip
     : hunterWeaponProjectileOrigin(frame, activeWeaponId, player.aiming ? player.aimAngle : undefined, appearance) ?? frame.anchors.muzzle;
+  const pairGeometry = pairMode && plasmaSelected && player.casterUnitsV2
+    ? resolveCasterPairGeometryV2(frame, appearance, loadout.weaponIds,
+      { primary: player.casterUnitsV2.primary.motion, secondary: player.casterUnitsV2.secondary.motion }, player.aiming) : [];
+  const origin = pairGeometry.find(unit => unit.id === player.casterUnitsV2?.nextUnit)?.muzzle ?? legacyOrigin;
   const targets = [
     ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
     ...(state.boss.active && state.boss.alive ? [state.boss] : []),
@@ -15478,12 +15647,29 @@ function updateAimState(
     player.facing = dx >= 0 ? 1 : -1;
   }
   player.aimAngle = Math.atan2(dy, dx);
-  if (player.aiming && (activeWeaponId === "rifle" || activeWeaponId === "energy-rifle" || activeWeaponId === "spear-gun"
+  if (player.aiming && !(pairMode && plasmaSelected) && (activeWeaponId === "rifle" || activeWeaponId === "energy-rifle" || activeWeaponId === "spear-gun"
     || (activeWeaponId === "plasma-caster" || activeWeaponId === "yautja-bow" || hunterModelUsesWristAimV275(activeWeaponId, appearance) ||
       activeVisual?.registration.anchor === "shoulder-cannon") && !!activeVisual?.muzzle)) {
     player.aimAngle = solveProducedWeaponAim(state, activeWeaponId, appearance);
   }
-  if (loadout.weaponIds.includes("plasma-caster")) {
+  if (pairMode && player.casterUnitsV2) {
+    const body = solvePlayerRigFrame(state, player, undefined, undefined, appearance);
+    const aimAngles = plasmaSelected && !plasmaBlocked
+      ? solveCasterPairAimAnglesV2(body, appearance, loadout.weaponIds, player.casterUnitsV2, player.aimPoint)
+      : { primary: player.aimAngle, secondary: player.aimAngle };
+    player.casterUnitsV2 = stepHuntCasterUnitsV2(player.casterUnitsV2, {
+      selected: plasmaSelected, blocked: plasmaBlocked, aiming: player.aiming && weaponHeld, energyLocked: state.energyWeaponsLocked,
+      facing: player.facing, deltaSeconds: state.paused ? 0 : delta, aimAngles, mechanics: player.weaponMechanics,
+      legacyPrimaryCooldown: player.weaponCooldown,
+    });
+    player.casterMotionV1 = player.casterUnitsV2.primary.motion;
+    if (plasmaSelected) {
+      player.aimAngle = player.casterMotionV1.aimAngle;
+      player.weaponChargeSeconds = pairMode === "salvo"
+        ? Math.min(player.casterUnitsV2.primary.chargeSeconds, player.casterUnitsV2.secondary.chargeSeconds)
+        : player.casterUnitsV2[player.casterUnitsV2.nextUnit].chargeSeconds;
+    }
+  } else if (loadout.weaponIds.includes("plasma-caster")) {
     player.casterMotionV1 = stepHuntCasterMotionV1(previousCasterMotion, {
       deltaSeconds: state.paused ? 0 : delta, selected: plasmaSelected, blocked: plasmaBlocked,
       aimAngle: player.aimAngle, facing: player.facing,
@@ -19886,6 +20072,11 @@ function stepBoardingNativeReturnV13(
 
 function interruptPlayerWeapons(state: GameState, endHunt = false): void {
   state.player.weaponChargeSeconds = 0;
+  if (state.player.casterUnitsV2) {
+    state.player.casterUnitsV2.primary.chargeSeconds = 0;
+    state.player.casterUnitsV2.secondary.chargeSeconds = 0;
+    if (endHunt) state.player.casterUnitsV2 = undefined;
+  }
   if (state.player.weaponMechanics) state.player.weaponMechanics = interruptWeaponMechanics(state.player.weaponMechanics, endHunt);
   if (endHunt) state.projectiles = state.projectiles.filter(projectile => !(projectile.launchDelaySeconds && projectile.launchDelaySeconds > 0));
   if (endHunt && state.laserMineNetwork) state.laserMineNetwork.online = false;
