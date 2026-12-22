@@ -12,6 +12,7 @@ import type {ResidentControl} from './biosphere';
 import type {GearEffects, Vein} from './exoGear';
 import type {RuinScene} from './exoRuinSession';
 import type {CampScene} from './exoCampSession';
+import type {WildScene} from './exoWildSession';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exoVision';
@@ -69,6 +70,9 @@ export class ExoHuntSession {
   gear?: GearEffects;
   /** Set by the expedition: the hunter's own fire and those of others. */
   fires?: readonly ExoPoint[];
+  /** What this step alone produced: the plants that hunt read the weapons here. */
+  turn: readonly ExoHuntEvent[] = [];
+  private harm: {id: string; damage: number}[] = [];
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
@@ -132,6 +136,14 @@ export class ExoHuntSession {
     const world = log.exo?.onFoot && !log.exo.underground && exoWorldOf(log);
     return world ? exoTrophyTarget(this.hunt.save, {...world, lat: log.exo!.lat, lon: log.exo!.lon}, this.hunt.taking?.id) : undefined;
   }
+  /** Wounds given by something that is not an animal. */
+  suffer(harm: readonly {id: string; damage: number}[]) { if (harm.length) this.harm.push(...harm); }
+  get dodging() { return this.hunt.save.tick < this.hunt.dodgeUntil; }
+  /** A specimen brings a dressing or some charge, never honour. */
+  gain({kits = 0, charge = 0}: {kits?: number; charge?: number}) {
+    const {save} = this.hunt;
+    this.hunt = {...this.hunt, save: {...save, kits: Math.min(tuning.hunter.kits, save.kits + kits), charge: Math.min(tuning.mask.charge, save.charge + charge)}};
+  }
   coreReady(log: SpaceLog) { return exoCoreReady(this.hunt, log); }
 
   /** Returns the log to adopt. Same object when nothing changed. */
@@ -141,9 +153,11 @@ export class ExoHuntSession {
     const world = exoWorldOf(log);
     this.watch(log, world);
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires};
+      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
+    if (turn.hunt.save.tick !== this.hunt.save.tick || !world) this.harm = [];
+    this.turn = turn.events;
     this.hunt = turn.hunt;
     for (const event of turn.events) this.read(event);
     this.events.push(...turn.events);
@@ -236,7 +250,7 @@ export class ExoHuntSession {
   /** Transient gestures do not survive a load, the register does. */
   reset() {
     this.hunt = createExoHunt(this.hunt.save);
-    this.action = undefined; this.events = []; this.notice = null; this.veil = false; this.vision = 'bare';
+    this.action = undefined; this.harm = []; this.turn = []; this.events = []; this.notice = null; this.veil = false; this.vision = 'bare';
     this.steps.clear();
   }
 
@@ -278,5 +292,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene};
+export type HuntScene = {wild?: WildScene; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

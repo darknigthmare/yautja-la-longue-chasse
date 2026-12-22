@@ -32,6 +32,8 @@ export type ExoHuntInput = {
   gear?: GearEffects;
   /** Fires burning nearby. No unhurt predator walks into their light. */
   fires?: readonly ExoPoint[];
+  /** Wounds from what is not a resident, such as a plant that hunts. Applied once, on the next tick. */
+  harm?: readonly {id: string; damage: number}[];
 };
 /** Transient encounter information, separate from the resident's metabolic energy. */
 export type ExoEncounter = {
@@ -95,6 +97,7 @@ type Target = {id: string; h: Habitat; index: number; a: Resident; card: ExoSpec
 type Frame = {
   hunt: ExoHunt; log: SpaceLog; input: ExoHuntInput; e: ExoSurface; world: ExoWorld;
   terrain: ExoTerrain; targets: Target[]; events: ExoHuntEvent[]; noise: number; hurt: boolean;
+  harm?: ExoHuntInput['harm'];
 };
 const emit = (frame: Frame, cue: Cue) => frame.events.push({...cue, tick: frame.hunt.save.tick});
 
@@ -514,6 +517,14 @@ function tick(frame: Frame) {
     react(frame, target);
     if (!hunt.save.health) break;
   }
+  for (const {id, damage: raw} of frame.harm ?? []) {
+    if (now < hunt.dodgeUntil || !hunt.save.health) continue;
+    const damage = Math.min(hunt.save.health, raw * (input.gear?.harm ?? 1));
+    hunt.save.health -= damage; frame.hurt = true;
+    reveal(frame);
+    emit(frame, {type: 'hurt', id, damage, health: hunt.save.health});
+  }
+  frame.harm = undefined;
   support(frame, action);
   const s = hunt.save;
   if (now >= hunt.restUntil) s.stamina = Math.min(hunter.stamina, s.stamina + hunter.staminaPerSecond / clock.hz);
@@ -560,7 +571,7 @@ export function stepExoHunt(old: ExoHunt, log: SpaceLog, input: ExoHuntInput, se
   hunt.actors = {}; hunt.tracks = [...start.tracks];
   hunt.blade = start.blade && {...start.blade};
   const terrain = makeTerrain(body, log.exoDigs, world.system, log.exoGalleries);
-  const frame: Frame = {hunt, log: {...log}, world, input, e, terrain, targets: [], events, noise: 0, hurt: false};
+  const frame: Frame = {hunt, log: {...log}, world, input, e, terrain, targets: [], events, noise: 0, hurt: false, harm: input.harm};
   prepare(frame, body, start);
   for (let n = 0; n < steps; n++) {
     tick(frame);

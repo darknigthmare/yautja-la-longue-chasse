@@ -1,0 +1,22 @@
+{
+  "clock": {"hz": 40, "unitsPerSecond": 3600000},
+  "snares": {
+    "cell": 64, "share": 0.4, "quietM": 26, "shipM": 15, "slopeM": 1.7, "drawM": 120, "wakeM": 24, "regrowDays": 20,
+    "walkMps": 2.6, "aimM": 0.9, "reachM": 2.7, "holdTicks": 54, "stunTicks": 16, "bodyM": 0.75,
+    "firstKits": 1, "charge": 30
+  },
+  "attacks": {
+    "bite": {"sense": 4.6, "reach": 2.5, "tell": 26, "strike": 7, "recover": 62, "damage": 26, "hp": 92},
+    "lash": {"sense": 6, "reach": 3.7, "tell": 23, "strike": 11, "recover": 54, "damage": 18, "hp": 84},
+    "cloud": {"sense": 6.5, "reach": 4.4, "tell": 34, "strike": 88, "recover": 96, "damage": 5, "every": 11, "hp": 100},
+    "grab": {"sense": 3.6, "reach": 2.2, "tell": 21, "strike": 104, "recover": 74, "damage": 6, "every": 20, "hp": 76},
+    "spit": {"sense": 15, "reach": 15.5, "tell": 28, "strike": 20, "recover": 58, "damage": 19, "splash": 1.5, "hp": 80},
+    "volley": {"sense": 4.8, "reach": 5.4, "tell": 31, "strike": 8, "recover": 88, "damage": 22, "hp": 88}
+  },
+  "creep": {"mps": 1.15, "leashM": 7},
+  "peoples": {
+    "cell": 920, "share": 0.42, "quietM": 60, "slopeM": 2.6, "clearM": 17, "senseM": 760, "drawM": 330,
+    "homes": [3, 5], "adults": [4, 7], "homeM": 11, "homeBlockM": 2.75, "bodyM": 0.6,
+    "greetM": 7, "faceM": 9, "scareM": 62, "scareS": 40, "walkMps": 0.85, "runMps": 3.6
+  }
+}
