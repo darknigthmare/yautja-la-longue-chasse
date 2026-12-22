@@ -1,4 +1,5 @@
 import { landingPad, type LandingPad } from './planetFlight.ts';
+import type {FlagshipHullSpec} from '../systems/flagshipHulls';
 import { advanceGeo, type LatLon } from './planetGeodesy.ts';
 import { surfacePoint } from './planetSurface.ts';
 
@@ -9,8 +10,8 @@ const rings=[45,125,225,375,600,900,1400,2100,3200,4800,7200,10800,16200,24300,3
 const directions=32, step=2*Math.PI/directions;
 const corridor=85, margin=125;
 
-function eligible(point:Fix,distance:number,offset:number):Site|null {
-  const pad=landingPad(point);
+function eligible(point:Fix,distance:number,offset:number,spec?:FlagshipHullSpec):Site|null {
+  const pad=landingPad(point,false,spec);
   if(!pad||pad.block) return null;
   // The guidance system transports the initial heading along the geodesic
   // and turns progressively into its course. Check both ends of that arc
@@ -19,18 +20,18 @@ function eligible(point:Fix,distance:number,offset:number):Site|null {
   const samples=Math.ceil(Math.abs(turn)/(step*2));
   for(let i=1;i<=samples;i++) {
     const heading=point.heading-turn*i/samples;
-    if(landingPad({lat:point.lat,lon:point.lon,heading})?.block!==null) return null;
+    if(landingPad({lat:point.lat,lon:point.lon,heading},false,spec)?.block!==null) return null;
   }
   return {...point,distance,pad};
 }
 
 /** Search up to 250 km without changing flight state. Distance is on the
  * ellipsoid, heading is the course at arrival, clockwise from north. */
-export function surveyPad(p:LatLon,heading:number):Site|null {
+export function surveyPad(p:LatLon,heading:number,spec?:FlagshipHullSpec):Site|null {
   const origin=advanceGeo(p,heading,0);
   const start=surfacePoint(origin.lat,origin.lon);
   if(!start.wet&&start.shore>=corridor) {
-    const here=eligible(origin,0,0);
+    const here=eligible(origin,0,0,spec);
     if(here) return here;
   }
   const near=new Uint8Array(directions).fill(Number(start.wet||start.shore<margin));
@@ -59,10 +60,10 @@ export function surveyPad(p:LatLon,heading:number):Site|null {
           else low=middle;
         }
         if(high<radius&&(!best||high<best.distance)) {
-          best=eligible(inside,high,offset)??best;
+          best=eligible(inside,high,offset,spec)??best;
         }
       }
-      if(!best) best=eligible(edge,radius,offset);
+      if(!best) best=eligible(edge,radius,offset,spec);
     }
     if(best) return best;
     previous=radius;

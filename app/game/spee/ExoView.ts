@@ -1,4 +1,7 @@
 import * as T from 'three';
+import {PilotSeat} from './PilotSeat';
+import {PlanetConsole} from './PlanetOptics';
+import {Deployment} from './Deployment';
 import {ExoGround,palette,type ExoChart} from './ExoGround';
 import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
 import {ExoHabitat} from './ExoHabitat';
@@ -65,7 +68,10 @@ export class ExoView{
   private readonly ground:ExoGround;
   private readonly galleries=new ExoGalleryView();
   private readonly life=new ExoHabitat();
-  private readonly craft=createShip();
+  private readonly craft:T.Group;
+  private readonly seat:PilotSeat;
+  private readonly instruments:PlanetConsole;
+  private readonly drive=new Deployment(this.scene);
   private readonly hunter=createHunter(true);
   private readonly sun=new T.DirectionalLight(0xffecc9,2.4);
   private readonly ambient=new T.HemisphereLight(0xd8efff,0x948295,1.8);
@@ -81,6 +87,10 @@ export class ExoView{
   private touchdown=0;
 
   constructor(private readonly world:World){
+    this.craft=createShip(false,world.hull);
+    this.seat=new PilotSeat(this.craft,world.hull);
+    this.instruments=new PlanetConsole(world.hull);
+    this.craft.add(this.instruments.root);
     const noise=world.orbit.bayMaps.noise;
     this.ground=new ExoGround(noise);
     this.sky=new StarView(noise);
@@ -139,7 +149,8 @@ export class ExoView{
     const arm=s.third?at?3.05:(foot?4.7:23)*Math.max(1,.95/c.aspect):0;
     const reach=arm*Math.cos(pitch);
     c.rotation.set(pitch,-yaw,0,'YXZ');
-    c.position.set(-Math.sin(yaw)*reach,(foot?(s.third?1.5:1.88):(s.third?2:2.55))-arm*Math.sin(pitch),
+    if(!foot&&!s.third)c.position.copy(this.seat.eye).applyQuaternion(c.quaternion);
+    else c.position.set(-Math.sin(yaw)*reach,(foot?(s.third?1.5:1.88):2)-arm*Math.sin(pitch),
       Math.cos(yaw)*reach);
     if(foot&&s.third){
       const shoulder=at?.64:1.13;
@@ -173,13 +184,21 @@ export class ExoView{
       this.fog.density=.91/(1150+h*4.8);
 
       c.position.add(cameraTarget);
-      this.craft.visible=(foot||s.third)&&(!e.ship||rangeTo(e,e.ship,b.radius).distance<1600);
+      this.craft.visible=!e.ship||rangeTo(e,e.ship,b.radius).distance<1600;
+      const seated=!foot&&!s.third;
       if(this.craft.visible){
         const vehicle=e.ship??e;
         this.craft.position.copy(e.ship&&chart?chart.position(e.ship):cameraTarget);
-        this.craft.rotation.y=-(chart?.yaw(vehicle,vehicle.heading)??yaw);
-        setShipFlying(this.craft,flying,foot,true,landingConfiguration(h),f.time*5);
+        if(seated)this.craft.quaternion.copy(c.quaternion);
+        else this.craft.rotation.set(0,-(chart?.yaw(vehicle,vehicle.heading)??yaw),0);
+        const config=landingConfiguration(h),power=flying?.56:0;
+        setShipFlying(this.craft,flying,foot,true,config,f.time*5);
+        this.seat.update(seated,seated,c.aspect,power,0,0);
+        this.instruments.update({time:f.time,heading:e.heading,pitch,agl:h,altitude:h,third:s.third,onFoot:foot},
+          c.aspect,power,config.gear,0);
       }
+      if(flying&&s.third)this.drive.update({time:f.time,ship:{model:this.craft,thrust:.56},dust:pos});
+      else this.drive.hide();
       this.galleries.update(e,chart,pos);
       this.hunter.visible=foot&&!this.world.firstPerson;
       if(this.hunter.visible){
@@ -204,7 +223,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.life.dispose();this.sky.dispose();
+    this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
     for(const root of [this.scene,this.atmosphere]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

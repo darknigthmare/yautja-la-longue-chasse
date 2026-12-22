@@ -19,6 +19,7 @@ import {MapImport} from './MapImport';
 import SolarPanel, {utc} from './SolarPanel';
 import {SourcesOSM} from './SourcesOSM';
 import {StreetMap} from './StreetMap';
+import {expeditionHull} from './hull';
 import {EVA_CAPACITY,createSpeeState, phaseNames as phases, type Action, type Phase} from './simulation';
 import {StationInteriorHud} from './StationInteriorHud';
 import {ExoHud} from './ExoHud';
@@ -352,7 +353,7 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
   </section>;
 }
 
-export default function SpeeMode({onExit}:{onExit:()=>void}) {
+export default function SpeeMode({onExit,selectedShipId}:{onExit:()=>void;selectedShipId?:string}) {
   const canvas=useRef<HTMLCanvasElement>(null);
   const [view,setView]=useState<View>();
   const [error,setError]=useState('');
@@ -361,7 +362,7 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
     const store=createSpeeStore();
     const fail=(e:unknown)=>{if(live)setError(errorText(e));};
     async function boot() {
-      let state=createSpeeState(),problem='';
+      let state=createSpeeState(selectedShipId),problem='';
       state.siteId=MONACO.id;state.realtime=true;
       let mapWarning='';
       try {await loadMaps();} catch(e) {mapWarning=errorText(e);}
@@ -369,16 +370,16 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
       if (!live||!canvas.current) return;
       engine=new Expedition(canvas.current,state,store,f=>{
         if(live&&engine) setView({f,game:engine});
-      },fail,problem,mapWarning);
+      },fail,problem,mapWarning,selectedShipId);
       setView({f:engine.snapshot(),game:engine});
       canvas.current.focus();
     }
     void boot().catch(fail);
     return ()=>{live=false;engine?.dispose();};
-  },[]);
+  },[selectedShipId]);
   const {f,game}=view??{};
   const log=f?.s.phase==='space'?f.s.space:undefined;
-  return <main className={css.root} data-gamepad-scene-v1="spee" data-site={f?.s.siteId}
+  return <main className={css.root} data-gamepad-scene-v1="spee" data-site={f?.s.siteId} data-hull={f?.s.manifest?.hull}
     data-exo-level={log?.exo?.underground?'below':log?.exo?'surface':undefined} data-galleries={log?.exoGalleries?.length}
     data-exo-phase={log?.exo?.phase} data-excavations={log?.exoDigs?.length} data-stellar={log?.interstellar?.mode} data-system-id={log?.interstellar?.systemId} data-berth={log?.berth}
     data-body={log&&(log.body??'earth')} data-voyage={log?.voyage?.mode} data-star={log?.voyage?.target??log?.star}
@@ -396,7 +397,7 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
     </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<><PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>{!f.planet.chart&&<FieldSignal f={f}/>}</>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
       {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
       <header className={css.header}>
-        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':phases[f.s.phase]}</small></div>
+        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>
         <div className={css.row}>
           {f.globe&&!f.solar&&f.s.phase!=='space'&&f.id==='earth'&&<EarthEntry f={f} game={game}/>}
           {f.globe&&f.s.phase!=='space'&&<button onClick={()=>game.system(!f.solar)}><Icon id="system"/>{f.solar?BODY[f.id].name+' 3D':'Système solaire'}</button>}
