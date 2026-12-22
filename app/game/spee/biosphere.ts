@@ -37,14 +37,14 @@ export function residentPose(a:Resident,fraction:number):Pose{
   return {...position,heading:prev.heading+wrap(a.heading-prev.heading)*u,
     stride:prev.stride+((a.stride-prev.stride+TAU)%TAU)*u};
 }
-function visitorAlarm(g:Grazer,e:ExoSurface,radius:number){
-  if(e.underground||e.altitude>=38)return;
+function visitorAlarm(g:Grazer,e:ExoSurface|undefined,radius:number){
+  if(!e||e.underground||e.altitude>=38)return;
   const visitor=rangeTo(g,e,radius);
   if(visitor.distance<(e.alert>0?52:e.onFoot?14:23))return visitor.bearing+Math.PI;
 }
 /** Original six-legged gait and avoidance. The simulation owns motion even
  * behind the camera. Optional steering supplies prey or pasture objectives. */
-export function graze(g:Grazer,e:ExoSurface,radius:number,time:number,dt:number,steer?:Steering){
+export function graze(g:Grazer,e:ExoSurface|undefined,radius:number,time:number,dt:number,steer?:Steering){
   const home=rangeTo(g,g.home,radius);
   const flight=home.distance>260?undefined:visitorAlarm(g,e,radius);
   if(home.distance>260)steer={heading:home.bearing,rate:4};
@@ -221,7 +221,10 @@ function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain):Steering|und
   }else a.activity='rest';
   if(h.ticks%896===Math.floor(a.seed*100000)%896||plot.stress>.45&&h.ticks%32===0)migrate(h,a,r,terrain);
 }
-function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain){
+/** An encounter can own visitor detection and movement of engaged residents only. */
+export type ResidentControl=(habitat:Readonly<Habitat>,animal:Readonly<Resident>)=>boolean;
+function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?:ResidentControl){
+  const visitor=controlled?undefined:e;
   h.ticks++;
   const fertility=growth(b);
   for(const p of h.plots){
@@ -242,11 +245,12 @@ function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain){
     a.rest=Math.max(0,a.rest-STEP);
     a.energy=Math.max(0,a.energy-STEP*(a.hunter?.0028:.0031));
     if(a.age>540+340*(a.seed*315%1)||!a.energy){a.energy=0;deposit(h,a,.66);h.losses++;continue;}
-    const alarm=visitorAlarm(a,e,b.radius);
+    if(controlled?.(h,a))continue; // Metabolism and natural death still run above.
+    const alarm=visitorAlarm(a,visitor,b.radius);
     const steer=alarm===undefined?forage(h,a,b,terrain):undefined;
     const was=point(a);
     prior.set(a,{...was,heading:a.heading,stride:a.stride});
-    if(graze(a,e,b.radius,h.ticks*STEP,STEP,steer))a.activity='flee';
+    if(graze(a,visitor,b.radius,h.ticks*STEP,STEP,steer))a.activity='flee';
     // Avoid open ramps, cut rims and the parked shuttle. A newly excavated
     // site can overlap a resident, which must be allowed to leave it.
     if(blocked(terrain,a)&&!blocked(terrain,was)||e.ship&&rangeTo(a,e.ship,b.radius).distance<6&&
@@ -258,8 +262,9 @@ function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain){
   if(h.animals.some(a=>a.energy<=0))h.animals=h.animals.filter(a=>a.energy>0);
 }
 
-/** Fixed 8 Hz ecosystem clock, independent of rendering and time of day on the device. */
-export function stepBiosphere(log:SpaceLog,seconds:number){
+/** Fixed 8 Hz ecosystem clock. An optional controller replaces the visitor alarm;
+ * it returns true only for residents whose locomotion it handles itself. */
+export function stepBiosphere(log:SpaceLog,seconds:number,controlled?:ResidentControl){
   if(!Number.isFinite(seconds)||seconds<=0)return;
   const current=active(log);
   if(!current)return;
@@ -271,7 +276,7 @@ export function stepBiosphere(log:SpaceLog,seconds:number){
   if(!count&&life.regions.some(h=>h.body===b.id))return;
   const terrain=makeTerrain(b,log.exoDigs,system,log.exoGalleries);
   const regions=load(log,e,b,system,terrain);
-  for(let n=0;n<count;n++)for(const r of regions)evolve(r,e,b,terrain);
+  for(let n=0;n<count;n++)for(const r of regions)evolve(r,e,b,terrain,controlled);
 }
 export function disturbBiosphere(log:SpaceLog,site:ExoPoint){
   const current=active(log);

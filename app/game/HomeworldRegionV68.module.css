@@ -29,3 +29,23 @@
     overflow-wrap:anywhere;font-size:12px;line-height:1.25;padding:4px 8px;
   }
 }
+.controls .cargo{color:#ffdc94;border-color:#c7994f}
+.controls[data-speeder-controls] button{touch-action:none}
+@media(max-width:700px){
+  .controls[data-speeder-controls]{display:grid;grid-template-columns:1fr 1fr;gap:6px;bottom:10px}
+  .controls[data-speeder-controls]>div{grid-column:1/-1;justify-content:center}
+  .controls[data-speeder-controls]>div button{flex:1}
+  .controls[data-speeder-controls]>button{max-width:none;padding:5px;font-size:12px}
+  .controls[data-speeder-controls]>button:only-of-type{grid-column:1/-1}
+  .controls[data-speeder-controls]>small{display:none}
+  .objective:has([data-speeder-instruments]){bottom:119px}
+}
+@media(max-height:500px){
+  .objective:has([data-speeder-instruments]){bottom:72px;font-size:11px;padding:5px 8px;max-width:49%}
+  .objective:has([data-speeder-instruments])>span{display:none}
+}
+@media(max-height:500px) and (max-width:700px){
+  .controls[data-speeder-controls]{display:flex;flex-wrap:nowrap}
+  .controls[data-speeder-controls]>button{flex:1}
+  .controls[data-speeder-controls]>div button{font-size:16px;min-width:32px}
+}

@@ -40,19 +40,32 @@ test('one stable chain-cycle frame contains all 257 tested phases without changi
   }
 });
 
+// The baseline of 8 December was measured before the plasmacaster folded against the back. Its rows are
+// replayed with the joints of that day; the current joints must stay completely framed as well.
+const baselineJoints={'wolf-plasma-caster-avpr':{'support-arm':{closedDegrees:-14,minimum:-14},
+  cannon:{closedDegrees:-12,minimum:-12,maximum:10}}};
+function kitAtBaseline(kit){
+  const joints=baselineJoints[kit.id];if(!joints)return kit;
+  for(const id of Object.keys(joints))assert.ok(kit.parts.some(part=>part.id===id),kit.id+':'+id+' still exists');
+  return {...kit,parts:kit.parts.map(part=>joints[part.id]?{...part,joint:{...part.joint,...joints[part.id]}}:part)};
+}
+
 test('the formerly clipped native alpha pixels of nine existing models are now in frame',async()=>{
   const baseline=JSON.parse(await readFile(root+'production/modular-weapons-20261207/qa/inspector-20261208/before-clipping.json','utf8'));
   const affected=baseline.results.filter(row=>row.clippedPositiveAlphaPixels>0);assert.equal(affected.length,9);
   for(const row of affected){
-    const kit=m.modularWeaponKit(row.id),bounds=m.modularWeaponInspectionBounds(kit,row.pose),pad=Math.min(kit.width,kit.height)*.32;
-    const old={x:-pad,y:-pad,width:kit.width+2*pad,height:kit.height+2*pad};let oldClipped=0;
-    for(const {part,matrix}of m.solveModularWeapon(kit,row.pose)){
-      const {data,info}=await sharp(root+'public'+part.src).ensureAlpha().raw().toBuffer({resolveWithObject:true});
-      for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*4+3]>0){
-        const point=transform(matrix,x+.5,y+.5);if(!inside(old,point))oldClipped++;
-        assert.ok(inside(bounds,point),kit.id+' visible native pixel retained');
+    const current=m.modularWeaponKit(row.id),replayed=kitAtBaseline(current);
+    for(const kit of new Set([replayed,current])){
+      const bounds=m.modularWeaponInspectionBounds(kit,row.pose),pad=Math.min(kit.width,kit.height)*.32;
+      const old={x:-pad,y:-pad,width:kit.width+2*pad,height:kit.height+2*pad};let oldClipped=0;
+      for(const {part,matrix}of m.solveModularWeapon(kit,row.pose)){
+        const {data,info}=await sharp(root+'public'+part.src).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+        for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*4+3]>0){
+          const point=transform(matrix,x+.5,y+.5);if(!inside(old,point))oldClipped++;
+          assert.ok(inside(bounds,point),kit.id+' visible native pixel retained');
+        }
       }
+      if(kit===replayed)assert.equal(oldClipped,row.clippedPositiveAlphaPixels,kit.id+' reproduced baseline clipping');
     }
-    assert.equal(oldClipped,row.clippedPositiveAlphaPixels,kit.id+' reproduced baseline clipping');
   }
 });

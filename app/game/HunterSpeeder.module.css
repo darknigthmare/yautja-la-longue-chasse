@@ -1,0 +1,55 @@
+.speeder, .assembly, .wake, .hull {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.speeder { isolation: isolate; }
+.wake { overflow: visible; }
+.identity {
+  position: absolute;
+  left: 20px;
+  top: 78px;
+  width: 200px;
+  height: 80px;
+  background: url("/game/vehicles/v34/hunter-speeder/identity-r1.png") 0 -38px / 427px auto no-repeat;
+}
+.shadow, .glow {
+  position: absolute;
+  bottom: 1px;
+  left: 34px;
+  width: 172px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0708089e;
+  filter: blur(4px);
+}
+.glow {
+  background: radial-gradient(ellipse 32px 7px at 23% 50%, #b4ff8cbb, transparent),
+              radial-gradient(ellipse 32px 7px at 77% 50%, #b4ff8cbb, transparent);
+  filter: blur(2px);
+}
+.mount { position: absolute; width: 0; height: 0; }
+.cargo {
+  position: absolute;
+  top: 17px;
+  width: 42px;
+  height: 26px;
+  filter: drop-shadow(0 3px 2px #050805);
+}
+.cargo::after {
+  content: "";
+  position: absolute;
+  inset: 3px 9px;
+  border-inline: 3px solid #d59949;
+}
+.rider img { max-width: none; }
+/* The hull occludes the far leg in side view. */
+.rider [data-rig-slot$="thigh-back"],
+.rider [data-rig-slot$="shin-back"],
+.rider [data-rig-slot$="foot-back"] { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .wake { display: none; }
+}
