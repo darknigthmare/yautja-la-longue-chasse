@@ -1,0 +1,131 @@
+{
+  "files": [
+    {
+      "path": "app/game/AmengiCampaignV1.tsx",
+      "sha256": "1eab1eb2e00e7c0bfb8ee0c42c2f46b4cb73a9667864f6670a0cf4f9f047567f",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/BadBloodNativeHuntV3.tsx",
+      "sha256": "f996e3df17aeeeee3f63bfd422c53d5f727d6a036095bd799300c5c7a4cb878a",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/BadlandsNativeHuntV1.tsx",
+      "sha256": "097a0c6a80e7009cd0642496661798228e367c829f3b858613ad04c81bd84ff4",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/BlackGodActionHandoffV1.tsx",
+      "sha256": "1f18d788812588fbbcbb6685696dd27da00a20d007014060ba1ebccc2fb603f9",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/ClanShipInterior.tsx",
+      "sha256": "0737e4e276035373b378cf89133109fcdb1a7395b4d525fd76f99e159b828b23",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/ClanShipOperationsPanel.tsx",
+      "sha256": "09dddfc7d1d3f28247712f915a415d32185625413ab9a009ff7f9c7251734fd0",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/GlassDesertExpedition.tsx",
+      "sha256": "23ac04cf885d70256fc5bf25b05516c2a249776980ed773aee5d1c26ab14e2bc",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/HomeworldExpedition.tsx",
+      "sha256": "f85b387a82651e6519342c708af8123247f00999b673da09e25a0584e7b3f169",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/HomeworldHub.tsx",
+      "sha256": "6a2c703af1b42f60fce822a4a3ba12597f69fdae779a59151210cbc75bf94b29",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/HomeworldPassageV67.tsx",
+      "sha256": "58786f2e8455dd56c531c03a809c3da4832735e9d0fedffae61b4f81457d4ef1",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/HomeworldRegionHuntV1.tsx",
+      "sha256": "fe4189b1d4c7a3ede0b926753e47d6b041bd5df13cd5cfd142c9d9934f8133f8",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/HomeworldRegionV68.tsx",
+      "sha256": "584a1f9a51fb99f511e67189f3a20141b9263176fa55dbd393d7a450a158e478",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/Mausoleum.tsx",
+      "sha256": "f60800714d40cc87da47089c087116acbb5a5b42f7097785eaa7331cc3abb74a",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/MobilityGarage.tsx",
+      "sha256": "5cc1aae06884af5bcc94239168b9e57dff3a8fb51248c9c8d231c7c005400145",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/OserisReturnR2M053Panel.tsx",
+      "sha256": "289abf1206b10f1115f44dc7fc7907016256d31abb8cfd8c1040644058a51b3c",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/QuatzaRijScene.tsx",
+      "sha256": "1cd1d3a7d993e41dd19dffad6765cffaa93f4886687e183b0cd0e1a6ac070f7a",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "sha256": "a8cc1412627f55f2ca71835a32db4da695c4f9e742f553be458eb3f5533eb155",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/ReserveHuntFieldV1.tsx",
+      "sha256": "fe844571eb39deed9d89664cb3704f796fb288f21dfac9055d978aa0d1df1c82",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/ReserveHuntFieldV2.tsx",
+      "sha256": "a0b5c8ebdc74a0be8ff75cc66d7bb8cd7021430b4928588c5601c5285b47ffeb",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/ShipHub.tsx",
+      "sha256": "d5791a58eb8d874cd8247d12496efb528e2f0af34dbec22d7d44e217f283e370",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/SpaceRescueRecoverySceneR1EH.tsx",
+      "sha256": "d712148d2c0b3bca181d8a137f1c8c24835f7b87564e00b5bcfa7edb6383ad79",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/SpaceRescueTransferSceneR1EE.tsx",
+      "sha256": "64c25992995c15817c517b8ec07510032cfa13c7240d5d8b6b659d016d714da3",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/TrophyTutorialBay.tsx",
+      "sha256": "d39a4615dd6f4afba35982f41939277b090ccc3c70efb121404bef0d3b0e04d2",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/WarpEpochsPanelV165.tsx",
+      "sha256": "8d0d3b3b41656bbe7899738987ac59e2af5e29b1735e842be493732f9607b0d4",
+      "diagnostics": []
+    },
+    {
+      "path": "app/game/isles/islesHunterLoadoutV268.ts",
+      "sha256": "61b942f078b21baeca8fa460bce02406172780ed82742668bdb293ea91afbd35",
+      "diagnostics": []
+    }
+  ],
+  "syntaxDiagnostics": 0,
+  "semanticTypecheck": false
+}

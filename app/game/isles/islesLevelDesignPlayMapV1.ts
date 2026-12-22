@@ -29,7 +29,10 @@ export interface IslesLevelDesignPlayMapRulesV1 {
     /** ISLES-LOT-AQ: a mark further from every anchor of the land than `metres`, or than the share `partEtendue` of the extent of
      * its anchors when that is more, does not stretch the frame: it is hung on the edge, said out of the frame with its distance.
      * Absent: every known mark is inside the frame, as before the lot. */
-    horsTerre?: {metres: number; partEtendue: number}};
+    horsTerre?: {metres: number; partEtendue: number};
+    /** ISLES-LOT-AS: the plan of a small land shows the whole land with its coast (see `IslesLevelDesignPlayMapLandRulesV1`). Absent: the
+     * frame of lot AQ, and the ground copied from the map of the archipelago. */
+    terre?: IslesLevelDesignPlayMapLandRulesV1};
   /** Kinds written for the island (always known), those of them kept only when laid on a place, kinds the worn Bio-mask
    * must have read, and whether a reading is remembered. */
   connaissance: {ecrites: string[]; precisSeulement: string[]; masque: string[]; memoire: boolean};
@@ -40,6 +43,21 @@ export interface IslesLevelDesignPlayMapRulesV1 {
   /** Nearest marks named in the legend: how many, and the eight bearings from north, clockwise. */
   proches: {max: number; caps: string[]};
 }
+
+/**
+ * ISLES-LOT-AS, `cadre.terre` of islesLevelDesignPlayMapV1.json: how the plan of a small land (an islet) frames the whole land and draws
+ * its coast. `etendueMaxMetres`: a land whose anchors spread wider, or whose land reaches the edge of a square of that side around its
+ * anchors, keeps the frame of lot AQ (the fifteen islands). `pasMetres`: step of the search of the land in the generated world.
+ * `cellules`: land and sea cells per side of the drawn plan. `couleurs`: land, sea and coast of the drawing (CSS colours).
+ */
+export interface IslesLevelDesignPlayMapLandRulesV1 { etendueMaxMetres: number; pasMetres: number; cellules: number; couleurs: {terre: string; mer: string; cote: string} }
+
+/** ISLES-LOT-AS: the extent of a land in metres of the world (west, north, east, south edges), read in the generated world. */
+export interface IslesLevelDesignPlayMapLandV1 { minX: number; minZ: number; maxX: number; maxZ: number }
+
+/** ISLES-LOT-AS: the land and sea of the plan: `cellules` × `cellules` cells, row by row from the north-west, `1` land, `0` sea; and the
+ * colours to draw them with. */
+export interface IslesLevelDesignPlayMapGroundV1 { cellules: number; masque: string; couleurs: IslesLevelDesignPlayMapLandRulesV1["couleurs"] }
 
 /** One mark on the plan. `u`, `v`: 0 to 1 from the left and the top of the frame. */
 export interface IslesLevelDesignPlayMapMarkV1 {
@@ -72,6 +90,48 @@ export interface IslesLevelDesignPlayMapPlanV1 {
   proches: {numero: number; id: string; ton: string; texte: string}[];
   /** Shown instead of the legend when no mark is known. */
   vide: string | null;
+  /** ISLES-LOT-AS: the whole land is framed (`cadre.terre`); the host then adds its land and sea (`sol`). */
+  terre?: boolean;
+  sol?: IslesLevelDesignPlayMapGroundV1;
+}
+
+/**
+ * ISLES-LOT-AS: the extent of the land the anchors stand on, read in the generated world. `estTerre(x, z)` says whether a point (metres)
+ * is land of this land. From the cells of the anchors, the land is followed cell by cell (`cadre.terre.pasMetres`) inside a square of side
+ * `etendueMaxMetres` around the anchors. Null without `cadre.terre`, without an anchor on land, when the anchors spread wider than that
+ * square, or when the land reaches its edge: a large land keeps the frame of lot AQ.
+ */
+export function islesLevelDesignPlayMapLandV1(rules: IslesLevelDesignPlayMapRulesV1, ancres: readonly {x: number; z: number}[],
+  estTerre: (x: number, z: number) => boolean): IslesLevelDesignPlayMapLandV1 | null {
+  const L = rules.cadre.terre;
+  if (!L || !ancres.length || !(L.pasMetres > 0) || !(L.etendueMaxMetres > L.pasMetres)) return null;
+  const xs = ancres.map(a => a.x), zs = ancres.map(a => a.z);
+  if (Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) > L.etendueMaxMetres) return null;
+  const n = Math.ceil(L.etendueMaxMetres / L.pasMetres), step = L.pasMetres;
+  const ox = (Math.min(...xs) + Math.max(...xs)) / 2 - n * step / 2, oz = (Math.min(...zs) + Math.max(...zs)) / 2 - n * step / 2;
+  const seen = new Uint8Array(n * n), queue: number[] = [];
+  const visit = (i: number, j: number) => { const k = j * n + i; if (seen[k]) return; seen[k] = estTerre(ox + (i + 0.5) * step, oz + (j + 0.5) * step) ? 1 : 2; if (seen[k] === 1) queue.push(k); };
+  for (const a of ancres) { const i = Math.floor((a.x - ox) / step), j = Math.floor((a.z - oz) / step); if (i >= 0 && j >= 0 && i < n && j < n) visit(i, j); }
+  if (!queue.length) return null;
+  let i0 = n, j0 = n, i1 = -1, j1 = -1;
+  for (let q = 0; q < queue.length; q++) {
+    const k = queue[q], i = k % n, j = (k - i) / n;
+    if (i === 0 || j === 0 || i === n - 1 || j === n - 1) return null;
+    i0 = Math.min(i0, i); i1 = Math.max(i1, i); j0 = Math.min(j0, j); j1 = Math.max(j1, j);
+    visit(i + 1, j); visit(i - 1, j); visit(i, j + 1); visit(i, j - 1);
+  }
+  return {minX: ox + i0 * step, minZ: oz + j0 * step, maxX: ox + (i1 + 1) * step, maxZ: oz + (j1 + 1) * step};
+}
+
+/** ISLES-LOT-AS: the land and sea under the frame of a plan, sampled at the centre of `cadre.terre.cellules` cells per side; `estTerre`
+ * says whether a point (metres) is land (any land: a neighbour shore is drawn too). Null without `cadre.terre`. */
+export function islesLevelDesignPlayMapGroundV1(rules: IslesLevelDesignPlayMapRulesV1, cadre: {x: number; z: number; cote: number},
+  estTerre: (x: number, z: number) => boolean): IslesLevelDesignPlayMapGroundV1 | null {
+  const L = rules.cadre.terre, n = Math.max(1, Math.round(L?.cellules ?? 0));
+  if (!L || !(L.cellules >= 1)) return null;
+  let masque = "";
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) masque += estTerre(cadre.x + (i + 0.5) * cadre.cote / n, cadre.z + (j + 0.5) * cadre.cote / n) ? "1" : "0";
+  return {cellules: n, masque, couleurs: L.couleurs};
 }
 
 /**
@@ -115,14 +175,20 @@ export function islesLevelDesignPlayMapBearingV1(caps: readonly string[], dx: nu
  * hung on its edge. Null when the island is unknown.
  */
 export function islesLevelDesignPlayMapV1(rules: IslesLevelDesignPlayMapRulesV1, known: readonly IslesLevelDesignPlayPointV1[],
-  context: {island: string | null; ancres: readonly {x: number; z: number}[]; chasseur: {x: number; z: number}; sabotages: readonly string[]; nuit: boolean}): IslesLevelDesignPlayMapPlanV1 | null {
+  context: {island: string | null; ancres: readonly {x: number; z: number}[]; chasseur: {x: number; z: number}; sabotages: readonly string[]; nuit: boolean;
+    /** ISLES-LOT-AS: the extent of the land (islesLevelDesignPlayMapLandV1), when it is small: the frame holds it whole. */
+    terre?: IslesLevelDesignPlayMapLandV1 | null}): IslesLevelDesignPlayMapPlanV1 | null {
   if (context.island === null) return null;
-  const C = rules.cadre, xs: number[] = [], zs: number[] = [];
+  const C = rules.cadre, xs: number[] = [], zs: number[] = [], land = C.terre && context.terre ? context.terre : null;
   for (const anchor of context.ancres) { xs.push(anchor.x); zs.push(anchor.z); }
   // ISLES-LOT-AQ: the marks that do not stretch the frame, further from every anchor than the threshold of the data.
   const H = C.horsTerre, spread = xs.length ? Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) : 0;
   const reach = H && context.ancres.length ? Math.max(H.metres, H.partEtendue * spread) : Infinity;
-  const away = (point: IslesLevelDesignPlayPointV1) => reach < Infinity && Math.min(...context.ancres.map(anchor => Math.hypot(anchor.x - point.x, anchor.z - point.z))) > reach;
+  // ISLES-LOT-AS: with the land known, the frame holds it whole, and a mark is out when it lies further than `horsTerre.metres` off its shore box.
+  const offLand = (point: IslesLevelDesignPlayPointV1) => Math.hypot(Math.max(0, land!.minX - point.x, point.x - land!.maxX), Math.max(0, land!.minZ - point.z, point.z - land!.maxZ));
+  const away = (point: IslesLevelDesignPlayPointV1) => land ? !!H && offLand(point) > H.metres
+    : reach < Infinity && Math.min(...context.ancres.map(anchor => Math.hypot(anchor.x - point.x, anchor.z - point.z))) > reach;
+  if (land) { xs.push(land.minX, land.maxX); zs.push(land.minZ, land.maxZ); }
   for (const point of known) { if (away(point)) continue; xs.push(point.x); zs.push(point.z); for (const p of point.ligne ?? []) { xs.push(p.x); zs.push(p.z); } }
   if (!xs.length) { xs.push(context.chasseur.x); zs.push(context.chasseur.z); }
   const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
@@ -166,5 +232,6 @@ export function islesLevelDesignPlayMapV1(rules: IslesLevelDesignPlayMapRulesV1,
     .filter(line => line.nombre > 0);
   const hu = u(context.chasseur.x), hv = v(context.chasseur.z), dedans = hu >= 0 && hu <= 1 && hv >= 0 && hv <= 1;
   return {island: context.island, titre: rules.titre, cadre: {x: x0, z: z0, cote}, marques, ancres: context.ancres.map(anchor => ({u: clamp(u(anchor.x)), v: clamp(v(anchor.z))})),
-    chasseur: {u: clamp(hu), v: clamp(hv), dedans, label: dedans ? rules.vous : rules.vous + " (" + rules.horsCadre + ")"}, legende, proches, vide: marques.length ? null : rules.aucune};
+    chasseur: {u: clamp(hu), v: clamp(hv), dedans, label: dedans ? rules.vous : rules.vous + " (" + rules.horsCadre + ")"}, legende, proches, vide: marques.length ? null : rules.aucune,
+    ...(land ? {terre: true} : {})};
 }

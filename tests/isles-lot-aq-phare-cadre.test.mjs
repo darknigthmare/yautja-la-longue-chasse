@@ -59,9 +59,9 @@ test('le même défaut ailleurs : les deux autres phares et la tour de guet retr
   }
 });
 
-test('lieux à fût ou à volée : tuiles bâties coupées par une route, avant et après, pour les 16 volées et les 61 perchoirs mesurés', () => {
+test('lieux à fût ou à volée : tuiles bâties coupées par une route, avant et après, pour les 19 volées (16 du lot, 3 du lot AS) et les 61 perchoirs mesurés', () => {
   const before = islesLotAqCutsV1(F, DATA_BEFORE, BEFORE), after = islesLotAqCutsV1(F, DATA, AFTER);
-  for (const [sorte, count, was, left] of [['volée', 16, 36, LEFT['volée']], ['perchoir', 61, 1061, LEFT.perchoir]]) {
+  for (const [sorte, count, was, left] of [['volée', 19, 53, LEFT['volée']], ['perchoir', 61, 1061, LEFT.perchoir]]) {
     const b = before.filter(row => row.sorte === sorte), a = after.filter(row => row.sorte === sorte);
     assert.equal(a.length, count, sorte);
     assert.equal(b.reduce((sum, row) => sum + row.coupees, 0), was, sorte);
@@ -71,7 +71,8 @@ test('lieux à fût ou à volée : tuiles bâties coupées par une route, avant 
   }
   // Ce que le lot rend : le phare de Highland (volée et perchoir), la tour de guet, le phare des Shallows.
   const gained = sorte => Object.fromEntries(before.filter(row => row.sorte === sorte).map(row => [row.id, row.coupees - after.find(item => item.sorte === sorte && item.id === row.id).coupees]).filter(([, n]) => n > 0));
-  assert.deepEqual(gained('volée'), {'7.4-phare-degres': 10});
+  // Lot AS : 36 → 53 tuiles « avant » et deux lignes de plus, les emprises des volées neuves de 2.2 et 10.5 couvrant les fûts que le lot rend (5 et 12).
+  assert.deepEqual(gained('volée'), {'7.4-phare-degres': 10, '2.2-tour-escalier': 5, '10.5-phare-degres': 12});
   assert.deepEqual(gained('perchoir'), {'hp-tour': 13, 'hl-phare': 10, 'sh-phare': 12});
 });
 
@@ -89,11 +90,11 @@ test('effet borné : 102 tuiles changées, dans les quatre zones touchées, chac
   }
 });
 
-test('audit : les trois îles touchées gardent leurs accès (la volée du phare de Highland à l’escalade, tour de guet et phare des Shallows sans accès)', async () => {
+test('audit : les trois îles touchées gardent leurs accès (la volée du phare de Highland à l’escalade ; tour de guet et phare des Shallows : à l’escalade depuis le lot AS)', async () => {
   const audit = await islesPerchAuditV1(DATA, {only: ['highland', 'hollowpine', 'shallows'], parts: ['perchoirs']}), of = id => audit.perchoirs.find(row => row.id === id);
   assert.deepEqual([of('hl-phare').tenable, of('hl-phare').acces, of('hl-phare').mesure], [true, 'escalade', 33]);
-  assert.deepEqual([of('hp-tour').tenable, of('hp-tour').acces], [true, 'aucun']);
-  assert.deepEqual([of('sh-phare').tenable, of('sh-phare').acces, of('sh-phare').mesure], [true, 'aucun', 33]);
+  assert.deepEqual([of('hp-tour').tenable, of('hp-tour').acces], [true, 'escalade']); // lot AS : 'aucun' → 'escalade' (zone 2.2 de la bible)
+  assert.deepEqual([of('sh-phare').tenable, of('sh-phare').acces, of('sh-phare').mesure], [true, 'escalade', 33]); // lot AS : zone 10.5
 });
 
 // ---------------------------------------------------------------- 2. Le cadre du plan

@@ -1,0 +1,56 @@
+✖ the actual Dek modular bolts retain their weapon skin in flight and as recoverable spent pickups (5.887404ms)
+✖ manual weapon pigment, finish and light remain authoritative on both actual modular bolts (1.701091ms)
+✔ explicit no-skin and inherited weapon colors retain unpainted source objects without another weapon's skin (2.655458ms)
+✔ hostile shots never acquire the player's modular bow or its cosmetic palette (1.511165ms)
+✔ a missing modular projectile image preserves the existing fallback without drawing half the bolt (1.416162ms)
+✔ the existing monobloc disc keeps its skin, native registration and alpha outbound, returning and on the ground (8.037541ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1297.247602
+
+✖ failing tests:
+
+test at tests/hunter-projectile-weapon-skins-v6.test.mjs:110:1
+✖ the actual Dek modular bolts retain their weapon skin in flight and as recoverable spent pickups (5.887404ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///tmp/jh87-shared-appearance-v3/tests/hunter-projectile-weapon-skins-v6.test.mjs:116:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hunter-projectile-weapon-skins-v6.test.mjs:129:1
+✖ manual weapon pigment, finish and light remain authoritative on both actual modular bolts (1.701091ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///tmp/jh87-shared-appearance-v3/tests/hunter-projectile-weapon-skins-v6.test.mjs:133:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -25,7 +25,9 @@ import {islesLevelDesignIslandsV1, islesLevelDesignZonesV1, type IslesLevelDesig
 import {createIslesLevelDesignPlayV1, islesLevelDesignPlayAlarmV1, islesLevelDesignPlayCouloirV1, islesLevelDesignPlayHereV1, islesLevelDesignPlayLineV1, islesLevelDesignPlayMarksV1,
   islesLevelDesignPlayPointsV1, islesLevelDesignPlayReadingV1, islesLevelDesignPlayShipKeyV1, islesLevelDesignPlayStrikeReadyV1, islesLevelDesignPlayStrikeV1, stepIslesLevelDesignPlayV1,
   type IslesLevelDesignPlayHereV1, type IslesLevelDesignPlayPointV1, type IslesLevelDesignPlayRulesV1, type IslesLevelDesignPlayShipV1, type IslesLevelDesignPlaySiteV1, type IslesLevelDesignPlayWorldV1} from "./islesLevelDesignPlayV1";
-import {islesLevelDesignPlayMapKnownV1, islesLevelDesignPlayMapReadV1, islesLevelDesignPlayMapV1, type IslesLevelDesignPlayMapPlanV1, type IslesLevelDesignPlayMapRulesV1} from "./islesLevelDesignPlayMapV1";
+import {islesLevelDesignPlayMapGroundV1, islesLevelDesignPlayMapKnownV1, islesLevelDesignPlayMapLandV1, islesLevelDesignPlayMapReadV1, islesLevelDesignPlayMapV1,
+  type IslesLevelDesignPlayMapGroundV1, type IslesLevelDesignPlayMapLandV1, type IslesLevelDesignPlayMapPlanV1, type IslesLevelDesignPlayMapRulesV1} from "./islesLevelDesignPlayMapV1";
+import type {IslesArchipelagoWorldV1} from "./islesArchipelagoGenV1";
 import {islesPeopleAlertV1, islesPeopleTrespassV1, type IslesPeopleRulesV1, type IslesPeopleStateV1} from "./islesPeopleV1";
 import {islesVerticaliteNearV1, islesVerticalitePercheV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 import type {IslesTraverseeHereV1} from "./islesTraverseeV1";
@@ -104,14 +106,16 @@ export interface IslesLevelDesignPlayHostV1 {
    * `maskWorn`: the worn Bio-mask reads the alarm it announces and the traversal he is on; they then stay on the plan
    * (`connaissance.memoire`). Null inside a place or underground, and away from every land of the grid (lot AP: the islets
    * whose grid is placed are such lands). The same object is returned
-   * while nothing changed (island, readings, sabotages, night, hunter within `cadre.pasChasseurMetres`). */
+   * while nothing changed (island, readings, sabotages, night, hunter within `cadre.pasChasseurMetres`). ISLES-LOT-AS: on a small land
+   * and with the world given, the frame holds the whole land (`terre`) and the plan carries its land and sea (`sol`). */
   carte(maskWorn: boolean): IslesLevelDesignPlayMapPlanV1 | null;
   /** What the grid reads here and the memory (QA and tests). */
   etat(): {here: IslesLevelDesignPlayHereV1; embuscade: string | null; alert: number};
 }
 
-/** Builds the host on the anchors of the generated world (`sites` of the archipelago). */
-export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesignPlaySiteV1[]): IslesLevelDesignPlayHostV1 {
+/** Builds the host on the anchors of the generated world (`sites` of the archipelago). ISLES-LOT-AS: `monde`, the generated world, gives
+ * the plan of a small land its whole extent and its coast (`cadre.terre` of islesLevelDesignPlayMapV1.json); without it, the plan of lot AQ. */
+export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesignPlaySiteV1[], monde?: Pick<IslesArchipelagoWorldV1, "placeAt">): IslesLevelDesignPlayHostV1 {
   const rules = ISLES_LEVEL_DESIGN_PLAY_RULES_V1, inputs = islesLevelDesignPlayInputsV1();
   const points = islesLevelDesignPlayPointsV1(rules, GRID, inputs, {sites, places: (bibleWorldJson as unknown as {zones: IslesLevelDesignPlayWorldV1["places"]}).zones, travel: TRAVEL});
   // ISLES-LOT-AP: the islets whose grid is placed (lot AN) are lands of the plan and of the marks like the fifteen islands.
@@ -126,6 +130,14 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
   const mapRules = ISLES_LEVEL_DESIGN_PLAY_MAP_RULES_V1;
   let lues: ReadonlySet<string> = new Set<string>(), inside = false, nuit = false, sabotages: readonly string[] = [];
   let planKey = "", plan: IslesLevelDesignPlayMapPlanV1 | null = null;
+  /** ISLES-LOT-AS: the extent of each land, read once in the world (null: a large land, framed as in lot AQ), and the last ground drawn. */
+  const lands = new Map<string, IslesLevelDesignPlayMapLandV1 | null>();
+  let groundKey = "", ground: IslesLevelDesignPlayMapGroundV1 | null = null;
+  const landOf = (island: string, ancres: readonly IslesLevelDesignPlaySiteV1[]): IslesLevelDesignPlayMapLandV1 | null => {
+    if (!monde || !mapRules.cadre.terre) return null;
+    if (!lands.has(island)) lands.set(island, islesLevelDesignPlayMapLandV1(mapRules, ancres, (x, z) => monde.placeAt(x, z)?.islandId === island));
+    return lands.get(island) ?? null;
+  };
   const islandAt = (x: number, z: number): string | null => islesLevelDesignPlayLandAtV1(sites, islandOfZone, x, z);
   return {
     points,
@@ -173,8 +185,14 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
       const key = [island, [...lues].join(","), sabotages.join(","), nuit, Math.round(at.x / pas), Math.round(at.z / pas)].join("|");
       if (key !== planKey) {
         planKey = key;
-        plan = islesLevelDesignPlayMapV1(mapRules, islesLevelDesignPlayMapKnownV1(mapRules, points, island, lues),
-          {island, ancres: sites.filter(site => islandOfZone.get(site.id) === island), chasseur: at, sabotages, nuit});
+        const ancres = sites.filter(site => islandOfZone.get(site.id) === island), terre = island === null ? null : landOf(island, ancres);
+        plan = islesLevelDesignPlayMapV1(mapRules, islesLevelDesignPlayMapKnownV1(mapRules, points, island, lues), {island, ancres, chasseur: at, sabotages, nuit, terre});
+        // ISLES-LOT-AS: the land and sea of a framed land, sampled again only when its frame moves.
+        if (plan?.terre && monde) {
+          const frameKey = [plan.cadre.x, plan.cadre.z, plan.cadre.cote].join(",");
+          if (frameKey !== groundKey) { groundKey = frameKey; ground = islesLevelDesignPlayMapGroundV1(mapRules, plan.cadre, (x, z) => monde.placeAt(x, z) !== null); }
+          if (ground) plan = {...plan, sol: ground};
+        }
       }
       return plan;
     },

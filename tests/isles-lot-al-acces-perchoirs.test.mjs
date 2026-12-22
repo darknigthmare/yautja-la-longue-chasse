@@ -25,13 +25,15 @@ const STAIRS = {'1N.4-roue': '1N.4-roue', '1N.6-grue-ouest': '1N.6-grue-ouest', 
   '3.2-conduite': 'em-conduite', '4.1-hale': '4.1-hale', '4.5-campanile': '4.5-campanile', '4.6-refuge': 'ca-refuge', '5.3-cheminee-grande': '5.3-cheminee-grande',
   '5.4-cheminee-vieille': '5.4-cheminee-vieille', '12.3-colonnes': '12.3-colonnes', 'NV.1-statue': 'NV.1-statue', 'BR.1-balise': 'BR.1-balise',
   // Lot AN : deux volées posées par-dessus un lieu nommé du générateur (lieu `existing` muni de `stair`).
-  '3.2-tours-passerelle': 'em-tours', '7.4-phare-degres': 'hl-phare'};
+  '3.2-tours-passerelle': 'em-tours', '7.4-phare-degres': 'hl-phare',
+  // Lot AS : trois zones de la bible créées pour les trois derniers (2.2, 6.6, 10.5), même voie.
+  '2.2-tour-escalier': 'hp-tour', '6.6-parking-escalier': 'eb-parking', '10.5-phare-degres': 'sh-phare'};
 /** Les perchoirs que le lot laisse sans accès : bâtis par un lieu nommé du générateur, pas par un lieu de la bible (limite écrite au document). */
-const STILL_CLOSED = ['hp-tour', 'eb-parking', 'sh-phare']; // lot AN : `em-tours` et `hl-phare` ont reçu leur volée
+const STILL_CLOSED = []; // lot AN : `em-tours` et `hl-phare` ont reçu leur volée ; lot AS : `hp-tour`, `eb-parking`, `sh-phare` aussi
 /** Les sorties déplacées du toit d’un bâtiment au sol : nouveau repère → bâtiment d’avant. */
 const EXITS = {'4.3-parvis': '4.3-arena', '5.3-cour': '5.3-camions'};
 /** Résumé de l’audit attendu après le lot (mesuré le 20 décembre 2026). */
-const EXPECTED = {perchoirs: {total: 112, proceduraux: 51, mesures: 61, tenables: 61}, acces: {'à pied': 11, saut: 6, escalade: 41, aucun: 3}, // lot AN : 39 → 41, 5 → 3
+const EXPECTED = {perchoirs: {total: 112, proceduraux: 51, mesures: 61, tenables: 61}, acces: {'à pied': 11, saut: 6, escalade: 44}, // lot AN : 39 → 41, 5 → 3 ; lot AS : 41 → 44, 3 → 0
   traversees: {total: 49, surUneZone: 22, relie: {'à pied': 12, escalade: 11, saut: 1, nage: 3}}, extraction: {total: 38, acces: {'à pied': 37, saut: 1}, sansSol: []}};
 
 /** La bible telle que le lot AJ l’a laissée, reconstruite depuis les données d’aujourd’hui. */

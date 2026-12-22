@@ -1,0 +1,67 @@
+/** Excavated passage in metres. X east, Z south, positive heading clockwise
+ * from north. The ramp and tunnel occupy a second walkable layer under the
+ * surface. Geology and rendering are supplied by the host world. */
+export type Gallery={x:number;z:number;heading:number;sections:number;blocked:boolean};
+export const GALLERY_WIDTH=2.4; // half width
+export const RAMP=12;
+export const SECTION=7;
+export const MAX_SECTIONS=6;
+export const DEPTH=5.2;
+export const GALLERY_LIMIT=16;
+export const WALL_MARGIN=.39;
+export const galleryLength=(g:Gallery)=>RAMP+SECTION*g.sections;
+export const galleryFront=(g:Gallery)=>galleryLength(g)-(g.blocked?SECTION-2.25:0);
+
+export function validGallery(g:Gallery){
+  return !!g&&Number.isFinite(g.x)&&Number.isFinite(g.z)&&Number.isFinite(g.heading)&&
+    Math.abs(g.heading)<=2*Math.PI&&typeof g.blocked==='boolean'&&
+    Number.isInteger(g.sections)&&g.sections>=1&&g.sections<=MAX_SECTIONS;
+}
+export function extendGallery(g:Gallery){
+  if(g.blocked||g.sections>=MAX_SECTIONS)return false;
+  g.sections++;
+  g.blocked=g.sections===3||g.sections===5;
+  return true;
+}
+export function galleryLocal(g:Gallery,x:number,z:number){
+  const u=Math.sin(g.heading),v=Math.cos(g.heading);
+  return {d:(x-g.x)*u-(z-g.z)*v,t:(x-g.x)*v+(z-g.z)*u};
+}
+export function galleryWorld(g:Gallery,d:number,t:number){
+  const u=Math.sin(g.heading),v=Math.cos(g.heading);
+  return {x:g.x+d*u+t*v,z:g.z-d*v+t*u};
+}
+
+export function rampFloor(d:number){
+  const r=Math.max(0,Math.min(1,d/RAMP));
+  return -DEPTH*r*r*(3-2*r);
+}
+export function tunnelRoof(t:number){
+  return -DEPTH+3.5-1.08*(t/GALLERY_WIDTH)**2;
+}
+
+/** Heights are offsets from the original terrain at (x,z). A surveyor
+ * standing on top of a tunnel remains above the roof until using the ramp. */
+export function gallerySample(g:Gallery,x:number,z:number,underground=false){
+  const {d,t}=galleryLocal(g,x,z);
+  const within=Math.abs(t)<GALLERY_WIDTH;
+  const open=within&&d>0&&d<RAMP;
+  const below=within&&underground&&d>=RAMP&&d<=galleryFront(g);
+  return {d,t,open,underground:below,floor:open||below?rampFloor(d):0,
+    ceiling:below?tunnelRoof(t):Infinity};
+}
+
+/** Walk substeps. Only axial passage through the portal switches layers.
+ * Moving across the top of a closed roof never drops the actor through it.
+ * A shoulder margin prevents contact with the tapered sides and rubble. */
+export function galleryMove(g:Gallery,x:number,z:number,nextX:number,nextZ:number,underground:boolean){
+  const a=gallerySample(g,x,z,underground);
+  const b=gallerySample(g,nextX,nextZ,a.open||a.underground);
+  const inside=a.open||a.underground,enter=b.open||b.underground;
+  const lip=inside!==enter&&Math.max(a.d,b.d)>.91;
+  const wall=enter&&Math.abs(b.t)>GALLERY_WIDTH-WALL_MARGIN&&b.d>.91;
+  const back=b.underground&&b.d>galleryFront(g)-WALL_MARGIN;
+  const allowed=!(lip||wall||back);
+  const at=allowed?b:a;
+  return {allowed,underground:at.underground,floor:at.floor,ceiling:at.ceiling};
+}

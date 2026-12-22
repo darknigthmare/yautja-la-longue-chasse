@@ -189,7 +189,7 @@ test('effet borné : seules les emprises des lieux touchés changent, les ancres
 
 /** Résultat figé de l’audit et de l’effet mesuré (20 décembre 2026). */
 const EXPECTED = {
-  acces: {'aucun': 3, 'escalade': 41, 'saut': 6, 'à pied': 11}, // lot AN : 5 → 3, 39 → 41 (volées de `em-tours` et `hl-phare`)
+  acces: {'escalade': 44, 'saut': 6, 'à pied': 11}, // lot AN : 5 → 3, 39 → 41 (volées de `em-tours` et `hl-phare`) ; lot AS : 3 → 0, 41 → 44 (zones 2.2, 6.6, 10.5)
   traversees: {'total': 49, 'surUneZone': 22, 'relie': {'à pied': 12, 'escalade': 11, 'saut': 1, 'nage': 3}},
   extraction: {'total': 38, 'acces': {'à pied': 37, 'saut': 1}, 'sansSol': []},
   tuiles: {'PE.1': 64, 'CE.1': 196, 'GR.1': 347, 'BR.1': 704, '5.3': 133, '11.1': 40, '3.3': 45, '13.1': 27} /* lot AN : 3.3 passe de 43 à 45 (proue en ogive, `rules.hull.bowCurve`) */,

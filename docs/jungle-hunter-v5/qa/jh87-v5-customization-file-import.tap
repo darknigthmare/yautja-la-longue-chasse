@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: V146 piece colours are normalised per zone the piece really has
+ok 1 - V146 piece colours are normalised per zone the piece really has
+  ---
+  duration_ms: 1701.918643
+  type: 'test'
+  ...
+# Subtest: V146 a piece colour replaces its channel colour for that layer only
+ok 2 - V146 a piece colour replaces its channel colour for that layer only
+  ---
+  duration_ms: 0.591821
+  type: 'test'
+  ...
+# Subtest: V146 zone recolouring keeps volumes: 50 % grey takes exactly the chosen colour
+ok 3 - V146 zone recolouring keeps volumes: 50 % grey takes exactly the chosen colour
+  ---
+  duration_ms: 0.761296
+  type: 'test'
+  ...
+# Subtest: V146 multiplayer readability lifts near-black colours, team outline is fixed
+ok 4 - V146 multiplayer readability lifts near-black colours, team outline is fixed
+  ---
+  duration_ms: 0.436627
+  type: 'test'
+  ...
+# Subtest: V146 biome camouflage only counts in solo and coop, capped at 10 %
+ok 5 - V146 biome camouflage only counts in solo and coop, capped at 10 %
+  ---
+  duration_ms: 0.782869
+  type: 'test'
+  ...
+# Subtest: V146 outfits: ten slots, one per mode, delete clears the mode
+ok 6 - V146 outfits: ten slots, one per mode, delete clears the mode
+  ---
+  duration_ms: 1.472186
+  type: 'test'
+  ...
+# Subtest: V146 share codes round-trip and never grant unearned marks
+ok 7 - V146 share codes round-trip and never grant unearned marks
+  ---
+  duration_ms: 0.857421
+  type: 'test'
+  ...
+# Subtest: V146 cosmetics are earned by play and stay earned
+ok 8 - V146 cosmetics are earned by play and stay earned
+  ---
+  duration_ms: 0.827966
+  type: 'test'
+  ...
+# Subtest: V146 wear: mission wear from damage, heavy hits crack pieces until a paid repair
+ok 9 - V146 wear: mission wear from damage, heavy hits crack pieces until a paid repair
+  ---
+  duration_ms: 0.589928
+  type: 'test'
+  ...
+# Subtest: V146 clan palette gives each NPC a small, stable variation
+ok 10 - V146 clan palette gives each NPC a small, stable variation
+  ---
+  duration_ms: 0.787516
+  type: 'test'
+  ...
+# Subtest: V146 save: appearance fields survive, preset becomes custom, mission wear and marks are recorded
+ok 11 - V146 save: appearance fields survive, preset becomes custom, mission wear and marks are recorded
+  ---
+  duration_ms: 15.667525
+  type: 'test'
+  ...
+# Subtest: V146 renderers and campaign use the per-piece contract
+ok 12 - V146 renderers and campaign use the per-piece contract
+  ---
+  duration_ms: 16.541481
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1931.888977

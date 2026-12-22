@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "scope": "read-only import reachability using TypeScript module resolver, no program or typechecker",
+  "roots": [
+    "app/game/GameClient.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/HomeworldModularHunter.tsx",
+    "app/game/homeworldTraversalAvatarV246.ts",
+    "app/game/hunterAppearanceFitV5.ts",
+    "app/dev/jungle-hunter/lab.tsx"
+  ],
+  "filesVisited": 2286,
+  "outsideRoots": [
+    {
+      "file": "public/game/amengi-v1/production-v2/manifest.json",
+      "importers": [
+        "app/game/systems/reserveCaptureAmengiSourcesV2.ts",
+        "app/game/systems/amengiNativeHuntV1.ts"
+      ]
+    },
+    {
+      "file": "public/game/amengi-v1/runtime/manifest.json",
+      "importers": [
+        "app/game/systems/reserveCaptureAmengiSourcesV2.ts",
+        "app/game/systems/amengiNativeHuntV1.ts"
+      ]
+    },
+    {
+      "file": "public/game/assets/v15/trophies/manifest.json",
+      "importers": [
+        "app/game/trophyVisualRegistry.ts"
+      ]
+    },
+    {
+      "file": "public/game/companions/actors-v1/manifest.json",
+      "importers": [
+        "app/game/systems/houndKennelV147.ts"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "app/game/enemyTrophyGameplayV18.ts",
+      "import": "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+    },
+    {
+      "file": "app/game/enemyTrophyVisualRegistry.ts",
+      "import": "../../public/game/assets/v17/enemy-trophies/manifest.json"
+    },
+    {
+      "file": "app/game/ClanShipInterior.tsx",
+      "import": "../../public/game/clan-ship/props/manifest.json"
+    },
+    {
+      "file": "app/game/franchiseTrophyRegistry.ts",
+      "import": "../../public/game/assets/v16/franchise-trophies/manifest.json"
+    },
+    {
+      "file": "app/game/PitMasksBrokenPrologue.tsx",
+      "import": "../../content/the-pit/les-masques-brises/art-index.v1.json"
+    },
+    {
+      "file": "app/game/PitMasksBrokenLesson.tsx",
+      "import": "../../content/the-pit/les-masques-brises/poses.v209.json"
+    },
+    {
+      "file": "app/game/hunterKitRegistry.ts",
+      "import": "../../public/game/assets/v14/hunter-kit/manifest.json"
+    }
+  ],
+  "configErrors": [],
+  "ciCoverage": [
+    {
+      "file": "content/the-pit/les-masques-brises/art-index.v1.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": false
+    },
+    {
+      "file": "content/the-pit/les-masques-brises/poses.v209.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": false
+    },
+    {
+      "file": "public/game/amengi-v1/production-v2/manifest.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": true
+    },
+    {
+      "file": "public/game/amengi-v1/runtime/manifest.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": true
+    },
+    {
+      "file": "public/game/assets/v14/hunter-kit/manifest.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": false
+    },
+    {
+      "file": "public/game/assets/v15/trophies/manifest.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": true
+    },
+    {
+      "file": "public/game/assets/v16/franchise-trophies/manifest.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": false
+    },
+    {
+      "file": "public/game/assets/v17/enemy-trophies/manifest.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": false
+    },
+    {
+      "file": "public/game/assets/v18/enemy-trophy-gameplay/manifest.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": false
+    },
+    {
+      "file": "public/game/clan-ship/props/manifest.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": false
+    },
+    {
+      "file": "public/game/companions/actors-v1/manifest.json",
+      "trackedAtV5": true,
+      "explicitlyCheckedOutByCI": true,
+      "availableLocally": true
+    }
+  ],
+  "noScriptsDependencyFound": true
+}

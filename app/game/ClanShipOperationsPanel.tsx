@@ -1,6 +1,8 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useMemo, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { SaveGame } from './types';
 import type { ClanShipRoomId } from './systems/clanShipDocking';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
@@ -80,6 +82,7 @@ const CREW_DIALOGUE_CONTEXTS: Record<ClanShipCrewDialogueContext, string> = {
 /** Controlled campaign terminal. Only the parent can acknowledge a durable
  * command; closing, tabbing or looking at a card never grants progression. */
 export default function ClanShipOperationsPanel({ state, save, roomId, suspended, crewFocus, temporarySession = false, elderWorkshop, onAction, onHullProject, onClose, onNavigate, onClanWar, onSpaceBoarding }: Props) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const projectAvailable = !!onHullProject && !temporarySession && canReviewClanHullProject(save);
   const rootRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -218,7 +221,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
       allowedOrders={collective?.role === 'field' ? CLAN_SHIP_COLLECTIVE_FIELD_ORDERS : undefined}
       pilot={activeContract ? { seed: spaceBattleSeedFromTextV1(`${state.ownerCreatedAt}:${activeContract.id}:${state.revision}`), encounterId: activeContract.id } : undefined}
       onPilotingChange={setPiloting} onBoarding={onSpaceBoarding}
-      boardingHunter={{ loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
+      boardingHunter={{ loadout: save.loadout, inventory: save.inventory, appearance: wornAppearance, difficulty: save.settings.difficultyId,
         controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
         reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake, highContrastVision: save.settings.highContrastVision }}
       onCommand={command => act({ type: 'space-command', command, expectedRevision: state.revision })} />

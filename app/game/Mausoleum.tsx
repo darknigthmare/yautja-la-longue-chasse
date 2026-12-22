@@ -1,4 +1,6 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 /* eslint-disable @next/next/no-img-element -- unchanged public game bitmaps */
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import type { SaveGame } from "./types";
@@ -115,6 +117,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
   onProgress?(progress: MausoleumProgress): boolean; onExit(): void;
   onSound?(id: "select" | "mask-on" | "mask-off" | "scan"): void;
 }) {
+  const wornAppearance = useMemo(() => save ? resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance : undefined, [save]);
   const access = mausoleumAccess(save), progress = save?.homeworld.mausoleum ?? defaultMausoleumProgress();
   const [arrival] = useState(() => mausoleumReturnPosition(progress, save?.createdAt, source, access));
   const [gallery, setGallery] = useState(arrival?.gallery ?? "first"), [page, setPage] = useState(arrival?.page ?? 0);
@@ -520,7 +523,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
         onClick={() => approach(MAUSOLEUM_CABINET_X)}>
         <span aria-hidden="true" className={styles.drawers} /><span>Casier</span>
       </button>}
-      <span className={styles.actorAnchor} style={{ left: `${x / 9}%` }} data-mausoleum-actor><HomeworldModularHunter morphId={save?.appearance.bodyMorphId ?? "classic"} dreadStyleId={save?.appearance.dreadStyleId ?? "classic"} appearance={save?.appearance} className={styles.hunterBody} /></span>
+      <span className={styles.actorAnchor} style={{ left: `${x / 9}%` }} data-mausoleum-actor><HomeworldModularHunter morphId={wornAppearance?.bodyMorphId ?? "classic"} dreadStyleId={wornAppearance?.dreadStyleId ?? "classic"} appearance={wornAppearance} className={styles.hunterBody} /></span>
       <div className={styles.prompt}>{lineageGallery
         ? inquiry && nearLineage ? <button type="button" data-lineage-interact onClick={openLineage}>{interactLabel} · {inquiry.title}</button>
           : <p>{inquiry ? `Approche le poste de ta quête · ${inquiry.place}`

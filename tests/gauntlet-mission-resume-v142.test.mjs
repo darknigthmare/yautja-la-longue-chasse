@@ -35,6 +35,7 @@ const {companionDeathResumeAllowedV4}=qa.load("app/game/systems/companionDeathCa
 const {expeditionCrewMatchesCabins}=qa.load("app/game/systems/companionResidence.ts");
 const {emptyCustomizationV146,outfitForModeV146}=qa.load("app/game/systems/hunterCustomizationV146.ts");
 const {inspectPlayerProstheticsV1}=qa.load("app/game/systems/playerProstheticsV1.ts");
+const {captureHunterAppearanceForDepartureV3,resolveHunterPresentationV3}=qa.load("app/game/systems/hunterAppearanceIdentityV3.ts");
 const {isShipId}=qa.load("app/game/shipCatalogue.ts");
 const {
   defaultSave,exportSave,parseSaveImport,normalizeSave,normalizeHunterAppearanceV146,RANK_THRESHOLDS,
@@ -187,7 +188,7 @@ test("Arrival handoff and first-mount recovery retain the captured gauntlet afte
     apprenticeTrialIntentForResumeV5,inspectApprenticeTrialIntentV5,
     companionDeathResumeAllowedV4,expeditionCrewMatchesCabins,
     emptyCustomizationV146,outfitForModeV146,normalizeHunterAppearanceV146,
-    inspectPlayerProstheticsV1,
+    inspectPlayerProstheticsV1,captureHunterAppearanceForDepartureV3,resolveHunterPresentationV3,
     setHuntResumePayload(value){environment.huntResumePayload=value;},
     setHuntRuntimeSave(value){environment.huntRuntimeSave=value;},
     setPendingHuntResult(){},setLastResult(){},setLastRewardSummary(){},setSelectedMission(){},

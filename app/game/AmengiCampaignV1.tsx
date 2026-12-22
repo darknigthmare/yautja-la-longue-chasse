@@ -1,4 +1,6 @@
 "use client";
+import { resolveHunterPresentationV3 } from './systems/hunterAppearanceIdentityV3';
+import { normalizeHunterAppearanceV146 } from './save';
 import Image from 'next/image';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import styles from './AmengiCampaignV1.module.css';
@@ -50,6 +52,12 @@ interface Sortie {
  * Only the terminal Canvas report can acknowledge a mission. The journal and
  * briefing have no "complete objective" or synthetic-success command. */
 export default function AmengiCampaignV1(props: AmengiCampaignV1Props) {
+  // Present-day sorties take the worn campaign look; ancestral kits remain
+  // owned by amengiPlayerKitV1 and never copy this appearance into history.
+  const wornKit = useMemo(() => ({
+    appearance: resolveHunterPresentationV3(props.save, 'campaign', normalizeHunterAppearanceV146).appearance,
+    loadout: props.save.loadout, inventory: props.save.inventory,
+  }), [props.save]);
   const progress = normalizeAmengiCampaignProgressV1(props.save.amengiCampaignV1, props.save.createdAt);
   const briefing = useRef<HTMLElement>(null);
   const [era, setEra] = useState<AmengiCampaignEraV1>(() => progress?.activeRun
@@ -102,7 +110,7 @@ export default function AmengiCampaignV1(props: AmengiCampaignV1Props) {
       if (!accepted) { setNotice('Le départ attend sa sauvegarde. Réessaie pour prendre la piste.'); return; }
     }
     settled.current = false; setResult(null); setNotice('');
-    setSortie({ runId, missionKey: key, kit: amengiPlayerKitV1(props.save, key),
+    setSortie({ runId, missionKey: key, kit: amengiPlayerKitV1(wornKit, key),
       medical: amengiPlayerMedicalConfigurationV1(props.save, key), encounterRun: progress?.records[key]?.attempts ?? 0,
       settings: structuredClone(props.save.settings) });
     setSelectedId(key); setEra(entry.era); setPhase('hunt');
@@ -162,7 +170,7 @@ export default function AmengiCampaignV1(props: AmengiCampaignV1Props) {
   const lastReport = progress?.receipts.slice().reverse().find(r => r.missionKey === selectedId)?.report;
   const completed = completedIds.has(selectedId);
   const active = progress?.activeRun;
-  const selectedKit = available ? amengiPlayerKitV1(props.save, selectedId) : null;
+  const selectedKit = available ? amengiPlayerKitV1(wornKit, selectedId) : null;
   const lastReturn = progress?.receipts.at(-1);
   return <section className={styles.shell} data-amengi-campaign="journal" data-amengi-completed={progress?.completedMissionIds.length ?? 0}>
     <header className={styles.header}>
