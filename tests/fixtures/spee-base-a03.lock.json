@@ -1,0 +1,105 @@
+{
+  "base_sha": "12c352a9cbdfd5dd89429d3df9f97200d11ca1ba",
+  "producer_blobs": {
+    "scripts/export.mjs": "26cd294ad23afea357f299b81ed637e19731c2e5",
+    "scripts/validate.mjs": "3234c5d96e7ed6ea149733f7ff3fc170ce9cb8c9",
+    "scripts/lib.mjs": "0072884c7cc86ff6b2e88641641b86b2b2c08270",
+    "src/index.mjs": "b29dea3ef17e35f11c00a817c8f3dac11f50c418"
+  },
+  "schema": "yautja-base/snapshot-v1",
+  "version": "0.1.0",
+  "as_of": "2026-11-06",
+  "options": {
+    "consumer": "yautja-la-longue-chasse",
+    "include_fan": false,
+    "verified_only": false
+  },
+  "dataset_sha256": "e99d69dde4ccca5e564392160503160c3c7a95f21110c750613f322b35181f35",
+  "file": {
+    "path": "exports/consumers/yautja-la-longue-chasse.v1.json",
+    "bytes": 1359520,
+    "sha256": "67f4dfe79dc00ba613f77ec9fdfe3a3a0c9c795344f08800dcaef3cfd6f6563c"
+  },
+  "source_ids_without_publisher": [
+    "src-secondary-avpc-novel-hunters",
+    "src-secondary-avpc-incursion",
+    "src-secondary-avpc-armageddon",
+    "src-neca-clan-leader-official",
+    "src-toyark-clan-leader-bio",
+    "src-collectibles-ambush",
+    "src-avpc-marvel-hunters",
+    "src-avpc-bear-skull",
+    "src-avpc-comic-hunters"
+  ],
+  "collection": "long-hunters",
+  "expectations": [
+    {
+      "local_id": "temple-guard",
+      "status": "unmapped",
+      "candidates": [],
+      "relations": []
+    },
+    {
+      "local_id": "jungle-hunter",
+      "status": "unique",
+      "candidates": [
+        {
+          "id": "yautja-film-jungle-hunter",
+          "verification": "partial",
+          "origin": "licensed",
+          "continuity": "Predator",
+          "work_ids": ["work-film-predator-1987"],
+          "source_ids": ["src-film-p87", "src-toy-hot-toys-9136652", "src-toy-hot-toys-9136652-deluxe-preview", "src-toy-prime1-jungle-hunter-1", "src-toy-prime1-jungle-hunter-2", "src-toy-prime1-jungle-hunter-3"],
+          "binding_id": "binding-676eb4a2ec03cc0b",
+          "source": {"repository": "darknigthmare/yautja-la-longue-chasse", "path": "app/game/hunterLore.ts", "commit": "23b48e127e8d058da110f391c7ac3a4b9ef17aad"}
+        }
+      ],
+      "relations": [
+        {
+          "id": "relation-5a5a6ccecec05a9e",
+          "from_id": "yautja-game-phg-class-jungle-hunter-87",
+          "to_id": "yautja-film-jungle-hunter",
+          "relationship": "game_variant_of",
+          "verification": "partial",
+          "source_ids": ["src-game-phg-225", "src-film-p87"]
+        }
+      ]
+    },
+    {
+      "local_id": "broken-tusk",
+      "status": "ambiguous",
+      "candidates": [
+        {
+          "id": "yautja-print-broken-tusk",
+          "verification": "verified",
+          "origin": "licensed",
+          "continuity": "avp_dark_horse",
+          "work_ids": ["work-print-avp-original"],
+          "source_ids": ["src-print-neca18", "src-project-long-biomask-editions-index", "src-toy-hot-toys-914875", "src-toy-hot-toys-9148751", "src-toy-neca-series18-2", "src-toy-neca-series18-3"],
+          "binding_id": "binding-044c44d9082b7dad",
+          "source": {"repository": "darknigthmare/yautja-la-longue-chasse", "path": "app/game/hunterLore.ts", "commit": "23b48e127e8d058da110f391c7ac3a4b9ef17aad"}
+        },
+        {
+          "id": "yautja-print-dachande",
+          "verification": "partial",
+          "origin": "licensed",
+          "continuity": "avp_novels_machiko",
+          "work_ids": ["work-print-prey-novel"],
+          "source_ids": ["src-print-prey-story", "src-project-long-biomask-editions-index"],
+          "binding_id": "binding-94cf10e460599710",
+          "source": {"repository": "darknigthmare/yautja-la-longue-chasse", "path": "app/game/hunterLore.ts", "commit": "23b48e127e8d058da110f391c7ac3a4b9ef17aad"}
+        }
+      ],
+      "relations": [
+        {
+          "id": "relation-81a4581370fdd33d",
+          "from_id": "yautja-print-dachande",
+          "to_id": "yautja-print-broken-tusk",
+          "relationship": "adaptation_counterpart",
+          "verification": "partial",
+          "source_ids": ["src-print-prey-story", "src-print-neca18"]
+        }
+      ]
+    }
+  ]
+}
