@@ -10882,16 +10882,18 @@ function renderGame(
         context.clip("evenodd");
       }
       drawHuntCustomWaterV1(context, surface, state.customLevel.terrain?.waters?.find((water) =>
-        `${water.id}--water` === surface.id)?.depth ?? 44, state.world.floorY, state.elapsed, reducedMotion);
+        `${water.id}--water` === surface.id)?.depth ?? 44, state.world.floorY, state.elapsed, reducedMotion, undefined, { left: cameraX, right: cameraX + VIEW_WIDTH });
       context.restore();
     } else if (state.customLevel) {
       // Hosted terrain: an opaque ground seam of the surface material, not a translucent band.
       context.fillStyle = surfaceColor(surface.material);
       context.fillRect(surface.x, surface.y + surface.height - 5, surface.width, 5);
+    } else if (surface.material === "water") {
+      // The same water as the hosted strips, inside the band the mission gives it.
+      drawHuntCustomWaterV1(context, surface, surface.height, surface.y + 6, state.elapsed, reducedMotion, 0.7, { left: cameraX, right: cameraX + VIEW_WIDTH });
     } else {
       context.save();
-      context.globalAlpha =
-        surface.material === "water" ? 0.7 : 0.5;
+      context.globalAlpha = 0.5;
       context.fillStyle = surfaceColor(surface.material);
       context.fillRect(surface.x, surface.y, surface.width, surface.height);
       context.restore();
