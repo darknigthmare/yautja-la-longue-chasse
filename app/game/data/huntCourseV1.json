@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "maxStepSeconds": 0.1,
+  "course": {
+    "swamp-hydra": {
+      "depths": { "low": 0, "mid": 52, "high": 96 },
+      "cycle": [
+        { "level": "low", "holdSeconds": 16 },
+        { "level": "mid", "holdSeconds": 10 },
+        { "level": "high", "holdSeconds": 12 },
+        { "level": "mid", "holdSeconds": 10 }
+      ],
+      "shiftSeconds": 4,
+      "warnSeconds": 2,
+      "channels": [
+        { "id": "tide-channel-west", "x": 3075, "width": 570 },
+        { "id": "tide-channel-east", "x": 5700, "width": 420 }
+      ],
+      "arena": { "id": "tide-arena", "x": 6120, "width": 1620, "risePerSecond": 14, "phaseLevels": ["low", "low", "mid", "high"] },
+      "maxSlow": 0.42,
+      "text": {
+        "low": "La marée se retire : les chenaux se rouvrent.",
+        "mid": "La marée change : surveille les plateformes basses.",
+        "high": "Marée haute : prends les couronnes de racines."
+      }
+    },
+    "desert-sandmaw": {
+      "xMin": 700, "xMax": 5900,
+      "runSpeed": 150,
+      "fillPerSecond": 0.16, "drainPerSecond": 0.4,
+      "warnAt": 0.6,
+      "afterCollapse": 0,
+      "warnSeconds": 1.2, "activeSeconds": 0.5,
+      "width": 260, "height": 90,
+      "damage": 14,
+      "text": {
+        "warn": "La silice chante sous tes pas : fais une pause, ou gagne la pierre.",
+        "collapse": "Le sable cède là où il t’a entendu !"
+      }
+    },
+    "ocean-leviathan": {
+      "xMin": 300, "xMax": 5950,
+      "intervalSeconds": [20, 15, 11],
+      "warnSeconds": 1.6,
+      "lead": 780, "travel": 1700, "speed": 560,
+      "width": 120, "height": 72,
+      "damage": 11, "push": 420,
+      "text": {
+        "warn": "Une lame se lève au large : quitte le récif bas.",
+        "stage": ["", "Le récif s’agite : les lames se rapprochent.", "L’œil de la tempête se ferme : les lames se suivent."]
+      }
+    },
+    "fungal-hivemind": {
+      "sectorWidth": 1400,
+      "xMin": 1400, "xMax": 5950,
+      "minimumDwellSeconds": 2.5,
+      "canopyHeight": 130,
+      "risk": { "x": 4620, "width": 1260 },
+      "remembered": 3,
+      "warnSeconds": 1.8, "activeSeconds": 7,
+      "width": 620, "groundHeight": 84,
+      "canopyTop": 220, "canopyBottom": 500,
+      "damagePerSecond": 7, "slow": 0.72,
+      "text": {
+        "ground": "La forêt a retenu ta route : le tapis fleurit. Prends les tours.",
+        "canopy": "La forêt a retenu ta route : les tours fleurissent. Repasse au sol.",
+        "risk": "La forêt a retenu ta route : le bassin fleurit. Prends les tours."
+      }
+    },
+    "ruins-ancient-guardian": {
+      "stelae": {
+        "trace-1": { "hazard": "gravity-pulse", "text": "Stèle lue : les impulsions gravitationnelles se taisent." },
+        "trace-2": { "hazard": "nanite-field", "text": "Stèle lue : les nanites retombent en poussière." },
+        "trace-3": { "hazard": "laser-grid", "text": "Stèle lue : la grille photonique s’éteint." }
+      }
+    }
+  },
+  "boss": {
+    "swamp-hydra": {
+      "ambush": { "stillSpeed": 24, "stillSeconds": 3, "warnSeconds": 0.5, "activeSeconds": 0.35, "width": 230, "height": 150, "damage": 24, "cooldownSeconds": 9 },
+      "bile": { "attackId": "hydra-spit", "warnSeconds": 0.6, "activeSeconds": 4, "width": 170, "height": 30, "damagePerSecond": 8, "maximum": 2 },
+      "text": { "ambush": "Les remous se referment sous toi : bouge !" }
+    },
+    "desert-sandmaw": {
+      "ridge": { "runSpeed": 150, "speed": 172, "maximumSeconds": 4.5, "arriveDistance": 14, "warnSeconds": 0.8, "activeSeconds": 0.35, "width": 250, "height": 130, "damage": 26, "cooldownSeconds": 13, "minimumDistance": 240 },
+      "text": {
+        "ridge": "Une crête file sous le sable vers ta dernière vibration.",
+        "erupt": "Le sable se gonfle : elle va percer !"
+      }
+    },
+    "ocean-leviathan": {
+      "leap": { "attackId": "leviathan-breach", "pits": [0.14, 0.86], "warnSeconds": 0.45, "flightSeconds": 0.9, "activeSeconds": 0.2, "lift": 230, "width": 300, "height": 120, "damage": 30 },
+      "lightning": { "attackId": "leviathan-sonar", "phase": 3, "warnSeconds": 1.2, "activeSeconds": 0.3, "height": 130, "damage": 22 },
+      "text": {
+        "leap": "Une ombre couvre la fosse : il va retomber !",
+        "lightning": "Le sonar charge le métal : quitte la passerelle !"
+      }
+    },
+    "fungal-hivemind": {
+      "bloom": { "warnSeconds": 1.2, "activeSeconds": 3.5, "height": 110, "damagePerSecond": 10, "cooldownSeconds": 5, "maximum": 2 },
+      "veil": { "phase": 3, "clearSeconds": 7, "rampSeconds": 1, "holdSeconds": 4, "opacity": 0.72 },
+      "text": {
+        "bloom": "Le Cœur reconnaît cet appui : il va fleurir.",
+        "veil": "Floraison terminale : le voile se referme."
+      }
+    },
+    "ruins-ancient-guardian": {
+      "counter": { "strikes": 3, "seconds": 10, "damageMultiplier": 0.6 },
+      "echo": { "phase": 2, "cooldownSeconds": 9, "warnSeconds": 1.1, "activeSeconds": 0.25, "width": 560, "height": 84, "damage": 22 },
+      "text": {
+        "counter": "Le Gardien a lu cette arme : change-en, elle perd 40 % pendant 10 s.",
+        "clear": "Le Gardien oublie l’arme étudiée.",
+        "echo": "Le Gardien rejoue ta hauteur : change de niveau !"
+      }
+    }
+  }
+}
