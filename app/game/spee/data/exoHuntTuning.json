@@ -1,0 +1,104 @@
+{
+  "clock": { "hz": 40, "unitsPerSecond": 3600000, "maxSeconds": 60 },
+  "limits": {
+    "worlds": 128, "takes": 512, "saveChars": 360000, "tracks": 80,
+    "minJd": 2300000, "maxJd": 100000000, "habitatCounter": 1000000000000
+  },
+  "hunter": {
+    "health": 100, "rescueHealth": 55, "stamina": 100, "staminaPerSecond": 21,
+    "restTicks": 13, "kits": 3, "initialKits": 2, "heal": 44, "healTicks": 68,
+    "dodgeCost": 26, "dodgeTicks": 14, "dodgeCooldown": 35
+  },
+  "mask": {
+    "charge": 100, "chargePerSecond": 4, "rechargeDelay": 60,
+    "cloakPerSecond": 3, "revealTicks": 48
+  },
+  "blade": {
+    "startup": 7, "active": 5, "recovery": 15, "cost": 15,
+    "damage": 32, "range": 3, "halfArcDeg": 54, "noise": 10
+  },
+  "plasma": {
+    "charge": 32, "damage": 48, "range": 58, "halfArcDeg": 4,
+    "cooldown": 39, "noise": 54
+  },
+  "aim": {
+    "eyeM": 1.8, "targetM": 1.1, "toleranceM": 0.85, "rayStepM": 1,
+    "shipRadius": 6, "weakHalfArcDeg": 34, "weakFactor": 1.5
+  },
+  "sense": {
+    "visionM": 31, "grazerM": 14, "cloakFactor": 0.06, "windM": 23,
+    "footstepFactor": 2.4, "drillM": 52, "memoryTicks": 112,
+    "homeM": 245, "stridePerM": 3.4
+  },
+  "wound": {
+    "flightBelow": 0.28, "retreatTicks": 42, "flightMps": 5,
+    "limpMps": 3.8, "markTicks": 16, "fadeTicks": 800, "bleedTicks": 400
+  },
+  "predators": {
+    "stalker": {
+      "orbitM": 5, "closeMps": 5.4, "circleMps": 3.2, "circleTicks": 53,
+      "tellTicks": 29, "chargeMps": 12, "chargeTicks": 32,
+      "reachM": 1.85, "damage": 27, "recoverTicks": 48
+    },
+    "alpha": {
+      "orbitM": 6.4, "closeMps": 6.6, "circleMps": 3.8, "circleTicks": 42,
+      "tellTicks": 23, "chargeMps": 16, "chargeTicks": 30,
+      "reachM": 2.3, "damage": 42, "recoverTicks": 40
+    },
+    "orbitSlackM": 1.1, "turnGain": 2.1, "circleJitterTicks": 15
+  },
+  "bestiary": {
+    "alphaShare": 0.34, "runnerShare": 0.43, "femaleShare": 0.5,
+    "gestationShare": 0.16, "nursingRest": 93, "exhausted": 0.14,
+    "healthSpread": 0.13, "valueSpread": 0.18, "thermalSpreadK": 4,
+    "starts": ["Aï", "Dra", "Eï", "Fa", "Hé", "Ilo", "Kaï", "Lyo", "Ma", "Né", "Oru", "Pé", "Sa", "Tsi", "Va", "Zou"],
+    "links": ["ba", "co", "di", "fa", "gé", "ha", "ki", "lé", "ma", "né", "po", "rai", "so", "té", "vi", "zo"],
+    "weakSpots": {
+      "front": "Plastron fendu · viser de face",
+      "flank": "Jointure des côtes · frapper de flanc",
+      "back": "Écailles souples de la nuque · viser de dos"
+    },
+    "biomes": {
+      "jungle": { "food": "frondes de la canopée", "contrastK": 3 },
+      "fungal": { "food": "mycéliums phosphorescents", "contrastK": 1 },
+      "ice": { "food": "lichens sous la glace", "contrastK": 13 },
+      "desert": { "food": "racines à eau", "contrastK": -6 },
+      "volcano": { "food": "mousses des fumerolles", "contrastK": -12 },
+      "swamp": { "food": "roseaux des vasières", "contrastK": 2 },
+      "ocean": { "food": "algues des hauts-fonds", "contrastK": 5 },
+      "ruins": { "food": "lichens des corniches", "contrastK": 6 },
+      "other": { "food": "pousses des fissures", "contrastK": 4 }
+    },
+    "species": {
+      "grazer": {
+        "ends": ["lou", "mé", "no", "ri"], "lengthCm": [125, 192],
+        "temper": "Paisible", "attack": "Aucune · se disperse à l’alerte",
+        "hp": 42, "value": 0, "heatK": 0, "flightMps": 4.4
+      },
+      "runner": {
+        "ends": ["lis", "rel", "ven", "sel"], "lengthCm": [153, 220],
+        "temper": "Farouche", "attack": "Aucune · fuit au galop",
+        "hp": 55, "value": 0, "heatK": 2, "flightMps": 6.1
+      },
+      "stalker": {
+        "ends": ["vek", "nir", "dor", "sin"], "lengthCm": [205, 276],
+        "temper": "Territorial", "attack": "Encerclement puis bond · esquiver au départ",
+        "hp": 118, "value": 14, "heatK": 5
+      },
+      "alpha": {
+        "ends": ["ran", "rok", "gan", "dar"], "lengthCm": [285, 376],
+        "temper": "Tenace", "attack": "Large cercle puis charge lourde · sortir de l’axe au signal",
+        "hp": 193, "value": 26, "heatK": 8
+      }
+    }
+  },
+  "survey": {
+    "range": 66, "halfArcDeg": 7, "first": 5, "complete": 30,
+    "chargePerPoint": 1, "coreDepth": 6, "coreRange": 6, "coreKits": 1
+  },
+  "trophy": {
+    "range": 2.5, "holdTicks": 96, "honorMax": 1000,
+    "bladeFactor": 1.25, "plasmaFactor": 0.7, "duelFactor": 1.4,
+    "stalkFactor": 1.2, "windowSeconds": 90, "chainAt": 4
+  }
+}
