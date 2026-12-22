@@ -1,7 +1,7 @@
 import * as T from 'three';
 import tuning from './data/exoHuntTuning.json';
-import {Panels} from './Panels';
 import {animateHunter} from './models';
+import {hold as close} from './yautjaHunter';
 import {decoyCase} from './ExoGadgetView';
 import {weaponModel, wristModel} from './ExoArsenalModels';
 import {armProfile, kitOf, newLoadout, type ArmsKit, type SwingStyle} from './exoArsenal';
@@ -11,7 +11,6 @@ import type {HuntScene} from './exoHuntSession';
 import type {ExoSurface} from './exoSurface';
 
 const {plasma, parry, hunter: body} = tuning;
-const steel = 0x617584, bronze = 0xbb8153, dark = 0x233440, hide = 0x6b6a45, spot = 0x37382a, claw = 0x1b1713;
 const red = 0xff4a35, mint = 0x89efdc;
 const SPARKS = 140;
 const {smoothstep, lerp} = T.MathUtils;
@@ -66,55 +65,13 @@ function crescent() {
   return mesh;
 }
 
-type Ring = [z: number, x: number, y: number, rx: number, ry: number];
-/** Round limb with continuous normals; flat facets would fill the view this close. */
-function limb(rings: Ring[], sides = 18) {
-  const curve = new T.CatmullRomCurve3(rings.map(([z, x, y]) => new T.Vector3(x, y, z)), false, 'catmullrom', .3);
-  const girth = new T.CatmullRomCurve3(rings.map(([, , , rx, ry]) => new T.Vector3(rx, ry, 0)), false, 'catmullrom', .3);
-  const steps = (rings.length - 1) * 4, at: number[] = [], index: number[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const c = curve.getPoint(i / steps), r = girth.getPoint(i / steps);
-    for (let k = 0; k <= sides; k++) {
-      const a = k / sides * Math.PI * 2;
-      at.push(c.x + Math.cos(a) * r.x, c.y + Math.sin(a) * r.y, c.z);
-      if (i < steps && k < sides) {
-        const p = i * (sides + 1) + k, q = p + sides + 1;
-        index.push(p, p + 1, q + 1, p, q + 1, q);
-      }
-    }
-  }
-  const geo = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(at, 3));
-  geo.setIndex(index); geo.computeVertexNormals();
-  return geo;
-}
-
-/** Right or left forearm seen from the mask: mottled skin, gauntlet, knuckles and claws. */
-function forearm(side: number) {
-  const p = new Panels();
-  p.add(limb([[-.17, 0, 0, .042, .02], [-.12, 0, .003, .05, .029], [-.05, 0, .002, .045, .033], [0, 0, 0, .035, .031], [.12, 0, -.004, .043, .04],
-    [.34, 0, -.02, .061, .057], [.62, 0, -.045, .073, .068], [.8, 0, -.06, .077, .072]]), hide, 0, 0, 0);
-  // Scales gather on the back of the hand and the outer forearm.
-  for (let i = 0; i < 26; i++) {
-    const z = i < 8 ? -.14 + i * .017 : .37 + (i - 8) * .024, a = Math.PI * (.28 + .44 * (i * .618 % 1)), r = i < 8 ? .03 : .064;
-    const scale = new T.SphereGeometry(1, 7, 5).scale(.009 + .005 * (i % 3), .004, .012);
-    p.add(scale, i % 3 ? spot : 0x8b8455, Math.cos(a) * r * (i < 8 ? 1.4 : 1.05), Math.sin(a) * r * (i < 8 ? .9 : 1) - (i < 8 ? 0 : (z - .3) * .1), z);
-  }
-  p.add(limb([[.035, 0, .002, .047, .041], [.05, 0, .003, .055, .049], [.17, 0, 0, .063, .058], [.3, 0, -.012, .072, .067], [.325, 0, -.014, .066, .06]]), dark, 0, 0, 0);
-  for (const [z, r] of [[.05, .056], [.31, .073]]) p.add(new T.TorusGeometry(r, .0065, 8, 28), bronze, 0, -.004, z);
-  // Raised dorsal plate, bevelled, with the wrist read-out.
-  p.shell(steel, [[.068, 0, .05, .026, .009], [.085, 0, .055, .036, .017], [.26, 0, .058, .043, .019], [.29, 0, .053, .03, .01]]);
-  p.box(0x12100f, 0, .076, .17, .05, .004, .11);
-  for (let i = 0; i < 4; i++) p.box(i === 1 ? 0xffa35a : red, 0, .0785, .134 + i * .024, .034 - (i * 7 % 3) * .007, .002, .009, true);
-  for (let i = 0; i < 3; i++) p.beam(bronze, [side * .05, .025, .09 + i * .07], [side * .066, -.018, .12 + i * .07], .008);
-  for (let i = 0; i < 4; i++) {
-    const x = (i - 1.5) * .0245, long = i === 1 || i === 2 ? 1.08 : .96;
-    p.add(limb([[-.15, x, .003, .0125, .0125], [-.19 * long, x * 1.08, .004, .0118, .0115], [-.222 * long, x * 1.1, -.012, .0125, .012]], 10), hide, 0, 0, 0);
-    p.add(limb([[-.224 * long, x * 1.1, -.012, .0115, .0115], [-.23 * long, x * 1.06, -.034, .0105, .012], [-.214 * long, x, -.054, .009, .009]], 10), hide, 0, 0, 0);
-    p.add(new T.ConeGeometry(.0068, .036, 7).rotateX(Math.PI * .82), claw, x, -.066, -.205 * long);
-  }
-  p.add(limb([[-.06, -side * .038, -.008, .016, .015], [-.11, -side * .055, -.022, .014, .014], [-.155, -side * .048, -.04, .0115, .011]], 10), hide, 0, 0, 0);
-  p.add(new T.ConeGeometry(.007, .034, 7).rotateX(-Math.PI * .56), claw, -side * .045, -.046, -.17);
-  return p.build('hunt-arm' + side, {roughness: .55, metalness: .12});
+/** The forearm of the hunter seen from the mask: the same hide, the same gauntlet, the same claws as the body.
+ * In the space of the arm the fingers point ahead and the wrist lies at the origin. */
+function forearm(hunter: T.Object3D, s: -1 | 1) {
+  const arm = new T.Group(), out = new T.Vector3(0, s, 0), up = new T.Vector3(0, 0, 1);
+  for (const c of hunter.getObjectByName('elbow' + s)!.children) if (c.userData.own) arm.add(c.clone(true));
+  arm.name = 'hunt-arm' + s; arm.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(out, up, new T.Vector3().crossVectors(out, up)));
+  arm.position.set(0, -.012, .3); return arm;
 }
 
 function reticle() {
@@ -175,8 +132,6 @@ export class ExoCombatView {
     new T.MeshBasicMaterial({color: 0xff8a6a, fog: false, transparent: true, depthWrite: false, depthTest: false, side: T.DoubleSide, blending: T.AdditiveBlending})));
 
   constructor() {
-    this.right.add(forearm(1));
-    this.left.add(forearm(-1));
     this.rig.add(this.right, this.left);
     this.sparks.count = 0; this.sparks.frustumCulled = false;
     this.root.add(this.rig, this.aim, this.launchers.root, this.sparks, this.arc);
@@ -205,9 +160,15 @@ export class ExoCombatView {
 
   /** The far body wears the same weapons as the near arm. */
   equip(hunter: T.Group) {
-    this.body = hunter;
+    this.body = hunter; this.dress(hunter);
     this.launchers.equip(hunter);
     this.mount();
+  }
+
+  /** The arms before the eye are those of the hunter: called again when another one takes the hunt over. */
+  dress(hunter: T.Group) {
+    for (const [arm, s] of [[this.right, 1], [this.left, -1]] as const) { arm.getObjectByName('hunt-arm' + s)?.removeFromParent(); arm.add(forearm(hunter, s)); }
+    this.rig.userData.cloaked = undefined;
   }
 
   /** Changes the weapons for good: the old ones leave the memory of the card. */
@@ -353,6 +314,9 @@ export class ExoCombatView {
     if (fist) { this.reach = 0; this.near.visible = this.far.visible = false; }
     this.held.model.visible = main.arm ? true : fist; this.farHeld.model.visible = main.arm ? !first : fist;
     this.slung.model.visible = !main.arm && !fist && !hunt.spear;
+    // A fist closes on what it holds.
+    const right = fist || !!gun && gun.arm === 'right', left = !!gun && (gun.arm === 'bow' || gun.w.mount === 'back') || fist && !!main.two && thrust;
+    close(hunter, 1, right); close(hunter, -1, left); close(this.rig, 1, right); close(this.rig, -1, left);
     const euler = turn(main.style, back, across, u, swing?.phase === 'active', first, this.euler);
     if (idle) euler.set(main.style === 'thrust' || main.style === 'spin' && !!main.two ? first ? .16 : 1.2 : main.style === 'lash' ? .3 : .9, 0, first ? -1 : 0, 'YXZ');
     if (!main.arm) { this.held.model.rotation.copy(euler); this.farHeld.model.rotation.copy(euler); }

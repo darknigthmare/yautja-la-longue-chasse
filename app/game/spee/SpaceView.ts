@@ -232,7 +232,7 @@ export class SpaceView {
     if(this.exo){this.exo.dispose();this.exo=undefined;}
     if(!log||!this.world.fit(dt))return;
     if(log.interior){
-      (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise));
+      (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise),this.world.hunterId);
       return;
     }
     if(this.interior){this.interior.dispose();this.interior=undefined;}

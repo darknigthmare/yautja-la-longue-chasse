@@ -6,41 +6,16 @@ import {CLASSIC_HULL,pilotEye} from './hull';
 import { Panels } from './models';
 import type { PlanetFrame } from './planetFrame';
 
-// A brushed finish bonded to the rigid joints. Fade its grooves below
-// pixel scale so they cannot strobe on the distant scout.
-function brushedMetal(material:T.MeshStandardMaterial) {
-  material.customProgramCacheKey=()=>'planet-scout-alloy';
-  material.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec3 alloyPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
-      #include <begin_vertex>
-      alloyPoint=position;
-    `);
-    shader.fragmentShader='varying vec3 alloyPoint;\n'+shader.fragmentShader
-      .replace('#include <color_fragment>',`
-        #include <color_fragment>
-        float cut=dot(alloyPoint,vec3(197.,689.,421.));
-        float finish=sin(cut+.34*sin(cut*1.72))*(1.-smoothstep(.42,2.9,fwidth(cut)));
-        float facet=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));
-        diffuseColor.rgb*=1.+.09*finish+.23*pow(clamp(facet,0.,1.),3.);
-      `).replace('#include <roughnessmap_fragment>',`
-        #include <roughnessmap_fragment>
-        roughnessFactor=clamp(roughnessFactor-.085*finish,.25,.78);
-      `);
-  };
-}
-
 // Alternate material for the existing articulated model. Keep the original
 // materials alive so switching vision never rebuilds or duplicates geometry.
 export class PlanetOptics {
   private readonly originals=new Map<T.Mesh,T.Material>();
+  private readonly roots:T.Group[];
   private readonly lens:T.ShaderMaterial;
   private active=false;
   constructor(actor:T.Group,wearer:boolean,borrowed?:T.Group) {
-    for(const root of borrowed?[actor,borrowed]:[actor])root.traverse(mesh=>{
-      if(!(mesh instanceof T.Mesh)||!mesh.geometry.hasAttribute('color'))return;
-      this.originals.set(mesh,mesh.material);
-      if(wearer&&mesh.material instanceof T.MeshStandardMaterial)brushedMetal(mesh.material);
-    });
+    this.roots=borrowed?[actor,borrowed]:[actor];
+    this.collect();
     this.lens=new T.ShaderMaterial({
       vertexColors:true,transparent:true,
       uniforms:{heat:{value:wearer?.87:.43},thermal:{value:false},cloak:{value:0},clock:{value:0}},
@@ -48,9 +23,16 @@ export class PlanetOptics {
         varying vec3 tint;
         varying float facing;
         varying vec3 view;
+        #include <common>
+        #include <skinning_pars_vertex>
         void main(){
-          view=(modelViewMatrix*vec4(position,1.)).xyz;
-          facing=clamp(dot(normalize(normalMatrix*normal),normalize(-view)),0.,1.);
+          #include <beginnormal_vertex>
+          #include <skinbase_vertex>
+          #include <skinnormal_vertex>
+          #include <begin_vertex>
+          #include <skinning_vertex>
+          view=(modelViewMatrix*vec4(transformed,1.)).xyz;
+          facing=clamp(dot(normalize(normalMatrix*objectNormal),normalize(-view)),0.,1.);
           tint=color;
           gl_Position=projectionMatrix*vec4(view,1.);
         }`,
@@ -84,6 +66,21 @@ export class PlanetOptics {
           #include <colorspace_fragment>
         }`,
     });
+  }
+
+  /** Every mesh of the body, claws included; the glass of the instruments keeps its own light. */
+  private collect(){
+    this.originals.clear();
+    for(const root of this.roots)root.traverse(mesh=>{
+      if(mesh instanceof T.Mesh&&(mesh.geometry.hasAttribute('color')||mesh.material instanceof T.MeshStandardMaterial))this.originals.set(mesh,mesh.material);
+    });
+  }
+  /** Before the body changes, its own materials come back; `after` it, the new ones are learnt. */
+  swap(change:()=>boolean){
+    const was=this.active;
+    if(was)for(const [mesh,material] of this.originals)mesh.material=material;
+    this.active=false;
+    if(change())this.collect();
   }
 
   update(thermal:boolean,cloak:number,time:number) {

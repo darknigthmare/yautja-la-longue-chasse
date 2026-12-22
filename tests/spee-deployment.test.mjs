@@ -75,7 +75,7 @@ test('fall, braking and harness pickup preserve the supplied actor and reset to 
   deployment.update({ time: 8, hunter: { model, pose: 'lift', thrust: 0 } });
   animateHunter(model, 8, true, false);
   assert.equal(object('hip1').rotation.z, 0);
-  assert.equal(object('shoulder1').rotation.z, .124);
+  assert.equal(object('shoulder1').rotation.z, .21);
   animateHunter(model, 9, true, true);
   deployment.update({ time: 9, hunter: { model, pose: 'walk', thrust: 0 } });
   assert.equal(object('descent-harness').visible, false);

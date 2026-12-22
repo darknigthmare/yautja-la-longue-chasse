@@ -1,9 +1,10 @@
 import * as T from 'three';
 import type {ExoChart} from './ExoGround';
-import {campLayout, campPoint, someone, type Fire, type Person} from './exoCamp';
+import {campLayout, campPoint, type Fire, type Person} from './exoCamp';
 import type {CampScene} from './exoCampSession';
 import type {ExoPoint} from './exoTerrain';
 import {animateHunter, createHunter} from './models';
+import {become} from './yautjaHunter';
 
 const {shelterZ, seatX, seatZ} = campLayout;
 const noise = `
@@ -138,10 +139,10 @@ export class ExoCampView {
   }
   /** A seated body around the fire, or on its feet when something unseen walks up. */
   private host(h: Halt, fire: Fire, chart: ExoChart, radius: number, time: number, wary: boolean, talking: boolean) {
-    const {tint, size} = someone(fire.who), actor = h.guest ??= h.root.add(createHunter()).children.at(-1) as T.Group;
+    const actor = h.guest ??= h.root.add(createHunter(false, fire.who)).children.at(-1) as T.Group;
     if (h.who !== fire.who) {
-      h.who = fire.who; actor.name = 'halte-hote'; actor.scale.setScalar(size);
-      actor.traverse(o => { if (o instanceof T.Mesh) { o.castShadow = true; const m = o.material as T.MeshLambertMaterial; if (m.color) m.color.set(tint); } });
+      h.who = fire.who; actor.name = 'halte-hote'; become(actor, fire.who);
+      actor.traverse(o => { if (o instanceof T.Mesh) o.castShadow = true; });
     }
     animateHunter(actor, time, false, false);
     // The ground may slope between the fire and the seat.

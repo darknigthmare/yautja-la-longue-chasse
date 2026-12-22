@@ -1,59 +1,16 @@
 import * as T from 'three';
 import {createHunter, Panels} from './models';
+import {become, maskAt, masks, unmask} from './yautjaHunter';
 import type {mounting} from './PilotSeat';
 import {WINCH_GRIP, WINCH_LINE, type PlanetFrame} from './planetFrame';
 
 const {smoothstep,clamp,damp}=T.MathUtils;
 const {sin,cos}=Math;
-const iron=0x30414d,slate=0x18272e,black=0x07121b,copper=0xaf7447,brass=0xc4915a,silver=0x849498;
+const iron=0x30363a,slate=0x1d1f20,black=0x0c0d0e,copper=0x7b5a37,brass=0x9a7838;
 const down=new T.Vector3(0,-1,0);
-const screenX=-.164,screenY=-.15;
+const screenX=-.128,screenY=-.15;
 const fingertip=.512;
 export const gripOffset=.401;
-
-// Detail is batched into the existing per-joint geometry at construction.
-function fieldKit(side:number,hand:Panels,shin:Panels,boot:Panels) {
-  for(const z of [-.128,.02,.116]){
-    boot.box(iron,0,-.063,z,.209,.024,.048);
-    for(const s of [-1,1]) boot.box(brass,s*.101,-.024,z,.013,.046,.026);
-  }
-  for(const y of [-.085,-.136,-.187]){
-    shin.beam(iron,[side*.083,y,.069],[side*.025,y-.034,.112],.023);
-    shin.beam(silver,[side*.05,y,.103],[side*.025,y-.014,.113],.008);
-  }
-  for(const y of [-.037,-.264]){
-    hand.add(new T.CylinderGeometry(.13,.129,.026,14),slate,0,y,0);
-    hand.add(new T.CylinderGeometry(.132,.132,.007,14),brass,0,y+.004,0);
-  }
-  // Armoured knuckles, index finger and thumb.
-  for(let i=0;i<4;i++){
-    const z=(i-1.5)*.043;
-    hand.add(new T.DodecahedronGeometry(.025),iron,side*.074,-.39,z);
-    hand.box(i===2?copper:slate,side*.07,-.35,z,.046,.046,.03);
-  }
-  hand.box(iron,0,-.457,0,.052,.082,.043);
-  hand.add(new T.DodecahedronGeometry(.026),brass,0,-.486,0);
-  hand.beam(iron,[-.052*side,-.326,-.053],[-side*.066,-.381,-.1],.047);
-  if(side>0){
-    for(let i=-1;i<=1;i++){
-      hand.box(iron,.113,-.16,i*.045,.046,.18,.036);
-      hand.box(copper,.139,-.161,i*.045,.011,.133,.012);
-    }
-    return;
-  }
-  hand.box(iron,-.098,screenY,0,.081,.235,.181);
-  hand.box(slate,-.139,screenY,0,.038,.224,.151);
-  hand.box(black,-.157,screenY,0,.012,.196,.126);
-  for(const s of [-1,1]){
-    hand.box(copper,-.132,screenY,s*.078,.071,.182,.014);
-    hand.box(brass,-.166,screenY,s*.081,.007,.155,.007);
-    hand.box(silver,-.16,screenY+s*.098,0,.016,.009,.138);
-    for(const a of [-1,1]){
-      hand.add(new T.CylinderGeometry(.009,.009,.021,8).rotateZ(Math.PI/2),iron,-.165,screenY+.093*a,s*.07);
-      hand.box(brass,-.176,screenY+.093*a,s*.07,.003,.003,.01);
-    }
-  }
-}
 
 function wristDisplay(){
   const glass=new T.ShaderMaterial({
@@ -119,66 +76,39 @@ function wristDisplay(){
   return panel;
 }
 
-function harness(body:Panels){
-  // The lifting eye sits behind the helmet and remains part of the suit.
-  body.add(new T.TorusGeometry(.074,.022,6,12),brass,0,WINCH_GRIP-.965,gripOffset);
-  for(const s of [-1,1]){
-    body.beam(iron,[s*.18,.28,.293],[s*.036,.5,.386],.05);
-    body.beam(brass,[s*.19,.68,.181],[s*.036,.5,.373],.028);
-    body.beam(black,[s*.145,.465,-.275],[s*.205,.539,-.275],.047);
-    body.beam(brass,[s*.145,.465,-.306],[s*.205,.539,-.306],.018);
+/** Bracket of the read-out: it straps over any gauntlet, and stays when the hunter changes. */
+function bracket(){
+  const p=new Panels();
+  p.box(iron,screenX+.017,screenY,0,.03,.2,.128);
+  p.box(black,screenX+.006,screenY,0,.016,.184,.117);
+  for(const y of [-.072,.072]){
+    p.box(copper,screenX+.004,screenY+y*1.28,0,.018,.012,.122);
+    p.add(new T.TorusGeometry(.088,.0085,6,22).rotateX(Math.PI/2).scale(1,1,.96),slate,-.012,screenY+y,0);
   }
-  body.box(iron,0,.209,-.215,.264,.196,.037);
-  body.box(black,0,.206,-.242,.185,.092,.032);
-  for(let i=0;i<3;i++)body.box(silver,0,.179+.028*i,-.26,.152,.014,.006);
+  return p.build('planet-bracket');
+}
+/** The lifting harness, worn only while the ship sends its line down. */
+function harness(){
+  const p=new Panels(),eye=WINCH_GRIP-.965;
+  p.add(new T.TorusGeometry(.074,.022,8,20),brass,0,eye,gripOffset);
+  p.box(iron,0,eye-.1,gripOffset-.06,.15,.12,.07);
   for(const s of [-1,1]){
-    body.beam(iron,[s*.034,.366,-.229],[s*.288,.63,-.176],.089);
-    body.beam(brass,[s*.043,.398,-.275],[s*.25,.611,-.228],.012);
-    body.beam(silver,[s*.029,.345,-.272],[s*.256,.571,-.228],.008);
-    for(let i=0;i<3;i++){
-      body.beam(slate,[s*.071,.596+i*.039,-.224],[s*.151,.607+i*.039,-.19],.026);
-    }
-    body.box(copper,s*.241,.175,-.124,.082,.081,.072);
-    body.box(iron,s*.255,.106,-.197,.113,.154,.09);
-    body.box(brass,s*.254,.151,-.245,.082,.022,.011);
-    body.box(black,s*.25,.081,-.245,.022,.089,.009);
+    p.beam(iron,[s*.06,eye-.12,gripOffset-.08],[s*.16,.26,.2],.034);
+    p.beam(slate,[s*.05,eye-.05,gripOffset-.06],[s*.2,.74,.12],.034);
+    p.beam(slate,[s*.2,.74,.12],[s*.2,.72,-.13],.03);
+    p.beam(slate,[s*.2,.72,-.13],[s*.07,.42,-.2],.03);
+    p.box(brass,s*.2,.755,0,.05,.022,.05);
   }
-  body.add(new T.CylinderGeometry(.091,.091,.042,10).rotateX(Math.PI/2),copper,0,.392,-.283);
-  body.add(new T.CylinderGeometry(.066,.066,.049,10).rotateX(Math.PI/2),black,0,.392,-.287);
-  body.add(new T.CylinderGeometry(.033,.033,.052,6).rotateX(Math.PI/2),0x6edbd5,0,.392,-.292,true);
+  p.box(copper,0,.4,-.205,.12,.07,.03);
+  const g=p.build('planet-harness');g.visible=false;return g;
 }
 
-/** Full field suit: helmet, visor, harness, gauntlets and wrist display. */
-export function fieldScout(){
-  const head=new Panels(),visor=new Panels();
-  const scout=createHunter(false,{head,visor,fit:fieldKit,harness});
-  const body=scout.children[0];
-  // Fixed inner face shield remains sealed when the sensor plate lifts.
-  head.add(new T.SphereGeometry(1,18,8).scale(.19,.132,.102),black,0,.982,-.151);
-  head.box(slate,0,.866,-.18,.134,.093,.092);
-  for(let i=-2;i<=2;i++)head.box(silver,i*.022,.861,-.228,.008,.047,.009);
-  for(const s of [-1,1]){
-    head.add(new T.CylinderGeometry(.077,.077,.063,12).rotateZ(Math.PI/2),iron,s*.214,.999,0);
-    head.add(new T.CylinderGeometry(.041,.041,.067,12).rotateZ(Math.PI/2),copper,s*.22,.999,0);
-    visor.beam(iron,[s*.015,1.005,-.267],[s*.119,1.053,-.219],.041);
-    visor.beam(0x9af6f2,[s*.025,.978,-.263],[s*.128,1.013,-.225],.016,true);
-    for(let i=0;i<3;i++)visor.box(slate,.033*s,.849+i*.025,-.286,.052,.011,.012);
-    visor.beam(brass,[.079*s,.852,-.278],[.149*s,.917,-.19],.017);
-  }
-  const neck=new T.Group(),hinge=new T.Group();
-  neck.name='planet-neck';
-  hinge.name='planet-visor';
-  const helmet=head.build('planet-inner-shield'),mask=visor.build('planet-faceplate');
-  neck.position.y=.831;
-  helmet.position.y=-.831;
-  mask.position.y=-1;
-  hinge.position.y=1-.831;
-  hinge.add(mask);
-  neck.add(helmet,hinge);
-  body.add(neck);
-  const display=wristDisplay();
-  body.getObjectByName('elbow-1')!.add(display);
-  return {scout,neck,hinge,display};
+/** The hunter in the field: the chosen body, a wrist read-out and the lifting harness. */
+export function fieldScout(id?:string){
+  const scout=createHunter(false,id),body=scout.children[0],display=wristDisplay(),gear=harness();
+  body.getObjectByName('elbow-1')!.add(bracket(),display);
+  body.add(gear);
+  return {scout,neck:body.getObjectByName('planet-neck')!,display,harness:gear};
 }
 
 // Align -Y to the fingers, preserving the dorsal plane of the gauntlet.
@@ -218,17 +148,18 @@ function touch(upper:T.Object3D,forearm:T.Object3D,target:T.Vector3,pole:T.Vecto
 }
 
 export class PlanetScout {
-  private kit=fieldScout();
-  readonly scout=this.kit.scout;
+  private readonly kit:ReturnType<typeof fieldScout>;
+  readonly scout:T.Group;
   readonly view=new T.Group();
-  private left=this.scout.getObjectByName('shoulder-1')!;
-  private wrist=this.scout.getObjectByName('elbow-1')!;
-  private right=this.scout.getObjectByName('shoulder1')!;
-  private glove=this.scout.getObjectByName('elbow1')!;
+  private readonly left:T.Object3D;
+  private readonly wrist:T.Object3D;
+  private readonly right:T.Object3D;
+  private readonly glove:T.Object3D;
   // Duplicate transforms only. Geometry, finish and display belong to the
   // full body. Remove these borrowers before traversing the rig for disposal.
-  private arm=this.wrist.clone(true);
-  private index=this.glove.clone(true);
+  private arm!:T.Object3D;
+  private index!:T.Object3D;
+  private readonly palm=new T.Vector3();
   private mask=true;
   private lift=0;
   private startLift=0;
@@ -237,16 +168,25 @@ export class PlanetScout {
   private active=false;
   private read=0;
   private gaze=0;
-  constructor(){
+  constructor(id?:string){
+    this.kit=fieldScout(id);this.scout=this.kit.scout;
+    const part=(n:string)=>this.scout.getObjectByName(n)!;
+    this.left=part('shoulder-1');this.wrist=part('elbow-1');this.right=part('shoulder1');this.glove=part('elbow1');
     this.view.name='planet-hands';
-    this.arm.name='planet-reader';
-    this.index.name='planet-pointer';
-    this.view.add(this.arm,this.index);
+    this.lend();
     this.view.visible=false;
   }
+  private lend(){
+    this.view.clear();
+    this.arm=this.wrist.clone(true);this.index=this.glove.clone(true);
+    this.arm.name='planet-reader';this.index.name='planet-pointer';
+    this.view.add(this.arm,this.index);
+  }
+  /** Another hunter takes the place, instruments kept. */
+  wear(id?:string){if(!become(this.scout,id))return false;this.lend();return true;}
 
   update(f:PlanetFrame,camera:T.PerspectiveCamera,dt:number,reset:boolean,phase:number,turn:number) {
-    const {hinge,neck,display}=this.kit;
+    const {neck,display,harness}=this.kit;
     const mask=f.mask!==false;
     if(reset){
       this.release=Infinity;
@@ -261,10 +201,7 @@ export class PlanetScout {
     this.release+=dt;
     const visor=smoothstep(this.release,.16,.47);
     this.lift=T.MathUtils.lerp(this.startLift,mask?0:1,visor);
-    hinge.rotation.x=2.74*this.lift;
-    hinge.position.y=.169+.074*this.lift;
-    hinge.position.z=-.048*sin(Math.PI*this.lift);
-    const hand=smoothstep(this.release,0,.16)*(1-smoothstep(this.release,.47,.74));
+    const hand=masks(this.scout)?smoothstep(this.release,0,.16)*(1-smoothstep(this.release,.47,.74)):0;
     const recovery=f.recall;
     const lifted=recovery?.lift??0;
     const line=recovery?clamp(recovery.cable/WINCH_LINE,0,1):-1;
@@ -293,7 +230,10 @@ export class PlanetScout {
       this.wrist.quaternion.slerp(readShoulder.clone().invert().multiply(readForearm),read);
       touch(this.right,this.glove,displayCentre.clone().addScaledVector(tap,.126*(1-tapDown)),tapPole,reach);
     }
-    if(hand>0)touch(this.right,this.glove,new T.Vector3(.261,1,-.038),visorPole,hand);
+    unmask(this.scout,this.lift);
+    // The hand goes with the mask, from the face to the hip.
+    if(hand>0)touch(this.right,this.glove,maskAt(this.scout,this.palm).add(new T.Vector3(.1,-.01,-.03)),visorPole,hand);
+    harness.visible=!!command||brace>0;
     if(brace>0){
       const body=this.scout.children[0];
       const rise=smoothstep(lifted,0,.68);
@@ -306,8 +246,8 @@ export class PlanetScout {
         const tilt=new T.Vector3(lateral,0,aft).applyQuaternion(this.scout.quaternion.clone().invert());
         const response=rise/Math.max(1.3,recovery.drop??recovery.cable);
         body.rotation.set(-clamp(tilt.z*response,-.22,.22),0,clamp(tilt.x*response,-.22,.22));
-        const eye=new T.Vector3(0,WINCH_GRIP-.965,gripOffset);
-        body.position.set(0,WINCH_GRIP,gripOffset).sub(eye.applyQuaternion(body.quaternion));
+        const k=this.scout.scale.x,eye=new T.Vector3(0,WINCH_GRIP-.965,gripOffset);
+        body.position.set(0,WINCH_GRIP,gripOffset).divideScalar(k).sub(eye.applyQuaternion(body.quaternion));
       }
       neck.rotation.x+=.295*brace;
       for(const [shoulder,elbow,s] of [[this.left,this.wrist,-1],[this.right,this.glove,1]] as const) {

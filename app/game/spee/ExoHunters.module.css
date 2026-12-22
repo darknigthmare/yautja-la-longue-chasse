@@ -1,0 +1,13 @@
+.kin {display:grid;gap:16px}
+.kin ul {grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
+.kin li {display:grid}
+.kin li button {display:grid;align-content:start;gap:5px;width:100%;height:100%;padding:0 14px 13px;overflow:hidden;text-align:left;background:#0b1f28;border:1px solid #94dacc26;border-radius:3px;color:#d3e3e1;font:13.5px/1.42 system-ui,sans-serif}
+.kin li button:hover {border-color:#94dacc80}
+.kin li button[data-worn] {border-color:var(--mint);background:#0d2a31}
+.view {display:block;margin:0 -14px 6px;aspect-ratio:1;background-repeat:no-repeat;background-color:#132a34}
+.kin strong {display:flex;justify-content:space-between;gap:8px;font-size:15.5px;font-weight:570;color:#eff9f7}
+.kin em {font-style:normal;font-weight:500;font-size:13px;color:var(--mint)}
+.kin small {color:#a9c4c3;font-size:12.5px}
+.kin small b {font:600 12.5px ui-monospace,monospace;color:#eff9f7;white-space:nowrap}
+.kin .note {margin:0;color:#b9d0d0}
+.kin .warn {margin:0;color:#ffc9a0}

@@ -138,9 +138,11 @@ export class PlanetView {
   private source?:boolean;
   private actorTime=0;
   private offset=0;
+  /** Another hunter, in the same ship. */
+  wear(hunter?:string){this.actors.wear(hunter);}
 
-  constructor(private renderer:T.WebGLRenderer,borrowed?:Orbit['bayMaps'],spec?:import('../systems/flagshipHulls').FlagshipHullSpec){
-    this.actors=new PlanetActors(spec);
+  constructor(private renderer:T.WebGLRenderer,borrowed?:Orbit['bayMaps'],spec?:import('../systems/flagshipHulls').FlagshipHullSpec,hunter?:string){
+    this.actors=new PlanetActors(spec,hunter);
     this.pass=new VisibilityPass(renderer);
     const maps=this.maps=new PlanetMaps(borrowed,renderer.capabilities.maxTextureSize);
     const uniforms={

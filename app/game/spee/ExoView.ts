@@ -9,6 +9,7 @@ import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
 import {ExoGrass} from './ExoGrass';
 import {ExoHabitat} from './ExoHabitat';
 import {fieldScout} from './PlanetScout';
+import {become} from './yautjaHunter';
 import {ExoCampView} from './ExoCampView';
 import {ExoCombatView} from './ExoCombatView';
 import {ExoGadgetView} from './ExoGadgetView';
@@ -68,7 +69,7 @@ export class ExoView{
   private readonly instruments:PlanetConsole;
   private readonly drive=new Deployment(this.scene);
   private warmed=false;
-  private readonly hunter=fieldScout().scout;
+  private readonly hunter:T.Group;
   private readonly combat=new ExoCombatView();
   private readonly gadgets=new ExoGadgetView();
   private readonly leap=new LeapView();
@@ -89,6 +90,7 @@ export class ExoView{
   private touchdown=0;
 
   constructor(private readonly world:World){
+    this.hunter=fieldScout(world.hunterId).scout;
     this.craft=createShip(false,world.hull);
     this.seat=new PilotSeat(this.craft,world.hull);
     this.instruments=new PlanetConsole(world.hull);
@@ -289,6 +291,7 @@ export class ExoView{
       if(this.hunter.visible){
         this.hunter.position.copy(feet);this.hunter.rotation.set(0,-yaw,0);
       }
+      if(become(this.hunter,this.world.hunterId))this.combat.dress(this.hunter);
       this.combat.veil(this.hunter,f.time,e.motion>.05,!!session?.hunt.cloaked);
       if(this.hunter.visible)stand(this.hunter);
       if(hang)this.onHide(hang);

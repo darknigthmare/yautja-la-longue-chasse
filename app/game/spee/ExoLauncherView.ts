@@ -90,8 +90,8 @@ export class ExoLauncherView {
       const v = this.worn[slot]; if (!v) continue;
       const {w, rest: [a, b], fist} = v;
       const put = (g: T.Group, x: number, y: number, z: number, scale: number, rx = 0, ry = 0, rz = 0) => { g.position.set(x, y, z); g.rotation.set(rx, ry, rz); g.scale.setScalar(scale); };
-      if (shouldered(w)) { put(a, -.36, .75, .07, 1.7); if (b) { put(b, .36, .75, .07, 1.7); trunk.add(b); } }
-      else if (w.mount === 'helmet') put(a, -.2, 1.13, .02, 1.25, 0, 0, .35);
+      if (shouldered(w)) { put(a, -.25, .7, .06, 1.15); if (b) { put(b, .25, .7, .06, 1.15); trunk.add(b); } }
+      else if (w.mount === 'helmet') put(a, -.14, 1.06, 0, 1.05, 0, 0, .35);
       else if (w.mount === 'wrist' && w.shot !== 'star') { put(a, 0, -.27, -.01, 1.3, -PI / 2); elbow.add(a); fist!.visible = false; continue; }
       else if (w.mount === 'wrist') { put(a, -.105, -.16, 0, 1, 0, 0, 0); a.rotation.set(-PI / 2, 0, 0); elbow.add(a); }
       else if (w.mount === 'back') {

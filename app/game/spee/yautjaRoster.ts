@@ -1,0 +1,15 @@
+import list from '../data/yautjaHunters.json' with {type: 'json'};
+import kin from '../data/yautjaKin.json' with {type: 'json'};
+import type {Suit} from './yautjaArmour';
+import type {Build, SkinLook} from './yautjaBody';
+import type {Crown, Jaws, LockLook} from './yautjaHead';
+import type {MaskId} from './yautjaMasks';
+
+/** The hunters of the films, whole: hide, face, locks, mask and gear, on the joints every view of the game already moves. */
+export type HunterLook = {id: string; name: string; text: string; source: string; height: number; build: Build; skin: SkinLook; crown: Crown; jaws: Jaws; locks: LockLook; eyes: string; chipped?: boolean; mask?: MaskId; suit: Suit};
+export const HUNTERS = list as unknown as readonly HunterLook[];
+export const FIRST_HUNTER = HUNTERS[0].id;
+/** Those met around the fires: original faces, dressed after a hunter of the list, with a mask only when they wear one. */
+export const KIN = (kin as unknown as (Partial<HunterLook> & {id: string; of: string})[]).map(({of, ...own}): HunterLook => ({...HUNTERS.find(h => h.id === of)!, mask: undefined, ...own}));
+/** Unknown or absent choices fall back on the first hunter: an old save never breaks. */
+export const hunterLook = (id?: string) => HUNTERS.find(h => h.id === id) ?? KIN.find(h => h.id === id) ?? HUNTERS[0];

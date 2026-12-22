@@ -291,6 +291,23 @@ const scenes={
       await g.context.close();
     }
   },
+  async chasseurs(){
+    for(const [name,size,touch] of [['bureau',[1280,760],false],['tactile',[390,844],true]]){
+      const g=await open('chasseurs-'+name,{size,touch}),{page}=g;
+      await g.start({...home,third:true,animals:[],surveyed:['stalker']});
+      await page.keyboard.press('l');await page.getByRole('button',{name:'Chasseur',exact:true}).click();
+      assert.equal(await page.locator('[data-hunter]').count(),22);
+      await page.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('roster.webp')&&e.responseEnd>0),null,{polling:100});
+      await g.shot('260-chasseurs-'+name);
+      const ids=await page.locator('[data-hunter]').evaluateAll(l=>l.map(e=>e.dataset.hunter)),id=ids[6];
+      await page.locator('[data-hunter='+id+']').click();await page.locator('[data-hunter='+id+'][data-worn]').waitFor();
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.hunter'))),{version:1,hunter:id});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await g.shot('261-chasseur-choisi-'+name);
+      await page.keyboard.press('Escape');await g.pause?.(900);await g.shot('262-chasseur-terrain-'+name);
+      await g.context.close();
+    }
+  },
   async parade(){
     const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',g=await open('parade'),{page}=g;
     await g.start({...home,third,animals:[stalker(9)],surveyed:['stalker']});

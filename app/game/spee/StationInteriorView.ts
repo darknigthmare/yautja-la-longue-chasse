@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {Panels,createHunter,animateHunter} from './models';
+import {become} from './yautjaHunter';
 import {voyageBasis} from './VoyageSky';
 import {seedOf} from './starCatalog';
 import {starInfo} from './starflight';
@@ -199,7 +200,7 @@ export class StationInteriorView{
   private shutters=sides.map(shutter);
   private cart=loader();
   private parcel=new T.Mesh(new T.BoxGeometry(1.59,.78,1.03),new T.MeshStandardMaterial());
-  private actor=createHunter();
+  private actor?:T.Group;
   private port='';
   private clipping=new T.Frustum();
   private clip=new T.Matrix4();
@@ -214,7 +215,7 @@ export class StationInteriorView{
     lockLight.position.set(0,2.98,10.36);
     this.lamp.position.set(0,1.64,0);
     this.scene.add(light,lockLight,new T.HemisphereLight(0xe0f3ff,0xa1adbc,1.69),
-      ...this.shutters,this.cart,this.actor);
+      ...this.shutters,this.cart);
     this.cart.add(this.parcel,this.lamp);
     const straps=new Panels();
     for(const x of [-.61,.61]){
@@ -225,7 +226,7 @@ export class StationInteriorView{
     straps.box(ice,0,.05,-.52,.38,.07,.03,true);
     this.parcel.add(straps.build('sangles'));
   }
-  render(renderer:T.WebGLRenderer,log:SpaceLog,sky?:StarView){
+  render(renderer:T.WebGLRenderer,log:SpaceLog,sky?:StarView,hunter?:string){
     const s=log.interior,f=log.interstellar;
     if(!s||!f)return;
     if(this.port!==s.station){
@@ -254,8 +255,10 @@ export class StationInteriorView{
         boom=i;
       }
     }
-    this.actor.visible=boom>1.16;
-    if(this.actor.visible){
+    if(boom>1.16&&!this.actor)this.scene.add(this.actor=createHunter(false,hunter));
+    if(this.actor)this.actor.visible=boom>1.16;
+    if(this.actor?.visible){
+      become(this.actor,hunter);
       c.position.addScaledVector(back,boom);c.position.y+=.38;
       this.actor.position.set(s.x,y,s.z);this.actor.rotation.y=-s.yaw;
       animateHunter(this.actor,s.motion>.01?s.stride*.1:s.time,s.motion>.01,false);

@@ -96,7 +96,7 @@ export function sit(hunter: T.Group, {at, turn, rider, pose, girth}: Seat, yaw: 
   const body = hunter.children[0], g = (n: string) => body.getObjectByName(n)!, run = rider.gait === 'gallop' ? 1 : rider.gait === 'trot' ? .5 : 0, wild = rider.buck, heave = pose.heave;
   hunter.quaternion.copy(turn); up.set(0, 1, 0).applyQuaternion(turn);
   // The pelvis rests on the leather; the feet of the figure hang below it.
-  hunter.position.copy(at).addScaledVector(up, .085 - .965);
+  hunter.position.copy(at).addScaledVector(up, (.085 - .965) * hunter.scale.y);
   const spread = clamp((girth - .3) * 1.5, 0, .7);
   const post = rider.gait === 'trot' ? .045 * Math.abs(Math.sin(time * 9)) : run * .03 * (1 + Math.sin(time * 11)), twist = wild ? 0 : clamp(Math.atan2(Math.sin(yaw - yawMount), Math.cos(yaw - yawMount)), -1.15, 1.15);
   const side = pose.kick === 'left' ? 1 : pose.kick === 'right' ? -1 : 0, back = pose.kick === 'rear' ? heave : 0;
