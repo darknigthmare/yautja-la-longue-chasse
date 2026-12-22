@@ -32,6 +32,8 @@ import {createIslesModelCacheV270, loadIslesModelV270, createIslesRenderResource
 import {createIslesInfestationMeshKitV1, type IslesInfestationMeshInfoV1, type IslesInfestationMeshKitV1} from "./islesInfestationDnaMeshV1";
 import {islesInfestationDnaFormV1, ISLES_INFESTATION_DNA_CONTEXT_V1} from "./islesInfestationDnaV1";
 import type {IslesInfestationPartV1, IslesInfestationStandardKindV1} from "./islesInfestationDnaShapeV1";
+import { measureBiomaskAlphaBoundsV4, type BiomaskBoundsV4 } from "../biomaskGroundContactV4";
+import { createIslesGroundMaskSurfaceV5, type IslesGroundMaskSurfaceV5 } from "./islesGroundMaskGeometryV5";
 
 export type IslesNativeHunterKitV269 = Pick<IslesHunterLoadoutV268,"appearance"|"loadout"> & Partial<Pick<IslesHunterLoadoutV268,"gauntletVariantId"|"heavyWearV146">>;
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, type YautjaCloakStyleV267, type YautjaCloakRupture } from "../biomaskStealthEffectsV267";
@@ -110,6 +112,11 @@ export interface IslesViewEntityV1 {
   hunterKitKey?:string;
   /** Physical mask canvas is copied from this admitted owner's native painter. */
   biomaskOwnerId?:string;
+  /** Local terrain identity for a measured contact; remote display is not authority. */
+  biomaskWorldV5?:string;
+  biomaskSessionV5?:number;
+  /** Physical pose applied to the static native copy, never baked into alpha. */
+  biomaskMotionV6?:{angle:number;lift:number};
   houndKit?:{catalogueId:string|null;appearance?:AnimalAppearance};
   cloakProfile?: YautjaCloakStyleV267;
   cloakChangedAt?: number;
@@ -245,6 +252,7 @@ export interface IslesSceneV1 {
   /** How far a body standing at a point is drawn above the rule height of its tile (metres): the drawn ground is
    * softer than the tiles. Aiming uses it so that the reticle selects the body where it is seen. */
   standingLift(x: number, y: number, z: number): number;
+  groundBiomaskSurfaceV5():IslesGroundMaskSurfaceV5|null;
   /** Turns the cut-away off (browser QA compares both renders). */
   setCutaway(enabled: boolean): void;
   /** Lowers the sea below its high-water line by `metres` (0 at high water): the tide uncovers the bank of the shore
@@ -1625,7 +1633,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   // Entity pool; the dropped mask uses the same native asset in its own fixed billboard.
   const updatePatrol = createIslesFpsPatrolsV1(sharedResources, (material, entity) =>
     withCutaway(material, uniforms, true, false, false, false, islesEntityVisionSignatureV268(entity)));
-  interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
+  interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
     /** Eased pose and phase of the legs (in cycles) of a posed body. */
     poseV1?: IslesBodyPoseV1; strideV1?: number; infestationKey?: string;
     /** Ring of the telegraph of a boss attack (ISLES-IA-ANIM-2), added to the scene, not to the posed body. */
@@ -1670,7 +1678,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     slot.attachmentResources?.dispose();slot.attachmentResources=undefined;
     slot.texture=undefined;slot.opticsTexture=undefined;slot.modular=undefined;slot.painter=undefined;slot.cloak=undefined;
     if(slot.maskCanvas){slot.maskCanvas.width=1;slot.maskCanvas.height=1;}
-    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;
+    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;slot.maskAlphaV5=null;slot.maskSurfaceV5=null;
     for(const child of slot.object.children)child.visible=child!==slot.hunter?.outline;
   };
   const attachPartner=(slot:Slot,entity:IslesViewEntityV1)=>{
@@ -1696,12 +1704,36 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const frame={...entity.hunterFrame,visionMode:vision};
     // The object is still when its owner turns or walks. Only its actual state,
     // exact appearance or observer palette can require repainting this copy.
-    const key=JSON.stringify([frame.biomaskV1,vision]);
-    if(slot.maskRenderKey!==key&&painter.renderBiomaskObjectV3(frame,slot.maskCanvas!)){
-      slot.maskRenderKey=key;slot.texture!.needsUpdate=true;
+    const piece=frame.biomaskV1;
+    // The recover gesture moves the hand, not the object before pickup. Its
+    // cursor must not cause another full alpha readback of an unchanged copy.
+    const key=JSON.stringify([piece?.maskId,piece?.condition,piece?.location,vision]);
+    if(slot.maskRenderKey!==key){
+      slot.maskAlphaV5=null;slot.maskSurfaceV5=null;
+      if(painter.renderBiomaskObjectV3(frame,slot.maskCanvas!)){
+        slot.maskRenderKey=key;slot.texture!.needsUpdate=true;
+        // Read the already transformed native copy only when its pixels change.
+        // A missing/tainted/empty copy provides no fallback contact box.
+        const canvas=slot.maskCanvas!;
+        try{const ctx=canvas.getContext("2d");slot.maskAlphaV5=ctx?measureBiomaskAlphaBoundsV4(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height):null;}
+        catch{slot.maskAlphaV5=null;}
+      }
     }
+    slot.maskSurfaceV5=ownerId==="me"&&entity.id==="local-biomask"&&entity.biomaskWorldV5&&frame.biomaskV1?.location==="ground"&&(entity.scale??1)===1
+      ?createIslesGroundMaskSurfaceV5({ownerId,session:entity.biomaskSessionV5??0,maskId:frame.biomaskV1.maskId,world:entity.biomaskWorldV5,
+        ground:{x:entity.x,y:entity.y,z:entity.z},width:slot.maskCanvas!.width,height:slot.maskCanvas!.height,
+        footY:painter.footAnchor.y*slot.maskCanvas!.height,alpha:slot.maskAlphaV5??null,motion:entity.biomaskMotionV6}):null;
     slot.frame=entity.hunterFrame;slot.object.rotation.set(0,yaw,0);
-    if(slot.modular)setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
+    if(slot.modular){
+      const motion=entity.biomaskMotionV6,angle=Number.isFinite(motion?.angle)?motion!.angle:0;
+      const lift=Number.isFinite(motion?.lift)?Math.max(0,motion!.lift):0;
+      const center=(painter.footAnchor.y-.5)*3.2;
+      // Canvas Y points down, so native roll becomes negative local Z. Rotate
+      // the plane's centre too: the pivot is its ground grip, not its middle.
+      slot.modular.rotation.set(0,0,-angle);
+      slot.modular.position.set(Math.sin(angle)*center,Math.cos(angle)*center+lift/160,0);
+      setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
+    }
   };
   const attachHound=(slot:Slot,entity:IslesViewEntityV1)=>{
     if(!entity.houndKit)return;
@@ -1976,7 +2008,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     if(slot.mixer){slot.mixer.stopAllAction();slot.mixer.uncacheRoot(slot.mixer.getRoot());}
     slot.attachmentResources?.dispose();slot.resources.dispose();slot.object.clear();
     if(slot.maskCanvas){slot.maskCanvas.width=1;slot.maskCanvas.height=1;}
-    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;
+    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;slot.maskAlphaV5=null;slot.maskSurfaceV5=null;
     slot.attachmentResources=undefined;slot.texture=undefined;slot.opticsTexture=undefined;slot.houndSprite=undefined;slot.modular=undefined;slot.groundShadow=undefined;
     slot.painter=undefined;slot.cloak=undefined;slot.mixer=undefined;slot.walk=undefined;slot.run=undefined;
     if(slot.telegraphV2){scene.remove(slot.telegraphV2);slot.telegraphV2.geometry.dispose();(slot.telegraphV2.material as Material).dispose();slot.telegraphV2=undefined;}
@@ -2367,6 +2399,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     hunterVisuals(){return [...pool.entries()].filter(([,slot])=>slot.kind==="yautja").map(([id,slot])=>({id,key:slot.kitKey??null,native:!!slot.modular,pose:slot.frame?.pose??null,maskWorn:slot.frame?.maskWorn??null,maskFlashAt:slot.frame?.maskFlashAt??null,crossboltLoaded:slot.frame?.crossboltLoaded??null,aiming:!!slot.frame?.aiming,facing:slot.frame?.facing??1,leapRig:!!slot.frame?.rigFrame,cloaked:slot.cloak?.uIslesCloak.value??0,optics:(id==="me"?modularPainter:slot.painter)?.maskOpticsIntensity??0,opticsTexture:!!slot.opticsTexture,missing:slot.painter?.missingAssets.length??(id==="me"?hunterMissing:0),vocalCue:slot.frame?.vocalReceipt?.cue??null,vocalAge:slot.frame?.vocalReceipt?.time()??null}));},
     nativeHunterCapture(id){const slot=pool.get(id),canvas=slot?.maskCanvas??(id==="me"?modularPainter:slot?.painter)?.canvas;return canvas?.toDataURL("image/png")??null;},
     weaponEffectsV284(){return [...pool.entries()].filter(([,slot])=>!!slot.weaponEffectV284).map(([id,slot])=>({id,ready:slot.weaponEffectV284!.ready,x:slot.object.position.x,y:slot.object.position.y,z:slot.object.position.z}));},
+    groundBiomaskSurfaceV5(){const surface=pool.get("local-biomask")?.maskSurfaceV5;return surface?{
+      ...surface,ground:{...surface.ground},bounds:{min:{...surface.bounds.min},max:{...surface.bounds.max}},source:{...surface.source,alpha:{...surface.source.alpha}}}:null;},
     dispose() {
       if(disposed)return;
       disposed = true;

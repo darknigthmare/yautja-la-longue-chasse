@@ -203,6 +203,9 @@ test("Arrival handoff and first-mount recovery retain the captured gauntlet afte
       (ts.isVariableDeclaration(node)&&node.name.getText(ast)===name));
     return evaluate((ts.isFunctionDeclaration(node)?node:node.initializer.arguments[0]).getText(ast));
   };
+  // Capture and normalization now also carry the campaign biomask appearance.
+  // Execute that actual local helper with its production wardrobe dependencies;
+  // replacing it with save.appearance would hide the assigned-outfit contract.
   for(const name of ["isJsonObject","campaignAppearanceV146","huntConfiguration","normalizeHuntConfiguration","rescuePhysicalActivityRefusalR1EE"]) environment[name]=implementation(name);
   const arrival=completePlanetArrivalHandoff(requestPlanetArrivalHandoff(createPlanetArrival({
     ownerCreatedAt:owner,runId:"v142-arrival-001",missionId:"jungle-vey",encounterRun:save.missionProgress["jungle-vey"].attempts,

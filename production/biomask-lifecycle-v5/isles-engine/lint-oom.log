@@ -1,0 +1,18 @@
+
+<--- Last few GCs --->
+
+[6:0x2488c000]    15616 ms: Scavenge 755.8 (764.5) -> 752.6 (773.5) MB, pooled: 0 MB, 4.47 / 0.00 ms  (average mu = 0.253, current mu = 0.210) allocation failure; 
+[6:0x2488c000]    15802 ms: Mark-Compact (reduce) 762.8 (776.5) -> 750.5 (756.9) MB, pooled: 0 MB, 164.52 / 0.00 ms  (+ 9.9 ms in 143 steps since start of marking, biggest step 2.3 ms, walltime since start of marking 186 ms) (average mu = 0.238, current m
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x920550  [node]
+ 2: 0x759596 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 3: 0xc98e80  [node]
+ 4: 0xc98f7f  [node]
+ 5: 0xf48d55  [node]
+ 6: 0xf48d82  [node]
+ 7: 0xf4907c  [node]
+ 8: 0xf5ae0a  [node]
+ 9: 0xf5f2c0  [node]
+10: 0x1a63c41  [node]

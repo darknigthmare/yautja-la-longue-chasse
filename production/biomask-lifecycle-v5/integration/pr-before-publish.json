@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-12-11T08:56:52.968279+00:00",
+  "pr": 319,
+  "head": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "baseReportedByApi": "47e43fe35612d761af98f25980b3b424db43290c",
+  "state": "open",
+  "merged": false,
+  "mergeable": true,
+  "source": "GitHub get_pr_info, reread immediately before staging V5",
+  "qualification": "Supersedes the earlier transient false boolean; no PR merge performed."
+}

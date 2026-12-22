@@ -1,0 +1,234 @@
+Native V5 attack asset {"source":"/game/sprites/v62/masks/jungle.png","sha256":"8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709","width":1254,"height":1254}
+✖ real plasma impact applies splash to the exposed shell without touching the hunter body (11.131619ms)
+✖ real splash is stopped by an intervening cover while the primary impact remains real (3.00862ms)
+✖ real splash is stopped by an intervening solid while the primary impact remains real (2.567416ms)
+✖ partial cover attenuates real splash and an out-of-radius impact leaves the object intact (2.376257ms)
+✖ a direct plasma-caster shell contact applies its direct dose once, without an extra splash dose (2.490189ms)
+✖ a direct energy-rifle shell contact applies its direct dose once, without an extra splash dose (2.451241ms)
+✖ an authored boss area attack affects the object in its real envelope and respects both obstruction paths (2.429979ms)
+✖ real aerial melee input damages the same object once per action and survives a mid-action checkpoint (2.203247ms)
+✖ an earlier body consumes the real aerial target budget before the shell (2.261796ms)
+✖ the real aerial hitbox cannot damage the shell through a cover (2.327794ms)
+✖ the real aerial hitbox cannot damage the shell through a solid (1.905419ms)
+✖ an executed boss melee can contact the shell, while an earlier hunter body keeps primary collision priority (2.22564ms)
+✖ a broken shell stays recoverable and a later area attack cannot follow it across pickup transfer (1.969305ms)
+✖ missing native art and a paused fixed step create neither a phantom target nor a new attack (1.811247ms)
+✖ blast and hitbox contacts use the fitted polygon, reject empty corners and retain the exact pickup guard (1.957146ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 0
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7219.553985
+
+✖ failing tests:
+
+test at tests/biomask-ground-attacks-v5.test.mjs:73:1
+✖ real plasma impact applies splash to the exposed shell without touching the hunter body (11.131619ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:74:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:86:40
+✖ real splash is stopped by an intervening cover while the primary impact remains real (3.00862ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:87:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:86:40
+✖ real splash is stopped by an intervening solid while the primary impact remains real (2.567416ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:87:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:92:1
+✖ partial cover attenuates real splash and an out-of-radius impact leaves the object intact (2.376257ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:93:19)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:100:59
+✖ a direct plasma-caster shell contact applies its direct dose once, without an extra splash dose (2.490189ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:101:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:100:59
+✖ a direct energy-rifle shell contact applies its direct dose once, without an extra splash dose (2.451241ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:101:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:107:1
+✖ an authored boss area attack affects the object in its real envelope and respects both obstruction paths (2.429979ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:108:17)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:117:1
+✖ real aerial melee input damages the same object once per action and survives a mid-action checkpoint (2.203247ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:118:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:135:1
+✖ an earlier body consumes the real aerial target budget before the shell (2.261796ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:136:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:143:40
+✖ the real aerial hitbox cannot damage the shell through a cover (2.327794ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:144:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:143:40
+✖ the real aerial hitbox cannot damage the shell through a solid (1.905419ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:144:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:149:1
+✖ an executed boss melee can contact the shell, while an earlier hunter body keeps primary collision priority (2.22564ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:150:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:157:1
+✖ a broken shell stays recoverable and a later area attack cannot follow it across pickup transfer (1.969305ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:158:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:172:1
+✖ missing native art and a paused fixed step create neither a phantom target nor a new attack (1.811247ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:173:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/biomask-ground-attacks-v5.test.mjs:182:1
+✖ blast and hitbox contacts use the fitted polygon, reject empty corners and retain the exact pickup guard (1.957146ms)
+  ReferenceError: assets is not defined
+      at hunterBiomaskAttachmentV1 (evalmachine.<anonymous>:346837:96)
+      at Object.huntGroundBiomaskColliderV4 (evalmachine.<anonymous>:350457:76)
+      at ground (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:22:18)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:183:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

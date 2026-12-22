@@ -29,7 +29,7 @@ const bundle = await build({ stdin: { contents: `
     const match=null, free=null, living=null, biomask={item:null}, fieldcraft={rites:{}};
     const health=()=>100, pausedNow=false, seconds=equipment.time, shieldContacts=[];
     const unexpected=()=>{throw new Error('No mask surface or terrain interaction expected')};
-    const supportGround=unexpected, lineClear=unexpected, biomaskResult=unexpected;
+    const supportGround=unexpected, lineClear=unexpected, biomaskResult=unexpected, groundBiomaskSurfaceV5=unexpected;
     let biomaskFailureInStepV3=false, observed=[];
     const subjects=()=>observed;
     const biomaskInput=${sceneCallback("biomaskInput")};

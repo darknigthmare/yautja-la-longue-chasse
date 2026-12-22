@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-12-11T08:54:37.017Z",
+  "deploymentId": "dpl_E73Ju3jGWu4QLwnJhX1CkhoCsfaG",
+  "state": "READY",
+  "url": "https://yautja-la-longue-chasse-a1w3x9z0c-darknigthmares-projects.vercel.app",
+  "commit": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "createdAt": 1796952819269,
+  "readyAt": "2026-12-11T02:21:22.636Z",
+  "aliasError": null,
+  "scope": "Observed previous V4 deployment; does not certify the new V5 revision.",
+  "source": "Vercel get_deployment, exact deployment ID and git metadata"
+}

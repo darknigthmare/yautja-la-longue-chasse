@@ -1,0 +1,26 @@
+✔ a material impulse moves the same ground point, hops, rolls, contacts the floor and rests at its new angle (6.149527ms)
+✔ a centred vertical impact hops and rolls without inventing planar displacement (1.870987ms)
+✔ negative and zero material doses, or non-finite directions and doses, leave the original state unchanged (0.217086ms)
+✔ repeated powerful admitted hits remain bounded and never mutate the original state (4.054484ms)
+✔ an admitted wall clips the real point and reflects motion without crossing it (1.379887ms)
+✔ a refused ground path stops at the last admitted point without inventing a wall sound (0.230557ms)
+✔ missing or throwing terrain resolution cannot move a shell or fabricate collision feedback (0.353482ms)
+✔ invalid or distant terrain correction never teleports the ground anchor (0.710129ms)
+✔ a side-view floor can provide a small admitted support-height correction (0.209936ms)
+✔ pause retains both clocks and exact references without collision queries or replayed contacts (0.532392ms)
+✔ invalid clocks and coordinates are rejected without advancing or invoking terrain (0.284769ms)
+✔ old saves are resting data while supplied corrupt or future motion is explicitly unreadable (0.244799ms)
+✔ checkpoint readers do not execute accessors or accept class/prototype payloads (0.155694ms)
+✔ sub-step time survives serialization and advances only when a full physical step is due (0.276717ms)
+✔ frame-rate partition and a long frame produce the same physical path to rest (7.895326ms)
+✔ a mid-flight JSON checkpoint resumes the same remaining trajectory and impact events (2.944393ms)
+✔ a restored sleeping shell keeps its last roll and emits no historical bounce (1.970587ms)
+✔ a long admitted frame bounds terrain queries and cannot create an unbounded catch-up (0.520273ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 208.111512

@@ -1,0 +1,20 @@
+✔ one material hit moves the same shell and landing never applies another condition loss (3.368151ms)
+✔ broken material remains mobile and recoverable without repeating failure or healing (1.376392ms)
+✔ a material hit cancels a hand recovery before pickup; no remote transfer follows (0.862789ms)
+✔ zero or invalid impulses and stale contact positions cannot modify the shell (0.29248ms)
+✔ the strict lifecycle reader preserves exact mid-flight state and rejects corrupted motion (0.940526ms)
+✔ a retained resting angle survives the pickup tick and is cleared from ground motion (0.999705ms)
+✔ Isles converts the admitted impact normal into planar motion without actor damage (2.110748ms)
+✔ Isles pauses, foreign terrains and death cannot advance motion or produce sounds (0.428034ms)
+✔ Isles will not slide a shell into water or across an unsupported height change (0.656098ms)
+✔ Isles uses the measured shell edge when a wall blocks motion (0.54431ms)
+✔ Isles ledger roundtrip resumes exact motion without mutating the live session (0.879264ms)
+✔ Isles object bitmap stays neutral while the carried rendering copy retains pickup angle (0.451981ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1431.26917

@@ -1,0 +1,6 @@
+
+/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-damage-surface-v5.test.mjs
+  31:13  error  Unexpected aliasing of 'this' to local variable  @typescript-eslint/no-this-alias
+
+✖ 1 problem (1 error, 0 warnings)
+

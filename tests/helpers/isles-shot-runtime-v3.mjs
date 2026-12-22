@@ -12,6 +12,10 @@ const bundle = await build({ stdin: { contents: `
   export * from './app/game/isles/islesSaveV1';
   export * from './app/game/isles/islesBiomaskV1';
   export * from './app/game/isles/islesEquipmentV268';
+  export * from './app/game/isles/islesGroundMaskGeometryV5';
+  export * from './app/game/isles/islesBiomaskSfxV4';
+  export * from './app/game/isles/islesBiomaskSfxProtocolV4';
+  export * from './app/game/isles/islesLocalGroundMaskAudioV5';
   export * from './app/game/systems/biomaskLifecycleV1';
 `, resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent" });
 export const R = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
