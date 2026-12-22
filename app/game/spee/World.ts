@@ -40,7 +40,7 @@ export class World {
   private hunter?:T.Group;
   private suited?:T.Group;
   private wall?:TrophyWall;
-  private readonly still=window.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false};
+  readonly still=window.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false};
   /** Register of the hunt, shown on the aft wall of the hangar. */
   takes:readonly ExoTake[]=[];
   get sighted(){return this.wall?.sight;}

@@ -1,0 +1,18 @@
+{
+  "cell": 1400, "share": 0.36, "ruinShare": 0.85, "slope": 5.5, "radius": 15, "quiet": 28,
+  "sense": 900, "overfly": 1800, "chain": 9000, "readRange": 3.4, "signs": 24, "known": 4, "teach": 2, "visits": 256,
+  "chronicles": [
+    {"title": "Les pierres d’hiver", "lines": ["Avant la pluie rouge, nous marchions derrière les grands troupeaux.", "Le plus vieux portait une pierre pour chaque hiver.", "Quand les pierres furent trop lourdes, il les dressa ici.", "Ajoute la tienne, ou passe en silence."]},
+    {"title": "Ceux du ciel", "lines": ["Ils sont tombés du ciel sans bruit, un soir de chaleur.", "Ils n’ont touché ni aux enfants, ni aux bêtes pleines.", "Ils ont cherché celui d’entre nous qui ne reculait pas.", "Nous avons gravé son nom. Ils ont emporté son crâne."]},
+    {"title": "La ligne des quatre", "lines": ["La bête aux hautes cornes ne dort que debout.", "Frappe quand son souffle se casse, jamais avant.", "Trois chasseurs ont écrit cette ligne avec leur sang.", "Le quatrième l’a finie."]},
+    {"title": "La colline répond", "lines": ["Nous avons creusé sous la colline, et la colline a répondu.", "Deux galeries se sont fermées sur ceux qui chantaient.", "Depuis, on frappe le sol trois fois avant d’entrer.", "Puis on écoute."]},
+    {"title": "Compter les lunes", "lines": ["Compte les lunes sur le bord de la pierre.", "À la septième, l’eau revient par le sud.", "À la neuvième, les rôdeurs suivent l’eau.", "Sois parti avant la dixième."]},
+    {"title": "La porte sans murs", "lines": ["Cette porte n’a jamais eu de murs.", "On la passait seul, sans arme, une fois dans sa vie.", "De l’autre côté, personne ne demandait ce que tu avais vu.", "On demandait ce que tu avais laissé."]},
+    {"title": "Le visiteur masqué", "lines": ["Le visiteur masqué a posé sa lame et s’est assis.", "Il a mangé notre viande et réparé notre feu.", "Au matin, la bête qui nous suivait gisait devant le seuil.", "Il n’a rien demandé. Nous avons gardé ses traces."]},
+    {"title": "La proie manquée", "lines": ["Ici repose une chasseresse qui laissa partir sa proie.", "La bête allaitait. Elle a baissé son arme.", "On s’est moqué d’elle tout un hiver.", "Au printemps, il restait des proies."]},
+    {"title": "L’étoile qui bouge", "lines": ["Nous avons suivi l’étoile qui bouge.", "Elle s’arrêtait toujours au-dessus des mêmes vallées.", "Nous y avons bâti, pour être vus.", "Personne n’est descendu."]},
+    {"title": "La place vide", "lines": ["Ne prends pas la pierre.", "Celui qui l’avait prise est revenu la rendre.", "Il avait vieilli plus que sa route.", "La place vide au bord du cercle est la sienne."]},
+    {"title": "Les maisons laissées", "lines": ["Les grands troupeaux n’ont pas reparu.", "Les rôdeurs sont venus jusqu’aux maisons, maigres.", "Nous leur avons laissé les maisons.", "Ce qui a faim n’est pas un ennemi."]},
+    {"title": "Toi qui lis", "lines": ["Toi qui lis, tu viens de loin, et tu portes des lames.", "Nous ne savons plus si nous t’attendions.", "Les pierres te montrent ce que nous avons aimé.", "Chasse bien, et laisse debout ce qui l’est."]}
+  ]
+}

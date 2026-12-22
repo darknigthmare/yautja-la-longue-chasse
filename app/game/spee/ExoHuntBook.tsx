@@ -3,11 +3,14 @@ import tuning from './data/exoHuntTuning.json';
 import {exoSpecies,exoSurveyProgress,sameExoWorld,type ExoWorld,type Niche} from './exoBestiary';
 import {exoTrophies} from './exoTrophies';
 import type {ExoHuntState} from './exoHuntState';
+import {SIGNS,STELAE,chronicleOf,decipher,learnedSigns,type RuinRegister} from './exoRuins';
+import {Inscription} from './ExoRuinHud';
+import stones from './ExoRuins.module.css';
 import {styleNote} from './exoHuntSession';
 import {worldName} from './ExoHuntHud';
 import css from './ExoHunt.module.css';
 
-type Props={save:ExoHuntState;here?:ExoWorld;onClose:()=>void};
+type Props={save:ExoHuntState;ruins?:RuinRegister|null;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const arms={blade:'Lames',plasma:'Plasma'};
@@ -28,9 +31,22 @@ function Skull({niche}:{niche:Niche}){
   return <svg viewBox="0 0 64 66" aria-hidden="true" className={css.skull}>{half}<g transform="matrix(-1 0 0 1 64 0)">{half}</g></svg>;
 }
 
-export function ExoHuntBook({save,here,onClose}:Props){
+/** Everything read so far, with today's knowledge of the signs: old lines clear up by themselves. */
+function Ruins({register:r}:{register?:RuinRegister|null}){
+  if(!r?.visits.length)return <p className={css.empty}>Aucune inscription relevée. Le masque signale les vestiges proches quand vous marchez ou survolez un monde lointain.</p>;
+  const learned=learnedSigns(r);
+  return <div className={stones.pages}><p className={stones.count}>Signes compris {learned} / {SIGNS} · Bâtisseurs inconnus</p>
+    {[...r.visits].reverse().map(v=>{
+      const c=chronicleOf(r,v);
+      return <article key={[v.system,v.body,v.x,v.y,v.z].join('/')} data-book-ruin={v.read.length}><h3>{c.title}<span>{v.read.length} / {STELAE}</span></h3>
+        <small>{worldName(v)}</small>
+        {c.lines.map((line,i)=>v.read.includes(i)?<Inscription key={i} words={decipher(line,learned)}/>:<p key={i} className={stones.missing}>Stèle non lue</p>)}</article>;
+    })}</div>;
+}
+
+export function ExoHuntBook({save,ruins,here,onClose}:Props){
   const close=here?'Reprendre la chasse':'Fermer';
-  const [page,setPage]=useState<'wall'|'species'>('wall');
+  const [page,setPage]=useState<'wall'|'species'|'ruins'>('wall');
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
   useEffect(()=>{back.current?.focus();},[]);
   useEffect(()=>{
@@ -55,9 +71,10 @@ export function ExoHuntBook({save,here,onClose}:Props){
     <nav aria-label="Registre">
       <button aria-pressed={page==='wall'} onClick={()=>setPage('wall')}>Mur des trophées</button>
       <button aria-pressed={page==='species'} onClick={()=>setPage('species')}>Espèces</button>
+      <button aria-pressed={page==='ruins'} onClick={()=>setPage('ruins')}>Vestiges</button>
     </nav>
     <div className={css.pages}>
-      {page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
+      {page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
         <Skull niche={t.niche}/><strong>{exoSpecies(t,t.niche)?.name}</strong>
         <small>{styleNote[t.style]} · {arms[t.weapon]}</small><small>{worldName(t)}</small><b>+{t.value}</b></li>)}</ul>:
         <p className={css.empty}>Le mur est nu. Abattez un rôdeur ou un dominant, rejoignez son corps et maintenez E pour prélever son crâne.</p>:

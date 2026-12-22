@@ -339,6 +339,61 @@ const scenes={
     assert.equal(over,false);
     await g.context.close();
   },
+  async vestiges(){
+    const ruin=(kind,at,look,more)=>({...home,animals:[],third:false,ruin:{kind,at,look,...more}});
+    const far=await open('vestiges');
+    await far.start(ruin('circle',[7,27],[0,0]));await far.pause(400);
+    assert.match(await far.page.locator('[data-ruin-range]').textContent(),/Vestiges/);
+    await far.shot('35-cercle');await far.context.close();
+    const g=await open('vestiges'),{page,key,pause}=g;
+    await g.start(ruin('circle',[7.3,7.3],[0,0]));await pause(300);
+    const button=page.locator('[data-exo-action="read"]');await button.waitFor();
+    await g.shot('36-stele-proche');
+    await key('e');await page.locator('[data-stela-read="1"]').waitFor();await pause(200);
+    assert.ok(await page.locator('[data-stela] svg[aria-label="signe inconnu"]').count()>0);
+    await g.shot('37-lecture');
+    await key('e');await page.locator('[data-stela]').waitFor({state:'detached'});
+    const kept=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.ruins')));
+    assert.equal(kept.visits[0].read.length,1);
+    await g.context.close();
+  },
+  async sanctuaire(){
+    const far=await open('sanctuaire');
+    await far.start({...home,animals:[],ruin:{kind:'sanctuary',at:[5,27],look:[0,0],read:[0,1,3],others:1}});await far.pause(400);
+    await far.shot('38-sanctuaire');await far.context.close();
+    const g=await open('sanctuaire'),{page,key,pause}=g;
+    await g.start({...home,animals:[],third:false,ruin:{kind:'sanctuary',at:[0,-11.6],look:[0,0],read:[0,1,3],others:2}});await pause(300);
+    await key('e');await page.locator('[data-stela-read="4"]').waitFor();
+    assert.match(await page.locator('[data-stela]').textContent(),/Site lu en entier/);
+    await g.shot('39-site-complet');
+    await key('e');await key('l');await page.getByRole('button',{name:'Vestiges',exact:true}).click();
+    assert.equal(await page.locator('[data-book-ruin="4"]').count(),3);
+    await g.shot('40-registre-vestiges');
+    await g.context.close();
+  },
+  async porte(){
+    const g=await open('porte'),{key,pause}=g;
+    await g.start({...home,animals:[],ruin:{kind:'gate',at:[1,17],look:[0,-10]}});await pause(400);
+    await g.shot('41-porte');
+    await key('t');await pause(300);await g.shot('42-porte-thermique');
+    await g.context.close();
+  },
+  async steletactile(){
+    const g=await open('steletactile',{size:[390,844],touch:true}),{page,pause}=g;
+    page.setDefaultTimeout(40000);
+    await g.start({...home,animals:[],third:false,ruin:{kind:'circle',at:[7.3,7.3],look:[0,0]}});await pause(300);
+    await g.shot('43-stele-390');
+    assert.equal(await page.evaluate(()=>{
+      const r=n=>document.querySelector('[class*='+n+']').getBoundingClientRect(),a=r('bearing'),hit=b=>a.top<b.bottom&&a.bottom>b.top&&a.left<b.right&&a.right>b.left;
+      return hit(r('mission'))||hit(r('telemetry'));
+    }),false);
+    await page.locator('[data-exo-action="read"]').tap();await page.locator('[data-stela-read="1"]').waitFor();await pause(200);
+    await g.shot('44-lecture-390');
+    const box=await page.locator('[data-stela]').boundingBox();
+    assert.ok(box.x>=0&&box.x+box.width<=390);
+    await page.locator('[data-stela] button').tap();await page.locator('[data-stela]').waitFor({state:'detached'});
+    await g.context.close();
+  },
   async cadence(){
     const g=await open('cadence');
     await g.start({...home,animals:[]});

@@ -7,6 +7,7 @@ import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
 import {ExoHabitat} from './ExoHabitat';
 import {fieldScout} from './PlanetScout';
 import {ExoCombatView} from './ExoCombatView';
+import {ExoRuinView} from './ExoRuinView';
 import {makeTerrain,rangeTo,travel,type ExoTerrain} from './exoTerrain';
 import {drillSite,surfaceOrbit,type ExoSurface} from './exoSurface';
 import {StarView} from './StarView';
@@ -80,6 +81,7 @@ export class ExoView{
   private warmed=false;
   private readonly hunter=fieldScout().scout;
   private readonly combat=new ExoCombatView();
+  private readonly ruins:ExoRuinView;
   private readonly jolt=new T.Vector3();
   private readonly sun=new T.DirectionalLight(0xffecc9,2.4);
   private readonly ambient=new T.HemisphereLight(0xd8efff,0x948295,1.8);
@@ -101,6 +103,7 @@ export class ExoView{
     this.craft.add(this.instruments.root);
     const noise=world.orbit.bayMaps.noise;
     this.ground=new ExoGround(noise);
+    this.ruins=new ExoRuinView(noise);
     this.sky=new StarView(noise);
     this.haze=canopy(noise);
     this.atmosphere.add(this.haze.mesh);
@@ -108,7 +111,7 @@ export class ExoView{
     this.combat.equip(this.hunter);
     this.scene.add(this.combat.root,this.combat.flash);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
-    this.scene.add(this.ground.mesh,this.life.root,this.hunter,this.craft,this.sun,this.ambient,this.shadow,this.aim);
+    this.scene.add(this.ground.mesh,this.ruins.root,this.life.root,this.hunter,this.craft,this.sun,this.ambient,this.shadow,this.aim);
   }
 
   private target(e:ExoSurface,b:StarNode,chart:ExoChart){
@@ -231,6 +234,9 @@ export class ExoView{
       this.shadow.material.opacity=.38*(1-h/48);
       this.aim.visible=foot&&!at&&!session?.sight&&!(session&&Object.keys(session.hunt.actors).length);
       if(this.aim.visible&&chart)this.target(e,b,chart);
+      this.ruins.root.visible=!!chart&&!e.underground;
+      this.life.clearings=hunt?.ruins?.sites.map(r=>r.site)??[];
+      if(chart)this.ruins.update(hunt?.ruins,chart,b,f.time,thermal,this.world.still.matches);
       if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt});
       else this.life.root.visible=false;
       if(session&&chart)this.combat.update(e,hunt!,c,{dt,time:f.time,first:this.world.firstPerson,yaw,feet:pos,
@@ -247,7 +253,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
+    this.ruins.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
     for(const root of [this.scene,this.atmosphere]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

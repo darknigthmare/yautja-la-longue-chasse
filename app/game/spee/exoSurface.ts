@@ -5,6 +5,7 @@ import {V,mul,dot,unit,norm,clamp,starSystem,type StarNode} from './starCatalog'
 import {starLanding,type StarFlight} from './starflight';
 import {stepTraffic} from './starTraffic';
 import {CUT_RADIUS,makeTerrain,rangeTo,rotateBody,surfaceFrame,surfacePoint,travel,wrap,type ExoDig,type ExoPoint} from './exoTerrain';
+import {ruinBlocks,ruinHere} from './exoRuins';
 import type {Controls} from './simulation';
 import type {SpaceLog} from './space';
 
@@ -59,6 +60,9 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
   f.warning='';
   const terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);
   const passage=e.onFoot&&terrain.passage(e,e.underground);
+  const remains=()=>ruinHere({system:f.systemId,body:b.id},e,terrain);
+  // Whoever built these stones, nobody digs under them.
+  if((action==='bore'||action==='dig')&&!passage&&remains())return block('Vestiges sous vos pieds. Le forage reste au repos.');
   if(action==='bore'||action==='dig'&&passage){
     const changed=excavateGallery(log,terrain,action==='dig');
     if(changed&&!passage)disturbBiosphere(log,log.exoGalleries![log.exoGalleries!.length-1]);
@@ -111,6 +115,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
     return true;
   }
   if(e.altitude>LAND_HEIGHT)return block('Descendez à moins de 40 m du sol.');
+  if(remains())return block('Vestiges sous la zone de pose. Décalez la navette.');
   if(!clearOfGalleries(terrain,e))return block('Galerie sous la zone de pose. Décalez la navette.');
   if(log.exoDigs?.some(d=>d.body===b.id&&d.system===f.systemId&&rangeTo(e,d,b.radius).distance<6+CUT_RADIUS))
     return block('Sol excavé sous le train. Décalez la navette.');
@@ -168,6 +173,10 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
     next=travel(e,bearing,e.motion*dt,radius);
     const step=terrain.step(e,next,e.underground);
     if(!step.allowed||e.ship&&rangeTo(next,e.ship,b.radius).distance<6){e.motion=0;return;}
+    if(!step.underground){
+      const near=ruinHere({system:f.systemId,body:b.id},next,terrain);
+      if(near&&ruinBlocks(near,e,next,b.radius)){e.motion=0;return;}
+    }
     ground=step.height;
     if(step.underground)e.underground=true;
     else delete e.underground;

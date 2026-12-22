@@ -45,6 +45,17 @@ export function localChart(origin:ExoPoint,terrain:ExoTerrain){
 }
 export type ExoChart=ReturnType<typeof localChart>;
 
+/** Exact rigid change from the tangent frame of a fixed site to the floating chart,
+ * including curvature and poles. */
+export function alignFrame(site:ExoPoint,chart:ExoChart,matrix:T.Matrix4){
+  const a=surfaceFrame(site),b=chart.axes,q=chart.project(mul(a.up,chart.terrain.radius),0);
+  return matrix.set(
+     dot(a.east,b.east), dot(a.up,b.east),-dot(a.north,b.east),q.x,
+     dot(a.east,b.up),   dot(a.up,b.up),  -dot(a.north,b.up),  q.y,
+    -dot(a.east,b.north),-dot(a.up,b.north),dot(a.north,b.north),q.z,
+    0,0,0,1);
+}
+
 const spokes=112,rings=129;
 function geometry(){
   const geo=new T.BufferGeometry();
@@ -116,13 +127,7 @@ export class ExoGround{
         saved={root,sections:site.sections,blocked:site.blocked};
         this.resident.set(site,saved);
       }
-      // Exact rigid change of tangent frame, including curvature and poles.
-      const a=surfaceFrame(site),b=chart.axes,q=chart.project(mul(a.up,chart.terrain.radius),0);
-      saved.root.matrix.set(
-         dot(a.east,b.east), dot(a.up,b.east),-dot(a.north,b.east),q.x,
-         dot(a.east,b.up),   dot(a.up,b.up),  -dot(a.north,b.up),  q.y,
-        -dot(a.east,b.north),-dot(a.up,b.north),dot(a.north,b.north),q.z,
-        0,0,0,1);
+      alignFrame(site,chart,saved.root.matrix);
       saved.root.matrixWorldNeedsUpdate=true;
       const p=chart.position(site);
       visible.push({...g.local,x:p.x,z:p.z,heading:chart.yaw(site,site.heading)});

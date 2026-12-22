@@ -9,6 +9,7 @@ import {
 import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
 import {atTrophyWall, exoCarried, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
 import type {ResidentControl} from './biosphere';
+import type {RuinScene} from './exoRuinSession';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 
@@ -224,5 +225,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {session: ExoHuntSession; events: ExoHuntEvent[]};
+export type HuntScene = {session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

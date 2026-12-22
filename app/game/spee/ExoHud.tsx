@@ -1,5 +1,7 @@
 import type {ReactNode} from 'react';
 import {ExoHuntHud} from './ExoHuntHud';
+import {RuinBearing,StelaPanel} from './ExoRuinHud';
+import type {RuinReadout} from './exoRuinSession';
 import type {HuntReadout} from './exoHuntSession';
 import type {HuntCommand} from './inputs';
 import {BOARD_RANGE,LAND_HEIGHT,DIG_LIMIT,type ExoAction} from './exoSurface';
@@ -16,8 +18,8 @@ import css from './ExoHud.module.css';
 const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',landed:'Au sol',foot:'Exploration'};
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
-type Props={hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({s,act,view,pad,hunt,hunter,hold}:Props){
+type Props={ruins?:RuinReadout|null;stela?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -32,7 +34,8 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold}:Props){
     tunnel.site.sections===MAX_SECTIONS?'Longueur maximale · Suivez les flèches cyan pour sortir':
     'B à moins de 3 m pour prolonger · Flèches cyan vers la sortie':
     'B · Ouvrir une galerie à 3 m G · Forer à 5 m';
-  const hunting=!!hunt&&onFoot&&!tunnel,busy=hunting&&(hunt.threats.length>0||!!hunt.sight||!!hunt.trophy);
+  const hunting=!!hunt&&onFoot&&!tunnel,reading=!!ruins?.text,facing=!!ruins?.stela&&onFoot&&!tunnel&&!hunt?.trophy,
+    busy=reading||hunting&&(hunt.threats.length>0||!!hunt.sight||!!hunt.trophy);
   const boards=!ship||ship.distance<=BOARD_RANGE;
   const action=(a:ExoAction,key:string,name:string,active=false,disabled=false)=>
     <button className={active?base.primary:undefined} data-exo-action={a} disabled={disabled}
@@ -61,14 +64,17 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold}:Props){
     </div>
     {!onFoot&&hunt?.notice&&<strong role="status" className={css.brief} data-tone={hunt.notice.tone}>{hunt.notice.text}</strong>}
     {hunting&&hunter&&hold&&<ExoHuntHud hunt={hunt} act={hunter} hold={hold}/>}
+    {ruins&&!tunnel&&!busy&&<RuinBearing ruins={ruins}/>}
+    {ruins&&stela&&<StelaPanel ruins={ruins} close={stela}/>}
     <div className={base.prompt+' '+css.notice} data-hunting={hunting||undefined}>
-      {f.warning?<strong role="status">{f.warning}</strong>:onFoot?hunting?hunt.core&&!busy?<small>E · Analyser la carotte profonde</small>:null:<small>{instruction}</small>:
+      {f.warning?<strong role="status">{f.warning}</strong>:onFoot?hunting?hunt.core&&!busy&&!facing?<small>E · Analyser la carotte profonde</small>:null:<small>{instruction}</small>:
         assist?<small>Guidage vertical · Cap libre</small>:landed?null:
         <small>{e.altitude>LAND_HEIGHT?'Descendez à moins de 40 m pour vous poser':'Pose possible'}</small>}
     </div>
     <div className={base.actions+' '+(hunting?css.hunting:'')}>
-      {onFoot&&!busy&&(!tunnel||blocked)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,remaining>GALLERY_REACH)}
-      {onFoot&&!busy&&!blocked&&action('bore','B',tunnel?'Prolonger':'Percer une galerie',!hunting,
+      {facing&&stela&&!reading&&<button className={base.primary} data-exo-action="read" onClick={event=>{stela();event.currentTarget.blur();}}><kbd>E</kbd>{ruins.stela!.read?'Relire la stèle':'Lire la stèle'}</button>}
+      {onFoot&&!busy&&(tunnel?blocked:!ruins?.here)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,remaining>GALLERY_REACH)}
+      {onFoot&&!busy&&!blocked&&(tunnel||!ruins?.here)&&action('bore','B',tunnel?'Prolonger':'Percer une galerie',!hunting,
         remaining>GALLERY_REACH||tunnel?.site.sections===MAX_SECTIONS)}
       {!tunnel&&(!hunting||boards&&!hunt.trophy)&&(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
         ship?ship.distance>BOARD_RANGE:e.altitude>LAND_HEIGHT)}

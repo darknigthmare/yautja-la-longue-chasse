@@ -10,7 +10,8 @@ import {departSystem} from '../../app/game/spee/navigation';
 import {starCommand,starTarget,stepStarflight} from '../../app/game/spee/starflight';
 import {exoCommand,stepExo} from '../../app/game/spee/exoSurface';
 import {mul,starSystem} from '../../app/game/spee/starCatalog';
-import {makeTerrain,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
+import {makeTerrain,rangeTo,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
+import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
 import {plotIndex,regionKey,regionOf} from '../../app/game/spee/habitatCells';
 import {exoNiche,exoProtection,type ExoProtection,type Niche} from '../../app/game/spee/exoBestiary';
 import {newExoHuntState,encodeExoHuntState,EXO_HUNT_KEY} from '../../app/game/spee/exoHuntState';
@@ -19,7 +20,9 @@ import {exoSpecies} from '../../app/game/spee/exoBestiary';
 import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
-type Stage={system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[]};
+type Stage={system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];
+  /** Stand at a point of the plan of the nearest site of this kind, facing another. */
+  ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
 
 function specimen(w:{system:string;body:string},{niche,protection}:Animal,index:number){
@@ -46,6 +49,15 @@ async function stage(o:Stage){
   stepExo(log,idle,13);exoCommand(log,'interact');exoCommand(log,'interact');
   const e=log.exo!,w={system:o.system,body:body.id};
   e.heading=o.heading??0;
+  if(o.ruin){
+    const ground=makeTerrain(body),{kind,at,look,read,others=0}=o.ruin,all=ruinsNear(w,e,9000,ground).map(n=>n.site);
+    const site=all.find(n=>n.kind===kind)!;
+    Object.assign(e,ruinPoint(site,...at,body.radius));
+    e.heading=rangeTo(e,ruinPoint(site,...look,body.radius),body.radius).bearing;
+    const visits=all.filter(n=>n!==site).slice(0,others).map(({x,y,z})=>({...w,x,y,z,read:[0,1,2,3],jd}));
+    if(read)visits.push({...w,x:site.x,y:site.y,z:site.z,read,jd});
+    localStorage.setItem(RUIN_KEY,JSON.stringify({version:1,visits} satisfies RuinRegister));
+  }
   // Clear ground around the hunter: only the staged residents remain in reach.
   const biosphere=log.biosphere!;
   for(const h of biosphere.regions)h.animals=[];

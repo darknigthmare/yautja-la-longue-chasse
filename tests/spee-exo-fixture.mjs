@@ -11,6 +11,8 @@ const {outputFiles} = await build({
     export * from './exoHuntState';
     export * from './exoHunt';
     export * from './exoHuntSession';
+    export * from './exoRuins';
+    export * from './exoRuinSession';
     export * from './biosphere';
     export * from './habitatCells';
     export {makeTerrain, travel, wrap, surfaceFrame, rangeTo} from './exoTerrain';
