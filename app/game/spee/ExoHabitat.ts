@@ -58,7 +58,7 @@ export class ExoHabitat{
   private readonly living:LivingPools;
   private readonly wilds:WildLife;
   readonly titans:TitanView;
-  private readonly fx=new MonsterFx();
+  readonly fx=new MonsterFx();
   readonly landmarks:LandmarkView;
   private ecology?:Ecology;
   private native='';

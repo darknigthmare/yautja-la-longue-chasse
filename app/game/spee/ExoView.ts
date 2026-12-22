@@ -30,6 +30,7 @@ import {mul} from './starCatalog';
 import {starLanding,type StarNode} from './starflight';
 import {createShip,landingConfiguration,setShipFlying} from './models';
 import type {World} from './World';
+import {LeapView,kicked} from './ExoLeapView';
 import type {HuntScene} from './exoHuntSession';
 import {missionJD,type SpeeState} from './simulation';
 
@@ -66,6 +67,7 @@ export class ExoView{
   private warmed=false;
   private readonly hunter=fieldScout().scout;
   private readonly combat=new ExoCombatView();
+  private readonly leap=new LeapView();
   private readonly ruins:ExoRuinView;
   private readonly veins=new ExoVeinView();
   private readonly camps=new ExoCampView();
@@ -99,7 +101,7 @@ export class ExoView{
     this.scene.add(this.combat.root,this.combat.flash);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
-      this.rain.mesh,this.shadow,this.aim);
+      this.rain.mesh,this.shadow,this.aim,this.leap.mark);
   }
 
   private side=1;
@@ -189,9 +191,12 @@ export class ExoView{
     const yaw=chart?.yaw(e,e.heading)??e.heading;
     const hang=mount&&chart?this.life.titans.hang(hunt?.wild?.titans,e,{chart,radius:b.radius,time:f.time}):undefined;
     if(!hang)this.life.titans.hang(undefined,e,{chart:chart!,radius:b.radius,time:f.time});
-    const feet=hang?this.carried(hang.p,dt):pos;
+    const jump=foot?hunt?.leap:undefined,flown=jump?.phase==='air';
+    const feet=hang?this.carried(hang.p,dt):flown?pos.clone().setY(pos.y+jump.high):pos;
+    const sunk=this.leap.update(jump,foot?hunt?.leapt:undefined,dt,this.world.still.matches);
+    if(foot&&chart)for(const c of hunt?.leapt??[])this.life.fx.thump(c.type==='land'?pos:feet,kicked(c));
     this.mounted=!!hang;
-    const cameraTarget=feet.clone().add(new T.Vector3(0,h,0));
+    const cameraTarget=feet.clone().add(new T.Vector3(0,h-sunk*(third?.45:1),0));
     const downward=T.MathUtils.smoothstep(Math.log10(h+1),1.2,5);
     const tilt=at?(at.open?.38:.13):third?(hang?hang.seat.limb?.12:.42:foot?hunt?.2:.32:.27):foot?hunt?.06:.2:.12;
     const pitch=T.MathUtils.clamp(e.pitch-tilt-downward*1.04,-1.47,1.3);
@@ -276,7 +281,9 @@ export class ExoView{
       }
       this.combat.veil(this.hunter,f.time,e.motion>.05,!!session?.hunt.cloaked);
       if(hang)this.onHide(hang);
-      else if(chart&&this.hunter.visible)this.onWall(e,chart,at?undefined:wallAt(e,this.terrain),dt);
+      else if(chart&&this.hunter.visible)this.onWall(e,chart,at||flown?undefined:wallAt(e,this.terrain),dt);
+      if(!hang&&this.hunter.visible)this.leap.pose(this.hunter);
+      this.leap.draw(jump?.aim,chart,b.radius,(x,z)=>this.cities.roof(x,z),pos);
       // A real shadow replaces the soft disc wherever the tier casts one.
       const cast=air.key.castShadow&&!at&&!masked&&h<220;
       this.shadow.visible=h<48&&!cast&&(!foot||!this.world.firstPerson);
@@ -284,7 +291,7 @@ export class ExoView{
       this.shadow.scale.set(foot?.57:5.7,1,foot?.43:7);
       this.shadow.rotation.y=-yaw;
       this.shadow.material.opacity=.38*(1-h/48);
-      this.aim.visible=foot&&!at&&!session?.sight&&!(session&&Object.keys(session.hunt.actors).length);
+      this.aim.visible=foot&&!at&&!jump&&!session?.sight&&!(session&&Object.keys(session.hunt.actors).length);
       if(this.aim.visible&&chart)this.target(e,b,chart);
       this.ruins.root.visible=!!chart&&!e.underground;
       const town=hunt?.wild?.city;
@@ -330,7 +337,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.instruments.dispose();this.drive.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

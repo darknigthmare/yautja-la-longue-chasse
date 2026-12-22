@@ -74,7 +74,7 @@ export function ExoHuntHud({hunt:h,act,hold}:Props){
       {button('decoy','Leurre','⌁',h.decoy.left>0,!h.decoy.ready)}
       {button('heal','Soin','✚',h.healing>0,!h.kits||h.health>=100)}{button('book','Trophées','◈')}
     </div>
-    <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>1</kbd>Lourd</span>{!h.spear&&<span><kbd>2</kbd>Lance</span>}<span><kbd>3</kbd>Parade</span><span><kbd>R</kbd>Plasma</span><span><kbd>Espace</kbd>Esquive</span>
+    <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>1</kbd>Lourd</span>{!h.spear&&<span><kbd>2</kbd>Lance</span>}<span><kbd>3</kbd>Parade</span><span><kbd>R</kbd>Plasma</span><span><kbd>Espace</kbd>Esquive</span><span><kbd>N</kbd>Bond</span>
       <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Vision</span>{h.decoy.ready&&<span><kbd>J</kbd>Leurre</span>}<span><kbd>L</kbd>Trophées</span></div>
   </div>;
 }

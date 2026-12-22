@@ -26,3 +26,9 @@
 @media (max-height:590px) and (max-width:969px) {.hunting.hunting {bottom:118px}}
 .brief {position:absolute;left:50%;top:34%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:9px 16px;text-align:center;background:#03131bd9;color:#ffc9a0;font:570 15px/1.4 system-ui,sans-serif}
 .brief[data-tone=good] {color:#89efdc}
+.leap {position:absolute;left:50%;top:57%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-size:13px;color:#e4f4f1;padding:5px 11px;background:#06161dd9;pointer-events:none;white-space:nowrap}
+.leap:empty {display:none}
+.leap i {width:96px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mint) var(--fill),#ffffff3d var(--fill))}
+.leap b {font-weight:600;font-variant-numeric:tabular-nums}
+.leap span {color:#ffc36b}
+.leap em {font-style:normal;color:#9fc4bf}

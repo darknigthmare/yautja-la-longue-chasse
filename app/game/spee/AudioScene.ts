@@ -1,3 +1,4 @@
+import type {LeapCue} from './exoLeapSession';
 import type {ExoHuntEvent} from './exoHunt';
 import type {ExoSurface} from './exoSurface';
 import type {DuelCue} from './starDuel';
@@ -42,6 +43,7 @@ const hunt = {
   parried: { tones: [tone(2350, 2200, .5, .05), tone(3170, 3010, .42, .03), tone(170, 60, .22, .09)], noises: [noise(5200, 1800, .1, .2)] },
   plasma: { tones: [tone(980, 92, .27, .075), tone(210, 58, .34, .06)], noises: [noise(2600, 240, .3, .15)] },
   dodge: { noises: [noise(420, 1500, .2, .15)] },
+  dive: { tones: [tone(240, 90, .3, .05)], noises: [noise(500, 2400, .34, .13)] },
   wound: { tones: [tone(190, 74, .18, .08)], noises: [noise(900, 260, .16, .17)] },
   weak: { tones: [tone(520, 1040, .13, .05), tone(150, 48, .3, .1)], noises: [noise(1500, 300, .24, .2)] },
   hurt: { tones: [tone(96, 38, .38, .15)], noises: [noise(380, 120, .3, .24)] },
@@ -251,6 +253,16 @@ export class AudioScene {
     }
   }
 
+  /** Legs that push, air that parts, and the weight that comes back. */
+  leap(cues: readonly LeapCue[]) {
+    if (this.disposed || this.context?.state !== 'running') return;
+    for (const c of cues) {
+      if (c.type === 'dive') { this.cue(this.movement, hunt.dive); continue; }
+      const k = c.type === 'leap' ? c.charge : Math.min(1, c.speed / 16), v = .1 + .2 * k;
+      if (c.type === 'leap') this.cue(this.movement, { tones: [tone(130 - 30 * k, 58, .14, v * .5)], noises: [noise(260, 1300 + 900 * k, .24 + .2 * k, v)] });
+      else this.cue(this.movement, { tones: [tone(92 - 34 * k, 34, .16 + .2 * k, v)], noises: [noise(c.kind === 'ground' ? 700 : 1500, 160, .16 + .16 * k, v)] });
+    }
+  }
   /** One footfall of a colossus: lower and longer than any beast. */
   tread() { if (!this.disposed && this.context?.state === 'running') this.cue(this.surroundings, hunt.tread); }
 

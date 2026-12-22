@@ -674,6 +674,69 @@ const scenes={
     await g.context.close();
   },
   /** Relief of each biome, from the foot of the walls and from the crests. SPEE_QA_BIOME narrows the list. */
+  /** The leap: loaded legs, the arc, the landing, then a leap seen through the mask. */
+  async saut(){
+    const g=await open('saut'),{page}=g,till=async (selector,label)=>{await page.evaluate(s=>window.speeHold(s),selector);await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});if(label)await g.shot(label);};
+    await g.start({...home,sky:{biome:'jungle',sun:.45,cover:.35},vista:'foot',animals:[],third:true});
+    const g0=Number(await page.locator('[data-exo-gravity]').getAttribute('data-exo-gravity'));assert.ok(g0>.04&&g0<1,'gravité '+g0);
+    const where=()=>page.evaluate(()=>{const d=document.querySelector('[data-exo-lat]').dataset;return [d.exoLat,d.exoLon].join();}),from=await where();
+    await page.keyboard.down('w');await page.keyboard.down('n');
+    await till('[data-exo-leap=crouch]');await g.go();await g.pause(700);await page.evaluate(()=>window.speeFreeze());await g.shot('230-charge');
+    await page.keyboard.up('n');await g.go();
+    await till('[data-exo-leap=air]','231-envol');await g.go();await g.pause(420);await page.evaluate(()=>window.speeFreeze());await g.shot('232-sommet');
+    const high=Number(await page.locator('[data-exo-leap]').getAttribute('data-exo-high'));assert.ok(high>1.5,'hauteur '+high);await g.go();
+    await g.key('f');await till('[data-ready=true]');await g.go();await g.pause(200);await page.evaluate(()=>window.speeFreeze());await g.shot('233-lames-pretes');await g.go();
+    await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{polling:30});await g.shot('234-reception');
+    await page.keyboard.up('w');assert.notEqual(await where(),from);await g.context.close();
+  },
+  /** On a moon the light pull carries far, and the fall is slow. */
+  async sautlune(){
+    const g=await open('sautlune'),{page}=g;
+    await g.start({...home,moon:true,animals:[],third:true});
+    const pull=Number(await page.locator('[data-exo-gravity]').getAttribute('data-exo-gravity'));assert.ok(pull<.27,'gravité '+pull);
+    const from=await page.evaluate(()=>window.speeTime());
+    await page.keyboard.down('w');await page.keyboard.down('Shift');await page.keyboard.down('Space');await g.pause(700);await page.keyboard.up('Space');await page.keyboard.up('Shift');
+    await page.waitForFunction(()=>document.querySelector('[data-exo-leap=air]'),null,{polling:20});await g.pause(1500);await g.shot('240-saut-lune');
+    const high=Number(await page.locator('[data-exo-leap]').getAttribute('data-exo-high'));
+    await page.getByText('Bondir encore · Plonger').waitFor();await g.key('n');
+    await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{polling:20});
+    const spent=await page.evaluate(()=>window.speeTime())-from;console.log('gravité',pull,'hauteur',high,'durée',Math.round(spent),'ms');assert.ok(high>4&&spent<9000);
+    await page.keyboard.up('w');await g.context.close();
+  },
+  /** A wall taken in flight, then left by a second bound. */
+  async sautparoi(){
+    const g=await open('sautparoi'),{page}=g;
+    await g.start({...home,sky:{biome:'desert',sun:.45,cover:.2},vista:'wall',animals:[],third:true});
+    const floor=()=>page.evaluate(()=>+document.querySelector('[data-exo-ground]').dataset.exoGround),from=await floor();
+    await page.keyboard.down('w');
+    for(let i=0;i<4;i++){
+      await page.keyboard.down('n');await g.pause(620);await page.keyboard.up('n');
+      await page.waitForFunction(()=>document.querySelector('[data-exo-leap=air]'),null,{polling:20});await g.pause(260);if(i===1)await g.shot('235-paroi-vol');
+      await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{polling:20});if(i===1)await g.shot('236-paroi-prise');
+    }
+    await page.keyboard.up('w');const rise=await floor()-from;console.log('montée en quatre bonds',rise.toFixed(1),'m');assert.ok(rise>4,'montée '+rise);
+    await g.context.close();
+  },
+  /** The blades fall with the hunter on a prey. */
+  async plongeon(){
+    const g=await open('plongeon'),{page}=g;
+    await g.start({...home,third:true,animals:[{...stalker(9),niche:'grazer'}],surveyed:['grazer']});
+    await page.keyboard.down('w');await page.keyboard.down('n');await g.pause(420);await page.keyboard.up('n');
+    await page.waitForFunction(()=>document.querySelector('[data-exo-leap=air]'),null,{polling:20});await g.key('1');
+    await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{polling:20});await g.shot('237-plongeon');
+    await page.keyboard.up('w');await g.pause(300);
+    const s=await page.evaluate(()=>({...document.querySelector('[data-hunt-health]').dataset}));console.log(JSON.stringify(s));await g.context.close();
+  },
+  async sauttactile(){
+    const g=await open('sauttactile',{size:[390,844],touch:true}),{page}=g;
+    await g.start({...home,third:true,animals:[stalker(22)],hunt:{health:62},surveyed:['stalker']});
+    const b=page.getByRole('button',{name:'Bondir'});await b.waitFor();
+    await b.dispatchEvent('pointerdown',{pointerId:1,pointerType:'touch',isPrimary:true});await page.waitForFunction(()=>document.querySelector('[data-exo-leap=crouch]'),null,{polling:20});await g.pause(500);
+    await g.shot('238-saut-390');const over=await g.overlaps();
+    await b.dispatchEvent('pointerup',{pointerId:1,pointerType:'touch',isPrimary:true});
+    await page.waitForFunction(()=>document.querySelector('[data-exo-leap=air]'),null,{polling:20});await g.shot('239-vol-390');
+    assert.deepEqual(over,[]);await g.context.close();
+  },
   async relief(){
     for(const biome of (process.env.SPEE_QA_BIOME||'jungle,fungal,desert,ice,volcano,ocean,swamp,ruins').split(','))
       for(const vista of (process.env.SPEE_QA_VISTA||'foot,crest,wall,air').split(',')){

@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import type {CSSProperties,ReactNode} from 'react';
 import {ExoHuntHud} from './ExoHuntHud';
 import {CallLine} from './ClanCalls';
 import type {CallProgress} from './exoCalls';
@@ -10,6 +10,7 @@ import {RuinBearing,StelaPanel} from './ExoRuinHud';
 import type {RuinReadout} from './exoRuinSession';
 import type {GearReadout} from './exoGearSession';
 import type {HuntReadout} from './exoHuntSession';
+import type {LeapReadout} from './exoLeapSession';
 import type {HuntCommand} from './inputs';
 import {BOARD_RANGE,LAND_HEIGHT,DIG_LIMIT,type ExoAction} from './exoSurface';
 import {makeTerrain,rangeTo} from './exoTerrain';
@@ -28,8 +29,8 @@ const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',lande
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
 type Fires={fire:()=>void;fireAnswer:(index:number)=>void;fireConfirm:()=>void;fireLeave:()=>void};
-type Props={wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,harvest,consult,camp,fires,wild}:Props){
+type Props={leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -70,6 +71,7 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
       <small data-exo-signature={own.key}><b>{own.name}</b></small>
       {!onFoot&&<small>{own.note}</small>}
       {!tunnel&&<small data-exo-weather={sky.kind}>{sky.name} · Vent {Math.round(sky.wind)} m/s</small>}
+      {leap&&<small data-exo-gravity={leap.weight.toFixed(3)}>Gravité {leap.weight.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} g</small>}
       {hunting&&hunt.air&&<small data-exo-air>{hunt.air}</small>}
       <small className={onFoot&&!tunnel?css.coordinates:undefined}>{e.lat.toFixed(5)}° · {e.lon.toFixed(5)}°</small>
       {call&&<CallLine call={call}/>}
@@ -93,6 +95,11 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
     {ruins&&!tunnel&&!busy&&<RuinBearing ruins={ruins}/>}
     {camp&&!tunnel&&!busy&&<CampBearing camp={camp}/>}
     {camp&&fires&&<FirePanel camp={camp} pick={fires.fireAnswer} confirm={fires.fireConfirm} close={fires.fireLeave}/>}
+    {leap?.phase&&<div className={css.leap} data-exo-leap={leap.phase} data-exo-high={leap.high.toFixed(1)} data-ready={leap.blade||undefined}>
+      {leap.phase==='crouch'?<><i style={{'--fill':Math.round(leap.charge*100)+'%'} as CSSProperties}/>{leap.charge>=1?'Pleine détente':'Détente'}</>:
+        leap.high>1.5&&<b>{leap.high.toFixed(leap.high<10?1:0).replace('.',',')} m</b>}
+      {leap.phase==='air'&&leap.high>5&&!leap.dive&&<em>Bondir encore · Plonger</em>}
+      {leap.phase==='air'&&leap.blade&&<span>Lames prêtes</span>}</div>}
     {ruins&&stela&&<StelaPanel ruins={ruins} close={stela}/>}
     <div className={base.prompt+' '+css.notice} data-hunting={hunting||undefined}>
       {f.warning?<strong role="status">{f.warning}</strong>:onFoot?hunting?hunt.core&&!busy&&!facing?<small>E · Analyser la carotte profonde</small>:null:<small>{instruction}</small>:
@@ -116,7 +123,7 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
       {!onFoot&&action('land','N',assist?'Pilotage libre':'Rejoindre l’orbite')}
       {!riding&&<button onClick={event=>{view();event.currentTarget.blur();}}><kbd>V</kbd>{s.third?'Vue interne':'Vue arrière'}</button>}
     </div>
-    {!hunting&&<div className={base.instructions}>ZQSD · Déplacement Maj · Accélérer {!onFoot&&'Espace / C · Monter / Descendre'}</div>}
+    {!hunting&&<div className={base.instructions}>ZQSD · Déplacement Maj · Accélérer {onFoot?'Espace maintenu · Bondir':'Espace / C · Monter / Descendre'}</div>}
     {pad}
   </section>;
 }

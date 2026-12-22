@@ -34,11 +34,23 @@ export class MonsterFx {
   };
   private bits: Bit[] = [];
   private count = 0;
+  private last?: Frame;
   constructor() { this.root.add(...Object.values(this.meshes)); }
   /** Bits alive, for the tests of the scene. */
   get alive() { return this.bits.length; }
 
+  /** Feet that push off, or land: `k` from 0 to 1 and beyond. */
+  thump(p: T.Vector3, k: number) {
+    const f = this.last; if (!f || k <= 0) return;
+    const dust = tone.setHex(f.dust).lerp(soil, f.frost ? .1 : .5).lerp(pale, .34).getHex(), dirt = tone.setHex(f.dust).lerp(soil, .7).multiplyScalar(.55).getHex(), n = Math.round(5 + 11 * k);
+    for (let i = 0; i < n; i++) {
+      const a = (i + .4 * Math.sin(i * 7.1 + this.count)) / n * 6.283, x = Math.sin(a), z = Math.cos(a), v = (.7 + 1.9 * k) * (.75 + .25 * Math.sin(i * 3.7));
+      this.add('puff', new T.Vector3(p.x + x * .35, p.y, p.z + z * .35), [x * v, .25 + .5 * k, z * v], .6 + .6 * k, .2 + .42 * k, dust, f.time);
+      if (i % 2 && k > .3) this.add('clod', p, [x * v * .8, 1.2 + 1.8 * k, z * v * .8], .8, .03 + .035 * k, dirt, f.time);
+    }
+  }
   update(cues: readonly MonsterCue[], f: Frame) {
+    this.last = f;
     this.bits = this.bits.filter(b => f.time >= b.born && f.time - b.born < b.life);
     for (const c of cues) this.show(c, f);
     for (const m of Object.values(this.meshes)) m.count = 0;

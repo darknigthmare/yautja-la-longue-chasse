@@ -1,6 +1,7 @@
 import rivals from './data/exoRivals.json';
 import type {RivalEdge} from './exoRivals';
 import tuning from './data/exoHuntTuning.json';
+import {leapTuning as leaping, plungeDamage} from './exoLeap';
 import {light as fireLight} from './data/exoCamp.json';
 import {localHabitats, MATURITY, SENSE_RANGE, type Habitat, type Resident, type ResidentControl} from './biosphere';
 import {REGION_SIZE} from './habitatCells';
@@ -25,7 +26,7 @@ const perTick = clock.unitsPerSecond / clock.hz;
 const rad = Math.PI / 180;
 const point = ({lat, lon}: ExoPoint) => ({lat, lon});
 
-export type ExoHuntAction = ExoWeapon | 'heavy' | 'parry' | 'scan' | 'dodge' | 'heal' | 'core' | 'decoy';
+export type ExoHuntAction = ExoWeapon | 'heavy' | 'parry' | 'scan' | 'dodge' | 'heal' | 'core' | 'decoy' | 'plunge';
 /** What swings: quick blades, a slow two-handed cut, or the thrust of the spear. */
 export type ExoArm = 'blade' | 'heavy' | 'lance';
 type BladePhase = 'startup' | 'active' | 'recovery';
@@ -47,6 +48,8 @@ export type ExoHuntInput = {
   mark?: number;
   /** High on a colossus: nothing on the ground sees or reaches the hunter. */
   perched?: boolean;
+  /** Height of the feet over the ground during a leap, how loud a landing was, and the metres a ready blade fell. */
+  high?: number; thud?: number; fallen?: number;
 };
 /** A call left on the ground. It speaks to the ears only, and brings no honour. */
 export type ExoDecoy = ExoPoint & {from: number; until: number; drawn: Record<string, true>};
@@ -178,7 +181,7 @@ function clearRay(frame: Frame, distance: number, bearing: number, rise: number)
   const {e, terrain} = frame;
   for (let d = aim.rayStepM; d < distance; d += aim.rayStepM) {
     const p = travel(e, bearing, d, terrain.radius);
-    if (terrain.sample(p) >= e.floor + aim.eyeM + rise * d / distance ||
+    if (terrain.sample(p) >= e.floor + (frame.input.high ?? 0) + aim.eyeM + rise * d / distance ||
         rangeTo(p, e.ship!, terrain.radius).distance < aim.shipRadius) return false;
   }
   return true;
@@ -193,7 +196,7 @@ function aimAt(frame: Frame, profile: {range: number; halfArcDeg: number}) {
     if (distance > profile.range || (best && distance >= best.distance)) continue;
     const half = profile.halfArcDeg * rad;
     if (Math.abs(wrap(bearing - e.heading)) > half) continue;
-    const rise = terrain.sample(target.a) + aim.targetM - e.floor - aim.eyeM;
+    const rise = terrain.sample(target.a) + aim.targetM - e.floor - (frame.input.high ?? 0) - aim.eyeM;
     if (Math.abs(Math.atan2(rise, distance) - e.pitch) > half + Math.atan2(aim.toleranceM, distance)) continue;
     if (clearRay(frame, distance, bearing, rise)) best = {target, distance};
   }
@@ -226,11 +229,11 @@ function detect(frame: Frame, target: Target) {
   const {distance, bearing} = rangeTo(e, target.a, terrain.radius);
   const nose = target.edge?.nose;
   const wind = input.wind === undefined ? 0 : sense.windM * (nose ? rivals.noseWind : 1) * air.scent * Math.max(0, Math.cos(input.wind - bearing));
-  const sound = air.sound * Math.max(noise, e.alert > 0 ? sense.drillM : 0, e.motion * sense.footstepFactor * (input.gear?.steps ?? 1));
+  const sound = air.sound * Math.max(noise, input.thud ?? 0, e.alert > 0 ? sense.drillM : 0, e.motion * sense.footstepFactor * (input.gear?.steps ?? 1));
   if (distance <= Math.max(wind, sound)) return true;
   const sight = (target.a.hunter ? sense.visionM : sense.grazerM) * (hunt.cloaked ? nose ? rivals.noseCloak : sense.cloakFactor : 1) * air.sight;
   if (distance > sight) return false;
-  const rise = terrain.sample(target.a) + aim.targetM - e.floor - aim.eyeM;
+  const rise = terrain.sample(target.a) + aim.targetM - e.floor - (input.high ?? 0) - aim.eyeM;
   return clearRay(frame, distance, bearing, rise);
 }
 
@@ -381,7 +384,7 @@ function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alp
   if (actor.mode !== 'charge') return;
   const moved = move(frame, target, actor.axis, p.chargeMps);
   if (moved) actor.axis = a.heading; // parallel transport, no homing
-  const reached = !frame.input.perched && rangeTo(a, e, terrain.radius).distance <= p.reachM &&
+  const reached = !frame.input.perched && !(frame.input.high! > leaping.clearM) && rangeTo(a, e, terrain.radius).distance <= p.reachM &&
     Math.abs(terrain.sample(a) - e.floor) <= p.reachM;
   if (!reached && moved && tick + 1 < actor.until) return;
   if (reached && tick >= hunt.dodgeUntil && guarded(frame, rangeTo(e, a, terrain.radius).bearing)) {
@@ -576,6 +579,7 @@ function throwSpear(frame: Frame) {
 
 function command(frame: Frame, action: ExoHuntAction) {
   const {hunt, input} = frame;
+  if (action === 'plunge') return plunge(frame);
   const s = hunt.save;
   if (s.tick < hunt.dodgeUntil || hunt.healUntil || hunt.guard ||
       (hunt.blade && !(action === 'dodge' && hunt.blade.phase === 'recovery')) ||
@@ -619,6 +623,17 @@ function command(frame: Frame, action: ExoHuntAction) {
     emit(frame, {type: 'plasma'});
     if (!strike(frame, 'plasma', plasma)) emit(frame, {type: 'miss', weapon: 'plasma'});
   }
+}
+
+/** The whole weight of a fall behind both blades: whatever stands where the hunter lands. */
+function plunge(frame: Frame) {
+  const {hunt, input} = frame, s = hunt.save, {cost} = leaping.plunge;
+  if (s.stamina < cost) return emit(frame, {type: 'refused', reason: 'stamina'});
+  s.stamina -= cost; hunt.restUntil = s.tick + hunter.restTicks;
+  hunt.healUntil = 0; hunt.guard = null;
+  hunt.blade = {arm: 'heavy', phase: 'active', until: s.tick + tuning.heavy.active, hit: true};
+  emit(frame, {type: 'blade', phase: 'active', arm: 'heavy'});
+  if (!strike(frame, 'blade', {...leaping.plunge, damage: plungeDamage(input.fallen ?? 0)})) emit(frame, {type: 'miss', weapon: 'blade'});
 }
 
 function advanceBlade(frame: Frame) {

@@ -1,3 +1,4 @@
+import type {LeapCue, LeapScene} from './exoLeapSession';
 import {MonsterMotion} from './exoMonsters';
 import {ecologyOf} from './exoLineages';
 import type {RivalEdge} from './exoRivals';
@@ -160,6 +161,15 @@ export class ExoHuntSession {
   }
   /** Wounds given by something that is not an animal. */
   suffer(harm: readonly {id: string; damage: number}[]) { if (harm.length) this.harm.push(...harm); }
+  /** The arms or the legs are taken: no leap starts from there. */
+  get tied() { const {save, blade, guard, healUntil, taking} = this.hunt; return this.dodging || !!guard || !!healUntil || !!taking || !!blade && blade.phase !== 'recovery' || save.tick < this.hunt.nextShot; }
+  /** Breath for a leap. False, with the reason on the mask, when it is short. */
+  spend(cost: number, restTicks: number) {
+    const {save} = this.hunt;
+    if (save.stamina < cost) { this.say(refusal.stamina!, 'warn'); return false; }
+    this.hunt = {...this.hunt, restUntil: Math.max(this.hunt.restUntil, save.tick + restTicks), save: {...save, stamina: save.stamina - cost}};
+    return true;
+  }
   get dodging() { return this.hunt.save.tick < this.hunt.dodgeUntil; }
   /** A specimen brings a dressing or some charge, never honour. */
   gain({kits = 0, charge = 0}: {kits?: number; charge?: number}) {
@@ -169,7 +179,7 @@ export class ExoHuntSession {
   coreReady(log: SpaceLog) { return exoCoreReady(this.hunt, log); }
 
   /** Returns the log to adopt. Same object when nothing changed. */
-  step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false): SpaceLog {
+  step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}): SpaceLog {
     this.time += seconds;
     if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
     const world = exoWorldOf(log);
@@ -179,7 +189,7 @@ export class ExoHuntSession {
     // Running water carries the scent away, and drowns the prints.
     if (this.wading) this.air = {...this.air, scent: Math.min(this.air.scent, streamTuning.scent), marks: Math.min(this.air.marks, streamTuning.scent)};
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival};
+      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival, ...leap};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
     if (turn.hunt.save.tick !== this.hunt.save.tick || !world) this.harm = [];
@@ -331,5 +341,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {wild?: WildScene; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene};
+export type HuntScene = {wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;
