@@ -293,3 +293,17 @@ test('An excavation invalidates cached ground samples and the old occlusion keys
   ground.invalidate();
   assert.equal(draw().height,old.height);
 });
+
+test('The strand washed by the sea stays bare, while a lake bank keeps its plants',t=>{
+  const planted=(shore,inland)=>{
+    const chart=tangent(f.lat,f.lon),cover=new GroundCover();
+    t.after(()=>cover.dispose());
+    chart.project=(x,z)=>({...chart.foot(x,z),x,z,y:0,shore,inland,biome:'forest',wet:false});
+    cover.update(chart,0,0,1,0,false);
+    return cover.stats.resident;
+  };
+  assert.equal(planted(1.5),0);
+  const edge=planted(4),meadow=planted(8);
+  assert.ok(edge>0&&edge<meadow);
+  assert.equal(planted(1.5,'lake'),meadow);
+});

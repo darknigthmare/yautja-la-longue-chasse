@@ -65,3 +65,19 @@ vec3 reflectSky(vec3 direction,vec3 up,float elevation){
   return mix(reflected,sky*sky,layer.a*(1.-smoothstep(.73,1.,edge)));
 }
 `;
+
+/** Shallow water, breakers and wind foam. Everything is keyed to the signed shore distance
+ * (metres, negative at sea) and fades once a pattern gets narrower than the pixels. */
+export const oceanShore=`
+const float breakerRate=.92,breakerWidth=.68;
+float lace(float field,float width){return 1.-smoothstep(width*.25,width,abs(field-.5));}
+// The sheet of water that climbs the sand after each front, in metres.
+float swashReach(float along,float time){return .34+.92*sin(along*5.1-time*breakerRate);}
+// Sharp on the landward side, dissolving on the seaward side.
+float breakerFront(float shore,float along,float time){
+  float phase=fract((shore*breakerWidth+along*5.1-time*breakerRate)*.15915494);
+  return phase*phase*(1.-smoothstep(.93,1.,phase));
+}
+// Red disappears within a metre or two, blue last.
+vec3 waterClarity(float depth,float facing){return exp(-vec3(.62,.150,.115)*depth*(1.+1./max(.24,facing)));}
+`;

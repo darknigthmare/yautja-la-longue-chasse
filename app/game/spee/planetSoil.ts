@@ -2,7 +2,7 @@ import {satelliteShader,satelliteUniforms} from './globeDetail.ts';
 import * as T from 'three';
 import type {PlanetClouds} from './PlanetClouds.ts';
 import {cloudFunctions} from './planetWeather.ts';
-import {swellUniforms,oceanModes,oceanReflection} from './planetOcean.ts';
+import {swellUniforms,oceanModes,oceanReflection,oceanShore} from './planetOcean.ts';
 
 export type ShoreTile={map:T.Texture;center:T.Vector2};
 
@@ -112,6 +112,7 @@ varying float cloudShade;
 uniform int weatherTier;
 ${oceanModes}
 ${oceanReflection}
+${oceanShore}
 #include <fog_pars_fragment>
 void main(){
   vec3 view=cameraPosition-world;
@@ -136,6 +137,14 @@ void main(){
   float loss=1.-smoothstep(.08,.47,currentStrength);
   float shore=currentStrength>.08?min(soil.x,bank+loss*740.):soil.x;
   float surf=clamp(.65*fwidth(shore),.054,120.);
+  // The last wave runs up the sand and drains; the modelled shore, and what the hunter may walk on, stay put.
+  float tide=shore,along=.5,swash=0.;
+  float sandy=(1.-inland)*(1.-river)*(1.-smoothstep(.0,.3,dock.y));
+  if(weatherTier>0&&sandy>.01&&reach<190.&&abs(shore)<40.){
+    along=textureLod(noiseMap,metric/47.,0.).r;
+    swash=swashReach(along,clockTime)*sandy*(1.-smoothstep(70.,190.,reach));
+    shore-=swash;
+  }
   float dry=smoothstep(-surf,surf,shore);
   // Where a harbour wall connects the two levels, water ends at MSL.
   // Never run the specular sea shader up the intervening triangles.
@@ -186,6 +195,7 @@ void main(){
   vec3 sum=vec3(0.);
   float detail=1.-farMix;
   mat2 twist=mat2(.8,.6,-.6,.8);
+  float soaked=0.;
   if(dry>0.) {
     if(detail>0.) {
       vec2 wide=metric/3147.;
@@ -208,10 +218,20 @@ void main(){
         ground=mix(ground,mix(scree,vec3(.79,.86,.92),snow),palette.w);
       }
       ground=mix(ground,sand,.51*beach*(1.-soil.z));
+      // A strand a few metres wide, its edge broken by the dune grass.
+      float strand=sandy*(1.-soil.z)*(1.-smoothstep(2.4,6.5+9.*patchwork.r,tide+3.*(bed.r-.5)))*(1.-smoothstep(260.,900.,reach));
+      ground=mix(ground,sand*vec3(.93,.92,.90),.82*strand);
       float meadow=inland*(1.-smoothstep(1.,24.+48.*patchwork.r,abs(shore)))*(1.-beach);
       ground*=mix(vec3(1.),vec3(.69,.85,.77),meadow*(1.-soil.z));
       float wetBank=1.-smoothstep(.08,.78+surf,abs(shore));
       ground*=1.-wetBank*(.14+.15*inland);
+      // Sand stays dark and shiny below the highest run-up, and a thread of foam marks where it stopped.
+      if(weatherTier>0){
+        soaked=sandy*(1.-smoothstep(.95,2.3,tide+.8*(bed.r-.5)))*(1.-smoothstep(60.,190.,reach));
+        ground*=1.-.40*soaked;
+        float mark=1.-smoothstep(.05,.24+surf,abs(tide-1.42-.5*(along-.5)));
+        ground=mix(ground,vec3(.93),.42*mark*sandy*lace(fine.r,.26)*(1.-smoothstep(12.,60.,reach)));
+      }
       float ripples=sin((metric.x+metric.y*.36+bed.r*.71)*22.)*.038;
       float frost=soil.z*(1.-smoothstep(.06,.27,slope));
       float close=1.-smoothstep(.012,.14,length(fwidth(metric)));
@@ -243,6 +263,13 @@ void main(){
     float bounce=.33+.24*normal.y;
     vec3 warm=mix(vec3(1.,.61,.38),vec3(1.,.99,.91),smoothstep(.0,.42,light));
     sum=base*base*(vec3(.014,.025,.054)+day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94*(1.-.59*cloudShade)))+lights;
+    if(soaked>.01){
+      vec3 film=normalize(mix(up,normal,.25));
+      float sheen=pow(1.-clamp(dot(view,film),0.,1.),4.)*soaked;
+      vec3 mirrored=reflect(-view,film);
+      sum=mix(sum,reflectSky(mirrored,up,light)*(.03+.9*day),.58*sheen);
+      sum+=warm*pow(clamp(dot(sunlight,mirrored),0.,1.),90.)*soaked*day*(1.-.85*cloudShade)*.5;
+    }
     if(farMix>0.) {
       vec2 broad=metric/118000.;
       vec2 undulation=vec2(texture2D(noiseMap,broad).r,texture2D(noiseMap,twist*broad*.63).r);
@@ -251,12 +278,16 @@ void main(){
     }
   }
   if(dry<1.) {
-    vec3 water=mix(vec3(.033,.26,.4),vec3(.14,.66,.68),beach);
+    vec3 water=mix(vec3(.030,.235,.375),vec3(.10,.50,.55),beach*.8);
     vec3 fresh=mix(vec3(.068,.34,.39),vec3(.18,.48,.42),max(.55*river,beach));
     water=mix(water,fresh,inland);
     vec3 wave=up;
     float froth=0.;
     float gust=0.;
+    float glow=0.;
+    float facing=clamp(dot(view,up),0.,1.);
+    // Waves smaller than a pixel widen the sun's path instead of flickering in it.
+    float rough=smoothstep(.02,2.6,length(fwidth(metric)));
     if(reach>65.) {
       // Wind streaks and sediment at flight scale. Perturb the reflection
       // without displacing the water surface away from its modelled level.
@@ -283,30 +314,72 @@ void main(){
       }
       vec2 ripple=a.gb-.5+(.49+river*.68)*(b.gb-.5);
       vec3 swellSample=waveProfile(world.xz,fwidth(world.xz));
-      vec2 broadSlope=swellSample.xy*(1.-smoothstep(240.,830.,reach))*(1.-.8*inland);
+      // Swell travels in sets: calmer and steeper patches, never a ruled surface.
+      float sets=weatherTier>0?.42+1.16*texture2D(noiseMap,twist*metric/210.+t*.0011).r:1.;
+      vec2 broadSlope=swellSample.xy*sets*(1.-smoothstep(240.,830.,reach))*(1.-.8*inland);
       vec2 gradient=ripple*(.23-.13*inland)-broadSlope;
       wave=normalize(up+vec3(gradient.x,0.,gradient.y)*detail);
       water*=.81+.28*a.r+.12*b.r;
       float fringe=1.-smoothstep(.01,.27+surf,abs(shore));
-      froth=smoothstep(.65,.89,.54*b.r+.46*a.a)*beach*(1.-.72*inland);
-      // Broken shallow fronts travel along signed distance towards the
-      // shoreline. Derivative filtering suppresses far-distance aliasing.
-      float coast=(1.-inland)*(1.-masonry)*(1.-smoothstep(1.,11.,abs(shore)));
       float resolved=1.-smoothstep(.18,1.3,surf);
-      float phase=shore*1.22-t*1.91+2.7*a.r+.88*b.r;
-      float breaker=smoothstep(.53,.99,sin(phase)+.43*(b.r-.5));
-      float wash=smoothstep(.31,.77,.44*a.r+.24*b.r+.32*a.a);
-      froth+=coast*resolved*(.54*breaker+.26*fringe)*(.3+.70*wash);
+      if(weatherTier>0) {
+        // Bed seen through the water column: sand or silt, weed, then nothing but blue.
+        float offshore=max(0.,-shore);
+        float depth=offshore*mix(.105,.17,inland)*(.70+.60*a.r)+.02;
+        float near=(1.-masonry)*(1.-.55*river)*(1.-smoothstep(130.,620.,reach));
+        vec3 clear=waterClarity(depth*(1.+.9*inland),facing)*near;
+        if(clear.b>.01) {
+          vec2 seen=metric-gradient*min(depth,2.2)*1.6;
+          vec4 grain=texture2D(noiseMap,seen/5.3);
+          vec3 floorTone=mix(vec3(.80,.72,.55),vec3(.40,.39,.29),inland);
+          floorTone*=.80+.40*grain.r;
+          float weed=smoothstep(.50,.74,.7*texture2D(noiseMap,twist*seen/19.).r+.3*grain.r)*smoothstep(.35,1.3,depth);
+          floorTone=mix(floorTone,vec3(.20,.29,.20),.42*weed);
+          // Light focused by the waves above: two drifting networks, kept where both agree.
+          float fine=1.-smoothstep(.02,.11,length(fwidth(metric)));
+          float netA=texture2D(noiseMap,seen/2.9+vec2(.031,-.022)*t).r;
+          float netB=texture2D(noiseMap,twist*seen/2.3+vec2(-.027,.033)*t).r;
+          float caustic=lace(netA,.17)*lace(netB,.21)*fine*smoothstep(.04,.4,depth)*exp(-.55*depth);
+          floorTone*=1.+(.95*caustic-.10*fine)*day*(1.-.8*cloudShade);
+          water=mix(water,floorTone,clear);
+        }
+        // Fronts roll in over the shelf, break, and leave a net of foam behind.
+        float coast=sandy*(1.-masonry)*(1.-smoothstep(5.,23.,offshore))*step(shore,surf);
+        float front=breakerFront(tide,along,t);
+        vec2 adrift=vec2(b.g,b.b)*.21;
+        float netting=max(lace(texture2D(noiseMap,metric/3.7+adrift).r,.13),.78*lace(texture2D(noiseMap,twist*metric/1.55+adrift).r,.17));
+        netting=mix(.42,netting,1.-smoothstep(.02,.16,length(fwidth(metric))));
+        float churn=smoothstep(.62,.93,front+.42*(a.r-.5)+.2*(b.r-.5));
+        froth=coast*resolved*(churn*(.46+.54*netting)+.50*front*netting);
+        froth+=sandy*(1.-smoothstep(.03,.62+surf,offshore))*resolved*(.16+.62*netting);
+        glow=coast*resolved*front*.42;
+        // Open water: the steepest crests of a set spill, more under the gusts.
+        float open=(1.-inland)*smoothstep(18.,60.,offshore)*(1.-smoothstep(150.,430.,reach));
+        float crest=smoothstep(.10,.235,swellSample.z*sets);
+        float spill=smoothstep(.60,.76,.62*texture2D(noiseMap,twist*metric/61.+vec2(.006,.004)*t).r+.38*b.r);
+        froth+=open*crest*spill*(.22+.78*netting)*.8;
+        // Low sun shines through the thin top of a wave standing between it and the eye.
+        glow+=(1.-inland)*smoothstep(-.03,.24,swellSample.z*sets)*(1.-smoothstep(60.,260.,reach))*.5;
+        glow*=pow(clamp(dot(normalize(-view+up*.25),sunlight),0.,1.),3.)*(1.-.8*cloudShade)*(1.-facing);
+      } else {
+        froth=smoothstep(.65,.89,.54*b.r+.46*a.a)*beach*(1.-.72*inland);
+        float coast=(1.-inland)*(1.-masonry)*(1.-smoothstep(1.,11.,abs(shore)));
+        float phase=shore*1.22-t*1.91+2.7*a.r+.88*b.r;
+        float breaker=smoothstep(.53,.99,sin(phase)+.43*(b.r-.5));
+        float wash=smoothstep(.31,.77,.44*a.r+.24*b.r+.32*a.a);
+        froth+=coast*resolved*(.54*breaker+.26*fringe)*(.3+.70*wash);
+      }
       froth+=inland*fringe*(.05+.14*river)*smoothstep(.35,.71,a.r+b.r*.18);
     }
     if(hasMap>.5) water=mix(water,base,farMix*(.47-.39*inland));
-    float fresnel=pow(1.-clamp(dot(view,wave),0.,1.),4.);
+    float fresnel=pow(1.-clamp(dot(view,wave),0.,1.),4.)*(1.-.24*rough);
     vec3 reflected=reflect(-view,wave);
     float specular=clamp(dot(sunlight,reflected),0.,1.);
-    float glitter=pow(specular,220.)+.37*pow(specular,38.)+.8*pow(specular,680.);
+    float glitter=mix(pow(specular,220.)+.8*pow(specular,680.),.50*pow(specular,74.),rough)+.37*pow(specular,38.);
     vec3 sky=reflectSky(reflected,up,light);
     vec3 sea=mix(water*water,sky,.065-.035*inland+(.68+.06*inland)*fresnel);
     sea*=1.+gust*.34;
+    sea+=vec3(.045,.34,.27)*glow*(1.-fresnel);
     vec3 sunTint=mix(vec3(1.,.42,.13),vec3(1.,.88,.69),smoothstep(.0,.34,light));
     sea=(sea+vec3(.67,.81,.84)*min(1.,froth))*(1.-.29*cloudShade);
     sea=(sea+sunTint*glitter*(1.-.85*cloudShade)*1.5)*(.025+day*.94);

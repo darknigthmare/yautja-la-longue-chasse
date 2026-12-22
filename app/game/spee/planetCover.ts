@@ -233,6 +233,8 @@ export class GroundCover {
       const rock=random()<(rocky?.19:.06);
       const clump=.7+.23*Math.sin(x*1.1+Math.sin(z*1.19))+.17*Math.sin(z*.7);
       if(!rock&&random()>chance[style]*clump) continue;
+      // The sea runs up its sand: nothing grows or lies there, then the dune grass starts in patches.
+      if(!p.inland&&p.shore<(rock?1.9:2.4+2.3*clump)) continue;
       const broad=!rock&&random()<leaves[style];
       const mesh=rock?this.pebbles:broad?this.herbs:this.grass;
       if(mesh.count>=mesh.instanceMatrix.count) continue;
