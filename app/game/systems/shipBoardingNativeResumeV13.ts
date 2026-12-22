@@ -1,6 +1,7 @@
 import { isBoundedJsonValue, type JsonObject } from "./activeHuntSave";
 import { isBiomaskRuntimeConsistentV1 } from "./biomaskLifecycleV1";
 import type { ShipBoardingResultV1 } from "./shipBoardingV1";
+import { boardingCargoLogAdvancesV19, prepareBoardingCargoLogV19 } from "./shipBoardingCargoLogV19";
 import { createIntegratedShipBoardingV14 } from "./shipBoardingLayoutV14";
 import { huntCustomLevelResumeIssueV1 } from "./huntCustomLevelV1";
 import { restoreHuntInsertion } from "./huntInsertion";
@@ -188,6 +189,7 @@ export function inspectShipBoardingNativeResumeV13(raw: unknown,ownerCreatedAt: 
        }))return invalid;
   } else {
     const escape=session.escape!;
+    if (escape.cargoLogV19 && escape.cargoLogV19.at !== prepareBoardingCargoLogV19(authored)?.at) return invalid;
     if(escape.approach!==raw.approach || escape.distance!==world.width ||
         !close(escape.hatchAtV13,world.width-insertion.origin.x) ||
         !escape.returnWorldV7 || !sameBoardingWorldV7(escape.returnWorldV7,world) ||
@@ -319,6 +321,7 @@ export function boardingNativeResumeCanAdvanceV13(previous:ShipBoardingNativeRes
     return !current || current.maxHealth!==enemy.maxHealth || (!enemy.alive && current.alive===true);
   }))return false;
   const left=oldSession.escape,right=newSession.escape;
+  if (!boardingCargoLogAdvancesV19(left, right, elapsed)) return false;
   if(!left)return true;
   if(!right)return false;
   const disarmed=left.sabotageArmed && newSession.decision==="leave" && right.reactorDisarmedV5===true &&

@@ -18,6 +18,7 @@ import {
   type BoardingApproachV2, type BoardingEscapeStateV2, type BoardingSabotageV2,
 } from "./systems/shipBoardingResolutionV2";
 import { createIntegratedShipBoardingV14 } from "./systems/shipBoardingLayoutV14";
+import { boardingCargoReceptionLabelV19, prepareBoardingCargoLogV19 } from "./systems/shipBoardingCargoLogV19";
 import ShipBoardingEscapeV2 from "./ShipBoardingEscapeV2";
 import ShipBoardingNativeHudV13 from "./ShipBoardingNativeHudV13";
 import type { HuntPersistencePayload } from "./HuntCanvas";
@@ -168,6 +169,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     [direction, shipClassId, seed, enemyName, effectiveApproach, nativeSnapshot, legacyResume],
   );
   const { briefing, mission, level, errors, captivesV10, interior } = boarding;
+  const cargoLog = useMemo(() => nativeDurableV14 && shipClassId === "barge-ecorcheuse"
+    ? prepareBoardingCargoLogV19(boarding) : undefined, [boarding, nativeDurableV14, shipClassId]);
   const playerShipId = props.playerShipId ?? props.personalShipId ?? undefined;
   const cabinCount = level.terrain?.primitives?.filter(p => p.kind === "ship-cabin-lift").length ?? 0;
   const breachCount = level.terrain?.primitives?.filter(p => p.kind === "vacuum-leak").length ?? 0;
@@ -305,7 +308,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         !nativeCheckpoint(nativeDecisionPersistenceV14.current))) return;
     setCheckpointError(false);
     setNativeInput({});
-    setNativeRequest({ id: ++nativeRequestId.current, decision, initial: planned });
+    const initial = cargoLog && planned.captivesV10?.length === 1 ? { ...planned, cargoLogV19: cargoLog } : planned;
+    setNativeRequest({ id: ++nativeRequestId.current, decision, initial });
   };
   const commitNativeResult = useCallback((outcome: ShipBoardingResultV1, reports?: BoardingNativeTerminalSupportsV14): boolean => {
     if (reports) terminalSupportReportsV14.current = JSON.parse(JSON.stringify(reports)) as BoardingNativeTerminalSupportsV14;
@@ -512,6 +516,9 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <p className={styles.lead}>{baseResult.outcome === "withdrawn"
           ? "La chasse est interrompue. Retourne au sas depuis ta dernière position dans la coque. Aucun objectif, navire ou trophée de victoire ne sera revendiqué."
           : "Le maître du bord est défait. Les trophées appartiennent à la chasse, mais la coque, les captifs et les ressources restent des responsabilités distinctes. Ton vaisseau attend à son sas d'amarrage."}</p>
+        {cargoLog && <p className={styles.subtitle}>Sur le retour, le lecteur de la soute donne accès au registre.
+          Il faut avoir les mains libres pour le copier. Si tu portes un blessé, dépose-le sur un appui stable ou
+          embarque-le avant de revenir.</p>}
         {props.contractBrief && baseResult.outcome !== "withdrawn" &&
           <p className={styles.honorWarning} data-boarding-contract>{props.contractBrief}</p>}
         {baseResult.outcome === "withdrawn" && <button type="button"
@@ -631,6 +638,9 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           {result.shipFate && <div><dt>Sort du bâtiment</dt><dd>{fate}</dd></div>}
           {result.escapeSeconds !== undefined &&
             <div><dt>Fuite sous chrono</dt><dd>{result.escapeSeconds} s · protection {result.escapeIntegrity}%</dd></div>}
+          {result.cargoReturnV19 && !nativeResultSaveError && <div data-boarding-cargo-reception-v19>
+            <dt>La soute sous écoute</dt><dd>{boardingCargoReceptionLabelV19(result.cargoReturnV19)}</dd>
+          </div>}
           {result.boardingCaptivesOutcomeV10 && <div data-boarding-captives-outcome-v10>
             <dt>Vie prisonnière présente sur cette coque</dt>
             <dd>{result.boardingCaptivesOutcomeV10.rescued.length} captif(s) véritablement embarqué(s)
@@ -674,6 +684,11 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       </header>
       <p className={styles.lead}>{briefing.text}</p>
       {props.contractBrief && <p className={styles.subtitle} data-boarding-contract>{props.contractBrief}</p>}
+      {cargoLog && <p className={styles.subtitle} data-boarding-cargo-briefing-v19>
+        <strong>La soute sous écoute</strong> · Un captif est retenu en soute. Approche-toi pour le libérer.
+        Au retour, tu peux aussi copier le registre des entrées au lecteur de la soute.
+        Ramène la copie ou le captif au sas, ou les deux. Seul le dégagement du navire confirme leur arrivée.
+      </p>}
       {nativeDurableV14 && <p className={styles.subtitle} data-boarding-continuity-v14>
         Cet abordage engage une seule rencontre. Tu peux suspendre le combat après confirmation de la sauvegarde,
         puis reprendre avec le même équipement et les mêmes blessures. Une mort définitive clôt cet abordage.

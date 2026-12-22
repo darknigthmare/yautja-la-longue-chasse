@@ -133,6 +133,7 @@ export interface BoardingEscapeStateV2 {
   /** V13 native instance: projected centre of the original insertion hatch.
    * Legacy returns keep their historical route-end contract when absent. */
   hatchAtV13?: number;
+  cargoLogV19?: import("./shipBoardingCargoLogV19").BoardingCargoLogV19;
   /** Physical ship separation after cycling the hatch. The explosion timer
    * stays live until the hunter ship is safely clear of the target hull. */
   shipSeparation: number;
@@ -886,7 +887,7 @@ function resolvedCrewV6(base: ShipBoardingResultV1, escape: BoardingEscapeStateV
  * presence in the outward hunt and an alive physical embarkation at the hatch.
  * Neither a captured ship's name nor a cutscene awards a rescue. */
 function resolvedCaptivesV10(base:ShipBoardingResultV1,escape:BoardingEscapeStateV2,safe:boolean):
-  Pick<ShipBoardingResultV1,"boardingCaptivesOutcomeV10"> {
+  Pick<ShipBoardingResultV1,"boardingCaptivesOutcomeV10" | "cargoReturnV19"> {
   if(!base.boardingCaptivesWitnessV10){
     if(escape.captivesV10?.length)throw new Error("Unobserved captive cannot be rescued.");
     return {};
@@ -895,6 +896,14 @@ function resolvedCaptivesV10(base:ShipBoardingResultV1,escape:BoardingEscapeStat
   const receipt=boardingCaptivesOutcomeV10(
     base.boardingCaptivesWitnessV10,escape.captivesV10,safe);
   if(!receipt)throw new Error("Unverifiable captive extraction report.");
+  if (safe && escape.cargoLogV19) {
+    if (escape.nativeElapsedV5 === undefined || !boardingEscapeDockedV2(escape))
+      throw new Error("Missing native cargo departure.");
+    return { boardingCaptivesOutcomeV10: receipt, cargoReturnV19: {
+      copiedAt: escape.cargoLogV19.copiedAt, separation: escape.shipSeparation, elapsed: escape.nativeElapsedV5,
+      captiveHealth: escape.captivesV10.find(actor => actor.status === "embarked")?.health ?? null,
+    } };
+  }
   return {boardingCaptivesOutcomeV10:receipt};
 }
 

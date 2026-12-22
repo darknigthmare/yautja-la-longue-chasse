@@ -142,6 +142,16 @@ export function activeSpaceRescuePresenceR1EF(
   };
 }
 
+/** A rite may suspend a deployed crew member. Only a closed rotation
+ * releases the crew, even before the player boards or after reception. */
+export function rescueRankChangeRefusalR1EF(
+  save: SpaceRescuePresenceCampaignR1EF, currentRank: string, nextRank: string,
+): string | null {
+  return currentRank !== nextRank && activeSpaceRescuePresenceR1EF(save)
+    ? 'Termine la sortie de secours avant de valider un changement de rang.'
+    : null;
+}
+
 /** A replayed passenger is never inferred from personal-hull docking. After
  * the contract closes, ordinary campaign location owners regain authority. */
 export function spaceRescuePlayerLocationR1EG(
