@@ -56,11 +56,13 @@ export class PilotSeat {
   readonly root=new T.Group();
   private readonly rest:T.Object3D;
   private readonly cushion:T.Object3D;
+  private readonly hood?:T.Object3D;
   private readonly controls=[-1,1].map(s=>({s,stick:stick(s),hand:glove(s)}));
   constructor(ship:T.Group){
     this.root.name='pilot-grips';
     this.rest=ship.getObjectByName('pilot-backrest')!;
     this.cushion=ship.getObjectByName('pilot-cushion')!;
+    this.hood=ship.getObjectByName('boarding-hood');
     const b=new Panels();
     for(const {s,stick,hand} of this.controls){
       b.add(new T.CylinderGeometry(.094,.106,.066,14),steel,s*.551,2.053,-.681);
@@ -84,6 +86,16 @@ export class PilotSeat {
     this.rest.position.y=1.42*(1-this.rest.scale.y);
     this.cushion.scale.y=.035+.965*smoothstep(rest,0,.60);
     this.cushion.position.y=1-this.cushion.scale.y;
+    // Optional telescopic roof on low craft. Clear the headroom on approach
+    // from the aisle or through the well, not just because the ramp is down.
+    if(this.hood){
+      const open=visible&&!subjective?1:1-smoothstep(rest,.75,1);
+      for(const cap of this.hood.children){
+        const {x,y,z,width,depth}=cap.userData.folded;
+        cap.position.set(x*open,y*open,z*open);
+        cap.scale.set(lerp(1,width,open),1,lerp(1,depth,open));
+      }
+    }
     this.root.visible=visible;
     if(!visible)return;
     const compact=subjective?smoothstep(aspect,.4,1.28):1;

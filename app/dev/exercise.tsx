@@ -33,6 +33,7 @@ const DevStrategicExercise = lazy(() => import("./strategic-exercise"));
 const ReferencePartsExercise = lazy(() => import("./reference-parts-exercise"));
 const DevReserveExercise = lazy(() => import("./reserve-exercise"));
 const RegionalWatchExercise = lazy(() => import("./regional-watch-exercise"));
+const FlagshipShipsExercise = lazy(() => import("./flagship-ships-exercise"));
 const QueenDescentScene = lazy(() => import("../game/QueenDescentScene"));
 
 const COOP_ROOM = "d".repeat(32);
@@ -128,6 +129,7 @@ export default function DevExerciseScene({
   return <section data-dev-exercise={exercise}>
     <Suspense fallback={<p role="status" className={styles.loading}>Ouverture de l’essai…</p>}>
       {exercise === "reference-parts" && <ReferencePartsExercise />}
+      {exercise === "flagship-ships" && <FlagshipShipsExercise suspended={suspended} onClose={onClose} />}
       {exercise === "regional-watch" && <RegionalWatchExercise suspended={suspended} onClose={onClose} />}
       {exercise === "reserve-hunt" && <DevReserveExercise save={save} readSave={readSave} replaceSave={replaceSave}
         suspended={suspended} onClose={onClose} onOpenSettings={onOpenSettings} createSceneAudio={createSceneAudio} />}

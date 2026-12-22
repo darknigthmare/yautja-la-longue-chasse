@@ -151,8 +151,7 @@ test('SPEE · a single Earth limb, chase camera, berth hand-off and shared textu
   await page.route('https://spee.test/**',route=>{
     const path=new URL(route.request().url()).pathname;
     if(path.startsWith('/game/spee/earth/')||path.startsWith('/game/spee/solar/')){
-      const file=root+'public'+path;
-      return existsSync(file) ? route.fulfill({path:file}) : route.fulfill({status:404, body:''});
+      return route.fulfill({path:root+'public'+path});
     }
     return route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0"></body>'});
   });

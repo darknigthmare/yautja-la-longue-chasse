@@ -2,85 +2,23 @@
  * Lengths in metres. -Z is forward, +Y is up. No dependency on legacy rigs. */
 import * as T from 'three';
 import {WELL_Z} from './planetFrame';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { FlagshipHullSpec } from '../systems/flagshipHulls';
+import { buildFlagshipShip } from './flagshipShip';
+import { Panels } from './Panels';
+export { Panels };
 
-type XYZ = [number, number, number];
 const { PI, sin, cos } = Math;
 const steel = 0x617584, bronze = 0xbb8153, dark = 0x233440, black = 0x0f1921;
 const ice = 0x80f8ff, amber = 0xffae59;
 
-/** Batch parts per rigid joint, with a second unlit draw for instrument lights.
- * Materials and geometries belong exclusively to the returned graph. */
-export class Panels {
-  private solid: T.BufferGeometry[] = [];
-  private lights: T.BufferGeometry[] = [];
-
-  add(shape: T.BufferGeometry, color: number, x: number, y: number, z: number, lit = false) {
-    const geo = shape.index ? shape.toNonIndexed() : shape;
-    if (geo !== shape) shape.dispose();
-    geo.deleteAttribute('uv');
-    geo.translate(x, y, z);
-    const colors = new Float32Array(geo.attributes.position.count * 3);
-    const tint = new T.Color(color);
-    for (let i = 0; i < colors.length; i += 3) tint.toArray(colors, i);
-    geo.setAttribute('color', new T.BufferAttribute(colors, 3));
-    (lit ? this.lights : this.solid).push(geo);
-  }
-
-  box(color: number, x: number, y: number, z: number, w: number, h: number, d: number, lit = false) {
-    this.add(new T.BoxGeometry(w, h, d), color, x, y, z, lit);
-  }
-
-  beam(color: number, a: XYZ, b: XYZ, width: number, lit = false) {
-    const start = new T.Vector3(...a), end = new T.Vector3(...b);
-    const span = end.clone().sub(start);
-    const middle = start.lerp(end, .5);
-    const geo = new T.BoxGeometry(width, width, span.length());
-    geo.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), span.normalize()));
-    this.add(geo, color, middle.x, middle.y, middle.z, lit);
-  }
-
-  // Octagonal cross sections, specified from the nose towards the stern.
-  shell(color: number, sections: [z: number, x: number, y: number, rx: number, ry: number][]) {
-    const vertices: number[] = [];
-    const rings = sections.map(([z, x, y, rx, ry]) =>
-      Array.from({length: 8}, (_, k) => {
-        const a = (k + .5) * PI / 4;
-        return [x + cos(a) * rx, y + sin(a) * ry, z];
-      }));
-    for (let i = 1; i < rings.length; i++) {
-      const a = rings[i - 1], b = rings[i];
-      for (let j = 0; j < 8; j++) {
-        const k = (j + 1) % 8;
-        vertices.push(...a[j], ...a[k], ...b[k], ...a[j], ...b[k], ...b[j]);
-      }
-    }
-    const front = rings[0], back = rings[rings.length - 1];
-    for (let i = 1; i < 7; i++) vertices.push(...front[0], ...front[i + 1], ...front[i], ...back[0], ...back[i], ...back[i + 1]);
-    const geo = new T.BufferGeometry();
-    geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
-    geo.computeVertexNormals();
-    this.add(geo, color, 0, 0, 0);
-  }
-
-  build(name: string) {
-    const root = new T.Group();
-    root.name = name;
-    for (const parts of [this.solid, this.lights]) {
-      if (!parts.length) continue;
-      const mesh = new T.Mesh(mergeGeometries(parts), parts === this.lights
-        ? new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false })
-        : new T.MeshStandardMaterial({ vertexColors: true, roughness: .48, metalness: .32 }));
-      parts.forEach(part => part.dispose());
-      root.add(mesh);
-    }
-    return root;
-  }
-}
-
 // The Earth retrieval variant opens two real deck leaves. The walkable
 // compartment and closed sill retain the dimensions of the hangar vehicle.
-export function createShip(recoveryBay=false): T.Group {
+export function createShip(recoveryBay=false, spec?: FlagshipHullSpec): T.Group {
+  if (spec) {
+    const ship = buildFlagshipShip(spec, recoveryBay);
+    setShipFlying(ship, false);
+    return ship;
+  }
   const hull = new Panels(), gear = new Panels(), ramp = new Panels(), backrest=new Panels(),cushion=new Panels();
   const hatch = new T.Group(), rotors = new T.Group();
   hatch.name='aft-hatch';
@@ -299,15 +237,27 @@ export function setShipFlying(ship: T.Group, flying: boolean, hatchOpen = false,
   // Slide horizontally out of its cassette before lowering the free end.
   const slide=T.MathUtils.smoothstep(configuration.ramp,0,.62);
   const tilt=T.MathUtils.smoothstep(configuration.ramp,.62,1);
-  ramp.position.set(0,.884+.116*tilt,4-Math.sqrt(10)*(1-slide));
+  const travel=Math.sqrt(10)+(ramp.userData.sillExtension??0);
+  ramp.position.set(0,.884+.116*tilt,4-travel*(1-slide));
   ramp.rotation.x=-Math.atan(1/3)*(1-tilt);
   const hatch=ship.getObjectByName('aft-hatch')!;
   hatch.visible=!hatchOpen&&configuration.door<1;
   const fans=ship.getObjectByName('in-flight')!;
   fans.visible=flying&&cruise;
-  for(let i=0;i<2;i++){
-    hatch.children[i].position.x=(i===0?-1:1)*1.207*configuration.door;
-    fans.children[i].rotation.z=(i===0?-1:1)*rotorAngle;
+  for(let i=0;i<hatch.children.length;i++){
+    const leaf=hatch.children[i];
+    leaf.position.x=(i===0?-1:1)*1.207*configuration.door;
+    // Même course de l'axe, mais le vantail rentre dans sa cassette sur les
+    // poupes étroites (en particulier les deux demi-fûts coaxiaux de Wolf).
+    if(hatch.userData.telescopic) leaf.scale.x=1-.94*configuration.door;
+  }
+  // Les nacelles latérales restent visibles et basculent vers le sol même à l'arrêt.
+  const mounts=fans.userData.vectoring ? ship.getObjectByName('vector-mounts') : null;
+  for(let i=0;i<fans.children.length;i++){
+    const fan=fans.children[i];
+    fan.rotation.z=(i%2===0?-1:1)*rotorAngle;
+    if(mounts) fan.rotation.x=mounts.children[i].rotation.x=PI/2*(cruise?configuration.gear:1);
+    if(fan.userData.overHatch) fan.visible=hatch.visible&&configuration.door===0;
   }
 }
 

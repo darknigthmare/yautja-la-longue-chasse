@@ -1,0 +1,690 @@
+v24.19.0
+app/game/Mausoleum.tsx: OK
+app/game/data/islesArchipelagoV1.json: OK
+app/game/data/islesLivingWorldV1.json: OK
+app/game/data/islesSouterrainsV2.json: OK
+app/game/isles/islesQaFlashYieldV277.ts: OK
+app/game/isles/islesSouterrainsV2.ts: OK
+app/game/isles/islesTerrainGeologyV1.ts: OK
+app/game/isles/islesWeatherV1.ts: OK
+app/game/systems/campaignResumePriorityV94.ts: OK
+app/game/systems/campaignWorldResumeV70.ts: OK
+app/game/systems/heldDirectionV94.ts: OK
+app/game/systems/nativeImagePreloadV94.ts: OK
+app/game/systems/pageActivityV94.ts: OK
+app/game/systems/phaseClockV94.ts: OK
+app/game/systems/planetaryClockV1.ts: OK
+app/game/systems/planetaryOrbitV1.ts: OK
+app/game/systems/shipBoardingContinuityV12.ts: OK
+app/game/systems/shipEscapeCloakV14.ts: OK
+app/game/useHomeworldMotionAssetsV74.ts: OK
+app/game/useNativeImageAssetsV94.ts: OK
+docs/campagne/ISLES_ARCHIPEL_ZONES_20261128.md: OK
+docs/campagne/ISLES_MONDE_VIVANT_20261128.md: OK
+docs/campagne/assets/isles-archipel-plan-20261128.png: OK
+package.json: OK
+tests/audit-wiring-v94.test.mjs: OK
+tests/campaign-resume-priority-v94.test.mjs: OK
+tests/held-direction-v94.test.mjs: OK
+tests/isles-archipelago-v1.test.mjs: OK
+tests/isles-living-world-v1.test.mjs: OK
+tests/isles-qa-flash-yield-v277.test.mjs: OK
+tests/native-image-preload-v94.test.mjs: OK
+tests/page-activity-v94.test.mjs: OK
+tests/phase-clock-v94.test.mjs: OK
+TAP version 13
+# Subtest: mausoleum uses physical-key tracking without target-driven animation restarts
+ok 1 - mausoleum uses physical-key tracking without target-driven animation restarts
+  ---
+  duration_ms: 2.513586
+  type: 'test'
+  ...
+# Subtest: focus loss pauses rituals and the gamepad instead of completing an unseen visit
+ok 2 - focus loss pauses rituals and the gamepad instead of completing an unseen visit
+  ---
+  duration_ms: 0.209767
+  type: 'test'
+  ...
+# Subtest: movement keys cannot steal native button activation
+ok 3 - movement keys cannot steal native button activation
+  ---
+  duration_ms: 0.110443
+  type: 'test'
+  ...
+# Subtest: the existing Homeworld loader delegates to the bounded native verifier
+ok 4 - the existing Homeworld loader delegates to the bounded native verifier
+  ---
+  duration_ms: 0.422174
+  type: 'test'
+  ...
+# Subtest: consultation still does not unlock or launch an uninstalled DLC
+ok 5 - consultation still does not unlock or launch an uninstalled DLC
+  ---
+  duration_ms: 0.245321
+  type: 'test'
+  ...
+# Subtest: native image hook keys its effect by serialized metadata, not array identity
+ok 6 - native image hook keys its effect by serialized metadata, not array identity
+  ---
+  duration_ms: 0.425938
+  type: 'test'
+  ...
+# Subtest: terminal region arrival respects checkpoint new-game
+ok 7 - terminal region arrival respects checkpoint new-game
+  ---
+  duration_ms: 0.273985
+  type: 'test'
+  ...
+# Subtest: terminal passage arrival respects checkpoint new-game
+ok 8 - terminal passage arrival respects checkpoint new-game
+  ---
+  duration_ms: 0.110878
+  type: 'test'
+  ...
+# Subtest: terminal both arrival respects checkpoint new-game
+ok 9 - terminal both arrival respects checkpoint new-game
+  ---
+  duration_ms: 0.133579
+  type: 'test'
+  ...
+# Subtest: terminal region arrival respects checkpoint prologue
+ok 10 - terminal region arrival respects checkpoint prologue
+  ---
+  duration_ms: 0.17937
+  type: 'test'
+  ...
+# Subtest: terminal passage arrival respects checkpoint prologue
+ok 11 - terminal passage arrival respects checkpoint prologue
+  ---
+  duration_ms: 0.079666
+  type: 'test'
+  ...
+# Subtest: terminal both arrival respects checkpoint prologue
+ok 12 - terminal both arrival respects checkpoint prologue
+  ---
+  duration_ms: 0.055272
+  type: 'test'
+  ...
+# Subtest: terminal region arrival respects checkpoint youth-training
+ok 13 - terminal region arrival respects checkpoint youth-training
+  ---
+  duration_ms: 0.073709
+  type: 'test'
+  ...
+# Subtest: terminal passage arrival respects checkpoint youth-training
+ok 14 - terminal passage arrival respects checkpoint youth-training
+  ---
+  duration_ms: 0.547445
+  type: 'test'
+  ...
+# Subtest: terminal both arrival respects checkpoint youth-training
+ok 15 - terminal both arrival respects checkpoint youth-training
+  ---
+  duration_ms: 0.121331
+  type: 'test'
+  ...
+# Subtest: terminal region arrival respects checkpoint deck
+ok 16 - terminal region arrival respects checkpoint deck
+  ---
+  duration_ms: 0.04868
+  type: 'test'
+  ...
+# Subtest: terminal passage arrival respects checkpoint deck
+ok 17 - terminal passage arrival respects checkpoint deck
+  ---
+  duration_ms: 0.031201
+  type: 'test'
+  ...
+# Subtest: terminal both arrival respects checkpoint deck
+ok 18 - terminal both arrival respects checkpoint deck
+  ---
+  duration_ms: 0.028127
+  type: 'test'
+  ...
+# Subtest: terminal region arrival respects checkpoint homeworld
+ok 19 - terminal region arrival respects checkpoint homeworld
+  ---
+  duration_ms: 0.028037
+  type: 'test'
+  ...
+# Subtest: terminal passage arrival respects checkpoint homeworld
+ok 20 - terminal passage arrival respects checkpoint homeworld
+  ---
+  duration_ms: 0.027271
+  type: 'test'
+  ...
+# Subtest: terminal both arrival respects checkpoint homeworld
+ok 21 - terminal both arrival respects checkpoint homeworld
+  ---
+  duration_ms: 0.025963
+  type: 'test'
+  ...
+# Subtest: terminal region arrival respects checkpoint mission
+ok 22 - terminal region arrival respects checkpoint mission
+  ---
+  duration_ms: 0.027741
+  type: 'test'
+  ...
+# Subtest: terminal passage arrival respects checkpoint mission
+ok 23 - terminal passage arrival respects checkpoint mission
+  ---
+  duration_ms: 0.026404
+  type: 'test'
+  ...
+# Subtest: terminal both arrival respects checkpoint mission
+ok 24 - terminal both arrival respects checkpoint mission
+  ---
+  duration_ms: 0.03382
+  type: 'test'
+  ...
+# Subtest: terminal region arrival respects checkpoint game-reserve
+ok 25 - terminal region arrival respects checkpoint game-reserve
+  ---
+  duration_ms: 0.048499
+  type: 'test'
+  ...
+# Subtest: terminal passage arrival respects checkpoint game-reserve
+ok 26 - terminal passage arrival respects checkpoint game-reserve
+  ---
+  duration_ms: 0.027064
+  type: 'test'
+  ...
+# Subtest: terminal both arrival respects checkpoint game-reserve
+ok 27 - terminal both arrival respects checkpoint game-reserve
+  ---
+  duration_ms: 0.029194
+  type: 'test'
+  ...
+# Subtest: a reserve checkpoint remains eligible despite terminal city history
+ok 28 - a reserve checkpoint remains eligible despite terminal city history
+  ---
+  duration_ms: 0.073413
+  type: 'test'
+  ...
+# Subtest: reserve data alone cannot pull a ship checkpoint into the reserve
+ok 29 - reserve data alone cannot pull a ship checkpoint into the reserve
+  ---
+  duration_ms: 0.389675
+  type: 'test'
+  ...
+# Subtest: unfinished regional travel retains precedence over its departure checkpoint
+ok 30 - unfinished regional travel retains precedence over its departure checkpoint
+  ---
+  duration_ms: 0.123529
+  type: 'test'
+  ...
+# Subtest: unfinished passage remains resumable
+ok 31 - unfinished passage remains resumable
+  ---
+  duration_ms: 0.093752
+  type: 'test'
+  ...
+# Subtest: arrival at the ash biome restores the proper expedition
+ok 32 - arrival at the ash biome restores the proper expedition
+  ---
+  duration_ms: 0.081753
+  type: 'test'
+  ...
+# Subtest: arrival at the glass biome restores the other expedition
+ok 33 - arrival at the glass biome restores the other expedition
+  ---
+  duration_ms: 0.092957
+  type: 'test'
+  ...
+# Subtest: an active region is not cancelled by a completed older passage
+ok 34 - an active region is not cancelled by a completed older passage
+  ---
+  duration_ms: 0.087043
+  type: 'test'
+  ...
+# Subtest: an empty history yields to the existing caller routing
+ok 35 - an empty history yields to the existing caller routing
+  ---
+  duration_ms: 0.124704
+  type: 'test'
+  ...
+# Subtest: the production wrapper delegates only after all youth chapter guards
+ok 36 - the production wrapper delegates only after all youth chapter guards
+  ---
+  duration_ms: 0.329802
+  type: 'test'
+  ...
+# Subtest: no held key means no movement
+ok 37 - no held key means no movement
+  ---
+  duration_ms: 0.162305
+  type: 'test'
+  ...
+# Subtest: unrelated keyup never stops a direction
+ok 38 - unrelated keyup never stops a direction
+  ---
+  duration_ms: 0.12148
+  type: 'test'
+  ...
+# Subtest: the most recent physical direction wins; releasing it resumes the first
+ok 39 - the most recent physical direction wins; releasing it resumes the first
+  ---
+  duration_ms: 0.098561
+  type: 'test'
+  ...
+# Subtest: opposite auto-repeat does not steal movement priority
+ok 40 - opposite auto-repeat does not steal movement priority
+  ---
+  duration_ms: 0.141713
+  type: 'test'
+  ...
+# Subtest: two aliases for the same action are tracked independently
+ok 41 - two aliases for the same action are tracked independently
+  ---
+  duration_ms: 0.088108
+  type: 'test'
+  ...
+# Subtest: releasing an older opposite key leaves the current movement intact
+ok 42 - releasing an older opposite key leaves the current movement intact
+  ---
+  duration_ms: 0.081327
+  type: 'test'
+  ...
+# Subtest: blur, dialog, suspend and page reset discard all old held keys
+ok 43 - blur, dialog, suspend and page reset discard all old held keys
+  ---
+  duration_ms: 5.755376
+  type: 'test'
+  ...
+# Subtest: unknown physical keys cannot create a stuck hold
+ok 44 - unknown physical keys cannot create a stuck hold
+  ---
+  duration_ms: 0.198961
+  type: 'test'
+  ...
+# Subtest: separate mounted surfaces never share held state
+ok 45 - separate mounted surfaces never share held state
+  ---
+  duration_ms: 0.108069
+  type: 'test'
+  ...
+# Subtest: all permutations of three presses/releases return to neutral
+ok 46 - all permutations of three presses/releases return to neutral
+  ---
+  duration_ms: 2.601648
+  type: 'test'
+  ...
+# Subtest: an auto-repeat after focus loss cannot revive a discarded hold
+ok 47 - an auto-repeat after focus loss cannot revive a discarded hold
+  ---
+  duration_ms: 0.099861
+  type: 'test'
+  ...
+# Subtest: the archipelago follows Plan 2: fourteen numbered islands, a chain, islets, three rigs and a bonus island
+ok 48 - the archipelago follows Plan 2: fourteen numbered islands, a chain, islets, three rigs and a bonus island
+  ---
+  duration_ms: 0.816682
+  type: 'test'
+  ...
+# Subtest: every outline stays inside the 12 km map and every link names a known place
+ok 49 - every outline stays inside the 12 km map and every link names a known place
+  ---
+  duration_ms: 0.387485
+  type: 'test'
+  ...
+# Subtest: the bible sheet describes every zone of the data, with consistent tables
+ok 50 - the bible sheet describes every zone of the data, with consistent tables
+  ---
+  duration_ms: 2.555783
+  type: 'test'
+  ...
+# Subtest: the plan is drawn from the generated world
+ok 51 - the plan is drawn from the generated world
+  ---
+  duration_ms: 9.979418
+  type: 'test'
+  ...
+# Subtest: every island and the chain have a living-world entry and a relief entry
+ok 52 - every island and the chain have a living-world entry and a relief entry
+  ---
+  duration_ms: 0.546311
+  type: 'test'
+  ...
+# Subtest: every road type, transport, species and plant named by an island exists
+ok 53 - every road type, transport, species and plant named by an island exists
+  ---
+  duration_ms: 0.512183
+  type: 'test'
+  ...
+# Subtest: every species, plant and transport is used by at least one island
+ok 54 - every species, plant and transport is used by at least one island
+  ---
+  duration_ms: 0.272261
+  type: 'test'
+  ...
+# Subtest: every line uses a known vehicle and stops at known zones, rigs or islets
+ok 55 - every line uses a known vehicle and stops at known zones, rigs or islets
+  ---
+  duration_ms: 0.374948
+  type: 'test'
+  ...
+# Subtest: every island climate has a weather table that adds up to 100
+ok 56 - every island climate has a weather table that adds up to 100
+  ---
+  duration_ms: 0.3809
+  type: 'test'
+  ...
+# Subtest: the coherence rules hold in the data
+ok 57 - the coherence rules hold in the data
+  ---
+  duration_ms: 0.284261
+  type: 'test'
+  ...
+# Subtest: the bible sheet names every zone, line, species, transport, weather and summit
+ok 58 - the bible sheet names every zone, line, species, transport, weather and summit
+  ---
+  duration_ms: 4.457959
+  type: 'test'
+  ...
+# Subtest: every table of the bible sheet keeps the same number of columns
+ok 59 - every table of the bible sheet keeps the same number of columns
+  ---
+  duration_ms: 4.242067
+  type: 'test'
+  ...
+# Subtest: the latch is inert unless the QA harness arms it
+ok 60 - the latch is inert unless the QA harness arms it
+  ---
+  duration_ms: 0.262566
+  type: 'test'
+  ...
+# Subtest: an armed sender skips exactly one draw per new published pulse
+ok 61 - an armed sender skips exactly one draw per new published pulse
+  ---
+  duration_ms: 0.156227
+  type: 'test'
+  ...
+# Subtest: an undelivered packet does not yield, and its pulse yields when it is delivered
+ok 62 - an undelivered packet does not yield, and its pulse yields when it is delivered
+  ---
+  duration_ms: 0.100535
+  type: 'test'
+  ...
+# Subtest: disarming drops a pending skip and stops later ones
+ok 63 - disarming drops a pending skip and stops later ones
+  ---
+  duration_ms: 0.121551
+  type: 'test'
+  ...
+# Subtest: empty batches are ready immediately and done settles
+ok 64 - empty batches are ready immediately and done settles
+  ---
+  duration_ms: 0.389193
+  type: 'test'
+  ...
+# Subtest: exact dimensions and original URL produce a ready batch
+ok 65 - exact dimensions and original URL produce a ready batch
+  ---
+  duration_ms: 0.832321
+  type: 'test'
+  ...
+# Subtest: incorrect dimensions never admit an image
+ok 66 - incorrect dimensions never admit an image
+  ---
+  duration_ms: 0.419271
+  type: 'test'
+  ...
+# Subtest: decode rejection is reported without unhandled rejection
+ok 67 - decode rejection is reported without unhandled rejection
+  ---
+  duration_ms: 0.32856
+  type: 'test'
+  ...
+# Subtest: concurrent decoder count is bounded, queued images eventually load
+ok 68 - concurrent decoder count is bounded, queued images eventually load
+  ---
+  duration_ms: 24.784244
+  type: 'test'
+  ...
+# Subtest: a stalled decode times out, detaches and settles done
+ok 69 - a stalled decode times out, detaches and settles done
+  ---
+  duration_ms: 12.742605
+  type: 'test'
+  ...
+# Subtest: cancel settles even when decode never settles and publishes no late progress
+ok 70 - cancel settles even when decode never settles and publishes no late progress
+  ---
+  duration_ms: 0.352388
+  type: 'test'
+  ...
+# Subtest: retry refreshes exactly the renderer URL rather than a query variant
+ok 71 - retry refreshes exactly the renderer URL rather than a query variant
+  ---
+  duration_ms: 0.264299
+  type: 'test'
+  ...
+# Subtest: non-retry loading does not duplicate image fetches through fetch()
+ok 72 - non-retry loading does not duplicate image fetches through fetch()
+  ---
+  duration_ms: 0.22156
+  type: 'test'
+  ...
+# Subtest: HTTP errors on retry cannot be admitted by a stale image cache
+ok 73 - HTTP errors on retry cannot be admitted by a stale image cache
+  ---
+  duration_ms: 0.204014
+  type: 'test'
+  ...
+# Subtest: a stalled retry fetch is aborted by the same end-to-end deadline
+ok 74 - a stalled retry fetch is aborted by the same end-to-end deadline
+  ---
+  duration_ms: 12.934955
+  type: 'test'
+  ...
+# Subtest: a stalled response body is also bounded
+ok 75 - a stalled response body is also bounded
+  ---
+  duration_ms: 12.578176
+  type: 'test'
+  ...
+# Subtest: late decoder resolution cannot revive a cancelled attempt
+ok 76 - late decoder resolution cannot revive a cancelled attempt
+  ---
+  duration_ms: 1.655712
+  type: 'test'
+  ...
+# Subtest: late retry response cannot construct an image after cancellation
+ok 77 - late retry response cannot construct an image after cancellation
+  ---
+  duration_ms: 1.512143
+  type: 'test'
+  ...
+# Subtest: an error is retained when later assets load successfully
+ok 78 - an error is retained when later assets load successfully
+  ---
+  duration_ms: 0.339014
+  type: 'test'
+  ...
+# Subtest: separate attempts never reuse a prior error
+ok 79 - separate attempts never reuse a prior error
+  ---
+  duration_ms: 0.218417
+  type: 'test'
+  ...
+# Subtest: invalid concurrency cannot leave the batch permanently pending
+ok 80 - invalid concurrency cannot leave the batch permanently pending
+  ---
+  duration_ms: 0.355813
+  type: 'test'
+  ...
+# Subtest: server rendering does not need DOM globals
+ok 81 - server rendering does not need DOM globals
+  ---
+  duration_ms: 0.11679
+  type: 'test'
+  ...
+# Subtest: focus and visibility must both be active; subscriptions clean up
+ok 82 - focus and visibility must both be active; subscriptions clean up
+  ---
+  duration_ms: 0.175761
+  type: 'test'
+  ...
+# Subtest: new phase starts with its whole duration and one sound
+ok 83 - new phase starts with its whole duration and one sound
+  ---
+  duration_ms: 0.136632
+  type: 'test'
+  ...
+# Subtest: time spent inactive does not consume ritual time
+ok 84 - time spent inactive does not consume ritual time
+  ---
+  duration_ms: 0.047334
+  type: 'test'
+  ...
+# Subtest: multiple pauses preserve the exact remaining duration
+ok 85 - multiple pauses preserve the exact remaining duration
+  ---
+  duration_ms: 0.078416
+  type: 'test'
+  ...
+# Subtest: effect restarts do not replay audio or reset the duration
+ok 86 - effect restarts do not replay audio or reset the duration
+  ---
+  duration_ms: 0.043767
+  type: 'test'
+  ...
+# Subtest: late callbacks cannot finish a paused phase
+ok 87 - late callbacks cannot finish a paused phase
+  ---
+  duration_ms: 0.060696
+  type: 'test'
+  ...
+# Subtest: late callbacks cannot complete a different phase
+ok 88 - late callbacks cannot complete a different phase
+  ---
+  duration_ms: 0.046005
+  type: 'test'
+  ...
+# Subtest: the same timer callback can only finish once
+ok 89 - the same timer callback can only finish once
+  ---
+  duration_ms: 0.036402
+  type: 'test'
+  ...
+# Subtest: a new consultation gets a new clock and sound
+ok 90 - a new consultation gets a new clock and sound
+  ---
+  duration_ms: 0.085112
+  type: 'test'
+  ...
+# Subtest: reset invalidates a callback left from the previous consultation
+ok 91 - reset invalidates a callback left from the previous consultation
+  ---
+  duration_ms: 0.039734
+  type: 'test'
+  ...
+# Subtest: late timers cannot produce negative delay
+ok 92 - late timers cannot produce negative delay
+  ---
+  duration_ms: 0.035123
+  type: 'test'
+  ...
+# Subtest: old timer cannot finish the SAME phase after resume
+ok 93 - old timer cannot finish the SAME phase after resume
+  ---
+  duration_ms: 0.071261
+  type: 'test'
+  ...
+# Subtest: old consultation cannot finish the same named phase in a new consultation
+ok 94 - old consultation cannot finish the same named phase in a new consultation
+  ---
+  duration_ms: 0.038392
+  type: 'test'
+  ...
+# Subtest: effect restart without pause still invalidates its prior callback
+ok 95 - effect restart without pause still invalidates its prior callback
+  ---
+  duration_ms: 0.038913
+  type: 'test'
+  ...
+# Subtest: a token from another mounted ritual cannot finish this one
+ok 96 - a token from another mounted ritual cannot finish this one
+  ---
+  duration_ms: 0.033633
+  type: 'test'
+  ...
+# Subtest: invalid durations and timestamps cannot poison the timer
+ok 97 - invalid durations and timestamps cannot poison the timer
+  ---
+  duration_ms: 0.058578
+  type: 'test'
+  ...
+1..97
+# tests 97
+# suites 0
+# pass 97
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 219.389728
+TAP version 13
+# Subtest: Échelle et centres des 102 zones, îlots compris
+ok 1 - Échelle et centres des 102 zones, îlots compris
+  ---
+  duration_ms: 1.70427
+  type: 'test'
+  ...
+# Subtest: Les polygones principaux gardent leur échelle et leurs deux axes
+ok 2 - Les polygones principaux gardent leur échelle et leurs deux axes
+  ---
+  duration_ms: 1.384586
+  type: 'test'
+  ...
+# Subtest: La graine 20261128 reproduit 33 réseaux souterrains de 8 types
+ok 3 - La graine 20261128 reproduit 33 réseaux souterrains de 8 types
+  ---
+  duration_ms: 14.900324
+  type: 'test'
+  ...
+# Subtest: Chaque réseau est connexe à sec et les accès restent hors de l’eau
+ok 4 - Chaque réseau est connexe à sec et les accès restent hors de l’eau
+  ---
+  duration_ms: 11.965972
+  type: 'test'
+  ...
+# Subtest: Les prévisions concordent avec 24 blocs de trois heures pour chacun des 12 climats
+ok 5 - Les prévisions concordent avec 24 blocs de trois heures pour chacun des 12 climats
+  ---
+  duration_ms: 34.031316
+  type: 'test'
+  ...
+# Subtest: Horloge active, perte de visibilité, interruption et lecture par le bon propriétaire
+ok 6 - Horloge active, perte de visibilité, interruption et lecture par le bon propriétaire
+  ---
+  duration_ms: 0.538694
+  type: 'test'
+  ...
+# Subtest: Orbites en unités de carte, satellite avant le parent et projection absolue
+ok 7 - Orbites en unités de carte, satellite avant le parent et projection absolue
+  ---
+  duration_ms: 0.986973
+  type: 'test'
+  ...
+# Subtest: Retour de mission, portes filtrées, état du chasseur et refus des champs étrangers
+ok 8 - Retour de mission, portes filtrées, état du chasseur et refus des champs étrangers
+  ---
+  duration_ms: 1.039625
+  type: 'test'
+  ...
+# Subtest: Camouflage de l’évacuation, pression maintenue et décharge en sprint
+ok 9 - Camouflage de l’évacuation, pression maintenue et décharge en sprint
+  ---
+  duration_ms: 0.691965
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.586499

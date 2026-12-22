@@ -1,0 +1,78 @@
+/** Build the optional, single-file SPEE demo from the very same React mode.
+ * Standalone saves belong to the browser's local file origin.
+ */
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { build } from 'esbuild';
+
+const folder='public/game/spee/earth';
+const target=process.argv[2]||'out/spee';
+const manifest=JSON.parse(await readFile(join(folder,'manifest.json'),'utf8'));
+const marble=JSON.parse(await readFile(join(folder,'may/index.json'),'utf8'));
+const solar=JSON.parse(await readFile('public/game/spee/solar/manifest.json','utf8'));
+const media={jpg:'image/jpeg',png:'image/png',json:'application/json',pdf:'application/pdf'};
+const files={};
+for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseFile,sha256:manifest.licenseSha256},...solar.sources]) {
+  const {file,sha256}=source;
+  const data=await readFile(join(solar.sources.includes(source)?'public/game/spee/solar':folder,file));
+  if(createHash('sha256').update(data).digest('hex')!==sha256) throw Error('Empreinte invalide · '+file);
+  files[file]='data:'+media[file.split('.').pop()]+';base64,'+data.toString('base64');
+}
+const licence=files[manifest.licenseFile];
+delete files[manifest.licenseFile];
+const notices=await Promise.all(['react','react-dom','scheduler','three'].map(
+  async pkg=>pkg+'\n'+await readFile(join('node_modules',pkg,'LICENSE'),'utf8')));
+const relief=(await readFile('docs/spee-livraison/elevation.md','utf8')).split('## Provenance et droits')[1];
+const planet=JSON.parse(await readFile('app/game/spee/data/planetRelief.json','utf8'));
+const lakes=JSON.parse(await readFile('app/game/spee/data/planetLakes.json','utf8'));
+const dem=JSON.parse(await readFile('app/game/spee/data/planetDEM.json','utf8'));
+const altimetry=await Promise.all(['moon','mars','mercury','venus','ceres','enceladus'].map(async name=>
+  JSON.parse(await readFile('app/game/spee/data/'+name+'DEM.json','utf8')).credit));
+const credits=[...notices,marble.credit,marble.reference,...altimetry,relief,lakes.credit,dem.credit,planet.credit,planet.licenseText,'Blue Marble · classes de couleurs de surface dérivées pour SPEE','© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · Extraits disponibles dans la pause.','Natural Earth · terres, lacs et cours d’eau au 1:10 M, 1:50 M et 1:110 M · NACIS · Domaine public',manifest.copyright,
+  ...manifest.sources.map(source=>source.attribution),manifest.repository,solar.copyright,solar.terms,solar.repository,...solar.sources.map(source=>source.attribution)].join('\n\n');
+const code=`
+import {createRoot} from 'react-dom/client';
+import SpeeMode from './app/game/spee/SpeeMode';
+const root=createRoot(document.getElementById('game'));
+const menu=document.getElementById('launch');
+const replay=document.getElementById('replay');
+function exit(){
+  root.render(null);
+  menu.hidden=false;
+  replay.focus();
+}
+function launch(){
+  menu.hidden=true;
+  root.render(<SpeeMode onExit={exit}/>);
+}
+replay.addEventListener('click',launch);
+launch();
+`;
+const {outputFiles}=await build({
+  stdin:{contents:code,loader:'tsx',resolveDir:process.cwd()},
+  bundle:true,write:false,jsx:'automatic',outfile:'spee.js',minify:true,target:'es2022',
+  define:{'process.env.NODE_ENV':'"production"',SPEE_EMBEDDED:JSON.stringify(files)},
+});
+const css=outputFiles.find(f=>f.path.endsWith('.css')).text;
+const js=outputFiles.find(f=>f.path.endsWith('.js')).text;
+const html=`<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPEE · Terre et système solaire</title>
+<style>body{margin:0;color:#e5fff9;background:#020911;font:16px/1.5 system-ui}
+#launch{margin:10vh auto;max-width:640px;padding:24px}
+#launch a,#launch summary{color:#8ce9d9;cursor:pointer}
+#launch button{background:#89efdc;padding:12px 20px;font:inherit;cursor:pointer;border:none}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+${css}</style></head>
+<body><div id="game"></div><main id="launch" hidden>
+<h1>SPEE · Terre et système solaire</h1>
+<p>Version autonome. La partie principale et ses copies restent dans ce navigateur. Utilise la pause pour exporter ton expédition vers le jeu.</p>
+<button id="replay">Retour à la carte</button>
+<details><summary>Crédits et licences</summary>
+<a download="Apache-2.0.pdf" href="${licence}">Licence Apache 2.0</a>
+<pre>${credits.replaceAll('&','&amp;').replaceAll('<','&lt;')}</pre></details>
+</main><script>${js.replace(/<\/script/gi,'<\\/script')}</script></body></html>`;
+await mkdir(target,{recursive:true});
+await writeFile(join(target,'SPEE.html'),html);
