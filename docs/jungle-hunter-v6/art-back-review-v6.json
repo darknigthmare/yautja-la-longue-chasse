@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "topic": "Jungle Hunter 1987 — correction du candidat arrière B-v6",
+  "recordedAtUtc": "2026-12-11T22:35:36Z",
+  "localDate": "2026-12-11",
+  "localTimezone": "Europe/Paris",
+  "baselineCommit": "8642c97cf825a7ef1266b0326b710af34afdaa9c",
+  "useCase": "precise-object-edit",
+  "tool": "image_gen.imagegen",
+  "attemptCount": 1,
+  "transparentBackgroundRequested": true,
+  "outputStatus": "blocked-no-image-delivered",
+  "requestId": "e3ef2435-90f0-483c-86d6-ea87491bad52",
+  "errorCode": "moderation_blocked",
+  "moderationStage": "output",
+  "moderationCategories": [
+    "other"
+  ],
+  "result": null,
+  "outputFileCreated": false,
+  "intendedOutputPath": "public/game/assets/jh87-standard-v3/masters/JH87_B_equipped_v06_candidate.png",
+  "originalUnchanged": true,
+  "visualCertified1to1": false,
+  "bodyRegistration": null,
+  "artReviewStatus": "no-new-artifact-to-review",
+  "retries": 0,
+  "alternateProvidersUsed": false,
+  "inputs": [
+    {
+      "role": "edit-target",
+      "path": "public/game/assets/jh87-standard-v3/masters/JH87_B_equipped_blades_side_error.png",
+      "originalLocalPath": "/tmp/jh87-shared-appearance-v3/public/game/assets/jh87-standard-v3/masters/JH87_B_equipped_blades_side_error.png",
+      "bytes": 2283947,
+      "sha256": "078a298a88845a9af9942f7116d6dc2781aa953f938859b11e2068e22d9a5102",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "viewedBeforeCall": true
+    },
+    {
+      "role": "primary-film-reference-for-anatomical-sides",
+      "originalLocalPath": "/workspace/scratch/d42423396afe/references/film/sws_suit_final.jpg",
+      "bytes": 414367,
+      "sha256": "e5a6de7abcfc6184f7b901f2f2ae4275b92ba8af402585c2406d760117858535",
+      "dimensions": [
+        575,
+        534
+      ],
+      "mode": "RGB",
+      "viewedBeforeCall": true
+    },
+    {
+      "role": "primary-film-reference-for-cannon-construction",
+      "originalLocalPath": "/workspace/scratch/d42423396afe/references/film/sws_shoulder_cannon.jpg",
+      "bytes": 272139,
+      "sha256": "b6a9aa7dbe830db02a6a146b1fa10d106ebc806b47cb16a1241c53999d22b20e",
+      "dimensions": [
+        575,
+        423
+      ],
+      "mode": "RGB",
+      "viewedBeforeCall": true,
+      "sourceUrl": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/4276/content_34.jpg"
+    },
+    {
+      "role": "primary-film-reference-for-wrist-blade-construction",
+      "originalLocalPath": "/workspace/scratch/d42423396afe/references/film/sws_wristblades.jpg",
+      "bytes": 112678,
+      "sha256": "8c51775ba91047732877376180978c420a3801814bf68ed0d821ad88ce007ae5",
+      "dimensions": [
+        575,
+        414
+      ],
+      "mode": "RGB",
+      "viewedBeforeCall": true,
+      "sourceUrl": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/4279/content_37.jpg"
+    }
+  ],
+  "sourcePage": "https://www.stanwinstonschool.com/blog/predator-30th-anniversary-behind-the-scenes",
+  "prompt": "Use case: precise-object-edit.\nAsset type: one independent rear-view 2D game character study, a candidate for later artistic review.\nInput images: image 1 is the edit target, the existing Jungle Hunter rear-view master. Images 2, 3 and 4 are film-production references: image 2 establishes the anatomical side of equipment, image 3 shows the shoulder cannon construction, image 4 shows the paired wrist blades. Do not copy the human crew, display supports or backgrounds from the references.\nPrimary request: correct ONLY the two observed equipment errors in image 1, while preserving the same character, exact rear-facing neutral pose, body proportions, camera, entire full-body framing, dreadlocks, armor outside the changed equipment, skin pattern, materials, palette, lighting and rendering style.\nCorrection 1: the character is facing away from the viewer, so his anatomical left is the LEFT side of the picture and his anatomical right is the RIGHT side of the picture. Remove the two long blades and their blade-extension mechanism from the LEFT forearm. The LEFT forearm must retain the computer gauntlet, without blades. Put the paired wrist-blade mechanism on the RIGHT forearm with exactly two extended blades, aligned along that forearm and continuing beyond the right hand in the same downward direction, matching the mechanical form in reference 4. The hands, arms and pose must otherwise stay in their original places. Do not mirror the whole character.\nCorrection 2: keep the shoulder cannon on the character's anatomical LEFT shoulder, the LEFT side of the rear-view picture. It points forward in the same direction as the character, away from the viewer. From this rear camera we see the cannon's closed rear housing and rear mechanical details, never a muzzle hole facing the camera. Preserve its size and attachment to the left shoulder/backpack and make the support coherent with that orientation. Reference 3 provides the construction and surface treatment.\nOutput: one complete rear-view character only, on a genuinely transparent background. Preserve a portrait 1024 by 1536 canvas and the original character placement with generous transparent margins. No cropped dreadlocks, hands, blades or feet. No new objects, decorations, labels, text, logo, watermark, floor or backdrop. This is a static equipment correction, with no action scene, injuries, blood, or other characters. Do not switch to a front view, three-quarter view or mirrored rear view. Do not redesign any unrelated body, armor or equipment.",
+  "rawError": {
+    "message": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID e3ef2435-90f0-483c-86d6-ea87491bad52.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+    "name": null
+  },
+  "sourceReview": {
+    "leftForearmBlades": "incorrect anatomical side; left computer must remain; move blade mechanism to right forearm",
+    "rearCannonMuzzle": "visible muzzle aimed toward rear camera; cannon must remain on left shoulder and face forward away from camera",
+    "unaffectedLimitations": [
+      "armor design remains an unreviewed interpretation",
+      "no registration to a body template",
+      "no material masks",
+      "no animated poses"
+    ],
+    "sourceSha256UnchangedAfterCall": "078a298a88845a9af9942f7116d6dc2781aa953f938859b11e2068e22d9a5102"
+  },
+  "localGuidesRead": [
+    "AGENTS.md",
+    "docs/GAMEDEV_AGENT_GUIDE.md",
+    "docs/gamedev-skill-sources.json",
+    "docs/campagne/culture-yautja/README.md",
+    "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md"
+  ],
+  "externalGuideAccess": "Pinned create-game-assets guide URL returned inaccessible in web tool; local project art and culture guidance used.",
+  "outputChecks": {
+    "dimensions": "not-possible-no-output",
+    "alpha": "not-possible-no-output",
+    "anatomicalSides": "not-possible-no-output",
+    "ingame": "not-run-no-new-output"
+  }
+}

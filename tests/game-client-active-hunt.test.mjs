@@ -77,8 +77,10 @@ test("GameClient freezes one departure before mounting its monotonic hunt sessio
 
 test("GameClient resumes exact normalized configuration without applying a result", () => {
   assert.match(source, /inventory: save\.inventory/);
-  assert.match(source, /loadout: save\.loadout/);
-  assert.match(source, /appearance: save\.appearance/);
+  // V3: the hunt freezes the departure capture of the campaign's shared look and loadout.
+  assert.match(source, /const departure = captureHunterAppearanceForDepartureV3\(save, "campaign", normalizeHunterAppearanceV146\);/);
+  assert.match(source, /loadout: departure\.loadout as unknown as JsonObject/);
+  assert.match(source, /appearance: departure\.appearance as unknown as JsonObject/);
   assert.match(source, /visualOptions:/);
   assert.match(source, /const resumeActiveHunt = useCallback[\s\S]*?setSelectedMission\(mission\)[\s\S]*?setHuntResumePayload/);
   assert.match(source, /resumeSnapshot=\{huntResumePayload\?\.snapshot \?\? null\}/);
