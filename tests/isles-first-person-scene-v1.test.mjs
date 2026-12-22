@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {build} from "esbuild";
 import * as THREE from "three";
+import bosses from "../app/game/data/islesBossesV1.json" with {type: "json"};
 import {islesFirstPersonAimV1} from "../app/game/isles/islesFirstPersonV1.ts";
 const near = (a, b, message = "same coordinate") => assert.ok(Math.abs(a - b) < 1e-10, `${message}: ${a} / ${b}`);
 
@@ -12,6 +13,7 @@ class RendererStub {
   calls = []; context = {isContextLost: () => false};
   constructor() { renderers.push(this); }
   setClearColor() {}
+  resetState() {}
   setPixelRatio(value) { this.ratio = value; }
   setSize(width, height) { this.width = width; this.height = height; }
   getDrawingBufferSize(value) { return value.set(this.width * this.ratio, this.height * this.ratio); }
@@ -26,7 +28,7 @@ class RendererStub {
 }
 class LoaderStub { async loadAsync() { throw Error("No network model belongs to this fixture"); } }
 globalThis[Symbol.for(harnessKey)] = {...THREE, WebGLRenderer: RendererStub, GLTFLoader: LoaderStub};
-const bundled = await build({stdin: {contents: 'export {createIslesSceneV1} from "./app/game/isles/islesSceneV1"; export {fpsEnemySheetV1, fpsEnemyCellV1} from "./app/game/fps/fpsEnemyFacingV1";', resolveDir: process.cwd(), loader: "ts"},
+const bundled = await build({stdin: {contents: 'export {createIslesSceneV1} from "./app/game/isles/islesSceneV1"; export {fpsEnemySheetV1, fpsEnemyCellV1} from "./app/game/fps/fpsEnemyFacingV1"; export {createIslesBossV1} from "./app/game/isles/islesBossV1"; export {createIslesBossObserverV1} from "./app/game/isles/islesBossAppearanceV1"; export {islesBossFightPoseV1} from "./app/game/isles/islesBossTacticsV1";', resolveDir: process.cwd(), loader: "ts"},
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent", plugins: [{name: "observed-fps-scene", setup(builder) {
     builder.onResolve({filter: /^three$/}, () => ({path: "three", namespace: "observed-three"}));
     builder.onResolve({filter: /^three\/examples\/jsm\/loaders\/GLTFLoader\.js$/}, () => ({path: "loader", namespace: "observed-three"}));
@@ -34,7 +36,7 @@ const bundled = await build({stdin: {contents: 'export {createIslesSceneV1} from
       `const runtime=globalThis[Symbol.for(${JSON.stringify(harnessKey)})];` + (path === "loader" ? "export const GLTFLoader=runtime.GLTFLoader;"
         : Object.keys(THREE).map(name => `export const ${name}=runtime.${name};`).join("\n")), loader: "js"}));
   }}]});
-const {createIslesSceneV1, fpsEnemySheetV1, fpsEnemyCellV1} = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
+const {createIslesSceneV1, fpsEnemySheetV1, fpsEnemyCellV1, createIslesBossV1, createIslesBossObserverV1, islesBossFightPoseV1} = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
 delete globalThis[Symbol.for(harnessKey)];
 const tuning = {pitchDegrees: 35, distance: 100, cutawayRadius: 2, cutawayMinDepth: 1, cutawayFeetMargin: .1};
 const map = {id: "fps-camera-v1", name: "fps-camera-v1", width: 16, depth: 16, tileMeters: 1, kinds: [], heights: new Float32Array(), markers: {},
@@ -321,4 +323,60 @@ test("Isles FPS respects authored models, special identities, civilians and fail
     } finally { scene.dispose(); }
     requests[0].ready(); assert.equal(scene.stats().resources.resources, 0);
   });
+});
+
+for (const id of ["kost", "hale"]) test(`${id} wears the costume of each phase at eye level only; its poses, ring and plain volume stay above`, () => {
+  const {scene, renderer} = fixture(), view = {firstPerson: {yaw: 0, pitch: 0, fovDegrees: 75}};
+  const observer = createIslesBossObserverV1(), fight = createIslesBossV1(bosses, id, {x: 8, y: 0, z: 12}, 5);
+  const crouched = {...islesBossFightPoseV1(fight), crouch: 1, torso: .6};
+  const boss = (changes = {}) => { const b = {...fight, ...changes};
+    return {id: "boss:" + id, kind: "human", x: b.x, y: b.y, z: b.z, facing: .4, color: "#7a2630", moving: true, bossAppearance: observer.frame(bosses, b), pose: crouched, telegraph: .5}; };
+  const at = () => objectAt(renderer, 8, 12), costume = () => at().getObjectByName("isles-fps-" + id);
+  const shape = node => { node.updateMatrixWorld(true); const list = []; node.traverse(n => list.push(...n.matrix.elements)); return list; };
+  const ring = () => renderer.scene.children.filter(n => n.isMesh && n.geometry.type === "RingGeometry" && n.visible).length;
+  try {
+    scene.render(state([boss()])); scene.render(state([boss()], {seconds: 3}));
+    const body = at().children[0], above = shape(at()), rings = ring();
+    assert.equal(costume(), undefined, "nothing is built for the view from above"); assert.ok(body.visible); assert.ok(rings > 0);
+    let last, retired = 0;
+    for (let phase = 0; phase < bosses.bosses[id].phases.length; phase++) {
+      const entity = boss({phase, status: id === "hale" && phase === 2 ? "awaitingChoice" : "fighting"}), kept = structuredClone(entity);
+      scene.render(state([entity], {...view, seconds: 3}));
+      const rig = costume(); assert.ok(rig.visible); assert.equal(body.visible, false); assert.notEqual(rig, last);
+      assert.equal(rig.userData.phase, entity.bossAppearance.phase); assert.equal(at().children.length, 2, "the former costume is taken off");
+      assert.equal(retired, phase, "its geometry is released with it");
+      let mesh; rig.traverse(n => { mesh ??= n.isMesh ? n : undefined; }); mesh.geometry.addEventListener("dispose", () => retired++);
+      // The pose of the plain volume would lean, crouch and squash the costume a second time.
+      assert.deepEqual([at().rotation.x, at().rotation.y, at().rotation.z], [0, .4, 0]); assert.equal(at().scale.x, at().scale.y);
+      assert.equal(ring(), rings, "the warning of an attack is still on the ground"); assert.deepEqual(entity, kept);
+      scene.render(state([entity], {...view, seconds: 3})); assert.equal(costume(), rig, "one costume per phase"); last = rig;
+    }
+    scene.render(state([boss()], {seconds: 3}));
+    assert.ok(body.visible); assert.equal(costume().visible, false);
+    scene.render(state([], view)); assert.equal(retired, bosses.bosses[id].phases.length);
+    scene.render(state([boss()], {seconds: 4})); scene.render(state([boss()], {seconds: 6}));
+    assert.equal(costume(), undefined); assert.deepEqual(shape(at()), above, "the view from above is the same as before");
+  } finally { scene.dispose(); }
+  assert.equal(scene.stats().resources.resources, 0);
+});
+
+test("a ceiling belongs to the plain subjective view of a place below, by its kind and above the eye", () => {
+  const {scene, renderer} = fixture(), firstPerson = {yaw: 0, pitch: 0, fovDegrees: 75}, vault = () => renderer.scene.getObjectByName("isles-fps-vault");
+  try {
+    scene.render(state([], {underground: {kind: "cave", floor: 0}})); scene.render(state([], {firstPerson}));
+    assert.equal(vault(), undefined, "neither the view from above nor the open air builds one");
+    const {uniforms, fragmentShader} = shaderFor(renderer);
+    for (const [index, kind] of ["cave", "lava", "metro", "interior"].entries()) {
+      scene.render(state([], {firstPerson, underground: {kind, floor: 0}}));
+      assert.equal(uniforms.uIslesRoom.value, index + 1); assert.ok(vault().visible); assert.equal(uniforms.uIslesSurface.value, 0);
+      assert.ok(uniforms.uIslesCeiling.value >= renderer.camera.position.y + .7);
+      assert.deepEqual(uniforms.uIslesRoomMist.value, renderer.scene.fog.color);
+    }
+    for (const extra of [{}, {firstPerson, vision: "thermal"}, {firstPerson, vision: "electro"}, {firstPerson, vision: "predtech"}]) {
+      scene.render(state([], {...extra, underground: {kind: "metro", floor: 0}}));
+      assert.equal(uniforms.uIslesRoom.value, 0); assert.equal(vault().visible, false);
+    }
+    // The repetition finish of the open ground and the finish seen from above keep the first two branches.
+    assert.ok(fragmentShader.indexOf("uIslesOverview > 0.5) diffuseColor") < fragmentShader.indexOf("else if (uIslesRoom > 0.5) diffuseColor"));
+  } finally { scene.dispose(); }
 });

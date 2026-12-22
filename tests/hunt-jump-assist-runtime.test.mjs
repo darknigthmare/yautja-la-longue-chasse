@@ -92,6 +92,7 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     heritageFieldRecorded:false,heritageFieldRef:{current:{route:null}},
     ecologyRunSeed: "jump-retry", activeBindings: runtime.DEFAULT_CONTROL_BINDINGS,
     Element: class Element {}, lastObservedPaused: false, lastTime: 0, accumulator: 0,
+    heldWavesV1: new Set(), releaseEncounterV1: () => {},
     lastObservedPhase: state.phase, lastPersistedElapsed: 0, lastPersistedCheckpointIndex: 0,
     performance: { now: () => 1234 }, setUi() {}, emitPersistence() {}, persistHuntRef: { current: undefined },
     guideEnabled: mission.id === "jungle-vey",

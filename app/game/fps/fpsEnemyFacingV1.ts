@@ -35,18 +35,25 @@ export function huntEnemyViewV1(body:Body,cameraFacing:-1|1,side:number,step:Fps
 
 /** Load at first visible encounter, at most once per source per hunt. A
  * missing, incomplete or stale sheet leaves the original body in charge. */
-export function paintHuntEnemyFacingV1(ctx:CanvasRenderingContext2D,id:string,body:Body,
-  cameraFacing:-1|1,side:number,step:FpsEnemyStepV1,alpha:number,bank:FpsEnemyImagesV1,
-  load:(src:string)=>Promise<HTMLImageElement|null>):boolean {
-  const sheet=fpsEnemySheetV1(id);
-  if(!sheet)return false;
+export function fpsSheetImageV1(sheet:Pick<FpsEnemySheetV1,"src"|"width"|"height">,bank:FpsEnemyImagesV1,
+  load:(src:string)=>Promise<HTMLImageElement|null>){
   const {src}=sheet;
   if(!Object.hasOwn(bank,src)){
     bank[src]=null;
     void load(src).then(image=>{bank[src]=image;},()=>{bank[src]=null;});
   }
   const image=bank[src];
-  if(!image?.complete||image.naturalWidth!==sheet.width||image.naturalHeight!==sheet.height)return false;
+  if(!image?.complete||image.naturalWidth!==sheet.width||image.naturalHeight!==sheet.height)return null;
+  return image;
+}
+
+export function paintHuntEnemyFacingV1(ctx:CanvasRenderingContext2D,id:string,body:Body,
+  cameraFacing:-1|1,side:number,step:FpsEnemyStepV1,alpha:number,bank:FpsEnemyImagesV1,
+  load:(src:string)=>Promise<HTMLImageElement|null>):boolean {
+  const sheet=fpsEnemySheetV1(id);
+  if(!sheet)return false;
+  const image=fpsSheetImageV1(sheet,bank,load);
+  if(!image)return false;
   const view=huntEnemyViewV1(body,cameraFacing,side,step);
   const cell=sheet.frames[view.index];
   const h=body.height,w=h*cell.width/cell.height;

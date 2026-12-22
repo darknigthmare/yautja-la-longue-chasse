@@ -69,6 +69,26 @@ export function fpsImmersionV1(input: {
   return { kind: "rite", phase: op.action, label, progress, gesture: progress, reducedMotion };
 }
 
+/** A clan mark the hunter has already scanned and still stands beside. */
+export interface FpsMaskSignalV1 { id: string; number: number }
+export function fpsMaskSignalV1(input: {
+  campaignCinder: boolean; phase: string; busy: boolean;
+  player: { x: number; y: number; width: number; height: number; health: number; maskOn: boolean };
+  nodes: readonly { id: string; x: number; y: number; scanned: boolean }[];
+  range: number;
+}): FpsMaskSignalV1 | null {
+  const { campaignCinder, player, nodes } = input;
+  if (!campaignCinder || !player.maskOn || !(player.health > 0) || input.busy ||
+      (input.phase !== "tracking" && input.phase !== "target")) return null;
+  let nearest: FpsMaskSignalV1 | null = null, distance = input.range;
+  for (const [index, node] of nodes.entries()) {
+    if (!node.scanned) continue;
+    const d = Math.hypot(node.x - player.x - player.width / 2, node.y - player.y - player.height / 2);
+    if (d <= distance) { distance = d; nearest = { id: node.id, number: index + 1 }; }
+  }
+  return nearest;
+}
+
 /** The six cells reflect accepted inputs. The moving timing window stays on
  * the accessible native control, including its unlimited and hold modes. */
 export function drawFpsImmersionMeterV1(ctx: CanvasRenderingContext2D, step: FpsImmersionV1, below = 0): void {

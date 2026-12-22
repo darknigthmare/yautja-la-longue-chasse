@@ -20,6 +20,9 @@ import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {islesBlendPoseV1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./islesActorPoseV1";
 import {applyIslesBodyPoseV1} from "./islesPoseRigV1";
+import type {IslesBossAppearanceV1} from "./islesBossAppearanceV1";
+import {islesCostumeFinishV1, islesCostumeTextureV1} from "./islesBossSculptV1";
+import {createIslesBossRigV1} from "./islesBossRigV1";
 import {ISLES_BOSS_TELEGRAPH_V2} from "./islesActorSensesV2";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
 import type {IslesAntiTilingLevelV1} from "./islesAntiTilingV1";
@@ -99,6 +102,8 @@ export interface IslesViewEntityV1 {
   x: number; y: number; z: number;
   facing: number;
   cloaked?: boolean;
+  /** Live look of Kost or Hale (islesBossAppearanceV1): the costume of the subjective view. Absent: the plain volume in every view. */
+  bossAppearance?: IslesBossAppearanceV1;
   /** Body colour for a human role. */
   color?: string;
   /** Coat of an animal: recolours the model it borrows, or its simple volume (islesLivingLookV1). */
@@ -1082,6 +1087,8 @@ export interface IslesSceneOptionsV1 {
 /** Creates the scene for a map on a canvas. */
 export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, camera: IslesCameraTuningV1, options: IslesSceneOptionsV1 = {}): IslesSceneV1 {
   const renderer = new WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
+  // A new hunt reuses the canvas, hence the WebGL context and its last blending: start from the defaults that three assumes.
+  renderer.resetState();
   const renderResources = createIslesRenderResourcesV270(), sharedResources = renderResources.scope();
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
@@ -1731,7 +1738,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   // Entity pool; the dropped mask uses the same native asset in its own fixed billboard.
   const updatePatrol = createIslesFpsPatrolsV1(sharedResources, (material, entity) =>
     withCutaway(material, uniforms, true, false, false, false, islesEntityVisionSignatureV268(entity)));
-  interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
+  /** `bossBody`: the plain volume of a principal; `boss`: the costume worn over the same place in the subjective view; `bossStoodAt`:
+   * clock of the last frame it stood, for its fall. */
+  interface Slot { boss?: ReturnType<typeof createIslesBossRigV1>; bossBody?: Group; bossStoodAt?: number; patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
     /** Eased pose and phase of the legs (in cycles) of a posed body. */
     poseV1?: IslesBodyPoseV1; strideV1?: number; infestationKey?: string;
     /** Ring of the telegraph of a boss attack (ISLES-IA-ANIM-2), added to the scene, not to the posed body. */
@@ -1848,6 +1857,31 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       for(const child of slot.object.children)child.visible=false;slot.object.add(mesh);slot.houndSprite=mesh;slot.houndNativeFacing=entry?.facing==="left"?-1:1;
     }).catch(()=>{/* Keep the animal fallback while the native image is unavailable. */});
   };
+  let costumeTexture: Texture | undefined;
+  /** Kost and Hale wear their costume in the subjective view only, by the live phase of the fight. Returns whether it is shown;
+   * otherwise the plain volume and its poses stay as in the view from above. The fight itself is only read. */
+  function presentBoss(slot: Slot, entity: IslesViewEntityV1, seconds: number, subjective: boolean): boolean {
+    const body = slot.bossBody, pose = entity.bossAppearance;
+    if (!body) return false;
+    if (!pose?.fallen) slot.bossStoodAt = seconds;
+    const shown = subjective && pose && entity.id === "boss:" + pose.id;
+    body.visible = !shown;
+    if (slot.boss) slot.boss.root.visible = !!shown;
+    if (!shown) return false;
+    if (slot.boss?.phase !== pose.phase) {
+      // Only a phase change rebuilds the costume: its joints and materials are released together before the next one.
+      if (slot.boss) slot.object.remove(slot.boss.root);
+      slot.attachmentResources?.dispose();
+      const scope = slot.attachmentResources = renderResources.scope(), signature = islesEntityVisionSignatureV268(entity);
+      const paint = scope.material(withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms, true, false, false, false, signature));
+      const lenses = scope.material(withCutaway(new MeshBasicMaterial({vertexColors: true}), uniforms, true, false, false, false, signature));
+      costumeTexture ??= sharedResources.texture(islesCostumeTextureV1());
+      slot.boss = createIslesBossRigV1(pose, islesCostumeFinishV1(paint, costumeTexture), lenses);
+      slot.object.add(scope.tree(slot.boss.root));
+    }
+    slot.boss.update(pose, entity.facing, entity.deadFor ?? (slot.bossStoodAt === undefined ? 1 : seconds - slot.bossStoodAt), !!options.reducedMotion);
+    return true;
+  }
   const make = (entity: IslesViewEntityV1): Slot => {
     if (entity.kind === "biomask") return ownSlot({ id: entity.id, object: new Group(), kind: entity.kind });
     if (entity.kind === "infestation") return makeInfestation(entity);
@@ -1867,6 +1901,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }
     if (entity.kind === "human") {
       const body = buildHuman(uniforms, entity.color ?? "#a8742f");
+      if (entity.id === "boss:kost" || entity.id === "boss:hale") return ownSlot({object: new Group().add(body), kind: entity.kind, bossBody: body});
       if (!islesPatrolTypeV1(entity)) return ownSlot({object: body, kind: entity.kind});
       return ownSlot({object: new Group().add(body), kind: entity.kind, patrol: islesPatrolStateV1(entity, body)});
     }
@@ -2107,7 +2142,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     slot.attachmentResources?.dispose();slot.resources.dispose();slot.object.clear();
     if(slot.maskCanvas){slot.maskCanvas.width=1;slot.maskCanvas.height=1;}
     slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;slot.maskAlphaV5=null;slot.maskSurfaceV5=null;
-    slot.attachmentResources=undefined;slot.texture=undefined;slot.opticsTexture=undefined;slot.houndSprite=undefined;slot.modular=undefined;slot.groundShadow=undefined;
+    slot.attachmentResources=undefined;slot.boss=undefined;slot.texture=undefined;slot.opticsTexture=undefined;slot.houndSprite=undefined;slot.modular=undefined;slot.groundShadow=undefined;
     slot.painter=undefined;slot.cloak=undefined;slot.mixer=undefined;slot.walk=undefined;slot.run=undefined;
     if(slot.telegraphV2){scene.remove(slot.telegraphV2);slot.telegraphV2.geometry.dispose();(slot.telegraphV2.material as Material).dispose();slot.telegraphV2=undefined;}
   };
@@ -2191,6 +2226,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const target = islesUndergroundCapV1(under.floor, state.feet.y, settings);
     capPlane = wasUnderground ? islesEaseTowardsV1(capPlane, target, settings.capEaseRate, Math.min(0.1, state.seconds - lastSeconds)) : target;
     wasUnderground = true;
+    surfaces.setVault(Math.max(capPlane, activeView.position.y + 0.7), fog.color, lamp.color);
     uniforms.uIslesUnder.value = [1, capPlane, look.lavaEmissive, (options.undergroundStartTz ?? 0) * t];
     (uniforms.uIslesUnderCap.value as Color).set(look.cap);
     const accent = accentColor.set(look.accent), pattern = look.accentPattern === "seams" ? 1 : look.accentPattern === "spots" ? 2 : 0;
@@ -2337,7 +2373,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }
     if (lightsOn) for (const zone of loaded.values()) for (const beam of zone.beams) beam.rotation.y = state.seconds / NIGHT.beamTurnSeconds * Math.PI * 2;
     const plainSight = vision === "normal" && !state.underground;
-    const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight, airClear === null ? undefined : dayHorizon);
+    // Below or inside, the subjective view has a ceiling of its own; the view from above keeps its cut plane.
+    const room = firstPerson && vision === "normal" ? state.underground?.kind : undefined;
+    const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight, room, airClear === null ? undefined : dayHorizon);
     applyUnderground(state, horizon, airClear ?? 1);
     applyUnderwater(state, firstPerson ? 0 : camera.distance, billboardYaw);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
@@ -2386,7 +2424,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         object.rotation.set(0, entity.facing, Math.PI / 2);
         object.position.y += entity.kind === "npc" ? 0.3 : 0.2;
       }
-      if (entity.kind === "human") {
+      const costumed = presentBoss(slot, entity, state.seconds, !!firstPerson);
+      if (entity.kind === "human" && !costumed) {
         object.rotation.z = entity.downed ? Math.PI / 2 : 0;
         if (entity.downed) object.position.y += 0.3;
       }
@@ -2397,7 +2436,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         slot.strideV1 = ((slot.strideV1 ?? 0) + dt * slot.poseV1.stride) % 1024;
         object.rotation.set(0, entity.facing, 0);
         object.position.y = entity.y + standingLift(entity.x, entity.y, entity.z);
-        applyIslesBodyPoseV1(object, slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", ISLES_POSE_TUNING_V1.crouchSquash);
+        // The costume has its own joints, crouch and fall: posing it as well would bend it twice.
+        if (!costumed) applyIslesBodyPoseV1(object, slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", ISLES_POSE_TUNING_V1.crouchSquash);
       }
       // The telegraph of a boss attack: a ring on the ground under it, growing and brightening as the blow comes.
       if ((entity.telegraph ?? 0) > 0 || slot.telegraphV2) {

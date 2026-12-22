@@ -7,6 +7,8 @@ import {
 } from "three";
 import type {IslesResourceScopeV270} from "./islesRenderResourcesV270";
 import type {IslesTileKindV1} from "./islesMapV1";
+import {ISLES_ROOM_SURFACE_V1, ISLES_ROOM_V1, ISLES_VAULT_V1} from "./islesFpsVaultV1";
+import type {IslesUndergroundKindV1} from "./islesUndergroundV1";
 import {ISLES_ANTI_TILING_FINISHES_V1, ISLES_ANTI_TILING_GLSL_V1, ISLES_ANTI_TILING_V1, islesAntiTilingUniformValuesV1, type IslesAntiTilingLevelV1} from "./islesAntiTilingV1";
 
 type Finish = "terrain" | "foliage" | "bark" | "crate" | "metal" | "water";
@@ -48,6 +50,7 @@ vec4 islesGrain(vec2 p) { return texture2D(uIslesNoise, p * (1.0 / 128.0)); }
 `;
 const SURFACE = NOISE + `
 uniform float uIslesSurface;
+uniform float uIslesRoom;
 uniform sampler2D uIslesPlate;
 uniform sampler2D uIslesFern;
 uniform float uIslesTile;
@@ -97,6 +100,7 @@ float islesEdge(float flags, vec4 edges) {
   vec4 ds = mix(vec4(3.), edges, marked);
   return min(min(ds.x, ds.y), min(ds.z, ds.w));
 }
+` + ISLES_VAULT_V1 + ISLES_ROOM_SURFACE_V1 + `
 vec3 islesTerrainFinish(vec3 paint, vec2 p) {
   // Only the wall distances interpolate. Recover integer tags after the
   // perspective division, including on long grazing triangles.
@@ -298,17 +302,23 @@ function createAirUniforms() {
 /** Air of the view, written by the scene at each image. */
 export type IslesAirUniformsV1 = ReturnType<typeof createAirUniforms>;
 
-function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value: number}, air: IslesAirUniformsV1) {
+/** The screen behind the drawn world: the sky, or the ceiling of a place when `room` gives the shared uniforms. */
+function makeBackground(noise: Texture, skyColor: Color, horizon: Color, night: {value: number}, air: IslesAirUniformsV1, room?: Record<string, {value: unknown}>) {
   const material = new ShaderMaterial({
     depthWrite: false,
-    uniforms: {uIslesNoise: {value: noise}, sky: {value: skyColor}, mist: {value: horizon}, night, ...air},
+    uniforms: room ?? {uIslesNoise: {value: noise}, sky: {value: skyColor}, mist: {value: horizon}, night, ...air},
     vertexShader: `
       varying vec3 vRay;
       void main() {
         vRay = vec3(position.x / projectionMatrix[0][0], position.y / projectionMatrix[1][1], -1.) * mat3(viewMatrix);
         gl_Position = vec4(position.xy, 1., 1.);
       }`,
-    fragmentShader: NOISE + `
+    fragmentShader: room ? SURFACE + ISLES_VAULT_V1 + `
+      varying vec3 vRay;
+      void main() {
+        gl_FragColor = vec4(islesVault(vRay), 1.);
+        #include <colorspace_fragment>
+      }` : NOISE + `
       varying vec3 vRay;
       uniform vec3 sky, mist, uIslesSun, uIslesSunTint, uIslesAirTint; uniform vec2 uIslesDrift;
       uniform float night, uIslesLow, uIslesCover, uIslesGloom, uIslesFlash, uIslesAirShare;
@@ -350,7 +360,7 @@ function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value:
       }`,
   });
   const sky = new Mesh(new PlaneGeometry(2, 2), material);
-  sky.name = "isles-fps-sky";
+  sky.name = room ? "isles-fps-vault" : "isles-fps-sky";
   sky.frustumCulled = false; sky.renderOrder = 1000;
   sky.raycast = () => {};
   return sky;
@@ -377,16 +387,18 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
     uIslesSurface: {value: 0}, uIslesOverview: {value: 0}, uIslesTile: {value: tileMeters},
     uIslesGround: {value: Array.from({length: 9}, (_, i) => new Vector4(...((groundDetail?.[i] ?? [0, 1, 0, 0]) as [number, number, number, number])))},
     uIslesWet: air.uIslesWet, uIslesLay: air.uIslesLay, uIslesLayShare: air.uIslesLayShare, uIslesAirTint: air.uIslesAirTint, uIslesNight: night,
+    uIslesRoom: {value: 0}, uIslesCeiling: {value: 0}, uIslesRoomMist: {value: new Color()}, uIslesRoomLamp: {value: new Color()},
     uIslesNoise: {value: null as Texture | null}, uIslesPlate: {value: null as Texture | null}, uIslesFern: {value: null as Texture | null},
   };
-  let sky: ReturnType<typeof makeSky> | undefined;
-  /** Eye-level finish and sky when `enabled`; otherwise the overview finish of built volumes when `overview`. */
-  function enable(enabled: boolean, nightFactor: number, overview = false, day?: Color) {
+  let sky: ReturnType<typeof makeBackground> | undefined, vault: typeof sky;
+  /** Eye-level finish and sky when `enabled`; otherwise the overview finish of built volumes when `overview`.
+   * `day`: colour of the far air at this hour. `room`: the hunter looks from inside a place of this kind; its ceiling, walls and floor take their own finish. */
+  function enable(enabled: boolean, nightFactor: number, overview = false, room?: IslesUndergroundKindV1, day?: Color) {
     uniforms.uIslesOverview.value = overview && !enabled ? 1 : 0;
-    if (enabled && !sky) {
+    if ((enabled || room) && !sky) {
       const noise = resources.texture(valueNoise());
       uniforms.uIslesNoise.value = uniforms.uIslesPlate.value = noise;
-      sky = resources.tree(makeSky(noise, skyColor, horizon, night, air));
+      sky = resources.tree(makeBackground(noise, skyColor, horizon, night, air));
       scene.add(sky);
       if (typeof document !== "undefined" && typeof document.createElementNS === "function") {
         const loader = new TextureLoader();
@@ -400,15 +412,26 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
         load("/game/props/v4/foreground-ferns.png", uniforms.uIslesFern);
         // Story ISLES-LOT-AA: detail albedo per finish, sRGB values read raw (the shader divides by their sRGB mean). A missing
         // or failed file leaves its slot off: that finish keeps the look it had before.
-        if (atLevel !== "off") loadDetails();
+        if (enabled && atLevel !== "off") loadDetails();
       }
     }
+    if (room && !vault) {
+      vault = resources.tree(makeBackground(uniforms.uIslesNoise.value!, skyColor, horizon, night, air, uniforms));
+      scene.add(vault);
+    }
+    if (vault) vault.visible = !!room;
+    uniforms.uIslesRoom.value = room ? ISLES_ROOM_V1[room] : 0;
     if (sky) sky.visible = enabled;
     if (enabled && sky && atLevel !== "off") loadDetails();
     uniforms.uIslesSurface.value = enabled ? 1 : 0;
     night.value = nightFactor;
     if (enabled) { if (day) horizon.copy(day); else horizon.set("#648181").lerp(nightMist, nightFactor); }
     return enabled ? horizon : skyColor;
+  }
+  /** Height of the ceiling in metres, its mist and the colour of the lamp under it, for the place given to `enable`. */
+  function setVault(ceiling: number, fog: Color, lamp: Color) {
+    uniforms.uIslesCeiling.value = ceiling;
+    uniforms.uIslesRoomMist.value.copy(fog); uniforms.uIslesRoomLamp.value.copy(lamp);
   }
   let detailsRequested = false;
   /** Loads the five detail images and packs them into one array texture (layer = slot). A failed image leaves its layer off. */
@@ -459,10 +482,17 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
         + (terrain ? ISLES_ANTI_TILING_GLSL_V1 + TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
           "#include <color_fragment>\n" + (terrain ? "islesViewDistance = length(vViewPosition);\nislesATPrepare(vIslesSurfaceUV);\n" : "") + "if (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
-          + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);" + WET_COLOR + LAY_COLOR : ""));
+          + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);"
+            + "\nelse if (uIslesRoom > 0.5) diffuseColor.rgb = islesRoomFace(diffuseColor.rgb, islesRoomParallax(vIslesSurfaceUV, vIslesWorld, abs((vec4(vNormal, 0.) * viewMatrix).x)), vIslesWorld, vIslesGlow);" + WET_COLOR + LAY_COLOR : ""));
       if (terrain) shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", WET_SHEEN + "#include <opaque_fragment>");
+      // A tall backing wall above the plane shows the same ceiling as the background. Low ledges, stairs and roofs keep their tops.
+      if (terrain) shader.fragmentShader = shader.fragmentShader.replace("#include <tonemapping_fragment>", `
+  bool showVault = uIslesRoom > 0.5 && vIslesWorld.y > uIslesCeiling
+    && vIslesUpright > 0.5 && (vIslesFinish.z + vIslesFinish.w) * vIslesFinish.y > 44.;
+  if (showVault) gl_FragColor.rgb = islesVault(vIslesWorld - cameraPosition);
+#include <tonemapping_fragment>`).replace("#include <fog_fragment>", "if (!showVault) {\n#include <fog_fragment>\n}");
     };
     return material;
   }
-  return {finish, enable, air, setAntiTiling, antiTiling: () => ({level: atLevel, detailLoaded: [...detailLoaded]})};
+  return {finish, enable, air, setVault, setAntiTiling, antiTiling: () => ({level: atLevel, detailLoaded: [...detailLoaded]})};
 }

@@ -10,9 +10,10 @@ import { build } from "esbuild";
 // can create an artificial wound, ritual or memorial.
 const url = new URL("../app/game/HuntCanvas.tsx", import.meta.url);
 const result = await build({ stdin: { contents: (await readFile(url, "utf8")) + `
-  export { makeGameState, captureCheckpoint, stepGame, nativeHuntFpsFrameV1,
+  export { makeGameState, captureCheckpoint, stepGame, currentMaskSignalV1, playerScan, nativeHuntFpsFrameV1,
     createEmptyHunterAssetBank, fpsImmersionV1, createTrophyRitual, riteOperationSecondsV77, MISSION_BY_ID };
   export { defaultSave } from "./save";
+  export { warHeroActionMissionV116 } from "./systems/clanWarHeroActionV116";
   export { HUNT_RITE_ACTIONS_V77, RITE_DURATIONS_V77 } from "./systems/ritesOfHuntV77";
   export { fpsRiteArmV1 } from "./fps/fpsRiteHandsV1";
   export { createIslesEquipmentV268, stepIslesEquipmentV268 } from "./isles/islesEquipmentV268";
@@ -36,6 +37,30 @@ function fixture(mission = r.MISSION_BY_ID["jungle-vey"]) {
     save.loadout, save.appearance, r.createEmptyHunterAssetBank(), { mode, pointer: null }, false, 1);
   return { game, save, input, step, frame };
 }
+
+test("Cinder playback requires a nearby scanned mark and a worn mask. The practice raid cannot expose a death record", () => {
+  for (const [mission, campaign] of [[r.MISSION_BY_ID["volcano-bad-blood"], true], [r.warHeroActionMissionV116("Test"), false]]) {
+    const { game } = fixture(mission);
+    const signal = () => r.currentMaskSignalV1(game, mission);
+    assert.equal(signal(), null);
+    for (const node of game.scanNodes) {
+      game.player.x = node.x - game.player.width/2; game.player.y = node.y - game.player.height/2;
+      game.player.maskOn = true; game.player.scanCooldown = 0;
+      assert.equal(signal(), null);
+      r.playerScan(game, mission);
+      assert.ok(node.scanned);
+      const before = JSON.stringify(r.captureCheckpoint(game));
+      if (campaign) assert.equal(signal().id, node.id);
+      else assert.equal(signal(), null);
+      assert.equal(JSON.stringify(r.captureCheckpoint(game)), before);
+      game.player.maskOn = false;
+      assert.equal(signal(), null);
+      game.player.maskOn = true;
+      game.player.x = node.x + 450;
+      assert.equal(signal(), null);
+    }
+  }
+});
 
 test("native treatment follows both phases, interruption, fixed pause and actual charge without modifying the save schema", () => {
   const { game, input, step, frame } = fixture();

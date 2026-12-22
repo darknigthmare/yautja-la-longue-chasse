@@ -154,6 +154,7 @@ import missionsIlesJson from "./data/islesMissionsIlesV1.json";
 import bossesJson from "./data/islesBossesV1.json";
 import interactPriorityJson from "./data/islesInteractPriorityV1.json";
 import {createIslesDamageLedgerV1, islesBossChoiceCarriedAwayV1, islesDamageSharesV1, islesInteractAmbientV1, islesInteractMissionClaimV1, recordIslesDamageV1, type IslesInteractPriorityRulesV1} from "./isles/islesInteractPriorityV1";
+import {createIslesBossObserverV1} from "./isles/islesBossAppearanceV1";
 import {createIslesBossV1, createIslesHeatV1, islesBossChoiceV1, islesBossHitTargetV1, islesHeatBlizzardV1, islesHeatExposedV1, islesHeatNearSourceV1, islesHeatSourcesV1, stepIslesBossV1,
   stepIslesHeatV1, type IslesBossEffectsV1, type IslesBossesRulesV1, type IslesBossStateV1, type IslesBossWeaponV1} from "./isles/islesBossV1";
 import {createIslesMissionStateV1, islesMissionBossV1, islesMissionCuesV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionsGrandesV1, islesMissionsMergeV1,
@@ -965,14 +966,14 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, 
     </div>}
     {hud?.gameOverV1&&!photo?<IslesGameOverScreenV1 view={hud.gameOverV1} onChoose={choice=>gameOverCommandRef.current(choice)}/>:null}
     {presentation!=="isometric"&&!paused&&<div className={styles.fpsLookControls} aria-label="Regard subjectif">
-      <button type="button" onClick={()=>lockPointerRef.current()}>Visée souris</button>
-      {[["Regarder à gauche","ArrowLeft"],["Regarder à droite","ArrowRight"],["Regarder en haut","ArrowUp"],["Regarder en bas","ArrowDown"]].map(([label,code])=><button type="button" key={code} data-isles-look={code} aria-label={label}
+      <button type="button" data-isles-pointer-lock onClick={()=>lockPointerRef.current()}>Visée souris</button>
+      {[["Regarder à gauche","ArrowLeft","←"],["Regarder à droite","ArrowRight","→"],["Regarder en haut","ArrowUp","↑"],["Regarder en bas","ArrowDown","↓"],["Zoom du biomask","KeyV","Zoom"]].map(([label,code,glyph])=><button type="button" key={code} {...(code==="KeyV"?{"data-isles-zoom":true,"aria-disabled":!hud?.maskWorn}:{"data-isles-look":code})} aria-label={label} title={label}
         onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
         onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
         onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}
         onKeyDown={event=>{if((event.key==="Enter"||event.key===" ")&&!event.repeat){event.preventDefault();commandRef.current(code,true);}}}
         onKeyUp={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();commandRef.current(code,false,false);}}}
-        onBlur={()=>commandRef.current(code,false,false)}>{label.replace("Regarder ","")}</button>)}
+        onBlur={()=>commandRef.current(code,false,false)}>{glyph}</button>)}
       <span>{presentation==="fps-fixed"?"Poste d’affût · visée libre":"WASD : déplacement · glisser : regard"} · V : zoom du biomask</span>
     </div>}
     {hud&&!photo&&<IslesBiomaskHudV1 hud={hud} presentation={presentation} cloakMax={cloak.capacity} accessibility={hunter.settings.huntAccessibility}/>}
@@ -1159,10 +1160,10 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, 
           {hud.parures?.length?<p data-isles-parures={hud.parures.length}>Parures du rite : {hud.parures.join(" · ")}</p>:null}
           {hud.carnet&&<IslesInfestationCarnetPanelV1 carnet={hud.carnet}/>}
         </details>}
-        {presentation!=="isometric"&&<label>Objet tenu : <select aria-label="Objet tenu en FPS" value={String(fpsHeldObject)} disabled={paused}
-          onChange={event=>fpsHeldObjectRef.current(event.target.value==="weapon"?"weapon":event.target.value==="0"?0:1)}>
-          <option value="weapon">Arme équipée</option>
-          {hunter.loadout.gearIds.map((id,index)=><option key={index} value={index}>{GEAR_BY_ID[id].name} · équipement {index+1}</option>)}
+        {presentation!=="isometric"&&<label className={styles.heldObject}><span>Objet tenu :</span> <select aria-label="Objet tenu en FPS" value={String(fpsHeldObject)} disabled={paused}
+          onChange={event=>{fpsHeldObjectRef.current(event.target.value==="weapon"?"weapon":event.target.value==="0"?0:1);canvasRef.current?.focus({preventScroll:true});}}>
+          <option value="weapon">{(hud?.ammo!=null?hud.ammo+" × ":"")+(hud?.weapon??"Arme équipée")}</option>
+          {hunter.loadout.gearIds.map((id,index)=><option key={index} value={index}>{hud?.gear[index]?.charges??0} × {GEAR_BY_ID[id].name}</option>)}
         </select></label>}
         <button type="button" className={styles.abilityToggle} data-isles-hud-abilities-toggle aria-expanded={abilitiesOpen} disabled={paused}
           onClick={()=>setAbilitiesOpen(open=>!open)}>Aptitudes</button>
@@ -1172,7 +1173,8 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, 
           onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
           onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}
           onKeyDown={event=>{if((event.key==="Enter"||event.key===" ")&&!event.repeat){event.preventDefault();commandRef.current(code,true);}}}
-          onKeyUp={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();commandRef.current(code,false);}}}>{label}<kbd aria-hidden="true" className={styles.abilityKey}>{ISLES_ABILITY_KEY_LABELS_V2[code]??""}</kbd></button>)}
+          onKeyUp={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();commandRef.current(code,false);}}}
+          onBlur={()=>{if(presentation!=="isometric")commandRef.current(code,false,false);}}>{label}<kbd aria-hidden="true" className={styles.abilityKey}>{ISLES_ABILITY_KEY_LABELS_V2[code]??""}</kbd></button>)}
         {hud?.gear.map((gear,index)=><button type="button" key={index} disabled={paused||gear.charges<=0} onClick={()=>{commandRef.current(index===0?"Digit9":"Digit0",true);commandRef.current(index===0?"Digit9":"Digit0",false);}}>{gear.label} · {gear.charges}</button>)}
         <details><summary>Voix et optiques</summary>{[["Flash","KeyL"],["Cliquetis","Semicolon"],["Growl","Quote"],["Rugissement","Backslash"]].map(([label,code])=><button type="button" key={code} disabled={paused||label==="Flash"&&!hud?.maskWorn} onClick={()=>{commandRef.current(code,true);commandRef.current(code,false);}}>{label}</button>)}</details>
         </div>
@@ -1180,7 +1182,8 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, 
       <div className={styles.touchMove} aria-label="Déplacement tactile">{[["↑","KeyW"],["←","KeyA"],["↓","KeyS"],["→","KeyD"],["Course","ShiftLeft"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"} aria-label={"Déplacement "+label}
         onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
         onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
-        onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}>{label}</button>)}</div>
+        onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}
+        onBlur={()=>{if(presentation!=="isometric")commandRef.current(code,false,false);}}>{label}</button>)}</div>
       <p className={styles.hudKeys} data-isles-hud-help>Interface du biomask · {ISLES_HUD_DRAWERS_V2.map(item => <span key={item.id}><kbd>{item.code}</kbd> {item.label} </span>)}· maintenir <kbd>²</kbd> aptitudes · <kbd>Échap</kbd> ferme le tiroir · manette <kbd>{ISLES_HUD_PAD_V2.labels.modifier} + {ISLES_HUD_PAD_V2.labels.next}</kbd> tiroir suivant, <kbd>{ISLES_HUD_PAD_V2.labels.modifier} + {ISLES_HUD_PAD_V2.labels.close}</kbd> ou <kbd>{ISLES_HUD_PAD_V2.labels.pause}</kbd> le ferme</p>
       {presentation === "isometric" ? <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter (maintenu dans l’eau : plonger) · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> visions · <kbd>O</kbd> masque · <kbd>N</kbd> scan · maintenir <kbd>B</kbd> bond · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> arme · <kbd>K</kbd> viser · <kbd>U</kbd> changer · <kbd>H</kbd> soin · <kbd>9</kbd>/<kbd>0</kbd> équipements · <kbd>P</kbd> parade · <kbd>Alt</kbd> esquive · <kbd>T</kbd> trophée · <kbd>I</kbd> terrain · <kbd>Q</kbd> escouade et techniques</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p> : <p className={styles.keys}>{presentation === "fps-fixed" ? "Poste fixe : flèches ou glissement pour viser ; une esquive quitte le poste." : "WASD : déplacement ; souris verrouillée, glissement ou flèches : regard."} · E : frappe · F : arme · U : changer · X : vision · O : masque · V : optique · Échap : pause</p>}
     </footer>
@@ -2381,6 +2384,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // Mara la Grise joins the bosses (islesGrayhavenBossRulesV1): the engine of islesBossV1 draws and hits her like the others.
     // The Enforcer of the clan too (islesHunterEnforcerBossRulesV1), sent after a Bad Blood.
     const badBloodRules = badBloodJson as unknown as IslesHunterBadBloodRulesV1, enforcerSpec = badBloodRules.effects.enforcer;
+    // Reads the fight of Kost or Hale for the costume of the subjective view; never decides anything.
+    const bossObserver = createIslesBossObserverV1();
     let bossRules = islesBossRulesWithTacticsV1(islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, 1), storyHuntRules), grayCampaign), badBloodRules));
     const bossPoint = (wanted: {zone: string; place?: string; tile?: [number, number]; offset?: [number, number]}) => {
       const {zone, place, tile, offset = [0, 0]} = wanted;
@@ -2835,7 +2840,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       equipment.chargeSeconds=0;equipment.chargeWeapon=null;keys.delete("KeyF");keys.delete("Digit9");keys.delete("Digit0");
       mouseAttack=null;
     };
-    let lead = {x: 0, z: 0}, thermal = false, frames = 0, fps = 0, fpsAt = performance.now(), lastHud = 0;
+    let lead = {x: 0, z: 0}, thermal = false, frames = 0, fps = 0, fpsAt = performance.now(), lastHud = 0, publishedSlot = equipment.selected;
     let acc = 0, last = performance.now(), stopped = false, seconds = 0;
     const frameSchedulerV277 = createIslesFrameSchedulerV277();
     const localHandshakeV277 = localNetRoom ? createIslesLocalHandshakeV277(
@@ -4409,6 +4414,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
                   : (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5, threatened: fired,
                 // ISLES-LOT-AO: risen far from Hale after a fall, the hunter did not walk away: the choice is not made for him.
                 carriedAway: (bossChoiceCarriedAway = islesBossChoiceCarriedAwayV1(bossChoiceCarriedAway, Math.hypot(b.x - actor.x, b.z - actor.z), bossRules.bosses[b.boss]?.choice?.leaveMeters ?? 0))}, dt);
+              bossObserver.observe(b, out, actor);
               if (roams) {
                 // Unseen, the Enforcer follows the trail (islesHunterEnforcerTrailV1) until he sees the hunter, close if need be.
                 const phase = bossRules.bosses[b.boss]?.phases[out.state.phase], trail = out.state.status === "fighting" && !out.state.sees && phase
@@ -5461,14 +5467,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const drone=islesReconStateV284(equipment);
       if(drone&&!["docked","spent"].includes(drone.phase))list.push({id:"recon:"+drone.modelId,kind:"equipment-effect",x:drone.x,y:drone.y,z:drone.z,facing:actor.facing,
         weaponEffectV284:{kind:"drone",radius:1,progress:1,opacity:drone.cloaked&&vision==="normal"?.18:1,modelId:drone.modelId}});
-      // A boss of the Hale arc: Kost, or Hale in his armour (a person of a strong colour until their models exist).
+      // A boss of the Hale arc: Kost, or Hale in his armour. The view from above draws a person of a strong colour; the subjective
+      // view wears the costume of the live phase (bossAppearance), read from the fight and never written back.
       if (living?.boss && living.boss.status !== "resolved") {
         const b = living.boss;
         const enforcer = b.boss === ISLES_HUNTER_ENFORCER_BOSS_V1, rivalBoss = badBloodRivalBossIds.has(b.boss);
         list.push({id: "boss:" + b.boss, kind: enforcer || rivalBoss ? "yautja" : "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
           color: rivalBoss ? badBloodRivalRules.rival.color : enforcer ? enforcerSpec.color ?? "#2e3238" : b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: rivalBoss ? badBloodRivalRules.rival.scale : enforcer ? enforcerSpec.scale ?? 1.1 : b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting" || (b.boss === grayCampaign.mara.boss.id && !!grayMara && grayMara.status !== "fighting"),
           alive:b.health>0, moving: b.status === "fighting" && !(b.boss === grayCampaign.mara.boss.id && grayMara?.status !== "fighting"),
-          pose: islesBossFightPoseV1(b), telegraph: islesBossTelegraphV2(b.windup, b.windup ? b.cooldowns[b.windup] : undefined, ISLES_BOSS_TACTICS_V1[b.boss]?.telegraphSeconds ?? 0)});
+          bossAppearance: bossObserver.frame(bossRules, b), pose: islesBossFightPoseV1(b), telegraph: islesBossTelegraphV2(b.windup, b.windup ? b.cooldowns[b.windup] : undefined, ISLES_BOSS_TACTICS_V1[b.boss]?.telegraphSeconds ?? 0)});
       }
       if (worldProfile) for (const f of visibleFragments(90)) {
         list.push({id: "altar-" + f.id, kind: "piece", x: f.x, z: f.z,
@@ -6009,7 +6016,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (free.alert.level) marks.push({x: free.alert.x, z: free.alert.z, radius: freeRules.alert.searchRadius[free.alert.level], label: "Zone de recherche", tone: "alert"});
         setMapMarks(marks);
       }
-      lastHud = now;
+      lastHud = now; publishedSlot = equipment.selected;
     };
 
     const frame = (now: number) => {
@@ -6147,7 +6154,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       labels();
       frames++;
       if (now - fpsAt >= 1000) { fps = Math.round(frames * 1000 / (now - fpsAt)); frames = 0; fpsAt = now; }
-      if (now - lastHud > 100) publish(now);
+      // The held object of the subjective view is named in the HUD: a new weapon is shown on the very frame it is taken.
+      if (now - lastHud > 100 || fpsControl.mode !== "isometric" && publishedSlot !== equipment.selected) publish(now);
       // The native canvas is complete here. Preserve it while the optional
       // local hello/welcome exchange runs outside this draw's blocking task.
       if (!localHandshakeV277?.afterNativeRender(() => scene.hunterVisuals())) {

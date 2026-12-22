@@ -187,6 +187,13 @@
 .fpsLookControls{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:min(440px,calc(100% - 24px));font-size:11px}
 .fpsLookControls button{border:1px solid #b0bca5;border-radius:3px;background:#17241de8;color:#f0f3e7;padding:5px 7px;font:inherit;touch-action:none}
 .fpsLookControls span{width:100%;text-align:center;background:#101b15a8;padding:3px 5px}
+.fpsLookControls button[aria-disabled=true]{opacity:.45}
+.heldObject{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.heldObject select{min-height:32px;max-width:240px;padding:.2rem .4rem;border:1px solid var(--ih-line-strong,#b0bca5);border-radius:3px;background:#17241d;color:#f0f3e7;font:inherit;text-overflow:ellipsis}
+/* Touch: targets for a thumb; the mouse lock and the reminder of the keys give their place back to the view. */
+.play[data-isles-hud-device=touch] .fpsLookControls :is([data-isles-pointer-lock],span){display:none}
+.play[data-isles-hud-device=touch] .fpsLookControls button{min-width:44px;min-height:44px;font-size:14px}
+.play[data-isles-hud-device=touch] .heldObject select{min-height:42px}
 .play[data-isles-presentation^=fps] .canvas{cursor:crosshair}
 .play[data-isles-presentation^=fps] .labels{display:none}
 .play[data-isles-presentation^=fps] .status,.play[data-isles-presentation^=fps] .team{z-index:4;top:125px;max-height:24vh;overflow:auto;width:min(220px,29vw);font-size:11px;gap:3px;padding:7px}
@@ -203,6 +210,8 @@
 @media(max-width:600px){
   .fpsLookControls{top:68px;width:calc(100% - 16px);max-width:none;gap:3px}
   .fpsLookControls button{padding:5px;font-size:10px}
+  .heldObject>span{display:none}
+  .heldObject select{max-width:124px}
   .play[data-isles-presentation^=fps] .status,.play[data-isles-presentation^=fps] .team{top:144px;width:calc(50% - 18px);max-height:20vh;font-size:10px;padding:5px}
   .play[data-isles-presentation^=fps] .footer{max-height:100px;bottom:4px}
   .fpsNativeDetails,.fpsObjectiveDetails{top:300px;font-size:10px}

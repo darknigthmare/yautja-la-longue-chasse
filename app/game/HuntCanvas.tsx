@@ -244,6 +244,10 @@ import {normalizeHuntAccessibilityV112,DEFAULT_HUNT_GAMEPAD_V112,stepHoldToggles
 import { missionOpeningV78, missionActionTextV78 } from "./missionOpeningV78";
 import presentationStyles from "./HuntCanvas.module.css";
 import { paintHuntEnemyFacingV1, type FpsEnemyImagesV1 } from "./fps/fpsEnemyFacingV1";
+import { paintFpsBossV1 } from "./fps/fpsBossFacingV1";
+import { huntFpsOfferV1, huntFpsRelayMarkerV1, startHuntFpsEncounterV1, stepHuntFpsEncounterV1,
+  type HuntFpsOfferV1, type HuntFpsSessionV1 } from "./fps/huntEncountersV1";
+import { huntGateLayersV1, mappedHuntGatesV1 } from "./fps/huntGateV1";
 import { huntCrowdSidesV1, paintHuntCrowdBodyV1 } from "./fps/huntCrowdV1";
 import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, HUNT_FIXED_POST_ACTIONS_V1, huntFirstPersonAimV1,
   huntFirstPersonCameraV1, huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, type HuntFirstPersonModeV1, type HuntFpsActorV1,
@@ -252,7 +256,8 @@ import { huntAmbientShadeV1 } from "./fps/fpsHandLightV1";
 import { huntHandSurfaceV1 } from "./fps/fpsHandSurfaceV1";
 import { drawHuntFpsRockV1, loadHuntFpsReliefV1, type HuntFpsReliefV1 } from "./fps/huntPassageReliefV1";
 import { drawFpsHandsV1, fpsHandsAssetPathsV1, resolveFpsHandsLayoutV1, projectFpsHandsPointV1, type FpsHandsFrameV1 } from "./fps/fpsHandsV1";
-import { fpsImmersionV1 } from "./fps/fpsImmersionV1";
+import { fpsImmersionV1, fpsMaskSignalV1, type FpsMaskSignalV1 } from "./fps/fpsImmersionV1";
+import { FpsMaskEchoV1 } from "./fps/FpsMaskEchoV1";
 import { drawFpsRiteHandsV1 } from "./fps/fpsRiteHandsV1";
 import { clearFpsGripV1, observeFpsGripV1 } from "./fps/fpsGripGestureV1";
 import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentationV1";
@@ -520,6 +525,7 @@ import {
 } from "./systems/worldBlueprints";
 import {
   backgroundPathForBiome,
+  backgroundSourceRectForBiome,
   getWorldScreenAtX,
   worldScreensFor,
   type WorldScreenSector,
@@ -1905,6 +1911,7 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 type CompanionMeleeReadoutV27 = Pick<ReturnType<typeof evaluateCompanionMeleeV27>, 'reason' | 'cooldownSeconds'>;
 
 interface UiSnapshot {
+  fpsMaskSignalV1?: FpsMaskSignalV1 | null;
   enforcerPursuitV5?: EnforcerPursuitMarkerV5;
   enforcerPursuitBlockedV5?: boolean;
   companionDeathBlockedV4?: boolean;
@@ -5946,6 +5953,18 @@ function firstHuntObservation(state: GameState): FirstHuntObservation {
   };
 }
 
+function currentMaskSignalV1(state: GameState, mission: MissionDefinition) {
+  // The clan-war exercise uses Cinder's terrain for a different story.
+  return fpsMaskSignalV1({
+    campaignCinder: mission.id === "volcano-bad-blood" && mission.title === MISSION_BY_ID[mission.id].title &&
+      !state.customLevel && !state.badBloodNativeV3 && !state.enforcerPursuitV5 && !state.nativeBoardingV13,
+    phase: state.phase, range: WRISTCOMP_SCAN.signatures.traceRange, player: state.player, nodes: state.scanNodes,
+    busy: !!state.huntRites.operation || !!state.riteMenuCorpseId || state.trophyExtracting ||
+      !!sampleMedicompV270(state.player.medicompTreatment) || !!state.scoutTargetV4?.selecting ||
+      (state.bossMechanics.missionId === "volcano-bad-blood" && state.bossMechanics.purgeSeconds !== null),
+  });
+}
+
 function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   const objective = currentObjective(state, mission);
   const bossPhase = activeBossPhase(mission, state.boss);
@@ -5973,6 +5992,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   };
   const apprenticeGuidanceV7 = apprenticeTrialFieldGuidanceV7(state.insertion, companionCombatInputV27);
   return {
+    fpsMaskSignalV1: currentMaskSignalV1(state, mission),
     enforcerPursuitBlockedV5: state.enforcerPursuitBlockedV5,
     enforcerPursuitV5: state.enforcerPursuitV5 ? { ...state.enforcerPursuitV5 } : undefined,
     nativePredationBlockedV3: state.nativePredationBlockedV3,
@@ -9708,7 +9728,24 @@ function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemySt
     const captureProfile = state.reserveCaptureV2?.config.actorId === enemy.id
       ? reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId) : null;
     const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
-    // Keep bespoke scripted actions, bosses and deaths on their own native
+    // A native predation or relay pursuer keeps its own body: the campaign
+    // portraits belong to other adversaries that share the same arena.
+    if (firstPerson && enemy.alive && (enemy.boss || enemy.authoredRosterIdV1 === "AME-I07") &&
+        !state.badBloodNativeV3 && !state.enforcerPursuitV5 && !captureProfile && !skullStudy &&
+        (!authoredActor || authoredActorSpriteV1(authoredActor, enemy, state.elapsed).src === authoredActor.sprite.src)) {
+      const bottom = enemy.y + enemy.height, center = enemy.x + enemy.width / 2;
+      const windup = mission.boss.attacks.find(a => a.id === enemy.pendingAttackId)?.telegraphMs ?? 900;
+      // Authored duels expose their own animation clock. For the other bosses
+      // the action already emitted a timestamped event in the native simulation.
+      const lastAction = enemy.authoredActorIdV1 ? undefined : state.noiseEvents.findLast(event =>
+        event.sourceId === enemy.id && (event.kind === "weapon" || event.kind === "hazard"))?.createdAtSeconds;
+      if (paintFpsBossV1(context, enemy.authoredRosterIdV1 ?? enemy.archetype, enemy, {
+        facing: state.player.facing, seconds: state.elapsed, windup: windup / 1000, reducedMotion, lastAction,
+        grounded: Math.abs(bottom - state.world.floorY) <= 3 || state.world.platforms.some(platform =>
+          center >= platform.x && center <= platform.x + platform.width && Math.abs(bottom - platform.y) <= 3),
+      }, enemy.boss ? Math.max(.18, state.bossThermalVisibility) : 1, assets.fpsEnemyViewsV1 ??= {}, loadImage)) return;
+    }
+    // Keep bespoke scripted actions, unregistered bosses and deaths on their own native
     // art. A missing directional source must never replace a roster identity.
     if (firstPerson && enemy.alive && !enemy.boss && !captureProfile && !skullStudy &&
         (!authoredActor || authoredActorSpriteV1(authoredActor, enemy, state.elapsed).src === authoredActor.sprite.src)) {
@@ -10137,7 +10174,7 @@ function nativeHuntFpsUnavailableV1(mission: MissionDefinition, level?: HuntCust
   // Keep the native compositor instead of replacing a fitted or absent arm.
   if (clinical?.arms.length || clinical?.missingArms.length)
     return "Vue classique requise pour représenter le membre absent ou reconstruit.";
-  return huntFirstPersonUnavailableV1({ primitives: !!level?.terrain?.primitives?.length,
+  return huntFirstPersonUnavailableV1({ primitives: !!level?.terrain?.primitives?.length && !mappedHuntGatesV1(level),
     waters: !!level?.terrain?.waters?.length, shipInterior: !!level?.shipInterior || boarding,
     mounts: !!level?.mounts, bossMotion: !!level?.bossMotion,
     // Cinder's optional forge branch is explicitly mapped by native device callbacks below.
@@ -10194,7 +10231,9 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const p = state.player, zoom = p.maskOn && appearance.biomaskId ? presentation.zoom ?? 1 : 1;
   const camera = huntFirstPersonCameraV1(p, context.canvas.width, context.canvas.height, zoom);
   const eye = { x: camera.x, y: camera.eyeY };
-  const hidden = (point: HuntFpsPointV1) => huntStructuralBarrierV94(eye, point, state.world.platforms) ||
+  const gates = state.customLevel?.terrain?.primitives?.length ? huntGateLayersV1(state.customLevel, state.customTerrainV1?.state,
+    camera, state.world.floorY, state.elapsed, reducedMotion, assets.fpsEnemyViewsV1 ??= {}, loadImage) : null;
+  const hidden = (point: HuntFpsPointV1) => !!gates?.blocks(point) || huntStructuralBarrierV94(eye, point, state.world.platforms) ||
     state.world.covers.some(cover => !state.brokenPillarIds.has(cover.id) && sweptProjectileImpactTime(eye, point, 0, cover) !== null);
   const actors: HuntFpsActorV1[] = [...state.enemies, state.boss].filter(enemy =>
     (enemy.active || state.reserveCaptureV2?.secure && enemy.id === state.reserveCaptureV2.config.actorId) &&
@@ -10202,6 +10241,7 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     .map(enemy => ({ id: enemy.id, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height,
       hostile: true, alive: enemy.alive, occluded: hidden({ x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }),
       paint: (ctx, side) => drawNativeHuntEnemyV1(ctx, enemy, state, mission, assets, reducedMotion, true, side) }));
+  if (gates) actors.push(...gates.actors);
   if (actors.length > 1) {
     const sides = huntCrowdSidesV1(camera, actors, state.boss.id);
     for (const actor of actors) actor.side = sides.get(actor.id);
@@ -10322,6 +10362,8 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
         hostile: false, alive: false, paint: ctx => drawHuntCustomConvoyV1(ctx, escort.convoyX,
           state.world.floorY, escort, convoy.integrity, convoy.label, reducedMotion ? 0 : state.elapsed) });
       markers.push({ x: escort.convoyX, y: state.world.floorY - 125, label: convoy.label + ' · ' + Math.ceil(escort.integrity) + '/' + convoy.integrity });
+      const relay = huntFpsRelayMarkerV1(state);
+      if (relay) markers.push({ ...relay, y: state.world.floorY - 65 });
     }
   }
   const purgeSeconds = state.bossMechanics.missionId === 'volcano-bad-blood' && !state.bossMechanics.purgeResolved
@@ -10527,7 +10569,21 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       state.arsenal.slots[selectedSlot!].charges === 0 && !gearAttack)
       : !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) && p.weaponAmmo[p.activeWeaponSlot] === 0) };
   hands.gesture = observeFpsGripV1(state, hands, !!swing || p.health <= 0);
+  const ground = state.customLevel?.materials?.ground ?? state.customLevel?.materials?.ledge;
+  const forest = ground ? ground === "jungle-wood" || ground === "marsh-root"
+    : !state.customLevel && (mission.biome === "jungle" || mission.biome === "swamp");
+  const stacked = !assets.customBackdropV1 && mission.biome === "jungle" && mission.presentation?.backgroundLayout !== "single";
   return { camera, seconds: state.elapsed, floorY: state.world.floorY, palette: mission.palette,
+    scenery: {
+      backdropBand: stacked ? backgroundSourceRectForBiome(mission.biome, getWorldScreenAtX(mission.id, camera.x).layers.background.band) : undefined,
+      placements: state.customLevel ? [] : [environmentDecorPlacementsForMission(mission.id, "world-back"), environmentDecorPlacementsForMission(mission.id, "actor-occluder")],
+      images: assets.environmentProps, pits: state.world.pits, ferns: forest ? assets.foregroundFerns : null, trunks: forest ? assets.treeTrunk : null,
+      root: assets.platformRoot, stone: assets.platformStone, metal: assets.platformExpedition,
+      platformImage: state.customLevel ? undefined : id => {
+        const placement = environmentGameplayPropForGeometryId(mission.id, id, encounterRun);
+        return placement?.asset.role === "platform" ? environmentPropImage(assets, placement.asset) : null;
+      },
+    },
     materials: state.customLevel?.materials, relief: assets.fpsReliefV1, passageWidth: state.world.width,
     backdropParallax: state.customLevel?.backdrop?.imageParallax ?? .06,
     backdrop: assets.customBackdropV1 ?? assets.background, groundTexture: assets.fpsGroundV1, platforms: state.world.platforms, actors, segments, hands,
@@ -10541,7 +10597,7 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       ...state.scanNodes.filter(node => !node.scanned).map(node => ({ ...node, label: 'RELEVÉ' })),
       ...state.recoveryNodes.filter(node => !node.recovered).map(node => ({ ...node, label: 'RÉCUPÉRATION' })),
       ...state.regularTrophyDrops.filter(drop => !drop.collected && (!state.trophyExtracting || state.regularTrophyDropId !== drop.id))
-        .map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))],
+        .map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))].filter(marker => !gates?.blocks(marker)),
     aim, mode: presentation.mode, maskOn: p.maskOn && !!appearance.biomaskId,
     vision: huntBiomaskVisionV1(state), health: p.health, maxHealth: p.maxHealth,
     energy: p.energy, maxEnergy: p.maxEnergy, ammo: heldAmmo, weapon: heldName,
@@ -10600,7 +10656,8 @@ function renderGame(
     // Defer this material until the first passage, outside normal mission loading.
     if (assets.fpsGroundV1 === undefined) {
       assets.fpsGroundV1 = null;
-      assets.fpsReliefV1 = loadHuntFpsReliefV1(state.customLevel?.materials, ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS, loadImage);
+      assets.fpsReliefV1 = loadHuntFpsReliefV1(state.customLevel?.materials, ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS, loadImage,
+        !state.customLevel && mission.biome === "volcano");
       void loadImage("/game/assets/fps/terrain-v1/surface.png").then(image => { assets.fpsGroundV1 = image; });
     }
     const spectral = createVisionCanvasContext(context, huntBiomaskVisionV1(state));
@@ -21330,6 +21387,11 @@ export default function HuntCanvas({
   const firstPersonUnavailableV1 = nativeHuntFpsUnavailableV1(mission, frozenCustomLevel, isShipBoardingHost, !!frozenNativePredationV3 || !!frozenEnforcerPursuitV5, frozenProstheticsVisualV1);
   const firstPersonPresentationRefV1 = useRef<NativeHuntFpsPresentationV1>({ mode: "classic", pointer: null });
   const firstPersonChoiceRefV1 = useRef<(mode: HuntFirstPersonModeV1) => void>(() => undefined);
+  const [maskReadingV1, setMaskReadingV1] = useState<FpsMaskSignalV1 | null>(null);
+  const readMaskRefV1 = useRef<() => void>(() => undefined);
+  const [fpsEncounterV1, setFpsEncounterV1] = useState<HuntFpsOfferV1 | HuntFpsSessionV1 | null>(null);
+  const activeEncounterV1 = fpsEncounterV1 && "origin" in fpsEncounterV1 ? fpsEncounterV1 : null;
+  const fpsEncounterChoiceRefV1 = useRef<(offer: HuntFpsOfferV1 | null) => void>(() => undefined);
   const firstPersonOpticsRefV1 = useRef<(direction: -1 | 0 | 1) => void>(() => undefined);
   const [ui, setUi] = useState<UiSnapshot>(EMPTY_UI);
   useEffect(() => {
@@ -21765,15 +21827,15 @@ export default function HuntCanvas({
     const postTransitionV1 = () => game.phase === "dead" || game.phase === "finished" || game.phase === "extraction" ||
       !!game.player.canopySwing || !!game.dropShip ||
       !!game.mountV1 && game.mountV1.state.phase !== "on-foot" || !!game.boardingReturnV13;
-    firstPersonChoiceRefV1.current = mode => {
-      if (!game.paused || game.planetaryCheckpointBlockedV1) return;
-      const unavailable = nativeHuntFpsUnavailableV1(mission, game.customLevel, !!game.nativeBoardingV13,
-        !!game.badBloodNativeV3 || !!game.enforcerPursuitV5, assets.hunterProstheticsVisualV1);
+    const presentationUnavailableV1 = () => nativeHuntFpsUnavailableV1(mission, game.customLevel, !!game.nativeBoardingV13,
+      !!game.badBloodNativeV3 || !!game.enforcerPursuitV5, assets.hunterProstheticsVisualV1);
+    const applyPresentationV1 = (mode: HuntFirstPersonModeV1): boolean => {
+      const unavailable = presentationUnavailableV1();
       if (mode !== "classic" && (unavailable || game.scoutTargetV4?.selecting)) {
-        setFirstPersonNoticeV1(unavailable ?? "Le repérage tactique se lit dans la vue classique. Fermez-le avant de choisir la vue subjective."); return;
+        setFirstPersonNoticeV1(unavailable ?? "Le repérage tactique se lit dans la vue classique. Fermez-le avant de choisir la vue subjective."); return false;
       }
       if (mode === "fixed" && !canUseHuntFixedPostV1(game.player, postTransitionV1())) {
-        setFirstPersonNoticeV1("Le poste demande un appui immobile, hors corde, monture et transition. Immobilisez-vous puis ouvrez de nouveau la pause."); return;
+        setFirstPersonNoticeV1("Le poste demande un appui immobile, hors corde, monture et transition. Immobilisez-vous puis ouvrez de nouveau la pause."); return false;
       }
       setFirstPersonNoticeV1("");
       if (mode === "classic") clearFpsGripV1(game);
@@ -21786,7 +21848,60 @@ export default function HuntCanvas({
       input.keyboardHeld.clear(); input.gamepadHeld.clear(); input.touchHeld.clear(); input.pressed.clear(); input.pointerScreen = null;
       setFirstPersonModeV1(mode);
       // Resize is observed by the same native canvas after React applies the new class.
+      return true;
     };
+    // Transient for this mount only, including after a checkpoint restore.
+    let encounterV1: HuntFpsSessionV1 | null = null;
+    const heldWavesV1 = new Set<string>();
+    setMaskReadingV1(null);
+    const publishEncounterV1 = () => {
+      const blocked = presentationUnavailableV1() || game.scoutTargetV4?.selecting || postTransitionV1();
+      setFpsEncounterV1(encounterV1 ?? (blocked ? null : huntFpsOfferV1(game, heldWavesV1)));
+    };
+    const releaseEncounterV1 = (restore: boolean) => {
+      const origin = encounterV1?.origin;
+      encounterV1 = null;
+      if (restore && origin && origin !== firstPersonPresentationRefV1.current.mode) {
+        applyPresentationV1(origin === "fixed" && !canUseHuntFixedPostV1(game.player, postTransitionV1()) ? "mobile" : origin);
+      }
+      publishEncounterV1();
+    };
+    firstPersonChoiceRefV1.current = mode => {
+      if (!game.paused || game.planetaryCheckpointBlockedV1) return;
+      if (applyPresentationV1(mode)) releaseEncounterV1(false);
+    };
+    fpsEncounterChoiceRefV1.current = offer => {
+      if (!game.paused || game.planetaryCheckpointBlockedV1) return;
+      if (!offer) { releaseEncounterV1(true); return; }
+      const next = startHuntFpsEncounterV1(game, heldWavesV1, firstPersonPresentationRefV1.current.mode, offer);
+      if (encounterV1 || !next || postTransitionV1()) { publishEncounterV1(); return; }
+      if (applyPresentationV1(next.mode)) {
+        encounterV1 = next;
+        publishEncounterV1();
+      }
+    };
+    const advanceEncounterV1 = () => {
+      if (!encounterV1 || game.paused) return;
+      const mode = firstPersonPresentationRefV1.current.mode;
+      const next = stepHuntFpsEncounterV1(game, encounterV1, heldWavesV1, mode);
+      if (next === "interrupted" || next === "complete") {
+        if (next === "complete" && encounterV1.wave) {
+          heldWavesV1.add(encounterV1.wave);
+          announce(game, "Affût tenu. La descente continue.", 2.4);
+        }
+        // A forced exit (push, tactical map) has already chosen the safe view.
+        releaseEncounterV1(mode === encounterV1.mode);
+        return;
+      }
+      if (next.mode !== mode && !applyPresentationV1(next.mode)) { releaseEncounterV1(true); return; }
+      if (next.called && !encounterV1.called) {
+        triggerHuntFaceCue(game, "roar", game.elapsed);
+        queueSound(game, "yautja-roar");
+        emitNoise(game, "vocalization", 1, 780, { x: game.player.x + game.player.width / 2, y: game.player.y + game.player.height * .2 });
+      }
+      encounterV1 = next;
+    };
+    publishEncounterV1();
     firstPersonOpticsRefV1.current = direction => {
       const presentation = firstPersonPresentationRefV1.current;
       if (presentation.mode === "classic" || game.paused || openingActive || externallyPausedRef.current ||
@@ -22567,6 +22682,8 @@ export default function HuntCanvas({
       input.previousGamepadButtons = [];
       input.gamepadNeedsNeutral = true;
       input.gamepadDialogActions = [];
+      heldWavesV1.clear();
+      releaseEncounterV1(true);
       setUi(snapshot(game, mission));
       lastObservedPhase = game.phase;
       lastPersistedElapsed = game.elapsed;
@@ -22768,6 +22885,7 @@ export default function HuntCanvas({
     input.scoutCommandV1 = null;
       game.paused = !game.paused;
       stopMimicryPreviewV277();
+      if (!game.paused) setMaskReadingV1(null);
       if (game.paused) stopVocals();
       if (!game.paused) {
         input.gamepadHeld.clear();
@@ -22778,8 +22896,18 @@ export default function HuntCanvas({
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       interruptPredatorLeap(game);
       lastObservedPaused = game.paused;
+      publishEncounterV1();
       setUi(snapshot(game, mission));
       emitPersistence(persistHuntRef.current);
+    };
+    readMaskRefV1.current = () => {
+      if (game.paused || !assetsLoaded || openingActive || externallyPausedRef.current || !runtimeAppearance.biomaskId ||
+          firstPersonPresentationRefV1.current.mode === "classic") return;
+      const signal = currentMaskSignalV1(game, mission);
+      if (!signal) return;
+      // The native pause may refuse while a save or a pursuit holds the hunt.
+      togglePauseRef.current();
+      if (game.paused) setMaskReadingV1(signal);
     };
     reportFailureRef.current = () => {
       if (game.companionDeathBlockedV4) return;
@@ -23252,6 +23380,7 @@ export default function HuntCanvas({
           firstPersonPresentationRefV1.current.mode = "mobile"; setFirstPersonModeV1("mobile");
           announce(game, "Poste quitté par le mouvement ou la réorientation réelle du chasseur : chasse subjective mobile.", 2.4);
         }
+        advanceEncounterV1();
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         const deviceAudioFrame = mimicryAudioFrameV275();
         if (game.cancelFieldVictoryVoiceV282) {
@@ -23311,6 +23440,7 @@ export default function HuntCanvas({
       }
       if (game.paused !== lastObservedPaused) {
         lastObservedPaused = game.paused;
+        if (!game.paused) setMaskReadingV1(null);
         emitPersistence(persistHuntRef.current);
       } else if (
         capturePersistenceKeyV2() !== lastCapturePersistenceKeyV2 ||
@@ -23345,6 +23475,7 @@ export default function HuntCanvas({
       if (time - lastUiPush >= 100) {
         lastUiPush = time;
         setUi(snapshot(game, mission));
+        publishEncounterV1();
         setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
         if (game.boardingReturnV13) nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13, game.paused);
       }
@@ -23364,6 +23495,7 @@ export default function HuntCanvas({
     return () => {
       alive = false;
       firstPersonChoiceRefV1.current = () => undefined;
+      readMaskRefV1.current = () => undefined;
       firstPersonOpticsRefV1.current = () => undefined;
       canvas.removeEventListener("wheel", onFirstPersonWheelV1);
       delete (canvas as unknown as { __huntQaFirstPerson?: () => unknown }).__huntQaFirstPerson;
@@ -23394,6 +23526,7 @@ export default function HuntCanvas({
       input.pointerScreen = null;
       restartRef.current = () => undefined;
       togglePauseRef.current = () => undefined;
+      fpsEncounterChoiceRefV1.current = () => undefined;
       reportFailureRef.current = () => undefined;
       requestAbortRef.current = () => undefined;
       requestRetreatRefV1.current = () => undefined;
@@ -23750,6 +23883,9 @@ export default function HuntCanvas({
       data-hunt-biomask-online={ui.maskOn}
       data-hunt-biomask-operation={maskPresentationV1?.stage ?? "idle"}
       data-hunt-first-person-v1={firstPersonModeV1}
+      data-hunt-fps-offer={activeEncounterV1 ? undefined : fpsEncounterV1?.id}
+      data-hunt-fps-encounter={activeEncounterV1?.id}
+      data-hunt-fps-stage={activeEncounterV1?.stage}
       data-hunt-user-variant={normalizeUserHunterVariant(appearance.userVariant)?.variantId}
       data-hunt-user-variant-status={userVariantStatus}
       style={{
@@ -23929,6 +24065,9 @@ export default function HuntCanvas({
             scan: `${controlActionShortcut("hunt.scan", activeBindings)} / LB`,
             interact: `${controlActionShortcut("hunt.interact", activeBindings)} / B`,
           })}</span>
+          {!firstPersonUnavailableV1 && fpsEncounterV1 && !activeEncounterV1 && <span style={{ ...styles.objectiveDetail, color: "#e5cd99" }}>
+            {fpsEncounterV1.title} · {fpsEncounterV1.blocked ?? "Rencontre FPS dans Pause"}
+          </span>}
           {mission.id === ACHERON_VACUUM_MISSION && (
             <span style={styles.objectiveDetail} data-acheron-signal={ui.acheronSignal ?? "clear"}>
               <HuntGlyph name={`sentinel-${ui.acheronSignal ?? "clear"}`} /> {ui.acheronSignal ? ACHERON_SIGNAL_LABELS[ui.acheronSignal]
@@ -24007,7 +24146,11 @@ export default function HuntCanvas({
           aria-label={ui.paused ? "Reprendre la chasse" : "Mettre en pause, consulter la carte et le sac"}>
           {ui.paused ? "Reprendre" : "Pause · carte et sac"}
         </button>
-        <span>Passage · hauteur réelle</span>
+        <span data-hunt-fps-progress={activeEncounterV1?.stage}>{activeEncounterV1?.progress ??
+          (fpsEncounterV1 ? `${fpsEncounterV1.title} · ${fpsEncounterV1.blocked ?? "Pause"}` : "Passage · hauteur réelle")}</span>
+        {ui.fpsMaskSignalV1 && maskAvailable && !huntDialogOpen &&
+          <button type="button" data-hunt-fps-memory-open={ui.fpsMaskSignalV1.id}
+            onClick={() => readMaskRefV1.current()}>Lire le biomask · marque {ui.fpsMaskSignalV1.number}</button>}
         {frozenCustomLevel?.restrictions?.medicomp !== false && (treatment || ui.health < ui.maxHealth && ui.medicomps > 0) &&
           <button type="button" data-hunt-fps-heal disabled={ui.paused || ui.health <= 0 || !!ui.trophyCue}
             onClick={() => pressAction("heal")}>{medicompLabel} · {controlActionShortcut("hunt.heal", activeBindings)}</button>}
@@ -24191,7 +24334,12 @@ export default function HuntCanvas({
         {!ui.companionDeathBlockedV4 && !ui.nativePredationBlockedV3 && !ui.enforcerPursuitBlockedV5 && !externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
           <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
-            <div
+            {maskReadingV1 && ui.fpsMaskSignalV1?.id === maskReadingV1.id
+              ? <div ref={huntDialogRef} role="dialog" aria-modal="true" tabIndex={-1} aria-labelledby="hunt-memory-title">
+                  <FpsMaskEchoV1 signal={maskReadingV1} appearance={appearance} weaponId={weapon.id}
+                    fallback={backgroundPath(mission)} onReturn={() => togglePauseRef.current()} />
+                </div>
+              : <div
               ref={huntDialogRef}
               role="dialog"
               aria-modal="true"
@@ -24228,6 +24376,20 @@ export default function HuntCanvas({
                     onChange={() => firstPersonChoiceRefV1.current(mode)} />{label}</label>)}
                 {firstPersonUnavailableV1 && <p role="status">Vue classique requise : {firstPersonUnavailableV1}</p>}
                 {firstPersonNoticeV1 && <p role="status">{firstPersonNoticeV1}</p>}
+                {!firstPersonUnavailableV1 && fpsEncounterV1 && <div className={presentationStyles.firstPersonEncounterV1}>
+                  <div>
+                    <strong>{fpsEncounterV1.title}</strong>
+                    <p>{fpsEncounterV1.blocked ?? fpsEncounterV1.progress}</p>
+                  </div>
+                  {activeEncounterV1
+                    ? <button type="button" data-hunt-fps-encounter-stop onClick={() => fpsEncounterChoiceRefV1.current(null)}>
+                      Quitter la rencontre
+                    </button>
+                    : <button type="button" data-hunt-fps-encounter-start disabled={!!fpsEncounterV1.blocked}
+                        onClick={() => fpsEncounterChoiceRefV1.current(fpsEncounterV1)}>
+                        {fpsEncounterV1.mode === "fixed" ? "Prendre le poste fixe" : "Suivre en FPS mobile"}
+                      </button>}
+                </div>}
                 <p>La vue subjective suit le passage en profondeur : déplacements, hauteur et actions restent ceux de la chasse.
                   Le poste d’affût garde son axe et retient les commandes de déplacement ; quittez le poste pour faire demi-tour.
                   Un déplacement physique ou un changement d’orientation imposé libère le poste.
@@ -24345,7 +24507,7 @@ export default function HuntCanvas({
                 />
               </>}
               </fieldset>
-            </div>
+            </div>}
           </div>
           </HuntViewportDialogV79>
         ) : null}
