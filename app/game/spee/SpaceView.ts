@@ -7,6 +7,7 @@ import { voyageInfo } from './voyage';
 import { starInfo } from './starflight';
 import {StationInteriorView} from './StationInteriorView';
 import {ExoView} from './ExoView';
+import type {HuntScene} from './exoHuntSession';
 import { StarView } from './StarView';
 import { VoyageMarker } from './VoyageMarker';
 import { VoyageSky, voyageBasis } from './VoyageSky';
@@ -178,10 +179,10 @@ export class SpaceView {
     c.updateProjectionMatrix();
   }
 
-  render(s:SpeeState,dt:number,globalView?:PlanetView){
+  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene){
     const log=s.space;
     if(log?.exo){
-      (this.exo??=new ExoView(this.world)).render(s,dt);
+      (this.exo??=new ExoView(this.world)).render(s,dt,hunt);
       return;
     }
     if(this.exo){this.exo.dispose();this.exo=undefined;}

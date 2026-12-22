@@ -67,7 +67,7 @@ export class Panels {
     this.add(geo, color, 0, 0, 0, lit);
   }
 
-  build(name: string, finish?: Pick<T.MeshStandardMaterial, 'roughness' | 'metalness' | 'onBeforeCompile'>) {
+  build(name: string, finish?: Partial<Pick<T.MeshStandardMaterial, 'roughness' | 'metalness' | 'onBeforeCompile'>>) {
     const root = new T.Group();
     root.name = name;
     for (const parts of [this.solid, this.lights]) {

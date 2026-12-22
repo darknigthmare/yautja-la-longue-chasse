@@ -11,10 +11,11 @@ import type {ExoHuntState} from './exoHuntState';
 const rules = tuning.trophy;
 export type ExoWeapon = 'blade' | 'plasma';
 export type ExoStyle = Exclude<ExoProtection, 'worthy'> | 'massacre' | 'stalk' | 'duel' | 'ordinary';
-/** A single row changes hands, never a copy. jd is the fall, takenJd the acquisition. */
+/** A single row changes hands, never a copy. jd is the fall, takenJd the acquisition,
+ * hungJd the day it joined the wall of the mother ship. */
 export type ExoTake = ExoWorld & ExoPoint & {
   id: string; niche: Niche; tick: number; jd: number; weapon: ExoWeapon;
-  style: ExoStyle; value: number; takenJd: number | null;
+  style: ExoStyle; value: number; takenJd: number | null; hungJd: number | null;
 };
 export type ExoTrophy = ExoTake & {takenJd: number};
 export type ExoTaking = {id: string; ticks: number; lastTick: number};
@@ -55,7 +56,7 @@ export function recordExoTake(state: ExoHuntState, habitat: Habitat, animal: Res
     : duel ? 'duel' : approach.unseen ? 'stalk' : 'ordinary';
   const row: ExoTake = {
     id, system: habitat.system, body: habitat.body, niche: card.niche, lat: animal.lat, lon: animal.lon,
-    tick: state.tick, jd, weapon, style, value: exoHonorValue(card.huntValue, style, weapon), takenJd: null,
+    tick: state.tick, jd, weapon, style, value: exoHonorValue(card.huntValue, style, weapon), takenJd: null, hungJd: null,
   };
   return {...state, takes: [...state.takes, row]};
 }
@@ -63,6 +64,23 @@ export function recordExoTake(state: ExoHuntState, habitat: Habitat, animal: Res
 /** Durable trophies. Unclaimed places and refusals are evidence, not possessions. */
 export function exoTrophies(state: ExoHuntState) {
   return state.takes.filter((t): t is ExoTrophy => t.takenJd !== null);
+}
+
+/** Harvested, still in the shuttle: they travel until the hunter hangs them. */
+export function exoCarried(state: ExoHuntState) {
+  return exoTrophies(state).filter(t => t.hungJd === null);
+}
+
+/** Everything carried joins the wall at once. No honor changes hands here, and
+ * repeating the gesture returns the very same state. */
+export function hangExoTrophies(state: ExoHuntState, jd: number): ExoHuntState {
+  if (!validHuntDate(jd) || !exoCarried(state).length) return state;
+  return {...state, takes: state.takes.map(t => t.takenJd !== null && t.hungJd === null ? {...t, hungJd: jd} : t)};
+}
+
+/** Standing in front of either bank of skulls, clear of the report consoles. */
+export function atTrophyWall(p: {x: number; z: number}) {
+  return Math.abs(p.x) > 3.7 && p.z > 14.5;
 }
 
 /** Closest valid body, or only the specified one during a hold. */

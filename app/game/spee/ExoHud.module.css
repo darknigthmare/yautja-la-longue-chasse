@@ -18,3 +18,11 @@
   .layer {font-size:10px}
   .compass span {display:none}
 }
+/* On foot the hunt owns the centre and the thumbs. Tools step aside. */
+@media (pointer:coarse),(max-width:900px) {
+  .hunting.hunting {bottom:124px;right:12px;width:calc(100% - 170px)}
+  .place .coordinates {display:none}
+}
+@media (max-height:590px) and (max-width:969px) {.hunting.hunting {bottom:118px}}
+.brief {position:absolute;left:50%;top:34%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:9px 16px;text-align:center;background:#03131bd9;color:#ffc9a0;font:570 15px/1.4 system-ui,sans-serif}
+.brief[data-tone=good] {color:#89efdc}

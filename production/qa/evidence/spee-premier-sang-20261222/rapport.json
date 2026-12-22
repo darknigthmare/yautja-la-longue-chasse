@@ -1,0 +1,49 @@
+{
+ "report": {
+  "charge": {
+   "seconds": 18.875
+  },
+  "pied": {
+   "seconds": 24.274
+  },
+  "plasma": {
+   "seconds": 27.7
+  },
+  "lames": {
+   "seconds": 33.679
+  },
+  "masque": {
+   "seconds": 22.533
+  },
+  "defaite": {
+   "seconds": 23.694
+  },
+  "trophee": {
+   "style": "ordinary",
+   "value": 11,
+   "seconds": 110.26
+  },
+  "tactile": {
+   "seconds": 17.132
+  },
+  "moyen": {
+   "seconds": 17.133
+  },
+  "descente": {
+   "wild": null,
+   "seconds": 69.445
+  },
+  "cadence": {
+   "calm": {
+    "median": 106.39999999850988,
+    "p95": 123.40000000223517
+   },
+   "fight": {
+    "median": 111.5,
+    "p95": 142.40000000223517
+   },
+   "seconds": 23.965
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,17 @@
+{
+  "offers": 3, "done": 512,
+  "ranks": [
+    {"marks": 0, "name": "Sans marque"}, {"marks": 1, "name": "Marqué"}, {"marks": 3, "name": "Pisteur du bord"},
+    {"marks": 6, "name": "Chasseur lointain"}, {"marks": 10, "name": "Voix écoutée"}, {"marks": 16, "name": "Mémoire du bord"}
+  ],
+  "calls": {
+    "duel": {"name": "Regarde-la en face", "task": "Rapporter un trophée gagné à la lame, face à une bête qui vous a vu.", "words": "N’importe qui tue une bête qui dort. Va en réveiller une.", "count": 1},
+    "stalk": {"name": "Sans un bruit", "task": "Rapporter un trophée pris sans avoir été vu.", "words": "Le vent parle avant toi. Écoute où il va.", "count": 1},
+    "alpha": {"name": "Le Dominant", "task": "Rapporter le trophée d’un dominant.", "words": "La meute le suit parce qu’il a survécu. Sache pourquoi, puis frappe.", "count": 1},
+    "blades": {"name": "Lames seules", "task": "Rapporter deux trophées pris aux lames.", "words": "Ton canon ne porte pas ton nom. Tes lames, si.", "count": 2},
+    "clean": {"name": "La main juste", "task": "Rapporter deux trophées sans tuer ni femelle gestante, ni mère, ni bête sans défense, ni massacrer.", "words": "Je compterai aussi celles que tu laisses partir.", "count": 2},
+    "far": {"name": "Deux soleils", "task": "Rapporter des trophées de deux systèmes différents.", "words": "Une seule étoile finit par rendre paresseux.", "count": 2},
+    "census": {"name": "Connaître avant de tuer", "task": "Relever les quatre espèces d’un monde nouveau.", "words": "Dis-moi ce qui vit là-bas avant de me dire ce que tu y as pris.", "count": 1},
+    "stones": {"name": "La parole des pierres", "task": "Lire en entier un site de vestiges.", "words": "Ceux-là sont partis sans bruit. Rapporte-moi leurs mots, pas leurs pierres.", "count": 1}
+  }
+}

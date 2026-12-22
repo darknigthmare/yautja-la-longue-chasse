@@ -230,7 +230,7 @@ test('état absent, reprise, refus non destructif des versions futures, du JSON 
     assert.equal(encodeExoHuntState(save, bad), null);
   }
   const [take] = save.takes;
-  for (const patch of [{version: 2}, {version: 0}, {extra: 1}, {health: 0}, {health: Infinity}, {stamina: NaN},
+  for (const patch of [{version: 1}, {version: 3}, {version: 0}, {extra: 1}, {health: 0}, {health: Infinity}, {stamina: NaN},
     {stamp: 1}, {tick: -1}, {charge: -1}, {honor: save.honor + 1}, {kits: .5}, {takes: [take, take]},
     {takes: [null]}, {takes: []}, {takes: null}, {catalogue: {}}]) {
     assert.equal(validExoHuntState({...save, ...patch}), false);

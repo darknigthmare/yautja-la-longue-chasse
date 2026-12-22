@@ -1,10 +1,11 @@
-import {disturbBiosphere,stepBiosphere} from './biosphere';
+import {disturbBiosphere,stepBiosphere,type ResidentControl} from './biosphere';
 import {clearOfGalleries,excavateGallery,validFloor,validGalleries} from './exoGalleries';
 import {GALLERY_WIDTH} from './gallery';
 import {V,mul,dot,unit,norm,clamp,starSystem,type StarNode} from './starCatalog';
 import {starLanding,type StarFlight} from './starflight';
 import {stepTraffic} from './starTraffic';
 import {CUT_RADIUS,makeTerrain,rangeTo,rotateBody,surfaceFrame,surfacePoint,travel,wrap,type ExoDig,type ExoPoint} from './exoTerrain';
+import {ruinBlocks,ruinHere} from './exoRuins';
 import type {Controls} from './simulation';
 import type {SpaceLog} from './space';
 
@@ -59,6 +60,9 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
   f.warning='';
   const terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);
   const passage=e.onFoot&&terrain.passage(e,e.underground);
+  const remains=()=>ruinHere({system:f.systemId,body:b.id},e,terrain);
+  // Whoever built these stones, nobody digs under them.
+  if((action==='bore'||action==='dig')&&!passage&&remains())return block('Vestiges sous vos pieds. Le forage reste au repos.');
   if(action==='bore'||action==='dig'&&passage){
     const changed=excavateGallery(log,terrain,action==='dig');
     if(changed&&!passage)disturbBiosphere(log,log.exoGalleries![log.exoGalleries!.length-1]);
@@ -111,6 +115,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
     return true;
   }
   if(e.altitude>LAND_HEIGHT)return block('Descendez à moins de 40 m du sol.');
+  if(remains())return block('Vestiges sous la zone de pose. Décalez la navette.');
   if(!clearOfGalleries(terrain,e))return block('Galerie sous la zone de pose. Décalez la navette.');
   if(log.exoDigs?.some(d=>d.body===b.id&&d.system===f.systemId&&rangeTo(e,d,b.radius).distance<6+CUT_RADIUS))
     return block('Sol excavé sous le train. Décalez la navette.');
@@ -168,6 +173,10 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
     next=travel(e,bearing,e.motion*dt,radius);
     const step=terrain.step(e,next,e.underground);
     if(!step.allowed||e.ship&&rangeTo(next,e.ship,b.radius).distance<6){e.motion=0;return;}
+    if(!step.underground){
+      const near=ruinHere({system:f.systemId,body:b.id},next,terrain);
+      if(near&&ruinBlocks(near,e,next,b.radius)){e.motion=0;return;}
+    }
     ground=step.height;
     if(step.underground)e.underground=true;
     else delete e.underground;
@@ -175,13 +184,14 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
   e.floor=ground;e.lat=next.lat;e.lon=next.lon;e.heading=wrap(e.heading+next.turn);
 }
 
-export function stepExo(log:SpaceLog,c:Controls,seconds:number){
+/** An active hunt passes its controller so that engaged animals are steered once. */
+export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:ResidentControl){
   const b=log.interstellar&&starLanding(log.interstellar);
   if(!b||log.exo?.body!==b.id||seconds<=0||
     ![seconds,c.yaw,c.pitch,c.lift,c.right,c.forward].every(Number.isFinite))return;
   const duration=Math.min(60,seconds),steps=Math.ceil(duration*60);
   for(let i=0;i<steps&&log.exo;i++)tick(log,b,c,duration/steps);
-  if(log.exo)stepBiosphere(log,duration);
+  if(log.exo)stepBiosphere(log,duration,controlled);
 }
 
 function finite(v:number,lo:number,hi:number){return Number.isFinite(v)&&v>=lo&&v<=hi;}

@@ -2,6 +2,8 @@ import * as T from 'three';
 import {buildGallery,galleryOpenings,releaseGallery} from './GalleryMesh';
 import type {Gallery} from './gallery';
 import {surfaceFrame,shadeSoil,spatialHash,type ExoPoint,type ExoTerrain,type ExoGallery} from './exoTerrain';
+import type {FloraUniforms} from './exoFlora';
+import {SOIL_COLOR,SOIL_GLSL,SOIL_NORMAL,SOIL_SHEEN} from './exoSoil';
 import {add,dot,mul,sub,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
 
@@ -45,6 +47,17 @@ export function localChart(origin:ExoPoint,terrain:ExoTerrain){
 }
 export type ExoChart=ReturnType<typeof localChart>;
 
+/** Exact rigid change from the tangent frame of a fixed site to the floating chart,
+ * including curvature and poles. */
+export function alignFrame(site:ExoPoint,chart:ExoChart,matrix:T.Matrix4){
+  const a=surfaceFrame(site),b=chart.axes,q=chart.project(mul(a.up,chart.terrain.radius),0);
+  return matrix.set(
+     dot(a.east,b.east), dot(a.up,b.east),-dot(a.north,b.east),q.x,
+     dot(a.east,b.up),   dot(a.up,b.up),  -dot(a.north,b.up),  q.y,
+    -dot(a.east,b.north),-dot(a.up,b.north),dot(a.north,b.north),q.z,
+    0,0,0,1);
+}
+
 const spokes=112,rings=129;
 function geometry(){
   const geo=new T.BufferGeometry();
@@ -74,23 +87,30 @@ export class ExoGround{
   private readonly openings:ReturnType<typeof galleryOpenings>;
   private readonly resident=new Map<ExoGallery,{root:T.Group;sections:number;blocked:boolean}>();
   private readonly basis=new T.Matrix3();
+  /** Turf colour and amount, wet ground, loose cover (snow, ash, sand) and its colour. */
+  readonly soil={turf:{value:new T.Color()},turfAmount:{value:0},wet:{value:0},loose:{value:0},looseTint:{value:new T.Color()},ripples:{value:0}};
+  /** World anchor, soil and wind, for everything that grows on this ground. */
+  readonly flora:FloraUniforms;
   constructor(noise:T.Texture){
+    this.flora={exoOrigin:{value:this.origin},exoBasis:{value:this.basis},grainMap:{value:noise},...this.soil,
+      exoClock:{value:0},exoGust:{value:0},exoWindTo:{value:new T.Vector2(0,1)},exoDrift:{value:new T.Vector3()}};
     this.mesh.frustumCulled=false;
     // Keep detail anchored in body coordinates when the chart is rebased.
     this.mesh.material.onBeforeCompile=shader=>{
-      shader.uniforms.exoOrigin={value:this.origin};
-      shader.uniforms.exoBasis={value:this.basis};
-      shader.uniforms.grainMap={value:noise};
+      Object.assign(shader.uniforms,this.flora);
       shader.vertexShader='varying vec3 rock;uniform vec3 exoOrigin;uniform mat3 exoBasis;\n'+
         shader.vertexShader.replace('#include <begin_vertex>',
           '#include <begin_vertex>\nrock=exoOrigin+exoBasis*position;');
-      shader.fragmentShader='varying vec3 rock;uniform sampler2D grainMap;\n'+
+      shader.fragmentShader='varying vec3 rock;uniform sampler2D grainMap;\n'+SOIL_GLSL+
         shader.fragmentShader.replace('#include <color_fragment>',`
           #include <color_fragment>
-          float grit=texture2D(grainMap,rock.xz*.25).r;
-          float stria=texture2D(grainMap,rock.yx*.0625).r;
-          float grains=texture2D(grainMap,rock.zy*.015625).r;
-          diffuseColor.rgb*=.46+.33*grit+.4*stria+.35*grains;
+          ${SOIL_COLOR}
+        `).replace('#include <normal_fragment_maps>',`
+          #include <normal_fragment_maps>
+          ${SOIL_NORMAL}
+        `).replace('#include <opaque_fragment>',`
+          ${SOIL_SHEEN}
+          #include <opaque_fragment>
         `);
     };
     this.mesh.add(this.galleries);
@@ -116,13 +136,7 @@ export class ExoGround{
         saved={root,sections:site.sections,blocked:site.blocked};
         this.resident.set(site,saved);
       }
-      // Exact rigid change of tangent frame, including curvature and poles.
-      const a=surfaceFrame(site),b=chart.axes,q=chart.project(mul(a.up,chart.terrain.radius),0);
-      saved.root.matrix.set(
-         dot(a.east,b.east), dot(a.up,b.east),-dot(a.north,b.east),q.x,
-         dot(a.east,b.up),   dot(a.up,b.up),  -dot(a.north,b.up),  q.y,
-        -dot(a.east,b.north),-dot(a.up,b.north),dot(a.north,b.north),q.z,
-        0,0,0,1);
+      alignFrame(site,chart,saved.root.matrix);
       saved.root.matrixWorldNeedsUpdate=true;
       const p=chart.position(site);
       visible.push({...g.local,x:p.x,z:p.z,heading:chart.yaw(site,site.heading)});
@@ -133,6 +147,15 @@ export class ExoGround{
       this.resident.delete(site);
     }
     this.openings(visible);
+  }
+  private readonly gale=new T.Vector3();
+  /** The wind blows towards `bearing` in the chart; gusts travel over the ground, not over the screen. */
+  breeze(bearing:number,speed:number,gust:number,time:number,dt:number){
+    const {exoClock,exoGust,exoWindTo,exoDrift}=this.flora;
+    exoClock.value=time%4096;exoGust.value=gust;
+    (exoWindTo.value as T.Vector2).set(Math.sin(bearing),-Math.cos(bearing));
+    const d=exoDrift.value as T.Vector3,go=this.gale.set(Math.sin(bearing),0,-Math.cos(bearing)).applyMatrix3(this.basis).multiplyScalar(speed*dt/8);
+    d.add(go);d.set(d.x%256,d.y%256,d.z%256);
   }
   update(e:ExoPoint,body:StarNode,terrain:ExoTerrain,altitude:number){
     const r=body.radius,center=mul(surfaceFrame(e).up,r);

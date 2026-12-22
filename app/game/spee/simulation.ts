@@ -1,5 +1,6 @@
 import {stepStation} from './stationInterior';
 import {stepExo} from './exoSurface';
+import type {ResidentControl} from './biosphere';
 import { flyMapped, localGate, meridianTurn, mappedBody, roaming } from './remoteFlight';
 import {beginDocking, capture, dockStart, DOCK_SECONDS, DOCK_FAST, dockingInstruction, isDockingState, stepDocking} from './docking';
 import {newSpace, bayCommand, validSpace, separate, spaceCommand, berthOffset, groundGate, sameOrbit, spaceRate as helmRate, helm, speed, type SpaceLog} from './space';
@@ -904,7 +905,7 @@ function suit(s:SpeeState,c:Controls,m:TerrainModel,dt:number) {
   return {...c,forward:!close&&Math.abs(turn)<.15?1:0};
 }
 
-export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:number)=>void) {
+export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:number)=>void,controlled?:ResidentControl) {
   const dt=1/60;
   // Do not advance on an obsolete model, even for one tick after changing maps.
   if(m&&m.site.id!==s.siteId)return;
@@ -913,7 +914,7 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
   if(s.phase==='space'&&s.space){
     const log=s.space;
     if(log.exo){
-      stepExo(log,c,dt);s.physical+=dt;s.thrust=0;
+      stepExo(log,c,dt,controlled);s.physical+=dt;s.thrust=0;
       return;
     }
     if(log.interior){
