@@ -1,0 +1,31 @@
+.tools {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0;
+}
+.panel .tools label,.panel .tools button {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  color:var(--mint);
+  background:#091e25;
+  font:500 14px system-ui,sans-serif;
+}
+.tools label:focus-within {outline:2px solid #ffcc80;outline-offset:3px}
+.tools label:hover {border-color:var(--mint)}
+.tools label[data-locked=true] {opacity:.68}
+.tools input {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+}
+.tools input:disabled {cursor:default}
