@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9589,
-  "bytes": 3647497765,
+  "bytes": 3647509518,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -3555,8 +3555,8 @@
     },
     {
       "path": "app/game/IslesLevelDesignPlayMapV1.tsx",
-      "bytes": 4121,
-      "sha256": "67e835a993c116cbeab052c908737bbcef1110ae8f5e73cf15c7b6dbad74ffe5"
+      "bytes": 5002,
+      "sha256": "19b3c54a42e402848246233ec5230a1c7df13f6c4aace96850b5aab65598d6b2"
     },
     {
       "path": "app/game/IslesModeV1.module.css",
@@ -3565,8 +3565,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 660093,
-      "sha256": "7cdeaec16a3145c9a4397482c4699f7459097ef0508296e685ffe2a2f116d872"
+      "bytes": 660165,
+      "sha256": "30f5faec2a3e80c2fa3f7efc48f3fdf63fb31540382ad7d60e603af44621b31b"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -6725,8 +6725,8 @@
     },
     {
       "path": "app/game/data/islesBibleWorldV1.json",
-      "bytes": 119522,
-      "sha256": "1d22258fdf30aa299b06ae19c97d0babe5b339a8389afc7eae0f1229205f7952"
+      "bytes": 122008,
+      "sha256": "25d658703a2920b8f6d90f1be675b5e5d42ec31d6ec7c98317bf0d4b87b09d35"
     },
     {
       "path": "app/game/data/islesBossArenaV1.json",
@@ -6930,8 +6930,8 @@
     },
     {
       "path": "app/game/data/islesLevelDesignPlayMapV1.json",
-      "bytes": 4769,
-      "sha256": "0fca5864abc96e8043fb6517889c9ae6c4945d7f93523fb1fe223a920d64bed7"
+      "bytes": 5848,
+      "sha256": "53bfb68285dc0d4a44c69c5e7e7f07a41ce22c70517f42eee4cbcb60426e034c"
     },
     {
       "path": "app/game/data/islesLevelDesignPlayV1.json",
@@ -9765,13 +9765,13 @@
     },
     {
       "path": "app/game/isles/islesLevelDesignPlayHostV1.ts",
-      "bytes": 14464,
-      "sha256": "a3390477a593d79923093d94530e3cd3e7f607a35afd1186caa430562439c05c"
+      "bytes": 16254,
+      "sha256": "c1da5e8f99e9eccffa7ccbb03d48ff075935265d329c50bb11f8500a35e171b5"
     },
     {
       "path": "app/game/isles/islesLevelDesignPlayMapV1.ts",
-      "bytes": 13154,
-      "sha256": "11f6e112b8a5642c2f0a872cd086c64cefea1f7907115baecafc555c7459165b"
+      "bytes": 18599,
+      "sha256": "5e57cbbb1297327bce60126ac1f18f4f5c04bb4d14a8a6948209a6c21db809e2"
     },
     {
       "path": "app/game/isles/islesLevelDesignPlayV1.ts",

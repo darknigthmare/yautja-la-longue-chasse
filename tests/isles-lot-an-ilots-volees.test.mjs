@@ -26,17 +26,21 @@ const worldOf = bible => F.createArchipelagoWorldV1(SOURCE, 400, LIVING, undefin
 const LOOK_OF = {'1N.4-roue': 'passerelle', '1N.6-grue-ouest': 'passerelle', '1S.1-antenne': 'passerelle', '1S.2-ecran': 'passerelle', '3.2-forage': 'passerelle',
   '3.2-conduite': 'passerelle', '3.2-tours-passerelle': 'passerelle', '4.1-hale': 'beton', '4.5-campanile': 'pierre', '4.6-refuge': 'beton',
   '5.3-cheminee-grande': 'passerelle', '5.4-cheminee-vieille': 'passerelle', '7.4-phare-degres': 'pierre', '12.3-colonnes': 'passerelle', 'NV.1-statue': 'pierre',
-  'BR.1-balise': 'passerelle'};
+  'BR.1-balise': 'passerelle',
+  // Lot AS : les volées des trois zones de la bible créées pour `hp-tour`, `eb-parking` et `sh-phare`.
+  '2.2-tour-escalier': 'passerelle', '6.6-parking-escalier': 'beton', '10.5-phare-degres': 'pierre'};
 /** Les volées posées par-dessus un lieu nommé du générateur : lieu → [perchoir de la grille, tuile du premier palier depuis la tuile de l’ancre, tuile au sol voisine]. */
-const OVER = {'3.2-tours-passerelle': ['em-tours', [50, -70], [51, -70]], '7.4-phare-degres': ['hl-phare', [0, -3], [0, -4]]};
+const OVER = {'3.2-tours-passerelle': ['em-tours', [50, -70], [51, -70]], '7.4-phare-degres': ['hl-phare', [0, -3], [0, -4]],
+  // Lot AS, même voie (le sol de référence du parking est la rue, à deux tuiles du premier palier).
+  '2.2-tour-escalier': ['hp-tour', [0, -2], [0, -3]], '6.6-parking-escalier': ['eb-parking', [10, 1], [8, 1]], '10.5-phare-degres': ['sh-phare', [0, 3], [0, 4]]};
 /** Les accès gagnés au lot AL (perchoir → accès), à garder. */
 const KEPT = {'1N.4-roue': 'escalade', '1N.6-grue-ouest': 'escalade', '1S.1-antenne': 'escalade', '1S.2-ecran': 'escalade', '3.2-forage': 'escalade', 'em-conduite': 'saut',
   '4.1-hale': 'escalade', '4.5-campanile': 'escalade', 'ca-refuge': 'escalade', '5.3-cheminee-grande': 'escalade', '5.4-cheminee-vieille': 'escalade', '12.3-colonnes': 'escalade',
   'NV.1-statue': 'escalade', 'BR.1-balise': 'escalade'};
-/** Les perchoirs que le lot laisse sans accès : leur zone n’est pas une zone de la bible (limite écrite au document). */
-const STILL_CLOSED = ['eb-parking', 'hp-tour', 'sh-phare'];
+/** Les perchoirs que le lot laissait sans accès (leur zone n’était pas une zone de la bible) : le lot AS leur a donné une zone et une volée. */
+const STILL_CLOSED = [];
 /** Résumé de l’audit attendu après le lot (mesuré le 20 décembre 2026). */
-const EXPECTED = {perchoirs: {total: 112, proceduraux: 51, mesures: 61, tenables: 61}, acces: {'à pied': 11, saut: 6, escalade: 41, aucun: 3},
+const EXPECTED = {perchoirs: {total: 112, proceduraux: 51, mesures: 61, tenables: 61}, acces: {'à pied': 11, saut: 6, escalade: 44}, // lot AS : 41 → 44, 3 → 0
   traversees: {total: 49, surUneZone: 22, relie: {'à pied': 12, escalade: 11, saut: 1, nage: 3}}, extraction: {total: 38, acces: {'à pied': 37, saut: 1}, sansSol: []}};
 /** Les coques du monde. */
 const HULLS = ['3.3-caboteur', '13.1-chalutier', 'BR.1-epave'];
@@ -123,7 +127,7 @@ test('volée par-dessus un lieu nommé : un lieu `existing` muni de `stair` ne p
   assert.deepEqual(F.islesBibleWorldValidateV1(SOURCE, BIBLE), []);
 });
 
-test('audit figé : les 14 accès du lot AL sont gardés ; deux perchoirs de plus s’atteignent ; trois restent fermés', async () => {
+test('audit figé : les 14 accès du lot AL sont gardés ; deux perchoirs de plus s’atteignent (lot AS : les trois derniers aussi)', async () => {
   const {resume, perchoirs} = await audit();
   assert.deepEqual({total: resume.perchoirs.total, proceduraux: resume.perchoirs.proceduraux, mesures: resume.perchoirs.mesures, tenables: resume.perchoirs.tenables}, EXPECTED.perchoirs);
   assert.deepEqual(resume.perchoirs.acces, EXPECTED.acces);

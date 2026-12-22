@@ -17,18 +17,29 @@ function Glyph({path}: {path: string}) {
 export function IslesLevelDesignPlayMapV1({plan, terrain, extent, open}: {plan: IslesLevelDesignPlayMapPlanV1;
   terrain?: RefObject<HTMLCanvasElement | null>; extent?: {x: number; z: number}; open: boolean}) {
   const ground = useRef<HTMLCanvasElement>(null);
-  const {x, z, cote} = plan.cadre, extentX = extent?.x ?? 0, extentZ = extent?.z ?? 0;
+  const {x, z, cote} = plan.cadre, extentX = extent?.x ?? 0, extentZ = extent?.z ?? 0, sol = plan.sol;
   useEffect(() => {
     const canvas = ground.current, source = terrain?.current, ctx = canvas?.getContext("2d");
+    // ISLES-LOT-AS: a whole small land: its land and sea cells read in the world, the coast drawn where land meets sea.
+    if (open && canvas && ctx && sol) {
+      const n = sol.cellules, w = canvas.width / n, h = canvas.height / n, land = (i: number, j: number) => i >= 0 && j >= 0 && i < n && j < n && sol.masque[j * n + i] === "1";
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+        const coast = land(i, j) && (!land(i + 1, j) || !land(i - 1, j) || !land(i, j + 1) || !land(i, j - 1)) && i > 0 && j > 0 && i < n - 1 && j < n - 1;
+        ctx.fillStyle = coast ? sol.couleurs.cote : land(i, j) ? sol.couleurs.terre : sol.couleurs.mer;
+        ctx.fillRect(Math.floor(i * w), Math.floor(j * h), Math.ceil(w), Math.ceil(h));
+      }
+      return;
+    }
     if (!open || !canvas || !ctx || !source || !source.width || !source.height || !extentX || !extentZ) return;
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(source, x / extentX * source.width, z / extentZ * source.height, cote / extentX * source.width, cote / extentZ * source.height, 0, 0, canvas.width, canvas.height);
-  }, [open, terrain, x, z, cote, extentX, extentZ]);
+  }, [open, terrain, x, z, cote, extentX, extentZ, sol]);
   const at = (mark: {u: number; v: number}) => ({left: mark.u * 100 + "%", top: mark.v * 100 + "%"});
   return <aside className={styles.plan} data-isles-grille-carte={plan.island} aria-label={plan.titre}>
     <h3 className={styles.title}>{plan.titre}</h3>
-    <div className={styles.frame} data-isles-grille-carte-frame data-isles-grille-cadre={[x, z, cote].map(value => Math.round(value * 10) / 10).join(",")}>
+    <div className={styles.frame} data-isles-grille-carte-frame data-isles-grille-cadre={[x, z, cote].map(value => Math.round(value * 10) / 10).join(",")}
+      data-isles-grille-terre={plan.terre ? (sol ? "cote" : "cadre") : undefined}>
       <canvas ref={ground} className={styles.ground} width={96} height={96} aria-hidden="true"/>
       <svg className={styles.lines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {plan.marques.map(mark => mark.ligne && <polyline key={mark.id} data-tone={mark.ton} points={mark.ligne.map(p => p.u * 100 + "," + p.v * 100).join(" ")}/>)}
