@@ -16,7 +16,8 @@ import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../.
 import {banishedIn} from '../../app/game/spee/starDuel';
 import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
 import {NATURALIST_KEY,hamletsNear,newNaturalist,snaresNear} from '../../app/game/spee/exoNaturalist';
-import {TITAN_KEY,newTitanRegister,titanOf,titansNear,wakeTitan} from '../../app/game/spee/exoTitanRules';
+import {titanBuild} from '../../app/game/spee/exoTitans';
+import {TITAN_KEY,newTitanRegister,onTitan,titanOf,titansNear,wakeTitan} from '../../app/game/spee/exoTitanRules';
 import {landmarksNear} from '../../app/game/spee/exoLandmarks';
 import {ecologyOf,lineage,type Snare} from '../../app/game/spee/exoLineages';
 import {GEAR_KEY,newGearRegister,veinsNear,type GearRegister} from '../../app/game/spee/exoGear';
@@ -32,7 +33,7 @@ type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protecti
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
 type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string};
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
-type Stage={nth?:number;vista?:'foot'|'crest'|'wall'|'repere';titan?:{plan:string;distance:number;side?:number};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={nth?:number;vista?:'foot'|'crest'|'wall'|'repere';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -108,7 +109,7 @@ async function stage(o:Stage){
     const date=missionJD(s),ground=makeTerrain(body);let at={lat:e.lat,lon:e.lon},done=false;
     for(let i=0;i<220&&!done;i++){
       const hit=titansNear(newTitanRegister(),w,at,2600,ground,date).find(n=>titanOf(n.site).plan===o.titan!.plan);
-      if(hit){const t=wakeTitan(hit.site,body.radius),p=travel(t.at,t.heading+(o.titan.side??.5),o.titan.distance,body.radius);Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=rangeTo(e,t.at,body.radius).bearing;done=true;}
+      if(hit){const t=wakeTitan(hit.site,body.radius),limb=titanBuild(titanOf(hit.site)).limbs[0],p=o.titan.grab&&limb?travel(onTitan(t,limb.sole[0],limb.sole[2],body.radius),t.heading+limb.side*Math.PI/2,limb.r*hit.site.size+1.2,body.radius):travel(t.at,t.heading+(o.titan.side??.5),o.titan.distance,body.radius);Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=rangeTo(e,t.at,body.radius).bearing;done=true;}
       else{const p=travel(at,i*2.4,3000,body.radius);at={lat:p.lat,lon:p.lon};}
     }
     if(!done)throw Error('Aucun colosse '+o.titan.plan);

@@ -2,6 +2,7 @@ import * as T from 'three';
 import {dress, shots, type LivingPools, type LivePose} from './ExoLife';
 import {girth, knotAt, onTitan, sweepReach, titanOf, titanTuning, type TitanState} from './exoTitanRules';
 import {titanBuild} from './exoTitans';
+import {backOf} from './exoTitanRide';
 import {travel, type ExoPoint} from './exoTerrain';
 import type {TitanScene} from './exoTitanSession';
 import type {ExoChart} from './ExoGround';
@@ -40,6 +41,8 @@ export class TitanView {
   private readonly landed = new Map<string, boolean>();
   private readonly puffs: Puff[] = [];
   private last = 0;
+  /** The one that carries the hunter is always drawn, and shows its master knot. */
+  private ridden = '';
   constructor(private readonly pools: LivingPools) { this.root.add(...this.all); }
 
   update(scene: TitanScene | undefined, f: Frame) {
@@ -57,6 +60,16 @@ export class TitanView {
       if (spot.distanceTo(eye.position) > r + .6) this.face(this.dust, spot, r * 1.5 * Math.min(1, (1 - k) * 2.2), eye, p.turn);
     }
     for (const m of this.all) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; m.instanceColor!.needsUpdate = true; }
+  }
+  /** Where the hunter hangs, in the scene: the very pose the body will be drawn with. */
+  hang(scene: TitanScene | undefined, feet: ExoPoint, {chart, radius, time}: Pick<Frame, 'chart' | 'radius' | 'time'>) {
+    const seat = scene?.seat, s = seat && scene.states.find(n => n.site.id === seat.id);
+    this.ridden = seat && !seat.drop ? seat.id : '';
+    if (!seat) return undefined;
+    if (seat.drop || !s) { const p = chart.position(feet); p.y += seat.high; return {seat, p, out: undefined, up: undefined, size: 1}; }
+    const {crouch} = this.lay(s, scene.tick, {chart, radius, time}, chart.position(s.at));
+    const p = new T.Vector3(seat.at[0], seat.at[1] - crouch, seat.at[2]).applyMatrix4(basis);
+    return {seat, p, out: new T.Vector3(...seat.out).transformDirection(basis), up: new T.Vector3(...seat.up).transformDirection(basis), size: s.site.size};
   }
   private put(m: T.InstancedMesh, p: T.Vector3, scale: number, color = tone, turn = 0) {
     if (m.count >= m.instanceMatrix.count) return;
@@ -78,12 +91,29 @@ export class TitanView {
     }
   }
   private titan(s: TitanState, tick: number, f: Frame) {
-    const l = titanOf(s.site), b = titanBuild(l), {size} = s.site, {chart, visibility, radius, time} = f, p = chart.position(s.at), eye = visibility.camera.position, far = p.distanceTo(eye), flies = !!s.site.aloft;
+    const l = titanOf(s.site), b = titanBuild(l), {size} = s.site, {chart, visibility, time} = f, p = chart.position(s.at), eye = visibility.camera.position, far = p.distanceTo(eye), flies = !!s.site.aloft;
     const age = tick - s.since, fallen = s.mode === 'dead' ? smooth(age / 90) : 0, seed = s.site.seed;
     if (flies) p.y += s.site.aloft + 2.4 * Math.sin(time * .23 + seed * 9);
     this.footfalls(s, f, far);
     const tall = b.tall * size;
-    if (!visibility.sphereVisible(p.x, p.y + (flies ? 0 : tall * .45), p.z, Math.max(tall, b.radius * size * 1.6) * (flies ? 2.6 : 1.05))) { this.threat(s, tick, f, p); return; }
+    if (this.ridden !== s.site.id && !visibility.sphereVisible(p.x, p.y + (flies ? 0 : tall * .45), p.z, Math.max(tall, b.radius * size * 1.6) * (flies ? 2.6 : 1.05))) { this.threat(s, tick, f, p); return; }
+    const {pitch, gape, stir, crouch, warn} = this.lay(s, tick, f, p);
+    const {me, tint} = dress(l, seed, tick - s.hurt < 5 && s.mode !== 'dead');
+    if (fallen) tint.lerp(tone.setRGB(.5, .44, .38), .6 * fallen);
+    if (f.relief && !fallen) tint.lerp(tone.setRGB(.6, 2, 1.5), .4);
+    const pose: LivePose = {stride: s.site.roam && !titanBuild(l).limbs.length ? time * (flies ? .55 : .9) : s.stride, walk: flies ? .75 : s.mode === 'dead' ? 0 : s.walk, pitch, gape, stir, crouch: crouch * size, seed, warn};
+    // A colossus fills the view from ten times further than a beast.
+    this.pools.add(l, Math.min(2, visibility.lod(s.site, far / (size * .8), f.reach)), basis, tint, pose, me.mark, size, 0xff8a3c);
+    this.threat(s, tick, f, p);
+    if (s.mode !== 'dead' && s.mode !== 'down' && far < 90) this.lights(s, f);
+    if (this.ridden === s.site.id && s.mode !== 'dead' && s.master > 0) {
+      const q = backOf(l).spot; spot.set(q[0], q[1] + .12 - crouch, q[2]).applyMatrix4(basis);
+      tone.setRGB(1, .35 + .3 * s.master / titanTuning.ride.masterHp, .16).multiplyScalar(.8 + .3 * Math.sin(time * 6)); this.face(this.glows, spot, 1.5, visibility.camera);
+    }
+  }
+  /** Lays the body on its slope and strikes its pose. Fills `basis`, moves `p` onto the ground. */
+  private lay(s: TitanState, tick: number, {chart, radius, time}: Pick<Frame, 'chart' | 'radius' | 'time'>, p: T.Vector3) {
+    const b = titanBuild(titanOf(s.site)), {size} = s.site, flies = !!s.site.aloft, seed = s.site.seed, age = tick - s.since, fallen = s.mode === 'dead' ? smooth(age / 90) : 0;
     // The body lies on the ground under its own feet, not on the point under its belly.
     const yaw = chart.yaw(s.at, s.heading), half = b.radius * .62;
     if (flies) up.set(0, 1, 0);
@@ -93,24 +123,20 @@ export class TitanView {
       up.crossVectors(right.sub(left), front.sub(rear)).normalize(); if (up.y < 0) up.negate();
       up.lerp(side.set(0, 1, 0), .35).normalize();
     }
-    let pitch = .03 * Math.sin(time * .31 + seed * 9), gape = .1 + .06 * Math.sin(time * .5 + seed), stir = 0, crouch = 0, turn = 0, warn = .3 + .25 * Math.sin(time * .8 + seed * 7);
+    let pitch = .03 * Math.sin(time * .31 + seed * 9), gape = .1 + .06 * Math.sin(time * .5 + seed), stir = 0, crouch = 0, turn = 0, warn = .3 + .25 * Math.sin(time * .8 + seed * 7), roll = 0;
     if (s.mode === 'warn') { pitch = -.16; gape = .3; warn = 1.2; }
     if (s.mode === 'hunt') { gape = .3; warn = 1; }
     if (s.mode === 'tell') { const k = smooth(age / attacks[s.attack].tell); crouch = s.attack === 'stomp' ? -.09 * b.hip * k : .08 * b.hip * k; pitch = (s.attack === 'sweep' ? .2 : -.38) * k; gape = .2 + .6 * k; turn = s.attack === 'sweep' ? -.5 * k : 0; warn = 1.6 + .6 * Math.sin(time * 22); }
     if (s.mode === 'strike') { const k = Math.min(1, age / (attacks[s.attack].strike * .5)); crouch = s.attack === 'stomp' ? (-.09 + .24 * k) * b.hip : .08 * b.hip; pitch = s.attack === 'sweep' ? .2 : -.38 + .74 * k; gape = .8; turn = s.attack === 'sweep' ? -.5 + 1.15 * k : 0; stir = s.attack === 'sweep' ? .7 : 0; warn = 2; }
+    // Thrown from side to side: the whole body, not the head alone.
+    if (s.mode === 'strike' && s.attack === 'shake') { const k = Math.sin(Math.PI * Math.min(1, age / attacks.shake.strike)) ** .5; roll = .17 * k * Math.sin(tick * .27); turn = .2 * k * Math.sin(tick * .19 + 1); pitch = -.2 + .5 * k * Math.sin(tick * .33); crouch = .1 * b.hip * k * Math.sin(tick * .41); stir = .9 * k; }
     if (s.mode === 'recover') { const k = 1 - smooth(age / 40); crouch = .14 * b.hip * k * (s.attack === 'stomp' ? 1 : .4); pitch = .3 * k; turn = s.attack === 'sweep' && s.landed ? .65 * k : 0; warn = .2; }
     if (s.mode === 'down') { const k = smooth(age / fight.settleTicks) * (1 - smooth((age - fight.downTicks + 50) / 50)); crouch = b.kneel * k; pitch = .42 * k; gape = .5 + .2 * Math.sin(time * 3); warn = 1.7 + .7 * Math.sin(time * 9); }
     if (fallen) { crouch = b.kneel * (.98 + .12 * fallen); pitch = .5; gape = .8 * fallen; warn = -.7; }
     along.set(Math.sin(yaw + turn), 0, -Math.cos(yaw + turn)).addScaledVector(up, -along.dot(up)).normalize(); side.crossVectors(along, up).normalize();
+    if (roll) { up.applyAxisAngle(along, roll); side.applyAxisAngle(along, roll); }
     basis.makeBasis(side, up, along.negate()); basis.scale(size3.setScalar(size)); basis.setPosition(p);
-    const {me, tint} = dress(l, seed, tick - s.hurt < 5 && s.mode !== 'dead');
-    if (fallen) tint.lerp(tone.setRGB(.5, .44, .38), .6 * fallen);
-    if (f.relief && !fallen) tint.lerp(tone.setRGB(.6, 2, 1.5), .4);
-    const pose: LivePose = {stride: s.site.roam && !titanBuild(l).limbs.length ? time * (flies ? .55 : .9) : s.stride, walk: flies ? .75 : s.mode === 'dead' ? 0 : s.walk, pitch, gape, stir, crouch: crouch * size, seed, warn};
-    // A colossus fills the view from ten times further than a beast.
-    this.pools.add(l, Math.min(2, visibility.lod(s.site, far / (size * .8), f.reach)), basis, tint, pose, me.mark, size, 0xff8a3c);
-    this.threat(s, tick, f, p);
-    if (s.mode !== 'dead' && s.mode !== 'down' && far < 90) this.lights(s, f);
+    return {pitch, gape, stir, crouch, warn};
   }
   private lights(s: TitanState, {chart, radius, visibility: {camera}, time}: Frame) {
     s.knots.forEach((hp, i) => {
@@ -131,7 +157,7 @@ export class TitanView {
       const p = chart.position(onTitan(s, b.limbs[i].sole[0], b.limbs[i].sole[2], radius));
       this.burst(p, b.limbs[i].r * size * .7, 6, time); this.shake(.55 * size / 5, far);
     });
-    const {landed} = this, was = landed.get(id), hit = s.landed && (s.mode === 'strike' || s.mode === 'recover');
+    const {landed} = this, was = landed.get(id), hit = s.landed && s.attack !== 'shake' && (s.mode === 'strike' || s.mode === 'recover');
     landed.set(id, hit);
     if (hit && was === false) { this.burst(chart.position(s.goal ?? s.at), s.attack === 'hurl' ? 1.5 : 2.6, 14, time); this.shake(s.attack === 'hurl' ? .6 : 1.1, far); }
     if (s.mode === 'down' && this.landed.get(id + '/down') !== true) { this.burst(chart.position(s.at), girth(s) * .3, 18, time); this.shake(1.2, far); }
@@ -142,6 +168,7 @@ export class TitanView {
   private threat(s: TitanState, tick: number, f: Frame, body: T.Vector3) {
     if (s.mode !== 'tell' && s.mode !== 'strike' || !s.goal) return;
     const a = attacks[s.attack], k = s.mode === 'tell' ? (tick - s.since) / a.tell : 1, hot = k > .45 ? 0xff5a2c : 0xffb060;
+    if (s.attack === 'shake') return;
     if (s.attack === 'sweep') { this.ring(s.at, sweepReach(s), hot, f); return; }
     if (s.landed) return;
     this.ring(s.goal, a.splash, hot, f); this.ring(s.goal, Math.max(.4, a.splash * Math.min(1, k)), hot, f);

@@ -11,8 +11,11 @@
   "attacks": {
     "stomp": {"tell": 46, "strike": 10, "recover": 74, "damage": 34, "splash": 6.4},
     "sweep": {"tell": 52, "strike": 16, "recover": 88, "damage": 27, "splash": 0},
+    "shake": {"tell": 44, "strike": 74, "recover": 40, "damage": 0, "splash": 0},
     "hurl": {"tell": 44, "strike": 40, "recover": 80, "damage": 22, "splash": 3.6, "rangeM": 75}
   },
+  "ride": {"reachM": 3.4, "startAt": 0.1, "climbMps": 2.5, "walkMps": 3, "spotAt": 0.2, "spotM": 2.2, "stabM": 2.6, "masterHp": 96, "coreFactor": 1.5, "restTicks": 210, "leapMps": 5, "gravity": 13, "shipM": 6.1,
+    "drain": {"climb": 5, "rest": 16, "hold": 9, "braced": 24, "shaken": 96, "stab": 7}, "harm": {"freeM": 6, "leapFreeM": 24, "perM": 1.5, "most": 45}},
   "forms": 16,
   "starts": ["Ombra", "Karg", "Thal", "Mor", "Vael", "Dhur", "Ogu", "Sarn", "Hel", "Bao", "Ryn", "Zhul", "Aeth", "Grom", "Ixa", "Nau"],
   "links": ["no", "va", "du", "ro", "gha", "li", "mu", "to", "ze", "ka", "ri", "ou"],

@@ -34,6 +34,8 @@
 .deck {position:absolute;left:50%;top:92px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .deck strong,.hud .deck small {display:block;background:#03131bd9;padding:7px 14px;font:570 15px/1.35 system-ui,sans-serif;color:#e4f4f1}
 .deck [data-tone=good] {color:var(--mint)}
+.ride {bottom:46px;gap:5px}
+.hud:has(~ .ride) .centre {bottom:166px}
 .touch {display:none}
 .keys {position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:16px;white-space:nowrap;font-size:12px;color:#e2efee}
 @media (max-width:1100px) {.keys {gap:9px}.card {width:220px}}
@@ -49,6 +51,8 @@
   .card strong {font-size:14px}
   .hud .card small {font-size:12px}
   .centre {bottom:268px}
+  .ride {bottom:268px}
+  .hud:has(~ .ride) .centre {bottom:390px}
   .deck {top:206px}
   .threat i {top:-110px}
 }
@@ -57,6 +61,8 @@
 @media (max-height:590px) {
   .vitals {top:auto;bottom:62px}
   .centre {bottom:74px}
+  .ride {bottom:44px}
+  .hud:has(~ .ride) .centre {bottom:160px}
   .card {top:112px;transform:none}
   .hud .card .extra {display:none}
   .threat i {top:-23vh}
@@ -65,6 +71,8 @@
   .touch {grid-template-columns:repeat(5,52px)}
   .vitals {top:112px;bottom:auto;left:12px}
   .centre {bottom:132px;width:300px}
+  .ride {bottom:132px}
+  .hud:has(~ .ride) .centre {bottom:240px}
 }
 @media (prefers-reduced-motion:no-preference) {
   .threat[data-mode=tell] i {animation:warn .24s linear infinite alternate}

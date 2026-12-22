@@ -1,3 +1,4 @@
+import type {TitanView} from './ExoTitanView';
 import {climbPose,layAgainst} from './ExoClimb';
 import * as T from 'three';
 import {PilotSeat} from './PilotSeat';
@@ -118,6 +119,23 @@ export class ExoView{
     climbPose(this.hunter,this.holds,this.cling);
   }
 
+  private mounted=false;
+  private readonly last=new T.Vector3();
+  private readonly slide=new T.Vector3();
+  /** The jump to the hide, and the leap off it, are glides and never cuts. */
+  private carried(to:T.Vector3,dt:number){
+    if(!this.mounted)this.slide.copy(this.hunter.position).sub(to).clampLength(0,6);
+    this.slide.multiplyScalar(Math.exp(-dt*8));
+    return this.last.copy(to).add(this.slide).clone();
+  }
+  /** Hands in the hide of a colossus: the chest follows it, whatever it does. */
+  private onHide({seat,out,up}:NonNullable<ReturnType<TitanView['hang']>>){
+    if(!out||!up){climbPose(this.hunter,0,.45);return;}
+    this.hunter.position.addScaledVector(out,.36).addScaledVector(up,-1.05);
+    layAgainst(this.hunter,out.clone().negate(),up);
+    climbPose(this.hunter,seat.travelled*3.4,1,(seat.brace?.8:0)+(seat.shaken?.35:0));
+  }
+
   private target(e:ExoSurface,b:StarNode,chart:ExoChart){
     const site=drillSite(e,b),line=this.aim.geometry.getAttribute('position');
     for(let i=0;i<line.count;i++){
@@ -132,9 +150,11 @@ export class ExoView{
     const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
     if(!b||!this.world.fit(dt))return;
     const {renderer}=this.world,c=this.camera,size=renderer.getSize(this.size);
-    this.world.firstPerson=!s.third;
+    // On a colossus the view always steps back.
+    const mount=e.onFoot?hunt?.wild?.titans?.seat:undefined,third=s.third||!!mount;
+    this.world.firstPerson=!third;
     c.aspect=size.x/size.y;
-    c.fov=s.third?64:72;
+    c.fov=third?64:72;
     c.updateProjectionMatrix();
     const foot=e.onFoot;
     if(e.phase==='landed'&&this.clearance>0&&this.clearance<=41){
@@ -160,17 +180,21 @@ export class ExoView{
     const at=foot&&this.terrain.passage(e,e.underground);
     if(at)pos.y+=at.floor;
     const yaw=chart?.yaw(e,e.heading)??e.heading;
-    const cameraTarget=pos.clone().add(new T.Vector3(0,h,0));
+    const hang=mount&&chart?this.life.titans.hang(hunt?.wild?.titans,e,{chart,radius:b.radius,time:f.time}):undefined;
+    if(!hang)this.life.titans.hang(undefined,e,{chart:chart!,radius:b.radius,time:f.time});
+    const feet=hang?this.carried(hang.p,dt):pos;
+    this.mounted=!!hang;
+    const cameraTarget=feet.clone().add(new T.Vector3(0,h,0));
     const downward=T.MathUtils.smoothstep(Math.log10(h+1),1.2,5);
-    const tilt=at?(at.open?.38:.13):s.third?(foot?hunt?.2:.32:.27):foot?hunt?.06:.2:.12;
+    const tilt=at?(at.open?.38:.13):third?(hang?hang.seat.limb?.12:.42:foot?hunt?.2:.32:.27):foot?hunt?.06:.2:.12;
     const pitch=T.MathUtils.clamp(e.pitch-tilt-downward*1.04,-1.47,1.3);
-    const arm=s.third?at?3.05:(foot?4.7:23)*Math.max(1,.95/c.aspect):0;
+    const arm=third?at?3.05:(hang?6.8:foot?4.7:23)*Math.max(1,.95/c.aspect):0;
     const reach=arm*Math.cos(pitch);
     c.rotation.set(pitch,-yaw,0,'YXZ');
-    if(!foot&&!s.third)c.position.copy(this.seat.eye).applyQuaternion(c.quaternion);
-    else c.position.set(-Math.sin(yaw)*reach,(foot?(s.third?1.5:1.88):2)-arm*Math.sin(pitch),
+    if(!foot&&!third)c.position.copy(this.seat.eye).applyQuaternion(c.quaternion);
+    else c.position.set(-Math.sin(yaw)*reach,(foot?(third?1.5:1.88):2)-arm*Math.sin(pitch),
       Math.cos(yaw)*reach);
-    if(foot&&s.third){
+    if(foot&&third){
       // Along a wall the view passes to the open shoulder.
       const wide=at?.64:hunt?1.55:1.13;
       if(!at&&chart){
@@ -182,9 +206,9 @@ export class ExoView{
       c.position.x+=Math.cos(yaw)*shoulder;
       c.position.z+=Math.sin(yaw)*shoulder;
     }
-    if(chart&&foot&&s.third&&this.terrain.passages.some(g=>g.distance(e)<reach+5)){
+    if(chart&&foot&&third&&this.terrain.passages.some(g=>g.distance(e)<reach+5)){
       this.world.firstPerson=!galleryCamera(c.position,e,this.terrain,yaw);
-    }else if(chart&&s.third){
+    }else if(chart&&third){
       // A wall behind the hunter brings the camera closer instead of lifting it over the edge.
       const full=c.position.clone(),near=new T.Vector3(full.x*.4,Math.max(1.9,full.y*.75),full.z*.4);
       const room=(k:number)=>c.position.lerpVectors(near,full,k).y-(chart.surface(pos.x+c.position.x,pos.z+c.position.z)-cameraTarget.y);
@@ -222,7 +246,7 @@ export class ExoView{
       renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=air.exposure;
       if(h<26000)air.sky(renderer,c,masked);
       this.craft.visible=!e.ship||rangeTo(e,e.ship,b.radius).distance<1600;
-      const seated=!foot&&!s.third;
+      const seated=!foot&&!third;
       if(this.craft.visible){
         const vehicle=e.ship??e;
         this.craft.position.copy(e.ship&&chart?chart.position(e.ship):cameraTarget);
@@ -231,18 +255,19 @@ export class ExoView{
         const config=landingConfiguration(h),power=flying?.56:0;
         setShipFlying(this.craft,flying,foot,true,config,f.time*5);
         this.seat.update(seated,seated,c.aspect,power,0,0);
-        this.instruments.update({time:f.time,heading:e.heading,pitch,agl:h,altitude:h,third:s.third,onFoot:foot},
+        this.instruments.update({time:f.time,heading:e.heading,pitch,agl:h,altitude:h,third:third,onFoot:foot},
           c.aspect,power,config.gear,0);
       }
-      if(flying&&s.third)this.drive.update({time:f.time,ship:{model:this.craft,thrust:.56},dust:pos});
+      if(flying&&third)this.drive.update({time:f.time,ship:{model:this.craft,thrust:.56},dust:pos});
       else this.drive.hide();
       this.galleries.update(e,chart,pos);
       this.hunter.visible=foot&&!this.world.firstPerson;
       if(this.hunter.visible){
-        this.hunter.position.copy(pos);this.hunter.rotation.set(0,-yaw,0);
+        this.hunter.position.copy(feet);this.hunter.rotation.set(0,-yaw,0);
       }
       this.combat.veil(this.hunter,f.time,e.motion>.05,!!session?.hunt.cloaked);
-      if(chart&&this.hunter.visible)this.onWall(e,chart,at?undefined:wallAt(e,this.terrain),dt);
+      if(hang)this.onHide(hang);
+      else if(chart&&this.hunter.visible)this.onWall(e,chart,at?undefined:wallAt(e,this.terrain),dt);
       // A real shadow replaces the soft disc wherever the tier casts one.
       const cast=air.key.castShadow&&!at&&!masked&&h<220;
       this.shadow.visible=h<48&&!cast&&(!foot||!this.world.firstPerson);
@@ -263,7 +288,7 @@ export class ExoView{
       if(chart&&hunt?.veins)this.veins.update(hunt.veins,chart,vision);
       if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt,fall:weather.fall,wet:weather.wet},{system:f.systemId,body:b.id},hunt?.wild);
       else this.life.root.visible=false;
-      if(session&&chart)this.combat.update(e,hunt!,c,{dt,time:f.time,first:this.world.firstPerson,yaw,feet:pos,
+      if(session&&chart)this.combat.update(e,hunt!,c,{dt,time:f.time,first:this.world.firstPerson,yaw,feet,
         hunter:this.hunter,places:this.life.places,decoy:session.hunt.decoy?chart.position(session.hunt.decoy):undefined});
       else{this.combat.root.visible=false;this.combat.flash.intensity=0;}
       // Blades, bolt and blood are hidden on arrival. Build their shaders now, not at the first shot.

@@ -43,8 +43,10 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
     tunnel.site.sections===MAX_SECTIONS?'Longueur maximale · Suivez les flèches cyan pour sortir':
     'B à moins de 3 m pour prolonger · Flèches cyan vers la sortie':
     'B · Ouvrir une galerie à 3 m G · Forer à 5 m';
+  const boards=!ship||ship.distance<=BOARD_RANGE;
   const hunting=!!hunt&&onFoot&&!tunnel,reading=!!ruins?.text||!!camp?.talk,facing=!!ruins?.stela&&onFoot&&!tunnel&&!hunt?.trophy,
-    busy=reading||hunting&&(hunt.threats.length>0||!!hunt.sight||!!hunt.trophy)||hunting&&!!(wild?.snare||wild?.gather||wild?.held||wild?.titan?.near);
+    busy=reading||hunting&&(hunt.threats.length>0||!!hunt.sight||!!hunt.trophy)||hunting&&!!(wild?.snare||wild?.gather||wild?.held||wild?.titan?.near||wild?.titan?.ride);
+  const mount=hunting&&!!wild?.titan?.grab&&!boards&&!hunt.trophy&&!wild.gather,riding=!!wild?.titan?.ride;
   const vein=!facing&&!tunnel&&!hunt?.trophy&&!wild?.gather?gear?.vein:null;
   // A calm animal in the axis must not hide the fire at hand.
   const outside=onFoot&&!tunnel&&!reading&&!hunt?.threats.length&&!hunt?.trophy&&!facing&&!vein&&!wild?.gather&&!!fires;
@@ -53,7 +55,6 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
   // Nobody drills next to a fire: its own gestures take the row.
   const halt=outside&&!!(camp?.host||camp?.home||camp?.fold);
   const sky=exoWeather(b,e,f.time);
-  const boards=!ship||ship.distance<=BOARD_RANGE;
   const action=(a:ExoAction,key:string,name:string,active=false,disabled=false)=>
     <button className={active?base.primary:undefined} data-exo-action={a} disabled={disabled}
       onClick={event=>{act(a);event.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
@@ -97,7 +98,8 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
     </div>
     <div className={base.actions+' '+(hunting?css.hunting:'')}>
       {facing&&stela&&!reading&&<button className={base.primary} data-exo-action="read" onClick={event=>{stela();event.currentTarget.blur();}}><kbd>E</kbd>{ruins.stela!.read?'Relire la stèle':'Lire la stèle'}</button>}
-      {vein&&harvest&&<button className={base.primary} data-exo-action="harvest" aria-disabled={!vein.room||undefined} onClick={event=>{harvest();event.currentTarget.blur();}}>
+      {mount&&action('interact','E','Grimper',true)}
+      {vein&&harvest&&!mount&&<button className={base.primary} data-exo-action="harvest" aria-disabled={!vein.room||undefined} onClick={event=>{harvest();event.currentTarget.blur();}}>
         <kbd>E</kbd>{vein.room?'Extraire · '+vein.name+' +'+vein.amount:'Paquetage plein'}</button>}
       {outside&&(camp?.host||camp?.home)&&<button className={base.primary} data-exo-action={camp.host?'talk':'rest'} onClick={event=>{fires.fire();event.currentTarget.blur();}}>
         <kbd>E</kbd>{camp.host?'S’asseoir avec '+camp.host.name:'Veiller au feu · '+camp.rest}</button>}
@@ -105,10 +107,10 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
       {onFoot&&!busy&&(tunnel?blocked:!ruins?.here&&!halt)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,remaining>GALLERY_REACH)}
       {onFoot&&!busy&&!blocked&&(tunnel||!ruins?.here&&!halt)&&action('bore','B',tunnel?'Prolonger':'Percer une galerie',!hunting,
         remaining>GALLERY_REACH||tunnel?.site.sections===MAX_SECTIONS)}
-      {!tunnel&&!vein&&!(outside&&(camp?.host||camp?.home))&&(!hunting||boards&&!hunt.trophy&&!wild?.gather)&&(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
+      {!tunnel&&!vein&&!mount&&!riding&&!(outside&&(camp?.host||camp?.home))&&(!hunting||boards&&!hunt.trophy&&!wild?.gather)&&(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
         ship?ship.distance>BOARD_RANGE:e.altitude>LAND_HEIGHT)}
       {!onFoot&&action('land','N',assist?'Pilotage libre':'Rejoindre l’orbite')}
-      <button onClick={event=>{view();event.currentTarget.blur();}}><kbd>V</kbd>{s.third?'Vue interne':'Vue arrière'}</button>
+      {!riding&&<button onClick={event=>{view();event.currentTarget.blur();}}><kbd>V</kbd>{s.third?'Vue interne':'Vue arrière'}</button>}
     </div>
     {!hunting&&<div className={base.instructions}>ZQSD · Déplacement Maj · Accélérer {!onFoot&&'Espace / C · Monter / Descendre'}</div>}
     {pad}

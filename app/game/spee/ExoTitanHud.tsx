@@ -16,16 +16,33 @@ export function TitanBearing({titan:t}:{titan:TitanReadout}){
 }
 /** What the mask says of the giant ahead: its knots, then the time left while it lies down. */
 export function TitanCard({titan:t}:{titan:TitanReadout}){
-  const down=t.mode==='down',fighting=t.mode!=='calm'&&t.mode!=='warn',flies=!t.knots.length;
-  return <div className={css.card} data-known={t.known} data-titan={t.mode} data-titan-distance={t.distance.toFixed(1)} data-titan-knots={t.knots.filter(k=>k>0).length} data-titan-core={t.core.toFixed(2)}>
+  const r=t.ride,down=t.mode==='down',fighting=t.mode!=='calm'&&t.mode!=='warn',flies=!t.knots.length;
+  return <div className={css.card} data-known={t.known} data-titan={t.mode} data-titan-distance={t.distance.toFixed(1)} data-titan-knots={t.knots.filter(k=>k>0).length} data-titan-core={t.core.toFixed(2)} data-titan-master={r?.master.toFixed(2)}>
     <div><strong>{t.known||fighting?t.name:'Colosse inconnu'}</strong><span>{Math.round(t.distance)} m</span></div>
     <small className={css.extra}>{t.label} · {t.tall} m {flies?'d’altitude':'de haut'}</small>
-    {!flies&&!down&&<div aria-label={'Nœuds intacts : '+t.knots.filter(k=>k>0).length} style={{justifyContent:'flex-start'}}>{t.knots.map((k,i)=>
+    {r&&!down&&<><small>Nœud de la nuque</small><i className={css.wound} style={{'--fill':percent(r.master)+'%'} as CSSProperties}/></>}
+    {!flies&&!down&&!r&&<div aria-label={'Nœuds intacts : '+t.knots.filter(k=>k>0).length} style={{justifyContent:'flex-start'}}>{t.knots.map((k,i)=>
       <i key={i} className={css.wound} style={{'--fill':percent(k)+'%',flex:1} as CSSProperties}/>)}</div>}
     {down?<><i className={css.wound} style={{'--fill':percent(t.core)+'%'} as CSSProperties}/><small data-worthy>À terre · {Math.max(0,Math.ceil(t.left))} s pour l’achever</small></>:
-      <small data-worthy={fighting||undefined}>{signs[t.mode]??t.note}</small>}
-    {!flies&&!down&&fighting&&<small className={css.extra}>Rompez les nœuds lumineux des membres</small>}
+      <small data-worthy={fighting||undefined}>{r?r.warn?'Il se débat':'Vous êtes sur lui':signs[t.mode]??t.note}</small>}
+    {!flies&&!down&&!r&&fighting&&<small className={css.extra}>Rompez les nœuds lumineux des membres</small>}
     {!fighting&&!t.known&&<small data-titan-watch={t.watch.toFixed(2)}>{t.watch?'Observation '+percent(t.watch)+' %':'Immobile, observez-le pour l’inscrire'}</small>}
+  </div>;
+}
+/** Hands on the hide: what holds, what to do, where the knot is. */
+export function RidePanel({titan:t,hold}:{titan:TitanReadout;hold:(down:boolean)=>void}){
+  const r=t.ride;
+  if(!r)return null;
+  const down=t.mode==='down';
+  return <div className={css.centre+' '+css.ride} data-titan-ride={r.limb?'limb':'back'} data-titan-grip={r.grip.toFixed(2)} data-titan-spot={Number.isFinite(r.spot)?r.spot.toFixed(1):undefined} data-titan-reach={r.reach||undefined} data-titan-way={r.turn.toFixed(2)}>
+    <div className={css.meter} data-low={r.grip<.3||undefined} style={{width:230}}><span>Prise</span>
+      <i role="meter" aria-label="Prise" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(r.grip)} style={{'--fill':percent(r.grip)+'%'} as CSSProperties}/><b>{percent(r.grip)}</b></div>
+    <button className={css.take} data-titan-brace aria-label="Maintenir pour s’agripper"
+      onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);hold(true);}}
+      onPointerUp={()=>hold(false)} onPointerCancel={()=>hold(false)} onLostPointerCapture={()=>hold(false)}
+      style={{'--fill':(r.brace?100:0)+'%'} as CSSProperties}><kbd>E</kbd>{r.warn?'Il se débat · Maintenir':r.brace?'Agrippé':'Maintenir · S’agripper'}</button>
+    <small>{r.limb?'Avancez pour grimper jusqu’au dos':down||r.reach?<><kbd>F</kbd>{down?'Lames · Il est à terre':'Lames · Nœud à portée'}</>:
+      <><b aria-hidden="true" style={{display:'inline-block',marginRight:7,transform:'rotate('+r.turn+'rad)'}}>↑</b>Nœud de la nuque · {Math.round(r.spot)} m</>}</small>
   </div>;
 }
 export function TitanWarning({titan:t}:{titan:TitanReadout}){return t.warning?<div className={css.centre}><small>{t.warning}</small></div>:null;}

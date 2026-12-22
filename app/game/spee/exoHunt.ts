@@ -37,6 +37,8 @@ export type ExoHuntInput = {
   harm?: readonly {id: string; damage: number}[];
   /** What the weather lets through. Absent, the air is calm and clear. */
   air?: SenseAir;
+  /** High on a colossus: nothing on the ground sees or reaches the hunter. */
+  perched?: boolean;
 };
 /** A call left on the ground. It speaks to the ears only, and brings no honour. */
 export type ExoDecoy = ExoPoint & {from: number; until: number; drawn: Record<string, true>};
@@ -184,6 +186,7 @@ function reveal(frame: Frame) {
 
 function detect(frame: Frame, target: Target) {
   const {e, terrain, input, hunt, noise, air} = frame;
+  if (input.perched) return false;
   const {distance, bearing} = rangeTo(e, target.a, terrain.radius);
   const wind = input.wind === undefined ? 0 : sense.windM * air.scent * Math.max(0, Math.cos(input.wind - bearing));
   const sound = air.sound * Math.max(noise, e.alert > 0 ? sense.drillM : 0, e.motion * sense.footstepFactor * (input.gear?.steps ?? 1));
@@ -317,7 +320,7 @@ function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alp
   if (actor.mode !== 'charge') return;
   const moved = move(frame, target, actor.axis, p.chargeMps);
   if (moved) actor.axis = a.heading; // parallel transport, no homing
-  const reached = rangeTo(a, e, terrain.radius).distance <= p.reachM &&
+  const reached = !frame.input.perched && rangeTo(a, e, terrain.radius).distance <= p.reachM &&
     Math.abs(terrain.sample(a) - e.floor) <= p.reachM;
   if (!reached && moved && tick + 1 < actor.until) return;
   if (reached && tick >= hunt.dodgeUntil) {

@@ -3,7 +3,7 @@ import {exoHuntBody} from './exoBestiary';
 import {lineage,type Snare} from './exoLineages';
 import {naturalistTuning,type NaturalistRegister} from './exoNaturalist';
 import type {WildReadout} from './exoWildSession';
-import {TitanBearing,TitanCard,TitanWarning} from './ExoTitanHud';
+import {RidePanel,TitanBearing,TitanCard,TitanWarning} from './ExoTitanHud';
 import camp from './ExoCamp.module.css';
 import css from './ExoHunt.module.css';
 
@@ -21,16 +21,16 @@ export function HamletBearing({wild:{hamlet:h,titan}}:{wild:WildReadout}){
 export function WildPanel({wild:w,hold,quiet}:{wild:WildReadout;hold:(down:boolean)=>void;quiet:boolean}){
   const {snare:t,gather:g}=w;
   return <>
-    {t&&quiet&&<div className={css.card} data-known={t.known} data-snare={t.mode} data-snare-distance={t.distance.toFixed(1)} data-snare-hp={t.hp.toFixed(2)}>
+    {t&&quiet&&!w.titan?.ride&&<div className={css.card} data-known={t.known} data-snare={t.mode} data-snare-distance={t.distance.toFixed(1)} data-snare-hp={t.hp.toFixed(2)}>
       <div><strong>{t.name}</strong><span>{Math.round(t.distance)} m</span></div>
       {t.hp<1&&<i className={css.wound} style={{'--fill':percent(t.hp)+'%'} as CSSProperties}/>}
       <small data-worthy={t.mode==='tell'||undefined}>{signs[t.mode]??t.label}</small>
       <small className={css.extra}>{t.habit}</small>
       {t.mode==='still'&&<small>Elle sent les pas · Immobile, elle vous oublie</small>}
     </div>}
-    {w.titan?.near&&quiet&&!t&&<TitanCard titan={w.titan}/>}
-    {w.titan&&!w.held&&!g&&!w.warning&&<TitanWarning titan={w.titan}/>}
-    {(w.held||g||w.warning)&&<div className={css.centre} data-snare-held={w.held||undefined}>
+    {w.titan&&(w.titan.near||w.titan.ride)&&quiet&&(!t||w.titan.ride)&&<TitanCard titan={w.titan}/>}
+    {w.titan?.ride?<RidePanel titan={w.titan} hold={hold}/>:w.titan&&!w.held&&!g&&!w.warning&&<TitanWarning titan={w.titan}/>}
+    {!w.titan?.ride&&(w.held||g||w.warning)&&<div className={css.centre} data-snare-held={w.held||undefined}>
       {w.held&&<strong role="alert" data-tone="warn"><kbd>F</kbd> Trancher la prise</strong>}
       {g&&<button className={css.take} data-snare-gather aria-label={'Maintenir pour cueillir '+g.name}
         onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);hold(true);}}

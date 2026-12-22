@@ -10,18 +10,20 @@ import {rangeTo, travel, wrap, type ExoPoint, type ExoTerrain} from './exoTerrai
  * A colossus falls by its nerve knots, never by a hail of blows. Its mark is not a skull: no honour comes from here. */
 export const TITAN_KEY = 'spee.exo.colossi';
 export const titanTuning = data;
-const {clock, place, watch, temper, fight, attacks} = data;
+const {clock, place, watch, temper, fight, attacks, ride} = data;
 export type TitanAttack = keyof typeof attacks;
 export type TitanMode = 'calm' | 'warn' | 'hunt' | 'tell' | 'strike' | 'recover' | 'down' | 'dead';
 export type TitanSite = ExoPoint & {id: string; lineage: string; size: number; seed: number; roam: number; aloft: number};
 export type TitanState = {
   site: TitanSite; at: ExoPoint; heading: number; stride: number; walk: number; mode: TitanMode; since: number; until: number;
   /** What is left in each nerve knot, then in the heart once it lies down. */
-  knots: number[]; core: number; attack: TitanAttack; blows: number; goal: ExoPoint | null; landed: boolean;
+  knots: number[]; core: number;
+  /** The master knot behind the neck: only a rider reaches it. */
+  master: number; attack: TitanAttack; blows: number; goal: ExoPoint | null; landed: boolean;
   /** Ticks spent in its sight, and the last tick it knew where the hunter was. */
   patience: number; sensed: number; hurt: number; angry: boolean; marked: boolean;
 };
-export type TitanCue = {type: 'step' | 'warn' | 'rage' | 'tell' | 'impact' | 'knot' | 'glance' | 'wound' | 'down' | 'rise' | 'fall' | 'lost' | 'reached'; id: string};
+export type TitanCue = {type: 'step' | 'warn' | 'rage' | 'tell' | 'impact' | 'knot' | 'glance' | 'wound' | 'down' | 'rise' | 'fall' | 'lost' | 'reached' | 'shake' | 'stab'; id: string};
 export type Titans = {tick: number; units: number; awake: Record<string, TitanState>; watching: {id: string; ticks: number} | null; taking: {id: string; ticks: number} | null};
 export const newTitans = (): Titans => ({tick: 0, units: 0, awake: {}, watching: null, taking: null});
 export type Fallen = {id: string; lineage: string; jd: number; marked: boolean};
@@ -59,7 +61,7 @@ export function titansNear(r: TitanRegister, w: ExoWorld, p: ExoPoint, reach: nu
 export function wakeTitan(site: TitanSite, radius: number): TitanState {
   const l = titanOf(site), b = titanBuild(l), turn = site.seed * 2 * Math.PI - Math.PI, at = site.roam ? travel(site, turn, site.roam, radius) : site;
   return {site, at: {lat: at.lat, lon: at.lon}, heading: wrap(turn + Math.PI / 2), stride: site.seed * 9, walk: site.roam ? 1 : 0, mode: 'calm', since: 0, until: 0,
-    knots: b.nodes.map(() => fight.nodeHp), core: fight.coreHp, attack: 'stomp', blows: 0, goal: null, landed: false, patience: 0, sensed: -1e6, hurt: -99, angry: false, marked: false};
+    knots: b.nodes.map(() => fight.nodeHp), core: fight.coreHp, master: ride.masterHp, attack: 'stomp', blows: 0, goal: null, landed: false, patience: 0, sensed: -1e6, hurt: -99, angry: false, marked: false};
 }
 /** A point of the body, in metres on the ground: x to its right, z behind it. */
 export const onTitan = (s: TitanState, x: number, z: number, radius: number) => travel(s.at, wrap(s.heading + Math.atan2(x, -z)), Math.hypot(x, z) * s.site.size, radius);
@@ -74,6 +76,8 @@ export const girth = (s: TitanState) => titanBuild(titanOf(s.site)).radius * s.s
 export type TitanStep = {
   at: ExoPoint & {heading: number; pitch: number}; still: boolean; dodging: boolean; veiled: boolean; sight: number; sites: readonly TitanSite[]; radius: number;
   strike?: 'blade' | 'plasma'; reachM: number; arc: number; damage: number; holding: boolean;
+  /** Who carries the hunter, and what the blade reaches from there. */
+  rider?: {id: string; spot: boolean; knot: number};
 };
 type Blow = {type: TitanCue['type']; state: TitanState};
 function struck(list: TitanState[], now: TitanStep, tick: number): Blow | undefined {
@@ -83,6 +87,18 @@ function struck(list: TitanState[], now: TitanStep, tick: number): Blow | undefi
       // The ground rises and falls between them: height is judged loosely.
       (now.strike === 'blade' || Math.abs(pitch - at.pitch) <= now.arc + Math.atan2(wide + 2.4, Math.max(2, r.distance))) ? r.distance : Infinity;
   };
+  if (now.rider) {
+    // From its back the blade bites: the master knot first, the heart once it lies down.
+    const state = list.find(s => s.site.id === now.rider!.id);
+    if (!state || state.mode === 'dead') return;
+    if (now.strike !== 'blade') return;
+    state.hurt = tick; anger(state, tick);
+    if (state.mode === 'down') { state.core = Math.max(0, state.core - now.damage * ride.coreFactor); return {type: 'wound', state}; }
+    if (now.rider.knot >= 0) { const {knot} = now.rider; state.knots[knot] = Math.max(0, state.knots[knot] - now.damage); return {type: state.knots[knot] ? 'wound' : 'knot', state}; }
+    if (!now.rider.spot) return {type: 'glance', state};
+    state.master = Math.max(0, state.master - now.damage);
+    return {type: 'stab', state};
+  }
   let best: {state: TitanState; knot: number; distance: number} | undefined;
   for (const state of list) if (state.mode !== 'dead' && state.mode !== 'down') state.knots.forEach((hp, knot) => {
     const distance = hp > 0 ? aimed(knotAt(state, knot, radius), fight.nodeM) : Infinity;
@@ -116,6 +132,8 @@ export function stepTitans(old: Titans, seconds: number, now: TitanStep) {
     const {state: s, type} = blow; say(type, s);
     const go = (mode: TitanMode, ticks: number) => { s.mode = mode; s.since = next.tick; s.until = next.tick + ticks; s.goal = null; };
     if (type === 'knot') { if (s.knots.every(k => !k)) { go('down', fight.downTicks); say('down', s); } else if (s.mode !== 'strike') go('recover', fight.flinchTicks); }
+    else if (type === 'stab' && !s.master) { go('down', fight.downTicks); say('down', s); }
+    else if (type === 'stab' || type === 'glance' && now.rider) { if (s.mode === 'calm' || s.mode === 'warn') { go('hunt', 0); say('rage', s); } }
     else if (type === 'wound') { if (s.mode === 'down' && !s.core) { go('dead', 0); say('fall', s); } else if (s.mode === 'calm' || s.mode === 'warn') { go('hunt', 0); say('rage', s); } }
   }
   for (let n = 0; n < steps; n++) { next.tick++; for (const s of list) advance(s, next.tick, now, say, harm); }
@@ -136,8 +154,21 @@ function advance(s: TitanState, tick: number, now: TitanStep, say: (type: TitanC
     s.stride += pace / clock.hz / Math.max(.6, l.gait === 'walk' ? swing * Math.max(.3, s.walk) * tall : 2.6 * size);
     if (distance < 170 && b.limbs.some(m => Math.floor((s.stride + m.phase - Math.PI / 2) / (2 * Math.PI)) !== Math.floor((old + m.phase - Math.PI / 2) / (2 * Math.PI)))) say('step', s);
   };
-  const seen = !now.veiled && !s.site.aloft && distance - wide * .6 <= Math.max(temper[l.temper].noticeM, s.angry ? 90 : 0) * now.sight;
+  const ridden = now.rider?.id === s.site.id;
+  const seen = !ridden && !now.veiled && !s.site.aloft && distance - wide * .6 <= Math.max(temper[l.temper].noticeM, s.angry ? 90 : 0) * now.sight;
   if (seen && s.angry) s.sensed = tick;
+  if (ridden && (s.mode === 'calm' || s.mode === 'warn')) {
+    // A gentle one bears its rider like a bird. The others do not.
+    if (l.temper !== 'doux' || s.angry) { anger(s, tick); go('hunt', 0); say('rage', s); }
+    else s.patience = 0;
+  }
+  if (ridden && s.mode === 'hunt') {
+    s.sensed = tick;
+    if (tick - s.since >= ride.restTicks) { s.attack = 'shake'; s.blows++; s.landed = true; s.goal = null; go('tell', attacks.shake.tell); say('tell', s); return; }
+    const home = rangeTo(s.at, s.site, radius);
+    if (l.gait === 'still') ease(0); else move(home.distance > s.site.roam + fight.leashM * .5 ? home.bearing : s.heading + .5 * Math.sin(tick * .013 + s.site.seed * 9), fight.mps * .8, fight.turn);
+    return;
+  }
   if (s.mode === 'calm' || s.mode === 'warn') {
     s.patience = seen ? s.patience + 1 : Math.max(0, s.patience - 1);
     const {noticeM, patience} = temper[l.temper];
@@ -162,22 +193,22 @@ function advance(s: TitanState, tick: number, now: TitanStep, say: (type: TitanC
     else move(bearing, fight.mps, fight.turn);
   } else if (s.mode === 'tell') {
     ease(0);
-    s.heading = wrap(s.heading + Math.sign(wrap(bearing - s.heading)) * Math.min(fight.turn * .8, Math.abs(wrap(bearing - s.heading))));
+    if (s.attack !== 'shake') s.heading = wrap(s.heading + Math.sign(wrap(bearing - s.heading)) * Math.min(fight.turn * .8, Math.abs(wrap(bearing - s.heading))));
     // It aims while it rears, then commits: that is the moment to leave the ring.
-    if (tick - s.since < attacks[s.attack].tell * .45 && !now.veiled) s.goal = {lat: now.at.lat, lon: now.at.lon};
-    if (tick >= s.until) go('strike', attacks[s.attack].strike);
+    if (tick - s.since < attacks[s.attack].tell * .45 && !now.veiled && s.attack !== 'shake') s.goal = {lat: now.at.lat, lon: now.at.lon};
+    if (tick >= s.until) { go('strike', attacks[s.attack].strike); if (s.attack === 'shake') say('shake', s); }
   } else if (s.mode === 'strike') {
     const a = attacks[s.attack], hit = s.attack === 'hurl' ? tick >= s.until : tick - s.since >= a.strike * .5;
     if (hit && !s.landed) {
       s.landed = true; say('impact', s);
       const caught = s.attack === 'sweep' ? distance <= sweepReach(s) : rangeTo(s.goal!, now.at, radius).distance <= a.splash;
-      if (caught && !now.dodging) { harm.push({id: s.site.id, damage: a.damage}); say('reached', s); }
+      if (caught && !now.dodging && !ridden) { harm.push({id: s.site.id, damage: a.damage}); say('reached', s); }
     }
     if (tick >= s.until) { s.goal = null; go('recover', a.recover); }
   } else if (s.mode === 'recover') { ease(0); if (tick >= s.until) go(s.angry ? 'hunt' : 'calm', 0); }
   else if (tick >= s.until) {
     // Left alone on the ground, it rises again with half of its knots healed.
-    s.knots = s.knots.map((_, i) => i % 2 ? 0 : fight.nodeHp * .6); s.core = Math.max(s.core, fight.coreHp * .6); s.sensed = tick; go('hunt', 0); say('rise', s);
+    s.knots = s.knots.map((_, i) => i % 2 ? 0 : fight.nodeHp * .6); s.core = Math.max(s.core, fight.coreHp * .6); s.master = ride.masterHp * .6; s.sensed = tick; go('hunt', 0); say('rise', s);
   } else ease(0);
 }
 export const sweepReach = (s: TitanState) => girth(s) + 6;

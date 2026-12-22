@@ -106,9 +106,17 @@ function along(l: Titan, m: Limb, y: number): V {
 }
 
 const rock = new T.Color('#6f675c');
+/** Line of a limb from its sole to the trunk: what a climber follows. */
+export const limbLine = (l: Titan, m: Limb): V[] => {
+  const bow = l.plan === 'bastion' || l.plan === 'recif' || l.plan === 'brumes', line = new T.CatmullRomCurve3((bow ? arc(l, m) : [m.at, m.sole]).map(p => new T.Vector3(...p)), false, 'centripetal');
+  return Array.from({length: 25}, (_, i) => { const p = bow ? line.getPoint(1 - i / 24) : new T.Vector3(...m.sole).lerp(new T.Vector3(...m.at), i / 24); return [p.x, p.y, p.z]; });
+};
+
 class Builder extends Sculptor {
-  constructor(readonly l: Titan, detail: number) { super(l, detail); }
+  /** `bare`: the hide alone, without its woods, its crystals or its knots. */
+  constructor(readonly l: Titan, detail: number, readonly bare = false) { super(l, detail); }
   knots(b: TitanBuild) {
+    if (this.bare) return;
     for (const {at, r, limb} of b.nodes) {
       const m = b.limbs[limb], rig: Rig | undefined = m && {kind: RIG.leg, at: m.at, phase: m.phase, power: m.power, weight: () => .8};
       const live = new T.Color(this.l.hues[2]).lerp(new T.Color('#ffb060'), .35);
@@ -144,6 +152,7 @@ class Builder extends Sculptor {
 
   /** What grew on it for centuries. Points are places on the back with their outward direction. */
   crown(spots: {p: V; n: V; k: number}[]) {
+    if (this.bare) return;
     const {m, l, bone, crest, skin} = this, leaf = new T.Color(l.hues[1]).lerp(new T.Color('#4d6a34'), .55), bark = mixed('#4b3b2c', l.hues[0], .3), glow = new T.Color(l.hues[2]);
     spots.forEach(({p, n, k}, i) => {
       const r = (s: number) => (i * .618 + s * .377) % 1, up = (d: number, x = 0, z = 0): V => [p[0] + n[0] * d + x, p[1] + n[1] * d, p[2] + n[2] * d + z];
@@ -333,8 +342,8 @@ function sail(s: Builder) {
   s.crown(s.spine(f, l.ornament === 7 ? 5 : 11, 1.1, .4));
 }
 
-export function titanBody(l: Titan, detail = 1) {
-  const s = new Builder(l, detail), b = titanBuild(l), f = frameOf(l);
+export function titanBody(l: Titan, detail = 1, bare = false) {
+  const s = new Builder(l, detail, bare), b = titanBuild(l), f = frameOf(l);
   ({serpent: () => coils(s), abime: () => maw(s), brumes: () => strider(s, b), bastion: () => fortress(s, b), recif: () => reef(s, b), cloche: () => drift(s), voilure: () => sail(s), ossuaire: () => arches(s, f, b)} as Record<string, () => void>)[l.plan]?.();
   if (['longcou', 'montagne', 'poing', 'defenses', 'belier'].includes(l.plan)) quadruped(s, f, b);
   s.knots(b);

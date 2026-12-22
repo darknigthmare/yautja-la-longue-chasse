@@ -691,6 +691,41 @@ const scenes={
     await page.waitForFunction(()=>document.querySelector('[data-titan]')?.dataset.titan==='recover');await g.shot('144-'+plan+'-impact');
     await g.context.close();
   },
+  /** Up a limb, along the back, held through each thrash as a player would, then blades in the master knot. */
+  async monture(){
+    const plan=process.env.SPEE_QA_TITAN||'belier',g=await open('monture',{size:[720,450]}),{page}=g,end=Date.now()+95000;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'jungle',sun:.5,cover:.35,titan:plan},titan:{plan,grab:true,distance:9},third:true,quality:'eco',animals:[],hunt:{health:100}});
+    await page.locator('[data-exo-action=interact]').filter({hasText:'Grimper'}).waitFor();await g.key('e');await page.locator('[data-titan-ride]').waitFor();
+    const down=new Set(),hold=async(k,on)=>{if(on!==down.has(k)){await page.keyboard[on?'down':'up'](k);down[on?'add':'delete'](k);}},shown=new Set();
+    const shot=async n=>{if(!shown.has(n)){shown.add(n);await g.shot('15'+shown.size+'-'+plan+'-'+n);}};
+    let struck=0,seen={};
+    while(Date.now()<end&&seen.mode!=='down'){
+      seen=await page.evaluate(()=>{const r=document.querySelector('[data-titan-ride]')?.dataset,t=document.querySelector('[data-titan]')?.dataset;return {on:r?.titanRide,grip:+r?.titanGrip,reach:!!r?.titanReach,way:+r?.titanWay,mode:t?.titan,master:+t?.titanMaster};});
+      if(!seen.on)break;
+      const wild=seen.mode==='tell'||seen.mode==='strike';
+      await hold('e',wild);
+      // Towards the arrow, as a player steers.
+      const go=!wild&&!seen.reach,back=seen.on==='back';
+      await hold('w',go&&(!back||Math.cos(seen.way)>.38));await hold('s',go&&back&&Math.cos(seen.way)<-.38);
+      await hold('d',go&&back&&Math.sin(seen.way)>.38);await hold('a',go&&back&&Math.sin(seen.way)<-.38);
+      if(seen.mode==='strike')await shot('se-debat');
+      else if(seen.on==='limb')await shot('membre');else if(!seen.reach)await shot('dos');
+      else{await shot('nuque');if(!wild){await g.key('f');struck++;}}
+      await g.pause(120);
+    }
+    if(seen.mode==='down')await shot('a-terre');
+    report.monture={...seen,struck,vues:[...shown]};
+    assert.ok(seen.on,'la prise a lâché');assert.equal(seen.mode,'down','les lames l’ont couché');
+    await g.context.close();
+  },
+  async monturetactile(){
+    const g=await open('monturetactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
+    await g.start({...home,sky:{biome:'jungle',sun:.5,cover:.2,titan:'belier'},titan:{plan:'belier',grab:true,distance:9},quality:'eco',animals:[],hunt:{health:62}});
+    await page.locator('[data-exo-action=interact]').filter({hasText:'Grimper'}).tap();await page.locator('[data-titan-ride]').waitFor();await g.pause(600);await g.shot('154-monture-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
   async colossetactile(){
     const g=await open('colossetactile',{size:[390,844],touch:true}),{page}=g;
     page.setDefaultTimeout(90000);

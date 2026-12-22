@@ -83,7 +83,7 @@ function nearest(point:GeoPoint) {
 const wildSound=({type,id}:SnareCue):ExoHuntEvent[]=>type==='tell'?[{type:'tell',id,tick:0}]:type==='strike'?[{type:'charge',id,tick:0}]:
   type==='wound'?[{type:'wound',id,weapon:'blade',hp:1,damage:1,weak:false,tick:0}]:[];
 const titanSound=({type,id}:TitanCue):ExoHuntEvent[]=>type==='tell'||type==='warn'?[{type:'tell',id,tick:0}]:type==='rage'||type==='rise'?[{type:'charge',id,tick:0}]:
-  type==='wound'||type==='knot'?[{type:'wound',id,weapon:'blade',hp:1,damage:1,weak:type==='knot',tick:0}]:[];
+  type==='shake'?[{type:'charge',id,tick:0}]:type==='wound'||type==='knot'||type==='stab'?[{type:'wound',id,weapon:'blade',hp:1,damage:1,weak:type==='knot'||type==='stab',tick:0}]:[];
 const keptAtOnce=(e:ExoHuntEvent)=>e.type==='trophy'||e.type==='defeat'||e.type==='core'||e.type==='fall'||e.type==='scan'&&e.bonus>0;
 
 export type Frame = ReturnType<Expedition['snapshot']>;
@@ -180,10 +180,17 @@ export class Expedition {
     const log=this.bridge;
     if(!log||this.directory||log.interior||!log.interstellar)return;
     const e=log.exo;
+    // Neither drill nor hatch from the back of a colossus.
+    if(this.titans.aloft||action==='interact'&&this.climbOn(log))return;
     if(action==='interact'&&e&&!e.onFoot&&e.phase!=='landed'&&e.altitude<=LAND_HEIGHT&&(this.camps.under(log,missionJD(this.state))||this.wild.under(log,missionJD(this.state))||this.titans.under(log)||landmarkUnder(exoWorldOf(log)!,e)))
       log.interstellar.warning=(this.camps.under(log,missionJD(this.state))?'Un feu brûle':'Un obstacle se dresse')+' sous la zone de pose. Décalez la navette.';
     else exoCommand(log,action);
     this.refresh();void this.save();
+  }
+  /** Key, pad and button all take the same hold. */
+  private climbOn(log:SpaceLog){
+    if(!log.exo?.onFoot||this.boards(log)||!this.titans.mount(log))return false;
+    this.sound.toggled(true);this.refresh();return true;
   }
   /** Trophies, catalogue and honour. Reading them suspends the hunt. */
   huntBook(){
@@ -201,11 +208,13 @@ export class Expedition {
       this.refresh();return;
     }
     if(action==='camp'){
+      if(this.titans.aloft)return;
       const jd=missionJD(this.state);
       this.camped(this.camps.pitch(log,jd,this.hunting.hunted(log)));return;
     }
     if(action==='veil')this.hunting.toggleVeil();
     else if(action==='thermal'){this.hunting.cycleVision();this.sound.toggled(this.hunting.vision!=='bare');}
+    else if(this.titans.aloft&&action!=='blade'){if(action==='dodge'&&this.titans.leap(log))this.sound.toggled(false);}
     else this.hunting.act(action);
   }
   private get deeds(){return {hunt:this.hunting.hunt.save,ruins:this.ruins.register};}
@@ -247,7 +256,7 @@ export class Expedition {
   }
   /** Plants that hunt and settled peoples, on the clock of the hunt. */
   private roots(log:SpaceLog,jd:number,dt:number){
-    const h=this.hunting,turn=this.wild.step(log,jd,dt,{events:h.turn,dodging:h.dodging,quiet:h.gear?.steps??1,veiled:h.hunt.cloaked,hunted:h.hunted(log),holding:this.inputs.holding&&!h.trophy(log)});
+    const h=this.hunting,turn=this.wild.step(log,jd,dt,{events:h.turn,dodging:h.dodging||this.titans.aloft,quiet:h.gear?.steps??1,veiled:h.hunt.cloaked||this.titans.aloft,hunted:h.hunted(log),holding:this.inputs.holding&&!h.trophy(log)});
     const giant=this.titans.step(log,jd,dt,{events:h.turn,dodging:h.dodging,veiled:h.hunt.cloaked,sight:h.air.sight,holding:this.inputs.holding&&!h.trophy(log)&&!this.wild.target(log)});
     for(const t of [turn,giant])if(t){
     h.tell(t.text,t.good);
@@ -1068,7 +1077,9 @@ export class Expedition {
         if(action==='interact'){
           // A held gesture on a fallen prey, then the ship, then the drilled core.
           if(this.hunting.trophy(s.space)||this.wild.target(s.space)||this.titans.target(s.space))return;
+          if(this.titans.aloft)return;
           if(this.camps.talking){this.fire();return;}
+          if(this.climbOn(s.space))return;
           if(this.stela())return;
           if(this.harvest())return;
           if(this.fire())return;
@@ -1249,16 +1260,16 @@ export class Expedition {
           while(this.accumulator>=1/60) {
             const wild=s.phase==='space'&&s.space?.exo?s.space:undefined;
             const from=wild?.exo?.onFoot?{lat:wild.exo.lat,lon:wild.exo.lon,floor:wild.exo.floor}:undefined;
-            this.hunting.gear=this.gear.effects;
             this.hunting.fires=from&&wild?this.camps.fires(wild,missionJD(s)):undefined;
             // Combat thrust is always full: a dodge must not depend on a second key.
-            step(s,wild?this.wild.controls(this.hunting.controls(controls,wild)):this.duels.active?{...controls,sprint:true}:controls,this.world.ground,
+            step(s,wild?this.titans.controls(this.wild.controls(this.hunting.controls(controls,wild))):this.duels.active?{...controls,sprint:true}:controls,this.world.ground,
               time=>{this.accumulator+=time;},wild&&this.hunting.control(wild));
             if(from&&s.space?.exo){this.camps.hold(s.space,from,missionJD(s));this.wild.hold(s.space,from);this.titans.hold(s.space,from);const world=exoWorldOf(s.space);if(world&&s.space.exo.onFoot&&!s.space.exo.underground)holdLandmarks(world,s.space.exo,from);}
             if(s.space)this.duelStep(s.space,1/60);
+            this.hunting.gear=this.gear.effects;
             if(wild&&s.space?.exo){
               this.hunting.suffer(this.wild.takeHarm());this.hunting.suffer(this.titans.takeHarm());
-              s.space=this.hunting.step(s.space,missionJD(s),1/60,this.inputs.holding);
+              s.space=this.hunting.step(s.space,missionJD(s),1/60,this.inputs.holding&&!this.titans.aloft,this.titans.aloft);
               this.roots(s.space,missionJD(s),1/60);
             }
             if(this.world.ground&&this.world.ground.site.id!==s.siteId)this.world.prepare(s);
