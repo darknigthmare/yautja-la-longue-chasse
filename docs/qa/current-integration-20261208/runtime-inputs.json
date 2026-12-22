@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9589,
-  "bytes": 3647497765,
+  "files": 9598,
+  "bytes": 3647586889,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -555,8 +555,8 @@
     },
     {
       "path": "app/dev/exercise.tsx",
-      "bytes": 13817,
-      "sha256": "ba5da01ab127c00e31043f785217bf9943c333c252c7da7a63f4978769bb3d7c"
+      "bytes": 14003,
+      "sha256": "ee0ca732518da199c6c995ae51e348781c01b5f9465c5b47b46748ae9cfe827a"
     },
     {
       "path": "app/dev/face-fx/lab.tsx",
@@ -567,6 +567,16 @@
       "path": "app/dev/face-fx/page.tsx",
       "bytes": 408,
       "sha256": "0ee23e2647c06c7ac9193869dc938fc3ef58f06c8b81128179206d748cf5e95d"
+    },
+    {
+      "path": "app/dev/flagship-ships-exercise.module.css",
+      "bytes": 1849,
+      "sha256": "1d8bbdfb18ec59b3013d2f716fd2caea0bfd2cb071d65deedd45e1333a0af7ef"
+    },
+    {
+      "path": "app/dev/flagship-ships-exercise.tsx",
+      "bytes": 9146,
+      "sha256": "891f7c24f930ab52a4f69fe2fe1a9b3d0749ea389056b8ba0310650ee331a945"
     },
     {
       "path": "app/dev/guided-routes.module.css",
@@ -695,8 +705,8 @@
     },
     {
       "path": "app/dev/session.tsx",
-      "bytes": 38847,
-      "sha256": "058a5e5732e51dcacc1ddbb218637247161667fd30ef57f6ffa03183dcb9ff49"
+      "bytes": 38885,
+      "sha256": "ec031a95c990a3b914c30c2c6acdc06998b6ff245515b3dd41a72dc416a9388a"
     },
     {
       "path": "app/dev/strategic-exercise.tsx",
@@ -715,8 +725,8 @@
     },
     {
       "path": "app/dev/updates.ts",
-      "bytes": 28961,
-      "sha256": "456c2e632d280101883bf0e1bbe6dc51f40cf45ed2ff44c9a5f29c2fa9124b9c"
+      "bytes": 29484,
+      "sha256": "6f19715bc40a3f70ee6a792595cdc86a8d938cffc7e0cec567c7914f24618afc"
     },
     {
       "path": "app/dev/vision/page.tsx",
@@ -2300,8 +2310,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 782933,
-      "sha256": "c7281f392753bc2181b14e649c77b9ed4e3394b6e683d4cf67a6a8791fc0861b"
+      "bytes": 782973,
+      "sha256": "15dee7333389c6adc70637922f9322cfada2dde43eeec8625d966502989e085a"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -3555,8 +3565,8 @@
     },
     {
       "path": "app/game/IslesLevelDesignPlayMapV1.tsx",
-      "bytes": 4121,
-      "sha256": "67e835a993c116cbeab052c908737bbcef1110ae8f5e73cf15c7b6dbad74ffe5"
+      "bytes": 5002,
+      "sha256": "19b3c54a42e402848246233ec5230a1c7df13f6c4aace96850b5aab65598d6b2"
     },
     {
       "path": "app/game/IslesModeV1.module.css",
@@ -3565,8 +3575,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 660093,
-      "sha256": "7cdeaec16a3145c9a4397482c4699f7459097ef0508296e685ffe2a2f116d872"
+      "bytes": 660165,
+      "sha256": "30f5faec2a3e80c2fa3f7efc48f3fdf63fb31540382ad7d60e603af44621b31b"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -4725,8 +4735,8 @@
     },
     {
       "path": "app/game/ShipHub.tsx",
-      "bytes": 62309,
-      "sha256": "d5791a58eb8d874cd8247d12496efb528e2f0af34dbec22d7d44e217f283e370"
+      "bytes": 63306,
+      "sha256": "c16b0ab9f87032ae7295ce66a26e327e66950065eabd70632dc7803a77b30580"
     },
     {
       "path": "app/game/ShipHullImage.tsx",
@@ -4745,13 +4755,13 @@
     },
     {
       "path": "app/game/ShipInterior25D.module.css",
-      "bytes": 14479,
-      "sha256": "9adbae507c1fd4b72d0574eab0386ab6b90889d8932f37287736e253aec11346"
+      "bytes": 17018,
+      "sha256": "796f3713396f463f08f82b6e4b25c85ec29b7236e9aca11a2703b3ce5f0f7a8c"
     },
     {
       "path": "app/game/ShipInterior25D.tsx",
-      "bytes": 47100,
-      "sha256": "290c3c160a0f5fa92fc636eb2e7c3a6a0aeb7bf336e06bda930d640b078efc2f"
+      "bytes": 51373,
+      "sha256": "4b54cf452a8182283299f2f3255f789596d66c9f2e81c8f6454d9aa2d6875b1d"
     },
     {
       "path": "app/game/ShipLevelScene.tsx",
@@ -6725,8 +6735,8 @@
     },
     {
       "path": "app/game/data/islesBibleWorldV1.json",
-      "bytes": 119522,
-      "sha256": "1d22258fdf30aa299b06ae19c97d0babe5b339a8389afc7eae0f1229205f7952"
+      "bytes": 122008,
+      "sha256": "25d658703a2920b8f6d90f1be675b5e5d42ec31d6ec7c98317bf0d4b87b09d35"
     },
     {
       "path": "app/game/data/islesBossArenaV1.json",
@@ -6930,8 +6940,8 @@
     },
     {
       "path": "app/game/data/islesLevelDesignPlayMapV1.json",
-      "bytes": 4769,
-      "sha256": "0fca5864abc96e8043fb6517889c9ae6c4945d7f93523fb1fe223a920d64bed7"
+      "bytes": 5848,
+      "sha256": "53bfb68285dc0d4a44c69c5e7e7f07a41ce22c70517f42eee4cbcb60426e034c"
     },
     {
       "path": "app/game/data/islesLevelDesignPlayV1.json",
@@ -9765,13 +9775,13 @@
     },
     {
       "path": "app/game/isles/islesLevelDesignPlayHostV1.ts",
-      "bytes": 14464,
-      "sha256": "a3390477a593d79923093d94530e3cd3e7f607a35afd1186caa430562439c05c"
+      "bytes": 16254,
+      "sha256": "c1da5e8f99e9eccffa7ccbb03d48ff075935265d329c50bb11f8500a35e171b5"
     },
     {
       "path": "app/game/isles/islesLevelDesignPlayMapV1.ts",
-      "bytes": 13154,
-      "sha256": "11f6e112b8a5642c2f0a872cd086c64cefea1f7907115baecafc555c7459165b"
+      "bytes": 18599,
+      "sha256": "5e57cbbb1297327bce60126ac1f18f4f5c04bb4d14a8a6948209a6c21db809e2"
     },
     {
       "path": "app/game/isles/islesLevelDesignPlayV1.ts",
@@ -11054,9 +11064,14 @@
       "sha256": "d3d41abc1e0ddfd453ea6dc36af54e5278991c306d9a6f97602af926fa64164d"
     },
     {
+      "path": "app/game/spee/Panels.ts",
+      "bytes": 3592,
+      "sha256": "2064fe33e2be29e4a108cc60495ac65472ea4ed21b0858fc192de81680a63432"
+    },
+    {
       "path": "app/game/spee/PilotSeat.ts",
-      "bytes": 4353,
-      "sha256": "f8541ffda5e75a298aaeebb701f5caa8628e636729805f55b1e6ffdf12fae81f"
+      "bytes": 4908,
+      "sha256": "4d660aaf8c32d11aeced663d28a35c14fec28d69916f099bb6891664585ea48f"
     },
     {
       "path": "app/game/spee/PlanetApproach.tsx",
@@ -11574,6 +11589,26 @@
       "sha256": "841b65edd1097055fdfb05bd82aa8bb9d3db7d36b657c825d9304c50b9372de0"
     },
     {
+      "path": "app/game/spee/flagshipPlates.ts",
+      "bytes": 4163,
+      "sha256": "6b0ed0893296cbda893540cbb42f324a271c04238c9550cab4ea642c4e36fc5b"
+    },
+    {
+      "path": "app/game/spee/flagshipShell.ts",
+      "bytes": 16680,
+      "sha256": "6fb7081bcaaa86b29eef0491e8c59a0aa2a0f23deadfdf205a178f306fe71925"
+    },
+    {
+      "path": "app/game/spee/flagshipShip.ts",
+      "bytes": 18325,
+      "sha256": "81eeb80e6d9fe7763cb424d0d089ed87198149c10ca78da47a90b27c9b86518a"
+    },
+    {
+      "path": "app/game/spee/flagshipWings.ts",
+      "bytes": 9118,
+      "sha256": "ee06480e052b1a2a92d9f435cefbefaf6254d158df49d637361c80e301dc96a1"
+    },
+    {
       "path": "app/game/spee/frontier.ts",
       "bytes": 9069,
       "sha256": "dbf495c5c55b6882e3adb25027286ecaa5205d509895e0fb202d001c5070969c"
@@ -11660,8 +11695,8 @@
     },
     {
       "path": "app/game/spee/models.ts",
-      "bytes": 25636,
-      "sha256": "02e6ba2a46e6c69bb6f4722625fa8b90bdd538eade1f5fb014fcbd90c217e9ae"
+      "bytes": 23610,
+      "sha256": "fc95c1aeea2a8bd1d1cf6b17026a441e2a4d4525c9047e12a7c200e94a130cf4"
     },
     {
       "path": "app/game/spee/navigation.ts",
@@ -13967,6 +14002,11 @@
       "path": "app/game/systems/firstTracksSoloV66.ts",
       "bytes": 13900,
       "sha256": "12c0468b62dc9aac7edec31c9bbafd2d4a546aca4907d1ce76a4708db97d5cd2"
+    },
+    {
+      "path": "app/game/systems/flagshipHangar.ts",
+      "bytes": 6463,
+      "sha256": "a6e80ae1bd5f5f24723c5018f0c25e92f826270d71b596ef12221c402f67dc54"
     },
     {
       "path": "app/game/systems/flagshipHulls.ts",
@@ -17602,6 +17642,11 @@
       "path": "app/game/systems/shipInteriorPlanV5.ts",
       "bytes": 4743,
       "sha256": "e6a3920e83c5cfe439a15d6215e2680fb28d6aaa771f067a4318dd7cc3a977b3"
+    },
+    {
+      "path": "app/game/systems/shipInteriorTheme.ts",
+      "bytes": 910,
+      "sha256": "5ec8259ec22c41714653fb7829e38559db66f7976a1475ec8faedb568c413664"
     },
     {
       "path": "app/game/systems/shipLevelLayout.ts",
