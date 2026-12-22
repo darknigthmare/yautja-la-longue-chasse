@@ -3,7 +3,7 @@ import {flightFloor,helm,speed,stepSpace,type SpaceLog} from './space';
 import {BODY,position} from './solar';
 import {newStarflight,stepStarflight} from './starflight';
 import {starSystem} from './starCatalog';
-import {rememberSystem} from './galaxyRoutes';
+import {rememberSystem,sightBody} from './galaxyRoutes';
 import {SOLID_IDS,profile} from './worlds';
 import {stepSurvey} from './spaceSurvey';
 import {bodyHelm,earthHelm,fromBody,setVoyageTarget,stepVoyage,voyageCommand,voyageInfo} from './voyage';
@@ -51,7 +51,11 @@ export function drive(log:SpaceLog,action:Drive,jd:number){
       v.warning=v.jump?'Interrompre le saut avant insertion':'Approchez un monde solide à moins de 20 000 km et freinez';
   }else if(action==='system')startVoyage(log,jd);
   else if(action==='jump'||v)voyageCommand(startVoyage(log,jd),action,jd);
-  else if(action==='boost'){
+  else if(action==='boost'&&!log.pulse&&(helm(log).pitch>.12||helm(log).altitude>4e6)){
+    // Nose to the sky, the great drive leaves the world. Nose level, the local one runs around it.
+    const v=startVoyage(log,jd);
+    if(!voyageCommand(v,'boost',jd)){const refusal=v.warning;if(localOrbit(log,jd,voyageInfo(v,jd).nearest))log.warning=refusal;}
+  }else if(action==='boost'){
     delete log.survey;
     log.pulse=!log.pulse;log.order='manual';log.warning='';
   }else{log.order='brake';log.boost=log.pulse=false;log.warning='';}
@@ -103,7 +107,9 @@ function returnToSol(log:SpaceLog,jd:number){
 export function navigate(log:SpaceLog,c:Controls,seconds:number,jd:number,crossed?:(remaining:number)=>void){
   const v=log.voyage;
   if(log.interstellar){
+    const from=log.interstellar.anchor;
     if(stepStarflight(log.interstellar,c,seconds)==='solar')returnToSol(log,jd+seconds/86400);
+    else if(log.interstellar.anchor!==from)sightBody(log,log.interstellar.anchor);
     return;
   }
   if(v){

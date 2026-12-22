@@ -35,7 +35,7 @@ export const phaseNames={
 };
 export type Phase=keyof typeof phaseNames;
 export type Action='dock'|'interact'|'back'|'jump'|'view'|'mask'|'thermal'|'cloak'|'guide'|'fast'|'turn'|'recall'|'tracker'|'field';
-export interface Controls { roll?:number; forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
+export interface Controls { /** A duel keeps its free, drifting flight. */ duel?:boolean; roll?:number; forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
 export const neutral=():Controls=>({forward:0,right:0,lift:0,sprint:false,yaw:0,pitch:0});
 type Point={x:number;y:number;z:number};
 export const SPEE_STATE_VERSION=2;

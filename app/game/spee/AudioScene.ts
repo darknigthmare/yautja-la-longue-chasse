@@ -197,6 +197,15 @@ export class AudioScene {
   }
 
   private globalLast?:{onFoot:boolean;thermal:boolean;cloak:boolean;mask:boolean;auto:boolean};
+  private driving=false;
+  /** The great drive winds up, and falls back to the engines when it lets go. */
+  drive(on:boolean) {
+    if(on===this.driving)return;
+    this.driving=on;
+    if(this.disposed||this.context?.state!=='running')return;
+    this.cue(this.feedback,on?{tones:[tone(46,188,1.5,.12),tone(92,742,1.35,.04,.12),tone(1480,2220,.3,.02,1.22)],noises:[noise(180,2600,1.5,.07)]}
+      :{tones:[tone(236,52,.7,.12),tone(880,220,.42,.03)],noises:[noise(2200,160,.62,.09)]});
+  }
   scan(post:boolean) {
     if(this.disposed||this.context?.state!=='running')return;
     this.cue(this.feedback,{tones:[tone(165,856,.21,.036),tone(814,423,.19,.027,.24),

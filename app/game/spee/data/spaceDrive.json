@@ -1,0 +1,13 @@
+{
+  "cruise": 366,
+  "boost": 2678,
+  "reverse": 60,
+  "side": 90,
+  "orbitLift": 1200,
+  "cruiseS": 1.6,
+  "boostS": 2.8,
+  "grip": 2.2,
+  "pulse": {"rate": 1.3, "growth": 3.2, "cap": 300000000000, "cost": 1.2, "least": 3, "exit": 1.35, "closeR": 0.35, "homing": 0.9, "homingDeg": 6},
+  "scan": {"cost": 3, "cooldownS": 6, "rangeM": 450000000000, "waveS": 1.8, "namesS": 12},
+  "aimDeg": 2.4
+}

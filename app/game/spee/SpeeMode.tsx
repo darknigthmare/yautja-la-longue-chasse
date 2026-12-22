@@ -152,14 +152,14 @@ function Atlas({f,game}:View) {
   </>;
 }
 
-function Pad({game,flight,leap}:{game:Expedition;flight:boolean;leap?:string}) {
+function Pad({game,flight,leap,space}:{game:Expedition;flight:boolean;leap?:string;space?:boolean}) {
   const hold=(key:string,name:string,label:string)=><button aria-label={name}
     onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);game.inputs.hold(key,true);}}
     onPointerUp={()=>game.inputs.hold(key,false)} onLostPointerCapture={()=>game.inputs.hold(key,false)}
     onPointerCancel={()=>game.inputs.hold(key,false)}>{label}</button>;
   return <div className={css.pad}>
     {hold('KeyW','Avancer','▲')}{hold('KeyA','Gauche','◂')}{hold('KeyS','Reculer','▼')}{hold('KeyD','Droite','▸')}
-    {flight?<>{hold('Space','Monter','＋')}{hold('KeyC','Descendre','−')}</>:<>{hold('ShiftLeft','Courir','⇈')}{leap&&hold(leap,'Bondir','⤒')}</>}
+    {space?<>{hold('ShiftLeft','Accélérer','⇈')}{hold('PageUp','Monter','＋')}{hold('PageDown','Descendre','−')}</>:flight?<>{hold('Space','Monter','＋')}{hold('KeyC','Descendre','−')}</>:<>{hold('ShiftLeft','Courir','⇈')}{leap&&hold(leap,'Bondir','⤒')}</>}
   </div>;
 }
 
@@ -167,7 +167,7 @@ function Hud({f,game}:View) {
   const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
   if(p==='space'&&f.s.space?.interior)return <StationInteriorHud log={f.s.space} onAction={a=>game.station(a)} pad={<Pad game={game} flight={false}/>}/>;
   if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} call={f.call} ruins={f.ruins} stela={()=>game.stela()} gear={f.gear} camp={f.camp} wild={f.wild} fires={game} harvest={()=>game.harvest()} consult={()=>game.consult()} hunt={f.hunt} hunter={a=>game.hunter(a)} hold={down=>game.inputs.hold('KeyE',down)} pull={(key,down)=>game.inputs.hold(key,down)} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot} leap={f.hunt?'KeyN':'Space'}/>} leap={f.leap}/>;
-  if(p==='space')return <SpaceHud f={f} game={game} pad={<Pad game={game} flight/>}/>;
+  if(p==='space')return <SpaceHud f={f} game={game} pad={<Pad game={game} flight space={!f.s.space?.berth&&!f.duel?.fight}/>}/>;
   if(f.crossing) return <Transit game={game} f={f}/>;
   const crossing=!!f.bridge&&foot;
   const regional=s.siteId==='riviera', field=regional&&(foot||flying||p==='landed');

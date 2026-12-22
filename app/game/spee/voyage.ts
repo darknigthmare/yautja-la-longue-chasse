@@ -2,6 +2,7 @@ import { AU, BODIES, BODY, position, rotation, type Vec3 } from './solar.ts';
 import { WGS84, ecefToGeo, geoToECEF, type GeoPoint } from './geo.ts';
 import { SOLID_IDS, eclipticToBody, profile } from './worlds.ts';
 import { ATMOSPHERE, MAX_BANK, MAX_PITCH, SKIFF_LIMIT } from './planetFrame.ts';
+import {cruiseVelocity,driveTuning,homing,pulseSpeed} from './spaceDrive.ts';
 import type { Helm } from './space.ts';
 import type { Controls } from './simulation.ts';
 
@@ -17,7 +18,7 @@ export type Voyage={
   reference:string;meridian:number;leftEarth:boolean;
 };
 type Pilot=Controls & {roll?:number};
-const DAY=86400,DEG=Math.PI/180,G=6.67430e-11;
+const DAY=86400,DEG=Math.PI/180;
 const SOLID=new Set(['earth',...SOLID_IDS]);
 const EARTH_RANGE=20_000_000;
 const vec=(x=0,y=0,z=0):Vec3=>({x,y,z});
@@ -237,10 +238,12 @@ export function voyageCommand(v:Voyage,action:'boost'|'jump'|'brake',jd:number):
     stopJump(v);
     if(action==='jump'){v.warning='Saut interrompu';return true;}
   }
+  if(v.mode==='boost'&&action!=='boost')dropOut(v,jd);
   if(action==='brake'){v.mode='brake';return true;}
   if(action==='boost'){
-    if(v.mode==='boost'){v.mode='coast';return true;}
-    if(v.charge<2){v.warning='Réserve insuffisante';return false;}
+    if(v.mode==='boost'){dropOut(v,jd);return true;}
+    if(v.charge<drive.least){v.warning='Réserve insuffisante';return false;}
+    if(massAhead(v,sky(jd))){v.warning='Masse trop proche · Écartez le nez';return false;}
     v.mode='boost';return true;
   }
   const {cost,duration,range}=plan(v,jd);
@@ -283,7 +286,7 @@ export function validVoyage(v:Voyage):boolean{
     typeof v.warning!=='string'||v.warning.length>=100||
     !bounded(v.position,1e18)||!bounded(v.forward,1.000001)||!bounded(v.up,1.000001)||
     norm(v.forward)<.999999||norm(v.up)<.999999||Math.abs(dot(v.forward,v.up))>1e-6)return false;
-  if(v.mode!=='jump')return ['coast','boost','brake'].includes(v.mode)&&v.jump===null&&bounded(v.velocity,MAX_SPEED+1);
+  if(v.mode!=='jump')return ['coast','boost','brake'].includes(v.mode)&&v.jump===null&&bounded(v.velocity,v.mode==='boost'?drive.cap+MAX_SPEED:MAX_SPEED+1);
   const j=v.jump;
   return !!j&&Object.keys(j).length===5&&finite(j.duration,4,21)&&
     Number.isInteger(j.cost)&&j.cost>=24&&j.cost<=94&&v.charge+j.cost<=100.00001&&
@@ -291,45 +294,47 @@ export function validVoyage(v:Voyage):boolean{
     bounded(j.drift,MAX_SPEED+1)&&bounded(v.velocity,Math.max(MAX_SPEED+1,1.51*j.distance/j.duration));
 }
 
-function gravity(p:Vec3,at:Sky) {
-  let total=vec();
-  for(let i=0;i<BODIES.length;i++){
-    const d=sub(at.centres[i],p),r=Math.max(BODIES[i].radius,norm(d));
-    total=add(total,d,G*BODIES[i].mass/(r*r*r));
-  }
-  return total;
-}
-function limit(v:Vec3,max:number){
-  const n=norm(v);
-  return n>max?mul(v,max/n):v;
-}
 function reference(p:Vec3,at:Sky){
   const {nearest,altitude}=closest(p,at);
-  const local=altitude<Math.max(EARTH_RANGE*1.1,BODY[nearest].radius*2);
-  return {nearest,altitude,velocity:local?comoving(p,nearest,at.jd):vec()};
+  // Near a world the ship shares its spin, farther out only its course around the star. The change is gradual.
+  const edge=Math.max(EARTH_RANGE*1.1,BODY[nearest].radius*2),spin=clamp((edge-altitude)/(edge*.2),0,1);
+  const drift=mul(sub(position(nearest,at.jd+1/DAY),position(nearest,at.jd-1/DAY)),1/(((at.jd+1/DAY)-(at.jd-1/DAY))*DAY));
+  return {nearest,altitude,velocity:spin?add(drift,sub(comoving(p,nearest,at.jd),drift),spin):drift};
+}
+const {pulse:drive}=driveTuning;
+const exitAltitude=(id:string)=>Math.max(orbit(id)*drive.exit,BODY[id].radius*drive.closeR);
+function dropOut(v:Voyage,jd:number,mass?:string){
+  v.mode='coast';
+  v.velocity=add(reference(v.position,sky(jd)).velocity,v.forward,driveTuning.cruise);
+  if(mass){v.reference=mass;v.target=mass;v.warning='Approche · '+describe(mass);}
+}
+/** The world that stops the drive: near, and ahead of the course. */
+function massAhead(v:Voyage,at:Sky){
+  const {nearest,altitude}=closest(v.position,at);
+  if(altitude>exitAltitude(nearest))return;
+  const p=sub(at.centres[BODIES.findIndex(b=>b.id===nearest)],v.position),d=norm(p);
+  return dot(p,v.forward)>d*Math.sqrt(Math.max(0,1-(1.25*BODY[nearest].radius/d)**2))?nearest:undefined;
 }
 export function voyageInfo(v:Voyage,jd:number){
   const {nearest,altitude,velocity}=reference(v.position,sky(jd));
   const {delta,range,duration,cost}=plan(v,jd);
   const along=dot(delta,v.forward),across=dot(delta,cross(v.forward,v.up));
   const j=v.jump,relativeVelocity=sub(v.velocity,velocity);
-  return {nearest,altitude,range,cost:j?.cost??cost,relativeVelocity,speed:norm(relativeVelocity),
+  return {nearest,altitude,range,surface:Math.max(0,range-BODY[v.target].radius),cost:j?.cost??cost,relativeVelocity,speed:norm(relativeVelocity),
     bearing:Math.atan2(across,along),pitch:Math.atan2(dot(delta,v.up),Math.hypot(across,along)),
     progress:j?j.elapsed/j.duration:0,eta:j?j.duration-j.elapsed:duration,
     canReturn:nearest==='earth'&&earthHelm(v,jd)!==null};
 }
 
-// Keep ample steerable distance near planets. Once the field is active,
-// the available thrust rises continuously with altitude. Manual controls
+// The drive grows on its own and eases down near any world. Manual controls
 // rotate its axis and can take the vehicle completely off the firing line.
 function impulse(v:Voyage,at:Sky,dt:number){
   const {altitude,velocity}=reference(v.position,at);
-  const scale=clamp(altitude*.95,12000,v.skiff?58_000_000:47_000_000);
-  const desired=add(velocity,v.forward,scale);
-  const force=(v.skiff?3.2:2.4)*scale;
-  v.velocity=add(v.velocity,limit(sub(desired,v.velocity),dt*force));
-  v.charge=Math.max(0,v.charge-dt*(v.skiff?4.6:3.9));
-  if(v.charge===0){v.mode='coast';v.warning='Impulsion coupée · Recharge';}
+  const mass=massAhead(v,at);
+  if(mass){dropOut(v,at.jd,mass);return;}
+  v.velocity=add(velocity,v.forward,pulseSpeed(dot(sub(v.velocity,velocity),v.forward),altitude,dt));
+  v.charge=Math.max(0,v.charge-dt*drive.cost);
+  if(v.charge===0){dropOut(v,at.jd);v.warning='Impulsion coupée · Recharge';}
 }
 
 function conventional(v:Voyage,c:Pilot,dt:number,start:Sky,end:Sky) {
@@ -345,15 +350,9 @@ function conventional(v:Voyage,c:Pilot,dt:number,start:Sky,end:Sky) {
       if(stopped)v.mode='coast';
       v.velocity=stopped?velocity:add(velocity,delta,k);
     }else{
-      const demand=add(add(mul(v.forward,c.forward),cross(v.forward,v.up),c.right),v.up,c.lift);
-      const power=(v.skiff?76:38)*(c.sprint?9:1);
-      const thrust=mul(limit(demand,1),power);
-      // Velocity Verlet. The gravity field uses the physical ephemeris at
-      // both ends of a tick, independently of the rendering origin.
-      const half=add(prior,add(gravity(v.position,start),thrust),dt/2);
-      const p=add(v.position,half,dt);
-      v.velocity=limit(add(half,add(gravity(p,end),thrust),dt/2),MAX_SPEED);
-      return p;
+      // The hull holds itself against the pull of the worlds: the pilot only flies.
+      const {velocity}=reference(v.position,start),later=reference(v.position,end).velocity;
+      v.velocity=add(later,cruiseVelocity(sub(v.velocity,velocity),v.forward,v.up,c,dt));
     }
   }
   return add(v.position,add(prior,v.velocity),dt/2);
@@ -380,6 +379,10 @@ function tick(v:Voyage,c:Pilot,dt:number,jd:number) {
   const steer=v.skiff?.82:.55;
   const trim=v.jump?.16:0;
   voyagelook(v,dt*(c.yaw*steer+c.right*trim),dt*(c.pitch*steer+c.lift*trim),dt*(c.roll??0)*steer);
+  if(v.mode==='boost'){
+    const turn=homing(v.forward,v.up,sub(position(v.target,jd),v.position),c,dt);
+    if(turn)voyagelook(v,turn.yaw,turn.pitch);
+  }
   const j=v.jump;
   const p=j?leap(v,j,dt):conventional(v,c,dt,start,end);
   const hit=firstContact(v.position,p,start,end,v.skiff);

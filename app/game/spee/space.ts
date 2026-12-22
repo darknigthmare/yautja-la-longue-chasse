@@ -18,6 +18,7 @@ import type {Controls} from './simulation';
 
 /** Planet-fixed powered flight. Distances and velocities are metres and m/s.
  * The carrier holds its ground track while the pilot is aboard the skiff. */
+import {cruiseVelocity,driveTuning} from './spaceDrive';
 export type Helm=GeoPoint&{roll?:number;heading:number;pitch:number;east:number;north:number;up:number};
 type Order='manual'|'brake'|'route'|'approach'|'return'|'align'|'surface';
 export type SpaceLog={
@@ -308,7 +309,7 @@ export function stepSpace(log:SpaceLog,c:Controls,seconds:number,crossed?:(remai
     log.pulse=false;log.warning='Impulsion coupée';
   }
   if(log.order==='brake'){
-    const v=speed(h),k=1-Math.min(1,dt*2);
+    const v=speed(h),k=1-Math.min(1,dt*3);
     h.east*=k;h.north*=k;h.up*=k;
     if(v<.25){stop(h);log.order='manual';}
   }else if(log.pulse){
@@ -318,10 +319,13 @@ export function stepSpace(log:SpaceLog,c:Controls,seconds:number,crossed?:(remai
     h.north=v*Math.cos(h.heading)*Math.cos(h.pitch);
     h.up=v*Math.sin(h.pitch);
   }else{
-    const a=dt*(shuttle?48:19)*(c.sprint?6:1);
-    const s=Math.sin(h.heading),k=Math.cos(h.heading),f=c.forward*Math.cos(h.pitch);
-    h.east+=a*(f*s+c.right*k);h.north+=a*(f*k-c.right*s);
-    h.up+=a*(c.lift+c.forward*Math.sin(h.pitch));
+    // Hands off, the ship keeps its path: a descent that was set goes on to the air.
+    if(c.forward||c.right||c.lift||c.yaw||c.pitch||c.sprint){
+    const s=Math.sin(h.heading),k=Math.cos(h.heading),p=Math.cos(h.pitch),q=Math.sin(h.pitch);
+    // Same handling as between worlds, with a stronger lift to leave or reach the air.
+    const n=cruiseVelocity({x:h.east,y:h.north,z:h.up},{x:s*p,y:k*p,z:q},{x:-s*q,y:-k*q,z:p},c,dt,driveTuning.orbitLift);
+    h.east=n.x;h.north=n.y;h.up=n.z;
+    }
     const ratio=Math.max(1,speed(h)/(shuttle?11500:8300));
     h.east/=ratio;h.north/=ratio;h.up/=ratio;
   }

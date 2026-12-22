@@ -27,8 +27,11 @@ import {rangeTo} from './exoTerrain';
 import type {SpaceLog} from './space';
 import {BOARD_RANGE,LAND_HEIGHT,exoCommand,exoLook,type ExoAction} from './exoSurface';
 import {activeSite,advanceRegister,fieldReading,acceptOrder,abandonField,assignSite,earthSites,inspectMark,keepRegister,readRegister} from './earthRegister';
-import {starCommand,starLanding,starLook,starTarget,type StarAction} from './starflight';
-import {logAction} from './galaxyRoutes';
+import {starCommand,starInfo,starLanding,starLook,starTarget,type StarAction} from './starflight';
+import {logAction,surveyRange,sweepSystem} from './galaxyRoutes';
+import {driveTuning} from './spaceDrive';
+import {outlook} from './spaceSight';
+import {SpaceMarks} from './SpaceMarks';
 import {departSystem} from './navigation';
 import {voyagelook} from './voyage';
 import {drive,selectStar,type Drive} from './navigation';
@@ -361,13 +364,36 @@ export class Expedition {
     this.duels.add(n?'Épave · '+n+' parts récupérées':'Paquetage plein');
     this.sound.trophy();this.refresh();void this.save();
   }
+  /** The wide scan of the ship. Within range it also takes the close record of the world ahead. */
+  sweepSpace(){
+    const log=this.bridge,f=log?.interstellar;
+    if(!log||log.exo||log.interior||log.berth||this.directory)return;
+    if(this.duels.active){this.sweeping=true;return;}
+    const now=this.state.time;
+    if(this.sweptAt!==undefined&&now>=this.sweptAt&&now-this.sweptAt<driveTuning.scan.cooldownS)return;
+    if(f){
+      if(sweepSystem(log)===null){this.refresh();return;}
+      const jd=missionJD(this.state),{target,range}=starInfo(f),seen=log.charts?.observations[target.id];
+      if(range<=surveyRange(target)&&(seen===undefined||log.charts?.contract?.object===target.id&&!log.charts.contract.sampled))logAction(log,'scan',jd);
+    }
+    this.sweptAt=now;this.sound.scan(false);
+    this.refresh();if(f)void this.save();
+  }
+  /** The element that carries the names of the worlds over the glass. */
+  marks=(host:HTMLElement|null)=>{this.glass?.dispose();this.glass=host?new SpaceMarks(host):undefined;};
+  private sweptAt?:number;
+  private glass?:SpaceMarks;
   stellar(action:StarAction|'scan'|'job'|'abandon'){
     const log=this.bridge,f=log?.interstellar;
     if(!log||!f||log.exo||log.interior||this.directory)return;
     // The same scanner pierces a veil during a duel.
     if(action==='scan'&&this.duels.active){this.sweeping=true;return;}
     if(action==='scan'||action==='job'||action==='abandon')logAction(log,action,missionJD(this.state));
-    else starCommand(f,action);
+    else{
+      // The drive locks on the world under the nose, then leads there by itself.
+      if(action==='boost'&&f.mode==='coast'){const seen=outlook(log,missionJD(this.state))?.sight;if(seen)starTarget(f,seen.id);}
+      starCommand(f,action);
+    }
     this.refresh();void this.save();
   }
   stellarTarget(id:string){
@@ -404,10 +430,15 @@ export class Expedition {
       const v=log.interstellar??log.voyage,charge=v?.charge??log.reserve??100;
       if(log.interstellar?.leg||log.voyage?.jump||charge>=100||!consumeCell())return;
       if(v)v.charge=Math.min(100,charge+45);else log.reserve=Math.min(100,charge+45);
-    }else if(log.interstellar){
+    }else if(action==='boost'&&log.interstellar)this.stellar('boost');
+    else if(log.interstellar){
       if(action==='system'||action==='local')this.stellar('return');else this.stellar(action);
       return;
-    }else drive(log,action,missionJD(this.state));
+    }else{
+      const jd=missionJD(this.state),seen=action==='boost'?outlook(log,jd)?.sight:null;
+      if(seen)selectStar(log,seen.id);
+      drive(log,action,jd);
+    }
     this.refresh();void this.save();
   }
   jumpTarget(id:string){
@@ -929,7 +960,7 @@ export class Expedition {
     }
     this.inputs.setMode(this.paused||this.book||this.directory||this.outfitting||this.chart?'paused':this.framing?'photo':this.globeFlight?this.globeFlight.onFoot?'walk':'flight':this.onGlobe?'orbit':
       phase==='space'&&this.state.space?.exo?.onFoot&&exoWorldOf(this.state.space)?'hunt':
-      this.state.space?.interior||this.state.space?.exo?.onFoot||phase==='foot'||phase==='hangar'?'walk':phase==='flight'||phase==='space'||phase==='landed'&&this.state.space?.free?'flight':'transit');
+      this.state.space?.interior||this.state.space?.exo?.onFoot||phase==='foot'||phase==='hangar'?'walk':phase==='space'&&this.state.space&&!this.state.space.exo&&!this.state.space.berth&&!this.duels.active?'space':phase==='flight'||phase==='space'||phase==='landed'&&this.state.space?.free?'flight':'transit');
     const live=!this.paused&&!this.directory&&this.onGlobe&&!this.solarOpen;
     if(this.paused||this.book||this.directory||this.outfitting||this.chart||(!this.active&&!this.globeFlight)||this.solarOpen) this.sound.mute();
     this.world.orbit.setActive(live&&this.globeView===this.world.orbit);
@@ -1066,7 +1097,7 @@ export class Expedition {
     this.refresh();
     if(!refusal)void this.save();
   }
-  command=(action:Action|'pause'|HuntCommand)=>{
+  command=(action:Action|'pause'|'sweep'|HuntCommand)=>{
     if(this.disposed||this.busy||this.exiting) return;
     if(this.book){if(action==='pause'||action==='back'||action==='book')this.huntBook();return;}
     if(this.directory){if(action==='pause'||action==='back')this.directoryMode(null);return;}
@@ -1084,6 +1115,7 @@ export class Expedition {
     if(action==='pause') {if(this.paused)this.resume();else this.pause();return;}
     if(this.paused) return;
     if(isHuntCommand(action)){this.hunter(action);return;}
+    if(action==='sweep'){this.sweepSpace();return;}
     if(this.globeFlight){
       if(action==='field'&&this.globeFlight.onFoot)return;
       else if(action==='tracker')this.planetAction(this.globeFlight.onFoot?'fast':'chart');
@@ -1151,6 +1183,7 @@ export class Expedition {
         if(action==='tracker')this.stellar('scan');
         return;
       }
+      if(action==='turn'&&!s.space.berth){this.drive('boost');return;}
       if(action==='cloak'){this.survey('beam');return;}
       if(action==='tracker'||action==='field'){
         if(!s.space.voyage&&!s.space.body&&!s.space.berth)this.atlas();
@@ -1311,7 +1344,7 @@ export class Expedition {
             const from=wild?.exo?.onFoot?{lat:wild.exo.lat,lon:wild.exo.lon,floor:wild.exo.floor}:undefined;
             this.hunting.fires=from&&wild?this.camps.fires(wild,missionJD(s)):undefined;
             // Combat thrust is always full: a dodge must not depend on a second key.
-            step(s,wild?this.leaps.controls(this.titans.controls(this.wild.controls(this.hunting.controls(controls,wild)))):this.duels.active?{...controls,sprint:true}:controls,this.world.ground,
+            step(s,wild?this.leaps.controls(this.titans.controls(this.wild.controls(this.hunting.controls(controls,wild)))):this.duels.active?{...controls,sprint:true,duel:true}:controls,this.world.ground,
               time=>{this.accumulator+=time;},wild&&this.hunting.control(wild));
             const breath=wild&&exoWorldOf(wild)?this.hunting:null;
             if(from&&s.space?.exo&&!this.titans.aloft)this.leaps.step(s.space,1/60,this.inputs.leaping,breath);
@@ -1369,7 +1402,10 @@ export class Expedition {
         else if(this.active&&s.phase==='space'){
           this.spaceView??=new SpaceView(this.world);
           if(low)this.ensurePlanetView();
-          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted,this.duels.scene());
+          const swept=this.sweptAt===undefined?Infinity:s.time-this.sweptAt;
+          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted,this.duels.scene(),swept);
+          if(this.glass&&s.space)this.glass.update(this.duels.active?null:outlook(s.space,missionJD(s)),this.spaceView.glass,clamp(1-swept/driveTuning.scan.namesS,0,1));
+          if(this.audible&&s.space&&!s.space.exo)this.sound.drive(s.space.interstellar?.mode==='boost'||s.space.voyage?.mode==='boost'||!!s.space.pulse);
         }else if(this.active&&s.phase==='transfer') {
           this.transit??=new TransitView(this.world.renderer,this.world.hull);
           this.transit.render(s);
