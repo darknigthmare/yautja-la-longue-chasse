@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9651,
-  "bytes": 3667704335,
+  "bytes": 3667704515,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -41965,8 +41965,8 @@
     },
     {
       "path": "scripts/qa-asset-raccords-browser-20261120.mjs",
-      "bytes": 47940,
-      "sha256": "cb018d389a90697dee09a8c378d290596bd4d226b95a2881bc72dd995cb43cec"
+      "bytes": 48072,
+      "sha256": "a7f4b1edaf958bcc04fcf22b641d0c558e609bebb1e3c79e56dfa8798dadf353"
     },
     {
       "path": "scripts/qa-atlas-stellaire-aaa-20261215.mjs",
@@ -45830,8 +45830,8 @@
     },
     {
       "path": "tests/homeworld-continuation-integration-v111.test.mjs",
-      "bytes": 35387,
-      "sha256": "b8c6b249cc4ae294b90de1b93cb93943bc90caf42e3d4a87e9d682d5902baee3"
+      "bytes": 35435,
+      "sha256": "f3c91f628c4d63ae4bd027dc2dcb67066f5ec6d2d07d8d288fb9ea51011996ee"
     },
     {
       "path": "tests/homeworld-contracts-v68-integration.test.mjs",
