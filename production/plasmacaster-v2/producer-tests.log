@@ -1,0 +1,10 @@
+✔ a standard rebuild composes variants, modular weapons and hunt support without losing any historical entry (19529.843282ms)
+✔ caster mouth calibration is additive, reproducible and bound to the exact native image (44.40924ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19666.828628
