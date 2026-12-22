@@ -392,11 +392,18 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
   let noticesBottom = frame.hud ? fpsBiomaskHudReadoutBottomV1(frame.hud) ?? 0 : 0;
   if (frame.alerts?.length) {
     const alertFont = Math.max(10, Math.min(w, h) * .023), gap = alertFont * 1.6;
-    const top = Math.max(h * .31, noticesBottom + alertFont + 4);
-    context.fillStyle = '#171710dc'; context.fillRect(pad, top - alertFont, w - pad * 2, gap * frame.alerts.length + 6);
-    context.font = `700 ${alertFont}px monospace`; context.textAlign = 'center'; context.fillStyle = '#ffd2a0';
-    frame.alerts.forEach((alert, index) => context.fillText(alert, w / 2, top + index * gap, w - pad * 3));
-    noticesBottom = top - alertFont + gap * frame.alerts.length + 6;
+    // On a wide screen the boss phase sits between the two mask gauges and
+    // leaves the adversary visible. Narrow or jammed views stack it below.
+    const betweenGauges = !!frame.hud && !frame.hud.jammed && w >= h * 1.35;
+    const top = betweenGauges ? (frame.hud?.insetTop ?? 0) + gap * 1.4
+      : Math.max(h * .08, noticesBottom + alertFont + 4);
+    context.font = `700 ${alertFont}px monospace`; context.textAlign = 'center';
+    const width = Math.min(betweenGauges ? w * .36 : w - pad * 2,
+      Math.max(...frame.alerts.map(text => context.measureText(text).width)) + gap * 2);
+    context.fillStyle = '#171710dc'; context.fillRect((w - width) / 2, top - alertFont, width, gap * frame.alerts.length + 4);
+    context.fillStyle = '#ffd2a0';
+    frame.alerts.forEach((alert, index) => context.fillText(alert, w / 2, top + index * gap, width - gap));
+    noticesBottom = Math.max(noticesBottom, top - alertFont + gap * frame.alerts.length + 4);
   }
   if (frame.hands?.immersion) drawFpsImmersionMeterV1(context, frame.hands.immersion, noticesBottom);
   else if (frame.ritual) {

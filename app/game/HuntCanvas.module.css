@@ -187,5 +187,10 @@
 
 .actionButton[data-weapon-control] > kbd { justify-self:start; }
 
+.firstPersonEncounterV1 { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-block: 1px solid #769e8e44; padding: 10px 0; }
+.firstPersonEncounterV1 div { flex: 1 1 240px; color: #f0dfb8; }
+.firstPersonEncounterV1 button { min-height: 44px; padding: 7px 14px; color: #f0dfb8; background: #16271f; border: 1px solid #769e8e88; border-radius: 6px; }
+.firstPersonEncounterV1 button:disabled { opacity: .6; }
+
 .firstPersonPassageToolsV1 label { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .firstPersonPassageToolsV1 select { max-width: min(230px, 60vw); min-height: 40px; padding: 6px; color: #f0dfb8; background: #16271f; border: 1px solid #769e8e88; border-radius: 6px; }

@@ -1,0 +1,75 @@
+{
+  "method": "WebP sans perte (sharp), décodé puis comparé aux PNG de 8514df207b. AME-I07 et AME-I10 : seul l’alpha du fond relié est mis à zéro ; le liseré de contour d’un pixel et toutes les couleurs restent ceux de la source.",
+  "sheets": [
+    {
+      "id": "AME-I08",
+      "pngBytes": 2423251,
+      "webpBytes": 1691740,
+      "pixels": 1572864,
+      "decodedDifferencesFromSource": 0,
+      "rgbUnderZeroAlphaDiff": 0
+    },
+    {
+      "id": "AME-P10",
+      "pngBytes": 2824461,
+      "webpBytes": 1990670,
+      "pixels": 1572864,
+      "decodedDifferencesFromSource": 0,
+      "rgbUnderZeroAlphaDiff": 0
+    },
+    {
+      "id": "AME-I10",
+      "pngBytes": 2809357,
+      "webpBytes": 1847016,
+      "pixels": 1572864,
+      "decodedDifferencesFromSource": 812922,
+      "rgbUnderZeroAlphaDiff": 0,
+      "alphaThreshold": 48,
+      "cleanedBackgroundPixels": 812922,
+      "highestClearedAlpha": 47
+    },
+    {
+      "id": "AME-I07",
+      "pngBytes": 2994835,
+      "webpBytes": 1865634,
+      "pixels": 1572864,
+      "decodedDifferencesFromSource": 946693,
+      "rgbUnderZeroAlphaDiff": 0,
+      "alphaThreshold": 64,
+      "cleanedBackgroundPixels": 946693,
+      "highestClearedAlpha": 62
+    },
+    {
+      "id": "AME-P08",
+      "pngBytes": 2631181,
+      "webpBytes": 1757574,
+      "pixels": 1572864,
+      "decodedDifferencesFromSource": 0,
+      "rgbUnderZeroAlphaDiff": 0
+    },
+    {
+      "id": "boss-volcano-bad-blood",
+      "pngBytes": 2119279,
+      "webpBytes": 1460364,
+      "pixels": 1572516,
+      "decodedDifferencesFromSource": 0,
+      "rgbUnderZeroAlphaDiff": 0
+    },
+    {
+      "id": "boss-jungle-vey",
+      "pngBytes": 2217960,
+      "webpBytes": 1494430,
+      "pixels": 1572864,
+      "decodedDifferencesFromSource": 0,
+      "rgbUnderZeroAlphaDiff": 0
+    },
+    {
+      "id": "boss-ice-cryostalker",
+      "pngBytes": 2779573,
+      "webpBytes": 1971498,
+      "pixels": 1572864,
+      "decodedDifferencesFromSource": 0,
+      "rgbUnderZeroAlphaDiff": 0
+    }
+  ]
+}
