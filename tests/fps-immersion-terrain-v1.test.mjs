@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {build} from "esbuild";
+import {Color,MeshLambertMaterial,Scene,ShaderLib} from "three";
+import {createIslesRenderResourcesV270} from "../app/game/isles/islesRenderResourcesV270.ts";
 import {ENVIRONMENT_PROP_RUNTIME_ASSETS} from "../app/game/environmentPropRuntimeData.ts";
 import {ENVIRONMENT_PROP_AVAILABLE_RUNTIME_IDS} from "../app/game/environmentPropAvailabilityData.ts";
 import {huntFirstPersonCameraV1} from "../app/game/fps/huntFirstPersonV1.ts";
@@ -87,4 +90,40 @@ test("Cinder basalt is opt-in and resolves only two registered V19 plates",async
   assert.equal(requests.length,2);
   assert.match(bank.basaltLip.url,/volcano\/plt\/plt-basalt-slab-01-low-wide/);
   assert.match(bank.basaltPier.url,/volcano\/plt\/plt-basalt-slab-02-high-narrow/);
+});
+
+test("the four vault finishes reuse a single depth-safe background and release it on disposal",async()=>{
+  const bundle=await build({entryPoints:["app/game/isles/islesFpsSurfaceV1.ts"],bundle:true,format:"esm",platform:"node",write:false,
+    plugins:[{name:"same-three",setup(builder){
+      builder.onResolve({filter:/^three$/},()=>({path:import.meta.resolve("three"),external:true}));
+    }}]});
+  const {createIslesFpsSurfacesV1}=await import("data:text/javascript;base64,"+Buffer.from(bundle.outputFiles[0].contents).toString("base64"));
+  const scene=new Scene(),resources=createIslesRenderResourcesV270(),surfaces=createIslesFpsSurfacesV1(scene,resources.scope(),2,new Color());
+  const material=surfaces.finish(new MeshLambertMaterial(),"terrain");
+  const shader={uniforms:{},fragmentShader:ShaderLib.lambert.fragmentShader,vertexShader:ShaderLib.lambert.vertexShader};
+  material.onBeforeCompile(shader);
+  const u=shader.uniforms;
+  surfaces.enable(false,0);assert.equal(scene.children.length,0);
+  let vault,disposed=0;
+  try{
+    for(const [index,room] of ["cave","lava","metro","interior"].entries()){
+      surfaces.enable(false,0,false,room);
+      surfaces.setVault(4+index,new Color("#273842"),new Color("#b09f8d"));
+      const current=scene.getObjectByName("isles-fps-vault");
+      assert(current.visible&&!scene.getObjectByName("isles-fps-sky").visible);
+      assert.equal(current.material.depthWrite,false);assert.equal(current.castShadow,false);
+      assert.equal(current.material.uniforms.uIslesCeiling.value,4+index);
+      assert.equal(u.uIslesRoom.value,index+1);assert.equal(u.uIslesSurface.value,0);
+      if(!vault){
+        vault=current;
+        for(const resource of [vault.material,vault.geometry,u.uIslesNoise.value])resource.addEventListener("dispose",()=>disposed++);
+      }
+      assert.equal(vault,current);assert.equal(scene.children.length,2);
+      surfaces.enable(false,0);assert.equal(u.uIslesRoom.value,0);assert(!vault.visible);
+    }
+    surfaces.enable(true,.3);
+    assert(!vault.visible&&scene.getObjectByName("isles-fps-sky").visible);
+    assert.equal(u.uIslesSurface.value,1);assert.equal(disposed,0);
+  }finally{resources.dispose();material.dispose();}
+  assert.equal(disposed,3);
 });
