@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9598,
-  "bytes": 3647586889,
+  "files": 9604,
+  "bytes": 3664184395,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11355,8 +11355,8 @@
     },
     {
       "path": "app/game/spee/bodyDEM.ts",
-      "bytes": 1685,
-      "sha256": "49cbe04114bfe65df1ade186e24a23dc3823dffd685130788cb0866140c63f81"
+      "bytes": 7721,
+      "sha256": "fea6a1aca0e0ed9918495ae2c0f9307a3786f0113652e14abf6d5fd67302728b"
     },
     {
       "path": "app/game/spee/bodySky.ts",
@@ -11389,6 +11389,11 @@
       "sha256": "2e7e7a2338c8e5eab92298d5ac6bf4189c83c067d09abaf357ce61d9c3c7ad81"
     },
     {
+      "path": "app/game/spee/data/ceresDEM.json",
+      "bytes": 2765233,
+      "sha256": "7871858d3d35ece2328ee23b9c357359125edcbdd49876d5ee8a6bf3b8bb25a1"
+    },
+    {
       "path": "app/game/spee/data/earthRegister.json",
       "bytes": 31825,
       "sha256": "2dfb7ef97ab2b50685dc077c96676bfac07e7091a80ceae5863ad20d05408f35"
@@ -11409,9 +11414,29 @@
       "sha256": "9185442dd38351a57a10d82248d2fba28b1952cc5e63172c64ba1db0da347a8c"
     },
     {
+      "path": "app/game/spee/data/enceladusDEM.json",
+      "bytes": 2765253,
+      "sha256": "15528f496c89044b70593921b4a1febf5610c3ef0075d7a139ae09a3296dd2d4"
+    },
+    {
       "path": "app/game/spee/data/land50m.json",
       "bytes": 901923,
       "sha256": "e83e9aac5efaadaa4e4ceb81edbd67316d5ce13b4af3f4d8966a02f120bd8cc7"
+    },
+    {
+      "path": "app/game/spee/data/marsDEM.json",
+      "bytes": 2765307,
+      "sha256": "c5a38d9fa8dc03d8a50c384d1b96c5ce534f00f21bd8e9a759e334a79ad5377e"
+    },
+    {
+      "path": "app/game/spee/data/mercuryDEM.json",
+      "bytes": 2765212,
+      "sha256": "25b85bec1ec9f1f4f55cec10926ffb53bc48eff5c669ff3700f6b20315656893"
+    },
+    {
+      "path": "app/game/spee/data/moonDEM.json",
+      "bytes": 2765267,
+      "sha256": "127a29ff8202fee0c2a93d1b9819f3beafa13f7ac8c4d6a9197443377dcf3524"
     },
     {
       "path": "app/game/spee/data/osm-baltimore.json",
@@ -11507,6 +11532,11 @@
       "path": "app/game/spee/data/stars.json",
       "bytes": 282026,
       "sha256": "105f30e461243b6a96be2856e0cced071e2b75007b73142ab7b17d741ef93ea8"
+    },
+    {
+      "path": "app/game/spee/data/venusDEM.json",
+      "bytes": 2765198,
+      "sha256": "d24a1d0d99b54466dc431943c6b85f3738c72bd50b7bf333cf6ac6a3a50acd5a"
     },
     {
       "path": "app/game/spee/docking.ts",
