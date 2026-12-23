@@ -1095,6 +1095,16 @@ const scenes={
       await g.context.close();
     }
   },
+  /** Three horned hounds: beside the hunter, then all around the beast. */
+  async meute(){
+    const g=await open('meute',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(400000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.55,cover:.2},hound:{breed:'cornu',mates:2,distance:3.4,bearing:.5,bond:60},animals:[stalker(26,-.1)],third:true,quality:process.env.SPEE_QA_QUALITY||'high'});
+    await page.locator('[data-hound-mate]').nth(1).waitFor();await g.key('c');await g.pause(700);await g.shot('340-meute-au-pied');
+    await g.key('y');await page.locator('[data-hound][data-state=point]').waitFor();await g.shot('341-meute-marque');
+    await g.key('y');await page.locator('[data-hound][data-state=bay]').waitFor();
+    for(let i=0;i<4;i++){const a=Number(await page.locator('[data-hound-prey]').getAttribute('data-hound-prey'));if(Math.abs(a)>.12)await g.turn(a,0,.6);}await g.pause(900);await g.shot('342-meute-abois');
+    report.meute={mates:await page.locator('[data-hound-mate]').count()};assert.equal(report.meute.mates,2);await g.context.close();
+  },
   /** Beside the hunter: the body, the wound, the dressing. */
   async chiensoin(){
     const g=await open('chiensoin',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(90000);

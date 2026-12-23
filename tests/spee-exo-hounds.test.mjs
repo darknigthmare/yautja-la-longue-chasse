@@ -180,3 +180,49 @@ test('ordres, voix et sifflet : chaque commande est reconnue, chaque son est fin
     assert.ok(v.sound.tones.length + v.sound.noises.length > 0);
   }
 });
+
+/** Three of a breed: the last adopted leads, the others wait aboard until it is out. */
+function pack(s, breed = 'cornu', more = 2, store = mem()) {
+  const k = new api.ExoHoundSession(store);
+  for (let i = 0; i <= more; i++) assert.ok(k.kennel({type: 'adopt', breed}, 9, jd + i));
+  k.register = api.amendHound(k.register, k.register.active, {at: {...world, ...near(s.log.exo, -Math.PI / 2, 4), heading: 0}});
+  return k;
+}
+const bodies = (k, s) => k.scene(s.log).hounds;
+
+test('trois chiens à cornes sortent ensemble ; un chien à tresses reste seul', () => {
+  const s = scene('stalker', {distance: 200, bearing: 0}), k = pack(s), {words} = run(k, s, 4);
+  assert.equal(bodies(k, s).length, data.pack.most); assert.equal(words.filter(w => /meute est au complet · 3/.test(w)).length, 1);
+  assert.equal(new Set(bodies(k, s).map(h => h.id)).size, 3); assert.equal(k.readout(s.log).pack.length, 2);
+  for (const h of bodies(k, s)) assert.ok(rangeTo(h.at, s.log.exo, radius).distance < 9);
+  const solo = pack(scene('stalker', {distance: 200, bearing: 0}), 'tresse'); run(solo, s, 2); assert.equal(bodies(solo, s).length, 1);
+  const four = pack(s, 'cornu', 3); run(four, s, 2); assert.equal(bodies(four, s).length, 3, 'le quatrième garde la navette');
+});
+
+test('la meute entoure la bête, la tient plus longtemps, et partage ses morsures', () => {
+  const s = scene('stalker', {distance: 45, bearing: 0}), k = pack(s); run(k, s, 2);
+  const alone = out(scene('stalker', {distance: 45, bearing: 0})); assert.match(k.order(s.log, 'flush').text, /Débusque/); let spread = 0;
+  const {events} = run(k, s, 24, {}, (_, now, turn) => {
+    assert.equal(eventsOf(turn, 'wound').length + eventsOf(turn, 'fall').length, 0, 'la meute ne blesse pas');
+    const beast = prey(now, now.a); if (k.readout(now.log)?.state !== 'bay') return;
+    const a = bodies(k, now).map(h => rangeTo(beast, h.at, radius)).filter(r => r.distance < bay.reachM + 2).map(r => r.bearing).sort((x, y) => x - y);
+    if (a.length === 3) spread = Math.max(spread, Math.min(...a.map((v, i) => i ? v - a[i - 1] : a[0] + 2 * Math.PI - a[2])));
+  });
+  assert.ok(spread > .9, 'autour de la bête · ' + spread); assert.ok(events.filter(e => e.type === 'snapped').length >= 2);
+  assert.ok(k.register.hounds.filter(h => h.health < breeds.cornu.health).length >= 2, 'plusieurs sont mordus'); void alone;
+});
+
+test('en garde chacun brise une charge à son tour ; à terre un compagnon se soigne sur place', () => {
+  const s = scene('stalker', {distance: 200, bearing: 0}), k = pack(s); run(k, s, 3); k.order(s.log, 'guard');
+  for (let i = 0; i < 3; i++) { assert.ok(k.presence(s.log).guards, String(i)); k.step(s.log, dt, {events: [{type: 'broken', id: 'x', harm: 10}], state: s.hunt}); }
+  assert.equal(k.presence(s.log).guards, false); assert.equal(k.register.hounds.filter(h => h.health < breeds.cornu.health).length, 3);
+  k.presence(s.log); run(k, s, breeds.cornu.breakS + .5); assert.ok(k.presence(s.log).guards);
+  const id = k.readout(s.log).pack[0].id; k.register = api.amendHound(k.register, id, {health: 0, down: true}); k.step(s.log, dt, {events: [], state: s.hunt});
+  const at = bodies(k, s).find(h => h.id === id); assert.equal(at.mood, 'down'); run(k, s, 3); assert.equal(bodies(k, s).length, 3, 'il n’est pas abandonné');
+  Object.assign(s.log.exo, near(at.at, 0, 1.4)); s.log.exo.heading = Math.PI; assert.ok(k.hurt(s.log, false)); assert.ok(k.tend(s.log)); assert.equal(k.register.hounds.find(h => h.id === id).down, false);
+});
+
+test('la meute ne change ni le registre, ni le nombre de chiens', () => {
+  const store = mem(), s = scene('stalker', {distance: 200, bearing: 0}), k = pack(s, 'cornu', 2, store); run(k, s, 3); assert.ok(k.persist());
+  const r = api.readHounds(store.raw); assert.equal(r.hounds.length, 3); assert.equal(r.hounds.filter(h => h.at).length, 1); assert.equal(new api.ExoHoundSession(store).locked, false);
+});

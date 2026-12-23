@@ -6,6 +6,9 @@
 .hound small,.hound header small{color:#e4dfd0;opacity:1}
 .bar{height:3px;background:rgba(255,255,255,.16)}
 .bar::before{content:'';display:block;height:100%;width:var(--fill);background:var(--hound,#d6a86a);transition:width .2s}
+.mate{display:grid;grid-template-columns:1fr 62px;gap:8px;align-items:center}
+.mate[data-down]{--hound:#ff7656}
+.mate b{display:inline-block}
 .hound .prey{color:#ffd98a}
 .prey b{display:inline-block}
 .hound .orders{display:none;flex-wrap:wrap;gap:6px}
