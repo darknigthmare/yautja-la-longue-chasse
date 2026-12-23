@@ -34,6 +34,7 @@ import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exo
 import {exoWeather} from './exoWeather';
 import {readTech, techOf, techTuning} from './exoTech';
 import {readGadgets} from './exoGadgets';
+import type {EventScene} from './exoEventSession';
 import {airNote, clearAir, decoyTuning, senseAir, type SenseAir} from './exoSenses';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
@@ -107,6 +108,8 @@ export class ExoHuntSession {
   private harm: {id: string; damage: number}[] = [];
   /** Set by the climate of the world. */
   breath = 1;
+  /** What a column of animals around the hunter hides of them. */
+  among: (air: SenseAir) => SenseAir = air => air;
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
@@ -215,6 +218,7 @@ export class ExoHuntSession {
     this.wading = !!world && !!log.exo?.onFoot && !log.exo.underground && inStream(log.exo, makeTerrain(exoHuntBody(world)!), 1);
     // Running water carries the scent away, and drowns the prints.
     if (this.wading) this.air = {...this.air, scent: Math.min(this.air.scent, streamTuning.scent), marks: Math.min(this.air.marks, streamTuning.scent)};
+    this.air = this.among(this.air);
     const input = {jd, breath: this.breath, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
       wind: world && exoWind(world, jd), gear: this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival, ...leap, ...mount};
     this.action = undefined;
@@ -443,5 +447,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null};
+export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

@@ -1,3 +1,4 @@
+import {ExoEventView} from './ExoEventView';
 import {ExoMissionView,kneel} from './ExoMissionView';
 import type {TitanView} from './ExoTitanView';
 import {climbPose,layAgainst} from './ExoClimb';
@@ -88,6 +89,7 @@ export class ExoView{
   private readonly veins=new ExoVeinView();
   private readonly camps=new ExoCampView();
   private readonly missions=new ExoMissionView();
+  private readonly events=new ExoEventView();
   /** How far the hunter bows over one of their own. */
   private bow=0;
   private readonly cities=new CityView();
@@ -120,7 +122,7 @@ export class ExoView{
     this.combat.equip(this.hunter);
     this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
-    this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
+    this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.events.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.grains.mesh,this.veil.mesh,this.shadow,this.aim,this.leap.mark);
   }
 
@@ -281,7 +283,7 @@ export class ExoView{
       c.position.add(cameraTarget);
       if(session)c.position.add(this.combat.shake(f.time,this.jolt));
       // The tread of a colossus is felt before it is seen.
-      if(foot&&!this.world.still.matches){const q=this.life.titans.tremor**2*.16;c.position.x+=q*Math.sin(f.time*41);c.position.y+=q*Math.sin(f.time*53+1);}
+      if(foot&&!this.world.still.matches){const q=Math.max(this.life.titans.tremor,this.events.tremor)**2*.16;c.position.x+=q*Math.sin(f.time*41);c.position.y+=q*Math.sin(f.time*53+1);}
       c.updateMatrixWorld();
       // Everything lit on this world shares one exposure and one film curve.
       renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=air.exposure;
@@ -342,6 +344,8 @@ export class ExoView{
       if(chart&&!e.underground&&h<1200)this.camps.update(hunt?.camp,chart,{time:f.time,feet:pos,radius:b.radius,veiled:!!session?.hunt.cloaked,sun:air.key.color});
       else this.camps.hide();
       this.missions.update(e.underground?null:hunt?.mission,chart?{time:f.time,dt,chart,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},feet:pos,sun:air.key.color,night:masked?.35:1-T.MathUtils.smoothstep(this.sky.sunlight.y,-.05,.24),own:this.world.hunterId,still:this.world.still.matches}:null);
+      this.events.update(h<1200?hunt?.event:null,chart&&!e.underground?{time:f.time,dt,chart,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:a=>chart.yaw(e,a),camera:c,night:1-T.MathUtils.smoothstep(this.sky.sunlight.y,-.08,.2),cover:weather.cover,masked,still:this.world.still.matches,fx:this.life.fx,soil:this.tone.setHex(land[1]).clone()}:null);
+      this.life.herd=foot||h<400?hunt?.event?.herd??null:null;
       this.veins.root.visible=!!chart&&!e.underground&&!!hunt?.veins?.length;
       if(chart&&hunt?.veins)this.veins.update(hunt.veins,chart,vision);
       if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt,fall:weather.fall,wet:weather.wet},{system:f.systemId,body:b.id},hunt?.wild);
@@ -388,7 +392,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.banned.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.banned.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

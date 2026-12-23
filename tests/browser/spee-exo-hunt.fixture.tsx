@@ -11,6 +11,7 @@ import {starCommand,starTarget,stepStarflight} from '../../app/game/spee/starfli
 import {exoCommand,stepExo} from '../../app/game/spee/exoSurface';
 import {exoStorm,exoWeather} from '../../app/game/spee/exoWeather';
 import {CLIMATE_KEY} from '../../app/game/spee/exoClimate';
+import {EVENT_KEY,craterOf,eventAt,eventTuning,herdsNear,ironOf,leadAt,occurrence,onRoute,radiantOf,strikesNear} from '../../app/game/spee/exoEvents';
 import {mul,starSystem,STAR_SYSTEMS,stellarPositions} from '../../app/game/spee/starCatalog';
 import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
@@ -46,7 +47,7 @@ type Sky={/** This very world. */world?:string;/** Its own storm blows, comes wi
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
 /** A real city of this style. `at` and `look`: metres of its plan, or 'roof' for the nearest tall terrace. */
 type CityStage={style?:string;sun:number;at:[number,number]|'roof';look?:[number,number]};
-type Stage={/** A hound already out: from the hunter, metres and side. */hound?:{breed:Breed;distance:number;bearing?:number;order?:Hound['order'];health?:number;down?:boolean;bond?:number};/** What is left of the mesh or the filter. */guard?:number;/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={/** A dated event of this world, at a moment when the sun stands near `sun`. `age`: seconds since a stone fell, negative before. */event?:{kind:'sky'|'stone'|'herd';sun:number;age?:number;distance?:number;side?:number;ahead?:number;/** Where the head is raised to. */up?:number;/** Face the point the stones come from. */sky?:boolean};/** A hound already out: from the hunter, metres and side. */hound?:{breed:Breed;distance:number;bearing?:number;order?:Hound['order'];health?:number;down?:boolean;bond?:number};/** What is left of the mesh or the filter. */guard?:number;/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -141,6 +142,23 @@ async function stage(o:Stage){
   stepExo(log,idle,13);exoCommand(log,'interact');exoCommand(log,'interact');
   const e=log.exo!,w={system:o.system,body:body.id};
   e.heading=o.heading??0;
+  localStorage.removeItem(EVENT_KEY);
+  if(o.event){
+    const {kind,sun,age=20,distance=9,side=1,ahead=0}=o.event,ground=makeTerrain(body,[],o.system),from=Math.floor(f.time/2100),date=kind==='herd'?'migration' as const:'meteors' as const;let best=9,go=()=>{};
+    const high=(p:{lat:number;lon:number},time:number)=>{const home=starSystem(o.system)!,at=stellarPositions(home,time),star=at.get(home.suns[0].id)!,q=at.get(body.id)!,r=rotateBody({x:star.x-q.x,y:star.y-q.y,z:star.z-q.z},body,time,true),{up}=surfaceFrame(p);return (r.x*up.x+r.y*up.y+r.z*up.z)/Math.hypot(r.x,r.y,r.z);};
+    for(let n=from;n<from+240;n++){
+      const d=occurrence(w,date,n),mid=(d.start+d.end)/2,miss=Math.abs(high(e,mid)-sun)+.6*Math.max(0,exoWeather(body,e,mid).cover-.25);
+      if(miss>=best)continue;
+      if(kind==='sky'){best=miss;go=()=>{f.time=d.start+40;e.heading=radiantOf(w,d.n).bearing;};continue;}
+      if(kind==='stone'){
+        const s=strikesNear(w,d,e,ground).filter(v=>ironOf(v)>1&&ground.footing(v)-ground.sample(v)<.2).sort((a,b)=>rangeTo(e,a,body.radius).distance-rangeTo(e,b,body.radius).distance)[0];if(!s)continue;
+        best=miss;go=()=>{f.time=s.time+age;Object.assign(e,travel(s,side,distance+craterOf(s),body.radius));e.heading=rangeTo(e,s,body.radius).bearing;};continue;
+      }
+      const h=herdsNear(w,d,e,ground)[0];if(!h)continue;
+      best=miss;go=()=>{f.time=h.start+eventTuning.migration.lastS*.45;const p=onRoute(h,leadAt(h,f.time)+ahead,side*distance,body.radius),q=onRoute(h,leadAt(h,f.time)-30,0,body.radius);Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=distance?rangeTo(e,q,body.radius).bearing:p.heading;};
+    }
+    if(best===9)throw Error('Aucun événement');go();if(o.event.up)e.pitch=o.event.up;if(o.event.sky)e.heading=radiantOf(w,Math.round(eventAt(w,'meteors',f.time).n)).bearing;delete (e as {turn?:number}).turn;
+  }
   if(o.ruin){
     const ground=makeTerrain(body),{kind,at,look,read,others=0}=o.ruin,all=ruinsNear(w,e,9000,ground).map(n=>n.site);
     const site=all.find(n=>n.kind===kind)!;

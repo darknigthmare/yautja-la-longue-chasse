@@ -94,7 +94,7 @@ export class ExoGearSession {
   }
   readout(log: SpaceLog) {
     const vein = this.target(log), used = carried(this.register.bag);
-    return {vein: vein ? {name: materialCard(vein.material).name, amount: vein.amount, room: used + vein.amount <= BAG} : null, used, warning: this.warning};
+    return {vein: vein ? {name: materialCard(vein.material).name, amount: vein.amount, room: used + vein.amount <= BAG} as {name: string; amount: number; room: boolean; /** Seconds before it can be held. */ hot?: number} : null, used, warning: this.warning};
   }
 
   persist() {
