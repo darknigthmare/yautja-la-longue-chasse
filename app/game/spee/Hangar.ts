@@ -5,11 +5,15 @@ import { Panels } from './models';
 import { Carrier } from './Carrier';
 import type { FlagshipHullSpec } from '../systems/flagshipHulls';
 import { CLASSIC_HULL } from './hull';
+import { clanBlocked, clanDeck, gateOpening } from './clanDeck';
+import { clanMoods } from './clanLight';
+import type { ClanRooms } from './ClanRooms';
 
 // The outboard lanes are reserved for the docking arms. A pilot can enter
 // the central aisle only from the ramp foot, never through a wing or nose.
 export function hangarBlocked(x: number, z: number, spec:FlagshipHullSpec=CLASSIC_HULL) {
-  if (Math.abs(x) > 10 || z > 19 || z < -11) return true;
+  if (z > 19) return clanBlocked(x, z);
+  if (Math.abs(x) > 10 || z < -11) return true;
   if (Math.abs(Math.abs(x) - 2.7) < .96 && Math.abs(z - 17.4) < .83) return true;
   const sections=spec.silhouette.sections,side=Math.abs(x);
   const end=Math.max(7,sections[sections.length-1].z+.5);
@@ -96,8 +100,9 @@ function berth() {
       b.beam(blue, [.05*s, .025, z], [.48*s, .025, z + .3], .034, true);
       b.box(bronze, 2*s, .012, z, .38, .013, .11);
     }
-    b.box(iron, s*6, 4, 20.86, 11.93, 8, .48);
-    b.box(charcoal, s*.89, 1.65, 20.55, 1.72, 3.3, .25);
+    // The aft wall leaves the gate of the clan rooms free.
+    b.box(iron, s*6.8, 4, 20.86, 10.4, 8, .48);
+    b.box(iron, s*.8, 5.65, 20.86, 1.6, 4.7, .48);
     b.beam(bronze, [s*1.8, 0, 20.39], [s*1.8, 3.3, 20.39], .34);
     b.box(blue, s*1.8, 1.68, 20.17, .08, 3.32, .03, true);
     for (let j = 0; j < 3; j++) {
@@ -178,16 +183,33 @@ function stars() {
   return field;
 }
 
+const tone=new T.Color();
+/** One leaf of the gate, with the chevrons it always wore. */
+function gateLeaf(s:number) {
+  const b=new Panels();
+  b.box(charcoal,s*.76,1.62,20.62,1.5,3.22,.22);
+  for(let i=0;i<5;i++)b.beam(steel,[s*.08,.35+i*.6,20.49],[s*1.4,.75+i*.6,20.49],.09);
+  b.box(bronze,s*.07,1.62,20.48,.1,3.2,.08);
+  b.box(blue,s*.13,1.62,20.47,.02,2.7,.03,true);
+  return b.build('clan-gate-'+s);
+}
+
 export class Hangar {
   readonly root = new T.Group();
   private carrier?:Carrier;
   private locks:T.Group[];
   private lamp = new T.PointLight(0xff9a5d, 25, 9);
+  private skylight=new T.HemisphereLight(0xc9dfff,0x737289,1.36);
+  private rim=new T.DirectionalLight(0x9fe0ff,2.7);
+  private fill=new T.DirectionalLight(0xffd0a6,1.7);
+  private pad=new T.PointLight(0x6ef6ff,33,11);
   private solar=new T.Vector3();
   private shadow=new T.Mesh(new T.CircleGeometry(1,40),new T.MeshBasicMaterial({
     color:0x060a0c,transparent:true,opacity:.63,depthWrite:false,
   }));
   private lights=new T.Group();
+  private leaves=[gateLeaf(-1),gateLeaf(1)];
+  private aft?:ClanRooms;
   private structure=berth();
   private sky=new T.Group();
   private axes=new T.Matrix3();
@@ -246,13 +268,10 @@ export class Hangar {
       planet.position.set(0,-162,-78).setLength(180).add(camera.position);
       planet.updateMatrixWorld(true);
     };
-    const skylight = new T.HemisphereLight(0xc9dfff, 0x737289, 1.36);
-    const rim = new T.DirectionalLight(0x9fe0ff, 2.7);
+    const {skylight,rim,fill,pad}=this;
     rim.position.set(6, 9, -8);
-    const fill = new T.DirectionalLight(0xffd0a6, 1.7);
     fill.position.set(-5, 4, 9);
     this.lamp.position.set(0, 2.9, 3.69);
-    const pad = new T.PointLight(0x6ef6ff, 33, 11);
     pad.position.set(0, 4, 10);
     this.shadow.rotation.x=-Math.PI/2;
     this.shadow.position.y=.017;
@@ -260,7 +279,7 @@ export class Hangar {
     this.sky.add(stars(),planet);
     this.lights.add(skylight,rim,fill,this.lamp,pad);
     this.structure.add(...this.locks);
-    this.root.add(this.structure,this.sky,this.shadow,this.lights);
+    this.root.add(...this.leaves,this.structure,this.sky,this.shadow,this.lights);
     scene.add(this.root);
   }
 
@@ -272,10 +291,12 @@ export class Hangar {
       this.root.add(this.carrier.root);
     }
     if(this.carrier)this.carrier.root.visible=!outside;
+    this.carrier?.board(!outside);
     this.locks[0].position.x=-.83*(1-clamps);
     this.locks[1].position.x=.83*(1-clamps);
     this.sky.visible=false;
     this.structure.visible=!outside;
+    for(const leaf of this.leaves)leaf.visible=!outside;
     this.shadow.visible=!outside&&opacity>0;
     this.shadow.position.z=z;
     this.shadow.material.opacity=.63*opacity;
@@ -293,7 +314,26 @@ export class Hangar {
     this.lamp.intensity = 25 + 2.4*Math.sin(time * 2.3);
   }
 
+  /** The rooms of the clan, aft of the gate: `rooms` is built once the hunter stands on the deck. */
+  enter(p:{x:number;y?:number;z:number},time:number,camera:T.PerspectiveCamera,tall:number,rooms:()=>ClanRooms) {
+    if(!this.aft){this.aft=rooms();this.root.add(this.aft.root);}
+    const open=gateOpening(p),inside=p.z>clanDeck.gate.z;
+    this.leaves.forEach((leaf,i)=>{leaf.position.x=(i?1:-1)*1.46*open;});
+    this.aft.update(p,time,camera,tall);
+    const far=inside&&!open;
+    this.structure.visible=!far;this.carrier?.board(true);if(this.carrier)this.carrier.root.visible=!far;
+    this.shadow.visible&&=!far;
+    // The same five lights serve every room, so that no material is ever rebuilt on the way.
+    const hall=T.MathUtils.smoothstep(p.z,56,68),bridge=T.MathUtils.smoothstep(-p.x,13,23)*(1-hall),room=T.MathUtils.smoothstep(p.z,20,29)*(1-hall)*(1-bridge),home=Math.max(0,1-hall-bridge-room);
+    const parts=[[clanMoods.hangar,home],[clanMoods.trophies,room],[clanMoods.bridge,bridge],[clanMoods.hall,hall]] as const;
+    const blend=(key:'sky'|'ground'|'key'|'fill',out:T.Color)=>{out.setRGB(0,0,0);for(const [m,k] of parts)if(k)out.add(tone.set(m[key]).multiplyScalar(k));};
+    const sum=(key:'dome'|'keyed'|'filled')=>parts.reduce((n,[m,k])=>n+m[key]*k,0);
+    blend('sky',this.skylight.color);blend('ground',this.skylight.groundColor);blend('key',this.rim.color);blend('fill',this.fill.color);
+    this.skylight.intensity=sum('dome');this.rim.intensity=sum('keyed');this.fill.intensity=sum('filled');
+  }
+
   dispose() {
+    this.aft?.dispose();this.aft=undefined;
     this.carrier?.dispose();
     this.carrier=undefined;
     this.root.removeFromParent();

@@ -121,8 +121,11 @@ export function biosphereForHud(log:SpaceLog){
   const current=active(log);
   if(!current||!log.biosphere||current.e.underground)return;
   const {e,b}=current;
-  const regions=localHabitats(log.biosphere,e,b).map(h=>({...h,
-    animals:h.animals.filter(a=>rangeTo(e,a,b.radius).distance<=SENSE_RANGE)}));
+  const regions=localHabitats(log.biosphere,e,b).map(h=>{
+    const near={...h,animals:h.animals.filter(a=>rangeTo(e,a,b.radius).distance<=SENSE_RANGE)},kin=societies.get(h);
+    if(kin)societies.set(near,kin);
+    return near;
+  });
   return {fraction:log.biosphere.fraction,regions};
 }
 function blocked(terrain:ExoTerrain,p:ExoPoint){
@@ -168,6 +171,139 @@ function nearest(h:Habitat,a:Resident,r:number,range:number,mate=false){
   }
   if(target)return {target,...rangeTo(a,target,r)};
 }
+// ---- Habits. Everything here is disposable: a save only keeps where each animal stands and lives. ----
+
+/** What the place tells its animals: how dark it is, 0 to 1, and the way out of a disaster. */
+export type Surroundings={dark:number;dread?:(p:ExoPoint,seed:number)=>{bearing:number;dead:boolean}|null};
+type Herd={leader:Resident;alarm?:{heading:number;until:number}};
+type Society={until:number;herds:Map<number,Herd>;pack:Resident[];prey?:{target:Resident;until:number};water:Map<number,ExoPoint|null>;drinking:number;asleep:number;denned:number};
+const societies=new WeakMap<Habitat,Society>();
+const HERD=16,PACK_SHARE=16,DRINK_S=300,DRINK_SHARE=.17;
+const part=(a:Resident,n:number)=>a.seed*n%1;
+/** Families gather around their eldest, and follow it when it moves its range. */
+function society(h:Habitat,terrain:ExoTerrain):Society{
+  let s=societies.get(h);
+  if(!s)societies.set(h,s={until:0,herds:new Map(),pack:[],water:new Map(),drinking:0,asleep:0,denned:0});
+  if(h.ticks<s.until&&h.ticks>s.until-9)return s;
+  s.until=h.ticks+8;s.drinking=s.asleep=s.denned=0;
+  const old=s.herds;s.herds=new Map();s.pack=[];
+  for(const a of h.animals){
+    if(!a.energy)continue;
+    if(a.hunter){s.pack.push(a);continue;}
+    const herd=s.herds.get(a.plot);
+    if(!herd)s.herds.set(a.plot,{leader:a,alarm:old.get(a.plot)?.alarm});
+    else if(a.age>herd.leader.age)herd.leader=a;
+  }
+  s.pack.sort((a,b)=>b.age-a.age);
+  if(s.prey&&(s.prey.until<h.ticks||!s.prey.target.energy||!h.animals.includes(s.prey.target)))s.prey=undefined;
+  const join=(a:Resident,leader:Resident,wide:number)=>{
+    if(a===leader||rangeTo(a.home,leader.home,terrain.radius).distance<=wide)return;
+    const q=travel(leader.home,a.seed*957,4+12*part(a,551),terrain.radius);
+    if(blocked(terrain,q))return;
+    a.home=point(q);a.plot=leader.plot;
+  };
+  for(const a of h.animals)if(a.energy)join(a,a.hunter?s.pack[0]:s.herds.get(a.plot)!.leader,a.hunter?26:HERD*1.6);
+  return s;
+}
+/** The nearest bank of running water around a patch, looked for once. */
+function waterNear(s:Society,h:Habitat,i:number,terrain:ExoTerrain){
+  const known=s.water.get(i);
+  if(known!==undefined)return known;
+  let found:ExoPoint|null=null;
+  for(let r=14;r<=98&&!found;r+=7)for(let k=0;k<12&&!found;k++){
+    const q=travel(h.plots[i]!,k*TAU/12,r,terrain.radius),v=geoid(q,terrain.radius);
+    if(Math.abs(terrain.stream(v.x,v.y,v.z))<1&&!blocked(terrain,q))found=point(travel(h.plots[i]!,k*TAU/12,r-4,terrain.radius));
+  }
+  s.water.set(i,found);
+  return found;
+}
+/** What an animal at peace does at this hour. Nothing means its ordinary meal. */
+function habit(h:Habitat,a:Resident,s:Society,dark:number,terrain:ExoTerrain):Steering|undefined{
+  const r=terrain.radius,time=h.ticks*STEP;
+  if(a.hunter){
+    // The pack sleeps through the day, at its den, while it is fed.
+    if(dark<.3&&a.energy>.5&&rangeTo(a,a.home,r).distance<14){a.activity='rest';s.denned++;return {heading:a.heading,rate:0};}
+    return;
+  }
+  const {leader}=s.herds.get(a.plot)??{};
+  if(a.age<MATURITY){
+    // The young never leave the flank of an adult, except to run around it.
+    const adult=leader&&leader!==a?nearestAdult(h,a,r)??leader:undefined;
+    if(!adult)return;
+    const to=rangeTo(a,adult,r);
+    if(to.distance>4.5){a.activity='migrate';return {heading:to.bearing,rate:to.distance>12?4.2:2.4};}
+    if(dark<.5&&(time+part(a,97)*23)%23<6){a.activity='migrate';return {heading:to.bearing+Math.PI*.55,rate:3.1};}
+    a.activity='rest';return {heading:a.heading,rate:0};
+  }
+  // Once in a while the whole family goes to the water, the eldest first.
+  if(dark<.7&&(time/DRINK_S+a.plot*.37)%1<DRINK_SHARE){
+    const water=waterNear(s,h,a.plot,terrain);
+    if(water){
+      const spot=travel(water,part(a,211)*TAU,2+4*part(a,389),r),to=rangeTo(a,spot,r);
+      if(to.distance>2){a.activity='migrate';return {heading:to.bearing,rate:a===leader?2.7:2.4+.5*part(a,71)};}
+      a.activity='graze';s.drinking++;return {heading:a.heading,rate:0};
+    }
+  }
+  // Night: they lie together. One stays up, and a hungry one still feeds.
+  if(dark>.6&&a!==leader&&a.energy>.76&&rangeTo(a,a.home,r).distance<20){a.activity='rest';s.asleep++;return {heading:a.heading,rate:0};}
+}
+function nearestAdult(h:Habitat,a:Resident,r:number){
+  let best=Infinity,adult:Resident|undefined;const p=geoid(a,r);
+  for(const o of h.animals){
+    if(o.hunter||o.age<MATURITY||o.plot!==a.plot||!o.energy)continue;
+    const q=geoid(o,r),d=(p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2;
+    if(d<best){best=d;adult=o;}
+  }
+  return adult;
+}
+/** One hunts, all hunt: the others go around, and all of them eat. */
+function packHunt(h:Habitat,a:Resident,s:Society,dark:number,contact:ReturnType<typeof nearest>,r:number):Steering|undefined{
+  if(a.age<MATURITY)return;
+  const hungry=a.energy<(dark>.5?.6:.5);
+  if(!s.prey&&hungry&&contact&&contact.distance>2.25)s.prey={target:contact.target,until:h.ticks+Math.round(26/STEP)};
+  if(!s.prey||a.energy>.9)return;
+  const {target}=s.prey,to=rangeTo(a,target,r);
+  if(!target.energy||to.distance>110)return;
+  if(to.distance<=2.25){
+    target.energy=0;deposit(h,target,.36);h.kills++;s.prey=undefined;a.energy=1;a.activity='rest';
+    for(const mate of s.pack)if(mate!==a&&mate.energy&&rangeTo(a,mate,r).distance<PACK_SHARE)mate.energy=saturate(mate.energy+.45);
+    return {heading:a.heading,rate:0};
+  }
+  const side=(s.pack.indexOf(a)+1)%3-1;
+  a.activity='hunt';
+  return {heading:to.bearing+(to.distance>9?side*Math.atan2(11,to.distance):0),rate:to.distance>40?5.2:7.3};
+}
+/** What the mask can say of the animals around: one short line, or nothing. */
+export function lifeNow(log:SpaceLog){
+  const at=active(log);
+  let text='';
+  if(at&&!at.e.underground)for(const h of localHabitats(log.biosphere,at.e,at.b)){
+    const s=societies.get(h);
+    if(!s||!h.animals.some(a=>rangeTo(at.e,a,at.b.radius).distance<SENSE_RANGE))continue;
+    if(s.prey&&s.pack.filter(a=>a.activity==='hunt').length>1)return 'Meute en chasse';
+    if([...s.herds.values()].some(v=>v.alarm&&v.alarm.until>h.ticks))text='Troupeau en fuite';
+    else if(s.drinking>1)text||='Troupeau à l’eau';
+    else if(s.asleep>2)text||='Troupeau endormi';
+    else if(s.denned)text||='La meute dort';
+  }
+  return text;
+}
+/** An empty range does not stay empty: a pair or a small family walks in from the next region, out of sight. */
+function settle(h:Habitat,e:ExoPoint,terrain:ExoTerrain){
+  const grazers=h.animals.filter(a=>!a.hunter).length,hunters=h.animals.length-grazers;
+  const hunter=grazers>14&&hunters<2;
+  if(!hunter&&grazers>=6||h.animals.length>ANIMAL_LIMIT-3)return;
+  const ways=h.plots.flatMap((p,i)=>p&&p.food>.2&&rangeTo(e,p,terrain.radius).distance>SENSE_RANGE&&!blocked(terrain,p)?[i]:[]);
+  if(!ways.length)return;
+  const plot=ways[Math.floor(spatialHash(h.ticks,h.births,h.losses,terrain.seed)*ways.length)],home=point(h.plots[plot]!);
+  for(let i=0;i<(hunter?2:3);i++){
+    const seed=spatialHash(h.ticks,h.x*7+i,h.y*5+h.z,terrain.seed+91);
+    if(h.animals.some(a=>a.seed===seed))continue;
+    const at=point(travel(home,i*2.1,3,terrain.radius));
+    h.animals.push({...at,home,plot,seed,hunter,age:MATURITY+30+90*spatialHash(i,h.ticks,3,terrain.seed),heading:wrap(i*2),stride:0,energy:.7,rest:20,activity:'rest'});
+    h.migrations++;
+  }
+}
 function breed(h:Habitat,a:Resident,terrain:ExoTerrain){
   if(a.rest>0||a.age<MATURITY||a.energy<.72||h.animals.length>=ANIMAL_LIMIT||
      a.activity==='flee'||a.activity==='migrate'||a.activity==='hunt')return;
@@ -189,15 +325,18 @@ function deposit(h:Habitat,a:Resident,amount:number){
   const plot=h.plots[a.plot]!;
   plot.litter=saturate(plot.litter+amount);
 }
-function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain):Steering|undefined{
-  const r=b.radius,home=rangeTo(a,a.home,r);
+function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain,around?:Surroundings):Steering|undefined{
+  const r=b.radius,home=rangeTo(a,a.home,r),kin=around&&society(h,terrain);
   const contact=nearest(h,a,r,a.hunter?67:14);
+  if(kin&&a.hunter){const chase=packHunt(h,a,kin,around.dark,contact,r);if(chase)return chase;}
+  const herd=kin&&!a.hunter?kin.herds.get(a.plot):undefined;
   if(contact){
     if(!a.hunter){
       a.activity='flee';
+      if(herd)herd.alarm={heading:contact.bearing+Math.PI,until:h.ticks+16};
       return {heading:contact.bearing+Math.PI,rate:a.age<MATURITY?3.9:5.1};
     }
-    if(a.hunter&&a.age>=MATURITY&&a.energy<.54){
+    if(!kin&&a.age>=MATURITY&&a.energy<.54){
       if(contact.distance<=2.25){
         contact.target.energy=0;deposit(h,contact.target,.36);
         a.energy=1;h.kills++;
@@ -208,6 +347,10 @@ function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain):Steering|und
       return {heading:contact.bearing,rate:7.3};
     }
   }
+  // One head goes up, the whole family runs the same way.
+  if(herd?.alarm&&herd.alarm.until>h.ticks){a.activity='flee';return {heading:herd.alarm.heading,rate:a.age<MATURITY?3.9:5.1};}
+  const mood=kin&&habit(h,a,kin,around.dark,terrain);
+  if(mood)return mood;
   if(home.distance>22){
     a.activity='migrate';
     return {heading:home.bearing,rate:2.6};
@@ -223,7 +366,7 @@ function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain):Steering|und
 }
 /** An encounter can own visitor detection and movement of engaged residents only. */
 export type ResidentControl=(habitat:Readonly<Habitat>,animal:Readonly<Resident>)=>boolean;
-function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?:ResidentControl){
+function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?:ResidentControl,around?:Surroundings){
   const visitor=controlled?undefined:e;
   h.ticks++;
   const fertility=growth(b);
@@ -237,6 +380,7 @@ function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?
     const ceiling=fertility*(1-p.stress*.7);
     p.food=saturate(p.food+(ceiling-p.food)*STEP*.02+decay*(1-p.food));
   }
+  if(around&&h.ticks%720===0)settle(h,e,terrain);
   const before=h.animals.length;
   for(let i=0;i<before;i++){
     const a=h.animals[i];
@@ -247,7 +391,10 @@ function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?
     if(a.age>540+340*(a.seed*315%1)||!a.energy){a.energy=0;deposit(h,a,.66);h.losses++;continue;}
     if(controlled?.(h,a))continue; // Metabolism and natural death still run above.
     const alarm=visitorAlarm(a,visitor,b.radius);
-    const steer=alarm===undefined?forage(h,a,b,terrain):undefined;
+    const fear=around?.dread?.(a,a.seed);
+    if(fear?.dead){a.energy=0;deposit(h,a,.66);h.losses++;continue;}
+    const steer=alarm!==undefined?undefined:fear?{heading:fear.bearing,rate:a.age<MATURITY?4.6:6.6}:forage(h,a,b,terrain,around);
+    if(fear)a.activity='flee';
     const was=point(a);
     prior.set(a,{...was,heading:a.heading,stride:a.stride});
     if(graze(a,visitor,b.radius,h.ticks*STEP,STEP,steer))a.activity='flee';
@@ -263,8 +410,9 @@ function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?
 }
 
 /** Fixed 8 Hz ecosystem clock. An optional controller replaces the visitor alarm;
- * it returns true only for residents whose locomotion it handles itself. */
-export function stepBiosphere(log:SpaceLog,seconds:number,controlled?:ResidentControl){
+ * it returns true only for residents whose locomotion it handles itself. `around` wakes the habits:
+ * families, packs, nights, water and the fear of disasters. */
+export function stepBiosphere(log:SpaceLog,seconds:number,controlled?:ResidentControl,around?:Surroundings){
   if(!Number.isFinite(seconds)||seconds<=0)return;
   const current=active(log);
   if(!current)return;
@@ -276,7 +424,7 @@ export function stepBiosphere(log:SpaceLog,seconds:number,controlled?:ResidentCo
   if(!count&&life.regions.some(h=>h.body===b.id))return;
   const terrain=makeTerrain(b,log.exoDigs,system,log.exoGalleries);
   const regions=load(log,e,b,system,terrain);
-  for(let n=0;n<count;n++)for(const r of regions)evolve(r,e,b,terrain,controlled);
+  for(let n=0;n<count;n++)for(const r of regions)evolve(r,e,b,terrain,controlled,around);
 }
 export function disturbBiosphere(log:SpaceLog,site:ExoPoint){
   const current=active(log);

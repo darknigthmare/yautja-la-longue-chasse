@@ -15,6 +15,8 @@ type Breath = {tied: boolean; spend(cost: number, restTicks: number): boolean} |
 /** Joins the rules of the leap to the running expedition. Never draws, never saves: the log keeps the
  * ground point under the feet, so that every record made in the air is a valid one. */
 export class ExoLeapSession {
+  /** Share of the gravity of the world that a tide leaves here. */
+  pull = 1;
   private leap: Leap | null = null;
   private cable?: Cable;
   private height = 0;
@@ -30,7 +32,7 @@ export class ExoLeapSession {
     // Drills change the ground: the parts that make it are compared, not copied.
     const key = [f.systemId, b.id, log.exoDigs, log.exoDigs?.reduce((n, d) => n + d.depth, 0), log.exoGalleries, log.exoGalleries?.reduce((n, d) => n + d.sections, 0)];
     if (!this.ground || key.some((k, i) => k !== this.ground!.key[i])) this.ground = {key, terrain: makeTerrain(b, log.exoDigs, f.systemId, log.exoGalleries), g: gravityOf(b)};
-    return {e, b, world: {system: f.systemId, body: b.id}, ...this.ground};
+    return {e, b, world: {system: f.systemId, body: b.id}, ...this.ground, g: this.ground.g * this.pull};
   }
   /** Gravity of this world over that of the Earth, while on foot. */
   weight(log: SpaceLog) { const p = this.place(log); return p && p.g / EARTH_G; }

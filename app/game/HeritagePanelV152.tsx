@@ -81,7 +81,7 @@ export default function HeritagePanelV152({ save, disabled, onAction }: {
               : <><button type="button" data-heritage-seal disabled={disabled || !weaponId} onClick={() => { if (weaponId) run({ kind: "seal", weaponId }); }}>Confirmer · sceller définitivement</button><button type="button" onClick={() => setConfirming(false)}>Annuler</button></>}
           </div>
           {!eligibility.allowed && <p className={styles.proposed}>{eligibility.reason}</p>}
-          <p className={styles.proposed}>Déclencheur proposé : {retirement.label}. Une mort en Hardcore scelle aussi le legs, à la clôture confirmée de la chronique. Le sacrifice Black God (hors canon) scelle aussi le legs, après la victoire de l’épreuve finale. La fin BB-E2 n’existe pas encore dans le jeu.</p>
+          <p className={styles.proposed}>Déclencheur proposé : {retirement.label}. Une mort en Hardcore scelle aussi le legs, à la clôture confirmée de la chronique. Le sacrifice Black God (hors canon) scelle aussi le legs, après la victoire de l’épreuve finale. Une mort dans la dernière traque (fin BB-E2) ne laisse que la légende : ni masque, ni arme, ni bonus d’honneur.</p>
         </>}
       </article>
     </div>}
@@ -89,6 +89,6 @@ export default function HeritagePanelV152({ save, disabled, onAction }: {
     <details><summary>Source</summary><ul>
       <li>{HERITAGE_SOURCE_V152.decision}</li><li>{HERITAGE_SOURCE_V152.mask}</li><li>{HERITAGE_SOURCE_V152.weapon}</li>
       <li>{HERITAGE_SOURCE_V152.legend}</li><li>{HERITAGE_SOURCE_V152.bonus}</li>
-    </ul><p className={styles.note}>Bonus appliqué : +{HERITAGE_BONUS_HONOR_V152} d’honneur. Le dossier s’ouvre dans la galerie du Mausolée. Une provenance attestée donne accès au repère de terrain.</p></details>
+    </ul><p className={styles.note}>Bonus appliqué : +{HERITAGE_BONUS_HONOR_V152} d’honneur, sauf après la dernière traque (fin BB-E2). Le dossier s’ouvre dans la galerie du Mausolée. Une provenance attestée donne accès au repère de terrain.</p></details>
   </section>;
 }

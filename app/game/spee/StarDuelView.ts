@@ -6,6 +6,7 @@ import {StarSparks} from './StarSparks';
 import {sub} from './starCatalog';
 import type {DuelScene} from './starDuelSession';
 import type {StarFlight} from './starflight';
+import {Slim} from './Slim';
 
 const BOLTS = 48, CORD = 32;
 /** Drawn larger than life, or a 33 m ship would be a speck at the range of a duel. */
@@ -33,6 +34,7 @@ export function pilotMouth(f: StarFlight, eye: T.Vector3, barrel: number, hull: 
 
 /** Rival ship, bolts, blasts and the two aiming marks. One scene centred on the camera. */
 export class StarDuelView {
+  private readonly slim = new Slim();
   private readonly scene = new T.Scene();
   private readonly key = new T.DirectionalLight(0xffedcd, 2.7);
   private ship?: {id: FoeShip; root: T.Object3D; muzzles: T.Vector3[]; skins: T.Material[]};
@@ -214,6 +216,7 @@ export class StarDuelView {
         this.frame.material.color.setHex(d.mode === 'recover' ? 0xffd27a : 0xff6a45);
       }
     }
+    this.slim.update(cam, renderer.domElement.height, [this.scene]);
     renderer.render(this.scene, cam);
   }
   dispose() {

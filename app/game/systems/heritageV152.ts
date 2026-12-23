@@ -18,6 +18,7 @@ import { MISSIONS, WEAPONS } from "../data";
 import { V6_MASK_VISUAL_BY_ID } from "../v6Visuals";
 import { preservedBiomaskV62, referenceBiomaskPathV62, referenceBiomaskV62 } from "../biomaskCatalogueV62";
 import { getChronicleRank, type ChronicleRankId } from "./clanChronicle";
+import { exileChronicleClosedV1 } from "./exileFinaleStateV1.ts";
 
 export const HERITAGE_V152_VERSION = 1 as const;
 
@@ -33,6 +34,9 @@ export const HERITAGE_SOURCE_V152 = {
 
 /** Bible : « 100 d'honneur » (valeur elle-même marquée proposée dans la bible). */
 export const HERITAGE_BONUS_HONOR_V152 = 100 as const;
+/** BB-E2 « ne transmet que la légende » : ni masque, ni arme, ni bonus d'honneur. */
+export const heritageBonusHonorV1 = (testament: { trigger: HeritageTriggerV152 } | null): 0 | typeof HERITAGE_BONUS_HONOR_V152 =>
+  testament?.trigger === "bad-blood-e2" ? 0 : HERITAGE_BONUS_HONOR_V152;
 
 export type HeritageTriggerV152 = "black-god-sacrifice" | "hardcore-death" | "bad-blood-e2" | "elder-retirement";
 export interface HeritageTriggerDefinitionV152 {
@@ -48,6 +52,7 @@ export const HERITAGE_TRIGGERS_V152: readonly HeritageTriggerDefinitionV152[] = 
   // chronique, jamais depuis le panneau. « reachable » désigne les déclencheurs choisis au Mausolée.
   { id: "hardcore-death", label: "Mort définitive en mode Hardcore", origin: "bible", reachable: false, transmitsMask: true, transmitsWeapon: true },
   // Bible : « BB-E2 ne transmet que la légende, sans masque ». L'absence d'arme est proposée (« que la légende »).
+  // La mort au duel final l'inscrit (systems/exileFinaleV1.ts), jamais le panneau du Mausolée.
   { id: "bad-blood-e2", label: "Fin Bad Blood BB-E2 · La dernière traque", origin: "bible", reachable: false, transmitsMask: false, transmitsWeapon: false },
   // Proposé : ni le sacrifice ni le Hardcore n'existent dans le jeu. La retraite à Elder
   // (rang où la bible place la « transmission observée ») est le seul déclencheur jouable.
@@ -93,7 +98,7 @@ export interface HeritageFieldRouteV152 {
 export interface HeritageInheritanceV152 {
   testament: HeritageTestamentV152; heirOwnerCreatedAt: string; receivedAt: string;
   /** Appliqué une fois à la création ; jamais recalculé par la normalisation. */
-  bonusHonorApplied: typeof HERITAGE_BONUS_HONOR_V152;
+  bonusHonorApplied: 0 | typeof HERITAGE_BONUS_HONOR_V152;
   reputation: "descendant-de";
   weapon: HeritageWeaponOriginalV152 | null;
   lineageCompleted?: 1 | 2 | 3;
@@ -156,9 +161,9 @@ function normalizeTestament(v: unknown): HeritageTestamentV152 | null {
     ...(provenance ? { provenance } : {}) };
 }
 function normalizeInheritance(v: unknown, owner: string): HeritageInheritanceV152 | null {
-  if (!record(v) || v.heirOwnerCreatedAt !== owner || !iso(v.receivedAt) || v.reputation !== "descendant-de" ||
-    v.bonusHonorApplied !== HERITAGE_BONUS_HONOR_V152) return null;
+  if (!record(v) || v.heirOwnerCreatedAt !== owner || !iso(v.receivedAt) || v.reputation !== "descendant-de") return null;
   const testament = normalizeTestament(v.testament);
+  if (v.bonusHonorApplied !== heritageBonusHonorV1(testament)) return null;
   // Un chasseur n'hérite pas de son propre legs.
   if (!testament || testament.ownerCreatedAt === owner) return null;
   let weapon: HeritageWeaponOriginalV152 | null = null;
@@ -178,7 +183,7 @@ function normalizeInheritance(v: unknown, owner: string): HeritageInheritanceV15
       field.definitionId !== provenance.definitionId || (field.stage !== "observed" && field.stage !== "filed")) return null;
     lineageField = { missionId: provenance.missionId, definitionId: provenance.definitionId, stage: field.stage };
   }
-  return { testament, heirOwnerCreatedAt: owner, receivedAt: v.receivedAt, bonusHonorApplied: HERITAGE_BONUS_HONOR_V152,
+  return { testament, heirOwnerCreatedAt: owner, receivedAt: v.receivedAt, bonusHonorApplied: heritageBonusHonorV1(testament),
     reputation: "descendant-de", weapon, ...(completed === undefined ? {} : { lineageCompleted: completed }),
     ...(lineageField ? { lineageField } : {}) };
 }
@@ -210,6 +215,7 @@ export function sealHeritageTestamentV152(save: SealSource, choice: { trigger: H
   const definition = trigger(choice.trigger);
   if (definition?.id === "black-god-sacrifice") return { ok: false, reason: "Le sacrifice scelle son legs au moment où il est accompli, pas depuis ce panneau." };
   if (definition?.id === "hardcore-death") return { ok: false, reason: "La mort en Hardcore scelle son legs à la clôture de la chronique, pas depuis ce panneau." };
+  if (definition?.id === "bad-blood-e2") return { ok: false, reason: "La dernière traque inscrit cette légende à la mort du chasseur, pas depuis ce panneau." };
   if (!definition?.reachable) return { ok: false, reason: "Ce déclencheur n’existe pas encore dans le jeu." };
   if (definition.id === "elder-retirement") { const gate = heritageSealEligibilityV152(save); if (!gate.allowed) return { ok: false, reason: gate.reason }; }
   return sealWith(save, definition, choice.weaponId, save.appearance.biomaskId, now);
@@ -234,6 +240,21 @@ export function sealHardcoreDeathTestamentV152(save: SealSource, choice: { weapo
 export function sealBlackGodSacrificeTestamentV152(save: SealSource, choice: { weaponId: WeaponId | null; maskId: BiomaskId | null }, now: string): HeritageChangeV152 {
   const definition = trigger("black-god-sacrifice")!;
   return sealWith(save, definition, choice.weaponId, isMask(save.appearance.biomaskId) ? save.appearance.biomaskId : choice.maskId, now);
+}
+
+/**
+ * Exile finale · legend left by a hunter killed in the last hunt (BB-E2). Called only by systems/exileFinaleV1.ts.
+ * No mask, no weapon, no honour.
+ */
+export function sealLastHuntTestamentV1(save: SealSource, now: string): HeritageChangeV152 {
+  return sealWith(save, trigger("bad-blood-e2")!, null, null, now);
+}
+/**
+ * The testament an heir can really receive. A Bad Blood killed in the last hunt leaves only the legend, even when an
+ * Elder had sealed a mask and a weapon before the fall: that older seal stays unchanged in the closed chronicle.
+ */
+export function transmittedTestamentV1(campaign: unknown, testament: HeritageTestamentV152 | null): HeritageTestamentV152 | null {
+  return testament && exileChronicleClosedV1(campaign) ? { ...testament, trigger: "bad-blood-e2", maskId: null, weaponId: null } : testament;
 }
 
 function sealWith(save: SealSource, definition: HeritageTriggerDefinitionV152, weaponId: WeaponId | null, maskId: BiomaskId | null, now: string): HeritageChangeV152 {
@@ -261,13 +282,13 @@ function sealWith(save: SealSource, definition: HeritageTriggerDefinitionV152, w
       chronicleRankId: save.prologue ? getChronicleRank(save.prologue.chronicle) : null, honor: save.profile.honor,
       trophyCount: save.trophies.length, missionsCompleted: save.statistics.missionsCompleted, storyCompleted: save.storyCompleted },
   };
-  return { ok: true, state: { ...state, testament }, message: `Legs scellé : ${heritageMaskLabelV152(testament.maskId)} au mausolée, ${heritageWeaponLabelV152(testament.weaponId)} aux Archives des Lignées.` };
+  return { ok: true, state: { ...state, testament }, message: definition.id === "bad-blood-e2" ? "Seule la légende est transmise : ni masque, ni arme." : `Legs scellé : ${heritageMaskLabelV152(testament.maskId)} au mausolée, ${heritageWeaponLabelV152(testament.weaponId)} aux Archives des Lignées.` };
 }
 
 /** Lit un legs offert par une autre partie (lecture seule). */
 export function heritageTestamentOfCampaignV152(campaign: unknown): HeritageTestamentV152 | null {
   if (!record(campaign) || !iso(campaign.createdAt) || campaign.heritageV152 === undefined || campaign.heritageV152 === null) return null;
-  return normalizeHeritageV152(campaign.heritageV152, campaign.createdAt)?.testament ?? null;
+  return transmittedTestamentV1(campaign, normalizeHeritageV152(campaign.heritageV152, campaign.createdAt)?.testament ?? null);
 }
 /** Identifiant du legs déjà reçu par une partie, pour refuser toute seconde réception. */
 export function heritageClaimOfCampaignV152(campaign: unknown): string | null {
@@ -292,10 +313,10 @@ export function receiveHeritageV152(save: SaveGame, testament: unknown, claimedT
     return { ok: false, reason: "L’héritage se reçoit à la création d’une nouvelle partie." };
   if (!iso(now)) return { ok: false, reason: "Horodatage invalide." };
   const inheritance: HeritageInheritanceV152 = {
-    testament: legs, heirOwnerCreatedAt: save.createdAt, receivedAt: now, bonusHonorApplied: HERITAGE_BONUS_HONOR_V152, reputation: "descendant-de",
+    testament: legs, heirOwnerCreatedAt: save.createdAt, receivedAt: now, bonusHonorApplied: heritageBonusHonorV1(legs), reputation: "descendant-de",
     weapon: legs.weaponId ? { originalId: weaponOriginalIdV152(legs.ownerCreatedAt, legs.weaponId), weaponId: legs.weaponId, ownerId: save.createdAt, locationId: "archives-des-lignees" } : null,
   };
-  return { ok: true, save: { ...save, profile: { ...save.profile, honor: save.profile.honor + HERITAGE_BONUS_HONOR_V152 },
+  return { ok: true, save: { ...save, profile: { ...save.profile, honor: save.profile.honor + heritageBonusHonorV1(legs) },
     heritageV152: { version: HERITAGE_V152_VERSION, testament: null, inheritance } } };
 }
 

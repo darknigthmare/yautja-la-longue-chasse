@@ -7,10 +7,10 @@
         {"titre": "Trophées portés visibles", "etat": "fait"},
         {"titre": "Codes d’honneur par planète", "etat": "fait"},
         {"titre": "Contrats de ruche sans reine", "etat": "reste"},
-        {"titre": "Chasses 4 à 8 : déroulé propre", "etat": "reste"},
-        {"titre": "Boss 4 à 8 : comportements propres", "etat": "reste"},
+        {"titre": "Chasses 4 à 8 : déroulé propre", "etat": "fait"},
+        {"titre": "Boss 4 à 8 : comportements propres", "etat": "fait"},
         {"titre": "Reine mère en temps réel", "etat": "reste"},
-        {"titre": "Trois fins Bad Blood", "etat": "reste"},
+        {"titre": "Trois fins Bad Blood", "etat": "fait"},
         {"titre": "Échos Warp", "etat": "reste"},
         {"titre": "Arbre d’amélioration des armes", "etat": "reste"},
         {"titre": "Option Réalisme en campagne", "etat": "reste"},
@@ -49,7 +49,11 @@
         {"titre": "Arsenal D · masques et armures hors des films", "etat": "reste"},
         {"titre": "Missions situées : détresse, épave, sauvetage", "etat": "fait"},
         {"titre": "Compagnon de chasse", "etat": "fait"},
-        {"titre": "Événements de monde datés", "etat": "reste"},
+        {"titre": "Événements de monde datés", "etat": "fait"},
+        {"titre": "Planètes vivantes : meutes, familles, jour et nuit", "etat": "fait"},
+        {"titre": "Catastrophes naturelles et extraterrestres", "etat": "fait"},
+        {"titre": "Meute de trois chiens à cornes", "etat": "fait"},
+        {"titre": "Modèles allégés à distance, surface préparée à l’approche", "etat": "fait"},
         {"titre": "Retrait du masque", "etat": "reste"},
         {"titre": "Vol entre les mondes : visée, hyperespace, balayage", "etat": "fait"},
         {"titre": "Montures apprivoisées", "etat": "fait"},
@@ -58,7 +62,13 @@
         {"titre": "Blessures localisées", "etat": "reste"},
         {"titre": "Dégâts et réparation du vaisseau", "etat": "fait"},
         {"titre": "Contrats de station", "etat": "reste"},
-        {"titre": "Cérémonie et vie à bord", "etat": "reste"}
+        {"titre": "Cérémonie et vie à bord", "etat": "reste"},
+        {"titre": "Salles du vaisseau de clan : trophées, passerelle, grande salle", "etat": "fait"},
+        {"titre": "Autres salles du clan, capsule jouable et cockpits distincts", "etat": "reste"},
+        {"titre": "Guerre de clan en 3D : siège", "etat": "fait"},
+        {"titre": "Guerre de clan en 3D : autres théâtres et conquête", "etat": "reste"},
+        {"titre": "Réserve en 3D", "etat": "reste"},
+        {"titre": "Monde natal en 3D", "etat": "reste"}
       ]
     }
   ]

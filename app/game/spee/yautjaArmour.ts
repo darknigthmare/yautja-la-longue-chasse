@@ -6,16 +6,16 @@ import type {Forge, Joint, Stuff} from './yautjaForge';
 type Side = -1 | 1;
 export type Suit = {
   metal: Stuff; leather: Stuff; cloth: Stuff; trim: Stuff;
-  cuirass?: 'half' | 'full' | 'ribbed' | 'patched' | 'panelled' | 'breastplate' | 'one-shoulder' | 'webbing';
+  cuirass?: 'half' | 'full' | 'ribbed' | 'patched' | 'panelled' | 'breastplate' | 'one-shoulder' | 'webbing' | 'chevron';
   pauldron?: {side: Side; n: number; spikes?: boolean; big?: number}[];
-  gauntlet: {kind: 'smooth' | 'ribbed' | 'bone' | 'layered' | 'wrapped'; sides?: Side[]; scythes?: boolean};
+  gauntlet: {kind: 'smooth' | 'ribbed' | 'bone' | 'layered' | 'wrapped' | 'bracer'; sides?: Side[]; scythes?: boolean};
   thigh?: {n: number; wide: number; smooth?: boolean};
-  shin?: {n: number; knee?: boolean; high?: boolean};
+  shin?: {n: number; knee?: boolean; high?: boolean; /** One edged plate over the knee, hide bands down to the foot. */ bound?: boolean};
   foot: 'bare' | 'sandal' | 'claw' | 'boot';
   belt: 'plates' | 'leather' | 'teeth' | 'wrap' | 'ornate';
-  front: 'fringe' | 'tasset' | 'scales' | 'spines' | 'cloth' | 'pouches' | 'strips'; back?: 'fringe' | 'cloth' | 'spines' | 'strips'; skirt?: boolean;
+  front: 'fringe' | 'tasset' | 'scales' | 'spines' | 'cloth' | 'pouches' | 'strips' | 'plaque'; back?: 'fringe' | 'cloth' | 'spines' | 'strips'; skirt?: boolean | 'leaves';
   collar?: 'teeth' | 'skulls' | 'chain' | 'gorget' | 'vertebrae' | 'mantle' | 'claws';
-  straps?: 'cross' | 'diagonal' | 'bones';
+  straps?: 'cross' | 'broad' | 'diagonal' | 'bones';
   cape?: 'cloth' | 'fur' | 'spines';
   extra?: ('back-skulls' | 'belt-skull' | 'tubes' | 'armbands' | 'pouches' | 'hump')[];
 };
@@ -73,6 +73,15 @@ function chest(f: Forge, w: Suit) {
   } else if (kind === 'one-shoulder') {
     f.plate('scout', {y: [.7, .54], a: [-1.5, -.35], off: .012, dome: .014}, metal).plate('scout', {y: [.7, .5], a: [-2.7, -1.6], off: .012, dome: .012}, metal); yoke(leather, -1, .09);
     f.strap('scout', [[.62, -.6], [.5, .2], [.4, 1.1], [.38, 2], [.5, 2.9], [.62, 3.6]], .055, leather, {off: .006, steps: 36}); for (let i = 0; i < 6; i++) f.plate('scout', {y: [.6 - i * .03, .56 - i * .03], a: [-.5 + i * .22, -.28 + i * .22], off: .014, dome: .005, rows: 3, cols: 4}, metal);
+  } else if (kind === 'chevron') {
+    // Lames that point down in front and behind, one under the other to the belt, each with its bronze edge.
+    for (let i = 5; i >= 0; i--) for (const back of [0, PI]) {
+      const wide = i < 2 ? 1.12 : 1.62, line = (a: number, u: number) => .668 - i * .083 - u * .112 - .062 * (1 - Math.min(1, abs(a) / 1.15)) + (i < 2 ? .02 * abs(a) : 0);
+      f.sheet('scout', (u, v, l) => { const a = (2 * v - 1) * wide; return f.over('scout', line(a, u), back + a, .026 - .0016 * i + .007 * u + l); }, metal, {rows: 5, cols: 24, thick: .008});
+      f.cord('scout', Array.from({length: 13}, (_, k) => { const a = (k / 6 - 1) * wide; return f.over('scout', line(a, 1), back + a, .036 - .0016 * i); }), .0058, trim, 36);
+      if (!back && i < 5) f.cord('scout', [-.62, 0, .62].map(a => f.over('scout', line(a, .42), a, .036 - .0016 * i)), .0042, trim, 14);
+    }
+    for (const s of SIDES) yoke(leather, s, .07);
   } else for (const s of SIDES) { yoke(leather, s, .045); f.strap('scout', [[.55, s * .5], [.4, s * .3], [.2, s * .5], [.1, s * .9]], .03, leather, {off: .006}); }
 }
 function shoulders(f: Forge, w: Suit) {
@@ -98,6 +107,7 @@ function arms(f: Forge, w: Suit) {
     else if (kind === 'layered') for (let i = 0; i < 4; i++) f.plate(j, {y: [-.07 - i * .05, -.128 - i * .05], a: [out - 1.4, out + 1.4], off: .016, flare: .012, dome: .006, wave: .02}, w.metal);
     else f.plate(j, {y: [-.075, -.27], a: [out - 1, out + 1], off: .018, dome: .01}, w.metal);
     f.plate(j, {y: [-.29, -.365], a: [out - .75, out + .75], off: .01, dome: .004, point: .35}, kind === 'wrapped' ? w.leather : w.metal); // Back of the hand.
+    if (kind === 'bracer') { for (const q of [-1, 1]) f.cord(j, [-.08, -.15, -.21, -.268].map(y => f.over(j, y, out + q, .026)), .0045, w.trim, 10); f.cord(j, [f.over(j, -.1, out, .034), f.over(j, -.17, out - .5, .032), f.over(j, -.245, out, .034), f.over(j, -.17, out + .5, .032), f.over(j, -.1, out, .034)], .0035, w.trim, 20); continue; }
     // The left one computes, the right one cuts.
     const x = s * .062;
     if (s < 0) { f.block(j, [x - .03, -.15, 0], [.03, .2, .098], w.metal).block(j, [x - .046, -.15, 0], [.008, .182, .084], pit); for (const q of SIDES) f.block(j, [x - .048, -.15, q * .05], [.018, .2, .012], w.trim); for (let i = 0; i < 5; i++) f.block(j, [x - .046, -.055 - i * .003, -.034 + i * .017], [.012, .012, .01], i === 2 ? glyph : w.trim); }
@@ -114,7 +124,13 @@ function legs(f: Forge, w: Suit) {
       else for (let i = 0; i < th.n; i++) { const h = .3 / th.n; f.plate(hip, {y: [-.05 - i * h, -.05 - (i + 1.35) * h], a: [out - s * .35 - th.wide, out - s * .35 + th.wide], off: (th.wide > 2 ? .006 : .02) - (th.wide > 2 ? 0 : .0025 * i), flare: .012, dome: .006, wave: .014, cols: th.wide > 2 ? 30 : 16}, i % 2 && th.n > 4 ? trim : metal); }
       for (const y of [-.12, -.3]) f.belt(hip, y, .024, leather, .005);
     }
-    if (sh) {
+    if (sh?.bound) {
+      for (const [off, stuff, m] of [[.014, trim, 0], [.021, metal, .014]] as const) f.plate(knee, {y: [.075 - m, -.215 + m], a: [-1.12 + m * 7, 1.12 - m * 7], off, dome: .022, point: .32, rows: 10, cols: 16}, stuff);
+      f.cord(knee, [f.over(knee, .02, -.5, .044), f.over(knee, -.07, 0, .046), f.over(knee, .02, .5, .044)], .004, trim, 14);
+      f.plate(knee, {y: [-.2, -.405], a: [-PI, PI], off: .004, cols: 24, rows: 6}, leather);
+      for (let i = 0; i < 6; i++) f.strap(knee, [[-.2 - i * .036, 0], [-.214 - i * .036, PI], [-.2 - i * .036, PI * 2]], .024, i % 2 ? w.cloth : leather, {off: .012 + .004 * (i % 2), steps: 26});
+      for (const y of [-.205, -.31]) f.belt(knee, y, .009, trim, .02);
+    } else if (sh) {
       if (sh.knee) f.plate(knee, {y: [.055, -.075], a: [-1.05, 1.05], off: .012, dome: .02, point: .3}, metal).spike(knee, f.over(knee, .01, 0, .03), V(0, .4, -1), .012, .03, trim);
       const top = sh.high ? -.03 : -.07, h = (.4 + top) / sh.n;
       f.plate(knee, {y: [top, -.405], a: [-PI, PI], off: .006, cols: 24, rows: 8}, sh.n > 3 ? metal : leather);
@@ -144,13 +160,26 @@ function waist(f: Forge, w: Suit) {
     const kind = s < 0 ? w.front : w.back; if (!kind) continue;
     if (kind === 'fringe') { hang(f, s, leather, {w: .1, w1: .085, long: .22, ragged: .15}); for (let i = 0; i < 9; i++) hang(f, s, i % 2 ? leather : cloth, {w: .012, w1: .006, long: .3 + .05 * sin(i * 2.1), x: (i - 4) * .024, off: -.004, thick: .004}); if (s < 0) hang(f, s, metal, {w: .052, w1: .03, long: .15, off: .014, thick: .01}); }
     else if (kind === 'tasset') { for (let i = 0; i < 6; i++) f.sheet(`flap${s}`, (u, v, l) => { const q = 2 * v - 1, wide = (.05 - .0055 * i) * (1 - .35 * u * (i === 5 ? 2.4 : .3)); return V(q * wide, -.01 - i * .062 - u * .085 - .02 * (1 - abs(q)) * u, s * (.022 - .0018 * i + l + .012 * (1 - q * q))); }, i % 2 ? trim : metal, {rows: 4, cols: 10, thick: .008}); for (const q of SIDES) hang(f, s, cloth, {w: .035, w1: .024, long: .3, x: q * .075, ragged: .2}); }
+    else if (kind === 'plaque') {
+      hang(f, s, trim, {w: .056, w1: .05, long: .3, off: .012, thick: .006}); hang(f, s, leather, {w: .046, w1: .041, long: .29, off: .021, thick: .006});
+      const at = (x: number, y: number) => V(x, y, s * (.036 + .012 * sin(-y / .3 * PI)));
+      f.cord(`flap${s}`, [at(-.05, -.292), at(0, -.36), at(.05, -.292)], .006, trim, 10); for (const k of [0, 1]) f.cord(`flap${s}`, [at(0, -.17 - k * .02), at(.03 - k * .012, -.225), at(0, -.28 + k * .02), at(-.03 + k * .012, -.225), at(0, -.17 - k * .02)], .0035, trim, 20);
+      f.add(`flap${s}`, new T.TorusGeometry(.026, .0075, 8, 20).translate(0, -.05, s * .044), ['#a9a49a', .35, .7]); f.stud(`flap${s}`, V(0, -.012, s * .04), .012, trim);
+    }
     else if (kind === 'scales') { for (let i = 0; i < 6; i++) for (let k = 0; k < 6 - i; k++) { const x = (k - (5 - i) / 2) * .034; f.sheet(`flap${s}`, (u, v, l) => { const q = 2 * v - 1; return V(x + q * .019 * (1 - .5 * u), -i * .042 - u * .056, s * (.016 + .004 * (6 - i) * .5 + l + .007 * (1 - q * q) - 1.2 * x * x)); }, (i + k) % 3 ? leather : metal, {rows: 3, cols: 5, thick: .007}); } hang(f, s, cloth, {w: .09, w1: .05, long: .27, ragged: .2}); }
     else if (kind === 'spines') { hang(f, s, leather, {w: .11, w1: .06, long: .32, ragged: .2}); for (const q of [-.092, -.046, 0, .046, .092]) for (let i = 0; i < 8 - abs(q) * 24; i++) vertebra(f, `flap${s}`, V(q, -.012 - i * .041, s * (.024 - q * q * 2)), .03 - .0014 * i, .62); }
     else if (kind === 'pouches') { hang(f, s, leather, {w: .075, w1: .065, long: .3}); for (let i = 0; i < 3; i++) f.block(`flap${s}`, [0, -.05 - i * .085, s * .024], [.115 - .01 * i, .074, .032], i % 2 ? trim : leather).block(`flap${s}`, [0, -.03 - i * .085, s * .042], [.12 - .01 * i, .026, .01], metal); }
     else if (kind === 'strips') for (let i = 0; i < 7; i++) hang(f, s, i % 2 ? cloth : leather, {w: .02, w1: .008, long: .27 + .07 * sin(i * 1.9), x: (i - 3) * .03, off: .004 + .004 * (i % 2)});
     else hang(f, s, cloth, {w: .13, w1: .16, long: .43, ragged: .22, bow: .5, thick: .007});
   }
-  if (w.skirt) for (const s of SIDES) for (let i = 0; i < 3; i++) { const j = J('hip', s), a = s * (1 + i * .62); f.sheet(j, (u, v, l) => { const q = a + (v - .5) * .8, r = .125 + .03 * u + l; return V(sin(q) * r, .07 - u * (.38 - .05 * i), -cos(q) * r); }, i % 2 ? leather : cloth, {rows: 6, cols: 8, thick: .006, rim: .1}); }
+  if (w.skirt === 'leaves') {
+    // Pointed leaves of hide in three rows, sewn around each hip and free over the loin.
+    for (const s of SIDES) for (let row = 2; row >= 0; row--) for (let i = 0; i < 6; i++) {
+      const a = s * (.3 + (i + .5 * (row % 2)) * .5), low = .06 - row * .068, long = .15 + .02 * sin(i * 2.7 + row);
+      f.sheet(J('hip', s), (u, v, l) => { const q = 2 * v - 1, wide = .34 * Math.sqrt(Math.max(.02, 1 - u ** 2.4)), r = .128 + .012 * (2 - row) + .03 * u + .008 * (1 - q * q) + l, b = a + q * wide; return V(sin(b) * r, low - u * long, -cos(b) * r); }, (row + i) % 3 ? leather : cloth, {rows: 6, cols: 7, thick: .006, rim: .1});
+    }
+    for (const s of SIDES) for (let i = 0; i < 3; i++) hang(f, s, i % 2 ? cloth : leather, {w: .045, w1: .012, long: .2 + .03 * i, x: (i - 1) * .085, off: -.002 + .003 * i});
+  } else if (w.skirt) for (const s of SIDES) for (let i = 0; i < 3; i++) { const j = J('hip', s), a = s * (1 + i * .62); f.sheet(j, (u, v, l) => { const q = a + (v - .5) * .8, r = .125 + .03 * u + l; return V(sin(q) * r, .07 - u * (.38 - .05 * i), -cos(q) * r); }, i % 2 ? leather : cloth, {rows: 6, cols: 8, thick: .006, rim: .1}); }
 }
 function neck(f: Forge, w: Suit) {
   const ring = (n: number, y: (a: number) => number, put: (p: T.Vector3, a: number, i: number) => void, from = -1.35, off = .02) => { for (let i = 0; i < n; i++) { const a = from + (i + .5) / n * -2 * from; put(f.over('scout', y(a), a, off), a, i); } };
@@ -166,13 +195,14 @@ function neck(f: Forge, w: Suit) {
     for (let k = 0; k < 3; k++) f.sheet('scout', (u, v, l) => { const a = -2.7 + v * 5.4, front = .5 + .5 * cos(a), r = .115 + (.07 + .028 * k) * u + l, y = .77 - .022 * k - u * u * (.055 + .05 * k) - .05 * front * u - .02 * abs(sin(a)) * u + .007 * sin(v * 60) * u; return V(sin(a) * r * (1.2 + .3 * u), y, -cos(a) * r * (.86 + .12 * u) + .012); }, k % 2 ? w.leather : w.metal, {rows: 5, cols: 44, thick: .008});
   }
   if (w.straps === 'cross') for (const s of SIDES) f.strap('scout', [[.68, s * .7], [.5, 0], [.33, -s * .9], [.2, -s * 1.8], [.38, -s * 2.6], [.6, -s * 3.4], [.7, -s * 4.2]], .036, w.leather, {off: .022, steps: 44});
+  if (w.straps === 'broad') for (const s of SIDES) for (const [wide, stuff, off] of [[.07, w.trim, .018], [.054, w.leather, .024]] as const) f.strap('scout', [[.68, s * .8], [.5, 0], [.3, -s * .95], [.18, -s * 1.8], [.38, -s * 2.6], [.6, -s * 3.4], [.7, -s * 4.2]], wide, stuff, {off: off + (s > 0 ? .008 : 0), steps: 48});
   if (w.straps === 'diagonal' || w.straps === 'bones') { f.strap('scout', [[.7, -.8], [.55, -.2], [.38, .5], [.24, 1.3], [.28, 2.2], [.5, 3.1], [.68, 4]], .042, w.leather, {off: .024, steps: 44}); if (w.straps === 'bones') for (let i = 0; i < 8; i++) { const t = i / 7, p = f.over('scout', .67 - .42 * t, -.7 + 1.9 * t, .044); f.cord('scout', [p.clone().add(V(-.03, .02, 0)), p, p.clone().add(V(.03, -.02, 0))], .0075, bone, 6); for (const s of SIDES) f.stud('scout', p.clone().add(V(s * .033, -s * .022, 0)), .011, bone); } }
 }
 function rest(f: Forge, w: Suit) {
   for (const x of w.extra ?? []) {
     if (x === 'back-skulls') { for (const [px, py, h] of [[.12, .84, .3], [.24, .74, .26]] as const) { f.cord('scout', [V(px * .7, py - h, .19), V(px, py, .235)], .007, w.metal, 6); skull(f, 'scout', V(px, py + .045, .23), 1.05, .25); } f.block('scout', [.12, .55, .205], [.1, .05, .03], w.leather); }
     else if (x === 'belt-skull') { skull(f, 'scout', f.over('scout', .02, 1.15, .06), .95, -1.1, .1); f.cord('scout', [f.over('scout', .09, 1.15, .02), f.over('scout', .05, 1.15, .05)], .005, w.leather, 5); }
-    else if (x === 'pouches') for (const a of [-1.2, -1.75, 1.75]) { const p = f.over('scout', .05, a, .045); f.block('scout', [p.x, p.y, p.z], [.07, .085, .05], w.leather, [0, -a, 0]).block('scout', [p.x * 1.02, p.y + .028, p.z * 1.02], [.076, .03, .058], w.trim, [0, -a, 0]); }
+    else if (x === 'pouches') for (const a of w.skirt === 'leaves' ? [-.72, -1.25, .8] : [-1.2, -1.75, 1.75]) { const p = f.over('scout', .05, a, .045); f.block('scout', [p.x, p.y, p.z], [.07, .085, .05], w.leather, [0, -a, 0]).block('scout', [p.x * 1.02, p.y + .028, p.z * 1.02], [.076, .03, .058], w.trim, [0, -a, 0]); }
     else if (x === 'armbands') for (const s of SIDES) { f.belt(J('shoulder', s), -.2, .034, w.leather, .005); f.belt(J('shoulder', s), -.24, .016, w.trim, .005); }
     else if (x === 'tubes') { for (const s of SIDES) f.cord('scout', [V(s * .03, .69, -.155), V(s * .1, .62, -.2), V(s * .19, .5, -.17), V(s * .2, .38, -.06), V(s * .13, .4, .16), V(s * .06, .52, .23)], .012, ['#22282b', .5, .1], 30); f.block('scout', [0, .53, .235], [.2, .26, .09], w.metal).block('scout', [0, .61, .285], [.13, .05, .02], w.trim); }
     else if (x === 'hump') f.block('scout', [-.02, .52, .22], [.22, .24, .07], w.metal).block('scout', [-.02, .6, .255], [.15, .06, .03], w.trim).block('scout', [-.02, .47, .256], [.17, .1, .02], pit);

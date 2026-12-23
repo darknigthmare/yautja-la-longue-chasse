@@ -7,6 +7,7 @@ import {spatialHash} from './exoTerrain';
 import {findTuning, type Find} from './spaceFinds';
 import type {FindBolt, FindScene} from './spaceFindsSession';
 import type {StarFlight} from './starflight';
+import {Slim} from './Slim';
 
 const MOST = 500, BOLTS = 24, NEAR = 900;
 const scouts: FleetId[] = ['conque', 'carene', 'reserve', 'argent', 'ecu'];
@@ -48,6 +49,7 @@ const skins = (o: T.Object3D) => { const list: T.Material[] = []; o.traverse(n =
 
 /** Rocks, wrecks and strangers near the ship. One scene centred on the camera, made only once something drifts there. */
 export class SpaceFindsView {
+  private readonly slim = new Slim();
   private readonly scene = new T.Scene();
   private readonly key = new T.DirectionalLight(0xffedcd, 3);
   private readonly rocks: {fine: boolean; mesh: T.InstancedMesh; glow: T.InstancedBufferAttribute}[] = [];
@@ -208,6 +210,7 @@ export class SpaceFindsView {
         this.flash.material.uniforms.size.value = Math.min(700, renderer.domElement.height * b.size * 5 / Math.max(b.size, at.length()));
       }
     }
+    this.slim.update(cam, renderer.domElement.height, [this.scene]);
     renderer.render(this.scene, cam);
   }
   dispose() {

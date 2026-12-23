@@ -1036,6 +1036,8 @@ Instrumental 90-second leitmotif for a mercenary alien hunter clan of assassins 
 | BB-E2 La dernière traque | perdre le duel final contre le chef des Enforcers (ou Viper si le Serpent Clan est ennemi) | mort sans réclamation par le Black Warrior ; masque détruit, pas de mausolée |
 | BB-E3 La rédemption tardive | rendre le prototype au conseil et se livrer | jugement par l'Adjudicator ; exil accepté ou fonction de réparation (écho de O4-E3) ; masque gardé aux archives, rayé |
 
+**État d'implémentation au 23 décembre 2026 :** les trois dénouements sont jouables, duel terminal et succession compris ; la variante de BB-E2 contre Viper, MUS-17 et un épilogue jouable restent à faire. Voir [les trois fins Bad Blood](FINS_BAD_BLOOD_20261223.md). Le paragraphe suivant décrit l'état antérieur.
+
 **État d'implémentation au 10 décembre 2026 — V10 :** le relevé OR-7 puis la recherche pilotée dans Saal, l'identification au capteur, l'approche stable et le retour sont jouables. Les trois dénouements de ce tableau restent proposés. **BB-E2 demeure non jouable** : le duel terminal, sa mort persistante et les dispositions effectives de succession doivent encore être réalisés ensemble. La poursuite Enforcer existante, qui permet capture ou reddition, ne vaut pas ce duel. Un testament Elder déjà scellé devra rester une pièce historique distincte de la disposition finale qui interdit de transmettre masque et arme. Les observations OR-7 et Saal n'ajoutent aucun reçu de décès ou d'héritage.
 
 **Musique :** MUS-17 *Exil* pour les trois, avec le motif de la race joué en mineur.

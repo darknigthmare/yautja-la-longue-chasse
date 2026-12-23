@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9879,
-  "bytes": 3688284246,
+  "files": 9912,
+  "bytes": 3688712353,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -1060,8 +1060,8 @@
     },
     {
       "path": "app/game/CampaignFrontEnd.tsx",
-      "bytes": 15692,
-      "sha256": "58f51b115802e5eb7538a97e6ab71a128c20f94ae71caeeccfeed15018bfa195"
+      "bytes": 15598,
+      "sha256": "4080bc89f446b371ab253901f6e733ffdba08ad5e7b5077d047b852600477aef"
     },
     {
       "path": "app/game/CampaignMainMenu.module.css",
@@ -1070,8 +1070,8 @@
     },
     {
       "path": "app/game/CampaignMainMenu.tsx",
-      "bytes": 55147,
-      "sha256": "0ea786253d0b0995706922b533ba78270773c4eb0f00291e248faf6ebc1d0f6a"
+      "bytes": 55598,
+      "sha256": "9584b62d95e9a87730fe6ba7f927e9abf2adaa9346fb2a8d959a03e7199a50c7"
     },
     {
       "path": "app/game/CampaignSignalV208.tsx",
@@ -2149,6 +2149,16 @@
       "sha256": "da868c1fc16833464765f3f91c4a295dbc4f110987016113f49e5624b7c19660"
     },
     {
+      "path": "app/game/ExileFinaleV1.module.css",
+      "bytes": 3190,
+      "sha256": "fa514406a9dcdaea681a2fb7226f78d30e5ae22a52fe51b1af3f9b76fb8ae71e"
+    },
+    {
+      "path": "app/game/ExileFinaleV1.tsx",
+      "bytes": 18254,
+      "sha256": "8b63f0ca9f3aa92b29eaf87bc3cf35164d2eccf5fcf82920cf1c0ec7db4e0c6d"
+    },
+    {
       "path": "app/game/ExpansionExplorationMap.tsx",
       "bytes": 6582,
       "sha256": "352a1eb391592ccc584a7cfde1a26b9ad180f4995dfcfb27e9a39dc19ef94b8e"
@@ -2310,8 +2320,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 784379,
-      "sha256": "45d5ae462b79b63ca264f42c851661661354670cebe136ce24a2fb52840ced2f"
+      "bytes": 787352,
+      "sha256": "14fb9cae141707f7394627cd559924190b9ec25ec39509382772fb75537f7d69"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -2415,8 +2425,8 @@
     },
     {
       "path": "app/game/HeritagePanelV152.tsx",
-      "bytes": 8380,
-      "sha256": "a85b3ac20460504bafe917062d10b8a9897c8bb3ac17acd1f8de64675a5a4d40"
+      "bytes": 8493,
+      "sha256": "d99f35039b64b11f649e5fce90f0366027d250062a08a54558bab521db76dd09"
     },
     {
       "path": "app/game/HomeworldAdjutantM029.tsx",
@@ -3210,8 +3220,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1323652,
-      "sha256": "ea4bcbdf2d42ed7e5dd7dc3ae853104aee5f75623ed867db4e6f135ab23cb2a3"
+      "bytes": 1327192,
+      "sha256": "38c0f27176459a17795c5136015fd1c00fdb99a62e7380ee2a52f9d643ec2de3"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -5025,8 +5035,8 @@
     },
     {
       "path": "app/game/SuccessionReviewPanelV6.tsx",
-      "bytes": 6462,
-      "sha256": "091aa2ed7dfab087b9d488c1a05723690d9f4a334c8cbdd865714b1429e46da1"
+      "bytes": 6564,
+      "sha256": "62edf90fb5effcc8ee06f623e8d96ba5703c88a6313217a189909f2bf9ca524d"
     },
     {
       "path": "app/game/SuccessorTrialR2M054Panel.module.css",
@@ -5300,8 +5310,8 @@
     },
     {
       "path": "app/game/WarpEpochsPanelV165.tsx",
-      "bytes": 31799,
-      "sha256": "f5a8ff465d50acb6d2ff155382ea82b8ab7da12eb18858616542a1013ad36b64"
+      "bytes": 32385,
+      "sha256": "b5b665136cfee12ee66612f0e9b4dd7089a45d2b476dca8e9d08fccc9614e404"
     },
     {
       "path": "app/game/WarpFjordScene.module.css",
@@ -6237,6 +6247,11 @@
       "path": "app/game/data/enforcerProductionV614.json",
       "bytes": 49256,
       "sha256": "721bf64fce4b7c88e98b139b690123f70e05e402c853e50032cca8ff43ad412a"
+    },
+    {
+      "path": "app/game/data/exileFinaleActionV1.json",
+      "bytes": 11552,
+      "sha256": "d7df79f85bd6fea8cceb62813354077faf1df186c1e029d5aa9c76270fefacca"
     },
     {
       "path": "app/game/data/feralBackpackV253.json",
@@ -8037,6 +8052,11 @@
       "path": "app/game/data/yautjaPhgColorContinuation.json",
       "bytes": 156607,
       "sha256": "8ef829ebeafe3c9b7f3f6f34825f320407d7429f765619c4c664afbaefbe4dc1"
+    },
+    {
+      "path": "app/game/data/yautjaWarband.json",
+      "bytes": 5576,
+      "sha256": "b3db5125811d0b033583c443275fa297eb37649817922341157adc969a4252bd"
     },
     {
       "path": "app/game/decalCanvasV133.ts",
@@ -11020,8 +11040,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 196634,
-      "sha256": "79a23e6d971fa4468b2426e3a923659866ec2bce18395dad3299719e2cc646a6"
+      "bytes": 197413,
+      "sha256": "bc464b93da8f0668091c545930d7e13656108adb234e0b63856bfb1e9c57199b"
     },
     {
       "path": "app/game/ship-level.css",
@@ -11085,8 +11105,8 @@
     },
     {
       "path": "app/game/spee/AudioScene.ts",
-      "bytes": 38584,
-      "sha256": "c320e87e976442d824e41731855949144a655ca04295f9387c7873dd2ac545e2"
+      "bytes": 41147,
+      "sha256": "66a91e368dcb4eba308a914a7b16c6285d7a00c38874d3afe390157c4a6348e7"
     },
     {
       "path": "app/game/spee/BayCorridor.ts",
@@ -11110,8 +11130,8 @@
     },
     {
       "path": "app/game/spee/BiosphereReadout.tsx",
-      "bytes": 1564,
-      "sha256": "b9cbbe75b4da69a45a47a32bc9b0125da3eef182b07b206f50d4e3fb6dd5a916"
+      "bytes": 1624,
+      "sha256": "f773af72650dca28de6a463a3bcee7a2088ccaebcdf4f855f749e83f4bfa2667"
     },
     {
       "path": "app/game/spee/BodyOrbit.ts",
@@ -11130,8 +11150,8 @@
     },
     {
       "path": "app/game/spee/Carrier.ts",
-      "bytes": 16862,
-      "sha256": "8900911b2dec32e9f766de2095fbcec8c7ef20b16c8ed120b417964f1f3d4b54"
+      "bytes": 17371,
+      "sha256": "cc1326f13b74dbb451ef14c40ffea967ec8331ed5152605aba8948748298960b"
     },
     {
       "path": "app/game/spee/ClanCalls.module.css",
@@ -11142,6 +11162,11 @@
       "path": "app/game/spee/ClanCalls.tsx",
       "bytes": 2721,
       "sha256": "fbf7acfa4dba670f40dee1a10328cb9737a65456d75af3c1d6e78d561b1a1589"
+    },
+    {
+      "path": "app/game/spee/ClanRooms.ts",
+      "bytes": 41844,
+      "sha256": "68e182abfd3bf30e11ca32fc044ea3e2664bfd6cbf2140b96dbb32b780a0c03d"
     },
     {
       "path": "app/game/spee/Cockpit.ts",
@@ -11254,6 +11279,21 @@
       "sha256": "c2038398bb0321e7acaee592abe4fe1eef5c3cb0f6a11c39a4df17904a6d6e23"
     },
     {
+      "path": "app/game/spee/ExoEventHud.module.css",
+      "bytes": 917,
+      "sha256": "a3ceaebbde945a5224083ad8df2ec19b152259d7dfd8e6e6c572bd1f693e45b2"
+    },
+    {
+      "path": "app/game/spee/ExoEventHud.tsx",
+      "bytes": 2668,
+      "sha256": "0d50fa2d637f1b13f89be7021d2edf5b34518f727e9cc5a7b6b75f4f3b0b297e"
+    },
+    {
+      "path": "app/game/spee/ExoEventView.ts",
+      "bytes": 19647,
+      "sha256": "4da36c26aec393ce2f8e9cbed91f778cb2a07e2f31b597687b0f021534a5bddf"
+    },
+    {
       "path": "app/game/spee/ExoForge.module.css",
       "bytes": 886,
       "sha256": "d23b86ac63e9716ac4580926b9bb639c52fb7e3f604c3ebafbd0e493ebd28e63"
@@ -11285,8 +11325,8 @@
     },
     {
       "path": "app/game/spee/ExoHabitat.ts",
-      "bytes": 28151,
-      "sha256": "1e3c086247a88f23aea286064cdd4359f1204f93949a83066526accc5d2b6960"
+      "bytes": 28672,
+      "sha256": "292bfac3a4305f9ef5d09f3e4f9d746d710109a63a0019a739ac9cce7d9fd176"
     },
     {
       "path": "app/game/spee/ExoHandPoses.ts",
@@ -11295,13 +11335,13 @@
     },
     {
       "path": "app/game/spee/ExoHoundHud.module.css",
-      "bytes": 2004,
-      "sha256": "4c24ab51c9cbb0c4c5b0e3c051ce71948a395867b4033d971278fa620d8062ee"
+      "bytes": 2145,
+      "sha256": "2185a7c533b042a0096fa2aa0e5d412eec8ac9a938e6743a2324806b91d2d502"
     },
     {
       "path": "app/game/spee/ExoHoundHud.tsx",
-      "bytes": 5526,
-      "sha256": "1ad63a2cb5610fdc847fd56eda99a404813e90687e47b995cc74c0e8a11fb6d0"
+      "bytes": 5969,
+      "sha256": "7b355892069506832ec8274930ba61f72f0508c7e9f900f1a1fd5b59fe50800c"
     },
     {
       "path": "app/game/spee/ExoHoundModel.ts",
@@ -11320,8 +11360,8 @@
     },
     {
       "path": "app/game/spee/ExoHud.tsx",
-      "bytes": 14022,
-      "sha256": "19da78e11d9da1bc4f276f8209a7399285a57e8ed0e22da04a9b5ba970cad526"
+      "bytes": 14645,
+      "sha256": "60fd308b3a7180bcf99b38a50da6db41e6749b8440ca7d6cfa31dc2bdc1fafe6"
     },
     {
       "path": "app/game/spee/ExoHunt.module.css",
@@ -11330,8 +11370,8 @@
     },
     {
       "path": "app/game/spee/ExoHuntBook.tsx",
-      "bytes": 13827,
-      "sha256": "ef1f9835d2faae05d9869e3934bc28fcfe25ecbaf37e9a5f34856189cf88563c"
+      "bytes": 13981,
+      "sha256": "5be685a49af2c8d06f21fa7ab5bda16bebe54041d9c6b07958bb1bcca51fef08"
     },
     {
       "path": "app/game/spee/ExoHuntHud.tsx",
@@ -11385,8 +11425,8 @@
     },
     {
       "path": "app/game/spee/ExoMonsterFx.ts",
-      "bytes": 9292,
-      "sha256": "0f9aabdf7ff9026b2e0991f41e1ad161f3866263849fb45c1a9c7616a703e585"
+      "bytes": 9620,
+      "sha256": "ca3b50654afd284edb927a540effd8c607a9d0a76fde9800704483c1a82ebda9"
     },
     {
       "path": "app/game/spee/ExoMountHud.tsx",
@@ -11475,8 +11515,8 @@
     },
     {
       "path": "app/game/spee/ExoView.ts",
-      "bytes": 25027,
-      "sha256": "3153128971487c584bc1b0ea72791b1127a98d6fd1600419cfed583fc110ff1c"
+      "bytes": 27235,
+      "sha256": "92cf0004af3a3f3bf369a36cc441b769fe28a996d26f37e95bef1be07d9d0b8b"
     },
     {
       "path": "app/game/spee/ExoWildHud.tsx",
@@ -11484,9 +11524,14 @@
       "sha256": "fb8f9f8a04cae7cbbc78c59aaa2290dabed9e1d0dd2dffc68c25e479a367a923"
     },
     {
+      "path": "app/game/spee/ExoWrathView.ts",
+      "bytes": 47361,
+      "sha256": "6ec737b7106bb42a74b86f1d04758905a540ce2450e819b452db44fdf700b697"
+    },
+    {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 91760,
-      "sha256": "50ac6085a15c08962d0ce4edceae0593bba6dd77fe30e8e64f8c92ca0e3a36d9"
+      "bytes": 97238,
+      "sha256": "b819470e0531f4906a8fd9d3c1eb2c5a576d5faf632e53cda9a1c8b71cd5263a"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -11555,8 +11600,8 @@
     },
     {
       "path": "app/game/spee/Hangar.ts",
-      "bytes": 13837,
-      "sha256": "94804b355753db1b269de00b6425de28bca3d42e9baaa2e415970740b4bc3454"
+      "bytes": 16263,
+      "sha256": "0824d73819a3a793e96f5f45fd8d0a9b8ab7c6be4de8ea5151803b69dcd575d1"
     },
     {
       "path": "app/game/spee/HerdView.ts",
@@ -11739,6 +11784,21 @@
       "sha256": "94f3eac03988da5ef010880d140b85c6d9e7320365473bff59315c2835a602c9"
     },
     {
+      "path": "app/game/spee/SiegeHud.module.css",
+      "bytes": 5259,
+      "sha256": "f41dc230091ff44237601c7e6801a7af478b0de28f9db97a4915554a094d30a5"
+    },
+    {
+      "path": "app/game/spee/SiegeHud.tsx",
+      "bytes": 6725,
+      "sha256": "eb566d07b25c4527889e8d7f9be745b61a736629ffcddaf140848af16b1d0560"
+    },
+    {
+      "path": "app/game/spee/Slim.ts",
+      "bytes": 7043,
+      "sha256": "f3703c5f6f8d1192e62b16e31a3ef17299a00ead0efc8e6e9e3f42be63e1657e"
+    },
+    {
       "path": "app/game/spee/SolarExcavationView.ts",
       "bytes": 6755,
       "sha256": "28686a4636a10e5a750bae2ecaaf6dcf9dd3571134d19ae79a47442c1e098057"
@@ -11760,8 +11820,8 @@
     },
     {
       "path": "app/game/spee/SpaceFindsView.ts",
-      "bytes": 14106,
-      "sha256": "b8699577c99e794478dd6a466b1c31663b254dc4984f6d8d3ffbdfc73c5074cb"
+      "bytes": 14242,
+      "sha256": "a9000db5f0616ab0737da2ada48b1dc80e263d8da6c5e417fa26690d79531ba1"
     },
     {
       "path": "app/game/spee/SpaceGlass.tsx",
@@ -11815,8 +11875,8 @@
     },
     {
       "path": "app/game/spee/SpaceView.ts",
-      "bytes": 17632,
-      "sha256": "5bd0c97c26680b1fd5923630051fdb01e4b3a694a804cb9ab865a88682116fa5"
+      "bytes": 18775,
+      "sha256": "253ced1821c3b18b5c9322cdbf99540d9a1777f3b3261c31c8ca5d6b7f67bd99"
     },
     {
       "path": "app/game/spee/SpeeMode.module.css",
@@ -11825,8 +11885,8 @@
     },
     {
       "path": "app/game/spee/SpeeMode.tsx",
-      "bytes": 40866,
-      "sha256": "82b5a7bd2da45c04f9a147f759b32f2a7fefec532897a14b3fc5746786d9cf87"
+      "bytes": 41206,
+      "sha256": "bba1fa44e8054bc5ec6b869e67c12574df056ae9c5846e75863255c88706992e"
     },
     {
       "path": "app/game/spee/StarDamageHud.module.css",
@@ -11850,8 +11910,8 @@
     },
     {
       "path": "app/game/spee/StarDuelView.ts",
-      "bytes": 14319,
-      "sha256": "be745a045c7087e3dce6ee6bbe862c051b6ea1ba7e20c3cac97d234656cf4d71"
+      "bytes": 14455,
+      "sha256": "13107f73668f0b9b3038c7c816ae2045a57b87979ad933abb1e00c2ac32edb3b"
     },
     {
       "path": "app/game/spee/StarFindHud.module.css",
@@ -11949,9 +12009,19 @@
       "sha256": "dc79180d961bf63c7aa5a3124c24c1ad016a37293bc1ae717af7a59f386941df"
     },
     {
+      "path": "app/game/spee/WarField.ts",
+      "bytes": 26763,
+      "sha256": "0ff67fda036350637383fc768178cebc0262ca99c1c8764cabca5c83770e4ebf"
+    },
+    {
+      "path": "app/game/spee/WarSiegeView.ts",
+      "bytes": 24148,
+      "sha256": "7ad737273edd4a1b7dd595c5c0abb48bf66f0fac3d190b7c78653e88a7b66289"
+    },
+    {
       "path": "app/game/spee/World.ts",
-      "bytes": 30361,
-      "sha256": "c0ae68b2402fd3246d74c9ddb7a65968e6d0d8927f78fd1507da97a9087a5447"
+      "bytes": 30636,
+      "sha256": "fbf02809e8f8170cab67a8bab32de10b695de693917d0bb44a448e8a82738bfa"
     },
     {
       "path": "app/game/spee/adapters/base/readOnlyA03.ts",
@@ -11965,8 +12035,8 @@
     },
     {
       "path": "app/game/spee/biosphere.ts",
-      "bytes": 17748,
-      "sha256": "a58d1213c7e1986261192d55d7edee40c7f47d4820f627964b067a202968f61a"
+      "bytes": 26089,
+      "sha256": "3305b4647e16043b4bdeceb9bdf3897d0c23af82a822d1b1990a90b410e5f122"
     },
     {
       "path": "app/game/spee/blueMarble.ts",
@@ -12009,6 +12079,21 @@
       "sha256": "152d81cc93c0d9a8643270a3deff95389681c0c8e6f86a7ac21d0e0767758abf"
     },
     {
+      "path": "app/game/spee/clanDeck.ts",
+      "bytes": 3419,
+      "sha256": "2f004c82a0e39db73cabfccb165e482eef62f35d2dcc141c6c169ba732bc8e6f"
+    },
+    {
+      "path": "app/game/spee/clanLight.ts",
+      "bytes": 4975,
+      "sha256": "44453aeccf1fa5fc5fbdf417255e7b108ea8269440a7c56ae07da5f192b61839"
+    },
+    {
+      "path": "app/game/spee/clanRelief.ts",
+      "bytes": 10384,
+      "sha256": "ddd0dc1df88b60839a181b505735dab2574e2b72e98a6ca9f8e49d0dff45cf70"
+    },
+    {
       "path": "app/game/spee/cruise.ts",
       "bytes": 3121,
       "sha256": "2e7e7a2338c8e5eab92298d5ac6bf4189c83c067d09abaf357ce61d9c3c7ad81"
@@ -12017,6 +12102,11 @@
       "path": "app/game/spee/data/ceresDEM.json",
       "bytes": 2765233,
       "sha256": "7871858d3d35ece2328ee23b9c357359125edcbdd49876d5ee8a6bf3b8bb25a1"
+    },
+    {
+      "path": "app/game/spee/data/clanDeck.json",
+      "bytes": 1023,
+      "sha256": "5a03bf61b9ff7577bb236d1baff044cf645bc383ea8d6eb11b68f3adb58ec83d"
     },
     {
       "path": "app/game/spee/data/earthRegister.json",
@@ -12074,6 +12164,11 @@
       "sha256": "86b6376801aefa6ed0d21ee1634883b1fb7c8e4a284b6ec0110c10c242acb7c5"
     },
     {
+      "path": "app/game/spee/data/exoEvents.json",
+      "bytes": 1116,
+      "sha256": "bbe70fcc523069073aac9eea10e5a44a9e86603bfab2a7d1fc5f76a9070af627"
+    },
+    {
       "path": "app/game/spee/data/exoGadgets.json",
       "bytes": 349,
       "sha256": "9e39d93fd338f49ed57bfddf16ea1ea54ec5115a468a50ecc26ff6e0fdc2aa07"
@@ -12085,8 +12180,8 @@
     },
     {
       "path": "app/game/spee/data/exoHounds.json",
-      "bytes": 1342,
-      "sha256": "bf3d5bc1d64bcfa8a2253a965264f38a17838264f0ba8ad45e21ca8c499b45b7"
+      "bytes": 1442,
+      "sha256": "bb1fd2bc0522ced992eb1c215b01fcb07d2b81d5232cf7231009fcb5125e520f"
     },
     {
       "path": "app/game/spee/data/exoHuntTuning.json",
@@ -12182,6 +12277,11 @@
       "path": "app/game/spee/data/exoVisionTuning.json",
       "bytes": 2035,
       "sha256": "03b3f5c8cd8ee8f0bedfbec3a6a38d9ef649d967451251f266d87a93b0ef859f"
+    },
+    {
+      "path": "app/game/spee/data/exoWrath.json",
+      "bytes": 6599,
+      "sha256": "2ebbdb270994951742cc8df0cd938e80e5a52f10da48d8eca1350d3eea4cb0b5"
     },
     {
       "path": "app/game/spee/data/land50m.json",
@@ -12324,6 +12424,11 @@
       "sha256": "d24a1d0d99b54466dc431943c6b85f3738c72bd50b7bf333cf6ac6a3a50acd5a"
     },
     {
+      "path": "app/game/spee/data/warSiege.json",
+      "bytes": 1027,
+      "sha256": "6242061126755618ed71639da144648a1e924058370469e1a5a88f720823ad9e"
+    },
+    {
       "path": "app/game/spee/docking.ts",
       "bytes": 7534,
       "sha256": "6ba374dcaad255c8d578983d9dcbc6173981e7bfca9dc47dc1bf4ce53324fef3"
@@ -12434,6 +12539,26 @@
       "sha256": "7b9aba452e7f4900d9edea48b881db5be4baca042a3e80b2a2b23f2147029b2e"
     },
     {
+      "path": "app/game/spee/exoDay.ts",
+      "bytes": 958,
+      "sha256": "9a1b081702dae1173fd1ab0cbdca11b23ad881dbaab60135aa662849fb74b119"
+    },
+    {
+      "path": "app/game/spee/exoEventSession.ts",
+      "bytes": 17803,
+      "sha256": "b7ac85898396fb2a10b90cd92c6ba5f1cc982e555dc0e9d92efe0ce096f66a71"
+    },
+    {
+      "path": "app/game/spee/exoEventSounds.ts",
+      "bytes": 2064,
+      "sha256": "658d791171633d244cca18da5afe1841f56287523fe24dceba90d75db544c212"
+    },
+    {
+      "path": "app/game/spee/exoEvents.ts",
+      "bytes": 9845,
+      "sha256": "bb05caa446d138451d119476f0e9eedd6398e05b60c12457f8e2022e237a6370"
+    },
+    {
       "path": "app/game/spee/exoFauna.ts",
       "bytes": 12391,
       "sha256": "4c5cc566dc675000d48802b30d90600d100f0c22267da7d0334dc2e80d14e11e"
@@ -12460,8 +12585,8 @@
     },
     {
       "path": "app/game/spee/exoGearSession.ts",
-      "bytes": 5607,
-      "sha256": "689dca323ec5e4b866829bdefbf67645f25473cddd2858779ee9cd8c7fc35120"
+      "bytes": 5708,
+      "sha256": "072da155c88489bee8528c7fa09326b5f457d8f96b6600eccc43affd33660eef"
     },
     {
       "path": "app/game/spee/exoHandling.ts",
@@ -12470,8 +12595,8 @@
     },
     {
       "path": "app/game/spee/exoHoundSession.ts",
-      "bytes": 23470,
-      "sha256": "204a56057116b2a13b5ad4d8bde43ccf33d58550ccdbe7eb37663813cddd5569"
+      "bytes": 29972,
+      "sha256": "fc204cf5e72f27fb72470a83e25392417bcad78f75d1cb2b81f13e298a439421"
     },
     {
       "path": "app/game/spee/exoHoundSounds.ts",
@@ -12480,8 +12605,8 @@
     },
     {
       "path": "app/game/spee/exoHounds.ts",
-      "bytes": 6391,
-      "sha256": "563f8a1540247479af86b95f1f8280c6c3b0d447703b746c79c4ce9edec6bcc4"
+      "bytes": 6820,
+      "sha256": "dc21e3f64fdb3d1616a4b62dba5a0a85fb8b9081a5dfcf1f9acc5b805efa33bb"
     },
     {
       "path": "app/game/spee/exoHunt.ts",
@@ -12490,8 +12615,8 @@
     },
     {
       "path": "app/game/spee/exoHuntSession.ts",
-      "bytes": 29005,
-      "sha256": "ba1e7eaccbfe0862d589abedc9f5a83d268b7b1a8fb4a0543b1b3c3433209b13"
+      "bytes": 29726,
+      "sha256": "a068c19863c4784520d28ef4c53b1a41a76594cf1cd6d7b8187123d38f964e28"
     },
     {
       "path": "app/game/spee/exoHuntState.ts",
@@ -12525,8 +12650,8 @@
     },
     {
       "path": "app/game/spee/exoLeapSession.ts",
-      "bytes": 9639,
-      "sha256": "f0cbd18aa1cc0ada8b0bfa8481d9f687c80b172e31142b361e5b08c52c23913b"
+      "bytes": 9749,
+      "sha256": "b39c9788a1449a5fef185ad77c5d5989f0570897818ec25cfde446953f6d7d20"
     },
     {
       "path": "app/game/spee/exoLineages.ts",
@@ -12645,8 +12770,8 @@
     },
     {
       "path": "app/game/spee/exoSurface.ts",
-      "bytes": 13482,
-      "sha256": "d6611e406f1912a97b33616692294ec24fcfa37e9ac346d7ae3afefd0a99f4b5"
+      "bytes": 13528,
+      "sha256": "04b066d73015cf3dc5ae441887e1b8f33651884a596239c6cc4857a55a7ceb68"
     },
     {
       "path": "app/game/spee/exoTech.ts",
@@ -12685,8 +12810,8 @@
     },
     {
       "path": "app/game/spee/exoTrophies.ts",
-      "bytes": 6350,
-      "sha256": "e92fdff8fc970288fec16316ffdb1c76bff60d0a8f9cdf960a16b54f452376a5"
+      "bytes": 6362,
+      "sha256": "23d2906e4a03c1ba3d22000686be9ac2609bae44ffed4a64b2750cc5507650f1"
     },
     {
       "path": "app/game/spee/exoVision.ts",
@@ -12702,6 +12827,21 @@
       "path": "app/game/spee/exoWildSession.ts",
       "bytes": 14022,
       "sha256": "9791659ce5645b12eea382a760eb775022f0c64a532fb1f77f887147bd0eb17a"
+    },
+    {
+      "path": "app/game/spee/exoWrath.ts",
+      "bytes": 21639,
+      "sha256": "b65d4e85a132460bde025ee2dde7a0e5ade4909d5a6322bb9de5f171f6e871ae"
+    },
+    {
+      "path": "app/game/spee/exoWrathSession.ts",
+      "bytes": 15255,
+      "sha256": "195390f9829dc64f6fb711933a063a2bef1efe2f5749d0c77c2d5001f7845b5e"
+    },
+    {
+      "path": "app/game/spee/exoWrathSounds.ts",
+      "bytes": 2985,
+      "sha256": "1140de9dc569d31c867b4e1790f37a71f5d6de01e6733acc95db7fa60011c199"
     },
     {
       "path": "app/game/spee/expeditionArchive.ts",
@@ -12830,8 +12970,8 @@
     },
     {
       "path": "app/game/spee/inputs.ts",
-      "bytes": 12542,
-      "sha256": "4ae6bbbd5f7f1b02f412a4b4878cbf7ed328aec861039f2a4bbaa51efeab63e7"
+      "bytes": 13719,
+      "sha256": "221275932b63fc1a96dd02d8d8d0ce32afbe393d511ef290eef138d4ef257dc5"
     },
     {
       "path": "app/game/spee/land.ts",
@@ -13055,8 +13195,8 @@
     },
     {
       "path": "app/game/spee/simulation.ts",
-      "bytes": 52272,
-      "sha256": "8b06d09bd8a4cadfbc2750f8287e5896788eb93e113248384ed19ea4782646b4"
+      "bytes": 52680,
+      "sha256": "c60825d5d895a53b7b28ff1befee004b4b6506f2fef93e09d17b8b8713e751e2"
     },
     {
       "path": "app/game/spee/solar.ts",
@@ -13204,6 +13344,16 @@
       "sha256": "1894265466b3bd581d4f58f405d62b985b18e35fe449d8415de6d3c2f4a16445"
     },
     {
+      "path": "app/game/spee/warArms.ts",
+      "bytes": 5004,
+      "sha256": "1b385fca46639933b28047f3123d94824b4be7803863d8a814c11870fb12614b"
+    },
+    {
+      "path": "app/game/spee/warSiege.ts",
+      "bytes": 23693,
+      "sha256": "2ac67af5faa99f176b0c43f251cf8b98cf99c0d3785e5d97626d6d52d4926726"
+    },
+    {
       "path": "app/game/spee/weather.ts",
       "bytes": 6686,
       "sha256": "b1a53c1414495bfde2217dcdbc3a6017cd5dee660024fbb8f69c9e68a7970cd8"
@@ -13225,8 +13375,8 @@
     },
     {
       "path": "app/game/spee/yautjaArmour.ts",
-      "bytes": 25181,
-      "sha256": "2c7b76328f16ae9c1cd7fd5cd65b8f0f1821f7401da716fbd2f9d9b32bb291e7"
+      "bytes": 29280,
+      "sha256": "2997a76bcebf08bdafff69737ecc38addf2c9f90fdfc299beab5bfbe811063ec"
     },
     {
       "path": "app/game/spee/yautjaBody.ts",
@@ -13260,8 +13410,8 @@
     },
     {
       "path": "app/game/spee/yautjaRoster.ts",
-      "bytes": 1312,
-      "sha256": "830ebc6c0415baa8601469316a4127ec75643f645b760f78edf5147a1907a5e4"
+      "bytes": 1575,
+      "sha256": "260904cdf9acf29eb622cd4192139f4ca073ac4facc02920895fce0c9ff2b585"
     },
     {
       "path": "app/game/spriteContact.ts",
@@ -13390,8 +13540,8 @@
     },
     {
       "path": "app/game/systems/apprenticeMentorshipV2.ts",
-      "bytes": 33810,
-      "sha256": "66ba94ca72992c05e3a10e6dc892f4c6d5270fd0972e06590bd4187c6d39fca7"
+      "bytes": 33844,
+      "sha256": "8b64bc98af64ef5226f2e3b085cc2d98a7080d5a45df9b6a5abdb3ec932ba193"
     },
     {
       "path": "app/game/systems/apprenticeNativeV3.ts",
@@ -13420,8 +13570,8 @@
     },
     {
       "path": "app/game/systems/apprenticeTrialV5.ts",
-      "bytes": 31437,
-      "sha256": "b5f7ff0c8e34b475e5c2884e3c34662b7a7f7ed83e182b64a6d1382800dcd662"
+      "bytes": 31469,
+      "sha256": "98cd5a57549e8109280d8bdef97fda22fc2bb16adaa2d65220a64c7683e49a73"
     },
     {
       "path": "app/game/systems/archiveDlcMausoleum.ts",
@@ -13465,13 +13615,13 @@
     },
     {
       "path": "app/game/systems/badBloodNativeV3.ts",
-      "bytes": 37341,
-      "sha256": "1e9809bad344ec72744b9db41973171b5efa33ba2e75dc98c1d1a1ccc3a9e51f"
+      "bytes": 37375,
+      "sha256": "01ebcd569977332e3452ec33782fe759da91e3e3a2272aed68a2002137e23be0"
     },
     {
       "path": "app/game/systems/badBloodPredationV2.ts",
-      "bytes": 26989,
-      "sha256": "7dbf54b6a9011bfa1d9e18b6518a4da10785dc81ed44172cc66e27e7179fbe1e"
+      "bytes": 27023,
+      "sha256": "6702eb82b6c44deb7411a88c7e210a7f5ce82fef3ee8e5620fdf6d81c57283d9"
     },
     {
       "path": "app/game/systems/badlandsBaseIntegrationV1.ts",
@@ -13645,8 +13795,8 @@
     },
     {
       "path": "app/game/systems/campaignCoopLobbyBrowser.ts",
-      "bytes": 8303,
-      "sha256": "10296891d2bbb7ab111738531bfb472527ee929127778b35306873cb5f992534"
+      "bytes": 8406,
+      "sha256": "16a305536acc3fcb4426c51ef4ffe4fbc4fa8e9426d856162a092348b35abdfc"
     },
     {
       "path": "app/game/systems/campaignCoopNetV223.ts",
@@ -13670,8 +13820,8 @@
     },
     {
       "path": "app/game/systems/campaignSlots.ts",
-      "bytes": 89112,
-      "sha256": "d8d15fff15331462c19c5dbe89d0a4af8e8c13b42211c3d1958acd93d919d890"
+      "bytes": 90040,
+      "sha256": "5efe273cc39358a23591fbf7c714f5cd2006d3156e6de26931475425439090e1"
     },
     {
       "path": "app/game/systems/campaignSoloV66.ts",
@@ -15130,8 +15280,23 @@
     },
     {
       "path": "app/game/systems/enforcerPursuitV5.ts",
-      "bytes": 38959,
-      "sha256": "cf732b5aca5477c4700f450901fbad8135e6be72b912a1ce51691a5bf5a9f526"
+      "bytes": 38993,
+      "sha256": "ed41d3629f5ba125ed98b43f96a4a92181c3a8d37529b653431f820f3213e26a"
+    },
+    {
+      "path": "app/game/systems/exileFinaleActionV1.ts",
+      "bytes": 8247,
+      "sha256": "a2d70fabc27a315e66d229fb4a4cd38dd190c9877d9b74f4efaf9641f9fcf733"
+    },
+    {
+      "path": "app/game/systems/exileFinaleStateV1.ts",
+      "bytes": 6507,
+      "sha256": "b54f191e3a5b22f09904861768253fec265e6924adda874b4cfaee665edb4c05"
+    },
+    {
+      "path": "app/game/systems/exileFinaleV1.ts",
+      "bytes": 8502,
+      "sha256": "b2c1ff5d704e3a777f7629e00c720591061b679103deb9e43dcc328a5ef80eb8"
     },
     {
       "path": "app/game/systems/expansionBossSignaturesV1.ts",
@@ -15355,8 +15520,8 @@
     },
     {
       "path": "app/game/systems/hardcoreV155.ts",
-      "bytes": 10088,
-      "sha256": "624caa305f902e0245a9d26d0e43331767e1c3535f2c96ff1d4874abcb1f03da"
+      "bytes": 10417,
+      "sha256": "db0c47d84fc773249ecbf2afdcd6fa27da177731f2148d1402b567522eb9045a"
     },
     {
       "path": "app/game/systems/harvestInventoryV112.ts",
@@ -15375,8 +15540,8 @@
     },
     {
       "path": "app/game/systems/heritageV152.ts",
-      "bytes": 32630,
-      "sha256": "a60bf5e225799eb886b7f6f832f6795873df534eb92001ee506542c287fc9215"
+      "bytes": 34245,
+      "sha256": "4eeb981f7063d8e4aaeddb3a68f02897583f8e7ddcc941d9db317af9a4353527"
     },
     {
       "path": "app/game/systems/historicalCompanionDeadlinesV13.ts",
@@ -16840,8 +17005,8 @@
     },
     {
       "path": "app/game/systems/huntCustomLevelV1.ts",
-      "bytes": 60219,
-      "sha256": "f5188eb42fd19c11e8dd274c0704096c77531d723e19f7ff76b314b135a47299"
+      "bytes": 61152,
+      "sha256": "c0eb734345a6767824b4e97d5d6ef8507f629dfd0bdf73a34ee63fad8dc101a4"
     },
     {
       "path": "app/game/systems/huntCustomRuntimeV1.ts",
@@ -17125,8 +17290,8 @@
     },
     {
       "path": "app/game/systems/justice.ts",
-      "bytes": 34251,
-      "sha256": "512321eb9bbd2d349ad3bf0daced0adbe27c801e4254011b1907eadcbe549dda"
+      "bytes": 35215,
+      "sha256": "bf0228c27696b01ab1d5f1acd6413b2c57a1bedf7b775e3652bfe89efa8774eb"
     },
     {
       "path": "app/game/systems/killerOfKillersDlc.ts",
@@ -17195,8 +17360,8 @@
     },
     {
       "path": "app/game/systems/lifePathsV1.ts",
-      "bytes": 28801,
-      "sha256": "d26f51401d71482108e485eea96fd6ec732a56008bf4f22189421c299c048f3b"
+      "bytes": 28900,
+      "sha256": "26ab385150efd8598ae166aa49789fd0c49fbadac1ecc34b8307b274843eafb3"
     },
     {
       "path": "app/game/systems/littleTrailRouteO6.ts",
@@ -17760,8 +17925,8 @@
     },
     {
       "path": "app/game/systems/pitCareerAdmissionV1.ts",
-      "bytes": 7713,
-      "sha256": "c5d2e3ae6a5257dd3675df8a0e016f522c307706d930161f93361f1077437097"
+      "bytes": 7745,
+      "sha256": "ffab5b82cf48a4e376db1dfaaf2194371d60df1e49b5cebbeb53c7acaec8a778"
     },
     {
       "path": "app/game/systems/pitCharacterChronicleDataV80.ts",
@@ -19150,8 +19315,8 @@
     },
     {
       "path": "app/game/systems/successionV6.ts",
-      "bytes": 7662,
-      "sha256": "c398f31721c8abc35f45baf176c07420b5ddbe0bf18802fb67170ff9f54c908f"
+      "bytes": 8468,
+      "sha256": "26d41debac1059fbfcbc6f23844e50da2368ece50ed1214126f6e8dc3802ae33"
     },
     {
       "path": "app/game/systems/successorTrialR2M054.ts",
@@ -19345,8 +19510,8 @@
     },
     {
       "path": "app/game/systems/warpEpochsV165.ts",
-      "bytes": 98207,
-      "sha256": "0c647d5427667cb4ef02e8bed42a96c476f456903518eb77ff818f49c31b3069"
+      "bytes": 98274,
+      "sha256": "a1835f155ed5ded0b55ce61cba56610a35ecc6d103838f28905421a812bf5a74"
     },
     {
       "path": "app/game/systems/warpFieldJournalV165.ts",
@@ -19385,8 +19550,8 @@
     },
     {
       "path": "app/game/systems/warpPrototypeLeadCampaignV9.ts",
-      "bytes": 3983,
-      "sha256": "d85e9609de8b46f6ba1861e25f13231b0db89b9646e6fafa3ed12e0d19ff5499"
+      "bytes": 4015,
+      "sha256": "976a23c2d49155493c4a7d3b5903f1a21f5ac2918ee47e98b07946f0405baea0"
     },
     {
       "path": "app/game/systems/warpPrototypeLeadV9.ts",
@@ -19580,8 +19745,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 45270,
-      "sha256": "0c4d94698c555d7655dba1c14ea5098eea29f6cc4d6988e6acb5f02e6373d67c"
+      "bytes": 45497,
+      "sha256": "8b6700d097b1a643cc0ae25e443baedae4dafe5e98f0b3a740ab7a1c4aea08db"
     },
     {
       "path": "app/game/useEarthDuelNetGestureV7.ts",
@@ -26090,8 +26255,8 @@
     },
     {
       "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
-      "bytes": 444318,
-      "sha256": "c00b78762c50dbf97566f42c7220a0aec21d12c5e772ad196ab4c955811561f2"
+      "bytes": 444641,
+      "sha256": "c3415fb04ee4095410dc3cbf7b230daf8134ae3d717cf3eb932e578e4f9ea852"
     },
     {
       "path": "docs/campagne/POSTES_VILLAGEOIS_20261212.md",
@@ -26911,7 +27076,7 @@
     {
       "path": "next.config.ts",
       "bytes": 2134,
-      "sha256": "7c7525b928f84c58cdfc0b869a6ea5d3aeb49ccb0ebbaad4efde30522602a96b"
+      "sha256": "fe15441db1a05bca2fc07e8e557d5f5cf5524486490f00bb82b9086504a5c03f"
     },
     {
       "path": "package-lock.json",
@@ -43825,8 +43990,8 @@
     },
     {
       "path": "scripts/qa-isles-multiclient-v272.mjs",
-      "bytes": 45326,
-      "sha256": "56d0ae22a6db6f91158c370ed0ff48a1fa64afc4b13976038b02b8041c1754c5"
+      "bytes": 45545,
+      "sha256": "8edb068ce19b262793b4b98c8deffb14063a3277f4602133c6b3fe52cf968a0e"
     },
     {
       "path": "scripts/qa-isles-optics-upload-v275.mjs",
@@ -43840,8 +44005,8 @@
     },
     {
       "path": "scripts/qa-isles-phg-v284.mjs",
-      "bytes": 46050,
-      "sha256": "cf882cbeb6ba9519adf0b400d736166fdaed24e11e89ead8d3707be1d5d77cc8"
+      "bytes": 46686,
+      "sha256": "38701f231e7b720090bacf4ccef5be77b7aa579e6735ec14163cb37cf4a0f950"
     },
     {
       "path": "scripts/qa-isles-realtime-relay-v269.mjs",
@@ -46330,8 +46495,8 @@
     },
     {
       "path": "tests/game-client-ship-flow.test.mjs",
-      "bytes": 120537,
-      "sha256": "ab124435c5c7580b1840b4e39a87dffa328c07903a5c061b0f9c284481c6c59d"
+      "bytes": 120627,
+      "sha256": "9bb769c2974ad20e64298051731d8a256ed412ccfaf0fa90d01dfc99a884d164"
     },
     {
       "path": "tests/game-client-solo-v70-integration.test.mjs",
@@ -46390,8 +46555,8 @@
     },
     {
       "path": "tests/gauntlet-mission-resume-v142.test.mjs",
-      "bytes": 17433,
-      "sha256": "9655eee1c0793d04cc8539d3b2f41fe27fcf109d6e9f2a8bc636ea80ca36d6a6"
+      "bytes": 17538,
+      "sha256": "17246478bba16e4e0a50a001cb7f7aa0acf96ac33732e178ccf352e6f3318efd"
     },
     {
       "path": "tests/golden-angel-mounted-preload-v252.test.mjs",
@@ -47380,8 +47545,8 @@
     },
     {
       "path": "tests/hunt-departure-identity-v5.test.mjs",
-      "bytes": 10091,
-      "sha256": "f13d97604e32afbfb0861f94eeced0f7c746e29dd55b88202548ea11e3b3b67a"
+      "bytes": 10121,
+      "sha256": "184dbde8285dbccbea5cfb90524cce8220250864b2b0569f9646520ae2d0381e"
     },
     {
       "path": "tests/hunt-device-recovery-v276.test.mjs",
@@ -48085,8 +48250,8 @@
     },
     {
       "path": "tests/life-campaign-v5.test.mjs",
-      "bytes": 12194,
-      "sha256": "9d9dbe7eca726a20e33446dbd9ecebac7747da3b5005315aaf922993e7f9b0af"
+      "bytes": 12224,
+      "sha256": "624a6cfe40e5a6135eea799b12a2463d26f01dc85c6eec6130177a1a9d555324"
     },
     {
       "path": "tests/life-chronicle-closed-v1.test.mjs",
@@ -49230,8 +49395,8 @@
     },
     {
       "path": "tests/trophy-workshop-commit-v94.test.mjs",
-      "bytes": 22444,
-      "sha256": "3f4760c692758204bd97ebd81c2da04e62ce1c102b1505f008c3fd1b112bd801"
+      "bytes": 22580,
+      "sha256": "5aef07f5acd4b1fbf3e4a8e347dd4270c245ef1fffcaf6910352ef77975189cd"
     },
     {
       "path": "tests/user-hunter-mask-runtime.test.mjs",

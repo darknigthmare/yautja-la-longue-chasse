@@ -198,7 +198,7 @@ function factsOf(state: BadBloodPredationStateV2 | null) {
   return { attacks: runs.filter(r => r.attacked).length, kills: runs.filter(r => r.killed).length,
     cells: last ? last.cells + (last.phase === "complete" && last.killed ? 2 : 0) : 0 };
 }
-function closed(save: SaveGame) { return !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.lifePathsV1?.retirement; }
+function closed(save: SaveGame) { return !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.exileFinaleV1?.lastHunt || !!save.lifePathsV1?.retirement; }
 function startReason(save: PredationSourceV2, state: BadBloodPredationStateV2 | null): string | null {
   if (closed(save)) return "Cette vie est close. La chronique demeure consultable.";
   if (state?.active) return "Termine ou abandonne l’approche déjà engagée.";

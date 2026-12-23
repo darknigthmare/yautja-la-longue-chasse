@@ -15,6 +15,7 @@ import { huntPlanetaryFaunaSpriteV3 } from './huntPlanetaryFaunaSpriteV3';
 import { stampPlanetarySceneCheckpointV4, type PlanetarySceneMarkerV4 } from './systems/planetarySceneCheckpointV4';
 import { planetaryEncounterReportFromNativeV4, type PlanetarySceneIdentityV4 } from './systems/planetaryFaunaV4';
 import { huntPlanetaryFaunaSpriteV4 } from './huntPlanetaryFaunaSpriteV4';
+import { exileDuelLookV1, exileDuelWeaponsV1 } from "./systems/exileFinaleActionV1";
 import { createBadBloodNativeHuntV3, nativePredationAppearanceV3, nativePredationTargetV3,
   type NativePredationTargetIdV3, type NativePredationStrikeV3, type NativePredationPersistenceV3,
   type NativePredationResultV3 } from "./systems/badBloodNativeV3";
@@ -5955,7 +5956,8 @@ function currentObjective(
     return {
       glyph: "extraire",
       title: "Hissage en cours",
-      detail: "Le faisceau tracteur remonte le chasseur et son trophée vers la soute.",
+      detail: state.customLevel?.bossConclusion ? "Le faisceau tracteur te hisse vers la soute."
+        : "Le faisceau tracteur remonte le chasseur et son trophée vers la soute.",
     };
   }
   if (state.dropShip?.phase === "departure") {
@@ -5968,7 +5970,8 @@ function currentObjective(
   return {
     glyph: "extraire",
     title: extractObjective?.label ?? "Rejoindre l’extraction",
-    detail: "Rejoins le sol au pied de la balise à l’est puis embarque avec [E] lorsque le vaisseau est en stationnaire.",
+    detail: state.customLevel?.bossConclusion === "commandes" ? "Le poste est au bout du couloir, à l’est. Prends les commandes avec [E]."
+      : "Rejoins le sol au pied de la balise à l’est puis embarque avec [E] lorsque le vaisseau est en stationnaire.",
   };
 }
 
@@ -7908,6 +7911,23 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
   }
 }
 
+/** Exile duels: the adversary's own blow, read from its real telegraph. Drawing only; the hunt resolves the hit. */
+const exileStrikeV1 = new WeakMap<GameState, { winding: boolean; struckAt: number }>();
+const EXILE_STRIKE_FOLLOW_SECONDS_V1 = .34;
+function exileDuelMeleeV1(state: GameState, enemy: EnemyState, weaponId: WeaponId): HuntMeleeState {
+  const rest = createHuntMeleeState(), seen = exileStrikeV1.get(state) ?? { winding: false, struckAt: -1 };
+  exileStrikeV1.set(state, seen);
+  const winding = enemy.alive && enemy.telegraph > 0;
+  if (seen.winding && !winding) seen.struckAt = state.elapsed;
+  seen.winding = winding;
+  const since = state.elapsed - seen.struckAt;
+  if (!winding && (seen.struckAt < 0 || since < 0 || since > EXILE_STRIKE_FOLLOW_SECONDS_V1)) return rest;
+  const started = requestHuntMeleeAttack(rest, { weaponId, damage: 1, cooldownSeconds: .4, reachPx: 90, maxTargetHits: 1,
+    noiseLoudness: 0, noiseRadius: 0 }, enemy.facing).state;
+  return winding ? started : { ...started, phase: since < .12 ? "active" : "recovery",
+    phaseRemainingSeconds: since < .12 ? .12 - since : EXILE_STRIKE_FOLLOW_SECONDS_V1 - since };
+}
+
 const nativePredationRenderStateV3 = new WeakMap<GameState, GameState>();
 function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: GameState,
   visual: AssetBank["nativePredationV3"], alpha: number, reducedMotion: boolean): void {
@@ -7920,8 +7940,11 @@ function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: G
     casterMotionV1: undefined,
     casterUnitsV2: undefined,
     aimAngle: enemy.facing > 0 ? 0 : Math.PI, aimPoint: { x: enemy.x + enemy.facing * 120, y: enemy.y + 45 },
-    activeWeaponSlot: 0, gauntletOpen: 0, bladeExtension: state.badBloodNativeV3?.assault ? 1 : state.enforcerPursuitV5 ? .3 : .15,
-    attackFlash: enemy.telegraph > 0 ? .15 : 0, melee: createHuntMeleeState(),
+    // Without its own count the held weapon would read as thrown away.
+    weaponAmmo: state.customLevel?.bossConclusion ? [1, 1] : state.player.weaponAmmo,
+    activeWeaponSlot: 0, gauntletOpen: 0, bladeExtension: state.badBloodNativeV3?.assault ? 1 : state.enforcerPursuitV5 ? .3 : state.customLevel?.bossConclusion ? 1 : .15,
+    attackFlash: enemy.telegraph > 0 ? .15 : 0,
+    melee: state.customLevel?.bossConclusion ? exileDuelMeleeV1(state, enemy, visual.loadout.weaponIds[0]) : createHuntMeleeState(),
     weaponCooldown: 0, weaponChargeSeconds: 0, dreadAngles: Array.from({ length: 8 }, () => 0),
     dreadVelocities: Array.from({ length: 8 }, () => 0) };
   const view = nativePredationRenderStateV3.get(state) ?? { ...state };
@@ -9787,7 +9810,7 @@ function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemySt
     // A native predation or relay pursuer keeps its own body: the campaign
     // portraits belong to other adversaries that share the same arena.
     if (firstPerson && enemy.alive && (enemy.boss || enemy.authoredRosterIdV1 === "AME-I07") &&
-        !state.badBloodNativeV3 && !state.enforcerPursuitV5 && !captureProfile && !skullStudy &&
+        !state.badBloodNativeV3 && !state.enforcerPursuitV5 && !assets.nativePredationV3 && !captureProfile && !skullStudy &&
         (!authoredActor || authoredActorSpriteV1(authoredActor, enemy, state.elapsed).src === authoredActor.sprite.src)) {
       const bottom = enemy.y + enemy.height, center = enemy.x + enemy.width / 2;
       const windup = mission.boss.attacks.find(a => a.id === enemy.pendingAttackId)?.telegraphMs ?? 900;
@@ -9810,7 +9833,7 @@ function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemySt
       if (paintHuntEnemyFacingV1(context, enemy.authoredRosterIdV1 ?? enemy.archetype, enemy,
         state.player.facing, side, pose, alpha, assets.fpsEnemyViewsV1 ??= {}, loadImage)) return;
     }
-    if ((state.badBloodNativeV3 || state.enforcerPursuitV5) && enemy.boss) {
+    if ((state.badBloodNativeV3 || state.enforcerPursuitV5 || assets.nativePredationV3) && enemy.boss) {
       drawNativePredationTargetV3(context, state, assets.nativePredationV3, alpha, reducedMotion);
     } else if (enemy.boss && state.customLevel?.id === "earth-field-t-ny-skinner" &&
       drawComicsSkinnerBossV1(context, enemy, { elapsed: state.elapsed, alpha, reducedMotion })) {
@@ -11402,7 +11425,7 @@ function renderGame(
     } else if (mission.id === "swamp-hydra" && assets.adultHydra) {
       drawAdultHydra(context, assets.adultHydra, state.boss, state.elapsed,
         adultHydraCue(state.boss, state.elapsed, 0, state.bossDefeatedAt), corpseAlpha, reducedMotion);
-    } else if (corpseImage) {
+    } else if (corpseImage && !assets.nativePredationV3) {
       if (ecologyV8EnemyForId(state.boss.archetype)?.singleSpriteV1) {
         const facing = ecologyV8EnemyForId(state.boss.archetype)!.singleSpriteV1!.facing;
         drawSprite(context, corpseImage, state.boss.x, state.boss.y + state.boss.height * .45,
@@ -11594,7 +11617,7 @@ function renderGame(
     ...state.enemies.filter(
       (enemy) => enemy.active && (enemy.alive || enemy.deathAnimation > 0 && !state.huntRites.corpses.some(c=>c.id===enemy.id)),
     ),
-    ...(state.boss.active && (state.boss.alive || state.badBloodNativeV3 || state.boss.authoredActorIdV1 && state.boss.deathAnimation > 0) ? [state.boss] : []),
+    ...(state.boss.active && (state.boss.alive || state.badBloodNativeV3 || state.customLevel?.bossConclusion || state.boss.authoredActorIdV1 && state.boss.deathAnimation > 0) ? [state.boss] : []),
     ...(state.reserveCaptureV2?.secure ? state.enemies.filter(enemy => !enemy.active && enemy.id === state.reserveCaptureV2!.config.actorId) : []),
   ];
   for (const enemy of visibleEnemies) drawNativeHuntEnemyV1(context, enemy, state, mission, assets, reducedMotion);
@@ -13910,6 +13933,13 @@ function damageEnemy(
       mission,
       objectiveByKind(mission, "boss")?.id,
     );
+    if (state.customLevel?.bossConclusion) {
+      // The body stays untouched: no rite, no claim, and the way out opens at once.
+      state.phase = "extraction";
+      if (state.customLevel.bossConclusion === "vaisseau") state.dropShip = createDropShipArrival();
+      announce(state, `${mission.targetName} est tombé. ${objectiveByKind(mission, "extract")?.label ?? "Quitte les lieux"}.`, 6, "narrative");
+      return;
+    }
     addHonor(state, killHonor.id, killHonor.label, killHonor.value, killHonor.kind);
     announce(
       state,
@@ -13928,7 +13958,7 @@ function damageEnemy(
     const enemyDefinition =
       ecologyV8EnemyForId(enemy.archetype) ??
       enemyV7ForId(enemy.archetype);
-    if (state.phase !== "extraction" && trophy && enemyDefinition) {
+    if (state.phase !== "extraction" && !state.customLevel?.bossConclusion && trophy && enemyDefinition) {
       const integrity=anatomyIntegrityV112(enemy.riteIntegrityLossV112);
       const condition: TrophyClaim["condition"] = !enemy.scanned||integrity<55
         ? "damaged"
@@ -14696,7 +14726,7 @@ function playerWeapon(
       state,
       mission.id === "ruins-ancient-guardian"
         ? "Champ du Gardien : plasma brouillé. Utilise une arme cinétique, un couvert ou la distance."
-        : "Impulsion du sanctuaire : arme énergétique verrouillée.",
+        : state.customLevel?.text?.energyLockAnnouncement ?? "Impulsion du sanctuaire : arme énergétique verrouillée.",
       1.8,
     );
     return;
@@ -15341,6 +15371,7 @@ function orderHuntRetreatV1(state: GameState): string | null {
   // A ship already being boarded has an explicitly authored reverse route
   // back to its original airlock; spawning a planetary drop ship *inside*
   // an enemy hull would violate both geometry and cultural continuity.
+  if (state.customLevel?.bossConclusion === "commandes") return "Aucun vaisseau ne viendra te chercher ici. Tu peux abandonner depuis la pause.";
   if (state.customLevel?.id.startsWith("ship-boarding-")) {
     return "À bord d'une coque ennemie, choisis le repli par les coursives vers ton sas d'amarrage.";
   }
@@ -15599,6 +15630,16 @@ function interact(
       state.boardingExitRequestedV6 = true;
       announce(state, "Objectif rempli. Le sas de retour s'ouvre par les coursives.", 3, "tactical");
       return;
+    }
+    if (state.customLevel?.bossConclusion) {
+      if ("purgeSeconds" in state.bossMechanics && state.bossMechanics.purgeSeconds !== null && !state.bossMechanics.purgeResolved) {
+        announce(state, "Coupe d’abord sa surcharge.", 2.5);
+        return;
+      }
+      if (state.customLevel.bossConclusion === "commandes") {
+        state.boardingExitRequestedV6 = true;
+        return;
+      }
     }
     state.dropShip ??= createDropShipArrival();
     const missing = state.insertion ? missingHuntCompanions(state.insertion, state.world) : [];
@@ -18552,7 +18593,7 @@ function updateBoss(
         }
         announce(
           state,
-          "Impulsion du sanctuaire : armes énergétiques verrouillées.",
+          state.customLevel?.text?.energyLockAnnouncement ?? "Impulsion du sanctuaire : armes énergétiques verrouillées.",
           3,
         );
         break;
@@ -18605,13 +18646,13 @@ function updateBoss(
             "objective",
           );
         }
-        announce(state, "Purge annulée. Le trophée est préservé.", 4);
+        announce(state, state.customLevel?.text?.purgeStoppedAnnouncement ?? "Purge annulée. Le trophée est préservé.", 4);
         break;
       case "purge-detonated":
         addHonor(
           state,
           "bad-blood-purge-failed",
-          "Purge du sanctuaire non interrompue",
+          state.customLevel?.text?.purgeTitle ? `${state.customLevel.text.purgeTitle} : trop tard` : "Purge du sanctuaire non interrompue",
           -25,
           "violation",
         );
@@ -20875,6 +20916,13 @@ function stepHuntSimulation(
     finish(resultFor(state, mission, difficulty, "success"));
     return;
   }
+  if (state.boardingExitRequestedV6 && state.customLevel?.bossConclusion === "commandes") {
+    completeObjective(state, mission, objectiveByKind(mission, "extract")?.id);
+    state.phase = "finished";
+    state.paused = true;
+    finish(resultFor(state, mission, difficulty, "success"));
+    return;
+  }
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
   if (state.huntCourseV1) updateHuntCourseV1(state, mission, difficulty, delta, terrainXBeforeV1);
   if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23);
@@ -22400,7 +22448,8 @@ export default function HuntCanvas({
     // Each original campaign companion owns its anatomy/armor bank. Sharing the
     // player's appearance would turn a save or equipment change into an identity swap.
     assets.insertionCompanions = {};
-    const nativeTargetLookV3 = game.enforcerPursuitV5 ? enforcerAppearanceV5() : game.badBloodNativeV3 ? nativePredationAppearanceV3(game.badBloodNativeV3.targetId) : null;
+    const nativeTargetLookV3 = game.enforcerPursuitV5 ? enforcerAppearanceV5() : game.badBloodNativeV3 ? nativePredationAppearanceV3(game.badBloodNativeV3.targetId)
+      : exileDuelLookV1(game.customLevel?.id);
     const nativeRigActorsV3: { member: HuntCompanion | null; appearance?: HunterAppearance }[] = [
       ...game.insertion.companions.map(member => ({ member })),
       ...(nativeTargetLookV3 ? [{ member: null, appearance: nativeTargetLookV3 }] : []),
@@ -22413,7 +22462,7 @@ export default function HuntCanvas({
           ? companionWardrobeForV21({ wardrobesV21: frozenCompanionWardrobesV21 }, member.id) : null),
         frozenCompanionBracersV24.find(record=>record.memberId===member.id)) : base;
       const kit: Loadout = member ? expeditionMemberLoadout(member.id) : {
-        armorId: "hunter", weaponIds: ["wristblades", "combistick"],
+        armorId: "hunter", weaponIds: exileDuelWeaponsV1(game.customLevel?.id) ?? ["wristblades", "combistick"],
         gearIds: ["motion-sensor", "audio-decoy"] };
       const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterCoveredHead: null, hunterMask: null, hunterDreads: null,
         hunterProstheticsVisualV1: null, hunterProstheticsV1: {},
@@ -22778,7 +22827,7 @@ export default function HuntCanvas({
           if (profile) missing.push(reserveHuntArtRequiredSourceV5({ art: profile.art }));
         }
         const nativeVisualV3 = assets.nativePredationV3;
-        if ((game.badBloodNativeV3 || game.enforcerPursuitV5) && nativeVisualV3) {
+        if (nativeVisualV3) {
           const { appearance: look, assets: bank } = nativeVisualV3;
           for (const id of HUNTER_BODY_PART_IDS) if (!bank.hunterBodyParts[id])
             missing.push(hunterBodyPartPath(look.bodyMorphId, id, look.headStyleId));
@@ -24772,7 +24821,7 @@ export default function HuntCanvas({
               {hardcoreHunt ? <>
               <h2 id="hunt-dead-title" style={styles.modalTitle}>Mort définitive</h2>
               <p style={styles.modalCopy} data-hardcore-death>
-                Chronique Hardcore : la mort ne se reprend pas. Transmets le rapport ; la clôture de la chronique et le legs au mausolée te seront demandés ensuite.
+                {customLevel?.text?.finalDeathNotice ?? "Chronique Hardcore : la mort ne se reprend pas. Transmets le rapport ; la clôture de la chronique et le legs au mausolée te seront demandés ensuite."}
               </p>
               <div style={styles.modalActions}>
                 <button
