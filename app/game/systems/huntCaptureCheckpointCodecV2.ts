@@ -50,6 +50,8 @@ import { isHuntDeviceRecoveryLedgerV276 } from "./huntDeviceRecoveryV276";
 import { isWeaponBurnSnapshotV275 } from "./phgWeaponBurnV275";
 import { restoreMimicryTrapV275, MIMICRY_CLIPS_V275, MAX_MIMICRY_TRAPS_V275 } from "./mimicryTrapsV275";
 import { restoreMotionDetectorV275 } from "./motionDetectorV275";
+import { isHuntCourseStateV1 } from "./huntCourseV1";
+import { isExpansionBossSignatureV1 } from "./expansionBossSignaturesV1";
 
 const ACTIVE_HUNT_SNAPSHOT_VERSION = 1 as const;
 
@@ -516,6 +518,10 @@ function decodeNativeHuntCheckpoint(snapshot: JsonObject | null | undefined,
     (checkpoint.boss.hydraHeads !== undefined &&
       (checkpoint.bossMechanics.missionId !== "swamp-hydra" ||
         !validHydraVitals(checkpoint.boss.hydraHeads, Number(checkpoint.boss.health), Number(checkpoint.boss.maxHealth)))) ||
+    (checkpoint.huntCourseV1 !== undefined && (Boolean(customLevel) ||
+      !isHuntCourseStateV1(checkpoint.huntCourseV1, String(checkpoint.bossMechanics.missionId)))) ||
+    (checkpoint.bossMechanics.signature !== undefined && (Boolean(customLevel) ||
+      !isExpansionBossSignatureV1(checkpoint.bossMechanics.signature, String(checkpoint.bossMechanics.missionId)))) ||
     (checkpoint.bossMechanics.guardianArenaSeconds !== undefined &&
       (checkpoint.bossMechanics.missionId !== ACHERON_VACUUM_MISSION ||
         !isFiniteJsonNumber(checkpoint.bossMechanics.guardianArenaSeconds) ||

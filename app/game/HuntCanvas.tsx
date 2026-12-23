@@ -301,6 +301,12 @@ import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldPro
   stepHuntEscortV1, type HuntBossMotionPhaseV1, type HuntBossMotionStateV1, type HuntEscortEventV1,
   type HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
 import { createHuntTerrainStateV1, huntTerrainEnemyBarriersV1, huntTerrainHoldBodyV1, stepHuntTerrainV1, type HuntTerrainStateV1 } from "./systems/huntCustomRuntimeV1";
+import { cloneHuntCourseStateV1, createHuntCourseStateV1, huntCourseDepthAtV1, isHuntCourseMissionV1, isHuntCourseStateV1,
+  stepHuntCourseV1, type HuntCourseFrameV1, type HuntCourseStateV1, type HuntDangerHitV1 } from "./systems/huntCourseV1";
+import { cloneExpansionBossSignatureV1, expansionBossResistanceV1, isExpansionBossSignatureV1, registerExpansionBossAttackV1,
+  registerExpansionBossHitV1, stepExpansionBossSignatureV1, type ExpansionBossSignatureFactsV1,
+  type ExpansionBossSignatureFrameV1 } from "./systems/expansionBossSignaturesV1";
+import { drawHuntCourseVeilV1, drawHuntCourseWaterV1, drawHuntCourseZonesV1, huntCourseVolumesV1, huntCourseWarningsV1 } from "./huntCourseDrawV1";
 import { drawHuntTerrainPrimitivesBackV1, drawHuntTerrainPrimitivesFrontV1 } from "./huntTerrainPrimitivesDrawV1";
 import { createEarthPowerStateV1, restoreEarthPowerStateV1, earthPowerHazardEnabledV1, earthPowerVisibilityV1,
   earthPowerPrimitiveEnabledV1, earthPowerUnpoweredDoorIdsV1, earthPowerCameraContactsV1, interactEarthPowerV1, type EarthPowerStateV1 } from "./systems/earthPowerGridV1";
@@ -1115,6 +1121,7 @@ interface GearSlotSnapshot {
 }
 
 interface MissionCheckpointPayload {
+  huntCourseV1?: HuntCourseStateV1;
   enforcerPursuitV5?: EnforcerPursuitMarkerV5;
   biomaskFlightV2?: BiomaskFlightV2;
   planetarySceneV1?: PlanetarySceneMarkerV1;
@@ -1746,6 +1753,11 @@ interface GameState {
   };
   /** Hosted-level V1.2 terrain primitives (doors opened, sand depth); only with `customLevel.terrain.primitives`. Not serialized. */
   customTerrainV1?: { state: HuntTerrainStateV1; footDepth: number };
+  /** Course of hunts 4 to 8; frames and pending damage are rebuilt every step. */
+  huntCourseV1?: HuntCourseStateV1;
+  huntCourseFrameV1?: HuntCourseFrameV1;
+  bossSignatureFrameV1?: ExpansionBossSignatureFrameV1;
+  courseDamageV1?: number;
   /** Immutable city circuits; captured with the ordinary hunt snapshot. */
   earthPowerV1?: EarthPowerStateV1;
   earthPowerNextAlarmAtV1?: number;
@@ -3090,6 +3102,7 @@ function makeGameState(
     playerTraumaEnabledV1,
     playerRecoverySpeedV1: normalizePlayerRecoverySpeedV1(playerRecoverySpeedV1),
     customLevel,
+    ...(!customLevel && isHuntCourseMissionV1(mission.id) ? { huntCourseV1: createHuntCourseStateV1(mission.id)! } : {}),
     ...(customLevel?.powerGridV1 ? { earthPowerV1: createEarthPowerStateV1(customLevel.powerGridV1) } : {}),
     preyPreviousV1: oldPrey,
     fieldWorkAppearanceV270: appearance,
@@ -3822,6 +3835,8 @@ function cloneBossMechanics(
       target: mechanics.audioDecoy.target ? { ...mechanics.audioDecoy.target } : null,
     };
   }
+  if ("signature" in mechanics && mechanics.signature && "signature" in clone)
+    clone.signature = cloneExpansionBossSignatureV1(mechanics.signature);
   return clone;
 }
 
@@ -4117,6 +4132,7 @@ function captureCheckpoint(
     scanNodes: state.scanNodes.map((node) => ({ ...node })),
     ...(state.wristcomp ? { wristcomp: state.wristcomp } : {}),
     ...(state.customLevel ? { customLevelV1: huntCustomLevelBindingV1(state.customLevel) } : {}),
+    ...(state.huntCourseV1 ? { huntCourseV1: cloneHuntCourseStateV1(state.huntCourseV1) } : {}),
     recoveryNodes: state.recoveryNodes.map((node) => ({ ...node })),
     purgeConsoleNodes: state.purgeConsoleNodes.map((node) => ({ ...node })),
     regularTrophyDrops: state.regularTrophyDrops.map((drop) => ({
@@ -4648,6 +4664,10 @@ function deserializeActiveHuntCheckpoint(
     (checkpoint.boss.hydraHeads !== undefined &&
       (checkpoint.bossMechanics.missionId !== "swamp-hydra" ||
         !validHydraVitals(checkpoint.boss.hydraHeads, Number(checkpoint.boss.health), Number(checkpoint.boss.maxHealth)))) ||
+    (checkpoint.huntCourseV1 !== undefined && (Boolean(customLevel) ||
+      !isHuntCourseStateV1(checkpoint.huntCourseV1, String(checkpoint.bossMechanics.missionId)))) ||
+    (checkpoint.bossMechanics.signature !== undefined && (Boolean(customLevel) ||
+      !isExpansionBossSignatureV1(checkpoint.bossMechanics.signature, String(checkpoint.bossMechanics.missionId)))) ||
     (checkpoint.bossMechanics.guardianArenaSeconds !== undefined &&
       (checkpoint.bossMechanics.missionId !== ACHERON_VACUUM_MISSION ||
         !isFiniteJsonNumber(checkpoint.bossMechanics.guardianArenaSeconds) ||
@@ -5256,6 +5276,10 @@ function restoreCheckpoint(
       claim: { ...drop.claim },
     })),
     regularTrophyDropId: restoredSecondaryBlocked ? null : checkpoint.regularTrophyDropId,
+    // An older checkpoint has no course yet: the hunt resumes with a fresh one.
+    huntCourseV1: checkpoint.huntCourseV1 ? cloneHuntCourseStateV1(checkpoint.huntCourseV1)
+      : state.customLevel ? undefined : createHuntCourseStateV1(state.world.missionId) ?? undefined,
+    huntCourseFrameV1: undefined, bossSignatureFrameV1: undefined, courseDamageV1: 0,
     spawnedWaves: new Set(checkpoint.spawnedWaves),
     ecologySpawnIndex: checkpoint.ecologySpawnIndex,
     completedObjectives: new Set(checkpoint.completedObjectives),
@@ -10263,6 +10287,8 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const p = state.player, zoom = p.maskOn && appearance.biomaskId ? presentation.zoom ?? 1 : 1;
   const camera = huntFirstPersonCameraV1(p, context.canvas.width, context.canvas.height, zoom);
   const eye = { x: camera.x, y: camera.eyeY };
+  const courseSignature = state.huntCourseV1 && state.boss.active && state.boss.alive ? state.bossSignatureFrameV1 : undefined;
+  const courseZones = state.huntCourseV1 ? [...state.huntCourseFrameV1?.zones ?? [], ...courseSignature?.zones ?? []] : [];
   const gates = state.customLevel?.terrain?.primitives?.length ? huntGateLayersV1(state.customLevel, state.customTerrainV1?.state,
     camera, state.world.floorY, state.elapsed, reducedMotion, assets.fpsEnemyViewsV1 ??= {}, loadImage) : null;
   const hidden = (point: HuntFpsPointV1) => !!gates?.blocks(point) || huntStructuralBarrierV94(eye, point, state.world.platforms) ||
@@ -10639,7 +10665,10 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       ...(purgeSeconds !== null ? ["PURGE · " + Math.max(0, Math.ceil(purgeSeconds)) + " s · " +
         state.purgeConsoleNodes.filter(node => node.recovered).length + "/3 CONSOLES COUPÉES"]
         : state.boss.active && state.boss.alive ? [activeBossPhase(mission, state.boss)?.label ?? ""] : []),
-    ].filter(Boolean) : undefined,
+    ].filter(Boolean) : courseZones.length ? huntCourseWarningsV1(p, courseZones) : undefined,
+    volumes: state.huntCourseV1 ? huntCourseVolumesV1(camera, { water: state.huntCourseFrameV1?.water ?? [], zones: courseZones },
+      state.world.floorY, state.elapsed, reducedMotion) : undefined,
+    veil: courseSignature && courseSignature.veil > 0 ? { color: "#2b1436", alpha: courseSignature.veil } : undefined,
     hud: { width: camera.width, height: camera.height,
       insetBottom: fpsHudBottomOcclusionV1(context.canvas, camera.width, camera.height).insetBottom,
       maskId: appearance.biomaskId,
@@ -10920,6 +10949,9 @@ function renderGame(
       // Hosted terrain: an opaque ground seam of the surface material, not a translucent band.
       context.fillStyle = surfaceColor(surface.material);
       context.fillRect(surface.x, surface.y + surface.height - 5, surface.width, 5);
+    } else if (surface.material === "water" && state.huntCourseFrameV1?.water.some(strip => strip.depth >= surface.height &&
+      strip.x <= surface.x && strip.x + strip.width >= surface.x + surface.width)) {
+      // The tide already covers this basin: one surface only.
     } else if (surface.material === "water") {
       // The same water as the hosted strips, inside the band the mission gives it.
       drawHuntCustomWaterV1(context, surface, surface.height, surface.y + 6, state.elapsed, reducedMotion, 0.7, { left: cameraX, right: cameraX + VIEW_WIDTH });
@@ -11714,6 +11746,14 @@ function renderGame(
     drawHuntTerrainPrimitivesFrontV1(context, terrainPrimitivesV1, state.world.floorY, state.elapsed,
       reducedMotion, cameraX, cameraX + VIEW_WIDTH, state.player.x + state.player.width / 2, state.customTerrainV1?.footDepth ?? 0,
       state.world.platforms, state.customTerrainV1?.state ?? null);
+  }
+  if (state.huntCourseV1) {
+    const view = { left: cameraX, right: cameraX + VIEW_WIDTH, top: cameraY, bottom: cameraY + VIEW_HEIGHT,
+      floorY: state.world.floorY, elapsed: state.elapsed, reducedMotion };
+    const signature = state.boss.active && state.boss.alive ? state.bossSignatureFrameV1 : undefined;
+    drawHuntCourseWaterV1(context, state.huntCourseFrameV1?.water ?? [], view);
+    if (signature) drawHuntCourseVeilV1(context, signature.veil, view);
+    drawHuntCourseZonesV1(context, [...state.huntCourseFrameV1?.zones ?? [], ...signature?.zones ?? []], view);
   }
   if (comicsSceneV1) drawComicsSkinnerSceneV1(context, { ...comicsSceneV1, layer: "front" });
   if (powerGridV1 && state.earthPowerV1) drawEarthPowerGridV1(context, powerGridV1, state.earthPowerV1,
@@ -13755,6 +13795,7 @@ function damageEnemy(
   source: KillSourceV147,
   attacker: "player" | "hound" | ExpeditionMemberId = source === "hound" ? "hound" : "player",
   struckHead?: HydraHead,
+  strikeWeapon?: string | null,
 ): void {
   if (!enemy.alive || !enemy.active) return;
   if (state.enforcerPursuitV5 && enemy.id === "mission-boss") {
@@ -13764,8 +13805,10 @@ function damageEnemy(
     damageNativePredationV3(state, enemy, amount, attacker); return;
   }
   if (struckHead && enemy.boss && mission.id === "swamp-hydra" && !enemy.hydraHeads?.[struckHead]) return;
+  const countered = enemy.boss && attacker === "player" && strikeWeapon && amount > 0
+    ? counterExpansionBossStrikeV1(state, strikeWeapon) : 1;
   const appliedAmount =
-    amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
+    amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1) * countered;
   const apprenticeHealthBeforeV5 = enemy.health;
   // Keep the existing tissue-damage balance for bites; attribution is a separate fact.
   enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source === "hound" ? "weapon" : source);
@@ -14352,7 +14395,8 @@ function updatePlayerMeleeCombat(
       : attack.damage;
     const healthBeforeContact = enemy.health;
     const contactProfile = player.melee.profile;
-    damageEnemy(state, mission, enemy, resolvedDamage, "melee");
+    damageEnemy(state, mission, enemy, resolvedDamage, "melee", "player", undefined,
+      attack.isExecution ? null : contactProfile?.weaponId);
     if (enemy.alive && enemy.health < healthBeforeContact && !attack.isThrow && contactProfile) {
       const targetPart = enemy.boss && mission.id === "swamp-hydra" ? enemy.hydraHitHead : undefined;
       const bleeding = targetPart && !enemy.hydraHeads?.[targetPart] ? null :
@@ -14756,7 +14800,7 @@ function playerWeapon(
         .sort((a, b) => distance(origin, a.center) - distance(origin, b.center)).slice(0, attack.maxTargetHits);
       for (const { enemy } of targets) {
         if (profile.mechanism === "sonic") {
-          damageEnemy(state, mission, enemy, attack.damage, "weapon");
+          damageEnemy(state, mission, enemy, attack.damage, "weapon", "player", undefined, weapon.id);
           applyProducedWeaponImpactControl(state, enemy, weapon.id, modelId);
         } else enemy.scanned = true;
       }
@@ -18113,6 +18157,114 @@ function updateAuthoredBossV1(state: GameState, mission: MissionDefinition,
   if (moved.hitWall) boss.authoredChargeV1 = undefined;
 }
 
+/** Ledge under the feet, or null when the hunter stands on the floor or flies. */
+function hunterLedgeV1(state: GameState) {
+  const player = state.player, center = player.x + player.width / 2, feet = player.y + player.height;
+  return player.grounded ? state.world.platforms.find(platform => Math.abs(platform.y - feet) <= 6 &&
+    center >= platform.x && center <= platform.x + platform.width) ?? null : null;
+}
+
+function hunterFootingV1(state: GameState): TrackSurface["material"] | null {
+  const player = state.player;
+  if (!player.grounded) return null;
+  return hunterLedgeV1(state)?.material ??
+    (player.y + player.height >= state.world.floorY - 8 ? activeSurface(state, player.x + player.width / 2).material : null);
+}
+
+function bossPhaseIndexV1(state: GameState): 0 | 1 | 2 | 3 {
+  if (!state.boss.active || !state.boss.alive) return 0;
+  const ratio = state.boss.health / state.boss.maxHealth;
+  return ratio <= 0.25 ? 3 : ratio <= 0.6 ? 2 : 1;
+}
+
+/** Contacts of the course and of the boss signatures share the ordinary damage path. */
+function applyDangerV1(state: GameState, mission: MissionDefinition, hits: readonly HuntDangerHitV1[], damagePerSecond: number,
+  multiplier: number, delta: number): void {
+  if (trophyExtractionProtected(state)) return;
+  for (const hit of hits) {
+    if (state.player.invulnerability > 0) continue;
+    hurtPlayer(state, hit.damage * multiplier, mission);
+    if (hit.pushX !== 0) state.player.velocityX = hit.pushX;
+    forceDecloak(state);
+    if (state.screenShakeEnabled) state.screenShake = Math.max(state.screenShake, 9);
+  }
+  if (damagePerSecond <= 0) return;
+  state.courseDamageV1 = (state.courseDamageV1 ?? 0) + damagePerSecond * multiplier * delta;
+  if (state.courseDamageV1 >= 1 && state.player.invulnerability <= 0) {
+    const damage = state.courseDamageV1;
+    state.courseDamageV1 = 0;
+    hurtPlayer(state, damage, mission);
+  }
+}
+
+/** Course of hunts 4 to 8: tide, singing sand, swell, remembered routes, stelae. */
+function updateHuntCourseV1(state: GameState, mission: MissionDefinition, difficulty: DifficultyId, delta: number, xBefore: number): void {
+  if (!state.huntCourseV1 || state.customLevel) return;
+  const done = (kind: "scan" | "recover") => {
+    const objective = objectiveByKind(mission, kind);
+    return Boolean(objective && state.completedObjectives.has(objective.id));
+  };
+  const step = stepHuntCourseV1(state.huntCourseV1, {
+    deltaSeconds: delta, floorY: state.world.floorY, player: state.player, support: hunterFootingV1(state),
+    bossPhase: bossPhaseIndexV1(state), quiet: state.boss.active || (state.phase !== "tracking" && state.phase !== "target"),
+    scannedIds: state.scanNodes.filter(node => node.scanned).map(node => node.id),
+    scanComplete: done("scan"), recoverComplete: done("recover"),
+  });
+  state.huntCourseV1 = step.state;
+  state.huntCourseFrameV1 = step.frame;
+  const player = state.player;
+  if (step.frame.movementMultiplier < 1 && !player.climbing)
+    player.x = xBefore + (player.x - xBefore) * step.frame.movementMultiplier;
+  // Derived from the stelae read, so a resumed hunt silences them again on its first step.
+  if (step.frame.silencedHazards.length && state.world.hazards.some(hazard => step.frame.silencedHazards.includes(hazard.kind)))
+    state.world = { ...state.world, hazards: state.world.hazards.filter(hazard => !step.frame.silencedHazards.includes(hazard.kind)) };
+  for (const event of step.events) announce(state, event.text, 3, "tactical");
+  if (mission.id === "ocean-leviathan" && step.frame.hits.length)
+    state.planetFactsV1 = { ...state.planetFactsV1, hazardTouched: true };
+  applyDangerV1(state, mission, step.frame.hits, step.frame.damagePerSecond, DIFFICULTY_BY_ID[difficulty].enemyDamageMultiplier, delta);
+}
+
+function expansionSignatureFactsV1(state: GameState, lineOfSight: boolean, immobilized: boolean): ExpansionBossSignatureFactsV1 {
+  const ledge = hunterLedgeV1(state), player = state.player;
+  const footing = hunterFootingV1(state);
+  const onFloor = player.grounded && !ledge;
+  return {
+    floorY: state.world.floorY, arena: state.world.bossArena, boss: { x: state.boss.x, width: state.boss.width }, player,
+    playerInWater: huntCourseDepthAtV1(state.huntCourseFrameV1?.water ?? [], state.world.floorY, player) > 0 ||
+      onFloor && footing === "water",
+    playerOnSand: footing === "sand", lineOfSight,
+    support: ledge ?? (onFloor ? "floor" : null),
+    busy: state.boss.telegraph > 0 || Boolean(state.boss.pendingAttackId), immobilized,
+  };
+}
+
+/** The Guardian reads the weapon that just touched him; returns this strike's damage multiplier. */
+function counterExpansionBossStrikeV1(state: GameState, weapon: string): number {
+  const mechanics = state.bossMechanics;
+  if (state.customLevel || mechanics.missionId !== "ruins-ancient-guardian" || !mechanics.signature) return 1;
+  const multiplier = expansionBossResistanceV1(mechanics.signature, weapon);
+  const read = registerExpansionBossHitV1(mechanics.signature, weapon);
+  mechanics.signature = read.state;
+  for (const event of read.events) announce(state, event.text, 3.2, "tactical");
+  return multiplier;
+}
+
+/** Remember an attack that really left the boss: acid pool, charged metal. */
+function rememberExpansionBossAttackV1(state: GameState, attackId: string): void {
+  const mechanics = state.bossMechanics;
+  if (state.customLevel || !("signature" in mechanics) || !mechanics.signature) return;
+  const player = state.player, targetX = player.x + player.width / 2, feet = player.y + player.height;
+  const below = state.world.platforms.filter(platform => targetX >= platform.x && targetX <= platform.x + platform.width && platform.y >= feet - 6)
+    .reduce<number>((top, platform) => Math.min(top, platform.y), state.world.floorY);
+  const arena = state.world.bossArena;
+  const remembered = registerExpansionBossAttackV1(mechanics.signature, { id: attackId, phaseIndex: bossPhaseIndexV1(state),
+    targetX, targetY: below, floorY: state.world.floorY,
+    metal: state.world.platforms.filter(platform => platform.material === "metal" && platform.x < arena.x + arena.width &&
+      platform.x + platform.width > arena.x) });
+  mechanics.signature = remembered.state;
+  for (const event of remembered.events) announce(state, event.text, 2.4, "tactical");
+}
+
 function updateBoss(
   state: GameState,
   mission: MissionDefinition,
@@ -18280,7 +18432,10 @@ function updateBoss(
     : null;
   const guardianContactLost = inAcheronVacuum && !guardianSignal;
   const bossMechanicsBeforeStep = state.bossMechanics;
+  const signed = !state.customLevel && isHuntCourseMissionV1(mission.id);
   const mechanicStep = stepBossMechanics(state.bossMechanics, {
+    ...(signed ? { signature: { step: stepExpansionBossSignatureV1, facts: expansionSignatureFactsV1(state,
+      !guardianContactLost && bossCoverOcclusion < 0.72 && !player.cloaked, bossReacting || bossRestrained) } } : {}),
     deltaSeconds: delta,
     elapsedSeconds: state.elapsed,
     healthRatio: boss.health / boss.maxHealth,
@@ -18325,6 +18480,14 @@ function updateBoss(
   state.energyWeaponsLocked = mechanicStep.decision.energyWeaponsLocked;
   state.bossHitPillar = false;
   state.disabledConsoleId = null;
+  const signature = mechanicStep.signature;
+  state.bossSignatureFrameV1 = signature;
+  if (signature && boss.alive) {
+    for (const event of signature.events) announce(state, event.text, 2.6, "tactical");
+    if (signature.events.some(event => event.id === "ambush")) boss.hydraSurface = { kind: "emergence", at: state.elapsed };
+    applyDangerV1(state, mission, signature.hits, signature.damagePerSecond,
+      difficultyDef.enemyDamageMultiplier * mechanicStep.decision.damageMultiplier, delta);
+  }
 
   for (const effect of mechanicStep.effects) {
     if (
@@ -18488,6 +18651,8 @@ function updateBoss(
         break;
       }
       case "sandmaw-burrow": {
+        // With her signature she travels under the sand instead of appearing on the flank.
+        if (signature) break;
         const emergeDirection = dx >= 0 ? -1 : 1;
         boss.x = clamp(
           player.x + emergeDirection * effect.value,
@@ -18595,6 +18760,18 @@ function updateBoss(
     boss.velocityX = 0;
     return;
   }
+  if (signature?.takesAttack) {
+    boss.telegraph = 0;
+    boss.pendingAttackId = null;
+    boss.velocityX = 0;
+    if (signature.body) {
+      const nextX = clamp(signature.body.x - boss.width / 2, boss.patrolLeft, boss.patrolRight);
+      if (Math.abs(nextX - boss.x) > 0.5) boss.facing = nextX > boss.x ? 1 : -1;
+      boss.x = nextX;
+      boss.y = state.world.floorY - boss.height - signature.body.lift + (signature.body.buried ? boss.height * 0.6 : 0);
+    }
+    return;
+  }
   const decoyTarget = mechanicStep.decision.decoyTarget;
   if (decoyTarget) {
     boss.telegraph = 0;
@@ -18641,6 +18818,7 @@ function updateBoss(
       mechanicStep.decision.damageMultiplier,
       assets,
     );
+    rememberExpansionBossAttackV1(state, boss.pendingAttackId);
     boss.pendingAttackId = null;
   }
   if (
@@ -18667,7 +18845,9 @@ function updateBoss(
     boss.velocityX = 0;
     return;
   }
-  boss.facing = dx >= 0 ? 1 : -1;
+  // The Sandmaw turns toward the last vibration, not toward a silent hunter.
+  const huntedDx = signature?.aimX == null ? dx : signature.aimX - bossCenter.x;
+  boss.facing = huntedDx >= 0 ? 1 : -1;
   if (boss.telegraph > 0) {
     boss.velocityX *= 0.78;
   } else if (
@@ -18677,7 +18857,7 @@ function updateBoss(
   ) {
     // The charge velocity is set by executeBossAttack and must survive this tick.
   } else {
-    const direction = dx >= 0 ? 1 : -1;
+    const direction = huntedDx >= 0 ? 1 : -1;
     switch (mechanicStep.decision.movement) {
       case "approach":
         boss.velocityX =
@@ -19186,7 +19366,7 @@ function updateProjectiles(
             recordPlasmaRestraintViolation(state, mission, enemy);
           }
           const healthBeforeContact = enemy.health;
-          damageEnemy(state, mission, enemy, projectile.damage, "weapon");
+          damageEnemy(state, mission, enemy, projectile.damage, "weapon", "player", undefined, projectile.weaponId);
           if (enemy.alive && enemy.health < healthBeforeContact && projectile.weaponId) {
             const targetPart = enemy.boss && mission.id === "swamp-hydra" ? enemy.hydraHitHead : undefined;
             const burning = targetPart && !enemy.hydraHeads?.[targetPart] ? null : applyWeaponBurnV275(
@@ -20696,6 +20876,7 @@ function stepHuntSimulation(
     return;
   }
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
+  if (state.huntCourseV1) updateHuntCourseV1(state, mission, difficulty, delta, terrainXBeforeV1);
   if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23);
   if (state.companionDeathBlockedV4) return;
   if (state.boardingCaptivesV10?.length)
