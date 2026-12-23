@@ -19,10 +19,10 @@ const arms: Record<string, [wrist: string, caster: string]> = {
 };
 /** Angles of the whole body: trunk, right arm, left arm, then thigh and knee of each side. */
 const REST = {lean: 0, twist: 0, roll: 0, rx: 0, ry: 0, rz: .21, re: .22, lx: 0, ly: 0, lz: -.21, le: .22, hr: 0, kr: 0, hl: 0, kl: 0, head: 0};
-type Pose = typeof REST;
+export type Pose = typeof REST;
 const pose = (p: Partial<Pose>): Pose => ({...REST, ...p});
 const GUARD = pose({lean: -.2, rx: .95, rz: .35, re: 1.15, lx: 1.05, ly: -.25, lz: -.2, le: 1.2, hr: .1, kr: -.45, hl: .62, kl: -.62});
-const poses = {
+export const poses = {
   rest: REST, guard: GUARD,
   aim: pose({lean: -.1, twist: .22, rx: .25, re: .55, lx: .3, le: .7, hr: -.16, kr: -.2, hl: .42, kl: -.5}),
   back1: {...GUARD, lean: -.05, twist: -.55, rx: 1.75, ry: -.7, rz: .55, re: 1.35, hl: .85, kl: -.7, hr: -.25, kr: -.35},
@@ -62,6 +62,19 @@ export type BannedFrame = {
   /** Receives where they stand, so that blood and sparks find them. */
   places: Map<string, T.Vector3>;
 };
+
+/** Sets the whole body. Bent legs lower it: the lowest boot or knee stays on the ground. */
+export function bend(trunk: T.Object3D, p: Pose, step: number, time: number) {
+  const part = (n: string) => trunk.getObjectByName(n)!, breath = .02 * Math.sin(time * 2.4);
+  let high = 0;
+  for (const [side, h, k] of [['1', p.hr + step, p.kr], ['-1', p.hl - step, p.kl]] as const) {
+    part('hip' + side).rotation.x = h - p.lean; part('knee' + side).rotation.x = k; part('ankle' + side).rotation.x = h + k < -1.2 ? -1.3 : Math.max(-1, -(h + k)); // on the knees the toes trail behind
+    const knee = THIGH * Math.cos(h); high = Math.max(high, knee + Math.max(0, SHIN * Math.cos(h + k)) + ANKLE, knee + .07);
+  }
+  trunk.position.y = high; trunk.rotation.set(p.lean + breath, p.twist, p.roll);
+  part('shoulder1').rotation.set(p.rx + breath, p.ry, p.rz); part('elbow1').rotation.x = p.re; part('shoulder-1').rotation.set(p.lx + breath, p.ly, p.lz); part('elbow-1').rotation.x = p.le;
+  part('planet-neck').rotation.set(p.head - p.lean * .6, -p.twist * .7, 0);
+}
 
 /** The banished hunter: the same bodies as the player, with a will of their own. */
 export class ExoBannedView {
@@ -110,7 +123,7 @@ export class ExoBannedView {
     animateHunter(body, moving || running ? this.gait : v.time, moving, veiled); stand(body);
     const goal = wanted(s), quick = s.mode === 'strike' ? 34 : s.mode === 'reel' ? 20 : 11, k = 1 - Math.exp(-dt * quick);
     for (const key of Object.keys(REST) as (keyof Pose)[]) this.now[key] = lerp(this.now[key], goal[key], k);
-    if (!moving) this.stance(trunk, running ? Math.sin(this.gait * 9) * .22 : 0, v.time);
+    if (!moving) bend(trunk, this.now, running ? Math.sin(this.gait * 9) * .22 : 0, v.time);
     else if (s.mode === 'close') for (const [side, x, e] of [['1', this.now.rx, this.now.re], ['-1', this.now.lx, this.now.le]] as const) { trunk.getObjectByName('shoulder' + side)!.rotation.x += x * .55; trunk.getObjectByName('elbow' + side)!.rotation.x = e; }
     const down = s.mode === 'dead' || s.mode === 'spent' || s.mode === 'down' && s.torn;
     this.laid = damp(this.laid, Number(down), 5, dt);
@@ -126,18 +139,6 @@ export class ExoBannedView {
     body.updateWorldMatrix(true, true);
     this.light(s, scene.tick, v, body);
     v.places.set('banni', spot);
-  }
-  /** Bent legs lower the body: the lowest boot or knee stays on the ground. */
-  private stance(trunk: T.Group, step: number, time: number) {
-    const p = this.now, part = (n: string) => trunk.getObjectByName(n)!, breath = .02 * Math.sin(time * 2.4);
-    let high = 0;
-    for (const [side, h, k] of [['1', p.hr + step, p.kr], ['-1', p.hl - step, p.kl]] as const) {
-      part('hip' + side).rotation.x = h - p.lean; part('knee' + side).rotation.x = k; part('ankle' + side).rotation.x = h + k < -1.2 ? -1.3 : Math.max(-1, -(h + k)); // on the knees the toes trail behind
-      const knee = THIGH * Math.cos(h); high = Math.max(high, knee + Math.max(0, SHIN * Math.cos(h + k)) + ANKLE, knee + .07);
-    }
-    trunk.position.y = high; trunk.rotation.set(p.lean + breath, p.twist, p.roll);
-    part('shoulder1').rotation.set(p.rx + breath, p.ry, p.rz); part('elbow1').rotation.x = p.re; part('shoulder-1').rotation.set(p.lx + breath, p.ly, p.lz); part('elbow-1').rotation.x = p.le;
-    part('planet-neck').rotation.set(p.head - p.lean * .6, -p.twist * .7, 0);
   }
   /** Four windows of signs that go out one after the other. */
   private count(s: BannedFoe) {

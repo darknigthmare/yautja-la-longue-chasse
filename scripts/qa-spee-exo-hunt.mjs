@@ -205,6 +205,12 @@ function banned(g){
       throw Error('combat trop long '+JSON.stringify(s));
     }};
 }
+/** Time only runs when asked: let it pass until the errand reaches this step. */
+async function until(g,step,limit=80){
+  const line=g.page.locator('[data-mission-step="'+step+'"]');
+  for(let i=0;i<limit&&!await line.count();i++)await g.pause(250);
+  assert.equal(await line.count(),1,'étape '+step);
+}
 async function kill(g,limit=40){
   for(let i=0;i<limit;i++){
     await g.face();
@@ -566,6 +572,60 @@ const scenes={
     await own.key('k');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.camp')).camp===null);
     assert.equal((await bag()).metal,4);
     await own.context.close();
+  },
+  /** The wreck: the mask is read, the charge is set, the ground is bare. */
+  async effacer(){
+    const sky={biome:'jungle',sun:.5,cover:.4},base={...home,sky,animals:[],third:true,quality:'high',gear:{bag:{metal:0,crystal:0,resin:3},gear:[]}};
+    const g=await open('effacer'),{page}=g,step=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.missions')).active.step);page.setDefaultTimeout(60000);
+    await g.start({...base,errand:{kind:'wreck',step:'read',from:'body',distance:1.5,side:1.2}});
+    await page.locator('[data-exo-action="errand"]').waitFor();await g.pause(500);await g.shot('410-corps');await g.key('e');
+    for(let i=0;i<3;i++){await g.pause(i?1500:2200);await page.locator('[data-mission-memory="'+i+'"]').waitFor();await g.shot('411-memoire-'+(i+1));await g.key('e');}
+    await until(g,'charge');assert.equal(await step(),'charge');await g.context.close();
+    const h=await open('charge-mort'),p=h.page;p.setDefaultTimeout(90000);
+    await h.start({...base,away:140,errand:{kind:'wreck',step:'charge',from:'core',distance:2.4,side:1.9,fuse:9}});
+    await p.locator('[data-exo-action="errand"]').waitFor();await h.turn(-.5);await h.pause(400);await h.shot('412-coeur');await h.key('e');
+    await h.pause(700);await p.locator('[data-mission-fuse]').waitFor();await h.shot('413-compte');
+    await p.keyboard.down('s');await p.keyboard.down('Shift');
+    await until(h,'report');await p.keyboard.up('s');await p.keyboard.up('Shift');await h.shot('414-souffle');await h.pause(2500);await h.shot('415-cendre');
+    assert.ok(Number((await h.hud()).huntHealth)<100);await h.context.close();
+  },
+  /** The wounded: care, then his own steps to the ramp. */
+  async sauver(){
+    const g=await open('sauver'),{page}=g;page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{biome:'jungle',sun:.4,cover:.3},animals:[],third:true,quality:'high',gear:{bag:{metal:0,crystal:0,resin:3},gear:[]},errand:{kind:'kin',step:'tend',from:'body',distance:2.6,side:.5,ship:17}});
+    await page.locator('[data-exo-action="errand"]').waitFor();await g.pause(500);await g.shot('420-blesse');await g.key('e');
+    await until(g,'ship');await g.pause(1200);await g.shot('421-il-marche');
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')).bag.resin),1);
+    await until(g,'report');await g.shot('422-a-bord');await g.context.close();
+  },
+  /** The board in the book, then the same gestures under a thumb. */
+  async tableau(){
+    const base={...home,sky:{biome:'jungle',sun:.4,cover:.3},animals:[],third:true,gear:{bag:{metal:0,crystal:0,resin:3},gear:[]}};
+    const g=await open('tableau'),{page}=g;page.setDefaultTimeout(60000);
+    await g.start(base);await g.key('l');await page.getByRole('button',{name:'Appels',exact:true}).click();await page.locator('[data-mission-offer]').first().waitFor();
+    assert.equal(await page.locator('[data-mission-offer]').count(),3);await g.pause(300);await g.shot('430-tableau');
+    await page.locator('[data-mission-offer="trail"] button').click();await page.locator('[data-mission-active="trail"]').waitFor();await g.shot('431-pris');await g.context.close();
+    const t=await open('mission-tactile',{size:[390,844],touch:true}),p=t.page;p.setDefaultTimeout(60000);
+    await t.start({...base,errand:{kind:'wreck',step:'read',from:'body',distance:1.5,side:1.2}});await p.locator('[data-exo-action="errand"]').waitFor();await t.pause(400);await t.shot('432-corps-390');assert.deepEqual(await t.overlaps(),[]);
+    await p.locator('[data-exo-action="errand"]').tap();await p.locator('[data-mission-memory]').waitFor();await t.pause(1500);await t.shot('433-memoire-390');
+    assert.equal(await p.evaluate(()=>{const m=document.querySelector('[data-mission-memory]').getBoundingClientRect();return m.left>=0&&m.right<=innerWidth&&[...document.querySelectorAll('button')].filter(b=>!b.closest('[data-mission-memory]')).every(b=>{const r=b.getBoundingClientRect();return !r.width||r.bottom<=m.top||r.top>=m.bottom||r.right<=m.left||r.left>=m.right;});}),true);
+    for(let i=0;i<3;i++){await p.locator('[data-mission-memory="'+i+'"]').waitFor();await p.locator('[data-mission-next]').tap();}
+    await until(t,'charge');
+    await p.locator('[data-hunt-action="book"]').tap();await p.getByRole('button',{name:'Appels',exact:true}).tap();await p.locator('[data-mission-active]').waitFor();await t.pause(300);await t.shot('434-tableau-390');
+    assert.equal(await p.evaluate(()=>{const d=document.querySelector('[role=dialog]');return d.scrollWidth>d.clientWidth;}),false);await t.context.close();
+  },
+  /** The errands seen from afar and near: SPEE_QA_LIEUX picks some. */
+  async signaux(){
+    const views={
+      'epave-loin':[{kind:'wreck',step:'find',from:'site',distance:210}],'epave':[{kind:'wreck',step:'read',from:'site',distance:46,side:2.4}],'epave-flanc':[{kind:'wreck',step:'read',from:'site',distance:34,side:1.35}],
+      'epave-corps':[{kind:'wreck',step:'read',from:'body',distance:3,side:.6}],'epave-coeur':[{kind:'wreck',step:'charge',from:'core',distance:3,side:2.9}],'epave-nuit':[{kind:'wreck',step:'read',from:'site',distance:34,side:1.35},{sun:-.4}],
+      'capsule':[{kind:'trail',step:'track',from:'site',distance:9}],'sang':[{kind:'trail',step:'track',from:'trace',distance:7,found:1}],'sang-nuit':[{kind:'trail',step:'track',from:'trace',distance:7,found:1},{sun:-.4}],
+      'chasseur-mort':[{kind:'trail',step:'read',from:'body',distance:3.4,side:.4}],'blesse':[{kind:'kin',step:'tend',from:'body',distance:3,side:.3}],'blesse-large':[{kind:'kin',step:'tend',from:'site',distance:13,side:2.2}]};
+    for(const name of (process.env.SPEE_QA_LIEUX??Object.keys(views).join()).split(',')){
+      const [errand,sky={}]=views[name],g=await open('signal-'+name);g.page.setDefaultTimeout(90000);
+      await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME??'jungle',sun:.5,cover:.4,...sky},errand,animals:[],third:true,quality:'high',gear:{bag:{metal:0,crystal:0,resin:3},gear:[]}});
+      await g.pause(900);await g.shot('400-'+name);await g.context.close();
+    }
   },
   async camptactile(){
     const g=await open('camptactile',{size:[390,844],touch:true}),{page}=g;
