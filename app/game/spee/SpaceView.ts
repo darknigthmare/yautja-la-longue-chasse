@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type { World } from './World';
 import { missionJD, type SpeeState } from './simulation';
+import {starLanding} from './starflight';
 import { bayHeading, carrierENU, sameOrbit, helm, speed, type Helm, type SpaceLog } from './space';
 import { BayCorridor } from './BayCorridor';
 import { voyageInfo } from './voyage';
@@ -28,6 +29,7 @@ import { PilotSeat } from './PilotSeat';
 import { Deployment } from './Deployment';
 import { chaseArm } from './launch';
 import { dockingCamera, dockingPose } from './docking';
+import {Slim} from './Slim';
 
 const {clamp,smoothstep,lerp}=T.MathUtils;
 const home=dockingPose(0);
@@ -105,6 +107,10 @@ class ScanWave{
 /** Metres around the active helm. The globe and both vehicle passes share
  * one viewing direction, with independent depth ranges for each scale. */
 export class SpaceView {
+  private readonly slim = new Slim();
+  /** The surface kept ready, for which world and which hunter, and seconds spent close to that world. */
+  private exoKey='';private landed=false;private closing=0;
+  private groundKey(log:SpaceLog){return [log.interstellar?.systemId,log.exo?.body??log.interstellar?.anchor,this.world.hunterId,this.world.hull?.id].join('/');}
   private readonly camera=new T.PerspectiveCamera(64,1,.05,1600);
   private readonly size=new T.Vector2();
   private readonly bayScene=new T.Scene();
@@ -224,6 +230,7 @@ export class SpaceView {
     c.far=range+1000;
     c.updateProjectionMatrix();
     renderer.clearDepth();
+    this.slim.update(c,renderer.domElement.height,[this.bayScene]);
     renderer.render(this.bayScene,c);
     c.near=near;c.far=far;
     c.updateProjectionMatrix();
@@ -232,10 +239,18 @@ export class SpaceView {
   render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene,swept=Infinity,finds?:FindScene,wounds?:ScarSource){
     const log=s.space;
     if(log?.exo){
-      (this.exo??=new ExoView(this.world)).render(s,dt,hunt);
+      const key=this.groundKey(log);
+      if(this.exo&&this.exoKey!==key){this.exo.dispose();this.exo=undefined;}
+      if(!this.exo){this.exo=new ExoView(this.world);this.exoKey=key;}
+      this.landed=true;this.exo.render(s,dt,hunt);
       return;
     }
-    if(this.exo){this.exo.dispose();this.exo=undefined;}
+    // Close enough to go down: the ground is made ready while the world still fills the window.
+    const below=log?.interstellar&&!log.interior?starLanding(log.interstellar):null;
+    if(this.exo&&(this.landed||!below||this.exoKey!==this.groundKey(log!))){this.exo.dispose();this.exo=undefined;this.landed=false;this.closing=0;}
+    this.closing=below?this.closing+dt:0;
+    if(below&&!this.exo&&this.closing>1.5){this.exo=new ExoView(this.world);this.exoKey=this.groundKey(log!);}
+    else if(below)this.exo?.warm();
     if(!log||!this.world.fit(dt))return;
     if(log.interior){
       (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise),this.world.hunterId);

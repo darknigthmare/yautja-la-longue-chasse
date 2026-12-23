@@ -4,6 +4,7 @@
     "cornu": {"name": "Chien à cornes", "label": "Rabatteur de meute · Accule la proie et lui coupe la route", "blood": "rouge", "takes": 2, "health": 150, "runMps": 13, "slope": 1.3, "trailM": 150, "bayS": 26, "breakS": 11, "fetch": false},
     "tresse": {"name": "Chien à tresses", "label": "Pisteur · Flaire de loin et rapporte la lance", "blood": "vert", "takes": 4, "health": 115, "runMps": 14.5, "slope": 1.35, "trailM": 280, "bayS": 15, "breakS": 16, "fetch": true}
   },
+  "pack": {"breed": "cornu", "most": 3, "bayArc": 2.05, "bayMore": 0.35, "sideM": 1.9, "farM": 90},
   "heel": {"nearM": 3, "startM": 5.5, "shipM": 80, "loseM": 260, "whistleM": 260, "whistleBondM": 3},
   "seek": {"noseMps": 5.4, "pointM": 24, "giveUpM": 420, "fetchM": 1.6, "spearM": 4},
   "bay": {"reachM": 9, "standM": 4.4, "wideM": 9, "hunterM": 7, "snapTicks": 110, "snap": {"stalker": 8, "alpha": 13}, "herdMps": 7.5, "breathS": 24, "woundTicks": 90, "bondS": 0.25},

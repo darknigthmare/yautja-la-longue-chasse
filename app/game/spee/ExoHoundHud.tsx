@@ -26,6 +26,7 @@ export function HoundPanel({hound:h,act}:{hound:HoundReadout;act:(c:HuntCommand)
     <header><strong>{h.name}</strong><small>{h.distance<6?h.word:<>{Math.round(h.distance)} m {arrow(h.turn)}</>}</small></header>
     <i className={css.bar} role="meter" aria-label="Santé du chien" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(h.health)} style={fill(h.health)}/>
     <small role="status">{doing(h)}</small>
+    {h.pack.map(m=><span key={m.id} className={css.mate} data-hound-mate={m.id} data-down={m.down||undefined}><small>{m.name}{m.down?m.near?' · H':<> · {Math.round(m.distance)} m {arrow(m.turn)}</>:''}</small><i className={css.bar} role="meter" aria-label={'Santé de '+m.name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(m.health)} style={fill(m.health)}/></span>)}
     {h.courage!==null&&<i className={css.bar} role="meter" aria-label="Souffle du chien" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(h.courage)} style={fill(h.courage)}/>}
     {h.prey&&<small className={css.prey} data-hound-prey={h.prey.turn.toFixed(2)}>{h.prey.name} · {Math.round(h.prey.distance)} m {arrow(h.prey.turn)}</small>}
     {!h.down&&<small className={css.hints}><kbd>Y</kbd>{next} <kbd>Maj Y</kbd>{h.order==='heel'?'Garde':h.order==='guard'?'Attends':'Au pied'}</small>}
@@ -36,7 +37,7 @@ export function HoundPanel({hound:h,act}:{hound:HoundReadout;act:(c:HuntCommand)
 /** The kennel: two breeds that the clan lends to those who hunt, and the hounds already given. */
 export function KennelBook({book:k,answer}:{book:Kennel;answer?:(a:KennelAction)=>void}){
   return <>{k.warning&&<p className={book.empty}>{k.warning}</p>}
-    <p className={book.tally}>Chiens {k.list.length} / {k.most} · Un seul vous suit à la fois</p>
+    <p className={book.tally}>Chiens {k.list.length} / {k.most} · Un seul vous suit, sauf les chiens à cornes : ils sortent en meute, jusqu’à trois</p>
     <ul className={css.breeds}>{k.breeds.map(b=><li key={b.id} data-kennel-breed={b.id} data-shut={k.takes<b.needs||undefined}><strong>{b.name}</strong><small>{b.label}</small><small>Sang {b.blood}</small>
       <button type="button" data-kennel-adopt={b.id} disabled={!answer||!b.open} onClick={()=>answer?.({type:'adopt',breed:b.id})}>{k.takes<b.needs?'Après '+b.needs+' trophées · '+k.takes+' au mur':k.list.length>=k.most?'Chenil plein':'Choisir un chien'}</button></li>)}</ul>
     {!k.list.length&&<p className={book.empty}>Aucun chien. Il cherche avec Y, marque la bête, puis la débusque et la tient aux abois. Il ne tue pas et la prise reste la vôtre, mais une bête tenue par le chien ne compte pas comme approchée.</p>}

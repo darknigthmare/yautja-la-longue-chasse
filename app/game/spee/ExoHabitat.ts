@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {drawHerd} from './ExoEventView';
+import type {EventScene} from './exoEventSession';
 import {Visibility} from './Visibility';
 import {FrustumBatch} from './FrustumBatch';
 import {palette,type ExoChart} from './ExoGround';
@@ -356,6 +358,8 @@ export class ExoHabitat{
     this.hoist.set(peg.x+sway*2,peg.y+techTuning.noose.liftM+long*.95,peg.z).lerp(from,1-k);
     o.position.copy(this.hoist).sub(hind);o.updateMatrix();
   }
+  /** The great migration that crosses the place, when there is one. */
+  herd:EventScene['herd']=null;
   /** Small lives that nobody hunts: what crosses the sky, what runs between the roots. */
   private ambient(chart:ExoChart,time:number){
     const {sky,floor}=this.ecology!,eye=this.visibility.camera.position,o=this.object;
@@ -423,6 +427,7 @@ export class ExoHabitat{
     this.landmarks.update(world,e,body,chart,this.visibility,this.lean);
     this.titans.update(wild?.titans,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief',dust:tints[1]});
     this.mounts.draw(this.living,this.visibility,time,this.living.film?0xffd84a:undefined);
+    if(this.herd)drawHerd(this.living,this.herd,{chart,visibility:this.visibility,time,warm:this.living.film?this.warm(this.cardOf('grazer'),0xffd84a):undefined,reach:this.lean?leanDetail:detail,fx:this.fx,dust:p=>this.fx.puff(p,.34),shade:(x,y,z,wide,long,yaw)=>this.part(this.shadow,0x08131d,x,y+.08,z,wide,1,long,-yaw)});
     this.fx.update(hunted?.session.monsters.cues??[],{chart,camera,time,dust:tints[1],frost:body.biome==='ice'});
     if(hunted){this.fallen(chart,camera.position,time);this.blood(chart);this.prints(chart);}
     if(this.places.size>400)this.places.clear();

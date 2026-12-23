@@ -49,6 +49,11 @@ export class MonsterFx {
       if (i % 2 && k > .3) this.add('clod', p, [x * v * .8, 1.2 + 1.8 * k, z * v * .8], .8, .03 + .035 * k, dirt, f.time);
     }
   }
+  /** One footfall among many. */
+  puff(p: T.Vector3, size: number, hue?: number, push = .3) {
+    const f = this.last; if (!f) return;
+    this.add('puff', p, [push * Math.sin(p.x * 9), push, push * Math.cos(p.z * 9)], 1.1, size, hue ?? tone.setHex(f.dust).lerp(soil, f.frost ? .1 : .5).lerp(pale, .34).getHex(), f.time);
+  }
   update(cues: readonly MonsterCue[], f: Frame) {
     this.last = f;
     this.bits = this.bits.filter(b => f.time >= b.born && f.time - b.born < b.life);

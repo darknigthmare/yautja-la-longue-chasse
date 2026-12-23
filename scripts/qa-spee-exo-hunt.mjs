@@ -1095,6 +1095,16 @@ const scenes={
       await g.context.close();
     }
   },
+  /** Three horned hounds: beside the hunter, then all around the beast. */
+  async meute(){
+    const g=await open('meute',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(400000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.55,cover:.2},hound:{breed:'cornu',mates:2,distance:3.4,bearing:.5,bond:60},animals:[stalker(26,-.1)],third:true,quality:process.env.SPEE_QA_QUALITY||'high'});
+    await page.locator('[data-hound-mate]').nth(1).waitFor();await g.key('c');await g.pause(700);await g.shot('340-meute-au-pied');
+    await g.key('y');await page.locator('[data-hound][data-state=point]').waitFor();await g.shot('341-meute-marque');
+    await g.key('y');await page.locator('[data-hound][data-state=bay]').waitFor();
+    for(let i=0;i<4;i++){const a=Number(await page.locator('[data-hound-prey]').getAttribute('data-hound-prey'));if(Math.abs(a)>.12)await g.turn(a,0,.6);}await g.pause(900);await g.shot('342-meute-abois');
+    report.meute={mates:await page.locator('[data-hound-mate]').count()};assert.equal(report.meute.mates,2);await g.context.close();
+  },
   /** Beside the hunter: the body, the wound, the dressing. */
   async chiensoin(){
     const g=await open('chiensoin',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(90000);
@@ -1119,6 +1129,64 @@ const scenes={
     await page.locator('[data-hound]').waitFor();await g.pause(600);await g.shot('338-chien-390');assert.deepEqual(await g.overlaps(),[]);
     await page.getByRole('button',{name:'Ordres',exact:true}).tap();await g.pause(200);await g.shot('339-ordres-390');assert.deepEqual(await g.overlaps(),[]);
     await page.locator('[data-hound-act=guard]').tap();await page.locator('[data-hound-order=guard]').waitFor();await g.context.close();
+  },
+  /** Falling stones and the great migration, at their real dates. */
+  async meteores(){
+    const only=process.env.SPEE_QA_EVENT?.split(',');
+    for(const [name,event] of [['ciel',{kind:'sky',sun:-.4,up:.75}],['chute',{kind:'stone',sun:-.3,age:-7,distance:27,up:.6,sky:true}],['cratere',{kind:'stone',sun:-.2,age:4,distance:4}],['jour',{kind:'stone',sun:.45,age:50,distance:2.4}]]){
+      if(only&&!only.includes(name))continue;
+      const g=await open('meteores-'+name,{size:[1280,720]}),{page}=g;page.setDefaultTimeout(120000);
+      await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.3,cover:.1},event,animals:[],third:true,quality:'high',hunt:{health:100}});
+      if(name==='ciel'){await page.locator('[data-event-shower=on]').waitFor({state:'attached'});for(let i=0;i<6;i++){await g.pause(300);await g.shot('400-ciel-'+i);}}
+      if(name==='chute'){await page.locator('[data-event-impact]').waitFor({state:'attached'});await g.shot('401-chute');await g.pause(350);await g.shot('401-chute-b');await page.locator('[data-event-impact]').waitFor({state:'detached'});await g.shot('402-impact');await g.pause(500);await g.shot('403-poussiere');}
+      if(name==='cratere'){await g.pause(500);await g.shot('404-braise');}
+      if(name==='jour'){
+        await g.pause(500);await g.shot('405-cratere-jour');
+        await page.keyboard.down('w');await page.locator('[data-exo-action=harvest]').waitFor({state:'attached'});await page.keyboard.up('w');await g.shot('406-ramasser');
+        await g.key('e');await page.locator('[data-exo-action=harvest]').waitFor({state:'detached'});await g.pause(300);await g.shot('407-pris');
+        const raw=JSON.parse(await page.evaluate(()=>localStorage.getItem('spee.exo.events')));assert.equal(raw.taken.length,1);
+      }
+      await g.context.close();
+    }
+  },
+  async migration(){
+    const only=process.env.SPEE_QA_EVENT?.split(',');
+    for(const [name,event] of [['flanc',{kind:'herd',sun:.5,distance:24}],['milieu',{kind:'herd',sun:.5,distance:0,ahead:-22}],['charge',{kind:'herd',sun:.35,distance:15,ahead:-20}]]){
+      if(only&&!only.includes(name))continue;
+      const g=await open('migration-'+name,{size:[1280,720]}),{page}=g;page.setDefaultTimeout(120000);
+      await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.5,cover:.2},event,animals:[],third:true,quality:'high',hunt:{health:100,charge:100}});
+      await page.locator('[data-event-herd]').waitFor({state:'attached'});await g.pause(900);await g.shot('410-'+name);
+      if(name==='milieu'){await page.locator('[data-event-herd][data-amid]').waitFor({state:'attached'});await g.shot('411-couvert');}
+      if(name==='charge'){await page.keyboard.down('Shift');await page.keyboard.down('w');await page.locator('[data-event-herd][data-panic]').waitFor({state:'attached'});await page.keyboard.up('w');await page.keyboard.up('Shift');await g.pause(1200);await g.shot('412-emballee');}
+      (report.migration??={})[name]=await page.locator('[data-event-herd]').evaluate(n=>({...n.dataset}));
+      await g.context.close();
+    }
+  },
+  /** Each anger of a world, where it stands and when it strikes. */
+  async catastrophes(){
+    const only=process.env.SPEE_QA_EVENT?.split(',');
+    const all={tornade:['jungle',30,46,.16],trombe:['ocean',30,55,.12],brasier:['volcano',30,40,.12],derviche:['desert',30,42,.12],volute:['fungal',30,42,.12],tsunami:['ocean',9,10,.03],boue:['jungle',7,10,0],avalanche:['ice',8,10,.03],nuee:['volcano',9,10,.05],dune:['desert',8,10,0],floraison:['fungal',8,10,0],
+      crue:['jungle',70,40,-.05],acide:['fungal',70,40,-.05],seisme:['desert',16,9,-.2],craquement:['ice',16,9,-.2],eruption:['volcano',42,62,.12],cryovolcan:['ice',30,16,.1],geysers:['volcano',30,16,.1],foudre:['desert',22,30,.12,-.25],pluieacide:['fungal',40,30,.02],diamants:['ice',40,30,.02],cristaux:['ruins',34,5,0],apesanteur:['ruins',40,20,.08],magnetar:['desert',26.6,60,.2,-.2]};
+    for(const [name,[biome,t,distance,up,sun=.45]] of Object.entries(all)){
+      if(only&&!only.includes(name))continue;
+      const g=await open('catastrophe-'+name,{size:[1280,720]}),{page}=g;page.setDefaultTimeout(120000);
+      await g.start({...home,sky:{biome,sun:.3,cover:.2},wrath:{kind:name,sun,t,distance,up},animals:[],third:true,quality:'high',hunt:{health:100,charge:100}});
+      await page.locator(`[data-wrath=${name}]`).waitFor({state:'attached'});
+      const row=(report.catastrophes??={})[name]={};
+      for(let i=0;i<(['tsunami','boue','avalanche','nuee','dune','floraison','foudre','cristaux'].includes(name)?4:2);i++){await g.pause(name==='foudre'?250:500);await g.shot(`420-${name}-${i}`);row[i]=await page.locator('[data-wrath]').evaluate(n=>({...n.dataset,said:n.textContent}));}
+      row.draw=await page.evaluate(()=>window.__qa?.info?.()??null);
+      await g.context.close();
+    }
+  },
+  async catastrophetactile(){
+    const g=await open('catastrophetactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
+    await g.start({...home,sky:{biome:'ocean',sun:.3,cover:.2},wrath:{kind:'tsunami',sun:.45,t:6,distance:10},animals:[],third:true,hunt:{health:62}});
+    await page.locator('[data-wrath-alert]').waitFor({state:'attached'});await g.pause(600);await g.shot('430-tsunami-390');assert.deepEqual(await g.overlaps(),[]);await g.context.close();
+  },
+  async evenementtactile(){
+    const g=await open('evenementtactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
+    await g.start({...home,sky:{biome:'desert',sun:.5,cover:.2},event:{kind:'herd',sun:.5,distance:22},animals:[],third:true,hunt:{health:62}});
+    await page.locator('[data-event-herd]').waitFor({state:'attached'});await g.pause(900);await g.shot('413-migration-390');assert.deepEqual(await g.overlaps(),[]);await g.context.close();
   },
   async climattactile(){
     const g=await open('climattactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(60000);
