@@ -37,7 +37,7 @@ export type Phase=keyof typeof phaseNames;
 export type Action='dock'|'interact'|'back'|'jump'|'view'|'mask'|'thermal'|'cloak'|'guide'|'fast'|'turn'|'recall'|'tracker'|'field';
 /** The legs of a mount: its own pace in m/s, its own heading, and the steepest rise that it climbs. */
 export type Reins={pace:number;heading:number;slope:number};
-export interface Controls { ride?:Reins; /** A duel keeps its free, drifting flight. */ duel?:boolean; roll?:number; forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
+export interface Controls { ride?:Reins; /** Share of the speed that damaged drives still give. */ thrust?:number; /** A duel keeps its free, drifting flight. */ duel?:boolean; roll?:number; forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
 export const neutral=():Controls=>({forward:0,right:0,lift:0,sprint:false,yaw:0,pitch:0});
 type Point={x:number;y:number;z:number};
 export const SPEE_STATE_VERSION=2;

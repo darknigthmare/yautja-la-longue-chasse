@@ -26,6 +26,10 @@ const breath = { noises: [noise(720, 720, 1, .12)] };
 const field = { tones: [tone(176, 176, 1, .019), tone(178.5, 178.5, 1, .012)] };
 const latch = { tones: [tone(142, 49, .24, .12)], noises: [noise(1600, 200, .19)] };
 const hatch = { noises: [noise(560, 2900, .55), noise(132, 65, .34)] };
+/** Torn plate, then the two falling notes of a system that dies. */
+const partHurt = { tones: [tone(210, 96, .3, .06)], noises: [noise(2600, 420, .26, .1)] };
+const partOut = { tones: [tone(520, 505, .22, .05), tone(330, 88, .8, .075)], noises: [noise(3100, 180, .55, .13)] };
+const mending = { tones: [tone(96, 118, .5, .05)], noises: [noise(5200, 3900, .4, .05)] };
 const status = (on: boolean) => ({ tones: [on ? tone(380, 710, .23) : tone(580, 194, .24)] });
 /** Each held weapon by the way it moves the air, then what it is made of. */
 const swings: Record<SwingStyle, SceneAudioSound> = {
@@ -309,6 +313,8 @@ export class AudioScene {
       case 'broken': case 'won': this.cue(this.surroundings, hunt.fall); break;
       case 'hot': case 'shield': case 'fled': this.cue(this.feedback, hunt.refused); break;
       case 'lost': this.cue(this.alert, hunt.defeat); break;
+      case 'part': this.cue(this.alert, c.out ? partOut : partHurt); break;
+      case 'mend': this.cue(this.feedback, c.done ? status(true) : mending); break;
     }
   }
 
