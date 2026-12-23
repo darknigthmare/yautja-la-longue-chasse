@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import tuning from './data/exoHuntTuning.json';
-import {exoSpecies,exoSurveyProgress,sameExoWorld,type ExoWorld,type Niche} from './exoBestiary';
+import {exoHuntBody,exoSpecies,exoSurveyProgress,sameExoWorld,type ExoWorld,type Niche} from './exoBestiary';
 import {exoHonorValue,exoTrophies} from './exoTrophies';
 import type {ExoHuntState} from './exoHuntState';
 import {SIGNS,STELAE,chronicleOf,decipher,learnedSigns,newRuinRegister,type RuinRegister} from './exoRuins';
@@ -13,10 +13,13 @@ import {Inscription} from './ExoRuinHud';
 import stones from './ExoRuins.module.css';
 import {styleNote} from './exoHuntSession';
 import {worldName} from './ExoHuntHud';
+import {Naturalist} from './ExoWildHud';
+import {ecologyOf} from './exoLineages';
+import type {NaturalistRegister} from './exoNaturalist';
 import {adviseVision,visionName} from './exoVision';
 import css from './ExoHunt.module.css';
 
-type Props={duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+type Props={wild?:NaturalistRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
@@ -51,9 +54,9 @@ function Ruins({register:r}:{register?:RuinRegister|null}){
     })}</div>;
 }
 
-export function ExoHuntBook({save,ruins,duels,gear,equip,calls,aboard=false,answer,here,onClose}:Props){
+export function ExoHuntBook({save,ruins,duels,gear,equip,calls,wild,aboard=false,answer,here,onClose}:Props){
   const close=here?'Reprendre la chasse':'Fermer';
-  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'>(aboard&&!exoTrophies(save).length||calls?.register.active&&aboard?'calls':'wall');
+  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'|'flora'|'peoples'>(aboard&&!exoTrophies(save).length||calls?.register.active&&aboard?'calls':'wall');
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
   useEffect(()=>{back.current?.focus();},[]);
   useEffect(()=>{
@@ -79,12 +82,14 @@ export function ExoHuntBook({save,ruins,duels,gear,equip,calls,aboard=false,answ
       <button aria-pressed={page==='wall'} onClick={()=>setPage('wall')}>Trophées</button>
       <button aria-pressed={page==='species'} onClick={()=>setPage('species')}>Espèces</button>
       <button aria-pressed={page==='ruins'} onClick={()=>setPage('ruins')}>Vestiges</button>
+      {wild&&<button aria-pressed={page==='flora'} onClick={()=>setPage('flora')}>Herbier</button>}
+      {wild&&<button aria-pressed={page==='peoples'} onClick={()=>setPage('peoples')}>Peuples</button>}
       {gear&&<button aria-pressed={page==='forge'} onClick={()=>setPage('forge')}>Équipement</button>}
       {calls&&<button aria-pressed={page==='calls'} onClick={()=>setPage('calls')}>Appels</button>}
     </nav>
     <div className={css.pages}>
       {page==='wall'&&!!duels?.length&&<p className={css.tally} data-book-duels={duels.length}>Duels gagnés dans le vide {duels.length} · {duels.slice(-6).map(d=>d.name).join(', ')}</p>}
-      {page==='calls'&&calls&&answer?<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
+      {wild&&(page==='flora'||page==='peoples')?<Naturalist register={wild} page={page}/>:page==='calls'&&calls&&answer?<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
         <Skull niche={t.niche}/><strong>{exoSpecies(t,t.niche)?.name}</strong>
         <small>{styleNote[t.style]} · {arms[t.weapon]}</small><small>{worldName(t)}</small><b>+{t.value}</b></li>)}</ul>:
         <p className={css.empty}>Le mur est nu. Abattez un rôdeur ou un dominant, rejoignez son corps et maintenez E pour prélever son crâne.</p>:
@@ -99,6 +104,7 @@ export function ExoHuntBook({save,ruins,duels,gear,equip,calls,aboard=false,answ
               if(!card)return <li key={n} data-seen={false}><Skull niche={n}/><div><strong>Non relevé</strong><small>{role[n]}</small></div></li>;
               return <li key={n} data-seen={true} data-book-species={n}><Skull niche={n}/><div><strong>{card.name}</strong>
                 <small>{role[n]} · {card.temperament} · {(card.lengthCm/100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} m</small>
+                <small>{ecologyOf(w,exoHuntBody(w)!.biome).beasts[n].note}</small>
                 <dl>
                   <dt>Régime</dt><dd>{card.diet}</dd>
                   <dt>Attaque</dt><dd>{card.attack}</dd>

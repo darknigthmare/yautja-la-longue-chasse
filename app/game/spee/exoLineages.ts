@@ -1,0 +1,162 @@
+import data from './data/exoLineages.json';
+import {spatialHash} from './exoTerrain';
+import {seedOf} from './starCatalog';
+import type {ExoWorld, Niche} from './exoBestiary';
+
+/** The living catalogue. A lineage is one kind of being: a body plan, its features, its colours.
+ * It is written by rules from fixed data, never saved, and the same everywhere. */
+export type Kingdom = 'beast' | 'people' | 'plant' | 'snare';
+export type BeastPlan = keyof typeof data.beast.plans;
+export type PlantPlan = keyof typeof data.plant.plans;
+export type SnarePlan = keyof typeof data.snare.plans;
+export type Role = Niche | 'sky' | 'floor';
+type Common = {id: string; name: string; label: string; note: string; biomes: string[]; seed: number; size: number;
+  /** Skin or leaf, second colour, accent or bloom. */
+  hues: [string, string, string]; pattern: number};
+export type Beast = Common & {kingdom: 'beast'; plan: BeastPlan; roles: Role[]; head: number; ornament: number; tail: number; eyes: number};
+export type People = Common & {kingdom: 'people'; plan: 'people'; head: number; crest: number; garment: number; tool: number; home: number;
+  arms: number; digitigrade: boolean; stature: number};
+export type Plant = Common & {kingdom: 'plant'; plan: PlantPlan; storey: number; look: number};
+export type Snare = Common & {kingdom: 'snare'; plan: SnarePlan; look: number; attack: string};
+export type Lineage = Beast | People | Plant | Snare;
+
+const {biomes} = data;
+/** Independent named sample of a lineage: a new feature never reshuffles the older ones. */
+export const gene = (l: {seed: number}, key: string) => spatialHash(l.seed & 1023, l.seed >> 10, 11, seedOf(key));
+const between = ([a, b]: readonly number[], t: number) => a + (b - a) * t;
+const at = <X>(list: readonly X[], n: number) => list[((n % list.length) + list.length) % list.length];
+
+type Words = {starts: string[]; links: string[]; ends: string[]};
+/** Never the same root twice in a kingdom: a taken one moves to the next ending. */
+function namer({starts, links, ends}: Words) {
+  const taken = new Set<string>();
+  return (seed: number) => {
+    const all = starts.length * links.length * ends.length;
+    let n = Math.floor(spatialHash(seed, 5, 3, seedOf('spee-names')) * all), name = '';
+    do {
+      name = at(starts, n) + at(links, Math.floor(n / starts.length)) + at(ends, Math.floor(n / starts.length / links.length));
+      n = (n + 97) % all;
+    } while (taken.has(name));
+    taken.add(name);
+    return name;
+  };
+}
+const homes = (n: number) => [at(biomes, n), at(biomes, n + 4)];
+
+function beasts(): Beast[] {
+  const d = data.beast, name = namer(d), out: Beast[] = [];
+  Object.entries(d.plans).forEach(([plan, p], i) => {
+    for (let f = 0; f < d.forms; f++) {
+      const seed = 1000 + i * 64 + f, l = {seed}, where = homes(f + i), hues = d.hues[where[0] as keyof typeof d.hues];
+      const head = at(p.heads, f), ornament = (3 * f + i) % 8, pattern = (5 * f + 3 * i) % 8, tail = ((f >> 2) + i) % 4;
+      const tint = Math.floor(gene(l, 'hue') * hues.length);
+      out.push({kingdom: 'beast', id: `beast-${plan}-${f}`, plan: plan as BeastPlan, seed, name: `${name(seed)} ${d.ornaments[ornament]}`,
+        label: p.label, note: `Robe ${d.patterns[pattern].replace(/^uni$/, 'unie').replace(/é$/, 'ée')} · ${d.tails[tail]}`,
+        biomes: where, roles: p.niches as Role[], head, ornament, pattern, tail, eyes: at([2, 2, 4, 6], f + i),
+        size: between(p.size, gene(l, 'size')), hues: [hues[tint], at(hues, tint + 1 + Math.floor(gene(l, 'second') * 4)), at(d.accents, f * 3 + i)]});
+    }
+  });
+  return out;
+}
+function peoples(): People[] {
+  const d = data.people, name = namer(d), out: People[] = [];
+  biomes.forEach((biome, i) => {
+    const hues = data.beast.hues[biome as keyof typeof data.beast.hues];
+    for (let f = 0; f < d.forms; f++) {
+      const seed = 9000 + i * 64 + f, l = {seed}, head = f % 8, crest = (f + (f >> 3) + i) % 6, garment = (f * 5 + (f >> 2) + i) % 6;
+      const arms = (f + i) % 4 === 3 ? 4 : 2, digitigrade = (f + (f >> 3)) % 3 === 0;
+      out.push({kingdom: 'people', plan: 'people', id: `people-${biome}-${f}`, seed, name: name(seed), label: 'Peuple ' + ['frêle', 'élancé', 'trapu'][(f >> 1) % 3],
+        note: `${d.heads[head]} · ${d.crests[crest]}${arms > 2 ? ' · quatre bras' : ''} · ${d.garments[garment]}`, biomes: [biome, at(biomes, i + 4)],
+        head, crest, garment, tool: (f * 7 + i) % 6, home: (f + (f >> 2)) % 4, arms, digitigrade, stature: (f >> 1) % 3, pattern: (3 * f + i) % 8,
+        size: between([.86, 1.16], gene(l, 'size')), hues: [at(hues, f), at(data.beast.hues[at(biomes, i + 3 + f % 3) as keyof typeof data.beast.hues], f * 3 + 1), at(data.beast.accents, f + i * 3)]});
+    }
+  });
+  return out;
+}
+function plants(): Plant[] {
+  const d = data.plant, name = namer(d), out: Plant[] = [];
+  Object.entries(d.plans).forEach(([plan, p], i) => {
+    for (let f = 0; f < d.forms; f++) {
+      const seed = 20000 + i * 64 + f, l = {seed}, where = [at(p.biomes, f), at(p.biomes, f + 2)], hues = d.hues[where[0] as keyof typeof d.hues];
+      const tint = Math.floor(gene(l, 'hue') * hues.length), size = d.looks[f] === 'nain' ? .62 : d.looks[f] === 'géant' ? 1.42 : between([.82, 1.2], gene(l, 'size'));
+      out.push({kingdom: 'plant', id: `plant-${plan}-${f}`, plan: plan as PlantPlan, seed, name: `${name(seed)} ${d.looks[f]}`, label: p.label,
+        note: ['Couvre le sol', 'Pousse à hauteur d’épaule', 'Domine le couvert'][p.storey], biomes: where, storey: p.storey, look: f, pattern: (f + i) % 8, size,
+        hues: [hues[tint], at(hues, tint + 1), at(d.blooms, f * 3 + i)]});
+    }
+  });
+  return out;
+}
+function snares(): Snare[] {
+  const d = data.snare, name = namer(d), out: Snare[] = [];
+  Object.entries(d.plans).forEach(([plan, p], i) => {
+    for (let f = 0; f < d.forms; f++) {
+      const seed = 40000 + i * 64 + f, l = {seed}, where = homes(f + i * 2), hues = d.hues[where[0] as keyof typeof d.hues], look = f % d.looks.length;
+      const size = d.looks[look] === 'naine' ? .72 : d.looks[look] === 'géante' ? 1.38 : between([.88, 1.16], gene(l, 'size'));
+      out.push({kingdom: 'snare', id: `snare-${plan}-${f}`, plan: plan as SnarePlan, seed, name: `${name(seed)} ${d.looks[look]}`, label: p.label,
+        note: p.habit, attack: p.attack, biomes: where, look, pattern: (f * 3 + i) % 8, size,
+        hues: [at(hues, f), at(hues, f + 1), at(d.lures, f + i)]});
+    }
+  });
+  return out;
+}
+
+type Catalogue = {beast: Beast[]; people: People[]; plant: Plant[]; snare: Snare[]};
+let written: Catalogue | undefined, index: Map<string, Lineage> | undefined;
+export const lineages = (): Catalogue => written ??= {beast: beasts(), people: peoples(), plant: plants(), snare: snares()};
+export const lineage = (id: string) => (index ??= new Map(Object.values(lineages()).flat().map(l => [l.id, l] as const))).get(id);
+
+export type Ecology = {
+  beasts: Record<Niche, Beast>; sky: Beast[]; floor: Beast[]; people: People | null;
+  /** By storey: low growth, middle, canopy. */
+  plants: [Plant[], Plant[], Plant[]]; snares: Snare[];
+};
+const known = new Map<string, Ecology>();
+/** What lives on a world. Everything drawn for it belongs to its biome, nothing repeats within it. */
+export function ecologyOf(w: ExoWorld, biome: string): Ecology {
+  const key = w.system + '/' + w.body + '/' + biome, seen = known.get(key);
+  if (seen) return seen;
+  if (known.size > 24) known.clear();
+  const home = biomes.includes(biome) ? biome : 'other', all = lineages();
+  const roll = (tag: string, n = 0) => spatialHash(seedOf(w.system), seedOf(w.body), n, seedOf('spee-ecology-v1/' + tag));
+  const used = new Set<string>(), plans = new Set<string>();
+  function draw<L extends Lineage>(list: readonly L[], tag: string, count: number): L[] {
+    // Those of the biome first; then those that can also live here.
+    const rank = (l: L) => (l.biomes[0] === home ? .55 : 0) + roll(tag + '/' + l.id);
+    const taken = list.filter(l => l.biomes.includes(home) && !used.has(l.id)).map(l => [l, rank(l)] as const).sort((a, b) => b[1] - a[1]);
+    const out: L[] = [];
+    // One body plan at a time: two neighbours never look alike.
+    for (const pass of [0, 1]) for (const [l] of taken) {
+      if (out.length >= count || out.includes(l) || (!pass && out.some(o => o.plan === l.plan))) continue;
+      out.push(l);
+    }
+    for (const l of out) used.add(l.id);
+    return out;
+  }
+  function beast(role: Role, count = 1) {
+    const list = draw(all.beast.filter(b => b.roles.includes(role) && !plans.has(b.plan)), role, count);
+    for (const b of list) plans.add(b.plan);
+    return list;
+  }
+  const life: Ecology = {
+    beasts: {alpha: beast('alpha')[0], stalker: beast('stalker')[0], runner: beast('runner')[0], grazer: beast('grazer')[0]},
+    sky: beast('sky', 2), floor: beast('floor', 2),
+    people: roll('people') < .62 ? draw(all.people, 'people', 1)[0] : null,
+    plants: [0, 1, 2].map(s => draw(all.plant.filter(p => p.storey === s), 'plant' + s, [3, 4, 4][s])) as Ecology['plants'],
+    snares: draw(all.snare, 'snare', 3),
+  };
+  known.set(key, life);
+  return life;
+}
+
+/** Growth gathers: one or two kinds rule a patch of ground, the others are visitors. */
+export function plantAt(life: Ecology, seed: number, patch: number) {
+  const roll = spatialHash(Math.floor(seed * 1e6), patch, 7, seedOf('spee-grove-v1'));
+  const height = spatialHash(Math.floor(seed * 1e6), patch, 9, seedOf('spee-storey-v1')), list = life.plants[height < .3 ? 0 : height < .58 ? 1 : 2];
+  const lead = Math.floor(spatialHash(patch, list[0].seed, 1, 77) * list.length);
+  return list[roll < .5 ? lead : roll < .76 ? (lead + 1) % list.length : Math.floor((roll - .76) / .24 * list.length)];
+}
+/** Every individual differs: build, tint, depth of its markings. Values centred on 1. */
+export function individual(seed: number) {
+  const r = (n: number) => spatialHash(Math.floor(seed * 1e7) & 0xfffff, n, 3, 991) * 2 - 1;
+  return {size: 1 + .14 * r(1), girth: 1 + .1 * r(2), tint: r(3), light: 1 + .16 * r(4), mark: 1 + .35 * r(5), phase: r(6) * 3.14};
+}

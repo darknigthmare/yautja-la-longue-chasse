@@ -1,0 +1,113 @@
+{
+  "biomes": ["jungle", "fungal", "ice", "desert", "volcano", "swamp", "ocean", "ruins", "other"],
+  "beast": {
+    "forms": 16,
+    "starts": ["Vra", "Sko", "Tha", "Oru", "Kel", "Dro", "Ish", "Mur", "Zae", "Gor", "Ny", "Hax", "Pel", "Ulv", "Rae", "Cha", "Bru", "Esk"],
+    "links": ["ku", "ra", "li", "go", "ne", "sha", "vo", "mi", "da", "ru", "the", "zo", "a", "be"],
+    "ends": ["th", "rn", "x", "sk", "l", "m", "rr", "ph", "nt", "g", "ss", "k", "ld"],
+    "plans": {
+      "rodeur": {"label": "Rôdeur à six pattes", "niches": ["stalker", "alpha"], "heads": [0, 5, 4, 7], "size": [0.94, 1.12]},
+      "griffeur": {"label": "Quadrupède griffu", "niches": ["stalker", "alpha"], "heads": [0, 2, 7, 5], "size": [0.96, 1.16]},
+      "dresse": {"label": "Bipède à longue queue", "niches": ["stalker", "alpha", "runner"], "heads": [0, 2, 3, 5], "size": [0.94, 1.14]},
+      "octopode": {"label": "Marcheur à huit pattes", "niches": ["stalker", "alpha"], "heads": [4, 5, 4, 3], "size": [0.9, 1.1]},
+      "ondoyant": {"label": "Rampant à bras fouisseurs", "niches": ["stalker", "alpha"], "heads": [0, 7, 5, 4], "size": [0.94, 1.12]},
+      "bossu": {"label": "Brouteur à six pattes", "niches": ["grazer"], "heads": [1, 6, 3, 7], "size": [0.92, 1.14]},
+      "colosse": {"label": "Brouteur au long cou", "niches": ["grazer"], "heads": [1, 2, 6, 3], "size": [1.0, 1.24]},
+      "carapace": {"label": "Fouisseur cuirassé", "niches": ["grazer"], "heads": [2, 1, 4, 6], "size": [0.88, 1.1]},
+      "galopeur": {"label": "Coureur aux longues pattes", "niches": ["runner"], "heads": [1, 2, 6, 3], "size": [0.94, 1.14]},
+      "bondisseur": {"label": "Bondisseur", "niches": ["runner"], "heads": [1, 7, 2, 5], "size": [0.9, 1.1]},
+      "echassier": {"label": "Échassier à trois pattes", "niches": ["runner", "grazer"], "heads": [2, 6, 5, 3], "size": [0.94, 1.18]},
+      "voilier": {"label": "Planeur à voilure", "niches": ["sky"], "heads": [2, 0, 6, 5], "size": [0.5, 0.95]},
+      "flotteur": {"label": "Flotteur à filaments", "niches": ["sky"], "heads": [5, 5, 5, 5], "size": [0.5, 1.1]},
+      "trotteur": {"label": "Petit trotteur de sous-bois", "niches": ["floor"], "heads": [4, 2, 1, 5], "size": [0.24, 0.42]}
+    },
+    "ornaments": ["à dorsale", "cornu", "hérissé", "à plaques", "à collerette", "lisse", "à voiles", "à bosses"],
+    "patterns": ["uni", "rayé", "ocellé", "réticulé", "à dos sombre", "chevronné", "marbré", "à lignes vives"],
+    "tails": ["queue en fouet", "queue en masse", "queue en éventail", "queue courte"],
+    "hues": {
+      "jungle": ["#4f6b3c", "#7d6a35", "#2f5a55", "#8a4a32", "#5f7f52", "#3c4a2a"],
+      "fungal": ["#7a5a86", "#a07a6a", "#4c5a78", "#b58a86", "#5a3f5c", "#6f8478"],
+      "ice": ["#a9b8c2", "#6f8798", "#d3d6d2", "#56707f", "#8b93a5", "#b7a894"],
+      "desert": ["#b98a58", "#8d5a3b", "#c7a878", "#6c5140", "#a2653c", "#94835f"],
+      "volcano": ["#3a3334", "#6b3a2c", "#4d4644", "#7d4a30", "#2c2a30", "#5a4a44"],
+      "swamp": ["#4d5a3f", "#6e6440", "#38504c", "#7b7250", "#5a4636", "#46603f"],
+      "ocean": ["#3f6c7c", "#7ba3a0", "#2f4a66", "#94836e", "#587f91", "#b0a48e"],
+      "ruins": ["#85796a", "#5d6660", "#9a8a72", "#4c4f58", "#77604e", "#6d7a6c"],
+      "other": ["#76706a", "#8f6a55", "#566272", "#9c8f7a", "#5f4f58", "#6c7a5c"]
+    },
+    "accents": ["#e2683a", "#e0b04a", "#63d6c4", "#7fa8ff", "#d9587c", "#a6dc63", "#f2e4c0", "#b27bf0"]
+  },
+  "people": {
+    "forms": 24,
+    "starts": ["Ash", "Or", "Teh", "Ky", "Vel", "Som", "Ina", "Dru", "Lho", "Qa", "Mez", "Ur", "Fae", "Zho", "Ri", "Bel", "Nam", "Eo"],
+    "links": ["ka", "sa", "li", "ro", "mu", "va", "shi", "ne", "do", "ta", "ye", "ga"],
+    "ends": ["ri", "ne", "th", "ans", "i", "mar", "do", "sen", "ël", "ka", "um", "is"],
+    "heads": ["front haut", "crâne allongé", "mufle court", "visage à palpes", "tête aux larges tempes", "bec corné", "museau fin", "visage plat à quatre yeux"],
+    "crests": ["crête osseuse", "tresses de chair", "bois ramifiés", "nageoires", "plaques", "aucune parure de tête"],
+    "garments": ["tunique longue", "harnais de cuir", "manteau à capuche", "plaques cousues", "pagne et baudriers", "drapé à une épaule"],
+    "tools": ["bâton de marche", "faucille", "panier", "aucun outil", "lanterne", "perche"],
+    "homes": ["dômes de terre", "tentes à arceaux", "tours effilées", "coques renversées"]
+  },
+  "plant": {
+    "forms": 12,
+    "starts": ["Lu", "Sy", "Ae", "Mo", "Fi", "Ca", "Tri", "Phy", "Bo", "Er", "Hy", "Na", "Ose", "Vi", "Qui", "Xe"],
+    "links": ["ra", "lo", "mi", "the", "ca", "ny", "so", "du", "pha", "ve", "ri", "go"],
+    "ends": ["lle", "me", "sis", "ria", "de", "phyte", "ne", "ra", "tis", "ce", "la", "ste"],
+    "plans": {
+      "canopee": {"label": "Arbre à houppier", "storey": 2, "biomes": ["jungle", "swamp", "ruins", "ocean", "other"]},
+      "parasol": {"label": "Arbre parasol", "storey": 2, "biomes": ["desert", "jungle", "ocean", "ruins", "other"]},
+      "fougere": {"label": "Fougère arborescente", "storey": 2, "biomes": ["jungle", "swamp", "fungal", "ocean", "other"]},
+      "chapeau": {"label": "Champignon géant", "storey": 2, "biomes": ["fungal", "swamp", "ruins", "volcano", "jungle"]},
+      "colonne": {"label": "Succulente en colonne", "storey": 2, "biomes": ["desert", "volcano", "ruins", "other", "ice"]},
+      "echasses": {"label": "Arbre sur racines", "storey": 2, "biomes": ["swamp", "ocean", "jungle", "fungal", "other"]},
+      "etages": {"label": "Arbre à plateaux", "storey": 2, "biomes": ["ice", "ruins", "volcano", "other", "jungle"]},
+      "aiguille": {"label": "Conifère cristallin", "storey": 2, "biomes": ["ice", "volcano", "other", "ruins", "desert"]},
+      "eventail": {"label": "Corail terrestre", "storey": 1, "biomes": ["ocean", "fungal", "volcano", "desert", "ice"]},
+      "orgue": {"label": "Tubes en orgue", "storey": 1, "biomes": ["volcano", "ocean", "fungal", "ice", "desert"]},
+      "spirale": {"label": "Crosse spiralée", "storey": 1, "biomes": ["fungal", "jungle", "ice", "swamp", "ruins", "other"]},
+      "lanterne": {"label": "Tige à lanternes", "storey": 1, "biomes": ["swamp", "fungal", "ice", "ruins", "ocean", "other"]},
+      "plume": {"label": "Plumeau", "storey": 1, "biomes": ["desert", "ocean", "swamp", "other", "volcano"]},
+      "arche": {"label": "Liane en arche", "storey": 1, "biomes": ["jungle", "ruins", "swamp", "desert", "volcano", "other"]},
+      "bulbe": {"label": "Bulbe à couronne", "storey": 0, "biomes": ["desert", "volcano", "other", "fungal", "ice"]},
+      "rosette": {"label": "Rosette", "storey": 0, "biomes": ["desert", "ice", "ruins", "jungle", "other"]},
+      "coussin": {"label": "Coussin fleuri", "storey": 0, "biomes": ["ice", "ruins", "volcano", "ocean", "swamp"]},
+      "corolle": {"label": "Grande corolle", "storey": 0, "biomes": ["jungle", "ocean", "fungal", "swamp", "desert"]}
+    },
+    "looks": ["pâle", "strié", "à sève claire", "velu", "nain", "géant", "tors", "à fleurs", "épineux", "lustré", "de crête", "nocturne"],
+    "hues": {
+      "jungle": ["#3f6b2e", "#5d8a35", "#2c5a45", "#7a8f3a"],
+      "fungal": ["#8a5a7c", "#b0785f", "#5a6a8a", "#c4a07c"],
+      "ice": ["#7fa3a3", "#5b7f8c", "#a9bfb2", "#6a6f92"],
+      "desert": ["#8a8f58", "#a98a4c", "#6f8a72", "#b06a48"],
+      "volcano": ["#6b3b36", "#4a4d4a", "#8a5236", "#5c4a62"],
+      "swamp": ["#4c5f36", "#6b6b3a", "#38584c", "#7c6a4a"],
+      "ocean": ["#3c7a72", "#b0695f", "#5a8f84", "#7b6a9a"],
+      "ruins": ["#5f7350", "#7d7a55", "#4c6660", "#8c6d58"],
+      "other": ["#66744c", "#84765a", "#53706e", "#8a5f63"]
+    },
+    "blooms": ["#f08a5a", "#ffd36b", "#7fe6d8", "#9aa8ff", "#f07aa6", "#d8f08a", "#fff0d8", "#c08af8"]
+  },
+  "snare": {
+    "forms": 26,
+    "starts": ["Mor", "Gri", "Hé", "Stra", "Nec", "Ur", "Cru", "Las", "Ven", "Scy", "Ogr", "Dé", "Tor", "Ram", "Ser", "Gla"],
+    "links": ["da", "vo", "li", "ga", "phi", "ti", "ne", "ro", "ca", "lu", "sy", "ma", "xa"],
+    "ends": ["ria", "phage", "ne", "x", "lis", "ce", "gore", "tte", "mie", "drine", "ra", "sse", "que"],
+    "looks": ["écarlate", "blême", "cuirassée", "aux cils noirs", "naine", "géante", "à trois lobes", "ambrée", "moirée", "de cendre", "des fonds", "tigrée", "luisante"],
+    "plans": {
+      "gueule": {"label": "Gueule à lobes", "habit": "Mord ce qui passe à portée", "attack": "bite"},
+      "fouet": {"label": "Bouquet de fouets", "habit": "Cingle tout autour d’elle", "attack": "lash"},
+      "canon": {"label": "Souffleuse de spores", "habit": "Lâche un nuage étouffant", "attack": "cloud"},
+      "marcheuse": {"label": "Racines marcheuses", "habit": "Rampe vers les pas qu’elle sent", "attack": "bite"},
+      "etrangleuse": {"label": "Étrangleuse", "habit": "Lie les jambes, puis serre", "attack": "grab"},
+      "urne": {"label": "Urne acide", "habit": "Crache un jet d’acide", "attack": "spit"},
+      "herisson": {"label": "Lanceuse d’épines", "habit": "Tire une salve droit devant", "attack": "volley"},
+      "leurre": {"label": "Lampe à leurre", "habit": "Attire par sa lumière, puis se referme", "attack": "bite"}
+    },
+    "hues": {
+      "jungle": ["#5c2f3a", "#3f6335", "#7a3b2c"], "fungal": ["#7c3f6c", "#a0604c", "#46507a"], "ice": ["#5f7f94", "#8c5a7a", "#a8b6b0"],
+      "desert": ["#9a5a34", "#7a7440", "#a8443a"], "volcano": ["#4a2526", "#8a3a22", "#3c3a40"], "swamp": ["#48562c", "#6a3f3c", "#5b6a45"],
+      "ocean": ["#2f6b74", "#a04c58", "#5c4f86"], "ruins": ["#6b5a44", "#4f6650", "#7c4448"], "other": ["#6f4a44", "#566a4c", "#5a4c6c"]
+    },
+    "lures": ["#ff7a4a", "#ffd05a", "#7dfadf", "#8fb0ff", "#ff6f9c", "#c8ff6a", "#d08cff"]
+  }
+}

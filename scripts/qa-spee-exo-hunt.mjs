@@ -611,6 +611,35 @@ const scenes={
     await h.start({...home,sky,third:false,quality:'high',animals:[stalker(7,.3),{niche:'alpha',distance:9,bearing:-.25,heading:2.2}]});
     await h.pause(250);await h.shot('91-chasseurs');await h.pause(900);await h.shot('92-menace');await h.context.close();
   },
+  /** A plant that feels steps: it warns, strikes, is cut down and kept as a specimen. */
+  async plantes(){
+    const g=await open('plantes',{size:[1280,720]}),{page}=g,book=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.naturalist')||'null'));
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'jungle',sun:.6,cover:.3},snare:process.env.SPEE_QA_PLANT||'any',animals:[],third:false,quality:'high',hunt:{health:100,kits:1}});
+    await page.locator('[data-snare]').waitFor();await g.pause(300);await g.shot('110-plante');
+    // Walking in wakes it.
+    await page.keyboard.down('w');await page.waitForFunction(()=>['tell','strike'].includes(document.querySelector('[data-snare]')?.dataset.snare));await g.pause(330);await g.shot('111-frappe');
+    // Then through the blow, down to the reach of the blades.
+    await page.waitForFunction(()=>+document.querySelector('[data-snare]')?.dataset.snareDistance<2.5);await page.keyboard.up('w');await g.shot('111b-au-corps');
+    for(let i=0;i<30&&!await page.locator('[data-snare-gather]').count();i++){await g.key('f');await g.pause(500);}
+    await page.locator('[data-snare-gather]').waitFor();await g.shot('112-abattue');
+    await page.keyboard.down('e');await page.locator('[data-snare-gather]').waitFor({state:'detached'});await page.keyboard.up('e');
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.naturalist')||'{}').flora?.length===1);
+    const kept=await book();assert.equal(kept.flora[0].count,1);assert.equal(kept.cut.length,1);
+    await g.key('l');await page.getByRole('button',{name:'Herbier'}).click();await page.locator('[data-book-flora]').waitFor();await g.shot('113-herbier');
+    await g.context.close();
+  },
+  /** A settled people: roofs from afar, then a first meeting among them. */
+  async hameau(){
+    const sky={biome:process.env.SPEE_QA_BIOME||'jungle',sun:.5,cover:.3,settled:true};
+    const g=await open('hameau',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(60000);
+    await g.start({...home,sky,hamlet:27,animals:[],third:false,quality:'high'});
+    await page.locator('[data-hamlet-range]').waitFor();await g.pause(500);await g.shot('120-toits');
+    await page.keyboard.down('w');await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.naturalist')||'{}').met?.length===1);await page.keyboard.up('w');
+    await g.pause(300);await g.shot('121-rencontre');
+    await g.key('l');await page.getByRole('button',{name:'Peuples'}).click();await page.locator('[data-book-people]').waitFor();await g.shot('122-peuples');
+    await g.context.close();
+  },
   async cadence(){
     const g=await open('cadence');
     await g.start({...home,animals:[]});
