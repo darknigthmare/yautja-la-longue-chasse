@@ -19,7 +19,9 @@ import {atTrophyWall, exoCarried, exoResidentId, exoTrophies, exoTrophyTarget, h
 import type {ResidentControl} from './biosphere';
 import type {GearEffects, Vein} from './exoGear';
 import {launcherOf, launcherWord, stockLeft, swollen, type LauncherSlot} from './exoLaunchers';
-import {kitOf, newLoadout, shortName, strides, type ArmsKit} from './exoArsenal';
+import {kitOf, newLoadout, shortName, type ArmsKit} from './exoArsenal';
+import {farSecond, mainSecond, recallable, steps} from './exoSecond';
+import {HandlingState} from './exoHandling';
 import type {RuinScene} from './exoRuinSession';
 import type {CampScene} from './exoCampSession';
 import type {WildScene} from './exoWildSession';
@@ -111,6 +113,8 @@ export class ExoHuntSession {
   /** The enemy of this world: what it knows, then what is shown of it. */
   rival?: RivalEdge;
   known?: RivalMark;
+  /** What the hands do between two blows. */
+  readonly hands = new HandlingState();
   /** Gaits, blows and voices of the beasts, for the eye and the ear. */
   readonly monsters = new MonsterMotion();
   private dodge = {forward: -1, right: 0};
@@ -164,7 +168,7 @@ export class ExoHuntSession {
     if (!log.exo?.onFoot) return c;
     // The weight of the heavy cut carries the body into it, up to arm's length.
     const swing = this.hunt.blade;
-    if ((swing?.arm === 'heavy' || swing?.arm === 'lance' && strides(this.kit.main)) && swing.phase !== 'recovery') return {...c, forward: (this.sight?.distance ?? 9) > tuning.heavy.stepUntilM ? 1 : 0, right: 0, sprint: true};
+    if (swing && steps(swing.arm, this.kit) && swing.phase !== 'recovery') return {...c, forward: (this.sight?.distance ?? 9) > tuning.heavy.stepUntilM ? 1 : 0, right: 0, sprint: true};
     // Behind the open fan the feet are slow.
     if (this.hunt.save.tick >= this.hunt.dodgeUntil) return this.hunt.tech.shield === null ? c : {...c, forward: c.forward * techTuning.shield.pace, right: c.right * techTuning.shield.pace, sprint: false};
     return {...c, ...this.dodge, sprint: true};
@@ -215,6 +219,9 @@ export class ExoHuntSession {
     this.hunt = turn.hunt;
     for (const event of turn.events) this.read(event);
     this.events.push(...turn.events);
+    if (world && log.exo?.onFoot) this.events.push(...this.hands.step(seconds, {now: this.hunt.save.tick, hunt: this.hunt, kit: this.kit, events: turn.events, moving: log.exo.motion > .05,
+      alert: this.hunt.cloaked || !!leap?.high || !!mount?.saddle || perched || Object.values(this.hunt.actors).some(a => a.mode !== 'lost' && a.mode !== 'flee')}));
+    else this.hands.reset();
     if (this.events.length > 64) this.events.splice(0, this.events.length - 64);
     return turn.log;
   }
@@ -264,6 +271,7 @@ export class ExoHuntSession {
         break;
       case 'feint': this.say('Feinte · Attendez la vraie charge', 'warn'); break;
       case 'parried': this.say('Coup paré · Ripostez', 'good'); break;
+      case 'recall': this.say((event.by ? launcherOf(event.by)!.name : this.kit.main.name) + ' · Rappel par le bracelet'); break;
       case 'spear': this.say(this.kit.main.name + ' · En main', 'good'); break;
       case 'decoy': this.say(event.on ? 'Leurre posé · Il attire les prédateurs' : 'Leurre éteint'); break;
       case 'gadget': {
@@ -345,7 +353,18 @@ export class ExoHuntSession {
   reset() {
     this.hunt = createExoHunt(this.hunt.save);
     this.action = undefined; this.harm = []; this.turn = []; this.events = []; this.notice = null; this.veil = false; this.vision = 'bare';
-    this.steps.clear(); this.monsters.reset();
+    this.steps.clear(); this.monsters.reset(); this.hands.reset();
+  }
+  /** Arms that swing want feet on the ground; a barrel does not, nor does the bracelet. */
+  airborneShot(action: string) {
+    if (action === 'second:main') return !!this.hunt.spear;
+    const w = this.kit[action === 'second:caster' ? 'caster' : 'ranged'];
+    return 'shot' in farSecond(w) || recallable(w) && (!!this.hunt.flight || this.hunt.shafts.some(p => p.id === w.id));
+  }
+  /** Takes the next weapon in hand, or puts it away. */
+  swapHands() {
+    const slot = this.hands.cycle(this.kit);
+    this.say(slot ? this.kit[slot].name + ' · En main' : 'Mains libres');
   }
 
   persist() {
@@ -399,6 +418,9 @@ export class ExoHuntSession {
       arm: this.hunt.blade?.arm, riposte: save.tick < this.hunt.riposteUntil,
       weapon: {name: this.kit.main.name, short: shortName(this.kit.main), thrown: !!this.kit.main.thrown},
       spear: this.hunt.spear && world && log.exo ? (({distance, bearing}) => ({distance, turn: wrap(bearing - log.exo!.heading)}))(rangeTo(log.exo, this.hunt.spear, exoHuntBody(world)!.radius)) : null,
+      hands: {slot: this.hands.hand, kept: this.hands.kept, idle: this.hands.idle ? (this.hands.idle.slot ?? 'bare') + this.hands.idle.turn : null, care: this.hands.care?.kind ?? null},
+      seconds: {main: this.hunt.spear ? 'Rappel' : mainSecond(this.kit.main).name, caster: farSecond(this.kit.caster).name,
+        ranged: recallable(this.kit.ranged) && (this.hunt.flight || this.hunt.shafts.some(p => p.id === this.kit.ranged.id)) ? 'Rappel' : farSecond(this.kit.ranged).name},
       notice: this.notice && this.notice.until > this.time ? this.notice : null,
       left: world ? save.takes.filter(t => t.value > 0 && t.takenJd === null && sameExoWorld(t, world)).length : 0,
       second: save.tick / hz,

@@ -27,6 +27,8 @@ const {outputFiles} = await build({
     export {behindShield} from './exoTechRules';
     export * from './exoLaunchers';
     export * from './exoArsenal';
+    export * from './exoSecond';
+    export * from './exoHandling';
     export {ExoLeapSession} from './exoLeapSession';
     export * from './exoBanned';
     export {ExoBannedSession} from './exoBannedSession';

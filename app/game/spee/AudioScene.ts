@@ -2,6 +2,7 @@ import type {LeapCue} from './exoLeapSession';
 import type {ExoHuntEvent} from './exoHunt';
 import type {MainWeapon, SwingStyle} from './exoArsenal';
 import {launcherOf, type Launcher} from './exoLaunchers';
+import {mainSecond} from './exoSecond';
 import type {ExoSurface} from './exoSurface';
 import type {DuelCue} from './starDuel';
 import type {PlanetFlight} from './planetFlight';
@@ -53,6 +54,21 @@ export const swingSound = (m: Pick<MainWeapon, 'id' | 'style' | 'glow'>): SceneA
 // Effort, metal and beasts of the hunt on foot. Pitch falls with body weight.
 /** Steel dart, then the cable that runs off its drum. */
 const harpoonSound = { tones: [tone(310, 70, .2, .07)], noises: [noise(3800, 500, .16, .2), noise(1400, 2600, .7, .06)] };
+/** The second use of a held weapon may swing in another way. */
+const swungAs = (arm: 'lance' | 'second', m: MainWeapon) => { const s = arm === 'second' ? mainSecond(m) : undefined; return s && 'blow' in s ? s.blow.style : m.style; };
+/** Leather and metal: something leaves its hook, or finds it again. */
+const handSound = {
+  draw: { tones: [tone(1500, 2300, .07, .008)], noises: [noise(2600, 5200, .13, .05), noise(600, 300, .08, .04)] },
+  stow: { tones: [tone(900, 420, .06, .01)], noises: [noise(3600, 1100, .14, .04), noise(420, 180, .07, .05)] },
+};
+/** A telescopic shaft: three stages lock one after the other. */
+const foldSound = {
+  draw: { tones: [tone(1250, 1300, .04, .014, .08), tone(1650, 1700, .04, .014, .15), tone(2200, 2260, .05, .016, .22)], noises: [noise(1800, 5600, .26, .06)] },
+  stow: { tones: [tone(2100, 2050, .04, .012, .04), tone(1500, 1450, .04, .012, .11), tone(1050, 980, .05, .014, .18)], noises: [noise(5200, 1500, .24, .05)] },
+};
+const careSound = { tones: [tone(520, 470, .05, .018, .16), tone(760, 700, .05, .02, .34)], noises: [noise(1600, 700, .1, .06), noise(2600, 900, .09, .07)] };
+/** The bracelet answers, then the weapon tears itself loose. */
+const recallSound = { tones: [tone(1180, 1180, .06, .02), tone(1570, 1570, .07, .02, .09)], noises: [noise(900, 3200, .4, .07)] };
 const hunt = {
   blade: { tones: [tone(1900, 640, .12, .02)], noises: [noise(3400, 900, .17, .13)] },
   heavy: { tones: [tone(620, 120, .3, .05)], noises: [noise(2100, 320, .34, .2)] },
@@ -289,7 +305,7 @@ export class AudioScene {
 
   /** Combat events, once each. Threats keep their own slot: a blade or a
    * footfall never hides the warning that a beast is about to charge. */
-  hunt(events: readonly ExoHuntEvent[], e: Pick<ExoSurface, 'onFoot' | 'motion'>, cloaked: boolean, dt: number, main?: Pick<MainWeapon, 'id' | 'style' | 'glow'>) {
+  hunt(events: readonly ExoHuntEvent[], e: Pick<ExoSurface, 'onFoot' | 'motion'>, cloaked: boolean, dt: number, main?: MainWeapon) {
     if (this.disposed || this.context?.state !== 'running') return;
     this.layer(this.equipment, 'field', field, cloaked ? .9 : 0, 0, 880);
     this.huntStride = e.onFoot && e.motion > .05 ? this.huntStride + e.motion * dt : 0;
@@ -298,7 +314,9 @@ export class AudioScene {
       this.cue(this.movement, { tones: [tone(105, 45, .16, .05)], noises: [noise(850, 260, .17, .09)] }, this.foot * .16);
     }
     for (const event of events) switch (event.type) {
-      case 'blade': if (event.phase === 'active') this.cue(this.movement, event.arm === 'lance' && main ? swingSound(main) : hunt[event.arm]); break;
+      case 'blade': if (event.phase === 'active') this.cue(this.movement, main && (event.arm === 'lance' || event.arm === 'second') ? swingSound({...main, style: swungAs(event.arm, main)}) : hunt[event.arm === 'heavy' || event.arm === 'blade' ? event.arm : 'lance']); break;
+      case 'recall': this.cue(this.feedback, recallSound); break;
+      case 'hands': this.cue(this.feet[0], event.state === 'care' ? careSound : event.slot === 'main' && main?.folds ? foldSound[event.state] : handSound[event.state]); break;
       case 'dragged': this.cue(this.surroundings, hunt.drag); break;
       case 'throw': case 'guard': this.cue(this.movement, hunt[event.type]); break;
       case 'parried': this.cue(this.feedback, hunt.parried); break;

@@ -10,6 +10,7 @@ import {makeTerrain, rangeTo, surfaceFrame, travel, wrap, type ExoPoint, type Ex
 import type {ExoSurface} from './exoSurface';
 import type {GearEffects} from './exoGear';
 import {armProfile, type ArmProfile, type ArmsKit} from './exoArsenal';
+import {farSecond, mainSecond, recallTuning, recallable, swingOf, type SwingArm} from './exoSecond';
 import {
   familyOf, flightTuning as flying, launcherOf, rangeds, stockLeft, swollen,
   type DiscFlight, type Fuse, type Launcher, type LauncherSlot, type Shaft, type Stock, type Volley,
@@ -34,9 +35,9 @@ const perTick = clock.unitsPerSecond / clock.hz;
 const rad = Math.PI / 180;
 const point = ({lat, lon}: ExoPoint) => ({lat, lon});
 
-export type ExoHuntAction = ExoWeapon | 'heavy' | 'parry' | 'scan' | 'dodge' | 'heal' | 'core' | 'decoy' | 'plunge' | 'launch' | GadgetKind | `tech:${TechKind}`;
-/** What swings: quick blades, a slow two-handed cut, or the thrust of the spear. */
-export type ExoArm = 'blade' | 'heavy' | 'lance';
+export type ExoHuntAction = ExoWeapon | 'heavy' | 'parry' | 'scan' | 'dodge' | 'heal' | 'core' | 'decoy' | 'plunge' | 'launch' | GadgetKind | `tech:${TechKind}` | `second:${'main' | LauncherSlot}`;
+/** What swings: quick blades, a slow two-handed cut, the held weapon in either use, or a launcher held like a blade. */
+export type ExoArm = SwingArm;
 type BladePhase = 'startup' | 'active' | 'recovery';
 type Behaviour = 'circle' | 'tell' | 'charge' | 'recover' | 'flee' | 'lost' | 'held';
 /** action is an edge, harvest and cloak are held. Wind blows towards this bearing in radians. */
@@ -92,7 +93,7 @@ export type ExoHunt = {
   /** A blow turned aside leaves this long to answer it. */
   riposteUntil: number;
   /** Where the thrown spear stands. Null: it is in hand. */
-  spear: (ExoPoint & {tick: number}) | null;
+  spear: (ExoPoint & {tick: number; /** Called back: since when, and when it gets there. */ called?: number; home?: number}) | null;
   /** A trigger held since this tick, the shots still to leave, a disc in the air, charges about to burst. */
   swell: {slot: LauncherSlot; from: number} | null; volley: Volley | null; flight: DiscFlight | null; fuses: Fuse[];
   /** Shafts to take back, what each weapon has left, and the last shot fired. */
@@ -114,6 +115,10 @@ type Cue =
   | {type: 'blade'; phase: BladePhase | 'idle'; arm: ExoArm; blow?: Reach}
   | {type: 'bleeding' | 'dragged'; id: string}
   | {type: 'throw' | 'guard' | 'spear'}
+  /** The bracelet calls back what was thrown. */
+  | {type: 'recall'; by?: string}
+  /** A weapon taken out, put away or made ready again. Told by the hands, not by these rules. */
+  | {type: 'hands'; state: 'draw' | 'stow' | 'care'; slot: 'main' | LauncherSlot}
   | {type: 'parried' | 'stagger'; id: string}
   /** `by`: the launcher, when one is worn. `aim`: who the shot goes to. */
   | {type: 'plasma' | 'launch'; by?: string; blow?: Reach; quiet?: boolean; aim?: string}
@@ -147,6 +152,7 @@ type Cue =
   | {type: 'trophy'; trophy: ExoTrophy};
 /** Ordered, consumable once; audio and drawing never advance the clock. */
 export type ExoHuntEvent = Cue & {tick: number};
+export type HandCue = Extract<Cue, {type: 'hands'}> & {tick: number};
 export type ExoHuntResult = {hunt: ExoHunt; log: SpaceLog; events: ExoHuntEvent[]};
 
 /** Start or resume the hunt from an already validated register. No unfinished gesture is replayed. */
@@ -165,8 +171,8 @@ export function blowIn(events: readonly ExoHuntEvent[]) {
   const shot = events.find(v => (v.type === 'plasma' || v.type === 'launch') && !!v.blow) as {by?: string; blow: Reach; quiet?: boolean} | undefined;
   if (shot && !cut && !thrown) return {weapon: 'plasma' as const, reachM: shot.blow.range, arc: shot.blow.halfArcDeg * rad, damage: shot.blow.damage, quiet: !!shot.quiet, struck: events.some(v => v.type === 'wound' && v.by === shot.by)};
   if (!cut && !thrown && !events.some(v => v.type === 'plasma')) return;
-  const kind = cut ? 'blade' as const : 'plasma' as const, {range, halfArcDeg, damage} = cut ? cut.blow ?? tuning[cut.arm] : thrown ? cast : plasma;
-  const weapon = cut ? cut.arm === 'lance' ? 'lance' : 'blade' : thrown ? 'lance' : 'plasma';
+  const kind = cut ? 'blade' as const : 'plasma' as const, {range, halfArcDeg, damage} = cut ? cut.blow ?? tuning[cut.arm as 'blade'] ?? tuning.blade : thrown ? cast : plasma;
+  const weapon = cut ? cut.arm === 'blade' || cut.arm === 'heavy' ? 'blade' : 'lance' : thrown ? 'lance' : 'plasma';
   return {weapon: kind, reachM: range, arc: halfArcDeg * rad, damage, quiet: !!cut || thrown, struck: events.some(v => v.type === 'wound' && v.weapon === weapon)};
 }
 
@@ -754,20 +760,21 @@ function jammed({hunt, input, e}: Frame, w: Launcher) {
   if (w.cost && s.stamina < w.cost) return 'stamina' as const;
 }
 /** One pull of the trigger. `full`: how long it was held, 0 to 1. */
-function pull(frame: Frame, slot: LauncherSlot, w: Launcher, full = 0) {
+function pull(frame: Frame, slot: LauncherSlot, w: Launcher, full = 0, alt = false) {
   const {hunt, input} = frame, s = hunt.save, reason = jammed(frame, w);
   if (reason) return emit(frame, {type: 'refused', reason});
   if (w.charge) { s.charge = Math.max(0, s.charge - w.charge * (input.gear?.plasmaCharge ?? 1) * (1 + .6 * full)); hunt.rechargeAt = s.tick + mask.rechargeDelay; }
   if (w.cost) { s.stamina -= w.cost; hunt.restUntil = s.tick + hunter.restTicks; }
   hunt.nextShot = s.tick + w.cooldown;
-  hunt.volley = {slot, id: w.id, left: Math.min(w.volley?.[0] ?? 1, stockLeft(hunt.stock, w)), next: s.tick, met: [], gain: 1 + (w.swell?.gain ?? 0) * full};
+  hunt.volley = {slot, id: w.id, left: Math.min(w.volley?.[0] ?? 1, stockLeft(hunt.stock, w)), next: s.tick, met: [], gain: 1 + (w.swell?.gain ?? 0) * full, ...alt && {alt}};
   fireOne(frame);
 }
+const shotOf = (v: Volley) => { const w = launcherOf(v.id)!, s = v.alt && farSecond(w); return s && 'shot' in s ? s.shot : w; };
 /** The next shot of the pull, along the gaze of this very instant. */
 function fireOne(frame: Frame) {
   const {hunt, e, terrain, input} = frame, v = hunt.volley, now = hunt.save.tick;
   if (!v || now < v.next) return;
-  const w = launcherOf(v.id)!, {range, halfArcDeg, noise} = w, family = familyOf(w), damage = Math.round(w.damage * v.gain);
+  const w = shotOf(v), {range, halfArcDeg, noise} = w, family = familyOf(w), damage = Math.round(w.damage * v.gain);
   if (w.carry !== undefined) {
     const left = stockLeft(hunt.stock, w);
     hunt.stock[w.id] = {left: left - 1, at: left === w.carry ? now + (w.restock ?? 0) : hunt.stock[w.id].at};
@@ -778,7 +785,7 @@ function fireOne(frame: Frame) {
   emit(frame, {type: v.slot === 'caster' ? 'plasma' : 'launch', by: w.id, blow: {range, halfArcDeg, damage}, ...noise < 20 && {quiet: true}, ...contact && {aim: contact.target.id}});
   if (w.blast) {
     // Lobbed at whoever is in the reticle, else where the gaze meets the ground.
-    hunt.fuses.push({...contact ? point(contact.target.a) : toss(frame, gadgetThrow(range, e.pitch, aim.eyeM)), id: w.id, from: now, at: now + Math.round(w.blast[1] * clock.hz)});
+    hunt.fuses.push({...contact ? point(contact.target.a) : toss(frame, gadgetThrow(range, e.pitch, aim.eyeM)), id: w.id, from: now, at: now + Math.round(((v.alt && (farSecond(w) as {fuse?: number}).fuse) || w.blast[1]) * clock.hz)});
     return;
   }
   const far = Math.min(range, input.mark ?? range), end = contact ? point(contact.target.a) : ahead(frame, far);
@@ -795,6 +802,49 @@ function fireOne(frame: Frame) {
   if (contact && w.splash) burst(frame, contact.target.a, w.splash[0], {...blow, damage: Math.round(w.splash[1] * v.gain), staggerTicks: undefined, bleed: undefined, share: undefined}, w, met);
   if (w.fetch) hunt.shafts.push({...end, id: w.id, tick: now});
 }
+/** The other use of what is worn: thrown away or called back, a blow, or another shot. */
+function second(frame: Frame, slot: 'main' | LauncherSlot) {
+  const {hunt, input} = frame, s = hunt.save, {kit} = input;
+  if (!kit) return emit(frame, {type: 'refused', reason: 'target'});
+  if (slot === 'main') {
+    if (hunt.spear) return recall(frame);
+    const use = mainSecond(kit.main);
+    if ('blow' in use) return swing(frame, 'second');
+    return throwSpear(frame, castOf(kit));
+  }
+  const w = kit[slot], use = farSecond(w);
+  if (recallable(w) && (hunt.flight?.id === w.id || hunt.shafts.some(p => p.id === w.id))) return recall(frame, w);
+  if ('shot' in use) return pull(frame, slot, use.shot, 0, true);
+  // Blades that are not in the hand cut nothing.
+  if (stockLeft(hunt.stock, w) < 1) return emit(frame, {type: 'refused', reason: 'ammo'});
+  if (s.stamina < use.blow.cost) return emit(frame, {type: 'refused', reason: 'stamina'});
+  swing(frame, slot);
+}
+/** Something of the hunter's is out there, and this key calls it back: no barrel has to cool for that. */
+function callable({hunt, input: {kit}}: Frame, action: ExoHuntAction) {
+  if (!kit) return false;
+  if (action === 'second:main') return !!hunt.spear;
+  const w = action === 'second:caster' ? kit.caster : action === 'second:ranged' ? kit.ranged : undefined;
+  return !!w && recallable(w) && (hunt.flight?.id === w.id || hunt.shafts.some(p => p.id === w.id));
+}
+/** A button of the bracelet: it tears itself loose and comes home, wounding nobody on the way. */
+function recall(frame: Frame, w?: Launcher) {
+  const {hunt, e, terrain} = frame, s = hunt.save, now = s.tick, {charge, mps} = recallTuning, far = (p: ExoPoint) => rangeTo(e, p, terrain.radius).distance;
+  const idle = w ? hunt.flight?.home : hunt.spear!.home !== undefined;
+  if (idle || hunt.tech.lost) return emit(frame, {type: 'refused', reason: idle ? 'busy' : 'mask'});
+  if (s.charge < charge) return emit(frame, {type: 'refused', reason: 'charge'});
+  if (!w) { hunt.spear = {...hunt.spear!, called: now, home: now + Math.max(8, Math.ceil(far(hunt.spear!) / mps * clock.hz))}; }
+  else {
+    const f = hunt.flight?.id === w.id ? hunt.flight : null, at = f ? along(f, now) : point(hunt.shafts.find(p => p.id === w.id)!);
+    if (!f) hunt.shafts = hunt.shafts.filter(p => p.id !== w.id);
+    hunt.flight = {id: w.id, at, prey: null, to: point(e), hits: f?.hits ?? [], left: 0, since: now, next: now + leg(w, far(at)), home: true};
+  }
+  s.charge -= charge; hunt.rechargeAt = now + mask.rechargeDelay;
+  emit(frame, {type: 'recall', ...w && {by: w.id}});
+}
+/** Where a disc is between two bodies. Legs are short: a straight line will do. */
+const along = (f: DiscFlight, now: number) => { const k = Math.min(1, Math.max(0, (now - f.since) / Math.max(1, f.next - f.since))); return {lat: f.at.lat + (f.to.lat - f.at.lat) * k, lon: f.at.lon + wrapDegrees(f.to.lon - f.at.lon) * k}; };
+const wrapDegrees = (d: number) => ((d + 540) % 360) - 180;
 const leg = (w: Launcher, metres: number) => Math.max(3, Math.ceil(metres / w.mps! * clock.hz));
 /** Mesh, cords or ice: whoever is caught neither moves nor strikes. A death there is no duel. */
 function grip(frame: Frame, id: string, w: Launcher) {
@@ -866,11 +916,12 @@ function command(frame: Frame, action: ExoHuntAction) {
   hunt.swell = null;
   if (s.tick < hunt.dodgeUntil || hunt.healUntil || hunt.guard ||
       (hunt.blade && !(action === 'dodge' && hunt.blade.phase === 'recovery')) ||
-      (s.tick < hunt.nextShot && action !== 'dodge')) return emit(frame, {type: 'refused', reason: 'busy'});
+      (s.tick < hunt.nextShot && action !== 'dodge' && !callable(frame, action))) return emit(frame, {type: 'refused', reason: 'busy'});
   if (action === 'dodge') hunt.volley = null;
   // One arm carries the fan: it folds for whatever needs both.
   if (hunt.tech.shield !== null && !(action === 'blade' || action === 'plasma' || action === 'scan' || action === 'dodge' || action.startsWith('tech:'))) { hunt.tech.shield = null; emit(frame, {type: 'tech', kind: 'shield', state: 'off'}); }
   if (action.startsWith('tech:')) return runTech(frame, action.slice(5) as TechKind, hands);
+  if (action.startsWith('second:')) return second(frame, action.slice(7) as 'main' | LauncherSlot);
   const slot = action === 'plasma' ? 'caster' : action === 'launch' ? 'ranged' : undefined, worn = slot && (input.kit?.[slot] ?? (slot === 'ranged' ? rangeds[0] : undefined));
   if (slot && worn) {
     const reason = jammed(frame, worn);
@@ -892,20 +943,16 @@ function command(frame: Frame, action: ExoHuntAction) {
   }
   if (action === 'dodge' || action === 'blade' || action === 'heavy' || action === 'lance' || action === 'parry') {
     if (action === 'dodge' && s.tick < hunt.nextDodge) return emit(frame, {type: 'refused', reason: 'busy'});
-    const swung = action === 'dodge' || action === 'parry' ? undefined : armProfile(action, input.kit);
-    const cost = action === 'dodge' ? hunter.dodgeCost : swung?.cost ?? parry.cost;
+    if (action !== 'dodge' && action !== 'parry') return swing(frame, action);
+    const cost = action === 'dodge' ? hunter.dodgeCost : parry.cost;
     if (s.stamina < cost) return emit(frame, {type: 'refused', reason: 'stamina'});
     s.stamina -= cost; hunt.restUntil = s.tick + hunter.restTicks;
     if (action === 'dodge') {
       hunt.dodgeUntil = s.tick + hunter.dodgeTicks; hunt.nextDodge = s.tick + hunter.dodgeCooldown;
       return emit(frame, {type: 'dodge'});
     }
-    if (action === 'parry') {
-      hunt.guard = {until: s.tick + parry.window, free: s.tick + parry.window + parry.recovery};
-      return emit(frame, {type: 'guard'});
-    }
-    hunt.blade = {arm: action, phase: 'startup', until: s.tick + swung!.startup, hit: false};
-    return emit(frame, {type: 'blade', phase: 'startup', arm: action});
+    hunt.guard = {until: s.tick + parry.window, free: s.tick + parry.window + parry.recovery};
+    return emit(frame, {type: 'guard'});
   }
   if (action === 'core') return core(frame);
   if (action === 'trap' || action === 'sensor') return throwGadget(frame, action);
@@ -926,6 +973,13 @@ function command(frame: Frame, action: ExoHuntAction) {
   }
 }
 
+function swing(frame: Frame, arm: ExoArm) {
+  const {hunt, input} = frame, s = hunt.save, {cost, startup} = swingOf(arm, input.kit);
+  if (s.stamina < cost) return emit(frame, {type: 'refused', reason: 'stamina'});
+  s.stamina -= cost; hunt.restUntil = s.tick + hunter.restTicks;
+  hunt.blade = {arm, phase: 'startup', until: s.tick + startup, hit: false};
+  emit(frame, {type: 'blade', phase: 'startup', arm});
+}
 /** The whole weight of a fall behind both blades: whatever stands where the hunter lands. */
 function plunge(frame: Frame) {
   const {hunt, input} = frame, s = hunt.save, {cost} = leaping.plunge;
@@ -941,8 +995,8 @@ function advanceBlade(frame: Frame) {
   const {hunt} = frame;
   const swing = hunt.blade;
   if (!swing) return;
-  const weapon = swing.arm === 'lance' ? 'lance' as const : 'blade' as const;
-  const {kit} = frame.input, profile = armProfile(swing.arm, kit);
+  const held = swing.arm === 'lance' || swing.arm === 'second', weapon = swing.arm === 'blade' || swing.arm === 'heavy' ? 'blade' as const : 'lance' as const;
+  const {kit} = frame.input, profile = swingOf(swing.arm, kit);
   if (hunt.save.tick >= swing.until) {
     if (swing.phase === 'recovery') {
       hunt.blade = null;
@@ -955,7 +1009,7 @@ function advanceBlade(frame: Frame) {
     const {range, halfArcDeg, damage} = profile;
     emit(frame, {type: 'blade', phase: swing.phase, arm: swing.arm, ...kit && swing.phase === 'active' && {blow: {range, halfArcDeg, damage}}});
   }
-  if (swing.phase === 'active' && !swing.hit) swing.hit = strike(frame, weapon, profile, swing.arm === 'lance' ? kit?.main.family : undefined);
+  if (swing.phase === 'active' && !swing.hit) swing.hit = strike(frame, weapon, profile, held ? kit?.main.family : undefined);
 }
 
 function support(frame: Frame, action: ExoHuntAction | null) {
@@ -1007,7 +1061,7 @@ function tick(frame: Frame) {
   if (hunt.spear && now - hunt.spear.tick > cast.cooldown) {
     const {distance} = rangeTo(frame.e, hunt.spear, frame.terrain.radius);
     // Left far behind, another one waits in the rack of the shuttle.
-    if (distance <= cast.pickM || distance > cast.leaveM) { hunt.spear = null; emit(frame, {type: 'spear'}); }
+    if (hunt.spear.home === undefined ? distance <= cast.pickM || distance > cast.leaveM : now >= hunt.spear.home) { hunt.spear = null; emit(frame, {type: 'spear'}); }
   }
   for (const target of frame.targets) {
     react(frame, target);

@@ -50,7 +50,7 @@ export const stockLeft = (stock: Stock, w: Launcher) => w.carry === undefined ? 
 export type Shaft = ExoPoint & {id: string; tick: number};
 /** A disc in the air: from where, towards whom, and when it gets there. `home`: the hand is next. */
 export type DiscFlight = {id: string; at: ExoPoint; prey: string | null; to: ExoPoint; hits: string[]; left: number; since: number; next: number; home: boolean};
-export type Volley = {slot: LauncherSlot; id: string; left: number; next: number; met: string[]; gain: number};
+export type Volley = {slot: LauncherSlot; id: string; left: number; next: number; met: string[]; gain: number; /** The second use of the weapon. */ alt?: true};
 export type Fuse = ExoPoint & {id: string; from: number; at: number};
 /** How full a shot is, 0 to 1. */
 export const swollen = (w: Launcher, ticks: number) => w.swell ? Math.min(1, Math.max(0, ticks) / w.swell.ticks) : 0;

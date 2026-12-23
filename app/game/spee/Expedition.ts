@@ -309,10 +309,11 @@ export class Expedition {
       const jd=missionJD(this.state);
       this.camped(this.camps.pitch(log,jd,this.hunting.hunted(log)));return;
     }
+    if(action==='hands'){if(!this.titans.aloft){this.hunting.swapHands();this.refresh();}return;}
     if(action==='veil')this.hunting.toggleVeil();
     else if(action==='thermal'){this.hunting.cycleVision();this.sound.toggled(this.hunting.vision!=='bare');}
     else if(this.titans.aloft&&action!=='blade'&&action!=='heavy'){if(action==='dodge'&&this.titans.leap(log))this.sound.toggled(false);}
-    else if(this.leaps.busy&&action!=='plasma'&&action!=='launch'&&action!=='scan'&&action!=='tech:hook'){if(action==='blade'||action==='heavy'||action==='lance')this.leaps.ready();}
+    else if(this.leaps.busy&&action!=='plasma'&&action!=='launch'&&action!=='scan'&&action!=='tech:hook'&&!(action.startsWith('second:')&&this.hunting.airborneShot(action))){if(action==='blade'||action==='heavy'||action==='lance')this.leaps.ready();}
     else this.hunting.act(action);
   }
   /** Bends the legs. The breath only counts where the hunt keeps it. */

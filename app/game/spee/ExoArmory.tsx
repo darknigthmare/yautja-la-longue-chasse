@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react';
 import tuning from './data/exoHuntTuning.json';
 import {armProfile,kitOf,mains,wrists,type ArmProfile,type ArmSlot,type Loadout,type MainWeapon,type SwingStyle} from './exoArsenal';
 import {casters,rangeds,type Launcher} from './exoLaunchers';
+import {farSecond,mainSecond} from './exoSecond';
 import {portraits} from './ExoArsenalPortraits';
 import css from './ExoArmory.module.css';
 
@@ -18,6 +19,8 @@ const worn:Partial<Record<Launcher['mount'],string>>={twin:'Deux épaules',helme
 const seconds1=(ticks:number)=>(ticks/tuning.clock.hz).toLocaleString('fr-FR',{maximumFractionDigits:1})+' s';
 const talents=(w:Launcher)=>[worn[w.mount],w.volley&&'Rafale de '+w.volley[0],w.swell&&'Se charge · jusqu’à '+Math.round(w.damage*(1+w.swell.gain)),w.splash&&'Éclats à '+metres(w.splash[0]),w.blast&&'Souffle de '+metres(w.blast[0]),w.chain&&w.chain[0]>1&&'Jusqu’à '+w.chain[0]+' proies',w.cleave&&'Traverse '+w.cleave+' corps',w.bleed&&(w.shot==='beam'||w.tint==='#ff9a3c'||w.tint==='#ff8a3c'?'Brûle':'Saignement'),w.share&&'Ôte '+Math.round(w.share*100)+' % de la vie d’une bête intacte',w.hold&&'Retient '+seconds1(w.hold[0]),w.staggerTicks&&'Sonne',w.fetch&&'À reprendre au sol',w.stray&&'Plantée si elle manque',w.still&&'À l’arrêt'].filter(Boolean).join(' · ');
 
+/** What the same weapon does with the other trigger. */
+const second=(s?:{name:string;text:string})=>s&&<small data-second><b>Second usage · {s.name}</b> {s.text}</small>;
 /** The rack of weapons. Every picture is the model that the hunt will show. */
 export function ExoArmory({book,arm}:{book:ArmsBook;arm:(slot:ArmSlot,id:string)=>void}){
   const [pictures,setPictures]=useState<ReadonlyMap<string,string>>(()=>new Map());
@@ -28,7 +31,7 @@ export function ExoArmory({book,arm}:{book:ArmsBook;arm:(slot:ArmSlot,id:string)
       <span className={css.view} aria-hidden="true" style={src?{backgroundImage:'url('+src+'), var(--rack)'}:undefined}/>
       <strong>{name}{worn&&<em>Portée</em>}</strong><span className={css.text}>{text}</span>
       <span className={css.stats}><span><b>{p.damage}</b> dégâts</span><span><b>{metres(p.range)}</b> portée</span><span><b>{seconds(p)}</b> geste</span><span><b>{p.cost}</b> souffle</span></span>
-      {more&&<small>{more}</small>}</button></li>;
+      {more&&<small>{more}</small>}{second(slot==='main'?mainSecond(mains.find(m=>m.id===id)!):undefined)}</button></li>;
   };
   const gun=(slot:'caster'|'ranged',w:Launcher)=>{
     const on=book.loadout[slot]===w.id,src=pictures.get('shot/'+w.id),more=talents(w);
@@ -37,7 +40,7 @@ export function ExoArmory({book,arm}:{book:ArmsBook;arm:(slot:ArmSlot,id:string)
       <strong>{w.name}{on&&<em>Portée</em>}</strong><span className={css.text}>{w.text}</span>
       <span className={css.stats}><span><b>{w.damage}{w.volley?' × '+w.volley[0]:''}</b> dégâts</span><span><b>{metres(w.range)}</b> portée</span>
         {w.charge?<span><b>{w.charge}</b> charge</span>:w.cost?<span><b>{w.cost}</b> souffle</span>:null}{w.carry&&<span><b>{w.carry}</b> {w.chain?'arme':'coups'}</span>}</span>
-      {more&&<small>{more}</small>}</button></li>;
+      {more&&<small>{more}</small>}{second(farSecond(w))}</button></li>;
   };
   return <div className={css.armory} data-armory={pictures.size}>
     {(book.busy||book.warning)&&<p role="alert" className={css.warn}>{book.busy||book.warning}</p>}

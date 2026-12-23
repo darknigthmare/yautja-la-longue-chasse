@@ -3,6 +3,8 @@ import {launcherModel, projectileModel} from './ExoLauncherModels';
 import {flightTuning, launcherOf, stockLeft, swollen, type Launcher, type LauncherSlot} from './exoLaunchers';
 import tuning from './data/exoHuntTuning.json';
 import type {ArmsKit} from './exoArsenal';
+import {handheld, handling} from './exoHandling';
+import {unfolded} from './ExoHandPoses';
 import type {HuntScene} from './exoHuntSession';
 import type {ExoPoint} from './exoTerrain';
 
@@ -11,6 +13,9 @@ const FAR = 1.22, BOLTS = 10;
 /** Metres per second in the air. What the rules decide at once still has to be seen leaving. */
 const pace: Record<Launcher['shot'], number> = {bolt: 130, beam: 1e5, disc: 40, star: 40, bolas: 34, arrow: 88, net: 44, spear: 96, grenade: 20, missile: 48};
 const thrown = (w: Launcher) => w.shot === 'disc' || w.shot === 'star' || w.shot === 'bolas' || w.shot === 'grenade' || w.id === 'net-ball';
+/** How far a barrel has come down since its last shot. */
+const rested = ({age, load}: {age: number; load: number}) => load ? 0 : smoothstep(age, 1, 1.5);
+const several = (w: Launcher) => (w.carry ?? 1) > 1 && (w.mount === 'belt' || w.shot === 'bolas' || w.id === 'net-ball');
 const shouldered = (w: Launcher) => w.mount === 'shoulder' || w.mount === 'twin';
 export type Aim = {eye: T.Vector3; side: T.Vector3; axis: T.Vector3; first: boolean; pitch: number; dt: number; time: number; still: boolean; camera: T.PerspectiveCamera;
   places: ReadonlyMap<string, T.Vector3>; at: (p: ExoPoint) => T.Vector3};
@@ -71,6 +76,8 @@ export class ExoLauncherView {
       if (old) { for (const g of [...old.rest, ...old.loads, ...old.fist ? [old.fist] : [], ...old.near ? [old.near] : []]) discard(g); this.shots = this.shots.filter(s => s.w !== old.w); }
       const model = launcherModel(w.id), next: Worn = {w, rest: [model], loads: []};
       if (w.mount === 'twin') next.rest.push(model.clone(true));
+      // What is carried by several is seen by several.
+      if (several(w)) for (let i = 1; i < w.carry!; i++) next.rest.push(model.clone(true));
       if (!shouldered(w) && w.mount !== 'helmet') {
         next.fist = model.clone(true); next.near = model.clone(true);
         const wrist = w.mount === 'wrist' && w.shot !== 'star';
@@ -103,17 +110,18 @@ export class ExoLauncherView {
       // Barrel down along the thigh.
       else put(a, slot === 'caster' ? -.33 : .33, .03, .16, 1.15, -PI / 2 + .3, slot === 'caster' ? .25 : -.25, 0);
       trunk.add(a);
+      if (several(w)) v.rest.forEach((g, i) => { if (!i) return; g.rotation.copy(a.rotation); g.scale.copy(a.scale); g.position.copy(a.position).add(w.mount === 'belt' ? new T.Vector3(-.13 * i, 0, .012 * (i % 2)) : new T.Vector3(-.015 * i, .015 * i, -.15 * i)); trunk.add(g); });
       if (fist) { fist.scale.setScalar(FAR); fist.visible = false; trunk.add(fist); }
     }
     this.body.userData.cloaked = undefined;
   }
 
   /** The weapon in the fist or on the forearm right now, and how far its gesture went. */
-  held({session}: HuntScene): {w: Launcher; age: number; load: number; slot: LauncherSlot; arm: 'left' | 'right' | 'bow'} | undefined {
-    const {hunt, now} = session, slot = hunt.swell?.slot ?? (hunt.fired && now - hunt.fired.tick < flightTuning.drawnTicks ? hunt.fired.slot : undefined), v = slot && this.worn[slot];
+  held({session}: HuntScene): {w: Launcher; age: number; load: number; slot: LauncherSlot; arm: 'left' | 'right' | 'bow'; /** 0 at rest, 1 in guard. */ out: number; /** Used as a blade right now. */ cut: boolean} | undefined {
+    const {hunt, now, hands, kit} = session, drawn = (['ranged', 'caster'] as const).find(s => handheld(kit, s) && hands.out[s] > 0), last = hunt.swell?.slot ?? (hunt.fired && now - hunt.fired.tick < flightTuning.drawnTicks ? hunt.fired.slot : undefined), slot = drawn ?? last, v = slot && this.worn[slot];
     if (!slot || !v?.fist) return;
-    const {w} = v; if (!hunt.swell && hunt.fired!.id !== w.id) return;
-    return {w, slot, age: hunt.swell ? 0 : (now - hunt.fired!.tick) / hz, load: hunt.swell ? swollen(w, now - hunt.swell.from) : 0, arm: w.shot === 'arrow' ? 'bow' : w.mount === 'wrist' && w.shot !== 'star' ? 'left' : 'right'};
+    const {w} = v, shot = hunt.fired?.id === w.id; if (!drawn && !hunt.swell && !shot) return;
+    return {w, slot, out: drawn ? hands.out[slot] : 1, cut: hunt.blade?.arm === slot, age: hunt.swell ? 0 : shot ? (now - hunt.fired!.tick) / hz : 99, load: hunt.swell ? swollen(w, now - hunt.swell.from) : 0, arm: w.shot === 'arrow' ? 'bow' : w.mount === 'wrist' && w.shot !== 'star' ? 'left' : 'right'};
   }
   private muzzle(w: Launcher, a: Aim) {
     const out = a.eye.clone(), {side, axis, first} = a, arm = w.mount === 'wrist' && w.shot !== 'star';
@@ -163,12 +171,14 @@ export class ExoLauncherView {
     }
     for (const slot of ['caster', 'ranged'] as const) {
       const v = this.worn[slot]; if (!v?.fist) continue;
-      const mine = held?.slot === slot, gone = thrown(v.w) && stockLeft(hunt.stock, v.w) < 1, wrist = v.w.mount === 'wrist' && v.w.shot !== 'star';
-      const flying = thrown(v.w) && mine && !held.load && !hunt.swell;
+      const mine = held?.slot === slot && (held.out > handling.swap || v.w.mount === 'wrist' && v.w.shot !== 'star'), gone = thrown(v.w) && stockLeft(hunt.stock, v.w) < 1, wrist = v.w.mount === 'wrist' && v.w.shot !== 'star';
+      const flying = thrown(v.w) && mine && held.age < .45;
       // Two gauntlets for one arm: the last one used stays on.
       const covered = wrist && slot === 'caster' && this.worn.ranged?.w.mount === 'wrist' && this.worn.ranged.w.shot !== 'star' && hunt.fired?.slot === 'ranged' || wrist && slot === 'ranged' && this.worn.caster?.w.mount === 'wrist' && hunt.fired?.slot !== 'ranged';
-      v.rest[0].visible = !gone && !covered && (wrist || !mine || flying && (v.w.carry ?? 1) > 1);
-      v.fist.visible = !wrist && mine && !flying; v.near!.visible = wrist ? !covered : mine && !flying;
+      if (several(v.w)) { const left = stockLeft(hunt.stock, v.w) - Number(mine && !flying); v.rest.forEach((g, i) => { g.visible = i < left; }); }
+      else v.rest[0].visible = !gone && !covered && (wrist || !mine);
+      v.fist.visible = !wrist && mine && !flying && !gone; v.near!.visible = wrist ? !covered : mine && !flying && !gone;
+      if (v.w.mount === 'back' && v.w.shot === 'spear' && held?.slot === slot) { const k = unfolded(held.out); v.fist.scale.z = FAR * k; v.near!.scale.z = k; }
       if (v.w.shot === 'arrow') for (const g of [v.near!, v.fist]) this.string(g, held?.load ?? 0, v.loads.length > 0 && stockLeft(hunt.stock, v.w) > 0 && !!hunt.swell);
       const loaded = v.w.id === 'fork-gun' ? stockLeft(hunt.stock, v.w) > 0 && (!mine || held.age > .5 || !!hunt.swell) : true;
       if (v.w.id === 'fork-gun') for (const g of [...v.rest, v.fist, v.near!]) { const f = g.getObjectByName('loaded'); if (f) f.visible = loaded; }
@@ -274,21 +284,31 @@ export class ExoLauncherView {
     const v = this.worn[h.slot]!;
     if (h.arm === 'bow') { left.position.set(-.05 * narrow, -.16 + bob, -.62); left.rotation.set(.05, .06, -.35); right.position.set((.1 + .04 * load) * narrow, -.17 + bob, -.42 + .22 * load - .1 * (1 - Math.min(1, age * 3))); right.rotation.set(.1, .25, .3); v.near!.rotation.set(-.05, -.06, .15); return; }
     if (h.arm === 'left') { left.position.set(-.17 * narrow, -.2 + bob + .03 * kick, -.5 + .07 * kick); left.rotation.set(.06 + .1 * kick, -.08, -.08); return; }
-    if (thrown(w)) { const k = h.load ? 0 : 1 - smoothstep(age, 0, .45); right.position.set((.3 - .24 * k) * narrow, -.28 + .2 * k, -.48 - .22 * k); right.rotation.set(.1 - .3 * k, .35 * k, .2); v.near!.rotation.set(0, 0, PI / 2 - .3); return; }
-    const long = w.mount === 'back';
+    if (thrown(w)) { const k = 1 - smoothstep(age, 0, .45); right.position.set((.3 - .24 * k) * narrow, -.28 + .2 * k, -.48 - .22 * k); right.rotation.set(.1 - .3 * k, .35 * k, .2); v.near!.rotation.set(0, 0, PI / 2 - .3); return; }
+    const long = w.mount === 'back', low = rested(h);
     right.position.set((long ? .19 : .21) * narrow, -.24 + bob + .02 * kick, -.44 + .06 * kick); right.rotation.set(.04 + .14 * kick, .05, 0); v.near!.rotation.set(-.02, -.03, 0);
     if (long) { left.position.set((-.02) * narrow, -.3 + bob, -.66); left.rotation.set(.2, -.55, .3); }
+    for (const g of long ? [right, left] : [right]) { g.position.y -= .07 * low; g.rotation.x -= .22 * low; }
   }
   /** The same on the whole body; the weapon follows the fist and keeps the bearing of the gaze. */
   far(h: NonNullable<ReturnType<ExoLauncherView['held']>>, hunter: T.Group, pitch: number) {
-    const part = (n: string) => hunter.getObjectByName(n)!, trunk = hunter.children[0], a = part('shoulder1').rotation, e = part('elbow1'), b = part('shoulder-1').rotation, f = part('elbow-1'), up = PI / 2 + pitch, {w} = h, v = this.worn[h.slot]!;
-    let fist = e;
-    if (h.arm === 'bow') { b.set(up, .1, 0); f.rotation.x = 0; a.set(up - .1, -.5, .5 + .25 * h.load); e.rotation.x = .7 + 1.1 * h.load; trunk.rotation.y -= .35; fist = f; }
+    const part = (n: string) => hunter.getObjectByName(n)!, trunk = hunter.children[0], a = part('shoulder1').rotation, e = part('elbow1'), b = part('shoulder-1').rotation, f = part('elbow-1'), up = PI / 2 + pitch, {w} = h;
+    if (h.arm === 'bow') { b.set(up, .1, 0); f.rotation.x = 0; a.set(up - .1, -.5, .5 + .25 * h.load); e.rotation.x = .7 + 1.1 * h.load; trunk.rotation.y -= .35; }
     else if (h.arm === 'left') { b.set(up - .15 + .1 * this.kick, .15, 0); f.rotation.x = .15; trunk.rotation.y += .1; }
-    else if (thrown(w)) { const k = h.load ? 0 : 1 - smoothstep(h.age, 0, .5); a.set(1.1 + .55 * k, -.75 + 1.1 * (1 - k), .3); e.rotation.x = .9 - .7 * k; trunk.rotation.y += .35 * k; trunk.rotation.x -= .14 * k; }
+    else if (thrown(w)) { const k = 1 - smoothstep(h.age, 0, .5), rest = 1 - smoothstep(h.age, .5, .9), low = 1 - rest; a.set(lerp(1.1 + .55 * k, .45, low), lerp(-.75 + 1.1 * (1 - k), 0, low), lerp(.3, .16, low)); e.rotation.x = .9 - .7 * k; trunk.rotation.y += .35 * k; trunk.rotation.x -= .14 * k; }
     else if (w.mount === 'back') { a.set(up - .55 + .1 * this.kick, .2, .1); e.rotation.x = .75; b.set(up - .25, -.5, 0); f.rotation.x = .3; }
     else { a.set(up - .12 + .12 * this.kick, .1, 0); e.rotation.x = .12; }
-    if (v.fist && v.fist.visible) { fist.updateWorldMatrix(true, false); trunk.worldToLocal(fist.localToWorld(v.fist.position.set(0, -.37, -.02))); v.fist.rotation.set(pitch - trunk.rotation.x, -trunk.rotation.y, 0, 'YXZ'); if (thrown(w)) v.fist.rotation.z = 1.2; }
+    // Carried low when nobody is in front of it.
+    const low = thrown(w) || h.arm === 'left' ? 0 : rested(h); if (!low) return;
+    const bow = h.arm === 'bow', pair = bow || w.mount === 'back'; a.set(lerp(a.x, .5, low), lerp(a.y, bow ? 0 : -.15, low), lerp(a.z, .16, low)); e.rotation.x = lerp(e.rotation.x, bow ? .3 : .8, low);
+    if (pair) { b.set(lerp(b.x, bow ? .45 : .75, low), lerp(b.y, bow ? 0 : -.75, low), lerp(b.z, -.16, low)); f.rotation.x = lerp(f.rotation.x, bow ? .5 : .95, low); } if (bow) trunk.rotation.y += .35 * low;
+  }
+  /** Once the arms are where they will be drawn: the weapon follows the fist. */
+  grip(h: NonNullable<ReturnType<ExoLauncherView['held']>>, hunter: T.Group, pitch: number, turn?: (r: T.Euler) => void, time = 0) {
+    const v = this.worn[h.slot]!, trunk = hunter.children[0], fist = hunter.getObjectByName(h.arm === 'bow' ? 'elbow-1' : 'elbow1')!, {w} = h;
+    const flail = h.cut && w.shot === 'bolas';
+    if (v.near) { if (turn) turn(v.near.rotation); if (flail) v.near.rotateX(time * 22); }
+    if (v.fist && v.fist.visible) { fist.updateWorldMatrix(true, false); trunk.worldToLocal(fist.localToWorld(v.fist.position.set(0, -.37, -.02))); const low = rested(h); v.fist.rotation.set(pitch * (1 - low) - trunk.rotation.x - .45 * low, -trunk.rotation.y, 0, 'YXZ'); if (thrown(w)) { v.fist.rotation.z = 1.2; /* Seen from behind, a flat thing shows a little of its face. */ v.fist.rotation.y += .85; } if (turn) turn(v.fist.rotation); if (flail) v.fist.rotateX(time * 22); }
   }
   dispose() { for (const v of Object.values(this.worn)) for (const g of [...v.rest, ...v.loads, ...v.fist ? [v.fist] : [], ...v.near ? [v.near] : []]) discard(g); this.root.traverse(o => { if (o instanceof T.Mesh || o instanceof T.Line) { o.geometry.dispose(); (o.material as T.Material).dispose(); } }); }
 }

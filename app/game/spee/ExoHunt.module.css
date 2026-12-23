@@ -45,14 +45,16 @@
 .ride {bottom:46px;gap:5px}
 .hud:has(~ .ride) .centre {bottom:166px}
 .hud:has(~ .ride[data-buck]) .centre {bottom:206px}
-.touch {display:none}
-.keys {position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:16px;white-space:nowrap;font-size:12px;color:#e2efee}
+.touch,.other {display:none}
+.keys {position:absolute;left:50%;bottom:7px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:3px 14px;width:min(1120px,calc(100vw - 40px));white-space:nowrap;font-size:12px;color:#e2efee}
 @media (max-width:1100px) {.keys {gap:9px}.card {width:220px}}
 @media (pointer:coarse),(max-width:900px) {
   .keys,.hud kbd {display:none}
   .touch {display:grid;grid-template-columns:repeat(4,56px);gap:5px;position:absolute;right:12px;bottom:max(14px,env(safe-area-inset-bottom));pointer-events:auto}
-  .hud .touch button {display:grid;gap:1px;min-height:48px;padding:3px 0;font-size:10px;line-height:1.15;justify-items:center;align-content:center;background:#07151ad9;text-shadow:none}
-  .touch i {font:normal 17px/1 system-ui,sans-serif}
+  .other {display:block;position:absolute;left:16px;bottom:118px;pointer-events:auto}
+  .other button {width:60px}
+  .hud .touch button,.hud .other button {display:grid;gap:1px;min-height:48px;padding:3px 0;font-size:10px;line-height:1.15;justify-items:center;align-content:center;background:#07151ad9;text-shadow:none}
+  .touch i,.other i {font:normal 17px/1 system-ui,sans-serif}
   .vitals {left:12px;bottom:auto;top:250px;width:150px;gap:5px}
   .meter {grid-template-columns:48px 1fr;font-size:12px}
   .meter b {display:none}
@@ -80,7 +82,7 @@
   .threat i {top:-23vh}
 }
 @media (max-height:590px) and (max-width:969px) {
-  .touch {grid-template-columns:repeat(7,45px);gap:4px}
+  .touch {grid-template-columns:repeat(8,45px);gap:4px}
   .vitals {top:142px;bottom:auto;left:12px}
   .card {top:58px;right:196px}
   .centre {bottom:132px;width:300px}

@@ -156,7 +156,7 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   };
   /** Interface blocks that collide or leave the screen. */
   const overlaps=()=>framed(()=>page.evaluate(()=>{
-    const names=['vitals','card','centre','touch','keys','mission','telemetry','actions','pad'],out=[];
+    const names=['vitals','card','centre','touch','other','keys','mission','telemetry','actions','pad'],out=[];
     const boxes=names.flatMap(n=>[...document.querySelectorAll('[class*='+n+']')].filter(e=>e.children.length&&e.getClientRects().length)
       .slice(0,1).map(e=>({n,r:e.getBoundingClientRect()}))).filter(b=>b.r.width>2&&b.r.height>2);
     if(boxes.length<4)out.push('blocs introuvables : '+boxes.map(b=>b.n));
@@ -300,6 +300,54 @@ const scenes={
       await g.shot('250-'+id+'-tir'+tag);await g.go();await g.pause(+(process.env.SPEE_QA_APRES??(w.blast?w.blast[1]*1000+60:w.hold?700:260)));await g.shot('251-'+id+'-effet'+tag);
       await g.context.close();
     }
+  },
+  /** Drawn, held, looked at, put away. SPEE_QA_ARMES=id,…: main weapons or launchers. */
+  async maniement(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',{caster:casters,ranged:rangeds}=JSON.parse(readFileSync('app/game/spee/data/exoLaunchers.json','utf8'));
+    for(const id of (process.env.SPEE_QA_ARMES??'bronze-spear,hunter-disc').split(',')){
+      const slot=casters.some(w=>w.id===id)?'caster':rangeds.some(w=>w.id===id)?'ranged':'main',g=await open('maniement-'+id),{page}=g;
+      await g.start({...home,third,arms:{[slot]:id},animals:[],surveyed:['stalker']});await g.pause(300);
+      // The list goes main, thrown, pistol: press until this one is in the hand.
+      for(let i=0;i<3&&!await page.locator('[data-hunt-hand='+slot+']').count();i++){await g.key('o');if(!i&&slot==='main'){await g.pause(100);await g.shot('420-'+id+'-prise'+tag);}await g.pause(900);}
+      assert.equal(await page.locator('[data-hunt-hand='+slot+']').count(),1,id+' n’est pas en main');
+      await g.shot('421-'+id+'-en-main'+tag);
+      await page.waitForFunction(()=>document.querySelector('[data-hunt-idle]'),null,{polling:30});await g.pause(1000);await g.shot('422-'+id+'-geste'+tag);
+      await page.waitForFunction(()=>!document.querySelector('[data-hunt-idle]'),null,{polling:30,timeout:90000});
+      await page.waitForFunction(()=>document.querySelector('[data-hunt-idle]'),null,{polling:30,timeout:90000});await g.pause(1000);await g.shot('423-'+id+'-geste-2'+tag);
+      await g.context.close();
+    }
+  },
+  /** The other use of each weapon, at the instant it counts. */
+  async second(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',{caster:casters,ranged:rangeds}=JSON.parse(readFileSync('app/game/spee/data/exoLaunchers.json','utf8'));
+    const {far}=JSON.parse(readFileSync('app/game/spee/data/exoSecond.json','utf8')),blows=new Set(far.filter(f=>f.cut).flatMap(f=>f.ids));
+    for(const id of (process.env.SPEE_QA_ARMES??'blade-glaive,fork-gun,twin-pistol').split(',')){
+      const slot=casters.some(w=>w.id===id)?'caster':rangeds.some(w=>w.id===id)?'ranged':'main',shot=slot!=='main'&&!blows.has(id),g=await open('second-'+id),{page}=g;
+      await g.start({...home,third,arms:{[slot]:id},animals:[stalker(shot?14:3.6,.04)],surveyed:['stalker']});await g.pause(60);await g.face();
+      const q=shot?'[data-hunt-gesture=shot]':'[data-hunt-gesture=active],[data-hunt-gesture=recovery],[data-hunt-spear]';
+      await page.evaluate(s=>window.speeHold(s),q);await g.key('Shift+'+{main:'Digit2',caster:'KeyR',ranged:'Digit6'}[slot]);
+      await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});await g.shot('425-'+id+'-second'+tag);
+      if(shot){await g.go();await g.pause(700);await g.shot('426-'+id+'-recharge'+tag);}
+      await g.context.close();
+    }
+  },
+  /** A thrown spear comes back to the hand that calls it. */
+  async rappel(){
+    const g=await open('rappel'),{page}=g;
+    await g.start({...home,third:true,animals:[stalker(17,.04)],surveyed:['stalker']});await g.pause(60);await g.face();
+    await g.key('Shift+Digit2');await page.locator('[data-hunt-spear]').waitFor();await g.pause(700);await g.shot('427-lance-plantee');
+    await g.key('Shift+Digit2');await g.pause(180);await g.shot('428-lance-rappelee');
+    await page.locator('[data-hunt-spear]').waitFor({state:'detached'});await g.shot('429-lance-revenue');
+    await g.context.close();
+  },
+  async maniementtactile(){
+    const g=await open('maniement-tactile',{size:[390,844],touch:true}),{page}=g;
+    await g.start({...home,third:true,animals:[stalker(24,.04)],surveyed:['stalker']});
+    await page.locator('[data-hunt-other]').tap();await page.getByRole('button',{name:'En main'}).tap();await g.pause(900);assert.equal(await page.locator('[data-hunt-hand=main]').count(),1);
+    await g.shot('430-second-tactile');
+    const boxes=await page.locator('[data-hunt-health] button:visible').evaluateAll(l=>l.map(e=>{const r=e.getBoundingClientRect();return [e.getAttribute('aria-label')||e.textContent,r.x,r.y,r.right,r.bottom];}));
+    for(const [n,x,y,r,b] of boxes)assert.ok(x>=0&&y>=0&&r<=390.5&&b<=844.5&&r-x>=40&&b-y>=40,n+' '+[x,y,r,b].map(Math.round));
+    await g.context.close();
   },
   /** The rack: every picture drawn, a choice kept, refused while a beast hunts back. */
   async ratelier(){
