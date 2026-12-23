@@ -160,6 +160,8 @@ export class ExoCombatView {
     const {decoy} = scene.session.hunt;
     this.decoy.visible = !!decoy && !!at;
     if (!decoy || !at) return;
+    // A stolen voice has no body: only its waves are drawn.
+    for (const m of this.decoy.children) if (!this.waves.includes(m as never)) m.visible = !decoy.voice;
     const age = (scene.session.now - decoy.from) / tuning.clock.hz, fly = Math.min(1, age / .55), beat = age * .75;
     this.decoy.position.lerpVectors(feet, at, fly); this.decoy.position.y += (1 - fly) * 1.4 + 3.2 * fly * (1 - fly);
     this.decoy.rotation.y = fly * 9;

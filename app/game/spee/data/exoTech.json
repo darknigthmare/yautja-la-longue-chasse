@@ -1,5 +1,7 @@
 {
-  "order": ["mine", "laser", "shock", "shield", "hook", "drone", "map", "sift", "solvent", "destruct"],
+  "order": ["mine", "laser", "shock", "shield", "hook", "drone", "map", "sift", "solvent", "destruct",
+            "snare", "noose", "shard", "sampler", "beacon", "mimic", "keel", "pearl", "flayer", "shrine"],
+  "pages": ["Machines", "Outils de chasse"],
   "useTicks": 16, "pickM": 2.4, "setM": 1.5, "leaveM": 420,
   "devices": {
     "mine":     {"name": "Mine de proximité", "short": "Mine", "note": "Lames repliées au sol. Elle ne saute que sous une proie digne.", "source": "Film de 2022", "carry": 3, "charge": 0},
@@ -11,7 +13,17 @@
     "map":      {"name": "Carte holographique", "short": "Carte", "note": "Le relief alentour, projeté au-dessus du poignet.", "source": "Films de 2004 et 2010", "charge": 0},
     "sift":     {"name": "Puits d’énergie", "short": "Puits", "note": "Recharge le masque. Bruyant, et il coupe le voile.", "source": "Jeu de 2001", "charge": 0},
     "solvent":  {"name": "Liquide dissolvant", "short": "Dissolvant", "note": "Efface corps, sang et odeur. Au contact, il ronge une bête.", "source": "Film de 2007", "carry": 2, "charge": 0},
-    "destruct": {"name": "Autodestruction", "short": "Bombe", "note": "Le bracelet reste au sol et compte. Éloignez-vous. Aucun honneur.", "source": "Film de 1987", "charge": 0}
+    "destruct": {"name": "Autodestruction", "short": "Bombe", "note": "Le bracelet reste au sol et compte. Éloignez-vous. Aucun honneur.", "source": "Film de 1987", "charge": 0},
+    "snare":   {"name": "Entrave d’énergie", "short": "Entrave", "note": "Éclate sur la proie en chaînes rouges. Elles tiennent et brûlent.", "source": "Film de 2025", "carry": 2, "charge": 6},
+    "noose":   {"name": "Collet", "short": "Collet", "note": "Un fil presque invisible. Il hisse par les pattes ce qui marche dedans.", "source": "Film de 2004, jeu de 2005", "carry": 2, "charge": 0},
+    "shard":   {"name": "Éclat de soin", "short": "Éclat", "note": "Deux aiguilles dans la chair. Soigne d’un coup, coupe le souffle et fait crier.", "source": "Jeux de 1999 et 2001", "carry": 3, "charge": 0},
+    "sampler": {"name": "Seringue de pistage", "short": "Seringue", "note": "Prélève sur un corps ou une bête prise. Le masque suit alors toute l’espèce.", "source": "Film de 2007", "charge": 0},
+    "beacon":  {"name": "Balise", "short": "Balise", "note": "Plantée, elle porte l’étendard du clan. Seul le masque le voit.", "source": "Jeu de 2005", "carry": 3, "charge": 0},
+    "mimic":   {"name": "Imitation de voix", "short": "Imitation", "note": "Rejoue le cri d’une bête déjà relevée ici, là où vous visez.", "source": "Films de 1987 et 1990", "charge": 5},
+    "keel":    {"name": "Disque de poignet", "short": "Disque", "note": "Un petit disque file sans bruit, traverse et fait saigner.", "source": "Film de 2018", "charge": 7},
+    "pearl":   {"name": "Bille de camouflage", "short": "Bille", "note": "Voile complet sans user le masque. Un coup donné la grille.", "source": "Film de 2018", "carry": 1, "charge": 0},
+    "flayer":  {"name": "Outil de dépouille", "short": "Dépouille", "note": "Un trait rouge entre deux défenses. Prélève un trophée deux fois plus vite.", "source": "Film de 2007", "charge": 0},
+    "shrine":  {"name": "Autel flottant", "short": "Autel", "note": "Rend souffle et charge près de lui, et tire sur ce qui vous attaque.", "source": "Jeu de 2003", "charge": 30}
   },
   "mine": {"throwM": 11, "armTicks": 44, "treadM": 3.6, "reachM": 5.2, "damage": 62, "staggerTicks": 40, "selfM": 3.4, "selfHarm": 28, "noise": 34},
   "laser": {"throwM": 9, "armTicks": 40, "reachM": 3.7, "damage": 15, "everyTicks": 14, "lifeTicks": 1600},
@@ -22,5 +34,15 @@
   "sift": {"nearM": 2.6, "perSecond": 11, "noise": 24, "warmTicks": 24},
   "solvent": {"reachM": 2.8, "halfArcDeg": 40, "damage": 96, "noise": 8, "wipeM": 14, "bodyM": 3.4, "scent": 0.25, "cleanTicks": 1600, "meltTicks": 130},
   "destruct": {"countTicks": 520, "reachM": 46, "shipM": 62, "cancelM": 3},
-  "map": {"spanM": 150}
+  "map": {"spanM": 150},
+  "snare": {"throwM": 22, "halfArcDeg": 10, "holdTicks": {"alpha": 90, "stalker": 150}, "everyTicks": 20, "damage": 5},
+  "noose": {"armTicks": 40, "treadM": 2.2, "holdTicks": {"alpha": 70, "stalker": 190}, "liftM": 2.6},
+  "shard": {"heal": 45, "cost": 40, "noise": 24, "showTicks": 34},
+  "sampler": {"reachM": 3.2, "lastTicks": 4800, "everyTicks": 20, "markTicks": 45, "senseM": 170, "showTicks": 40},
+  "beacon": {"armTicks": 20},
+  "mimic": {"throwM": 26, "lifeTicks": 420, "restTicks": 900},
+  "keel": {"range": 36, "halfArcDeg": 5, "damage": 24, "noise": 5, "throughM": 9, "bleed": [3, 160], "flyMps": 62},
+  "pearl": {"lastTicks": 1040},
+  "flayer": {"pace": 2},
+  "shrine": {"aheadM": 3.4, "lifeTicks": 3600, "nearM": 5.5, "chargePerSecond": 5, "breathPerSecond": 14, "reachM": 20, "everyTicks": 46, "damage": 9, "armTicks": 30}
 }

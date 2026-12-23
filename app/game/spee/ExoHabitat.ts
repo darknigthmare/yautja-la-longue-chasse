@@ -68,6 +68,8 @@ export class ExoHabitat{
   private readonly pools:T.InstancedMesh[];
   /** Feet of every drawn or recently drawn resident, in chart metres. */
   readonly places=new Map<string,T.Vector3>();
+  /** Where the wire holds the hind legs of a hoisted body. */
+  readonly hoist=new T.Vector3();
   private hunted?:HuntedWildlife;
   private known=new Map<Niche,ExoSpecies>();
   private viewer?:ExoSurface;
@@ -237,15 +239,17 @@ export class ExoHabitat{
   /** Fresh steps, two by two, only through the lens that reads them. */
   private prints(chart:ExoChart){
     const {session,wet}=this.hunted!,now=session.hunt.save.tick;
-    if(session.vision!=='trace')return;
+    const {trail}=session.hunt.tech,trace=session.vision==='trace';
+    if(!trace&&!(trail&&session.vision!=='bare'))return;
     const {prints}=session.steps,eye=this.visibility.camera.position,far=vision.prints.drawM;
     for(let i=0;i<prints.length;i++){
       const t=prints[i],left=printLeft(now-t.tick,wet,session.steps.keep);
-      if(left<=.03)continue;
+      const mine=!!trail&&!!t.id&&t.id in trail.marks;
+      if(left<=.03||!trace&&!mine)continue;
       const p=chart.position(t);
       if(p.distanceToSquared(eye)>far*far||!this.visibility.sphereVisible(p.x,p.y,p.z,.6))continue;
       const a=chart.yaw(t,t.heading),s=i%2?.3:-.3,k=(t.hunter?1.6:1.3)*(.6+.4*left);
-      const color=this.tint.setHex(t.hunter?0xff7a12:0x1fd06a).multiplyScalar(.25+.75*left).getHex();
+      const color=this.tint.setHex(mine?0x9dff3a:t.hunter?0xff7a12:0x1fd06a).multiplyScalar(.25+.75*left).getHex();
       // The scent links the steps, faint and low.
       this.part(this.marks,this.tint.setHex(color).multiplyScalar(.45).getHex(),p.x,p.y+.1,p.z,.05*k,1,.62,-a);
       // A pad and two toes: the print points where the animal went.
@@ -332,12 +336,23 @@ export class ExoHabitat{
     const pose:LivePose={scars:foe?.scars,stride:g.stride,walk:body.walk,crouch,seed:entity.seed,pitch:body.head,gape:body.gape,stir:body.stir,warn:body.warn};
     const x=p.x,y=p.y,z=p.z,hip=y+b.hip*scale-crouch,known=this.known.get(niche),card=id?known:undefined;
     const reach=session?.vision==='relief'||session?.vision==='living'?vision.weakPointM.relief:vision.weakPointM.plain;
-    if(card&&this.visibility.camera.position.distanceToSquared(p)<reach*reach)this.weakPoint(card,entity,p,dx,dz,scale,hip,time,b);
+    const hung=id&&session?.hunt.tech.hung?.id===id?session.hunt.tech.hung:undefined;
+    if(card&&!hung&&this.visibility.camera.position.distanceToSquared(p)<reach*reach)this.weakPoint(card,entity,p,dx,dz,scale,hip,time,b);
     const {tint}=dress(l,entity.seed,hurt),o=this.object,heat=this.living.film?hurt?0xffffff:this.warm(this.cardOf(niche),0xffd84a):undefined;
     o.position.set(x,y,z);o.rotation.set(0,-a-body.yaw,-body.roll,'YXZ');o.scale.set(scale*me.girth,scale,scale*(mode==='charge'?1.05:1));o.updateMatrix();
     stance(o.matrix,body,b);
+    if(hung)this.hang(chart.position(hung.at),p,Math.min(1,(now-hung.from)/9),b.long*scale,plan.feet,time);
     this.living.add(l,lod,o.matrix,tint,pose,me.mark,scale,heat,this.living.film==='living'?hurt?0xffffff:livingTone(mode??(activity==='flee'?'flee':undefined),age<MATURITY||analyseExoAnimal(this.regionOf!,entity)?.protection!=='worthy'):undefined);
     if(lod<2)this.part(this.shadow,0x08131d,x,y+.08,z,b.wide*1.8*scale,1,b.long*1.4*scale,-a);
+  }
+  /** Caught by the wire: the hind legs go up, the head hangs down and the whole body swings. */
+  private hang(peg:T.Vector3,p:T.Vector3,age:number,long:number,feet:number[][],time:number){
+    const k=age*age*(3-2*age),o=this.object,sway=.09*Math.sin(time*1.7)*k,foot=Math.max(0,...feet.map(q=>q[1]))*.58,biped=feet.length===2&&foot>0,hind=new T.Vector3(0,.04*long,foot*long);
+    o.rotation.x=-(biped?2.5:1.42)*k+.07*Math.sin(time*5.1)*k;o.rotation.z+=sway;o.rotation.y+=.3*Math.sin(time*.7)*k;
+    const from=p.clone().add(hind.clone().applyEuler(new T.Euler(0,o.rotation.y,0,'YXZ')));
+    hind.applyEuler(o.rotation);
+    this.hoist.set(peg.x+sway*2,peg.y+techTuning.noose.liftM+long*.95,peg.z).lerp(from,1-k);
+    o.position.copy(this.hoist).sub(hind);o.updateMatrix();
   }
   /** Small lives that nobody hunts: what crosses the sky, what runs between the roots. */
   private ambient(chart:ExoChart,time:number){

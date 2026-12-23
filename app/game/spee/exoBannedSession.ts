@@ -17,6 +17,8 @@ const {meet, end} = bannedTuning;
 function browserStore(): Store | null { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; } }
 export type BannedScene = {foe: BannedFoe; tick: number};
 const EYE = 1.7;
+/** Reading, healing or marking the ground is not a trick. */
+const FAIR = new Set<string>(['map', 'shard', 'beacon', 'flayer', 'sampler']);
 
 /** The banished hunter of this world, on foot. */
 export class ExoBannedSession {
@@ -98,7 +100,7 @@ export class ExoBannedSession {
     const near = now.events.some(v => v.type === 'burst' && v.kind === 'shock' && rangeTo(v.at, s.at, radius).distance < 14);
     const {harm, cues} = stepBanned(s, seconds, {...reads, dodging: now.dodging, veiled: now.veiled, still: e.motion < .05, holding: now.holding, weapon: blow?.struck ? undefined : blow?.weapon, reachM: blow?.reachM ?? 0, arc: blow?.arc ?? 0, damage: blow?.damage ?? 0,
       parried: now.events.some(v => v.type === 'parried' && v.id === 'banni'), stunned: near,
-      unfair: blow?.weapon === 'plasma' || now.events.some(v => v.type === 'cloak' && v.on || v.type === 'tech' && v.state === 'used' && v.kind !== 'map' || v.type === 'gadget' && v.state === 'thrown')});
+      unfair: blow?.weapon === 'plasma' || now.events.some(v => v.type === 'cloak' && v.on || v.type === 'tech' && v.state === 'used' && !FAIR.has(v.kind) || v.type === 'gadget' && v.state === 'thrown')});
     this.harm.push(...harm); this.cues.push(...cues); if (this.cues.length > 48) this.cues.splice(0, this.cues.length - 48);
     let turn: WildTurn | null = null; const {name} = who;
     for (const c of cues) switch (c.type) {

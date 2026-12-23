@@ -17,8 +17,8 @@ const planted = (s, kind, metres, age = 0) => {
 };
 const far = s => { s.log.exo.ship = {...travel(s.log.exo, Math.PI, 90, radius), heading: 0}; return s; };
 
-test('dix appareils, un chiffre chacun, et aucun dans la sauvegarde', () => {
-  assert.equal(TECHS.length, 10); assert.equal(new Set(TECHS).size, 10);
+test('vingt appareils sur deux pages, un chiffre chacun, et aucun dans la sauvegarde', () => {
+  assert.equal(TECHS.length, 20); assert.equal(new Set(TECHS).size, 20); assert.equal(data.pages.length, 2);
   for (const kind of TECHS) for (const text of [techOf(kind).name, techOf(kind).note, techOf(kind).source]) assert.ok(text.length > 3);
   const s = scene(), before = copy(s), turn = use(s, 'mine');
   assert.deepEqual(copy(s), before, 'entrées intactes');
@@ -125,5 +125,5 @@ test('la bombe : refusée près de la navette, des petits et des habitants ; ell
 test('le bracelet se lit en entier : réserve, charge et comptes', () => {
   const s = scene(); s.hunt.save.charge = 5;
   const r = readTech(s.hunt.tech, s.log.exo, radius, 0, 5, tuning.clock.hz);
-  assert.equal(r.devices.length, 10); assert.equal(r.devices.find(d => d.kind === 'drone').ready, false); assert.equal(r.devices.find(d => d.kind === 'mine').ready, true);
+  assert.equal(r.devices.length, 20); assert.equal(r.devices.find(d => d.kind === 'drone').ready, false); assert.equal(r.devices.find(d => d.kind === 'mine').ready, true);
 });

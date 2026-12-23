@@ -29,7 +29,7 @@ import {campTuning} from './exoCamp';
 import {ExoGearSession,type GearAction} from './exoGearSession';
 import {ArsenalSession,type ArmSlot} from './exoArsenal';
 import {HunterSession} from './exoHunter';
-import {TECHS,techTuning,type TechKind} from './exoTech';
+import {PAGE,TECHS,techTuning,type TechKind} from './exoTech';
 import type {ExoHuntEvent} from './exoHunt';
 import {rangeTo} from './exoTerrain';
 import type {SpaceLog} from './space';
@@ -264,7 +264,9 @@ export class Expedition {
   /** The lid of the wrist computer: the world goes on while the hunter reads it. */
   private wrist={open:false,pick:0,last:null as TechKind|null};
   /** Fingers on the wrist: a digit chooses at once, a pad walks the list then confirms. */
-  gauntlet=(kind?:TechKind|null)=>{
+  gauntlet=(kind?:TechKind|'page'|null)=>{
+    // The other face of the lid; the finger stays on the same row.
+    if(kind==='page'){this.wrist.pick=(this.wrist.pick+PAGE)%TECHS.length;this.sound.toggled(true);this.refresh();return;}
     this.wrist.open=false;
     if(kind){this.wrist.pick=TECHS.indexOf(kind);this.wrist.last=kind;this.hunter(`tech:${kind}`);}
     this.sound.toggled(!!kind);this.refresh();
