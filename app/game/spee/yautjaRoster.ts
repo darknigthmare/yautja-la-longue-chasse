@@ -5,10 +5,11 @@ import type {Suit} from './yautjaArmour';
 import type {Build, SkinLook} from './yautjaBody';
 import type {Crown, Jaws, LockLook} from './yautjaHead';
 import type {MaskId} from './yautjaMasks';
+import type {CareKit} from './yautjaMedicompModels';
 import type {VeilKind} from './yautjaVeil';
 
 /** The hunters of the films, whole: hide, face, locks, mask and gear, on the joints every view of the game already moves. */
-export type HunterLook = {id: string; name: string; text: string; source: string; height: number; build: Build; skin: SkinLook; crown: Crown; jaws: Jaws; locks: LockLook; eyes: string; /** The light of the eyes when the veil turns. */ stare?: string; /** The way light goes around this one. */ veil?: VeilKind; chipped?: boolean; mask?: MaskId; suit: Suit};
+export type HunterLook = {id: string; name: string; text: string; source: string; height: number; build: Build; skin: SkinLook; crown: Crown; jaws: Jaws; locks: LockLook; eyes: string; /** The light of the eyes when the veil turns. */ stare?: string; /** What closes the wounds of this one; the kit of the first hunter otherwise. */ care?: CareKit; /** The way light goes around this one. */ veil?: VeilKind; chipped?: boolean; mask?: MaskId; suit: Suit};
 export const HUNTERS = list as unknown as readonly HunterLook[];
 export const FIRST_HUNTER = HUNTERS[0].id;
 /** Original faces, dressed after a hunter of the list, with a mask only when they wear one. */

@@ -164,7 +164,7 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
   const clear=()=>{if(!e.onFoot&&e.phase!=='landed')e.altitude=Math.max(e.altitude,citySky(makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries).cityAt(e)));};
   clear();
   const input=Math.min(1,Math.hypot(c.right,c.forward));
-  const top=e.onFoot?(c.sprint?7.4:3.85):(c.sprint?3:1)*Math.min(45000,32+.56*e.altitude),{ride}=c;
+  const top=e.onFoot?(c.sprint?7.4:3.85)*(c.stride??1):(c.sprint?3:1)*Math.min(45000,32+.56*e.altitude),{ride}=c;
   e.motion=ride&&e.onFoot?clamp(ride.pace,0,reins.topMps):input*top;
   if(!e.motion)return;
   f.warning='';

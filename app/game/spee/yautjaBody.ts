@@ -149,14 +149,22 @@ export const sheen = (metal: string, edge: number) => `#include <emissivemap_fra
         {float rim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);vec3 sky=getHemisphereLightIrradiance(hemisphereLights[0],normal)*RECIPROCAL_PI;
         totalEmissiveRadiance+=sky*(diffuseColor.rgb*(${metal})+(.04+diffuseColor.rgb*.6)*rim*${edge.toFixed(2)});}
         #endif`;
+/** Middle of each wound in the space of its limb: left arm, right arm, left leg, right leg, flank. The outside of a limb is where a blow lands. */
+export const WOUNDS: {joint: string; at: XYZ; out: XYZ}[] = [
+  {joint: 'shoulder-1', at: [-.05, -.2, -.066], out: [-.55, 0, -.84]}, {joint: 'shoulder1', at: [.05, -.2, -.066], out: [.55, 0, -.84]},
+  {joint: 'hip-1', at: [-.055, -.24, -.075], out: [-.5, 0, -.87]}, {joint: 'hip1', at: [.055, -.24, -.075], out: [.5, 0, -.87]}, {joint: 'scout', at: [-.105, .27, -.092], out: [-.5, 0, -.87]}];
+/** x: how much it bleeds, y: how marked the scar is. One array for each hunter, read by the skin at every frame. */
+export const hurtOf = (m: T.Material) => m.userData.hurt as T.Vector2[];
 /** Living hide: pale in front, dark behind, spotted, scaled; the net lies on it in relief. */
 export function skinMaterial(look: SkinLook) {
   const m = new T.MeshStandardMaterial({roughness: .62, metalness: 0}), color = (c: string) => ({value: new T.Color(c)});
   const own = {sPale: color(look.pale), sMid: color(look.mid), sDark: {value: color(look.dark).value.lerp(color(look.mid).value, .42)}, sSpot: color(look.spot), sNet: color(look.net), sFlush: color(look.flush ?? look.mid), sHot: {value: look.flush ? 1 : 0}, sPattern: {value: look.pattern}, sScale: {value: look.scale}, sWet: {value: look.wet}, sMesh: {value: look.bare ? 0 : 1}};
+  const hurt = WOUNDS.map(() => new T.Vector2()), offset = [3, 3, 0, 0, 3], own2 = {sHurt: {value: hurt}, sHurtAt: {value: WOUNDS.map((w, i) => new T.Vector3(w.at[0], w.at[1] + offset[i], w.at[2]))}, sHurtOut: {value: WOUNDS.map(w => new T.Vector3(...w.out))}};
+  m.userData.hurt = hurt;
   m.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, own);
+    Object.assign(shader.uniforms, own, own2);
     shader.vertexShader = 'attribute vec3 limb,wear;varying vec3 sAt,sWear,sPos;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nsAt=limb;sWear=wear;sPos=position;');
-    shader.fragmentShader = `varying vec3 sAt,sWear,sPos;uniform vec3 sPale,sMid,sDark,sSpot,sNet,sFlush;uniform float sHot, sPattern,sScale,sWet,sMesh;float sHigh,sRope;${noise}\n` + shader.fragmentShader
+    shader.fragmentShader = `varying vec3 sAt,sWear,sPos;uniform vec3 sPale,sMid,sDark,sSpot,sNet,sFlush;uniform float sHot, sPattern,sScale,sWet,sMesh;uniform vec2 sHurt[5];uniform vec3 sHurtAt[5],sHurtOut[5];float sHigh,sRope,sBlood;${noise}\n` + shader.fragmentShader
       .replace('#include <color_fragment>', `{
         vec3 p=sPos;float wide=max(length(fwidth(p)),1e-5),fine=1.-smoothstep(.0011,.0032,wide);
         float big=sNoise(p*7.)*.6+sNoise(p*17.)*.4,tone=sWear.x+(big-.5)*1.05;
@@ -178,9 +186,20 @@ export function skinMaterial(look: SkinLook) {
         vec2 round_=sqrt(max(vec2(0.),1.-pow(off/half_,vec2(2.))));sHigh+=sRope*max(round_.x,round_.y)*.0022;
         float shade=1.-.35*(1.-smoothstep(half_,half_*2.6,min(off.x,off.y)))*net;
         diffuseColor.rgb=mix(tint*shade,sNet,sRope);
+        // Three claw strokes, and the blood that runs from them, bright as it was in the leaves.
+        sBlood=0.;
+        for(int i=0;i<5;i++){vec3 d=sAt-sHurtAt[i];if(sHurt[i].x+sHurt[i].y<.01||abs(d.y)>.36||dot(d,d)>.14||(i<4&&sPos.x*sHurtAt[i].x<0.))continue;
+          vec3 o=normalize(sHurtOut[i]);if(dot(d,o)<-.075)continue;float u=dot(d,vec3(-o.z,0.,o.x)),cut=0.;
+          for(int j=-1;j<2;j++){float l=u-float(j)*.021-d.y*.38+.004*sin(d.y*90.+float(j)*2.);cut=max(cut,(1.-smoothstep(.0022,.0062,abs(l)))*(1.-smoothstep(.036-.008*float(j*j),.05,abs(d.y))));}
+          float open=sHurt[i].x,lane=sNoise(vec3(u*75.,d.y*5.,float(i)*7.)),wet=sNoise(p*46.);
+          float run=smoothstep(.52,.63,lane)*smoothstep(-.33*open,-.04,d.y)*(1.-smoothstep(.0,.03,d.y))*(1.-smoothstep(.02,.044,abs(u+d.y*.05)));
+          float pool=smoothstep(.45,.62,wet+.55*(1.-smoothstep(.015,.06,length(vec2(u,d.y*.8)))))*(1.-smoothstep(.045,.07,length(vec2(u,d.y*.7))));
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.27,.2),cut*sHurt[i].y*.75);sHigh+=cut*(sHurt[i].y*.0014-open*.002);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.05,.09,.01),cut*open*.8);sBlood=max(sBlood,open*max(max(run,pool),cut*.55));}
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.66,.0),sBlood*.94);
       }`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(.72,.34,sWet),.85,sRope);roughnessFactor=mix(roughnessFactor,.25,sWear.z);')
-      .replace('#include <emissivemap_fragment>', sheen('.3', 1))
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(.72,.34,sWet),.85,sRope);roughnessFactor=mix(roughnessFactor,.25,sWear.z);roughnessFactor=mix(roughnessFactor,.12,sBlood);')
+      .replace('#include <emissivemap_fragment>', sheen('.3', 1) + '\ntotalEmissiveRadiance+=vec3(.12,.7,.0)*sBlood*.42;')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {vec3 vx=dFdx(-vViewPosition),vy=dFdy(-vViewPosition);vec3 r1=cross(vy,normal),r2=cross(normal,vx);float det=dot(vx,r1);
          vec2 dh=vec2(dFdx(sHigh),dFdy(sHigh));vec3 g=sign(det)*(dh.x*r1+dh.y*r2);normal=normalize(abs(det)*normal-g);}`);

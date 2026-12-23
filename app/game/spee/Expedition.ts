@@ -1672,7 +1672,7 @@ export class Expedition {
             if(from&&s.space?.exo){this.camps.hold(s.space,from,missionJD(s));this.wild.hold(s.space,from);this.titans.hold(s.space,from);this.mounts.hold(s.space,from);this.hounds.hold(s.space,from);this.missions.hold(s.space,from);const world=exoWorldOf(s.space);if(world&&s.space.exo.onFoot&&!s.space.exo.underground)holdLandmarks(world,s.space.exo,from);}
             if(flown&&(flown.lat!==s.space!.exo!.lat||flown.lon!==s.space!.exo!.lon))this.leaps.halt();
             if(s.space){this.duelStep(s.space,1/60);this.findStep(s.space,1/60);}
-            this.hunting.waterproof=hunterLook(this.hunters.id).veil==='ember';this.hunting.rites=this.rites;this.hunting.gear=this.gear.effects;this.hunting.kit=this.arsenal.kit;
+            this.hunting.waterproof=hunterLook(this.hunters.id).veil==='ember';this.hunting.kitOfCare=hunterLook(this.hunters.id).care??'field';this.hunting.rites=this.rites;this.hunting.gear=this.gear.effects;this.hunting.kit=this.arsenal.kit;
             if(wild&&s.space?.exo){
               for(const foe of [this.wild,this.titans,this.cities,this.banned,this.mounts,this.reserve])this.hunting.suffer(foe.takeHarm());
               const {range}=this.hunting.kit.ranged,log=s.space;

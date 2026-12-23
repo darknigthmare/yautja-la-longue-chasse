@@ -1,3 +1,4 @@
+import {bodyTuning, careWord, ExoBodySession, slotName, type CareKind} from './exoBody';
 import type {MissionScene} from './exoMissionSession';
 import type {LeapCue, LeapScene} from './exoLeapSession';
 import type {MountScene} from './exoMountSession';
@@ -110,6 +111,10 @@ export class ExoHuntSession {
   crowd = false;
   /** Set by the expedition: the rites, the bench and the trophies worn. */
   rites?: ExoRitesSession;
+  /** The body, limb by limb. */
+  readonly body: ExoBodySession;
+  /** Set by the expedition: what this hunter closes a wound with. */
+  kitOfCare: CareKind = 'field';
   /** The hunter walks in a river. */
   wading = false;
   private harm: {id: string; damage: number}[] = [];
@@ -150,6 +155,7 @@ export class ExoHuntSession {
   private locked = false;
 
   constructor(private readonly store: Store | null = browserStore()) {
+    this.body = new ExoBodySession(store);
     let raw: string | null = null;
     try { raw = store?.getItem(EXO_HUNT_KEY) ?? null; } catch { this.unsaved = true; }
     const slot = readExoHuntState(raw);
@@ -201,6 +207,8 @@ export class ExoHuntSession {
   controls(c: Controls, log: SpaceLog): Controls {
     this.last = {forward: c.forward, right: c.right};
     if (!log.exo?.onFoot) return c;
+    // An open leg shortens every step, the leap aside included.
+    if (this.body.effects.pace < 1) c = {...c, stride: this.body.effects.pace};
     // The weight of the heavy cut carries the body into it, up to arm's length.
     const swing = this.hunt.blade;
     if (swing && steps(swing.arm, this.kit) && swing.phase !== 'recovery') return {...c, forward: (this.sight?.distance ?? 9) > tuning.heavy.stepUntilM ? 1 : 0, right: 0, sprint: true};
@@ -239,6 +247,7 @@ export class ExoHuntSession {
   /** Returns the log to adopt. Same object when nothing changed. */
   step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram' | 'hound'>): SpaceLog {
     this.time += seconds;
+    if (this.body.step(seconds)) this.say('Une entaille s’est refermée', 'good');
     if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
     if (this.jam > .3) {
       if (this.veil || this.vision !== 'bare') this.say('Champ brisé · Voile et visions coupés', 'warn');
@@ -256,7 +265,7 @@ export class ExoHuntSession {
     if (this.wading && this.veil && !this.waterproof) { this.veil = false; this.say('L’eau coupe le voile', 'warn'); this.events.push({type: 'presence', state: 'short', tick: this.hunt.save.tick}); }
     const said = this.presence.step(seconds, {onFoot: !!world && !!log.exo?.onFoot, broken: (log.exo?.motion ?? 0) > .05 || !!this.action || holding || perched || !!leap?.high || !!mount?.saddle || !!this.hunt.blade || !!this.hunt.guard || !!this.hunt.healUntil || this.hunt.save.tick < this.hunt.dodgeUntil});
     if (said) { this.cry = said; if (said.shows) this.veil = false; this.events.push({type: 'presence', state: said.id as 'roar', tick: this.hunt.save.tick}); }
-    const input = {jd, breath: this.breath * (this.presence.faceless ? presenceTuning.bareBreath : 1), maskOn: !this.presence.faceless, taunt: this.cry, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
+    const input = {jd, body: this.body.effects, breath: this.breath * this.body.effects.breath * (this.presence.faceless ? presenceTuning.bareBreath : 1), maskOn: !this.presence.faceless, taunt: this.cry, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
       wind: world && exoWind(world, jd), gear: this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival, omens: this.rites?.omens(log, this.hunt), awe: this.rites?.awe, insight: this.rites?.insight, ...leap, ...mount};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
@@ -343,7 +352,9 @@ export class ExoHuntSession {
       case 'fetched': this.say('Projectile repris'); break;
       case 'sensed': if (event.hunter) this.say((event.by ? 'Faucon' : 'Capteur') + ' · Un prédateur entre dans le champ', 'warn'); break;
       case 'core': this.say('Carotte analysée · Un soin composé', 'good'); break;
-      case 'healed': this.say('Blessures refermées', 'good'); break;
+      case 'hurt': { const w = this.body.hurt(event.id, event.damage, this.hunt.save.tick); if (w) this.say(slotName(w.slot) + ' · ' + bodyTuning.severity[w.severity], 'warn'); break; }
+      case 'healStart': this.hands.free(); break;
+      case 'healed': this.body.mend(); this.say('Plaies pincées', 'good'); break;
       case 'taking': this.notice = null; break;
       case 'healCancel': this.say('Soin interrompu', 'warn'); break;
       case 'interrupted': this.say('Prélèvement interrompu', 'warn'); break;
@@ -355,7 +366,7 @@ export class ExoHuntSession {
       case 'found': if (event.fear > 4) this.say(event.hunter ? 'Un prédateur vient lire le corps' : 'La harde a trouvé le corps · La peur gagne'); break;
       case 'trophy': this.say('Trophée prélevé · Honneur +' + event.trophy.value, 'good'); break;
       case 'defeat':
-        this.veil = false; this.vision = 'bare';
+        this.veil = false; this.vision = 'bare'; this.body.mend();
         this.say('Blessure grave · Ramené à la navette. Trophées conservés.', 'warn');
         break;
     }
@@ -376,7 +387,7 @@ export class ExoHuntSession {
   /** The ship looks after a hunter who kept a word: dressings and wounds, never honour. */
   refit(text: string) {
     this.hunt = {...this.hunt, save: {...this.hunt.save, kits: tuning.hunter.kits, health: tuning.hunter.health}};
-    this.say(text, 'good');
+    this.body.mend(); this.say(text, 'good');
   }
   /** Someone tracked by a beast neither rests nor talks. */
   hunted(log: SpaceLog) { return readExoSight(this.hunt, log).threats.length > 0; }
@@ -385,10 +396,11 @@ export class ExoHuntSession {
   /** `kits` that a halt would still add count as a reason to stop. */
   whole(kits: number) {
     const {save} = this.hunt, full = this.rested;
-    return save.health >= full.health && save.stamina >= full.stamina && save.charge >= full.charge && (!kits || save.kits >= tuning.hunter.kits);
+    return save.health >= full.health && save.stamina >= full.stamina && save.charge >= full.charge && !this.body.effects.open && (!kits || save.kits >= tuning.hunter.kits);
   }
   /** A watch by a fire. Honour never changes here. */
   rest(kits: number) {
+    this.body.mend();
     const {save} = this.hunt;
     this.hunt = {...this.hunt, save: {...save, ...this.rested, kits: Math.min(tuning.hunter.kits, save.kits + kits)}};
   }
@@ -425,6 +437,7 @@ export class ExoHuntSession {
   }
 
   persist() {
+    this.body.persist();
     if (this.locked || !this.store) return !this.locked;
     try {
       const current = this.store.getItem(EXO_HUNT_KEY);
@@ -459,7 +472,8 @@ export class ExoHuntSession {
       ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: save.honor,
       gesture: this.hunt.blade?.phase ?? (this.hunt.guard ? save.tick < this.hunt.guard.until ? 'guard' : 'open' : undefined) ?? (this.hunt.swell ? 'swell' : this.hunt.fired && save.tick - this.hunt.fired.tick < 14 ? 'shot' : undefined),
       presence: this.presence.readout(), veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
-      healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0,
+      wounds: this.body.register.wounds.map(w => ({slot: w.slot, name: slotName(w.slot), severity: w.severity})),
+      healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0, treatment: healUntil ? careWord(this.kitOfCare, 1 - (healUntil - save.tick) / tuning.hunter.healTicks) : null,
       trophy: target ? {value: target.value, progress: (taking?.ticks ?? 0) / tuning.trophy.holdTicks} : null,
       core: this.coreReady(log), warning: this.warning, load: (this.kit.caster.charge ?? 0) * (this.gear?.plasmaCharge ?? 1),
       caster: {name: this.kit.caster.name, left: Number.isFinite(stockLeft(this.hunt.stock, this.kit.caster)) ? stockLeft(this.hunt.stock, this.kit.caster) : null, swells: !!this.kit.caster.swell},

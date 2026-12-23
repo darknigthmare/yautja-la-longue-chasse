@@ -413,7 +413,9 @@ export class AudioScene {
       case 'freed': this.cue(this.surroundings, hunt.loose); break;
       case 'sensed': if (event.hunter) this.cue(this.feedback, hunt.ping); break;
       case 'trophy': case 'core': this.cue(this.feedback, hunt.trophy); break;
-      case 'healStart': case 'healed': this.cue(this.feedback, hunt.heal); break;
+      case 'healStart': this.cue(this.feedback, maskSound.on); break;
+      case 'needle': this.cue(this.feedback, hunt.heal); break;
+      case 'healed': this.cue(this.movement, roarSound); this.cue(this.feedback, handSound.draw); break;
       case 'defeat': this.cue(this.alert, hunt.defeat); break;
       case 'presence': this.cue(event.state === 'off' || event.state === 'on' ? this.feedback : this.movement, event.state === 'roar' ? roarSound : event.state === 'laugh' ? laughSound : event.state === 'blades' ? handSound.draw : event.state === 'short' ? shortSound : maskSound[event.state]); break;
       case 'cloak': this.cue(this.feedback, status(event.on)); break;

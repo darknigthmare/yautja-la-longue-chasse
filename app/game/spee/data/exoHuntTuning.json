@@ -6,7 +6,7 @@
   },
   "hunter": {
     "health": 100, "rescueHealth": 55, "stamina": 100, "staminaPerSecond": 21,
-    "restTicks": 13, "kits": 3, "initialKits": 2, "heal": 44, "healTicks": 68,
+    "restTicks": 13, "kits": 3, "initialKits": 2, "heal": 60, "healTicks": 212,
     "dodgeCost": 26, "dodgeTicks": 14, "dodgeCooldown": 35
   },
   "mask": {

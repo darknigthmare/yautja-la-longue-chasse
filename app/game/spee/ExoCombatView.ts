@@ -1,3 +1,4 @@
+import {bodyTuning} from './exoBody';
 import {swingTicks} from './exoHunt';
 import * as T from 'three';
 import tuning from './data/exoHuntTuning.json';
@@ -264,7 +265,7 @@ export class ExoCombatView {
       if (event.type === 'parried') { this.ring = 1; this.jolt = Math.max(this.jolt, .5); this.burst(hand, 30, 0xffe2a4, 6.5, .035); }
       if (event.type === 'stagger') this.jolt = Math.max(this.jolt, .6);
       if (event.type === 'scan') this.scan = 1;
-      if (event.type === 'hurt') { this.jolt = 1; this.cloth.strike(); if (this.body) veilOf(this.body).strike(); }
+      if (event.type === 'hurt') { this.jolt = 1; if (event.damage >= bodyTuning.wound.light && this.body) this.burst(this.body.position.clone().setY(this.body.position.y + 1.2), 18, 0x5fe000, 2.6, .05); this.cloth.strike(); if (this.body) veilOf(this.body).strike(); }
       if (event.type === 'charge') this.jolt = Math.max(this.jolt, .4);
       if (event.type === 'wound') {
         const at = places.get(event.id);
@@ -360,7 +361,7 @@ export class ExoCombatView {
     this.sweep(eye, side, axis, camera, first, thrust ? style : swing?.arm, swing?.phase, u, cut ? undefined : main.glow ? main.family === 'plasma' ? 0x7f9dff : main.style === 'lash' ? 0xb4ff70 : 0x9fe6ff : undefined);
     const home = hunt.spear?.home;
     this.fly(dt, hunt.spear ? view.spear : undefined, home === undefined ? undefined : {k: T.MathUtils.clamp((now - hunt.spear!.called!) / (home - hunt.spear!.called!), 0, 1), to: eye.clone().addScaledVector(side, .3).add(new T.Vector3(0, -.3, 0))});
-    const {tech} = hunt, care = hunt.healUntil ? 1 - (hunt.healUntil - now) / body.healTicks : 0;
+    const {tech} = hunt;
     this.read += (Number((!!scene.wrist || tech.map) && !busy && tech.shield === null) - this.read) * (1 - Math.exp(-dt * 11));
     this.hook += (Number(!!tech.line) - this.hook) * (1 - Math.exp(-dt * (tech.line ? 30 : 9)));
     this.fan += (Number(tech.shield !== null) - this.fan) * (1 - Math.exp(-dt * 13));
@@ -410,12 +411,6 @@ export class ExoCombatView {
       if (this.read > .01) { this.left.position.lerp(new T.Vector3(-.2 * narrow, -.2 - bob, -.52), this.read); this.left.quaternion.slerp(reading, this.read); }
       if (this.fan > .01) { const b = this.brace; this.left.position.lerp(new T.Vector3((-.02 + .06 * b) * narrow, -.6 + .16 * b - bob, -.72), this.fan); this.left.quaternion.slerp(warding, this.fan); }
       if (this.hook > .01) { this.left.position.lerp(new T.Vector3(-.2 * narrow, -.17 - bob, -.52), this.hook); this.left.quaternion.slerp(level, this.hook); }
-      // The knee is down: the left arm lies open, the right hand works on it.
-      if (care > 0) {
-        const press = Math.max(0, Math.sin((care - .3) / .5 * Math.PI)) * Number(care > .3 && care < .8);
-        this.left.position.set(-.12 * narrow, -.27, -.5); this.left.rotation.set(.5, -1.05, -.35);
-        this.right.position.set((.3 - .06 * press) * narrow, -.24 - .04 * press, -.36); this.right.rotation.set(.22 - .12 * press, .85, .35);
-      }
     } else {
       const arm = hunter.getObjectByName('shoulder1')!, elbow = hunter.getObjectByName('elbow1')!;
       const other = hunter.getObjectByName('shoulder-1')!, bend = hunter.getObjectByName('elbow-1')!, limbs = limbsOf(hunter), was = still(limbs);
@@ -450,14 +445,8 @@ export class ExoCombatView {
       if (this.read > .01) { other.rotation.set(lerp(other.rotation.x, .62, this.read), lerp(other.rotation.y, -.75, this.read), lerp(other.rotation.z, -.1, this.read)); bend.rotation.x = lerp(bend.rotation.x, 1.55, this.read); }
       if (this.fan > .01) { const b = this.brace; other.rotation.set(lerp(other.rotation.x, .8 + .35 * b, this.fan), lerp(other.rotation.y, -1.15, this.fan), lerp(other.rotation.z, -.2, this.fan)); bend.rotation.x = lerp(bend.rotation.x, 1.5, this.fan); if (b) hunter.children[0].rotation.x -= .12 * b; }
       if (this.hook > .01) { other.rotation.set(lerp(other.rotation.x, 1.5 + e.pitch, this.hook), lerp(other.rotation.y, -.1, this.hook), lerp(other.rotation.z, 0, this.hook)); bend.rotation.x = lerp(bend.rotation.x, .05, this.hook); }
-      if (care > 0) {
-        // One knee down, the wound held, the needle in the other hand.
-        const down = Math.min(1, care * 7, (1 - care) * 7), press = care > .3 && care < .8 ? Math.sin((care - .3) / .5 * Math.PI) : 0;
-        for (const s of [1, -1]) { const hip = hunter.getObjectByName('hip' + s), knee = hunter.getObjectByName('knee' + s); if (hip && knee) { hip.rotation.x = lerp(hip.rotation.x, s > 0 ? 1.42 : -.05, down); knee.rotation.x = lerp(knee.rotation.x, s > 0 ? -1.45 : -1.72, down); } }
-        hunter.position.y -= .5 * down; other.rotation.set(1.05 * down, .5 * down, -.2); bend.rotation.x = 1.25 * down; arm.rotation.set((1.1 + .1 * press) * down, -.45 * down, .1); elbow.rotation.x = (1.45 - .25 * press) * down;
-      }
       this.rites.far(hunter, craft.move, view.work, time, view.bulk);
-      if (hunt.taking || hunt.healUntil) { hunter.children[0].rotation.x -= .24; hunter.children[0].position.y -= .05; }
+      if (hunt.taking) { hunter.children[0].rotation.x -= .24; hunter.children[0].position.y -= .05; }
       if (now < hunt.dodgeUntil) hunter.children[0].rotation.x -= .34 * Math.sin(Math.PI * (1 - (hunt.dodgeUntil - now) / body.dodgeTicks));
       if (gun) this.launchers.grip(gun, hunter, e.pitch, pose && hands.idle!.slot === gun.slot ? r => idleWeapon(r, pose) : undefined, time);
       // The weapon follows the fist and keeps its own bearing, whatever the arm does.

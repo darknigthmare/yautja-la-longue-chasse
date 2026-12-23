@@ -1,6 +1,7 @@
 import rivals from './data/exoRivals.json';
 import type {RivalEdge} from './exoRivals';
 import tuning from './data/exoHuntTuning.json';
+import {bodyTuning, type BodyEffects} from './exoBody';
 import {leapTuning as leaping, plungeDamage} from './exoLeap';
 import {light as fireLight} from './data/exoCamp.json';
 import {localHabitats, MATURITY, SENSE_RANGE, type Habitat, type Resident, type ResidentControl} from './biosphere';
@@ -44,6 +45,8 @@ type BladePhase = 'startup' | 'active' | 'recovery';
 type Behaviour = 'circle' | 'tell' | 'charge' | 'recover' | 'flee' | 'lost' | 'held';
 /** action is an edge, harvest and cloak are held. Wind blows towards this bearing in radians. */
 export type ExoHuntInput = {
+  /** What open wounds leave of the hunter. Absent, the body is whole. */
+  body?: Pick<BodyEffects, 'reach' | 'open'>;
   /** Share of the usual breath that the climate gives back. */
   breath?: number;
   jd: number; action?: ExoHuntAction; harvest?: boolean; cloak?: boolean; maskOn?: boolean; wind?: number;
@@ -129,6 +132,8 @@ export type ExoHunt = {
   rival: string | null;
   taking: ExoTaking | null; actors: Record<string, ExoEncounter>; tracks: ExoTrack[];
 };
+const careTuning = bodyTuning.care;
+const clamping = (hunt: Pick<ExoHunt, 'healUntil'>, now: number) => now - hunt.healUntil + hunter.healTicks === Math.round(hunter.healTicks * careTuning.clampAt);
 type Reach = Pick<ArmProfile, 'range' | 'halfArcDeg' | 'damage'>;
 type Cue =
   /** `blow`: the reach of a weapon that is not the first one of its kind. */
@@ -148,7 +153,7 @@ type Cue =
   | {type: 'swell' | 'caught' | 'stuck' | 'fetched'; by: string}
   | {type: 'netted'; id: string; by: string}
   | {type: 'blast'; by: string; at: ExoPoint}
-  | {type: 'dodge' | 'healStart' | 'healed' | 'healCancel' | 'defeat' | 'core'}
+  | {type: 'dodge' | 'healStart' | 'needle' | 'healed' | 'healCancel' | 'defeat' | 'core'}
   | {type: 'cloak'; on: boolean}
   | {type: 'decoy'; on: boolean}
   /** Thrown, ready, or taken back by hand. */
@@ -383,7 +388,7 @@ function wounded(frame: Frame, weapon: ExoWeapon, profile: Blow, family: ExoWeap
   const riposte = weapon !== 'plasma' && !by && hunt.save.tick < hunt.riposteUntil;
   const run = weapon !== 'plasma' && !by ? frame.input.saddle?.impetus ?? 1 : 1;
   const learnt = !given?.cold && frame.input.insight?.includes(speciesKey({...frame.world, niche: target.card.niche})) ? ritesTuning.study.damage : 1;
-  const damage = Math.min(actor.hp, Math.round(Math.max(profile.damage, full * (profile.share ?? 0)) * (weak ? aim.weakFactor : 1) * (riposte ? parry.riposte : 1) * run * learnt));
+  const damage = Math.min(actor.hp, Math.round(Math.max(profile.damage, full * (profile.share ?? 0)) * (weak ? aim.weakFactor : 1) * (riposte ? parry.riposte : 1) * run * learnt * (by ? 1 : frame.input.body?.reach ?? 1)));
   if (riposte) hunt.riposteUntil = 0;
   actor.hp -= damage;
   actor.woundTick = hunt.save.tick;
@@ -1017,7 +1022,7 @@ function command(frame: Frame, action: ExoHuntAction) {
     return emit(frame, {type: 'swell', by: worn.id});
   }
   if (action === 'heal') {
-    if (!s.kits || s.health === hunter.health) return emit(frame, {type: 'refused', reason: !s.kits ? 'kits' : 'healthy'});
+    if (!s.kits || s.health === hunter.health && !input.body?.open) return emit(frame, {type: 'refused', reason: !s.kits ? 'kits' : 'healthy'});
     hunt.healUntil = s.tick + hunter.healTicks;
     reveal(frame);
     return emit(frame, {type: 'healStart'});
@@ -1126,12 +1131,15 @@ function support(frame: Frame, action: ExoHuntAction | null) {
   const s = hunt.save;
   if (hunt.healUntil) {
     if (frame.hurt || e.motion > 0) {
+      // Once the clamps hold, getting up costs nothing.
+      if (hunt.healUntil - s.tick > hunter.healTicks * (1 - careTuning.clampAt)) emit(frame, {type: 'healCancel'});
       hunt.healUntil = 0;
-      emit(frame, {type: 'healCancel'});
-    } else if (s.tick >= hunt.healUntil) {
-      s.health = Math.min(hunter.health, s.health + hunter.heal); s.kits--;
-      hunt.healUntil = 0;
-      emit(frame, {type: 'healed'});
+    } else {
+      const at = s.tick - hunt.healUntil + hunter.healTicks, first = Math.round(hunter.heal * careTuning.needleShare);
+      // The kit is spent when the needle goes in; the clamps give the rest, and hurt enough to be heard.
+      if (at === Math.round(hunter.healTicks * careTuning.needleAt)) { s.kits--; s.health = Math.min(hunter.health, s.health + first); emit(frame, {type: 'needle'}); }
+      if (clamping(hunt, s.tick)) { s.health = Math.min(hunter.health, s.health + hunter.heal - first); emit(frame, {type: 'healed'}); }
+      if (s.tick >= hunt.healUntil) hunt.healUntil = 0;
     }
   }
   if (hunt.taking || input.harvest) {
@@ -1178,6 +1186,7 @@ function tick(frame: Frame) {
   }
   const cry = frame.dared ? undefined : input.taunt; frame.dared = true;
   if (cry) { frame.noise = Math.max(frame.noise, cry.noise); if (cry.shows) reveal(frame); }
+  if (hunt.healUntil && clamping(hunt, now)) frame.noise = Math.max(frame.noise, careTuning.cryM);
   for (const target of frame.targets) {
     if (cry) answer(frame, target, cry.dare);
     // Held at arm's length, it no longer escapes the last blow.

@@ -55,6 +55,9 @@ const {outputFiles} = await build({
     export {HungRope} from './exoRope';
     export {riteMove} from './ExoRiteHands';
     export * from './exoPresence';
+    export * from './exoBody';
+    export {careMoment, careSteps} from './yautjaMedicomp';
+    export {HUNTERS} from './yautjaRoster';
     export {gestureAt, gestures} from './yautjaPresence';
     export {stepLength} from './yautjaGait';
     export {landmarkShape} from './ExoLandmarkView';

@@ -864,6 +864,22 @@ const scenes={
     await key('m');await pause(2600);assert.equal((await g.hud()).huntBare,undefined);
     await g.context.close();
   },
+  /** Wounds on the hide, then each way of closing them, seen from the front. */
+  async soins(){
+    const scars={leftArm:0,rightArm:0,leftLeg:0,rightLeg:0,torso:0};
+    for(const [n,[hunter,slot,shots]] of [['jungle','leftLeg',[[24,'liquide'],[46,'seringue'],[70,'pince-et-cri']]],['city','torso',[[22,'solvant'],[42,'gel'],[70,'aiguille']]],['cleaner','rightArm',[[46,'agrafes']]],['plains','rightLeg',[[46,'cauterisation']]],['exile','leftLeg',[[30,'feuille-machee'],[68,'feuille-posee']]]].entries()){
+      const g=await open('soins-'+hunter),{page,key,pause}=g;page.setDefaultTimeout(90000);
+      await page.evaluate(([h,b])=>{localStorage.setItem('spee.exo.hunter',h);localStorage.setItem('spee.exo.body',b);},[JSON.stringify({version:1,hunter}),JSON.stringify({version:1,wounds:[{slot,severity:2,age:9}],scars})]);
+      await g.start({...home,third:true,animals:[],hunt:{kits:2,health:40}});await pause(1200);assert.equal((await page.locator('[data-hunt-wounds]').first().getAttribute('data-hunt-wounds')),slot);
+      if(!n)await g.shot('280-blesse');
+      await key('h');
+      for(const [k,name] of shots){await page.waitForFunction(k=>parseInt((document.querySelector('[data-hunt-treatment]')?.textContent??'').match(/(\d+) %/)?.[1]??'0')>=k,k,{timeout:60000,polling:20});await g.shot(28+String(1+n)+'-'+hunter+'-'+name);}
+      await page.waitForFunction(()=>!document.querySelector('[data-hunt-treatment]')&&!document.querySelector('[data-hunt-wounds]'),null,{timeout:60000});
+      const h=await g.hud();assert.equal(Number(h.huntKits),1);assert.equal(Number(h.huntHealth),100);
+      if(!n){await pause(1500);await g.shot('281-jungle-releve');}
+      await g.context.close();
+    }
+  },
   async depouille(){
     const g=await open('depouille'),{page,key,pause}=g;page.setDefaultTimeout(90000);
     await g.start({...home,third:true,animals:[stalker(9)],hunt:{kits:3},surveyed:['stalker']});
