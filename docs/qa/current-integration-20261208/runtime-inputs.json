@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9912,
-  "bytes": 3688712399,
+  "files": 9917,
+  "bytes": 3688758720,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -2320,8 +2320,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 787352,
-      "sha256": "14fb9cae141707f7394627cd559924190b9ec25ec39509382772fb75537f7d69"
+      "bytes": 786689,
+      "sha256": "2ae7a83c65a7a602288a32a4766f7f35af3dd45ebb2e17cace134af9017c4126"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -3220,8 +3220,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1327192,
-      "sha256": "38c0f27176459a17795c5136015fd1c00fdb99a62e7380ee2a52f9d643ec2de3"
+      "bytes": 1332222,
+      "sha256": "ab9f820112ac7b22ce8c7cea9f711f03d163063de7ebc76c329d57436157688e"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -4499,6 +4499,11 @@
       "sha256": "1cd1d3a7d993e41dd19dffad6765cffaa93f4886687e183b0cd0e1a6ac070f7a"
     },
     {
+      "path": "app/game/QueenContractActionV1.tsx",
+      "bytes": 4893,
+      "sha256": "8005bb07ffec25cf6c66cb6f32ae74f089351939ca14c4eaa109867da2de1ccf"
+    },
+    {
       "path": "app/game/QueenDescentActionHandoffV1.tsx",
       "bytes": 1651,
       "sha256": "d5aa5cd538c55eb66d71b43494da13aeb6cd06f8751b34d25565a5579c4fefe9"
@@ -4525,8 +4530,8 @@
     },
     {
       "path": "app/game/QueenHuntPanelV163.tsx",
-      "bytes": 5291,
-      "sha256": "189db470cac80a8f89e1fcba9f7f2cf81af51ab7bcf43a7a898a970e118b285a"
+      "bytes": 5734,
+      "sha256": "8cb10ae409b8fafa377f31028e0328c3290589e75f3c9ac57006123d6c70e700"
     },
     {
       "path": "app/game/RecentFaunaReferencesV85.tsx",
@@ -7724,6 +7729,11 @@
       "sha256": "5375e61b346032e9a82a31f1dbb0956d09a5158b733f6e2b84a47dbc879aa791"
     },
     {
+      "path": "app/game/data/queenContractV1.json",
+      "bytes": 10747,
+      "sha256": "fe7c58a2bafc1d97696e174aaaac3b088a2c537807223884b0d51989231a565b"
+    },
+    {
       "path": "app/game/data/queenDescentActionV1.json",
       "bytes": 10246,
       "sha256": "1c1dca854a4c499ea4034c6d82e0de454e40ecbc2924c0ff51e324c50a4612a0"
@@ -8697,6 +8707,11 @@
       "path": "app/game/huntPlanetaryFaunaSpriteV4.ts",
       "bytes": 5123,
       "sha256": "309689447a9af6e6d3339b6f9595a02c1f7f980d731a0967cce5938cc620d10e"
+    },
+    {
+      "path": "app/game/huntRootedBossArtV1.ts",
+      "bytes": 2512,
+      "sha256": "93f044372cded3977fa2668ada56e1b2719ddb6cc71d07caf8563f0f00ccec65"
     },
     {
       "path": "app/game/huntScoutRenderingV1.ts",
@@ -16875,8 +16890,8 @@
     },
     {
       "path": "app/game/systems/honorSourcesV169.ts",
-      "bytes": 13036,
-      "sha256": "c0c58fa12a71dc71377327e4b58868ec909d2accf59ed8bf1856020d60e31dbf"
+      "bytes": 14490,
+      "sha256": "71d8e76327586b93bfd9ff19fc42a17c64476ce133bc45001e98ad222382ec5f"
     },
     {
       "path": "app/game/systems/honorTribunalV147.ts",
@@ -17005,8 +17020,8 @@
     },
     {
       "path": "app/game/systems/huntCustomLevelV1.ts",
-      "bytes": 61152,
-      "sha256": "c0eb734345a6767824b4e97d5d6ef8507f629dfd0bdf73a34ee63fad8dc101a4"
+      "bytes": 62129,
+      "sha256": "c1da6c92e97bf24bfe1d79a39b169bf80a384d01d2a09f3ef78ffce4527857c6"
     },
     {
       "path": "app/game/systems/huntCustomRuntimeV1.ts",
@@ -17122,6 +17137,11 @@
       "path": "app/game/systems/huntRitualPresentationV270.ts",
       "bytes": 28247,
       "sha256": "2546939ce56934f4cf0fd1f5f058f17ff8b2dbda58859fe96417b4e430f1eea1"
+    },
+    {
+      "path": "app/game/systems/huntRootedBossV1.ts",
+      "bytes": 9531,
+      "sha256": "bdd057af65f168815c2e459a6a0c6faba14baa79b1b10900bb2409c262ad72bd"
     },
     {
       "path": "app/game/systems/huntScoutTargetV4.ts",
@@ -18594,19 +18614,24 @@
       "sha256": "b10d427f039182ab174c4ea11713202cd901cb6e7a5a369a2632ba81d856f47f"
     },
     {
+      "path": "app/game/systems/queenContractV1.ts",
+      "bytes": 12808,
+      "sha256": "7d4677e80d96f21100d635d7b754ab893bc6e2998db7c2f52b0d341ba131a111"
+    },
+    {
       "path": "app/game/systems/queenDescent.ts",
       "bytes": 6664,
       "sha256": "1e40cbee0c0eff39910e2624418f1ce62fcd5c48ec7710e208557be0581750c4"
     },
     {
       "path": "app/game/systems/queenDescentActionV1.ts",
-      "bytes": 36108,
-      "sha256": "59f076905ed95590129cbd890341efb834ffc45963b60b6e637ee62c8a7bb738"
+      "bytes": 36974,
+      "sha256": "5460efac7eb72d180c8d0e23121a7733861074f2c9bfe0e091b9de3b89f27ec4"
     },
     {
       "path": "app/game/systems/queenHuntV163.ts",
-      "bytes": 19708,
-      "sha256": "881e953042b5b96414db952d02dfc1833760f27a49bbbffc8f9d5c6e7d6986e0"
+      "bytes": 17665,
+      "sha256": "acf6a30132f12a83f533bf7bd353bbe56cf32164d1c7f92ca83acc9643188378"
     },
     {
       "path": "app/game/systems/rankRiteDossierV168.ts",
@@ -43845,8 +43870,8 @@
     },
     {
       "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
-      "bytes": 43033,
-      "sha256": "fd5a79c58c81367a661cefd85b39bf503ab382ad50410038bbe78ce02d6583a1"
+      "bytes": 42956,
+      "sha256": "73150581af549cee3a47f8f30ffcbbeaa8023141c23242ef6c2d8ae6bb79461d"
     },
     {
       "path": "scripts/qa-hunt-mechanics-browser-v112.mjs",
@@ -46495,8 +46520,8 @@
     },
     {
       "path": "tests/game-client-ship-flow.test.mjs",
-      "bytes": 120627,
-      "sha256": "9bb769c2974ad20e64298051731d8a256ed412ccfaf0fa90d01dfc99a884d164"
+      "bytes": 120538,
+      "sha256": "2018a7004845ee7307002e79d549f1b0f8863faa3cc2a4566cfb9652589c4642"
     },
     {
       "path": "tests/game-client-solo-v70-integration.test.mjs",
@@ -48280,8 +48305,8 @@
     },
     {
       "path": "tests/mimicry-campaign-write-v276.test.mjs",
-      "bytes": 18431,
-      "sha256": "7b03183a279179122afc5e2cec872ba44e3871e039d04275ea547de732b1a8ff"
+      "bytes": 18363,
+      "sha256": "9a41166a1403f7717cdd1ed79c4539cc1de82373634e730b046ecc6cf2522819"
     },
     {
       "path": "tests/mimicry-captured-goals-v275.test.mjs",
