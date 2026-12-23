@@ -1,5 +1,6 @@
 import {ExoEventView} from './ExoEventView';
 import {ExoWrathView} from './ExoWrathView';
+import {Slim} from './Slim';
 import {ExoMissionView,kneel} from './ExoMissionView';
 import type {TitanView} from './ExoTitanView';
 import {climbPose,layAgainst} from './ExoClimb';
@@ -92,6 +93,7 @@ export class ExoView{
   private readonly missions=new ExoMissionView();
   private readonly events=new ExoEventView();
   private readonly wrath=new ExoWrathView();
+  private readonly slim=new Slim();
   /** How far the hunter bows over one of their own. */
   private bow=0;
   private readonly cities=new CityView();
@@ -177,6 +179,17 @@ export class ExoView{
     }
     line.needsUpdate=true;
     this.aim.material.color.setHex(e.alert>5?0xffae5f:0x72ffeb);
+  }
+
+  /** Compiles the surface ahead of the first picture, under the state of a real one. */
+  warm(){
+    if(this.warmed)return;
+    const {renderer}=this.world,{toneMapping}=renderer,shadows=renderer.shadowMap.enabled;
+    this.warmed=true;
+    try{
+      renderer.toneMapping=T.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+      this.air.adopt(this.scene,shadowed);renderer.compile(this.scene,this.camera);
+    }finally{renderer.toneMapping=toneMapping;renderer.shadowMap.enabled=shadows;}
   }
 
   render(s:SpeeState,dt:number,hunt?:HuntScene){
@@ -385,6 +398,7 @@ export class ExoView{
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
       air.adopt(this.scene,shadowed);
       if(!this.warmed){this.warmed=true;renderer.compile(this.scene,c);}
+      this.slim.update(c,size.y*renderer.getPixelRatio(),[this.hunter,this.craft,this.banned.root,this.life.mounts.root,this.life.hounds.root,this.camps.root,this.missions.root,this.tech.root,this.gadgets.root,this.combat.root]);
       renderer.clearDepth();
       renderer.render(this.scene,c);
       if(!at)air.veil(renderer,c);

@@ -1,4 +1,4 @@
-.hound{position:absolute;left:24px;bottom:236px;width:218px;display:grid;gap:5px;padding:9px 12px;border-left:2px solid var(--hound,#d6a86a);background:linear-gradient(90deg,rgba(8,12,12,.72),rgba(8,12,12,.18));color:#f1ead9;font-size:12px;pointer-events:auto}
+.hound{position:absolute;left:24px;bottom:236px;width:218px;display:grid;gap:5px;padding:9px 12px;border-left:2px solid var(--hound,#d6a86a);background:linear-gradient(90deg,rgba(8,12,12,.86),rgba(8,12,12,.6));color:#f1ead9;font-size:12px;pointer-events:auto}
 .hound[data-down]{--hound:#ff7656}
 .hound[data-state=bay]{--hound:#ffcf5c}
 .hound header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
