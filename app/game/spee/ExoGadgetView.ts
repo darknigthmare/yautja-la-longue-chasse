@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {forged} from './ExoMatter';
 import tuning from './data/exoHuntTuning.json';
 import {Panels} from './Panels';
 import {gadgetReady, gadgetTuning, type Gadget, type GadgetMark} from './exoGadgets';
@@ -18,25 +19,7 @@ export function plate(p: Panels, tone: number, r: number, y: number, h: number, 
 }
 
 /** Rubbed metal: each vertex a little darker or lighter, the same way every time. */
-export function worn(root: T.Object3D, depth: number) {
-  root.traverse(o => {
-    if (!(o instanceof T.Mesh) || !(o.material instanceof T.MeshStandardMaterial)) return;
-    o.material.onBeforeCompile = shader => {
-      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRub;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRub=position;');
-      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 vRub;
-        float rubHash(vec3 p){ return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.5453); }
-        float rubNoise(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
-          return mix(mix(mix(rubHash(i),rubHash(i+vec3(1,0,0)),f.x),mix(rubHash(i+vec3(0,1,0)),rubHash(i+vec3(1,1,0)),f.x),f.y),
-            mix(mix(rubHash(i+vec3(0,0,1)),rubHash(i+vec3(1,0,1)),f.x),mix(rubHash(i+vec3(0,1,1)),rubHash(i+vec3(1,1,1)),f.x),f.y),f.z); }`)
-        .replace('#include <color_fragment>', `#include <color_fragment>
-        float rub=rubNoise(vRub*34.)*.5+rubNoise(vRub*95.)*.32+rubNoise(vRub*260.)*.18;
-        diffuseColor.rgb*=mix(1.,.42+1.16*rub,${depth.toFixed(2)});`);
-    };
-    o.material.customProgramCacheKey = () => 'gadget-rub-' + depth;
-  });
-  return root;
-}
+export const worn = forged;
 
 /** Octagonal brass plate with its raised, pierced disc, over a crown of dark toothed steel. */
 function snareModel() {

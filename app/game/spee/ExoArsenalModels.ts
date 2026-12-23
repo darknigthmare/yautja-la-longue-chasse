@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {Panels} from './Panels';
-import {worn} from './ExoGadgetView';
+import {forged, softBox, softRod} from './ExoMatter';
 
 /** Weapons of the hunter. `u` runs from the grip towards the point (drawn towards -z), `v` upwards, `w` sideways.
  * The cutting edge faces down unless both sides cut. Metres, at the size of a hunter. */
@@ -39,6 +39,10 @@ function eased(pts: readonly UV[], steps = 4): UV[] {
 }
 
 export class Smith extends Panels {
+  /** Sharp boxes come out with softened edges. */
+  override add(shape: T.BufferGeometry, color: number, x: number, y: number, z: number, lit = false) {
+    super.add(!lit && shape instanceof T.BoxGeometry ? softBox(shape) : shape, color, x, y, z, lit);
+  }
   /** Flat steel cut to an outline, ground along its edges: the bevel is brighter than the flat. */
   blade(outline: readonly UV[], o: {color?: number; edge?: number; thick?: number; bevel?: number; w?: number; holes?: readonly (readonly UV[])[]} = {}) {
     const {color = tone.steel, edge = tone.pale, thick = .012, bevel = .006, w = 0} = o;
@@ -84,7 +88,7 @@ export class Smith extends Panels {
   }
   tube(a: UVW, b: UVW, r0: number, r1: number, color: number, sides = 14, lit = false) {
     const p = new T.Vector3(...at([a[0], a[1]], a[2])), q = new T.Vector3(...at([b[0], b[1]], b[2])), span = q.clone().sub(p);
-    const geo = new T.CylinderGeometry(r1, r0, span.length(), sides);
+    const geo = lit ? new T.CylinderGeometry(r1, r0, span.length(), sides) : softRod(r1, r0, span.length(), sides);
     geo.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), span.normalize()));
     const m = p.add(q).multiplyScalar(.5);
     this.add(geo, color, m.x, m.y, m.z, lit);
@@ -129,31 +133,56 @@ export class Smith extends Panels {
   slit(u: number, v: number, w: number, long: number, turn = 0, color = tone.red, high = .009) {
     for (const s of [-1, 1]) this.add(new T.BoxGeometry(.005, high, long).rotateX(turn), color, s * w, v, -u, true);
   }
-  disc(u: number, v: number, r: number, half: number, color: number, sides = 28, r1 = r) { this.add(new T.CylinderGeometry(r1, r, half * 2, sides).rotateZ(Math.PI / 2), color, 0, v, -u); }
+  disc(u: number, v: number, r: number, half: number, color: number, sides = 28, r1 = r) { this.add(softRod(r1, r, half * 2, sides).rotateZ(Math.PI / 2), color, 0, v, -u); }
   /** Four-sided point with a fold on each face, as the telescopic spears end. */
-  point(u: number, way: number, long: number, wide: number, color: number, barbs = 0, barb = tone.bronze) {
+  point(u: number, way: number, long: number, wide: number, color: number, barbs = 0, barb = tone.bronze, v = 0, w = 0) {
     const rows = [[0, .42], [.3, 1], [.62, .55], [1, .02]] as const;
-    const ring = ([t, k]: readonly [number, number]) => Array.from({length: 8}, (_, i): [number, number, number] => { const a = i / 8 * TAU, r = wide * k * (i % 2 ? .52 : 1); return [Math.cos(a) * r, Math.sin(a) * r, -(u + way * t * long)]; });
+    const ring = ([t, k]: readonly [number, number]) => Array.from({length: 8}, (_, i): [number, number, number] => { const a = i / 8 * TAU, r = wide * k * (i % 2 ? .52 : 1); return [w + Math.cos(a) * r, v + Math.sin(a) * r, -(u + way * t * long)]; });
     this.loft(color, (way > 0 ? [...rows].reverse() : rows).map(ring));
-    for (let i = 0; i < barbs; i++) { const a = i / barbs * TAU, c = Math.cos(a), s = Math.sin(a); this.beam(barb, [c * wide * .7, s * wide * .7, -(u + way * long * .34)], [c * wide * 1.55, s * wide * 1.55, -(u - way * long * .08)], wide * .24); }
+    if (barbs) finned(this, u + way * long * .12, way, wide * .6, long * .55, barb, barbs, v, w);
   }
-  finish(name: string, rough = .36, metal = .34, wear = .55) { return worn(this.build(name, {roughness: rough, metalness: metal}), wear); }
+  /** Pours what was made here into another work, turned and moved as told. */
+  pour(into: Smith, how: T.Matrix4) { for (const child of this.build('part').children as T.Mesh[]) { into.add(child.geometry.applyMatrix4(how), 0, 0, 0, 0, (child.material as T.Material).type === 'MeshBasicMaterial'); (child.material as T.Material).dispose(); } }
+  finish(name: string, rough = .36, metal = .34, wear = .55) { return forged(this.build(name, {roughness: rough, metalness: metal}), wear); }
 }
 
 /* --- Spears --------------------------------------------------------------------------------------- */
+/** Collar where a stage comes out: flat fins lying back against the shaft. */
+function finned(s: Smith, u: number, way: number, r: number, long: number, color: number, n = 4, v = 0, w = 0) {
+  for (let i = 0; i < n; i++) {
+    const a = i / n * TAU + .4, c = Math.cos(a), d = Math.sin(a), at = (t: number, k: number): [number, number, number] => [w + c * r * k, v + d * r * k, -(u + way * t * long)];
+    const side = (t: number, k: number, w: number): [number, number, number] => { const [x, y, z] = at(t, k); return [x - d * w, y + c * w, z]; };
+    const rows = [[1, .55, .001], [.55, .92, .5], [.1, 1.2, .44], [-.24, 1.42, .02]] as const;
+    s.loft(color, (way > 0 ? rows : [...rows].reverse()).map(([t, k, w]) => [side(t, k + .22, 0), side(t, k, r * w), side(t, k - .34, 0), side(t, k, -r * w)]));
+  }
+}
 function bronzeSpear(s: Smith) {
-  // Sleeve like bark, with its lit window and a pale leather band; three stages come out of each end.
-  s.rod(-.34, .34, .031, tone.leather, .031, 9);
-  for (let i = 0; i < 18; i++) { const a = i * 2.399, u = -.31 + (i * .618 % 1) * .6; s.horn([[u, Math.sin(a) * .032, Math.cos(a) * .032], [u + .06, Math.sin(a + .2) * .035, Math.cos(a + .2) * .035], [u + .13, Math.sin(a + .1) * .031, Math.cos(a + .1) * .031]], [.002, .006, .002], i % 3 ? tone.bronze : tone.leather, 5); }
-  s.wrap([-.07, 0, 0], [.09, 0, 0], .034, tone.hide, 5);
-  s.disc(.22, 0, .001, .001, tone.black);
-  for (const w of [-1, 1]) { s.box(tone.black, w * .027, 0, -.22, .012, .04, .1); for (let i = 0; i < 3; i++) s.box(tone.red, w * .034, .001, -.188 - i * .032, .003, .02, .012, true); s.box(tone.bronze, w * .03, .023, -.22, .012, .006, .11); s.box(tone.bronze, w * .03, -.023, -.22, .012, .006, .11); }
+  // A thick sleeve of bark, a window of glyphs at one end, a scaly skin in the middle. Fluted stages come out of it.
+  s.rod(-.34, .34, .034, tone.leather, .034, 18);
+  for (let i = 0; i < 60; i++) {
+    const a = i * 1.0472 + (i % 7) * .31, u = -.33 + (i * .618 % 1) * .54, r = .034 + .003 * (i % 3), twist = .25 * Math.sin(i * 1.7);
+    if (u > -.18 && u < .1 || u > .08 && Math.abs(Math.cos(a)) > .5) continue; // Clear of the skin and of the window.
+    s.horn([0, .33, .7, 1].map((t): UVW => [u + t * (.08 + .05 * (i % 2)), Math.sin(a + twist * t) * r, Math.cos(a + twist * t) * r]), [.002, .0085, .0065, .002], [tone.leather, 0x6e4636, tone.leather, tone.bronze][i % 4], 6);
+  }
+  // Skin cut in tongues, with its scales.
+  s.rod(-.085, .1, .0385, 0xb9b28a, .0385, 20); s.ring(-.09, .038, .0055, tone.leather);
+  for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; s.horn([[.09, Math.sin(a) * .037, Math.cos(a) * .037], [.115, Math.sin(a) * .038, Math.cos(a) * .038], [.142, Math.sin(a + .15) * .036, Math.cos(a + .15) * .036]], [.013, .0105, .004], 0xb9b28a, 7, .7); }
+  for (let j = 0; j < 9; j++) for (let i = 0; i < 12; i++) { const a = (i + (j % 2) * .5) / 12 * TAU, u = -.075 + j * .0195; s.add(new T.SphereGeometry(1, 6, 4).scale(.0092, .0026, .0088).rotateZ(a - Math.PI / 2), i * j % 5 ? 0xb9b28a : tone.bone, Math.cos(a) * .0385, Math.sin(a) * .0385, -u); }
+  for (const w of [-1, 1]) {
+    s.box(tone.black, w * .03, 0, -.235, .014, .036, .115); for (const v of [-.022, .022]) s.box(tone.bronze, w * .034, v, -.235, .012, .007, .132);
+    for (let i = 0; i < 4; i++) s.box(tone.bronze, w * .035, 0, -.18 - i * .0375, .011, .04, .006);
+    for (let i = 0; i < 3; i++) for (const [du, dv, turn] of [[0, .006, 0], [.007, -.006, .9]]) s.add(new T.BoxGeometry(.003, .003, .012).rotateX(turn), tone.red, w * .0378, dv, -(.199 + i * .0375 + du), true);
+  }
   for (const way of [1, -1]) {
     const reach = way > 0 ? 1 : .72;
-    for (const [from, to, r] of [[.34, .62, .019], [.62, .9, .014], [.9, 1.12, .009]]) s.rod(way * from * (from > .34 ? reach : 1), way * to * reach, r, tone.copper, r * .92, 8);
-    for (const [u, r] of [[.62, .026], [.9, .02]]) s.point(way * (u * reach - .05), way, .12, r, tone.bronze, 4, tone.copper);
-    s.point(way * 1.1 * reach, way, .16, .024, tone.bronze, 4, tone.copper);
-    s.ring(way * .34, .031, .007, tone.bronze);
+    for (const [from, to, r] of [[.33, .62, .0205], [.6, .9, .0145], [.88, 1.12, .009]]) {
+      const a = way * from * (from > .34 ? reach : 1), b = way * to * reach;
+      s.rod(a, b, r * .84, 0x6e4636, r * .8, 10); for (let i = 0; i < 6; i++) { const t = i / 6 * TAU; s.tube([a, Math.sin(t) * r * .74, Math.cos(t) * r * .74], [b, Math.sin(t) * r * .7, Math.cos(t) * r * .7], r * .3, r * .28, tone.copper, 6); }
+    }
+    for (const [u, r] of [[.62, .021], [.9, .0155]]) finned(s, way * u * reach, way, r, .1, tone.bronze);
+    finned(s, way * .35, way, .03, .1, tone.bronze, 6);
+    s.point(way * 1.1 * reach, way, .17, .021, tone.bronze); finned(s, way * 1.14 * reach, way, .0135, .08, tone.copper);
+    s.ring(way * .335, .034, .007, tone.leather);
   }
 }
 function silverSpear(s: Smith) {
@@ -173,18 +202,22 @@ function quarterStaff(s: Smith) {
 const exileTip: UV[] = [[0, .016], [.06, .03], [.12, .022], [.2, .03], [.29, .03], [.38, .012], [.44, -.022], [.37, -.02], [.28, -.024], [.18, -.03], [.1, -.012], [.05, -.02], [0, -.016]];
 function exileSpear(s: Smith) {
   s.rod(-1.02, .95, .0135, tone.black);
-  s.wrap([-.13, 0, 0], [.13, 0, 0], .026, tone.bone, 12, .023);
-  for (const c of [-.2, .2]) {
-    s.rod(c - .035, c + .035, .025, tone.dark, .025, 8);
-    for (const v of [-1, 1]) s.horn([[c - .07, v * .016, 0], [c, v * .042, 0], [c + .08, v * .018, 0]], [.004, .012, .002], tone.black, 7, .7);
-    s.slit(c, 0, .026, .02, 0, tone.red, .012);
+  // Carved ochre shaft held between two slanted cuffs.
+  s.rod(-.135, .135, .0245, 0x9c6f35, .0235, 18);
+  for (let i = 0; i < 15; i++) { const a = i * 1.3 + (i % 4) * .5, u = -.105 + (i * .618 % 1) * .21, r = .0245; s.horn([[u - .012, Math.sin(a) * r, Math.cos(a) * r], [u, Math.sin(a + .5) * r, Math.cos(a + .5) * r], [u + .014, Math.sin(a + .1) * r, Math.cos(a + .1) * r]], [.0009, .0016, .0008], tone.wrap, 4); }
+  for (const c of [-1, 1]) {
+    for (let i = 0; i < 3; i++) s.add(new T.TorusGeometry(.0255 - i * .0008, .006, 6, 20).rotateX(.42), i % 2 ? tone.black : tone.dark, 0, 0, -c * (.128 + i * .011));
+    // Clustered housing with its red window, two shoulders of black horn, and lugs.
+    const m = c * .215;
+    s.rod(m - .045, m + .045, .0265, tone.dark, .024, 8); for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .78; s.tube([m - .05, Math.sin(a) * .024, Math.cos(a) * .024], [m + .05, Math.sin(a) * .024, Math.cos(a) * .024], .006, .005, tone.black, 7); }
+    for (const v of [-1, 1]) { s.horn([[m - c * .075, v * .016, 0], [m - c * .02, v * .043, 0], [m + c * .05, v * .04, 0], [m + c * .115, v * .017, 0]], [.004, .0135, .009, .001], tone.black, 8, .7); s.horn([[m - c * .05, v * .03, .008], [m, v * .05, .008], [m + c * .045, v * .047, .006]], [.002, .005, .001], tone.steel, 6); }
+    s.slit(m, 0, .0268, .04, 0, tone.red, .007);
   }
-  for (const u of [.42, .62, .8, -.45, -.68]) { s.rod(u - .04, u + .04, .018, tone.dark, .014, 8); s.horn([[u - .05, .01, 0], [u + .01, .026, .004], [u + .06, .012, 0]], [.003, .007, .001], tone.steel, 6); s.horn([[u - .03, -.01, 0], [u + .02, -.024, -.004], [u + .07, -.01, 0]], [.003, .006, .001], tone.steel, 6); }
-  s.blade(scaled(exileTip, 1, .93), {color: tone.dark, thick: .016});
-  // Foot with three claws.
-  s.rod(-1.08, -1.0, .02, tone.dark, .024, 8);
-  for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + .5, c = Math.cos(a), n = Math.sin(a); s.horn([[-1.02, n * .02, c * .02], [-1.09, n * .05, c * .05], [-1.19, n * .028, c * .028]], [.012, .011, .001], tone.black, 7); }
-  s.point(-1.06, -1, .12, .014, tone.dark);
+  for (const u of [.4, .56, .72, .86, -.42, -.58, -.76]) { s.rod(u - .03, u + .03, .0185, tone.dark, .0145, 8); s.ring(u - .032, .0165, .003, tone.steel); for (const v of [-1, 1]) s.horn([[u - .03, v * .01, 0], [u + .012, v * .026, v * .004], [u + .055, v * .013, 0]], [.003, .0065, .001], tone.steel, 6, .7); }
+  s.blade(scaled(exileTip, 1, .93), {color: tone.dark, thick: .017}); s.horn([[.9, .012, 0], [.97, .036, 0], [1.05, .05, 0]], [.01, .008, .001], tone.black, 7, .6);
+  // Foot: a barbed spade.
+  s.rod(-1.06, -.98, .022, tone.dark, .017, 8); for (const v of [-1, 1]) s.horn([[-1.05, v * .012, 0], [-1.05, v * .042, 0], [-.965, v * .058, 0]], [.012, .01, .001], tone.black, 7, .6);
+  s.blade([[-1.04, .02], [-1.09, .034], [-1.19, 0], [-1.09, -.034], [-1.04, -.02]], {color: tone.dark, edge: tone.silver, thick: .022, bevel: .013});
 }
 const leafTip: UV[] = [[0, .012], [.05, .03], [.13, .043], [.2, .034], [.27, .02], [.36, 0], [.25, -.026], [.15, -.034], [.06, -.024], [0, -.012]];
 function darkSpear(s: Smith) {
@@ -542,8 +575,13 @@ export function wristModel(id: string): T.Group {
     for (const w of [-1, 1]) { s.horn([[0, 0, w * .026], [.17, .012, w * .034], [.36, -.024, w * .032], [.52, -.11, w * .022]], [.017, .019, .013, .001], tone.bone, 10, .7); s.wrap([0, 0, w * .026], [.05, .003, w * .027], .02, tone.leather, 3); }
   } else if (id === 'needle') {
     for (const w of [-1, 1]) {
-      s.horn([[0, 0, w * .03], [.3, .004, w * .034], [.6, .0, w * .026]], [.0095, .0075, .0008], tone.steel, 8);
-      for (let i = 0; i < 17; i++) { const t = i / 17, a = i * .9, r = .0125 * (1 - t * .75), u = .02 + t * .5, w0 = w * (.03 + .004 * Math.sin(t * Math.PI)); s.horn([[u, Math.sin(a) * r, w0 + Math.cos(a) * r], [u + .022, Math.sin(a + .9) * r * 1.2, w0 + Math.cos(a + .9) * r * 1.2], [u + .045, Math.sin(a + 1.8) * r * .9, w0 + Math.cos(a + 1.8) * r * .9]], [.001, .0042 * (1 - t * .5), .001], tone.pale, 5); }
+      const n = 11, place = (k: number) => k * .6 - .06 * k * k, side = (k: number) => w * (.03 - .004 * k);
+      for (let i = 0; i < n; i++) {
+        const k = i / n, next = (i + 1.25) / n, r = .0125 * (1 - k * .78), u = place(k), end = i === n - 1 ? .56 : place(next), slant = i % 2 ? .007 : -.007, v = -.02 * k * k;
+        // Each segment widens towards its slanted lip, then lets the next one out.
+        const ring = (at: number, h: number, lean: number): [number, number, number][] => Array.from({length: 8}, (_, q) => { const a = q / 8 * TAU, y = Math.sin(a) * h; return [side(k) + Math.cos(a) * h * .52, v + y, -(at + lean * y / h)]; });
+        s.loft(i % 3 === 1 ? tone.steel : tone.silver, [ring(end, i === n - 1 ? .0004 : r * .62, 0), ring(u + .012, r * .92, slant), ring(u + .004, r * 1.12, slant), ring(u, r * .8, slant)]);
+      }
     }
   } else if (id === 'scimitar') {
     // One blade as long as a leg, with a spike under the wrist and a hollow near its root.

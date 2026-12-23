@@ -58,13 +58,22 @@ const jungle: Gun = {high: .15, arm(s) { scales(s, tone.bronze, -.09, .09, 5, .0
   for (const w of sides) { for (let i = 0; i < 3; i++) box(s, i === 1 ? tone.leather : tone.copper, -.005, .012 - i * .014, w * .046, .17 - i * .02, .009, .008); box(s, tone.dark, .16, .004, w * .035, .1, .006, .004); }
   hull(s, tone.dark, [[-.09, -.016, .03, .014], [.1, -.014, .028, .012]], 5);
 }};
+const leafPlate: UV[] = [[-.062, 0], [-.044, .02], [-.01, .029], [.026, .02], [.062, 0], [.026, -.02], [-.01, -.029], [-.044, -.02]];
 const city: Gun = {high: .17, arm: jointed(tone.dark, tone.bronze, .17), gun(s) {
-  hull(s, tone.dark, [[-.14, .02, .026, .022], [-.1, .024, .05, .042], [.04, .026, .054, .046], [.11, .018, .044, .034]], 2.6);
-  for (const w of sides) s.add(new T.SphereGeometry(1, 16, 9).scale(.027, .03, .115).rotateX(.05), tone.bronze, w * .024, .054, .02);
-  s.horn([[-.11, .05, 0], [0, .083, 0], [.1, .05, 0]], [.004, .012, .003], tone.steel, 8);
-  hull(s, tone.dark, [[.09, .012, .04, .03], [.2, .008, .042, .032]], 8); mouth(s, .21, .008, .044, .034, tone.silver, 8);
-  s.add(new T.TorusGeometry(.017, .0045, 7, 18).rotateY(.3), tone.silver, .062, .016, -.2);
-  for (const w of sides) for (let i = 0; i < 4; i++) box(s, tone.black, -.05 + i * .032, .008, w * .051, .008, .03, .006);
+  hull(s, tone.dark, [[-.13, .018, .04, .024], [-.1, .02, .06, .034], [.07, .018, .062, .032], [.1, .014, .052, .026]], 5);
+  // Leaves lie flat, tip forward, each over the next, on both slopes; a spine of paler ones covers the seam.
+  const leaf = (u: number, v: number, w: number, k: number, roll: number, rise: number, color: number, edge: number) => {
+    const one = new T.Group(), part = new Smith(); part.blade(scaled(leafPlate, k, 0, 0, k), {color, edge, thick: .008, bevel: .006}); part.horn([[-.05 * k, 0, .004], [0, 0, .0065], [.055 * k, 0, .003]], [.001, .0024, .0006], edge, 5);
+    one.rotation.set(rise, 0, roll + PI / 2, 'ZXY'); one.position.set(w, v, -u); one.updateMatrix(); part.pour(s, one.matrix);
+  };
+  for (let i = 0; i < 4; i++) for (const w of sides) leaf(-.085 + i * .046, .05 - i * .003, w * .036, 1.12, w * -.42, .1, i % 2 ? tone.bronze : 0x6e4636, tone.copper);
+  for (let i = 0; i < 3; i++) leaf(-.07 + i * .052, .068 - i * .004, 0, .82 - i * .05, 0, .12, tone.dark, tone.silver);
+  for (const w of sides) { box(s, tone.black, -.01, .012, w * .0605, .15, .005, .005); for (let i = 0; i < 6; i++) box(s, tone.copper, -.075 + i * .028, -.004, w * .061, .012, .014, .005); }
+  // Flat snout, a sill under it, the wide mouth in its pale frame, and the ring at its side.
+  hull(s, tone.dark, [[.08, .006, .04, .021], [.215, .002, .044, .019]], 8); for (let i = 0; i < 3; i++) box(s, tone.black, .12 + i * .026, .025, 0, .012, .004, .062); box(s, tone.black, .15, .003, 0, .13, .006, .09);
+  const lip = (r: number, u: number, color: number) => { const a: UV[] = [[-.05, -.022], [-.034, .02], [.034, .02], [.05, -.022]]; for (let i = 0; i < 4; i++) { const [w0, v0] = a[i], [w1, v1] = a[(i + 1) % 4]; s.tube([u, v0 + .002, w0], [u, v1 + .002, w1], r, r, color, 8); } }; lip(.0055, .22, tone.pale);
+  hull(s, tone.black, [[.2, .001, .036, .017], [.219, .001, .038, .018]], 6);
+  s.add(new T.TorusGeometry(.0165, .0045, 8, 24).rotateY(.25), tone.pale, .067, .014, -.212); s.add(new T.TorusGeometry(.0165, .003, 6, 20).rotateY(.25), tone.dark, .067, .014, -.2);
 }};
 /** The long gun of the temple: hub behind, ribbed belly, slanted fins, sloping snout. */
 const templeGun = (o: {long?: number; body?: number; plate?: number; fins?: number; teeth?: number; slits?: boolean}) => (s: Smith) => {
@@ -80,19 +89,39 @@ const storm: Gun = {high: .24, arm: jointed(tone.steel, tone.dark, .24), gun(s) 
   // A shell of long feathers over a cluster of barrels.
   hull(s, tone.dark, [[-.12, .03, .03, .024], [-.05, .034, .058, .05], [.08, .026, .05, .04], [.14, .016, .036, .026]], 2.4);
   for (let i = 0; i < 7; i++) { const w = (i - 3) * .017, k = 1 - Math.abs(i - 3) * .13; s.horn([[.13, .04 * k + .005, w], [0, .092 * k, w * 1.15], [-.12, .07 * k, w * 1.2], [-.185, .024, w * 1.1]], [.003, .013, .013, .002], i % 2 ? tone.steel : tone.bronze, 7, .8); }
-  for (const [w, v, l] of [[0, .026, .27], [-.024, .004, .22], [.024, .004, .22], [0, -.012, .19]]) { s.tube([.1, v, w], [l, v, w], .015, .012, tone.steel, 12); s.tube([l - .008, v, w], [l + .002, v, w], .009, .009, tone.black, 10); s.point(l - .02, 1, .05, .0045, tone.pale); }
+  for (const [w, v, l] of [[0, .026, .27], [-.024, .004, .22], [.024, .004, .22], [0, -.012, .19]]) { s.tube([.1, v, w], [l, v, w], .015, .012, tone.steel, 12); s.tube([l - .008, v, w], [l + .002, v, w], .009, .009, tone.black, 10); s.point(l - .02, 1, .05, .0045, tone.pale, 0, 0, v, w); }
   hub(s, -.01, .012, .026, .058, tone.bronze);
 }};
 const rail: Gun = {high: .24, arm: jointed(tone.dark, tone.steel, .24), gun(s) {
   templeGun({long: .4, fins: 3, teeth: 14})(s);
-  for (const v of [.028, -.008]) { hull(s, tone.dark, [[.2, v, .02, .01], [.6, v * .9, .013, .007]], 5); s.point(.58, 1, .06, .01, tone.pale); }
+  for (const v of [.028, -.008]) { hull(s, tone.dark, [[.2, v, .02, .01], [.6, v * .9, .013, .007]], 5); s.point(.58, 1, .06, .01, tone.pale, 0, 0, v * .9); }
   for (let i = 0; i < 5; i++) { s.add(new T.TorusGeometry(.024, .005, 6, 18), tone.copper, 0, .01, -(.34 + i * .055)); } s.tube([.3, .01, 0], [.585, .01, 0], .004, .004, tone.ice, 8, true);
 }};
-const twin: Gun = {high: .2, arm(s) { s.tube([-.02, .01, 0], [-.07, .1, 0], .022, .018, tone.steel, 10); s.tube([-.07, .1, 0], [0, .2, 0], .018, .015, tone.bronze, 10); s.disc(-.07, .1, .025, .026, tone.dark, 18); s.blade([[-.12, -.012], [-.06, .03], [.05, .032], [.1, .012], [.06, -.014], [-.06, -.016]], {color: tone.dark, thick: .07, bevel: .012}); }, gun(s) {
-  hull(s, tone.steel, [[-.06, .01, .03, .03], [0, .016, .04, .038], [.1, .016, .036, .03], [.19, .01, .03, .026]], 3.2);
-  hull(s, tone.dark, [[.16, .008, .027, .024], [.33, .004, .024, .02], [.35, 0, .018, .013]], 4); hull(s, tone.black, [[.34, .001, .012, .009], [.353, 0, .012, .008]], 4);
-  for (let i = 0; i < 6; i++) s.add(new T.BoxGeometry(.056, .01, .012).rotateX(-.5), i % 2 ? tone.bronze : tone.steel, 0, .03 - i * .001, -(.18 + i * .025));
-  hub(s, -.045, .014, .055, .036, tone.steel, 16, tone.dark); hull(s, tone.redwood, [[.02, .045, .018, .01], [.14, .036, .022, .008]], 3); s.blade([[-.02, .06], [.02, .1], [.03, .055]], {color: tone.dark, thick: .016});
+/** Plates, inlays and slots shared by the jointed gun and the pistol drawn from it. `g` lifts the whole. */
+function jointedGun(s: Smith, g: number, inlay: number, end = .37) {
+  hull(s, tone.steel, [[-.02, g + .012, .03, .034], [.03, g + .016, .039, .038], [.12, g + .014, .038, .032], [.19, g + .008, .03, .026]], 3.4);
+  for (const w of sides) {
+    // Sunken tray with its glyphs, on each flank.
+    s.blade([[.03, g - .012], [.022, g + .008], [.034, g + .018], [.128, g + .016], [.142, g + .002], [.128, g - .014]], {color: tone.dark, edge: tone.silver, thick: .006, bevel: .0035, w: w * .0385});
+    for (let i = 0; i < 5; i++) { box(s, tone.silver, .05 + i * .016, g + .002, w * .042, .003, .013 - (i % 2) * .004, .003); if (i % 2) box(s, tone.silver, .056 + i * .016, g - .003, w * .042, .008, .003, .003); }
+    // The body closes on the barrel in a chevron.
+    s.tube([.165, g + .03, w * .022], [.2, g + .004, w * .031], .0045, .0045, tone.dark, 7); s.tube([.165, g - .018, w * .022], [.2, g + .004, w * .031], .0045, .0045, tone.dark, 7);
+  }
+  s.horn([[-.0, g + .044, 0], [.05, g + .056, 0], [.12, g + .046, 0], [.17, g + .03, 0]], [.01, .017, .017, .006], inlay, 10, 1.5);
+  hull(s, tone.dark, [[.17, g + .004, .025, .024], [end - .05, g, .025, .021], [end - .01, g - .006, .019, .014], [end, g - .008, .013, .009]], 4.4); hull(s, tone.black, [[end - .01, g - .007, .009, .006], [end + .003, g - .008, .009, .006]], 4);
+  // Cage over the muzzle, cut by three slanted slots.
+  hull(s, inlay, [[.225, g + .004, .0285, .026], [.3, g + .002, .0285, .0245], [.33, g - .001, .025, .02]], 4.6);
+  for (let i = 0; i < 3; i++) for (const w of sides) s.add(new T.BoxGeometry(.006, .034, .008).rotateX(-.55), tone.black, w * .0275, g + .006, -(.25 + i * .026)); for (let i = 0; i < 3; i++) s.add(new T.BoxGeometry(.046, .006, .008), tone.black, 0, g + .0265 - i * .001, -(.243 + i * .026));
+  for (let i = 0; i < 8; i++) box(s, tone.steel, .06 + i * .032, g - .024 + .0007 * i, 0, .018, .011, .03);
+}
+const twin: Gun = {high: .2, arm(s) {
+  // Broad shin with a red-brown inlay, thorn at its back, and a tilted shoe that hugs the shoulder.
+  s.blade([[-.1, .092], [-.066, .118], [.012, .208], [.026, .186], [-.026, .098], [-.05, .07]], {color: tone.steel, thick: .036, bevel: .009}); for (const w of sides) s.blade([[-.072, .096], [-.056, .11], [-.012, .158], [-.006, .146], [-.044, .092]], {color: 0x6e4636, edge: tone.bronze, thick: .005, bevel: .003, w: w * .0185});
+  s.tube([-.03, .026, 0], [-.07, .096, 0], .024, .021, tone.dark, 14); for (let i = 0; i < 4; i++) s.add(new T.TorusGeometry(.0235 - i * .0008, .0036, 6, 18).rotateX(-1.05), tone.steel, 0, .036 + i * .014, .036 + i * .008);
+  s.horn([[-.075, .12, 0], [-.105, .155, 0], [-.1, .205, 0]], [.012, .01, .001], tone.dark, 8, .7); s.disc(-.074, .098, .025, .027, tone.steel, 22); s.disc(-.074, .098, .013, .03, tone.dark, 16);
+  hull(s, tone.dark, [[-.12, .024, .03, .008], [-.09, .02, .056, .017], [.02, .008, .064, .02], [.085, -.004, .05, .012], [.108, -.012, .03, .006]], 3); for (let i = 0; i < 4; i++) s.add(new T.BoxGeometry(.112 - i * .008, .004, .005), tone.steel, 0, .037 - i * .006, .062 - i * .04); for (const w of sides) s.horn([[-.1, .03, w * .052], [0, .024, w * .064], [.09, .002, w * .046]], [.003, .0065, .002], tone.steel, 7);
+}, gun(s) {
+  jointedGun(s, 0, 0x6e4636, .36); hub(s, -.045, .012, .057, .036, tone.steel, 22, tone.dark); s.blade([[-.01, .05], [.012, .1], [.036, .055]], {color: tone.dark, thick: .014, bevel: .005});
 }};
 const round: Gun = {high: .17, arm: lowArm, gun(s) {
   hull(s, tone.dark, [[-.16, .03, .03, .034], [-.12, .034, .056, .056], [0, .026, .052, .05], [.12, .016, .05, .05], [.23, .008, .062, .064]], 2.2, 20);
@@ -149,12 +178,11 @@ function scrapGun(s: Smith) {
   s.horn([[-.3, -.08, 0], [-.18, -.15, .015], [.02, -.12, .02], [.12, -.04, .01]], [.006, .007, .006], tone.leather, 6, 1.6); for (const u of [.14, .3]) box(s, tone.dark, u, .02, 0, .02, .1, .022);
 }
 function twinPistol(s: Smith) {
-  // The articulated arm of a shoulder gun, turned into a grip.
-  s.blade([[-.02, .03], [.03, .03], [-.03, -.09], [-.045, -.17], [-.085, -.16], [-.07, -.08]], {color: tone.steel, thick: .034, bevel: .008}); s.blade([[-.1, -.16], [-.03, -.176], [-.035, -.2], [-.115, -.186]], {color: tone.dark, thick: .044, bevel: .006});
-  for (let i = 0; i < 3; i++) box(s, tone.dark, -.022 - i * .013, -.03 - i * .038, 0, .03, .007, .039);
-  const g = .055; hub(s, 0, g, .045, .03, tone.steel, 14);
-  hull(s, tone.steel, [[.02, g + .004, .026, .03], [.1, g + .008, .032, .034], [.18, g + .004, .026, .025]], 3); hull(s, tone.dark, [[.16, g, .022, .021], [.36, g - .004, .02, .017], [.385, g - .008, .014, .01]], 4); for (let i = 0; i < 6; i++) { box(s, tone.steel, .2 + i * .028, g + .016, 0, .012, .014, .046); s.horn([[.19 + i * .028, g - .01, 0], [.2 + i * .028, g - .034, 0]], [.006, .001], tone.pale, 6); }
-  hull(s, tone.dark, [[.05, g + .042, .016, .009], [.15, g + .034, .02, .006]], 3); hull(s, tone.black, [[.376, g - .007, .009, .007], [.388, g - .008, .009, .006]], 4);
+  // The articulated arm of a shoulder gun, turned into a grip that ends in a curved shoe.
+  s.blade([[-.028, .034], [.026, .03], [.012, -.01], [-.024, -.09], [-.034, -.15], [-.09, -.15], [-.078, -.1], [-.05, -.03]], {color: tone.steel, thick: .034, bevel: .009});
+  for (const w of sides) { s.blade([[-.03, -.012], [-.008, -.016], [-.044, -.096], [-.05, -.135], [-.074, -.135], [-.064, -.09]], {color: tone.dark, edge: tone.silver, thick: .005, bevel: .003, w: w * .0175}); s.horn([[-.02, -.004, w * .018], [-.034, -.05, w * .0195], [-.066, -.11, w * .018]], [.001, .003, .001], tone.silver, 6); }
+  hull(s, tone.steel, [[-.13, -.142, .02, .008], [-.1, -.152, .032, .014], [-.03, -.176, .034, .013], [.0, -.19, .02, .006]], 3); for (let i = 0; i < 3; i++) s.add(new T.BoxGeometry(.066, .003, .004).rotateX(.35), tone.dark, 0, -.142 - i * .0105, .092 - i * .03);
+  jointedGun(s, .055, tone.steel, .385); hub(s, -.002, .062, .045, .034, tone.steel, 20);
 }
 function discPistol(s: Smith) {
   s.blade([[.03, .02], [-.03, .024], [-.055, -.05], [-.07, -.12], [-.1, -.165], [-.045, -.15], [-.012, -.08]], {color: tone.dark, thick: .034, bevel: .011}); s.blade([[-.02, .0], [-.05, -.03], [-.08, -.1], [-.045, -.06]], {color: tone.steel, thick: .04, bevel: .008});
@@ -172,14 +200,14 @@ function clawPistol(s: Smith) {
 function oldPistol(s: Smith) {
   grip(s, tone.dark, 6, .13); hull(s, tone.dark, [[-.09, .04, .03, .034], [-.05, .046, .042, .044], [.08, .044, .036, .036], [.19, .036, .024, .024]], 2.4); for (let i = 0; i < 9; i++) s.add(new T.TorusGeometry(.037 - i * .0014, .005, 6, 20), i % 2 ? tone.black : tone.steel, 0, .044 - i * .0008, -(.0 + i * .021));
   for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; s.add(new T.BoxGeometry(.004, .03, .004).rotateZ(a), tone.steel, -sin(a) * .023, .042 + cos(a) * .023, .092); } s.add(new T.CylinderGeometry(.038, .038, .01, 22).rotateX(PI / 2), tone.black, 0, .042, .086);
-  for (const w of sides) s.horn([[.04, .05, w * .036], [.07, .058, w * .075], [.12, .05, w * .09]], [.01, .008, .001], tone.bone, 7); s.rod(.17, .25, .001, tone.black); s.tube([.17, .034, 0], [.25, .032, 0], .015, .012, tone.steel); s.tube([.247, .032, 0], [.253, .032, 0], .007, .007, tone.green, 10, true);
+  for (const w of sides) s.horn([[.04, .05, w * .036], [.07, .058, w * .075], [.12, .05, w * .09]], [.01, .008, .001], tone.bone, 7); s.tube([.17, .034, 0], [.25, .032, 0], .015, .012, tone.steel); s.tube([.247, .032, 0], [.253, .032, 0], .007, .007, tone.green, 10, true);
 }
 
 /* --- On the left forearm: the wrist is at the origin, the elbow behind ------------------------------- */
 const cuff = (s: Smith, color: number, trim: number, rows = 5) => { hull(s, color, [[-.27, .0, .078, .07], [-.24, .004, .084, .078], [-.04, .004, .066, .064], [-.02, .003, .06, .058]], 2.4, 20); for (let i = 0; i < rows; i++) s.add(new T.TorusGeometry(1, .06, 6, 26).scale(.0835 - i * .0042, .0775 - i * .0033, .1), trim, 0, .004, .235 - i * .048); };
 function flechette(s: Smith) { cuff(s, tone.bronze, tone.leather); scales(s, tone.bronze, -.23, -.06, 5, .05, .066, .02); hull(s, tone.dark, [[-.16, .1, .018, .014], [-.02, .098, .016, .013], [.03, .094, .01, .009]], 4); s.tube([.02, .094, 0], [.075, .092, 0], .008, .006, tone.steel); s.tube([.073, .092, 0], [.077, .092, 0], .004, .004, tone.green, 8, true); for (const w of sides) box(s, tone.red, -.1, .102, w * .018, .05, .005, .003, true); }
 function wristCannon(s: Smith) { cuff(s, tone.dark, tone.black, 6); hull(s, tone.dark, [[-.24, .09, .034, .022], [-.18, .1, .046, .036], [-.02, .098, .042, .034], [.06, .092, .036, .03]], 5); mouth(s, .075, .092, .039, .033, tone.steel, 5); for (let i = 0; i < 5; i++) box(s, tone.steel, -.17 + i * .032, .137, 0, .014, .008, .05); coil(s, [[-.22, .1, .03], [-.27, .07, .07], [-.2, .0, .09], [-.12, .02, .07]], .008, tone.black, 20); }
-function wristLauncher(s: Smith) { cuff(s, tone.steel, tone.dark); hull(s, tone.steel, [[-.22, .086, .044, .012], [-.02, .084, .046, .018]], 4); for (const w of sides) { s.tube([-.2, .1, w * .024], [.06, .096, w * .024], .02, .018, tone.dark, 14); s.tube([.056, .096, w * .024], [.063, .096, w * .024], .012, .012, tone.black, 12); for (let i = 0; i < 4; i++) { const u = -.15 + i * .05; s.add(new T.TorusGeometry(.02, .004, 6, 16), tone.silver, w * .024, .099, -u); } } s.point(.0, 1, .1, .008, tone.pale); hub(s, -.12, .09, .022, .05, tone.silver, 0); }
+function wristLauncher(s: Smith) { cuff(s, tone.steel, tone.dark); hull(s, tone.steel, [[-.22, .086, .044, .012], [-.02, .084, .046, .018]], 4); for (const w of sides) { s.tube([-.2, .1, w * .024], [.06, .096, w * .024], .02, .018, tone.dark, 14); s.tube([.056, .096, w * .024], [.063, .096, w * .024], .012, .012, tone.black, 12); for (let i = 0; i < 4; i++) { const u = -.15 + i * .05; s.add(new T.TorusGeometry(.02, .004, 6, 16), tone.silver, w * .024, .099, -u); } } for (const w of sides) s.point(.05, 1, .05, .008, tone.pale, 0, 0, .096, w * .024); hub(s, -.12, .09, .022, .05, tone.silver, 0); }
 
 /* --- Discs: drawn upright in the plane of the hand, the axle across ---------------------------------- */
 const ringOf = (r: number, n = 48, bite = 0, teeth = 0, from = 0): UV[] => Array.from({length: n}, (_, i) => { const a = from + i / n * TAU, k = teeth ? r + bite * (((i / n * teeth) % 1) < .5 ? 1 : 0) : r; return [cos(a) * k, sin(a) * k]; });
@@ -191,14 +219,46 @@ const knuckles = (u: number, r: number): UV[] => {
   return [...right, ...left.slice(1, -1)];
 };
 const lamps = (s: Smith, r: number, half: number, list: readonly number[], color = 0xd8f0ff) => { for (const a of list) for (const w of sides) s.add(new T.SphereGeometry(.0046, 8, 6), color, w * half, sin(a) * r, -cos(a) * r, true); };
+/** Rim bitten at the top and at the bottom: the two gaps where a hand takes hold, each closed by two claws. */
+const bitten = (r: number, far: number, bite: number): UV[] => {
+  const v = (r * r + far * far - bite * bite) / (2 * far), a0 = Math.asin(v / r), b0 = Math.atan2(v - far, Math.sqrt(r * r - v * v)), out: UV[] = [];
+  for (const k of sides) {
+    const from = k < 0 ? -a0 : PI - a0, to = k < 0 ? a0 : PI + a0, mid = k < 0 ? 1 : -1;
+    for (let i = 0; i <= 26; i++) { const a = from + (to - from) * i / 26; out.push([cos(a) * r, sin(a) * r]); }
+    for (let i = 1; i < 14; i++) { const a = b0 - (PI + 2 * b0) * i / 14; out.push([mid * cos(a) * bite, mid * (far + sin(a) * bite)]); }
+  }
+  return out;
+};
+const peanut = (u: number, v: number, r: number): UV[] => { const right: UV[] = [], left: UV[] = []; for (let i = 0; i <= 22; i++) { const t = i / 11 - 1, y = t * r * 2.05, near = Math.sign(t || 1) * r * 1.05, half = Math.max(r * (Math.abs(t) < .5 ? .52 : 0), Math.sqrt(Math.max(0, r * r - (y - near) ** 2))); right.push([u + half, v + y]); left.unshift([u - half, v + y]); } return [...right, ...left.slice(1, -1)]; };
+const pewter = 0x5f5040;
 function hunterDisc(s: Smith) {
-  s.blade(ringOf(.15), {color: tone.bronze, edge: tone.copper, thick: .026, bevel: .02, holes: [hole(0, .108, .024), hole(0, -.108, .024), knuckles(.082, .023), hole(-.078, .038, .019), hole(-.078, -.036, .015)]});
-  for (const w of sides) { box(s, tone.black, .006, 0, w * .013, .04, .166, .008); for (const v of [-.04, .04]) box(s, tone.dark, .006, v, w * .0175, .026, .058, .003); for (let i = 0; i < 4; i++) box(s, tone.red, .006, .036 - i * .013, w * .0195, .006, .006, .003, true); for (const v of [-.012, .012]) { box(s, tone.copper, -.045, v, w * .0135, .05, .007, .004); } s.horn([[-.022, .06, w * .013], [-.05, .035, w * .013], [-.1, .03, w * .012], [-.1, -.03, w * .012], [-.05, -.04, w * .013], [-.022, -.062, w * .013]], [.0028, .0028], tone.leather, 6); for (let i = 0; i < 13; i++) { const a = i / 13 * TAU + .2; s.add(new T.BoxGeometry(.004, .003, .026).rotateX(a), tone.leather, w * .0118, sin(a) * .13, -cos(a) * .13); } }
-  lamps(s, .14, .009, [.35, .75, 1.15, 2, 2.4, 2.8, 3.6, 4, 4.4, 5.2, 5.6, 6]);
+  const pits: UV[][] = [hole(.07, .078, .016), peanut(.092, .012, .019), hole(.074, -.062, .02, 18, .82), hole(-.078, .05, .02, 18, 1.1)];
+  s.blade(bitten(.15, .121, .034), {color: pewter, edge: 0x7a674f, thick: .026, bevel: .015, holes: pits});
+  for (const w of sides) {
+    // Dark core of circuits between two bars, its lamps, and two sunken trays beside it.
+    box(s, tone.black, 0, 0, w * .013, .046, .142, .008); for (let i = 0; i < 9; i++) for (const u of [-.014, 0, .014]) box(s, i % 3 ? tone.dark : tone.wrap, u, -.056 + i * .014, w * .0172, .011, .0095, .003);
+    for (const v of sides) s.tube([-.026, v * .076, w * .012], [.026, v * .076, w * .012], .0045, .0045, tone.copper, 9);
+    [tone.red, tone.red, tone.green, tone.red].forEach((c, i) => box(s, c, .002, .046 - i * .011, w * .0195, .005, .005, .003, true));
+    for (const u of [-.044, .04]) { const wide = u < 0 ? .026 : .018; box(s, tone.black, u, -.004, w * .0125, wide, .078, .003); for (const v of [-.043, .035]) box(s, tone.bronze, u, v, w * .0135, wide + .006, .004, .005); for (const e of sides) box(s, tone.bronze, u + e * wide * .55, -.004, w * .0135, .004, .08, .005); box(s, pewter, u + .003, .012, w * .0145, wide * .4, .03, .004); s.disc(u, -.03, .005, .0165, tone.copper, 10); }
+    // Swell of the grip on the left.
+    s.horn([[-.03, .072, w * .011], [-.058, .04, w * .0115], [-.066, -.02, w * .0115], [-.05, -.062, w * .011], [-.03, -.074, w * .011]], [.002, .0042, .0046, .0036, .002], pewter, 7);
+    for (const p of pits) s.add(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(([u, v]) => new T.Vector3(w * .0122, v, -u)), true), 40, .0021, 5, true), 0x7a674f, 0, 0, 0);
+  }
+  lamps(s, .139, .0088, [.25, .62, .8, 2.36, 2.55, 3.05, 3.75, 3.95, 5.5, 5.72]);
 }
 function steelDisc(s: Smith) {
-  s.blade(ringOf(.145), {color: tone.steel, edge: tone.pale, thick: .024, bevel: .018, holes: [hole(.0, .1, .027), hole(0, -.1, .027), hole(.06, .06, .019), hole(.083, .008, .019), hole(.066, -.047, .019), hole(-.074, .05, .016)]});
-  for (const w of sides) { s.add(new T.TorusGeometry(.04, .006, 7, 30).rotateY(PI / 2), tone.silver, w * .012, 0, 0); s.add(new T.TorusGeometry(.024, .004, 7, 24).rotateY(PI / 2), tone.dark, w * .013, 0, 0); s.disc(0, 0, .012, .017, tone.silver, 16); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU; s.horn([[cos(a) * .01, sin(a) * .01, w * .013], [cos(a + .7) * .026, sin(a + .7) * .026, w * .014], [cos(a + 1.5) * .038, sin(a + 1.5) * .038, w * .013]], [.004, .005, .002], tone.pale, 6); } for (let i = 0; i < 9; i++) { const a = 2.9 + i * .17; s.add(new T.BoxGeometry(.004, .004, .055).rotateX(a), tone.pale, w * .0125, sin(a) * .092, -cos(a) * .092); } }
+  const pits: UV[][] = [hole(.0, .105, .027, 24), hole(0, -.105, .027, 24), hole(-.054, .074, .018), hole(.054, .078, .018), peanut(-.088, .006, .0185), hole(-.054, -.07, .017)];
+  s.blade(ringOf(.145, 64), {color: 0x6d6a6c, edge: tone.pale, thick: .024, bevel: .012, holes: pits});
+  for (const w of sides) {
+    // Two bright crescents frame the sunken plate.
+    for (const k of sides) s.blade(Array.from({length: 26}, (_, i): UV => { const t = i < 13 ? i / 12 : (25 - i) / 12, a = (t - .5) * 2.35 + (k < 0 ? PI : 0), r = i < 13 ? .1445 : .1445 - .026 * sin(t * PI) - .001; return [cos(a) * r, sin(a) * r]; }), {color: tone.steel, edge: tone.pale, thick: .007, bevel: .0045, w: w * .0125});
+    for (const p of pits) s.add(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(([u, v]) => new T.Vector3(w * .0118, v, -u)), true), 36, .0022, 5, true), tone.steel, 0, 0, 0);
+    for (let i = 0; i < 9; i++) { const a = -.95 + i * .235, long = .05 - .006 * Math.abs(i - 4), r = .052 + long / 2 + .004; for (const e of sides) s.add(new T.BoxGeometry(.004, .0022, long).rotateX(a), tone.dark, w * .0128, sin(a) * r + cos(a) * .0034 * e, -(cos(a) * r - sin(a) * .0034 * e)); s.add(new T.BoxGeometry(.003, .0028, long * .55).rotateX(a), tone.ice, w * .0126, sin(a) * (r + long * .18), -cos(a) * (r + long * .18), true); }
+    // Rotor: riveted ring, inner ring, six spokes.
+    s.add(new T.TorusGeometry(.044, .0055, 8, 40).rotateY(PI / 2), tone.steel, w * .0125, 0, 0); s.add(new T.TorusGeometry(.033, .0024, 6, 34).rotateY(PI / 2), tone.silver, w * .0145, 0, 0);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; s.add(new T.SphereGeometry(.0022, 6, 5), tone.pale, w * .018, sin(a) * .044, -cos(a) * .044); }
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; s.horn([[cos(a) * .006, sin(a) * .006, w * .0135], [cos(a + .35) * .018, sin(a + .35) * .018, w * .0145], [cos(a + .5) * .032, sin(a + .5) * .032, w * .013]], [.002, .003, .002], tone.silver, 6); } s.disc(0, 0, .0075, .017, tone.pale, 14);
+  }
 }
 const hook: UV[] = [[-.012, -.014], [.016, -.01], [.034, .008], [.036, .03], [.02, .012], [-.004, .012]];
 function sawDisc(s: Smith) {
@@ -211,11 +271,11 @@ function sawDisc(s: Smith) {
   box(s, tone.black, 0, 0, 0, .03, .1, .016); for (const v of [-.03, .03]) s.tube([-.02, v, 0], [.02, v, 0], .005, .005, tone.silver);
 }
 function wheelDisc(s: Smith) {
-  // Four leaning windows with round corners; the hub keeps four small slots.
-  const gap = (from: number): UV[] => Array.from({length: 28}, (_, i) => { const t = i / 28 * TAU, c = Math.sign(cos(t)) * Math.abs(cos(t)) ** .7, d = Math.sign(sin(t)) * Math.abs(sin(t)) ** .7, r = .093 + .033 * c, a = from + .785 + d * (.5 + .13 * c) + .16 * c; return [cos(a) * r, sin(a) * r]; });
+  // Five leaning windows with round corners; the hub keeps four small slots.
+  const gap = (from: number): UV[] => Array.from({length: 28}, (_, i) => { const t = i / 28 * TAU, c = Math.sign(cos(t)) * Math.abs(cos(t)) ** .7, d = Math.sign(sin(t)) * Math.abs(sin(t)) ** .7, r = .093 + .033 * c, a = from + .785 + d * (.37 + .1 * c) + .2 * c; return [cos(a) * r, sin(a) * r]; });
   const slot = (from: number): UV[] => Array.from({length: 14}, (_, i) => { const t = i / 14 * TAU, a = from + .28 * sin(t), r = .034 + .007 * cos(t); return [cos(a) * r, sin(a) * r]; });
-  s.blade(ringOf(.162, 96, .008, 12), {color: tone.silver, edge: tone.pale, thick: .02, bevel: .005, holes: [0, 1, 2, 3].flatMap(i => [gap(i * PI / 2 + PI / 4), slot(i * PI / 2)])});
-  for (const w of sides) { s.add(new T.TorusGeometry(.142, .005, 6, 48).rotateY(PI / 2), tone.steel, w * .011, 0, 0); s.disc(0, 0, .02, .014, tone.steel, 24); s.disc(0, 0, .006, .017, tone.dark, 12); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + .1; s.add(new T.BoxGeometry(.004, .008, .026).rotateX(a), tone.redwood, w * .0105, sin(a) * .157, -cos(a) * .157); } }
+  s.blade(ringOf(.162, 128, .008, 16), {color: tone.silver, edge: tone.pale, thick: .02, bevel: .005, holes: [...[0, 1, 2, 3, 4].map(i => gap(i * TAU / 5)), ...[0, 1, 2, 3].map(i => slot(i * PI / 2))]});
+  for (const w of sides) { s.add(new T.TorusGeometry(.142, .005, 6, 48).rotateY(PI / 2), tone.steel, w * .011, 0, 0); s.disc(0, 0, .02, .014, tone.steel, 24); s.disc(0, 0, .006, .017, tone.dark, 12); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + .1; s.add(new T.BoxGeometry(.004, .008, .026).rotateX(a), 0x6e4636, w * .0105, sin(a) * .157, -cos(a) * .157); } }
 }
 function spiralDisc(s: Smith) {
   s.add(new T.TorusGeometry(.115, .009, 8, 56).rotateY(PI / 2).scale(.8, 1, 1), tone.gold, 0, 0, 0); s.add(new T.TorusGeometry(.124, .003, 6, 56).rotateY(PI / 2), tone.pale, 0, 0, 0); hub(s, 0, 0, .022, .011, tone.gold, 8, tone.leather); s.tube([0, .02, 0], [0, .115, 0], .005, .005, tone.gold); s.tube([0, -.02, 0], [0, -.115, 0], .005, .005, tone.gold);
@@ -225,20 +285,42 @@ function nanoDisc(s: Smith) {
   s.blade(ringOf(.13), {color: 0x5a6a7c, edge: 0x8494a4, thick: .03, bevel: .034, holes: [knuckles(.07, .021), hole(-.03, .072, .017, 16, 1.3), hole(-.03, -.074, .02, 16, 1.2)]}); for (const w of sides) { hull(s, 0x465464, [[-.05, 0, .004, .03], [.028, 0, .004, .026]], 5, 12, w * .0145); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + .35; s.add(new T.BoxGeometry(.003, .003, .04).rotateX(a), tone.black, w * .0125, sin(a) * .1, -cos(a) * .1); } }
   s.add(new T.TorusGeometry(.131, .0022, 5, 40, 1.9).rotateZ(-.95).rotateY(PI / 2), tone.red, 0, 0, 0, true);
 }
-const fold: UV[] = [[0, .011], [.05, .02], [.1, .016], [.14, .004], [.2, -.028], [.252, -.074], [.19, -.046], [.13, -.018], [.06, -.012], [0, -.011]];
+const fold: UV[] = [[0, .008], [.03, .013], [.052, .026], [.056, .017], [.095, .022], [.112, .033], [.118, .021], [.16, .012], [.205, -.012], [.245, -.05], [.272, -.098], [.226, -.06], [.18, -.034], [.14, -.022], [.128, -.033], [.118, -.018], [.07, -.012], [.056, -.022], [.044, -.01], [0, -.008]];
 const turned = (pts: readonly UV[], a: number, r = 0): UV[] => pts.map(([u, v]) => { const x = u + r; return [x * cos(a) - v * sin(a), x * sin(a) + v * cos(a)]; });
 function sixStar(s: Smith) {
-  // The blades fan out from a hub that looks like a bird's skull.
-  s.add(new T.TorusGeometry(.044, .01, 9, 30).rotateY(PI / 2).scale(1.3, 1, 1), tone.ivory, 0, 0, 0); s.disc(0, 0, .02, .012, tone.bronze, 18); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU - PI / 2; s.tube([cos(a) * .012, sin(a) * .012, 0], [cos(a) * .042, sin(a) * .042, 0], .008, .006, tone.ivory, 8); }
-  s.blade(turned([[-.02, .02], [.018, .026], [.034, 0], [.018, -.026], [-.02, -.02]], PI / 2, .042), {color: tone.bronze, thick: .03, bevel: .01});
-  for (let i = 0; i < 6; i++) { const right = i < 3, a = PI / 2 + (right ? -1 : 1) * (.34 + (i % 3) * .72); s.blade(turned(right ? fold : flip(fold), a, .042), {color: tone.steel, edge: tone.pale, thick: .011, bevel: .006}); s.disc(cos(a) * .054, sin(a) * .054, .011, .009, tone.ivory, 12); s.disc(cos(a) * .15, sin(a) * .15, .006, .0075, tone.dark, 10); }
+  // Six stepped blades, all swept the same way, spring from an oval ring inlaid with amber.
+  const oval = (r: number, a: number): UV => [cos(a) * r * 1.22, sin(a) * r];
+  s.add(new T.TorusGeometry(.046, .009, 9, 40).rotateY(PI / 2).scale(1.3, 1, 1.22), 0x5c5a50, 0, 0, 0);
+  for (const w of sides) { for (const a of [.55, 2.6]) s.horn([-.42, -.2, 0, .2, .42].map((d): UVW => { const [u, v] = oval(.046, a + d); return [u, v, w * .0095]; }), [.002, .0058, .007, .0058, .002], 0xb0702c, 8, .6); }
+  // Finger ring held by a stem under the middle, and three thin stays.
+  s.tube([0, .044, 0], [0, -.012, 0], .009, .006, tone.dark, 10); s.add(new T.TorusGeometry(.0165, .005, 8, 24).rotateY(PI / 2), tone.steel, 0, -.03, 0); s.disc(0, -.03, .0115, .006, tone.dark, 18);
+  for (const a of [.1, PI - .1]) s.tube([cos(a) * .012, -.012, 0], [...oval(.042, a), 0], .004, .004, tone.steel, 7);
+  for (let i = 0; i < 6; i++) {
+    const a = PI * 1.16 - i * .73, [u, v] = oval(.05, a), out = Math.atan2(v, u);
+    s.blade(turned(fold, out, 0).map(([x, y]): UV => [x + u, y + v]), {color: 0x6f7470, edge: tone.silver, thick: .011, bevel: .006});
+    // Hinge, rivet, and the groove that follows the blade.
+    s.disc(u, v, .0115, .011, tone.dark, 14); s.disc(u, v, .005, .013, tone.silver, 10); const at = (x: number, y: number): UV => [u + x * cos(out) - y * sin(out), v + x * sin(out) + y * cos(out)]; s.disc(...at(.082, .003), .005, .0075, tone.dark, 10);
+    for (const w of sides) s.horn([[...at(.1, .002), w * .0056], [...at(.15, -.006), w * .0058], [...at(.205, -.034), w * .0056]], [.001, .0018, .0006], tone.dark, 5);
+  }
 }
-const crescentBlade: UV[] = [[-.068, .036], [-.05, .05], [-.005, .062], [.05, .058], [.1, .036], [.142, .0], [.09, .026], [.04, .038], [-.01, .038], [-.045, .026]];
+const crescentBlade: UV[] = [[.052, .02], [.088, .03], [.13, .036], [.18, .03], [.228, .01], [.272, -.032], [.3, -.082], [.25, -.044], [.232, -.045], [.226, -.031], [.19, -.018], [.172, -.021], [.168, -.009], [.13, -.002], [.112, -.006], [.106, .001], [.07, -.004]];
+const crescentBase: UV[] = [[.038, .008], [.05, .032], [.08, .046], [.135, .047], [.152, .04], [.12, .031], [.14, .02], [.128, .006], [.1, -.006], [.066, -.02], [.05, -.03], [.05, -.012]];
 function twinStar(s: Smith) {
-  s.disc(0, 0, .035, .009, tone.steel, 30); for (const w of sides) { s.add(new T.TorusGeometry(.029, .0032, 6, 28).rotateY(PI / 2), tone.silver, w * .009, 0, 0); s.disc(0, 0, .006, .012, tone.silver, 12); for (const k of sides) { s.horn([[k * .008, k * .012, w * .009], [k * .02, 0, w * .0095], [k * .006, -k * .022, w * .009]], [.002, .004, .001], tone.pale, 6); s.add(new T.BoxGeometry(.003, .008, .011).rotateX(.6 * k), tone.red, w * .0098, k * .006, -k * .018, true); } }
+  // A round clasp; a carved shoulder and a serrated crescent hinge out on each side, in an S.
+  s.disc(0, 0, .036, .0085, tone.dark, 36); for (const w of sides) {
+    for (const [r, k] of [[.032, .0034], [.021, .0022], [.011, .0024]]) s.add(new T.TorusGeometry(r, k, 7, 32).rotateY(PI / 2), tone.steel, w * .0085, 0, 0);
+    s.disc(0, 0, .0055, .0115, tone.silver, 14);
+    for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + .5; s.horn([-.5, -.2, .2, .5].map((d): UVW => [cos(a + d) * (.0265 - .003 * d), sin(a + d) * (.0265 - .003 * d), w * .0092]), [.001, .0024, .0022, .0008], tone.silver, 6); s.add(new T.SphereGeometry(.0022, 7, 5), tone.red, w * .0098, sin(a + 1.05) * .0162, -cos(a + 1.05) * .0162, true); }
+  }
   for (const k of sides) {
-    s.blade(crescentBlade.map(([u, v]): UV => [k * u, k * v]), {color: tone.steel, edge: tone.pale, thick: .009, bevel: .007}); s.blade(([[-.07, .046], [-.03, .058], [-.044, .03], [-.05, .004], [-.056, -.024], [-.07, -.018], [-.082, .012]] as UV[]).map(([u, v]): UV => [k * u, k * v]), {color: tone.redwood, edge: tone.copper, thick: .013, bevel: .005});
-    s.horn([[-k * .06, -k * .02, 0], [-k * .05, -k * .042, 0], [-k * .025, -k * .046, 0]], [.004, .005, .002], tone.dark, 7, .7); s.disc(-k * .063, k * .026, .006, .009, tone.silver, 12); for (let i = 0; i < 3; i++) for (const w of sides) s.add(new T.ConeGeometry(.0026, .007, 5), tone.red, w * .0048, k * (.05 - i * .003), -k * (-.01 + i * .035), true);
+    const p = (u: number, v: number): UV => [k * u, k * v];
+    s.blade(crescentBlade.map(([u, v]) => p(u, v)), {color: 0x62666a, edge: tone.silver, thick: .009, bevel: .006});
+    s.blade(crescentBase.map(([u, v]) => p(u, v)), {color: 0x5f5040, edge: 0x7a674f, thick: .0145, bevel: .005});
+    s.horn([[...p(.036, -.006), 0], [...p(.05, -.022), 0], [...p(.068, -.034), 0]], [.008, .0065, .0015], tone.dark, 8, .8); s.disc(...p(.056, .012), .0085, .0095, tone.steel, 18); s.disc(...p(.056, .012), .0035, .011, tone.dark, 10); s.disc(...p(.108, .02), .0055, .009, tone.steel, 14);
+    for (const w of sides) {
+      for (let i = 0; i < 4; i++) s.horn([[...p(.07 + i * .014, .034), w * .0076], [...p(.075 + i * .014, .022), w * .0082], [...p(.068 + i * .014, .01), w * .0076]], [.0006, .0014, .0006], 0x7a674f, 5);
+      for (const [u, v] of [[.165, .012], [.2, .001], [.235, -.018]]) s.add(new T.SphereGeometry(.0024, 7, 5).scale(.6, 1, 1.5), tone.red, w * .0047, k * v, -k * u, true);
+    }
   }
 }
 function bolasModel(s: Smith) { for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + .4, u = cos(a) * .2, v = sin(a) * .2; s.horn([[0, 0, 0], [u * .5, v * .5 - .02, 0], [u, v, 0]], [.004, .004], tone.leather, 6); s.add(new T.SphereGeometry(.034, 18, 12), 0xb0301c, 0, v, -u); s.add(new T.TorusGeometry(.034, .005, 6, 22).rotateY(PI / 2), tone.steel, 0, v, -u); for (const w of sides) s.add(new T.SphereGeometry(.009, 8, 6), 0xff7a58, w * .031, v, -u, true); } s.ring(0, .012, .004, tone.steel); }
@@ -269,7 +351,7 @@ function netGauntlet(s: Smith) { cuff(s, tone.dark, tone.black, 4); for (let i =
 function netBall(s: Smith) { s.add(new T.SphereGeometry(.05, 24, 16), tone.dark, 0, 0, 0); for (const [x, y] of [[0, 0], [PI / 2, 0], [0, PI / 2]]) s.add(new T.TorusGeometry(.0505, .0032, 7, 40).rotateX(x).rotateY(y), tone.bronze, 0, 0, 0); for (let i = 0; i < 8; i++) { const p = new T.Vector3(i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1).multiplyScalar(.029); s.add(new T.SphereGeometry(.0085, 10, 7), i % 2 ? tone.red : 0x4fe0ff, p.x, p.y, p.z, true); } }
 const prong: UV[] = [[-.02, .01], [.02, .036], [.07, .062], [.15, .062], [.22, .04], [.17, .044], [.155, .036], [.13, .046], [.115, .038], [.09, .044], [.05, .026], [.02, .0], [-.02, .0]];
 function forkShaft(s: Smith) { s.rod(-.2, .0, .012, tone.steel, .014, 10); for (let i = 0; i < 4; i++) s.ring(-.16 + i * .035, .0128, .003, tone.dark); s.point(-.18, -1, .05, .012, tone.silver); for (const v of [prong, flip(prong)]) s.blade(v, {color: 0x8e8fb4, edge: 0xc4c6e6, thick: .016, bevel: .008}); }
-function forkGun(s: Smith) { grip(s, tone.leather, 6, .12); hull(s, tone.bronze, [[-.16, .04, .026, .026], [-.1, .044, .04, .042], [.1, .044, .038, .04], [.2, .044, .03, .034]], 3); scales(s, tone.bronze, -.12, .08, 6, .038, .076, .016); for (const w of sides) hull(s, tone.dark, [[.05, .044, .008, .018], [.3, .044, .006, .011]], 4, 12, w * .032); s.rod(.18, .24, .001, tone.black); s.tube([.18, .044, 0], [.26, .044, 0], .02, .018, tone.dark); for (const w of sides) for (let i = 0; i < 3; i++) box(s, tone.red, -.06 + i * .026, .048, w * .0405, .014, .006, .003, true); }
+function forkGun(s: Smith) { grip(s, tone.leather, 6, .12); hull(s, tone.bronze, [[-.16, .04, .026, .026], [-.1, .044, .04, .042], [.1, .044, .038, .04], [.2, .044, .03, .034]], 3); scales(s, tone.bronze, -.12, .08, 6, .038, .076, .016); for (const w of sides) hull(s, tone.dark, [[.05, .044, .008, .018], [.3, .044, .006, .011]], 4, 12, w * .032); s.tube([.18, .044, 0], [.26, .044, 0], .02, .018, tone.dark); for (const w of sides) for (let i = 0; i < 3; i++) box(s, tone.red, -.06 + i * .026, .048, w * .0405, .014, .006, .003, true); }
 const dart = (s: Smith) => { s.rod(-.22, .1, .005, tone.silver); for (let i = 0; i < 12; i++) s.ring(-.2 + i * .022, .0055, .0018, tone.dark); s.blade([[.08, .005], [.06, .024], [.12, .016], [.19, 0], [.12, -.016], [.06, -.024], [.08, -.005]], {color: tone.pale, thick: .01}); };
 function hornGun(s: Smith) {
   // Two great horns of red shell on a gauntlet of small metal plates.
@@ -281,18 +363,35 @@ function hornGun(s: Smith) {
 function scopedGun(s: Smith) {
   grip(s, tone.dark, 6, .12); hull(s, tone.bronze, [[-.2, .0, .022, .04], [-.12, .03, .03, .042], [.1, .04, .036, .044], [.2, .036, .028, .034]], 3); scales(s, tone.bronze, -.18, .12, 8, .036, .07, .022);
   hull(s, tone.dark, [[-.02, .13, .028, .028], [.2, .132, .03, .03]], 2, 6); hull(s, tone.steel, [[.19, .132, .033, .033], [.23, .132, .03, .03]], 2, 6); s.tube([.225, .132, 0], [.234, .132, 0], .016, .016, tone.red, 16, true); hull(s, tone.bronze, [[-.1, .128, .022, .022], [-.02, .13, .026, .026]], 2, 6); for (const u of [.02, .14]) box(s, tone.dark, u, .1, 0, .02, .04, .02);
-  for (const w of sides) { s.tube([.05, .046, w * .03], [.4, .044, w * .02], .016, .013, tone.silver, 14); s.tube([.12, .012, w * .03], [.3, .02, w * .024], .012, .01, tone.dark, 12); s.blade([[.18, .07], [.3, .076], [.46, .05], [.3, .05]], {color: tone.dark, thick: .01, w: w * .036}); } s.tube([.2, .044, 0], [.62, .044, 0], .0085, .007, tone.pale); s.point(.6, 1, .12, .015, tone.pale, 3, tone.steel); s.blade([[-.19, .0], [-.32, .0], [-.34, -.06], [-.28, -.05], [-.2, -.03]], {color: tone.bronze, thick: .034, bevel: .01});
+  for (const w of sides) { s.tube([.05, .046, w * .03], [.4, .044, w * .02], .016, .013, tone.silver, 14); s.tube([.12, .012, w * .03], [.3, .02, w * .024], .012, .01, tone.dark, 12); s.blade([[.18, .07], [.3, .076], [.46, .05], [.3, .05]], {color: tone.dark, thick: .01, w: w * .036}); } s.tube([.2, .044, 0], [.62, .044, 0], .0085, .007, tone.pale); s.point(.6, 1, .12, .015, tone.pale, 3, tone.steel, .044); s.blade([[-.19, .0], [-.32, .0], [-.34, -.06], [-.28, -.05], [-.2, -.03]], {color: tone.bronze, thick: .034, bevel: .01});
 }
 function bleederGun(s: Smith) {
   grip(s, tone.bone, 6, .12); s.horn([[-.02, .03, 0], [-.12, .045, 0], [-.22, .02, 0], [-.26, -.07, 0], [-.2, -.1, 0]], [.026, .024, .02, .017, .008], tone.bone, 10, .7); hull(s, tone.bone, [[-.04, .034, .026, .034], [.08, .04, .03, .04], [.2, .036, .022, .028]], 2.4); s.horn([[.02, .07, 0], [.06, .12, 0], [.13, .12, 0], [.14, .075, 0]], [.01, .012, .012, .009], tone.steel, 8);
   for (const v of [.052, .02]) s.tube([.15, v, 0], [.46, v * .7 + .012, 0], .012, .009, tone.bone, 10); for (let i = 0; i < 12; i++) box(s, tone.dark, .19 + i * .02, .036, 0, .006, .03, .014); s.blade([[.42, .05], [.5, .06], [.64, .03], [.76, .02], [.62, .008], [.5, -.012], [.53, .012], [.42, .008]], {color: tone.pale, thick: .016, bevel: .009}); s.blade([[.12, .0], [.2, -.03], [.34, .01], [.2, .012]], {color: tone.steel, thick: .012});
 }
 function boltGun(s: Smith) {
-  // A long engraved stock, the round lock with its rings, then three rails for three bolts.
-  hull(s, 0x7a5232, [[-.34, .0, .014, .034], [-.32, .002, .018, .036], [-.1, .02, .017, .023], [-.02, .026, .02, .028]], 5); s.blade([[-.35, -.036], [-.31, -.05], [-.3, .05], [-.35, .04]], {color: tone.dark, thick: .034}); s.blade([[-.13, -.002], [-.08, -.03], [-.04, .0], [-.03, .05], [-.1, .046]], {color: tone.dark, thick: .042});
-  for (const w of sides) for (let i = 0; i < 9; i++) s.add(new T.TorusGeometry(.0085, .0018, 5, 12, 4).rotateX(i).rotateY(PI / 2), tone.gold, w * .019, .004 + i * .002, .29 - i * .024); hub(s, .02, .032, .044, .028, tone.dark, 12, 0x7a5232); hull(s, tone.dark, [[.03, .04, .024, .034], [.13, .036, .024, .03]], 5); s.blade([[-.02, .07], [.06, .085], [.1, .062], [.02, .05]], {color: tone.dark, thick: .05, bevel: .01});
-  hull(s, 0x7a5232, [[.11, .03, .02, .022], [.34, .026, .017, .016], [.44, .022, .012, .01]], 5); s.blade([[.1, .008], [.16, -.012], [.2, .002], [.24, -.014], [.28, .002], [.32, -.012], [.36, .01]], {color: tone.steel, thick: .012}); for (const [v, w] of [[.044, 0], [.03, .014], [.03, -.014]]) { s.tube([.12, v, w], [.52, v, w], .0036, .003, tone.pale, 8); s.point(.5, 1, .05, .0055, tone.pale); }
-  s.tube([.1, .06, 0], [.1, .1, 0], .008, .006, tone.dark); s.blade([[.06, .1], [.14, .1], [.15, .122], [.05, .122]], {color: tone.dark, thick: .026}); for (const w of sides) s.add(new T.SphereGeometry(.004, 7, 5), tone.red, w * .008, .112, -.146, true); s.horn([[-.03, .0, 0], [-.05, -.05, 0], [-.075, -.085, 0]], [.016, .014, .016], 0x7a5232, 8, .75);
+  // One long engraved staff of a gun: carved stock, round lock with its rings, three rails for three bolts.
+  const plate = 0x8f8568, sunk = 0x5f5040;
+  hull(s, plate, [[-.43, .012, .017, .03], [-.4, .014, .02, .03], [-.12, .026, .018, .023], [-.04, .03, .021, .027]], 5);
+  s.blade([[-.455, .012], [-.435, .05], [-.395, .052], [-.4, -.026], [-.435, -.026]], {color: sunk, edge: plate, thick: .042, bevel: .009});
+  s.blade([[-.14, .0], [-.11, -.012], [-.05, -.006], [-.03, .055], [-.1, .06], [-.13, .05]], {color: sunk, edge: plate, thick: .044, bevel: .007});
+  for (const w of sides) {
+    // Framed panels, each with its run of carved signs.
+    for (const [from, to] of [[-.385, -.29], [-.28, -.215], [-.205, -.15]]) { const mid = (from + to) / 2, v = .014 + (mid + .4) * .043; s.blade([[from, v - .015], [to, v - .012], [to, v + .012], [from, v + .015]], {color: sunk, edge: plate, thick: .004, bevel: .002, w: w * .0185});
+      for (let i = 0; i * .0125 + from + .01 < to - .004; i++) { const u = from + .01 + i * .0125, k = i % 3; s.horn(k ? [[u - .003, v - .007, w * .0213], [u + .003 * (k - 1.4), v, w * .0218], [u + .003, v + .007, w * .0213]] : [[u - .003, v + .006, w * .0213], [u + .003, v + .001, w * .0218], [u - .002, v - .006, w * .0213]], [.0007, .0015, .0007], tone.gold, 5); } }
+    for (let i = 0; i < 9; i++) s.horn([[.13 + i * .022, .032, w * .0185], [.136 + i * .022, .026, w * .019], [.129 + i * .022, .02, w * .0185]], [.0006, .0014, .0006], tone.gold, 5);
+    // Rings of the lock, one inside the other.
+    for (const [r, k, c] of [[.041, .0045, plate], [.029, .003, tone.dark], [.019, .0035, tone.silver]] as const) s.add(new T.TorusGeometry(r, k, 7, 34).rotateY(PI / 2), c, w * .029, .036, -.02);
+  }
+  hub(s, .02, .036, .044, .028, sunk, 24, tone.dark);
+  hull(s, sunk, [[.05, .042, .024, .03], [.12, .036, .022, .026]], 5); hull(s, plate, [[.1, .028, .0185, .02], [.33, .026, .0165, .015], [.4, .024, .012, .01]], 5);
+  // Feathered guard under the rails, swept back.
+  for (const [u, long, v] of [[.085, .2, -.012], [.14, .17, -.004], [.2, .13, .004]]) s.blade([[u, v + .02], [u + .03, v - .012], [u + long * .55, v - .02], [u + long, v - .006], [u + long * .6, v + .012]], {color: tone.steel, edge: tone.silver, thick: .012, bevel: .005});
+  s.horn([[.01, -.004, 0], [.03, -.03, 0], [.06, -.044, 0], [.095, -.03, 0]], [.006, .006, .005, .003], sunk, 7);
+  for (const [v, w] of [[.046, 0], [.031, .0145], [.031, -.0145]]) { s.tube([.12, v, w], [.55, v, w], .0044, .0034, tone.pale, 9); s.tube([.535, v, w], [.55, v, w], .0036, .0066, tone.silver, 6); s.tube([.55, v, w], [.605, v, w], .0066, .0003, tone.pale, 6); for (const u of [.2, .32, .39]) s.tube([u, v, w], [u + .012, v, w], .0066, .0066, sunk, 9); }
+  // Sight on its stem.
+  s.blade([[.08, .06], [.105, .06], [.112, .1], [.076, .1]], {color: sunk, thick: .016}); s.blade([[.045, .1], [.145, .1], [.156, .116], [.148, .128], [.05, .124]], {color: tone.dark, edge: plate, thick: .028, bevel: .006}); for (const w of sides) s.add(new T.SphereGeometry(.004, 7, 5), tone.red, w * .008, .114, -.153, true);
+  s.horn([[-.03, .006, 0], [-.05, -.045, 0], [-.078, -.085, 0]], [.016, .014, .016], sunk, 9, .75); for (let i = 0; i < 4; i++) s.add(new T.TorusGeometry(.0145, .0022, 6, 16).rotateX(1.95).scale(.8, 1, 1), plate, 0, -.018 - i * .016, .042 + i * .008);
 }
 const boltShaft = (s: Smith) => { s.rod(-.2, .16, .0045, tone.pale); s.point(.14, 1, .09, .011, tone.silver, 3, tone.steel); s.ring(-.17, .006, .003, tone.dark); };
 const grenade = (color: number, shape: 'cage' | 'drum' | 'shard') => (s: Smith) => {
