@@ -177,7 +177,9 @@ try {
   await deck().focus(); await page.keyboard.press('KeyE'); await walk().waitFor(); await singlePlayer();
   const entered = await snapshot();
   assert.equal(entered.presence.player.checkpoint, 0);
-  assert.deepEqual(entered.dispatched.at(-1), { kind: 'rescue-sortie', command: 'player-transfer-enter', observation: actualEntry });
+  // The page shows the position to two decimals; the command carries the raw value.
+  const { observation, ...entry } = entered.dispatched.at(-1);
+  assert.deepEqual({ ...entry, observation: { ...observation, x: Number(observation.x.toFixed(2)), y: Number(observation.y.toFixed(2)) } }, { kind: 'rescue-sortie', command: 'player-transfer-enter', observation: actualEntry });
   report.checks.push(`Actual personal-ship path ${rooms.join(' → ')} → launch-airlock, furniture-aware walk and explicit native door input; shortcut cannot enter; measured airlock observation starts the single hunter.`);
   await capture('01-entree-liaison.png');
 
