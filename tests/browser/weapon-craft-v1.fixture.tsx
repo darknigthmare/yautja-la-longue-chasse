@@ -13,7 +13,7 @@ function initial() {
   const save = defaultSave("2026-12-23T00:00:00.000Z"), lot = (speciesId: string, partId: string, count: number) => ({ speciesId, partId, label: anatomyPartsV112(speciesId).find(part => part.partId === partId)?.label ?? partId, count, qualityTotal: count * 60 });
   save.profile.honor = 640;
   save.inventory.unlockedWeaponIds = WEAPONS.map(weapon => weapon.id);
-  save.inventory.weaponUpgrades = { "plasma-caster": 2, wristblades: 1 };
+  save.inventory.weaponUpgrades = { ...save.inventory.weaponUpgrades, "plasma-caster": 2, wristblades: 1 };
   save.inventory.harvestV112!.archive = [lot("ancient-guardian", "component", 6), lot("oseris-iv--mist-pouncer", "hide", 5), lot("weyland-synth", "component", 7)];
   save.loadout.weaponIds = ["plasma-caster", "wristblades"];
   return normalizeSave(save);
