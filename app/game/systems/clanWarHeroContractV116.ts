@@ -3,6 +3,7 @@ import { normalizeHunterAppearanceV146 } from "../save";
 import type { DifficultyId, HunterAppearance, Loadout, PlayerInventory, SaveGame, WeaponId } from "../types";
 import { gauntletByIdV132 } from "./clanWarGauntletCatalogV132";
 import { emptyHarvestInventoryV112, normalizeHarvestInventoryV112 } from "./harvestInventoryV112";
+import { normalizeWeaponCraftV1 } from "./weaponCraftV1";
 import { normalizeControlBindings, type ControlBindings } from "./controlBindings";
 import { normalizeHuntAccessibilityV112, type HuntAccessibilityV112 } from "./huntAccessibilityV112";
 import { normalizeActiveHuntSave, ACTIVE_HUNT_RUNTIME_REVISION,
@@ -77,7 +78,8 @@ export function normalizeWarHeroHunterV116(value:unknown):WarHeroHunterV116|null
       !object(value.inventory))return null;
     const weapons=WEAPONS.map(item=>item.id),gear=GEAR.map(item=>item.id),armor=ARMORS.map(item=>item.id);
     const inventory=value.inventory,loadout=value.loadout;
-    if(Object.keys(inventory).some(key=>!["fieldToolIds","unlockedWeaponIds","unlockedGearIds","unlockedArmorIds","weaponUpgrades","gearUpgrades","armorUpgrades","harvestV112"].includes(key))||
+    if(Object.keys(inventory).some(key=>!["fieldToolIds","unlockedWeaponIds","unlockedGearIds","unlockedArmorIds","weaponUpgrades","gearUpgrades","armorUpgrades","harvestV112","weaponCraftV1"].includes(key))||
+      (inventory.weaponCraftV1!==undefined&&!normalizeWeaponCraftV1(inventory.weaponCraftV1))||
       (inventory.harvestV112!==undefined&&(!normalizeHarvestInventoryV112(inventory.harvestV112)||!same(normalizeHarvestInventoryV112(inventory.harvestV112),inventory.harvestV112))))return null;
     if(!arrayIds(inventory.unlockedWeaponIds,weapons)||!arrayIds(inventory.unlockedGearIds,gear)||
       !arrayIds(inventory.unlockedArmorIds,armor)||

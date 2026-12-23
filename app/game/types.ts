@@ -862,7 +862,14 @@ export interface PlayerProfile {
   playTimeSeconds: number;
 }
 
+/** Pieces mounted by the workshop tree. Absent until the first one; only one branch a weapon reaches step 2. */
+export interface WeaponCraftV1 {
+  version: 1;
+  weapons: Partial<Record<WeaponId, Record<"power" | "stealth" | "utility", 0 | 1 | 2>>>;
+}
+
 export interface PlayerInventory {
+  weaponCraftV1?: WeaponCraftV1;
   /** Additive V112 ledger; missing old data migrates to an empty depot and sharp tool. */
   harvestV112?: HarvestInventoryV112;
   /** Purchased once at the armory; absence in an older save grants nothing. */
