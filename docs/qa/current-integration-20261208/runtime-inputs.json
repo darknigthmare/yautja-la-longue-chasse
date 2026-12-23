@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9842,
-  "bytes": 3687978414,
+  "files": 9859,
+  "bytes": 3688142689,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11085,8 +11085,8 @@
     },
     {
       "path": "app/game/spee/AudioScene.ts",
-      "bytes": 35729,
-      "sha256": "1d65ca67459e54532105ee0cc27df363813bc91c21c2f5b2bfb5bd3fe5d60cc3"
+      "bytes": 36852,
+      "sha256": "ae5d7887e39282ec665aa1efd27b6faf26d9ca1e8ab5a60db50bc9c6e55154da"
     },
     {
       "path": "app/game/spee/BayCorridor.ts",
@@ -11200,8 +11200,8 @@
     },
     {
       "path": "app/game/spee/ExoBannedView.ts",
-      "bytes": 12655,
-      "sha256": "257bbc19ae6a2201f43c07bad235c5c6f58f9bf5be1e933d5ccd08cfdd221869"
+      "bytes": 12668,
+      "sha256": "8451cf1ed9dc7c6ba31e1017e69875b0db5a551972d916bc1e9b5fdb61cac1f7"
     },
     {
       "path": "app/game/spee/ExoCamp.module.css",
@@ -11215,8 +11215,8 @@
     },
     {
       "path": "app/game/spee/ExoCampView.ts",
-      "bytes": 11420,
-      "sha256": "4dc5b5fba9fa1876cf535d08187a5eb3ceb77361c23a64bee9c0f7c754df350d"
+      "bytes": 11434,
+      "sha256": "67615d7c9226359cf3cdfc1c29464c59ced10ffcbad53c03944fdf560de9f506"
     },
     {
       "path": "app/game/spee/ExoCity.module.css",
@@ -11240,8 +11240,8 @@
     },
     {
       "path": "app/game/spee/ExoCombatView.ts",
-      "bytes": 41658,
-      "sha256": "9e7fce65d766b1422a972b34286c916e4ae12e674a3e7ccf9364fdf9986416b2"
+      "bytes": 41824,
+      "sha256": "c2038398bb0321e7acaee592abe4fe1eef5c3cb0f6a11c39a4df17904a6d6e23"
     },
     {
       "path": "app/game/spee/ExoForge.module.css",
@@ -11275,8 +11275,8 @@
     },
     {
       "path": "app/game/spee/ExoHabitat.ts",
-      "bytes": 26810,
-      "sha256": "2f6432be046bf12625ce4b0164b8c284ae22b79e9fe816065a87d8e59cae917a"
+      "bytes": 28057,
+      "sha256": "9f77eb5bdc03083b643bdc1c902fd7e4083b34e7c2f33aa468151bcdbd5920d2"
     },
     {
       "path": "app/game/spee/ExoHandPoses.ts",
@@ -11290,8 +11290,8 @@
     },
     {
       "path": "app/game/spee/ExoHud.tsx",
-      "bytes": 12469,
-      "sha256": "66c1a61eafd1e67ed140eaafc48dcab56636ca998f8f1a7dcfc2212d2ea1c2bb"
+      "bytes": 13501,
+      "sha256": "db86bba8cc508ba017c457a8f29ba6624e1c4c20abe1bb8417e274d867868d7e"
     },
     {
       "path": "app/game/spee/ExoHunt.module.css",
@@ -11300,8 +11300,8 @@
     },
     {
       "path": "app/game/spee/ExoHuntBook.tsx",
-      "bytes": 12663,
-      "sha256": "287ce4f07be8dd1683c47f13f55c030cce8b229dd0c35f95bc9c6d5dcc011317"
+      "bytes": 13432,
+      "sha256": "612123559001cb883e8c1766cc6cfa67c4df306d53e14e5e6cca58f49bda2785"
     },
     {
       "path": "app/game/spee/ExoHuntHud.tsx",
@@ -11330,8 +11330,8 @@
     },
     {
       "path": "app/game/spee/ExoLauncherView.ts",
-      "bytes": 30574,
-      "sha256": "3a5487ea8be503b56efa9460f02a99f3a55449633593715bf6f532d87c956657"
+      "bytes": 30635,
+      "sha256": "141e0793b78c9ab75b9afb94a105df87fa06998fd105c1f258b67c77876b46f3"
     },
     {
       "path": "app/game/spee/ExoLeapView.ts",
@@ -11347,6 +11347,11 @@
       "path": "app/game/spee/ExoMatter.ts",
       "bytes": 11691,
       "sha256": "aefebf70b61e5104d0f81bd5f955a642cd77a9f382960a04b5a73f7350590fd1"
+    },
+    {
+      "path": "app/game/spee/ExoMissionView.ts",
+      "bytes": 21667,
+      "sha256": "62d6ca21b78285a1308353d54be215a925e236d510687fc36e578ba44adb82b6"
     },
     {
       "path": "app/game/spee/ExoMonsterFx.ts",
@@ -11367,6 +11372,11 @@
       "path": "app/game/spee/ExoPrecipitation.ts",
       "bytes": 3813,
       "sha256": "c85a25438f234660a1efb344e3f653281a58d56e0bc491e31167c84349808163"
+    },
+    {
+      "path": "app/game/spee/ExoRelicView.ts",
+      "bytes": 11146,
+      "sha256": "21f4ab507804cc4fd9c2ec7fd7f3980562de8cbe8fe71ae1c6571640deaa8571"
     },
     {
       "path": "app/game/spee/ExoRuinHud.tsx",
@@ -11390,13 +11400,13 @@
     },
     {
       "path": "app/game/spee/ExoTech.module.css",
-      "bytes": 2800,
-      "sha256": "3c612d3e78837a4d7aa1c781421d7c522eb680fc6ca2280b5000122e55adad6e"
+      "bytes": 3518,
+      "sha256": "fb8bb5e08e1013da6a09330c427b63ac0258d1e98bee7defb14f82bffb0c977e"
     },
     {
       "path": "app/game/spee/ExoTechHud.tsx",
-      "bytes": 3773,
-      "sha256": "88c273ce5902a910f464b2db2aae2483d75b01b8a467219832703e68c061a1cc"
+      "bytes": 4988,
+      "sha256": "73b405c59e586d1d8f81dfd20a321843eff8eb17c79ba90852bb7c63bf15c303"
     },
     {
       "path": "app/game/spee/ExoTechModels.ts",
@@ -11404,9 +11414,14 @@
       "sha256": "2004a656bb562ab6f6d3ef916f30a004b0cf638abea94aaaaf0ad8a51dd9b616"
     },
     {
+      "path": "app/game/spee/ExoTechRelics.ts",
+      "bytes": 18616,
+      "sha256": "cb6062f7a93cfffe565174d429538477cd3c8bda47439dec5361a86f4c8e806e"
+    },
+    {
       "path": "app/game/spee/ExoTechView.ts",
-      "bytes": 20757,
-      "sha256": "3130ee1dca1cbb43a714525e26318c1d582b75dfa00afb62fb19445461c6b1aa"
+      "bytes": 21301,
+      "sha256": "66d215048f043cf3f5a37f48cb03b26c3d7c42196958ebf227c49880db854f3a"
     },
     {
       "path": "app/game/spee/ExoTitanHud.tsx",
@@ -11425,8 +11440,8 @@
     },
     {
       "path": "app/game/spee/ExoView.ts",
-      "bytes": 23441,
-      "sha256": "6f574a4e7b211727c0c708b2ce4df9fc40308bb79fa1280bffb7afc9806237f4"
+      "bytes": 24247,
+      "sha256": "eb19b248eaf68034c6fcb5abe3a03bbcfeda9ddf33912701e3ffa79e5dd077da"
     },
     {
       "path": "app/game/spee/ExoWildHud.tsx",
@@ -11435,8 +11450,8 @@
     },
     {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 83381,
-      "sha256": "0fd64f6f07a06749fa38d3ab0fc8462862019e8e04c7a01d47d3390d1e1368e8"
+      "bytes": 87080,
+      "sha256": "241da0be7a0b5c08ddafc2a27b162ed338fc458b74bad41944e544bb522ec71e"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -11445,8 +11460,8 @@
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.tsx",
-      "bytes": 15856,
-      "sha256": "d6dd74860536e86e3e86e56cfc779fd68253fa036c5722b97cd4c340e74d44c0"
+      "bytes": 16190,
+      "sha256": "ac14d5385c30a705f623b08238dbe8ac0211392b90a9103de7bfae4e541b64e6"
     },
     {
       "path": "app/game/spee/FieldBaseControls.tsx",
@@ -11522,6 +11537,16 @@
       "path": "app/game/spee/MapImport.tsx",
       "bytes": 2237,
       "sha256": "4baf0648d8344ca3dd3f5c0e3946090e15f6afca0460edebae469e1d7013219c"
+    },
+    {
+      "path": "app/game/spee/MissionHud.module.css",
+      "bytes": 1684,
+      "sha256": "cb851f173a3ae130b37924bed68ca1cb30679fa85c7a61be16e52906176d953c"
+    },
+    {
+      "path": "app/game/spee/MissionHud.tsx",
+      "bytes": 4075,
+      "sha256": "a59a72d6815f0244dd28257ce2175119d15cc39226f7ca069a231de7071c4989"
     },
     {
       "path": "app/game/spee/Orbit.ts",
@@ -11694,6 +11719,11 @@
       "sha256": "ed2b63715f14e32267d98b2549366eae8533f92530dd7114c1f5a7543931795e"
     },
     {
+      "path": "app/game/spee/SpaceFindsView.ts",
+      "bytes": 14106,
+      "sha256": "b8699577c99e794478dd6a466b1c31663b254dc4984f6d8d3ffbdfc73c5074cb"
+    },
+    {
       "path": "app/game/spee/SpaceGlass.tsx",
       "bytes": 469,
       "sha256": "45a5967c6f00c717a7a2722cdccac8b0461f96cfdddf775353e558b27cd3635b"
@@ -11710,13 +11740,13 @@
     },
     {
       "path": "app/game/spee/SpaceMarks.module.css",
-      "bytes": 1942,
-      "sha256": "87bc1c5008e590a55ad5d4aca19c875522cfe10fe26f26ada50b9c3fd1cc98c6"
+      "bytes": 2141,
+      "sha256": "ef97fee8b6bd39f4ea3c8ef8d8eb43ae7ecafb94aa0db871e644fe975e2de050"
     },
     {
       "path": "app/game/spee/SpaceMarks.ts",
-      "bytes": 3310,
-      "sha256": "8c8044bd83163d6741dec2e300c4af893f39ab83539998ec9802e417e37705dd"
+      "bytes": 3669,
+      "sha256": "b8d24988d3d2513ebf55ffbda4808671eaf3663b13a2f3b765205ae5c2ef7a2f"
     },
     {
       "path": "app/game/spee/SpacePanel.ts",
@@ -11745,8 +11775,8 @@
     },
     {
       "path": "app/game/spee/SpaceView.ts",
-      "bytes": 17166,
-      "sha256": "935b2fcbb74918440e4de673fb71f42e85e1238616c1e746ad8cf4dc2da5ff2b"
+      "bytes": 17378,
+      "sha256": "b427d7586971bf96055abae70fe97df70601165242f626269ba551e3af68145e"
     },
     {
       "path": "app/game/spee/SpeeMode.module.css",
@@ -11755,8 +11785,8 @@
     },
     {
       "path": "app/game/spee/SpeeMode.tsx",
-      "bytes": 40632,
-      "sha256": "82d5bd5d8003d6f9a7cbedd4523ae7362df7a6e375d41ee73a6fa435cc70e1cb"
+      "bytes": 40781,
+      "sha256": "92e09c25f7a41fbf1fd4a5159eff535766238972460c86d122b51d3751be1863"
     },
     {
       "path": "app/game/spee/StarDuelHud.module.css",
@@ -11770,13 +11800,33 @@
     },
     {
       "path": "app/game/spee/StarDuelView.ts",
-      "bytes": 16186,
-      "sha256": "edb377d84fc0a9e09121f324c013f95e9e61158097f9ed2d3fff58798db6ed30"
+      "bytes": 14319,
+      "sha256": "be745a045c7087e3dce6ee6bbe862c051b6ea1ba7e20c3cac97d234656cf4d71"
+    },
+    {
+      "path": "app/game/spee/StarFindHud.module.css",
+      "bytes": 1362,
+      "sha256": "82c02922898a85108d91e4a2540c74c0f18549c2266b54ced36c660bcbf2f115"
+    },
+    {
+      "path": "app/game/spee/StarFindHud.tsx",
+      "bytes": 1798,
+      "sha256": "6df00854ae72965cde902f36c05a398ae73c419609289d60b03dfcddd5176f42"
+    },
+    {
+      "path": "app/game/spee/StarRocks.ts",
+      "bytes": 4905,
+      "sha256": "448adc2eff7423f4909629f5b7de3adf245f11bb5e5d5a805d545cf6cb9a6378"
+    },
+    {
+      "path": "app/game/spee/StarSparks.ts",
+      "bytes": 2456,
+      "sha256": "2bc198270b2ab26701250a3c423104db4e5c3d49dbb3df1b758fb4d64880e041"
     },
     {
       "path": "app/game/spee/StarView.ts",
-      "bytes": 14568,
-      "sha256": "178696f1cc40567a40ff9539d7dd667c3b07bc3b3eb7b5391e446c2f4bfd39da"
+      "bytes": 15057,
+      "sha256": "f6b88233bda3efa880757d7d4b8e44e52fc75dd6a5494c4cfb4bbfe1f5fea7c6"
     },
     {
       "path": "app/game/spee/StationInteriorHud.module.css",
@@ -12009,6 +12059,11 @@
       "sha256": "67750199ebfb6090f32ca4f72427bb01388eb709459a6c3c8b253064ad5e6e71"
     },
     {
+      "path": "app/game/spee/data/exoMissions.json",
+      "bytes": 3132,
+      "sha256": "056683b82d7726bbb3220905f7270ad0d2bed3cb9d4bec58147755791c3dc8be"
+    },
+    {
       "path": "app/game/spee/data/exoMonsters.json",
       "bytes": 3797,
       "sha256": "97191557910b36f1591e65f9b13dc66ec22830d0a79549e6b14f4e781c9b7b68"
@@ -12055,8 +12110,8 @@
     },
     {
       "path": "app/game/spee/data/exoTech.json",
-      "bytes": 3315,
-      "sha256": "bc5f6fe343e539b897f0b7fb0296bc207e6ba0e7f30365a5908d001485356b19"
+      "bytes": 6246,
+      "sha256": "f0aa2482974f7b68f8afe2d953ac996e73fa148958b9854971cc5ca7c330dbed"
     },
     {
       "path": "app/game/spee/data/exoTitans.json",
@@ -12184,6 +12239,11 @@
       "sha256": "36d24d09bf5b2c7c14faf543aa676937966573f3b6602a2fe7b0e8ce520e88f0"
     },
     {
+      "path": "app/game/spee/data/spaceFinds.json",
+      "bytes": 1659,
+      "sha256": "cbd0e2e8eb3004a8172366b71baee9f657eeb45f59919927f56f7d9b8fcc2198"
+    },
+    {
       "path": "app/game/spee/data/starDuel.json",
       "bytes": 1778,
       "sha256": "a35d1a3c7cc8fc3720b69c36e1a6158475d3858c39e2e3a39a1479892979e13d"
@@ -12245,8 +12305,8 @@
     },
     {
       "path": "app/game/spee/exoBannedSession.ts",
-      "bytes": 10947,
-      "sha256": "203e0208676910dc0220a59d763468c22f59573552eac559ff3a2ab13ec08784"
+      "bytes": 11089,
+      "sha256": "8370c384e3a30d61ab52c71ba2d5114e676824aef405d84b1539226e32753b09"
     },
     {
       "path": "app/game/spee/exoBeasts.ts",
@@ -12310,8 +12370,8 @@
     },
     {
       "path": "app/game/spee/exoGadgets.ts",
-      "bytes": 4575,
-      "sha256": "eebe21aaab99ca396ebd26fdf60fb9e6ff70d3886af557ee681c3fa5c96de2bd"
+      "bytes": 4680,
+      "sha256": "6c282a3bac8e87ca16a826ce9cea3adf9ff800259daeefc64de340ebf93f0193"
     },
     {
       "path": "app/game/spee/exoGalleries.ts",
@@ -12335,13 +12395,13 @@
     },
     {
       "path": "app/game/spee/exoHunt.ts",
-      "bytes": 67758,
-      "sha256": "807aa7a14f89b650ea0577252073c463793647972a9ed2c2009b01bb69227983"
+      "bytes": 68153,
+      "sha256": "ab11cc5f2663f5e6edff54aeef5bd1c4ba2f54730404ca61d3139690b0d0d05b"
     },
     {
       "path": "app/game/spee/exoHuntSession.ts",
-      "bytes": 27228,
-      "sha256": "77b4af20298b634534cabad9e01c7a645965960d1230fbcbab8a4bc2e998da59"
+      "bytes": 28846,
+      "sha256": "c2388c57e05506fdbb611cdf8650e662bbf636fa1a99253fbc28dec0d860d1d4"
     },
     {
       "path": "app/game/spee/exoHuntState.ts",
@@ -12389,6 +12449,16 @@
       "sha256": "7a16eceeb5c066276d60629cd5b5a524408b296ec3de6dcb1f02c66d24af6c05"
     },
     {
+      "path": "app/game/spee/exoMissionSession.ts",
+      "bytes": 15750,
+      "sha256": "1615eca9dd745b901c0f15086f1b6353533c332ed4e469198e280962febe85ea"
+    },
+    {
+      "path": "app/game/spee/exoMissions.ts",
+      "bytes": 9746,
+      "sha256": "8ab5bf75217a8d4fd9a784a7a8106e5fa874456c54ac8862b1b832b9b43cbee9"
+    },
+    {
       "path": "app/game/spee/exoMonsters.ts",
       "bytes": 18043,
       "sha256": "ad96a8acd18510d9aa3a064a09ed70c03a062818d6ab516d79cc09cfd87b2fb0"
@@ -12400,8 +12470,8 @@
     },
     {
       "path": "app/game/spee/exoMountSession.ts",
-      "bytes": 32960,
-      "sha256": "11ef12a4f221c230d095f79241a6bfce749ec42dcca6f7a6a686010f93fd293e"
+      "bytes": 32989,
+      "sha256": "c1f79a0d059642b12c46d1c340fedda6a2979cd798d24a2ccc67d86c2febaaed"
     },
     {
       "path": "app/game/spee/exoMountSounds.ts",
@@ -12427,6 +12497,11 @@
       "path": "app/game/spee/exoPlants.ts",
       "bytes": 29483,
       "sha256": "6d361c8e8a3cb358b803fe8b0faed9d6365a3b1c52107dcf491784461c81e216"
+    },
+    {
+      "path": "app/game/spee/exoRelicRules.ts",
+      "bytes": 9104,
+      "sha256": "27f2d39770219d0f1b21ab6f95853e3c9df179372d9ec69e2c41608b1a771f89"
     },
     {
       "path": "app/game/spee/exoRelief.ts",
@@ -12485,13 +12560,13 @@
     },
     {
       "path": "app/game/spee/exoTech.ts",
-      "bytes": 6150,
-      "sha256": "ca29ee93a35a08e5d7d2e92713cfd79dd227c9abaafbe4a351f7d0b4a0ba38d2"
+      "bytes": 8236,
+      "sha256": "4999d8713e61550ca49549903b44f43dae170d957040348980ea13d98f0f1fba"
     },
     {
       "path": "app/game/spee/exoTechRules.ts",
-      "bytes": 13506,
-      "sha256": "32e59545c7fa5daa14041538cff219a4ca47d7f331c6fd0043acdb79ac1bee44"
+      "bytes": 14016,
+      "sha256": "2b85540c546feab127c4f2bff576f683a0ac78e1387f047b34742fe693db0b50"
     },
     {
       "path": "app/game/spee/exoTerrain.ts",
@@ -12525,8 +12600,8 @@
     },
     {
       "path": "app/game/spee/exoVision.ts",
-      "bytes": 4000,
-      "sha256": "cfcaaaa730b3ea01d3bc93d6bba7d16672f7ae187177a26a8c31b8d37b5f4ece"
+      "bytes": 4017,
+      "sha256": "7f05b6a02d315e39145cc5b1557f906aac9cd63b3663284fe25a4a14cafdef39"
     },
     {
       "path": "app/game/spee/exoWeather.ts",
@@ -12665,8 +12740,8 @@
     },
     {
       "path": "app/game/spee/inputs.ts",
-      "bytes": 12061,
-      "sha256": "dcc8a9a4b455cd81420e4063f0387f30c0f53fad9690bb091aef98a83fe00a66"
+      "bytes": 12132,
+      "sha256": "d3a21ef49d2fc6591b7f915cea53ba9b867c7eea3c82f629cc0721760988204c"
     },
     {
       "path": "app/game/spee/land.ts",
@@ -12929,9 +13004,19 @@
       "sha256": "b48359963d87cda155c420b32237c441862f4676e56b6edd24b88eae299a591f"
     },
     {
+      "path": "app/game/spee/spaceFinds.ts",
+      "bytes": 7949,
+      "sha256": "8ede9a2468187de215d99ddac2469260a95b67b256fcb5e46b11dadb710fd519"
+    },
+    {
+      "path": "app/game/spee/spaceFindsSession.ts",
+      "bytes": 14890,
+      "sha256": "e15fd465e92034e8b125805c8d76f5b812d33505a23b18cdb6e25bdc3a70e05f"
+    },
+    {
       "path": "app/game/spee/spaceSight.ts",
-      "bytes": 2102,
-      "sha256": "e1ca2aeed41dc5e0bda5d073acd9e0b201a725a9e88744f6bbc3485bd6fbe32d"
+      "bytes": 3146,
+      "sha256": "32b1c1d7cd8436a3840116167a25e4b0f7cea7c996925f48fbb68c58bfa71b38"
     },
     {
       "path": "app/game/spee/spaceSurvey.ts",

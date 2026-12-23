@@ -71,7 +71,7 @@ export type ExoHuntInput = {
   crowd?: boolean;
 };
 /** A call left on the ground. It speaks to the ears only, and brings no honour. */
-export type ExoDecoy = ExoPoint & {from: number; until: number; drawn: Record<string, true>};
+export type ExoDecoy = ExoPoint & {from: number; until: number; drawn: Record<string, true>; /** The voice of the mask, not a machine on the ground. */ voice?: true};
 /** Transient encounter information, separate from the resident's metabolic energy. */
 export type ExoEncounter = {
   hp: number; mode: Behaviour; until: number; lastSeen: ExoPoint; forget: number;
@@ -1030,6 +1030,8 @@ function support(frame: Frame, action: ExoHuntAction | null) {
     const next = stepExoHarvest(s, hunt.taking, {
       at: {...frame.world, ...point(e)}, held: !!input.harvest, interrupted, jd: input.jd,
     });
+    // Two tusks and a line of light: the skin comes away in half the time.
+    if (next.taking && hunt.tech.flay) next.taking = {...next.taking, ticks: next.taking.ticks + techTuning.flayer.pace - 1};
     if (next.taking && !hunt.taking) emit(frame, {type: 'taking', id: next.taking.id});
     if (hunt.taking && !next.taking && !next.trophy) emit(frame, {type: 'interrupted', id: hunt.taking.id});
     if (next.trophy) emit(frame, {type: 'trophy', trophy: next.trophy});
@@ -1042,7 +1044,9 @@ function tick(frame: Frame) {
   const {hunt, input} = frame;
   const now = ++hunt.save.tick;
   frame.hurt = false; frame.noise = 0;
-  setCloak(frame, !!input.cloak && input.maskOn !== false && hunt.save.charge > 0 &&
+  // The sphere of the banished veils without the mask.
+  const pearl = now < hunt.tech.veilUntil;
+  setCloak(frame, (pearl || !!input.cloak && input.maskOn !== false && hunt.save.charge > 0) &&
     now >= hunt.revealedUntil && !hunt.taking && !hunt.healUntil);
   const action = hunt.pending;
   hunt.pending = null;
@@ -1085,7 +1089,7 @@ function tick(frame: Frame) {
   support(frame, action);
   const s = hunt.save;
   if (now >= hunt.restUntil) s.stamina = Math.min(hunter.stamina, s.stamina + hunter.staminaPerSecond / clock.hz);
-  if (hunt.cloaked) {
+  if (hunt.cloaked && !pearl) {
     s.charge = Math.max(0, s.charge - mask.cloakPerSecond / clock.hz);
     hunt.rechargeAt = now + mask.rechargeDelay;
     if (!s.charge) reveal(frame);

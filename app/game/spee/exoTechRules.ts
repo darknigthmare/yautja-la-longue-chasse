@@ -2,6 +2,7 @@ import hunting from './data/exoHuntTuning.json';
 import {gadgetThrow, sweepField} from './exoGadgets';
 import {anchorOf, plantedNear, plantedReady, techLeft, techOf, techTuning as tuning, type Planted, type TechKind} from './exoTech';
 import {rangeTo, travel, type ExoPoint} from './exoTerrain';
+import {runRelic, tendPlanted, tendRelics} from './exoRelicRules';
 import type {ExoEncounter, Frame, Hands, Target} from './exoHunt';
 
 const {clock, aim, mask, hunter} = hunting, rad = Math.PI / 180;
@@ -22,7 +23,7 @@ export function runTech(f: Frame, kind: TechKind, h: Hands) {
   const no = (reason: Parameters<Hands['refuse']>[1]) => h.refuse(f, reason);
   if (t.lost) return no('bracelet');
   if (now < t.nextUse) return no('busy');
-  const said = (state: 'used' | 'taken' | 'off') => { t.nextUse = now + tuning.useTicks; h.emit(f, {type: 'tech', kind, state}); };
+  const said = (state: 'used' | 'taken' | 'off') => { t.nextUse = now + tuning.useTicks; if (state === 'used') t.shown = {kind, tick: now}; h.emit(f, {type: 'tech', kind, state}); };
 
   if (kind === 'map') { t.map = !t.map; return said(t.map ? 'used' : 'off'); }
   if (kind === 'shield') {
@@ -44,11 +45,12 @@ export function runTech(f: Frame, kind: TechKind, h: Hands) {
   if (kind === 'hook') return cable(f, h, said, no);
   if (kind === 'solvent') return pour(f, h, said, no);
 
-  const own = plantedNear(t, e, radius, kind);
+  const own = kind === 'shrine' ? undefined : plantedNear(t, e, radius, kind);
   if (own) {
     t.out = t.out.filter(p => p !== own); if (kind !== 'sift' && kind !== 'destruct') t.used[kind] = Math.max(0, (t.used[kind] ?? 1) - 1);
     return said('taken');
   }
+  if (kind !== 'mine' && kind !== 'laser' && kind !== 'shock' && kind !== 'sift' && kind !== 'destruct') return runRelic(f, kind, h, said, no, pay);
   if (kind === 'sift' || kind === 'destruct') {
     if (t.out.some(p => p.kind === kind)) return no('tech');
     if (kind === 'sift' && hunt.save.charge >= mask.charge) return no('full');
@@ -121,6 +123,7 @@ function pour(f: Frame, h: Hands, said: Said, no: No) {
 export function tendTech(f: Frame, h: Hands) {
   const {hunt, e, terrain, log, world} = f, t = hunt.tech, now = hunt.save.tick, {radius} = terrain;
   if (t.line && now >= t.line.until) t.line = null;
+  tendRelics(f, h);
   if (t.falcon) {
     const {everyTicks, reachM, markTicks, restTicks, riseTicks} = tuning.drone;
     if (now >= t.falcon.until) { t.falcon = null; t.falconAt = now + restTicks; h.emit(f, {type: 'tech', kind: 'drone', state: 'taken'}); }
@@ -131,7 +134,8 @@ export function tendTech(f: Frame, h: Hands) {
   }
   for (const p of [...t.out]) {
     const gone = () => { t.out = t.out.filter(o => o !== p); };
-    if (p.kind !== 'sift' && p.kind !== 'destruct' && now === p.from + tuning[p.kind].armTicks) h.emit(f, {type: 'tech', kind: p.kind, state: 'ready'});
+    if (p.kind !== 'sift' && p.kind !== 'destruct' && p.kind !== 'beacon' && now === p.from + tuning[p.kind].armTicks) h.emit(f, {type: 'tech', kind: p.kind, state: 'ready'});
+    if (p.kind === 'noose' || p.kind === 'beacon' || p.kind === 'shrine') { if (tendPlanted(f, h, p)) gone(); continue; }
     if (!plantedReady(p, now)) continue;
     if (p.kind === 'mine') {
       const {treadM, reachM, damage, staggerTicks, selfM, selfHarm} = tuning.mine;
@@ -153,8 +157,8 @@ export function tendTech(f: Frame, h: Hands) {
   }
   // Left far behind, others wait in the rack of the shuttle.
   if (now % 40 === 0 && t.out.length) t.out = t.out.filter(p => {
-    if (p.kind === 'destruct' || rangeTo(e, p, radius).distance <= tuning.leaveM) return true;
-    if (p.kind !== 'sift') t.used[p.kind] = Math.max(0, (t.used[p.kind] ?? 1) - 1);
+    if (p.kind === 'destruct' || p.kind === 'beacon' || rangeTo(e, p, radius).distance <= tuning.leaveM) return true;
+    if (p.kind !== 'sift' && p.kind !== 'shrine') t.used[p.kind] = Math.max(0, (t.used[p.kind] ?? 1) - 1);
     return false;
   });
 }

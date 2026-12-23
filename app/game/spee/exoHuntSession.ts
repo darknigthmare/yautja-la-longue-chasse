@@ -1,3 +1,4 @@
+import type {MissionScene} from './exoMissionSession';
 import type {LeapCue, LeapScene} from './exoLeapSession';
 import type {MountScene} from './exoMountSession';
 import {MonsterMotion} from './exoMonsters';
@@ -9,7 +10,7 @@ import {makeTerrain, rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerra
 import {stream as streamTuning} from './data/exoIdentity.json';
 import {inStream} from './exoNaturalist';
 import {seedOf} from './starCatalog';
-import {exoHuntBody, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
+import {exoHuntBody, exoSpecies, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
 import {
   createExoHunt, exoCoreReady, exoResidentControl, readExoSight, stepExoHunt,
   type ExoHunt, type ExoHuntInput, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
@@ -47,6 +48,7 @@ const refusal: Partial<Record<string, string>> = {
   core: 'Aucune carotte exploitable ici', decoy: 'Leurre en recharge', spear: 'Arme plantée au loin · Allez la reprendre',
   mask: 'Le masque guide cette arme · Remettez-le', still: 'Restez immobile pour tirer',
   tech: 'Plus rien de tel au bracelet · La navette en garde', bracelet: 'Bracelet détruit · Un autre attend à la navette',
+  sample: 'Rien à prélever · Corps à vos pieds ou bête prise', voice: 'Aucune voix apprise ici · Analysez une bête',
   young: 'Des jeunes sont dans le souffle', crowd: 'Des habitants vivent ici', ship: 'La navette est trop près',
   anchor: 'Rien à accrocher dans l’axe', falcon: 'Le faucon se recharge', spoils: 'Un crâne vous revient ici · Prélevez-le d’abord',
   trap: 'Vos trois pièges sont posés · Reprenez-en un', sensor: 'Vos deux capteurs sont posés · Reprenez-en un',
@@ -250,7 +252,16 @@ export class ExoHuntSession {
         if (kind === 'destruct') this.say(state === 'used' ? 'Compte à rebours lancé · Éloignez-vous' : 'Compte à rebours arrêté', state === 'used' ? 'warn' : 'good');
         else if (kind === 'drone') this.say(state === 'used' ? 'Faucon en vol · Il marque ce qui vit' : state === 'off' ? 'Faucon rappelé' : 'Faucon rentré à l’épaule');
         else if (kind === 'sift') this.say(state === 'used' ? 'Puits planté · Restez à côté' : this.hunt.save.charge >= tuning.mask.charge ? 'Masque rechargé' : 'Puits replié', state === 'used' ? 'plain' : 'good');
-        else if (state === 'ready') this.say(name + ' · Armée', 'good');
+        else if (kind === 'snare') this.say('Chaînes serrées · Elles brûlent', 'good');
+        else if (kind === 'shard') this.say('Aiguilles plantées · Souffle coupé', 'good');
+        else if (kind === 'sampler') this.say(state === 'used' ? 'Prélèvement injecté · Le masque suit cette espèce' : 'Le prélèvement n’agit plus', state === 'used' ? 'good' : 'plain');
+        else if (kind === 'mimic') this.say('Votre masque rend la voix volée', 'good');
+        else if (kind === 'pearl') this.say(state === 'used' ? 'Voile de la bille' : 'La bille est grillée', state === 'used' ? 'good' : 'warn');
+        else if (kind === 'flayer') this.say(state === 'used' ? 'Outil de dépouille en main' : 'Outil de dépouille rangé');
+        else if (kind === 'shrine') { if (state !== 'ready') this.say(state === 'used' ? 'L’autel descend près de vous' : 'L’autel repart', state === 'used' ? 'good' : 'plain'); }
+        else if (kind === 'keel') break;
+        else if (state === 'used' && (kind === 'noose' || kind === 'beacon')) this.say(kind === 'noose' ? 'Collet tendu · Laissez-le s’armer' : 'Balise plantée · Le masque la voit');
+        else if (state === 'ready') this.say(name + (kind === 'noose' ? ' · Prêt' : ' · Armée'), 'good');
         else if (state === 'taken') this.say(name + ' · Reprise');
         else if (state === 'off' && kind === 'laser') this.say(name + ' · Éteinte');
         break;
@@ -273,7 +284,7 @@ export class ExoHuntSession {
       case 'parried': this.say('Coup paré · Ripostez', 'good'); break;
       case 'recall': this.say((event.by ? launcherOf(event.by)!.name : this.kit.main.name) + ' · Rappel par le bracelet'); break;
       case 'spear': this.say(this.kit.main.name + ' · En main', 'good'); break;
-      case 'decoy': this.say(event.on ? 'Leurre posé · Il attire les prédateurs' : 'Leurre éteint'); break;
+      case 'decoy': if (!event.on || !this.hunt.decoy?.voice) this.say(event.on ? 'Leurre posé · Il attire les prédateurs' : 'Leurre éteint'); break;
       case 'gadget': {
         const trap = event.kind === 'trap';
         if (event.state === 'taken') this.say(trap ? 'Piège repris' : 'Capteur repris');
@@ -411,9 +422,10 @@ export class ExoHuntSession {
       shaft: this.shaft(log, world),
       wind: world && log.exo ? wrap(exoWind(world, jd) - log.exo.heading) : 0,
       hurt: seen.threats.length > 0 || save.health < tuning.hunter.health,
-      air: airNote(this.air), decoy: {ready: save.tick >= this.hunt.nextDecoy && save.charge >= decoyTuning.charge, left: this.hunt.decoy ? (this.hunt.decoy.until - save.tick) / decoyTuning.lifeTicks : 0},
-      gadgets: world && log.exo ? readGadgets(this.hunt.gadgets, log, world, log.exo, exoHuntBody(world)!.radius, save.tick, this.hunt.tech.falcon) : null,
+      air: airNote(this.air), decoy: {ready: save.tick >= this.hunt.nextDecoy && save.charge >= decoyTuning.charge, left: this.hunt.decoy ? (this.hunt.decoy.until - save.tick) / (this.hunt.decoy.until - this.hunt.decoy.from) : 0},
+      gadgets: world && log.exo ? readGadgets(this.hunt.gadgets, log, world, log.exo, exoHuntBody(world)!.radius, save.tick, this.hunt.tech.falcon, this.hunt.tech.trail) : null,
       tech: world && log.exo ? readTech(this.hunt.tech, save.tick, hz, log.exo, exoHuntBody(world)!.radius, save.charge) : null,
+      trail: world && this.hunt.tech.trail ? exoSpecies(world, this.hunt.tech.trail.niche)?.name ?? null : null,
       rival: seen.sight && seen.sight.id === this.known?.id ? this.known : null,
       arm: this.hunt.blade?.arm, riposte: save.tick < this.hunt.riposteUntil,
       weapon: {name: this.kit.main.name, short: shortName(this.kit.main), thrown: !!this.kit.main.thrown},
@@ -428,5 +440,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene};
+export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

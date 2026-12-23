@@ -1,3 +1,4 @@
+import {ExoMissionView,kneel} from './ExoMissionView';
 import type {TitanView} from './ExoTitanView';
 import {climbPose,layAgainst} from './ExoClimb';
 import * as T from 'three';
@@ -82,6 +83,9 @@ export class ExoView{
   private readonly ruins:ExoRuinView;
   private readonly veins=new ExoVeinView();
   private readonly camps=new ExoCampView();
+  private readonly missions=new ExoMissionView();
+  /** How far the hunter bows over one of their own. */
+  private bow=0;
   private readonly cities=new CityView();
   private readonly tone=new T.Color();
   private readonly jolt=new T.Vector3();
@@ -112,7 +116,7 @@ export class ExoView{
     this.combat.equip(this.hunter);
     this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
-    this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
+    this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.shadow,this.aim,this.leap.mark);
   }
 
@@ -306,6 +310,8 @@ export class ExoView{
       if(!hang&&!seat&&this.hunter.visible)this.leap.pose(this.hunter);
       this.hand+=(Number(!!hunt?.mounts?.offering&&foot)-this.hand)*(1-Math.exp(-dt*5));
       if(this.hand>.01&&!seat&&!hang)offer(this.hunter,this.hand);
+      this.bow+=(Number(!!hunt?.mission?.bowing&&foot)-this.bow)*(1-Math.exp(-dt*3.5));
+      if(this.bow>.01&&!seat&&!hang)kneel(this.hunter,this.bow,f.time);
       // Up into the saddle and down from it: a bound, never a cut.
       if(!!seat!==this.seated){this.seated=!!seat;if(foot&&!hang)this.hop.copy(this.last).sub(this.hunter.position).clampLength(0,4);}
       this.hop.multiplyScalar(Math.exp(-dt*8));
@@ -326,10 +332,11 @@ export class ExoView{
       else this.cities.root.visible=false;
       const halts=[...hunt?.camp?.fires.map(n=>n.fire)??[],...hunt?.camp?.camp?[hunt.camp.camp]:[]]
         .filter(p=>rangeTo(e,p,b.radius).distance<260).map(({lat,lon})=>({lat,lon,clear:4.6}));
-      this.life.clearings=[...town?[{lat:town.city.lat,lon:town.city.lon,clear:town.city.radius+3}]:[],...hunt?.ruins?.sites.map(r=>r.site)??[],...halts];
+      this.life.clearings=[...town?[{lat:town.city.lat,lon:town.city.lon,clear:town.city.radius+3}]:[],...hunt?.ruins?.sites.map(r=>r.site)??[],...halts,...ExoMissionView.clearings(hunt?.mission)];
       if(chart)this.ruins.update(hunt?.ruins,chart,b,f.time,vision,this.world.still.matches);
       if(chart&&!e.underground&&h<1200)this.camps.update(hunt?.camp,chart,{time:f.time,feet:pos,radius:b.radius,veiled:!!session?.hunt.cloaked,sun:air.key.color});
       else this.camps.hide();
+      this.missions.update(e.underground?null:hunt?.mission,chart?{time:f.time,dt,chart,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},feet:pos,sun:air.key.color,night:masked?.35:1-T.MathUtils.smoothstep(this.sky.sunlight.y,-.05,.24),own:this.world.hunterId,still:this.world.still.matches}:null);
       this.veins.root.visible=!!chart&&!e.underground&&!!hunt?.veins?.length;
       if(chart&&hunt?.veins)this.veins.update(hunt.veins,chart,vision);
       if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt,fall:weather.fall,wet:weather.wet},{system:f.systemId,body:b.id},hunt?.wild);
@@ -342,10 +349,10 @@ export class ExoView{
         spear:session.hunt.spear?chart.position(session.hunt.spear).setY(surface(chart.position(session.hunt.spear).x,chart.position(session.hunt.spear).z)):undefined});
       else{this.combat.root.visible=false;this.combat.flash.intensity=0;}
       if(session&&chart&&foot&&!e.underground)this.gadgets.update(session.hunt.gadgets,session.now,{chart,ground:surface,feet:pos,camera:c,places:this.life.places,
-        marks:gadgetMarks(session.hunt.tech.falcon?[...session.hunt.gadgets,session.hunt.tech.falcon]:session.hunt.gadgets,log,{system:f.systemId,body:b.id},session.hunt.save.tick),still:this.world.still.matches});
+        marks:gadgetMarks([...session.hunt.gadgets,...session.hunt.tech.falcon?[session.hunt.tech.falcon]:[],...session.hunt.tech.trail?[session.hunt.tech.trail]:[]],log,{system:f.systemId,body:b.id},session.hunt.save.tick),still:this.world.still.matches});
       else this.gadgets.root.visible=false;
       if(session&&chart&&foot&&!e.underground)this.tech.update(hunt!,{chart,surface,feet,camera:c,hunter:this.hunter,combat:this.combat,first:this.world.firstPerson,yaw,dt,time:f.time,
-        places:this.life.places,ship:e.ship?chart.position(e.ship):undefined,world:{system:f.systemId,body:b.id},still:this.world.still.matches});
+        places:this.life.places,hoist:this.life.hoist,ship:e.ship?chart.position(e.ship):undefined,world:{system:f.systemId,body:b.id},still:this.world.still.matches});
       else this.tech.hide();
       // Blades, bolt and blood are hidden on arrival. Build their shaders now, not at the first shot.
       air.key.castShadow=cast;
@@ -373,7 +380,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.banned.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.banned.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

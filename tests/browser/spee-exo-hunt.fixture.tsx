@@ -14,6 +14,7 @@ import {mul,starSystem,STAR_SYSTEMS,stellarPositions} from '../../app/game/spee/
 import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
 import {banishedAt,banishedIn,foeShip,type FoeShip} from '../../app/game/spee/starDuel';
+import {MISSION_KEY,acceptMission,bloodTrail,bodySite,missionSite,missionTuning,newMissionRegister,sitePoint,type MissionKind,type MissionStep} from '../../app/game/spee/exoMissions';
 import {bannedTuning} from '../../app/game/spee/exoBanned';
 import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
 import {NATURALIST_KEY,hamletsNear,newNaturalist,snaresNear} from '../../app/game/spee/exoNaturalist';
@@ -43,7 +44,7 @@ type Sky={/** A banished hunter of this rank walks here, whatever the biome. */e
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
 /** A real city of this style. `at` and `look`: metres of its plan, or 'roof' for the nearest tall terrace. */
 type CityStage={style?:string;sun:number;at:[number,number]|'roof';look?:[number,number]};
-type Stage={/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -223,7 +224,18 @@ async function stage(o:Stage){
     }
     if(!done)throw Error('Aucun lieu '+(o.snare??'habité'));
   }
-  if(o.fire==='none'){
+  localStorage.removeItem(MISSION_KEY);
+  if(o.errand){
+    if(o.errand.fuse)missionTuning.wreck.fuseS=o.errand.fuse;
+    const q=o.errand,terrain=makeTerrain(body,[],o.system),r=acceptMission(newMissionRegister(),q.kind,missionJD(s)),m={...r.active!,...w};
+    let site=null;for(let i=0;i<60&&!site;i++)site=missionSite(m,travel(e,i*2.4,i*400,body.radius),terrain);
+    if(!site)throw Error('Aucun terrain pour '+q.kind);
+    Object.assign(m,{site,step:q.step,found:q.found??(q.kind==='trail'&&q.step!=='find'&&q.step!=='track'?missionTuning.trail.traces:0)});
+    localStorage.setItem(MISSION_KEY,JSON.stringify({...r,active:m}));
+    const goal=q.from==='site'?site:q.from==='body'?bodySite(m,body.radius):q.from==='core'?sitePoint(site,missionTuning.wreck.coreAt as [number,number],body.radius):bloodTrail(m,body.radius)[q.found??0];
+    const p=travel(goal,site.heading+(q.side??Math.PI),q.distance,body.radius);Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=rangeTo(e,goal,body.radius).bearing;
+    if(q.ship!==undefined){const at=travel(goal,site.heading+2,q.ship,body.radius);e.ship={...e.ship!,lat:at.lat,lon:at.lon};}
+  }else if(o.fire==='none'){
     // Level ground, for a shelter of one's own.
     const terrain=makeTerrain(body),from={lat:e.lat,lon:e.lon};
     for(let i=0;i<900;i++){

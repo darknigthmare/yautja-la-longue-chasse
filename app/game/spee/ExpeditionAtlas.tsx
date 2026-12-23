@@ -1,3 +1,4 @@
+import {MissionLine} from './MissionHud';
 import {useState,type ReactNode} from 'react';
 import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './earthRegister';
 import {FrontierRoutes} from './FrontierRoutes';
@@ -9,6 +10,7 @@ import {calledAs,units} from './spaceDrive';
 import {SpaceGlass} from './SpaceGlass';
 import {cellCount} from './fieldKit';
 import {StarDuelHud} from './StarDuelHud';
+import {StarFindHud} from './StarFindHud';
 import {AU} from './solar';
 import type {Expedition,Frame} from './Expedition';
 import base from './SpeeMode.module.css';
@@ -180,6 +182,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
     <div className={base.mission+' '+css.helm}>
       <div className={base.eyebrow}>{system.name}</div>
       <h2>{labels[flight.mode]}</h2>
+      {f.mission&&!f.mission.here&&<MissionLine mission={f.mission}/>}
       <select aria-label="Destination locale" data-spee-action="stellar-target" value={target.id} disabled={!!flight.leg||berthed}
         onChange={e=>{game.stellarTarget(e.currentTarget.value);e.currentTarget.blur();}}>
         {system.bodies.map(b=><option key={b.id} value={b.id}>{log.charts?.observations[b.id]?'✓ ':''}{calledAs({...b,known:identified(log,b.id)})}</option>)}
@@ -198,7 +201,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
     <div className={base.prompt+' '+css.centre}>
       {flight.warning&&<strong role="status">{flight.warning}</strong>}
       {starLanding(flight)&&<button data-star-action="land" onClick={()=>game.exo('land')}><kbd>N</kbd>Descendre sur {calledAs({...target,known:identified(log,target.id)})}</button>}
-      {!flight.leg&&station&&!berthed&&(info.canDock?action('dock','E','Amarrer'):<small>Approche du quai · Face au sas, sous 35 u/s</small>)}
+      {!flight.leg&&station&&!berthed&&(info.canDock?action('dock','E','Amarrer'):range<8000&&<small>Approche du quai · Face au sas, sous 35 u/s</small>)}
       {berthed&&<>
         {job?job.station===flight.target&&job.sampled?action('job','','Déposer le rapport · +35 %'):
           <><small>{job.sampled?'Livrer à ':'Scanner puis revenir · '}{goal?.name}</small>{action('abandon','','Annuler le contrat')}</>:
@@ -219,6 +222,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
       </>}
     </div>
     {duel}
+    {f.finds&&<StarFindHud finds={f.finds} busy={!!f.duel?.note} act={()=>game.tend()} fire={down=>game.inputs.hold('KeyR',down)} drop={()=>game.stellar('boost')}/>}
     <div className={base.instructions}>Z / W · Avancer　 Maj · Accélérer　 Flèches ou glisser · Orienter　 Page ↑ / ↓ · Monter, descendre　 , / . · Roulis</div>
     {pad}
   </>;

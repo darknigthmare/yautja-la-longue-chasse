@@ -141,6 +141,15 @@ function techSound(kind: string, state: string): SceneAudioSound | undefined {
   if (kind === 'hook') return { noises: [noise(5200, 900, .16, .26)] };
   if (kind === 'map') return { tones: [tone(1200, 1650, .1, .02), tone(1650, 2100, .1, .018, .1)] };
   if (kind === 'destruct') return state === 'used' ? { tones: [tone(300, 1300, .6, .06)] } : { tones: [tone(1300, 300, .4, .05)] };
+  if (kind === 'snare') return { tones: [tone(140, 620, .3, .07), tone(1240, 420, .5, .03, .16)], noises: [noise(3400, 700, .5, .2)] };
+  if (kind === 'shard') return state === 'used' ? { tones: [tone(210, 96, .7, .14), tone(1700, 2300, .3, .02, .1)], noises: [noise(900, 260, .6, .2)] } : hunt.scan;
+  if (kind === 'sampler') return { tones: [tone(760, 1240, .3, .03)], noises: [noise(5200, 2100, .3, .08)] };
+  // The stolen voice, bent by the machine that plays it.
+  if (kind === 'mimic') return { tones: [tone(300, 150, .7, .1), tone(310, 420, .5, .07, .55), tone(155, 80, .9, .06, .1)], noises: [noise(1300, 400, .8, .1)] };
+  if (kind === 'keel') return { noises: [noise(7200, 2600, .22, .16)] };
+  if (kind === 'pearl') return state === 'used' ? { tones: [tone(2100, 520, .5, .03)], noises: [noise(3200, 900, .5, .06)] } : { noises: [noise(5200, 1200, .4, .16)] };
+  if (kind === 'flayer') return { tones: [tone(state === 'used' ? 480 : 900, state === 'used' ? 900 : 420, .2, .04)] };
+  if (kind === 'shrine') return { tones: [tone(48, 74, 1.8, .16), tone(96, 148, 1.8, .07)], noises: [noise(320, 120, 1.6, .1)] };
   if (state === 'ready') return hunt.armed;
   return state === 'used' ? hunt.toss : hunt.scan;
 }

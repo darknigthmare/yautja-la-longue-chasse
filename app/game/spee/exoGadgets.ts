@@ -61,12 +61,12 @@ export function gadgetMarks(all: readonly Marked[], log: Pick<SpaceLog, 'biosphe
   }));
 }
 /** What the gauntlet lists: the closest mark, then how many more. */
-export function readGadgets(all: readonly Gadget[], log: Pick<SpaceLog, 'biosphere'>, world: ExoWorld, eye: ExoPoint & {heading: number}, radius: number, tick: number, sky?: Marked | null) {
-  const marks = gadgetMarks(sky ? [...all, sky] : all, log, world, tick).map(m => ({...m, ...rangeTo(eye, m, radius)})).sort((a, b) => a.distance - b.distance);
+export function readGadgets(all: readonly Gadget[], log: Pick<SpaceLog, 'biosphere'>, world: ExoWorld, eye: ExoPoint & {heading: number}, radius: number, tick: number, sky?: Marked | null, trail?: Marked | null) {
+  const marks = gadgetMarks([...all, ...sky ? [sky] : [], ...trail ? [trail] : []], log, world, tick).map(m => ({...m, ...rangeTo(eye, m, radius)})).sort((a, b) => a.distance - b.distance);
   const holding = all.find(g => g.held), near = gadgetNear(all, eye, radius), at = holding && rangeTo(eye, holding, radius);
   return {
     traps: gadgetsLeft(all, 'trap'), sensors: gadgetsLeft(all, 'sensor'), out: all.length, near: near?.kind ?? null, count: marks.length,
-    mark: marks[0] ? {by: sky && sky.marks[marks[0].id] > tick ? 'Faucon' : 'Capteur', name: marks[0].name, hunter: marks[0].hunter, distance: marks[0].distance, turn: wrap(marks[0].bearing - eye.heading)} : null,
+    mark: marks[0] ? {by: sky && sky.marks[marks[0].id] > tick ? 'Faucon' : trail && trail.marks[marks[0].id] > tick ? 'Piste' : 'Capteur', name: marks[0].name, hunter: marks[0].hunter, distance: marks[0].distance, turn: wrap(marks[0].bearing - eye.heading)} : null,
     holding: at ? {distance: at.distance, turn: wrap(at.bearing - eye.heading)} : null,
   };
 }

@@ -17,4 +17,5 @@
 .glass [data-part=tag][data-state=aimed] b{font-size:16px}
 .glass [data-part=tag][data-state=scan]{font-size:12px}
 .glass [data-part=tag][data-state=target]>i{border-color:#ffc46a}
+.glass [data-part=tag][data-edge=true]>i{width:0;height:0;left:-8px;top:-8px;border:8px solid transparent;border-top:0;border-bottom:15px solid #89efdc;background:none;transform:rotate(var(--turn))}
 @media(max-width:600px){.glass [data-part=tag]{font-size:12px}.glass [data-part=tag][data-state=aimed] b{font-size:14px}.glass [data-part=tag]>span{left:16px}.glass [data-part=tag][data-side=left]>span{right:16px}}
