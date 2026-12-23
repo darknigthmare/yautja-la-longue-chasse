@@ -845,33 +845,47 @@ const scenes={
     await g.start({...home,third:true,animals:[stalker(9)],hunt:{kits:3},surveyed:['stalker']});
     const [take]=(await kill(g)).takes;await pause(700);await g.walkTo(take);await page.locator('[data-hunt-take]').waitFor();
     await key('p');await page.locator('[data-rites="mark"]').waitFor();await g.shot('240-rites');
-    const seen=[];await page.keyboard.down('e');
-    for(let i=0;i<9;i++){
-      const rite=await page.locator('[data-rites]').getAttribute('data-rites');if(rite==='none')break;seen.push(rite);
-      if(rite==='flay'){await pause(1400);await g.shot('241-ecorcher');}
-      await page.waitForFunction(r=>document.querySelector('[data-rites]')?.dataset.rites!==r,rite,{timeout:90000});
-      if(rite==='flay'){await page.keyboard.up('e');await pause(300);await g.shot('242-ecorche');await page.keyboard.down('e');}
+    const now=()=>page.evaluate(()=>document.querySelector('[data-rites]')?.dataset.rites??'');
+    const during=async(k,name)=>{await page.waitForFunction(n=>parseInt(getComputedStyle(document.querySelector('[data-rite-hold]')??document.body).getPropertyValue('--fill'))>=n,k,{timeout:60000,polling:30});await g.shot(name);};
+    const seen=[],views={tooth:[[45,'241-croc']],flay:[[50,'242-ecorcher']],hide:[[60,'243-lever-la-peau']],spine:[[50,'244-colonne-arrachee'],[90,'245-colonne-levee']]};
+    for(let i=0;i<10;i++){
+      const rite=await now();if(!rite||rite==='none')break;seen.push(rite);
+      if(rite==='claw')await key('v');
+      await page.keyboard.down('e');if(rite==='claw'){await during(55,'246-griffe-dans-les-yeux');}
+      for(const [k,name] of views[rite]??[])await during(k,name);
+      await page.waitForFunction(r=>document.querySelector('[data-rites]')?.dataset.rites!==r,rite,{timeout:90000});await page.keyboard.up('e');await pause(200);
+      if(rite==='claw')await key('v');
     }
-    await page.keyboard.up('e');await pause(700);await g.shot('243-suspendu');report.rites=seen;
-    assert.deepEqual(seen.filter(r=>r!=='horn'),['mark','tooth','claw','flay','hide','bone','spine','hang']);
+    report.rites=seen;assert.deepEqual(seen.filter(r=>r!=='horn'&&r!=='hang'),['mark','tooth','claw','flay','hide','bone','spine']);
+    // Where nothing can hold a rope, the body is carried to what can.
+    if(!seen.includes('hang')){
+      if(await page.locator('[data-hunt-take]').count()){await page.keyboard.down('e');await page.locator('[data-hunt-take]').waitFor({state:'detached'});await page.keyboard.up('e');await pause(500);}
+      for(let i=0;i<4&&await now()!=='carry';i++){await key('p');await pause(200);}
+      assert.equal(await now(),'carry');await page.keyboard.down('e');await page.locator('[data-rite-drop]').waitFor();await page.keyboard.up('e');await page.locator('[data-rite-turn]').waitFor();await g.shot('247-prise-signalee');
+      for(let i=0;i<90;i++){const d=await page.evaluate(()=>({...document.querySelector('[data-rite-anchor]')?.dataset}));if(d.riteAnchor==='ready'&&Number(d.riteDistance)<1.5)break;if(d.riteTurn)await g.turn(Number(d.riteTurn));await page.keyboard.down('w');await pause(Number(d.riteDistance)<4?90:Number(d.riteDistance)<9?300:1100);await page.keyboard.up('w');await pause(90);}
+      await key('p');await pause(300);assert.equal(await now(),'hang');
+      await page.keyboard.down('e');await during(18,'248-corde-lancee');await during(62,'249-corps-hisse');await page.waitForFunction(()=>document.querySelector('[data-rites]')?.dataset.rites!=='hang',null,{timeout:60000});await page.keyboard.up('e');
+    }
+    await pause(500);await g.shot('250-se-balance');await pause(9000);await g.shot('251-suspendu');
+    const row=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.rites'))?.bodies[0]);report.hung=row;assert.ok(!row||row.high>2.7);
     await g.context.close();
   },
   /** At the bench: clean a piece by its signs, wear three, and look at them on the hunter. */
   async atelier(){
     const g=await open('atelier'),{page,key,pause}=g;page.setDefaultTimeout(90000);const wait=s=>page.locator(s).first().waitFor({state:'attached'});
     await page.evaluate(s=>window.speeAboard(s),{x:0,z:29.4,yaw:Math.PI});await page.evaluate(()=>window.speePieces());await page.evaluate(()=>window.speeMount());
-    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1200);await page.keyboard.down('w');await page.getByText('Atelier des trophées').first().waitFor();await pause(300);await page.keyboard.up('w');await g.shot('244-chasseur-pare');
-    await key('e');await wait('[data-bench]');await pause(400);await g.shot('245-atelier');
+    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1200);await page.keyboard.down('w');await page.getByText('Atelier des trophées').first().waitFor();await pause(300);await page.keyboard.up('w');await g.shot('252-chasseur-pare');
+    await key('e');await wait('[data-bench]');await pause(400);await g.shot('253-atelier');
     await page.getByRole('button',{name:'Nettoyer'}).first().click();await wait('[data-bench-work]');await page.getByRole('button',{name:'Commencer'}).click();
     const keys={left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',confirm:'Space'};let photo=false;
     for(let i=0;i<4000;i++){
       const w=await page.evaluate(()=>({...document.querySelector('[data-bench-work]')?.dataset}));if(w.benchWork!=='playing')break;
-      if(keys[w.benchCue]&&Number(w.benchAt)>=.55){if(!photo){photo=true;await g.shot('246-geste');}await key(keys[w.benchCue]);await page.waitForFunction(()=>{const d=document.querySelector('[data-bench-work]')?.dataset;return !d||d.benchWork!=='playing'||!(Number(d.benchAt)>=.5)||d.benchCue==='feedback';},null,{timeout:20000});}
+      if(keys[w.benchCue]&&Number(w.benchAt)>=.55){if(!photo){photo=true;await g.shot('254-geste');}await key(keys[w.benchCue]);await page.waitForFunction(()=>{const d=document.querySelector('[data-bench-work]')?.dataset;return !d||d.benchWork!=='playing'||!(Number(d.benchAt)>=.5)||d.benchCue==='feedback';},null,{timeout:20000});}
       else await page.waitForTimeout(25);
     }
-    await page.getByRole('button',{name:'Poser la pièce'}).click();await page.getByText('Pièce nettoyée').waitFor();
-    await page.locator('[data-piece="horn"]').getByRole('button',{name:'Porter'}).click();await wait('[data-bench-worn="3"]');await g.shot('247-trois-portes');
-    await page.getByRole('button',{name:'Quitter l’atelier'}).click();await wait('[data-spee="hangar"]');await pause(500);await g.shot('248-pare-de-trois');
+    await pause(1500);await g.shot('255-piece-propre');await page.getByRole('button',{name:'Poser la pièce'}).click();await page.getByText('Pièce nettoyée').waitFor();
+    await page.locator('[data-piece="horn"]').getByRole('button',{name:'Porter'}).click();await wait('[data-bench-worn="3"]');await g.shot('256-trois-portes');
+    await page.getByRole('button',{name:'Quitter l’atelier'}).click();await wait('[data-spee="hangar"]');await pause(500);await g.shot('257-pare-de-trois');
     const kept=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.rites')));assert.equal(kept.pieces.filter(p=>p.worn).length,3);assert.equal(kept.pieces.filter(p=>p.state==='raw').length,0);
     await g.context.close();
   },

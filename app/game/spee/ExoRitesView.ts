@@ -1,11 +1,9 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {hangHeight, type Part, type Piece} from './exoRites';
+import type {Part, Piece} from './exoRites';
 import {BODY_TICKS} from './exoRitesSession';
-import {beastBuild} from './exoBeasts';
-import {exoHuntBody, sameExoWorld} from './exoBestiary';
+import {sameExoWorld} from './exoBestiary';
 import type {ExoHuntSession} from './exoHuntSession';
-import {ecologyOf} from './exoLineages';
 import type {ExoChart} from './ExoGround';
 import {spatialHash} from './exoTerrain';
 import {seedOf} from './starCatalog';
@@ -53,9 +51,10 @@ function shape(part: Part): T.BufferGeometry {
   }
   const g = mergeGeometries(all)!; g.computeBoundingSphere(); return g;
 }
-const shapes = new Map<Part, T.BufferGeometry>(), shapeOf = (p: Part) => shapes.get(p) ?? shapes.set(p, shape(p)).get(p)!;
+const shapes = new Map<Part, T.BufferGeometry>();
+export const shapeOf = (p: Part) => shapes.get(p) ?? shapes.set(p, shape(p)).get(p)!;
 let ivoryMatter: T.MeshStandardMaterial | undefined;
-const matter = () => ivoryMatter ??= new T.MeshStandardMaterial({vertexColors: true, roughness: .5, metalness: .02, side: T.DoubleSide});
+export const matter = () => ivoryMatter ??= new T.MeshStandardMaterial({vertexColors: true, roughness: .5, metalness: .02, side: T.DoubleSide});
 
 /** Where they hang: hip, chest, other hip. The hips read from behind, the chest from the front. */
 const hooks: readonly {at: XYZ; turn: number}[] = [{at: [-.225, .07, .075], turn: 1.9}, {at: [.0, .325, -.262], turn: 0}, {at: [.225, .07, .075], turn: -1.9}];
@@ -96,14 +95,6 @@ export class PieceShelf {
   dispose() { this.root.removeFromParent(); for (const m of this.kinds.values()) m.dispose(); this.kinds.clear(); }
 }
 
-/** What stands over a staged body: the mast it hangs from, and the sign drawn beside it. */
-export function mastShape() {
-  const wood = (points: XYZ[], r: number) => { const g = new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p => new T.Vector3(...p))), 12, r, 7); return paint(g, 0x2b2119, 0x57432f); }, all = [
-    wood([[-1.15, -.3, .7], [-.55, 1.5, .33], [.04, 3.3, 0]], .055), wood([[1.2, -.3, .62], [.6, 1.5, .3], [-.03, 3.35, .02]], .058), wood([[.05, -.3, -1.35], [.02, 1.5, -.62], [0, 3.38, -.02]], .054),
-    paint(new T.TorusGeometry(.1, .03, 6, 14).rotateX(Math.PI / 2).translate(0, 3.12, 0), cord), paint(new T.TorusGeometry(.085, .026, 6, 14).rotateX(Math.PI / 2).translate(0, 3.05, 0), cord),
-    paint(new T.CylinderGeometry(.016, .016, .55, 6).translate(0, 2.8, 0), cord)];
-  const g = mergeGeometries(all)!; g.computeVertexNormals(); return g;
-}
 /** Three strokes and an arc, traced on the ground by a fingertip. Unit size, flat. */
 export function signShape() {
   const stroke = (x0: number, z0: number, x1: number, z1: number, w: number) => { const l = Math.hypot(x1 - x0, z1 - z0), g = new T.PlaneGeometry(w, l, 2, 8).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (.6 + .5 * Math.sin((p.getZ(i) / l + .5) * Math.PI))); return g.rotateY(Math.atan2(x1 - x0, z1 - z0)).translate((x0 + x1) / 2, 0, (z0 + z1) / 2); };
@@ -111,27 +102,22 @@ export function signShape() {
   return g;
 }
 
-/** Masts and signs around the hunter, from the register alone. */
+/** Signs around the hunter, from the register alone. */
 export class RitesGround {
   readonly root = new T.Group();
-  private readonly masts = new T.InstancedMesh(mastShape(), new T.MeshStandardMaterial({vertexColors: true, roughness: .92, side: T.DoubleSide}), 8);
   private readonly signs = new T.InstancedMesh(signShape(), new T.MeshBasicMaterial({color: 0x9c1c10, transparent: true, opacity: .82, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3}), 24);
   private readonly d = new T.Object3D();
-  constructor() { this.root.name = 'rites-ground'; this.masts.castShadow = true; for (const m of [this.masts, this.signs]) { m.count = 0; m.frustumCulled = false; this.root.add(m); } }
+  constructor() { this.root.name = 'rites-ground'; this.signs.count = 0; this.signs.frustumCulled = false; this.root.add(this.signs); }
   update(session: ExoHuntSession | undefined, chart: ExoChart, eye: T.Vector3) {
-    const {masts, signs, d} = this; masts.count = signs.count = 0; this.root.visible = !!session?.rites; if (!session?.rites) return;
+    const {signs, d} = this; signs.count = 0; this.root.visible = !!session?.rites; if (!session?.rites) return;
     const {save} = session.hunt, w = session.hunt.world; if (!w) return;
     for (const b of session.rites.register.bodies) {
       if (b.done.includes('erase') || !sameExoWorld(b, w) || save.tick - b.tick > BODY_TICKS) continue;
       const p = chart.position(b); if (p.distanceTo(eye) > 170) continue;
       const a = b.tick * .7 % 6.28;
-      if (b.done.includes('hang') && masts.count < 8) {
-        const l = ecologyOf(b, exoHuntBody(b)!.biome).beasts[b.niche], big = (b.niche === 'alpha' ? 1.24 : 1) * l.size * 1.06, k = (hangHeight(beastBuild(l).long * big) + .42) / 3.12;
-        d.position.set(p.x, p.y, p.z); d.rotation.set(0, a * 1.7, 0); d.scale.setScalar(k); d.updateMatrix(); masts.setMatrixAt(masts.count++, d.matrix);
-      }
       if (b.done.includes('mark') && signs.count < 24) { const r = 1.9; d.position.set(p.x + r * Math.sin(a + 1.6), p.y + .06, p.z + r * Math.cos(a + 1.6)); d.rotation.set(0, a, 0); d.scale.setScalar(.8); d.updateMatrix(); signs.setMatrixAt(signs.count++, d.matrix); }
     }
-    masts.instanceMatrix.needsUpdate = signs.instanceMatrix.needsUpdate = true;
+    signs.instanceMatrix.needsUpdate = true;
   }
-  dispose() { this.root.removeFromParent(); for (const m of [this.masts, this.signs]) { m.geometry.dispose(); (m.material as T.Material).dispose(); m.dispose(); } }
+  dispose() { this.root.removeFromParent(); this.signs.geometry.dispose(); (this.signs.material as T.Material).dispose(); this.signs.dispose(); }
 }

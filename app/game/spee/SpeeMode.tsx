@@ -169,7 +169,7 @@ function Pad({game,flight,leap,space}:{game:Expedition;flight:boolean;leap?:stri
 
 function Hud({f,game}:View) {
   if(f.siege)return <SiegeHud s={f.siege} act={c=>game.warCall(c)} pad={<Pad game={game} flight={false}/>}/>;
-  if(f.bench)return <BenchPanel bench={f.bench} call={a=>game.benchCall(a)}/>;
+  if(f.bench)return <BenchPanel bench={f.bench} call={a=>game.benchCall(a)} show={game.benchShow}/>;
   if(f.hall)return f.hall.report?<ReserveReportPanel report={f.hall.report} call={c=>game.reserveCall(c)}/>:<ReserveCouncil call={c=>game.reserveCall(c)} register={f.hall.register} warning={f.hall.warning} refusal={f.hall.refusal}/>;
   const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
   if(p==='space'&&f.s.space?.interior)return <StationInteriorHud log={f.s.space} onAction={a=>game.station(a)} pad={<Pad game={game} flight={false}/>}/>;

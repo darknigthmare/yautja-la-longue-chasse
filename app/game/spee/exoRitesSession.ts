@@ -1,8 +1,11 @@
-import {awe, benchStep, carcassAt, doneOn, layDown, newRitesRegister, omensOn, performRite, placeOf, readRites, respect, RITES_KEY, ritesFor, ritesTuning as data, studyPiece, tradePiece, validRites, wearPiece, workPiece, wornPieces, type Omen, type Piece, type Quality, type Rite, type RitesRegister} from './exoRites';
+import {hangHeight, awe, benchStep, carcassAt, doneOn, layDown, newRitesRegister, omensOn, performRite, placeOf, readRites, respect, RITES_KEY, ritesFor, ritesTuning as data, studyPiece, tradePiece, validRites, wearPiece, workPiece, wornPieces, type Omen, type Piece, type Quality, type Rite, type RitesRegister} from './exoRites';
 import {exoHuntBody, exoSpecies} from './exoBestiary';
 import type {ExoHunt, ExoHuntEvent} from './exoHunt';
 import {exoWorldOf} from './exoHuntSession';
-import {beastHorns} from './exoLineages';
+import {beastHorns, ecologyOf} from './exoLineages';
+import {beastBuild} from './exoBeasts';
+import {rangeTo, wrap, type ExoPoint} from './exoTerrain';
+import {holdTuning, type Support} from './exoAnchors';
 import tuning from './data/exoHuntTuning.json';
 import type {SpaceLog} from './space';
 import type {ExoTake} from './exoTrophies';
@@ -11,7 +14,7 @@ import type {WildTurn} from './exoWildSession';
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 function browserStore(): Store | null { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; } }
 export type BenchAction = {type: 'worked'; id: string; grade: Quality} | {type: 'wear' | 'study' | 'trade'; id: string} | {type: 'leave'};
-export type RitesReadout = {rite: {id: Rite; name: string; progress: number; index: number; count: number} | null; offered: number; fear: number; staged: number; carried?: true};
+export type RitesReadout = {rite: {id: Rite; name: string; progress: number; index: number; count: number} | null; offered: number; fear: number; staged: number; carried?: true; /** Nearest thing that can hold the rope, bearing from the heading. */ anchor?: {name: string; distance: number; turn: number; ready: boolean}};
 export type BenchReadout = {pieces: (Piece & {species: string; step: 'clean' | 'prepare' | null; known: boolean})[]; respect: number; worn: number; notice: string; warning: string};
 
 /** A body stays on the ground as long as it is drawn. */
@@ -27,6 +30,8 @@ export class ExoRitesSession {
   open = false;
   /** The body on the shoulder. A blow, given or taken, lets it fall. */
   carried: string | null = null;
+  /** What can hold a rope around the hunter, read by the view from the trees and rocks it draws. */
+  around: readonly Support[] = [];
   private body: string | null = null;
   private time = 0;
   private notice = '';
@@ -47,14 +52,33 @@ export class ExoRitesSession {
     return carcassAt(this.register, hunt.save.takes.filter(t => hunt.save.tick - t.tick < BODY_TICKS), {...world, lat: e.lat, lon: e.lon});
   }
   private anatomy(t: NonNullable<ReturnType<ExoRitesSession['at']>>) { return {horns: beastHorns(t, exoHuntBody(t)!.biome, t.niche)}; }
+  private half(t: ExoTake) { return beastBuild(ecologyOf(t, exoHuntBody(t)!.biome).beasts[t.niche]).long * (t.niche === 'alpha' ? 1.24 : 1) * ecologyOf(t, exoHuntBody(t)!.biome).beasts[t.niche].size * 1.06; }
+  /** Nearest hold high enough for this body. */
+  private nearest(t: ExoTake, from: ExoPoint) {
+    const need = hangHeight(this.half(t)), {radius} = exoHuntBody(t)!; let best: {hold: Support; distance: number; bearing: number} | null = null;
+    for (const hold of this.around) if (hold.high >= need) { const r = rangeTo(from, hold, radius); if (!best || r.distance < best.distance) best = {hold, ...r}; }
+    return best;
+  }
+  private holdFor(t: ExoTake) { const n = this.nearest(t, this.placeOf(t)); return n && n.distance <= holdTuning.reachM ? n.hold : null; }
+  /** Only then are the holds around worth looking for. */
+  seeking(hunt: ExoHunt, e: ExoPoint) { return !!this.carried || !!hunt.world && !!carcassAt(this.register, hunt.save.takes.filter(t => hunt.save.tick - t.tick < BODY_TICKS), {...hunt.world, lat: e.lat, lon: e.lon}); }
+  private rope: Support | null = null;
+  get wantsRope() { return !!this.carried || this.pick === 'hang'; }
+  /** The gesture under way on this body, from 0 to 1. */
+  gesture(id?: string) { return this.pick && this.time > 0 && (id === undefined || id === this.body) ? {rite: this.pick, body: this.body!, hold: this.pick === 'hang' ? this.rope : null, k: Math.min(1, this.time / data.rites[this.pick].seconds)} : undefined; }
   private drop(log: SpaceLog, hunt: ExoHunt) {
     const t = hunt.save.takes.find(v => v.id === this.carried); if (t && log.exo) this.register = layDown(this.register, t, log.exo);
     this.carried = null; this.pick = null; this.time = 0;
   }
   /** Next rite of this body, then none. */
   cycle(log: SpaceLog, hunt: ExoHunt) {
-    if (this.carried) { this.drop(log, hunt); return true; }
-    const t = this.at(log, hunt), all = t ? ritesFor(this.register, t, this.anatomy(t)) : []; this.time = 0;
+    if (this.carried) {
+      // Laid down under a limb, the body is meant to go up.
+      const t = hunt.save.takes.find(v => v.id === this.carried); this.drop(log, hunt);
+      if (t && ritesFor(this.register, t, this.anatomy(t), this.holdFor(t)).includes('hang')) { this.pick = 'hang'; this.body = t.id; }
+      return true;
+    }
+    const t = this.at(log, hunt), all = t ? ritesFor(this.register, t, this.anatomy(t), this.holdFor(t)) : []; this.time = 0;
     if (!t || !all.length) { this.pick = null; return false; }
     this.pick = this.pick && this.body === t.id ? all[all.indexOf(this.pick) + 1] ?? null : all[0]; this.body = t.id; return true;
   }
@@ -66,11 +90,12 @@ export class ExoRitesSession {
     if (!this.pick) return null;
     const t = this.at(log, hunt); if (!t || t.id !== this.body) { this.pick = null; this.time = 0; return null; }
     if (!now.holding || now.events.some(e => e.type === 'hurt')) { this.time = 0; return null; }
+    if (this.pick === 'hang') { this.rope = this.holdFor(t); if (!this.rope) { this.pick = null; this.time = 0; return null; } }
     this.time += now.seconds * (hunt.tech.flay ? 2 : 1);
     const rule = data.rites[this.pick]; if (this.time < rule.seconds) return null;
     if (this.pick === 'carry') { this.carried = t.id; this.pick = null; this.time = 0; return {text: rule.done, good: true}; }
-    const a = this.anatomy(t), next = performRite(this.register, t, this.pick, a, now.jd), done = next !== this.register; this.register = next; this.time = 0;
-    this.pick = ritesFor(next, t, a)[0] ?? null; if (this.pick === 'erase' || this.pick === 'carry') this.pick = null;
+    const a = this.anatomy(t), hold = this.pick === 'hang' ? this.rope : this.holdFor(t), next = performRite(this.register, t, this.pick, a, now.jd, hold), done = next !== this.register; this.register = next; this.time = 0;
+    this.pick = ritesFor(next, t, a, hold)[0] ?? null; if (this.pick === 'erase' || this.pick === 'carry') this.pick = null;
     return done ? {text: rule.done, good: true} : null;
   }
   placeOf(t: ExoTake) { return placeOf(this.register, t); }
@@ -82,10 +107,13 @@ export class ExoRitesSession {
     if (s?.key === this.register && s.takes === hunt.save.takes && s.world === key && s.slot === slot) return s.list;
     return (this.seen = {key: this.register, takes: hunt.save.takes, world: key, slot, list: omensOn(this.register, hunt.save.takes, world, hunt.save.tick, BODY_TICKS)}).list;
   }
+  private pointed(log: SpaceLog, t: ExoTake | undefined): RitesReadout['anchor'] {
+    const n = t && log.exo && this.nearest(t, log.exo); return n ? {name: n.hold.name, distance: n.distance, turn: wrap(n.bearing - log.exo!.heading), ready: n.distance <= holdTuning.reachM} : undefined;
+  }
   readout(log: SpaceLog, hunt: ExoHunt): RitesReadout | null {
-    if (this.carried) return {offered: 0, fear: Math.round(this.fear), staged: 0, rite: null, carried: true};
+    if (this.carried) return {offered: 0, fear: Math.round(this.fear), staged: 0, rite: null, carried: true, anchor: this.pointed(log, hunt.save.takes.find(v => v.id === this.carried))};
     const t = this.at(log, hunt); if (!t && this.fear < 1) return null;
-    const all = t ? ritesFor(this.register, t, this.anatomy(t)) : [];
+    const all = t ? ritesFor(this.register, t, this.anatomy(t), this.holdFor(t)) : [];
     return {offered: all.length, fear: Math.round(this.fear), staged: this.omens(log, hunt).filter(o => o.fear > 4).length,
       rite: this.pick && t ? {id: this.pick, name: data.rites[this.pick].name, progress: this.time / data.rites[this.pick].seconds, index: all.indexOf(this.pick) + 1, count: all.length} : null};
   }
@@ -102,7 +130,7 @@ export class ExoRitesSession {
     const {register: r} = this;
     return {pieces: r.pieces.map(p => ({...p, species: exoSpecies(p, p.niche)?.name ?? '', step: benchStep(p), known: r.known.includes(p.system + '/' + p.body + '/' + p.niche)})), respect: respect(r), worn: wornPieces(r).length, notice: this.notice, warning: this.warning};
   }
-  reset() { this.carried = null; this.pick = null; this.body = null; this.time = 0; this.fear = 0; this.open = false; this.notice = ''; }
+  reset() { this.carried = null; this.pick = null; this.body = null; this.time = 0; this.fear = 0; this.around = []; this.open = false; this.notice = ''; }
   persist() {
     if (this.locked || !this.store || !validRites(this.register)) return;
     try {

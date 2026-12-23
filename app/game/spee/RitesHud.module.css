@@ -17,3 +17,26 @@
 .beat b{position:absolute;inset:0 auto 0 var(--at);width:4px;background:#ff8a3c}
 .pad{display:flex;gap:8px;margin:10px 0}
 .pad button{width:52px;height:44px;font-size:20px;touch-action:manipulation}
+/* At work the piece fills the view: only the signs and their clock lie over it. */
+.hands{position:absolute;inset:auto 0 0;z-index:6;display:flex;justify-content:center;font:15px/1.5 system-ui,sans-serif;padding:0 16px max(18px,env(safe-area-inset-bottom));pointer-events:none;color:#f1e6cf;background:linear-gradient(#0000,#050706cc 55%)}
+.hands>div{width:min(560px,100%);pointer-events:auto}
+.hands .work{text-align:center}
+.hands .work h3{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
+.hands .work p{margin:6px 0;font-size:14px;min-height:20px}
+.hands .work ol{justify-content:center}
+.hands .pad{justify-content:center}
+.hands .work>div:last-child{justify-content:center}
+.anchor{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 6px;font-size:14px;color:#ffd089;text-shadow:0 1px 3px #000}
+.anchor i{display:inline-block;font-style:normal;transform:rotate(var(--turn))}
+
+.rites.rites[data-working]{bottom:max(16px,env(safe-area-inset-bottom));margin-bottom:0}
+.rites[data-working] .next,.rites[data-working] .anchor{display:none}
+.rites[data-working] [data-rite-hold]{padding:4px 12px;font-size:12px;opacity:.82}
+/* During the work the piece keeps the middle of the view. */
+.hands [data-bench-work=playing] h3{display:none}
+.hands [data-bench-work=playing] ol{margin:6px 0;font-size:16px;gap:6px}
+.hands [data-bench-work=playing] li{width:30px;height:30px;background:#0a1117b8}
+.hands [data-bench-work=playing] .beat{height:10px}
+.hands [data-bench-work=playing] p{margin:4px 0;font-size:12.5px}
+.hands [data-bench-work=playing] button{font-size:12px;padding:4px 10px;min-height:0}
+@media (pointer:fine){.hands [data-bench-work=playing] .pad{display:none}}

@@ -1,5 +1,6 @@
 import {atReserveDoor,atWarDoor,clanPlace} from './clanDeck';
 import {atTrophyWall} from './exoTrophies';
+import type {BenchWork} from './ExoBenchView';
 import {ExoRitesSession,type BenchAction} from './exoRitesSession';
 import {ExoReserveSession,type ReserveReport} from './exoReserveSession';
 import {preySounds} from './exoPreySounds';
@@ -1269,6 +1270,8 @@ export class Expedition {
   }
   /** Before the wall of the hangar, or anywhere in the trophy room of the clan. */
   private get bench(){const s=this.state;return s.phase==='hangar'&&(atTrophyWall(s.player)||clanPlace(s.player)==='Salle des trophées');}
+  /** The work at the bench as the mini-game stands now, for the picture. */
+  benchShow=(work:BenchWork|null)=>{this.world.bench=work;};
   /** The bench keeps the ship waiting: nothing else moves meanwhile. */
   benchCall(a:BenchAction) {
     if(!this.rites.open||this.paused)return;

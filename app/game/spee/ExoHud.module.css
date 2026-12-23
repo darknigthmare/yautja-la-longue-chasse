@@ -34,3 +34,5 @@
 .leap b {font-weight:600;font-variant-numeric:tabular-nums}
 .leap span {color:#ffc36b}
 .leap em {font-style:normal;color:#9fc4bf}
+/* While the hands work on a body the picture says everything. */
+.atWork>*:not([data-rites]) {opacity:0;pointer-events:none;transition:opacity .25s}

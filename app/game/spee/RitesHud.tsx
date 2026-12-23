@@ -1,6 +1,7 @@
 'use client';
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {createTrophyWorkshopGame, startTrophyWorkshopGame, stepTrophyWorkshopGame, trophyWorkshopReadyRemaining, trophyWorkshopResult, trophyWorkshopTimingPosition, TROPHY_WORKSHOP_ACTIONS, TROPHY_WORKSHOP_TIMING as T, type TrophyWorkshopInput, type TrophyWorkshopState} from '../systems/trophyWorkshop';
+import type {BenchWork} from './ExoBenchView';
 import {ritesTuning, type Piece} from './exoRites';
 import type {BenchAction, BenchReadout, RitesReadout} from './exoRitesSession';
 import hunt from './ExoHunt.module.css';
@@ -10,9 +11,11 @@ import css from './RitesHud.module.css';
 const fill = (k: number) => ({'--fill': Math.round(Math.max(0, Math.min(1, k)) * 100) + '%'}) as CSSProperties;
 /** At a body: which gesture, and the hold that performs it. */
 export function RitesPanel({r, hold, next, free}: {r: RitesReadout; hold: (down: boolean) => void; next: () => void; /** The skull no longer waits for the hunter. */ free: boolean}) {
-  return <div className={hunt.centre + ' ' + css.rites} data-rites={r.rite?.id ?? 'none'} data-rites-offered={r.offered} data-rites-fear={r.fear}>
+  return <div className={hunt.centre + ' ' + css.rites} data-working={!!r.rite?.progress || undefined} data-rites={r.rite?.id ?? 'none'} data-rites-offered={r.offered} data-rites-fear={r.fear}>
     {r.rite && <button className={hunt.take} data-rite-hold aria-label={'Maintenir pour ' + r.rite.name.toLowerCase()} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); hold(true); }}
       onPointerUp={() => hold(false)} onPointerCancel={() => hold(false)} style={fill(r.rite.progress)}><kbd>E</kbd>{r.rite.progress ? r.rite.name + '…' : 'Maintenir · ' + r.rite.name}</button>}
+    {r.anchor && <p className={css.anchor} data-rite-anchor={r.anchor.ready ? 'ready' : 'far'} data-rite-distance={r.anchor.distance.toFixed(1)} data-rite-turn={r.anchor.turn.toFixed(3)}><i style={{'--turn': r.anchor.turn + 'rad'} as CSSProperties}>▲</i>{r.anchor.name + (r.anchor.ready ? ' · Posez le corps ici pour le suspendre' : ' · ' + Math.round(r.anchor.distance) + ' m')}</p>}
+    {r.carried && !r.anchor && <p className={css.anchor} data-rite-anchor="none">Aucune prise pour la corde alentour</p>}
     {r.carried && <button className={css.next} data-rite-drop onClick={e => { next(); e.currentTarget.blur(); }}><kbd>P</kbd>Déposer le corps</button>}
     {r.offered > 0 && (r.rite || free) && <button className={css.next} data-rite-next onClick={e => { next(); e.currentTarget.blur(); }}><kbd>P</kbd>{r.rite ? 'Autre geste · ' + r.rite.index + ' / ' + r.rite.count : 'Rites de la dépouille'}</button>}
   </div>;
@@ -22,9 +25,12 @@ const signs: Record<TrophyWorkshopInput, string> = {left: '←', up: '↑', down
 const codes: Record<string, TrophyWorkshopInput> = {ArrowLeft: 'left', KeyQ: 'left', KeyA: 'left', ArrowUp: 'up', KeyZ: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowRight: 'right', KeyD: 'right', Space: 'confirm', Enter: 'confirm', KeyE: 'confirm'};
 const says: Record<TrophyWorkshopState['feedback'], string> = {ready: '', good: 'Bon geste', perfect: 'Geste parfait', early: 'Trop tôt', late: 'Trop tard', wrong: 'Mauvais geste', missed: 'Geste manqué'};
 /** The bench work of the first game, cue by cue, with the same clock. */
-function Work({piece, step, done}: {piece: BenchReadout['pieces'][number]; step: 'clean' | 'prepare'; done: (grade: Piece['quality'] | null) => void}) {
+function Work({piece, step, show, done}: {piece: BenchReadout['pieces'][number]; step: 'clean' | 'prepare'; show: (work: BenchWork | null) => void; done: (grade: Piece['quality'] | null) => void}) {
   const [game, setGame] = useState(() => createTrophyWorkshopGame(step, piece.id)), queue = useRef<TrophyWorkshopInput | null>(null), playing = useRef(false), end = useRef(done), rule = TROPHY_WORKSHOP_ACTIONS[step];
   useEffect(() => { end.current = done; playing.current = game.status === 'playing' && game.phase !== 'ready'; }, [done, game.status, game.phase]);
+  // The picture follows the clock of the game, and is taken away with it.
+  useEffect(() => { show({piece, step, state: game}); }, [show, piece, step, game]);
+  useEffect(() => () => show(null), [show]);
   useEffect(() => {
     let live = true, last = performance.now(), frame = 0;
     const tick = (now: number) => { if (!live) return; const dt = Math.min(.1, (now - last) / 1000), input = queue.current; last = now; queue.current = null; setGame(g => stepTrophyWorkshopGame(g, dt, input).state); frame = requestAnimationFrame(tick); };
@@ -37,7 +43,7 @@ function Work({piece, step, done}: {piece: BenchReadout['pieces'][number]; step:
   }, []);
   const result = trophyWorkshopResult(game), press = (i: TrophyWorkshopInput) => { queue.current = i; };
   return <div className={css.work} data-bench-work={game.status} data-bench-cue={game.phase === 'cue' ? game.sequence[game.cueIndex] : game.phase} data-bench-at={game.cueElapsedSeconds.toFixed(2)}>
-    <h3>{rule.title} · {piece.species}</h3><p>{rule.instruction}</p>
+    <h3>{ritesTuning.parts[piece.part].name} · {piece.species}</h3>{game.phase === 'ready' && <p>{rule.instruction}</p>}
     <ol>{game.sequence.map((s, i) => <li key={i} data-now={i === game.cueIndex && game.status === 'playing' || undefined} data-done={i < game.cueIndex || undefined}>{signs[s]}</li>)}</ol>
     <div className={css.beat} style={{'--at': trophyWorkshopTimingPosition(game) * 100 + '%', '--from': T.earliestHitSeconds / T.cueTimeoutSeconds * 100 + '%', '--to': (1 - T.latestHitSeconds / T.cueTimeoutSeconds) * 100 + '%', '--best': T.perfectHitSeconds / T.cueTimeoutSeconds * 100 + '%'} as CSSProperties} aria-hidden="true"><i/><b/><em/></div>
     <p role="status">{result ? 'Travail achevé · ' + ritesTuning.quality[result.grade].name : game.status === 'failed' ? 'La pièce est restée intacte · Reprenez le travail' : game.phase === 'countdown' ? 'Prêt dans ' + Math.ceil(trophyWorkshopReadyRemaining(game)) : says[game.feedback] || 'Suivez les signes au moment du trait clair'} · Erreurs {game.mistakes} / {rule.maximumMistakes}</p>
@@ -51,11 +57,11 @@ function Work({piece, step, done}: {piece: BenchReadout['pieces'][number]; step:
   </div>;
 }
 const stages = {raw: 'Brute', clean: 'Nettoyée', ready: 'Achevée'};
-export function BenchPanel({bench: b, call}: {bench: BenchReadout; call: (a: BenchAction) => void}) {
+export function BenchPanel({bench: b, call, show}: {bench: BenchReadout; call: (a: BenchAction) => void; show: (work: BenchWork | null) => void}) {
   const [busy, setBusy] = useState<string | null>(null), piece = b.pieces.find(p => p.id === busy);
-  return <section className={council.council} role="dialog" aria-label="Atelier des trophées" data-bench={b.pieces.length} data-bench-worn={b.worn} data-bench-respect={b.respect}><div>
-    <h2>Atelier des trophées</h2>
-    {piece?.step ? <Work key={piece.id + piece.step} piece={piece} step={piece.step} done={grade => { if (grade) call({type: 'worked', id: piece.id, grade}); setBusy(null); }}/> : <>
+  return <section className={piece?.step ? css.hands : council.council} role="dialog" aria-label="Atelier des trophées" data-bench={b.pieces.length} data-bench-worn={b.worn} data-bench-respect={b.respect}><div>
+    {!piece?.step && <h2>Atelier des trophées</h2>}
+    {piece?.step ? <Work key={piece.id + piece.step} piece={piece} step={piece.step} show={show} done={grade => { if (grade) call({type: 'worked', id: piece.id, grade}); setBusy(null); }}/> : <>
       <p>Nettoyez une pièce, puis préparez-la. Achevée, elle va sur l’étagère, sur votre armure ou chez un autre clan. Respect à bord {b.respect} / {ritesTuning.respectMax} · Portés {b.worn} / {ritesTuning.worn.most}</p>
       {b.pieces.length ? <ul className={css.pieces}>{b.pieces.map(p => <li key={p.id} data-piece={p.part} data-state={p.state} data-worn={p.worn || undefined}>
         <div><strong>{ritesTuning.parts[p.part].name} · {p.species}</strong><span>{ritesTuning.quality[p.quality].name} · {p.worn ? 'Portée' : stages[p.state]}</span></div>

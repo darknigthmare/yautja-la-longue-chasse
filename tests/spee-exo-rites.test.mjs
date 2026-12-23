@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {api, dt, eventsOf, jd, play, scene, tuning, world} from './spee-exo-fixture.mjs';
 
-const {rites, ExoRitesSession, exoSpecies, exoHuntBody, rangeTo, travel} = api, {blade, combo, finish, clock} = tuning, data = rites.ritesTuning;
+const {rites, anchors, HungRope, riteMove, landmarkShape, plantBody, ecologyOf, ExoRitesSession, exoSpecies, exoHuntBody, rangeTo, travel} = api, {blade, combo, finish, clock} = tuning, data = rites.ritesTuning;
 const radius = exoHuntBody(world).radius, horned = {horns: true}, bare = {horns: false};
+const limb = (at, high = 6) => ({lat: at.lat, lon: at.lon, high, name: 'Branche', spike: false, thick: .1, top: [0, high, 0]});
 const store = (raw = null) => ({raw, getItem() { return this.raw; }, setItem(_, v) { this.raw = v; }});
 const corpse = (s, edit = {}) => ({id: s.id, ...world, lat: s.a.lat, lon: s.a.lon, niche: 'stalker', tick: 0, weapon: 'blade', style: 'duel', value: 6, takenJd: null, ...edit});
 const all = (r, t, list, a = horned) => list.reduce((v, rite) => rites.performRite(v, t, rite, a, jd), r);
@@ -56,7 +57,11 @@ test('rites : un corps se découpe dans l’ordre, une fois chaque partie, et ri
   const r = all(r0, t, ['mark', 'tooth', 'claw', 'horn', 'flay', 'hide', 'bone', 'spine']);
   assert.deepEqual(r.pieces.map(p => p.part), ['tooth', 'claw', 'horn', 'hide', 'bone', 'spine']); assert.ok(rites.validRites(r)); assert.equal(rites.staging(r.bodies[0]), 'flay');
   assert.equal(rites.performRite(r, t, 'tooth', horned, jd), r);
-  const hung = rites.performRite(r, t, 'hang', horned, jd); assert.equal(rites.staging(hung.bodies[0]), 'hang'); assert.deepEqual(rites.ritesFor(hung, t, horned), ['erase']);
+  // No hold, no rope: the gesture is refused rather than hung from nothing.
+  assert.match(rites.riteBlock(r, t, 'hang', horned), /Aucune prise/); assert.equal(rites.performRite(r, t, 'hang', horned, jd), r);
+  const hold = limb(travel(t, .4, 1.8, radius)), hung = rites.performRite(r, t, 'hang', horned, jd, hold), [row] = hung.bodies; assert.equal(rites.staging(row), 'hang');
+  assert.deepEqual([row.lat, row.lon, row.high], [hold.lat, hold.lon, hold.high]); assert.ok(rites.validRites(hung)); assert.equal(rites.validRites({...hung, bodies: [{...row, high: 0}]}), false);
+  assert.deepEqual(rites.ritesFor(hung, t, horned), ['erase']);
   assert.match(rites.riteBlock(r0, {...t, niche: 'alpha'}, 'hang', horned), /lourd/);
   assert.deepEqual(rites.ritesFor(r0, {...t, value: 0}, horned), ['carry', 'erase']); assert.match(rites.riteBlock(r0, t, 'carry', horned), /crâne/);
   assert.equal(rites.qualityOf({style: 'duel', weapon: 'blade'}), 'flawless'); assert.equal(rites.qualityOf({style: 'slaughter', weapon: 'plasma'}), 'worthy');
@@ -113,4 +118,48 @@ test('corps porté : pris après le crâne, déposé ailleurs, lâché au premie
   const lies = session.placeOf(t); assert.ok(rangeTo(away.exo, lies, radius).distance < .01); assert.equal(session.omens(away, hunt)[0].lat, lies.lat); assert.ok(rites.validRites(session.register));
   while (session.pick !== 'carry') session.cycle(away, hunt); step(away); step(away, {events: [{type: 'hurt'}]}); assert.equal(session.carried, null);
   assert.match(rites.riteBlock(session.register, {...t, niche: 'alpha'}, 'carry', horned), /lourd/);
+});
+
+test('suspension : prise signalée au porteur, posée dessous, la corde vient ensuite', () => {
+  const s = post('stalker'), session = new ExoRitesSession(store()), hunt = structuredClone(s.hunt), t = corpse(s, {takenJd: jd}); hunt.save.takes = [t];
+  const step = (log, seconds = .4) => session.step(log, hunt, {jd, seconds, holding: true, events: []});
+  while (session.pick !== 'carry') session.cycle(s.log, hunt); step(s.log); assert.equal(session.carried, t.id); assert.equal(session.readout(s.log, hunt).anchor, undefined);
+  const spot = travel(s.log.exo, 1, 30, radius); session.around = [limb(travel(s.log.exo, 2, 5, radius), 2.5), limb(spot)];
+  // The nearer limb is too low for this body.
+  const far = session.readout(s.log, hunt).anchor; assert.ok(Math.abs(far.distance - 30) < .1 && !far.ready);
+  const there = structuredClone(s.log); Object.assign(there.exo, travel(there.exo, 1, 29, radius)); assert.ok(session.readout(there, hunt).anchor.ready);
+  session.cycle(there, hunt); assert.equal(session.pick, 'hang'); step(there, 1); assert.equal(session.gesture(t.id).hold, session.around[1]);
+  assert.match(step(there, 2).text, /suspendu/); const row = session.register.bodies[0]; assert.equal(row.high, 6); assert.ok(rangeTo(row, spot, radius).distance < .01);
+  session.around = []; const bare = new ExoRitesSession(store()); while (bare.cycle(s.log, hunt) && bare.pick) assert.notEqual(bare.pick, 'hang');
+});
+
+test('prises : lues sur la vraie forme, rien dessous, et chaque monde en offre', () => {
+  const {holdsOf, bestHolds, holdTuning} = anchors; let trees = 0;
+  const free = (g, list, clear) => { const p = g.getAttribute('position'), live = g.getAttribute('live'); for (const h of list) for (let i = 0; i < p.count; i++) if (live.getY(i) !== 3 && live.getY(i) !== 2 && Math.hypot(p.getX(i) - h.x, p.getZ(i) - h.z) < clear * .9) assert.ok(p.getY(i) > h.y - clear * 1.2, 'rien sous la prise'); };
+  for (const plant of ecologyOf(world, exoHuntBody(world).biome).plants.flat(3).filter(l => l.storey === 2)) {
+    const g = plantBody(plant, 1), clear = holdTuning.clearM / 9, list = holdsOf(g, clear), best = bestHolds(list, 9, 9); trees += Math.min(1, best.length); free(g, list, clear);
+    for (const h of best) assert.ok(h.y * 9 >= holdTuning.lowM && Math.hypot(h.x, h.z) * 9 >= holdTuning.trunkM);
+  }
+  assert.ok(trees > 0); const arch = landmarkShape('arche', 1); assert.ok(bestHolds(holdsOf(arch, holdTuning.clearM / 7), 7, 7).length);
+});
+
+test('corde : longueur tenue, balancement amorti selon la gravité, corps à la verticale, retombée si on lâche', () => {
+  const air = {gravity: 9.8, wind: [0, 0], floor: () => 0}, make = () => new HungRope([0, 6, 0], [1.6, .3, 0], [1.6, .3, 1.6], 1.6, .3, 3.5), run = (r, s, a = air) => { for (let i = 0; i < s * 60; i++) r.step(1 / 60, a); };
+  const r = make(); for (let i = 0; i < 90; i++) { r.long = Math.max(3.5, r.long - .05); r.step(1 / 60, air); } let wide = 0, late = 0;
+  for (let i = 0; i < 60; i++) { r.step(1 / 60, air); wide = Math.max(wide, Math.hypot(r.head[0], r.head[2])); } run(r, 40); for (let i = 0; i < 60; i++) { r.step(1 / 60, air); late = Math.max(late, Math.hypot(r.head[0], r.head[2])); }
+  assert.ok(wide > .15, 'il se balance : ' + wide); assert.ok(late < wide * .4, 'puis s’immobilise : ' + late);
+  assert.ok(Math.abs(6 - r.feet[1] - 3.5) < .12); assert.ok(Math.abs(Math.hypot(...r.feet.map((v, i) => v - r.head[i])) - 1.6) < .05); assert.ok(r.head[1] > .3 && r.head[1] < r.feet[1]);
+  // A lighter world swings more slowly.
+  const beats = g => { const q = HungRope.still([0, 6, 0], 1.6, .3, 3.5); q.push(1.6, 0); let n = 0, old = 0; for (let i = 0; i < 720; i++) { q.step(1 / 60, {...air, gravity: g}); if (q.head[0] * old < 0) n++; if (q.head[0]) old = q.head[0]; } return n; };
+  assert.ok(beats(9.8) > beats(3)); const calm = HungRope.still([0, 6, 0], 1.6, .3, 3.5); run(calm, 2); assert.ok(calm.speed < .02);
+  const pushed = HungRope.still([0, 4, 0], 1.6, .3, 1.6); run(pushed, 1, {...air, walker: [-.2, 0, 0]}); assert.ok(pushed.head[0] > .1, 'le passant l’écarte');
+  calm.long = 9; run(calm, 3); assert.ok(calm.head[1] < .45, 'la corde lâchée le laisse au sol');
+});
+
+test('gestes : chaque rite a son mouvement, sans saut, et la pièce ne se détache qu’à la fin', () => {
+  for (const rite of rites.rites) {
+    let old = riteMove(rite, 0); const start = old;
+    for (let i = 1; i <= 400; i++) { const m = riteMove(rite, i / 400); assert.ok(m.free >= old.free && m.stroke >= old.stroke); for (const v of [...m.right, ...m.left]) assert.ok(Number.isFinite(v) && Math.abs(v) < 2.6); old = m; }
+    assert.ok(old.stroke > start.stroke || rite === 'carry', rite); if (old.part) assert.ok(start.free === 0 && old.free > .99, rite);
+  }
 });

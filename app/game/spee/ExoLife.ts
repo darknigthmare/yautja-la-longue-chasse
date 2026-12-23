@@ -14,7 +14,7 @@ import type {Visibility} from './Visibility';
 const calm = livingTone(undefined, false), charged = Number.parseInt(visionTuning.tones.current.slice(1), 16);
 /** Fineness of a body by distance, and how many of each may be drawn at once. */
 const GRAIN = [1, .42, .16], ROOM = {plant: [110, 320, 900], beast: [40, 70, 90], people: [24, 32, 32], snare: [28, 40, 60], titan: [4, 6, 8]};
-export type LivePose = {stride?: number; walk?: number; pitch?: number; gape?: number; stir?: number; crouch?: number; seed?: number; warn?: number; /** Code of the scars of a named beast. */ scars?: number};
+export type LivePose = {stride?: number; walk?: number; pitch?: number; gape?: number; stir?: number; crouch?: number; seed?: number; warn?: number; /** Code of the scars of a named beast. */ scars?: number; /** Share of the hide already open, from the neck to the tail. */ flayed?: number};
 type Pool = {draw: T.InstancedMesh; lit: T.Material; slots: T.InstancedBufferAttribute[]};
 const SLOTS = Object.entries(LIVE_SLOTS);
 
@@ -49,7 +49,7 @@ export class LivingPools {
     draw.setMatrixAt(i, o); draw.setColorAt(i, tint); draw.count++;
     gait.setXYZW(i, pose.stride ?? 0, pose.walk ?? 0, pose.pitch ?? 0, pose.gape ?? 0);
     mood.setXYZW(i, pose.stir ?? 0, (pose.crouch ?? 0) / scale, pose.seed ?? .5, pose.warn ?? 0);
-    pattern.setXYZW(i, l.pattern, Math.min(3, .8 / scale + .3), Math.min(1, .8 * mark), l.kingdom === 'beast' || l.kingdom === 'titan' ? (pose.scars ?? 0) / 130 : 1);
+    pattern.setXYZW(i, l.pattern, Math.min(3, .8 / scale + .3), Math.min(1, .8 * mark), l.kingdom === 'beast' || l.kingdom === 'titan' ? pose.flayed ? 2 + pose.flayed : (pose.scars ?? 0) / 130 : 1);
     second.set(l.hues[1]); tone.setXYZW(i, second.r, second.g, second.b, l.kingdom === 'titan' ? scale * .62 : 1);
   }
   /** Draws one individual. `heat` is the colour of its warmth when the mask reads it; `mind` what the lens of the living finds. */

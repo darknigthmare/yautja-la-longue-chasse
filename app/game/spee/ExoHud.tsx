@@ -83,7 +83,9 @@ export function ExoHud({rites,reserve,event,wrath,hound,climate,mission,errand,s
   const action=(a:ExoAction,key:string,name:string,active=false,disabled=false)=>
     <button className={active?base.primary:undefined} data-exo-action={a} disabled={disabled}
       onClick={event=>{act(a);event.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
-  return <section aria-label="Exploration planétaire" data-exo-body={b.id}
+  // Hands at work: the picture tells it, the glass keeps only the share done.
+  const atWork=!!rites?.rite?.progress&&hunting&&!hunt.threats.length;
+  return <section aria-label="Exploration planétaire" className={atWork?css.atWork:undefined} data-exo-body={b.id}
     data-exo-galleries={log.exoGalleries?.length??0} data-exo-layer={tunnel?e.underground?'tunnel':'ramp':'surface'}
     data-exo-sections={tunnel?.site.sections} data-exo-blocked={blocked}
     data-exo-altitude={e.altitude} data-exo-ground={ground} data-exo-lat={e.lat} data-exo-lon={e.lon} data-exo-heading={e.heading}>

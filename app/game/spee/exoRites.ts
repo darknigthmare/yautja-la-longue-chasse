@@ -3,6 +3,7 @@ import tuning from './data/exoHuntTuning.json';
 import {exoHuntBody, sameExoWorld, validHuntDate, type ExoWorld, type Niche} from './exoBestiary';
 import {rangeTo, type ExoPoint} from './exoTerrain';
 import type {ExoTake} from './exoTrophies';
+import type {Support} from './exoAnchors';
 
 /** What a hunter does with the body of a prey, what is taken from it, and what becomes of each piece.
  * Durations and fears are those of the first game. None of it is worth honour: only the skull is. */
@@ -18,7 +19,7 @@ export const qualities = Object.keys(data.quality) as Quality[];
 export type PieceState = 'raw' | 'clean' | 'ready';
 const stages: PieceState[] = ['raw', 'clean', 'ready'];
 export type Piece = ExoWorld & {id: string; part: Part; niche: Niche; jd: number; quality: Quality; state: PieceState; worn: boolean; studied: boolean};
-export type Carcass = ExoWorld & ExoPoint & {id: string; niche: Niche; tick: number; done: Rite[]};
+export type Carcass = ExoWorld & ExoPoint & {id: string; niche: Niche; tick: number; done: Rite[]; /** Height of the rope over the ground, 0 when it lies. */ high: number};
 export type RitesRegister = {version: 1; bodies: Carcass[]; pieces: Piece[]; /** Species whose weak side was learnt at the bench. */ known: string[]};
 export const newRitesRegister = (): RitesRegister => ({version: 1, bodies: [], pieces: [], known: []});
 
@@ -27,14 +28,14 @@ const isPart = (r: Rite): r is Rite & Part => Object.hasOwn(data.parts, r);
 export const qualityOf = (t: Pick<ExoTake, 'style' | 'weapon'>): Quality => t.style === 'duel' ? t.weapon === 'blade' ? 'flawless' : 'elite' : t.style === 'stalk' ? 'blooded' : 'worthy';
 /** A mother, a weak one or a slaughter: the body is left in peace, or its trace is erased. */
 const worthy = (t: ExoTake) => t.value > 0;
-/** Height of the knot over the ground, for a body of this half length. */
-export const hangHeight = (half: number) => Math.max(2.75, 2 * half + .55);
+/** The least height of a limb, for a body of this half length: the head stays clear of the ground. */
+export const hangHeight = (half: number) => Math.max(2.75, 2 * half + .75);
 export type Anatomy = {horns: boolean};
 export const doneOn = (r: RitesRegister, id: string) => r.bodies.find(b => b.id === id)?.done ?? [];
 export const erased = (r: RitesRegister, id: string) => doneOn(r, id).includes('erase');
 
 /** Why a rite cannot be done here, in the words of the mask. Null: it can. */
-export function riteBlock(r: RitesRegister, t: ExoTake, rite: Rite, a: Anatomy): string | null {
+export function riteBlock(r: RitesRegister, t: ExoTake, rite: Rite, a: Anatomy, hold?: Pick<Support, 'high'> | null): string | null {
   const done = doneOn(r, t.id), rule = data.rites[rite] as {after?: Rite};
   if (done.includes('erase') || done.includes(rite)) return 'Déjà fait';
   if (rite === 'erase') return null;
@@ -43,11 +44,12 @@ export function riteBlock(r: RitesRegister, t: ExoTake, rite: Rite, a: Anatomy):
   if (rite === 'horn' && !a.horns) return 'Cette bête n’a pas de cornes';
   if (rule.after && !done.includes(rule.after)) return 'Écorchez d’abord le corps';
   if (rite === 'hang' && t.niche === 'alpha') return 'Trop lourd pour être suspendu';
+  if (rite === 'hang' && !hold) return 'Aucune prise pour la corde · Portez le corps sous une branche ou une voûte';
   if (done.includes('hang') && !['mark'].includes(rite)) return 'Le corps est suspendu';
   if (isPart(rite) && r.pieces.length >= data.pieces) return 'Sacoche pleine · Passez à l’atelier';
   return null;
 }
-export const ritesFor = (r: RitesRegister, t: ExoTake, a: Anatomy) => rites.filter(rite => !riteBlock(r, t, rite, a));
+export const ritesFor = (r: RitesRegister, t: ExoTake, a: Anatomy, hold?: Pick<Support, 'high'> | null) => rites.filter(rite => !riteBlock(r, t, rite, a, hold));
 
 /** The body at the hunter's feet that still has something to give, once its skull is dealt with. */
 export function carcassAt(r: RitesRegister, takes: readonly ExoTake[], at: ExoWorld & ExoPoint, id?: string) {
@@ -65,13 +67,15 @@ export function carcassAt(r: RitesRegister, takes: readonly ExoTake[], at: ExoWo
 export const placeOf = (r: RitesRegister, t: ExoTake): ExoPoint => r.bodies.find(b => b.id === t.id) ?? t;
 /** Laid down from the shoulder. */
 export function layDown(r: RitesRegister, t: ExoTake, {lat, lon}: ExoPoint): RitesRegister {
-  const old = r.bodies.find(b => b.id === t.id), row: Carcass = {...(old ?? {id: t.id, system: t.system, body: t.body, niche: t.niche, tick: t.tick, done: []}), lat, lon};
+  const old = r.bodies.find(b => b.id === t.id), row: Carcass = {...(old ?? {id: t.id, system: t.system, body: t.body, niche: t.niche, tick: t.tick, done: [], high: 0}), lat, lon};
   return {...r, bodies: [...r.bodies.filter(b => b !== old), row].slice(-data.bodies)};
 }
-export function performRite(r: RitesRegister, t: ExoTake, rite: Rite, a: Anatomy, jd: number): RitesRegister {
-  if (rite === 'carry' || riteBlock(r, t, rite, a) || !validHuntDate(jd)) return r;
+export function performRite(r: RitesRegister, t: ExoTake, rite: Rite, a: Anatomy, jd: number, hold?: Support | null): RitesRegister {
+  if (rite === 'carry' || riteBlock(r, t, rite, a, hold) || !validHuntDate(jd)) return r;
   const old = r.bodies.find(b => b.id === t.id), row: Carcass = old ? {...old, done: [...old.done, rite]} :
-    {id: t.id, system: t.system, body: t.body, lat: t.lat, lon: t.lon, niche: t.niche, tick: t.tick, done: [rite]};
+    {id: t.id, system: t.system, body: t.body, lat: t.lat, lon: t.lon, niche: t.niche, tick: t.tick, done: [rite], high: 0};
+  // It hangs right under what holds it.
+  if (rite === 'hang' && hold) Object.assign(row, {lat: hold.lat, lon: hold.lon, high: hold.high});
   const bodies = [...r.bodies.filter(b => b !== old), row].slice(-data.bodies);
   return {...r, bodies, pieces: isPart(rite) ? [...r.pieces, {id: t.id + '/' + rite, part: rite, system: t.system, body: t.body, niche: t.niche, jd, quality: qualityOf(t), state: 'raw', worn: false, studied: false}] : r.pieces};
 }
@@ -136,8 +140,8 @@ const place = (v: ExoWorld) => typeof v.system === 'string' && typeof v.body ===
 export function validRites(value: unknown): value is RitesRegister {
   const r = value as RitesRegister;
   if (!keys(r, ['version', 'bodies', 'pieces', 'known']) || r.version !== 1 || !list(r.bodies, data.bodies) || !list(r.pieces, data.pieces) || !list(r.known, 256)) return false;
-  const okBody = (b: Carcass) => keys(b, ['id', 'system', 'body', 'lat', 'lon', 'niche', 'tick', 'done']) && typeof b.id === 'string' && b.id.length < 160 && place(b) && niches.includes(b.niche) &&
-    Number.isFinite(b.lat) && Math.abs(b.lat) <= 90 && Number.isFinite(b.lon) && Math.abs(b.lon) <= 180 && Number.isSafeInteger(b.tick) && b.tick >= 0 &&
+  const okBody = (b: Carcass) => keys(b, ['id', 'system', 'body', 'lat', 'lon', 'niche', 'tick', 'done', 'high']) && typeof b.id === 'string' && b.id.length < 160 && place(b) && niches.includes(b.niche) &&
+    Number.isFinite(b.lat) && Math.abs(b.lat) <= 90 && Number.isFinite(b.lon) && Math.abs(b.lon) <= 180 && Number.isSafeInteger(b.tick) && b.tick >= 0 && Number.isFinite(b.high) && b.high >= 0 && b.high <= 20 && b.high > 0 === b.done?.includes?.('hang') &&
     list(b.done, rites.length) && new Set(b.done).size === b.done.length && b.done.every(d => rites.includes(d));
   const okPiece = (p: Piece) => keys(p, ['id', 'part', 'system', 'body', 'niche', 'jd', 'quality', 'state', 'worn', 'studied']) && parts.includes(p.part) && typeof p.id === 'string' && p.id.length < 180 && p.id.endsWith('/' + p.part) &&
     place(p) && niches.includes(p.niche) && validHuntDate(p.jd) && qualities.includes(p.quality) && stages.includes(p.state) && typeof p.worn === 'boolean' && typeof p.studied === 'boolean' && (!p.worn || wearable(p));

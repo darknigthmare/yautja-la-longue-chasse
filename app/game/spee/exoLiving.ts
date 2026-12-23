@@ -153,8 +153,16 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
         if(vMark.x>6.5&&kind<.5){glowLine=drawn*.5*(.6+.4*vWarn);coat*=1.-.4*drawn;}else coat=mix(coat,vTone.rgb,drawn*vMark.z);
         if(kind<.5&&vMark.w>.004&&vMark.w<.5)coat=hideScar(coat,floor(vMark.w*130.+.5),hideMid);
         if(kind<.5)coat=mix(coat,vec3(dot(coat,vec3(.33)))*vec3(1.4,1.28,1.1)+.03,.45*(1.-smoothstep(.5,.78,up)));
+        float peel=0.;
+        if(kind<.5&&vMark.w>1.5){
+          // The hide opens from the neck to the tail: red muscle in long fibres, pale fat and thin white sheaths.
+          float edge=mix(-1.2,3.6,clamp(vMark.w-2.,0.,1.))-vScar.z+.34*(hideWide-.5)+.2*(hideMid-.5);peel=smoothstep(-.02,.03,edge);
+          float fine=1.-smoothstep(.2,.75,length(fwidth(hide*vec3(26.,26.,4.)))),fibre=mix(.5,hideNoise(hide*vec3(26.,26.,4.)),fine),sheath=smoothstep(.62,.78,hideNoise(hide*vec3(9.,9.,2.4)+5.)),fat=smoothstep(.6,.74,hideNoise(hide*3.4+11.));
+          vec3 meat=mix(vec3(.2,.016,.014),vec3(.5,.075,.05),fibre);meat=mix(meat,vec3(.52,.36,.29),.38*sheath);meat=mix(meat,vec3(.6,.42,.22),.42*fat*up);
+          coat=mix(coat,vec3(.78,.62,.5),(1.-peel)*smoothstep(-.12,-.02,edge)*.8);coat=mix(coat,meat*1.12,peel);
+        }
         coat*=1.22*(.62+.36*hideMid+.24*hideFine*hideNear)*(.8+.26*hideCell)*(.5+.5*up);
-        hideHeight=(.0024*hideCell+.009*hideMid)*hideNear;hideGloss=.03+.04*hideCell*hideNear;
+        hideHeight=(.0024*hideCell*(1.-peel)+.009*hideMid)*hideNear;hideGloss=.03+.04*hideCell*hideNear*(1.-peel)+.13*peel;
         // A plate is worn along its rim and carries growth rings.
         if(kind>5.5&&kind<6.5){float ring=hideNoise(vec3(up*26.,hideWide*2.,1.));coat*=.72+.5*ring;hideHeight=(.006*ring+.004*hideFine)*hideNear;hideGloss=.22;}
         if(kind>7.5){coat*=1.08;hideGloss=.5;hideHeight*=.6;}

@@ -51,6 +51,11 @@ const {outputFiles} = await build({
     export {STAR_SYSTEMS} from './starCatalog';
     export {ecologyOf, lineages} from './exoLineages';
     export * as rites from './exoRites';
+    export * as anchors from './exoAnchors';
+    export {HungRope} from './exoRope';
+    export {riteMove} from './ExoRiteHands';
+    export {landmarkShape} from './ExoLandmarkView';
+    export {plantBody} from './exoPlants';
     export {ExoRitesSession} from './exoRitesSession';
     export * from './exoRivals';
     export * from './exoRivalSession';

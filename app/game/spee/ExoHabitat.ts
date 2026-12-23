@@ -1,4 +1,7 @@
-import {hangHeight} from './exoRites';
+import {bestHolds,holdsOf,holdTuning,type Hold,type Support} from './exoAnchors';
+import {RopeRig} from './ExoRopeView';
+import {lineageBody} from './exoBodies';
+import {landmarkShape} from './ExoLandmarkView';
 import * as T from 'three';
 import {drawHerd} from './ExoEventView';
 import type {EventScene} from './exoEventSession';
@@ -7,6 +10,7 @@ import {FrustumBatch} from './FrustumBatch';
 import {palette,type ExoChart} from './ExoGround';
 import {habitatSites,plotIndex,regionKey,regionOf} from './habitatCells';
 import {MATURITY,SENSE_RANGE,localHabitats,residentPose,type Biosphere,type Habitat,type Plot,type Resident} from './biosphere';
+import {add,mul} from './starCatalog';
 import {clearingKey,plantSite,rangeTo,spatialHash,surfaceFrame,surfacePoint,wrap,type ExoClearing} from './exoTerrain';
 import {analyseExoAnimal,exoNiche,exoSpecies,sameExoWorld,type ExoSpecies,type ExoWorld,type Niche} from './exoBestiary';
 import {exoResidentId} from './exoTrophies';
@@ -68,6 +72,8 @@ export class ExoHabitat{
   readonly mounts=new MountView();
   readonly hounds=new HoundView();
   readonly fx=new MonsterFx();
+  /** Bodies hung by the hunter, each at the end of its own rope. */
+  readonly ropes=new RopeRig();
   readonly landmarks:LandmarkView;
   readonly reserve:ReserveView;
   private ecology?:Ecology;
@@ -99,7 +105,7 @@ export class ExoHabitat{
     this.frond=pool(frondGeometry(),2600,false,leaf);
     this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);this.landmarks=new LandmarkView(this.living);this.reserve=new ReserveView(this.living);
     this.pools=[this.stone,this.glow,this.shadow,this.marks,this.boulder,this.frond];
-    this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.hounds.root,this.fx.root);
+    this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.hounds.root,this.fx.root,this.ropes.root);
     const m=this.shadow.material;
     m.transparent=true;m.opacity=.28;m.depthWrite=false;
   }
@@ -178,6 +184,51 @@ export class ExoHabitat{
     mesh.setMatrixAt(mesh.count,o.matrix);
     mesh.setColorAt(mesh.count++,this.tint.setHex(color));
   }
+  private readonly grips=new Map<string,Hold[]>();
+  private supported?:{chart:ExoChart;x:number;z:number;revision:number;list:Support[]};
+  private grip(key:string,size:number,body:()=>T.BufferGeometry){
+    const step=Math.max(1,Math.round(size)),id=key+'/'+step;let list=this.grips.get(id);
+    if(!list){const g=body();list=holdsOf(g,holdTuning.clearM/step);g.dispose();this.grips.set(id,list);}
+    return list;
+  }
+  /** Everything around that can hold a rope, nearest first: limbs of tall trees, arches and ribs, as they are drawn. */
+  supports(world:ExoWorld,e:ExoSurface):readonly Support[]{
+    const {chart}=this;if(!chart)return [];
+    const eye=chart.position(e),old=this.supported;
+    if(old&&old.chart===chart&&old.revision===this.revision&&Math.hypot(old.x-eye.x,old.z-eye.z)<4)return old.list;
+    const list:Support[]=[],o=new T.Object3D(),v=new T.Vector3(),{radius}=chart.terrain;
+    const take=(holds:readonly Hold[],wide:number,tall:number,name:string,trunk:boolean)=>{
+      for(const h of bestHolds(holds,wide,tall)){
+        v.set(h.x,h.y,h.z).applyMatrix4(o.matrix);const ground=chart.surface(v.x,v.z),high=v.y-ground;
+        if(high<holdTuning.lowM||high>holdTuning.highM)continue;
+        const {axes}=chart,up=Math.sqrt(radius*radius-v.x*v.x-v.z*v.z),at=surfacePoint(add(add(mul(axes.up,up),axes.east,v.x),axes.north,-v.z));
+        const away=Math.hypot(v.x-o.position.x,v.z-o.position.z)||1,out=.045*wide/away;
+        list.push({...at,high,name,thick:h.r*tall,spike:h.r*tall>holdTuning.loopM,top:[v.x,v.y,v.z],
+          ...(trunk&&{tie:[o.position.x+(v.x-o.position.x)*out-v.x,1.15+chart.surface(o.position.x,o.position.z)-ground,o.position.z+(v.z-o.position.z)*out-v.z] as [number,number,number]})});
+      }
+    };
+    for(const plant of this.plants){
+      const {kind,p}=plant;if(kind?.storey!==2||Math.hypot(p.x-eye.x,p.z-eye.z)>holdTuning.seekM)continue;
+      const {h,me}=this.grown(plant,1);
+      // Placed exactly as it is drawn.
+      this.rooted(o,plant,h,me);
+      take(this.grip(kind.id,h,()=>lineageBody(kind,1)),h*me.girth,h,'Branche',true);
+    }
+    for(const l of this.landmarks.near(world,e,chart)){
+      const p=chart.position(l);p.y+=l.floor-chart.terrain.sample(l);if(Math.hypot(p.x-eye.x,p.z-eye.z)>holdTuning.seekM+l.size)continue;
+      o.position.copy(p);o.rotation.set(0,-chart.yaw(l,l.heading),0);o.scale.setScalar(l.size);o.updateMatrix();
+      take(this.grip(l.kind+l.form,l.size,()=>landmarkShape(l.kind,l.form)),l.size,l.size,l.kind==='ossements'?'Côte géante':l.kind==='tronc'?'Grand tronc':'Voûte de roche',false);
+    }
+    const far=(s:Support)=>Math.hypot(s.top[0]-eye.x,s.top[2]-eye.z);list.sort((a,b)=>far(a)-far(b));
+    this.supported={chart,x:eye.x,z:eye.z,revision:this.revision,list};return list;
+  }
+  /** Size and stance of a plant. The wood of a tall tree does not shrink with one bad season: ropes hang from it. */
+  private grown(plant:Plant,vigor:number){
+    const {kind,seed}=plant;return {h:plant.size*(kind!.storey===2?.925:.5+.5*vigor),...dress(kind!,seed)};
+  }
+  private rooted(o:T.Object3D,{p,seed}:Plant,h:number,me:ReturnType<typeof dress>['me']){
+    o.position.set(p.x,p.y-.03*h,p.z);o.rotation.set(.05*me.tint,seed*97,.04*me.phase/3.14,'YXZ');o.scale.set(h*me.girth,h,h*me.girth);o.updateMatrix();
+  }
   private flora(plant:Plant,lod:number,tints:number[],plot:Plot|null|undefined,time:number){
     const {seed,p:{x,y,z}}=plant,phase=seed*97;
     const vigor=plot?plot.food*(1-.64*plot.stress):.85;
@@ -198,16 +249,26 @@ export class ExoHabitat{
       if(!lod)this.part(this.boulder,tints[1],x+.6*h,y,z-.3*h,h*.25,h*.2,h*.2,phase,.4);
       return;
     }
-    h*=.5+.5*vigor;
-    const {me,tint}=dress(kind,seed),o=this.object;
+    const {me,tint,h:tall}=this.grown(plant,vigor),o=this.object;h=tall;
     // A starved patch yellows before it thins out.
     if(vigor<.5)tint.lerp(this.other.setRGB(1.15,.86,.5),.8*(1-vigor*2));
-    o.position.set(x,y-.03*h,z);o.rotation.set(.05*me.tint,phase,.04*me.phase/3.14,'YXZ');o.scale.set(h*me.girth,h,h*me.girth);o.updateMatrix();
+    this.rooted(o,plant,h,me);
     this.living.add(kind,lod,o.matrix,tint,{seed,warn:.35},me.mark,h);
     if(!lod)this.part(this.shadow,0x08131d,x,y+.054,z,h*.4,1,h*.36,phase);
   }
   /** Bodies stay where they fell. A taken skull leaves the carcass headless. */
   private fallen(chart:ExoChart,camera:T.Vector3,time:number){
+    const {rites}=this.hunted!.session;
+    if(rites)rites.around=rites.seeking(this.hunted!.session.hunt,this.viewer!)?this.supports(this.hunted!.world,this.viewer!):[];
+    this.ropes.begin(chart,this.hunted!.dt,this.gravity,this.breeze,this.viewer!);
+    this.bodies(chart,camera,time);
+    this.ropes.finish(rites?.around??[],!!rites?.wantsRope&&!rites.gesture(),time);
+  }
+  /** Of this world, and the air that moves what hangs: metres per second along the chart. */
+  /** The body under the hands: from its middle to its head, and how thick it lies. */
+  readonly laid={id:'',head:new T.Vector3(),wide:0};
+  gravity=9.8;breeze:readonly [number,number]=[0,0];
+  private bodies(chart:ExoChart,camera:T.Vector3,time:number){
     const {session,world}=this.hunted!,{save}=session.hunt,{radius}=chart.terrain;
     for(const t of save.takes){
       const borne=session.rites?.carried===t.id,spot=borne?this.viewer!:session.rites?.placeOf(t)??t;
@@ -220,23 +281,23 @@ export class ExoHabitat{
       const p=chart.position(spot),{x,y,z}=p;
       if(p.distanceTo(camera)>130)continue;
       const drop=Math.min(1,age/16),l=this.ecology!.beasts[t.niche],b=beastBuild(l),big=(t.niche==='alpha'?1.24:1)*l.size*1.06*(.25+.75*left);
-      const a=t.tick*.7%6.28,side=t.tick%2?1:-1,fell=drop*drop*(3-2*drop),lift=hung?hangHeight(b.long*big):0;
+      const a=t.tick*.7%6.28,side=t.tick%2?1:-1,fell=drop*drop*(3-2*drop),work=session.rites?.gesture(t.id),hoist=!borne&&(hung||work?.rite==='hang')?this.ropes.hold(t.id,spot,session.rites!,{chart,half:b.long*big,girth:b.wide*.6*big,lies:p,yaw:-a}):undefined;
+      if(work){this.laid.id=t.id;this.laid.head.set(Math.sin(a),0,-Math.cos(a)).multiplyScalar(b.long*big);this.laid.wide=b.wide*big;}
       const cold=Math.max(0,1-age/(tuning.clock.hz*240)),heat=this.tint.setHex(0x3a2a9a).lerp(new T.Color(0xff7a2c),cold).getHex();
       this.part(this.shadow,0x3c0710,x,y+.05,z,1.5*big*drop,1,1.1*big*drop,-a);
       // It rolls onto its flank and stays there. A taken skull is no longer drawn.
       const o=this.object,{me,tint}=dress(l,(t.tick%997)/997);
       tint.multiplyScalar(1-.3*fell);
       // Without its hide, the red of the muscles.
-      if(flayed)tint.setRGB(1.05,.2,.13);
       // Across the shoulders, behind the neck.
-      if(borne){const h=chart.yaw(this.viewer!,this.viewer!.heading);o.position.set(x-.16*Math.sin(h),y+1.92,z+.16*Math.cos(h));o.rotation.set(0,-h-Math.PI/2,1.42,'YXZ');}
-      else if(hung){o.position.set(x,y+lift-b.long*big,z);o.rotation.set(-Math.PI/2+.05*Math.sin(time*.9+a),-a,0,'YXZ');}
+      if(borne){const h=chart.yaw(this.viewer!,this.viewer!.heading);o.position.set(x-.16*Math.sin(h),y+1.74,z+.16*Math.cos(h));o.rotation.set(0,-h-Math.PI/2,1.42,'YXZ');}
+      else if(hoist){o.position.copy(hoist.at);o.quaternion.copy(hoist.turn);}
       else{o.position.set(x,y+(b.wide*.86*fell)*big,z);o.rotation.set(0,-a,side*1.42*fell,'YXZ');}o.scale.setScalar(big);
       o.updateMatrix();
       // The body turns around its own spine, not around its feet.
       o.matrix.multiply(this.shift.makeTranslation(0,-b.hip*fell,0));
-      this.living.add(l,p.distanceTo(camera)<33?0:1,o.matrix,tint,{stride:.7,walk:.34*fell,pitch:-.3*fell,gape:taken?-1:.34*fell,crouch:0,seed:.5,warn:-.5},me.mark,big,heat);
-      if(!taken&&t.value>0&&!hung)this.part(this.glow,0x89efdc,x,y+1.45*big+.07*Math.sin(time*2.6),z,.075,.15,.075,time);
+      this.living.add(l,p.distanceTo(camera)<33?0:1,o.matrix,tint,{stride:.7,walk:.34*fell,pitch:-.3*fell,gape:taken?-1:.34*fell,crouch:0,seed:.5,warn:-.5,flayed:flayed?1:work?.rite==='flay'?work.k:0},me.mark,big,heat);
+      if(!taken&&t.value>0&&!hung&&!work)this.part(this.glow,0x89efdc,x,y+1.45*big+.07*Math.sin(time*2.6),z,.075,.15,.075,time);
     }
   }
   private blood(chart:ExoChart){
@@ -457,5 +518,5 @@ export class ExoHabitat{
       }
     }
   }
-  dispose(){this.living.dispose();this.wilds.dispose();this.titans.dispose();this.fx.dispose();this.batch.dispose();this.visibility.dispose();}
+  dispose(){this.ropes.dispose();this.living.dispose();this.wilds.dispose();this.titans.dispose();this.fx.dispose();this.batch.dispose();this.visibility.dispose();}
 }
