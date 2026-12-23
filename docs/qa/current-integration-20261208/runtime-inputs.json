@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9954,
-  "bytes": 3689179027,
+  "files": 9956,
+  "bytes": 3689248555,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -8050,13 +8050,13 @@
     },
     {
       "path": "app/game/data/yautjaHunters.json",
-      "bytes": 19720,
-      "sha256": "abca6491e575bffe5e28752eed5a7ed236e1856e1cd6ccaabe16aed42bc982da"
+      "bytes": 21734,
+      "sha256": "426afce3bb78de4be86536dd71f5f798afd2a85ff1473a2bf87cbaa7d934de88"
     },
     {
       "path": "app/game/data/yautjaKin.json",
-      "bytes": 1629,
-      "sha256": "c9e27760f8b206788c1e317b509b14171d649b214fa3bed4aff4a1840ff6ca8a"
+      "bytes": 1970,
+      "sha256": "c04dc8df9fe81957e7fef379e172ca4491e5daba3224621ff984a9edf01d1409"
     },
     {
       "path": "app/game/data/yautjaPhgColorContinuation.json",
@@ -8064,9 +8064,14 @@
       "sha256": "8ef829ebeafe3c9b7f3f6f34825f320407d7429f765619c4c664afbaefbe4dc1"
     },
     {
+      "path": "app/game/data/yautjaRivals.json",
+      "bytes": 28955,
+      "sha256": "4d93a6c33ee3659f3e32f15cfe8ca3ba759f4b1b96fd6c66ec79347c4bab1654"
+    },
+    {
       "path": "app/game/data/yautjaWarband.json",
-      "bytes": 5576,
-      "sha256": "b3db5125811d0b033583c443275fa297eb37649817922341157adc969a4252bd"
+      "bytes": 5800,
+      "sha256": "1ca970a212f10b1a8db689108b687abbec2035ff0de3e19aff1b7be78a441f69"
     },
     {
       "path": "app/game/decalCanvasV133.ts",
@@ -11565,8 +11570,8 @@
     },
     {
       "path": "app/game/spee/ExoView.ts",
-      "bytes": 34042,
-      "sha256": "692e928814aa293ee92b9578cad92d6dab139712f7645c8f5dfaa88c2b0460a7"
+      "bytes": 34162,
+      "sha256": "3f6cfe1a9a033fe88f8ad85ae09bcdb981cf02fd3600a88a0271dd001c96c276"
     },
     {
       "path": "app/game/spee/ExoWildHud.tsx",
@@ -13545,13 +13550,13 @@
     },
     {
       "path": "app/game/spee/yautjaArmour.ts",
-      "bytes": 29280,
-      "sha256": "2997a76bcebf08bdafff69737ecc38addf2c9f90fdfc299beab5bfbe811063ec"
+      "bytes": 33100,
+      "sha256": "92bbdd4bf87692fa599fe5132ecbb88b7ca06e9342732d54f9c66ddc73dcb105"
     },
     {
       "path": "app/game/spee/yautjaBody.ts",
-      "bytes": 24205,
-      "sha256": "27e90ee39b0ad3d233473eee2b61ab6f80f8c11f3b71e6010fbc62fdd0e0555d"
+      "bytes": 25186,
+      "sha256": "dc60b8da57d03c79df4e95e17438874dc861f5e92e70ff2681b0d651e7dcc47b"
     },
     {
       "path": "app/game/spee/yautjaFleet.ts",
@@ -13570,18 +13575,23 @@
     },
     {
       "path": "app/game/spee/yautjaHead.ts",
-      "bytes": 17132,
-      "sha256": "06493b35be6a546cc25256b91845439a106dce0ff8a190c96e32175fbc0927d1"
+      "bytes": 13689,
+      "sha256": "ecc58d3c752ae245e16e0351defaf9535c167f316fd29c5486ac65c91a05b770"
     },
     {
       "path": "app/game/spee/yautjaHunter.ts",
-      "bytes": 12038,
-      "sha256": "99935b1f14ffcfe5a4b32594403b660603bc24c50cec3d9015a59fc81733e5db"
+      "bytes": 13855,
+      "sha256": "1f305500b8aff757744c8cc305287e4ef9a96905ccc4c00a214a789cd61530fb"
+    },
+    {
+      "path": "app/game/spee/yautjaLocks.ts",
+      "bytes": 30118,
+      "sha256": "8856785d6ec74c4c75502ff5709d291645d63a1d57145440df856f5a1d92a1df"
     },
     {
       "path": "app/game/spee/yautjaMasks.ts",
-      "bytes": 21927,
-      "sha256": "71fc6c8ed6112fdc5c9b221e343a81660ff312ca0c232f972dd2550beb56f6c7"
+      "bytes": 26255,
+      "sha256": "13dd1a8e49b8df07c5daac2ff1f27f53431b466a1af6c0f6de06f701293e11b8"
     },
     {
       "path": "app/game/spee/yautjaMedicomp.ts",
@@ -13605,13 +13615,13 @@
     },
     {
       "path": "app/game/spee/yautjaRoster.ts",
-      "bytes": 1896,
-      "sha256": "105ebbeb2bfda96ede1543b316ce9a5adc068b062dba365a1d80706a967975ac"
+      "bytes": 2109,
+      "sha256": "4a9d93ef5f7ea632b825884b89e0b121d0de62abec7cf9063fbb2939a345ec43"
     },
     {
       "path": "app/game/spee/yautjaVeil.ts",
-      "bytes": 12749,
-      "sha256": "5ee195f68276d80b6b11d6dc3ea994a3ddbb37af96dd6133d6484cbaa593bf1e"
+      "bytes": 12789,
+      "sha256": "02c3223ab2fd6cd2add511faf019c88604b8a3a64f02f3a1114762b5a6e7f45e"
     },
     {
       "path": "app/game/spriteContact.ts",
