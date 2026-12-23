@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9841,
-  "bytes": 3687953216,
+  "files": 9842,
+  "bytes": 3687978414,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11175,8 +11175,8 @@
     },
     {
       "path": "app/game/spee/ExoArsenalModels.ts",
-      "bytes": 62613,
-      "sha256": "d4c9c1cd8a93d43ea4ce27286a6b70844f63455fa80d6e56e454957810342ece"
+      "bytes": 66709,
+      "sha256": "a0893fdcb69fd27ca7a76bf3304a8e292fa42822af554eeee708ac186db1b8b4"
     },
     {
       "path": "app/game/spee/ExoArsenalPortraits.ts",
@@ -11255,8 +11255,8 @@
     },
     {
       "path": "app/game/spee/ExoGadgetView.ts",
-      "bytes": 18903,
-      "sha256": "96f3e90782d62adb24c39f810e447a7a6a74ae721e6505299a67797bde372ae4"
+      "bytes": 17656,
+      "sha256": "92c8e6ff02621f0de85d28ba7b11783b8a555d67b33dd45aac08803fbe777803"
     },
     {
       "path": "app/game/spee/ExoGalleryView.ts",
@@ -11325,8 +11325,8 @@
     },
     {
       "path": "app/game/spee/ExoLauncherModels.ts",
-      "bytes": 52175,
-      "sha256": "6b842a8b7328e050d19f49510eb0bfd3a6bcb3e7c460810860ec8dc60c24b321"
+      "bytes": 62548,
+      "sha256": "e296bf7daf1565eddaa95d68217cb5682f5106113291da11294e2b8a0f291fe2"
     },
     {
       "path": "app/game/spee/ExoLauncherView.ts",
@@ -11342,6 +11342,11 @@
       "path": "app/game/spee/ExoLife.ts",
       "bytes": 15028,
       "sha256": "e7b402632ea87539b1b1245c3f1a163dfb96930cb1dd02eaf7c98376fb975704"
+    },
+    {
+      "path": "app/game/spee/ExoMatter.ts",
+      "bytes": 11691,
+      "sha256": "aefebf70b61e5104d0f81bd5f955a642cd77a9f382960a04b5a73f7350590fd1"
     },
     {
       "path": "app/game/spee/ExoMonsterFx.ts",
@@ -43650,8 +43655,8 @@
     },
     {
       "path": "scripts/qa-isles-phg-v284.mjs",
-      "bytes": 45765,
-      "sha256": "9b51d9957ba326b3a27d3f1e1271e789f26ec6b5e323966a35d552f28a572c88"
+      "bytes": 46050,
+      "sha256": "cf882cbeb6ba9519adf0b400d736166fdaed24e11e89ead8d3707be1d5d77cc8"
     },
     {
       "path": "scripts/qa-isles-realtime-relay-v269.mjs",
