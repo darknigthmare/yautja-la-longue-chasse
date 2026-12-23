@@ -3,7 +3,7 @@
 import {createRoot} from 'react-dom/client';
 import SpeeMode from '../../app/game/spee/SpeeMode';
 import {createSpeeStore} from '../../app/game/spee/storage';
-import {createSpeeState,missionJD} from '../../app/game/spee/simulation';
+import {createSpeeState,isSpeeState,missionJD} from '../../app/game/spee/simulation';
 import {MONACO} from '../../app/game/spee/geo';
 import {newSpace,separate} from '../../app/game/spee/space';
 import {departSystem} from '../../app/game/spee/navigation';
@@ -387,6 +387,12 @@ async function trophies({hung,carried,systems}:{hung:number;carried:number;syste
   if(!text)throw Error('Registre du mur refusé');
   localStorage.setItem(EXO_HUNT_KEY,text);
 }
-Object.assign(globalThis,{speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
+/** Aboard the clan ship, on foot, wherever its rooms allow. */
+async function aboard({x,z,yaw}:{x:number;z:number;yaw:number}){
+  const s=createSpeeState();s.phase='hangar';s.player.x=x;s.player.z=z;s.yaw=yaw;
+  if(!isSpeeState(s))throw Error('Place refusée à bord');
+  await createSpeeStore().save(s);
+}
+Object.assign(globalThis,{speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});

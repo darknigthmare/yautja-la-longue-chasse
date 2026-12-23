@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9893,
-  "bytes": 3688465671,
+  "files": 9898,
+  "bytes": 3688530595,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11130,8 +11130,8 @@
     },
     {
       "path": "app/game/spee/Carrier.ts",
-      "bytes": 16862,
-      "sha256": "8900911b2dec32e9f766de2095fbcec8c7ef20b16c8ed120b417964f1f3d4b54"
+      "bytes": 17371,
+      "sha256": "cc1326f13b74dbb451ef14c40ffea967ec8331ed5152605aba8948748298960b"
     },
     {
       "path": "app/game/spee/ClanCalls.module.css",
@@ -11142,6 +11142,11 @@
       "path": "app/game/spee/ClanCalls.tsx",
       "bytes": 2721,
       "sha256": "fbf7acfa4dba670f40dee1a10328cb9737a65456d75af3c1d6e78d561b1a1589"
+    },
+    {
+      "path": "app/game/spee/ClanRooms.ts",
+      "bytes": 41844,
+      "sha256": "68e182abfd3bf30e11ca32fc044ea3e2664bfd6cbf2140b96dbb32b780a0c03d"
     },
     {
       "path": "app/game/spee/Cockpit.ts",
@@ -11505,8 +11510,8 @@
     },
     {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 94994,
-      "sha256": "e89b7dea71a741aea4168387b870f342fdf07ea3a44a250b107453261cf377ca"
+      "bytes": 95141,
+      "sha256": "f6b770b16c33d07f9359cb01bb01214a1099bdacd40d468bc2ff0cb19bf5c5a7"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -11575,8 +11580,8 @@
     },
     {
       "path": "app/game/spee/Hangar.ts",
-      "bytes": 13837,
-      "sha256": "94804b355753db1b269de00b6425de28bca3d42e9baaa2e415970740b4bc3454"
+      "bytes": 16263,
+      "sha256": "0824d73819a3a793e96f5f45fd8d0a9b8ab7c6be4de8ea5151803b69dcd575d1"
     },
     {
       "path": "app/game/spee/HerdView.ts",
@@ -11975,8 +11980,8 @@
     },
     {
       "path": "app/game/spee/World.ts",
-      "bytes": 30361,
-      "sha256": "c0ae68b2402fd3246d74c9ddb7a65968e6d0d8927f78fd1507da97a9087a5447"
+      "bytes": 30636,
+      "sha256": "fbf02809e8f8170cab67a8bab32de10b695de693917d0bb44a448e8a82738bfa"
     },
     {
       "path": "app/game/spee/adapters/base/readOnlyA03.ts",
@@ -12034,6 +12039,21 @@
       "sha256": "152d81cc93c0d9a8643270a3deff95389681c0c8e6f86a7ac21d0e0767758abf"
     },
     {
+      "path": "app/game/spee/clanDeck.ts",
+      "bytes": 3045,
+      "sha256": "1efa7c4fc3ba397728ebddc93317ee4cf8fe1cba4b3ee1cbd02d60ba9b728de4"
+    },
+    {
+      "path": "app/game/spee/clanLight.ts",
+      "bytes": 4975,
+      "sha256": "44453aeccf1fa5fc5fbdf417255e7b108ea8269440a7c56ae07da5f192b61839"
+    },
+    {
+      "path": "app/game/spee/clanRelief.ts",
+      "bytes": 10384,
+      "sha256": "ddd0dc1df88b60839a181b505735dab2574e2b72e98a6ca9f8e49d0dff45cf70"
+    },
+    {
       "path": "app/game/spee/cruise.ts",
       "bytes": 3121,
       "sha256": "2e7e7a2338c8e5eab92298d5ac6bf4189c83c067d09abaf357ce61d9c3c7ad81"
@@ -12042,6 +12062,11 @@
       "path": "app/game/spee/data/ceresDEM.json",
       "bytes": 2765233,
       "sha256": "7871858d3d35ece2328ee23b9c357359125edcbdd49876d5ee8a6bf3b8bb25a1"
+    },
+    {
+      "path": "app/game/spee/data/clanDeck.json",
+      "bytes": 1023,
+      "sha256": "5a03bf61b9ff7577bb236d1baff044cf645bc383ea8d6eb11b68f3adb58ec83d"
     },
     {
       "path": "app/game/spee/data/earthRegister.json",
@@ -12740,8 +12765,8 @@
     },
     {
       "path": "app/game/spee/exoTrophies.ts",
-      "bytes": 6350,
-      "sha256": "e92fdff8fc970288fec16316ffdb1c76bff60d0a8f9cdf960a16b54f452376a5"
+      "bytes": 6362,
+      "sha256": "23d2906e4a03c1ba3d22000686be9ac2609bae44ffed4a64b2750cc5507650f1"
     },
     {
       "path": "app/game/spee/exoVision.ts",
@@ -13125,8 +13150,8 @@
     },
     {
       "path": "app/game/spee/simulation.ts",
-      "bytes": 52313,
-      "sha256": "fbda2b1db6a88437a1251ea3eac2f41ce74536f08fb1ba783bbd0a05c53bc4fb"
+      "bytes": 52597,
+      "sha256": "12f274ff80236ae6ec3215d094f82292cf7c4877ba59d6931b57702db6767245"
     },
     {
       "path": "app/game/spee/solar.ts",
