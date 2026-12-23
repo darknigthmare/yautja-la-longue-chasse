@@ -2,14 +2,15 @@ import type { SaveGame } from '../types';
 import { getLifePathViewV1, inspectLifePathsV1 } from './lifePathsV1';
 import { hardcoreStatusV155, normalizeHardcoreV155 } from './hardcoreV155';
 import { blackGodStatusV162, normalizeBlackGodV162 } from './blackGodV162';
-import { HERITAGE_BONUS_HONOR_V152, heritageMaskLabelV152, heritageWeaponLabelV152,
-  isFutureHeritageV152, normalizeHeritageV152, type HeritageTestamentV152 } from './heritageV152';
+import { exileFinaleStatusV1, normalizeExileFinaleV1 } from './exileFinaleStateV1.ts';
+import { heritageBonusHonorV1, heritageMaskLabelV152, heritageWeaponLabelV152,
+  isFutureHeritageV152, normalizeHeritageV152, transmittedTestamentV1, type HeritageTestamentV152 } from './heritageV152';
 
 /** A read-only view of the existing owners of death, retirement and inheritance.
  * It is never a write capability, a second testament or an inferred death.
  * The slot service binds a reviewed view to its actual stored preimages. */
 export interface SuccessionClosureV6 {
-  kind: 'elder-retirement' | 'hardcore-death' | 'black-god-sacrifice';
+  kind: 'elder-retirement' | 'hardcore-death' | 'black-god-sacrifice' | 'bad-blood-last-hunt';
   at: string; label: string;
 }
 export interface SuccessionSourceGateV6 {
@@ -26,7 +27,7 @@ export interface SuccessionApprenticeMemoryV6 {
 export interface SuccessionReadoutV6 extends SuccessionSourceGateV6 {
   ownerCreatedAt: string; hunterName: string; rank: string; origin: string; birthClan: string | null;
   historicalRoles: string[]; apprentices: SuccessionApprenticeMemoryV6[]; memoryWarning: string | null;
-  maskLabel: string; weaponLabel: string; bonusHonor: typeof HERITAGE_BONUS_HONOR_V152;
+  maskLabel: string; weaponLabel: string; bonusHonor: ReturnType<typeof heritageBonusHonorV1>;
 }
 const milliseconds = (value: string) => Date.parse(value);
 const status = (state: SuccessionSourceGateV6['status'], reason: string,
@@ -37,15 +38,16 @@ const status = (state: SuccessionSourceGateV6['status'], reason: string,
  * must attest it. Already received V152 inheritances remain completely intact. */
 export function successionSourceGateV6(save: SaveGame): SuccessionSourceGateV6 {
   const life = inspectLifePathsV1(save.lifePathsV1, save.createdAt);
-  const hardcoreStatus = hardcoreStatusV155(save), blackGodStatus = blackGodStatusV162(save);
+  const hardcoreStatus = hardcoreStatusV155(save), blackGodStatus = blackGodStatusV162(save),
+    exileStatus = exileFinaleStatusV1(save);
   if (isFutureHeritageV152(save.heritageV152) || life.status === 'future-version' ||
-      hardcoreStatus === 'future' || blackGodStatus === 'future')
+      hardcoreStatus === 'future' || blackGodStatus === 'future' || exileStatus === 'future')
     return status('protected', 'Un registre de cette chronique provient d’une version plus récente. La transmission attend sa lecture.');
   const heritage = save.heritageV152 == null ? null : normalizeHeritageV152(save.heritageV152, save.createdAt);
   if (save.heritageV152 != null && !heritage || life.status === 'invalid-save' ||
-      hardcoreStatus === 'invalid' || blackGodStatus === 'invalid')
+      hardcoreStatus === 'invalid' || blackGodStatus === 'invalid' || exileStatus === 'invalid')
     return status('protected', 'Le legs ou le registre de clôture est illisible. La chronique reste conservée.');
-  const testament = heritage?.testament ?? null;
+  const testament = transmittedTestamentV1(save, heritage?.testament ?? null);
   if (!testament) return status('unsealed', 'Ce chasseur n’a pas scellé de legs pour une nouvelle chronique.');
   const ownerAt = milliseconds(save.createdAt), sealedAt = milliseconds(testament.sealedAt);
   if (!Number.isFinite(ownerAt) || !Number.isFinite(sealedAt) || sealedAt < ownerAt)
@@ -54,7 +56,8 @@ export function successionSourceGateV6(save: SaveGame): SuccessionSourceGateV6 {
   const death = normalizeHardcoreV155(save.hardcoreV155, save.createdAt)?.death ?? null;
   const blackGod = normalizeBlackGodV162(save.blackGodV162, save.createdAt);
   const sacrifice = blackGod?.sacrifice ?? null;
-  if ([!!retirement, !!death, !!sacrifice].filter(Boolean).length > 1)
+  const lastHunt = normalizeExileFinaleV1(save.exileFinaleV1, save.createdAt)?.lastHunt ?? null;
+  if ([!!retirement, !!death, !!sacrifice, !!lastHunt].filter(Boolean).length > 1)
     return status('protected', 'Plusieurs fins incompatibles figurent dans cette chronique. Aucun héritier n’est créé.', testament);
   let closure: SuccessionClosureV6;
   if (retirement) {
@@ -80,6 +83,11 @@ export function successionSourceGateV6(save: SaveGame): SuccessionSourceGateV6 {
       return status('protected', 'Le sacrifice et le legs ne suivent pas la victoire enregistrée.', testament);
     // V162 likewise preserves the prior testament instead of rewriting it.
     closure = { kind: 'black-god-sacrifice', at: sacrifice.sacrificedAt, label: 'Sacrifice du Black God · récit propre à la campagne' };
+  } else if (lastHunt) {
+    // An Elder's earlier seal keeps its own date; the transmitted copy above no longer carries mask or weapon.
+    if (sealedAt > milliseconds(lastHunt.diedAt))
+      return status('protected', 'La légende et la mort au dernier duel ne concordent pas.', testament);
+    closure = { kind: 'bad-blood-last-hunt', at: lastHunt.diedAt, label: 'La dernière traque · mort sans réclamation' };
   } else {
     return status('active', testament.trigger === 'bad-blood-e2'
       ? 'Cette fin Bad Blood n’a pas encore de clôture jouable attestée. Son inscription seule ne transmet pas le legs.'
@@ -97,5 +105,5 @@ export function successionReadoutV6(save: SaveGame): SuccessionReadoutV6 {
     historicalRoles: [...new Set(life.identity.roles.map(role => role.startsWith('Enforcer') ? 'Enforcer'
       : role.startsWith('Fédération') ? 'Chef de fédération' : role.startsWith('Mentor') ? 'Mentor' : role))],
     apprentices: life.apprentices, memoryWarning: life.memoryWarning, maskLabel: heritageMaskLabelV152(gate.testament?.maskId ?? null),
-    weaponLabel: heritageWeaponLabelV152(gate.testament?.weaponId ?? null), bonusHonor: HERITAGE_BONUS_HONOR_V152 };
+    weaponLabel: heritageWeaponLabelV152(gate.testament?.weaponId ?? null), bonusHonor: heritageBonusHonorV1(gate.testament) };
 }

@@ -44,6 +44,7 @@ const dependencies = await build({
     'export { actCompanionResidence, bindCompanionResidenceMission, settleCompanionResidenceMission, releaseCompanionResidenceMission, registerCompanionResidenceRecruitment, registerInstalledExpeditionCrew, expeditionCrewMatchesCabins, expeditionBoardingIssue, availableClanResidenceCrew, inspectCompanionResidence } from "./app/game/systems/companionResidence.ts";',
     'export { applyMissionResult as applyRealMissionResult, applyTribunalActionToSaveV147, recordInfractionOnSaveV147 } from "./app/game/save.ts";',
     'export { blackGodStatusV162 } from "./app/game/systems/blackGodV162.ts";',
+    'export { exileChronicleClosedV1 } from "./app/game/systems/exileFinaleStateV1.ts";',
     'export { tribunalBlocksChroniclePromotionV147 } from "./app/game/systems/honorTribunalV147.ts";',
     'export { bindTribunalReparationDepartureV147 } from "./app/game/systems/tribunalReparationSaveV147.ts";',
     'export { settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147.ts";',

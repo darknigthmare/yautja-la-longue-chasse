@@ -22,6 +22,7 @@ interface LobbyCatalog {
     hunterName: string | null;
     hardcoreV155?: string;
     blackGodV162?: string;
+    exileFinaleV1?: string;
   }[];
 }
 
@@ -29,7 +30,8 @@ export function campaignCoopCandidates(catalog: LobbyCatalog | null) {
   if (catalog?.status !== "ready" || catalog.workspaceRecoveryAvailable) return [];
   return catalog.slots.flatMap(slot => slot.status === "ready" && slot.ownerCreatedAt &&
     (!slot.hardcoreV155 || slot.hardcoreV155 === "alive") &&
-    (!slot.blackGodV162 || slot.blackGodV162 === "victory")
+    (!slot.blackGodV162 || slot.blackGodV162 === "victory") &&
+    !["closed", "future", "invalid"].includes(slot.exileFinaleV1 ?? "")
     ? [{ slotId: slot.id, ownerCreatedAt: slot.ownerCreatedAt, hunterName: slot.hunterName || "Chasseur sans nom" }] : []);
 }
 

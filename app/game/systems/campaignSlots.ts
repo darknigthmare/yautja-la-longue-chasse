@@ -14,6 +14,7 @@ import type { SaveGame } from "../types";
 import { heritageClaimOfCampaignV152, heritageMaskLabelV152, heritageTestamentOfCampaignV152, heritageWeaponLabelV152, receiveHeritageV152 } from "./heritageV152";
 import { createHardcoreStateV155, hardcoreDeathRecordedV155, hardcoreStatusV155, type HardcoreStatusV155 } from "./hardcoreV155";
 import { blackGodSacrificedV162, blackGodStatusV162, type BlackGodStatusV162 } from "./blackGodV162";
+import { exileChronicleClosedV1, exileFinaleStatusV1, type ExileFinaleStatusV1 } from "./exileFinaleStateV1";
 import { lifePathRetiredV1 } from "./lifePathsV1";
 import { successionSourceGateV6, successionReadoutV6, type SuccessionReadoutV6 } from "./successionV6";
 import type { EnforcerPursuitPersistenceV5, EnforcerPursuitRunV5 } from "./enforcerPursuitV5";
@@ -59,6 +60,8 @@ export interface CampaignSlotSummary {
   hardcoreV155?: Exclude<HardcoreStatusV155, "none">;
   /** V162: Black God (hors canon) : victoire ou sacrifice ; absent tant que l'épreuve n'est pas remportée. */
   blackGodV162?: Exclude<BlackGodStatusV162, "none">;
+  /** Exile finale of a Bad Blood; "closed" after a lost last hunt. */
+  exileFinaleV1?: Exclude<ExileFinaleStatusV1, "none">;
   /** Derived from the validated life-path journal; a retired chronicle remains readable. */
   lifePathRetiredV1?: boolean;
 }
@@ -75,6 +78,8 @@ export interface CampaignSlotCatalog {
 export interface CampaignHeritageOfferV152 {
   slotId: CampaignSlotId; testamentId: string; hunterName: string; maskLabel: string; weaponLabel: string;
   /** Déjà reçu par une partie (emplacement connu, ou campagne de travail non attribuée). */
+  /** Killed in the last hunt: no mask, no weapon, no honour. */
+  legendOnly?: true;
   claimed: boolean; claimedBySlotId: CampaignSlotId | null;
   /** A seal alone does not close the living hunter's career. */
   eligible: boolean; reason: string; sourceRevision: number; sourceOwnerCreatedAt: string; sourceUpdatedAt: string;
@@ -251,6 +256,8 @@ export function loadCampaignSlots(storage: ArchiveStorage | null = browserStorag
       if (status !== "none") catalog.slots[slot.slotId - 1].hardcoreV155 = status;
       const blackGod = blackGodStatusV162(slot.latest);
       if (blackGod !== "none") catalog.slots[slot.slotId - 1].blackGodV162 = blackGod;
+      const exile = exileFinaleStatusV1(slot.latest);
+      if (exile !== "none") catalog.slots[slot.slotId - 1].exileFinaleV1 = exile;
       if (slot.latest && lifePathRetiredV1(slot.latest)) catalog.slots[slot.slotId - 1].lifePathRetiredV1 = true;
     }
   } catch (error) { catalog.status = "blocked"; catalog.failure = error instanceof Refusal ? error.failure : "read-failed"; catalog.legacy = "blocked"; }
@@ -743,6 +750,7 @@ function heritageOffersV152(storage: ArchiveStorage, catalog: CampaignSlotCatalo
     const gate = slot.latest ? successionSourceGateV6(slot.latest) : null;
     return testament ? [{ slotId: slot.slotId, testamentId: testament.id, hunterName: testament.legend.hunterName,
       maskLabel: heritageMaskLabelV152(testament.maskId), weaponLabel: heritageWeaponLabelV152(testament.weaponId),
+      ...(testament.trigger === "bad-blood-e2" ? { legendOnly: true as const } : {}),
       claimed: claims.has(testament.id), claimedBySlotId: claims.get(testament.id) ?? null,
       eligible: gate?.allowed === true && !historyRefusal, reason: historyRefusal || gate?.reason || "",
       sourceRevision: catalog.slots[slot.slotId - 1].revision,
@@ -1032,6 +1040,9 @@ export async function activateCampaignCheckpoint(id: CampaignSlotId, checkpointI
     if ((target.checkpoints.some(c => blackGodSacrificedV162(c.archive.campaign)) ||
         (working?.createdAt === target.ownerCreatedAt && blackGodSacrificedV162(working))) && !blackGodSacrificedV162(chosen.archive.campaign))
       fail("protected-save", "Chronique close par le sacrifice : cette sauvegarde antérieure reste conservée mais ne peut pas être chargée.");
+    if ((target.checkpoints.some(c => exileChronicleClosedV1(c.archive.campaign)) ||
+        (working?.createdAt === target.ownerCreatedAt && exileChronicleClosedV1(working))) && !exileChronicleClosedV1(chosen.archive.campaign))
+      fail("protected-save", "Chronique close par la dernière traque : cette sauvegarde antérieure reste conservée mais ne ramène pas le chasseur.");
     if ((target.checkpoints.some(c => lifePathRetiredV1(c.archive.campaign)) ||
         (working?.createdAt === target.ownerCreatedAt && lifePathRetiredV1(working))) && !lifePathRetiredV1(chosen.archive.campaign))
       fail("protected-save", "Chronique transmise après retraite : cette sauvegarde antérieure reste conservée mais ne peut pas rouvrir cette vie de chasseur.");

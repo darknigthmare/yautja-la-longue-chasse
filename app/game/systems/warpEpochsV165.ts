@@ -134,11 +134,12 @@ export const WARP_BRANCHES_V165: readonly WarpBranchV165[] = [
 export const WARP_CANON_HERO_IDS_V165: readonly string[] = WARP_BRANCHES_V165.flatMap(branch => branch.canonHeroes.map(hero => hero.id));
 
 /** Catalogue de l’arc du prototype. L’enquête V9 et la sortie de recherche V10
- * sont jouables ; les rencontres, les trahisons et les finales restent à construire. */
+ * sont jouables ; les fins Bad Blood le sont dans `exileFinaleV1.ts`. La voie Enforcer reste à construire. */
 export const WARP_PROTOTYPE_ARC_V165 = {
   status: "non-implemente" as const,
   investigationStatus: "jouable" as const,
   orbitalSearchStatus: "jouable" as const,
+  badBloodEndingsStatus: "jouable" as const,
   source: "Bible : « Warp gate d'après le lore NECA ». Le texte des bios NECA n'est pas dans le dépôt ; seuls les résumés de la bible sont repris.",
   figures: [
     { id: "armored-lost", name: "Armored Lost", role: "Entraîné par ruse dans le vol ; allié méfiant possible (voie Enforcer, en plaidant sa cause)." },

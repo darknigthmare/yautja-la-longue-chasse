@@ -30,6 +30,7 @@ import WarpPrototypeLeadSceneV9 from "./WarpPrototypeLeadSceneV9";
 import { warpPrototypeLeadContextV9 } from "./systems/warpPrototypeLeadCampaignV9";
 import WarpPrototypeSearchSceneV10 from "./WarpPrototypeSearchSceneV10";
 import { activeWarpPrototypeSearchV10, warpPrototypeSearchContextV10 } from "./systems/warpPrototypeSearchCampaignV10";
+import { exileFinaleBlockedV1 } from "./systems/exileFinaleV1";
 import { shipPaintForHullV15 } from "./systems/shipAppearance";
 import WarpFjordScene from "./WarpFjordScene";
 import WarpFortressScene from "./WarpFortressScene";
@@ -67,6 +68,8 @@ export interface WarpEpochsPanelV165Props {
   onPersist(state: WarpEpochsStateV165, clearLegacyTantalus?: boolean): boolean;
   onClose(): void;
   onOpenNavigation?(): void;
+  /** Opens the Bad Blood endings; the panel only says whether the way is open. */
+  onOpenExileFinale?(): void;
 }
 
 function WarpVillage({ record, inBranch, eligible, onOrder }: {
@@ -93,7 +96,7 @@ function WarpVillage({ record, inBranch, eligible, onOrder }: {
   </article>;
 }
 
-export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSound, shipContext = { personalShipAvailable: false }, suspended = false, onPersist, onClose, onOpenNavigation }: WarpEpochsPanelV165Props) {
+export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSound, shipContext = { personalShipAvailable: false }, suspended = false, onPersist, onClose, onOpenNavigation, onOpenExileFinale }: WarpEpochsPanelV165Props) {
   const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   // V167 : un ancien dossier `tantalusV164` est relu dans l'état Warp commun.
   const merged = useMemo(() => mergeLegacyTantalusV167(save.warpEpochsV165, save.tantalusV164, save.createdAt), [save]);
@@ -101,6 +104,7 @@ export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSo
   const ctx = useMemo(() => warpAccessContextFromSaveV165(save, shipContext), [save, shipContext]);
   const leadContext = useMemo(() => warpPrototypeLeadContextV9(save, shipContext), [save, shipContext]);
   const searchContext = useMemo(() => warpPrototypeSearchContextV10(save, shipContext), [save, shipContext]);
+  const exileBlocked = useMemo(() => exileFinaleBlockedV1(save), [save]);
   const searchActive = useMemo(() => activeWarpPrototypeSearchV10(save), [save]);
   const ownedHull = useMemo(() => shipReceiptV161(save).receipt, [save]);
   const warpInspection = useMemo(() => inspectWarpEpochsV165(save.warpEpochsV165, save.createdAt), [save]);
@@ -420,7 +424,9 @@ export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSo
     {searchActive && message && <p role="status">{message}</p>}
     {!searchActive && <div className={styles.section}>
       <h4>La suite de l’arc du prototype</h4>
-      <p>Le relevé OR-7 ouvre une sortie de recherche dans Saal. Après le contact et le retour, l’abordage du prototype, les rencontres avec la Rogue Space Tribe et les finales Bad Blood restent à réaliser.</p>
+      <p>Le relevé OR-7 ouvre une sortie de recherche dans Saal. Après le contact et le retour, un chasseur déclaré Bad Blood peut rejoindre les exilés à bord du prototype. La voie Enforcer reste à réaliser.</p>
+      {onOpenExileFinale && <><button type="button" data-open-exile-finale disabled={!!exileBlocked || suspended} onClick={onOpenExileFinale}>{save.exileFinaleV1 ? "Reprendre le récit des exilés" : "Rejoindre les exilés"}</button>
+        {exileBlocked && <p className={styles.missing}>{exileBlocked}</p>}</>}
       <p>{WARP_PROTOTYPE_ARC_V165.source}</p>
       <ul className={styles.list}>{WARP_PROTOTYPE_ARC_V165.figures.map(figure => <li key={figure.id}>{figure.name} : {figure.role}</li>)}</ul>
     </div>}
