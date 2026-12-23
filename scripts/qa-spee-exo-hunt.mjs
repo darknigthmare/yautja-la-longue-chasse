@@ -782,6 +782,35 @@ const scenes={
     await g.context.close();
   },
   async salles(){await clanRooms(['porte','salle']);},
+  async siege(){
+    const g=await open('siege'),{page,key,pause}=g;page.setDefaultTimeout(60000);
+    const wait=s=>page.locator(s).first().waitFor({state:'attached'});
+    await page.evaluate(s=>window.speeAboard(s),{x:0,z:133.4,yaw:Math.PI});await page.evaluate(()=>window.speeMount());
+    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1500);
+    const purse=()=>page.evaluate(()=>localStorage.getItem('spee.exo.hunt')),before=await purse();
+    await page.keyboard.down('w');await page.getByText('Rejoindre le parti de guerre').first().waitFor();await page.keyboard.up('w');await g.shot('210-porte-de-guerre');
+    await key('e');await wait('[data-siege="briefing"]');await pause(2500);await g.shot('211-conseil');
+    await page.getByRole('button',{name:'Lancer l’assaut'}).click();await wait('[data-siege="approche"]');
+    for(const n of [1,2,3]){await key(String(n));await key('v');await key('e');}
+    await wait('[data-squad="lanciers"][data-mode="advance"]');await wait('[data-squad="combistick"][data-mode="advance"]');await pause(2500);await g.shot('212-ordres');
+    await key('t');await page.locator('[data-shelter]:not([data-shelter=unread])').first().waitFor({state:'attached'});await g.shot('213-balayage');
+    await key('g');await page.locator('[data-war=cloak][aria-pressed=true]').waitFor();
+    await key('x');await page.getByText('Appuie de nouveau').waitFor();await key('x');await wait('[data-siege="retreat"]');await g.shot('214-compte-rendu');
+    const war=await page.evaluate(()=>JSON.parse(localStorage.getItem('yautja-spee-war-v1')));
+    assert.equal(war.sieges.length,1);assert.equal(war.sieges[0].outcome,'retreat');
+    await page.getByRole('button',{name:'Revenir au vaisseau'}).click();await wait('[data-spee="hangar"]');await pause(1200);await g.shot('215-retour');
+    assert.equal(await purse(),before);
+    await g.context.close();
+  },
+  async siegetactile(){
+    const g=await open('siegetactile',{size:[390,844],touch:true}),{page,pause}=g;page.setDefaultTimeout(60000);
+    const wait=s=>page.locator(s).first().waitFor({state:'attached'});
+    await page.evaluate(s=>window.speeAboard(s),{x:0,z:135.4,yaw:Math.PI});await page.evaluate(()=>window.speeMount());
+    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await page.getByText('Rejoindre le parti de guerre').first().waitFor();
+    await page.locator('[data-spee-action="interact"]').click();await wait('[data-siege="briefing"]');await pause(1500);await g.shot('216-conseil-tactile');
+    await page.getByRole('button',{name:'Lancer l’assaut'}).tap();await wait('[data-siege="approche"]');await page.locator('[data-squad="boucliers"]').tap();await page.locator('[data-war=advance]').tap();
+    await wait('[data-squad="boucliers"][data-mode="advance"]');await pause(1500);await g.shot('217-siege-tactile');await g.context.close();
+  },
   async passerelle(){await clanRooms(['passerelle','hall']);},
   async mur(){
     // Come aboard with three trophies: carry them to the wall, then read one.

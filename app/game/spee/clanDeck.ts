@@ -43,6 +43,9 @@ export const gateOpening = (p: {x: number; z: number}) =>
   Math.min(1, Math.max(0, (gate.opens - Math.hypot(p.x, p.z - gate.z)) / 1.6));
 /** At the navigation table, within reach of its light. */
 export const atClanTable = (p: {x: number; z: number}) => Math.hypot(p.x - bridge.table.x, p.z - bridge.table.z) < bridge.table.reach;
+/** The three doors of light at the far end of the great hall; the middle one leads to the war party. */
+export const clanDoor = (p: {x: number; z: number}) => hall.doors.findIndex(a => Math.hypot(p.x - hall.x - (hall.radius - 1) * Math.sin(a), p.z - hall.z - (hall.radius - 1) * Math.cos(a)) < 5);
+export const atWarDoor = (p: {x: number; z: number}) => clanDoor(p) === 1;
 export function clanPlace(p: {x: number; z: number}) {
   const room = p.z > 21 ? clanRoom(p.x, p.z) : null;
   return room === 'trophies' ? trophies.name : room === 'bridge' ? bridge.name : room === 'hall' ? hall.name : room ? 'Coursive' : null;
