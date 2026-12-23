@@ -22,7 +22,7 @@ import SuccessionReviewPanelV6 from './SuccessionReviewPanelV6';
 
 type MenuSection = 'campaign'|'modes'|'archives'|'system';
 type MenuView = 'main'|MenuSection|'new'|'load'|'import'|'coop';
-export interface CampaignMenuEntry {section:MenuSection;action?:string}
+export interface CampaignMenuEntry {section:'main'|MenuSection;action?:string}
 const SECTION_TITLES:Record<MenuSection,string>={campaign:'Campagne',modes:'Modes de jeu',archives:'Archives & chroniques',system:'Système'};
 const isMenuSection=(view:MenuView):view is MenuSection=>view in SECTION_TITLES;
 const fullscreenSnapshot=()=>typeof document==='undefined'||!document.fullscreenEnabled||!document.documentElement.requestFullscreen?'unavailable':document.fullscreenElement?'fullscreen':'window';
@@ -210,7 +210,8 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
      {view==='main'?<>
       <div className={styles.sectionIntro}><p className={styles.eyebrow}>Menu principal</p><h2 id="menu-section-title">Choisissez votre voie</h2></div>
       <button className={styles.featured} type="button" disabled={busy} data-menu-section="campaign" onClick={()=>openSection('campaign')}><span className={styles.actionTitle}>Campagne</span><small>{current?`${currentClosed?'Consulter':'Reprendre'} ${current.hunterName??'votre chronique'} · gérer vos parties`:'Commencer votre histoire sur Yautja Prime'}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
-      <button type="button" disabled={busy||(!onOpenGameMode&&!onOpenClanWar&&!onOpenIsles&&!onOpenSpee)} data-menu-section="modes" onClick={()=>openSection('modes')}><span className={styles.actionTitle}>Modes de jeu</span><small>The Pit · Game Reserve Planet · Guerres des clans{onOpenIsles?' · The Isles':''}{onOpenSpee?' · SPEE':''}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
+      {onOpenSpee&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="spee" onClick={onOpenSpee}><span className={styles.actionTitle}>SPEE · Version 3D</span><small>Vaisseau, planètes et chasses · en construction</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
+      <button type="button" disabled={busy||(!onOpenGameMode&&!onOpenClanWar&&!onOpenIsles)} data-menu-section="modes" onClick={()=>openSection('modes')}><span className={styles.actionTitle}>Modes de jeu</span><small>The Pit · Game Reserve Planet · Guerres des clans{onOpenIsles?' · The Isles':''}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
       <button type="button" disabled={busy} data-menu-section="archives" onClick={()=>openSection('archives')}><span className={styles.actionTitle}>Archives & chroniques</span><small>Extensions jouables, collections visuelles et récits des Grandes Chasses</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
       <button type="button" disabled={busy} data-menu-section="system" onClick={()=>openSection('system')}><span className={styles.actionTitle}>Système</span><small>Compte, synchronisation et affichage</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
      </>:<>
@@ -228,7 +229,6 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
         <button className={styles.gameMode} type="button" disabled={busy} data-menu-action="game-reserve" data-main-menu-mode="game-reserve" data-story-unlocked={modeAccess?.['game-reserve']===true} onClick={event=>requestGameMode('game-reserve',event.currentTarget)}><span className={styles.actionTitle}>Game Reserve Planet</span><small>Expédition sur la réserve de Vharuun{!modeAccess?.['game-reserve']?' · avertissement spoilers':''}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
        </>}
        {onOpenClanWar&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="clan-war" onClick={event=>{if(busy)return;confirmationTriggerRef.current=event.currentTarget;setSpoilerMode('clan-war');}}><span className={styles.actionTitle}>Guerres des clans</span><small>30 planètes · conquêtes libres avec spoilers</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
-       {onOpenSpee&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="spee" onClick={onOpenSpee}><span className={styles.actionTitle}>SPEE · Terre 3D</span><small>Exploration planétaire expérimentale · sauvegarde indépendante</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
        {onOpenIsles&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="the-isles" onClick={onOpenIsles}><span className={styles.actionTitle}>The Isles</span><small>Archipel ouvert de 48 × 49 km · chasse libre et Chasse inversée · 1 à 6 chasseurs</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
       </>:view==='archives'?<>
        <button type="button" disabled={busy} data-menu-action="trois-cendres" onClick={() => window.location.assign('/dlc/serment-des-trois-cendres/index.html?archives=1')}>

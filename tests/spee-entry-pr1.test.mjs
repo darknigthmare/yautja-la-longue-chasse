@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import {mountFront, renderMenu, tick, walk} from './helpers/spee-front-pr1.mjs';
 
+// Bruts, sans substitution de build : seul le littéral exact ouvre SPEE.
 const invalid = [undefined, '', '0', 'true', ' 1', '1 ', '01', true, 1];
 test('Next and both Vite defines normalize the same public build-time literal', () => {
   for (const path of ['next.config.ts', 'vite.config.ts', 'desktop/vite.config.ts']) {
@@ -19,9 +20,10 @@ test('Next and both Vite defines normalize the same public build-time literal', 
     }
     visit(tree);
     assert.equal(expressions.length, 1, path);
-    for (const value of [...invalid, '1']) {
+    // SPEE est proposé par défaut ; seule la chaîne exacte 0 le retire de la construction.
+    for (const value of [...invalid, '1', '0 ', 0]) {
       const result = vm.runInNewContext(expressions[0], {process: {env: {NEXT_PUBLIC_YAUTJA_SPEE: value}}});
-      assert.equal(next ? result : JSON.parse(result), value === '1' ? '1' : '0', path);
+      assert.equal(next ? result : JSON.parse(result), value === '0' ? '0' : '1', path);
     }
   }
 });
@@ -32,7 +34,7 @@ function text(node) {
   return node?.props ? text(node.props.children) : '';
 }
 
-test('SPEE éteint par défaut : menu natif, aucune fabrique SPEE ni E/S externes', async () => {
+test('SPEE retiré à la construction ou bundle sans littéral : menu natif, aucune fabrique SPEE ni E/S externes', async () => {
   const cases = invalid.map(value => {
     const env = value === undefined ? {} : {NEXT_PUBLIC_YAUTJA_SPEE: value};
     return {globals: {process: {env}}};
@@ -49,6 +51,7 @@ test('SPEE éteint par défaut : menu natif, aucune fabrique SPEE ni E/S externe
     const host = mountFront(options), props = host.menuProps();
     assert.equal(props.onOpenSpee, undefined);
     const ui = renderMenu(props);
+    assert.doesNotMatch(text(ui.render()), /spee/i);
     assert.doesNotMatch(text(ui.find('data-menu-section', 'modes')), /spee/i);
     ui.click('data-menu-section', 'modes');
     const modes = ui.render();
@@ -63,15 +66,12 @@ test('SPEE éteint par défaut : menu natif, aucune fabrique SPEE ni E/S externe
   }
 });
 
-test('SPEE actif avec la chaîne 1 : ouverture différée et retour à la même entrée des Modes', async t => {
+test('SPEE actif avec la chaîne 1 : entrée du menu principal, ouverture différée et retour au même bouton', async t => {
   const host = mountFront();
   t.after(host.unmount);
   const props = host.menuProps(), ui = renderMenu(props);
-  const section = ui.find('data-menu-section', 'modes');
-  assert.match(text(walk(section).find(node => node.type === 'small')), / · SPEE/);
-  ui.click('data-menu-section', 'modes');
   const button = ui.find('data-menu-action', 'spee');
-  assert.match(text(button), /SPEE · Terre 3D/);
+  assert.match(text(button), /SPEE · Version 3D/);
   assert.equal(button.props.onClick, props.onOpenSpee);
   await tick();
   assert.equal(host.counts.lazy, 1);
@@ -86,8 +86,8 @@ test('SPEE actif avec la chaîne 1 : ouverture différée et retour à la même 
   assert.equal(host.counts.imports, 1);
   child.props.onExit();
   const returned = host.menuProps();
-  assert.deepEqual({...returned.initialEntry}, {section: 'modes', action: 'spee'});
-  assert.equal(renderMenu(returned).render().props['data-campaign-menu'], 'modes');
+  assert.deepEqual({...returned.initialEntry}, {section: 'main', action: 'spee'});
+  assert.equal(renderMenu(returned).render().props['data-campaign-menu'], 'main');
 });
 
 test('AST : le seul import SPEE est dans la branche vraie du littéral de build, sous try', () => {
@@ -120,8 +120,8 @@ test('AST : le seul import SPEE est dans la branche vraie du littéral de build,
   assert.deepEqual(flags, ['SpeeMode!==null']);
 });
 
-test('Build par défaut : aucun fournisseur de tuiles SPEE dans le JS client ou serveur', {
-  skip: !existsSync('dist') || process.env.NEXT_PUBLIC_YAUTJA_SPEE === '1' ? 'build absent' : false,
+test('Build sans SPEE : aucun fournisseur de tuiles SPEE dans le JS client ou serveur', {
+  skip: !existsSync('dist') || process.env.NEXT_PUBLIC_YAUTJA_SPEE !== '0' ? 'build sans SPEE absent' : false,
 }, () => {
   for (const root of ['dist/server', 'dist/client/assets']) {
     if (!existsSync(root)) continue;
