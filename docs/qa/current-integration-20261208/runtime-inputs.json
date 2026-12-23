@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9842,
-  "bytes": 3687978414,
+  "files": 9850,
+  "bytes": 3688028205,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11300,8 +11300,8 @@
     },
     {
       "path": "app/game/spee/ExoHuntBook.tsx",
-      "bytes": 12663,
-      "sha256": "287ce4f07be8dd1683c47f13f55c030cce8b229dd0c35f95bc9c6d5dcc011317"
+      "bytes": 13032,
+      "sha256": "56ab5711ec14aabf8142fa89cbaa68b5754a689a8ffc9c0c9b931126fffb38ca"
     },
     {
       "path": "app/game/spee/ExoHuntHud.tsx",
@@ -11435,8 +11435,8 @@
     },
     {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 83381,
-      "sha256": "0fd64f6f07a06749fa38d3ab0fc8462862019e8e04c7a01d47d3390d1e1368e8"
+      "bytes": 84506,
+      "sha256": "47af5e119385b2bfdeb069c12f0537cd608f1d9f6835fb2ff3cbacbb78aece8e"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -11445,8 +11445,8 @@
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.tsx",
-      "bytes": 15856,
-      "sha256": "d6dd74860536e86e3e86e56cfc779fd68253fa036c5722b97cd4c340e74d44c0"
+      "bytes": 16077,
+      "sha256": "b9914dfe0871a5642c6c3bc6b80be0dc1288bb8b4c979cfe9091018c1aad7ca8"
     },
     {
       "path": "app/game/spee/FieldBaseControls.tsx",
@@ -11694,6 +11694,11 @@
       "sha256": "ed2b63715f14e32267d98b2549366eae8533f92530dd7114c1f5a7543931795e"
     },
     {
+      "path": "app/game/spee/SpaceFindsView.ts",
+      "bytes": 14059,
+      "sha256": "4c4c6e3224098d47e329071cd3efdde7b0ef74b742a5ec2f8dd3ef01ad25bdc5"
+    },
+    {
       "path": "app/game/spee/SpaceGlass.tsx",
       "bytes": 469,
       "sha256": "45a5967c6f00c717a7a2722cdccac8b0461f96cfdddf775353e558b27cd3635b"
@@ -11710,13 +11715,13 @@
     },
     {
       "path": "app/game/spee/SpaceMarks.module.css",
-      "bytes": 1942,
-      "sha256": "87bc1c5008e590a55ad5d4aca19c875522cfe10fe26f26ada50b9c3fd1cc98c6"
+      "bytes": 2141,
+      "sha256": "ef97fee8b6bd39f4ea3c8ef8d8eb43ae7ecafb94aa0db871e644fe975e2de050"
     },
     {
       "path": "app/game/spee/SpaceMarks.ts",
-      "bytes": 3310,
-      "sha256": "8c8044bd83163d6741dec2e300c4af893f39ab83539998ec9802e417e37705dd"
+      "bytes": 3650,
+      "sha256": "b8d25073ed2d5213a34fcb0d7d4102843da36d2cc5794470b83d7e79218df7f5"
     },
     {
       "path": "app/game/spee/SpacePanel.ts",
@@ -11745,8 +11750,8 @@
     },
     {
       "path": "app/game/spee/SpaceView.ts",
-      "bytes": 17166,
-      "sha256": "935b2fcbb74918440e4de673fb71f42e85e1238616c1e746ad8cf4dc2da5ff2b"
+      "bytes": 17241,
+      "sha256": "5c3bea8b854af040f47dc2a51bc08138fa1ae4583092a2b1764f79f1e94c2f0e"
     },
     {
       "path": "app/game/spee/SpeeMode.module.css",
@@ -11755,8 +11760,8 @@
     },
     {
       "path": "app/game/spee/SpeeMode.tsx",
-      "bytes": 40632,
-      "sha256": "82d5bd5d8003d6f9a7cbedd4523ae7362df7a6e375d41ee73a6fa435cc70e1cb"
+      "bytes": 40651,
+      "sha256": "7619a829ac6a6befc887164e41deb835c6e26ba60e1e550ac8b2a8a89c728f3d"
     },
     {
       "path": "app/game/spee/StarDuelHud.module.css",
@@ -11770,13 +11775,33 @@
     },
     {
       "path": "app/game/spee/StarDuelView.ts",
-      "bytes": 16186,
-      "sha256": "edb377d84fc0a9e09121f324c013f95e9e61158097f9ed2d3fff58798db6ed30"
+      "bytes": 14319,
+      "sha256": "be745a045c7087e3dce6ee6bbe862c051b6ea1ba7e20c3cac97d234656cf4d71"
+    },
+    {
+      "path": "app/game/spee/StarFindHud.module.css",
+      "bytes": 1265,
+      "sha256": "f70f0a08a92ef5c62297876f7d32d5b93bf186bc7d65813f96467a98f270e703"
+    },
+    {
+      "path": "app/game/spee/StarFindHud.tsx",
+      "bytes": 1798,
+      "sha256": "6df00854ae72965cde902f36c05a398ae73c419609289d60b03dfcddd5176f42"
+    },
+    {
+      "path": "app/game/spee/StarRocks.ts",
+      "bytes": 4905,
+      "sha256": "448adc2eff7423f4909629f5b7de3adf245f11bb5e5d5a805d545cf6cb9a6378"
+    },
+    {
+      "path": "app/game/spee/StarSparks.ts",
+      "bytes": 2456,
+      "sha256": "2bc198270b2ab26701250a3c423104db4e5c3d49dbb3df1b758fb4d64880e041"
     },
     {
       "path": "app/game/spee/StarView.ts",
-      "bytes": 14568,
-      "sha256": "178696f1cc40567a40ff9539d7dd667c3b07bc3b3eb7b5391e446c2f4bfd39da"
+      "bytes": 15057,
+      "sha256": "f6b88233bda3efa880757d7d4b8e44e52fc75dd6a5494c4cfb4bbfe1f5fea7c6"
     },
     {
       "path": "app/game/spee/StationInteriorHud.module.css",
@@ -12182,6 +12207,11 @@
       "path": "app/game/spee/data/spaceDrive.json",
       "bytes": 395,
       "sha256": "36d24d09bf5b2c7c14faf543aa676937966573f3b6602a2fe7b0e8ce520e88f0"
+    },
+    {
+      "path": "app/game/spee/data/spaceFinds.json",
+      "bytes": 1659,
+      "sha256": "cbd0e2e8eb3004a8172366b71baee9f657eeb45f59919927f56f7d9b8fcc2198"
     },
     {
       "path": "app/game/spee/data/starDuel.json",
@@ -12665,8 +12695,8 @@
     },
     {
       "path": "app/game/spee/inputs.ts",
-      "bytes": 12061,
-      "sha256": "dcc8a9a4b455cd81420e4063f0387f30c0f53fad9690bb091aef98a83fe00a66"
+      "bytes": 12132,
+      "sha256": "d3a21ef49d2fc6591b7f915cea53ba9b867c7eea3c82f629cc0721760988204c"
     },
     {
       "path": "app/game/spee/land.ts",
@@ -12929,9 +12959,19 @@
       "sha256": "b48359963d87cda155c420b32237c441862f4676e56b6edd24b88eae299a591f"
     },
     {
+      "path": "app/game/spee/spaceFinds.ts",
+      "bytes": 7726,
+      "sha256": "806289882efbd5106587942b97eb1be26ac6b1f4c2bb9c5caeafa67fe743c898"
+    },
+    {
+      "path": "app/game/spee/spaceFindsSession.ts",
+      "bytes": 13905,
+      "sha256": "19f04a0c67c1e0668d6291e5e0d1b6959a67192052c84ed15dc657c623a71ee4"
+    },
+    {
       "path": "app/game/spee/spaceSight.ts",
-      "bytes": 2102,
-      "sha256": "e1ca2aeed41dc5e0bda5d073acd9e0b201a725a9e88744f6bbc3485bd6fbe32d"
+      "bytes": 3079,
+      "sha256": "8765afc0809135c79309f4661affaf892c0822afe9344bc66b24ab0278535c77"
     },
     {
       "path": "app/game/spee/spaceSurvey.ts",
