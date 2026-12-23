@@ -11,7 +11,7 @@ export default defineConfig(async () => {
   return {
   define: {
     "process.env.NEXT_PUBLIC_YAUTJA_BUILD_ID": JSON.stringify(gameBuildIdentity()),
-    "process.env.NEXT_PUBLIC_YAUTJA_SPEE": JSON.stringify(process.env.NEXT_PUBLIC_YAUTJA_SPEE === "1" ? "1" : "0"),
+    "process.env.NEXT_PUBLIC_YAUTJA_SPEE": JSON.stringify(process.env.NEXT_PUBLIC_YAUTJA_SPEE === "0" ? "0" : "1"),
   },
   root: path("./"),
   publicDir: path("../public"),

@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: process.env.YAUTJA_TYPECHECK_V94 === "separate-step" },
   env: {
     NEXT_PUBLIC_YAUTJA_BUILD_ID: gameBuildIdentity(),
-    NEXT_PUBLIC_YAUTJA_SPEE: process.env.NEXT_PUBLIC_YAUTJA_SPEE === "1" ? "1" : "0",
+    NEXT_PUBLIC_YAUTJA_SPEE: process.env.NEXT_PUBLIC_YAUTJA_SPEE === "0" ? "0" : "1",
   },
   // Independent local QA servers keep the compiled production build untouched.
   distDir: process.env.YAUTJA_NEXT_DIST_DIR || '.next',

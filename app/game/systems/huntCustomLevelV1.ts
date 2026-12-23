@@ -324,6 +324,12 @@ export interface HuntCustomTextV1 {
   /** Said when the boss may be hunted, and when it falls. */
   trackedAnnouncement?: string;
   defeatAnnouncement?: string;
+  /** Announcement when the host boss cuts energy weapons. */
+  energyLockAnnouncement?: string;
+  /** Announcement when the three purge consoles are cut. */
+  purgeStoppedAnnouncement?: string;
+  /** Shown instead of the Hardcore chronicle notice when this level is played with a final death. */
+  finalDeathNotice?: string;
 }
 
 /**
@@ -342,6 +348,11 @@ export interface HuntCustomLevelV1 {
   skullAnalogueV6?: { skullId: string };
   roster?: HuntCustomRosterV1;
   text?: HuntCustomTextV1;
+  /**
+   * The boss body is left where it fell: no trophy rite, no claim. The hunt then ends aboard the drop ship
+   * (`vaisseau`) or at the controls placed on the extraction point (`commandes`). Default: the host trophy rite.
+   */
+  bossConclusion?: "vaisseau" | "commandes";
   materials?: HuntCustomMaterialsV1;
   terrain?: HuntCustomTerrainV1;
   escort?: HuntCustomEscortV1;
@@ -463,8 +474,8 @@ function rosterErrors(roster: unknown, host?: HuntCustomLevelRosterHostV1): stri
 function textErrors(text: unknown): string[] {
   if (text === undefined) return [];
   if (!isRecord(text) || Object.entries(text).some(([key, value]) =>
-    !["revealAnnouncement", "purgeTitle", "purgeAnnouncement", "trackedAnnouncement", "defeatAnnouncement"].includes(key) || !nonEmptyText(value, 160))) {
-    return ["text accepts only revealAnnouncement, purgeTitle, purgeAnnouncement, trackedAnnouncement and defeatAnnouncement of 1 to 160 characters"];
+    !["revealAnnouncement", "purgeTitle", "purgeAnnouncement", "trackedAnnouncement", "defeatAnnouncement", "energyLockAnnouncement", "purgeStoppedAnnouncement", "finalDeathNotice"].includes(key) || !nonEmptyText(value, 160))) {
+    return ["text accepts only revealAnnouncement, purgeTitle, purgeAnnouncement, trackedAnnouncement, defeatAnnouncement, energyLockAnnouncement, purgeStoppedAnnouncement and finalDeathNotice of 1 to 160 characters"];
   }
   return [];
 }
@@ -782,6 +793,8 @@ export function validateHuntCustomLevelV1(
       }
     }
   }
+  if (level.bossConclusion !== undefined && level.bossConclusion !== "vaisseau" && level.bossConclusion !== "commandes")
+    errors.push("bossConclusion must be vaisseau or commandes");
   errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials),
     ...validateHuntCustomRestrictionsV1(level.restrictions));
   // This validator receives untrusted unknown JSON, so the declared TS

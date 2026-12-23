@@ -23,6 +23,7 @@ const {normalizePlanetInsertionPlan,shipSupportsSurfaceInsertion,expeditionTrioR
 const {evaluateClanShipAccess}=qa.load("app/game/systems/clanShipOperations.ts");
 const {hasShipInsertionDebit}=qa.load("app/game/systems/shipInsertionEnergy.ts");
 const {blackGodStatusV162}=qa.load("app/game/systems/blackGodV162.ts");
+const {exileChronicleClosedV1}=qa.load("app/game/systems/exileFinaleStateV1.ts");
 const {currentSpaceRescueRecoveryR1EH}=qa.load("app/game/systems/spaceRescueRecoveryPresenceR1EH.ts");
 const {spaceRescuePlayerPresenceR1EE}=qa.load("app/game/systems/spaceRescuePresenceR1EE.ts");
 const {activeSpaceRescuePresenceR1EF}=qa.load("app/game/systems/spaceRescuePresenceR1EF.ts");
@@ -181,7 +182,7 @@ test("Arrival handoff and first-mount recovery retain the captured gauntlet afte
     MISSIONS:[{id:"jungle-vey"}],hunterGauntlet:{equippedId:equipped()},huntResumePayload:null,
     normalizeSave,normalizeHuntAccessibilityV112,captureHuntGauntletV142,resumeHuntGauntletV142,
     normalizePlanetInsertionPlan,isShipId,evaluateClanShipAccess,shipSupportsSurfaceInsertion,
-    expeditionTrioReady,hasShipInsertionDebit,blackGodStatusV162,
+    expeditionTrioReady,hasShipInsertionDebit,blackGodStatusV162,exileChronicleClosedV1,
     currentSpaceRescueRecoveryR1EH,spaceRescuePlayerPresenceR1EE,activeSpaceRescuePresenceR1EF,
     readCampaignHuntSupportFlightV2,readCampaignFieldSupplyFlightV3,
     readCampaignBiomaskFlightV2,hunterBiomaskIdentityV2,huntDepartureRunIdV5,

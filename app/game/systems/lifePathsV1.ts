@@ -150,7 +150,7 @@ const completed = (state: LifePathsStateV1 | null, id: string) => state?.complet
 export const lifePathRetiredV1 = (save: Pick<SaveGame, 'createdAt' | 'lifePathsV1'>) =>
   !!inspectLifePathsV1(save.lifePathsV1, save.createdAt).state?.retirement;
 function campaignClosed(save: SaveGame) {
-  return !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || lifePathRetiredV1(save);
+  return !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.exileFinaleV1?.lastHunt || lifePathRetiredV1(save);
 }
 function residenceOf(save: SaveGame) { return inspectCompanionResidence(save.companionResidence, save.createdAt).state; }
 const leadsClan = (save: SaveGame) => normalizeClanLeaderV212(save.clanLeaderV212, save.createdAt)?.leads === true;
@@ -261,7 +261,7 @@ export function getLifePathViewV1(save: SaveGame) {
       origin: originV151(save.originV151?.originId)?.title ?? 'Origine historique conservée',
       birthClan: birthClan ? `${birthClan.name} · ${birthClan.place}` : null,
       status: social.badBlood ? 'Bad Blood' : social.exile !== 'none' ? 'Exilé' : social.accused ? 'Accusé · dossier ouvert' : social.conditional ? 'Liberté sous conditions' : 'Chasseur reconnu',
-      lifeStage: state?.retirement ? 'Retraite · chronique close' : save.hardcoreV155?.death ? 'Mort en chasse' : save.blackGodV162?.sacrifice ? 'Héritage après le sacrifice'
+      lifeStage: state?.retirement ? 'Retraite · chronique close' : save.hardcoreV155?.death ? 'Mort en chasse' : save.blackGodV162?.sacrifice ? 'Héritage après le sacrifice' : save.exileFinaleV1?.lastHunt ? 'Mort dans la dernière traque'
         : rank === 'youngling' ? 'Naissance et enfance' : rank === 'unblooded' || rank === 'young-blood' ? 'Formation' : rank === 'elder' || rank === 'ancient' ? 'Ancienneté et transmission' : 'Vie de chasseur', roles },
     paths: LIFE_PATHS_V1.map(path => { const reasons = pathReasons(save, path.id); return { id: path.id, available: !lockedReason && !reasons.length,
       reasons: lockedReason ? [lockedReason, ...reasons] : reasons,

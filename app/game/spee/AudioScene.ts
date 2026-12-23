@@ -1,3 +1,4 @@
+import type {WarCue} from './warSiege';
 import type {LeapCue} from './exoLeapSession';
 import type {ExoHuntEvent} from './exoHunt';
 import type {MainWeapon, SwingStyle} from './exoArsenal';
@@ -113,6 +114,8 @@ const hunt = {
   heal: { tones: [tone(290, 434, .3, .035)], noises: [noise(2200, 600, .4, .06)] },
   defeat: { tones: [tone(120, 28, 1.1, .13)], noises: [noise(300, 60, 1, .16)] },
 };
+/** A long horn from the keep: a wave leaves it. */
+const warHorn = { tones: [tone(87, 92, 1, .1), tone(131, 138, 1, .06, .04), tone(174, 184, .9, .03, .1)], noises: [noise(420, 300, 1, .05)] };
 /** What a launcher says: heavy light falls low, light bolts snap, steel whistles, a string hums. */
 export function shotSound(w: Launcher): SceneAudioSound {
   const heavy = clamp((w.damage - 8) / 62), v = w.volley ? .6 : 1;
@@ -323,6 +326,36 @@ export class AudioScene {
       case 'lost': this.cue(this.alert, hunt.defeat); break;
       case 'part': this.cue(this.alert, c.out ? partOut : partHurt); break;
       case 'mend': this.cue(this.feedback, c.done ? status(true) : mending); break;
+    }
+  }
+
+  /** The siege: wind over the field, what the hunter does, and what falls around. */
+  war(cues: readonly WarCue[], me: {x: number; z: number; yaw: number; pace: number; cloaked: boolean}, fire: number, dt: number) {
+    if (this.disposed || this.context?.state !== 'running' || !this.master) return;
+    if (this.master.gain.value < .7) this.master.gain.setTargetAtTime(.75, this.context.currentTime, .036);
+    this.layer(this.wind, 'wind', air, .16, 0, 620); this.layer(this.equipment, 'field', field, me.cloaked ? .9 : 0, 0, 880);
+    this.layer(this.surroundings, 'entry', grains, .5 / (1 + (fire / 14) ** 2), 0, 900);
+    this.huntStride = me.pace > .3 ? this.huntStride + me.pace * dt : 0;
+    if (this.huntStride > 1.75) { this.huntStride = 0; this.foot *= -1; this.cue(this.movement, { tones: [tone(105, 45, .16, .05)], noises: [noise(850, 260, .17, .09)] }, this.foot * .16); }
+    for (const c of cues) {
+      const far = Math.hypot(c.x - me.x, c.z - me.z), pan = far < 1 ? 0 : .8 * Math.sin(Math.atan2(c.x - me.x, -(c.z - me.z)) - me.yaw), gain = 1 / (1 + (far / 26) ** 2), slot = this.feet[this.pace++ % this.feet.length];
+      switch (c.type) {
+        case 'swing': this.cue(this.movement, hunt.blade); break;
+        case 'hit': this.cue(slot, hunt.wound, pan, 5200, gain); break;
+        case 'plasma': this.cue(this.movement, hunt.plasma); break;
+        case 'shot': this.cue(this.surroundings, hunt.plasma, pan, 2600, gain); break;
+        case 'hurt': this.cue(this.alert, hunt.hurt); break;
+        case 'guarded': this.cue(this.feedback, hunt.guard); break;
+        case 'down': this.cue(this.alert, hunt.fall); break;
+        case 'barrier': this.cue(slot, hunt.parried, pan, 1800, .7 * gain); break;
+        case 'breach': case 'barrage': this.cue(this.mouths[c.type === 'breach' ? 0 : 1], hunt.shock, pan, 4200, Math.max(.35, gain)); break;
+        case 'refused': this.cue(this.feedback, hunt.refused); break;
+        case 'order': this.cue(this.feedback, hunt.scan); break;
+        case 'scan': this.cue(this.feedback, hunt.ping); break;
+        case 'horn': this.cue(this.alert, warHorn, pan, 1400, .9); break;
+        case 'victory': this.cue(this.alert, hunt.trophy); this.cue(this.mouths[0], warHorn); break;
+        case 'defeat': this.cue(this.alert, hunt.defeat); break;
+      }
     }
   }
 

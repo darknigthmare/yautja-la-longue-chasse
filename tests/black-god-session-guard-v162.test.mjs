@@ -80,8 +80,9 @@ test("Black God verifies a fresh sidecar read before attempting a durable sacrif
 });
 
 test("a closed Black God chronicle refuses mission start and recovery", () => {
-  assert.match(source, /const launchMission = useCallback\(\(\) => \{\s*if \(blackGodStatusV162\(saveRef.current\) === "sacrificed"\) return;/);
-  assert.match(source, /const resumeActiveHunt = useCallback\(\(\) => \{\s*if \(!sessionAliveRef.current \|\| blackGodStatusV162\(saveRef.current\) === "sacrificed"\) return;/);
-  assert.match(source, /const mountArrivalHunt = useCallback\([\s\S]*?\{\s*if \(blackGodStatusV162\(saveRef.current\) === "sacrificed"\) return false;/);
+  assert.match(source, /const launchMission = useCallback\(\(\) => \{\s*(?:if \(saveRef\.current\.\w+\?\.active\) \{[^}]*\}\s*)?if \(blackGodStatusV162\(saveRef.current\) === "sacrificed" \|\| exileChronicleClosedV1\(saveRef\.current\)\) return;/);
+  assert.match(source, /const resumeActiveHunt = useCallback\(\(\) => \{\s*(?:if \(saveRef\.current\.\w+\?\.active\) \{[^}]*\}\s*)?if \(!sessionAliveRef.current \|\| blackGodStatusV162\(saveRef.current\) === "sacrificed" \|\| exileChronicleClosedV1\(saveRef\.current\)\) return;/);
+  assert.match(source, /const mountArrivalHunt = useCallback\([\s\S]*?\{\s*(?:if \(saveRef\.current\.\w+\?\.active\) return false;\s*)?if \(blackGodStatusV162\(saveRef.current\) === "sacrificed" \|\| exileChronicleClosedV1\(saveRef\.current\)\) return false;/);
   assert.match(source, /if \(blackGodStatusV162\(save\) === "sacrificed"\) return \(/);
+  assert.match(source, /if \(exileChronicleClosedV1\(save\) && !exileDuelLive\) return \(/, "the last hunt closes the session the same way");
 });

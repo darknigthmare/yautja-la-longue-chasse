@@ -14,9 +14,10 @@ import {activateCampaignCheckpoint,continueCampaignSlot,createCampaignSlot,creat
 const Mausoleum=lazy(()=>import("./Mausoleum"));
 const BonusModes=lazy(()=>import('./MainMenuBonusModesV81'));
 const ClanWarPanelV85=lazy(()=>import('./ClanWarPanelV85'));
-// Littéral de build normalisé en "1"/"0" (next.config env, vite define). La condition
+// Littéral de build normalisé en "1"/"0" (next.config env, vite define) : SPEE est
+// proposé dans le menu principal, sauf construction avec NEXT_PUBLIC_YAUTJA_SPEE=0. La condition
 // reste le littéral brut : un littéral faux permet au bundler d'éliminer import(), donc
-// aucun chunk SPEE dans les builds par défaut. Les bundles autonomes des recettes n'ont
+// aucun chunk SPEE dans une construction à 0. Les bundles autonomes des recettes n'ont
 // pas de process Node : la lecture échoue et SPEE reste éteint (cf. buildInfo.ts).
 type SpeeSelection={selectedShipId?:string};
 let SpeeMode:ComponentType<SpeeSelection & {onExit:()=>void}>|null=null;
@@ -116,7 +117,7 @@ export default function CampaignFrontEnd({SessionComponent}:{SessionComponent:Co
     const campaign=currentModeCampaign(loadCampaignSlots());
     if(campaign)selectedShipId=islesSelectedShipV268(campaign,window.localStorage);
    }catch{/* Stockage facultatif : SPEE utilisera la classique. */}
-   setMenuEntry({section:'modes',action:'spee'});setSpeeOpen({selectedShipId});
+   setMenuEntry({section:'main',action:'spee'});setSpeeOpen({selectedShipId});
   }:undefined}
   onOpenIsles={()=>{setMenuEntry({section:'modes',action:'the-isles'});setIslesOpen(true);}} onOpenSprites={()=>{setMenuEntry({section:'archives',action:'sprites'});setSpritesOpen(true);}}
   onCreate={(id,name,originId,heritageFromSlotId,options)=>{if(!validId(id))return;if(heritageFromSlotId!==undefined&&!validId(heritageFromSlotId))return;setMenuEntry({section:'campaign',action:'new'});void run(async()=>{const created=heritageFromSlotId===undefined?await createCampaignSlot(id,name,undefined,originId,options):await createHeirCampaignSlot(id,name,heritageFromSlotId,undefined,originId,options);if(!created.ok||!created.checkpoint)return created;const slot=created.catalog.slots.find(s=>s.id===id)!;return activateCampaignCheckpoint(id,created.checkpoint.id,{expectedRevision:slot.revision});},true);}}

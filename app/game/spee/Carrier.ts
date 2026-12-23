@@ -353,6 +353,8 @@ export class Carrier {
   readonly root=new T.Group();
   private readonly plume=jets();
   private readonly approach={value:0};
+  /** 1 while someone stands aboard: the hull shell then leaves the rooms aft of the hangar clear. */
+  private readonly aboard={value:0};
   private readonly clock=this.plume.material.uniforms.clock;
 
   constructor(){
@@ -374,10 +376,12 @@ export class Carrier {
     // Shallow machining grooves are anchored to the model, so they also
     // survive the solar viewer's moving origin and metre-to-view scaling.
     metal.onBeforeCompile=shader=>{
+      shader.uniforms.aboard=this.aboard;
       shader.vertexShader='varying vec3 plate;\n'+shader.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\n plate=position;');
-      shader.fragmentShader='varying vec3 plate;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+      shader.fragmentShader='varying vec3 plate;uniform float aboard;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
         #include <color_fragment>
+        if(aboard*plate.z>21.)discard;
         vec2 st=vec2(plate.z*.091+plate.y*.041,abs(plate.x)*.063+plate.y*.026);
         vec2 fw=max(fwidth(st),vec2(.0001));
         vec2 d=abs(fract(st)-.5);
@@ -389,11 +393,13 @@ export class Carrier {
     const markers=(runway.children[0] as T.Mesh<T.BufferGeometry,T.MeshBasicMaterial>).material;
     markers.onBeforeCompile=shader=>{
       shader.uniforms.clock=this.clock;
+      shader.uniforms.aboard=this.aboard;
       shader.uniforms.landing=this.approach;
-      shader.vertexShader='varying float lane;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-        '#include <begin_vertex>\n lane=abs(position.x);');
-      shader.fragmentShader='varying float lane; uniform float clock,landing;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+      shader.vertexShader='varying float lane,stern;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n lane=abs(position.x);stern=position.z;');
+      shader.fragmentShader='varying float lane,stern; uniform float clock,landing,aboard;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
         #include <color_fragment>
+        if(aboard*stern>21.)discard;
         float wave=pow(.5+.5*cos(clock*6.+lane*.51),3.);
         diffuseColor.rgb=mix(vec3(.41,.19,.035),vec3(.17,1.,.83)*(.22+wave),landing);
       `);
@@ -407,6 +413,9 @@ export class Carrier {
     this.plume.material.uniforms.power.value=T.MathUtils.clamp(thrust,0,1);
     this.approach.value=Number(landing);
   }
+
+  /** Clears the hull aft of the gate for the rooms, or closes it again for the views from space. */
+  board(on:boolean){this.aboard.value=Number(on);}
 
   dispose(){
     this.root.removeFromParent();

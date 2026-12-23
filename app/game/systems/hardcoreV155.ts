@@ -51,6 +51,8 @@ const iso = (v: unknown): v is string => typeof v === "string" && v.length <= 64
 const isMission = (v: unknown): v is MissionId => typeof v === "string" && Object.hasOwn(MISSION_BY_ID, v);
 /** V220 : défaite à l'épreuve du Black God en Hardcore = mort définitive (bible : « Mort en chasse »). */
 export const BLACK_GOD_TRIAL_DEATH_V218 = "black-god-trial" as const;
+/** Exile finale BB-E1: killed by the leader of the exiles aboard the prototype. */
+export const EXILE_CHIEF_DUEL_DEATH_V1 = "exile-chief-duel" as const;
 /** Original side encounters retain their own identity, never the volcano host template. */
 export const NATIVE_PREDATION_DEATH_PLACES_V3 = {
   "native-predation-nbp-01": { place: "Le relais des Trois Dalles", person: "Tharak-Vel" },
@@ -59,13 +61,14 @@ export const NATIVE_PREDATION_DEATH_PLACES_V3 = {
   "native-predation-nbp-04": { place: "Le col des Bannières usées", person: "Keshra-Tal" },
 } as const;
 export type NativePredationDeathPlaceV3 = keyof typeof NATIVE_PREDATION_DEATH_PLACES_V3;
-export type HardcoreDeathPlaceV155 = MissionId | typeof BLACK_GOD_TRIAL_DEATH_V218 | NativePredationDeathPlaceV3;
+export type HardcoreDeathPlaceV155 = MissionId | typeof BLACK_GOD_TRIAL_DEATH_V218 | typeof EXILE_CHIEF_DUEL_DEATH_V1 | NativePredationDeathPlaceV3;
 export const isNativePredationDeathPlaceV3 = (v: unknown): v is NativePredationDeathPlaceV3 =>
   typeof v === "string" && Object.hasOwn(NATIVE_PREDATION_DEATH_PLACES_V3, v);
 const isDeathPlace = (v: unknown): v is HardcoreDeathPlaceV155 =>
-  v === BLACK_GOD_TRIAL_DEATH_V218 || isMission(v) || isNativePredationDeathPlaceV3(v);
+  v === BLACK_GOD_TRIAL_DEATH_V218 || v === EXILE_CHIEF_DUEL_DEATH_V1 || isMission(v) || isNativePredationDeathPlaceV3(v);
 export function hardcoreDeathPlaceLabelV155(place: HardcoreDeathPlaceV155): string {
   if (place === BLACK_GOD_TRIAL_DEATH_V218) return "mort pendant l’épreuve du Black God";
+  if (place === EXILE_CHIEF_DUEL_DEATH_V1) return "mort à bord du prototype, face au chef des exilés";
   if (isNativePredationDeathPlaceV3(place)) {
     const encounter = NATIVE_PREDATION_DEATH_PLACES_V3[place];
     return `mort dans le passage « ${encounter.place} », lors de la rencontre avec ${encounter.person} (Yautja Prime)`;

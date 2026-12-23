@@ -381,15 +381,25 @@ async function crossbolt({page,wait,key,snapshot,capture,check,observe,report}){
   const roarBytes=execFileSync("git",["show",report.sourceCommit+":public/audio/sfx/yautja-roar/signal.wav"],{cwd:root,maxBuffer:8*1024*1024});
   const roarSeconds=(roarBytes.length-44)/roarBytes.readUInt32LE(28);assert.ok(roarSeconds>1&&roarSeconds<4,"The roar is a plain PCM recording");
   const voiceObserver=await page.evaluateHandle(()=>{
-    let frame=0,stopped=false;const trace=[];
+    let frame=0,stopped=false,removalSeen=false;const trace=[];
+    const record=point=>{
+      const q=window.__islesV1,face=q.face(),operation=q.biomask()?.mask.operation?.kind??null;
+      if(face.cue==="roar")trace.push({at:performance.now()/1000,point,age:face.audioAge,startedAt:face.vocalStartedAt,source:face.vocalSource,mask:!!q.mask(),operation});
+    };
     const sample=()=>{
       if(stopped)return;
-      const q=window.__islesV1,face=q.face();
-      if(face.cue==="roar")trace.push({at:performance.now()/1000,age:face.audioAge,startedAt:face.vocalStartedAt,source:face.vocalSource,mask:!!q.mask(),operation:q.biomask()?.mask.operation?.kind??null});
+      record("frame");
       if(trace.length<1200)frame=requestAnimationFrame(sample);
     };
+    // A frame is drawn after its input is applied. On a renderer near one frame per second the drawing alone can outlast
+    // the recording, so the first frame of the removal is also read when it starts to draw. The draw itself is unchanged.
+    const context=WebGL2RenderingContext.prototype,clear=context.clear;
+    context.clear=function(...args){
+      if(!stopped&&!removalSeen&&window.__islesV1.biomask()?.mask.operation?.kind==="remove"){removalSeen=true;record("draw");}
+      return clear.apply(this,args);
+    };
     frame=requestAnimationFrame(sample);
-    return{evidence:()=>trace,stop:()=>{stopped=true;cancelAnimationFrame(frame);}};
+    return{evidence:()=>trace,stop:()=>{stopped=true;cancelAnimationFrame(frame);context.clear=clear;}};
   });
   try{
     // The removal key follows the first sounding frame at once: on a renderer near one frame per second,

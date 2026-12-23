@@ -12,7 +12,7 @@ import { isWarpPrototypeLeadSuccessorV9, type WarpPrototypeLeadContextV9 } from 
  * Existing notes remain readable when their author cannot act. */
 export function warpPrototypeLeadContextV9(save: SaveGame, ship: ChronicleAccessContext): WarpPrototypeLeadContextV9 {
   const merged = mergeLegacyTantalusV167(save.warpEpochsV165, save.tantalusV164, save.createdAt);
-  const blockedReason = save.hardcoreV155?.death || save.blackGodV162?.sacrifice || lifePathRetiredV1(save)
+  const blockedReason = save.hardcoreV155?.death || save.blackGodV162?.sacrifice || save.exileFinaleV1?.lastHunt || lifePathRetiredV1(save)
     ? 'Cette chronique est close. Le relevé reste consultable.'
     : save.justice?.detention
       ? 'La détention doit être résolue avant de rejoindre l’Observatoire ou de repartir avec ta coque.'

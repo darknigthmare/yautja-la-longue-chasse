@@ -8,6 +8,8 @@ import { berthOffset, helm } from './space';
 import { BodyOrbit } from './BodyOrbit';
 import { Cockpit } from './Cockpit';
 import { Hangar, hangarBlocked } from './Hangar';
+import { ClanRooms } from './ClanRooms';
+import { clanBlocked, clanRoof } from './clanDeck';
 import { TrophyWall } from './TrophyWall';
 import { atTrophyWall, type ExoTake } from './exoTrophies';
 import {become} from './yautjaHunter';
@@ -174,7 +176,7 @@ export class World {
     for (let d=.15;s.third && d<4.2;d+=.15) {
       const x=p.x+dx*d,z=p.z+dz*d,y=p.y+1.86+(.21-forward.y)*d;
       const {beam,height}=this.spec.dimensions;
-      if (hangar ? (z>(Math.abs(x)>3.5?19.45:20.04)||hangarBlocked(x,Math.min(z,19),this.spec)||z<6.8 && Math.abs(x)<beam/2+.5||y<.25) :
+      if (hangar ? (z>20.04||p.z>19.4?clanBlocked(x,z,.24)||y>clanRoof(x,z)||y<.25:z>(Math.abs(x)>3.5?19.45:20.04)||hangarBlocked(x,Math.min(z,19),this.spec)||z<6.8 && Math.abs(x)<beam/2+.5||y<.25) :
         (Math.abs(x-s.ship.x)<beam/2+.5 && Math.abs(z-s.ship.z)<Math.max(7,-this.spec.silhouette.sections[0].z) && y>s.ship.y-.2 && y<s.ship.y+height+.2 ||
           s.insertion==='pod' && Math.hypot(x-s.zone.x,z-s.zone.z)<1.76 && y<s.zone.y+3.9 ||
           this.ground!.blocked(x,z,y-1.6)||y<this.ground!.floor(x,z,p.y)+.2)) break;
@@ -515,6 +517,7 @@ export class World {
         this.firstPerson=true;
         // Cockpit.update interpole de l'allée à l'œil de cette coque.
       } else this.walk(s,moving,true);
+      if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms());
       if(this.takes.length||this.wall){
         this.wall??=new TrophyWall(this.room!.root);
         this.wall.update(this.takes,s.time,cam,s.phase==='hangar'&&atTrophyWall(s.player),this.still.matches);

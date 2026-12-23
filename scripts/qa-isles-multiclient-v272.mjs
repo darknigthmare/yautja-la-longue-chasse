@@ -194,6 +194,9 @@ try{
     report.contextEvents.push({page:pages.indexOf(page),events:contextEvents});assert.deepEqual(contextEvents,[],'no WebGL context may be lost during either complete scene');
     assert.equal(cleanup.resources.closed,true);assert.equal(cleanup.resources.resources,0);assert.equal(cleanup.resources.scopes,0);
     assert.equal(cleanup.audio.closed,true);assert.equal(cleanup.audio.slots,0);assert.equal(cleanup.audio.channels,0);assert.equal(cleanup.audio.active,0);assert.equal(cleanup.campaignUnchanged,true);
+    // The lobby starts its own music. The next step may leave the page: wait for that load as well,
+    // or the browser cancels it and the strict resource verdict counts a request nobody refused.
+    await settle();
   };
   const audioReady=async page=>{await awaitRecentIslesUpdateV272([page]);await page.waitForFunction(()=>window.__islesV1.remoteAudio().peers.some(p=>p.ready)&&window.__islesV1.remotePresentation().peers[0]?.view?.fresh);};
   // A remote roar can end within one slow SwiftShader frame (CI: active on one completed render,

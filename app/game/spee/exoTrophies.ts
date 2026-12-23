@@ -80,7 +80,7 @@ export function hangExoTrophies(state: ExoHuntState, jd: number): ExoHuntState {
 
 /** Standing in front of either bank of skulls, clear of the report consoles. */
 export function atTrophyWall(p: {x: number; z: number}) {
-  return Math.abs(p.x) > 3.7 && p.z > 14.5;
+  return Math.abs(p.x) > 3.7 && p.z > 14.5 && p.z < 20;
 }
 
 /** Closest valid body, or only the specified one during a hold. */

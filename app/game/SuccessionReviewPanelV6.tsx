@@ -54,7 +54,7 @@ export default function SuccessionReviewPanelV6({ readout, sourceSlotId, targetS
       <ul><li><strong>{readout.maskLabel}</strong>{testament.maskId ? ' · conservé au mausolée de la lignée.' : ' dans ce testament.'}</li>
         <li><strong>{readout.weaponLabel}</strong>{testament.weaponId ? ' · disponible aux Archives des Lignées ; son port attend le rang requis.' : ' dans ce testament.'}</li>
         <li>Le nom et la légende de {testament.legend.hunterName.trim() || readout.hunterName}.</li>
-        <li><strong>{readout.bonusHonor} d’honneur de départ</strong> · bonus d’héritage existant, appliqué une seule fois.</li>
+        <li><strong>{readout.bonusHonor} d’honneur de départ</strong> {readout.bonusHonor ? ' · bonus d’héritage existant, appliqué une seule fois.' : ' · un banni tombé dans la dernière traque ne laisse que sa légende.'}</li>
       </ul>
       <p className={styles.detail}>État au scellement du {dateLabel(testament.sealedAt)} : {testament.legend.missionsCompleted} chasse(s), {testament.legend.trophyCount} trophée(s), {testament.legend.honor} d’honneur. Ce relevé demeure celui du testament.</p>
     </section>}
