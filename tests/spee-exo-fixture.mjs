@@ -10,6 +10,8 @@ const {outputFiles} = await build({
     export * from './exoWeather';
     export * from './exoSky';
     export * from './exoSenses';
+    export * from './exoClimate';
+    export {ExoClimateSession} from './exoClimateSession';
     export * from './exoBestiary';
     export * from './exoTrophies';
     export * from './exoHuntState';
@@ -35,6 +37,10 @@ const {outputFiles} = await build({
     export {banishedAt} from './starDuel';
     export * from './exoMounts';
     export {ExoMountSession} from './exoMountSession';
+    export * from './exoHounds';
+    export {ExoHoundSession} from './exoHoundSession';
+    export {houndSounds} from './exoHoundSounds';
+    export {isHoundCommand, isHuntCommand} from './inputs';
     export {mountSounds} from './exoMountSounds';
     export {STAR_SYSTEMS} from './starCatalog';
     export {ecologyOf, lineages} from './exoLineages';

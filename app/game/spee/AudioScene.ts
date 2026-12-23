@@ -11,6 +11,8 @@ import { GameSceneAudio, type SceneAudioSound } from '../systems/sceneAudio';
 import { isOutside, missionJD, siteFor, target, type Phase, type SpeeState } from './simulation';
 import type { TerrainModel } from './terrainModel';
 import { weather } from './weather';
+import type { ExoWeather } from './exoWeather';
+import type { ClimateCue } from './exoClimateSession';
 import { bodyId, surfaceSun, worldAir } from './worlds';
 
 // Original synthesis only. Let the existing game voice handle audio-rate
@@ -28,6 +30,12 @@ const latch = { tones: [tone(142, 49, .24, .12)], noises: [noise(1600, 200, .19)
 const hatch = { noises: [noise(560, 2900, .55), noise(132, 65, .34)] };
 /** Torn plate, then the two falling notes of a system that dies. */
 const partHurt = { tones: [tone(210, 96, .3, .06)], noises: [noise(2600, 420, .26, .1)] };
+const climateCalls: Record<ClimateCue, SceneAudioSound> = {
+  warn: { tones: [tone(610, 610, .13, .04), tone(610, 610, .13, .04, .22)] },
+  low: { tones: [tone(740, 700, .12, .05), tone(740, 700, .12, .05, .18), tone(740, 520, .26, .05, .36)] },
+  gone: { tones: [tone(420, 180, .7, .07), tone(840, 360, .7, .03)], noises: [noise(1800, 300, .6, .06)] },
+  safe: { tones: [tone(330, 494, .28, .035)], noises: [noise(900, 300, .4, .04)] },
+};
 const partOut = { tones: [tone(520, 505, .22, .05), tone(330, 88, .8, .075)], noises: [noise(3100, 180, .55, .13)] };
 const mending = { tones: [tone(96, 118, .5, .05)], noises: [noise(5200, 3900, .4, .05)] };
 const status = (on: boolean) => ({ tones: [on ? tone(380, 710, .23) : tone(580, 194, .24)] });
@@ -391,6 +399,15 @@ export class AudioScene {
       if (c.type === 'leap') this.cue(this.movement, { tones: [tone(130 - 30 * k, 58, .14, v * .5)], noises: [noise(260, 1300 + 900 * k, .24 + .2 * k, v)] });
       else this.cue(this.movement, { tones: [tone(92 - 34 * k, 34, .16 + .2 * k, v)], noises: [noise(c.kind === 'ground' ? 700 : 1500, 160, .16 + .16 * k, v)] });
     }
+  }
+  /** Wind and grains of a distant world, muffled under a roof, and the calls of the mask about them. */
+  gale(w: ExoWeather, cover: number, cues: readonly ClimateCue[]) {
+    if (this.disposed || this.context?.state !== 'running') return;
+    const open = .3 + .7 * cover, gust = clamp(w.gust / 26);
+    this.layer(this.wind, 'wind', air, (.05 + .62 * gust) * open, 0, 420 + 1900 * gust * open);
+    this.layer(this.precipitation, 'grains', grains, (w.falling === 'snow' ? .16 : .5) * w.fall * open, 0,
+      open * (w.falling === 'rain' ? 6200 : w.falling === 'snow' ? 1400 : 2300));
+    for (const c of cues) this.cue(this.feedback, climateCalls[c]);
   }
   /** One footfall of a colossus: lower and longer than any beast. */
   tread() { if (!this.disposed && this.context?.state === 'running') this.cue(this.surroundings, hunt.tread); }

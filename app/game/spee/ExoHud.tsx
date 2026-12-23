@@ -14,6 +14,8 @@ import type {WildReadout} from './exoWildSession';
 import type {CampReadout} from './exoCampSession';
 import {MountBearing,MountPanel} from './ExoMountHud';
 import type {MountReadout} from './exoMountSession';
+import {HoundPanel} from './ExoHoundHud';
+import type {HoundReadout} from './exoHoundSession';
 import {RuinBearing,StelaPanel} from './ExoRuinHud';
 import type {RuinReadout} from './exoRuinSession';
 import type {GearReadout} from './exoGearSession';
@@ -26,6 +28,8 @@ import {MAX_SECTIONS,galleryFront} from './gallery';
 import {GALLERY_REACH} from './exoGalleries';
 import {BiosphereReadout} from './BiosphereReadout';
 import {exoWeather} from './exoWeather';
+import {ClimateEdge,ClimateLines} from './ExoClimateHud';
+import type {ClimateReadout} from './exoClimateSession';
 import {identityOf} from './exoIdentity';
 import {starLanding} from './starflight';
 import type {SpeeState} from './simulation';
@@ -37,8 +41,8 @@ const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',lande
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
 type Fires={fire:()=>void;fireAnswer:(index:number)=>void;fireConfirm:()=>void;fireLeave:()=>void};
-type Props={mission?:MissionReadout|null;errand?:{act:()=>void;close:()=>void};banned?:BannedReadout|null;defy?:()=>void;wrist?:Wrist|null;gauntlet?:(kind?:TechKind|'page'|null)=>void;mount?:MountReadout|null;leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap,mount:steed}:Props){
+type Props={hound?:HoundReadout|null;climate?:ClimateReadout|null;mission?:MissionReadout|null;errand?:{act:()=>void;close:()=>void};banned?:BannedReadout|null;defy?:()=>void;wrist?:Wrist|null;gauntlet?:(kind?:TechKind|'page'|null)=>void;mount?:MountReadout|null;leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({hound,climate,mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap,mount:steed}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -76,12 +80,14 @@ export function ExoHud({mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet
     data-exo-galleries={log.exoGalleries?.length??0} data-exo-layer={tunnel?e.underground?'tunnel':'ramp':'surface'}
     data-exo-sections={tunnel?.site.sections} data-exo-blocked={blocked}
     data-exo-altitude={e.altitude} data-exo-ground={ground} data-exo-lat={e.lat} data-exo-lon={e.lon} data-exo-heading={e.heading}>
+    {climate&&onFoot&&<ClimateEdge climate={climate}/>}
     <div className={base.mission+' '+css.place}>
       <div className={base.eyebrow}>{b.kind==='moon'?'Lune':'Planète'} · {phaseName[phase]}</div>
       <h2>{b.name}</h2>
       <small data-exo-signature={own.key}><b>{own.name}</b></small>
       {!onFoot&&<small>{own.note}</small>}
       {!tunnel&&<small data-exo-weather={sky.kind}>{sky.name} · Vent {Math.round(sky.wind)} m/s</small>}
+      {climate&&onFoot&&<ClimateLines climate={climate}/>}
       {leap&&<small data-exo-gravity={leap.weight.toFixed(3)}>Gravité {leap.weight.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} g</small>}
       {hunting&&hunt.air&&<small data-exo-air>{hunt.air}</small>}
       <small className={onFoot&&!tunnel?css.coordinates:undefined}>{e.lat.toFixed(5)}° · {e.lon.toFixed(5)}°</small>
@@ -101,12 +107,13 @@ export function ExoHud({mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet
       </div>}
     </div>
     {!onFoot&&hunt?.notice&&<strong role="status" className={css.brief} data-tone={hunt.notice.tone}>{hunt.notice.text}</strong>}
-    {hunting&&!camp?.talk&&!mission?.memory&&hunter&&hold&&<ExoHuntHud hunt={hunt} act={hunter} hold={hold} pull={pull}/>}
+    {hunting&&!camp?.talk&&!mission?.memory&&hunter&&hold&&<ExoHuntHud hunt={hunt} guard={climate} act={hunter} hold={hold} pull={pull}/>}
     {hunting&&hunt.tech&&!camp?.talk&&!mission?.memory&&gauntlet&&<TechLine tech={hunt.tech} trail={hunt.trail}/>}
     {hunting&&hunt.tech&&!camp?.talk&&gauntlet&&wrist?.open&&<GauntletPanel tech={hunt.tech} wrist={wrist} press={gauntlet}/>}
     {wild&&hunting&&(!reading||town?.notice)&&hold&&<WildPanel wild={wild} hold={hold} consult={()=>consult?.()} quiet={!hunt.sight&&!hunt.threats.length}/>}
     {banned&&hunting&&hold&&!reading&&<BannedPanel foe={banned} hold={hold} call={()=>defy?.()}/>}
     {steed&&hunting&&hold&&!reading&&<MountPanel mount={steed} hold={hold} quiet={!hunt.sight&&!hunt.threats.length}/>}
+    {hound&&hunting&&hunter&&!reading&&!camp?.talk&&!mission?.memory&&<HoundPanel hound={hound} act={hunter}/>}
     {steed&&hunting&&plain&&<MountBearing mount={steed}/>}
     {wild&&!tunnel&&plain&&<HamletBearing wild={wild}/>}
     {ruins&&!tunnel&&plain&&<RuinBearing ruins={ruins}/>}

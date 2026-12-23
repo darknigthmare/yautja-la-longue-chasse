@@ -6,19 +6,19 @@ import type {Gait} from './exoMounts';
  * Metres. Forward is -z, the right side is +x. Every joint hangs from the trunk. */
 const {PI} = Math, TAU = 2 * PI, V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), clamp = T.MathUtils.clamp, lerp = T.MathUtils.lerp;
 const TRUNK = 1.42, TAIL = 6;
-type Key = readonly [x: number, y: number, z: number, wide: number, deep: number];
-type Paint = (u: number, a: number, groove: number, c: T.Color) => void;
-type Relief = (u: number, a: number) => number;
+export type Key = readonly [x: number, y: number, z: number, wide: number, deep: number];
+export type Paint = (u: number, a: number, groove: number, c: T.Color) => void;
+export type Relief = (u: number, a: number) => number;
 const red = new T.Color(0x7e0d17), wet = new T.Color(0xa81d22), deep = new T.Color(0x140104), tendon = new T.Color(0xc78a72), horn = new T.Color(0x17100f), black = new T.Color(0x07080a), sheen = new T.Color(0x15171b);
 const bronze = new T.Color(0x6e5540), bronzeDark = new T.Color(0x2c2119), pewter = new T.Color(0x5b5a58), copper = new T.Color(0x8d4b28), leather = new T.Color(0x2a1c15), wood = new T.Color(0x6a3a20), rope = new T.Color(0x7d766a), gold = new T.Color(0xb99a5c), mane = new T.Color(0x1c0d18), bonePale = new T.Color(0xd8c9a0);
 
 /** Smooth value through evenly spaced keys. */
-function along(keys: readonly Key[], u: number, i: number) {
+export function along(keys: readonly Key[], u: number, i: number) {
   const n = keys.length - 1, x = clamp(u, 0, 1) * n, k = Math.min(n - 1, Math.floor(x)), t = x - k, at = (q: number) => keys[clamp(q, 0, n)][i], [a, b, c, d] = [at(k - 1), at(k), at(k + 1), at(k + 2)];
   return .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3);
 }
 /** A point of a limb: `a` turns from the top (or the back) of the section, positive to the right. */
-function onLimb(keys: readonly Key[], u: number, a: number, off = 0, relief?: Relief) {
+export function onLimb(keys: readonly Key[], u: number, a: number, off = 0, relief?: Relief) {
   const e = .004, c = V(along(keys, u, 0), along(keys, u, 1), along(keys, u, 2)), lo = Math.max(0, u - e), hi = Math.min(1, u + e);
   const t = V(along(keys, hi, 0) - along(keys, lo, 0), along(keys, hi, 1) - along(keys, lo, 1), along(keys, hi, 2) - along(keys, lo, 2)).normalize();
   // Sections stay square to the limb; the sideways axis is always x.
@@ -29,7 +29,7 @@ function onLimb(keys: readonly Key[], u: number, a: number, off = 0, relief?: Re
   return c.addScaledVector(side, Math.sin(a) * w).addScaledVector(up, Math.cos(a) * d);
 }
 /** A closed grid of points, its colours and its smooth normals. */
-function grid(rows: number, cols: number, point: (i: number, j: number) => T.Vector3, colour: (i: number, j: number, c: T.Color) => void, closed: boolean) {
+export function grid(rows: number, cols: number, point: (i: number, j: number) => T.Vector3, colour: (i: number, j: number, c: T.Color) => void, closed: boolean) {
   const p: number[] = [], k: number[] = [], w: number[] = [], index: number[] = [], c = new T.Color(), n = cols + 1;
   for (let i = 0; i <= rows; i++) for (let j = 0; j < n; j++) { const v = point(i, j); p.push(v.x, v.y, v.z); colour(i, j, c); k.push(c.r, c.g, c.b); w.push(j / cols, i / rows); }
   for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) { const a = i * n + j, b = a + 1, q = a + n, r = b + n; index.push(a, b, q, b, r, q); }
@@ -55,15 +55,15 @@ const fibres = (count: number, wind: number, depth: number, fine = 3): (u: numbe
   const w = Math.abs(Math.sin(.5 * count * a + wind * u + .8 * Math.sin(4 * u + 2 * a) + .35 * Math.sin(11 * u - a))), f = Math.abs(Math.sin(.5 * count * fine * a + wind * 2.1 * u + 1.3)), big = Math.pow(w, .55), small = Math.pow(f, .5);
   return {k: 1 + depth * (big - .75) + depth * .24 * (small - .7), groove: clamp(1.25 - big * 1.6, 0, 1) + .34 * clamp(1 - small * 1.5, 0, 1)};
 };
-type Swell = readonly [u: number, a: number, su: number, sa: number, k: number];
-const swollen = (list: readonly Swell[], u: number, a: number) => list.reduce((n, [q, b, su, sa, k]) => { const d = Math.atan2(Math.sin(a - b), Math.cos(a - b)); return n + k * Math.exp(-(((u - q) / su) ** 2) - (d / sa) ** 2); }, 0);
+export type Swell = readonly [u: number, a: number, su: number, sa: number, k: number];
+export const swollen = (list: readonly Swell[], u: number, a: number) => list.reduce((n, [q, b, su, sa, k]) => { const d = Math.atan2(Math.sin(a - b), Math.cos(a - b)); return n + k * Math.exp(-(((u - q) / su) ** 2) - (d / sa) ** 2); }, 0);
 const flesh: Paint = (u, a, groove, c) => { c.copy(red).lerp(wet, .35 + .3 * Math.sin(9 * u + 3 * a)).lerp(deep, clamp(groove * clamp(Math.min(u, 1 - u) * 16, .25, 1), 0, .94)); };
 function muscle(keys: readonly Key[], o: {rows: number; cols: number; count: number; wind?: number; depth?: number; swell?: readonly Swell[]; paint?: Paint; mirror?: boolean}) {
   const f = fibres(o.count, o.wind ?? 2, o.depth ?? .09), swell = o.swell ?? [], side = o.mirror ? -1 : 1;
   const angle = (j: number) => TAU * j / o.cols;
   return grid(o.rows, o.cols, (i, j) => onLimb(keys, i / o.rows, angle(j), 0, (u, a) => f(u, side * a).k + swollen(swell, u, side * a)), (i, j, c) => (o.paint ?? flesh)(i / o.rows, side * angle(j), f(i / o.rows, side * angle(j)).groove, c), true);
 }
-const tube = (keys: readonly Key[], rows: number, cols: number, paint: Paint, relief?: Relief) => grid(rows, cols, (i, j) => onLimb(keys, i / rows, TAU * j / cols, 0, relief), (i, j, c) => paint(i / rows, TAU * j / cols, 0, c), true);
+export const tube = (keys: readonly Key[], rows: number, cols: number, paint: Paint, relief?: Relief) => grid(rows, cols, (i, j) => onLimb(keys, i / rows, TAU * j / cols, 0, relief), (i, j, c) => paint(i / rows, TAU * j / cols, 0, c), true);
 /** A sheet laid over a limb: rim, thickness and a darker border come with it. `off(s,t)` lifts it off the skin. */
 function sheet(keys: readonly Key[], at: (s: number, t: number) => [u: number, a: number], off: (s: number, t: number) => number, tone: T.Color, dark: T.Color, thick = .012, rows = 10, cols = 22) {
   const face = (lift: number) => (i: number, j: number) => { const s = i / rows, t = j / cols, [u, a] = at(s, t); return onLimb(keys, u, a, off(s, t) + lift); };
@@ -82,7 +82,7 @@ function sheet(keys: readonly Key[], at: (s: number, t: number) => [u: number, a
   return [out, into, rim];
 }
 function turned(g: T.BufferGeometry) { const i = g.getIndex()!; for (let n = 0; n < i.count; n += 3) { const q = i.getX(n + 1); i.setX(n + 1, i.getX(n + 2)); i.setX(n + 2, q); } g.computeVertexNormals(); return g; }
-function solid(g: T.BufferGeometry, colour: T.Color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
+export function solid(g: T.BufferGeometry, colour: T.Color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
   g.setAttribute('uv', new T.BufferAttribute(new Float32Array(g.getAttribute('position').count * 2), 2)); g.applyMatrix4(new T.Matrix4().compose(V(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), V(1, 1, 1)));
   const n = g.getAttribute('position').count, c = new Float32Array(n * 3); for (let i = 0; i < n; i++) colour.toArray(c, i * 3);
   g.setAttribute('color', new T.BufferAttribute(c, 3));

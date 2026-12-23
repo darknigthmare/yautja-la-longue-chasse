@@ -13,6 +13,7 @@ import {bodyPose,monsterTuning,planOf} from './exoMonsters';
 import {MonsterFx,stance} from './ExoMonsterFx';
 import {TitanView} from './ExoTitanView';
 import {MountView} from './ExoMountView';
+import {HoundView} from './ExoHoundView';
 import {LandmarkView} from './ExoLandmarkView';
 import {feet} from './exoLandmarks';
 import {identityOf} from './exoIdentity';
@@ -61,6 +62,7 @@ export class ExoHabitat{
   private readonly wilds:WildLife;
   readonly titans:TitanView;
   readonly mounts=new MountView();
+  readonly hounds=new HoundView();
   readonly fx=new MonsterFx();
   readonly landmarks:LandmarkView;
   private ecology?:Ecology;
@@ -92,7 +94,7 @@ export class ExoHabitat{
     this.frond=pool(frondGeometry(),2600,false,leaf);
     this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);this.landmarks=new LandmarkView(this.living);
     this.pools=[this.stone,this.glow,this.shadow,this.marks,this.boulder,this.frond];
-    this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.fx.root);
+    this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.hounds.root,this.fx.root);
     const m=this.shadow.material;
     m.transparent=true;m.opacity=.28;m.depthWrite=false;
   }
