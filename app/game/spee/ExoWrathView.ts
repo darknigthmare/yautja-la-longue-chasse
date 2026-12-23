@@ -115,7 +115,7 @@ export class ExoWrathView {
         float where=mix(.3,max(smoothstep(.72,1.02,mood.w),smoothstep(.34,.04,mood.w)*.95),face),lip=smoothstep(.62,.9,fine*.35+mid*.2+grain*.15+where*.5+veins*.22*face),sun=.5+.5*n.y;
         float fres=pow(1.-max(0.,dot(n,facing)),4.);
         vec3 c=tint*(.38+.55*sun+.35*(fine-.5))*light;
-        c=mix(c,sky,shine*(.1+.75*fres));
+        c=mix(c,sky*.7,shine*(.08+.7*fres));
         c*=1.-.35*face*smoothstep(.95,.35,mood.w);
         c=mix(c,edge*(.4+.45*sun)*light,foam*lip);
         // Burning cloud: the heart shows through its folds.
@@ -127,14 +127,14 @@ export class ExoWrathView {
     this.water = new T.Mesh(sheet(SPOKES + 1, RINGS), shade(flowing,
       `uniform float time,bites;uniform vec3 tint,edge,light,sky;varying vec4 mood;varying vec3 spot,facing;varying float far;
       void main(){if(mood.x<.0)discard;
-        vec2 q=mood.yz;float w1=soft(q*.35+vec2(time*.35,time*.2)),w2=soft(q*1.1-vec2(time*.5,-time*.3)),w3=soft(q*3.7+vec2(time*.6,0.)),drift=soft(q*.8+vec2(time*.9,0.));
-        vec3 n=normalize(vec3((w1-.5)*.3+(w2-.5)*.22+(w3-.5)*.12,1.,(w2-w1)*.3+(w3-.5)*.1));
+        vec2 q=mood.yz;float w1=soft(q*.35+vec2(time*.35,time*.2)),w2=soft(q*1.1-vec2(time*.5,-time*.3)),w3=soft(q*3.7+vec2(time*.6,0.))*.6+soft(q*11.-vec2(time*1.1,time*.7))*.4,drift=soft(q*.8+vec2(time*.9,0.));
+        vec3 n=normalize(vec3((w1-.5)*.4+(w2-.5)*.4+(w3-.5)*.5,1.,(w2-w1)*.4+(w3-.5)*.5));
         float fres=.04+.9*pow(1.-max(0.,dot(n,facing)),4.);
-        vec3 deep=tint*(.35+.3*w1)*light;vec3 c=mix(deep,sky,fres);
+        vec3 deep=tint*(.35+.3*w1)*light;vec3 c=mix(deep,sky*(.45+.35*w2),fres*.8);
         float shore=smoothstep(.75,.05,mood.x+(w2-.5)*.35),scum=smoothstep(.6,.74,drift*.6+w3*.4);
         c=mix(c,edge*light*(.6+.4*w3),max(shore*.75,scum*.45));
         c+=bites*tint*.35*smoothstep(.62,.8,w3*.5+w2*.5);
-        float a=smoothstep(0.,.3,mood.x)*(.8+.2*fres)*mood.w;
+        float a=smoothstep(0.,.3,mood.x)*(.55+.4*smoothstep(.2,1.6,mood.x)+.05*fres)*mood.w;
         gl_FragColor=vec4(c,a);${film}}`,
       {time, light, sky: {value: new T.Color()}, tint: {value: new T.Color()}, edge: {value: new T.Color()}, bites: {value: 0}}));
     // ---- Open ground ----

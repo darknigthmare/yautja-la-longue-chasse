@@ -163,12 +163,15 @@ async function stage(o:Stage){
   localStorage.removeItem(WRATH_KEY);
   if(o.wrath){
     const {kind,sun,t,distance,aside=0}=o.wrath,ground=makeTerrain(body,[],o.system),R=body.radius,from=Math.floor(f.time/wrathTuning.everyS);let best=9,go=()=>{};
+    /** Metres of ground that stand between two eyes. */
+    const wall=(a:{lat:number;lon:number},b:{lat:number;lon:number})=>{const r=rangeTo(a,b,R),ya=ground.sample(a)+2.4,yb=ground.sample(b)+3;let most=0;for(let i=1;i<9;i++)most=Math.max(most,ground.sample(travel(a,r.bearing,r.distance*i/9,R))-ya-(yb-ya)*i/9);return most+Math.max(0,Math.abs(yb-ya)/Math.max(8,r.distance)-.25)*20;};
     const high=(p:{lat:number;lon:number},time:number)=>{const home=starSystem(o.system)!,at=stellarPositions(home,time),star=at.get(home.suns[0].id)!,q=at.get(body.id)!,r=rotateBody({x:star.x-q.x,y:star.y-q.y,z:star.z-q.z},body,time,true),{up}=surfaceFrame(p),l=Math.hypot(r.x,r.y,r.z);return (r.x*up.x+r.y*up.y+r.z*up.z)/l;};
     for(let n=from;n<from+900;n++){
       const d=wrathDate(w,n);if(d.kind!==kind)continue;
       const miss=Math.abs(high(e,(d.start+d.end)/2)-sun)+.6*Math.max(0,exoWeather(body,e,d.start).cover-.35);if(miss>=best)continue;
       const site=wrathsNear(w,d,e,ground).find(v=>ground.footing(v.site)-ground.sample(v.site)<.2);if(!site)continue;
-      best=miss;go=()=>{
+      const run=site.nature.form==='surge'?wall(travel(site.site,site.bearing,distance-10,R),travel(site.site,site.bearing,-40,R))*.2:0;if(miss+run>=best)continue;
+      best=miss+run;go=()=>{
         const {form}=site.nature,runs=form==='surge',walks=form==='vortex';let to=site.site as {lat:number;lon:number};
         f.time=runs?(d.start+d.end)/2-t:d.start+t;
         // In the path of what runs, beside what walks, near what stays.
@@ -178,7 +181,7 @@ async function stage(o:Stage){
           if(form==='quake')to=site.cracks.filter(c=>c.time<f.time-.6)[0]?.at[4]??to;
           if(form==='geysers')to=site.jets.slice().sort((a,b)=>jetOf(b,site,f.time+.8)-jetOf(a,site,f.time+.8))[0];
           if(form==='bolts'||form==='rain'||form==='ebb'||form==='pulse')Object.assign(e,travel(site.site,1,distance,R));
-          else{let gap=1e9;for(let k=0;k<12;k++){const p=travel(to,k*Math.PI/6,distance,R),h=Math.abs(ground.sample(p)-ground.sample(to));if(h<gap&&ground.footing(p)-ground.sample(p)<.2){gap=h;Object.assign(e,{lat:p.lat,lon:p.lon});}}}}
+          else{let gap=1e9;for(let k=0;k<12;k++){const p=travel(to,k*Math.PI/6,distance,R),h=wall(p,to);if(h<gap&&ground.footing(p)-ground.sample(p)<.2){gap=h;Object.assign(e,{lat:p.lat,lon:p.lon});}}}}
         e.heading=rangeTo(e,to,R).bearing;
       };
     }

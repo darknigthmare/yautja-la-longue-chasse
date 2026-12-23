@@ -179,19 +179,26 @@ export class ExoWrathSession {
     return {text: 'Cristal vif · Cristal +' + n, good: true};
   }
 
+  /** What kills, where it is now: the eye of a column, the nearest point of a front, the middle of the rest. */
+  private focus(d: Wrath, e: ExoPoint, radius: number, time: number): ExoPoint {
+    const {form} = d.nature, t = max(time, d.start), half = d.nature.half!;
+    return form === 'vortex' ? eyeOf(d, t, radius) : form === 'surge' ? travel(travel(d.site, d.bearing, crestOf(d, t), radius), d.bearing + PI / 2, max(-half, min(half, across(d, e, radius).aside)), radius) : d.site;
+  }
+  /** The nearest first: the eye and the instrument speak of the same one. */
+  private nearest(e: ExoPoint, radius: number, time: number) {
+    return (this.list?.wraths ?? []).map(d => ({d, r: rangeTo(e, this.focus(d, e, radius, time), radius)})).sort((a, b) => a.r.distance - b.r.distance);
+  }
   scene(log: SpaceLog): WrathScene | null {
     const p = this.at(log);
-    return p && this.list && p.e.altitude <= 600 ? {time: p.time, wraths: this.list.wraths, cut: this.register.cut} : null;
+    return p && this.list && p.e.altitude <= 600 ? {time: p.time, wraths: this.nearest(p.e, p.radius, p.time).map(v => v.d), cut: this.register.cut} : null;
   }
   readout(log: SpaceLog) {
-    const p = this.at(log), d = this.list?.wraths.filter(v => p && p.time < v.end)[0];
+    const p = this.at(log), next = p ? this.nearest(p.e, p.radius, p.time).find(v => p.time < v.d.end) : undefined;
     if (!p || !this.place || p.e.underground) return null;
     const s = this.spike(log), rest = {crystal: s && {amount: s.amount}, warning: this.warning, jam: this.jam > .3, light: this.gravity < 1};
-    if (!d) return {...rest, now: null};
-    const {e, radius, time} = p, on = time >= d.start, {form} = d.nature;
-    // The instrument points at what kills, not at the middle of the map.
-    const focus = form === 'vortex' ? eyeOf(d, max(time, d.start), radius) : form === 'surge' ? (() => { const {aside} = across(d, e, radius), half = d.nature.half!; return travel(travel(d.site, d.bearing, crestOf(d, max(time, d.start)), radius), d.bearing + PI / 2, max(-half, min(half, aside)), radius); })() : d.site;
-    const r = rangeTo(e, focus, radius), toll = tollAt(d, e, e.floor, time, p.terrain, {high: 0, motion: 0, cover: 1});
+    if (!next) return {...rest, now: null};
+    const {d, r} = next, {e, time} = p, on = time >= d.start, {form} = d.nature;
+    const toll = tollAt(d, e, e.floor, time, p.terrain, {high: 0, motion: 0, cover: 1});
     return {...rest, now: {kind: d.kind, form, name: d.nature.name, advice: d.nature.advice, on, text: on ? 'encore ' + clock(d.end - time) : 'dans ' + clock(d.start - time), soon: !on && d.start - time <= wrathTuning.warnS,
       distance: r.distance, turn: wrap(r.bearing - e.heading), close: on && (r.distance < 90 || toll.near < 40), depth: toll.depth ?? 0, harmless: !d.nature.harm}};
   }

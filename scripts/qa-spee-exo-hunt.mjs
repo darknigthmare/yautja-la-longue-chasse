@@ -1156,7 +1156,7 @@ const scenes={
   async catastrophes(){
     const only=process.env.SPEE_QA_EVENT?.split(',');
     const all={tornade:['jungle',30,95,.2],trombe:['ocean',30,55,.12],brasier:['volcano',30,40,.12],derviche:['desert',30,42,.12],volute:['fungal',30,42,.12],tsunami:['ocean',9,10,.03],boue:['jungle',7,10,0],avalanche:['ice',8,10,.03],nuee:['volcano',9,10,.05],dune:['desert',8,10,0],floraison:['fungal',8,10,0],
-      crue:['jungle',70,16,0],acide:['fungal',70,16,0],seisme:['desert',16,9,-.2],craquement:['ice',16,9,-.2],eruption:['volcano',42,62,.12],cryovolcan:['ice',30,16,.1],geysers:['volcano',30,16,.1],foudre:['desert',22,30,.12,-.25],pluieacide:['fungal',40,30,.02],diamants:['ice',40,30,.02],cristaux:['ruins',34,5,0],apesanteur:['ruins',40,20,.08],magnetar:['desert',26.6,60,.2,-.2]};
+      crue:['jungle',70,40,-.05],acide:['fungal',70,40,-.05],seisme:['desert',16,9,-.2],craquement:['ice',16,9,-.2],eruption:['volcano',42,62,.12],cryovolcan:['ice',30,16,.1],geysers:['volcano',30,16,.1],foudre:['desert',22,30,.12,-.25],pluieacide:['fungal',40,30,.02],diamants:['ice',40,30,.02],cristaux:['ruins',34,5,0],apesanteur:['ruins',40,20,.08],magnetar:['desert',26.6,60,.2,-.2]};
     for(const [name,[biome,t,distance,up,sun=.45]] of Object.entries(all)){
       if(only&&!only.includes(name))continue;
       const g=await open('catastrophe-'+name,{size:[1280,720]}),{page}=g;page.setDefaultTimeout(120000);
