@@ -1,3 +1,4 @@
+import {clanPlace} from './clanDeck';
 import {enterStation,stationAction,stationLook,type StationAction} from './stationInterior';
 import {ExoHuntSession,exoWorldOf} from './exoHuntSession';
 import {CallSlot,acceptCall,callProgress,callRank,dropCall,reportCall} from './exoCalls';
@@ -1436,6 +1437,7 @@ export class Expedition {
     if(s.phase==='hangar'&&action==='interact'&&this.hunting.hang(s.player,missionJD(s))){
       this.sound.trophy();this.refresh();void this.save();return;
     }
+    if(s.phase==='hangar'&&action==='interact'&&clanPlace(s.player)){if(canInteract(s))this.atlas();return;}
     if(action==='recall'||action==='guide'||action==='interact') this.pickup=undefined;
     act(s,action,terrain);
     if(s.phase==='hangar'){this.syncHull();this.refit();}

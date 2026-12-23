@@ -236,6 +236,32 @@ const skies={
   nuit:{sky:{biome:'jungle',sun:-.5,cover:.4},pitch:.12,third:true},
   survol:{sky:{biome:'ocean',sun:.5,cover:.55},altitude:6500,third:true},
 };
+// The clan ship aft of the hangar: the gate and the trophy room, then the bridge and its table, then the great hall.
+async function clanRooms(names){
+  const visit=async (name,at,shots)=>{
+    const g=await open('salles-'+name),{page}=g;page.setDefaultTimeout(40000);
+    await page.evaluate(s=>window.speeAboard(s),at);await page.evaluate(()=>window.speeMount());
+    await page.locator('[data-spee="atlas"]').first().waitFor({state:'attached'});
+    await page.locator('[data-spee-action="interact"]').click();await g.pause(1500);
+    await shots(g);await g.context.close();
+  };
+  const visits=[
+    ['porte',{x:0,z:18.6,yaw:Math.PI},async g=>{
+      await g.shot('200-porte');
+    }],
+    ['salle',{x:0,z:29.4,yaw:Math.PI},async g=>{
+      await g.page.keyboard.down('w');await g.page.getByText('Salle des trophées').first().waitFor();await g.pause(700);await g.page.keyboard.up('w');
+      await g.shot('201-trophees');await g.key('v');await g.pause(400);await g.shot('202-trophees-yeux');
+    }],
+    ['passerelle',{x:-27.2,z:43,yaw:-Math.PI/2},async g=>{
+      await g.shot('203-passerelle');
+      await g.page.keyboard.down('w');await g.page.getByText('Choisir une destination').first().waitFor();await g.page.keyboard.up('w');
+      await g.shot('204-table');await g.key('e');await g.page.locator('[data-spee="atlas"]').first().waitFor();await g.shot('205-carte');
+    }],
+    ['hall',{x:0,z:84,yaw:Math.PI},async g=>{await g.pause(1500);await g.shot('206-hall');}],
+  ];
+  await Promise.all(visits.filter(v=>names.includes(v[0])).map(v=>visit(...v)));
+}
 const scenes={
   async pied(){
     const g=await open('pied');
@@ -755,6 +781,8 @@ const scenes={
     await key('e');await wait('[data-exo-phase="landed"]');
     await g.context.close();
   },
+  async salles(){await clanRooms(['porte','salle']);},
+  async passerelle(){await clanRooms(['passerelle','hall']);},
   async mur(){
     // Come aboard with three trophies: carry them to the wall, then read one.
     const g=await open('mur'),{page,key,pause}=g;

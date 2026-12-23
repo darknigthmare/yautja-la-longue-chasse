@@ -62,7 +62,12 @@
         {"titre": "Blessures localisées", "etat": "reste"},
         {"titre": "Dégâts et réparation du vaisseau", "etat": "fait"},
         {"titre": "Contrats de station", "etat": "reste"},
-        {"titre": "Cérémonie et vie à bord", "etat": "reste"}
+        {"titre": "Cérémonie et vie à bord", "etat": "reste"},
+        {"titre": "Salles du vaisseau de clan : trophées, passerelle, grande salle", "etat": "fait"},
+        {"titre": "Autres salles du clan, capsule jouable et cockpits distincts", "etat": "reste"},
+        {"titre": "Guerre de clan en 3D", "etat": "reste"},
+        {"titre": "Réserve en 3D", "etat": "reste"},
+        {"titre": "Monde natal en 3D", "etat": "reste"}
       ]
     }
   ]

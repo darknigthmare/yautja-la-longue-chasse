@@ -1,0 +1,49 @@
+import data from './data/clanDeck.json';
+
+/** The clan ship aft of the hangar, in the metres of the hangar itself: bow towards -z, port towards -x.
+ * One corridor leads to the round trophy room; the bridge opens to port, the great hall lies astern. */
+export const clanDeck = data;
+export type ClanRoom = 'spine' | 'trophies' | 'west' | 'bridge' | 'south' | 'hall';
+const {gate, spine, trophies, west, bridge, south, hall, body} = data;
+const between = (v: number, a: number, b: number) => v >= a && v <= b;
+
+/** Which space holds this point, walls included in none. */
+export function clanRoom(x: number, z: number, r = 0): ClanRoom | null {
+  if (Math.hypot(x - trophies.x, z - trophies.z) <= trophies.radius - r ||
+    between(x, trophies.alcove.from, trophies.alcove.to - r) && Math.abs(z - trophies.z) <= trophies.alcove.half - r) return 'trophies';
+  if (Math.hypot(x - hall.x, z - hall.z) <= hall.radius - r) return 'hall';
+  if (between(z, spine.from, spine.to) && Math.abs(x) <= (z < 21.4 ? gate.half : spine.half) - r) return 'spine';
+  if (between(z, south.from, south.to) && Math.abs(x) <= south.half - r) return 'south';
+  if (between(x, west.from, west.to) && Math.abs(z - west.z) <= west.half - r) return 'west';
+  if (between(x, bridge.from + r, bridge.to) && Math.abs(z - bridge.z) <= bridge.half - r) return 'bridge';
+  return null;
+}
+export const clanPillars = Array.from({length: trophies.pillars.count}, (_, i) => {
+  const a = trophies.pillars.turn + i * 2 * Math.PI / trophies.pillars.count;
+  return {x: trophies.x + trophies.pillars.ring * Math.sin(a), z: trophies.z + trophies.pillars.ring * Math.cos(a), r: trophies.pillars.radius};
+});
+const obstacles = [...clanPillars, {...bridge.table, r: bridge.table.radius},
+  ...bridge.seats.map(([x, z]) => ({x, z, r: .62})), ...hall.bones.map(([x, z, r]) => ({x, z, r}))];
+
+/** Aft of the hangar, everything that is not a room is hull. */
+export function clanBlocked(x: number, z: number, r = body) {
+  return !clanRoom(x, z, r) || obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + r);
+}
+/** Height free above the deck, for the camera. */
+export function clanRoof(x: number, z: number) {
+  switch (clanRoom(x, z)) {
+    case 'trophies': return trophies.high - 1.7;
+    case 'hall': return hall.high - 3;
+    case 'bridge': return bridge.high - 1.4;
+    default: return z < 21.4 ? gate.high : spine.high - .3;
+  }
+}
+/** The gate slides aside for whoever walks up to it. 0 shut, 1 open. */
+export const gateOpening = (p: {x: number; z: number}) =>
+  Math.min(1, Math.max(0, (gate.opens - Math.hypot(p.x, p.z - gate.z)) / 1.6));
+/** At the navigation table, within reach of its light. */
+export const atClanTable = (p: {x: number; z: number}) => Math.hypot(p.x - bridge.table.x, p.z - bridge.table.z) < bridge.table.reach;
+export function clanPlace(p: {x: number; z: number}) {
+  const room = p.z > 21 ? clanRoom(p.x, p.z) : null;
+  return room === 'trophies' ? trophies.name : room === 'bridge' ? bridge.name : room === 'hall' ? hall.name : room ? 'Coursive' : null;
+}

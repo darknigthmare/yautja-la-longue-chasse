@@ -1,0 +1,16 @@
+{
+  "gate": {"z": 20.55, "half": 1.5, "high": 3.2, "opens": 5},
+  "body": 0.42,
+  "spine": {"from": 19, "to": 31, "half": 1.62, "high": 3.7},
+  "trophies": {"name": "Salle des trophées", "x": 0, "z": 43, "radius": 12.6, "high": 7.2,
+    "pillars": {"count": 6, "ring": 7.6, "radius": 1.05, "turn": 0.5236},
+    "alcove": {"from": 11.6, "to": 15.2, "half": 5.2, "wall": 17.3}},
+  "west": {"from": -23, "to": -12, "z": 43, "half": 1.7, "high": 3.7},
+  "bridge": {"name": "Passerelle", "from": -40.4, "to": -22.5, "z": 43, "half": 5.4, "window": -43.6, "high": 6.4,
+    "table": {"x": -31.5, "z": 43, "radius": 1.45, "reach": 2.7},
+    "seats": [[-27.6, 40.2], [-27.6, 45.8], [-34.6, 39.4], [-34.6, 46.6]]},
+  "south": {"from": 55, "to": 66.5, "half": 1.7, "high": 3.7},
+  "hall": {"name": "Grande salle", "x": 0, "z": 103, "radius": 37, "high": 19, "ring": 23,
+    "doors": [-0.62, 0, 0.62], "door": {"wide": 4.9, "high": 2.9},
+    "bones": [[-13, 92, 1.7], [15, 90, 1.9], [-20, 111, 2.3], [21, 108, 1.6], [9, 117, 1.5]]}
+}
