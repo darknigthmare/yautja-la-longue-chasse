@@ -21,10 +21,8 @@ function eliteLegacySave() {
   save.missionProgress["ice-cryostalker"] = { ...save.missionProgress["ice-cryostalker"], status: "available", attempts: 4 };
   return save;
 }
-function settle(state, outcome, score, runId, attemptsAfter, extra = {}) {
-  return Q.settleQueenHuntMissionV163(state,
-    { missionId: "ice-cryostalker", outcome, score, completedAt: at, discoveredEnemyIds: extra.ids ?? [] },
-    { runId, missionId: "ice-cryostalker", encounterRun: extra.run ?? 4, ownerSaveCreatedAt: owner }, attemptsAfter);
+function settle(state, outcome, score, eventId) {
+  return Q.recordQueenHuntResultV163(state, { eventId, contractId: state.activeContract?.contractId ?? "queen-hunt-petite", outcome, score, xenoEncountered: true, at });
 }
 
 test("accès : Elite + vaisseau requis ; Blooded refusé ; campagne révisée par la chronique", () => {
@@ -60,31 +58,24 @@ test("trois tailles reprises de la Bible et Descente indépendante", () => {
   assert.equal(Q.takeQueenHuntContractV163(null, save, ship, "queen-hunt-descente", at).accepted, false);
 });
 
-test("résultat enregistré une seule fois, lié à la sortie et au score de la taille", () => {
+test("résultat enregistré une seule fois, lié au contrat en cours, sans seuil de score", () => {
   const save = eliteLegacySave();
   let state = Q.takeQueenHuntContractV163(null, save, ship, "queen-hunt-moyenne", at).state;
   assert.equal(Q.takeQueenHuntContractV163(state, save, ship, "queen-hunt-petite", at).accepted, false, "un seul contrat à la fois");
-  // Autre mission : rien ne change.
-  const other = Q.settleQueenHuntMissionV163(state, { missionId: "jungle-vey", outcome: "success", score: 99, completedAt: at },
-    { runId: "run-x", missionId: "jungle-vey", encounterRun: 0, ownerSaveCreatedAt: owner }, 1);
-  assert.equal(other.changed, false);
-  // Progression non confirmée : refus.
-  assert.equal(settle(state, "success", 90, "run-a", 4).accepted, false);
-  const first = settle(state, "success", 70, "run-a", 5, { ids: ["xeno-drone"] });
+  const other = Q.recordQueenHuntResultV163(state, { eventId: "run-x", contractId: "queen-hunt-petite", outcome: "reussi", score: 99, xenoEncountered: true, at });
+  assert.deepEqual([other.accepted, other.changed], [false, false], "un autre contrat ne règle pas celui-ci");
+  const first = settle(state, "reussi", 3, "run-a");
   assert.equal(first.changed, true);
   assert.equal(first.state.activeContract, null);
-  assert.deepEqual(first.state.results.map(r => [r.eventId, r.outcome, r.xenoEncountered]), [["run-a", "reussi", true]]);
-  const again = settle(first.state, "success", 70, "run-a", 5);
+  assert.deepEqual(first.state.results.map(r => [r.eventId, r.outcome]), [["run-a", "reussi"]]);
+  const again = settle(first.state, "reussi", 3, "run-a");
   assert.equal(again.changed, false);
   assert.equal(again.state.results.length, 1);
-  // Score insuffisant pour la Grande ruche -> échec ; abandon -> repli.
-  state = Q.takeQueenHuntContractV163(first.state, { ...save, missionProgress: { ...save.missionProgress,
-    "ice-cryostalker": { ...save.missionProgress["ice-cryostalker"], attempts: 5 } } }, ship, "queen-hunt-grande", at).state;
-  const low = settle(state, "success", 70, "run-b", 6, { run: 5 });
-  assert.equal(low.state.results.at(-1).outcome, "echoue");
-  assert.equal(low.state.firstQueenResolved.value, "non_resolu", "un contrat n'écrit jamais le jalon");
-  const rendered = Q.abandonQueenHuntContractV163(Q.takeQueenHuntContractV163(low.state, { ...save, missionProgress: { ...save.missionProgress,
-    "ice-cryostalker": { ...save.missionProgress["ice-cryostalker"], attempts: 6 } } }, ship, "queen-hunt-petite", at).state);
+  state = Q.takeQueenHuntContractV163(first.state, save, ship, "queen-hunt-grande", at).state;
+  const lost = settle(state, "echoue", 0, "run-b");
+  assert.equal(lost.state.results.at(-1).outcome, "echoue");
+  assert.equal(lost.state.firstQueenResolved.value, "non_resolu", "un contrat n'écrit jamais le jalon");
+  const rendered = Q.abandonQueenHuntContractV163(Q.takeQueenHuntContractV163(lost.state, save, ship, "queen-hunt-petite", at).state);
   assert.equal(rendered.state.activeContract, null);
   assert.equal(rendered.state.results.length, 2, "rendre un contrat sans sortie n'enregistre rien");
 });
@@ -114,7 +105,7 @@ test("firstQueenResolved : seule la reine ACTIVE de XP-Z12 l'écrit, jamais le v
 test("sauvegarde : aller-retour, ancienne forme intacte, version future et registre étranger refusés", () => {
   const save = eliteLegacySave();
   const taken = Q.takeQueenHuntContractV163(null, save, ship, "queen-hunt-petite", at).state;
-  const settled = settle(taken, "success", 80, "run-z", 5).state;
+  const settled = settle(taken, "reussi", 80, "run-z").state;
   const next = { ...save, queenHuntV163: settled };
   const imported = parseSaveImport(exportSave(next));
   assert.equal(imported.failure, null);
@@ -140,22 +131,23 @@ test("sauvegarde : aller-retour, ancienne forme intacte, version future et regis
 test("rendu SSR du panneau et intégration au pont et au règlement de chasse", () => {
   const Panel = "app/game/QueenHuntPanelV163.tsx";
   const save = eliteLegacySave();
-  const state = settle(Q.takeQueenHuntContractV163(null, save, ship, "queen-hunt-petite", at).state, "success", 80, "run-ssr", 5).state;
-  const html = source.render(Panel, { access: { allowed: true, missing: [] }, descentAccess: { allowed: true, missing: [] }, state, nextEncounterShowsXeno: false, busy: false,
-    onTake() {}, onAbandon() {}, onLaunch() {}, onDescent() {}, onClose() {} });
+  const state = settle(Q.takeQueenHuntContractV163(null, save, ship, "queen-hunt-petite", at).state, "reussi", 80, "run-ssr").state;
+  const html = source.render(Panel, { access: { allowed: true, missing: [] }, state, departureRefusal: null, busy: false,
+    onTake() {}, onAbandon() {}, onSettle() {}, onDescent() {}, onClose() {} });
   for (const size of ["petite", "moyenne", "grande"]) assert.match(html, new RegExp(`data-queen-hunt-size="${size}"`));
   assert.match(html, /Entrer dans la ruche/);
-  assert.match(html, /aucune reine n’apparaît/);
+  assert.doesNotMatch(html, /non versée|aucune reine|score d’au moins/);
+  assert.match(html, /Drones et une jeune reine\. Environ 10 min/);
+  assert.match(html, /1100 d’honneur, crâne de reine, plaque de crête royale/);
   assert.match(html, /data-first-queen-resolved="non_resolu"/);
   assert.match(html, /Petite ruche · réussi · score 80/);
-  const locked = source.render(Panel, { access: { allowed: false, missing: ["Rang requis : Elite"] }, state: null, nextEncounterShowsXeno: true,
-    descentAccess: { allowed: false, missing: ["Rang requis : Elite"] }, busy: false, onTake() {}, onAbandon() {}, onLaunch() {}, onDescent() {}, onClose() {} });
+  const locked = source.render(Panel, { access: { allowed: false, missing: ["Rang requis : Elite"] }, state: null, departureRefusal: null, busy: false, onTake() {}, onAbandon() {}, onSettle() {}, onDescent() {}, onClose() {} });
   assert.match(locked, /Rang requis : Elite/);
   assert.match(locked, /disabled=""/);
   const client = readFileSync(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
   assert.match(client, /const QueenHuntPanelV163 = React\.lazy\(\(\) => import\("\.\/QueenHuntPanelV163"\)\)/);
   assert.match(client, /data-open-queen-hunt-v163/);
-  assert.match(client, /settleQueenHuntMissionV163\(current\.queenHuntV163, result,/);
+  assert.match(client, /settleQueenContractV1\(saveRef\.current, report\)/);
 });
 
 test("Descente : cinq paliers, reine, reprise et extraction sans toucher au jalon ou à l’inventaire", () => {

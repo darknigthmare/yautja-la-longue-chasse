@@ -132,6 +132,9 @@ interface DescentData {
   };
 }
 
+/** What the shared hive generator reads: the Descent's own data, or a contract's variation of it. */
+export type HiveDataV1 = Pick<DescentData, "hostMissionId" | "maxGenerationAttempts" | "world" | "layout" | "segments">;
+
 /** Parsed tuning data (`app/game/data/queenDescentActionV1.json`). Treat as read-only. */
 export const QUEEN_DESCENT_ACTION_DATA_V1 = rawData as unknown as DescentData;
 const D = QUEEN_DESCENT_ACTION_DATA_V1;
@@ -246,7 +249,7 @@ export function validateQueenDescentActionDataV1(data: unknown = rawData): reado
 // Seeded generation
 // ---------------------------------------------------------------------------
 
-function hashText(text: string): number {
+export function hiveHashV1(text: string): number {
   let hash = 0x811c9dc5;
   for (let index = 0; index < text.length; index += 1) hash = Math.imul(hash ^ text.charCodeAt(index), 0x01000193);
   return hash >>> 0;
@@ -273,13 +276,13 @@ const normaliseSeed = (seed: number): number => (Number.isFinite(seed) ? Math.fl
  * queenDescentActionSeedV1(save.createdAt, save.queenHuntV163?.descent?.revision ?? 0)
  */
 export function queenDescentActionSeedV1(ownerCreatedAt: string, descentRevision: number): number {
-  return hashText(`queen-descent-action|${String(ownerCreatedAt)}|${Number.isFinite(descentRevision) ? Math.floor(descentRevision) : 0}`);
+  return hiveHashV1(`queen-descent-action|${String(ownerCreatedAt)}|${Number.isFinite(descentRevision) ? Math.floor(descentRevision) : 0}`);
 }
 
-interface PlacedSegment { kind: string; variant: number; startX: number; def: SegmentDef }
+export interface PlacedSegment { kind: string; variant: number; startX: number; def: SegmentDef }
 
-function planSegments(random: () => number): PlacedSegment[] {
-  const layout = D.layout;
+function planSegments(data: HiveDataV1, random: () => number): PlacedSegment[] {
+  const layout = data.layout;
   const pick = <T,>(values: readonly T[]): T => values[Math.min(values.length - 1, Math.floor(random() * values.length))];
   const span = layout.middle.max - layout.middle.min + 1;
   const count = layout.middle.min + Math.min(span - 1, Math.floor(random() * span));
@@ -294,7 +297,7 @@ function planSegments(random: () => number): PlacedSegment[] {
   const lastVariant = new Map<string, number>();
   let cursor = 0;
   for (const kind of kinds) {
-    const def = D.segments[kind];
+    const def = data.segments[kind];
     let variant = Math.min(def.variants.length - 1, Math.floor(random() * def.variants.length));
     // Two chambers of the same kind never repeat the same authored variant back to back.
     if (def.variants.length > 1 && lastVariant.get(kind) === variant) variant = (variant + 1) % def.variants.length;
@@ -305,8 +308,8 @@ function planSegments(random: () => number): PlacedSegment[] {
   return placed;
 }
 
-function buildWorld(levelId: string, segments: readonly PlacedSegment[], withHazards: boolean): WorldBlueprint {
-  const w = D.world;
+function buildWorld(data: HiveDataV1, levelId: string, segments: readonly PlacedSegment[], withHazards: boolean): WorldBlueprint {
+  const w = data.world;
   const platforms: WorldPlatform[] = [];
   const climbables: WorldClimbable[] = [];
   const hazards: WorldHazard[] = [];
@@ -363,7 +366,7 @@ function buildWorld(levelId: string, segments: readonly PlacedSegment[], withHaz
   }
   const last = segments[segments.length - 1];
   const width = last.startX + last.def.width;
-  const host = MISSION_BY_ID[D.hostMissionId as MissionId];
+  const host = MISSION_BY_ID[data.hostMissionId as MissionId];
   return {
     missionId: host.id, biome: host.biome, width, height: WORLD_HEIGHT, floorY: FLOOR_Y,
     spawn: { x: w.spawnDx, y: FLOOR_Y }, extraction: { x: extractionX, y: FLOOR_Y }, bossArena,
@@ -375,12 +378,33 @@ function buildWorld(levelId: string, segments: readonly PlacedSegment[], withHaz
       scentRetention: w.deck.scentRetention, movementMultiplier: w.deck.movementMultiplier, baseNoise: w.deck.baseNoise,
       mudDepth: w.deck.mudDepth }],
     routes: [{
-      id: "ground", label: D.layout.routeLabel, startX: 0, endX: width,
+      id: "ground", label: data.layout.routeLabel, startX: 0, endX: width,
       waypointIds: [...platforms.map((platform) => platform.id), ...climbables.map((climbable) => climbable.id)],
       requirements: ["none"], advantages: ["speed"], risk: 2,
     }],
     trapSockets,
   };
+}
+
+/**
+ * One seeded, validated hive gallery. Attempt 0 is the seed's own layout. Later attempts only
+ * run if a tuning change made a combination unplaceable; the last one drops every hazard.
+ * `finish` may add level parts that depend on the placed world (a rooted boss, a backdrop).
+ *
+ * @example
+ * const { level, errors } = buildHiveLevelV1(data, "queen-contract-petite-7", (n) => `petite|7|${n}`, host);
+ */
+export function buildHiveLevelV1(data: HiveDataV1, baseId: string, seedText: (attempt: number) => string,
+  host: HuntCustomLevelHostV1, finish: (level: HuntCustomLevelV1) => HuntCustomLevelV1 = (level) => level,
+): { level: HuntCustomLevelV1; segments: PlacedSegment[]; errors: readonly string[] } {
+  for (let attempt = 0; ; attempt += 1) {
+    const last = attempt >= data.maxGenerationAttempts - 1;
+    const segments = planSegments(data, seededRandom(hiveHashV1(seedText(attempt))));
+    const id = attempt === 0 ? baseId : `${baseId}-r${attempt}`;
+    const level = finish({ id, world: buildWorld(data, id, segments, attempt === 0 || !last) });
+    const errors = validateHuntCustomLevelV1(level, host);
+    if (errors.length === 0 || last) return { level, segments, errors };
+  }
 }
 
 function buildMission(): MissionDefinition {
@@ -442,19 +466,8 @@ export function createQueenDescentActionV1(request: { seed: number }): QueenDesc
     checkpointCount: D.world.checkpointCount,
   };
   const baseId = `queen-descent-action-${seed.toString(16)}`;
-  let level: HuntCustomLevelV1 | null = null;
-  let segments: PlacedSegment[] = [];
-  let errors: readonly string[] = [];
-  // Attempt 0 is the seed's own layout. Later attempts only run if a tuning
-  // change made a combination unplaceable; the last one drops every hazard.
-  for (let attempt = 0; attempt < D.maxGenerationAttempts; attempt += 1) {
-    const finalAttempt = attempt > 0 && attempt === D.maxGenerationAttempts - 1;
-    segments = planSegments(seededRandom(hashText(`queen-descent-action|${seed}|${attempt}`)));
-    const id = attempt === 0 ? baseId : `${baseId}-r${attempt}`;
-    level = { id, world: buildWorld(id, segments, !finalAttempt) };
-    errors = validateHuntCustomLevelV1(level, host);
-    if (errors.length === 0) break;
-  }
+  const { level, segments, errors } = buildHiveLevelV1(D, baseId,
+    (attempt) => `queen-descent-action|${seed}|${attempt}`, host);
   const ids = palierObjectiveIds();
   const briefing: QueenDescentActionBriefingV1 = {
     seed, title: mission.title, subtitle: mission.subtitle, location: mission.planetName, text: mission.briefing,
@@ -470,7 +483,7 @@ export function createQueenDescentActionV1(request: { seed: number }): QueenDesc
     controlActionIds: [...D.text.controlActionIds],
     debrief: { extracted: { ...D.text.debrief.extracted }, lost: { ...D.text.debrief.lost } },
   };
-  const descent: QueenDescentActionV1 = { mission, level: level!, briefing, host, encounterRun: D.encounterRun, errors };
+  const descent: QueenDescentActionV1 = { mission, level, briefing, host, encounterRun: D.encounterRun, errors };
   if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value as number);
   cache.set(seed, descent);
   return descent;

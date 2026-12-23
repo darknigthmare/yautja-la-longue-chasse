@@ -254,7 +254,7 @@ export function inspectBadBloodNativeV3(raw: unknown, ownerCreatedAt: string): {
     peacefulReturns: raw.peacefulReturns, lastCommand: command };
   return { status: "valid", state: clone(state) };
 }
-const closed = (save: SaveGame) => !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.lifePathsV1?.retirement;
+const closed = (save: SaveGame) => !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.exileFinaleV1?.lastHunt || !!save.lifePathsV1?.retirement;
 const competingActivity = (save: SaveGame) => !!(save.lifePathsV1?.active || save.apprenticeMentorshipV2?.active || save.badBloodPredationV2?.active ||
   save.spaceRoutesV159?.trip || save.planetArrivalRun || save.reserveHuntV1?.active ||
   save.reserveCaptureExpeditionV2 && save.reserveCaptureExpeditionV2.status !== "settled" ||

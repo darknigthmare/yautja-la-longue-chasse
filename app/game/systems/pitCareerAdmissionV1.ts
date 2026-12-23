@@ -14,7 +14,7 @@ import { activeSpaceRescuePresenceR1EF } from "./spaceRescuePresenceR1EF";
 import { currentSpaceRescueRecoveryR1EH, spaceRescueRecoveryActiveR1EH } from "./spaceRescueRecoveryPresenceR1EH";
 
 export function pitCareerAbsence(save: SaveGame): string | null {
-  if (save.hardcoreV155?.death || save.blackGodV162?.sacrifice || lifePathRetiredV1(save))
+  if (save.hardcoreV155?.death || save.blackGodV162?.sacrifice || save.exileFinaleV1?.lastHunt || lifePathRetiredV1(save))
     return "La carrière de ce chasseur est close.";
   if (activeLifeActivityV2(save)) return "Terminez votre activité de campagne avant de rejoindre le cercle.";
   if (save.planetaryExpeditionsV1?.active || save.planetArrival || save.planetArrivalRun || save.amengiCampaignV1?.activeRun)
