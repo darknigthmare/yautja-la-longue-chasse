@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9865,
-  "bytes": 3688214394,
+  "bytes": 3688214673,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -43755,8 +43755,8 @@
     },
     {
       "path": "scripts/qa-isles-multiclient-v272.mjs",
-      "bytes": 45326,
-      "sha256": "56d0ae22a6db6f91158c370ed0ff48a1fa64afc4b13976038b02b8041c1754c5"
+      "bytes": 45545,
+      "sha256": "8edb068ce19b262793b4b98c8deffb14063a3277f4602133c6b3fe52cf968a0e"
     },
     {
       "path": "scripts/qa-isles-optics-upload-v275.mjs",
@@ -47310,8 +47310,8 @@
     },
     {
       "path": "tests/hunt-departure-identity-v5.test.mjs",
-      "bytes": 10091,
-      "sha256": "f13d97604e32afbfb0861f94eeced0f7c746e29dd55b88202548ea11e3b3b67a"
+      "bytes": 10121,
+      "sha256": "184dbde8285dbccbea5cfb90524cce8220250864b2b0569f9646520ae2d0381e"
     },
     {
       "path": "tests/hunt-device-recovery-v276.test.mjs",
@@ -48015,8 +48015,8 @@
     },
     {
       "path": "tests/life-campaign-v5.test.mjs",
-      "bytes": 12194,
-      "sha256": "9d9dbe7eca726a20e33446dbd9ecebac7747da3b5005315aaf922993e7f9b0af"
+      "bytes": 12224,
+      "sha256": "624a6cfe40e5a6135eea799b12a2463d26f01dc85c6eec6130177a1a9d555324"
     },
     {
       "path": "tests/life-chronicle-closed-v1.test.mjs",
