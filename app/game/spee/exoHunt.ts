@@ -42,6 +42,8 @@ type BladePhase = 'startup' | 'active' | 'recovery';
 type Behaviour = 'circle' | 'tell' | 'charge' | 'recover' | 'flee' | 'lost' | 'held';
 /** action is an edge, harvest and cloak are held. Wind blows towards this bearing in radians. */
 export type ExoHuntInput = {
+  /** Share of the usual breath that the climate gives back. */
+  breath?: number;
   jd: number; action?: ExoHuntAction; harvest?: boolean; cloak?: boolean; maskOn?: boolean; wind?: number;
   /** What the hunter wears. Absent, every factor is 1. */
   gear?: GearEffects;
@@ -1074,6 +1076,8 @@ function tick(frame: Frame) {
   }
   tend(frame);
   for (const {id, damage: raw} of frame.harm ?? []) {
+    // The air of a world wears the body down: no guard, no blow, and the cloak holds.
+    if (id === 'climate') { hunt.save.health = Math.max(0, hunt.save.health - raw); continue; }
     if (now < hunt.dodgeUntil || !hunt.save.health) continue;
     // What is too heavy for the wrists is only softened; nothing turns a gas or a grip aside.
     const closed = raw >= parry.minHarm && guarded(frame);
@@ -1088,7 +1092,7 @@ function tick(frame: Frame) {
   frame.harm = undefined;
   support(frame, action);
   const s = hunt.save;
-  if (now >= hunt.restUntil) s.stamina = Math.min(hunter.stamina, s.stamina + hunter.staminaPerSecond / clock.hz);
+  if (now >= hunt.restUntil) s.stamina = Math.min(hunter.stamina, s.stamina + hunter.staminaPerSecond * (input.breath ?? 1) / clock.hz);
   if (hunt.cloaked && !pearl) {
     s.charge = Math.max(0, s.charge - mask.cloakPerSecond / clock.hz);
     hunt.rechargeAt = now + mask.rechargeDelay;

@@ -25,7 +25,9 @@ import {drillSite,surfaceOrbit,type ExoSurface,wallAt} from './exoSurface';
 import {ExoAtmosphere} from './ExoAtmosphere';
 import {groundWarmth,lensOf} from './exoVision';
 import {groundContrast} from './exoBestiary';
-import {ExoPrecipitation} from './ExoPrecipitation';
+import {ExoPrecipitation,type Grain} from './ExoPrecipitation';
+import {ExoStormVeil} from './ExoStormVeil';
+import {climateOf} from './exoClimate';
 import tuning from './data/exoSky.json';
 import {exoWeather} from './exoWeather';
 import {exoWind} from './exoHuntSession';
@@ -61,6 +63,8 @@ export class ExoView{
   private readonly scene=new T.Scene();
   private readonly air=new ExoAtmosphere();
   private readonly rain=new ExoPrecipitation();
+  private readonly grains=new ExoPrecipitation();
+  private readonly veil=new ExoStormVeil();
   private readonly camera=new T.PerspectiveCamera(63,1,.08,48000);
   private readonly size=new T.Vector2();
   private readonly ground:ExoGround;
@@ -117,7 +121,7 @@ export class ExoView{
     this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
-      this.rain.mesh,this.shadow,this.aim,this.leap.mark);
+      this.rain.mesh,this.grains.mesh,this.veil.mesh,this.shadow,this.aim,this.leap.mark);
   }
 
   private side=1;
@@ -262,7 +266,7 @@ export class ExoView{
       air.update({world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:land[2],
         weather,bearing,time:f.time,dt,coverage:1-T.MathUtils.smoothstep(h,9000,26000),lens,
         warmth:session?.thermal?groundWarmth(groundContrast(b.biome)):0,tier});
-      air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit)/(3100+h*4.8);
+      air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit+(e.underground?0:19*weather.fury))/(3100+h*4.8);
       air.uniforms.exoMist.value=masked?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
       air.floor.value=pos.y;
       const {soil}=this.ground,tint=land,frosty=weather.falling==='snow',dusty=weather.falling==='ash'||weather.falling==='sand';
@@ -366,6 +370,9 @@ export class ExoView{
       else this.grass.root.visible=false;
       this.tone.copy(air.fill.color).lerp(air.key.color,.35);
       this.rain.update(weather,yawOf,pos.y,this.tone,f.time,dt,!masked&&!(at&&at.underground)&&h<700,tier==='eco');
+      const climate=climateOf(b),blown=weather.fury>.02&&!(at&&at.underground)&&h<700;
+      this.grains.update(weather,yawOf,pos.y,this.tone,f.time,dt,blown&&!masked&&!!climate.grain,tier==='eco',(climate.grain??'dust') as Grain);
+      this.veil.update(weather,climate.tint,yawOf,pos.y,this.tone,f.time,dt,blown&&!masked);
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
       air.adopt(this.scene,shadowed);
       if(!this.warmed){this.warmed=true;renderer.compile(this.scene,c);}

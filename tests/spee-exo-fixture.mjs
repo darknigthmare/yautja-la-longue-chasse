@@ -10,6 +10,8 @@ const {outputFiles} = await build({
     export * from './exoWeather';
     export * from './exoSky';
     export * from './exoSenses';
+    export * from './exoClimate';
+    export {ExoClimateSession} from './exoClimateSession';
     export * from './exoBestiary';
     export * from './exoTrophies';
     export * from './exoHuntState';

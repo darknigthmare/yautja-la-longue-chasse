@@ -1,0 +1,11 @@
+.edge {position:absolute;inset:0;pointer-events:none;opacity:var(--hold,0);transition:opacity .8s linear;
+  background:radial-gradient(ellipse at 50% 46%,transparent 52%,color-mix(in srgb,var(--tint) 34%,transparent) 84%,color-mix(in srgb,var(--tint) 72%,transparent))}
+.edge[data-kind=cold]::after {content:"";position:absolute;inset:0;opacity:.75;
+  background:repeating-conic-gradient(from 3deg at 0 0,#f2fbff2e 0 1.1deg,transparent 1.1deg 4.7deg),repeating-conic-gradient(from 181deg at 100% 100%,#f2fbff2e 0 .9deg,transparent .9deg 5.3deg);
+  mask-image:radial-gradient(ellipse at 50% 46%,transparent 62%,#000 98%)}
+.edge[data-gone] {animation:pulse 1.4s ease-in-out infinite}
+.storm {color:#ffc48a}
+.storm[data-here] {color:#ff9a72}
+.roof {color:#9ff0dc}
+@keyframes pulse {50% {opacity:.55}}
+@media (prefers-reduced-motion:reduce) {.edge {transition:none}.edge[data-gone] {animation:none}}
