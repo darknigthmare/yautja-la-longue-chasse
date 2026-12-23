@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9879,
-  "bytes": 3688284200,
+  "bytes": 3688284246,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -1060,8 +1060,8 @@
     },
     {
       "path": "app/game/CampaignFrontEnd.tsx",
-      "bytes": 15598,
-      "sha256": "4080bc89f446b371ab253901f6e733ffdba08ad5e7b5077d047b852600477aef"
+      "bytes": 15692,
+      "sha256": "58f51b115802e5eb7538a97e6ab71a128c20f94ae71caeeccfeed15018bfa195"
     },
     {
       "path": "app/game/CampaignMainMenu.module.css",
@@ -1070,8 +1070,8 @@
     },
     {
       "path": "app/game/CampaignMainMenu.tsx",
-      "bytes": 55195,
-      "sha256": "27ae69f255184e4b6020d9450bfc2f62e4ffb3d9ba7bebaf3b4b1d09c738a1fc"
+      "bytes": 55147,
+      "sha256": "0ea786253d0b0995706922b533ba78270773c4eb0f00291e248faf6ebc1d0f6a"
     },
     {
       "path": "app/game/CampaignSignalV208.tsx",
@@ -26911,7 +26911,7 @@
     {
       "path": "next.config.ts",
       "bytes": 2134,
-      "sha256": "fe15441db1a05bca2fc07e8e557d5f5cf5524486490f00bb82b9086504a5c03f"
+      "sha256": "7c7525b928f84c58cdfc0b869a6ea5d3aeb49ccb0ebbaad4efde30522602a96b"
     },
     {
       "path": "package-lock.json",
