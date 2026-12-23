@@ -3,6 +3,8 @@
 .lens {position:absolute;inset:0;opacity:0}
 .lens:not([data-vision=bare]) {opacity:1;background:radial-gradient(ellipse at center,transparent 58%,#00050a8c 100%)}
 .edge {position:absolute;inset:0;box-shadow:inset 0 0 90px #a3141680}
+.rival {color:var(--amber)}
+.rival b {display:block;font-weight:500}
 .threat {position:absolute;left:50%;top:50%;width:0;height:0}
 .threat i {position:absolute;left:-13px;top:calc(-1*min(30vh,250px));width:26px;height:13px;background:var(--amber);clip-path:polygon(50% 0,100% 100%,50% 68%,0 100%);filter:drop-shadow(0 0 3px #000)}
 .threat[data-mode=tell] i,.threat[data-mode=charge] i {background:var(--hot);width:40px;height:20px;left:-20px}
@@ -12,6 +14,12 @@
 .meter i,.wound {height:5px;background:linear-gradient(90deg,var(--mint) var(--fill),#0a1a22b8 var(--fill));box-shadow:0 0 0 1px #00121a}
 .meter[data-low] i {background:linear-gradient(90deg,var(--hot) var(--fill),#0a1a22b8 var(--fill))}
 .meter b {font:600 13px ui-monospace,monospace;text-align:right}
+.saddle {position:absolute;left:var(--gutter);bottom:128px;display:grid;gap:6px;width:210px;padding:9px 12px;background:linear-gradient(90deg,#03131be0,#03131b8c);border-left:2px solid var(--mint)}
+.saddle>div:first-child {display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.saddle strong {font-size:16px;font-weight:600}
+.saddle .meter {grid-template-columns:54px 1fr}
+.saddle .meter span {font:inherit}
+.saddle small {color:#dcebea;font:13px/1.3 system-ui,sans-serif}
 .kits,.modes {font-size:13px;color:#dff3f0}
 .modes {display:flex;gap:12px;color:var(--mint)}
 .card {position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);width:248px;display:grid;gap:4px;padding:11px 14px;background:linear-gradient(270deg,#03131be0,#03131b8c);border-right:2px solid var(--amber)}
@@ -34,36 +42,52 @@
 .deck {position:absolute;left:50%;top:92px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .deck strong,.hud .deck small {display:block;background:#03131bd9;padding:7px 14px;font:570 15px/1.35 system-ui,sans-serif;color:#e4f4f1}
 .deck [data-tone=good] {color:var(--mint)}
-.touch {display:none}
-.keys {position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:16px;white-space:nowrap;font-size:12px;color:#e2efee}
+.ride {bottom:46px;gap:5px}
+.hud:has(~ .ride) .centre {bottom:166px}
+.hud:has(~ .ride[data-buck]) .centre {bottom:206px}
+.touch,.other {display:none}
+.keys {position:absolute;left:50%;bottom:7px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:3px 14px;width:min(1120px,calc(100vw - 40px));white-space:nowrap;font-size:12px;color:#e2efee}
 @media (max-width:1100px) {.keys {gap:9px}.card {width:220px}}
 @media (pointer:coarse),(max-width:900px) {
   .keys,.hud kbd {display:none}
   .touch {display:grid;grid-template-columns:repeat(4,56px);gap:5px;position:absolute;right:12px;bottom:max(14px,env(safe-area-inset-bottom));pointer-events:auto}
-  .hud .touch button {display:grid;gap:1px;min-height:48px;padding:3px 0;font-size:10px;line-height:1.15;justify-items:center;align-content:center;background:#07151ad9;text-shadow:none}
-  .touch i {font:normal 17px/1 system-ui,sans-serif}
+  .other {display:block;position:absolute;left:16px;bottom:118px;pointer-events:auto}
+  .other button {width:60px}
+  .hud .touch button,.hud .other button {display:grid;gap:1px;min-height:48px;padding:3px 0;font-size:10px;line-height:1.15;justify-items:center;align-content:center;background:#07151ad9;text-shadow:none}
+  .touch i,.other i {font:normal 17px/1 system-ui,sans-serif}
   .vitals {left:12px;bottom:auto;top:250px;width:150px;gap:5px}
   .meter {grid-template-columns:48px 1fr;font-size:12px}
   .meter b {display:none}
   .card {right:12px;top:250px;transform:none;width:190px;padding:8px 10px;gap:2px}
   .card strong {font-size:14px}
   .hud .card small {font-size:12px}
-  .centre {bottom:212px}
+  .centre {bottom:276px}
+  .ride {bottom:276px}
+  .hud:has(~ .ride) .centre,.hud:has(~ .ride[data-buck]) .centre {bottom:410px}
   .deck {top:206px}
   .threat i {top:-110px}
 }
-@media (max-width:600px) {.vitals {top:206px}.card {top:228px}}
+@media (pointer:coarse),(max-width:900px) {.saddle {left:12px;bottom:auto;top:336px;width:150px;padding:7px 9px;gap:4px}}
+@media (max-width:600px) {.vitals {top:206px}.card {top:228px}.saddle {top:292px}}
+@media (max-height:590px) {.saddle {top:auto;bottom:118px}}
+@media (max-height:590px) and (max-width:969px) {.saddle {top:204px;bottom:auto}}
 @media (max-width:400px) {.touch {grid-template-columns:repeat(4,49px);gap:4px}}
 @media (max-height:590px) {
   .vitals {top:auto;bottom:62px}
   .centre {bottom:74px}
+  .ride {bottom:44px}
+  .hud:has(~ .ride) .centre {bottom:160px}
   .card {top:112px;transform:none}
+  .hud .card .extra {display:none}
   .threat i {top:-23vh}
 }
 @media (max-height:590px) and (max-width:969px) {
-  .touch {grid-template-columns:repeat(4,52px)}
-  .vitals {top:112px;bottom:auto;left:12px}
+  .touch {grid-template-columns:repeat(8,45px);gap:4px}
+  .vitals {top:142px;bottom:auto;left:12px}
+  .card {top:58px;right:196px}
   .centre {bottom:132px;width:300px}
+  .ride {bottom:132px}
+  .hud:has(~ .ride) .centre {bottom:240px}
 }
 @media (prefers-reduced-motion:no-preference) {
   .threat[data-mode=tell] i {animation:warn .24s linear infinite alternate}
@@ -92,6 +116,11 @@
 .skull {width:94px;height:94px;fill:#d9c9a4;stroke:#3a2a1c;stroke-width:1.3;stroke-linejoin:round}
 .skull .socket {fill:#1a1210;stroke:none}
 .seam {fill:none;stroke-width:.9;opacity:.6}
+.hud .centre .spear {background:#03131bb8;padding:3px 10px}
+.hud .centre .spear[data-hot] {color:#ffb3a1}
+.swell {display:block;width:min(180px,46vw);height:4px;margin:2px auto;background:linear-gradient(90deg,var(--mint) var(--fill),#03131bb8 var(--fill));box-shadow:0 0 0 1px #94dacc40}
+.swell[data-full] {background:#ffd894}
+.spear b {display:inline-block;margin-left:6px;color:var(--mint)}
 .empty {max-width:46ch;color:#d0e2e0;font-size:15px}
 .book article+article {margin-top:26px}
 .book h3 {display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:570;margin:0 0 10px}

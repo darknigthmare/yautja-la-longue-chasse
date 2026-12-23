@@ -35,7 +35,7 @@
   .own {bottom:auto;top:160px;width:min(210px,52vw);padding:7px 9px}
   .keys {bottom:150px}
   .keys button {min-height:46px;min-width:96px}
-  .call {white-space:normal;width:max-content;max-width:92vw;bottom:225px}
+  .call {white-space:normal;width:max-content;max-width:92vw;bottom:262px}
 }
 @media (max-height:520px) {
   .foe {top:54px}

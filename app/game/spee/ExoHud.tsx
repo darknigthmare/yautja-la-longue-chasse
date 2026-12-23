@@ -1,15 +1,22 @@
-import type {ReactNode} from 'react';
+import type {CSSProperties,ReactNode} from 'react';
 import {ExoHuntHud} from './ExoHuntHud';
+import {GauntletPanel,TechLine,type Wrist} from './ExoTechHud';
+import type {TechKind} from './exoTech';
 import {CallLine} from './ClanCalls';
 import type {CallProgress} from './exoCalls';
 import {CampBearing,FirePanel} from './ExoCampHud';
 import {HamletBearing,WildPanel} from './ExoWildHud';
+import {BannedPanel} from './ExoBannedHud';
+import type {BannedReadout} from './exoBannedSession';
 import type {WildReadout} from './exoWildSession';
 import type {CampReadout} from './exoCampSession';
+import {MountBearing,MountPanel} from './ExoMountHud';
+import type {MountReadout} from './exoMountSession';
 import {RuinBearing,StelaPanel} from './ExoRuinHud';
 import type {RuinReadout} from './exoRuinSession';
 import type {GearReadout} from './exoGearSession';
 import type {HuntReadout} from './exoHuntSession';
+import type {LeapReadout} from './exoLeapSession';
 import type {HuntCommand} from './inputs';
 import {BOARD_RANGE,LAND_HEIGHT,DIG_LIMIT,type ExoAction} from './exoSurface';
 import {makeTerrain,rangeTo} from './exoTerrain';
@@ -17,6 +24,7 @@ import {MAX_SECTIONS,galleryFront} from './gallery';
 import {GALLERY_REACH} from './exoGalleries';
 import {BiosphereReadout} from './BiosphereReadout';
 import {exoWeather} from './exoWeather';
+import {identityOf} from './exoIdentity';
 import {starLanding} from './starflight';
 import type {SpeeState} from './simulation';
 import {expeditionHull} from './hull';
@@ -27,8 +35,8 @@ const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',lande
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
 type Fires={fire:()=>void;fireAnswer:(index:number)=>void;fireConfirm:()=>void;fireLeave:()=>void};
-type Props={wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,harvest,camp,fires,wild}:Props){
+type Props={banned?:BannedReadout|null;defy?:()=>void;wrist?:Wrist|null;gauntlet?:(kind?:TechKind|null)=>void;mount?:MountReadout|null;leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({s,act,view,pad,banned,defy,wrist,gauntlet,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap,mount:steed}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -43,17 +51,19 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
     tunnel.site.sections===MAX_SECTIONS?'Longueur maximale · Suivez les flèches cyan pour sortir':
     'B à moins de 3 m pour prolonger · Flèches cyan vers la sortie':
     'B · Ouvrir une galerie à 3 m G · Forer à 5 m';
-  const hunting=!!hunt&&onFoot&&!tunnel,reading=!!ruins?.text||!!camp?.talk,facing=!!ruins?.stela&&onFoot&&!tunnel&&!hunt?.trophy,
-    busy=reading||hunting&&(hunt.threats.length>0||!!hunt.sight||!!hunt.trophy)||hunting&&!!(wild?.snare||wild?.gather||wild?.held);
-  const vein=!facing&&!tunnel&&!hunt?.trophy&&!wild?.gather?gear?.vein:null;
+  const boards=!ship||ship.distance<=BOARD_RANGE;
+  const hunting=!!hunt&&onFoot&&!tunnel,town=wild?.city,reading=!!ruins?.text||!!camp?.talk||!!town?.notice,facing=!!ruins?.stela&&onFoot&&!tunnel&&!hunt?.trophy,
+    busy=reading||hunting&&(hunt.threats.length>0||!!hunt.sight||!!hunt.trophy||!!banned&&(banned.fights||banned.known))||hunting&&!!(wild?.snare||wild?.gather||wild?.held||wild?.titan?.near||wild?.titan?.ride||town?.inside||town?.level)||hunting&&!!(steed?.buck||steed?.wild?.near);
+  const post=hunting&&!!town?.post&&!town.post.blocked&&!hunt.trophy&&!wild?.gather;
+  const mount=hunting&&!!wild?.titan?.grab&&!boards&&!hunt.trophy&&!wild.gather&&!steed?.offer,saddled=!!(steed?.ride||steed?.buck),riding=!!wild?.titan?.ride||saddled;
+  const vein=!saddled&&!steed?.offer&&!facing&&!tunnel&&!hunt?.trophy&&!wild?.gather?gear?.vein:null;
   // A calm animal in the axis must not hide the fire at hand.
-  const outside=onFoot&&!tunnel&&!reading&&!hunt?.threats.length&&!hunt?.trophy&&!facing&&!vein&&!wild?.gather&&!!fires;
+  const outside=onFoot&&!tunnel&&!reading&&!hunt?.threats.length&&!hunt?.trophy&&!facing&&!vein&&!wild?.gather&&!town?.inside&&!!fires&&!saddled&&!steed?.offer;
   // A shelter is offered when it can be paid for, or folded where it stands.
   const tent=outside&&!hunt?.sight&&!ruins?.here&&!camp?.host&&(camp?.fold||camp?.afford)&&hunter;
   // Nobody drills next to a fire: its own gestures take the row.
   const halt=outside&&!!(camp?.host||camp?.home||camp?.fold);
-  const sky=exoWeather(b,e,f.time);
-  const boards=!ship||ship.distance<=BOARD_RANGE;
+  const sky=exoWeather(b,e,f.time),own=identityOf(b);
   const action=(a:ExoAction,key:string,name:string,active=false,disabled=false)=>
     <button className={active?base.primary:undefined} data-exo-action={a} disabled={disabled}
       onClick={event=>{act(a);event.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
@@ -64,8 +74,11 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
     <div className={base.mission+' '+css.place}>
       <div className={base.eyebrow}>{b.kind==='moon'?'Lune':'Planète'} · {phaseName[phase]}</div>
       <h2>{b.name}</h2>
-      <small>{b.environment}</small>
+      <small data-exo-signature={own.key}><b>{own.name}</b></small>
+      {!onFoot&&<small>{own.note}</small>}
       {!tunnel&&<small data-exo-weather={sky.kind}>{sky.name} · Vent {Math.round(sky.wind)} m/s</small>}
+      {leap&&<small data-exo-gravity={leap.weight.toFixed(3)}>Gravité {leap.weight.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} g</small>}
+      {hunting&&hunt.air&&<small data-exo-air>{hunt.air}</small>}
       <small className={onFoot&&!tunnel?css.coordinates:undefined}>{e.lat.toFixed(5)}° · {e.lon.toFixed(5)}°</small>
       {call&&<CallLine call={call}/>}
       <BiosphereReadout log={log}/>
@@ -82,12 +95,22 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
       </div>}
     </div>
     {!onFoot&&hunt?.notice&&<strong role="status" className={css.brief} data-tone={hunt.notice.tone}>{hunt.notice.text}</strong>}
-    {hunting&&!camp?.talk&&hunter&&hold&&<ExoHuntHud hunt={hunt} act={hunter} hold={hold}/>}
-    {wild&&hunting&&!reading&&hold&&<WildPanel wild={wild} hold={hold} quiet={!hunt.sight&&!hunt.threats.length}/>}
+    {hunting&&!camp?.talk&&hunter&&hold&&<ExoHuntHud hunt={hunt} act={hunter} hold={hold} pull={pull}/>}
+    {hunting&&hunt.tech&&!camp?.talk&&gauntlet&&<TechLine tech={hunt.tech}/>}
+    {hunting&&hunt.tech&&!camp?.talk&&gauntlet&&wrist?.open&&<GauntletPanel tech={hunt.tech} wrist={wrist} press={gauntlet}/>}
+    {wild&&hunting&&(!reading||town?.notice)&&hold&&<WildPanel wild={wild} hold={hold} consult={()=>consult?.()} quiet={!hunt.sight&&!hunt.threats.length}/>}
+    {banned&&hunting&&hold&&!reading&&<BannedPanel foe={banned} hold={hold} call={()=>defy?.()}/>}
+    {steed&&hunting&&hold&&!reading&&<MountPanel mount={steed} hold={hold} quiet={!hunt.sight&&!hunt.threats.length}/>}
+    {steed&&hunting&&!busy&&<MountBearing mount={steed}/>}
     {wild&&!tunnel&&!busy&&<HamletBearing wild={wild}/>}
     {ruins&&!tunnel&&!busy&&<RuinBearing ruins={ruins}/>}
     {camp&&!tunnel&&!busy&&<CampBearing camp={camp}/>}
     {camp&&fires&&<FirePanel camp={camp} pick={fires.fireAnswer} confirm={fires.fireConfirm} close={fires.fireLeave}/>}
+    {leap?.phase&&<div className={css.leap} data-exo-leap={leap.phase} data-exo-high={leap.high.toFixed(1)} data-ready={leap.blade||undefined}>
+      {leap.phase==='crouch'?<><i style={{'--fill':Math.round(leap.charge*100)+'%'} as CSSProperties}/>{leap.charge>=1?'Pleine détente':'Détente'}</>:
+        leap.high>1.5&&<b>{leap.high.toFixed(leap.high<10?1:0).replace('.',',')} m</b>}
+      {leap.phase==='air'&&leap.high>5&&!leap.dive&&<em>Bondir encore · Plonger</em>}
+      {leap.phase==='air'&&leap.blade&&<span>Lames prêtes</span>}</div>}
     {ruins&&stela&&<StelaPanel ruins={ruins} close={stela}/>}
     <div className={base.prompt+' '+css.notice} data-hunting={hunting||undefined}>
       {f.warning?<strong role="status">{f.warning}</strong>:onFoot?hunting?hunt.core&&!busy&&!facing?<small>E · Analyser la carotte profonde</small>:null:<small>{instruction}</small>:
@@ -96,20 +119,24 @@ export function ExoHud({s,act,view,pad,hunt,hunter,hold,ruins,stela,call,gear,ha
     </div>
     <div className={base.actions+' '+(hunting?css.hunting:'')}>
       {facing&&stela&&!reading&&<button className={base.primary} data-exo-action="read" onClick={event=>{stela();event.currentTarget.blur();}}><kbd>E</kbd>{ruins.stela!.read?'Relire la stèle':'Lire la stèle'}</button>}
-      {vein&&harvest&&<button className={base.primary} data-exo-action="harvest" aria-disabled={!vein.room||undefined} onClick={event=>{harvest();event.currentTarget.blur();}}>
+      {post&&!town!.notice&&consult&&<button className={base.primary} data-exo-action="consult" onClick={event=>{consult();event.currentTarget.blur();}}><kbd>E</kbd>Consulter la borne</button>}
+      {mount&&action('interact','E','Grimper',true)}
+      {hunting&&!hunt.trophy&&(steed?.ride?action('interact','E','Mettre pied à terre'):steed?.offer&&action('interact','E',steed.offer.type==='ride'?'Monter '+steed.offer.name:'Sauter sur son dos',true))}
+      {hunting&&hunter&&steed?.own?.here&&!saddled&&!busy&&<button data-exo-action="mount" onClick={event=>{hunter('mount');event.currentTarget.blur();}}><kbd>U</kbd>Siffler</button>}
+      {vein&&harvest&&!mount&&!(banned&&(banned.fights||banned.call||banned.gather))&&<button className={base.primary} data-exo-action="harvest" aria-disabled={!vein.room||undefined} onClick={event=>{harvest();event.currentTarget.blur();}}>
         <kbd>E</kbd>{vein.room?'Extraire · '+vein.name+' +'+vein.amount:'Paquetage plein'}</button>}
       {outside&&(camp?.host||camp?.home)&&<button className={base.primary} data-exo-action={camp.host?'talk':'rest'} onClick={event=>{fires.fire();event.currentTarget.blur();}}>
         <kbd>E</kbd>{camp.host?'S’asseoir avec '+camp.host.name:'Veiller au feu · '+camp.rest}</button>}
       {tent&&<button data-exo-action="camp" onClick={event=>{tent('camp');event.currentTarget.blur();}}><kbd>K</kbd>{camp!.fold?'Replier le camp':'Dresser le camp'}</button>}
-      {onFoot&&!busy&&(tunnel?blocked:!ruins?.here&&!halt)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,remaining>GALLERY_REACH)}
-      {onFoot&&!busy&&!blocked&&(tunnel||!ruins?.here&&!halt)&&action('bore','B',tunnel?'Prolonger':'Percer une galerie',!hunting,
+      {onFoot&&!busy&&!saddled&&(tunnel?blocked:!ruins?.here&&!halt)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,remaining>GALLERY_REACH)}
+      {onFoot&&!busy&&!saddled&&!blocked&&(tunnel||!ruins?.here&&!halt)&&action('bore','B',tunnel?'Prolonger':'Percer une galerie',!hunting,
         remaining>GALLERY_REACH||tunnel?.site.sections===MAX_SECTIONS)}
-      {!tunnel&&!vein&&!(outside&&(camp?.host||camp?.home))&&(!hunting||boards&&!hunt.trophy&&!wild?.gather)&&(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
+      {!tunnel&&!vein&&!mount&&!riding&&!(hunting&&steed?.offer)&&!post&&!(outside&&(camp?.host||camp?.home))&&(!hunting||boards&&!hunt.trophy&&!wild?.gather)&&(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
         ship?ship.distance>BOARD_RANGE:e.altitude>LAND_HEIGHT)}
       {!onFoot&&action('land','N',assist?'Pilotage libre':'Rejoindre l’orbite')}
-      <button onClick={event=>{view();event.currentTarget.blur();}}><kbd>V</kbd>{s.third?'Vue interne':'Vue arrière'}</button>
+      {!(riding&&!steed?.ride)&&<button onClick={event=>{view();event.currentTarget.blur();}}><kbd>V</kbd>{s.third?'Vue interne':'Vue arrière'}</button>}
     </div>
-    {!hunting&&<div className={base.instructions}>ZQSD · Déplacement Maj · Accélérer {!onFoot&&'Espace / C · Monter / Descendre'}</div>}
+    {!hunting&&<div className={base.instructions}>ZQSD · Déplacement Maj · Accélérer {onFoot?'Espace maintenu · Bondir':'Espace / C · Monter / Descendre'}</div>}
     {pad}
   </section>;
 }

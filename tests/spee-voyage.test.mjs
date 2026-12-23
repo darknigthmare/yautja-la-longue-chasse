@@ -133,29 +133,33 @@ test('a mid-jump save can resume, abort, steer off course or engage braking',()=
   assert.deepEqual(v.velocity,velocity);
 });
 
-test('impulse drains, brakes and coasts, normal thrust and gravity work independently',()=>{
+test('the hull holds its height, thrust follows the nose, and an empty drive falls back to cruise',()=>{
   const h={...surface,pitch:1.4,east:0,north:0,up:0};
   const v=newVoyage(h,epoch,true),free=newVoyage(h,epoch,true);
   stepVoyage(free,idle,.5,epoch);
-  assert.ok(bodyHelm(free,'earth',plus(epoch,.5)).up< -3);
+  assert.ok(Math.abs(bodyHelm(free,'earth',plus(epoch,.5)).up)<1);
   stepVoyage(v,{...idle,forward:1},.5,epoch);
   assert.ok(bodyHelm(v,'earth',plus(epoch,.5)).up>30);
-  v.charge=2;
+  v.charge=3;
   assert.ok(voyageCommand(v,'boost',plus(epoch,.5)));
-  stepVoyage(v,idle,.5,plus(epoch,.5));
+  stepVoyage(v,idle,2,plus(epoch,.5));
+  assert.equal(v.mode,'boost');
+  assert.ok(voyageInfo(v,plus(epoch,2.5)).speed>50000);
+  assert.ok(validVoyage(JSON.parse(JSON.stringify(v))));
+  stepVoyage(v,idle,1,plus(epoch,2.5));
   assert.equal(v.mode,'coast');
-  assert.equal(v.charge,0);
-  assert.ok(voyageInfo(v,plus(epoch,1)).speed>100000);
-  voyageCommand(v,'brake',plus(epoch,1));
-  stepVoyage(v,idle,3,plus(epoch,1));
-  assert.ok(voyageInfo(v,plus(epoch,4)).speed<100);
+  assert.match(v.warning,/Recharge/);
+  near(voyageInfo(v,plus(epoch,3.5)).speed,366,40);
+  voyageCommand(v,'brake',plus(epoch,3.5));
+  stepVoyage(v,idle,3,plus(epoch,3.5));
+  assert.ok(voyageInfo(v,plus(epoch,6.5)).speed<100);
   assert.ok(v.charge>0);
 });
 
 test('swept relative segment stops a 12,000 km/s flight through Deimos',()=>{
   const v=newVoyage(surface,epoch,true),centre=position('deimos',epoch);
   v.position={...centre,z:centre.z+600000};
-  v.velocity={x:0,y:0,z:-12000000};
+  v.velocity={x:0,y:0,z:-12000000};v.forward={x:0,y:0,z:-1};v.up={x:0,y:1,z:0};
   stepVoyage(v,idle,.1,epoch);
   assert.match(v.warning,/Garde/);
   assert.equal(v.reference,'deimos');
@@ -177,7 +181,7 @@ test('manual return waits until the ship leaves and re-enters local Earth range'
 test('the carrier is above the local entry floor after a high-speed lunar stop',()=>{
   const v=newVoyage(surface,epoch,false),centre=position('moon',epoch);
   v.position={...centre,z:centre.z+2000000};
-  v.velocity={x:0,y:0,z:-40000000};
+  v.velocity={x:0,y:0,z:-40000000};v.forward={x:0,y:0,z:-1};v.up={x:0,y:1,z:0};
   stepVoyage(v,idle,.1,epoch);
   assert.match(v.warning,/Garde/);
   const h=bodyHelm(v,'moon',plus(epoch,.1));

@@ -1,6 +1,10 @@
 import {galleryMove,gallerySample,galleryLength,galleryLocal,GALLERY_WIDTH,RAMP,type Gallery} from './gallery';
 import {V,add,mul,sub,norm,dot,cross,unit,clamp,seedOf,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
+import {makeRelief,octave,spatialHash} from './exoRelief';
+import {identityOf} from './exoIdentity';
+import {cityField,cityLocal,levelled,roofAt} from './exoCityPlan';
+export {spatialHash};
 
 export type ExoPoint={lat:number;lon:number};
 /** Ground kept free of plants: 16 m around a ruin, less around a halt. */
@@ -44,23 +48,6 @@ export function rotateBody(v:Vec3,b:StarNode,time:number,inverse=false){
   const x=(p:Vec3,a:number)=>V(p.x,p.y*Math.cos(a)-p.z*Math.sin(a),p.y*Math.sin(a)+p.z*Math.cos(a));
   const y=(p:Vec3,a:number)=>V(p.x*Math.cos(a)+p.z*Math.sin(a),p.y,p.z*Math.cos(a)-p.x*Math.sin(a));
   return inverse?y(x(v,-t),-w):x(y(v,w),t);
-}
-
-export function spatialHash(x:number,y:number,z:number,seed:number){
-  let h=seed^Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(z,83492791);
-  h=Math.imul(h^(h>>>16),0x7feb352d);
-  h=Math.imul(h^(h>>>15),0x846ca68b);
-  return ((h^(h>>>16))>>>0)/4294967296;
-}
-
-const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
-const smooth=(n:number)=>n*n*(3-2*n);
-function noise(x:number,y:number,z:number,seed:number,scale:number){
-  x/=scale;y/=scale;z/=scale;
-  const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);
-  const a=smooth(x-i),b=smooth(y-j),c=smooth(z-k);
-  const line=(u:number,v:number)=>mix(spatialHash(i,u,v,seed),spatialHash(i+1,u,v,seed),a);
-  return mix(mix(line(j,k),line(j+1,k),b),mix(line(j,k+1),line(j+1,k+1),b),c)-.5;
 }
 
 // A tunnel belongs to a geographic entrance, never to the transient render
@@ -125,13 +112,36 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     }
     return depth;
   }
-  function base(x:number,y:number,z:number){
-    return rugged*(noise(x,y,z,seed,7300)*940+noise(x,y,z,seed+1,720)*125+
-      noise(x,y,z,seed+2,91)*16+noise(x,y,z,seed+3,17)*1.8+noise(x,y,z,seed+4,3.8)*.21);
+  const swell=octave(seed,7300),hill=octave(seed+1,720),knoll=octave(seed+2,91),lump=octave(seed+3,17),clod=octave(seed+4,3.8);
+  const relief=makeRelief(body.biome,seed,identityOf(body));
+  // Water lies smooth: no clod shows through it.
+  const calm=(s:number)=>{const d=Math.abs(s);return d>=2?1:d<=.9?.08:.08+.92*(d-.9)/1.1;};
+  /** `far` leaves out what is smaller than a cell of the distant mesh. */
+  function raw(x:number,y:number,z:number,far=false){
+    return relief.height(x,y,z,rugged*(swell(x,y,z)*940+hill(x,y,z)*125+knoll(x,y,z)*16))+
+      (far?0:rugged*(lump(x,y,z)*1.8+clod(x,y,z)*.21)*calm(relief.stream(x,y,z)));
   }
+  const cities=cityField(body,(x,y,z)=>raw(x,y,z,true),relief.stream);
+  // An advanced people levels the ground it builds on.
+  const base=(x:number,y:number,z:number,far=false)=>levelled(cities.at(x,y,z),radius,x,y,z,()=>raw(x,y,z,far));
   const sample=(p:ExoPoint)=>{
     const {x,y,z}=mul(surfaceFrame(p).up,radius);
     return base(x,y,z)-cut(x,y,z);
+  };
+  /** What stands under the feet: the ground, or the roof built over it. */
+  const footing=(p:ExoPoint)=>{
+    if(!cities.lived)return sample(p);
+    const v=mul(surfaceFrame(p).up,radius),c=cities.at(v.x,v.y,v.z),h=base(v.x,v.y,v.z)-cut(v.x,v.y,v.z);
+    if(!c)return h;
+    const {x,z}=cityLocal(c,v);
+    return x*x+z*z<c.radius*c.radius?h+roofAt(c,x,z):h;
+  };
+  /** Is the point inside a city, or closer to its edge than the margin? */
+  const builtOver=(p:ExoPoint,margin=0)=>{const c=cityAt(p);return !!c&&c.distance<c.city.radius+margin;};
+  const cityAt=(p:ExoPoint)=>{
+    if(!cities.lived)return null;
+    const v=mul(surfaceFrame(p).up,radius),c=cities.at(v.x,v.y,v.z);
+    return c&&{city:c,...cityLocal(c,v),distance:Math.hypot(v.x-c.up.x*radius,v.y-c.up.y*radius,v.z-c.up.z*radius)};
   };
   function step(from:ExoPoint,to:ExoPoint,below=false){
     for(const g of passages){
@@ -140,12 +150,12 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
       const b=g.project(to);
       const move=galleryMove(g.local,a.x,a.z,b.x,b.z,below);
       if(!move.allowed||move.underground||move.floor!==0){
-        return {allowed:move.allowed,underground:move.underground,height:sample(to)+move.floor};
+        return {allowed:move.allowed,underground:move.underground,height:footing(to)+move.floor};
       }
     }
-    return {allowed:true,underground:false,height:sample(to)};
+    return {allowed:true,underground:false,height:footing(to)};
   }
-  return {radius,seed,base,cut,sample,passages,opening,openAt,passage,step};
+  return {radius,seed,base,wild:relief.wild,stream:relief.stream,province:relief.province,cut,sample,footing,cities,cityAt,builtOver,passages,opening,openAt,passage,step};
 }
 export type ExoTerrain=ReturnType<typeof makeTerrain>;
 export function plantSite(x:number,y:number,z:number,radius:number){

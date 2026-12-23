@@ -19,6 +19,7 @@ for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseF
   if(createHash('sha256').update(data).digest('hex')!==sha256) throw Error('Empreinte invalide · '+file);
   files[file]='data:'+media[file.split('.').pop()]+';base64,'+data.toString('base64');
 }
+files['roster.webp']='data:image/webp;base64,'+(await readFile('public/game/spee/hunters/roster.webp')).toString('base64');
 const licence=files[manifest.licenseFile];
 delete files[manifest.licenseFile];
 const notices=await Promise.all(['react','react-dom','scheduler','three'].map(

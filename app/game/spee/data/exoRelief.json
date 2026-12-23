@@ -1,0 +1,21 @@
+{
+  "wild": {"scale": 2300, "from": -0.1, "to": 0.08},
+  "peaks": {"scale": 1500, "detail": 390, "sharp": 1.7},
+  "cliffs": {"scale": 560, "edge": 0.019},
+  "gorges": {"scale": 1250, "bend": 310},
+  "strata": {"from": 0.34, "to": 0.6, "bend": 46},
+  "spires": {"cell": 170},
+  "craters": {"cell": 1100},
+  "floorLimit": 3000,
+  "climb": {"walkSlope": 1.05, "upFactor": 0.52, "downFactor": 0.8, "reachM": 1.1},
+  "biomes": {
+    "jungle":  {"peaks": 300, "strata": [15, 0.72], "cliffs": [3, 24], "gorges": [52, 0.02, 0.062], "spires": [0.16, 34, 74, 11, 19], "craters": [0, 0, 0, 0]},
+    "fungal":  {"peaks": 210, "strata": [12, 0.6], "cliffs": [3, 19], "gorges": [40, 0.022, 0.075], "spires": [0.2, 20, 46, 9, 15], "craters": [0.12, 24, 90, 170]},
+    "desert":  {"peaks": 130, "strata": [17, 0.85], "cliffs": [3, 38], "gorges": [78, 0.024, 0.055], "spires": [0.17, 26, 62, 10, 20], "craters": [0.16, 38, 120, 240]},
+    "ice":     {"peaks": 420, "strata": [19, 0.75], "cliffs": [3, 27], "gorges": [66, 0.016, 0.048], "spires": [0.1, 16, 44, 7, 13], "craters": [0.18, 34, 110, 230]},
+    "volcano": {"peaks": 380, "strata": [13, 0.7], "cliffs": [3, 26], "gorges": [58, 0.018, 0.052], "spires": [0.18, 18, 48, 7, 13], "craters": [0.42, 70, 140, 300]},
+    "ocean":   {"peaks": 230, "strata": [14, 0.75], "cliffs": [2, 30], "gorges": [44, 0.026, 0.08], "spires": [0.18, 24, 58, 9, 16], "craters": [0.06, 26, 90, 180]},
+    "swamp":   {"peaks": 120, "strata": [8, 0.5], "cliffs": [2, 16], "gorges": [30, 0.03, 0.1], "spires": [0.12, 14, 36, 8, 13], "craters": [0, 0, 0, 0]},
+    "ruins":   {"peaks": 270, "strata": [16, 0.8], "cliffs": [3, 28], "gorges": [60, 0.022, 0.058], "spires": [0.13, 20, 50, 8, 15], "craters": [0.24, 40, 110, 230]}
+  }
+}

@@ -214,7 +214,7 @@ test('the approach ring responds to a change of heading and to water above sea l
 test('camera stops before a parked wing and the cloak preserves the original articulated materials',t=>{
   const {rig,camera,frame,part}=exercise(t);
   const scout=part('planet-scout');
-  const body=scout.children[0].children[0];
+  const body=scout.getObjectByName('hide');
   const standard=body.material;
   frame(ashore());
   assert.ok(!part('planet-console').visible);
@@ -234,24 +234,27 @@ test('camera stops before a parked wing and the cloak preserves the original art
   assert.ok(camera.position.z>-4.2);
 });
 
-test('the visor lifts at the temple, reverses in motion and resumes without replaying the gesture',t=>{
+test('the mask goes from the face to the hip, reverses in motion and resumes without replaying the gesture',t=>{
   const {frame,part}=exercise(t);
   frame({...ashore(),mask:true});
   const hinge=part('planet-visor'),neck=part('planet-neck'),arm=part('shoulder1');
+  // How far the mask has left the face it was made for.
+  const away=()=>hinge.position.distanceTo(neck.position);
   const idle=arm.quaternion.clone();
-  assert.equal(hinge.rotation.x,0);
+  assert.equal(away(),0);
   frame({mask:false});
-  assert.equal(hinge.rotation.x,0);
+  assert.equal(away(),0);
   assert.ok(arm.quaternion.angleTo(idle)>.15);
   for(let i=0;i<5;i++)frame();
-  const halfOpen=hinge.rotation.x;
-  assert.ok(halfOpen>.9&&halfOpen<1.6);
+  const halfway=away();
+  assert.ok(halfway>.2&&halfway<.8,String(halfway));
   frame({mask:true});
-  assert.equal(hinge.rotation.x,halfOpen);
+  assert.ok(Math.abs(away()-halfway)<.02,'it starts back from where it was');
   for(let i=0;i<15;i++)frame();
-  assert.equal(hinge.rotation.x,0);
+  assert.equal(away(),0);
   frame({mask:false,time:150,pitch:.8});
-  assert.ok(hinge.rotation.x>2.7&&neck.rotation.x>.25);
+  for(let i=0;i<20;i++)frame();
+  assert.ok(away()>.75&&hinge.position.y<.2&&neck.rotation.x>.25,String(away()));
   assert.ok(arm.quaternion.angleTo(idle)<.05);
   assert.equal(part('planet-wrist-display').material.uniforms.enabled.value,false);
 });
@@ -277,12 +280,13 @@ test('the scan touches the wrist once, keeps both arms rigid and protects the ow
   frame({third:false,thermal:true});
   assert.equal(hands.visible,true);
   assert.equal(part('planet-scout').visible,false);
-  assert.equal(reader.children[0].geometry,part('elbow-1').children[0].geometry);
+  const lent=reader.getObjectByName('gear');
+  assert.equal(lent.geometry,part('elbow-1').getObjectByName('gear').geometry);
   const panel=reader.getObjectByName('planet-wrist-display');
   assert.equal(panel.visible,true);
   assert.equal(panel.material.uniforms.energy.value,.31);
   assert.equal(panel.material.uniforms.heat.value,true);
-  assert.equal(reader.children[0].material.uniforms.thermal.value,true);
+  assert.equal(lent.material.uniforms.thermal.value,true);
   const first=reader.matrixWorld.clone();
   frame({dt:0});
   assert.ok(reader.matrixWorld.equals(first));
@@ -364,7 +368,7 @@ test('borrowed gauntlets release the shared glass, finish and geometry exactly o
   const data={...ashore(),pitch:0,jd:2451528,dt:.05,time:1,speed:0,third:false,cloak:true,scan:true,thermal:true};
   camera.position.set(0,data.altitude+1.86,0);
   const part=name=>rig.root.getObjectByName(name);
-  const left=part('elbow-1').children[0];
+  const left=part('elbow-1').getObjectByName('gear');
   const screen=part('planet-wrist-display');
   const owned=[left.geometry,left.material,screen.material,screen.geometry,part('planet-entry-wake').material];
   rig.update(data,sun,camera);

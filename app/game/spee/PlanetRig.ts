@@ -161,9 +161,10 @@ function walkingRig(scout:T.Group) {
     normal:new T.Vector3(),
   }));
   const inverse=new T.Quaternion(),footRotation=new T.Quaternion(),direction=new T.Quaternion();
-  const upper=.45,lower=.44,sole=.075;
+  const size=scout.scale;
   const axis=new T.Vector3(),along=new T.Vector3(),lateral=new T.Vector3();
   return (ground:ContactPlane,heading:number,phase:number,distance:number,course:number,board?:ReturnType<typeof boardingSurface>)=>{
+    const k=size.x,upper=.45*k,lower=.44*k,sole=.075*k;
     direction.setFromAxisAngle(UP,heading);
     axis.set(0,0,1).applyQuaternion(direction).applyQuaternion(scout.quaternion);
     lateral.set(axis.z,0,-axis.x);
@@ -179,7 +180,7 @@ function walkingRig(scout:T.Group) {
         const stride=side*cos(phase)>0?smoothstep(u,0,1):u;
         // Toe-off opens a gap before the leg starts to sweep forward.
         const y=target.y+.02*Math.max(0,side*cos(phase));
-        target.copy(scout.position).addScaledVector(lateral,side*.16).addScaledVector(along,distance*(2*stride-1));
+        target.copy(scout.position).addScaledVector(lateral,side*.16*k).addScaledVector(along,distance*(2*stride-1));
         target.y=y;
       }
       const {x,z}=target;
@@ -190,7 +191,7 @@ function walkingRig(scout:T.Group) {
       const reach=Math.sqrt(Math.max(0,(upper+lower)**2-(x-origin.x)**2-(z-origin.z)**2));
       pelvis=Math.min(pelvis,target.y+reach-origin.y);
     }
-    body.position.y+=pelvis;
+    body.position.y+=pelvis/k;
     body.getWorldQuaternion(inverse).invert();
     for(const {hip,knee,boot,origin,target,normal} of legs){
       origin.y+=pelvis;
@@ -280,16 +281,16 @@ export class PlanetActors {
   readonly root=new T.Group();
   readonly ship:T.Group;
   readonly eye:ReturnType<typeof pilotEye>;
-  private readonly observer=new PlanetScout();
-  private readonly scout=this.observer.scout;
+  private readonly observer:PlanetScout;
+  private readonly scout:T.Group;
   private readonly wake=new EntryWake();
-  private readonly plantFeet=walkingRig(this.scout);
+  private readonly plantFeet:ReturnType<typeof walkingRig>;
   private readonly struts:ReturnType<typeof strutDrive>;
   private readonly ramp:T.Object3D;
   private readonly seat:PilotSeat;
   private readonly winch:RescueWinch;
   private readonly shipVision:PlanetOptics;
-  private readonly hunterVision=new PlanetOptics(this.scout,true,this.observer.view);
+  private readonly hunterVision:PlanetOptics;
   private readonly instruments:PlanetConsole;
   private readonly contact=footShadow();
   private readonly attitude=new FlightPose();
@@ -314,7 +315,10 @@ export class PlanetActors {
   private cloak=0;
   private bank=0;
 
-  constructor(private readonly spec:FlagshipHullSpec=CLASSIC_HULL) {
+  constructor(private readonly spec:FlagshipHullSpec=CLASSIC_HULL,hunter?:string) {
+    this.observer=new PlanetScout(hunter);this.scout=this.observer.scout;
+    this.plantFeet=walkingRig(this.scout);
+    this.hunterVision=new PlanetOptics(this.scout,true,this.observer.view);
     this.bounds=cameraBounds(spec);
     this.ship=createShip(true,spec);
     this.eye=pilotEye(spec);
@@ -474,6 +478,9 @@ export class PlanetActors {
     return hover;
   }
 
+  /** Another hunter walks out of the same ship. */
+  wear(id?:string){this.hunterVision.swap(()=>this.observer.wear(id));}
+
   update(f:ShuttleFrame,sun:T.Vector3,camera:T.PerspectiveCamera) {
     const {ship,attitude}=this;
     const prev=this.previous;
@@ -594,12 +601,10 @@ export class PlanetActors {
     this.shipVision.dispose();
     this.hunterVision.dispose();
     this.observer.view.clear();
-    this.root.traverse(object=>{
-      if(object instanceof T.Mesh){
-        object.geometry.dispose();
-        object.material.dispose();
-      }
-    });
+    // One finish covers many pieces of a body: each is released once.
+    const owned=new Set<T.BufferGeometry|T.Material>();
+    this.root.traverse(object=>{if(object instanceof T.Mesh)owned.add(object.geometry).add(object.material);});
+    for(const item of owned)item.dispose();
     this.root.clear();
   }
 }

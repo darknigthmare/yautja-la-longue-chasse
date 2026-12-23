@@ -1,6 +1,7 @@
 import type {SpaceLog} from './space';
 import {STAR_SYSTEMS,starSystem,type StarNode} from './starCatalog';
-import {starInfo} from './starflight';
+import {starInfo,starScene} from './starflight';
+import {driveTuning} from './spaceDrive';
 import {frontierOwner,isFrontier} from './frontier';
 import {BODY} from './solar';
 
@@ -8,11 +9,13 @@ export type StarCharts={
   observations:Record<string,number>;
   completed:string[];
   recent?:string[];
+  /** Bodies named by the ship's scanner, without a close record. */
+  sighted?:string[];
   departure?:{jd:number;local:boolean;reference:string};
   contract?:{system:string;station:string;object:string;sampled:boolean};
 };
 const objects=new Map(STAR_SYSTEMS.flatMap(s=>s.bodies.map(b=>[b.id,b] as const)));
-export const RECENT_SYSTEM_LIMIT=8, FRONTIER_LOG_LIMIT=64;
+export const RECENT_SYSTEM_LIMIT=8, FRONTIER_LOG_LIMIT=64, SIGHT_LIMIT=256;
 export function chartObject(id:string){
   const owner=frontierOwner(id);
   return owner?starSystem(owner)?.bodies.find(b=>b.id===id):objects.get(id);
@@ -30,9 +33,11 @@ function oldest(ids:string[],protectedId?:string){
 export function validCharts(value:unknown):value is StarCharts{
   if(!value||typeof value!=='object'||Array.isArray(value))return false;
   const c=value as StarCharts;
-  if(Object.keys(c).some(k=>!['observations','completed','contract','departure','recent'].includes(k))
+  if(Object.keys(c).some(k=>!['observations','completed','contract','departure','recent','sighted'].includes(k))
     ||c.recent!==undefined&&(!Array.isArray(c.recent)||c.recent.length>RECENT_SYSTEM_LIMIT||
       !c.recent.every(isFrontier)||new Set(c.recent).size!==c.recent.length)
+    ||c.sighted!==undefined&&(!Array.isArray(c.sighted)||c.sighted.length>objects.size+SIGHT_LIMIT||
+      new Set(c.sighted).size!==c.sighted.length||!c.sighted.every(id=>chartObject(id)))
     ||!c.observations||typeof c.observations!=='object'||Array.isArray(c.observations)
     ||Object.keys(c.observations).length>objects.size+FRONTIER_LOG_LIMIT||oldest(Object.keys(c.observations))
     ||!Object.entries(c.observations).every(([id,jd])=>Number.isFinite(jd)&&jd>0&&jd<1e8&&chartObject(id))
@@ -47,6 +52,33 @@ export function validCharts(value:unknown):value is StarCharts{
   return !!s&&Object.keys(t).length===4&&typeof t.sampled==='boolean'&&station(t.station)&&!station(t.object)
     &&!c.completed.includes(t.station)&&s.bodies.some(b=>b.id===t.station)&&s.bodies.some(b=>b.id===t.object)
     &&(!t.sampled||Object.hasOwn(c.observations,t.object));
+}
+/** A port broadcasts its name. Any other body keeps it until a scan, a record or a visit. */
+export function identified(log:SpaceLog,id:string){
+  const c=log.charts;
+  return !!c&&(Object.hasOwn(c.observations,id)||!!c.sighted?.includes(id))||log.interstellar?.anchor===id||station(id);
+}
+export function sightBody(log:SpaceLog,id:string){
+  if(!log.charts||identified(log,id)&&log.interstellar?.anchor!==id||log.charts.sighted?.includes(id)||station(id)||!chartObject(id))return false;
+  const list=log.charts.sighted=[...(log.charts.sighted??[]),id],far=list.filter(frontierOwner);
+  if(far.length>SIGHT_LIMIT)list.splice(list.indexOf(far[0]),1);
+  return true;
+}
+/** The wide scan: names every body the wave reaches. Returns how many were unknown, or null when it could not start. */
+export function sweepSystem(log:SpaceLog):number|null{
+  const f=log.interstellar;
+  if(!f||f.mode==='docked'||f.mode==='transit'||f.mode==='jump')return null;
+  if(f.charge<driveTuning.scan.cost){f.warning='Balayage · '+driveTuning.scan.cost+' unités nécessaires';return null;}
+  f.charge-=driveTuning.scan.cost;
+  log.charts??={observations:{},completed:[]};
+  const {system,relative}=starScene(f);
+  let found=0;
+  for(const b of system.bodies){
+    const p=relative(b.id);
+    if(Math.hypot(p.x-f.position.x,p.y-f.position.y,p.z-f.position.z)<=driveTuning.scan.rangeM&&sightBody(log,b.id))found++;
+  }
+  f.warning=found?'Balayage · '+found+(found>1?' astres identifiés':' astre identifié'):'Balayage · Rien de nouveau';
+  return found;
 }
 export const surveyRange=(node:StarNode)=>node.kind==='station'?150000:Math.max(node.radius*3,5000000);
 export function stationJob(log:SpaceLog){

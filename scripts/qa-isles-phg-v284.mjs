@@ -392,8 +392,11 @@ async function crossbolt({page,wait,key,snapshot,capture,check,observe,report}){
     return{evidence:()=>trace,stop:()=>{stopped=true;cancelAnimationFrame(frame);}};
   });
   try{
-    await key("Backslash");await wait(()=>window.__islesV1.face().cue==="roar"&&window.__islesV1.face().audioAge!==null);
-    const voice=await snapshot();await key("o");await wait(()=>!window.__islesV1.mask());
+    // The removal key follows the first sounding frame at once: on a renderer near one frame per second,
+    // one more round trip lets this two-second recording end before the removal is even asked for.
+    await key("Backslash");
+    const sounding=await wait(()=>{const face=window.__islesV1.face();return face.cue==="roar"&&face.audioAge!==null?face:null;});
+    await key("o");const voice={face:await sounding.jsonValue()};await sounding.dispose();await wait(()=>!window.__islesV1.mask());
     const unmasked=await snapshot();
     await page.waitForFunction(observer=>observer.evidence().some(row=>!row.mask),voiceObserver,{timeout:45000,polling:50});
     const rows=await voiceObserver.evaluate(observer=>observer.evidence());report.vocalTraceV285=rows;

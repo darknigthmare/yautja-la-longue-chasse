@@ -1,0 +1,21 @@
+{
+  "looks": ["exile", "berserker", "falconer", "tracker", "scythes", "brother", "fugitive", "castle"],
+  "faithless": 0.3,
+  "ranks": [
+    {"hp": 240, "speed": 6.4, "damage": 17, "blows": 1, "tell": 24, "gap": 18, "recover": 42, "bolt": 24, "shots": 1},
+    {"hp": 320, "speed": 6.8, "damage": 20, "blows": 2, "tell": 22, "gap": 17, "recover": 40, "bolt": 27, "shots": 2},
+    {"hp": 400, "speed": 7.2, "damage": 22, "blows": 3, "tell": 20, "gap": 16, "recover": 38, "bolt": 30, "shots": 2}
+  ],
+  "wrecked": 0.8,
+  "meet": {"firstS": 45, "againS": 240, "signS": 7, "farM": 62, "leaveM": 260, "shipM": 28, "tries": 16},
+  "shadow": {"nearM": 26, "farM": 54, "ticks": [150, 260], "speed": 4.2, "slipM": 15, "patience": 4},
+  "aim": {"tell": 62, "lock": 9, "mps": 92, "rangeM": 90, "missM": 1.25, "shown": 60},
+  "melee": {"apartM": 1.7, "circleM": 5.2, "circleTicks": [36, 80], "startM": 6.4, "reachM": 2.7, "lungeMps": 12.5, "strike": 11, "arcDeg": 60, "body": 0.6},
+  "guard": {"factor": 0.12, "halfArcDeg": 65, "breaks": 40, "reel": 44, "answer": 13},
+  "wounds": {"back": 1.35, "open": 1.2, "stunned": 60},
+  "care": {"at": 0.45, "gain": 0.14, "ticks": 90},
+  "duel": {"rangeM": 45, "halfArcDeg": 42, "floor": 0.6, "swearTicks": 70, "breakAt": 0.35},
+  "end": {"countTicks": 480, "tearTicks": 64, "takeTicks": 44, "handM": 3, "reachM": 46, "damage": 130},
+  "assistDeg": 5, "veiledAssistDeg": 2,
+  "reward": {"kits": 1, "charge": 45}
+}

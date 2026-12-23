@@ -152,22 +152,22 @@ function Atlas({f,game}:View) {
   </>;
 }
 
-function Pad({game,flight}:{game:Expedition;flight:boolean}) {
+function Pad({game,flight,leap,space}:{game:Expedition;flight:boolean;leap?:string;space?:boolean}) {
   const hold=(key:string,name:string,label:string)=><button aria-label={name}
     onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);game.inputs.hold(key,true);}}
     onPointerUp={()=>game.inputs.hold(key,false)} onLostPointerCapture={()=>game.inputs.hold(key,false)}
     onPointerCancel={()=>game.inputs.hold(key,false)}>{label}</button>;
   return <div className={css.pad}>
     {hold('KeyW','Avancer','▲')}{hold('KeyA','Gauche','◂')}{hold('KeyS','Reculer','▼')}{hold('KeyD','Droite','▸')}
-    {flight?<>{hold('Space','Monter','＋')}{hold('KeyC','Descendre','−')}</>:hold('ShiftLeft','Courir','⇈')}
+    {space?<>{hold('ShiftLeft','Accélérer','⇈')}{hold('PageUp','Monter','＋')}{hold('PageDown','Descendre','−')}</>:flight?<>{hold('Space','Monter','＋')}{hold('KeyC','Descendre','−')}</>:<>{hold('ShiftLeft','Courir','⇈')}{leap&&hold(leap,'Bondir','⤒')}</>}
   </div>;
 }
 
 function Hud({f,game}:View) {
   const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
   if(p==='space'&&f.s.space?.interior)return <StationInteriorHud log={f.s.space} onAction={a=>game.station(a)} pad={<Pad game={game} flight={false}/>}/>;
-  if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} call={f.call} ruins={f.ruins} stela={()=>game.stela()} gear={f.gear} camp={f.camp} wild={f.wild} fires={game} harvest={()=>game.harvest()} hunt={f.hunt} hunter={a=>game.hunter(a)} hold={down=>game.inputs.hold('KeyE',down)} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot}/>}/>;
-  if(p==='space')return <SpaceHud f={f} game={game} pad={<Pad game={game} flight/>}/>;
+  if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} call={f.call} ruins={f.ruins} stela={()=>game.stela()} gear={f.gear} camp={f.camp} wild={f.wild} mount={f.mount} banned={f.banned} defy={game.defy} fires={game} harvest={()=>game.harvest()} consult={()=>game.consult()} hunt={f.hunt} wrist={f.wrist} gauntlet={game.gauntlet} hunter={a=>game.hunter(a)} hold={down=>game.inputs.hold('KeyE',down)} pull={(key,down)=>game.inputs.hold(key,down)} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot} leap={f.hunt?'KeyN':'Space'}/>} leap={f.leap}/>;
+  if(p==='space')return <SpaceHud f={f} game={game} pad={<Pad game={game} flight space={!f.s.space?.berth&&!f.duel?.fight}/>}/>;
   if(f.crossing) return <Transit game={game} f={f}/>;
   const crossing=!!f.bridge&&foot;
   const regional=s.siteId==='riviera', field=regional&&(foot||flying||p==='landed');
@@ -319,7 +319,7 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
         <summary>Commandes et objectif</summary>
         <p>La Terre est protégée. Sur les autres mondes solides du système solaire, N creuse à pied et J perce une galerie. Le panneau de forage permet de provoquer un éboulement. Sur les mondes extérieurs, B perce ou prolonge le passage.</p>
         <p>En orbite d’une planète solide distante, N permet de descendre. E te fait passer de la navette au sol. À pied, G creuse. De retour en vol, N permet de reprendre de l’altitude. À quai, I ouvre le sas de la station et H te ramène à la cabine.</p>
-        <p>À pied sur un monde lointain, tu chasses. F frappe aux lames, R tire au plasma, Espace esquive. X analyse la bête visée et révèle son point faible, C lève le voile, T passe en vision thermique, H soigne à l’arrêt. Près d’un corps, maintiens E pour prélever le trophée. L ouvre le mur des trophées et les espèces. À la manette : gâchettes pour les armes, X pour esquiver, B pour analyser, LB pour le voile, RB pour la thermique, A maintenu pour le trophée.</p>
+        <p>À pied sur un monde lointain, tu chasses. F frappe aux lames, R tire au plasma, 6 lance ou tire votre seconde arme à distance (maintenus, certains tirs se chargent), Espace esquive. X analyse la bête visée et révèle son point faible, C lève le voile, T passe en vision thermique, H soigne à l’arrêt. Près d’un corps, maintiens E pour prélever le trophée. L ouvre le mur des trophées et les espèces. À la manette : gâchettes pour les armes, X pour esquiver, B pour analyser, LB pour le voile, RB pour la thermique, A maintenu pour le trophée.</p>
         <p>Y ouvre le Registre sur Terre ou la carte de la galaxie en vol spatial. Depuis l’orbite terrestre, Galaxie permet aussi de viser un site du Registre. Dans un autre système, E prend le quai, J engage le saut local, L relève la cible et K rejoint le Soleil.</p>
         <p>Pour rejoindre la baie depuis la navette, approche à moins de 3 km et presse U. R oriente le nez, X freine. Pilote jusqu’à 3,25 m du berceau. H lance le retour guidé.</p>
         <p>En vol libre, P ouvre la carte de la Terre. Sélectionne un point ou saisis ses coordonnées. F accélère le temps, X freine, R reprend le guidage et V change de vue. Depuis le vaisseau-mère, E rejoint le hangar. En navette, E lance la descente et H ramène au sas.</p>
@@ -400,7 +400,7 @@ export default function SpeeMode({onExit,selectedShipId}:{onExit:()=>void;select
       <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>
       {error&&<p role="alert">{error} Le mode 3D nécessite WebGL 2.</p>}
       <button onClick={onExit}>Retour au menu</button>
-    </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.huntBook?<ExoHuntBook save={f.huntBook} ruins={f.ruinBook} duels={f.duelBook} gear={f.gearBook} equip={a=>game.equip(a)} calls={f.callBook} wild={f.wildBook} aboard={f.s.phase==='hangar'} answer={a=>game.answer(a)} here={exoWorldOf(f.s.space)} onClose={()=>game.huntBook()}/>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<><PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>{!f.planet.chart&&<FieldSignal f={f}/>}</>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
+    </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.huntBook?<ExoHuntBook save={f.huntBook} ruins={f.ruinBook} duels={f.duelBook} banned={f.bannedBook} gear={f.gearBook} arms={f.armsBook} arm={(slot,id)=>game.arm(slot,id)} kin={f.kinBook} wear={id=>game.wear(id)} equip={a=>game.equip(a)} calls={f.callBook} wild={f.wildBook} rivals={f.rivalBook} titans={f.titanBook} mounts={f.mountBook} stable={a=>game.stable(a)} cities={f.cityBook} aboard={f.s.phase==='hangar'} answer={a=>game.answer(a)} here={exoWorldOf(f.s.space)} onClose={()=>game.huntBook()}/>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<><PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>{!f.planet.chart&&<FieldSignal f={f}/>}</>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
       {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
       <header className={css.header}>
         <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>

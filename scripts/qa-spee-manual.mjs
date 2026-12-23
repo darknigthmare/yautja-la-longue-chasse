@@ -52,9 +52,9 @@ try{
   assert.equal(await root.getAttribute('data-space-order'),'manual');
   assert.equal(await root.getAttribute('data-camera'),'chase');
   await capture('02-Pilotage');
-  await key('f');await page.keyboard.down('c');
+  await key('f');await page.keyboard.down('PageDown');
   try{await phase('planet');}
-  finally{await page.keyboard.up('c');}
+  finally{await page.keyboard.up('PageDown');}
   const atmosphere=page.locator('[data-planet-phase="flight"]');
   assert.equal(await atmosphere.getAttribute('data-planet-manual'),'true');
   assert.equal(await atmosphere.getAttribute('data-planet-assist'),'off');

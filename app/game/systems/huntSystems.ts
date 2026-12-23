@@ -1,4 +1,6 @@
 import type { MissionId, WeaponId } from "../types";
+import type { ExpansionBossSignatureFactsV1, ExpansionBossSignatureFrameV1, ExpansionBossSignatureStateV1,
+  ExpansionBossSignatureStepperV1 } from "./expansionBossSignaturesV1";
 import type {
   SurfaceMaterial,
   TrackSurface,
@@ -562,6 +564,8 @@ export interface BossMechanicInput {
   disabledConsoleId: string | null;
   activeSupportCount: number;
   heardAudioDecoys?: readonly HeardBossAudioDecoy[];
+  /** Behaviours of bosses 4 to 8, injected by the host. Absent: the boss keeps its base loop. */
+  signature?: { readonly step: ExpansionBossSignatureStepperV1; readonly facts: ExpansionBossSignatureFactsV1 };
 }
 
 interface HeardBossAudioDecoy extends WorldPoint {
@@ -709,6 +713,8 @@ export interface ExpansionBossState extends BossCommonState {
   >;
   /** Additive checkpoint field: absent in saves made before the adaptive field. */
   guardianAdaptation?: GuardianAdaptationState;
+  /** Additive checkpoint field: memory of the boss's own behaviours. */
+  signature?: ExpansionBossSignatureStateV1;
   /** Simulation time in the disintegrating arena. Legacy checkpoints omit it. */
   guardianArenaSeconds?: number;
 }
@@ -781,6 +787,8 @@ export interface BossMechanicStep {
   state: BossMechanicState;
   decision: BossDecision;
   effects: readonly BossEffect[];
+  /** Zones, contacts and body placement of this step, when a signature is injected. */
+  signature?: ExpansionBossSignatureFrameV1;
 }
 
 const EPSILON = 0.000_001;
@@ -2400,6 +2408,14 @@ function stepExpansionBoss(
     });
   }
 
+  const guardianWarning = (guardianStep?.state.warningSeconds ?? 0) > 0;
+  const signatureStep = input.signature?.step(previous.signature, {
+    ...input.signature.facts,
+    busy: input.signature.facts.busy || guardianWarning,
+    missionId: previous.missionId, deltaSeconds: delta, phaseIndex, enteredPhase, attackId, pursuingDecoy,
+  });
+  const signatureBusy = signatureStep?.frame.takesAttack === true;
+
   const state: ExpansionBossState = {
     ...previous,
     ...phaseState,
@@ -2408,17 +2424,18 @@ function stepExpansionBoss(
     attackCooldownSeconds,
     sequence,
     ...(guardianStep ? { guardianAdaptation: guardianStep.state } : {}),
+    ...(signatureStep ? { signature: signatureStep.state } : {}),
   };
-  const guardianWarning = (guardianStep?.state.warningSeconds ?? 0) > 0;
   const latePhase = input.healthRatio <= 0.25;
   return {
     state,
     effects,
+    ...(signatureStep ? { signature: signatureStep.frame } : {}),
     decision: {
       phaseId,
-      attackId: guardianWarning ? null : attackId,
+      attackId: guardianWarning || signatureBusy ? null : attackId,
       movement:
-        guardianWarning ? "hold" : input.distanceToPlayer < 105
+        guardianWarning || signatureBusy ? "hold" : input.distanceToPlayer < 105
           ? "retreat"
           : input.lineOfSight
             ? latePhase
@@ -2485,6 +2502,7 @@ export function stepBossMechanics(
     : stepExpansionBoss(previous, input, Boolean(target));
   if (!decoy.state) return step;
   return {
+    ...step,
     state: { ...step.state, audioDecoy: decoy.state },
     decision: target
       ? { ...step.decision, decoyTarget: target, movement: "approach" }

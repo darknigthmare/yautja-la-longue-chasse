@@ -7,7 +7,8 @@ import {generateFrontier,isFrontier} from './frontier';
 // The game registry owns identities. Its chart coordinates never become SI
 // distances. The synthetic dynamics below have an explicit, versioned origin.
 export const STAR_MODEL='spee-orbits-1';
-const G=6.67430e-11,turn=Math.PI*2;
+export const G=6.67430e-11;
+const turn=Math.PI*2;
 export const V=(x=0,y=0,z=0):Vec3=>({x,y,z});
 export const add=(a:Vec3,b:Vec3,k=1)=>V(a.x+k*b.x,a.y+k*b.y,a.z+k*b.z);
 export const sub=(a:Vec3,b:Vec3)=>add(a,b,-1);

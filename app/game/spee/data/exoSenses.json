@@ -1,0 +1,11 @@
+{
+  "sight": {"fogFrom": 0.4, "fog": 0.75, "grit": 0.45, "fall": 0.12, "least": 0.42},
+  "sound": {"rain": 0.5, "other": 0.2, "windFrom": 9, "wind": 0.025, "least": 0.4},
+  "scent": {"rain": 0.6, "snow": 0.35, "other": 0.15, "least": 0.35},
+  "marks": {"rain": 0.65, "snow": 0.6, "other": 0.45, "least": 0.3},
+  "noteBelow": 0.8,
+  "decoy": {
+    "charge": 14, "throwM": 24, "lifeTicks": 560, "cooldownTicks": 960, "hearM": 72,
+    "stalkMps": 5.2, "crushM": 1.7, "crushTicks": 100, "herdM": 34, "herdMps": 2.6
+  }
+}

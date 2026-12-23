@@ -10,6 +10,7 @@ import { Cockpit } from './Cockpit';
 import { Hangar, hangarBlocked } from './Hangar';
 import { TrophyWall } from './TrophyWall';
 import { atTrophyWall, type ExoTake } from './exoTrophies';
+import {become} from './yautjaHunter';
 import { animateHunter, createShip, createHunter, FlightPose, landingConfiguration, setShipFlying, showSamples } from './models';
 import { Deployment, type DeploymentFrame } from './Deployment';
 import { Terrain } from './Terrain';
@@ -41,6 +42,8 @@ export class World {
   private camera=new T.PerspectiveCamera(64,1,.04,1400);
   private scene=new T.Scene();
   private hunter?:T.Group;
+  /** The hunter that the player has chosen, for every view. */
+  hunterId?:string;
   private suited?:T.Group;
   private wall?:TrophyWall;
   readonly still=window.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false};
@@ -145,7 +148,8 @@ export class World {
   }
 
   private scout(s:SpeeState,moving:boolean) {
-    const actor=this.eva?(this.suited??=createHunter(true)):(this.hunter??=createHunter());
+    const actor=this.eva?(this.suited??=createHunter(true)):(this.hunter??=createHunter(false,this.hunterId));
+    if(!this.eva)become(actor,this.hunterId);
     if (!actor.parent) this.scene.add(actor);
     if(this.eva) showSamples(actor,s.samples);
     actor.visible=true;

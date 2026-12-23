@@ -2,7 +2,7 @@ import * as T from 'three';
 import type { SpeeState } from './simulation';
 import { type Helm, speed } from './space';
 import { Panels } from './models';
-import { AU } from './solar';
+
 
 type FlightDial={speed:number;range:number;charge:number};
 export function spacePanel(spec?:import('../systems/flagshipHulls').FlagshipHullSpec){
@@ -41,14 +41,14 @@ export function spacePanel(spec?:import('../systems/flagshipHulls').FlagshipHull
     };
     if(flight){
       const large=flight.range>=1e9;
-      group(33,large?'DISTANCE · UA':'DISTANCE · KM',(flight.range/(large?AU:1000)).toFixed(large?3:0));
+      group(33,large?'DISTANCE · MKS':'DISTANCE · KS',(flight.range/(large?1e9:1000)).toFixed(large?1:0));
       group(394,'CHARGE',Math.round(flight.charge)+' %');
-      const fast=flight.speed>299792458;
-      group(690,fast?'VITESSE · C':'VITESSE · KM/S',(flight.speed/(fast?299792458:1000)).toFixed(fast?1:0));
+      const fast=flight.speed>=1e9,slow=flight.speed<9999.5;
+      group(690,fast?'VITESSE · MKS/S':slow?'VITESSE · U/S':'VITESSE · KS/S',(flight.speed/(fast?1e9:slow?1:1000)).toFixed(fast?1:0));
     }else{
-      group(33,'ALTITUDE · KM',(h.altitude/1000).toFixed(1));
+      group(33,'ALTITUDE · KS',(h.altitude/1000).toFixed(1));
       group(394,'CAP',String(heading).padStart(3,'0')+'°');
-      group(690,'VITESSE · M/S',String(Math.round(speed(h))));
+      group(690,'VITESSE · U/S',String(Math.round(speed(h))));
     }
     for(let i=0;i<48;i++){
       const tones=shuttle?spec?.cockpit.displays:undefined;

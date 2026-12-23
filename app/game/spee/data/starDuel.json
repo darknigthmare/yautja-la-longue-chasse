@@ -3,6 +3,10 @@
   "names": ["Croc-Cendré", "Sans-Visage", "Main-Froide", "Rit-Seul", "Double-Ombre", "Brise-Serment", "Lame-Creuse", "Œil-Terni", "Sang-Tiède", "Mange-Trophée", "Dos-Tourné", "Dernier-Souffle"],
   "pilot": {"shield": 100, "hull": 100, "regen": 7, "regenDelay": 4, "speed": 1100, "settle": 0.55, "carrierHarm": 0.45, "radius": 30, "carrierRadius": 170, "lossCharge": 20},
   "gun": {"speed": 1900, "cooldown": 0.24, "life": 1.1, "damage": 10, "heat": 13, "cool": 24, "resume": 45, "assistDeg": 5, "radius": 42},
+  "harpoon": {"speed": 1300, "cooldown": 6, "life": 1.3, "damage": 24, "extra": 8, "hold": 3.5, "drag": 0.35, "foeSpeed": 760, "foeDamage": 8, "foeHold": 2.6, "pull": 260, "free": 2},
+  "net": {"speed": 620, "cooldown": 9, "life": 2, "damage": 4, "extra": 60, "hold": 2.4, "foeSpeed": 520, "foeDamage": 4, "foeHold": 1.6, "drift": 0.5},
+  "ships": ["conque", "carene", "reserve", "argent", "harponneur", "ecu"],
+  "armedShip": "harponneur",
   "sweep": {"reveal": 6, "cooldown": 9, "rangeM": 3000},
   "ranks": [
     {"hull": 230, "orbitM": 480, "speed": 150, "stalk": [2.6, 3.8], "tell": 1.15, "shots": 3, "gap": 0.24, "damage": 13, "recover": 2.8, "salvage": {"metal": 2, "crystal": 1, "resin": 0}},

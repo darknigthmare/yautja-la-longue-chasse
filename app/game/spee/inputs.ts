@@ -4,13 +4,14 @@ import {
 } from '../systems/gamepadActionsV1';
 import type { Action, Controls } from './simulation';
 
-type Mode = 'photo' | 'walk' | 'hunt' | 'flight' | 'orbit' | 'paused' | 'transit';
+/** 'space' is free flight between worlds: the great drive and the scanner take the keys that lift a craft in air. */
+type Mode = 'photo' | 'walk' | 'hunt' | 'flight' | 'space' | 'orbit' | 'paused' | 'transit';
 /** On foot on a distant world only. Everywhere else the keys keep their meaning. */
-export type HuntCommand = 'blade' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp';
-type Command = Exclude<Action,'dock'> | 'pause' | HuntCommand;
-const huntCommands: readonly string[] = ['blade', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp'];
+export type HuntCommand = 'blade' | 'heavy' | 'lance' | 'parry' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp' | 'decoy' | 'leap' | 'trap' | 'sensor' | 'launch' | 'mount' | 'gauntlet' | 'again' | 'hands' | 'second:main' | 'second:caster' | 'second:ranged';
+type Command = Exclude<Action,'dock'> | 'pause' | 'sweep' | HuntCommand;
+const huntCommands: readonly string[] = ['blade', 'heavy', 'lance', 'parry', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp', 'decoy', 'leap', 'trap', 'sensor', 'launch', 'mount', 'gauntlet', 'again', 'hands', 'second:main', 'second:caster', 'second:ranged'];
 export const isHuntCommand = (action: string): action is HuntCommand => huntCommands.includes(action);
-const buttons: Record<Exclude<Command,'field' | HuntCommand>, number> = {
+const buttons: Record<Exclude<Command,'field' | 'sweep' | HuntCommand>, number> = {
   pause: pad.START, back: pad.B, interact: pad.A, jump: pad.X, view: pad.Y,
   tracker:pad.BACK, cloak: pad.LB, thermal: pad.RB, turn: pad.RS, mask: pad.UP, guide: pad.RIGHT, fast: pad.DOWN, recall: pad.LEFT,
 };
@@ -19,17 +20,19 @@ const shortcuts: Partial<Record<string, Command>> = {
   Space: 'jump', KeyV: 'view', KeyB: 'turn', KeyM: 'mask', Semicolon: 'mask',
   KeyN: 'field', KeyP: 'tracker', KeyH: 'recall', KeyT: 'thermal', KeyG: 'cloak',
 };
+const spaceShortcuts: Partial<Record<string, Command>> = {...shortcuts, Space: 'turn', KeyC: 'sweep'};
 const huntButtons = {
   pause: pad.START, interact: pad.A, scan: pad.B, dodge: pad.X, view: pad.Y, veil: pad.LB, thermal: pad.RB,
-  plasma: pad.LT, blade: pad.RT, book: pad.BACK, heal: pad.UP, cloak: pad.DOWN, turn: pad.RIGHT, camp: pad.LEFT,
+  plasma: pad.LT, blade: pad.RT, book: pad.BACK, heal: pad.UP, cloak: pad.DOWN, turn: pad.RIGHT, camp: pad.LEFT, decoy: pad.RS,
 } satisfies Partial<Record<Command, number>>;
 const huntShortcuts: Partial<Record<string, Command>> = {
   Escape: 'pause', KeyE: 'interact', KeyV: 'view', KeyG: 'cloak', KeyB: 'turn', KeyT: 'thermal',
-  KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book', KeyK: 'camp',
+  Digit1: 'heavy', Digit2: 'lance', Digit3: 'parry', Digit4: 'trap', Digit5: 'sensor', Digit6: 'launch', Digit7: 'gauntlet', Digit8: 'again',
+  KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book', KeyK: 'camp', KeyJ: 'decoy', KeyN: 'leap', KeyU: 'mount', KeyO: 'hands',
 };
 const axes = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyZ', 'KeyQ', 'Comma','Period', 'KeyC', 'ShiftLeft', 'ShiftRight',
-  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+  'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
 ]);
 const editing = (target: EventTarget | null) => target instanceof Element &&
   !!target.closest('select, input, textarea, [contenteditable]:not([contenteditable="false"])');
@@ -47,6 +50,9 @@ export class Inputs {
   private look = { yaw: 0, pitch: 0 };
   private padHold = false;
   private padFire = false;
+  private padLeap = false;
+  private padLeaping = false;
+  private padDraw: 'caster' | 'ranged' | undefined;
 
   constructor(private canvas: HTMLCanvasElement, private onAction: (action: Command) => void) {
     const options = { signal: this.listeners.signal };
@@ -61,8 +67,11 @@ export class Inputs {
     window.addEventListener('keyup', e => this.keys.delete(e.code), options);
     window.addEventListener('blur', () => this.reset(), options);
     window.addEventListener('focusin', e => { if (editing(e.target)) this.reset(); }, options);
+    canvas.addEventListener('contextmenu', e => { if (this.mode === 'hunt') e.preventDefault(); }, options);
     canvas.addEventListener('pointerdown', e => {
-      if (this.drag || e.button !== 0 || (this.mode !== 'walk' && this.mode !== 'hunt' && this.mode !== 'flight' && this.mode !== 'photo')) return;
+      // The other button closes the guard.
+      if (this.mode === 'hunt' && e.button === 2) { this.dispatch('parry'); return; }
+      if (this.drag || e.button !== 0 || (this.mode !== 'walk' && this.mode !== 'hunt' && this.mode !== 'flight' && this.mode !== 'space' && this.mode !== 'photo')) return;
       this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
       canvas.setPointerCapture(e.pointerId);
     }, options);
@@ -80,9 +89,22 @@ export class Inputs {
     canvas.addEventListener('lostpointercapture', end, options);
   }
 
-  private get shortcuts() { return this.mode === 'hunt' ? huntShortcuts : shortcuts; }
+  private get shortcuts() { return this.mode === 'hunt' ? huntShortcuts : this.mode === 'space' ? spaceShortcuts : shortcuts; }
   /** The confirm control is still down: a harvest is a held gesture, never an edge. */
   get holding() { return this.keys.has('KeyE') || this.touch.has('KeyE') || this.padHold; }
+
+  /** The leap key is still down: the legs load, and in the air the body dives. */
+  get leaping() {
+    const down = (code: string) => this.keys.has(code) || this.touch.has(code);
+    return this.padLeap || (this.mode === 'hunt' ? down('KeyN') || down('Space') && (down('ShiftLeft') || down('ShiftRight')) : this.mode === 'walk' && down('Space'));
+  }
+
+  /** The trigger of a distant weapon still held on a hunt: it loads until it is let go. */
+  get drawing(): 'caster' | 'ranged' | undefined {
+    if (this.mode !== 'hunt') return;
+    const down = (code: string) => this.keys.has(code) || this.touch.has(code);
+    return down('KeyR') ? 'caster' : down('Digit6') ? 'ranged' : this.padDraw;
+  }
 
   /** Trigger of a duel between ships. Held, it fires at the rate of the gun. */
   get firing() { return this.mode === 'flight' && (this.keys.has('KeyR') || this.touch.has('KeyR') || this.padFire); }
@@ -90,7 +112,7 @@ export class Inputs {
   private reset() {
     this.keys.clear();
     this.touch.clear();
-    this.padHold = this.padFire = false;
+    this.padHold = this.padFire = this.padLeap = false; this.padDraw = undefined;
     this.padState = freshPadEdgeStateV1();
     if (this.drag && this.canvas.hasPointerCapture(this.drag.id)) this.canvas.releasePointerCapture(this.drag.id);
     this.drag = null;
@@ -113,7 +135,8 @@ export class Inputs {
     if (source.has(code) || (this.mode === 'paused' && code !== 'Escape')) return;
     source.add(code);
     const action = this.shortcuts[code];
-    if (action) this.dispatch(action);
+    const second = action && (source.has('ShiftLeft') || source.has('ShiftRight')) && ({blade: 'heavy', dodge: 'leap', lance: 'second:main', plasma: 'second:caster', launch: 'second:ranged'} as Partial<Record<Command, Command>>)[action];
+    if (action) this.dispatch(second || action);
   }
 
   hold(code: string, down: boolean) {
@@ -123,7 +146,7 @@ export class Inputs {
 
   read(): Controls {
     const idle = { forward: 0, right: 0, lift: 0, yaw: 0, pitch: 0, sprint: false };
-    this.padHold = this.padFire = false;
+    this.padHold = this.padFire = this.padLeap = false;
     if (editing(document.activeElement) || document.hidden) return idle;
     const device = pickPadV1(readPadsV1(navigator));
     const frame = stepPadActionsV1<Command>(this.padState, device,
@@ -131,10 +154,20 @@ export class Inputs {
     this.padState = frame.state;
     // Pause and back win over confirm if two buttons arrive in the same frame.
     const first = frame.pressed.values().next().value;
-    if (first) this.dispatch(first==='fast'&&this.mode==='walk'?'field':
-      first==='tracker'&&this.mode==='flight'?'field':first);
+    // Left stick pressed, the weapon and mask buttons take their second meaning.
+    const second = this.mode === 'hunt' && !!device?.buttons[pad.LS]?.pressed && first && ({blade: 'heavy', plasma: 'lance', veil: 'parry', dodge: 'leap', scan: 'trap', thermal: 'sensor', decoy: 'launch', heal: 'mount', book: 'gauntlet', cloak: 'again', turn: 'second:main', camp: 'second:caster', view: 'second:ranged', interact: 'hands'} as Partial<Record<Command, Command>>)[first];
+    if (second) this.dispatch(second);
+    else if (first) this.dispatch(first==='fast'&&this.mode==='walk'?'field':
+      first==='tracker'&&(this.mode==='flight'||this.mode==='space')?'field':first==='jump'&&this.mode==='space'?'sweep':first);
     if (this.mode === 'paused' || this.mode === 'transit') return idle;
     this.padHold = this.mode === 'hunt' && frame.held.has('interact');
+    // X, with the left stick pressed on a hunt: the same button keeps its hold when the stick is let go.
+    this.padLeap = this.mode === 'walk' ? frame.held.has('jump') : this.mode === 'hunt' && frame.held.has('dodge') && (this.padLeaping ||= second === 'leap');
+    if (!frame.held.has('dodge')) this.padLeaping = false;
+    // The left stick is let go long before the trigger: the first meaning of the button stays.
+    if (this.mode !== 'hunt' || !frame.held.has('plasma') && !frame.held.has('decoy')) this.padDraw = undefined;
+    else if (second === 'launch') this.padDraw = 'ranged';
+    else if (first === 'plasma' && !second) this.padDraw = 'caster';
     this.padFire = this.mode === 'flight' && frame.held.has('thermal');
     const held = (code: string) => this.keys.has(code) || this.touch.has(code);
     const axis = (i: number) => this.padState.needsNeutral ? 0 : padAxisV1(device, i, GAMEPAD_TUNING_V1.helmDeadzone);
@@ -143,8 +176,8 @@ export class Inputs {
     return {
       forward: clamp(Number(held('KeyW') || held('KeyZ')) - Number(held('KeyS')) - axis(1)),
       right: clamp(Number(held('KeyD')) - Number(held('KeyA') || held('KeyQ')) + axis(0)),
-      ...(this.mode==='flight'&&(held('Comma')||held('Period'))?{roll:Number(held('Period'))-Number(held('Comma'))}:{}),
-      lift: this.mode === 'walk' || this.mode === 'hunt' ? 0 : Number(held('Space') || button(pad.RT)) - Number(held('KeyC') || button(pad.LT)),
+      ...((this.mode==='flight'||this.mode==='space')&&(held('Comma')||held('Period'))?{roll:Number(held('Period'))-Number(held('Comma'))}:{}),
+      lift: this.mode === 'walk' || this.mode === 'hunt' ? 0 : Number(held('PageUp') || this.mode !== 'space' && held('Space') || button(pad.RT)) - Number(held('PageDown') || this.mode !== 'space' && held('KeyC') || button(pad.LT)),
       sprint: held('ShiftLeft') || held('ShiftRight') || button(pad.LS),
       yaw: 2.4 * clamp(Number(held('ArrowRight')) - Number(held('ArrowLeft')) + axis(2)),
       pitch: 1.8 * clamp(Number(held('ArrowUp')) - Number(held('ArrowDown')) - axis(3)),

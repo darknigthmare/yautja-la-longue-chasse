@@ -3,7 +3,7 @@ import {styleNote, type HangarTrophies} from './exoHuntSession';
 import {worldName} from './ExoHuntHud';
 import css from './ExoHunt.module.css';
 
-const arms = {blade: 'Lames', plasma: 'Plasma'};
+const arms = {blade: 'Lames', plasma: 'Plasma', lance: 'Lance'};
 
 /** The wall seen from the hangar deck. Silent until there is something to hang or read. */
 export function TrophyHud({wall}: {wall: HangarTrophies}) {

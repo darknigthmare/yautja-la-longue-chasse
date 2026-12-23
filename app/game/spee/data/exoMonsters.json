@@ -1,0 +1,37 @@
+{
+  "motion": {"nearM": 60, "strikeTicks": 16, "flinchTicks": 9, "leanPerTurn": 0.1, "maxLean": 0.24, "stunSway": 0.13},
+  "sound": {"voiceM": 16, "stepM": 7, "panDepth": 0.85, "steps": 2, "voices": 2, "callEveryS": [9, 19]},
+  "plans": {
+    "rodeur": {"attack": "pounce", "timbre": "growl", "gallop": 1, "feet": [[-1, -0.6, -1], [1, -0.6, 0], [-1, 0, 0], [1, 0, 1], [-1, 0.6, 1], [1, 0.6, 2]]},
+    "griffeur": {"attack": "claw", "timbre": "growl", "gallop": 1, "feet": [[-1, -0.62, 0], [1, -0.62, 1], [-1, 0.64, 1], [1, 0.64, 2]]},
+    "dresse": {"attack": "bite", "timbre": "shriek", "gallop": 0.5, "feet": [[-1, 0.3, 0], [1, 0.3, 1]]},
+    "octopode": {"attack": "stab", "timbre": "click", "gallop": 0.2, "feet": [[-1, -0.7, 0], [1, -0.7, 1], [-1, -0.2, 1.1], [1, -0.2, 2.1], [-1, 0.3, 2.2], [1, 0.3, 3.2], [-1, 0.8, 3.3], [1, 0.8, 4.3]]},
+    "ondoyant": {"attack": "coil", "timbre": "hiss", "gallop": 0.3, "feet": [[-1, -0.6, 0], [1, -0.6, 1]]},
+    "bossu": {"attack": "ram", "timbre": "bellow", "gallop": 0.6, "feet": [[-1, -0.6, -1], [1, -0.6, 0], [-1, 0, 0], [1, 0, 1], [-1, 0.6, 1], [1, 0.6, 2]]},
+    "colosse": {"attack": "ram", "timbre": "bellow", "gallop": 0.3, "feet": [[-1, -0.6, 0], [1, -0.6, 1], [-1, 0.6, 1], [1, 0.6, 2]]},
+    "carapace": {"attack": "ram", "timbre": "grunt", "gallop": 0.3, "feet": [[-1, -0.56, -1], [1, -0.56, 0], [-1, 0.56, 1], [1, 0.56, 2]]},
+    "galopeur": {"attack": "ram", "timbre": "bray", "gallop": 1.2, "feet": [[-1, -0.62, 0], [1, -0.62, 1], [-1, 0.64, 0.85], [1, 0.64, 1.85]]},
+    "bondisseur": {"attack": "ram", "timbre": "chirp", "gallop": 1.5, "feet": [[-1, 0.4, 0], [1, 0.4, 0]]},
+    "echassier": {"attack": "ram", "timbre": "honk", "gallop": 0.6, "feet": [[-1, -0.18, 0], [1, -0.18, 1], [0, 0.62, 0.5]]},
+    "trotteur": {"attack": "ram", "timbre": "grunt", "gallop": 1, "feet": [[-1, -0.55, 0], [1, -0.55, 1], [-1, 0.55, 1], [1, 0.55, 2]]},
+    "voilier": {"attack": "none", "timbre": "chirp", "gallop": 0, "feet": []},
+    "flotteur": {"attack": "none", "timbre": "song", "gallop": 0, "feet": []}
+  },
+  "titans": {
+    "longcou": "song", "montagne": "bellow", "brumes": "song", "serpent": "hiss", "abime": "growl", "poing": "grunt", "cloche": "song",
+    "voilure": "honk", "bastion": "click", "defenses": "bellow", "belier": "bray", "ossuaire": "shriek", "recif": "click"
+  },
+  "snares": {"bite": "growl", "lash": "hiss", "cloud": "hiss", "grab": "click", "spit": "bellow", "volley": "click"},
+  "timbres": {
+    "growl": {"base": 78, "wave": "sawtooth", "partials": [1, 1.51, 2.03], "bend": 1.5, "rough": [260, 760], "grit": 0.09, "pulse": 3},
+    "bellow": {"base": 94, "wave": "sawtooth", "partials": [1, 2.01, 2.98], "bend": 0.72, "rough": [420, 180], "grit": 0.05, "pulse": 1},
+    "grunt": {"base": 116, "wave": "triangle", "partials": [1, 1.34], "bend": 0.6, "rough": [600, 220], "grit": 0.1, "pulse": 2},
+    "bray": {"base": 260, "wave": "sawtooth", "partials": [1, 1.26], "bend": 0.55, "rough": [1400, 700], "grit": 0.04, "pulse": 2},
+    "honk": {"base": 330, "wave": "square", "partials": [1, 1.5], "bend": 0.8, "rough": [1100, 900], "grit": 0.02, "pulse": 2},
+    "shriek": {"base": 520, "wave": "sawtooth", "partials": [1, 1.07, 2.4], "bend": 1.7, "rough": [2600, 4200], "grit": 0.06, "pulse": 1},
+    "hiss": {"base": 210, "wave": "triangle", "partials": [1], "bend": 0.7, "rough": [5200, 2400], "grit": 0.17, "pulse": 1},
+    "click": {"base": 880, "wave": "square", "partials": [1], "bend": 0.4, "rough": [3600, 1500], "grit": 0.11, "pulse": 4},
+    "chirp": {"base": 940, "wave": "triangle", "partials": [1, 1.5], "bend": 1.4, "rough": [4600, 5200], "grit": 0.015, "pulse": 2},
+    "song": {"base": 148, "wave": "sine", "partials": [1, 1.5, 2.25], "bend": 1.12, "rough": [500, 380], "grit": 0.015, "pulse": 1}
+  }
+}

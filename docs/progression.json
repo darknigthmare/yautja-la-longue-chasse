@@ -1,0 +1,64 @@
+{
+  "note": "Écarts relevés lors de la relecture des deux bibles, le 22 décembre 2026. Un écart passe à « fait » seulement quand son lot est écrit, testé et vu à l’écran.",
+  "parties": [
+    {
+      "nom": "Partie 1 · campagne",
+      "ecarts": [
+        {"titre": "Trophées portés visibles", "etat": "fait"},
+        {"titre": "Codes d’honneur par planète", "etat": "fait"},
+        {"titre": "Contrats de ruche sans reine", "etat": "reste"},
+        {"titre": "Chasses 4 à 8 : déroulé propre", "etat": "reste"},
+        {"titre": "Boss 4 à 8 : comportements propres", "etat": "reste"},
+        {"titre": "Reine mère en temps réel", "etat": "reste"},
+        {"titre": "Trois fins Bad Blood", "etat": "reste"},
+        {"titre": "Échos Warp", "etat": "reste"},
+        {"titre": "Arbre d’amélioration des armes", "etat": "reste"},
+        {"titre": "Option Réalisme en campagne", "etat": "reste"},
+        {"titre": "Proies qui fuient entre les secteurs", "etat": "reste"},
+        {"titre": "Chasse inversée en réseau", "etat": "reste"},
+        {"titre": "Vieillissement", "etat": "reste"},
+        {"titre": "Éditeur de glyphes de clan", "etat": "reste"},
+        {"titre": "Campagne en coopération", "etat": "reste"}
+      ]
+    },
+    {
+      "nom": "Partie 2 · SPEE",
+      "ecarts": [
+        {"titre": "Leurre sonore", "etat": "fait"},
+        {"titre": "La météo change la perception", "etat": "fait"},
+        {"titre": "Observation patiente", "etat": "fait"},
+        {"titre": "Relief vertical, repères et escalade", "etat": "fait"},
+        {"titre": "Identité propre de chaque planète", "etat": "fait"},
+        {"titre": "Civilisations avancées et cités futuristes", "etat": "fait"},
+        {"titre": "Grimper sur les colosses", "etat": "fait"},
+        {"titre": "Animations, effets et sons des monstres", "etat": "fait"},
+        {"titre": "Capteur et piège posés", "etat": "fait"},
+        {"titre": "Exposition et abri", "etat": "reste"},
+        {"titre": "Bête nommée persistante", "etat": "fait"},
+        {"titre": "Saut et gravité locale", "etat": "fait"},
+        {"titre": "Troisième arme, attaque lourde, parade", "etat": "fait"},
+        {"titre": "Arsenal A · lames et armes tenues", "etat": "fait"},
+        {"titre": "Arsenal B · canons, disques, arcs, filets", "etat": "fait"},
+        {"titre": "Maniement : dégainer, ranger, seconds usages, gestes au repos", "etat": "fait"},
+        {"titre": "Armes : affinage des modèles sur plusieurs références", "etat": "fait"},
+        {"titre": "Bracelet : dix appareils et deux visions", "etat": "fait"},
+        {"titre": "Duel au sol contre un chasseur banni", "etat": "fait"},
+        {"titre": "Arsenal C · mines, sondes, soins, outils", "etat": "reste"},
+        {"titre": "Chasseurs des films : corps, masques, armures", "etat": "fait"},
+        {"titre": "Arsenal D · masques et armures hors des films", "etat": "reste"},
+        {"titre": "Missions situées : détresse, épave, sauvetage", "etat": "reste"},
+        {"titre": "Compagnon de chasse", "etat": "reste"},
+        {"titre": "Événements de monde datés", "etat": "reste"},
+        {"titre": "Retrait du masque", "etat": "reste"},
+        {"titre": "Vol entre les mondes : visée, hyperespace, balayage", "etat": "fait"},
+        {"titre": "Montures apprivoisées", "etat": "fait"},
+        {"titre": "Vaisseaux et leurs armes, fidélité 1:1", "etat": "fait"},
+        {"titre": "Anomalies, ceintures et épaves dans l’espace", "etat": "reste"},
+        {"titre": "Blessures localisées", "etat": "reste"},
+        {"titre": "Dégâts et réparation du vaisseau", "etat": "reste"},
+        {"titre": "Contrats de station", "etat": "reste"},
+        {"titre": "Cérémonie et vie à bord", "etat": "reste"}
+      ]
+    }
+  ]
+}

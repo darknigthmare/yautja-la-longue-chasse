@@ -1,0 +1,31 @@
+{
+  "cell": 430, "share": 0.86, "drawM": 1500, "senseM": 90, "quietM": 60, "titanM": 40, "slopeM": 0.42, "forms": 3, "bodyM": 0.45,
+  "kinds": {
+    "arche": {"name": "Arche", "size": [6, 11], "wide": 3},
+    "ossements": {"name": "Ossements anciens", "size": [4.5, 8], "wide": 3.4},
+    "geant": {"name": "Arbre géant", "size": [5, 8], "wide": 2.6},
+    "orgues": {"name": "Orgues de basalte", "size": [4, 7], "wide": 2.1},
+    "eclats": {"name": "Éclats dressés", "size": [4, 7.5], "wide": 1.9},
+    "chapeaux": {"name": "Chapeaux géants", "size": [4, 7], "wide": 2.6},
+    "stele": {"name": "Pierres dressées", "size": [2.6, 4.2], "wide": 3},
+    "corail": {"name": "Corail dressé", "size": [3.6, 6.4], "wide": 2.4},
+    "demoiselles": {"name": "Demoiselles coiffées", "size": [4, 7], "wide": 2.6},
+    "geode": {"name": "Caverne de cristal", "size": [7, 11], "wide": 3},
+    "ilots": {"name": "Îlot suspendu", "size": [8, 15], "wide": 2},
+    "tronc": {"name": "Tronc pétrifié", "size": [4.5, 8], "wide": 2.6},
+    "coquille": {"name": "Coquille vide", "size": [4, 8.5], "wide": 2.4},
+    "ronces": {"name": "Ronce géante", "size": [5, 9], "wide": 3},
+    "lanternes": {"name": "Arbre aux lanternes", "size": [4.5, 7.5], "wide": 2.6},
+    "anneau": {"name": "Anneau chantant", "size": [5, 9], "wide": 2.2}
+  },
+  "biomes": {
+    "jungle": {"rock": "#6f7363", "live": "#5d8f3a", "glow": "#9fe0a0"},
+    "fungal": {"rock": "#7c6a80", "live": "#a35f9a", "glow": "#ff9ed6"},
+    "desert": {"rock": "#b57a4c", "live": "#c79a5a", "glow": "#ffbf7a"},
+    "ice": {"rock": "#8ea6b8", "live": "#bfe4f4", "glow": "#8ee4ff"},
+    "volcano": {"rock": "#544a4e", "live": "#6b5750", "glow": "#ff7a3a"},
+    "ocean": {"rock": "#6f8580", "live": "#d08a6c", "glow": "#7fe0d0"},
+    "swamp": {"rock": "#676a55", "live": "#66763a", "glow": "#d4f08a"},
+    "ruins": {"rock": "#8f7f72", "live": "#79805c", "glow": "#a8e87c"}
+  }
+}

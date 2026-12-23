@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {blend,identityOf} from './exoIdentity';
 import {voyageBasis} from './VoyageSky';
 import {starScene,type StarFlight,type StarNode,type StarSystem} from './starflight';
 import {seedOf} from './starCatalog';
@@ -80,7 +81,9 @@ const palette:Record<string,[number,number,number]>={
   fungal:[0x3e2651,0xa27ca7,0xf5ace4],ruins:[0x2a4156,0xc2a582,0x9de2ff],
 };
 function globe(b:StarNode,noise:T.Texture,geometry:T.SphereGeometry){
-  const [sea,rock,air]=palette[b.biome]??palette.ruins;
+  // A solid world shows from orbit the colours its ground will have.
+  const i=b.kind==='gas-giant'?undefined:identityOf(b),t=i?.tones[1];
+  const [sea,rock,air]=t?[i.stream?blend(t[0],parseInt(i.stream.hues[0].slice(1),16),.6):blend(t[0],t[3],.35),blend(t[1],t[3],.42*i.plants.density),t[2]]:palette[b.biome]??palette.ruins;
   const u={noiseMap:{value:noise},star:{value:vec()},sea:{value:new T.Color(sea)},rock:{value:new T.Color(rock)},
     air:{value:new T.Color(air)},base:{value:seedOf(b.id)%191},gas:{value:Number(b.kind==='gas-giant')},
     moon:{value:Number(b.kind==='moon')},phase:{value:0}};
@@ -210,10 +213,10 @@ export class StarView{
       this.objects.push({id:b.id,model});this.local.add(model);
     }
     for(const ship of f.contacts){
-      const shape=contactModel(ship);this.contacts.push(shape);this.local.add(shape.root);
+      const shape=contactModel(ship);this.contacts.push(shape);this.local.add(shape.root,...shape.pods??[]);
     }
   }
-  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight,duel?:DuelScene){
+  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight,duel?:DuelScene,hull=''){
     const {system:s,relative}=starScene(f);
     // Chart validation may have evicted and regenerated an identical system.
     if(this.active?.id!==s.id)this.system(s,f);
@@ -272,17 +275,25 @@ export class StarView{
       }else model.rotation.y=f.time*.027;
     }
     f.contacts.forEach((ship,i)=>{
-      const {root,lamp}=this.contacts[i];
+      const {root,lamp,pods}=this.contacts[i];
       root.position.copy(ship.position).sub(eye);
       root.visible=root.position.length()<60000;
+      // A pod leaves the belly, turns its nose to the world and falls until it is lost to the eye.
+      pods?.forEach((pod,k)=>{
+        const t=(f.time/46+k/pods.length)%1,down=vec().copy(ship.position).normalize().negate();
+        pod.visible=root.visible;
+        pod.position.copy(root.position).addScaledVector(down,30+2600*t*t);
+        pod.lookAt(pod.position.clone().sub(down));
+      });
       if(root.visible){
         root.lookAt(root.position.clone().sub(ship.velocity));
         lamp.material.color.setHex(ship.state==='yield'?0xff7048:0x92fbff);
-        lamp.scale.setScalar(ship.state==='yield'?1.9:1);
+        // Seen from afar a 33 m hull is a point: its lamp keeps a constant size on the glass.
+        lamp.scale.setScalar(Math.max(1,root.position.length()/420)*(ship.state==='yield'?1.9:1)/root.scale.x);
       }
     });
     renderer.clearDepth();renderer.render(this.local,cam);
-    if(duel)(this.duels??=new StarDuelView()).render(renderer,cam,eye,f,duel,u.sunA.value);
+    if(duel)(this.duels??=new StarDuelView()).render(renderer,cam,eye,f,duel,u.sunA.value,hull);
     else if(this.duels){this.duels.dispose();this.duels=undefined;}
   }
   dispose(){

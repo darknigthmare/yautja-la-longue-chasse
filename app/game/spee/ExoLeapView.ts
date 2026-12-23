@@ -1,0 +1,73 @@
+import * as T from 'three';
+import type {LeapCue, LeapScene} from './exoLeapSession';
+import {leapTuning} from './exoLeap';
+import {travel, type ExoPoint} from './exoTerrain';
+import type {ExoChart} from './ExoGround';
+
+const {lerp, clamp, smoothstep} = T.MathUtils, POINTS = 40;
+type Joint = 'shoulder' | 'elbow' | 'hip' | 'knee' | 'ankle';
+type Pose = {lean: number; drop: number; joints: (side: number) => Partial<Record<Joint, [number, number]>>};
+/** Low on both legs, arms drawn back. */
+const loaded: Pose = {lean: -.62, drop: .33, joints: s => ({shoulder: [-.95, s * .3], elbow: [.35, 0], hip: [1.72, s * .16], knee: [-1.95, 0], ankle: [.72, 0]})};
+/** One knee leads, the arms pull upwards. */
+const rising: Pose = {lean: -.2, drop: 0, joints: s => ({shoulder: [s > 0 ? 2.35 : 1.2, s * .3], elbow: [.5, 0], hip: s > 0 ? [1.35, .05] : [-.3, -.05], knee: [s > 0 ? -1.6 : -.4, 0], ankle: [-.45, 0]})};
+/** Feet ahead looking for the ground, arms wide. */
+const falling: Pose = {lean: -.3, drop: 0, joints: s => ({shoulder: [.75, s * 1.15], elbow: [.6, 0], hip: [s > 0 ? .95 : .55, s * .14], knee: [s > 0 ? -.95 : -.75, 0], ankle: [.15, 0]})};
+/** Both blades over the head. */
+const striking: Pose = {lean: .14, drop: 0, joints: s => ({shoulder: [2.75, s * .12], elbow: [.85, 0], hip: [.75, s * .16], knee: [-1.3, 0], ankle: [-.2, 0]})};
+
+function take(hunter: T.Group, pose: Pose, k: number) {
+  if (k <= 0) return;
+  const body = hunter.children[0];
+  body.rotation.x = lerp(body.rotation.x, pose.lean, k); body.rotation.y = lerp(body.rotation.y, 0, k); body.position.y -= pose.drop * k;
+  for (const s of [-1, 1]) for (const [name, [x, z]] of Object.entries(pose.joints(s))) {
+    const r = body.getObjectByName(name + s)!.rotation;
+    r.x = lerp(r.x, x, k); r.y = lerp(r.y, 0, k); r.z = lerp(r.z, z, k);
+  }
+}
+
+/** The body of a leap, and the mark of its landing on the ground. */
+export class LeapView {
+  readonly mark: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial>;
+  private low = 0; private air = 0; private fall = 0; private blade = 0; private shock = 0; private dip = 0; private charge = 0;
+  constructor() {
+    const g = new T.BufferGeometry(), index: number[] = [];
+    g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(POINTS * 6), 3));
+    for (let i = 0; i < POINTS; i++) { const a = 2 * i, b = 2 * ((i + 1) % POINTS); index.push(a, a + 1, b, b, a + 1, b + 1); }
+    // A crown of light: full on the ground, gone at the top, so it reads from any height.
+    g.setAttribute('color', new T.Float32BufferAttribute(Array.from({length: POINTS * 2}, (_, i) => [1, 1, 1, i % 2 ? 0 : 1]).flat(), 4));
+    g.setIndex(index);
+    this.mark = new T.Mesh(g, new T.MeshBasicMaterial({color: 0x72ffeb, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide, fog: false, vertexColors: true}));
+    this.mark.frustumCulled = false; this.mark.visible = false;
+  }
+  /** Follows the leap. Returns how much the eyes sink, in metres. */
+  update(l: LeapScene | null | undefined, cues: readonly LeapCue[] | undefined, dt: number, still: boolean) {
+    for (const c of cues ?? []) if (c.type === 'land') this.shock = clamp(.25 + c.speed / 15, 0, 1);
+    const go = (from: number, to: number, rate: number) => from + (to - from) * (1 - Math.exp(-dt * rate)), air = l?.phase === 'air';
+    this.charge = l?.phase === 'crouch' ? l.charge : 0;
+    this.low = go(this.low, l?.phase === 'crouch' ? .62 + .38 * l.charge : 0, air ? 26 : 16);
+    this.air = go(this.air, Number(air), air ? 16 : 22);
+    this.fall = go(this.fall, air ? smoothstep(-l!.speed, -1.5, 3.5) : 0, 9);
+    this.blade = go(this.blade, Number(air && l!.blade), 14);
+    this.shock = Math.max(0, this.shock - dt * (2.1 + 1.4 * (1 - this.shock)));
+    this.dip = go(this.dip, .34 * this.low + .46 * this.shock, 24);
+    return still ? 0 : this.dip;
+  }
+  pose(hunter: T.Group) {
+    const {air} = this;
+    take(hunter, rising, air * (1 - this.fall)); take(hunter, falling, air * this.fall); take(hunter, striking, air * this.blade);
+    take(hunter, loaded, Math.max(this.low * (1 - air), this.shock * .92 * (1 - air)));
+  }
+  /** A ring where the feet would come down, tighter as the legs load. */
+  draw(at: ExoPoint | null | undefined, chart: ExoChart | undefined, radius: number, lift: (x: number, z: number) => number, from: T.Vector3) {
+    this.mark.visible = !!at && !!chart;
+    if (!at || !chart) return;
+    const p = this.mark.geometry.getAttribute('position'), centre = chart.position(at), far = Math.hypot(centre.x - from.x, centre.z - from.z), r = 1.25 - .5 * this.charge + far * .02;
+    for (let i = 0; i < 2 * POINTS; i++) { const q = chart.position(travel(at, 2 * Math.PI * (i >> 1) / POINTS, r, radius)); p.setXYZ(i, q.x, q.y + lift(q.x, q.z) + (i % 2 ? .55 + far * .045 : -.1), q.z); }
+    p.needsUpdate = true;
+    this.mark.material.opacity = far < 1 ? 0 : .55 + .4 * this.charge; this.mark.material.color.setHex(this.charge >= 1 ? 0xff8420 : 0x0fb39d);
+  }
+  dispose() { this.mark.geometry.dispose(); this.mark.material.dispose(); }
+}
+/** Dust thrown by the feet, from 0 to 1. */
+export const kicked = (c: LeapCue) => c.type === 'leap' ? .25 + .5 * c.charge : c.type === 'land' ? clamp((c.speed - 2) / leapTuning.harm.freeMps, .12, 1.3) : 0;

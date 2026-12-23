@@ -3,6 +3,7 @@
  * Every scene is independent: descent (a genuine trip) or a staged encounter. */
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
+import {readFileSync} from 'node:fs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve,extname} from 'node:path';
 import {build} from 'esbuild';
@@ -45,6 +46,14 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   page.on('console',m=>{if(m.type()==='error')errors.push(name+' · '+m.text().slice(0,300));});
   // Hold the game on the exact frame that a selector first matches.
   await page.addInitScript(()=>{
+    // Counts the sounds that start, and reads the level that reaches the speakers.
+    let voices=0,peak=0;const start=AudioScheduledSourceNode.prototype.start,connect=AudioNode.prototype.connect;
+    AudioScheduledSourceNode.prototype.start=function(...a){voices++;return start.apply(this,a);};
+    AudioNode.prototype.connect=function(to,...a){
+      if(to instanceof AudioDestinationNode){const ear=this.context.createAnalyser(),b=new Float32Array(ear.fftSize);connect.call(this,ear);setInterval(()=>{ear.getFloatTimeDomainData(b);for(const x of b)peak=Math.max(peak,Math.abs(x));},20);}
+      return connect.call(this,to,...a);
+    };
+    window.speeSound=()=>({voices,peak});
     const raf=window.requestAnimationFrame.bind(window),queue=[];let held=false,until=null,real=0,game=0;
     // Software WebGL may draw five frames a second. The game never sees a step above
     // 50 ms, so a slow machine plays in slow motion instead of skipping gestures.
@@ -147,7 +156,7 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   };
   /** Interface blocks that collide or leave the screen. */
   const overlaps=()=>framed(()=>page.evaluate(()=>{
-    const names=['vitals','card','centre','touch','keys','mission','telemetry','actions','pad'],out=[];
+    const names=['vitals','card','centre','touch','other','keys','mission','telemetry','actions','pad'],out=[];
     const boxes=names.flatMap(n=>[...document.querySelectorAll('[class*='+n+']')].filter(e=>e.children.length&&e.getClientRects().length)
       .slice(0,1).map(e=>({n,r:e.getBoundingClientRect()}))).filter(b=>b.r.width>2&&b.r.height>2);
     if(boxes.length<4)out.push('blocs introuvables : '+boxes.map(b=>b.n));
@@ -159,9 +168,43 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   }));
   return {page,context,hud,key,shot,at,turn,face,start,mount,save,gesture,walkTo,overlaps,meet,go,pause};
 }
+/** In flight the hunt HUD is absent: wait for the surface readout instead. */
+const skyStart=g=>async stage=>{
+  await g.page.evaluate(s=>window.speeStage(s),stage);await g.page.evaluate(()=>window.speeMount());
+  await g.page.waitForFunction(()=>document.querySelector('[data-exo-phase]')||[...document.querySelectorAll('button')].some(b=>b.textContent==='Reprendre'));
+  const resume=g.page.getByRole('button',{name:'Reprendre',exact:true});
+  if(await resume.count())await resume.click();
+  await g.page.locator('[data-exo-phase]').waitFor({state:'attached'});
+};
 const home={system:'sys-c0de2a7b104f',lat:12,lon:Number(process.env.SPEE_QA_LON??-50)};
 const stalker=(distance,bearing=0)=>({niche:'stalker',distance,bearing,heading:Math.PI});
 /** Strike until the prey falls. Aim comes from the threat markers, as on screen. */
+/** Reads and plays the fight with a banished hunter as a player would: from the card and the axis. */
+function banned(g){
+  const {page}=g;
+  const read=()=>page.evaluate(()=>{const d=document.querySelector('[data-banned]')?.dataset;return d?{mode:d.banned,oath:d.bannedOath,hp:+(d.bannedHp??1),distance:+(d.bannedDistance??0),turn:+(d.bannedTurn??0)}:{mode:'none',hp:1,distance:0,turn:0};});
+  const face=async()=>{const s=await read();if(Math.abs(s.turn)>.04)await g.turn(s.turn,0,.5);return s;};
+  const walk=async(key,ms)=>{await page.keyboard.down(key);await g.pause(ms);await page.keyboard.up(key);};
+  return {read,face,
+    async when(mode,then){const end=Date.now()+90000;while(Date.now()<end){const s=await face();if(s.mode===mode){await then?.();return;}await g.pause(60);}throw Error('jamais '+mode);},
+    async reach(){for(let i=0;i<40&&!await page.locator('[data-banned-gather]').isVisible();i++){await face();await walk('w',260);}},
+    async fight({until,strike=true}){
+      const end=Date.now()+150000;let s=await read();
+      while(Date.now()<end){
+        s=await face();if(await until(s))return s;
+        if(s.mode==='none')throw Error('le banni a disparu');
+        if(s.mode==='down')return s;
+        if(!strike){await g.pause(80);continue;}
+        if(await page.evaluate(()=>+(document.querySelector('[data-hunt-health]')?.dataset.huntHealth??100))<50&&s.mode!=='tell'&&s.mode!=='strike')await g.key('h');
+        if(s.distance>3.4&&s.mode!=='aim'&&s.mode!=='tell')await walk('w',120);
+        else if(s.mode==='tell')await g.key(' ');
+        else if(s.mode==='circle')await g.key('1');
+        else if(s.mode==='recover'||s.mode==='reel')await g.key('f');
+        await g.pause(60);
+      }
+      throw Error('combat trop long '+JSON.stringify(s));
+    }};
+}
 async function kill(g,limit=40){
   for(let i=0;i<limit;i++){
     await g.face();
@@ -213,6 +256,192 @@ const scenes={
     await g.key('v');await g.pause(500);
     await g.meet('recover');await g.go();
     await g.gesture('f','active','08-lames-arriere');
+    await g.context.close();
+  },
+  /** Heavy cut, then spear in hand: each begins as soon as the beast stands ahead. */
+  async armes(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne';
+    for(const [key,from,shots] of [['1',4.2,[['startup','190-lourd-leve'],['active','191-lourd-tombe']]],['2',4.4,[['startup','192-lance-armee'],['recovery','193-lance']]]]){
+      const g=await open('armes'+key),{page}=g;
+      await g.start({...home,third,animals:[stalker(from)],surveyed:['stalker']});
+      await g.pause(60);await g.key(key);
+      for(const [phase,label] of shots){
+        await page.evaluate(q=>{window.speeHold(null);window.speeHold(q);},'[data-hunt-gesture='+phase+']');
+        await page.waitForFunction(q=>document.querySelector(q)&&window.speeHeld(),'[data-hunt-gesture='+phase+']',{polling:30});await g.shot(label+tag);
+      }
+      await g.context.close();
+    }
+  },
+  /** SPEE_QA_ARMES=id,poignet:id: each weapon at the instant asked by SPEE_QA_TEMPS (active by default). */
+  async arsenal(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',phase=process.env.SPEE_QA_TEMPS??'active';
+    for(const name of (process.env.SPEE_QA_ARMES??'great-axe,blade-glaive,poignet:scimitar').split(',')){
+      const wrist=name.startsWith('poignet:')&&name.slice(8),main=wrist||name;
+      const g=await open('arsenal-'+main),{page}=g;
+      await g.start({...home,third,arms:wrist?{wrist}:{main},animals:[stalker(main==='shock-gauntlet'?14:4.2)],surveyed:['stalker']});
+      await g.pause(60);
+      await page.evaluate(q=>window.speeHold(q),'[data-hunt-gesture='+phase+']');await g.key(wrist?'f':'2');
+      await page.waitForFunction(q=>document.querySelector(q)&&window.speeHeld(),'[data-hunt-gesture='+phase+']',{polling:30});
+      await g.shot((wrist?'245-':'240-')+main+(phase==='active'?'':'-'+phase)+tag);
+      if(process.env.SPEE_QA_REPOS){await g.go();await page.waitForFunction(()=>!document.querySelector('[data-hunt-gesture=active],[data-hunt-gesture=recovery]'),null,{polling:30});await g.pause(120);await g.shot('241-'+main+'-main'+tag);await g.pause(5200);await g.shot('242-'+main+'-repos'+tag);}
+      await g.context.close();
+    }
+  },
+  /** Launchers, named in SPEE_QA_ARMES: at rest, on the shot, then what the shot leaves behind. */
+  async tirs(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',far=+process.env.SPEE_QA_LOIN,{caster:casters,ranged:rangeds}=JSON.parse(readFileSync('app/game/spee/data/exoLaunchers.json','utf8'));
+    for(const id of (process.env.SPEE_QA_ARMES??'jungle-caster,hunter-disc,net-launcher').split(',')){
+      const slot=casters.some(w=>w.id===id)?'caster':'ranged',w=[...casters,...rangeds].find(v=>v.id===id),g=await open('tirs-'+id),{page}=g;
+      await g.start({...home,third,arms:{[slot]:id},animals:[stalker(far||Math.min(24,w.range*.85),.04)],surveyed:['stalker']});
+      await g.pause(400);if(process.env.SPEE_QA_REPOS)await g.shot('252-'+id+'-repos'+tag);
+      await g.face();await g.pause(180);await g.face();await g.pause(60);
+      await page.evaluate(()=>window.speeHold('[data-hunt-gesture=shot]'));await g.key(slot==='caster'?'r':'6');
+      await page.waitForFunction(()=>document.querySelector('[data-hunt-gesture=shot]')&&window.speeHeld(),null,{polling:30});
+      await g.shot('250-'+id+'-tir'+tag);await g.go();await g.pause(+(process.env.SPEE_QA_APRES??(w.blast?w.blast[1]*1000+60:w.hold?700:260)));await g.shot('251-'+id+'-effet'+tag);
+      await g.context.close();
+    }
+  },
+  /** Drawn, held, looked at, put away. SPEE_QA_ARMES=id,…: main weapons or launchers. */
+  async maniement(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',{caster:casters,ranged:rangeds}=JSON.parse(readFileSync('app/game/spee/data/exoLaunchers.json','utf8'));
+    for(const id of (process.env.SPEE_QA_ARMES??'bronze-spear,hunter-disc').split(',')){
+      const slot=casters.some(w=>w.id===id)?'caster':rangeds.some(w=>w.id===id)?'ranged':'main',g=await open('maniement-'+id),{page}=g;
+      await g.start({...home,third,arms:{[slot]:id},animals:[],surveyed:['stalker']});await g.pause(300);
+      // The list goes main, thrown, pistol: press until this one is in the hand.
+      for(let i=0;i<3&&!await page.locator('[data-hunt-hand='+slot+']').count();i++){await g.key('o');if(!i&&slot==='main'){await g.pause(100);await g.shot('420-'+id+'-prise'+tag);}await g.pause(900);}
+      assert.equal(await page.locator('[data-hunt-hand='+slot+']').count(),1,id+' n’est pas en main');
+      await g.shot('421-'+id+'-en-main'+tag);
+      await page.waitForFunction(()=>document.querySelector('[data-hunt-idle]'),null,{polling:30});await g.pause(1000);await g.shot('422-'+id+'-geste'+tag);
+      await page.waitForFunction(()=>!document.querySelector('[data-hunt-idle]'),null,{polling:30,timeout:90000});
+      await page.waitForFunction(()=>document.querySelector('[data-hunt-idle]'),null,{polling:30,timeout:90000});await g.pause(1000);await g.shot('423-'+id+'-geste-2'+tag);
+      await g.context.close();
+    }
+  },
+  /** The other use of each weapon, at the instant it counts. */
+  async second(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',{caster:casters,ranged:rangeds}=JSON.parse(readFileSync('app/game/spee/data/exoLaunchers.json','utf8'));
+    const {far}=JSON.parse(readFileSync('app/game/spee/data/exoSecond.json','utf8')),blows=new Set(far.filter(f=>f.cut).flatMap(f=>f.ids));
+    for(const id of (process.env.SPEE_QA_ARMES??'blade-glaive,fork-gun,twin-pistol').split(',')){
+      const slot=casters.some(w=>w.id===id)?'caster':rangeds.some(w=>w.id===id)?'ranged':'main',shot=slot!=='main'&&!blows.has(id),g=await open('second-'+id),{page}=g;
+      await g.start({...home,third,arms:{[slot]:id},animals:[stalker(shot?14:3.6,.04)],surveyed:['stalker']});await g.pause(60);await g.face();
+      const q=shot?'[data-hunt-gesture=shot]':'[data-hunt-gesture=active],[data-hunt-gesture=recovery],[data-hunt-spear]';
+      await page.evaluate(s=>window.speeHold(s),q);await g.key('Shift+'+{main:'Digit2',caster:'KeyR',ranged:'Digit6'}[slot]);
+      await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});await g.shot('425-'+id+'-second'+tag);
+      if(shot){await g.go();await g.pause(700);await g.shot('426-'+id+'-recharge'+tag);}
+      await g.context.close();
+    }
+  },
+  /** A thrown spear comes back to the hand that calls it. */
+  async rappel(){
+    const g=await open('rappel'),{page}=g;
+    await g.start({...home,third:true,animals:[stalker(17,.04)],surveyed:['stalker']});await g.pause(60);await g.face();
+    await g.key('Shift+Digit2');await page.locator('[data-hunt-spear]').waitFor();await g.pause(700);await g.shot('427-lance-plantee');
+    await g.key('Shift+Digit2');await g.pause(180);await g.shot('428-lance-rappelee');
+    await page.locator('[data-hunt-spear]').waitFor({state:'detached'});await g.shot('429-lance-revenue');
+    await g.context.close();
+  },
+  async maniementtactile(){
+    const g=await open('maniement-tactile',{size:[390,844],touch:true}),{page}=g;
+    await g.start({...home,third:true,animals:[stalker(24,.04)],surveyed:['stalker']});
+    await page.locator('[data-hunt-other]').tap();await page.getByRole('button',{name:'En main'}).tap();await g.pause(900);assert.equal(await page.locator('[data-hunt-hand=main]').count(),1);
+    await g.shot('430-second-tactile');
+    const boxes=await page.locator('[data-hunt-health] button:visible').evaluateAll(l=>l.map(e=>{const r=e.getBoundingClientRect();return [e.getAttribute('aria-label')||e.textContent,r.x,r.y,r.right,r.bottom];}));
+    for(const [n,x,y,r,b] of boxes)assert.ok(x>=0&&y>=0&&r<=390.5&&b<=844.5&&r-x>=40&&b-y>=40,n+' '+[x,y,r,b].map(Math.round));
+    await g.context.close();
+  },
+  /** The rack: every picture drawn, a choice kept, refused while a beast hunts back. */
+  async ratelier(){
+    for(const [name,size,touch] of [['bureau',[1280,760],false],['tactile',[390,844],true]]){
+      const g=await open('ratelier-'+name,{size,touch}),{page}=g;
+      await g.start({...home,third:true,animals:[],surveyed:['stalker']});
+      await page.keyboard.press('l');await page.getByRole('button',{name:'Arsenal'}).click();
+      await page.waitForFunction(()=>document.querySelector('[data-armory="100"]'),null,{timeout:60000,polling:100});
+      assert.equal(await page.locator('[data-arm]').count(),100);await g.shot('243-ratelier-'+name);
+      await page.locator('[data-arm=great-axe]').click();await page.locator('[data-arm=great-axe][data-worn]').waitFor();
+      await page.locator('[data-arm=scimitar]').click();await page.locator('[data-arm=scimitar][data-worn]').waitFor();
+      await page.locator('[data-arm=great-bow]').click();await page.locator('[data-arm=great-bow][data-worn]').waitFor();await g.shot('244-ratelier-choix-'+name);
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.arsenal'))),{version:2,main:'great-axe',wrist:'scimitar',caster:'jungle-caster',ranged:'great-bow'});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await g.context.close();
+    }
+  },
+  async chasseurs(){
+    for(const [name,size,touch] of [['bureau',[1280,760],false],['tactile',[390,844],true]]){
+      const g=await open('chasseurs-'+name,{size,touch}),{page}=g;
+      await g.start({...home,third:true,animals:[],surveyed:['stalker']});
+      await page.keyboard.press('l');await page.getByRole('button',{name:'Chasseur',exact:true}).click();
+      assert.equal(await page.locator('[data-hunter]').count(),22);
+      await page.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('roster.webp')&&e.responseEnd>0),null,{polling:100});
+      await g.shot('260-chasseurs-'+name);
+      const ids=await page.locator('[data-hunter]').evaluateAll(l=>l.map(e=>e.dataset.hunter)),id=ids[6];
+      await page.locator('[data-hunter='+id+']').click();await page.locator('[data-hunter='+id+'][data-worn]').waitFor();
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.hunter'))),{version:1,hunter:id});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await g.shot('261-chasseur-choisi-'+name);
+      await page.keyboard.press('Escape');await g.pause?.(900);await g.shot('262-chasseur-terrain-'+name);
+      await g.context.close();
+    }
+  },
+  async parade(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',g=await open('parade'),{page}=g;
+    await g.start({...home,third,animals:[stalker(9)],surveyed:['stalker']});
+    await g.meet('tell');await g.go();
+    await page.evaluate(()=>window.speeHold('[data-mode=charge]'));await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});
+    await g.key('3');await page.evaluate(()=>{window.speeHold(null);window.speeHold('[data-hunt-gesture=guard]');});
+    await page.waitForFunction(()=>document.querySelector('[data-hunt-gesture=guard]')&&window.speeHeld(),null,{polling:30});
+    await g.shot('194-garde'+tag);await g.go();
+    await g.at('[data-hunt-riposte]','195-paree'+tag);
+    assert.equal((await g.hud()).huntHealth,'100');
+    await g.context.close();
+  },
+  /** A fight seen from the mask, sound on: gestures, dust, and what really leaves the mixer. */
+  async monstres(){
+    const g=await open('monstres'),{page}=g;
+    await g.start({...home,third:false,animals:[stalker(11)],surveyed:['stalker'],hunt:{health:100,kits:1}});
+    const mute=page.getByRole('button',{name:/son/i}).first();await mute.click();
+    const count=()=>page.evaluate(()=>window.speeSound());
+    await g.meet('tell','220-annonce');const told=await count();assert.ok(told.voices>4,'annonce muette '+JSON.stringify(told));await g.go();
+    await g.at('[data-mode=charge]','221-charge');await g.pause(180);await g.shot('222-charge-lancee');
+    await g.at('[data-mode=recover]','223-coup-porte');await g.pause(90);await g.shot('223-coup');await g.pause(500);await g.shot('224-essouffle');
+    const all=await count();console.log('sons',JSON.stringify({told,all}));assert.ok(all.voices>told.voices);assert.ok(all.peak>.02&&all.peak<1,'niveau '+all.peak);
+    await g.context.close();
+  },
+  async rivale(){
+    const g=await open('rivale'),{page}=g;
+    // An old enemy: scars on its hide, its name under the reticle, a feint before the charge.
+    await g.start({...home,third:false,animals:[stalker(11)],surveyed:['stalker'],rival:{wounds:{blade:1,plasma:1,lance:1},dodge:2,parry:1}});
+    await g.meet('circle');
+    const name=await page.locator('[data-hunt-rival]').getAttribute('data-hunt-rival');assert.ok(name);await g.shot('210-rivale-visee');await g.go();
+    await page.getByText('Feinte · Attendez la vraie charge').waitFor();await g.shot('211-rivale-feinte');
+    await page.keyboard.press('l');await page.getByRole('button',{name:'Rivales'}).click();
+    await page.locator('[data-book-rival=alive]').waitFor();assert.ok((await page.locator('[data-book-rival] h3').textContent()).startsWith(name));
+    await g.shot('212-rivale-registre');await g.context.close();
+    // A fresh predator leaves the hunter on the ground: it gets its name there.
+    const n=await open('rivale-nee');
+    await n.start({...home,third:true,animals:[{...stalker(9),niche:'alpha'}],surveyed:['alpha'],hunt:{health:14}});
+    await n.page.waitForFunction(()=>localStorage.getItem('spee.exo.rivals'),null,{timeout:90000,polling:100});
+    const [born]=await n.page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.rivals')).beasts);
+    assert.equal(born.origin,'victor');assert.equal(born.wins,1);await n.shot('213-rivale-nommee');await n.context.close();
+  },
+  async lancer(){
+    const third=process.env.SPEE_QA_VUE!=='masque',tag=third?'-arriere':'-interne',g=await open('lancer'),{page}=g;
+    await g.start({...home,third,animals:[stalker(24)],surveyed:['stalker']});
+    await page.evaluate(()=>window.speeHold('[data-hunt-mode]'));await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});
+    await g.key('2');await page.evaluate(()=>{window.speeHold(null);window.speeHold('[data-hunt-spear]');});
+    await page.waitForFunction(()=>document.querySelector('[data-hunt-spear]')&&window.speeHeld(),null,{polling:30});await g.shot('196-lance-partie'+tag);await g.go();
+    await g.pause(500);await g.shot('197-lance-plantee'+tag);
+    await page.keyboard.down('Shift');await page.keyboard.down('w');
+    await page.waitForFunction(()=>!document.querySelector('[data-hunt-spear]'),null,{polling:100});
+    await page.keyboard.up('w');await page.keyboard.up('Shift');await g.shot('198-lance-reprise'+tag);
+    await g.context.close();
+  },
+  async armestactile(){
+    const g=await open('armestactile',{size:[390,844],touch:true});
+    await g.start({...home,third:true,animals:[stalker(12)],hunt:{health:62},surveyed:['stalker']});
+    for(const a of ['heavy','lance','parry'])await g.page.locator('[data-hunt-action='+a+']').waitFor();
+    await g.page.evaluate(()=>window.speeHold('[data-hunt-gesture=guard]'));await g.page.locator('[data-hunt-action=parry]').tap();
+    await g.page.waitForFunction(()=>window.speeHeld(),null,{polling:30});await g.shot('199-armes-390');
+    const over=await g.overlaps();await g.go();assert.deepEqual(over,[]);
     await g.context.close();
   },
   async plasma(){
@@ -376,6 +605,33 @@ const scenes={
     const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.star.duels'))),gear=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')));
     assert.equal(saved?.wins.length,1);assert.equal(gear.bag.metal,2);
     await g.context.close();
+  },
+  async flotte(){
+    // Each film ship met in a duel, then the harpoon and the net: SPEE_QA_NAVIRES=conque,ecu…
+    for(const ship of (process.env.SPEE_QA_NAVIRES??'conque,harponneur').split(',')){
+      const g=await open('flotte-'+ship),{page}=g;
+      page.setDefaultTimeout(40000);
+      await page.evaluate(o=>window.speeStar(o),{ship,third:!process.env.SPEE_QA_POSTE,armed:true});await page.evaluate(()=>window.speeMount());
+      await page.waitForFunction(()=>document.querySelector('[data-duel-foe]')||[...document.querySelectorAll('button')].some(b=>b.textContent==='Reprendre'));
+      const resume=page.getByRole('button',{name:'Reprendre',exact:true});if(await resume.count())await resume.click();
+      await page.locator('[data-duel-foe]').waitFor();await g.key('f');await g.at('[data-duel-mode]');
+      assert.equal(await page.locator('[data-duel-mode]').getAttribute('data-duel-ship'),ship);
+      const aim=async()=>{const d=await page.evaluate(()=>({...document.querySelector('[data-duel-mode]')?.dataset})),off=+d.duelOff,t=+d.duelTurn;if(off>.015)await g.turn(off*Math.sin(t),off*Math.cos(t),.4);return d;};
+      const taken={};
+      for(let i=0;i<200&&Object.keys(taken).length<7;i++){
+        const d=await aim();if(!d.duelMode)break;
+        const once=async label=>{if(!taken[label]){taken[label]=1;await g.shot('78-'+ship+'-'+label);}};
+        if(d.duelMode==='stalk'&&+d.duelOff<.03)await once('vu');
+        if(d.duelCaught)await once('pris-'+d.duelCaught);
+        if(d.duelMode==='tell')await once('alerte-'+d.duelSends);
+        if(+d.duelOff<.03&&!taken.harpon){await g.key('g');await g.pause(130);await once('harpon');await aim();await g.pause(250);await once('cable');}
+        else if(+d.duelOff<.03&&taken.cable&&!taken.filet){await g.key('t');await g.pause(260);await once('filet');await aim();await g.pause(500);await once('pris');}
+        else if(d.duelMode==='recover'){await page.keyboard.down('r');await g.pause(230);await once('plasma');await page.keyboard.up('r');}
+        else await g.pause(80);
+      }
+      console.log(ship,Object.keys(taken).join());
+      await g.context.close();
+    }
   },
   async dueltactile(){
     const g=await open('dueltactile',{size:[390,844],touch:true}),{page}=g;
@@ -581,6 +837,138 @@ const scenes={
     await page.locator('[data-call-drop]').tap();await page.locator('[data-call-offer]').first().waitFor();await g.shot('50-appels-390');
     await g.context.close();
   },
+  /** Relief of each biome, from the foot of the walls and from the crests. SPEE_QA_BIOME narrows the list. */
+  /** The leap: loaded legs, the arc, the landing, then a leap seen through the mask. */
+  async saut(){
+    const g=await open('saut'),{page}=g,till=async (selector,label)=>{await page.evaluate(s=>window.speeHold(s),selector);await page.waitForFunction(()=>window.speeHeld(),null,{polling:30});if(label)await g.shot(label);};
+    await g.start({...home,sky:{biome:'jungle',sun:.45,cover:.35},vista:'foot',animals:[],third:true});
+    const g0=Number(await page.locator('[data-exo-gravity]').getAttribute('data-exo-gravity'));assert.ok(g0>.04&&g0<1,'gravité '+g0);
+    const where=()=>page.evaluate(()=>{const d=document.querySelector('[data-exo-lat]').dataset;return [d.exoLat,d.exoLon].join();}),from=await where();
+    await page.keyboard.down('w');await page.keyboard.down('n');
+    await till('[data-exo-leap=crouch]');await g.go();await g.pause(700);await page.evaluate(()=>window.speeFreeze());await g.shot('230-charge');
+    await page.keyboard.up('n');await g.go();
+    await till('[data-exo-leap=air]','231-envol');await g.go();await g.pause(420);await page.evaluate(()=>window.speeFreeze());await g.shot('232-sommet');
+    const high=Number(await page.locator('[data-exo-leap]').getAttribute('data-exo-high'));assert.ok(high>1.5,'hauteur '+high);await g.go();
+    await g.key('f');await till('[data-ready=true]');await g.go();await g.pause(200);await page.evaluate(()=>window.speeFreeze());await g.shot('233-lames-pretes');await g.go();
+    await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{polling:30});await g.shot('234-reception');
+    await page.keyboard.up('w');assert.notEqual(await where(),from);await g.context.close();
+  },
+  /** On a moon the light pull carries far, and the fall is slow. */
+  async sautlune(){
+    const g=await open('sautlune'),{page}=g;
+    await g.start({...home,moon:true,animals:[],third:true});
+    const pull=Number(await page.locator('[data-exo-gravity]').getAttribute('data-exo-gravity'));assert.ok(pull<.27,'gravité '+pull);
+    const from=await page.evaluate(()=>window.speeTime());
+    await page.keyboard.down('w');await page.keyboard.down('Shift');await page.keyboard.down('Space');await g.pause(700);await page.keyboard.up('Space');await page.keyboard.up('Shift');
+    await page.waitForFunction(()=>document.querySelector('[data-exo-leap=air]'),null,{polling:20});await g.pause(1500);await g.shot('240-saut-lune');
+    const high=Number(await page.locator('[data-exo-leap]').getAttribute('data-exo-high'));
+    await page.getByText('Bondir encore · Plonger').waitFor();await g.key('n');
+    await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{polling:20});
+    const spent=await page.evaluate(()=>window.speeTime())-from;console.log('gravité',pull,'hauteur',high,'durée',Math.round(spent),'ms');assert.ok(high>4&&spent<9000);
+    await page.keyboard.up('w');await g.context.close();
+  },
+  /** A wall taken in flight, then left by a second bound. */
+  async sautparoi(){
+    const g=await open('sautparoi'),{page}=g;
+    await g.start({...home,sky:{biome:'desert',sun:.45,cover:.2},vista:'wall',animals:[],third:true});
+    const floor=()=>page.evaluate(()=>+document.querySelector('[data-exo-ground]').dataset.exoGround),from=await floor();
+    await page.keyboard.down('w');
+    for(let i=0;i<4;i++){
+      await page.keyboard.down('n');await g.pause(620);await page.keyboard.up('n');
+      await page.waitForFunction(()=>document.querySelector('[data-exo-leap=air]'),null,{polling:20});await g.pause(260);if(i===1)await g.shot('235-paroi-vol');
+      await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{polling:20});if(i===1)await g.shot('236-paroi-prise');
+    }
+    await page.keyboard.up('w');const rise=await floor()-from;console.log('montée en quatre bonds',rise.toFixed(1),'m');assert.ok(rise>4,'montée '+rise);
+    await g.context.close();
+  },
+  /** The blades fall with the hunter on a prey. */
+  async plongeon(){
+    const g=await open('plongeon'),{page}=g;
+    await g.start({...home,third:true,animals:[{...stalker(9),niche:'grazer'}],surveyed:['grazer']});
+    await page.keyboard.down('w');await page.keyboard.down('n');await g.pause(420);await page.keyboard.up('n');
+    await page.waitForFunction(()=>document.querySelector('[data-exo-leap=air]'),null,{polling:20});await g.key('1');
+    await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{polling:20});await g.shot('237-plongeon');
+    await page.keyboard.up('w');await g.pause(300);
+    const s=await page.evaluate(()=>({...document.querySelector('[data-hunt-health]').dataset}));console.log(JSON.stringify(s));await g.context.close();
+  },
+  async sauttactile(){
+    const g=await open('sauttactile',{size:[390,844],touch:true}),{page}=g;
+    await g.start({...home,third:true,animals:[stalker(22)],hunt:{health:62},surveyed:['stalker']});
+    const b=page.getByRole('button',{name:'Bondir'});await b.waitFor();
+    await b.dispatchEvent('pointerdown',{pointerId:1,pointerType:'touch',isPrimary:true});await page.waitForFunction(()=>document.querySelector('[data-exo-leap=crouch]'),null,{polling:20});await g.pause(500);
+    await g.shot('238-saut-390');const over=await g.overlaps();
+    await b.dispatchEvent('pointerup',{pointerId:1,pointerType:'touch',isPrimary:true});
+    await page.waitForFunction(()=>document.querySelector('[data-exo-leap=air]'),null,{polling:20});await g.shot('239-vol-390');
+    assert.deepEqual(over,[]);await g.context.close();
+  },
+  async relief(){
+    for(const biome of (process.env.SPEE_QA_BIOME||'jungle,fungal,desert,ice,volcano,ocean,swamp,ruins').split(','))
+      for(const vista of (process.env.SPEE_QA_VISTA||'foot,crest,wall,air').split(',')){
+        const name=`relief-${biome}-${vista}`,g=await open(name,{size:[1280,720]});
+        await (vista==='air'?skyStart(g):g.start)({...home,sky:{biome,sun:.45,cover:.35},vista:/^repere/.test(vista)?'repere':vista==='air'?'foot':vista,nth:+(vista.slice(6)||0),...vista==='air'&&{altitude:110},animals:[],third:true,quality:'high'});
+        await g.turn(0,{foot:.16,wall:.3,air:.1,crest:-.05}[vista]??.16);
+        await g.pause(500);await g.shot(name);
+        await g.context.close();
+      }
+  },
+  /** One world per signature: SPEE_QA_OWN=fleuves:fleuve,cristal:repere0,cristal:dedans … (signature:view[:sun]). */
+  async mondes(){
+    const views=(process.env.SPEE_QA_OWN||'fleuves:fleuve,cristal:repere-geode,cristal:dedans-geode,cathedrale:plaine,dos:colosse,ilots:repere-ilots').split(',').map(v=>v.split(':'));
+    for(const [own,vista,sun='.45'] of views){
+      const [view,mark]=vista.split('-');
+      const name=`monde-${own}-${vista}`,g=await open(name,{size:[1280,720]});
+      await g.start({...home,sky:{own,sun:+sun,cover:.35},...view==='colosse'?{titan:{plan:mark||'montagne',distance:150,side:1}}:{vista:view,mark},animals:[],third:view!=='dedans',quality:'high'});
+      assert.equal(await g.page.locator('[data-exo-signature]').getAttribute('data-exo-signature'),own);
+      await g.turn(0,{fleuve:.1,repere:.2,dedans:.22,plaine:.08,colosse:.14}[view]);
+      await g.pause(500);await g.shot(name);await g.context.close();
+    }
+  },
+  /** Cities: SPEE_QA_CITY=neon:rue:-.4,ivoire:toit:.5 … (style:view:sun). */
+  async cites(){
+    const spots={rue:{at:[0,-120],look:[0,0]},place:{at:[0,-37],look:[0,0]},toit:{at:'roof',look:[0,0]},porte:{at:[3,-430],look:[0,0]},loin:{at:[300,-1500],look:[0,0]},ciel:{at:[200,-900],look:[0,0]}};
+    for(const [style,view,sun='.45'] of (process.env.SPEE_QA_CITY||'neon:rue:-.4').split(',').map(v=>v.split(':'))){
+      const name=`cite-${style}-${view}-${+sun<0?'nuit':'jour'}`,g=await open(name,{size:[1280,720]});
+      await (view==='ciel'?skyStart(g):g.start)({...home,city:{style,sun:+sun,...spots[view]},animals:[],third:true,quality:process.env.SPEE_QA_QUALITY||'high',...view==='ciel'?{altitude:420}:{}});
+      await g.turn(0,{rue:.1,place:.12,toit:-.02,porte:.12,loin:.05,ciel:-.25}[view]);
+      await g.pause(700);await g.shot(name);
+      (report.cites??={})[name]=await g.page.evaluate(()=>({...document.querySelector('[data-city]')?.dataset,range:document.querySelector('[data-city-range]')?.dataset.cityRange}));
+      await g.context.close();
+    }
+  },
+  /** The law of the streets: a notice taken at a terminal, then a sentinel that aims, fires and falls. */
+  async citeloi(){
+    const g=await open('citeloi',{size:[1280,720]}),{page}=g,style=process.env.SPEE_QA_STYLE||'neon';page.setDefaultTimeout(60000);
+    await g.start({...home,city:{style,sun:-.4,at:[5,2.6],look:[5,8]},animals:[],third:true,quality:'high',hunt:{health:100,kits:3}});
+    await page.locator('[data-exo-action=consult]').waitFor();await g.shot('200-borne');
+    await g.key('e');await page.locator('[data-city-notice]').waitFor();await g.shot('201-avis');
+    await g.key('e');await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.cities')||'{}').contract);
+    await page.keyboard.down('s');await page.locator('[data-city-wanted]').waitFor();await g.pause(500);await page.keyboard.up('s');await g.pause(400);await g.shot('202-piste');
+    report.avis=await page.evaluate(()=>({...document.querySelector('[data-city-wanted]').dataset}));
+    await g.context.close();
+  },
+  async citecombat(){
+    const g=await open('citecombat',{size:[1280,720]}),{page}=g,style=process.env.SPEE_QA_STYLE||'neon';page.setDefaultTimeout(60000);
+    await g.start({...home,city:{style,sun:-.4,at:[0,-120],look:[0,0]},animals:[],third:true,quality:'high',hunt:{health:100,kits:3}});
+    const seen=()=>page.evaluate(()=>{const f=document.querySelector('[data-city-foe]')?.dataset;return {hp:f?+f.cityFoeHp:null,mode:f?.cityFoeMode,kind:f?.cityFoe,level:document.querySelector('[data-city]')?.dataset.cityLevel};});
+    await page.waitForFunction(()=>document.querySelector('[data-city-foe-mode=tell]'));await g.shot('203-vise');
+    let hurt=false,s=await seen();
+    for(let i=0;i<26;i++){
+      await g.key('r');await g.pause(140);if(i===1)await g.shot('204-echange');await g.pause(260);
+      const n=await seen();if(n.hp!==null&&n.hp<1&&!hurt){hurt=true;await g.shot('205-touche');}
+      if(hurt&&(n.hp===null||n.hp===1)&&s.hp<1)break;
+      s=n;
+    }
+    assert.ok(hurt,'la sentinelle est touchée');report.combat=await seen();await g.shot('206-apres');
+    await g.context.close();
+  },
+  async citetactile(){
+    const g=await open('citetactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(60000);
+    await g.start({...home,city:{style:'ivoire',sun:.45,at:[5,2.6],look:[5,8]},animals:[],quality:'eco'});
+    await page.locator('[data-exo-action=consult]').tap();await page.locator('[data-city-notice]').waitFor();await g.shot('207-avis-390');
+    await page.locator('[data-city-notice] button').tap();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.cities')||'{}').contract);
+    await g.pause(400);await g.shot('208-apres-390');report.citetactile=await g.overlaps();
+    await g.context.close();
+  },
   /** Sky, light and weather: each view stands under a real sky of the catalogue. */
   async ciel(){
     const wanted=(process.env.SPEE_QA_SKY||Object.keys(skies).join()).split(',');
@@ -639,6 +1027,303 @@ const scenes={
     await g.pause(300);await g.shot('121-rencontre');
     await g.key('l');await page.getByRole('button',{name:'Peuples'}).click();await page.locator('[data-book-people]').waitFor();await g.shot('122-peuples');
     await g.context.close();
+  },
+  /** A call in the rain: the beast leaves its path, reaches the device and breaks it. */
+  async leurre(){
+    const g=await open('leurre',{size:[1280,720]}),{page}=g;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'jungle',sun:.5,fall:.8},third:true,quality:'high',animals:[stalker(44,.12),{niche:'grazer',distance:27,bearing:-.3,heading:1.2}],surveyed:['stalker','grazer'],hunt:{health:100}});
+    await page.locator('[data-exo-air]').waitFor({state:'attached'});
+    await g.key('c');await g.key('j');await page.locator('[data-hunt-decoy]').waitFor({state:'attached'});
+    await g.pause(1500);await g.shot('130-leurre');
+    await g.pause(3500);await g.shot('131-attire');
+    await page.waitForFunction(()=>!document.querySelector('[data-hunt-decoy]'));
+    await g.context.close();
+  },
+  /** Colossi: watched from afar, then fought knot by knot. SPEE_QA_TITAN and SPEE_QA_BIOME choose another one. */
+  async colosse(){
+    const g=await open('colosse',{size:[1280,720]}),{page}=g,plan=process.env.SPEE_QA_TITAN||'longcou',biome=process.env.SPEE_QA_BIOME||'jungle';
+    page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{biome,sun:.5,cover:.35,titan:plan},titan:{plan,distance:+(process.env.SPEE_QA_RANGE||95),side:1},third:true,quality:'high',animals:[],hunt:{health:100}});
+    await page.locator('[data-titan]').waitFor();await g.pause(500);await g.shot('140-'+plan+'-horizon');
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.colossi')||'{}').seen?.length===1);
+    await g.shot('141-'+plan+'-observe');
+    await g.key('l');await page.getByRole('button',{name:'Colosses'}).click();await page.locator('[data-book-titan]').waitFor();await g.shot('142-registre');
+    await g.context.close();
+  },
+  async colosseduel(){
+    const g=await open('colosseduel',{size:[1280,720]}),{page}=g,plan=process.env.SPEE_QA_TITAN||'belier',biome=process.env.SPEE_QA_BIOME||'jungle';
+    page.setDefaultTimeout(230000);
+    await g.start({...home,sky:{biome,sun:.5,cover:.35,titan:plan},titan:{plan,distance:17,side:.4},third:true,quality:'high',animals:[],hunt:{health:100}});
+    await page.waitForFunction(()=>['hunt','tell'].includes(document.querySelector('[data-titan]')?.dataset.titan));
+    await page.waitForFunction(()=>document.querySelector('[data-titan]')?.dataset.titan==='tell');await g.pause(350);await g.shot('143-'+plan+'-menace');
+    await page.waitForFunction(()=>document.querySelector('[data-titan]')?.dataset.titan==='recover');await g.shot('144-'+plan+'-impact');
+    await g.context.close();
+  },
+  /** Up a limb, along the back, held through each thrash as a player would, then blades in the master knot. */
+  async monture(){
+    const plan=process.env.SPEE_QA_TITAN||'belier',g=await open('monture',{size:[720,450]}),{page}=g,end=Date.now()+95000;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'jungle',sun:.5,cover:.35,titan:plan},titan:{plan,grab:true,distance:9},third:true,quality:'eco',animals:[],hunt:{health:100}});
+    await page.locator('[data-exo-action=interact]').filter({hasText:'Grimper'}).waitFor();await g.key('e');await page.locator('[data-titan-ride]').waitFor();
+    const down=new Set(),hold=async(k,on)=>{if(on!==down.has(k)){await page.keyboard[on?'down':'up'](k);down[on?'add':'delete'](k);}},shown=new Set();
+    const shot=async n=>{if(!shown.has(n)){shown.add(n);await g.shot('15'+shown.size+'-'+plan+'-'+n);}};
+    let struck=0,seen={};
+    while(Date.now()<end&&seen.mode!=='down'){
+      seen=await page.evaluate(()=>{const r=document.querySelector('[data-titan-ride]')?.dataset,t=document.querySelector('[data-titan]')?.dataset;return {on:r?.titanRide,grip:+r?.titanGrip,reach:!!r?.titanReach,way:+r?.titanWay,mode:t?.titan,master:+t?.titanMaster};});
+      if(!seen.on)break;
+      const wild=seen.mode==='tell'||seen.mode==='strike';
+      await hold('e',wild);
+      // Towards the arrow, as a player steers.
+      const go=!wild&&!seen.reach,back=seen.on==='back';
+      await hold('w',go&&(!back||Math.cos(seen.way)>.38));await hold('s',go&&back&&Math.cos(seen.way)<-.38);
+      await hold('d',go&&back&&Math.sin(seen.way)>.38);await hold('a',go&&back&&Math.sin(seen.way)<-.38);
+      if(seen.mode==='strike')await shot('se-debat');
+      else if(seen.on==='limb')await shot('membre');else if(!seen.reach)await shot('dos');
+      else{await shot('nuque');if(!wild){await g.key('f');struck++;}}
+      await g.pause(120);
+    }
+    if(seen.mode==='down')await shot('a-terre');
+    report.monture={...seen,struck,vues:[...shown]};
+    assert.ok(seen.on,'la prise a lâché');assert.equal(seen.mode,'down','les lames l’ont couché');
+    await g.context.close();
+  },
+  /** From the first steps to the gallop: trust, the wild ride, the saddle, a call, a blow in passing. */
+  async destrier(){
+    const g=await open('destrier'),{page}=g,sky={biome:process.env.SPEE_QA_BIOME||'jungle',sun:.45,cover:.3,steed:true};page.setDefaultTimeout(60000);
+    await g.start({...home,sky,steed:{distance:13},third:true,quality:'high',animals:[]});
+    await page.locator('[data-steed]').waitFor();await g.pause(400);await g.shot('300-sauvage');
+    await page.keyboard.down('w');await page.locator('[data-grasp=offer]').waitFor();await page.keyboard.up('w');await page.keyboard.down('e');
+    await page.waitForFunction(()=>Number(document.querySelector('[data-steed]')?.dataset.steedTrust)>.45,null,{polling:60});await page.evaluate(()=>window.speeFreeze());await g.shot('301-confiance');await g.go();await page.keyboard.up('e');
+    await page.keyboard.down('w');await page.locator('[data-exo-action=interact]').filter({hasText:'Sauter sur son dos'}).waitFor();await page.keyboard.up('w');await g.shot('302-a-portee');await g.key('e');
+    await page.locator('[data-buck]').waitFor();
+    const down=new Set(),hold=async(k,on)=>{if(on!==down.has(k)){await page.keyboard[on?'down':'up'](k);down[on?'add':'delete'](k);}},shown=new Set(),end=Date.now()+90000;let calm=0;
+    while(Date.now()<end){
+      const b=await page.evaluate(()=>{const d=document.querySelector('[data-buck]')?.dataset;return d&&{kick:d.buck,pull:!!d.buckPull,calm:+d.buckCalm,grip:+d.buckGrip};});
+      if(!b)break;calm=b.calm;
+      await hold('d',b.kick==='left');await hold('a',b.kick==='right');await hold('w',b.kick==='rear');
+      if(b.pull&&!shown.has(b.kick)){shown.add(b.kick);await page.evaluate(()=>window.speeFreeze());await g.shot('303-'+b.kick);await g.go();}
+      await g.pause(60);
+    }
+    for(const k of [...down])await hold(k,false);
+    await page.locator('[data-riding]').waitFor();report.destrier={calm,ecarts:[...shown]};await g.pause(500);await g.shot('304-apprivoise');
+    await page.keyboard.down('w');await g.pause(900);await g.shot('305-pas');await page.keyboard.down('Shift');await page.waitForFunction(()=>document.querySelector('[data-riding=gallop]'),null,{polling:40});await g.pause(900);await page.evaluate(()=>window.speeFreeze());await g.shot('306-galop');await g.go();
+    report.destrier.allure=Number(await page.locator('[data-riding]').getAttribute('data-riding-pace'));assert.ok(report.destrier.allure>12);
+    await page.keyboard.up('Shift');await page.keyboard.up('w');await g.pause(1800);await g.key('e');await page.locator('[data-mount-near]').waitFor();await g.pause(500);await g.shot('307-a-pied');
+    await g.key('l');await page.getByRole('button',{name:'Montures'}).click();await page.locator('[data-book-mount]').waitFor();await g.shot('308-ecurie');
+    await g.context.close();
+  },
+  /** A mount already won: horse or beast of the catalogue, seen from the side, in the first person and at the gallop. */
+  async selle(){
+    for(const kind of (process.env.SPEE_QA_MONTURE||'destrier').split(',')){
+      const g=await open('selle-'+kind),{page}=g,name='310-'+kind;page.setDefaultTimeout(60000);
+      await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.4,cover:.2},steed:{distance:3.2,own:kind},third:true,quality:'high',animals:[]});
+      await page.locator('[data-exo-action=interact]').filter({hasText:'Monter'}).waitFor();await g.pause(400);await g.shot(name+'-a-cote');await g.key('e');await page.locator('[data-riding]').waitFor();await g.pause(700);
+      await g.turn(1.3,.02);await g.pause(500);await g.shot(name+'-profil');await g.turn(-1.3,0);
+      await page.keyboard.down('w');await page.keyboard.down('Shift');await g.pause(2600);await page.evaluate(()=>window.speeFreeze());await g.shot(name+'-galop');await g.go();
+      await page.keyboard.down('Space');await g.pause(420);await page.keyboard.up('Space');await g.pause(360);await page.evaluate(()=>window.speeFreeze());await g.shot(name+'-saut');await g.go();await page.keyboard.up('Shift');await page.keyboard.up('w');
+      await g.key('v');await g.pause(600);await g.shot(name+'-interne');
+      await g.context.close();
+    }
+  },
+  async destriertactile(){
+    const g=await open('destriertactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
+    await g.start({...home,sky:{biome:'desert',sun:.4,cover:.2},steed:{distance:3.2,own:'destrier'},third:true,quality:'eco',animals:[]});
+    await page.locator('[data-exo-action=interact]').filter({hasText:'Monter'}).waitFor();await g.pause(500);await g.shot('320-monture-390');assert.deepEqual(await g.overlaps(),[]);
+    await page.locator('[data-exo-action=interact]').filter({hasText:'Monter'}).tap();await page.locator('[data-riding]').waitFor();await g.pause(700);await g.shot('321-en-selle-390');assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
+  async rodeotactile(){
+    const g=await open('rodeotactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
+    await g.start({...home,sky:{biome:'jungle',sun:.45,cover:.3,steed:true},steed:{distance:7},third:true,quality:'eco',animals:[]});
+    await page.locator('[data-steed]').waitFor();await g.pause(500);await g.shot('322-sauvage-390');assert.deepEqual(await g.overlaps(),[]);
+    // The finger stays down until trust is won: the button leaves, and the hand must open with it.
+    const box=await page.locator('[data-grasp=offer]').boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
+    await page.waitForFunction(()=>Number(document.querySelector('[data-steed]')?.dataset.steedTrust)>.12,null,{polling:60});await g.shot('323-main-tendue-390');assert.deepEqual(await g.overlaps(),[]);
+    await page.waitForFunction(()=>document.querySelector('[data-steed]')&&!document.querySelector('[data-grasp=offer]'),null,{polling:60});await page.mouse.up();
+    report.rodeotactile=Number(await page.locator('[data-steed]').getAttribute('data-steed-trust'));assert.ok(report.rodeotactile>=.3);
+    await g.context.close();
+  },
+  async monturetactile(){
+    const g=await open('monturetactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
+    await g.start({...home,sky:{biome:'jungle',sun:.5,cover:.2,titan:'belier'},titan:{plan:'belier',grab:true,distance:9},quality:'eco',animals:[],hunt:{health:62}});
+    await page.locator('[data-exo-action=interact]').filter({hasText:'Grimper'}).tap();await page.locator('[data-titan-ride]').waitFor();await g.pause(600);await g.shot('154-monture-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
+  async colossetactile(){
+    const g=await open('colossetactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{biome:'desert',sun:.5,cover:.2,titan:'montagne'},titan:{plan:'montagne',distance:85,side:.8},animals:[],hunt:{health:62}});
+    await page.locator('[data-titan]').waitFor();await g.pause(700);await g.shot('145-colosse-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
+  // The bracelet: its panel, then each device at the moment that shows it.
+  async bracelet(){
+    const g=await open('bracelet',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'jungle',sun:.6,fall:0},third:true,quality:'high',animals:[{niche:'grazer',distance:34,bearing:.4,heading:1.2}],surveyed:['grazer'],hunt:{health:62,charge:60}});
+    await g.key('7');await page.locator(panel).waitFor();await g.pause(900);await g.shot('200-bracelet');await g.key('Escape');await g.key('v');await g.pause(600);await g.key('7');await g.pause(900);await g.shot('207-bracelet-vue');await g.key('Escape');await g.key('v');await g.pause(500);await g.key('7');await page.locator(panel).waitFor();
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.key('4');await page.locator('[data-tech-shield]').waitFor({state:'attached'});await g.pause(900);await g.shot('201-bouclier-dos');
+    await g.key('v');await g.pause(700);await g.shot('202-bouclier-vue');
+    await g.context.close();
+  },
+  async carte(){
+    const g=await open('carte',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'jungle',sun:.6,fall:0},third:false,quality:'high',animals:[{niche:'grazer',distance:34,bearing:.4,heading:1.2}],surveyed:['grazer'],hunt:{health:62,charge:4}});
+    await wield(8);await g.turn(0,-.5);await g.pause(1200);await g.shot('206-puits');await g.turn(0,.5);
+    await wield(7);await page.locator('[data-tech-map]').waitFor({state:'attached'});await g.pause(1600);await g.shot('203-carte-vue');
+    await g.key('v');await g.pause(900);await g.shot('204-carte-dos');await wield(7);await g.key('v');await g.pause(500);await g.key('h');await g.pause(1000);await g.shot('208-soin-vue');
+    await g.context.close();
+  },
+  async mines(){
+    const g=await open('mines',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'desert',sun:.12,fall:0},third:false,quality:'high',animals:[stalker(46,.05)],surveyed:['stalker'],hunt:{health:100}});
+    await g.turn(0,-.3);await wield(1);await g.pause(250);await g.shot('210-mine-vol');await g.pause(1500);await g.shot('211-mine-posee');
+    await wield(6);await g.pause(120);await g.shot('212-faucon');
+    await wield(2);await g.pause(1700);await g.shot('213-filet');
+    await wield(3);await g.pause(780);await g.shot('214-onde');
+    await g.context.close();
+  },
+  // On open ground: the knee that heals, the line, the mine under a charge, the liquid.
+  async outils(){
+    const g=await open('outils',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'desert',sun:.4,fall:0},third:true,quality:'high',animals:[stalker(24,.02)],surveyed:['stalker'],hunt:{health:62}});
+    await g.key('h');await g.pause(1000);await g.shot('205-soin-dos');await g.pause(1300);
+    await wield(5);await g.pause(130);await g.shot('217-grappin');await g.pause(6000);
+    await wield(4);await g.pause(900);await g.shot('218-bouclier-face');await wield(4);
+    await g.context.close();
+  },
+  async embuscade(){
+    const g=await open('embuscade',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'desert',sun:.12,fall:0},third:false,quality:'high',animals:[stalker(20,.02)],surveyed:['stalker'],hunt:{health:100}});
+    await g.turn(0,-.42);await wield(1);await g.turn(0,.3);
+    await page.waitForFunction(()=>/Mine déclenchée/.test(document.body.textContent),null,{polling:30});await g.pause(60);await g.shot('219-mine-saute');
+    await g.turn(0,-1);await wield(9);await g.pause(420);await g.shot('209-dissolvant');
+    await g.context.close();
+  },
+  /** A banished hunter, from the first click behind the hunter to the count of the bracelet. */
+  async banni(){
+    const quality=process.env.SPEE_QA_QUALITY||'eco',g=await open('banni',{size:[1280,720]}),{page}=g,b=banned(g);page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{exile:1,biome:'',sun:.4,fall:0},third:true,quality,animals:[],hunt:{health:100,kits:3},away:60,meetS:9,meetHp:130,meetHarm:5});
+    await page.waitForFunction(()=>/cliquetis/.test(document.body.textContent),null,{polling:30});await g.shot('240-cliquetis');
+    await page.locator('[data-banned]').waitFor({state:'attached'});await b.face();await g.shot('241-sous-voile');
+    for(let i=0;i<5&&await page.evaluate(()=>document.querySelector('[data-hunt-vision]')?.dataset.huntVision)!=='current';i++){await g.key('t');await g.pause(120);}
+    await b.face();await g.pause(500);await g.shot('242-courant');
+    await b.when('aim',()=>g.pause(650));await g.shot('243-visee');
+    let s=await b.fight({until:v=>v.mode==='tell'});await g.shot('244-garde');
+    s=await b.fight({until:v=>v.hp<.8});await g.shot('245-touche');
+    s=await b.fight({until:v=>v.mode==='care'||v.mode==='down'});if(s.mode==='care'){await g.pause(1500);await b.face();await g.shot('246-plaies');}
+    s=await b.fight({until:v=>v.mode==='down'});assert.equal(s.mode,'down');await g.pause(700);await b.face();await g.shot('247-bracelet');
+    assert.deepEqual(await g.overlaps(),[]);
+    await b.reach();await page.keyboard.down('e');await g.pause(500);await g.shot('248-arrache');
+    await page.waitForFunction(()=>/Masque arraché/.test(document.body.textContent),null,{polling:50});await page.keyboard.up('e');await g.pause(300);await g.shot('249-masque');
+    await g.key('l');await page.locator('[data-book-banned]').waitFor();await g.shot('250-carnet');report.banni=await page.locator('[data-book-banned]').textContent();
+    await g.context.close();
+  },
+  /** The same hunter called to a duel: masks down, blades only. */
+  async defi(){
+    const quality=process.env.SPEE_QA_QUALITY||'eco',g=await open('defi',{size:[1280,720]}),{page}=g,b=banned(g);page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{exile:0,biome:'',sun:.25,fall:0},third:true,quality,animals:[],hunt:{health:100,kits:3},away:60,meetS:4,meetM:16,meetHp:90});
+    await page.locator('[data-banned]').waitFor({state:'attached'});
+    await b.fight({until:()=>page.locator('[data-banned-call]').isVisible(),strike:false});await g.shot('251-appel');
+    await g.key('e');await page.locator('[data-banned-oath=sworn]').waitFor();await g.pause(900);await b.face();await g.shot('252-masques-bas');
+    let s=await b.fight({until:v=>v.mode==='strike'});await g.shot('253-duel');
+    s=await b.fight({until:v=>v.mode==='down'||v.oath==='broken'});report.defi=s;await g.pause(800);await b.face();await g.shot('254-'+(s.oath==='broken'?'parjure':'genou'));
+    if(s.oath==='sworn'){await b.reach();await page.keyboard.down('e');await page.waitForFunction(()=>/Duel gagné/.test(document.body.textContent),null,{polling:50});await page.keyboard.up('e');
+      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.banned')||'null'));report.defiSaved=saved;}
+    await g.pause(500);await g.shot('255-fin');
+    await g.context.close();
+  },
+  async bannitactile(){
+    const g=await open('bannitactile',{size:[390,844],touch:true}),{page}=g,b=banned(g);page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{exile:0,biome:'',sun:.4,fall:0},quality:'eco',animals:[],hunt:{health:100,kits:3},away:60,meetS:3});
+    await page.locator('[data-banned]').waitFor({state:'attached'});await b.fight({until:()=>page.locator('[data-banned-call]').isVisible(),strike:false});
+    await g.shot('256-appel-390');report.bannitactile=await g.overlaps();assert.deepEqual(report.bannitactile,[]);
+    await page.locator('[data-banned-call]').tap();await page.locator('[data-banned-oath=sworn]').waitFor();await g.pause(700);await g.shot('257-duel-390');
+    await g.context.close();
+  },
+  async bombe(){
+    const g=await open('bombe',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'desert',sun:.3,fall:0},third:true,quality:'high',animals:[stalker(20,.6)],surveyed:['stalker'],hunt:{health:100},away:70});
+    await wield(0);await page.locator('[data-tech-count]').waitFor({state:'attached'});await g.pause(1300);await g.shot('215-bombe');
+    assert.deepEqual(await g.overlaps(),[]);
+    // Run out of the blast, then look back at it.
+    await g.turn(Math.PI,0);await page.keyboard.down('ShiftLeft');await page.keyboard.down('KeyW');
+    await page.waitForFunction(()=>+document.querySelector('[data-tech-count]')?.dataset.techCount<2.2,null,{polling:30});
+    await page.keyboard.up('KeyW');await page.keyboard.up('ShiftLeft');await g.turn(Math.PI,.1);
+    await page.waitForFunction(()=>document.querySelector('[data-tech-lost]')||document.querySelector('[data-hunt-health="0"]'),null,{polling:30});await g.pause(420);await g.shot('216-souffle');
+    await g.context.close();
+  },
+  async visions(){
+    const g=await open('visions',{size:[1280,720]}),{page}=g;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:'jungle',sun:.5,fall:0},quality:'high',animals:[stalker(15,.12),{niche:'grazer',distance:18,bearing:-.25,heading:1.2}],surveyed:['stalker','grazer'],hunt:{health:100}});
+    await g.key('c');
+    for(const name of ['chaleur','traces','relief','courant','vivant']){await g.key('t');await g.pause(700);await g.shot('22'+['chaleur','traces','relief','courant','vivant'].indexOf(name)+'-'+name);}
+    await g.context.close();
+  },
+  async braceletactile(){
+    const g=await open('braceletactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,animals:[stalker(40,.1)],surveyed:['stalker'],hunt:{health:62}});
+    await page.locator('[data-hunt-action=gauntlet]').tap();await page.locator('[data-tech-panel]').waitFor();await g.pause(700);await g.shot('230-bracelet-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await page.locator('[data-tech=shield]').tap();await page.locator('[data-tech-shield]').waitFor({state:'attached'});await g.pause(700);await g.shot('231-bouclier-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
+  async leurretactile(){
+    const g=await open('leurretactile',{size:[390,844],touch:true}),{page}=g;
+    page.setDefaultTimeout(60000);
+    await g.start({...home,animals:[stalker(40,.1)],surveyed:['stalker'],hunt:{health:62}});
+    await page.locator('[data-hunt-action=veil]').tap();await page.locator('[data-hunt-action=decoy]').tap();
+    await page.locator('[data-hunt-decoy]').waitFor({state:'attached'});await g.pause(900);await g.shot('132-leurre-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await g.context.close();
+  },
+  /** Two traps and a sensor thrown, a beast called over them, held, then freed. */
+  async pieges(){
+    const g=await open('pieges',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.5,cover:.2},third:true,quality:'high',animals:[{...stalker(46,.05)}],surveyed:['stalker'],hunt:{health:100}});
+    await g.key('c');
+    await g.key('4');await page.locator('[data-hunt-traps="2"]').waitFor({state:'attached'});
+    await g.pause(1300);await g.shot('170-piege-arme');
+    await g.key('5');await page.locator('[data-hunt-sensors="1"]').waitFor({state:'attached'});await g.pause(1300);await g.shot('171-capteur');
+    await g.key('4');await g.pause(500);await g.key('j');
+    await page.locator('[data-hunt-marks]').waitFor({state:'attached'});await g.shot('172-marque');
+    await g.context.close();
+  },
+  /** A call laid on a trap, both where the eye rests: the leg is caught, then torn loose. */
+  async prise(){
+    const g=await open('prise',{size:[960,600]}),{page}=g;page.setDefaultTimeout(95000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'desert',sun:.5,cover:.2},third:true,quality:'eco',animals:[stalker(24,.05)],surveyed:['stalker'],hunt:{health:100}});
+    await page.keyboard.down('ArrowDown');await g.pause(420);await page.keyboard.up('ArrowDown');await g.key('c');await g.key('4');await page.locator('[data-hunt-traps="2"]').waitFor({state:'attached'});await g.pause(700);await g.key('j');
+    await page.locator('[data-hunt-held]').waitFor({state:'attached'});await g.pause(300);await g.shot('173-prise');
+    await page.waitForFunction(()=>!document.querySelector('[data-hunt-held]'),null,{polling:30});await g.shot('174-libre');
+    await g.context.close();
+  },
+  async piegestactile(){
+    for(const [name,size] of [['390',[390,844]],['844',[844,390]]]){
+      const g=await open('piegestactile-'+name,{size,touch:true}),{page}=g;page.setDefaultTimeout(60000);
+      await g.start({...home,animals:[stalker(34,.1)],surveyed:['stalker'],hunt:{health:62}});
+      await page.locator('[data-hunt-action=trap]').tap();await page.locator('[data-hunt-traps="2"]').waitFor({state:'attached'});await g.pause(700);
+      await page.locator('[data-hunt-action=sensor]').tap();await page.locator('[data-hunt-sensors="1"]').waitFor({state:'attached'});await g.pause(1200);await g.shot('175-pieges-'+name);
+      assert.deepEqual(await g.overlaps(),[]);
+      await g.context.close();
+    }
   },
   async cadence(){
     const g=await open('cadence');

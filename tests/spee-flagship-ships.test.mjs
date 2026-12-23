@@ -13,9 +13,10 @@ const { outputFiles } = await build({
     export { RescueWinch } from './app/game/spee/RetrievalRig';
     export { WELL_Z } from './app/game/spee/planetFrame';
     export { flagshipHulls } from './app/game/systems/flagshipHulls';
+    export { cannonMouths } from './app/game/spee/flagshipFlight';
   ` }, bundle: true, format: 'iife', globalName: 'ships', platform: 'node', write: false,
 });
-const { createShip, createHunter, setShipFlying, landingConfiguration, PilotSeat, RescueWinch, WELL_Z, flagshipHulls } =
+const { createShip, createHunter, setShipFlying, landingConfiguration, PilotSeat, RescueWinch, WELL_Z, flagshipHulls, cannonMouths } =
   runInThisContext(outputFiles[0].text + '\nships', { filename: 'spee-flagship-ships.js' });
 
 // Préordre avec arité : même hiérarchie, attributs binaires (index compris), matériaux
@@ -46,10 +47,12 @@ function fingerprint(ship) {
 }
 
 // Un passage de chaque côté de la verrière transparente, comme WebGLRenderer.
+// Les pièces déployées en vol haut ont leur propre budget, plus bas.
 function budget(ship, visibleOnly) {
+  const extra = deployedMeshes(ship);
   let triangles = 0, calls = 0;
   ship[visibleOnly ? 'traverseVisible' : 'traverse'](node => {
-    if (!node.isMesh) return;
+    if (!node.isMesh || extra.has(node)) return;
     const { geometry: g, material: m } = node;
     assert.ok(!Array.isArray(m) && !node.isInstancedMesh);
     const passes = m.transparent && m.side === DoubleSide && !m.forceSinglePass ? 2 : 1;
@@ -68,10 +71,16 @@ test('sans fiche, skiff de référence à l’identique, avec ou sans baie', () 
   assert.equal(fingerprint(createShip(true)), 'fee81bacde0eb28500d5eb797f1e172e8cca324d4df4f6b4c0605c2e193b2dfc');
 });
 
+// Lame de quille, tambour, ailes et berceau : repliés près du sol, hors gabarit en vol.
+function deployedMeshes(ship) {
+  return new Set(ship.getObjectByName('flight-parts')?.getObjectsByProperty('isMesh', true));
+}
+
 function meshes(ship) {
+  const extra = deployedMeshes(ship);
   ship.updateMatrixWorld(true);
   const result = [];
-  ship.traverseVisible(node => { if (node.isMesh) result.push(node); });
+  ship.traverseVisible(node => { if (node.isMesh && !extra.has(node)) result.push(node); });
   return result;
 }
 
@@ -141,9 +150,12 @@ for (const spec of hulls) {
         assert.ok(box.min.y >= -1e-6 && box.max.y < height + .03);
         if (!flying) near(box.min.y, 0);
         // Même en comptant les pièces cachées, rien ne dépasse une fois rangé.
-        else near(new Box3().setFromObject(ship, true).getSize(new Vector3()).z, length, .03);
+        else {
+          ship.getObjectByName('flight-parts')?.removeFromParent();
+          near(new Box3().setFromObject(ship, true).getSize(new Vector3()).z, length, .03);
+        }
       }
-      const ink = new Color(spec.palette.thruster), tint = new Color();
+      const ink = new Color(rotors[0].userData.thruster), tint = new Color();
       for (const [i, point] of anchors.thrusters.entries()) {
         const anchor = new Vector3(point.x, point.y + height / 2, point.z);
         const fan = rotors[i];
@@ -285,6 +297,45 @@ test('une section et une palette modifiées en mémoire changent les sommets, à
   });
   near(width, station.halfWidth);
   for (const value of Object.values(sample.palette)) assert.ok(paint.has(new Color(value).getHex()), value);
+});
+
+test('les pièces de vol restent dans le gabarit au sol et ne sortent qu’une fois les patins rentrés', t => {
+  for (const spec of hulls) {
+    const ship = createShip(false, spec), root = ship.getObjectByName('flight-parts'), { height, beam } = spec.dimensions;
+    const film = { 'classic-predator-spaceship': ['keel-blade'], 'feral-spaceship': ['crown-drum', 'horned-wings', 'square-burners', 'lower-cradle'] }[spec.id];
+    assert.deepEqual(root?.children.map(n => n.name), film);
+    if (!root) continue;
+    const box = () => { ship.updateMatrixWorld(true); return new Box3().setFromObject(root, true); };
+    setShipFlying(ship, false);
+    assert.equal(root.visible, false);
+    const shut = box();
+    assert.ok(shut.min.y > 0 && shut.max.y < height && shut.max.x < beam / 2, spec.label);
+    setShipFlying(ship, true, false, true, landingConfiguration(7), 0);
+    assert.equal(root.visible, false, 'patins sortis');
+    setShipFlying(ship, true);
+    const open = box();
+    assert.ok(root.visible && open.min.y < -.4 && open.max.y - open.min.y > shut.max.y - shut.min.y + 1.4);
+    const set = deployedMeshes(ship);
+    let triangles = 0;
+    for (const m of set) triangles += (m.geometry.index ?? m.geometry.attributes.position).count / 3;
+    t.diagnostic(`${spec.label} ${triangles} triangles, ${set.size} appels`);
+    assert.ok(triangles < 6000 && set.size <= 8);
+  }
+});
+
+test('deux canons à plasma par coque, bouches dans le gabarit et ouvertes vers l’avant', () => {
+  for (const spec of hulls) {
+    const ship = createShip(false, spec), [x, y, z] = cannonMouths[spec.id];
+    setShipFlying(ship, true);
+    const skin = meshes(ship);
+    for (const m of skin) m.material.side = DoubleSide;
+    for (const s of [-1, 1]) {
+      const ahead = new Raycaster(new Vector3(s * x, y, z - .02), new Vector3(0, 0, -1));
+      assert.equal(ahead.intersectObjects(skin, false).length, 0, spec.label + ' : tir masqué');
+      const core = new Raycaster(new Vector3(s * x + .011, y + .017, z - .02), back).intersectObjects(skin, false)[0];
+      assert.ok(core.distance < .1 && core.object.material.isMeshBasicMaterial, spec.label + ' : bouche');
+    }
+  }
 });
 
 test('Kwei · aucun triangle, même caché, dans le U en avant de la baie', () => {

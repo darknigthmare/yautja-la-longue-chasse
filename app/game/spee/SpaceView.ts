@@ -10,6 +10,8 @@ import {ExoView} from './ExoView';
 import type {HuntScene} from './exoHuntSession';
 import { StarView } from './StarView';
 import type {DuelScene} from './starDuelSession';
+import {driveTuning} from './spaceDrive';
+import {fromBody} from './voyage';
 import { VoyageMarker } from './VoyageMarker';
 import { VoyageSky, voyageBasis } from './VoyageSky';
 import { SpaceTrails } from './SpaceTrails';
@@ -69,6 +71,35 @@ function bridge(){
   return b.build('carrier-bridge');
 }
 
+
+/** The front of the scanner: a sphere that leaves the ship and crosses the sky from the nose to the stern. */
+class ScanWave{
+  private readonly u={age:{value:0},aspect:{value:1},focal:{value:new T.Vector2()},toShip:{value:new T.Matrix4()}};
+  private readonly turn=new T.Quaternion();
+  private readonly mesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:this.u,transparent:true,depthTest:false,depthWrite:false,
+    blending:T.AdditiveBlending,
+    vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=vec4(p,0.,1.);}',
+    fragmentShader:`
+      varying vec2 p;uniform float age;uniform vec2 focal;uniform mat4 toShip;
+      void main(){
+        vec3 d=normalize(mat3(toShip)*vec3(p/focal,-1.));
+        float a=acos(clamp(-d.z,-1.,1.))/3.14159,front=age*1.05;
+        float edge=exp(-pow((a-front)*34.,2.)),wake=smoothstep(front-.32,front,a)*step(a,front);
+        float grid=.55+.45*step(.93,fract(a*46.))+.4*step(.965,fract(atan(d.y,d.x)*7.64));
+        float power=(edge*.85+wake*.13*grid)*(1.-smoothstep(.7,1.,age));
+        gl_FragColor=vec4(mix(vec3(.18,.95,.82),vec3(.8,1.,.95),edge)*power,1.);
+      }`}));
+  constructor(){this.mesh.frustumCulled=false;}
+  render(r:T.WebGLRenderer,c:T.PerspectiveCamera,ship:T.Quaternion,seconds:number){
+    const age=seconds/driveTuning.scan.waveS;
+    if(!(age>=0&&age<1))return;
+    this.u.age.value=age;this.u.focal.value.set(c.projectionMatrix.elements[0],c.projectionMatrix.elements[5]);
+    this.u.toShip.value.makeRotationFromQuaternion(this.turn.copy(ship).invert().multiply(c.quaternion));
+    r.render(this.mesh,c);
+  }
+  dispose(){this.mesh.geometry.dispose();this.mesh.material.dispose();}
+}
+
 /** Metres around the active helm. The globe and both vehicle passes share
  * one viewing direction, with independent depth ranges for each scale. */
 export class SpaceView {
@@ -96,6 +127,17 @@ export class SpaceView {
   private stars?:StarView;
   private interior?:StationInteriorView;
   private exo?:ExoView;
+  private readonly gaze=new T.Quaternion();
+  private readonly shift=new T.Vector3();
+  private readonly bearing=new T.Vector3();
+  private readonly pulseWave=new ScanWave();
+  private still=typeof window!=='undefined'?window.matchMedia?.('(prefers-reduced-motion: reduce)'):undefined;
+  /** Projects a direction of the sky, from the ship, on the glass of the last image. */
+  readonly glass=(d:{x:number;y:number;z:number})=>{
+    const p=this.bearing.copy(d).sub(this.shift).applyQuaternion(this.gaze),m=this.camera.projectionMatrix.elements;
+    if(p.z>=0)return null;
+    return {x:p.x*m[0]/-p.z,y:p.y*m[5]/-p.z};
+  };
 
   constructor(world:World){
     this.world=world;
@@ -156,7 +198,8 @@ export class SpaceView {
       const rise=130+(back-650)*.24;
       c.position.set(0,rise,back).applyQuaternion(this.attitude);
       c.quaternion.copy(this.attitude);
-      c.rotateX(-Math.atan2(rise-15,back-103));
+      // The hull sits low on the glass: what the nose points at stays in sight above it.
+      c.rotateX(-Math.atan2(rise-15,back-103)+.155*Math.min(1,c.aspect));
     }
     c.fov+=pulse*(third?7:4)+jump*(third?22:14);
     const lens=Math.tan(c.fov*Math.PI/360)/Math.tan(64*Math.PI/360);
@@ -180,7 +223,7 @@ export class SpaceView {
     c.updateProjectionMatrix();
   }
 
-  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene){
+  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene,swept=Infinity){
     const log=s.space;
     if(log?.exo){
       (this.exo??=new ExoView(this.world)).render(s,dt,hunt);
@@ -189,7 +232,7 @@ export class SpaceView {
     if(this.exo){this.exo.dispose();this.exo=undefined;}
     if(!log||!this.world.fit(dt))return;
     if(log.interior){
-      (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise));
+      (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise),this.world.hunterId);
       return;
     }
     if(this.interior){this.interior.dispose();this.interior=undefined;}
@@ -205,6 +248,8 @@ export class SpaceView {
     const fast=smoothstep(velocity,45,shuttle?11500:8300);
     const pulse=Number(v?mode==='boost':!!log.pulse);
     const jump=(mode==='jump'||mode==='transit')&&info?Math.sin(Math.PI*clamp(info.progress,0,1)):0;
+    // Beyond the speed of any local flight the stars draw out and the field closes around the hull.
+    const warp=stellar?.mode==='boost'||v?.mode==='boost'?smoothstep(Math.log10(1+velocity),4.2,8.4):0;
     const brake=Number(v?mode==='brake':log.order==='brake');
     const motion={velocity:info?.relativeVelocity??{x:h.east,y:h.up,z:-h.north},
       basis:stellar?voyageBasis(stellar):v?voyageBasis(v):undefined,brake:!!brake,cockpit:!s.third};
@@ -218,7 +263,20 @@ export class SpaceView {
       this.carrier.rotation.set(0,-(log.berth?bayHeading(log):log.carrier.heading),0,'YXZ');
     }else this.carrier.position.set(0,0,0);
     this.world.firstPerson=!s.third;
-    this.aimCamera(log,h,s.third,fast,this.carrier.position.length(),pulse,jump);
+    this.aimCamera(log,h,s.third,fast,this.carrier.position.length(),pulse,Math.max(jump,warp*.62));
+    // Near the air the skiff shares its camera with the atmospheric view: no tremor there.
+    if(pulse&&(v||!shuttle)&&!this.still?.matches){
+      // The hull trembles while the drive winds up, then settles.
+      const shake=.0011+.0034*smoothstep(Math.log10(1+velocity),2.6,3.6)*(1-warp);
+      c.rotateZ(shake*Math.sin(s.time*61));c.rotateX(shake*.7*Math.sin(s.time*47+1.3));c.updateMatrixWorld();
+    }
+    {
+      const flown=v??fromBody(h,log.body??'earth',jd,shuttle),basis=stellar?voyageBasis(stellar):voyageBasis(flown);
+      // From the local frame of the camera to the fixed axes of the sky.
+      basis.multiply(this.gaze.copy(this.attitude).invert());
+      this.shift.copy(c.position).applyQuaternion(basis);
+      this.gaze.copy(basis).multiply(c.quaternion).invert();
+    }
     if(!shuttle)this.carrier.quaternion.copy(this.attitude);
     const visible=together&&(s.third||shuttle)&&this.carrier.position.distanceTo(c.position)<150000;
     if(visible)this.room.update(s.time,jd,log.carrier,shuttle,shuttle?.1:power);
@@ -239,7 +297,7 @@ export class SpaceView {
       this.drive.update({time:s.time,ship:{model:this.skiff,thrust:power*.16,cruise:power,brake,
         velocity:v?{x:0,y:0,z:-velocity}:{x:h.east,y:h.up,z:-h.north}}});
     }else this.drive.hide();
-    this.dial.update(s,h,shuttle,c.aspect,power,v&&info?{speed:info.speed,range:info.range,charge:stellar?.charge??v.charge}:undefined);
+    this.dial.update(s,h,shuttle,c.aspect,power,v&&info?{speed:info.speed,range:info.surface,charge:stellar?.charge??v.charge}:undefined);
     if(!shuttle&&!s.third){
       const lens=Math.tan(c.fov*Math.PI/360)/Math.tan(64*Math.PI/360);
       this.dial.root.position.y*=lens;
@@ -252,7 +310,7 @@ export class SpaceView {
       this.key.position.set(-5,4,9);this.key.intensity=2.1;
       if(stellar){
         const sky=this.stars??=new StarView(orbit.bayMaps.noise);
-        sky.render(renderer,c,stellar,duel);
+        sky.render(renderer,c,stellar,duel,(this.world.hull??CLASSIC_HULL).id);
         this.key.position.copy(sky.sunlight);
         this.solarKey.position.copy(sky.sunlight);
         this.solarKey.intensity=2.1;
@@ -266,7 +324,8 @@ export class SpaceView {
       }else if(terrestrial)orbit.render(dt,h.altitude,h,jd,c);
       else this.world.remoteSky(s,c,dt);
       renderer.autoClear=false;
-      this.trails.render(renderer,c,this.attitude,s.time,pulse,jump,motion);
+      this.trails.render(renderer,c,this.attitude,s.time,pulse,Math.max(jump,warp*.7),motion);
+      this.pulseWave.render(renderer,c,this.attitude,swept);
       const activeSky=stellar?this.stars:this.sky;
       if(v&&activeSky&&!duel)this.marker.render(renderer,c,activeSky.destination,s.third,shuttle,size.y);
       if(terrestrial)this.survey.render(log,renderer,c);
@@ -288,7 +347,7 @@ export class SpaceView {
     this.survey.dispose();
     this.sky?.dispose();
     this.stars?.dispose();
-    this.marker.dispose();
+    this.marker.dispose();this.pulseWave.dispose();
     this.trails.dispose();
     this.corridor.dispose();
     this.room.dispose();

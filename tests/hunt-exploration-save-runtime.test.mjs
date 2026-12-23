@@ -53,6 +53,8 @@ export * from "./systems/carcassSupportsV112";
 export * from "./systems/mimicryProgramV275";
 export * from "./systems/mimicryTrapsV275";
 export * from "./systems/motionDetectorV275";
+export * from "./systems/huntCourseV1";
+export * from "./systems/expansionBossSignaturesV1";
 `,
   resolveDir:fileURLToPath(new URL("../app/game/",import.meta.url)),loader:"tsx",
 },bundle:true,write:false,format:"cjs",platform:"node",jsx:"automatic",

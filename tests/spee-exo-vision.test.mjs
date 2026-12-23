@@ -6,10 +6,10 @@ const {ExoHuntSession, PrintBook, adviseVision, groundWarmth, heatContrast, next
 const metres = (a, b) => Math.hypot(a.lat - b.lat, a.lon - b.lon);
 const walker = (lat, hunter = false) => ({lat, lon: 0, heading: 0, hunter});
 
-test('one key cycles bare eye, heat, traces, relief and comes back', () => {
+test('one key cycles bare eye, heat, traces, relief, current, living and comes back', () => {
   const seen = ['bare'];
-  for (let i = 0; i < 4; i++) seen.push(nextVision(seen.at(-1)));
-  assert.deepEqual(seen, ['bare', 'heat', 'trace', 'relief', 'bare']);
+  for (let i = 0; i < 6; i++) seen.push(nextVision(seen.at(-1)));
+  assert.deepEqual(seen, ['bare', 'heat', 'trace', 'relief', 'current', 'living', 'bare']);
   const s = new ExoHuntSession(null);
   s.cycleVision(); assert.ok(s.thermal);
   s.cycleVision(); assert.equal(s.vision, 'trace'); assert.equal(s.thermal, false);
@@ -85,4 +85,12 @@ test('the reading names the contrast only in heat vision', () => {
   assert.ok(r.sight, 'the staged animal is in the axis');
   assert.ok(r.contrast >= v.contrast.least && r.contrast <= 1);
   assert.equal(r.vision, 'heat');
+});
+
+test('three lenses show bodies; the living one tells anger, fear and those to be spared apart', () => {
+  assert.deepEqual(['bare', 'heat', 'trace', 'relief', 'current', 'living'].filter(api.readsBodies), ['heat', 'current', 'living']);
+  const tone = api.livingTone;
+  const seen = [tone('charge', false), tone('flee', false), tone(undefined, false), tone(undefined, true)].map(t => JSON.stringify(t));
+  assert.equal(new Set(seen).size, seen.length);
+  assert.equal(JSON.stringify(tone('charge', true)), seen[3], 'un petit se lit d’abord comme un petit');
 });

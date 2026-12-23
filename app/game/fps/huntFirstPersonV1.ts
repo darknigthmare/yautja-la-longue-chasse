@@ -67,6 +67,10 @@ export interface HuntFpsFrameV1 {
   hud?: FpsBiomaskHudFrameV1;
   hands?: FpsHandsFrameV1;
   alerts?: readonly string[];
+  /** Danger volumes of the course and the boss, sorted with everything else. */
+  volumes?: readonly { readonly depth: number; paint(context: CanvasRenderingContext2D): void }[];
+  /** Darkness between the scene and the hands, 0 to 1. */
+  veil?: { color: string; alpha: number };
   drawHands(context: CanvasRenderingContext2D): void;
 }
 const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
@@ -352,7 +356,11 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
       context.moveTo(p.from.x, p.from.y); context.lineTo(p.to.x, p.to.y); context.stroke(); context.restore();
     } });
   }
+  for (const volume of frame.volumes ?? []) layers.push({ depth: volume.depth, paint: () => volume.paint(context) });
   layers.sort((a, b) => b.depth - a.depth).forEach(layer => layer.paint());
+  if (frame.veil && frame.veil.alpha > 0) {
+    context.save(); context.globalAlpha = frame.veil.alpha; context.fillStyle = frame.veil.color; context.fillRect(0, 0, w, h); context.restore();
+  }
   frame.drawHands(context);
   if (frame.hud) drawFpsBiomaskHudV1(context, frame.hud);
   const markerLayout = layoutHuntFirstPersonMarkersV1(c, frame.markers, (text, size) => {

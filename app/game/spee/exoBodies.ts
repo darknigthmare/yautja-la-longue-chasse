@@ -4,6 +4,7 @@ import {beastBody} from './exoBeasts';
 import {peopleBody} from './exoPeoples';
 import {plantBody} from './exoPlants';
 import {snareBody} from './exoSnareBodies';
+import {titanBody} from './exoTitans';
 
 /** One mesh for one lineage. `detail` 1 near the eye, less further away. */
 export function lineageBody(l: Lineage, detail = 1): BufferGeometry {
@@ -11,6 +12,7 @@ export function lineageBody(l: Lineage, detail = 1): BufferGeometry {
     case 'beast': return beastBody(l, detail);
     case 'people': return peopleBody(l, detail);
     case 'plant': return plantBody(l, detail);
+    case 'titan': return titanBody(l, detail);
     default: return snareBody(l, detail);
   }
 }

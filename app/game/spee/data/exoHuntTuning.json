@@ -17,6 +17,22 @@
     "startup": 7, "active": 5, "recovery": 15, "cost": 15,
     "damage": 32, "range": 3, "halfArcDeg": 54, "noise": 10
   },
+  "heavy": {
+    "startup": 17, "active": 6, "recovery": 24, "cost": 34,
+    "damage": 68, "range": 3.2, "halfArcDeg": 40, "noise": 16, "staggerTicks": 38, "stepUntilM": 2
+  },
+  "lance": {
+    "startup": 9, "active": 4, "recovery": 18, "cost": 19,
+    "damage": 38, "range": 5.2, "halfArcDeg": 13, "noise": 7
+  },
+  "throw": {
+    "cost": 22, "damage": 62, "range": 34, "halfArcDeg": 4.5, "noise": 9, "cooldown": 26,
+    "fallM": 24, "pickM": 2.4, "leaveM": 400
+  },
+  "parry": {
+    "window": 11, "recovery": 18, "cost": 13, "halfArcDeg": 75, "stunTicks": 70,
+    "riposteTicks": 60, "riposte": 1.6, "refund": 20, "minHarm": 10, "maxHarm": 31, "softened": 0.5
+  },
   "plasma": {
     "charge": 32, "damage": 48, "range": 58, "halfArcDeg": 4,
     "cooldown": 39, "noise": 54
@@ -98,7 +114,7 @@
   },
   "trophy": {
     "range": 2.5, "holdTicks": 96, "honorMax": 1000,
-    "bladeFactor": 1.25, "plasmaFactor": 0.7, "duelFactor": 1.4,
+    "bladeFactor": 1.25, "plasmaFactor": 0.7, "lanceFactor": 1.1, "duelFactor": 1.4,
     "stalkFactor": 1.2, "windowSeconds": 90, "chainAt": 4
   }
 }

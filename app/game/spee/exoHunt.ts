@@ -1,4 +1,7 @@
+import rivals from './data/exoRivals.json';
+import type {RivalEdge} from './exoRivals';
 import tuning from './data/exoHuntTuning.json';
+import {leapTuning as leaping, plungeDamage} from './exoLeap';
 import {light as fireLight} from './data/exoCamp.json';
 import {localHabitats, MATURITY, SENSE_RANGE, type Habitat, type Resident, type ResidentControl} from './biosphere';
 import {REGION_SIZE} from './habitatCells';
@@ -6,7 +9,17 @@ import {clamp, mul, seedOf, type StarNode} from './starCatalog';
 import {makeTerrain, rangeTo, surfaceFrame, travel, wrap, type ExoPoint, type ExoTerrain} from './exoTerrain';
 import type {ExoSurface} from './exoSurface';
 import type {GearEffects} from './exoGear';
+import {armProfile, type ArmProfile, type ArmsKit} from './exoArsenal';
+import {farSecond, mainSecond, recallTuning, recallable, swingOf, type SwingArm} from './exoSecond';
+import {
+  familyOf, flightTuning as flying, launcherOf, rangeds, stockLeft, swollen,
+  type DiscFlight, type Fuse, type Launcher, type LauncherSlot, type Shaft, type Stock, type Volley,
+} from './exoLaunchers';
 import type {SpaceLog} from './space';
+import {clearAir, decoyTuning as lure, type SenseAir} from './exoSenses';
+import {cloneTech, newTech, techTuning, type TechKind, type TechRefusal, type TechState} from './exoTech';
+import {behindShield, shieldTakes, tendTech, runTech} from './exoTechRules';
+import {cloneGadgets, gadgetNear, gadgetReady, gadgetsLeft, gadgetThrow, gadgetTuning as gadgets, sweepField, type Gadget, type GadgetKind} from './exoGadgets';
 import {
   exoHuntBody, exoNiche, exoProtection, exoSpecies, fileExoSurvey, sameExoWorld, validHuntDate,
   type ExoProtection, type ExoSpecies, type ExoWorld, type Niche,
@@ -17,61 +30,150 @@ import {
   type ExoTake, type ExoTaking, type ExoTrophy, type ExoWeapon,
 } from './exoTrophies';
 
-const {clock, hunter, blade, plasma, mask, aim, sense, predators, wound, survey, limits} = tuning;
+const {clock, hunter, plasma, parry, throw: cast, mask, aim, sense, predators, wound, survey, limits} = tuning;
 const perTick = clock.unitsPerSecond / clock.hz;
 const rad = Math.PI / 180;
 const point = ({lat, lon}: ExoPoint) => ({lat, lon});
 
-export type ExoHuntAction = ExoWeapon | 'scan' | 'dodge' | 'heal' | 'core';
+export type ExoHuntAction = ExoWeapon | 'heavy' | 'parry' | 'scan' | 'dodge' | 'heal' | 'core' | 'decoy' | 'plunge' | 'launch' | GadgetKind | `tech:${TechKind}` | `second:${'main' | LauncherSlot}`;
+/** What swings: quick blades, a slow two-handed cut, the held weapon in either use, or a launcher held like a blade. */
+export type ExoArm = SwingArm;
 type BladePhase = 'startup' | 'active' | 'recovery';
-type Behaviour = 'circle' | 'tell' | 'charge' | 'recover' | 'flee' | 'lost';
+type Behaviour = 'circle' | 'tell' | 'charge' | 'recover' | 'flee' | 'lost' | 'held';
 /** action is an edge, harvest and cloak are held. Wind blows towards this bearing in radians. */
 export type ExoHuntInput = {
   jd: number; action?: ExoHuntAction; harvest?: boolean; cloak?: boolean; maskOn?: boolean; wind?: number;
   /** What the hunter wears. Absent, every factor is 1. */
   gear?: GearEffects;
+  /** The weapons worn. Absent, the first blades and the first spear of the hunter. */
+  kit?: ArmsKit;
+  /** The trigger still held: a weapon that can load waits for it to be let go. */
+  draw?: LauncherSlot;
   /** Fires burning nearby. No unhurt predator walks into their light. */
   fires?: readonly ExoPoint[];
   /** Wounds from what is not a resident, such as a plant that hunts. Applied once, on the next tick. */
   harm?: readonly {id: string; damage: number}[];
+  /** What the weather lets through. Absent, the air is calm and clear. */
+  air?: SenseAir;
+  /** The enemy of this world, with what it learnt from the hunter. */
+  rival?: RivalEdge;
+  /** Distance of a foe in the axis that is no resident of this world: a sentinel, a colossus. */
+  mark?: number;
+  /** High on a colossus: nothing on the ground sees or reaches the hunter. */
+  perched?: boolean;
+  /** Height of the feet over the ground during a leap, how loud a landing was, and the metres a ready blade fell. */
+  high?: number; thud?: number; fallen?: number;
+  /** In the saddle: height of the feet, share of a blow that the mount takes, and what its run adds to a blade. */
+  saddle?: {high: number; share: number; impetus: number};
+  /** The chest of a galloping mount, while it runs. Struck once, on contact. */
+  ram?: {range: number; halfArcDeg: number; damage: number; noise: number; staggerTicks: number};
+  /** People live around: no hunter arms the end of a street. */
+  crowd?: boolean;
 };
+/** A call left on the ground. It speaks to the ears only, and brings no honour. */
+export type ExoDecoy = ExoPoint & {from: number; until: number; drawn: Record<string, true>};
 /** Transient encounter information, separate from the resident's metabolic energy. */
 export type ExoEncounter = {
   hp: number; mode: Behaviour; until: number; lastSeen: ExoPoint; forget: number;
   axis: number; fled: boolean; challenged: boolean; ambushed: boolean; woundTick: number;
+  /** It pretends every other time. */
+  feinted?: boolean;
+  /** An open wound: harm per second until a tick, from the tick it was cut. */
+  bleed?: {each: number; from: number; until: number};
+  /** Hooked, and pulled towards the hunter until this tick. */
+  dragged?: number;
 };
 export type ExoTrack = ExoPoint & {tick: number; id: string; heading: number};
 /** Keep between calls, but persist only save. No reference to a resident survives a frame. */
 export type ExoHunt = {
   save: ExoHuntState; world: ExoWorld | null; units: number; pending: ExoHuntAction | null;
-  blade: {phase: BladePhase; until: number; hit: boolean} | null;
+  blade: {arm: ExoArm; phase: BladePhase; until: number; hit: boolean} | null;
+  /** The guard: closed until `until`, then open and slow until `free`. */
+  guard: {until: number; free: number} | null;
+  /** A blow turned aside leaves this long to answer it. */
+  riposteUntil: number;
+  /** Where the thrown spear stands. Null: it is in hand. */
+  spear: (ExoPoint & {tick: number; /** Called back: since when, and when it gets there. */ called?: number; home?: number}) | null;
+  /** A trigger held since this tick, the shots still to leave, a disc in the air, charges about to burst. */
+  swell: {slot: LauncherSlot; from: number} | null; volley: Volley | null; flight: DiscFlight | null; fuses: Fuse[];
+  /** Shafts to take back, what each weapon has left, and the last shot fired. */
+  shafts: Shaft[]; stock: Stock; fired: {slot: LauncherSlot; id: string | null; tick: number} | null;
   dodgeUntil: number; nextDodge: number; nextShot: number; healUntil: number;
   restUntil: number; rechargeAt: number; revealedUntil: number; cloaked: boolean;
+  decoy: ExoDecoy | null; nextDecoy: number;
+  /** Traps and sensors on the ground. Leaving the world brings them back to the belt. */
+  gadgets: Gadget[]; nextThrow: number;
+  /** The devices of the wrist computer. */
+  tech: TechState;
+  /** Resident that comes for the hunter without having sensed them. */
+  rival: string | null;
   taking: ExoTaking | null; actors: Record<string, ExoEncounter>; tracks: ExoTrack[];
 };
+type Reach = Pick<ArmProfile, 'range' | 'halfArcDeg' | 'damage'>;
 type Cue =
-  | {type: 'blade'; phase: BladePhase | 'idle'}
-  | {type: 'plasma' | 'dodge' | 'healStart' | 'healed' | 'healCancel' | 'defeat' | 'core'}
+  /** `blow`: the reach of a weapon that is not the first one of its kind. */
+  | {type: 'blade'; phase: BladePhase | 'idle'; arm: ExoArm; blow?: Reach}
+  | {type: 'bleeding' | 'dragged'; id: string}
+  | {type: 'throw' | 'guard' | 'spear'}
+  /** The bracelet calls back what was thrown. */
+  | {type: 'recall'; by?: string}
+  /** A weapon taken out, put away or made ready again. Told by the hands, not by these rules. */
+  | {type: 'hands'; state: 'draw' | 'stow' | 'care'; slot: 'main' | LauncherSlot}
+  | {type: 'parried' | 'stagger'; id: string}
+  /** `by`: the launcher, when one is worn. `aim`: who the shot goes to. */
+  | {type: 'plasma' | 'launch'; by?: string; blow?: Reach; quiet?: boolean; aim?: string}
+  | {type: 'swell' | 'caught' | 'stuck' | 'fetched'; by: string}
+  | {type: 'netted'; id: string; by: string}
+  | {type: 'blast'; by: string; at: ExoPoint}
+  | {type: 'dodge' | 'healStart' | 'healed' | 'healCancel' | 'defeat' | 'core'}
   | {type: 'cloak'; on: boolean}
-  | {type: 'miss'; weapon: ExoWeapon}
-  | {type: 'refused'; reason: 'busy' | 'mask' | 'charge' | 'stamina' | 'kits' | 'healthy' | 'target' | 'full' | 'core'}
+  | {type: 'decoy'; on: boolean}
+  /** Thrown, ready, or taken back by hand. */
+  | {type: 'gadget'; kind: GadgetKind; state: 'thrown' | 'ready' | 'taken'}
+  | {type: 'snared' | 'freed'; id: string}
+  | {type: 'sensed'; id: string; hunter: boolean; by?: 'drone'}
+  /** A device of the gauntlet: used, ready on the ground, taken back, or out. */
+  | {type: 'tech'; kind: TechKind; state: 'used' | 'ready' | 'taken' | 'off'}
+  | {type: 'burst'; kind: 'mine' | 'shock' | 'destruct'; at: ExoPoint}
+  /** A blow on the open fan. `held` false: the arm gave way. */
+  | {type: 'blocked'; id: string; held: boolean}
+  /** The line is taut: it carries the hunter to this point, at this height over the datum. */
+  | {type: 'hauled'; to: ExoPoint; height: number}
+  | {type: 'melt'; at: ExoPoint}
+  | {type: 'count'; left: number}
+  | {type: 'miss'; weapon: ExoWeapon; by?: string}
+  | {type: 'refused'; reason: 'busy' | 'mask' | 'charge' | 'stamina' | 'kits' | 'healthy' | 'target' | 'full' | 'core' | 'decoy' | 'spear' | 'ammo' | 'still' | GadgetKind | TechRefusal}
   | {type: 'scan'; id: string; card: ExoSpecies; protection: ExoProtection; bonus: number; completed: boolean}
+  | {type: 'feint' | 'stalked'; id: string}
   | {type: 'alert' | 'tell' | 'charge' | 'evaded' | 'flee' | 'taking' | 'interrupted'; id: string}
-  | {type: 'wound'; id: string; weapon: ExoWeapon; hp: number; damage: number; weak: boolean}
+  | {type: 'wound'; id: string; weapon: ExoWeapon; hp: number; damage: number; weak: boolean; riposte?: true; by?: string}
   | {type: 'hurt'; id: string; health: number; damage: number}
   | {type: 'fall'; take: ExoTake}
   | {type: 'trophy'; trophy: ExoTrophy};
 /** Ordered, consumable once; audio and drawing never advance the clock. */
 export type ExoHuntEvent = Cue & {tick: number};
+export type HandCue = Extract<Cue, {type: 'hands'}> & {tick: number};
 export type ExoHuntResult = {hunt: ExoHunt; log: SpaceLog; events: ExoHuntEvent[]};
 
 /** Start or resume the hunt from an already validated register. No unfinished gesture is replayed. */
 export function createExoHunt(save = newExoHuntState()): ExoHunt {
   return {
-    save, world: null, units: 0, pending: null, blade: null, dodgeUntil: 0, nextDodge: 0,
+    save, world: null, units: 0, pending: null, blade: null, guard: null, riposteUntil: 0, spear: null, swell: null, volley: null, flight: null, fuses: [], shafts: [], stock: {}, fired: null, dodgeUntil: 0, nextDodge: 0,
     nextShot: 0, healUntil: 0, restUntil: 0, rechargeAt: 0, revealedUntil: 0, cloaked: false,
-    taking: null, actors: {}, tracks: [],
+    decoy: null, nextDecoy: 0, gadgets: [], nextThrow: 0, tech: newTech(), rival: null, taking: null, actors: {}, tracks: [],
   };
+}
+
+/** The blow of these events as the other rules of a world understand it: a reach in the hand or a line
+ * of flight. `struck`: a resident already took it. */
+export function blowIn(events: readonly ExoHuntEvent[]) {
+  const cut = events.find(v => v.type === 'blade' && v.phase === 'active') as {arm: ExoArm; blow?: Reach} | undefined, thrown = events.some(v => v.type === 'throw');
+  const shot = events.find(v => (v.type === 'plasma' || v.type === 'launch') && !!v.blow) as {by?: string; blow: Reach; quiet?: boolean} | undefined;
+  if (shot && !cut && !thrown) return {weapon: 'plasma' as const, reachM: shot.blow.range, arc: shot.blow.halfArcDeg * rad, damage: shot.blow.damage, quiet: !!shot.quiet, struck: events.some(v => v.type === 'wound' && v.by === shot.by)};
+  if (!cut && !thrown && !events.some(v => v.type === 'plasma')) return;
+  const kind = cut ? 'blade' as const : 'plasma' as const, {range, halfArcDeg, damage} = cut ? cut.blow ?? tuning[cut.arm as 'blade'] ?? tuning.blade : thrown ? cast : plasma;
+  const weapon = cut ? cut.arm === 'blade' || cut.arm === 'heavy' ? 'blade' : 'lance' : thrown ? 'lance' : 'plasma';
+  return {weapon: kind, reachM: range, arc: halfArcDeg * rad, damage, quiet: !!cut || thrown, struck: events.some(v => v.type === 'wound' && v.weapon === weapon)};
 }
 
 function field(log: SpaceLog) {
@@ -83,21 +185,25 @@ function field(log: SpaceLog) {
   if (body) return {e, world, body};
 }
 
+/** An old enemy that lost the hunter leaves them alone for a while. */
+const lostLong = (hunt: ExoHunt, actor: ExoEncounter) => hunt.save.tick >= actor.forget + rivals.back.restS * clock.hz;
 /** Pass to the optional third argument of stepBiosphere while on an exoplanet.
  * Retain forage, births and natural mortality; never steer a charging animal twice. */
 export function exoResidentControl(hunt: ExoHunt, log: SpaceLog): ResidentControl | undefined {
   if (!field(log)) return;
   return (h, a) => {
-    const actor = hunt.actors[exoResidentId(h, a.seed)];
-    return !!actor && actor.mode !== 'lost';
+    const id = exoResidentId(h, a.seed), actor = hunt.actors[id];
+    return hunt.rival === id && (!actor || lostLong(hunt, actor)) || !!actor && actor.mode !== 'lost' || !!hunt.decoy?.drawn[id];
   };
 }
 
-type Target = {id: string; h: Habitat; index: number; a: Resident; card: ExoSpecies; protection: ExoProtection};
-type Frame = {
+export type Target = {id: string; h: Habitat; index: number; a: Resident; card: ExoSpecies; protection: ExoProtection;
+  /** Hit points of this individual unhurt, and its edge when it is the enemy of this world. */
+  full: number; edge?: RivalEdge};
+export type Frame = {
   hunt: ExoHunt; log: SpaceLog; input: ExoHuntInput; e: ExoSurface; world: ExoWorld;
   terrain: ExoTerrain; targets: Target[]; events: ExoHuntEvent[]; noise: number; hurt: boolean;
-  harm?: ExoHuntInput['harm'];
+  harm?: ExoHuntInput['harm']; air: SenseAir; rammed?: boolean;
 };
 const emit = (frame: Frame, cue: Cue) => frame.events.push({...cue, tick: frame.hunt.save.tick});
 
@@ -116,11 +222,12 @@ function prepare(frame: Frame, body: StarNode, old: ExoHunt) {
       const id = exoResidentId(h, resident.seed);
       if (!(resident.energy > 0) || dead.has(id)) continue;
       const index = h.animals.push(resident) - 1;
-      if (!(resident.age >= MATURITY) || rangeTo(e, resident, body.radius).distance > SENSE_RANGE) continue;
+      if (!(resident.age >= MATURITY) || rangeTo(e, resident, body.radius).distance > SENSE_RANGE || frame.terrain.builtOver(resident)) continue;
       const niche = exoNiche(world, resident);
       const card = cards.get(niche) ?? exoSpecies(world, niche)!;
       cards.set(niche, card);
-      frame.targets.push({id, h, index, a: {...resident}, card, protection: exoProtection(world, resident)});
+      const edge = frame.input.rival?.id === id ? frame.input.rival : undefined;
+      frame.targets.push({id, h, index, a: {...resident}, card, protection: exoProtection(world, resident), edge, full: Math.round(card.hp * (edge?.bulk ?? 1))});
       if (old.actors[id]) hunt.actors[id] = {...old.actors[id]};
     }
     return h;
@@ -129,26 +236,27 @@ function prepare(frame: Frame, body: StarNode, old: ExoHunt) {
   frame.targets.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 
+const above = ({input}: Frame) => (input.high ?? 0) + (input.saddle?.high ?? 0);
 function clearRay(frame: Frame, distance: number, bearing: number, rise: number) {
   const {e, terrain} = frame;
   for (let d = aim.rayStepM; d < distance; d += aim.rayStepM) {
     const p = travel(e, bearing, d, terrain.radius);
-    if (terrain.sample(p) >= e.floor + aim.eyeM + rise * d / distance ||
+    if (terrain.sample(p) >= e.floor + above(frame) + aim.eyeM + rise * d / distance ||
         rangeTo(p, e.ship!, terrain.radius).distance < aim.shipRadius) return false;
   }
   return true;
 }
 
-function aimAt(frame: Frame, profile: {range: number; halfArcDeg: number}) {
+function aimAt(frame: Frame, profile: {range: number; halfArcDeg: number}, beyond?: readonly string[]) {
   const {e, terrain} = frame;
   let best: {target: Target; distance: number} | undefined;
   for (const target of frame.targets) {
-    if (target.a.energy <= 0) continue;
+    if (target.a.energy <= 0 || beyond?.includes(target.id)) continue;
     const {distance, bearing} = rangeTo(e, target.a, terrain.radius);
     if (distance > profile.range || (best && distance >= best.distance)) continue;
     const half = profile.halfArcDeg * rad;
     if (Math.abs(wrap(bearing - e.heading)) > half) continue;
-    const rise = terrain.sample(target.a) + aim.targetM - e.floor - aim.eyeM;
+    const rise = terrain.sample(target.a) + aim.targetM - e.floor - above(frame) - aim.eyeM;
     if (Math.abs(Math.atan2(rise, distance) - e.pitch) > half + Math.atan2(aim.toleranceM, distance)) continue;
     if (clearRay(frame, distance, bearing, rise)) best = {target, distance};
   }
@@ -176,14 +284,16 @@ function reveal(frame: Frame) {
 }
 
 function detect(frame: Frame, target: Target) {
-  const {e, terrain, input, hunt, noise} = frame;
+  const {e, terrain, input, hunt, noise, air} = frame;
+  if (input.perched) return false;
   const {distance, bearing} = rangeTo(e, target.a, terrain.radius);
-  const wind = input.wind === undefined ? 0 : sense.windM * Math.max(0, Math.cos(input.wind - bearing));
-  const sound = Math.max(noise, e.alert > 0 ? sense.drillM : 0, e.motion * sense.footstepFactor * (input.gear?.steps ?? 1));
+  const nose = target.edge?.nose;
+  const wind = input.wind === undefined ? 0 : (hunt.save.tick < hunt.tech.cleanUntil ? techTuning.solvent.scent : 1) * sense.windM * (nose ? rivals.noseWind : 1) * air.scent * Math.max(0, Math.cos(input.wind - bearing));
+  const sound = air.sound * Math.max(noise, input.thud ?? 0, e.alert > 0 ? sense.drillM : 0, e.motion * sense.footstepFactor * (input.gear?.steps ?? 1));
   if (distance <= Math.max(wind, sound)) return true;
-  const sight = (target.a.hunter ? sense.visionM : sense.grazerM) * (hunt.cloaked ? sense.cloakFactor : 1);
+  const sight = (target.a.hunter ? sense.visionM : sense.grazerM) * (hunt.cloaked ? nose ? rivals.noseCloak : sense.cloakFactor : 1) * air.sight;
   if (distance > sight) return false;
-  const rise = terrain.sample(target.a) + aim.targetM - e.floor - aim.eyeM;
+  const rise = terrain.sample(target.a) + aim.targetM - e.floor - above(frame) - aim.eyeM;
   return clearRay(frame, distance, bearing, rise);
 }
 
@@ -198,7 +308,7 @@ function engage(frame: Frame, target: Target): ExoEncounter {
   const circle = predator ? predators[niche].circleTicks : 0;
   const jitter = seedOf(id) % predators.circleJitterTicks;
   const encounter: ExoEncounter = {
-    hp: previous?.hp ?? card.hp, mode: predator ? 'circle' : 'flee', until: tick + circle + jitter,
+    hp: previous?.hp ?? target.full, mode: predator ? 'circle' : 'flee', until: tick + circle + jitter,
     lastSeen: point(e), forget: tick + sense.memoryTicks, axis: 0, fled: previous?.fled ?? false,
     challenged: previous?.challenged ?? false, ambushed: previous?.ambushed ?? false,
     woundTick: previous?.woundTick ?? 0,
@@ -213,31 +323,50 @@ function mark(hunt: ExoHunt, target: Target) {
   if (hunt.tracks.length > limits.tracks) hunt.tracks.shift();
 }
 
-function strike(frame: Frame, weapon: ExoWeapon) {
+export type Blow = Pick<ArmProfile, 'range' | 'halfArcDeg' | 'damage' | 'noise' | 'staggerTicks' | 'cleave' | 'surge' | 'bleed' | 'drag' | 'share'>;
+/** `family`: what the trophy will remember when it is not the arm itself. */
+function strike(frame: Frame, weapon: ExoWeapon, profile: Blow, family: ExoWeapon = weapon, by?: string, met: string[] = []) {
+  // One swing, one body, unless the weapon is made to pass through.
+  const most = profile.cleave ?? 1;
+  let bodies = 0;
+  if (profile.surge) { const seen: string[] = []; for (let hit = aimAt(frame, profile); hit && seen.length < most; hit = aimAt(frame, profile, seen)) seen.push(hit.target.id); bodies = Math.max(0, seen.length - 1); }
+  const blow = bodies ? {...profile, damage: Math.round(profile.damage * (1 + profile.surge! * bodies))} : profile;
+  const first = wounded(frame, weapon, blow, family, met, by);
+  if (first) while (met.length < most && wounded(frame, weapon, blow, family, met, by)) { /* the next one in the arc */ }
+  return first;
+}
+/** A body already chosen. `apart`: the blow does not come from the hunter's hands. */
+type Contact = {target: Target; distance: number; apart?: boolean; /** A machine struck alone: no merit in it. */ cold?: boolean};
+function wounded(frame: Frame, weapon: ExoWeapon, profile: Blow, family: ExoWeapon, met: string[], by?: string, given?: Contact) {
   const {hunt} = frame;
-  const profile = tuning[weapon];
-  const contact = aimAt(frame, profile);
+  const contact = given ?? aimAt(frame, profile, met);
   const cloaked = hunt.cloaked;
   // Judge the approach before the noise and flash. The first wound, not the
   // finishing blow alone, is evidence of a successful stalk.
   const unseen = contact && !hunt.actors[contact.target.id] && !detect(frame, contact.target);
-  reveal(frame);
-  frame.noise = profile.noise;
+  // What strikes far from the hunter does not say where they stand.
+  if (!given?.apart) { reveal(frame); frame.noise = profile.noise; }
   if (!contact) return false;
   const {target, distance} = contact;
-  const {id, a, h, card} = target;
+  met.push(target.id);
+  const {id, a, h, full, edge} = target;
   const actor = engage(frame, target);
-  if (unseen) actor.ambushed = true;
+  if (unseen && !given?.cold) { actor.ambushed = true; emit(frame, {type: 'stalked', id}); }
   const weak = weakContact(frame, target);
-  const damage = Math.min(actor.hp, Math.round(profile.damage * (weak ? aim.weakFactor : 1)));
+  const riposte = weapon !== 'plasma' && !by && hunt.save.tick < hunt.riposteUntil;
+  const run = weapon !== 'plasma' && !by ? frame.input.saddle?.impetus ?? 1 : 1;
+  const damage = Math.min(actor.hp, Math.round(Math.max(profile.damage, full * (profile.share ?? 0)) * (weak ? aim.weakFactor : 1) * (riposte ? parry.riposte : 1) * run));
+  if (riposte) hunt.riposteUntil = 0;
   actor.hp -= damage;
   actor.woundTick = hunt.save.tick;
   actor.lastSeen = point(frame.e);
   actor.forget = hunt.save.tick + sense.memoryTicks;
-  emit(frame, {type: 'wound', id, weapon, damage, hp: actor.hp, weak});
+  emit(frame, {type: 'wound', id, weapon, damage, hp: actor.hp, weak, ...riposte && {riposte}, ...by && {by}});
   if (!actor.hp) {
-    const approach = {unseen: actor.ambushed, challenged: actor.challenged, cloaked, distance};
-    const next = recordExoTake(hunt.save, h, a, weapon, approach, frame.input.jd);
+    // A beast that cannot leave has neither been stalked nor faced.
+    const fair = actor.mode !== 'held' && !given?.cold;
+    const approach = {unseen: fair && actor.ambushed, challenged: fair && actor.challenged, cloaked, distance};
+    const next = recordExoTake(hunt.save, h, a, family, approach, frame.input.jd);
     if (next === hunt.save) emit(frame, {type: 'refused', reason: 'full'});
     else {
       hunt.save = next;
@@ -249,12 +378,32 @@ function strike(frame: Frame, weapon: ExoWeapon) {
     h.kills = Math.min(limits.habitatCounter, h.kills + 1);
   } else {
     mark(hunt, target);
-    if (!actor.fled && actor.mode !== 'flee' && actor.hp <= card.hp * wound.flightBelow) {
-      actor.mode = 'flee'; actor.fled = true; actor.until = hunt.save.tick + wound.retreatTicks;
+    if (profile.bleed) { actor.bleed = {each: profile.bleed[0], from: hunt.save.tick, until: hunt.save.tick + profile.bleed[1]}; emit(frame, {type: 'bleeding', id}); }
+    if (profile.drag && actor.mode !== 'held') { actor.dragged = hunt.save.tick + profile.drag; emit(frame, {type: 'dragged', id}); }
+    if (actor.mode === 'held') actor.until -= gadgets.trap.woundTicks; // it tears itself loose
+    else if (!actor.fled && actor.mode !== 'flee' && actor.hp <= full * wound.flightBelow) {
+      // An old enemy knows when to leave: it goes far, and must be tracked.
+      actor.mode = 'flee'; actor.fled = true; actor.until = hunt.save.tick + wound.retreatTicks * (edge ? rivals.retreat : 1);
       emit(frame, {type: 'flee', id});
+    } else if (profile.staggerTicks && ['circle', 'tell', 'charge'].includes(actor.mode)) {
+      // The weight of the blow breaks whatever it was about to do.
+      actor.mode = 'recover'; actor.until = hunt.save.tick + Math.round(profile.staggerTicks * (edge?.stout ? rivals.stoutStagger : 1));
+      emit(frame, {type: 'stagger', id});
     }
   }
   return true;
+}
+
+/** A guard that is closed and turned towards the blow. */
+function guarded(frame: Frame, bearing?: number) {
+  const {hunt, e} = frame, {guard} = hunt;
+  return !!guard && hunt.save.tick < guard.until && (bearing === undefined || Math.abs(wrap(bearing - e.heading)) <= parry.halfArcDeg * rad);
+}
+function turnAside(frame: Frame, id: string) {
+  const {hunt} = frame, {tick} = hunt.save;
+  hunt.guard = null; hunt.riposteUntil = tick + parry.riposteTicks;
+  hunt.save.stamina = Math.min(hunter.stamina, hunt.save.stamina + parry.refund);
+  emit(frame, {type: 'parried', id});
 }
 
 function blocked(terrain: ExoTerrain, p: ExoPoint) {
@@ -281,12 +430,12 @@ function move(frame: Frame, target: Target, bearing: number, speed: number) {
 
 function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alpha' | 'stalker') {
   const {hunt, terrain, e} = frame;
-  const {a, id} = target;
+  const {a, id, edge} = target;
   const {tick} = hunt.save;
-  const p = predators[niche];
+  const p = predators[niche], round = Math.round(p.circleTicks * (edge?.weave ? rivals.weaveTicks : 1));
   if (actor.mode === 'recover' || actor.mode === 'flee') {
     if (tick < actor.until) return;
-    actor.mode = 'circle'; actor.until = tick + p.circleTicks;
+    actor.mode = 'circle'; actor.until = tick + round;
   }
   if (actor.mode === 'circle') {
     const to = rangeTo(a, actor.lastSeen, terrain.radius);
@@ -297,24 +446,40 @@ function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alp
       emit(frame, {type: 'tell', id});
     } else {
       const inward = clamp((to.distance - p.orbitM) * predators.turnGain, -p.closeMps, p.closeMps);
-      const tangent = (seedOf(id) % 2 ? 1 : -1) * p.circleMps;
+      const tangent = (seedOf(id) % 2 ? 1 : -1) * p.circleMps * (edge?.weave ? rivals.weaveCircle * (Math.floor(tick / 22) % 2 ? 1 : -1) : 1);
       move(frame, target, to.bearing + Math.atan2(tangent, inward), Math.hypot(inward, tangent));
     }
     return;
   }
   if (actor.mode === 'tell') {
     if (tick < actor.until) return;
+    if (edge?.feint && (actor.feinted = !actor.feinted)) {
+      // The muscles give, the paws stay: whoever leapt too soon has spent their breath.
+      actor.until = tick + rivals.feintTicks; actor.axis = a.heading = rangeTo(a, e, terrain.radius).bearing;
+      return emit(frame, {type: 'feint', id});
+    }
     actor.mode = 'charge'; actor.until = tick + p.chargeTicks;
     emit(frame, {type: 'charge', id});
   }
   if (actor.mode !== 'charge') return;
   const moved = move(frame, target, actor.axis, p.chargeMps);
   if (moved) actor.axis = a.heading; // parallel transport, no homing
-  const reached = rangeTo(a, e, terrain.radius).distance <= p.reachM &&
+  const reached = !frame.input.perched && !(frame.input.high! > leaping.clearM) && rangeTo(a, e, terrain.radius).distance <= p.reachM &&
     Math.abs(terrain.sample(a) - e.floor) <= p.reachM;
   if (!reached && moved && tick + 1 < actor.until) return;
+  if (reached && tick >= hunt.dodgeUntil && guarded(frame, rangeTo(e, a, terrain.radius).bearing)) {
+    turnAside(frame, id);
+    actor.mode = 'recover'; actor.until = tick + parry.stunTicks;
+    return;
+  }
+  if (reached && tick >= hunt.dodgeUntil && behindShield(frame, rangeTo(e, a, terrain.radius).bearing)) {
+    const left = shieldTakes(frame, hands, id, p.damage * (edge?.bite ?? 1));
+    if (left) { const damage = Math.min(hunt.save.health, left * (frame.input.gear?.harm ?? 1)); hunt.save.health -= damage; frame.hurt = true; emit(frame, {type: 'hurt', id, damage, health: hunt.save.health}); }
+    actor.mode = 'recover'; actor.until = tick + p.recoverTicks + techTuning.shield.stunTicks;
+    return;
+  }
   if (reached && tick >= hunt.dodgeUntil) {
-    const damage = Math.min(hunt.save.health, p.damage * (frame.input.gear?.harm ?? 1));
+    const damage = Math.min(hunt.save.health, p.damage * (edge?.bite ?? 1) * (frame.input.gear?.harm ?? 1) * (1 - (frame.input.saddle?.share ?? 0)));
     hunt.save.health -= damage; frame.hurt = true;
     reveal(frame);
     emit(frame, {type: 'hurt', id, damage, health: hunt.save.health});
@@ -324,18 +489,104 @@ function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alp
 
 const firelit = ({input, e, terrain}: Frame) => !!input.fires?.some(f => rangeTo(e, f, terrain.radius).distance <= fireLight.hunterM);
 
+/** An animal that hears the call and does not sense the hunter. Predators come to it,
+ * herds move away from it: two ways of placing a prey where it is awaited. */
+function lured(frame: Frame, target: Target) {
+  const {hunt, terrain} = frame, {decoy} = hunt, {a, id, h, card} = target;
+  if (!decoy) return false;
+  const actor = hunt.actors[id], {tick} = hunt.save;
+  const to = rangeTo(a, decoy, terrain.radius);
+  const predator = target.protection === 'worthy' && (card.niche === 'stalker' || card.niche === 'alpha');
+  // A gesture already begun, a flight or a mother with her young: nothing distracts them.
+  if (actor && actor.mode !== 'circle' && actor.mode !== 'lost' || target.protection === 'young' ||
+      to.distance > (predator ? lure.hearM : lure.herdM) * frame.air.sound || a.hunter && !predator) {
+    delete decoy.drawn[id];
+    return false;
+  }
+  // The trail of the hunter is dropped. An unhurt beast keeps no memory of it.
+  if (actor) { if (actor.hp === target.full) delete hunt.actors[id]; else actor.mode = 'lost'; }
+  decoy.drawn[id] = true;
+  h.animals[target.index] = a;
+  if (!predator) {
+    a.activity = 'migrate';
+    move(frame, target, to.bearing + Math.PI, lure.herdMps);
+  } else if (to.distance > lure.crushM) {
+    a.activity = 'hunt';
+    move(frame, target, to.bearing, lure.stalkMps);
+  } else {
+    // It turns the device over, then breaks it.
+    a.activity = 'rest'; a.heading = to.bearing;
+    decoy.until = Math.min(decoy.until, tick + lure.crushTicks);
+  }
+  return true;
+}
+
+/** The jaws close on the first grown predator that treads the circle. The young, the mothers and
+ * the weak walk over it: the device reads its prey as the mask does. */
+function snare(frame: Frame, target: Target) {
+  const {hunt, terrain} = frame, {a, id, h, card, edge} = target, {tick} = hunt.save;
+  if (!a.energy || !hunt.gadgets.length || target.protection !== 'worthy' || hunt.actors[id]?.mode === 'held') return;
+  const trap = hunt.gadgets.find(g => g.kind === 'trap' && !g.spent && !g.held && gadgetReady(g, tick) &&
+    rangeTo(g, a, terrain.radius).distance <= gadgets.trap.reachM);
+  if (!trap) return;
+  const actor = engage(frame, target), {holdTicks, rivalHold, damage} = gadgets.trap;
+  // The teeth wound, they never kill.
+  const hurt = Math.min(actor.hp - 1, damage);
+  actor.hp -= hurt; actor.woundTick = tick; trap.held = id;
+  actor.mode = 'held'; actor.until = tick + Math.round(holdTicks[card.niche === 'alpha' ? 'alpha' : 'stalker'] * (edge ? rivalHold : 1));
+  a.activity = 'hunt'; h.animals[target.index] = a;
+  mark(hunt, target);
+  emit(frame, {type: 'snared', id});
+}
+/** Held by the leg: it neither moves nor strikes until it is loose. */
+function struggle(frame: Frame, target: Target, actor: ExoEncounter) {
+  const {hunt} = frame, {tick} = hunt.save;
+  target.h.animals[target.index] = target.a;
+  actor.lastSeen = point(frame.e); actor.forget = tick + sense.memoryTicks;
+  if (tick < actor.until) return;
+  const spent = actor.hp <= target.full * wound.flightBelow && !actor.fled;
+  actor.mode = spent ? 'flee' : 'circle'; actor.fled ||= spent;
+  actor.until = tick + (spent ? wound.retreatTicks : predators[target.card.niche === 'alpha' ? 'alpha' : 'stalker'].circleTicks);
+  emit(frame, {type: 'freed', id: target.id});
+  if (spent) emit(frame, {type: 'flee', id: target.id});
+}
+
+const DRAG = {mps: 9, stopM: 1.9};
+/** An open wound weakens the beast and marks the ground. It never finishes it. */
+function lose(frame: Frame, target: Target, actor: ExoEncounter) {
+  const {hunt} = frame, {tick} = hunt.save, {bleed} = actor;
+  if (!bleed) return;
+  if (tick > bleed.until) { actor.bleed = undefined; return; }
+  if (tick === bleed.from || (tick - bleed.from) % clock.hz) return;
+  actor.hp = Math.max(1, actor.hp - bleed.each); mark(hunt, target);
+}
+
 function react(frame: Frame, target: Target) {
   const {hunt, e} = frame;
-  const {a, id, h, card} = target;
+  const {a, id, h, card, full} = target;
   if (!a.energy) return;
-  const {tick} = hunt.save;
+  const {tick} = hunt.save, caught = hunt.actors[id];
+  if (caught?.bleed) lose(frame, target, caught);
+  if (caught?.dragged) {
+    if (tick >= caught.dragged) caught.dragged = undefined;
+    else { h.animals[target.index] = a; const to = rangeTo(a, e, frame.terrain.radius); if (to.distance > DRAG.stopM) move(frame, target, to.bearing, DRAG.mps); }
+  }
+  if (caught?.mode === 'held') return struggle(frame, target, caught);
   const sensed = detect(frame, target);
+  if (!sensed && lured(frame, target)) return;
   const actor = sensed ? engage(frame, target) : hunt.actors[id];
-  if (!actor) return;
+  if (!actor || actor.mode === 'lost' && target.edge) {
+    // It does not wait to be found. A fire still keeps it away.
+    if (!target.edge || target.protection !== 'worthy' || frame.input.perched || firelit(frame)) return;
+    if (actor && !lostLong(hunt, actor)) return;
+    h.animals[target.index] = a; a.activity = 'hunt';
+    move(frame, target, rangeTo(a, e, frame.terrain.radius).bearing, rivals.back.stalkMps);
+    return;
+  }
   if (sensed) {
     actor.lastSeen = point(e); actor.forget = tick + sense.memoryTicks;
   } else if (tick >= actor.forget && actor.mode !== 'charge') {
-    if (actor.hp === card.hp) delete hunt.actors[id];
+    if (actor.hp === full) delete hunt.actors[id];
     else actor.mode = 'lost';
     return;
   }
@@ -344,9 +595,9 @@ function react(frame: Frame, target: Target) {
   if (target.protection !== 'worthy' || (actor.mode === 'flee' && tick < actor.until)) {
     a.activity = 'flee';
     const profile = tuning.bestiary.species[niche];
-    const speed = 'flightMps' in profile ? (actor.hp < card.hp ? wound.limpMps : profile.flightMps) : wound.flightMps;
+    const speed = 'flightMps' in profile ? (actor.hp < full ? wound.limpMps : profile.flightMps) : wound.flightMps;
     move(frame, target, rangeTo(a, actor.lastSeen, frame.terrain.radius).bearing + Math.PI, speed);
-  } else if ((niche === 'stalker' || niche === 'alpha') && actor.hp === card.hp && actor.mode !== 'charge' && firelit(frame)) {
+  } else if ((niche === 'stalker' || niche === 'alpha') && actor.hp === full && actor.mode !== 'charge' && firelit(frame)) {
     // It keeps its distance and stops being a threat. Blood drawn first ends the truce.
     const away = rangeTo(a, e, frame.terrain.radius);
     a.activity = 'migrate';
@@ -357,12 +608,12 @@ function react(frame: Frame, target: Target) {
     predator(frame, target, actor, niche);
   }
   const elapsed = tick - actor.woundTick;
-  if (actor.hp < card.hp && elapsed > 0 && elapsed <= wound.bleedTicks && elapsed % wound.markTicks === 0) mark(hunt, target);
+  if (actor.hp < full && elapsed > 0 && elapsed <= wound.bleedTicks && elapsed % wound.markTicks === 0) mark(hunt, target);
 }
 
 function scan(frame: Frame) {
   const {hunt, input, world} = frame;
-  const hit = aimAt(frame, survey);
+  const hit = aimAt(frame, {...survey, range: survey.range * frame.air.sight});
   if (!hit) return emit(frame, {type: 'refused', reason: 'target'});
   const {card, protection, id} = hit.target;
   const filed = fileExoSurvey(hunt.save.catalogue, world, card.niche, input.jd);
@@ -384,17 +635,19 @@ export function exoCoreReady(hunt: ExoHunt, log: SpaceLog) {
 export type ExoSight = {
   id: string; distance: number; known: boolean; card: ExoSpecies; protection: ExoProtection;
   hp: number; mode: Behaviour | null;
+  /** Busy with the decoy. */
+  drawn: boolean;
 };
 export type ExoThreat = {id: string; bearing: number; distance: number; mode: Behaviour};
 
 /** What the mask reads now: the animal in the axis and the predators engaged,
  * bearings relative to the gaze. Same aim as the analysis; changes nothing. */
-export function readExoSight(hunt: ExoHunt, log: SpaceLog): {sight?: ExoSight; threats: ExoThreat[]} {
+export function readExoSight(hunt: ExoHunt, log: SpaceLog, air: SenseAir = clearAir, rival?: RivalEdge): {sight?: ExoSight; threats: ExoThreat[]} {
   const site = field(log);
   if (!site) return {threats: []};
   const {e, body, world} = site;
-  const frame: Frame = {hunt: {...hunt, actors: {}}, log: {...log}, input: {jd: 0}, e, world, events: [], targets: [],
-    terrain: makeTerrain(body, log.exoDigs, world.system, log.exoGalleries), noise: 0, hurt: false};
+  const frame: Frame = {hunt: {...hunt, actors: {}}, log: {...log}, input: {jd: 0, rival}, e, world, events: [], targets: [],
+    terrain: makeTerrain(body, log.exoDigs, world.system, log.exoGalleries), noise: 0, hurt: false, air};
   prepare(frame, body, hunt);
   const threats: ExoThreat[] = [];
   for (const {id, a, protection} of frame.targets) {
@@ -403,13 +656,13 @@ export function readExoSight(hunt: ExoHunt, log: SpaceLog): {sight?: ExoSight; t
     const {bearing, distance} = rangeTo(e, a, body.radius);
     threats.push({id, mode, distance, bearing: wrap(bearing - e.heading)});
   }
-  const hit = aimAt(frame, survey);
+  const hit = aimAt(frame, {...survey, range: survey.range * air.sight});
   if (!hit) return {threats};
-  const {id, card, protection} = hit.target;
+  const {id, card, protection, full} = hit.target;
   const known = !!hunt.save.catalogue.find(s => sameExoWorld(s, world))?.sightings.some(s => s.niche === card.niche);
   const actor = hunt.actors[id];
   return {threats, sight: {id, card, protection, known, distance: hit.distance,
-    hp: (actor?.hp ?? card.hp) / card.hp, mode: actor?.mode ?? null}};
+    hp: (actor?.hp ?? full) / full, mode: actor?.mode ?? null, drawn: !!hunt.decoy?.drawn[id]}};
 }
 
 function core(frame: Frame) {
@@ -422,59 +675,341 @@ function core(frame: Frame) {
   emit(frame, {type: 'core'});
 }
 
+/** Thrown along the gaze, it stops at the first rise. The veil holds: nothing here is a blow. */
+function toss({e, terrain}: Frame, metres: number) {
+  let at = point(e);
+  for (let d = 1; d <= metres; d++) {
+    const next = travel(e, e.heading, d, terrain.radius);
+    if (terrain.sample(next) > e.floor + aim.eyeM + 1 + .25 * d || blocked(terrain, next) ||
+        rangeTo(next, e.ship!, terrain.radius).distance < aim.shipRadius) break;
+    at = {lat: next.lat, lon: next.lon};
+  }
+  return at;
+}
+function throwDecoy(frame: Frame) {
+  const {hunt} = frame, s = hunt.save, at = toss(frame, gadgetThrow(lure.throwM, frame.e.pitch, aim.eyeM));
+  s.charge -= lure.charge; hunt.rechargeAt = s.tick + mask.rechargeDelay;
+  hunt.nextDecoy = s.tick + lure.cooldownTicks;
+  hunt.decoy = {...at, from: s.tick, until: s.tick + lure.lifeTicks, drawn: {}};
+  emit(frame, {type: 'decoy', on: true});
+}
+
+/** Throw one, or take back the one at the hunter's feet. No honour in it, and no noise either. */
+function throwGadget(frame: Frame, kind: GadgetKind) {
+  const {hunt, e, terrain} = frame, {tick} = hunt.save, near = gadgetNear(hunt.gadgets, e, terrain.radius, kind);
+  if (tick < hunt.nextThrow) return emit(frame, {type: 'refused', reason: 'busy'});
+  if (near) {
+    hunt.gadgets = hunt.gadgets.filter(g => g !== near); hunt.nextThrow = tick + gadgets.throwTicks;
+    return emit(frame, {type: 'gadget', kind, state: 'taken'});
+  }
+  if (gadgetsLeft(hunt.gadgets, kind) < 1) return emit(frame, {type: 'refused', reason: kind});
+  const at = toss(frame, gadgetThrow(gadgets[kind].throwM, e.pitch, aim.eyeM));
+  hunt.gadgets.push({...at, kind, from: tick, held: null, spent: false, marks: {}});
+  hunt.nextThrow = tick + gadgets.throwTicks;
+  emit(frame, {type: 'gadget', kind, state: 'thrown'});
+}
+/** Arms what has landed, frees what lost its beast, listens to the fields. */
+function tend(frame: Frame) {
+  const {hunt, e, terrain, world, log} = frame, now = hunt.save.tick;
+  if (!hunt.gadgets.length) return;
+  for (const g of hunt.gadgets) {
+    if (now === g.from + gadgets[g.kind].armTicks) emit(frame, {type: 'gadget', kind: g.kind, state: 'ready'});
+    if (g.held && hunt.actors[g.held]?.mode !== 'held') { g.held = null; g.spent = true; }
+    if (g.kind !== 'sensor' || !gadgetReady(g, now) || (now - g.from) % gadgets.sensor.everyTicks) continue;
+    for (const {id, hunter: preys} of sweepField(log, world, g, terrain.radius, now)) emit(frame, {type: 'sensed', id, hunter: preys});
+    for (const id of Object.keys(g.marks)) if (g.marks[id] <= now) delete g.marks[id];
+  }
+  // Left far behind, others wait in the rack of the shuttle.
+  if (now % 40 === 0) hunt.gadgets = hunt.gadgets.filter(g => rangeTo(e, g, terrain.radius).distance <= gadgets.leaveM);
+}
+
+const hands = {emit, wounded, strike, engage, toss, aimAt, reveal, detect, refuse: (f: Frame, reason: Extract<Cue, {type: 'refused'}>['reason']) => emit(f, {type: 'refused', reason})};
+/** What the devices of the gauntlet borrow from the rules of the hunt. */
+export type Hands = typeof hands;
+
+/** What leaves the hand with the weapon worn. */
+const castOf = (kit?: ArmsKit) => ({...cast, ...kit?.main.thrown});
+/** Where a shot that meets nothing comes down. */
+function ahead({e, terrain}: Frame, far: number) {
+  let at = point(e);
+  for (let d = 1; d <= far; d++) {
+    const next = travel(e, e.heading, d, terrain.radius);
+    if (terrain.footing(next) > e.floor + aim.eyeM + d * Math.tan(e.pitch) + .5) break;
+    at = {lat: next.lat, lon: next.lon};
+  }
+  return at;
+}
+/** The whole weight of the arm: silent, heavy, and the hand is empty afterwards. */
+function throwSpear(frame: Frame, cast: ReturnType<typeof castOf>) {
+  const {hunt, input} = frame, s = hunt.save;
+  if (s.stamina < cast.cost) return emit(frame, {type: 'refused', reason: 'stamina'});
+  s.stamina -= cast.cost; hunt.restUntil = s.tick + hunter.restTicks; hunt.nextShot = s.tick + cast.cooldown;
+  const prey = aimAt(frame, cast), far = Math.min(cast.fallM, input.mark ?? cast.fallM);
+  hunt.spear = {...prey ? point(prey.target.a) : ahead(frame, far), tick: s.tick};
+  emit(frame, {type: 'throw'});
+  if (!strike(frame, 'lance', cast)) emit(frame, {type: 'miss', weapon: 'lance'});
+}
+
+/** Why the trigger does not answer. Nothing is spent before every condition is met. */
+function jammed({hunt, input, e}: Frame, w: Launcher) {
+  const s = hunt.save;
+  if (input.maskOn === false && (w.laser || w.charge && !w.bare && w.mount !== 'hand')) return 'mask' as const;
+  if (w.still && e.motion > .05) return 'still' as const;
+  if (stockLeft(hunt.stock, w) < 1) return 'ammo' as const;
+  if (w.charge && s.charge < w.charge * (input.gear?.plasmaCharge ?? 1)) return 'charge' as const;
+  if (w.cost && s.stamina < w.cost) return 'stamina' as const;
+}
+/** One pull of the trigger. `full`: how long it was held, 0 to 1. */
+function pull(frame: Frame, slot: LauncherSlot, w: Launcher, full = 0, alt = false) {
+  const {hunt, input} = frame, s = hunt.save, reason = jammed(frame, w);
+  if (reason) return emit(frame, {type: 'refused', reason});
+  if (w.charge) { s.charge = Math.max(0, s.charge - w.charge * (input.gear?.plasmaCharge ?? 1) * (1 + .6 * full)); hunt.rechargeAt = s.tick + mask.rechargeDelay; }
+  if (w.cost) { s.stamina -= w.cost; hunt.restUntil = s.tick + hunter.restTicks; }
+  hunt.nextShot = s.tick + w.cooldown;
+  hunt.volley = {slot, id: w.id, left: Math.min(w.volley?.[0] ?? 1, stockLeft(hunt.stock, w)), next: s.tick, met: [], gain: 1 + (w.swell?.gain ?? 0) * full, ...alt && {alt}};
+  fireOne(frame);
+}
+const shotOf = (v: Volley) => { const w = launcherOf(v.id)!, s = v.alt && farSecond(w); return s && 'shot' in s ? s.shot : w; };
+/** The next shot of the pull, along the gaze of this very instant. */
+function fireOne(frame: Frame) {
+  const {hunt, e, terrain, input} = frame, v = hunt.volley, now = hunt.save.tick;
+  if (!v || now < v.next) return;
+  const w = shotOf(v), {range, halfArcDeg, noise} = w, family = familyOf(w), damage = Math.round(w.damage * v.gain);
+  if (w.carry !== undefined) {
+    const left = stockLeft(hunt.stock, w);
+    hunt.stock[w.id] = {left: left - 1, at: left === w.carry ? now + (w.restock ?? 0) : hunt.stock[w.id].at};
+  }
+  hunt.fired = {slot: v.slot, id: w.id, tick: now};
+  v.next = now + (w.volley?.[1] ?? 0); if (!--v.left) hunt.volley = null;
+  const contact = aimAt(frame, w, w.spread ? v.met : undefined) ?? (w.spread ? aimAt(frame, w) : undefined);
+  emit(frame, {type: v.slot === 'caster' ? 'plasma' : 'launch', by: w.id, blow: {range, halfArcDeg, damage}, ...noise < 20 && {quiet: true}, ...contact && {aim: contact.target.id}});
+  if (w.blast) {
+    // Lobbed at whoever is in the reticle, else where the gaze meets the ground.
+    hunt.fuses.push({...contact ? point(contact.target.a) : toss(frame, gadgetThrow(range, e.pitch, aim.eyeM)), id: w.id, from: now, at: now + Math.round(((v.alt && (farSecond(w) as {fuse?: number}).fuse) || w.blast[1]) * clock.hz)});
+    return;
+  }
+  const far = Math.min(range, input.mark ?? range), end = contact ? point(contact.target.a) : ahead(frame, far);
+  if (w.chain) {
+    reveal(frame); frame.noise = noise;
+    hunt.flight = {id: w.id, at: point(e), prey: contact?.target.id ?? null, to: end, hits: [], left: w.chain[0], since: now, next: now + leg(w, rangeTo(e, end, terrain.radius).distance), home: false};
+    return;
+  }
+  const blow: Blow = {range, halfArcDeg, damage, noise, staggerTicks: w.staggerTicks, cleave: w.cleave, bleed: w.bleed, share: w.share}, met: string[] = [];
+  const hit = contact && w.spread ? wounded(frame, family, blow, family, met, w.id, contact) : strike(frame, family, blow, family, w.id, met);
+  if (!hit) emit(frame, {type: 'miss', weapon: family, by: w.id});
+  v.met.push(...met);
+  for (const id of met) grip(frame, id, w);
+  if (contact && w.splash) burst(frame, contact.target.a, w.splash[0], {...blow, damage: Math.round(w.splash[1] * v.gain), staggerTicks: undefined, bleed: undefined, share: undefined}, w, met);
+  if (w.fetch) hunt.shafts.push({...end, id: w.id, tick: now});
+}
+/** The other use of what is worn: thrown away or called back, a blow, or another shot. */
+function second(frame: Frame, slot: 'main' | LauncherSlot) {
+  const {hunt, input} = frame, s = hunt.save, {kit} = input;
+  if (!kit) return emit(frame, {type: 'refused', reason: 'target'});
+  if (slot === 'main') {
+    if (hunt.spear) return recall(frame);
+    const use = mainSecond(kit.main);
+    if ('blow' in use) return swing(frame, 'second');
+    return throwSpear(frame, castOf(kit));
+  }
+  const w = kit[slot], use = farSecond(w);
+  if (recallable(w) && (hunt.flight?.id === w.id || hunt.shafts.some(p => p.id === w.id))) return recall(frame, w);
+  if ('shot' in use) return pull(frame, slot, use.shot, 0, true);
+  // Blades that are not in the hand cut nothing.
+  if (stockLeft(hunt.stock, w) < 1) return emit(frame, {type: 'refused', reason: 'ammo'});
+  if (s.stamina < use.blow.cost) return emit(frame, {type: 'refused', reason: 'stamina'});
+  swing(frame, slot);
+}
+/** Something of the hunter's is out there, and this key calls it back: no barrel has to cool for that. */
+function callable({hunt, input: {kit}}: Frame, action: ExoHuntAction) {
+  if (!kit) return false;
+  if (action === 'second:main') return !!hunt.spear;
+  const w = action === 'second:caster' ? kit.caster : action === 'second:ranged' ? kit.ranged : undefined;
+  return !!w && recallable(w) && (hunt.flight?.id === w.id || hunt.shafts.some(p => p.id === w.id));
+}
+/** A button of the bracelet: it tears itself loose and comes home, wounding nobody on the way. */
+function recall(frame: Frame, w?: Launcher) {
+  const {hunt, e, terrain} = frame, s = hunt.save, now = s.tick, {charge, mps} = recallTuning, far = (p: ExoPoint) => rangeTo(e, p, terrain.radius).distance;
+  const idle = w ? hunt.flight?.home : hunt.spear!.home !== undefined;
+  if (idle || hunt.tech.lost) return emit(frame, {type: 'refused', reason: idle ? 'busy' : 'mask'});
+  if (s.charge < charge) return emit(frame, {type: 'refused', reason: 'charge'});
+  if (!w) { hunt.spear = {...hunt.spear!, called: now, home: now + Math.max(8, Math.ceil(far(hunt.spear!) / mps * clock.hz))}; }
+  else {
+    const f = hunt.flight?.id === w.id ? hunt.flight : null, at = f ? along(f, now) : point(hunt.shafts.find(p => p.id === w.id)!);
+    if (!f) hunt.shafts = hunt.shafts.filter(p => p.id !== w.id);
+    hunt.flight = {id: w.id, at, prey: null, to: point(e), hits: f?.hits ?? [], left: 0, since: now, next: now + leg(w, far(at)), home: true};
+  }
+  s.charge -= charge; hunt.rechargeAt = now + mask.rechargeDelay;
+  emit(frame, {type: 'recall', ...w && {by: w.id}});
+}
+/** Where a disc is between two bodies. Legs are short: a straight line will do. */
+const along = (f: DiscFlight, now: number) => { const k = Math.min(1, Math.max(0, (now - f.since) / Math.max(1, f.next - f.since))); return {lat: f.at.lat + (f.to.lat - f.at.lat) * k, lon: f.at.lon + wrapDegrees(f.to.lon - f.at.lon) * k}; };
+const wrapDegrees = (d: number) => ((d + 540) % 360) - 180;
+const leg = (w: Launcher, metres: number) => Math.max(3, Math.ceil(metres / w.mps! * clock.hz));
+/** Mesh, cords or ice: whoever is caught neither moves nor strikes. A death there is no duel. */
+function grip(frame: Frame, id: string, w: Launcher) {
+  const {hunt} = frame, actor = hunt.actors[id], target = frame.targets.find(t => t.id === id);
+  if (!w.hold || !actor || !target?.a.energy || target.protection === 'young') return;
+  const until = hunt.save.tick + Math.round(w.hold[target.card.niche === 'alpha' ? 1 : 0] * (target.edge ? flying.rivalHold : 1));
+  actor.until = actor.mode === 'held' ? Math.max(actor.until, until) : until; actor.mode = 'held'; actor.dragged = undefined;
+  target.h.animals[target.index] = target.a;
+  emit(frame, {type: 'netted', id, by: w.id});
+}
+/** Everything grown around a point, except who already took the blow. */
+function burst(frame: Frame, at: ExoPoint, radius: number, blow: Blow, w: Launcher, met: string[]) {
+  const {e, terrain} = frame, family = familyOf(w);
+  for (const target of frame.targets) {
+    if (!(target.a.energy > 0) || target.protection === 'young' || met.includes(target.id) || rangeTo(at, target.a, terrain.radius).distance > radius) continue;
+    wounded(frame, family, blow, family, met, w.id, {target, distance: rangeTo(e, target.a, terrain.radius).distance, apart: true});
+    grip(frame, target.id, w);
+  }
+}
+/** From body to body, then back to the hand. It reads its prey as the mask does. */
+function glide(frame: Frame) {
+  const {hunt, e, terrain} = frame, f = hunt.flight, now = hunt.save.tick;
+  if (!f || now < f.next) return;
+  const w = launcherOf(f.id)!, living = (t: Target) => t.a.energy > 0 && !f.hits.includes(t.id), family = familyOf(w);
+  if (f.home) { hunt.flight = null; hunt.stock[f.id] = {left: w.carry!, at: now}; return emit(frame, {type: 'caught', by: f.id}); }
+  const prey = frame.targets.find(t => t.id === f.prey && living(t)), at = prey ? point(prey.a) : f.to;
+  if (prey) {
+    wounded(frame, family, {range: w.range, halfArcDeg: w.halfArcDeg, damage: w.damage, noise: w.noise, bleed: w.bleed, staggerTicks: w.staggerTicks}, family, [], f.id, {target: prey, distance: rangeTo(e, prey.a, terrain.radius).distance, apart: true});
+    f.hits.push(prey.id); f.left--;
+  } else if (!f.hits.length) emit(frame, {type: 'miss', weapon: family, by: f.id});
+  let next: Target | undefined, least = w.chain![1];
+  if (f.hits.length && f.left > 0) for (const t of frame.targets) {
+    const {distance} = rangeTo(at, t.a, terrain.radius);
+    if (living(t) && t.protection === 'worthy' && distance <= least) { next = t; least = distance; }
+  }
+  if (!next && w.stray && !f.hits.length) { hunt.flight = null; hunt.shafts.push({...at, id: f.id, tick: now}); return emit(frame, {type: 'stuck', by: f.id}); }
+  const to = next ? point(next.a) : point(e);
+  Object.assign(f, {at, prey: next?.id ?? null, to, since: now, next: now + leg(w, rangeTo(at, to, terrain.radius).distance), home: !next});
+}
+/** What already left the hand goes on by itself. */
+function fly(frame: Frame) {
+  const {hunt, e, terrain} = frame, now = hunt.save.tick;
+  if (hunt.volley) fireOne(frame);
+  glide(frame);
+  for (const f of hunt.fuses.filter(f => now >= f.at)) {
+    const w = launcherOf(f.id)!, [radius] = w.blast!, near = rangeTo(e, f, terrain.radius).distance;
+    emit(frame, {type: 'blast', by: w.id, at: point(f)});
+    burst(frame, f, radius, {range: w.range, halfArcDeg: w.halfArcDeg, damage: w.damage, noise: w.noise, bleed: w.bleed}, w, []);
+    if (!w.hold && near < radius * flying.selfShare) frame.harm = [...frame.harm ?? [], {id: 'blast', damage: flying.selfHarm}];
+  }
+  if (hunt.fuses.length) hunt.fuses = hunt.fuses.filter(f => now < f.at);
+  // Taken back in passing; left far behind, others wait in the rack of the shuttle.
+  if (hunt.shafts.length) hunt.shafts = hunt.shafts.filter(p => {
+    const {distance} = rangeTo(e, p, terrain.radius);
+    if (now - p.tick < cast.cooldown || distance > flying.pickM && distance < flying.leaveM) return true;
+    hunt.stock[p.id].left++; emit(frame, {type: 'fetched', by: p.id});
+    return false;
+  });
+  for (const [id, store] of Object.entries(hunt.stock)) {
+    const w = launcherOf(id)!;
+    if (w.restock && store.left < w.carry! && now >= store.at) { store.left++; store.at = now + w.restock; }
+  }
+}
+
 function command(frame: Frame, action: ExoHuntAction) {
   const {hunt, input} = frame;
+  if (action === 'plunge') return plunge(frame);
   const s = hunt.save;
-  if (s.tick < hunt.dodgeUntil || hunt.healUntil ||
+  hunt.swell = null;
+  if (s.tick < hunt.dodgeUntil || hunt.healUntil || hunt.guard ||
       (hunt.blade && !(action === 'dodge' && hunt.blade.phase === 'recovery')) ||
-      (s.tick < hunt.nextShot && action !== 'dodge')) return emit(frame, {type: 'refused', reason: 'busy'});
+      (s.tick < hunt.nextShot && action !== 'dodge' && !callable(frame, action))) return emit(frame, {type: 'refused', reason: 'busy'});
+  if (action === 'dodge') hunt.volley = null;
+  // One arm carries the fan: it folds for whatever needs both.
+  if (hunt.tech.shield !== null && !(action === 'blade' || action === 'plasma' || action === 'scan' || action === 'dodge' || action.startsWith('tech:'))) { hunt.tech.shield = null; emit(frame, {type: 'tech', kind: 'shield', state: 'off'}); }
+  if (action.startsWith('tech:')) return runTech(frame, action.slice(5) as TechKind, hands);
+  if (action.startsWith('second:')) return second(frame, action.slice(7) as 'main' | LauncherSlot);
+  const slot = action === 'plasma' ? 'caster' : action === 'launch' ? 'ranged' : undefined, worn = slot && (input.kit?.[slot] ?? (slot === 'ranged' ? rangeds[0] : undefined));
+  if (slot && worn) {
+    const reason = jammed(frame, worn);
+    if (reason) return emit(frame, {type: 'refused', reason});
+    if (!worn.swell || input.draw !== slot) return pull(frame, slot, worn);
+    hunt.swell = {slot, from: s.tick};
+    return emit(frame, {type: 'swell', by: worn.id});
+  }
   if (action === 'heal') {
     if (!s.kits || s.health === hunter.health) return emit(frame, {type: 'refused', reason: !s.kits ? 'kits' : 'healthy'});
     hunt.healUntil = s.tick + hunter.healTicks;
     reveal(frame);
     return emit(frame, {type: 'healStart'});
   }
-  if (action === 'dodge' || action === 'blade') {
+  if (action === 'lance' && hunt.spear) return emit(frame, {type: 'refused', reason: 'spear'});
+  if (action === 'lance' && (!input.kit || input.kit.main.thrown)) {
+    const reach = armProfile('lance', input.kit), fly = castOf(input.kit);
+    if (!aimAt(frame, reach) && !(input.mark! <= reach.range) && (input.mark! <= fly.range || aimAt(frame, fly))) return throwSpear(frame, fly);
+  }
+  if (action === 'dodge' || action === 'blade' || action === 'heavy' || action === 'lance' || action === 'parry') {
     if (action === 'dodge' && s.tick < hunt.nextDodge) return emit(frame, {type: 'refused', reason: 'busy'});
-    const cost = action === 'blade' ? blade.cost : hunter.dodgeCost;
+    if (action !== 'dodge' && action !== 'parry') return swing(frame, action);
+    const cost = action === 'dodge' ? hunter.dodgeCost : parry.cost;
     if (s.stamina < cost) return emit(frame, {type: 'refused', reason: 'stamina'});
     s.stamina -= cost; hunt.restUntil = s.tick + hunter.restTicks;
     if (action === 'dodge') {
       hunt.dodgeUntil = s.tick + hunter.dodgeTicks; hunt.nextDodge = s.tick + hunter.dodgeCooldown;
       return emit(frame, {type: 'dodge'});
     }
-    hunt.blade = {phase: 'startup', until: s.tick + blade.startup, hit: false};
-    return emit(frame, {type: 'blade', phase: 'startup'});
+    hunt.guard = {until: s.tick + parry.window, free: s.tick + parry.window + parry.recovery};
+    return emit(frame, {type: 'guard'});
   }
   if (action === 'core') return core(frame);
+  if (action === 'trap' || action === 'sensor') return throwGadget(frame, action);
   if (input.maskOn === false) return emit(frame, {type: 'refused', reason: 'mask'});
   const load = plasma.charge * (input.gear?.plasmaCharge ?? 1);
   if (!s.charge || (action === 'plasma' && s.charge < load)) return emit(frame, {type: 'refused', reason: 'charge'});
   if (action === 'scan') return scan(frame);
+  if (action === 'decoy') {
+    if (s.tick < hunt.nextDecoy) return emit(frame, {type: 'refused', reason: 'decoy'});
+    return s.charge < lure.charge ? emit(frame, {type: 'refused', reason: 'charge'}) : throwDecoy(frame);
+  }
   if (action === 'plasma') {
     s.charge -= load;
     hunt.rechargeAt = s.tick + mask.rechargeDelay; hunt.nextShot = s.tick + plasma.cooldown;
+    hunt.fired = {slot: 'caster', id: null, tick: s.tick};
     emit(frame, {type: 'plasma'});
-    if (!strike(frame, 'plasma')) emit(frame, {type: 'miss', weapon: 'plasma'});
+    if (!strike(frame, 'plasma', plasma)) emit(frame, {type: 'miss', weapon: 'plasma'});
   }
+}
+
+function swing(frame: Frame, arm: ExoArm) {
+  const {hunt, input} = frame, s = hunt.save, {cost, startup} = swingOf(arm, input.kit);
+  if (s.stamina < cost) return emit(frame, {type: 'refused', reason: 'stamina'});
+  s.stamina -= cost; hunt.restUntil = s.tick + hunter.restTicks;
+  hunt.blade = {arm, phase: 'startup', until: s.tick + startup, hit: false};
+  emit(frame, {type: 'blade', phase: 'startup', arm});
+}
+/** The whole weight of a fall behind both blades: whatever stands where the hunter lands. */
+function plunge(frame: Frame) {
+  const {hunt, input} = frame, s = hunt.save, {cost} = leaping.plunge;
+  if (s.stamina < cost) return emit(frame, {type: 'refused', reason: 'stamina'});
+  s.stamina -= cost; hunt.restUntil = s.tick + hunter.restTicks;
+  hunt.healUntil = 0; hunt.guard = null;
+  hunt.blade = {arm: 'heavy', phase: 'active', until: s.tick + tuning.heavy.active, hit: true};
+  emit(frame, {type: 'blade', phase: 'active', arm: 'heavy'});
+  if (!strike(frame, 'blade', {...leaping.plunge, damage: plungeDamage(input.fallen ?? 0)})) emit(frame, {type: 'miss', weapon: 'blade'});
 }
 
 function advanceBlade(frame: Frame) {
   const {hunt} = frame;
   const swing = hunt.blade;
   if (!swing) return;
+  const held = swing.arm === 'lance' || swing.arm === 'second', weapon = swing.arm === 'blade' || swing.arm === 'heavy' ? 'blade' as const : 'lance' as const;
+  const {kit} = frame.input, profile = swingOf(swing.arm, kit);
   if (hunt.save.tick >= swing.until) {
     if (swing.phase === 'recovery') {
       hunt.blade = null;
-      emit(frame, {type: 'blade', phase: 'idle'});
+      emit(frame, {type: 'blade', phase: 'idle', arm: swing.arm});
       return;
     }
-    if (swing.phase === 'active' && !swing.hit) emit(frame, {type: 'miss', weapon: 'blade'});
+    if (swing.phase === 'active' && !swing.hit) emit(frame, {type: 'miss', weapon});
     swing.phase = swing.phase === 'startup' ? 'active' : 'recovery';
-    swing.until += blade[swing.phase];
-    emit(frame, {type: 'blade', phase: swing.phase});
+    swing.until += profile[swing.phase];
+    const {range, halfArcDeg, damage} = profile;
+    emit(frame, {type: 'blade', phase: swing.phase, arm: swing.arm, ...kit && swing.phase === 'active' && {blow: {range, halfArcDeg, damage}}});
   }
-  if (swing.phase === 'active' && !swing.hit) swing.hit = strike(frame, 'blade');
+  if (swing.phase === 'active' && !swing.hit) swing.hit = strike(frame, weapon, profile, held ? kit?.main.family : undefined);
 }
 
 function support(frame: Frame, action: ExoHuntAction | null) {
@@ -491,7 +1026,7 @@ function support(frame: Frame, action: ExoHuntAction | null) {
     }
   }
   if (hunt.taking || input.harvest) {
-    const interrupted = frame.hurt || !!action || !!hunt.blade || !!hunt.healUntil || s.tick < hunt.dodgeUntil || s.tick < hunt.nextShot;
+    const interrupted = frame.hurt || !!action || !!hunt.blade || !!hunt.guard || !!hunt.healUntil || s.tick < hunt.dodgeUntil || s.tick < hunt.nextShot;
     const next = stepExoHarvest(s, hunt.taking, {
       at: {...frame.world, ...point(e)}, held: !!input.harvest, interrupted, jd: input.jd,
     });
@@ -511,15 +1046,37 @@ function tick(frame: Frame) {
     now >= hunt.revealedUntil && !hunt.taking && !hunt.healUntil);
   const action = hunt.pending;
   hunt.pending = null;
+  if (hunt.guard && now >= hunt.guard.free) hunt.guard = null;
   advanceBlade(frame);
   if (action) command(frame, action);
+  else if (hunt.swell && input.draw !== hunt.swell.slot) {
+    const {slot, from} = hunt.swell, w = input.kit?.[slot];
+    hunt.swell = null; if (w) pull(frame, slot, w, swollen(w, now - from));
+  }
+  fly(frame);
+  tendTech(frame, hands);
+  if (!hunt.save.health) return;
+  if (input.ram && !frame.rammed && aimAt(frame, input.ram)) { frame.rammed = true; strike(frame, 'blade', input.ram, 'blade', 'monture'); }
+  if (hunt.decoy && now >= hunt.decoy.until) { hunt.decoy = null; emit(frame, {type: 'decoy', on: false}); }
+  if (hunt.spear && now - hunt.spear.tick > cast.cooldown) {
+    const {distance} = rangeTo(frame.e, hunt.spear, frame.terrain.radius);
+    // Left far behind, another one waits in the rack of the shuttle.
+    if (hunt.spear.home === undefined ? distance <= cast.pickM || distance > cast.leaveM : now >= hunt.spear.home) { hunt.spear = null; emit(frame, {type: 'spear'}); }
+  }
   for (const target of frame.targets) {
     react(frame, target);
+    snare(frame, target);
     if (!hunt.save.health) break;
   }
+  tend(frame);
   for (const {id, damage: raw} of frame.harm ?? []) {
     if (now < hunt.dodgeUntil || !hunt.save.health) continue;
-    const damage = Math.min(hunt.save.health, raw * (input.gear?.harm ?? 1));
+    // What is too heavy for the wrists is only softened; nothing turns a gas or a grip aside.
+    const closed = raw >= parry.minHarm && guarded(frame);
+    if (closed && raw <= parry.maxHarm) { turnAside(frame, id); continue; }
+    const fan = !closed && raw >= parry.minHarm && id !== 'fall' && id !== 'mine' && behindShield(frame), left = fan ? shieldTakes(frame, hands, id, raw) : raw;
+    if (!left) continue;
+    const damage = Math.min(hunt.save.health, left * (input.gear?.harm ?? 1) * (closed ? parry.softened : 1));
     hunt.save.health -= damage; frame.hurt = true;
     reveal(frame);
     emit(frame, {type: 'hurt', id, damage, health: hunt.save.health});
@@ -533,7 +1090,7 @@ function tick(frame: Frame) {
     hunt.rechargeAt = now + mask.rechargeDelay;
     if (!s.charge) reveal(frame);
   } else if (now >= hunt.rechargeAt) s.charge = Math.min(mask.charge, s.charge + mask.chargePerSecond * (input.gear?.recharge ?? 1) / clock.hz);
-  while (hunt.tracks.length && now - hunt.tracks[0].tick >= wound.fadeTicks) hunt.tracks.shift();
+  while (hunt.tracks.length && now - hunt.tracks[0].tick >= wound.fadeTicks * frame.air.marks) hunt.tracks.shift();
 }
 
 function rescue(frame: Frame) {
@@ -561,7 +1118,7 @@ export function stepExoHunt(old: ExoHunt, log: SpaceLog, input: ExoHuntInput, se
   const units = start.units + Math.round(Math.min(clock.maxSeconds, seconds) * clock.unitsPerSecond);
   const steps = Math.floor(units / perTick);
   if (!Number.isSafeInteger(start.save.tick + steps)) return {hunt: old, log, events};
-  const hunt: ExoHunt = {...start, world, units: units % perTick, pending: start.pending ?? input.action ?? null};
+  const hunt: ExoHunt = {...start, world, rival: input.rival?.id ?? null, units: units % perTick, pending: start.pending ?? input.action ?? null};
   if (!input.harvest && hunt.taking) {
     events.push({type: 'interrupted', id: hunt.taking.id, tick: hunt.save.tick});
     hunt.taking = null;
@@ -570,8 +1127,15 @@ export function stepExoHunt(old: ExoHunt, log: SpaceLog, input: ExoHuntInput, se
   hunt.save = {...start.save};
   hunt.actors = {}; hunt.tracks = [...start.tracks];
   hunt.blade = start.blade && {...start.blade};
+  hunt.guard = start.guard && {...start.guard};
+  hunt.decoy = start.decoy && {...start.decoy, drawn: {...start.decoy.drawn}};
+  hunt.gadgets = cloneGadgets(start.gadgets); hunt.tech = cloneTech(start.tech);
+  hunt.volley = start.volley && {...start.volley, met: [...start.volley.met]};
+  hunt.flight = start.flight && {...start.flight, hits: [...start.flight.hits]};
+  hunt.fuses = [...start.fuses]; hunt.shafts = [...start.shafts];
+  hunt.stock = Object.fromEntries(Object.entries(start.stock).map(([id, s]) => [id, {...s}]));
   const terrain = makeTerrain(body, log.exoDigs, world.system, log.exoGalleries);
-  const frame: Frame = {hunt, log: {...log}, world, input, e, terrain, targets: [], events, noise: 0, hurt: false, harm: input.harm};
+  const frame: Frame = {hunt, log: {...log}, world, input, e, terrain, targets: [], events, noise: 0, hurt: false, harm: input.harm, air: input.air ?? clearAir};
   prepare(frame, body, start);
   for (let n = 0; n < steps; n++) {
     tick(frame);

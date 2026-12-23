@@ -52,8 +52,8 @@
   .list small {margin:0}
   .panel .list button {min-height:38px}
   .top h2 {font-size:19px}
-  .strip {width:calc(100% - 155px);right:7px}
-  .centre {bottom:155px}
+  .strip {width:calc(100% - 172px);right:7px}
+  .centre {bottom:172px}
 }
 @media(max-height:520px) {
   .panel {height:100%}

@@ -1,3 +1,4 @@
+import { resettleExo } from './exoSurface';
 import { createHerd } from './wildlife';
 import verdant from '../data/islesVerdantWorldV1.json' with {type:'json'};
 import {isPlanetFlight} from './planetFlight';
@@ -64,6 +65,9 @@ export function migrateSpeeState(value: unknown): SpeeState {
     if (!manifest || typeof manifest !== 'object' || !('hull' in manifest) || manifest.hull !== 'skiff-01') throw invalid();
     state = { ...value, version: SPEE_STATE_VERSION, manifest: { ...manifest, hull: selectedHullId() } };
   }
+  // Never touch the caller's record: the slot keeps its bytes until the next save.
+  const {space} = state as Partial<SpeeState>;
+  if (space?.exo) { state = structuredClone(state); resettleExo((state as SpeeState).space!); }
   checkState(state,value.version === 1);
   return state;
 }

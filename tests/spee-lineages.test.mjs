@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 
 const {outputFiles} = await build({stdin: {resolveDir: fileURLToPath(new URL('../app/game/spee/', import.meta.url)), contents: `
-  export * from './exoLineages'; export * from './exoBodies'; export * from './exoPeoples'; export * from './exoBestiary';
+  export * from './exoLineages'; export {identityOf} from './exoIdentity'; export * from './exoBodies'; export * from './exoPeoples'; export * from './exoBestiary';
   export * from './ExoLife'; export {LIVE_SLOTS} from './exoLiving'; export {STAR_SYSTEMS, starSystem} from './starCatalog'; export {Matrix4, Color, DataTexture} from 'three';
 `}, bundle: true, format: 'esm', platform: 'node', write: false, loader: {'.css': 'empty'}});
 const api = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
@@ -13,8 +13,9 @@ const all = api.lineages(), kingdoms = Object.keys(all);
 const worlds = api.STAR_SYSTEMS.flatMap(({id}) => api.starSystem(id).bodies.map(b => ({w: {system: id, body: b.id}, b}))).filter(({w}) => api.exoHuntBody(w));
 
 test('chaque règne compte plus de deux cents espèces, toutes différentes', () => {
-  assert.deepEqual(kingdoms.sort(), ['beast', 'people', 'plant', 'snare']);
+  assert.deepEqual(kingdoms.sort(), ['beast', 'people', 'plant', 'snare', 'titan']);
   const names = new Set(), ids = new Set();
+  assert.ok(all.titan.length >= 200 && all.titan.every(l => l.size >= 3.4), 'colosses');
   for (const k of kingdoms) {
     assert.ok(all[k].length > 200, `${k} : ${all[k].length}`);
     for (const l of all[k]) {
@@ -32,7 +33,9 @@ test('un monde garde toujours les mêmes espèces, et deux mondes voisins ne se 
     assert.deepEqual(again, life);
     assert.equal(new Set(Object.values(life.beasts).map(l => l.id)).size, 4);
     assert.ok(life.snares.length >= 3 && life.plants.length === 3 && life.sky.length && life.floor.length);
-    for (const l of [...life.plants.flat(), ...life.snares]) assert.ok(l.biomes?.includes(b.biome) ?? true, l.name + ' hors de son biome');
+    // A world only borrows from other biomes the plants its signature is known for.
+    const loved = api.identityOf(b).plans ?? [];
+    for (const l of [...life.plants.flat(), ...life.snares]) assert.ok(!l.biomes || l.biomes.includes(b.biome) || loved.includes(l.plan), l.name + ' hors de son biome');
     seen.add([...Object.values(life.beasts), ...life.plants.flat(), ...life.snares].map(l => l.id).join());
   }
   assert.equal(seen.size, worlds.length);
@@ -61,14 +64,14 @@ test('tous les corps sont pleins, tournés vers l’extérieur et tiennent leur 
   for (const k of kingdoms) for (const l of all[k]) {
     const far = api.lineageBody(l, .16), triangles = far.index.count / 3;
     sound(far, l.name);
-    assert.ok(triangles < 2700, `${l.name} de loin : ${triangles}`);
+    assert.ok(triangles < (k === 'titan' ? 6500 : 2700), `${l.name} de loin : ${triangles}`);
     if (k === 'beast' || k === 'people') assert.ok(volume(far) > 0, l.name + ' retourné');
     far.dispose();
   }
   for (const k of kingdoms) for (const l of all[k].filter((_, i) => i % 9 === 0)) {
     const near = api.lineageBody(l, 1), triangles = near.index.count / 3;
     sound(near, l.name);
-    assert.ok(triangles > 600 && triangles < 16000, `${l.name} de près : ${triangles}`);
+    assert.ok(triangles > 600 && triangles < (k === 'titan' ? 26000 : 16000), `${l.name} de près : ${triangles}`);
     near.dispose();
   }
   for (const l of all.people.filter((_, i) => i % 5 === 0)) { const home = api.peopleHome(l, 1); sound(home, 'maison ' + l.name); assert.ok(home.index.count / 3 < 9000); home.dispose(); }

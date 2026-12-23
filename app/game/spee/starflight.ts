@@ -3,6 +3,7 @@ import type {Controls} from './simulation';
 import type {Voyage} from './voyage';
 import {V,add,sub,mul,unit,norm,cross,dot,clamp,stellarPositions,starSystem,STAR_MODEL,
   type StarNode,type StarSystem} from './starCatalog';
+import {cruiseVelocity,driveTuning,homing,pulseSpeed} from './spaceDrive';
 import {localTraffic,stepTraffic,shipRadius,type StarContact} from './starTraffic';
 
 export {STAR_SYSTEMS,STAR_MODEL,starSystem,type StarNode,type StarSystem} from './starCatalog';
@@ -91,7 +92,8 @@ export function starInfo(f:StarFlight){
   const canDock=!!station&&!leg&&f.mode!=='docked'&&range<=closeEnough(f.skiff)&&
     f.anchor===target.id&&speed<=35&&along>range*.46;
   const traffic=f.contacts.map(ship=>({...ship,range:norm(sub(ship.position,f.position))})).sort((a,b)=>a.range-b.range);
-  return {system,target,station,traffic,range,speed,relativeVelocity,canDock,
+  // The pilot reads the way left to the ground, never to the core of the world.
+  return {system,target,station,traffic,range,surface:Math.max(0,range-(station?0:target.radius)),speed,relativeVelocity,canDock,
     bearing:Math.atan2(across,along),pitch:Math.atan2(dot(delta,f.up),Math.hypot(across,along)),
     progress:leg?.back?1-t:t,cost:leg?.cost??plan.cost,eta:leg?(leg.back?leg.elapsed:leg.duration-leg.elapsed):plan.duration,
     returning:leg?.back??false};
@@ -150,6 +152,28 @@ function clearBridge(f:StarFlight,k:Bridge,end:Vec3,duration:number){
     }
   }
 }
+const {pulse:drive}=driveTuning;
+/** Where the great drive lets go: far enough out to see the whole world, near enough to fly down to it. */
+const exitDistance=(b:StarNode,skiff:boolean)=>gateDistance(b,skiff)*drive.exit;
+/** The body that stops the drive: close, and ahead of the course. */
+function massAhead(f:StarFlight,course:Vec3){
+  const {system,relative}=starScene(f);
+  for(const b of system.bodies){
+    const p=sub(relative(b.id),f.position),d=norm(p);
+    if(d<exitDistance(b,f.skiff)&&dot(p,course)>d*Math.sqrt(Math.max(0,1-(1.25*b.radius/d)**2)))return b;
+  }
+  return null;
+}
+/** Leaves the great drive at the speed of a cruise, in the frame of the world that is near. */
+function dropOut(f:StarFlight,to:StarNode|null){
+  f.mode='coast';f.velocity=mul(f.forward,driveTuning.cruise);
+  if(!to)return;
+  const {system}=starScene(f);
+  f.target=to.id;anchorAt(f,system,to);
+  f.velocity=mul(f.forward,driveTuning.cruise);
+  if(f.hold>0&&norm(f.position)>1){f.gate=unit(f.position);f.contacts=localTraffic(f,system);}
+  f.warning='Approche · '+to.name;
+}
 export function starCommand(f:StarFlight,action:StarAction):boolean{
   f.warning='';
   if(f.mode==='docked'){
@@ -168,10 +192,12 @@ export function starCommand(f:StarFlight,action:StarAction):boolean{
     if(action==='jump')return true;
   }
   if(action==='boost'){
-    if(f.mode==='boost'){f.mode='coast';return true;}
-    if(f.charge<1)return reject(f,'Recharge requise');
+    if(f.mode==='boost'){dropOut(f,null);return true;}
+    if(f.charge<drive.least)return reject(f,'Recharge requise');
+    if(massAhead(f,f.forward))return reject(f,'Masse trop proche · Écartez le nez');
     f.mode='boost';return true;
   }
+  if(f.mode==='boost')dropOut(f,null);
   if(action==='brake'){f.mode='brake';return true;}
   if(action==='return'){
     if(f.charge<STAR_RETURN_COST)return reject(f,'Retour · 14 % requis');
@@ -268,11 +294,17 @@ function fly(f:StarFlight,c:Controls,dt:number){
   const before=f.velocity;
   if(f.mode==='boost'){
     const {system,relative}=starScene(f);
-    const nearest=Math.min(...system.bodies.map(b=>norm(sub(f.position,relative(b.id)))-b.radius));
-    const speed=clamp(nearest*.9,185,f.skiff?38000000:28000000);
-    f.velocity=add(before,limit(sub(mul(f.forward,speed),before),dt*speed*3));
-    f.charge=Math.max(0,f.charge-dt*(f.skiff?5:4));
-    if(!f.charge)f.mode='coast';
+    // A small body left astern does not hold the drive back.
+    const nearest=Math.min(...system.bodies.map(b=>{
+      const p=sub(relative(b.id),f.position);
+      return b.radius<2e5&&dot(p,f.forward)<0?Infinity:norm(p)-b.radius;
+    }),
+      ...system.suns.map(s=>norm(sub(f.position,relative(s.id)))-s.radius*1.6));
+    f.velocity=mul(f.forward,pulseSpeed(dot(before,f.forward),nearest,dt));
+    f.charge=Math.max(0,f.charge-dt*drive.cost);
+    const mass=massAhead(f,f.forward);
+    if(mass){dropOut(f,mass);return add(f.position,f.velocity,dt);}
+    if(!f.charge||nearest<=0){dropOut(f,null);f.warning=f.charge?'Étoile trop proche':'Énergie épuisée · Recharge';}
   }else{
     f.charge=Math.min(100,f.charge+dt*(f.mode==='docked'?10:2.5));
     if(f.mode==='docked'){
@@ -283,7 +315,8 @@ function fly(f:StarFlight,c:Controls,dt:number){
     if(f.mode==='brake'){
       f.velocity=mul(before,Math.exp(-dt*3));
       if(norm(f.velocity)<.15){f.velocity=V();f.mode='coast';}
-    }else{
+    }else if(!c.duel)f.velocity=cruiseVelocity(before,f.forward,f.up,c,dt);
+    else{
       const demand=add(add(mul(f.forward,c.forward),cross(f.forward,f.up),c.right),f.up,c.lift);
       f.velocity=limit(add(before,limit(demand,1),dt*(f.skiff?65:32)*(c.sprint?9:1)),40000000);
     }
@@ -308,9 +341,27 @@ function course(f:StarFlight,L:Leg,t:number,time:number){
   const w=(t-.16)/(approach-.16),across=w*w*(3-2*w),end=add(L.to,arrival);
   return add(end,sub(add(start,side),end),1-across);
 }
+function capture(f:StarFlight){
+  // A hand-flown approach must be able to dock as well. Near its goal the ship joins the frame that
+  // moves with it: a speed already matched is kept as it is, otherwise the pilot keeps the helm speed.
+  const {system,relative}=starScene(f),target=node(system,f.target);
+  const offset=relative(target.id);
+  if(norm(sub(f.position,offset))>=gateDistance(target,f.skiff)*1.45)return;
+  const matched=sub(f.velocity,sub(starScene(f,f.time+1).relative(target.id),offset));
+  if(norm(matched)<norm(f.velocity))f.velocity=limit(matched,40000000);
+  anchorAt(f,system,target);
+  if(f.hold>0&&norm(f.position)>1){
+    f.gate=unit(f.position);f.contacts=localTraffic(f,system);
+  }
+}
 function tick(f:StarFlight,c:Controls,dt:number){
+  if(!f.leg&&f.mode!=='boost'&&f.target!==f.anchor)capture(f);
   const steer=f.skiff?.86:.6,L=f.leg;
   starLook(f,c.yaw*steer*dt,c.pitch*steer*dt,(c.roll??0)*steer*dt);
+  if(f.mode==='boost'){
+    const turn=homing(f.forward,f.up,sub(starScene(f).relative(f.target),f.position),c,dt);
+    if(turn)starLook(f,turn.yaw,turn.pitch);
+  }
   let p:Vec3;
   if(L){
     const smooth=(t:number)=>t*t*(3-2*t);
@@ -326,20 +377,6 @@ function tick(f:StarFlight,c:Controls,dt:number){
   }else p=fly(f,c,dt);
   f.position=f.mode==='docked'||L?.back?p:contact(f,p,dt);
   f.time+=dt;
-  if(!L&&f.target!==f.anchor){
-    // A hand-flown approach must be able to dock as well. Transfer the
-    // residual velocity to the new translating frame before testing speed.
-    const {system,relative}=starScene(f),target=node(system,f.target);
-    const offset=relative(target.id);
-    if(norm(sub(f.position,offset))<gateDistance(target,f.skiff)*1.45){
-      const later=starScene(f,f.time+1).relative(target.id);
-      f.velocity=limit(sub(f.velocity,sub(later,offset)),40000000);
-      anchorAt(f,system,target);
-      if(f.hold>0&&norm(f.position)>1){
-        f.gate=unit(f.position);f.contacts=localTraffic(f,system);
-      }
-    }
-  }
   stepTraffic(f,dt);
   if(f.leg&&L){
     if(L.back&&!L.elapsed){
@@ -379,7 +416,7 @@ export function validStarFlight(value:unknown):value is StarFlight{
   const f=value as StarFlight;
   if(!keys(f,f?.origin===undefined?17:18)||f.version!==STAR_MODEL||!finite(f.time,0,1.01e11)||
     typeof f.skiff!=='boolean'||typeof f.warning!=='string'||f.warning.length>=100||
-    !finite(f.charge,0,100)||!vector(f.position)||!vector(f.velocity,40000001)||
+    !finite(f.charge,0,100)||!vector(f.position)||!vector(f.velocity,f.mode==='boost'?drive.cap*1.001:40000001)||
     !versor(f.gate)||!versor(f.forward)||!versor(f.up)||Math.abs(dot(f.forward,f.up))>1e-6)return false;
   const s=starSystem(f.systemId);
   if(!s||!node(s,f.anchor)||!node(s,f.target))return false;

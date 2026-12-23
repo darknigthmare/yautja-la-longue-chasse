@@ -1,22 +1,38 @@
+import type {LeapCue, LeapScene} from './exoLeapSession';
+import type {MountScene} from './exoMountSession';
+import {MonsterMotion} from './exoMonsters';
+import {ecologyOf} from './exoLineages';
+import type {RivalEdge} from './exoRivals';
+import type {RivalMark} from './exoRivalSession';
 import tuning from './data/exoHuntTuning.json';
-import {rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerrain';
+import {makeTerrain, rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerrain';
+import {stream as streamTuning} from './data/exoIdentity.json';
+import {inStream} from './exoNaturalist';
 import {seedOf} from './starCatalog';
 import {exoHuntBody, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
 import {
   createExoHunt, exoCoreReady, exoResidentControl, readExoSight, stepExoHunt,
-  type ExoHunt, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
+  type ExoHunt, type ExoHuntInput, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
 } from './exoHunt';
 import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
 import {atTrophyWall, exoCarried, exoResidentId, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
 import type {ResidentControl} from './biosphere';
 import type {GearEffects, Vein} from './exoGear';
+import {launcherOf, launcherWord, stockLeft, swollen, type LauncherSlot} from './exoLaunchers';
+import {kitOf, newLoadout, shortName, type ArmsKit} from './exoArsenal';
+import {farSecond, mainSecond, recallable, steps} from './exoSecond';
+import {HandlingState} from './exoHandling';
 import type {RuinScene} from './exoRuinSession';
 import type {CampScene} from './exoCampSession';
 import type {WildScene} from './exoWildSession';
+import type {BannedScene} from './exoBannedSession';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exoVision';
 import {exoWeather} from './exoWeather';
+import {readTech, techOf, techTuning} from './exoTech';
+import {readGadgets} from './exoGadgets';
+import {airNote, clearAir, decoyTuning, senseAir, type SenseAir} from './exoSenses';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 export type HuntNotice = {text: string; tone: 'plain' | 'good' | 'warn'; until: number};
@@ -28,7 +44,12 @@ const HOLD = 3.4;
 const refusal: Partial<Record<string, string>> = {
   charge: 'Charge du masque insuffisante', stamina: 'Souffle court', kits: 'Plus aucun soin',
   healthy: 'Aucune blessure', target: 'Aucune bête dans l’axe', full: 'Registre de chasse plein',
-  core: 'Aucune carotte exploitable ici',
+  core: 'Aucune carotte exploitable ici', decoy: 'Leurre en recharge', spear: 'Arme plantée au loin · Allez la reprendre',
+  mask: 'Le masque guide cette arme · Remettez-le', still: 'Restez immobile pour tirer',
+  tech: 'Plus rien de tel au bracelet · La navette en garde', bracelet: 'Bracelet détruit · Un autre attend à la navette',
+  young: 'Des jeunes sont dans le souffle', crowd: 'Des habitants vivent ici', ship: 'La navette est trop près',
+  anchor: 'Rien à accrocher dans l’axe', falcon: 'Le faucon se recharge', spoils: 'Un crâne vous revient ici · Prélevez-le d’abord',
+  trap: 'Vos trois pièges sont posés · Reprenez-en un', sensor: 'Vos deux capteurs sont posés · Reprenez-en un',
 };
 /** Why a kill or a trophy brings no honour. Shown before striking, once analysed. */
 export const protectionNote: Record<ExoProtection, string> = {
@@ -68,15 +89,34 @@ export class ExoHuntSession {
   private ground = '';
   /** Set by the expedition from the tools that the hunter wears. */
   gear?: GearEffects;
+  /** Set by the expedition: the weapons that the hunter chose. */
+  kit: ArmsKit = kitOf(newLoadout());
   /** Set by the expedition: the hunter's own fire and those of others. */
   fires?: readonly ExoPoint[];
   /** What this step alone produced: the plants that hunt read the weapons here. */
   turn: readonly ExoHuntEvent[] = [];
+  /** What the weather lets through where the hunter stands. */
+  air: SenseAir = clearAir;
+  /** Set by the expedition: people live around. */
+  crowd = false;
+  /** The hunter walks in a river. */
+  wading = false;
   private harm: {id: string; damage: number}[] = [];
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
   private action?: ExoHuntAction;
+  /** Set by the expedition: the trigger that the hunter still holds. */
+  draw?: LauncherSlot;
+  /** Distance of a foe in the axis that the rules of the fauna do not know. */
+  mark?: number;
+  /** The enemy of this world: what it knows, then what is shown of it. */
+  rival?: RivalEdge;
+  known?: RivalMark;
+  /** What the hands do between two blows. */
+  readonly hands = new HandlingState();
+  /** Gaits, blows and voices of the beasts, for the eye and the ear. */
+  readonly monsters = new MonsterMotion();
   private dodge = {forward: -1, right: 0};
   private last = {forward: 0, right: 0};
   private events: ExoHuntEvent[] = [];
@@ -125,7 +165,12 @@ export class ExoHuntSession {
   /** A leap carries the body: the rules only grant the opening, not the distance. */
   controls(c: Controls, log: SpaceLog): Controls {
     this.last = {forward: c.forward, right: c.right};
-    if (!log.exo?.onFoot || this.hunt.save.tick >= this.hunt.dodgeUntil) return c;
+    if (!log.exo?.onFoot) return c;
+    // The weight of the heavy cut carries the body into it, up to arm's length.
+    const swing = this.hunt.blade;
+    if (swing && steps(swing.arm, this.kit) && swing.phase !== 'recovery') return {...c, forward: (this.sight?.distance ?? 9) > tuning.heavy.stepUntilM ? 1 : 0, right: 0, sprint: true};
+    // Behind the open fan the feet are slow.
+    if (this.hunt.save.tick >= this.hunt.dodgeUntil) return this.hunt.tech.shield === null ? c : {...c, forward: c.forward * techTuning.shield.pace, right: c.right * techTuning.shield.pace, sprint: false};
     return {...c, ...this.dodge, sprint: true};
   }
   /** Fractional rule tick, to draw a gesture between two of them. */
@@ -138,6 +183,15 @@ export class ExoHuntSession {
   }
   /** Wounds given by something that is not an animal. */
   suffer(harm: readonly {id: string; damage: number}[]) { if (harm.length) this.harm.push(...harm); }
+  /** The arms or the legs are taken: no leap starts from there. */
+  get tied() { const {save, blade, guard, healUntil, taking} = this.hunt; return this.dodging || !!guard || !!healUntil || !!taking || !!blade && blade.phase !== 'recovery' || save.tick < this.hunt.nextShot; }
+  /** Breath for a leap. False, with the reason on the mask, when it is short. */
+  spend(cost: number, restTicks: number) {
+    const {save} = this.hunt;
+    if (save.stamina < cost) { this.say(refusal.stamina!, 'warn'); return false; }
+    this.hunt = {...this.hunt, restUntil: Math.max(this.hunt.restUntil, save.tick + restTicks), save: {...save, stamina: save.stamina - cost}};
+    return true;
+  }
   get dodging() { return this.hunt.save.tick < this.hunt.dodgeUntil; }
   /** A specimen brings a dressing or some charge, never honour. */
   gain({kits = 0, charge = 0}: {kits?: number; charge?: number}) {
@@ -147,13 +201,17 @@ export class ExoHuntSession {
   coreReady(log: SpaceLog) { return exoCoreReady(this.hunt, log); }
 
   /** Returns the log to adopt. Same object when nothing changed. */
-  step(log: SpaceLog, jd: number, seconds: number, holding = false): SpaceLog {
+  step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram'>): SpaceLog {
     this.time += seconds;
     if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
     const world = exoWorldOf(log);
     this.watch(log, world);
+    this.air = world && log.exo ? senseAir(exoWeather(exoHuntBody(world)!, log.exo, log.interstellar!.time)) : clearAir;
+    this.wading = !!world && !!log.exo?.onFoot && !log.exo.underground && inStream(log.exo, makeTerrain(exoHuntBody(world)!), 1);
+    // Running water carries the scent away, and drowns the prints.
+    if (this.wading) this.air = {...this.air, scent: Math.min(this.air.scent, streamTuning.scent), marks: Math.min(this.air.marks, streamTuning.scent)};
     const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd), gear: this.gear, fires: this.fires, harm: this.harm};
+      wind: world && exoWind(world, jd), gear: this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival, ...leap, ...mount};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
     if (turn.hunt.save.tick !== this.hunt.save.tick || !world) this.harm = [];
@@ -161,6 +219,9 @@ export class ExoHuntSession {
     this.hunt = turn.hunt;
     for (const event of turn.events) this.read(event);
     this.events.push(...turn.events);
+    if (world && log.exo?.onFoot) this.events.push(...this.hands.step(seconds, {now: this.hunt.save.tick, hunt: this.hunt, kit: this.kit, events: turn.events, moving: log.exo.motion > .05,
+      alert: this.hunt.cloaked || !!leap?.high || !!mount?.saddle || perched || Object.values(this.hunt.actors).some(a => a.mode !== 'lost' && a.mode !== 'flee')}));
+    else this.hands.reset();
     if (this.events.length > 64) this.events.splice(0, this.events.length - 64);
     return turn.log;
   }
@@ -177,10 +238,28 @@ export class ExoHuntSession {
     this.steps.note(tick, e, walkers, (a, b) => rangeTo(a, b, radius).distance);
   }
 
+  /** Why the hand is empty: in the air, in the ground, or still being made. */
+  private empty() {
+    const {hunt, kit: {ranged}} = this;
+    return hunt.flight ? 'Le disque revient' : hunt.shafts.length ? 'Projectiles au sol · Allez les reprendre' : ranged.name + ' · Réserve en préparation';
+  }
   private read(event: ExoHuntEvent) {
     switch (event.type) {
+      case 'tech': {
+        const {name} = techOf(event.kind), {kind, state} = event;
+        if (kind === 'destruct') this.say(state === 'used' ? 'Compte à rebours lancé · Éloignez-vous' : 'Compte à rebours arrêté', state === 'used' ? 'warn' : 'good');
+        else if (kind === 'drone') this.say(state === 'used' ? 'Faucon en vol · Il marque ce qui vit' : state === 'off' ? 'Faucon rappelé' : 'Faucon rentré à l’épaule');
+        else if (kind === 'sift') this.say(state === 'used' ? 'Puits planté · Restez à côté' : this.hunt.save.charge >= tuning.mask.charge ? 'Masque rechargé' : 'Puits replié', state === 'used' ? 'plain' : 'good');
+        else if (state === 'ready') this.say(name + ' · Armée', 'good');
+        else if (state === 'taken') this.say(name + ' · Reprise');
+        else if (state === 'off' && kind === 'laser') this.say(name + ' · Éteinte');
+        break;
+      }
+      case 'burst': if (event.kind !== 'shock') this.say(event.kind === 'mine' ? 'Mine déclenchée' : 'Plus rien ne reste ici', 'plain'); break;
+      case 'blocked': this.say(event.held ? 'Coup arrêté' : 'Bouclier enfoncé · Souffle court', event.held ? 'good' : 'warn'); break;
+      case 'melt': this.say(this.hunt.tech.melted.some(m => m.lat === event.at.lat && m.lon === event.at.lon) ? 'Le liquide efface tout · Votre odeur aussi' : 'Le liquide ronge la bête', 'good'); break;
       case 'refused': {
-        const text = refusal[event.reason];
+        const text = event.reason === 'ammo' ? this.empty() : refusal[event.reason];
         if (text) this.say(text, 'warn');
         break;
       }
@@ -190,6 +269,24 @@ export class ExoHuntSession {
           : event.bonus ? event.card.name + ' · Premier relevé' : event.card.name + ' · ' + protectionNote[event.protection],
           event.bonus ? 'good' : 'plain');
         break;
+      case 'feint': this.say('Feinte · Attendez la vraie charge', 'warn'); break;
+      case 'parried': this.say('Coup paré · Ripostez', 'good'); break;
+      case 'recall': this.say((event.by ? launcherOf(event.by)!.name : this.kit.main.name) + ' · Rappel par le bracelet'); break;
+      case 'spear': this.say(this.kit.main.name + ' · En main', 'good'); break;
+      case 'decoy': this.say(event.on ? 'Leurre posé · Il attire les prédateurs' : 'Leurre éteint'); break;
+      case 'gadget': {
+        const trap = event.kind === 'trap';
+        if (event.state === 'taken') this.say(trap ? 'Piège repris' : 'Capteur repris');
+        else if (event.state === 'ready') this.say(trap ? 'Piège armé' : 'Capteur en veille', 'good');
+        break;
+      }
+      case 'snared': this.say('Piège refermé · Une bête est prise', 'good'); break;
+      case 'freed': this.say('La bête s’est dégagée', 'warn'); break;
+      case 'netted': this.say('Proie immobilisée · Elle se débat', 'good'); break;
+      case 'caught': this.say(launcherOf(event.by)!.name + ' · En main', 'good'); break;
+      case 'stuck': this.say(launcherOf(event.by)!.name + ' · Plantée, à reprendre', 'warn'); break;
+      case 'fetched': this.say('Projectile repris'); break;
+      case 'sensed': if (event.hunter) this.say((event.by ? 'Faucon' : 'Capteur') + ' · Un prédateur entre dans le champ', 'warn'); break;
       case 'core': this.say('Carotte analysée · Un soin composé', 'good'); break;
       case 'healed': this.say('Blessures refermées', 'good'); break;
       case 'taking': this.notice = null; break;
@@ -245,13 +342,29 @@ export class ExoHuntSession {
     return {carried, hung: exoTrophies(save).length - carried, near: atTrophyWall(at), sight, notice: this.notice};
   }
 
+  /** Once per drawn frame, with what just happened. */
+  follow(log: SpaceLog, events: readonly ExoHuntEvent[], dt: number) {
+    const world = exoWorldOf(log); if (!world) return this.monsters.reset();
+    this.monsters.update(world, ecologyOf(world, exoHuntBody(world)!.biome), log, this.hunt, events, dt);
+  }
   drain() { const events = this.events; this.events = []; return events; }
 
   /** Transient gestures do not survive a load, the register does. */
   reset() {
     this.hunt = createExoHunt(this.hunt.save);
     this.action = undefined; this.harm = []; this.turn = []; this.events = []; this.notice = null; this.veil = false; this.vision = 'bare';
-    this.steps.clear();
+    this.steps.clear(); this.monsters.reset(); this.hands.reset();
+  }
+  /** Arms that swing want feet on the ground; a barrel does not, nor does the bracelet. */
+  airborneShot(action: string) {
+    if (action === 'second:main') return !!this.hunt.spear;
+    const w = this.kit[action === 'second:caster' ? 'caster' : 'ranged'];
+    return 'shot' in farSecond(w) || recallable(w) && (!!this.hunt.flight || this.hunt.shafts.some(p => p.id === w.id));
+  }
+  /** Takes the next weapon in hand, or puts it away. */
+  swapHands() {
+    const slot = this.hands.cycle(this.kit);
+    this.say(slot ? this.kit[slot].name + ' · En main' : 'Mains libres');
   }
 
   persist() {
@@ -267,24 +380,47 @@ export class ExoHuntSession {
     return !this.unsaved;
   }
 
+  /** The nearest thing to pick up again, and how many lie around. */
+  private shaft(log: SpaceLog, world?: ExoWorld) {
+    if (!world || !log.exo || !this.hunt.shafts.length) return null;
+    const {radius} = exoHuntBody(world)!, all = this.hunt.shafts.map(s => rangeTo(log.exo!, s, radius)).sort((a, b) => a.distance - b.distance);
+    return {count: all.length, distance: all[0].distance, turn: wrap(all[0].bearing - log.exo.heading)};
+  }
+  /** Something of the hunter is still out there: no other weapon until it is back. */
+  get away() { return !!this.hunt.spear || !!this.hunt.flight || !!this.hunt.volley || this.hunt.fuses.length > 0; }
+
   /** Plain copy for the interface, at HUD rate. */
   readout(log: SpaceLog, jd: number) {
     const {save, taking, healUntil} = this.hunt;
     const world = exoWorldOf(log), target = this.trophy(log);
-    const seen = readExoSight(this.hunt, log);
+    const seen = readExoSight(this.hunt, log, this.air, this.rival);
     this.sight = seen.sight;
     const contrast = this.thermal && seen.sight && world && log.exo
       ? heatContrast(seen.sight.card.thermalDeltaK, exoWeather(exoHuntBody(world)!, log.exo, log.interstellar!.time).fall) : undefined;
     const {hz} = tuning.clock;
     return {
       ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: save.honor,
-      gesture: this.hunt.blade?.phase ?? (this.hunt.nextShot - save.tick > tuning.plasma.cooldown - 14 ? 'shot' : undefined),
+      gesture: this.hunt.blade?.phase ?? (this.hunt.guard ? save.tick < this.hunt.guard.until ? 'guard' : 'open' : undefined) ?? (this.hunt.swell ? 'swell' : this.hunt.fired && save.tick - this.hunt.fired.tick < 14 ? 'shot' : undefined),
       veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
       healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0,
       trophy: target ? {value: target.value, progress: (taking?.ticks ?? 0) / tuning.trophy.holdTicks} : null,
-      core: this.coreReady(log), warning: this.warning, load: tuning.plasma.charge * (this.gear?.plasmaCharge ?? 1),
+      core: this.coreReady(log), warning: this.warning, load: (this.kit.caster.charge ?? 0) * (this.gear?.plasmaCharge ?? 1),
+      caster: {name: this.kit.caster.name, left: Number.isFinite(stockLeft(this.hunt.stock, this.kit.caster)) ? stockLeft(this.hunt.stock, this.kit.caster) : null, swells: !!this.kit.caster.swell},
+      ranged: {name: this.kit.ranged.name, short: launcherWord(this.kit.ranged), left: stockLeft(this.hunt.stock, this.kit.ranged), carry: this.kit.ranged.carry ?? 1, away: !!this.hunt.flight, swells: !!this.kit.ranged.swell},
+      swell: this.hunt.swell ? swollen(this.kit[this.hunt.swell.slot], save.tick - this.hunt.swell.from) : 0,
+      shaft: this.shaft(log, world),
       wind: world && log.exo ? wrap(exoWind(world, jd) - log.exo.heading) : 0,
       hurt: seen.threats.length > 0 || save.health < tuning.hunter.health,
+      air: airNote(this.air), decoy: {ready: save.tick >= this.hunt.nextDecoy && save.charge >= decoyTuning.charge, left: this.hunt.decoy ? (this.hunt.decoy.until - save.tick) / decoyTuning.lifeTicks : 0},
+      gadgets: world && log.exo ? readGadgets(this.hunt.gadgets, log, world, log.exo, exoHuntBody(world)!.radius, save.tick, this.hunt.tech.falcon) : null,
+      tech: world && log.exo ? readTech(this.hunt.tech, save.tick, hz, log.exo, exoHuntBody(world)!.radius, save.charge) : null,
+      rival: seen.sight && seen.sight.id === this.known?.id ? this.known : null,
+      arm: this.hunt.blade?.arm, riposte: save.tick < this.hunt.riposteUntil,
+      weapon: {name: this.kit.main.name, short: shortName(this.kit.main), thrown: !!this.kit.main.thrown},
+      spear: this.hunt.spear && world && log.exo ? (({distance, bearing}) => ({distance, turn: wrap(bearing - log.exo!.heading)}))(rangeTo(log.exo, this.hunt.spear, exoHuntBody(world)!.radius)) : null,
+      hands: {slot: this.hands.hand, kept: this.hands.kept, idle: this.hands.idle ? (this.hands.idle.slot ?? 'bare') + this.hands.idle.turn : null, care: this.hands.care?.kind ?? null},
+      seconds: {main: this.hunt.spear ? 'Rappel' : mainSecond(this.kit.main).name, caster: farSecond(this.kit.caster).name,
+        ranged: recallable(this.kit.ranged) && (this.hunt.flight || this.hunt.shafts.some(p => p.id === this.kit.ranged.id)) ? 'Rappel' : farSecond(this.kit.ranged).name},
       notice: this.notice && this.notice.until > this.time ? this.notice : null,
       left: world ? save.takes.filter(t => t.value > 0 && t.takenJd === null && sameExoWorld(t, world)).length : 0,
       second: save.tick / hz,
@@ -292,5 +428,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {wild?: WildScene; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene};
+export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

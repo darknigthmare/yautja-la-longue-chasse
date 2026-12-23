@@ -14,6 +14,8 @@ import type {Expedition,Frame} from './Expedition';
 import type {Action} from './simulation';
 import base from './SpeeMode.module.css';
 import css from './SpaceHud.module.css';
+import {SpaceGlass} from './SpaceGlass';
+import {units} from './spaceDrive';
 
 type View={f:Frame;game:Expedition};
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
@@ -118,11 +120,12 @@ export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
       onClick={e=>{game.command(action);e.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
   }
   return <>
+    <SpaceGlass game={game}/>
     <div className={base.mission+' '+css.helm}>
       <div className={base.eyebrow}>{skiff?expeditionHull(f.s).label:'Vaisseau-mère'} · {BODY[body].name}</div>
-      <h2>{v?.jump?'Hypersaut':pulse?'Impulsion':v?v.mode==='brake'?'Freinage':'Interplanétaire':orders[log.order]}</h2>
+      <h2>{v?.jump?'Hypersaut':pulse?v?'Hyperespace':'Impulsion':v?v.mode==='brake'?'Freinage':'Interplanétaire':orders[log.order]}</h2>
       {deep?<div className={base.bearing}><span style={{transform:'rotate('+deep.bearing+'rad)'}}>↑</span>
-        {distance(deep.range)} · {relative(deep.pitch)}</div>:
+        {units(deep.surface)} · {relative(deep.pitch)}</div>:
         range!==null&&bearing!==null?<div className={base.bearing}><span style={{transform:'rotate('+bearing+'rad)'}}>↑</span>
         {home?'Sas':'Cible'} · {distance(home&&carrier!==null?carrier:range)}</div>:null}
       {!v&&carrier!==null&&!home&&<small>Vaisseau-mère · {distance(carrier)}</small>}
@@ -134,8 +137,8 @@ export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
       {v?.jump&&<progress value={deep?.progress} max="1" aria-label="Progression du saut"/>}
     </div>
     <div className={base.telemetry+' '+css.readout}>
-      <strong>{distance(deep?.altitude??h.altitude)}</strong>
-      <small>{deep?distance(deep.speed)+'/s':Math.round(info.velocity)+' m/s · ×'+info.rate}</small>
+      <strong data-space-speed>{units(deep?.speed??info.velocity)}/s</strong>
+      <small>Altitude · {units(deep?.altitude??h.altitude)}{!deep&&' · ×'+info.rate}</small>
       {!deep&&<><small>Cap {heading(h.heading)} · {h.up.toFixed(0)} m/s ↑</small>
         <small>{h.lat.toFixed(4)}° · {h.lon.toFixed(4)}°</small></>}
       <small>Énergie · {Math.floor(charge)} %</small>
@@ -146,22 +149,23 @@ export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
       {warning&&!log.survey&&<strong role="status">{warning}</strong>}
       {!home&&!log.survey&&!v&&!(skiff&&log.body)&&<button data-spee-action="interact" className={base.primary} onClick={e=>{game.command('interact');e.currentTarget.blur();}}>
         <kbd>E</kbd>{skiff?'Approche assistée':'Rejoindre le hangar'}</button>}
-      {!v&&skiff&&log.body&&<small>C · Descendre vers {BODY[log.body].name}　 Espace · Monter</small>}
+      {!v&&skiff&&log.body&&<small>Page ↓ · Descendre vers {BODY[log.body].name}　 Page ↑ · Monter</small>}
     </div>
     <div className={base.actions+' '+css.strip}>
       {!v&&!log.body&&button('tracker','P','Carte')}
       {button('view','V','Vue')}
       {!v&&log.target&&!home&&button('guide','R','Cap',log.order==='route')}
       {!v&&button('fast','F',log.boost?'×1':'Accélérer',log.boost)}
-      {!v?.jump&&button('turn','B','Impulsion',!!pulse)}
-      <button data-spee-action="jump" aria-pressed={!!v?.jump} onClick={e=>{game.drive('jump');e.currentTarget.blur();}}><kbd>J</kbd>{v?.jump?'Interrompre':'Hypersaut'}</button>
+      {!v?.jump&&button('turn','Espace',pulse?'Couper':'Hyperespace',!!pulse)}
+      <button data-spee-action="sweep" onClick={e=>{game.command('sweep');e.currentTarget.blur();}}><kbd>C</kbd>Scanner</button>
+      <button data-spee-action="jump" aria-pressed={!!v?.jump} onClick={e=>{game.drive('jump');e.currentTarget.blur();}}><kbd>J</kbd>{v?.jump?'Interrompre':'Saut guidé'}</button>
       {!v?.jump&&<button data-spee-action="system" onClick={e=>{game.drive('system');e.currentTarget.blur();}}><kbd>K</kbd>{v?'Orbite locale':'Système'}</button>}
-      {!v&&!log.body&&!log.survey&&<button data-spee-action="scan" onClick={()=>game.survey('scan')}><kbd>L</kbd>Scanner</button>}
+      {!v&&!log.body&&!log.survey&&<button data-spee-action="scan" onClick={()=>game.survey('scan')}><kbd>L</kbd>Débris</button>}
       {button('back','X','Frein',v?v.mode==='brake':log.order==='brake')}
       {!v&&<BayButton game={game} log={log}/>}
       {skiff&&!v?.jump&&button('recall','H',v||log.body!==log.carrierBody?'Vaisseau-mère':'Amarrer',home)}
     </div>
-    <div className={base.instructions}>ZQSD / WASD · Poussée　 Maj · Pleine puissance　 Espace / C · Altitude　 Flèches ou glisser · Cap　 , / . · Roulis</div>
+    <div className={base.instructions}>Z / W · Avancer　 Maj · Accélérer　 Flèches ou glisser · Orienter　 Page ↑ / ↓ · Monter, descendre　 , / . · Roulis</div>
     {pad}
   </>;
 }

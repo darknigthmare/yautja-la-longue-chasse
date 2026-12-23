@@ -97,7 +97,7 @@ export class ExoAtmosphere{
     exoNoise:{value:this.blank as T.Texture},exoCloudOrigin:{value:new T.Vector3()},exoCloudBasis:{value:new T.Matrix3()},
     exoLayer:{value:new T.Vector4(1500,1500,.4,6e6)},
     exoHaze:{value:.0008},exoMist:{value:0},exoCold:{value:0},exoColdAir:{value:new T.Color(0x0b0f43)},
-    exoLens:{value:new T.Vector4()},exoLines:{value:0},
+    exoLens:{value:new T.Vector4()},exoLines:{value:0},exoMetal:{value:0},
   };
   private readonly own={
     march:{value:26},lightSteps:{value:3},keyLight:{value:new T.Color()},above:{value:new T.Color()},below:{value:new T.Color()},
@@ -297,9 +297,9 @@ export class ExoAtmosphere{
       this.fill.color.set(lens.fill).lerp(hot.set(0xd8443a),warm*.8);this.fill.groundColor.set(lens.floor).lerp(hot.set(0x5a1424),warm*.8);
       this.fill.intensity=2;
       this.horizon.set(lens.air);u.exoColdAir.value.set(lens.air);
-      u.exoLens.value.fromArray(lens.lens);u.exoLines.value=lens.lines;
+      u.exoLens.value.fromArray(lens.lens);u.exoLines.value=lens.lines;u.exoMetal.value=lens.metal;
       o.exoZenith.value.fromArray(lens.zenith);o.exoRim.value.fromArray(lens.rim);
-    }else{u.exoLens.value.w=0;u.exoLines.value=0;}
+    }else{u.exoLens.value.w=0;u.exoLines.value=0;u.exoMetal.value=0;}
     const q=tuning.quality[f.tier];
     o.march.value=q.steps;o.lightSteps.value=q.light;
     if(this.key.castShadow!==!!q.shadow)this.key.castShadow=!!q.shadow;
@@ -332,7 +332,7 @@ export class ExoAtmosphere{
     m.onBeforeCompile=(shader,renderer)=>{
       before.call(m,shader,renderer);
       Object.assign(shader.uniforms,this.uniforms);
-      const head=`${AIR_GLSL}uniform float exoHaze,exoMist,exoCold,exoLines;uniform vec3 exoColdAir;uniform vec4 exoLens;\n`;
+      const head=`${AIR_GLSL}uniform float exoHaze,exoMist,exoCold,exoLines,exoMetal;uniform vec3 exoColdAir;uniform vec4 exoLens;\n`;
       if(!lambert){
         shader.fragmentShader=head+shader.fragmentShader.replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>',`
           gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(exoGrey,exoColdAir,exoCold),1.-exp(-pow(vFogDepth*exoHaze,1.35)));
@@ -359,6 +359,14 @@ export class ExoAtmosphere{
               exoSeen+=exoLens.rgb*exoLines*(.5*exoTurn+.42*exoLine);
             }
             gl_FragColor.rgb=mix(gl_FragColor.rgb,exoSeen,exoLens.w);
+            // What carries a current stands out: lamps, engines, and worked metal.
+            if(exoMetal>0.){
+              float exoLive=dot(totalEmissiveRadiance,vec3(.4));
+              #ifdef STANDARD
+              exoLive+=smoothstep(.16,.3,metalnessFactor)*(.12+1.1*exoLum);
+              #endif
+              gl_FragColor.rgb+=vec3(.72,1.,.96)*min(1.4,exoLive)*exoMetal*exp(-exoRange*.012);
+            }
           }
           float exoVeil=1.-exp(-pow(exoRange*exoHaze,1.35));
           // Mist lies in the hollows and thins with height.
@@ -369,7 +377,7 @@ export class ExoAtmosphere{
       shader.fragmentShader='uniform float exoFloor;\n'+shader.fragmentShader;
       shader.uniforms.exoFloor=this.floor;
     };
-    m.customProgramCacheKey=()=>key+'-exo-air-2';
+    m.customProgramCacheKey=()=>key+'-exo-air-3';
     m.needsUpdate=true;
   }
   private readonly ember=new T.Color();

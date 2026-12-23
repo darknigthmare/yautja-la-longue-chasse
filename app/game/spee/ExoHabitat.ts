@@ -3,20 +3,30 @@ import {Visibility} from './Visibility';
 import {FrustumBatch} from './FrustumBatch';
 import {palette,type ExoChart} from './ExoGround';
 import {habitatSites,plotIndex,regionKey,regionOf} from './habitatCells';
-import {MATURITY,SENSE_RANGE,localHabitats,residentPose,type Biosphere,type Plot,type Resident} from './biosphere';
+import {MATURITY,SENSE_RANGE,localHabitats,residentPose,type Biosphere,type Habitat,type Plot,type Resident} from './biosphere';
 import {clearingKey,plantSite,rangeTo,spatialHash,surfaceFrame,surfacePoint,wrap,type ExoClearing} from './exoTerrain';
-import {exoNiche,exoSpecies,sameExoWorld,type ExoSpecies,type ExoWorld,type Niche} from './exoBestiary';
+import {analyseExoAnimal,exoNiche,exoSpecies,sameExoWorld,type ExoSpecies,type ExoWorld,type Niche} from './exoBestiary';
 import {exoResidentId} from './exoTrophies';
 import {boulderGeometry,floraMaterial,frondGeometry,type FloraUniforms} from './exoFlora';
 import {beastBuild} from './exoBeasts';
+import {bodyPose,monsterTuning,planOf} from './exoMonsters';
+import {MonsterFx,stance} from './ExoMonsterFx';
+import {TitanView} from './ExoTitanView';
+import {MountView} from './ExoMountView';
+import {LandmarkView} from './ExoLandmarkView';
+import {feet} from './exoLandmarks';
+import {identityOf} from './exoIdentity';
 import {LivingPools,WildLife,dress,type LivePose} from './ExoLife';
 import {ecologyOf,plantAt,type Ecology,type Plant as Growth} from './exoLineages';
 import {hamletsNear,naturalistTuning} from './exoNaturalist';
 import type {WildScene} from './exoWildSession';
+import type {CityView} from './ExoCityView';
+import {cityLocal} from './exoCityPlan';
 import tuning from './data/exoHuntTuning.json';
 import vision from './data/exoVisionTuning.json';
-import {heatContrast,printLeft} from './exoVision';
+import {heatContrast,livingTone,printLeft,readsBodies} from './exoVision';
 import type {ExoHuntSession} from './exoHuntSession';
+import {techTuning} from './exoTech';
 import type {ExoSurface} from './exoSurface';
 import type {StarNode} from './starCatalog';
 import type {Vec3} from './solar';
@@ -49,6 +59,10 @@ export class ExoHabitat{
   /** One batch per species: every plant and animal of this world. */
   private readonly living:LivingPools;
   private readonly wilds:WildLife;
+  readonly titans:TitanView;
+  readonly mounts=new MountView();
+  readonly fx=new MonsterFx();
+  readonly landmarks:LandmarkView;
   private ecology?:Ecology;
   private native='';
   private readonly pools:T.InstancedMesh[];
@@ -74,9 +88,9 @@ export class ExoHabitat{
     const leaf=floraMaterial('leaf',flora),solid=floraMaterial('solid',flora);
     this.boulder=pool(boulderGeometry(),700,false,solid);
     this.frond=pool(frondGeometry(),2600,false,leaf);
-    this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);
+    this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);this.landmarks=new LandmarkView(this.living);
     this.pools=[this.stone,this.glow,this.shadow,this.marks,this.boulder,this.frond];
-    this.root.add(...this.pools,this.living.root,this.wilds.root);
+    this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.fx.root);
     const m=this.shadow.material;
     m.transparent=true;m.opacity=.28;m.depthWrite=false;
   }
@@ -99,6 +113,8 @@ export class ExoHabitat{
   }
   /** Nothing grows through the paved ground of a ruin. */
   clearings:readonly ExoClearing[]=[];
+  /** The city in sight draws its people with the living things of its world. */
+  cities?:CityView;
   private cleared='';
   /** The scene casts real shadows: keep close growth behind the eye, drop the painted discs. */
   cast=false;
@@ -113,21 +129,31 @@ export class ExoHabitat{
   private load(chart:ExoChart,body:StarNode,world:ExoWorld){
     this.chart=chart;this.revision++;
     const {centre,terrain}=chart;
-    const bare=this.clearings.map(p=>({...chart.position(p),r:(p.clear??16)+1}));
+    const bare=this.clearings.filter(p=>(p.clear??16)<200).map(p=>({...chart.position(p),r:(p.clear??16)+1}));
     const life=this.settle(world,body);
     this.plants=[];
-    const lush=['jungle','fungal','swamp'].includes(body.biome);
+    const own=identityOf(body),{density,size:lofty}=own.plants,lush=['jungle','fungal','swamp'].includes(body.biome)||density>.8;
     // Paths and doorsteps stay open around the hearth of a hamlet.
     for(const {site} of hamletsNear(world,surfacePoint(centre),280,terrain))bare.push({...chart.position(site),r:naturalistTuning.peoples.clearM});
+    // Nor inside the foot of an arch or of a giant tree.
+    for(const l of this.landmarks.near(world,{...surfacePoint(centre)} as ExoSurface,chart))
+      bare.push({...chart.position(l),r:Math.max(...feet(l.kind,l.form).map(([x,z,r])=>Math.hypot(x,z)+r))*l.size+.6});
     for(const {position,seed} of habitatSites(centre,terrain.radius,terrain.seed)){
       const {x,y,z}=position;
-      if(seed>=.038&&!terrain.cut(x,y,z)&&!terrain.opening?.(x,y,z)&&this.plants.length<1600){
+      if(seed>=.038&&(seed<.2||seed*53.7%1<density)&&Math.abs(terrain.stream(x,y,z))>1.3&&!terrain.cut(x,y,z)&&!terrain.opening?.(x,y,z)&&this.plants.length<1600){
+        // In a city, only the gardens are planted.
+        const town=terrain.cities.at(x,y,z);
+        if(town){const q=cityLocal(town,position);if(Math.hypot(q.x,q.z)<town.radius+3&&!town.lots.some(l=>l.kind==='jardin'&&Math.max(Math.abs(q.x-l.x),Math.abs(q.z-l.z))<14))continue;}
         const p=chart.project(position,terrain.base(x,y,z));
         if(bare.some(c=>(c.x-p.x)**2+(c.z-p.z)**2<c.r**2))continue;
         const patch=Math.floor(spatialHash(Math.floor(x/26),Math.floor(y/26),Math.floor(z/26),7141)*1e6);
-        const kind=seed<.2?undefined:plantAt(life,seed,patch),grown=seed*119%1;
+        const rooted=seed<.2?undefined:plantAt(life,seed,patch,terrain.province(x,y,z)),grown=seed*119%1;
+        // Bare walls: only what is small clings to a cliff.
+        const lean=rooted&&Math.max(Math.abs(terrain.base(x+1.2,y,z)-terrain.base(x-1.2,y,z)),Math.abs(terrain.base(x,y+1.2,z)-terrain.base(x,y-1.2,z)),Math.abs(terrain.base(x,y,z+1.2)-terrain.base(x,y,z-1.2)))/2.4;
+        const kind=rooted;
+        if(lean!==undefined&&lean>.95&&rooted!.storey)continue;
         const [low,high]=kind?[[.45,1.25],[1.5,3.9],lush?[5.6,13.5]:[3.6,8]][kind.storey]:[.7,lush?4.6:3.4];
-        this.plant(seed,p,(low+(high-low)*grown**1.6)*(kind?.size??1),position,chart,kind);
+        this.plant(seed,p,(low+(high-low)*grown**1.6)*(kind?kind.size*lofty:1),position,chart,kind);
       }
     }
   }
@@ -176,9 +202,11 @@ export class ExoHabitat{
       if(!sameExoWorld(t,world)||rangeTo(this.viewer!,t,radius).distance>170)continue;
       const age=save.tick-t.tick,taken=t.takenJd!==null;
       if(taken&&age>tuning.clock.hz*600)continue;
+      const gone=session.hunt.tech.melted.find(m=>m.lat===t.lat&&m.lon===t.lon),left=gone?1-(save.tick-gone.tick)/techTuning.solvent.meltTicks:1;
+      if(left<=0)continue;
       const p=chart.position(t),{x,y,z}=p;
       if(p.distanceTo(camera)>130)continue;
-      const drop=Math.min(1,age/16),l=this.ecology!.beasts[t.niche],b=beastBuild(l),big=(t.niche==='alpha'?1.24:1)*l.size*1.06;
+      const drop=Math.min(1,age/16),l=this.ecology!.beasts[t.niche],b=beastBuild(l),big=(t.niche==='alpha'?1.24:1)*l.size*1.06*(.25+.75*left);
       const a=t.tick*.7%6.28,side=t.tick%2?1:-1,fell=drop*drop*(3-2*drop);
       const cold=Math.max(0,1-age/(tuning.clock.hz*240)),heat=this.tint.setHex(0x3a2a9a).lerp(new T.Color(0xff7a2c),cold).getHex();
       this.part(this.shadow,0x3c0710,x,y+.05,z,1.5*big*drop,1,1.1*big*drop,-a);
@@ -196,9 +224,9 @@ export class ExoHabitat{
   private blood(chart:ExoChart){
     const {session}=this.hunted!,now=session.hunt.save.tick;
     for(const t of session.hunt.tracks){
-      const p=chart.position(t),left=1-(now-t.tick)/tuning.wound.fadeTicks;
+      const p=chart.position(t),left=1-(now-t.tick)/(tuning.wound.fadeTicks*session.air.marks);
       if(left<=0||!this.visibility.sphereVisible(p.x,p.y,p.z,.6))continue;
-      const mode=session.vision,color=mode==='heat'?left>.5?0xff9a3a:0xb0337a:mode==='trace'?0xff4fd0:mode==='relief'?0x2f7a58:0x5e0b12;
+      const mode=session.vision,color=mode==='heat'?left>.5?0xff9a3a:0xb0337a:mode==='trace'?0xff4fd0:mode==='relief'?0x2f7a58:mode==='current'?0x0a4a44:mode==='living'?0xd8301a:0x5e0b12;
 // Drops thrown along the flight: one wide, then smaller and further ones.
       for(let i=0;i<6;i++){
         const a=t.heading+(i%2?.5:-.5)*(1+.4*Math.sin(t.tick+i)),d=i*.13+.05*Math.sin(t.tick*1.7+i*2.2),r=(.15-.021*i)*(.45+.55*left);
@@ -268,12 +296,14 @@ export class ExoHabitat{
     if(!this.cards.has(key)){if(this.cards.size>32)this.cards.clear();this.cards.set(key,exoSpecies(world,niche));}
     return this.cards.get(key);
   }
+  private regionOf?:Habitat;
   private animal(entity:Resident,chart:ExoChart,world:ExoWorld,fraction:number,id='',time=0){
     // Reject far residents before evaluating local relief and cuts. Their
     // motion and interactions have already advanced on the fixed clock.
     const up=surfaceFrame(entity).up,r=chart.terrain.radius,c=chart.centre;
     if((up.x*r-c.x)**2+(up.y*r-c.y)**2+(up.z*r-c.z)**2>206**2)return;
-    const g=residentPose(entity,fraction),alarm=entity.activity==='flee';
+    if(chart.terrain.builtOver(entity))return;
+    const g=residentPose(entity,fraction);
     const {age,activity}=entity,session=this.hunted?.session;
     const p=chart.position(g);
     const actor=id?this.hunted!.session.hunt.actors[id]:undefined;
@@ -292,20 +322,21 @@ export class ExoHabitat{
     const a=chart.yaw(g,g.heading),dx=Math.sin(a),dz=-Math.cos(a);
     // The rules tell the four roles apart; the world decides which species plays each.
     const niche=exoNiche(world,entity),l=this.ecology!.beasts[niche],b=beastBuild(l),{me}=dress(l,entity.seed);
-    const scale=l.size*me.size*(.48+.52*Math.min(1,age/MATURITY))*(niche==='alpha'?1.24:1)*1.06;
-    const mode=actor?.mode,now=id?this.hunted!.session.now:0,hurt=!!actor?.woundTick&&now-actor.woundTick<7;
-    const tell=mode==='tell',rush=mode==='charge',spent=mode==='recover',moving=!!actor&&!tell||['flee','hunt','migrate'].includes(activity),fled=activity==='flee';
-    const crouch=(tell?.26+.02*Math.sin(time*34):rush?.1:spent?.18+.04*Math.sin(time*9):0)*b.hip*scale;
-    const pose:LivePose={stride:g.stride,walk:rush?.62:fled?.55:moving?.4:.05,crouch,seed:entity.seed,
-      pitch:tell?-.18:rush?.08:spent?-.3:alarm?.24:activity==='graze'?-.62-.1*Math.sin(time*2.3+entity.seed*40):.05*Math.sin(time*.8+entity.seed*50),
-      gape:tell?.62:rush?.5:spent?.22+.08*Math.sin(time*7):activity==='graze'?.09+.08*Math.sin(time*5+entity.seed*30):.03,
-      stir:tell?.8:rush?.2:alarm?.25:.03,warn:tell||rush?1.9+.6*Math.sin(time*22):alarm||activity==='hunt'?.9:.25};
+    const foe=id&&session?.known?.id===id?session.known:undefined;
+    const scale=(foe?.size??1)*l.size*me.size*(.48+.52*Math.min(1,age/MATURITY))*(niche==='alpha'?1.24:1)*1.06;
+    const now=id?this.hunted!.session.now:0,hurt=!!actor?.woundTick&&now-actor.woundTick<7,watched=id?session?.monsters.states.get(id):undefined;
+    const mode=actor?.mode,plan=planOf(l),flinch=actor?.woundTick?Math.max(0,1-(now-actor.woundTick)/monsterTuning.motion.flinchTicks):0;
+    const body=bodyPose(plan,{mode,age:watched?now-watched.since:0,niche,outcome:watched?.outcome??null,fled:mode==='flee',activity,moving:watched?watched.pace>.5:['flee','hunt','migrate'].includes(activity),
+      stride:g.stride,lean:watched?.lean??0,flinch,time,seed:entity.seed});
+    const crouch=body.crouch*b.hip*scale;
+    const pose:LivePose={scars:foe?.scars,stride:g.stride,walk:body.walk,crouch,seed:entity.seed,pitch:body.head,gape:body.gape,stir:body.stir,warn:body.warn};
     const x=p.x,y=p.y,z=p.z,hip=y+b.hip*scale-crouch,known=this.known.get(niche),card=id?known:undefined;
-    const reach=session?.vision==='relief'?vision.weakPointM.relief:vision.weakPointM.plain;
+    const reach=session?.vision==='relief'||session?.vision==='living'?vision.weakPointM.relief:vision.weakPointM.plain;
     if(card&&this.visibility.camera.position.distanceToSquared(p)<reach*reach)this.weakPoint(card,entity,p,dx,dz,scale,hip,time,b);
-    const {tint}=dress(l,entity.seed,hurt),o=this.object,heat=session?.thermal?hurt?0xffffff:this.warm(this.cardOf(niche),0xffd84a):undefined;
-    o.position.set(x,y,z);o.rotation.set(tell?-.05:0,-a,0,'YXZ');o.scale.set(scale*me.girth,scale,scale*(rush?1.05:1));o.updateMatrix();
-    this.living.add(l,lod,o.matrix,tint,pose,me.mark,scale,heat);
+    const {tint}=dress(l,entity.seed,hurt),o=this.object,heat=this.living.film?hurt?0xffffff:this.warm(this.cardOf(niche),0xffd84a):undefined;
+    o.position.set(x,y,z);o.rotation.set(0,-a-body.yaw,-body.roll,'YXZ');o.scale.set(scale*me.girth,scale,scale*(mode==='charge'?1.05:1));o.updateMatrix();
+    stance(o.matrix,body,b);
+    this.living.add(l,lod,o.matrix,tint,pose,me.mark,scale,heat,this.living.film==='living'?hurt?0xffffff:livingTone(mode??(activity==='flee'?'flee':undefined),age<MATURITY||analyseExoAnimal(this.regionOf!,entity)?.protection!=='worthy'):undefined);
     if(lod<2)this.part(this.shadow,0x08131d,x,y+.08,z,b.wide*1.8*scale,1,b.long*1.4*scale,-a);
   }
   /** Small lives that nobody hunts: what crosses the sky, what runs between the roots. */
@@ -344,13 +375,13 @@ export class ExoHabitat{
     this.root.visible=e.altitude<180&&!e.underground;
     if(!this.root.visible)return;
     const cleared=clearingKey(this.clearings);
-    if(this.chart!==chart){this.cleared=cleared;this.load(chart,body,world);this.places.clear();}
+    if(this.chart!==chart){this.cleared=cleared;this.load(chart,body,world);this.places.clear();this.fx.clear();}
     // A camp was raised or folded: only the plants change.
     else if(this.cleared!==cleared){this.cleared=cleared;this.load(chart,body,world);}
     this.surveyed();
     for(const m of this.pools)m.count=0;
     this.settle(world,body);
-    this.living.begin();this.living.thermal=!!hunted?.session.thermal;
+    this.living.begin();this.living.film=hunted&&readsBodies(hunted.session.vision)?hunted.session.vision as 'heat':null;
     this.visibility.begin(camera);
     this.shadow.visible=!this.cast;
     const mask=this.batch.mask(camera,this.identity,this.bounds,this.plants.length,this.revision);
@@ -366,10 +397,16 @@ export class ExoHabitat{
       if(lod<3)this.flora(plant,lod,tints,plots.get(plant.region)?.[plant.plot],time);
     }
     for(const region of regions)for(const animal of region.animals){
+      this.regionOf=region;
       this.animal(animal,chart,world,life!.fraction,hunted&&animal.age>=MATURITY?exoResidentId(region,animal.seed):'',time);
     }
     this.ambient(chart,time);
-    this.wilds.update(wild,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief'});
+    this.wilds.update(wild,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief'||hunted?.session.vision==='living'});
+    this.cities?.people(wild?.city,this.living,{visibility:this.visibility,time,reach:this.lean?leanDetail:detail});
+    this.landmarks.update(world,e,body,chart,this.visibility,this.lean);
+    this.titans.update(wild?.titans,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief',dust:tints[1]});
+    this.mounts.draw(this.living,this.visibility,time,this.living.film?0xffd84a:undefined);
+    this.fx.update(hunted?.session.monsters.cues??[],{chart,camera,time,dust:tints[1],frost:body.biome==='ice'});
     if(hunted){this.fallen(chart,camera.position,time);this.blood(chart);this.prints(chart);}
     if(this.places.size>400)this.places.clear();
     this.visibility.finish();this.living.finish();
@@ -385,5 +422,5 @@ export class ExoHabitat{
       }
     }
   }
-  dispose(){this.living.dispose();this.wilds.dispose();this.batch.dispose();this.visibility.dispose();}
+  dispose(){this.living.dispose();this.wilds.dispose();this.titans.dispose();this.fx.dispose();this.batch.dispose();this.visibility.dispose();}
 }

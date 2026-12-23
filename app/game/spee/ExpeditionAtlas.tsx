@@ -2,9 +2,11 @@ import {useState,type ReactNode} from 'react';
 import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './earthRegister';
 import {FrontierRoutes} from './FrontierRoutes';
 import {FieldOrders,FieldWarnings} from './FieldOrders';
-import {STAR_SYSTEMS,starLanding,starEntryCost,starInfo,starSystem,type StarSystem,type StarAction} from './starflight';
+import {STAR_SYSTEMS,starLanding,starEntryCost,starInfo,starSystem,type StarSystem,type StarNode,type StarAction} from './starflight';
 import {stellarPositions} from './starCatalog';
-import {chartObject,stationJob,surveyRange} from './galaxyRoutes';
+import {chartObject,identified,stationJob,surveyRange} from './galaxyRoutes';
+import {calledAs,units} from './spaceDrive';
+import {SpaceGlass} from './SpaceGlass';
 import {cellCount} from './fieldKit';
 import {StarDuelHud} from './StarDuelHud';
 import {AU} from './solar';
@@ -106,7 +108,7 @@ function EarthBook({f,game}:Props){
   </div>;
 }
 
-function Diagram({system,clock}:{system:StarSystem;clock:number}){
+function Diagram({system,clock,called}:{system:StarSystem;clock:number;called:(b:StarNode)=>string}){
   const positions=stellarPositions(system,clock);
   return <svg viewBox="-180 -87 360 174" className={css.diagram} aria-label="Schéma orbital, distances comprimées">
     <g fill="none" stroke="#92e5df" strokeOpacity=".14">
@@ -117,7 +119,7 @@ function Diagram({system,clock}:{system:StarSystem;clock:number}){
     {system.bodies.map((b,i)=>{
       const p=positions.get(b.id)!,a=Math.atan2(p.z,p.x);
       return <g key={b.id} transform={'translate('+Math.cos(a)*(24+i*135/system.bodies.length)+' '+Math.sin(a)*(12+i*66/system.bodies.length)+')'}>
-        <title>{b.name}</title>
+        <title>{called(b)}</title>
         {system.entry===b.id&&<circle r="9" stroke="#8ff5df" fill="none"/>}
         {b.kind==='station'?<rect x="-3" y="-3" width="6" height="6" fill="#9bfae4" transform="rotate(45)"/>:
           <circle r={b.kind==='moon'?2.4:4.2} fill={b.accent}/>}
@@ -131,6 +133,8 @@ function Routes({game,f}:Props){
   const entry=system.bodies.find(b=>b.id===system.entry)!;
   const cost=starEntryCost(!!log.skiff),charge=log.interstellar?.charge??log.voyage?.charge??log.reserve??100;
   const seen=log.charts?.observations??{};
+  // The chart announces the port of entry. The rest is named by whoever goes and looks.
+  const called=(b:StarNode)=>calledAs({...b,known:b.id===system.entry||identified(log,b.id)});
   return <div className={css.split}>
     <div className={css.list}>
       <FrontierRoutes selected={id} onSelect={choose} flight={log.interstellar} charts={log.charts}/>
@@ -144,7 +148,7 @@ function Routes({game,f}:Props){
         <h2>{system.name}</h2>
         <code>{system.starName}　·　{system.bodies.length} destinations</code>
       </div>
-      <Diagram system={system} clock={f.s.physical}/>
+      <Diagram called={called} system={system} clock={f.s.physical}/>
       <small>Orbites schématiques · Arrivée à {entry.name}</small>
       <p>{system.summary}</p>
       <button className={base.primary} disabled={charge<cost||log.interstellar?.systemId===system.id} data-spee-action="interstellar" onClick={()=>game.systemJump(system.id)}>
@@ -153,7 +157,7 @@ function Routes({game,f}:Props){
       <p className={css.note}>Corrige la trajectoire au manche. K permet de retrouver le système solaire. Prévois 14 points pour le retour.</p>
       {system.bodies.map(b=><div key={b.id} className={css.row}>
         <small>{kinds[b.kind]}{b.id===entry.id?' · Arrivée':''}{seen[b.id]?' · '+age(f.jd,seen[b.id]):''}</small>
-        <b>{b.name}</b>{seen[b.id]&&<p>{b.summary}</p>}
+        <b>{called(b)}</b>{seen[b.id]&&<p>{b.summary}</p>}
       </div>)}
     </div>
   </div>;
@@ -161,39 +165,40 @@ function Routes({game,f}:Props){
 
 export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
   const log=f.s.space!,flight=log.interstellar!,info=starInfo(flight);
-  const {system,target,speed,range,bearing,pitch,traffic,station,returning}=info;
+  const {system,target,speed,range,surface,bearing,pitch,traffic,station,returning}=info;
   const fight=!!f.duel?.fight;
   const berthed=flight.mode==='docked',job=log.charts?.contract,offer=stationJob(log);
   const goal=job&&chartObject(job.sampled?job.station:job.object);
-  const labels={docked:'À quai',coast:'Vol libre',jump:'Hypersaut',boost:'Impulsion',transit:returning?flight.origin?'Retour · '+starSystem(flight.origin.systemId)?.starName:'Retour solaire':'Transit',brake:'Freinage'};
+  const labels={docked:'À quai',coast:'Vol libre',jump:'Hypersaut',boost:'Hyperespace',transit:returning?flight.origin?'Retour · '+starSystem(flight.origin.systemId)?.starName:'Retour solaire':'Transit',brake:'Freinage'};
   const action=(id:StarAction|'scan'|'job'|'abandon',key:string,label:string,disabled=false)=>
     <button disabled={disabled} data-star-action={id} onClick={e=>{game.stellar(id);e.currentTarget.blur();}}>{key&&<kbd>{key}</kbd>}{label}</button>;
-  const duel=f.duel&&<StarDuelHud duel={f.duel} challenge={()=>game.challenge()} flee={()=>game.stellar('boost')} sweep={()=>game.stellar('scan')} fire={down=>game.inputs.hold('KeyR',down)}/>;
+  const duel=f.duel&&<StarDuelHud duel={f.duel} challenge={()=>game.challenge()} flee={()=>game.stellar('boost')} sweep={()=>game.stellar('scan')} fire={down=>game.inputs.hold('KeyR',down)} launch={kind=>game.launch(kind)}/>;
   // A duel leaves the glass to its own instruments.
   if(fight)return <>{duel}{pad}</>;
   return <>
+    <SpaceGlass game={game}/>
     <div className={base.mission+' '+css.helm}>
       <div className={base.eyebrow}>{system.name}</div>
       <h2>{labels[flight.mode]}</h2>
       <select aria-label="Destination locale" data-spee-action="stellar-target" value={target.id} disabled={!!flight.leg||berthed}
         onChange={e=>{game.stellarTarget(e.currentTarget.value);e.currentTarget.blur();}}>
-        {system.bodies.map(b=><option key={b.id} value={b.id}>{log.charts?.observations[b.id]?'✓ ':''}{b.name}</option>)}
+        {system.bodies.map(b=><option key={b.id} value={b.id}>{log.charts?.observations[b.id]?'✓ ':''}{calledAs({...b,known:identified(log,b.id)})}</option>)}
       </select>
-      <div className={base.bearing}><span style={{transform:'rotate('+bearing+'rad)'}}>↑</span>{distance(range)}　{degrees(pitch)}</div>
+      <div className={base.bearing}><span style={{transform:'rotate('+bearing+'rad)'}}>↑</span>{units(surface)}　{degrees(pitch)}</div>
       {flight.leg?<><progress max="1" value={info.progress}/><small>{info.eta.toFixed(1)} s</small></>:<small>{kinds[target.kind]} · {log.charts?.observations[target.id]?'Relevé acquis':'À étudier'}</small>}
       {goal&&<small>Contrat · {goal.name}</small>}
     </div>
     <div className={base.telemetry+' '+css.data}>
-      <strong>{distance(speed)}/s</strong>
+      <strong data-space-speed>{units(speed)}/s</strong>
       <small>Énergie · {Math.floor(flight.charge)} %</small>
       {!flight.leg&&flight.charge<100&&<button data-star-action="cell" disabled={!cellCount()} onClick={()=>game.drive('cell')}>Cellule ×{cellCount()}</button>}
       <small>Trafic · {traffic.length}</small>
-      {traffic.slice(0,2).map(p=><small key={p.id}>{p.label} · {distance(p.range)}</small>)}
+      {traffic.slice(0,2).map(p=><small key={p.id}>{p.label} · {units(p.range)}</small>)}
     </div>
     <div className={base.prompt+' '+css.centre}>
       {flight.warning&&<strong role="status">{flight.warning}</strong>}
-      {starLanding(flight)&&<button data-star-action="land" onClick={()=>game.exo('land')}><kbd>N</kbd>Descendre sur {target.name}</button>}
-      {!flight.leg&&station&&!berthed&&(info.canDock?action('dock','E','Amarrer'):<small>Approche du quai · Face au sas, sous 35 m/s</small>)}
+      {starLanding(flight)&&<button data-star-action="land" onClick={()=>game.exo('land')}><kbd>N</kbd>Descendre sur {calledAs({...target,known:identified(log,target.id)})}</button>}
+      {!flight.leg&&station&&!berthed&&(info.canDock?action('dock','E','Amarrer'):<small>Approche du quai · Face au sas, sous 35 u/s</small>)}
       {berthed&&<>
         {job?job.station===flight.target&&job.sampled?action('job','','Déposer le rapport · +35 %'):
           <><small>{job.sampled?'Livrer à ':'Scanner puis revenir · '}{goal?.name}</small>{action('abandon','','Annuler le contrat')}</>:
@@ -205,7 +210,8 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
     <div className={base.actions+' '+css.strip}>
       <button onClick={()=>game.command('view')}><kbd>V</kbd>Vue</button>
       {!berthed&&<>
-        {!flight.leg&&action('boost','B','Impulsion')}
+        {!flight.leg&&action('boost','Espace',flight.mode==='boost'?'Couper':'Hyperespace')}
+        {!flight.leg&&<button data-star-action="sweep" onClick={e=>{game.command('sweep');e.currentTarget.blur();}}><kbd>C</kbd>Scanner</button>}
         {action('jump','J',flight.leg?flight.mode==='transit'?'Inverser':'Interrompre':'Saut · '+info.cost+' %')}
         {!flight.leg&&action('scan','L','Relevé',range>surveyRange(target))}
         {!flight.leg&&action('brake','X','Frein')}
@@ -213,7 +219,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
       </>}
     </div>
     {duel}
-    <div className={base.instructions}>ZQSD / WASD · Poussée　 Flèches · Orienter　 Espace / C · Altitude　 X · Frein</div>
+    <div className={base.instructions}>Z / W · Avancer　 Maj · Accélérer　 Flèches ou glisser · Orienter　 Page ↑ / ↓ · Monter, descendre　 , / . · Roulis</div>
     {pad}
   </>;
 }
