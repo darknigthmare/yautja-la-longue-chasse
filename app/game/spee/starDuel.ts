@@ -1,6 +1,7 @@
 import data from './data/starDuel.json';
 import {V, add, clamp, cross, dot, mul, norm, seedOf, starSystem, sub, unit} from './starCatalog';
 import {spatialHash} from './exoTerrain';
+import {WHOLE, type ShipTrim} from './starDamage';
 import type {StarFlight} from './starflight';
 import type {Vec3} from './solar';
 
@@ -20,7 +21,9 @@ export type DuelCue =
   | {type: 'tell' | 'veil' | 'broken' | 'hot' | 'shield'}
   | {type: 'sweep'; found: boolean}
   | {type: 'hit'; weak: boolean; at: Vec3}
-  | {type: 'hurt'; hull: boolean; at: Vec3}
+  | {type: 'hurt'; hull: boolean; harm: number; at: Vec3}
+  /** A part of the ship got worse, or its repair starts and ends. */
+  | {type: 'part'; out: boolean} | {type: 'mend'; done: boolean}
   | {type: 'won' | 'lost' | 'fled'; at: Vec3};
 export type StarDuel = {
   foe: Banished; anchor: string; time: number; roll: number;
@@ -28,7 +31,7 @@ export type StarDuel = {
   position: Vec3; velocity: Vec3; hull: number; revealed: number;
   pilot: {shield: number; hull: number; heat: number; jammed: boolean; hurtAt: number; nextShot: number; nextSweep: number};
   /** Harpoon and net of the pilot, when a wreck gave them. */
-  armed: boolean; ready: Record<DuelSpecial, number>;
+  armed: boolean; /** What the damage of the ship leaves it. */ trim: ShipTrim; ready: Record<DuelSpecial, number>;
   /** What the foe will send after its warning. */
   sends: BoltKind; barrel: 1 | -1;
   /** Cable or mesh around each ship, until that time. `drift` is the last course of a netted pilot. */
@@ -62,15 +65,15 @@ export const canChallenge = (f: StarFlight) => !f.leg && (f.mode === 'coast' || 
 function chance(d: StarDuel) { return spatialHash(++d.roll, d.foe.rank, 7, seedOf(d.foe.system + d.foe.body)); }
 const side = (axis: Vec3) => unit(cross(Math.abs(axis.y) > .9 ? V(1) : V(0, 1), axis));
 
-export function startDuel(f: StarFlight, foe: Banished, armed = false): StarDuel | null {
+export function startDuel(f: StarFlight, foe: Banished, armed = false, trim: ShipTrim = WHOLE): StarDuel | null {
   if (!canChallenge(f) || f.anchor !== foe.body || f.systemId !== foe.system) return null;
   // Ahead and to the side, so that the first look finds it without a chase.
   const right = cross(f.forward, f.up);
   const d: StarDuel = {
     foe, anchor: f.anchor, time: 0, roll: 0, mode: 'stalk', until: 3.2, shots: 0, nextShot: 0, struck: 0,
     position: add(add(f.position, f.forward, craft.spawnM), right, 210), velocity: f.velocity, hull: duelRank(foe).hull, revealed: 2.6,
-    pilot: {shield: pilot.shield, hull: pilot.hull, heat: 0, jammed: false, hurtAt: -9, nextShot: 0, nextSweep: 0}, bolts: [], over: null,
-    armed, ready: {harpoon: 0, net: 0}, sends: 'plasma', barrel: 1,
+    pilot: {shield: pilot.shield * trim.shield, hull: pilot.hull, heat: 0, jammed: false, hurtAt: -9, nextShot: 0, nextSweep: 0}, bolts: [], over: null,
+    armed, trim, ready: {harpoon: 0, net: 0}, sends: 'plasma', barrel: 1,
     held: {foe: {harpoon: 0, net: 0}, pilot: {harpoon: 0, net: 0}, drift: V(), hits: 0},
   };
   if (f.mode === 'brake') f.mode = 'coast';
@@ -135,7 +138,7 @@ function hunt(d: StarDuel, f: StarFlight, dt: number, cues: DuelCue[]) {
 function shoot(d: StarDuel, f: StarFlight, cues: DuelCue[]) {
   const p = d.pilot;
   if (p.jammed || d.time < p.nextShot) return;
-  p.nextShot = d.time + gun.cooldown;
+  p.nextShot = d.time + gun.cooldown * d.trim.cadence;
   p.heat += gun.heat;
   if (p.heat >= 100) { p.heat = 100; p.jammed = true; cues.push({type: 'hot'}); }
   launch(d, f, 'plasma', gun.speed, gun.life, cues);
@@ -143,11 +146,12 @@ function shoot(d: StarDuel, f: StarFlight, cues: DuelCue[]) {
 /** The two cannons fire in turn. The aim closes on a foe that can be seen near the nose. */
 function launch(d: StarDuel, f: StarFlight, kind: BoltKind, speed: number, left: number, cues: DuelCue[]) {
   let aim = f.forward;
-  if (exposed(d)) {
+  if (exposed(d) && d.trim.assist) {
     const best = lead(f.position, d.position, sub(d.velocity, f.velocity), speed);
     if (dot(best, aim) >= Math.cos(gun.assistDeg * Math.PI / 180)) aim = best;
   }
-  d.barrel = d.barrel > 0 ? -1 : 1;
+  const other = d.barrel > 0 ? -1 : 1;
+  d.barrel = kind !== 'plasma' || d.trim.guns[other > 0 ? 1 : 0] ? other : other > 0 ? -1 : 1;
   d.bolts.push({from: 'pilot', kind, barrel: d.barrel, position: add(add(f.position, aim, 34), f.up, -4), velocity: add(f.velocity, aim, speed), left});
   cues.push({type: 'shot', from: 'pilot', kind});
 }
@@ -196,7 +200,7 @@ function fly(d: StarDuel, f: StarFlight, dt: number, cues: DuelCue[]) {
     if (!ours && p.hull > 0 && touches(b, f.position, f.velocity, (f.skiff ? pilot.radius : pilot.carrierRadius) + extra / 2, dt)) {
       const harm = (kind === 'plasma' ? r.damage : data[kind].foeDamage) * (f.skiff ? 1 : pilot.carrierHarm), taken = Math.min(p.shield, harm), had = p.shield > 0;
       p.shield -= taken; p.hull = Math.max(0, p.hull - (harm - taken)); p.hurtAt = d.time;
-      cues.push({type: 'hurt', hull: harm > taken, at: b.position});
+      cues.push({type: 'hurt', hull: harm > taken, harm: harm - taken, at: b.position});
       if (had && !p.shield) cues.push({type: 'shield'});
       if (kind !== 'plasma') {
         d.held.pilot[kind] = d.time + data[kind].foeHold; d.held.hits = 0; d.held.drift = f.velocity;
@@ -229,12 +233,14 @@ export function stepDuel(d: StarDuel, f: StarFlight, input: DuelInput, dt: numbe
     const rope = sub(d.position, f.position);
     if (norm(rope) > craft.clearM) f.velocity = add(f.velocity, unit(rope), data.harpoon.pull * dt);
   }
-  if (norm(f.velocity) > pilot.speed) f.velocity = mul(unit(f.velocity), pilot.speed);
+  const most = pilot.speed * d.trim.thrust, full = pilot.shield * d.trim.shield;
+  if (norm(f.velocity) > most) f.velocity = mul(unit(f.velocity), most);
   p.heat = Math.max(0, p.heat - gun.cool * dt);
   if (p.jammed && p.heat <= gun.resume) p.jammed = false;
-  if (d.time - p.hurtAt > pilot.regenDelay) p.shield = Math.min(pilot.shield, p.shield + pilot.regen * dt);
+  if (d.time - p.hurtAt > pilot.regenDelay) p.shield = Math.min(full, p.shield + pilot.regen * d.trim.shield * dt);
+  p.shield = Math.min(full, p.shield);
   if (input.sweep && d.time >= p.nextSweep) {
-    p.nextSweep = d.time + sweep.cooldown;
+    p.nextSweep = d.time + sweep.cooldown * d.trim.scan;
     const found = norm(sub(d.position, f.position)) <= sweep.rangeM;
     if (found) d.revealed = d.time + sweep.reveal;
     cues.push({type: 'sweep', found});

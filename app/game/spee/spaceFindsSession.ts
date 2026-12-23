@@ -135,6 +135,9 @@ export class SpaceFindSession {
     find.at = add(f.position, f.forward, p.aheadM);
     this.adopt(find);
   }
+  /** Blows against stone or a hull since the last reading: the damage of the ship is counted elsewhere. */
+  private knocks: {at: Vec3; speed: number}[] = [];
+  takeKnocks() { return this.knocks.splice(0); }
   /** Stone is hard: the ship is pushed back and loses its way. The mother ship grinds it to dust. */
   private bump(f: StarFlight) {
     if (f.leg || f.mode === 'boost' || f.mode === 'docked') return;
@@ -147,7 +150,7 @@ export class SpaceFindSession {
       f.position = add(o.at, out, least);
       if (into < 0) {
         f.velocity = mul(add(f.velocity, out, -into * 1.25), .45);
-        if (into < -25) { this.cues.push({type: 'hurt', hull: false, at: f.position}); this.say('Choc · ' + (o.rock ? 'Roche' : 'Coque'), 'warn', 2); }
+        if (into < -25) { this.knocks.push({at: o.at, speed: -into}); this.cues.push({type: 'hurt', hull: false, harm: 0, at: f.position}); this.say('Choc · ' + (o.rock ? 'Roche' : 'Coque'), 'warn', 2); }
       }
     }
   }

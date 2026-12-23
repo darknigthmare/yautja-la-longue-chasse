@@ -253,3 +253,11 @@ test('salvage never overfills the bag', () => {
   assert.equal(api.stow(api.stow(r, all), all).bag.crystal, 0);
   assert.ok(duelRank({rank: 0}).salvage.metal > 0);
 });
+
+test('a line of the ship fades between two duels and gives the call of the banished back', () => {
+  const {f} = arrive(0), s = new StarDuelSession(memory());
+  s.tell('Propulseur bâbord · Remis en marche', 'good');
+  assert.match(s.readout(f).note.text, /Remis en marche/);
+  for (let i = 0; i < 240; i++) s.rest(dt);
+  assert.equal(s.readout(f).note, null); assert.ok(s.readout(f).foe);
+});
