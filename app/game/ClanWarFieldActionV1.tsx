@@ -38,6 +38,7 @@
  */
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MissionResult, SaveGame } from "./types";
+import { wornTrophyHuntV1 } from "./systems/wornTrophyHuntV1";
 import type { HuntPersistencePayload } from "./HuntCanvas";
 import type { HuntEscortEventV1, HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
 import type { GameMusicContext, GameSfxId } from "./sound";
@@ -243,7 +244,7 @@ export function ClanWarFieldActionV1({
     return <div ref={stageRef} className={styles.stage} data-field-action={kind} data-field-action-stage="hunt" data-field-action-level={level.id}>
       <Suspense fallback={<p role="status" className={styles.loading}>Insertion sur le théâtre…</p>}>
         <HuntCanvas key={runKey} mission={mission} customLevel={level} encounterRun={encounterRun}
-          loadout={save.loadout} inventory={save.inventory} appearance={appearance}
+          loadout={save.loadout} inventory={save.inventory} appearance={appearance} wornTrophiesV1={wornTrophyHuntV1(save)}
           difficulty={save.settings.difficultyId} controlBindings={save.settings.controlBindings}
           huntAccessibility={save.settings.huntAccessibility} reducedGore={save.settings.reducedGore}
           screenShake={save.settings.screenShake} highContrastVision={save.settings.highContrastVision}

@@ -32,6 +32,7 @@ import { validateHuntCustomLevelV1 } from './systems/huntCustomLevelV1';
 import { spacePersonalShipV159 } from './systems/spaceRoutesV159';
 import type { GameSfxId } from './sound';
 import type { MissionResult, SaveGame } from './types';
+import { wornTrophyHuntV1 } from './systems/wornTrophyHuntV1';
 import styles from './PlanetaryExpeditionV1.module.css';
 
 const HuntCanvas = lazy(() => import('./HuntCanvas'));
@@ -321,7 +322,7 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
           encounterRun={sortie.sequence} insertionRunId={sortie.runId}
           insertionShipId={spacePersonalShipV159(frozen).shipId ?? undefined}
           loadout={frozen.loadout} inventory={frozen.inventory} appearance={frozen.appearance}
-          heavyWearV146={frozen.customizationV146?.heavyWear}
+          heavyWearV146={frozen.customizationV146?.heavyWear} wornTrophiesV1={wornTrophyHuntV1(frozen)}
           difficulty={frozen.settings.difficultyId} controlBindings={frozen.settings.controlBindings}
           huntAccessibility={frozen.settings.huntAccessibility} reducedGore={frozen.settings.reducedGore}
           screenShake={frozen.settings.screenShake} highContrastVision={frozen.settings.highContrastVision}

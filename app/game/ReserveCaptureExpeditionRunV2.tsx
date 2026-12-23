@@ -3,6 +3,7 @@
 import { useState, type ComponentProps } from "react";
 import HuntCanvas from "./HuntCanvas";
 import type { SaveGame, HunterAppearance } from "./types";
+import { wornTrophyHuntV1 } from "./systems/wornTrophyHuntV1";
 import { shipReceiptV161 } from "./systems/shipReceiptV161";
 import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
 import { reserveCaptureExpeditionSceneV2, type ReserveCaptureExpeditionSessionV2 } from "./systems/reserveCaptureExpeditionV2";
@@ -60,7 +61,7 @@ export default function ReserveCaptureExpeditionRunV2(props: ReserveCaptureExped
     mimicryCompletedV275={entry.mimicryCompletedV275} mimicryProfileV276={entry.save.mimicryProfileV276}
     onPersistMimicryProgramV276={props.onPersistMimicryProgramV276}
     loadout={entry.session.loadout} inventory={entry.save.inventory} appearance={entry.appearance}
-    heavyWearV146={entry.save.customizationV146?.heavyWear}
+    heavyWearV146={entry.save.customizationV146?.heavyWear} wornTrophiesV1={wornTrophyHuntV1(entry.save)}
     playerRecoverySpeedV1={entry.session.recoveryV2.moveSpeedMultiplier}
     playerInjuryModeV1={entry.session.recoveryV2.mode}
     playerTraumaEnabledV1
