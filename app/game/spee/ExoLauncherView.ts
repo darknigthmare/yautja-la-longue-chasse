@@ -143,7 +143,7 @@ export class ExoLauncherView {
       if ((e.type === 'plasma' || e.type === 'launch') && e.by) { const w = launcherOf(e.by)!; this.kick = 1; this.leave(w, a, e.aim, (e.blow?.damage ?? w.damage) / w.damage); }
       if (e.type === 'wound' && e.by) for (const s of this.shots) if (s.w.id === e.by && !s.age) s.weak ||= e.weak;
       if (e.type === 'wound' && e.by && launcherOf(e.by)?.chain) { const p = a.places.get(e.id); if (p) { this.sparks(p.clone().setY(p.y + 1), e.weak ? 24 : 14, e.weak ? 0xffc36b : 0x9c1a26, 4.6); this.sparks(p.clone().setY(p.y + 1), 8, 0xdff4ff, 5, .03); } }
-      if (e.type === 'netted') this.caught.set(e.id, e.by);
+      if (e.type === 'netted' && launcherOf(e.by)) this.caught.set(e.id, e.by); // A wave or a wire holds without a net.
       if (e.type === 'caught') this.sparks(this.muzzle(launcherOf(e.by)!, a), 6, 0xdff4ff, 1.6, .025);
       if (e.type === 'stuck') this.sparks(this.flown, 10, 0x8d7f66, 2.6);
       if (e.type === 'blast') {

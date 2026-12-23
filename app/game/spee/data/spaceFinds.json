@@ -1,0 +1,21 @@
+{
+  "rocks": {
+    "cellM": 780, "reach": 4, "patch": 6, "most": 480, "clearStationM": 6000, "clearGround": 1.04, "maxSpeed": 9000,
+    "density": {"asteroid-belt": 0.42, "gas-giant": 0.13, "moon": 0.12, "planet": 0.09, "anomaly": 0.2, "station": 0.08},
+    "radiusM": [14, 135], "hullPerM": 0.06, "chargePerM": 0.055, "materialM": 30, "richM": 75,
+    "materials": [0.62, 0.22, 0.16]
+  },
+  "gun": {"rangeM": 3200, "everyS": 0.15, "speed": 5200, "assistDeg": 1.1},
+  "ship": {"skiffM": 20, "carrierM": 230},
+  "signal": {
+    "chance": 0.78, "nearM": 16000, "farM": 42000, "lostM": 6000000,
+    "pulse": {"afterS": 5, "everyS": 1, "chance": 0.09, "openS": 11, "restS": 40, "aheadM": 7000}
+  },
+  "kinds": {
+    "wreck": {"name": "Appel de détresse", "found": "Épave d’éclaireur", "act": "Fouiller l’épave", "reachM": 110, "workS": 4, "radiusM": 62, "scale": 2, "charge": 10, "bag": {"metal": 5, "crystal": 2, "resin": 2}, "weight": 3},
+    "capsule": {"name": "Balise faible", "found": "Capsule à la dérive", "act": "Récupérer la capsule", "reachM": 80, "workS": 2.5, "radiusM": 26, "scale": 3.4, "charge": 15, "bag": {"metal": 2, "crystal": 0, "resin": 1}, "weight": 3},
+    "kin": {"name": "Vaisseau voilé", "found": "Vaisseau d’un autre clan", "act": "Répondre au salut", "reachM": 420, "workS": 2, "radiusM": 66, "scale": 2, "charge": 45, "bag": {"metal": 0, "crystal": 0, "resin": 0}, "weight": 2},
+    "lode": {"name": "Écho minéral", "found": "Filon de cristal", "act": "", "reachM": 0, "workS": 0, "radiusM": 260, "charge": 0, "bag": {"metal": 0, "crystal": 0, "resin": 0}, "weight": 3}
+  },
+  "erase": {"hull": 14, "charge": 20}
+}

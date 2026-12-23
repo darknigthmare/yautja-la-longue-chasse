@@ -106,8 +106,8 @@ export class Inputs {
     return down('KeyR') ? 'caster' : down('Digit6') ? 'ranged' : this.padDraw;
   }
 
-  /** Trigger of a duel between ships. Held, it fires at the rate of the gun. */
-  get firing() { return this.mode === 'flight' && (this.keys.has('KeyR') || this.touch.has('KeyR') || this.padFire); }
+  /** Trigger of the ship, in a duel or against a rock. Held, it fires at the rate of the gun. */
+  get firing() { return (this.mode === 'flight' || this.mode === 'space') && (this.keys.has('KeyR') || this.touch.has('KeyR') || this.padFire); }
 
   private reset() {
     this.keys.clear();
@@ -168,7 +168,7 @@ export class Inputs {
     if (this.mode !== 'hunt' || !frame.held.has('plasma') && !frame.held.has('decoy')) this.padDraw = undefined;
     else if (second === 'launch') this.padDraw = 'ranged';
     else if (first === 'plasma' && !second) this.padDraw = 'caster';
-    this.padFire = this.mode === 'flight' && frame.held.has('thermal');
+    this.padFire = (this.mode === 'flight' || this.mode === 'space') && frame.held.has('thermal');
     const held = (code: string) => this.keys.has(code) || this.touch.has(code);
     const axis = (i: number) => this.padState.needsNeutral ? 0 : padAxisV1(device, i, GAMEPAD_TUNING_V1.helmDeadzone);
     const button = (i: number) => !this.padState.needsNeutral && !!device?.buttons[i]?.pressed;
