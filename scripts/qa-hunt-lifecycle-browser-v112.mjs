@@ -209,7 +209,6 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'import {normalizePlanetInsertionPlan,settleExpeditionOutcome} from "./systems/planetInsertion";\n'+
     'import {isShipId} from "./shipCatalogue";\n'+
     'import {settleClanShipMission,evaluateClanShipAccess} from "./systems/clanShipOperations";\n'+
-    'import {settleQueenHuntMissionV163} from "./systems/queenHuntV163";\n'+
     'import {tribunalBlocksChroniclePromotionV147} from "./systems/honorTribunalV147";\n'+
     'import {settleTribunalReparationHuntV147} from "./systems/tribunalReparationHuntV147";\n'+
     'import {getChronicleRank} from "./systems/clanChronicle";\n'+

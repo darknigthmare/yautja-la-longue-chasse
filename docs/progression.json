@@ -6,7 +6,7 @@
       "ecarts": [
         {"titre": "Trophées portés visibles", "etat": "fait"},
         {"titre": "Codes d’honneur par planète", "etat": "fait"},
-        {"titre": "Contrats de ruche sans reine", "etat": "reste"},
+        {"titre": "Contrats de ruche sans reine", "etat": "fait"},
         {"titre": "Chasses 4 à 8 : déroulé propre", "etat": "reste"},
         {"titre": "Boss 4 à 8 : comportements propres", "etat": "reste"},
         {"titre": "Reine mère en temps réel", "etat": "reste"},

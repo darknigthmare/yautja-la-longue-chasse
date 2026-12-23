@@ -48,7 +48,6 @@ const dependencies = await build({
     'export { bindTribunalReparationDepartureV147 } from "./app/game/systems/tribunalReparationSaveV147.ts";',
     'export { settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147.ts";',
     'export { getChronicleRank } from "./app/game/systems/clanChronicle.ts";',
-    'export { settleQueenHuntMissionV163 } from "./app/game/systems/queenHuntV163.ts";',
     'export { huntCargoWasExtractedV1 } from "./app/game/systems/huntRetreatV1.ts";',
     'export { inspectPlayerProstheticsV1, settlePlayerProstheticsHuntV1 } from "./app/game/systems/playerProstheticsV1.ts";',
     'export { confirmedMainlineYearV1 } from "./app/game/systems/galacticChronologyV1.ts";',
