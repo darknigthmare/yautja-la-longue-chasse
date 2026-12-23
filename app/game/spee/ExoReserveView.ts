@@ -3,11 +3,14 @@ import {alignFrame, type ExoChart} from './ExoGround';
 import {hex, identityOf} from './exoIdentity';
 import {reserveRoll, workPath, workWidth, type ReserveCountry, type ReserveWork} from './exoReserve';
 import {reserveBody, reserveHazard, reservePlant, reserveTrunk, type ReserveHues} from './exoReserveBodies';
+import {BOWLS, crowdSeats} from './ArenaView';
+import {bowlBody, chainBody, crowdBody, CUBE, cubeBody, grateBody} from './arenaBodies';
+import {arenaTuning} from './exoArena';
 import type {LivingPools} from './ExoLife';
 import type {StarNode} from './starCatalog';
 import type {Visibility} from './Visibility';
 
-type Piece = {name: string; at: T.Vector3; turn: number; size: number; wide: number; reach: number; room: number; tone: number; lean?: boolean; sculpt: (detail: number) => T.BufferGeometry};
+type Piece = {name: string; at: T.Vector3; turn: number; size: number; wide: number; reach: number; room: number; tone: number; lean?: boolean; /** One of the crowd: when they rise. */ shout?: number; sculpt: (detail: number) => T.BufferGeometry};
 const o = new T.Object3D(), frame = new T.Matrix4(), full = new T.Matrix4(), tint = new T.Color(), eye = new T.Vector3(), mid = new T.Vector3();
 const reach = [.34, .8];
 /** Everything that stands in a reserve, in the rigid frame of its country, sent to the pools of the living things. */
@@ -16,6 +19,8 @@ export class ReserveView {
   private pieces: Piece[] = [];
   private hue = '#000';
   drawn = 0;
+  /** How loud the stands of the arena are, and the time that moves them. */
+  cheer = 0; time = 0;
   constructor(private readonly pools: LivingPools) {}
   private settle(k: ReserveCountry, body: StarNode, chart: ExoChart) {
     this.country = k; this.pieces = [];
@@ -34,6 +39,13 @@ export class ReserveView {
       const form = i % 4, slim = g.h! / g.r! > 4.6 ? 5.4 : 3.8; put({name: g.kind + '/' + form + slim, turn: g.turn! * Math.PI / 180, size: g.r!, wide: g.h!, reach: 40 + g.h! * 5, room: 70, sculpt: d => reserveBody({...g, r: 1, h: slim}, [], () => 0, h, d, form + 60)}, ...g.at!);
     });
     w.hazards.forEach((g, i) => put({name: 'piege/' + i, wide: g.r + 1, reach: 110, sculpt: d => reserveHazard(g.kind, g.r, h, d)}, ...g.at));
+    if (w.id === 'carriere') {
+      for (const {at: [x, y, z], form, ...p} of crowdSeats()) put({...p, sculpt: d => crowdBody(form, d)}, x, z, soilAt(x, z) + y);
+      const mid = soilAt(0, 0) + CUBE.y, S = CUBE.half; put({name: 'cube', wide: 5, reach: 60, sculpt: cubeBody}, 0, 0, mid);
+      for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2, x = Math.sin(a) * (S + .5) * 1.414, z = Math.cos(a) * (S + .5) * 1.414, far = 32.6; put({name: 'chaine/' + i, wide: 30, reach: 46, sculpt: d => chainBody([Math.sin(a) * far - x, 13 - CUBE.y - S - .7, Math.cos(a) * far - z], 1.7, d)}, x, z, mid + S + .7); }
+      for (const [x, z] of arenaTuning.trap.spots) put({name: 'grille', room: 4, wide: 4, reach: 34, sculpt: d => grateBody(arenaTuning.trap.radiusM, d)}, x, z, soilAt(x, z) + .03);
+      BOWLS.forEach(([x, z, y], i) => put({name: 'vasque', room: 14, turn: i, wide: 2, reach: 24, sculpt: bowlBody}, x, z, soilAt(x, z) + y));
+    }
     // Growth follows water, paths and walls: it tells the way.
     const roll = reserveRoll(r + 5);
     for (const g of w.plants) for (let n = 0, tries = 0; n < g.count && tries < g.count * 9; tries++) {
@@ -56,8 +68,11 @@ export class ReserveView {
       mid.copy(p.at).applyMatrix4(frame); const far = mid.distanceTo(eye), wide = p.wide;
       if (p.lean && far > (lean ? 46 : 95) || far > 2600 || far > p.reach * 14 || !visibility.sphereVisible(mid.x, mid.y + (p.lean ? 0 : wide * .5), mid.z, wide * 1.15)) continue;
       const lod = Math.min(2, visibility.lod(p, far / (p.reach * (lean ? 1.1 : 2)), reach));
-      o.position.copy(p.at); o.rotation.set(0, p.turn, 0); o.scale.setScalar(p.size); o.updateMatrix(); full.multiplyMatrices(frame, o.matrix);
-      this.pools.thing('reserve/' + k.world.id + '/' + p.name, lod, p.room, p.sculpt, full, tint.setScalar(p.tone), this.hue, p.size, .5); this.drawn++;
+      o.position.copy(p.at); o.rotation.set(0, p.turn, 0); o.scale.setScalar(p.size);
+      // They breathe, then stand up together when a blow lands.
+      if (p.shout !== undefined) { const t = this.time * (2 + 5 * this.cheer) + p.shout; o.position.y += this.cheer ** 2 * .3 * Math.max(0, Math.sin(t)); o.rotation.z = .02 * Math.sin(t * .6) * (.4 + this.cheer); }
+      o.updateMatrix(); full.multiplyMatrices(frame, o.matrix);
+      this.pools.thing('reserve/' + k.world.id + '/' + p.name, lod, p.room, p.sculpt, full, tint.setScalar(p.tone), this.hue, p.shout === undefined ? p.size : .4, .5); this.drawn++;
     }
   }
 }

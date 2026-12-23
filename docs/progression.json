@@ -118,7 +118,7 @@
         {"titre": "Héritage, mort définitive", "etat": "reste"},
         {"titre": "Monde natal", "etat": "reste"},
         {"titre": "Résidence", "etat": "reste"},
-        {"titre": "Arène", "etat": "reste"},
+        {"titre": "Arène", "etat": "fait"},
         {"titre": "Réserve", "etat": "reste"},
         {"titre": "Guerre de clan", "etat": "reste"},
         {"titre": "Mausolée, derniers regards", "etat": "reste"},

@@ -45,8 +45,9 @@ export const gateOpening = (p: {x: number; z: number}) =>
 export const atClanTable = (p: {x: number; z: number}) => Math.hypot(p.x - bridge.table.x, p.z - bridge.table.z) < bridge.table.reach;
 /** The three doors of light at the far end of the great hall; the middle one leads to the war party. */
 export const clanDoor = (p: {x: number; z: number}) => hall.doors.findIndex(a => Math.hypot(p.x - hall.x - (hall.radius - 1) * Math.sin(a), p.z - hall.z - (hall.radius - 1) * Math.cos(a)) < 5);
-/** The two side doors of the great hall lead down to the reserves. */
-export const atReserveDoor = (p: {x: number; z: number}) => clanDoor(p) === 0 || clanDoor(p) === 2;
+/** One side door of the great hall leads down to the reserves, the other to the arena. */
+export const atReserveDoor = (p: {x: number; z: number}) => clanDoor(p) === 0;
+export const atArenaDoor = (p: {x: number; z: number}) => clanDoor(p) === 2;
 export const atWarDoor = (p: {x: number; z: number}) => clanDoor(p) === 1;
 export function clanPlace(p: {x: number; z: number}) {
   const room = p.z > 21 ? clanRoom(p.x, p.z) : null;

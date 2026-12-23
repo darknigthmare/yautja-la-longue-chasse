@@ -525,7 +525,7 @@ export class ExoHabitat{
     this.wilds.update(wild,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief'||hunted?.session.vision==='living'});
     this.cities?.people(wild?.city,this.living,{visibility:this.visibility,time,reach:this.lean?leanDetail:detail});
     this.landmarks.update(world,e,body,chart,this.visibility,this.lean);
-    this.reserve.update(body,chart,this.visibility,this.lean);
+    this.reserve.time=time;this.reserve.update(body,chart,this.visibility,this.lean);
     this.titans.update(wild?.titans,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief',dust:tints[1]});
     this.mounts.draw(this.living,this.visibility,time,this.living.film?0xffd84a:undefined);
     if(this.herd)drawHerd(this.living,this.herd,{chart,visibility:this.visibility,time,warm:this.living.film?this.warm(this.cardOf('grazer'),0xffd84a):undefined,reach:this.lean?leanDetail:detail,fx:this.fx,dust:p=>this.fx.puff(p,.34),shade:(x,y,z,wide,long,yaw)=>this.part(this.shadow,0x08131d,x,y+.08,z,wide,1,long,-yaw)});

@@ -7,7 +7,7 @@ import {build} from 'esbuild';
 const {outputFiles} = await build({stdin: {resolveDir: fileURLToPath(new URL('../app/game/spee/', import.meta.url)), contents: `
   export * from './exoReserve'; export * from './reservePrey'; export * from './exoReserveSession'; export * from './reserveDrop';
   export {makeTerrain, rangeTo, surfaceFrame} from './exoTerrain'; export {STAR_SYSTEMS, starSystem} from './starCatalog'; export {banishedAt} from './starDuel'; export {preySounds} from './exoPreySounds';
-  export {exoCommand} from './exoSurface'; export {validSpace, newSpace} from './space'; export {createSpeeState, isSpeeState} from './simulation'; export {atReserveDoor, atWarDoor} from './clanDeck';`},
+  export {exoCommand} from './exoSurface'; export {validSpace, newSpace} from './space'; export {createSpeeState, isSpeeState} from './simulation'; export {atArenaDoor, atReserveDoor, atWarDoor} from './clanDeck';`},
   bundle: true, write: false, platform: 'node', format: 'esm'});
 const api = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
 const {RESERVES, countryOf, openHunt, stepHunt, preyData, HZ} = api, jd = 2461398.5, site = {lat: 43.7, lon: 7.4};
@@ -84,5 +84,5 @@ test('la session rend la chasse jouée, l’écrit une fois, et garde un registr
 test('les coups de feu se font entendre de loin ; les deux portes latérales mènent au conseil', () => {
   const k = countryOf('reserve-vharuun'), e = {...k.point(0, 0), heading: 0, body: 'reserve-vharuun'}, cue = (x, type = 'shot') => ({type, at: {x, z: 0}, id: 'ilya-rhen'});
   const [near] = api.preySounds([cue(20)], e), [far] = api.preySounds([cue(200)], e); assert.ok(near.gain > far.gain && far.gain > 0); assert.deepEqual(api.preySounds([cue(5, 'fault')], e), []);
-  const at = a => ({x: 36 * Math.sin(a), z: 103 + 36 * Math.cos(a)}); assert.ok(api.atReserveDoor(at(-.62)) && api.atReserveDoor(at(.62)) && !api.atReserveDoor(at(0)) && api.atWarDoor(at(0)));
+  const at = a => ({x: 36 * Math.sin(a), z: 103 + 36 * Math.cos(a)}); assert.ok(api.atReserveDoor(at(-.62)) !== api.atReserveDoor(at(.62)) && api.atArenaDoor(at(-.62)) !== api.atArenaDoor(at(.62)) && !api.atReserveDoor(at(0)) && !api.atArenaDoor(at(0)) && api.atWarDoor(at(0)));
 });

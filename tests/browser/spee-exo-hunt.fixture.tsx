@@ -44,6 +44,8 @@ import {exoSpecies} from '../../app/game/spee/exoBestiary';
 import {sees} from '../../app/game/spee/reservePrey';
 import {newRitesRegister,RITES_KEY,validRites,type Part,type Piece} from '../../app/game/spee/exoRites';
 import {ExoReserveSession} from '../../app/game/spee/exoReserveSession';
+import {flat} from '../../app/game/spee/exoArena';
+import {ExoArenaSession} from '../../app/game/spee/exoArenaSession';
 import {RESERVE_ID,countryOf} from '../../app/game/spee/exoReserve';
 import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
@@ -54,6 +56,8 @@ ExoReserveSession.prototype.step=function(log,...rest){Object.assign(window,{spe
   meet:(i:number,far:number,side:number)=>{const h=this.hunt!,k=countryOf(log.exo!.body)!,p=h.prey[i],r=(window as unknown as {speeReserve:{stand:(x:number,z:number,look:[number,number])=>void}}).speeReserve;
     for(let n=0;n<24;n++){const a=n*Math.PI/12,x=p.x+Math.sin(a)*far,z=p.z-Math.cos(a)*far;if(n<23&&(!sees(k,p,{x,z})||k.top(x,z)>.2||Math.abs(k.floor(x,z)-k.floor(p.x,p.z))>far*.16))continue;Object.assign(p,{heading:a,mode:'hold',leg:[],salvo:0,since:h.tick,until:h.tick+4000});r.stand(x,z,[p.x+Math.cos(a)*side,p.z+Math.sin(a)*side]);return;}},
   stand:(x:number,z:number,look:[number,number])=>{const e=log.exo!,k=countryOf(e.body)!,p=k.point(x,z);Object.assign(e,p,{heading:Math.atan2(look[0]-x,z-look[1]),pitch:0});e.floor=makeTerrain(starSystem(RESERVE_ID)!.bodies.find(b=>b.id===e.body)!,undefined,RESERVE_ID).footing(p);}}});return reserveStep.call(this,log,...rest);};
+const arenaStep=ExoArenaSession.prototype.step;
+ExoArenaSession.prototype.step=function(log,...rest){Object.assign(window,{speeArena:this,speeFoe:()=>flat(countryOf(log.exo!.body)!,this.bout!.foes[0].at)});return arenaStep.call(this,log,...rest);};
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
 type Sky={/** This very world. */world?:string;/** Its own storm blows, comes within the minute, or is far. */storm?:'here'|'soon'|'fair';/** A banished hunter of this rank walks here, whatever the biome. */exile?:number;biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** War horses graze here. */steed?:boolean;/** One of the signatures of exoIdentity. */own?:string};

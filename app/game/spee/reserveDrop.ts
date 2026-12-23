@@ -1,4 +1,4 @@
-import {countryOf, reserveById, RESERVE_ID} from './exoReserve';
+import {ARENA, countryOf, reserveById, RESERVE_ID, type ReserveWorld} from './exoReserve';
 import {makeTerrain, rangeTo, rotateBody} from './exoTerrain';
 import {departSystem} from './navigation';
 import {clearAt, validOrder, type ReserveOrder} from './reservePrey';
@@ -15,18 +15,31 @@ function goodHour(from: number, body: StarNode, up: {x: number; y: number; z: nu
   for (let i = 0; i < 96; i++) { const t = from + span * i / 96, at = stellarPositions(system, t), a = at.get(system.suns[0].id)!, b = at.get(body.id)!, ray = rotateBody(unit(sub(a, b)), body, t, true), m = Math.abs(dot(ray, up) - .52); if (m < miss) { miss = m; best = t; } if (m < .03) break; }
   return best;
 }
+/** Bouts are held under a low sun, with the great moon over the tribune. */
+function arenaHour(from: number, body: StarNode, up: {x: number; y: number; z: number}) {
+  const system = starSystem(RESERVE_ID)!, span = Math.abs(body.spin) || 86400; let best = from, miss = 9;
+  for (let i = 0; i < 960; i++) {
+    const t = from + span * i / 96, at = stellarPositions(system, t), b = at.get(body.id)!, sun = unit(sub(at.get(system.suns[0].id)!, b)), moon = unit(sub(at.get(ARENA.moon.id)!, b)), high = (v: typeof sun) => dot(rotateBody(v, body, t, true), up);
+    const m = Math.abs(high(sun) - .27) + .6 * Math.abs(high(moon) - .36) + Math.max(0, dot(sun, moon) - .1); if (m < miss) { miss = m; best = t; } if (m < .05) break;
+  }
+  return best;
+}
 /** The clan carries its hunters down: a whole journey, made while the doors of the hall close. The log that waits in the hangar
  * comes back untouched. Returns null when the hall cannot send anyone. */
 export function dropLog(order: ReserveOrder, site: {lat: number; lon: number}, jd: number): SpaceLog | null {
-  const world = reserveById(order.world); if (!world || !validOrder(order, world)) return null;
+  const world = reserveById(order.world); return world && validOrder(order, world) ? carry(world, order.drop, site, jd, goodHour) : null;
+}
+/** The same journey to the arena: the road of the names, on foot, with the ship left outside the blades. */
+export const arenaLog = (site: {lat: number; lon: number}, jd: number) => carry(ARENA, ARENA.drops[0].id, site, jd, arenaHour);
+function carry(world: ReserveWorld, drop0: string, site: {lat: number; lon: number}, jd: number, hour: typeof goodHour): SpaceLog | null {
   const log = newSpace(site); log.reserve = 100; separate(log); log.target = null;
   if (!departSystem(log, RESERVE_ID, jd)) return null;
   const f = log.interstellar!; stepStarflight(f, idle, f.leg!.duration);
   if (f.anchor !== world.body) { f.charge = 100; if (!starTarget(f, world.body) || !starCommand(f, 'jump')) return null; stepStarflight(f, idle, f.leg!.duration); }
   f.velocity = {x: 0, y: 0, z: 0}; f.mode = 'coast'; f.warning = '';
   const body = starSystem(RESERVE_ID)!.bodies.find(b => b.id === world.body)!, k = countryOf(world.body)!, terrain = makeTerrain(body, undefined, RESERVE_ID);
-  const drop = world.drops.find(d => d.id === order.drop)!.at, q = clearAt(k, drop[0], drop[1]), at = k.point(q.x, q.z), ship = k.point(...world.ship), to = k.point(0, 0);
-  f.time = goodHour(f.time, body, k.up);
+  const drop = world.drops.find(d => d.id === drop0)!.at, q = clearAt(k, drop[0], drop[1]), at = k.point(q.x, q.z), ship = k.point(...world.ship), to = k.point(0, 0);
+  f.time = hour(f.time, body, k.up);
   log.exo = {...at, body: world.body, heading: rangeTo(at, to, body.radius).bearing, pitch: 0, motion: 0, altitude: 0, floor: terrain.footing(at), phase: 'foot', onFoot: true, ship: {...ship, heading: rangeTo(ship, to, body.radius).bearing}, alert: 0};
   return validSpace(log) ? log : null;
 }

@@ -32,6 +32,7 @@ import type {RuinScene} from './exoRuinSession';
 import type {CampScene} from './exoCampSession';
 import type {WildScene} from './exoWildSession';
 import type {BannedScene} from './exoBannedSession';
+import type {ArenaScene} from './exoArenaSession';
 import type {ReserveScene} from './exoReserveSession';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
@@ -395,6 +396,7 @@ export class ExoHuntSession {
   /** Someone tracked by a beast neither rests nor talks. */
   hunted(log: SpaceLog) { return readExoSight(this.hunt, log).threats.length > 0; }
   get veiled() { return this.veil; }
+  get fullHealth() { return this.rested.health; }
   private get rested() { return {health: tuning.hunter.health, stamina: tuning.hunter.stamina, charge: tuning.mask.charge}; }
   /** `kits` that a halt would still add count as a reason to stop. */
   whole(kits: number) {
@@ -503,5 +505,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {reserve?: ReserveScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
+export type HuntScene = {reserve?: ReserveScene | null; arena?: ArenaScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;
