@@ -47,6 +47,9 @@ import {exoWind} from './exoHuntSession';
 import {surfaceFrame} from './exoTerrain';
 import {identityOf} from './exoIdentity';
 import {StarView} from './StarView';
+import {EntryFire} from './SkyShells';
+import {entryHeat,seenFromAbove} from './airLayers';
+import {daylight} from './exoSky';
 import {mul} from './starCatalog';
 import {starLanding,type StarNode} from './starflight';
 import {createShip,landingConfiguration,setShipFlying} from './models';
@@ -129,6 +132,9 @@ export class ExoView{
   private readonly shadow=new T.Mesh(new T.CircleGeometry(1,32).rotateX(-Math.PI/2),
     new T.MeshBasicMaterial({color:0x08121c,transparent:true,opacity:.48,depthWrite:false}));
   private readonly sky:StarView;
+  private readonly fire=new EntryFire();
+  private readonly way=new T.Vector3();
+  private flown?:{key:string;h:number};
   private terrain?:ExoTerrain;
   private revision='';
   private clearance=0;
@@ -344,7 +350,7 @@ export class ExoView{
       const own=identityOf(b),at3=mul(surfaceFrame(e).up,b.radius),land=palette(b,this.terrain.province(at3.x,at3.y,at3.z));
       const axes=chart?.axes??surfaceFrame(e),bearing=exoWind({system:f.systemId,body:b.id},missionJD(s));
       air.update({world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:land[2],
-        weather,bearing,time:f.time,dt,coverage:1-T.MathUtils.smoothstep(h,9000,26000),lens,
+        weather,bearing,time:f.time,dt,coverage:1-seenFromAbove(h),lens,
         warmth:session?.thermal?groundWarmth(groundContrast(b.biome)):0,tier});
       air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit+(e.underground?0:19*weather.fury))/(3100+h*4.8);
       air.uniforms.exoMist.value=masked?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
@@ -361,10 +367,16 @@ export class ExoView{
       if(session)c.position.add(this.combat.shake(f.time,this.jolt));
       // The tread of a colossus is felt before it is seen.
       if(foot&&!this.world.still.matches){const q=Math.max(this.life.titans.tremor,this.events.tremor,this.wrath.tremor)**2*.16;c.position.x+=q*Math.sin(f.time*41);c.position.y+=q*Math.sin(f.time*53+1);}
+      // Crossing the high air fast sets it alight and shakes the hull.
+      const rise=dt>0&&this.flown?.key===b.id?(h-this.flown.h)/dt:0,heat=foot?0:entryHeat(b,h,rise);
+      this.flown={key:b.id,h};
+      if(heat>.01&&!this.world.still.matches){const q=heat*heat*.16;c.position.x+=q*Math.sin(f.time*71);c.position.y+=q*Math.sin(f.time*89+1);}
       c.updateMatrixWorld();
       // Everything lit on this world shares one exposure and one film curve.
       renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=air.exposure*(1+this.wrath.flash);
       if(h<26000)air.sky(renderer,c,masked);
+      // By night the high air glows over the clear parts of the sky.
+      if(h<26000&&!masked&&!e.underground)this.sky.nightGlow(renderer,b.id,h,f.time,(1-daylight(this.sky.sunlight.y))*(1-.85*weather.cover)*(1-seenFromAbove(h)));
       this.craft.visible=!e.ship||rangeTo(e,e.ship,b.radius).distance<1600;
       const seated=!foot&&!third;
       if(this.craft.visible){
@@ -480,6 +492,7 @@ export class ExoView{
       renderer.clearDepth();
       renderer.render(this.scene,c);
       if(!at)air.veil(renderer,c);
+      if(heat>.01&&!masked)this.fire.render(renderer,c,this.way.set(0,Math.sign(rise),0).transformDirection(c.matrixWorldInverse),heat,f.time,this.world.still.matches);
     }finally{
       renderer.toneMapping=T.NoToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.enabled=false;
       renderer.autoClear=clear;
@@ -488,7 +501,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.arena.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.arena.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){
