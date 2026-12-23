@@ -2,11 +2,12 @@ import * as T from 'three';
 import {fleetShip} from './yautjaFleet';
 import {cannonMouths} from './flagshipFlight';
 import {exposed, foeShip, holds, lead, duelTuning, type Bolt, type FoeShip} from './starDuel';
+import {StarSparks} from './StarSparks';
 import {sub} from './starCatalog';
 import type {DuelScene} from './starDuelSession';
 import type {StarFlight} from './starflight';
 
-const BOLTS = 48, SPARKS = 420, CORD = 32;
+const BOLTS = 48, CORD = 32;
 /** Drawn larger than life, or a 33 m ship would be a speck at the range of a duel. */
 const LARGE = 3.3;
 type Point = {x: number; y: number; z: number};
@@ -23,16 +24,12 @@ function dartGeometry() {
   const shaft = new T.LatheGeometry(line.map(([x, y]) => new T.Vector2(x, y)), 7).rotateX(Math.PI / 2);
   return shaft;
 }
-const spark = /* glsl */`
-  attribute vec3 heading;attribute float born,life,speed;
-  uniform float now,scale;varying float fade;varying float heat;
-  void main(){
-    float age=(now-born)/life;
-    fade=age<0.||age>1.?0.:(1.-age)*(1.-age);heat=1.-age;
-    vec4 p=modelViewMatrix*vec4(position+heading*speed*(1.-exp(-age*2.2)),1.);
-    gl_Position=projectionMatrix*p;
-    gl_PointSize=fade>0.?clamp(scale*(speed*.03+3.)/max(1.,-p.z),1.5,60.):0.;
-  }`;
+/** Where the cannon of the pilot opens on that side, seen from the camera. */
+export function pilotMouth(f: StarFlight, eye: T.Vector3, barrel: number, hull: string) {
+  const n = new T.Vector3(f.forward.x, f.forward.y, f.forward.z), up = new T.Vector3(f.up.x, f.up.y, f.up.z), right = n.clone().cross(up);
+  const [x, y, z] = f.skiff ? cannonMouths[hull] ?? [1, 1, -5] : [14, 4, -60];
+  return new T.Vector3(f.position.x, f.position.y, f.position.z).sub(eye).addScaledVector(right, x * barrel).addScaledVector(up, y).addScaledVector(n, -z);
+}
 
 /** Rival ship, bolts, blasts and the two aiming marks. One scene centred on the camera. */
 export class StarDuelView {
@@ -47,7 +44,7 @@ export class StarDuelView {
   private readonly origins = new WeakMap<Bolt, {born: number; gap: T.Vector3}>();
   private readonly glow: T.Mesh<T.SphereGeometry, T.ShaderMaterial>;
   private readonly bolts: T.InstancedMesh;
-  private readonly sparks: T.Points<T.BufferGeometry, T.ShaderMaterial>;
+  private readonly sparks = new StarSparks(420);
   private readonly nose = this.mark(.8, .92, 4, 0x89efdc);
   private readonly aim = this.mark(.55, 1, 24, 0xffb45e);
   private readonly frame = this.mark(.96, 1, 4, 0xff7a52);
@@ -55,7 +52,6 @@ export class StarDuelView {
   private readonly v = new T.Vector3();
   private readonly tint = new T.Color();
   private readonly shown = new WeakSet<object>();
-  private next = 0;
   /** Blasts stay where they happened: their origin is fixed for a whole duel. */
   private origin?: {duel: object; at: T.Vector3};
 
@@ -86,16 +82,7 @@ export class StarDuelView {
     }));
     this.bolts = new T.InstancedMesh(new T.CapsuleGeometry(1, 16, 3, 8).rotateX(Math.PI / 2), new T.MeshBasicMaterial({transparent: true, blending: T.AdditiveBlending, depthWrite: false}), BOLTS);
     this.bolts.frustumCulled = false; this.bolts.count = 0;
-    const geometry = new T.BufferGeometry();
-    for (const [name, size] of [['position', 3], ['heading', 3], ['born', 1], ['life', 1], ['speed', 1]] as const)
-      geometry.setAttribute(name, new T.BufferAttribute(new Float32Array(SPARKS * size).fill(name === 'born' ? -1e4 : name === 'life' ? 1 : 0), size));
-    this.sparks = new T.Points(geometry, new T.ShaderMaterial({
-      uniforms: {now: {value: 0}, scale: {value: 800}}, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: spark,
-      fragmentShader: `varying float fade,heat;void main(){float d=length(gl_PointCoord-.5)*2.;
-        gl_FragColor=vec4(mix(vec3(1.,.2,.04),vec3(1.,.72,.36),heat*heat*heat)*1.3,fade*smoothstep(1.,0.,d));}`,
-    }));
-    this.sparks.frustumCulled = false;
-    this.scene.add(this.glow, this.bolts, this.sparks);
+    this.scene.add(this.glow, this.bolts, this.sparks.points);
   }
   /** The rival's own ship. Its rockets, plates and mouths are those of the film model. */
   private dress(id: FoeShip) {
@@ -115,14 +102,10 @@ export class StarDuelView {
   }
   /** Where the cannon of that side opens, in the camera frame of this scene. */
   private mouth(from: Bolt['from'], barrel: number, f: StarFlight, eye: T.Vector3, hull: string) {
-    if (from === 'foe') {
-      const {root, muzzles} = this.ship!;
-      root.updateMatrixWorld(true);
-      return (muzzles.find(m => m.x * barrel > 0) ?? muzzles[0]).clone().applyMatrix4(root.matrixWorld);
-    }
-    const n = new T.Vector3(f.forward.x, f.forward.y, f.forward.z), up = new T.Vector3(f.up.x, f.up.y, f.up.z), right = n.clone().cross(up);
-    const [x, y, z] = f.skiff ? cannonMouths[hull] ?? [1, 1, -5] : [14, 4, -60];
-    return new T.Vector3(f.position.x, f.position.y, f.position.z).sub(eye).addScaledVector(right, x * barrel).addScaledVector(up, y).addScaledVector(n, -z);
+    if (from === 'pilot') return pilotMouth(f, eye, barrel, hull);
+    const {root, muzzles} = this.ship!;
+    root.updateMatrixWorld(true);
+    return (muzzles.find(m => m.x * barrel > 0) ?? muzzles[0]).clone().applyMatrix4(root.matrixWorld);
   }
   private string(rope: T.Line, a: T.Vector3, b: T.Vector3, slack: number, time: number) {
     const p = rope.geometry.getAttribute('position') as T.BufferAttribute;
@@ -144,17 +127,6 @@ export class StarDuelView {
     mesh.position.copy(at); mesh.quaternion.copy(cam.quaternion);
     mesh.scale.setScalar(at.length() * Math.tan(cam.fov * Math.PI / 360) * size);
   }
-  private burst(at: T.Vector3, count: number, speed: number, life: number, now: number) {
-    const g = this.sparks.geometry, a = (n: string) => g.getAttribute(n) as T.BufferAttribute;
-    for (let i = 0; i < count; i++) {
-      const k = this.next = (this.next + 1) % SPARKS, y = 1 - 2 * (i + .5) / count, r = Math.sqrt(1 - y * y), t = i * 2.39996 + k;
-      const s = .35 + .65 * ((i * 7919 % 101) / 101);
-      a('position').setXYZ(k, at.x, at.y, at.z); a('heading').setXYZ(k, r * Math.cos(t), y, r * Math.sin(t));
-      a('born').setX(k, now); a('life').setX(k, life * (.5 + s / 2)); a('speed').setX(k, speed * s);
-    }
-    for (const n of ['position', 'heading', 'born', 'life', 'speed']) a(n).needsUpdate = true;
-  }
-
   render(renderer: T.WebGLRenderer, cam: T.PerspectiveCamera, eye: T.Vector3, f: StarFlight, {duel: d, time, flashes}: DuelScene, sun: T.Vector3, hull: string) {
     const local = (p: Point) => this.v.set(p.x - eye.x, p.y - eye.y, p.z - eye.z);
     this.key.position.copy(sun);
@@ -217,12 +189,11 @@ export class StarDuelView {
 
     if (this.origin?.duel !== d) this.origin = {duel: d, at: new T.Vector3(f.position.x, f.position.y, f.position.z)};
     const {at} = this.origin;
-    this.sparks.position.copy(at).sub(eye);
-    const u = this.sparks.material.uniforms;
-    u.now.value = time; u.scale.value = renderer.domElement.height * cam.projectionMatrix.elements[5] * .5;
+    this.sparks.points.position.copy(at).sub(eye);
+    this.sparks.tick(time, renderer, cam);
     for (const h of flashes) if (!this.shown.has(h)) {
       this.shown.add(h);
-      if (time - h.time < .5) this.burst(this.v.set(h.at.x - at.x, h.at.y - at.y, h.at.z - at.z), h.kind === 'wreck' ? 380 : 26, h.kind === 'wreck' ? 300 : 90, h.kind === 'wreck' ? 3.4 : .7, time);
+      if (time - h.time < .5) this.sparks.burst(this.v.set(h.at.x - at.x, h.at.y - at.y, h.at.z - at.z), h.kind === 'wreck' ? 380 : 26, h.kind === 'wreck' ? 300 : 90, h.kind === 'wreck' ? 3.4 : .7, time);
     }
 
     // The reactor goes first: one flash that opens and dies, then the shards.

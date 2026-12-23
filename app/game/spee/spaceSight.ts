@@ -6,11 +6,20 @@ import {fromBody, voyageInfo, type Voyage} from './voyage';
 import {helm, type SpaceLog} from './space';
 
 const sub = (a: Vec3, b: Vec3): Vec3 => ({x: a.x - b.x, y: a.y - b.y, z: a.z - b.z});
+/** Where to turn for something outside the glass: a place near its rim, and the angle of the arrow from the top. */
+export function edgeOf(forward: Vec3, up: Vec3, offset: Vec3, nose: {x: number; y: number} | null = null): {x: number; y: number; turn: number} {
+  const side = {x: forward.y * up.z - forward.z * up.y, y: forward.z * up.x - forward.x * up.z, z: forward.x * up.y - forward.y * up.x}, on = (v: Vec3) => v.x * offset.x + v.y * offset.y + v.z * offset.z;
+  // Straight behind, any way round is as short: the pilot is sent to the right.
+  const turn = Math.atan2(on(side) || 1e-9, on(up));
+  // Around the nose, not the middle of the glass: the eye rides above the hull. To the upper left the course panel is in the way.
+  const x = Math.sin(turn), y = Math.cos(turn), rise = y > 0 ? .3 * (1 - Math.min(1, Math.max(0, -x * 3))) : .36;
+  return {x: (nose?.x ?? 0) + x * .44, y: (nose?.y ?? 0) + y * rise, turn};
+}
 export type Outlook = {forward: Vec3; up: Vec3; speed: number; pulsing: boolean; target: string; all: Sighted[]; sight: Sight | null};
 
 /** Everything a pilot could point at, seen from the ship. The home system has no secret for the clan;
  * elsewhere a body keeps its name to itself until it has been scanned, reached or recorded. */
-export function outlook(log: SpaceLog, jd: number): Outlook | null {
+export function outlook(log: SpaceLog, jd: number, signals: readonly Sighted[] = []): Outlook | null {
   const f = log.interstellar;
   if (log.exo || log.interior || log.berth || log.order === 'surface') return null;
   if (f) {
@@ -19,6 +28,7 @@ export function outlook(log: SpaceLog, jd: number): Outlook | null {
     const all: Sighted[] = [
       ...system.bodies.map(b => ({id: b.id, kind: b.kind, name: b.name, known: identified(log, b.id), radius: b.radius, offset: sub(relative(b.id), f.position)})),
       ...system.suns.map(s => ({id: s.id, kind: 'star', name: s.name, known: true, radius: s.radius, offset: sub(relative(s.id), f.position)})),
+      ...signals,
     ];
     return {forward: f.forward, up: f.up, speed, pulsing, target: f.target, all, sight: sightAlong(f.forward, speed, pulsing, all)};
   }

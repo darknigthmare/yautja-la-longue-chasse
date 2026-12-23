@@ -1,0 +1,22 @@
+.finds {position:absolute;inset:0;pointer-events:none}
+.finds button {pointer-events:auto;touch-action:none}
+.offer {position:absolute;left:50%;top:196px;transform:translateX(-50%);display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px;padding:8px 8px 8px 16px;background:#03131bd9;border-left:2px solid #89efdc;white-space:nowrap}
+.offer span b {color:#a9f5e6}
+.offer>i {grid-column:1/-1;grid-row:2;height:3px;background:#ffffff24;overflow:hidden}
+.offer>i b,.act i b {display:block;height:100%;background:#89efdc;transform-origin:left}
+.finds button.act {position:absolute;left:50%;bottom:262px;transform:translateX(-50%);background:#0b3a3ae6;border-color:#89efdc;overflow:hidden}
+.act i {position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff24}
+.fire {position:absolute;right:var(--gutter);bottom:96px}
+.finds button.fire[data-on=true] {background:#89efdc;color:#03201c;border-color:#89efdc}
+@media (pointer:coarse),(max-width:900px) {
+  .finds .note {top:334px}
+  .offer {top:376px}
+  .finds button.act {bottom:330px;min-height:46px}
+  .fire {bottom:220px;min-height:46px;min-width:86px}
+}
+@media (max-height:520px) {
+  .finds .note {top:22%}
+  .offer {top:36%}
+  .finds button.act {bottom:112px}
+  .fire {bottom:118px}
+}

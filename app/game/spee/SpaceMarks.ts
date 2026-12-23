@@ -1,5 +1,5 @@
 import {calledAs, duration, units} from './spaceDrive';
-import type {Outlook} from './spaceSight';
+import {edgeOf, type Outlook} from './spaceSight';
 
 /** Where a direction falls on the glass, from -1 to 1. Null behind the pilot. */
 export type Glass = (direction: {x: number; y: number; z: number}) => {x: number; y: number} | null;
@@ -34,11 +34,12 @@ export class SpaceMarks {
     this.nose.hidden = !nose;
     if (nose) { this.put(this.nose, nose); this.nose.dataset.on = String(!!view.sight); }
     for (const b of view?.all ?? []) {
-      const aimed = view!.sight?.id === b.id, mark = b.id === view!.target;
+      const aimed = view!.sight?.id === b.id, mark = b.id === view!.target || b.kind === 'signal';
       if (!aimed && !mark && !(wave > 0 && b.known)) continue;
       const d = Math.hypot(b.offset.x, b.offset.y, b.offset.z), at = glass(b.offset);
       // A world that fills the glass is named at the nose, not at its far centre.
-      const place = aimed && at && nose && Math.hypot(at.x - nose.x, at.y - nose.y) > .16 ? nose : at;
+      const inside = !!at && Math.abs(at.x) <= .98 && Math.abs(at.y) <= .96, edge = b.kind === 'signal' && !inside ? edgeOf(view!.forward, view!.up, b.offset, nose) : null;
+      const place = edge ?? (aimed && at && nose && Math.hypot(at.x - nose.x, at.y - nose.y) > .16 ? nose : at);
       if (!place || Math.abs(place.x) > .98 || Math.abs(place.y) > .96) continue;
       const t = this.tag(b.id), range = Math.max(0, d - b.radius);
       const text = [calledAs(b), units(range), aimed ? duration(view!.sight!.eta) : ''].join('|');
@@ -47,6 +48,8 @@ export class SpaceMarks {
         t.name.textContent = calledAs(b); t.range.textContent = units(range);
         t.eta.textContent = aimed ? 'Arrivée ' + duration(view!.sight!.eta) : '';
       }
+      t.root.dataset.edge = String(!!edge);
+      if (edge) t.root.style.setProperty('--turn', edge.turn.toFixed(3) + 'rad');
       t.root.dataset.state = aimed ? 'aimed' : mark ? 'target' : 'scan';
       t.root.dataset.side = place.x > .45 ? 'left' : 'right';
       t.root.style.opacity = aimed ? '1' : mark ? '.85' : String(Math.min(.8, wave * 4));

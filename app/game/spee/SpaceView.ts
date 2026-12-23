@@ -10,6 +10,7 @@ import {ExoView} from './ExoView';
 import type {HuntScene} from './exoHuntSession';
 import { StarView } from './StarView';
 import type {DuelScene} from './starDuelSession';
+import type {FindScene} from './spaceFindsSession';
 import {driveTuning} from './spaceDrive';
 import {fromBody} from './voyage';
 import { VoyageMarker } from './VoyageMarker';
@@ -223,7 +224,7 @@ export class SpaceView {
     c.updateProjectionMatrix();
   }
 
-  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene,swept=Infinity){
+  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene,swept=Infinity,finds?:FindScene){
     const log=s.space;
     if(log?.exo){
       (this.exo??=new ExoView(this.world)).render(s,dt,hunt);
@@ -310,7 +311,7 @@ export class SpaceView {
       this.key.position.set(-5,4,9);this.key.intensity=2.1;
       if(stellar){
         const sky=this.stars??=new StarView(orbit.bayMaps.noise);
-        sky.render(renderer,c,stellar,duel,(this.world.hull??CLASSIC_HULL).id);
+        sky.render(renderer,c,stellar,duel,(this.world.hull??CLASSIC_HULL).id,finds);
         this.key.position.copy(sky.sunlight);
         this.solarKey.position.copy(sky.sunlight);
         this.solarKey.intensity=2.1;

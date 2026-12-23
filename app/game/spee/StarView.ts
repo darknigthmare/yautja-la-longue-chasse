@@ -7,6 +7,9 @@ import {portModel,contactModel} from './starModels';
 import {globeDetail,hiddenGlobe} from './stellarVisibility';
 import {StarDuelView} from './StarDuelView';
 import type {DuelScene} from './starDuelSession';
+import {SpaceFindsView} from './SpaceFindsView';
+import {boulder,paintRock,rockSkin} from './StarRocks';
+import type {FindScene} from './spaceFindsSession';
 
 const vec=()=>new T.Vector3();
 const dust=/* glsl */`
@@ -134,9 +137,10 @@ function globe(b:StarNode,noise:T.Texture,geometry:T.SphereGeometry){
   }
   return {body,u,b,d:0,offset:vec(),extent:b.kind==='gas-giant'?2.1:1,detail:0};
 }
-function field(b:StarNode){
-  const geometry=new T.IcosahedronGeometry(1,1);
-  const debris=new T.InstancedMesh(geometry,new T.MeshStandardMaterial({color:0x9c8170,roughness:.8}),168);
+function field(b:StarNode,noise:T.Texture){
+  const geometry=boulder(300,9),glow=new T.InstancedBufferAttribute(new Float32Array(168*4),4);
+  geometry.setAttribute('glow',glow);
+  const debris=new T.InstancedMesh(geometry,rockSkin(noise),168);
   const matrix=new T.Object3D();
   for(let i=0;i<168;i++){
     const n=seedOf(b.id+'-'+i),k=b.radius;
@@ -144,7 +148,7 @@ function field(b:StarNode){
     matrix.position.set(Math.sin(n)*r,Math.cos(n*.16)*r*.36,Math.cos(n)*r);
     const d=k*(.006+(n%65)/1350);
     matrix.scale.set(d,d*.72,d*1.5);matrix.rotation.set(n%16,n%11,n%31);
-    matrix.updateMatrix();debris.setMatrixAt(i,matrix.matrix);
+    matrix.updateMatrix();debris.setMatrixAt(i,matrix.matrix);paintRock(debris,glow,i,n%7?0:2);
   }
   return debris;
 }
@@ -181,6 +185,7 @@ export class StarView{
   private station?:ReturnType<typeof portModel>;
   private objects:{id:string;model:T.Object3D}[]=[];
   private duels?:StarDuelView;
+  private finds?:SpaceFindsView;
   constructor(noise:T.Texture){
     this.noise=noise;this.dust=sky(noise);
     this.background.add(this.dust.mesh,stars());
@@ -201,7 +206,7 @@ export class StarView{
     for(const b of s.bodies){
       let model:T.Object3D;
       if(b.kind==='station'){this.station=portModel(b.id);model=this.station.root;}
-      else if(b.kind==='asteroid-belt')model=field(b);
+      else if(b.kind==='asteroid-belt')model=field(b,this.noise);
       else if(b.kind==='anomaly'){
         model=new T.Group();
         for(let i=0;i<5;i++){
@@ -216,7 +221,7 @@ export class StarView{
       const shape=contactModel(ship);this.contacts.push(shape);this.local.add(shape.root,...shape.pods??[]);
     }
   }
-  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight,duel?:DuelScene,hull=''){
+  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight,duel?:DuelScene,hull='',finds?:FindScene){
     const {system:s,relative}=starScene(f);
     // Chart validation may have evicted and regenerated an identical system.
     if(this.active?.id!==s.id)this.system(s,f);
@@ -293,11 +298,12 @@ export class StarView{
       }
     });
     renderer.clearDepth();renderer.render(this.local,cam);
+    if(finds&&(this.finds||finds.rocks.length||finds.find))(this.finds??=new SpaceFindsView(this.noise)).render(renderer,cam,eye,f,finds,u.sunA.value,hull);
     if(duel)(this.duels??=new StarDuelView()).render(renderer,cam,eye,f,duel,u.sunA.value,hull);
     else if(this.duels){this.duels.dispose();this.duels=undefined;}
   }
   dispose(){
-    this.clear();release(this.background);this.duels?.dispose();
+    this.clear();release(this.background);this.duels?.dispose();this.finds?.dispose();
     for(const geometry of this.shells)geometry.dispose();
   }
 }
