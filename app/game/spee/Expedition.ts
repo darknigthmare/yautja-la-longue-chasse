@@ -1525,6 +1525,7 @@ export class Expedition {
           if(low)this.ensurePlanetView();
           const swept=this.sweptAt===undefined?Infinity:s.time-this.sweptAt;
           this.spaceView.render(s,dt,low?this.globalView:undefined,hunted,this.duels.scene(),swept,s.space?.interstellar&&!s.space.exo?this.finds.scene(s.space.interstellar):undefined);
+          this.finds.eye=this.spaceView.eye;
           if(this.glass&&s.space)this.glass.update(this.duels.active?null:outlook(s.space,missionJD(s),s.space.interstellar?this.finds.sighted(s.space.interstellar):[]),this.spaceView.glass,clamp(1-swept/driveTuning.scan.namesS,0,1));
           if(this.audible&&s.space&&!s.space.exo)this.sound.drive(s.space.interstellar?.mode==='boost'||s.space.voyage?.mode==='boost'||!!s.space.pulse);
         }else if(this.active&&s.phase==='transfer') {

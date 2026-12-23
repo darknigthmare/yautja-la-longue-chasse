@@ -133,6 +133,8 @@ export class SpaceView {
   private readonly bearing=new T.Vector3();
   private readonly pulseWave=new ScanWave();
   private still=typeof window!=='undefined'?window.matchMedia?.('(prefers-reduced-motion: reduce)'):undefined;
+  /** Where the last image was seen from, measured from the ship. */
+  get eye(){return {x:this.shift.x,y:this.shift.y,z:this.shift.z};}
   /** Projects a direction of the sky, from the ship, on the glass of the last image. */
   readonly glass=(d:{x:number;y:number;z:number})=>{
     const p=this.bearing.copy(d).sub(this.shift).applyQuaternion(this.gaze),m=this.camera.projectionMatrix.elements;

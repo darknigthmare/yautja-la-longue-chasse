@@ -6,6 +6,8 @@ Suite de `SPEE_VOL_20261222.md`, demande du 22 décembre 2026.
 
 Des essaims dérivent autour des astres, plus denses dans les ceintures. Une même place contient toujours les mêmes roches. **R** (ou le bouton « Tirer ») les brise et rend de l'énergie. Les grosses donnent aussi du métal noir, du cristal chantant ou de la résine fossile. La navette rebondit sur elles, le vaisseau-mère les broie.
 
+Un repère sur la vitre donne la roche la plus proche à portée de tir et sa distance. Il laisse la place au signal tant que celui-ci attend une réponse, et ne sert jamais de destination.
+
 ## Signaux
 
 **C** écoute autour du vaisseau. Un astre porte au plus un signal par jour de mission, à 16 à 42 ks. Hors de la vitre, une flèche indique où tourner. En hyperespace, un signal s'offre parfois quelques secondes : couper le moteur mène à lui.

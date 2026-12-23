@@ -77,8 +77,10 @@ export class SpaceFindSession {
   private readonly wide = (f: StarFlight) => f.skiff ? data.ship.skiffM : data.ship.carrierM;
   /** What the pilot can do here, once close and slow enough. */
   reach(f: StarFlight): Find | null {
+    // The pilot lines the mark up from a camera above the hull, far above it on a narrow screen: that offset is forgiven.
+    const above = norm(sub(this.eye, mul(f.forward, dot(this.eye, f.forward))));
     const n = this.find;
-    return n && !n.done && !f.leg && f.mode !== 'boost' && f.mode !== 'docked' && data.kinds[n.kind].reachM > 0 && this.range(f, n) <= data.kinds[n.kind].reachM + data.kinds[n.kind].radiusM + this.wide(f) ? n : null;
+    return n && !n.done && !f.leg && f.mode !== 'boost' && f.mode !== 'docked' && data.kinds[n.kind].reachM > 0 && this.range(f, n) <= data.kinds[n.kind].reachM + data.kinds[n.kind].radiusM + above + this.wide(f) ? n : null;
   }
   act(f: StarFlight) {
     const n = this.reach(f);
@@ -155,12 +157,14 @@ export class SpaceFindSession {
     this.bursts.push({at: r.at, time: this.time, size: r.radius, kind: 'rock'});
     this.cues.push({type: 'broken'});
   }
+  /** The camera, seen from the ship. */
+  eye: Vec3 = {x: 0, y: 0, z: 0};
   private targets() {
     const n = this.find, wreck = n?.kind === 'wreck' && !n.erased ? [{at: n.at, radius: data.kinds.wreck.radiusM, rock: null as Rock | null, id: n.key}] : [];
     return [...this.rocks.map(rock => ({at: rock.at, radius: rock.radius, rock: rock as Rock | null, id: rock.id})), ...wreck];
   }
   private shoot(f: StarFlight, stow: (bag: Bag) => number) {
-    const g = data.gun, met = aimedAt(f, this.targets());
+    const g = data.gun, met = aimedAt(f, this.targets(), this.eye);
     this.nextShot = this.time + g.everyS; this.side = this.side > 0 ? -1 : 1;
     const range = met?.range ?? g.rangeM, to = met ? add(met.target.at, mul(sub(f.position, met.target.at), met.target.radius / (norm(sub(f.position, met.target.at)) || 1))) : add(f.position, f.forward, g.rangeM);
     this.bolts.push({side: this.side, to, born: this.time, left: Math.max(.06, range / g.speed), hit: !!met});
@@ -212,16 +216,28 @@ export class SpaceFindSession {
     return true;
   }
 
+  /** The closest rock the gun can reach. In the dark, a hand needs to know where to turn. */
+  private nearest(f: StarFlight): Sighted | null {
+    if (f.mode === 'boost' || f.mode === 'docked') return null;
+    let best: Sighted | null = null, least = data.gun.rangeM;
+    for (const r of this.rocks) {
+      const offset = sub(r.at, f.position), range = norm(offset) - r.radius;
+      if (range < least) { least = range; best = {id: 'rock', kind: 'rock', name: 'Roche', known: true, radius: r.radius, offset}; }
+    }
+    return best;
+  }
   /** The signal on the glass, like a world without ground. */
   sighted(f: StarFlight): Sighted[] {
     const n = this.find;
-    if (!n || n.erased || f.leg) return [];
+    if (f.leg) return [];
+    const rock = !n || n.erased || n.done ? this.nearest(f) : null, rocks = rock ? [rock] : [];
+    if (!n || n.erased) return rocks;
     const k = data.kinds[n.kind];
-    return [{id: 'signal', kind: 'signal', name: this.near || n.done ? k.found : k.name, known: true, radius: 0, offset: sub(n.at, f.position)}];
+    return [{id: 'signal', kind: 'signal', name: this.near || n.done ? k.found : k.name, known: true, radius: 0, offset: sub(n.at, f.position)}, ...rocks];
   }
-  scene(f: StarFlight): FindScene { return {time: this.time, rocks: this.rocks, find: this.find, bolts: this.bolts, bursts: this.bursts, aimed: aimedAt(f, this.targets())?.target.id ?? null}; }
+  scene(f: StarFlight): FindScene { return {time: this.time, rocks: this.rocks, find: this.find, bolts: this.bolts, bursts: this.bursts, aimed: aimedAt(f, this.targets(), this.eye)?.target.id ?? null}; }
   readout(f: StarFlight) {
-    const n = this.reach(f), met = f.leg || f.mode === 'boost' || f.mode === 'docked' ? null : aimedAt(f, this.targets());
+    const n = this.reach(f), met = f.leg || f.mode === 'boost' || f.mode === 'docked' ? null : aimedAt(f, this.targets(), this.eye);
     return {
       note: this.notice && this.time < this.notice.until ? {text: this.notice.text, tone: this.notice.tone} : null,
       offer: this.offer && {name: data.kinds[this.offer.find.kind].name, left: Math.max(0, this.offer.until - this.time) / data.signal.pulse.openS},

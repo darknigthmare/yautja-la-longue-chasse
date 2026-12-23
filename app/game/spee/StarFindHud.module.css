@@ -8,6 +8,7 @@
 .act i {position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff24}
 .fire {position:absolute;right:var(--gutter);bottom:96px}
 .finds button.fire[data-on=true] {background:#89efdc;color:#03201c;border-color:#89efdc}
+.finds button.fire[data-on=true] kbd {color:#03201c;border-color:#03201c66;background:#ffffff40}
 @media (pointer:coarse),(max-width:900px) {
   .finds .note {top:334px}
   .offer {top:376px}

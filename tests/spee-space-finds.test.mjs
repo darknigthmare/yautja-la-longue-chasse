@@ -6,7 +6,7 @@ import {build} from 'esbuild';
 const {outputFiles} = await build({
   stdin: {resolveDir: fileURLToPath(new URL('../app/game/spee/', import.meta.url)), contents: `
     export * from './spaceFinds'; export * from './spaceFindsSession'; export * from './starflight';
-    export * from './starCatalog'; export {edgeOf} from './spaceSight'; export {newVoyage} from './voyage'; export {START_JD} from './physics';
+    export * from './starCatalog'; export {edgeOf, outlook} from './spaceSight'; export {newVoyage} from './voyage'; export {START_JD} from './physics';
   `}, bundle: true, format: 'esm', platform: 'node', write: false,
 });
 const api = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
@@ -109,7 +109,7 @@ test('a wreck is searched, then erased; the log keeps both', () => {
   go(true, 200); assert.ok(!s.find.erased, 'searched first');
   assert.ok(s.act(f)); go(false, 260);
   assert.deepEqual(bag, findTuning.kinds.wreck.bag); assert.ok(s.find.done); assert.equal(s.sighted(f)[0].name, 'Épave d’éclaireur');
-  go(true, 300); assert.ok(s.find.erased); assert.equal(s.sighted(f).length, 0);
+  go(true, 300); assert.ok(s.find.erased); assert.ok(!s.sighted(f).some(b => b.kind === 'signal'));
   assert.equal(s.register.counts.wreck, 1); assert.equal(s.register.erased, 1);
   assert.ok(s.persist()); const again = new SpaceFindSession(store);
   assert.deepEqual(again.register, s.register); assert.ok(!again.listen(f, jd), 'nothing more today');
@@ -176,4 +176,25 @@ test('the gun helps the hand but never turns back', () => {
   const r = (x, y) => ({at: V(1e5 + x, y), radius: 10});
   assert.ok(aimedAt(f, [r(800, 20)])); assert.equal(aimedAt(f, [r(800, 90)]), null); assert.equal(aimedAt(f, [r(-800, 0)]), null); assert.equal(aimedAt(f, [r(5000, 0)]), null);
   assert.equal(aimedAt(f, [r(1500, 0), r(700, 0)]).target.at.x, 1e5 + 700);
+});
+test('the closest rock is marked, but never becomes a course', () => {
+  const f = beside('asteroid-belt'), rocks = swarm(f), s = new SpaceFindSession(memory()), r = rocks[0];
+  f.position = add(r.at, V(0, 0, 1), r.radius + 300); face(f, r.at); s.step(f, false, dt, all);
+  const [mark] = s.sighted(f), range = x => norm(sub(x.at, f.position)) - x.radius;
+  assert.equal(mark.kind, 'rock'); assert.ok(Math.abs(norm(mark.offset) - mark.radius - Math.min(...rocksAround(f).map(range))) < 1);
+  const view = api.outlook({interstellar: f}, START_JD, s.sighted(f));
+  assert.ok(view.all.some(b => b.kind === 'rock')); assert.notEqual(view.sight?.kind, 'rock');
+  f.mode = 'boost'; assert.ok(!s.sighted(f).some(b => b.kind === 'rock'), 'nothing to shoot at great speed');
+});
+test('seen from above the hull, the gun hits what lies under the ring', () => {
+  const f = beside('asteroid-belt'); f.position = V(1e5); f.forward = V(0, 0, -1);
+  const eye = V(0, 130, 650), under = {at: V(1e5, 130, -1100), radius: 20}, below = {at: V(1e5, 0, -1100), radius: 20};
+  assert.equal(aimedAt(f, [under, below], eye).target, under); assert.equal(aimedAt(f, [below], eye), null);
+  assert.equal(aimedAt(f, [below]).target, below, 'from the seat, straight ahead');
+  assert.equal(aimedAt(f, [{at: V(1e5, 130, 300), radius: 20}], eye), null, 'between the camera and the ship');
+});
+test('on a narrow screen the high camera never puts a capsule out of reach', () => {
+  const {f, jd} = heard('capsule'), s = new SpaceFindSession(memory()); s.listen(f, jd); f.forward = V(0, 0, -1); f.velocity = V();
+  f.position = add(s.find.at, V(0, -1), 400); assert.ok(!s.reach(f)); s.eye = V(0, 400, 1780); assert.ok(s.reach(f));
+  f.position = add(s.find.at, V(0, -1), 1500); assert.ok(!s.reach(f), 'still a real approach');
 });

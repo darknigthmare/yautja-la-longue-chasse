@@ -90,13 +90,14 @@ export function signalHere(f: StarFlight, jd: number, taken: readonly string[]):
 export const pulseSignal = (f: StarFlight, count: number): Find | null =>
   spatialHash(count, Math.floor(f.time), 5, seedOf(f.systemId)) < signal.pulse.chance ? makeFind(['pulse', f.systemId, Math.floor(f.time), count].join('/'), V()) : null;
 
-/** The rock or the wreck that the gun meets, with a little help for the hand. */
-export function aimedAt<T extends {at: Vec3; radius: number}>(f: StarFlight, targets: readonly T[]): {target: T; range: number} | null {
+/** The rock or the wreck that the gun meets, with a little help for the hand.
+ * `eye` is where the pilot looks from: outside, the camera rides above the hull, and what lies under the ring is what must be hit. */
+export function aimedAt<T extends {at: Vec3; radius: number}>(f: StarFlight, targets: readonly T[], eye: Vec3 = {x: 0, y: 0, z: 0}): {target: T; range: number} | null {
   let best: {target: T; range: number} | null = null;
   for (const target of targets) {
-    const p = sub(target.at, f.position), range = norm(p) - target.radius, along = dot(p, f.forward);
-    if (along <= 0 || range > data.gun.rangeM || best && range >= best.range) continue;
-    if (Math.acos(Math.min(1, along / norm(p))) > Math.atan(target.radius / norm(p)) + data.gun.assistDeg * Math.PI / 180) continue;
+    const p = sub(target.at, f.position), range = norm(p) - target.radius, seen = sub(p, eye), far = norm(seen), along = dot(seen, f.forward);
+    if (along <= 0 || dot(p, f.forward) <= 0 || range > data.gun.rangeM || best && range >= best.range) continue;
+    if (Math.acos(Math.min(1, along / far)) > Math.atan(target.radius / far) + data.gun.assistDeg * Math.PI / 180) continue;
     best = {target, range: Math.max(0, range)};
   }
   return best;

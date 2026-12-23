@@ -30,7 +30,7 @@ export function outlook(log: SpaceLog, jd: number, signals: readonly Sighted[] =
       ...system.suns.map(s => ({id: s.id, kind: 'star', name: s.name, known: true, radius: s.radius, offset: sub(relative(s.id), f.position)})),
       ...signals,
     ];
-    return {forward: f.forward, up: f.up, speed, pulsing, target: f.target, all, sight: sightAlong(f.forward, speed, pulsing, all)};
+    return {forward: f.forward, up: f.up, speed, pulsing, target: f.target, all, sight: sightAlong(f.forward, speed, pulsing, all.filter(b => b.kind !== 'rock'))}; // Nobody sets a course for a rock.
   }
   const v: Voyage = log.voyage ?? fromBody(helm(log), log.body ?? 'earth', jd, !!log.skiff), info = voyageInfo(v, jd), pulsing = v.mode === 'boost';
   const all: Sighted[] = BODIES.map(b => ({id: b.id, kind: b.id === 'sun' ? 'star' : 'planet', name: b.name, known: true, radius: b.radius, offset: sub(position(b.id, jd), v.position)}));
