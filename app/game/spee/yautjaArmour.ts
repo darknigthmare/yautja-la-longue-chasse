@@ -6,18 +6,19 @@ import type {Forge, Joint, Stuff} from './yautjaForge';
 type Side = -1 | 1;
 export type Suit = {
   metal: Stuff; leather: Stuff; cloth: Stuff; trim: Stuff;
-  cuirass?: 'half' | 'full' | 'ribbed' | 'patched' | 'panelled' | 'breastplate' | 'one-shoulder' | 'webbing' | 'chevron';
+  cuirass?: 'half' | 'full' | 'ribbed' | 'patched' | 'panelled' | 'breastplate' | 'one-shoulder' | 'webbing' | 'chevron' | 'tunic';
   pauldron?: {side: Side; n: number; spikes?: boolean; big?: number}[];
   gauntlet: {kind: 'smooth' | 'ribbed' | 'bone' | 'layered' | 'wrapped' | 'bracer'; sides?: Side[]; scythes?: boolean};
   thigh?: {n: number; wide: number; smooth?: boolean};
   shin?: {n: number; knee?: boolean; high?: boolean; /** One edged plate over the knee, hide bands down to the foot. */ bound?: boolean};
   foot: 'bare' | 'sandal' | 'claw' | 'boot';
   belt: 'plates' | 'leather' | 'teeth' | 'wrap' | 'ornate';
-  front: 'fringe' | 'tasset' | 'scales' | 'spines' | 'cloth' | 'pouches' | 'strips' | 'plaque'; back?: 'fringe' | 'cloth' | 'spines' | 'strips'; skirt?: boolean | 'leaves';
-  collar?: 'teeth' | 'skulls' | 'chain' | 'gorget' | 'vertebrae' | 'mantle' | 'claws';
+  front: 'fringe' | 'tasset' | 'scales' | 'spines' | 'cloth' | 'pouches' | 'strips' | 'plaque'; back?: 'fringe' | 'cloth' | 'spines' | 'strips'; skirt?: boolean | 'leaves' | 'robe';
+  collar?: 'teeth' | 'skulls' | 'chain' | 'gorget' | 'vertebrae' | 'mantle' | 'claws' | 'scarf';
   straps?: 'cross' | 'broad' | 'diagonal' | 'bones';
   cape?: 'cloth' | 'fur' | 'spines';
-  extra?: ('back-skulls' | 'belt-skull' | 'tubes' | 'armbands' | 'pouches' | 'hump')[];
+  extra?: ('back-skulls' | 'belt-skull' | 'tubes' | 'armbands' | 'pouches' | 'hump' | 'satchel' | 'pack' | 'sash' | 'rope' | 'flasks' | 'cage')[];
+  /** Two more arms under the first pair. */ four?: boolean;
 };
 const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), {PI, sin, cos, abs} = Math, SIDES = [-1, 1] as const, bone: Stuff = ['#c4b48e', .6, 0], old: Stuff = ['#8f7a55', .7, 0], pit: Stuff = ['#0e0d0d', .7, .1], glyph: Stuff = ['#d8180c', .25, 0];
 const J = (n: 'shoulder' | 'elbow' | 'hip' | 'knee' | 'ankle', s: Side) => `${n}${s}` as Joint;
@@ -64,6 +65,12 @@ function chest(f: Forge, w: Suit) {
     // Sunk collar and corded bronze, open on the belly.
     for (const s of SIDES) { f.plate('scout', {y: [.69, .52], a: s < 0 ? [-1.35, -.06] : [.06, 1.35], off: .01, dome: .012, ribs: 5, rib: .006, rows: 20}, metal); f.plate('scout', {y: [.7, .48], a: s < 0 ? [-2.9, -1.8] : [1.8, 2.9], off: .01, ribs: 5, rib: .006}, metal); yoke(metal, s, .07); }
     f.strap('scout', [[.67, -.5], [.6, 0], [.67, .5]], .03, trim, {off: .024, steps: 14}); f.stud('scout', f.over('scout', .6, 0, .03), .014, trim);
+  } else if (kind === 'tunic') {
+    // One cloth wrapped from the left shoulder to the right hip, its edge bound in trim, straps over it.
+    const top = (a: number) => .69 - .13 * Math.exp(-((a / .42) ** 2)) - .03 * Math.exp(-(((abs(a) - 1.55) / .5) ** 2));
+    f.sheet('scout', (u, v, l) => { const a = (v * 2 - 1) * PI, y = T.MathUtils.lerp(top(a), .06, u); return f.over('scout', y, a, .012 + l + .007 * abs(sin(y * 46 + a * 2.4)) * (.3 + u) + .012 * u); }, w.cloth, {rows: 20, cols: 46, thick: .006, rim: .1});
+    f.sheet('scout', (u, v, l) => { const y = .665 - .52 * v, a = -.62 + 1.75 * v; return f.over('scout', y, a + u * .32, .027 + l + .004 * sin(v * 40)); }, w.cloth, {rows: 3, cols: 26, thick: .007});
+    f.strap('scout', [[.665, -.62], [.4, .26], [.145, 1.13]], .022, trim, {off: .034, steps: 26}); for (const s of SIDES) { yoke(w.cloth, s, .085); if (w.leather !== w.cloth) yoke(leather, s, .032); }
   } else if (kind === 'patched') {
     // Salvaged plates tied over a rough hide.
     const list: [number, number, number, number, Stuff][] = [[.69, .56, -1.15, -.35, metal], [.67, .54, -.3, .42, trim], [.69, .55, .48, 1.2, metal], [.56, .46, -.85, -.08, trim], [.55, .45, 0, .75, metal], [.46, .39, -.45, .35, leather]];
@@ -172,6 +179,12 @@ function waist(f: Forge, w: Suit) {
     else if (kind === 'strips') for (let i = 0; i < 7; i++) hang(f, s, i % 2 ? cloth : leather, {w: .02, w1: .008, long: .27 + .07 * sin(i * 1.9), x: (i - 3) * .03, off: .004 + .004 * (i % 2)});
     else hang(f, s, cloth, {w: .13, w1: .16, long: .43, ragged: .22, bow: .5, thick: .007});
   }
+  if (w.skirt === 'robe') for (const s of SIDES) {
+    // The skirts of a coat, cut in points, sewn at the belt: each goes with its thigh.
+    for (const [from, to, long, stuff, out] of [[.12, 1.7, .4, cloth, .02], [1.35, 3.05, .44, cloth, .012], [.5, 1.35, .3, trim, .034]] as const) f.sheet(J('hip', s), (u, v, l) => {
+      const a = from + (to - from) * v, y = .1 - u * (long + .06 * sin(v * 9 + from * 5)), r = .15 + out + .05 * u + .012 * abs(sin(v * 13)) * u + l; return V(s * sin(a) * r, y, -cos(a) * r);
+    }, stuff, {rows: 9, cols: 14, thick: .006, rim: .12});
+  }
   if (w.skirt === 'leaves') {
     // Pointed leaves of hide in three rows, sewn around each hip and free over the loin.
     for (const s of SIDES) for (let row = 2; row >= 0; row--) for (let i = 0; i < 6; i++) {
@@ -184,6 +197,7 @@ function waist(f: Forge, w: Suit) {
 function neck(f: Forge, w: Suit) {
   const ring = (n: number, y: (a: number) => number, put: (p: T.Vector3, a: number, i: number) => void, from = -1.35, off = .02) => { for (let i = 0; i < n; i++) { const a = from + (i + .5) / n * -2 * from; put(f.over('scout', y(a), a, off), a, i); } };
   const loop = (depth: number, stuff: Stuff, r = .005, off = .02) => f.cord('scout', Array.from({length: 15}, (_, i) => { const a = -2.4 + i * 4.8 / 14; return f.over('scout', .72 - depth * Math.max(0, cos(a * .62)) ** 1.5, a, off); }), r, stuff, 40), sag = (depth: number) => (a: number) => .72 - depth * Math.max(0, cos(a * .62)) ** 1.5;
+  if (w.collar === 'scarf') for (let k = 0; k < 4; k++) f.sheet('scout', (u, v, l) => { const a = (v * 2 - 1) * PI, y = .8 - k * .035 - .1 * (k * .3 + u * .35) * Math.max(0, cos(a)) ** 2 - .05 * u, r = .105 + .017 * k + .016 * sin(u * PI) + l; return V(sin(a) * r * 1.08, y, -cos(a) * r - .012 - .03 * Math.max(0, cos(a)) * (k * .4)); }, w.trim, {rows: 4, cols: 30, thick: .006, rim: .1});
   if (w.collar === 'teeth') { loop(.12, w.leather); ring(17, sag(.12), (p, a, i) => f.spike('scout', p, V(sin(a) * .2, -1, -.25), .0075, .05 + .016 * (i % 2), bone)); }
   else if (w.collar === 'claws') { loop(.1, w.leather, .006); ring(9, sag(.1), (p, a, i) => f.spike('scout', p, V(sin(a) * .3, -1, -.4), .012, .075 + .012 * (i % 2), i % 3 ? old : bone, -.2)); }
   else if (w.collar === 'skulls') { loop(.15, w.leather, .006, .024); loop(.09, bone, .008, .02); ring(5, sag(.15), (p, a, i) => skull(f, 'scout', p, .78 - .08 * abs(i - 2), -a), -.9, .045); ring(12, sag(.09), (p, a) => f.spike('scout', p, V(sin(a), -1, -.3), .006, .04, bone)); }
@@ -205,6 +219,12 @@ function rest(f: Forge, w: Suit) {
     else if (x === 'pouches') for (const a of w.skirt === 'leaves' ? [-.72, -1.25, .8] : [-1.2, -1.75, 1.75]) { const p = f.over('scout', .05, a, .045); f.block('scout', [p.x, p.y, p.z], [.07, .085, .05], w.leather, [0, -a, 0]).block('scout', [p.x * 1.02, p.y + .028, p.z * 1.02], [.076, .03, .058], w.trim, [0, -a, 0]); }
     else if (x === 'armbands') for (const s of SIDES) { f.belt(J('shoulder', s), -.2, .034, w.leather, .005); f.belt(J('shoulder', s), -.24, .016, w.trim, .005); }
     else if (x === 'tubes') { for (const s of SIDES) f.cord('scout', [V(s * .03, .69, -.155), V(s * .1, .62, -.2), V(s * .19, .5, -.17), V(s * .2, .38, -.06), V(s * .13, .4, .16), V(s * .06, .52, .23)], .012, ['#22282b', .5, .1], 30); f.block('scout', [0, .53, .235], [.2, .26, .09], w.metal).block('scout', [0, .61, .285], [.13, .05, .02], w.trim); }
+    else if (x === 'satchel') { const p = f.over('scout', .06, .5, .07); f.block('scout', [p.x, p.y, p.z], [.2, .13, .09], w.leather, [0, -.5, 0]).block('scout', [p.x * 1.05, p.y + .035, p.z * 1.09], [.2, .06, .07], w.trim, [0, -.5, 0]); f.stud('scout', V(p.x * 1.1, p.y - .01, p.z * 1.28), .011, w.metal); }
+    else if (x === 'pack') { f.block('scout', [0, .5, .22], [.26, .34, .13], w.leather).block('scout', [0, .6, .235], [.28, .09, .14], w.trim); for (let i = 0; i < 4; i++) f.add('scout', new T.CylinderGeometry(.024, .024, .24 + .05 * (i % 2), 10).translate(-.09 + i * .06, .76, .23), i % 2 ? w.cloth : w.trim); }
+    else if (x === 'sash') { f.belt('scout', .12, .11, ['#7a2622', .95, 0], .026); hang(f, -1, ['#7a2622', .95, 0], {w: .036, w1: .046, long: .62, x: .05, off: .03, ragged: .1, bow: .2}); hang(f, -1, ['#6b1f1c', .95, 0], {w: .028, w1: .034, long: .5, x: .1, off: .036, ragged: .1, bow: .2}); }
+    else if (x === 'rope') for (let i = 0; i < 5; i++) { const g = new T.TorusGeometry(.105 + .006 * (i % 3), .011, 7, 26).scale(.8, 1.25, 1).rotateY(PI / 2).translate(.215 + .016 * i, -.06 + .006 * i, -.02); f.add('scout', g, ['#9a7a4c', .9, 0]); }
+    else if (x === 'flasks') for (let i = 0; i < 3; i++) { const p = f.over('scout', .04 - i * .012, .75 + i * .32, .055); f.add('scout', new T.CylinderGeometry(.026, .026, .12, 12).translate(p.x, p.y, p.z), ['#3fb4b8', .15, .1]); for (const k of [-1, 1]) f.add('scout', new T.CylinderGeometry(.031, .031, .026, 12).translate(p.x, p.y + k * .062, p.z), w.trim); }
+    else if (x === 'cage') { for (let i = 0; i < 5; i++) for (const s of SIDES) f.cord('scout', [f.over('scout', .6 - i * .055, s * .08, .02), f.over('scout', .585 - i * .055, s * .5, .03), f.over('scout', .6 - i * .05, s * 1.05, .022)], .009, bone, 8); }
     else if (x === 'hump') f.block('scout', [-.02, .52, .22], [.22, .24, .07], w.metal).block('scout', [-.02, .6, .255], [.15, .06, .03], w.trim).block('scout', [-.02, .47, .256], [.17, .1, .02], pit);
   }
   if (!w.cape) return;

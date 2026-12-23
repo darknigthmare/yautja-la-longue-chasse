@@ -1,17 +1,18 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {claws, flesh, hide, joints, skinMaterial} from './yautjaBody';
+import {claws, flesh, hide, joints, paint, skinMaterial} from './yautjaBody';
 import {dress} from './yautjaArmour';
 import {Forge, gearMaterial, type Joint} from './yautjaForge';
 import {cover, gape, headOf, type Head} from './yautjaHead';
 import {castMask} from './yautjaMasks';
+import {barsOf} from './yautjaLocks';
 import {Veil, yields} from './yautjaVeil';
 import {FIRST_HUNTER, HUNTERS, hunterLook, KIN, type HunterLook} from './yautjaRoster';
 
 export {FIRST_HUNTER, HUNTERS, hunterLook, KIN, type HunterLook};
 
 export type Mood = 'calm' | 'alert';
-type Live = {head: Head; flaps: T.Object3D[]; legs: T.Object3D[]; cape?: T.Object3D; neck: T.Object3D; hinge: T.Object3D; last: number; gait: number; open: number; roar: number; roarFor: number; roarOpen: number; mood: Mood; tense: number; blink: number; stare: T.Group; flare: number; masked: boolean; /** 0 on the face, 1 at the belt. */ off: number};
+type Live = {head: Head; more: T.Object3D[]; flaps: T.Object3D[]; legs: T.Object3D[]; cape?: T.Object3D; neck: T.Object3D; hinge: T.Object3D; last: number; gait: number; open: number; roar: number; roarFor: number; roarOpen: number; mood: Mood; tense: number; blink: number; stare: T.Group; flare: number; masked: boolean; /** 0 on the face, 1 at the belt. */ off: number};
 const gears = new Map<string, Map<Joint, T.BufferGeometry>>(), FLAP = {'flap-1': [0, .05, -.135], flap1: [0, .05, .135], cape: [0, .69, .1]} as const;
 /** The plates of one hunter, made once. */
 function gearOf(look: HunterLook) {
@@ -40,6 +41,8 @@ function stareOf(color: string) {
   for (const s of [-1, 1]) { const q = new T.Mesh(new T.PlaneGeometry(.15, .15), m); q.position.set(s * .047, .112, -.172); q.rotation.set(0, Math.PI + s * .22, s * .3, 'YXZ'); q.renderOrder = 8; q.userData.bare = true; g.add(q); }
   return g;
 }
+/** How far the plates of a shoulder stand out: the locks lie on them. */
+const padOf = (look: HunterLook, s: -1 | 1) => { const g = gearOf(look).get(`shoulder${s}`); if (!g) return 0; g.computeBoundingBox(); return T.MathUtils.clamp(g.boundingBox!.max.y * .92, 0, .17); };
 const own = (o: T.Object3D) => { o.userData.own = true; return o; };
 /** Another hunter on the same joints: what hangs from them, weapons and instruments, stays. False when nothing changes. */
 export function become(group: T.Group, id?: string): boolean {
@@ -55,11 +58,18 @@ export function become(group: T.Group, id?: string): boolean {
     for (const pose of ['open', 'grip'] as const) { const hand = new T.Group(); hand.name = 'hand-' + pose; hand.visible = pose === 'open'; put(hand, h.hands[`${pose}${s}`], skin, 'hide'); put(hand, nailsOf(s, pose), claw, 'claw'); node('elbow' + s).add(own(hand)); }
     put(node('ankle' + s), nailsOf(s, 'foot'), claw, 'claw');
   }
-  const neck = node('planet-neck'), hinge = node('planet-visor'), head = headOf(look, skin, horn), stare = stareOf(look.stare ?? '#ffc23a'); neck.add(own(head.root), own(stare));
+  // Two more arms, lower on the flanks: `stir` makes them follow the first pair.
+  const more: T.Object3D[] = [];
+  if (look.suit.four) for (const s of [-1, 1] as const) {
+    const arm = new T.Group(), elbow = new T.Group(); arm.name = 'second' + s; elbow.name = 'second-elbow' + s; arm.position.set(s * .245 * look.build.bulk, .43, .015); arm.scale.setScalar(.92); elbow.position.y = -.37; arm.add(elbow); trunk.add(own(arm)); more.push(arm);
+    put(arm, paint(h.limb[`arm${s}`].skin(.0145, new T.Box3(new T.Vector3(-.16, -.44, -.16), new T.Vector3(.16, .13, .16))), (q, n) => ({tone: T.MathUtils.clamp(.6 + .3 * n.z + .3 * n.x * s, 0, 1), mesh: 0, limb: q.clone().setY(q.y + 3)})), skin, 'hide');
+    put(elbow, h.hands[`open${s}`], skin, 'hide'); put(elbow, nailsOf(s, 'open'), claw, 'claw'); put(elbow, gearOf(look).get(`elbow${s}`)!, gear, 'gear');
+  }
+  const neck = node('planet-neck'), hinge = node('planet-visor'), head = headOf(look, skin, horn, look.id, barsOf(look.build, [padOf(look, -1), padOf(look, 1)])), stare = stareOf(look.stare ?? '#ffc23a'); neck.add(own(head.root), own(stare)); head.locks?.bind(trunk);
   // Locks and eyes have their own: the whole head goes with the front.
   const cut = new Set<T.Material>([skin, gear, horn, claw]); head.root.traverse(o => { if (o instanceof T.Mesh && o.material instanceof T.MeshStandardMaterial) cut.add(o.material); });
   for (const m of cut) yields(m, veilOf(group).uniforms);
-  const before = liveOf(group), live: Live = {head, neck, hinge, flaps: [], legs: [node('hip-1'), node('hip1')], last: before?.last ?? 0, gait: 0, open: 0, roar: -1, roarFor: 1.7, roarOpen: 1, mood: 'calm', tense: 0, blink: 0, stare, flare: 0, masked: false, off: before?.off ?? 0};
+  const before = liveOf(group), live: Live = {head, more, neck, hinge, flaps: [], legs: [node('hip-1'), node('hip1')], last: before?.last ?? 0, gait: 0, open: 0, roar: -1, roarFor: 1.7, roarOpen: 1, mood: 'calm', tense: 0, blink: 0, stare, flare: 0, masked: false, off: before?.off ?? 0};
   for (const [joint, g] of gearOf(look)) {
     if (joint === 'mask') { put(hinge, g, gear, 'planet-faceplate'); continue; }
     if (joint === 'cape' || joint === 'flap-1' || joint === 'flap1') { const pivot = new T.Group(); pivot.name = joint; pivot.position.fromArray(FLAP[joint]); trunk.add(own(pivot)); put(pivot, g, gear, 'gear'); if (joint === 'cape') live.cape = pivot; else live.flaps.push(pivot); continue; }
@@ -80,7 +90,7 @@ export function unmask(group: T.Object3D, off: number) {
   const live = liveOf(group); if (!live) return;
   live.off = off; place(live);
   // A breather leaves the face in the open.
-  const id = hunterLook(group.userData.look).mask, worn = off < .06 && !!id && id !== 'breather';
+  const id = hunterLook(group.userData.look).mask, worn = off < .06 && !!id && id !== 'breather' && id !== 'goggles';
   if (live.masked !== worn) { live.masked = worn; cover(live.head, worn); }
 }
 function place({hinge, neck, off}: Live) {
@@ -100,6 +110,10 @@ export const glare = (group: T.Object3D, power = 1) => { const live = liveOf(gro
 /** One veil for each body, made when it first needs it. */
 export const veilOf = (group: T.Object3D): Veil => group.userData.veil ??= new Veil(group);
 
+/** The wind of the place on the locks, in m/s over the ground. A storm lifts them, never tears them off. */
+export function blow(group: T.Object3D, x: number, z: number) {
+  const locks = (group.userData.live as Live | undefined)?.head.locks, v = Math.hypot(x, z), k = v ? Math.min(6, .04 * v * v) / v : 0; locks?.wind.set(x * k, 0, z * k);
+}
 /** All that moves by itself: locks, loincloth and cape that lag behind, mandibles that click, the mask that follows the head.
  * Called before a new pose is laid down, it reads the legs as they were last drawn. */
 export function stir(group: T.Object3D, time: number, moving: boolean) {
@@ -108,8 +122,12 @@ export function stir(group: T.Object3D, time: number, moving: boolean) {
   place(live);
   const [a, b] = live.legs.map(l => l.rotation.x), {sin, max, min} = Math, breath = sin(time * 1.6);
   for (const f of live.flaps) f.rotation.x = f.name === 'flap-1' ? max(0, a, b) * .82 + .03 * live.gait : min(0, a, b) * .75;
+  live.more.forEach((arm, i) => {
+    const s = i ? 1 : -1, up = group.getObjectByName('shoulder' + s)!.rotation, low = group.getObjectByName('elbow' + s)!.rotation.x;
+    arm.rotation.set(up.x * .62 + .08 + .04 * breath, up.y * .7, s * .34 + up.z * .35); arm.children[0].rotation.x = .45 + low * .6;
+  });
   if (live.cape) live.cape.rotation.set(-.1 * live.gait - .02 * breath + min(0, a, b) * .22, 0, .02 * sin(time * 1.1));
-  live.head.locks.forEach((l, i) => l.rotation.set(-.06 * live.gait + .012 * breath + .05 * live.gait * sin(time * 20 + i), 0, .018 * sin(time * 1.3 + i * 2) + .035 * live.gait * sin(time * 10 + i)));
+  if (live.head.locks) live.head.locks.time = time;
   if (live.roar >= 0) { live.roar += dt; if (live.roar > live.roarFor) live.roar = -1; }
   const cry = live.roar < 0 ? 0 : T.MathUtils.smoothstep(live.roar, 0, .22) * (1 - T.MathUtils.smoothstep(live.roar, live.roarFor - .5, live.roarFor)) * live.roarOpen;
   // A click now and then, never on a beat.

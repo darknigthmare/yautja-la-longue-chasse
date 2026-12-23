@@ -2,11 +2,12 @@ import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {both, Sculpture, type Volume} from './sculpt';
 import {paint} from './yautjaBody';
+import {growLocks, type Bar, type LockLook, type Locks} from './yautjaLocks';
 
 /** Skull, face, mandibles and locks. Space of the neck joint: the skull sits about .15 above it, the face looks at -z. */
 export type Crown = 'classic' | 'plated' | 'spined' | 'gaunt' | 'broad';
 export type Jaws = 'classic' | 'gaunt' | 'tusked' | 'low';
-export type LockLook = {/** Where they grow: around the rim, from the top, long and thin, or none. */ from: 'rim' | 'top' | 'veil' | 'none'; color: string; ring?: string; rings?: number; long?: number; thick?: number; count?: number; /** One lock in three takes this colour. */ streak?: string};
+export type {LockLook} from './yautjaLocks';
 const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), {PI} = Math, clamp = T.MathUtils.clamp, smooth = T.MathUtils.smoothstep;
 const RED = 1, HORN = 3;
 
@@ -90,40 +91,18 @@ export function headShapes(crown: Crown, jaws: Jaws) {
   const one = (l: T.BufferGeometry[]) => mergeGeometries(l.map(g => g.index ? g.toNonIndexed() : g).map(g => { g.deleteAttribute('uv'); return g; }))!, made = {clay, skin, under, teeth: one(teeth), spines: one(spines), arms}; known.set(id, made); return made;
 }
 
-export type Head = {root: T.Group; jaws: {group: T.Group; axis: T.Vector3; high: boolean}[]; locks: T.Group[]; clay: Sculpture; /** What a mask hides, and what is left under it. */ bare: T.Group; under: T.Mesh; eyes: T.Mesh};
+export type Head = {root: T.Group; jaws: {group: T.Group; axis: T.Vector3; high: boolean}[]; locks: Locks | null; clay: Sculpture; /** What a mask hides, and what is left under it. */ bare: T.Group; under: T.Mesh; eyes: T.Mesh};
 /** One head with everything that moves on it. */
-export function headOf(o: {crown: Crown; jaws: Jaws; locks: LockLook; eyes: string; /** One tusk was broken. */ chipped?: boolean}, hide: T.Material, bone: T.Material): Head {
+export function headOf(o: {crown: Crown; jaws: Jaws; locks: LockLook; eyes: string; /** One tusk was broken. */ chipped?: boolean}, hide: T.Material, bone: T.Material, /** Names the body whose volumes these are. */ key: string, bars: readonly Bar[]): Head {
   const h = headShapes(o.crown, o.jaws), root = new T.Group(), jaws: Head['jaws'] = []; root.name = 'face';
   const bare = new T.Group(), under = new T.Mesh(h.under, hide); bare.name = 'bare'; under.name = 'under'; under.visible = false; bare.add(new T.Mesh(h.skin, hide), new T.Mesh(h.teeth, bone), new T.Mesh(h.spines, bone)); root.add(bare, under);
   for (const j of mandibles(o.jaws)) { const g = new T.Group(); g.name = j.name; g.position.copy(j.root); g.add(new T.Mesh(h.arms[j.name].flesh, hide), new T.Mesh(h.arms[j.name].tusk, bone)); if (o.chipped && j.name === 'mandible-low-1') { g.children[1].scale.setScalar(.62); g.children[1].position.copy(j.tusk[0]).multiplyScalar(.38); } bare.add(g); jaws.push({group: g, axis: j.axis.clone().normalize(), high: j.name.includes('high')}); }
   const balls: T.BufferGeometry[] = [], iris = new T.Color(o.eyes), black = new T.Color(0x050303);
   for (const s of [-1, 1]) { const c = V(s * .042, .111, -.111), look = V(s * .22, -.05, -1).normalize(), g = new T.SphereGeometry(.0118, 14, 10), p = g.getAttribute('position'), a = new Float32Array(p.count * 3), v = V(0, 0, 0); for (let i = 0; i < p.count; i++) { const k = v.fromBufferAttribute(p, i).normalize().dot(look); (k > .965 ? black : k > .78 ? iris : new T.Color(0x120a08)).toArray(a, i * 3); } g.setAttribute('color', new T.BufferAttribute(a, 3)); g.deleteAttribute('uv'); balls.push(g.translate(c.x, c.y, c.z)); }
   const eyes = new T.Mesh(mergeGeometries(balls)!, new T.MeshStandardMaterial({vertexColors: true, roughness: .12, emissive: iris, emissiveIntensity: .16})); eyes.name = 'eyes'; bare.add(eyes);
-  return {root, jaws, locks: locksOf(o.locks, h.clay, root), clay: h.clay, bare, under, eyes};
+  return {root, jaws, locks: growLocks(key, o.locks, h.clay, bars, root), clay: h.clay, bare, under, eyes};
 }
 
-/** Three curtains of locks, left, back and right, each free to lag behind the head. */
-function locksOf(o: LockLook, clay: Sculpture, root: T.Group) {
-  const sheaves: T.BufferGeometry[][] = [[], [], []], base = new T.Color(o.color), ring = new T.Color(o.ring ?? '#8a7348'), streak = new T.Color(o.streak ?? o.color), long = o.long ?? .5, thick = o.thick ?? .0135;
-  if (o.from === 'none') return [];
-  const put = (points: T.Vector3[], r: number, i: number, side: number) => {
-    const c = o.streak && i % 3 === 1 ? streak : base, g = strand(points, t => r * (t < .06 ? .8 + 3 * t : 1.02 - .3 * t) * (t > .9 ? Math.sqrt(Math.max(.02, (1 - t) * 10)) : 1), 12, o.from === 'veil' ? 4 : 6);
-    const p = g.getAttribute('position'), a = new Float32Array(p.count * 3), k = new T.Color(); for (let n = 0; n < p.count; n++) { k.copy(c).multiplyScalar(.82 + .3 * Math.sin(n * 1.7 + i) ** 2).toArray(a, n * 3); } g.setAttribute('color', new T.BufferAttribute(a, 3));
-    sheaves[side].push(g);
-    const curve = new T.CatmullRomCurve3(points);
-    for (let q = 0; q < (o.rings ?? 2) && (i * 7 + q * 3) % 5 < 4; q++) { const t = .2 + .17 * q + .05 * ((i * 5 + q) % 3), at = curve.getPointAt(t), dir = curve.getTangentAt(t), band = new T.CylinderGeometry(r * 1.26, r * 1.26, .011 + .008 * ((i + q) % 2), 8, 1, true).applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), dir)).translate(at.x, at.y, at.z); band.deleteAttribute('uv'); sheaves[side].push(dyed(band, ring)); }
-  };
-  const count = o.count ?? (o.from === 'veil' ? 72 : 38), centre = V(0, .17, .02);
-  for (let i = 0; i < count; i++) {
-    const row = i % 2, t = (Math.floor(i / 2) + .5 * row + .5) / (count / 2), a = (t * 2 - 1) * (o.from === 'top' ? 1.9 : 2.2), side = a < -.75 ? 0 : a > .75 ? 2 : 1, x = Math.sin(a), z = Math.cos(a);
-    const rise = o.from === 'top' ? .95 : (row ? .62 : .12) * (.55 + .45 * Math.cos(a * .9)) + .12 * Math.abs(a) * .3, dir = V(x * Math.cos(rise), Math.sin(rise), z * Math.cos(rise)).normalize(), r = clay.cast(centre, dir), at = centre.clone().addScaledVector(dir, r - .012);
-    const l = long * (.86 + .2 * ((i * 13 % 7) / 7)) * (row ? 1.05 : .92), out = V(x, 0, z), wave = .012 * Math.sin(i * 2.3), swell = o.from === 'veil' ? .018 : .045;
-    // Out of the skull, over the rim, then straight down along the neck and the shoulders.
-    put([at, at.clone().addScaledVector(dir, o.from === 'top' ? .03 : .02).addScaledVector(out, .012), at.clone().addScaledVector(dir, .02).addScaledVector(out, swell * .85 + (o.from === 'top' ? .035 : 0)).add(V(0, -l * .055, 0)), at.clone().addScaledVector(out, swell + (o.from === 'top' ? .055 * (1 + .3 * Math.abs(x)) : 0)).add(V(wave, -l * .22, 0)), at.clone().addScaledVector(out, swell * 1.35 + (o.from === 'top' ? .075 : 0)).add(V(-wave, -l * .6, 0)), at.clone().addScaledVector(out, swell * 1.5 + (o.from === 'top' ? .08 : 0)).add(V(wave, -l, (Math.abs(a) > 1.5 ? -.045 : .02)))], thick * (.88 + .24 * ((i * 11 % 5) / 5)), i, side);
-  }
-  const m = new T.MeshStandardMaterial({vertexColors: true, roughness: .55});
-  return sheaves.filter(s => s.length).map((s, i) => { const g = new T.Group(); g.name = 'locks' + i; g.position.set(0, .2, .02); const q = mergeGeometries(s.map(x => { const y = x.index ? x.toNonIndexed() : x; return y; }))!; q.translate(0, -.2, -.02); g.add(new T.Mesh(q, m)); root.add(g); return g; });
-}
 /** Opens the four mandibles: 0 at rest, 1 for a roar. */
 export function gape(head: Head, open: number, tremble = 0) {
   for (const {group, axis, high} of head.jaws) group.quaternion.setFromAxisAngle(axis, (high ? .85 : .95) * open + tremble * (high ? .05 : -.05));

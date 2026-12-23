@@ -7,7 +7,7 @@ export const JOINT = {hip: [.16, 0, 0] as XYZ, knee: -.45, ankle: -.44, shoulder
 /** How the clay was laid down: arms away from the ribs, legs a little apart. */
 const SPREAD = .66, STANCE = .1;
 export type Build = {/** Girth of the muscles. */ bulk: number; /** Thickness of the waist. */ belly: number};
-export type SkinLook = {pale: string; mid: string; dark: string; spot: string; net: string; /** Embers under the hide, in patches. */ flush?: string; /** Without it the hide is bare. */ bare?: boolean; /** blotch, web, stripe or hide. */ pattern: 0 | 1 | 2 | 3; scale: number; wet: number};
+export type SkinLook = {pale: string; mid: string; dark: string; spot: string; net: string; /** Embers under the hide, in patches. */ flush?: string; /** Without it the hide is bare. */ bare?: boolean; /** Dark cloth under the net, on the trunk and the thighs. */ weave?: string; /** The cloth covers the arms too. */ sleeves?: boolean; /** Dark bands that run back over the crown. */ bands?: boolean; /** blotch, web, stripe or hide. */ pattern: 0 | 1 | 2 | 3; scale: number; wet: number};
 
 const trunk = (b: Build): Volume[] => {
   const g = b.bulk, w = b.belly;
@@ -158,13 +158,13 @@ export const hurtOf = (m: T.Material) => m.userData.hurt as T.Vector2[];
 /** Living hide: pale in front, dark behind, spotted, scaled; the net lies on it in relief. */
 export function skinMaterial(look: SkinLook) {
   const m = new T.MeshStandardMaterial({roughness: .62, metalness: 0}), color = (c: string) => ({value: new T.Color(c)});
-  const own = {sPale: color(look.pale), sMid: color(look.mid), sDark: {value: color(look.dark).value.lerp(color(look.mid).value, .42)}, sSpot: color(look.spot), sNet: color(look.net), sFlush: color(look.flush ?? look.mid), sHot: {value: look.flush ? 1 : 0}, sPattern: {value: look.pattern}, sScale: {value: look.scale}, sWet: {value: look.wet}, sMesh: {value: look.bare ? 0 : 1}};
+  const own = {sPale: color(look.pale), sMid: color(look.mid), sDark: {value: color(look.dark).value.lerp(color(look.mid).value, .42)}, sSpot: color(look.spot), sNet: color(look.net), sFlush: color(look.flush ?? look.mid), sWeave: color(look.weave ?? look.net), sCloth: {value: look.weave ? look.sleeves ? 2 : 1 : 0}, sBands: {value: look.bands ? 1 : 0}, sHot: {value: look.flush ? 1 : 0}, sPattern: {value: look.pattern}, sScale: {value: look.scale}, sWet: {value: look.wet}, sMesh: {value: look.bare ? 0 : 1}};
   const hurt = WOUNDS.map(() => new T.Vector2()), offset = [3, 3, 0, 0, 3], own2 = {sHurt: {value: hurt}, sHurtAt: {value: WOUNDS.map((w, i) => new T.Vector3(w.at[0], w.at[1] + offset[i], w.at[2]))}, sHurtOut: {value: WOUNDS.map(w => new T.Vector3(...w.out))}};
   m.userData.hurt = hurt;
   m.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, own, own2);
     shader.vertexShader = 'attribute vec3 limb,wear;varying vec3 sAt,sWear,sPos;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nsAt=limb;sWear=wear;sPos=position;');
-    shader.fragmentShader = `varying vec3 sAt,sWear,sPos;uniform vec3 sPale,sMid,sDark,sSpot,sNet,sFlush;uniform float sHot, sPattern,sScale,sWet,sMesh;uniform vec2 sHurt[5];uniform vec3 sHurtAt[5],sHurtOut[5];float sHigh,sRope,sBlood;${noise}\n` + shader.fragmentShader
+    shader.fragmentShader = `varying vec3 sAt,sWear,sPos;uniform vec3 sPale,sMid,sDark,sSpot,sNet,sFlush,sWeave;uniform float sCloth,sBands,sHot, sPattern,sScale,sWet,sMesh;uniform vec2 sHurt[5];uniform vec3 sHurtAt[5],sHurtOut[5];float sHigh,sRope,sBlood;${noise}\n` + shader.fragmentShader
       .replace('#include <color_fragment>', `{
         vec3 p=sPos;float wide=max(length(fwidth(p)),1e-5),fine=1.-smoothstep(.0011,.0032,wide);
         float big=sNoise(p*7.)*.6+sNoise(p*17.)*.4,tone=sWear.x+(big-.5)*1.05;
@@ -176,6 +176,8 @@ export function skinMaterial(look: SkinLook) {
         else if(sPattern<1.5){vec2 c=sCells(p*vec3(30.,24.,30.)+big*.8);float web=smoothstep(.05,.24,c.y-c.x),hot=sHot*smoothstep(.52,.72,sNoise(p*5.3+3.));tint=mix(mix(tint,mix(sPale,sFlush,hot),.62),mix(tint,sSpot,mix(.16,.82,smoothstep(.12,.5,tone+.25*hot))),web);}
         else if(sPattern<2.5){float w=sin(p.y*46.+5.*sNoise(p*vec3(9.,5.,9.))+3.*abs(p.x)*9.);tint=mix(tint,sSpot,smoothstep(.35,.75,w)*smoothstep(.22,.6,tone)*.85);}
         else{float c=sNoise(p*vec3(38.,24.,38.));tint=mix(tint,sSpot,smoothstep(.45,.8,c)*.6*smoothstep(.1,.5,tone));tint*=.86+.28*sNoise(p*70.);}
+        // Bands from the brow to the back of the crown, broken into spots.
+        if(sBands>.5&&sAt.y>8.){float up=smoothstep(.17,.25,sAt.y-9.),side=abs(p.x)*62.+1.6*sNoise(p*vec3(16.,30.,16.)),band=smoothstep(.2,.75,sin(side*1.9-1.1));tint=mix(tint,sSpot,band*up*(.35+.5*sNoise(p*vec3(60.,24.,60.))));}
         tint=mix(tint,mix(vec3(.3,.11,.09),vec3(.055,.008,.008),smoothstep(.6,1.,sWear.z)),sWear.z);
         tint*=mix(1.,.72+.36*gap,fine*.9)*mix(1.,.74+.34*knob,broad*smoothstep(.1,.45,tone));tint*=.84+.3*sNoise(p*31.);sHigh=gap*.0006*fine+knob*.0013*broad;
         // Cords cross in diamonds and never meet the skin at a seam.
@@ -185,6 +187,7 @@ export function skinMaterial(look: SkinLook) {
         float half_=.052;vec2 cord=1.-smoothstep(vec2(half_-px*.5),vec2(half_+px*.75),off);sRope=max(cord.x,cord.y)*net*min(1.,.12/max(px,.001)*.9);
         vec2 round_=sqrt(max(vec2(0.),1.-pow(off/half_,vec2(2.))));sHigh+=sRope*max(round_.x,round_.y)*.0022;
         float shade=1.-.35*(1.-smoothstep(half_,half_*2.6,min(off.x,off.y)))*net;
+        float torso=1.-smoothstep(.001,.02,length(sAt-sPos-vec3(0.,3.,0.))),cloth=min(1.,sCloth)*(sAt.y<2.||torso>.5?smoothstep(.45,.55,sWear.y):sAt.y<4.&&sCloth>1.5?1.:0.);if(cloth>0.){float thread=.5+.5*sin(turn*620.)*sin(sAt.y*700.);tint=mix(tint,sWeave*(.78+.3*thread*fine+.3*sNoise(p*9.)),cloth);sHigh*=1.-cloth*.8;}
         diffuseColor.rgb=mix(tint*shade,sNet,sRope);
         // Three claw strokes, and the blood that runs from them, bright as it was in the leaves.
         sBlood=0.;

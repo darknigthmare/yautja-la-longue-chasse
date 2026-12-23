@@ -864,6 +864,17 @@ const scenes={
     await key('m');await pause(2600);assert.equal((await g.hud()).huntBare,undefined);
     await g.context.close();
   },
+  /** The locks of three hunters: hanging, in a turn, in a run, at the stop, under the veil and in heat vision. */
+  async tresses(){
+    for(const [n,hunter] of ['jungle','plains','father'].entries()){
+      const g=await open('tresses-'+hunter),{page,key,pause}=g;page.setDefaultTimeout(90000);
+      await page.evaluate(h=>localStorage.setItem('spee.exo.hunter',JSON.stringify({version:1,hunter:h})),hunter);
+      await g.start({...home,third:true,animals:[],hunt:{kits:2}});await pause(1200);const shot=name=>g.shot(`${300+n}-${hunter}-${name}`);await shot('repos');await g.turn(1.57);await pause(1200);
+      await page.keyboard.down('w');await page.keyboard.down('Shift');await pause(900);await shot('course');await g.turn(2.2);await pause(130);await shot('virage');await page.keyboard.up('Shift');await page.keyboard.up('w');await pause(90);await shot('arret');await pause(1500);
+      if(!n){await key('c');await pause(560);await shot('voile-gagne');await pause(900);await shot('voile');await key('c');await pause(1500);await key('t');await pause(700);await shot('thermique');}
+      await g.context.close();
+    }
+  },
   /** Up a tree, then from limb to limb along the red road, and off it. */
   async predkour(){
     const g=await open('predkour'),{page,key,pause}=g;page.setDefaultTimeout(90000);

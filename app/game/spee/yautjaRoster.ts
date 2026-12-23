@@ -1,5 +1,6 @@
 import list from '../data/yautjaHunters.json' with {type: 'json'};
 import kin from '../data/yautjaKin.json' with {type: 'json'};
+import rivals from '../data/yautjaRivals.json' with {type: 'json'};
 import warband from '../data/yautjaWarband.json' with {type: 'json'};
 import type {Suit} from './yautjaArmour';
 import type {Build, SkinLook} from './yautjaBody';
@@ -18,5 +19,7 @@ const drawn = (list: unknown) => (list as (Partial<HunterLook> & {id: string; of
 export const KIN = drawn(kin);
 /** The two warbands of a siege, after the unit portraits of the clan war. */
 export const WARBAND = drawn(warband);
+/** The thirty fighters of the arena, after the plates of the campaign. */
+export const RIVALS = drawn(rivals);
 /** Unknown or absent choices fall back on the first hunter: an old save never breaks. */
-export const hunterLook = (id?: string) => HUNTERS.find(h => h.id === id) ?? KIN.find(h => h.id === id) ?? WARBAND.find(h => h.id === id) ?? HUNTERS[0];
+export const hunterLook = (id?: string) => HUNTERS.find(h => h.id === id) ?? KIN.find(h => h.id === id) ?? WARBAND.find(h => h.id === id) ?? RIVALS.find(h => h.id === id) ?? HUNTERS[0];

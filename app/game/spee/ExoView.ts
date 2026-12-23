@@ -15,7 +15,7 @@ import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
 import {ExoGrass} from './ExoGrass';
 import {ExoHabitat} from './ExoHabitat';
 import {fieldScout} from './PlanetScout';
-import {become,masks,unmask} from './yautjaHunter';
+import {become,blow,masks,unmask} from './yautjaHunter';
 import huntTuning from './data/exoHuntTuning.json';
 import {Medicomp} from './yautjaMedicomp';
 import {careSlot,type BodySlot} from './exoBody';
@@ -434,6 +434,7 @@ export class ExoView{
       this.veins.root.visible=!!chart&&!e.underground&&!!hunt?.veins?.length;
       if(chart&&hunt?.veins)this.veins.update(hunt.veins,chart,vision);
       if(chart){this.life.gravity=gravityOf(b);const a=chart.yaw(e,bearing);this.life.breeze=[Math.sin(a)*weather.gust,-Math.cos(a)*weather.gust];}
+      blow(this.hunter,...chart&&foot&&!e.underground&&!this.world.still.matches?this.life.breeze:[0,0] as const);
       if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt,fall:weather.fall,wet:weather.wet},{system:f.systemId,body:b.id},hunt?.wild);
       else this.life.root.visible=false;
       if(chart)this.banned.update(foot&&!e.underground?hunt?.banned:null,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),feet,camera:c,first:this.world.firstPerson,vision:session?.vision??'bare',places:this.life.places});
