@@ -228,13 +228,13 @@ export function livingHeat(uniforms: FloraUniforms, film: 'heat' | 'current' | '
   const own = film !== 'heat', m = new T.MeshBasicMaterial({side: T.DoubleSide, fog: !own});
   m.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = 'varying float vHeat,vFar;\n' + LIVE_GLSL + shader.vertexShader
+    shader.vertexShader = 'varying float vHeat,vFar;varying vec3 vViewPosition;\n' + LIVE_GLSL + shader.vertexShader
       .replace('#include <begin_vertex>', 'vec3 transformed=position,liveN=normal;livePose(transformed,liveN);vLive=live;vMark=mark;vTone=tone;vWarn=0.;hide=position;')
       .replace('#include <project_vertex>', `#include <project_vertex>
-      vFar=length(mvPosition.xyz);
+      vFar=length(mvPosition.xyz);vViewPosition=-mvPosition.xyz;
       vec3 heatNormal=normalize((modelViewMatrix*instanceMatrix*vec4(liveN,0.)).xyz);
       vHeat=abs(dot(heatNormal,normalize(-mvPosition.xyz)))*(rig.x>.5&&rig.x<2.5?1.-.45*rig.z:1.)*(live.y>.5&&live.y<2.5?.3:1.);`);
-    shader.fragmentShader = 'varying float vHeat,vFar;varying vec3 hide;varying vec4 vMark;uniform float exoClock,exoCrown;\n' + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    shader.fragmentShader = 'varying float vHeat,vFar;varying vec3 vViewPosition;varying vec3 hide;varying vec4 vMark;uniform float exoClock,exoCrown;\n' + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       ${CROWN}
       diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.42,.1,.3)+vec3(.02,0.,.07),diffuseColor.rgb,smoothstep(.12,.92,vHeat));${film === 'living' ? `
       // Ribs, spine and the beat under them, through a hide that no longer stops the eye.
