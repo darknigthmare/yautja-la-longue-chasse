@@ -63,6 +63,7 @@ de modèle pour ces phénomènes : ce lot est une création du projet.
 
 ## Limites
 
+- Tornade : modèle vérifié sur banc isolé ; en jungle, la végétation et le relief la masquent en partie.
 - Équilibrage calculé, pas joué longuement. Sons synthétisés, non écoutés. Aucune mesure sur une
   vraie carte graphique.
 - Le relief et les arbres ne sont pas détruits. La navette n'est pas endommagée.

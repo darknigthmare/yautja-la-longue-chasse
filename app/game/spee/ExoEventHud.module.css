@@ -11,7 +11,7 @@
 .wrath.wrath.wrath {color:#ffb27a}
 .wrath.wrath.wrath[data-calm] {color:#b9c8ff}
 .wrath.wrath.wrath b {display:inline-block}
-.anger {top:21%;max-width:min(92vw,560px);flex-wrap:wrap;justify-content:center;gap:2px 12px;text-align:center}
+.anger {top:27%;max-width:min(92vw,560px);flex-wrap:wrap;justify-content:center;gap:2px 12px;text-align:center}
 .anger[data-calm] {background:#0b1030d9;color:#d7deff}
 .anger[data-calm] strong {color:#b2c0ff}
-@media (max-width:700px) {.anger {top:27%}}
+@media (max-width:700px) {.anger {top:40%}}
