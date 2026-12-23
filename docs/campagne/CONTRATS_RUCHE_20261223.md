@@ -59,5 +59,7 @@ Un niveau sans ce champ garde son comportement et son empreinte. Les valeurs son
 - `node --experimental-strip-types --test tests/queen-contract-v1.test.mjs`
 - `CHROMIUM_PATH=… node scripts/qa-queen-contract-v1.mjs --save <dossier> petite grande`
 
+Captures : `production/qa/evidence/contrats-ruche-20261223/`.
+
 La recette navigateur place le chasseur devant la reine, endort les gardes et baisse la vie de la reine avant le dernier coup.
 Le cycle de la reine, le coup, le rite, l’embarquement et la sauvegarde sont ceux du jeu.
