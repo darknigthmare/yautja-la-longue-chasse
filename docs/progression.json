@@ -50,6 +50,8 @@
         {"titre": "Missions situées : détresse, épave, sauvetage", "etat": "fait"},
         {"titre": "Compagnon de chasse", "etat": "fait"},
         {"titre": "Événements de monde datés", "etat": "fait"},
+        {"titre": "Planètes vivantes : meutes, familles, jour et nuit", "etat": "fait"},
+        {"titre": "Catastrophes naturelles et extraterrestres", "etat": "fait"},
         {"titre": "Retrait du masque", "etat": "reste"},
         {"titre": "Vol entre les mondes : visée, hyperespace, balayage", "etat": "fait"},
         {"titre": "Montures apprivoisées", "etat": "fait"},

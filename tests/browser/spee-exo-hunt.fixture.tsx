@@ -12,6 +12,7 @@ import {exoCommand,stepExo} from '../../app/game/spee/exoSurface';
 import {exoStorm,exoWeather} from '../../app/game/spee/exoWeather';
 import {CLIMATE_KEY} from '../../app/game/spee/exoClimate';
 import {EVENT_KEY,craterOf,eventAt,eventTuning,herdsNear,ironOf,leadAt,occurrence,onRoute,radiantOf,strikesNear} from '../../app/game/spee/exoEvents';
+import {WRATH_KEY,eyeOf,gemsOf,jetOf,wrathDate,wrathTuning,wrathsNear,type WrathKind} from '../../app/game/spee/exoWrath';
 import {mul,starSystem,STAR_SYSTEMS,stellarPositions} from '../../app/game/spee/starCatalog';
 import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
@@ -47,7 +48,7 @@ type Sky={/** This very world. */world?:string;/** Its own storm blows, comes wi
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
 /** A real city of this style. `at` and `look`: metres of its plan, or 'roof' for the nearest tall terrace. */
 type CityStage={style?:string;sun:number;at:[number,number]|'roof';look?:[number,number]};
-type Stage={/** A dated event of this world, at a moment when the sun stands near `sun`. `age`: seconds since a stone fell, negative before. */event?:{kind:'sky'|'stone'|'herd';sun:number;age?:number;distance?:number;side?:number;ahead?:number;/** Where the head is raised to. */up?:number;/** Face the point the stones come from. */sky?:boolean};/** A hound already out: from the hunter, metres and side. */hound?:{breed:Breed;distance:number;bearing?:number;order?:Hound['order'];health?:number;down?:boolean;bond?:number};/** What is left of the mesh or the filter. */guard?:number;/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={/** A disaster of this world. `t`: seconds since it began (negative before) or, when it runs, before it reaches the hunter. `distance`: metres from it. */wrath?:{kind:WrathKind;sun:number;t:number;distance:number;up?:number;aside?:number};/** A dated event of this world, at a moment when the sun stands near `sun`. `age`: seconds since a stone fell, negative before. */event?:{kind:'sky'|'stone'|'herd';sun:number;age?:number;distance?:number;side?:number;ahead?:number;/** Where the head is raised to. */up?:number;/** Face the point the stones come from. */sky?:boolean};/** A hound already out: from the hunter, metres and side. */hound?:{breed:Breed;distance:number;bearing?:number;order?:Hound['order'];health?:number;down?:boolean;bond?:number};/** What is left of the mesh or the filter. */guard?:number;/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -158,6 +159,30 @@ async function stage(o:Stage){
       best=miss;go=()=>{f.time=h.start+eventTuning.migration.lastS*.45;const p=onRoute(h,leadAt(h,f.time)+ahead,side*distance,body.radius),q=onRoute(h,leadAt(h,f.time)-30,0,body.radius);Object.assign(e,{lat:p.lat,lon:p.lon});e.heading=distance?rangeTo(e,q,body.radius).bearing:p.heading;};
     }
     if(best===9)throw Error('Aucun événement');go();if(o.event.up)e.pitch=o.event.up;if(o.event.sky)e.heading=radiantOf(w,Math.round(eventAt(w,'meteors',f.time).n)).bearing;delete (e as {turn?:number}).turn;
+  }
+  localStorage.removeItem(WRATH_KEY);
+  if(o.wrath){
+    const {kind,sun,t,distance,aside=0}=o.wrath,ground=makeTerrain(body,[],o.system),R=body.radius,from=Math.floor(f.time/wrathTuning.everyS);let best=9,go=()=>{};
+    const high=(p:{lat:number;lon:number},time:number)=>{const home=starSystem(o.system)!,at=stellarPositions(home,time),star=at.get(home.suns[0].id)!,q=at.get(body.id)!,r=rotateBody({x:star.x-q.x,y:star.y-q.y,z:star.z-q.z},body,time,true),{up}=surfaceFrame(p),l=Math.hypot(r.x,r.y,r.z);return (r.x*up.x+r.y*up.y+r.z*up.z)/l;};
+    for(let n=from;n<from+900;n++){
+      const d=wrathDate(w,n);if(d.kind!==kind)continue;
+      const miss=Math.abs(high(e,(d.start+d.end)/2)-sun)+.6*Math.max(0,exoWeather(body,e,d.start).cover-.35);if(miss>=best)continue;
+      const site=wrathsNear(w,d,e,ground).find(v=>ground.footing(v.site)-ground.sample(v.site)<.2);if(!site)continue;
+      best=miss;go=()=>{
+        const {form}=site.nature,runs=form==='surge',walks=form==='vortex';let to=site.site as {lat:number;lon:number};
+        f.time=runs?(d.start+d.end)/2-t:d.start+t;
+        // In the path of what runs, beside what walks, near what stays.
+        if(runs){Object.assign(e,travel(travel(site.site,site.bearing,distance-10,R),site.bearing+Math.PI/2,aside,R));to=travel(e,site.bearing+Math.PI,30,R);}
+        else{if(walks)to=eyeOf(site,f.time,R);
+          if(form==='bloom')to=site.spikes.filter(s=>gemsOf(s)>1&&f.time-s.time>-2)[0]??to;
+          if(form==='quake')to=site.cracks.filter(c=>c.time<f.time-.6)[0]?.at[4]??to;
+          if(form==='geysers')to=site.jets.slice().sort((a,b)=>jetOf(b,site,f.time+.8)-jetOf(a,site,f.time+.8))[0];
+          if(form==='bolts'||form==='rain'||form==='ebb'||form==='pulse')Object.assign(e,travel(site.site,1,distance,R));
+          else{let gap=1e9;for(let k=0;k<12;k++){const p=travel(to,k*Math.PI/6,distance,R),h=Math.abs(ground.sample(p)-ground.sample(to));if(h<gap&&ground.footing(p)-ground.sample(p)<.2){gap=h;Object.assign(e,{lat:p.lat,lon:p.lon});}}}}
+        e.heading=rangeTo(e,to,R).bearing;
+      };
+    }
+    if(best===9)throw Error('Aucune catastrophe '+kind);go();if(o.wrath.up)e.pitch=o.wrath.up;delete (e as {turn?:number}).turn;
   }
   if(o.ruin){
     const ground=makeTerrain(body),{kind,at,look,read,others=0}=o.ruin,all=ruinsNear(w,e,9000,ground).map(n=>n.site);

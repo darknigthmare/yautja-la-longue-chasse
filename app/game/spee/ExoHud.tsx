@@ -29,7 +29,8 @@ import {GALLERY_REACH} from './exoGalleries';
 import {BiosphereReadout} from './BiosphereReadout';
 import {exoWeather} from './exoWeather';
 import {ClimateEdge,ClimateLines} from './ExoClimateHud';
-import {EventLines,ImpactAlert} from './ExoEventHud';
+import {EventLines,ImpactAlert,WrathAlert,WrathLines} from './ExoEventHud';
+import type {WrathReadout} from './exoWrathSession';
 import type {EventReadout} from './exoEventSession';
 import type {ClimateReadout} from './exoClimateSession';
 import {identityOf} from './exoIdentity';
@@ -43,8 +44,8 @@ const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',lande
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
 type Fires={fire:()=>void;fireAnswer:(index:number)=>void;fireConfirm:()=>void;fireLeave:()=>void};
-type Props={event?:EventReadout|null;hound?:HoundReadout|null;climate?:ClimateReadout|null;mission?:MissionReadout|null;errand?:{act:()=>void;close:()=>void};banned?:BannedReadout|null;defy?:()=>void;wrist?:Wrist|null;gauntlet?:(kind?:TechKind|'page'|null)=>void;mount?:MountReadout|null;leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({event,hound,climate,mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap,mount:steed}:Props){
+type Props={wrath?:WrathReadout|null;event?:EventReadout|null;hound?:HoundReadout|null;climate?:ClimateReadout|null;mission?:MissionReadout|null;errand?:{act:()=>void;close:()=>void};banned?:BannedReadout|null;defy?:()=>void;wrist?:Wrist|null;gauntlet?:(kind?:TechKind|'page'|null)=>void;mount?:MountReadout|null;leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({event,wrath,hound,climate,mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap,mount:steed}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -91,6 +92,7 @@ export function ExoHud({event,hound,climate,mission,errand,s,act,view,pad,banned
       {!tunnel&&<small data-exo-weather={sky.kind}>{sky.name} · Vent {Math.round(sky.wind)} m/s</small>}
       {climate&&onFoot&&<ClimateLines climate={climate}/>}
       {event&&onFoot&&<EventLines event={event}/>}
+      {wrath&&onFoot&&<WrathLines wrath={wrath}/>}
       {leap&&<small data-exo-gravity={leap.weight.toFixed(3)}>Gravité {leap.weight.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} g</small>}
       {hunting&&hunt.air&&<small data-exo-air>{hunt.air}</small>}
       <small className={onFoot&&!tunnel?css.coordinates:undefined}>{e.lat.toFixed(5)}° · {e.lon.toFixed(5)}°</small>
@@ -122,6 +124,7 @@ export function ExoHud({event,hound,climate,mission,errand,s,act,view,pad,banned
     {ruins&&!tunnel&&plain&&<RuinBearing ruins={ruins}/>}
     {camp&&!tunnel&&plain&&<CampBearing camp={camp}/>}
     {event&&onFoot&&<ImpactAlert event={event}/>}
+    {wrath&&onFoot&&!event?.threat&&!camp?.talk&&!mission?.memory&&<WrathAlert wrath={wrath}/>}
     {mission&&!tunnel&&!busy&&<MissionBearing mission={mission}/>}
     {mission&&errand&&<MissionPanel mission={mission} next={errand.act} close={errand.close}/>}
     {camp&&fires&&<FirePanel camp={camp} pick={fires.fireAnswer} confirm={fires.fireConfirm} close={fires.fireLeave}/>}

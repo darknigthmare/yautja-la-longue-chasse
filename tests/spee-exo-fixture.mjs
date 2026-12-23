@@ -15,6 +15,9 @@ const {outputFiles} = await build({
     export * from './exoEvents';
     export {ExoEventSession} from './exoEventSession';
     export {eventSounds} from './exoEventSounds';
+    export * from './exoWrath';
+    export * from './exoDay';
+    export {ExoWrathSession} from './exoWrathSession';
     export * from './exoBestiary';
     export * from './exoTrophies';
     export * from './exoHuntState';

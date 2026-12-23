@@ -35,6 +35,7 @@ import {exoWeather} from './exoWeather';
 import {readTech, techOf, techTuning} from './exoTech';
 import {readGadgets} from './exoGadgets';
 import type {EventScene} from './exoEventSession';
+import type {WrathScene} from './exoWrathSession';
 import {airNote, clearAir, decoyTuning, senseAir, type SenseAir} from './exoSenses';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
@@ -113,6 +114,9 @@ export class ExoHuntSession {
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
+  /** A broken field: no veil, no vision, and a charge that leaks. */
+  jam = 0;
+  leak = 0;
   private action?: ExoHuntAction;
   /** Set by the expedition: the trigger that the hunter still holds. */
   draw?: LauncherSlot;
@@ -212,6 +216,11 @@ export class ExoHuntSession {
   step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram' | 'hound'>): SpaceLog {
     this.time += seconds;
     if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
+    if (this.jam > .3) {
+      if (this.veil || this.vision !== 'bare') this.say('Champ brisé · Voile et visions coupés', 'warn');
+      this.vision = 'bare'; this.veil = false;
+    }
+    if (this.leak) this.hunt = {...this.hunt, save: {...this.hunt.save, charge: Math.max(0, this.hunt.save.charge - this.leak)}};
     const world = exoWorldOf(log);
     this.watch(log, world);
     this.air = world && log.exo ? senseAir(exoWeather(exoHuntBody(world)!, log.exo, log.interstellar!.time)) : clearAir;
@@ -447,5 +456,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
+export type HuntScene = {wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

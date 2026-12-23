@@ -1152,6 +1152,27 @@ const scenes={
       await g.context.close();
     }
   },
+  /** Each anger of a world, where it stands and when it strikes. */
+  async catastrophes(){
+    const only=process.env.SPEE_QA_EVENT?.split(',');
+    const all={tornade:['jungle',30,95,.2],trombe:['ocean',30,55,.12],brasier:['volcano',30,40,.12],derviche:['desert',30,42,.12],volute:['fungal',30,42,.12],tsunami:['ocean',9,10,.03],boue:['jungle',7,10,0],avalanche:['ice',8,10,.03],nuee:['volcano',9,10,.05],dune:['desert',8,10,0],floraison:['fungal',8,10,0],
+      crue:['jungle',70,16,0],acide:['fungal',70,16,0],seisme:['desert',16,9,-.2],craquement:['ice',16,9,-.2],eruption:['volcano',42,62,.12],cryovolcan:['ice',30,16,.1],geysers:['volcano',30,16,.1],foudre:['desert',22,30,.12,-.25],pluieacide:['fungal',40,30,.02],diamants:['ice',40,30,.02],cristaux:['ruins',34,5,0],apesanteur:['ruins',40,20,.08],magnetar:['desert',26.6,60,.2,-.2]};
+    for(const [name,[biome,t,distance,up,sun=.45]] of Object.entries(all)){
+      if(only&&!only.includes(name))continue;
+      const g=await open('catastrophe-'+name,{size:[1280,720]}),{page}=g;page.setDefaultTimeout(120000);
+      await g.start({...home,sky:{biome,sun:.3,cover:.2},wrath:{kind:name,sun,t,distance,up},animals:[],third:true,quality:'high',hunt:{health:100,charge:100}});
+      await page.locator(`[data-wrath=${name}]`).waitFor({state:'attached'});
+      const row=(report.catastrophes??={})[name]={};
+      for(let i=0;i<(['tsunami','boue','avalanche','nuee','dune','floraison','foudre','cristaux'].includes(name)?4:2);i++){await g.pause(name==='foudre'?250:500);await g.shot(`420-${name}-${i}`);row[i]=await page.locator('[data-wrath]').evaluate(n=>({...n.dataset,said:n.textContent}));}
+      row.draw=await page.evaluate(()=>window.__qa?.info?.()??null);
+      await g.context.close();
+    }
+  },
+  async catastrophetactile(){
+    const g=await open('catastrophetactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
+    await g.start({...home,sky:{biome:'ocean',sun:.3,cover:.2},wrath:{kind:'tsunami',sun:.45,t:6,distance:10},animals:[],third:true,hunt:{health:62}});
+    await page.locator('[data-wrath-alert]').waitFor({state:'attached'});await g.pause(600);await g.shot('430-tsunami-390');assert.deepEqual(await g.overlaps(),[]);await g.context.close();
+  },
   async evenementtactile(){
     const g=await open('evenementtactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(120000);
     await g.start({...home,sky:{biome:'desert',sun:.5,cover:.2},event:{kind:'herd',sun:.5,distance:22},animals:[],third:true,hunt:{health:62}});

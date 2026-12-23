@@ -8,3 +8,10 @@
 .impact b {display:inline-block}
 .tally {margin:0 0 18px;color:#b9cfd1}
 @media (max-width:700px) {.impact {top:33%}}
+.wrath.wrath.wrath {color:#ffb27a}
+.wrath.wrath.wrath[data-calm] {color:#b9c8ff}
+.wrath.wrath.wrath b {display:inline-block}
+.anger {top:21%;max-width:min(92vw,560px);flex-wrap:wrap;justify-content:center;gap:2px 12px;text-align:center}
+.anger[data-calm] {background:#0b1030d9;color:#d7deff}
+.anger[data-calm] strong {color:#b2c0ff}
+@media (max-width:700px) {.anger {top:27%}}
