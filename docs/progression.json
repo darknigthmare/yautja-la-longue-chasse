@@ -48,7 +48,7 @@
         {"titre": "Chasseurs des films : corps, masques, armures", "etat": "fait"},
         {"titre": "Arsenal D · masques et armures hors des films", "etat": "reste"},
         {"titre": "Missions situées : détresse, épave, sauvetage", "etat": "fait"},
-        {"titre": "Compagnon de chasse", "etat": "reste"},
+        {"titre": "Compagnon de chasse", "etat": "fait"},
         {"titre": "Événements de monde datés", "etat": "reste"},
         {"titre": "Retrait du masque", "etat": "reste"},
         {"titre": "Vol entre les mondes : visée, hyperespace, balayage", "etat": "fait"},

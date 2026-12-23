@@ -187,7 +187,7 @@ export function stepReins(old: Carry, i: {forward: number; right: number; sprint
 export const impetusOf = (mps: number) => Math.min(tuning.impetus.most, 1 + Math.max(0, mps - tuning.impetus.fromMps) * tuning.impetus.perMps);
 
 /** On its own beside the hunter. `goal`: where it has to be, and how close is close enough. */
-export function stepFollow(old: Carry, goal: ExoPoint, stop: number, start: number, terrain: ExoTerrain, s: MountStats, dt: number, ship?: ExoPoint | null): Carry {
+export function stepFollow(old: Carry, goal: ExoPoint, stop: number, start: number, terrain: ExoTerrain, s: Pick<MountStats, 'gallop' | 'slope'>, dt: number, ship?: ExoPoint | null): Carry {
   const c = {...old, at: old.at}, {distance, bearing} = rangeTo(c.at, goal, terrain.radius), going = c.pace > .1 ? distance > stop : distance > start;
   const to = !going ? 0 : clamp((distance - stop) * 1.1 + 1.6, 1.6, s.gallop * .92);
   if (distance > .5) c.heading = turnTo(c.heading, bearing, (going ? 3.2 : .7) * dt);
