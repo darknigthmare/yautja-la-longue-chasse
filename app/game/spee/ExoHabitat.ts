@@ -16,6 +16,7 @@ import {MonsterFx,stance} from './ExoMonsterFx';
 import {TitanView} from './ExoTitanView';
 import {MountView} from './ExoMountView';
 import {HoundView} from './ExoHoundView';
+import {ReserveView} from './ExoReserveView';
 import {LandmarkView} from './ExoLandmarkView';
 import {feet} from './exoLandmarks';
 import {identityOf} from './exoIdentity';
@@ -67,6 +68,7 @@ export class ExoHabitat{
   readonly hounds=new HoundView();
   readonly fx=new MonsterFx();
   readonly landmarks:LandmarkView;
+  readonly reserve:ReserveView;
   private ecology?:Ecology;
   private native='';
   private readonly pools:T.InstancedMesh[];
@@ -94,7 +96,7 @@ export class ExoHabitat{
     const leaf=floraMaterial('leaf',flora),solid=floraMaterial('solid',flora);
     this.boulder=pool(boulderGeometry(),700,false,solid);
     this.frond=pool(frondGeometry(),2600,false,leaf);
-    this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);this.landmarks=new LandmarkView(this.living);
+    this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);this.landmarks=new LandmarkView(this.living);this.reserve=new ReserveView(this.living);
     this.pools=[this.stone,this.glow,this.shadow,this.marks,this.boulder,this.frond];
     this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.hounds.root,this.fx.root);
     const m=this.shadow.material;
@@ -150,6 +152,8 @@ export class ExoHabitat{
         // In a city, only the gardens are planted.
         const town=terrain.cities.at(x,y,z);
         if(town){const q=cityLocal(town,position);if(Math.hypot(q.x,q.z)<town.radius+3&&!town.lots.some(l=>l.kind==='jardin'&&Math.max(Math.abs(q.x-l.x),Math.abs(q.z-l.z))<14))continue;}
+        // The works and the trodden ground of a reserve stay clear.
+        if(terrain.country){const q=terrain.country.local(x,y,z);if(q.far<terrain.country.reach&&(terrain.country.calm(q.x,q.z)>.45||terrain.country.near(q.x,q.z,2.4)))continue;}
         const p=chart.project(position,terrain.base(x,y,z));
         if(bare.some(c=>(c.x-p.x)**2+(c.z-p.z)**2<c.r**2))continue;
         const patch=Math.floor(spatialHash(Math.floor(x/26),Math.floor(y/26),Math.floor(z/26),7141)*1e6);
@@ -425,6 +429,7 @@ export class ExoHabitat{
     this.wilds.update(wild,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief'||hunted?.session.vision==='living'});
     this.cities?.people(wild?.city,this.living,{visibility:this.visibility,time,reach:this.lean?leanDetail:detail});
     this.landmarks.update(world,e,body,chart,this.visibility,this.lean);
+    this.reserve.update(body,chart,this.visibility,this.lean);
     this.titans.update(wild?.titans,{chart,visibility:this.visibility,radius:chart.terrain.radius,time,reach:this.lean?leanDetail:detail,relief:hunted?.session.vision==='relief',dust:tints[1]});
     this.mounts.draw(this.living,this.visibility,time,this.living.film?0xffd84a:undefined);
     if(this.herd)drawHerd(this.living,this.herd,{chart,visibility:this.visibility,time,warm:this.living.film?this.warm(this.cardOf('grazer'),0xffd84a):undefined,reach:this.lean?leanDetail:detail,fx:this.fx,dust:p=>this.fx.puff(p,.34),shade:(x,y,z,wide,long,yaw)=>this.part(this.shadow,0x08131d,x,y+.08,z,wide,1,long,-yaw)});

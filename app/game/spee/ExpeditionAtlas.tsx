@@ -3,6 +3,7 @@ import {useState,type ReactNode} from 'react';
 import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './earthRegister';
 import {FrontierRoutes} from './FrontierRoutes';
 import {FieldOrders,FieldWarnings} from './FieldOrders';
+import {RESERVE_ID} from './exoReserve';
 import {STAR_SYSTEMS,starLanding,starEntryCost,starInfo,starSystem,type StarSystem,type StarNode,type StarAction} from './starflight';
 import {stellarPositions} from './starCatalog';
 import {chartObject,identified,stationJob,surveyRange} from './galaxyRoutes';
@@ -16,6 +17,9 @@ import {AU} from './solar';
 import type {Expedition,Frame} from './Expedition';
 import base from './SpeeMode.module.css';
 import css from './ExpeditionAtlas.module.css';
+
+/** The reserves of the clans are on the chart, though no contract leads there. */
+const charted=[...STAR_SYSTEMS,starSystem(RESERVE_ID)!];
 
 type Props={f:Frame;game:Expedition};
 const degrees=(n:number)=>Math.round(n*180/Math.PI)+'°';
@@ -141,8 +145,8 @@ function Routes({game,f}:Props){
   return <div className={css.split}>
     <div className={css.list}>
       <FrontierRoutes selected={id} onSelect={choose} flight={log.interstellar} charts={log.charts}/>
-      <small>{STAR_SYSTEMS.length} systèmes répertoriés · {Object.keys(seen).length} relevés</small>
-      {STAR_SYSTEMS.map((s,i)=><button key={s.id} data-star-route={s.id} aria-pressed={s.id===system.id} onClick={()=>choose(s.id)}>
+      <small>{charted.length} systèmes répertoriés · {Object.keys(seen).length} relevés</small>
+      {charted.map((s,i)=><button key={s.id} data-star-route={s.id} aria-pressed={s.id===system.id} onClick={()=>choose(s.id)}>
         <b>{index(i+1)}</b>{s.name}<span>{s.bodies.filter(b=>seen[b.id]).length}/{s.bodies.length}</span>
       </button>)}
     </div>

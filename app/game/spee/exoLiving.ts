@@ -126,13 +126,29 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       vec2 hidePlane=hideFace.x>max(hideFace.y,hideFace.z)?hide.zy:hideFace.y>hideFace.z?hide.xz:hide.xy;
       float hideWide=hideNoise(hide*3.+7.),hideMid=hideNoise(hide*11.),hideFine=.5,hideCell=.55;
       vec2 hideAt=hidePlane*27.+2.6*vec2(hideMid,hideWide);
-      float hideBlur=length(fwidth(hideAt)),glowLine=0.;
+      float hideBlur=length(fwidth(hideAt)),glowLine=0.,glowEmber=0.;
       if(hideNear>0.){
         hideFine=hideNoise(hide*46.);
         if(kind<.5||kind>7.5)hideCell=mix(.55,hideScale(hideAt+.5*hideFine,hideBlur),hideNear);
       }
       hideThin=0.;hideGloss=.05;hideHeight=0.;
-      if(kind<.5||kind>5.5&&kind<6.5||kind>7.5){
+      if(kind>10.5){
+        // Volcanic glass: black, polished, with the heat still running in its fractures.
+        float seam=1.-smoothstep(.0,.02,abs(hideNoise(hide*vec3(1.7,.8,1.7)+3.)-.5)),fine=1.-smoothstep(.0,.03,abs(hideNoise(hide*2.3+hideWide)-.5));
+        coat*=(.7+.8*hideWide)*(.4+.6*up);glowEmber=(seam*(.4+.6*hideMid)+.35*fine*hideNear)*smoothstep(.95,.35,up)*vMark.w;hideHeight=(.02*hideWide-.01*seam)*hideNear;hideGloss=.38;
+      }else if(kind>9.5){
+        // Weathered metal: long stains under the edges, rust where the paint has gone, bright scratches.
+        float run=hideNoise(hide*vec3(5.,.7,5.)),worn=smoothstep(.46,.86,hideNoise(hide*1.1+3.)*.5+hideWide*.25+hideMid*.2+run*.12),nick=hideNear*smoothstep(.7,.85,hideNoise(hide*vec3(70.,5.,70.)));
+        coat*=(.62+.55*run+.18*hideFine*hideNear);coat=mix(coat,vec3(.24,.115,.055)*(.5+.9*hideMid),.7*worn);coat*=(.42+.58*up);
+        hideHeight=(.004*worn*hideFine+.0015*hideFine)*hideNear;hideGloss=.32*(1.-.85*worn)+.2*nick;
+      }else if(kind>8.5){
+        // Bare rock: beds, pits and cracks; lichen on what faces the sky.
+        float slab=hideNoise(hide*vec3(1.3,2.6,1.3)+5.),pit=smoothstep(.42,.12,hideNoise(hide*7.+2.)),crack=1.-smoothstep(.0,.05,abs(hideNoise(hide*vec3(1.9,1.3,1.9)+9.)-.5));
+        coat*=(.5+.5*slab+.42*hideMid+.3*(hideFine-.5)*hideNear)*(1.-.3*pit)*(1.-.5*crack*(.4+.6*hideNear))*(.4+.62*up);
+        float lichen=smoothstep(.55,.7,hideWide)*smoothstep(.35,.8,dot(normalize(vNormal),normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz))+.4);
+        coat=mix(coat,vTone.rgb*(.5+.6*hideFine),.4*lichen*step(.02,vTone.g-vTone.r));
+        hideHeight=(.022*slab+.014*hideMid+.004*hideFine-.012*crack-.008*pit)*hideNear;hideGloss=.02;
+      }else if(kind<.5||kind>5.5&&kind<6.5||kind>7.5){
         float drawn=hideMark(upright*vMark.y,hidePlane,hideWide,up);
         if(vMark.x>6.5&&kind<.5){glowLine=drawn*.5*(.6+.4*vWarn);coat*=1.-.4*drawn;}else coat=mix(coat,vTone.rgb,drawn*vMark.z);
         if(kind<.5&&vMark.w>.004&&vMark.w<.5)coat=hideScar(coat,floor(vMark.w*130.+.5),hideMid);
@@ -158,9 +174,9 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
         coat*=(.7+.4*hideWide)*(1.-.28*seen*(1.-weave))*(.45+.55*up);hideHeight=.0012*weave*seen;hideGloss=.02;
       }
       vec3 hideUp=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
-      if(kind>1.5&&kind<5.5)coat=mix(coat,looseTint*(.8+.25*hideFine),.75*loose*smoothstep(.25,.8,dot(normalize(vNormal),hideUp)));
-      diffuseColor.rgb=coat*(1.-.28*wet);hideGloss=hideGloss*(vTone.w>1.5?.4:1.)+.25*wet*step(kind,1.5);
-      totalEmissiveRadiance+=vColor.rgb*vLive.z*(.55+.45*vWarn)+vTone.rgb*glowLine;`)
+      if(kind>1.5&&kind<5.5||kind>8.5)coat=mix(coat,looseTint*(.8+.25*hideFine),.75*loose*smoothstep(.25,.8,dot(normalize(vNormal),hideUp)));
+      diffuseColor.rgb=coat*(1.-.28*wet);hideGloss=hideGloss*(vTone.w>1.5?.4:1.)+.25*wet*max(step(kind,1.5),step(8.5,kind));
+      totalEmissiveRadiance+=vColor.rgb*vLive.z*(.55+.45*vWarn)+vTone.rgb*glowLine+vec3(1.3,.36,.06)*glowEmber;`)
       .replace('#include <normal_fragment_maps>', `{
       if(kind>2.5&&kind<3.5)normal=normalize(vNormal);
       vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);

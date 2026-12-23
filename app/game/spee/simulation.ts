@@ -12,7 +12,7 @@ import { createWildlife, isHerdMemory, rememberHerd, type HerdMemory, inspectWil
 import { checked, skiffOnly, stops, stopCount, resolveSite, validReport } from './places';
 import { LAUNCH_SECONDS, bayPose, bayInstruction } from './launch';
 import { hangarBlocked, hangarFloor } from './Hangar';
-import { atClanTable, atWarDoor, clanPlace } from './clanDeck';
+import { atClanTable, atReserveDoor, atWarDoor, clanPlace } from './clanDeck';
 import { isFlagshipHullId, type FlagshipHullId } from '../systems/flagshipHulls';
 import { expeditionHull, selectedHullId } from './hull';
 import {validSolarCuts,type SolarCut} from './solarExcavation';
@@ -313,7 +313,7 @@ export function rescueBlock(s:SpeeState,m?:TerrainModel) {
 }
 export function message(s:SpeeState,m?:TerrainModel) {
   switch(s.phase) {
-    case 'hangar': if(clanPlace(s.player))return atClanTable(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Choisir une destination'):atWarDoor(s.player)?'Rejoindre le parti de guerre':clanPlace(s.player)!;
+    case 'hangar': if(clanPlace(s.player))return atClanTable(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Choisir une destination'):atWarDoor(s.player)?'Rejoindre le parti de guerre':atReserveDoor(s.player)?'Conseil de la réserve':clanPlace(s.player)!;
       return s.visited ? (distance(s.player,point(17))<2.1?'Déposer le rapport':'Rejoins la borne au fond du hangar')
       : distance(s.player,point(.7))<1.1?'Prendre les commandes':s.player.z<6&&Math.abs(s.player.x)<.84?'Avance jusqu’au siège':'Rejoins le vaisseau par la rampe';
     case 'space':return !s.space?.skiff?'Rejoindre le hangar':s.space.body?'Descendre vers '+BODY[s.space.body].name:'Descendre vers la Terre';
@@ -362,7 +362,7 @@ function enter(s:SpeeState,phase:Phase) {
 }
 export function canInteract(s:SpeeState,m?:TerrainModel) {
   switch(s.phase) {
-    case 'hangar':if(clanPlace(s.player))return atWarDoor(s.player)||!s.visited&&atClanTable(s.player);
+    case 'hangar':if(clanPlace(s.player))return atWarDoor(s.player)||atReserveDoor(s.player)||!s.visited&&atClanTable(s.player);
       return s.visited?distance(s.player,point(17))<2.1:distance(s.player,point(.7))<1.1;
     case 'release':return !!m&&!winchBlock(m,s.zone,s.insertion,'release');
     case 'flight':return !!m&&!m.landing(s.ship.x,s.ship.z);

@@ -9,6 +9,8 @@ import {MissionBearing,MissionLine,MissionPanel} from './MissionHud';
 import type {MissionReadout} from './exoMissionSession';
 import {HamletBearing,WildPanel} from './ExoWildHud';
 import {BannedPanel} from './ExoBannedHud';
+import {ReservePanel} from './ReserveHud';
+import type {ReserveReadout} from './exoReserveSession';
 import type {BannedReadout} from './exoBannedSession';
 import type {WildReadout} from './exoWildSession';
 import type {CampReadout} from './exoCampSession';
@@ -44,8 +46,8 @@ const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',lande
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
 type Fires={fire:()=>void;fireAnswer:(index:number)=>void;fireConfirm:()=>void;fireLeave:()=>void};
-type Props={wrath?:WrathReadout|null;event?:EventReadout|null;hound?:HoundReadout|null;climate?:ClimateReadout|null;mission?:MissionReadout|null;errand?:{act:()=>void;close:()=>void};banned?:BannedReadout|null;defy?:()=>void;wrist?:Wrist|null;gauntlet?:(kind?:TechKind|'page'|null)=>void;mount?:MountReadout|null;leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({event,wrath,hound,climate,mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap,mount:steed}:Props){
+type Props={reserve?:ReserveReadout|null;wrath?:WrathReadout|null;event?:EventReadout|null;hound?:HoundReadout|null;climate?:ClimateReadout|null;mission?:MissionReadout|null;errand?:{act:()=>void;close:()=>void};banned?:BannedReadout|null;defy?:()=>void;wrist?:Wrist|null;gauntlet?:(kind?:TechKind|'page'|null)=>void;mount?:MountReadout|null;leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({reserve,event,wrath,hound,climate,mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap,mount:steed}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -64,7 +66,7 @@ export function ExoHud({event,wrath,hound,climate,mission,errand,s,act,view,pad,
   const hunting=!!hunt&&onFoot&&!tunnel,town=wild?.city,reading=!!mission?.memory||!!ruins?.text||!!camp?.talk||!!town?.notice,facing=!!ruins?.stela&&onFoot&&!tunnel&&!hunt?.trophy,
     busy=reading||hunting&&(hunt.threats.length>0||!!hunt.sight||!!hunt.trophy||!!banned&&(banned.fights||banned.known))||hunting&&!!(wild?.snare||wild?.gather||wild?.held||wild?.titan?.near||wild?.titan?.ride||town?.inside||town?.level)||hunting&&!!(steed?.buck||steed?.wild?.near);
   // An errand in hand leaves one arrow on the glass.
-  const plain=!busy&&!(mission?.here&&mission.step!=='avenge'&&mission.step!=='report');
+  const plain=!busy&&!reserve&&!(mission?.here&&mission.step!=='avenge'&&mission.step!=='report');
   const gesture=onFoot&&!tunnel&&!reading&&!hunt?.trophy?mission?.act:null;
   const post=hunting&&!!town?.post&&!town.post.blocked&&!hunt.trophy&&!wild?.gather;
   const mount=hunting&&!!wild?.titan?.grab&&!boards&&!hunt.trophy&&!wild.gather&&!steed?.offer,saddled=!!(steed?.ride||steed?.buck),riding=!!wild?.titan?.ride||saddled;
@@ -116,6 +118,7 @@ export function ExoHud({event,wrath,hound,climate,mission,errand,s,act,view,pad,
     {hunting&&hunt.tech&&!camp?.talk&&!mission?.memory&&gauntlet&&<TechLine tech={hunt.tech} trail={hunt.trail}/>}
     {hunting&&hunt.tech&&!camp?.talk&&gauntlet&&wrist?.open&&<GauntletPanel tech={hunt.tech} wrist={wrist} press={gauntlet}/>}
     {wild&&hunting&&(!reading||town?.notice)&&hold&&<WildPanel wild={wild} hold={hold} consult={()=>consult?.()} quiet={!hunt.sight&&!hunt.threats.length}/>}
+    {reserve&&hunting&&hold&&!reading&&<ReservePanel r={reserve} hold={hold}/>}
     {banned&&hunting&&hold&&!reading&&<BannedPanel foe={banned} hold={hold} call={()=>defy?.()}/>}
     {steed&&hunting&&hold&&!reading&&<MountPanel mount={steed} hold={hold} quiet={!hunt.sight&&!hunt.threats.length}/>}
     {hound&&hunting&&hunter&&!reading&&!camp?.talk&&!mission?.memory&&<HoundPanel hound={hound} act={hunter}/>}

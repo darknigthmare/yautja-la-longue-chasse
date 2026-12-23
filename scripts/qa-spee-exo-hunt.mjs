@@ -237,6 +237,30 @@ const skies={
   survol:{sky:{biome:'ocean',sun:.5,cover:.55},altitude:6500,third:true},
 };
 // The clan ship aft of the hangar: the gate and the trophy room, then the bridge and its table, then the great hall.
+/** The hall, its council, then the open country itself: stand at a few places, meet the prey, take one, come back. */
+async function reserveHunt(id,name,views){
+  const g=await open('reserve-'+id),{page,key,pause}=g;page.setDefaultTimeout(90000);
+  const wait=s=>page.locator(s).first().waitFor({state:'attached'});
+  await page.evaluate(s=>window.speeAboard(s),{x:-19.4,z:129.8,yaw:2.52});await page.evaluate(()=>window.speeMount());
+  await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1200);
+  const purse=()=>page.evaluate(()=>localStorage.getItem('spee.exo.hunt')),before=await purse();
+  await page.getByText('Conseil de la réserve').first().waitFor();await key('e');await wait('[data-reserve="council"]');await pause(800);
+  await page.locator(`[data-reserve-world="${id}"]`).click();await page.locator('[data-reserve-prey="marek-toll"]').click();await page.locator('[data-reserve-prey="ilya-rhen"]').click();
+  await page.getByLabel('Avance laissée').selectOption('0');await g.shot('219-conseil-'+id);
+  await page.getByRole('button',{name:'Descendre sur '+name}).click();await wait('[data-prey="sere-voss"]');await pause(3000);await g.shot(views[0][0].slice(0,3)+'-arrivee-'+id);
+  for(const [label,at,look] of views){await page.evaluate(([a,l])=>window.speeReserve.stand(a[0],a[1],l),[at,look]);await pause(2600);await g.shot(label);}
+  // Meet each of them face to face, then take the first one alive.
+  const [n]=views[0][0].split('-'),near=async(who,far,side=0)=>page.evaluate(([i,d,side])=>window.speeReserve.meet(i,d,side),[who,far,side]);
+  await near(1,15.6);await wait('[data-prey="marek-toll"][data-mode="aim"]');await pause(500);await g.shot(n+'b-en-joue-'+id);
+  await near(0,2.1,1.5);await page.evaluate(()=>{const h=window.speeReserve.session.hunt,p=h.prey[0];p.stun=100;p.hp=12;p.mode='stunned';p.since=h.tick;p.until=h.tick+900;});
+  await wait('[data-reserve-take]');await pause(700);await g.shot(n+'c-a-terre-'+id);await page.keyboard.down('e');await wait('[data-prey="sere-voss"][data-mode="taken"]');await page.keyboard.up('e');await pause(900);await g.shot(n+'d-captive-'+id);
+  await page.evaluate(()=>{const h=window.speeReserve.session.hunt;for(const p of h.prey)if(p.mode!=='taken'){p.mode='gone';}});await wait('[data-reserve="extract"]');
+  await page.evaluate(()=>{const [x,z]=window.speeReserve.session.scene(window.speeReserve.log).country.world.ship;window.speeReserve.stand(x+9,z,[x,z]);});
+  await wait('[data-reserve="report"]');await pause(500);await g.shot(n+'e-compte-rendu-'+id);
+  const log=await page.evaluate(()=>JSON.parse(localStorage.getItem('yautja-spee-reserve-v1')));assert.equal(log.hunts.length,1);assert.deepEqual([log.hunts[0].captured,log.hunts[0].escaped,log.hunts[0].lost],[1,2,false]);
+  await page.getByRole('button',{name:'Revenir à la salle'}).click();await wait('[data-spee="hangar"]');await pause(900);
+  await g.shot(n+'f-salle-'+id);const honour=v=>v?JSON.parse(v).honor:0;assert.equal(honour(await purse()),honour(before));await g.context.close();
+}
 async function clanRooms(names){
   const visit=async (name,at,shots)=>{
     const g=await open('salles-'+name),{page}=g;page.setDefaultTimeout(40000);
@@ -782,6 +806,10 @@ const scenes={
     await g.context.close();
   },
   async salles(){await clanRooms(['porte','salle']);},
+  async reserve(){await reserveHunt('vharuun','Vharuun',[['220-racines',[-392,112],[-250,20]],['221-cercle',[380,300],[448,318]],['222-balise',[580,-150],[612,-178]],['223-gue',[60,150],[110,60]]]);},
+  async reserveavar(){await reserveHunt('avar-kesh','Avar’Kesh',[['225-couronnes',[-172,-228],[-60,-160]],['226-charnier',[190,215],[240,250]],['227-balise-avar',[525,-10],[560,-28]]]);},
+  async reservekhar(){await reserveHunt('khar-duun','Khar-Duun',[['228-monolithe',[-110,250],[-30,150]],['229-carriere',[420,-140],[480,-200]],['230-balise-khar',[570,410],[604,432]]]);},
+  async reserveiskhel(){await reserveHunt('iskhel','Iskhel',[['231-lac',[50,215],[90,120]],['232-forage',[570,85],[620,60]],['233-balise-iskhel',[380,-450],[410,-474]]]);},
   async siege(){
     const g=await open('siege'),{page,key,pause}=g;page.setDefaultTimeout(60000);
     const wait=s=>page.locator(s).first().waitFor({state:'attached'});

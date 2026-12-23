@@ -57,7 +57,7 @@ function siteIn(w: ExoWorld, x: number, y: number, z: number, ground: () => ExoT
     let pick = roll(4); const [kind] = kinds.find(([, share]) => (pick -= share) < 0) ?? kinds[0];
     const {size: [low, high], wide} = data.kinds[kind], size = low + (high - low) * roll(5) ** 1.5, reach = wide * size;
     // Out of the way of paved ground, of roofs, and of the round of a colossus.
-    if (!inStream(p, terrain, 5) && !terrain.builtOver(p, data.quietM + reach) && slope(p, terrain, reach) <= reach * 2 * data.slopeM && !ruinsNear(w, p, data.quietM + reach, terrain).length && !hamletsNear(w, p, data.quietM + reach, terrain).length &&
+    if (!inStream(p, terrain, 5) && !terrain.taken(p, data.quietM + reach) && slope(p, terrain, reach) <= reach * 2 * data.slopeM && !ruinsNear(w, p, data.quietM + reach, terrain).length && !hamletsNear(w, p, data.quietM + reach, terrain).length &&
       !titansNear(newTitanRegister(), w, p, 200, terrain, 0).some(t => t.distance < t.site.roam + data.titanM + reach)) {
       const heading = roll(6) * 2 * Math.PI - Math.PI, form = Math.floor(roll(7) * data.forms);
       const at = {...p, id, kind, form, heading, size, seed: roll(8), floor: 0};

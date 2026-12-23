@@ -1,0 +1,63 @@
+import * as T from 'three';
+import {alignFrame, type ExoChart} from './ExoGround';
+import {hex, identityOf} from './exoIdentity';
+import {reserveRoll, workPath, workWidth, type ReserveCountry, type ReserveWork} from './exoReserve';
+import {reserveBody, reserveHazard, reservePlant, reserveTrunk, type ReserveHues} from './exoReserveBodies';
+import type {LivingPools} from './ExoLife';
+import type {StarNode} from './starCatalog';
+import type {Visibility} from './Visibility';
+
+type Piece = {name: string; at: T.Vector3; turn: number; size: number; wide: number; reach: number; room: number; tone: number; lean?: boolean; sculpt: (detail: number) => T.BufferGeometry};
+const o = new T.Object3D(), frame = new T.Matrix4(), full = new T.Matrix4(), tint = new T.Color(), eye = new T.Vector3(), mid = new T.Vector3();
+const reach = [.34, .8];
+/** Everything that stands in a reserve, in the rigid frame of its country, sent to the pools of the living things. */
+export class ReserveView {
+  private country?: ReserveCountry;
+  private pieces: Piece[] = [];
+  private hue = '#000';
+  drawn = 0;
+  constructor(private readonly pools: LivingPools) {}
+  private settle(k: ReserveCountry, body: StarNode, chart: ExoChart) {
+    this.country = k; this.pieces = [];
+    const [soil, crest, , leaf, bloom] = identityOf(body).tones[1], w = k.world, h: ReserveHues = {rock: hex(crest), live: hex(leaf), soil: hex(soil), glow: hex(bloom), biome: w.biome}; this.hue = h.live;
+    const {terrain} = chart, r = terrain.radius, soilAt = (x: number, z: number) => { const s = Math.sqrt(r * r - x * x - z * z); return terrain.base(k.up.x * s + k.east.x * x - k.north.x * z, k.up.y * s + k.east.y * x - k.north.y * z, k.up.z * s + k.east.z * x - k.north.z * z) - (x * x + z * z) / (2 * r); };
+    const put = (p: Omit<Piece, 'at' | 'turn' | 'size' | 'room' | 'tone'> & Partial<Piece>, x: number, z: number, y = soilAt(x, z)) => this.pieces.push({turn: 0, size: 1, room: 2, tone: 1, at: new T.Vector3(x, y, z), ...p});
+    const trunk = (g: ReserveWork, i: number) => { const ratio = g.h! / g.r!, slim = [7.6, 9.5, 12, 15, 19].reduce((a, b) => Math.abs(b - ratio) < Math.abs(a - ratio) ? b : a), form = i % 3; put({name: 'arbre/' + form + slim, turn: (g.turn ?? i * 67) * Math.PI / 180, size: g.r!, wide: g.h! * .62, reach: g.h! * 2.6, room: 90, tone: .86 + .28 * ((i * .618) % 1), sculpt: d => reserveTrunk(form, slim, h, d)}, ...g.at!); };
+    w.works.forEach((g, i) => {
+      if (g.kind === 'trunk') return trunk(g, i);
+      if (g.at) { const wide = Math.max(g.h!, (g.w ?? g.r! * 2)) * .8; put({name: 'ouvrage/' + i, turn: -(g.turn ?? 0) * Math.PI / 180, wide, reach: 60 + wide * 5, sculpt: d => reserveBody(g, [], () => 0, h, d, i + 1)}, ...g.at); return; }
+      const path = workPath(g), x0 = path.map(p => p[0]), z0 = path.map(p => p[1]), x = (Math.min(...x0) + Math.max(...x0)) / 2, z = (Math.min(...z0) + Math.max(...z0)) / 2, y = soilAt(x, z), top = Math.max(...path.map(p => p[2])), wide = Math.hypot(Math.max(...x0) - x, Math.max(...z0) - z) + workWidth(g) + top * .6;
+      put({name: 'ouvrage/' + i, wide, reach: 60 + wide * 4, sculpt: d => reserveBody(g, path.map(p => [p[0] - x, p[1] - z, p[2]]), (u, v) => soilAt(x + u, z + v) - y, h, d, i + 1)}, x, z, y);
+    });
+    k.grove.forEach((g, i) => {
+      if (g.kind === 'trunk') return trunk(g, i + 40);
+      const form = i % 4, slim = g.h! / g.r! > 4.6 ? 5.4 : 3.8; put({name: g.kind + '/' + form + slim, turn: g.turn! * Math.PI / 180, size: g.r!, wide: g.h!, reach: 40 + g.h! * 5, room: 70, sculpt: d => reserveBody({...g, r: 1, h: slim}, [], () => 0, h, d, form + 60)}, ...g.at!);
+    });
+    w.hazards.forEach((g, i) => put({name: 'piege/' + i, wide: g.r + 1, reach: 110, sculpt: d => reserveHazard(g.kind, g.r, h, d)}, ...g.at));
+    // Growth follows water, paths and walls: it tells the way.
+    const roll = reserveRoll(r + 5);
+    for (const g of w.plants) for (let n = 0, tries = 0; n < g.count && tries < g.count * 9; tries++) {
+      let x = 0, z = 0, y: number | undefined;
+      if (g.near === 'high') { const walls = w.works.filter(q => q.path && !['palisade'].includes(q.kind) && workPath(q).some(p => p[2] > 4.5)), q = walls[Math.floor(roll() * walls.length)], path = workPath(q), i = Math.floor(roll() * (path.length - 1)), a = path[i], b = path[i + 1], t = roll(), L = Math.hypot(b[0] - a[0], b[1] - a[1]), s = (roll() > .5 ? 1 : -1) * workWidth(q) * .52; x = a[0] + (b[0] - a[0]) * t - (b[1] - a[1]) / L * s; z = a[1] + (b[1] - a[1]) * t + (b[0] - a[0]) / L * s; y = soilAt(x, z) + (a[2] + (b[2] - a[2]) * t) * .9; if (a[2] + (b[2] - a[2]) * t < 4) continue; }
+      else if (g.near === 'place') { const p = w.places[Math.floor(roll() * w.places.length)], a = roll() * 6.3, d = p.r * (.5 + .7 * roll()); x = p.at[0] + Math.sin(a) * d; z = p.at[1] + Math.cos(a) * d; }
+      else if (g.near === 'trail') { const t = k.trails[Math.floor(roll() * k.trails.length)].path, i = Math.floor(roll() * (t.length - 1)), u = roll(), L = Math.hypot(t[i + 1][0] - t[i][0], t[i + 1][1] - t[i][1]), s = (roll() > .5 ? 1 : -1) * (3.6 + 5 * roll()); x = t[i][0] + (t[i + 1][0] - t[i][0]) * u - (t[i + 1][1] - t[i][1]) / L * s; z = t[i][1] + (t[i + 1][1] - t[i][1]) * u + (t[i + 1][0] - t[i][0]) / L * s; }
+      else { const p = w.places[Math.floor(roll() * w.places.length)].at; x = p[0] + (roll() - .5) * 300; z = p[1] + (roll() - .5) * 300; if (Math.abs(k.stream(x, z)) < .8 || Math.abs(k.stream(x, z)) > 1.5) continue; }
+      if (g.near !== 'high' && (k.top(x, z) > 0 || g.near !== 'water' && Math.abs(k.stream(x, z)) < 1.4)) continue;
+      const form = n++ % 3; put({name: g.kind + '/' + form, turn: roll() * 6.3, size: .75 + .7 * roll(), wide: 3, reach: 26, room: 260, lean: true, sculpt: d => reservePlant(g.kind, form, h, d)}, x, z, y);
+    }
+  }
+  update(body: StarNode, chart: ExoChart, visibility: Visibility, lean: boolean) {
+    this.drawn = 0; const k = chart.terrain.country; if (!k) return;
+    if (this.country !== k) this.settle(k, body, chart);
+    alignFrame(k.point(0, 0), chart, frame);
+    eye.copy(visibility.camera.position);
+    if (eye.length() > 6000) return;
+    for (const p of this.pieces) {
+      mid.copy(p.at).applyMatrix4(frame); const far = mid.distanceTo(eye), wide = p.wide;
+      if (p.lean && far > (lean ? 46 : 95) || far > 2600 || far > p.reach * 14 || !visibility.sphereVisible(mid.x, mid.y + (p.lean ? 0 : wide * .5), mid.z, wide * 1.15)) continue;
+      const lod = Math.min(2, visibility.lod(p, far / (p.reach * (lean ? 1.1 : 2)), reach));
+      o.position.copy(p.at); o.rotation.set(0, p.turn, 0); o.scale.setScalar(p.size); o.updateMatrix(); full.multiplyMatrices(frame, o.matrix);
+      this.pools.thing('reserve/' + k.world.id + '/' + p.name, lod, p.room, p.sculpt, full, tint.setScalar(p.tone), this.hue, p.size, .5); this.drawn++;
+    }
+  }
+}

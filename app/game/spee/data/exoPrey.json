@@ -1,0 +1,24 @@
+{
+  "note": "Human prey of the reserves. hp, damage and the clocks are those of the 2D reserve (30 ticks per second there, seconds here). Speeds and ranges are its numbers over 10 and over 8, in metres.",
+  "prey": [
+    {"id": "sere-voss", "name": "Sere Voss", "role": "Éclaireuse armée", "text": "Elle casse ses traces dans l’eau et ne tire que pour ouvrir une sortie.", "hp": 70, "speed": 5.8, "damage": 5, "range": 37, "burst": 3, "look": "raider", "wit": 0.7},
+    {"id": "marek-toll", "name": "Marek Toll", "role": "Vétéran de milice", "text": "Il choisit un couvert, attend, puis tire par rafales courtes.", "hp": 85, "speed": 5.2, "damage": 6, "range": 40, "burst": 3, "look": "marine", "wit": 0.5},
+    {"id": "ilya-rhen", "name": "Ilya Rhen", "role": "Tireuse de précision", "text": "Elle tient les longues lignes. De près, elle recule.", "hp": 65, "speed": 4.8, "damage": 8, "range": 54, "burst": 1, "look": "sniper", "wit": 0.8},
+    {"id": "oren-kest", "name": "Oren Kest", "role": "Mercenaire de frontière", "text": "Il court bien, tire vite et mal, et file dès que la piste chauffe.", "hp": 75, "speed": 6.4, "damage": 5, "range": 35, "burst": 4, "look": "raider", "wit": 0.35}
+  ],
+  "most": 4,
+  "headStarts": [0, 15, 30, 60],
+  "doctrines": [
+    {"id": "clan", "name": "Clan", "text": "Capturer. Frapper une proie sonnée ou désarmée est une faute.", "faults": true},
+    {"id": "war", "name": "Guerre", "text": "Tuer ou capturer. Frapper une proie sonnée reste une faute.", "faults": true},
+    {"id": "rogue", "name": "Sans clan", "text": "Aucune règle, aucun jugement, aucune récompense du clan.", "faults": false}
+  ],
+  "stun": {"full": 100, "seconds": 15, "perDamage": 1.15, "shock": 100, "fade": 3, "downAt": 0.3},
+  "capture": {"rangeM": 2.4, "seconds": 1.5},
+  "windowS": 480, "boardS": 6, "extractM": 14, "extractS": 1.5,
+  "sight": {"farM": 58, "veiledM": 9, "stillM": 5, "halfArcDeg": 78, "hearM": 13, "memoryS": 7},
+  "aim": {"tellS": 1.05, "gapS": 0.16, "restS": 2.6, "lockS": 0.22, "mps": 260, "missM": 0.9, "wanderM": 1.3, "salvos": 2},
+  "move": {"walk": 0.42, "wade": 0.58, "holdS": [14, 34], "keepM": 20, "stepM": 0.55, "bodyM": 0.6},
+  "tracks": {"everyM": 4.2, "most": 60, "lastS": 260, "readM": 3.2},
+  "reward": {"captured": 2, "killed": 1, "charge": 30}
+}

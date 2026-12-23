@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 /** What the surface shader does with a point of the body. */
-export const COAT = {skin: 0, horn: 1, crest: 2, foliage: 3, blade: 4, bark: 5, shell: 6, cloth: 7, flesh: 8} as const;
+export const COAT = {skin: 0, horn: 1, crest: 2, foliage: 3, blade: 4, bark: 5, shell: 6, cloth: 7, flesh: 8, stone: 9, metal: 10, glass: 11} as const;
 /** How a point moves. Read by `LIVE_GLSL`, once per vertex, on the graphics card. */
 export const RIG = {still: 0, leg: 1, tail: 2, head: 3, jaw: 4, wing: 5, sway: 6, lobe: 7, arm: 8, wave: 9} as const;
 /** kind, phase, weight along the part (0 at its root), strength. `at` is its joint. */
@@ -142,6 +142,21 @@ export class Morph {
         const a = first + shift + 3 * i + j, b = a + 1, c = a + 3, d = a + 4;
         this.index.push(a, d, b, a, c, d);
       }
+    }
+    return this;
+  }
+  /** Hewn or welded block: six flat faces, so that its edges stay sharp. `turn` is in radians: x, y, z. */
+  box(centre: V, half: V, o: {paint: Paint; coat?: number; turn?: V; glow?: number; ao?: number; taper?: number}) {
+    if (this.far && Math.max(...half) < .12) return this;
+    const q = new T.Quaternion().setFromEuler(new T.Euler(...(o.turn ?? [0, 0, 0]), 'YXZ')), v = new T.Vector3();
+    for (const [axis, sign] of [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]]) {
+      const u = (axis + 1) % 3, w = (axis + 2) % 3, first = this.p.length / 3;
+      for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+        const d = [0, 0, 0]; d[axis] = sign; d[u] = a; d[w] = b; const k = d[1] > 0 ? o.taper ?? 1 : 1;
+        v.set(d[0] * half[0] * k, d[1] * half[1], d[2] * half[2] * k).applyQuaternion(q); v.x += centre[0]; v.y += centre[1]; v.z += centre[2];
+        this.put(v, typeof o.paint === 'function' ? o.paint((d[1] + 1) / 2, axis) : o.paint, (o.ao ?? .62) + (1 - (o.ao ?? .62)) * (d[1] + 1) / 2, o.coat ?? COAT.metal, o.glow ?? 0, undefined, 0);
+      }
+      this.index.push(...(sign > 0 ? [first, first + 1, first + 2, first, first + 2, first + 3] : [first, first + 2, first + 1, first, first + 3, first + 2]));
     }
     return this;
   }

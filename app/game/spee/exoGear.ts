@@ -51,7 +51,7 @@ function survey(w: ExoWorld, c: VeinCell, terrain: ExoTerrain, id: string): Vein
   if (Math.floor(onto.x / CELL) !== c.x || Math.floor(onto.y / CELL) !== c.y || Math.floor(onto.z / CELL) !== c.z) return null;
   const p = surfacePoint(onto);
   // Nothing is quarried among the stones of the builders.
-  if (ruinsNear(w, p, data.quietM, terrain).length || terrain.builtOver(p, 10)) return null;
+  if (ruinsNear(w, p, data.quietM, terrain).length || terrain.taken(p, 10)) return null;
   const share = Object.hasOwn(data.biomes, body.biome) ? data.biomes[body.biome as keyof typeof data.biomes] : data.biomes.other;
   let left = roll(4) * share.reduce((n, v) => n + v, 0);
   const index = share.findIndex(v => (left -= v) < 0);

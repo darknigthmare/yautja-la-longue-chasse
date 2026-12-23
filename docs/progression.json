@@ -67,7 +67,7 @@
         {"titre": "Autres salles du clan, capsule jouable et cockpits distincts", "etat": "reste"},
         {"titre": "Guerre de clan en 3D : siège", "etat": "fait"},
         {"titre": "Guerre de clan en 3D : autres théâtres et conquête", "etat": "reste"},
-        {"titre": "Réserve en 3D", "etat": "reste"},
+        {"titre": "Réserve en 3D, en monde ouvert", "etat": "fait"},
         {"titre": "Monde natal en 3D", "etat": "reste"}
       ]
     }

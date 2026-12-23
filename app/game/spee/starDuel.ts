@@ -1,4 +1,5 @@
 import data from './data/starDuel.json';
+import {RESERVE_ID} from './exoReserve';
 import {V, add, clamp, cross, dot, mul, norm, seedOf, starSystem, sub, unit} from './starCatalog';
 import {spatialHash} from './exoTerrain';
 import {WHOLE, type ShipTrim} from './starDamage';
@@ -51,6 +52,8 @@ export const holds = (d: StarDuel, who: 'foe' | 'pilot', kind: DuelSpecial) => d
 const roost = (kind: string) => kind !== 'station';
 /** Fixed by the catalogue: each system hides at least one, and never at a station. */
 export function banishedAt(system: string, body: string): Banished | null {
+  // The clans watch their reserves: no exile lives there.
+  if (system === RESERVE_ID) return null;
   const s = starSystem(system), places = s?.bodies.filter(b => roost(b.kind)) ?? [];
   const at = places.findIndex(b => b.id === body);
   if (at < 0) return null;

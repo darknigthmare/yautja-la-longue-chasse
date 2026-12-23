@@ -66,14 +66,25 @@ function digits(s: number, grip: boolean): Digit[] {
 const smooth = T.MathUtils.smoothstep, clamp = T.MathUtils.clamp, V = (p: XYZ) => new T.Vector3(...p);
 /** Bones in the order of the skeleton: trunk, then hip, knee, ankle, shoulder for the left side and for the right. */
 const BONES = ['scout', 'hip-1', 'knee-1', 'ankle-1', 'shoulder-1', 'hip1', 'knee1', 'ankle1', 'shoulder1'] as const;
-/** Where each bone stood when the clay was laid. */
-export function restFrames() {
+/** Where each bone stood when the clay was laid. `wide`: how far out the shoulders sit. */
+export function restFrames(wide = JOINT.shoulder[0]) {
   const out: T.Matrix4[] = [new T.Matrix4()];
   for (const s of [-1, 1]) {
     const hip = new T.Matrix4().makeRotationZ(s * STANCE).setPosition(s * JOINT.hip[0], JOINT.hip[1], 0), knee = hip.clone().multiply(new T.Matrix4().makeTranslation(0, JOINT.knee, 0)), ankle = knee.clone().multiply(new T.Matrix4().makeTranslation(0, JOINT.ankle, 0));
-    out.push(hip, knee, ankle, new T.Matrix4().makeRotationZ(s * SPREAD).setPosition(s * JOINT.shoulder[0], JOINT.shoulder[1], 0));
+    out.push(hip, knee, ankle, new T.Matrix4().makeRotationZ(s * SPREAD).setPosition(s * wide, JOINT.shoulder[1], 0));
   }
   return out;
+}
+/** Bones: the flesh of two neighbours shares a fold as wide as the joint. Returns the bone that owns each point. */
+export function weigh(whole: Sculpture, skin: T.BufferGeometry) {
+  const p = skin.getAttribute('position'), index = new Uint8Array(p.count * 4), weight = new Float32Array(p.count * 4), owner = new Uint8Array(p.count);
+  for (let i = 0; i < p.count; i++) {
+    whole.sample(p.getX(i), p.getY(i), p.getZ(i));
+    const near = [...whole.near].slice(0, 9).map((d, k) => [d, k] as const).sort((x, y) => x[0] - y[0]).slice(0, 3); let sum = 0; owner[i] = near[0][1];
+    near.forEach(([d, k], q) => { const w = Math.exp(-(((d - near[0][0]) / .02) ** 1.4)); index[i * 4 + q] = k; weight[i * 4 + q] = w; sum += w; });
+    for (let q = 0; q < 3; q++) weight[i * 4 + q] /= sum;
+  }
+  skin.setAttribute('skinIndex', new T.BufferAttribute(index, 4)); skin.setAttribute('skinWeight', new T.BufferAttribute(weight, 4)); return owner;
 }
 const same = new Map<string, Hide>();
 type Hide = {clay: Sculpture; skin: T.BufferGeometry; /** Each limb alone, in its own space: armour is laid on these. */ limb: Record<'trunk' | 'arm-1' | 'arm1' | 'thigh-1' | 'thigh1' | 'shin-1' | 'shin1' | 'foot-1' | 'foot1' | 'fore-1' | 'fore1', Sculpture>; hands: Record<'open-1' | 'open1' | 'grip-1' | 'grip1', T.BufferGeometry>};
@@ -98,14 +109,7 @@ export function hide(b: Build): Hide {
     limb[`arm${s}`] = new Sculpture().add(upperArm(b, s)); limb[`thigh${s}`] = new Sculpture().add(upperLeg(b, s)); limb[`shin${s}`] = new Sculpture().add(lowerLeg(b, s)); limb[`foot${s}`] = new Sculpture().add(foot(s)); limb[`fore${s}`] = new Sculpture().add(forearm(b, s));
   }
   const skin = whole.skin(.0145, new T.Box3(V([-.72, -.99, -.27]), V([.72, .9, .24])));
-  // Bones: the flesh of two neighbours shares a fold as wide as the joint.
-  const p = skin.getAttribute('position'), index = new Uint8Array(p.count * 4), weight = new Float32Array(p.count * 4), v = new T.Vector3(), back = frames.map(m => m.clone().invert()), owner = new Uint8Array(p.count);
-  for (let i = 0; i < p.count; i++) {
-    whole.sample(p.getX(i), p.getY(i), p.getZ(i));
-    const near = [...whole.near].slice(0, 9).map((d, k) => [d, k] as const).sort((x, y) => x[0] - y[0]).slice(0, 3); let sum = 0; owner[i] = near[0][1];
-    near.forEach(([d, k], q) => { const w = Math.exp(-(((d - near[0][0]) / .02) ** 1.4)); index[i * 4 + q] = k; weight[i * 4 + q] = w; sum += w; });
-    for (let q = 0; q < 3; q++) weight[i * 4 + q] /= sum;
-  }
+  const owner = weigh(whole, skin), v = new T.Vector3(), back = frames.map(m => m.clone().invert());
   let i = 0;
   paint(skin, (q, n) => {
     const k = owner[i++], s = k > 4 ? 1 : -1, part = k ? (k - 1) % 4 : -1, at = v.copy(q).applyMatrix4(back[k]).clone();
@@ -114,7 +118,6 @@ export function hide(b: Build): Hide {
     const mesh = part === 2 ? 0 : part === 1 ? 1 - smooth(-at.y, .02, .06) : part === 3 ? smooth(-at.y, .06, .1) * (1 - smooth(-at.y, .3, .34)) : part === 0 ? 1 : 1 - smooth(q.y, .66, .7);
     return {tone: clamp(.5 + .62 * out + high, 0, 1), mesh, limb: at.setY(at.y + (part < 0 ? 3 : part))};
   });
-  skin.setAttribute('skinIndex', new T.BufferAttribute(index, 4)); skin.setAttribute('skinWeight', new T.BufferAttribute(weight, 4));
   const hands = {} as Hide['hands'];
   for (const s of [-1, 1] as const) for (const pose of ['open', 'grip'] as const) {
     const clay = new Sculpture().add(forearm(b, s));
@@ -187,11 +190,11 @@ export function skinMaterial(look: SkinLook) {
 }
 
 /** The joints alone: hips, knees, ankles and shoulders of both sides, under the trunk. */
-export function joints(root: T.Group): T.Bone[] {
+export function joints(root: T.Group, wide = JOINT.shoulder[0]): T.Bone[] {
   const bones = BONES.map((n, i) => { const o = i ? new T.Bone() : (root as unknown as T.Bone); o.name = n; return o; });
   for (const s of [-1, 1]) {
     const o = s < 0 ? 0 : 4, [hip, knee, ankle, shoulder] = bones.slice(1 + o, 5 + o);
-    hip.position.set(s * JOINT.hip[0], 0, 0); knee.position.y = JOINT.knee; ankle.position.y = JOINT.ankle; shoulder.position.set(s * JOINT.shoulder[0], JOINT.shoulder[1], 0);
+    hip.position.set(s * JOINT.hip[0], 0, 0); knee.position.y = JOINT.knee; ankle.position.y = JOINT.ankle; shoulder.position.set(s * wide, JOINT.shoulder[1], 0);
     hip.add(knee); knee.add(ankle); root.add(hip, shoulder);
   }
   return bones;

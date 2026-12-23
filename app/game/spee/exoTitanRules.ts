@@ -43,7 +43,7 @@ function siteIn(w: ExoWorld, x: number, y: number, z: number, terrain: ExoTerrai
   if (found) {
     const {p, roll} = found, l = kinds[Math.floor(roll(4) * kinds.length)], flies = l.gait === 'fly', size = l.size * (.9 + .22 * roll(5)) * (identityOf(body!).titan?.scale ?? 1), roam = l.gait === 'still' ? 0 : place.roamM[0] + (place.roamM[1] - place.roamM[0]) * roll(6);
     // What walks keeps clear of old stones, of roofs and of cliffs.
-    if (!terrain.builtOver(p, place.quietM + roam) && (flies || !ruinsNear(w, p, place.quietM + roam, terrain).length && !hamletsNear(w, p, place.quietM + roam, terrain).length && slope(p, terrain, place.slopeReachM) <= place.slopeM))
+    if (!terrain.taken(p, place.quietM + roam) && (flies || !ruinsNear(w, p, place.quietM + roam, terrain).length && !hamletsNear(w, p, place.quietM + roam, terrain).length && slope(p, terrain, place.slopeReachM) <= place.slopeM))
       site = {...p, id, lineage: l.id, size, seed: roll(7), roam, aloft: flies ? 34 + 34 * roll(8) : 0};
   }
   memory.set(id, site);

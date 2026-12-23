@@ -67,7 +67,7 @@ function siteIn(w: ExoWorld, x: number, y: number, z: number, terrain: ExoTerrai
   let site: SteedSite | null = null;
   if (found) {
     const {p, roll} = found;
-    if (!terrain.builtOver(p, wild.quietM) && !inStream(p, terrain, 3) && slope(p, terrain, 9) <= wild.slopeM && !ruinsNear(w, p, wild.quietM, terrain).length && !hamletsNear(w, p, wild.quietM, terrain).length) site = {lat: p.lat, lon: p.lon, id, seed: roll(5)};
+    if (!terrain.taken(p, wild.quietM) && !inStream(p, terrain, 3) && slope(p, terrain, 9) <= wild.slopeM && !ruinsNear(w, p, wild.quietM, terrain).length && !hamletsNear(w, p, wild.quietM, terrain).length) site = {lat: p.lat, lon: p.lon, id, seed: roll(5)};
   }
   memory.set(id, site);
   return site;

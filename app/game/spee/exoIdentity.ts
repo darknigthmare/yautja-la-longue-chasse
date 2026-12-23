@@ -1,5 +1,6 @@
 import data from './data/exoIdentity.json';
 import {spatialHash} from './exoRelief';
+import {countryOf} from './exoReserve';
 import {STAR_SYSTEMS, clamp, seedOf, starSystem, type StarNode} from './starCatalog';
 
 /** What makes a world unlike any other: one signature, its own colours, three provinces. All of it is
@@ -57,10 +58,11 @@ export function identityOf(body: Pick<StarNode, 'id' | 'biome'>): Identity {
   if (seen) return seen;
   given ??= assign();
   const list = fits(body.biome), first = given.get(body.id), key = first && list.includes(first) ? first : list[Math.floor(roll(body.id, 'alone') * list.length)];
-  const s = signatures[key], own = s.palettes[Math.floor(roll(body.id, 'palette') * s.palettes.length)].map(c => parseInt(c.slice(1), 16));
-  const {hue, light} = data.province, turn = (roll(body.id, 'turn') - .5) * .07, side = roll(body.id, 'side') < .5 ? -1 : 1;
+  const laid = countryOf(body.id)?.world, s = signatures[(laid?.signature as SignatureKey) ?? key], own = (laid ? laid.palette : s.palettes[Math.floor(roll(body.id, 'palette') * s.palettes.length)]).map(c => parseInt(c.slice(1), 16));
+  // A country drawn by hand keeps its own hue; only the light changes from one province to the next.
+  const {hue, light} = data.province, turn = laid ? 0 : (roll(body.id, 'turn') - .5) * .07, side = roll(body.id, 'side') < .5 ? -1 : 1;
   const made: Identity = {...s, key, seed: seedOf('spee-identity-v1/' + body.id),
-    tones: [-1, 0, 1].map(p => own.map((c, i) => shade(c, turn + p * side * hue * (i === 2 ? .35 : i > 2 ? 1.5 : 1), p * light * (i < 2 ? 1 : .3))) as Tones) as Identity['tones']};
+    tones: [-1, 0, 1].map(p => own.map((c, i) => shade(c, turn + p * side * (laid ? hue * .2 : hue) * (i === 2 ? .35 : i > 2 ? 1.5 : 1), p * light * (i < 2 ? 1 : .3))) as Tones) as Identity['tones']};
   known.set(tag, made);
   return made;
 }
