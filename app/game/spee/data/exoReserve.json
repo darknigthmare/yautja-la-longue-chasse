@@ -88,7 +88,7 @@
     },
     {
       "id": "avar-kesh", "body": "reserve-avar-kesh", "name": "Avar’Kesh", "biome": "jungle", "signature": "cathedrale", "accent": "#9fb98a",
-      "palette": ["#1f2a24", "#54694e", "#8fa9b8", "#2a5a3c", "#e8a04a"],
+      "palette": ["#1f2a24", "#54694e", "#76896a", "#2a5a3c", "#e8a04a"],
       "summary": "Une réserve verticale : perchoirs reliés par les ramures, grands sous-bois pour les bêtes de selle, et le nid ancien au bout de toutes les pistes.",
       "temperatureK": 296, "radius": 6100000, "spin": 6100, "lat": 21.8, "lon": 132.2, "level": 163, "reach": 960, "blend": 520, "rough": 0.7,
       "land": [
