@@ -166,7 +166,7 @@ export class World {
     actor.visible=true;
     actor.position.copy(s.player);
     actor.rotation.y=-s.yaw;
-    animateHunter(actor,s.time,moving,s.cloak);
+    animateHunter(actor,s.time,moving,s.cloak,4.4);
     return actor;
   }
 

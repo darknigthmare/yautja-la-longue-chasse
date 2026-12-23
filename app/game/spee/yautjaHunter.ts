@@ -5,11 +5,13 @@ import {dress} from './yautjaArmour';
 import {Forge, gearMaterial, type Joint} from './yautjaForge';
 import {cover, gape, headOf, type Head} from './yautjaHead';
 import {castMask} from './yautjaMasks';
+import {Veil, yields} from './yautjaVeil';
 import {FIRST_HUNTER, HUNTERS, hunterLook, KIN, type HunterLook} from './yautjaRoster';
 
 export {FIRST_HUNTER, HUNTERS, hunterLook, KIN, type HunterLook};
 
-type Live = {head: Head; flaps: T.Object3D[]; legs: T.Object3D[]; cape?: T.Object3D; neck: T.Object3D; hinge: T.Object3D; last: number; gait: number; open: number; roar: number; masked: boolean; /** 0 on the face, 1 at the belt. */ off: number};
+export type Mood = 'calm' | 'alert';
+type Live = {head: Head; flaps: T.Object3D[]; legs: T.Object3D[]; cape?: T.Object3D; neck: T.Object3D; hinge: T.Object3D; last: number; gait: number; open: number; roar: number; roarFor: number; roarOpen: number; mood: Mood; tense: number; blink: number; stare: T.Group; flare: number; masked: boolean; /** 0 on the face, 1 at the belt. */ off: number};
 const gears = new Map<string, Map<Joint, T.BufferGeometry>>(), FLAP = {'flap-1': [0, .05, -.135], flap1: [0, .05, .135], cape: [0, .69, .1]} as const;
 /** The plates of one hunter, made once. */
 function gearOf(look: HunterLook) {
@@ -29,6 +31,15 @@ export function yautja(id?: string): T.Group {
   const neck = new T.Group(), hinge = new T.Group(); neck.name = 'planet-neck'; hinge.name = 'planet-visor'; neck.position.y = .831; trunk.add(neck, hinge);
   group.userData.bones = bones; become(group, id); return group;
 }
+/** The eyes that catch fire for an instant: a slanted slit, then a halo. They shine through the veil. */
+function stareOf(color: string) {
+  const g = new T.Group(), halo = () => new T.ShaderMaterial({uniforms: {tint: {value: new T.Color(color)}, power: {value: 0}}, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+    vertexShader: 'varying vec2 at;void main(){at=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'varying vec2 at;uniform vec3 tint;uniform float power;void main(){float r=length(at),slit=exp(-pow(length(at*vec2(2.6,8.)),2.)),h=pow(max(0.,1.-r),2.6);gl_FragColor=vec4(mix(tint,vec3(1.,.97,.82),slit)*(slit*1.7+h*.55)*power,1.);}'}), m = halo();
+  g.name = 'stare'; g.visible = false;
+  for (const s of [-1, 1]) { const q = new T.Mesh(new T.PlaneGeometry(.15, .15), m); q.position.set(s * .047, .112, -.172); q.rotation.set(0, Math.PI + s * .22, s * .3, 'YXZ'); q.renderOrder = 8; q.userData.bare = true; g.add(q); }
+  return g;
+}
 const own = (o: T.Object3D) => { o.userData.own = true; return o; };
 /** Another hunter on the same joints: what hangs from them, weapons and instruments, stays. False when nothing changes. */
 export function become(group: T.Group, id?: string): boolean {
@@ -44,8 +55,11 @@ export function become(group: T.Group, id?: string): boolean {
     for (const pose of ['open', 'grip'] as const) { const hand = new T.Group(); hand.name = 'hand-' + pose; hand.visible = pose === 'open'; put(hand, h.hands[`${pose}${s}`], skin, 'hide'); put(hand, nailsOf(s, pose), claw, 'claw'); node('elbow' + s).add(own(hand)); }
     put(node('ankle' + s), nailsOf(s, 'foot'), claw, 'claw');
   }
-  const neck = node('planet-neck'), hinge = node('planet-visor'), head = headOf(look, skin, horn); neck.add(own(head.root));
-  const before = liveOf(group), live: Live = {head, neck, hinge, flaps: [], legs: [node('hip-1'), node('hip1')], last: before?.last ?? 0, gait: 0, open: 0, roar: -1, masked: false, off: before?.off ?? 0};
+  const neck = node('planet-neck'), hinge = node('planet-visor'), head = headOf(look, skin, horn), stare = stareOf(look.stare ?? '#ffc23a'); neck.add(own(head.root), own(stare));
+  // Locks and eyes have their own: the whole head goes with the front.
+  const cut = new Set<T.Material>([skin, gear, horn, claw]); head.root.traverse(o => { if (o instanceof T.Mesh && o.material instanceof T.MeshStandardMaterial) cut.add(o.material); });
+  for (const m of cut) yields(m, veilOf(group).uniforms);
+  const before = liveOf(group), live: Live = {head, neck, hinge, flaps: [], legs: [node('hip-1'), node('hip1')], last: before?.last ?? 0, gait: 0, open: 0, roar: -1, roarFor: 1.7, roarOpen: 1, mood: 'calm', tense: 0, blink: 0, stare, flare: 0, masked: false, off: before?.off ?? 0};
   for (const [joint, g] of gearOf(look)) {
     if (joint === 'mask') { put(hinge, g, gear, 'planet-faceplate'); continue; }
     if (joint === 'cape' || joint === 'flap-1' || joint === 'flap1') { const pivot = new T.Group(); pivot.name = joint; pivot.position.fromArray(FLAP[joint]); trunk.add(own(pivot)); put(pivot, g, gear, 'gear'); if (joint === 'cape') live.cape = pivot; else live.flaps.push(pivot); continue; }
@@ -78,7 +92,13 @@ function place({hinge, neck, off}: Live) {
 }
 /** Closes a hand on a shaft, or opens it. */
 export function hold(group: T.Object3D, s: -1 | 1, closed: boolean) { const e = group.getObjectByName('elbow' + s) ?? group.getObjectByName('hunt-arm' + s); for (const c of e?.children ?? []) if (c.name.startsWith('hand-')) c.visible = (c.name === 'hand-grip') === closed; }
-export const roar = (group: T.Object3D) => { const live = liveOf(group); if (live) live.roar = 0; };
+/** A cry of so many seconds, the mandibles open to `open`. */
+export const roar = (group: T.Object3D, seconds = 1.7, open = 1) => { const live = liveOf(group); if (live) { live.roar = 0; live.roarFor = seconds; live.roarOpen = open; } };
+export const moodOf = (group: T.Object3D, mood: Mood) => { const live = liveOf(group); if (live) live.mood = mood; };
+/** The eyes light up, then die down by themselves. */
+export const glare = (group: T.Object3D, power = 1) => { const live = liveOf(group); if (live) live.flare = Math.max(live.flare, power); };
+/** One veil for each body, made when it first needs it. */
+export const veilOf = (group: T.Object3D): Veil => group.userData.veil ??= new Veil(group);
 
 /** All that moves by itself: locks, loincloth and cape that lag behind, mandibles that click, the mask that follows the head.
  * Called before a new pose is laid down, it reads the legs as they were last drawn. */
@@ -90,9 +110,17 @@ export function stir(group: T.Object3D, time: number, moving: boolean) {
   for (const f of live.flaps) f.rotation.x = f.name === 'flap-1' ? max(0, a, b) * .82 + .03 * live.gait : min(0, a, b) * .75;
   if (live.cape) live.cape.rotation.set(-.1 * live.gait - .02 * breath + min(0, a, b) * .22, 0, .02 * sin(time * 1.1));
   live.head.locks.forEach((l, i) => l.rotation.set(-.06 * live.gait + .012 * breath + .05 * live.gait * sin(time * 20 + i), 0, .018 * sin(time * 1.3 + i * 2) + .035 * live.gait * sin(time * 10 + i)));
-  if (live.roar >= 0) { live.roar += dt; if (live.roar > 1.7) live.roar = -1; }
-  const cry = live.roar < 0 ? 0 : T.MathUtils.smoothstep(live.roar, 0, .22) * (1 - T.MathUtils.smoothstep(live.roar, 1.2, 1.7));
+  if (live.roar >= 0) { live.roar += dt; if (live.roar > live.roarFor) live.roar = -1; }
+  const cry = live.roar < 0 ? 0 : T.MathUtils.smoothstep(live.roar, 0, .22) * (1 - T.MathUtils.smoothstep(live.roar, live.roarFor - .5, live.roarFor)) * live.roarOpen;
   // A click now and then, never on a beat.
   const click = max(0, sin(time * .73) + sin(time * 1.31) - 1.55) * 1.4;
-  live.open = max(cry, click * .4); gape(live.head, live.open + .03 * breath, sin(time * 41) * (cry + click));
+  // On its guard the face tightens: the tusks half open, and they quiver.
+  live.tense = T.MathUtils.damp(live.tense, Number(live.mood === 'alert'), 5, dt);
+  live.open = max(cry, click * .4, .26 * live.tense); gape(live.head, live.open + .03 * breath, sin(time * 41) * (cry + click) + .35 * live.tense * sin(time * 23));
+  // The gaze never closes on a prey. At peace the lids fall now and then.
+  live.blink = max(0, live.blink - dt); if (!live.blink && !live.tense && cry < .1 && sin(time * .9) + sin(time * 2.3) > 1.93) live.blink = .16;
+  const eyes = live.head.eyes, shut = live.blink ? sin(Math.PI * (1 - live.blink / .16)) : 0; eyes.scale.y = 1 - .92 * shut; eyes.position.y = .111 * .92 * shut;
+  // Behind the lenses of a mask, or in the eyes themselves.
+  live.flare = max(0, live.flare - dt * 1.35); const lit = min(1, live.flare * 1.6) * (.86 + .14 * sin(time * 37)), {stare} = live; stare.visible = lit > .01;
+  if (stare.visible) { ((stare.children[0] as T.Mesh).material as T.ShaderMaterial).uniforms.power.value = lit; stare.position.z = live.masked ? 0 : .052; }
 }

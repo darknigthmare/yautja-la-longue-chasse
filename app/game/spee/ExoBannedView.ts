@@ -120,7 +120,7 @@ export class ExoBannedView {
     this.gait += dt * clamp(s.pace / 4.4, .5, 1.7);
     // Their own mask reads the same veil: only the sight of currents undoes it.
     const veiled = s.veiled && v.vision !== 'current';
-    animateHunter(body, moving || running ? this.gait : v.time, moving, veiled); stand(body);
+    animateHunter(body, moving || running ? this.gait : v.time, moving, veiled, s.pace); stand(body);
     const goal = wanted(s), quick = s.mode === 'strike' ? 34 : s.mode === 'reel' ? 20 : 11, k = 1 - Math.exp(-dt * quick);
     for (const key of Object.keys(REST) as (keyof Pose)[]) this.now[key] = lerp(this.now[key], goal[key], k);
     if (!moving) bend(trunk, this.now, running ? Math.sin(this.gait * 9) * .22 : 0, v.time);

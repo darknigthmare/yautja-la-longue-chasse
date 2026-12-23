@@ -90,7 +90,7 @@ export function headShapes(crown: Crown, jaws: Jaws) {
   const one = (l: T.BufferGeometry[]) => mergeGeometries(l.map(g => g.index ? g.toNonIndexed() : g).map(g => { g.deleteAttribute('uv'); return g; }))!, made = {clay, skin, under, teeth: one(teeth), spines: one(spines), arms}; known.set(id, made); return made;
 }
 
-export type Head = {root: T.Group; jaws: {group: T.Group; axis: T.Vector3; high: boolean}[]; locks: T.Group[]; clay: Sculpture; /** What a mask hides, and what is left under it. */ bare: T.Group; under: T.Mesh};
+export type Head = {root: T.Group; jaws: {group: T.Group; axis: T.Vector3; high: boolean}[]; locks: T.Group[]; clay: Sculpture; /** What a mask hides, and what is left under it. */ bare: T.Group; under: T.Mesh; eyes: T.Mesh};
 /** One head with everything that moves on it. */
 export function headOf(o: {crown: Crown; jaws: Jaws; locks: LockLook; eyes: string; /** One tusk was broken. */ chipped?: boolean}, hide: T.Material, bone: T.Material): Head {
   const h = headShapes(o.crown, o.jaws), root = new T.Group(), jaws: Head['jaws'] = []; root.name = 'face';
@@ -99,7 +99,7 @@ export function headOf(o: {crown: Crown; jaws: Jaws; locks: LockLook; eyes: stri
   const balls: T.BufferGeometry[] = [], iris = new T.Color(o.eyes), black = new T.Color(0x050303);
   for (const s of [-1, 1]) { const c = V(s * .042, .111, -.111), look = V(s * .22, -.05, -1).normalize(), g = new T.SphereGeometry(.0118, 14, 10), p = g.getAttribute('position'), a = new Float32Array(p.count * 3), v = V(0, 0, 0); for (let i = 0; i < p.count; i++) { const k = v.fromBufferAttribute(p, i).normalize().dot(look); (k > .965 ? black : k > .78 ? iris : new T.Color(0x120a08)).toArray(a, i * 3); } g.setAttribute('color', new T.BufferAttribute(a, 3)); g.deleteAttribute('uv'); balls.push(g.translate(c.x, c.y, c.z)); }
   const eyes = new T.Mesh(mergeGeometries(balls)!, new T.MeshStandardMaterial({vertexColors: true, roughness: .12, emissive: iris, emissiveIntensity: .16})); eyes.name = 'eyes'; bare.add(eyes);
-  return {root, jaws, locks: locksOf(o.locks, h.clay, root), clay: h.clay, bare, under};
+  return {root, jaws, locks: locksOf(o.locks, h.clay, root), clay: h.clay, bare, under, eyes};
 }
 
 /** Three curtains of locks, left, back and right, each free to lag behind the head. */

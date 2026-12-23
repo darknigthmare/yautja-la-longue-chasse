@@ -50,6 +50,7 @@ import {campTuning} from './exoCamp';
 import {ExoGearSession,type GearAction} from './exoGearSession';
 import {ArsenalSession,type ArmSlot} from './exoArsenal';
 import {HunterSession} from './exoHunter';
+import {hunterLook} from './yautjaRoster';
 import {PAGE,TECHS,techTuning,type TechKind} from './exoTech';
 import type {ExoHuntEvent} from './exoHunt';
 import {rangeTo} from './exoTerrain';
@@ -337,6 +338,13 @@ export class Expedition {
       if(this.titans.aloft||this.mounts.aloft||this.leaps.busy||this.camps.talking)return;
       if(!this.rites.cycle(log,this.hunting.hunt))this.hunting.tell('Aucun corps à vos pieds',false);
       this.sound.toggled(!!this.rites.pick);this.refresh();return;
+    }
+    if(action==='face'||action==='posture'||action==='posture:next'){
+      if(this.titans.aloft||this.mounts.aloft||this.leaps.busy||this.camps.talking||this.rites.busy)return;
+      if(action!=='face')this.hunting.posture(action==='posture:next');
+      else if(hunterLook(this.hunters.id).mask)this.hunting.toggleMask();
+      else this.hunting.tell('Ce chasseur va à visage nu',false);
+      this.refresh();return;
     }
     if(action==='again'){if(this.wrist.last)this.hunter(`tech:${this.wrist.last}`);else this.hunter('gauntlet');return;}
     if(action==='tech:destruct')this.hunting.crowd=this.wild.scene(log,missionJD(this.state)).hamlets.some(h=>rangeTo(log.exo!,h.site,exoHuntBody(exoWorldOf(log)!)!.radius).distance<techTuning.destruct.reachM+40)||this.cities.lived(log,techTuning.destruct.reachM);
@@ -1664,7 +1672,7 @@ export class Expedition {
             if(from&&s.space?.exo){this.camps.hold(s.space,from,missionJD(s));this.wild.hold(s.space,from);this.titans.hold(s.space,from);this.mounts.hold(s.space,from);this.hounds.hold(s.space,from);this.missions.hold(s.space,from);const world=exoWorldOf(s.space);if(world&&s.space.exo.onFoot&&!s.space.exo.underground)holdLandmarks(world,s.space.exo,from);}
             if(flown&&(flown.lat!==s.space!.exo!.lat||flown.lon!==s.space!.exo!.lon))this.leaps.halt();
             if(s.space){this.duelStep(s.space,1/60);this.findStep(s.space,1/60);}
-            this.hunting.rites=this.rites;this.hunting.gear=this.gear.effects;this.hunting.kit=this.arsenal.kit;
+            this.hunting.waterproof=hunterLook(this.hunters.id).veil==='ember';this.hunting.rites=this.rites;this.hunting.gear=this.gear.effects;this.hunting.kit=this.arsenal.kit;
             if(wild&&s.space?.exo){
               for(const foe of [this.wild,this.titans,this.cities,this.banned,this.mounts,this.reserve])this.hunting.suffer(foe.takeHarm());
               const {range}=this.hunting.kit.ranged,log=s.space;

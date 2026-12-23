@@ -2,7 +2,9 @@ import {swingTicks} from './exoHunt';
 import * as T from 'three';
 import tuning from './data/exoHuntTuning.json';
 import {animateHunter} from './models';
-import {hold as close} from './yautjaHunter';
+import {hold as close, veilOf} from './yautjaHunter';
+import {hunterLook} from './yautjaRoster';
+import {Reveal, Veil} from './yautjaVeil';
 import {decoyCase} from './ExoGadgetView';
 import {weaponModel, wristModel} from './ExoArsenalModels';
 import {armProfile, kitOf, newLoadout, type ArmsKit, type SwingStyle} from './exoArsenal';
@@ -100,6 +102,10 @@ type Spark = {p: T.Vector3; v: T.Vector3; life: number; span: number; size: numb
 export class ExoCombatView {
   readonly root = new T.Group();
   private readonly rig = new T.Group();
+  /** The veil over the arms seen from inside, and what shows through on a weapon that leaves the hand. */
+  private readonly cloth = new Veil(this.rig, new T.Vector3(0, -.2, -.35), .9);
+  private readonly reveal = new Reveal();
+  private veiledAt = 0;
   private readonly right = new T.Group();
   private readonly left = new T.Group();
   private kit: ArmsKit = kitOf(newLoadout());
@@ -249,13 +255,16 @@ export class ExoCombatView {
   }
 
   private contacts(scene: HuntScene, places: ReadonlyMap<string, T.Vector3>, away: T.Vector3, hand: T.Vector3, spear?: T.Vector3) {
+    const unseen = scene.events.some(e => e.type === 'cloak' && !e.on);
     for (const event of scene.events) {
       if (event.type === 'bleeding') { const at = places.get(event.id); if (at) this.burst(at.clone().setY(at.y + .8), 12, 0x7c0f1c, 2.2, .06); }
-      if (event.type === 'throw') { const down = scene.session.hunt.spear && spear; this.cast = {from: hand.clone(), to: (down || away).clone(), age: 0, hit: false}; this.leap = 1; }
+      if (event.type === 'throw') { const down = scene.session.hunt.spear && spear; this.cast = {from: hand.clone(), to: (down || away).clone(), age: 0, hit: false}; this.leap = 1;
+        // Seen whole halfway to the mark.
+        if (unseen) this.reveal.start(this.flown.model, Math.max(.14, this.cast.from.distanceTo(this.cast.to) / 46 * .55)); }
       if (event.type === 'parried') { this.ring = 1; this.jolt = Math.max(this.jolt, .5); this.burst(hand, 30, 0xffe2a4, 6.5, .035); }
       if (event.type === 'stagger') this.jolt = Math.max(this.jolt, .6);
       if (event.type === 'scan') this.scan = 1;
-      if (event.type === 'hurt') this.jolt = 1;
+      if (event.type === 'hurt') { this.jolt = 1; this.cloth.strike(); if (this.body) veilOf(this.body).strike(); }
       if (event.type === 'charge') this.jolt = Math.max(this.jolt, .4);
       if (event.type === 'wound') {
         const at = places.get(event.id);
@@ -318,10 +327,11 @@ export class ExoCombatView {
     const threatened = Object.values(hunt.actors).some(a => a.mode === 'circle' || a.mode === 'tell' || a.mode === 'charge' || a.mode === 'recover');
     const own = swing?.arm === 'lance' || swing?.arm === 'second', cut = swing?.arm === 'caster' || swing?.arm === 'ranged', style = own || cut ? swingOf(swing!.arm, session.kit).style : undefined, thrust = !!style, heavy = swing?.arm === 'heavy' || link === 2 || !!swing?.finish, guard = hunt.guard ? now < hunt.guard.until ? 1 : Math.max(0, (hunt.guard.free - now) / parry.recovery) : 0;
     this.leap = Math.max(0, this.leap - dt * 3.4); this.ring = Math.max(0, this.ring - dt * 3.2);
-    const pose = hands.idle && gesture(hands.idle.slot === null ? 'bare' : hands.idle.slot === 'main' ? main.style : idleKind(this.kit[hands.idle.slot]), !!hands.idle.turn, hands.idle.k);
+    // A posture owns the body: no idle gesture on top of it.
+    const stance = session.presence.posture?.id, pose = stance || !hands.idle ? undefined : gesture(hands.idle.slot === null ? 'bare' : hands.idle.slot === 'main' ? main.style : idleKind(this.kit[hands.idle.slot]), !!hands.idle.turn, hands.idle.k);
     const work = session.rites?.gesture(), craft = this.rites.begin(work, dt);
     if (craft.hit && view.work) this.burst(view.work.clone().add(new T.Vector3((craft.move!.stroke % 3 - 1) * .16, work!.rite === 'mark' || work!.rite === 'erase' ? .06 : Math.max(.34, 1.3 * (view.bulk ?? 0)), 0)), work!.rite === 'hang' ? 0 : work!.rite === 'erase' ? 9 : work!.rite === 'spine' ? 16 : 11, work!.rite === 'erase' ? 0x6a5a48 : 0x7c0f16, 1.9, .034);
-    const ready = craft.move ? craft.move.blade : thrust ? 0 : pose?.blades ? pose.blades : guard || now < hunt.riposteUntil || swing || taking || threatened ? 1 : 0;
+    const ready = craft.move ? craft.move.blade : stance === 'blades' || stance === 'raise' || stance === 'roar' ? 1 : thrust ? 0 : pose?.blades ? pose.blades : guard || now < hunt.riposteUntil || swing || taking || threatened ? 1 : 0;
     this.reach = lerp(this.reach, ready, 1 - Math.exp(-dt * 16));
     this.near.scale.z = this.far.scale.z = Math.max(.02, this.reach);
     this.near.visible = this.far.visible = this.reach > .04;
@@ -341,6 +351,7 @@ export class ExoCombatView {
     close(hunter, 1, right); close(hunter, -1, left); close(this.rig, 1, right); close(this.rig, -1, left);
     const mine = own && style || main.style, euler = turn(mine, back, across, u, swing?.phase === 'active', first, this.euler);
     if (idle) euler.set(main.style === 'thrust' || main.style === 'spin' && !!main.two ? first ? .16 : 1.2 : main.style === 'lash' ? .3 : .9, 0, first ? -1 : 0, 'YXZ');
+    if (idle && stance === 'raise') euler.set(first ? .5 : 1.45, 0, 0, 'YXZ');
     if (idle && pose && hands.idle!.slot === 'main') idleWeapon(euler, pose);
     if (!main.arm) { this.held.model.rotation.copy(euler); this.farHeld.model.rotation.copy(euler); }
     const whip = main.style === 'lash' ? idle && pose?.whip ? pose.whip : own ? swing!.phase === 'active' ? smoothstep(u, 0, .5) : swing!.phase === 'startup' ? .22 * back : 1 - smoothstep(u, .25, .85) : 0 : 0;
@@ -428,7 +439,7 @@ export class ExoCombatView {
         arm.rotation.set(1.25, -.2, .1 + .75 * this.ring); elbow.rotation.x = .5; other.rotation.set(.95, 0, -.2 * this.ring); bend.rotation.x = 1.1;
       } else if (this.leap) { arm.rotation.set(1.5 * this.leap, -.4, .1); elbow.rotation.x = .15; hunter.children[0].rotation.x -= .2 * this.leap; }
       else if (swing) { arm.rotation.set(1.05 + .75 * back - .1 * across, -.6 * back + .9 * across, .25 + .5 * back); elbow.rotation.x = .45 + .75 * back; }
-      else if (idle) { arm.rotation.set(.42 + arm.rotation.x * .3, 0, .16); elbow.rotation.x = .75; }
+      else if (idle && !stance) { arm.rotation.set(.42 + arm.rotation.x * .3, 0, .16); elbow.rotation.x = .75; }
       else if (hunt.taking) { arm.rotation.x = 1.05; elbow.rotation.x = .5; }
       if (gun && !gun.cut) this.launchers.far(gun, hunter, e.pitch);
       if (gun && !gun.cut && hands.care) careFar(limbs, hands.care.kind, hands.care.k);
@@ -506,6 +517,7 @@ export class ExoCombatView {
       flown.visible = true;
       flown.position.lerpVectors(cast.from, cast.to, k); flown.position.y += Math.sin(k * Math.PI) * cast.from.distanceTo(cast.to) * .035;
       flown.lookAt(this.object.position.copy(cast.from).multiplyScalar(2).sub(cast.to)); if (coil) flown.rotateX(cast.age * 26); else flown.rotateZ(cast.age * 14);
+      if (this.reveal.showing(flown)) this.burst(flown.position, 3, 0xcfeaff, 1.5, .05);
       if (k < 1) return;
       if (cast.hit) { this.burst(cast.to, 18, 0x9c1a26, 4.8); this.jolt = Math.max(this.jolt, .3); } else this.burst(cast.to, 10, 0x8d7f66, 2.6);
       this.cast = undefined;
@@ -549,13 +561,9 @@ export class ExoCombatView {
   /** Same veil on the arms as on the body. */
   veil(hunter: T.Group, time: number, moving: boolean, cloaked: boolean) {
     animateHunter(hunter, time, moving, cloaked);
-    if (this.rig.userData.cloaked === cloaked) return;
-    this.rig.userData.cloaked = cloaked;
-    this.rig.traverse(o => {
-      if (!(o instanceof T.Mesh)) return;
-      const m = o.material as T.MeshStandardMaterial;
-      m.transparent = cloaked; m.opacity = cloaked ? .22 : 1; m.depthWrite = !cloaked; m.needsUpdate = true;
-    });
+    const kind = hunterLook(hunter.userData.look).veil ?? 'liquid', dt = T.MathUtils.clamp(time - this.veiledAt, 0, .1), fresh = this.rig.userData.cloaked === undefined, still = !!this.motion?.matches;
+    this.veiledAt = time; this.rig.userData.cloaked = cloaked; this.reveal.update(dt, time, kind, still); this.launchers.reveal.update(dt, time, kind, still);
+    this.cloth.update(Number(cloaked), fresh ? 9 : dt, time, kind, 1.1, still);
   }
   dispose() { this.rites.dispose(); this.sparks.dispose(); this.launchers.dispose(); for (const g of [this.near, this.far, this.held.model, this.farHeld.model, this.flown.model, this.slung.model]) discard(g); }
 }

@@ -59,7 +59,7 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
     // 50 ms, so a slow machine plays in slow motion instead of skipping gestures.
     window.speeTime=()=>game;
     window.requestAnimationFrame=f=>raf(now=>{
-      if(now!==real){game+=Math.min(50,now-real);real=now;}
+      if(now!==real){if(!held||!window.speeStill)game+=Math.min(50,now-real);real=now;}
       const t=game;
       if(!held&&until&&document.querySelector(until)){held=true;until=null;}
       if(held)queue.push(f);else f(t);
@@ -67,6 +67,8 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
     window.speeHold=selector=>{until=selector;if(selector===null){held=false;for(const f of queue.splice(0))window.requestAnimationFrame(f);}};
     window.speeHeld=()=>held;
     window.speeFreeze=()=>{held=true;};
+    /** While frozen, lets a few milliseconds of the game pass. */
+    window.speeStep=ms=>new Promise(done=>raf(()=>{game+=ms;for(const f of queue.splice(0))f(game);done();}));
     window.speeRedraw=()=>new Promise(done=>raf(()=>{for(const f of queue.splice(0))f(game);done();}));
   });
   await page.goto(url);
@@ -840,6 +842,28 @@ const scenes={
     await wait('[data-squad="boucliers"][data-mode="advance"]');await pause(1500);await g.shot('217-siege-tactile');await g.context.close();
   },
   /** A body worked on the ground gesture by gesture, then the chain of blades and the last blow. */
+  /** Veil, walk, bare face, postures, and a weapon that takes shape after it left a hidden hand. */
+  async presence(){
+    const g=await open('presence'),{page,key,pause}=g,flag=q=>page.waitForFunction(s=>document.querySelector(s),q,{timeout:60000,polling:30});page.setDefaultTimeout(90000);
+    await g.start({...home,third:true,animals:[],hunt:{kits:2}});await pause(900);await g.shot('260-au-repos');
+    await key('c');await pause(560);await g.shot('261-voile-gagne');await pause(900);await g.shot('262-voile');
+    await g.turn(1.57);await page.keyboard.down('w');await pause(900);await g.shot('263-voile-en-marche');await page.keyboard.up('w');await pause(200);
+    // A lance thrown from under the veil takes shape on its way.
+    await page.evaluate(()=>window.speeHold('[class*=spear]'));await key('Shift+Digit2');await page.waitForFunction(()=>window.speeHeld(),null,{polling:10});
+    // Frame by frame, with time truly stopped between two of them: a flight lasts half a second.
+    await page.evaluate(()=>{window.speeStill=true;});
+    for(let n=0;n<7;n++){await g.shot('264-lancer-'+n);await page.evaluate(()=>window.speeStep(30));}
+    await page.evaluate(()=>{window.speeStill=false;window.speeHold(null);});await key('c');await pause(1500);
+    await page.keyboard.down('w');await pause(700);await g.shot('266-marche-a');await pause(230);await g.shot('266-marche-b');await page.keyboard.down('Shift');await pause(700);await g.shot('267-course-a');await pause(120);await g.shot('267-course-b');await page.keyboard.up('Shift');await page.keyboard.up('w');await key('Shift+Digit2');await pause(1200);
+    if(process.env.SPEE_QA_SHORT){await g.context.close();return;}
+    await key('9');await pause(1500);await g.shot('268-rugissement-masque');await pause(2200);
+    await key('m');await pause(1000);await g.shot('269-masque-en-main');await flag('[data-hunt-bare]');await pause(1500);
+    await key('9');await pause(1500);await g.shot('270-rugissement-nu');await pause(2200);
+    for(const name of ['271-arme-levee','272-lames','273-regard-penche','274-rire','275-salut','276-guet']){await key('0');await pause(80);if(name.startsWith('271')){await key('o');await pause(700);}
+      await key('9');await flag('[data-hunt-posture]');await pause(name.startsWith('272')?1150:1500);await g.shot(name);await key('9');await pause(700);}
+    await key('m');await pause(2600);assert.equal((await g.hud()).huntBare,undefined);
+    await g.context.close();
+  },
   async depouille(){
     const g=await open('depouille'),{page,key,pause}=g;page.setDefaultTimeout(90000);
     await g.start({...home,third:true,animals:[stalker(9)],hunt:{kits:3},surveyed:['stalker']});

@@ -20,8 +20,8 @@ import { bodyId, surfaceSun, worldAir } from './worlds';
 // envelopes, stereo fallback, noise generation and cleanup on source end.
 const tone = (frequency: number, endFrequency: number, duration: number, gain = .045, delay = 0) =>
   ({ frequency, endFrequency, duration, gain, delay });
-const noise = (filterFrequency: number, endFilterFrequency: number, duration: number, gain = .14) =>
-  ({ filterFrequency, endFilterFrequency, duration, gain });
+const noise = (filterFrequency: number, endFilterFrequency: number, duration: number, gain = .14, delay = 0) =>
+  ({ filterFrequency, endFilterFrequency, duration, gain, delay });
 const drive = { tones: [tone(59, 59, 1, .098), tone(118.7, 118.7, 1, .026)] };
 const air = { noises: [noise(1100, 1100, 1, .29)] };
 const grains = { noises: [noise(4100, 4100, 1, .22)] };
@@ -79,6 +79,16 @@ const foldSound = {
   draw: { tones: [tone(1250, 1300, .04, .014, .08), tone(1650, 1700, .04, .014, .15), tone(2200, 2260, .05, .016, .22)], noises: [noise(1800, 5600, .26, .06)] },
   stow: { tones: [tone(2100, 2050, .04, .012, .04), tone(1500, 1450, .04, .012, .11), tone(1050, 980, .05, .014, .18)], noises: [noise(5200, 1500, .24, .05)] },
 };
+/** Throat and chest: a cry that opens, breaks and falls. */
+const roarSound = { tones: [tone(88, 210, .5, .15), tone(210, 74, 1.1, .16, .42), tone(133, 318, .42, .07, .04), tone(318, 96, 1.05, .08, .4)], noises: [noise(420, 1900, .5, .16), noise(1700, 260, 1.2, .2, .4)] };
+/** A stolen laugh: seven beats that slow and sink. */
+const laughSound = { tones: [0, .19, .37, .56, .78, 1.03, 1.33].flatMap((at, i) => [tone(196 - 13 * i, 128 - 9 * i, .15 + .012 * i, .085, at), tone(392 - 26 * i, 250 - 17 * i, .12, .03, at)]), noises: [0, .37, .78, 1.33].map(at => noise(900, 340, .13, .05, at)) };
+/** The two hoses let go, then the seal; the same steps backwards when it is worn again. */
+const maskSound = {
+  off: { tones: [tone(1240, 880, .05, .02, .02), tone(1180, 820, .05, .02, .26), tone(150, 92, .24, .04, .5)], noises: [noise(5200, 1500, .34, .11), noise(4600, 1300, .3, .1, .26), noise(700, 240, .3, .07, .52)] },
+  on: { tones: [tone(120, 170, .2, .04, 1.5), tone(880, 1320, .07, .022, 1.78), tone(660, 990, .2, .022, 1.95)], noises: [noise(300, 900, .2, .07, 1.5), noise(1500, 5000, .26, .09, 1.74)] },
+};
+const shortSound = { tones: [tone(1900, 260, .34, .035), tone(97, 97, .3, .05)], noises: [noise(6200, 900, .4, .15), noise(2600, 5200, .12, .1, .2)] };
 const careSound = { tones: [tone(520, 470, .05, .018, .16), tone(760, 700, .05, .02, .34)], noises: [noise(1600, 700, .1, .06), noise(2600, 900, .09, .07)] };
 /** The bracelet answers, then the weapon tears itself loose. */
 const recallSound = { tones: [tone(1180, 1180, .06, .02), tone(1570, 1570, .07, .02, .09)], noises: [noise(900, 3200, .4, .07)] };
@@ -405,6 +415,7 @@ export class AudioScene {
       case 'trophy': case 'core': this.cue(this.feedback, hunt.trophy); break;
       case 'healStart': case 'healed': this.cue(this.feedback, hunt.heal); break;
       case 'defeat': this.cue(this.alert, hunt.defeat); break;
+      case 'presence': this.cue(event.state === 'off' || event.state === 'on' ? this.feedback : this.movement, event.state === 'roar' ? roarSound : event.state === 'laugh' ? laughSound : event.state === 'blades' ? handSound.draw : event.state === 'short' ? shortSound : maskSound[event.state]); break;
       case 'cloak': this.cue(this.feedback, status(event.on)); break;
       case 'refused': if (event.reason !== 'busy') this.cue(this.feedback, hunt.refused); break;
     }

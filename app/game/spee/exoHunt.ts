@@ -79,6 +79,8 @@ export type ExoHuntInput = {
   omens?: readonly Omen[];
   /** What the trophies worn, and the fear already spread, add to the wish to flee. */
   awe?: number;
+  /** A cry thrown at the world: heard from afar, taken as a challenge by worthy beasts, and it may drop the veil. Applied once, on the next tick. */
+  taunt?: {noise: number; dare: number; shows: boolean};
   /** Species whose weak side was learnt at the bench: 'system/body/niche'. */
   insight?: readonly string[];
 };
@@ -138,6 +140,7 @@ type Cue =
   /** The bracelet calls back what was thrown. */
   | {type: 'recall'; by?: string}
   /** A weapon taken out, put away or made ready again. Told by the hands, not by these rules. */
+  | {type: 'presence'; state: 'roar' | 'blades' | 'laugh' | 'off' | 'on' | 'short'}
   | {type: 'hands'; state: 'draw' | 'stow' | 'care'; slot: 'main' | LauncherSlot}
   | {type: 'parried' | 'stagger'; id: string}
   /** `by`: the launcher, when one is worn. `aim`: who the shot goes to. */
@@ -226,7 +229,7 @@ export type Target = {id: string; h: Habitat; index: number; a: Resident; card: 
 export type Frame = {
   hunt: ExoHunt; log: SpaceLog; input: ExoHuntInput; e: ExoSurface; world: ExoWorld;
   terrain: ExoTerrain; targets: Target[]; events: ExoHuntEvent[]; noise: number; hurt: boolean;
-  harm?: ExoHuntInput['harm']; air: SenseAir; rammed?: boolean;
+  harm?: ExoHuntInput['harm']; air: SenseAir; rammed?: boolean; dared?: boolean;
 };
 const emit = (frame: Frame, cue: Cue) => frame.events.push({...cue, tick: frame.hunt.save.tick});
 
@@ -683,6 +686,13 @@ function react(frame: Frame, target: Target) {
   }
   const elapsed = tick - actor.woundTick;
   if (actor.hp < full && elapsed > 0 && elapsed <= wound.bleedTicks && elapsed % wound.markTicks === 0) mark(hunt, target);
+}
+
+/** A worthy beast that hears the challenge turns to face it. Fair to it: it knows who comes. */
+function answer(frame: Frame, target: Target, reach: number) {
+  const {a, card, id, protection} = target, {hunt} = frame;
+  if (!a.energy || !reach || protection !== 'worthy' || card.niche !== 'stalker' && card.niche !== 'alpha' || hunt.actors[id]?.mode === 'held' || hunt.actors[id]?.mode === 'flee') return;
+  if (rangeTo(a, frame.e, frame.terrain.radius).distance <= reach * frame.air.sound) engage(frame, target).challenged = true;
 }
 
 function scan(frame: Frame) {
@@ -1166,7 +1176,10 @@ function tick(frame: Frame) {
     // Left far behind, another one waits in the rack of the shuttle.
     if (hunt.spear.home === undefined ? distance <= cast.pickM || distance > cast.leaveM : now >= hunt.spear.home) { hunt.spear = null; emit(frame, {type: 'spear'}); }
   }
+  const cry = frame.dared ? undefined : input.taunt; frame.dared = true;
+  if (cry) { frame.noise = Math.max(frame.noise, cry.noise); if (cry.shows) reveal(frame); }
   for (const target of frame.targets) {
+    if (cry) answer(frame, target, cry.dare);
     // Held at arm's length, it no longer escapes the last blow.
     if (hunt.blade?.finish !== target.id || hunt.blade.phase === 'recovery') react(frame, target);
     snare(frame, target);

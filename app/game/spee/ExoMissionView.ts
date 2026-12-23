@@ -216,7 +216,7 @@ export class ExoMissionView {
     const w = s.walker, trunk = actor.children[0], at = v.at(w?.at ?? s.body), yaw = -v.chart.yaw(w?.at ?? s.body, (w?.at ?? s.body).heading);
     if (!w) { animateHunter(actor, 0, false, false); stand(actor); bend(trunk, poses.fallen, 0, 0); for (const side of [1, -1] as const) hold(actor, side, false); return this.down(actor, at, yaw, 1); }
     if (this.spot && this.spot.distanceTo(at) < 5) this.spot.lerp(at, 1 - Math.exp(-v.dt * 14)); else this.spot = at.clone();
-    this.gait += v.dt * .62; animateHunter(actor, w.moving ? this.gait : v.time, w.moving, false); stand(actor);
+    this.gait += v.dt * .62; animateHunter(actor, w.moving ? this.gait : v.time, w.moving, false, 2.6); stand(actor);
     actor.position.copy(this.spot); actor.rotation.set(0, yaw, 0);
     if (!w.moving) bend(trunk, w.tended ? poses.rest : HURT, 0, v.time);
     // The bad leg is spared: the trunk falls on the other one at each step.

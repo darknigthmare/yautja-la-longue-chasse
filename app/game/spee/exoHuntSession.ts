@@ -25,6 +25,7 @@ import {launcherOf, launcherWord, stockLeft, swollen, type LauncherSlot} from '.
 import {kitOf, newLoadout, shortName, type ArmsKit} from './exoArsenal';
 import {farSecond, mainSecond, recallable, steps} from './exoSecond';
 import {HandlingState} from './exoHandling';
+import {PresenceSession, presenceTuning} from './exoPresence';
 import type {RuinScene} from './exoRuinSession';
 import type {CampScene} from './exoCampSession';
 import type {WildScene} from './exoWildSession';
@@ -86,6 +87,7 @@ function browserStore(): Store | null {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
 }
 
+const BARE = 'Visage nu · Reprenez le masque';
 /** Joins the pure rules to the running expedition: one clock, one register, and a
  * queue of events that the sound and the scene consume once. Never draws. */
 export class ExoHuntSession {
@@ -118,6 +120,11 @@ export class ExoHuntSession {
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
+  /** Postures and the mask. */
+  readonly presence = new PresenceSession();
+  /** Set by the expedition: the veil of this hunter holds in water. */
+  waterproof = false;
+  private cry?: ExoHuntInput['taunt'];
   /** A broken field: no veil, no vision, and a charge that leaks. */
   jam = 0;
   leak = 0;
@@ -161,19 +168,31 @@ export class ExoHuntSession {
 
   /** Edges. The rules decide whether the gesture is accepted on their next tick. */
   act(action: ExoHuntAction) {
+    if (action === 'scan' && this.presence.faceless) { this.say(BARE, 'warn'); return; }
     this.action = action;
     if (action !== 'dodge') return;
     const {forward, right} = this.last;
     const size = Math.hypot(forward, right);
     this.dodge = size > .1 ? {forward: forward / size, right: right / size} : {forward: -1, right: 0};
   }
+  /** The mask leaves the face, or comes back. Without it: no vision, no veil, no reading, and a shorter breath. */
+  toggleMask() {
+    // Both hands are needed.
+    this.hands.free();
+    const bare = this.presence.toggleMask(); if (bare) { this.vision = 'bare'; this.veil = false; }
+    this.say(bare ? 'Visage nu · Ni vision, ni voile' : 'Masque repris', 'plain'); this.events.push({type: 'presence', state: bare ? 'off' : 'on', tick: this.hunt.save.tick});
+  }
+  /** Strikes the chosen posture, or drops it. */
+  posture(next = false) { const p = next ? this.presence.next() : this.presence.chosen; if (next) this.say(p.name + ' · ' + p.text); else { if (p.id === 'blades') this.hands.free(); this.presence.strike(); } }
   toggleVeil() {
+    if (this.presence.faceless) { this.say(BARE, 'warn'); return; }
     this.veil = !this.veil;
     if (this.veil && !this.hunt.save.charge) { this.veil = false; this.say(refusal.charge!, 'warn'); }
   }
   get thermal() { return this.vision === 'heat'; }
   /** Bare eye, heat, traces, relief, then the bare eye again. */
   cycleVision() {
+    if (this.presence.faceless) { this.say(BARE, 'warn'); return; }
     this.vision = nextVision(this.vision);
     this.say(lensOf(this.vision)?.note ?? 'Vision nue');
   }
@@ -233,11 +252,15 @@ export class ExoHuntSession {
     // Running water carries the scent away, and drowns the prints.
     if (this.wading) this.air = {...this.air, scent: Math.min(this.air.scent, streamTuning.scent), marks: Math.min(this.air.marks, streamTuning.scent)};
     this.air = this.among(this.air);
-    const input = {jd, breath: this.breath, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
+    // Water runs in the field and tears it: only the oldest device holds there.
+    if (this.wading && this.veil && !this.waterproof) { this.veil = false; this.say('L’eau coupe le voile', 'warn'); this.events.push({type: 'presence', state: 'short', tick: this.hunt.save.tick}); }
+    const said = this.presence.step(seconds, {onFoot: !!world && !!log.exo?.onFoot, broken: (log.exo?.motion ?? 0) > .05 || !!this.action || holding || perched || !!leap?.high || !!mount?.saddle || !!this.hunt.blade || !!this.hunt.guard || !!this.hunt.healUntil || this.hunt.save.tick < this.hunt.dodgeUntil});
+    if (said) { this.cry = said; if (said.shows) this.veil = false; this.events.push({type: 'presence', state: said.id as 'roar', tick: this.hunt.save.tick}); }
+    const input = {jd, breath: this.breath * (this.presence.faceless ? presenceTuning.bareBreath : 1), maskOn: !this.presence.faceless, taunt: this.cry, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
       wind: world && exoWind(world, jd), gear: this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival, omens: this.rites?.omens(log, this.hunt), awe: this.rites?.awe, insight: this.rites?.insight, ...leap, ...mount};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
-    if (turn.hunt.save.tick !== this.hunt.save.tick || !world) this.harm = [];
+    if (turn.hunt.save.tick !== this.hunt.save.tick || !world) { this.harm = []; this.cry = undefined; }
     this.turn = turn.events;
     this.hunt = turn.hunt;
     for (const event of turn.events) this.read(event);
@@ -386,7 +409,7 @@ export class ExoHuntSession {
   /** Transient gestures do not survive a load, the register does. */
   reset() {
     this.hunt = createExoHunt(this.hunt.save);
-    this.action = undefined; this.harm = []; this.turn = []; this.events = []; this.notice = null; this.veil = false; this.vision = 'bare';
+    this.action = undefined; this.harm = []; this.turn = []; this.events = []; this.notice = null; this.veil = false; this.vision = 'bare'; this.presence.reset(); this.cry = undefined;
     this.steps.clear(); this.monsters.reset(); this.hands.reset();
   }
   /** Arms that swing want feet on the ground; a barrel does not, nor does the bracelet. */
@@ -435,7 +458,7 @@ export class ExoHuntSession {
     return {
       ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: save.honor,
       gesture: this.hunt.blade?.phase ?? (this.hunt.guard ? save.tick < this.hunt.guard.until ? 'guard' : 'open' : undefined) ?? (this.hunt.swell ? 'swell' : this.hunt.fired && save.tick - this.hunt.fired.tick < 14 ? 'shot' : undefined),
-      veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
+      presence: this.presence.readout(), veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
       healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0,
       trophy: target ? {value: target.value, progress: (taking?.ticks ?? 0) / tuning.trophy.holdTicks} : null,
       core: this.coreReady(log), warning: this.warning, load: (this.kit.caster.charge ?? 0) * (this.gear?.plasmaCharge ?? 1),

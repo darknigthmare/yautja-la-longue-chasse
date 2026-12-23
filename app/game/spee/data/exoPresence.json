@@ -1,0 +1,15 @@
+{
+  "maskSeconds": 2.1,
+  "bareBreath": 0.88,
+  "bareVoice": 1.3,
+  "faceM": 14,
+  "postures": [
+    {"id": "roar", "name": "Rugissement", "text": "Bras ouverts, tête renversée, mandibules écartées.", "seconds": 2.9, "heardM": 70, "dareM": 42, "shows": true, "source": "Film de 1987 : le duel à visage nu. Film de 2004 : le novice devant la reine."},
+    {"id": "raise", "name": "Arme levée", "text": "L’arme vers le ciel, tenue après une prise.", "seconds": 3.4, "heardM": 0, "dareM": 0, "shows": false, "source": "Film de 1990 : le chasseur sur le toit, sous l’orage."},
+    {"id": "blades", "name": "Lames sorties", "text": "Les deux avant-bras s’ouvrent, lames dehors, le corps bas.", "seconds": 2.4, "heardM": 26, "dareM": 34, "shows": true, "source": "Films de 1987 et 2004 : la garde lames ouvertes."},
+    {"id": "tilt", "name": "Regard penché", "text": "La tête s’incline et étudie ce qui est devant.", "seconds": 2.6, "heardM": 0, "dareM": 0, "shows": false, "source": "Film de 1987 : l’examen de la proie."},
+    {"id": "laugh", "name": "Rire volé", "text": "Un rire humain rendu par le masque, puis par la gorge.", "seconds": 3.6, "heardM": 48, "dareM": 24, "shows": false, "source": "Film de 1987 : le rire de la fin."},
+    {"id": "salute", "name": "Salut", "text": "Le poing au torse, la nuque qui se plie.", "seconds": 2.8, "heardM": 0, "dareM": 0, "shows": false, "source": "Film de 2004 : la reconnaissance de l’ancien. Le poing est une interprétation."},
+    {"id": "perch", "name": "Guet", "text": "Accroupi, un bras sur le genou, jusqu’au premier pas.", "seconds": 0, "heardM": 0, "dareM": 0, "shows": false, "source": "Films de 1987 et 1990 : l’attente accroupie en hauteur."}
+  ]
+}
