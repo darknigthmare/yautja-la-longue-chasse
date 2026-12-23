@@ -1,0 +1,47 @@
+{
+  "done": 512, "tries": 20, "slopeM": 4.5, "quietM": 40, "cityM": 160,
+  "acquireM": 1400, "nearM": 1500, "farM": 2500, "seenM": 1100, "reachM": 4, "findM": 24, "holdM": 14,
+  "holdTicks": 100, "readTicks": 1080,
+  "missions": {
+    "wreck": {
+      "name": "Rien ne doit rester", "signal": "Appel d’épave",
+      "task": "Retrouver l’épave, lire le masque du mort, puis tout effacer.",
+      "words": "Son masque parle encore. Écoute-le, puis ne laisse que de la cendre.",
+      "gain": {"metal": 4, "crystal": 2, "resin": 0}
+    },
+    "trail": {
+      "name": "Celui qui ne répond plus", "signal": "Balise de capsule",
+      "task": "Suivre le sang depuis la capsule, puis prendre la bête qui l’a tué.",
+      "words": "Il est descendu seul, c’était son droit. La bête, elle, court toujours.",
+      "gain": {"metal": 2, "crystal": 1, "resin": 3}
+    },
+    "kin": {
+      "name": "Il tient encore", "signal": "Appel de détresse",
+      "task": "Rejoindre le blessé, le soigner, et poser la navette près de lui.",
+      "words": "Il n’a pas demandé d’aide. Il a donné sa position. Tu sais lire.",
+      "gain": {"metal": 1, "crystal": 1, "resin": 2}
+    }
+  },
+  "wreck": {"fuseS": 40, "reachM": 95, "harm": 95, "bodyAt": [13.5, 7], "coreAt": [-2, 7], "solid": [[0, -9, 5.4], [0, -2, 5.6], [4.5, 20.5, 5.2], [4.5, 27, 4.4]]},
+  "trail": {"traces": 4, "stepM": [26, 44], "turn": 0.62, "markM": 6, "solid": [[0, 0, 2.1]]},
+  "kin": {"cost": {"resin": 2}, "shipM": 60, "boardM": 7, "paceMps": 1.9, "bodyAt": [3.1, 1.4], "solid": [[0, 0, 2.1]]},
+  "looks": ["scar", "grille", "scythes", "tracker", "jungle"],
+  "ships": ["conque", "carene", "argent", "reserve"],
+  "memories": {
+    "wreck": [
+      ["La coque brûle avant de toucher le sol. Il tient les commandes jusqu’au bout.", "Quelque chose s’est réveillé dans la soute. Il se retourne et tire.", "Il a manqué son tir. La paroi s’ouvre. La main cherche le bracelet : position envoyée."],
+      ["Trois ombres dans le couloir. Il compte ses charges : une seule.", "Il la garde pour la dernière. Les deux autres arrivent d’abord.", "Il reste assis contre la cloison. Il a eu le temps d’appeler, pas celui d’effacer."],
+      ["Le ciel tourne. Un propulseur s’arrache.", "Il pousse la bête de cale vers le sas et le referme sur eux deux.", "Le masque tombe face contre terre. Il enregistre encore le bruit de la pluie."]
+    ],
+    "trail": [
+      ["Il sort de la capsule sans regarder derrière lui.", "La bête ne fuit pas. Elle tourne, et c’est elle qui choisit le terrain.", "Il baisse son masque pour la voir vraiment. C’est la dernière image."],
+      ["Une piste fraîche, trop facile à suivre.", "Elle est revenue sur ses pas. Il ne l’entend pas.", "Une lame se brise. Il se relève deux fois."]
+    ]
+  },
+  "kinWords": {
+    "plea": "Garde tes mains loin de mon arme. Le reste, tu peux le soigner.",
+    "after": "Ma jambe tiendra jusqu’à une rampe. Pas plus loin.",
+    "walk": "Marche devant. Je ne tomberai pas deux fois le même jour.",
+    "aboard": "Le vaisseau. Je dirai au conseil qui est venu."
+  }
+}

@@ -1,3 +1,4 @@
+import type {MissionScene} from './exoMissionSession';
 import type {LeapCue, LeapScene} from './exoLeapSession';
 import type {MountScene} from './exoMountSession';
 import {MonsterMotion} from './exoMonsters';
@@ -439,5 +440,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene};
+export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

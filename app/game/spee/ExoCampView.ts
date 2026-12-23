@@ -7,12 +7,12 @@ import {animateHunter, createHunter} from './models';
 import {become} from './yautjaHunter';
 
 const {shelterZ, seatX, seatZ} = campLayout;
-const noise = `
+export const noise = `
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float soft(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}`;
 /** Turns around its foot to face the camera: a flame has no side. */
-const upright = `varying vec2 at;uniform vec2 size;
+export const upright = `varying vec2 at;uniform vec2 size;
 void main(){at=uv;vec4 o=modelViewMatrix*vec4(0.,0.,0.,1.);vec3 up=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
   vec3 side=normalize(cross(up,-normalize(o.xyz)));
   gl_Position=projectionMatrix*vec4(o.xyz+side*(uv.x-.5)*size.x+up*uv.y*size.y,1.);}`;

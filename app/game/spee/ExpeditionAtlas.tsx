@@ -1,3 +1,4 @@
+import {MissionLine} from './MissionHud';
 import {useState,type ReactNode} from 'react';
 import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './earthRegister';
 import {FrontierRoutes} from './FrontierRoutes';
@@ -181,6 +182,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
     <div className={base.mission+' '+css.helm}>
       <div className={base.eyebrow}>{system.name}</div>
       <h2>{labels[flight.mode]}</h2>
+      {f.mission&&!f.mission.here&&<MissionLine mission={f.mission}/>}
       <select aria-label="Destination locale" data-spee-action="stellar-target" value={target.id} disabled={!!flight.leg||berthed}
         onChange={e=>{game.stellarTarget(e.currentTarget.value);e.currentTarget.blur();}}>
         {system.bodies.map(b=><option key={b.id} value={b.id}>{log.charts?.observations[b.id]?'✓ ':''}{calledAs({...b,known:identified(log,b.id)})}</option>)}

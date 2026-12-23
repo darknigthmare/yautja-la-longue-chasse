@@ -29,7 +29,7 @@ function shards() {
 }
 
 /** Tears a hull open: this half keeps one side of a ragged line, burnt along the edge. */
-function torn(m: T.MeshStandardMaterial, side: 1 | -1, cut: number) {
+export function torn(m: T.MeshStandardMaterial, side: 1 | -1, cut: number, heat = .4) {
   const before = m.onBeforeCompile, key = m.customProgramCacheKey?.() ?? '';
   m.side = T.DoubleSide;
   m.onBeforeCompile = (s, r) => {
@@ -39,10 +39,10 @@ function torn(m: T.MeshStandardMaterial, side: 1 | -1, cut: number) {
       float shred(vec3 p){vec3 q=floor(p*vec3(.9,.9,.45));float a=fract(sin(dot(q,vec3(12.98,78.2,37.7)))*43758.5);return 3.4*(a-.5)+1.3*sin(p.x*2.7+p.y*3.1);}
       void main() {float edge=(vTorn.z-(${cut.toFixed(2)}))*${side.toFixed(1)}+shred(vTorn);if(edge<0.)discard;
         if(edge>5.&&fract(sin(dot(floor(vTorn*vec3(.6,.6,.35)),vec3(41.3,17.9,63.1)))*9137.3)>.93)discard;`)
-      .replace('#include <opaque_fragment>', `float burn=exp(-edge*.42);outgoingLight*=(gl_FrontFacing?1.05:.3)*(1.-.8*burn);outgoingLight+=vec3(1.,.2,.03)*exp(-edge*4.5)*.4;
+      .replace('#include <opaque_fragment>', `float burn=exp(-edge*.42);outgoingLight*=(gl_FrontFacing?1.05:.3)*(1.-.8*burn);outgoingLight+=vec3(1.,.2,.03)*exp(-edge*4.5)*${heat.toFixed(2)};
         #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => key + '|torn' + side + cut;
+  m.customProgramCacheKey = () => key + '|torn' + side + cut + '/' + heat;
 }
 const skins = (o: T.Object3D) => { const list: T.Material[] = []; o.traverse(n => { if (n instanceof T.Mesh) list.push(...[n.material].flat() as T.Material[]); }); return list; };
 
