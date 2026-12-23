@@ -1049,6 +1049,42 @@ const scenes={
       await g.context.close();
     }
   },
+  /** The air of a world: the mask sees the storm come, the mesh drains, the body suffers, the shuttle shelters. */
+  async climat(){
+    const g=await open('climat',{size:[1280,720]}),{page}=g,edge=()=>page.evaluate(()=>({...document.querySelector('[data-climate-guard]')?.dataset}));
+    page.setDefaultTimeout(240000);
+    await g.start({...home,sky:{world:'planet-nivalis-k',biome:'ice',sun:.45,storm:'soon'},third:true,quality:'eco',guard:64,away:20,animals:[]});
+    await page.locator('[data-climate-storm=soon]').waitFor({state:'attached'});await g.pause(400);await g.shot('200-annonce');
+    const soon=await edge();assert.equal(soon.climateGuard,'64');assert.ok(+soon.climateLoad>0&&+soon.climateLoad<.4);
+    await page.locator('[data-climate-storm=here]').waitFor({state:'attached'});await g.pause(9000);await g.shot('201-blizzard');
+    const storm=await edge();assert.ok(+storm.climateGuard<64&&+storm.climateLoad>.5,JSON.stringify(storm));
+    await g.turn(Math.PI);await page.keyboard.down('w');
+    await page.locator('[data-climate-shelter]').waitFor({state:'attached'});await page.keyboard.up('w');
+    const from=+(await edge()).climateGuard;await g.pause(3000);await g.shot('202-abri');
+    const roof=await edge();assert.equal(roof.climateLoad,'0.00');assert.ok(+roof.climateGuard>from);
+    report.climat={soon,storm,roof};await g.context.close();
+  },
+  async climatvide(){
+    const g=await open('climatvide',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(100000);
+    await g.start({...home,sky:{world:'planet-naraka-theta',biome:'swamp',sun:.4,storm:'here'},third:true,quality:'high',guard:4,away:60,animals:[]});
+    await page.locator('[data-climate-guard="0"]').waitFor({state:'attached'});
+    await page.waitForFunction(()=>+document.querySelector('[data-hunt-health]').dataset.huntHealth<97);await g.shot('203-filtre');
+    assert.equal((await g.hud()).huntVeil,'false');await g.context.close();
+  },
+  /** One look at the storm of several worlds. SPEE_QA_WORLD chooses others. */
+  async tempetes(){
+    for(const world of (process.env.SPEE_QA_WORLD||'planet-serekh-9,planet-fulmen,planet-cinder-ashen,moon-khepri,planet-noctis-4,planet-mycora-v').split(',')){
+      const g=await open('tempetes',{size:[1280,720]});g.page.setDefaultTimeout(60000);
+      await g.start({...home,sky:{world,biome:'',sun:.45,storm:'here'},third:true,quality:'high',guard:45,away:40,animals:[]});
+      await g.pause(1500);await g.shot('204-'+world);await g.context.close();
+    }
+  },
+  async climattactile(){
+    const g=await open('climattactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(60000);
+    await g.start({...home,sky:{world:'planet-nivalis-k',biome:'ice',sun:.45,storm:'here'},guard:22,hunt:{health:62},animals:[]});
+    await page.locator('[data-climate-storm=here]').waitFor({state:'attached'});await g.pause(1200);await g.shot('205-blizzard-390');
+    assert.deepEqual(await g.overlaps(),[]);await g.context.close();
+  },
   /** The fauna from close by: calm grazers, a stalker, an alpha that warns. */
   async faune(){
     const sky={biome:'jungle',sun:.7,cover:.3};

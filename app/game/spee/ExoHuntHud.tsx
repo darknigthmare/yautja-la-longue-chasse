@@ -7,7 +7,7 @@ import {LensColumn} from './ExoTechHud';
 import css from './ExoHunt.module.css';
 import {useState} from 'react';
 
-type Props={hunt:HuntReadout;act:(a:HuntCommand|'thermal')=>void;hold:(down:boolean)=>void;
+type Props={hunt:HuntReadout;guard?:{name:string;guard:number}|null;act:(a:HuntCommand|'thermal')=>void;hold:(down:boolean)=>void;
   /** A trigger pressed or let go, by the key that it stands for. */
   pull?:(key:'KeyR'|'Digit6',down:boolean)=>void};
 const percent=(n:number)=>Math.round(Math.min(1,Math.max(0,n))*100);
@@ -24,7 +24,7 @@ function Meter({name,value,low}:{name:string;value:number;low:number}){
 }
 
 /** The mask on a hunt. Nothing stays on screen that the moment does not need. */
-export function ExoHuntHud({hunt:h,act,hold,pull}:Props){
+export function ExoHuntHud({hunt:h,guard,act,hold,pull}:Props){
   const {sight:t,gadgets:g}=h,known=!!t?.known;
   // Under a finger, one key gives the three weapons their other use.
   const [other,setOther]=useState(false);
@@ -52,6 +52,7 @@ export function ExoHuntHud({hunt:h,act,hold,pull}:Props){
       <Meter name="Vie" value={h.health} low={35}/>
       <Meter name="Souffle" value={h.stamina} low={26}/>
       <Meter name="Charge" value={h.charge} low={h.load}/>
+      {guard&&<Meter name={guard.name} value={guard.guard} low={25}/>}
       {(h.health<99.5||h.healing>0)&&<div className={css.kits}>{h.healing>0?'Soin '+percent(h.healing)+' %':
         h.kits?<><kbd>H</kbd>Soins {h.kits}</>:'Plus aucun soin'}</div>}
       {(h.cloaked||h.vision!=='bare')&&<div className={css.modes}>{h.cloaked&&<span>Voile actif</span>}{h.vision!=='bare'&&<span>Vision · {visionName(h.vision)}</span>}</div>}

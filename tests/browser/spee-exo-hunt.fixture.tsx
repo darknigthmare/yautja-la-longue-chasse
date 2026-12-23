@@ -9,7 +9,8 @@ import {newSpace,separate} from '../../app/game/spee/space';
 import {departSystem} from '../../app/game/spee/navigation';
 import {starCommand,starTarget,stepStarflight} from '../../app/game/spee/starflight';
 import {exoCommand,stepExo} from '../../app/game/spee/exoSurface';
-import {exoWeather} from '../../app/game/spee/exoWeather';
+import {exoStorm,exoWeather} from '../../app/game/spee/exoWeather';
+import {CLIMATE_KEY} from '../../app/game/spee/exoClimate';
 import {mul,starSystem,STAR_SYSTEMS,stellarPositions} from '../../app/game/spee/starCatalog';
 import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
@@ -40,11 +41,11 @@ import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
-type Sky={/** A banished hunter of this rank walks here, whatever the biome. */exile?:number;biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** War horses graze here. */steed?:boolean;/** One of the signatures of exoIdentity. */own?:string};
+type Sky={/** This very world. */world?:string;/** Its own storm blows, comes within the minute, or is far. */storm?:'here'|'soon'|'fair';/** A banished hunter of this rank walks here, whatever the biome. */exile?:number;biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** War horses graze here. */steed?:boolean;/** One of the signatures of exoIdentity. */own?:string};
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
 /** A real city of this style. `at` and `look`: metres of its plan, or 'roof' for the nearest tall terrace. */
 type CityStage={style?:string;sun:number;at:[number,number]|'roof';look?:[number,number]};
-type Stage={/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={/** What is left of the mesh or the filter. */guard?:number;/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -58,21 +59,24 @@ function specimen(w:{system:string;body:string},{niche,protection}:Animal,index:
   }
   throw Error('Aucun spécimen');
 }
-function skyPlace({exile,biome,sun,cover,fall,west,settled,titan,own,steed}:Sky){
+function skyPlace({world,storm,exile,biome,sun,cover,fall,west,settled,titan,own,steed}:Sky){
   const time=5e6;let best={miss:9,system:'',body:0,lat:0,lon:0,heading:0,time};
   for(const {id} of STAR_SYSTEMS){
-    const system=starSystem(id)!,at=stellarPositions(system,time),planets=system.bodies.filter(b=>b.kind==='planet'||own&&b.kind==='moon');
+    const system=starSystem(id)!,at=stellarPositions(system,time),planets=system.bodies.filter(b=>b.kind==='planet'||(own||world)&&b.kind==='moon');
     planets.forEach((b,body)=>{
-      if(exile!==undefined&&(banishedAt(id,b.id)?.rank!==exile||!exoHuntBody({system:id,body:b.id}))||steed&&!steedWorld({system:id,body:b.id})||exile===undefined&&(own?identityOf(b).key!==own:b.biome!==biome)||settled&&!ecologyOf({system:id,body:b.id},b.biome).people||titan&&!ecologyOf({system:id,body:b.id},b.biome).titans.some(l=>l.plan===titan))return;
+      if(world&&b.id!==world)return;
+      if(exile!==undefined&&(banishedAt(id,b.id)?.rank!==exile||!exoHuntBody({system:id,body:b.id}))||steed&&!steedWorld({system:id,body:b.id})||exile===undefined&&!world&&(own?identityOf(b).key!==own:b.biome!==biome)||settled&&!ecologyOf({system:id,body:b.id},b.biome).people||titan&&!ecologyOf({system:id,body:b.id},b.biome).titans.some(l=>l.plan===titan))return;
       const star=at.get(system.suns[0].id)!,p=at.get(b.id)!;
       const ray=rotateBody({x:star.x-p.x,y:star.y-p.y,z:star.z-p.z},b,time,true),n=Math.hypot(ray.x,ray.y,ray.z);
       for(let lat=-60;lat<61;lat+=5)for(let lon=-180;lon<180;lon+=5){
         const f=surfaceFrame({lat,lon}),d=(v:{x:number;y:number;z:number})=>(ray.x*v.x+ray.y*v.y+ray.z*v.z)/n;
         const w=exoWeather(b,{lat,lon},time),miss=Math.abs(d(f.up)-sun)*2+(cover===undefined?0:Math.abs(w.cover-cover))+(fall===undefined?0:Math.abs(w.fall-fall));
-        if(miss<best.miss)best={miss,system:id,body,lat,lon,time,heading:Math.atan2(d(f.east),d(f.north))+(west?0:.62)};
+        const next=storm&&miss<best.miss?exoStorm(b,{lat,lon},time):null,ok=!storm||(storm==='here'?w.fury>.95&&(next?.for??0)>90:storm==='soon'?!!next&&next.in>=25&&next.in<=40:!next&&!w.fury);
+        if(ok&&miss<best.miss)best={miss,system:id,body,lat,lon,time,heading:Math.atan2(d(f.east),d(f.north))+(west?0:.62)};
       }
     });
   }
+  best.heading=Math.atan2(Math.sin(best.heading),Math.cos(best.heading));
   if(best.miss>.7)throw Error('Aucun ciel '+JSON.stringify({biome,sun,cover,fall,best}));
   return best;
 }
@@ -110,7 +114,7 @@ async function stage(o:Stage){
   if(!departSystem(log,o.system,jd))throw Error('Départ refusé');
   const f=log.interstellar!;
   stepStarflight(f,idle,f.leg!.duration);
-  const planets=starSystem(o.system)!.bodies.filter(b=>o.moon?b.kind==='moon':b.kind==='planet'||(o.sky?.own||o.city)&&b.kind==='moon'),body=planets[o.body??0];
+  const planets=starSystem(o.system)!.bodies.filter(b=>o.moon?b.kind==='moon':b.kind==='planet'||(o.sky?.own||o.sky?.world||o.city)&&b.kind==='moon'),body=planets[o.body??0];
   if(f.anchor!==body.id){
     if(!starTarget(f,body.id)||!starCommand(f,'jump'))throw Error('Cible refusée');
     stepStarflight(f,idle,f.leg!.duration);
@@ -165,6 +169,7 @@ async function stage(o:Stage){
     if(!done)throw Error('Aucun colosse '+o.titan.plan);
   }
   localStorage.removeItem(MOUNT_KEY);
+  if(o.guard===undefined)localStorage.removeItem(CLIMATE_KEY);else localStorage.setItem(CLIMATE_KEY,JSON.stringify({version:1,guard:o.guard}));
   if(o.steed){
     const ground=makeTerrain(body),flat=(p:{lat:number;lon:number})=>[8,20,40].reduce((n,d)=>n+[0,1.57,3.14,4.71].reduce((m,a)=>m+Math.abs(ground.sample(travel(p,a,d,body.radius))-ground.sample(p))/d,0),0);
     if(o.steed.own){

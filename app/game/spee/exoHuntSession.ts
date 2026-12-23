@@ -104,6 +104,8 @@ export class ExoHuntSession {
   /** The hunter walks in a river. */
   wading = false;
   private harm: {id: string; damage: number}[] = [];
+  /** Set by the climate of the world. */
+  breath = 1;
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
@@ -212,7 +214,7 @@ export class ExoHuntSession {
     this.wading = !!world && !!log.exo?.onFoot && !log.exo.underground && inStream(log.exo, makeTerrain(exoHuntBody(world)!), 1);
     // Running water carries the scent away, and drowns the prints.
     if (this.wading) this.air = {...this.air, scent: Math.min(this.air.scent, streamTuning.scent), marks: Math.min(this.air.marks, streamTuning.scent)};
-    const input = {jd, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
+    const input = {jd, breath: this.breath, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
       wind: world && exoWind(world, jd), gear: this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival, ...leap, ...mount};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);

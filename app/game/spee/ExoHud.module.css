@@ -8,6 +8,8 @@
 .compass b {display:inline-block;font-size:23px}
 @media (max-width:700px),(max-height:510px) {
   .place small {display:none}
+  .place small[data-climate-storm] {display:block;margin-top:3px;font-size:11px}
+  .place:has([data-climate-storm])>div:first-child {display:none}
   .place {max-width:46vw}
   .place h2 {font-size:15px}
   .notice {max-width:calc(100% - 180px);left:auto;right:14px;transform:none}

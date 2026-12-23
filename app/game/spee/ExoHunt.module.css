@@ -61,7 +61,7 @@
   .card {right:12px;top:250px;transform:none;width:190px;padding:8px 10px;gap:2px}
   .card strong {font-size:14px}
   .hud .card small {font-size:12px}
-  .centre {bottom:276px}
+  .centre {bottom:318px}
   .ride {bottom:276px}
   .hud:has(~ .ride) .centre,.hud:has(~ .ride[data-buck]) .centre {bottom:410px}
   .deck {top:206px}
