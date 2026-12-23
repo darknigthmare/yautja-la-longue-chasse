@@ -41,7 +41,7 @@ export function printLeft(ageTicks: number, wet: number, keep = 1) {
   return Math.max(0, 1 - ageTicks / (fadeTicks * keep * (1 - wash * Math.min(1, Math.max(0, wet)))));
 }
 
-export type Print = {lat: number; lon: number; heading: number; tick: number; hunter: boolean};
+export type Print = {lat: number; lon: number; heading: number; tick: number; hunter: boolean; id?: string};
 type Walker = {lat: number; lon: number; heading: number; hunter: boolean};
 
 /** Remembers where the animals around the hunter have really walked. Never invents a
@@ -68,7 +68,7 @@ export class PrintBook {
       if (before && range(before, w) < t.strideM) continue;
       this.last.set(id, {lat: w.lat, lon: w.lon});
       // The first sighting is a position, not yet a step.
-      if (before) this.prints.push({lat: w.lat, lon: w.lon, heading: w.heading, tick, hunter: w.hunter});
+      if (before) this.prints.push({lat: w.lat, lon: w.lon, heading: w.heading, tick, hunter: w.hunter, id});
     }
     for (const id of this.last.keys()) if (!near.has(id)) this.last.delete(id);
     if (this.prints.length > t.limit) this.prints.splice(0, this.prints.length - t.limit);

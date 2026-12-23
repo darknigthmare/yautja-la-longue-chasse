@@ -1275,6 +1275,46 @@ const scenes={
     for(const name of ['chaleur','traces','relief','courant','vivant']){await g.key('t');await g.pause(700);await g.shot('22'+['chaleur','traces','relief','courant','vivant'].indexOf(name)+'-'+name);}
     await g.context.close();
   },
+  // The second face of the lid: what is held, planted and thrown by hand.
+  async reliques(){
+    const g=await open('reliques',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';page.setDefaultTimeout(60000);
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();if(await page.locator(panel).getAttribute('data-tech-panel')!=='1')await g.key('Tab');await page.locator('[data-tech-panel="1"]').waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    await g.start({...home,sky:{biome:'desert',sun:.35,fall:0},third:false,quality:'high',animals:[{niche:'grazer',distance:60,bearing:.9,heading:1.2}],surveyed:['grazer'],hunt:{health:40,charge:100}});
+    await g.key('7');await g.key('Tab');await page.locator('[data-tech-panel="1"]').waitFor();await g.pause(700);await g.shot('290-page');assert.deepEqual(await g.overlaps(),[]);await g.key('Escape');
+    await wield(3);await g.pause(330);await g.shot('291-eclat');await g.pause(900);
+    await g.turn(0,-.35);await wield(5);await g.pause(900);await g.turn(0,.45);await g.shot('292-balise-nue');await g.key('t');await g.pause(700);await g.shot('293-balise-masque');for(let i=0;i<6&&await page.locator('[data-hunt-health]').getAttribute('data-hunt-vision')!=='bare';i++){await g.key('t');await g.pause(120);}
+    await g.turn(.8,-.12);await wield(0);await g.pause(1700);await g.shot('294-autel');await g.key('v');await g.pause(900);await g.shot('295-autel-dos');await g.key('v');
+    await wield(8);await g.pause(330);await g.shot('296-bille');await g.pause(600);await wield(9);await g.pause(330);await g.shot('297-depouille');
+    await g.context.close();
+  },
+  async entrave(){
+    const g=await open('entrave',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';page.setDefaultTimeout(60000);
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();if(await page.locator(panel).getAttribute('data-tech-panel')!=='1')await g.key('Tab');await page.locator('[data-tech-panel="1"]').waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    await g.start({...home,sky:{biome:'desert',sun:.12,fall:0},third:false,quality:'high',animals:[stalker(17,.01)],surveyed:['stalker'],hunt:{health:100}});
+    for(let i=0;i<8&&!await page.locator('[data-tech-bound]').count();i++){await g.face();await wield(1);await g.pause(200);}
+    await page.locator('[data-tech-bound]').waitFor({state:'attached'});await g.pause(500);await g.shot('299-entrave');
+    await wield(7);await g.pause(60);await g.shot('298-disque');await g.pause(500);
+    await wield(4);await g.pause(300);await g.shot('300-seringue');
+    await g.context.close();
+  },
+  async collet(){
+    const g=await open('collet',{size:[1280,720]}),{page}=g,panel='[data-tech-panel]';page.setDefaultTimeout(60000);
+    const wield=async n=>{await g.key('7');await page.locator(panel).waitFor();if(await page.locator(panel).getAttribute('data-tech-panel')!=='1')await g.key('Tab');await page.locator('[data-tech-panel="1"]').waitFor();await g.key(String(n));await page.locator(panel).waitFor({state:'detached'});};
+    await g.start({...home,sky:{biome:'desert',sun:.4,fall:0},third:false,quality:'high',animals:[stalker(30,.01)],surveyed:['stalker'],hunt:{health:100}});
+    await g.turn(0,-.6);await wield(2);await g.pause(900);await g.shot('301-collet');
+    // The stolen voice falls beside the wire.
+    await wield(6);await g.turn(0,.5);await g.key('v');
+    await page.locator('[data-tech-hung]').waitFor({state:'attached'});await g.turn(-.2,.12);await g.pause(500);await g.shot('302-hisse');
+    await g.context.close();
+  },
+  async reliquestactile(){
+    const g=await open('reliquestactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(60000);
+    await g.start({...home,animals:[stalker(40,.1)],surveyed:['stalker'],hunt:{health:40}});
+    await page.locator('[data-hunt-action=gauntlet]').tap();await page.locator('[data-tech-page]').tap();await page.locator('[data-tech-panel="1"]').waitFor();await g.pause(600);await g.shot('303-page-390');
+    assert.deepEqual(await g.overlaps(),[]);
+    await page.locator('[data-tech=shrine]').tap();await page.locator('[data-tech-shrine]').waitFor({state:'attached'});await g.pause(1400);await g.shot('304-autel-390');
+    assert.deepEqual(await g.overlaps(),[]);await g.context.close();
+  },
   async braceletactile(){
     const g=await open('braceletactile',{size:[390,844],touch:true}),{page}=g;
     page.setDefaultTimeout(60000);

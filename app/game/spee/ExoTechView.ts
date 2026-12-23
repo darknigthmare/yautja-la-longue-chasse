@@ -3,6 +3,7 @@ import tuning from './data/exoHuntTuning.json';
 import {falconPath, plantedReady, techTuning, type PlantedKind} from './exoTech';
 import {careModel, falconModel, gauntletModel, glow, glyph, hookModel, laserModel, mineModel, shieldModel, shockModel, siftModel} from './ExoTechModels';
 import {sameExoWorld, type ExoWorld} from './exoBestiary';
+import {ExoRelicView} from './ExoRelicView';
 import type {ExoCombatView} from './ExoCombatView';
 import type {ExoPoint} from './exoTerrain';
 import type {HuntScene} from './exoHuntSession';
@@ -10,8 +11,9 @@ import type {HuntScene} from './exoHuntSession';
 type Chart = {position(p: ExoPoint): T.Vector3};
 type View = {
   chart: Chart; surface: (x: number, z: number) => number; feet: T.Vector3; camera: T.PerspectiveCamera; hunter: T.Group; combat: ExoCombatView; first: boolean; yaw: number; dt: number; time: number;
-  places: ReadonlyMap<string, T.Vector3>; ship?: T.Vector3; world: ExoWorld; still: boolean;
+  places: ReadonlyMap<string, T.Vector3>; hoist: T.Vector3; ship?: T.Vector3; world: ExoWorld; still: boolean;
 };
+type Machine = Exclude<PlantedKind, 'noose' | 'beacon' | 'shrine'>;
 const {hz} = tuning.clock, GRID = 26, PIPS = 24, DROPS = 40;
 /** From the frame of a device (fingers -z, back of the arm +y) to the far left forearm. */
 const outward = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0, 0, -1), new T.Vector3(-1, 0, 0), new T.Vector3(0, 1, 0)));
@@ -32,7 +34,8 @@ const discard = (root: T.Object3D) => { root.removeFromParent(); root.traverse(o
 /** Everything that leaves the bracelet, and what it shows above the wrist. Reads the rules, never drives them. */
 export class ExoTechView {
   readonly root = new T.Group();
-  private readonly pools: Record<PlantedKind, T.Group[]>;
+  private readonly relics = new ExoRelicView();
+  private readonly pools: Record<Machine, T.Group[]>;
   private readonly falcon = falconModel();
   private readonly shield = {near: shieldModel(), far: shieldModel()};
   private readonly lid = {near: gauntletModel(), far: gauntletModel()};
@@ -76,7 +79,7 @@ export class ExoTechView {
     this.drops = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), new T.MeshBasicMaterial({color: 0x4aa8ff, fog: false, toneMapped: false}), DROPS);
     this.stain = new T.Mesh(puddle(), new T.MeshBasicMaterial({vertexColors: true, side: T.DoubleSide, ...skin, blending: T.NormalBlending, polygonOffset: true, polygonOffsetFactor: -2}));
     for (const m of [this.relief, this.pips, this.drops, this.cable]) m.frustumCulled = false;
-    this.root.add(...Object.values(this.pools).flat(), this.falcon, this.care, this.needle, this.hook, this.cable, this.map, ...this.blast, this.wave, this.drops, this.stain);
+    this.root.add(...Object.values(this.pools).flat(), this.falcon, this.care, this.needle, this.hook, this.cable, this.map, ...this.blast, this.wave, this.drops, this.stain, this.relics.root);
     this.hide();
   }
 
@@ -94,7 +97,7 @@ export class ExoTechView {
   }
 
   hide() {
-    this.root.visible = false;
+    this.root.visible = false; this.relics.hide();
     for (const g of [this.shield.near, this.shield.far, this.lid.near, this.lid.far]) g.visible = false;
   }
 
@@ -119,6 +122,8 @@ export class ExoTechView {
     this.treat(hunt.healUntil ? 1 - (hunt.healUntil - now) / tuning.hunter.healTicks : 0, v, ahead, side);
     this.picture(tech.map && !hunt.healUntil && tech.shield === null, scene, v, eye, ahead, side);
 
+    this.relics.update(scene, {at, feet: v.feet, eye, ahead, side, camera: v.camera, combat: v.combat, first: v.first, yaw: v.yaw, dt, time: v.time, places: v.places, hoist: v.hoist, still}, this.open > .3);
+
     for (const e of scene.events) {
       if (e.type === 'burst') { this.boom = {at: at(e.at), age: 0, kind: e.kind}; const far = this.boom.at.distanceTo(v.feet); v.combat.feel(e.kind === 'destruct' ? 1 : Math.max(0, 1 - far / 26)); }
       if (e.type === 'melt') { this.melt = {at: at(e.at), age: 0}; this.spill(this.melt.at, v.surface); }
@@ -132,7 +137,7 @@ export class ExoTechView {
   }
 
   private planted(tech: HuntScene['session']['hunt']['tech'], now: number, v: View, at: (p: ExoPoint) => T.Vector3, eye: T.Vector3) {
-    for (const kind of Object.keys(this.pools) as PlantedKind[]) {
+    for (const kind of Object.keys(this.pools) as Machine[]) {
       const mine = tech.out.filter(p => p.kind === kind);
       this.pools[kind].forEach((g, i) => {
         const p = mine[i]; g.visible = !!p;
@@ -210,6 +215,7 @@ export class ExoTechView {
     for (const t of hunt.save.takes) if (t.value > 0 && t.takenJd === null && sameExoWorld(t, v.world)) mark(v.chart.position(t), 0x9dff6a, .0045);
     // Only what the hunter or a device already knows of.
     for (const [id, q] of v.places) if (hunt.actors[id] || marks[id] || hunt.gadgets.some(g => g.marks[id])) mark(q, 0xffb03a, .0045);
+    for (const p of hunt.tech.out) if (p.kind === 'beacon') mark(v.chart.position(p), 0x7dff5a, .006);
     this.pips.count = n; this.pips.instanceMatrix.needsUpdate = true; if (this.pips.instanceColor) this.pips.instanceColor.needsUpdate = true;
   }
 
@@ -241,5 +247,5 @@ export class ExoTechView {
     this.drops.instanceMatrix.needsUpdate = true; const far = Math.min(1, .3 + u * 5); this.stain.scale.set(far, 1, far); (this.stain.material as T.MeshBasicMaterial).opacity = (1 - u) * (.85 + .15 * Math.sin(m.age * 23));
   }
 
-  dispose() { for (const g of [this.root, this.shield.near, this.shield.far, this.lid.near, this.lid.far]) discard(g); this.pips.dispose(); this.drops.dispose(); }
+  dispose() { this.relics.dispose(); for (const g of [this.root, this.shield.near, this.shield.far, this.lid.near, this.lid.far]) discard(g); this.pips.dispose(); this.drops.dispose(); }
 }

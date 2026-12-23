@@ -102,7 +102,7 @@ export class ExoMountSession {
       const r = rangeTo(p.e, a, p.radius);
       if (!facing(r.bearing) || r.distance > wild.leapOnM || r.distance >= (best?.distance ?? Infinity) || a.age < MATURITY) continue;
       const protection = exoProtection(p.world, a), id = exoResidentId(h, a.seed), actor = hunt.actors[id];
-      if (protection === 'young' || protection === 'pregnant' || protection === 'nursing' || actor && actor.mode !== 'held' && actor.mode !== 'lost') continue;
+      if (protection === 'young' || protection === 'pregnant' || protection === 'nursing' || actor && actor.mode !== 'held' && actor.mode !== 'lost' || hunt.tech.hung?.id === id) continue;
       const kind = ecologyOf(p.world, life).beasts[exoNiche(p.world, a)].id;
       if (mountStats(kind)) best = {from: {type: 'beast', id, region: regionId(h), animal: a, kind, held: actor?.mode === 'held'}, ...r, at: a, heading: a.heading, seed: a.seed};
     }
