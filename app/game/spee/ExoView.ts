@@ -217,6 +217,7 @@ export class ExoView{
     const jump=foot?hunt?.leap:undefined,flown=jump?.phase==='air';
     const ground=flown?pos.clone().setY(pos.y+jump.high):pos;
     const seat=chart?this.life.mounts.update(foot?hunt?.mounts:undefined,{chart,surface,feet:ground,time:f.time,dt,veiled:!!hunt?.session.hunt.cloaked,thermal:!!hunt?.session.thermal,airborne:!!flown,inside:!third}):undefined;
+    if(chart)this.life.hounds.update(foot?hunt?.hounds:undefined,{chart,surface,time:f.time,dt,thermal:!!hunt?.session.thermal});
     // The view follows the height of the saddle, never its shaking.
     const feet=hang?this.carried(hang.p,dt):seat?ground.clone().setY(ground.y+seat.high-.9):ground;
     const sunk=this.leap.update(jump,foot?hunt?.leapt:undefined,dt,this.world.still.matches);
@@ -350,7 +351,7 @@ export class ExoView{
       if(this.hunter.visible&&(this.oath>.004||sworn)&&masks(this.hunter))unmask(this.hunter,this.oath<.01?0:this.oath);
       if(session&&chart)this.combat.update(e,hunt!,c,{dt,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},time:f.time,first:this.world.firstPerson,yaw,feet,
         hunter:this.hunter,places:this.life.places,decoy:session.hunt.decoy?chart.position(session.hunt.decoy):undefined,
-        spear:session.hunt.spear?chart.position(session.hunt.spear).setY(surface(chart.position(session.hunt.spear).x,chart.position(session.hunt.spear).z)):undefined});
+        spear:session.hunt.spear&&!hunt?.hounds?.hounds.some(h=>h.carries)?chart.position(session.hunt.spear).setY(surface(chart.position(session.hunt.spear).x,chart.position(session.hunt.spear).z)):undefined});
       else{this.combat.root.visible=false;this.combat.flash.intensity=0;}
       if(session&&chart&&foot&&!e.underground)this.gadgets.update(session.hunt.gadgets,session.now,{chart,ground:surface,feet:pos,camera:c,places:this.life.places,
         marks:gadgetMarks([...session.hunt.gadgets,...session.hunt.tech.falcon?[session.hunt.tech.falcon]:[],...session.hunt.tech.trail?[session.hunt.tech.trail]:[]],log,{system:f.systemId,body:b.id},session.hunt.save.tick),still:this.world.still.matches});
@@ -387,7 +388,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.banned.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.banned.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

@@ -1,6 +1,7 @@
 import type {MissionScene} from './exoMissionSession';
 import type {LeapCue, LeapScene} from './exoLeapSession';
 import type {MountScene} from './exoMountSession';
+import type {HoundScene} from './exoHoundSession';
 import {MonsterMotion} from './exoMonsters';
 import {ecologyOf} from './exoLineages';
 import type {RivalEdge} from './exoRivals';
@@ -205,7 +206,7 @@ export class ExoHuntSession {
   coreReady(log: SpaceLog) { return exoCoreReady(this.hunt, log); }
 
   /** Returns the log to adopt. Same object when nothing changed. */
-  step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram'>): SpaceLog {
+  step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram' | 'hound'>): SpaceLog {
     this.time += seconds;
     if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
     const world = exoWorldOf(log);
@@ -442,5 +443,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null};
+export type HuntScene = {/** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

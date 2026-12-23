@@ -26,6 +26,9 @@ import {Naturalist} from './ExoWildHud';
 import {TitanBook} from './ExoTitanHud';
 import type {TitanRegister} from './exoTitanRules';
 import {StableBook} from './ExoMountHud';
+import {KennelBook} from './ExoHoundHud';
+import type {KennelBook as Kennel} from './exoHoundSession';
+import type {KennelAction} from './exoHounds';
 import type {StableEntry} from './exoMountSession';
 import type {StableAction} from './exoMounts';
 import {lessons,rivalName,rivalTuning,type RivalRegister} from './exoRivals';
@@ -36,7 +39,7 @@ import css from './ExoHunt.module.css';
 import {BannedBook} from './ExoBannedHud';
 import type {BannedRegister} from './exoBanned';
 
-type Props={missions?:{register:MissionRegister;order:string;warning:string;locked:boolean}|null;mission?:(a:MissionAction)=>void;finds?:FindRegister|null;banned?:{register:BannedRegister;warning:string}|null;kin?:KinBook|null;wear?:(id:string)=>void;mounts?:{list:StableEntry[];warning:string;free:boolean}|null;stable?:(a:StableAction)=>void;arms?:ArmsBook|null;arm?:(slot:ArmSlot,id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+type Props={hounds?:Kennel|null;kennel?:(a:KennelAction)=>void;missions?:{register:MissionRegister;order:string;warning:string;locked:boolean}|null;mission?:(a:MissionAction)=>void;finds?:FindRegister|null;banned?:{register:BannedRegister;warning:string}|null;kin?:KinBook|null;wear?:(id:string)=>void;mounts?:{list:StableEntry[];warning:string;free:boolean}|null;stable?:(a:StableAction)=>void;arms?:ArmsBook|null;arm?:(slot:ArmSlot,id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
@@ -88,9 +91,9 @@ function Rivals({register,warning}:{register:RivalRegister;warning:string}){
     })}</>;
 }
 
-export function ExoHuntBook({missions,mission,finds,banned,kin,wear,mounts,stable,rivals,save,ruins,duels,gear,equip,calls,wild,titans,cities,arms:armory,arm,aboard=false,answer,here,onClose}:Props){
+export function ExoHuntBook({hounds,kennel,missions,mission,finds,banned,kin,wear,mounts,stable,rivals,save,ruins,duels,gear,equip,calls,wild,titans,cities,arms:armory,arm,aboard=false,answer,here,onClose}:Props){
   const close=here?'Reprendre la chasse':'Fermer';
-  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'|'arms'|'flora'|'peoples'|'titans'|'cities'|'rivals'|'mounts'|'kin'>(aboard&&!exoTrophies(save).length||(calls?.register.active||missions?.register.active)&&aboard?'calls':'wall');
+  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'|'arms'|'flora'|'peoples'|'titans'|'cities'|'rivals'|'mounts'|'kennel'|'kin'>(aboard&&!exoTrophies(save).length||(calls?.register.active||missions?.register.active)&&aboard?'calls':'wall');
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
   useEffect(()=>{back.current?.focus();},[]);
   useEffect(()=>{
@@ -120,6 +123,7 @@ export function ExoHuntBook({missions,mission,finds,banned,kin,wear,mounts,stabl
       {wild&&<button aria-pressed={page==='flora'} onClick={()=>setPage('flora')}>Herbier</button>}
       {wild&&<button aria-pressed={page==='peoples'} onClick={()=>setPage('peoples')}>Peuples</button>}
       {mounts&&<button aria-pressed={page==='mounts'} onClick={()=>setPage('mounts')}>Montures</button>}
+      {hounds&&<button aria-pressed={page==='kennel'} onClick={()=>setPage('kennel')}>Chenil</button>}
       {titans&&<button aria-pressed={page==='titans'} onClick={()=>setPage('titans')}>Colosses</button>}
       {cities&&<button aria-pressed={page==='cities'} onClick={()=>setPage('cities')}>Cités</button>}
       {kin&&<button aria-pressed={page==='kin'} onClick={()=>setPage('kin')}>Chasseur</button>}
@@ -131,7 +135,7 @@ export function ExoHuntBook({missions,mission,finds,banned,kin,wear,mounts,stabl
       {page==='wall'&&banned&&<BannedBook {...banned}/>}
       {page==='wall'&&!!duels?.length&&<p className={css.tally} data-book-duels={duels.length}>Duels gagnés dans le vide {duels.length} · {duels.slice(-6).map(d=>d.name).join(', ')}</p>}
       {page==='wall'&&finds&&Object.values(finds.counts).some(Boolean)&&<p className={css.tally} data-book-finds>Signaux suivis · Épaves {finds.counts.wreck}, dont {finds.erased} effacées · Capsules {finds.counts.capsule} · Saluts {finds.counts.kin} · Filons {finds.counts.lode}</p>}
-      {kin&&wear&&page==='kin'?<ExoHunters book={kin} wear={wear}/>:armory&&arm&&page==='arms'?<ExoArmory book={armory} arm={arm}/>:mounts&&page==='mounts'?<StableBook book={mounts} answer={stable}/>:rivals&&page==='rivals'?<Rivals {...rivals}/>:cities&&page==='cities'?<CityBook register={cities}/>:titans&&page==='titans'?<TitanBook register={titans}/>:wild&&(page==='flora'||page==='peoples')?<Naturalist register={wild} page={page}/>:page==='calls'&&calls&&answer?<>{missions&&mission&&<MissionBoard {...missions} aboard={aboard} act={mission}/>}<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/></>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
+      {kin&&wear&&page==='kin'?<ExoHunters book={kin} wear={wear}/>:armory&&arm&&page==='arms'?<ExoArmory book={armory} arm={arm}/>:hounds&&page==='kennel'?<KennelBook book={hounds} answer={kennel}/>:mounts&&page==='mounts'?<StableBook book={mounts} answer={stable}/>:rivals&&page==='rivals'?<Rivals {...rivals}/>:cities&&page==='cities'?<CityBook register={cities}/>:titans&&page==='titans'?<TitanBook register={titans}/>:wild&&(page==='flora'||page==='peoples')?<Naturalist register={wild} page={page}/>:page==='calls'&&calls&&answer?<>{missions&&mission&&<MissionBoard {...missions} aboard={aboard} act={mission}/>}<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/></>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
         <Skull niche={t.niche}/><strong>{exoSpecies(t,t.niche)?.name}</strong>
         <small>{styleNote[t.style]} · {arms[t.weapon]}</small><small>{worldName(t)}</small><b>+{t.value}</b></li>)}</ul>:
         <p className={css.empty}>Le mur est nu. Abattez un rôdeur ou un dominant, rejoignez son corps et maintenez E pour prélever son crâne.</p>:

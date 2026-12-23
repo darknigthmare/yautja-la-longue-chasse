@@ -25,6 +25,7 @@ import {
   type ExoProtection, type ExoSpecies, type ExoWorld, type Niche,
 } from './exoBestiary';
 import {newExoHuntState, type ExoHuntState} from './exoHuntState';
+import {houndTuning, type HoundPresence} from './exoHounds';
 import {
   exoResidentId, recordExoTake, stepExoHarvest,
   type ExoTake, type ExoTaking, type ExoTrophy, type ExoWeapon,
@@ -69,6 +70,8 @@ export type ExoHuntInput = {
   saddle?: {high: number; share: number; impetus: number};
   /** The chest of a galloping mount, while it runs. Struck once, on contact. */
   ram?: {range: number; halfArcDeg: number; damage: number; noise: number; staggerTicks: number};
+  /** The hound at work. */
+  hound?: HoundPresence;
   /** People live around: no hunter arms the end of a street. */
   crowd?: boolean;
 };
@@ -107,6 +110,8 @@ export type ExoHunt = {
   gadgets: Gadget[]; nextThrow: number;
   /** The devices of the wrist computer. */
   tech: TechState;
+  /** The beast that a hound corners, and since when. */
+  bayed: {id: string; tick: number} | null;
   /** Resident that comes for the hunter without having sensed them. */
   rival: string | null;
   taking: ExoTaking | null; actors: Record<string, ExoEncounter>; tracks: ExoTrack[];
@@ -141,6 +146,9 @@ type Cue =
   | {type: 'blocked'; id: string; held: boolean}
   /** The line is taut: it carries the hunter to this point, at this height over the datum. */
   | {type: 'hauled'; to: ExoPoint; height: number}
+  /** Cornered by the hound, then its teeth answer; or a charge that the hound broke. */
+  | {type: 'bayed'; id: string}
+  | {type: 'snapped' | 'broken'; id: string; harm: number}
   | {type: 'melt'; at: ExoPoint}
   | {type: 'count'; left: number}
   | {type: 'miss'; weapon: ExoWeapon; by?: string}
@@ -162,7 +170,7 @@ export function createExoHunt(save = newExoHuntState()): ExoHunt {
   return {
     save, world: null, units: 0, pending: null, blade: null, guard: null, riposteUntil: 0, spear: null, swell: null, volley: null, flight: null, fuses: [], shafts: [], stock: {}, fired: null, dodgeUntil: 0, nextDodge: 0,
     nextShot: 0, healUntil: 0, restUntil: 0, rechargeAt: 0, revealedUntil: 0, cloaked: false,
-    decoy: null, nextDecoy: 0, gadgets: [], nextThrow: 0, tech: newTech(), rival: null, taking: null, actors: {}, tracks: [],
+    decoy: null, nextDecoy: 0, gadgets: [], nextThrow: 0, tech: newTech(), bayed: null, rival: null, taking: null, actors: {}, tracks: [],
   };
 }
 
@@ -345,7 +353,8 @@ function wounded(frame: Frame, weapon: ExoWeapon, profile: Blow, family: ExoWeap
   const cloaked = hunt.cloaked;
   // Judge the approach before the noise and flash. The first wound, not the
   // finishing blow alone, is evidence of a successful stalk.
-  const unseen = contact && !hunt.actors[contact.target.id] && !detect(frame, contact.target);
+  // A beast cornered by the hound was not stalked by its hunter.
+  const unseen = contact && !hunt.actors[contact.target.id] && hunt.bayed?.id !== contact.target.id && !detect(frame, contact.target);
   // What strikes far from the hunter does not say where they stand.
   if (!given?.apart) { reveal(frame); frame.noise = profile.noise; }
   if (!contact) return false;
@@ -523,6 +532,31 @@ function lured(frame: Frame, target: Target) {
   return true;
 }
 
+/** What the hound does to a beast: it corners one, and breaks the charge of any. It bites nobody to death. */
+function hounded(frame: Frame, target: Target) {
+  const {hunt, terrain, e} = frame, hound = frame.input.hound, {a, id, h, card, full} = target, {tick} = hunt.save, actor = hunt.actors[id];
+  if (!hound || target.protection !== 'worthy' || actor?.mode === 'held') { if (hunt.bayed?.id === id) hunt.bayed = null; return false; }
+  const to = rangeTo(a, hound.at, terrain.radius), {bay, guard} = houndTuning, big = card.niche === 'alpha' ? 'alpha' as const : 'stalker' as const;
+  if (hound.guards && actor && (actor.mode === 'tell' || actor.mode === 'charge') && to.distance <= guard.reachM) {
+    actor.mode = 'recover'; actor.until = tick + guard.staggerTicks; h.animals[target.index] = a; a.activity = 'hunt'; a.heading = to.bearing;
+    emit(frame, {type: 'broken', id, harm: guard.harm[big]});
+    return true;
+  }
+  // A fresh wound, a charge or the hunter at arm's length matter more than a hound.
+  const fresh = actor && actor.hp < full && tick - actor.woundTick < bay.woundTicks;
+  if (hound.bays !== id || to.distance > bay.reachM || fresh || actor && actor.mode !== 'circle' && actor.mode !== 'lost' || rangeTo(a, e, terrain.radius).distance < bay.hunterM && detect(frame, target)) {
+    if (hunt.bayed?.id === id) hunt.bayed = null;
+    return false;
+  }
+  if (actor) { if (actor.hp === full) delete hunt.actors[id]; else actor.mode = 'lost'; }
+  if (hunt.bayed?.id !== id) { hunt.bayed = {id, tick}; emit(frame, {type: 'bayed', id}); }
+  h.animals[target.index] = a; a.activity = 'hunt';
+  if (card.niche !== 'stalker' && card.niche !== 'alpha') { a.activity = 'flee'; move(frame, target, to.bearing + Math.PI, bay.herdMps); return true; }
+  a.heading = wrap(a.heading + Math.max(-.06, Math.min(.06, wrap(to.bearing - a.heading))));
+  if ((tick - hunt.bayed.tick) % bay.snapTicks === bay.snapTicks - 1) emit(frame, {type: 'snapped', id, harm: bay.snap[big]});
+  return true;
+}
+
 /** The jaws close on the first grown predator that treads the circle. The young, the mothers and
  * the weak walk over it: the device reads its prey as the mask does. */
 function snare(frame: Frame, target: Target) {
@@ -574,6 +608,7 @@ function react(frame: Frame, target: Target) {
     else { h.animals[target.index] = a; const to = rangeTo(a, e, frame.terrain.radius); if (to.distance > DRAG.stopM) move(frame, target, to.bearing, DRAG.mps); }
   }
   if (caught?.mode === 'held') return struggle(frame, target, caught);
+  if (hounded(frame, target)) return;
   const sensed = detect(frame, target);
   if (!sensed && lured(frame, target)) return;
   const actor = sensed ? engage(frame, target) : hunt.actors[id];

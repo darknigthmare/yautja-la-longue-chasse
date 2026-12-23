@@ -25,6 +25,7 @@ import {CITY_KEY} from '../../app/game/spee/exoCityRules';
 import {identityOf} from '../../app/game/spee/exoIdentity';
 import {titanBuild} from '../../app/game/spee/exoTitans';
 import {TITAN_KEY,newTitanRegister,onTitan,titanOf,titansNear,wakeTitan} from '../../app/game/spee/exoTitanRules';
+import {HOUND_KEY,amendHound,answerKennel,newHoundRegister,type Breed,type Hound} from '../../app/game/spee/exoHounds';
 import {MOUNT_KEY,adopt,newMountRegister,steedWorld,steedsNear} from '../../app/game/spee/exoMounts';
 import {landmarksNear} from '../../app/game/spee/exoLandmarks';
 import {ecologyOf,lineage,type Snare} from '../../app/game/spee/exoLineages';
@@ -45,7 +46,7 @@ type Sky={/** This very world. */world?:string;/** Its own storm blows, comes wi
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
 /** A real city of this style. `at` and `look`: metres of its plan, or 'roof' for the nearest tall terrace. */
 type CityStage={style?:string;sun:number;at:[number,number]|'roof';look?:[number,number]};
-type Stage={/** What is left of the mesh or the filter. */guard?:number;/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={/** A hound already out: from the hunter, metres and side. */hound?:{breed:Breed;distance:number;bearing?:number;order?:Hound['order'];health?:number;down?:boolean;bond?:number};/** What is left of the mesh or the filter. */guard?:number;/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -168,8 +169,12 @@ async function stage(o:Stage){
     }
     if(!done)throw Error('Aucun colosse '+o.titan.plan);
   }
-  localStorage.removeItem(MOUNT_KEY);
+  localStorage.removeItem(MOUNT_KEY);localStorage.removeItem(HOUND_KEY);
   if(o.guard===undefined)localStorage.removeItem(CLIMATE_KEY);else localStorage.setItem(CLIMATE_KEY,JSON.stringify({version:1,guard:o.guard}));
+  if(o.hound){
+    const {breed,distance,bearing=1.2,order='heel',...rest}=o.hound,p=travel(e,e.heading+bearing,distance,body.radius),r=answerKennel(newHoundRegister(),{type:'adopt',breed},{takes:99,jd});
+    localStorage.setItem(HOUND_KEY,JSON.stringify(amendHound(r,r.active!,{...rest,order,at:{...w,lat:p.lat,lon:p.lon,heading:e.heading}})));
+  }
   if(o.steed){
     const ground=makeTerrain(body),flat=(p:{lat:number;lon:number})=>[8,20,40].reduce((n,d)=>n+[0,1.57,3.14,4.71].reduce((m,a)=>m+Math.abs(ground.sample(travel(p,a,d,body.radius))-ground.sample(p))/d,0),0);
     if(o.steed.own){

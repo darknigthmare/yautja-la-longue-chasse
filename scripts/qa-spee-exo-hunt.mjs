@@ -156,7 +156,7 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   };
   /** Interface blocks that collide or leave the screen. */
   const overlaps=()=>framed(()=>page.evaluate(()=>{
-    const names=['vitals','card','centre','touch','other','keys','mission','telemetry','actions','pad'],out=[];
+    const names=['vitals','card','centre','touch','other','keys','mission','telemetry','actions','pad','hound'],out=[];
     const boxes=names.flatMap(n=>[...document.querySelectorAll('[class*='+n+']')].filter(e=>e.children.length&&e.getClientRects().length)
       .slice(0,1).map(e=>({n,r:e.getBoundingClientRect()}))).filter(b=>b.r.width>2&&b.r.height>2);
     if(boxes.length<4)out.push('blocs introuvables : '+boxes.map(b=>b.n));
@@ -1078,6 +1078,47 @@ const scenes={
       await g.start({...home,sky:{world,biome:'',sun:.45,storm:'here'},third:true,quality:'high',guard:45,away:40,animals:[]});
       await g.pause(1500);await g.shot('204-'+world);await g.context.close();
     }
+  },
+  /** The hound seeks, points, flushes and holds the beast at bay; the hunter takes it. */
+  async chien(){
+    for(const breed of (process.env.SPEE_QA_CHIEN||'cornu,tresse').split(',')){
+      const g=await open('chien',{size:[1280,720]}),{page}=g,state=()=>page.locator('[data-hound]').getAttribute('data-state');page.setDefaultTimeout(400000);
+      await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'jungle',sun:.6,cover:.25},hound:{breed,distance:3.4,bearing:.55},animals:[stalker(24,-.12)],third:true,quality:'eco'});
+      await page.locator('[data-hound]').waitFor();await g.key('c');await g.pause(300);await g.shot('330-'+breed+'-au-pied');
+      await g.key('y');await page.locator('[data-hound-order=seek]').waitFor();await g.pause(900);await g.shot('331-'+breed+'-cherche');
+      await page.locator('[data-hound][data-state=point]').waitFor();await g.pause(500);await g.shot('332-'+breed+'-marque');
+      await g.key('y');await page.locator('[data-hound-order=flush]').waitFor();
+      await page.locator('[data-hound][data-state=bay]').waitFor();
+      for(let i=0;i<6;i++){const a=Number(await page.locator('[data-hound-prey]').getAttribute('data-hound-prey'));if(Math.abs(a)>.12)await g.turn(a,0,.6);}await g.pause(500);await g.shot('333-'+breed+'-abois');
+      (report.chien??={})[breed]={state:await state(),distance:Number(await page.locator('[data-hound]').getAttribute('data-hound-distance'))};
+      await g.key('y');await page.locator('[data-hound-order=heel]').waitFor();
+      await g.context.close();
+    }
+  },
+  /** Beside the hunter: the body, the wound, the dressing. */
+  async chiensoin(){
+    const g=await open('chiensoin',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{biome:'desert',sun:.5,cover:.2},hound:{breed:'cornu',distance:2.1,bearing:.35,health:0,down:true},hunt:{health:100,kits:1},animals:[],third:true,quality:'high'});
+    await page.locator('[data-hound][data-down]').waitFor();await g.pause(500);await g.shot('334-a-terre');
+    await g.key('h');await page.locator('[data-hound]:not([data-down])').waitFor();await g.pause(900);await g.shot('335-releve');
+    assert.equal((await g.hud()).huntKits,'0');
+    await g.key('l');await page.getByRole('button',{name:'Chenil',exact:true}).click();await page.locator('[data-kennel-hound]').waitFor();await g.shot('336-chenil');
+    assert.equal(await page.locator('[data-kennel-adopt]:not([disabled])').count(),0,'pas de trophée, pas d’autre chien');
+    await g.context.close();
+  },
+  async lancerapportee(){
+    const g=await open('lancerapportee',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(400000);
+    await g.start({...home,sky:{biome:'desert',sun:.5,cover:.2},hound:{breed:'tresse',distance:3,bearing:.5},animals:[stalker(26)],surveyed:['stalker'],third:true,quality:'eco'});
+    await g.key('2');await page.locator('[data-hunt-spear]').waitFor({state:'attached'});await g.pause(1200);await g.key('y');
+    await page.locator('[data-hound][data-state=back]').waitFor();await page.waitForFunction(()=>Number(document.querySelector('[data-hound]').dataset.houndDistance)<9,null,{polling:60});await g.shot('337-rapporte');
+    await page.locator('[data-hound]:not([data-state=back])').waitFor();await g.context.close();
+  },
+  async chientactile(){
+    const g=await open('chientactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(90000);
+    await g.start({...home,hound:{breed:'tresse',distance:3,bearing:.45,health:70},animals:[stalker(40,.1)],hunt:{health:62},third:true});
+    await page.locator('[data-hound]').waitFor();await g.pause(600);await g.shot('338-chien-390');assert.deepEqual(await g.overlaps(),[]);
+    await page.getByRole('button',{name:'Ordres',exact:true}).tap();await g.pause(200);await g.shot('339-ordres-390');assert.deepEqual(await g.overlaps(),[]);
+    await page.locator('[data-hound-act=guard]').tap();await page.locator('[data-hound-order=guard]').waitFor();await g.context.close();
   },
   async climattactile(){
     const g=await open('climattactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(60000);
