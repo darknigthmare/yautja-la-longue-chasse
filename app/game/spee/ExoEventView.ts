@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {noise, upright} from './ExoCampView';
+import {noise} from './ExoCampView';
 import type {ExoChart} from './ExoGround';
 import {dress, type LivingPools} from './ExoLife';
 import {stance, type MonsterFx} from './ExoMonsterFx';
