@@ -18,14 +18,16 @@ function shell(o: {dome?: XYZ; high?: number; cheek?: number; chin?: number; muz
   ];
 }
 /** Slanted eyes: inner end low. */
-const eyes = (o: {y?: number; x?: number; wide?: number; tall?: number; slant?: number; deep?: number; z?: number} = {}): Volume[] => both([{at: [o.x ?? .047, o.y ?? .112, o.z ?? -.15], r: [o.wide ?? .034, o.tall ?? .0145, o.deep ?? .03], turn: [0, -.35, o.slant ?? .36], k: .006, cut: true, tag: LENS}]);
+const eyes = (o: {y?: number; x?: number; wide?: number; tall?: number; slant?: number; deep?: number; z?: number} = {}): Volume[] => both([{at: [o.x ?? .047, o.y ?? .112, o.z ?? -.15], r: [o.wide ?? .034, o.tall ?? .0145, o.deep ?? .03], turn: [0, -.35, o.slant ?? .36], k: .006, cut: true, tag: LENS, sharp: true}]);
 const brow = (o: {y?: number; r?: number; out?: number; up?: number; z?: number} = {}): Volume[] => both([{from: [.006, o.y ?? .128, o.z ?? -.156], to: [o.out ?? .108, (o.y ?? .128) + (o.up ?? .045), -.085], r0: o.r ?? .014, r1: (o.r ?? .014) * 1.05, k: .008}]);
 
 function visor(metal: Stuff, dark: Stuff): Cast {
-  // The first hunter of the jungle: a flat brow like a cap, straight cheeks, a blunt muzzle cut square.
-  return {volumes: [...shell({cheek: .98}), {from: [0, .139, -.15], to: [0, .215, -.134], r0: .012, r1: .012, k: .02}, ...brow({y: .142, r: .0135, up: .03}), ...both([
-      {from: [.018, .1, -.158], to: [.034, -.03, -.146], r0: .012, r1: .011, k: .012}, {from: [.094, .075, -.1], to: [.05, -.045, -.128], r0: .014, r1: .013, k: .02}, {at: [.062, .02, -.142], r: [.018, .05, .012], turn: [0, -.5, .2], k: .014, cut: true}]),
-    {box: [0, -.035, -.146], half: [.026, .03, .008], round: .008, k: .012}, ...eyes({y: .114, tall: .013}), ...both([{at: [.05, -.012, -.158], r: [.006, .022, .02], k: .004, cut: true, tag: DARK}])],
+  // The first hunter of the jungle: a great cap with a dished plate, its lip falling in a V over two long slits; under it one smooth muzzle, flat in front, hollow at the cheeks.
+  return {volumes: [{at: [0, .1, -.076], r: [.102, .085, .072], k: .03}, {at: [0, .012, -.092], r: [.062, .078, .06], k: .035}, {box: [0, .022, -.142], half: [.031, .052, .014], round: .014, turn: [-.08, 0, 0], k: .022},
+    ...both([{from: [.044, .082, -.136], to: [.112, .1, -.062], r0: .015, r1: .02, k: .024}, {from: [.026, -.036, -.142], to: [.082, -.002, -.066], r0: .013, r1: .016, k: .026}, {at: [.084, .034, -.13], r: [.021, .036, .03], turn: [0, -.7, .3], k: .022, cut: true}]),
+    {at: [0, .222, -.03], r: [.139, .132, .118], turn: [.42, 0, 0], k: .006}, ...both([{from: [0, .137, -.158], to: [.062, .158, -.136], r0: .0115, r1: .012, k: .01}, {from: [.062, .158, -.136], to: [.122, .204, -.066], r0: .012, r1: .011, k: .01}]),
+    {at: [0, .262, -.15], r: [.094, .1, .034], turn: [.5, 0, 0], k: .005, cut: true}, {at: [0, .25, -.074], r: [.104, .108, .062], turn: [.5, 0, 0], k: .006},
+    {box: [0, .1, .13], half: [.3, .4, .1], round: 0, k: .012, cut: true}, ...eyes({x: .05, y: .118, wide: .043, tall: .0095, slant: .4, deep: .034})],
     stuffs: {0: metal, [LENS]: lens, [DARK]: dark},
     extra: f => { for (const s of [-1, 1]) { f.add('mask', new T.CylinderGeometry(.017, .02, .03, 14).rotateZ(PI / 2).translate(s * .116, .13, -.052), dark); f.add('mask', new T.TorusGeometry(.019, .0035, 6, 16).rotateY(PI / 2).translate(s * .131, .13, -.052), metal); }
       for (let i = 0; i < 3; i++) f.add('mask', new T.SphereGeometry(.0042, 8, 6).translate(.127, .175 + (i ? .011 : 0) - .004, -.05 + (i === 1 ? .008 : i === 2 ? -.008 : 0)), ['#b1160c', .2, 0]); }};
@@ -126,5 +128,5 @@ const ready = new Map<MaskId, Cast>();
 /** Casts a mask on the joint `mask`. */
 export function castMask(f: Forge, id: MaskId) {
   const c = ready.get(id) ?? ready.set(id, masks[id]()).get(id)!;
-  f.cast('mask', c.volumes, c.stuffs, .0066, new T.Box3(V(-.2, -.13, -.22), V(.2, .46, .09)), c.relief); c.extra?.(f);
+  f.cast('mask', c.volumes, c.stuffs, .005, new T.Box3(V(-.2, -.13, -.22), V(.2, .46, .09)), c.relief); c.extra?.(f);
 }

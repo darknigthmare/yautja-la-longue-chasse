@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {MATTER_GLSL, matterShade, matterTexture, sheen} from './matter';
 import {both, Sculpture, type Volume, type XYZ} from './sculpt';
 
 /** The body of a hunter: one skin over real muscles, bent by the joints every other view already knows by name.
@@ -90,11 +91,12 @@ const same = new Map<string, Hide>();
 type Hide = {clay: Sculpture; skin: T.BufferGeometry; /** Each limb alone, in its own space: armour is laid on these. */ limb: Record<'trunk' | 'arm-1' | 'arm1' | 'thigh-1' | 'thigh1' | 'shin-1' | 'shin1' | 'foot-1' | 'foot1' | 'fore-1' | 'fore1', Sculpture>; hands: Record<'open-1' | 'open1' | 'grip-1' | 'grip1', T.BufferGeometry>};
 
 /** `tone`: 0 on the belly, 1 on the back and the outer side. `mesh`: how much of the net covers it. */
-function paint(g: T.BufferGeometry, rule: (p: T.Vector3, n: T.Vector3) => {tone: number; mesh: number; limb: T.Vector3; red?: number}) {
+function paint(g: T.BufferGeometry, rule: (p: T.Vector3, n: T.Vector3) => {tone: number; mesh: number; limb: T.Vector3; red?: number}, clay?: Sculpture) {
   const p = g.getAttribute('position'), n = g.getAttribute('normal'), limb = new Float32Array(p.count * 3), wear = new Float32Array(p.count * 3), a = new T.Vector3(), b = new T.Vector3();
   for (let i = 0; i < p.count; i++) { const r = rule(a.fromBufferAttribute(p, i), b.fromBufferAttribute(n, i)); r.limb.toArray(limb, i * 3); wear[i * 3] = r.tone; wear[i * 3 + 1] = r.mesh; wear[i * 3 + 2] = r.red ?? 0; }
   // The visions of the mask read a plain colour, one for the whole hide.
   g.setAttribute('color', new T.BufferAttribute(new Uint8Array(p.count * 3).map((_, i) => [120, 98, 66][i % 3]), 3, true));
+  g.setAttribute('shade', new T.BufferAttribute(clay ? clay.hollows(g) : new Uint8Array(p.count).fill(255), 1, true));
   g.setAttribute('limb', new T.BufferAttribute(limb, 3)); g.setAttribute('wear', new T.BufferAttribute(wear, 3)); return g;
 }
 export {paint};
@@ -113,16 +115,16 @@ export function hide(b: Build): Hide {
   let i = 0;
   paint(skin, (q, n) => {
     const k = owner[i++], s = k > 4 ? 1 : -1, part = k ? (k - 1) % 4 : -1, at = v.copy(q).applyMatrix4(back[k]).clone();
-    const out = part === 3 ? .5 * n.z + .55 * n.x * s + .1 : part >= 0 ? .55 * n.z + .55 * n.x * s : .8 * n.z + .12 * Math.abs(q.x) / .2 - .1;
+    const out = part === 3 ? .5 * n.z + .55 * n.x * s + .16 : part >= 0 ? .55 * n.z + .6 * n.x * s + .2 : .72 * n.z + .34 * smooth(Math.abs(q.x), .09, .21) - .06;
     const high = part < 0 ? smooth(q.y, .6, .78) * .5 : part === 2 ? .45 : part === 1 ? .12 + .5 * smooth(-at.y, .1, .4) : 0;
     const mesh = part === 2 ? 0 : part === 1 ? 1 - smooth(-at.y, .02, .06) : part === 3 ? smooth(-at.y, .06, .1) * (1 - smooth(-at.y, .3, .34)) : part === 0 ? 1 : 1 - smooth(q.y, .66, .7);
     return {tone: clamp(.5 + .62 * out + high, 0, 1), mesh, limb: at.setY(at.y + (part < 0 ? 3 : part))};
-  });
+  }, whole);
   const hands = {} as Hide['hands'];
   for (const s of [-1, 1] as const) for (const pose of ['open', 'grip'] as const) {
     const clay = new Sculpture().add(forearm(b, s));
     for (const d of digits(s, pose === 'grip')) d.bones.forEach(([a, c], q) => clay.add([{from: a.toArray(), to: c.toArray(), r0: d.r * (1.02 - .08 * q), r1: d.r * (.94 - .1 * q), k: q ? .006 : .016}, {at: a.toArray(), r: [d.r * 1.12, d.r * 1.12, d.r * 1.12], k: .008}]));
-    hands[`${pose}${s}`] = paint(clay.skin(.0092, new T.Box3(V([-.13, -.56, -.15]), V([.13, .07, .09]))), (q, n) => ({tone: clamp(.5 + .55 * n.x * s + .25 * n.z + .35 * smooth(-q.y, .28, .4), 0, 1), mesh: 0, limb: q.clone().setY(q.y + 6)}));
+    hands[`${pose}${s}`] = paint(clay.skin(.0092, new T.Box3(V([-.13, -.56, -.15]), V([.13, .07, .09]))), (q, n) => ({tone: clamp(.5 + .55 * n.x * s + .25 * n.z + .35 * smooth(-q.y, .28, .4), 0, 1), mesh: 0, limb: q.clone().setY(q.y + 6)}), clay);
   }
   const made = {clay: whole, skin, limb, hands}; same.set(id, made); return made;
 }
@@ -142,13 +144,9 @@ export function claws(s: number, where: 'open' | 'grip' | 'foot') {
 const noise = `
   float sHash(vec3 p){p=fract(p*.3183+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
   float sNoise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(sHash(i),sHash(i+vec3(1,0,0)),f.x),mix(sHash(i+vec3(0,1,0)),sHash(i+vec3(1,1,0)),f.x),f.y),mix(mix(sHash(i+vec3(0,0,1)),sHash(i+vec3(1,0,1)),f.x),mix(sHash(i+vec3(0,1,1)),sHash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-  vec2 sCells(vec3 p){vec3 i=floor(p),f=fract(p);float a=9.,b=9.;for(int z=-1;z<=1;z++)for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec3 g=vec3(x,y,z),q=i+g,o=vec3(sHash(q),sHash(q+37.),sHash(q+71.));vec3 r=g+o*.8+.1-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return vec2(sqrt(a),sqrt(b));}`;
-/** The sky that metal and wet hide give back: without it a body against the light is a black hole. */
-export const sheen = (metal: string, edge: number) => `#include <emissivemap_fragment>
-        #if NUM_HEMI_LIGHTS>0
-        {float rim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);vec3 sky=getHemisphereLightIrradiance(hemisphereLights[0],normal)*RECIPROCAL_PI;
-        totalEmissiveRadiance+=sky*(diffuseColor.rgb*(${metal})+(.04+diffuseColor.rgb*.6)*rim*${edge.toFixed(2)});}
-        #endif`;
+  vec2 sCells(vec3 p){vec3 i=floor(p),f=fract(p);float a=9.,b=9.;for(int z=-1;z<=1;z++)for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec3 g=vec3(x,y,z),q=i+g,o=vec3(sHash(q),sHash(q+37.),sHash(q+71.));vec3 r=g+o*.8+.1-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return vec2(sqrt(a),sqrt(b));}
+  // Freckles: each with its own size, some missing, torn at the edge.
+  float sDots(vec3 p,float many,float ragged){p+=ragged;vec3 i=floor(p-.5);float s=0.;for(int k=0;k<8;k++){vec3 q=i+vec3(k&1,k>>1&1,k>>2);float h=sHash(q),r=.1+.32*h*h;vec3 c=q+.5+(vec3(sHash(q+37.),sHash(q+71.),sHash(q+13.))-.5)*.7;s=max(s,step(1.-many,sHash(q+5.))*(1.-smoothstep(r*.72,r,length(p-c))));}return s;}`;
 /** Middle of each wound in the space of its limb: left arm, right arm, left leg, right leg, flank. The outside of a limb is where a blow lands. */
 export const WOUNDS: {joint: string; at: XYZ; out: XYZ}[] = [
   {joint: 'shoulder-1', at: [-.05, -.2, -.066], out: [-.55, 0, -.84]}, {joint: 'shoulder1', at: [.05, -.2, -.066], out: [.55, 0, -.84]},
@@ -163,31 +161,39 @@ export function skinMaterial(look: SkinLook) {
   m.userData.hurt = hurt;
   m.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, own, own2);
-    shader.vertexShader = 'attribute vec3 limb,wear;varying vec3 sAt,sWear,sPos;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nsAt=limb;sWear=wear;sPos=position;');
-    shader.fragmentShader = `varying vec3 sAt,sWear,sPos;uniform vec3 sPale,sMid,sDark,sSpot,sNet,sFlush,sWeave;uniform float sCloth,sBands,sHot, sPattern,sScale,sWet,sMesh;uniform vec2 sHurt[5];uniform vec3 sHurtAt[5],sHurtOut[5];float sHigh,sRope,sBlood;${noise}\n` + shader.fragmentShader
+    shader.uniforms.mMap = {value: matterTexture()};
+    shader.vertexShader = 'attribute vec3 limb,wear;attribute float shade;varying vec3 sAt,sWear,sPos,sNor;varying float sShade;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nsAt=limb;sWear=wear;sPos=position;sNor=normal;sShade=shade;');
+    shader.fragmentShader = `varying vec3 sAt,sWear,sPos,sNor;varying float sShade;uniform vec3 sPale,sMid,sDark,sSpot,sNet,sFlush,sWeave;uniform float sCloth,sBands,sHot, sPattern,sScale,sWet,sMesh;uniform vec2 sHurt[5];uniform vec3 sHurtAt[5],sHurtOut[5];float sHigh,sRope,sBlood,sCave,sPolish;${noise}${MATTER_GLSL}\n` + shader.fragmentShader
       .replace('#include <color_fragment>', `{
         vec3 p=sPos;float wide=max(length(fwidth(p)),1e-5),fine=1.-smoothstep(.0011,.0032,wide);
         float big=sNoise(p*7.)*.6+sNoise(p*17.)*.4,tone=sWear.x+(big-.5)*1.05;
-        vec2 scale=fine>0.?sCells(p*sScale):vec2(.4,.8);float gap=smoothstep(.02,.26,scale.y-scale.x);
-        float broad=1.-smoothstep(.003,.009,wide);vec2 lump=broad>0.?sCells(p*vec3(36.,46.,36.)):vec2(.4,.8);float knob=smoothstep(.0,.34,lump.y-lump.x)*smoothstep(.1,.5,tone);
+        // Pads of leather everywhere; gravel where the hide darkens, folds in the face.
+        vec3 sn=normalize(sNor);float face=step(8.,sAt.y),rough_=clamp(smoothstep(.42,.86,tone)+.75*step(.5,sPattern)*step(sPattern,1.5),0.,1.);
+        vec4 pad=mLook(p,sn,0.,sScale*mix(.075,.105,face),mix(.7,.5,face)),knob=mLook(p,sn,1.,sScale*mix(.068,.115,face),1.15*rough_);
+        sCave=mix(1.,smoothstep(.25,.74,pad.z),.55)*mix(1.,smoothstep(.12,.8,knob.z),rough_*.85);sPolish=mix(pad.w,knob.w-.12*face,rough_)-.5;
         vec3 tint=mix(sPale,sMid,smoothstep(.18,.5,tone));tint=mix(tint,sDark,smoothstep(.5,.86,tone));
-        if(sPattern<.5){vec2 c=sCells(p*34.+big*2.);float s=1.-smoothstep(.2,.36,c.x);tint=mix(tint,sSpot,s*smoothstep(.12,.42,tone)*(1.-.45*smoothstep(.6,1.,tone))*.9);
-          vec2 d=sCells(p*13.);tint=mix(tint,sDark,(1.-smoothstep(.22,.5,d.x))*smoothstep(.3,.62,tone)*.7);}
+        if(sPattern<.5){float torn=.3*sNoise(p*170.),many=smoothstep(.12,.6,tone);
+          float s=max(max(sDots(p*150.,.12+many*.8,torn),sDots(p*88.+9.,many*.75,torn)*fine),sDots(p*40.+3.,many*.42*(1.-face*.5),torn*.7));tint=mix(tint,sSpot,s*(1.-.3*smoothstep(.7,1.,tone))*.9);
+          tint=mix(tint,sDark,smoothstep(.52,.7,sNoise(p*15.)*.7+sNoise(p*38.)*.3+.2*(tone-.4))*smoothstep(.25,.62,tone)*.7);}
         else if(sPattern<1.5){vec2 c=sCells(p*vec3(30.,24.,30.)+big*.8);float web=smoothstep(.05,.24,c.y-c.x),hot=sHot*smoothstep(.52,.72,sNoise(p*5.3+3.));tint=mix(mix(tint,mix(sPale,sFlush,hot),.62),mix(tint,sSpot,mix(.16,.82,smoothstep(.12,.5,tone+.25*hot))),web);}
         else if(sPattern<2.5){float w=sin(p.y*46.+5.*sNoise(p*vec3(9.,5.,9.))+3.*abs(p.x)*9.);tint=mix(tint,sSpot,smoothstep(.35,.75,w)*smoothstep(.22,.6,tone)*.85);}
         else{float c=sNoise(p*vec3(38.,24.,38.));tint=mix(tint,sSpot,smoothstep(.45,.8,c)*.6*smoothstep(.1,.5,tone));tint*=.86+.28*sNoise(p*70.);}
+        // Marbling: brown runs under the pale hide, thicker where the leather folds.
+        if(sPattern<.5||sPattern>1.5){float vein=1.-abs(2.*sNoise(p*vec3(26.,20.,26.)+2.*big)-1.),cloud=sNoise(p*19.+7.);tint=mix(tint,mix(sMid,sSpot,.25),(.5*smoothstep(.8,1.,vein)+.42*smoothstep(.42,.8,cloud))*(.45+.55*smoothstep(-.1,.4,tone))*(1.-.45*face));}
+        // The crown is a crust of its own, almost black, and it eats into the brow by freckles.
+        if(face>.5){float crust=smoothstep(.62,.95,sWear.x+(big-.5)*.7+.5*(sNoise(p*64.)-.5));tint=mix(tint,mix(sSpot,sDark,.45),crust*.82*step(sPattern,1.5));}
         // Bands from the brow to the back of the crown, broken into spots.
         if(sBands>.5&&sAt.y>8.){float up=smoothstep(.17,.25,sAt.y-9.),side=abs(p.x)*62.+1.6*sNoise(p*vec3(16.,30.,16.)),band=smoothstep(.2,.75,sin(side*1.9-1.1));tint=mix(tint,sSpot,band*up*(.35+.5*sNoise(p*vec3(60.,24.,60.))));}
         tint=mix(tint,mix(vec3(.3,.11,.09),vec3(.055,.008,.008),smoothstep(.6,1.,sWear.z)),sWear.z);
-        tint*=mix(1.,.72+.36*gap,fine*.9)*mix(1.,.74+.34*knob,broad*smoothstep(.1,.45,tone));tint*=.84+.3*sNoise(p*31.);sHigh=gap*.0006*fine+knob*.0013*broad;
+        tint*=.5+.58*sCave;tint=mix(tint,tint*vec3(1.1,.9,.8),smoothstep(.45,.75,sNoise(p*11.+5.))*.5);tint*=.86+.28*sNoise(p*31.);sHigh=0.;
         // Cords cross in diamonds and never meet the skin at a seam.
-        float turn=atan(sAt.x,-sAt.z)*.159155,n=sAt.y>2.?24.:12.,net=smoothstep(.45,.55,sWear.y)*sMesh;
-        float along=sAt.y*(sAt.y>2.?17.:19.),wa=min(fwidth(turn),fwidth(fract(turn+.5)))*n,wb=fwidth(along);
+        float turn=atan(sAt.x,-sAt.z)*.159155,n=sAt.y>2.?32.:16.,net=smoothstep(.45,.55,sWear.y)*sMesh;
+        float along=sAt.y*(sAt.y>2.?22.:25.),wa=min(fwidth(turn),fwidth(fract(turn+.5)))*n,wb=fwidth(along);
         vec2 lines=vec2(turn*n*.5+along*.5,turn*n*.5-along*.5);vec2 off=abs(fract(lines+.5)-.5);float px=.5*(wa+wb);
-        float half_=.052;vec2 cord=1.-smoothstep(vec2(half_-px*.5),vec2(half_+px*.75),off);sRope=max(cord.x,cord.y)*net*min(1.,.12/max(px,.001)*.9);
-        vec2 round_=sqrt(max(vec2(0.),1.-pow(off/half_,vec2(2.))));sHigh+=sRope*max(round_.x,round_.y)*.0022;
+        float half_=.042;vec2 cord=1.-smoothstep(vec2(half_-px*.5),vec2(half_+px*.75),off);sRope=max(cord.x,cord.y)*net*min(1.,.12/max(px,.001)*.9);
+        vec2 round_=sqrt(max(vec2(0.),1.-pow(off/half_,vec2(2.))));sHigh+=sRope*max(round_.x,round_.y)*.0017;
         float shade=1.-.35*(1.-smoothstep(half_,half_*2.6,min(off.x,off.y)))*net;
-        float torso=1.-smoothstep(.001,.02,length(sAt-sPos-vec3(0.,3.,0.))),cloth=min(1.,sCloth)*(sAt.y<2.||torso>.5?smoothstep(.45,.55,sWear.y):sAt.y<4.&&sCloth>1.5?1.:0.);if(cloth>0.){float thread=.5+.5*sin(turn*620.)*sin(sAt.y*700.);tint=mix(tint,sWeave*(.78+.3*thread*fine+.3*sNoise(p*9.)),cloth);sHigh*=1.-cloth*.8;}
+        float torso=1.-smoothstep(.001,.02,length(sAt-sPos-vec3(0.,3.,0.))),cloth=min(1.,sCloth)*(sAt.y<2.||torso>.5?smoothstep(.45,.55,sWear.y):sAt.y<4.&&sCloth>1.5?1.:0.);if(cloth>0.){float thread=.5+.5*sin(turn*620.)*sin(sAt.y*700.);tint=mix(tint,sWeave*(.78+.3*thread*fine+.3*sNoise(p*9.)),cloth);sHigh*=1.-cloth*.8;mSlope*=1.-cloth;sCave=mix(sCave,1.,cloth);}
         diffuseColor.rgb=mix(tint*shade,sNet,sRope);
         // Three claw strokes, and the blood that runs from them, bright as it was in the leaves.
         sBlood=0.;
@@ -201,11 +207,11 @@ export function skinMaterial(look: SkinLook) {
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.05,.09,.01),cut*open*.8);sBlood=max(sBlood,open*max(max(run,pool),cut*.55));}
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.66,.0),sBlood*.94);
       }`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(.72,.34,sWet),.85,sRope);roughnessFactor=mix(roughnessFactor,.25,sWear.z);roughnessFactor=mix(roughnessFactor,.12,sBlood);')
-      .replace('#include <emissivemap_fragment>', sheen('.3', 1) + '\ntotalEmissiveRadiance+=vec3(.12,.7,.0)*sBlood*.42;')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(mix(.76,.36,sWet)+sPolish*.7+.14*(1.-sCave),.16,1.);roughnessFactor=mix(roughnessFactor,.85,sRope);roughnessFactor=mix(roughnessFactor,.25,sWear.z);roughnessFactor=mix(roughnessFactor,.12,sBlood);')
+      .replace('#include <emissivemap_fragment>', sheen('.16', 1, 'sShade*sCave') + '\ntotalEmissiveRadiance+=vec3(.12,.7,.0)*sBlood*.42;')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        {vec3 vx=dFdx(-vViewPosition),vy=dFdy(-vViewPosition);vec3 r1=cross(vy,normal),r2=cross(normal,vx);float det=dot(vx,r1);
-         vec2 dh=vec2(dFdx(sHigh),dFdy(sHigh));vec3 g=sign(det)*(dh.x*r1+dh.y*r2);normal=normalize(abs(det)*normal-g);}`);
+        mSlope*=1.-.8*sRope;normal=mTilt(sPos,vViewPosition,normal,vec2(dFdx(sHigh),dFdy(sHigh)));`)
+      .replace('#include <aomap_fragment>', matterShade('sShade*mix(1.,sCave,.6)'));
   };
   m.customProgramCacheKey = () => 'yautja-hide';
   return m;

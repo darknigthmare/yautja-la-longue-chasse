@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {clad} from './matter';
 import type {Sculpture} from './sculpt';
 
 /** The locks of a hunter. They are living flesh, not hair: heavy, elastic at the root, free at the tip.
@@ -20,7 +21,7 @@ export type Bar = {on: 'neck' | 'trunk' | 'shoulder-1' | 'shoulder1'; a: T.Vecto
 
 export const lockTuning = {
   step: 1 / 60, most: 4, gravity: 9.8, damp: .974, /** How much the first nodes keep the shape of the root. */ hold: [1, 1, .3, .09], bend: .07, /** Share of a bend that gives no speed. */ dull: .5, /** What the air takes from the thinnest, each step. */ drag: .035, passes: 3, grip: .3,
-  /** Beyond this speed the head carries the locks with it, in m/s. */ carry: 9, /** Up and down: a change of posture is no fall. */ lift: 2.2, /** Heavy locks in air: beyond this speed around the head they are held back, in m/s. */ fling: 2.6, /** Share of the head's speed that the air around the locks shares. */ wake: .8, /** And the turn, in radians a second: a body spun by the camera takes its locks along. */ spin: 6.5, /** A jump of so many metres, or a gap of so many seconds, is not a movement. */ jump: 3, gap: .3, settle: 120,
+  /** Beyond this speed the head carries the locks with it, in m/s. */ carry: 9, /** Up and down: a change of posture is no fall. */ lift: 2.2, /** Heavy locks in air: beyond this speed around the head they are held back, in m/s. */ fling: 2.6, /** Slower than this they are only settling, and the skin they lie on stops them, in m/s. */ lull: .07, /** Share of the head's speed that the air around the locks shares. */ wake: .8, /** And the turn, in radians a second: a body spun by the camera takes its locks along. */ spin: 6.5, /** A jump of so many metres, or a gap of so many seconds, is not a movement. */ jump: 3, gap: .3, settle: 120,
   /** Metres from the eye: beyond the first the chains move every other frame, beyond the second they go stiff with the head. */ near: 10, far: 32,
 };
 const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), {PI, sin, cos, abs, max, min, floor, sqrt} = Math, clamp = T.MathUtils.clamp, smooth = T.MathUtils.smoothstep;
@@ -149,7 +150,7 @@ export class Locks extends T.Skeleton {
       for (let j = 0; j < n; j++) {
         const q = base + j * 3, hold = s.quill ? .7 : t.hold[j] ?? 0;
         if (j > 1) {
-          const sx = x[q] - old[q] - fx, sy = x[q + 1] - old[q + 1] - fy, sz = x[q + 2] - old[q + 2] - fz, speed = sqrt(sx * sx + sy * sy + sz * sz), keep = speed > t.fling * h ? air * t.fling * h / speed : air;
+          const sx = x[q] - old[q] - fx, sy = x[q + 1] - old[q + 1] - fy, sz = x[q + 2] - old[q + 2] - fz, speed = sqrt(sx * sx + sy * sy + sz * sz), keep = speed > t.fling * h ? air * t.fling * h / speed : speed < t.lull * h ? air * .9 : air;
           for (let a = 0; a < 3; a++) { const p = x[q + a], v = (p - old[q + a]) * keep; old[q + a] = p; x[q + a] = p + v + (1 - keep) * (a ? a > 1 ? fz : fy : fx) + fall * (a ? a > 1 ? gz : gy : gx); }
         }
         if (hold && j < 4) for (let a = 0; a < 3; a++) { const g = first ? rest[q + a] : was[q + a] + (goal[q + a] - was[q + a]) * k; x[q + a] += (g - x[q + a]) * hold; if (j < 2) old[q + a] = x[q + a]; }
@@ -199,9 +200,11 @@ export class Locks extends T.Skeleton {
       const pull = .16 / j; for (let i = 0; i < strands.length; i++) if (strands[i].tied && this.knots[i] + j < n) { const q = (i * n + this.knots[i] + j) * 3, a = i * 2.4, r = (.05 + .012 * j) * scale * sqrt((i + .5) / strands.length); x[q] += (C.x + cos(a) * r - x[q]) * pull; x[q + 1] += (C.y - x[q + 1]) * pull * .4; x[q + 2] += (C.z + sin(a) * r - x[q + 2]) * pull; }
     }
   }
-  private knots?: number[]; private readonly node0 = new T.Vector3();
+  private eased?: Float32Array; private knots?: number[]; private readonly node0 = new T.Vector3();
   private write(m: T.Matrix4) {
-    const {x, bent, turn, nodes: n, count, boneMatrices: out, scale} = this, k = bonesOf(n); if (!out) return; m.decompose(O, H, S); S.setScalar(scale);
+    const {bent, turn, nodes: n, count, boneMatrices: out, scale} = this, k = bonesOf(n), x = this.eased ??= new Float32Array(this.x.length); if (!out) return;
+    // A blow or a shoulder may break the chain; the lock itself only bends.
+    x.set(this.x); for (let pass = 0; pass < 2; pass++) for (let i = 0; i < count; i++) for (let j = 2; j < n - 1; j++) { const q = (i * n + j) * 3; for (let a = q; a < q + 3; a++) x[a] = x[a] * .5 + (x[a - 3] + x[a + 3]) * .25; } m.decompose(O, H, S); S.setScalar(scale);
     for (let i = 0; i < count; i++) for (let b = 0; b < k; b++) {
       const q = (i * k + b) * 3; curveAt(x, i * n, n, b / PARTS, P, C); O.fromArray(turn, q).applyQuaternion(H); Q.setFromUnitVectors(O, C).multiply(H);
       M.compose(P, Q, S); O.fromArray(bent, q); const e = M.elements; for (let c = 0; c < 3; c++) e[12 + c] -= e[c] * O.x + e[4 + c] * O.y + e[8 + c] * O.z; M.toArray(out, (i * k + b) * 16);
@@ -267,7 +270,7 @@ export function growLocks(key: string, o: LockLook, clay: Pick<Sculpture, 'cast'
   const {flesh, bands} = lockShapes(o, strands), put = (g: T.BufferGeometry, m: T.Material, name: string) => {
     const mesh = new T.SkinnedMesh(g, m); mesh.name = name; mesh.bind(locks, new T.Matrix4()); mesh.onBeforeRender = (_r, _s, eye) => { const a = eye.matrixWorld.elements, b = root.matrixWorld.elements; locks.far = Math.hypot(a[12] - b[12], a[13] - b[13], a[14] - b[14]); }; g.boundingSphere = mesh.boundingSphere = new T.Sphere(V(0, -.1, .05), .75 + (o.long ?? .54)); root.add(mesh);
   };
-  put(flesh, new T.MeshStandardMaterial({vertexColors: true, roughness: o.grain && o.grain !== 'smooth' ? .62 : .36, metalness: .04}), 'locks');
-  if (bands) put(bands, new T.MeshStandardMaterial({vertexColors: true, roughness: o.band === 'wrap' ? .8 : .36, metalness: o.band === 'wrap' ? .05 : .7}), 'lock-bands');
+  put(flesh, clad(new T.MeshStandardMaterial({vertexColors: true, roughness: o.grain && o.grain !== 'smooth' ? .66 : .47, metalness: 0}), 'lock', 11, .55), 'locks');
+  if (bands) put(bands, clad(new T.MeshStandardMaterial({vertexColors: true, roughness: o.band === 'wrap' ? .8 : .36, metalness: o.band === 'wrap' ? .05 : .7}), o.band === 'wrap' ? 'leather' : 'metal', 16, .5, .8), 'lock-bands');
   return locks;
 }
