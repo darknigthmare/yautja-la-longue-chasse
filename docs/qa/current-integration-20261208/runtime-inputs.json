@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9966,
-  "bytes": 3689355506,
+  "files": 9967,
+  "bytes": 3689380504,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -13204,6 +13204,11 @@
       "sha256": "6c31783bf971b82398d75fc485f18d3f98c2273314443e66dead5f8c537bfc4b"
     },
     {
+      "path": "app/game/spee/matter.ts",
+      "bytes": 11096,
+      "sha256": "8b6302f7f8a0de3235d2931160cf120bd2579dbd32bce8b3e6bdbd44f47acd2e"
+    },
+    {
       "path": "app/game/spee/models.ts",
       "bytes": 21719,
       "sha256": "34eb6fc6b61ad9a6d35fdab7ec2577cf2d9ae1991239cdd1f541df2f5f17e33d"
@@ -13415,8 +13420,8 @@
     },
     {
       "path": "app/game/spee/sculpt.ts",
-      "bytes": 9730,
-      "sha256": "d87eba53f9c8ee51e5f6f9a43a36e9f593042aecf7510204c5ba7572c820864e"
+      "bytes": 12775,
+      "sha256": "ff5b9e88085fdc567b7acb6f7026ddccf44437e3de0304d5825a1b5f7413d420"
     },
     {
       "path": "app/game/spee/simulation.ts",
@@ -13605,8 +13610,8 @@
     },
     {
       "path": "app/game/spee/yautjaBody.ts",
-      "bytes": 25186,
-      "sha256": "dc60b8da57d03c79df4e95e17438874dc861f5e92e70ff2681b0d651e7dcc47b"
+      "bytes": 26499,
+      "sha256": "03357a73c8626863d52b8b8693a9d23a7d0d0ee1fb50a9d8f1de77004d409d0b"
     },
     {
       "path": "app/game/spee/yautjaFleet.ts",
@@ -13615,8 +13620,8 @@
     },
     {
       "path": "app/game/spee/yautjaForge.ts",
-      "bytes": 13039,
-      "sha256": "92c2db6ff8d074663c7d1b2585da6079393461bd465eac57442fb7fd4e21ed36"
+      "bytes": 14058,
+      "sha256": "74ee1ae1432b90bdcfea69484685dc059f07dbf79443983bf159450694da0b5e"
     },
     {
       "path": "app/game/spee/yautjaGait.ts",
@@ -13625,23 +13630,23 @@
     },
     {
       "path": "app/game/spee/yautjaHead.ts",
-      "bytes": 13689,
-      "sha256": "ecc58d3c752ae245e16e0351defaf9535c167f316fd29c5486ac65c91a05b770"
+      "bytes": 19688,
+      "sha256": "c46ad0174062e3e2666dc739eb7b518591da503db6f26c0d981bab9c5ddd3ed0"
     },
     {
       "path": "app/game/spee/yautjaHunter.ts",
-      "bytes": 13855,
-      "sha256": "1f305500b8aff757744c8cc305287e4ef9a96905ccc4c00a214a789cd61530fb"
+      "bytes": 15236,
+      "sha256": "003eb70dc6cee72d1d69f33a03a14b8af3e173bdfc4c0c16202b489c507c278f"
     },
     {
       "path": "app/game/spee/yautjaLocks.ts",
-      "bytes": 30118,
-      "sha256": "8856785d6ec74c4c75502ff5709d291645d63a1d57145440df856f5a1d92a1df"
+      "bytes": 30752,
+      "sha256": "5f0a7cf54db26f375dc3c5779682268171e733459af4f741c3674efe23f69dbb"
     },
     {
       "path": "app/game/spee/yautjaMasks.ts",
-      "bytes": 26255,
-      "sha256": "13dd1a8e49b8df07c5daac2ff1f27f53431b466a1af6c0f6de06f701293e11b8"
+      "bytes": 26766,
+      "sha256": "bbd97e645dac1972f211f9f8510f72dc5f513e5473118bb3cb738497ed98eb2e"
     },
     {
       "path": "app/game/spee/yautjaMedicomp.ts",
