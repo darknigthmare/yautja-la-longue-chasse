@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9951,
-  "bytes": 3689154401,
+  "bytes": 3689154910,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -44870,8 +44870,8 @@
     },
     {
       "path": "scripts/qa-warp-prototype-search-v10.mjs",
-      "bytes": 35636,
-      "sha256": "d66dfbeae41992697ee52e71f895cd3882ec1c6c4ac0db982bf29c77d0a23112"
+      "bytes": 36145,
+      "sha256": "01fd19e6da92582ffa54ec693e0053b9f2046ca946d05a38071e1978a2b041b9"
     },
     {
       "path": "scripts/qa-warp-prototype-v9.mjs",
