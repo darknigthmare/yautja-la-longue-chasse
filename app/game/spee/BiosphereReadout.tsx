@@ -1,13 +1,13 @@
-import {biosphereAudit,SENSE_RANGE} from './biosphere';
+import {biosphereAudit,lifeNow,SENSE_RANGE} from './biosphere';
 import type {SpaceLog} from './space';
 import css from './BiosphereReadout.module.css';
 
 export function BiosphereReadout({log}:{log:SpaceLog}){
   const a=biosphereAudit(log);
   if(!a)return null;
-  const signal=a.fleeing?'Fuite':a.tracking?'Chasse':a.moving?'Migration':'';
+  const signal=lifeNow(log)||(a.fleeing?'Fuite':a.tracking?'Chasse':a.moving?'Migration':'');
   return <details className={css.audit} data-biosphere="" data-grazers={a.grazers}
-    data-hunters={a.hunters} data-stress={a.stress} data-food={a.food}>
+    data-hunters={a.hunters} data-stress={a.stress} data-food={a.food} data-life={lifeNow(log)||undefined}>
     <summary aria-label="Bilan de la biosphère">
       Faune {a.grazers+a.hunters}{a.stress>0?<em> · Sol {a.stress} %</em>:signal&&' · '+signal}
     </summary>

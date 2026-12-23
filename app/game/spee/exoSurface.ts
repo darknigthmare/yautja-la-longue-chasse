@@ -1,7 +1,7 @@
 import relief from './data/exoRelief.json';
 import {stream as water} from './data/exoIdentity.json';
 import {ride as reins} from './data/exoMounts.json';
-import {disturbBiosphere,stepBiosphere,type ResidentControl} from './biosphere';
+import {disturbBiosphere,stepBiosphere,type ResidentControl,type Surroundings} from './biosphere';
 import {clearOfGalleries,excavateGallery,validFloor,validGalleries} from './exoGalleries';
 import {GALLERY_WIDTH} from './gallery';
 import {V,mul,dot,unit,norm,clamp,starSystem,type StarNode} from './starCatalog';
@@ -202,13 +202,13 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
 }
 
 /** An active hunt passes its controller so that engaged animals are steered once. */
-export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:ResidentControl){
+export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:ResidentControl,around?:Surroundings){
   const b=log.interstellar&&starLanding(log.interstellar);
   if(!b||log.exo?.body!==b.id||seconds<=0||
     ![seconds,c.yaw,c.pitch,c.lift,c.right,c.forward].every(Number.isFinite))return;
   const duration=Math.min(60,seconds),steps=Math.ceil(duration*60);
   for(let i=0;i<steps&&log.exo;i++)tick(log,b,c,duration/steps);
-  if(log.exo)stepBiosphere(log,duration,controlled);
+  if(log.exo)stepBiosphere(log,duration,controlled,around);
 }
 
 /** The wall under the hands: its slope (rise over run) and the bearing that climbs it. */
