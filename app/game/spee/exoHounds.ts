@@ -34,6 +34,11 @@ export function readHounds(raw: string | null): HoundRegister | null {
   } catch { return null; }
 }
 export const activeHound = (r: HoundRegister) => r.hounds.find(h => h.id === r.active) ?? null;
+/** Horned hounds hunt together: those of the kennel that walk behind the active one. `out`: already on the ground, even wounded. */
+export function packOf(r: HoundRegister, out: ReadonlySet<string> = new Set()) {
+  const lead = activeHound(r);
+  return lead?.breed === data.pack.breed ? r.hounds.filter(h => h.id !== lead.id && h.breed === lead.breed && !h.at && (!h.down || out.has(h.id))).slice(0, data.pack.most - 1) : [];
+}
 export const amendHound = (r: HoundRegister, id: string, change: Partial<Hound>): HoundRegister => ({...r, hounds: r.hounds.map(h => h.id === id ? {...h, ...change} : h)});
 export const houndWord = (bond: number) => bond >= 85 ? 'Inséparable' : bond >= 55 ? 'Loyal' : bond >= 30 ? 'Attentif' : 'Méfiant';
 /** `call` brings it back to its box from wherever it was left: nothing is lost for good. */

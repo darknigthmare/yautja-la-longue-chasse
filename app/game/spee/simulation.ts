@@ -1,6 +1,6 @@
 import {stepStation} from './stationInterior';
 import {stepExo} from './exoSurface';
-import type {ResidentControl} from './biosphere';
+import type {ResidentControl,Surroundings} from './biosphere';
 import { flyMapped, localGate, meridianTurn, mappedBody, roaming } from './remoteFlight';
 import {beginDocking, capture, dockStart, DOCK_SECONDS, DOCK_FAST, dockingInstruction, isDockingState, stepDocking} from './docking';
 import {newSpace, bayCommand, validSpace, separate, spaceCommand, berthOffset, groundGate, sameOrbit, spaceRate as helmRate, helm, speed, type SpaceLog} from './space';
@@ -12,6 +12,7 @@ import { createWildlife, isHerdMemory, rememberHerd, type HerdMemory, inspectWil
 import { checked, skiffOnly, stops, stopCount, resolveSite, validReport } from './places';
 import { LAUNCH_SECONDS, bayPose, bayInstruction } from './launch';
 import { hangarBlocked, hangarFloor } from './Hangar';
+import { atClanTable, atWarDoor, clanPlace } from './clanDeck';
 import { isFlagshipHullId, type FlagshipHullId } from '../systems/flagshipHulls';
 import { expeditionHull, selectedHullId } from './hull';
 import {validSolarCuts,type SolarCut} from './solarExcavation';
@@ -312,7 +313,8 @@ export function rescueBlock(s:SpeeState,m?:TerrainModel) {
 }
 export function message(s:SpeeState,m?:TerrainModel) {
   switch(s.phase) {
-    case 'hangar': return s.visited ? (distance(s.player,point(17))<2.1?'Déposer le rapport':'Rejoins la borne au fond du hangar')
+    case 'hangar': if(clanPlace(s.player))return atClanTable(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Choisir une destination'):atWarDoor(s.player)?'Rejoindre le parti de guerre':clanPlace(s.player)!;
+      return s.visited ? (distance(s.player,point(17))<2.1?'Déposer le rapport':'Rejoins la borne au fond du hangar')
       : distance(s.player,point(.7))<1.1?'Prendre les commandes':s.player.z<6&&Math.abs(s.player.x)<.84?'Avance jusqu’au siège':'Rejoins le vaisseau par la rampe';
     case 'space':return !s.space?.skiff?'Rejoindre le hangar':s.space.body?'Descendre vers '+BODY[s.space.body].name:'Descendre vers la Terre';
     case 'cockpit':return s.space?.free?'Décoller sans destination':'Décoller vers '+siteFor(s).name;
@@ -360,7 +362,8 @@ function enter(s:SpeeState,phase:Phase) {
 }
 export function canInteract(s:SpeeState,m?:TerrainModel) {
   switch(s.phase) {
-    case 'hangar':return s.visited?distance(s.player,point(17))<2.1:distance(s.player,point(.7))<1.1;
+    case 'hangar':if(clanPlace(s.player))return atWarDoor(s.player)||!s.visited&&atClanTable(s.player);
+      return s.visited?distance(s.player,point(17))<2.1:distance(s.player,point(.7))<1.1;
     case 'release':return !!m&&!winchBlock(m,s.zone,s.insertion,'release');
     case 'flight':return !!m&&!m.landing(s.ship.x,s.ship.z);
     case 'foot':
@@ -907,7 +910,7 @@ function suit(s:SpeeState,c:Controls,m:TerrainModel,dt:number) {
   return {...c,forward:!close&&Math.abs(turn)<.15?1:0};
 }
 
-export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:number)=>void,controlled?:ResidentControl) {
+export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:number)=>void,controlled?:ResidentControl,around?:Surroundings) {
   const dt=1/60;
   // Do not advance on an obsolete model, even for one tick after changing maps.
   if(m&&m.site.id!==s.siteId)return;
@@ -916,7 +919,7 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
   if(s.phase==='space'&&s.space){
     const log=s.space;
     if(log.exo){
-      stepExo(log,c,dt,controlled);s.physical+=dt;s.thrust=0;
+      stepExo(log,c,dt,controlled,around);s.physical+=dt;s.thrust=0;
       return;
     }
     if(log.interior){

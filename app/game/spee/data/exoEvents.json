@@ -1,0 +1,22 @@
+{
+  "meteors": {
+    "everyS": 2100, "lastS": 300, "forecastS": 300,
+    "cellM": 240, "slotS": 25, "chance": 0.3, "reachM": 480,
+    "size": [0.55, 1.7], "speedMps": 620, "flightS": 3.6,
+    "warnS": 4, "warnM": 70, "harm": 58, "reachBaseM": 5, "reachPerSizeM": 6, "scareM": 60, "townM": 34, "shipM": 26,
+    "crater": {"lastS": 900, "baseM": 0.9, "perSizeM": 1.25},
+    "iron": {"fromSize": 0.8, "most": 3, "takeM": 2.6, "coolS": 14}
+  },
+  "migration": {
+    "everyS": 2520, "lastS": 600, "forecastS": 180,
+    "cellM": 1500, "chance": 0.9, "count": [21, 30], "paceMps": 1.75, "stepM": 3.1, "laneM": 3.1,
+    "headings": 8, "slope": 0.55, "probeM": 40,
+    "senseM": 1200, "wakeM": 260, "appearM": 100, "townM": 60,
+    "youngEvery": 6, "youngSize": 0.5, "health": 90,
+    "dodgeM": 5, "rush": 2.6, "calmS": 15, "noiseM": 90, "strikeM": 140, "startleM": 7, "startleMps": 4.2,
+    "trample": {"mps": 3, "reachM": 1.25, "damage": 9, "everyS": 1.1},
+    "cover": {"withinM": 9, "least": 3, "scent": 0.25, "sound": 0.5},
+    "follow": {"withinM": 40, "seconds": 45}
+  },
+  "register": {"taken": 80, "followed": 64}
+}

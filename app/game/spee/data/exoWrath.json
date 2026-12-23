@@ -1,0 +1,52 @@
+{
+  "note": "Natural disasters. form: how it moves and hurts. biomes: where it can happen. Distances in metres, times in seconds.",
+  "everyS": 1080, "warnS": 45, "forecastS": 240, "cellM": 560, "chance": 0.85, "reachM": 900, "townM": 130, "shipM": 13,
+  "omenS": 34, "fadeS": 9,
+  "forms": {
+    "vortex": {"lastS": 150, "coreM": 5.5, "graspM": 30, "pullMps": 5.4, "everyS": 0.7, "swayM": 30, "swayPerM": 0.014},
+    "surge": {"lastS": 60, "tailM": 95, "toeM": 12, "ringM": 34, "everyS": 0.8, "carry": 0.5, "slow": 0.4, "edgeM": 14},
+    "flood": {"lastS": 210, "riseS": 40, "ringM": 150, "wadeM": 0.45, "drownM": 1.55, "slow": 0.45, "everyS": 1.5},
+    "quake": {"lastS": 62, "ringM": 420, "shocks": [0, 13, 27, 44], "force": [0.55, 1, 0.45, 0.8], "shakeS": 4.5, "stumbleMps": 4.6, "stumble": 6, "cracks": 9, "crackM": 95, "crackWideM": 1.7, "telegraphS": 1.8, "everyS": 1},
+    "vent": {"lastS": 170, "ringM": 230, "coneM": 13, "bombs": 46, "bombReachM": 5.5, "bombS": 3.4, "lavaMps": 2.6, "lavaM": 170, "lavaWideM": 3.6, "everyS": 0.6},
+    "geysers": {"lastS": 150, "ringM": 62, "count": 11, "cycleS": [9, 15], "burstS": 3.6, "telegraphS": 1.7, "wideM": 2.7, "everyS": 1},
+    "bolts": {"lastS": 90, "ringM": 150, "everyS": 1.7, "telegraphS": 1.25, "wideM": 4.2},
+    "rain": {"lastS": 130, "ringM": 260, "everyS": 2, "ripe": 0.35},
+    "bloom": {"lastS": 80, "ringM": 78, "count": 130, "telegraphS": 1.8, "takeM": 2.4},
+    "ebb": {"lastS": 150, "ringM": 130, "gravity": 0.24},
+    "pulse": {"lastS": 100, "ringM": 480, "cycleS": 14, "burstS": 4.5, "drain": 9}
+  },
+  "kinds": {
+    "tornade": {"form": "vortex", "name": "Tornade", "biomes": ["jungle", "ruins", "other"], "advice": "Partez en travers de sa route", "harm": 15, "pace": 6.4, "high": 210, "wide": 1, "tint": "#8b8a80", "glow": 0},
+    "trombe": {"form": "vortex", "name": "Trombe d’eau", "biomes": ["ocean", "swamp"], "advice": "Partez en travers de sa route", "harm": 11, "pace": 5, "high": 240, "wide": 0.7, "tint": "#9fc0c6", "glow": 0},
+    "brasier": {"form": "vortex", "name": "Tourbillon de feu", "biomes": ["volcano"], "advice": "Fuyez en travers, la chaleur porte loin", "harm": 19, "pace": 4.6, "high": 120, "wide": 0.8, "tint": "#ff7a28", "glow": 1},
+    "derviche": {"form": "vortex", "name": "Derviche de verre", "biomes": ["desert"], "advice": "Il coupe · Partez en travers", "harm": 17, "pace": 7, "high": 130, "wide": 0.75, "tint": "#e8cf9f", "glow": 0.12},
+    "volute": {"form": "vortex", "name": "Volute de spores", "biomes": ["fungal"], "advice": "Partez en travers de sa route", "harm": 12, "pace": 4.4, "high": 150, "wide": 1.1, "tint": "#d58ad8", "glow": 0.5},
+
+    "tsunami": {"form": "surge", "name": "Tsunami", "biomes": ["ocean"], "advice": "Montez sur une hauteur", "harm": 16, "pace": 11, "high": 8.5, "half": 190, "stuff": "water", "tint": "#2f7f8c"},
+    "boue": {"form": "surge", "name": "Coulée de boue", "biomes": ["jungle", "swamp"], "advice": "Quittez le couloir par le côté", "harm": 15, "pace": 8.6, "high": 3.4, "half": 30, "stuff": "mud", "tint": "#4b3524", "down": true},
+    "avalanche": {"form": "surge", "name": "Avalanche", "biomes": ["ice"], "advice": "Quittez le couloir par le côté", "harm": 17, "pace": 13, "high": 5, "half": 48, "stuff": "snow", "tint": "#eef6fb", "down": true},
+    "nuee": {"form": "surge", "name": "Nuée ardente", "biomes": ["volcano"], "advice": "Sortez de son axe, ne courez pas devant", "harm": 24, "pace": 14, "high": 9, "half": 60, "stuff": "ash", "tint": "#4a413e", "down": true},
+    "dune": {"form": "surge", "name": "Dune marcheuse", "biomes": ["desert"], "advice": "Montez, ou laissez-la passer de côté", "harm": 10, "pace": 5.2, "high": 6.5, "half": 85, "stuff": "sand", "tint": "#d9ae72"},
+    "floraison": {"form": "surge", "name": "Marée de spores", "biomes": ["fungal"], "advice": "Elle rampe · Gagnez une hauteur", "harm": 9, "pace": 4.6, "high": 3.2, "half": 120, "stuff": "spore", "tint": "#b765c9"},
+
+    "crue": {"form": "flood", "name": "Crue", "biomes": ["jungle", "swamp", "ocean", "ruins", "other"], "advice": "Quittez la cuvette", "harm": 8, "high": 3, "stuff": "water", "tint": "#5a6a4c"},
+    "acide": {"form": "flood", "name": "Montée d’acide", "biomes": ["fungal", "volcano"], "advice": "Quittez la cuvette, le liquide ronge", "harm": 12, "high": 1.9, "stuff": "acid", "tint": "#a6c832", "bites": true},
+
+    "seisme": {"form": "quake", "name": "Tremblement de terre", "biomes": ["jungle", "desert", "ruins", "volcano", "ocean", "other"], "advice": "Ne courez pas · Surveillez les failles", "harm": 24, "tint": "#1a1512", "glow": 0},
+    "craquement": {"form": "quake", "name": "Séisme de glace", "biomes": ["ice"], "advice": "Ne courez pas · La glace s’ouvre", "harm": 24, "tint": "#0a3144", "glow": 0.25},
+
+    "eruption": {"form": "vent", "name": "Éruption volcanique", "biomes": ["volcano"], "advice": "Éloignez-vous du cône · Gardez le ciel à l’œil", "harm": 30, "tint": "#ff5a1e"},
+    "cryovolcan": {"form": "geysers", "name": "Jets cryovolcaniques", "biomes": ["ice"], "advice": "Le givre annonce chaque jet", "harm": 20, "high": 26, "tint": "#cdefff"},
+    "geysers": {"form": "geysers", "name": "Champ de geysers", "biomes": ["swamp", "ocean", "ruins", "volcano"], "advice": "La vapeur annonce chaque jet", "harm": 18, "high": 17, "tint": "#e6f2f0"},
+
+    "foudre": {"form": "bolts", "name": "Orage de foudre", "biomes": ["jungle", "desert", "ruins", "ocean", "other"], "advice": "Quittez les lueurs au sol", "harm": 36, "tint": "#bcd8ff"},
+    "pluieacide": {"form": "rain", "name": "Pluie acide", "biomes": ["fungal", "swamp", "volcano"], "advice": "Abritez-vous", "harm": 5, "grain": "acid", "tint": "#b8e05a"},
+    "diamants": {"form": "rain", "name": "Pluie de diamants", "biomes": ["ice", "desert"], "advice": "Abritez-vous", "harm": 6, "grain": "gem", "tint": "#e9fbff"},
+
+    "cristaux": {"form": "bloom", "name": "Éclosion de cristal", "biomes": ["ruins", "ice", "desert", "volcano"], "advice": "Quittez les fentes qui luisent", "harm": 26, "tint": "#9fe8ff"},
+    "apesanteur": {"form": "ebb", "name": "Marée de gravité", "biomes": ["ruins", "desert", "fungal", "ice", "other"], "advice": "Tout s’allège · Un bond porte très loin", "harm": 0, "tint": "#9db4ff"},
+    "magnetar": {"form": "pulse", "name": "Impulsion magnétique", "biomes": ["ruins", "volcano", "desert", "ocean", "other"], "advice": "Voile et visions coupés à chaque onde", "harm": 0, "tint": "#c79bff"}
+  },
+  "crystal": {"most": 3, "fromM": 2.4, "lastS": 900},
+  "register": {"lived": 64, "cut": 80}
+}
