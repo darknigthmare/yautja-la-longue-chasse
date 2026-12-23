@@ -10,6 +10,8 @@ import type {MissionReadout} from './exoMissionSession';
 import {HamletBearing,WildPanel} from './ExoWildHud';
 import {BannedPanel} from './ExoBannedHud';
 import {ReservePanel} from './ReserveHud';
+import {RitesPanel} from './RitesHud';
+import type {RitesReadout} from './exoRitesSession';
 import type {ReserveReadout} from './exoReserveSession';
 import type {BannedReadout} from './exoBannedSession';
 import type {WildReadout} from './exoWildSession';
@@ -46,8 +48,8 @@ const phaseName={approach:'Approche',ascent:'Ascension',flight:'Vol libre',lande
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const distance=(n:number)=>n<1000?Math.round(n)+' m':(n/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km';
 type Fires={fire:()=>void;fireAnswer:(index:number)=>void;fireConfirm:()=>void;fireLeave:()=>void};
-type Props={reserve?:ReserveReadout|null;wrath?:WrathReadout|null;event?:EventReadout|null;hound?:HoundReadout|null;climate?:ClimateReadout|null;mission?:MissionReadout|null;errand?:{act:()=>void;close:()=>void};banned?:BannedReadout|null;defy?:()=>void;wrist?:Wrist|null;gauntlet?:(kind?:TechKind|'page'|null)=>void;mount?:MountReadout|null;leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
-export function ExoHud({reserve,event,wrath,hound,climate,mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap,mount:steed}:Props){
+type Props={rites?:RitesReadout|null;reserve?:ReserveReadout|null;wrath?:WrathReadout|null;event?:EventReadout|null;hound?:HoundReadout|null;climate?:ClimateReadout|null;mission?:MissionReadout|null;errand?:{act:()=>void;close:()=>void};banned?:BannedReadout|null;defy?:()=>void;wrist?:Wrist|null;gauntlet?:(kind?:TechKind|'page'|null)=>void;mount?:MountReadout|null;leap?:LeapReadout|null;wild?:WildReadout|null;camp?:CampReadout|null;fires?:Fires;call?:CallProgress|null;ruins?:RuinReadout|null;stela?:()=>void;gear?:GearReadout|null;harvest?:()=>void;consult?:()=>void;hunt?:HuntReadout|null;hunter?:(a:HuntCommand|'thermal')=>void;hold?:(down:boolean)=>void;pull?:(key:'KeyR'|'Digit6',down:boolean)=>void;s:SpeeState;act:(a:ExoAction)=>void;view:()=>void;pad:ReactNode};
+export function ExoHud({rites,reserve,event,wrath,hound,climate,mission,errand,s,act,view,pad,banned,defy,wrist,gauntlet,hunt,hunter,hold,pull,ruins,stela,call,gear,harvest,consult,camp,fires,wild,leap,mount:steed}:Props){
   const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
   if(!b)return null;
   const {phase,onFoot}=e,landed=phase==='landed',assist=phase==='approach'||phase==='ascent';
@@ -118,6 +120,7 @@ export function ExoHud({reserve,event,wrath,hound,climate,mission,errand,s,act,v
     {hunting&&hunt.tech&&!camp?.talk&&!mission?.memory&&gauntlet&&<TechLine tech={hunt.tech} trail={hunt.trail}/>}
     {hunting&&hunt.tech&&!camp?.talk&&gauntlet&&wrist?.open&&<GauntletPanel tech={hunt.tech} wrist={wrist} press={gauntlet}/>}
     {wild&&hunting&&(!reading||town?.notice)&&hold&&<WildPanel wild={wild} hold={hold} consult={()=>consult?.()} quiet={!hunt.sight&&!hunt.threats.length}/>}
+    {rites&&hunting&&hold&&!reading&&!camp?.talk&&!hunt.threats.length&&<RitesPanel r={rites} hold={hold} next={()=>hunter?.('rite')} free={!hunt.trophy}/>}
     {reserve&&hunting&&hold&&!reading&&<ReservePanel r={reserve} hold={hold}/>}
     {banned&&hunting&&hold&&!reading&&<BannedPanel foe={banned} hold={hold} call={()=>defy?.()}/>}
     {steed&&hunting&&hold&&!reading&&<MountPanel mount={steed} hold={hold} quiet={!hunt.sight&&!hunt.threats.length}/>}

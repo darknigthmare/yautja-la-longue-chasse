@@ -50,6 +50,8 @@ const {outputFiles} = await build({
     export {mountSounds} from './exoMountSounds';
     export {STAR_SYSTEMS} from './starCatalog';
     export {ecologyOf, lineages} from './exoLineages';
+    export * as rites from './exoRites';
+    export {ExoRitesSession} from './exoRitesSession';
     export * from './exoRivals';
     export * from './exoRivalSession';
     export {default as rivalData} from './data/exoRivals.json';

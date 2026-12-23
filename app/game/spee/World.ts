@@ -10,7 +10,9 @@ import { Cockpit } from './Cockpit';
 import { Hangar, hangarBlocked } from './Hangar';
 import { ClanRooms } from './ClanRooms';
 import { clanBlocked, clanRoof } from './clanDeck';
-import { TrophyWall } from './TrophyWall';
+import {PieceShelf,wearTrophies} from './ExoRitesView';
+import type {Piece} from './exoRites';
+import { wallBays, TrophyWall } from './TrophyWall';
 import { atTrophyWall, type ExoTake } from './exoTrophies';
 import {become} from './yautjaHunter';
 import { animateHunter, createShip, createHunter, FlightPose, landingConfiguration, setShipFlying, showSamples } from './models';
@@ -51,6 +53,9 @@ export class World {
   readonly still=window.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false};
   /** Register of the hunt, shown on the aft wall of the hangar. */
   takes:readonly ExoTake[]=[];
+  /** Pieces worked at the bench: on the ledges, or worn. */
+  pieces:readonly Piece[]=[];
+  private shelf?:PieceShelf;
   get sighted(){return this.wall?.sight;}
   private lamp=new T.SpotLight(0xe4fdff,145,30,.64,.78);
   private eva=false;
@@ -151,7 +156,7 @@ export class World {
 
   private scout(s:SpeeState,moving:boolean) {
     const actor=this.eva?(this.suited??=createHunter(true)):(this.hunter??=createHunter(false,this.hunterId));
-    if(!this.eva)become(actor,this.hunterId);
+    if(!this.eva){become(actor,this.hunterId);wearTrophies(actor,this.pieces.filter(p=>p.worn));}
     if (!actor.parent) this.scene.add(actor);
     if(this.eva) showSamples(actor,s.samples);
     actor.visible=true;
@@ -518,6 +523,7 @@ export class World {
         // Cockpit.update interpole de l'allée à l'œil de cette coque.
       } else this.walk(s,moving,true);
       if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms());
+      if(this.pieces.length||this.shelf){(this.shelf??=new PieceShelf(this.room!.root,wallBays)).update(this.pieces);}
       if(this.takes.length||this.wall){
         this.wall??=new TrophyWall(this.room!.root);
         this.wall.update(this.takes,s.time,cam,s.phase==='hangar'&&atTrophyWall(s.player),this.still.matches);
@@ -525,7 +531,7 @@ export class World {
     } else {
       this.prepare(s);
       if(!high){
-        this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.room=undefined;
+        this.wall?.dispose();this.wall=undefined;this.shelf?.dispose();this.shelf=undefined;this.room?.dispose();this.room=undefined;
         if(mapped){
           this.relief??=new RemoteTerrain();
           this.relief.foreground(this.scene,s,this.ground!,new T.Vector3().copy(surfaceSun(site,jd)));

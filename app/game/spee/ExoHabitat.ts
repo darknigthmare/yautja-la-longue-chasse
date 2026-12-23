@@ -1,3 +1,4 @@
+import {hangHeight} from './exoRites';
 import * as T from 'three';
 import {drawHerd} from './ExoEventView';
 import type {EventScene} from './exoEventSession';
@@ -209,26 +210,33 @@ export class ExoHabitat{
   private fallen(chart:ExoChart,camera:T.Vector3,time:number){
     const {session,world}=this.hunted!,{save}=session.hunt,{radius}=chart.terrain;
     for(const t of save.takes){
-      if(!sameExoWorld(t,world)||rangeTo(this.viewer!,t,radius).distance>170)continue;
-      const age=save.tick-t.tick,taken=t.takenJd!==null;
+      const borne=session.rites?.carried===t.id,spot=borne?this.viewer!:session.rites?.placeOf(t)??t;
+      if(!sameExoWorld(t,world)||rangeTo(this.viewer!,spot,radius).distance>170)continue;
+      const age=save.tick-t.tick,taken=t.takenJd!==null,rites=session.rites?.doneOn(t.id)??[],hung=rites.includes('hang'),flayed=rites.includes('flay');
+      if(rites.includes('erase'))continue;
       if(taken&&age>tuning.clock.hz*600)continue;
       const gone=session.hunt.tech.melted.find(m=>m.lat===t.lat&&m.lon===t.lon),left=gone?1-(save.tick-gone.tick)/techTuning.solvent.meltTicks:1;
       if(left<=0)continue;
-      const p=chart.position(t),{x,y,z}=p;
+      const p=chart.position(spot),{x,y,z}=p;
       if(p.distanceTo(camera)>130)continue;
       const drop=Math.min(1,age/16),l=this.ecology!.beasts[t.niche],b=beastBuild(l),big=(t.niche==='alpha'?1.24:1)*l.size*1.06*(.25+.75*left);
-      const a=t.tick*.7%6.28,side=t.tick%2?1:-1,fell=drop*drop*(3-2*drop);
+      const a=t.tick*.7%6.28,side=t.tick%2?1:-1,fell=drop*drop*(3-2*drop),lift=hung?hangHeight(b.long*big):0;
       const cold=Math.max(0,1-age/(tuning.clock.hz*240)),heat=this.tint.setHex(0x3a2a9a).lerp(new T.Color(0xff7a2c),cold).getHex();
       this.part(this.shadow,0x3c0710,x,y+.05,z,1.5*big*drop,1,1.1*big*drop,-a);
       // It rolls onto its flank and stays there. A taken skull is no longer drawn.
       const o=this.object,{me,tint}=dress(l,(t.tick%997)/997);
       tint.multiplyScalar(1-.3*fell);
-      o.position.set(x,y+(b.wide*.86*fell)*big,z);o.rotation.set(0,-a,side*1.42*fell,'YXZ');o.scale.setScalar(big);
+      // Without its hide, the red of the muscles.
+      if(flayed)tint.setRGB(1.05,.2,.13);
+      // Across the shoulders, behind the neck.
+      if(borne){const h=chart.yaw(this.viewer!,this.viewer!.heading);o.position.set(x-.16*Math.sin(h),y+1.92,z+.16*Math.cos(h));o.rotation.set(0,-h-Math.PI/2,1.42,'YXZ');}
+      else if(hung){o.position.set(x,y+lift-b.long*big,z);o.rotation.set(-Math.PI/2+.05*Math.sin(time*.9+a),-a,0,'YXZ');}
+      else{o.position.set(x,y+(b.wide*.86*fell)*big,z);o.rotation.set(0,-a,side*1.42*fell,'YXZ');}o.scale.setScalar(big);
       o.updateMatrix();
       // The body turns around its own spine, not around its feet.
       o.matrix.multiply(this.shift.makeTranslation(0,-b.hip*fell,0));
       this.living.add(l,p.distanceTo(camera)<33?0:1,o.matrix,tint,{stride:.7,walk:.34*fell,pitch:-.3*fell,gape:taken?-1:.34*fell,crouch:0,seed:.5,warn:-.5},me.mark,big,heat);
-      if(!taken&&t.value>0)this.part(this.glow,0x89efdc,x,y+1.45*big+.07*Math.sin(time*2.6),z,.075,.15,.075,time);
+      if(!taken&&t.value>0&&!hung)this.part(this.glow,0x89efdc,x,y+1.45*big+.07*Math.sin(time*2.6),z,.075,.15,.075,time);
     }
   }
   private blood(chart:ExoChart){

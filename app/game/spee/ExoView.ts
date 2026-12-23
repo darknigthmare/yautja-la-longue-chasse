@@ -15,6 +15,7 @@ import {ExoHabitat} from './ExoHabitat';
 import {fieldScout} from './PlanetScout';
 import {become,masks,unmask} from './yautjaHunter';
 import {ExoCampView} from './ExoCampView';
+import {RitesGround,wearTrophies} from './ExoRitesView';
 import {ExoCombatView} from './ExoCombatView';
 import {ExoGadgetView} from './ExoGadgetView';
 import {gadgetMarks} from './exoGadgets';
@@ -82,6 +83,7 @@ export class ExoView{
   private warmed=false;
   private readonly hunter:T.Group;
   private readonly combat=new ExoCombatView();
+  private readonly rites=new RitesGround();
   private readonly gadgets=new ExoGadgetView();
   private readonly tech=new ExoTechView();
   private readonly banned=new ExoBannedView();
@@ -326,6 +328,8 @@ export class ExoView{
         this.hunter.position.copy(feet);this.hunter.rotation.set(0,-yaw,0);
       }
       if(become(this.hunter,this.world.hunterId))this.combat.dress(this.hunter);
+      wearTrophies(this.hunter,this.world.pieces.filter(p=>p.worn));
+      if(chart)this.rites.update(foot?hunt?.session:undefined,chart,c.position);
       this.combat.veil(this.hunter,f.time,e.motion>.05,!!session?.hunt.cloaked);
       if(this.hunter.visible)stand(this.hunter);
       if(hang)this.onHide(hang);
@@ -413,7 +417,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.banned.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

@@ -1,3 +1,4 @@
+import {swingTicks} from './exoHunt';
 import * as T from 'three';
 import tuning from './data/exoHuntTuning.json';
 import {animateHunter} from './models';
@@ -306,20 +307,22 @@ export class ExoCombatView {
       eye.clone().addScaledVector(side, first ? .16 : .3).addScaledVector(axis, first ? .95 : .7).add(new T.Vector3(0, -.12, 0)), view.spear);
 
     // One swing: drawn back, slashed across the view, returned to guard.
-    const swing = hunt.blade, length = swing ? swingOf(swing.arm, session.kit)[swing.phase] : 1, {hands} = session;
+    const swing = hunt.blade, length = swing ? swingTicks(swing, session.kit) : 1, {hands} = session, taking = !!hunt.taking || !!session.rites?.busy, link = swing?.link ?? 0;
     const u = swing ? T.MathUtils.clamp(1 - (swing.until - now) / length, 0, 1) : 0;
-    const back = swing?.phase === 'startup' ? smoothstep(u, 0, 1) : swing ? 1 - (swing.phase === 'active' ? u : 1) : 0;
-    const across = swing?.phase === 'active' ? smoothstep(u, 0, 1) : swing?.phase === 'recovery' ? 1 - smoothstep(u, 0, 1) : 0;
+    let back = swing?.phase === 'startup' ? smoothstep(u, 0, 1) : swing ? 1 - (swing.phase === 'active' ? u : 1) : 0;
+    let across = swing?.phase === 'active' ? smoothstep(u, 0, 1) : swing?.phase === 'recovery' ? 1 - smoothstep(u, 0, 1) : 0;
+    // The second cut of the chain comes back the other way.
+    if (swing && link === 1) { const s = smoothstep(u, 0, 1); across = swing.phase === 'startup' ? s : swing.phase === 'active' ? 1 - s : 0; back = swing.phase === 'startup' ? 0 : swing.phase === 'active' ? .7 * s : .7 * (1 - s); }
     const threatened = Object.values(hunt.actors).some(a => a.mode === 'circle' || a.mode === 'tell' || a.mode === 'charge' || a.mode === 'recover');
-    const own = swing?.arm === 'lance' || swing?.arm === 'second', cut = swing?.arm === 'caster' || swing?.arm === 'ranged', style = own || cut ? swingOf(swing!.arm, session.kit).style : undefined, thrust = !!style, heavy = swing?.arm === 'heavy', guard = hunt.guard ? now < hunt.guard.until ? 1 : Math.max(0, (hunt.guard.free - now) / parry.recovery) : 0;
+    const own = swing?.arm === 'lance' || swing?.arm === 'second', cut = swing?.arm === 'caster' || swing?.arm === 'ranged', style = own || cut ? swingOf(swing!.arm, session.kit).style : undefined, thrust = !!style, heavy = swing?.arm === 'heavy' || link === 2 || !!swing?.finish, guard = hunt.guard ? now < hunt.guard.until ? 1 : Math.max(0, (hunt.guard.free - now) / parry.recovery) : 0;
     this.leap = Math.max(0, this.leap - dt * 3.4); this.ring = Math.max(0, this.ring - dt * 3.2);
     const pose = hands.idle && gesture(hands.idle.slot === null ? 'bare' : hands.idle.slot === 'main' ? main.style : idleKind(this.kit[hands.idle.slot]), !!hands.idle.turn, hands.idle.k);
-    const ready = thrust ? 0 : pose?.blades ? pose.blades : guard || now < hunt.riposteUntil || swing || hunt.taking || threatened ? 1 : 0;
+    const ready = thrust ? 0 : pose?.blades ? pose.blades : guard || now < hunt.riposteUntil || swing || taking || threatened ? 1 : 0;
     this.reach = lerp(this.reach, ready, 1 - Math.exp(-dt * 16));
     this.near.scale.z = this.far.scale.z = Math.max(.02, this.reach);
     this.near.visible = this.far.visible = this.reach > .04;
 
-    const busy = !!swing && !cut || !!guard || !!hunt.taking || !!hunt.healUntil;
+    const busy = !!swing && !cut || !!guard || taking || !!hunt.healUntil;
     this.launchers.root.visible = true;
     this.launchers.update(scene, {eye, side, axis, first, pitch: e.pitch, dt, time, still: !!this.motion?.matches, camera, places, at: view.at}, true, busy);
     const gun = busy ? undefined : this.launchers.held(scene);
@@ -351,7 +354,7 @@ export class ExoCombatView {
     this.rig.visible = first;
     if (first) {
       const narrow = Math.min(1, camera.aspect / 1.15), bob = e.motion > .05 ? Math.sin(time * 9) * .012 : Math.sin(time * 1.6) * .004;
-      const heal = hunt.healUntil ? 1 : 0, take = hunt.taking ? 1 : 0;
+      const heal = hunt.healUntil ? 1 : 0, take = taking ? 1 : 0;
       const dodge = now < hunt.dodgeUntil ? 1 : 0;
       this.rig.position.copy(camera.position); this.rig.quaternion.copy(camera.quaternion);
       this.right.position.set(lerp(.24, .3, back) * narrow - .42 * across + take * -.12, -.235 + bob + .1 * back - .06 * across - dodge * .09,
@@ -421,7 +424,7 @@ export class ExoCombatView {
       } else if (this.leap) { arm.rotation.set(1.5 * this.leap, -.4, .1); elbow.rotation.x = .15; hunter.children[0].rotation.x -= .2 * this.leap; }
       else if (swing) { arm.rotation.set(1.05 + .75 * back - .1 * across, -.6 * back + .9 * across, .25 + .5 * back); elbow.rotation.x = .45 + .75 * back; }
       else if (idle) { arm.rotation.set(.42 + arm.rotation.x * .3, 0, .16); elbow.rotation.x = .75; }
-      else if (hunt.taking) { arm.rotation.x = 1.05; elbow.rotation.x = .5; }
+      else if (taking) { arm.rotation.x = 1.05; elbow.rotation.x = .5; }
       if (gun && !gun.cut) this.launchers.far(gun, hunter, e.pitch);
       if (gun && !gun.cut && hands.care) careFar(limbs, hands.care.kind, hands.care.k);
       if (gun && hands.caught) catchFar(limbs, hands.caught);
@@ -437,7 +440,7 @@ export class ExoCombatView {
         for (const s of [1, -1]) { const hip = hunter.getObjectByName('hip' + s), knee = hunter.getObjectByName('knee' + s); if (hip && knee) { hip.rotation.x = lerp(hip.rotation.x, s > 0 ? 1.42 : -.05, down); knee.rotation.x = lerp(knee.rotation.x, s > 0 ? -1.45 : -1.72, down); } }
         hunter.position.y -= .5 * down; other.rotation.set(1.05 * down, .5 * down, -.2); bend.rotation.x = 1.25 * down; arm.rotation.set((1.1 + .1 * press) * down, -.45 * down, .1); elbow.rotation.x = (1.45 - .25 * press) * down;
       }
-      if (hunt.taking || hunt.healUntil) { hunter.children[0].rotation.x -= .24; hunter.children[0].position.y -= .05; }
+      if (taking || hunt.healUntil) { hunter.children[0].rotation.x -= .24; hunter.children[0].position.y -= .05; }
       if (now < hunt.dodgeUntil) hunter.children[0].rotation.x -= .34 * Math.sin(Math.PI * (1 - (hunt.dodgeUntil - now) / body.dodgeTicks));
       if (gun) this.launchers.grip(gun, hunter, e.pitch, pose && hands.idle!.slot === gun.slot ? r => idleWeapon(r, pose) : undefined, time);
       // The weapon follows the fist and keeps its own bearing, whatever the arm does.

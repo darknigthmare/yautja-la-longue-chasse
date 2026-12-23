@@ -77,6 +77,7 @@ export function ExoHuntHud({hunt:h,guard,act,hold,pull}:Props){
         onPointerUp={()=>hold(false)} onPointerCancel={()=>hold(false)} onLostPointerCapture={()=>hold(false)}
         style={{'--fill':percent(h.trophy.progress)+'%'} as CSSProperties}>
         <kbd>E</kbd>{h.trophy.progress?'Prélèvement…':'Maintenir · Prélever le trophée'}</button>}
+      {h.finish&&<small className={css.spear} data-hot data-hunt-finish>À bout de forces · <kbd>F</kbd>Achever</small>}
       {h.spear&&!h.trophy&&<small className={css.spear}>{h.weapon.name} · {Math.round(h.spear.distance)} m · <kbd>Maj 2</kbd>Rappeler <b aria-hidden="true" style={{transform:'rotate('+h.spear.turn+'rad)'}}>↑</b></small>}
       {h.swell>0&&<i className={css.swell} role="meter" aria-label="Charge du tir" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(h.swell)} data-full={h.swell>=1||undefined} style={{'--fill':percent(h.swell)+'%'} as CSSProperties}/>}
       {h.shaft&&!h.trophy&&!h.spear&&<small className={css.spear}>À reprendre{h.shaft.count>1?' · '+h.shaft.count:''} · {Math.round(h.shaft.distance)} m {h.seconds.ranged==='Rappel'&&<><kbd>Maj 6</kbd>Rappeler </>}<b aria-hidden="true" style={{transform:'rotate('+h.shaft.turn+'rad)'}}>↑</b></small>}

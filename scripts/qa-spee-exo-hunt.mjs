@@ -839,6 +839,42 @@ const scenes={
     await page.getByRole('button',{name:'Lancer l’assaut'}).tap();await wait('[data-siege="approche"]');await page.locator('[data-squad="boucliers"]').tap();await page.locator('[data-war=advance]').tap();
     await wait('[data-squad="boucliers"][data-mode="advance"]');await pause(1500);await g.shot('217-siege-tactile');await g.context.close();
   },
+  /** A body worked on the ground gesture by gesture, then the chain of blades and the last blow. */
+  async depouille(){
+    const g=await open('depouille'),{page,key,pause}=g;page.setDefaultTimeout(90000);
+    await g.start({...home,third:true,animals:[stalker(9)],hunt:{kits:3},surveyed:['stalker']});
+    const [take]=(await kill(g)).takes;await pause(700);await g.walkTo(take);await page.locator('[data-hunt-take]').waitFor();
+    await key('p');await page.locator('[data-rites="mark"]').waitFor();await g.shot('240-rites');
+    const seen=[];await page.keyboard.down('e');
+    for(let i=0;i<9;i++){
+      const rite=await page.locator('[data-rites]').getAttribute('data-rites');if(rite==='none')break;seen.push(rite);
+      if(rite==='flay'){await pause(1400);await g.shot('241-ecorcher');}
+      await page.waitForFunction(r=>document.querySelector('[data-rites]')?.dataset.rites!==r,rite,{timeout:90000});
+      if(rite==='flay'){await page.keyboard.up('e');await pause(300);await g.shot('242-ecorche');await page.keyboard.down('e');}
+    }
+    await page.keyboard.up('e');await pause(700);await g.shot('243-suspendu');report.rites=seen;
+    assert.deepEqual(seen.filter(r=>r!=='horn'),['mark','tooth','claw','flay','hide','bone','spine','hang']);
+    await g.context.close();
+  },
+  /** At the bench: clean a piece by its signs, wear three, and look at them on the hunter. */
+  async atelier(){
+    const g=await open('atelier'),{page,key,pause}=g;page.setDefaultTimeout(90000);const wait=s=>page.locator(s).first().waitFor({state:'attached'});
+    await page.evaluate(s=>window.speeAboard(s),{x:0,z:29.4,yaw:Math.PI});await page.evaluate(()=>window.speePieces());await page.evaluate(()=>window.speeMount());
+    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1200);await page.keyboard.down('w');await page.getByText('Atelier des trophées').first().waitFor();await pause(300);await page.keyboard.up('w');await g.shot('244-chasseur-pare');
+    await key('e');await wait('[data-bench]');await pause(400);await g.shot('245-atelier');
+    await page.getByRole('button',{name:'Nettoyer'}).first().click();await wait('[data-bench-work]');await page.getByRole('button',{name:'Commencer'}).click();
+    const keys={left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',confirm:'Space'};let photo=false;
+    for(let i=0;i<4000;i++){
+      const w=await page.evaluate(()=>({...document.querySelector('[data-bench-work]')?.dataset}));if(w.benchWork!=='playing')break;
+      if(keys[w.benchCue]&&Number(w.benchAt)>=.55){if(!photo){photo=true;await g.shot('246-geste');}await key(keys[w.benchCue]);await page.waitForFunction(()=>{const d=document.querySelector('[data-bench-work]')?.dataset;return !d||d.benchWork!=='playing'||!(Number(d.benchAt)>=.5)||d.benchCue==='feedback';},null,{timeout:20000});}
+      else await page.waitForTimeout(25);
+    }
+    await page.getByRole('button',{name:'Poser la pièce'}).click();await page.getByText('Pièce nettoyée').waitFor();
+    await page.locator('[data-piece="horn"]').getByRole('button',{name:'Porter'}).click();await wait('[data-bench-worn="3"]');await g.shot('247-trois-portes');
+    await page.getByRole('button',{name:'Quitter l’atelier'}).click();await wait('[data-spee="hangar"]');await pause(500);await g.shot('248-pare-de-trois');
+    const kept=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.rites')));assert.equal(kept.pieces.filter(p=>p.worn).length,3);assert.equal(kept.pieces.filter(p=>p.state==='raw').length,0);
+    await g.context.close();
+  },
   async passerelle(){await clanRooms(['passerelle','hall']);},
   async mur(){
     // Come aboard with three trophies: carry them to the wall, then read one.

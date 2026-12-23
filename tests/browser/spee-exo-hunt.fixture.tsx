@@ -41,6 +41,7 @@ import {newExoHuntState,encodeExoHuntState,EXO_HUNT_KEY} from '../../app/game/sp
 import {exoHonorValue,exoResidentId,type ExoTake} from '../../app/game/spee/exoTrophies';
 import {exoSpecies} from '../../app/game/spee/exoBestiary';
 import {sees} from '../../app/game/spee/reservePrey';
+import {newRitesRegister,RITES_KEY,validRites,type Part,type Piece} from '../../app/game/spee/exoRites';
 import {ExoReserveSession} from '../../app/game/spee/exoReserveSession';
 import {RESERVE_ID,countryOf} from '../../app/game/spee/exoReserve';
 import type {Habitat,Resident} from '../../app/game/spee/biosphere';
@@ -403,6 +404,13 @@ async function aboard({x,z,yaw}:{x:number;z:number;yaw:number}){
   if(!isSpeeState(s))throw Error('Place refusée à bord');
   await createSpeeStore().save(s);
 }
-Object.assign(globalThis,{speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
+/** Pieces already taken: two worn, one still raw, the others on their shelf. */
+function pieces(){
+  const w={system:STAR_SYSTEMS[1].id,body:starSystem(STAR_SYSTEMS[1].id)!.bodies.find(b=>b.kind==='planet')!.id},register=newRitesRegister();
+  const rows:[Part,Piece['state'],boolean][]=[['tooth','raw',false],['spine','ready',true],['tooth','ready',true],['horn','ready',false],['claw','ready',false],['bone','ready',false],['hide','ready',false],['tooth','ready',false]];
+  register.pieces=rows.map(([part,state,worn],i)=>({...w,id:'corps-'+i+'/'+part,part,niche:i%3===1?'alpha':'stalker',jd,quality:'blooded',state,worn,studied:false}));
+  if(!validRites(register))throw Error('Registre des rites refusé');localStorage.setItem(RITES_KEY,JSON.stringify(register));
+}
+Object.assign(globalThis,{speePieces:pieces,speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});
