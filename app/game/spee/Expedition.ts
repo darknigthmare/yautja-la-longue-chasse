@@ -33,6 +33,7 @@ import {exoWeather} from './exoWeather';
 import {ExoRivalSession} from './exoRivalSession';
 import {ExoWildSession,type WildTurn} from './exoWildSession';
 import {leapTuning} from './exoLeap';
+import {canopyTuning} from './exoCanopy';
 import {ExoLeapSession} from './exoLeapSession';
 import {ExoTitanSession} from './exoTitanSession';
 import {ExoMountSession} from './exoMountSession';
@@ -1667,6 +1668,7 @@ export class Expedition {
               time=>{this.accumulator+=time;},wild&&this.hunting.control(wild),wild&&this.surroundings(wild));
             if(s.space)this.damageStep(s.space,rush,1/60);
             const breath=wild&&exoWorldOf(wild)?this.hunting:null;
+            this.leaps.limbs=this.hunting.limbs;
             if(from&&s.space?.exo&&!this.titans.aloft)this.leaps.step(s.space,1/60,this.inputs.leaping,this.mounts.riding?this.mounts.breath:breath);
             const flown=this.leaps.airborne&&s.space?.exo?{lat:s.space.exo.lat,lon:s.space.exo.lon}:undefined;
             if(from&&s.space?.exo){this.camps.hold(s.space,from,missionJD(s));this.wild.hold(s.space,from);this.titans.hold(s.space,from);this.mounts.hold(s.space,from);this.hounds.hold(s.space,from);this.missions.hold(s.space,from);const world=exoWorldOf(s.space);if(world&&s.space.exo.onFoot&&!s.space.exo.underground)holdLandmarks(world,s.space.exo,from);}
@@ -1683,6 +1685,7 @@ export class Expedition {
               if(landing?.harm)this.hunting.suffer([{id:'fall',damage:Math.round(landing.harm*(this.mounts.riding?.5:1))}]);
               if(landing?.blade&&landing.fallen>=leapTuning.plunge.minM)this.hunting.act('plunge');
               s.space=this.hunting.step(s.space,missionJD(s),1/60,this.inputs.holding&&!this.titans.aloft&&!this.leaps.busy&&!this.mounts.aloft,this.titans.aloft,this.leaps.body,{saddle:this.mounts.saddle,ram:this.mounts.ram,hound:this.hounds.presence(s.space)});
+              for(const v of this.hunting.turn)if(v.type==='hurt'&&v.damage>=canopyTuning.knockDamage)this.leaps.knock();
               for(const v of this.hunting.turn)if(v.type==='hauled'){this.leaps.reel(s.space,v.to,v.height,techTuning.hook.mps);if(this.mounts.riding)this.leaps.reset();}
               if(!s.space.exo?.onFoot)this.wrist.open=false;
               this.hunting.suffer(this.climate.step(s.space,missionJD(s),1/60,this.hunting.fires));this.hunting.breath=this.climate.breath;
@@ -1717,7 +1720,7 @@ export class Expedition {
         if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();planetStreets.close();}
         if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
         this.world.pieces=this.rites.register.pieces;
-        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),mission:this.missions.scene(s.space),event:this.dated.scene(s.space),wrath:this.wrath.scene(s.space),leap:this.leaps.scene(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),hounds:this.hounds.scene(s.space),wrist:this.wrist.open,wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)},banned:this.banned.scene(s.space),reserve:this.reserve.scene(s.space)}:undefined;
+        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),mission:this.missions.scene(s.space),event:this.dated.scene(s.space),wrath:this.wrath.scene(s.space),leap:this.leaps.scene(s.space),tree:this.leaps.tree(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),hounds:this.hounds.scene(s.space),wrist:this.wrist.open,wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)},banned:this.banned.scene(s.space),reserve:this.reserve.scene(s.space)}:undefined;
         const exiled=this.banned.drain(),errands=this.missions.drain();
         if(hunted)for(const c of errands)if(c.type==='count')hunted.events.push({...c,tick:0});else if(c.type==='burst')hunted.events.push({type:'burst',kind:'destruct',at:c.at,tick:0});
         if(hunted)hunted.events=[...hunted.events,...exiled.filter(c=>bannedSeen.has(c.type)).flatMap(bannedSound)];

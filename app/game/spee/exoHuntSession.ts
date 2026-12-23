@@ -1,3 +1,4 @@
+import type {Limb} from './exoCanopy';
 import {bodyTuning, careWord, ExoBodySession, slotName, type CareKind} from './exoBody';
 import type {MissionScene} from './exoMissionSession';
 import type {LeapCue, LeapScene} from './exoLeapSession';
@@ -113,6 +114,8 @@ export class ExoHuntSession {
   rites?: ExoRitesSession;
   /** The body, limb by limb. */
   readonly body: ExoBodySession;
+  /** Limbs of the trees around, as the view draws them. */
+  limbs: readonly Limb[] = [];
   /** Set by the expedition: what this hunter closes a wound with. */
   kitOfCare: CareKind = 'field';
   /** The hunter walks in a river. */
@@ -500,5 +503,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {reserve?: ReserveScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
+export type HuntScene = {reserve?: ReserveScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

@@ -13,6 +13,14 @@ const loaded: Pose = {lean: -.62, drop: .33, joints: s => ({shoulder: [-.95, s *
 const rising: Pose = {lean: -.2, drop: 0, joints: s => ({shoulder: [s > 0 ? 2.35 : 1.2, s * .3], elbow: [.5, 0], hip: s > 0 ? [1.35, .05] : [-.3, -.05], knee: [s > 0 ? -1.6 : -.4, 0], ankle: [-.45, 0]})};
 /** Feet ahead looking for the ground, arms wide. */
 const falling: Pose = {lean: -.3, drop: 0, joints: s => ({shoulder: [.75, s * 1.15], elbow: [.6, 0], hip: [s > 0 ? .95 : .55, s * .14], knee: [s > 0 ? -.95 : -.75, 0], ankle: [.15, 0]})};
+/** On a limb: folded on both legs, one hand on the bark, the head up. */
+const perched: Pose = {lean: -.5, drop: .47, joints: s => ({shoulder: s > 0 ? [.62, .1] : [.35, -.5], elbow: [s > 0 ? .12 : .9, 0], hip: [2.02, s * .34], knee: [-2.35, 0], ankle: [.72, 0]})};
+/** Hand over hand on the bark, the opposite knee high. `q` turns with the height gained. */
+const climbing = (q: number): Pose => ({lean: -.12, drop: 0, joints: s => { const w = Math.sin(q) * s; return {shoulder: [2.3 + .55 * w, s * -.12], elbow: [.75 - .5 * w, 0], hip: [1.15 - .6 * w, s * .42], knee: [-1.65 + .7 * w, 0], ankle: [.3, 0]}; }});
+/** The bound between two limbs: a long stride, arms open. `lead` is the leg in front. */
+const striding = (lead: number, k: number): Pose => ({lean: -.42 + .3 * k, drop: .04, joints: s => s === lead
+  ? {shoulder: [-.75 + .5 * k, s * .55], elbow: [.7, 0], hip: [1.45 - .35 * k, s * .08], knee: [-1.35 + 1.05 * k, 0], ankle: [-.2 + .4 * k, 0]}
+  : {shoulder: [1.5 - .6 * k, s * .4], elbow: [.6, 0], hip: [-.72 + 1.1 * k, s * .08], knee: [-.35 - .9 * k, 0], ankle: [-.55, 0]}});
 /** Both blades over the head. */
 const striking: Pose = {lean: .14, drop: 0, joints: s => ({shoulder: [2.75, s * .12], elbow: [.85, 0], hip: [.75, s * .16], knee: [-1.3, 0], ankle: [-.2, 0]})};
 
@@ -30,6 +38,7 @@ function take(hunter: T.Group, pose: Pose, k: number) {
 export class LeapView {
   readonly mark: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial>;
   private low = 0; private air = 0; private fall = 0; private blade = 0; private shock = 0; private dip = 0; private charge = 0;
+  private squat = 0; private bark = 0; private bound = 0; private lead = 1; private share = 0; private grip = 0;
   constructor() {
     const g = new T.BufferGeometry(), index: number[] = [];
     g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(POINTS * 6), 3));
@@ -48,6 +57,9 @@ export class LeapView {
     this.low = go(this.low, l?.phase === 'crouch' ? .62 + .38 * l.charge : 0, air ? 26 : 16);
     this.air = go(this.air, Number(air), air ? 16 : 22);
     this.fall = go(this.fall, air ? smoothstep(-l!.speed, -1.5, 3.5) : 0, 9);
+    const c = l?.canopy, bounds = c?.kind === 'hop' || c?.kind === 'climb' && !!c.limb.rim, up = c?.kind === 'climb' && !bounds || c?.kind === 'down';
+    this.squat = go(this.squat, Number(c?.kind === 'stand' || up && c!.k > .9), 13); this.bark = go(this.bark, Number(up && c!.k > .08 && c!.k < .9), 14); this.bound = go(this.bound, Number(bounds), 20);
+    if (c && bounds) { this.lead = c.foot ? 1 : -1; this.share = c.k; } if (up) this.grip += Math.abs(l!.speed) * dt * 2.6;
     this.blade = go(this.blade, Number(air && l!.blade), 14);
     this.shock = Math.max(0, this.shock - dt * (2.1 + 1.4 * (1 - this.shock)));
     this.dip = go(this.dip, .34 * this.low + .46 * this.shock, 24);
@@ -56,6 +68,7 @@ export class LeapView {
   pose(hunter: T.Group) {
     const {air} = this;
     take(hunter, rising, air * (1 - this.fall)); take(hunter, falling, air * this.fall); take(hunter, striking, air * this.blade);
+    take(hunter, striding(this.lead, this.share), this.bound); take(hunter, climbing(this.grip), this.bark); take(hunter, perched, this.squat);
     take(hunter, loaded, Math.max(this.low * (1 - air), this.shock * .92 * (1 - air)));
   }
   /** A ring where the feet would come down, tighter as the legs load. */

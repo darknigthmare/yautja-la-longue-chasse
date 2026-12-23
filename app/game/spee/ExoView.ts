@@ -50,6 +50,7 @@ import {mul} from './starCatalog';
 import {starLanding,type StarNode} from './starflight';
 import {createShip,landingConfiguration,setShipFlying} from './models';
 import type {World} from './World';
+import {CanopyTrail} from './ExoCanopyView';
 import {LeapView,kicked} from './ExoLeapView';
 import {offer,sit,stand} from './ExoMountView';
 import type {HuntScene} from './exoHuntSession';
@@ -108,6 +109,7 @@ export class ExoView{
   private facing=0;
   private knee=0;
   private readonly leap=new LeapView();
+  private readonly trail=new CanopyTrail();
   private readonly ruins:ExoRuinView;
   private readonly veins=new ExoVeinView();
   private readonly camps=new ExoCampView();
@@ -148,7 +150,7 @@ export class ExoView{
     this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.prey.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.events.root,this.wrath.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
-      this.rain.mesh,this.grains.mesh,this.veil.mesh,this.shadow,this.aim,this.leap.mark);
+      this.rain.mesh,this.grains.mesh,this.veil.mesh,this.shadow,this.aim,this.leap.mark,this.trail.mesh);
   }
 
   private side=1;
@@ -392,6 +394,7 @@ export class ExoView{
       if(hang)this.onHide(hang);
       else if(seat){if(this.hunter.visible)sit(this.hunter,seat,yaw,chart!.yaw(e,seat.rider.heading),f.time);}
       else if(chart&&this.hunter.visible)this.onWall(e,chart,at||flown?undefined:wallAt(e,this.terrain),dt);
+      if(session)session.limbs=chart&&!at&&!hang&&!seat&&h<60?this.life.limbs(e):[];
       if(!hang&&!seat&&this.hunter.visible)this.leap.pose(this.hunter);
       this.hand+=(Number(!!hunt?.mounts?.offering&&foot)-this.hand)*(1-Math.exp(-dt*5));
       if(this.hand>.01&&!seat&&!hang)offer(this.hunter,this.hand);
@@ -401,6 +404,8 @@ export class ExoView{
       if(!!seat!==this.seated){this.seated=!!seat;if(foot&&!hang)this.hop.copy(this.last).sub(this.hunter.position).clampLength(0,4);}
       this.hop.multiplyScalar(Math.exp(-dt*8));
       if(!hang){this.hunter.position.add(this.hop);this.hunter.position.y+=.35*Math.min(1,this.hop.length());this.last.copy(this.hunter.position);}
+      const crown=this.ground.flora.exoCrown;crown.value+=(Number(!!jump?.canopy&&!this.world.firstPerson)-crown.value)*(1-Math.exp(-dt*7));if(crown.value<.01)crown.value=0;
+      this.trail.update(jump?.canopy,chart&&!session?.presence.faceless?{chart,terrain:this.terrain,time:f.time,from:feet,tree:!jump&&session?hunt?.tree:undefined,still:this.world.still.matches}:undefined);
       this.leap.draw(jump?.aim,chart,b.radius,(x,z)=>this.cities.roof(x,z),pos);
       // A real shadow replaces the soft disc wherever the tier casts one.
       const cast=air.key.castShadow&&!at&&!masked&&h<220;
@@ -479,7 +484,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

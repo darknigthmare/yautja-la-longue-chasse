@@ -3,6 +3,7 @@
 import {createRoot} from 'react-dom/client';
 import SpeeMode from '../../app/game/spee/SpeeMode';
 import {createSpeeStore} from '../../app/game/spee/storage';
+import {ExoHabitat} from '../../app/game/spee/ExoHabitat';
 import {createSpeeState,isSpeeState,missionJD} from '../../app/game/spee/simulation';
 import {MONACO} from '../../app/game/spee/geo';
 import {newSpace,separate} from '../../app/game/spee/space';
@@ -404,6 +405,9 @@ async function aboard({x,z,yaw}:{x:number;z:number;yaw:number}){
   if(!isSpeeState(s))throw Error('Place refusée à bord');
   await createSpeeStore().save(s);
 }
+/** The limbs the view finds, for a recipe that must walk to a tree. */
+const crowns=ExoHabitat.prototype.limbs;
+ExoHabitat.prototype.limbs=function(...a){return (globalThis as {speeLimbs?:unknown}).speeLimbs=crowns.apply(this,a);};
 /** Pieces already taken: two worn, one still raw, the others on their shelf. */
 function pieces(){
   const w={system:STAR_SYSTEMS[1].id,body:starSystem(STAR_SYSTEMS[1].id)!.bodies.find(b=>b.kind==='planet')!.id},register=newRitesRegister();

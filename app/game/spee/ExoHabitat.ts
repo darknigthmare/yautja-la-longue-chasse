@@ -1,4 +1,5 @@
-import {bestHolds,holdsOf,holdTuning,type Hold,type Support} from './exoAnchors';
+import {bestHolds,holdsOf,holdTuning,perchesOf,type Hold,type Perch,type Support} from './exoAnchors';
+import {canopyTuning,type Limb} from './exoCanopy';
 import {RopeRig} from './ExoRopeView';
 import {lineageBody} from './exoBodies';
 import {landmarkShape} from './ExoLandmarkView';
@@ -196,13 +197,13 @@ export class ExoHabitat{
     const {chart}=this;if(!chart)return [];
     const eye=chart.position(e),old=this.supported;
     if(old&&old.chart===chart&&old.revision===this.revision&&Math.hypot(old.x-eye.x,old.z-eye.z)<4)return old.list;
-    const list:Support[]=[],o=new T.Object3D(),v=new T.Vector3(),{radius}=chart.terrain;
+    const list:Support[]=[],o=new T.Object3D(),v=new T.Vector3(),{radius}=chart.terrain,{axes}=chart;
+    const spot=(x:number,z:number)=>surfacePoint(add(add(mul(axes.up,Math.sqrt(radius*radius-x*x-z*z)),axes.east,x),axes.north,-z));
     const take=(holds:readonly Hold[],wide:number,tall:number,name:string,trunk:boolean)=>{
       for(const h of bestHolds(holds,wide,tall)){
         v.set(h.x,h.y,h.z).applyMatrix4(o.matrix);const ground=chart.surface(v.x,v.z),high=v.y-ground;
         if(high<holdTuning.lowM||high>holdTuning.highM)continue;
-        const {axes}=chart,up=Math.sqrt(radius*radius-v.x*v.x-v.z*v.z),at=surfacePoint(add(add(mul(axes.up,up),axes.east,v.x),axes.north,-v.z));
-        const away=Math.hypot(v.x-o.position.x,v.z-o.position.z)||1,out=.045*wide/away;
+        const at=spot(v.x,v.z),away=Math.hypot(v.x-o.position.x,v.z-o.position.z)||1,out=.045*wide/away;
         list.push({...at,high,name,thick:h.r*tall,spike:h.r*tall>holdTuning.loopM,top:[v.x,v.y,v.z],
           ...(trunk&&{tie:[o.position.x+(v.x-o.position.x)*out-v.x,1.15+chart.surface(o.position.x,o.position.z)-ground,o.position.z+(v.z-o.position.z)*out-v.z] as [number,number,number]})});
       }
@@ -221,6 +222,32 @@ export class ExoHabitat{
     }
     const far=(s:Support)=>Math.hypot(s.top[0]-eye.x,s.top[2]-eye.z);list.sort((a,b)=>far(a)-far(b));
     this.supported={chart,x:eye.x,z:eye.z,revision:this.revision,list};return list;
+  }
+  private readonly tops=new Map<string,Perch[]>();
+  private crowns?:{chart:ExoChart;x:number;z:number;revision:number;list:Limb[]};
+  /** Limbs and caps that carry feet, of the tall trees around, exactly as they are drawn. */
+  limbs(e:ExoSurface):readonly Limb[]{
+    const {chart}=this;if(!chart)return [];
+    const eye=chart.position(e),old=this.crowns;
+    if(old&&old.chart===chart&&old.revision===this.revision&&Math.hypot(old.x-eye.x,old.z-eye.z)<6)return old.list;
+    const list:Limb[]=[],o=new T.Object3D(),v=new T.Vector3(),{terrain,axes}=chart,{radius}=terrain,[low,high]=canopyTuning.highM;let reads=1,missed=false;
+    const spot=(x:number,z:number)=>surfacePoint(add(add(mul(axes.up,Math.sqrt(radius*radius-x*x-z*z)),axes.east,x),axes.north,-z));
+    for(const plant of this.plants){
+      const {kind,p}=plant;if(kind?.storey!==2||Math.hypot(p.x-eye.x,p.z-eye.z)>holdTuning.seekM)continue;
+      const {h,me}=this.grown(plant,1),step=Math.max(1,Math.round(h)),id=kind.id+'/'+step;let tops=this.tops.get(id);
+      if(!tops){
+        // One new shape a frame, so that no frame stalls.
+        if(reads--<=0){missed=true;continue;}
+        const g=lineageBody(kind,1);tops=perchesOf(g,1/step,low/step,high/step);g.dispose();this.tops.set(id,tops);
+      }
+      this.rooted(o,plant,h,me);
+      for(const t of tops){
+        v.set(t.x,t.y,t.z).applyMatrix4(o.matrix);const at=spot(v.x,v.z),up=v.y-chart.surface(v.x,v.z);if(up<low||up>high)continue;
+        const dx=v.x-p.x,dz=v.z-p.z,away=Math.hypot(dx,dz)||1,out=Math.min(away,.045*h*me.girth+.3);
+        list.push({...at,y:terrain.footing(at)+up,root:spot(p.x+dx/away*out,p.z+dz/away*out),stem:spot(p.x,p.z),bark:.045*h*me.girth+.34,rim:t.rim*h*me.girth});
+      }
+    }
+    this.crowns=missed?undefined:{chart,x:eye.x,z:eye.z,revision:this.revision,list};return list;
   }
   /** Size and stance of a plant. The wood of a tall tree does not shrink with one bad season: ropes hang from it. */
   private grown(plant:Plant,vigor:number){

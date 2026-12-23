@@ -441,6 +441,13 @@ export class AudioScene {
     if (this.disposed || this.context?.state !== 'running') return;
     for (const c of cues) {
       if (c.type === 'dive') { this.cue(this.movement, hunt.dive); continue; }
+      if (c.type === 'limb') {
+        // Claws on bark, a limb that gives, leaves that close behind.
+        if (c.move === 'stand') this.cue(this.movement, { tones: [tone(148, 96, .09, .07)], noises: [noise(900, 240, .1, .13), noise(5200, 2600, .3, .05)] });
+        else if (c.move === 'hop') this.cue(this.movement, { tones: [tone(112, 70, .1, .05)], noises: [noise(3800, 1500, .34, .08)] });
+        else this.cue(this.movement, { tones: [], noises: [0, .22, .44].map(at => noise(1500, 420, .12, .12, at)) });
+        continue;
+      }
       const k = c.type === 'leap' ? c.charge : Math.min(1, c.speed / 16), v = .1 + .2 * k;
       if (c.type === 'leap') this.cue(this.movement, { tones: [tone(130 - 30 * k, 58, .14, v * .5)], noises: [noise(260, 1300 + 900 * k, .24 + .2 * k, v)] });
       else this.cue(this.movement, { tones: [tone(92 - 34 * k, 34, .16 + .2 * k, v)], noises: [noise(c.kind === 'ground' ? 700 : 1500, 160, .16 + .16 * k, v)] });

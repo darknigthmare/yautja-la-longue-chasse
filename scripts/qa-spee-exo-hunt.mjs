@@ -864,6 +864,42 @@ const scenes={
     await key('m');await pause(2600);assert.equal((await g.hud()).huntBare,undefined);
     await g.context.close();
   },
+  /** Up a tree, then from limb to limb along the red road, and off it. */
+  async predkour(){
+    const g=await open('predkour'),{page,key,pause}=g;page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME??'swamp',sun:.55,cover:.3},third:true,animals:[],hunt:{kits:2}});await pause(1500);
+    // A tree that others follow: the one with the most neighbours within a bound.
+    const goal=await page.evaluate(()=>{
+      const all=window.speeLimbs??[],d=document.querySelector('[data-exo-lat]').dataset,R=6.0e6,k=Math.PI/180,xy=p=>[(p.lon-d.exoLon)*k*R*Math.cos(d.exoLat*k),(p.lat-d.exoLat)*k*R],far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+      return {count:all.length,best:all.map(l=>({root:l.rim?l:l.root,rim:l.rim,n:all.filter(m=>m!==l&&far(xy(m),xy(l))<20&&far(xy(m),xy(l))>3).length,d:far(xy(l),[0,0])})).sort((a,b)=>(b.n>1)-(a.n>1)||a.d-b.d)[0]};
+    });
+    report.canopy=goal;assert.ok(goal.best,'aucun arbre');
+    for(let i=0;i<120&&!await page.locator('[data-exo-tree]').count();i++){
+      const e=await page.evaluate(()=>{const d=document.querySelector('[data-exo-lat]').dataset;return {lat:+d.exoLat,lon:+d.exoLon,heading:+d.exoHeading};});
+      const a=Math.atan2((goal.best.root.lon-e.lon)*Math.cos(e.lat*Math.PI/180),goal.best.root.lat-e.lat)-e.heading;await g.turn(Math.atan2(Math.sin(a),Math.cos(a)));
+      await page.keyboard.down('w');await pause(200);await page.keyboard.up('w');await pause(80);
+    }
+    await page.locator('[data-exo-tree]').waitFor();await g.shot('290-arbre-signale');
+    await key('n');await pause(700);await g.shot('291-grimpe-a');await pause(500);await g.shot('291-grimpe-b');
+    const on=k=>page.waitForFunction(k=>document.querySelector('[data-exo-limb]')?.dataset.exoLimb===k,k,{timeout:60000,polling:16});
+    await on('stand');await pause(700);await g.shot('292-perche');
+    // Look round until a road opens.
+    const long=async()=>+await page.locator('[data-exo-limb=stand]').getAttribute('data-exo-road');let most=0,way=0;
+    for(let i=0;i<12;i++){const n=await long();if(n>most){most=n;way=i;}await g.turn(Math.PI/6);await pause(130);}
+    for(let i=0;i<way;i++){await g.turn(Math.PI/6);await pause(130);}report.canopy.road=most;
+    await pause(300);await g.shot('293-route-rouge');
+    // Counted in the page: a whole run can pass during one picture.
+    await page.evaluate(()=>{let was;window.speeHops=0;const look=()=>{const l=document.querySelector('[data-exo-leap]'),at=l?.dataset.exoLimb;if(at==='hop'&&was!=='hop')window.speeHops++;was=at;requestAnimationFrame(look);};look();});
+    await page.keyboard.down('w');
+    for(let n=0;n<4;n++){if(n&&await page.locator('[data-exo-limb=stand][data-exo-road="0"]').count())break;await page.waitForFunction(()=>document.querySelector('[data-exo-limb]')?.dataset.exoLimb==='hop',null,{timeout:4000,polling:16}).catch(()=>{});await pause(330);await g.shot('294-course-'+n);await on('stand').catch(()=>{});}
+    await page.keyboard.up('w');await on('stand');await pause(600);report.canopy.hops=await page.evaluate(()=>window.speeHops);assert.ok(report.canopy.hops>=Math.min(2,most),'bonds : '+report.canopy.hops);await g.shot('295-arrivee');
+    await key('n');await pause(380);await g.shot('296-quitte-la-branche');await pause(400);
+    // A leap straight up comes back to its limb: then down the trunk, or a leap back off the edge of a cap.
+    const settled=await page.waitForFunction(()=>{const l=document.querySelector('[data-exo-leap]');return !l?'ground':l.dataset.exoLimb==='stand'&&'stand';},null,{polling:16}).then(h=>h.jsonValue());report.canopy.off=settled;
+    if(settled==='stand'){await page.keyboard.down('s');await page.waitForFunction(()=>document.querySelector('[data-exo-leap]')?.dataset.exoLimb!=='stand',null,{polling:16});await pause(350);await g.shot('297-redescend');await page.keyboard.up('s');}
+    await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{timeout:30000});await pause(500);await g.shot('298-au-sol');
+    await g.context.close();
+  },
   /** Wounds on the hide, then each way of closing them, seen from the front. */
   async soins(){
     const scars={leftArm:0,rightArm:0,leftLeg:0,rightLeg:0,torso:0};

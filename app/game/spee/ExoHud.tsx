@@ -136,10 +136,12 @@ export function ExoHud({rites,reserve,event,wrath,hound,climate,mission,errand,s
     {mission&&!tunnel&&!busy&&<MissionBearing mission={mission}/>}
     {mission&&errand&&<MissionPanel mission={mission} next={errand.act} close={errand.close}/>}
     {camp&&fires&&<FirePanel camp={camp} pick={fires.fireAnswer} confirm={fires.fireConfirm} close={fires.fireLeave}/>}
-    {leap?.phase&&<div className={css.leap} data-exo-leap={leap.phase} data-exo-high={leap.high.toFixed(1)} data-ready={leap.blade||undefined}>
+    {leap?.tree&&!leap.phase&&!busy&&hunting&&<div className={css.leap} data-exo-tree><em>N · Monter à l’arbre</em></div>}
+    {leap?.phase&&<div className={css.leap} data-exo-leap={leap.phase} data-exo-high={leap.high.toFixed(1)} data-ready={leap.blade||undefined} data-exo-limb={leap.limb??undefined} data-exo-road={leap.limb?leap.ahead:undefined}>
       {leap.phase==='crouch'?<><i style={{'--fill':Math.round(leap.charge*100)+'%'} as CSSProperties}/>{leap.charge>=1?'Pleine détente':'Détente'}</>:
         leap.high>1.5&&<b>{leap.high.toFixed(leap.high<10?1:0).replace('.',',')} m</b>}
-      {leap.phase==='air'&&leap.high>5&&!leap.dive&&<em>Bondir encore · Plonger</em>}
+      {leap.limb==='stand'&&<em>{leap.ahead?'Avancer · Courir':'Regarder une autre branche'} · N Bondir · Reculer · Descendre</em>}
+      {leap.phase==='air'&&!leap.limb&&leap.high>5&&!leap.dive&&<em>Bondir encore · Plonger</em>}
       {leap.phase==='air'&&leap.blade&&<span>Lames prêtes</span>}</div>}
     {ruins&&stela&&<StelaPanel ruins={ruins} close={stela}/>}
     <div className={base.prompt+' '+css.notice} data-hunting={hunting||undefined}>

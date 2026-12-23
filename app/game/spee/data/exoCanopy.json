@@ -1,0 +1,23 @@
+{
+  "climbM": 3.6,
+  "climbDeg": 80,
+  "highM": [3.6, 15],
+  "hopM": [2.4, 21],
+  "upM": 5,
+  "downM": 9,
+  "coneDeg": 66,
+  "catchM": 1.5,
+  "climbMps": 4.6,
+  "slideMps": 6.5,
+  "runMps": 8.6,
+  "sprintMps": 11.4,
+  "arc": 0.12,
+  "settleTicks": 3,
+  "turnPerS": 2.6,
+  "cost": {"climb": 8, "hop": 4},
+  "restTicks": 10,
+  "retryTicks": 45,
+  "offCharge": 0.55,
+  "knockDamage": 27,
+  "marks": 4
+}

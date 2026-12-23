@@ -60,6 +60,7 @@
         {"titre": "Vaisseaux et leurs armes, fidélité 1:1", "etat": "fait"},
         {"titre": "Anomalies, ceintures et épaves dans l’espace", "etat": "fait"},
         {"titre": "Blessures localisées", "etat": "fait"},
+        {"titre": "Course dans les arbres", "etat": "fait"},
         {"titre": "Dégâts et réparation du vaisseau", "etat": "fait"},
         {"titre": "Contrats de station", "etat": "reste"},
         {"titre": "Cérémonie et vie à bord", "etat": "reste"},
