@@ -11,6 +11,7 @@ import {SpaceGlass} from './SpaceGlass';
 import {cellCount} from './fieldKit';
 import {StarDuelHud} from './StarDuelHud';
 import {StarFindHud} from './StarFindHud';
+import {StarDamageHud} from './StarDamageHud';
 import {AU} from './solar';
 import type {Expedition,Frame} from './Expedition';
 import base from './SpeeMode.module.css';
@@ -175,8 +176,9 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
   const action=(id:StarAction|'scan'|'job'|'abandon',key:string,label:string,disabled=false)=>
     <button disabled={disabled} data-star-action={id} onClick={e=>{game.stellar(id);e.currentTarget.blur();}}>{key&&<kbd>{key}</kbd>}{label}</button>;
   const duel=f.duel&&<StarDuelHud duel={f.duel} challenge={()=>game.challenge()} flee={()=>game.stellar('boost')} sweep={()=>game.stellar('scan')} fire={down=>game.inputs.hold('KeyR',down)} launch={kind=>game.launch(kind)}/>;
+  const damage=f.damage&&<StarDamageHud damage={f.damage} fight={fight} mend={()=>game.mend()}/>;
   // A duel leaves the glass to its own instruments.
-  if(fight)return <>{duel}{pad}</>;
+  if(fight)return <>{duel}{damage}{pad}</>;
   return <>
     <SpaceGlass game={game}/>
     <div className={base.mission+' '+css.helm}>
@@ -221,7 +223,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
         {flight.mode!=='transit'&&action('return','K','Soleil')}
       </>}
     </div>
-    {duel}
+    {duel}{damage}
     {f.finds&&<StarFindHud finds={f.finds} busy={!!f.duel?.note} act={()=>game.tend()} fire={down=>game.inputs.hold('KeyR',down)} drop={()=>game.stellar('boost')}/>}
     <div className={base.instructions}>Z / W · Avancer　 Maj · Accélérer　 Flèches ou glisser · Orienter　 Page ↑ / ↓ · Monter, descendre　 , / . · Roulis</div>
     {pad}

@@ -373,7 +373,9 @@ export class Deployment {
       const reverse=cruise<0||brake>Math.abs(cruise);
       const drive=lift?0:Math.max(Math.abs(cruise),brake);
       const vertical=lift||!fans.userData.liftRings?ship.thrust:0;
-      const power=unit(Math.max(drive,Math.abs(vertical)));
+      // A damaged drive coughs, a dead one is dark.
+      const loss=(fan.userData.loss as number|undefined)??0,cough=loss&&loss<1?.55+.45*Math.sin(time*23+i*2)*Math.sin(time*7.3):1;
+      const power=unit(Math.max(drive,Math.abs(vertical)))*(1-loss)*cough;
       this.origin.copy(fan.position).applyQuaternion(model.quaternion).add(model.position);
       const lamp=this.lights[i]??=new T.PointLight();
       if(!lamp.parent){lamp.name='engine-light-'+i;this.root.add(lamp);}

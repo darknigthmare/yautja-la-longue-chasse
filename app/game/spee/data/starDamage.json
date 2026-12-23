@@ -1,0 +1,25 @@
+{
+  "states": {"marked": 90, "damaged": 60, "out": 25},
+  "parts": {
+    "port": {"name": "Propulseur bâbord", "kind": "thruster", "from": [-1, 0, -0.8]},
+    "starboard": {"name": "Propulseur tribord", "kind": "thruster", "from": [1, 0, -0.8]},
+    "keel": {"name": "Propulseur central", "kind": "thruster", "from": [0, -0.5, -1]},
+    "gunPort": {"name": "Canon bâbord", "kind": "cannon", "from": [-0.7, 0, 1]},
+    "gunStarboard": {"name": "Canon tribord", "kind": "cannon", "from": [0.7, 0, 1]},
+    "shield": {"name": "Émetteur de bouclier", "kind": "shield", "from": [0, 1, -0.2]},
+    "eyes": {"name": "Capteurs", "kind": "sensor", "from": [0, 0.6, 1]}
+  },
+  "kinds": {
+    "thruster": {"material": "metal", "effect": [1, 1, 0.75, 0.35]},
+    "cannon": {"material": "metal", "effect": [1, 1, 1.4, 0]},
+    "shield": {"material": "crystal", "effect": [1, 1, 0.7, 0.35]},
+    "sensor": {"material": "crystal", "effect": [1, 1, 1.5, 2.5]}
+  },
+  "hit": {"scale": 2.1, "spread": 0.3},
+  "strain": {"fromMps": 700, "perMps": 0.022, "most": 45},
+  "knock": {"fromMps": 80, "perMps": 0.05, "most": 45},
+  "emergency": {"thrust": 0.5, "gun": 3},
+  "pull": 0.06,
+  "patch": {"to": 60, "seconds": 5, "restMps": 30, "substitute": "resin"},
+  "dock": {"seconds": 2, "free": 60}
+}

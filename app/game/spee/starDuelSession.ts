@@ -3,6 +3,7 @@ import {
   DUEL_KEY, banishedAt, beaten, canChallenge, duelRank, duelTuning, exposed, foeShip, holds, newDuelRegister, readDuelRegister, startDuel, stepDuel, wonLaunchers,
   type Banished, type DuelCue, type DuelInput, type DuelRegister, type StarDuel,
 } from './starDuel';
+import {WHOLE, type ShipTrim} from './starDamage';
 import type {StarFlight} from './starflight';
 import type {Vec3} from './solar';
 
@@ -49,17 +50,25 @@ export class StarDuelSession {
   }
   private say(text: string, tone: Notice['tone'], seconds = 3) { this.notice = {text, tone, until: this.time + seconds}; }
 
-  challenge(f: StarFlight) {
-    const foe = this.waiting(f), duel = foe && startDuel(f, foe, wonLaunchers(this.register));
+  /** A line of another system of the ship, on the same instrument. */
+  tell = (text: string, tone: Notice['tone']) => this.say(text, tone, 3.2);
+
+  /** The clock between two duels: without it a line of the ship would never leave the instrument. */
+  rest(dt: number) { this.time += dt; }
+
+  challenge(f: StarFlight, trim: ShipTrim = WHOLE) {
+    const foe = this.waiting(f), duel = foe && startDuel(f, foe, wonLaunchers(this.register), trim);
     if (!duel) return false;
     this.duel = duel; this.flashes = []; this.cues.push({type: 'tell'});
     f.warning = '';
     this.say(foe.name + ' relève le défi', 'plain');
     return true;
   }
+  /** What happened in the last step. */
+  turn: readonly DuelCue[] = [];
   /** Returns the salvage of a victory, once. */
   step(f: StarFlight, input: DuelInput, dt: number, jd: number) {
-    this.time += dt;
+    this.time += dt; this.turn = [];
     const d = this.duel;
     if (!d) return null;
     if (d.over) {
@@ -89,7 +98,7 @@ export class StarDuelSession {
       case 'fled': this.say('Duel rompu', 'warn'); break;
     }
     if (this.flashes.length > 24) this.flashes.splice(0, this.flashes.length - 24);
-    this.cues.push(...cues);
+    this.cues.push(...cues); this.turn = cues;
     if (d.over) this.closed = this.time + AFTER;
     return won;
   }

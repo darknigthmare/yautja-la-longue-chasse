@@ -11,6 +11,7 @@ import type {HuntScene} from './exoHuntSession';
 import { StarView } from './StarView';
 import type {DuelScene} from './starDuelSession';
 import type {FindScene} from './spaceFindsSession';
+import {ShipScars, type ScarSource} from './ShipScars';
 import {driveTuning} from './spaceDrive';
 import {fromBody} from './voyage';
 import { VoyageMarker } from './VoyageMarker';
@@ -112,6 +113,7 @@ export class SpaceView {
   private readonly room:Hangar;
   private readonly scene=new T.Scene();
   private readonly skiff:T.Group;
+  private readonly scars:ShipScars;
   private readonly seat:PilotSeat;
   private readonly drive=new Deployment(this.scene);
   private readonly cockpit=bridge();
@@ -146,6 +148,7 @@ export class SpaceView {
     this.world=world;
     const spec=world.hull??CLASSIC_HULL;
     this.skiff=createShip(false,spec);
+    this.scars=new ShipScars(this.skiff,spec.id);
     this.seat=new PilotSeat(this.skiff,spec);
     this.corridor=new BayCorridor(spec);
     this.dial=spacePanel(spec);
@@ -226,7 +229,7 @@ export class SpaceView {
     c.updateProjectionMatrix();
   }
 
-  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene,swept=Infinity,finds?:FindScene){
+  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene,swept=Infinity,finds?:FindScene,wounds?:ScarSource){
     const log=s.space;
     if(log?.exo){
       (this.exo??=new ExoView(this.world)).render(s,dt,hunt);
@@ -296,6 +299,7 @@ export class SpaceView {
     this.skiff.visible=shuttle;
     if(shuttle){
       setShipFlying(this.skiff,true,false,true,undefined,s.time*(3+8*power));
+      if(wounds)this.scars.update(wounds,s.time,this.world.renderer,c);
       this.seat.update(!s.third,!s.third,c.aspect,power,0,brake);
       this.drive.update({time:s.time,ship:{model:this.skiff,thrust:power*.16,cruise:power,brake,
         velocity:v?{x:0,y:0,z:-velocity}:{x:h.east,y:h.up,z:-h.north}}});
@@ -351,7 +355,7 @@ export class SpaceView {
     this.sky?.dispose();
     this.stars?.dispose();
     this.marker.dispose();this.pulseWave.dispose();
-    this.trails.dispose();
+    this.trails.dispose();this.scars.dispose();
     this.corridor.dispose();
     this.room.dispose();
     this.drive.dispose();

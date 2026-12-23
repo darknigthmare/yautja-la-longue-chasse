@@ -16,7 +16,9 @@ const toward = (n: number, to: number, step: number) => n < to ? Math.min(to, n 
  * cruise, and follows its nose. */
 export function cruiseVelocity(v: Vec3, forward: Vec3, up: Vec3, c: Controls, dt: number, side = data.side): Vec3 {
   const right = cross(forward, up), along = dot(v, forward), aside = add(v, forward, -along);
-  const goal = c.sprint && c.forward >= 0 ? data.boost : c.forward > 0 ? data.cruise * c.forward : c.forward < 0 ? data.reverse * c.forward : Math.min(along, data.cruise);
+  // Damaged drives give a share of each speed, never less than half.
+  const left = c.thrust ?? 1;
+  const goal = c.sprint && c.forward >= 0 ? data.boost * left : c.forward > 0 ? data.cruise * c.forward * left : c.forward < 0 ? data.reverse * c.forward : Math.min(along, data.cruise);
   // Above cruise the drive holds back twice as hard: letting go of the boost is felt at once.
   const rate = goal < along ? c.forward < 0 ? data.cruise * 1.4 + Math.abs(along) : data.boost / 2 : c.sprint ? data.boost / data.boostS : data.cruise / data.cruiseS;
   // A leftover of the great drive bleeds away, it never stops dead.
