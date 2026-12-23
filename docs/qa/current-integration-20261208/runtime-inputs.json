@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9898,
-  "bytes": 3688530595,
+  "files": 9906,
+  "bytes": 3688639733,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -8039,6 +8039,11 @@
       "sha256": "8ef829ebeafe3c9b7f3f6f34825f320407d7429f765619c4c664afbaefbe4dc1"
     },
     {
+      "path": "app/game/data/yautjaWarband.json",
+      "bytes": 5576,
+      "sha256": "b3db5125811d0b033583c443275fa297eb37649817922341157adc969a4252bd"
+    },
+    {
       "path": "app/game/decalCanvasV133.ts",
       "bytes": 2319,
       "sha256": "63a708d117eba27a75e8d5eaf38f34d54192904d128b0544a253c1a59ae02c9b"
@@ -11085,8 +11090,8 @@
     },
     {
       "path": "app/game/spee/AudioScene.ts",
-      "bytes": 38584,
-      "sha256": "c320e87e976442d824e41731855949144a655ca04295f9387c7873dd2ac545e2"
+      "bytes": 41147,
+      "sha256": "66a91e368dcb4eba308a914a7b16c6285d7a00c38874d3afe390157c4a6348e7"
     },
     {
       "path": "app/game/spee/BayCorridor.ts",
@@ -11510,8 +11515,8 @@
     },
     {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 95141,
-      "sha256": "f6b770b16c33d07f9359cb01bb01214a1099bdacd40d468bc2ff0cb19bf5c5a7"
+      "bytes": 97238,
+      "sha256": "b819470e0531f4906a8fd9d3c1eb2c5a576d5faf632e53cda9a1c8b71cd5263a"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -11764,6 +11769,16 @@
       "sha256": "94f3eac03988da5ef010880d140b85c6d9e7320365473bff59315c2835a602c9"
     },
     {
+      "path": "app/game/spee/SiegeHud.module.css",
+      "bytes": 5259,
+      "sha256": "f41dc230091ff44237601c7e6801a7af478b0de28f9db97a4915554a094d30a5"
+    },
+    {
+      "path": "app/game/spee/SiegeHud.tsx",
+      "bytes": 6725,
+      "sha256": "eb566d07b25c4527889e8d7f9be745b61a736629ffcddaf140848af16b1d0560"
+    },
+    {
       "path": "app/game/spee/Slim.ts",
       "bytes": 7043,
       "sha256": "f3703c5f6f8d1192e62b16e31a3ef17299a00ead0efc8e6e9e3f42be63e1657e"
@@ -11855,8 +11870,8 @@
     },
     {
       "path": "app/game/spee/SpeeMode.tsx",
-      "bytes": 40919,
-      "sha256": "a9d6172866ea25cfd9b86da0a2d387107f546ac23c9304f79073cb32e1772980"
+      "bytes": 41206,
+      "sha256": "bba1fa44e8054bc5ec6b869e67c12574df056ae9c5846e75863255c88706992e"
     },
     {
       "path": "app/game/spee/StarDamageHud.module.css",
@@ -11979,6 +11994,16 @@
       "sha256": "dc79180d961bf63c7aa5a3124c24c1ad016a37293bc1ae717af7a59f386941df"
     },
     {
+      "path": "app/game/spee/WarField.ts",
+      "bytes": 26763,
+      "sha256": "0ff67fda036350637383fc768178cebc0262ca99c1c8764cabca5c83770e4ebf"
+    },
+    {
+      "path": "app/game/spee/WarSiegeView.ts",
+      "bytes": 24148,
+      "sha256": "7ad737273edd4a1b7dd595c5c0abb48bf66f0fac3d190b7c78653e88a7b66289"
+    },
+    {
       "path": "app/game/spee/World.ts",
       "bytes": 30636,
       "sha256": "fbf02809e8f8170cab67a8bab32de10b695de693917d0bb44a448e8a82738bfa"
@@ -12040,8 +12065,8 @@
     },
     {
       "path": "app/game/spee/clanDeck.ts",
-      "bytes": 3045,
-      "sha256": "1efa7c4fc3ba397728ebddc93317ee4cf8fe1cba4b3ee1cbd02d60ba9b728de4"
+      "bytes": 3419,
+      "sha256": "2f004c82a0e39db73cabfccb165e482eef62f35d2dcc141c6c169ba732bc8e6f"
     },
     {
       "path": "app/game/spee/clanLight.ts",
@@ -12382,6 +12407,11 @@
       "path": "app/game/spee/data/venusDEM.json",
       "bytes": 2765198,
       "sha256": "d24a1d0d99b54466dc431943c6b85f3738c72bd50b7bf333cf6ac6a3a50acd5a"
+    },
+    {
+      "path": "app/game/spee/data/warSiege.json",
+      "bytes": 1027,
+      "sha256": "6242061126755618ed71639da144648a1e924058370469e1a5a88f720823ad9e"
     },
     {
       "path": "app/game/spee/docking.ts",
@@ -12925,8 +12955,8 @@
     },
     {
       "path": "app/game/spee/inputs.ts",
-      "bytes": 12542,
-      "sha256": "4ae6bbbd5f7f1b02f412a4b4878cbf7ed328aec861039f2a4bbaa51efeab63e7"
+      "bytes": 13719,
+      "sha256": "221275932b63fc1a96dd02d8d8d0ce32afbe393d511ef290eef138d4ef257dc5"
     },
     {
       "path": "app/game/spee/land.ts",
@@ -13150,8 +13180,8 @@
     },
     {
       "path": "app/game/spee/simulation.ts",
-      "bytes": 52597,
-      "sha256": "12f274ff80236ae6ec3215d094f82292cf7c4877ba59d6931b57702db6767245"
+      "bytes": 52680,
+      "sha256": "c60825d5d895a53b7b28ff1befee004b4b6506f2fef93e09d17b8b8713e751e2"
     },
     {
       "path": "app/game/spee/solar.ts",
@@ -13299,6 +13329,16 @@
       "sha256": "1894265466b3bd581d4f58f405d62b985b18e35fe449d8415de6d3c2f4a16445"
     },
     {
+      "path": "app/game/spee/warArms.ts",
+      "bytes": 5004,
+      "sha256": "1b385fca46639933b28047f3123d94824b4be7803863d8a814c11870fb12614b"
+    },
+    {
+      "path": "app/game/spee/warSiege.ts",
+      "bytes": 23693,
+      "sha256": "2ac67af5faa99f176b0c43f251cf8b98cf99c0d3785e5d97626d6d52d4926726"
+    },
+    {
       "path": "app/game/spee/weather.ts",
       "bytes": 6686,
       "sha256": "b1a53c1414495bfde2217dcdbc3a6017cd5dee660024fbb8f69c9e68a7970cd8"
@@ -13320,8 +13360,8 @@
     },
     {
       "path": "app/game/spee/yautjaArmour.ts",
-      "bytes": 25181,
-      "sha256": "2c7b76328f16ae9c1cd7fd5cd65b8f0f1821f7401da716fbd2f9d9b32bb291e7"
+      "bytes": 29280,
+      "sha256": "2997a76bcebf08bdafff69737ecc38addf2c9f90fdfc299beab5bfbe811063ec"
     },
     {
       "path": "app/game/spee/yautjaBody.ts",
@@ -13355,8 +13395,8 @@
     },
     {
       "path": "app/game/spee/yautjaRoster.ts",
-      "bytes": 1312,
-      "sha256": "830ebc6c0415baa8601469316a4127ec75643f645b760f78edf5147a1907a5e4"
+      "bytes": 1575,
+      "sha256": "260904cdf9acf29eb622cd4192139f4ca073ac4facc02920895fce0c9ff2b585"
     },
     {
       "path": "app/game/spriteContact.ts",
