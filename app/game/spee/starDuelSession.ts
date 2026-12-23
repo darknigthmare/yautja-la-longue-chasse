@@ -35,6 +35,8 @@ export class StarDuelSession {
     this.locked = !known;
     this.register = known ?? newDuelRegister();
   }
+  /** Fallen on the ground: their ship has no one left to fly it. */
+  gone: (w: {system: string; body: string}) => boolean = () => false;
   get active() { return !!this.duel && !this.duel.over; }
   get warning() {
     return this.locked ? 'Registre des duels illisible par cette version. Il est conservé tel quel.' : this.failed ? 'Duel non enregistré.' : '';
@@ -43,7 +45,7 @@ export class StarDuelSession {
   waiting(f: StarFlight): Banished | null {
     if (this.active || !canChallenge(f)) return null;
     const foe = banishedAt(f.systemId, f.anchor);
-    return foe && !beaten(this.register, foe) ? foe : null;
+    return foe && !beaten(this.register, foe) && !this.gone(foe) ? foe : null;
   }
   private say(text: string, tone: Notice['tone'], seconds = 3) { this.notice = {text, tone, until: this.time + seconds}; }
 

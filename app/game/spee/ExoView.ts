@@ -9,12 +9,13 @@ import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
 import {ExoGrass} from './ExoGrass';
 import {ExoHabitat} from './ExoHabitat';
 import {fieldScout} from './PlanetScout';
-import {become} from './yautjaHunter';
+import {become,masks,unmask} from './yautjaHunter';
 import {ExoCampView} from './ExoCampView';
 import {ExoCombatView} from './ExoCombatView';
 import {ExoGadgetView} from './ExoGadgetView';
 import {gadgetMarks} from './exoGadgets';
 import {ExoTechView} from './ExoTechView';
+import {ExoBannedView} from './ExoBannedView';
 import {ExoRuinView} from './ExoRuinView';
 import {ExoVeinView} from './ExoVeinView';
 import {CityView} from './ExoCityView';
@@ -74,6 +75,9 @@ export class ExoView{
   private readonly combat=new ExoCombatView();
   private readonly gadgets=new ExoGadgetView();
   private readonly tech=new ExoTechView();
+  private readonly banned=new ExoBannedView();
+  /** How far the mask of the hunter is lowered for a duel. */
+  private oath=0;
   private readonly leap=new LeapView();
   private readonly ruins:ExoRuinView;
   private readonly veins=new ExoVeinView();
@@ -106,7 +110,7 @@ export class ExoView{
     this.sky=new StarView(noise);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
-    this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root);
+    this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.shadow,this.aim,this.leap.mark);
@@ -330,6 +334,9 @@ export class ExoView{
       if(chart&&hunt?.veins)this.veins.update(hunt.veins,chart,vision);
       if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt,fall:weather.fall,wet:weather.wet},{system:f.systemId,body:b.id},hunt?.wild);
       else this.life.root.visible=false;
+      if(chart)this.banned.update(foot&&!e.underground?hunt?.banned:null,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),feet,camera:c,first:this.world.firstPerson,vision:session?.vision??'bare',places:this.life.places});
+      const sworn=hunt?.banned?.foe.oath==='sworn'&&hunt.banned.foe.mode!=='dead';this.oath+=(Number(sworn)-this.oath)*(1-Math.exp(-dt*3));
+      if(this.hunter.visible&&(this.oath>.004||sworn)&&masks(this.hunter))unmask(this.hunter,this.oath<.01?0:this.oath);
       if(session&&chart)this.combat.update(e,hunt!,c,{dt,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},time:f.time,first:this.world.firstPerson,yaw,feet,
         hunter:this.hunter,places:this.life.places,decoy:session.hunt.decoy?chart.position(session.hunt.decoy):undefined,
         spear:session.hunt.spear?chart.position(session.hunt.spear).setY(surface(chart.position(session.hunt.spear).x,chart.position(session.hunt.spear).z)):undefined});
@@ -366,7 +373,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.cities.dispose();this.combat.dispose();this.tech.dispose();this.banned.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

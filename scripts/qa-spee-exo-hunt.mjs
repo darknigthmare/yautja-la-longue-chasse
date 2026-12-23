@@ -179,6 +179,32 @@ const skyStart=g=>async stage=>{
 const home={system:'sys-c0de2a7b104f',lat:12,lon:Number(process.env.SPEE_QA_LON??-50)};
 const stalker=(distance,bearing=0)=>({niche:'stalker',distance,bearing,heading:Math.PI});
 /** Strike until the prey falls. Aim comes from the threat markers, as on screen. */
+/** Reads and plays the fight with a banished hunter as a player would: from the card and the axis. */
+function banned(g){
+  const {page}=g;
+  const read=()=>page.evaluate(()=>{const d=document.querySelector('[data-banned]')?.dataset;return d?{mode:d.banned,oath:d.bannedOath,hp:+(d.bannedHp??1),distance:+(d.bannedDistance??0),turn:+(d.bannedTurn??0)}:{mode:'none',hp:1,distance:0,turn:0};});
+  const face=async()=>{const s=await read();if(Math.abs(s.turn)>.04)await g.turn(s.turn,0,.5);return s;};
+  const walk=async(key,ms)=>{await page.keyboard.down(key);await g.pause(ms);await page.keyboard.up(key);};
+  return {read,face,
+    async when(mode,then){const end=Date.now()+90000;while(Date.now()<end){const s=await face();if(s.mode===mode){await then?.();return;}await g.pause(60);}throw Error('jamais '+mode);},
+    async reach(){for(let i=0;i<40&&!await page.locator('[data-banned-gather]').isVisible();i++){await face();await walk('w',260);}},
+    async fight({until,strike=true}){
+      const end=Date.now()+150000;let s=await read();
+      while(Date.now()<end){
+        s=await face();if(await until(s))return s;
+        if(s.mode==='none')throw Error('le banni a disparu');
+        if(s.mode==='down')return s;
+        if(!strike){await g.pause(80);continue;}
+        if(await page.evaluate(()=>+(document.querySelector('[data-hunt-health]')?.dataset.huntHealth??100))<50&&s.mode!=='tell'&&s.mode!=='strike')await g.key('h');
+        if(s.distance>3.4&&s.mode!=='aim'&&s.mode!=='tell')await walk('w',120);
+        else if(s.mode==='tell')await g.key(' ');
+        else if(s.mode==='circle')await g.key('1');
+        else if(s.mode==='recover'||s.mode==='reel')await g.key('f');
+        await g.pause(60);
+      }
+      throw Error('combat trop long '+JSON.stringify(s));
+    }};
+}
 async function kill(g,limit=40){
   for(let i=0;i<limit;i++){
     await g.face();
@@ -1136,6 +1162,47 @@ const scenes={
     await g.turn(0,-.42);await wield(1);await g.turn(0,.3);
     await page.waitForFunction(()=>/Mine déclenchée/.test(document.body.textContent),null,{polling:30});await g.pause(60);await g.shot('219-mine-saute');
     await g.turn(0,-1);await wield(9);await g.pause(420);await g.shot('209-dissolvant');
+    await g.context.close();
+  },
+  /** A banished hunter, from the first click behind the hunter to the count of the bracelet. */
+  async banni(){
+    const quality=process.env.SPEE_QA_QUALITY||'eco',g=await open('banni',{size:[1280,720]}),{page}=g,b=banned(g);page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{exile:1,biome:'',sun:.4,fall:0},third:true,quality,animals:[],hunt:{health:100,kits:3},away:60,meetS:9,meetHp:130,meetHarm:5});
+    await page.waitForFunction(()=>/cliquetis/.test(document.body.textContent),null,{polling:30});await g.shot('240-cliquetis');
+    await page.locator('[data-banned]').waitFor({state:'attached'});await b.face();await g.shot('241-sous-voile');
+    for(let i=0;i<5&&await page.evaluate(()=>document.querySelector('[data-hunt-vision]')?.dataset.huntVision)!=='current';i++){await g.key('t');await g.pause(120);}
+    await b.face();await g.pause(500);await g.shot('242-courant');
+    await b.when('aim',()=>g.pause(650));await g.shot('243-visee');
+    let s=await b.fight({until:v=>v.mode==='tell'});await g.shot('244-garde');
+    s=await b.fight({until:v=>v.hp<.8});await g.shot('245-touche');
+    s=await b.fight({until:v=>v.mode==='care'||v.mode==='down'});if(s.mode==='care'){await g.pause(1500);await b.face();await g.shot('246-plaies');}
+    s=await b.fight({until:v=>v.mode==='down'});assert.equal(s.mode,'down');await g.pause(700);await b.face();await g.shot('247-bracelet');
+    assert.deepEqual(await g.overlaps(),[]);
+    await b.reach();await page.keyboard.down('e');await g.pause(500);await g.shot('248-arrache');
+    await page.waitForFunction(()=>/Masque arraché/.test(document.body.textContent),null,{polling:50});await page.keyboard.up('e');await g.pause(300);await g.shot('249-masque');
+    await g.key('l');await page.locator('[data-book-banned]').waitFor();await g.shot('250-carnet');report.banni=await page.locator('[data-book-banned]').textContent();
+    await g.context.close();
+  },
+  /** The same hunter called to a duel: masks down, blades only. */
+  async defi(){
+    const quality=process.env.SPEE_QA_QUALITY||'eco',g=await open('defi',{size:[1280,720]}),{page}=g,b=banned(g);page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{exile:0,biome:'',sun:.25,fall:0},third:true,quality,animals:[],hunt:{health:100,kits:3},away:60,meetS:4,meetM:16,meetHp:90});
+    await page.locator('[data-banned]').waitFor({state:'attached'});
+    await b.fight({until:()=>page.locator('[data-banned-call]').isVisible(),strike:false});await g.shot('251-appel');
+    await g.key('e');await page.locator('[data-banned-oath=sworn]').waitFor();await g.pause(900);await b.face();await g.shot('252-masques-bas');
+    let s=await b.fight({until:v=>v.mode==='strike'});await g.shot('253-duel');
+    s=await b.fight({until:v=>v.mode==='down'||v.oath==='broken'});report.defi=s;await g.pause(800);await b.face();await g.shot('254-'+(s.oath==='broken'?'parjure':'genou'));
+    if(s.oath==='sworn'){await b.reach();await page.keyboard.down('e');await page.waitForFunction(()=>/Duel gagné/.test(document.body.textContent),null,{polling:50});await page.keyboard.up('e');
+      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.banned')||'null'));report.defiSaved=saved;}
+    await g.pause(500);await g.shot('255-fin');
+    await g.context.close();
+  },
+  async bannitactile(){
+    const g=await open('bannitactile',{size:[390,844],touch:true}),{page}=g,b=banned(g);page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{exile:0,biome:'',sun:.4,fall:0},quality:'eco',animals:[],hunt:{health:100,kits:3},away:60,meetS:3});
+    await page.locator('[data-banned]').waitFor({state:'attached'});await b.fight({until:()=>page.locator('[data-banned-call]').isVisible(),strike:false});
+    await g.shot('256-appel-390');report.bannitactile=await g.overlaps();assert.deepEqual(report.bannitactile,[]);
+    await page.locator('[data-banned-call]').tap();await page.locator('[data-banned-oath=sworn]').waitFor();await g.pause(700);await g.shot('257-duel-390');
     await g.context.close();
   },
   async bombe(){

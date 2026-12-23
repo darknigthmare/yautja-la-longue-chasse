@@ -13,7 +13,8 @@ import {exoWeather} from '../../app/game/spee/exoWeather';
 import {mul,starSystem,STAR_SYSTEMS,stellarPositions} from '../../app/game/spee/starCatalog';
 import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game/spee/exoTerrain';
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
-import {banishedIn,foeShip,type FoeShip} from '../../app/game/spee/starDuel';
+import {banishedAt,banishedIn,foeShip,type FoeShip} from '../../app/game/spee/starDuel';
+import {bannedTuning} from '../../app/game/spee/exoBanned';
 import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
 import {NATURALIST_KEY,hamletsNear,newNaturalist,snaresNear} from '../../app/game/spee/exoNaturalist';
 import {hasCities,type City} from '../../app/game/spee/exoCityPlan';
@@ -38,11 +39,11 @@ import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
-type Sky={biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** War horses graze here. */steed?:boolean;/** One of the signatures of exoIdentity. */own?:string};
+type Sky={/** A banished hunter of this rank walks here, whatever the biome. */exile?:number;biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** War horses graze here. */steed?:boolean;/** One of the signatures of exoIdentity. */own?:string};
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
 /** A real city of this style. `at` and `look`: metres of its plan, or 'roof' for the nearest tall terrace. */
 type CityStage={style?:string;sun:number;at:[number,number]|'roof';look?:[number,number]};
-type Stage={/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -56,12 +57,12 @@ function specimen(w:{system:string;body:string},{niche,protection}:Animal,index:
   }
   throw Error('Aucun spécimen');
 }
-function skyPlace({biome,sun,cover,fall,west,settled,titan,own,steed}:Sky){
+function skyPlace({exile,biome,sun,cover,fall,west,settled,titan,own,steed}:Sky){
   const time=5e6;let best={miss:9,system:'',body:0,lat:0,lon:0,heading:0,time};
   for(const {id} of STAR_SYSTEMS){
     const system=starSystem(id)!,at=stellarPositions(system,time),planets=system.bodies.filter(b=>b.kind==='planet'||own&&b.kind==='moon');
     planets.forEach((b,body)=>{
-      if(steed&&!steedWorld({system:id,body:b.id})||(own?identityOf(b).key!==own:b.biome!==biome)||settled&&!ecologyOf({system:id,body:b.id},b.biome).people||titan&&!ecologyOf({system:id,body:b.id},b.biome).titans.some(l=>l.plan===titan))return;
+      if(exile!==undefined&&(banishedAt(id,b.id)?.rank!==exile||!exoHuntBody({system:id,body:b.id}))||steed&&!steedWorld({system:id,body:b.id})||exile===undefined&&(own?identityOf(b).key!==own:b.biome!==biome)||settled&&!ecologyOf({system:id,body:b.id},b.biome).people||titan&&!ecologyOf({system:id,body:b.id},b.biome).titans.some(l=>l.plan===titan))return;
       const star=at.get(system.suns[0].id)!,p=at.get(b.id)!;
       const ray=rotateBody({x:star.x-p.x,y:star.y-p.y,z:star.z-p.z},b,time,true),n=Math.hypot(ray.x,ray.y,ray.z);
       for(let lat=-60;lat<61;lat+=5)for(let lon=-180;lon<180;lon+=5){
@@ -97,6 +98,8 @@ function cityPlace({style,sun}:CityStage){
   throw Error('Aucune cité '+style);
 }
 async function stage(o:Stage){
+  // Shortened for a robot that sees a few frames a second: the wait, the way and the wounds to give.
+  if(o.sky?.exile!==undefined){bannedTuning.meet.firstS=o.meetS??4;if(o.meetM)bannedTuning.meet.farM=o.meetM;if(o.meetHp)for(const r of bannedTuning.ranks){r.hp=o.meetHp;if(o.meetHarm)r.damage=r.bolt=o.meetHarm;}}
   const town=o.city&&cityPlace(o.city),place=town?town.place:o.sky&&skyPlace(o.sky);
   if(place)Object.assign(o,place);
   if(o.quality)localStorage.setItem('yautja.spee.visual-v1',o.quality);

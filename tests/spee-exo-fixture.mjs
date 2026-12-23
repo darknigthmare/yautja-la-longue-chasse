@@ -28,6 +28,9 @@ const {outputFiles} = await build({
     export * from './exoLaunchers';
     export * from './exoArsenal';
     export {ExoLeapSession} from './exoLeapSession';
+    export * from './exoBanned';
+    export {ExoBannedSession} from './exoBannedSession';
+    export {banishedAt} from './starDuel';
     export * from './exoMounts';
     export {ExoMountSession} from './exoMountSession';
     export {mountSounds} from './exoMountSounds';
