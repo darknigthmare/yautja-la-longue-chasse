@@ -690,3 +690,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Tickets réseau cross-save publication 29](SPEE_Tickets_Online_Release_29_V120.md) — 27 tickets ONLINE/SERVER/SYNC/CROSSSAVE/COMMUNITY/SECURITY/RELEASE; non exécutés.
 
 - [Index automatisable des 202 tickets](SPEE_Ticket_Index_V120.json) — extraction des sept annexes, 202 IDs uniques, graphe explicite sans cycle ni référence non résolue après mapping proposé NET-A03 vers SECURITY-002 + SERVER-001 + EXPEDITION-002. Priorités non explicites à revoir; aucun ticket exécuté.
+
+- [Politique orchestrateur 31](SPEE_Orchestrator_Policy_V120.json) — 202 priorités (10 P0 explicites, 168 P1 et 24 P2 au total), 52 groupes de références partagées, 16 tickets sans référence structurée, transitions de statut et gates. Priorités proposées à revoir, conflits par nom de fichier non résolus, aucun agent lancé ni exécution automatique.
