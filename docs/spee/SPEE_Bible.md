@@ -571,3 +571,7 @@ Séparer astronomie mesurée, compression gameplay, canon et ORIGINAL; coordonn�
 - [Interfaces AAA et HUD : 18 lots](SPEE_AAA_UI_HUD_V120.md).
 - [Interfaces Yautja et encyclopédie : 24 lots](SPEE_NMS_Contenu_Interfaces_Codex_V120.md).
 HUD officiels par variante, extensions modernes distinctes, source d'état commune, accessibilité et profilage; réutiliser interfaces existantes.
+
+- [Moteur audio spatial AAA : 18 lots](SPEE_AAA_Audio_Spatial_V120.md).
+- [Bibliothèque sonore Predator et Alien : 24 lots](SPEE_NMS_Contenu_Audio_Yautja_V120.md).
+Fidélité sonore par variante et droits, spatialisation et audio LOD, perception IA indépendante du mixage, écoute humaine et profilage obligatoires.
