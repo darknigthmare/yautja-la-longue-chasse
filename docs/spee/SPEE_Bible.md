@@ -559,3 +559,7 @@ Presets officiels immuables, génétique originale distincte, populations persis
 - [Économie et transactions AAA : 16 lots](SPEE_AAA_Economie_Transactions_V120.md).
 - [Commerce, forge et contrats Yautja : 24 lots](SPEE_NMS_Contenu_Economie_Forge_V120.md).
 Stocks persistants, transactions atomiques et idempotentes, recettes fictives et provenance; réutiliser inventaires, soute et guerre des clans.
+
+- [Batailles et stratégie AAA : 16 lots](SPEE_AAA_Batailles_Strategie_V120.md).
+- [Guerres des clans et conflits galactiques : 24 lots](SPEE_NMS_Contenu_Guerres_Clans_V120.md).
+Réutiliser #474, autorité commune RTS/TPS, simulation agrégée et persistance; objectif 1000 unités à mesurer, pas capacité acquise.
