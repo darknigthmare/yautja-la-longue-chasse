@@ -24,9 +24,9 @@ function fixture(t,mutate){
  return root;
 }
 function run(root,command){return spawnSync(process.execPath,[join(root,names[0]),command],{encoding:'utf8'});}
-test('baseline validates 202 unique tickets in ten waves',t=>{
+test('baseline validates 214 unique tickets in 11 waves',t=>{
  const r=run(fixture(t),'validate');assert.equal(r.status,0,r.stderr);
- const j=JSON.parse(r.stdout);assert.equal(j.valid,true);assert.equal(j.tickets,202);assert.equal(j.waves.length,10);
+ const j=JSON.parse(r.stdout);assert.equal(j.valid,true);assert.equal(j.tickets,214);assert.equal(j.waves.length,11);
 });
 test('four initial candidates, no readiness claim',t=>{
  const r=run(fixture(t),'next');assert.equal(r.status,0,r.stderr);
