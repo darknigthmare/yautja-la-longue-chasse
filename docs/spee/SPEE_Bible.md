@@ -646,3 +646,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code combat 07](SPEE_Audit_Code_Combat_07_V120.md) — cinq fichiers, arsenal V2, six visions, combat et camouflage; sept lots de contrôle, aucun test exécuté.
 
 - [Audit code personnages 08](SPEE_Audit_Code_Personnages_08_V120.md) — sept fichiers, 22 presets, 19 types de masques, skinning et identité; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code civilisations 09](SPEE_Audit_Code_Civilisations_09_V120.md) — huit fichiers, villes, cinq PNJ, troc et trois types de missions; huit lots de contrôle, aucun test exécuté.
