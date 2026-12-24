@@ -510,3 +510,5 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Survie, ressources, forge, agriculture et économie : 50 fiches](SPEE_NMS_Survie_Artisanat_V120.md). Préserver la priorité chasse/honneur, réutiliser inventaires et ateliers natifs, transactions atomiques et recettes originales identifiées.
 
 - [Grandes Chasses et expéditions : 21 adaptations proposées et 12 contrats transversaux](SPEE_NMS_Grandes_Chasses_V120.md). Relevé exhaustif des expéditions officielles et redux encore requis; archives permanentes, sauvegardes isolées et récompenses idempotentes.
+
+- [Factions, diplomatie, langues et flottes : 39 fiches](SPEE_NMS_Factions_Flottes_V120.md). Séparer espèce, clan, rang, fonction, honneur, réputation et statut juridique; réutiliser guerre de clans et systèmes d'honneur existants.
