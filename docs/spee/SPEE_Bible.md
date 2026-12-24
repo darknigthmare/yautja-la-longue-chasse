@@ -780,3 +780,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Production galactique V20 — missions](SPEE_Missions_Production_V120.json) — 100 scénarios et prompts, 10 familles, hors index 202.
 - [Vagues de production missions](SPEE_Missions_Production_Waves_V120.md) — 10 pilotes, 90 extensions, événements et persistance; non exécuté.
+
+- [Production galactique V21 — découvertes](SPEE_Discovery_Production_V120.json) — 100 concepts et prompts, 10 familles, hors index 202.
+- [Vagues de production archéologie](SPEE_Discovery_Production_Waves_V120.md) — 10 pilotes, 90 extensions, provenance et collections; non exécuté.
