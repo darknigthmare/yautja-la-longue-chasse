@@ -607,3 +607,7 @@ Réutiliser #442/#480 après audit, graphe de branches, croissance et destructio
 - [PNJ et simulation sociale AAA : 18 lots](SPEE_AAA_PNJ_Civilisations_V120.md).
 - [Civilisations, habitants et culture Yautja : 24 lots](SPEE_NMS_Contenu_Civilisations_Culture_V120.md).
 Identité persistante, horaires, relations, économie et réputation partagées; cultures attestées séparées des extensions originales; réutiliser PNJ existants.
+
+- [Narration et missions AAA : 18 lots](SPEE_AAA_Narration_Missions_V120.md).
+- [Campagnes, enquêtes et rivalités Yautja : 24 lots](SPEE_NMS_Contenu_Missions_Rivalites_V120.md).
+Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempotentes; réutiliser campagnes et grandes chasses. Prochaine consolidation : audit officiel NMS version par version et rapprochement code/PR/fiches.
