@@ -567,3 +567,7 @@ Réutiliser #474, autorité commune RTS/TPS, simulation agrégée et persistance
 - [Univers persistant et mécanique orbitale AAA : 19 lots](SPEE_AAA_Univers_Orbites_V120.md).
 - [Systèmes stellaires et exploration galactique : 24 lots](SPEE_NMS_Contenu_Univers_Stellaire_V120.md).
 Séparer astronomie mesurée, compression gameplay, canon et ORIGINAL; coordonnées hiérarchiques, temps partagé et persistance; réutiliser #455/#484.
+
+- [Interfaces AAA et HUD : 18 lots](SPEE_AAA_UI_HUD_V120.md).
+- [Interfaces Yautja et encyclopédie : 24 lots](SPEE_NMS_Contenu_Interfaces_Codex_V120.md).
+HUD officiels par variante, extensions modernes distinctes, source d'état commune, accessibilité et profilage; réutiliser interfaces existantes.
