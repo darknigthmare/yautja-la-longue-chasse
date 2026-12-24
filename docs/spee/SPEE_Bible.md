@@ -603,3 +603,7 @@ Réutiliser #467/#469/#471/#484, horloge climatique commune, réactions faune et
 - [Végétation et canopée AAA : 18 lots](SPEE_AAA_Vegetation_Canopee_V120.md).
 - [Flore extraterrestre et chasse en canopée : 24 lots](SPEE_NMS_Contenu_Flore_Canopee_V120.md).
 Réutiliser #442/#480 après audit, graphe de branches, croissance et destruction persistantes; SpeedTree/Nanite-like à qualifier, flore officielle sourcée.
+
+- [PNJ et simulation sociale AAA : 18 lots](SPEE_AAA_PNJ_Civilisations_V120.md).
+- [Civilisations, habitants et culture Yautja : 24 lots](SPEE_NMS_Contenu_Civilisations_Culture_V120.md).
+Identité persistante, horaires, relations, économie et réputation partagées; cultures attestées séparées des extensions originales; réutiliser PNJ existants.
