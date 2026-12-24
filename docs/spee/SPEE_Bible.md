@@ -575,3 +575,7 @@ HUD officiels par variante, extensions modernes distinctes, source d'état commu
 - [Moteur audio spatial AAA : 18 lots](SPEE_AAA_Audio_Spatial_V120.md).
 - [Bibliothèque sonore Predator et Alien : 24 lots](SPEE_NMS_Contenu_Audio_Yautja_V120.md).
 Fidélité sonore par variante et droits, spatialisation et audio LOD, perception IA indépendante du mixage, écoute humaine et profilage obligatoires.
+
+- [Survie et états persistants AAA : 16 lots](SPEE_AAA_Survie_Physiologie_V120.md).
+- [Survie, medicomp et progression Yautja : 24 lots](SPEE_NMS_Contenu_Survie_Medicomp_V120.md).
+Réutiliser exposition #467, blessures #479 et survie existante; physiologie fictive par espèce, états persistants et soins atomiques; fidélité sourcée obligatoire.
