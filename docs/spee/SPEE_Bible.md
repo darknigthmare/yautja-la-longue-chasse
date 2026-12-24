@@ -682,3 +682,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Tickets construction industrie flottes 25](SPEE_Tickets_Industrie_Flottes_25_V120.md) — 30 tickets BUILD/COLONY/INDUSTRY/ECONOMY/FLEET/VEHICLE/SHIPYARD; dépendances et acceptation, non exécutés.
 
 - [Tickets narration et expéditions 26](SPEE_Tickets_Narration_26_V120.md) — 30 tickets QUEST/STORY/EXPEDITION/RITUAL/FACTION/DISCOVERY/EVENT; dépendances et acceptation, non exécutés.
+
+- [Tickets chasseurs combat customisation 27](SPEE_Tickets_Chasseurs_Combat_27_V120.md) — 33 tickets HUNTER/ANATOMY/CUSTOM/ARMOR/WEAPON/COMBAT/MEDICOMP/TROPHY/VISION; non exécutés.
