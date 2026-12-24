@@ -638,3 +638,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code planétaire 03](SPEE_Audit_Code_Planetaire_03_V120.md) — culling WebGPU/CPU, terrain WGS84, nuages, herbes et écologie; cinq fichiers dont quatre partiellement inspectés, aucun benchmark.
 
 - [Audit code aquatique et souterrain 04](SPEE_Audit_Code_Aquatique_Souterrain_04_V120.md) — six fichiers, houle analytique, lacs, crues, excavation et ruines; FFT et volumétrie non démontrées, aucun test exécuté.
+
+- [Audit code galeries 05](SPEE_Audit_Code_Galeries_05_V120.md) — six fichiers, seconde couche praticable, limites 16 galeries/54 m, collisions, éboulements, streaming et recette proposée; aucun test exécuté.
