@@ -694,3 +694,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Politique orchestrateur 31](SPEE_Orchestrator_Policy_V120.json) — 202 priorités (10 P0 explicites, 168 P1 et 24 P2 au total), 52 groupes de références partagées, 16 tickets sans référence structurée, transitions de statut et gates. Priorités proposées à revoir, conflits par nom de fichier non résolus, aucun agent lancé ni exécution automatique.
 
 - [CLI orchestrateur 32](spee-orchestrator.mjs) — Node.js lecture seule : `node docs/spee/spee-orchestrator.mjs validate|next|conflicts|plan|status|report|evidence|fidelity|release-check`. Contrôle blob Git, IDs, dépendances et cycles; evidence/fidelity checklists seulement; publication refusée. CLI non exécutée dans cette passe.
+
+- [Tests orchestrateur 33](spee-orchestrator.test.mjs) — neuf tests Node.js isolés, intégrité, doublon, dépendance, cycle, statut, altération, candidats et refus publication. Exécution : `node --test docs/spee/spee-orchestrator.test.mjs`. Tests écrits, non exécutés.
