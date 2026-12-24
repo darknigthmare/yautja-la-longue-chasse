@@ -692,3 +692,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Index automatisable des 202 tickets](SPEE_Ticket_Index_V120.json) — extraction des sept annexes, 202 IDs uniques, graphe explicite sans cycle ni référence non résolue après mapping proposé NET-A03 vers SECURITY-002 + SERVER-001 + EXPEDITION-002. Priorités non explicites à revoir; aucun ticket exécuté.
 
 - [Politique orchestrateur 31](SPEE_Orchestrator_Policy_V120.json) — 202 priorités (10 P0 explicites, 168 P1 et 24 P2 au total), 52 groupes de références partagées, 16 tickets sans référence structurée, transitions de statut et gates. Priorités proposées à revoir, conflits par nom de fichier non résolus, aucun agent lancé ni exécution automatique.
+
+- [CLI orchestrateur 32](spee-orchestrator.mjs) — Node.js lecture seule : `node docs/spee/spee-orchestrator.mjs validate|next|conflicts|plan|status|report|evidence|fidelity|release-check`. Contrôle blob Git, IDs, dépendances et cycles; evidence/fidelity checklists seulement; publication refusée. CLI non exécutée dans cette passe.
