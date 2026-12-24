@@ -656,3 +656,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code industrie 12](SPEE_Audit_Code_Industrie_12_V120.md) — sept fichiers, inventaires Terre/exoplanètes, cinq améliorations, cinq recettes et récupération; huit lots de contrôle, aucun test exécuté.
 
 - [Audit code construction 13](SPEE_Audit_Code_Construction_13_V120.md) — sept fichiers, quatre modules terrestres, vingt résidences, invités et forge; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code climats 14](SPEE_Audit_Code_Climats_14_V120.md) — neuf fichiers, huit profils, abris, météo, météores et migrations; huit lots de contrôle, aucun test exécuté.
