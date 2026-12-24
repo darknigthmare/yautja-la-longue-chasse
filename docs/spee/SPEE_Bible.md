@@ -479,3 +479,8 @@ Voir [SPEE_Consolidation_Interactions_V100.md](SPEE_Consolidation_Interactions_V
 La [consolidation V11](SPEE_Consolidation_V110.md) fixe le premier parcours à démontrer. Le Clan Ship sert de base. Le joueur doit partir dans un appareil personnel, se poser à Verdant, reconnaître le terrain et revenir dans le même appareil. Une reprise ne doit créer ni double de l'équipement ni second rapport. La sauvegarde du jeu historique reste séparée.
 
 Pour toute évolution, consulter les [dépendances et arbitrages](SPEE_Dependances_V106.md) et les [scénarios de validation](SPEE_Validation_Ingame_V108.md). Les 150 critères de la [matrice Excel](SPEE_Matrice_V11.xlsx) restent ouverts. La boucle est un objectif de production.
+
+
+## V12.0 — Audit post-PR du 24 décembre 2026
+
+Lire [la consolidation V12](SPEE_Consolidation_V120.md) et [les contrats de production V12](SPEE_Contrats_Production_V120.md). Ils complètent la matrice V11 sans effacer ses critères historiques. Les PR fusionnées ne constituent pas une certification de gameplay; les PR ouvertes doivent être contrôlées avant intégration. Préserver la cohabitation 2D/3D.
