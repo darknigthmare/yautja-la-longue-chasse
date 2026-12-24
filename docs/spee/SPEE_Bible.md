@@ -662,3 +662,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code audio 15](SPEE_Audit_Code_Audio_15_V120.md) — sept fichiers, synthèse, spatialisation stéréo, faune, météo et moteur partagé; huit lots de contrôle, aucun test exécuté.
 
 - [Audit code graphismes 16](SPEE_Audit_Code_Graphismes_16_V120.md) — neuf fichiers, shaders, éclairage, textures, occlusion WebGL2 et ombres PCF; huit lots de contrôle, aucun benchmark exécuté.
+
+- [Audit code véhicules 17](SPEE_Audit_Code_Vehicules_17_V120.md) — dix fichiers, Speeder, physique atmosphérique, insertion, atterrissage et treuil; huit lots de contrôle, aucun test exécuté.
