@@ -587,3 +587,7 @@ Construction modulaire, réseaux et production persistants, droits territoriaux,
 - [Physique des véhicules AAA : 18 lots](SPEE_AAA_Physique_Vehicules_V120.md).
 - [Véhicules et transport Yautja/AVP : 24 lots](SPEE_NMS_Contenu_Vehicules_Transport_V120.md).
 Réutiliser contrôleurs, speeder et avaries existants; physique adaptée aux milieux, occupants et cargaisons persistants, variantes officielles sourcées.
+
+- [Fluides et rendu aquatique AAA : 18 lots](SPEE_AAA_Fluides_Abysses_V120.md).
+- [Océans, abysses et chasses aquatiques : 24 lots](SPEE_NMS_Contenu_Oceans_Abysses_V120.md).
+Profil liquide partagé entre rendu, physique, météo et IA; Oceanology-like à qualifier, variantes officielles sourcées et extensions originales distinctes.
