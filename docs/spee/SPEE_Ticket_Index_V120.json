@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "baseline": "e20fdbfb740b69dffa328ccc69da496baacad08c",
-  "note": "Dependencies are explicitly listed only; not a complete execution authorization. Null priority requires review. External dependencies remain blocked.",
+  "note": "Explicit dependency graph only; not execution authorization. Null priority requires review. Proposed mapping of NET-A03 documented.",
   "tickets": [
     {
       "id": "CORE-001",
@@ -1049,12 +1049,15 @@
       "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
       "priority": null,
       "dependencies": [
-        "NET-A03"
+        "SECURITY-002",
+        "SERVER-001",
+        "EXPEDITION-002"
       ],
       "references": "EXPEDITION-002",
       "work": "Objectifs communautaires",
       "acceptance": "Autorité serveur et alternative solo; dépendance NET-A03 issue audit 19",
-      "status": "PROPOSED"
+      "status": "PROPOSED",
+      "dependencyResolution": "NET-A03 audit 19 mapped to SECURITY-002 (reward integrity); SERVER-001 authority and EXPEDITION-002 run isolation explicitly required. Proposed mapping, review before execution."
     },
     {
       "id": "RITUAL-001",
@@ -2428,12 +2431,7 @@
   "validation": {
     "count": 202,
     "unique": 202,
-    "unresolved": [
-      {
-        "ticket": "EXPEDITION-005",
-        "dependency": "NET-A03"
-      }
-    ],
+    "unresolved": [],
     "waves": [
       4,
       10,
@@ -2443,13 +2441,10 @@
       36,
       40,
       20,
-      10,
-      8
+      11,
+      9
     ],
-    "blocked": [
-      "EXPEDITION-005",
-      "EVENT-004"
-    ]
+    "blocked": []
   },
   "dependencyWaves": [
     [
@@ -2655,6 +2650,7 @@
       "CLIMATE-004",
       "SHIPYARD-003",
       "EXPEDITION-004",
+      "EXPEDITION-005",
       "DISCOVERY-002",
       "EVENT-003",
       "VISION-003",
@@ -2665,6 +2661,7 @@
     [
       "LIFE-003",
       "DISCOVERY-004",
+      "EVENT-004",
       "LIGHT-004",
       "VFX-003",
       "UI-004",
