@@ -583,3 +583,7 @@ Réutiliser exposition #467, blessures #479 et survie existante; physiologie fic
 - [Construction et colonies AAA : 18 lots](SPEE_AAA_Construction_Colonies_V120.md).
 - [Bases, domaines et colonies Yautja : 24 lots](SPEE_NMS_Contenu_Bases_Domaines_V120.md).
 Construction modulaire, réseaux et production persistants, droits territoriaux, plans officiels verrouillés; réutiliser systèmes existants.
+
+- [Physique des véhicules AAA : 18 lots](SPEE_AAA_Physique_Vehicules_V120.md).
+- [Véhicules et transport Yautja/AVP : 24 lots](SPEE_NMS_Contenu_Vehicules_Transport_V120.md).
+Réutiliser contrôleurs, speeder et avaries existants; physique adaptée aux milieux, occupants et cargaisons persistants, variantes officielles sourcées.
