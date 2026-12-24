@@ -688,3 +688,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Tickets rendu audio performances 28](SPEE_Tickets_Rendu_Audio_28_V120.md) — 38 tickets RENDER/LIGHT/MATERIAL/STREAM/VFX/AUDIO/SFX/UI/PERF; non exécutés.
 
 - [Tickets réseau cross-save publication 29](SPEE_Tickets_Online_Release_29_V120.md) — 27 tickets ONLINE/SERVER/SYNC/CROSSSAVE/COMMUNITY/SECURITY/RELEASE; non exécutés.
+
+- [Index automatisable des 202 tickets](SPEE_Ticket_Index_V120.json) — extraction des sept annexes, 202 IDs uniques, graphe explicite sans cycle ni référence non résolue après mapping proposé NET-A03 vers SECURITY-002 + SERVER-001 + EXPEDITION-002. Priorités non explicites à revoir; aucun ticket exécuté.
