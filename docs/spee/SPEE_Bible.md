@@ -765,3 +765,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Production galactique V15 — vaisseaux et stations](SPEE_Spacecraft_Production_V120.json) — 30 vaisseaux, 6 stations, 36 prompts candidats hors index 202.
 - [Vagues de production spatiales](SPEE_Spacecraft_Production_Waves_V120.md) — 6 pilotes, 30 extensions, intérieurs et amarrage; non exécuté.
+
+- [Production galactique V16 — mondes](SPEE_World_Production_V120.json) — 36 profils procéduraux, références d'origine extraites et non résolues; hors index 202.
+- [Vagues de production mondes](SPEE_World_Production_Waves_V120.md) — 6 pilotes, 30 extensions, déterminisme et streaming; non exécuté.
