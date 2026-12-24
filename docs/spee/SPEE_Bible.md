@@ -514,3 +514,5 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Factions, diplomatie, langues et flottes : 39 fiches](SPEE_NMS_Factions_Flottes_V120.md). Séparer espèce, clan, rang, fonction, honneur, réputation et statut juridique; réutiliser guerre de clans et systèmes d'honneur existants.
 
 - [Véhicules, exosquelettes et logistique : 38 fiches](SPEE_NMS_Vehicules_Logistique_V120.md). Réutiliser speeder, montures, plongée, avaries et soute; véhicules officiels sourcés et variantes originales distinctes.
+
+- [Technologies extraterrestres, synthétiques et anomalies : 38 fiches](SPEE_NMS_Technologies_Anomalies_V120.md). Réutiliser capteurs, visions, signaux et missions; séparer technologies attestées et extensions originales.
