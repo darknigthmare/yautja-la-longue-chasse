@@ -684,3 +684,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Tickets narration et expéditions 26](SPEE_Tickets_Narration_26_V120.md) — 30 tickets QUEST/STORY/EXPEDITION/RITUAL/FACTION/DISCOVERY/EVENT; dépendances et acceptation, non exécutés.
 
 - [Tickets chasseurs combat customisation 27](SPEE_Tickets_Chasseurs_Combat_27_V120.md) — 33 tickets HUNTER/ANATOMY/CUSTOM/ARMOR/WEAPON/COMBAT/MEDICOMP/TROPHY/VISION; non exécutés.
+
+- [Tickets rendu audio performances 28](SPEE_Tickets_Rendu_Audio_28_V120.md) — 38 tickets RENDER/LIGHT/MATERIAL/STREAM/VFX/AUDIO/SFX/UI/PERF; non exécutés.
