@@ -547,3 +547,7 @@ Réutiliser arsenal, visions, pièges, blessures et PIT existants; séparer logi
 - [Cinématiques temps réel AAA : 15 lots](SPEE_AAA_Cinematiques_V120.md).
 - [Campagnes Predator et AVP : 21 lots](SPEE_NMS_Contenu_Campagnes_V120.md).
 Transitions atomiques, séquences conditionnelles, références scène par scène et sauvegardes isolées; norme AAA et fidélité obligatoire.
+
+- [Architecture et intérieurs AAA : 18 lots](SPEE_AAA_Interieurs_Architecture_V120.md).
+- [Vaisseaux, intérieurs et équipages : 24 lots](SPEE_NMS_Contenu_Vaisseaux_Interieurs_V120.md).
+Graphe de compartiments commun, streaming et pression fictive, plans officiels verrouillés; ne pas certifier l'hybride #473 comme coque film exacte.
