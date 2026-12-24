@@ -526,3 +526,8 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Coopération, crossplay, cross-save et hubs : 26 fiches](SPEE_NMS_Cooperation_V120.md). Norme AAA et fidélité obligatoire; autorité serveur, droits, reprise et solo intact.
 
 - [Plan d'exécution AAA : 40 lots techniques mesurables](SPEE_AAA_PLAN_EXECUTION_V120.md). Appliquer la norme impérative de fidélité; chaque optimisation exige preuve avant/après, fallback et rollback.
+
+## V12 — Production parallèle technique et contenu
+- [IA, animation et physique AAA : 21 lots](SPEE_AAA_IA_Physique_V120.md).
+- [Contenu jouable, chasses et découvertes : 21 lots](SPEE_NMS_Contenu_Chasses_Decouvertes_V120.md).
+Les deux axes avancent conjointement : contrats techniques partagés, scènes de validation issues du contenu, intégration verticale et norme de fidélité absolue obligatoire. Aucun système parallèle redondant.
