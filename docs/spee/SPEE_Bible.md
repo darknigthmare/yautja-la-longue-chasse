@@ -674,3 +674,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Consolidation exécution 21](SPEE_Consolidation_Execution_21_V120.md) — dix PR SPEE ouvertes relues, dix gates de production et statuts de preuve; aucun test réexécuté.
 
 - [Matrice maîtresse production 22](SPEE_Matrice_Production_22_V120.md) — quinze lots, dépendances, fichiers repères, critères et contrat agents; sprint initial proposé.
+
+- [Tickets fondations 23](SPEE_Tickets_Fondations_23_V120.md) — seize tickets atomiques CORE/PERSIST/QA/HUNTER/COMBAT, dépendances, acceptation et rollback; non exécutés.
