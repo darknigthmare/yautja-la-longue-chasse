@@ -535,3 +535,7 @@ Les deux axes avancent conjointement : contrats techniques partagés, scènes de
 - [Génération procédurale AAA : 26 lots](SPEE_AAA_PCG_Terrain_V120.md).
 - [Mondes, biomes et réserves : 37 lots](SPEE_NMS_Contenu_Mondes_Biomes_V120.md).
 Les zones officielles sont verrouillées par références; PCG pour zones non documentées et mondes originaux, sans substitution du canon.
+
+- [Personnages modulaires AAA : 20 lots](SPEE_AAA_Personnages_Modulaires_V120.md).
+- [Races, personnages et customisation : 25 lots](SPEE_NMS_Contenu_Personnages_Custom_V120.md).
+Presets officiels verrouillés par variante et provenance, rig dédié si anatomie incompatible, créations originales séparées; norme AAA et fidélité obligatoire.
