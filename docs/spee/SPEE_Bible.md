@@ -512,3 +512,5 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Grandes Chasses et expéditions : 21 adaptations proposées et 12 contrats transversaux](SPEE_NMS_Grandes_Chasses_V120.md). Relevé exhaustif des expéditions officielles et redux encore requis; archives permanentes, sauvegardes isolées et récompenses idempotentes.
 
 - [Factions, diplomatie, langues et flottes : 39 fiches](SPEE_NMS_Factions_Flottes_V120.md). Séparer espèce, clan, rang, fonction, honneur, réputation et statut juridique; réutiliser guerre de clans et systèmes d'honneur existants.
+
+- [Véhicules, exosquelettes et logistique : 38 fiches](SPEE_NMS_Vehicules_Logistique_V120.md). Réutiliser speeder, montures, plongée, avaries et soute; véhicules officiels sourcés et variantes originales distinctes.
