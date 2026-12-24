@@ -628,3 +628,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit approfondi expéditions 13–16](SPEE_Audit_Expeditions_13_16_V120.md) — 4 concepts existants, 28 jalons proposés; univers isolé, hordes, pêche et portails; sources officielles 2024.
 
 - [Audit approfondi expéditions 17–20](SPEE_Audit_Expeditions_17_20_V120.md) — HUNTEXP-18–21, 28 jalons proposés, sources officielles 2025, contrats P0 construction navale et EVA.
+
+- [Expéditions 21–23 et consolidation](SPEE_Audit_Expeditions_21_23_V120.md) — 21 jalons proposés, 3 candidats HUNTEXP-22–24, alias HUNTEXP-17 conservé; 23 familles rapprochées thématiquement, sources récentes à vérifier, audit code suivant.
