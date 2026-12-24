@@ -613,3 +613,5 @@ Identité persistante, horaires, relations, économie et réputation partagées;
 Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempotentes; réutiliser campagnes et grandes chasses. Prochaine consolidation : audit officiel NMS version par version et rapprochement code/PR/fiches.
 
 - [Audit officiel NMS — tranche récente, 15 familles](SPEE_Audit_NMS_Officiel_Recent_V120.md). Source officielle consultée; rapprochements préliminaires, pas de verdict d'absence ni de nouveau décompte de fiches.
+
+- [Audit historique NMS 1.x–4.x : 42 entrées](SPEE_Audit_NMS_Historique_V120.md). Résumés officiels et pistes de contrôle technique, lancement à sourcer séparément; pas de verdict runtime.
