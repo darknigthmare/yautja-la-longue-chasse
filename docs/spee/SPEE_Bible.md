@@ -595,3 +595,7 @@ Profil liquide partagé entre rendu, physique, météo et IA; Oceanology-like à
 - [Mondes souterrains AAA : 18 lots](SPEE_AAA_Souterrains_V120.md).
 - [Pyramides, ruches et exploration souterraine : 24 lots](SPEE_NMS_Contenu_Souterrains_Ruines_V120.md).
 Plans officiels verrouillés, génération volumétrique conditionnelle, solvabilité et persistance; réutiliser V241 et systèmes existants.
+
+- [Climat et catastrophes AAA : 18 lots](SPEE_AAA_Climat_Catastrophes_V120.md).
+- [Climats et événements planétaires : 24 lots](SPEE_NMS_Contenu_Climats_Planetaires_V120.md).
+Réutiliser #467/#469/#471/#484, horloge climatique commune, réactions faune et compagnons, conséquences persistantes et profilage.
