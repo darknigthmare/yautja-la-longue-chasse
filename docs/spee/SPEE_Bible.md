@@ -508,3 +508,5 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Compagnons, montures, génétique et arènes : 42 fiches](SPEE_NMS_Compagnons_Arenes_V120.md). Réutiliser les meutes, montures et colosses existants; séparer espèces attestées, règles originales et modes PIT.
 
 - [Survie, ressources, forge, agriculture et économie : 50 fiches](SPEE_NMS_Survie_Artisanat_V120.md). Préserver la priorité chasse/honneur, réutiliser inventaires et ateliers natifs, transactions atomiques et recettes originales identifiées.
+
+- [Grandes Chasses et expéditions : 21 adaptations proposées et 12 contrats transversaux](SPEE_NMS_Grandes_Chasses_V120.md). Relevé exhaustif des expéditions officielles et redux encore requis; archives permanentes, sauvegardes isolées et récompenses idempotentes.
