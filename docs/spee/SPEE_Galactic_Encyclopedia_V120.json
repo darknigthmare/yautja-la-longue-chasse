@@ -1301,113 +1301,98 @@
     },
     {
       "id": "SPEE-ORIG-076",
-      "name": "Vulpheï",
-      "origin": "Vul-Prairie",
-      "governmentAndTension": "Coopératives agricoles; droits d'irrigation",
-      "characters": "Vul Phei, agronome; Ria Venn, marchande",
-      "equipment": "Tenue à queue libre, outil agricole, balise",
-      "ship": "Navette agricole",
-      "quest": "La Prairie sèche : restaurer l'irrigation",
-      "inspiration": "Cloud Meadow spatial",
-      "anatomy": "Anthropomorphe vulpin à oreilles mobiles et queue",
-      "technology": "Serres et textiles",
+      "name": "Seravhi",
+      "origin": "Sera-Veil",
+      "anatomy": "Humanoïde à peau lilas, oreilles en éventail et lignes pigmentaires faciales",
+      "habitat": "Forêts tempérées",
+      "governmentAndTension": "Conseils de cités; accès aux réserves",
+      "characters": "Sera Vhi, diplomate; Nali Veer, botaniste",
+      "equipment": "Tenue civile à col ouvert adapté aux oreilles, scanner botanique",
+      "ship": "Navette diplomatique",
+      "quest": "Les Jardins du premier contact : négocier un accès scientifique",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
       "source": {
-        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
-        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
       },
-      "conceptSource": {
-        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
-        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
-      },
-      "status": "PROPOSED_ORIGINAL"
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Vulpheï"
     },
     {
       "id": "SPEE-ORIG-077",
-      "name": "Myralyn",
-      "origin": "Myr-Sol",
-      "governmentAndTension": "Communes rurales et urbaines; préservation des forêts",
-      "characters": "Myra Lyn, forestière; Sol Tavi, cuisinier",
-      "equipment": "Tenue adaptée aux vibrisses, capteur forestier",
-      "ship": "Transport agroforestier",
-      "quest": "Les Vergers suspendus : protéger une récolte",
-      "inspiration": "Cloud Meadow spatial",
-      "anatomy": "Anthropomorphe félin à vibrisses sensorielles",
-      "technology": "Agroforesterie et capteurs",
+      "name": "Oryndae",
+      "origin": "Oryn-Tide",
+      "anatomy": "Humanoïde amphibie à peau turquoise, crêtes temporales et doigts palmés",
+      "habitat": "Archipels",
+      "governmentAndTension": "Ligues côtières; partage des ports",
+      "characters": "Oryn Dae, pilote; Tessa Ril, médecin",
+      "equipment": "Combinaison amphibie et capteur de pression",
+      "ship": "Navette amphibie",
+      "quest": "Le Port des deux mondes : secourir un équipage",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
       "source": {
-        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
-        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
       },
-      "conceptSource": {
-        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
-        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
-      },
-      "status": "PROPOSED_ORIGINAL"
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Myralyn"
     },
     {
       "id": "SPEE-ORIG-078",
-      "name": "Bovaryn",
-      "origin": "Bova-Ter",
-      "governmentAndTension": "Guildes de producteurs; accès aux machines",
-      "characters": "Bova Ryn, mécanicien; Tera Sol, éleveuse de faune",
-      "equipment": "Harnais à cornes libres, protection industrielle",
-      "ship": "Cargo agricole lourd",
-      "quest": "La Moisson commune : réparer un équipement",
-      "inspiration": "Cloud Meadow spatial",
-      "anatomy": "Anthropomorphe bovin à cornes et mains larges",
-      "technology": "Machines agricoles et fret",
+      "name": "Kalythé",
+      "origin": "Kal-Aure",
+      "anatomy": "Humanoïde à peau cuivrée, deux petites cornes frontales et pupilles fendues",
+      "habitat": "Plateaux chauds",
+      "governmentAndTension": "Assemblées régionales; partage énergétique",
+      "characters": "Kaly Thé, ingénieure; Aru Venn, médiateur",
+      "equipment": "Vêtement thermorégulé et casque à dégagement frontal",
+      "ship": "Cargo climatique",
+      "quest": "Les Sources d'Aure : restaurer un échangeur",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
       "source": {
-        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
-        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
       },
-      "conceptSource": {
-        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
-        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
-      },
-      "status": "PROPOSED_ORIGINAL"
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Bovaryn"
     },
     {
       "id": "SPEE-ORIG-079",
-      "name": "Leporii",
-      "origin": "Lepo-Venn",
-      "governmentAndTension": "Associations de villages; partage des serres",
-      "characters": "Lepo Rii, horticultrice; Venn Ari, coursier",
-      "equipment": "Tenue digitigrade, protection auditive, outil hydroponique",
-      "ship": "Navette légère",
-      "quest": "Les Serres du matin : rétablir une livraison",
-      "inspiration": "Cloud Meadow spatial",
-      "anatomy": "Anthropomorphe lagomorphe digitigrade",
-      "technology": "Hydroponie et transport léger",
+      "name": "Nyssari",
+      "origin": "Nyss-Lux",
+      "anatomy": "Humanoïde à peau sombre iridescente, yeux larges et filaments lumineux aux tempes",
+      "habitat": "Cavernes crépusculaires",
+      "governmentAndTension": "Communes urbaines; contrôle lumineux",
+      "characters": "Nyssa Ri, archiviste; Lox Senn, technicien",
+      "equipment": "Tenue mate et visière filtrante",
+      "ship": "Éclaireur nocturne",
+      "quest": "Les Visages de lumière : authentifier une archive",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
       "source": {
-        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
-        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
       },
-      "conceptSource": {
-        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
-        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
-      },
-      "status": "PROPOSED_ORIGINAL"
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Leporii"
     },
     {
       "id": "SPEE-ORIG-080",
-      "name": "Drakelys",
-      "origin": "Drak-Ignis",
-      "governmentAndTension": "Cités agricoles et industrielles; partage de chaleur",
-      "characters": "Drak Elys, artisan; Igna Rell, agronome",
-      "equipment": "Tenue à ouvertures alaires, protection thermique",
+      "name": "Elaruun",
+      "origin": "Ela-Syl",
+      "anatomy": "Humanoïde élancé à peau vert pâle, crête souple et motifs cutanés changeants",
+      "habitat": "Forêts humides",
+      "governmentAndTension": "Coopératives mixtes; accès aux habitats",
+      "characters": "Ela Ruun, agronome; Vey Lira, interprète",
+      "equipment": "Tenue respirante et interface optique",
       "ship": "Transport de serres",
-      "quest": "Le Jardin de braise : restaurer un échangeur",
-      "inspiration": "Cloud Meadow spatial",
-      "anatomy": "Anthropomorphe draconique à ailes réduites et écailles",
-      "technology": "Serres thermiques et artisanat",
+      "quest": "Les Serres du contact : rétablir une livraison",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
       "source": {
-        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
-        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
       },
-      "conceptSource": {
-        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
-        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
-      },
-      "status": "PROPOSED_ORIGINAL"
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Drakelys"
     }
   ]
 }
