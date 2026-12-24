@@ -502,3 +502,5 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Activités galactiques : 31 fiches stations, épaves, EVA, économie et abordages](SPEE_NMS_Activites_Galactiques_V120.md). Réutiliser les systèmes de signaux, avaries, abordage et soute existants; vérifier les PR avant développement.
 
 - [Mondes, océans, atmosphères et écosystèmes : 47 fiches](SPEE_NMS_Mondes_V120.md). Réutiliser les générateurs, faune, climat et LOD existants; vérifier les 864 espèces, 208 colosses et 24 catastrophes annoncés, notamment les réactions des compagnons.
+
+- [Bases, tanières, colonies, réserves et forteresses : 45 fiches](SPEE_NMS_Bases_Colonies_V120.md). Réutiliser camps, cités, salles, sièges et réserves existants; propriété, population et ressources persistantes.
