@@ -531,3 +531,7 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [IA, animation et physique AAA : 21 lots](SPEE_AAA_IA_Physique_V120.md).
 - [Contenu jouable, chasses et découvertes : 21 lots](SPEE_NMS_Contenu_Chasses_Decouvertes_V120.md).
 Les deux axes avancent conjointement : contrats techniques partagés, scènes de validation issues du contenu, intégration verticale et norme de fidélité absolue obligatoire. Aucun système parallèle redondant.
+
+- [Génération procédurale AAA : 26 lots](SPEE_AAA_PCG_Terrain_V120.md).
+- [Mondes, biomes et réserves : 37 lots](SPEE_NMS_Contenu_Mondes_Biomes_V120.md).
+Les zones officielles sont verrouillées par références; PCG pour zones non documentées et mondes originaux, sans substitution du canon.
