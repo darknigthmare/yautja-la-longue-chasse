@@ -516,3 +516,5 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Véhicules, exosquelettes et logistique : 38 fiches](SPEE_NMS_Vehicules_Logistique_V120.md). Réutiliser speeder, montures, plongée, avaries et soute; véhicules officiels sourcés et variantes originales distinctes.
 
 - [Technologies extraterrestres, synthétiques et anomalies : 38 fiches](SPEE_NMS_Technologies_Anomalies_V120.md). Réutiliser capteurs, visions, signaux et missions; séparer technologies attestées et extensions originales.
+
+- [Rendu, animation, audio, performance et accessibilité : 48 fiches](SPEE_NMS_Rendu_Performance_V120.md). Réutiliser moteur et LOD existants, mesurer GPU réel et audio, VR conditionnelle, fidélité sourcée.
