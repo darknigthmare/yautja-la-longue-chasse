@@ -620,3 +620,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Contrat technique des expéditions](SPEE_AAA_Contrat_Expeditions_V120.md) — 12 exigences, déduplication avec grandes chasses obligatoire.
 
 - [Audit approfondi expéditions 01–04](SPEE_Audit_Expeditions_01_04_V120.md) — 4 concepts existants, 28 jalons proposés, HUNTEXP-17 à rattacher à HUNTEXP-02 comme Redux; sources officielles et contrôles techniques.
+
+- [Audit approfondi expéditions 05–08](SPEE_Audit_Expeditions_05_08_V120.md) — 4 concepts existants, 28 jalons proposés, sources officielles 2022, contrats de boucle isolée et Clan Ship.
