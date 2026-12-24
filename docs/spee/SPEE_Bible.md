@@ -771,3 +771,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Production galactique V17 — flore](SPEE_Flora_Production_V120.json) — 100 concepts et prompts, 10 familles, hors index 202.
 - [Vagues de production flore](SPEE_Flora_Production_Waves_V120.md) — 10 pilotes, 90 extensions, Predkour, agriculture et rendu; non exécuté.
+
+- [Production galactique V18 — ressources](SPEE_Resources_Production_V120.json) — 100 concepts et prompts, 10 familles, hors index 202.
+- [Vagues de production ressources](SPEE_Resources_Production_Waves_V120.md) — 10 pilotes, 90 extensions, industrie et transactions; non exécuté.
