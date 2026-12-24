@@ -741,3 +741,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Faune V5 — fiches techniques 001–020](SPEE_Faune_Fiches_001_020_V120.md) — 20 profils chiffrés proposés, registre JSON actualisé, aucun équilibrage ni test validé.
 
 - [Faune V6 — fiches techniques 021–040](SPEE_Faune_Fiches_021_040_V120.md) — 40 profils chiffrés cumulés, colosses et atmosphère, JSON actualisé; aucun test validé.
+
+- [Faune V7 — fiches techniques 041–060](SPEE_Faune_Fiches_041_060_V120.md) — 60 profils chiffrés cumulés, léviathans, abyssaux, blindés et diagnostic fictif; JSON actualisé, aucun test validé.
