@@ -783,3 +783,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Production galactique V21 — découvertes](SPEE_Discovery_Production_V120.json) — 100 concepts et prompts, 10 familles, hors index 202.
 - [Vagues de production archéologie](SPEE_Discovery_Production_Waves_V120.md) — 10 pilotes, 90 extensions, provenance et collections; non exécuté.
+
+- [Production galactique V22 — climat](SPEE_Climate_Production_V120.json) — 100 profils et événements candidats, 10 familles, hors index 202.
+- [Vagues de production climat](SPEE_Climate_Production_Waves_V120.md) — 10 pilotes, 90 extensions, météo et conséquences persistantes; non exécuté.
