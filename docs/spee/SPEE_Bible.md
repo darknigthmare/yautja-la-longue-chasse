@@ -524,3 +524,5 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 **Lecture obligatoire avant tout lot Codex/Claude Code : [Fidélité absolue 1:1 et qualité AAA next-gen](SPEE_NORME_FIDELITE_AAA_V120.md).** Cette norme s'applique à toutes les annexes, aux références Yautja_Base/Alien_Base, à la production d'assets et aux choix technologiques. Une adaptation NMS ne peut contredire un élément attesté. Certification et performances exigent preuves réelles.
 
 - [Coopération, crossplay, cross-save et hubs : 26 fiches](SPEE_NMS_Cooperation_V120.md). Norme AAA et fidélité obligatoire; autorité serveur, droits, reprise et solo intact.
+
+- [Plan d'exécution AAA : 40 lots techniques mesurables](SPEE_AAA_PLAN_EXECUTION_V120.md). Appliquer la norme impérative de fidélité; chaque optimisation exige preuve avant/après, fallback et rollback.
