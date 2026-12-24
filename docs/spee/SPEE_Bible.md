@@ -712,3 +712,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Civilisations V4 — fiches 01–12](SPEE_Prey2_Civilisations_Fiches_01_12_V120.md) — 12 mondes, 24 personnages, histoires, institutions, cultures et 12 quêtes originales proposées; non exécuté.
 
 - [Civilisations V4 — fiches 13–24](SPEE_Prey2_Civilisations_Fiches_13_24_V120.md) — 12 mondes, 24 personnages, 12 quêtes supplémentaires; 24 fiches cumulées, non exécuté.
+
+- [Civilisations V4 — fiches 25–36](SPEE_Prey2_Civilisations_Fiches_25_36_V120.md) — 12 mondes, 24 personnages, 12 quêtes et infrastructures multi-anatomies; 36 fiches cumulées, non exécuté.
