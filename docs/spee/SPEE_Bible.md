@@ -624,3 +624,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit approfondi expéditions 05–08](SPEE_Audit_Expeditions_05_08_V120.md) — 4 concepts existants, 28 jalons proposés, sources officielles 2022, contrats de boucle isolée et Clan Ship.
 
 - [Audit approfondi expéditions 09–12](SPEE_Audit_Expeditions_09_12_V120.md) — 4 concepts existants, 28 jalons proposés, sources officielles 2023–2024; fabrication en base, synthétiques, records et transfert Omega P0.
+
+- [Audit approfondi expéditions 13–16](SPEE_Audit_Expeditions_13_16_V120.md) — 4 concepts existants, 28 jalons proposés; univers isolé, hordes, pêche et portails; sources officielles 2024.
