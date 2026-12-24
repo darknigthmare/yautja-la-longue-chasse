@@ -728,3 +728,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Civilisations V8 — fiches 61–80](SPEE_Civilisations_Fiches_61_80_V120.md) — 40 personnages, 20 quêtes, équipements et vaisseaux proposés, boucle agricole; encyclopédie JSON portée à 80 entrées, champs historiques/culturels des 20 nouvelles à compléter, non exécuté.
 
 - [V9 — Stellar Dream et faune](SPEE_Civilisations_V9_Stellar_Dream_V120.md) — SUPPLANTE les entrées 076–080 Cloud Meadow des annexes V7/V8; registre actif corrigé, agriculture conservée, six familles de faune candidates; non exécuté.
+
+- [Faune originale V1](SPEE_Faune_Originale_V1_V120.md) — 30 candidats non sapients, cinq familles de biomes, compagnons/montures conditionnels et simulation écologique; non exécuté.
