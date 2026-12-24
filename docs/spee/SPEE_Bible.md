@@ -563,3 +563,7 @@ Stocks persistants, transactions atomiques et idempotentes, recettes fictives et
 - [Batailles et stratégie AAA : 16 lots](SPEE_AAA_Batailles_Strategie_V120.md).
 - [Guerres des clans et conflits galactiques : 24 lots](SPEE_NMS_Contenu_Guerres_Clans_V120.md).
 Réutiliser #474, autorité commune RTS/TPS, simulation agrégée et persistance; objectif 1000 unités à mesurer, pas capacité acquise.
+
+- [Univers persistant et mécanique orbitale AAA : 19 lots](SPEE_AAA_Univers_Orbites_V120.md).
+- [Systèmes stellaires et exploration galactique : 24 lots](SPEE_NMS_Contenu_Univers_Stellaire_V120.md).
+Séparer astronomie mesurée, compression gameplay, canon et ORIGINAL; coordonnées hiérarchiques, temps partagé et persistance; réutiliser #455/#484.
