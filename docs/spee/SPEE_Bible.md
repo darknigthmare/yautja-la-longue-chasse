@@ -632,3 +632,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Expéditions 21–23 et consolidation](SPEE_Audit_Expeditions_21_23_V120.md) — 21 jalons proposés, 3 candidats HUNTEXP-22–24, alias HUNTEXP-17 conservé; 23 familles rapprochées thématiquement, sources récentes à vérifier, audit code suivant.
 
 - [Audit code P0 — stockage et transitions](SPEE_Audit_Code_P0_01_V120.md) — preuves statiques au SHA e20fdbf, cinq fichiers inspectés dont trois partiellement; aucun test exécuté.
+
+- [Audit code naval 02](SPEE_Audit_Code_Naval_02_V120.md) — quatre coques, simulation V2, acquisition V89 et risques de persistance des avaries; cinq fichiers inspectés, deux partiellement, aucun test exécuté.
