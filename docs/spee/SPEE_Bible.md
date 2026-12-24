@@ -506,3 +506,5 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Bases, tanières, colonies, réserves et forteresses : 45 fiches](SPEE_NMS_Bases_Colonies_V120.md). Réutiliser camps, cités, salles, sièges et réserves existants; propriété, population et ressources persistantes.
 
 - [Compagnons, montures, génétique et arènes : 42 fiches](SPEE_NMS_Compagnons_Arenes_V120.md). Réutiliser les meutes, montures et colosses existants; séparer espèces attestées, règles originales et modes PIT.
+
+- [Survie, ressources, forge, agriculture et économie : 50 fiches](SPEE_NMS_Survie_Artisanat_V120.md). Préserver la priorité chasse/honneur, réutiliser inventaires et ateliers natifs, transactions atomiques et recettes originales identifiées.
