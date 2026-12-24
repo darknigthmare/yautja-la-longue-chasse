@@ -718,3 +718,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Civilisations V4 — fiches 37–48](SPEE_Prey2_Civilisations_Fiches_37_48_V120.md) — 12 mondes, 24 personnages, 12 quêtes et habitats extrêmes; 48 fiches cumulées, non exécuté.
 
 - [Civilisations V4 — fiches 49–60](SPEE_Prey2_Civilisations_Fiches_49_60_V120.md) — 12 origines, 24 personnages, 12 quêtes et flottes nomades; 60 fiches initiales cumulées, non exécuté.
+
+- [Encyclopédie galactique JSON](SPEE_Galactic_Encyclopedia_V120.json) — extraction réelle des cinq annexes V4, 60 IDs uniques, aucun doublon normalisé de nom ou origine dans ce catalogue; rapprochement Base non effectué, anatomies et technologies structurées à compléter, aucun runtime.
