@@ -660,3 +660,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code climats 14](SPEE_Audit_Code_Climats_14_V120.md) — neuf fichiers, huit profils, abris, météo, météores et migrations; huit lots de contrôle, aucun test exécuté.
 
 - [Audit code audio 15](SPEE_Audit_Code_Audio_15_V120.md) — sept fichiers, synthèse, spatialisation stéréo, faune, météo et moteur partagé; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code graphismes 16](SPEE_Audit_Code_Graphismes_16_V120.md) — neuf fichiers, shaders, éclairage, textures, occlusion WebGL2 et ombres PCF; huit lots de contrôle, aucun benchmark exécuté.
