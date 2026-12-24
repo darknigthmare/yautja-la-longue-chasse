@@ -756,3 +756,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Production galactique V12 — 24 prompts factions](SPEE_Galactic_Factions_Production_V120.json) — emblèmes, rôles, sièges, uniformes et flottes, sources épinglées; hors index 202, non exécuté.
 - [Vagues de production factions](SPEE_Galactic_Factions_Production_Waves_V120.md) — 6 pilotes et 18 extensions, gates 0–5.
+
+- [Production galactique V13 — villes et lieux](SPEE_Cities_Production_V120.json) — 6 villes et 24 modules, 30 prompts candidats; hors index 202.
+- [Vagues de production urbaines](SPEE_Cities_Production_Waves_V120.md) — prototype Khar'Vess, recette et gates, non exécuté.
