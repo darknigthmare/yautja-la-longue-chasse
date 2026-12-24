@@ -551,3 +551,7 @@ Transitions atomiques, séquences conditionnelles, références scène par scèn
 - [Architecture et intérieurs AAA : 18 lots](SPEE_AAA_Interieurs_Architecture_V120.md).
 - [Vaisseaux, intérieurs et équipages : 24 lots](SPEE_NMS_Contenu_Vaisseaux_Interieurs_V120.md).
 Graphe de compartiments commun, streaming et pression fictive, plans officiels verrouillés; ne pas certifier l'hybride #473 comme coque film exacte.
+
+- [Faune et écosystèmes AAA : 18 lots](SPEE_AAA_Faune_Ecosystemes_V120.md).
+- [Faune, montures et espèces du lore : 25 lots](SPEE_NMS_Contenu_Faune_V120.md).
+Presets officiels immuables, génétique originale distincte, populations persistantes et réactions aux catastrophes; espèces sapientes traitées séparément.
