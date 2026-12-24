@@ -654,3 +654,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code flottes 11](SPEE_Audit_Code_Flottes_11_V120.md) — six fichiers, trafic, Clan Ship, fret, siège et duel; huit lots de contrôle, aucun test exécuté.
 
 - [Audit code industrie 12](SPEE_Audit_Code_Industrie_12_V120.md) — sept fichiers, inventaires Terre/exoplanètes, cinq améliorations, cinq recettes et récupération; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code construction 13](SPEE_Audit_Code_Construction_13_V120.md) — sept fichiers, quatre modules terrestres, vingt résidences, invités et forge; huit lots de contrôle, aucun test exécuté.
