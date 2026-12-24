@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "scope": "Original candidates only; not canon; no runtime integration",
   "validation": {
-    "count": 60,
-    "uniqueIds": 60,
+    "count": 80,
+    "uniqueIds": 80,
     "duplicateNames": [],
     "duplicateOrigins": [],
     "baseCrosscheck": "NOT_PERFORMED"
@@ -966,6 +966,446 @@
       "source": {
         "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
         "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-061",
+      "name": "Gharvok",
+      "origin": "Ghar-Rok",
+      "governmentAndTension": "Confédération des plateaux; reconversion des garnisons",
+      "characters": "Ghar Venn, ingénieur; Rok Taal, médiatrice",
+      "equipment": "Armure segmentée, manteau civil renforcé, bouclier fictif",
+      "ship": "Cargo lourd à rampe",
+      "quest": "Le Bastion civil : convertir un dépôt en refuge",
+      "inspiration": "Halo",
+      "anatomy": "Bipède massif à quatre doigts, plaques cervicales",
+      "technology": "Armures segmentées, transport lourd",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-062",
+      "name": "Trelkani",
+      "origin": "Trel-Meth",
+      "governmentAndTension": "Coopératives de maintenance; accès aux mélanges respiratoires",
+      "characters": "Trel Iko, technicien; Meth Rii, médecin",
+      "equipment": "Respirateur dorsal, combinaison étanche, scanner",
+      "ship": "Navette à atmosphère réglable",
+      "quest": "Le Dernier filtre : rétablir un réseau respiratoire",
+      "inspiration": "Halo",
+      "anatomy": "Petit bipède à dos respiratoire et pieds larges",
+      "technology": "Respirateurs et habitats étanches",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-063",
+      "name": "Kharzeth",
+      "origin": "Khar-Zen",
+      "governmentAndTension": "Maisons civiques; rivalité sur les droits de passage",
+      "characters": "Khar Zenn, arbitre; Zeth Aro, pilote",
+      "equipment": "Exoarmure digitigrade, robe fendue, arme énergétique fictive",
+      "ship": "Corvette à cockpit haut",
+      "quest": "Les Deux maisons : arbitrer un contrat de transit",
+      "inspiration": "Halo",
+      "anatomy": "Grand digitigrade à mâchoire divisée et crête osseuse",
+      "technology": "Exoarmures articulées",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-064",
+      "name": "Vorrun",
+      "origin": "Vor-Plate",
+      "governmentAndTension": "Assemblées fortifiées; partage des infrastructures lourdes",
+      "characters": "Vor Runn, bâtisseur; Plate Senn, logisticienne",
+      "equipment": "Carapace externe modulaire, harnais, écran défensif",
+      "ship": "Remorqueur à quai large",
+      "quest": "La Porte des six : restaurer un quai",
+      "inspiration": "Halo",
+      "anatomy": "Hexapode cuirassé à deux pinces fines",
+      "technology": "Boucliers industriels et grues",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-065",
+      "name": "Skarveli",
+      "origin": "Skar-Aer",
+      "governmentAndTension": "Guildes de transport; accès aux routes aériennes",
+      "characters": "Skar Veli, coursière; Aer Tonn, opticien",
+      "equipment": "Tenue plumeuse adaptée, visière, balise",
+      "ship": "Éclaireur léger",
+      "quest": "Le Relais du vent : retrouver une balise",
+      "inspiration": "Halo",
+      "anatomy": "Avianoïde terrestre à bras plumeux et bec dentelé",
+      "technology": "Équipement léger et optique",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-066",
+      "name": "Nexhori",
+      "origin": "Nex-Veil",
+      "governmentAndTension": "Communautés de recherche; protection des zones électriques",
+      "characters": "Nex Hori, physicien; Veil Ara, guide",
+      "equipment": "Harnais tripode isolant, capteur bioélectrique",
+      "ship": "Laboratoire à commandes radiales",
+      "quest": "Les Pulsations : cartographier une anomalie",
+      "inspiration": "Half-Life",
+      "anatomy": "Tripode à organe sensoriel thoracique",
+      "technology": "Capteurs bioélectriques",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-067",
+      "name": "Ossyrek",
+      "origin": "Oss-Xen",
+      "governmentAndTension": "Municipalités de plateformes; droits d'ancrage",
+      "characters": "Oss Yrek, architecte; Xen Tavi, secouriste",
+      "equipment": "Harnais radial, protections articulées, outil d'ancrage",
+      "ship": "Navette verticale",
+      "quest": "Les Îlots séparés : reconnecter un refuge",
+      "inspiration": "Half-Life",
+      "anatomy": "Organisme à squelette externe et quatre membres radiaux",
+      "technology": "Ancrages et locomotion verticale",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-068",
+      "name": "Mavroth",
+      "origin": "Mav-Neb",
+      "governmentAndTension": "Réseaux de stations; partage des altitudes habitables",
+      "characters": "Mav Roth, météorologue; Neb Sira, pilote",
+      "equipment": "Capsule pressurisée, manipulateur distant",
+      "ship": "Aérostat de secours",
+      "quest": "La Dérive : retrouver une capsule",
+      "inspiration": "Half-Life",
+      "anatomy": "Corps flottant à vessies gazeuses et tentacules",
+      "technology": "Capsules et manipulateurs distants",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-069",
+      "name": "Zenthari",
+      "origin": "Zen-Tor",
+      "governmentAndTension": "Communes mixtes; normes de communication chimique",
+      "characters": "Zen Thari, interprète; Tor Eri, agronome",
+      "equipment": "Vêtement asymétrique, interface tactile",
+      "ship": "Navette de recherche",
+      "quest": "Le Message invisible : authentifier un signal",
+      "inspiration": "Half-Life",
+      "anatomy": "Bipède à tête sensorielle asymétrique",
+      "technology": "Interfaces tactiles et chimiques",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-070",
+      "name": "Rhekkal",
+      "origin": "Rhek-Duun",
+      "governmentAndTension": "Associations souterraines; droits d'excavation",
+      "characters": "Rhek Kal, géologue; Duun Vey, négociante",
+      "equipment": "Harnais segmenté, scanner géologique",
+      "ship": "Transport articulé",
+      "quest": "Le Tunnel partagé : arbitrer un accès",
+      "inspiration": "Half-Life",
+      "anatomy": "Organisme vermiforme à carapace et bras préhensiles",
+      "technology": "Machines de forage et refuges",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-071",
+      "name": "Aelvori",
+      "origin": "Ael-Sha",
+      "governmentAndTension": "Républiques portuaires; confidentialité des interfaces",
+      "characters": "Ael Vori, diplomate; Sha Neri, technicienne",
+      "equipment": "Tenue diplomatique, protection des filaments, interface fictive",
+      "ship": "Navette diplomatique",
+      "quest": "Les Voix du port : résoudre un litige de données",
+      "inspiration": "Mass Effect",
+      "anatomy": "Humanoïde à filaments sensoriels faciaux",
+      "technology": "Interfaces neuronales fictives",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-072",
+      "name": "Draask",
+      "origin": "Draa-Kel",
+      "governmentAndTension": "Fédérations régionales; partage des ressources climatiques",
+      "characters": "Draa Skel, guide; Kel Rann, ingénieur",
+      "equipment": "Armure climatique, manteau isolant, balise",
+      "ship": "Cargo de ravitaillement",
+      "quest": "La Steppe fermée : escorter des fournitures",
+      "inspiration": "Mass Effect",
+      "anatomy": "Bipède robuste à double paupière et peau écailleuse",
+      "technology": "Protections climatiques",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-073",
+      "name": "Ishvarn",
+      "origin": "Ish-Arc",
+      "governmentAndTension": "Assemblées orbitales; autonomie des stations",
+      "characters": "Ish Varn, médecin; Arc Lio, pilote",
+      "equipment": "Combinaison circuit fermé, outil de secours",
+      "ship": "Navette à sas double",
+      "quest": "Le Circuit fermé : secourir un habitat",
+      "inspiration": "Mass Effect",
+      "anatomy": "Bipède mince à respiration en circuit fermé",
+      "technology": "Support-vie portable",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-074",
+      "name": "Qelthos",
+      "origin": "Qel-Vor",
+      "governmentAndTension": "Conseils commerciaux; accessibilité des ports",
+      "characters": "Qel Thos, courtier; Vor Nemi, urbaniste",
+      "equipment": "Harnais quadrupède, tenue de marché, scanner",
+      "ship": "Cargo à cockpit allongé",
+      "quest": "Le Quai commun : négocier une adaptation",
+      "inspiration": "Mass Effect",
+      "anatomy": "Quadrupède à torse vertical et mains fines",
+      "technology": "Mobilier et véhicules spécialisés",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-075",
+      "name": "Sorynth",
+      "origin": "Sor-Tide",
+      "governmentAndTension": "Ligues scientifiques; protection des estuaires",
+      "characters": "Sor Ynth, acousticien; Tide Vela, capitaine",
+      "equipment": "Tenue amphibie, capteur vibratoire",
+      "ship": "Submersible scientifique",
+      "quest": "Le Chant des eaux : retrouver une sonde",
+      "inspiration": "Mass Effect",
+      "anatomy": "Amphibie à crêtes vibratoires et yeux latéraux",
+      "technology": "Acoustique marine",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-076",
+      "name": "Vulpheï",
+      "origin": "Vul-Prairie",
+      "governmentAndTension": "Coopératives agricoles; droits d'irrigation",
+      "characters": "Vul Phei, agronome; Ria Venn, marchande",
+      "equipment": "Tenue à queue libre, outil agricole, balise",
+      "ship": "Navette agricole",
+      "quest": "La Prairie sèche : restaurer l'irrigation",
+      "inspiration": "Cloud Meadow spatial",
+      "anatomy": "Anthropomorphe vulpin à oreilles mobiles et queue",
+      "technology": "Serres et textiles",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-077",
+      "name": "Myralyn",
+      "origin": "Myr-Sol",
+      "governmentAndTension": "Communes rurales et urbaines; préservation des forêts",
+      "characters": "Myra Lyn, forestière; Sol Tavi, cuisinier",
+      "equipment": "Tenue adaptée aux vibrisses, capteur forestier",
+      "ship": "Transport agroforestier",
+      "quest": "Les Vergers suspendus : protéger une récolte",
+      "inspiration": "Cloud Meadow spatial",
+      "anatomy": "Anthropomorphe félin à vibrisses sensorielles",
+      "technology": "Agroforesterie et capteurs",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-078",
+      "name": "Bovaryn",
+      "origin": "Bova-Ter",
+      "governmentAndTension": "Guildes de producteurs; accès aux machines",
+      "characters": "Bova Ryn, mécanicien; Tera Sol, éleveuse de faune",
+      "equipment": "Harnais à cornes libres, protection industrielle",
+      "ship": "Cargo agricole lourd",
+      "quest": "La Moisson commune : réparer un équipement",
+      "inspiration": "Cloud Meadow spatial",
+      "anatomy": "Anthropomorphe bovin à cornes et mains larges",
+      "technology": "Machines agricoles et fret",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-079",
+      "name": "Leporii",
+      "origin": "Lepo-Venn",
+      "governmentAndTension": "Associations de villages; partage des serres",
+      "characters": "Lepo Rii, horticultrice; Venn Ari, coursier",
+      "equipment": "Tenue digitigrade, protection auditive, outil hydroponique",
+      "ship": "Navette légère",
+      "quest": "Les Serres du matin : rétablir une livraison",
+      "inspiration": "Cloud Meadow spatial",
+      "anatomy": "Anthropomorphe lagomorphe digitigrade",
+      "technology": "Hydroponie et transport léger",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-080",
+      "name": "Drakelys",
+      "origin": "Drak-Ignis",
+      "governmentAndTension": "Cités agricoles et industrielles; partage de chaleur",
+      "characters": "Drak Elys, artisan; Igna Rell, agronome",
+      "equipment": "Tenue à ouvertures alaires, protection thermique",
+      "ship": "Transport de serres",
+      "quest": "Le Jardin de braise : restaurer un échangeur",
+      "inspiration": "Cloud Meadow spatial",
+      "anatomy": "Anthropomorphe draconique à ailes réduites et écailles",
+      "technology": "Serres thermiques et artisanat",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
       },
       "status": "PROPOSED_ORIGINAL"
     }
