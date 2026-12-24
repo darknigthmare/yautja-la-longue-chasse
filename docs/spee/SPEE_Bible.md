@@ -518,3 +518,7 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Technologies extraterrestres, synthétiques et anomalies : 38 fiches](SPEE_NMS_Technologies_Anomalies_V120.md). Réutiliser capteurs, visions, signaux et missions; séparer technologies attestées et extensions originales.
 
 - [Rendu, animation, audio, performance et accessibilité : 48 fiches](SPEE_NMS_Rendu_Performance_V120.md). Réutiliser moteur et LOD existants, mesurer GPU réel et audio, VR conditionnelle, fidélité sourcée.
+
+
+## V12 — Norme impérative transversale
+**Lecture obligatoire avant tout lot Codex/Claude Code : [Fidélité absolue 1:1 et qualité AAA next-gen](SPEE_NORME_FIDELITE_AAA_V120.md).** Cette norme s'applique à toutes les annexes, aux références Yautja_Base/Alien_Base, à la production d'assets et aux choix technologiques. Une adaptation NMS ne peut contredire un élément attesté. Certification et performances exigent preuves réelles.
