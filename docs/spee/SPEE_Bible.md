@@ -539,3 +539,7 @@ Les zones officielles sont verrouillées par références; PCG pour zones non do
 - [Personnages modulaires AAA : 20 lots](SPEE_AAA_Personnages_Modulaires_V120.md).
 - [Races, personnages et customisation : 25 lots](SPEE_NMS_Contenu_Personnages_Custom_V120.md).
 Presets officiels verrouillés par variante et provenance, rig dédié si anatomie incompatible, créations originales séparées; norme AAA et fidélité obligatoire.
+
+- [Combat, VFX et audio AAA : 18 lots](SPEE_AAA_Combat_VFX_V120.md).
+- [Arsenal, visions et chasse Yautja : 23 lots](SPEE_NMS_Contenu_Arsenal_Visions_V120.md).
+Réutiliser arsenal, visions, pièges, blessures et PIT existants; séparer logique de combat et rendu, variantes officielles sourcées et créations originales.
