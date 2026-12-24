@@ -698,3 +698,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Tests orchestrateur 33](spee-orchestrator.test.mjs) — neuf tests Node.js isolés, intégrité, doublon, dépendance, cycle, statut, altération, candidats et refus publication. Exécution : `node --test docs/spee/spee-orchestrator.test.mjs`. Tests écrits, non exécutés.
 
 - [Cités extraterrestres et chasse aux primes — inspiration Prey 2](SPEE_Cites_Extraterrestres_Prey2_V120.md) — métropoles verticales originales, 12 quartiers, boucle de primes, technologies AAA et 12 tickets candidats hors index 202; références à vérifier.
+
+- [Prey 2 — prototype urbain et carrière de primes](SPEE_Prey2_Vertical_Slice_V120.md) — trois fichiers déjà audités revisités, Khar'Vess original, contrats de données et 12 recettes proposées; aucun test exécuté.
