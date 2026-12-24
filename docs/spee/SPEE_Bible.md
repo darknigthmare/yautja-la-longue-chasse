@@ -492,3 +492,9 @@ Voir [47 familles de mises à jour et adaptations Yautja](SPEE_NMS_Extensions_V1
 
 ### V12 — Backlog atomique NMS
 [120 capacités à rapprocher du runtime](SPEE_NMS_Backlog_Atomique_V120.md), réparties en neuf domaines. Ne pas additionner mécaniquement aux critères V11 et tickets V12 : dédupliquer par fonctionnalité et preuve.
+
+
+### V12 — Spécifications verticales NMS
+- [Navigation et pilotage : 14 fiches](SPEE_NMS_Navigation_Detail_V120.md).
+- [Chantier naval et vaisseaux habitables : 62 fiches](SPEE_NMS_Chantier_Naval_V120.md).
+Ces exigences complètent les registres précédents; dédupliquer avant implémentation, préserver les coques officielles et la cohabitation 2D/3D.
