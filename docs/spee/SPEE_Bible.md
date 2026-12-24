@@ -543,3 +543,7 @@ Presets officiels verrouillés par variante et provenance, rig dédié si anatom
 - [Combat, VFX et audio AAA : 18 lots](SPEE_AAA_Combat_VFX_V120.md).
 - [Arsenal, visions et chasse Yautja : 23 lots](SPEE_NMS_Contenu_Arsenal_Visions_V120.md).
 Réutiliser arsenal, visions, pièges, blessures et PIT existants; séparer logique de combat et rendu, variantes officielles sourcées et créations originales.
+
+- [Cinématiques temps réel AAA : 15 lots](SPEE_AAA_Cinematiques_V120.md).
+- [Campagnes Predator et AVP : 21 lots](SPEE_NMS_Contenu_Campagnes_V120.md).
+Transitions atomiques, séquences conditionnelles, références scène par scène et sauvegardes isolées; norme AAA et fidélité obligatoire.
