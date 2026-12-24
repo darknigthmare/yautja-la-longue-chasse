@@ -737,3 +737,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Registre faune JSON](SPEE_Fauna_Registry_V120.json) — 100 IDs uniques, 98 biologiques et 2 automates, extraction V1–V3; champs production non définis à null, rapprochement Base non effectué.
 - [Contrat de production faune](SPEE_Faune_Production_V120.md) — fiche technique, prompt Codex/Claude Code et recette; non exécuté.
+
+- [Faune V5 — fiches techniques 001–020](SPEE_Faune_Fiches_001_020_V120.md) — 20 profils chiffrés proposés, registre JSON actualisé, aucun équilibrage ni test validé.
