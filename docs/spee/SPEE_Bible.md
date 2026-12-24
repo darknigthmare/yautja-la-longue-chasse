@@ -579,3 +579,7 @@ Fidélité sonore par variante et droits, spatialisation et audio LOD, perceptio
 - [Survie et états persistants AAA : 16 lots](SPEE_AAA_Survie_Physiologie_V120.md).
 - [Survie, medicomp et progression Yautja : 24 lots](SPEE_NMS_Contenu_Survie_Medicomp_V120.md).
 Réutiliser exposition #467, blessures #479 et survie existante; physiologie fictive par espèce, états persistants et soins atomiques; fidélité sourcée obligatoire.
+
+- [Construction et colonies AAA : 18 lots](SPEE_AAA_Construction_Colonies_V120.md).
+- [Bases, domaines et colonies Yautja : 24 lots](SPEE_NMS_Contenu_Bases_Domaines_V120.md).
+Construction modulaire, réseaux et production persistants, droits territoriaux, plans officiels verrouillés; réutiliser systèmes existants.
