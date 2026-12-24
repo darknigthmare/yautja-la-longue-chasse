@@ -686,3 +686,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Tickets chasseurs combat customisation 27](SPEE_Tickets_Chasseurs_Combat_27_V120.md) — 33 tickets HUNTER/ANATOMY/CUSTOM/ARMOR/WEAPON/COMBAT/MEDICOMP/TROPHY/VISION; non exécutés.
 
 - [Tickets rendu audio performances 28](SPEE_Tickets_Rendu_Audio_28_V120.md) — 38 tickets RENDER/LIGHT/MATERIAL/STREAM/VFX/AUDIO/SFX/UI/PERF; non exécutés.
+
+- [Tickets réseau cross-save publication 29](SPEE_Tickets_Online_Release_29_V120.md) — 27 tickets ONLINE/SERVER/SYNC/CROSSSAVE/COMMUNITY/SECURITY/RELEASE; non exécutés.
