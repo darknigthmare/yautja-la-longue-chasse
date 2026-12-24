@@ -591,3 +591,7 @@ Réutiliser contrôleurs, speeder et avaries existants; physique adaptée aux mi
 - [Fluides et rendu aquatique AAA : 18 lots](SPEE_AAA_Fluides_Abysses_V120.md).
 - [Océans, abysses et chasses aquatiques : 24 lots](SPEE_NMS_Contenu_Oceans_Abysses_V120.md).
 Profil liquide partagé entre rendu, physique, météo et IA; Oceanology-like à qualifier, variantes officielles sourcées et extensions originales distinctes.
+
+- [Mondes souterrains AAA : 18 lots](SPEE_AAA_Souterrains_V120.md).
+- [Pyramides, ruches et exploration souterraine : 24 lots](SPEE_NMS_Contenu_Souterrains_Ruines_V120.md).
+Plans officiels verrouillés, génération volumétrique conditionnelle, solvabilité et persistance; réutiliser V241 et systèmes existants.
