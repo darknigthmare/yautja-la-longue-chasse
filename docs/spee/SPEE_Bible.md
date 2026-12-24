@@ -498,3 +498,5 @@ Voir [47 familles de mises à jour et adaptations Yautja](SPEE_NMS_Extensions_V1
 - [Navigation et pilotage : 14 fiches](SPEE_NMS_Navigation_Detail_V120.md).
 - [Chantier naval et vaisseaux habitables : 62 fiches](SPEE_NMS_Chantier_Naval_V120.md).
 Ces exigences complètent les registres précédents; dédupliquer avant implémentation, préserver les coques officielles et la cohabitation 2D/3D.
+
+- [Activités galactiques : 31 fiches stations, épaves, EVA, économie et abordages](SPEE_NMS_Activites_Galactiques_V120.md). Réutiliser les systèmes de signaux, avaries, abordage et soute existants; vérifier les PR avant développement.
