@@ -668,3 +668,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code interfaces 18](SPEE_Audit_Code_Interfaces_18_V120.md) — huit fichiers, neuf modes de commandes, HUD, atelier, atlas et accessibilité; huit lots de contrôle, aucun test exécuté.
 
 - [Audit code coopération 19](SPEE_Audit_Code_Cooperation_19_V120.md) — six fichiers, salon trois joueurs, WebRTC, récompenses et contrat serveur Clan Wars; huit lots de contrôle, aucun test réseau exécuté.
+
+- [Audit code persistance 20](SPEE_Audit_Code_Persistance_20_V120.md) — sept fichiers, 25 cas de tests déclarés, slots campagne et journal de reprise; huit lots, tests non exécutés.
