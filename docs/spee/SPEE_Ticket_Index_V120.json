@@ -1,0 +1,2676 @@
+{
+  "schemaVersion": 1,
+  "baseline": "e20fdbfb740b69dffa328ccc69da496baacad08c",
+  "note": "Dependencies are explicitly listed only; not a complete execution authorization. Null priority requires review. External dependencies remain blocked.",
+  "tickets": [
+    {
+      "id": "CORE-001",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [],
+      "references": null,
+      "work": "Comparer ancestry des heads #475–484 et main",
+      "acceptance": "Rapport SHA et diff incrémental; aucune fusion",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CORE-002",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [
+        "CORE-001"
+      ],
+      "references": null,
+      "work": "Tracer entrée menu et feature flag #475",
+      "acceptance": "Build web/bureau; zéro requête SPEE avant clic; retour focus",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CORE-003",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [
+        "CORE-001"
+      ],
+      "references": null,
+      "work": "Tracer Expedition et transitions pilotTransition",
+      "acceptance": "Carte états et appelants; aucun second orchestrateur",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "QA-001",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [
+        "CORE-001"
+      ],
+      "references": null,
+      "work": "Exécuter tests storage, pilot-transition, planet-journal",
+      "acceptance": "25 cas déclarés; rapport pass/fail/skip avec SHA",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "QA-002",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [
+        "QA-001"
+      ],
+      "references": null,
+      "work": "Exécuter suite SPEE et non-régression campagne/PIT/RTS",
+      "acceptance": "Commandes exactes, environnement, échecs conservés",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERSIST-001",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [],
+      "references": null,
+      "work": "Inventorier clés IndexedDB/localStorage et propriétaires",
+      "acceptance": "Table clé/version/owner/lecteur/écrivain/limite",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERSIST-002",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [
+        "PERSIST-001",
+        "QA-001"
+      ],
+      "references": null,
+      "work": "Tracer transactions FieldKit, ExoGear, trophées et fret",
+      "acceptance": "Diagramme écritures et fenêtres crash; tests ciblés",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERSIST-003",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [
+        "PERSIST-002"
+      ],
+      "references": null,
+      "work": "Tester concurrence et interruption inter-registres",
+      "acceptance": "Aucun double crédit; échec récupérable; sauvegarde intacte",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERSIST-004",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [
+        "CORE-003",
+        "PERSIST-003"
+      ],
+      "references": null,
+      "work": "Spécifier manifest transfert campagne/SPEE",
+      "acceptance": "Mapping explicite, reçu unique, preview et annulation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERSIST-005",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P0",
+      "dependencies": [
+        "PERSIST-004"
+      ],
+      "references": null,
+      "work": "Implémenter transfert minimal sur branche dédiée",
+      "acceptance": "Aller-retour, refus version future, crash et rollback",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERSIST-006",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P1",
+      "dependencies": [
+        "PERSIST-003"
+      ],
+      "references": null,
+      "work": "Séparer atlas durable et caches galaxyRoutes",
+      "acceptance": "Retour après 65 systèmes/257 observations sans double récompense",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "HUNTER-001",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P1",
+      "dependencies": [],
+      "references": null,
+      "work": "Inventorier 22 presets et variantes Base",
+      "acceptance": "Chaque entrée source/continuité/ID ou provenance inconnue",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "HUNTER-002",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P1",
+      "dependencies": [
+        "CORE-001",
+        "HUNTER-001"
+      ],
+      "references": null,
+      "work": "Comparer #478–481,#483 aux presets main",
+      "acceptance": "Diff par variante, aucune duplication de modèle",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COMBAT-001",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P1",
+      "dependencies": [],
+      "references": null,
+      "work": "Inventorier arsenal et technologies Base",
+      "acceptance": "ID, source, slot, animation, statut; originaux distincts",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COMBAT-002",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P1",
+      "dependencies": [
+        "CORE-001",
+        "COMBAT-001"
+      ],
+      "references": null,
+      "work": "Comparer #477–479 et règles exoHunt",
+      "acceptance": "Matrice rites/soins/voile, écarts déclarés et tests",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "QA-003",
+      "source": "docs/spee/SPEE_Tickets_Fondations_23_V120.md",
+      "priority": "P1",
+      "dependencies": [
+        "CORE-002",
+        "QA-002"
+      ],
+      "references": null,
+      "work": "Préparer protocole GPU/audio/mobile",
+      "acceptance": "Mesures p50/p95/p99, appareil, résolution, écoute, aucune valeur inventée",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SPACE-001",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-006"
+      ],
+      "references": "starCatalog.ts, frontier.ts",
+      "work": "Identités et génération versionnée",
+      "acceptance": "Même seed et ID après renommage/rechargement",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SPACE-002",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CORE-003"
+      ],
+      "references": "starflight.ts, spaceDrive.ts",
+      "work": "Navigation et transitions",
+      "acceptance": "Aller-retour, inertie et arrivée sans collision",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SPACE-003",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CORE-001"
+      ],
+      "references": "solar.ts, starCatalog.ts; #484",
+      "work": "Orbites et étoiles accessibles",
+      "acceptance": "Comparer PR, continuité temporelle et repères",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SPACE-004",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SPACE-001"
+      ],
+      "references": "galaxyRoutes.ts",
+      "work": "Atlas et découvertes",
+      "acceptance": "65 systèmes, 257 observations, aucun crédit répété",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SPACE-005",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SPACE-001"
+      ],
+      "references": "starCatalog.ts; Base",
+      "work": "Astres officiels et originaux",
+      "acceptance": "Source, continuité, coordonnées attestées ou estimées",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "WORLD-001",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CORE-001"
+      ],
+      "references": "exoTerrain.ts; #476",
+      "work": "Réserves et biomes",
+      "acceptance": "Comparer quatre réserves, frontières et collisions",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "WORLD-002",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SPACE-001"
+      ],
+      "references": "exoTerrain.ts, exoWeather.ts",
+      "work": "PCG cohérent",
+      "acceptance": "Même monde après rechargement; climat adapté au biome",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "WORLD-003",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "WORLD-002"
+      ],
+      "references": "catalogues Base",
+      "work": "Planètes officielles",
+      "acceptance": "LV-426, LV-223, monde natal et réserves : provenance avant certification",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "TERRAIN-001",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CORE-003"
+      ],
+      "references": "PlanetTerrain.ts",
+      "work": "Streaming et origine flottante",
+      "acceptance": "Rebase, pôles, antiméridien, aucune rupture visible",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "TERRAIN-002",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "TERRAIN-001"
+      ],
+      "references": "PlanetTerrain.ts, FrustumBatch.ts",
+      "work": "Budget streaming/culling",
+      "acceptance": "Mesures p95, mémoire et files; comparer CPU/GPU",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "TERRAIN-003",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "TERRAIN-001"
+      ],
+      "references": "PlanetMaps.ts, planetWater.ts",
+      "work": "Données géographiques",
+      "acceptance": "Distinguer DEM/OSM mesurés et détail procédural",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "TERRAIN-004",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-006"
+      ],
+      "references": "earthCuts.ts, exoTerrain.ts",
+      "work": "Modifications durables",
+      "acceptance": "Retour après éviction, limites et migration",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OCEAN-001",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "TERRAIN-001"
+      ],
+      "references": "planetOcean.ts, planetWater.ts",
+      "work": "Continuité eau/terre",
+      "acceptance": "Côtes, profondeur, phase des vagues et collision",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OCEAN-002",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "OCEAN-001"
+      ],
+      "references": "planetOcean.ts",
+      "work": "FFT et flottabilité à évaluer",
+      "acceptance": "Prototype comparatif, conservation du fallback analytique",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OCEAN-003",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "OCEAN-001"
+      ],
+      "references": "FloodView.ts, earthFlood.ts à inspecter",
+      "work": "Crues et refuges",
+      "acceptance": "Séparer rendu et simulation, tests d'immersion",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OCEAN-004",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "OCEAN-002"
+      ],
+      "references": "Base; modules aquatiques à rechercher",
+      "work": "Abysses et espèces",
+      "acceptance": "Provenance, pression, vision et déplacement",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CAVE-001",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "TERRAIN-004"
+      ],
+      "references": "gallery.ts, exoGalleries.ts",
+      "work": "Galeries existantes",
+      "acceptance": "Entrée, plafond, obstruction, sauvegarde",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CAVE-002",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CAVE-001"
+      ],
+      "references": "ExoGround.ts, exoTerrain.ts",
+      "work": "Branches et streaming souterrain",
+      "acceptance": "Prototype sans remplacer galeries; collision et budget",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CAVE-003",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CAVE-001"
+      ],
+      "references": "exoRuins.ts, exoRuinSession.ts",
+      "work": "Ruines, pyramides et ruches",
+      "acceptance": "Identité site, lecture unique, source Base",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CLIMATE-001",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "WORLD-002"
+      ],
+      "references": "exoClimate.ts, exoClimateSession.ts",
+      "work": "Exposition et abris",
+      "acceptance": "Huit profils, fallback, reprise et dégâts",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CLIMATE-002",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CLIMATE-001"
+      ],
+      "references": "exoWeather.ts, ExoAtmosphere.ts",
+      "work": "Météo et rendu",
+      "acceptance": "Transitions, vent, humidité, flash accessible",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CLIMATE-003",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-003"
+      ],
+      "references": "exoEvents.ts, exoEventSession.ts",
+      "work": "Événements durables",
+      "acceptance": "Éviction, collecte unique et reprise",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CLIMATE-004",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CLIMATE-001"
+      ],
+      "references": "exoEventSession.ts; autres catastrophes à inspecter",
+      "work": "Réactions du monde",
+      "acceptance": "Faune, véhicules, bases; preuve par catégorie",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "LIFE-001",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SPACE-001"
+      ],
+      "references": "exoBestiary.ts, ExoLife.ts",
+      "work": "Identités espèces et individus",
+      "acceptance": "Seed stable, LOD et retour monde",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "LIFE-002",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "LIFE-001"
+      ],
+      "references": "exoHounds.ts, exoMounts.ts",
+      "work": "Compagnons et montures",
+      "acceptance": "Adoption, rappel, identité et sauvegarde",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "LIFE-003",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CLIMATE-004"
+      ],
+      "references": "planetEcology.ts, exoEvents.ts",
+      "work": "Écologie et migrations",
+      "acceptance": "Réactions, cycles, simulation hors écran mesurée",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "LIFE-004",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-003"
+      ],
+      "references": "exoCitySession.ts, exoCampSession.ts",
+      "work": "Civilisations et campements",
+      "acceptance": "Troc atomique, contrats, population persistante",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "LIFE-005",
+      "source": "docs/spee/SPEE_Tickets_Exploration_24_V120.md",
+      "priority": null,
+      "dependencies": [
+        "LIFE-001"
+      ],
+      "references": "Base; exoBestiary.ts",
+      "work": "Espèces officielles et originales",
+      "acceptance": "River Ghost, Artucrian, Xénomorphes et autres : ID, source, anatomie et comportement",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "BUILD-001",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-003"
+      ],
+      "references": "fieldHabitat.ts, fieldKit.ts",
+      "work": "Construction/démontage atomique",
+      "acceptance": "Interruption à chaque écriture; aucun débit double",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "BUILD-002",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "BUILD-001"
+      ],
+      "references": "fieldHabitat.ts",
+      "work": "Sockets et étages",
+      "acceptance": "Conserver quatre modules historiques; collision et migration",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "BUILD-003",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-004"
+      ],
+      "references": "systems/residenceV149.ts",
+      "work": "Droits et propriété",
+      "acceptance": "Même propriétaire après transfert; refus accès non autorisé",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "BUILD-004",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "BUILD-003"
+      ],
+      "references": "systems/residenceForgeV1.ts",
+      "work": "Mobilier et forge",
+      "acceptance": "Objet unique, matériaux et présence validés",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COLONY-001",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "BUILD-003"
+      ],
+      "references": "systems/residenceLifeV150.ts, exoCitySession.ts",
+      "work": "Population et métiers",
+      "acceptance": "Identité stable après absence",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COLONY-002",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COLONY-001"
+      ],
+      "references": "exoCampSession.ts, exoCityRules.ts",
+      "work": "Production hors écran",
+      "acceptance": "Simulation bornée, résultats déterministes",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COLONY-003",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "BUILD-002"
+      ],
+      "references": "fieldHabitat.ts",
+      "work": "Réseau énergie et défense",
+      "acceptance": "Bilan énergétique, panne et reprise",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COLONY-004",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COLONY-001"
+      ],
+      "references": "Base; #476",
+      "work": "Architecture Yautja et colonies USCM",
+      "acceptance": "Source par bâtiment, originaux séparés",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "INDUSTRY-001",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-002"
+      ],
+      "references": "exoGear.ts, fieldKit.ts",
+      "work": "Catalogue ressources et unités",
+      "acceptance": "Aucune équivalence implicite",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "INDUSTRY-002",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "INDUSTRY-001"
+      ],
+      "references": "spaceFinds.ts, ExoVeinView.ts",
+      "work": "Extraction et récupération",
+      "acceptance": "Reçus uniques après éviction",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "INDUSTRY-003",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "INDUSTRY-001"
+      ],
+      "references": "fieldKit.ts, stationInterior.ts",
+      "work": "Raffinage et recettes",
+      "acceptance": "Conservation quantités selon recette, refus sac plein",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "INDUSTRY-004",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "INDUSTRY-003"
+      ],
+      "references": "fieldHabitat.ts",
+      "work": "Automatisation et recyclage",
+      "acceptance": "Files persistantes, annulation et reprise",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ECONOMY-001",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-003"
+      ],
+      "references": "stationInterior.ts, exoCampSession.ts",
+      "work": "Commerce atomique",
+      "acceptance": "Crash entre achat et retrait commande sans double débit",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ECONOMY-002",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "INDUSTRY-001"
+      ],
+      "references": "fieldKit.ts",
+      "work": "Stocks et prix",
+      "acceptance": "Stock non négatif, prix versionné",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ECONOMY-003",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ECONOMY-001"
+      ],
+      "references": "campaignCoopRewards.ts",
+      "work": "Échanges et reçus",
+      "acceptance": "Identité propriétaire, replay refusé",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ECONOMY-004",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ECONOMY-002"
+      ],
+      "references": "Base; catalogues ressources",
+      "work": "Marchands et économie du clan",
+      "acceptance": "Rôles et monnaies attestés ou originaux",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "FLEET-001",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-004"
+      ],
+      "references": "hull.ts, systems/shipAcquisitionV89.ts",
+      "work": "Identité individuelle coque",
+      "acceptance": "Deux coques identiques avec avaries distinctes",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "FLEET-002",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FLEET-001"
+      ],
+      "references": "starDamageSession.ts",
+      "work": "Réparation et avaries",
+      "acceptance": "Paiement unique, interruption et reprise",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "FLEET-003",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FLEET-001"
+      ],
+      "references": "starTraffic.ts",
+      "work": "Équipages et trafic",
+      "acceptance": "Benchmark 32/128/512; distinguer PNJ et flotte possédée",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "FLEET-004",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FLEET-001"
+      ],
+      "references": "warSiege.ts, clanDeck.ts",
+      "work": "Commandement et batailles",
+      "acceptance": "Autorité siège, récompense et retour",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "FLEET-005",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FLEET-001"
+      ],
+      "references": "stationInterior.ts",
+      "work": "Fret et arrimage",
+      "acceptance": "Manifest unique, capacité et reprise",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VEHICLE-001",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CORE-003"
+      ],
+      "references": "systems/hunterSpeeder.ts",
+      "work": "Adaptation Speeder 3D",
+      "acceptance": "Préserver 2D; unités et collisions validées",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VEHICLE-002",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "TERRAIN-001"
+      ],
+      "references": "planetFlight.ts, physics.ts",
+      "work": "Atterrissage et physique",
+      "acceptance": "Pente, obstacles, pas de temps",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VEHICLE-003",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "OCEAN-002"
+      ],
+      "references": "modules aquatiques à rechercher",
+      "work": "Flottabilité et submersibles",
+      "acceptance": "Prototype comparatif et fallback",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VEHICLE-004",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "VEHICLE-002"
+      ],
+      "references": "planetRecall.ts, RetrievalRig.ts",
+      "work": "Treuil et transport",
+      "acceptance": "Charge, vent, collision, annulation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VEHICLE-005",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SPACE-002"
+      ],
+      "references": "spaceflight.ts",
+      "work": "EVA libre à vérifier",
+      "acceptance": "Oxygène, retour sas, reprise; ne pas confondre insertion",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SHIPYARD-001",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FLEET-001"
+      ],
+      "references": "systems/flagshipHulls.ts, flagshipFlight.ts",
+      "work": "Catalogue coques et ancrages",
+      "acceptance": "Quatre coques historiques conservées",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SHIPYARD-002",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SHIPYARD-001"
+      ],
+      "references": "hull.ts, ShuttleView.ts",
+      "work": "Assemblage modulaire",
+      "acceptance": "Compatibilité sockets, centre masse estimé, collision",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SHIPYARD-003",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SHIPYARD-002"
+      ],
+      "references": "starDamageSession.ts",
+      "work": "Composants et customisation",
+      "acceptance": "Identité pièce, démontage, réparation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SHIPYARD-004",
+      "source": "docs/spee/SPEE_Tickets_Industrie_Flottes_25_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SHIPYARD-001"
+      ],
+      "references": "Base; #457,#473",
+      "work": "Vaisseaux officiels et intérieurs",
+      "acceptance": "Source par variante, dimensions estimées signalées, hybride distinct",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "QUEST-001",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-004"
+      ],
+      "references": "exoMissions.ts, exoMissionSession.ts",
+      "work": "Machine d'états et RunId",
+      "acceptance": "Reprise à chaque étape, abandon sans crédit",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "QUEST-002",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QUEST-001"
+      ],
+      "references": "exoMissions.ts",
+      "work": "Cibles individuelles",
+      "acceptance": "Refuser substitution par autre individu de même niche",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "QUEST-003",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-003"
+      ],
+      "references": "exoCityRules.ts, galaxyRoutes.ts",
+      "work": "Contrats et reçus",
+      "acceptance": "Rejeu après éviction sans double récompense",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "QUEST-004",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QUEST-001"
+      ],
+      "references": "MissionHud.tsx",
+      "work": "Journal et objectifs",
+      "acceptance": "Objectif accessible, reprise et indication refus",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "QUEST-005",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QUEST-003"
+      ],
+      "references": "Base; exoMissions.json",
+      "work": "Contrats chasse/secours/récupération",
+      "acceptance": "Source ou original explicite",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "STORY-001",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QUEST-001"
+      ],
+      "references": "save.ts; biomaskCampaignV2 à localiser",
+      "work": "Mémoire biomask et flashbacks",
+      "acceptance": "Identité souvenir, lecture unique, reprise",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "STORY-002",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "STORY-001"
+      ],
+      "references": "PR #465; campagne",
+      "work": "Branches Bad Blood",
+      "acceptance": "Comparer trois fins déclarées avant ajout",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "STORY-003",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QUEST-001"
+      ],
+      "references": "PR #472; campagne",
+      "work": "Campagnes ruches",
+      "acceptance": "Comparer contrats et reine; préserver campagne",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "STORY-004",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "STORY-001"
+      ],
+      "references": "Base; catalogues campagnes",
+      "work": "Adaptations films/comics/jeux",
+      "acceptance": "Continuité, scènes et droits; pas mélange silencieux",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "EXPEDITION-001",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QUEST-001"
+      ],
+      "references": "SPEE_Audit_NMS_Expeditions_V120.md",
+      "work": "Registre 23 familles",
+      "acceptance": "ID/version/alias Redux et sources à vérifier",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "EXPEDITION-002",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "EXPEDITION-001"
+      ],
+      "references": "SPEE_AAA_Contrat_Expeditions_V120.md",
+      "work": "Run isolé et checkpoints",
+      "acceptance": "Reprise, expiration, archive et solo",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "EXPEDITION-003",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-005"
+      ],
+      "references": "EXPEDITION-002",
+      "work": "Manifest transfert récompenses",
+      "acceptance": "Prévisualisation, capacité, reçu unique",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "EXPEDITION-004",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "EXPEDITION-002"
+      ],
+      "references": "Annexes expéditions 01–23",
+      "work": "161 étapes proposées",
+      "acceptance": "Validation par famille, aucun doublon de récompense",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "EXPEDITION-005",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "NET-A03"
+      ],
+      "references": "EXPEDITION-002",
+      "work": "Objectifs communautaires",
+      "acceptance": "Autorité serveur et alternative solo; dépendance NET-A03 issue audit 19",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RITUAL-001",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMBAT-002"
+      ],
+      "references": "PR #477,#479; exoHunt.ts",
+      "work": "Rites et trophées",
+      "acceptance": "Comparer gestes, corde, soin; aucune duplication",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RITUAL-002",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "RITUAL-001"
+      ],
+      "references": "exoBestiary.ts",
+      "work": "Code honneur et protections",
+      "acceptance": "Cas proie digne/non digne, refus et journal",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RITUAL-003",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QUEST-001"
+      ],
+      "references": "Base; pyramides AVP",
+      "work": "Initiation et rangs",
+      "acceptance": "Source par rite, variantes originales distinctes",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RITUAL-004",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "RITUAL-001"
+      ],
+      "references": "residenceForgeV1.ts; TrophyHud.tsx",
+      "work": "Exposition et mémoire",
+      "acceptance": "Propriétaire, provenance, objet unique",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "FACTION-001",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-004"
+      ],
+      "references": "warSiege.ts, clanDeck.ts",
+      "work": "Identité clans et territoires",
+      "acceptance": "Droits et frontières persistants",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "FACTION-002",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FACTION-001"
+      ],
+      "references": "exoCityRules.ts",
+      "work": "Réputation et diplomatie",
+      "acceptance": "Transitions explicites, aucun crédit arbitraire",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "FACTION-003",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FACTION-001"
+      ],
+      "references": "Base; PR #465",
+      "work": "Bad Blood, Enforcers et clans",
+      "acceptance": "Source et continuité, rôles originaux séparés",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "FACTION-004",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FACTION-002"
+      ],
+      "references": "clanWarMultiplayerV126.ts",
+      "work": "Guerres et alliances",
+      "acceptance": "Isolation campagne, autorité avant récompenses",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DISCOVERY-001",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-006"
+      ],
+      "references": "planetJournal.ts, galaxyRoutes.ts",
+      "work": "Atlas durable",
+      "acceptance": "Photos bornées distinctes des découvertes",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DISCOVERY-002",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CAVE-003"
+      ],
+      "references": "exoRuins.ts, exoRuinSession.ts",
+      "work": "Archéologie et inscriptions",
+      "acceptance": "Lecture unique, identité site, provenance",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DISCOVERY-003",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "INDUSTRY-002"
+      ],
+      "references": "spaceFinds.ts",
+      "work": "Artefacts et épaves",
+      "acceptance": "Collecte idempotente et inventaire plein",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DISCOVERY-004",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "DISCOVERY-002"
+      ],
+      "references": "Base; annexes Relics/Aquarius",
+      "work": "Fossiles et collections",
+      "acceptance": "Source, espèce, lieu et variante originale",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "EVENT-001",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CLIMATE-003"
+      ],
+      "references": "exoEvents.ts, exoEventSession.ts",
+      "work": "Événements déterministes",
+      "acceptance": "Retour après expiration et éviction",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "EVENT-002",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QUEST-003"
+      ],
+      "references": "galaxyRoutes.ts, starTraffic.ts",
+      "work": "Rencontres galactiques",
+      "acceptance": "Seed stable, priorité et annulation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "EVENT-003",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FACTION-004"
+      ],
+      "references": "warSiege.ts",
+      "work": "Crises et secours",
+      "acceptance": "Résultat unique, conséquences persistantes",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "EVENT-004",
+      "source": "docs/spee/SPEE_Tickets_Narration_26_V120.md",
+      "priority": null,
+      "dependencies": [
+        "EXPEDITION-005"
+      ],
+      "references": "Annexes NMS; Base",
+      "work": "Événements saisonniers",
+      "acceptance": "UTC, archive, solo et provenance",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "HUNTER-003",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "HUNTER-002"
+      ],
+      "references": "yautjaRoster.ts; Base",
+      "work": "Compléter roster nommé films/PHG/comics/NECA",
+      "acceptance": "Diff par ID et variante; aucune fusion silencieuse",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "HUNTER-004",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "HUNTER-003"
+      ],
+      "references": "exoHunter.ts",
+      "work": "Déblocage et identité",
+      "acceptance": "Séparer choix cosmétique, propriété et progression",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "HUNTER-005",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "HUNTER-003"
+      ],
+      "references": "PR #481,#482",
+      "work": "Rivaux et personnages jouables",
+      "acceptance": "Vérifier 30 rivaux et compatibilité movesets",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ANATOMY-001",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "HUNTER-003"
+      ],
+      "references": "yautjaBody.ts",
+      "work": "Gabarits et proportions",
+      "acceptance": "Super/Feral/Assassin distincts; dimensions attestées ou estimées",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ANATOMY-002",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ANATOMY-001"
+      ],
+      "references": "yautjaHunter.ts",
+      "work": "Rig et ancrages",
+      "acceptance": "Tests morphologies extrêmes, IK et accessoires",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ANATOMY-003",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "HUNTER-002"
+      ],
+      "references": "PR #481,#483",
+      "work": "Dreadlocks et visage",
+      "acceptance": "Comparer physique existante, collisions et LOD",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ANATOMY-004",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ANATOMY-002"
+      ],
+      "references": "Base; modules prothèses à localiser",
+      "work": "Membres et prothèses",
+      "acceptance": "Identité anatomique, pose et compatibilité",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CUSTOM-001",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ANATOMY-002"
+      ],
+      "references": "exoHunter.ts, yautjaHunter.ts",
+      "work": "Manifest pièces modulaires",
+      "acceptance": "IDs stables, refus incompatibilité",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CUSTOM-002",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CUSTOM-001"
+      ],
+      "references": "Base PHG",
+      "work": "Pigments, motifs, dreads, trophées",
+      "acceptance": "Source par variante et absence de doublons",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CUSTOM-003",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-004"
+      ],
+      "references": "CUSTOM-001",
+      "work": "Sauvegarde apparence",
+      "acceptance": "Aller-retour et migration sans perte",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CUSTOM-004",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CUSTOM-001"
+      ],
+      "references": "yautjaHunter.ts",
+      "work": "Prévisualisation et changement",
+      "acceptance": "100 changements, mémoire et silhouette",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ARMOR-001",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CUSTOM-001"
+      ],
+      "references": "yautjaArmour.ts",
+      "work": "Armures par pièce",
+      "acceptance": "Ancrages et collisions",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ARMOR-002",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CUSTOM-001"
+      ],
+      "references": "yautjaMasks.ts",
+      "work": "Biomasks officiels",
+      "acceptance": "Géométrie par variante, visière et fixation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ARMOR-003",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ARMOR-002"
+      ],
+      "references": "PR #478",
+      "work": "Retrait masque et rangement",
+      "acceptance": "Synchronisation visage/vision/voile",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ARMOR-004",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ARMOR-001"
+      ],
+      "references": "Base; PR #483",
+      "work": "Matériaux et usure",
+      "acceptance": "Références, PBR et LOD",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "WEAPON-001",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMBAT-001"
+      ],
+      "references": "exoArsenal.ts",
+      "work": "Catalogue et slots",
+      "acceptance": "ID Base, source, compatibilité",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "WEAPON-002",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "WEAPON-001"
+      ],
+      "references": "exoArsenal.ts; PR #453,#454",
+      "work": "Gestes et déploiement",
+      "acceptance": "Startup/active/recovery et animation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "WEAPON-003",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "WEAPON-001"
+      ],
+      "references": "ExoCombatView.ts",
+      "work": "Projectiles et VFX",
+      "acceptance": "Trajectoire et contact cohérents",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "WEAPON-004",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "WEAPON-001"
+      ],
+      "references": "exoTechRules.ts",
+      "work": "Gadgets et pièges",
+      "acceptance": "Autorité, charge et refus",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "WEAPON-005",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CUSTOM-001"
+      ],
+      "references": "WEAPON-001",
+      "work": "Customisation arsenal",
+      "acceptance": "Pièces compatibles et propriété",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COMBAT-003",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMBAT-002"
+      ],
+      "references": "exoHunt.ts",
+      "work": "Contacts et collisions",
+      "acceptance": "Tests arc, portée, parade, interruption",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COMBAT-004",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMBAT-003"
+      ],
+      "references": "ExoCombatView.ts",
+      "work": "Animation et hit reaction",
+      "acceptance": "Synchronisation règles/rendu",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COMBAT-005",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMBAT-003"
+      ],
+      "references": "PR #482",
+      "work": "Duels et entraînement",
+      "acceptance": "Comparer Fosse; équilibrage manuel",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COMBAT-006",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMBAT-003"
+      ],
+      "references": "PERSIST-003",
+      "work": "Récompenses et honneur",
+      "acceptance": "Reçu unique et rollback",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "MEDICOMP-001",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMBAT-002"
+      ],
+      "references": "PR #479",
+      "work": "Plaies localisées et cinq soins",
+      "acceptance": "Comparer variantes et suite après retouche",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "MEDICOMP-002",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "MEDICOMP-001"
+      ],
+      "references": "exoHunt.ts",
+      "work": "Physiologie et cicatrices",
+      "acceptance": "Effets localisés et reprise",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "MEDICOMP-003",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ANATOMY-004"
+      ],
+      "references": "MEDICOMP-002",
+      "work": "Prothèses et réparation",
+      "acceptance": "Règles de propriété, soin et migration",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "TROPHY-001",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "RITUAL-001"
+      ],
+      "references": "PR #477",
+      "work": "Rites et dépouilles",
+      "acceptance": "Comparer gestes et couverture espèces",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "TROPHY-002",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "TROPHY-001"
+      ],
+      "references": "PR #477; AudioScene.ts",
+      "work": "Corde et son",
+      "acceptance": "Prise réelle, animation et écoute",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "TROPHY-003",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-004"
+      ],
+      "references": "TROPHY-001",
+      "work": "Trophées uniques et exposition",
+      "acceptance": "Reçu, provenance, transfert sans doublon",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VISION-001",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMBAT-002"
+      ],
+      "references": "exoVision.ts",
+      "work": "Visions biomask",
+      "acceptance": "Contraste, occlusion et accessibilité",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VISION-002",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "VISION-001"
+      ],
+      "references": "PR #478",
+      "work": "Camouflage réfractif",
+      "acceptance": "Comparer variantes, eau et armes",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VISION-003",
+      "source": "docs/spee/SPEE_Tickets_Chasseurs_Combat_27_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ARMOR-003"
+      ],
+      "references": "VISION-001",
+      "work": "HUD et mimétisme",
+      "acceptance": "Refus masque absent, provenance et alternative accessible",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RENDER-001",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CORE-001"
+      ],
+      "references": "VisibilityPass.ts, FrustumBatch.ts",
+      "work": "Culling conservatif",
+      "acceptance": "Comparer rendu sans culling; occultant mobile, rebase, contexte perdu",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RENDER-002",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "RENDER-001"
+      ],
+      "references": "ExoView.ts; #483",
+      "work": "LOD/HLOD et géométrie haute densité",
+      "acceptance": "Silhouette et budgets mesurés; prototype meshlets sans promesse Nanite native",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RENDER-003",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "RENDER-001"
+      ],
+      "references": "PlanetShader.ts",
+      "work": "Stabilité temporelle",
+      "acceptance": "Comparer AA spatial/temporel, ghosting et mouvement",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RENDER-004",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "RENDER-003"
+      ],
+      "references": "ExoView.ts",
+      "work": "Résolution dynamique",
+      "acceptance": "Hystérésis, HUD indépendant, temps GPU",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "LIGHT-001",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "RENDER-001"
+      ],
+      "references": "PlanetView.ts, ExoView.ts",
+      "work": "Ombres PCF et alternatives",
+      "acceptance": "Comparer cascades/atlas paginé, fuites et coût; VSM-like expérimental",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "LIGHT-002",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "LIGHT-001"
+      ],
+      "references": "clanLight.ts",
+      "work": "Éclairage indirect",
+      "acceptance": "Comparer probes et GI dynamique; fallback sans GI",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "LIGHT-003",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "LIGHT-002"
+      ],
+      "references": "ExoView.ts",
+      "work": "Réflexions",
+      "acceptance": "Comparer cubemaps/SSR, hors écran et surfaces humides",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "LIGHT-004",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CLIMATE-002"
+      ],
+      "references": "PlanetClouds.ts, ExoAtmosphere.ts",
+      "work": "Volumétrie",
+      "acceptance": "Budget raymarch, stabilité et qualité adaptative",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "MATERIAL-001",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "HUNTER-002"
+      ],
+      "references": "clanLight.ts; #483",
+      "work": "Matières existantes",
+      "acceptance": "Diff six matières, ne pas refaire",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "MATERIAL-002",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "MATERIAL-001"
+      ],
+      "references": "yautjaBody.ts, yautjaArmour.ts",
+      "work": "PBR peau/armures",
+      "acceptance": "Références Base, colorimétrie, roughness et normal",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "MATERIAL-003",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "MATERIAL-001"
+      ],
+      "references": "ExoCombatView.ts, solarMaterials.ts",
+      "work": "Armes, proies et coques",
+      "acceptance": "Étendre matières seulement après comparaison #483",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "MATERIAL-004",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "MATERIAL-002"
+      ],
+      "references": "Base",
+      "work": "Textures UHD officielles",
+      "acceptance": "Provenance, droits, mipmaps, revue humaine",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "STREAM-001",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "TERRAIN-002"
+      ],
+      "references": "solarMaterials.ts, PlanetMaps.ts",
+      "work": "Propriété et durée de vie textures",
+      "acceptance": "100 transitions, chargements tardifs, pas double dispose",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "STREAM-002",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "STREAM-001"
+      ],
+      "references": "solarMaterials.ts",
+      "work": "Budget mémoire en octets",
+      "acceptance": "Mesurer pic et éviction; ne pas assimiler cache 5 à plafond",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "STREAM-003",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "STREAM-002"
+      ],
+      "references": "chargeurs à localiser",
+      "work": "Compression et mipmaps",
+      "acceptance": "Comparer KTX2/Basis et fallback, qualité visuelle",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "STREAM-004",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "STREAM-002"
+      ],
+      "references": "PlanetTerrain.ts",
+      "work": "Priorités et annulation streaming",
+      "acceptance": "Téléportation, réseau lent, files bornées",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VFX-001",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMBAT-004"
+      ],
+      "references": "ExoCombatView.ts, ExoMonsterFx.ts",
+      "work": "Pools et effets de contact",
+      "acceptance": "Synchronisation règles/rendu, budget et nettoyage",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VFX-002",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "VISION-002"
+      ],
+      "references": "PR #478; ExoCombatView.ts",
+      "work": "Voile et perturbations",
+      "acceptance": "Comparer réfraction existante, armes et eau",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VFX-003",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CLIMATE-002"
+      ],
+      "references": "ExoStormVeil.ts, ExoAtmosphere.ts",
+      "work": "Effets environnementaux",
+      "acceptance": "Visibilité, flash réduit, particules bornées",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "VFX-004",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "OCEAN-002"
+      ],
+      "references": "planetOcean.ts",
+      "work": "Caustiques et écume",
+      "acceptance": "Comparer rendu analytique/FFT, fallback",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "AUDIO-001",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QA-003"
+      ],
+      "references": "AudioScene.ts, systems/sceneAudio.ts",
+      "work": "Cycle de vie audio",
+      "acceptance": "Unlock, pause, reprise, dispose, navigateur sans audio",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "AUDIO-002",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "AUDIO-001"
+      ],
+      "references": "AudioScene.ts, exoMonsters.ts",
+      "work": "HRTF et occlusion",
+      "acceptance": "Comparer stéréo/HRTF, obstacle et orientation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "AUDIO-003",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "AUDIO-002"
+      ],
+      "references": "systems/sceneAudio.ts",
+      "work": "Réverbération et propagation",
+      "acceptance": "Portails, cavernes, vide, fallback",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "AUDIO-004",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "AUDIO-001"
+      ],
+      "references": "AudioScene.ts",
+      "work": "Voix et streaming",
+      "acceptance": "32/128/512 sources, saturation et alertes",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "AUDIO-005",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "AUDIO-004"
+      ],
+      "references": "AudioScene.ts",
+      "work": "Musique adaptative",
+      "acceptance": "Transitions sans coupure, musique originale/autorisée",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SFX-001",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "AUDIO-001"
+      ],
+      "references": "Base; AudioScene.ts",
+      "work": "Banque Yautja",
+      "acceptance": "ID, source, droits, variante; synthèse distincte",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SFX-002",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SFX-001"
+      ],
+      "references": "Base; exoMonsters.ts",
+      "work": "Banque Alien et faune",
+      "acceptance": "Vocalisations par espèce et événement",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SFX-003",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "TROPHY-002"
+      ],
+      "references": "AudioScene.ts",
+      "work": "Foley et corde",
+      "acceptance": "Écoute réelle, synchronisation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SFX-004",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "WEAPON-003"
+      ],
+      "references": "AudioScene.ts",
+      "work": "Armes et technologies",
+      "acceptance": "Charge/tir/impact, mimétisme, provenance",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "UI-001",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CORE-002"
+      ],
+      "references": "inputs.ts",
+      "work": "Commandes et transitions",
+      "acceptance": "Touches maintenues, neutralité manette, perte focus",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "UI-002",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "UI-001"
+      ],
+      "references": "FieldKitPanel.tsx, ExoHud.tsx",
+      "work": "Accessibilité et validation",
+      "acceptance": "Focus modal, aria-disabled et refus métier",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "UI-003",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-004"
+      ],
+      "references": "PlanetHud.tsx",
+      "work": "Reprise et confirmations",
+      "acceptance": "Annulation sans perte",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "UI-004",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "VISION-003"
+      ],
+      "references": "PlanetHud.tsx, SpaceHud.tsx",
+      "work": "HUD et cockpit",
+      "acceptance": "Références Base, alternative lisible",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "UI-005",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "DISCOVERY-001"
+      ],
+      "references": "InstrumentPanel.tsx, SurveyPanel.tsx",
+      "work": "Atlas, photo et codex",
+      "acceptance": "Recherche, IDs, export et accessibilité",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERF-001",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QA-003"
+      ],
+      "references": "VisibilityPass.ts, FrustumBatch.ts",
+      "work": "Protocole GPU réel",
+      "acceptance": "p50/p95/p99, résolution, appareil, draw calls",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERF-002",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERF-001"
+      ],
+      "references": "PlanetTerrain.ts, solarMaterials.ts",
+      "work": "Mémoire et streaming",
+      "acceptance": "100 transitions, pics CPU/GPU, contexte perdu",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERF-003",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERF-001"
+      ],
+      "references": "ExoLife.ts, starTraffic.ts",
+      "work": "Charge simulation",
+      "acceptance": "32/128/512 entités, coût hors écran",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "PERF-004",
+      "source": "docs/spee/SPEE_Tickets_Rendu_Audio_28_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERF-001"
+      ],
+      "references": "inputs.ts, InstrumentPanel.tsx",
+      "work": "Mobile et longues sessions",
+      "acceptance": "Thermique, batterie, stabilité, aucune mesure inventée",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ONLINE-001",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QA-002"
+      ],
+      "references": "campaignCoopNetV223.ts",
+      "work": "Valider WebRTC existant",
+      "acceptance": "Deux navigateurs, NAT, fermeture, reconnexion; résultats SHA",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ONLINE-002",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ONLINE-001"
+      ],
+      "references": "campaignCoopLobby.ts, campaignCoopLobbyBrowser.ts",
+      "work": "Salon SPEE 1–3",
+      "acceptance": "Identité et invitation; solo indépendant",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ONLINE-003",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ONLINE-002"
+      ],
+      "references": "Expedition.ts",
+      "work": "Prototype exploration commune",
+      "acceptance": "Même cellule, arrivée/départ, aucune écriture campagne implicite",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "ONLINE-004",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ONLINE-003"
+      ],
+      "references": "exoHunt.ts",
+      "work": "Combat coopératif",
+      "acceptance": "Validation contacts, latence, reprise",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SERVER-001",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ONLINE-001"
+      ],
+      "references": "clanWarMultiplayerV126.ts",
+      "work": "Contrat autorité",
+      "acceptance": "Identité authentifiée, ownership, tick, révision, refus commandes invalides",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SERVER-002",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SERVER-001"
+      ],
+      "references": "clanWarMultiplayerPracticeV127.ts",
+      "work": "Banc déterministe serveur",
+      "acceptance": "Comparer résultats local/serveur; campagne isolée",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SERVER-003",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SERVER-001"
+      ],
+      "references": "transport à sélectionner",
+      "work": "Prototype serveur autoritaire",
+      "acceptance": "Mesures latence, charge, coût; aucun fournisseur imposé",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SERVER-004",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SERVER-003"
+      ],
+      "references": "FLEET-004",
+      "work": "Guerres interclans",
+      "acceptance": "Autorité résultats et reçus uniques",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SYNC-001",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SERVER-003"
+      ],
+      "references": "starCatalog.ts, frontier.ts",
+      "work": "Réplication par cellule",
+      "acceptance": "IDs stables, snapshots versionnés, intérêt spatial",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SYNC-002",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SYNC-001"
+      ],
+      "references": "planetFlight.ts, pilotTransition.ts",
+      "work": "Interpolation et réconciliation",
+      "acceptance": "Latence simulée, perte paquets, transition repères",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SYNC-003",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SYNC-001"
+      ],
+      "references": "exoBestiary.ts, ExoLife.ts",
+      "work": "Network LOD",
+      "acceptance": "32/128/512 entités, bande passante mesurée",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SYNC-004",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SYNC-002"
+      ],
+      "references": "PERSIST-003",
+      "work": "Reconnexion et reprise",
+      "acceptance": "Snapshot + journal, aucune duplication",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CROSSSAVE-001",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-005"
+      ],
+      "references": "storage.ts, campaignSlots.ts",
+      "work": "Manifest portable",
+      "acceptance": "Export/import copie, versions et propriétaire",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CROSSSAVE-002",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CROSSSAVE-001"
+      ],
+      "references": "archiveTransaction.ts",
+      "work": "Conflits multi-appareils",
+      "acceptance": "Révisions divergentes, choix explicite, aucun écrasement silencieux",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CROSSSAVE-003",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CROSSSAVE-002"
+      ],
+      "references": "service cloud à sélectionner",
+      "work": "Synchronisation facultative",
+      "acceptance": "Offline-first, reprise et suppression contrôlée",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COMMUNITY-001",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "EXPEDITION-002"
+      ],
+      "references": "SERVER-001",
+      "work": "Grandes chasses collectives",
+      "acceptance": "Objectifs versionnés, UTC, alternative solo",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COMMUNITY-002",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMMUNITY-001"
+      ],
+      "references": "BUILD-003",
+      "work": "Bases communautaires",
+      "acceptance": "Droits, quotas, conflits et rollback",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "COMMUNITY-003",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "COMMUNITY-001"
+      ],
+      "references": "Base; FACTION-004",
+      "work": "Événements de clans",
+      "acceptance": "Provenance, récompenses uniques, archive",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SECURITY-001",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SERVER-001"
+      ],
+      "references": "campaignCoopNetV223.ts",
+      "work": "Validation réseau",
+      "acceptance": "Limites messages, séquences, replay, confidentialité SDP",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SECURITY-002",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERSIST-003"
+      ],
+      "references": "campaignCoopRewards.ts",
+      "work": "Récompenses idempotentes",
+      "acceptance": "Crash, rejeu, inventaire plein, propriétaire",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SECURITY-003",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "SERVER-003"
+      ],
+      "references": "clanWarMultiplayerV126.ts",
+      "work": "Autorisation et anti-triche",
+      "acceptance": "Refus commandes non autorisées; journal audit",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "SECURITY-004",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CROSSSAVE-003"
+      ],
+      "references": "service à sélectionner",
+      "work": "Protection données",
+      "acceptance": "Minimisation, contrôle accès, export/suppression; aucun secret client",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RELEASE-001",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CORE-001"
+      ],
+      "references": "PR #475–484",
+      "work": "Vérifier ancestry et CI",
+      "acceptance": "Diff incrémental, head exact, aucune fusion automatique",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RELEASE-002",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QA-002"
+      ],
+      "references": "tests/",
+      "work": "Validation non-régression",
+      "acceptance": "Résultats réels campagne/SPEE/PIT/RTS",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RELEASE-003",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "PERF-002"
+      ],
+      "references": "QA-003",
+      "work": "Recette AAA",
+      "acceptance": "GPU réel, écoute, mobile, longues sessions",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RELEASE-004",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "RELEASE-002"
+      ],
+      "references": "norme fidélité AAA; Base",
+      "work": "Certification contenu",
+      "acceptance": "Revue humaine, provenance et droits",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "RELEASE-005",
+      "source": "docs/spee/SPEE_Tickets_Online_Release_29_V120.md",
+      "priority": null,
+      "dependencies": [
+        "RELEASE-003"
+      ],
+      "references": "RELEASE-004",
+      "work": "Plan publication et restauration",
+      "acceptance": "Build vérifié, sauvegardes, rollback; publication sur autorisation explicite",
+      "status": "PROPOSED"
+    }
+  ],
+  "validation": {
+    "count": 202,
+    "unique": 202,
+    "unresolved": [
+      {
+        "ticket": "EXPEDITION-005",
+        "dependency": "NET-A03"
+      }
+    ],
+    "waves": [
+      4,
+      10,
+      19,
+      27,
+      26,
+      36,
+      40,
+      20,
+      10,
+      8
+    ],
+    "blocked": [
+      "EXPEDITION-005",
+      "EVENT-004"
+    ]
+  },
+  "dependencyWaves": [
+    [
+      "CORE-001",
+      "PERSIST-001",
+      "HUNTER-001",
+      "COMBAT-001"
+    ],
+    [
+      "CORE-002",
+      "CORE-003",
+      "QA-001",
+      "HUNTER-002",
+      "COMBAT-002",
+      "SPACE-003",
+      "WORLD-001",
+      "WEAPON-001",
+      "RENDER-001",
+      "RELEASE-001"
+    ],
+    [
+      "QA-002",
+      "PERSIST-002",
+      "SPACE-002",
+      "TERRAIN-001",
+      "VEHICLE-001",
+      "RITUAL-001",
+      "HUNTER-003",
+      "ANATOMY-003",
+      "WEAPON-002",
+      "WEAPON-003",
+      "WEAPON-004",
+      "COMBAT-003",
+      "MEDICOMP-001",
+      "VISION-001",
+      "RENDER-002",
+      "RENDER-003",
+      "LIGHT-001",
+      "MATERIAL-001",
+      "UI-001"
+    ],
+    [
+      "PERSIST-003",
+      "QA-003",
+      "TERRAIN-002",
+      "TERRAIN-003",
+      "OCEAN-001",
+      "INDUSTRY-001",
+      "VEHICLE-002",
+      "VEHICLE-005",
+      "RITUAL-002",
+      "RITUAL-004",
+      "HUNTER-004",
+      "HUNTER-005",
+      "ANATOMY-001",
+      "COMBAT-004",
+      "COMBAT-005",
+      "COMBAT-006",
+      "MEDICOMP-002",
+      "TROPHY-001",
+      "VISION-002",
+      "RENDER-004",
+      "LIGHT-002",
+      "MATERIAL-002",
+      "MATERIAL-003",
+      "SFX-004",
+      "UI-002",
+      "ONLINE-001",
+      "RELEASE-002"
+    ],
+    [
+      "PERSIST-004",
+      "PERSIST-006",
+      "OCEAN-002",
+      "OCEAN-003",
+      "CLIMATE-003",
+      "LIFE-004",
+      "BUILD-001",
+      "INDUSTRY-002",
+      "INDUSTRY-003",
+      "ECONOMY-001",
+      "ECONOMY-002",
+      "VEHICLE-004",
+      "QUEST-003",
+      "ANATOMY-002",
+      "TROPHY-002",
+      "LIGHT-003",
+      "MATERIAL-004",
+      "STREAM-001",
+      "VFX-001",
+      "VFX-002",
+      "AUDIO-001",
+      "PERF-001",
+      "ONLINE-002",
+      "SERVER-001",
+      "SECURITY-002",
+      "RELEASE-004"
+    ],
+    [
+      "PERSIST-005",
+      "SPACE-001",
+      "TERRAIN-004",
+      "OCEAN-004",
+      "BUILD-002",
+      "BUILD-003",
+      "INDUSTRY-004",
+      "ECONOMY-003",
+      "ECONOMY-004",
+      "FLEET-001",
+      "VEHICLE-003",
+      "QUEST-001",
+      "QUEST-005",
+      "FACTION-001",
+      "DISCOVERY-001",
+      "DISCOVERY-003",
+      "EVENT-001",
+      "EVENT-002",
+      "ANATOMY-004",
+      "CUSTOM-001",
+      "CUSTOM-003",
+      "TROPHY-003",
+      "STREAM-002",
+      "VFX-004",
+      "AUDIO-002",
+      "AUDIO-004",
+      "SFX-001",
+      "SFX-003",
+      "UI-003",
+      "PERF-002",
+      "PERF-003",
+      "PERF-004",
+      "ONLINE-003",
+      "SERVER-002",
+      "SERVER-003",
+      "SECURITY-001"
+    ],
+    [
+      "SPACE-004",
+      "SPACE-005",
+      "WORLD-002",
+      "CAVE-001",
+      "LIFE-001",
+      "BUILD-004",
+      "COLONY-001",
+      "COLONY-003",
+      "FLEET-002",
+      "FLEET-003",
+      "FLEET-004",
+      "FLEET-005",
+      "SHIPYARD-001",
+      "QUEST-002",
+      "QUEST-004",
+      "STORY-001",
+      "STORY-003",
+      "EXPEDITION-001",
+      "EXPEDITION-003",
+      "RITUAL-003",
+      "FACTION-002",
+      "FACTION-003",
+      "CUSTOM-002",
+      "CUSTOM-004",
+      "ARMOR-001",
+      "ARMOR-002",
+      "WEAPON-005",
+      "MEDICOMP-003",
+      "STREAM-003",
+      "STREAM-004",
+      "AUDIO-003",
+      "AUDIO-005",
+      "SFX-002",
+      "UI-005",
+      "ONLINE-004",
+      "SERVER-004",
+      "SYNC-001",
+      "CROSSSAVE-001",
+      "SECURITY-003",
+      "RELEASE-003"
+    ],
+    [
+      "WORLD-003",
+      "CAVE-002",
+      "CAVE-003",
+      "CLIMATE-001",
+      "LIFE-002",
+      "LIFE-005",
+      "COLONY-002",
+      "COLONY-004",
+      "SHIPYARD-002",
+      "SHIPYARD-004",
+      "STORY-002",
+      "STORY-004",
+      "EXPEDITION-002",
+      "FACTION-004",
+      "ARMOR-003",
+      "ARMOR-004",
+      "SYNC-002",
+      "SYNC-003",
+      "CROSSSAVE-002",
+      "RELEASE-005"
+    ],
+    [
+      "CLIMATE-002",
+      "CLIMATE-004",
+      "SHIPYARD-003",
+      "EXPEDITION-004",
+      "DISCOVERY-002",
+      "EVENT-003",
+      "VISION-003",
+      "SYNC-004",
+      "CROSSSAVE-003",
+      "COMMUNITY-001"
+    ],
+    [
+      "LIFE-003",
+      "DISCOVERY-004",
+      "LIGHT-004",
+      "VFX-003",
+      "UI-004",
+      "COMMUNITY-002",
+      "COMMUNITY-003",
+      "SECURITY-004"
+    ]
+  ]
+}
