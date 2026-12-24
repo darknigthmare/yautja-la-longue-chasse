@@ -732,3 +732,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Faune originale V1](SPEE_Faune_Originale_V1_V120.md) — 30 candidats non sapients, cinq familles de biomes, compagnons/montures conditionnels et simulation écologique; non exécuté.
 
 - [Faune originale V2](SPEE_Faune_Originale_V2_V120.md) — 30 candidats supplémentaires, total documentaire 60, chasse, colosses, abyssaux et parasites fictifs; non exécuté.
+
+- [Faune originale V3](SPEE_Faune_Originale_V3_V120.md) — 40 candidats supplémentaires, total 100 dont deux automates, chenils/écuries, montures et compagnons; non exécuté.
