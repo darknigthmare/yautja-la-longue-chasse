@@ -4664,15 +4664,51 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 4.1,
+          "heightM": 2.1,
+          "wingspanM": null
+        },
+        "massKg": 920,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 12,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 360,
+          "staminaGameplay": 95,
+          "proposedTotalPayloadKg": 190
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "whistle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4690,15 +4726,51 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 6,
+          "heightM": 2.9,
+          "wingspanM": null
+        },
+        "massKg": 2600,
+        "rig": "heavy quadruped",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 700,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 500
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "bellow"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "cargo harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4716,15 +4788,52 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 5.1,
+          "heightM": 2,
+          "wingspanM": null
+        },
+        "massKg": 1450,
+        "rig": "armored amphibian",
+        "stats": {
+          "groundSpeedMps": 6,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 5,
+          "healthGameplay": 510,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 230
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "swim",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "croak"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "amphibious saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4742,15 +4851,51 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 4.5,
+          "heightM": 2.2,
+          "wingspanM": null
+        },
+        "massKg": 1150,
+        "rig": "insulated quadruped",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 430,
+          "staminaGameplay": 90,
+          "proposedTotalPayloadKg": 210
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "grunt"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "cold saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4768,15 +4913,49 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 1.3,
+          "heightM": 0.4,
+          "wingspanM": 3.2
+        },
+        "massKg": 9,
+        "rig": "four-wing glider",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 15,
+          "waterSpeedMps": 0,
+          "healthGameplay": 45,
+          "staminaGameplay": 75,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "trill"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4794,15 +4973,54 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 6.2,
+          "heightM": 1.8,
+          "wingspanM": 14
+        },
+        "massKg": 520,
+        "rig": "large glider",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 20,
+          "waterSpeedMps": 0,
+          "healthGameplay": 390,
+          "staminaGameplay": 90,
+          "proposedTotalPayloadKg": 190
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "call"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "flight harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4820,15 +5038,47 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 2.4,
+          "heightM": 1.2,
+          "wingspanM": null
+        },
+        "massKg": 18,
+        "rig": "gas buoyant",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 4,
+          "waterSpeedMps": 0,
+          "healthGameplay": 65,
+          "staminaGameplay": 75,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "drift",
+          "altitude_change"
+        ],
+        "vocalizations": [
+          "hum"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4846,15 +5096,51 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 0.9,
+          "heightM": 0.55,
+          "wingspanM": 2
+        },
+        "massKg": 5,
+        "rig": "avian",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 14,
+          "waterSpeedMps": 0,
+          "healthGameplay": 35,
+          "staminaGameplay": 70,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "trill"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4872,15 +5158,49 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 1.5,
+          "heightM": 0.7,
+          "wingspanM": 2.8
+        },
+        "massKg": 12,
+        "rig": "avian",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 16,
+          "waterSpeedMps": 0,
+          "healthGameplay": 55,
+          "staminaGameplay": 80,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "whistle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4898,15 +5218,49 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 0.28,
+          "heightM": 0.12,
+          "wingspanM": 0.65
+        },
+        "massKg": 0.18,
+        "rig": "winged insectoid",
+        "stats": {
+          "groundSpeedMps": 0.4,
+          "airSpeedMps": 5,
+          "waterSpeedMps": 0,
+          "healthGameplay": 10,
+          "staminaGameplay": 40,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "buzz"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4924,15 +5278,50 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 1.8,
+          "heightM": 0.7,
+          "wingspanM": 3.8
+        },
+        "massKg": 16,
+        "rig": "marine avian",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 17,
+          "waterSpeedMps": 2,
+          "healthGameplay": 65,
+          "staminaGameplay": 80,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing",
+          "swim"
+        ],
+        "vocalizations": [
+          "call"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4950,15 +5339,49 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 2.1,
+          "heightM": 0.8,
+          "wingspanM": 4.6
+        },
+        "massKg": 22,
+        "rig": "thermal glider",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 19,
+          "waterSpeedMps": 0,
+          "healthGameplay": 80,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "rasp"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -4976,15 +5399,47 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 3.1,
+          "heightM": 0.6,
+          "wingspanM": null
+        },
+        "massKg": 65,
+        "rig": "segmented burrower",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 90,
+          "staminaGameplay": 65,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "burrow"
+        ],
+        "vocalizations": [
+          "rustle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -5002,15 +5457,46 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 0.8,
+          "heightM": 0.35,
+          "wingspanM": null
+        },
+        "massKg": 6,
+        "rig": "arachnid",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 40,
+          "staminaGameplay": 65,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -5028,15 +5514,46 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 1.9,
+          "heightM": 1.4,
+          "wingspanM": null
+        },
+        "massKg": 70,
+        "rig": "tripod",
+        "stats": {
+          "groundSpeedMps": 5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 110,
+          "staminaGameplay": 75,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -5054,15 +5571,46 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 2.2,
+          "heightM": 1.2,
+          "wingspanM": null
+        },
+        "massKg": 115,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 120,
+          "staminaGameplay": 70,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "hum"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -5080,15 +5628,48 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 1.7,
+          "heightM": 0.85,
+          "wingspanM": null
+        },
+        "massKg": 68,
+        "rig": "augmented quadruped",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 120,
+          "staminaGameplay": 75,
+          "proposedTotalPayloadKg": 5
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "growl"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "prosthetic-compatible harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -5106,15 +5687,49 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 0.9,
+          "heightM": 0.5,
+          "wingspanM": null
+        },
+        "massKg": 24,
+        "rig": "robot quadruped",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "integrityGameplay": 75,
+          "batteryGameplay": 80,
+          "proposedTotalPayloadKg": 3
+        },
+        "animations": [
+          "idle",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "recharge",
+          "maintenance",
+          "fault"
+        ],
+        "vocalizations": [],
+        "mechanicalSounds": [
+          "servo"
+        ],
+        "trophies": [
+          "maintenance record"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "sensor module"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -5132,15 +5747,49 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 1.4,
+          "heightM": 0.75,
+          "wingspanM": null
+        },
+        "massKg": 48,
+        "rig": "robot quadruped",
+        "stats": {
+          "groundSpeedMps": 6,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "integrityGameplay": 110,
+          "batteryGameplay": 85,
+          "proposedTotalPayloadKg": 6
+        },
+        "animations": [
+          "idle",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "recharge",
+          "maintenance",
+          "fault"
+        ],
+        "vocalizations": [],
+        "mechanicalSounds": [
+          "servo"
+        ],
+        "trophies": [
+          "maintenance record"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "utility module"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     },
     {
@@ -5158,20 +5807,51 @@
       },
       "status": "PROPOSED_ORIGINAL",
       "production": {
-        "dimensions": null,
-        "mass": null,
-        "rig": null,
-        "stats": null,
-        "animations": null,
-        "vocalizations": null,
-        "trophies": null,
-        "colors": null,
-        "equipment": null
+        "dimensions": {
+          "lengthM": 1.8,
+          "heightM": 0.8,
+          "wingspanM": null
+        },
+        "massKg": 72,
+        "rig": "symbiotic quadruped",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 100,
+          "staminaGameplay": 65,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "grunt"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
       }
     }
   ],
   "productionProgress": {
-    "proposedProfiles": 80,
+    "proposedProfiles": 100,
     "total": 100,
     "validated": 0
   }
