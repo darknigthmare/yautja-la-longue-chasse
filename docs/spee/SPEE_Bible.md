@@ -794,3 +794,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Plan de consolidation et priorités](SPEE_Content_Consolidation_Plan_V120.md) — revue CITY, mutualisation, exécution non autorisée; index 202 inchangé.
 
 - V25 — index technique étendu à 214 tickets (12 CITY), politique et fixture alignées, 1042 prompts sans référence inconnue; 11 vagues topologiques, zéro cycle selon recalcul JS. Tests Node non exécutés; aucun agent autorisé, merge ou deploy.
+
+- [V26 — cartographie des références de fichiers](SPEE_File_Ownership_V120.json) — 107 noms documentaires, chemins non vérifiés, conflits potentiels.
+- [Plan de coordination V26](SPEE_File_Ownership_Plan_V120.md) — lots d'audit et verrous exclusifs; non exécuté.
