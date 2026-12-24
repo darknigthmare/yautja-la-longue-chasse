@@ -634,3 +634,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code P0 — stockage et transitions](SPEE_Audit_Code_P0_01_V120.md) — preuves statiques au SHA e20fdbf, cinq fichiers inspectés dont trois partiellement; aucun test exécuté.
 
 - [Audit code naval 02](SPEE_Audit_Code_Naval_02_V120.md) — quatre coques, simulation V2, acquisition V89 et risques de persistance des avaries; cinq fichiers inspectés, deux partiellement, aucun test exécuté.
+
+- [Audit code planétaire 03](SPEE_Audit_Code_Planetaire_03_V120.md) — culling WebGPU/CPU, terrain WGS84, nuages, herbes et écologie; cinq fichiers dont quatre partiellement inspectés, aucun benchmark.
