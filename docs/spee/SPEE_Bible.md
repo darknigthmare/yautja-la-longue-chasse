@@ -786,3 +786,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Production galactique V22 — climat](SPEE_Climate_Production_V120.json) — 100 profils et événements candidats, 10 familles, hors index 202.
 - [Vagues de production climat](SPEE_Climate_Production_Waves_V120.md) — 10 pilotes, 90 extensions, météo et conséquences persistantes; non exécuté.
+
+- [Production galactique V23 — biomes et sites](SPEE_Biomes_Production_V120.json) — 100 profils et prompts candidats, 10 familles, hors index 202.
+- [Vagues de production biomes](SPEE_Biomes_Production_Waves_V120.md) — 10 pilotes, 90 extensions, terrain, cavernes et streaming; non exécuté.
