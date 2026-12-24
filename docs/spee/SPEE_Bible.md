@@ -750,3 +750,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Faune V10 — 100 prompts individuels](SPEE_Fauna_Production_Prompts_V120.json) — profils épinglés, dépendances proposées et critères AAA; hors index 202, non exécuté.
 - [Vagues de production faune](SPEE_Fauna_Production_Waves_V120.md) — 18 pilotes proposés et 82 extensions, gates 0–5.
+
+- [Civilisations V11 — 80 prompts individuels](SPEE_Civilisations_Production_Prompts_V120.json) — registre actif épinglé, anatomies, vêtements, architectures, vaisseaux et critères AAA; hors index 202, non exécuté.
+- [Vagues de production civilisations](SPEE_Civilisations_Production_Waves_V120.md) — 12 pilotes proposés et 68 extensions, gates 0–5.
