@@ -696,3 +696,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [CLI orchestrateur 32](spee-orchestrator.mjs) — Node.js lecture seule : `node docs/spee/spee-orchestrator.mjs validate|next|conflicts|plan|status|report|evidence|fidelity|release-check`. Contrôle blob Git, IDs, dépendances et cycles; evidence/fidelity checklists seulement; publication refusée. CLI non exécutée dans cette passe.
 
 - [Tests orchestrateur 33](spee-orchestrator.test.mjs) — neuf tests Node.js isolés, intégrité, doublon, dépendance, cycle, statut, altération, candidats et refus publication. Exécution : `node --test docs/spee/spee-orchestrator.test.mjs`. Tests écrits, non exécutés.
+
+- [Cités extraterrestres et chasse aux primes — inspiration Prey 2](SPEE_Cites_Extraterrestres_Prey2_V120.md) — métropoles verticales originales, 12 quartiers, boucle de primes, technologies AAA et 12 tickets candidats hors index 202; références à vérifier.
