@@ -739,3 +739,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Contrat de production faune](SPEE_Faune_Production_V120.md) — fiche technique, prompt Codex/Claude Code et recette; non exécuté.
 
 - [Faune V5 — fiches techniques 001–020](SPEE_Faune_Fiches_001_020_V120.md) — 20 profils chiffrés proposés, registre JSON actualisé, aucun équilibrage ni test validé.
+
+- [Faune V6 — fiches techniques 021–040](SPEE_Faune_Fiches_021_040_V120.md) — 40 profils chiffrés cumulés, colosses et atmosphère, JSON actualisé; aucun test validé.
