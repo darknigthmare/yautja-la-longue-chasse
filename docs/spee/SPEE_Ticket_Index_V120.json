@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "baseline": "e20fdbfb740b69dffa328ccc69da496baacad08c",
-  "note": "Explicit dependency graph only; not execution authorization. Null priority requires review. Proposed mapping of NET-A03 documented.",
+  "note": "Explicit dependency graph only; not execution authorization. Null priority requires review. Proposed mapping of NET-A03 documented. V25: 12 CITY tickets from pinned annex; proposed only.",
   "tickets": [
     {
       "id": "CORE-001",
@@ -2426,6 +2426,164 @@
       "work": "Plan publication et restauration",
       "acceptance": "Build vérifié, sauvegardes, rollback; publication sur autorisation explicite",
       "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-001",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "LIFE-004"
+      ],
+      "references": null,
+      "work": "inventaire ville actuelle et références Prey 2",
+      "acceptance": "Rapport inventaire et provenance; aucune exécution",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-002",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "TERRAIN-002",
+        "RENDER-001"
+      ],
+      "references": null,
+      "work": "prototype quartier vertical avec trois niveaux connectés",
+      "acceptance": "test parcours et collision.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-003",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CITY-002"
+      ],
+      "references": null,
+      "work": "navigation multi-étages et trafic",
+      "acceptance": "test ascenseurs, congestion, reprise.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-004",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "LIFE-001",
+        "PERSIST-006"
+      ],
+      "references": null,
+      "work": "population et agenda persistants",
+      "acceptance": "test retour après éviction.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-005",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "QUEST-002",
+        "QUEST-003"
+      ],
+      "references": null,
+      "work": "registre primes et cible individuelle",
+      "acceptance": "test substitution et reçu unique.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-006",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CITY-005",
+        "COMBAT-003"
+      ],
+      "references": null,
+      "work": "enquête, filature, capture et remise",
+      "acceptance": "test vivant/mort, abandon, refus et honneur.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-007",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "ECONOMY-001",
+        "BUILD-003"
+      ],
+      "references": null,
+      "work": "économie, services et logements",
+      "acceptance": "test achat, quota et droits.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-008",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "FACTION-002"
+      ],
+      "references": null,
+      "work": "factions, juridictions et réputation",
+      "acceptance": "test conséquences et accès.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-009",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "AUDIO-002",
+        "LIGHT-002",
+        "STREAM-004"
+      ],
+      "references": null,
+      "work": "audio/éclairage/streaming urbains",
+      "acceptance": "mesures réelles.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-010",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "LIFE-005"
+      ],
+      "references": null,
+      "work": "catalogue architecture/espèces/tenues",
+      "acceptance": "ID Base, source, droits, variantes, originaux.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-011",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CITY-003",
+        "CITY-004",
+        "CITY-005",
+        "CITY-006",
+        "CITY-007",
+        "CITY-008",
+        "CITY-009",
+        "CITY-010"
+      ],
+      "references": null,
+      "work": "prototype vertical complet : arrivée → contrat → enquête → poursuite → remise → retour",
+      "acceptance": "tests reprise et non-régression.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "CITY-012",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md",
+      "priority": null,
+      "dependencies": [
+        "CITY-011"
+      ],
+      "references": null,
+      "work": "extension villes multi-planètes",
+      "acceptance": "variation déterministe, budgets, aucun doublon.",
+      "status": "PROPOSED"
     }
   ],
   "validation": {
@@ -2444,7 +2602,11 @@
       11,
       9
     ],
-    "blocked": []
+    "blocked": [],
+    "uniqueIds": 214,
+    "unknownDependencies": [],
+    "cycles": [],
+    "ticketCount": 214
   },
   "dependencyWaves": [
     [
@@ -2541,7 +2703,8 @@
       "ONLINE-002",
       "SERVER-001",
       "SECURITY-002",
-      "RELEASE-004"
+      "RELEASE-004",
+      "CITY-002"
     ],
     [
       "PERSIST-005",
@@ -2579,7 +2742,9 @@
       "ONLINE-003",
       "SERVER-002",
       "SERVER-003",
-      "SECURITY-001"
+      "SECURITY-001",
+      "CITY-001",
+      "CITY-003"
     ],
     [
       "SPACE-004",
@@ -2621,7 +2786,8 @@
       "SYNC-001",
       "CROSSSAVE-001",
       "SECURITY-003",
-      "RELEASE-003"
+      "RELEASE-003",
+      "CITY-007"
     ],
     [
       "WORLD-003",
@@ -2643,7 +2809,11 @@
       "SYNC-002",
       "SYNC-003",
       "CROSSSAVE-002",
-      "RELEASE-005"
+      "RELEASE-005",
+      "CITY-004",
+      "CITY-005",
+      "CITY-008",
+      "CITY-009"
     ],
     [
       "CLIMATE-002",
@@ -2656,7 +2826,9 @@
       "VISION-003",
       "SYNC-004",
       "CROSSSAVE-003",
-      "COMMUNITY-001"
+      "COMMUNITY-001",
+      "CITY-006",
+      "CITY-010"
     ],
     [
       "LIFE-003",
@@ -2667,7 +2839,11 @@
       "UI-004",
       "COMMUNITY-002",
       "COMMUNITY-003",
-      "SECURITY-004"
+      "SECURITY-004",
+      "CITY-011"
+    ],
+    [
+      "CITY-012"
     ]
   ]
 }
