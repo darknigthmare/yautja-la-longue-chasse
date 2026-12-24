@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original concepts, Prey 2 inspiration not verified against prototype footage; no runtime",
+  "count": 30,
+  "tasks": [
+    {
+      "id": "PROD-CITY-001",
+      "name": "Khar'Vess",
+      "type": "port vertical",
+      "districts": "spatioport, marché, bas-fonds",
+      "scenario": "contrat de prime et remise",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-002",
+        "CITY-003",
+        "CITY-004",
+        "CITY-005",
+        "CITY-007",
+        "CITY-008",
+        "CITY-009",
+        "CITY-010"
+      ],
+      "prompt": "Produire Khar'Vess, métropole port vertical, quartiers spatioport, marché, bas-fonds, scénario contrat de prime et remise. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-CITY-002",
+      "name": "Nhal-Tor",
+      "type": "industrie",
+      "districts": "fonderies, logements, fret",
+      "scenario": "panne industrielle et secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-002",
+        "CITY-003",
+        "CITY-004",
+        "CITY-005",
+        "CITY-007",
+        "CITY-008",
+        "CITY-009",
+        "CITY-010"
+      ],
+      "prompt": "Produire Nhal-Tor, métropole industrie, quartiers fonderies, logements, fret, scénario panne industrielle et secours. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-CITY-003",
+      "name": "Veyr-Ash",
+      "type": "marché orbital",
+      "districts": "docks, galeries, entrepôts",
+      "scenario": "litige commercial",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-002",
+        "CITY-003",
+        "CITY-004",
+        "CITY-005",
+        "CITY-007",
+        "CITY-008",
+        "CITY-009",
+        "CITY-010"
+      ],
+      "prompt": "Produire Veyr-Ash, métropole marché orbital, quartiers docks, galeries, entrepôts, scénario litige commercial. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-CITY-004",
+      "name": "Orun-Kel",
+      "type": "diplomatie",
+      "districts": "ambassades, tribunal, jardins",
+      "scenario": "médiation interespèces",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-002",
+        "CITY-003",
+        "CITY-004",
+        "CITY-005",
+        "CITY-007",
+        "CITY-008",
+        "CITY-009",
+        "CITY-010"
+      ],
+      "prompt": "Produire Orun-Kel, métropole diplomatie, quartiers ambassades, tribunal, jardins, scénario médiation interespèces. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-CITY-005",
+      "name": "Ssar-Vek",
+      "type": "souterraine",
+      "districts": "galeries, ascenseurs, habitats",
+      "scenario": "recherche de disparu",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-002",
+        "CITY-003",
+        "CITY-004",
+        "CITY-005",
+        "CITY-007",
+        "CITY-008",
+        "CITY-009",
+        "CITY-010"
+      ],
+      "prompt": "Produire Ssar-Vek, métropole souterraine, quartiers galeries, ascenseurs, habitats, scénario recherche de disparu. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-CITY-006",
+      "name": "Ithrane",
+      "type": "aquatique",
+      "districts": "sas, quais immergés, habitats mixtes",
+      "scenario": "sauvetage subaquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-002",
+        "CITY-003",
+        "CITY-004",
+        "CITY-005",
+        "CITY-007",
+        "CITY-008",
+        "CITY-009",
+        "CITY-010"
+      ],
+      "prompt": "Produire Ithrane, métropole aquatique, quartiers sas, quais immergés, habitats mixtes, scénario sauvetage subaquatique. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-001",
+      "name": "Spatioport",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Spatioport: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-002",
+      "name": "Bureau des primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Bureau des primes: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-003",
+      "name": "Guilde",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Guilde: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-004",
+      "name": "Bar",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Bar: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-005",
+      "name": "Restaurant",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Restaurant: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-006",
+      "name": "Hôtel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Hôtel: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-007",
+      "name": "Appartement",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Appartement: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-008",
+      "name": "Marché",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Marché: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-009",
+      "name": "Forge",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Forge: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-010",
+      "name": "Armurerie fictive",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Armurerie fictive: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-011",
+      "name": "Atelier biomask",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Atelier biomask: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-012",
+      "name": "Clinique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Clinique: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-013",
+      "name": "Atelier prothèses",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Atelier prothèses: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-014",
+      "name": "Garage",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Garage: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-015",
+      "name": "Hangar",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Hangar: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-016",
+      "name": "Station de transit",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Station de transit: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-017",
+      "name": "Banque",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Banque: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-018",
+      "name": "Salle des trophées",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Salle des trophées: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-019",
+      "name": "Archives",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Archives: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-020",
+      "name": "Ambassade",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Ambassade: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-021",
+      "name": "Tribunal",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Tribunal: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-022",
+      "name": "Lieu de contact narratif",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Lieu de contact narratif: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-023",
+      "name": "Arène",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Arène: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-VENUE-024",
+      "name": "Jardin",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CITY-007",
+        "CITY-010"
+      ],
+      "prompt": "Produire le module visitable Jardin: plan, entrée/sortie, mobilier, personnel selon fonction, horaires, accessibilité multi-anatomie, interactions et transactions si pertinentes, signalétique, audio, LOD, sauvegarde et tests. Auditer exoCityPlan.ts, exoCityRules.ts et exoCitySession.ts au SHA de référence, puis état courant; réutiliser les interfaces réelles. Préserver villes et sauvegardes existantes. CityId/DistrictId/BuildingId/FloorId/PortalId/ResidentId persistants. Architecture multi-gabarit, navigation par étage et portail, HLOD skyline, frustum/occlusion/portal culling conservateur, streaming anticipé, audio par portail, simulation hors écran, PBR et budgets CPU/GPU/mémoire. Contrats et transactions idempotents, juridiction distincte de l'honneur. Feature flag, tests et rollback, aucun merge/deploy."
+    }
+  ]
+}
