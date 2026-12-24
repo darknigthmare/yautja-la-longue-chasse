@@ -611,3 +611,5 @@ Identité persistante, horaires, relations, économie et réputation partagées;
 - [Narration et missions AAA : 18 lots](SPEE_AAA_Narration_Missions_V120.md).
 - [Campagnes, enquêtes et rivalités Yautja : 24 lots](SPEE_NMS_Contenu_Missions_Rivalites_V120.md).
 Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempotentes; réutiliser campagnes et grandes chasses. Prochaine consolidation : audit officiel NMS version par version et rapprochement code/PR/fiches.
+
+- [Audit officiel NMS — tranche récente, 15 familles](SPEE_Audit_NMS_Officiel_Recent_V120.md). Source officielle consultée; rapprochements préliminaires, pas de verdict d'absence ni de nouveau décompte de fiches.
