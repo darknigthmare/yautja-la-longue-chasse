@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "baseline": "e20fdbfb740b69dffa328ccc69da496baacad08c",
-  "indexBlob": "517c821094430f1d1d915da05f98558c6b070175",
+  "indexBlob": "af0ad829a088f6296970fc76c4f202e9dc24ae30",
   "policy": "Planning only. No automatic execution, merge or deployment. Explicit priority retained; proposed defaults require review. Shared filename is a conservative conflict hint, not a resolved path.",
   "priorityCounts": {
     "P0": 10,
-    "P1": 168,
-    "P2": 24
+    "P1": 179,
+    "P2": 25
   },
   "priorities": [
     {
@@ -1018,6 +1018,66 @@
       "id": "RELEASE-005",
       "priority": "P1",
       "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CITY-001",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-002",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-003",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-004",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-005",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-006",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-007",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-008",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-009",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-010",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-011",
+      "priority": "P1",
+      "basis": "proposed V25 city priority"
+    },
+    {
+      "id": "CITY-012",
+      "priority": "P2",
+      "basis": "proposed V25 city priority"
     }
   ],
   "sharedReferenceGroups": [
@@ -1444,7 +1504,19 @@
     "HUNTER-002",
     "COMBAT-001",
     "COMBAT-002",
-    "QA-003"
+    "QA-003",
+    "CITY-001",
+    "CITY-002",
+    "CITY-003",
+    "CITY-004",
+    "CITY-005",
+    "CITY-006",
+    "CITY-007",
+    "CITY-008",
+    "CITY-009",
+    "CITY-010",
+    "CITY-011",
+    "CITY-012"
   ],
   "initialCandidates": [
     "CORE-001",
