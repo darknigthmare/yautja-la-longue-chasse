@@ -555,3 +555,7 @@ Graphe de compartiments commun, streaming et pression fictive, plans officiels v
 - [Faune et écosystèmes AAA : 18 lots](SPEE_AAA_Faune_Ecosystemes_V120.md).
 - [Faune, montures et espèces du lore : 25 lots](SPEE_NMS_Contenu_Faune_V120.md).
 Presets officiels immuables, génétique originale distincte, populations persistantes et réactions aux catastrophes; espèces sapientes traitées séparément.
+
+- [Économie et transactions AAA : 16 lots](SPEE_AAA_Economie_Transactions_V120.md).
+- [Commerce, forge et contrats Yautja : 24 lots](SPEE_NMS_Contenu_Economie_Forge_V120.md).
+Stocks persistants, transactions atomiques et idempotentes, recettes fictives et provenance; réutiliser inventaires, soute et guerre des clans.
