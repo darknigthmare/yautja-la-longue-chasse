@@ -642,3 +642,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code galeries 05](SPEE_Audit_Code_Galeries_05_V120.md) — six fichiers, seconde couche praticable, limites 16 galeries/54 m, collisions, éboulements, streaming et recette proposée; aucun test exécuté.
 
 - [Audit code faune 06](SPEE_Audit_Code_Faune_06_V120.md) — cinq fichiers, bestiaire déterministe, rendu instancié, chasse, chiens et montures; sept lots de recette, aucun test exécuté.
+
+- [Audit code combat 07](SPEE_Audit_Code_Combat_07_V120.md) — cinq fichiers, arsenal V2, six visions, combat et camouflage; sept lots de contrôle, aucun test exécuté.
