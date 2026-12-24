@@ -488,3 +488,7 @@ Lire [la consolidation V12](SPEE_Consolidation_V120.md) et [les contrats de prod
 
 ### V12 — Parité fonctionnelle No Man's Sky
 Voir [47 familles de mises à jour et adaptations Yautja](SPEE_NMS_Extensions_V120.md), du jeu initial à 7.16. Couverture par famille, sous-tickets et correctifs individuels à auditer. Aucun élément original ne doit être présenté comme canon.
+
+
+### V12 — Backlog atomique NMS
+[120 capacités à rapprocher du runtime](SPEE_NMS_Backlog_Atomique_V120.md), réparties en neuf domaines. Ne pas additionner mécaniquement aux critères V11 et tickets V12 : dédupliquer par fonctionnalité et preuve.
