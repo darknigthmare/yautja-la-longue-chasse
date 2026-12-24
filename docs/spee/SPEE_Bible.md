@@ -792,3 +792,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Production galactique V24 — consolidation](SPEE_Content_Consolidation_V120.json) — 1042 IDs uniques, 14 sources épinglées, 170 candidats avec dépendance inconnue, 14 groupes de noms identiques.
 - [Plan de consolidation et priorités](SPEE_Content_Consolidation_Plan_V120.md) — revue CITY, mutualisation, exécution non autorisée; index 202 inchangé.
+
+- V25 — index technique étendu à 214 tickets (12 CITY), politique et fixture alignées, 1042 prompts sans référence inconnue; 11 vagues topologiques, zéro cycle selon recalcul JS. Tests Node non exécutés; aucun agent autorisé, merge ou deploy.
