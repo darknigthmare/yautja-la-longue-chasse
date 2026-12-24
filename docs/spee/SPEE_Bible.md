@@ -789,3 +789,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Production galactique V23 — biomes et sites](SPEE_Biomes_Production_V120.json) — 100 profils et prompts candidats, 10 familles, hors index 202.
 - [Vagues de production biomes](SPEE_Biomes_Production_Waves_V120.md) — 10 pilotes, 90 extensions, terrain, cavernes et streaming; non exécuté.
+
+- [Production galactique V24 — consolidation](SPEE_Content_Consolidation_V120.json) — 1042 IDs uniques, 14 sources épinglées, 170 candidats avec dépendance inconnue, 14 groupes de noms identiques.
+- [Plan de consolidation et priorités](SPEE_Content_Consolidation_Plan_V120.md) — revue CITY, mutualisation, exécution non autorisée; index 202 inchangé.
