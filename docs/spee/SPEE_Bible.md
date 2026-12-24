@@ -484,3 +484,7 @@ Pour toute évolution, consulter les [dépendances et arbitrages](SPEE_Dependanc
 ## V12.0 — Audit post-PR du 24 décembre 2026
 
 Lire [la consolidation V12](SPEE_Consolidation_V120.md) et [les contrats de production V12](SPEE_Contrats_Production_V120.md). Ils complètent la matrice V11 sans effacer ses critères historiques. Les PR fusionnées ne constituent pas une certification de gameplay; les PR ouvertes doivent être contrôlées avant intégration. Préserver la cohabitation 2D/3D.
+
+
+### V12 — Parité fonctionnelle No Man's Sky
+Voir [47 familles de mises à jour et adaptations Yautja](SPEE_NMS_Extensions_V120.md), du jeu initial à 7.16. Couverture par famille, sous-tickets et correctifs individuels à auditer. Aucun élément original ne doit être présenté comme canon.
