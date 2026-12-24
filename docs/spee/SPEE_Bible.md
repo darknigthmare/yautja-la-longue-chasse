@@ -636,3 +636,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code naval 02](SPEE_Audit_Code_Naval_02_V120.md) — quatre coques, simulation V2, acquisition V89 et risques de persistance des avaries; cinq fichiers inspectés, deux partiellement, aucun test exécuté.
 
 - [Audit code planétaire 03](SPEE_Audit_Code_Planetaire_03_V120.md) — culling WebGPU/CPU, terrain WGS84, nuages, herbes et écologie; cinq fichiers dont quatre partiellement inspectés, aucun benchmark.
+
+- [Audit code aquatique et souterrain 04](SPEE_Audit_Code_Aquatique_Souterrain_04_V120.md) — six fichiers, houle analytique, lacs, crues, excavation et ruines; FFT et volumétrie non démontrées, aucun test exécuté.
