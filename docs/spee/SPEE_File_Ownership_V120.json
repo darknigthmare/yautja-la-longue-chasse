@@ -1,0 +1,1011 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "citySourceBlob": "b5ac6079d4bafc108fb6a550d687f98bdd7efd08",
+  "summary": {
+    "tickets": 214,
+    "withReferences": 186,
+    "withoutReferences": 28,
+    "distinctFileTokens": 107,
+    "sharedFileTokens": 51
+  },
+  "fileTokens": [
+    {
+      "token": "starCatalog.ts",
+      "tickets": [
+        "SPACE-001",
+        "SPACE-003",
+        "SPACE-005",
+        "SYNC-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "frontier.ts",
+      "tickets": [
+        "SPACE-001",
+        "SYNC-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "starflight.ts",
+      "tickets": [
+        "SPACE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "spaceDrive.ts",
+      "tickets": [
+        "SPACE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "solar.ts",
+      "tickets": [
+        "SPACE-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "galaxyRoutes.ts",
+      "tickets": [
+        "SPACE-004",
+        "QUEST-003",
+        "DISCOVERY-001",
+        "EVENT-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoTerrain.ts",
+      "tickets": [
+        "WORLD-001",
+        "WORLD-002",
+        "TERRAIN-004",
+        "CAVE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoWeather.ts",
+      "tickets": [
+        "WORLD-002",
+        "CLIMATE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "PlanetTerrain.ts",
+      "tickets": [
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "STREAM-004",
+        "PERF-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "FrustumBatch.ts",
+      "tickets": [
+        "TERRAIN-002",
+        "RENDER-001",
+        "PERF-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "PlanetMaps.ts",
+      "tickets": [
+        "TERRAIN-003",
+        "STREAM-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "planetWater.ts",
+      "tickets": [
+        "TERRAIN-003",
+        "OCEAN-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "earthCuts.ts",
+      "tickets": [
+        "TERRAIN-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "planetOcean.ts",
+      "tickets": [
+        "OCEAN-001",
+        "OCEAN-002",
+        "VFX-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "FloodView.ts",
+      "tickets": [
+        "OCEAN-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "earthFlood.ts",
+      "tickets": [
+        "OCEAN-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "gallery.ts",
+      "tickets": [
+        "CAVE-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoGalleries.ts",
+      "tickets": [
+        "CAVE-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "ExoGround.ts",
+      "tickets": [
+        "CAVE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoRuins.ts",
+      "tickets": [
+        "CAVE-003",
+        "DISCOVERY-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoRuinSession.ts",
+      "tickets": [
+        "CAVE-003",
+        "DISCOVERY-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoClimate.ts",
+      "tickets": [
+        "CLIMATE-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoClimateSession.ts",
+      "tickets": [
+        "CLIMATE-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "ExoAtmosphere.ts",
+      "tickets": [
+        "CLIMATE-002",
+        "LIGHT-004",
+        "VFX-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoEvents.ts",
+      "tickets": [
+        "CLIMATE-003",
+        "LIFE-003",
+        "EVENT-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoEventSession.ts",
+      "tickets": [
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoBestiary.ts",
+      "tickets": [
+        "LIFE-001",
+        "LIFE-005",
+        "RITUAL-002",
+        "SYNC-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "ExoLife.ts",
+      "tickets": [
+        "LIFE-001",
+        "PERF-003",
+        "SYNC-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoHounds.ts",
+      "tickets": [
+        "LIFE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoMounts.ts",
+      "tickets": [
+        "LIFE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "planetEcology.ts",
+      "tickets": [
+        "LIFE-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoCitySession.ts",
+      "tickets": [
+        "LIFE-004",
+        "COLONY-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoCampSession.ts",
+      "tickets": [
+        "LIFE-004",
+        "COLONY-002",
+        "ECONOMY-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "fieldHabitat.ts",
+      "tickets": [
+        "BUILD-001",
+        "BUILD-002",
+        "COLONY-003",
+        "INDUSTRY-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "fieldKit.ts",
+      "tickets": [
+        "BUILD-001",
+        "INDUSTRY-001",
+        "INDUSTRY-003",
+        "ECONOMY-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "systems/residenceV149.ts",
+      "tickets": [
+        "BUILD-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "systems/residenceForgeV1.ts",
+      "tickets": [
+        "BUILD-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "systems/residenceLifeV150.ts",
+      "tickets": [
+        "COLONY-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoCityRules.ts",
+      "tickets": [
+        "COLONY-002",
+        "QUEST-003",
+        "FACTION-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoGear.ts",
+      "tickets": [
+        "INDUSTRY-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "spaceFinds.ts",
+      "tickets": [
+        "INDUSTRY-002",
+        "DISCOVERY-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "ExoVeinView.ts",
+      "tickets": [
+        "INDUSTRY-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "stationInterior.ts",
+      "tickets": [
+        "INDUSTRY-003",
+        "ECONOMY-001",
+        "FLEET-005"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "campaignCoopRewards.ts",
+      "tickets": [
+        "ECONOMY-003",
+        "SECURITY-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "hull.ts",
+      "tickets": [
+        "FLEET-001",
+        "SHIPYARD-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "systems/shipAcquisitionV89.ts",
+      "tickets": [
+        "FLEET-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "starDamageSession.ts",
+      "tickets": [
+        "FLEET-002",
+        "SHIPYARD-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "starTraffic.ts",
+      "tickets": [
+        "FLEET-003",
+        "EVENT-002",
+        "PERF-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "warSiege.ts",
+      "tickets": [
+        "FLEET-004",
+        "FACTION-001",
+        "EVENT-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "clanDeck.ts",
+      "tickets": [
+        "FLEET-004",
+        "FACTION-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "systems/hunterSpeeder.ts",
+      "tickets": [
+        "VEHICLE-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "planetFlight.ts",
+      "tickets": [
+        "VEHICLE-002",
+        "SYNC-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "physics.ts",
+      "tickets": [
+        "VEHICLE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "planetRecall.ts",
+      "tickets": [
+        "VEHICLE-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "RetrievalRig.ts",
+      "tickets": [
+        "VEHICLE-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "spaceflight.ts",
+      "tickets": [
+        "VEHICLE-005"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "systems/flagshipHulls.ts",
+      "tickets": [
+        "SHIPYARD-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "flagshipFlight.ts",
+      "tickets": [
+        "SHIPYARD-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "ShuttleView.ts",
+      "tickets": [
+        "SHIPYARD-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoMissions.ts",
+      "tickets": [
+        "QUEST-001",
+        "QUEST-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoMissionSession.ts",
+      "tickets": [
+        "QUEST-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "MissionHud.tsx",
+      "tickets": [
+        "QUEST-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoMissions.json",
+      "tickets": [
+        "QUEST-005"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "save.ts",
+      "tickets": [
+        "STORY-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoHunt.ts",
+      "tickets": [
+        "RITUAL-001",
+        "COMBAT-003",
+        "MEDICOMP-002",
+        "ONLINE-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "residenceForgeV1.ts",
+      "tickets": [
+        "RITUAL-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "TrophyHud.tsx",
+      "tickets": [
+        "RITUAL-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "clanWarMultiplayerV126.ts",
+      "tickets": [
+        "FACTION-004",
+        "SERVER-001",
+        "SECURITY-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "planetJournal.ts",
+      "tickets": [
+        "DISCOVERY-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "yautjaRoster.ts",
+      "tickets": [
+        "HUNTER-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoHunter.ts",
+      "tickets": [
+        "HUNTER-004",
+        "CUSTOM-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "yautjaBody.ts",
+      "tickets": [
+        "ANATOMY-001",
+        "MATERIAL-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "yautjaHunter.ts",
+      "tickets": [
+        "ANATOMY-002",
+        "CUSTOM-001",
+        "CUSTOM-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "yautjaArmour.ts",
+      "tickets": [
+        "ARMOR-001",
+        "MATERIAL-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "yautjaMasks.ts",
+      "tickets": [
+        "ARMOR-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "exoArsenal.ts",
+      "tickets": [
+        "WEAPON-001",
+        "WEAPON-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "ExoCombatView.ts",
+      "tickets": [
+        "WEAPON-003",
+        "COMBAT-004",
+        "MATERIAL-003",
+        "VFX-001",
+        "VFX-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoTechRules.ts",
+      "tickets": [
+        "WEAPON-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "AudioScene.ts",
+      "tickets": [
+        "TROPHY-002",
+        "AUDIO-001",
+        "AUDIO-002",
+        "AUDIO-004",
+        "AUDIO-005",
+        "SFX-001",
+        "SFX-003",
+        "SFX-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoVision.ts",
+      "tickets": [
+        "VISION-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "VisibilityPass.ts",
+      "tickets": [
+        "RENDER-001",
+        "PERF-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "ExoView.ts",
+      "tickets": [
+        "RENDER-002",
+        "RENDER-004",
+        "LIGHT-001",
+        "LIGHT-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "PlanetShader.ts",
+      "tickets": [
+        "RENDER-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "PlanetView.ts",
+      "tickets": [
+        "LIGHT-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "clanLight.ts",
+      "tickets": [
+        "LIGHT-002",
+        "MATERIAL-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "PlanetClouds.ts",
+      "tickets": [
+        "LIGHT-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "solarMaterials.ts",
+      "tickets": [
+        "MATERIAL-003",
+        "STREAM-001",
+        "STREAM-002",
+        "PERF-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "ExoMonsterFx.ts",
+      "tickets": [
+        "VFX-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "ExoStormVeil.ts",
+      "tickets": [
+        "VFX-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "systems/sceneAudio.ts",
+      "tickets": [
+        "AUDIO-001",
+        "AUDIO-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "exoMonsters.ts",
+      "tickets": [
+        "AUDIO-002",
+        "SFX-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "inputs.ts",
+      "tickets": [
+        "UI-001",
+        "PERF-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "FieldKitPanel.tsx",
+      "tickets": [
+        "UI-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "ExoHud.tsx",
+      "tickets": [
+        "UI-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "PlanetHud.tsx",
+      "tickets": [
+        "UI-003",
+        "UI-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "SpaceHud.tsx",
+      "tickets": [
+        "UI-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "InstrumentPanel.tsx",
+      "tickets": [
+        "UI-005",
+        "PERF-004"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "SurveyPanel.tsx",
+      "tickets": [
+        "UI-005"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "campaignCoopNetV223.ts",
+      "tickets": [
+        "ONLINE-001",
+        "SECURITY-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": true
+    },
+    {
+      "token": "campaignCoopLobby.ts",
+      "tickets": [
+        "ONLINE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "campaignCoopLobbyBrowser.ts",
+      "tickets": [
+        "ONLINE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "Expedition.ts",
+      "tickets": [
+        "ONLINE-003"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "clanWarMultiplayerPracticeV127.ts",
+      "tickets": [
+        "SERVER-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "pilotTransition.ts",
+      "tickets": [
+        "SYNC-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "storage.ts",
+      "tickets": [
+        "CROSSSAVE-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "campaignSlots.ts",
+      "tickets": [
+        "CROSSSAVE-001"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    },
+    {
+      "token": "archiveTransaction.ts",
+      "tickets": [
+        "CROSSSAVE-002"
+      ],
+      "pathStatus": "UNVERIFIED",
+      "exclusiveWriteLock": false
+    }
+  ],
+  "missingReferences": [
+    "CORE-001",
+    "CORE-002",
+    "CORE-003",
+    "QA-001",
+    "QA-002",
+    "PERSIST-001",
+    "PERSIST-002",
+    "PERSIST-003",
+    "PERSIST-004",
+    "PERSIST-005",
+    "PERSIST-006",
+    "HUNTER-001",
+    "HUNTER-002",
+    "COMBAT-001",
+    "COMBAT-002",
+    "QA-003",
+    "CITY-001",
+    "CITY-002",
+    "CITY-003",
+    "CITY-004",
+    "CITY-005",
+    "CITY-006",
+    "CITY-007",
+    "CITY-008",
+    "CITY-009",
+    "CITY-010",
+    "CITY-011",
+    "CITY-012"
+  ],
+  "cityCandidates": [
+    {
+      "token": "exoCityPlan.ts",
+      "pathStatus": "UNVERIFIED",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md"
+    },
+    {
+      "token": "exoCityRules.ts",
+      "pathStatus": "UNVERIFIED",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md"
+    },
+    {
+      "token": "exoCitySession.ts",
+      "pathStatus": "UNVERIFIED",
+      "source": "docs/spee/SPEE_Cites_Extraterrestres_Prey2_V120.md"
+    }
+  ],
+  "executionStatus": "NOT_AUTHORIZED"
+}
