@@ -630,3 +630,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit approfondi expéditions 17–20](SPEE_Audit_Expeditions_17_20_V120.md) — HUNTEXP-18–21, 28 jalons proposés, sources officielles 2025, contrats P0 construction navale et EVA.
 
 - [Expéditions 21–23 et consolidation](SPEE_Audit_Expeditions_21_23_V120.md) — 21 jalons proposés, 3 candidats HUNTEXP-22–24, alias HUNTEXP-17 conservé; 23 familles rapprochées thématiquement, sources récentes à vérifier, audit code suivant.
+
+- [Audit code P0 — stockage et transitions](SPEE_Audit_Code_P0_01_V120.md) — preuves statiques au SHA e20fdbf, cinq fichiers inspectés dont trois partiellement; aucun test exécuté.
