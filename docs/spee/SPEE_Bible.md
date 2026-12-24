@@ -650,3 +650,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code civilisations 09](SPEE_Audit_Code_Civilisations_09_V120.md) — huit fichiers, villes, cinq PNJ, troc et trois types de missions; huit lots de contrôle, aucun test exécuté.
 
 - [Audit code stellaire 10](SPEE_Audit_Code_Stellaire_10_V120.md) — sept fichiers, frontière 48 bits, orbites, navigation, registres bornés et rencontres; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code flottes 11](SPEE_Audit_Code_Flottes_11_V120.md) — six fichiers, trafic, Clan Ship, fret, siège et duel; huit lots de contrôle, aucun test exécuté.
