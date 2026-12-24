@@ -504,3 +504,5 @@ Ces exigences complètent les registres précédents; dédupliquer avant implém
 - [Mondes, océans, atmosphères et écosystèmes : 47 fiches](SPEE_NMS_Mondes_V120.md). Réutiliser les générateurs, faune, climat et LOD existants; vérifier les 864 espèces, 208 colosses et 24 catastrophes annoncés, notamment les réactions des compagnons.
 
 - [Bases, tanières, colonies, réserves et forteresses : 45 fiches](SPEE_NMS_Bases_Colonies_V120.md). Réutiliser camps, cités, salles, sièges et réserves existants; propriété, population et ressources persistantes.
+
+- [Compagnons, montures, génétique et arènes : 42 fiches](SPEE_NMS_Compagnons_Arenes_V120.md). Réutiliser les meutes, montures et colosses existants; séparer espèces attestées, règles originales et modes PIT.
