@@ -670,3 +670,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code coopération 19](SPEE_Audit_Code_Cooperation_19_V120.md) — six fichiers, salon trois joueurs, WebRTC, récompenses et contrat serveur Clan Wars; huit lots de contrôle, aucun test réseau exécuté.
 
 - [Audit code persistance 20](SPEE_Audit_Code_Persistance_20_V120.md) — sept fichiers, 25 cas de tests déclarés, slots campagne et journal de reprise; huit lots, tests non exécutés.
+
+- [Consolidation exécution 21](SPEE_Consolidation_Execution_21_V120.md) — dix PR SPEE ouvertes relues, dix gates de production et statuts de preuve; aucun test réexécuté.
