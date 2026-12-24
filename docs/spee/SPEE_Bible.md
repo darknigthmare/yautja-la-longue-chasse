@@ -759,3 +759,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Production galactique V13 — villes et lieux](SPEE_Cities_Production_V120.json) — 6 villes et 24 modules, 30 prompts candidats; hors index 202.
 - [Vagues de production urbaines](SPEE_Cities_Production_Waves_V120.md) — prototype Khar'Vess, recette et gates, non exécuté.
+
+- [Production galactique V14 — 36 transports](SPEE_Transport_Production_V120.json) — 6 familles, prompts candidats hors index 202.
+- [Vagues de production transports](SPEE_Transport_Production_Waves_V120.md) — 6 pilotes, 30 extensions, persistance et trafic; non exécuté.
