@@ -753,3 +753,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [Civilisations V11 — 80 prompts individuels](SPEE_Civilisations_Production_Prompts_V120.json) — registre actif épinglé, anatomies, vêtements, architectures, vaisseaux et critères AAA; hors index 202, non exécuté.
 - [Vagues de production civilisations](SPEE_Civilisations_Production_Waves_V120.md) — 12 pilotes proposés et 68 extensions, gates 0–5.
+
+- [Production galactique V12 — 24 prompts factions](SPEE_Galactic_Factions_Production_V120.json) — emblèmes, rôles, sièges, uniformes et flottes, sources épinglées; hors index 202, non exécuté.
+- [Vagues de production factions](SPEE_Galactic_Factions_Production_Waves_V120.md) — 6 pilotes et 18 extensions, gates 0–5.
