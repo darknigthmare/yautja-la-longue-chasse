@@ -640,3 +640,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code aquatique et souterrain 04](SPEE_Audit_Code_Aquatique_Souterrain_04_V120.md) — six fichiers, houle analytique, lacs, crues, excavation et ruines; FFT et volumétrie non démontrées, aucun test exécuté.
 
 - [Audit code galeries 05](SPEE_Audit_Code_Galeries_05_V120.md) — six fichiers, seconde couche praticable, limites 16 galeries/54 m, collisions, éboulements, streaming et recette proposée; aucun test exécuté.
+
+- [Audit code faune 06](SPEE_Audit_Code_Faune_06_V120.md) — cinq fichiers, bestiaire déterministe, rendu instancié, chasse, chiens et montures; sept lots de recette, aucun test exécuté.
