@@ -1,0 +1,1514 @@
+{
+  "schemaVersion": 1,
+  "baseline": "e20fdbfb740b69dffa328ccc69da496baacad08c",
+  "indexBlob": "517c821094430f1d1d915da05f98558c6b070175",
+  "policy": "Planning only. No automatic execution, merge or deployment. Explicit priority retained; proposed defaults require review. Shared filename is a conservative conflict hint, not a resolved path.",
+  "priorityCounts": {
+    "P0": 10,
+    "P1": 168,
+    "P2": 24
+  },
+  "priorities": [
+    {
+      "id": "CORE-001",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "CORE-002",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "CORE-003",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "QA-001",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "QA-002",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "PERSIST-001",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "PERSIST-002",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "PERSIST-003",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "PERSIST-004",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "PERSIST-005",
+      "priority": "P0",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "PERSIST-006",
+      "priority": "P1",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "HUNTER-001",
+      "priority": "P1",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "HUNTER-002",
+      "priority": "P1",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "COMBAT-001",
+      "priority": "P1",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "COMBAT-002",
+      "priority": "P1",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "QA-003",
+      "priority": "P1",
+      "basis": "explicit annex"
+    },
+    {
+      "id": "SPACE-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SPACE-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SPACE-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SPACE-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SPACE-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "WORLD-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "WORLD-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "WORLD-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "TERRAIN-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "TERRAIN-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "TERRAIN-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "TERRAIN-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "OCEAN-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "OCEAN-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "OCEAN-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "OCEAN-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CAVE-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CAVE-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CAVE-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CLIMATE-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CLIMATE-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CLIMATE-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CLIMATE-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "LIFE-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "LIFE-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "LIFE-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "LIFE-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "LIFE-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "BUILD-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "BUILD-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "BUILD-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "BUILD-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COLONY-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COLONY-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COLONY-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COLONY-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "INDUSTRY-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "INDUSTRY-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "INDUSTRY-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "INDUSTRY-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ECONOMY-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ECONOMY-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ECONOMY-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ECONOMY-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "FLEET-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "FLEET-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "FLEET-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "FLEET-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "FLEET-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VEHICLE-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VEHICLE-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VEHICLE-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VEHICLE-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VEHICLE-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SHIPYARD-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SHIPYARD-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SHIPYARD-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SHIPYARD-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "QUEST-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "QUEST-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "QUEST-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "QUEST-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "QUEST-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "STORY-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "STORY-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "STORY-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "STORY-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "EXPEDITION-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "EXPEDITION-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "EXPEDITION-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "EXPEDITION-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "EXPEDITION-005",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RITUAL-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RITUAL-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RITUAL-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RITUAL-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "FACTION-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "FACTION-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "FACTION-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "FACTION-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "DISCOVERY-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "DISCOVERY-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "DISCOVERY-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "DISCOVERY-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "EVENT-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "EVENT-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "EVENT-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "EVENT-004",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "HUNTER-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "HUNTER-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "HUNTER-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ANATOMY-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ANATOMY-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ANATOMY-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ANATOMY-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CUSTOM-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CUSTOM-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CUSTOM-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CUSTOM-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ARMOR-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ARMOR-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ARMOR-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ARMOR-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "WEAPON-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "WEAPON-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "WEAPON-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "WEAPON-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "WEAPON-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COMBAT-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COMBAT-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COMBAT-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COMBAT-006",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "MEDICOMP-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "MEDICOMP-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "MEDICOMP-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "TROPHY-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "TROPHY-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "TROPHY-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VISION-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VISION-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VISION-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RENDER-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RENDER-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RENDER-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RENDER-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "LIGHT-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "LIGHT-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "LIGHT-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "LIGHT-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "MATERIAL-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "MATERIAL-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "MATERIAL-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "MATERIAL-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "STREAM-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "STREAM-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "STREAM-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "STREAM-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VFX-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VFX-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VFX-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "VFX-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "AUDIO-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "AUDIO-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "AUDIO-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "AUDIO-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "AUDIO-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SFX-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SFX-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SFX-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SFX-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "UI-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "UI-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "UI-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "UI-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "UI-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "PERF-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "PERF-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "PERF-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "PERF-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ONLINE-001",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ONLINE-002",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ONLINE-003",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "ONLINE-004",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SERVER-001",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SERVER-002",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SERVER-003",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SERVER-004",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SYNC-001",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SYNC-002",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SYNC-003",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SYNC-004",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CROSSSAVE-001",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CROSSSAVE-002",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "CROSSSAVE-003",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COMMUNITY-001",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COMMUNITY-002",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "COMMUNITY-003",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SECURITY-001",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SECURITY-002",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SECURITY-003",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "SECURITY-004",
+      "priority": "P2",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RELEASE-001",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RELEASE-002",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RELEASE-003",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RELEASE-004",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    },
+    {
+      "id": "RELEASE-005",
+      "priority": "P1",
+      "basis": "proposed family default; integrity gates override before activation"
+    }
+  ],
+  "sharedReferenceGroups": [
+    {
+      "reference": "AudioScene.ts",
+      "tickets": [
+        "TROPHY-002",
+        "AUDIO-001",
+        "AUDIO-002",
+        "AUDIO-004",
+        "AUDIO-005",
+        "SFX-001",
+        "SFX-003",
+        "SFX-004"
+      ]
+    },
+    {
+      "reference": "ExoCombatView.ts",
+      "tickets": [
+        "WEAPON-003",
+        "COMBAT-004",
+        "MATERIAL-003",
+        "VFX-001",
+        "VFX-002"
+      ]
+    },
+    {
+      "reference": "starCatalog.ts",
+      "tickets": [
+        "SPACE-001",
+        "SPACE-003",
+        "SPACE-005",
+        "SYNC-001"
+      ]
+    },
+    {
+      "reference": "galaxyRoutes.ts",
+      "tickets": [
+        "SPACE-004",
+        "QUEST-003",
+        "DISCOVERY-001",
+        "EVENT-002"
+      ]
+    },
+    {
+      "reference": "exoTerrain.ts",
+      "tickets": [
+        "WORLD-001",
+        "WORLD-002",
+        "TERRAIN-004",
+        "CAVE-002"
+      ]
+    },
+    {
+      "reference": "PlanetTerrain.ts",
+      "tickets": [
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "STREAM-004",
+        "PERF-002"
+      ]
+    },
+    {
+      "reference": "exoBestiary.ts",
+      "tickets": [
+        "LIFE-001",
+        "LIFE-005",
+        "RITUAL-002",
+        "SYNC-003"
+      ]
+    },
+    {
+      "reference": "fieldHabitat.ts",
+      "tickets": [
+        "BUILD-001",
+        "BUILD-002",
+        "COLONY-003",
+        "INDUSTRY-004"
+      ]
+    },
+    {
+      "reference": "fieldKit.ts",
+      "tickets": [
+        "BUILD-001",
+        "INDUSTRY-001",
+        "INDUSTRY-003",
+        "ECONOMY-002"
+      ]
+    },
+    {
+      "reference": "exoHunt.ts",
+      "tickets": [
+        "RITUAL-001",
+        "COMBAT-003",
+        "MEDICOMP-002",
+        "ONLINE-004"
+      ]
+    },
+    {
+      "reference": "ExoView.ts",
+      "tickets": [
+        "RENDER-002",
+        "RENDER-004",
+        "LIGHT-001",
+        "LIGHT-003"
+      ]
+    },
+    {
+      "reference": "solarMaterials.ts",
+      "tickets": [
+        "MATERIAL-003",
+        "STREAM-001",
+        "STREAM-002",
+        "PERF-002"
+      ]
+    },
+    {
+      "reference": "FrustumBatch.ts",
+      "tickets": [
+        "TERRAIN-002",
+        "RENDER-001",
+        "PERF-001"
+      ]
+    },
+    {
+      "reference": "planetOcean.ts",
+      "tickets": [
+        "OCEAN-001",
+        "OCEAN-002",
+        "VFX-004"
+      ]
+    },
+    {
+      "reference": "ExoAtmosphere.ts",
+      "tickets": [
+        "CLIMATE-002",
+        "LIGHT-004",
+        "VFX-003"
+      ]
+    },
+    {
+      "reference": "exoEvents.ts",
+      "tickets": [
+        "CLIMATE-003",
+        "LIFE-003",
+        "EVENT-001"
+      ]
+    },
+    {
+      "reference": "exoEventSession.ts",
+      "tickets": [
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001"
+      ]
+    },
+    {
+      "reference": "ExoLife.ts",
+      "tickets": [
+        "LIFE-001",
+        "PERF-003",
+        "SYNC-003"
+      ]
+    },
+    {
+      "reference": "exoCampSession.ts",
+      "tickets": [
+        "LIFE-004",
+        "COLONY-002",
+        "ECONOMY-001"
+      ]
+    },
+    {
+      "reference": "exoCityRules.ts",
+      "tickets": [
+        "COLONY-002",
+        "QUEST-003",
+        "FACTION-002"
+      ]
+    },
+    {
+      "reference": "stationInterior.ts",
+      "tickets": [
+        "INDUSTRY-003",
+        "ECONOMY-001",
+        "FLEET-005"
+      ]
+    },
+    {
+      "reference": "starTraffic.ts",
+      "tickets": [
+        "FLEET-003",
+        "EVENT-002",
+        "PERF-003"
+      ]
+    },
+    {
+      "reference": "warSiege.ts",
+      "tickets": [
+        "FLEET-004",
+        "FACTION-001",
+        "EVENT-003"
+      ]
+    },
+    {
+      "reference": "clanWarMultiplayerV126.ts",
+      "tickets": [
+        "FACTION-004",
+        "SERVER-001",
+        "SECURITY-003"
+      ]
+    },
+    {
+      "reference": "yautjaHunter.ts",
+      "tickets": [
+        "ANATOMY-002",
+        "CUSTOM-001",
+        "CUSTOM-004"
+      ]
+    },
+    {
+      "reference": "frontier.ts",
+      "tickets": [
+        "SPACE-001",
+        "SYNC-001"
+      ]
+    },
+    {
+      "reference": "exoWeather.ts",
+      "tickets": [
+        "WORLD-002",
+        "CLIMATE-002"
+      ]
+    },
+    {
+      "reference": "PlanetMaps.ts",
+      "tickets": [
+        "TERRAIN-003",
+        "STREAM-001"
+      ]
+    },
+    {
+      "reference": "planetWater.ts",
+      "tickets": [
+        "TERRAIN-003",
+        "OCEAN-001"
+      ]
+    },
+    {
+      "reference": "exoRuins.ts",
+      "tickets": [
+        "CAVE-003",
+        "DISCOVERY-002"
+      ]
+    },
+    {
+      "reference": "exoRuinSession.ts",
+      "tickets": [
+        "CAVE-003",
+        "DISCOVERY-002"
+      ]
+    },
+    {
+      "reference": "exoCitySession.ts",
+      "tickets": [
+        "LIFE-004",
+        "COLONY-001"
+      ]
+    },
+    {
+      "reference": "residenceForgeV1.ts",
+      "tickets": [
+        "BUILD-004",
+        "RITUAL-004"
+      ]
+    },
+    {
+      "reference": "spaceFinds.ts",
+      "tickets": [
+        "INDUSTRY-002",
+        "DISCOVERY-003"
+      ]
+    },
+    {
+      "reference": "campaignCoopRewards.ts",
+      "tickets": [
+        "ECONOMY-003",
+        "SECURITY-002"
+      ]
+    },
+    {
+      "reference": "hull.ts",
+      "tickets": [
+        "FLEET-001",
+        "SHIPYARD-002"
+      ]
+    },
+    {
+      "reference": "starDamageSession.ts",
+      "tickets": [
+        "FLEET-002",
+        "SHIPYARD-003"
+      ]
+    },
+    {
+      "reference": "clanDeck.ts",
+      "tickets": [
+        "FLEET-004",
+        "FACTION-001"
+      ]
+    },
+    {
+      "reference": "planetFlight.ts",
+      "tickets": [
+        "VEHICLE-002",
+        "SYNC-002"
+      ]
+    },
+    {
+      "reference": "exoMissions.ts",
+      "tickets": [
+        "QUEST-001",
+        "QUEST-002"
+      ]
+    },
+    {
+      "reference": "exoHunter.ts",
+      "tickets": [
+        "HUNTER-004",
+        "CUSTOM-001"
+      ]
+    },
+    {
+      "reference": "yautjaBody.ts",
+      "tickets": [
+        "ANATOMY-001",
+        "MATERIAL-002"
+      ]
+    },
+    {
+      "reference": "yautjaArmour.ts",
+      "tickets": [
+        "ARMOR-001",
+        "MATERIAL-002"
+      ]
+    },
+    {
+      "reference": "exoArsenal.ts",
+      "tickets": [
+        "WEAPON-001",
+        "WEAPON-002"
+      ]
+    },
+    {
+      "reference": "VisibilityPass.ts",
+      "tickets": [
+        "RENDER-001",
+        "PERF-001"
+      ]
+    },
+    {
+      "reference": "clanLight.ts",
+      "tickets": [
+        "LIGHT-002",
+        "MATERIAL-001"
+      ]
+    },
+    {
+      "reference": "sceneAudio.ts",
+      "tickets": [
+        "AUDIO-001",
+        "AUDIO-003"
+      ]
+    },
+    {
+      "reference": "exoMonsters.ts",
+      "tickets": [
+        "AUDIO-002",
+        "SFX-002"
+      ]
+    },
+    {
+      "reference": "inputs.ts",
+      "tickets": [
+        "UI-001",
+        "PERF-004"
+      ]
+    },
+    {
+      "reference": "PlanetHud.tsx",
+      "tickets": [
+        "UI-003",
+        "UI-004"
+      ]
+    },
+    {
+      "reference": "InstrumentPanel.tsx",
+      "tickets": [
+        "UI-005",
+        "PERF-004"
+      ]
+    },
+    {
+      "reference": "campaignCoopNetV223.ts",
+      "tickets": [
+        "ONLINE-001",
+        "SECURITY-001"
+      ]
+    }
+  ],
+  "missingReferenceTickets": [
+    "CORE-001",
+    "CORE-002",
+    "CORE-003",
+    "QA-001",
+    "QA-002",
+    "PERSIST-001",
+    "PERSIST-002",
+    "PERSIST-003",
+    "PERSIST-004",
+    "PERSIST-005",
+    "PERSIST-006",
+    "HUNTER-001",
+    "HUNTER-002",
+    "COMBAT-001",
+    "COMBAT-002",
+    "QA-003"
+  ],
+  "initialCandidates": [
+    "CORE-001",
+    "PERSIST-001",
+    "HUNTER-001",
+    "COMBAT-001"
+  ],
+  "workflow": {
+    "initial": "PROPOSED",
+    "allowedTransitions": {
+      "PROPOSED": [
+        "READY",
+        "BLOCKED"
+      ],
+      "READY": [
+        "IN_PROGRESS",
+        "BLOCKED"
+      ],
+      "IN_PROGRESS": [
+        "IMPLEMENTED",
+        "BLOCKED"
+      ],
+      "IMPLEMENTED": [
+        "TESTED",
+        "IN_PROGRESS"
+      ],
+      "TESTED": [
+        "REVIEWED",
+        "IN_PROGRESS"
+      ],
+      "REVIEWED": [
+        "ACCEPTED",
+        "IN_PROGRESS"
+      ],
+      "ACCEPTED": [
+        "MERGED"
+      ],
+      "MERGED": [
+        "RELEASED",
+        "REGRESSION"
+      ],
+      "RELEASED": [
+        "REGRESSION"
+      ],
+      "BLOCKED": [
+        "PROPOSED"
+      ],
+      "REGRESSION": [
+        "IN_PROGRESS"
+      ]
+    },
+    "readyRequires": [
+      "all dependencies accepted or verified equivalent",
+      "priority reviewed",
+      "actual paths and write scope resolved",
+      "baseline and open PR diff verified"
+    ],
+    "acceptedRequires": [
+      "SHA",
+      "test results",
+      "review",
+      "rollback",
+      "Base provenance if applicable"
+    ],
+    "mergeReleaseRequires": "explicit user authorization"
+  }
+}
