@@ -666,3 +666,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Audit code véhicules 17](SPEE_Audit_Code_Vehicules_17_V120.md) — dix fichiers, Speeder, physique atmosphérique, insertion, atterrissage et treuil; huit lots de contrôle, aucun test exécuté.
 
 - [Audit code interfaces 18](SPEE_Audit_Code_Interfaces_18_V120.md) — huit fichiers, neuf modes de commandes, HUD, atelier, atlas et accessibilité; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code coopération 19](SPEE_Audit_Code_Cooperation_19_V120.md) — six fichiers, salon trois joueurs, WebRTC, récompenses et contrat serveur Clan Wars; huit lots de contrôle, aucun test réseau exécuté.
