@@ -722,3 +722,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Encyclopédie galactique JSON](SPEE_Galactic_Encyclopedia_V120.json) — extraction réelle des cinq annexes V4, 60 IDs uniques, aucun doublon normalisé de nom ou origine dans ce catalogue; rapprochement Base non effectué, anatomies et technologies structurées à compléter, aucun runtime.
 
 - [Gouvernements et factions galactiques V1](SPEE_Galactic_Factions_V120.md) — 24 organisations candidates (6 reprises, 18 nouvelles), juridictions, traités, routes et simulation; non exécuté.
+
+- [Civilisations V7 — 20 espèces et forces galactiques](SPEE_Civilisations_V7_Forces_Galactiques_V120.md) — 80 espèces candidates au total, 24 identités de factions, agriculture spatiale; JSON V5 reste à 60, non exécuté.
