@@ -797,3 +797,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V26 — cartographie des références de fichiers](SPEE_File_Ownership_V120.json) — 107 noms documentaires, chemins non vérifiés, conflits potentiels.
 - [Plan de coordination V26](SPEE_File_Ownership_Plan_V120.md) — lots d'audit et verrous exclusifs; non exécuté.
+
+- [V27 — matrice de validation AAA](SPEE_Benchmark_Matrix_V120.json) — 214 tickets et 1042 contenus, preuves requises, NOT_RUN.
+- [Protocole de benchmarks](SPEE_Benchmark_Protocol_V120.md) — trois profils provisoires, dix scènes, aucune mesure réelle.
