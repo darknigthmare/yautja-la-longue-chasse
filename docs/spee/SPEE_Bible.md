@@ -599,3 +599,7 @@ Plans officiels verrouillés, génération volumétrique conditionnelle, solvabi
 - [Climat et catastrophes AAA : 18 lots](SPEE_AAA_Climat_Catastrophes_V120.md).
 - [Climats et événements planétaires : 24 lots](SPEE_NMS_Contenu_Climats_Planetaires_V120.md).
 Réutiliser #467/#469/#471/#484, horloge climatique commune, réactions faune et compagnons, conséquences persistantes et profilage.
+
+- [Végétation et canopée AAA : 18 lots](SPEE_AAA_Vegetation_Canopee_V120.md).
+- [Flore extraterrestre et chasse en canopée : 24 lots](SPEE_NMS_Contenu_Flore_Canopee_V120.md).
+Réutiliser #442/#480 après audit, graphe de branches, croissance et destruction persistantes; SpeedTree/Nanite-like à qualifier, flore officielle sourcée.
