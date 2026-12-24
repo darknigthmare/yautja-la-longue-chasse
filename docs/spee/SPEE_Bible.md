@@ -734,3 +734,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Faune originale V2](SPEE_Faune_Originale_V2_V120.md) — 30 candidats supplémentaires, total documentaire 60, chasse, colosses, abyssaux et parasites fictifs; non exécuté.
 
 - [Faune originale V3](SPEE_Faune_Originale_V3_V120.md) — 40 candidats supplémentaires, total 100 dont deux automates, chenils/écuries, montures et compagnons; non exécuté.
+
+- [Registre faune JSON](SPEE_Fauna_Registry_V120.json) — 100 IDs uniques, 98 biologiques et 2 automates, extraction V1–V3; champs production non définis à null, rapprochement Base non effectué.
+- [Contrat de production faune](SPEE_Faune_Production_V120.md) — fiche technique, prompt Codex/Claude Code et recette; non exécuté.
