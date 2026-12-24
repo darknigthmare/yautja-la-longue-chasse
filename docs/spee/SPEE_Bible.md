@@ -706,3 +706,5 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 - [Prey 2 — civilisations urbaines](SPEE_Prey2_Civilisations_Urbaines_V120.md) — 12 espèces originales candidates, séparation anatomie/culture, compatibilité habitats et 12 recettes; références officielles à vérifier, non exécuté.
 
 - [Civilisations V2 — Mass Effect / Star Wars / Prey 2](SPEE_Prey2_Civilisations_V2_V120.md) — 24 espèces originales supplémentaires (36 candidates au total), six institutions, justice et compatibilité anatomique; non exécuté.
+
+- [Civilisations V3 — mondes natals et flottes](SPEE_Prey2_Civilisations_V3_V120.md) — 24 nouvelles espèces originales candidates, total 60, habitats et compatibilité navale; non exécuté.
