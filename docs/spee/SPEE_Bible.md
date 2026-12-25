@@ -821,3 +821,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V34 — matrice éclairage](SPEE_Lighting_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
 - [Protocole éclairage AAA](SPEE_Lighting_Pipeline_Protocol_V120.md) — illumination, ombres, HDR et budgets; non exécuté.
+
+- [V35 — matrice streaming](SPEE_Streaming_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
+- [Protocole streaming galactique](SPEE_Streaming_Pipeline_Protocol_V120.md) — partition, repères, cache, visibilité et reprise; non exécuté.
