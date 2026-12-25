@@ -1,0 +1,1310 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "tickets": [
+    {
+      "id": "COMBAT-001",
+      "work": "Inventorier arsenal et technologies Base"
+    },
+    {
+      "id": "COMBAT-002",
+      "work": "Comparer #477–479 et règles exoHunt"
+    },
+    {
+      "id": "SPACE-001",
+      "work": "Identités et génération versionnée"
+    },
+    {
+      "id": "SPACE-002",
+      "work": "Navigation et transitions"
+    },
+    {
+      "id": "SPACE-003",
+      "work": "Orbites et étoiles accessibles"
+    },
+    {
+      "id": "SPACE-004",
+      "work": "Atlas et découvertes"
+    },
+    {
+      "id": "SPACE-005",
+      "work": "Astres officiels et originaux"
+    },
+    {
+      "id": "TERRAIN-001",
+      "work": "Streaming et origine flottante"
+    },
+    {
+      "id": "TERRAIN-002",
+      "work": "Budget streaming/culling"
+    },
+    {
+      "id": "TERRAIN-003",
+      "work": "Données géographiques"
+    },
+    {
+      "id": "TERRAIN-004",
+      "work": "Modifications durables"
+    },
+    {
+      "id": "OCEAN-001",
+      "work": "Continuité eau/terre"
+    },
+    {
+      "id": "OCEAN-002",
+      "work": "FFT et flottabilité à évaluer"
+    },
+    {
+      "id": "OCEAN-003",
+      "work": "Crues et refuges"
+    },
+    {
+      "id": "OCEAN-004",
+      "work": "Abysses et espèces"
+    },
+    {
+      "id": "CAVE-001",
+      "work": "Galeries existantes"
+    },
+    {
+      "id": "CAVE-002",
+      "work": "Branches et streaming souterrain"
+    },
+    {
+      "id": "CAVE-003",
+      "work": "Ruines, pyramides et ruches"
+    },
+    {
+      "id": "CLIMATE-001",
+      "work": "Exposition et abris"
+    },
+    {
+      "id": "CLIMATE-002",
+      "work": "Météo et rendu"
+    },
+    {
+      "id": "CLIMATE-003",
+      "work": "Événements durables"
+    },
+    {
+      "id": "CLIMATE-004",
+      "work": "Réactions du monde"
+    },
+    {
+      "id": "BUILD-001",
+      "work": "Construction/démontage atomique"
+    },
+    {
+      "id": "BUILD-002",
+      "work": "Sockets et étages"
+    },
+    {
+      "id": "BUILD-003",
+      "work": "Droits et propriété"
+    },
+    {
+      "id": "BUILD-004",
+      "work": "Mobilier et forge"
+    },
+    {
+      "id": "VEHICLE-001",
+      "work": "Adaptation Speeder 3D"
+    },
+    {
+      "id": "VEHICLE-002",
+      "work": "Atterrissage et physique"
+    },
+    {
+      "id": "VEHICLE-003",
+      "work": "Flottabilité et submersibles"
+    },
+    {
+      "id": "VEHICLE-004",
+      "work": "Treuil et transport"
+    },
+    {
+      "id": "VEHICLE-005",
+      "work": "EVA libre à vérifier"
+    },
+    {
+      "id": "COMBAT-003",
+      "work": "Contacts et collisions"
+    },
+    {
+      "id": "COMBAT-004",
+      "work": "Animation et hit reaction"
+    },
+    {
+      "id": "COMBAT-005",
+      "work": "Duels et entraînement"
+    },
+    {
+      "id": "COMBAT-006",
+      "work": "Récompenses et honneur"
+    },
+    {
+      "id": "STREAM-001",
+      "work": "Propriété et durée de vie textures"
+    },
+    {
+      "id": "STREAM-002",
+      "work": "Budget mémoire en octets"
+    },
+    {
+      "id": "STREAM-003",
+      "work": "Compression et mipmaps"
+    },
+    {
+      "id": "STREAM-004",
+      "work": "Priorités et annulation streaming"
+    },
+    {
+      "id": "PERF-001",
+      "work": "Protocole GPU réel"
+    },
+    {
+      "id": "PERF-002",
+      "work": "Mémoire et streaming"
+    },
+    {
+      "id": "PERF-003",
+      "work": "Charge simulation"
+    },
+    {
+      "id": "PERF-004",
+      "work": "Mobile et longues sessions"
+    }
+  ],
+  "entries": [
+    {
+      "id": "PHYS-CAND-001",
+      "family": "Gravité et repères",
+      "name": "Gravité radiale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-002",
+      "family": "Gravité et repères",
+      "name": "Microgravité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-003",
+      "family": "Gravité et repères",
+      "name": "Gravité artificielle fictive",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-004",
+      "family": "Gravité et repères",
+      "name": "Repère local",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-005",
+      "family": "Gravité et repères",
+      "name": "Origine flottante",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-006",
+      "family": "Gravité et repères",
+      "name": "Transition orbitale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-007",
+      "family": "Gravité et repères",
+      "name": "Chute",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-008",
+      "family": "Gravité et repères",
+      "name": "Inertie",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-009",
+      "family": "Gravité et repères",
+      "name": "Orientation au sol",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-010",
+      "family": "Gravité et repères",
+      "name": "Changement de référentiel",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-011",
+      "family": "Collisions",
+      "name": "Capsule personnage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-012",
+      "family": "Collisions",
+      "name": "Volumes convexes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-013",
+      "family": "Collisions",
+      "name": "Collision continue",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-014",
+      "family": "Collisions",
+      "name": "Pentes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-015",
+      "family": "Collisions",
+      "name": "Marches",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-016",
+      "family": "Collisions",
+      "name": "Surfaces mobiles",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-017",
+      "family": "Collisions",
+      "name": "Contacts multi-gabarit",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-018",
+      "family": "Collisions",
+      "name": "Requêtes spatiales",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-019",
+      "family": "Collisions",
+      "name": "Raccord terrain",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-020",
+      "family": "Collisions",
+      "name": "Collision avant streaming",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-021",
+      "family": "Corps et équipements",
+      "name": "Ragdoll",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-022",
+      "family": "Corps et équipements",
+      "name": "Blend animation physique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-023",
+      "family": "Corps et équipements",
+      "name": "Mandibules",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-024",
+      "family": "Corps et équipements",
+      "name": "Dreadlocks",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-025",
+      "family": "Corps et équipements",
+      "name": "Tissus",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-026",
+      "family": "Corps et équipements",
+      "name": "Armures",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-027",
+      "family": "Corps et équipements",
+      "name": "Prothèses",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-028",
+      "family": "Corps et équipements",
+      "name": "Attaches trophées",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-029",
+      "family": "Corps et équipements",
+      "name": "Backpack",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-030",
+      "family": "Corps et équipements",
+      "name": "Plasmacaster articulé",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-031",
+      "family": "Predkour",
+      "name": "Ancrage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-032",
+      "family": "Predkour",
+      "name": "Escalade",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-033",
+      "family": "Predkour",
+      "name": "Suspension",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-034",
+      "family": "Predkour",
+      "name": "Bond",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-035",
+      "family": "Predkour",
+      "name": "Atterrissage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-036",
+      "family": "Predkour",
+      "name": "Glissade",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-037",
+      "family": "Predkour",
+      "name": "Branche flexible",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-038",
+      "family": "Predkour",
+      "name": "Passerelle mobile",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-039",
+      "family": "Predkour",
+      "name": "Transition de surface",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-040",
+      "family": "Predkour",
+      "name": "Récupération de chute",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-041",
+      "family": "Véhicules et montures",
+      "name": "Suspension",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-042",
+      "family": "Véhicules et montures",
+      "name": "Adhérence",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-043",
+      "family": "Véhicules et montures",
+      "name": "Direction",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-044",
+      "family": "Véhicules et montures",
+      "name": "Freinage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-045",
+      "family": "Véhicules et montures",
+      "name": "Survol fictif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-046",
+      "family": "Véhicules et montures",
+      "name": "Monture terrestre",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-047",
+      "family": "Véhicules et montures",
+      "name": "Monture volante",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-048",
+      "family": "Véhicules et montures",
+      "name": "Monture aquatique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-049",
+      "family": "Véhicules et montures",
+      "name": "Embarquement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-050",
+      "family": "Véhicules et montures",
+      "name": "Transport de charge",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-051",
+      "family": "Océans et fluides",
+      "name": "Flottabilité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-052",
+      "family": "Océans et fluides",
+      "name": "Courant",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-053",
+      "family": "Océans et fluides",
+      "name": "Vagues",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-054",
+      "family": "Océans et fluides",
+      "name": "Immersion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-055",
+      "family": "Océans et fluides",
+      "name": "Traînée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-056",
+      "family": "Océans et fluides",
+      "name": "Pression abstraite",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-057",
+      "family": "Océans et fluides",
+      "name": "Écume",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-058",
+      "family": "Océans et fluides",
+      "name": "Caustiques",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-059",
+      "family": "Océans et fluides",
+      "name": "Surface eau-sol",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-060",
+      "family": "Océans et fluides",
+      "name": "Fluide local candidat",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-061",
+      "family": "Vaisseaux",
+      "name": "Amarrage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-062",
+      "family": "Vaisseaux",
+      "name": "Sas",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-063",
+      "family": "Vaisseaux",
+      "name": "Pressurisation abstraite",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-064",
+      "family": "Vaisseaux",
+      "name": "Dépressurisation fictive",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-065",
+      "family": "Vaisseaux",
+      "name": "Compartiments",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-066",
+      "family": "Vaisseaux",
+      "name": "Objets flottants",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-067",
+      "family": "Vaisseaux",
+      "name": "EVA",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-068",
+      "family": "Vaisseaux",
+      "name": "Propulsion fictive",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-069",
+      "family": "Vaisseaux",
+      "name": "Atterrissage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-070",
+      "family": "Vaisseaux",
+      "name": "Arrimage cargo",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-071",
+      "family": "Destruction et environnement",
+      "name": "Fracture préfabriquée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-072",
+      "family": "Destruction et environnement",
+      "name": "Débris bornés",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-073",
+      "family": "Destruction et environnement",
+      "name": "Dégâts structurels",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-074",
+      "family": "Destruction et environnement",
+      "name": "Support modulaire",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-075",
+      "family": "Destruction et environnement",
+      "name": "Effondrement scénarisé",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-076",
+      "family": "Destruction et environnement",
+      "name": "Terrain delta",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-077",
+      "family": "Destruction et environnement",
+      "name": "Vent",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-078",
+      "family": "Destruction et environnement",
+      "name": "Neige",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-079",
+      "family": "Destruction et environnement",
+      "name": "Réaction végétale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PHYS-CAND-080",
+      "family": "Destruction et environnement",
+      "name": "Persistance des dégâts",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "units and reference frames",
+        "bounded simulation cost",
+        "collision and persistence tests",
+        "V27 regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    }
+  ],
+  "status": "NOT_RUN",
+  "targets": {
+    "fixedStepHz": 60,
+    "maxSubsteps": 4,
+    "secondaryPhysicsHz": [
+      15,
+      30
+    ],
+    "notes": "Provisional; no measured performance"
+  }
+}
