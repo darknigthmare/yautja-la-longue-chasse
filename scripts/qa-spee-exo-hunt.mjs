@@ -16,7 +16,7 @@ const {outputFiles}=await build({entryPoints:['tests/browser/spee-exo-hunt.fixtu
   jsx:'automatic',minifySyntax:true,minifyWhitespace:true,target:'es2022',define:{'process.env.NODE_ENV':'"production"'}});
 const js=outputFiles.find(f=>f.path.endsWith('.js')).contents,css=outputFiles.find(f=>f.path.endsWith('.css')).contents;
 const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/app.css"><style>body{margin:0;background:#020911}</style><div id="game"></div><script src="/app.js"></script>';
-const types={'.json':'application/json','.jpg':'image/jpeg','.png':'image/png'};
+const types={'.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
 const server=createServer(async (req,res)=>{
   const path=new URL(req.url,'http://x').pathname;
   const send=(type,body)=>{res.writeHead(200,{'Content-Type':type});res.end(body);};
@@ -24,7 +24,7 @@ const server=createServer(async (req,res)=>{
   if(path==='/app.js')return send('text/javascript;charset=utf-8',js);
   if(path==='/app.css')return send('text/css;charset=utf-8',css);
   try{
-    if(!path.startsWith('/game/spee/')||path.includes('..'))throw 0;
+    if(!/^\/game\/(spee|the-pit\/campaign-rivals)\//.test(path)||path.includes('..'))throw 0;
     send(types[extname(path)]??'application/octet-stream',await readFile(join('public',path)));
   }catch{res.writeHead(404);res.end();}
 });
@@ -262,6 +262,32 @@ async function reserveHunt(id,name,views){
   const log=await page.evaluate(()=>JSON.parse(localStorage.getItem('yautja-spee-reserve-v1')));assert.equal(log.hunts.length,1);assert.deepEqual([log.hunts[0].captured,log.hunts[0].escaped,log.hunts[0].lost],[1,2,false]);
   await page.getByRole('button',{name:'Revenir à la salle'}).click();await wait('[data-spee="hangar"]');await pause(900);
   await g.shot(n+'f-salle-'+id);const honour=v=>v?JSON.parse(v).honor:0;assert.equal(honour(await purse()),honour(before));await g.context.close();
+}
+/** Down to the arena by the other door: the road of names, the council, a whole evening won with the blade, then the training ring. */
+async function arenaNight(){
+  const g=await open('arene'),{page,key,pause}=g;page.setDefaultTimeout(120000);
+  const wait=s=>page.locator(s).first().waitFor({state:'attached'}),stand=(at,look,rest=1800)=>page.evaluate(([a,l])=>window.speeReserve.stand(a[0],a[1],l),[at,look]).then(()=>pause(rest));
+  const honour=()=>page.evaluate(()=>{const v=localStorage.getItem('spee.exo.hunt');return v?JSON.parse(v).honor:0;}),before=await honour();
+  await page.evaluate(s=>window.speeAboard(s),{x:19.4,z:129.8,yaw:-2.52});await page.evaluate(()=>window.speeMount());
+  await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1200);
+  await page.getByText('Descendre à la Fosse').first().waitFor();await key('e');await wait('[data-arena="ground"]');await pause(3000);await g.shot('250-route-des-noms');
+  await stand([-70,-4],[0,0]);await g.shot('251-devant-la-porte');await stand([-37,0],[-30.5,0]);await wait('[data-arena-hears]');await g.shot('252-pierre-du-conseil');
+  await key('e');await wait('[data-arena="council"]');await pause(1500);await g.shot('253-conseil');await page.locator('[data-arena-tab="train"]').click();await pause(400);await g.shot('254-lecons');
+  await page.locator('[data-arena-tab="career"]').click();await page.locator('[data-arena-begin]').click();await wait('[data-arena="enter"]');await pause(1100);await g.shot('255-entree');
+  await wait('[data-arena="gesture"]');await pause(500);await g.shot('256-geste');await wait('[data-arena="fight"]');await pause(300);
+  await page.evaluate(()=>{const b=window.speeArena.bout;b.trap={spot:1,from:b.tick};});await pause(700);await g.shot('257-grille-chaude');
+  for(let i=0;i<400;i++){
+    const s=await page.evaluate(()=>{const p=document.querySelector('[data-arena]'),f=p?.querySelector('[data-foe]');return{phase:p?.dataset.arena,mode:f?.dataset.mode,d:Number(f?.dataset.distance),turn:Number(f?.dataset.turn)};});
+    if(i===14){await g.shot('258-duel');await page.evaluate(()=>{const f=window.speeArena.bout.foes[0];f.hp=Math.min(f.hp,34);});}
+    if(s.phase==='won'){await g.shot('259-gradins-debout');break;}if(s.phase!=='fight')throw Error('Combat perdu : '+JSON.stringify(s));
+    await page.evaluate(()=>{const {x,z}=window.speeFoe(),{stand}=window.speeReserve,n=Math.hypot(x,z)||1,far=2.2;stand(x-x/n*far,z-z/n*far,[x,z]);});
+    if(['tell','strike'].includes(s.mode))await key(' ');else await key('f');await pause(180);
+  }
+  await wait('[data-arena="won"][role="dialog"]');await pause(800);await g.shot('260-victoire');
+  const log=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.arena')));assert.equal(log.won,1);assert.equal(await honour(),before);
+  await page.getByRole('button',{name:'Revenir au conseil'}).click();await wait('[data-event="rang-1-relais"]:enabled');await page.getByRole('button',{name:'Rester sur le sable'}).first().click();
+  await stand([-5,12],[4,-14]);await g.shot('261-cercle-et-cube');await stand([0,6],[0,-28]);await g.shot('262-tribune');await stand([-62,64],[0,0]);await g.shot('263-lune');await stand([9,103],[0,91]);await g.shot('264-entrainement');await stand([3,95],[0,91]);await wait('[data-arena-hears]');
+  await key('e');await wait('[data-arena="council"]');await page.locator('[data-arena-leave]').click();await wait('[data-spee="hangar"]');await pause(900);await g.shot('265-retour');await g.context.close();
 }
 async function clanRooms(names){
   const visit=async (name,at,shots)=>{
@@ -808,6 +834,7 @@ const scenes={
     await g.context.close();
   },
   async salles(){await clanRooms(['porte','salle']);},
+  async arene(){await arenaNight();},
   async reserve(){await reserveHunt('vharuun','Vharuun',[['220-racines',[-392,112],[-250,20]],['221-cercle',[380,300],[448,318]],['222-balise',[580,-150],[612,-178]],['223-gue',[60,150],[110,60]]]);},
   async reserveavar(){await reserveHunt('avar-kesh','Avar’Kesh',[['225-couronnes',[-172,-228],[-60,-160]],['226-charnier',[190,215],[240,250]],['227-balise-avar',[525,-10],[560,-28]]]);},
   async reservekhar(){await reserveHunt('khar-duun','Khar-Duun',[['228-monolithe',[-110,250],[-30,150]],['229-carriere',[420,-140],[480,-200]],['230-balise-khar',[570,410],[604,432]]]);},
@@ -862,6 +889,53 @@ const scenes={
     for(const name of ['271-arme-levee','272-lames','273-regard-penche','274-rire','275-salut','276-guet']){await key('0');await pause(80);if(name.startsWith('271')){await key('o');await pause(700);}
       await key('9');await flag('[data-hunt-posture]');await pause(name.startsWith('272')?1150:1500);await g.shot(name);await key('9');await pause(700);}
     await key('m');await pause(2600);assert.equal((await g.hud()).huntBare,undefined);
+    await g.context.close();
+  },
+  /** The locks of three hunters: hanging, in a turn, in a run, at the stop, under the veil and in heat vision. */
+  async tresses(){
+    for(const [n,hunter] of ['jungle','plains','father'].entries()){
+      const g=await open('tresses-'+hunter),{page,key,pause}=g;page.setDefaultTimeout(90000);
+      await page.evaluate(h=>localStorage.setItem('spee.exo.hunter',JSON.stringify({version:1,hunter:h})),hunter);
+      await g.start({...home,third:true,animals:[],hunt:{kits:2}});await pause(1200);const shot=name=>g.shot(`${300+n}-${hunter}-${name}`);await shot('repos');await g.turn(1.57);await pause(1200);
+      await page.keyboard.down('w');await page.keyboard.down('Shift');await pause(900);await shot('course');await g.turn(2.2);await pause(130);await shot('virage');await page.keyboard.up('Shift');await page.keyboard.up('w');await pause(90);await shot('arret');await pause(1500);
+      if(!n){await key('c');await pause(560);await shot('voile-gagne');await pause(900);await shot('voile');await key('c');await pause(1500);await key('t');await pause(700);await shot('thermique');}
+      await g.context.close();
+    }
+  },
+  /** Up a tree, then from limb to limb along the red road, and off it. */
+  async predkour(){
+    const g=await open('predkour'),{page,key,pause}=g;page.setDefaultTimeout(90000);
+    await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME??'swamp',sun:.55,cover:.3},third:true,animals:[],hunt:{kits:2}});await pause(1500);
+    // A tree that others follow: the one with the most neighbours within a bound.
+    const goal=await page.evaluate(()=>{
+      const all=window.speeLimbs??[],d=document.querySelector('[data-exo-lat]').dataset,R=6.0e6,k=Math.PI/180,xy=p=>[(p.lon-d.exoLon)*k*R*Math.cos(d.exoLat*k),(p.lat-d.exoLat)*k*R],far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+      return {count:all.length,best:all.map(l=>({root:l.rim?l:l.root,rim:l.rim,n:all.filter(m=>m!==l&&far(xy(m),xy(l))<20&&far(xy(m),xy(l))>3).length,d:far(xy(l),[0,0])})).sort((a,b)=>(b.n>1)-(a.n>1)||a.d-b.d)[0]};
+    });
+    report.canopy=goal;assert.ok(goal.best,'aucun arbre');
+    for(let i=0;i<120&&!await page.locator('[data-exo-tree]').count();i++){
+      const e=await page.evaluate(()=>{const d=document.querySelector('[data-exo-lat]').dataset;return {lat:+d.exoLat,lon:+d.exoLon,heading:+d.exoHeading};});
+      const a=Math.atan2((goal.best.root.lon-e.lon)*Math.cos(e.lat*Math.PI/180),goal.best.root.lat-e.lat)-e.heading;await g.turn(Math.atan2(Math.sin(a),Math.cos(a)));
+      await page.keyboard.down('w');await pause(200);await page.keyboard.up('w');await pause(80);
+    }
+    await page.locator('[data-exo-tree]').waitFor();await g.shot('290-arbre-signale');
+    await key('n');await pause(700);await g.shot('291-grimpe-a');await pause(500);await g.shot('291-grimpe-b');
+    const on=k=>page.waitForFunction(k=>document.querySelector('[data-exo-limb]')?.dataset.exoLimb===k,k,{timeout:60000,polling:16});
+    await on('stand');await pause(700);await g.shot('292-perche');
+    // Look round until a road opens.
+    const long=async()=>+await page.locator('[data-exo-limb=stand]').getAttribute('data-exo-road');let most=0,way=0;
+    for(let i=0;i<12;i++){const n=await long();if(n>most){most=n;way=i;}await g.turn(Math.PI/6);await pause(130);}
+    for(let i=0;i<way;i++){await g.turn(Math.PI/6);await pause(130);}report.canopy.road=most;
+    await pause(300);await g.shot('293-route-rouge');
+    // Counted in the page: a whole run can pass during one picture.
+    await page.evaluate(()=>{let was;window.speeHops=0;const look=()=>{const l=document.querySelector('[data-exo-leap]'),at=l?.dataset.exoLimb;if(at==='hop'&&was!=='hop')window.speeHops++;was=at;requestAnimationFrame(look);};look();});
+    await page.keyboard.down('w');
+    for(let n=0;n<4;n++){if(n&&await page.locator('[data-exo-limb=stand][data-exo-road="0"]').count())break;await page.waitForFunction(()=>document.querySelector('[data-exo-limb]')?.dataset.exoLimb==='hop',null,{timeout:4000,polling:16}).catch(()=>{});await pause(330);await g.shot('294-course-'+n);await on('stand').catch(()=>{});}
+    await page.keyboard.up('w');await on('stand');await pause(600);report.canopy.hops=await page.evaluate(()=>window.speeHops);assert.ok(report.canopy.hops>=Math.min(2,most),'bonds : '+report.canopy.hops);await g.shot('295-arrivee');
+    await key('n');await pause(380);await g.shot('296-quitte-la-branche');await pause(400);
+    // A leap straight up comes back to its limb: then down the trunk, or a leap back off the edge of a cap.
+    const settled=await page.waitForFunction(()=>{const l=document.querySelector('[data-exo-leap]');return !l?'ground':l.dataset.exoLimb==='stand'&&'stand';},null,{polling:16}).then(h=>h.jsonValue());report.canopy.off=settled;
+    if(settled==='stand'){await page.keyboard.down('s');await page.waitForFunction(()=>document.querySelector('[data-exo-leap]')?.dataset.exoLimb!=='stand',null,{polling:16});await pause(350);await g.shot('297-redescend');await page.keyboard.up('s');}
+    await page.waitForFunction(()=>!document.querySelector('[data-exo-leap]'),null,{timeout:30000});await pause(500);await g.shot('298-au-sol');
     await g.context.close();
   },
   /** Wounds on the hide, then each way of closing them, seen from the front. */

@@ -1,5 +1,6 @@
 import data from './data/exoReserve.json' with {type: 'json'};
 import {riverBed} from './exoRelief';
+import type {StarNode} from './starCatalog';
 
 /** The reserves of the clans, as open countries laid on real planets: relief, water, trails and works are one
  * height field, so that every rule of the planets (walk, climb, leap, weather, beasts, mounts) holds there too.
@@ -7,7 +8,8 @@ import {riverBed} from './exoRelief';
 export const RESERVE_ID = data.system.id;
 export const reserveData = data;
 type XZ = [x: number, z: number];
-export type ReserveWorkKind = 'wall' | 'arch' | 'gantry' | 'shelf' | 'deck' | 'palisade' | 'trunk' | 'stone' | 'idol' | 'fallen' | 'relay' | 'beacon' | 'slab' | 'fin' | 'cargo' | 'ice' | 'wreck' | 'vent' | 'drill' | 'bones' | 'nest';
+export type ReserveWorkKind = 'wall' | 'arch' | 'gantry' | 'shelf' | 'deck' | 'palisade' | 'trunk' | 'stone' | 'idol' | 'fallen' | 'relay' | 'beacon' | 'slab' | 'fin' | 'cargo' | 'ice' | 'wreck' | 'vent' | 'drill' | 'bones' | 'nest'
+  | 'tier' | 'rampart' | 'tribune' | 'blade' | 'stele' | 'tilt' | 'kerb';
 /** Along a path the third number is the height over the ground. */
 export type ReserveWork = {kind: ReserveWorkKind; at?: XZ; path?: number[][]; ring?: number[]; from?: number; to?: number; r?: number; w?: number; d?: number; h?: number; turn?: number};
 type Stroke = {path?: number[][]; at?: number[]; r?: number[]; w?: number; h: number; soft: number};
@@ -22,6 +24,8 @@ export type ReserveWorld = {
   grove: {kind: 'trunk' | 'fin' | 'ice'; count: number; r: number[]; h: number[]; clear: number}; plants: {kind: string; near: string; count: number}[];
 };
 export const RESERVES = data.worlds as unknown as readonly ReserveWorld[];
+/** The arena of the clans: the same kind of open country, where nobody is hunted. `council`: where bouts are called. */
+export const ARENA = data.arena as unknown as ReserveWorld & {council: XZ; moon: {id: string; name: string; radius: number; axis: number; summary: string; accent: string}};
 export const reserveById = (id: string) => RESERVES.find(w => w.id === id);
 
 const clamp = (v: number, a = 0, b = 1) => v < a ? a : v > b ? b : v, smooth = (t: number) => t * t * (3 - 2 * t);
@@ -37,8 +41,8 @@ const far2 = (s: Seg, x: number, z: number) => { const u = x - s.x, v = z - s.z,
 type Solid = {x: number; z: number; c: number; s: number; w: number; d: number; h: number; low: number; round: boolean; lean: number};
 
 /** Height profile of each round thing: how far its side leans in, and how wide its foot is. */
-const LEAN: Partial<Record<ReserveWorkKind, number>> = {trunk: .5, stone: .5, idol: .5, fin: .8, ice: .6, relay: 1, beacon: .4, bones: 1.2, nest: .5, fallen: .7};
-const FLAT = new Set<ReserveWorkKind>(['gantry', 'deck', 'arch', 'shelf']);
+const LEAN: Partial<Record<ReserveWorkKind, number>> = {trunk: .5, stone: .5, idol: .5, fin: .8, ice: .6, relay: 1, beacon: .4, bones: 1.2, nest: .5, fallen: .7, blade: 1.6, stele: .35, tilt: 1.4, kerb: .3};
+const FLAT = new Set<ReserveWorkKind>(['gantry', 'deck', 'arch', 'shelf', 'tier', 'rampart']);
 const WIDE: Partial<Record<ReserveWorkKind, number>> = {palisade: .9};
 /** The points of a long work, rings included: x, z, height over the ground. */
 export function workPath(w: ReserveWork): number[][] {
@@ -51,7 +55,7 @@ export function workPath(w: ReserveWork): number[][] {
 export const workWidth = (w: ReserveWork) => w.w ?? WIDE[w.kind] ?? 3;
 function solidOf(w: ReserveWork): Solid {
   const a = (w.turn ?? 0) * Math.PI / 180, box = w.w !== undefined, fallen = w.kind === 'fallen';
-  return {x: w.at![0], z: w.at![1], c: Math.cos(a), s: Math.sin(a), w: box ? w.w! / 2 : fallen ? w.r! * 1.55 : w.r!, d: box ? w.d! / 2 : fallen ? w.r! * .62 : w.r!, h: w.h!, low: fallen ? .3 : w.kind === 'relay' || w.kind === 'bones' ? .45 : 1, round: !box && !fallen, lean: LEAN[w.kind] ?? .4};
+  return {x: w.at![0], z: w.at![1], c: Math.cos(a), s: Math.sin(a), w: box ? w.w! / 2 : fallen ? w.r! * 1.55 : w.r!, d: box ? w.d! / 2 : fallen ? w.r! * .62 : w.r!, h: w.h!, low: fallen ? .3 : w.kind === 'tilt' ? .06 : w.kind === 'relay' || w.kind === 'bones' ? .45 : 1, round: !box && !fallen, lean: LEAN[w.kind] ?? .4};
 }
 
 /** Steady draws, the same in every session. */
@@ -170,7 +174,7 @@ const built = new Map<string, ReserveCountry>();
 /** The country laid on this body, if any. Built once. */
 export function countryOf(body: string): ReserveCountry | null {
   const had = built.get(body); if (had) return had;
-  const w = body.startsWith('reserve-') ? RESERVES.find(r => r.body === body) : undefined; if (!w) return null;
+  const w = body.startsWith('reserve-') ? [...RESERVES, ARENA].find(r => r.body === body) : undefined; if (!w) return null;
   const made = new ReserveCountry(w); built.set(body, made); return made;
 }
 
@@ -178,10 +182,14 @@ export function countryOf(body: string): ReserveCountry | null {
 export function reserveSystem(G: number, AU: number, solarMass: number) {
   const {system: s} = data, sun = {id: s.id + '-star-0', name: s.starName, mass: solarMass * .78, radius: 695700000 * .76, color: 0xffa45f};
   const turn = Math.PI * 2, massOf = (r: number) => 4 * Math.PI * r ** 3 / 3 * 3760;
-  const bodies = RESERVES.map((w, i) => {
+  const bodies: StarNode[] = [...RESERVES, ARENA].map((w, i) => {
     const axis = AU * (.5 + .22 * i), mass = massOf(w.radius);
-    return Object.freeze({id: w.body, name: w.name, kind: 'planet' as const, biome: w.biome as string, accent: w.accent, summary: w.summary, signal: 'Balise du clan', hazard: 'Proies armées', environment: 'Réserve de chasse', temperatureK: w.temperatureK,
+    return Object.freeze({id: w.body, name: w.name, kind: 'planet' as const, biome: w.biome as string, accent: w.accent, summary: w.summary, signal: 'Balise du clan', hazard: w === ARENA ? 'Duels à la lame' : 'Proies armées', environment: w === ARENA ? 'Arène des clans' : 'Réserve de chasse', temperatureK: w.temperatureK,
       parentId: null, radius: w.radius, mass, axis, period: turn * Math.sqrt(axis ** 3 / (G * (sun.mass + mass))), phase: turn * (.13 + .27 * i), inclination: .02 * i, eccentricity: .01, tilt: .12 + .05 * i, spin: w.spin});
   });
+  // So near that it fills the sky of the arena.
+  const {moon} = ARENA, mass = massOf(moon.radius);
+  bodies.push(Object.freeze({id: moon.id, name: moon.name, kind: 'moon' as const, biome: 'desert', accent: moon.accent, summary: moon.summary, signal: 'Aucun', hazard: 'Sol instable', environment: 'Lune sans air', temperatureK: 214,
+    parentId: ARENA.body, radius: moon.radius, mass, axis: moon.axis, period: turn * Math.sqrt(moon.axis ** 3 / (G * (massOf(ARENA.radius) + mass))), phase: .2, inclination: .06, eccentricity: .01, tilt: .05, spin: 160000}));
   return Object.freeze({id: s.id, name: s.name, starName: s.starName, starClass: s.starClass, summary: s.summary, sector: s.sector, accent: s.accent, bodies: Object.freeze(bodies), suns: Object.freeze([Object.freeze(sun)]), entry: bodies[0].id, pilots: Object.freeze([])});
 }

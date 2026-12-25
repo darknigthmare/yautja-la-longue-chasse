@@ -19,7 +19,8 @@ const K = runInThisContext(outputFiles[0].text + '\nkinTest', {filename: 'spee-y
 
 const JOINTS = ['planet-neck', 'planet-visor', 'shoulder-1', 'shoulder1', 'elbow-1', 'elbow1'];
 // Budgets of a body with its gear, without weapons.
-const MOST_TRIANGLES = 190_000, MOST_CALLS = 40, FEWEST_TRIANGLES = 60_000;
+// The fine body is only drawn within nine metres; the lighter ones carry the crowds.
+const MOST_TRIANGLES = 280_000, MOST_FAR = [120_000, 70_000], MOST_CALLS = 40, FEWEST_TRIANGLES = 60_000;
 function weigh(group) {
   let triangles = 0, calls = 0;
   const go = (o, seen) => {
@@ -50,6 +51,9 @@ test('every body stands on the joints the views move, within its budget', () => 
     assert.ok(triangles > FEWEST_TRIANGLES && triangles < MOST_TRIANGLES, look.id + ' ' + triangles);
     assert.ok(calls <= MOST_CALLS, look.id + ' ' + calls);
     finite(g);
+    const live = g.userData.live;
+    K.BODY_DETAIL.forEach(({from}, i) => { K.focus(live, from + 1); const far = weigh(g).triangles; assert.ok(far < MOST_FAR[i] && far > 8_000, `${look.id} ${from} m ${far}`); });
+    K.focus(live, 2); assert.equal(weigh(g).triangles, triangles, look.id);
   }
 });
 

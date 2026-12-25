@@ -30,6 +30,7 @@ import {exoWorldOf} from './exoHuntSession';
 import {SpaceHud,GroundTools,GroundScale,ImageryCredit,ImageryPanel} from './SpaceHud';
 import {clanPlace} from './clanDeck';
 import {SiegeHud} from './SiegeHud';
+import {ArenaCouncil,ArenaResultPanel} from './ArenaHud';
 import {ReserveCouncil,ReserveReportPanel} from './ReserveHud';
 import {FieldKitPanel} from './FieldKitPanel';
 import {helm} from './space';
@@ -170,10 +171,11 @@ function Pad({game,flight,leap,space}:{game:Expedition;flight:boolean;leap?:stri
 function Hud({f,game}:View) {
   if(f.siege)return <SiegeHud s={f.siege} act={c=>game.warCall(c)} pad={<Pad game={game} flight={false}/>}/>;
   if(f.bench)return <BenchPanel bench={f.bench} call={a=>game.benchCall(a)} show={game.benchShow}/>;
+  if(f.pit)return f.pit.result?<ArenaResultPanel result={f.pit.result} call={c=>game.arenaCall(c)}/>:<ArenaCouncil call={c=>game.arenaCall(c)} register={f.pit.register} warning={f.pit.warning}/>;
   if(f.hall)return f.hall.report?<ReserveReportPanel report={f.hall.report} call={c=>game.reserveCall(c)}/>:<ReserveCouncil call={c=>game.reserveCall(c)} register={f.hall.register} warning={f.hall.warning} refusal={f.hall.refusal}/>;
   const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
   if(p==='space'&&f.s.space?.interior)return <StationInteriorHud log={f.s.space} onAction={a=>game.station(a)} pad={<Pad game={game} flight={false}/>}/>;
-  if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} rites={f.rites} reserve={f.reserve} event={f.event} wrath={f.wrath} climate={f.climate} mission={f.mission} errand={{act:()=>game.errand(),close:game.leaveMemory}} call={f.call} ruins={f.ruins} stela={()=>game.stela()} gear={f.gear} camp={f.camp} wild={f.wild} mount={f.mount} hound={f.hound} banned={f.banned} defy={game.defy} fires={game} harvest={()=>game.harvest()} consult={()=>game.consult()} hunt={f.hunt} wrist={f.wrist} gauntlet={game.gauntlet} hunter={a=>game.hunter(a)} hold={down=>game.inputs.hold('KeyE',down)} pull={(key,down)=>game.inputs.hold(key,down)} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot} leap={f.hunt?'KeyN':'Space'}/>} leap={f.leap}/>;
+  if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} rites={f.rites} reserve={f.reserve} arena={f.arena} council={game.askArena} event={f.event} wrath={f.wrath} climate={f.climate} mission={f.mission} errand={{act:()=>game.errand(),close:game.leaveMemory}} call={f.call} ruins={f.ruins} stela={()=>game.stela()} gear={f.gear} camp={f.camp} wild={f.wild} mount={f.mount} hound={f.hound} banned={f.banned} defy={game.defy} fires={game} harvest={()=>game.harvest()} consult={()=>game.consult()} hunt={f.hunt} wrist={f.wrist} gauntlet={game.gauntlet} hunter={a=>game.hunter(a)} hold={down=>game.inputs.hold('KeyE',down)} pull={(key,down)=>game.inputs.hold(key,down)} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot} leap={f.hunt?'KeyN':'Space'}/>} leap={f.leap}/>;
   if(p==='space')return <SpaceHud f={f} game={game} pad={<Pad game={game} flight space={!f.s.space?.berth&&!f.duel?.fight}/>}/>;
   if(f.crossing) return <Transit game={game} f={f}/>;
   const crossing=!!f.bridge&&foot;

@@ -1,0 +1,2437 @@
+{
+  "schemaVersion": 1,
+  "count": 100,
+  "scope": "80 environmental profiles, 10 ecological events, 10 consequence events; candidates not confirmed gaps",
+  "tasks": [
+    {
+      "id": "PROD-CLIMATE-001",
+      "name": "Bruine",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Bruine, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-002",
+      "name": "Pluie légère",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pluie légère, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-003",
+      "name": "Pluie torrentielle",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pluie torrentielle, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-004",
+      "name": "Mousson",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mousson, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-005",
+      "name": "Grêle",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Grêle, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-006",
+      "name": "Neige légère",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Neige légère, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-007",
+      "name": "Neige abondante",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Neige abondante, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-008",
+      "name": "Pluie verglaçante",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pluie verglaçante, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-009",
+      "name": "Pluie minérale fictive",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pluie minérale fictive, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-010",
+      "name": "Précipitation corrosive fictive",
+      "family": "Précipitations",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Précipitation corrosive fictive, famille Précipitations, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-011",
+      "name": "Brise",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Brise, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-012",
+      "name": "Rafales",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Rafales, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-013",
+      "name": "Tempête de sable",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tempête de sable, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-014",
+      "name": "Tempête de poussière",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tempête de poussière, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-015",
+      "name": "Blizzard",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Blizzard, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-016",
+      "name": "Cyclone",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Cyclone, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-017",
+      "name": "Tornade",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tornade, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-018",
+      "name": "Orage électrique",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Orage électrique, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-019",
+      "name": "Tempête de cendres",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tempête de cendres, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-020",
+      "name": "Tempête ionique fictive",
+      "family": "Vent et tempêtes",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tempête ionique fictive, famille Vent et tempêtes, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-021",
+      "name": "Brume matinale",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Brume matinale, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-022",
+      "name": "Brouillard dense",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Brouillard dense, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-023",
+      "name": "Brouillard côtier",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Brouillard côtier, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-024",
+      "name": "Nuages bas",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Nuages bas, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-025",
+      "name": "Couverture nuageuse",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Couverture nuageuse, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-026",
+      "name": "Nuages volumétriques orageux",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Nuages volumétriques orageux, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-027",
+      "name": "Mirage thermique",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mirage thermique, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-028",
+      "name": "Voile de particules",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Voile de particules, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-029",
+      "name": "Brume bioluminescente fictive",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Brume bioluminescente fictive, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-030",
+      "name": "Inversion thermique",
+      "family": "Atmosphère et visibilité",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Inversion thermique, famille Atmosphère et visibilité, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-031",
+      "name": "Canicule",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Canicule, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-032",
+      "name": "Vague de froid",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vague de froid, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-033",
+      "name": "Gel nocturne",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Gel nocturne, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-034",
+      "name": "Dégel",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Dégel, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-035",
+      "name": "Choc thermique fictif",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Choc thermique fictif, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-036",
+      "name": "Nuit polaire",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Nuit polaire, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-037",
+      "name": "Jour polaire",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Jour polaire, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-038",
+      "name": "Cycle thermique désertique",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Cycle thermique désertique, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-039",
+      "name": "Front chaud",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Front chaud, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-040",
+      "name": "Front froid",
+      "family": "Température",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Front froid, famille Température, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-041",
+      "name": "Crue",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Crue, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-042",
+      "name": "Inondation",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Inondation, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-043",
+      "name": "Marée haute",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Marée haute, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-044",
+      "name": "Marée basse",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Marée basse, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-045",
+      "name": "Houle",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Houle, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-046",
+      "name": "Courant violent",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Courant violent, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-047",
+      "name": "Tsunami",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Tsunami, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-048",
+      "name": "Fonte glaciaire",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Fonte glaciaire, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-049",
+      "name": "Sécheresse",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Sécheresse, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-050",
+      "name": "Remontée abyssale",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-002"
+      ],
+      "prompt": "Produire Remontée abyssale, famille Hydrologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.   Hydrologie et flottabilité, FFT candidate à mesurer, pas de promesse de simulation physique exacte. ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-051",
+      "name": "Séisme",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Séisme, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-052",
+      "name": "Réplique sismique",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Réplique sismique, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-053",
+      "name": "Éruption volcanique",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Éruption volcanique, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-054",
+      "name": "Coulée de lave",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Coulée de lave, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-055",
+      "name": "Retombée de cendres",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Retombée de cendres, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-056",
+      "name": "Glissement de terrain",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Glissement de terrain, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-057",
+      "name": "Avalanche",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Avalanche, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-058",
+      "name": "Effondrement cavernicole",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Effondrement cavernicole, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-059",
+      "name": "Geyser",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Geyser, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-060",
+      "name": "Émission géothermale",
+      "family": "Géologie",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Émission géothermale, famille Géologie, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-061",
+      "name": "Pluie de météores",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pluie de météores, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-062",
+      "name": "Impact météoritique fictif",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Impact météoritique fictif, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-063",
+      "name": "Aurore",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Aurore, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-064",
+      "name": "Tempête solaire",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tempête solaire, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-065",
+      "name": "Éclipse solaire",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Éclipse solaire, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-066",
+      "name": "Éclipse lunaire",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Éclipse lunaire, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-067",
+      "name": "Transit planétaire",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Transit planétaire, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-068",
+      "name": "Passage cométaire",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Passage cométaire, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-069",
+      "name": "Variation de rayonnement",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Variation de rayonnement, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-070",
+      "name": "Perturbation magnétique",
+      "family": "Espace et rayonnement",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Perturbation magnétique, famille Espace et rayonnement, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-071",
+      "name": "Vortex de géante gazeuse",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vortex de géante gazeuse, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-072",
+      "name": "Jet atmosphérique",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Jet atmosphérique, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-073",
+      "name": "Nuages multicouches",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Nuages multicouches, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-074",
+      "name": "Condensation exotique fictive",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Condensation exotique fictive, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-075",
+      "name": "Tempête électrostatique fictive",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tempête électrostatique fictive, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-076",
+      "name": "Précipitation cryogénique fictive",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Précipitation cryogénique fictive, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-077",
+      "name": "Brume sous-glaciaire",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Brume sous-glaciaire, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-078",
+      "name": "Vent de terminateur",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vent de terminateur, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-079",
+      "name": "Front de pression",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Front de pression, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-080",
+      "name": "Courant ascendant géant",
+      "family": "Atmosphères extraterrestres",
+      "kind": "ENVIRONMENTAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Courant ascendant géant, famille Atmosphères extraterrestres, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.    ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-081",
+      "name": "Floraison",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Floraison, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-082",
+      "name": "Dispersion de spores",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Dispersion de spores, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-083",
+      "name": "Migration animale",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Migration animale, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-084",
+      "name": "Chute des feuilles",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Chute des feuilles, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-085",
+      "name": "Fructification",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Fructification, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-086",
+      "name": "Pollinisation",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Pollinisation, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-087",
+      "name": "Prolifération algale",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Prolifération algale, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-088",
+      "name": "Dormance végétale",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Dormance végétale, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-089",
+      "name": "Reprise de croissance",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Reprise de croissance, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-090",
+      "name": "Déplacement de troupeaux",
+      "family": "Écologie saisonnière",
+      "kind": "ECOLOGICAL_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Déplacement de troupeaux, famille Écologie saisonnière, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses. Événement écologique distinct de la météo, dépendant des espèces et saisons.   ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-091",
+      "name": "Fermeture de spatioport",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Fermeture de spatioport, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-092",
+      "name": "Interruption de transit",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Interruption de transit, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-093",
+      "name": "Panne climatique de colonie",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Panne climatique de colonie, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-094",
+      "name": "Alerte de réserve",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Alerte de réserve, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-095",
+      "name": "Évacuation côtière",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Évacuation côtière, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-096",
+      "name": "Isolement de refuge",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Isolement de refuge, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-097",
+      "name": "Perturbation agricole",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Perturbation agricole, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-098",
+      "name": "Dérive de plateforme",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Dérive de plateforme, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-099",
+      "name": "Interruption de collecte",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Interruption de collecte, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-CLIMATE-100",
+      "name": "Retour à la normale",
+      "family": "Crises et réactions",
+      "kind": "CONSEQUENCE_EVENT",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "CLIMATE-001",
+        "CLIMATE-002",
+        "CLIMATE-003",
+        "CLIMATE-004",
+        "EVENT-001",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Retour à la normale, famille Crises et réactions, profil candidat. Auditer les huit climats historiques et code actuel, événements, météo, océans, biomask et Base. Définir conditions compatibles, intensité, durée, zone, préavis, transitions, effets gameplay, VFX/SFX, repli accessibilité et réduction des flashs/secousses.  Conséquence dérivée d'un événement parent, pas un climat indépendant.  ClimateProfileId/EventId/WorldId/CellId, seed/version, horloge persistante, simulation agrégée, budgets CPU/GPU/mémoire, culling et streaming, feature flag, tests et rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et compatibilité environnementale",
+        "déclenchement déterministe et transitions",
+        "effets gameplay et accessibilité",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    }
+  ]
+}

@@ -1,38 +1,14 @@
 import * as T from 'three';
 import {COAT, Morph, RIG, bump, type V} from './exoMorph';
+import {arenaWork} from './arenaBodies';
+import {bank, colour, fold, layered, mix, type Ground, type ReserveHues} from './exoStone';
 import {reserveRoll, workWidth, type ReserveWork} from './exoReserve';
 
 /** Bodies of the reserves, in metres. What is walked on fills exactly the solid of `exoReserve.ts`;
  * roots, crests, nets and icicles only dress it. References: the props of the 2D reserve (see SPEE_RESERVE doc). */
-const c = (hex: string) => new T.Color(hex), mix = (a: string, b: string, k: number) => c(a).lerp(c(b), k);
-const fold = (x: number) => 1 - 2 * Math.abs(Math.sin(x));
-export type ReserveHues = {rock: string; live: string; soil: string; glow: string; biome: string};
-type Ground = (x: number, z: number) => number;
-type P3 = [x: number, y: number, z: number];
-
-/** A solid bank along a line: walls of roots, sandstone benches, shelves of ice. `sharp`: how square its section is. */
-function bank(m: Morph, path: number[][], half: number, ground: Ground, sharp: number, o: {paint: (t: number, a: number) => T.Color; coat: number; relief?: (t: number, a: number) => number; under?: number; glow?: number}) {
-  const pts: V[] = [], rows: [number, number, number][] = [], lengths = path.slice(1).map((q, i) => Math.hypot(q[0] - path[i][0], q[1] - path[i][1])), total = lengths.reduce((a, b) => a + b, 0), under = o.under ?? 1.6;
-  let run = 0;
-  path.forEach((p, i) => {
-    const n = i < lengths.length ? 5 : 1;
-    for (let k = 0; k < n; k++) {
-      const t = k / n, q = path[i + 1] ?? p, x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t, h = p[2] + (q[2] - p[2]) * t, g = ground(x, z);
-      pts.push([x, g + (h - under) / 2, z]); rows.push([(run + t * (lengths[i] ?? 0)) / total, half, (h + under) / 2]);
-    }
-    run += lengths[i] ?? 0;
-  });
-  const square = (a: number) => (Math.abs(Math.sin(a)) ** sharp + Math.abs(Math.cos(a)) ** sharp) ** (-1 / sharp);
-  m.tube(pts, rows, {sides: 34, steps: Math.min(90, Math.max(14, Math.round(total * 1.5))), up: [0, 1, 0], paint: o.paint, coat: o.coat, glow: o.glow,
-    shape: (t, a) => square(a) * (1 + (o.relief?.(t, a) ?? 0) * (Math.cos(a) > .82 ? .12 : 1)), hollow: (_, a) => .42 + .58 * Math.max(0, .5 + .5 * Math.cos(a)) ** .6});
-  return {total, at(s: number, side: number, high: number): P3 {
-    const f = Math.min(.999, Math.max(0, s)) * total; let i = 0, u = f; while (i < lengths.length - 1 && u > lengths[i]) u -= lengths[i++];
-    const p = path[i], q = path[i + 1], t = u / lengths[i], dx = (q[0] - p[0]) / lengths[i], dz = (q[1] - p[1]) / lengths[i], x = p[0] + (q[0] - p[0]) * t - dz * side * half, z = p[1] + (q[1] - p[1]) * t + dx * side * half;
-    return [x, ground(x, z) + (p[2] + (q[2] - p[2]) * t) * high, z];
-  }};
-}
+export type {ReserveHues};
+const c = colour;
 const barky = (dark: string, light: string, moss: string, share: number) => (t: number, a: number) => mix(dark, light, .5 + .5 * Math.sin(t * 37 + a * 5)).lerp(c(moss), share * Math.max(0, Math.cos(a)) * (.55 + .45 * Math.sin(t * 23 + a * 3)));
-const layered = (rock: string, light: string) => (t: number, a: number) => mix(rock, light, .42 + .32 * Math.sin(a * 7 + t * 3) + .18 * Math.sin(t * 29)).multiplyScalar(.86 + .2 * Math.cos(a));
 
 /** Strangler roots: a solid wall of trunks grown together, with loops at its feet. */
 function rootWall(m: Morph, w: ReserveWork, path: number[][], ground: Ground, h: ReserveHues, roll: () => number) {
@@ -110,6 +86,7 @@ function sharpRock(m: Morph, r: number, h: number, glass: boolean, hue: ReserveH
 export function reserveBody(w: ReserveWork, path: number[][], ground: Ground, h: ReserveHues, detail: number, seed: number): T.BufferGeometry {
   const m = new Morph(detail), roll = reserveRoll(seed), r = w.r ?? 1, tall = w.h ?? 3, half = workWidth(w) / 2;
   const grey = barky('#4a4c49', '#8d8f86', h.live, h.biome === 'jungle' ? .4 : .15), rust = steel('#5b3a26', '#8a6a4a'), wood = barky('#3a2a1c', '#7b5c3b', '#43502c', .3);
+  if (arenaWork(m, w, path, ground, h, roll, seed)) return m.done();
   switch (w.kind) {
     case 'wall': rootWall(m, w, path, ground, h, roll); break;
     case 'arch': {

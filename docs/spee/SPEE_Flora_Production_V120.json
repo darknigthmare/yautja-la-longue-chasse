@@ -1,0 +1,2017 @@
+{
+  "schemaVersion": 1,
+  "count": 100,
+  "scope": "Original fictional flora and analogues; origin labels provisional; no runtime",
+  "tasks": [
+    {
+      "id": "FLORA-ORIG-001",
+      "name": "Korrath",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "tronc cannelé",
+      "use": "branches porteuses",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Korrath, tronc cannelé, famille Arbres grimpables, usage branches porteuses. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-002",
+      "name": "Velthar",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "arbre à contreforts",
+      "use": "ancrages bas",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Velthar, arbre à contreforts, famille Arbres grimpables, usage ancrages bas. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-003",
+      "name": "Myrdal",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "ramure étagée",
+      "use": "passage canopée",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Myrdal, ramure étagée, famille Arbres grimpables, usage passage canopée. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-004",
+      "name": "Tavorel",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "écorce rugueuse",
+      "use": "escalade",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Tavorel, écorce rugueuse, famille Arbres grimpables, usage escalade. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-005",
+      "name": "Elyvar",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "branches arquées",
+      "use": "pont naturel",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Elyvar, branches arquées, famille Arbres grimpables, usage pont naturel. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-006",
+      "name": "Ruvath",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "tronc multiple",
+      "use": "abri",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Ruvath, tronc multiple, famille Arbres grimpables, usage abri. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-007",
+      "name": "Sarnel",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "couronne large",
+      "use": "perchoir",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Sarnel, couronne large, famille Arbres grimpables, usage perchoir. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-008",
+      "name": "Dromsil",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "racines aériennes",
+      "use": "passage vertical",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Dromsil, racines aériennes, famille Arbres grimpables, usage passage vertical. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-009",
+      "name": "Veshar",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "arbre creux",
+      "use": "refuge",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Veshar, arbre creux, famille Arbres grimpables, usage refuge. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-010",
+      "name": "Kaalven",
+      "family": "Arbres grimpables",
+      "originLabelCandidate": "Kor-Venn",
+      "morphotype": "ramure horizontale",
+      "use": "observation",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Kaalven, ramure horizontale, famille Arbres grimpables, usage observation. Origine candidate Kor-Venn, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance. Vérifier ancrages Predkour et branches porteuses selon gabarit; pas de collision décorative présentée comme grimpable.    Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-011",
+      "name": "Myralon",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "arbre colonne",
+      "use": "canopée haute",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Myralon, arbre colonne, famille Forêts géantes, usage canopée haute. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-012",
+      "name": "Orravel",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "tronc spiralé",
+      "use": "repère",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Orravel, tronc spiralé, famille Forêts géantes, usage repère. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-013",
+      "name": "Thalor",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "arbre à arches",
+      "use": "corridor",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Thalor, arbre à arches, famille Forêts géantes, usage corridor. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-014",
+      "name": "Aervan",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "couronne flottante de graines",
+      "use": "dispersion",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Aervan, couronne flottante de graines, famille Forêts géantes, usage dispersion. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-015",
+      "name": "Nyrdal",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "arbre à feuilles larges",
+      "use": "ombre",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Nyrdal, arbre à feuilles larges, famille Forêts géantes, usage ombre. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-016",
+      "name": "Vorrasil",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "tronc massif",
+      "use": "habitat",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Vorrasil, tronc massif, famille Forêts géantes, usage habitat. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-017",
+      "name": "Ekravan",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "racines en réseau",
+      "use": "stabilisation",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Ekravan, racines en réseau, famille Forêts géantes, usage stabilisation. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-018",
+      "name": "Saelorn",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "arbre translucide",
+      "use": "lumière",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Saelorn, arbre translucide, famille Forêts géantes, usage lumière. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-019",
+      "name": "Khevral",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "ramure en éventail",
+      "use": "nidification",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Khevral, ramure en éventail, famille Forêts géantes, usage nidification. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-020",
+      "name": "Urdavel",
+      "family": "Forêts géantes",
+      "originLabelCandidate": "Myr-Sylva",
+      "morphotype": "écorce isolante",
+      "use": "abri froid",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Urdavel, écorce isolante, famille Forêts géantes, usage abri froid. Origine candidate Myr-Sylva, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-021",
+      "name": "Nysscap",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "chapeau lumineux",
+      "use": "repère",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Nysscap, chapeau lumineux, famille Champignons et analogues, usage repère. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-022",
+      "name": "Myrveil",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "voile mycélien",
+      "use": "décor",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Myrveil, voile mycélien, famille Champignons et analogues, usage décor. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-023",
+      "name": "Saelcup",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "coupe translucide",
+      "use": "collecte fictive",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Saelcup, coupe translucide, famille Champignons et analogues, usage collecte fictive. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-024",
+      "name": "Nexmoss",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "tapis fongique",
+      "use": "substrat",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Nexmoss, tapis fongique, famille Champignons et analogues, usage substrat. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-025",
+      "name": "Osscap",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "colonne fongique",
+      "use": "abri",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Osscap, colonne fongique, famille Champignons et analogues, usage abri. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-026",
+      "name": "Vhalspore",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "champignon cavernicole",
+      "use": "signal visuel",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Vhalspore, champignon cavernicole, famille Champignons et analogues, usage signal visuel. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-027",
+      "name": "Ekracap",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "amas minéral",
+      "use": "découverte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Ekracap, amas minéral, famille Champignons et analogues, usage découverte. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-028",
+      "name": "Torgmold",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "croûte fongique",
+      "use": "décomposition",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Torgmold, croûte fongique, famille Champignons et analogues, usage décomposition. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-029",
+      "name": "Syrveil",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "champignon froid",
+      "use": "écologie",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Syrveil, champignon froid, famille Champignons et analogues, usage écologie. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-030",
+      "name": "Kalmyr",
+      "family": "Champignons et analogues",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "champignon cuivré",
+      "use": "culture",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Kalmyr, champignon cuivré, famille Champignons et analogues, usage culture. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-031",
+      "name": "Yssmaw",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "rosette articulée",
+      "use": "danger local",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Yssmaw, rosette articulée, famille Carnivores fictifs, usage danger local. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-032",
+      "name": "Veshcup",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "urne végétale",
+      "use": "observation",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Veshcup, urne végétale, famille Carnivores fictifs, usage observation. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-033",
+      "name": "Korrvine",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "liane réactive",
+      "use": "obstacle",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Korrvine, liane réactive, famille Carnivores fictifs, usage obstacle. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-034",
+      "name": "Nexjaw",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "feuilles articulées",
+      "use": "animation",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Nexjaw, feuilles articulées, famille Carnivores fictifs, usage animation. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-035",
+      "name": "Myrtrap",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "fleur à clapets",
+      "use": "écologie",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Myrtrap, fleur à clapets, famille Carnivores fictifs, usage écologie. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-036",
+      "name": "Threxleaf",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "feuille collante fictive",
+      "use": "terrain",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Threxleaf, feuille collante fictive, famille Carnivores fictifs, usage terrain. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-037",
+      "name": "Orymaw",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "rosette amphibie",
+      "use": "marais",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Orymaw, rosette amphibie, famille Carnivores fictifs, usage marais. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-038",
+      "name": "Saeltrap",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "fleur lumineuse",
+      "use": "signal",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Saeltrap, fleur lumineuse, famille Carnivores fictifs, usage signal. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-039",
+      "name": "Drevthorn",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "buisson épineux",
+      "use": "obstacle",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Drevthorn, buisson épineux, famille Carnivores fictifs, usage obstacle. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-040",
+      "name": "Kaalcup",
+      "family": "Carnivores fictifs",
+      "originLabelCandidate": "Yss-Marek",
+      "morphotype": "urne désertique",
+      "use": "observation",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Kaalcup, urne désertique, famille Carnivores fictifs, usage observation. Origine candidate Yss-Marek, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-041",
+      "name": "Elasève",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "feuille souple",
+      "use": "ressource médicomp fictive",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Elasève, feuille souple, famille Médicinales fictives, usage ressource médicomp fictive. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-042",
+      "name": "Serafleur",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "fleur lilas",
+      "use": "ressource",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Serafleur, fleur lilas, famille Médicinales fictives, usage ressource. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-043",
+      "name": "Orygel",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "algue gélatineuse",
+      "use": "ressource",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Orygel, algue gélatineuse, famille Médicinales fictives, usage ressource. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-044",
+      "name": "Kalsève",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "succulente cuivrée",
+      "use": "ressource",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Kalsève, succulente cuivrée, famille Médicinales fictives, usage ressource. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-045",
+      "name": "Nyssleaf",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "feuille lumineuse",
+      "use": "ressource",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Nyssleaf, feuille lumineuse, famille Médicinales fictives, usage ressource. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-046",
+      "name": "Tavherb",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "herbe froide",
+      "use": "ressource",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Tavherb, herbe froide, famille Médicinales fictives, usage ressource. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-047",
+      "name": "Myrbloom",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "fleur forestière",
+      "use": "ressource",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Myrbloom, fleur forestière, famille Médicinales fictives, usage ressource. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-048",
+      "name": "Vhalroot",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "racine humide",
+      "use": "ressource",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Vhalroot, racine humide, famille Médicinales fictives, usage ressource. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-049",
+      "name": "Syrbud",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "bourgeon glacé",
+      "use": "ressource",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Syrbud, bourgeon glacé, famille Médicinales fictives, usage ressource. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-050",
+      "name": "Ruvapetal",
+      "family": "Médicinales fictives",
+      "originLabelCandidate": "Ela-Syl",
+      "morphotype": "pétale épais",
+      "use": "ressource",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Ruvapetal, pétale épais, famille Médicinales fictives, usage ressource. Origine candidate Ela-Syl, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.  Ressource médicomp purement fictive, aucune efficacité médicale réelle.   Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-051",
+      "name": "Kalgrain",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "céréale fictive",
+      "use": "récolte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Kalgrain, céréale fictive, famille Agriculture, usage récolte. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-052",
+      "name": "Elafruit",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "fruit arboricole",
+      "use": "récolte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Elafruit, fruit arboricole, famille Agriculture, usage récolte. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-053",
+      "name": "Seraberry",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "baie lilas",
+      "use": "récolte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Seraberry, baie lilas, famille Agriculture, usage récolte. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-054",
+      "name": "Orykelp",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "algue cultivée",
+      "use": "récolte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Orykelp, algue cultivée, famille Agriculture, usage récolte. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-055",
+      "name": "Nyssbean",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "gousse nocturne",
+      "use": "récolte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Nyssbean, gousse nocturne, famille Agriculture, usage récolte. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-056",
+      "name": "Dromroot",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "tubercule",
+      "use": "récolte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Dromroot, tubercule, famille Agriculture, usage récolte. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-057",
+      "name": "Tavfiber",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "plante fibreuse",
+      "use": "artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Tavfiber, plante fibreuse, famille Agriculture, usage artisanat. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-058",
+      "name": "Myrgrain",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "grain mycélien fictif",
+      "use": "récolte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Myrgrain, grain mycélien fictif, famille Agriculture, usage récolte. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-059",
+      "name": "Khevfruit",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "fruit amphibie",
+      "use": "récolte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Khevfruit, fruit amphibie, famille Agriculture, usage récolte. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-060",
+      "name": "Sarnseed",
+      "family": "Agriculture",
+      "originLabelCandidate": "Kal-Aure",
+      "morphotype": "oléagineux fictif",
+      "use": "récolte",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004",
+          "INDUSTRY-001"
+        ],
+        "prompt": "Produire Sarnseed, oléagineux fictif, famille Agriculture, usage récolte. Origine candidate Kal-Aure, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.   Parcelle, lot, cycle, stock et récolte atomique.  Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-061",
+      "name": "Qelkelp",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "algue ruban",
+      "use": "habitat",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Qelkelp, algue ruban, famille Aquatiques, usage habitat. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-062",
+      "name": "Orynfan",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "éventail marin",
+      "use": "abri",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Orynfan, éventail marin, famille Aquatiques, usage abri. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-063",
+      "name": "Vhalfrond",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "fronde abyssale",
+      "use": "repère",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Vhalfrond, fronde abyssale, famille Aquatiques, usage repère. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-064",
+      "name": "Ivrakelp",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "algue sous glace",
+      "use": "écologie",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Ivrakelp, algue sous glace, famille Aquatiques, usage écologie. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-065",
+      "name": "Nyssreef",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "colonie photosensible fictive",
+      "use": "habitat",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Nyssreef, colonie photosensible fictive, famille Aquatiques, usage habitat. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-066",
+      "name": "Uresedge",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "herbe estuarienne",
+      "use": "stabilisation",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Uresedge, herbe estuarienne, famille Aquatiques, usage stabilisation. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-067",
+      "name": "Phaefan",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "plante lagunaire",
+      "use": "abri",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Phaefan, plante lagunaire, famille Aquatiques, usage abri. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-068",
+      "name": "Qelgrass",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "herbier",
+      "use": "habitat",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Qelgrass, herbier, famille Aquatiques, usage habitat. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-069",
+      "name": "Mhorvine",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "liane immergée",
+      "use": "obstacle",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Mhorvine, liane immergée, famille Aquatiques, usage obstacle. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-070",
+      "name": "Saelalga",
+      "family": "Aquatiques",
+      "originLabelCandidate": "Qel-Reef",
+      "morphotype": "algue lumineuse",
+      "use": "repère",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Saelalga, algue lumineuse, famille Aquatiques, usage repère. Origine candidate Qel-Reef, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.    Flottabilité et mouvement aquatique selon profil. Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-071",
+      "name": "Ignicact",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "succulente thermique",
+      "use": "abri",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Ignicact, succulente thermique, famille Déserts et extrêmes, usage abri. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-072",
+      "name": "Torbrush",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "buisson salin",
+      "use": "stabilisation",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Torbrush, buisson salin, famille Déserts et extrêmes, usage stabilisation. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-073",
+      "name": "Mekthorn",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "épine désertique",
+      "use": "obstacle",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Mekthorn, épine désertique, famille Déserts et extrêmes, usage obstacle. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-074",
+      "name": "Syrlichen",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "lichen froid",
+      "use": "écologie",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Syrlichen, lichen froid, famille Déserts et extrêmes, usage écologie. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-075",
+      "name": "Kaalspine",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "plante à côtes",
+      "use": "repère",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Kaalspine, plante à côtes, famille Déserts et extrêmes, usage repère. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-076",
+      "name": "Arkhmoss",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "tapis compact",
+      "use": "substrat",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Arkhmoss, tapis compact, famille Déserts et extrêmes, usage substrat. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-077",
+      "name": "Drevfern",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "fougère thermophile",
+      "use": "écologie",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Drevfern, fougère thermophile, famille Déserts et extrêmes, usage écologie. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-078",
+      "name": "Hessgrass",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "herbe souple",
+      "use": "vent",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Hessgrass, herbe souple, famille Déserts et extrêmes, usage vent. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-079",
+      "name": "Aurfloat",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "organisme flottant fictif",
+      "use": "observation",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Aurfloat, organisme flottant fictif, famille Déserts et extrêmes, usage observation. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-080",
+      "name": "Veshroot",
+      "family": "Déserts et extrêmes",
+      "originLabelCandidate": "Drev-Ignis",
+      "morphotype": "racine cavernicole",
+      "use": "substrat",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Veshroot, racine cavernicole, famille Déserts et extrêmes, usage substrat. Origine candidate Drev-Ignis, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-081",
+      "name": "Nysslantern",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "fleur lanterne",
+      "use": "repère",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Nysslantern, fleur lanterne, famille Bioluminescentes, usage repère. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-082",
+      "name": "Saelstar",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "fleur étoilée",
+      "use": "signal",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Saelstar, fleur étoilée, famille Bioluminescentes, usage signal. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-083",
+      "name": "Nexglow",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "herbe lumineuse",
+      "use": "décor",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Nexglow, herbe lumineuse, famille Bioluminescentes, usage décor. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-084",
+      "name": "Myrpulse",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "fronde pulsante",
+      "use": "signal",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Myrpulse, fronde pulsante, famille Bioluminescentes, usage signal. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-085",
+      "name": "Elylight",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "arbre lumineux",
+      "use": "canopée",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Elylight, arbre lumineux, famille Bioluminescentes, usage canopée. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-086",
+      "name": "Oryglow",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "plante amphibie",
+      "use": "repère",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Oryglow, plante amphibie, famille Bioluminescentes, usage repère. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-087",
+      "name": "Vhalstar",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "algue abyssale",
+      "use": "signal",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Vhalstar, algue abyssale, famille Bioluminescentes, usage signal. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-088",
+      "name": "Kalfire",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "fleur cuivrée",
+      "use": "décor",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Kalfire, fleur cuivrée, famille Bioluminescentes, usage décor. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-089",
+      "name": "Seralux",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "buisson lilas",
+      "use": "décor",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Seralux, buisson lilas, famille Bioluminescentes, usage décor. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-090",
+      "name": "Ruvaglow",
+      "family": "Bioluminescentes",
+      "originLabelCandidate": "Nyss-Lux",
+      "morphotype": "liane lumineuse",
+      "use": "repère",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Ruvaglow, liane lumineuse, famille Bioluminescentes, usage repère. Origine candidate Nyss-Lux, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-091",
+      "name": "Seracrest",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "plante à crête",
+      "use": "jardin",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Seracrest, plante à crête, famille Ornementales et urbaines, usage jardin. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-092",
+      "name": "Elafold",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "feuille pliée",
+      "use": "mobilier végétal",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Elafold, feuille pliée, famille Ornementales et urbaines, usage mobilier végétal. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-093",
+      "name": "Orybloom",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "fleur aquatique",
+      "use": "bassin",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Orybloom, fleur aquatique, famille Ornementales et urbaines, usage bassin. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-094",
+      "name": "Kalspire",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "plante verticale",
+      "use": "jardin",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Kalspire, plante verticale, famille Ornementales et urbaines, usage jardin. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-095",
+      "name": "Nyssorn",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "feuille iridescente",
+      "use": "intérieur",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Nyssorn, feuille iridescente, famille Ornementales et urbaines, usage intérieur. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-096",
+      "name": "Tavbonsai",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "arbre miniature",
+      "use": "résidence",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Tavbonsai, arbre miniature, famille Ornementales et urbaines, usage résidence. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-097",
+      "name": "Myrglass",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "plante translucide",
+      "use": "serre",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Myrglass, plante translucide, famille Ornementales et urbaines, usage serre. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-098",
+      "name": "Dromleaf",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "feuille large",
+      "use": "ombre",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Dromleaf, feuille large, famille Ornementales et urbaines, usage ombre. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-099",
+      "name": "Sarnrose",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "fleur géométrique",
+      "use": "cérémonie",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Sarnrose, fleur géométrique, famille Ornementales et urbaines, usage cérémonie. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    },
+    {
+      "id": "FLORA-ORIG-100",
+      "name": "Veyrfern",
+      "family": "Ornementales et urbaines",
+      "originLabelCandidate": "Sera-Veil",
+      "morphotype": "fougère décorative",
+      "use": "station",
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "WORLD-002",
+          "LIFE-003",
+          "TERRAIN-002",
+          "RENDER-001",
+          "STREAM-004"
+        ],
+        "prompt": "Produire Veyrfern, fougère décorative, famille Ornementales et urbaines, usage station. Origine candidate Sera-Veil, à résoudre dans registre mondes et Base. Auditer flore, arbres et récolte existants; préserver canon 1:1. Définir dimensions, croissance, niche, matériaux, variantes, sprites 2D et modèle 3D selon mode, LOD, instancing, vent, collisions et persistance.     Tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy."
+      }
+    }
+  ]
+}

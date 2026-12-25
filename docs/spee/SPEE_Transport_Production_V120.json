@@ -1,0 +1,849 @@
+{
+  "schemaVersion": 1,
+  "count": 36,
+  "scope": "Original concepts, no runtime, city assignments provisional",
+  "tasks": [
+    {
+      "id": "PROD-VEH-001",
+      "name": "Speeder léger",
+      "family": "Personnel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Speeder léger, famille Personnel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-002",
+      "name": "Moto antigravité",
+      "family": "Personnel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Moto antigravité, famille Personnel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-003",
+      "name": "Speeder biplace",
+      "family": "Personnel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Speeder biplace, famille Personnel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-004",
+      "name": "Tricycle de livraison",
+      "family": "Personnel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Tricycle de livraison, famille Personnel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-005",
+      "name": "Quad de réserve",
+      "family": "Personnel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Quad de réserve, famille Personnel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-006",
+      "name": "Navette personnelle",
+      "family": "Personnel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Navette personnelle, famille Personnel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-007",
+      "name": "Taxi volant",
+      "family": "Collectif",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Taxi volant, famille Collectif, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.  Horaires, arrêts, billets fictifs, accessibilité et reprise après interruption. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-008",
+      "name": "Bus antigravité",
+      "family": "Collectif",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Nhal-Tor",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Bus antigravité, famille Collectif, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.  Horaires, arrêts, billets fictifs, accessibilité et reprise après interruption. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-009",
+      "name": "Train suspendu",
+      "family": "Collectif",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Veyr-Ash",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Train suspendu, famille Collectif, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.  Horaires, arrêts, billets fictifs, accessibilité et reprise après interruption. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-010",
+      "name": "Métro souterrain",
+      "family": "Collectif",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Orun-Kel",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Métro souterrain, famille Collectif, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.  Horaires, arrêts, billets fictifs, accessibilité et reprise après interruption. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-011",
+      "name": "Ascenseur public",
+      "family": "Collectif",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Ssar-Vek",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Ascenseur public, famille Collectif, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.  Horaires, arrêts, billets fictifs, accessibilité et reprise après interruption. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-012",
+      "name": "Navette interquartiers",
+      "family": "Collectif",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Ithrane",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Navette interquartiers, famille Collectif, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.  Horaires, arrêts, billets fictifs, accessibilité et reprise après interruption. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-013",
+      "name": "Cargo urbain",
+      "family": "Industriel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Nhal-Tor",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Cargo urbain, famille Industriel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-014",
+      "name": "Chariot de fret",
+      "family": "Industriel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Nhal-Tor",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Chariot de fret, famille Industriel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-015",
+      "name": "Transporteur minier",
+      "family": "Industriel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Nhal-Tor",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Transporteur minier, famille Industriel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-016",
+      "name": "Grue mobile",
+      "family": "Industriel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Nhal-Tor",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Grue mobile, famille Industriel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-017",
+      "name": "Remorqueur orbital",
+      "family": "Industriel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Nhal-Tor",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Remorqueur orbital, famille Industriel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-018",
+      "name": "Atelier mobile",
+      "family": "Industriel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Nhal-Tor",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Atelier mobile, famille Industriel, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-019",
+      "name": "Scooter subaquatique",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Ithrane",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006",
+        "VEHICLE-003",
+        "OCEAN-001"
+      ],
+      "prompt": "Produire Scooter subaquatique, famille Aquatique, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique. Valider flottabilité, pression et transitions eau/terre si compatibles.  Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-020",
+      "name": "Navette amphibie",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Ithrane",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006",
+        "VEHICLE-003",
+        "OCEAN-001"
+      ],
+      "prompt": "Produire Navette amphibie, famille Aquatique, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique. Valider flottabilité, pression et transitions eau/terre si compatibles.  Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-021",
+      "name": "Ferry côtier",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Ithrane",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006",
+        "VEHICLE-003",
+        "OCEAN-001"
+      ],
+      "prompt": "Produire Ferry côtier, famille Aquatique, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique. Valider flottabilité, pression et transitions eau/terre si compatibles.  Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-022",
+      "name": "Sous-marin scientifique",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Ithrane",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006",
+        "VEHICLE-003",
+        "OCEAN-001"
+      ],
+      "prompt": "Produire Sous-marin scientifique, famille Aquatique, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique. Valider flottabilité, pression et transitions eau/terre si compatibles.  Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-023",
+      "name": "Cargo immergé",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Ithrane",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006",
+        "VEHICLE-003",
+        "OCEAN-001"
+      ],
+      "prompt": "Produire Cargo immergé, famille Aquatique, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique. Valider flottabilité, pression et transitions eau/terre si compatibles.  Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-024",
+      "name": "Capsule de secours",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Ithrane",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006",
+        "VEHICLE-003",
+        "OCEAN-001"
+      ],
+      "prompt": "Produire Capsule de secours, famille Aquatique, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique. Valider flottabilité, pression et transitions eau/terre si compatibles.  Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-025",
+      "name": "Ambulance volante",
+      "family": "Services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Ambulance volante, famille Services, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-026",
+      "name": "Patrouilleur urbain",
+      "family": "Services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Patrouilleur urbain, famille Services, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-027",
+      "name": "Véhicule de maintenance",
+      "family": "Services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Véhicule de maintenance, famille Services, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-028",
+      "name": "Navette de sauvetage",
+      "family": "Services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Navette de sauvetage, famille Services, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-029",
+      "name": "Transport de montures",
+      "family": "Services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Transport de montures, famille Services, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-030",
+      "name": "Véhicule de cartographie",
+      "family": "Services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Véhicule de cartographie, famille Services, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-031",
+      "name": "Speeder de chasse",
+      "family": "Yautja original",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Speeder de chasse, famille Yautja original, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-032",
+      "name": "Moto de reconnaissance",
+      "family": "Yautja original",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Moto de reconnaissance, famille Yautja original, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-033",
+      "name": "Transport de trophées",
+      "family": "Yautja original",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Transport de trophées, famille Yautja original, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-034",
+      "name": "Navette de chenil",
+      "family": "Yautja original",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Navette de chenil, famille Yautja original, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-035",
+      "name": "Explorateur amphibie",
+      "family": "Yautja original",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006",
+        "VEHICLE-003",
+        "OCEAN-001"
+      ],
+      "prompt": "Produire Explorateur amphibie, famille Yautja original, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-VEH-036",
+      "name": "Plateforme de récupération",
+      "family": "Yautja original",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "proposedCity": "Khar'Vess",
+      "dependencies": [
+        "VEHICLE-001",
+        "FLEET-001",
+        "CITY-003",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Plateforme de récupération, famille Yautja original, concept original non canon. Auditer véhicules et transports existants, Yautja_Base/Alien_Base; ne pas remplacer véhicules officiels. Définir dimensions, masse, capacité, propulsion fictive, locomotion, cockpit ou poste de conduite si applicable, accès multi-gabarit, portes, sièges, cargo, animations, PBR, audio, collisions, LOD et streaming. Identité VehicleInstanceId, propriétaire, occupants, état et stationnement persistants; réservations de trafic et embarquement atomique.   Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et compatibilité",
+        "conduite ou transport selon mode",
+        "embarquement sans duplication",
+        "collision et transitions",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    }
+  ]
+}

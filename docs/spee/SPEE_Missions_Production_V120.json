@@ -1,0 +1,2267 @@
+{
+  "schemaVersion": 1,
+  "count": 100,
+  "scope": "Original scenario candidates; franchise elements require provenance; not confirmed gaps",
+  "tasks": [
+    {
+      "id": "PROD-MISSION-001",
+      "name": "Piste des cimes",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Piste des cimes, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-002",
+      "name": "Migration du colosse",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Migration du colosse, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-003",
+      "name": "Défi du canyon",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Défi du canyon, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-004",
+      "name": "Chasse nocturne",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Chasse nocturne, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-005",
+      "name": "Empreintes sous la neige",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Empreintes sous la neige, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-006",
+      "name": "Le prédateur rival",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Le prédateur rival, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-007",
+      "name": "La réserve silencieuse",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original La réserve silencieuse, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-008",
+      "name": "Traque amphibie",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Traque amphibie, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-009",
+      "name": "Épreuve du jeune chasseur",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Épreuve du jeune chasseur, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-010",
+      "name": "Retour sans trophée",
+      "family": "Chasse",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Retour sans trophée, famille Chasse. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-011",
+      "name": "Cartographie des arches",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Cartographie des arches, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-012",
+      "name": "Sous la banquise",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Sous la banquise, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-013",
+      "name": "Forêt lumineuse",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Forêt lumineuse, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-014",
+      "name": "Lune sans air",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Lune sans air, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-015",
+      "name": "Océan sans rive",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Océan sans rive, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-016",
+      "name": "Monde errant",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Monde errant, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-017",
+      "name": "Anneaux perdus",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Anneaux perdus, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-018",
+      "name": "Caverne oubliée",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Caverne oubliée, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-019",
+      "name": "Nuages de la géante",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Nuages de la géante, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-020",
+      "name": "Atlas des frontières",
+      "family": "Exploration",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Atlas des frontières, famille Exploration. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-021",
+      "name": "Mandat contesté",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Mandat contesté, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-022",
+      "name": "Cargo disparu",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Cargo disparu, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-023",
+      "name": "Le témoin du marché",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Le témoin du marché, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-024",
+      "name": "Contrat annulé",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Contrat annulé, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-025",
+      "name": "Identité usurpée",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Identité usurpée, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-026",
+      "name": "Dette de transit",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Dette de transit, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-027",
+      "name": "Retour volontaire",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Retour volontaire, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-028",
+      "name": "Le rival du Sillage",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Le rival du Sillage, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-029",
+      "name": "Preuve contradictoire",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Preuve contradictoire, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-030",
+      "name": "Remise à la juridiction",
+      "family": "Primes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Remise à la juridiction, famille Primes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.  Mandat, preuve, identité, juridiction, remise et reçu unique; honneur distinct.  RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-031",
+      "name": "Balise en panne",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Balise en panne, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-032",
+      "name": "Navette immobilisée",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Navette immobilisée, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-033",
+      "name": "Monture blessée",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Monture blessée, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-034",
+      "name": "Refuge isolé",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Refuge isolé, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-035",
+      "name": "Équipage en détresse",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Équipage en détresse, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-036",
+      "name": "Clinique sans énergie",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Clinique sans énergie, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-037",
+      "name": "Ascenseur bloqué",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Ascenseur bloqué, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-038",
+      "name": "Colonie sous tempête",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Colonie sous tempête, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-039",
+      "name": "Évacuation du quai",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Évacuation du quai, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-040",
+      "name": "Retrouvailles",
+      "family": "Secours",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Retrouvailles, famille Secours. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-041",
+      "name": "Conseil des anciens",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Conseil des anciens, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-042",
+      "name": "Alliance fragile",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Alliance fragile, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-043",
+      "name": "Défi de succession",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Défi de succession, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-044",
+      "name": "Frontière contestée",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Frontière contestée, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-045",
+      "name": "Épreuve de la pyramide",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Épreuve de la pyramide, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-046",
+      "name": "Le rival Bad Blood",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Le rival Bad Blood, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-047",
+      "name": "Mandat des Enforcers",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Mandat des Enforcers, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-048",
+      "name": "Retour du clan",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Retour du clan, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-049",
+      "name": "Héritage perdu",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Héritage perdu, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-050",
+      "name": "Trêve des chasseurs",
+      "family": "Clans",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "FACTION-001",
+        "RITUAL-002"
+      ],
+      "prompt": "Produire le scénario original Trêve des chasseurs, famille Clans. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-051",
+      "name": "Signal de quarantaine",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Signal de quarantaine, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-052",
+      "name": "Station silencieuse",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Station silencieuse, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-053",
+      "name": "Ruines contaminées",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Ruines contaminées, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-054",
+      "name": "Colonie en alerte",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Colonie en alerte, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-055",
+      "name": "Essaim souterrain",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Essaim souterrain, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-056",
+      "name": "Cargo en quarantaine",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Cargo en quarantaine, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-057",
+      "name": "Survivants du laboratoire",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Survivants du laboratoire, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-058",
+      "name": "Réserve compromise",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Réserve compromise, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-059",
+      "name": "Ruche inconnue",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Ruche inconnue, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-060",
+      "name": "Dernier sas",
+      "family": "Xenomorphes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Dernier sas, famille Xenomorphes. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-061",
+      "name": "Archive pétrifiée",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Archive pétrifiée, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-062",
+      "name": "Signal ancien",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Signal ancien, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-063",
+      "name": "Observatoire abandonné",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Observatoire abandonné, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-064",
+      "name": "Porte monumentale",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Porte monumentale, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-065",
+      "name": "Fragment de carte",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Fragment de carte, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-066",
+      "name": "Vaisseau dormant",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Vaisseau dormant, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-067",
+      "name": "Chambre des symboles",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Chambre des symboles, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-068",
+      "name": "Ruines sous glace",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Ruines sous glace, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-069",
+      "name": "Mémoire fragmentaire",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Mémoire fragmentaire, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-070",
+      "name": "Site protégé",
+      "family": "Engineers",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002",
+        "LIFE-005",
+        "DISCOVERY-003"
+      ],
+      "prompt": "Produire le scénario original Site protégé, famille Engineers. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences. Vérifier chaque élément officiel Alien/Predator dans Alien_Base/Yautja_Base; scénario original distinct du canon.   RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-071",
+      "name": "Cargo sans équipage",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Cargo sans équipage, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-072",
+      "name": "Balise du remorqueur",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Balise du remorqueur, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-073",
+      "name": "Journal de bord",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Journal de bord, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-074",
+      "name": "Soute scellée",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Soute scellée, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-075",
+      "name": "Épave sous-marine",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Épave sous-marine, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-076",
+      "name": "Chantier abandonné",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Chantier abandonné, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-077",
+      "name": "Navette perdue",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Navette perdue, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-078",
+      "name": "Flotte fantôme",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Flotte fantôme, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-079",
+      "name": "Récupération autorisée",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Récupération autorisée, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-080",
+      "name": "Le dernier reçu",
+      "family": "Épaves",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Le dernier reçu, famille Épaves. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-081",
+      "name": "Écho orbital",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Écho orbital, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-082",
+      "name": "Route instable",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Route instable, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-083",
+      "name": "Lumière sans étoile",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Lumière sans étoile, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-084",
+      "name": "Tempête magnétique",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Tempête magnétique, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-085",
+      "name": "Signal répétitif",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Signal répétitif, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-086",
+      "name": "Anneau fragmenté",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Anneau fragmenté, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-087",
+      "name": "Distorsion fictive",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Distorsion fictive, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-088",
+      "name": "Carte contradictoire",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Carte contradictoire, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-089",
+      "name": "Balise intermittente",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Balise intermittente, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-090",
+      "name": "Retour de l'inconnu",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Retour de l'inconnu, famille Anomalies. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.    RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-091",
+      "name": "Festival des ports",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Festival des ports, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-092",
+      "name": "Pénurie de fret",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Pénurie de fret, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-093",
+      "name": "Migration des flottes",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Migration des flottes, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-094",
+      "name": "Accord diplomatique",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Accord diplomatique, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-095",
+      "name": "Crise énergétique",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Crise énergétique, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-096",
+      "name": "Récolte exceptionnelle",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Récolte exceptionnelle, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-097",
+      "name": "Ouverture de route",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Ouverture de route, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-098",
+      "name": "Fermeture de frontière",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Fermeture de frontière, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-099",
+      "name": "Secours interstellaire",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Secours interstellaire, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-MISSION-100",
+      "name": "Assemblée des clans",
+      "family": "Événements galactiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "QUEST-001",
+        "QUEST-002",
+        "QUEST-003",
+        "EVENT-001",
+        "PERSIST-002"
+      ],
+      "prompt": "Produire le scénario original Assemblée des clans, famille Événements galactiques. Auditer quêtes, événements, expéditions et bases existants; ne pas dupliquer les 23 familles d'expéditions ni 161 jalons documentaires. Définir déclencheur, lieu compatible, acteurs persistants, préconditions, objectifs, indices fictifs, alternatives, échec/abandon, récompense et conséquences.   État galactique agrégé et fenêtre temporelle déterministe, reprise hors écran. RunId, EventId, QuestId, ReceiptId, sauvegarde idempotente, streaming et simulation distante. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "préconditions et alternatives",
+        "échec et abandon",
+        "reprise sans duplication",
+        "récompense unique",
+        "tests et mesures documentés"
+      ]
+    }
+  ]
+}

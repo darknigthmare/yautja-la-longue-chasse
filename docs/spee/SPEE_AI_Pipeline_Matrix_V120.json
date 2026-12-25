@@ -1,0 +1,1295 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "tickets": [
+    {
+      "id": "COMBAT-001",
+      "work": "Inventorier arsenal et technologies Base"
+    },
+    {
+      "id": "COMBAT-002",
+      "work": "Comparer #477–479 et règles exoHunt"
+    },
+    {
+      "id": "LIFE-001",
+      "work": "Identités espèces et individus"
+    },
+    {
+      "id": "LIFE-002",
+      "work": "Compagnons et montures"
+    },
+    {
+      "id": "LIFE-003",
+      "work": "Écologie et migrations"
+    },
+    {
+      "id": "LIFE-004",
+      "work": "Civilisations et campements"
+    },
+    {
+      "id": "LIFE-005",
+      "work": "Espèces officielles et originales"
+    },
+    {
+      "id": "QUEST-001",
+      "work": "Machine d'états et RunId"
+    },
+    {
+      "id": "QUEST-002",
+      "work": "Cibles individuelles"
+    },
+    {
+      "id": "QUEST-003",
+      "work": "Contrats et reçus"
+    },
+    {
+      "id": "QUEST-004",
+      "work": "Journal et objectifs"
+    },
+    {
+      "id": "QUEST-005",
+      "work": "Contrats chasse/secours/récupération"
+    },
+    {
+      "id": "RITUAL-001",
+      "work": "Rites et trophées"
+    },
+    {
+      "id": "RITUAL-002",
+      "work": "Code honneur et protections"
+    },
+    {
+      "id": "RITUAL-003",
+      "work": "Initiation et rangs"
+    },
+    {
+      "id": "RITUAL-004",
+      "work": "Exposition et mémoire"
+    },
+    {
+      "id": "FACTION-001",
+      "work": "Identité clans et territoires"
+    },
+    {
+      "id": "FACTION-002",
+      "work": "Réputation et diplomatie"
+    },
+    {
+      "id": "FACTION-003",
+      "work": "Bad Blood, Enforcers et clans"
+    },
+    {
+      "id": "FACTION-004",
+      "work": "Guerres et alliances"
+    },
+    {
+      "id": "EVENT-001",
+      "work": "Événements déterministes"
+    },
+    {
+      "id": "EVENT-002",
+      "work": "Rencontres galactiques"
+    },
+    {
+      "id": "EVENT-003",
+      "work": "Crises et secours"
+    },
+    {
+      "id": "EVENT-004",
+      "work": "Événements saisonniers"
+    },
+    {
+      "id": "COMBAT-003",
+      "work": "Contacts et collisions"
+    },
+    {
+      "id": "COMBAT-004",
+      "work": "Animation et hit reaction"
+    },
+    {
+      "id": "COMBAT-005",
+      "work": "Duels et entraînement"
+    },
+    {
+      "id": "COMBAT-006",
+      "work": "Récompenses et honneur"
+    },
+    {
+      "id": "CITY-001",
+      "work": "inventaire ville actuelle et références Prey 2"
+    },
+    {
+      "id": "CITY-002",
+      "work": "prototype quartier vertical avec trois niveaux connectés"
+    },
+    {
+      "id": "CITY-003",
+      "work": "navigation multi-étages et trafic"
+    },
+    {
+      "id": "CITY-004",
+      "work": "population et agenda persistants"
+    },
+    {
+      "id": "CITY-005",
+      "work": "registre primes et cible individuelle"
+    },
+    {
+      "id": "CITY-006",
+      "work": "enquête, filature, capture et remise"
+    },
+    {
+      "id": "CITY-007",
+      "work": "économie, services et logements"
+    },
+    {
+      "id": "CITY-008",
+      "work": "factions, juridictions et réputation"
+    },
+    {
+      "id": "CITY-009",
+      "work": "audio/éclairage/streaming urbains"
+    },
+    {
+      "id": "CITY-010",
+      "work": "catalogue architecture/espèces/tenues"
+    },
+    {
+      "id": "CITY-011",
+      "work": "prototype vertical complet : arrivée → contrat → enquête → poursuite → remise → retour"
+    },
+    {
+      "id": "CITY-012",
+      "work": "extension villes multi-planètes"
+    }
+  ],
+  "entries": [
+    {
+      "id": "AI-CAND-001",
+      "family": "Perception",
+      "name": "Vision",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-002",
+      "family": "Perception",
+      "name": "Audition",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-003",
+      "family": "Perception",
+      "name": "Odeur fictive",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-004",
+      "family": "Perception",
+      "name": "Signature thermique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-005",
+      "family": "Perception",
+      "name": "Occlusion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-006",
+      "family": "Perception",
+      "name": "Reconnaissance",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-007",
+      "family": "Perception",
+      "name": "Attention",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-008",
+      "family": "Perception",
+      "name": "Incertitude",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-009",
+      "family": "Perception",
+      "name": "Habituation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-010",
+      "family": "Perception",
+      "name": "Mémoire sensorielle",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-011",
+      "family": "Faune",
+      "name": "Recherche nourriture",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-012",
+      "family": "Faune",
+      "name": "Hydratation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-013",
+      "family": "Faune",
+      "name": "Repos",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-014",
+      "family": "Faune",
+      "name": "Migration",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-015",
+      "family": "Faune",
+      "name": "Territorialité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-016",
+      "family": "Faune",
+      "name": "Fuite",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-017",
+      "family": "Faune",
+      "name": "Chasse en meute",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-018",
+      "family": "Faune",
+      "name": "Protection des petits",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-019",
+      "family": "Faune",
+      "name": "Nidification",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-020",
+      "family": "Faune",
+      "name": "Interaction interespèces",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-021",
+      "family": "Yautja",
+      "name": "Honneur",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-022",
+      "family": "Yautja",
+      "name": "Choix de proie",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-023",
+      "family": "Yautja",
+      "name": "Predkour",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-024",
+      "family": "Yautja",
+      "name": "Camouflage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-025",
+      "family": "Yautja",
+      "name": "Observation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-026",
+      "family": "Yautja",
+      "name": "Rivalité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-027",
+      "family": "Yautja",
+      "name": "Rituel",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-028",
+      "family": "Yautja",
+      "name": "Compagnon",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-029",
+      "family": "Yautja",
+      "name": "Retraite",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-030",
+      "family": "Yautja",
+      "name": "Enforcer",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-031",
+      "family": "Xenomorphes",
+      "name": "Exploration",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-032",
+      "family": "Xenomorphes",
+      "name": "Navigation murale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-033",
+      "family": "Xenomorphes",
+      "name": "Navigation plafond",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-034",
+      "family": "Xenomorphes",
+      "name": "Réaction sonore",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-035",
+      "family": "Xenomorphes",
+      "name": "Embuscade fictive",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-036",
+      "family": "Xenomorphes",
+      "name": "Coordination ruche",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-037",
+      "family": "Xenomorphes",
+      "name": "Protection reine",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-038",
+      "family": "Xenomorphes",
+      "name": "Cycle biologique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-039",
+      "family": "Xenomorphes",
+      "name": "Réaction environnementale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-040",
+      "family": "Xenomorphes",
+      "name": "Repli",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-041",
+      "family": "Population civile",
+      "name": "Agenda",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-042",
+      "family": "Population civile",
+      "name": "Travail",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-043",
+      "family": "Population civile",
+      "name": "Commerce",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-044",
+      "family": "Population civile",
+      "name": "Repos",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-045",
+      "family": "Population civile",
+      "name": "Transport",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-046",
+      "family": "Population civile",
+      "name": "Dialogue",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-047",
+      "family": "Population civile",
+      "name": "Alerte",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-048",
+      "family": "Population civile",
+      "name": "Évacuation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-049",
+      "family": "Population civile",
+      "name": "Logement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-050",
+      "family": "Population civile",
+      "name": "Services",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-051",
+      "family": "Relations",
+      "name": "Confiance",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-052",
+      "family": "Relations",
+      "name": "Réputation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-053",
+      "family": "Relations",
+      "name": "Affiliation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-054",
+      "family": "Relations",
+      "name": "Diplomatie",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-055",
+      "family": "Relations",
+      "name": "Mémoire sociale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-056",
+      "family": "Relations",
+      "name": "Dette",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-057",
+      "family": "Relations",
+      "name": "Alliance",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-058",
+      "family": "Relations",
+      "name": "Rivalité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-059",
+      "family": "Relations",
+      "name": "Médiation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-060",
+      "family": "Relations",
+      "name": "Réconciliation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-061",
+      "family": "Simulation",
+      "name": "Promotion agent",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-062",
+      "family": "Simulation",
+      "name": "Démotion agent",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-063",
+      "family": "Simulation",
+      "name": "Population agrégée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-064",
+      "family": "Simulation",
+      "name": "Horloge",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-065",
+      "family": "Simulation",
+      "name": "Réservation navigation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-066",
+      "family": "Simulation",
+      "name": "Congestion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-067",
+      "family": "Simulation",
+      "name": "Événement distant",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-068",
+      "family": "Simulation",
+      "name": "Reprise sauvegarde",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-069",
+      "family": "Simulation",
+      "name": "Budget décision",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-070",
+      "family": "Simulation",
+      "name": "Déterminisme",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-071",
+      "family": "Adaptation",
+      "name": "Observation joueur",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-072",
+      "family": "Adaptation",
+      "name": "Mémoire bornée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-073",
+      "family": "Adaptation",
+      "name": "Variation tactique fictive",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-074",
+      "family": "Adaptation",
+      "name": "Exploration alternative",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-075",
+      "family": "Adaptation",
+      "name": "Réaction à répétition",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-076",
+      "family": "Adaptation",
+      "name": "Adaptation difficulté",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-077",
+      "family": "Adaptation",
+      "name": "Oubli progressif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-078",
+      "family": "Adaptation",
+      "name": "Explication décision",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-079",
+      "family": "Adaptation",
+      "name": "Réinitialisation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "AI-CAND-080",
+      "family": "Adaptation",
+      "name": "Accessibilité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation",
+        "bounded decision cost",
+        "deterministic replay where applicable",
+        "persistent identity",
+        "functional and regression evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    }
+  ],
+  "status": "NOT_RUN",
+  "architecture": {
+    "behaviorTrees": "local execution",
+    "utilityAI": "goal selection",
+    "GOAP": "bounded optional planning",
+    "aggregate": "distant simulation"
+  }
+}

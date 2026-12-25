@@ -30,6 +30,7 @@
 .brief[data-tone=good] {color:#89efdc}
 .leap {position:absolute;left:50%;top:57%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-size:13px;color:#e4f4f1;padding:5px 11px;background:#06161dd9;pointer-events:none;white-space:nowrap}
 .leap:empty {display:none}
+.leap[data-exo-limb] {top:79%}
 .leap i {width:96px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mint) var(--fill),#ffffff3d var(--fill))}
 .leap b {font-weight:600;font-variant-numeric:tabular-nums}
 .leap span {color:#ffc36b}

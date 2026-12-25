@@ -1,0 +1,2567 @@
+{
+  "schemaVersion": 1,
+  "count": 100,
+  "scope": "70 environment profiles, 10 reserve profiles, 20 sites; original candidates not confirmed gaps",
+  "tasks": [
+    {
+      "id": "PROD-BIOME-001",
+      "name": "Jungle primaire",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Jungle primaire, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-002",
+      "name": "Forêt tempérée",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Forêt tempérée, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-003",
+      "name": "Canopée géante",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Canopée géante, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-004",
+      "name": "Forêt bioluminescente",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Forêt bioluminescente, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-005",
+      "name": "Mangrove extraterrestre",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mangrove extraterrestre, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-006",
+      "name": "Forêt pétrifiée",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Forêt pétrifiée, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-007",
+      "name": "Forêt de champignons",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Forêt de champignons, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-008",
+      "name": "Forêt brumeuse",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Forêt brumeuse, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-009",
+      "name": "Bois de haute altitude",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Bois de haute altitude, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-010",
+      "name": "Forêt riveraine",
+      "family": "Forêts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Forêt riveraine, famille Forêts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-011",
+      "name": "Steppe migratoire",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Steppe migratoire, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-012",
+      "name": "Prairie haute",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Prairie haute, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-013",
+      "name": "Savane rocheuse",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Savane rocheuse, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-014",
+      "name": "Dunes mobiles",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Dunes mobiles, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-015",
+      "name": "Désert salin",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Désert salin, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-016",
+      "name": "Désert cristallin",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Désert cristallin, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-017",
+      "name": "Oasis",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Oasis, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-018",
+      "name": "Badlands érodés",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Badlands érodés, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-019",
+      "name": "Plateau aride",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Plateau aride, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-020",
+      "name": "Bassin de poussière",
+      "family": "Plaines et déserts",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Bassin de poussière, famille Plaines et déserts, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-021",
+      "name": "Canyon profond",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Canyon profond, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-022",
+      "name": "Arches naturelles",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Arches naturelles, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-023",
+      "name": "Massif montagneux",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Massif montagneux, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-024",
+      "name": "Falaises verticales",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Falaises verticales, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-025",
+      "name": "Plateau suspendu fictif",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Plateau suspendu fictif, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-026",
+      "name": "Vallée glaciaire",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vallée glaciaire, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-027",
+      "name": "Cirque rocheux",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Cirque rocheux, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-028",
+      "name": "Éboulis",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Éboulis, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-029",
+      "name": "Terrasses naturelles",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Terrasses naturelles, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-030",
+      "name": "Gorge fluviale",
+      "family": "Reliefs",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Gorge fluviale, famille Reliefs, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-031",
+      "name": "Toundra",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Toundra, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-032",
+      "name": "Calotte glaciaire",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Calotte glaciaire, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-033",
+      "name": "Banquise",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Banquise, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-034",
+      "name": "Glacier fracturé",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Glacier fracturé, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-035",
+      "name": "Grotte de glace",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Grotte de glace, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-036",
+      "name": "Champ de lave",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Champ de lave, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-037",
+      "name": "Caldeira",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Caldeira, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-038",
+      "name": "Plaine de cendres",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Plaine de cendres, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-039",
+      "name": "Champ de geysers",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Champ de geysers, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-040",
+      "name": "Vallée géothermale",
+      "family": "Froid et volcanisme",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vallée géothermale, famille Froid et volcanisme, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-041",
+      "name": "Rivière sinueuse",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Rivière sinueuse, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-042",
+      "name": "Delta",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Delta, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-043",
+      "name": "Marais",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Marais, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-044",
+      "name": "Lac profond",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Lac profond, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-045",
+      "name": "Cascade",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Cascade, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-046",
+      "name": "Littoral rocheux",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Littoral rocheux, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-047",
+      "name": "Plage",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Plage, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-048",
+      "name": "Archipel",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Archipel, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-049",
+      "name": "Lagune",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Lagune, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-050",
+      "name": "Estuaire",
+      "family": "Hydrologie",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Estuaire, famille Hydrologie, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-051",
+      "name": "Récif extraterrestre",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Récif extraterrestre, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-052",
+      "name": "Forêt de kelp",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Forêt de kelp, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-053",
+      "name": "Plateau continental",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Plateau continental, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-054",
+      "name": "Talus océanique",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Talus océanique, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-055",
+      "name": "Plaine abyssale",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Plaine abyssale, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-056",
+      "name": "Fosse profonde",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Fosse profonde, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-057",
+      "name": "Cheminées hydrothermales",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Cheminées hydrothermales, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-058",
+      "name": "Océan sous glace",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Océan sous glace, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-059",
+      "name": "Caverne marine",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Caverne marine, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-060",
+      "name": "Mont sous-marin",
+      "family": "Océans",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "OCEAN-004"
+      ],
+      "prompt": "Produire Mont sous-marin, famille Océans, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.  Continuité surface/profondeur, pression et flottabilité; FFT candidate à mesurer.  WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-061",
+      "name": "Galerie ramifiée",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Galerie ramifiée, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-062",
+      "name": "Grotte cristalline",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Grotte cristalline, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-063",
+      "name": "Caverne fongique",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Caverne fongique, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-064",
+      "name": "Réseau karstique",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Réseau karstique, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-065",
+      "name": "Tunnel volcanique",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Tunnel volcanique, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-066",
+      "name": "Puits vertical",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Puits vertical, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-067",
+      "name": "Rivière souterraine",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Rivière souterraine, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-068",
+      "name": "Salle monumentale",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Salle monumentale, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-069",
+      "name": "Labyrinthe de fractures",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Labyrinthe de fractures, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-070",
+      "name": "Cavité à plusieurs niveaux",
+      "family": "Cavernes",
+      "kind": "ENVIRONMENT_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "CAVE-001",
+        "CAVE-002"
+      ],
+      "prompt": "Produire Cavité à plusieurs niveaux, famille Cavernes, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance. Graphe de cavités ramifiées, portails, accès et sortie vérifiés; pas de galerie linéaire présentée comme réseau.   WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-071",
+      "name": "Réserve arboricole",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve arboricole, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-072",
+      "name": "Réserve de colosses",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve de colosses, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-073",
+      "name": "Réserve amphibie",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve amphibie, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-074",
+      "name": "Réserve glaciaire",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve glaciaire, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-075",
+      "name": "Réserve désertique",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve désertique, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-076",
+      "name": "Réserve nocturne",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve nocturne, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-077",
+      "name": "Réserve de canyon",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve de canyon, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-078",
+      "name": "Réserve de migration",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve de migration, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-079",
+      "name": "Réserve cavernicole",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve cavernicole, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-080",
+      "name": "Réserve insulaire",
+      "family": "Réserves de chasse",
+      "kind": "RESERVE_PROFILE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004",
+        "WORLD-001",
+        "LIFE-003"
+      ],
+      "prompt": "Produire Réserve insulaire, famille Réserves de chasse, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.   Distinguer réserve originale et quatre réserves historiques; règles de chasse et honneur. WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-081",
+      "name": "Site fossilifère",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Site fossilifère, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-082",
+      "name": "Ruines enfouies",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Ruines enfouies, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-083",
+      "name": "Observatoire naturel",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Observatoire naturel, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-084",
+      "name": "Cratère ancien",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Cratère ancien, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-085",
+      "name": "Géode monumentale",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Géode monumentale, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-086",
+      "name": "Source thermale",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Source thermale, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-087",
+      "name": "Arbre ancestral",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Arbre ancestral, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-088",
+      "name": "Pont rocheux",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pont rocheux, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-089",
+      "name": "Site de nidification",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Site de nidification, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-090",
+      "name": "Sanctuaire ancien",
+      "family": "Sites naturels et archéologiques",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Sanctuaire ancien, famille Sites naturels et archéologiques, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-091",
+      "name": "Campement de chasse",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Campement de chasse, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-092",
+      "name": "Avant-poste scientifique",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Avant-poste scientifique, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-093",
+      "name": "Colonie abandonnée",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Colonie abandonnée, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-094",
+      "name": "Station de pompage",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Station de pompage, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-095",
+      "name": "Mine planétaire",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mine planétaire, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-096",
+      "name": "Pyramide rituelle originale",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pyramide rituelle originale, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-097",
+      "name": "Épave terrestre",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Épave terrestre, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-098",
+      "name": "Refuge de montagne",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Refuge de montagne, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-099",
+      "name": "Plateforme atmosphérique",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Plateforme atmosphérique, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BIOME-100",
+      "name": "Port amphibie",
+      "family": "Sites construits",
+      "kind": "SITE",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "TERRAIN-003",
+        "TERRAIN-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Port amphibie, famille Sites construits, profil local candidat. Auditer terrain, réserves, grottes, océans, atlas et Base; préserver contenus officiels et existants. Définir contraintes monde/biome, relief, échelle, matériaux, végétation/faune compatibles, accès, collisions, navigation, points d'intérêt, ancrages Predkour si pertinents, seed/version et persistance.    WorldId/BiomeId/SiteId/CellId, LOD sans fissures, HLOD, frustum/occlusion conservatrice, streaming anticipé, textures, audio, simulation hors écran. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et déduplication",
+        "compatibilité monde et génération déterministe",
+        "continuité et accès",
+        "collisions et navigation",
+        "persistance et reprise",
+        "tests et mesures documentés"
+      ]
+    }
+  ]
+}

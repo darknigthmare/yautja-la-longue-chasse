@@ -3,7 +3,7 @@ import {both, type Volume, type XYZ} from './sculpt';
 import type {Forge, Stuff} from './yautjaForge';
 
 /** Every mask of the films, cast in the space of the skull (see yautjaHead). The eyes stand at y .112, the chin at -.05. */
-export type MaskId = 'visor' | 'bronze' | 'disc' | 'grille' | 'grooved' | 'notched' | 'cracked' | 'jawbone' | 'vented' | 'tusked' | 'ram' | 'bone' | 'folded' | 'banded' | 'antlered' | 'horned' | 'kabuto' | 'likeness' | 'breather';
+export type MaskId = 'visor' | 'bronze' | 'disc' | 'grille' | 'grooved' | 'notched' | 'cracked' | 'jawbone' | 'vented' | 'tusked' | 'ram' | 'bone' | 'folded' | 'banded' | 'antlered' | 'horned' | 'kabuto' | 'likeness' | 'breather' | 'crested' | 'browed' | 'ridged' | 'finned' | 'hornhead' | 'goggles';
 const LENS = 1, DARK = 2, LIGHT = 3, SECOND = 4, {sin, abs, PI} = Math, V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), smooth = T.MathUtils.smoothstep;
 const steel: Stuff = ['#8b9096', .42, .5], gun: Stuff = ['#5f656b', .5, .45], lens: Stuff = ['#2a1408', .08, .1], pit: Stuff = ['#0d0d0e', .7, .1], bone: Stuff = ['#c9b78f', .62, 0];
 type Cast = {volumes: Volume[]; stuffs: Record<number, Stuff>; relief?: (x: number, y: number, z: number) => number; extra?: (f: Forge) => void};
@@ -18,19 +18,45 @@ function shell(o: {dome?: XYZ; high?: number; cheek?: number; chin?: number; muz
   ];
 }
 /** Slanted eyes: inner end low. */
-const eyes = (o: {y?: number; x?: number; wide?: number; tall?: number; slant?: number; deep?: number; z?: number} = {}): Volume[] => both([{at: [o.x ?? .047, o.y ?? .112, o.z ?? -.15], r: [o.wide ?? .034, o.tall ?? .0145, o.deep ?? .03], turn: [0, -.35, o.slant ?? .36], k: .006, cut: true, tag: LENS}]);
+const eyes = (o: {y?: number; x?: number; wide?: number; tall?: number; slant?: number; deep?: number; z?: number} = {}): Volume[] => both([{at: [o.x ?? .047, o.y ?? .112, o.z ?? -.15], r: [o.wide ?? .034, o.tall ?? .0145, o.deep ?? .03], turn: [0, -.35, o.slant ?? .36], k: .006, cut: true, tag: LENS, sharp: true}]);
 const brow = (o: {y?: number; r?: number; out?: number; up?: number; z?: number} = {}): Volume[] => both([{from: [.006, o.y ?? .128, o.z ?? -.156], to: [o.out ?? .108, (o.y ?? .128) + (o.up ?? .045), -.085], r0: o.r ?? .014, r1: (o.r ?? .014) * 1.05, k: .008}]);
 
 function visor(metal: Stuff, dark: Stuff): Cast {
-  // The first hunter of the jungle: a flat brow like a cap, straight cheeks, a blunt muzzle cut square.
-  return {volumes: [...shell({cheek: .98}), {from: [0, .139, -.15], to: [0, .215, -.134], r0: .012, r1: .012, k: .02}, ...brow({y: .142, r: .0135, up: .03}), ...both([
-      {from: [.018, .1, -.158], to: [.034, -.03, -.146], r0: .012, r1: .011, k: .012}, {from: [.094, .075, -.1], to: [.05, -.045, -.128], r0: .014, r1: .013, k: .02}, {at: [.062, .02, -.142], r: [.018, .05, .012], turn: [0, -.5, .2], k: .014, cut: true}]),
-    {box: [0, -.035, -.146], half: [.026, .03, .008], round: .008, k: .012}, ...eyes({y: .114, tall: .013}), ...both([{at: [.05, -.012, -.158], r: [.006, .022, .02], k: .004, cut: true, tag: DARK}])],
+  // The first hunter of the jungle: a great cap with a dished plate, its lip falling in a V over two long slits; under it one smooth muzzle, flat in front, hollow at the cheeks.
+  return {volumes: [{at: [0, .1, -.076], r: [.102, .085, .072], k: .03}, {at: [0, .012, -.092], r: [.062, .078, .06], k: .035}, {box: [0, .022, -.142], half: [.031, .052, .014], round: .014, turn: [-.08, 0, 0], k: .022},
+    ...both([{from: [.044, .082, -.136], to: [.112, .1, -.062], r0: .015, r1: .02, k: .024}, {from: [.026, -.036, -.142], to: [.082, -.002, -.066], r0: .013, r1: .016, k: .026}, {at: [.084, .034, -.13], r: [.021, .036, .03], turn: [0, -.7, .3], k: .022, cut: true}]),
+    {at: [0, .222, -.03], r: [.139, .132, .118], turn: [.42, 0, 0], k: .006}, ...both([{from: [0, .137, -.158], to: [.062, .158, -.136], r0: .0115, r1: .012, k: .01}, {from: [.062, .158, -.136], to: [.122, .204, -.066], r0: .012, r1: .011, k: .01}]),
+    {at: [0, .262, -.15], r: [.094, .1, .034], turn: [.5, 0, 0], k: .005, cut: true}, {at: [0, .25, -.074], r: [.104, .108, .062], turn: [.5, 0, 0], k: .006},
+    {box: [0, .1, .13], half: [.3, .4, .1], round: 0, k: .012, cut: true}, ...eyes({x: .05, y: .118, wide: .043, tall: .0095, slant: .4, deep: .034})],
     stuffs: {0: metal, [LENS]: lens, [DARK]: dark},
     extra: f => { for (const s of [-1, 1]) { f.add('mask', new T.CylinderGeometry(.017, .02, .03, 14).rotateZ(PI / 2).translate(s * .116, .13, -.052), dark); f.add('mask', new T.TorusGeometry(.019, .0035, 6, 16).rotateY(PI / 2).translate(s * .131, .13, -.052), metal); }
       for (let i = 0; i < 3; i++) f.add('mask', new T.SphereGeometry(.0042, 8, 6).translate(.127, .175 + (i ? .011 : 0) - .004, -.05 + (i === 1 ? .008 : i === 2 ? -.008 : 0)), ['#b1160c', .2, 0]); }};
 }
+/** A blade of horn that bends as it rises: flat on its sides, sharp at the tip. */
+function blade(f: Forge, points: XYZ[], r: number, stuff: Stuff, flat = .5) {
+  const c = new T.CatmullRomCurve3(points.map(p => V(...p))), g = new T.TubeGeometry(c, 16, 1, 10), a = g.getAttribute('position'), o = V(0, 0, 0), v = V(0, 0, 0);
+  for (let i = 0; i <= 16; i++) { c.getPointAt(i / 16, o); const k = r * (1 - (i / 16) ** 1.5 * .97); for (let j = 0; j < 11; j++) { const n = i * 11 + j; v.fromBufferAttribute(a, n).sub(o); a.setXYZ(n, o.x + v.x * k * flat, o.y + v.y * k, o.z + v.z * k); } }
+  g.computeVertexNormals(); f.add('mask', g, stuff);
+}
+const bright: Stuff = ['#6a6d70', .46, .6];
+/** The masks of the arena, after the plates of the thirty fighters: a sharp brow, cheeks cut in blades, and what rises from them. */
+const ring = (o: {stuff?: Stuff; lens?: Stuff; extra: (f: Forge, metal: Stuff) => void; ridge?: boolean; slats?: boolean}): Cast => ({volumes: [...shell({dome: [.131, .14, .124], cheek: .96, chin: .84}), ...brow({y: .13, r: .016, up: .056}),
+    ...both([{from: [.014, .1, -.158], to: [.022, -.06, -.15], r0: .012, r1: .009, k: .01}, {from: [.1, .12, -.1], to: [.048, -.066, -.13], r0: .017, r1: .011, k: .014}, {at: [.052, .024, -.15], r: [.015, .056, .013], turn: [0, -.4, .22], k: .006, cut: true}, {from: [.104, .15, -.09], to: [.092, .3, -.035], r0: .009, r1: .008, k: .012}]),
+    ...o.ridge ? [{from: [0, .15, -.158], to: [0, .35, -.02], r0: .015, r1: .013, k: .012} as Volume, ...both([{from: [.05, .165, -.14], to: [.085, .33, .0], r0: .009, r1: .011, k: .01}])] : [],
+    ...o.slats ? [-.03, -.01, .01, .03].map((x): Volume => ({box: [x, -.004, -.16], half: [.0045, .036, .014], round: .002, k: .003, cut: true, tag: DARK})) : [],
+    ...eyes({y: .108, wide: .037, tall: .0135, slant: .46})], stuffs: {0: o.stuff ?? bright, [LENS]: o.lens ?? ['#4a0d06', .1, .1], [DARK]: pit}, extra: f => o.extra(f, o.stuff ?? bright)});
+const horns = (f: Forge, m: Stuff, tall: number, side: number) => {
+  if (tall) blade(f, [[0, .16, -.155], [0, .27, -.165], [0, .27 + tall * .55, -.15], [0, .27 + tall, -.1]], .047, m, .4);
+  if (side) for (const s of [-1, 1]) blade(f, [[s * .085, .19, -.1], [s * .15, .235, -.085], [s * (.165 + side * .1), .29 + side * .4, -.08], [s * (.12 + side * .1), .3 + side, -.09]], .034, m, .62);
+};
 const masks: Record<MaskId, () => Cast> = {
+  crested: () => ring({extra: (f, m) => horns(f, m, .27, .17)}),
+  browed: () => ring({extra: (f, m) => { horns(f, m, .2, 0); for (const s of [-1, 1]) blade(f, [[s * .07, .2, -.12], [s * .115, .26, -.09], [s * .13, .33, -.05]], .02, m, .7); }}),
+  ridged: () => ring({ridge: true, slats: true, extra: (f, m) => { for (const s of [-1, 1]) blade(f, [[s * .1, .16, -.09], [s * .145, .22, -.05], [s * .16, .3, .0]], .017, m, .7); }}),
+  finned: () => ring({lens: ['#c9a02c', .1, .1], extra: (f, m) => { for (const [x, y, l, r] of [[0, .3, .2, .03], [.05, .27, .19, .025], [.095, .22, .17, .021]] as const) for (const s of x ? [-1, 1] : [1]) blade(f, [[s * x, y - .06, -.13 + x * .5], [s * x * 1.15, y + .025, -.085 + x * .4], [s * x * 1.35, y + .06, -.02 + l * .3], [s * x * 1.5, y + .075, l * .62]], r, m, .45); }}),
+  hornhead: () => ring({ridge: true, extra: (f, m) => { horns(f, m, .1, 0); for (const s of [-1, 1]) { blade(f, [[s * .06, .26, -.11], [s * .085, .31, -.125], [s * .09, .37, -.115]], .026, ['#c9a878', .5, 0], .9); blade(f, [[s * .112, .2, -.06], [s * .155, .235, -.06], [s * .165, .29, -.05]], .02, ['#c9a878', .5, 0], .9); } for (let i = 0; i < 15; i++) for (const s of [-1, 0, 1]) f.spike('mask', V(s * (.045 + .002 * i), .33 - .006 * Math.abs(i - 5) + .004 * (s ? -4 : 2), -.03 + i * .011), V(s * .5, 1, .35), .011, .034, ['#a8481c', .6, 0]); }}),
+  goggles: () => ({volumes: [...both([{box: [.045, .188, -.135], half: [.04, .021, .02], round: .012, turn: [.25, -.3, .06], k: .006}, {box: [.046, .186, -.158], half: [.03, .013, .012], round: .008, turn: [.25, -.3, .06], k: .003, cut: true, tag: LENS}]), {at: [0, .27, -.02], r: [.14, .075, .12], turn: [.4, 0, 0], k: .012}, {at: [0, .235, .0], r: [.128, .085, .13], turn: [.4, 0, 0], k: .006, cut: true}, {box: [0, .1, .16], half: [.3, .4, .1], round: 0, k: .012, cut: true}],
+    stuffs: {0: ['#7a4a2a', .5, .4], [LENS]: ['#e8a21c', .1, .1]}}),
   visor: () => visor(gun, pit),
   cracked: () => { const c = visor(['#97917f', .45, .5], pit); c.volumes.push({from: [-.02, .34, -.09], to: [-.06, .2, -.16], r0: .004, r1: .003, k: .002, cut: true, tag: DARK}, {from: [-.06, .2, -.16], to: [-.03, .15, -.18], r0: .003, r1: .002, k: .002, cut: true, tag: DARK}, {at: [-.1, .06, -.14], r: [.034, .03, .034], k: .01, cut: true, tag: DARK}); return c; },
   bronze: () => ({volumes: [...shell({dome: [.136, .142, .124]}), ...brow({y: .132, r: .017, up: .05}), ...both([{from: [.016, .1, -.156], to: [.03, -.02, -.15], r0: .014, r1: .012, k: .016}, {from: [.092, .09, -.105], to: [.046, -.05, -.126], r0: .017, r1: .014, k: .022}, {from: [.108, .16, -.07], to: [.1, .3, -.03], r0: .009, r1: .008, k: .014}]),
@@ -102,5 +128,5 @@ const ready = new Map<MaskId, Cast>();
 /** Casts a mask on the joint `mask`. */
 export function castMask(f: Forge, id: MaskId) {
   const c = ready.get(id) ?? ready.set(id, masks[id]()).get(id)!;
-  f.cast('mask', c.volumes, c.stuffs, .0066, new T.Box3(V(-.2, -.13, -.22), V(.2, .46, .09)), c.relief); c.extra?.(f);
+  f.cast('mask', c.volumes, c.stuffs, .005, new T.Box3(V(-.2, -.13, -.22), V(.2, .46, .09)), c.relief); c.extra?.(f);
 }

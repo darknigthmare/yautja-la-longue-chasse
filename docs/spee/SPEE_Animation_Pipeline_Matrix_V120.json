@@ -1,0 +1,1569 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "tickets": [
+    {
+      "id": "HUNTER-001",
+      "work": "Inventorier 22 presets et variantes Base"
+    },
+    {
+      "id": "HUNTER-002",
+      "work": "Comparer #478–481,#483 aux presets main"
+    },
+    {
+      "id": "COMBAT-001",
+      "work": "Inventorier arsenal et technologies Base"
+    },
+    {
+      "id": "COMBAT-002",
+      "work": "Comparer #477–479 et règles exoHunt"
+    },
+    {
+      "id": "LIFE-001",
+      "work": "Identités espèces et individus"
+    },
+    {
+      "id": "LIFE-002",
+      "work": "Compagnons et montures"
+    },
+    {
+      "id": "LIFE-003",
+      "work": "Écologie et migrations"
+    },
+    {
+      "id": "LIFE-004",
+      "work": "Civilisations et campements"
+    },
+    {
+      "id": "LIFE-005",
+      "work": "Espèces officielles et originales"
+    },
+    {
+      "id": "VEHICLE-001",
+      "work": "Adaptation Speeder 3D"
+    },
+    {
+      "id": "VEHICLE-002",
+      "work": "Atterrissage et physique"
+    },
+    {
+      "id": "VEHICLE-003",
+      "work": "Flottabilité et submersibles"
+    },
+    {
+      "id": "VEHICLE-004",
+      "work": "Treuil et transport"
+    },
+    {
+      "id": "VEHICLE-005",
+      "work": "EVA libre à vérifier"
+    },
+    {
+      "id": "RITUAL-001",
+      "work": "Rites et trophées"
+    },
+    {
+      "id": "RITUAL-002",
+      "work": "Code honneur et protections"
+    },
+    {
+      "id": "RITUAL-003",
+      "work": "Initiation et rangs"
+    },
+    {
+      "id": "RITUAL-004",
+      "work": "Exposition et mémoire"
+    },
+    {
+      "id": "HUNTER-003",
+      "work": "Compléter roster nommé films/PHG/comics/NECA"
+    },
+    {
+      "id": "HUNTER-004",
+      "work": "Déblocage et identité"
+    },
+    {
+      "id": "HUNTER-005",
+      "work": "Rivaux et personnages jouables"
+    },
+    {
+      "id": "WEAPON-001",
+      "work": "Catalogue et slots"
+    },
+    {
+      "id": "WEAPON-002",
+      "work": "Gestes et déploiement"
+    },
+    {
+      "id": "WEAPON-003",
+      "work": "Projectiles et VFX"
+    },
+    {
+      "id": "WEAPON-004",
+      "work": "Gadgets et pièges"
+    },
+    {
+      "id": "WEAPON-005",
+      "work": "Customisation arsenal"
+    },
+    {
+      "id": "COMBAT-003",
+      "work": "Contacts et collisions"
+    },
+    {
+      "id": "COMBAT-004",
+      "work": "Animation et hit reaction"
+    },
+    {
+      "id": "COMBAT-005",
+      "work": "Duels et entraînement"
+    },
+    {
+      "id": "COMBAT-006",
+      "work": "Récompenses et honneur"
+    },
+    {
+      "id": "MEDICOMP-001",
+      "work": "Plaies localisées et cinq soins"
+    },
+    {
+      "id": "MEDICOMP-002",
+      "work": "Physiologie et cicatrices"
+    },
+    {
+      "id": "MEDICOMP-003",
+      "work": "Prothèses et réparation"
+    },
+    {
+      "id": "TROPHY-001",
+      "work": "Rites et dépouilles"
+    },
+    {
+      "id": "TROPHY-002",
+      "work": "Corde et son"
+    },
+    {
+      "id": "TROPHY-003",
+      "work": "Trophées uniques et exposition"
+    },
+    {
+      "id": "VFX-001",
+      "work": "Pools et effets de contact"
+    },
+    {
+      "id": "VFX-002",
+      "work": "Voile et perturbations"
+    },
+    {
+      "id": "VFX-003",
+      "work": "Effets environnementaux"
+    },
+    {
+      "id": "VFX-004",
+      "work": "Caustiques et écume"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ANIM-CAND-001",
+      "family": "Locomotion",
+      "name": "Repos",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-002",
+      "family": "Locomotion",
+      "name": "Marche",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-003",
+      "family": "Locomotion",
+      "name": "Course",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-004",
+      "family": "Locomotion",
+      "name": "Sprint",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-005",
+      "family": "Locomotion",
+      "name": "Virage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-006",
+      "family": "Locomotion",
+      "name": "Arrêt",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-007",
+      "family": "Locomotion",
+      "name": "Accroupissement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-008",
+      "family": "Locomotion",
+      "name": "Déplacement latéral",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-009",
+      "family": "Locomotion",
+      "name": "Nage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-010",
+      "family": "Locomotion",
+      "name": "Chute",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-011",
+      "family": "Predkour",
+      "name": "Bond",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-012",
+      "family": "Predkour",
+      "name": "Escalade tronc",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-013",
+      "family": "Predkour",
+      "name": "Escalade paroi",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-014",
+      "family": "Predkour",
+      "name": "Suspension",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-015",
+      "family": "Predkour",
+      "name": "Franchissement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-016",
+      "family": "Predkour",
+      "name": "Passage branche",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-017",
+      "family": "Predkour",
+      "name": "Atterrissage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-018",
+      "family": "Predkour",
+      "name": "Glissade",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-019",
+      "family": "Predkour",
+      "name": "Transition verticale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-020",
+      "family": "Predkour",
+      "name": "Récupération appui",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-021",
+      "family": "Visage Yautja",
+      "name": "Mandibules repos",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-022",
+      "family": "Visage Yautja",
+      "name": "Mandibules rugissement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-023",
+      "family": "Visage Yautja",
+      "name": "Clics",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-024",
+      "family": "Visage Yautja",
+      "name": "Clignement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-025",
+      "family": "Visage Yautja",
+      "name": "Regard",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-026",
+      "family": "Visage Yautja",
+      "name": "Respiration",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-027",
+      "family": "Visage Yautja",
+      "name": "Douleur",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-028",
+      "family": "Visage Yautja",
+      "name": "Expression défi",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-029",
+      "family": "Visage Yautja",
+      "name": "Retrait biomask",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-030",
+      "family": "Visage Yautja",
+      "name": "Pose biomask",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-031",
+      "family": "Xenomorphes",
+      "name": "Marche caste",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-032",
+      "family": "Xenomorphes",
+      "name": "Course caste",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-033",
+      "family": "Xenomorphes",
+      "name": "Paroi",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-034",
+      "family": "Xenomorphes",
+      "name": "Plafond",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-035",
+      "family": "Xenomorphes",
+      "name": "Queue",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-036",
+      "family": "Xenomorphes",
+      "name": "Mâchoire interne",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-037",
+      "family": "Xenomorphes",
+      "name": "Facehugger locomotion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-038",
+      "family": "Xenomorphes",
+      "name": "Chestburster locomotion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-039",
+      "family": "Xenomorphes",
+      "name": "Reine locomotion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-040",
+      "family": "Xenomorphes",
+      "name": "Interaction ruche",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-041",
+      "family": "Combat",
+      "name": "Garde",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-042",
+      "family": "Combat",
+      "name": "Esquive",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-043",
+      "family": "Combat",
+      "name": "Parade",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-044",
+      "family": "Combat",
+      "name": "Attaque légère",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-045",
+      "family": "Combat",
+      "name": "Attaque lourde",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-046",
+      "family": "Combat",
+      "name": "Réaction impact",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-047",
+      "family": "Combat",
+      "name": "Projection fictive",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-048",
+      "family": "Combat",
+      "name": "Fatalité stylisée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-049",
+      "family": "Combat",
+      "name": "Super attaque",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-050",
+      "family": "Combat",
+      "name": "Retour garde",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-051",
+      "family": "Équipements",
+      "name": "Wristblade sortie",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-052",
+      "family": "Équipements",
+      "name": "Wristblade rentrée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-053",
+      "family": "Équipements",
+      "name": "Plasmacaster orientation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-054",
+      "family": "Équipements",
+      "name": "Plasmacaster tir",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-055",
+      "family": "Équipements",
+      "name": "Backpack",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-056",
+      "family": "Équipements",
+      "name": "Camouflage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-057",
+      "family": "Équipements",
+      "name": "Medicomp",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-058",
+      "family": "Équipements",
+      "name": "Prothèse",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-059",
+      "family": "Équipements",
+      "name": "Arme tenue deux mains",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-060",
+      "family": "Équipements",
+      "name": "Changement équipement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-061",
+      "family": "Trophées et rites",
+      "name": "Inspection trophée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-062",
+      "family": "Trophées et rites",
+      "name": "Prélèvement stylisé",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-063",
+      "family": "Trophées et rites",
+      "name": "Présentation trophée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-064",
+      "family": "Trophées et rites",
+      "name": "Pose socle",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-065",
+      "family": "Trophées et rites",
+      "name": "Étendard",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-066",
+      "family": "Trophées et rites",
+      "name": "Salut clan",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-067",
+      "family": "Trophées et rites",
+      "name": "Rite initiation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-068",
+      "family": "Trophées et rites",
+      "name": "Défi rituel",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-069",
+      "family": "Trophées et rites",
+      "name": "Serment",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-070",
+      "family": "Trophées et rites",
+      "name": "Cérémonie victoire",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-071",
+      "family": "Interactions synchronisées",
+      "name": "Montée monture",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-072",
+      "family": "Interactions synchronisées",
+      "name": "Descente monture",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-073",
+      "family": "Interactions synchronisées",
+      "name": "Embarquement véhicule",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-074",
+      "family": "Interactions synchronisées",
+      "name": "Sortie véhicule",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-075",
+      "family": "Interactions synchronisées",
+      "name": "Pilotage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-076",
+      "family": "Interactions synchronisées",
+      "name": "Interaction porte",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-077",
+      "family": "Interactions synchronisées",
+      "name": "Manipulation cargo",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-078",
+      "family": "Interactions synchronisées",
+      "name": "Échange objet",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-079",
+      "family": "Interactions synchronisées",
+      "name": "Assistance compagnon",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-080",
+      "family": "Interactions synchronisées",
+      "name": "Interaction multi-gabarit",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-081",
+      "family": "Cinématiques",
+      "name": "Approche orbitale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-082",
+      "family": "Cinématiques",
+      "name": "Atterrissage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-083",
+      "family": "Cinématiques",
+      "name": "Sortie pod",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-084",
+      "family": "Cinématiques",
+      "name": "Entrée clan ship",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-085",
+      "family": "Cinématiques",
+      "name": "Audience roi",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-086",
+      "family": "Cinématiques",
+      "name": "Découverte ruine",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-087",
+      "family": "Cinématiques",
+      "name": "Mémoire biomask",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-088",
+      "family": "Cinématiques",
+      "name": "Transition 2D 3D",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-089",
+      "family": "Cinématiques",
+      "name": "Dialogue interactif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-090",
+      "family": "Cinématiques",
+      "name": "Retour contrôle",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-091",
+      "family": "Infrastructure animation",
+      "name": "Foot IK",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-092",
+      "family": "Infrastructure animation",
+      "name": "Hand IK",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-093",
+      "family": "Infrastructure animation",
+      "name": "Look-at",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-094",
+      "family": "Infrastructure animation",
+      "name": "Retargeting",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-095",
+      "family": "Infrastructure animation",
+      "name": "Blend tree",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-096",
+      "family": "Infrastructure animation",
+      "name": "Motion matching candidat",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-097",
+      "family": "Infrastructure animation",
+      "name": "Root motion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-098",
+      "family": "Infrastructure animation",
+      "name": "In-place",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-099",
+      "family": "Infrastructure animation",
+      "name": "Animation LOD",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ANIM-CAND-100",
+      "family": "Infrastructure animation",
+      "name": "Événements synchronisés",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing clips and Base provenance",
+        "rig and mode compatibility",
+        "contact and event synchronization",
+        "interruption and save recovery",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    }
+  ],
+  "status": "NOT_RUN"
+}

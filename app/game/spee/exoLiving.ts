@@ -59,6 +59,9 @@ void livePose(inout vec3 p,inout vec3 n){
 `;
 
 /** Skin, plate, leaf, bark and cloth of every catalogued being, in one shader. */
+/** Up in the crowns, what grows between the eye and the hunter opens, and stays as a frame at the edges. */
+const CROWN = `if(exoCrown>0.){float crownGrain=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));
+      if(vViewPosition.z<exoCrown*mix(2.7,4.3,crownGrain)*(1.-smoothstep(.5,1.05,length(vViewPosition.xy)/max(.1,vViewPosition.z))))discard;}`;
 export function livingMaterial(uniforms: FloraUniforms, open = false) {
   const m = new T.MeshLambertMaterial({vertexColors: true, side: open ? T.DoubleSide : T.FrontSide});
   m.onBeforeCompile = shader => {
@@ -119,8 +122,10 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
         if(k<6.5)return smoothstep(.42,.6,hideNoise(q*1.4+1.8*vec3(wide)));
         return 1.-smoothstep(.0,.055,abs(hideNoise(q*1.5+3.)-.5));
       }
+      uniform float exoCrown;
     ` + shader.fragmentShader.replace('#include <color_fragment>', `
       #include <color_fragment>
+      ${CROWN}
       float hideFar=length(vViewPosition)/vTone.w,hideNear=1.-smoothstep(5.,20.,hideFar),kind=vLive.y,up=vLive.x;
       vec3 hideFace=abs(normalize(cross(dFdx(hide),dFdy(hide)))),coat=diffuseColor.rgb,upright=vMark.w>.5?hide.xzy:hide;
       vec2 hidePlane=hideFace.x>max(hideFace.y,hideFace.z)?hide.zy:hideFace.y>hideFace.z?hide.xz:hide.xy;
@@ -223,13 +228,14 @@ export function livingHeat(uniforms: FloraUniforms, film: 'heat' | 'current' | '
   const own = film !== 'heat', m = new T.MeshBasicMaterial({side: T.DoubleSide, fog: !own});
   m.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = 'varying float vHeat,vFar;\n' + LIVE_GLSL + shader.vertexShader
+    shader.vertexShader = 'varying float vHeat,vFar;varying vec3 vViewPosition;\n' + LIVE_GLSL + shader.vertexShader
       .replace('#include <begin_vertex>', 'vec3 transformed=position,liveN=normal;livePose(transformed,liveN);vLive=live;vMark=mark;vTone=tone;vWarn=0.;hide=position;')
       .replace('#include <project_vertex>', `#include <project_vertex>
-      vFar=length(mvPosition.xyz);
+      vFar=length(mvPosition.xyz);vViewPosition=-mvPosition.xyz;
       vec3 heatNormal=normalize((modelViewMatrix*instanceMatrix*vec4(liveN,0.)).xyz);
       vHeat=abs(dot(heatNormal,normalize(-mvPosition.xyz)))*(rig.x>.5&&rig.x<2.5?1.-.45*rig.z:1.)*(live.y>.5&&live.y<2.5?.3:1.);`);
-    shader.fragmentShader = 'varying float vHeat,vFar;varying vec3 hide;varying vec4 vMark;uniform float exoClock;\n' + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    shader.fragmentShader = 'varying float vHeat,vFar;varying vec3 vViewPosition;varying vec3 hide;varying vec4 vMark;uniform float exoClock,exoCrown;\n' + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      ${CROWN}
       diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.42,.1,.3)+vec3(.02,0.,.07),diffuseColor.rgb,smoothstep(.12,.92,vHeat));${film === 'living' ? `
       // Ribs, spine and the beat under them, through a hide that no longer stops the eye.
       float along=mix(hide.z,hide.y,step(.99,vMark.w))*15.,rib=smoothstep(.5,.95,sin(along))*smoothstep(.3,.75,vHeat);

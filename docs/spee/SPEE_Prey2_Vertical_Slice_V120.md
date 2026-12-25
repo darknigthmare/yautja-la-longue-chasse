@@ -1,0 +1,15 @@
+# SPEE — Prey 2 : vertical slice urbain et carrière de primes
+Audit ciblé main e20fdbfb740b69dffa328ccc69da496baacad08c, extraits de trois fichiers déjà comptés dans audit 09.
+- exoCityPlan.ts f63cb0e1553e991c173af7090afe595cc7259ae2 : six types lots tour/jumelles/terrasses/halle/jardin/quai, génération déterministe, roofAt, cityBlocked, citySky. La hauteur de toit seule ne représente pas des étages superposés navigables.
+- exoCityRules.ts 7b9a5fc6da9522f268e60d1a64b20f4b87e9f3c0 : trois types recherchés lame/tireur/cuirasse, période, sentinelles/drones, contrat ville/période, cible locale banni. Pas preuve identité individuelle globale ni agenda.
+- exoCitySession.ts b84f377311b0b703948fc8b2b3cb38dc0bfe0549 : foule Passer par lot proche, trajet trottoir, marque sur cible tombée, récompense kits/charge, registre localStorage. Capture vivante/remise judiciaire et transaction multi-registres non démontrées dans extraits.
+## Prototype original : Khar'Vess (nom de travail)
+Spatioport au niveau supérieur, marché et bureau de primes au niveau médian, maintenance et bas-fonds au niveau inférieur. Trois niveaux reliés par ascenseur et rampe, toits accessibles par Predkour compatible. Un quartier continu, deux intérieurs jouables, une cible persistante, un contrat légal et une alternative négociée. Objectifs proposés, pas assets existants.
+## Contrats de données proposés
+CityId = WorldId + generatorVersion + stableSiteId; DistrictId, BuildingId, FloorId, PortalId, ResidentId, BountyId, RunId, CustodyReceiptId. Position = cellule + étage + coordonnées locales. Séparer population agrégée et individus persistants; promouvoir sans dupliquer. Contrat : cible ID, autorité, motif, conditions, preuve, échéance simulation, récompense, juridiction, version. États offered/accepted/investigating/located/resolved/delivered/settled/abandoned/expired; refus si cible différente ou reçu déjà utilisé. Ne pas convertir automatiquement prime en honneur.
+## Recette
+C01 arrivée et retour sans perte; C02 trajet trois niveaux et ascenseur interrompu; C03 occlusion conservatrice entre étages; C04 cible unique après sortie/reprise; C05 témoignage et indice fictifs; C06 capture non létale et remise autorisée; C07 négociation/abandon sans crédit; C08 crash entre remise et paiement, reprise idempotente; C09 civil protégé et réputation; C10 foule 32/128/512 agents simulés, mesurer CPU/GPU et mémoire; C11 deux intérieurs et audio par portail; C12 retour après éviction de cellule. Aucun budget FPS garanti avant mesure.
+## Variantes originales
+Khar'Vess port vertical; Nhal-Tor cité industrielle; Veyr-Ash marché orbital; Orun-Kel enclave diplomatique; Ssar-Vek ville souterraine; Ithrane cité aquatique. Noms provisoires, vérifier collisions Base. Architecture et espèces officielles seulement après provenance; inspiration Prey 2 sans copier assets.
+## Exécution
+CITY-001 partiellement documenté par cette passe, références prototype Prey 2 non vérifiées. CITY-002–012 restent candidats hors index 202. Préserver villes existantes par adaptateur/feature flag, migration sur copie, aucun merge/deploy. Aucun test exécuté.

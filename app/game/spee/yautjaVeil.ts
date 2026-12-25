@@ -139,7 +139,7 @@ export class Veil {
       let skin = this.skins.get(mesh);
       if (!skin || skin.geometry !== mesh.geometry) {
         skin?.removeFromParent();
-        if (mesh instanceof T.SkinnedMesh) { const s = new T.SkinnedMesh(mesh.geometry, this.lens); s.bind(mesh.skeleton, mesh.bindMatrix); s.frustumCulled = false; skin = s; } else skin = new T.Mesh(mesh.geometry, this.lens);
+        if (mesh instanceof T.SkinnedMesh) { const s = new T.SkinnedMesh(mesh.geometry, this.lens); s.bind(mesh.skeleton, mesh.bindMatrix); s.frustumCulled = false; s.boundingSphere = mesh.boundingSphere; skin = s; } else skin = new T.Mesh(mesh.geometry, this.lens);
         skin.name = SKIN; skin.renderOrder = 6; skin.onBeforeRender = this.before; mesh.add(skin); this.skins.set(mesh, skin);
       }
       // A material that cannot be cut by the front leaves at once, half way.
