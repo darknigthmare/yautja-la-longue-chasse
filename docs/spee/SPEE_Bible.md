@@ -812,3 +812,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V31 — matrice physique](SPEE_Physics_Pipeline_Matrix_V120.json) — 80 capacités candidates, audit requis.
 - [Protocole physique AAA](SPEE_Physics_Pipeline_Protocol_V120.md) — repères, collisions, interactions et budgets; non exécuté.
+
+- [V32 — matrice animation](SPEE_Animation_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
+- [Protocole animation AAA](SPEE_Animation_Pipeline_Protocol_V120.md) — rigs, IK, synchronisation et cinématiques; non exécuté.
