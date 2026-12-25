@@ -818,3 +818,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V33 — matrice VFX](SPEE_VFX_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
 - [Protocole VFX AAA](SPEE_VFX_Pipeline_Protocol_V120.md) — shaders, effets, accessibilité et budgets; non exécuté.
+
+- [V34 — matrice éclairage](SPEE_Lighting_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
+- [Protocole éclairage AAA](SPEE_Lighting_Pipeline_Protocol_V120.md) — illumination, ombres, HDR et budgets; non exécuté.
