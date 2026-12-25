@@ -824,3 +824,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V35 — matrice streaming](SPEE_Streaming_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
 - [Protocole streaming galactique](SPEE_Streaming_Pipeline_Protocol_V120.md) — partition, repères, cache, visibilité et reprise; non exécuté.
+
+- [V36 — matrice génération procédurale](SPEE_PCG_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
+- [Protocole PCG AAA](SPEE_PCG_Pipeline_Protocol_V120.md) — seeds, contraintes, ancrages canon et outils auteur; non exécuté.
