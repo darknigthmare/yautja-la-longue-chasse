@@ -803,3 +803,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V28 — matrice pipeline assets](SPEE_Asset_Pipeline_Matrix_V120.json) — 1042 candidats classés, audit requis.
 - [Protocole assets 2D/3D](SPEE_Asset_Pipeline_Protocol_V120.md) — provenance, rigs, atlas, GLB, LOD et compression; non exécuté.
+
+- [V29 — matrice audio](SPEE_Audio_Pipeline_Matrix_V120.json) — 70 catégories de cues candidates, liens techniques, audit requis.
+- [Protocole audio AAA](SPEE_Audio_Pipeline_Protocol_V120.md) — spatialisation, mimicry, musique originale, droits et benchmarks; non exécuté.
