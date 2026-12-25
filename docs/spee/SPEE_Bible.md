@@ -809,3 +809,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V30 — matrice IA](SPEE_AI_Pipeline_Matrix_V120.json) — 80 capacités candidates, liens techniques, audit requis.
 - [Protocole IA et populations](SPEE_AI_Pipeline_Protocol_V120.md) — décisions bornées, perception, simulation agrégée et validation; non exécuté.
+
+- [V31 — matrice physique](SPEE_Physics_Pipeline_Matrix_V120.json) — 80 capacités candidates, audit requis.
+- [Protocole physique AAA](SPEE_Physics_Pipeline_Protocol_V120.md) — repères, collisions, interactions et budgets; non exécuté.
