@@ -1,0 +1,2407 @@
+{
+  "schemaVersion": 1,
+  "count": 100,
+  "scope": "Original discovery candidates; official franchise attribution unverified; no runtime",
+  "tasks": [
+    {
+      "id": "PROD-DISC-001",
+      "name": "Empreinte du colosse",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Empreinte du colosse, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-002",
+      "name": "Carapace minéralisée",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Carapace minéralisée, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-003",
+      "name": "Dent fossile",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Dent fossile, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-004",
+      "name": "Squelette marin",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Squelette marin, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-005",
+      "name": "Nid pétrifié",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Nid pétrifié, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-006",
+      "name": "Aile imprimée",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Aile imprimée, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-007",
+      "name": "Spirale abyssale",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Spirale abyssale, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-008",
+      "name": "Traces de migration",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Traces de migration, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-009",
+      "name": "Vertèbre géante",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vertèbre géante, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-010",
+      "name": "Mue fossilisée",
+      "family": "Fossiles",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mue fossilisée, famille Fossiles, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-011",
+      "name": "Feuille pétrifiée",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Feuille pétrifiée, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-012",
+      "name": "Graine minéralisée",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Graine minéralisée, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-013",
+      "name": "Tronc fossilisé",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tronc fossilisé, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-014",
+      "name": "Pollen ancien",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pollen ancien, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-015",
+      "name": "Racine imprimée",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Racine imprimée, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-016",
+      "name": "Fronde marine",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Fronde marine, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-017",
+      "name": "Mycélium fossilisé",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mycélium fossilisé, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-018",
+      "name": "Ambre extraterrestre",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Ambre extraterrestre, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-019",
+      "name": "Écorce ancienne",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Écorce ancienne, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-020",
+      "name": "Herbier stratifié",
+      "family": "Botanique ancienne",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Herbier stratifié, famille Botanique ancienne, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-021",
+      "name": "Place ensevelie",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Place ensevelie, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-022",
+      "name": "Port déserté",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Port déserté, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-023",
+      "name": "Pont antique",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pont antique, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-024",
+      "name": "Habitat effondré",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Habitat effondré, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-025",
+      "name": "Tour d'observation",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tour d'observation, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-026",
+      "name": "Jardin oublié",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Jardin oublié, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-027",
+      "name": "Atelier ancien",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Atelier ancien, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-028",
+      "name": "Marché fossilisé",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Marché fossilisé, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-029",
+      "name": "Aqueduc abandonné",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Aqueduc abandonné, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-030",
+      "name": "Bibliothèque ruinée",
+      "family": "Vestiges urbains",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Bibliothèque ruinée, famille Vestiges urbains, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-031",
+      "name": "Tablette de transit",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tablette de transit, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-032",
+      "name": "Sceau marchand",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Sceau marchand, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-033",
+      "name": "Carte gravée",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Carte gravée, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-034",
+      "name": "Instrument musical",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Instrument musical, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-035",
+      "name": "Vase cérémoniel",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vase cérémoniel, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-036",
+      "name": "Monnaie ancienne",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Monnaie ancienne, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-037",
+      "name": "Chronomètre orbital",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Chronomètre orbital, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-038",
+      "name": "Lampe domestique",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Lampe domestique, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-039",
+      "name": "Insigne de métier",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Insigne de métier, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-040",
+      "name": "Fragment de mosaïque",
+      "family": "Artefacts civils",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Fragment de mosaïque, famille Artefacts civils, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-041",
+      "name": "Insigne de clan oublié",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Insigne de clan oublié, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-042",
+      "name": "Socle rituel",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Socle rituel, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-043",
+      "name": "Fragment de biomask",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Fragment de biomask, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-044",
+      "name": "Étendard ancien",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Étendard ancien, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-045",
+      "name": "Journal de chasse",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Journal de chasse, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-046",
+      "name": "Selle cérémonielle",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Selle cérémonielle, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-047",
+      "name": "Bracelet commémoratif",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Bracelet commémoratif, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-048",
+      "name": "Pierre de serment",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pierre de serment, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-049",
+      "name": "Plaque ancestrale",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Plaque ancestrale, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-050",
+      "name": "Archive de succession",
+      "family": "Reliques Yautja originales",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Archive de succession, famille Reliques Yautja originales, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-051",
+      "name": "Fragment architectural",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Fragment architectural, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-052",
+      "name": "Relief monumental",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Relief monumental, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-053",
+      "name": "Archive de symboles",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Archive de symboles, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-054",
+      "name": "Observatoire ancien",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Observatoire ancien, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-055",
+      "name": "Porte enfouie",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Porte enfouie, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-056",
+      "name": "Salle cartographique",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Salle cartographique, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-057",
+      "name": "Vestige de coque",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vestige de coque, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-058",
+      "name": "Piédestal inconnu",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Piédestal inconnu, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-059",
+      "name": "Galerie scellée",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Galerie scellée, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-060",
+      "name": "Site sous-glaciaire",
+      "family": "Sites liés aux Engineers à vérifier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Site sous-glaciaire, famille Sites liés aux Engineers à vérifier, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base. Ne pas inventer de canon: identifier source exacte et distinguer reconstruction originale; attribution officielle non acquise. Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-061",
+      "name": "Balise antique",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Balise antique, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-062",
+      "name": "Carte orbitale",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Carte orbitale, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-063",
+      "name": "Journal de navigation",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Journal de navigation, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-064",
+      "name": "Module de station",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Module de station, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-065",
+      "name": "Plaque de coque",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Plaque de coque, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-066",
+      "name": "Capsule archivistique",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Capsule archivistique, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-067",
+      "name": "Observatoire dérivant",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Observatoire dérivant, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-068",
+      "name": "Anneau fragmenté",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Anneau fragmenté, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-069",
+      "name": "Dock abandonné",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Dock abandonné, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-070",
+      "name": "Relais silencieux",
+      "family": "Archéologie spatiale",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Relais silencieux, famille Archéologie spatiale, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-071",
+      "name": "Cristal sculpté",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Cristal sculpté, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-072",
+      "name": "Bijou de cérémonie",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Bijou de cérémonie, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-073",
+      "name": "Textile ancien",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Textile ancien, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-074",
+      "name": "Figurine artisanale",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Figurine artisanale, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-075",
+      "name": "Coupe gravée",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Coupe gravée, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-076",
+      "name": "Masque décoratif",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Masque décoratif, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-077",
+      "name": "Coffret de pigments",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Coffret de pigments, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-078",
+      "name": "Sculpture miniature",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Sculpture miniature, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-079",
+      "name": "Tapisserie stellaire",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tapisserie stellaire, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-080",
+      "name": "Collection de sceaux",
+      "family": "Trésors et collections",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Collection de sceaux, famille Trésors et collections, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-081",
+      "name": "Strate iridescente",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Strate iridescente, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-082",
+      "name": "Géode géante",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Géode géante, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-083",
+      "name": "Impact ancien",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Impact ancien, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-084",
+      "name": "Cheminée abyssale",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Cheminée abyssale, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-085",
+      "name": "Glacier stratifié",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Glacier stratifié, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-086",
+      "name": "Arche minérale",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Arche minérale, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-087",
+      "name": "Dune pétrifiée",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Dune pétrifiée, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-088",
+      "name": "Caverne cristalline",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Caverne cristalline, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-089",
+      "name": "Terrasse saline",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Terrasse saline, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-090",
+      "name": "Roche magnétique",
+      "family": "Découvertes géologiques",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Roche magnétique, famille Découvertes géologiques, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-091",
+      "name": "Récit de migration",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Récit de migration, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-092",
+      "name": "Registre de population",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Registre de population, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-093",
+      "name": "Traité oublié",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Traité oublié, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-094",
+      "name": "Catalogue botanique",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Catalogue botanique, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-095",
+      "name": "Atlas incomplet",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Atlas incomplet, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-096",
+      "name": "Mémoire de biomask",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mémoire de biomask, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-097",
+      "name": "Archive de secours",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Archive de secours, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-098",
+      "name": "Chronique de colonie",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Chronique de colonie, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-099",
+      "name": "Inventaire de musée",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Inventaire de musée, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-DISC-100",
+      "name": "Témoignage restauré",
+      "family": "Archives et mémoire",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "DISCOVERY-001",
+        "DISCOVERY-002",
+        "DISCOVERY-003",
+        "DISCOVERY-004",
+        "PERSIST-006",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Témoignage restauré, famille Archives et mémoire, découverte originale candidate. Auditer atlas, ruines, fossiles, journal et collections existants; comparer Yautja_Base/Alien_Base.  Définir contexte, site, strate ou compartiment, provenance, état, scan biomask, relevé, restauration fictive, droits de collecte et alternatives in situ, exposition et entrée codex. Assets 2D/3D selon mode, PBR, LOD, streaming et collision. DiscoveryId/SiteId/ArtifactInstanceId/ReceiptId persistants, éviter duplication et récompense répétée. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et déduplication",
+        "contexte et droits",
+        "scan et journal",
+        "collecte ou relevé sans duplication",
+        "exposition et reprise",
+        "tests et mesures documentés"
+      ]
+    }
+  ]
+}

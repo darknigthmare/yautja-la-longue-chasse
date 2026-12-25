@@ -201,3 +201,5 @@ export function individual(seed: number) {
   const r = (n: number) => spatialHash(Math.floor(seed * 1e7) & 0xfffff, n, 3, 991) * 2 - 1;
   return {size: 1 + .14 * r(1), girth: 1 + .1 * r(2), tint: r(3), light: 1 + .16 * r(4), mark: 1 + .35 * r(5), phase: r(6) * 3.14};
 }
+/** Horns that a hunter could take, on the beast that holds this niche here. */
+export const beastHorns = (w: ExoWorld, biome: string, niche: Niche) => ecologyOf(w, biome).beasts[niche].ornament === 1;

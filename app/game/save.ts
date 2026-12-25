@@ -48,6 +48,7 @@ import { isFuturePathObjectsV158, normalizePathObjectsV158 } from "./systems/pat
 import { isFutureHeritageV152, keepsHeritageLineageV152, normalizeHeritageV152 } from "./systems/heritageV152";
 import { hardcoreStatusV155, isFutureHardcoreV155, normalizeHardcoreV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import { isFutureBlackGodV162, normalizeBlackGodV162 } from "./systems/blackGodV162";
+import { exileFinaleWriteAllowedV1, isFutureExileFinaleV1, normalizeExileFinaleV1 } from "./systems/exileFinaleStateV1";
 import { inspectLifePathsV1, lifePathsSuccessorV1, retiredLifeWriteAllowedV1 } from "./systems/lifePathsV1";
 import { inspectApprenticeMentorshipV2, apprenticeMentorshipSuccessorV2 } from "./systems/apprenticeMentorshipV2";
 import { apprenticeTrialCampaignConsistencyV5 } from "./systems/apprenticeTrialV5";
@@ -1653,6 +1654,9 @@ export function normalizeSave(value: unknown): SaveGame {
           : source.enforcerPursuitV5 as SaveGame["enforcerPursuitV5"];
       })(),
     }),
+    ...(source.exileFinaleV1 === undefined ? {} : {
+      exileFinaleV1: source.exileFinaleV1 === null ? null : normalizeExileFinaleV1(source.exileFinaleV1, validIsoDate(source.createdAt, fallback.createdAt)),
+    }),
     ...(source.blackGodV162 === undefined ? {} : {
       blackGodV162: source.blackGodV162 === null ? null : normalizeBlackGodV162(source.blackGodV162, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -2222,6 +2226,10 @@ function inspectSavePayloadContent(value: unknown, planetaryFailure: SaveImportP
   if (value.hardcoreV155 !== undefined && value.hardcoreV155 !== null) {
     if (isFutureHardcoreV155(value.hardcoreV155)) return { save: null, failure: "future-version" };
     if (typeof value.createdAt !== "string" || !normalizeHardcoreV155(value.hardcoreV155, value.createdAt)) return { save: null, failure: "invalid-save" };
+  }
+  if (value.exileFinaleV1 !== undefined && value.exileFinaleV1 !== null) {
+    if (isFutureExileFinaleV1(value.exileFinaleV1)) return { save: null, failure: "future-version" };
+    if (typeof value.createdAt !== "string" || !normalizeExileFinaleV1(value.exileFinaleV1, value.createdAt)) return { save: null, failure: "invalid-save" };
   }
   if (value.blackGodV162 !== undefined && value.blackGodV162 !== null) {
     if (isFutureBlackGodV162(value.blackGodV162)) return { save: null, failure: "future-version" };
@@ -2839,6 +2847,7 @@ function persistCampaign(
       if (!companionDeathWriteAllowedV4(previous, requested)) return failed("save-conflict", previous);
       if (!keepsPlanetaryCampCargoV1(previous, requested)) return failed('save-conflict', previous);
       if (!keepsPlanetaryProgressV1(previous, requested)) return failed('save-conflict', previous);
+      if (!exileFinaleWriteAllowedV1(previous, requested)) return failed("save-conflict", previous);
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);
       if (!apprenticeMentorshipSuccessorV2(previous, requested) || !badBloodPredationSuccessorV2(previous, requested) ||

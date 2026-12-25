@@ -1,0 +1,9 @@
+# SPEE V24 — Consolidation générale
+14 sources épinglées, 1042 IDs uniques, 202 tickets techniques existants. 872 candidats sans référence inconnue (pas prêts à exécuter), 170 avec au moins une référence inconnue. 8 IDs CITY absents de l'index : CITY-002/003/004/005/007/008/009/010. Les 12 tickets CITY documentaires doivent être revus ensemble avant extension de l'index et recalcul de politique/orchestrateur; ne pas les déclarer résolus automatiquement.
+
+## Priorités proposées
+P0 : ancestry, sauvegardes, audit Base, exécution des tests existants, validation des dépendances CITY. P1 : fondations partagées RENDER-001 (776 références), STREAM-004 (536), LIFE-003 (254), TERRAIN-002 (242), WORLD-002 (236), PERSIST-006 (208), PERSIST-002 et EVENT-001 (200 chacun). La fréquence ne remplace pas l'ordre topologique. P2 : prototypes déjà définis dans les annexes, après validation des gates. P3 : extensions par famille.
+## Déduplication
+14 groupes de noms normalisés identiques : six couples lieu/module (marché, forge, atelier biomask, clinique, atelier prothèses, station transit), quatre couples monde/biome (forêt tempérée, toundra, océan sous glace, marais), quatre couples scénario/objet ou monde (lune sans air, monde errant, porte monumentale, anneau fragmenté). Réutiliser les assets et l'identité de type lorsque pertinent; garder les IDs de scénario distincts. Aucune fusion automatique. Similarité sémantique et Base non auditées.
+## Exécution
+Registre consolidé read-only, sources épinglées. Codex/Claude Code : un lot par propriétaire de système, audit chemins et SHA, contrat d'interface, tests ciblés, mesures et rollback, revue avant lot suivant. Pas de modification parallèle des mêmes fichiers sans coordination. Tous les candidats NOT_AUTHORIZED. Ne pas modifier l'index 202 ni la politique de l'orchestrateur avant revue des 12 CITY. Aucun test moteur, merge ou deploy.

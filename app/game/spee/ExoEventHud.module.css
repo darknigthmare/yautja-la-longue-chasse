@@ -15,3 +15,5 @@
 .anger[data-calm] {background:#0b1030d9;color:#d7deff}
 .anger[data-calm] strong {color:#b2c0ff}
 @media (max-width:700px) {.anger {top:40%}}
+/* Under the board of the reserve, never behind it. */
+[data-reserve]~.anger {top:max(27%,246px)}

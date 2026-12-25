@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "note": "Contrats de ruche du mode Queen Hunt. Tailles, durées et honneur : bible de campagne, « Mode Queen Hunt » (valeurs proposées par la bible). Interprétations : tous les nombres de combat, le terrain glaciaire, la reine de taille intermédiaire de la ruche moyenne et le détail des matériaux.",
+  "hostMissionId": "ice-cryostalker",
+  "encounterRun": 2,
+  "deathHonourEventId": "hunt-failed",
+  "limits": {
+    "trophies": 500,
+    "depot": 256
+  },
+  "backdrop": "/game/xeno-prime/berceau-v1/fonds/BG05_galeries_lointaines.png",
+  "chamber": {
+    "label": "Chambre de la reine",
+    "width": 1560,
+    "arena": true,
+    "variants": [
+      {
+        "platforms": [
+          {
+            "dx": 120,
+            "y": 512,
+            "width": 280
+          },
+          {
+            "dx": 560,
+            "y": 512,
+            "width": 260
+          }
+        ],
+        "covers": [
+          {
+            "dx": 440
+          }
+        ],
+        "climbables": [],
+        "hazards": [],
+        "traps": [
+          {
+            "dx": 240
+          }
+        ]
+      },
+      {
+        "platforms": [
+          {
+            "dx": 180,
+            "y": 512,
+            "width": 300
+          },
+          {
+            "dx": 620,
+            "y": 512,
+            "width": 240
+          }
+        ],
+        "covers": [
+          {
+            "dx": 510
+          }
+        ],
+        "climbables": [],
+        "hazards": [],
+        "traps": [
+          {
+            "dx": 300
+          }
+        ]
+      }
+    ]
+  },
+  "queen": {
+    "speciesId": "xeno-queen",
+    "sightRange": 780,
+    "agonySeconds": 1.4,
+    "rightMargin": 40,
+    "vulnerability": {
+      "rest": 0.3,
+      "warn": 0.5,
+      "strike": 0.5,
+      "recoil": 1,
+      "open": 1.6
+    },
+    "art": {
+      "frameWidth": 1671,
+      "frameHeight": 941,
+      "baseX": 285,
+      "baseY": 789,
+      "baseWidth": 788,
+      "crestRight": 1395,
+      "crestTop": 174,
+      "mouthX": 325,
+      "mouthY": 650,
+      "bodyTop": 300,
+      "images": {
+        "rest": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A001_059_inspiration.png",
+        "breathWarn": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A037_060_preparation_cadre_059.png",
+        "breath": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A038_096_souffle_actif_cadre_059.png",
+        "biteWarn": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A002_094_anticipation_morsure.png",
+        "bite": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A003_094_fermeture_contact.png",
+        "recoil": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A004_095_retour_repos.png",
+        "open": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A039_061_vulnerable_cadre_059.png",
+        "agony": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A040_097_agonie_cadre_059.png",
+        "dead": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A041_062_morte_cadre_059.png",
+        "harvested": "/game/xeno-prime/berceau-v1/sprites/tete_bulbe/A042_062_prelevee_cadre_059.png"
+      },
+      "breathJet": "/game/xeno-prime/berceau-v1/sprites/props_effets/103_jet_acide_horizontal.png"
+    },
+    "lines": {
+      "breath": "Elle inspire. Quitte le sol ou couvre-toi.",
+      "bite": "La mâchoire s’ouvre. Recule.",
+      "open": "Sa joue est à découvert. Frappe !"
+    }
+  },
+  "trophy": {
+    "id": "trophy-hive-queen",
+    "name": "Crâne de reine",
+    "description": "Le crâne couronné d’une reine de ruche, pris au fond de sa chambre."
+  },
+  "sizes": {
+    "petite": {
+      "content": "Drones et une jeune reine.",
+      "queenLabel": "Jeune reine",
+      "middle": 3,
+      "threatLevel": 3,
+      "queen": {
+        "scale": 0.35,
+        "health": 380,
+        "restSeconds": 2.2,
+        "openSeconds": 4.6,
+        "recoilSeconds": 1.6,
+        "breath": {
+          "range": 780,
+          "height": 100,
+          "damage": 18,
+          "warnSeconds": 1.4,
+          "strikeSeconds": 0.9
+        },
+        "bite": {
+          "range": 210,
+          "height": 170,
+          "damage": 22,
+          "warnSeconds": 1.0,
+          "strikeSeconds": 0.3
+        }
+      },
+      "waves": [
+        {
+          "id": "ruche-petite-drones",
+          "trigger": "start",
+          "triggerId": null,
+          "archetype": "xeno-drone",
+          "count": 3,
+          "health": 60,
+          "damage": 12,
+          "moveSpeed": 180,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 0.9
+        },
+        {
+          "id": "ruche-petite-reveil",
+          "trigger": "boss-phase",
+          "triggerId": "rooted-awake",
+          "archetype": "xeno-drone",
+          "count": 2,
+          "health": 55,
+          "damage": 11,
+          "moveSpeed": 180,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 1.6
+        }
+      ],
+      "waveSpecies": {},
+      "materials": [
+        {
+          "partId": "chitin",
+          "label": "Chitine de reine",
+          "massKg": 6,
+          "volumeUnits": 4
+        }
+      ]
+    },
+    "moyenne": {
+      "content": "Drones, un prétorien et une reine.",
+      "queenLabel": "Reine",
+      "middle": 4,
+      "threatLevel": 4,
+      "queen": {
+        "scale": 0.45,
+        "health": 600,
+        "restSeconds": 2.0,
+        "openSeconds": 4.2,
+        "recoilSeconds": 1.6,
+        "breath": {
+          "range": 780,
+          "height": 100,
+          "damage": 22,
+          "warnSeconds": 1.3,
+          "strikeSeconds": 0.9
+        },
+        "bite": {
+          "range": 270,
+          "height": 170,
+          "damage": 28,
+          "warnSeconds": 0.9,
+          "strikeSeconds": 0.3
+        }
+      },
+      "waves": [
+        {
+          "id": "ruche-moyenne-drones",
+          "trigger": "start",
+          "triggerId": null,
+          "archetype": "xeno-drone",
+          "count": 4,
+          "health": 60,
+          "damage": 12,
+          "moveSpeed": 180,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 0.9
+        },
+        {
+          "id": "ruche-moyenne-gardes",
+          "trigger": "start",
+          "triggerId": null,
+          "archetype": "xeno-praetorian",
+          "count": 1,
+          "health": 150,
+          "damage": 20,
+          "moveSpeed": 130,
+          "threatLevel": 3,
+          "spawnDelaySeconds": 1.4
+        },
+        {
+          "id": "ruche-moyenne-reveil",
+          "trigger": "boss-phase",
+          "triggerId": "rooted-awake",
+          "archetype": "xeno-drone",
+          "count": 2,
+          "health": 55,
+          "damage": 11,
+          "moveSpeed": 180,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 1.6
+        }
+      ],
+      "waveSpecies": {},
+      "materials": [
+        {
+          "partId": "chitin",
+          "label": "Chitine de reine",
+          "massKg": 9,
+          "volumeUnits": 6
+        },
+        {
+          "partId": "frozen-acid",
+          "label": "Acide figé",
+          "massKg": 2,
+          "volumeUnits": 2
+        }
+      ]
+    },
+    "grande": {
+      "content": "Drones, deux prétoriens, des créatures de givre et une reine adulte.",
+      "queenLabel": "Reine adulte",
+      "middle": 5,
+      "threatLevel": 5,
+      "queen": {
+        "scale": 0.54,
+        "health": 860,
+        "restSeconds": 1.8,
+        "openSeconds": 3.8,
+        "recoilSeconds": 1.6,
+        "breath": {
+          "range": 780,
+          "height": 100,
+          "damage": 26,
+          "warnSeconds": 1.2,
+          "strikeSeconds": 0.9
+        },
+        "bite": {
+          "range": 324,
+          "height": 170,
+          "damage": 34,
+          "warnSeconds": 0.8,
+          "strikeSeconds": 0.3
+        }
+      },
+      "waves": [
+        {
+          "id": "ruche-grande-drones",
+          "trigger": "start",
+          "triggerId": null,
+          "archetype": "xeno-drone",
+          "count": 4,
+          "health": 60,
+          "damage": 12,
+          "moveSpeed": 180,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 0.9
+        },
+        {
+          "id": "ruche-grande-givre",
+          "trigger": "start",
+          "triggerId": null,
+          "archetype": "xeno-drone",
+          "count": 2,
+          "health": 75,
+          "damage": 15,
+          "moveSpeed": 170,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 1.2
+        },
+        {
+          "id": "ruche-grande-gardes",
+          "trigger": "start",
+          "triggerId": null,
+          "archetype": "xeno-praetorian",
+          "count": 2,
+          "health": 150,
+          "damage": 20,
+          "moveSpeed": 130,
+          "threatLevel": 3,
+          "spawnDelaySeconds": 1.4
+        },
+        {
+          "id": "ruche-grande-reveil",
+          "trigger": "boss-phase",
+          "triggerId": "rooted-awake",
+          "archetype": "xeno-drone",
+          "count": 3,
+          "health": 55,
+          "damage": 11,
+          "moveSpeed": 180,
+          "threatLevel": 2,
+          "spawnDelaySeconds": 1.6
+        }
+      ],
+      "waveSpecies": {
+        "ruche-grande-givre": "nivalis-k--frost-xeno"
+      },
+      "materials": [
+        {
+          "partId": "royal-crest",
+          "label": "Plaque de crête royale",
+          "massKg": 12,
+          "volumeUnits": 8
+        },
+        {
+          "partId": "frozen-acid",
+          "label": "Acide figé",
+          "massKg": 3,
+          "volumeUnits": 3
+        },
+        {
+          "partId": "royal-resin",
+          "label": "Résine royale",
+          "massKg": 2,
+          "volumeUnits": 2
+        }
+      ]
+    }
+  },
+  "text": {
+    "location": "Ruche de la banquise",
+    "subtitle": "Une reine au bout de la galerie",
+    "briefing": "Suis la galerie jusqu’à la chambre. La reine ne quitte pas son socle : elle prévient avant chaque attaque, puis découvre sa joue après son souffle. Tue-la, prends son crâne, ressors vivant.",
+    "tracked": "La chambre de la reine est au bout de la galerie.",
+    "success": "La reine est morte et tu es sorti avec son crâne.",
+    "failureHint": "Saute sur un rebord ou reste derrière un pilier quand elle souffle. Frappe quand sa joue s’ouvre.",
+    "boss": {
+      "label": "Tuer la reine",
+      "description": "Affronte la reine au fond de la ruche, puis prends son crâne."
+    },
+    "extract": {
+      "label": "Ressortir",
+      "description": "Rejoins le câble de remontée avec le crâne."
+    },
+    "outcomes": {
+      "reussi": "Contrat rempli",
+      "echoue": "Contrat perdu",
+      "replie": "Repli"
+    },
+    "phase": "Sur son socle",
+    "controlActionIds": [
+      "hunt.moveLeft",
+      "hunt.moveRight",
+      "hunt.jump",
+      "hunt.melee",
+      "hunt.weaponPrimary",
+      "hunt.toggleCloak",
+      "hunt.interact"
+    ]
+  }
+}

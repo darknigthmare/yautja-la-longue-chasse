@@ -52,6 +52,9 @@ function scatter(cell:number,share:number,low:number,high:number,small:number,wi
   };
 }
 
+/** Depth of a river bed at a distance counted in half widths. */
+export const riverBed=(s:number)=>{const d=Math.abs(s);return d<waters.bank?waters.depth*(1-step(d,.55,waters.bank)):0;};
+
 type Biome=keyof typeof tuning.biomes;
 /** What one world changes to the forms of its biome: factors, and a river when it has one. */
 export type Character={relief?:Partial<Record<'peaks'|'cliffs'|'gorges'|'spires'|'needle'|'craters'|'strata',number>>;stream?:{width:number}};

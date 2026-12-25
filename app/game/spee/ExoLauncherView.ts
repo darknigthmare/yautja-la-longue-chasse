@@ -2,6 +2,7 @@ import * as T from 'three';
 import {launcherModel, projectileModel} from './ExoLauncherModels';
 import {flightTuning, launcherOf, stockLeft, swollen, type Launcher, type LauncherSlot} from './exoLaunchers';
 import tuning from './data/exoHuntTuning.json';
+import {bareOf, Reveal} from './yautjaVeil';
 import type {ArmsKit} from './exoArsenal';
 import {handheld, handling} from './exoHandling';
 import {unfolded} from './ExoHandPoses';
@@ -59,6 +60,8 @@ export class ExoLauncherView {
   private readonly dots = [0, 1, 2].map(() => new T.Mesh(new T.SphereGeometry(1, 8, 6), new T.MeshBasicMaterial({color: 0xff1f14, fog: false, toneMapped: false})));
   private readonly charge = new T.Mesh(new T.SphereGeometry(1, 16, 12), glow(0xffffff, .85));
   private readonly nets = [0, 1, 2, 3].map(mesh);
+  /** What leaves a hidden hand takes shape on its way. */
+  readonly reveal = new Reveal();
   /** Asked by the hunter's light. */
   readonly light = {at: new T.Vector3(), power: 0, color: new T.Color(0x9beaff)};
 
@@ -139,8 +142,10 @@ export class ExoLauncherView {
     if (w.charge !== undefined) this.sparks(from, w.volley ? 3 : 7, this.light.color.getHex(), 2.4, .03);
   }
   private events(scene: HuntScene, a: Aim) {
+    const unseen = scene.events.some(e => e.type === 'cloak' && !e.on);
     for (const e of scene.events) {
-      if ((e.type === 'plasma' || e.type === 'launch') && e.by) { const w = launcherOf(e.by)!; this.kick = 1; this.leave(w, a, e.aim, (e.blow?.damage ?? w.damage) / w.damage); }
+      if ((e.type === 'plasma' || e.type === 'launch') && e.by) { const w = launcherOf(e.by)!; this.kick = 1; const old = this.shots.length; this.leave(w, a, e.aim, (e.blow?.damage ?? w.damage) / w.damage);
+        if (unseen) for (const body of new Set([...this.shots.slice(old).flatMap(s => s.body ?? []), ...scene.session.hunt.flight?.id === w.id ? Object.values(this.worn).find(v => v.w === w)?.loads.slice(0, 1) ?? [] : []])) this.reveal.start(body, .24); }
       if (e.type === 'wound' && e.by) for (const s of this.shots) if (s.w.id === e.by && !s.age) s.weak ||= e.weak;
       if (e.type === 'wound' && e.by && launcherOf(e.by)?.chain) { const p = a.places.get(e.id); if (p) { this.sparks(p.clone().setY(p.y + 1), e.weak ? 24 : 14, e.weak ? 0xffc36b : 0x9c1a26, 4.6); this.sparks(p.clone().setY(p.y + 1), 8, 0xdff4ff, 5, .03); } }
       if (e.type === 'netted' && launcherOf(e.by)) this.caught.set(e.id, e.by); // A wave or a wire holds without a net.
@@ -210,7 +215,7 @@ export class ExoLauncherView {
   private string(g: T.Group, load: number, nocked: boolean) {
     const line = g.getObjectByName('string') as T.Line | undefined; if (!line) return;
     const at = line.geometry.attributes.position as T.BufferAttribute; if (at.getZ(1) !== .2 + .42 * load) { at.setZ(1, .2 + .42 * load); at.needsUpdate = true; }
-    let arrow = g.getObjectByName('nocked'); if (!arrow && nocked) { arrow = Object.values(this.worn).find(v => v.w.shot === 'arrow')!.loads[0].clone(true); arrow.name = 'nocked'; arrow.rotation.set(0, 0, 0); g.add(arrow); }
+    let arrow = g.getObjectByName('nocked'); if (!arrow && nocked) { arrow = Object.values(this.worn).find(v => v.w.shot === 'arrow')!.loads[0].clone(true); bareOf(arrow); arrow.name = 'nocked'; arrow.rotation.set(0, 0, 0); g.add(arrow); }
     if (arrow) { arrow.visible = nocked; arrow.position.set(0, 0, -.22 + .42 * load); arrow.scale.setScalar(1); }
   }
   /** Bolts, beams and everything a barrel sends straight ahead. */
@@ -228,6 +233,7 @@ export class ExoLauncherView {
         if (k < 1 || beam) { this.light.at.copy(beam ? s.to : at); this.light.color.set(w.tint); this.light.power = a.still ? 0 : beam ? 16 : 22; }
       } else if (s.body) {
         s.body.visible = k < 1; s.body.position.copy(at); if (w.shot === 'arrow' || w.shot === 'bolas') s.body.position.y += Math.sin(k * PI) * s.from.distanceTo(s.to) * .02; s.body.lookAt(s.from); s.body.scale.setScalar(1.3); if (w.shot === 'bolas') s.body.rotateX(s.age * 24); else s.body.rotateZ(s.age * 12);
+        if (k < 1 && this.reveal.showing(s.body)) this.sparks(at, 2, 0xcfeaff, 1.4, .045);
         if (w.shot === 'missile' && k < 1) { this.sparks(at, 1, 0xffb066, .8, .05); this.light.at.copy(at); this.light.color.set(0xffb066); this.light.power = a.still ? 0 : 10; }
       }
       if (k === 1 && !s.done) {
@@ -247,6 +253,7 @@ export class ExoLauncherView {
     at.addScaledVector(a.side, f.home ? bow : -bow * .5); at.y += bow * .3; this.flown.lerp(at, 1 - Math.exp(-a.dt * 26));
     // Flat like a wheel lying down, a little banked, and turning fast.
     body.visible = true; body.position.copy(this.flown); body.rotation.set(0, 0, PI / 2 + (f.home ? -.3 : .22), 'ZYX'); body.rotateX(a.time * (a.still ? 6 : 38)); body.scale.setScalar(Math.max(1.25, this.flown.distanceTo(a.camera.position) * .05));
+    if (this.reveal.showing(body)) this.sparks(this.flown, 2, 0xcfeaff, 1.4, .045);
     if (v.w.shot === 'disc') { this.light.at.copy(this.flown); this.light.color.set(v.w.tint); this.light.power = a.still ? 1 : 3; }
   }
   /** Shafts to take back and charges about to burst. */

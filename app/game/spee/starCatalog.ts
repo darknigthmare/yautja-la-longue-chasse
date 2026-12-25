@@ -3,6 +3,7 @@ import {projectPlanetarySystemV1} from '../systems/planetaryOrbitV1';
 import {interstellarTrafficForV2} from '../systems/interstellarTrafficV2';
 import {AU,type Vec3} from './solar';
 import {generateFrontier,isFrontier} from './frontier';
+import {RESERVE_ID,reserveSystem} from './exoReserve';
 
 // The game registry owns identities. Its chart coordinates never become SI
 // distances. The synthetic dynamics below have an explicit, versioned origin.
@@ -82,7 +83,10 @@ export const STAR_SYSTEMS:readonly StarSystem[]=Object.freeze(GALAXY_SYSTEM_REGI
   return Object.freeze({id:s.id,name:s.name,starName:s.starName,starClass:s.starClass,summary:s.summary,
     sector:sector.name,accent:s.accent,bodies,suns,entry,pilots:Object.freeze(pilots)});
 }));
-const catalog=new Map(STAR_SYSTEMS.map(s=>[s.id,s]));
+/** The hunting grounds of the clans: charted, but outside the public list. */
+export const RESERVE_SYSTEM:StarSystem=reserveSystem(G,AU,solarMass);
+const catalog=new Map([...STAR_SYSTEMS,RESERVE_SYSTEM].map(s=>[s.id,s]));
+export {RESERVE_ID};
 const recent=new Map<string,StarSystem>();
 let current:StarSystem|undefined;
 export const FRONTIER_CACHE_LIMIT=8;

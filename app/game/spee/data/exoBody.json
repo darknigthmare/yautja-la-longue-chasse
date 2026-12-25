@@ -1,0 +1,18 @@
+{
+  "wound": {
+    "light": 14, "grave": 27, "closeSeconds": 420, "scarMax": 3,
+    "pace": [1, 0.94, 0.82], "reach": [1, 0.94, 0.85], "breath": [1, 0.9, 0.75]
+  },
+  "care": {"needleAt": 0.47, "needleShare": 0.35, "clampAt": 0.7, "cryM": 34},
+  "words": {
+    "field": [[0, "Trousse ouverte"], [0.15, "Liquide sur la plaie"], [0.36, "Seringue"], [0.58, "Pince · Il va crier"], [0.76, "Il range"]],
+    "burner": [[0, "Trousse ouverte"], [0.14, "Brûleur et solvant"], [0.3, "Gel cautérisant"], [0.6, "Grande aiguille · Il va crier"], [0.76, "Il range"]],
+    "stapler": [[0, "Trousse ouverte"], [0.15, "Agrafes"], [0.6, "Dernière agrafe · Il va crier"], [0.76, "Il range"]],
+    "torch": [[0, "Pistolet de soin"], [0.2, "Cautérisation"], [0.6, "Dernier passage · Il va crier"], [0.76, "Il range"]],
+    "leaves": [[0, "Feuille mâchée"], [0.42, "Feuille sur la plaie"], [0.6, "Il serre · Il va crier"], [0.76, "Il se relève"]]
+  },
+  "slots": {
+    "leftArm": "Bras gauche", "rightArm": "Bras droit", "leftLeg": "Jambe gauche", "rightLeg": "Jambe droite", "torso": "Flanc"
+  },
+  "severity": ["", "entaille", "plaie ouverte"]
+}

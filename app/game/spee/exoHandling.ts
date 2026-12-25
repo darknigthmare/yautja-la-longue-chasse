@@ -50,11 +50,13 @@ export class HandlingState {
     this.out = {main: 0, caster: 0, ranged: 0}; this.wanted = {main: false, caster: false, ranged: false}; this.until = {main: 0, caster: 0, ranged: 0};
     this.kept = this.idle = this.care = null; this.caught = this.calm = 0; this.cared = -1;
   }
+  /** Everything goes back to its place. */
+  free() { this.kept = this.idle = null; this.calm = 0; this.until = {main: 0, caster: 0, ranged: 0}; }
   /** Nothing, the main weapon, what is thrown, then a pistol: whatever a hand can hold. */
   cycle(kit: ArmsKit) {
     const order = [null, ...(['main', 'ranged', 'caster'] as const).filter(s => handheld(kit, s))];
     this.kept = order[(order.indexOf(this.kept) + 1) % order.length]; this.calm = 0; this.idle = null;
-    if (!this.kept) this.until = {main: 0, caster: 0, ranged: 0};
+    if (!this.kept) this.free();
     return this.kept;
   }
   /** The one in the fist right now. */

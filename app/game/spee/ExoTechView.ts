@@ -1,7 +1,7 @@
 import * as T from 'three';
 import tuning from './data/exoHuntTuning.json';
 import {falconPath, plantedReady, techTuning, type PlantedKind} from './exoTech';
-import {careModel, falconModel, gauntletModel, glow, glyph, hookModel, laserModel, mineModel, shieldModel, shockModel, siftModel} from './ExoTechModels';
+import {falconModel, gauntletModel, glow, glyph, hookModel, laserModel, mineModel, shieldModel, shockModel, siftModel} from './ExoTechModels';
 import {sameExoWorld, type ExoWorld} from './exoBestiary';
 import {ExoRelicView} from './ExoRelicView';
 import type {ExoCombatView} from './ExoCombatView';
@@ -39,8 +39,6 @@ export class ExoTechView {
   private readonly falcon = falconModel();
   private readonly shield = {near: shieldModel(), far: shieldModel()};
   private readonly lid = {near: gauntletModel(), far: gauntletModel()};
-  private readonly care = careModel();
-  private readonly needle: T.Object3D;
   private readonly hook = hookModel();
   private readonly cable: T.Mesh;
   private readonly map = new T.Group();
@@ -65,7 +63,6 @@ export class ExoTechView {
     const {mine, laser, shock} = techTuning.devices, many = (n: number, make: () => T.Object3D) => Array.from({length: n}, make) as T.Group[];
     this.pools = {mine: many(mine.carry, mineModel), laser: many(laser.carry, () => laserModel(techTuning.laser.reachM)), shock: many(shock.carry, shockModel), sift: [siftModel()], destruct: [gauntletModel()]};
     for (const g of [this.lid.near, this.lid.far, this.pools.destruct[0]]) for (const s of g.userData.signs as T.Mesh[]) s.userData.shared = true;
-    this.needle = this.care.userData.syringe as T.Object3D;
     this.cable = new T.Mesh(new T.CylinderGeometry(.006, .006, 1, 5).translate(0, .5, 0).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({color: 0x15181b, roughness: .5, metalness: .4}));
     const lines: number[] = []; for (let z = 0; z < GRID; z++) for (let x = 0; x < GRID; x++) { const i = z * GRID + x; if (x < GRID - 1) lines.push(i, i + 1); if (z < GRID - 1) lines.push(i, i + GRID); }
     const skin = {transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false, toneMapped: false} as const;
@@ -79,7 +76,7 @@ export class ExoTechView {
     this.drops = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), new T.MeshBasicMaterial({color: 0x4aa8ff, fog: false, toneMapped: false}), DROPS);
     this.stain = new T.Mesh(puddle(), new T.MeshBasicMaterial({vertexColors: true, side: T.DoubleSide, ...skin, blending: T.NormalBlending, polygonOffset: true, polygonOffsetFactor: -2}));
     for (const m of [this.relief, this.pips, this.drops, this.cable]) m.frustumCulled = false;
-    this.root.add(...Object.values(this.pools).flat(), this.falcon, this.care, this.needle, this.hook, this.cable, this.map, ...this.blast, this.wave, this.drops, this.stain, this.relics.root);
+    this.root.add(...Object.values(this.pools).flat(), this.falcon, this.hook, this.cable, this.map, ...this.blast, this.wave, this.drops, this.stain, this.relics.root);
     this.hide();
   }
 
@@ -119,7 +116,6 @@ export class ExoTechView {
     const {far} = v.combat.wrist, hand = eye.clone().addScaledVector(side, -.2).addScaledVector(ahead, .75).setY(eye.y - .14);
     if (!v.first && far && tech.line) { far.updateWorldMatrix(true, false); far.localToWorld(hand.set(0, -.42, 0)); }
     this.haul(tech.line, now, v, at, hand);
-    this.treat(hunt.healUntil ? 1 - (hunt.healUntil - now) / tuning.hunter.healTicks : 0, v, ahead, side);
     this.picture(tech.map && !hunt.healUntil && tech.shield === null, scene, v, eye, ahead, side);
 
     this.relics.update(scene, {at, feet: v.feet, eye, ahead, side, camera: v.camera, combat: v.combat, first: v.first, yaw: v.yaw, dt, time: v.time, places: v.places, hoist: v.hoist, still}, this.open > .3);
@@ -178,18 +174,6 @@ export class ExoTechView {
     const end = at(line.to), prey = line.prey && v.places.get(line.prey); if (prey) end.copy(prey).setY(prey.y + 1); else end.y += line.rise + .05;
     const far = hand.distanceTo(end), tip = hand.clone().lerp(end, Math.min(1, (now - line.from) / hz * techTuning.hook.flyMps / Math.max(1, far)));
     this.hook.position.copy(tip); this.hook.lookAt(hand); this.cable.position.copy(hand); this.cable.lookAt(tip.clone().multiplyScalar(-1).addScaledVector(hand, 2)); this.cable.scale.z = hand.distanceTo(tip);
-  }
-
-  /** The case on the ground before the knee, and the needle that goes in and lights the wound. */
-  private treat(k: number, v: View, ahead: T.Vector3, side: T.Vector3) {
-    const on = k > 0; this.care.visible = this.needle.visible = on; if (!on) return;
-    const put = v.feet.clone().addScaledVector(ahead, .72).addScaledVector(side, .26); put.y = v.surface(put.x, put.z) + .02;
-    this.care.position.copy(put); this.care.rotation.y = -v.yaw + .3; (this.care.userData.lid as T.Group).rotation.x = -2 * Math.min(1, k * 6, (1 - k) * 8);
-    const press = k > .3 && k < .8 ? Math.sin((k - .3) / .5 * Math.PI) : 0, {far} = v.combat.wrist;
-    if (v.first) {
-      const q = v.camera.quaternion; this.needle.position.set(.0 - .03 * press, -.13 - .05 * press, -.44).applyQuaternion(q).add(v.camera.position);
-      this.needle.quaternion.copy(q).multiply(new T.Quaternion().setFromEuler(new T.Euler(-.7, .75, 0))); this.needle.scale.setScalar(.9);
-    } else if (far) { far.updateWorldMatrix(true, false); this.needle.position.set(-.05, -.16, -.12 + .04 * press); far.localToWorld(this.needle.position); this.needle.rotation.set(-.9, -v.yaw, 0, 'YXZ'); this.needle.scale.setScalar(1.3); }
   }
 
   /** A small red country above the wrist, the right way round: what lies north in it lies north outside. */

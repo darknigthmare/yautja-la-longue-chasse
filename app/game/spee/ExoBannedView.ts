@@ -2,7 +2,9 @@ import * as T from 'three';
 import {bannedLaser, bannedTuning, type BannedFoe} from './exoBanned';
 import {glyph, gauntletModel} from './ExoTechModels';
 import {launcherModel} from './ExoLauncherModels';
-import {wristModel} from './ExoArsenalModels';
+import {weaponModel, wristModel} from './ExoArsenalModels';
+import {ARENA_RIVALS} from './exoArena';
+import {entryPoses} from './arenaGestures';
 import {stand} from './ExoMountView';
 import {animateHunter} from './models';
 import {become, hold, masks, roar, unmask, yautja} from './yautjaHunter';
@@ -13,8 +15,10 @@ import type {ExoPoint} from './exoTerrain';
 const {end, care} = bannedTuning, {smoothstep, damp, lerp, clamp} = T.MathUtils;
 const THIGH = .45, SHIN = .44, ANKLE = .075;
 /** Weapons that go with each body. */
+const poles = new Map(ARENA_RIVALS.flatMap(r => r.pole ? [[r.id, r.pole] as const] : []));
 const arms: Record<string, [wrist: string, caster: string]> = {
   exile: ['exile', 'arena-caster'], berserker: ['scimitar', 'rail-caster'], falconer: ['tracker', 'forest-caster'], tracker: ['tracker', 'forest-caster'],
+  ...Object.fromEntries(ARENA_RIVALS.map(r => [r.id, [r.wrist, 'arena-caster']])),
   scythes: ['exile', 'temple-caster'], brother: ['envoy', 'arena-caster'], fugitive: ['elder', 'round-caster'], castle: ['samurai', 'jungle-caster'],
 };
 /** Angles of the whole body: trunk, right arm, left arm, then thigh and knee of each side. */
@@ -48,7 +52,7 @@ function wanted(s: BannedFoe): Pose {
     case 'recover': return poses.spent;
     case 'reel': return poses.reel;
     case 'care': return s.tick - s.since < care.ticks * .55 ? poses.rest : poses.care;
-    case 'swear': return poses.oath;
+    case 'swear': return s.gesture ? {...REST, ...entryPoses[s.gesture]} : poses.oath;
     case 'down': return s.torn ? poses.fallen : s.oath === 'sworn' ? poses.yield : poses.count;
     case 'dead': case 'spent': return poses.fallen;
     default: return poses.rest;
@@ -92,7 +96,8 @@ export class ExoBannedView {
   private gait = 0;
   private mode = '';
 
-  constructor() { this.root.add(...this.beams, ...this.dots, ...this.bolts); this.root.visible = false; }
+  /** `key`: the name under which blood and sparks find this one. */
+  constructor(private readonly key = 'banni') { this.root.add(...this.beams, ...this.dots, ...this.bolts); this.root.visible = false; }
 
   private wear(look: string) {
     const [wrist, caster] = arms[look] ?? arms.exile;
@@ -101,35 +106,36 @@ export class ExoBannedView {
     this.gear.forEach(free); this.gear = [];
     const trunk = this.body.children[0], put = (to: string | null, m: T.Object3D) => { (to ? trunk.getObjectByName(to)! : trunk).add(m); this.gear.push(m); };
     for (const s of [1, -1]) { const m = wristModel(wrist); m.position.set(.06 * s, -.13, -.1); m.rotation.set(-Math.PI / 2, 0, 0); m.scale.set(1.5 * s, 1.35, 1.22); put('elbow' + s, m); }
+    const pole = poles.get(look); if (pole) { const m = weaponModel(pole); m.position.set(0, -.36, -.03); m.rotation.set(-.62, 0, 0); m.scale.setScalar(1.15); put('elbow1', m); }
     const gun = launcherModel(caster); gun.name = 'gun'; gun.position.set(-.25, .7, .06); gun.scale.setScalar(1.15); put(null, gun);
     trunk.getObjectByName('elbow-1')!.add(this.lid); this.lid.position.set(-.02, -.25, -.085); this.lid.rotation.set(-Math.PI / 2, 0, 0); this.lid.scale.setScalar(1.25);
     this.body.userData.cloaked = undefined; this.bare = 0;
   }
 
   update(scene: BannedScene | null | undefined, v: BannedFrame) {
-    this.root.visible = !!scene; if (!scene) { this.spot = undefined; this.mode = ''; v.places.delete('banni'); return; }
+    this.root.visible = !!scene; if (!scene) { this.spot = undefined; this.mode = ''; v.places.delete(this.key); return; }
     const {foe: s} = scene, {dt} = v;
     this.wear(s.look); const body = this.body!, trunk = body.children[0] as T.Group, to = v.at(s.at), near = !!this.spot && this.spot.distanceTo(to) < 6;
     // The rules move in steps: the body glides between them.
     if (near) this.spot!.lerp(to, 1 - Math.exp(-dt * 22)); else this.spot = to.clone();
     const spot = this.spot!, turned = v.yaw(s.at, s.heading);
     body.position.copy(spot); const was = near ? body.rotation.y : -turned; body.rotation.set(0, was + Math.atan2(Math.sin(-turned - was), Math.cos(-turned - was)) * (1 - Math.exp(-dt * 12)), 0);
-    if (this.mode !== s.mode) { if (s.mode === 'swear' || s.mode === 'down' && s.oath !== 'sworn') roar(body); this.mode = s.mode; }
+    if (this.mode !== s.mode) { if (s.mode === 'swear' && (!s.gesture || s.gesture === 'roar') || s.mode === 'down' && s.oath !== 'sworn') roar(body); this.mode = s.mode; }
 
-    const running = s.pace > 1.2, steps = s.mode === 'shadow' || s.mode === 'close' || s.mode === 'care', moving = running && steps;
+    const strolling = s.pace > .3 && (!!s.leaving || s.mode === 'close'), running = s.pace > 1.2 || strolling, steps = s.mode === 'shadow' || s.mode === 'close' || s.mode === 'care', moving = running && steps;
     this.gait += dt * clamp(s.pace / 4.4, .5, 1.7);
     // Their own mask reads the same veil: only the sight of currents undoes it.
     const veiled = s.veiled && v.vision !== 'current';
-    animateHunter(body, moving || running ? this.gait : v.time, moving, veiled); stand(body);
+    animateHunter(body, moving || running ? this.gait : v.time, moving, veiled, s.pace); stand(body);
     const goal = wanted(s), quick = s.mode === 'strike' ? 34 : s.mode === 'reel' ? 20 : 11, k = 1 - Math.exp(-dt * quick);
     for (const key of Object.keys(REST) as (keyof Pose)[]) this.now[key] = lerp(this.now[key], goal[key], k);
     if (!moving) bend(trunk, this.now, running ? Math.sin(this.gait * 9) * .22 : 0, v.time);
-    else if (s.mode === 'close') for (const [side, x, e] of [['1', this.now.rx, this.now.re], ['-1', this.now.lx, this.now.le]] as const) { trunk.getObjectByName('shoulder' + side)!.rotation.x += x * .55; trunk.getObjectByName('elbow' + side)!.rotation.x = e; }
+    else if (s.mode === 'close' && s.leaving === undefined && s.since) for (const [side, x, e] of [['1', this.now.rx, this.now.re], ['-1', this.now.lx, this.now.le]] as const) { trunk.getObjectByName('shoulder' + side)!.rotation.x += x * .55; trunk.getObjectByName('elbow' + side)!.rotation.x = e; }
     const down = s.mode === 'dead' || s.mode === 'spent' || s.mode === 'down' && s.torn;
     this.laid = damp(this.laid, Number(down), 5, dt);
     if (this.laid > .01) { body.rotateX(this.laid * 1.5); body.position.y += .16 * this.laid; }
     // Under oath the mask leaves the face; after the duel it goes with the winner.
-    const off = s.oath === 'sworn' && s.mode !== 'dead'; this.bare = damp(this.bare, Number(off), s.mode === 'swear' ? 2.6 : 6, dt);
+    const off = s.oath === 'sworn' && s.mode !== 'dead' && !s.masked; this.bare = damp(this.bare, Number(off), s.mode === 'swear' ? 2.6 : 6, dt);
     if (masks(body)) unmask(body, this.bare);
     const plate = trunk.getObjectByName('planet-faceplate'); if (plate) plate.visible = s.mode !== 'dead';
     for (const side of [1, -1] as const) hold(body, side, s.mode !== 'down' && s.mode !== 'dead' && s.mode !== 'swear');
@@ -138,7 +144,7 @@ export class ExoBannedView {
     this.count(s);
     body.updateWorldMatrix(true, true);
     this.light(s, scene.tick, v, body);
-    v.places.set('banni', spot);
+    v.places.set(this.key, spot);
   }
   /** Four windows of signs that go out one after the other. */
   private count(s: BannedFoe) {

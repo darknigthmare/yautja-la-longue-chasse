@@ -7,7 +7,7 @@ const extra = ['systems/activeHuntSave', 'systems/hunterAppearanceIdentityV3', '
   'systems/huntAccessibilityV112', 'systems/clanShipOperations', 'systems/shipInsertionEnergy',
   'systems/companionDeathCampaignV4', 'systems/huntGauntletIdentityV142', 'systems/explorationProgress',
   'systems/lifeActivitiesV2', 'systems/galacticChronologyV1', 'systems/mimicrySaveReferencesV276',
-  'systems/blackGodV162', 'systems/spaceRoutesV159', 'systems/progression', 'systems/enforcerPursuitV5',
+  'systems/blackGodV162', 'systems/exileFinaleStateV1', 'systems/spaceRoutesV159', 'systems/progression', 'systems/enforcerPursuitV5',
   'systems/huntRetreatV1', 'systems/harvestInventoryV112', 'systems/tribunalReparationHuntV147',
   'systems/spaceRescuePresenceR1EF', 'systems/spaceRescuePresenceR1EE', 'systems/spaceRescueRecoveryPresenceR1EH',
   'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'biomaskCampaignBridgeV2', 'systems/biomaskIdentityV2', 'shipCatalogue'];

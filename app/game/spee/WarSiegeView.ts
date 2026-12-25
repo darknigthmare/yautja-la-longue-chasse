@@ -108,7 +108,7 @@ export class WarSiegeView {
     const step = dt > 0 ? Math.hypot(p.x - px, p.z - pz) / dt : 0; a.pace = damp(a.pace, step, 9, dt);
     const going = a.pace > .7, faced = going && !a.ending && a.pace > 1.6 && Math.hypot(x - p.x, z - p.z) > .25 && goal !== poses.back1 && a !== this.hero ? Math.atan2(x - p.x, -(z - p.z)) : heading;
     a.heading = turnTo(a.heading, faced, 1 - Math.exp(-dt * 10)); body.rotation.set(0, -a.heading, 0); a.gait += dt * clamp(a.pace / 5, .45, 1.5);
-    animateHunter(body, going ? a.gait : time + a.heading, going, cloaked);
+    animateHunter(body, going ? a.gait : time + a.heading, going, cloaked, a.pace);
     const g = 1 - Math.exp(-dt * quick); for (const n of Object.keys(goal) as (keyof Pose)[]) a.now[n] = lerp(a.now[n], goal[n], g);
     const trunk = body.children[0];
     if (!going) bend(trunk, a.now, 0, time + a.gait);

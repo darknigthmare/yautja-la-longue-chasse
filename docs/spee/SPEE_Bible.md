@@ -479,3 +479,345 @@ Voir [SPEE_Consolidation_Interactions_V100.md](SPEE_Consolidation_Interactions_V
 La [consolidation V11](SPEE_Consolidation_V110.md) fixe le premier parcours à démontrer. Le Clan Ship sert de base. Le joueur doit partir dans un appareil personnel, se poser à Verdant, reconnaître le terrain et revenir dans le même appareil. Une reprise ne doit créer ni double de l'équipement ni second rapport. La sauvegarde du jeu historique reste séparée.
 
 Pour toute évolution, consulter les [dépendances et arbitrages](SPEE_Dependances_V106.md) et les [scénarios de validation](SPEE_Validation_Ingame_V108.md). Les 150 critères de la [matrice Excel](SPEE_Matrice_V11.xlsx) restent ouverts. La boucle est un objectif de production.
+
+
+## V12.0 — Audit post-PR du 24 décembre 2026
+
+Lire [la consolidation V12](SPEE_Consolidation_V120.md) et [les contrats de production V12](SPEE_Contrats_Production_V120.md). Ils complètent la matrice V11 sans effacer ses critères historiques. Les PR fusionnées ne constituent pas une certification de gameplay; les PR ouvertes doivent être contrôlées avant intégration. Préserver la cohabitation 2D/3D.
+
+
+### V12 — Parité fonctionnelle No Man's Sky
+Voir [47 familles de mises à jour et adaptations Yautja](SPEE_NMS_Extensions_V120.md), du jeu initial à 7.16. Couverture par famille, sous-tickets et correctifs individuels à auditer. Aucun élément original ne doit être présenté comme canon.
+
+
+### V12 — Backlog atomique NMS
+[120 capacités à rapprocher du runtime](SPEE_NMS_Backlog_Atomique_V120.md), réparties en neuf domaines. Ne pas additionner mécaniquement aux critères V11 et tickets V12 : dédupliquer par fonctionnalité et preuve.
+
+
+### V12 — Spécifications verticales NMS
+- [Navigation et pilotage : 14 fiches](SPEE_NMS_Navigation_Detail_V120.md).
+- [Chantier naval et vaisseaux habitables : 62 fiches](SPEE_NMS_Chantier_Naval_V120.md).
+Ces exigences complètent les registres précédents; dédupliquer avant implémentation, préserver les coques officielles et la cohabitation 2D/3D.
+
+- [Activités galactiques : 31 fiches stations, épaves, EVA, économie et abordages](SPEE_NMS_Activites_Galactiques_V120.md). Réutiliser les systèmes de signaux, avaries, abordage et soute existants; vérifier les PR avant développement.
+
+- [Mondes, océans, atmosphères et écosystèmes : 47 fiches](SPEE_NMS_Mondes_V120.md). Réutiliser les générateurs, faune, climat et LOD existants; vérifier les 864 espèces, 208 colosses et 24 catastrophes annoncés, notamment les réactions des compagnons.
+
+- [Bases, tanières, colonies, réserves et forteresses : 45 fiches](SPEE_NMS_Bases_Colonies_V120.md). Réutiliser camps, cités, salles, sièges et réserves existants; propriété, population et ressources persistantes.
+
+- [Compagnons, montures, génétique et arènes : 42 fiches](SPEE_NMS_Compagnons_Arenes_V120.md). Réutiliser les meutes, montures et colosses existants; séparer espèces attestées, règles originales et modes PIT.
+
+- [Survie, ressources, forge, agriculture et économie : 50 fiches](SPEE_NMS_Survie_Artisanat_V120.md). Préserver la priorité chasse/honneur, réutiliser inventaires et ateliers natifs, transactions atomiques et recettes originales identifiées.
+
+- [Grandes Chasses et expéditions : 21 adaptations proposées et 12 contrats transversaux](SPEE_NMS_Grandes_Chasses_V120.md). Relevé exhaustif des expéditions officielles et redux encore requis; archives permanentes, sauvegardes isolées et récompenses idempotentes.
+
+- [Factions, diplomatie, langues et flottes : 39 fiches](SPEE_NMS_Factions_Flottes_V120.md). Séparer espèce, clan, rang, fonction, honneur, réputation et statut juridique; réutiliser guerre de clans et systèmes d'honneur existants.
+
+- [Véhicules, exosquelettes et logistique : 38 fiches](SPEE_NMS_Vehicules_Logistique_V120.md). Réutiliser speeder, montures, plongée, avaries et soute; véhicules officiels sourcés et variantes originales distinctes.
+
+- [Technologies extraterrestres, synthétiques et anomalies : 38 fiches](SPEE_NMS_Technologies_Anomalies_V120.md). Réutiliser capteurs, visions, signaux et missions; séparer technologies attestées et extensions originales.
+
+- [Rendu, animation, audio, performance et accessibilité : 48 fiches](SPEE_NMS_Rendu_Performance_V120.md). Réutiliser moteur et LOD existants, mesurer GPU réel et audio, VR conditionnelle, fidélité sourcée.
+
+
+## V12 — Norme impérative transversale
+**Lecture obligatoire avant tout lot Codex/Claude Code : [Fidélité absolue 1:1 et qualité AAA next-gen](SPEE_NORME_FIDELITE_AAA_V120.md).** Cette norme s'applique à toutes les annexes, aux références Yautja_Base/Alien_Base, à la production d'assets et aux choix technologiques. Une adaptation NMS ne peut contredire un élément attesté. Certification et performances exigent preuves réelles.
+
+- [Coopération, crossplay, cross-save et hubs : 26 fiches](SPEE_NMS_Cooperation_V120.md). Norme AAA et fidélité obligatoire; autorité serveur, droits, reprise et solo intact.
+
+- [Plan d'exécution AAA : 40 lots techniques mesurables](SPEE_AAA_PLAN_EXECUTION_V120.md). Appliquer la norme impérative de fidélité; chaque optimisation exige preuve avant/après, fallback et rollback.
+
+## V12 — Production parallèle technique et contenu
+- [IA, animation et physique AAA : 21 lots](SPEE_AAA_IA_Physique_V120.md).
+- [Contenu jouable, chasses et découvertes : 21 lots](SPEE_NMS_Contenu_Chasses_Decouvertes_V120.md).
+Les deux axes avancent conjointement : contrats techniques partagés, scènes de validation issues du contenu, intégration verticale et norme de fidélité absolue obligatoire. Aucun système parallèle redondant.
+
+- [Génération procédurale AAA : 26 lots](SPEE_AAA_PCG_Terrain_V120.md).
+- [Mondes, biomes et réserves : 37 lots](SPEE_NMS_Contenu_Mondes_Biomes_V120.md).
+Les zones officielles sont verrouillées par références; PCG pour zones non documentées et mondes originaux, sans substitution du canon.
+
+- [Personnages modulaires AAA : 20 lots](SPEE_AAA_Personnages_Modulaires_V120.md).
+- [Races, personnages et customisation : 25 lots](SPEE_NMS_Contenu_Personnages_Custom_V120.md).
+Presets officiels verrouillés par variante et provenance, rig dédié si anatomie incompatible, créations originales séparées; norme AAA et fidélité obligatoire.
+
+- [Combat, VFX et audio AAA : 18 lots](SPEE_AAA_Combat_VFX_V120.md).
+- [Arsenal, visions et chasse Yautja : 23 lots](SPEE_NMS_Contenu_Arsenal_Visions_V120.md).
+Réutiliser arsenal, visions, pièges, blessures et PIT existants; séparer logique de combat et rendu, variantes officielles sourcées et créations originales.
+
+- [Cinématiques temps réel AAA : 15 lots](SPEE_AAA_Cinematiques_V120.md).
+- [Campagnes Predator et AVP : 21 lots](SPEE_NMS_Contenu_Campagnes_V120.md).
+Transitions atomiques, séquences conditionnelles, références scène par scène et sauvegardes isolées; norme AAA et fidélité obligatoire.
+
+- [Architecture et intérieurs AAA : 18 lots](SPEE_AAA_Interieurs_Architecture_V120.md).
+- [Vaisseaux, intérieurs et équipages : 24 lots](SPEE_NMS_Contenu_Vaisseaux_Interieurs_V120.md).
+Graphe de compartiments commun, streaming et pression fictive, plans officiels verrouillés; ne pas certifier l'hybride #473 comme coque film exacte.
+
+- [Faune et écosystèmes AAA : 18 lots](SPEE_AAA_Faune_Ecosystemes_V120.md).
+- [Faune, montures et espèces du lore : 25 lots](SPEE_NMS_Contenu_Faune_V120.md).
+Presets officiels immuables, génétique originale distincte, populations persistantes et réactions aux catastrophes; espèces sapientes traitées séparément.
+
+- [Économie et transactions AAA : 16 lots](SPEE_AAA_Economie_Transactions_V120.md).
+- [Commerce, forge et contrats Yautja : 24 lots](SPEE_NMS_Contenu_Economie_Forge_V120.md).
+Stocks persistants, transactions atomiques et idempotentes, recettes fictives et provenance; réutiliser inventaires, soute et guerre des clans.
+
+- [Batailles et stratégie AAA : 16 lots](SPEE_AAA_Batailles_Strategie_V120.md).
+- [Guerres des clans et conflits galactiques : 24 lots](SPEE_NMS_Contenu_Guerres_Clans_V120.md).
+Réutiliser #474, autorité commune RTS/TPS, simulation agrégée et persistance; objectif 1000 unités à mesurer, pas capacité acquise.
+
+- [Univers persistant et mécanique orbitale AAA : 19 lots](SPEE_AAA_Univers_Orbites_V120.md).
+- [Systèmes stellaires et exploration galactique : 24 lots](SPEE_NMS_Contenu_Univers_Stellaire_V120.md).
+Séparer astronomie mesurée, compression gameplay, canon et ORIGINAL; coordonnées hiérarchiques, temps partagé et persistance; réutiliser #455/#484.
+
+- [Interfaces AAA et HUD : 18 lots](SPEE_AAA_UI_HUD_V120.md).
+- [Interfaces Yautja et encyclopédie : 24 lots](SPEE_NMS_Contenu_Interfaces_Codex_V120.md).
+HUD officiels par variante, extensions modernes distinctes, source d'état commune, accessibilité et profilage; réutiliser interfaces existantes.
+
+- [Moteur audio spatial AAA : 18 lots](SPEE_AAA_Audio_Spatial_V120.md).
+- [Bibliothèque sonore Predator et Alien : 24 lots](SPEE_NMS_Contenu_Audio_Yautja_V120.md).
+Fidélité sonore par variante et droits, spatialisation et audio LOD, perception IA indépendante du mixage, écoute humaine et profilage obligatoires.
+
+- [Survie et états persistants AAA : 16 lots](SPEE_AAA_Survie_Physiologie_V120.md).
+- [Survie, medicomp et progression Yautja : 24 lots](SPEE_NMS_Contenu_Survie_Medicomp_V120.md).
+Réutiliser exposition #467, blessures #479 et survie existante; physiologie fictive par espèce, états persistants et soins atomiques; fidélité sourcée obligatoire.
+
+- [Construction et colonies AAA : 18 lots](SPEE_AAA_Construction_Colonies_V120.md).
+- [Bases, domaines et colonies Yautja : 24 lots](SPEE_NMS_Contenu_Bases_Domaines_V120.md).
+Construction modulaire, réseaux et production persistants, droits territoriaux, plans officiels verrouillés; réutiliser systèmes existants.
+
+- [Physique des véhicules AAA : 18 lots](SPEE_AAA_Physique_Vehicules_V120.md).
+- [Véhicules et transport Yautja/AVP : 24 lots](SPEE_NMS_Contenu_Vehicules_Transport_V120.md).
+Réutiliser contrôleurs, speeder et avaries existants; physique adaptée aux milieux, occupants et cargaisons persistants, variantes officielles sourcées.
+
+- [Fluides et rendu aquatique AAA : 18 lots](SPEE_AAA_Fluides_Abysses_V120.md).
+- [Océans, abysses et chasses aquatiques : 24 lots](SPEE_NMS_Contenu_Oceans_Abysses_V120.md).
+Profil liquide partagé entre rendu, physique, météo et IA; Oceanology-like à qualifier, variantes officielles sourcées et extensions originales distinctes.
+
+- [Mondes souterrains AAA : 18 lots](SPEE_AAA_Souterrains_V120.md).
+- [Pyramides, ruches et exploration souterraine : 24 lots](SPEE_NMS_Contenu_Souterrains_Ruines_V120.md).
+Plans officiels verrouillés, génération volumétrique conditionnelle, solvabilité et persistance; réutiliser V241 et systèmes existants.
+
+- [Climat et catastrophes AAA : 18 lots](SPEE_AAA_Climat_Catastrophes_V120.md).
+- [Climats et événements planétaires : 24 lots](SPEE_NMS_Contenu_Climats_Planetaires_V120.md).
+Réutiliser #467/#469/#471/#484, horloge climatique commune, réactions faune et compagnons, conséquences persistantes et profilage.
+
+- [Végétation et canopée AAA : 18 lots](SPEE_AAA_Vegetation_Canopee_V120.md).
+- [Flore extraterrestre et chasse en canopée : 24 lots](SPEE_NMS_Contenu_Flore_Canopee_V120.md).
+Réutiliser #442/#480 après audit, graphe de branches, croissance et destruction persistantes; SpeedTree/Nanite-like à qualifier, flore officielle sourcée.
+
+- [PNJ et simulation sociale AAA : 18 lots](SPEE_AAA_PNJ_Civilisations_V120.md).
+- [Civilisations, habitants et culture Yautja : 24 lots](SPEE_NMS_Contenu_Civilisations_Culture_V120.md).
+Identité persistante, horaires, relations, économie et réputation partagées; cultures attestées séparées des extensions originales; réutiliser PNJ existants.
+
+- [Narration et missions AAA : 18 lots](SPEE_AAA_Narration_Missions_V120.md).
+- [Campagnes, enquêtes et rivalités Yautja : 24 lots](SPEE_NMS_Contenu_Missions_Rivalites_V120.md).
+Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempotentes; réutiliser campagnes et grandes chasses. Prochaine consolidation : audit officiel NMS version par version et rapprochement code/PR/fiches.
+
+- [Audit officiel NMS — tranche récente, 15 familles](SPEE_Audit_NMS_Officiel_Recent_V120.md). Source officielle consultée; rapprochements préliminaires, pas de verdict d'absence ni de nouveau décompte de fiches.
+
+- [Audit historique NMS 1.x–4.x : 42 entrées](SPEE_Audit_NMS_Historique_V120.md). Résumés officiels et pistes de contrôle technique, lancement à sourcer séparément; pas de verdict runtime.
+
+- [Registre NMS des 23 expéditions](SPEE_Audit_NMS_Expeditions_V120.md) — rapprochements candidats, jalons anciens à vérifier.
+- [Contrat technique des expéditions](SPEE_AAA_Contrat_Expeditions_V120.md) — 12 exigences, déduplication avec grandes chasses obligatoire.
+
+- [Audit approfondi expéditions 01–04](SPEE_Audit_Expeditions_01_04_V120.md) — 4 concepts existants, 28 jalons proposés, HUNTEXP-17 à rattacher à HUNTEXP-02 comme Redux; sources officielles et contrôles techniques.
+
+- [Audit approfondi expéditions 05–08](SPEE_Audit_Expeditions_05_08_V120.md) — 4 concepts existants, 28 jalons proposés, sources officielles 2022, contrats de boucle isolée et Clan Ship.
+
+- [Audit approfondi expéditions 09–12](SPEE_Audit_Expeditions_09_12_V120.md) — 4 concepts existants, 28 jalons proposés, sources officielles 2023–2024; fabrication en base, synthétiques, records et transfert Omega P0.
+
+- [Audit approfondi expéditions 13–16](SPEE_Audit_Expeditions_13_16_V120.md) — 4 concepts existants, 28 jalons proposés; univers isolé, hordes, pêche et portails; sources officielles 2024.
+
+- [Audit approfondi expéditions 17–20](SPEE_Audit_Expeditions_17_20_V120.md) — HUNTEXP-18–21, 28 jalons proposés, sources officielles 2025, contrats P0 construction navale et EVA.
+
+- [Expéditions 21–23 et consolidation](SPEE_Audit_Expeditions_21_23_V120.md) — 21 jalons proposés, 3 candidats HUNTEXP-22–24, alias HUNTEXP-17 conservé; 23 familles rapprochées thématiquement, sources récentes à vérifier, audit code suivant.
+
+- [Audit code P0 — stockage et transitions](SPEE_Audit_Code_P0_01_V120.md) — preuves statiques au SHA e20fdbf, cinq fichiers inspectés dont trois partiellement; aucun test exécuté.
+
+- [Audit code naval 02](SPEE_Audit_Code_Naval_02_V120.md) — quatre coques, simulation V2, acquisition V89 et risques de persistance des avaries; cinq fichiers inspectés, deux partiellement, aucun test exécuté.
+
+- [Audit code planétaire 03](SPEE_Audit_Code_Planetaire_03_V120.md) — culling WebGPU/CPU, terrain WGS84, nuages, herbes et écologie; cinq fichiers dont quatre partiellement inspectés, aucun benchmark.
+
+- [Audit code aquatique et souterrain 04](SPEE_Audit_Code_Aquatique_Souterrain_04_V120.md) — six fichiers, houle analytique, lacs, crues, excavation et ruines; FFT et volumétrie non démontrées, aucun test exécuté.
+
+- [Audit code galeries 05](SPEE_Audit_Code_Galeries_05_V120.md) — six fichiers, seconde couche praticable, limites 16 galeries/54 m, collisions, éboulements, streaming et recette proposée; aucun test exécuté.
+
+- [Audit code faune 06](SPEE_Audit_Code_Faune_06_V120.md) — cinq fichiers, bestiaire déterministe, rendu instancié, chasse, chiens et montures; sept lots de recette, aucun test exécuté.
+
+- [Audit code combat 07](SPEE_Audit_Code_Combat_07_V120.md) — cinq fichiers, arsenal V2, six visions, combat et camouflage; sept lots de contrôle, aucun test exécuté.
+
+- [Audit code personnages 08](SPEE_Audit_Code_Personnages_08_V120.md) — sept fichiers, 22 presets, 19 types de masques, skinning et identité; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code civilisations 09](SPEE_Audit_Code_Civilisations_09_V120.md) — huit fichiers, villes, cinq PNJ, troc et trois types de missions; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code stellaire 10](SPEE_Audit_Code_Stellaire_10_V120.md) — sept fichiers, frontière 48 bits, orbites, navigation, registres bornés et rencontres; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code flottes 11](SPEE_Audit_Code_Flottes_11_V120.md) — six fichiers, trafic, Clan Ship, fret, siège et duel; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code industrie 12](SPEE_Audit_Code_Industrie_12_V120.md) — sept fichiers, inventaires Terre/exoplanètes, cinq améliorations, cinq recettes et récupération; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code construction 13](SPEE_Audit_Code_Construction_13_V120.md) — sept fichiers, quatre modules terrestres, vingt résidences, invités et forge; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code climats 14](SPEE_Audit_Code_Climats_14_V120.md) — neuf fichiers, huit profils, abris, météo, météores et migrations; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code audio 15](SPEE_Audit_Code_Audio_15_V120.md) — sept fichiers, synthèse, spatialisation stéréo, faune, météo et moteur partagé; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code graphismes 16](SPEE_Audit_Code_Graphismes_16_V120.md) — neuf fichiers, shaders, éclairage, textures, occlusion WebGL2 et ombres PCF; huit lots de contrôle, aucun benchmark exécuté.
+
+- [Audit code véhicules 17](SPEE_Audit_Code_Vehicules_17_V120.md) — dix fichiers, Speeder, physique atmosphérique, insertion, atterrissage et treuil; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code interfaces 18](SPEE_Audit_Code_Interfaces_18_V120.md) — huit fichiers, neuf modes de commandes, HUD, atelier, atlas et accessibilité; huit lots de contrôle, aucun test exécuté.
+
+- [Audit code coopération 19](SPEE_Audit_Code_Cooperation_19_V120.md) — six fichiers, salon trois joueurs, WebRTC, récompenses et contrat serveur Clan Wars; huit lots de contrôle, aucun test réseau exécuté.
+
+- [Audit code persistance 20](SPEE_Audit_Code_Persistance_20_V120.md) — sept fichiers, 25 cas de tests déclarés, slots campagne et journal de reprise; huit lots, tests non exécutés.
+
+- [Consolidation exécution 21](SPEE_Consolidation_Execution_21_V120.md) — dix PR SPEE ouvertes relues, dix gates de production et statuts de preuve; aucun test réexécuté.
+
+- [Matrice maîtresse production 22](SPEE_Matrice_Production_22_V120.md) — quinze lots, dépendances, fichiers repères, critères et contrat agents; sprint initial proposé.
+
+- [Tickets fondations 23](SPEE_Tickets_Fondations_23_V120.md) — seize tickets atomiques CORE/PERSIST/QA/HUNTER/COMBAT, dépendances, acceptation et rollback; non exécutés.
+
+- [Tickets exploration et mondes 24](SPEE_Tickets_Exploration_24_V120.md) — 28 tickets SPACE/WORLD/TERRAIN/OCEAN/CAVE/CLIMATE/LIFE, dépendances et acceptation; non exécutés.
+
+- [Tickets construction industrie flottes 25](SPEE_Tickets_Industrie_Flottes_25_V120.md) — 30 tickets BUILD/COLONY/INDUSTRY/ECONOMY/FLEET/VEHICLE/SHIPYARD; dépendances et acceptation, non exécutés.
+
+- [Tickets narration et expéditions 26](SPEE_Tickets_Narration_26_V120.md) — 30 tickets QUEST/STORY/EXPEDITION/RITUAL/FACTION/DISCOVERY/EVENT; dépendances et acceptation, non exécutés.
+
+- [Tickets chasseurs combat customisation 27](SPEE_Tickets_Chasseurs_Combat_27_V120.md) — 33 tickets HUNTER/ANATOMY/CUSTOM/ARMOR/WEAPON/COMBAT/MEDICOMP/TROPHY/VISION; non exécutés.
+
+- [Tickets rendu audio performances 28](SPEE_Tickets_Rendu_Audio_28_V120.md) — 38 tickets RENDER/LIGHT/MATERIAL/STREAM/VFX/AUDIO/SFX/UI/PERF; non exécutés.
+
+- [Tickets réseau cross-save publication 29](SPEE_Tickets_Online_Release_29_V120.md) — 27 tickets ONLINE/SERVER/SYNC/CROSSSAVE/COMMUNITY/SECURITY/RELEASE; non exécutés.
+
+- [Index automatisable des 202 tickets](SPEE_Ticket_Index_V120.json) — extraction des sept annexes, 202 IDs uniques, graphe explicite sans cycle ni référence non résolue après mapping proposé NET-A03 vers SECURITY-002 + SERVER-001 + EXPEDITION-002. Priorités non explicites à revoir; aucun ticket exécuté.
+
+- [Politique orchestrateur 31](SPEE_Orchestrator_Policy_V120.json) — 202 priorités (10 P0 explicites, 168 P1 et 24 P2 au total), 52 groupes de références partagées, 16 tickets sans référence structurée, transitions de statut et gates. Priorités proposées à revoir, conflits par nom de fichier non résolus, aucun agent lancé ni exécution automatique.
+
+- [CLI orchestrateur 32](spee-orchestrator.mjs) — Node.js lecture seule : `node docs/spee/spee-orchestrator.mjs validate|next|conflicts|plan|status|report|evidence|fidelity|release-check`. Contrôle blob Git, IDs, dépendances et cycles; evidence/fidelity checklists seulement; publication refusée. CLI non exécutée dans cette passe.
+
+- [Tests orchestrateur 33](spee-orchestrator.test.mjs) — neuf tests Node.js isolés, intégrité, doublon, dépendance, cycle, statut, altération, candidats et refus publication. Exécution : `node --test docs/spee/spee-orchestrator.test.mjs`. Tests écrits, non exécutés.
+
+- [Cités extraterrestres et chasse aux primes — inspiration Prey 2](SPEE_Cites_Extraterrestres_Prey2_V120.md) — métropoles verticales originales, 12 quartiers, boucle de primes, technologies AAA et 12 tickets candidats hors index 202; références à vérifier.
+
+- [Prey 2 — prototype urbain et carrière de primes](SPEE_Prey2_Vertical_Slice_V120.md) — trois fichiers déjà audités revisités, Khar'Vess original, contrats de données et 12 recettes proposées; aucun test exécuté.
+
+- [Prey 2 — vie urbaine, commerces et transports](SPEE_Prey2_Vie_Urbaine_V120.md) — 24 lieux proposés, agendas persistants, économie, transport et 12 recettes; rattachement CITY existant, non exécuté.
+
+- [Prey 2 — civilisations urbaines](SPEE_Prey2_Civilisations_Urbaines_V120.md) — 12 espèces originales candidates, séparation anatomie/culture, compatibilité habitats et 12 recettes; références officielles à vérifier, non exécuté.
+
+- [Civilisations V2 — Mass Effect / Star Wars / Prey 2](SPEE_Prey2_Civilisations_V2_V120.md) — 24 espèces originales supplémentaires (36 candidates au total), six institutions, justice et compatibilité anatomique; non exécuté.
+
+- [Civilisations V3 — mondes natals et flottes](SPEE_Prey2_Civilisations_V3_V120.md) — 24 nouvelles espèces originales candidates, total 60, habitats et compatibilité navale; non exécuté.
+
+- [Civilisations V4 — fiches 01–12](SPEE_Prey2_Civilisations_Fiches_01_12_V120.md) — 12 mondes, 24 personnages, histoires, institutions, cultures et 12 quêtes originales proposées; non exécuté.
+
+- [Civilisations V4 — fiches 13–24](SPEE_Prey2_Civilisations_Fiches_13_24_V120.md) — 12 mondes, 24 personnages, 12 quêtes supplémentaires; 24 fiches cumulées, non exécuté.
+
+- [Civilisations V4 — fiches 25–36](SPEE_Prey2_Civilisations_Fiches_25_36_V120.md) — 12 mondes, 24 personnages, 12 quêtes et infrastructures multi-anatomies; 36 fiches cumulées, non exécuté.
+
+- [Civilisations V4 — fiches 37–48](SPEE_Prey2_Civilisations_Fiches_37_48_V120.md) — 12 mondes, 24 personnages, 12 quêtes et habitats extrêmes; 48 fiches cumulées, non exécuté.
+
+- [Civilisations V4 — fiches 49–60](SPEE_Prey2_Civilisations_Fiches_49_60_V120.md) — 12 origines, 24 personnages, 12 quêtes et flottes nomades; 60 fiches initiales cumulées, non exécuté.
+
+- [Encyclopédie galactique JSON](SPEE_Galactic_Encyclopedia_V120.json) — extraction réelle des cinq annexes V4, 60 IDs uniques, aucun doublon normalisé de nom ou origine dans ce catalogue; rapprochement Base non effectué, anatomies et technologies structurées à compléter, aucun runtime.
+
+- [Gouvernements et factions galactiques V1](SPEE_Galactic_Factions_V120.md) — 24 organisations candidates (6 reprises, 18 nouvelles), juridictions, traités, routes et simulation; non exécuté.
+
+- [Civilisations V7 — 20 espèces et forces galactiques](SPEE_Civilisations_V7_Forces_Galactiques_V120.md) — 80 espèces candidates au total, 24 identités de factions, agriculture spatiale; JSON V5 reste à 60, non exécuté.
+
+- [Civilisations V8 — fiches 61–80](SPEE_Civilisations_Fiches_61_80_V120.md) — 40 personnages, 20 quêtes, équipements et vaisseaux proposés, boucle agricole; encyclopédie JSON portée à 80 entrées, champs historiques/culturels des 20 nouvelles à compléter, non exécuté.
+
+- [V9 — Stellar Dream et faune](SPEE_Civilisations_V9_Stellar_Dream_V120.md) — SUPPLANTE les entrées 076–080 Cloud Meadow des annexes V7/V8; registre actif corrigé, agriculture conservée, six familles de faune candidates; non exécuté.
+
+- [Faune originale V1](SPEE_Faune_Originale_V1_V120.md) — 30 candidats non sapients, cinq familles de biomes, compagnons/montures conditionnels et simulation écologique; non exécuté.
+
+- [Faune originale V2](SPEE_Faune_Originale_V2_V120.md) — 30 candidats supplémentaires, total documentaire 60, chasse, colosses, abyssaux et parasites fictifs; non exécuté.
+
+- [Faune originale V3](SPEE_Faune_Originale_V3_V120.md) — 40 candidats supplémentaires, total 100 dont deux automates, chenils/écuries, montures et compagnons; non exécuté.
+
+- [Registre faune JSON](SPEE_Fauna_Registry_V120.json) — 100 IDs uniques, 98 biologiques et 2 automates, extraction V1–V3; champs production non définis à null, rapprochement Base non effectué.
+- [Contrat de production faune](SPEE_Faune_Production_V120.md) — fiche technique, prompt Codex/Claude Code et recette; non exécuté.
+
+- [Faune V5 — fiches techniques 001–020](SPEE_Faune_Fiches_001_020_V120.md) — 20 profils chiffrés proposés, registre JSON actualisé, aucun équilibrage ni test validé.
+
+- [Faune V6 — fiches techniques 021–040](SPEE_Faune_Fiches_021_040_V120.md) — 40 profils chiffrés cumulés, colosses et atmosphère, JSON actualisé; aucun test validé.
+
+- [Faune V7 — fiches techniques 041–060](SPEE_Faune_Fiches_041_060_V120.md) — 60 profils chiffrés cumulés, léviathans, abyssaux, blindés et diagnostic fictif; JSON actualisé, aucun test validé.
+
+- [Faune V8 — fiches techniques 061–080](SPEE_Faune_Fiches_061_080_V120.md) — 80 profils chiffrés cumulés, compagnons, chiens et montures, charge totale proposée; JSON actualisé, aucun test validé.
+
+- [Faune V9 — fiches techniques 081–100](SPEE_Faune_Fiches_081_100_V120.md) — 100 profils chiffrés proposés cumulés, dont deux automates; JSON actualisé, zéro validé.
+
+- [Faune V10 — 100 prompts individuels](SPEE_Fauna_Production_Prompts_V120.json) — profils épinglés, dépendances proposées et critères AAA; hors index 202, non exécuté.
+- [Vagues de production faune](SPEE_Fauna_Production_Waves_V120.md) — 18 pilotes proposés et 82 extensions, gates 0–5.
+
+- [Civilisations V11 — 80 prompts individuels](SPEE_Civilisations_Production_Prompts_V120.json) — registre actif épinglé, anatomies, vêtements, architectures, vaisseaux et critères AAA; hors index 202, non exécuté.
+- [Vagues de production civilisations](SPEE_Civilisations_Production_Waves_V120.md) — 12 pilotes proposés et 68 extensions, gates 0–5.
+
+- [Production galactique V12 — 24 prompts factions](SPEE_Galactic_Factions_Production_V120.json) — emblèmes, rôles, sièges, uniformes et flottes, sources épinglées; hors index 202, non exécuté.
+- [Vagues de production factions](SPEE_Galactic_Factions_Production_Waves_V120.md) — 6 pilotes et 18 extensions, gates 0–5.
+
+- [Production galactique V13 — villes et lieux](SPEE_Cities_Production_V120.json) — 6 villes et 24 modules, 30 prompts candidats; hors index 202.
+- [Vagues de production urbaines](SPEE_Cities_Production_Waves_V120.md) — prototype Khar'Vess, recette et gates, non exécuté.
+
+- [Production galactique V14 — 36 transports](SPEE_Transport_Production_V120.json) — 6 familles, prompts candidats hors index 202.
+- [Vagues de production transports](SPEE_Transport_Production_Waves_V120.md) — 6 pilotes, 30 extensions, persistance et trafic; non exécuté.
+
+- [Production galactique V15 — vaisseaux et stations](SPEE_Spacecraft_Production_V120.json) — 30 vaisseaux, 6 stations, 36 prompts candidats hors index 202.
+- [Vagues de production spatiales](SPEE_Spacecraft_Production_Waves_V120.md) — 6 pilotes, 30 extensions, intérieurs et amarrage; non exécuté.
+
+- [Production galactique V16 — mondes](SPEE_World_Production_V120.json) — 36 profils procéduraux, références d'origine extraites et non résolues; hors index 202.
+- [Vagues de production mondes](SPEE_World_Production_Waves_V120.md) — 6 pilotes, 30 extensions, déterminisme et streaming; non exécuté.
+
+- [Production galactique V17 — flore](SPEE_Flora_Production_V120.json) — 100 concepts et prompts, 10 familles, hors index 202.
+- [Vagues de production flore](SPEE_Flora_Production_Waves_V120.md) — 10 pilotes, 90 extensions, Predkour, agriculture et rendu; non exécuté.
+
+- [Production galactique V18 — ressources](SPEE_Resources_Production_V120.json) — 100 concepts et prompts, 10 familles, hors index 202.
+- [Vagues de production ressources](SPEE_Resources_Production_Waves_V120.md) — 10 pilotes, 90 extensions, industrie et transactions; non exécuté.
+
+- [Production galactique V19 — construction](SPEE_Building_Production_V120.json) — 100 modules et prompts, 10 familles, hors index 202.
+- [Vagues de production construction](SPEE_Building_Production_Waves_V120.md) — 10 pilotes, 90 extensions, sockets et transactions; non exécuté.
+
+- [Production galactique V20 — missions](SPEE_Missions_Production_V120.json) — 100 scénarios et prompts, 10 familles, hors index 202.
+- [Vagues de production missions](SPEE_Missions_Production_Waves_V120.md) — 10 pilotes, 90 extensions, événements et persistance; non exécuté.
+
+- [Production galactique V21 — découvertes](SPEE_Discovery_Production_V120.json) — 100 concepts et prompts, 10 familles, hors index 202.
+- [Vagues de production archéologie](SPEE_Discovery_Production_Waves_V120.md) — 10 pilotes, 90 extensions, provenance et collections; non exécuté.
+
+- [Production galactique V22 — climat](SPEE_Climate_Production_V120.json) — 100 profils et événements candidats, 10 familles, hors index 202.
+- [Vagues de production climat](SPEE_Climate_Production_Waves_V120.md) — 10 pilotes, 90 extensions, météo et conséquences persistantes; non exécuté.
+
+- [Production galactique V23 — biomes et sites](SPEE_Biomes_Production_V120.json) — 100 profils et prompts candidats, 10 familles, hors index 202.
+- [Vagues de production biomes](SPEE_Biomes_Production_Waves_V120.md) — 10 pilotes, 90 extensions, terrain, cavernes et streaming; non exécuté.
+
+- [Production galactique V24 — consolidation](SPEE_Content_Consolidation_V120.json) — 1042 IDs uniques, 14 sources épinglées, 170 candidats avec dépendance inconnue, 14 groupes de noms identiques.
+- [Plan de consolidation et priorités](SPEE_Content_Consolidation_Plan_V120.md) — revue CITY, mutualisation, exécution non autorisée; index 202 inchangé.
+
+- V25 — index technique étendu à 214 tickets (12 CITY), politique et fixture alignées, 1042 prompts sans référence inconnue; 11 vagues topologiques, zéro cycle selon recalcul JS. Tests Node non exécutés; aucun agent autorisé, merge ou deploy.
+
+- [V26 — cartographie des références de fichiers](SPEE_File_Ownership_V120.json) — 107 noms documentaires, chemins non vérifiés, conflits potentiels.
+- [Plan de coordination V26](SPEE_File_Ownership_Plan_V120.md) — lots d'audit et verrous exclusifs; non exécuté.
+
+- [V27 — matrice de validation AAA](SPEE_Benchmark_Matrix_V120.json) — 214 tickets et 1042 contenus, preuves requises, NOT_RUN.
+- [Protocole de benchmarks](SPEE_Benchmark_Protocol_V120.md) — trois profils provisoires, dix scènes, aucune mesure réelle.
+
+- [V28 — matrice pipeline assets](SPEE_Asset_Pipeline_Matrix_V120.json) — 1042 candidats classés, audit requis.
+- [Protocole assets 2D/3D](SPEE_Asset_Pipeline_Protocol_V120.md) — provenance, rigs, atlas, GLB, LOD et compression; non exécuté.
+
+- [V29 — matrice audio](SPEE_Audio_Pipeline_Matrix_V120.json) — 70 catégories de cues candidates, liens techniques, audit requis.
+- [Protocole audio AAA](SPEE_Audio_Pipeline_Protocol_V120.md) — spatialisation, mimicry, musique originale, droits et benchmarks; non exécuté.
+
+- [V30 — matrice IA](SPEE_AI_Pipeline_Matrix_V120.json) — 80 capacités candidates, liens techniques, audit requis.
+- [Protocole IA et populations](SPEE_AI_Pipeline_Protocol_V120.md) — décisions bornées, perception, simulation agrégée et validation; non exécuté.
+
+- [V31 — matrice physique](SPEE_Physics_Pipeline_Matrix_V120.json) — 80 capacités candidates, audit requis.
+- [Protocole physique AAA](SPEE_Physics_Pipeline_Protocol_V120.md) — repères, collisions, interactions et budgets; non exécuté.
+
+- [V32 — matrice animation](SPEE_Animation_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
+- [Protocole animation AAA](SPEE_Animation_Pipeline_Protocol_V120.md) — rigs, IK, synchronisation et cinématiques; non exécuté.
+
+- [V33 — matrice VFX](SPEE_VFX_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
+- [Protocole VFX AAA](SPEE_VFX_Pipeline_Protocol_V120.md) — shaders, effets, accessibilité et budgets; non exécuté.
+
+- [V34 — matrice éclairage](SPEE_Lighting_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
+- [Protocole éclairage AAA](SPEE_Lighting_Pipeline_Protocol_V120.md) — illumination, ombres, HDR et budgets; non exécuté.

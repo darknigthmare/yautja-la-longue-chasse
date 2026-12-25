@@ -4,6 +4,7 @@ import {validHuntDate, type ExoWorld} from './exoBestiary';
 import {rangeTo, spatialHash, travel, wrap, type ExoPoint} from './exoTerrain';
 import {banishedAt, type Banished} from './starDuel';
 import {seedOf} from './starCatalog';
+import type {EntryGesture} from './arenaGestures';
 
 /** A banished hunter met on foot. They follow under their veil, fire with three red dots, and can be called to a duel:
  * masks down, blades only. Beaten without that oath, they start the count of their bracelet.
@@ -20,14 +21,18 @@ export type BannedFoe = {
   who: Banished; look: string; tick: number; units: number; at: ExoPoint; heading: number; mode: BannedMode; since: number; until: number;
   hp: number; full: number; side: number; blow: number; hit: boolean; veiled: boolean; shown: number; shots: number; bolts: BannedShot[];
   oath: Oath; faithless: boolean; healed: boolean; wrecked: boolean; hold: number; torn: boolean; pace: number; /** Times in a row without a line of fire. */ blocked: number; /** Where the next shot is fixed. */ blowAt?: ExoPoint;
+  /** Of the arena: a name of their own, a school, and a mask that stays on. */ id?: string; stats?: FoeStats; masked?: boolean;
+  /** How they come in; then, once beaten, how long they have been leaving, and whether they are out. */ gesture?: EntryGesture; leaving?: number; gone?: boolean;
 };
 export type BannedInput = {
   at: ExoPoint; heading: number; pitch: number; radius: number; dodging: boolean; veiled: boolean; still: boolean; holding: boolean;
+  /** Someone else is already on the attack. */ wait?: boolean;
   weapon?: 'blade' | 'plasma'; reachM: number; arc: number; damage: number; /** A gun or a device spoke. */ unfair: boolean; parried: boolean; stunned: boolean;
   /** Ground a hunter can stand on, and a line that no relief cuts. */
   open: (p: ExoPoint) => boolean; clear: (a: ExoPoint, b: ExoPoint) => boolean;
 };
-export const rankOf = (s: Pick<BannedFoe, 'who'>) => data.ranks[s.who.rank];
+export const rankOf = (s: Pick<BannedFoe, 'who' | 'stats'>): FoeStats => s.stats ?? data.ranks[s.who.rank];
+export const foeId = (s: Pick<BannedFoe, 'id'>) => s.id ?? 'banni';
 /** Always the same hunter on the same world, and never the one that the player is. */
 export function bannedLook(who: Banished, own?: string) {
   const n = seedOf(who.system + '/' + who.body + '/visage') % data.looks.length;
@@ -79,6 +84,8 @@ function walk(s: BannedFoe, o: BannedInput, bearing: number, step: number) {
 }
 const face = (s: BannedFoe, bearing: number, k: number) => { s.heading = wrap(s.heading + wrap(bearing - s.heading) * k); };
 
+/** How one fights: a rank of the banished, or a school of the arena. */
+export type FoeStats = {hp: number; speed: number; damage: number; blows: number; tell: number; gap: number; recover: number; bolt: number; shots: number; circleM?: number; circleTicks?: number[]; startM?: number; reach?: number; lunge?: number; answer?: number; breaks?: number};
 /** Changes `s` in place: a banished hunter awake lives in memory only. */
 export function stepBanned(s: BannedFoe, seconds: number, o: BannedInput) {
   const harm: {id: string; damage: number}[] = [], cues: BannedCue[] = [], r = rankOf(s), cue = (type: BannedCue['type'], left?: number) => { cues.push(left === undefined ? {type, at: s.at} : {type, at: s.at, left}); };
@@ -89,10 +96,10 @@ export function stepBanned(s: BannedFoe, seconds: number, o: BannedInput) {
   s.units += seconds * hz;
   while (s.units >= 1 - 1e-9) {
     s.units -= 1; s.tick++;
-    const way = rangeTo(s.at, o.at, o.radius), d = way.distance, over = s.tick >= s.until, armed = !s.wrecked && s.oath !== 'sworn'; s.pace *= .8;
+    const way = rangeTo(s.at, o.at, o.radius), d = way.distance, ringM = r.circleM ?? melee.circleM, pause = r.circleTicks ?? melee.circleTicks, startM = r.startM ?? melee.startM, over = s.tick >= s.until, armed = !s.wrecked && s.oath !== 'sworn'; s.pace *= .8;
     s.bolts = s.bolts.filter(b => {
       if (s.tick < b.until) return true;
-      if (!o.dodging && rangeTo(o.at, b.to, o.radius).distance < aim.missM && o.clear(b.from, b.to)) { harm.push({id: 'banni', damage: r.bolt}); cue('reached'); }
+      if (!o.dodging && rangeTo(o.at, b.to, o.radius).distance < aim.missM && o.clear(b.from, b.to)) { harm.push({id: foeId(s), damage: r.bolt}); cue('reached'); }
       return false;
     });
     // Two bodies never share one place: the banished one gives way.
@@ -122,30 +129,33 @@ export function stepBanned(s: BannedFoe, seconds: number, o: BannedInput) {
         s.shots++; s.veiled = false; s.shown = s.tick + aim.shown; cue('shot'); go(s, 'shadow', between(shadow.ticks, roll(s, 2) * .6)); break;
       case 'close':
         s.veiled = false; face(s, way.bearing, .3);
-        if (d < melee.circleM) { go(s, 'circle', between(melee.circleTicks, roll(s, 3)) >> 1); break; }
-        if (!walk(s, o, way.bearing, r.speed / hz) || over) { s.shots = 0; go(s, 'shadow', shadow.ticks[0]); }
+        if (d < ringM) { go(s, 'circle', between(pause, roll(s, 3)) >> 1); break; }
+        if (!walk(s, o, way.bearing, r.speed / hz) || over) {
+          // Under oath no one hides again: they look for another way in.
+          if (s.oath === 'sworn') { s.side *= -1; go(s, 'close', 6 * hz); break; }
+          s.shots = 0; go(s, 'shadow', shadow.ticks[0]); }
         break;
       case 'circle': {
         face(s, way.bearing, .3);
-        if (d > melee.circleM * 2.6) { go(s, 'close', 6 * hz); break; }
-        const lean = d > melee.circleM ? -.5 : d < melee.circleM * .75 ? .6 : 0;
+        if (d > ringM * 2.6) { go(s, 'close', 6 * hz); break; }
+        const lean = d > ringM ? -.5 : d < ringM * .75 ? .6 : 0;
         if (!walk(s, o, way.bearing + (Math.PI / 2 + lean) * s.side, r.speed * .42 / hz)) s.side *= -1;
-        if (over && d < melee.startM) { s.blow = 0; go(s, 'tell', r.tell); cue('tell'); }
+        if (over && d < startM && !o.wait) { s.blow = 0; go(s, 'tell', r.tell); cue('tell'); }
         break;
       }
       case 'tell': face(s, way.bearing, .25); if (over) go(s, 'strike', melee.strike); break;
       case 'strike':
-        if (d > melee.apartM) walk(s, o, s.heading, Math.min(melee.lungeMps / hz, d - melee.apartM));
-        if (!s.hit && !o.dodging && d < melee.reachM && Math.abs(wrap(way.bearing - s.heading)) < melee.arcDeg * rad) { s.hit = true; harm.push({id: 'banni', damage: r.damage}); cue('reached'); }
+        if (d > melee.apartM) walk(s, o, s.heading, Math.min((r.lunge ?? melee.lungeMps) / hz, d - melee.apartM));
+        if (!s.hit && !o.dodging && d < (r.reach ?? melee.reachM) && Math.abs(wrap(way.bearing - s.heading)) < melee.arcDeg * rad) { s.hit = true; harm.push({id: foeId(s), damage: r.damage}); cue('reached'); }
         if (!over) break;
-        if (++s.blow < r.blows && d < melee.startM) { go(s, 'tell', r.gap); cue('tell'); } else go(s, 'recover', r.recover);
+        if (++s.blow < r.blows && d < startM) { go(s, 'tell', r.gap); cue('tell'); } else go(s, 'recover', r.recover);
         break;
       case 'recover': case 'reel':
         if (!over) break;
         s.side *= -1;
         // Wounded and free of any oath, they break off once to close their wounds.
         if (s.oath !== 'sworn' && !s.healed && s.hp < s.full * care.at) { s.healed = true; s.veiled = true; s.shots = 0; go(s, 'care', care.ticks); cue('care'); }
-        else go(s, 'circle', between(melee.circleTicks, roll(s, 4)));
+        else go(s, 'circle', between(pause, roll(s, 4)));
         break;
       case 'care':
         face(s, way.bearing + Math.PI, .2);
@@ -185,7 +195,7 @@ function receive(s: BannedFoe, o: BannedInput, cue: (type: BannedCue['type']) =>
   const facing = Math.abs(wrap(rangeTo(s.at, o.at, o.radius).bearing - s.heading)), waiting = s.mode === 'circle' || s.mode === 'close';
   // Blades up, they turn a light cut and answer at once. Weight goes through.
   if (o.weapon === 'blade' && waiting && facing < guard.halfArcDeg * rad) {
-    if (o.damage < guard.breaks) { s.hp -= o.damage * guard.factor; cue('turned'); if (s.hp > 0) { s.blow = 0; go(s, 'tell', guard.answer); cue('tell'); return; } }
+    if (o.damage < (rankOf(s).breaks ?? guard.breaks)) { s.hp -= o.damage * guard.factor; cue('turned'); if (s.hp > 0) { s.blow = 0; go(s, 'tell', rankOf(s).answer ?? guard.answer); cue('tell'); return; } }
     else { go(s, 'reel', guard.reel); cue('reel'); }
   }
   if (s.hp > 0) {

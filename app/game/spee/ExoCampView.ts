@@ -144,7 +144,7 @@ export class ExoCampView {
       h.who = fire.who; actor.name = 'halte-hote'; become(actor, fire.who);
       actor.traverse(o => { if (o instanceof T.Mesh) o.castShadow = true; });
     }
-    animateHunter(actor, time, false, false);
+    animateHunter(actor, time, false, false, 0);
     // The ground may slope between the fire and the seat.
     actor.position.set(seatX, chart.position(campPoint(fire, seatX, seatZ, radius)).y - h.root.position.y, seatZ);
     actor.rotation.y = -Math.atan2(-seatX, seatZ) + (talking || wary ? -.45 : .1 * Math.sin(time * .31));

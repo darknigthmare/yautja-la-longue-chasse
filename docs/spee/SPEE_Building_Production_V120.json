@@ -1,0 +1,2347 @@
+{
+  "schemaVersion": 1,
+  "count": 100,
+  "scope": "Original module candidates, not verified gaps or implemented assets",
+  "tasks": [
+    {
+      "id": "PROD-BUILD-001",
+      "name": "Fondation",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Fondation, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-002",
+      "name": "Dalle",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Dalle, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-003",
+      "name": "Mur plein",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mur plein, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-004",
+      "name": "Mur vitré",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mur vitré, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-005",
+      "name": "Angle de mur",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Angle de mur, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-006",
+      "name": "Toiture",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Toiture, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-007",
+      "name": "Pilier",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pilier, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-008",
+      "name": "Poutre",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Poutre, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-009",
+      "name": "Rampe",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Rampe, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-010",
+      "name": "Escalier",
+      "family": "Structure",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Escalier, famille Structure, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-011",
+      "name": "Porte coulissante",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Porte coulissante, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-012",
+      "name": "Porte monumentale",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Porte monumentale, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-013",
+      "name": "Sas pressurisé",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Sas pressurisé, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-014",
+      "name": "Couloir",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Couloir, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-015",
+      "name": "Passerelle",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Passerelle, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-016",
+      "name": "Ascenseur",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Ascenseur, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-017",
+      "name": "Échelle",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Échelle, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-018",
+      "name": "Plateforme Predkour",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Plateforme Predkour, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-019",
+      "name": "Trappe",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Trappe, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-020",
+      "name": "Passage multi-gabarit",
+      "family": "Circulation et accès",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Passage multi-gabarit, famille Circulation et accès, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-021",
+      "name": "Chambre privée",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Chambre privée, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-022",
+      "name": "Salle commune",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Salle commune, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-023",
+      "name": "Cuisine fictive",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Cuisine fictive, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-024",
+      "name": "Sanitaires",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Sanitaires, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-025",
+      "name": "Salle de repos",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Salle de repos, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-026",
+      "name": "Terrasse",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Terrasse, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-027",
+      "name": "Vestiaire",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vestiaire, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-028",
+      "name": "Dressing armures",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Dressing armures, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-029",
+      "name": "Bureau holographique",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Bureau holographique, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-030",
+      "name": "Jardin privé",
+      "family": "Résidence Yautja",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Jardin privé, famille Résidence Yautja, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-031",
+      "name": "Socle de trophée",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Socle de trophée, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-032",
+      "name": "Vitrine",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Vitrine, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-033",
+      "name": "Mur de trophées",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mur de trophées, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-034",
+      "name": "Autel rituel",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Autel rituel, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-035",
+      "name": "Salle de cérémonie",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Salle de cérémonie, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-036",
+      "name": "Archives biomask",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Archives biomask, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-037",
+      "name": "Salle des ancêtres",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Salle des ancêtres, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-038",
+      "name": "Trône de clan",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Trône de clan, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-039",
+      "name": "Étendard",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Étendard, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-040",
+      "name": "Galerie historique",
+      "family": "Trophées et culture",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Galerie historique, famille Trophées et culture, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.   Respecter provenance et identité des trophées; aucun trophée automatique. Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-041",
+      "name": "Chenil",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Chenil, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-042",
+      "name": "Écurie terrestre",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Écurie terrestre, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-043",
+      "name": "Volière",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Volière, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-044",
+      "name": "Bassin de montures",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Bassin de montures, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-045",
+      "name": "Infirmerie animale",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Infirmerie animale, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-046",
+      "name": "Zone de dressage",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Zone de dressage, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-047",
+      "name": "Réserve clôturée",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Réserve clôturée, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-048",
+      "name": "Observatoire de chasse",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Observatoire de chasse, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-049",
+      "name": "Dépôt de matériel",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Dépôt de matériel, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-050",
+      "name": "Plateforme de départ",
+      "family": "Chasse et compagnons",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Plateforme de départ, famille Chasse et compagnons, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.  Préserver AnimalId et besoins des compagnons.  Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-051",
+      "name": "Forge",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Forge, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-052",
+      "name": "Atelier biomask",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Atelier biomask, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-053",
+      "name": "Atelier armures",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Atelier armures, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-054",
+      "name": "Atelier prothèses",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Atelier prothèses, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-055",
+      "name": "Atelier Medicomp fictif",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Atelier Medicomp fictif, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-056",
+      "name": "Raffinerie",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Raffinerie, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-057",
+      "name": "Extracteur",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Extracteur, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-058",
+      "name": "Entrepôt",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Entrepôt, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-059",
+      "name": "Atelier naval",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Atelier naval, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-060",
+      "name": "Recyclage",
+      "family": "Ateliers et industrie",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Recyclage, famille Ateliers et industrie, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-061",
+      "name": "Habitat collectif",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire Habitat collectif, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-062",
+      "name": "Marché",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire Marché, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-063",
+      "name": "Clinique",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire Clinique, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-064",
+      "name": "Cantine",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire Cantine, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-065",
+      "name": "Serre",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire Serre, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-066",
+      "name": "Parcelle agricole",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire Parcelle agricole, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-067",
+      "name": "Centre administratif",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire Centre administratif, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-068",
+      "name": "École",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire École, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-069",
+      "name": "Station de transit",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire Station de transit, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-070",
+      "name": "Centre de secours",
+      "family": "Colonies et services",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "COLONY-001",
+        "COLONY-003"
+      ],
+      "prompt": "Produire Centre de secours, famille Colonies et services, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-071",
+      "name": "Mur d enceinte",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Mur d enceinte, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-072",
+      "name": "Tour de garde",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Tour de garde, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-073",
+      "name": "Porte fortifiée",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Porte fortifiée, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-074",
+      "name": "Cour intérieure",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Cour intérieure, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-075",
+      "name": "Salle du conseil",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Salle du conseil, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-076",
+      "name": "Pyramide modulaire",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Pyramide modulaire, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-077",
+      "name": "Galerie rituelle",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Galerie rituelle, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-078",
+      "name": "Chambre d épreuve",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Chambre d épreuve, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-079",
+      "name": "Arène d entraînement",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Arène d entraînement, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-080",
+      "name": "Crypte historique",
+      "family": "Forteresses et pyramides",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Crypte historique, famille Forteresses et pyramides, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-081",
+      "name": "Dôme sous-marin",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Dôme sous-marin, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-082",
+      "name": "Tunnel immergé",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Tunnel immergé, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-083",
+      "name": "Sas aquatique",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Sas aquatique, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-084",
+      "name": "Module abyssal",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Module abyssal, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-085",
+      "name": "Habitat glaciaire",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Habitat glaciaire, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-086",
+      "name": "Abri volcanique",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Abri volcanique, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-087",
+      "name": "Plateforme flottante",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Plateforme flottante, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-088",
+      "name": "Module orbital",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Module orbital, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-089",
+      "name": "Anneau habitable",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Anneau habitable, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-090",
+      "name": "Abri sans atmosphère",
+      "family": "Habitats extrêmes",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004",
+        "OCEAN-001",
+        "CLIMATE-001"
+      ],
+      "prompt": "Produire Abri sans atmosphère, famille Habitats extrêmes, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur. Vérifier enveloppe, pression et environnement compatible.   Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-091",
+      "name": "Générateur fictif",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Générateur fictif, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-092",
+      "name": "Batterie",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Batterie, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-093",
+      "name": "Conduit énergétique",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Conduit énergétique, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-094",
+      "name": "Filtration atmosphérique",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Filtration atmosphérique, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-095",
+      "name": "Réservoir",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Réservoir, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-096",
+      "name": "Éclairage",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Éclairage, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-097",
+      "name": "Table modulaire",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Table modulaire, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-098",
+      "name": "Siège multi-gabarit",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Siège multi-gabarit, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-099",
+      "name": "Rangement",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Rangement, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-BUILD-100",
+      "name": "Terminal de contrôle",
+      "family": "Réseaux et mobilier",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "BUILD-001",
+        "BUILD-002",
+        "BUILD-003",
+        "BUILD-004",
+        "RENDER-001",
+        "STREAM-004"
+      ],
+      "prompt": "Produire Terminal de contrôle, famille Réseaux et mobilier, module original provisoire. Auditer construction existante, notamment grille et modules 5 m, sauvegardes et Base. Définir dimensions, sockets typés, orientation, support, volume, collisions, accès multi-gabarit, coût fictif via ResourceId validés, droits de propriété, démontage et remboursement explicite. Assets 2D/3D selon mode, PBR, LOD/HLOD, culling, streaming et audio intérieur.    Transactions atomiques, feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "audit et provenance",
+        "sockets et collisions",
+        "accès et propriété",
+        "construction/démontage sans duplication",
+        "sauvegarde et reprise",
+        "tests et mesures documentés"
+      ]
+    }
+  ]
+}

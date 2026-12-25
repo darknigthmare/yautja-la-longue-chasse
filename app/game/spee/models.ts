@@ -6,7 +6,9 @@ import type { FlagshipHullSpec } from '../systems/flagshipHulls';
 import { buildFlagshipShip } from './flagshipShip';
 import { openFlightParts } from './flagshipFlight';
 import { Panels } from './Panels';
-import {stir, yautja} from './yautjaHunter';
+import {glare, stir, veilOf, yautja} from './yautjaHunter';
+import {linger, stride} from './yautjaGait';
+import {hunterLook} from './yautjaRoster';
 export { Panels };
 
 const { PI, sin, cos } = Math;
@@ -362,7 +364,9 @@ export function createHunter(eva = false, id?: string): T.Group {
   return actor;
 }
 
-export function animateHunter(group: T.Group, time: number, moving: boolean, cloaked: boolean) {
+const calm = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined;
+/** `pace` in metres per second gives a body of flesh the walk of a hunter; without it the plain one. A body with its own `Presence` walks by it. */
+export function animateHunter(group: T.Group, time: number, moving: boolean, cloaked: boolean, pace?: number) {
   const phase = time * 10, step = moving ? sin(phase) : 0;
   const body = group.children[0], flesh = !!group.userData.live, arms = flesh ? .21 : .124;
   stir(group, time, moving);
@@ -377,6 +381,18 @@ export function animateHunter(group: T.Group, time: number, moving: boolean, clo
     body.getObjectByName('ankle' + s)!.rotation.x = -s*.49*step + bend*.5;
     body.getObjectByName('shoulder' + s)!.rotation.set(-.52*s*step, 0, s*arms);
     body.getObjectByName('elbow' + s)!.rotation.x = moving ? flesh ? .5 - .2*s*step : .55 : .22;
+  }
+  if (flesh) {
+    if (pace !== undefined && !group.userData.present) {
+      body.position.x = body.rotation.z = 0; body.getObjectByName('planet-neck')!.rotation.set(0, 0, 0);
+      if (moving) stride(body, phase, pace, 1, 0, time); else linger(body, time, 1, group.id % 17);
+    }
+    // Light goes around a hunter; the eyes catch it as it turns.
+    const look = hunterLook(group.userData.look), was = group.userData.cloaked, dt = T.MathUtils.clamp(time - (group.userData.veiledAt ?? time), 0, .1);
+    group.userData.veiledAt = time; group.userData.cloaked = cloaked;
+    if (was !== undefined && was !== cloaked) glare(group);
+    veilOf(group).update(Number(cloaked), was === undefined ? 9 : dt, time, look.veil ?? 'liquid', 1.1, !!calm?.matches);
+    return;
   }
   if (group.userData.cloaked !== cloaked) {
     group.userData.cloaked = cloaked;

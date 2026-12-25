@@ -169,21 +169,6 @@ const signs: T.BufferGeometry[] = [];
 /** Shared shapes: the windows only swap them. */
 export const glyph = (n: number) => signs[((n % 10) + 10) % 10] ??= signGeometry(((n % 10) + 10) % 10, .034);
 
-/** Long six-sided case of battered dark metal, its tools, and the syringe that seals with green light. */
-export function careModel() {
-  const root = new T.Group(), p = new Panels(), lid = new Panels(), W = .2, D = .12;
-  const outline = (k: number, y: number): XYZ[] => ([[-W, 0], [-W * .62, -D], [W * .62, -D], [W, 0], [W * .62, D], [-W * .62, D]] as [number, number][]).map(([x, z]): XYZ => [x * k, y, z * k]);
-  p.loft(black, [outline(.94, 0), outline(1, .02), outline(1, .055)]); p.loft(0x14171a, [outline(.92, .0555), outline(.92, .057)]);
-  for (let i = 0; i < 5; i++) { const x = -.11 + i * .05; p.beam(i % 2 ? bright : steel, [x, .064, -.07], [x + .008, .064, .055], .011); p.beam(steel, [x, .066, -.07], [x - .012, .066, -.09], .007); }
-  p.add(new T.TorusGeometry(.03, .005, 6, 16).rotateX(Math.PI / 2), bright, .14, .064, .02); p.beam(0x8dff3a, [-.14, .066, -.03], [-.14, .066, .03], .014, true);
-  lid.loft(dark, [outline(1, 0), outline(1, .014), outline(.84, .03)]); lid.loft(steel, [outline(.8, .0305), outline(.78, .033)]); lid.loft(dark, [outline(.74, .0335), outline(.72, .035)]);
-  const top = new T.Group(), leaf = worn(lid.build('care-lid', {roughness: .62, metalness: .26}), .9); leaf.position.z = D; top.add(leaf); top.position.set(0, .056, -D);
-  const syringe = new T.Group(), s = new Panels();
-  for (const x of [-.012, .012]) s.beam(bright, [x, 0, .02], [x, 0, .1], .009); s.beam(0x8dff3a, [0, 0, .03], [0, 0, .095], .013, true); s.box(steel, 0, 0, .105, .044, .02, .016); s.box(steel, 0, 0, .018, .036, .018, .014); s.beam(bright, [0, 0, .015], [0, 0, -.06], .004); s.beam(steel, [0, 0, .11], [0, 0, .17], .008); s.box(dark, 0, 0, .172, .03, .012, .01);
-  syringe.add(s.build('care-syringe', {roughness: .25, metalness: .4}));
-  root.add(worn(p.build('care-case', {roughness: .6, metalness: .26}), .85), top); root.userData = {lid: top, syringe}; return root;
-}
-
 /** Forked head of the line: two barbs that close behind what they bite. */
 export function hookModel() {
   const p = new Panels();

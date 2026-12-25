@@ -1052,6 +1052,8 @@ export interface SaveGame {
   hardcoreV155?: import("./systems/hardcoreV155").HardcoreStateV155 | null;
   /** V162: épreuve finale Black God (hors canon), victoire et sacrifice qui clôt la chronique. Absent tant qu'il n'est pas utilisé. */
   blackGodV162?: import("./systems/blackGodV162").BlackGodStateV162 | null;
+  /** Exile finale: the three endings of a hunter who stayed Bad Blood; a lost last hunt closes the chronicle. Absent until the rendezvous. */
+  exileFinaleV1?: import("./systems/exileFinaleStateV1").ExileFinaleStateV1 | null;
   /** V159: routes spatiales typées, voyage engagé et position du vaisseau (STATE5-18/19); absent des anciennes sauvegardes. */
   spaceRoutesV159?: import("./systems/spaceRoutesV159").SpaceRoutesStateV159 | null;
   /** V2: verified fate of boarded route contacts; independent of ship ownership. */

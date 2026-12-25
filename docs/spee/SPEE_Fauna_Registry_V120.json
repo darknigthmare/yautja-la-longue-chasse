@@ -1,0 +1,5858 @@
+{
+  "schemaVersion": 1,
+  "scope": "Documentary candidates; not runtime; null means unspecified",
+  "validation": {
+    "count": 100,
+    "uniqueIds": 100,
+    "duplicateNames": [],
+    "biological": 98,
+    "automata": 2,
+    "baseCrosscheck": "NOT_PERFORMED"
+  },
+  "entries": [
+    {
+      "id": "FAUNA-ORIG-001",
+      "family": "Canopée",
+      "origin": "Kor-Venn",
+      "name": "Velkir",
+      "morphotype": "planeur",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "frugivore",
+      "proposedUse": "compagnon conditionnel",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.8,
+          "heightM": 0.35,
+          "wingspanM": 1.8
+        },
+        "massKg": 5,
+        "rig": "glider",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 12,
+          "waterSpeedMps": 0,
+          "healthGameplay": 35,
+          "staminaGameplay": 65
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "chirps"
+        ],
+        "trophies": [
+          "feather-like membrane sample"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "harness lightweight"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-002",
+      "family": "Canopée",
+      "origin": "Ish-Tala",
+      "name": "Tavoli",
+      "morphotype": "grimpeur à six membres",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "insectivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.1,
+          "heightM": 0.55,
+          "wingspanM": null
+        },
+        "massKg": 12,
+        "rig": "hexapod climber",
+        "stats": {
+          "groundSpeedMps": 5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 45,
+          "staminaGameplay": 75
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-003",
+      "family": "Canopée",
+      "origin": "Myr-Sylva",
+      "name": "Myrak",
+      "morphotype": "brouteur mycophage",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "mycophage",
+      "proposedUse": "élevage conditionnel",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.6,
+          "heightM": 0.85,
+          "wingspanM": null
+        },
+        "massKg": 65,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 80,
+          "staminaGameplay": 65
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "low grunts"
+        ],
+        "trophies": [
+          "shed keratin"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "feeding harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-004",
+      "family": "Canopée",
+      "origin": "Ela-Syl",
+      "name": "Elari",
+      "morphotype": "pollinisateur ailé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "nectarivore",
+      "proposedUse": "agriculture",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.22,
+          "heightM": 0.1,
+          "wingspanM": 0.48
+        },
+        "massKg": 0.12,
+        "rig": "winged insectoid",
+        "stats": {
+          "groundSpeedMps": 0.5,
+          "airSpeedMps": 5,
+          "waterSpeedMps": 0,
+          "healthGameplay": 8,
+          "staminaGameplay": 35
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "buzz"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-005",
+      "family": "Canopée",
+      "origin": "Elyn-Vara",
+      "name": "Veyrak",
+      "morphotype": "prédateur arboricole",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "carnivore",
+      "proposedUse": "chasse réglementée",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.5,
+          "heightM": 1.2,
+          "wingspanM": null
+        },
+        "massKg": 110,
+        "rig": "hexapod climber",
+        "stats": {
+          "groundSpeedMps": 9,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 145,
+          "staminaGameplay": 85
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "rasp"
+        ],
+        "trophies": [
+          "authorized claw"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-006",
+      "family": "Canopée",
+      "origin": "Ruva-Tess",
+      "name": "Ruvik",
+      "morphotype": "oiseau à quatre yeux",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "compagnon conditionnel",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.65,
+          "heightM": 0.4,
+          "wingspanM": 1.4
+        },
+        "massKg": 3,
+        "rig": "avian",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 13,
+          "waterSpeedMps": 0,
+          "healthGameplay": 25,
+          "staminaGameplay": 60
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "trill"
+        ],
+        "trophies": [
+          "shed feather"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-007",
+      "family": "Steppes",
+      "origin": "Vor-Ruun",
+      "name": "Vorrak",
+      "morphotype": "herbivore hexapode",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "monture conditionnelle",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.2,
+          "heightM": 2.1,
+          "wingspanM": null
+        },
+        "massKg": 650,
+        "rig": "hexapod",
+        "stats": {
+          "groundSpeedMps": 8,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 260,
+          "staminaGameplay": 90
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "bellow"
+        ],
+        "trophies": [
+          "shed plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "heavy saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-008",
+      "family": "Steppes",
+      "origin": "Kaal-Vent",
+      "name": "Kaalor",
+      "morphotype": "coureur quadrupède",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "monture conditionnelle",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.8,
+          "heightM": 1.6,
+          "wingspanM": null
+        },
+        "massKg": 220,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 13,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 150,
+          "staminaGameplay": 95
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "whistle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-009",
+      "family": "Steppes",
+      "origin": "Tav-Kel",
+      "name": "Tavuun",
+      "morphotype": "brouteur laineux",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "élevage conditionnel",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.1,
+          "heightM": 1.25,
+          "wingspanM": null
+        },
+        "massKg": 180,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 120,
+          "staminaGameplay": 75
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "bleat"
+        ],
+        "trophies": [
+          "shed fiber"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "cargo harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-010",
+      "family": "Steppes",
+      "origin": "Ur-Tundra",
+      "name": "Urdak",
+      "morphotype": "fouisseur isolé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.7,
+          "heightM": 0.32,
+          "wingspanM": null
+        },
+        "massKg": 9,
+        "rig": "burrower",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 30,
+          "staminaGameplay": 55
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "burrow"
+        ],
+        "vocalizations": [
+          "chirp"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-011",
+      "family": "Steppes",
+      "origin": "Arkh-Ter",
+      "name": "Arkhonel",
+      "morphotype": "brouteur cuirassé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.6,
+          "heightM": 1.7,
+          "wingspanM": null
+        },
+        "massKg": 520,
+        "rig": "quadruped armored",
+        "stats": {
+          "groundSpeedMps": 5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 240,
+          "staminaGameplay": 70
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "rumble"
+        ],
+        "trophies": [
+          "shed plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-012",
+      "family": "Steppes",
+      "origin": "Draa-Kel",
+      "name": "Draavik",
+      "morphotype": "prédateur digitigrade",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "carnivore",
+      "proposedUse": "chasse réglementée",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.9,
+          "heightM": 1.65,
+          "wingspanM": null
+        },
+        "massKg": 135,
+        "rig": "digitigrade",
+        "stats": {
+          "groundSpeedMps": 12,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 180,
+          "staminaGameplay": 90
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "growl"
+        ],
+        "trophies": [
+          "authorized tooth"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-013",
+      "family": "Aquatique",
+      "origin": "Vhal-Deep",
+      "name": "Vhalik",
+      "morphotype": "nageur abyssal",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "détritivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.4,
+          "heightM": 0.5,
+          "wingspanM": null
+        },
+        "massKg": 18,
+        "rig": "aquatic",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 3,
+          "healthGameplay": 45,
+          "staminaGameplay": 65
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "low pulses"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-014",
+      "family": "Aquatique",
+      "origin": "Qel-Reef",
+      "name": "Qelari",
+      "morphotype": "nageur récifal",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "algivore",
+      "proposedUse": "aquaculture conditionnelle",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.55,
+          "heightM": 0.2,
+          "wingspanM": null
+        },
+        "massKg": 1.8,
+        "rig": "aquatic",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 2,
+          "healthGameplay": 18,
+          "staminaGameplay": 45
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-015",
+      "family": "Aquatique",
+      "origin": "Oryn-Tide",
+      "name": "Oryvik",
+      "morphotype": "amphibien à nageoires",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "compagnon conditionnel",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.85,
+          "heightM": 0.35,
+          "wingspanM": null
+        },
+        "massKg": 8,
+        "rig": "amphibian",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 2.5,
+          "healthGameplay": 40,
+          "staminaGameplay": 65
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "swim"
+        ],
+        "vocalizations": [
+          "croak"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-016",
+      "family": "Aquatique",
+      "origin": "Nyr-Esse",
+      "name": "Nyraal",
+      "morphotype": "grand nageur",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "monture conditionnelle",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 5.2,
+          "heightM": 1.6,
+          "wingspanM": null
+        },
+        "massKg": 480,
+        "rig": "aquatic",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 7,
+          "healthGameplay": 230,
+          "staminaGameplay": 90
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "low call"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "aquatic saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-017",
+      "family": "Aquatique",
+      "origin": "Ivra-Sol",
+      "name": "Ivrak",
+      "morphotype": "nageur isolé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "carnivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.1,
+          "heightM": 0.9,
+          "wingspanM": null
+        },
+        "massKg": 210,
+        "rig": "aquatic",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 8,
+          "healthGameplay": 170,
+          "staminaGameplay": 80
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "pulses"
+        ],
+        "trophies": [
+          "authorized tooth"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-018",
+      "family": "Aquatique",
+      "origin": "Yss-Marek",
+      "name": "Yssor",
+      "morphotype": "prédateur des marais",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "carnivore",
+      "proposedUse": "chasse réglementée",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.4,
+          "heightM": 1.15,
+          "wingspanM": null
+        },
+        "massKg": 190,
+        "rig": "amphibian",
+        "stats": {
+          "groundSpeedMps": 6,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 5,
+          "healthGameplay": 190,
+          "staminaGameplay": 75
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "swim"
+        ],
+        "vocalizations": [
+          "rasp"
+        ],
+        "trophies": [
+          "authorized claw"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-019",
+      "family": "Souterrain",
+      "origin": "Vesh-Duun",
+      "name": "Veshik",
+      "morphotype": "fouisseur minéral",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "détritivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.3,
+          "heightM": 0.55,
+          "wingspanM": null
+        },
+        "massKg": 35,
+        "rig": "burrower",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 70,
+          "staminaGameplay": 65
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "burrow"
+        ],
+        "vocalizations": [
+          "scrape"
+        ],
+        "trophies": [
+          "shed plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-020",
+      "family": "Souterrain",
+      "origin": "Ekra-Duun",
+      "name": "Ekril",
+      "morphotype": "ver segmenté",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "détritivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.8,
+          "heightM": 0.35,
+          "wingspanM": null
+        },
+        "massKg": 22,
+        "rig": "segmented",
+        "stats": {
+          "groundSpeedMps": 1.5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 45,
+          "staminaGameplay": 60
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "burrow"
+        ],
+        "vocalizations": [
+          "rustle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_001_020_V120.md",
+          "blob": "f88b23f10f3f6dfa2267a4225c6a5333e9cedb22"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-021",
+      "family": "Souterrain",
+      "origin": "Nyss-Lux",
+      "name": "Nyssil",
+      "morphotype": "pollinisateur nocturne",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "nectarivore",
+      "proposedUse": "agriculture",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.18,
+          "heightM": 0.08,
+          "wingspanM": 0.42
+        },
+        "massKg": 0.09,
+        "rig": "winged insectoid",
+        "stats": {
+          "groundSpeedMps": 0.3,
+          "airSpeedMps": 4,
+          "waterSpeedMps": 0,
+          "healthGameplay": 6,
+          "staminaGameplay": 40
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "buzz"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-022",
+      "family": "Souterrain",
+      "origin": "Sael-Lux",
+      "name": "Saelor",
+      "morphotype": "brouteur luminescent",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.9,
+          "heightM": 1.1,
+          "wingspanM": null
+        },
+        "massKg": 85,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 95,
+          "staminaGameplay": 70
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "hum"
+        ],
+        "trophies": [
+          "shed skin"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-023",
+      "family": "Souterrain",
+      "origin": "Syr-Glace",
+      "name": "Syrak",
+      "morphotype": "fouisseur cryophile",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.95,
+          "heightM": 0.4,
+          "wingspanM": null
+        },
+        "massKg": 18,
+        "rig": "burrower",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 50,
+          "staminaGameplay": 65
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "burrow"
+        ],
+        "vocalizations": [
+          "chirp"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-024",
+      "family": "Souterrain",
+      "origin": "Nex-Veil",
+      "name": "Nexil",
+      "morphotype": "insectoïde électrosensible",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "insectivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.45,
+          "heightM": 0.2,
+          "wingspanM": null
+        },
+        "massKg": 1.6,
+        "rig": "insectoid",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 22,
+          "staminaGameplay": 55
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "shed shell"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-025",
+      "family": "Extrême",
+      "origin": "Aur-Nebel",
+      "name": "Aurav",
+      "morphotype": "flotteur atmosphérique",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "filtreur",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 7,
+          "heightM": 3,
+          "wingspanM": null
+        },
+        "massKg": 180,
+        "rig": "gas buoyant",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 5,
+          "waterSpeedMps": 0,
+          "healthGameplay": 200,
+          "staminaGameplay": 90
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "drift",
+          "altitude_change"
+        ],
+        "vocalizations": [
+          "low resonance"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-026",
+      "family": "Extrême",
+      "origin": "Hess-Aer",
+      "name": "Hessik",
+      "morphotype": "planeur atmosphérique",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "insectivore",
+      "proposedUse": "monture conditionnelle",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.5,
+          "heightM": 1.1,
+          "wingspanM": 9
+        },
+        "massKg": 180,
+        "rig": "glider",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 18,
+          "waterSpeedMps": 0,
+          "healthGameplay": 190,
+          "staminaGameplay": 85
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "whistle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "flight harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-027",
+      "family": "Extrême",
+      "origin": "Drev-Ignis",
+      "name": "Drevik",
+      "morphotype": "reptile thermophile",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.4,
+          "heightM": 0.85,
+          "wingspanM": null
+        },
+        "massKg": 95,
+        "rig": "quadruped reptile",
+        "stats": {
+          "groundSpeedMps": 6,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 125,
+          "staminaGameplay": 70
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "hiss"
+        ],
+        "trophies": [
+          "shed scale"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-028",
+      "family": "Extrême",
+      "origin": "Tor-Sal",
+      "name": "Torgal",
+      "morphotype": "brouteur salin",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "élevage conditionnel",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.8,
+          "heightM": 1.3,
+          "wingspanM": null
+        },
+        "massKg": 240,
+        "rig": "armored quadruped",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 180,
+          "staminaGameplay": 75
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "grunt"
+        ],
+        "trophies": [
+          "shed plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "cargo harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-029",
+      "family": "Extrême",
+      "origin": "Mek-Shaar",
+      "name": "Mekril",
+      "morphotype": "coureur désertique",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "monture conditionnelle",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.6,
+          "heightM": 1.5,
+          "wingspanM": null
+        },
+        "massKg": 185,
+        "rig": "quadruped runner",
+        "stats": {
+          "groundSpeedMps": 15,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 145,
+          "staminaGameplay": 95
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "bark"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-030",
+      "family": "Extrême",
+      "origin": "Kal-Aure",
+      "name": "Kalyor",
+      "morphotype": "charognard thermique",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "charognard",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V1_V120.md",
+        "blob": "0314946792191fa16eeca5512531ca9d236c002e"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.8,
+          "heightM": 0.8,
+          "wingspanM": null
+        },
+        "massKg": 48,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 75,
+          "staminaGameplay": 70
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "rasp"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-031",
+      "family": "Superprédateur",
+      "origin": "Kor-Venn",
+      "name": "Korravex",
+      "morphotype": "félin hexapode arboricole",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "embuscade et fuite verticale",
+      "trackingCue": "traces de griffes",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.1,
+          "heightM": 1.8,
+          "wingspanM": null
+        },
+        "massKg": 320,
+        "rig": "hexapod climber",
+        "stats": {
+          "groundSpeedMps": 11,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 420,
+          "staminaGameplay": 95
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "roar"
+        ],
+        "trophies": [
+          "authorized claw"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-032",
+      "family": "Superprédateur",
+      "origin": "Vor-Ruun",
+      "name": "Vorrath",
+      "morphotype": "quadrupède cuirassé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "charge territoriale",
+      "trackingCue": "empreintes profondes",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 5.2,
+          "heightM": 2.4,
+          "wingspanM": null
+        },
+        "massKg": 1100,
+        "rig": "armored quadruped",
+        "stats": {
+          "groundSpeedMps": 9,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 650,
+          "staminaGameplay": 80
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "bellow"
+        ],
+        "trophies": [
+          "authorized plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-033",
+      "family": "Superprédateur",
+      "origin": "Draa-Kel",
+      "name": "Draamok",
+      "morphotype": "digitigrade à crête",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "poursuite intermittente",
+      "trackingCue": "cris territoriaux",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.8,
+          "heightM": 2.1,
+          "wingspanM": null
+        },
+        "massKg": 270,
+        "rig": "digitigrade",
+        "stats": {
+          "groundSpeedMps": 16,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 360,
+          "staminaGameplay": 90
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "growl"
+        ],
+        "trophies": [
+          "authorized tooth"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-034",
+      "family": "Superprédateur",
+      "origin": "Myr-Sylva",
+      "name": "Myrgath",
+      "morphotype": "prédateur mycophage opportuniste",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "camouflage forestier",
+      "trackingCue": "spores déplacées",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.2,
+          "heightM": 1.4,
+          "wingspanM": null
+        },
+        "massKg": 190,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 280,
+          "staminaGameplay": 75
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "rasp"
+        ],
+        "trophies": [
+          "authorized sample"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-035",
+      "family": "Superprédateur",
+      "origin": "Khar-Zen",
+      "name": "Zenthrok",
+      "morphotype": "grimpeur à quatre bras",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "défense de nid",
+      "trackingCue": "rochers déplacés",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.5,
+          "heightM": 2.2,
+          "wingspanM": null
+        },
+        "massKg": 290,
+        "rig": "four-arm climber",
+        "stats": {
+          "groundSpeedMps": 8,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 390,
+          "staminaGameplay": 85
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "territorial call"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-036",
+      "family": "Superprédateur",
+      "origin": "Yss-Marek",
+      "name": "Ysskran",
+      "morphotype": "amphibien à mâchoire large",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "embuscade aquatique",
+      "trackingCue": "sillage",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 5.6,
+          "heightM": 1.8,
+          "wingspanM": null
+        },
+        "massKg": 680,
+        "rig": "amphibian",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 8,
+          "healthGameplay": 560,
+          "staminaGameplay": 85
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "swim"
+        ],
+        "vocalizations": [
+          "low roar"
+        ],
+        "trophies": [
+          "authorized tooth"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-037",
+      "family": "Colosse",
+      "origin": "Arkh-Ter",
+      "name": "Arkhum",
+      "morphotype": "herbivore à huit appuis",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "migration lente",
+      "trackingCue": "sol comprimé",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 24,
+          "heightM": 12,
+          "wingspanM": null
+        },
+        "massKg": 68000,
+        "rig": "octopod colossus",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 4800,
+          "staminaGameplay": 100
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "infrasound-like rumble"
+        ],
+        "trophies": [
+          "shed plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-038",
+      "family": "Colosse",
+      "origin": "Drev-Ignis",
+      "name": "Ignarok",
+      "morphotype": "reptile à plaques thermiques",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "défense territoriale",
+      "trackingCue": "signature thermique",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 19,
+          "heightM": 7,
+          "wingspanM": null
+        },
+        "massKg": 42000,
+        "rig": "quadruped colossus",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 5200,
+          "staminaGameplay": 90
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "deep roar"
+        ],
+        "trophies": [
+          "shed thermal plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-039",
+      "family": "Colosse",
+      "origin": "Kaal-Vent",
+      "name": "Kaalmora",
+      "morphotype": "brouteur géant",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "migration grégaire",
+      "trackingCue": "végétation couchée",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 28,
+          "heightM": 16,
+          "wingspanM": null
+        },
+        "massKg": 76000,
+        "rig": "quadruped colossus",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 4500,
+          "staminaGameplay": 100
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "long call"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-040",
+      "family": "Colosse",
+      "origin": "Vesh-Duun",
+      "name": "Duunakar",
+      "morphotype": "fouisseur massif",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "déplacement souterrain",
+      "trackingCue": "vibrations",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 32,
+          "heightM": 5,
+          "wingspanM": null
+        },
+        "massKg": 58000,
+        "rig": "segmented burrower colossus",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 5000,
+          "staminaGameplay": 90
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "burrow"
+        ],
+        "vocalizations": [
+          "ground rumble"
+        ],
+        "trophies": [
+          "shed segment"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_021_040_V120.md",
+          "blob": "1f6838f3d2b19657cd1bd94f8cc9fb5cb8ad20cd"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-041",
+      "family": "Colosse",
+      "origin": "Aur-Nebel",
+      "name": "Nebulor",
+      "morphotype": "filtreur atmosphérique géant",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "dérive saisonnière",
+      "trackingCue": "ombre nuageuse",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 48,
+          "heightM": 15,
+          "wingspanM": null
+        },
+        "massKg": 18000,
+        "rig": "gas buoyant colossus",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 6,
+          "waterSpeedMps": 0,
+          "healthGameplay": 6200,
+          "staminaGameplay": 100
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "drift",
+          "altitude_change"
+        ],
+        "vocalizations": [
+          "low resonance"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-042",
+      "family": "Colosse",
+      "origin": "Vhal-Deep",
+      "name": "Vhalgor",
+      "morphotype": "nageur abyssal géant",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "migration verticale",
+      "trackingCue": "échos sonar",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 36,
+          "heightM": 9,
+          "wingspanM": null
+        },
+        "massKg": 92000,
+        "rig": "aquatic colossus",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 9,
+          "healthGameplay": 6800,
+          "staminaGameplay": 100
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "deep pulses"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-043",
+      "family": "Xen-like",
+      "origin": "Nex-Veil",
+      "name": "Nexrith",
+      "morphotype": "tripode électrosensible",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "défense par impulsion fictive",
+      "trackingCue": "lueur intermittente",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.8,
+          "heightM": 2.1,
+          "wingspanM": null
+        },
+        "massKg": 140,
+        "rig": "tripod",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 240,
+          "staminaGameplay": 80
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "electrical clicks"
+        ],
+        "trophies": [
+          "shed plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-044",
+      "family": "Xen-like",
+      "origin": "Oss-Xen",
+      "name": "Osskril",
+      "morphotype": "radial à carapace",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "bond entre plateformes",
+      "trackingCue": "marques d'ancrage",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.9,
+          "heightM": 0.8,
+          "wingspanM": null
+        },
+        "massKg": 65,
+        "rig": "radial jumper",
+        "stats": {
+          "groundSpeedMps": 6,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 115,
+          "staminaGameplay": 85
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "clacks"
+        ],
+        "trophies": [
+          "shed shell"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-045",
+      "family": "Xen-like",
+      "origin": "Zen-Tor",
+      "name": "Zenvak",
+      "morphotype": "prédateur asymétrique",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "perception chimique",
+      "trackingCue": "sécrétions fictives",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.1,
+          "heightM": 1.5,
+          "wingspanM": null
+        },
+        "massKg": 170,
+        "rig": "asymmetric quadruped",
+        "stats": {
+          "groundSpeedMps": 10,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 280,
+          "staminaGameplay": 85
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "rasp"
+        ],
+        "trophies": [
+          "authorized tooth"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-046",
+      "family": "Xen-like",
+      "origin": "Mav-Neb",
+      "name": "Mavskel",
+      "morphotype": "flotteur tentaculaire",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "repli atmosphérique",
+      "trackingCue": "variation de silhouette",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 5.5,
+          "heightM": 2.8,
+          "wingspanM": null
+        },
+        "massKg": 110,
+        "rig": "gas buoyant",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 4,
+          "waterSpeedMps": 0,
+          "healthGameplay": 160,
+          "staminaGameplay": 75
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "drift",
+          "altitude_change"
+        ],
+        "vocalizations": [
+          "hum"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-047",
+      "family": "Xen-like",
+      "origin": "Rhek-Duun",
+      "name": "Rhekmor",
+      "morphotype": "ver à pinces",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "défense de galerie",
+      "trackingCue": "débris",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 6.2,
+          "heightM": 1.3,
+          "wingspanM": null
+        },
+        "massKg": 440,
+        "rig": "segmented burrower",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 450,
+          "staminaGameplay": 75
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "burrow"
+        ],
+        "vocalizations": [
+          "scrape"
+        ],
+        "trophies": [
+          "shed plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-048",
+      "family": "Xen-like",
+      "origin": "Sael-Lux",
+      "name": "Saelvex",
+      "morphotype": "insectoïde translucide",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "signal lumineux",
+      "trackingCue": "pulsations",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.2,
+          "heightM": 0.6,
+          "wingspanM": null
+        },
+        "massKg": 14,
+        "rig": "insectoid",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 65,
+          "staminaGameplay": 65
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "chirps"
+        ],
+        "trophies": [
+          "shed shell"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-049",
+      "family": "Abyssal",
+      "origin": "Qel-Reef",
+      "name": "Qelthrak",
+      "morphotype": "prédateur radial",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "défense de récif",
+      "trackingCue": "coquilles brisées",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.4,
+          "heightM": 1.4,
+          "wingspanM": null
+        },
+        "massKg": 310,
+        "rig": "aquatic radial",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 6,
+          "healthGameplay": 370,
+          "staminaGameplay": 80
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "authorized shell"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-050",
+      "family": "Abyssal",
+      "origin": "Ivra-Sol",
+      "name": "Ivragor",
+      "morphotype": "nageur cuirassé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "poursuite sous glace",
+      "trackingCue": "sillage froid",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 7.5,
+          "heightM": 2.2,
+          "wingspanM": null
+        },
+        "massKg": 1600,
+        "rig": "aquatic armored",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 10,
+          "healthGameplay": 820,
+          "staminaGameplay": 90
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "low pulses"
+        ],
+        "trophies": [
+          "authorized tooth"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-051",
+      "family": "Abyssal",
+      "origin": "Oryn-Tide",
+      "name": "Orynax",
+      "morphotype": "amphibien à nageoires",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "alternance terre/eau",
+      "trackingCue": "empreintes humides",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.8,
+          "heightM": 1.6,
+          "wingspanM": null
+        },
+        "massKg": 380,
+        "rig": "amphibian",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 6,
+          "healthGameplay": 430,
+          "staminaGameplay": 85
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "swim"
+        ],
+        "vocalizations": [
+          "croak"
+        ],
+        "trophies": [
+          "authorized scale"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-052",
+      "family": "Abyssal",
+      "origin": "Mhor-Abyss",
+      "name": "Mhorvex",
+      "morphotype": "céphalopode géant",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "repli dans cavités",
+      "trackingCue": "échos",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 18,
+          "heightM": 4,
+          "wingspanM": null
+        },
+        "massKg": 8500,
+        "rig": "aquatic tentacular",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 5,
+          "healthGameplay": 2200,
+          "staminaGameplay": 90
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "deep pulses"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-053",
+      "family": "Abyssal",
+      "origin": "Phae-Lagoon",
+      "name": "Phaerok",
+      "morphotype": "prédateur lagunaire",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "défense de territoire",
+      "trackingCue": "remous",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.8,
+          "heightM": 1.1,
+          "wingspanM": null
+        },
+        "massKg": 230,
+        "rig": "aquatic",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 8,
+          "healthGameplay": 290,
+          "staminaGameplay": 80
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "rasp"
+        ],
+        "trophies": [
+          "authorized tooth"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-054",
+      "family": "Abyssal",
+      "origin": "Ure-Sal",
+      "name": "Urethak",
+      "morphotype": "nageur estuarien",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "migration saisonnière",
+      "trackingCue": "traces vaseuses",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.6,
+          "heightM": 0.7,
+          "wingspanM": null
+        },
+        "massKg": 85,
+        "rig": "aquatic",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 5,
+          "healthGameplay": 110,
+          "staminaGameplay": 85
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "swim"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-055",
+      "family": "Parasites et blindés",
+      "origin": "Neth-Vir",
+      "name": "Nethril",
+      "morphotype": "ectoparasite non sapient",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "cycle hôte fictif",
+      "trackingCue": "analyse biomask",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.045,
+          "heightM": 0.012,
+          "wingspanM": null
+        },
+        "massKg": 0.002,
+        "rig": "micro arthropod",
+        "stats": {
+          "groundSpeedMps": 0.15,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 2,
+          "staminaGameplay": 25
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [],
+        "trophies": [
+          "diagnostic scan"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-056",
+      "family": "Parasites et blindés",
+      "origin": "Myr-Sylva",
+      "name": "Sporyn",
+      "morphotype": "parasite fongique fictif",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "colonisation de faune",
+      "trackingCue": "motifs cutanés",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.12,
+          "heightM": 0.04,
+          "wingspanM": null
+        },
+        "massKg": 0.03,
+        "rig": "sessile fungal",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 5,
+          "staminaGameplay": 0
+        },
+        "animations": [
+          "idle",
+          "growth_state",
+          "damage_state"
+        ],
+        "vocalizations": [],
+        "trophies": [
+          "diagnostic scan"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-057",
+      "family": "Parasites et blindés",
+      "origin": "Tor-Sal",
+      "name": "Torgrax",
+      "morphotype": "arthropode cuirassé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "défense par repli",
+      "trackingCue": "carapace abandonnée",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.2,
+          "heightM": 1.2,
+          "wingspanM": null
+        },
+        "massKg": 350,
+        "rig": "armored arthropod",
+        "stats": {
+          "groundSpeedMps": 5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 420,
+          "staminaGameplay": 75
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "clacks"
+        ],
+        "trophies": [
+          "shed shell"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-058",
+      "family": "Parasites et blindés",
+      "origin": "Kal-Aure",
+      "name": "Kalythrax",
+      "morphotype": "reptile à plaques",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "thermorégulation",
+      "trackingCue": "empreintes chaudes",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.1,
+          "heightM": 1.5,
+          "wingspanM": null
+        },
+        "massKg": 480,
+        "rig": "armored reptile",
+        "stats": {
+          "groundSpeedMps": 6,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 510,
+          "staminaGameplay": 80
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "hiss"
+        ],
+        "trophies": [
+          "shed plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-059",
+      "family": "Parasites et blindés",
+      "origin": "Syr-Glace",
+      "name": "Syrvok",
+      "morphotype": "fouisseur blindé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "hibernation",
+      "trackingCue": "galeries",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.3,
+          "heightM": 0.9,
+          "wingspanM": null
+        },
+        "massKg": 125,
+        "rig": "armored burrower",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 190,
+          "staminaGameplay": 65
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "burrow"
+        ],
+        "vocalizations": [
+          "scrape"
+        ],
+        "trophies": [
+          "shed plate"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-060",
+      "family": "Parasites et blindés",
+      "origin": "Threx-Or",
+      "name": "Threxil",
+      "morphotype": "arthropode détritivore",
+      "kind": "BIOLOGICAL_FAUNA",
+      "behavior": "défense collective",
+      "trackingCue": "débris organiques",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V2_V120.md",
+        "blob": "b89aa95a1f003e8e75e1ca2b00783397d6e8b871"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.85,
+          "heightM": 0.35,
+          "wingspanM": null
+        },
+        "massKg": 9,
+        "rig": "armored arthropod",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 40,
+          "staminaGameplay": 60
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "shed shell"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_041_060_V120.md",
+          "blob": "e9b376860a114609288f5aa98228b63b4f464887"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-061",
+      "family": "Domestiques",
+      "origin": "Sera-Veil",
+      "name": "Serilin",
+      "morphotype": "petit quadrupède à oreilles en éventail",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "frugivore",
+      "proposedUse": "compagnon",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.45,
+          "heightM": 0.24,
+          "wingspanM": null
+        },
+        "massKg": 3.2,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 22,
+          "staminaGameplay": 55,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "trill"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-062",
+      "family": "Domestiques",
+      "origin": "Ela-Syl",
+      "name": "Elavik",
+      "morphotype": "grimpeur à queue préhensile",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "compagnon",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.75,
+          "heightM": 0.3,
+          "wingspanM": null
+        },
+        "massKg": 5,
+        "rig": "climber",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 30,
+          "staminaGameplay": 65,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "chirp"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-063",
+      "family": "Domestiques",
+      "origin": "Oryn-Tide",
+      "name": "Orymel",
+      "morphotype": "amphibien à crête souple",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "algivore",
+      "proposedUse": "compagnon",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.42,
+          "heightM": 0.18,
+          "wingspanM": null
+        },
+        "massKg": 2.1,
+        "rig": "amphibian",
+        "stats": {
+          "groundSpeedMps": 1.5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 2,
+          "healthGameplay": 18,
+          "staminaGameplay": 50,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "swim"
+        ],
+        "vocalizations": [
+          "croak"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "aquatic harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-064",
+      "family": "Domestiques",
+      "origin": "Nyss-Lux",
+      "name": "Nyssora",
+      "morphotype": "petit nocturne lumineux",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "insectivore",
+      "proposedUse": "compagnon",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.38,
+          "heightM": 0.22,
+          "wingspanM": null
+        },
+        "massKg": 1.8,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 18,
+          "staminaGameplay": 55,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "hum"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-065",
+      "family": "Domestiques",
+      "origin": "Kal-Aure",
+      "name": "Kalymin",
+      "morphotype": "reptile à plaques fines",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "compagnon",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.65,
+          "heightM": 0.2,
+          "wingspanM": null
+        },
+        "massKg": 4.5,
+        "rig": "reptile",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 28,
+          "staminaGameplay": 60,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "hiss"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-066",
+      "family": "Domestiques",
+      "origin": "Osk-Tel",
+      "name": "Oskiri",
+      "morphotype": "quadrupède miniature",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "compagnon",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.55,
+          "heightM": 0.32,
+          "wingspanM": null
+        },
+        "massKg": 6,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 30,
+          "staminaGameplay": 60,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "bleat"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-067",
+      "family": "Domestiques",
+      "origin": "Bran-Korr",
+      "name": "Brannil",
+      "morphotype": "animal fouisseur trapu",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "compagnon",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.6,
+          "heightM": 0.28,
+          "wingspanM": null
+        },
+        "massKg": 7,
+        "rig": "burrower",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 35,
+          "staminaGameplay": 65,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "burrow"
+        ],
+        "vocalizations": [
+          "grunt"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-068",
+      "family": "Domestiques",
+      "origin": "Vael-Iss",
+      "name": "Vaeliri",
+      "morphotype": "oiseau à crête vibratoire",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "frugivore",
+      "proposedUse": "compagnon",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.32,
+          "heightM": 0.22,
+          "wingspanM": 0.65
+        },
+        "massKg": 0.65,
+        "rig": "avian",
+        "stats": {
+          "groundSpeedMps": 1,
+          "airSpeedMps": 9,
+          "waterSpeedMps": 0,
+          "healthGameplay": 12,
+          "staminaGameplay": 55,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "whistle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-069",
+      "family": "Chiens de chasse",
+      "origin": "Kor-Venn",
+      "name": "Korhound",
+      "morphotype": "hexapode forestier",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "carnivore",
+      "proposedUse": "pistage",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.2,
+          "heightM": 1.05,
+          "wingspanM": null
+        },
+        "massKg": 95,
+        "rig": "hexapod",
+        "stats": {
+          "groundSpeedMps": 11,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 145,
+          "staminaGameplay": 90,
+          "proposedTotalPayloadKg": 8
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "bark"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "tracking harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-070",
+      "family": "Chiens de chasse",
+      "origin": "Tav-Kel",
+      "name": "Tavhound",
+      "morphotype": "quadrupède laineux",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "recherche neige",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.9,
+          "heightM": 0.95,
+          "wingspanM": null
+        },
+        "massKg": 78,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 8,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 135,
+          "staminaGameplay": 90,
+          "proposedTotalPayloadKg": 6
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "howl"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "cold weather harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-071",
+      "family": "Chiens de chasse",
+      "origin": "Mek-Shaar",
+      "name": "Mekhound",
+      "morphotype": "coureur désertique",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "carnivore",
+      "proposedUse": "pistage",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.1,
+          "heightM": 1.1,
+          "wingspanM": null
+        },
+        "massKg": 68,
+        "rig": "quadruped runner",
+        "stats": {
+          "groundSpeedMps": 14,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 115,
+          "staminaGameplay": 95,
+          "proposedTotalPayloadKg": 5
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "bark"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "desert harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-072",
+      "family": "Chiens de chasse",
+      "origin": "Yss-Marek",
+      "name": "Ysshound",
+      "morphotype": "amphibien olfactif",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "carnivore",
+      "proposedUse": "recherche marais",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.3,
+          "heightM": 0.85,
+          "wingspanM": null
+        },
+        "massKg": 105,
+        "rig": "amphibian",
+        "stats": {
+          "groundSpeedMps": 6,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 5,
+          "healthGameplay": 155,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 6
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "swim"
+        ],
+        "vocalizations": [
+          "croak"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "amphibious harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-073",
+      "family": "Chiens de chasse",
+      "origin": "Vesh-Duun",
+      "name": "Veshound",
+      "morphotype": "quadrupède cavernicole",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "insectivore",
+      "proposedUse": "recherche souterraine",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.6,
+          "heightM": 0.65,
+          "wingspanM": null
+        },
+        "massKg": 42,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 85,
+          "staminaGameplay": 80,
+          "proposedTotalPayloadKg": 3
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "cave beacon harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-074",
+      "family": "Chiens de chasse",
+      "origin": "Arkh-Ter",
+      "name": "Arkhound",
+      "morphotype": "quadrupède massif",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "garde",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.8,
+          "heightM": 1.4,
+          "wingspanM": null
+        },
+        "massKg": 230,
+        "rig": "armored quadruped",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 260,
+          "staminaGameplay": 80,
+          "proposedTotalPayloadKg": 15
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "growl"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "guard armor"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-075",
+      "family": "Chiens de chasse",
+      "origin": "Ulv-Nox",
+      "name": "Ulvhound",
+      "morphotype": "nocturne à grands yeux",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "carnivore",
+      "proposedUse": "alerte",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.8,
+          "heightM": 0.85,
+          "wingspanM": null
+        },
+        "massKg": 55,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 10,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 105,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 4
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "whine"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "night tracking harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-076",
+      "family": "Chiens de chasse",
+      "origin": "Azh-Kel",
+      "name": "Azhhound",
+      "morphotype": "quadrupède acoustique",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "localisation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.7,
+          "heightM": 0.8,
+          "wingspanM": null
+        },
+        "massKg": 48,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 9,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 95,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 4
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall"
+        ],
+        "vocalizations": [
+          "chirp"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "acoustic sensor harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-077",
+      "family": "Montures blindées",
+      "origin": "Vor-Ruun",
+      "name": "Vorradan",
+      "morphotype": "hexapode à plaques dorsales",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "monture lourde",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 5.2,
+          "heightM": 2.5,
+          "wingspanM": null
+        },
+        "massKg": 1400,
+        "rig": "armored hexapod",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 520,
+          "staminaGameplay": 90,
+          "proposedTotalPayloadKg": 240
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "bellow"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "heavy saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-078",
+      "family": "Montures blindées",
+      "origin": "Am-Morath",
+      "name": "Ammorak",
+      "morphotype": "six appuis renforcés",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "fret",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 6.4,
+          "heightM": 2.8,
+          "wingspanM": null
+        },
+        "massKg": 2400,
+        "rig": "heavy hexapod",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 680,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 480
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "rumble"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "cargo harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-079",
+      "family": "Montures blindées",
+      "origin": "Drev-Ignis",
+      "name": "Ignivar",
+      "morphotype": "quadrupède thermophile",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "monture climatique",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.4,
+          "heightM": 2.1,
+          "wingspanM": null
+        },
+        "massKg": 1050,
+        "rig": "thermal quadruped",
+        "stats": {
+          "groundSpeedMps": 8,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 410,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 190
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "roar"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "thermal saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-080",
+      "family": "Montures blindées",
+      "origin": "Tor-Sal",
+      "name": "Torshek",
+      "morphotype": "carapace articulée",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "transport",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.8,
+          "heightM": 2.2,
+          "wingspanM": null
+        },
+        "massKg": 1300,
+        "rig": "articulated shell quadruped",
+        "stats": {
+          "groundSpeedMps": 5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 490,
+          "staminaGameplay": 80,
+          "proposedTotalPayloadKg": 220
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "clacks"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "shell-compatible saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_061_080_V120.md",
+          "blob": "a9ce347d56fc4640d21fd2c6d38aac3439f96806"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-081",
+      "family": "Montures blindées",
+      "origin": "Kaal-Vent",
+      "name": "Kaaldran",
+      "morphotype": "quadrupède à crête osseuse",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "monture",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.1,
+          "heightM": 2.1,
+          "wingspanM": null
+        },
+        "massKg": 920,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 12,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 360,
+          "staminaGameplay": 95,
+          "proposedTotalPayloadKg": 190
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "whistle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-082",
+      "family": "Montures blindées",
+      "origin": "Drom-Kar",
+      "name": "Dromavar",
+      "morphotype": "brouteur massif",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "fret",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 6,
+          "heightM": 2.9,
+          "wingspanM": null
+        },
+        "massKg": 2600,
+        "rig": "heavy quadruped",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 700,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 500
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "bellow"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "cargo harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-083",
+      "family": "Montures blindées",
+      "origin": "Khev-Tidal",
+      "name": "Khevranth",
+      "morphotype": "amphibien cuirassé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "monture amphibie",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 5.1,
+          "heightM": 2,
+          "wingspanM": null
+        },
+        "massKg": 1450,
+        "rig": "armored amphibian",
+        "stats": {
+          "groundSpeedMps": 6,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 5,
+          "healthGameplay": 510,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 230
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "swim",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "croak"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "amphibious saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-084",
+      "family": "Montures blindées",
+      "origin": "Syr-Glace",
+      "name": "Syrdran",
+      "morphotype": "quadrupède isolé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "monture froide",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 4.5,
+          "heightM": 2.2,
+          "wingspanM": null
+        },
+        "massKg": 1150,
+        "rig": "insulated quadruped",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 430,
+          "staminaGameplay": 90,
+          "proposedTotalPayloadKg": 210
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "grunt"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "cold saddle"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-085",
+      "family": "Volants",
+      "origin": "Hess-Aer",
+      "name": "Hessav",
+      "morphotype": "planeur à quatre ailes",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "insectivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.3,
+          "heightM": 0.4,
+          "wingspanM": 3.2
+        },
+        "massKg": 9,
+        "rig": "four-wing glider",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 15,
+          "waterSpeedMps": 0,
+          "healthGameplay": 45,
+          "staminaGameplay": 75,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "trill"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-086",
+      "family": "Volants",
+      "origin": "Aev-Sol",
+      "name": "Aevrak",
+      "morphotype": "grand planeur",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "monture conditionnelle",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 6.2,
+          "heightM": 1.8,
+          "wingspanM": 14
+        },
+        "massKg": 520,
+        "rig": "large glider",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 20,
+          "waterSpeedMps": 0,
+          "healthGameplay": 390,
+          "staminaGameplay": 90,
+          "proposedTotalPayloadKg": 190
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing",
+          "mount",
+          "dismount",
+          "loaded_locomotion"
+        ],
+        "vocalizations": [
+          "call"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "flight harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-087",
+      "family": "Volants",
+      "origin": "Aur-Nebel",
+      "name": "Aurilin",
+      "morphotype": "flotteur à membranes",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "filtreur",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.4,
+          "heightM": 1.2,
+          "wingspanM": null
+        },
+        "massKg": 18,
+        "rig": "gas buoyant",
+        "stats": {
+          "groundSpeedMps": 0,
+          "airSpeedMps": 4,
+          "waterSpeedMps": 0,
+          "healthGameplay": 65,
+          "staminaGameplay": 75,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "drift",
+          "altitude_change"
+        ],
+        "vocalizations": [
+          "hum"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-088",
+      "family": "Volants",
+      "origin": "Ruva-Tess",
+      "name": "Ruvaar",
+      "morphotype": "oiseau à quatre yeux",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "frugivore",
+      "proposedUse": "compagnon",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.9,
+          "heightM": 0.55,
+          "wingspanM": 2
+        },
+        "massKg": 5,
+        "rig": "avian",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 14,
+          "waterSpeedMps": 0,
+          "healthGameplay": 35,
+          "staminaGameplay": 70,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "trill"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "light harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-089",
+      "family": "Volants",
+      "origin": "Skar-Aer",
+      "name": "Skarin",
+      "morphotype": "avien à queue longue",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.5,
+          "heightM": 0.7,
+          "wingspanM": 2.8
+        },
+        "massKg": 12,
+        "rig": "avian",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 16,
+          "waterSpeedMps": 0,
+          "healthGameplay": 55,
+          "staminaGameplay": 80,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "whistle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-090",
+      "family": "Volants",
+      "origin": "Myr-Sylva",
+      "name": "Myrwing",
+      "morphotype": "pollinisateur ailé",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "nectarivore",
+      "proposedUse": "agriculture",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.28,
+          "heightM": 0.12,
+          "wingspanM": 0.65
+        },
+        "massKg": 0.18,
+        "rig": "winged insectoid",
+        "stats": {
+          "groundSpeedMps": 0.4,
+          "airSpeedMps": 5,
+          "waterSpeedMps": 0,
+          "healthGameplay": 10,
+          "staminaGameplay": 40,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "buzz"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-091",
+      "family": "Volants",
+      "origin": "Oryn-Tide",
+      "name": "Orygale",
+      "morphotype": "oiseau marin",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "piscivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.8,
+          "heightM": 0.7,
+          "wingspanM": 3.8
+        },
+        "massKg": 16,
+        "rig": "marine avian",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 17,
+          "waterSpeedMps": 2,
+          "healthGameplay": 65,
+          "staminaGameplay": 80,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing",
+          "swim"
+        ],
+        "vocalizations": [
+          "call"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-092",
+      "family": "Volants",
+      "origin": "Kal-Aure",
+      "name": "Kalwing",
+      "morphotype": "planeur thermique",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "charognard",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.1,
+          "heightM": 0.8,
+          "wingspanM": 4.6
+        },
+        "massKg": 22,
+        "rig": "thermal glider",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 19,
+          "waterSpeedMps": 0,
+          "healthGameplay": 80,
+          "staminaGameplay": 85,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "takeoff",
+          "flight",
+          "landing"
+        ],
+        "vocalizations": [
+          "rasp"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-093",
+      "family": "Cavernicoles et biomécaniques",
+      "origin": "Ekra-Duun",
+      "name": "Ekrivar",
+      "morphotype": "ver fouisseur",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "détritivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 3.1,
+          "heightM": 0.6,
+          "wingspanM": null
+        },
+        "massKg": 65,
+        "rig": "segmented burrower",
+        "stats": {
+          "groundSpeedMps": 2,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 90,
+          "staminaGameplay": 65,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion",
+          "burrow"
+        ],
+        "vocalizations": [
+          "rustle"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-094",
+      "family": "Cavernicoles et biomécaniques",
+      "origin": "Nyss-Lux",
+      "name": "Nyssvek",
+      "morphotype": "arachnide lumineux",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "insectivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.8,
+          "heightM": 0.35,
+          "wingspanM": null
+        },
+        "massKg": 6,
+        "rig": "arachnid",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 40,
+          "staminaGameplay": 65,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-095",
+      "family": "Cavernicoles et biomécaniques",
+      "origin": "Nex-Veil",
+      "name": "Nexovar",
+      "morphotype": "tripode électrosensible",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.9,
+          "heightM": 1.4,
+          "wingspanM": null
+        },
+        "massKg": 70,
+        "rig": "tripod",
+        "stats": {
+          "groundSpeedMps": 5,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 110,
+          "staminaGameplay": 75,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "clicks"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-096",
+      "family": "Cavernicoles et biomécaniques",
+      "origin": "Sael-Lux",
+      "name": "Saelith",
+      "morphotype": "brouteur translucide",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "herbivore",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 2.2,
+          "heightM": 1.2,
+          "wingspanM": null
+        },
+        "massKg": 115,
+        "rig": "quadruped",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 120,
+          "staminaGameplay": 70,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "hum"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-097",
+      "family": "Cavernicoles et biomécaniques",
+      "origin": "Vyr-Forge",
+      "name": "Vyrmeka",
+      "morphotype": "animal augmenté sous soins",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "omnivore",
+      "proposedUse": "compagnon conditionnel",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.7,
+          "heightM": 0.85,
+          "wingspanM": null
+        },
+        "massKg": 68,
+        "rig": "augmented quadruped",
+        "stats": {
+          "groundSpeedMps": 7,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 120,
+          "staminaGameplay": 75,
+          "proposedTotalPayloadKg": 5
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "growl"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "prosthetic-compatible harness"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-098",
+      "family": "Cavernicoles et biomécaniques",
+      "origin": "Zel-Array",
+      "name": "Zelprobe",
+      "morphotype": "automate animalier non sapient",
+      "kind": "NON_SAPIENT_AUTOMATON",
+      "dietOrEnergy": "énergie",
+      "proposedUse": "assistance",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 0.9,
+          "heightM": 0.5,
+          "wingspanM": null
+        },
+        "massKg": 24,
+        "rig": "robot quadruped",
+        "stats": {
+          "groundSpeedMps": 4,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "integrityGameplay": 75,
+          "batteryGameplay": 80,
+          "proposedTotalPayloadKg": 3
+        },
+        "animations": [
+          "idle",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "recharge",
+          "maintenance",
+          "fault"
+        ],
+        "vocalizations": [],
+        "mechanicalSounds": [
+          "servo"
+        ],
+        "trophies": [
+          "maintenance record"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "sensor module"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-099",
+      "family": "Cavernicoles et biomécaniques",
+      "origin": "Dhael-Arc",
+      "name": "Dhaelkin",
+      "morphotype": "robot quadrupède non sapient",
+      "kind": "NON_SAPIENT_AUTOMATON",
+      "dietOrEnergy": "énergie",
+      "proposedUse": "assistance",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.4,
+          "heightM": 0.75,
+          "wingspanM": null
+        },
+        "massKg": 48,
+        "rig": "robot quadruped",
+        "stats": {
+          "groundSpeedMps": 6,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "integrityGameplay": 110,
+          "batteryGameplay": 85,
+          "proposedTotalPayloadKg": 6
+        },
+        "animations": [
+          "idle",
+          "ground_locomotion",
+          "follow",
+          "recall",
+          "recharge",
+          "maintenance",
+          "fault"
+        ],
+        "vocalizations": [],
+        "mechanicalSounds": [
+          "servo"
+        ],
+        "trophies": [
+          "maintenance record"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [
+          "utility module"
+        ],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    },
+    {
+      "id": "FAUNA-ORIG-100",
+      "family": "Cavernicoles et biomécaniques",
+      "origin": "Myr-Sylva",
+      "name": "Myrshell",
+      "morphotype": "animal à symbiose fongique",
+      "kind": "BIOLOGICAL_FAUNA",
+      "dietOrEnergy": "mycophage",
+      "proposedUse": "observation",
+      "source": {
+        "path": "docs/spee/SPEE_Faune_Originale_V3_V120.md",
+        "blob": "abc31e8eca4d637412588a15f2f55adc6d531dc1"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "production": {
+        "dimensions": {
+          "lengthM": 1.8,
+          "heightM": 0.8,
+          "wingspanM": null
+        },
+        "massKg": 72,
+        "rig": "symbiotic quadruped",
+        "stats": {
+          "groundSpeedMps": 3,
+          "airSpeedMps": 0,
+          "waterSpeedMps": 0,
+          "healthGameplay": 100,
+          "staminaGameplay": 65,
+          "proposedTotalPayloadKg": 0
+        },
+        "animations": [
+          "idle",
+          "rest",
+          "feed",
+          "alert",
+          "flee",
+          "injury",
+          "ground_locomotion"
+        ],
+        "vocalizations": [
+          "grunt"
+        ],
+        "trophies": [
+          "photo"
+        ],
+        "colors": [
+          "reference",
+          "regional"
+        ],
+        "equipment": [],
+        "status": "PROPOSED_UNVALIDATED",
+        "source": {
+          "path": "docs/spee/SPEE_Faune_Fiches_081_100_V120.md",
+          "blob": "16f0738a8a8d97a11cee74973c7a6bbc39789511"
+        }
+      }
+    }
+  ],
+  "productionProgress": {
+    "proposedProfiles": 100,
+    "total": 100,
+    "validated": 0
+  }
+}

@@ -72,7 +72,7 @@ function sound(w: ExoWorld, p: ExoPoint, t: ExoTerrain, slope: number) {
     if (Math.abs(t.stream(v.x, v.y, v.z)) < 1.6) return false;
     heights.push(t.base(v.x, v.y, v.z));
   }
-  return Math.max(...heights) - Math.min(...heights) <= slope && !t.builtOver(p, data.cityM) && !ruinsNear(w, p, data.quietM, t).length && !t.passages.some(g => g.distance(p) < 20);
+  return Math.max(...heights) - Math.min(...heights) <= slope && !t.taken(p, data.cityM) && !ruinsNear(w, p, data.quietM, t).length && !t.passages.some(g => g.distance(p) < 20);
 }
 /** The beacon is caught in flight, at a walk or a short hop from there. Twenty tries, then none: never an impossible place. */
 export function missionSite(m: Mission, from: ExoPoint, t: ExoTerrain): Site | null {

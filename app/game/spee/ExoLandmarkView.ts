@@ -9,6 +9,8 @@ import type {ExoSurface} from './exoSurface';
 import type {Visibility} from './Visibility';
 import type {StarNode} from './starCatalog';
 
+/** The same solid, for what must be measured rather than seen. */
+export const landmarkShape = (kind: LandmarkKind, form: number) => landmarkBody(kind, form, {rock: '#777777', live: '#777777', glow: '#777777'}, 1);
 type Hues = {rock: string; live: string; glow: string};
 const mix = (a: string, b: string, k: number) => new T.Color(a).lerp(new T.Color(b), k);
 /** Weathering of a rock face: beds that stand out, gullies, a rough outline. */

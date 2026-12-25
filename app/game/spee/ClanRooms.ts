@@ -438,7 +438,7 @@ export class ClanRooms {
     this.root.visible = inside || open > 0; if (!this.root.visible) return;
     this.clock.value = time % 4096;
     this.bridge.root.visible = p.x < 3 && p.z > 30 && p.z < 56 && inside;
-    this.hall.visible = p.x > -15;
+    this.hall.visible = p.x > -15 || p.z > 66;
     this.trophies.root.visible = p.x > -36 && p.z < 90;
     this.bridge.temple.rotation.y = time * .12; this.bridge.sign.rotation.y = camera.rotation.y - PI / 2;
     this.bridge.holo.position.y = 1.4 + .02 * sin(time * 1.3);
