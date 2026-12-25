@@ -1,0 +1,1621 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "tickets": [
+    {
+      "id": "HUNTER-001",
+      "work": "Inventorier 22 presets et variantes Base"
+    },
+    {
+      "id": "HUNTER-002",
+      "work": "Comparer #478–481,#483 aux presets main"
+    },
+    {
+      "id": "COMBAT-001",
+      "work": "Inventorier arsenal et technologies Base"
+    },
+    {
+      "id": "COMBAT-002",
+      "work": "Comparer #477–479 et règles exoHunt"
+    },
+    {
+      "id": "SPACE-001",
+      "work": "Identités et génération versionnée"
+    },
+    {
+      "id": "SPACE-002",
+      "work": "Navigation et transitions"
+    },
+    {
+      "id": "SPACE-003",
+      "work": "Orbites et étoiles accessibles"
+    },
+    {
+      "id": "SPACE-004",
+      "work": "Atlas et découvertes"
+    },
+    {
+      "id": "SPACE-005",
+      "work": "Astres officiels et originaux"
+    },
+    {
+      "id": "OCEAN-001",
+      "work": "Continuité eau/terre"
+    },
+    {
+      "id": "OCEAN-002",
+      "work": "FFT et flottabilité à évaluer"
+    },
+    {
+      "id": "OCEAN-003",
+      "work": "Crues et refuges"
+    },
+    {
+      "id": "OCEAN-004",
+      "work": "Abysses et espèces"
+    },
+    {
+      "id": "CLIMATE-001",
+      "work": "Exposition et abris"
+    },
+    {
+      "id": "CLIMATE-002",
+      "work": "Météo et rendu"
+    },
+    {
+      "id": "CLIMATE-003",
+      "work": "Événements durables"
+    },
+    {
+      "id": "CLIMATE-004",
+      "work": "Réactions du monde"
+    },
+    {
+      "id": "HUNTER-003",
+      "work": "Compléter roster nommé films/PHG/comics/NECA"
+    },
+    {
+      "id": "HUNTER-004",
+      "work": "Déblocage et identité"
+    },
+    {
+      "id": "HUNTER-005",
+      "work": "Rivaux et personnages jouables"
+    },
+    {
+      "id": "WEAPON-001",
+      "work": "Catalogue et slots"
+    },
+    {
+      "id": "WEAPON-002",
+      "work": "Gestes et déploiement"
+    },
+    {
+      "id": "WEAPON-003",
+      "work": "Projectiles et VFX"
+    },
+    {
+      "id": "WEAPON-004",
+      "work": "Gadgets et pièges"
+    },
+    {
+      "id": "WEAPON-005",
+      "work": "Customisation arsenal"
+    },
+    {
+      "id": "COMBAT-003",
+      "work": "Contacts et collisions"
+    },
+    {
+      "id": "COMBAT-004",
+      "work": "Animation et hit reaction"
+    },
+    {
+      "id": "COMBAT-005",
+      "work": "Duels et entraînement"
+    },
+    {
+      "id": "COMBAT-006",
+      "work": "Récompenses et honneur"
+    },
+    {
+      "id": "RENDER-001",
+      "work": "Culling conservatif"
+    },
+    {
+      "id": "RENDER-002",
+      "work": "LOD/HLOD et géométrie haute densité"
+    },
+    {
+      "id": "RENDER-003",
+      "work": "Stabilité temporelle"
+    },
+    {
+      "id": "RENDER-004",
+      "work": "Résolution dynamique"
+    },
+    {
+      "id": "LIGHT-001",
+      "work": "Ombres PCF et alternatives"
+    },
+    {
+      "id": "LIGHT-002",
+      "work": "Éclairage indirect"
+    },
+    {
+      "id": "LIGHT-003",
+      "work": "Réflexions"
+    },
+    {
+      "id": "LIGHT-004",
+      "work": "Volumétrie"
+    },
+    {
+      "id": "MATERIAL-001",
+      "work": "Matières existantes"
+    },
+    {
+      "id": "MATERIAL-002",
+      "work": "PBR peau/armures"
+    },
+    {
+      "id": "MATERIAL-003",
+      "work": "Armes, proies et coques"
+    },
+    {
+      "id": "MATERIAL-004",
+      "work": "Textures UHD officielles"
+    },
+    {
+      "id": "STREAM-001",
+      "work": "Propriété et durée de vie textures"
+    },
+    {
+      "id": "STREAM-002",
+      "work": "Budget mémoire en octets"
+    },
+    {
+      "id": "STREAM-003",
+      "work": "Compression et mipmaps"
+    },
+    {
+      "id": "STREAM-004",
+      "work": "Priorités et annulation streaming"
+    },
+    {
+      "id": "VFX-001",
+      "work": "Pools et effets de contact"
+    },
+    {
+      "id": "VFX-002",
+      "work": "Voile et perturbations"
+    },
+    {
+      "id": "VFX-003",
+      "work": "Effets environnementaux"
+    },
+    {
+      "id": "VFX-004",
+      "work": "Caustiques et écume"
+    },
+    {
+      "id": "PERF-001",
+      "work": "Protocole GPU réel"
+    },
+    {
+      "id": "PERF-002",
+      "work": "Mémoire et streaming"
+    },
+    {
+      "id": "PERF-003",
+      "work": "Charge simulation"
+    },
+    {
+      "id": "PERF-004",
+      "work": "Mobile et longues sessions"
+    }
+  ],
+  "entries": [
+    {
+      "id": "VFX-CAND-001",
+      "family": "Camouflage",
+      "name": "Activation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-002",
+      "family": "Camouflage",
+      "name": "Désactivation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-003",
+      "family": "Camouflage",
+      "name": "Distorsion optique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-004",
+      "family": "Camouflage",
+      "name": "Silhouette réfractée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-005",
+      "family": "Camouflage",
+      "name": "Perturbation eau",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-006",
+      "family": "Camouflage",
+      "name": "Perturbation impact",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-007",
+      "family": "Camouflage",
+      "name": "Transition partielle",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-008",
+      "family": "Camouflage",
+      "name": "Camouflage équipement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-009",
+      "family": "Camouflage",
+      "name": "Camouflage vaisseau",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-010",
+      "family": "Camouflage",
+      "name": "Fallback 2D",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-011",
+      "family": "Biomask",
+      "name": "Vision thermique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-012",
+      "family": "Biomask",
+      "name": "Vision nocturne",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-013",
+      "family": "Biomask",
+      "name": "Vision électromagnétique candidate",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-014",
+      "family": "Biomask",
+      "name": "Vision Xenomorphe candidate",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-015",
+      "family": "Biomask",
+      "name": "Scan environnement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-016",
+      "family": "Biomask",
+      "name": "Contour cible",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-017",
+      "family": "Biomask",
+      "name": "Mimicry HUD",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-018",
+      "family": "Biomask",
+      "name": "Verrouillage fictif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-019",
+      "family": "Biomask",
+      "name": "Interférence",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-020",
+      "family": "Biomask",
+      "name": "Transition vision",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-021",
+      "family": "Armes",
+      "name": "Charge plasma",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-022",
+      "family": "Armes",
+      "name": "Projectile plasma",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-023",
+      "family": "Armes",
+      "name": "Impact plasma",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-024",
+      "family": "Armes",
+      "name": "Traînée disque",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-025",
+      "family": "Armes",
+      "name": "Wristblade reflet",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-026",
+      "family": "Armes",
+      "name": "Combistick traînée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-027",
+      "family": "Armes",
+      "name": "Filet fictif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-028",
+      "family": "Armes",
+      "name": "Piège lumineux",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-029",
+      "family": "Armes",
+      "name": "Bouclier énergétique fictif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-030",
+      "family": "Armes",
+      "name": "Refroidissement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-031",
+      "family": "Combat",
+      "name": "Étincelles",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-032",
+      "family": "Combat",
+      "name": "Impact armure",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-033",
+      "family": "Combat",
+      "name": "Poussière impact",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-034",
+      "family": "Combat",
+      "name": "Onde stylisée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-035",
+      "family": "Combat",
+      "name": "Sang Yautja lumineux",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-036",
+      "family": "Combat",
+      "name": "Sang Xenomorphe fictif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-037",
+      "family": "Combat",
+      "name": "Traces combat",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-038",
+      "family": "Combat",
+      "name": "Explosion stylisée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-039",
+      "family": "Combat",
+      "name": "Débris",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-040",
+      "family": "Combat",
+      "name": "Fatalité stylisée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-041",
+      "family": "Atmosphère",
+      "name": "Nuages",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-042",
+      "family": "Atmosphère",
+      "name": "Brume",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-043",
+      "family": "Atmosphère",
+      "name": "Pluie",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-044",
+      "family": "Atmosphère",
+      "name": "Neige",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-045",
+      "family": "Atmosphère",
+      "name": "Sable",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-046",
+      "family": "Atmosphère",
+      "name": "Éclairs",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-047",
+      "family": "Atmosphère",
+      "name": "Aurore",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-048",
+      "family": "Atmosphère",
+      "name": "Cendres",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-049",
+      "family": "Atmosphère",
+      "name": "Mirage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-050",
+      "family": "Atmosphère",
+      "name": "Diffusion atmosphérique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-051",
+      "family": "Eau",
+      "name": "Écume",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-052",
+      "family": "Eau",
+      "name": "Caustiques",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-053",
+      "family": "Eau",
+      "name": "Réfraction",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-054",
+      "family": "Eau",
+      "name": "Reflets",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-055",
+      "family": "Eau",
+      "name": "Sillage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-056",
+      "family": "Eau",
+      "name": "Éclaboussures",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-057",
+      "family": "Eau",
+      "name": "Bulles",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-058",
+      "family": "Eau",
+      "name": "Immersion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-059",
+      "family": "Eau",
+      "name": "Gouttes surface",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-060",
+      "family": "Eau",
+      "name": "Particules abyssales",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-061",
+      "family": "Technologies",
+      "name": "Hologramme carte",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-062",
+      "family": "Technologies",
+      "name": "Hologramme personnage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-063",
+      "family": "Technologies",
+      "name": "Table clan",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-064",
+      "family": "Technologies",
+      "name": "Interface gantelet",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-065",
+      "family": "Technologies",
+      "name": "Projection biomask",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-066",
+      "family": "Technologies",
+      "name": "Portail fictif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-067",
+      "family": "Technologies",
+      "name": "Champ énergétique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-068",
+      "family": "Technologies",
+      "name": "Écran cockpit",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-069",
+      "family": "Technologies",
+      "name": "Balise",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-070",
+      "family": "Technologies",
+      "name": "Signal brouillé",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-071",
+      "family": "Espace",
+      "name": "Étoiles",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-072",
+      "family": "Espace",
+      "name": "Nébuleuse",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-073",
+      "family": "Espace",
+      "name": "Traînée propulsion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-074",
+      "family": "Espace",
+      "name": "Entrée atmosphérique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-075",
+      "family": "Espace",
+      "name": "Hyperespace fictif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-076",
+      "family": "Espace",
+      "name": "Amarrage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-077",
+      "family": "Espace",
+      "name": "Atterrissage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-078",
+      "family": "Espace",
+      "name": "Poussière orbitale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-079",
+      "family": "Espace",
+      "name": "Éclipse",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-080",
+      "family": "Espace",
+      "name": "Anneaux planétaires",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-081",
+      "family": "Matériaux",
+      "name": "Bioluminescence",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-082",
+      "family": "Matériaux",
+      "name": "Émissif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-083",
+      "family": "Matériaux",
+      "name": "Humidité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-084",
+      "family": "Matériaux",
+      "name": "Usure",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-085",
+      "family": "Matériaux",
+      "name": "Neige accumulée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-086",
+      "family": "Matériaux",
+      "name": "Poussière accumulée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-087",
+      "family": "Matériaux",
+      "name": "Dissolution stylisée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-088",
+      "family": "Matériaux",
+      "name": "Déformation visuelle",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-089",
+      "family": "Matériaux",
+      "name": "Peau subsurface",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-090",
+      "family": "Matériaux",
+      "name": "Métal anisotrope",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-091",
+      "family": "Infrastructure",
+      "name": "Particules GPU",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-092",
+      "family": "Infrastructure",
+      "name": "Pooling",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-093",
+      "family": "Infrastructure",
+      "name": "LOD effets",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-094",
+      "family": "Infrastructure",
+      "name": "Culling conservateur",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-095",
+      "family": "Infrastructure",
+      "name": "Atlas VFX 2D",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-096",
+      "family": "Infrastructure",
+      "name": "Shader variants",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-097",
+      "family": "Infrastructure",
+      "name": "Précompilation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-098",
+      "family": "Infrastructure",
+      "name": "Tone mapping",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-099",
+      "family": "Infrastructure",
+      "name": "Bloom contrôlé",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "VFX-CAND-100",
+      "family": "Infrastructure",
+      "name": "Réduction flashs",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing shaders and provenance",
+        "mode and backend compatibility",
+        "visual comparison",
+        "bounded overdraw and memory",
+        "accessibility and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    }
+  ],
+  "status": "NOT_RUN"
+}

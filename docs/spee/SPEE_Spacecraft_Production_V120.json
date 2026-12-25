@@ -1,0 +1,945 @@
+{
+  "schemaVersion": 1,
+  "count": 36,
+  "ships": 30,
+  "stations": 6,
+  "scope": "Original provisional concepts; no runtime; crosscheck pending",
+  "tasks": [
+    {
+      "id": "PROD-SPACE-001",
+      "name": "Intercepteur Veyl",
+      "family": "Chasse et exploration",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Intercepteur Veyl, famille Chasse et exploration, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-002",
+      "name": "Éclaireur Nacre",
+      "family": "Chasse et exploration",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Éclaireur Nacre, famille Chasse et exploration, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-003",
+      "name": "Chasseur de primes Sillage",
+      "family": "Chasse et exploration",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Chasseur de primes Sillage, famille Chasse et exploration, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-004",
+      "name": "Navette cartographique Horizon",
+      "family": "Chasse et exploration",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Navette cartographique Horizon, famille Chasse et exploration, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-005",
+      "name": "Explorateur abyssal Marée",
+      "family": "Chasse et exploration",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Explorateur abyssal Marée, famille Chasse et exploration, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-006",
+      "name": "Courrier Balise",
+      "family": "Chasse et exploration",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Courrier Balise, famille Chasse et exploration, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-007",
+      "name": "Corvette Sarn",
+      "family": "Combat spatial fictif",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Corvette Sarn, famille Combat spatial fictif, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-008",
+      "name": "Frégate Frontière",
+      "family": "Combat spatial fictif",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Frégate Frontière, famille Combat spatial fictif, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-009",
+      "name": "Croiseur Concorde",
+      "family": "Combat spatial fictif",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Croiseur Concorde, famille Combat spatial fictif, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-010",
+      "name": "Escorteur Vigie",
+      "family": "Combat spatial fictif",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Escorteur Vigie, famille Combat spatial fictif, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-011",
+      "name": "Porte-navettes Bastion",
+      "family": "Combat spatial fictif",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Porte-navettes Bastion, famille Combat spatial fictif, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-012",
+      "name": "Vaisseau de commandement Orbe",
+      "family": "Combat spatial fictif",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Vaisseau de commandement Orbe, famille Combat spatial fictif, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-013",
+      "name": "Cargo Veyr",
+      "family": "Commerce et industrie",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Cargo Veyr, famille Commerce et industrie, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-014",
+      "name": "Transporteur Arc Minéral",
+      "family": "Commerce et industrie",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Transporteur Arc Minéral, famille Commerce et industrie, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-015",
+      "name": "Raffinerie mobile Creuset",
+      "family": "Commerce et industrie",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Raffinerie mobile Creuset, famille Commerce et industrie, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-016",
+      "name": "Remorqueur orbital Ancre",
+      "family": "Commerce et industrie",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Remorqueur orbital Ancre, famille Commerce et industrie, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-017",
+      "name": "Atelier naval Châssis",
+      "family": "Commerce et industrie",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Atelier naval Châssis, famille Commerce et industrie, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-018",
+      "name": "Transport frigorifique Givre",
+      "family": "Commerce et industrie",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Transport frigorifique Givre, famille Commerce et industrie, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-019",
+      "name": "Vaisseau-habitat Errant",
+      "family": "Habitats et services",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Vaisseau-habitat Errant, famille Habitats et services, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-020",
+      "name": "Hôpital orbital Refuge",
+      "family": "Habitats et services",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Hôpital orbital Refuge, famille Habitats et services, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-021",
+      "name": "Bibliothèque mobile Mémoire",
+      "family": "Habitats et services",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Bibliothèque mobile Mémoire, famille Habitats et services, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-022",
+      "name": "Ambassade itinérante Accord",
+      "family": "Habitats et services",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Ambassade itinérante Accord, famille Habitats et services, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-023",
+      "name": "Paquebot Aurore",
+      "family": "Habitats et services",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Paquebot Aurore, famille Habitats et services, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-024",
+      "name": "Vaisseau agricole Canopée",
+      "family": "Habitats et services",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Vaisseau agricole Canopée, famille Habitats et services, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-025",
+      "name": "Éclaireur de clan Griffe",
+      "family": "Yautja originaux",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Éclaireur de clan Griffe, famille Yautja originaux, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-026",
+      "name": "Navette de réserve Trace",
+      "family": "Yautja originaux",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Navette de réserve Trace, famille Yautja originaux, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-027",
+      "name": "Transport de trophées Reliquaire",
+      "family": "Yautja originaux",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Transport de trophées Reliquaire, famille Yautja originaux, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-028",
+      "name": "Vaisseau de chenil Meute",
+      "family": "Yautja originaux",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Vaisseau de chenil Meute, famille Yautja originaux, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-029",
+      "name": "Vaisseau de chasse longue Veilleur",
+      "family": "Yautja originaux",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Vaisseau de chasse longue Veilleur, famille Yautja originaux, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-030",
+      "name": "Vaisseau-mère de clan Héritage",
+      "family": "Yautja originaux",
+      "kind": "SHIP",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Vaisseau-mère de clan Héritage, famille Yautja originaux, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. HullInstanceId, équipage et cargo persistants, transitions vol/amarrage sans duplication. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-031",
+      "name": "Station commerciale Veyr-Ash",
+      "family": "Stations orbitales",
+      "kind": "STATION",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Station commerciale Veyr-Ash, famille Stations orbitales, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. StationId, ports réservables, services et juridiction; ne pas traiter station comme vaisseau pilotable par défaut. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-032",
+      "name": "Chantier naval Forge Orbitale",
+      "family": "Stations orbitales",
+      "kind": "STATION",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Chantier naval Forge Orbitale, famille Stations orbitales, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. StationId, ports réservables, services et juridiction; ne pas traiter station comme vaisseau pilotable par défaut. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-033",
+      "name": "Station scientifique Lentille",
+      "family": "Stations orbitales",
+      "kind": "STATION",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Station scientifique Lentille, famille Stations orbitales, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. StationId, ports réservables, services et juridiction; ne pas traiter station comme vaisseau pilotable par défaut. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-034",
+      "name": "Station de secours Phare",
+      "family": "Stations orbitales",
+      "kind": "STATION",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Station de secours Phare, famille Stations orbitales, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. StationId, ports réservables, services et juridiction; ne pas traiter station comme vaisseau pilotable par défaut. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-035",
+      "name": "Station diplomatique Cercle",
+      "family": "Stations orbitales",
+      "kind": "STATION",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Station diplomatique Cercle, famille Stations orbitales, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. StationId, ports réservables, services et juridiction; ne pas traiter station comme vaisseau pilotable par défaut. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    },
+    {
+      "id": "PROD-SPACE-036",
+      "name": "Station de transit Carrefour",
+      "family": "Stations orbitales",
+      "kind": "STATION",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "FLEET-001",
+        "FLEET-003",
+        "SHIPYARD-001",
+        "SHIPYARD-002",
+        "SHIPYARD-004",
+        "STREAM-004",
+        "RENDER-001",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire Station de transit Carrefour, famille Stations orbitales, concept original provisoire. Auditer coques, stations et intérieurs existants ainsi que Yautja_Base/Alien_Base; préserver variantes officielles 1:1. Définir dimensions, capacité, masse et propulsion fictive, silhouette, plan de ponts, sas, cockpit si pertinent, modules, équipage, fret, accès multi-gabarit, docking, dommages et réparation. Assets 2D/3D, PBR, LOD/HLOD, culling, streaming par compartiment, audio par portail, collision et navigation. StationId, ports réservables, services et juridiction; ne pas traiter station comme vaisseau pilotable par défaut. Feature flag, tests et mesures CPU/GPU/mémoire, rollback, aucun merge/deploy.",
+      "acceptance": [
+        "provenance et silhouette approuvées",
+        "plan et accès compatibles",
+        "amarrage et transitions",
+        "identité et fret persistants",
+        "tests et mesures documentés"
+      ]
+    }
+  ]
+}

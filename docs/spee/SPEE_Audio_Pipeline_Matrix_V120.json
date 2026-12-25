@@ -1,0 +1,1254 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "tickets": [
+    {
+      "id": "TROPHY-002",
+      "work": "Corde et son",
+      "acceptance": "Prise réelle, animation et écoute"
+    },
+    {
+      "id": "AUDIO-001",
+      "work": "Cycle de vie audio",
+      "acceptance": "Unlock, pause, reprise, dispose, navigateur sans audio"
+    },
+    {
+      "id": "AUDIO-002",
+      "work": "HRTF et occlusion",
+      "acceptance": "Comparer stéréo/HRTF, obstacle et orientation"
+    },
+    {
+      "id": "AUDIO-003",
+      "work": "Réverbération et propagation",
+      "acceptance": "Portails, cavernes, vide, fallback"
+    },
+    {
+      "id": "AUDIO-004",
+      "work": "Voix et streaming",
+      "acceptance": "32/128/512 sources, saturation et alertes"
+    },
+    {
+      "id": "AUDIO-005",
+      "work": "Musique adaptative",
+      "acceptance": "Transitions sans coupure, musique originale/autorisée"
+    },
+    {
+      "id": "SFX-001",
+      "work": "Banque Yautja",
+      "acceptance": "ID, source, droits, variante; synthèse distincte"
+    },
+    {
+      "id": "SFX-002",
+      "work": "Banque Alien et faune",
+      "acceptance": "Vocalisations par espèce et événement"
+    },
+    {
+      "id": "SFX-003",
+      "work": "Foley et corde",
+      "acceptance": "Écoute réelle, synchronisation"
+    },
+    {
+      "id": "SFX-004",
+      "work": "Armes et technologies",
+      "acceptance": "Charge/tir/impact, mimétisme, provenance"
+    }
+  ],
+  "cues": [
+    {
+      "id": "AUD-CAND-001",
+      "family": "Yautja",
+      "name": "clics",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-002",
+      "family": "Yautja",
+      "name": "rugissement",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-003",
+      "family": "Yautja",
+      "name": "respiration",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-004",
+      "family": "Yautja",
+      "name": "douleur",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-005",
+      "family": "Yautja",
+      "name": "mimicry",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-006",
+      "family": "Yautja",
+      "name": "biomask",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-007",
+      "family": "Yautja",
+      "name": "camouflage",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-008",
+      "family": "Yautja",
+      "name": "Medicomp",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-009",
+      "family": "Yautja",
+      "name": "wristblades",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-010",
+      "family": "Yautja",
+      "name": "plasmacaster",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-011",
+      "family": "Xenomorphes",
+      "name": "sifflement",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-012",
+      "family": "Xenomorphes",
+      "name": "cri",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-013",
+      "family": "Xenomorphes",
+      "name": "déplacement",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-014",
+      "family": "Xenomorphes",
+      "name": "griffes",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-015",
+      "family": "Xenomorphes",
+      "name": "queue",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-016",
+      "family": "Xenomorphes",
+      "name": "œuf",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-017",
+      "family": "Xenomorphes",
+      "name": "facehugger",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-018",
+      "family": "Xenomorphes",
+      "name": "chestburster",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-019",
+      "family": "Xenomorphes",
+      "name": "reine",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-020",
+      "family": "Xenomorphes",
+      "name": "ruche",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-021",
+      "family": "Vaisseaux",
+      "name": "cockpit",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-022",
+      "family": "Vaisseaux",
+      "name": "propulsion",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-023",
+      "family": "Vaisseaux",
+      "name": "approche",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-024",
+      "family": "Vaisseaux",
+      "name": "amarrage",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-025",
+      "family": "Vaisseaux",
+      "name": "sas",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-026",
+      "family": "Vaisseaux",
+      "name": "alarme",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-027",
+      "family": "Vaisseaux",
+      "name": "hyperespace fictif",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-028",
+      "family": "Vaisseaux",
+      "name": "atterrissage",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-029",
+      "family": "Vaisseaux",
+      "name": "hangar",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-030",
+      "family": "Vaisseaux",
+      "name": "sortie EVA",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-031",
+      "family": "Environnements",
+      "name": "jungle",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-032",
+      "family": "Environnements",
+      "name": "désert",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-033",
+      "family": "Environnements",
+      "name": "glacier",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-034",
+      "family": "Environnements",
+      "name": "océan",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-035",
+      "family": "Environnements",
+      "name": "abysses",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-036",
+      "family": "Environnements",
+      "name": "caverne",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-037",
+      "family": "Environnements",
+      "name": "volcan",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-038",
+      "family": "Environnements",
+      "name": "tempête",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-039",
+      "family": "Environnements",
+      "name": "ville",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-040",
+      "family": "Environnements",
+      "name": "station",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-041",
+      "family": "Interactions",
+      "name": "pas",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-042",
+      "family": "Interactions",
+      "name": "escalade",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-043",
+      "family": "Interactions",
+      "name": "armure",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-044",
+      "family": "Interactions",
+      "name": "inventaire",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-045",
+      "family": "Interactions",
+      "name": "forge",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-046",
+      "family": "Interactions",
+      "name": "récolte",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-047",
+      "family": "Interactions",
+      "name": "véhicule",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-048",
+      "family": "Interactions",
+      "name": "monture",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-049",
+      "family": "Interactions",
+      "name": "interface",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-050",
+      "family": "Interactions",
+      "name": "trophée",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-051",
+      "family": "Civilisations",
+      "name": "salutation",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-052",
+      "family": "Civilisations",
+      "name": "commerce",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-053",
+      "family": "Civilisations",
+      "name": "alerte",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-054",
+      "family": "Civilisations",
+      "name": "dialogue",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-055",
+      "family": "Civilisations",
+      "name": "radio",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-056",
+      "family": "Civilisations",
+      "name": "langue originale",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-057",
+      "family": "Civilisations",
+      "name": "foule",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-058",
+      "family": "Civilisations",
+      "name": "cérémonie",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-059",
+      "family": "Civilisations",
+      "name": "chant original",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-060",
+      "family": "Civilisations",
+      "name": "annonce publique",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-061",
+      "family": "Musique originale",
+      "name": "exploration",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-062",
+      "family": "Musique originale",
+      "name": "chasse",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-063",
+      "family": "Musique originale",
+      "name": "combat",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-064",
+      "family": "Musique originale",
+      "name": "tension",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-065",
+      "family": "Musique originale",
+      "name": "repos",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-066",
+      "family": "Musique originale",
+      "name": "diplomatie",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-067",
+      "family": "Musique originale",
+      "name": "archéologie",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-068",
+      "family": "Musique originale",
+      "name": "espace",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-069",
+      "family": "Musique originale",
+      "name": "rituel",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    },
+    {
+      "id": "AUD-CAND-070",
+      "family": "Musique originale",
+      "name": "victoire",
+      "status": "AUDIT_REQUIRED",
+      "sourceId": null,
+      "licenseId": null,
+      "mode": "resolve existing audio before production",
+      "acceptance": [
+        "provenance and rights",
+        "loop or one-shot metadata",
+        "spatial routing",
+        "loudness and clipping check",
+        "voice budget",
+        "regression"
+      ]
+    }
+  ],
+  "status": "NOT_RUN",
+  "formats": {
+    "master": "WAV PCM 48 kHz 24-bit proposed",
+    "runtime": "Opus or AAC according to capability; PCM for short latency-critical cues if measured"
+  },
+  "rights": "No extraction or redistribution of official recordings without rights; original alternatives labelled."
+}

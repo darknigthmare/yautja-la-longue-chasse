@@ -1,0 +1,2207 @@
+{
+  "schemaVersion": 1,
+  "count": 100,
+  "scope": "Original fictional resources; no real chemistry; world assignments unresolved",
+  "tasks": [
+    {
+      "id": "RES-ORIG-001",
+      "name": "Veyrite",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Veyrite, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-002",
+      "name": "Korrfer",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Korrfer, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-003",
+      "name": "Dromium",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Dromium, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-004",
+      "name": "Sarnite",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Sarnite, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-005",
+      "name": "Tavral",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Tavral, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-006",
+      "name": "Mekron",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Mekron, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-007",
+      "name": "Arkhium",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Arkhium, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-008",
+      "name": "Ruvetal",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Ruvetal, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-009",
+      "name": "Khevrite",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Khevrite, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-010",
+      "name": "Orral",
+      "family": "Minerais métalliques",
+      "sourceType": "gisement rocheux",
+      "proposedUse": "structure et réparation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Orral, ressource originale fictive, famille Minerais métalliques, source gisement rocheux, usage structure et réparation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-011",
+      "name": "Nysscrist",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Nysscrist, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-012",
+      "name": "Saelquartz",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Saelquartz, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-013",
+      "name": "Qelprisme",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Qelprisme, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-014",
+      "name": "Vhalite",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Vhalite, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-015",
+      "name": "Nexlume",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Nexlume, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-016",
+      "name": "Ekragem",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Ekragem, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-017",
+      "name": "Auralithine",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Auralithine, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-018",
+      "name": "Syrcrist",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Syrcrist, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-019",
+      "name": "Kalprisme",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Kalprisme, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-020",
+      "name": "Hessgem",
+      "family": "Cristaux",
+      "sourceType": "veine cristalline",
+      "proposedUse": "optique et décoration",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Hessgem, ressource originale fictive, famille Cristaux, source veine cristalline, usage optique et décoration. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-021",
+      "name": "Drevbas",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Drevbas, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-022",
+      "name": "Torceram",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Torceram, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-023",
+      "name": "Veshstone",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Veshstone, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-024",
+      "name": "Myrslate",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Myrslate, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-025",
+      "name": "Kaalrock",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Kaalrock, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-026",
+      "name": "Urdgran",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Urdgran, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-027",
+      "name": "Oryncal",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Oryncal, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-028",
+      "name": "Phaestone",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Phaestone, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-029",
+      "name": "Threxclay",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Threxclay, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-030",
+      "name": "Ivraceram",
+      "family": "Roches et céramiques",
+      "sourceType": "affleurement",
+      "proposedUse": "construction et isolation",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Ivraceram, ressource originale fictive, famille Roches et céramiques, source affleurement, usage construction et isolation. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-031",
+      "name": "Griffal",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Griffal, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-032",
+      "name": "Veilmesh",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Veilmesh, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-033",
+      "name": "Korrplate",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Korrplate, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-034",
+      "name": "Sarnweave",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Sarnweave, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-035",
+      "name": "Dromlam",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Dromlam, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-036",
+      "name": "Nexshell",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Nexshell, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-037",
+      "name": "Tavflex",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Tavflex, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-038",
+      "name": "Arkhbond",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Arkhbond, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-039",
+      "name": "Vyrskin",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Vyrskin, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-040",
+      "name": "Mekframe",
+      "family": "Composites fictifs",
+      "sourceType": "atelier",
+      "proposedUse": "équipement modulaire",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Mekframe, ressource originale fictive, famille Composites fictifs, source atelier, usage équipement modulaire. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-041",
+      "name": "Aurcell",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Aurcell, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-042",
+      "name": "Veyrflux",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Veyrflux, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-043",
+      "name": "Nexcharge",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Nexcharge, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-044",
+      "name": "Saelpulse",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Saelpulse, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-045",
+      "name": "Kaalcore",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Kaalcore, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-046",
+      "name": "Drevheat",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Drevheat, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-047",
+      "name": "Syrstore",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Syrstore, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-048",
+      "name": "Oryncell",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Oryncell, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-049",
+      "name": "Hesswind",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Hesswind, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-050",
+      "name": "Vhalflux",
+      "family": "Ressources énergétiques fictives",
+      "sourceType": "collecteur ou dépôt",
+      "proposedUse": "énergie gameplay",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "game_energy_unit",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Vhalflux, ressource originale fictive, famille Ressources énergétiques fictives, source collecteur ou dépôt, usage énergie gameplay. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-051",
+      "name": "Myrfiber",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Myrfiber, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-052",
+      "name": "Elasap",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Elasap, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-053",
+      "name": "Nyssfilm",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Nyssfilm, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-054",
+      "name": "Tavwool",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Tavwool, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-055",
+      "name": "Qelgel",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Qelgel, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-056",
+      "name": "Kalfiber",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Kalfiber, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-057",
+      "name": "Ruvafeather",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Ruvafeather, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-058",
+      "name": "Veshshell",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Veshshell, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-059",
+      "name": "Orynweave",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Orynweave, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-060",
+      "name": "Serapulp",
+      "family": "Ressources organiques",
+      "sourceType": "récolte autorisée",
+      "proposedUse": "textile et artisanat",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Serapulp, ressource originale fictive, famille Ressources organiques, source récolte autorisée, usage textile et artisanat. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-061",
+      "name": "Qelsalt",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Qelsalt, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-062",
+      "name": "Orynbrine",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Orynbrine, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-063",
+      "name": "Vhalmud",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Vhalmud, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-064",
+      "name": "Ivragel",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Ivragel, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-065",
+      "name": "Ureclay",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Ureclay, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-066",
+      "name": "Phaesand",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Phaesand, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-067",
+      "name": "Mhorstone",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Mhorstone, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-068",
+      "name": "Saelkelp",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Saelkelp, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-069",
+      "name": "Qelcarbonate",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Qelcarbonate, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-070",
+      "name": "Nysssed",
+      "family": "Ressources aquatiques",
+      "sourceType": "collecte aquatique",
+      "proposedUse": "construction et culture",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Nysssed, ressource originale fictive, famille Ressources aquatiques, source collecte aquatique, usage construction et culture. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-071",
+      "name": "Aurmist",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Aurmist, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-072",
+      "name": "Hesscond",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Hesscond, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-073",
+      "name": "Nexvapor",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Nexvapor, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-074",
+      "name": "Veyrcloud",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Veyrcloud, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-075",
+      "name": "Syrfrost",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Syrfrost, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-076",
+      "name": "Drevcond",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Drevcond, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-077",
+      "name": "Kaalair",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Kaalair, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-078",
+      "name": "Orrmist",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Orrmist, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-079",
+      "name": "Aevcond",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Aevcond, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-080",
+      "name": "Ruvafog",
+      "family": "Ressources atmosphériques",
+      "sourceType": "collecteur fictif",
+      "proposedUse": "services environnementaux fictifs",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Ruvafog, ressource originale fictive, famille Ressources atmosphériques, source collecteur fictif, usage services environnementaux fictifs. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-081",
+      "name": "Dockalloy",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Dockalloy, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-082",
+      "name": "Hullscrap",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Hullscrap, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-083",
+      "name": "Circuitreclaim",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Circuitreclaim, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-084",
+      "name": "Glassreclaim",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Glassreclaim, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-085",
+      "name": "Sealreclaim",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Sealreclaim, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-086",
+      "name": "Cablelot",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Cablelot, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-087",
+      "name": "Panelreclaim",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Panelreclaim, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-088",
+      "name": "Bearinglot",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Bearinglot, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-089",
+      "name": "Ceramreclaim",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Ceramreclaim, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-090",
+      "name": "Frameoffcut",
+      "family": "Matériaux de récupération",
+      "sourceType": "épave ou recyclage",
+      "proposedUse": "réparation et recyclage",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Frameoffcut, ressource originale fictive, famille Matériaux de récupération, source épave ou recyclage, usage réparation et recyclage. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-091",
+      "name": "Griffe-Noire",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Griffe-Noire, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-092",
+      "name": "Bronze-Voile",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Bronze-Voile, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-093",
+      "name": "Os-Lune",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Os-Lune, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-094",
+      "name": "Trame-Clan",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Trame-Clan, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-095",
+      "name": "Plaque-Rite",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Plaque-Rite, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-096",
+      "name": "Fil-Chasse",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Fil-Chasse, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-097",
+      "name": "Verre-Masque",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Verre-Masque, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-098",
+      "name": "Nacre-Trophée",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Nacre-Trophée, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-099",
+      "name": "Cuirasse-Astre",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Cuirasse-Astre, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    },
+    {
+      "id": "RES-ORIG-100",
+      "name": "Sceau-Héritage",
+      "family": "Matériaux de forge Yautja originaux",
+      "sourceType": "forge fictive",
+      "proposedUse": "customisation Yautja originale",
+      "status": "PROPOSED_ORIGINAL",
+      "unit": "kg",
+      "worldId": null,
+      "production": {
+        "status": "CANDIDATE_NOT_INDEXED",
+        "dependencies": [
+          "INDUSTRY-001",
+          "INDUSTRY-002",
+          "INDUSTRY-003",
+          "ECONOMY-001",
+          "PERSIST-002",
+          "MATERIAL-001"
+        ],
+        "prompt": "Produire Sceau-Héritage, ressource originale fictive, famille Matériaux de forge Yautja originaux, source forge fictive, usage customisation Yautja originale. Auditer fieldKit, industrie, inventaires et Yautja_Base/Alien_Base; préserver matériaux officiels et éviter doublons. Définir unité, rareté par biome, rendement, stock, masse, prix fictif, provenance, icône, matériau PBR et règles de recette abstraites; aucune chimie ou fabrication réelle dangereuse. DepositId/ResourceId/BatchId, extraction et raffinage transactionnels, conservation des quantités et reçus idempotents, simulation hors écran, LOD/streaming. Tester épuisement, annulation, crash/reprise, duplication, économie et performances. Aucun merge/deploy."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1709 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "path": "docs/spee/SPEE_Galactic_Encyclopedia_V120.json",
+      "blob": "f028a574e57172f4ecfc137071e41afc1b82776b"
+    },
+    {
+      "path": "docs/spee/SPEE_Fauna_Registry_V120.json",
+      "blob": "61d34c00bb2db930319db1960ded0906d0806ca1"
+    }
+  ],
+  "originReferences": [
+    {
+      "id": "ORIGIN-CAND-001",
+      "label": "Vela-Serein",
+      "civilization": [
+        "SPEE-ORIG-001"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-002",
+      "label": "Drom-Kar",
+      "civilization": [
+        "SPEE-ORIG-002"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-082"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-003",
+      "label": "Nyr-Esse",
+      "civilization": [
+        "SPEE-ORIG-003"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-016"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-004",
+      "label": "Osk-Tel",
+      "civilization": [
+        "SPEE-ORIG-004"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-066"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-005",
+      "label": "Threx-Or",
+      "civilization": [
+        "SPEE-ORIG-005"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-060"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-006",
+      "label": "Aev-Sol",
+      "civilization": [
+        "SPEE-ORIG-006"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-086"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-007",
+      "label": "Mhor-Abyss",
+      "civilization": [
+        "SPEE-ORIG-007"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-052"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-008",
+      "label": "Kess-Ra",
+      "civilization": [
+        "SPEE-ORIG-008"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-009",
+      "label": "Ulv-Nox",
+      "civilization": [
+        "SPEE-ORIG-009"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-075"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-010",
+      "label": "Silek-Station",
+      "civilization": [
+        "SPEE-ORIG-010"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-011",
+      "label": "Bran-Korr",
+      "civilization": [
+        "SPEE-ORIG-011"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-067"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-012",
+      "label": "Ily-Sha",
+      "civilization": [
+        "SPEE-ORIG-012"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-013",
+      "label": "Arkh-Ter",
+      "civilization": [
+        "SPEE-ORIG-013"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-011",
+        "FAUNA-ORIG-037",
+        "FAUNA-ORIG-074"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-014",
+      "label": "Vael-Iss",
+      "civilization": [
+        "SPEE-ORIG-014"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-068"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-015",
+      "label": "Kor-Venn",
+      "civilization": [
+        "SPEE-ORIG-015"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-001",
+        "FAUNA-ORIG-031",
+        "FAUNA-ORIG-069"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-016",
+      "label": "Eshu-Ring",
+      "civilization": [
+        "SPEE-ORIG-016"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-017",
+      "label": "Tav-Kel",
+      "civilization": [
+        "SPEE-ORIG-017"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-009",
+        "FAUNA-ORIG-070"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-018",
+      "label": "Orr-Mera",
+      "civilization": [
+        "SPEE-ORIG-018"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-019",
+      "label": "Mek-Shaar",
+      "civilization": [
+        "SPEE-ORIG-019"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-029",
+        "FAUNA-ORIG-071"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-020",
+      "label": "Zhaar-Tok",
+      "civilization": [
+        "SPEE-ORIG-020"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-021",
+      "label": "Ure-Sal",
+      "civilization": [
+        "SPEE-ORIG-021"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-054"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-022",
+      "label": "Phal-Den",
+      "civilization": [
+        "SPEE-ORIG-022"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-023",
+      "label": "Khy-Veil",
+      "civilization": [
+        "SPEE-ORIG-023"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-024",
+      "label": "Rhaa-Kor",
+      "civilization": [
+        "SPEE-ORIG-024"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-025",
+      "label": "Ish-Tala",
+      "civilization": [
+        "SPEE-ORIG-025"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-002"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-026",
+      "label": "Nem-Oran",
+      "civilization": [
+        "SPEE-ORIG-026"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-027",
+      "label": "Thal-Oss",
+      "civilization": [
+        "SPEE-ORIG-027"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-028",
+      "label": "Elyn-Vara",
+      "civilization": [
+        "SPEE-ORIG-028"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-005"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-029",
+      "label": "Vor-Ruun",
+      "civilization": [
+        "SPEE-ORIG-029"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-007",
+        "FAUNA-ORIG-032",
+        "FAUNA-ORIG-077"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-030",
+      "label": "Seth-Mora",
+      "civilization": [
+        "SPEE-ORIG-030"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-031",
+      "label": "Azh-Kel",
+      "civilization": [
+        "SPEE-ORIG-031"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-076"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-032",
+      "label": "Dhael-Arc",
+      "civilization": [
+        "SPEE-ORIG-032"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-099"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-033",
+      "label": "Qor-Vaal",
+      "civilization": [
+        "SPEE-ORIG-033"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-034",
+      "label": "Yss-Marek",
+      "civilization": [
+        "SPEE-ORIG-034"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-018",
+        "FAUNA-ORIG-036",
+        "FAUNA-ORIG-072"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-035",
+      "label": "Oth-Serein",
+      "civilization": [
+        "SPEE-ORIG-035"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-036",
+      "label": "Vesh-Duun",
+      "civilization": [
+        "SPEE-ORIG-036"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-019",
+        "FAUNA-ORIG-040",
+        "FAUNA-ORIG-073"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-037",
+      "label": "Aur-Nebel",
+      "civilization": [
+        "SPEE-ORIG-037"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-025",
+        "FAUNA-ORIG-041",
+        "FAUNA-ORIG-087"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-038",
+      "label": "Khev-Tidal",
+      "civilization": [
+        "SPEE-ORIG-038"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-083"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-039",
+      "label": "Myr-Sylva",
+      "civilization": [
+        "SPEE-ORIG-039"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-003",
+        "FAUNA-ORIG-034",
+        "FAUNA-ORIG-056",
+        "FAUNA-ORIG-090",
+        "FAUNA-ORIG-100"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-040",
+      "label": "Tess-Arc",
+      "civilization": [
+        "SPEE-ORIG-040"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-041",
+      "label": "Vhal-Deep",
+      "civilization": [
+        "SPEE-ORIG-041"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-013",
+        "FAUNA-ORIG-042"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-042",
+      "label": "Drev-Ignis",
+      "civilization": [
+        "SPEE-ORIG-042"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-027",
+        "FAUNA-ORIG-038",
+        "FAUNA-ORIG-079"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-043",
+      "label": "Orra-Sil",
+      "civilization": [
+        "SPEE-ORIG-043"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-044",
+      "label": "Neth-Vir",
+      "civilization": [
+        "SPEE-ORIG-044"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-055"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-045",
+      "label": "Kaal-Vent",
+      "civilization": [
+        "SPEE-ORIG-045"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-008",
+        "FAUNA-ORIG-039",
+        "FAUNA-ORIG-081"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-046",
+      "label": "Syr-Glace",
+      "civilization": [
+        "SPEE-ORIG-046"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-023",
+        "FAUNA-ORIG-059",
+        "FAUNA-ORIG-084"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-047",
+      "label": "Ekra-Duun",
+      "civilization": [
+        "SPEE-ORIG-047"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-020",
+        "FAUNA-ORIG-093"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-048",
+      "label": "Phae-Lagoon",
+      "civilization": [
+        "SPEE-ORIG-048"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-053"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-049",
+      "label": "Ruva-Tess",
+      "civilization": [
+        "SPEE-ORIG-049"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-006",
+        "FAUNA-ORIG-088"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-050",
+      "label": "Zel-Array",
+      "civilization": [
+        "SPEE-ORIG-050"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-098"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-051",
+      "label": "Am-Morath",
+      "civilization": [
+        "SPEE-ORIG-051"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-078"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-052",
+      "label": "Ivra-Sol",
+      "civilization": [
+        "SPEE-ORIG-052"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-017",
+        "FAUNA-ORIG-050"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-053",
+      "label": "Tor-Sal",
+      "civilization": [
+        "SPEE-ORIG-053"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-028",
+        "FAUNA-ORIG-057",
+        "FAUNA-ORIG-080"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-054",
+      "label": "Sael-Lux",
+      "civilization": [
+        "SPEE-ORIG-054"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-022",
+        "FAUNA-ORIG-048",
+        "FAUNA-ORIG-096"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-055",
+      "label": "Vyr-Forge",
+      "civilization": [
+        "SPEE-ORIG-055"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-097"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-056",
+      "label": "Hess-Aer",
+      "civilization": [
+        "SPEE-ORIG-056"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-026",
+        "FAUNA-ORIG-085"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-057",
+      "label": "Qel-Reef",
+      "civilization": [
+        "SPEE-ORIG-057"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-014",
+        "FAUNA-ORIG-049"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-058",
+      "label": "Ur-Tundra",
+      "civilization": [
+        "SPEE-ORIG-058"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-010"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-059",
+      "label": "Xav-Origin (perdu, emplacement inconnu)",
+      "civilization": [
+        "SPEE-ORIG-059"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-060",
+      "label": "Luma-Syl",
+      "civilization": [
+        "SPEE-ORIG-060"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-061",
+      "label": "Ghar-Rok",
+      "civilization": [
+        "SPEE-ORIG-061"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-062",
+      "label": "Trel-Meth",
+      "civilization": [
+        "SPEE-ORIG-062"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-063",
+      "label": "Khar-Zen",
+      "civilization": [
+        "SPEE-ORIG-063"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-035"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-064",
+      "label": "Vor-Plate",
+      "civilization": [
+        "SPEE-ORIG-064"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-065",
+      "label": "Skar-Aer",
+      "civilization": [
+        "SPEE-ORIG-065"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-089"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-066",
+      "label": "Nex-Veil",
+      "civilization": [
+        "SPEE-ORIG-066"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-024",
+        "FAUNA-ORIG-043",
+        "FAUNA-ORIG-095"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-067",
+      "label": "Oss-Xen",
+      "civilization": [
+        "SPEE-ORIG-067"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-044"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-068",
+      "label": "Mav-Neb",
+      "civilization": [
+        "SPEE-ORIG-068"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-046"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-069",
+      "label": "Zen-Tor",
+      "civilization": [
+        "SPEE-ORIG-069"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-045"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-070",
+      "label": "Rhek-Duun",
+      "civilization": [
+        "SPEE-ORIG-070"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-047"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-071",
+      "label": "Ael-Sha",
+      "civilization": [
+        "SPEE-ORIG-071"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-072",
+      "label": "Draa-Kel",
+      "civilization": [
+        "SPEE-ORIG-072"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-012",
+        "FAUNA-ORIG-033"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-073",
+      "label": "Ish-Arc",
+      "civilization": [
+        "SPEE-ORIG-073"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-074",
+      "label": "Qel-Vor",
+      "civilization": [
+        "SPEE-ORIG-074"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-075",
+      "label": "Sor-Tide",
+      "civilization": [
+        "SPEE-ORIG-075"
+      ],
+      "fauna": [],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-076",
+      "label": "Sera-Veil",
+      "civilization": [
+        "SPEE-ORIG-076"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-061"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-077",
+      "label": "Oryn-Tide",
+      "civilization": [
+        "SPEE-ORIG-077"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-015",
+        "FAUNA-ORIG-051",
+        "FAUNA-ORIG-063",
+        "FAUNA-ORIG-091"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-078",
+      "label": "Kal-Aure",
+      "civilization": [
+        "SPEE-ORIG-078"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-030",
+        "FAUNA-ORIG-058",
+        "FAUNA-ORIG-065",
+        "FAUNA-ORIG-092"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-079",
+      "label": "Nyss-Lux",
+      "civilization": [
+        "SPEE-ORIG-079"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-021",
+        "FAUNA-ORIG-064",
+        "FAUNA-ORIG-094"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    },
+    {
+      "id": "ORIGIN-CAND-080",
+      "label": "Ela-Syl",
+      "civilization": [
+        "SPEE-ORIG-080"
+      ],
+      "fauna": [
+        "FAUNA-ORIG-004",
+        "FAUNA-ORIG-062"
+      ],
+      "worldId": null,
+      "systemId": null,
+      "kind": "UNRESOLVED_ORIGIN",
+      "status": "REQUIRES_BASE_RECONCILIATION"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "PROD-WORLD-001",
+      "name": "forêt tempérée",
+      "family": "Terrestre",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural forêt tempérée (Terrestre), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-002",
+      "name": "jungle",
+      "family": "Terrestre",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural jungle (Terrestre), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-003",
+      "name": "steppe",
+      "family": "Terrestre",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural steppe (Terrestre), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-004",
+      "name": "désert",
+      "family": "Terrestre",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural désert (Terrestre), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-005",
+      "name": "toundra",
+      "family": "Terrestre",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural toundra (Terrestre), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-006",
+      "name": "haute montagne",
+      "family": "Terrestre",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural haute montagne (Terrestre), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-007",
+      "name": "volcanique",
+      "family": "Extrême",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural volcanique (Extrême), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-008",
+      "name": "glaciaire",
+      "family": "Extrême",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural glaciaire (Extrême), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-009",
+      "name": "haute gravité",
+      "family": "Extrême",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural haute gravité (Extrême), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-010",
+      "name": "faible gravité",
+      "family": "Extrême",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural faible gravité (Extrême), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-011",
+      "name": "atmosphère corrosive",
+      "family": "Extrême",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural atmosphère corrosive (Extrême), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-012",
+      "name": "orage permanent",
+      "family": "Extrême",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural orage permanent (Extrême), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-013",
+      "name": "océan global",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural océan global (Aquatique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes. Continuité surface/abysses, pression et flottabilité, FFT candidate à mesurer.   Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-014",
+      "name": "archipels",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural archipels (Aquatique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes. Continuité surface/abysses, pression et flottabilité, FFT candidate à mesurer.   Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-015",
+      "name": "abysses",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural abysses (Aquatique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes. Continuité surface/abysses, pression et flottabilité, FFT candidate à mesurer.   Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-016",
+      "name": "océan sous glace",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural océan sous glace (Aquatique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes. Continuité surface/abysses, pression et flottabilité, FFT candidate à mesurer.   Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-017",
+      "name": "marais",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural marais (Aquatique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes. Continuité surface/abysses, pression et flottabilité, FFT candidate à mesurer.   Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-018",
+      "name": "récifs",
+      "family": "Aquatique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural récifs (Aquatique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes. Continuité surface/abysses, pression et flottabilité, FFT candidate à mesurer.   Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-019",
+      "name": "géante gazeuse",
+      "family": "Atmosphérique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural géante gazeuse (Atmosphérique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.  Pas de surface solide pour géantes gazeuses; habitats flottants seulement si profil compatible.  Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-020",
+      "name": "géante glacée",
+      "family": "Atmosphérique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural géante glacée (Atmosphérique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.  Pas de surface solide pour géantes gazeuses; habitats flottants seulement si profil compatible.  Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-021",
+      "name": "nuages habitables fictifs",
+      "family": "Atmosphérique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural nuages habitables fictifs (Atmosphérique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.  Pas de surface solide pour géantes gazeuses; habitats flottants seulement si profil compatible.  Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-022",
+      "name": "anneaux",
+      "family": "Atmosphérique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural anneaux (Atmosphérique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.  Pas de surface solide pour géantes gazeuses; habitats flottants seulement si profil compatible.  Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-023",
+      "name": "lune atmosphérique",
+      "family": "Atmosphérique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural lune atmosphérique (Atmosphérique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.  Pas de surface solide pour géantes gazeuses; habitats flottants seulement si profil compatible.  Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-024",
+      "name": "lune sans air",
+      "family": "Atmosphérique",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural lune sans air (Atmosphérique), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.  Pas de surface solide pour géantes gazeuses; habitats flottants seulement si profil compatible.  Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-025",
+      "name": "habitat annulaire",
+      "family": "Artificiel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural habitat annulaire (Artificiel), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.   Géométrie et gravité artificielle fictive distinctes des planètes naturelles. Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-026",
+      "name": "station-monde",
+      "family": "Artificiel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural station-monde (Artificiel), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.   Géométrie et gravité artificielle fictive distinctes des planètes naturelles. Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-027",
+      "name": "monde industriel",
+      "family": "Artificiel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural monde industriel (Artificiel), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.   Géométrie et gravité artificielle fictive distinctes des planètes naturelles. Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-028",
+      "name": "monde terraformé",
+      "family": "Artificiel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural monde terraformé (Artificiel), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.   Géométrie et gravité artificielle fictive distinctes des planètes naturelles. Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-029",
+      "name": "réserve artificielle",
+      "family": "Artificiel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural réserve artificielle (Artificiel), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.   Géométrie et gravité artificielle fictive distinctes des planètes naturelles. Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-030",
+      "name": "monde ruche",
+      "family": "Artificiel",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural monde ruche (Artificiel), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.   Géométrie et gravité artificielle fictive distinctes des planètes naturelles. Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-031",
+      "name": "monde errant",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural monde errant (Anomalies), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-032",
+      "name": "ruines orbitales",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural ruines orbitales (Anomalies), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-033",
+      "name": "champ de débris",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural champ de débris (Anomalies), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-034",
+      "name": "anomalie gravitationnelle fictive",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural anomalie gravitationnelle fictive (Anomalies), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-035",
+      "name": "monde bioluminescent",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural monde bioluminescent (Anomalies), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    },
+    {
+      "id": "PROD-WORLD-036",
+      "name": "système binaire",
+      "family": "Anomalies",
+      "status": "CANDIDATE_NOT_INDEXED",
+      "dependencies": [
+        "SPACE-001",
+        "WORLD-002",
+        "TERRAIN-001",
+        "TERRAIN-002",
+        "CLIMATE-001",
+        "LIFE-003",
+        "PERSIST-006"
+      ],
+      "prompt": "Produire le profil procédural système binaire (Anomalies), original, sans remplacer mondes officiels. Auditer générateur et Base. Définir paramètres compatibles rayon, masse, gravité, atmosphère, température, orbite, biomes et ressources; paramètres non applicables explicites. Seed/version stables, WorldId/SystemId distincts, cellules, LOD/HLOD, frustum/occlusion, streaming terrain et textures, météo, simulation hors écran, persistance des découvertes.    Tests déterministes, budgets CPU/GPU/mémoire, rollback, aucun merge/deploy."
+    }
+  ],
+  "count": 36,
+  "scope": "Origin labels exact-match only, not verified planets; no runtime"
+}

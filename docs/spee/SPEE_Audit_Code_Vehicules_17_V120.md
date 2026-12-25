@@ -1,0 +1,15 @@
+# SPEE V12 — Audit statique véhicules et physique 17
+Main e20fdbfb740b69dffa328ccc69da496baacad08c. Dix fichiers nouveaux inspectés par extraits. Aucun test exécuté.
+## Preuves
+- systems/hunterSpeeder.ts 2c03a3eb2cf0c36228c3189f8a7cd85f49b93a65 : véhicule explicitement original, trajet 2D entre quais city 620/village 17940, formation, ignition, freinage, fret, gués et obstacles, vitesse plafonnée 210 avant formation/510 gué/850 normale, intégration x+=speed/60. Unités de carte non certifiées SI; pas preuve suspension 3D ou libre circulation.
+- spee/physics.ts 3f7c1ce04e1f401306a0eb15bf73c47590790592 : atmosphère, densité, gravité, traînée, intégration verticale, enveloppes fictives ship 18600 kg/14.5 m² CdA/2400 m/s, pod 930/5.7/440, drop 185/.87/95; limites pression dynamique, arc orbital. Pas mesures canon ni aérodynamique 6DOF.
+- spee/spaceflight.ts 26c56a035cd4c480249f67ef0cc0f3e1b8beea3f : arcs guidés, gravité locale, traînée, vitesse limitée à .75 vitesse orbitale locale dans insertion, refus harnais EVA selon environnement, poussée réversible. Ne pas assimiler insertion EVA à sortie libre spatiale.
+- spee/planetFlight.ts a48523fd46b076be82f5c00b62f6a94170fa13de : supportPlane, landingPad selon ancres coque, compatibilité anciennes sauvegardes distincte autorisation nouvel atterrissage, stabilisation et rappel. Vérifier collisions et tests.
+- spee/remoteFlight.ts 653fe4dca97c6b97182e3c043e8e2c5913be42e4 : vol astres DEM, rebase géographique, gravité locale; vérifier continuité numérique.
+- spee/spaceDrive.ts bf4f27594d12ccc744d61dff46dbef87ec53f6377 : vitesse croisière/boost, dérive, avaries, pulse ralentit près destination, ETA et visée. Pas preuve de propulsion physique réaliste.
+- spee/planetRecall.ts 28fdd714e219b3784f22d7d81612d9951c0d3cf4 : rappel, balancement, charge, météo, obstacle, annulation et validation; candidat collision arrête treuil avant pose. 
+- spee/RetrievalRig.ts 1f8c98c2e7a770799b2173b5675cee62a82501e8 : rendu câble/poulie/crochet/plateforme, dépend rappel; pas preuve solveur câble général.
+- spee/ShuttleView.ts 1f9226c2a03735703f35bbe6d3d899203f118067 : caméra dynamique selon vitesse, cadre orbital, roulis et contrainte sol.
+- spee/flagshipFlight.ts 4eda61fea57cd5915885f17561ea4380be78afec : canons et pièces repliables, animation ouverture; module géométrie, pas physique.
+## Lots
+VEH-A01 P0 : reprise vol/rappel/atterrissage et migration; VEH-A02 P0 : identité instance, fret et avaries, réutiliser registres; VEH-A03 P1 : tests gravité/traînée et pas de temps, transitions repères; VEH-A04 P1 : treuil charge/vent/obstacles et synchronisation rendu; VEH-A05 P1 : rechercher véhicules 3D terrestres/aquatiques, flottabilité/suspension et EVA libre avant implémentation; VEH-A06 P1 : benchmark collisions et streaming; VEH-A07 P1 contenu : rapprocher véhicules Yautja, APC/Dropship USCM, vaisseaux Ingénieurs et variantes de Base, dimensions/source/animations, Speeder original distinct; VEH-A08 P1 : customisation, hangar, garage, transport et compatibilité 2D/3D/PIT/RTS. Total documentaire 1448 inchangé. Aucun changement gameplay, fusion ni déploiement.

@@ -1,0 +1,1398 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original candidates only; not canon; no runtime integration",
+  "validation": {
+    "count": 80,
+    "uniqueIds": 80,
+    "duplicateNames": [],
+    "duplicateOrigins": [],
+    "baseCrosscheck": "NOT_PERFORMED"
+  },
+  "species": [
+    {
+      "id": "SPEE-ORIG-001",
+      "name": "Velkarii",
+      "origin": "Vela-Serein",
+      "history": "Après l'effondrement des anciens ponts aériens, des villes autonomes ont mutualisé leurs routes.",
+      "governmentAndTension": "Assemblée des terrasses; opposition des ports indépendants",
+      "culture": "Veillées des vents, traditions laïques et spirituelles diverses",
+      "characters": "Iren Vael, cartographe; Sora Neth, médiatrice",
+      "yautjaRelations": "Accords de transit avec clans; litige sur une réserve",
+      "quest": "Cartographier un corridor et arbitrer son accès",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-002",
+      "name": "Dromek",
+      "origin": "Drom-Kar",
+      "history": "Les habitats renforcés ont relié des communautés minières autrefois isolées.",
+      "governmentAndTension": "Fédération municipale; débat sur propriété des mines",
+      "culture": "Archives gravées, cérémonies de fondation",
+      "characters": "Barek Dol, ingénieur; Merra Konn, syndique",
+      "yautjaRelations": "Forge et réparation; refus de monopole clanique",
+      "quest": "Retrouver une cargaison de matériaux et négocier sa restitution",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-003",
+      "name": "Nyrathi",
+      "origin": "Nyr-Esse",
+      "history": "Les migrations côtières ont produit des cités à double habitat sec/humide.",
+      "governmentAndTension": "Conseils de bassin; ports privés concurrents",
+      "culture": "Fêtes des marées, écoles philosophiques",
+      "characters": "Nessa Ril, pilote; Tavor Iss, biologiste",
+      "yautjaRelations": "Guides aquatiques et réserves protégées",
+      "quest": "Secourir un transport et enquêter sur un contrat contesté",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-004",
+      "name": "Oskari",
+      "origin": "Osk-Tel",
+      "history": "Les réseaux de petits habitats ont grandi autour de plateformes logistiques.",
+      "governmentAndTension": "Communes et coopératives; débat sur accès aux grands bâtiments",
+      "culture": "Récits de voyage, associations de quartier",
+      "characters": "Pell Osk, mécanicien; Riva Tann, courtière",
+      "yautjaRelations": "Maintenance de drones et équipements; égalité d'accès",
+      "quest": "Réparer un terminal et identifier un colis égaré",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-005",
+      "name": "Threxal",
+      "origin": "Threx-Or",
+      "history": "Des habitats modulaires ont été réunis après une crise énergétique.",
+      "governmentAndTension": "Assemblées de modules; désaccord sur standards techniques",
+      "culture": "Arts géométriques, traditions individuelles",
+      "characters": "Keth Ral, architecte; Tressa Vor, inspectrice",
+      "yautjaRelations": "Échange de composants; contrôle des installations",
+      "quest": "Inspecter une panne et rétablir les services",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-006",
+      "name": "Aevori",
+      "origin": "Aev-Sol",
+      "history": "Des colonies de falaises ont construit des réseaux de terrasses.",
+      "governmentAndTension": "Ligues de cités; débat sur circulation aérienne",
+      "culture": "Rituels de passage symboliques, festivals de vol",
+      "characters": "Ari Venn, messagère; Orel Sai, urbaniste",
+      "yautjaRelations": "Accès aux toits et guides; restrictions de chasse",
+      "quest": "Escorter un messager et résoudre un conflit de circulation",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-007",
+      "name": "Mhoruun",
+      "origin": "Mhor-Abyss",
+      "history": "Les premiers contacts de surface ont exigé des habitats pressurisés.",
+      "governmentAndTension": "Conseils de stations; débat sur échanges de surface",
+      "culture": "Arts fluides, écoles contemplatives",
+      "characters": "Moru Senn, chercheur; Hala Vesh, diplomate",
+      "yautjaRelations": "Recherche marine et accès aux sas",
+      "quest": "Récupérer un module scientifique sans compromettre l'habitat",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-008",
+      "name": "Kessari",
+      "origin": "Kess-Ra",
+      "history": "Les cités thermorégulées ont relié des régions climatiques contrastées.",
+      "governmentAndTension": "Républiques régionales; tensions sur énergie",
+      "culture": "Festivals solaires, croyances variées",
+      "characters": "Ress Ka, marchand; Isha Renn, juge",
+      "yautjaRelations": "Commerce et contrats sous juridiction locale",
+      "quest": "Arbitrer un différend de fret",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-009",
+      "name": "Ulveth",
+      "origin": "Ulv-Nox",
+      "history": "Les communautés nocturnes ont développé des villes à éclairage zoné.",
+      "governmentAndTension": "Conseils urbains; débat sur pollution lumineuse",
+      "culture": "Théâtre d'ombres, traditions d'archives",
+      "characters": "Nol Veth, archiviste; Sira Ul, technicienne",
+      "yautjaRelations": "Échanges de capteurs; règles de camouflage",
+      "quest": "Enquêter sur une archive disparue",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-010",
+      "name": "Silek",
+      "origin": "Silek-Station",
+      "history": "Des châssis autonomes ont constitué des communautés après une réforme de propriété.",
+      "governmentAndTension": "Assemblées de citoyens synthétiques; statut variable ailleurs",
+      "culture": "Commémorations de versions, philosophies diverses",
+      "characters": "Unit S-17, juriste; Lio-4, artisan",
+      "yautjaRelations": "Maintenance et débat sur propriété des synthétiques",
+      "quest": "Résoudre un litige de propriété sans confondre individu et châssis",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-011",
+      "name": "Brannok",
+      "origin": "Bran-Korr",
+      "history": "Des ateliers familiaux ont formé des guildes ouvertes à plusieurs espèces.",
+      "governmentAndTension": "Conseils artisanaux; concurrence des manufactures",
+      "culture": "Fêtes de fabrication, écoles de métiers",
+      "characters": "Brann Tor, forgeron; Kela Nok, cuisinière",
+      "yautjaRelations": "Équipements compatibles et contrats d'artisanat",
+      "quest": "Commander une pièce et vérifier sa provenance",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-012",
+      "name": "Ilyss",
+      "origin": "Ily-Sha",
+      "history": "Les habitats filtrés ont permis des échanges avec des mondes auparavant incompatibles.",
+      "governmentAndTension": "Municipalités d'habitat; débat sur accès aux filtres",
+      "culture": "Arts de lumière, cérémonies de mémoire",
+      "characters": "Ilya Senn, médecin; Vesh Liss, agronome",
+      "yautjaRelations": "Soins compatibles et coopération environnementale",
+      "quest": "Rétablir un service de filtration et escorter des techniciens",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_01_12_V120.md",
+        "blob": "b573c684984466d11351bcddff6107d3c5d06645"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-013",
+      "name": "Arkhéon",
+      "origin": "Arkh-Ter",
+      "history": "Les cités des hauts plateaux ont relié leurs réseaux de fret après une crise des infrastructures.",
+      "governmentAndTension": "Confédération des plateaux; débat sur péages",
+      "culture": "Monuments ancrés, fêtes de reconstruction",
+      "characters": "Darek Ahn, ingénieur; Vela Korr, magistrate",
+      "yautjaRelations": "Transport lourd et permis de réserve",
+      "quest": "Le Pont des géants : restaurer une liaison et arbitrer son accès",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-014",
+      "name": "Vaelori",
+      "origin": "Vael-Iss",
+      "history": "Les archipels ont établi des conventions acoustiques après des conflits de navigation.",
+      "governmentAndTension": "Assemblées insulaires; débat sur bruit industriel",
+      "culture": "Chants polyphoniques, écoles de mémoire orale",
+      "characters": "Eri Vaal, acousticienne; Talen Orr, pilote",
+      "yautjaRelations": "Cartographie sonore, restrictions de mimétisme",
+      "quest": "Les Échos perdus : retrouver une balise et identifier une fausse alerte",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-015",
+      "name": "Korrathi",
+      "origin": "Kor-Venn",
+      "history": "Les communautés forestières ont construit des passerelles sans interrompre les migrations animales.",
+      "governmentAndTension": "Coopératives forestières; conflit sur exploitation",
+      "culture": "Jardins mémoriels, festivals de canopée",
+      "characters": "Korr Sen, écologue; Nari Venn, logisticienne",
+      "yautjaRelations": "Guides et réserves réglementées",
+      "quest": "La Canopée divisée : escorter une équipe et préserver un corridor écologique",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-016",
+      "name": "Eshuun",
+      "origin": "Eshu-Ring",
+      "history": "Des habitats de faible gravité ont fédéré leurs ateliers orbitaux.",
+      "governmentAndTension": "Réseau d'écoles autonomes; normes de sécurité disputées",
+      "culture": "Arts radiaux, archives en rotation",
+      "characters": "Esh-5, architecte; Uun Tera, inspecteur",
+      "yautjaRelations": "Assemblage naval et accès orbital",
+      "quest": "L'Anneau brisé : récupérer un module et sécuriser son amarrage",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-017",
+      "name": "Tavrek",
+      "origin": "Tav-Kel",
+      "history": "Les caravanes des steppes ont fondé des ports permanents puis des diasporas.",
+      "governmentAndTension": "Conseils régionaux; droits de transit",
+      "culture": "Récits de route, fêtes hivernales",
+      "characters": "Tav Rekk, guide; Seli Kaan, négociante",
+      "yautjaRelations": "Guidage en climat froid",
+      "quest": "La Route blanche : escorter un convoi et résoudre une dispute de passage",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-018",
+      "name": "Orryss",
+      "origin": "Orr-Mera",
+      "history": "Des colonies biologiques ont négocié des statuts d'identité distincts.",
+      "governmentAndTension": "Assemblées mixtes; débat sur continuité individuelle",
+      "culture": "Mémoires partagées ou privées, arts vivants",
+      "characters": "Orris-Delta, juriste; Mera Sol, biologiste",
+      "yautjaRelations": "Biomatériaux et consentement de prélèvement",
+      "quest": "Une mémoire à soi : arbitrer un conflit de propriété biologique",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-019",
+      "name": "Mekhari",
+      "origin": "Mek-Shaar",
+      "history": "Des caravanes désertiques ont créé des universités optiques et des observatoires.",
+      "governmentAndTension": "Cités caravanières; accès aux ressources",
+      "culture": "Cartes lumineuses, fêtes astronomiques",
+      "characters": "Mek Iram, opticien; Shaa Neri, archiviste",
+      "yautjaRelations": "Capteurs biomask et commerce",
+      "quest": "Le Mirage : authentifier un signal et retrouver une expédition",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-020",
+      "name": "Zhaaren",
+      "origin": "Zhaar-Tok",
+      "history": "Les communes rocheuses ont standardisé les interfaces asymétriques.",
+      "governmentAndTension": "Communes autonomes; conflit sur accessibilité",
+      "culture": "Sculptures tripodes, concours d'ingénierie",
+      "characters": "Zhar Tok, mécanicien; Asha Ren, urbaniste",
+      "yautjaRelations": "Véhicules tout-terrain et ateliers",
+      "quest": "Trois appuis : adapter un véhicule et livrer une pièce",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-021",
+      "name": "Urethi",
+      "origin": "Ure-Sal",
+      "history": "Les ports saumâtres ont fédéré leurs réseaux de dessalement.",
+      "governmentAndTension": "Fédération portuaire; partage de l'eau",
+      "culture": "Fêtes des estuaires, récits de navigation",
+      "characters": "Ura Sel, hydrologue; Reth An, capitaine",
+      "yautjaRelations": "Transport aquatique et secours",
+      "quest": "Les Eaux partagées : restaurer un service et négocier sa distribution",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-022",
+      "name": "Phalor",
+      "origin": "Phal-Den",
+      "history": "Les diasporas ont construit des stations à pression variable.",
+      "governmentAndTension": "Conseils de stations; normes de sas contestées",
+      "culture": "Arts tactiles, traditions de voyage",
+      "characters": "Phal Den, technicien; Oru Fenn, médiatrice",
+      "yautjaRelations": "Équipements pressurisés",
+      "quest": "Le Dernier Sas : escorter des techniciens et rétablir un accès sûr",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-023",
+      "name": "Khymeri",
+      "origin": "Khy-Veil",
+      "history": "Les villes du crépuscule ont adopté des règles de lumière après expansion industrielle.",
+      "governmentAndTension": "Institutions civiques; pollution lumineuse",
+      "culture": "Arts d'ombre, observatoires",
+      "characters": "Khy Mer, photonicienne; Ril Voss, conservateur",
+      "yautjaRelations": "Capteurs et restrictions d'éclairage",
+      "quest": "La Nuit volée : identifier une panne lumineuse et protéger les habitants",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-024",
+      "name": "Rhaav",
+      "origin": "Rhaa-Kor",
+      "history": "Les ateliers de montagne ont ouvert leurs guildes aux diasporas.",
+      "governmentAndTension": "Clans civiques et guildes; concurrence des manufactures",
+      "culture": "Céramiques mémorielles, fêtes d'artisanat",
+      "characters": "Rha Kor, céramiste; Vaan Rhel, courtier",
+      "yautjaRelations": "Forge et composants résistants",
+      "quest": "La Marque du four : vérifier provenance d'une pièce et résoudre un litige",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_13_24_V120.md",
+        "blob": "6000ac696d099158f2929de820ec3b5cb843dc6b"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-025",
+      "name": "Ishkori",
+      "origin": "Ish-Tala",
+      "history": "Les villages de canopée ont relié leurs ateliers par des voies suspendues.",
+      "governmentAndTension": "Communes mobiles; conflit sur accès aux infrastructures",
+      "culture": "Théâtre de marionnettes et récits de voyage",
+      "characters": "Ish Tavi, réparatrice; Kori Nel, coursier",
+      "yautjaRelations": "Micro-outillage et guides",
+      "quest": "Le Dernier relais : retrouver un coursier et restaurer son itinéraire",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-026",
+      "name": "Nemorai",
+      "origin": "Nem-Oran",
+      "history": "Les villes de plaine ont adopté des rampes continues après l'unification des réseaux de transport.",
+      "governmentAndTension": "Conseils régionaux; débat sur normes des véhicules",
+      "culture": "Danses ondulatoires, mosaïques narratives",
+      "characters": "Nema Rii, architecte; Oran Vesh, magistrat",
+      "yautjaRelations": "Cockpits adaptés et contrats de fret",
+      "quest": "La Rampe interdite : résoudre un litige d'accès et escorter un transport",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-027",
+      "name": "Thalvek",
+      "origin": "Thal-Oss",
+      "history": "Les colonies ont mutualisé leurs réserves gazeuses après une crise d'approvisionnement.",
+      "governmentAndTension": "Coopératives d'habitat; débat sur tarification de l'air",
+      "culture": "Jardins clos, commémorations des migrations",
+      "characters": "Thal Eren, ingénieure; Vek Salo, médecin",
+      "yautjaRelations": "Recyclage atmosphérique et secours",
+      "quest": "Le Souffle emprunté : rétablir un réseau et identifier un détournement",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-028",
+      "name": "Elyndra",
+      "origin": "Elyn-Vara",
+      "history": "Les cités forestières ont élaboré des conventions de communication visuelle interespèces.",
+      "governmentAndTension": "Assemblées civiques; débat sur confidentialité des signaux",
+      "culture": "Arts chromatiques, traditions philosophiques multiples",
+      "characters": "Elya Venn, interprète; Dren Sali, artiste",
+      "yautjaRelations": "Interfaces optiques et traduction biomask",
+      "quest": "Les Couleurs du silence : distinguer un message authentique d'une imitation",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-029",
+      "name": "Vorrakai",
+      "origin": "Vor-Ruun",
+      "history": "Les territoires de savane ont créé des corridors communs pour leurs convois.",
+      "governmentAndTension": "Confédération territoriale; litige sur routes",
+      "culture": "Courses d'endurance, récits de migration",
+      "characters": "Vor Tarek, logisticien; Runa Kai, arbitre",
+      "yautjaRelations": "Fret lourd et réserves réglementées",
+      "quest": "La Route des quatre horizons : escorter un convoi et négocier un passage",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-030",
+      "name": "Sethuun",
+      "origin": "Seth-Mora",
+      "history": "La création d'enveloppes mobiles a permis les premiers échanges hors des océans profonds.",
+      "governmentAndTension": "Conseils de recherche et commerce; débat sur propriété des enveloppes",
+      "culture": "Arts fluides, mémoire des expéditions",
+      "characters": "Seth-Uri, chercheur; Mora Lin, mécanicienne",
+      "yautjaRelations": "Exosquelettes et habitats pressurisés",
+      "quest": "L'Enveloppe perdue : retrouver un châssis et restituer son propriétaire",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-031",
+      "name": "Azhmeri",
+      "origin": "Azh-Kel",
+      "history": "Les communautés de falaises ont établi des normes acoustiques communes.",
+      "governmentAndTension": "Associations de quartier; conflit sur trafic bruyant",
+      "culture": "Concerts tactiles, archives sonores",
+      "characters": "Azh Ril, acousticien; Meri Sol, médiatrice",
+      "yautjaRelations": "Capteurs directionnels et règles de mimétisme",
+      "quest": "La Fréquence fantôme : enquêter sur des signaux perturbant un quartier",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-032",
+      "name": "Dhaelor",
+      "origin": "Dhael-Arc",
+      "history": "Des châssis autonomes ont formé une société après la séparation des licences de matériel et d'identité.",
+      "governmentAndTension": "Assemblées de citoyens; conflit sur reconnaissance juridique",
+      "culture": "Archives de versions, arts mécaniques",
+      "characters": "Dhael-09, juriste; Arc-17, technicien",
+      "yautjaRelations": "Maintenance et échanges technologiques",
+      "quest": "Le Châssis sans maître : résoudre une contestation de propriété et d'identité",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-033",
+      "name": "Qorvani",
+      "origin": "Qor-Vaal",
+      "history": "Les ateliers de forêt ont développé des interfaces à plusieurs échelles puis des guildes ouvertes.",
+      "governmentAndTension": "Guildes et municipalités; débat sur brevets",
+      "culture": "Arts miniatures et festivals de fabrication",
+      "characters": "Qor Nemi, ingénieure; Vani Tor, artisan",
+      "yautjaRelations": "Composants de précision et forge",
+      "quest": "La Double empreinte : authentifier une pièce et retrouver son fabricant",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-034",
+      "name": "Yssarek",
+      "origin": "Yss-Marek",
+      "history": "Les communautés des marais ont fédéré leurs systèmes de filtration.",
+      "governmentAndTension": "Conseils de bassin; conflit sur rejets industriels",
+      "culture": "Jardins aromatiques, traditions de conservation",
+      "characters": "Yss Raan, écologue; Marek Si, inspectrice",
+      "yautjaRelations": "Filtration et exploration humide",
+      "quest": "Les Marais muets : identifier une perturbation écologique et restaurer un habitat",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-035",
+      "name": "Othraï",
+      "origin": "Oth-Serein",
+      "history": "Les colonies froides ont relié leurs réseaux de chaleur et d'agriculture.",
+      "governmentAndTension": "Communes scientifiques et agricoles; débat sur partage énergétique",
+      "culture": "Fêtes du dégel, observatoires",
+      "characters": "Oth Ira, agronome; Rai Kess, pilote",
+      "yautjaRelations": "Échangeurs thermiques et équipements climatiques",
+      "quest": "Le Dégel suspendu : rétablir une serre et escorter ses fournitures",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-036",
+      "name": "Veshkali",
+      "origin": "Vesh-Duun",
+      "history": "Les réseaux souterrains ont ouvert des routes commerciales entre cavernes auparavant isolées.",
+      "governmentAndTension": "Collectifs et entreprises; conflit sur droits d'excavation",
+      "culture": "Cartes gravées, festivals souterrains",
+      "characters": "Vesh Kal, géologue; Duun Eri, négociatrice",
+      "yautjaRelations": "Capteurs géologiques et exploration",
+      "quest": "Les Galeries oubliées : cartographier un passage et arbitrer son usage",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_25_36_V120.md",
+        "blob": "d7a083c2469aabe8a40a8c42f92d3299b325d7dd"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-037",
+      "name": "Auralith",
+      "origin": "Aur-Nebel",
+      "history": "Des colonies flottantes ont relié leurs habitats après une longue migration atmosphérique.",
+      "governmentAndTension": "Conseils de plateformes; partage des corridors météorologiques",
+      "culture": "Chants de pression, fêtes des migrations",
+      "characters": "Auri Nemm, météorologue; Lith Vao, capitaine",
+      "yautjaRelations": "Guidage atmosphérique et secours",
+      "quest": "Les Îles du ciel : retrouver une plateforme dérivante et évacuer ses habitants",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-038",
+      "name": "Khevran",
+      "origin": "Khev-Tidal",
+      "history": "Les ports mobiles ont remplacé des installations côtières régulièrement submergées.",
+      "governmentAndTension": "Fédérations insulaires; droits d'amarrage",
+      "culture": "Calendriers de marées, arts de coquille",
+      "characters": "Khev Rann, ingénieur; Vira Khel, médiatrice",
+      "yautjaRelations": "Ancrages et transports maritimes",
+      "quest": "La Marée sans retour : restaurer un port mobile et arbitrer son accès",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-039",
+      "name": "Myrkesh",
+      "origin": "Myr-Sylva",
+      "history": "Les habitats mycéliens ont développé des interfaces entre organismes et bâtiments.",
+      "governmentAndTension": "Communautés autonomes et réseaux; consentement aux connexions",
+      "culture": "Jardins mémoriels, arts de croissance",
+      "characters": "Myr Esh, biologiste; Kesh Nara, architecte",
+      "yautjaRelations": "Biocomposites et recherche",
+      "quest": "La Maison qui se souvient : identifier une perturbation d'un habitat vivant",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-040",
+      "name": "Tessari",
+      "origin": "Tess-Arc",
+      "history": "Des ateliers d'astéroïdes ont fédéré leurs habitats rotatifs.",
+      "governmentAndTension": "Guildes orbitales; normes de rotation et sécurité",
+      "culture": "Sculptures radiales, festivals orbitaux",
+      "characters": "Tess Ari, assembleur; Arc Senn, inspectrice",
+      "yautjaRelations": "Assemblage naval et maintenance",
+      "quest": "Le Cercle immobile : restaurer un module orbital et son accès",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-041",
+      "name": "Vhaluun",
+      "origin": "Vhal-Deep",
+      "history": "Les cités abyssales ont établi des échanges avec les stations de surface.",
+      "governmentAndTension": "Conseils abyssaux; débat sur extraction marine",
+      "culture": "Arts hydrodynamiques, archives tactiles",
+      "characters": "Vhal Uun, océanographe; Neri Vhal, pilote",
+      "yautjaRelations": "Robotique marine et exploration",
+      "quest": "Le Signal des abysses : retrouver une sonde et secourir son équipage",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-042",
+      "name": "Drevari",
+      "origin": "Drev-Ignis",
+      "history": "Des communautés volcaniques ont développé des habitats mobiles et des réseaux géothermiques.",
+      "governmentAndTension": "Cités itinérantes; partage des sources thermiques",
+      "culture": "Fêtes des migrations, céramiques volcaniques",
+      "characters": "Drev Ari, géologue; Iga Renn, technicienne",
+      "yautjaRelations": "Géothermie et protections thermiques",
+      "quest": "La Cité en mouvement : escorter une migration et rétablir son énergie",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-043",
+      "name": "Orrakel",
+      "origin": "Orra-Sil",
+      "history": "Les ateliers silicatés ont développé des matériaux adaptés aux variations thermiques.",
+      "governmentAndTension": "Coopératives; débat sur accès aux matières premières",
+      "culture": "Arts de réfraction, archives minérales",
+      "characters": "Orra Kel, verrier; Sila Venn, courtière",
+      "yautjaRelations": "Verres techniques et optiques",
+      "quest": "Le Verre des étoiles : authentifier une lentille et résoudre un litige",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-044",
+      "name": "Nethyra",
+      "origin": "Neth-Vir",
+      "history": "Des communautés symbiotiques ont codifié le consentement entre partenaires autonomes.",
+      "governmentAndTension": "Assemblées mixtes; droits individuels et communs",
+      "culture": "Cérémonies de partenariat, traditions diverses",
+      "characters": "Neth Aro et Yra Sen, partenaires chercheurs",
+      "yautjaRelations": "Capteurs biologiques et médecine",
+      "quest": "Deux voix : résoudre une contestation de contrat entre partenaires",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-045",
+      "name": "Kaalith",
+      "origin": "Kaal-Vent",
+      "history": "Les communautés des plaines ont construit des corridors logistiques protégés du vent.",
+      "governmentAndTension": "Conseils pastoraux et municipalités; accès aux routes",
+      "culture": "Récits de voyage, festivals de convois",
+      "characters": "Kaal Ith, guide; Venn Roka, mécanicienne",
+      "yautjaRelations": "Véhicules tout-terrain",
+      "quest": "Le Convoi des rafales : escorter un transport et réparer une balise",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-046",
+      "name": "Syrvani",
+      "origin": "Syr-Glace",
+      "history": "Les colonies lunaires ont relié leurs refuges souterrains par des réseaux thermiques.",
+      "governmentAndTension": "Municipalités scientifiques; partage des ressources",
+      "culture": "Arts sensoriels, observatoires",
+      "characters": "Syr Vani, chercheuse; Orel Kyn, secouriste",
+      "yautjaRelations": "Imagerie thermique et secours",
+      "quest": "Sous la glace : retrouver une équipe et rétablir un refuge",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-047",
+      "name": "Ekrath",
+      "origin": "Ekra-Duun",
+      "history": "Les galeries chaudes ont formé des réseaux commerciaux souterrains.",
+      "governmentAndTension": "Associations de galeries; droits d'excavation",
+      "culture": "Cartes tactiles, fêtes de jonction",
+      "characters": "Ek Rath, géophysicien; Duna Ekk, négociante",
+      "yautjaRelations": "Géophysique et tunnels",
+      "quest": "La Galerie fermée : cartographier une voie et résoudre un conflit d'accès",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-048",
+      "name": "Phaedri",
+      "origin": "Phae-Lagoon",
+      "history": "Les cités lagunaires ont développé des capsules mobiles pour les échanges terrestres.",
+      "governmentAndTension": "Conseils lagunaires; normes de transport liquide",
+      "culture": "Arts de courant, fêtes des lagunes",
+      "characters": "Phae Dri, pilote; Luma Phae, architecte",
+      "yautjaRelations": "Hydrodynamique et capsules",
+      "quest": "Le Courant interrompu : récupérer une capsule et restaurer son trajet",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_37_48_V120.md",
+        "blob": "035b914ef1f4594245d63e2099269c7d8cc752b5"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-049",
+      "name": "Ruvakai",
+      "origin": "Ruva-Tess",
+      "history": "Les cités de jungle ont relié leurs observatoires par des corridors végétalisés.",
+      "governmentAndTension": "Assemblées régionales; débat sur surveillance optique",
+      "culture": "Arts panoramiques et récits de canopée",
+      "characters": "Ruva Neri, opticienne; Kai Tessel, guide",
+      "yautjaRelations": "Capteurs panoramiques et permis de réserve",
+      "quest": "Les Quatre regards : authentifier des observations contradictoires",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-050",
+      "name": "Zelthari",
+      "origin": "Zel-Array",
+      "history": "Des modules autonomes ont formé des communautés après l'adoption de protocoles d'identité.",
+      "governmentAndTension": "Conseils distribués; débat sur séparation des modules",
+      "culture": "Arts reconfigurables, archives de versions",
+      "characters": "Zel-12, architecte; Thari-8, juriste",
+      "yautjaRelations": "Robotique et maintenance",
+      "quest": "L'Essaim divisé : résoudre un conflit d'identité sans dupliquer les individus",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-051",
+      "name": "Ammor",
+      "origin": "Am-Morath",
+      "history": "Les communautés de forte gravité ont relié leurs infrastructures lourdes.",
+      "governmentAndTension": "Communes territoriales; financement des routes",
+      "culture": "Monuments bas, festivals de reconstruction",
+      "characters": "Am Rokk, ingénieur; Mora Tann, arbitre",
+      "yautjaRelations": "Génie civil et fret lourd",
+      "quest": "Le Poids du monde : restaurer un pont et organiser un convoi",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-052",
+      "name": "Ivrashi",
+      "origin": "Ivra-Sol",
+      "history": "Les ports thermiques ont fédéré leurs routes entre archipels froids.",
+      "governmentAndTension": "Ligues maritimes; partage des zones portuaires",
+      "culture": "Fêtes des courants, récits de navigation",
+      "characters": "Ivra Senn, capitaine; Rashi Kel, hydrologue",
+      "yautjaRelations": "Propulsion marine et secours",
+      "quest": "Le Port des glaces : secourir un équipage et rouvrir une liaison",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-053",
+      "name": "Torghel",
+      "origin": "Tor-Sal",
+      "history": "Les caravanes salines ont créé des réseaux d'ateliers résistants à la corrosion.",
+      "governmentAndTension": "Conseils caravaniers; accès aux ressources",
+      "culture": "Gravures de coquille, marchés saisonniers",
+      "characters": "Tor Ghel, chimiste; Sala Venn, courtière",
+      "yautjaRelations": "Matériaux anticorrosion",
+      "quest": "La Dette du sel : retrouver un lot contesté et arbitrer sa propriété",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-054",
+      "name": "Saeluun",
+      "origin": "Sael-Lux",
+      "history": "Les cités de cavernes ont partagé leurs infrastructures lumineuses.",
+      "governmentAndTension": "Institutions artistiques et civiques; accès à l'énergie",
+      "culture": "Arts bioluminescents, traditions de mémoire",
+      "characters": "Sael Uri, artiste; Luun Eri, technicienne",
+      "yautjaRelations": "Photonique organique",
+      "quest": "La Lumière empruntée : restaurer une installation et identifier un défaut",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-055",
+      "name": "Vyrnox",
+      "origin": "Vyr-Forge",
+      "history": "Des colonies industrielles ont adopté des normes ouvertes de prothèses volontaires.",
+      "governmentAndTension": "Associations de maintenance; débat sur dépendance aux fournisseurs",
+      "culture": "Arts biomécaniques, philosophies du corps",
+      "characters": "Vyr Nox, prothésiste; Ena Rell, représentante",
+      "yautjaRelations": "Prothèses compatibles et réparation",
+      "quest": "Le Corps à soi : résoudre un litige de maintenance et de propriété",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-056",
+      "name": "Hessari",
+      "origin": "Hess-Aer",
+      "history": "Les communautés aériennes ont établi des routes entre tours de sustentation.",
+      "governmentAndTension": "Conseils de navigation; réglementation du trafic",
+      "culture": "Festivals aériens, cartes des vents",
+      "characters": "Hess Ari, pilote; Aer Noll, météorologue",
+      "yautjaRelations": "Aérodynamique et guidage",
+      "quest": "La Voie des nuages : escorter une navette et rétablir une balise",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-057",
+      "name": "Qelmar",
+      "origin": "Qel-Reef",
+      "history": "Les cités récifales ont mutualisé leurs ressources marines.",
+      "governmentAndTension": "Conseils portuaires; protection des récifs",
+      "culture": "Arts radiaux, fêtes des courants",
+      "characters": "Qel Mar, biologiste; Reef Sira, médiatrice",
+      "yautjaRelations": "Culture marine et habitats",
+      "quest": "Le Récif vivant : enquêter sur une perturbation et protéger une zone",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-058",
+      "name": "Urdethi",
+      "origin": "Ur-Tundra",
+      "history": "Les communes froides ont relié leurs réserves thermiques et agricoles.",
+      "governmentAndTension": "Communes agricoles; partage du stockage",
+      "culture": "Récits hivernaux, fêtes des récoltes",
+      "characters": "Ur Deth, agronome; Tera Urd, logisticienne",
+      "yautjaRelations": "Stockage thermique et ravitaillement",
+      "quest": "L'Hiver des réserves : livrer des ressources et restaurer un dépôt",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-059",
+      "name": "Xavren",
+      "origin": "Xav-Origin (perdu, emplacement inconnu)",
+      "history": "Après une catastrophe d'origine à définir, des populations ont constitué des flottes-habitats.",
+      "governmentAndTension": "Assemblées de vaisseaux; débat entre retour et installation",
+      "culture": "Archives de voyage, traditions multiples",
+      "characters": "Xav Ren, capitaine; Mira Xel, archiviste",
+      "yautjaRelations": "Recyclage fermé et transit",
+      "quest": "Les Coordonnées perdues : vérifier une archive et choisir une destination",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-060",
+      "name": "Lumaari",
+      "origin": "Luma-Syl",
+      "history": "Des institutions de conservation ont traversé plusieurs cycles de renouvellement urbain.",
+      "governmentAndTension": "Conseils d'archives; débat sur accès aux connaissances",
+      "culture": "Jardins mémoriels, arts de longue durée",
+      "characters": "Luma Ari, conservatrice; Senn Luma, historien",
+      "yautjaRelations": "Conservation et recherche",
+      "quest": "La Mémoire des siècles : retrouver une archive et négocier sa consultation",
+      "source": {
+        "path": "docs/spee/SPEE_Prey2_Civilisations_Fiches_49_60_V120.md",
+        "blob": "048131371b1f8c1ad058d5dfe2546cc03f680e30"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-061",
+      "name": "Gharvok",
+      "origin": "Ghar-Rok",
+      "governmentAndTension": "Confédération des plateaux; reconversion des garnisons",
+      "characters": "Ghar Venn, ingénieur; Rok Taal, médiatrice",
+      "equipment": "Armure segmentée, manteau civil renforcé, bouclier fictif",
+      "ship": "Cargo lourd à rampe",
+      "quest": "Le Bastion civil : convertir un dépôt en refuge",
+      "inspiration": "Halo",
+      "anatomy": "Bipède massif à quatre doigts, plaques cervicales",
+      "technology": "Armures segmentées, transport lourd",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-062",
+      "name": "Trelkani",
+      "origin": "Trel-Meth",
+      "governmentAndTension": "Coopératives de maintenance; accès aux mélanges respiratoires",
+      "characters": "Trel Iko, technicien; Meth Rii, médecin",
+      "equipment": "Respirateur dorsal, combinaison étanche, scanner",
+      "ship": "Navette à atmosphère réglable",
+      "quest": "Le Dernier filtre : rétablir un réseau respiratoire",
+      "inspiration": "Halo",
+      "anatomy": "Petit bipède à dos respiratoire et pieds larges",
+      "technology": "Respirateurs et habitats étanches",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-063",
+      "name": "Kharzeth",
+      "origin": "Khar-Zen",
+      "governmentAndTension": "Maisons civiques; rivalité sur les droits de passage",
+      "characters": "Khar Zenn, arbitre; Zeth Aro, pilote",
+      "equipment": "Exoarmure digitigrade, robe fendue, arme énergétique fictive",
+      "ship": "Corvette à cockpit haut",
+      "quest": "Les Deux maisons : arbitrer un contrat de transit",
+      "inspiration": "Halo",
+      "anatomy": "Grand digitigrade à mâchoire divisée et crête osseuse",
+      "technology": "Exoarmures articulées",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-064",
+      "name": "Vorrun",
+      "origin": "Vor-Plate",
+      "governmentAndTension": "Assemblées fortifiées; partage des infrastructures lourdes",
+      "characters": "Vor Runn, bâtisseur; Plate Senn, logisticienne",
+      "equipment": "Carapace externe modulaire, harnais, écran défensif",
+      "ship": "Remorqueur à quai large",
+      "quest": "La Porte des six : restaurer un quai",
+      "inspiration": "Halo",
+      "anatomy": "Hexapode cuirassé à deux pinces fines",
+      "technology": "Boucliers industriels et grues",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-065",
+      "name": "Skarveli",
+      "origin": "Skar-Aer",
+      "governmentAndTension": "Guildes de transport; accès aux routes aériennes",
+      "characters": "Skar Veli, coursière; Aer Tonn, opticien",
+      "equipment": "Tenue plumeuse adaptée, visière, balise",
+      "ship": "Éclaireur léger",
+      "quest": "Le Relais du vent : retrouver une balise",
+      "inspiration": "Halo",
+      "anatomy": "Avianoïde terrestre à bras plumeux et bec dentelé",
+      "technology": "Équipement léger et optique",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-066",
+      "name": "Nexhori",
+      "origin": "Nex-Veil",
+      "governmentAndTension": "Communautés de recherche; protection des zones électriques",
+      "characters": "Nex Hori, physicien; Veil Ara, guide",
+      "equipment": "Harnais tripode isolant, capteur bioélectrique",
+      "ship": "Laboratoire à commandes radiales",
+      "quest": "Les Pulsations : cartographier une anomalie",
+      "inspiration": "Half-Life",
+      "anatomy": "Tripode à organe sensoriel thoracique",
+      "technology": "Capteurs bioélectriques",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-067",
+      "name": "Ossyrek",
+      "origin": "Oss-Xen",
+      "governmentAndTension": "Municipalités de plateformes; droits d'ancrage",
+      "characters": "Oss Yrek, architecte; Xen Tavi, secouriste",
+      "equipment": "Harnais radial, protections articulées, outil d'ancrage",
+      "ship": "Navette verticale",
+      "quest": "Les Îlots séparés : reconnecter un refuge",
+      "inspiration": "Half-Life",
+      "anatomy": "Organisme à squelette externe et quatre membres radiaux",
+      "technology": "Ancrages et locomotion verticale",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-068",
+      "name": "Mavroth",
+      "origin": "Mav-Neb",
+      "governmentAndTension": "Réseaux de stations; partage des altitudes habitables",
+      "characters": "Mav Roth, météorologue; Neb Sira, pilote",
+      "equipment": "Capsule pressurisée, manipulateur distant",
+      "ship": "Aérostat de secours",
+      "quest": "La Dérive : retrouver une capsule",
+      "inspiration": "Half-Life",
+      "anatomy": "Corps flottant à vessies gazeuses et tentacules",
+      "technology": "Capsules et manipulateurs distants",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-069",
+      "name": "Zenthari",
+      "origin": "Zen-Tor",
+      "governmentAndTension": "Communes mixtes; normes de communication chimique",
+      "characters": "Zen Thari, interprète; Tor Eri, agronome",
+      "equipment": "Vêtement asymétrique, interface tactile",
+      "ship": "Navette de recherche",
+      "quest": "Le Message invisible : authentifier un signal",
+      "inspiration": "Half-Life",
+      "anatomy": "Bipède à tête sensorielle asymétrique",
+      "technology": "Interfaces tactiles et chimiques",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-070",
+      "name": "Rhekkal",
+      "origin": "Rhek-Duun",
+      "governmentAndTension": "Associations souterraines; droits d'excavation",
+      "characters": "Rhek Kal, géologue; Duun Vey, négociante",
+      "equipment": "Harnais segmenté, scanner géologique",
+      "ship": "Transport articulé",
+      "quest": "Le Tunnel partagé : arbitrer un accès",
+      "inspiration": "Half-Life",
+      "anatomy": "Organisme vermiforme à carapace et bras préhensiles",
+      "technology": "Machines de forage et refuges",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-071",
+      "name": "Aelvori",
+      "origin": "Ael-Sha",
+      "governmentAndTension": "Républiques portuaires; confidentialité des interfaces",
+      "characters": "Ael Vori, diplomate; Sha Neri, technicienne",
+      "equipment": "Tenue diplomatique, protection des filaments, interface fictive",
+      "ship": "Navette diplomatique",
+      "quest": "Les Voix du port : résoudre un litige de données",
+      "inspiration": "Mass Effect",
+      "anatomy": "Humanoïde à filaments sensoriels faciaux",
+      "technology": "Interfaces neuronales fictives",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-072",
+      "name": "Draask",
+      "origin": "Draa-Kel",
+      "governmentAndTension": "Fédérations régionales; partage des ressources climatiques",
+      "characters": "Draa Skel, guide; Kel Rann, ingénieur",
+      "equipment": "Armure climatique, manteau isolant, balise",
+      "ship": "Cargo de ravitaillement",
+      "quest": "La Steppe fermée : escorter des fournitures",
+      "inspiration": "Mass Effect",
+      "anatomy": "Bipède robuste à double paupière et peau écailleuse",
+      "technology": "Protections climatiques",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-073",
+      "name": "Ishvarn",
+      "origin": "Ish-Arc",
+      "governmentAndTension": "Assemblées orbitales; autonomie des stations",
+      "characters": "Ish Varn, médecin; Arc Lio, pilote",
+      "equipment": "Combinaison circuit fermé, outil de secours",
+      "ship": "Navette à sas double",
+      "quest": "Le Circuit fermé : secourir un habitat",
+      "inspiration": "Mass Effect",
+      "anatomy": "Bipède mince à respiration en circuit fermé",
+      "technology": "Support-vie portable",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-074",
+      "name": "Qelthos",
+      "origin": "Qel-Vor",
+      "governmentAndTension": "Conseils commerciaux; accessibilité des ports",
+      "characters": "Qel Thos, courtier; Vor Nemi, urbaniste",
+      "equipment": "Harnais quadrupède, tenue de marché, scanner",
+      "ship": "Cargo à cockpit allongé",
+      "quest": "Le Quai commun : négocier une adaptation",
+      "inspiration": "Mass Effect",
+      "anatomy": "Quadrupède à torse vertical et mains fines",
+      "technology": "Mobilier et véhicules spécialisés",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-075",
+      "name": "Sorynth",
+      "origin": "Sor-Tide",
+      "governmentAndTension": "Ligues scientifiques; protection des estuaires",
+      "characters": "Sor Ynth, acousticien; Tide Vela, capitaine",
+      "equipment": "Tenue amphibie, capteur vibratoire",
+      "ship": "Submersible scientifique",
+      "quest": "Le Chant des eaux : retrouver une sonde",
+      "inspiration": "Mass Effect",
+      "anatomy": "Amphibie à crêtes vibratoires et yeux latéraux",
+      "technology": "Acoustique marine",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_Fiches_61_80_V120.md",
+        "blob": "4b3429e493005aaf17dc1c6549233ad55002d2f0"
+      },
+      "conceptSource": {
+        "path": "docs/spee/SPEE_Civilisations_V7_Forces_Galactiques_V120.md",
+        "blob": "e52e7f83b18a540e9cf74b269ff6b9361403e146"
+      },
+      "status": "PROPOSED_ORIGINAL"
+    },
+    {
+      "id": "SPEE-ORIG-076",
+      "name": "Seravhi",
+      "origin": "Sera-Veil",
+      "anatomy": "Humanoïde à peau lilas, oreilles en éventail et lignes pigmentaires faciales",
+      "habitat": "Forêts tempérées",
+      "governmentAndTension": "Conseils de cités; accès aux réserves",
+      "characters": "Sera Vhi, diplomate; Nali Veer, botaniste",
+      "equipment": "Tenue civile à col ouvert adapté aux oreilles, scanner botanique",
+      "ship": "Navette diplomatique",
+      "quest": "Les Jardins du premier contact : négocier un accès scientifique",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Vulpheï"
+    },
+    {
+      "id": "SPEE-ORIG-077",
+      "name": "Oryndae",
+      "origin": "Oryn-Tide",
+      "anatomy": "Humanoïde amphibie à peau turquoise, crêtes temporales et doigts palmés",
+      "habitat": "Archipels",
+      "governmentAndTension": "Ligues côtières; partage des ports",
+      "characters": "Oryn Dae, pilote; Tessa Ril, médecin",
+      "equipment": "Combinaison amphibie et capteur de pression",
+      "ship": "Navette amphibie",
+      "quest": "Le Port des deux mondes : secourir un équipage",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Myralyn"
+    },
+    {
+      "id": "SPEE-ORIG-078",
+      "name": "Kalythé",
+      "origin": "Kal-Aure",
+      "anatomy": "Humanoïde à peau cuivrée, deux petites cornes frontales et pupilles fendues",
+      "habitat": "Plateaux chauds",
+      "governmentAndTension": "Assemblées régionales; partage énergétique",
+      "characters": "Kaly Thé, ingénieure; Aru Venn, médiateur",
+      "equipment": "Vêtement thermorégulé et casque à dégagement frontal",
+      "ship": "Cargo climatique",
+      "quest": "Les Sources d'Aure : restaurer un échangeur",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Bovaryn"
+    },
+    {
+      "id": "SPEE-ORIG-079",
+      "name": "Nyssari",
+      "origin": "Nyss-Lux",
+      "anatomy": "Humanoïde à peau sombre iridescente, yeux larges et filaments lumineux aux tempes",
+      "habitat": "Cavernes crépusculaires",
+      "governmentAndTension": "Communes urbaines; contrôle lumineux",
+      "characters": "Nyssa Ri, archiviste; Lox Senn, technicien",
+      "equipment": "Tenue mate et visière filtrante",
+      "ship": "Éclaireur nocturne",
+      "quest": "Les Visages de lumière : authentifier une archive",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Leporii"
+    },
+    {
+      "id": "SPEE-ORIG-080",
+      "name": "Elaruun",
+      "origin": "Ela-Syl",
+      "anatomy": "Humanoïde élancé à peau vert pâle, crête souple et motifs cutanés changeants",
+      "habitat": "Forêts humides",
+      "governmentAndTension": "Coopératives mixtes; accès aux habitats",
+      "characters": "Ela Ruun, agronome; Vey Lira, interprète",
+      "equipment": "Tenue respirante et interface optique",
+      "ship": "Transport de serres",
+      "quest": "Les Serres du contact : rétablir une livraison",
+      "inspiration": "Stellar Dream — general humanoid exploration direction",
+      "source": {
+        "path": "docs/spee/SPEE_Civilisations_V9_Stellar_Dream_V120.md",
+        "blob": "8edb6dbd5f8ca0cc14b946596559048f0fff2893"
+      },
+      "status": "PROPOSED_ORIGINAL",
+      "supersedes": "Drakelys"
+    }
+  ]
+}

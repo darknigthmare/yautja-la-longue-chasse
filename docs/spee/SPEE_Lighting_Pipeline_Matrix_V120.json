@@ -1,0 +1,1605 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "tickets": [
+    {
+      "id": "SPACE-001",
+      "work": "Identités et génération versionnée"
+    },
+    {
+      "id": "SPACE-002",
+      "work": "Navigation et transitions"
+    },
+    {
+      "id": "SPACE-003",
+      "work": "Orbites et étoiles accessibles"
+    },
+    {
+      "id": "SPACE-004",
+      "work": "Atlas et découvertes"
+    },
+    {
+      "id": "SPACE-005",
+      "work": "Astres officiels et originaux"
+    },
+    {
+      "id": "OCEAN-001",
+      "work": "Continuité eau/terre"
+    },
+    {
+      "id": "OCEAN-002",
+      "work": "FFT et flottabilité à évaluer"
+    },
+    {
+      "id": "OCEAN-003",
+      "work": "Crues et refuges"
+    },
+    {
+      "id": "OCEAN-004",
+      "work": "Abysses et espèces"
+    },
+    {
+      "id": "CLIMATE-001",
+      "work": "Exposition et abris"
+    },
+    {
+      "id": "CLIMATE-002",
+      "work": "Météo et rendu"
+    },
+    {
+      "id": "CLIMATE-003",
+      "work": "Événements durables"
+    },
+    {
+      "id": "CLIMATE-004",
+      "work": "Réactions du monde"
+    },
+    {
+      "id": "RENDER-001",
+      "work": "Culling conservatif"
+    },
+    {
+      "id": "RENDER-002",
+      "work": "LOD/HLOD et géométrie haute densité"
+    },
+    {
+      "id": "RENDER-003",
+      "work": "Stabilité temporelle"
+    },
+    {
+      "id": "RENDER-004",
+      "work": "Résolution dynamique"
+    },
+    {
+      "id": "LIGHT-001",
+      "work": "Ombres PCF et alternatives"
+    },
+    {
+      "id": "LIGHT-002",
+      "work": "Éclairage indirect"
+    },
+    {
+      "id": "LIGHT-003",
+      "work": "Réflexions"
+    },
+    {
+      "id": "LIGHT-004",
+      "work": "Volumétrie"
+    },
+    {
+      "id": "MATERIAL-001",
+      "work": "Matières existantes"
+    },
+    {
+      "id": "MATERIAL-002",
+      "work": "PBR peau/armures"
+    },
+    {
+      "id": "MATERIAL-003",
+      "work": "Armes, proies et coques"
+    },
+    {
+      "id": "MATERIAL-004",
+      "work": "Textures UHD officielles"
+    },
+    {
+      "id": "STREAM-001",
+      "work": "Propriété et durée de vie textures"
+    },
+    {
+      "id": "STREAM-002",
+      "work": "Budget mémoire en octets"
+    },
+    {
+      "id": "STREAM-003",
+      "work": "Compression et mipmaps"
+    },
+    {
+      "id": "STREAM-004",
+      "work": "Priorités et annulation streaming"
+    },
+    {
+      "id": "VFX-001",
+      "work": "Pools et effets de contact"
+    },
+    {
+      "id": "VFX-002",
+      "work": "Voile et perturbations"
+    },
+    {
+      "id": "VFX-003",
+      "work": "Effets environnementaux"
+    },
+    {
+      "id": "VFX-004",
+      "work": "Caustiques et écume"
+    },
+    {
+      "id": "PERF-001",
+      "work": "Protocole GPU réel"
+    },
+    {
+      "id": "PERF-002",
+      "work": "Mémoire et streaming"
+    },
+    {
+      "id": "PERF-003",
+      "work": "Charge simulation"
+    },
+    {
+      "id": "PERF-004",
+      "work": "Mobile et longues sessions"
+    },
+    {
+      "id": "CITY-001",
+      "work": "inventaire ville actuelle et références Prey 2"
+    },
+    {
+      "id": "CITY-002",
+      "work": "prototype quartier vertical avec trois niveaux connectés"
+    },
+    {
+      "id": "CITY-003",
+      "work": "navigation multi-étages et trafic"
+    },
+    {
+      "id": "CITY-004",
+      "work": "population et agenda persistants"
+    },
+    {
+      "id": "CITY-005",
+      "work": "registre primes et cible individuelle"
+    },
+    {
+      "id": "CITY-006",
+      "work": "enquête, filature, capture et remise"
+    },
+    {
+      "id": "CITY-007",
+      "work": "économie, services et logements"
+    },
+    {
+      "id": "CITY-008",
+      "work": "factions, juridictions et réputation"
+    },
+    {
+      "id": "CITY-009",
+      "work": "audio/éclairage/streaming urbains"
+    },
+    {
+      "id": "CITY-010",
+      "work": "catalogue architecture/espèces/tenues"
+    },
+    {
+      "id": "CITY-011",
+      "work": "prototype vertical complet : arrivée → contrat → enquête → poursuite → remise → retour"
+    },
+    {
+      "id": "CITY-012",
+      "work": "extension villes multi-planètes"
+    }
+  ],
+  "entries": [
+    {
+      "id": "LIGHT-CAND-001",
+      "family": "Astronomie",
+      "name": "Étoile principale",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-002",
+      "family": "Astronomie",
+      "name": "Étoiles multiples",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-003",
+      "family": "Astronomie",
+      "name": "Lumière lunaire",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-004",
+      "family": "Astronomie",
+      "name": "Cycle jour nuit",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-005",
+      "family": "Astronomie",
+      "name": "Crépuscule",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-006",
+      "family": "Astronomie",
+      "name": "Éclipse",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-007",
+      "family": "Astronomie",
+      "name": "Ombre anneaux",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-008",
+      "family": "Astronomie",
+      "name": "Rotation planétaire",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-009",
+      "family": "Astronomie",
+      "name": "Latitude saisonnière",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-010",
+      "family": "Astronomie",
+      "name": "Éclairage orbital",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-011",
+      "family": "Ombres",
+      "name": "Shadow maps",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-012",
+      "family": "Ombres",
+      "name": "Cascades",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-013",
+      "family": "Ombres",
+      "name": "Ombres de contact",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-014",
+      "family": "Ombres",
+      "name": "Ombres locales",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-015",
+      "family": "Ombres",
+      "name": "Ombres végétales",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-016",
+      "family": "Ombres",
+      "name": "Ombres dynamiques",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-017",
+      "family": "Ombres",
+      "name": "Ombres statiques",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-018",
+      "family": "Ombres",
+      "name": "Filtrage PCF",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-019",
+      "family": "Ombres",
+      "name": "Biais profondeur",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-020",
+      "family": "Ombres",
+      "name": "Cache ombres",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-021",
+      "family": "Illumination indirecte",
+      "name": "Lightmaps",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-022",
+      "family": "Illumination indirecte",
+      "name": "Probes irradiance",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-023",
+      "family": "Illumination indirecte",
+      "name": "Probes dynamiques",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-024",
+      "family": "Illumination indirecte",
+      "name": "Ambient occlusion",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-025",
+      "family": "Illumination indirecte",
+      "name": "SSAO",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-026",
+      "family": "Illumination indirecte",
+      "name": "GTAO candidat",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-027",
+      "family": "Illumination indirecte",
+      "name": "SSGI candidat",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-028",
+      "family": "Illumination indirecte",
+      "name": "Bounce émissif approximé",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-029",
+      "family": "Illumination indirecte",
+      "name": "GI hybride",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-030",
+      "family": "Illumination indirecte",
+      "name": "Fallback ambiant",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-031",
+      "family": "Intérieurs",
+      "name": "Cockpit",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-032",
+      "family": "Intérieurs",
+      "name": "Sas",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-033",
+      "family": "Intérieurs",
+      "name": "Couloir USCM",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-034",
+      "family": "Intérieurs",
+      "name": "Clan Ship",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-035",
+      "family": "Intérieurs",
+      "name": "Pyramide",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-036",
+      "family": "Intérieurs",
+      "name": "Caverne",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-037",
+      "family": "Intérieurs",
+      "name": "Ruche",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-038",
+      "family": "Intérieurs",
+      "name": "Hangar",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-039",
+      "family": "Intérieurs",
+      "name": "Atelier",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-040",
+      "family": "Intérieurs",
+      "name": "Éclairage secours",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-041",
+      "family": "Métropoles",
+      "name": "Enseignes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-042",
+      "family": "Métropoles",
+      "name": "Rues",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-043",
+      "family": "Métropoles",
+      "name": "Marchés",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-044",
+      "family": "Métropoles",
+      "name": "Passerelles",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-045",
+      "family": "Métropoles",
+      "name": "Fenêtres",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-046",
+      "family": "Métropoles",
+      "name": "Trafic",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-047",
+      "family": "Métropoles",
+      "name": "Quartiers souterrains",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-048",
+      "family": "Métropoles",
+      "name": "Éclairage résidentiel",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-049",
+      "family": "Métropoles",
+      "name": "Éclairage industriel",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-050",
+      "family": "Métropoles",
+      "name": "Variation nocturne",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-051",
+      "family": "Milieux naturels",
+      "name": "Canopée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-052",
+      "family": "Milieux naturels",
+      "name": "Bioluminescence",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-053",
+      "family": "Milieux naturels",
+      "name": "Lave",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-054",
+      "family": "Milieux naturels",
+      "name": "Neige",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-055",
+      "family": "Milieux naturels",
+      "name": "Désert",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-056",
+      "family": "Milieux naturels",
+      "name": "Brume",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-057",
+      "family": "Milieux naturels",
+      "name": "Nuages",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-058",
+      "family": "Milieux naturels",
+      "name": "Caustiques",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-059",
+      "family": "Milieux naturels",
+      "name": "Abysses",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-060",
+      "family": "Milieux naturels",
+      "name": "Orage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-061",
+      "family": "Réflexions et matériaux",
+      "name": "Reflection probes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-062",
+      "family": "Réflexions et matériaux",
+      "name": "SSR",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-063",
+      "family": "Réflexions et matériaux",
+      "name": "Reflets planaires candidats",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-064",
+      "family": "Réflexions et matériaux",
+      "name": "Métaux",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-065",
+      "family": "Réflexions et matériaux",
+      "name": "Peau",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-066",
+      "family": "Réflexions et matériaux",
+      "name": "Eau",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-067",
+      "family": "Réflexions et matériaux",
+      "name": "Verre",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-068",
+      "family": "Réflexions et matériaux",
+      "name": "Humidité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-069",
+      "family": "Réflexions et matériaux",
+      "name": "Émissifs",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-070",
+      "family": "Réflexions et matériaux",
+      "name": "Rugosité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-071",
+      "family": "Caméra et HDR",
+      "name": "Exposition",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-072",
+      "family": "Caméra et HDR",
+      "name": "Adaptation luminance",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-073",
+      "family": "Caméra et HDR",
+      "name": "Tone mapping",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-074",
+      "family": "Caméra et HDR",
+      "name": "Balance couleurs",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-075",
+      "family": "Caméra et HDR",
+      "name": "Bloom",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-076",
+      "family": "Caméra et HDR",
+      "name": "Profondeur de champ",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-077",
+      "family": "Caméra et HDR",
+      "name": "Contraste biomask",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-078",
+      "family": "Caméra et HDR",
+      "name": "Transition intérieur extérieur",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-079",
+      "family": "Caméra et HDR",
+      "name": "Réduction flashs",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-080",
+      "family": "Caméra et HDR",
+      "name": "Profil SDR",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-081",
+      "family": "Optimisation",
+      "name": "Light culling",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-082",
+      "family": "Optimisation",
+      "name": "Clustered lighting candidat",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-083",
+      "family": "Optimisation",
+      "name": "Forward plus candidat",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-084",
+      "family": "Optimisation",
+      "name": "Budget lumières",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-085",
+      "family": "Optimisation",
+      "name": "LOD ombres",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-086",
+      "family": "Optimisation",
+      "name": "Atlas ombres",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-087",
+      "family": "Optimisation",
+      "name": "Cache probes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-088",
+      "family": "Optimisation",
+      "name": "Streaming lightmaps",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-089",
+      "family": "Optimisation",
+      "name": "Précompilation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-090",
+      "family": "Optimisation",
+      "name": "Fallback WebGL2",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-091",
+      "family": "Validation",
+      "name": "Scène jour",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-092",
+      "family": "Validation",
+      "name": "Scène nuit",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-093",
+      "family": "Validation",
+      "name": "Scène multi-étoiles",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-094",
+      "family": "Validation",
+      "name": "Scène caverne",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-095",
+      "family": "Validation",
+      "name": "Scène vaisseau",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-096",
+      "family": "Validation",
+      "name": "Scène métropole",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-097",
+      "family": "Validation",
+      "name": "Scène océan",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-098",
+      "family": "Validation",
+      "name": "Scène combat",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-099",
+      "family": "Validation",
+      "name": "Comparaison backend",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "LIGHT-CAND-100",
+      "family": "Validation",
+      "name": "Régression 2D",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing lighting and shaders",
+        "backend compatibility",
+        "visual reference and readability",
+        "GPU frame time and memory evidence",
+        "V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    }
+  ],
+  "status": "NOT_RUN"
+}
