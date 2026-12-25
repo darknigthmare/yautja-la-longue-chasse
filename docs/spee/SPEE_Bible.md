@@ -800,3 +800,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V27 — matrice de validation AAA](SPEE_Benchmark_Matrix_V120.json) — 214 tickets et 1042 contenus, preuves requises, NOT_RUN.
 - [Protocole de benchmarks](SPEE_Benchmark_Protocol_V120.md) — trois profils provisoires, dix scènes, aucune mesure réelle.
+
+- [V28 — matrice pipeline assets](SPEE_Asset_Pipeline_Matrix_V120.json) — 1042 candidats classés, audit requis.
+- [Protocole assets 2D/3D](SPEE_Asset_Pipeline_Protocol_V120.md) — provenance, rigs, atlas, GLB, LOD et compression; non exécuté.
