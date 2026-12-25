@@ -827,3 +827,6 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V36 — matrice génération procédurale](SPEE_PCG_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
 - [Protocole PCG AAA](SPEE_PCG_Pipeline_Protocol_V120.md) — seeds, contraintes, ancrages canon et outils auteur; non exécuté.
+
+- [V37 — matrice économie](SPEE_Economy_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
+- [Protocole économie galactique](SPEE_Economy_Pipeline_Protocol_V120.md) — marchés, production, commerce et transactions persistantes; non exécuté.
