@@ -112,7 +112,7 @@ export class ExoGround{
   readonly flora:FloraUniforms;
   constructor(noise:T.Texture){
     this.flora={exoOrigin:{value:this.origin},exoBasis:{value:this.basis},grainMap:{value:noise},...this.soil,
-      exoClock:{value:0},exoGust:{value:0},exoWindTo:{value:new T.Vector2(0,1)},exoDrift:{value:new T.Vector3()}};
+      exoCrown:{value:0},exoClock:{value:0},exoGust:{value:0},exoWindTo:{value:new T.Vector2(0,1)},exoDrift:{value:new T.Vector3()}};
     this.mesh.frustumCulled=false;
     // Keep detail anchored in body coordinates when the chart is rebased.
     const dress=(material:T.MeshLambertMaterial,anchor:Record<string,T.IUniform>)=>{material.onBeforeCompile=shader=>{

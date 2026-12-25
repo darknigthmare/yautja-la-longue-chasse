@@ -12,10 +12,10 @@ const honours: Partial<Record<ExoTrophy['style'], number>> = {duel: 0xffb04a, st
 const VARIANTS = 3, HANG = .75;
 
 // Four bays between the ribs of the aft wall, 1.2 m from where a hunter can stand.
-const bays = [5.07, -5.07, 8.17, -8.17], columns = [0, -.91, .91], rows = [2.08, 1.08, 3.1, 4.14];
+export const wallBays = [5.07, -5.07, 8.17, -8.17], columns = [0, -.91, .91], rows = [2.08, 1.08, 3.1, 4.14];
 /** Best trophies first, at eye level of the two inner bays. */
 export const trophySlots = [0, 2].flatMap(pair => rows.flatMap(y => columns.flatMap(c =>
-  [bays[pair], bays[pair + 1]].map(x => ({x: x + c * Math.sign(x), y, z: 20.47})))));
+  [wallBays[pair], wallBays[pair + 1]].map(x => ({x: x + c * Math.sign(x), y, z: 20.47})))));
 
 /** Hung trophies in the order of the wall. Equal values keep the date of the hunt. */
 export function wallOrder(takes: readonly ExoTake[]) {
@@ -96,7 +96,7 @@ function plate() {
 /** A ledge and a low ember line under each bank. */
 function ledges(count: number) {
   const b = new Panels();
-  for (const x of bays.slice(0, count)) {
+  for (const x of wallBays.slice(0, count)) {
     b.box(iron, x, .43, 20.42, 2.76, .16, .42);
     b.box(bronze, x, .53, 20.33, 2.76, .04, .3);
     b.box(0xff9a42, x, .43, 20.19, 2.6, .035, .02, true);

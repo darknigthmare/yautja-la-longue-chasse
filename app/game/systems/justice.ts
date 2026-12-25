@@ -335,3 +335,20 @@ export function recordYautjaPredationV2(value: JusticeProgress, event: {
   }
   return p;
 }
+
+/**
+ * Exile finale (BB-E3): the hunter surrenders with the stolen prototype and is judged. The verdict closes every open
+ * case and warrant as a conditional release, so the pursuit stops. It never rewrites the deeds: a Bad Blood
+ * declaration, its evidence and the notoriety stay in the record.
+ *
+ * @example
+ * settleExileVerdictV1(save.justice).warrants.every(w => w.status === "resolved") // true
+ */
+export function settleExileVerdictV1(value: JusticeProgress): JusticeProgress {
+  const p = normalizeJusticeProgress(value);
+  for (const incident of p.incidents) if (!incident.resolved) { incident.resolved = true; incident.resolution = "conditional-release"; }
+  for (const warrant of p.warrants) if (warrant.status === "active") { warrant.status = "resolved"; warrant.resolution = "conditional-release"; }
+  for (const id of Object.keys(p.pressure) as JusticeJurisdictionId[]) p.pressure[id] = 0;
+  p.detention = null; endIntervention(p);
+  return p;
+}

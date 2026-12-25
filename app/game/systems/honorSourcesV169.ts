@@ -8,13 +8,14 @@ import { HOMEWORLD_ALL_CONTRACTS_V69, normalizeHomeworldContractsV68 } from "./h
 import { CHRONICLE_EVIDENCE, normalizeClanChronicle, type ChronicleEvidenceId } from "./clanChronicle";
 import { normalizeNpcMissionsV66 } from "./homeworldNpcMissionsV66";
 import { normalizeHomeworldSideStoryV66 } from "./homeworldSideStoryV66";
+import { queenHuntContractV163 } from "./queenHuntV163";
 
 const VERSION = 1 as const;
 const kinds = ["chronicle", "solo", "contract", "npc-mission", "side-story"] as const;
 type HonorSourceKindV169 = typeof kinds[number];
 interface HonorSourceEventV169 { id: string; source: HonorSourceKindV169; label: string; delta: number }
 interface HonorSourceReceiptV169 extends Omit<HonorSourceEventV169, "source" | "label"> {
-  source: HonorSourceKindV169 | "justice" | "bad-blood" | "campaign-coop" | "pit-career";
+  source: HonorSourceKindV169 | "justice" | "bad-blood" | "campaign-coop" | "pit-career" | "queen-hunt";
   label?: string;
 }
 interface HonorSourceLedgerV169 {
@@ -25,6 +26,7 @@ interface HonorSourceLedgerV169 {
 const totalCredited = (entries: HonorSourceReceiptV169[]) =>
   entries.reduce((total, receipt) => total + Math.max(0, receipt.delta), 0);
 const MAX_RECEIPTS = 256;
+const MAX_RECEIPT_DELTA = 1_000_000;
 
 /**
  * Chronique (receipts `save.prologue.chronicle.evidence`).
@@ -100,11 +102,12 @@ function readHonorSources(raw: unknown): HonorSourceLedgerV169 | null {
   for (const entry of raw.entries) {
     if (!isRecord(entry) || typeof entry.id !== "string" || !entry.id || entry.id.length > 128 ||
         seen.has(entry.id) ||
-        (!kinds.includes(entry.source as HonorSourceKindV169) && entry.source !== "justice" && entry.source !== "bad-blood" && entry.source !== "campaign-coop" && entry.source !== "pit-career") ||
+        (!kinds.includes(entry.source as HonorSourceKindV169) && entry.source !== "justice" && entry.source !== "bad-blood" && entry.source !== "campaign-coop" && entry.source !== "pit-career" && entry.source !== "queen-hunt") ||
         (entry.label !== undefined && (typeof entry.label !== "string" || entry.label.length > 180)) ||
-        typeof entry.delta !== "number" || !Number.isSafeInteger(entry.delta) || Math.abs(entry.delta) > 1_000_000) return null;
+        typeof entry.delta !== "number" || !Number.isSafeInteger(entry.delta) || Math.abs(entry.delta) > MAX_RECEIPT_DELTA) return null;
     if (entry.source === "pit-career" &&
         (!/^pit-career:v1:champion-[1-6]$/.test(entry.id) || entry.delta !== Number(entry.id.slice(-1)) * 10)) return null;
+    if (entry.source === "queen-hunt" && (!/^queen-hunt:(?:petite|moyenne|grande)$/.test(entry.id) || entry.delta < 0)) return null;
     seen.add(entry.id);
   }
   const ledger = raw as unknown as HonorSourceLedgerV169;
@@ -188,6 +191,13 @@ export function honorForCampaignRankV169(honor: number, raw: unknown): number {
   return Math.max(0, honor - outside);
 }
 
+/** Hive contracts won since the previous save. Results of the old support mission carry no `queenSlain` and pay nothing. */
+function newQueenContracts(save: SaveGame, prior: SaveGame) {
+  const settled = new Set(prior.queenHuntV163?.results.map(result => result.eventId));
+  return (save.queenHuntV163?.results ?? []).filter(result => result.queenSlain && !settled.has(result.eventId))
+    .flatMap(result => queenHuntContractV163(result.contractId) ?? []);
+}
+
 /** Called only after the existing owner and conflict checks made previous authoritative. */
 export function settleHonorSourcesV169(save: SaveGame, previous: SaveGame | null): SaveGame {
   const prior = previous ?? save;
@@ -217,9 +227,20 @@ export function settleHonorSourcesV169(save: SaveGame, previous: SaveGame | null
     outsideBalance += credited;
     honor = after;
   }
+  // Contracts repeat: one running receipt per hive size keeps the ledger finite.
+  for (const contract of newQueenContracts(save, prior)) {
+    const id = `queen-hunt:${contract.size}`, index = entries.findIndex(entry => entry.id === id);
+    const paid = index < 0 ? 0 : entries[index].delta;
+    const credited = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER - honor, MAX_RECEIPT_DELTA - paid, contract.rewardHonorProposed));
+    const receipt: HonorSourceReceiptV169 = { id, source: "queen-hunt", label: contract.label, delta: paid + credited };
+    if (index < 0) entries.push(receipt); else entries[index] = receipt;
+    added = true;
+    outsideBalance += credited;
+    honor += credited;
+  }
   if (entries.length > MAX_RECEIPTS) return { ...save, honorSourcesV169: raw };
   if (!added && !ledger) return save;
-  if (ledger && entries.length === ledger.entries.length && outsideBalance === ledger.outsideBalance && save.honorSourcesV169 === raw) return save;
+  if (ledger && !added && entries.length === ledger.entries.length && outsideBalance === ledger.outsideBalance && save.honorSourcesV169 === raw) return save;
   return { ...save, profile: { ...save.profile, honor }, honorSourcesV169: { ...ledger, version: VERSION, entries, outsideBalance } };
 }
 

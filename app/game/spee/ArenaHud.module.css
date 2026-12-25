@@ -1,0 +1,31 @@
+.tabs {display:flex;gap:4px;margin-top:10px;border-bottom:1px solid #6d5a40}
+.tabs button[role=tab] {border-color:transparent;background:none;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true] {border-bottom-color:#ff8a3c;color:#ffd9ab;font-weight:600}
+.ranks {display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:10px}
+.ranks button {display:flex;justify-content:space-between;align-items:center}
+.ranks button[aria-pressed=true] {border-color:#ff8a3c;background:#3a2012}
+.ranks small {font-size:13px;color:#e8dcc6}
+.events.events,.lessons.lessons,.free.free {--tone:#ff8a3c;grid-template-columns:repeat(3,1fr)}
+.events button[data-state=shut] {opacity:.6}
+.events button[aria-pressed=true] {background:#3a2012!important}
+.faces {display:flex;gap:4px;flex-wrap:wrap}
+.face {width:52px;height:64px;object-fit:cover;object-position:50% 18%;background:#0d0a08;border:1px solid #6d5a40;display:grid;place-items:center;font-size:22px;color:#ff9a4e}
+.face[data-dim] {filter:grayscale(1) brightness(.55)}
+.entry {min-height:1.5em;color:#ffd9ab}
+.free.free button {display:flex;align-items:center;gap:10px}
+.free .face {width:36px;height:44px}
+.free span {display:grid}
+.result {max-width:560px}
+.title {font-size:19px;color:#ffb56e}
+.board.board {border-top-color:#ff8a3c}
+.board.board li {grid-template-columns:30px 1fr auto;align-items:center}
+.board li .face {width:30px;height:36px;font-size:16px;grid-row:1/3}
+.board.board li i {grid-column:2/-1;height:5px;background:linear-gradient(90deg,#ff8a3c var(--fill),#3a2b1c var(--fill))}
+.board li[data-mode=tell] span,.board li[data-mode=strike] span {color:#ff9a6c}
+.board li[data-mode=recover] span,.board li[data-mode=reel] span {color:#cfeaa6}
+.ask {min-height:44px;margin-top:4px;padding:6px 12px;background:#3a2012;border:1px solid #ff8a3c;color:#ffe9cf;font:15px system-ui,sans-serif}
+@media (max-width:900px),(pointer:coarse) {
+  .events.events,.lessons.lessons,.free.free {grid-template-columns:1fr}
+  .ranks {grid-template-columns:repeat(3,1fr)}
+}
+.events.events button,.lessons.lessons button {justify-content:start;grid-template-columns:minmax(0,1fr)}

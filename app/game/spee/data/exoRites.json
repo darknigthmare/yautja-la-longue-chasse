@@ -1,0 +1,35 @@
+{
+  "reachM": 2.5,
+  "bodies": 48,
+  "pieces": 60,
+  "rites": {
+    "mark":  {"name": "Marquer la proie", "done": "Votre signe est tracé près du corps", "seconds": 1},
+    "tooth": {"name": "Prélever un croc", "done": "Croc prélevé", "seconds": 1.9},
+    "claw":  {"name": "Prélever une griffe", "done": "Griffe prélevée", "seconds": 2.3},
+    "horn":  {"name": "Prélever une corne", "done": "Corne prélevée", "seconds": 3.2},
+    "flay":  {"name": "Écorcher", "done": "Corps écorché", "seconds": 3.2},
+    "hide":  {"name": "Lever la peau", "done": "Peau levée", "seconds": 3.8, "after": "flay"},
+    "bone":  {"name": "Prélever un os", "done": "Os prélevé", "seconds": 3.4, "after": "flay"},
+    "spine": {"name": "Prélever la colonne", "done": "Colonne prélevée", "seconds": 4.6, "after": "flay"},
+    "carry": {"name": "Porter le corps", "done": "Corps sur l’épaule · P pour le déposer", "seconds": 0.3},
+    "hang":  {"name": "Suspendre le corps", "done": "Le corps est suspendu · Il se verra de loin", "seconds": 2.5},
+    "erase": {"name": "Effacer la trace", "done": "Plus rien ne dit votre passage", "seconds": 1.8}
+  },
+  "parts": {
+    "tooth": {"name": "Croc", "worn": 1}, "claw": {"name": "Griffe", "worn": 1}, "horn": {"name": "Corne", "worn": 1},
+    "bone": {"name": "Os gravé", "worn": 1}, "spine": {"name": "Colonne", "worn": 1}, "hide": {"name": "Peau", "worn": 0}
+  },
+  "quality": {
+    "worthy":   {"name": "Digne", "respect": 2, "morale": 1, "trade": 1},
+    "blooded":  {"name": "Éprouvée", "respect": 4, "morale": 2, "trade": 2},
+    "elite":    {"name": "D’élite", "respect": 6, "morale": 3, "trade": 3},
+    "flawless": {"name": "Sans défaut", "respect": 10, "morale": 4, "trade": 5}
+  },
+  "worn": {"most": 3, "seenM": 34, "fleePerPoint": 0.02, "fleeCeiling": 0.24},
+  "study": {"damage": 1.1},
+  "respectMax": 100,
+  "found": {
+    "sightM": 48, "scentM": 14, "reactS": 7, "awayM": 26, "herdMps": 2.6, "stalkMps": 1.6, "inspectM": 3.4,
+    "fear": {"mark": 8, "flay": 20, "hang": 35}, "fearFlee": 0.003, "fearMax": 100, "calmPerS": 0.12
+  }
+}

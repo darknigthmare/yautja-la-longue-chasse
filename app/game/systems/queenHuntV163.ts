@@ -14,20 +14,20 @@ import {
  *   (« une ruche choisie sur la carte galactique ») ;
  * - trois tailles Petite / Moyenne / Grande, contenus, temps et récompenses
  *   repris mot pour mot de la bible, où ces valeurs sont déjà « proposées » ;
- * - les ruches procédurales ne comptent pas pour les rangs : ce module n'écrit
- *   ni rang, ni preuve de chronique, ni honneur ;
+ * - les ruches procédurales ne comptent pas pour les rangs : l'honneur d'un contrat
+ *   est crédité hors rang (honorSourcesV169) à partir des résultats `queenSlain` ;
  * - firstQueenResolved (non_resolu, reussi, echoue, replie) n'est écrit que par
  *   la reine ACTIVE de XP-Z12 (le Berceau enfoui) ; le vestige XP-Z09 et les
  *   contrats ne l'écrivent jamais ; un événement consommé ne s'applique pas deux fois.
  *
- * Proposé (non fixé par les sources) : la mission support des contrats, le
- * score minimal par taille et le passage echoue/replie -> reussi du jalon.
+ * La ruche jouée et son règlement sont dans queenContractV1.ts.
+ * Proposé (non fixé par les sources) : le terrain hôte des contrats et le
+ * passage echoue/replie -> reussi du jalon.
  */
 
 export const QUEEN_HUNT_VERSION_V163 = 1 as const;
-/** Proposé : seule chasse existante dont le bestiaire V7 contient des Xénomorphes
- * (drone et prétorien, vague « ice-salvagers »). Sa cible finale reste le
- * Cryostalker Alpha : aucune reine n'apparaît dans cette mission. */
+/** Proposé : terrain hôte des ruches, seule chasse dont le bestiaire V7 contient
+ * drone et prétorien. Garde aussi la forme des contrats déjà pris. */
 export const QUEEN_HUNT_SUPPORT_MISSION_V163 = 'ice-cryostalker' as const;
 export const QUEEN_HUNT_SUPPORT_XENO_IDS_V163 = ['xeno-drone', 'xeno-praetorian'] as const;
 
@@ -42,17 +42,15 @@ export interface QueenHuntContractV163 {
   durationMinutes: number;
   rewardText: string;
   rewardHonorProposed: number;
-  /** Proposé : exigence de score de la mission support. */
-  minimumScore: number;
 }
 
 export const QUEEN_HUNT_CONTRACTS_V163: readonly QueenHuntContractV163[] = [
   { id: 'queen-hunt-petite', size: 'petite', label: 'Petite ruche', content: 'drones, facehuggers, une reine jeune',
-    queen: 'reine jeune', durationMinutes: 10, rewardText: '400 d’honneur, crâne de reine, chitine', rewardHonorProposed: 400, minimumScore: 50 },
+    queen: 'reine jeune', durationMinutes: 10, rewardText: '400 d’honneur, crâne de reine, chitine', rewardHonorProposed: 400 },
   { id: 'queen-hunt-moyenne', size: 'moyenne', label: 'Ruche moyenne', content: 'drones, facehuggers, guerriers, un praetorien',
-    queen: 'reine (âge non précisé par la bible)', durationMinutes: 18, rewardText: '700, crâne, chitine et acide figé', rewardHonorProposed: 700, minimumScore: 65 },
+    queen: 'reine (âge non précisé par la bible)', durationMinutes: 18, rewardText: '700, crâne, chitine et acide figé', rewardHonorProposed: 700 },
   { id: 'queen-hunt-grande', size: 'grande', label: 'Grande ruche', content: 'drones, facehuggers, guerriers, variantes de la planète hôte, deux praetoriens',
-    queen: 'reine adulte', durationMinutes: 25, rewardText: '1 100, crâne, matériaux rares', rewardHonorProposed: 1100, minimumScore: 80 },
+    queen: 'reine adulte', durationMinutes: 25, rewardText: '1 100, crâne, matériaux rares', rewardHonorProposed: 1100 },
 ];
 
 /** Bible : « une ruche sans fin par paliers ; le joueur remonte quand il veut et
@@ -85,7 +83,7 @@ export type QueenHuntOutcomeV163 = 'reussi' | 'echoue' | 'replie';
 export interface QueenHuntActiveContractV163 {
   contractId: QueenHuntContractV163['id'];
   missionId: typeof QUEEN_HUNT_SUPPORT_MISSION_V163;
-  /** missionProgress.attempts au moment de la prise : seule cette rencontre règle le contrat. */
+  /** Relevé à la prise ; gardé pour lire les anciennes sauvegardes, sans effet sur le règlement. */
   encounterRun: number;
   takenAt: string;
 }
@@ -95,6 +93,9 @@ export interface QueenHuntResultV163 {
   outcome: QueenHuntOutcomeV163;
   score: number;
   xenoEncountered: boolean;
+  /** Reine tuée dans la ruche du contrat : seul ce résultat verse une récompense.
+   * Absent des résultats de l'ancienne mission support, jamais payés après coup. */
+  queenSlain?: true;
   at: string;
 }
 export interface QueenHuntStateV163 {
@@ -142,10 +143,12 @@ export function inspectQueenHuntV163(value: unknown, ownerCreatedAt: string): Qu
   for (const r of value.results) {
     if (!record(r) || !safeId(r.eventId) || seen.has(r.eventId) || !contractIds.has(String(r.contractId)) ||
         !['reussi', 'echoue', 'replie'].includes(String(r.outcome)) || !nonNegativeInteger(r.score) || (r.score as number) > 100 ||
-        typeof r.xenoEncountered !== 'boolean' || !isoDate(r.at)) return invalid;
+        typeof r.xenoEncountered !== 'boolean' || !isoDate(r.at) ||
+        (r.queenSlain !== undefined && (r.queenSlain !== true || r.outcome !== 'reussi'))) return invalid;
     seen.add(r.eventId);
     results.push({ eventId: r.eventId, contractId: r.contractId as QueenHuntResultV163['contractId'], outcome: r.outcome as QueenHuntOutcomeV163,
-      score: r.score as number, xenoEncountered: r.xenoEncountered, at: r.at });
+      score: r.score as number, xenoEncountered: r.xenoEncountered,
+      ...(r.queenSlain ? { queenSlain: true as const } : {}), at: r.at });
   }
   const descent = value.descent === undefined ? undefined : parseQueenDescent(value.descent);
   if (descent === null || (descent?.run && activeContract)) return invalid;
@@ -172,8 +175,7 @@ export interface QueenHuntSaveEvidenceV163 {
 }
 export interface QueenHuntAccessV163 { allowed: boolean; missing: string[] }
 
-export function evaluateQueenHuntAccessV163(save: QueenHuntSaveEvidenceV163, context: ChronicleAccessContext,
-  mode: 'contract' | 'descent' = 'contract'): QueenHuntAccessV163 {
+export function evaluateQueenHuntAccessV163(save: QueenHuntSaveEvidenceV163, context: ChronicleAccessContext): QueenHuntAccessV163 {
   const missing: string[] = [];
   if (save.prologue) {
     // Campagne révisée : rang narratif Elite + vaisseau réellement disponible.
@@ -183,8 +185,6 @@ export function evaluateQueenHuntAccessV163(save: QueenHuntSaveEvidenceV163, con
     if (!['elite', 'elder'].includes(save.profile.rankId)) missing.push('Rang requis : Elite');
     if (context.personalShipAvailable !== true) missing.push('Vaisseau personnel réellement disponible');
   }
-  const support = save.missionProgress[QUEEN_HUNT_SUPPORT_MISSION_V163];
-  if (mode === 'contract' && (!support || !['available', 'completed'].includes(support.status))) missing.push('Mission support « Chaleur sous la glace » ouverte');
   return { allowed: missing.length === 0, missing };
 }
 
@@ -202,8 +202,8 @@ export function takeQueenHuntContractV163(state: QueenHuntStateV163 | null | und
   if (current.activeContract) return refuse(current, 'Un contrat de ruche est déjà en cours.');
   if (current.descent?.run) return refuse(current, 'Remonte de la Descente avant de prendre un contrat.');
   if (!isoDate(at)) return refuse(current, 'Date de prise invalide.');
-  const encounterRun = save.missionProgress[QUEEN_HUNT_SUPPORT_MISSION_V163]!.attempts;
-  return { accepted: true, changed: true, message: `${contract.label} acceptée. La prochaine sortie « Chaleur sous la glace » règle ce contrat.`,
+  const encounterRun = save.missionProgress[QUEEN_HUNT_SUPPORT_MISSION_V163]?.attempts ?? 0;
+  return { accepted: true, changed: true, message: `${contract.label} acceptée. Entre dans la ruche quand tu es prêt.`,
     state: { ...current, activeContract: { contractId: contract.id, missionId: QUEEN_HUNT_SUPPORT_MISSION_V163, encounterRun, takenAt: at } } };
 }
 
@@ -212,7 +212,7 @@ export function playQueenDescentV163(state: QueenHuntStateV163 | null | undefine
   const empty = emptyQueenHuntV163(save.createdAt);
   const current = state == null ? empty : inspectQueenHuntV163(state, save.createdAt).state;
   if (!current) return refuse(empty, 'Le registre Queen Hunt n’appartient pas à cette campagne.');
-  const access = evaluateQueenHuntAccessV163(save, context, 'descent');
+  const access = evaluateQueenHuntAccessV163(save, context);
   if (!access.allowed) return refuse(current, 'Accès à la Descente fermé.');
   if (current.activeContract) return refuse(current, 'Règle ou rends le contrat avant de descendre.');
   const update = advanceQueenDescent(current.descent ?? emptyQueenDescent(), action, revision);
@@ -226,35 +226,12 @@ export function abandonQueenHuntContractV163(state: QueenHuntStateV163): QueenHu
   return { accepted: true, changed: true, state: { ...state, activeContract: null }, message: 'Contrat rendu sans sortie : aucun résultat enregistré.' };
 }
 
-export interface QueenHuntMissionEvidenceV163 {
-  missionId: string; outcome: 'success' | 'failed' | 'abandoned' | string; score: number;
-  discoveredEnemyIds?: readonly string[]; completedAt: string;
-}
-export interface QueenHuntSessionEvidenceV163 { runId: string; missionId: string; encounterRun: number; ownerSaveCreatedAt: string }
-
-/** Règle le contrat suivi avec le résultat d'une sortie réelle de la mission support.
- * Le runId de la session est l'identifiant d'événement : un second règlement est ignoré. */
-export function settleQueenHuntMissionV163(state: QueenHuntStateV163 | null | undefined, result: QueenHuntMissionEvidenceV163,
-  session: QueenHuntSessionEvidenceV163 | null, attemptsAfter: number): QueenHuntUpdateV163 {
-  if (!state) return { accepted: true, changed: false, state: state as unknown as QueenHuntStateV163, message: 'Aucun registre Queen Hunt.' };
-  const active = state.activeContract;
-  if (!session || !safeId(session.runId)) return { accepted: true, changed: false, state, message: 'Aucune session de chasse liée.' };
-  if (state.results.some(r => r.eventId === session.runId)) return { accepted: true, changed: false, state, message: 'Résultat déjà enregistré.' };
-  if (!active || result.missionId !== active.missionId || session.missionId !== active.missionId) {
-    return { accepted: true, changed: false, state, message: 'Cette chasse ne concerne pas un contrat de ruche.' };
-  }
-  if (session.ownerSaveCreatedAt !== state.ownerCreatedAt || session.encounterRun !== active.encounterRun ||
-      attemptsAfter !== active.encounterRun + 1) return refuse(state, 'La progression ne confirme pas la sortie liée au contrat.');
-  const contract = queenHuntContractV163(active.contractId)!;
-  const score = Math.max(0, Math.min(100, Math.round(Number(result.score) || 0)));
-  const outcome: QueenHuntOutcomeV163 = result.outcome === 'success' ? (score >= contract.minimumScore ? 'reussi' : 'echoue')
-    : result.outcome === 'abandoned' ? 'replie' : 'echoue';
-  const at = isoDate(result.completedAt) ? result.completedAt : new Date().toISOString();
-  const xenoEncountered = (result.discoveredEnemyIds ?? []).some(id => (QUEEN_HUNT_SUPPORT_XENO_IDS_V163 as readonly string[]).includes(id));
-  const results = [...state.results, { eventId: session.runId, contractId: contract.id, outcome, score, xenoEncountered, at }].slice(-MAX_RESULTS_V163);
-  const label = outcome === 'reussi' ? 'réussi' : outcome === 'replie' ? 'repli' : 'échoué';
-  return { accepted: true, changed: true, state: { ...state, activeContract: null, results },
-    message: `${contract.label} : contrat ${label} (score ${score}/${contract.minimumScore}). Récompense de la bible non versée : aucune reine n’apparaît dans la mission support.` };
+/** Règle le contrat en cours une seule fois : le contrat est refermé et son eventId consommé. */
+export function recordQueenHuntResultV163(state: QueenHuntStateV163, result: QueenHuntResultV163): QueenHuntUpdateV163 {
+  if (state.results.some(r => r.eventId === result.eventId)) return { accepted: true, changed: false, state, message: 'Résultat déjà enregistré.' };
+  if (state.activeContract?.contractId !== result.contractId) return refuse(state, 'Aucun contrat de ruche ne correspond à cette sortie.');
+  const next = inspectQueenHuntV163({ ...state, activeContract: null, results: [...state.results, result].slice(-MAX_RESULTS_V163) }, state.ownerCreatedAt).state;
+  return next ? { accepted: true, changed: true, state: next, message: 'Résultat enregistré.' } : refuse(state, 'Résultat de contrat invalide.');
 }
 
 /** Événement de reine pouvant viser le jalon commun. Seule la reine ACTIVE de XP-Z12 l'écrit. */

@@ -1,5 +1,5 @@
 import type {SpaceLog} from './space';
-import {STAR_SYSTEMS,starSystem,type StarNode} from './starCatalog';
+import {RESERVE_SYSTEM,STAR_SYSTEMS,starSystem,type StarNode} from './starCatalog';
 import {starInfo,starScene} from './starflight';
 import {driveTuning} from './spaceDrive';
 import {frontierOwner,isFrontier} from './frontier';
@@ -14,7 +14,7 @@ export type StarCharts={
   departure?:{jd:number;local:boolean;reference:string};
   contract?:{system:string;station:string;object:string;sampled:boolean};
 };
-const objects=new Map(STAR_SYSTEMS.flatMap(s=>s.bodies.map(b=>[b.id,b] as const)));
+const objects=new Map([...STAR_SYSTEMS,RESERVE_SYSTEM].flatMap(s=>s.bodies.map(b=>[b.id,b] as const)));
 export const RECENT_SYSTEM_LIMIT=8, FRONTIER_LOG_LIMIT=64, SIGHT_LIMIT=256;
 export function chartObject(id:string){
   const owner=frontierOwner(id);

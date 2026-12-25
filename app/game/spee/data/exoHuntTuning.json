@@ -6,7 +6,7 @@
   },
   "hunter": {
     "health": 100, "rescueHealth": 55, "stamina": 100, "staminaPerSecond": 21,
-    "restTicks": 13, "kits": 3, "initialKits": 2, "heal": 44, "healTicks": 68,
+    "restTicks": 13, "kits": 3, "initialKits": 2, "heal": 60, "healTicks": 212,
     "dodgeCost": 26, "dodgeTicks": 14, "dodgeCooldown": 35
   },
   "mask": {
@@ -16,6 +16,12 @@
   "blade": {
     "startup": 7, "active": 5, "recovery": 15, "cost": 15,
     "damage": 32, "range": 3, "halfArcDeg": 54, "noise": 10
+  },
+  "combo": {
+    "startup": [1, 1.06, 1.65], "recovery": [1, 1.04, 1.4], "damage": [1, 1.08, 1.4], "bufferTicks": 5, "linkTicks": 16
+  },
+  "finish": {
+    "healthRatio": 0.2, "damageFactor": 4, "range": 2.2, "startup": 9, "active": 5, "recovery": 22
   },
   "heavy": {
     "startup": 17, "active": 6, "recovery": 24, "cost": 34,

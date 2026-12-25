@@ -10,7 +10,10 @@ import { Cockpit } from './Cockpit';
 import { Hangar, hangarBlocked } from './Hangar';
 import { ClanRooms } from './ClanRooms';
 import { clanBlocked, clanRoof } from './clanDeck';
-import { TrophyWall } from './TrophyWall';
+import {PieceShelf,wearTrophies} from './ExoRitesView';
+import {ExoBenchView,type BenchWork} from './ExoBenchView';
+import type {Piece} from './exoRites';
+import { wallBays, TrophyWall } from './TrophyWall';
 import { atTrophyWall, type ExoTake } from './exoTrophies';
 import {become} from './yautjaHunter';
 import { animateHunter, createShip, createHunter, FlightPose, landingConfiguration, setShipFlying, showSamples } from './models';
@@ -51,6 +54,12 @@ export class World {
   readonly still=window.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false};
   /** Register of the hunt, shown on the aft wall of the hangar. */
   takes:readonly ExoTake[]=[];
+  /** Pieces worked at the bench: on the ledges, or worn. */
+  pieces:readonly Piece[]=[];
+  private shelf?:PieceShelf;
+  /** The work under way at the bench: it takes the whole picture. */
+  bench:BenchWork|null=null;
+  private benchView?:ExoBenchView;
   get sighted(){return this.wall?.sight;}
   private lamp=new T.SpotLight(0xe4fdff,145,30,.64,.78);
   private eva=false;
@@ -151,13 +160,13 @@ export class World {
 
   private scout(s:SpeeState,moving:boolean) {
     const actor=this.eva?(this.suited??=createHunter(true)):(this.hunter??=createHunter(false,this.hunterId));
-    if(!this.eva)become(actor,this.hunterId);
+    if(!this.eva){become(actor,this.hunterId);wearTrophies(actor,this.pieces.filter(p=>p.worn));}
     if (!actor.parent) this.scene.add(actor);
     if(this.eva) showSamples(actor,s.samples);
     actor.visible=true;
     actor.position.copy(s.player);
     actor.rotation.y=-s.yaw;
-    animateHunter(actor,s.time,moving,s.cloak);
+    animateHunter(actor,s.time,moving,s.cloak,4.4);
     return actor;
   }
 
@@ -452,6 +461,9 @@ export class World {
 
   private draw(s:SpeeState,atlas:boolean,dt:number,moving:boolean) {
     if(!this.fit(dt))return;
+    const {bench}=this;
+    if(this.benchView&&(this.benchView.work.piece.id!==bench?.piece.id||this.benchView.work.step!==bench.step)){this.benchView.dispose();this.benchView=undefined;}
+    if(bench){const v=this.benchView??=new ExoBenchView(bench,this.hunterId);v.update(bench,Math.min(.05,dt),this.still.matches);v.render(this.renderer);return;}
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
     const launching=s.phase==='launch';
     const docking=s.phase==='docking';
@@ -518,6 +530,7 @@ export class World {
         // Cockpit.update interpole de l'allée à l'œil de cette coque.
       } else this.walk(s,moving,true);
       if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms());
+      if(this.pieces.length||this.shelf){(this.shelf??=new PieceShelf(this.room!.root,wallBays)).update(this.pieces);}
       if(this.takes.length||this.wall){
         this.wall??=new TrophyWall(this.room!.root);
         this.wall.update(this.takes,s.time,cam,s.phase==='hangar'&&atTrophyWall(s.player),this.still.matches);
@@ -525,7 +538,7 @@ export class World {
     } else {
       this.prepare(s);
       if(!high){
-        this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.room=undefined;
+        this.wall?.dispose();this.wall=undefined;this.shelf?.dispose();this.shelf=undefined;this.room?.dispose();this.room=undefined;
         if(mapped){
           this.relief??=new RemoteTerrain();
           this.relief.foreground(this.scene,s,this.ground!,new T.Vector3().copy(surfaceSun(site,jd)));
@@ -614,7 +627,7 @@ export class World {
   dispose() {
     this.orbit.dispose();this.other.dispose();this.lamp.dispose();
     this.instruments?.dispose();
-    this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();this.relief?.dispose();
+    this.benchView?.dispose();this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();this.relief?.dispose();
     this.scene.traverse(obj=>{
       if(obj instanceof T.Mesh) {
         obj.geometry.dispose();

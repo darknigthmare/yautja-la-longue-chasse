@@ -64,7 +64,7 @@ const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 const difficulty = (value: unknown): value is DifficultyId => typeof value === "string" && Object.hasOwn(DIFFICULTY_BY_ID, value);
 const system = (value: unknown): value is string => typeof value === "string" && GALAXY_SYSTEM_REGISTRY.some(entry => entry.id === value);
 const outcome = (value: unknown): value is EnforcerPursuitOutcomeV5 => value === "escaped" || value === "captured" || value === "surrendered";
-const closed = (save: SaveGame) => !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.lifePathsV1?.retirement;
+const closed = (save: SaveGame) => !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.exileFinaleV1?.lastHunt || !!save.lifePathsV1?.retirement;
 
 export const enforcerAppearanceV5 = (): HunterAppearance => ({ presetId: "custom", bodyMorphId: "classic", skinId: "copper-mottle",
   headStyleId: "legacy-clan", biomaskId: "clan-cuivre-remparts", dreadStyleId: "ringed", dreadTintId: "obsidian",

@@ -41,7 +41,7 @@ Les cinq personnes des camps (Varekh, Tarno, Ysra, Drenn, Oumak) sont des créat
 
 ## Animation
 
-- Tresses, pagne et cape suivent le mouvement avec retard ; les mandibules claquent et s'ouvrent au cri.
+- Tresses simulées une à une (voir `SPEE_PREDLOCKS_20261223.md`) ; pagne et cape suivent le mouvement avec retard ; les mandibules claquent et s'ouvrent au cri.
 - Le masque quitte le visage dans la main du chasseur et reste pendu à la hanche droite. Il revient par le même chemin.
 - Les mains se ferment sur l'arme tenue, et s'ouvrent quand elles sont vides.
 

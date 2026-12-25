@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {aired} from './yautjaVeil';
 import tuning from './data/exoSky.json';
 import {AIR_GLSL,CLOUD_GLSL,CLOUD_PERIOD,daylight,duskExtinction,exoAir,skyFill,type Rgb} from './exoSky';
 import type {ExoWeather} from './exoWeather';
@@ -111,7 +112,6 @@ export class ExoAtmosphere{
   private readonly drift=new T.Vector3();
   private started=false;
   private readonly seen=new WeakSet<T.Mesh>();
-  private readonly known=new WeakSet<T.Material>();
   private readonly size=new T.Vector2();
   private readonly cloudPass:T.ShaderMaterial;
   private readonly skyPass:T.ShaderMaterial;
@@ -322,7 +322,7 @@ export class ExoAtmosphere{
     root.traverse(node=>{
       if(!(node instanceof T.Mesh))return;
       if(first&&!this.seen.has(node)){this.seen.add(node);first(node);}
-      for(const m of [node.material].flat() as T.Material[])if(!this.known.has(m)){this.known.add(m);this.patch(m);}
+      for(const m of [node.material].flat() as T.Material[])if(!aired.has(m)){aired.add(m);this.patch(m);}
     });
   }
   private patch(m:T.Material){

@@ -3,12 +3,12 @@ import * as T from 'three';
 /** Clay for living things and cast metal: smooth volumes that melt into each other, then one skin over all of them.
  * Every volume may belong to a bone and carry a tag that says what it is made of. Metres. */
 export type XYZ = readonly [x: number, y: number, z: number];
-type Common = {/** How far it melts into what is already there. */ k?: number; /** Carves instead of adding. */ cut?: boolean; bone?: number; tag?: number};
+type Common = {/** How far it melts into what is already there. */ k?: number; /** Carves instead of adding. */ cut?: boolean; bone?: number; tag?: number; /** The tag stops at the lip of the cut. */ sharp?: boolean};
 export type Volume = Common & (
   | {/** Ellipsoid. */ at: XYZ; r: XYZ; turn?: XYZ}
   | {/** Tapered rod. */ from: XYZ; to: XYZ; r0: number; r1: number; /** Squashed across x or z. */ flat?: XYZ}
   | {/** Block with round edges. */ box: XYZ; half: XYZ; round: number; turn?: XYZ});
-type Ready = {kind: 0 | 1 | 2; inv: Float64Array; u: number; v: number; w: number; r1: number; len: number; k: number; cut: boolean; bone: number; tag: number; reach: number; cx: number; cy: number; cz: number};
+type Ready = {kind: 0 | 1 | 2; inv: Float64Array; u: number; v: number; w: number; r1: number; len: number; k: number; cut: boolean; sharp: boolean; bone: number; tag: number; reach: number; cx: number; cy: number; cz: number};
 
 const BIG = 1e3;
 /** The same volume on the other side of the body. */
@@ -40,7 +40,7 @@ export class Sculpture {
       } else { kind = 2; m.compose(new T.Vector3(...v.box), turn(v.turn), new T.Vector3(1, 1, 1)); r = v.half; r1 = v.round; reach = Math.hypot(...r) + v.round; }
       if (frame) m.premultiply(frame);
       const c = new T.Vector3().setFromMatrixPosition(m), e = m.clone().invert().elements;
-      this.parts.push({kind, inv: Float64Array.from([e[0], e[4], e[8], e[12], e[1], e[5], e[9], e[13], e[2], e[6], e[10], e[14]]), u: r[0], v: r[1], w: r[2], r1, len, k: v.k ?? .02, cut: !!v.cut, bone: bone ?? v.bone ?? 0, tag: v.tag ?? 0, reach, cx: c.x, cy: c.y, cz: c.z});
+      this.parts.push({kind, inv: Float64Array.from([e[0], e[4], e[8], e[12], e[1], e[5], e[9], e[13], e[2], e[6], e[10], e[14]]), u: r[0], v: r[1], w: r[2], r1, len, k: v.k ?? .02, cut: !!v.cut, sharp: !!v.sharp, bone: bone ?? v.bone ?? 0, tag: v.tag ?? 0, reach, cx: c.x, cy: c.y, cz: c.z});
     }
     return this;
   }
@@ -72,7 +72,7 @@ export class Sculpture {
     this.near.fill(BIG); let best = BIG; this.tag = 0;
     for (const p of this.parts) {
       const e = this.one(p, x, y, z);
-      if (p.cut) { if (Math.abs(e) < .004 && p.tag) { this.tag = p.tag; best = -BIG; } continue; }
+      if (p.cut) { if (Math.abs(e) < .004 && (!p.sharp || e < .0012) && p.tag) { this.tag = p.tag; best = -BIG; } continue; }
       if (e < this.near[p.bone]) this.near[p.bone] = e;
       if (e < best) { best = e; this.tag = p.tag; }
     }
@@ -86,6 +86,19 @@ export class Sculpture {
   }
   normal(x: number, y: number, z: number, out = new T.Vector3()) {
     const e = .003; return out.set(this.distance(x + e, y, z) - this.distance(x - e, y, z), this.distance(x, y + e, z) - this.distance(x, y - e, z), this.distance(x, y, z + e) - this.distance(x, y, z - e)).normalize();
+  }
+
+  /** How much of the sky each vertex sees, 255 in the open: the folds of a body hold their own shade. */
+  hollows(g: T.BufferGeometry, reach = .11) {
+    const p = g.getAttribute('position'), n = g.getAttribute('normal'), out = new Uint8Array(p.count), {live} = this; let cx = NaN, cy = NaN, cz = NaN;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = n.getX(i), b = n.getY(i), c = n.getZ(i); let shut = 0, share = .5;
+      // Neighbours in the list are neighbours on the skin: the volumes around are sought once for all of them.
+      if (!((x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2 < .0036)) { cx = x; cy = y; cz = z; this.live = this.parts.filter(q => Math.hypot(x - q.cx, y - q.cy, z - q.cz) - q.reach < reach * 2 + .07 + q.k); }
+      for (let t = reach / 9; t <= reach; t *= 2.1, share *= .72) shut += share * Math.max(0, t - this.distance(x + a * t, y + b * t, z + c * t)) / t;
+      out[i] = 255 * Math.max(.12, 1 - shut * .82);
+    }
+    this.live = live; return out;
   }
 
   /** The skin itself, by surface nets: only the cells the skin crosses are ever visited. */
@@ -130,4 +143,22 @@ export class Sculpture {
     g.setAttribute('position', new T.Float32BufferAttribute(at, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); g.setIndex(index);
     return g;
   }
+}
+
+const plain = new WeakMap<T.BufferGeometry, Map<number, T.BufferGeometry>>();
+/** The same shape with fewer triangles: vertices that share a cell of `cell` metres, face the same way and are made of the same thing are drawn as one.
+ * Only the list of triangles is new; positions, colours and joints stay those of the fine shape. */
+export function coarser(g: T.BufferGeometry, cell: number) {
+  let known = plain.get(g); if (!known) { known = new Map(); plain.set(g, known); const all = known; g.addEventListener('dispose', () => { all.forEach(c => c.dispose()); plain.delete(g); }); }
+  const before = known.get(cell); if (before) return before;
+  const p = g.getAttribute('position'), n = g.getAttribute('normal'), joint = g.getAttribute('skinIndex'), coat = g.getAttribute('coat'), first = new Map<string, number>(), one = new Uint32Array(p.count);
+  for (let i = 0; i < p.count; i++) {
+    const x = n.getX(i), y = n.getY(i), z = n.getZ(i), ax = Math.abs(x), ay = Math.abs(y), az = Math.abs(z), side = ax > ay && ax > az ? x > 0 ? 0 : 1 : ay > az ? y > 0 ? 2 : 3 : z > 0 ? 4 : 5;
+    const key = Math.floor(p.getX(i) / cell) + ',' + Math.floor(p.getY(i) / cell) + ',' + Math.floor(p.getZ(i) / cell) + ',' + side + ',' + (joint ? joint.getX(i) : 0) + ',' + (coat ? Math.round(coat.getY(i) * 5) : 0), at = first.get(key);
+    if (at === undefined) first.set(key, i); one[i] = at ?? i;
+  }
+  const count = g.index?.count ?? p.count, list: number[] = [];
+  for (let i = 0; i < count; i += 3) { const [a, b, c] = [0, 1, 2].map(k => one[g.index ? g.index.getX(i + k) : i + k]); if (a !== b && b !== c && a !== c) list.push(a, b, c); }
+  const out = new T.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a);
+  out.setIndex(list); out.boundingSphere = g.boundingSphere; out.boundingBox = g.boundingBox; known.set(cell, out); return out;
 }

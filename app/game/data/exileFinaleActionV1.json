@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "note": "Duels des fins Bad Blood (bible : BB-E1, BB-E2). Proposé, non fixé par la bible : la mission support volcano-bad-blood (duel contre un Yautja, compte à rebours à trois consoles), le plan des lieux, les vagues et toutes les valeurs. Aucune récompense.",
+  "hostMissionId": "volcano-bad-blood",
+  "encounterRun": 2,
+  "deathHonourEventId": "hunt-failed",
+  "controlActionIds": ["hunt.moveLeft", "hunt.moveRight", "hunt.jump", "hunt.melee", "hunt.weaponPrimary", "hunt.toggleCloak", "hunt.scan", "hunt.interact"],
+  "duels": {
+    "chef": {
+      "boss": { "name": "Le chef des exilés", "title": "Banni pour ses armes interdites", "maxHealth": 900, "moveSpeed": 180, "color": "#c98a7c",
+        "attacks": { "pariah-disc": "Disque interdit", "pariah-plasma": "Canon dorsal", "pariah-combistick": "Lames de l’exilé", "pariah-purge": "Décharge du portail" } },
+      "look": { "presetId": "custom", "bodyMorphId": "classic", "skinId": "copper-mottle", "headStyleId": "legacy-clan", "biomaskId": null, "dreadStyleId": "ringed",
+        "dreadTintId": "obsidian", "armorStyleId": "city", "armorTintId": "gunmetal", "trophyAdornmentId": "none", "laserColorId": "amber",
+        "userVariant": { "variantId": "observations-spiked-tail", "partOverrides": {} } },
+      "weapons": ["wristblades", "combistick"],
+      "portrait": "/assets/user-variants/observations-spiked-tail/equipped-source.png",
+      "text": {
+        "title": "Le prix du prototype", "subtitle": "Duel contre le chef des exilés", "location": "À bord du prototype",
+        "briefing": "Le portail est chargé pour un seul départ. Le chef et le bricoleur t’ont laissé ouvrir la route, puis ils ont verrouillé la coque derrière toi. Le maître d’armes a entaillé trois montants sur ton passage. Lis-les, reprends les trois clés d’arrimage, puis va chercher le chef.",
+        "stakes": "Une défaite est inscrite ; tu pourras revenir. En Hardcore, elle est définitive.",
+        "terminalStakes": "Partie Hardcore : si le chef te tue, cette chronique est close.",
+        "success": "Le chef est tombé et le portail est coupé. La coque répond à ta main.",
+        "failureHint": "Prends les guetteurs un par un, garde ton énergie pour le début du duel, puis finis aux lames.",
+        "start": "Monter à bord"
+      },
+      "objectives": {
+        "scan": { "label": "Lire les entailles du maître d’armes", "description": "Relève au biomask les trois entailles laissées sur les montants." },
+        "recover": { "label": "Reprendre les clés d’arrimage", "description": "Arrache les trois clés qui verrouillent la coque." },
+        "boss": { "label": "Abattre le chef des exilés", "description": "Il tire du dos, puis finit de près. À bout de forces, il met le portail en surcharge." },
+        "extract": { "label": "Tenir le poste de pilotage", "description": "Coupe les trois consoles du portail, puis rejoins les commandes." }
+      },
+      "debrief": {
+        "victoire": { "title": "La coque est à toi", "body": "Le chef gît devant les commandes. Le bricoleur a jeté son arme. Le maître d’armes ramasse la sienne et attend ta parole." },
+        "defaite": { "title": "Laissé pour mort", "body": "Le maître d’armes t’a traîné hors du sas avant que la coque ne se referme." },
+        "quitte": { "title": "Tu as quitté la coque", "body": "Rien n’est inscrit. Le chef attend toujours." }
+      },
+      "levelText": { "revealAnnouncement": "Le chef éclaire le couloir : ta signature est révélée.", "purgeTitle": "Couper le portail", "energyLockAnnouncement": "Le portail se décharge : armes à énergie coupées.", "purgeStoppedAnnouncement": "Le portail est coupé. La coque tient.",
+        "purgeAnnouncement": "PORTAIL EN SURCHARGE : coupe les trois consoles avec [E] avant qu’il n’emporte la coque.",
+        "finalDeathNotice": "Le chef des exilés t’a tué. En Hardcore, cette mort est définitive : la chronique se ferme après ton rapport." },
+      "phases": {
+        "pariah-stalk": { "label": "Le couloir des exilés", "behavior": "Le chef tire du dos et lance son disque depuis les passerelles.", "hazard": "Son canon perce ton camouflage." },
+        "pariah-duel": { "label": "Duel du poste", "behavior": "Une décharge du portail coupe les armes à énergie. Il finit aux lames.", "hazard": "Ses lames sont plus rapides que son canon." },
+        "pariah-self-destruct": { "label": "Surcharge du portail", "behavior": "Il met le portail en surcharge : trois consoles à couper en 45 secondes.", "hazard": "Si le portail cède, il emporte la coque et ceux qui s’y trouvent." } },
+      "palette": { "sky": "#0d1110", "haze": "#2b332c", "ground": "#1a1f1b", "platform": "#5a6048", "accent": "#e08a3c", "danger": "#ff5a3c" },
+      "backdrop": { "variant": "ship-hull", "palette": { "bulkhead": "#161c18", "rib": "#3d4535", "conduit": "#6d6a48", "emergency": "#e08a3c" } },
+      "conclusion": "commandes",
+      "material": "metal",
+      "waves": [
+        { "id": "exile-guetteurs", "trigger": "start", "objectiveKind": null, "archetype": "bad-blood-initiate", "count": 1, "health": 130, "damage": 16, "moveSpeed": 150, "threatLevel": 2, "spawnDelaySeconds": 2 },
+        { "id": "exile-second-guetteur", "trigger": "objective", "objectiveKind": "scan", "archetype": "bad-blood-initiate", "count": 1, "health": 240, "damage": 20, "moveSpeed": 160, "threatLevel": 3, "spawnDelaySeconds": 1.5 }
+      ],
+      "world": { "width": 4300, "extractionX": 4090, "arena": { "x": 2500, "width": 1240 },
+        "ledges": [[420, 500, 260], [900, 500, 280], [1240, 400, 320], [1760, 500, 280], [2640, 512, 280], [3280, 512, 280], [2990, 404, 260], [3850, 500, 200]],
+        "covers": [640, 1160, 1620, 2160, 3600], "ascents": [[1206, 400]], "traps": [760, 2060, 2760] }
+    },
+    "traque": {
+      "boss": { "name": "Le chef des Enforcers", "title": "Gardien de la loi, lance double en main", "maxHealth": 1050, "moveSpeed": 184, "color": "#b9c4c8",
+        "attacks": { "pariah-disc": "Disque de sentence", "pariah-plasma": "Canon d’épaule", "pariah-combistick": "Lance double", "pariah-purge": "Charge du bracelet" } },
+      "look": { "presetId": "custom", "bodyMorphId": "classic", "skinId": "copper-mottle", "headStyleId": "legacy-clan", "biomaskId": "enforcer", "dreadStyleId": "ringed",
+        "dreadTintId": "obsidian", "armorStyleId": "city", "armorTintId": "gunmetal", "trophyAdornmentId": "none", "laserColorId": "crimson",
+        "producedArsenalSelections": { "combistick": "city-combistick" },
+        "piecesV146": {
+          "chest": { "primary": "#8f9698", "secondary": "#4a4f52", "accent": "#d5d9d8", "light": null },
+          "shoulder": { "primary": "#8f9698", "secondary": "#4a4f52", "accent": "#d5d9d8", "light": null },
+          "belt": { "primary": "#8f9698", "secondary": "#4a4f52", "accent": "#d5d9d8", "light": null },
+          "thigh": { "primary": "#8f9698", "secondary": "#4a4f52", "accent": "#d5d9d8", "light": null },
+          "knee": { "primary": "#8f9698", "secondary": "#4a4f52", "accent": "#d5d9d8", "light": null },
+          "shin": { "primary": "#8f9698", "secondary": "#4a4f52", "accent": "#d5d9d8", "light": null },
+          "shin-far": { "primary": "#8f9698", "secondary": "#4a4f52", "accent": "#d5d9d8", "light": null },
+          "bracer": { "primary": "#8f9698", "secondary": "#4a4f52", "accent": "#d5d9d8", "light": null },
+          "weapons": { "primary": "#8f9698", "secondary": "#4a4f52", "accent": "#d5d9d8", "light": null }
+        } },
+      "weapons": ["combistick", "wristblades"],
+      "portrait": "/game/production/enforcers-v611/super-predators/enforcers-comics-04.png",
+      "text": {
+        "title": "La dernière traque", "subtitle": "Duel contre le chef des Enforcers", "location": "Le plateau des piliers",
+        "briefing": "Il a suivi ta coque jusqu’ici sans masquer la sienne. Il a gravé trois faits sur les piliers et tendu un champ de capture entre toi et le ciel. Lis ce qu’il te reproche, romps les trois ancres du champ, puis réponds-lui.",
+        "stakes": "Si tu tombes ici, ta chronique est close, dans tous les modes. Aucun trophée ne sera pris, ton masque sera brisé, le Mausolée ne gardera rien.",
+        "terminalStakes": "",
+        "success": "Il ne se relèvera pas. Le champ est mort et le ciel est ouvert.",
+        "failureHint": "Sa lance porte loin : laisse-la passer, puis entre dans sa garde.",
+        "start": "Répondre à son défi"
+      },
+      "objectives": {
+        "scan": { "label": "Lire les trois faits gravés", "description": "Relève au biomask ce que le chef des Enforcers a gravé contre toi." },
+        "recover": { "label": "Rompre les ancres du champ", "description": "Arrache les trois ancres qui retiennent ta coque au sol." },
+        "boss": { "label": "Affronter le chef des Enforcers", "description": "Disque et canon d’abord, puis la lance. À bout de forces, il arme son bracelet." },
+        "extract": { "label": "Rejoindre ta coque", "description": "Coupe les trois relais du bracelet, puis quitte le plateau." }
+      },
+      "debrief": {
+        "victoire": { "title": "Il ne se relève pas", "body": "Tu lui laisses son masque et sa lance. Ceux qui viendront le chercher sauront qui était là." },
+        "defaite": { "title": "Personne ne te réclame", "body": "Il brise ton masque du talon de sa lance et repart sans rien prendre. Le Black Warrior ne vient pas." },
+        "quitte": { "title": "Tu as rompu le contact", "body": "Rien n’est inscrit. Il reprendra ta piste." }
+      },
+      "levelText": { "revealAnnouncement": "Le chef des Enforcers a retrouvé ta signature.", "purgeTitle": "Couper le bracelet", "energyLockAnnouncement": "Son impulsion coupe les armes à énergie.", "purgeStoppedAnnouncement": "Le bracelet est muet.",
+        "purgeAnnouncement": "SON BRACELET COMPTE : coupe les trois relais avec [E] avant l’explosion.",
+        "finalDeathNotice": "La dernière traque s’achève ici. Ton masque est brisé et rien ne rejoint le Mausolée. Cette mort est définitive." },
+      "phases": {
+        "pariah-stalk": { "label": "La traque", "behavior": "Il alterne camouflage, disque et canon d’épaule entre les piliers.", "hazard": "Il relit ta trace à chaque arrêt." },
+        "pariah-duel": { "label": "Duel des piliers", "behavior": "Une impulsion coupe les armes à énergie. Il combat à la lance double.", "hazard": "Sa lance touche avant tes lames." },
+        "pariah-self-destruct": { "label": "Le bracelet", "behavior": "Il arme son bracelet : trois relais à couper en 45 secondes.", "hazard": "L’explosion ne laisse rien du plateau." } },
+      "palette": { "sky": "#252a31", "haze": "#4d555c", "ground": "#34363a", "platform": "#6a6b69", "accent": "#b9c4c8", "danger": "#e0483a" },
+      "backdrop": { "variant": "pillar-forest", "palette": { "sky": "#252a31", "far": "#3c434a", "near": "#4a4b4b", "accent": "#b9c4c8" } },
+      "conclusion": "vaisseau",
+      "material": "stone",
+      "materials": { "ledge": "wet-rock", "cover": "wet-rock", "ground": "wet-rock" },
+      "waves": [],
+      "world": { "width": 4100, "extractionX": 3890, "arena": { "x": 2380, "width": 1200 },
+        "ledges": [[380, 500, 300], [860, 420, 260], [1340, 500, 320], [1840, 400, 280], [2500, 512, 300], [3120, 512, 300], [2830, 404, 240], [3680, 500, 200]],
+        "covers": [720, 1240, 2160, 3440], "ascents": [[826, 420], [1806, 400]], "traps": [560, 1700, 2600] }
+    }
+  }
+}

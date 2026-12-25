@@ -222,7 +222,7 @@ export function inspectApprenticeMentorshipV2(raw: unknown, ownerCreatedAt: stri
     records, active: raw.active ? JSON.parse(JSON.stringify(raw.active)) as ApprenticeLessonV2 : null, lastCommand: { ...raw.lastCommand } } };
 }
 
-function closed(save: SaveGame) { return !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.lifePathsV1?.retirement; }
+function closed(save: SaveGame) { return !!save.hardcoreV155?.death || !!save.blackGodV162?.sacrifice || !!save.exileFinaleV1?.lastHunt || !!save.lifePathsV1?.retirement; }
 function teachingReasons(save: SaveGame) {
   const reasons: string[] = [], standing = getHunterSocialStandingV1(save), rank = save.prologue ? getChronicleRank(save.prologue.chronicle) : save.profile.rankId;
   if (closed(save)) reasons.push('Cette vie de chasseur est close ; les apprentissages restent consultables.');

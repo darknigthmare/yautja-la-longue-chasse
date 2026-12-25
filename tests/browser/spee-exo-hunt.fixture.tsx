@@ -3,6 +3,7 @@
 import {createRoot} from 'react-dom/client';
 import SpeeMode from '../../app/game/spee/SpeeMode';
 import {createSpeeStore} from '../../app/game/spee/storage';
+import {ExoHabitat} from '../../app/game/spee/ExoHabitat';
 import {createSpeeState,isSpeeState,missionJD} from '../../app/game/spee/simulation';
 import {MONACO} from '../../app/game/spee/geo';
 import {newSpace,separate} from '../../app/game/spee/space';
@@ -40,8 +41,23 @@ import {RIVAL_KEY,newRivals,remember} from '../../app/game/spee/exoRivals';
 import {newExoHuntState,encodeExoHuntState,EXO_HUNT_KEY} from '../../app/game/spee/exoHuntState';
 import {exoHonorValue,exoResidentId,type ExoTake} from '../../app/game/spee/exoTrophies';
 import {exoSpecies} from '../../app/game/spee/exoBestiary';
+import {sees} from '../../app/game/spee/reservePrey';
+import {newRitesRegister,RITES_KEY,validRites,type Part,type Piece} from '../../app/game/spee/exoRites';
+import {ExoReserveSession} from '../../app/game/spee/exoReserveSession';
+import {flat} from '../../app/game/spee/exoArena';
+import {ExoArenaSession} from '../../app/game/spee/exoArenaSession';
+import {RESERVE_ID,countryOf} from '../../app/game/spee/exoReserve';
 import type {Habitat,Resident} from '../../app/game/spee/biosphere';
 
+/** The open hunt of a reserve, with the ground under it, so that a recipe can stand where a walk of ten minutes leads. */
+const reserveStep=ExoReserveSession.prototype.step;
+ExoReserveSession.prototype.step=function(log,...rest){Object.assign(window,{speeReserve:{session:this,log,
+  /** Face them from this far, wherever the ground lets both see. */
+  meet:(i:number,far:number,side:number)=>{const h=this.hunt!,k=countryOf(log.exo!.body)!,p=h.prey[i],r=(window as unknown as {speeReserve:{stand:(x:number,z:number,look:[number,number])=>void}}).speeReserve;
+    for(let n=0;n<24;n++){const a=n*Math.PI/12,x=p.x+Math.sin(a)*far,z=p.z-Math.cos(a)*far;if(n<23&&(!sees(k,p,{x,z})||k.top(x,z)>.2||Math.abs(k.floor(x,z)-k.floor(p.x,p.z))>far*.16))continue;Object.assign(p,{heading:a,mode:'hold',leg:[],salvo:0,since:h.tick,until:h.tick+4000});r.stand(x,z,[p.x+Math.cos(a)*side,p.z+Math.sin(a)*side]);return;}},
+  stand:(x:number,z:number,look:[number,number])=>{const e=log.exo!,k=countryOf(e.body)!,p=k.point(x,z);Object.assign(e,p,{heading:Math.atan2(look[0]-x,z-look[1]),pitch:0});e.floor=makeTerrain(starSystem(RESERVE_ID)!.bodies.find(b=>b.id===e.body)!,undefined,RESERVE_ID).footing(p);}}});return reserveStep.call(this,log,...rest);};
+const arenaStep=ExoArenaSession.prototype.step;
+ExoArenaSession.prototype.step=function(log,...rest){Object.assign(window,{speeArena:this,speeFoe:()=>flat(countryOf(log.exo!.body)!,this.bout!.foes[0].at)});return arenaStep.call(this,log,...rest);};
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};
 /** A place and an hour with this sky: found among the real systems, never forced on the view. */
 type Sky={/** This very world. */world?:string;/** Its own storm blows, comes within the minute, or is far. */storm?:'here'|'soon'|'fair';/** A banished hunter of this rank walks here, whatever the biome. */exile?:number;biome:string;sun:number;cover?:number;fall?:number;west?:boolean;settled?:boolean;titan?:string;/** War horses graze here. */steed?:boolean;/** One of the signatures of exoIdentity. */own?:string};
@@ -393,6 +409,16 @@ async function aboard({x,z,yaw}:{x:number;z:number;yaw:number}){
   if(!isSpeeState(s))throw Error('Place refusée à bord');
   await createSpeeStore().save(s);
 }
-Object.assign(globalThis,{speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
+/** The limbs the view finds, for a recipe that must walk to a tree. */
+const crowns=ExoHabitat.prototype.limbs;
+ExoHabitat.prototype.limbs=function(...a){return (globalThis as {speeLimbs?:unknown}).speeLimbs=crowns.apply(this,a);};
+/** Pieces already taken: two worn, one still raw, the others on their shelf. */
+function pieces(){
+  const w={system:STAR_SYSTEMS[1].id,body:starSystem(STAR_SYSTEMS[1].id)!.bodies.find(b=>b.kind==='planet')!.id},register=newRitesRegister();
+  const rows:[Part,Piece['state'],boolean][]=[['tooth','raw',false],['spine','ready',true],['tooth','ready',true],['horn','ready',false],['claw','ready',false],['bone','ready',false],['hide','ready',false],['tooth','ready',false]];
+  register.pieces=rows.map(([part,state,worn],i)=>({...w,id:'corps-'+i+'/'+part,part,niche:i%3===1?'alpha':'stalker',jd,quality:'blooded',state,worn,studied:false}));
+  if(!validRites(register))throw Error('Registre des rites refusé');localStorage.setItem(RITES_KEY,JSON.stringify(register));
+}
+Object.assign(globalThis,{speePieces:pieces,speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});

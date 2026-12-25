@@ -85,7 +85,7 @@ export function inspectApprenticeTrialRecordV5(raw: unknown, id: string, owner: 
   return accepted;
 }
 function officialReason(save: SaveGame): string | null {
-  if (save.lifePathsV1?.retirement || save.hardcoreV155?.death || save.blackGodV162?.sacrifice) return 'Cette vie de mentor est close ; la mémoire reste conservée.';
+  if (save.lifePathsV1?.retirement || save.hardcoreV155?.death || save.blackGodV162?.sacrifice || save.exileFinaleV1?.lastHunt) return 'Cette vie de mentor est close ; la mémoire reste conservée.';
   const rank = save.prologue ? getChronicleRank(save.prologue.chronicle) : save.profile.rankId;
   if (!chronicleRankAtLeast(rank, 'blooded')) return 'Le mentor doit avoir fait reconnaître son propre rite Blooded.';
   const standing = getHunterSocialStandingV1(save);

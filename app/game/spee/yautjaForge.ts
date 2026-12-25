@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {Sculpture, type Volume, type XYZ} from './sculpt';
-import {sheen} from './yautjaBody';
+import {MATTER_GLSL, matterShade, matterTexture, sheen} from './matter';
 
 /** Where armour, straps and trophies are made: every plate is beaten over the muscle it covers.
  * One mesh per joint comes out, whatever it is made of. */
@@ -21,7 +21,7 @@ export class Forge {
     g.deleteAttribute('uv');
     const p = g.getAttribute('position'), c = new Float32Array(p.count * 3), coat = new Float32Array(p.count * 2), tint = new T.Color(color), k = new T.Color(), v = V(0, 0, 0);
     for (let i = 0; i < p.count; i++) { k.copy(tint).multiplyScalar(shade ? shade(v.fromBufferAttribute(p, i), i) : 1).toArray(c, i * 3); coat[i * 2] = rough; coat[i * 2 + 1] = metal; }
-    g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setAttribute('coat', new T.BufferAttribute(coat, 2));
+    g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setAttribute('coat', new T.BufferAttribute(coat, 2)); g.setAttribute('shade', new T.BufferAttribute(new Uint8Array(p.count).fill(255), 1, true));
     (this.pieces.get(joint) ?? this.pieces.set(joint, []).get(joint)!).push(g); return this;
   }
   /** A point over the skin: height along the limb, angle from the front towards the right, then how far off. */
@@ -85,7 +85,7 @@ export class Forge {
       const e = .009, curve = clay.distance(x + n.getX(i) * e, y + n.getY(i) * e, z + n.getZ(i) * e) - e, wide = (clay.distance(x + e, y, z) + clay.distance(x - e, y, z) + clay.distance(x, y + e, z) + clay.distance(x, y - e, z) + clay.distance(x, y, z + e) + clay.distance(x, y, z - e)) / 6;
       k.set(s[0]).multiplyScalar(T.MathUtils.clamp(.92 + 260 * wide * .35 + Math.min(0, curve) * 90, .3, 1.55)).toArray(c, i * 3); coat[i * 2] = s[1]; coat[i * 2 + 1] = s[2];
     }
-    g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setAttribute('coat', new T.BufferAttribute(coat, 2)); if (place) g.applyMatrix4(place);
+    g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setAttribute('coat', new T.BufferAttribute(coat, 2)); g.setAttribute('shade', new T.BufferAttribute(clay.hollows(g, .06), 1, true)); if (place) g.applyMatrix4(place);
     (this.pieces.get(joint) ?? this.pieces.set(joint, []).get(joint)!).push(g); return this;
   }
   build() { const out = new Map<Joint, T.BufferGeometry>(); for (const [j, list] of this.pieces) { out.set(j, mergeGeometries(list)!); for (const g of list) g.dispose(); } return out; }
@@ -95,22 +95,29 @@ export class Forge {
 export function gearMaterial() {
   const m = new T.MeshStandardMaterial({vertexColors: true, side: T.DoubleSide});
   m.onBeforeCompile = shader => {
-    shader.vertexShader = 'attribute vec2 coat;varying vec2 gCoat;varying vec3 gPos;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ngCoat=coat;gPos=position;');
-    shader.fragmentShader = `varying vec2 gCoat;varying vec3 gPos;float gWear,gHigh;
+    shader.uniforms.mMap = {value: matterTexture()};
+    shader.vertexShader = 'attribute vec2 coat;attribute float shade;varying vec2 gCoat;varying vec3 gPos,gNor;varying float gShade;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ngCoat=coat;gPos=position;gNor=normal;gShade=shade;');
+    shader.fragmentShader = `varying vec2 gCoat;varying vec3 gPos,gNor;varying float gShade;float gHigh=0.,gCave,gPolish;${MATTER_GLSL}
       float gHash(vec3 p){p=fract(p*.3183+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
       vec2 gCells(vec3 p){vec3 i=floor(p),f=fract(p);float a=9.,b=9.;for(int z=-1;z<=1;z++)for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec3 g=vec3(x,y,z),q=i+g,r=g+vec3(gHash(q),gHash(q+37.),gHash(q+71.))*.8+.1-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return vec2(sqrt(a),sqrt(b));}
       float gNoise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(gHash(i),gHash(i+vec3(1,0,0)),f.x),mix(gHash(i+vec3(0,1,0)),gHash(i+vec3(1,1,0)),f.x),f.y),mix(mix(gHash(i+vec3(0,0,1)),gHash(i+vec3(1,0,1)),f.x),mix(gHash(i+vec3(0,1,1)),gHash(i+vec3(1,1,1)),f.x),f.y),f.z);}\n` + shader.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
-        {float wide=length(fwidth(gPos)),fine=1.-smoothstep(.001,.004,wide);float a=gNoise(gPos*26.),b=mix(.5,gNoise(gPos*190.),fine),c=gNoise(gPos*vec3(420.,60.,420.));
-        gWear=a*.6+b*.4;
+        {// Metal, bone or leather: how much it shines and how rough it is say which.
+        float metal=smoothstep(.12,.3,gCoat.y),dull=fract(gCoat.x),pale=dot(diffuseColor.rgb,vec3(.33)),skel=(1.-metal)*smoothstep(.16,.3,pale)*step(diffuseColor.b*1.05,diffuseColor.r)*step(diffuseColor.r,diffuseColor.b*2.6),lay=metal>.5?2.:skel>.5?4.:3.;
+        vec4 g=mLook(gPos,normalize(gNor),lay,lay>3.5?9.:lay>2.5?8.:6.,lay>2.5?.7:.5);gCave=mix(1.,smoothstep(.3,.74,g.z),.85);gPolish=g.w-.5;
+        float a=gNoise(gPos*13.),b=gNoise(gPos*47.),grime=smoothstep(.42,.75,a*.55+b*.25+(1.-gShade)*.75);
         // Carved like a shell: rows of scales cut into the plate, worn smooth on the crests.
-        float far=1.-smoothstep(.002,.007,wide);vec2 s=far*step(1.,gCoat.x)>0.?gCells(gPos*vec3(52.,30.,52.)):vec2(0.,1.);float groove=(1.-smoothstep(.02,.2,s.y-s.x))*smoothstep(.3,.62,gNoise(gPos*11.))*far;gHigh=-groove*.0009+(b-.5)*.0007*fine+(a-.5)*.0022;diffuseColor.rgb*=1.-.5*clamp(groove,0.,1.);diffuseColor.rgb*=.66+.5*gWear+.22*(b-.5);diffuseColor.rgb+=fine*smoothstep(.8,.9,c)*gCoat.y*.09;}`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(gCoat.x-step(1.,gCoat.x)+(.5-gWear)*.35,.12,1.);')
-      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=gCoat.y;')
-      .replace('#include <emissivemap_fragment>', sheen('metalnessFactor*1.1', 1.3))
+        float wide=length(fwidth(gPos)),far=1.-smoothstep(.002,.007,wide);vec2 s=far*step(1.,gCoat.x)>0.?gCells(gPos*vec3(64.,34.,64.)):vec2(0.,1.);float groove=(1.-smoothstep(.0,.13,s.y-s.x))*smoothstep(.42,.75,gNoise(gPos*11.))*far;gHigh=-groove*.0009;
+        diffuseColor.rgb*=(.5+.56*gCave)*(.86+.3*b)*(1.-.42*groove);
+        // Soot and dried mud settle in the hollows of a plate; its edges are rubbed bright.
+        vec3 dirt=mix(vec3(.055,.045,.036),vec3(.15,.1,.06),b);diffuseColor.rgb=mix(diffuseColor.rgb,dirt,grime*mix(.35,.62,metal));gPolish+=grime*.5;
+        diffuseColor.rgb+=metal*(1.-grime)*smoothstep(.93,1.,gShade)*smoothstep(.5,.8,a)*.05;}`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(fract(gCoat.x)+gPolish*.55+(1.-gCave)*.2,.1,1.);')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=gCoat.y*(1.-.45*(1.-gCave));')
+      .replace('#include <emissivemap_fragment>', sheen('metalnessFactor*1.35', 1.2, 'gShade*gCave'))
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        {vec3 vx=dFdx(-vViewPosition),vy=dFdy(-vViewPosition);vec3 r1=cross(vy,normal),r2=cross(normal,vx);float det=dot(vx,r1);
-         vec3 g=sign(det)*(dFdx(gHigh)*r1+dFdy(gHigh)*r2);normal=normalize(abs(det)*normal-g);}`);
+        normal=mTilt(gPos,vViewPosition,normal,vec2(dFdx(gHigh),dFdy(gHigh)));`)
+      .replace('#include <aomap_fragment>', matterShade('gShade*mix(1.,gCave,.5)'));
   };
   m.customProgramCacheKey = () => 'yautja-gear';
   return m;

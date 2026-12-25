@@ -5,7 +5,7 @@ import { enforcerEligibleCampaignV5, enforcerFixtureCanvasExportsV5 } from './he
 import { lifeClientSessionV5, nativeLifeCallbackV5 } from './helpers/game-client-life-v5.mjs';
 
 const modules = ['systems/enforcerPursuitV5', 'systems/lifeActivitiesV2', 'systems/galacticChronologyV1',
-  'systems/mimicrySaveReferencesV276', 'systems/blackGodV162', 'systems/spaceRoutesV159', 'systems/progression',
+  'systems/mimicrySaveReferencesV276', 'systems/blackGodV162', 'systems/exileFinaleStateV1', 'systems/spaceRoutesV159', 'systems/progression',
   'systems/honorTribunalV147', 'systems/apprenticeFieldDossierV3',
   'systems/spaceRescuePresenceR1EF', 'systems/spaceRescuePresenceR1EE', 'systems/spaceRescueRecoveryPresenceR1EH'];
 const qa = await apprenticeTrialQaV5({ canvas: true, canvasExports: enforcerFixtureCanvasExportsV5,

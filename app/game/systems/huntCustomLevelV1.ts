@@ -7,6 +7,7 @@ import { validateHuntAuthoredSceneV1, validateHuntCustomRestrictionsV1,
   type HuntAuthoredSceneV1, type HuntCustomRestrictionsV1 } from './huntAuthoredObjectivesV1';
 import { validateEarthPowerGridV1, type EarthPowerGridV1 } from './earthPowerGridV1';
 import { applyExplorationWorld } from "./explorationRegions";
+import { validateHuntRootedBossV1, type HuntRootedBossV1 } from "./huntRootedBossV1";
 import {
   WORLD_BLUEPRINTS_BY_BIOME,
   WORLD_BLUEPRINTS_BY_MISSION,
@@ -39,7 +40,9 @@ import {
  * - `escort`: a convoy drawn in the world that follows checkpoints and takes damage
  *   from nearby hostiles, and evacuation hold zones with a progress ring (V1.1);
  * - `bossMotion`: a flying (air patrol, swoop, grounded stun window) or swimming
- *   (submerged, surfacing lunge, vulnerable when surfaced) boss (V1.1).
+ *   (submerged, surfacing lunge, vulnerable when surfaced) boss (V1.1);
+ * - `rootedBoss`: a boss fixed to the floor, one image per state, that replaces the host's
+ *   boss mechanics (see `huntRootedBossV1.ts`).
  *
  * Nothing here depends on Canvas, React or browser globals. Every function is
  * pure and safe to call from tests, workers or save validation. Not
@@ -318,6 +321,15 @@ export interface HuntCustomTextV1 {
   purgeTitle?: string;
   /** Announcement when the host's purge mechanic starts. */
   purgeAnnouncement?: string;
+  /** Said when the boss may be hunted, and when it falls. */
+  trackedAnnouncement?: string;
+  defeatAnnouncement?: string;
+  /** Announcement when the host boss cuts energy weapons. */
+  energyLockAnnouncement?: string;
+  /** Announcement when the three purge consoles are cut. */
+  purgeStoppedAnnouncement?: string;
+  /** Shown instead of the Hardcore chronicle notice when this level is played with a final death. */
+  finalDeathNotice?: string;
 }
 
 /**
@@ -336,10 +348,17 @@ export interface HuntCustomLevelV1 {
   skullAnalogueV6?: { skullId: string };
   roster?: HuntCustomRosterV1;
   text?: HuntCustomTextV1;
+  /**
+   * The boss body is left where it fell: no trophy rite, no claim. The hunt then ends aboard the drop ship
+   * (`vaisseau`) or at the controls placed on the extraction point (`commandes`). Default: the host trophy rite.
+   */
+  bossConclusion?: "vaisseau" | "commandes";
   materials?: HuntCustomMaterialsV1;
   terrain?: HuntCustomTerrainV1;
   escort?: HuntCustomEscortV1;
   bossMotion?: HuntCustomBossMotionV1;
+  /** Boss fixed to the floor; excludes `bossMotion` and `roster.bossSpecies`. */
+  rootedBoss?: HuntRootedBossV1;
   /** Mounted sections (V1.2): a rider and the zones it may be ridden in. */
   mounts?: HuntCustomMountsV1;
   /** Exact placed actors and spatial objectives; no automatic ecology waves. */
@@ -421,7 +440,7 @@ function campaignGeometryIds(): ReadonlySet<string> {
   return ids;
 }
 
-const BACKDROP_IMAGE_PATTERN = /^\/(?:game|assets)\/[a-z0-9][a-z0-9/_-]*\.(?:png|webp|jpg)$/;
+const BACKDROP_IMAGE_PATTERN = /^\/(?:game|assets)\/[A-Za-z0-9][A-Za-z0-9/_-]*\.(?:png|webp|jpg)$/;
 const nonEmptyText = (value: unknown, max: number): boolean =>
   typeof value === "string" && value.trim().length > 0 && value.length <= max;
 
@@ -455,8 +474,8 @@ function rosterErrors(roster: unknown, host?: HuntCustomLevelRosterHostV1): stri
 function textErrors(text: unknown): string[] {
   if (text === undefined) return [];
   if (!isRecord(text) || Object.entries(text).some(([key, value]) =>
-    !["revealAnnouncement", "purgeTitle", "purgeAnnouncement"].includes(key) || !nonEmptyText(value, 160))) {
-    return ["text accepts only revealAnnouncement, purgeTitle and purgeAnnouncement of 1 to 160 characters"];
+    !["revealAnnouncement", "purgeTitle", "purgeAnnouncement", "trackedAnnouncement", "defeatAnnouncement", "energyLockAnnouncement", "purgeStoppedAnnouncement", "finalDeathNotice"].includes(key) || !nonEmptyText(value, 160))) {
+    return ["text accepts only revealAnnouncement, purgeTitle, purgeAnnouncement, trackedAnnouncement, defeatAnnouncement, energyLockAnnouncement, purgeStoppedAnnouncement and finalDeathNotice of 1 to 160 characters"];
   }
   return [];
 }
@@ -703,6 +722,12 @@ function extensionErrors(level: Record<string, unknown>, world: WorldBlueprint):
       errors.push("bossMotion needs mode flying|swimming, altitude 80–360, waterBand { x, width ≥ 200 } overlapping the boss arena");
     }
   }
+  if (level.rootedBoss !== undefined) {
+    errors.push(...validateHuntRootedBossV1(level.rootedBoss, world));
+    if (motion !== undefined || isRecord(level.roster) && level.roster.bossSpecies !== undefined) {
+      errors.push("rootedBoss excludes bossMotion and roster.bossSpecies");
+    }
+  }
   return errors;
 }
 
@@ -768,6 +793,8 @@ export function validateHuntCustomLevelV1(
       }
     }
   }
+  if (level.bossConclusion !== undefined && level.bossConclusion !== "vaisseau" && level.bossConclusion !== "commandes")
+    errors.push("bossConclusion must be vaisseau or commandes");
   errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials),
     ...validateHuntCustomRestrictionsV1(level.restrictions));
   // This validator receives untrusted unknown JSON, so the declared TS
@@ -1030,7 +1057,8 @@ export function huntCustomLevelFingerprintV1(level: HuntCustomLevelV1): string {
   const authoredExtension = level.authoredScene || level.restrictions
     ? `\n${stableJson({ authoredScene: level.authoredScene, restrictions: level.restrictions })}` : '';
   const powerExtension = level.powerGridV1 ? `\n${stableJson({ powerGridV1: level.powerGridV1 })}` : '';
-  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}${skullExtension}${authoredExtension}${powerExtension}`;
+  const rootedExtension = level.rootedBoss ? `\n${stableJson({ rootedBoss: level.rootedBoss })}` : '';
+  const text = `${level.id}\n${stableJson(geometry)}${extensions}${rootedExtension}${interiorExtension}${skullExtension}${authoredExtension}${powerExtension}`;
   let a = 0x811c9dc5, b = 0x01000193;
   for (let index = 0; index < text.length; index += 1) {
     const code = text.charCodeAt(index);

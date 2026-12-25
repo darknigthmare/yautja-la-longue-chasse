@@ -19,7 +19,7 @@ console.log('SPEE · espèces : ' + Object.values(all).reduce((n, l) => n + l.le
 for (const [k, list] of Object.entries(all)) console.log('  ' + (names[k] ?? k) + ' : ' + list.length);
 console.log(`SPEE · systèmes : ${spee.STAR_SYSTEMS.length} · planètes : ${bodies.length} · mondes de chasse : ${alive.length} · avec colosses : ${alive.filter(e => e.titans?.length).length}`);
 console.log(`Code · modules du jeu : ${count(/^app\/game\/.*\.tsx?$/)} (dont SPEE ${count(/^app\/game\/spee\/.*\.tsx?$/)}) · fichiers de tests : ${count(/^tests\/.*\.test\.(mjs|ts)$/)} (dont SPEE ${count(/^tests\/spee[^/]*\.test\.mjs$/)})`);
-for (const {nom, ecarts} of JSON.parse(readFileSync(root + 'docs/progression.json', 'utf8')).parties) {
+for (const {nom, mesure = 'écarts de bible comblés', ecarts} of JSON.parse(readFileSync(root + 'docs/progression.json', 'utf8')).parties) {
   const done = ecarts.filter(e => e.etat === 'fait').length;
-  console.log(`${nom} · écarts de bible comblés : ${done}/${ecarts.length} (${Math.round(done / ecarts.length * 100)} %)`);
+  console.log(`${nom} · ${mesure} : ${done}/${ecarts.length} (${Math.round(done / ecarts.length * 100)} %)`);
 }
