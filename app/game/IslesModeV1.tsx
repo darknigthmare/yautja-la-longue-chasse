@@ -5363,7 +5363,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const altar = world?.sites.find(site => site.id === "autel");
     const fixed: IslesViewEntityV1[] = altar ? [
       {id: "autel", kind: "decor", model: "autel", x: altar.x, y: 9, z: altar.z - 12 * map.tileMeters, facing: 0},
-      {id: "soeur-de-pierre", kind: "yautja", x: markerV1(map, "altarFront").x + 3, y: 0, z: markerV1(map, "altarFront").z - 3, facing: Math.PI, color: "#6f6f80"},
+      {id: "soeur-de-pierre", kind: "yautja", yautja: "gardienne", x: markerV1(map, "altarFront").x + 3, y: 0, z: markerV1(map, "altarFront").z - 3, facing: Math.PI, color: "#6f6f80"},
     ] : [];
     const markerPoint = (name: string, index: number) => { const [x, z] = map.markers[name][index]; return tileCenterV1(map, x, z); };
 

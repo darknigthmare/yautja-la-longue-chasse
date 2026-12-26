@@ -12,8 +12,9 @@ Corps humains et armes de `public/game/models/humains/`, produits par les script
 | Proies de la réserve (`proie-*`, `armes-proies`) | tenues et armes modelées d'après les planches du jeu 2D (pillard, milicien, tireuse), en texture 2048 |
 | Décor, mobilier, véhicules, structures (`public/game/models/decor/`) | entièrement modelés pour le jeu : `kit.py`, `vehicles.py`, `street.py`, `country.py`, `indoors.py`, `perches.py` |
 | Faune (`public/game/models/faune/`) | entièrement sculptée par le code : `faune/` (volumes, plumes, poil, robes peintes), sans modèle ni photo importés |
+| Yautja des Îles (`public/game/models/yautja/`) | sculpture de SPEE (`app/game/spee/yautja*.ts`) cuite par `scripts/make-isles-yautja-v1.mjs`, allures dans `app/game/data/islesYautjaV1.json` |
 
-Empreintes : `paquets-cc0.sha256` (archives téléchargées, non versées au dépôt), `humains.sha256`, `decor.sha256` et `faune.sha256` (fichiers du jeu).
+Empreintes : `paquets-cc0.sha256` (archives téléchargées, non versées au dépôt), `humains.sha256`, `decor.sha256`, `faune.sha256` et `yautja.sha256` (fichiers du jeu).
 
 ## Refaire les modèles
 

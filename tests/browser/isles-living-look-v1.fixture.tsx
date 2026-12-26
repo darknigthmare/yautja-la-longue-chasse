@@ -6,6 +6,8 @@ import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "../../app/gam
 import {animalHasBodyV1, animalSpeciesV1} from "../../app/game/isles/islesAnimalBodyV1";
 import {ISLES_NEUTRAL_POSE_V1} from "../../app/game/isles/islesActorPoseV1";
 import type {IslesCameraTuningV1} from "../../app/game/isles/islesCameraV1";
+import {outcastLookV1} from "../../app/game/isles/islesYautjaBodyV1";
+import yautjaJson from "../../app/game/data/islesYautjaV1.json";
 import testMapJson from "../../app/game/data/islesMapTestV1.json";
 import tuningJson from "../../app/game/data/islesTuningV1.json";
 import modelsJson from "../../app/game/data/islesModelsV1.json";
@@ -54,4 +56,12 @@ const beasts = (ids: string[], span: number, state: "rest" | "walk" | "fly") => 
   ids.forEach((id, i) => entities.push({id: "bete-" + state + "-" + id, kind: "animal", body: id, airborne: state === "fly", x: 46 + (i - (ids.length - 1) / 2) * span, y: state === "fly" ? span * 0.35 : 0, z: 38, facing: Math.PI * 0.3,
     pose: {...ISLES_NEUTRAL_POSE_V1, stride: state === "walk" ? 0.9 : 0, swing: state === "walk" ? 0.45 : 0}}));
 };
-Object.assign(window, {__islesLook: {rows: ROWS, species: animalSpeciesV1(), beasts, entities: () => entities.length, look: (x: number, z: number, half: number) => { view = {x, z, half}; eye = null; }, stand: (x: number, z: number, yaw: number, fov: number, pitch = 0) => { view = {x, z, half: 6}; eye = {x, z, yaw, fov, pitch}; }, stats: () => scene.stats()}});
+/** The altar keeper and the three outcasts, at rest, on the move, blades up or fallen. */
+const hunters = (state: "rest" | "walk" | "strike" | "down") => {
+  entities.length = 0;
+  const bodies = (yautjaJson.outcasts as string[]).map(look => { let n = 0; while (outcastLookV1("banni-" + n) !== look) n++; return "banni-" + n; });
+  entities.push({id: "gardienne-" + state, kind: "yautja", yautja: "gardienne", x: 43.3, y: 0, z: 38, facing: 0.35});
+  bodies.forEach((id, i) => entities.push({id: id + state, kind: "npc", model: "bad-blood", person: {...looks.person("bad-blood", id, true), hunter: true}, x: 45.1 + i * 1.8, y: 0, z: 38, facing: 0.35 - i * 0.3, downed: state === "down",
+    pose: {...ISLES_NEUTRAL_POSE_V1, stride: state === "walk" ? 0.9 : 0, swing: state === "walk" ? 0.45 : 0, aim: state === "strike" ? 1 : 0, lunge: state === "strike" ? 0.4 * i : 0, crouch: state === "strike" && i === 1 ? 0.6 : 0, fall: state === "down" ? 1 : 0}}));
+};
+Object.assign(window, {__islesLook: {rows: ROWS, species: animalSpeciesV1(), beasts, hunters, entities: () => entities.length, look: (x: number, z: number, half: number) => { view = {x, z, half}; eye = null; }, stand: (x: number, z: number, yaw: number, fov: number, pitch = 0) => { view = {x, z, half: 6}; eye = {x, z, yaw, fov, pitch}; }, stats: () => scene.stats()}});

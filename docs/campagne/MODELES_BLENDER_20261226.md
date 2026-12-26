@@ -33,6 +33,14 @@ Demande : remplacer les modèles assemblés avec des cubes par de vraies formes,
 - Vitres des véhicules (`islesDecorKitV1.ts`) : reflet de la rue et des nuages, habitacle sombre de face.
 - Règles inchangées : collisions, couverts et lignes de vue ne lisent aucun de ces dessins.
 
+## Yautja des Îles
+
+- Sœur-de-Pierre et les chasseurs dissidents quittent leurs volumes simples : même sculpture que les chasseurs de SPEE (peau, plaques, prédlocks, mandibules), cuite d'avance par `scripts/make-isles-yautja-v1.mjs`. Trois niveaux de détail (120 000 à 140 000 triangles de près, 26 000 à 31 000 de loin), 3,4 à 3,8 Mo par corps.
+- Sœur-de-Pierre suit la bible du projet (`ISLES_PROMPTS_IMAGE_20261122.md`) : très âgée, peau grise marbrée, longs prédlocks blancs à perles de pierre, robe de cérémonie sur armure ancienne, bâton sculpté, sans masque.
+- Trois allures de dissidents, toujours la même pour un même chasseur. Elles recombinent l'équipement des chasseurs déjà relus dans SPEE : ce ne sont pas des personnages connus.
+- Marche, garde, accroupi, coup et chute suivent la pose de la simulation. Caméra, coupe des toits et visions s'appliquent comme aux autres corps.
+- Le joueur, ses renforts et ses compagnons de clan gardent leur chasseur peint et modulaire.
+
 ## Interprétations
 
 - Animaux : anatomie générale de chaque espèce, sans photo comparée une par une.
@@ -45,12 +53,12 @@ Demande : remplacer les modèles assemblés avec des cubes par de vraies formes,
 
 ## Contrôles
 
-- `tests/isles-human-body-v1.test.mjs`, `tests/isles-decor-kit-v1.test.mjs`, `tests/isles-animal-body-v1.test.mjs`, `tests/isles-render-resources-v270.test.mjs`, recette `qa-isles-decor-kit-v1.mjs` (`--volumes` pour l'état d'avant ; `--only ville,facades,pres,tours,dessus-ville` pour les façades), recette `qa-isles-living-look-v1.mjs` (`--faune` pour les corps d'animaux), recette SPEE `reserve` (vues `220a` de près).
+- `tests/isles-human-body-v1.test.mjs`, `tests/isles-decor-kit-v1.test.mjs`, `tests/isles-animal-body-v1.test.mjs`, `tests/isles-yautja-body-v1.test.mjs`, `tests/isles-render-resources-v270.test.mjs`, recette `qa-isles-decor-kit-v1.mjs` (`--volumes` pour l'état d'avant ; `--only ville,facades,pres,tours,dessus-ville` pour les façades), recette `qa-isles-living-look-v1.mjs` (`--faune` pour les corps d'animaux, `--yautja` pour les chasseurs), recette SPEE `reserve` (vues `220a` de près).
 - Comparaisons : `production/qa/evidence/modeles-blender-20261226/`.
 - Non mesuré : performance sur une vraie carte graphique.
 
 ## Reste
 
-- Hydravion, porte-conteneurs, chasseur Bad Blood, feux et panneaux : encore en volumes simples.
+- Hydravion, porte-conteneurs, feux et panneaux : encore en volumes simples.
 
 Sources et reconstruction : `art-source/modeles-blender/README.md`.

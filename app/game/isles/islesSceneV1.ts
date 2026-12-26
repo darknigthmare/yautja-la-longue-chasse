@@ -20,6 +20,7 @@ import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {islesBlendPoseV1, ISLES_NEUTRAL_POSE_V1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./islesActorPoseV1";
 import {applyIslesBodyPoseV1, forgetIslesLimbsV1} from "./islesPoseRigV1";
+import {outcastLookV1, poseYautjaV1, yautjaDetailV1, yautjaLookV1, yautjaRigV1, yautjaUrlV1, type YautjaRigV1} from "./islesYautjaBodyV1";
 import {animalCoatV1, animalDetailV1, animalHasBodyV1, animalRigV1, animalUrlV1, poseAnimalV1, type AnimalRigV1} from "./islesAnimalBodyV1";
 import {HUMAN_WEAPONS_URL_V1, armHumanV1, humanBodyForV1, humanDetailV1, humanMotionV1, humanRigV1, humanUrlV1, humanWeaponForV1, poseHumanV1, tintHumanV1, type HumanMotionV1, type HumanRigV1} from "./islesHumanBodyV1";
 import type {IslesBossAppearanceV1} from "./islesBossAppearanceV1";
@@ -120,6 +121,8 @@ export interface IslesViewEntityV1 {
   shape?: IslesAnimalLookV1["shape"];
   /** Species whose own sculpted body is drawn (islesAnimalBodyV1), at true size; its simple shape only shows if the file is missing. */
   body?: string;
+  /** A Yautja whose body is modelled (islesYautjaV1.json), when the player has not painted one. */
+  yautja?: string;
   /** A bird in flight: its wings beat; on the ground they are folded. */
   airborne?: boolean;
   /** Clothes, skin, hair, hat and build of a person drawn as simple volumes. */
@@ -1727,6 +1730,23 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     }
     slot.object.add(slot.resources.tree(scars));
   }
+  /** Replaces the simple volume of a hunter by its sculpted body, once loaded (islesYautjaBodyV1). */
+  function attachYautja(slot: Slot, entity: IslesViewEntityV1, look: string, shell: Group, volume: Group): void {
+    if (!options.models || !yautjaLookV1(look)) return;
+    volume.visible = false;
+    void modelCache.bind(yautjaUrlV1(look), undefined, slot.resources, gltf => {
+      const model = slot.resources.tree(cloneSkinned(gltf.scene)), signature = {...islesEntityVisionSignatureV268(entity), material: "yautja" as const};
+      const rig = yautjaRigV1(model, look, entity.id, material => {
+        // Two shaders in one: the matter of the hunter first, then what the islands lay over everything.
+        const matter = material.onBeforeCompile, key = material.customProgramCacheKey(), dressed = withCutaway(material, uniforms, true, false, false, false, signature), island = dressed.onBeforeCompile, islandKey = dressed.customProgramCacheKey();
+        dressed.onBeforeCompile = (shader, renderer) => { matter.call(dressed, shader, renderer); island.call(dressed, shader, renderer); };
+        dressed.customProgramCacheKey = () => key + islandKey; return slot.resources.material(dressed);
+      });
+      if (!rig) return;
+      const size = rig.look.height / 2.2 / (entity.scale ?? 1); model.scale.setScalar(size); model.rotation.y = Math.PI;
+      shell.remove(volume); shell.add(model); forgetIslesLimbsV1(slot.object); slot.yautja = {rig, motion: {}}; modelsReady++;
+    }).then(() => { if (!slot.yautja) volume.visible = true; });
+  }
   /** Replaces the simple volume of an animal by the sculpted body of its species, once loaded (islesAnimalBodyV1). */
   function attachBeast(slot: Slot, entity: IslesViewEntityV1, species: string, volume: Group): void {
     volume.visible = false;
@@ -1869,7 +1889,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
    * clock of the last frame it stood, for its fall. */
   /** How far a body seems to be, in metres: seen from above through a parallel lens, only the height of the picture tells it. */
   const seenFrom = (object: Object3D): number => activeView === firstPersonView ? activeView.position.distanceTo(object.position) * Math.tan(firstPersonView.fov * Math.PI / 360) / 0.767 : (view.top - view.bottom) / view.zoom * 0.65;
-  interface Slot { beast?: AnimalRigV1; human?: {rig: HumanRigV1; motion: HumanMotionV1; arm(): void}; boss?: ReturnType<typeof createIslesBossRigV1>; bossBody?: Group; bossStoodAt?: number; patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
+  interface Slot { beast?: AnimalRigV1; yautja?: {rig: YautjaRigV1; motion: HumanMotionV1}; human?: {rig: HumanRigV1; motion: HumanMotionV1; arm(): void}; boss?: ReturnType<typeof createIslesBossRigV1>; bossBody?: Group; bossStoodAt?: number; patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
     /** Eased pose and phase of the legs (in cycles) of a posed body. */
     poseV1?: IslesBodyPoseV1; strideV1?: number; infestationKey?: string;
     /** Ring of the telegraph of a boss attack (ISLES-IA-ANIM-2), added to the scene, not to the posed body. */
@@ -2022,7 +2042,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }
     if (entity.kind === "yautja") {
       const hunter = buildHunter(uniforms, entity.color ?? (entity.kind === "yautja" ? "#8c7f5a" : "#5a6f8c"));
-      return ownSlot({id:entity.id,object:hunter.group,kind:entity.kind,hunter});
+      if (!entity.yautja) return ownSlot({id:entity.id,object:hunter.group,kind:entity.kind,hunter});
+      const slot = ownSlot({id: entity.id, object: new Group().add(hunter.group), kind: entity.kind}); attachYautja(slot, entity, entity.yautja, slot.object as Group, hunter.group); return slot;
     }
     if(entity.kind === "projectile") {
       const group=new Group(),material=withCutaway(new MeshBasicMaterial({color:entity.color??"#7ddcff"}),uniforms,false,false,false,false,entity.signature??{material:"plasma"});
@@ -2044,6 +2065,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const outcast = entity.person?.hunter ? buildHunter(uniforms, entity.person.coat).group : null;
       if (outcast) outcast.scale.setScalar(entity.person!.scale);
       const volume = outcast ?? buildHuman(uniforms, entity.color ?? "#6b6b52", entity.person), body = new Group().add(volume), slot = withModel(entity, body);
+      if (outcast) attachYautja(slot, entity, outcastLookV1(entity.id), body, volume);
       if (!outcast && !(entity.model && options.models?.[entity.model])) attachHuman(slot, entity, body, volume);
       // A GLB has an authored facing and animation. Reserve it even while loading.
       if (entity.model && !options.models?.[entity.model] && islesPatrolTypeV1(entity)) slot.patrol = islesPatrolStateV1(entity, body);
@@ -2588,19 +2610,20 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         if (entity.downed) object.position.y += 0.3;
       }
       // A posed body (people, animals, bosses drawn as volumes or models): crouch, lean, limbs, a fall that takes its time.
-      const dtHuman = Math.max(0, Math.min(0.1, state.seconds - lastSeconds)), drawn = entity.pose ?? (slot.human && !costumed && entity.kind !== "infestation" ? humanMotionV1(slot.human.motion, entity, dtHuman) : slot.beast ? {...ISLES_NEUTRAL_POSE_V1, fall: entity.downed ? 1 : 0} : undefined);
-      if (drawn && !slot.modular && !slot.houndSprite && (entity.kind === "npc" || entity.kind === "human" || entity.kind === "animal")) {
+      const dtHuman = Math.max(0, Math.min(0.1, state.seconds - lastSeconds)), drawn = entity.pose ?? (slot.human && !costumed && entity.kind !== "infestation" ? humanMotionV1(slot.human.motion, entity, dtHuman) : slot.yautja ? humanMotionV1(slot.yautja.motion, entity, dtHuman) : slot.beast ? {...ISLES_NEUTRAL_POSE_V1, fall: entity.downed ? 1 : 0} : undefined);
+      if (drawn && !slot.modular && !slot.houndSprite && (entity.kind === "npc" || entity.kind === "human" || entity.kind === "animal" || slot.yautja)) {
         const dt = Math.max(0, Math.min(0.1, state.seconds - lastSeconds));
         slot.poseV1 = islesBlendPoseV1(slot.poseV1, drawn, ISLES_POSE_TUNING_V1.smoothing, dt);
         slot.strideV1 = ((slot.strideV1 ?? 0) + dt * slot.poseV1.stride) % 1024;
         object.rotation.set(0, entity.facing, 0);
         object.position.y = entity.y + standingLift(entity.x, entity.y, entity.z);
         // The costume has its own joints, crouch and fall: posing it as well would bend it twice.
-        if (!costumed) applyIslesBodyPoseV1(object, slot.beast ? {...slot.poseV1, lean: slot.poseV1.lean * 0.2} : slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", slot.human ? 0 : ISLES_POSE_TUNING_V1.crouchSquash);
+        if (!costumed) applyIslesBodyPoseV1(object, slot.beast || slot.yautja ? {...slot.poseV1, lean: slot.poseV1.lean * 0.2} : slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", slot.human || slot.yautja ? 0 : ISLES_POSE_TUNING_V1.crouchSquash);
         if (slot.beast) {
           animalDetailV1(slot.beast, seenFrom(object));
           poseAnimalV1(slot.beast, slot.poseV1, slot.strideV1, state.seconds, Boolean(entity.airborne));
         }
+        if (slot.yautja) { yautjaDetailV1(slot.yautja.rig, seenFrom(object)); poseYautjaV1(slot.yautja.rig, slot.poseV1, slot.strideV1, state.seconds); }
         if (slot.human && !costumed) {
           const armed = (Boolean(slot.patrol) && entity.kind === "npc" && !firstPerson) || !entity.surrendered;
           if (armed) slot.human.arm();

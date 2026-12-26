@@ -41,7 +41,13 @@ try {
   await page.waitForFunction(() => window.__islesLook.stats().modelsReady >= 20, null, {timeout: 45000}).catch(() => {});
   report.stats = await page.evaluate(() => window.__islesLook.stats());
   const rows = await page.evaluate(() => window.__islesLook.rows);
-  for (const [name, row] of Object.entries(rows)) {
+  const yautjaOnly = argv.includes('--yautja');
+  // Sœur-de-Pierre et les trois dissidents : au repos, en marche, lames levées, à terre ; de face, de près, de dos.
+  if (yautjaOnly) for (const [name, state, at] of [['repos', 'rest', [46, 42.6, Math.PI, 50, -0.02]], ['visages', 'rest', [44.4, 40.2, Math.PI, 40, 0.09]], ['visages-2', 'rest', [47.8, 40.2, Math.PI, 40, 0.09]], ['marche', 'walk', [46, 42.6, Math.PI, 50, -0.02]], ['lames', 'strike', [46, 42.6, Math.PI, 50, -0.02]], ['dos', 'rest', [46, 33.4, 0, 50, -0.02]], ['terre', 'down', [46, 42.6, Math.PI, 50, -0.15]], ['loin', 'rest', [46, 58, Math.PI, 30, -0.02]]]) {
+    await page.evaluate(([state, at]) => { window.__islesLook.hunters(state); window.__islesLook.stand(...at); }, [state, at]); await page.waitForTimeout(5000);
+    await writeFile(path.join(out, 'yautja-' + name + '.png'), await page.screenshot()); report.captures.push('yautja-' + name + '.png');
+  }
+  if (!yautjaOnly) for (const [name, row] of Object.entries(rows)) {
     const length = (row.ids.length - 1) * row.step, parts = Math.max(1, Math.ceil(length / 16));
     for (let part = 0; part < parts; part++) {
       const x = row.from + (parts === 1 ? length / 2 : 8 + part * (length - 16) / (parts - 1));
@@ -52,7 +58,7 @@ try {
     }
   }
   // À hauteur d'homme : les personnes vues de près, puis à l'autre bout de la rangée.
-  for (const [name, at] of Object.entries({oeil: [28.5, 43, Math.PI, 60], 'oeil-gardes': [48.5, 42.6, Math.PI, 60], 'oeil-visage': [27, 40.7, Math.PI, 45], 'oeil-loin': [37, 52, Math.PI, 60]})) {
+  if (!yautjaOnly) for (const [name, at] of Object.entries({oeil: [28.5, 43, Math.PI, 60], 'oeil-gardes': [48.5, 42.6, Math.PI, 60], 'oeil-visage': [27, 40.7, Math.PI, 45], 'oeil-loin': [37, 52, Math.PI, 60]})) {
     await page.evaluate(at => window.__islesLook.stand(...at), at); await page.waitForTimeout(1500);
     await writeFile(path.join(out, name + '.png'), await page.screenshot()); report.captures.push(name + '.png');
   }
