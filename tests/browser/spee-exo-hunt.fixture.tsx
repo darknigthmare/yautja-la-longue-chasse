@@ -41,6 +41,7 @@ import {RIVAL_KEY,newRivals,remember} from '../../app/game/spee/exoRivals';
 import {newExoHuntState,encodeExoHuntState,EXO_HUNT_KEY} from '../../app/game/spee/exoHuntState';
 import {exoHonorValue,exoResidentId,type ExoTake} from '../../app/game/spee/exoTrophies';
 import {exoSpecies} from '../../app/game/spee/exoBestiary';
+import {Finish} from '../../app/game/spee/Finish';
 import {ExoHomeSession} from '../../app/game/spee/exoHomeSession';
 import {RESIDENTS,residentAt} from '../../app/game/spee/exoHome';
 import {sees} from '../../app/game/spee/reservePrey';
@@ -66,6 +67,8 @@ ExoReserveSession.prototype.step=function(log,...rest){Object.assign(window,{spe
 const arenaStep=ExoArenaSession.prototype.step;
 ExoArenaSession.prototype.step=function(log,...rest){Object.assign(window,{speeArena:this,speeFoe:()=>flat(countryOf(log.exo!.body)!,this.bout!.foes[0].at)});return arenaStep.call(this,log,...rest);};
 /** Someone who walks the streets of the first city, away from every door. */
+/** The same view without its last passes, for the comparison. */
+const finish=Finish.prototype.begin;Finish.prototype.begin=function(...of){return (window as unknown as {speePlain?:boolean}).speePlain?false:finish.apply(this,of);};
 const homeStep=ExoHomeSession.prototype.scene;
 ExoHomeSession.prototype.scene=function(log){Object.assign(window,{speeHome:{session:this,someone:(l:typeof log)=>{const t=l.interstellar!.time,r=RESIDENTS.find(q=>q.home==='marche'&&residentAt(q,t).pace===0)??RESIDENTS[9];return residentAt(r,t);}}});return homeStep.call(this,log);};
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};

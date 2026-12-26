@@ -25,7 +25,18 @@ class Backdrop {
     const now = renderer.info.render.frame;
     renderer.getDrawingBufferSize(this.size);
     if (!this.texture || this.texture.image.width !== this.size.x || this.texture.image.height !== this.size.y) { this.texture?.dispose(); this.texture = new T.FramebufferTexture(this.size.x, this.size.y); this.texture.minFilter = this.texture.magFilter = T.LinearFilter; this.frame = -1; }
-    if (now !== this.frame && !renderer.getRenderTarget()) { this.frame = now; renderer.copyFramebufferToTexture(this.texture); }
+    // While the world is drawn in a buffer with its own samples, those are joined first, then read without a copy.
+    const frame = renderer.getRenderTarget();
+    if (frame && (frame as T.WebGLRenderTarget & {isXRRenderTarget?: boolean}).isXRRenderTarget) {
+      if (now !== this.frame) {
+        this.frame = now; const gl = renderer.getContext() as WebGL2RenderingContext, own = renderer.properties.get(frame) as {__webglFramebuffer: WebGLFramebuffer; __webglMultisampledFramebuffer: WebGLFramebuffer};
+        renderer.state.bindFramebuffer(gl.READ_FRAMEBUFFER, own.__webglMultisampledFramebuffer); renderer.state.bindFramebuffer(gl.DRAW_FRAMEBUFFER, own.__webglFramebuffer);
+        gl.blitFramebuffer(0, 0, frame.width, frame.height, 0, 0, frame.width, frame.height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+        renderer.state.bindFramebuffer(gl.READ_FRAMEBUFFER, null); renderer.state.bindFramebuffer(gl.FRAMEBUFFER, own.__webglMultisampledFramebuffer); renderer.state.bindFramebuffer(gl.DRAW_FRAMEBUFFER, own.__webglMultisampledFramebuffer);
+      }
+      return frame.texture;
+    }
+    if (now !== this.frame && !frame) { this.frame = now; renderer.copyFramebufferToTexture(this.texture); }
     return this.texture;
   }
   dispose() { this.texture?.dispose(); this.texture = undefined; }

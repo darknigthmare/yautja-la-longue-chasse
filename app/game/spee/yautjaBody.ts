@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {MATTER_GLSL, matterShade, matterTexture, sheen} from './matter';
+import {MATTER_GLSL, flesh as underSkin, matterShade, matterTexture, sheen} from './matter';
 import {both, Sculpture, type Volume, type XYZ} from './sculpt';
 
 /** The body of a hunter: one skin over real muscles, bent by the joints every other view already knows by name.
@@ -211,6 +211,7 @@ export function skinMaterial(look: SkinLook) {
       .replace('#include <emissivemap_fragment>', sheen('.16', 1, 'sShade*sCave') + '\ntotalEmissiveRadiance+=vec3(.12,.7,.0)*sBlood*.42;')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         mSlope*=1.-.8*sRope;normal=mTilt(sPos,vViewPosition,normal,vec2(dFdx(sHigh),dFdy(sHigh)));`)
+      .replace('#include <lights_fragment_end>', underSkin('vec3(1.25,.55,.3)*(1.-sRope)'))
       .replace('#include <aomap_fragment>', matterShade('sShade*mix(1.,sCave,.6)'));
   };
   m.customProgramCacheKey = () => 'yautja-hide';

@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9980,
-  "bytes": 3689550391,
+  "files": 9981,
+  "bytes": 3689572226,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11245,8 +11245,8 @@
     },
     {
       "path": "app/game/spee/ExoAtmosphere.ts",
-      "bytes": 23865,
-      "sha256": "05a2c9631d427395cfde822e98d34b5680febef0ea05141340f72953708f628a"
+      "bytes": 24194,
+      "sha256": "0c4ba76adaeadbd4da5f088eddb3533bd4416fdb099d812c3c5da8255811096d"
     },
     {
       "path": "app/game/spee/ExoBanned.module.css",
@@ -11360,8 +11360,8 @@
     },
     {
       "path": "app/game/spee/ExoGrass.ts",
-      "bytes": 10737,
-      "sha256": "afe09e872ca0a50a6d29196280aa0289f6dcfbaae6da6c74c8ee0a79a7820d56"
+      "bytes": 10778,
+      "sha256": "fc3183df483e1e3cfa5d16db00e3732bc4f0d3b0fdb560f91e5580a3ea1a0b79"
     },
     {
       "path": "app/game/spee/ExoGround.ts",
@@ -11585,8 +11585,8 @@
     },
     {
       "path": "app/game/spee/ExoView.ts",
-      "bytes": 36781,
-      "sha256": "7f690c9cdf97bcdca14caed3c1d2fd25e23fc2a787cf3b77d97c0c165966e1df"
+      "bytes": 37198,
+      "sha256": "d4f188c44bce48786a088f979bdd620db6dd93ecdf242020214e78e3e93e2d01"
     },
     {
       "path": "app/game/spee/ExoWildHud.tsx",
@@ -11642,6 +11642,11 @@
       "path": "app/game/spee/FieldOrders.tsx",
       "bytes": 4280,
       "sha256": "8e0a607dcc4bbad49e7b0571d47360ca523d27bd4c60231867af4027c76e8be0"
+    },
+    {
+      "path": "app/game/spee/Finish.ts",
+      "bytes": 17126,
+      "sha256": "90a7cee4320833ff716864efeb6e52b790fe65f4c27e346d86c1e8a31871ccd4"
     },
     {
       "path": "app/game/spee/FloodView.ts",
@@ -11980,8 +11985,8 @@
     },
     {
       "path": "app/game/spee/SpaceView.ts",
-      "bytes": 18775,
-      "sha256": "253ced1821c3b18b5c9322cdbf99540d9a1777f3b3261c31c8ca5d6b7f67bd99"
+      "bytes": 19183,
+      "sha256": "55f053f10fff8777e551fa67c905d4dfcf41c9492368c319149f8098d3692156"
     },
     {
       "path": "app/game/spee/SpeeMode.module.css",
@@ -12055,8 +12060,8 @@
     },
     {
       "path": "app/game/spee/StationInteriorView.ts",
-      "bytes": 12281,
-      "sha256": "4927905d3228872b1f47bc76c3c8778d01a289a4b95f3ad5b8f1455e234494f9"
+      "bytes": 12669,
+      "sha256": "99eba7fbfa03225bc6b7ff194945910f6a11b90910e17fee33e907f4136fad4f"
     },
     {
       "path": "app/game/spee/StreetMap.tsx",
@@ -12125,8 +12130,8 @@
     },
     {
       "path": "app/game/spee/World.ts",
-      "bytes": 31649,
-      "sha256": "17e3ca0195c0a931e699f82cc5d666140973dbe3bde30d2be02ee101ba934fd2"
+      "bytes": 32117,
+      "sha256": "abb46ed3aab38462e500e3714228134fde0f2862670baa9469ebdf337062df7b"
     },
     {
       "path": "app/game/spee/adapters/base/readOnlyA03.ts",
@@ -12210,8 +12215,8 @@
     },
     {
       "path": "app/game/spee/clanLight.ts",
-      "bytes": 4975,
-      "sha256": "44453aeccf1fa5fc5fbdf417255e7b108ea8269440a7c56ae07da5f192b61839"
+      "bytes": 5014,
+      "sha256": "5309091f421332119dda2e893b1402551dfc100d0674c1e0a281e70b46583a74"
     },
     {
       "path": "app/game/spee/clanRelief.ts",
@@ -13020,8 +13025,8 @@
     },
     {
       "path": "app/game/spee/exoSoil.ts",
-      "bytes": 7423,
-      "sha256": "8c43e00425cfab063960667b6bdcbadd5cbb05cbb69cd77eab4d699f64e0bd46"
+      "bytes": 8109,
+      "sha256": "d847a8a92ea48a4857bf78047d14fef62b73866e051c6200e59312e5b88c5655"
     },
     {
       "path": "app/game/spee/exoStone.ts",
@@ -13255,8 +13260,8 @@
     },
     {
       "path": "app/game/spee/matter.ts",
-      "bytes": 11096,
-      "sha256": "8b6302f7f8a0de3235d2931160cf120bd2579dbd32bce8b3e6bdbd44f47acd2e"
+      "bytes": 11846,
+      "sha256": "37f4ab75ca1989e80104e82decadc8c6dbf303b89934a4761deb69cdd45284e2"
     },
     {
       "path": "app/game/spee/models.ts",
@@ -13675,8 +13680,8 @@
     },
     {
       "path": "app/game/spee/yautjaBody.ts",
-      "bytes": 26499,
-      "sha256": "03357a73c8626863d52b8b8693a9d23a7d0d0ee1fb50a9d8f1de77004d409d0b"
+      "bytes": 26611,
+      "sha256": "9641601f8900a052fb23a0450af43acaf8f2bf95792b508ba0756a8770e2764a"
     },
     {
       "path": "app/game/spee/yautjaFleet.ts",
@@ -13740,8 +13745,8 @@
     },
     {
       "path": "app/game/spee/yautjaVeil.ts",
-      "bytes": 12789,
-      "sha256": "02c3223ab2fd6cd2add511faf019c88604b8a3a64f02f3a1114762b5a6e7f45e"
+      "bytes": 13860,
+      "sha256": "d64abf2670362dfbc779a3f3090ca4700dd7cc8fda8f82afefbe8d64e91f383d"
     },
     {
       "path": "app/game/spriteContact.ts",

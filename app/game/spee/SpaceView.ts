@@ -253,7 +253,7 @@ export class SpaceView {
     else if(below)this.exo?.warm();
     if(!log||!this.world.fit(dt))return;
     if(log.interior){
-      (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise),this.world.hunterId);
+      (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise),this.world.hunterId,this.world);
       return;
     }
     if(this.interior){this.interior.dispose();this.interior=undefined;}
@@ -328,6 +328,8 @@ export class SpaceView {
     const reset=renderer.info.autoReset,clear=renderer.autoClear;
     renderer.info.autoReset=false;
     renderer.info.reset();
+    // The solar system hands its picture over to the ground views of its worlds, which have no last passes: no jump there.
+    const {finish,tier}=this.world,framed=!!stellar&&finish.begin(renderer,tier);
     try{
       this.key.position.set(-5,4,9);this.key.intensity=2.1;
       if(stellar){
@@ -346,6 +348,7 @@ export class SpaceView {
       }else if(terrestrial)orbit.render(dt,h.altitude,h,jd,c);
       else this.world.remoteSky(s,c,dt);
       renderer.autoClear=false;
+      if(framed&&info&&info.surface<12000)finish.still(renderer);
       this.trails.render(renderer,c,this.attitude,s.time,pulse,Math.max(jump,warp*.7),motion);
       this.pulseWave.render(renderer,c,this.attitude,swept);
       const activeSky=stellar?this.stars:this.sky;
@@ -358,7 +361,9 @@ export class SpaceView {
         renderer.clearDepth();
         renderer.render(this.scene,c);
       }
+      if(framed)finish.end(renderer,{camera:c,tier,time:s.time,lens:false,dry:true});
     }finally{
+      if(framed)finish.drop(renderer);
       renderer.autoClear=clear;
       renderer.info.autoReset=reset;
     }

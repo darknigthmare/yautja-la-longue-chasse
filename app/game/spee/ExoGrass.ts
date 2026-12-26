@@ -132,7 +132,7 @@ export class ExoGrass{
             z:(f.up.z+f.east.z*u*k+f.north.z*v*k)*radius});
           const [c,d,g]=[at(0,0),at(1,0),at(0,1)];
           cell={p,h:[c,d,g].map(q=>terrain.base(q.x,q.y,q.z)),seed:spatialHash(i,column,7,terrain.seed),
-            bare:[c,d,g].some(q=>terrain.cut(q.x,q.y,q.z)>0||!!terrain.opening?.(q.x,q.y,q.z))};
+            bare:[c,d,g].some(q=>terrain.cut(q.x,q.y,q.z)>0||!!terrain.opening?.(q.x,q.y,q.z))||Math.abs(terrain.stream(c.x,c.y,c.z))<1};
           this.cells.set(key,cell);
         }
         if(cell.bare||this.patches.length>=capacity)continue;
