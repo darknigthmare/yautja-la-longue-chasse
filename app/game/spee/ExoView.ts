@@ -28,6 +28,7 @@ import {ExoGadgetView} from './ExoGadgetView';
 import {gadgetMarks} from './exoGadgets';
 import {ExoTechView} from './ExoTechView';
 import {ArenaView} from './ArenaView';
+import {HomeView} from './HomeView';
 import {ExoBannedView} from './ExoBannedView';
 import {ExoPreyView,lying} from './ExoPreyView';
 import {ExoRuinView} from './ExoRuinView';
@@ -102,6 +103,7 @@ export class ExoView{
   private readonly tech=new ExoTechView();
   private readonly banned=new ExoBannedView();
   private readonly arena=new ArenaView();
+  private readonly city=new HomeView();
   private readonly prey=new ExoPreyView();
   /** How far the mask of the hunter is lowered for a duel. */
   private oath=0;
@@ -155,7 +157,7 @@ export class ExoView{
     this.sky=new StarView(noise);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
-    this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.arena.root,this.prey.root);
+    this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.arena.root,this.city.root,this.prey.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.events.root,this.wrath.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.grains.mesh,this.veil.mesh,this.shadow,this.aim,this.leap.mark,this.trail.mesh);
@@ -280,7 +282,13 @@ export class ExoView{
     if(at)pos.y+=at.floor;
     // On a wall or a roof of a city, the feet leave the ground.
     else if(foot&&chart)pos.y+=this.terrain.footing(e)-this.terrain.sample(e);
-    const surface=(x:number,z:number)=>chart!.surface(x,z)+this.cities.roof(x,z);
+    // The view does not enter what stands: works of a reserve, of the arena or of the native city.
+    const {country}=this.terrain,built=(x:number,z:number)=>{
+      if(!country||!chart)return 0;
+      const {east,up,north}=chart.axes,q=country.local(up.x*b.radius+east.x*x-north.x*z,up.y*b.radius+east.y*x-north.y*z,up.z*b.radius+east.z*x-north.z*z);
+      return q.far<country.edge?country.top(q.x,q.z):0;
+    };
+    const surface=(x:number,z:number)=>chart!.surface(x,z)+this.cities.roof(x,z),solid=(x:number,z:number)=>surface(x,z)+built(x,z);
     const yaw=chart?.yaw(e,e.heading)??e.heading;
     const hang=mount&&chart?this.life.titans.hang(hunt?.wild?.titans,e,{chart,radius:b.radius,time:f.time}):undefined;
     if(!hang)this.life.titans.hang(undefined,e,{chart:chart!,radius:b.radius,time:f.time});
@@ -320,7 +328,7 @@ export class ExoView{
       // Along a wall the view passes to the open shoulder.
       const wide=at?.64:hunt?1.55:1.13;
       if(!at&&chart){
-        const room=(side:number)=>{const x=c.position.x+Math.cos(look)*wide*side,z=c.position.z+Math.sin(look)*wide*side;return c.position.y-(surface(pos.x+x*.6,pos.z+z*.6)-cameraTarget.y);};
+        const room=(side:number)=>{const x=c.position.x+Math.cos(look)*wide*side,z=c.position.z+Math.sin(look)*wide*side;return c.position.y-(solid(pos.x+x*.6,pos.z+z*.6)-cameraTarget.y);};
         const here=room(this.side);if(here<.7&&room(-this.side)>here+.9)this.side*=-1;
       }else this.side=1;
       this.over+=(this.side-this.over)*(1-Math.exp(-dt*7));
@@ -334,10 +342,12 @@ export class ExoView{
     }else if(chart&&third){
       // A wall behind the hunter brings the camera closer instead of lifting it over the edge.
       const full=c.position.clone(),near=new T.Vector3(full.x*.4,Math.max(1.9,full.y*.75),full.z*.4);
-      const room=(k:number)=>c.position.lerpVectors(near,full,k).y-(surface(pos.x+c.position.x,pos.z+c.position.z)-cameraTarget.y);
+      const room=(k:number)=>c.position.lerpVectors(near,full,k).y-(solid(pos.x+c.position.x,pos.z+c.position.z)-cameraTarget.y);
       let k=1;
       if(foot)while(k>0&&room(k)<.55)k=Math.max(0,k-.125);
-      const short=.55-room(k);
+      // Higher than his head, its edge would hide him: the view then slips against his shoulder.
+      if(foot&&room(k)<-.6){full.copy(near);near.set(full.x*.1,2.5,full.z*.1);k=1;while(k>0&&room(k)<.25)k=Math.max(0,k-.125);}
+      const short=Math.min(.55-room(k),foot?2.4:1e4);
       // Lifted over an edge, the view bends down: the hunter never leaves it.
       if(short>0){c.position.y+=short;c.rotation.x-=Math.min(.75,Math.atan2(short,Math.max(1.2,Math.hypot(c.position.x,c.position.z)))*.85);}
     }
@@ -349,7 +359,7 @@ export class ExoView{
       const tier=this.world.tier,weather=exoWeather(b,e,f.time);
       const own=identityOf(b),at3=mul(surfaceFrame(e).up,b.radius),land=palette(b,this.terrain.province(at3.x,at3.y,at3.z));
       const axes=chart?.axes??surfaceFrame(e),bearing=exoWind({system:f.systemId,body:b.id},missionJD(s));
-      air.update({world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:land[2],
+      air.update({discs:this.sky.discs,suns:this.sky.others,world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:land[2],
         weather,bearing,time:f.time,dt,coverage:1-seenFromAbove(h),lens,
         warmth:session?.thermal?groundWarmth(groundContrast(b.biome)):0,tier});
       air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit+(e.underground?0:19*weather.fury))/(3100+h*4.8);
@@ -452,6 +462,7 @@ export class ExoView{
       if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt,fall:weather.fall,wet:weather.wet},{system:f.systemId,body:b.id},hunt?.wild);
       else this.life.root.visible=false;
       if(chart)this.banned.update(foot&&!e.underground?hunt?.banned:null,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),feet,camera:c,first:this.world.firstPerson,vision:session?.vision??'bare',places:this.life.places});
+      if(chart)this.city.update(e.underground||h>4000?null:hunt?.home,chart,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),camera:c},this.world.still.matches);
       if(chart){this.arena.update(e.underground||h>1500?null:hunt?.arena,chart,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),feet,camera:c,first:this.world.firstPerson,vision:session?.vision??'bare',places:this.life.places},this.world.still.matches);this.life.reserve.cheer=this.world.still.matches?0:this.arena.noise;}
       if(chart)this.prey.update(e.underground?null:hunt?.reserve,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),feet:pos,camera:c,vision:session?.vision??'bare',places:this.life.places});
       const sworn=hunt?.banned?.foe.oath==='sworn'&&hunt.banned.foe.mode!=='dead';this.oath+=(Number(sworn)-this.oath)*(1-Math.exp(-dt*3));
@@ -488,7 +499,7 @@ export class ExoView{
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
       air.adopt(this.scene,shadowed);
       if(!this.warmed){this.warmed=true;renderer.compile(this.scene,c);}
-      this.slim.update(c,size.y*renderer.getPixelRatio(),[this.hunter,this.craft,this.banned.root,this.arena.root,this.prey.root,this.life.mounts.root,this.life.hounds.root,this.camps.root,this.missions.root,this.tech.root,this.gadgets.root,this.combat.root]);
+      this.slim.update(c,size.y*renderer.getPixelRatio(),[this.hunter,this.craft,this.banned.root,this.arena.root,this.city.root,this.prey.root,this.life.mounts.root,this.life.hounds.root,this.camps.root,this.missions.root,this.tech.root,this.gadgets.root,this.combat.root]);
       renderer.clearDepth();
       renderer.render(this.scene,c);
       if(!at)air.veil(renderer,c);
@@ -501,7 +512,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.arena.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.arena.dispose();this.city.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

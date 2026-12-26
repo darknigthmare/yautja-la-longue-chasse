@@ -14,7 +14,7 @@ export const BOWLS: readonly [x: number, z: number, y: number][] = [
   ...[80, 100, 260, 280].map((d): [number, number, number] => [36.5 * Math.sin(d * Math.PI / 180), -36.5 * Math.cos(d * Math.PI / 180), 0]),
   ...[-12.5, 12.5].map((x): [number, number, number] => [x, -23.4, 5.2]), [-47.5, 9.5, 0], [-47.5, -9.5, 0], [-9.6, 105, 0], [9.6, 105, 0], [-116, -9, 0], [-116, 5, 0],
 ];
-const fire = (time: {value: number}) => new T.ShaderMaterial({
+export const fire = (time: {value: number}) => new T.ShaderMaterial({
   uniforms: {time, size: {value: new T.Vector2(1, 1)}, seed: {value: 0}, power: {value: 1}}, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader: upright,
   fragmentShader: `varying vec2 at;uniform float time,seed,power;${noise}
     void main(){float y=at.y,x=(at.x-.5)*2.,t=time+seed*7.;x+=(soft(vec2(y*2.6-t*1.7,t*.6+seed))-.5)*y*1.2;

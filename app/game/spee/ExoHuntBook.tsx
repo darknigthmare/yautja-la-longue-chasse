@@ -40,7 +40,7 @@ import css from './ExoHunt.module.css';
 import {BannedBook} from './ExoBannedHud';
 import type {BannedRegister} from './exoBanned';
 
-type Props={events?:{followed:number;stones:number}|null;hounds?:Kennel|null;kennel?:(a:KennelAction)=>void;missions?:{register:MissionRegister;order:string;warning:string;locked:boolean}|null;mission?:(a:MissionAction)=>void;finds?:FindRegister|null;banned?:{register:BannedRegister;warning:string}|null;kin?:KinBook|null;wear?:(id:string)=>void;mounts?:{list:StableEntry[];warning:string;free:boolean}|null;stable?:(a:StableAction)=>void;arms?:ArmsBook|null;arm?:(slot:ArmSlot,id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+type Props={/** Page opened at once, when a door of the city asks for it. */ first?:'forge'|'arms';events?:{followed:number;stones:number}|null;hounds?:Kennel|null;kennel?:(a:KennelAction)=>void;missions?:{register:MissionRegister;order:string;warning:string;locked:boolean}|null;mission?:(a:MissionAction)=>void;finds?:FindRegister|null;banned?:{register:BannedRegister;warning:string}|null;kin?:KinBook|null;wear?:(id:string)=>void;mounts?:{list:StableEntry[];warning:string;free:boolean}|null;stable?:(a:StableAction)=>void;arms?:ArmsBook|null;arm?:(slot:ArmSlot,id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
@@ -92,9 +92,9 @@ function Rivals({register,warning}:{register:RivalRegister;warning:string}){
     })}</>;
 }
 
-export function ExoHuntBook({events,hounds,kennel,missions,mission,finds,banned,kin,wear,mounts,stable,rivals,save,ruins,duels,gear,equip,calls,wild,titans,cities,arms:armory,arm,aboard=false,answer,here,onClose}:Props){
+export function ExoHuntBook({first,events,hounds,kennel,missions,mission,finds,banned,kin,wear,mounts,stable,rivals,save,ruins,duels,gear,equip,calls,wild,titans,cities,arms:armory,arm,aboard=false,answer,here,onClose}:Props){
   const close=here?'Reprendre la chasse':'Fermer';
-  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'|'arms'|'flora'|'peoples'|'titans'|'cities'|'rivals'|'mounts'|'kennel'|'kin'>(aboard&&!exoTrophies(save).length||(calls?.register.active||missions?.register.active)&&aboard?'calls':'wall');
+  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'|'arms'|'flora'|'peoples'|'titans'|'cities'|'rivals'|'mounts'|'kennel'|'kin'>(first??(aboard&&!exoTrophies(save).length||(calls?.register.active||missions?.register.active)&&aboard?'calls':'wall'));
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
   useEffect(()=>{back.current?.focus();},[]);
   useEffect(()=>{

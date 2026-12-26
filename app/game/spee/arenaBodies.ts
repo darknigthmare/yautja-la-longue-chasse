@@ -76,9 +76,9 @@ function tribune(m: Morph, w: ReserveWork, h: ReserveHues) {
 }
 /** A slab of the desert, thrust out of the sand: a red lip, a long back, its under side in the dark. */
 function tilt(m: Morph, w: ReserveWork, h: ReserveHues, roll: () => number) {
-  const W = w.w! / 2, D = w.d! / 2, tall = w.h!, stone = layered(h.rock, '#cf8a50'), y = (u: number) => tall * (.06 + .94 * (u + 1) / 2);
+  const W = w.w! / 2, D = w.d! / 2, tall = w.h!, dun = !!w.form, stone = layered(dun ? '#4a3a2e' : h.rock, dun ? '#94795c' : '#cf8a50'), y = (u: number) => tall * (.06 + .94 * (u + 1) / 2);
   const pts: V[] = [], rows: [number, number, number][] = []; for (let i = 0; i <= 8; i++) { const u = -1 + i / 4, top = y(u), thick = Math.min(top + 1.4, tall * (.42 + .1 * Math.sin(i * 2))); pts.push([u * W, top - thick / 2, 0]); rows.push([i / 8, D * (i === 8 ? .82 : i ? 1 : .7), thick / 2]); }
-  m.tube(pts, rows, {sides: 34, steps: 60, up: [0, 1, 0], coat: COAT.stone, paint: (t, a) => stone(t * 2, a).multiplyScalar(Math.cos(a) > 0 ? 1 : .5).lerp(c('#9a3f22'), t > .9 ? .5 : .12), shape: (t, a) => (Math.abs(Math.sin(a)) ** 7 + Math.abs(Math.cos(a)) ** 7) ** (-1 / 7) * (1 + .03 * fold(t * 9 + a * 2) + .025 * Math.tanh(6 * Math.sin(t * 38)) * (Math.cos(a) < .7 ? 1 : 0)), hollow: (_, a) => .35 + .65 * Math.max(0, .5 + .5 * Math.cos(a)) ** .5});
+  m.tube(pts, rows, {sides: 34, steps: 60, up: [0, 1, 0], coat: COAT.stone, paint: (t, a) => stone(t * 2, a).multiplyScalar(Math.cos(a) > 0 ? 1 : .5).lerp(c(dun ? '#6a4a35' : '#9a3f22'), t > .9 ? .5 : .12), shape: (t, a) => (Math.abs(Math.sin(a)) ** 7 + Math.abs(Math.cos(a)) ** 7) ** (-1 / 7) * (1 + .03 * fold(t * 9 + a * 2) + .025 * Math.tanh(6 * Math.sin(t * 38)) * (Math.cos(a) < .7 ? 1 : 0)), hollow: (_, a) => .35 + .65 * Math.max(0, .5 + .5 * Math.cos(a)) ** .5});
   // What it broke when it rose: the skirt that also closes the side under the lip.
   for (let i = 0; i < 26; i++) { const u = -.7 + 1.7 * roll(), s = i % 2 ? 1 : -1, k = tall * (.05 + .1 * roll()), end = i > 17; const x = end ? W * (.98 + .1 * roll()) : u * W, z = end ? (roll() * 2 - 1) * D : s * D * (.98 + .12 * roll()); m.ball([x, k * .5, z], [k * 1.5, k * (1 + .8 * Math.max(0, u)), k * 1.2], {sides: 11, steps: 7, paint: stone(i, 1), coat: COAT.stone, shape: v => 1 + .24 * fold(v.x * 2.2 + i) + .1 * Math.sin(v.y * 7)}); }
 }

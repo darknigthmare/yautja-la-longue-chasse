@@ -107,7 +107,10 @@ export class ExoGround{
   private readonly resident=new Map<ExoGallery,{root:T.Group;sections:number;blocked:boolean}>();
   private readonly basis=new T.Matrix3();
   /** Turf colour and amount, wet ground, loose cover (snow, ash, sand) and its colour. */
-  readonly soil={turf:{value:new T.Color()},turfAmount:{value:0},wet:{value:0},loose:{value:0},looseTint:{value:new T.Color()},ripples:{value:0},streamDeep:{value:new T.Color()},streamLit:{value:new T.Color()},streamGlow:{value:0}};
+  readonly soil={turf:{value:new T.Color()},turfAmount:{value:0},wet:{value:0},loose:{value:0},looseTint:{value:new T.Color()},ripples:{value:0},streamDeep:{value:new T.Color()},streamLit:{value:new T.Color()},streamGlow:{value:0},
+    paving:{value:0},paveEast:{value:new T.Vector3()},paveNorth:{value:new T.Vector3()}};
+  /** From the anchor of each mesh to the middle of the paved country. */
+  private readonly paveNear=new T.Vector3();private readonly paveFar=new T.Vector3();
   /** World anchor, soil and wind, for everything that grows on this ground. */
   readonly flora:FloraUniforms;
   constructor(noise:T.Texture){
@@ -132,10 +135,10 @@ export class ExoGround{
           #include <opaque_fragment>
         `);
     };};
-    dress(this.mesh.material,{});
+    dress(this.mesh.material,{paveAt:{value:this.paveNear}});
     this.mesh.add(this.galleries);
     this.openings=galleryOpenings(this.mesh.material);
-    dress(this.far.material,{exoOrigin:{value:this.farOrigin},exoBasis:{value:this.farBasis},exoRim:this.rim});
+    dress(this.far.material,{exoOrigin:{value:this.farOrigin},exoBasis:{value:this.farBasis},exoRim:this.rim,paveAt:{value:this.paveFar}});
     this.far.material.customProgramCacheKey=()=>'exo-far';
     // The near disc owns its circle: the coarse mesh is cut there, never blended through it.
     const under=this.far.material.onBeforeCompile;
@@ -190,22 +193,29 @@ export class ExoGround{
     d.add(go);d.set(d.x%256,d.y%256,d.z%256);
   }
   private anchor(chart:ExoChart,origin:T.Vector3,basis:T.Matrix3){
-    const {axes:{east,north,up},centre}=chart;
+    const {axes:{east,north,up},centre}=chart,k=chart.terrain.country,paved=k?.world.settled?k:null;
+    this.soil.paving.value=paved?1:0;
+    if(paved){
+      const at=surfaceFrame(paved.point(0,0)),m=mul(at.up,chart.terrain.radius);this.soil.paveEast.value.copy(at.east);this.soil.paveNorth.value.copy(at.north);
+      (origin===this.origin?this.paveNear:this.paveFar).set(centre.x-m.x-centre.x%256,centre.y-m.y-centre.y%256,centre.z-m.z-centre.z%256);
+    }
     origin.set(centre.x%256,centre.y%256,centre.z%256);
     basis.set(east.x,up.x,-north.x,east.y,up.y,-north.y,east.z,up.z,-north.z);
   }
   /** Position and tint of the ground at a point of the tangent frame of a chart. */
   private painter(chart:ExoChart,body:StarNode,pos:Float32Array,tint:Float32Array,flow:Float32Array,far:boolean){
-    const {terrain,axes:{east,north,up}}=chart,r=terrain.radius;
+    const {terrain,axes:{east,north,up}}=chart,r=terrain.radius,town=terrain.country?.world.settled?terrain.country:null;
     const lands=[0,1,2].map(w=>palette(body,w).slice(0,2).map(c=>new T.Color(c))),light=new T.Color(),dark=new T.Color(),color=new T.Color();
     return (index:number,u:number,v:number,t:number)=>{
       const x=east.x*u+north.x*v+up.x*t,y=east.y*u+north.y*v+up.y*t,z=east.z*u+north.z*v+up.z*t;
-      const base=terrain.base(x,y,z,far),cut=far?0:terrain.cut(x,y,z),h=base-cut,k=1+h/r,n=index*3;
+      const step=town?town.local(x,y,z):null,base=terrain.base(x,y,z,far)-(step&&step.far<town!.reach?town!.under(step.x,step.z):0),cut=far?0:terrain.cut(x,y,z),h=base-cut,k=1+h/r,n=index*3;
       pos[n]=u*k;pos[n+1]=t*k-r;pos[n+2]=-v*k;
       const grit=far?.5:spatialHash(Math.floor(x*1.6),Math.floor(y*1.6),Math.floor(z*1.6),terrain.seed);
       const w=terrain.province(x,y,z),from=Math.min(1,Math.floor(w)),[soil,crest]=lands[from],[soil2,crest2]=lands[from+1];
       dark.copy(soil).lerp(soil2,w-from);light.copy(crest).lerp(crest2,w-from);
       flow[index]=terrain.stream(x,y,z);
+      // Streets and squares travel in the same number, far above any distance to a river.
+      if(step&&Math.abs(flow[index])>4)flow[index]=step.far<town!.edge?20+10*town!.calm(step.x,step.z):9;
       color.copy(dark).lerp(light,shadeSoil(base)+.132*(grit-.5)).multiplyScalar(1-.72*Math.min(1,cut*1.6));
       tint[n]=color.r;tint[n+1]=color.g;tint[n+2]=color.b;
     };

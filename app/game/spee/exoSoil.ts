@@ -13,6 +13,7 @@ float exoTurf(sampler2D m,vec3 r){
 }
 `;
 export const SOIL_GLSL=TURF_GLSL+`
+uniform vec3 paveAt,paveEast,paveNorth;uniform float paving;
 uniform vec3 turf,looseTint;uniform float turfAmount,wet,loose,ripples;
 uniform mat3 exoBasis;varying float exoHigh;
 uniform vec3 streamDeep,streamLit;uniform float streamGlow,exoClock;varying float exoStream;float water;vec3 streamShine=vec3(0.);
@@ -73,6 +74,16 @@ export const SOIL_COLOR=`
   float wave=ripples*soilNear*(1.-cliff)*sin((rock.x*.8+rock.z*.6+rock.y*.5+3.*coarse)*5.6+4.*fine);
   soilHeight=(.44*coarse+.1*fine+.03*grit*soilNear+.011*crumb*(1.-smoothstep(.3,.95,pixelSize*32.))+.003*grain*(1.-smoothstep(.3,.95,pixelSize*96.))+.05*pebble*(1.-smoothstep(.004,.016,pixelSize)))*(1.-pool)+.012*wave;
   soilWet=max(soilWet*.35,pool);
+  // Paved streets: broad slabs of basalt, dark joints, and the dust that the wind leaves on them.
+  if(paving>.5&&exoStream>20.){
+    float laid=smoothstep(24.,26.5,exoStream+1.6*(coarse-.5))*(1.-cliff);vec3 l=rock+paveAt;
+    vec2 s=vec2(dot(l,paveEast),dot(l,paveNorth))/vec2(3.4,2.1);s.x+=.37*mod(floor(s.y),3.);
+    vec2 f=min(fract(s),1.-fract(s))*vec2(3.4,2.1);float far=smoothstep(.12,.7,pixelSize),tone=fract(sin(dot(floor(s),vec2(12.9898,78.233)))*43758.5453);
+    float joint=(1.-smoothstep(.012,.03+pixelSize*1.1,min(f.x,f.y)))*(1.-far),dust=smoothstep(.5,.8,coarse+.3*(fine-.5));
+    vec3 slab=vec3(.082,.07,.062)*(.72+.5*mix(tone,.5,far))*(.6+.55*fine+.5*(grit-.5)+.9*(micro-.5));
+    c=mix(c,mix(mix(slab,slab*.42,joint),c*.8,dust*.6),laid);
+    soilHeight=mix(soilHeight,.03*fine+.02*mix(tone,.5,far)-.05*joint+.012*micro,laid*(1.-.6*dust));soilWet=max(soilWet,laid*(1.-joint)*(1.-dust)*.16);
+  }
   // The river: a dark bed, threads of light drawn along the current, a bright and broken edge.
   float bank=abs(exoStream);water=1.-smoothstep(.86,1.02,bank+.14*(fine-.5));
   if(water>0.){

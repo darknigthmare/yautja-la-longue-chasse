@@ -17,7 +17,7 @@ import type {FindScene} from './spaceFindsSession';
 
 const vec=()=>new T.Vector3();
 function sky(noise:T.Texture){
-  const u={noiseMap:{value:noise},tint:{value:new T.Color()},sunA:{value:vec()},sunB:{value:vec()},
+  const u={noiseMap:{value:noise},tint:{value:new T.Color()},sunA:{value:vec()},sunB:{value:vec()},sunC:{value:vec()},hueC:{value:new T.Color()},third:{value:0},
     radii:{value:new T.Vector2()},hueA:{value:new T.Color()},hueB:{value:new T.Color()},offset:{value:0},pulsar:{value:0}};
   const mesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
     uniforms:u,depthTest:false,depthWrite:false,
@@ -29,7 +29,7 @@ function sky(noise:T.Texture){
       }`,
     fragmentShader:dust+`
       varying vec3 sky;
-      uniform vec3 tint,sunA,sunB,hueA,hueB;
+      uniform vec3 tint,sunA,sunB,sunC,hueA,hueB,hueC;uniform float third;
       uniform vec2 radii;
       uniform float offset,pulsar;
       vec3 disc(vec3 direction,vec3 sun,float r,vec3 hue){
@@ -45,6 +45,7 @@ function sky(noise:T.Texture){
         vec3 color=vec3(.004,.008,.021)+(.045+.4*band*lane)*mix(vec3(.11,.18,.33),tint,.48)*a;
         color+=disc(n,sunA,radii.x,hueA);
         if(radii.y>0.)color+=disc(n,sunB,radii.y,hueB);
+        if(third>0.)color+=disc(n,sunC,third,hueC);
         if(pulsar>.5)color+=hueA*exp(-abs(n.x-sunA.x)*180.-distance(n,sunA)*7.)*.46;
         gl_FragColor=vec4(color,1.);
       }`,
@@ -93,10 +94,13 @@ const palette:Record<string,[number,number,number]>={
   desert:[0x754331,0xeab981,0xfbb969],ocean:[0x103367,0x5ecabf,0x95d3ff],
   fungal:[0x3e2651,0xa27ca7,0xf5ace4],ruins:[0x2a4156,0xc2a582,0x9de2ff],
 };
+const tone=(b:StarNode)=>parseInt(b.accent.slice(1),16);
 function globe(b:StarNode,noise:T.Texture,geometry:T.SphereGeometry){
   // A solid world shows from orbit the colours its ground will have.
   const i=b.kind==='gas-giant'?undefined:identityOf(b),t=i?.tones[1];
-  const [sea,rock,air]=t?[i.stream?blend(t[0],parseInt(i.stream.hues[0].slice(1),16),.6):blend(t[0],t[3],.35),blend(t[1],t[3],.42*i.plants.density),t[2]]:palette[b.biome]??palette.ruins;
+  const [sea,rock,air]=t?[i.stream?blend(t[0],parseInt(i.stream.hues[0].slice(1),16),.6):blend(t[0],t[3],.35),blend(t[1],t[3],.42*i.plants.density),t[2]]:
+    // A giant is banded in its own hue: dark belts, pale zones and a warm rim, never the same blue for all.
+    b.kind==='gas-giant'?[blend(tone(b),0x2a1a14,.55),blend(tone(b),0x3a2418,.38),blend(tone(b),0xfff2dc,.5)]:palette[b.biome]??palette.ruins;
   const u={noiseMap:{value:noise},star:{value:vec()},sea:{value:new T.Color(sea)},rock:{value:new T.Color(rock)},
     air:{value:new T.Color(air)},base:{value:seedOf(b.id)%191},gas:{value:Number(b.kind==='gas-giant')},
     moon:{value:Number(b.kind==='moon')},phase:{value:0}};
@@ -138,7 +142,7 @@ function globe(b:StarNode,noise:T.Texture,geometry:T.SphereGeometry){
       // The air itself is drawn over the globe. This only softens its last edge.
       color+=air*(gas>.5?1.:.3)*(1.-moon*.77)*edge*(.13+.84*smoothstep(-.33,.68,mu));
       // Bright lands and clouds keep their drawing instead of burning white.
-      gl_FragColor=vec4(gas>.5?color:1.-exp(-color*.9),1.);
+      gl_FragColor=vec4(1.-exp(-color*(gas>.5?1.25:.9)),1.);
       #include <colorspace_fragment>
     }`});
   const body=new T.Mesh(geometry,mat);
@@ -186,6 +190,8 @@ function release(root:T.Object3D,sharedRootGeometry=false){
  * and port approaches in metres. Only the shared noise texture is borrowed. */
 export class StarView{
   readonly sunlight=vec();
+  /** The other suns of the system, in the frame of the ground. w: 1 when there is one. */
+  readonly others=[0,1].map(()=>new T.Vector4(0,1,0,0));
   readonly destination=vec();
   private readonly camera=new T.PerspectiveCamera();
   private readonly background=new T.Scene();
@@ -202,6 +208,8 @@ export class StarView{
   private readonly field=stars();
   private readonly air:SkyShells;
   private readonly toSun=vec();
+  /** Direction of the nearest other worlds as seen from the camera, and the sine of their apparent radius. */
+  readonly discs=[0,1,2,3].map(()=>new T.Vector4(0,1,0,0));
   private readonly noise:T.Texture;
   private active?:StarSystem;
   private station?:ReturnType<typeof portModel>;
@@ -253,7 +261,7 @@ export class StarView{
     cam.updateProjectionMatrix();cam.updateMatrixWorld();
     const eye=c.position.clone().applyQuaternion(basis).add(f.position);
     const delta=(id:string)=>vec().copy(relative(id)).sub(eye);
-    const u=this.dust.u,[a,b]=s.suns;
+    const u=this.dust.u,[a,b,third]=s.suns;
     this.destination.copy(delta(f.target)).normalize().transformDirection(cam.matrixWorldInverse);
     u.sunA.value.copy(delta(a.id));u.radii.value.x=a.radius/u.sunA.value.length();
     u.sunA.value.normalize();u.hueA.value.setHex(a.color);
@@ -262,7 +270,17 @@ export class StarView{
       u.sunB.value.copy(delta(b.id));u.radii.value.y=b.radius/u.sunB.value.length();
       u.sunB.value.normalize();u.hueB.value.setHex(b.color);
     }
-    this.sunlight.copy(u.sunA.value).applyQuaternion(basis.invert());
+    u.third.value=0;
+    if(third){
+      u.sunC.value.copy(delta(third.id));u.third.value=third.radius/u.sunC.value.length();
+      u.sunC.value.normalize();u.hueC.value.setHex(third.color);
+    }
+    const local=basis.invert();
+    this.sunlight.copy(u.sunA.value).applyQuaternion(local);
+    this.others.forEach((o,i)=>{
+      const v=vec().copy(i?u.sunC.value:u.sunB.value).applyQuaternion(local);
+      o.set(v.x,v.y,v.z,(i?third:b)?1:0);
+    });
     this.key.position.copy(u.sunA.value);this.toSun.copy(u.sunA.value);
     this.field.material.uniforms.ratio.value=renderer.getPixelRatio();
     renderer.autoClear=true;renderer.render(this.background,cam);renderer.autoClear=false;
@@ -277,6 +295,12 @@ export class StarView{
       w.d=w.offset.length();
       return w.d<4200&&w.d>1&&this.frustum.intersectsSphere(this.bounds.set(w.offset,w.extent));
     }).sort((a,b)=>b.d*b.b.radius-a.d*a.b.radius);
+    // The nearest worlds that stand clear of the one underfoot: by day its air lets them through.
+    const near=visible.filter(w=>w.d>1.05).sort((a,b)=>a.d-b.d);
+    this.discs.forEach((o,i)=>{
+      const w=near[i];
+      if(w){const v=vec().copy(w.offset).normalize().applyQuaternion(basis);o.set(v.x,v.y,v.z,1/w.d);}else o.set(0,1,0,0);
+    });
     for(const world of visible){
       if(visible.some(front=>hiddenGlobe(front,world)))continue;
       const {body,b:planet,u:uniforms,d,offset}=world;

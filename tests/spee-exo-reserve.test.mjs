@@ -19,8 +19,8 @@ function fallen(more) {
   Object.assign(p, {mode: 'stunned', stun: 100, since: h.tick, until: h.tick + 900}); return {k, h, p, at: {x: p.x, z: p.z + 1}};
 }
 
-test('quatre pays ouverts : chaque lieu, dépose et vaisseau est au sec, atteignable par les pistes', () => {
-  assert.equal(RESERVES.length, 4);
+test('cinq pays ouverts : chaque lieu, dépose et vaisseau est au sec, atteignable par les pistes', () => {
+  assert.equal(RESERVES.length, 5);
   for (const w of RESERVES) {
     const k = countryOf(w.body); assert.equal(w.places.length, 7, w.id); assert.equal(w.drops.length, 3);
     for (const at of [...w.drops.map(d => d.at), w.ship, w.escape]) { const p = k.point(...at), back = k.local(...Object.values(vec(p, k.radius))); assert.ok(Math.hypot(back.x - at[0], back.z - at[1]) < .01, w.id + ' ' + at); assert.ok(Math.abs(at[0]) < w.reach && Math.abs(at[1]) < w.reach); assert.ok(Math.abs(k.stream(...at)) > 1, w.id + ' au sec ' + at); }
@@ -79,6 +79,15 @@ test('la session rend la chasse jouée, l’écrit une fois, et garde un registr
   Object.assign(log.exo, countryOf('reserve-vharuun').point(RESERVES[0].ship[0] + 8, RESERVES[0].ship[1])); for (let i = 0; i < 80 && !s.over; i++) s.step(log, .05, now); assert.ok(s.over);
   const report = s.close(jd); assert.equal(report.lost, false); assert.equal(report.escaped, 1); assert.equal(s.close(jd), null); assert.equal(JSON.parse(map.get(api.RESERVE_KEY)).hunts.length, 1);
   map.set(api.RESERVE_KEY, '{"version":9}'); const later = new api.ExoReserveSession(store); assert.ok(later.warning); later.persist(); assert.equal(map.get(api.RESERVE_KEY), '{"version":9}');
+});
+
+test('au camp des dépouilles, trancher les liens demande de tenir ; le captif désigne alors les proies', () => {
+  const store = {getItem: () => null, setItem: () => {}}, s = new api.ExoReserveSession(store), log = api.dropLog(order('oth-varr'), site, jd), k = countryOf('reserve-oth-varr'), post = api.kinAt(k), now = {events: [], dodging: false, veiled: true, holding: false, heat: false, high: 0};
+  s.open(order('oth-varr')); s.step(log, .05, now); assert.equal(s.readout(log).kin, null, 'trop loin'); assert.equal(api.kinAt(countryOf('reserve-vharuun')), null);
+  Object.assign(log.exo, k.point(post.x + Math.sin(post.heading) * 1.6, post.z - Math.cos(post.heading) * 1.6)); s.step(log, .05, {...now, holding: true}); assert.ok(s.readout(log).kin.progress > 0); assert.ok(s.target(log));
+  s.step(log, .05, now); assert.equal(s.readout(log).kin.progress, 0, 'lâcher annule'); assert.equal(s.scene(log).kin.freed, null);
+  for (let i = 0; i < 60; i++) s.step(log, .05, {...now, holding: true});
+  assert.ok(s.scene(log).kin.freed >= 0); assert.equal(s.readout(log).kin, null); assert.ok(s.readout(log).prey.every(p => p.known));
 });
 
 test('les coups de feu se font entendre de loin ; les deux portes latérales mènent au conseil', () => {

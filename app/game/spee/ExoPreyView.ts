@@ -2,6 +2,8 @@ import * as T from 'three';
 import {bend, poses, type Pose} from './ExoBannedView';
 import {animateHunter} from './models';
 import {bear, human, muzzle, type HumanLook} from './humanPrey';
+import {unmask, yautja} from './yautjaHunter';
+import {kinAt} from './exoReserveSession';
 import {inPlay, preyOf, type Prey} from './reservePrey';
 import type {ReserveScene} from './exoReserveSession';
 import type {ExoPoint} from './exoTerrain';
@@ -19,6 +21,8 @@ const SEARCH: Pose = {...poses.rest, lean: -.12, hr: .1, kr: -.24, hl: .28, kl: 
 /** One knee on the ground, at the beacon. */
 const CALL: Pose = {...poses.care, lean: -.12, head: .1};
 
+/** Hung forward from the post, both arms dragged back around it. */
+const HUNG: Pose = {...poses.rest, lean: -.42, head: -.12, rx: -.75, ry: .1, rz: .95, re: .12, lx: -.7, ly: -.1, lz: -1.05, le: .1, hr: -.12, kr: -.42, hl: .1, kl: -.5};
 /** Grass lies flat under who has fallen, so that nobody is lost in it. */
 export const lying = ({hunt, country}: ReserveScene) => hunt.prey.filter(p => p.mode === 'stunned' || p.mode === 'taken' || p.mode === 'dead').map(p => ({...country.point(p.x, p.z), clear: 1.5}));
 /** The people of a reserve: bodies, shots, footprints. */
@@ -28,6 +32,7 @@ export class ExoPreyView {
   private readonly prints = new T.InstancedMesh(sole(), new T.MeshBasicMaterial({color: 0x0b0906, transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}), STEPS);
   private readonly rounds = Array.from({length: 6}, () => new T.Mesh(new T.CylinderGeometry(.012, .02, 1, 5, 1, true).rotateX(Math.PI / 2), glow(0xffd9a0, .8)));
   private readonly flash = Array.from({length: 4}, () => { const g = new T.Group(); g.add(new T.Mesh(new T.ConeGeometry(.07, .34, 9, 1, true).rotateX(-Math.PI / 2).translate(0, 0, -.17), glow(0xffb04a, .85)), new T.Mesh(new T.SphereGeometry(.055, 10, 8), glow(0xfff0c8, 1))); return g; });
+  private kin?: {group: T.Group; bonds: T.Object3D; now: Pose};
   constructor() { this.prints.frustumCulled = false; this.prints.renderOrder = 1; this.root.add(this.prints, ...this.rounds, ...this.flash); this.root.visible = false; }
 
   private body(p: Prey) {
@@ -38,7 +43,7 @@ export class ExoPreyView {
   }
   update(scene: ReserveScene | null | undefined, v: PreyFrame) {
     this.root.visible = !!scene;
-    if (!scene) { if (this.bodies.size) { for (const [id, b] of this.bodies) { b.group.removeFromParent(); b.mats.forEach(m => m.dispose()); v.places.delete('proie/' + id); } this.bodies.clear(); } return; }
+    if (!scene) { if (this.bodies.size) { for (const [id, b] of this.bodies) { b.group.removeFromParent(); b.mats.forEach(m => m.dispose()); v.places.delete('proie/' + id); } this.bodies.clear(); } this.loose(); return; }
     const {hunt: h, country: k} = scene, here = (x: number, z: number) => v.at(k.point(x, z)), tick = h.tick + h.units; let fired = 0;
     for (const p of h.prey) {
       const b = this.body(p), at = k.point(p.x, p.z), to = v.at(at), {group} = b, trunk = group.children[0], near = !!b.spot && b.spot.distanceTo(to) < 6;
@@ -67,7 +72,21 @@ export class ExoPreyView {
       const s = h.shots[i]; m.visible = !!s; if (!s) return; const a = here(s.from.x, s.from.z), c = here(s.to.x, s.to.z); a.y += 1.42; c.y += 1.15; const t = clamp((tick - s.since) / Math.max(1, s.until - s.since), 0, 1), l = Math.min(5, a.distanceTo(c));
       m.position.lerpVectors(a, c, t); m.lookAt(c); m.scale.set(1, 1, l);
     });
-    this.step(scene, v, here);
+    this.step(scene, v, here); this.captive(scene, v, here);
+  }
+  private loose() { this.kin?.group.removeFromParent(); this.kin = undefined; }
+  /** The captive of the camp: bare-faced, wrists strapped behind the post; once free, on their feet, one arm towards the prey. */
+  private captive({kin, country: k}: ReserveScene, v: PreyFrame, here: (x: number, z: number) => T.Vector3) {
+    const spot = kin && kinAt(k), to = spot && here(spot.x, spot.z); if (!kin || !spot || !to || to.distanceTo(v.feet) > 260) { if (this.kin) this.kin.group.visible = false; return; }
+    if (!this.kin) {
+      const group = yautja('jungle'), leather = new T.MeshStandardMaterial({color: 0x5a2f1a, roughness: .92}), bonds: T.Object3D[] = []; unmask(group, 1);
+      for (const s of [1, -1]) { const wrap = new T.Group(), arm = group.getObjectByName('elbow' + s)!; for (let i = 0; i < 9; i++) { const m = new T.Mesh(new T.TorusGeometry(.066 - .0016 * i, .0125, 6, 16).rotateX(Math.PI / 2 + .12 * Math.sin(i * 2.3)), leather); m.position.y = -.1 - i * .024; wrap.add(m); } const strap = new T.Mesh(new T.CylinderGeometry(.016, .02, .7, 6), leather); strap.position.set(-.14 * s, -.3, .28); strap.rotation.set(-1.15, 0, .5 * s); wrap.add(strap); arm.add(wrap); bonds.push(wrap); }
+      group.userData.bonds = bonds; this.root.add(group); this.kin = {group, bonds: bonds[0], now: {...HUNG}};
+    }
+    const {group, now} = this.kin, free = kin.freed !== null, goal = !free ? HUNG : kin.freed! < 2 ? poses.spent : kin.freed! < 9 ? {...poses.rest, rx: 1.45, rz: .12, re: .08, head: .05} : poses.rest, f = 1 - Math.exp(-v.dt * 3.2);
+    for (const key of Object.keys(goal) as (keyof Pose)[]) now[key] = lerp(now[key], goal[key], f);
+    group.visible = true; group.position.copy(to); group.rotation.set(0, -v.yaw(k.point(spot.x, spot.z), spot.heading), 0); animateHunter(group, v.time, false, false); bend(group.children[0], now, 0, v.time * (free ? 1 : 1.7));
+    for (const b of group.userData.bonds as T.Object3D[]) b.visible = !free;
   }
   /** Footprints near the hunter: dark hollows for the eye, warm ones for the mask while they are fresh. */
   private step({hunt: h, country: k}: ReserveScene, v: PreyFrame, here: (x: number, z: number) => T.Vector3) {
