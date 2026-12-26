@@ -31,18 +31,18 @@ for (const [row, {z, from, step, ids}] of Object.entries(ROWS)) ids.forEach((id,
   const key = row + "-" + i + "-" + id, x = from + i * step;
   if (row === "crowd" || row === "trades") {
     const kind = types[id], worn = looks.person(id, key, kind.armed);
-    entities.push({id: key, kind: "npc", model: row === "crowd" ? undefined : kind.model, x, y: 0, z, facing, person: worn, scale: worn.scale, color: worn.coat, surrendered: !kind.armed});
+    entities.push({id: key, kind: "npc", model: row === "crowd" ? undefined : kind.model ?? id, x, y: 0, z, facing, person: worn, scale: worn.scale, color: worn.coat, surrendered: !kind.armed});
   } else {
     const coat = looks.animal(id, key);
     entities.push({id: key, kind: "animal", model: coat.shape ? undefined : species[id], x, y: coat.shape?.kind === "bird" ? 1.2 : 0, z, facing, tint: coat.tint, shape: coat.shape, scale: coat.scale});
   }
 });
-let view = {x: 37, z: 39, half: 6};
+let view = {x: 37, z: 39, half: 6}, eye: {x: number; z: number; yaw: number; fov: number} | null = null;
 const frame = (seconds: number) => {
   scene.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio);
-  scene.render({target: {x: view.x, y: 0, z: view.z}, feet: {x: view.x, y: 40, z: view.z}, yaw: 0, zoomHalfHeight: view.half, entities, thermal: false, seconds: seconds / 1000});
+  scene.render({target: {x: view.x, y: 0, z: view.z}, feet: eye ? {x: eye.x, y: 0, z: eye.z} : {x: view.x, y: 40, z: view.z}, yaw: 0, ...(eye ? {firstPerson: {yaw: eye.yaw, pitch: 0, fovDegrees: eye.fov}} : {}), zoomHalfHeight: view.half, entities, thermal: false, seconds: seconds / 1000});
   requestAnimationFrame(frame);
 };
 scene.setCutaway(false);
 requestAnimationFrame(frame);
-Object.assign(window, {__islesLook: {rows: ROWS, entities: () => entities.length, look: (x: number, z: number, half: number) => { view = {x, z, half}; }, stats: () => scene.stats()}});
+Object.assign(window, {__islesLook: {rows: ROWS, entities: () => entities.length, look: (x: number, z: number, half: number) => { view = {x, z, half}; eye = null; }, stand: (x: number, z: number, yaw: number, fov: number) => { view = {x, z, half: 6}; eye = {x, z, yaw, fov}; }, stats: () => scene.stats()}});

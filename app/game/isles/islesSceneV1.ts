@@ -18,8 +18,9 @@ import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisio
 import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from "../HuntCanvas";
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
-import {islesBlendPoseV1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./islesActorPoseV1";
-import {applyIslesBodyPoseV1} from "./islesPoseRigV1";
+import {islesBlendPoseV1, ISLES_NEUTRAL_POSE_V1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./islesActorPoseV1";
+import {applyIslesBodyPoseV1, forgetIslesLimbsV1} from "./islesPoseRigV1";
+import {HUMAN_WEAPONS_URL_V1, armHumanV1, humanBodyForV1, humanDetailV1, humanMotionV1, humanRigV1, humanUrlV1, humanWeaponForV1, poseHumanV1, tintHumanV1, type HumanMotionV1, type HumanRigV1} from "./islesHumanBodyV1";
 import type {IslesBossAppearanceV1} from "./islesBossAppearanceV1";
 import {islesCostumeFinishV1, islesCostumeTextureV1} from "./islesBossSculptV1";
 import {createIslesBossRigV1} from "./islesBossRigV1";
@@ -1622,6 +1623,31 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   }
   let modelsReady = 0;
   const modelDimensions=new Map<string,{width:number;height:number;length:number}>();
+  /** Replaces the simple volume of a person by its modelled body (islesHumanBodyV1), once loaded. The volume only shows if the file
+   * is missing. `still`: a body nobody moves (a host held by the resin). */
+  function attachHuman(slot: Slot, entity: IslesViewEntityV1, shell: Group, volume: Group, still?: IslesBodyPoseV1): void {
+    if (!options.models) return;
+    const type = entity.kind === "npc" ? entity.model : undefined, look = entity.person;
+    volume.visible = false;
+    void modelCache.bind(humanUrlV1(humanBodyForV1(type, entity.id, entity.kind === "human" || !entity.surrendered && !still)), HUMAN_WEAPONS_URL_V1, slot.resources, (gltf, weapons) => {
+      const model = slot.resources.tree(cloneSkinned(gltf.scene)), rig = humanRigV1(model);
+      if (!rig) return;
+      const signature = islesEntityVisionSignatureV268(entity), dress = (material: Material) => slot.resources.material(withCutaway(material.clone(), uniforms, true, false, false, false, signature));
+      const tints = {skin: look?.skin ?? "#c79a74", coat: entity.color ?? look?.coat ?? "#6b6b52", legs: look?.legs ?? "#4d5640", hair: look?.hair ?? "#3a2a1c", hat: look?.hat ?? "#3a3d3a"};
+      model.traverse(object => { const mesh = object as Mesh; if (mesh.isMesh) mesh.material = tintHumanV1(dress(mesh.material as Material), tints); });
+      if (look) model.scale.set(look.build, 1, 1 + (look.build - 1) * 0.7);
+      shell.remove(volume); shell.add(model); forgetIslesLimbsV1(slot.object);
+      const kind = humanWeaponForV1(type);
+      slot.human = {rig, motion: {}, arm() {
+        const source = weapons?.scene.getObjectByName(kind), fore = source?.getObjectByName(kind + "-avant");
+        if (rig.gun || !source || !fore) return;
+        const gun = slot.resources.tree(source.clone()); gun.traverse(object => { const mesh = object as Mesh; if (mesh.isMesh) { mesh.material = dress(mesh.material as Material); mesh.castShadow = true; } });
+        armHumanV1(rig, gun, fore.position, kind === "pistolet");
+      }};
+      if (still) { humanDetailV1(rig, 20); poseHumanV1(rig, still, 0, 0, false); }
+      modelsReady++;
+    }).then(() => { if (!slot.human) volume.visible = true; });
+  }
   /** Puts the model into `fallback` once loaded; the fallback volume is hidden then. */
   function withModel(entity: IslesViewEntityV1, fallback: Group): Slot {
     const object = new Group(); object.add(fallback);
@@ -1755,7 +1781,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     withCutaway(material, uniforms, true, false, false, false, islesEntityVisionSignatureV268(entity)));
   /** `bossBody`: the plain volume of a principal; `boss`: the costume worn over the same place in the subjective view; `bossStoodAt`:
    * clock of the last frame it stood, for its fall. */
-  interface Slot { boss?: ReturnType<typeof createIslesBossRigV1>; bossBody?: Group; bossStoodAt?: number; patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
+  interface Slot { human?: {rig: HumanRigV1; motion: HumanMotionV1; arm(): void}; boss?: ReturnType<typeof createIslesBossRigV1>; bossBody?: Group; bossStoodAt?: number; patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
     /** Eased pose and phase of the legs (in cycles) of a posed body. */
     poseV1?: IslesBodyPoseV1; strideV1?: number; infestationKey?: string;
     /** Ring of the telegraph of a boss attack (ISLES-IA-ANIM-2), added to the scene, not to the posed body. */
@@ -1915,10 +1941,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const shape=new Mesh(new DodecahedronGeometry(entity.size?.[0]??.12,0),material);group.add(shape);return ownSlot({object:group,kind:entity.kind});
     }
     if (entity.kind === "human") {
-      const body = buildHuman(uniforms, entity.color ?? "#a8742f");
-      if (entity.id === "boss:kost" || entity.id === "boss:hale") return ownSlot({object: new Group().add(body), kind: entity.kind, bossBody: body});
-      if (!islesPatrolTypeV1(entity)) return ownSlot({object: body, kind: entity.kind});
-      return ownSlot({object: new Group().add(body), kind: entity.kind, patrol: islesPatrolStateV1(entity, body)});
+      const volume = buildHuman(uniforms, entity.color ?? "#a8742f"), body = new Group().add(volume), boss = entity.id === "boss:kost" || entity.id === "boss:hale";
+      const slot = ownSlot({object: new Group().add(body), kind: entity.kind, ...(boss ? {bossBody: body} : islesPatrolTypeV1(entity) ? {patrol: islesPatrolStateV1(entity, body)} : {})});
+      attachHuman(slot, entity, body, volume); return slot;
     }
     if (entity.kind === "prey") return ownSlot({object: buildPrey(uniforms), kind: entity.kind});
     if (entity.kind === "plane") return ownSlot({object: buildPlane(uniforms), kind: entity.kind});
@@ -1930,7 +1955,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       // A Bad Blood is a Yautja among the humans of the island: the hunter volume, in its own armour colour.
       const outcast = entity.person?.hunter ? buildHunter(uniforms, entity.person.coat).group : null;
       if (outcast) outcast.scale.setScalar(entity.person!.scale);
-      const body = outcast ?? buildHuman(uniforms, entity.color ?? "#6b6b52", entity.person), slot = withModel(entity, body);
+      const volume = outcast ?? buildHuman(uniforms, entity.color ?? "#6b6b52", entity.person), body = new Group().add(volume), slot = withModel(entity, body);
+      if (!outcast && !(entity.model && options.models?.[entity.model])) attachHuman(slot, entity, body, volume);
       // A GLB has an authored facing and animation. Reserve it even while loading.
       if (entity.model && !options.models?.[entity.model] && islesPatrolTypeV1(entity)) slot.patrol = islesPatrolStateV1(entity, body);
       return slot;
@@ -2019,16 +2045,18 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       group.add(hive);
     } else if (spec.host && spec.cocoon) {
       // A host of the hive stands glued to its wall, facing out; only its head and limbs show out of the resin.
-      const body = spec.host.person ? buildHuman(uniforms, "#7a6a58") : buildPrey(uniforms, "#7a6a58");
+      const volume = spec.host.person ? buildHuman(uniforms, "#7a6a58") : buildPrey(uniforms, "#7a6a58"), body = new Group().add(volume);
       if (!spec.host.person) { body.rotation.x = -Math.PI / 2; body.position.set(0, 0.9, 0); }
       group.add(body);
       slot = ownSlot({object: group, kind: entity.kind});
+      if (spec.host.person) attachHuman(slot, entity, body, volume, {...ISLES_NEUTRAL_POSE_V1, look: 0.5, crouch: 0.15});
       group.add(infestationKit.parts("ruche-cocon", COCOON_PARTS));
     } else if (spec.host) {
       // A taken host lies on its back; the resin holds it and the larva shows on its chest.
-      const body = spec.host.person ? buildHuman(uniforms, "#7a6a58") : buildPrey(uniforms, "#7a6a58");
-      body.rotation.z = Math.PI / 2; body.position.y = 0.35; group.add(body);
+      const volume = spec.host.person ? buildHuman(uniforms, "#7a6a58") : buildPrey(uniforms, "#7a6a58"), body = new Group().add(volume);
+      volume.rotation.z = Math.PI / 2; volume.position.y = 0.35; group.add(body);
       slot = ownSlot({object: group, kind: entity.kind});
+      if (spec.host.person) { body.rotation.x = -Math.PI / 2; body.position.set(0, 0.14, 0.9); volume.rotation.set(Math.PI / 2, 0, 0); attachHuman(slot, entity, body, volume, {...ISLES_NEUTRAL_POSE_V1, fall: 1}); }
       const larva = infestationKit.standard("larve"); larva.scale.setScalar(0.5); larva.position.set(0, 0.7, 0); group.add(larva);
     } else {
       slot = ownSlot({object: group, kind: entity.kind});
@@ -2462,19 +2490,27 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         object.position.y += entity.kind === "npc" ? 0.3 : 0.2;
       }
       const costumed = presentBoss(slot, entity, state.seconds, !!firstPerson);
-      if (entity.kind === "human" && !costumed) {
+      if (entity.kind === "human" && !costumed && !slot.human) {
         object.rotation.z = entity.downed ? Math.PI / 2 : 0;
         if (entity.downed) object.position.y += 0.3;
       }
       // A posed body (people, animals, bosses drawn as volumes or models): crouch, lean, limbs, a fall that takes its time.
-      if (entity.pose && !slot.modular && !slot.houndSprite && (entity.kind === "npc" || entity.kind === "human" || entity.kind === "animal")) {
+      const dtHuman = Math.max(0, Math.min(0.1, state.seconds - lastSeconds)), drawn = entity.pose ?? (slot.human && !costumed && entity.kind !== "infestation" ? humanMotionV1(slot.human.motion, entity, dtHuman) : undefined);
+      if (drawn && !slot.modular && !slot.houndSprite && (entity.kind === "npc" || entity.kind === "human" || entity.kind === "animal")) {
         const dt = Math.max(0, Math.min(0.1, state.seconds - lastSeconds));
-        slot.poseV1 = islesBlendPoseV1(slot.poseV1, entity.pose, ISLES_POSE_TUNING_V1.smoothing, dt);
+        slot.poseV1 = islesBlendPoseV1(slot.poseV1, drawn, ISLES_POSE_TUNING_V1.smoothing, dt);
         slot.strideV1 = ((slot.strideV1 ?? 0) + dt * slot.poseV1.stride) % 1024;
         object.rotation.set(0, entity.facing, 0);
         object.position.y = entity.y + standingLift(entity.x, entity.y, entity.z);
         // The costume has its own joints, crouch and fall: posing it as well would bend it twice.
-        if (!costumed) applyIslesBodyPoseV1(object, slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", ISLES_POSE_TUNING_V1.crouchSquash);
+        if (!costumed) applyIslesBodyPoseV1(object, slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", slot.human ? 0 : ISLES_POSE_TUNING_V1.crouchSquash);
+        if (slot.human && !costumed) {
+          const armed = (Boolean(slot.patrol) && entity.kind === "npc" && !firstPerson) || !entity.surrendered;
+          if (armed) slot.human.arm();
+          // Seen from above through a parallel lens, only the height of the picture tells how large a person is.
+          humanDetailV1(slot.human.rig, activeView === firstPersonView ? activeView.position.distanceTo(object.position) * Math.tan(firstPersonView.fov * Math.PI / 360) / 0.767 : (view.top - view.bottom) / view.zoom * 0.65);
+          poseHumanV1(slot.human.rig, slot.poseV1, slot.strideV1, state.seconds, armed);
+        }
       }
       // The telegraph of a boss attack: a ring on the ground under it, growing and brightening as the blow comes.
       if ((entity.telegraph ?? 0) > 0 || slot.telegraphV2) {
@@ -2494,10 +2530,11 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       }
       if (entity.kind === "human" || entity.kind === "npc" || slot.patrol) {
         // An unarmed person of the archipelago (`surrendered`) carries nothing; a patrol keeps its weapon in the outside view.
-        const gun = object.getObjectByName("gun");
+        const gun = slot.human ? null : object.getObjectByName("gun");
         if (gun) gun.visible = (Boolean(slot.patrol) && entity.kind === "npc" && !firstPerson) || !entity.surrendered;
       }
-      if (slot.patrol) updatePatrol(slot.patrol, entity, object, slot.resources, state.seconds,
+      if (slot.patrol && slot.human) { if (slot.patrol.mesh) slot.patrol.mesh.visible = false; slot.patrol.body.visible = true; }
+      else if (slot.patrol) updatePatrol(slot.patrol, entity, object, slot.resources, state.seconds,
         firstPerson ? firstPersonView.position : null, billboardYaw);
       if(entity.id==="me"&&slot.hunter&&modularPainter&&hunterTexture&&!slot.modular)attachNative(slot,modularPainter,hunterTexture,hunterOpticsTexture);
       if(entity.kind==="biomask"){

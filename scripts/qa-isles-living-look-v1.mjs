@@ -16,7 +16,7 @@ const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0
 const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-diversite-20261212'));
 await mkdir(out, {recursive: true});
 const bundle = await build({absWorkingDir: root, entryPoints: ['tests/browser/isles-living-look-v1.fixture.tsx'], bundle: true, write: false, format: 'esm',
-  platform: 'browser', jsx: 'automatic', outfile: 'look.js', logLevel: 'silent', external: ['/game/*'], define: {'process.env.NODE_ENV': '"production"'}});
+  platform: 'browser', jsx: 'automatic', outfile: 'look.js', logLevel: 'silent', external: ['/game/*'], define: {'process.env.NODE_ENV': '"production"', 'process.env': '{}'}});
 const js = bundle.outputFiles[0].contents, publicRoot = path.join(root, 'public');
 const missing = [];
 const server = createServer(async (request, response) => {
@@ -49,6 +49,11 @@ try {
       const file = name + (parts > 1 ? '-' + (part + 1) : '') + '.png';
       await writeFile(path.join(out, file), await page.screenshot()); report.captures.push(file);
     }
+  }
+  // À hauteur d'homme : les personnes vues de près, puis à l'autre bout de la rangée.
+  for (const [name, at] of Object.entries({oeil: [28.5, 43, Math.PI, 60], 'oeil-gardes': [48.5, 42.6, Math.PI, 60], 'oeil-visage': [27, 40.7, Math.PI, 45], 'oeil-loin': [37, 52, Math.PI, 60]})) {
+    await page.evaluate(at => window.__islesLook.stand(...at), at); await page.waitForTimeout(1500);
+    await writeFile(path.join(out, name + '.png'), await page.screenshot()); report.captures.push(name + '.png');
   }
   assert.deepEqual(report.errors, []);
   report.status = 'CAPTURED_VISUAL_REVIEW_SEPARATE';
