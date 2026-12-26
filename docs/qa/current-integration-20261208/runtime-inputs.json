@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9973,
-  "bytes": 3689408287,
+  "bytes": 3689422625,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11460,8 +11460,8 @@
     },
     {
       "path": "app/game/spee/ExoMatter.ts",
-      "bytes": 11691,
-      "sha256": "aefebf70b61e5104d0f81bd5f955a642cd77a9f382960a04b5a73f7350590fd1"
+      "bytes": 12432,
+      "sha256": "13a447e0026f1c4e09c2d986a9b4b59ce68e206e5309c2b28ba6acc8de514019"
     },
     {
       "path": "app/game/spee/ExoMissionView.ts",
@@ -12845,8 +12845,8 @@
     },
     {
       "path": "app/game/spee/exoLiving.ts",
-      "bytes": 16991,
-      "sha256": "9fc03691681517faad5f5a4b2ceacf1a653c4a3034e76d106268225cab99367c"
+      "bytes": 17853,
+      "sha256": "0c70e38c7c00ac4d7f420ecb7bb616ab236d607744ad92b49e50decb864b6244"
     },
     {
       "path": "app/game/spee/exoMissionSession.ts",
@@ -13110,8 +13110,8 @@
     },
     {
       "path": "app/game/spee/flagshipPlates.ts",
-      "bytes": 4163,
-      "sha256": "6b0ed0893296cbda893540cbb42f324a271c04238c9550cab4ea642c4e36fc5b"
+      "bytes": 5048,
+      "sha256": "5fc81f499f18320a216f904bd4c697c50fb4c2bad2e338f14596400f41a6f567"
     },
     {
       "path": "app/game/spee/flagshipShell.ts",
@@ -13440,8 +13440,8 @@
     },
     {
       "path": "app/game/spee/sculpt.ts",
-      "bytes": 12775,
-      "sha256": "ff5b9e88085fdc567b7acb6f7026ddccf44437e3de0304d5825a1b5f7413d420"
+      "bytes": 13480,
+      "sha256": "bf6374f66519e7be63699287cce745f058046f68d061a0e05acdea1204e4ca7d"
     },
     {
       "path": "app/game/spee/simulation.ts",
@@ -13665,8 +13665,8 @@
     },
     {
       "path": "app/game/spee/yautjaHunter.ts",
-      "bytes": 15236,
-      "sha256": "003eb70dc6cee72d1d69f33a03a14b8af3e173bdfc4c0c16202b489c507c278f"
+      "bytes": 15274,
+      "sha256": "fcc7a27b28ec143aa6f8a6afb43c687831078d90619e02d7d574d825f85414cf"
     },
     {
       "path": "app/game/spee/yautjaLocks.ts",
@@ -13675,8 +13675,8 @@
     },
     {
       "path": "app/game/spee/yautjaMasks.ts",
-      "bytes": 26766,
-      "sha256": "bbd97e645dac1972f211f9f8510f72dc5f513e5473118bb3cb738497ed98eb2e"
+      "bytes": 37873,
+      "sha256": "a315d5972f56dce30a1c6ee6e51dd1f88bc976ce693d030229375eefe9a8e7e4"
     },
     {
       "path": "app/game/spee/yautjaMedicomp.ts",

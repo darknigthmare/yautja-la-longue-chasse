@@ -1,28 +1,34 @@
 import * as T from 'three';
 import type { Panels } from './Panels';
+import { MATTER_GLSL, matterShade, matterTexture, sheen } from './matter';
 
-// Patine en coordonnées locales, y compris sur les pièces mobiles. Aucun
-// sampler, aucune passe supplémentaire. Atténuer le grain sous le pixel.
+// Patine en coordonnées locales, y compris sur les pièces mobiles. La même couche de
+// métal battu est lue à trois tailles : la tôle vue de loin, puis ses bosses, puis ses rayures.
 export const patina: T.MeshStandardMaterial['onBeforeCompile'] = shader => {
-  shader.vertexShader = 'varying vec3 metalPoint;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
+  shader.uniforms.mMap = {value: matterTexture()};
+  shader.vertexShader = 'varying vec3 metalPoint, metalOut;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
     #include <begin_vertex>
-    metalPoint = position;`);
+    metalPoint = position; metalOut = normal;`);
   shader.fragmentShader = `
-    varying vec3 metalPoint;
-    float fleck(vec3 cell) {
-      vec3 p = fract(floor(cell) * vec3(.1031, .1099, .1177));
-      p += dot(p, p.yzx + 31.71);
-      return fract((p.x + p.z) * p.y);
-    }
+    varying vec3 metalPoint, metalOut;
+    float metalCave, metalRub;
+    ${MATTER_GLSL}
   ` + shader.fragmentShader.replace('#include <color_fragment>', `
     #include <color_fragment>
-    float pixel = length(fwidth(metalPoint));
-    float grain = (fleck(metalPoint * 36.) - .5) * (1. - smoothstep(.038, .115, pixel));
-    float wear = (fleck(metalPoint * vec3(120., 114., 48.)) - .5) * (1. - smoothstep(.016, .055, pixel));
-    diffuseColor.rgb *= .83 + .66 * grain + .45 * wear;
+    vec3 metalFace = normalize(metalOut);
+    vec4 plate = mLook(metalPoint, metalFace, 2., .045, 1.6), dents = mLook(metalPoint.yzx + .3, metalFace.yzx, 2., .27, .8), lines = mLook(metalPoint, metalFace, 2., 1.4, .22);
+    metalCave = smoothstep(.36, .74, plate.z * .3 + dents.z * .45 + lines.z * .25);
+    metalRub = plate.w * .4 + dents.w * .35 + lines.w * .25 - .5;
+    // La suie coule vers l'arrière et reste dans les creux ; les arêtes frottées gardent leur éclat.
+    float run = mLook(metalPoint * vec3(1., 1., .16), metalFace, 2., .5, 0.).w;
+    diffuseColor.rgb *= (.3 + .5 * metalCave) * (.66 + .66 * run);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.06, .048, .036), .5 * smoothstep(.56, .8, run * .5 + metalRub + .3 * (1. - metalCave)));
   `).replace('#include <roughnessmap_fragment>', `
     #include <roughnessmap_fragment>
-    roughnessFactor = clamp(roughnessFactor - .21 * grain - .12 * wear, .32, .79);`);
+    roughnessFactor = clamp(roughnessFactor + .75 * metalRub + .16 * (1. - metalCave), .2, .9);`)
+    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n    normal = mTilt(metalPoint, vViewPosition, normal, vec2(0.));')
+    .replace('#include <emissivemap_fragment>', sheen('metalnessFactor*.8', .35, 'metalCave'))
+    .replace('#include <aomap_fragment>', matterShade('mix(1., metalCave, .6)'));
 };
 
 type XYZ = [number, number, number];
