@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {DEPTH,GALLERY_WIDTH,galleryFront,tunnelRoof} from './gallery';
+import {fallAt} from './voxel';
 import {travel,type ExoTerrain} from './exoTerrain';
 import type {ExoSurface} from './exoSurface';
 import type {ExoChart} from './ExoGround';
@@ -13,10 +14,10 @@ export function galleryCamera(offset:T.Vector3,e:ExoSurface,terrain:ExoTerrain,y
   const eye=1.77;
   const course=e.heading+Math.atan2(offset.x,-offset.z)-yaw;
   const count=Math.ceil(Math.max(reach,Math.abs(offset.y-eye))/.23);
-  let p=e as {lat:number;lon:number},below=!!e.underground;
+  let p=e as {lat:number;lon:number;floor:number},below=!!e.underground;
   for(let i=1;i<=count;i++){
     const q=travel(e,course,reach*i/count,terrain.radius);
-    const step=terrain.step(p,q,below),at=terrain.passage(q,step.underground);
+    const step=terrain.step(p,q,below),at=terrain.passage({...q,floor:step.height},step.underground);
     const y=e.floor+eye+(offset.y-eye)*i/count;
     if(!step.allowed||y<step.height+.26||at?.underground&&y>step.height+at.ceiling-at.floor-.25){
       const free=(i-1)/count;
@@ -27,7 +28,7 @@ export function galleryCamera(offset:T.Vector3,e:ExoSurface,terrain:ExoTerrain,y
       offset.set(offset.x*free,eye+(offset.y-eye)*free,offset.z*free);
       break;
     }
-    below=step.underground;p=q;
+    below=step.underground;p={...q,floor:step.height};
   }
   return true;
 }
@@ -49,16 +50,21 @@ export class ExoGalleryView{
     this.lamp.position.copy(player);this.lamp.position.y+=1.84;
     this.lamp.intensity=at?22:0;
     this.stones.visible=false;
-    if(!chart||!at||!at.underground||!at.site.blocked||e.alert<=4.64)return;
+    if(!chart||!at||!at.underground||e.alert<=4.64)return;
+    const rock=at.site.volume&&fallAt(at.site.volume);
+    if(!at.site.blocked&&!rock)return;
+    const centre=galleryFront(at.local)+(rock?.d??0),dd=at.d-centre,dt=at.t-(rock?.t??0);
+    const reach=Math.max(.001,Math.hypot(dd,dt));
     const obj=this.part,start=chart.position(at.site),yaw=chart.yaw(at.site,at.site.heading);
     const u=Math.sin(yaw),v=Math.cos(yaw);
     for(let i=0;i<this.stones.instanceMatrix.count;i++){
       const time=Math.max(0,6-e.alert-(i*7%11)*.047);
-      const d=galleryFront(at.local)-.2-Math.min(.94,time)*(.8+(i*7%13)/9);
-      const t=1.99*Math.sin(i*93.23);
+      const spread=Math.sin(i*93.23),radius=1.55+time*.72;
+      const d=rock?centre+(dd*radius-dt*.81*spread)/reach:centre-.2-Math.min(.94,time)*(.8+(i*7%13)/9);
+      const t=rock?rock.t+(dt*radius+dd*.81*spread)/reach:1.99*spread;
       const x=start.x+u*d+v*t,z=start.z-v*d+u*t;
-      const floor=chart.surface(x,z)-DEPTH;
-      const fall=tunnelRoof(t)+DEPTH-.1-5*time*time;
+      const floor=chart.surface(x,z)+(rock?.y??-DEPTH);
+      const fall=(rock?2.45:tunnelRoof(t)+DEPTH-.1)-5*time*time;
       const size=(.046+.086*(i%7)/6)*Math.min(1,e.alert*4-18.56);
       obj.position.set(x,floor+Math.max(size,fall),z);
       obj.scale.set(size,size*.89,size*1.27);

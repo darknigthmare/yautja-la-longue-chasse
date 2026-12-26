@@ -6,6 +6,8 @@ import type {SpaceLog} from './space';
 
 export const ANIMAL_LIMIT=48;
 const STEP=.125,TAU=2*Math.PI;
+export const ARCHIVE_LIMIT=12;
+const DISTANT_TICKS=64;
 export const MATURITY=42;
 export const SENSE_RANGE=147;
 const point=({lat,lon}:ExoPoint)=>({lat,lon});
@@ -14,17 +16,36 @@ const saturate=(n:number)=>clamp(n,0,1);
 
 type Grazer=ExoPoint&{home:ExoPoint;heading:number;seed:number;stride:number};
 type Activity='graze'|'flee'|'hunt'|'migrate'|'rest';
+const activities:Activity[]=['graze','flee','hunt','migrate','rest'];
 export type Resident=Grazer&{
   hunter:boolean;energy:number;age:number;rest:number;activity:Activity;plot:number;
 };
 export type Plot=ExoPoint&{food:number;stress:number;litter:number};
+type Away={ticks:number;pending:number;births:number;kills:number;migrations:number;losses:number};
 export type Habitat=RegionIndex&{
   system:string;body:string;ticks:number;plots:(Plot|null)[];animals:Resident[];
   births:number;kills:number;losses:number;migrations:number;drills:number;
+  away?:Away;
 };
-export type Biosphere={regions:Habitat[];fraction:number};
+// Cold cells have no render objects. Preserve the seed exactly, quantise
+// coordinates to 1e-8 degrees, angles to 1e-5 radians and timers to 1 ms.
+type PackedAnimal=[number,number,number,number,number,number,number,number,number,number,number,number,number];
+type Archive=Omit<Habitat,'animals'>&{animals:PackedAnimal[]};
+export type Biosphere={regions:Habitat[];fraction:number;archive?:Archive[]};
 
-type Steering={heading:number;rate:number};
+function pack(h:Habitat):Archive{
+  return {...h,animals:h.animals.map(a=>[a.seed,Math.round(a.lat*1e8),Math.round(a.lon*1e8),
+    Math.round(a.home.lat*1e8),Math.round(a.home.lon*1e8),Math.trunc(a.heading*1e5),
+    Math.trunc(a.stride*1e5),Math.round(a.age*1000),Math.max(1,Math.round(a.energy*1e6)),
+    Math.round(a.rest*1000),a.plot,Number(a.hunter),activities.indexOf(a.activity)])};
+}
+function unpack(h:Archive):Habitat{
+  return {...h,animals:h.animals.map(([seed,lat,lon,u,v,heading,stride,age,energy,rest,plot,hunter,activity])=>
+    ({seed,lat:lat/1e8,lon:lon/1e8,home:{lat:u/1e8,lon:v/1e8},heading:heading/1e5,stride:stride/1e5,
+      age:age/1000,energy:energy/1e6,rest:rest/1000,plot,hunter:!!hunter,activity:activities[activity]}))};
+}
+
+type Steering={heading:number;rate:number;limit?:number};
 type Pose=ExoPoint&{heading:number;stride:number};
 // Interpolation is disposable. Nothing in the renderer can advance a life
 // cycle, and loading a save never needs a stale previous-frame transform.
@@ -107,12 +128,21 @@ function load(log:SpaceLog,e:ExoSurface,b:StarNode,system:string,terrain:ExoTerr
   const indices=nearbyRegions(e,b);
   const fresh:Habitat[]=[];
   for(const index of indices){
-    const region=life.regions.find(r=>r.body===b.id&&r.system===system&&r.x===index.x&&r.y===index.y&&r.z===index.z);
-    const resident=region??makeHabitat(index,b,system,terrain);
+    const same=(r:Habitat|Archive)=>r.body===b.id&&r.system===system&&r.x===index.x&&r.y===index.y&&r.z===index.z;
+    let resident=life.regions.find(same);
+    if(!resident){
+      const i=life.archive?.findIndex(same)??-1;
+      resident=i>=0?unpack(life.archive!.splice(i,1)[0]):makeHabitat(index,b,system,terrain);
+    }
+    if(resident.away?.pending)distantCycle(resident,b,terrain);
     fresh.push(resident);
   }
-  // Keep the entire active window before trimming old, inactive regions.
-  life.regions=[...fresh,...life.regions.filter(r=>!fresh.includes(r))].slice(0,REGION_LIMIT);
+  const warm=[...fresh,...life.regions.filter(r=>!fresh.includes(r))];
+  if(warm.length>REGION_LIMIT){
+    const displaced=warm.splice(REGION_LIMIT).filter(h=>h.animals.length||h.plots.some(Boolean)||h.drills);
+    if(displaced.length)life.archive=[...displaced.map(pack),...life.archive??[]].slice(0,ARCHIVE_LIMIT);
+  }
+  life.regions=warm;
   return fresh;
 }
 
@@ -325,8 +355,12 @@ function deposit(h:Habitat,a:Resident,amount:number){
   const plot=h.plots[a.plot]!;
   plot.litter=saturate(plot.litter+amount);
 }
-function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain,around?:Surroundings):Steering|undefined{
+function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain,around?:Surroundings,ticks=1):Steering|undefined{
   const r=b.radius,home=rangeTo(a,a.home,r),kin=around&&society(h,terrain);
+  if(home.distance>260){
+    a.activity='migrate';
+    return {heading:home.bearing,rate:4,limit:home.distance};
+  }
   const contact=nearest(h,a,r,a.hunter?67:14);
   if(kin&&a.hunter){const chase=packHunt(h,a,kin,around.dark,contact,r);if(chase)return chase;}
   const herd=kin&&!a.hunter?kin.herds.get(a.plot):undefined;
@@ -337,14 +371,17 @@ function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain,around?:Surro
       return {heading:contact.bearing+Math.PI,rate:a.age<MATURITY?3.9:5.1};
     }
     if(!kin&&a.age>=MATURITY&&a.energy<.54){
-      if(contact.distance<=2.25){
+      // Out of sight, integrate pursuit over the interval at the relative
+      // running speed, without granting a remote predator a 67 m bite.
+      const gain=(ticks-1)*STEP*(contact.target.age<MATURITY?3.4:2.2);
+      if(contact.distance<=2.25+gain){
         contact.target.energy=0;deposit(h,contact.target,.36);
         a.energy=1;h.kills++;
         a.activity='rest';
         return {heading:a.heading,rate:0};
       }
       a.activity='hunt';
-      return {heading:contact.bearing,rate:7.3};
+      return {heading:contact.bearing,rate:7.3,limit:contact.distance};
     }
   }
   // One head goes up, the whole family runs the same way.
@@ -353,42 +390,51 @@ function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain,around?:Surro
   if(mood)return mood;
   if(home.distance>22){
     a.activity='migrate';
-    return {heading:home.bearing,rate:2.6};
+    return {heading:home.bearing,rate:2.6,limit:home.distance};
   }
   const plot=h.plots[a.plot]!;
   if(!a.hunter&&a.energy<.98&&plot.food>.005){
-    const meal=Math.min(plot.food,.0021*STEP);
+    const meal=Math.min(plot.food,.0021*STEP*ticks);
     plot.food-=meal;deposit(h,a,meal*.4);
     a.energy=saturate(a.energy+meal*6);
     a.activity='graze';
   }else a.activity='rest';
-  if(h.ticks%896===Math.floor(a.seed*100000)%896||plot.stress>.45&&h.ticks%32===0)migrate(h,a,r,terrain);
+  const phase=Math.floor(a.seed*100000)%896;
+  if((h.ticks+896-phase)%896<ticks||plot.stress>.45&&h.ticks%32<ticks)migrate(h,a,r,terrain);
 }
 /** An encounter can own visitor detection and movement of engaged residents only. */
 export type ResidentControl=(habitat:Readonly<Habitat>,animal:Readonly<Resident>)=>boolean;
-function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?:ResidentControl,around?:Surroundings){
-  const visitor=controlled?undefined:e;
-  h.ticks++;
+function regenerate(h:Habitat,b:StarNode,seconds:number){
   const fertility=growth(b);
   for(const p of h.plots){
     if(!p)continue;
-    p.stress=Math.max(0,p.stress-STEP/100);
+    p.stress=Math.max(0,p.stress-seconds/100);
     // Slow decomposition feeds the plants. Disturbed soil processes less
     // organic matter and has a lower carrying capacity until it recovers.
-    const decay=p.litter*(1-p.stress)*STEP*.016;
+    const decay=p.litter*(1-p.stress)*seconds*.016;
     p.litter-=decay;
     const ceiling=fertility*(1-p.stress*.7);
-    p.food=saturate(p.food+(ceiling-p.food)*STEP*.02+decay*(1-p.food));
+    p.food=saturate(p.food+(ceiling-p.food)*seconds*.02+decay*(1-p.food));
   }
+}
+function metabolise(h:Habitat,a:Resident,seconds:number){
+  if(!a.energy)return false;
+  a.age+=seconds;
+  a.rest=Math.max(0,a.rest-seconds);
+  a.energy=Math.max(0,a.energy-seconds*(a.hunter?.0028:.0031));
+  if(a.age<=540+340*(a.seed*315%1)&&a.energy)return true;
+  a.energy=0;deposit(h,a,.66);h.losses++;
+  return false;
+}
+function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?:ResidentControl,around?:Surroundings){
+  const visitor=controlled?undefined:e;
+  h.ticks++;
+  regenerate(h,b,STEP);
   if(around&&h.ticks%720===0)settle(h,e,terrain);
   const before=h.animals.length;
   for(let i=0;i<before;i++){
     const a=h.animals[i];
-    if(!a.energy)continue;
-    a.age+=STEP;
-    a.rest=Math.max(0,a.rest-STEP);
-    a.energy=Math.max(0,a.energy-STEP*(a.hunter?.0028:.0031));
-    if(a.age>540+340*(a.seed*315%1)||!a.energy){a.energy=0;deposit(h,a,.66);h.losses++;continue;}
+    if(!metabolise(h,a,STEP))continue;
     if(controlled?.(h,a))continue; // Metabolism and natural death still run above.
     const alarm=visitorAlarm(a,visitor,b.radius);
     const fear=around?.dread?.(a,a.seed);
@@ -409,22 +455,75 @@ function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?
   if(h.animals.some(a=>a.energy<=0))h.animals=h.animals.filter(a=>a.energy>0);
 }
 
+// Resolve one distant interval, also used to finish the fraction remaining
+// when the visitor reaches this cell. The rendering code never runs here.
+function distantCycle(h:Habitat,b:StarNode,terrain:ExoTerrain){
+  const away=h.away!,ticks=away.pending,seconds=STEP*ticks;
+  const {births,kills,losses,migrations}=h;
+  h.ticks+=ticks;
+  away.pending=0;
+  regenerate(h,b,seconds);
+  const size=h.animals.length;
+  for(let i=0;i<size;i++){
+    const a=h.animals[i];
+    if(!metabolise(h,a,seconds))continue;
+    prior.delete(a);
+    const steer=forage(h,a,b,terrain,undefined,ticks);
+    const heading=steer?.heading??Math.sin(h.ticks*.02125+a.seed*249)*1.6+a.seed*121;
+    const ds=Math.min(steer?.limit??Infinity,(steer?.rate??.35)*seconds);
+    const q=travel(a,heading,ds,b.radius);
+    if(!blocked(terrain,q)){
+      a.lat=q.lat;a.lon=q.lon;a.heading=wrap(heading+q.turn);
+      a.stride=(a.stride+ds*3.4)%TAU;
+    }
+    if(h.ticks%8<ticks)breed(h,a,terrain);
+  }
+  h.animals=h.animals.filter(a=>a.energy>0);
+  away.births+=h.births-births;away.kills+=h.kills-kills;
+  away.losses+=h.losses-losses;away.migrations+=h.migrations-migrations;
+}
+
+function due(h:Habitat|Archive){
+  const away=h.away??={ticks:0,pending:0,births:0,kills:0,losses:0,migrations:0};
+  away.pending++;away.ticks++;
+  // Spread neighbouring regions over the 64 ticks so a whole planet does
+  // not wake on the same frame. The phase survives a save and reload.
+  return away.pending>=DISTANT_TICKS||(away.ticks+17*h.x+29*h.y+43*h.z)%DISTANT_TICKS===0;
+}
+function simulateAway(log:SpaceLog,h:Habitat){
+  const b=starSystem(h.system)!.bodies.find(n=>n.id===h.body)!;
+  distantCycle(h,b,makeTerrain(b,log.exoDigs,h.system,log.exoGalleries));
+}
+
 /** Fixed 8 Hz ecosystem clock. An optional controller replaces the visitor alarm;
  * it returns true only for residents whose locomotion it handles itself. `around` wakes the habits:
  * families, packs, nights, water and the fear of disasters. */
 export function stepBiosphere(log:SpaceLog,seconds:number,controlled?:ResidentControl,around?:Surroundings){
   if(!Number.isFinite(seconds)||seconds<=0)return;
   const current=active(log);
-  if(!current)return;
-  const {e,b,system}=current;
+  if(!current&&!log.biosphere)return;
   const life=log.biosphere??={regions:[],fraction:0};
   const time=life.fraction+Math.min(60,seconds);
   const count=Math.floor((time+1e-10)/STEP);
   life.fraction=Math.max(0,time-count*STEP);
-  if(!count&&life.regions.some(h=>h.body===b.id))return;
-  const terrain=makeTerrain(b,log.exoDigs,system,log.exoGalleries);
-  const regions=load(log,e,b,system,terrain);
-  for(let n=0;n<count;n++)for(const r of regions)evolve(r,e,b,terrain,controlled,around);
+  if(!count&&(!current||life.regions.some(h=>h.body===current.b.id)))return;
+  const terrain=current&&makeTerrain(current.b,log.exoDigs,current.system,log.exoGalleries);
+  const regions=current&&terrain?load(log,current.e,current.b,current.system,terrain):[];
+  for(let n=0;n<count;n++){
+    if(current&&terrain)for(const r of regions)evolve(r,current.e,current.b,terrain,controlled,around);
+    // load keeps the active regions at the beginning of the array.
+    for(let i=regions.length;i<life.regions.length;i++){
+      const r=life.regions[i];
+      if(due(r))simulateAway(log,r);
+    }
+    if(life.archive)for(let i=0;i<life.archive.length;i++){
+      const r=life.archive[i];
+      if(!due(r))continue;
+      const restored=unpack(r);
+      simulateAway(log,restored);
+      life.archive[i]=pack(restored);
+    }
+  }
 }
 export function disturbBiosphere(log:SpaceLog,site:ExoPoint){
   const current=active(log);
@@ -461,9 +560,15 @@ export function biosphereAudit(log:SpaceLog){
   if(!regions.length)return;
   let forage=0,stress=0,litter=0,patches=0,grazers=0,hunters=0,juveniles=0,fleeing=0,tracking=0,moving=0;
   let births=0,kills=0,migrations=0,losses=0,drills=0;
+  let awayBirths=0,awayKills=0,awayMigrations=0,awayLosses=0,awayTicks=0;
   for(const region of regions){
     births+=region.births;kills+=region.kills;migrations+=region.migrations;
     losses+=region.losses;drills+=region.drills;
+    if(region.away){
+      awayBirths+=region.away.births;awayKills+=region.away.kills;
+      awayLosses+=region.away.losses;awayMigrations+=region.away.migrations;
+      awayTicks=Math.max(awayTicks,region.away.ticks);
+    }
     for(const plot of region.plots){
       if(plot){patches++;forage+=plot.food;litter+=plot.litter;stress=Math.max(stress,plot.stress);}
     }
@@ -477,6 +582,7 @@ export function biosphereAudit(log:SpaceLog){
     }
   }
   return {grazers,hunters,juveniles,fleeing,tracking,moving,births,kills,losses,migrations,drills,
+    awayBirths,awayKills,awayLosses,awayMigrations,awaySeconds:Math.floor(awayTicks*STEP),
     litter:Math.round(100*litter/Math.max(1,patches)),food:Math.round(100*forage/Math.max(1,patches)),stress:Math.round(100*stress)};
 }
 
@@ -485,9 +591,16 @@ const inRange=(n:number,min:number,max:number)=>Number.isFinite(n)&&min<=n&&n<=m
 const coord=(p:ExoPoint)=>inRange(p.lat,-90,90)&&inRange(p.lon,-180,180);
 const count=(n:number)=>Number.isSafeInteger(n)&&n>=0&&n<=1e12;
 function validHabitat(h:Habitat){
-  if(!shape(h,13)||![h.x,h.y,h.z].every(Number.isSafeInteger)||
+  if(!shape(h,h?.away===undefined?13:14)||![h.x,h.y,h.z].every(Number.isSafeInteger)||
+    typeof h.system!=='string'||typeof h.body!=='string'||
     ![h.ticks,h.births,h.kills,h.migrations,h.losses,h.drills].every(count)||
     !Array.isArray(h.plots)||h.plots.length!==27||!Array.isArray(h.animals)||h.animals.length>ANIMAL_LIMIT)return false;
+  if(h.away!==undefined){
+    const a=h.away;
+    if(!shape(a,6)||![a.ticks,a.pending,a.births,a.kills,a.migrations,a.losses].every(count)||
+      a.pending>=DISTANT_TICKS||a.pending>a.ticks||a.ticks-a.pending>h.ticks||
+      a.births>h.births||a.kills>h.kills||a.migrations>h.migrations||a.losses>h.losses)return false;
+  }
   const body=starSystem(h.system)?.bodies.find(n=>n.id===h.body);
   if(!body||!(body.kind==='planet'||body.kind==='moon'))return false;
   const r=body.radius,key=regionKey(h);
@@ -509,7 +622,7 @@ function validHabitat(h:Habitat){
       !inRange(a.seed,0,1)||a.seed===1||seeds.has(a.seed)||!inRange(a.heading,-Math.PI,Math.PI)||
       !inRange(a.stride,0,TAU)||!inRange(a.age,0,880)||!inRange(a.energy,0,1)||!a.energy||
       !inRange(a.rest,0,160)||typeof a.hunter!=='boolean'||!Number.isInteger(a.plot)||!h.plots[a.plot]||
-      !['graze','flee','hunt','migrate','rest'].includes(a.activity)||
+      !activities.includes(a.activity)||
       a.hunter&&a.activity==='graze'||!a.hunter&&a.activity==='hunt')return false;
     seeds.add(a.seed);
   }
@@ -517,14 +630,25 @@ function validHabitat(h:Habitat){
 }
 export function validBiosphere(value:unknown):value is Biosphere{
   const life=value as Biosphere;
-  if(!shape(value,2)||!inRange(life.fraction,0,STEP)||life.fraction===STEP||
+  if(!shape(value,life?.archive===undefined?2:3)||!inRange(life.fraction,0,STEP)||life.fraction===STEP||
+     life.archive!==undefined&&(!Array.isArray(life.archive)||life.archive.length>ARCHIVE_LIMIT)||
      !Array.isArray(life.regions)||life.regions.length>REGION_LIMIT)return false;
   const seen=new Set<string>();
-  for(const h of life.regions){
+  function accept(h:Habitat){
     if(!validHabitat(h))return false;
     const key=h.system+':'+h.body+':'+regionKey(h);
     if(seen.has(key))return false;
     seen.add(key);
+    return true;
+  }
+  if(!life.regions.every(accept))return false;
+  for(const h of life.archive??[]){
+    if(!Array.isArray(h?.animals)||h.animals.length>ANIMAL_LIMIT)return false;
+    for(const a of h.animals){
+      if(!Array.isArray(a)||a.length!==13||!a.every((v,i)=>i?Number.isSafeInteger(v):Number.isFinite(v))||
+        (a[11]!==0&&a[11]!==1))return false;
+    }
+    if(!accept(unpack(h)))return false;
   }
   return true;
 }

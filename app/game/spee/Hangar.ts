@@ -302,7 +302,7 @@ export class Hangar {
     this.shadow.material.opacity=.63*opacity;
   }
 
-  update(time:number,jd:number,point:{lat:number;lon:number},landing=false,thrust=.14) {
+  update(time:number,jd:number,point:{lat:number;lon:number},landing=false,thrust:number|import('./Propulsion').Jets=0) {
     if(this.carrier?.root.visible)this.carrier.update(time,thrust,landing);
     const {x,y,z}=sunPosition(jd);
     this.solar.set(x,y,z);

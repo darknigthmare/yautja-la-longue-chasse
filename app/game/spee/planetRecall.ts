@@ -1,10 +1,10 @@
 import {advanceGeo,inverseGeo,type LatLon} from './planetGeodesy.ts';
-import {surfaceBiome,surfaceHeight,surfacePoint} from './planetSurface.ts';
+import {surfaceHeight,surfacePoint} from './planetSurface.ts';
 import {cityRoof} from './planetObstacles.ts';
 import {fieldKit} from './fieldKit.ts';
 import {baseBlocks,baseRoof,insideShip} from './fieldHabitat.ts';
 export {insideShip} from './fieldHabitat.ts';
-import {weather} from './weather.ts';
+import {surfaceWeather} from './planetForecast.ts';
 import {MAX_GRADE} from './planetOperation.ts';
 import {WINCH_HOVER,type RecallPhase,type RecallVisual} from './planetFrame.ts';
 import {ANGLE_LIMIT,HOIST_TIME,LOAD_LIMIT,LOWER_TIME,SEAT_TIME,STOW_TIME,SWAY_LIMIT,
@@ -37,9 +37,7 @@ const labels:Record<RecallPhase,string>={
 };
 
 function windAt(p:LatLon,jd:number,altitude=height(p)){
-  const {lat,lon}=p;
-  const biome=surfaceBiome(lat,lon,altitude);
-  const w=weather({id:'earth-recall',name:'Terre',fictional:false,lat,lon,altitude,biome:biome==='ocean'?'wetland':biome},jd);
+  const w=surfaceWeather(p,jd,altitude);
   const block=w.kind==='storm'?'Orage en cours':w.gust>=16?'Rafales trop fortes':w.visibility<1200?'Visibilité insuffisante':null;
   return {weather:w.name,gust:w.gust,wind:Math.hypot(w.windX,w.windZ),windX:w.windX,windZ:w.windZ,block};
 }

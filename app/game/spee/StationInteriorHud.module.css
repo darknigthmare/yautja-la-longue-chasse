@@ -33,6 +33,8 @@
 .heading,.line {display:flex;justify-content:space-between;align-items:center;gap:6px}
 .line {border-top:1px solid var(--line);padding-top:8px}
 .panel .line b {font-weight:550;font-size:14px}
+.bill {display:grid;gap:6px;border-left:2px solid var(--mint);padding:10px 12px;background:#19373494}
+.bill span {font-size:13px;overflow-wrap:anywhere}
 .panel button:not(:disabled) {color:var(--mint)}
 @media (pointer:coarse),(max-width:930px){
   .commands,.use {right:var(--gutter);left:auto;transform:none}

@@ -120,6 +120,10 @@ export function Preferences({game,f}:View) {
       Quartiers · {v.city.drawn} / {v.city.resident} · {mib(v.city.bytes)} / {mib(v.city.budget)} Mio<br/>
       Végétation · {v.cover.mode} · {format(v.cover.visible)} / {format(v.cover.tested)} dans le champ<br/>
       Occlusion · {v.gpu.occluded} masqués · {v.gpu.pending} requêtes en attente<br/>
+      Nuages · {v.weather.width} × {v.weather.height} · {v.weather.steps} pas · {v.weather.reused} réutilisations
+      {v.weather.timing.measurements>0&&' · '+v.weather.timing.gpuMs.toLocaleString('fr-FR',{maximumFractionDigits:2})+' ms GPU'}<br/>
+      Arbres · {format(v.woodland.drawn)} / {format(v.woodland.trees)} · {v.woodland.sectors} secteurs<br/>
+      {v.scans.resident>0&&<>Relevés PLY · {v.scans.drawn} / {v.scans.resident} · {mib(v.scans.bytes)} / 20 Mio<br/></>}
       Faune · {v.fauna.drawn} / {v.fauna.resident} · {v.fauna.detailed} détaillés
     </p>}
     {b&&<p data-spee-cells={b.loaded}>Bâti · {b.loaded} / {b.cells} cellules détaillées · {b.queued} en attente · {b.evicted} libérées<br/>

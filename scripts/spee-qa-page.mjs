@@ -16,7 +16,12 @@ export async function serveStandalone(file){
   await once(server,'listening');
   server.unref();
   const url='http://127.0.0.1:'+server.address().port+'/SPEE.html';
-  const isolate=page=>page.context().route(/^https?:/,r=>
-    r.request().url()===url&&r.request().isNavigationRequest()?r.continue():r.abort());
+  const isolate=async page=>{
+    // The local HTTP fixture needs loopback. Emulate an offline connection
+    // for the game while independently rejecting any escaping request.
+    await page.addInitScript(()=>Object.defineProperty(navigator,'onLine',{value:false}));
+    await page.context().route(/^https?:/,r=>
+      r.request().url()===url&&r.request().isNavigationRequest()?r.continue():r.abort());
+  };
   return {url,isolate,close:()=>server.close()};
 }

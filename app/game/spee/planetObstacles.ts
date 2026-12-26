@@ -156,6 +156,25 @@ function prepare(data:Survey,streamed:boolean) {
     probe={x,z,walls};
     return walls;
   }
+  const parks:{x0:number;x1:number;z0:number;z1:number;shape:ReturnType<typeof garden>}[]=[];
+  function garden(record:Survey['parks'][number]){
+    return {id:record.id,ring:polygon(record.ring),holes:(record.holes??[]).map(polygon)};
+  }
+  function park(x:number,z:number){
+    return parks.some(p=>x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1&&polygonHit(p.shape,x,z));
+  }
+  // Share the survey's tangent grid with tree queries, so loading a
+  // 55 m sector never walks the full regional inventory.
+  const groves=new Map<number,Survey['trees']>();
+  function* treesAt(latitude:number,longitude:number){
+    const {x,z}=locate(latitude,longitude);
+    for(let i=Math.floor((x-42)/side);i<=Math.floor((x+42)/side);i++){
+      for(let j=Math.floor((z-42)/side);j<=Math.floor((z+42)/side);j++){
+        const grove=groves.get(i+j*65536);
+        if(grove)yield* grove;
+      }
+    }
+  }
   let wallsReady=false,ready=false;
   function* index() {
     let count=0;
@@ -167,6 +186,23 @@ function prepare(data:Survey,streamed:boolean) {
     }
     wallsReady=true;probe=undefined;
     for(const record of data.roads)yield* street(record);
+    for(const tree of data.trees){
+      const p=project(tree),k=key(p.x,p.z);
+      let group=groves.get(k);
+      if(!group)groves.set(k,group=[]);
+      group.push(tree);
+      if(++count>=256){yield;count=0;}
+    }
+    for(const record of data.parks){
+      const shape=garden(record);
+      const bounds={shape,x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity};
+      for(const {x,z} of shape.ring){
+        bounds.x0=Math.min(x,bounds.x0);bounds.x1=Math.max(x,bounds.x1);
+        bounds.z0=Math.min(z,bounds.z0);bounds.z1=Math.max(z,bounds.z1);
+      }
+      parks.push(bounds);
+      if(++count>=16){yield;count=0;}
+    }
     ready=true;
   }
   const task=index();
@@ -249,6 +285,7 @@ function prepare(data:Survey,streamed:boolean) {
     return roof(x,z,.65)!==null;
   }
   const result={id:data.id,lat,lon,locate,building,cells,roof,paved,installed:localRegions.size,
+    trees:data.trees,treesAt,hasParks:data.parks.length>0,park,contains:(y:number,x:number,margin=0)=>near(data,y,x,margin),
     advance,get ready(){return ready;},
     release:()=>{if(surveysByData.get(data)===result)surveysByData.delete(data);}};
   return result;

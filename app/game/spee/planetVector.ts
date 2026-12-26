@@ -44,8 +44,8 @@ class Wire {
     if(this.pos>this.data.length)throw invalid();
     return this.data.subarray(from,this.pos);
   }
-  fields(visit:(key:number,value:number|Uint8Array,type:number)=>void){
-    while(this.pos<this.data.length){
+  fields(visit:(key:number,value:number|Uint8Array,type:number)=>void,count=Infinity){
+    while(this.pos<this.data.length&&count-->0){
       const tag=this.read(),type=tag%8,key=Math.floor(tag/8);
       if(type===0)visit(key,this.read(),type);
       else if(type===2)visit(key,this.bytes(this.read()),type);
@@ -121,7 +121,7 @@ function segment(a:Point,b:Point):[Point,Point]|null{
 }
 const widths=new Map(Object.entries({motorway:14,trunk:12,primary:10,secondary:8,tertiary:7,minor:5,
   street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2}));
-export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
+function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
   const z=p.z??14;
   if(!level(z))throw invalid();
   const size=2**z;
@@ -131,23 +131,41 @@ export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
     origin:geo(p,.5,.5),buildings:[],parks:[],water:[],roads:[],trees:[]};
   const point=([x,y]:Point)=>geo(p,x,y);
   let vertices=0,streets=0,features=0;
-  new Wire(bytes).fields((key,layer)=>{
-    if(key!==3||typeof layer==='number')return;
+  const layers:Uint8Array[]=[];
+  const root=new Wire(bytes);
+  while(root.pos<bytes.length){
+    root.fields((key,layer)=>{
+      if(key===3&&typeof layer!=='number')layers.push(layer);
+      if(layers.length>256)throw invalid();
+    },256);
+    yield;
+  }
+  for(const layer of layers){
+    const wire=new Wire(layer);
     let name='',extent=4096;
     const keys:string[]=[],values:(string|number)[]=[],items:Uint8Array[]=[];
-    new Wire(layer).fields((k,v)=>{
+    const field=(k:number,v:Uint8Array|number)=>{
       if(k===5&&typeof v==='number')extent=v;
       if(typeof v==='number')return;
+      if((k===1||k===3)&&v.length>1024)throw invalid();
+      if(k===4&&v.length>65536)throw invalid();
       if(k===1)name=decoder.decode(v);
       if(k===2)items.push(v);
       if(k===3)keys.push(decoder.decode(v));
       if(k===4)values.push(attribute(v));
       if(items.length>50000||keys.length>4096||values.length>65536)throw invalid();
-    });
+    };
+    while(wire.pos<layer.length){
+      wire.fields(field,256);
+      yield;
+    }
     const blocks=name==='building';
-    if(!blocks&&name!=='transportation'&&name!=='road')return;
+    if(!blocks&&name!=='transportation'&&name!=='road')continue;
     if(extent<256||extent>1048576)throw invalid();
+    let batch=0;
     for(const item of items){
+      if(++batch%32===0)yield;
+      if(item.byteLength>131072)continue;
       if(blocks?(vertices>=12000||survey.buildings.length>=2000):streets>=2000)break;
       const props=new Map<string,string|number>();
       let geom:Uint8Array|undefined,type=0;
@@ -195,6 +213,36 @@ export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
         }
       }
     }
-  });
+  }
   return survey;
+}
+
+// Synchronous reader for imports and tooling. The flight loop uses short,
+// cancellable slices so an entire city tile never owns the next frame.
+export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
+  const steps=decodeTile(p,bytes);
+  for(;;){
+    const step=steps.next();
+    if(step.done)return step.value;
+  }
+}
+
+async function yieldToGame(){
+  const scheduler=(globalThis as typeof globalThis & {scheduler?:{yield?:()=>Promise<void>}}).scheduler;
+  if(scheduler?.yield)await scheduler.yield();
+  else await new Promise<void>(resolve=>setTimeout(resolve,0));
+}
+
+export async function streamVectorTile(p:Tile,bytes:Uint8Array,signal:AbortSignal,
+  pause:()=>Promise<void>=yieldToGame,clock=()=>performance.now()){
+  const steps=decodeTile(p,bytes);
+  for(;;){
+    signal.throwIfAborted();
+    const until=clock()+1.6;
+    do{
+      const step=steps.next();
+      if(step.done)return step.value;
+    }while(clock()<until);
+    await pause();
+  }
 }

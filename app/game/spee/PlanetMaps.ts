@@ -1,6 +1,7 @@
 import * as T from 'three';
-import {earthDayMap,marble} from './blueMarble.ts';
-import { earthAsset, type Orbit } from './Orbit.ts';
+import {dayAtlas,marble} from './blueMarble.ts';
+import {orbitTexture} from './localMedia.ts';
+import type { Orbit } from './Orbit.ts';
 import { RELIEF_STEP_DEG, planetGrid } from './planetRelief.ts';
 import { wrapLongitude } from './geo.ts';
 import {worldOutlines} from './planetShore.ts';
@@ -96,21 +97,19 @@ export class PlanetMaps {
   readonly day:T.Texture;
   readonly night:T.Texture;
   readonly noise:T.Texture;
-  private disposed=false;
+  private readonly daylight?:ReturnType<typeof dayAtlas>;
   constructor(private borrowed?:Orbit['bayMaps'],limit=4096){
     this.relief=reliefTexture(limit);
-    const loader=new T.TextureLoader();
-    const load=(name:string)=>{
-      const texture=loader.load(earthAsset(name),t=>{if(this.disposed)t.dispose();});
-      texture.wrapS=T.RepeatWrapping;
-      return texture;
-    };
-    this.day=borrowed?.day??load(earthDayMap(limit));
-    this.night=borrowed?.night??load('night-2012.png');
+    if(borrowed)this.day=borrowed.day;
+    else{
+      this.daylight=dayAtlas(limit);
+      this.day=this.daylight.map;
+    }
+    this.night=borrowed?.night??orbitTexture('night-2012.png');
     this.noise=borrowed?.noise??noiseTexture();
   }
+  refine(span:number){this.daylight?.refine(span);}
   dispose(){
-    this.disposed=true;
     if(!this.borrowed){
       marble.close();
       this.day.dispose();this.night.dispose();this.noise.dispose();

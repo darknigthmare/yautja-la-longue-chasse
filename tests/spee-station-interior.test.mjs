@@ -13,6 +13,8 @@ const {outputFiles}=await build({
   }}],
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './stationInterior';
+    export {validCharts} from './galaxyRoutes';
+    export {freightDesk,redeemFreight} from './freight';
     export * from './starflight';
     export {STAR_SYSTEMS,starSystem} from './starCatalog';
     export {fieldKit} from './fieldKit';
@@ -20,7 +22,7 @@ const {outputFiles}=await build({
 });
 const {STAR_SYSTEMS,starSystem,starCommand,newStarflight,stepStarflight,enterStation,stationAction,stepStation,
   validStationInterior,nearService,stationBlocked,cartPhase,cartZ,cartLimit,fieldKit,cargoSide,stationLook,
-  terminals}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
+  terminals,validCharts,freightDesk,redeemFreight}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
 const idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
 const ports=STAR_SYSTEMS.filter(s=>s.bodies.some(b=>b.kind==='station'));
 const valid=log=>validStationInterior(structuredClone(log.interior),log.interstellar);
@@ -143,4 +145,53 @@ test('generated ports use their own identity, recover mid-walk and reject a save
   }
   assert.equal(nearService(a.interior),'scope');
   assert.equal(a.interior.guide,false);
+});
+
+test('one sealed shipment per origin, only the matching quay signs it off, one charge per receipt',()=>{
+  function dock(port,charts){
+    const l=enter(port);
+    if(charts)l.charts=structuredClone(charts);
+    assert.equal(stationAction(l,'seal'),false);
+    visit(l,'cargo');
+    assert.equal(stationAction(l,'seal'),false);
+    assert.ok(stationAction(l,'interact'));
+    return l;
+  }
+  for(const port of ports){
+    const log=dock(port),offer=freightDesk(log).offer;
+    assert.ok(offer,port.name);
+    assert.notEqual(offer.target.system,port.id);
+    assert.ok(stationAction(log,'seal'));
+    assert.equal(stationAction(log,'seal'),false);
+    assert.equal(stationAction(log,'unload'),false);
+    assert.ok(stationAction(log,'return-load'));
+    assert.equal(log.charts.freight.aboard,null);
+    assert.ok(stationAction(log,'seal'));
+    assert.ok(validCharts(structuredClone(log.charts)));
+    const wrong=dock(ports.find(p=>p.id!==port.id&&p.id!==offer.target.system),log.charts);
+    for(const action of ['seal','unload','return-load'])assert.equal(stationAction(wrong,action),false);
+    const dest=dock(starSystem(offer.target.system),log.charts);
+    assert.ok(freightDesk(dest).arrival);
+    assert.ok(stationAction(dest,'unload'));
+    assert.equal(stationAction(dest,'unload'),false);
+    assert.equal(freightDesk(dest).received,offer.count);
+    assert.equal(stationAction(dock(port,dest.charts),'seal'),false);
+    const f=dest.interstellar;
+    f.charge=50;
+    assert.equal(redeemFreight(dest),false);
+    visit(dest,'home');
+    assert.ok(stationAction(dest,'interact'));
+    assert.ok(starCommand(f,'dock'));
+    f.charge=76;
+    assert.equal(redeemFreight(dest),false);
+    f.charge=50;
+    assert.ok(redeemFreight(dest));
+    assert.equal(f.charge,75);
+    assert.equal(redeemFreight(dest),false);
+    assert.ok(validCharts(structuredClone(dest.charts)));
+    for(const bad of [{used:2},{used:-1},{aboard:offer.id},{delivered:[offer.id,offer.id]},
+      {aboard:'unknown'},{delivered:[null]},{units:1000}]){
+      assert.equal(validCharts({...dest.charts,freight:{...dest.charts.freight,...bad}}),false);
+    }
+  }
 });

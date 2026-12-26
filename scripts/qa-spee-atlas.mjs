@@ -17,7 +17,7 @@ try {
   await page.route(url,r=>r.fulfill({path:target}));
   await page.goto(url);
   await page.locator('body[data-ready="true"]').waitFor({timeout:90000});
-  assert.match(await page.title(),/SPEE 15/);
+  assert.match(await page.title(),/SPEE 16/);
   assert.equal(await page.locator('#jump optgroup option').count(),2409);
   for(const [width,height] of [[1280,920],[390,844]]){
     await page.setViewportSize({width,height});

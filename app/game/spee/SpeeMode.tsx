@@ -265,7 +265,8 @@ function Hud({f,game}:View) {
       {eva&&<>
         <button data-solar-action="dig" onClick={()=>game.mine('dig')}><kbd>N</kbd>Creuser</button>
         <button data-solar-action="tunnel" onClick={()=>game.mine('tunnel')}><kbd>J</kbd>Galerie</button>
-        <button data-solar-action="collapse" onClick={()=>game.mine('collapse')}>Éboulement</button>
+        <button data-solar-action="carve" onClick={()=>game.mine('carve')}><kbd>O</kbd>Forage libre</button>
+        <button data-solar-action="collapse" onClick={()=>game.mine('collapse')}><kbd>L</kbd>Éboulement</button>
       </>}
       {foot&&regional&&f.stopDone&&!s.observed&&button('field','N','Continuer à pied')}
       {foot&&s.walkFrom>=0&&<>

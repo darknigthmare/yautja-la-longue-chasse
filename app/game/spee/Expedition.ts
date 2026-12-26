@@ -77,7 +77,10 @@ import {enterAtmosphere,leaveAtmosphere} from './pilotTransition';
 import {SpaceView} from './SpaceView';
 import {helm,setCourse,spaceCommand} from './space';
 import {surfacePoint} from './planetSurface';
-import {globeDetailStatus,setGlobeDetailLocal,setGlobeDetailOnline} from './globeDetail';
+import {redeemFreight} from './freight';
+import {chooseSatellite,chooseStreets,leaveEarthFlight,startEarthSources} from './earthSources';
+import {earthBudget} from './earthBudget';
+import {globeDetailStatus,prewarmGlobe,releaseGlobeDetail,setGlobeDetailLocal,setGlobeDetailOnline} from './globeDetail';
 import { MONACO, geoToECEF, SITES, type GeoPoint, type Site } from './geo';
 import { walkingRoute,walkGuide } from './rivieraWalk';
 import { crossingPath, crossingDistance, bridgeObjective } from './viaductMission';
@@ -95,13 +98,14 @@ import { readQuality, keepQuality, exportPhoto, type Quality } from './fieldCame
 import { World } from './World';
 import {planetStreets} from './planetStreets';
 import {waitAtRefuge} from './earthFlood';
+import {selectScans} from './planetScans';
 import {updatePlanetDEM,closePlanetDEM} from './planetDEM';
 import {PlanetEcology,ecologySight,type EcologySight} from './planetEcology';
 import {archiveEntries,fieldRecord,framePrint,persistJournal,restoreJournal,type FieldRecord} from './planetJournal';
 import {entryHeat,SCAN_COST} from './planetOperation';
 import { PlanetView } from './PlanetView';
 import {setCuts} from './earthCuts';
-import {biosphereForHud,type Surroundings} from './biosphere';
+import {biosphereForHud,stepBiosphere,type Surroundings} from './biosphere';
 import {darkAt,sunHigh} from './exoDay';
 import {ExoWrathSession} from './exoWrathSession';
 import {wrathSounds} from './exoWrathSounds';
@@ -643,6 +647,12 @@ export class Expedition {
   marks=(host:HTMLElement|null)=>{this.glass?.dispose();this.glass=host?new SpaceMarks(host):undefined;};
   private sweptAt?:number;
   private glass?:SpaceMarks;
+  useFreight(){
+    const log=this.bridge;
+    if(log&&!this.paused&&!this.directory&&!this.duels.active&&redeemFreight(log)){
+      this.refresh();void this.save();
+    }
+  }
   stellar(action:StarAction|'scan'|'job'|'abandon'){
     const log=this.bridge,f=log?.interstellar;
     if(!log||!f||log.exo||log.interior||this.directory)return;
@@ -720,6 +730,8 @@ export class Expedition {
   private sound=new AudioScene();
   private audible=false;
   private quality=readQuality();
+  private selectedGround=false;
+  private mapsLastUsed=0;
   private counter=false;
   private measureStart=0;
   private frames=0;
@@ -748,6 +760,7 @@ export class Expedition {
 
   setQuality(mode:Quality) {
     this.quality=mode;
+    earthBudget.quality(mode==='eco');
     this.world.quality(mode);
     this.globalView?.quality(mode);
     keepQuality(mode);
@@ -905,6 +918,7 @@ export class Expedition {
     this.climate.say=(text,good)=>this.hunting.tell(text,good);
     this.hunting.among=air=>this.dated.shade(air);
     this.world.hunterId=this.hunters.id;this.banned.own=this.hunters.id;this.banned.wrecked=w=>beaten(this.duels.register,w);this.duels.gone=this.banned.fell;
+    startEarthSources(this.quality==='eco');
     this.world.quality(this.quality);
     this.flightBackup=restoreFlight(this.hull);
     if(destination(state)!=='earth'||state.phase==='space') this.home();
@@ -915,7 +929,17 @@ export class Expedition {
     window.addEventListener('pagehide',()=>this.pause(),options);
     window.addEventListener('keydown',e=>{
       if(this.paused||this.busy||e.ctrlKey||e.metaKey||e.altKey||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement) return;
-      if(this.siege||this.bridge?.interior||this.bridge?.exo)return;
+      if(this.siege||this.book||this.bridge?.interior)return;
+      if(!e.repeat&&!this.directory&&!this.outfitting&&!this.framing){
+        if(this.bridge?.exo?.underground&&(e.code==='KeyI'||e.code==='Backspace')){
+          e.preventDefault();
+          this.exo(e.code==='KeyI'?'carve':'collapse');return;
+        }
+        if((e.code==='KeyO'||e.code==='KeyL')&&this.state.phase==='foot'&&!this.globeFlight&&destination(this.state)!=='earth'){
+          this.mine(e.code==='KeyO'?'carve':'collapse');return;
+        }
+      }
+      if(this.bridge?.exo)return;
       if(e.code==='KeyI'&&this.bridge?.interstellar?.mode==='docked'&&!this.directory&&!e.repeat){
         this.station('enter');return;
       }
@@ -1129,7 +1153,7 @@ export class Expedition {
     if(!linked)this.rememberFlight();
     this.ecology=undefined;this.sight=null;this.toPrint=false;
     setCuts();
-    if(!linked){closePlanetDEM();planetStreets.close();}
+    if(!linked){closePlanetDEM();selectScans(null);leaveEarthFlight();}
     if(this.flightBackup)rebasePlanetFlight(this.flightBackup,this.hull);
     this.globeFlight=undefined;this.chart=false;
     if(!linked){this.globalView?.dispose();this.globalView=undefined;}
@@ -1242,15 +1266,23 @@ export class Expedition {
     if(!Number.isFinite(point.lat)||!Number.isFinite(point.lon)||Math.abs(point.lat)>90||Math.abs(point.lon)>180)return;
     const earth=destination(this.state)==='earth';
     this.pin={lat:point.lat,lon:point.lon,altitude:0};
-    if(earth)this.world.orbit.focus(this.pin);
+    if(earth){
+      this.selectedGround=true;
+      prewarmGlobe(point.lat,point.lon);
+      this.world.orbit.focus(this.pin);
+    }
     else this.world.other.focus({...siteFor(this.state),...point});
     this.refresh();
   }
   localImages(files:ArrayLike<File>){setGlobeDetailLocal(files);this.refresh();}
-  detail(enabled:boolean){setGlobeDetailOnline(enabled);this.refresh();}
+  detail(enabled:boolean){
+    chooseSatellite(enabled);
+    if(enabled&&this.onGlobe&&this.selectedGround)prewarmGlobe(this.pin.lat,this.pin.lon);
+    this.refresh();
+  }
   streets(enabled:boolean){
     if(!this.onGlobe||this.solarOpen||destination(this.state)!=='earth')return;
-    if(enabled)planetStreets.select('world');else planetStreets.close();
+    chooseStreets(enabled?'world':null);
     this.refresh();
   }
   inspect(){
@@ -1280,11 +1312,14 @@ export class Expedition {
     if(this.state.phase==='space'&&bodyId(site)==='earth'){this.probe(site);return;}
     if(!this.canPlan||!chooseSite(this.state,site)) return;
     this.planned=true;
+    this.selectedGround=bodyId(site)==='earth';
+    if(this.selectedGround)prewarmGlobe(site.lat,site.lon);
     this.pin=site;
     this.globeView.focus(site);
     this.refresh();
   }
   private home() {
+    this.selectedGround=false;
     const log=this.state.space;
     if(this.state.phase==='space'&&log){
       const p=log.target??helm(log);
@@ -1426,7 +1461,7 @@ export class Expedition {
     return false;
   }
 
-  mine(action:'dig'|'tunnel'|'collapse'){
+  mine(action:'dig'|'tunnel'|'collapse'|'carve'){
     const s=this.state,m=this.world.ground;
     if(!m||s.phase!=='foot'||destination(s)==='earth'||!this.active||this.disposed||this.busy||
        this.paused||this.directory||this.outfitting||this.framing||this.globeFlight||this.exiting)return;
@@ -1583,6 +1618,7 @@ export class Expedition {
       const piloted=!this.globeFlight&&this.active&&!this.onGlobe&&['launch','descent','ascent','transfer'].includes(this.state.phase);
       const dt=this.last?Math.min(piloted&&this.state.realtime&&!this.state.fast?1:.25,(now-this.last)/1000):0;
       this.last=now;
+      earthBudget.pause(this.book||!!this.directory||!!this.outfitting||this.paused||this.chart);
       if(this.directory||this.outfitting||this.book){this.raf=requestAnimationFrame(this.tick);return;}
       if(!this.paused&&!this.chart&&!document.hidden) {
         this.frames++;
@@ -1604,6 +1640,13 @@ export class Expedition {
         }
         this.raf=requestAnimationFrame(this.tick);return;
       }
+      if(this.globeFlight||(this.onGlobe&&!this.solarOpen&&destination(s)==='earth')||this.globalView){
+        this.mapsLastUsed=now;
+      }else if(this.mapsLastUsed&&now-this.mapsLastUsed>5000){
+        planetStreets.suspend();
+        releaseGlobeDetail();
+        this.mapsLastUsed=0;
+      }
       if(this.globeFlight){
         if(!this.paused&&!this.chart&&!document.hidden) {
           const flight=this.globeFlight,before=flight.onFoot,previous=flight.operation?.phase;
@@ -1617,13 +1660,14 @@ export class Expedition {
             const structures=planetStreets.update(flight);
             if(terrain||structures){
               rebasePlanetFlight(flight,this.hull);
-              this.globalView?.invalidateTerrain();
+              if(terrain)this.globalView?.invalidateTerrain();
             }
             this.scanTime=Math.max(0,this.scanTime-dt);
             flight.heading+=look.yaw;
             const maxPitch=flight.manual?1.57:1.55;
             flight.pitch=clamp(flight.pitch+look.pitch,-maxPitch,maxPitch);
             const remaining=stepFlight(flight,controls,dt,s.space?.order==='surface',this.register,this.hull);
+            if(s.space?.biosphere&&s.space.order==='surface')stepBiosphere(s.space,dt-(remaining??0));
             this.fieldProgress(flight,before,dt);
             if(remaining!==undefined){
               this.closePlanet(false,true);this.accumulator+=remaining;
@@ -1637,7 +1681,8 @@ export class Expedition {
           }
           const globalView=this.ensurePlanetView();
           if(this.world.fit(dt)){
-            const view=flightFrame(flight,frame?0:dt);
+            const view:import('./ShuttleView').ShuttleFrame=flightFrame(flight,frame?0:dt);
+            if(view.manual&&!frame)view.stick={...controls,braking:flight.braking};
             if(frame) Object.assign(view,{heading:frame.yaw,pitch:frame.pitch,third:frame.third});
             view.scan=this.scanTime>0&&flight.mask;
             const eco=this.ecology?.update(view);
@@ -1679,9 +1724,10 @@ export class Expedition {
             const globe=this.world.orbit;
             // Prepare the selected point before the zoom reaches the city.
             // At street scale follow the centre of the moving viewport.
-            const p=globe.altitude<=8500?globe.centre:this.pin;
+            const p=globe.altitude<=30000?globe.centre:this.pin;
+            const warm=this.selectedGround&&globe.altitude>30000;
             planetStreets.update({lat:p.lat,lon:p.lon,agl:globe.altitude,speed:0,
-              onFoot:false,landing:false,auto:false,target:null});
+              onFoot:false,landing:false,auto:warm,target:warm?p:null});
           }
           view.rotate((controls.yaw+controls.right)*dt,(controls.pitch+controls.forward)*dt);
           if(controls.lift) this.zoom(Math.exp(-controls.lift*dt));
@@ -1764,7 +1810,7 @@ export class Expedition {
         // The last word stays on the mask a moment, then the hall opens again.
         if(this.reserveEnd&&!this.paused){this.reserveEnd-=dt;if(this.reserveEnd<=0){this.reserveEnd=0;this.leaveReserve();}}
         const low=s.phase==='space'&&!!s.space?.skiff&&!s.space.body&&!s.space.voyage&&s.space.skiff.altitude<=230000;
-        if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();planetStreets.close();}
+        if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();selectScans(null);leaveEarthFlight();}
         if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
         this.world.pieces=this.rites.register.pieces;
         const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),mission:this.missions.scene(s.space),event:this.dated.scene(s.space),wrath:this.wrath.scene(s.space),leap:this.leaps.scene(s.space),tree:this.leaps.tree(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),hounds:this.hounds.scene(s.space),wrist:this.wrist.open,wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)},banned:this.banned.scene(s.space),reserve:this.reserve.scene(s.space),arena:this.arena.scene(s.space)}:undefined;
@@ -1800,7 +1846,7 @@ export class Expedition {
           this.spaceView??=new SpaceView(this.world);
           if(low)this.ensurePlanetView();
           const swept=this.sweptAt===undefined?Infinity:s.time-this.sweptAt;
-          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted,this.duels.scene(),swept,s.space?.interstellar&&!s.space.exo?this.finds.scene(s.space.interstellar):undefined,{parts:this.damage.parts,mending:!!this.damage.work});
+          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted,this.duels.scene(),swept,s.space?.interstellar&&!s.space.exo?this.finds.scene(s.space.interstellar):undefined,{parts:this.damage.parts,mending:!!this.damage.work},controls);
           this.finds.eye=this.spaceView.eye;
           if(this.glass&&s.space)this.glass.update(this.duels.active?null:outlook(s.space,missionJD(s),s.space.interstellar?this.finds.sighted(s.space.interstellar):[]),this.spaceView.glass,clamp(1-swept/driveTuning.scan.namesS,0,1),swept<driveTuning.scan.namesS?this.starNames:undefined);
           if(this.audible&&s.space&&!s.space.exo)this.sound.drive(s.space.interstellar?.mode==='boost'||s.space.voyage?.mode==='boost'||!!s.space.pulse);
@@ -1810,7 +1856,7 @@ export class Expedition {
         } else {
           this.world.takes=this.hunting.hunt.save.takes;
           if(s.phase==='hangar')this.hunting.aboard(dt);
-          this.world.render(frame??s,!this.active,frame?0:dt,!frame&&moving);
+          this.world.render(frame??s,!this.active,frame?0:dt,!frame&&moving,frame?undefined:controls);
         }
         if(frame)this.expose(frame);
         if(before!==s.phase) this.refresh();
@@ -1827,7 +1873,7 @@ export class Expedition {
     this.events.abort();
     this.inputs.dispose();
     this.rememberFlight();this.globalView?.dispose();
-    if(this.globeFlight){setCuts();closePlanetDEM();}
+    if(this.globeFlight){setCuts();closePlanetDEM();selectScans(null);}
     planetStreets.close();
     this.solar?.dispose();
     this.siege?.view.dispose();

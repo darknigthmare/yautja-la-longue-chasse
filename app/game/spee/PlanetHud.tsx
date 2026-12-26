@@ -66,7 +66,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const water=surface.wet?(surface.inland??'ocean'):'land';
   const label=surface.wet&&surface.inland?(surface.name||'Cours d’eau'):district??biomeLabels[biome];
   const level=surface.referenceLevel??surface.height;
-  const probe=dem.loading?'Lecture du relief…':streets.loading?'Lecture des voies…':
+  const probe=dem.loading?'Lecture du relief…':
     info.roofClearance!==null&&s.agl<500?'Toit à '+format(info.roofClearance):
     water==='lake'?(surface.reservoir?'Réservoir':'Lac')+(surface.estimated?' ≈ ':' · ')+format(level):
     water==='river'?'Largeur estimée · '+format(surface.width??0):

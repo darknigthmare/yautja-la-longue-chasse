@@ -2,7 +2,7 @@ import * as T from 'three';
 import { profile } from './worlds';
 import { WGS84 } from './geo';
 import { bodyRaster,demIterations,hasBodyDEM } from './bodyDEM';
-import { earthAsset } from './Orbit';
+import { orbitTexture } from './localMedia.ts';
 import type { SolarBody } from './solar';
 import manifest from './data/solarManifest.json' with { type: 'json' };
 
@@ -352,11 +352,10 @@ export class SolarMaterials {
   private texture(name: string) {
     let map = this.maps.get(name);
     if (!map) {
-      map = new T.TextureLoader().load(earthAsset(name),t => {
+      map = orbitTexture(name,t => {
         if(this.disposed||this.maps.get(name)!==t) this.release(t);
         else this.invalidate();
       });
-      map.wrapS = T.RepeatWrapping;
       this.maps.set(name,map);
     }
     map.userData.frame=this.frame;

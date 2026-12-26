@@ -1,4 +1,5 @@
-/** Build the optional, single-file SPEE demo from the very same React mode.
+/** Build the optional SPEE demo from the same React mode.
+ * Pass --stream for a folder with on-demand local images, including on file://.
  * Standalone saves belong to the browser's local file origin.
  */
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
@@ -7,17 +8,38 @@ import { createHash } from 'node:crypto';
 import { build } from 'esbuild';
 
 const folder='public/game/spee/earth';
-const target=process.argv[2]||'out/spee';
+const args=process.argv.slice(2);
+const stream=args.includes('--stream');
+const target=args.find(arg=>arg!=='--stream')||'out/spee';
+if(stream)await mkdir(join(target,'Medias'),{recursive:true});
 const manifest=JSON.parse(await readFile(join(folder,'manifest.json'),'utf8'));
 const marble=JSON.parse(await readFile(join(folder,'may/index.json'),'utf8'));
 const solar=JSON.parse(await readFile('public/game/spee/solar/manifest.json','utf8'));
 const media={jpg:'image/jpeg',png:'image/png',json:'application/json',pdf:'application/pdf'};
-const files={};
+const files={},segments={};
 for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseFile,sha256:manifest.licenseSha256},...solar.sources]) {
   const {file,sha256}=source;
   const data=await readFile(join(solar.sources.includes(source)?'public/game/spee/solar':folder,file));
   if(createHash('sha256').update(data).digest('hex')!==sha256) throw Error('Empreinte invalide · '+file);
-  files[file]='data:'+media[file.split('.').pop()]+';base64,'+data.toString('base64');
+  const type=media[file.split('.').pop()];
+  if(stream&&type.startsWith('image/')&&file!=='blue-marble-200405.jpg'){
+    // A classic script can read its own element in a file:// folder. Only the
+    // requested fragment is exposed, and it has no global variable to retain it.
+    const paths=[];
+    for(let i=0;i<data.length;i+=1_800_000){
+      const path='Medias/'+file.replaceAll('/','-')+'-'+sha256.slice(0,12)+'-'+paths.length+'.js';
+      await writeFile(join(target,path),'document.currentScript.speeImage="'+data.subarray(i,i+1_800_000).toString('base64')+'";\n');
+      paths.push(path);
+    }
+    segments[file]={paths,type,size:data.length,sha256};
+    if(file==='moon.jpg'){
+      // In the terrestrial sky the Moon spans a few pixels. Resolve its
+      // full surface only when visiting the Moon in the solar system.
+      const {default:sharp}=await import('sharp');
+      const disk=await sharp(data).resize({width:256}).jpeg({quality:86}).toBuffer();
+      files['lunar-disc.jpg']='data:image/jpeg;base64,'+disk.toString('base64');
+    }
+  }else files[file]='data:'+type+';base64,'+data.toString('base64');
 }
 files['roster.webp']='data:image/webp;base64,'+(await readFile('public/game/spee/hunters/roster.webp')).toString('base64');
 const licence=files[manifest.licenseFile];
@@ -53,7 +75,7 @@ launch();
 const {outputFiles}=await build({
   stdin:{contents:code,loader:'tsx',resolveDir:process.cwd()},
   bundle:true,write:false,jsx:'automatic',outfile:'spee.js',minify:true,target:'es2022',
-  define:{'process.env.NODE_ENV':'"production"',SPEE_EMBEDDED:JSON.stringify(files)},
+  define:{'process.env.NODE_ENV':'"production"',SPEE_EMBEDDED:JSON.stringify(files),SPEE_SEGMENTS:stream?JSON.stringify(segments):'undefined'},
 });
 const css=outputFiles.find(f=>f.path.endsWith('.css')).text;
 const js=outputFiles.find(f=>f.path.endsWith('.js')).text;

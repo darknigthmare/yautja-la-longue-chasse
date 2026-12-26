@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import {capacity,fieldKit,limits,names,supplies,total} from './fieldKit';
+import {freightDesk} from './freight';
 import {starInfo} from './starflight';
 import type {SpaceLog} from './space';
 import {cartPhase,loadTime,nearService,stopPosition,stops,terminals,type StationAction} from './stationInterior';
@@ -16,6 +17,7 @@ export function StationInteriorHud({log,pad,onAction}:{
   if(!s||!f)return null;
   const {system,target,traffic}=starInfo(f),kit=fieldKit(),stock=kit.snapshot();
   const near=s.guide?null:nearService(s),phase=cartPhase(s);
+  const desk=s.panel==='cargo'&&!s.order?freightDesk(log):undefined,bill=desk?.load??desk?.offer;
   const used=total(stock.bag),space=capacity(stock),canBuy=stock.ore>0&&used<space;
   const button=(action:StationAction,title:ReactNode,disabled=false)=>
     <button data-station-action={action} disabled={disabled}
@@ -76,6 +78,16 @@ export function StationInteriorHud({log,pad,onAction}:{
           {button('collect','Retirer la caisse',phase!=='ready'||!canBuy||!stock.market[s.order])}
           {button('cancel','Annuler la commande')}
         </>:<>
+          {desk&&<div className={css.bill} data-shipment={desk.load?'loaded':desk.offer?'offer':'closed'}>
+            <small>Fret interstellaire · {desk.received} unités reçues</small>
+            {bill?<>
+              <b>{bill.count} {bill.item} · {bill.target.port}</b>
+              <span>{bill.from} → {bill.target.name} · 1 bon de recharge de 25 %</span>
+              {desk.offer?button('seal','Charger la caisse scellée'):
+               desk.arrival?button('unload','Livrer et prendre le bon'):
+               desk.home?button('return-load','Restituer et annuler'):<small>À bord · Y pour choisir le système en vol</small>}
+            </>:<span>Aucune expédition en attente</span>}
+          </div>}
           <p>Commander une unité. Un minerai au retrait.</p>
           {supplies.map(k=><div className={css.line} key={k}>
             <b>{names[k]} <small>· {stock.market[k]} en stock</small></b>

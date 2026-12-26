@@ -14,6 +14,8 @@ Se poser, sortir à pied et désactiver le guidage. Garder le masque actif et un
 | Reculer derrière le dernier support, puis choisir Éboulement | Fermer une partie du dernier tronçon. Le jeu refuse de placer les gravats entre le pilote et sa sortie. | 4 |
 | Approcher à 5 m ou moins des gravats, puis appuyer sur N ou J | Dégager le front. Les troisième et cinquième tronçons s’éboulent à leur ouverture. | 3 |
 
+À moins de 3 m du front dégagé, **O** amorce le [forage libre](volumes.md) ou prolonge une branche pour 5 unités de charge. Dans ce volume, **L** détache de la roche pour 4 unités et **N** déblaye pour 3 unités à 4,8 m ou moins.
+
 Le raccourci B conserve le demi-tour. Pour sortir, suivre les chevrons vers la rampe. Un treuillage sous une voûte est refusé. Revenir à ciel ouvert sur un sol stable et dégagé pour rappeler l’appareil. La commande de retour guidé vise les repères de mission et ne calcule aucun itinéraire souterrain.
 
 ## Géométrie et collisions
@@ -22,11 +24,11 @@ Les six grilles de mission et les 23 terrains simulés gardent leur relief régi
 
 Les galeries partagent `gallery.ts` et `GalleryMesh.ts` avec les mondes générés. À un même X/Z, le pilote peut marcher à la surface ou sur un second plancher situé 5,2 m plus bas. La rampe relie les deux niveaux. Les parois sont espacées de 4,8 m et la hauteur libre au centre atteint 3,5 m. La voûte borne le saut et la caméra. Le front de roche et les gravats arrêtent la marche. Les éclats visuels tiennent compte de la gravité de l’astre et ne sont pas rejoués au chargement.
 
-Les chantiers suivent des formes déterminées. La galerie est droite et suit la hauteur du terrain. Le jeu écarte les intersections et les fortes pentes. Les éboulements modifient la partie accessible du dernier tronçon sans simulation géotechnique. La déformation est locale et ne modifie pas les fichiers altimétriques ni la silhouette orbitale.
+Les tronçons droits suivent la hauteur du terrain. Le forage libre peut ensuite bifurquer, monter ou descendre. Le jeu écarte les intersections et les fortes pentes. Les éboulements modifient la partie accessible du dernier tronçon sans simulation géotechnique. La déformation est locale et ne modifie pas les fichiers altimétriques ni la silhouette orbitale.
 
 ## Sauvegarde et reprise
 
-`SpeeState.solarCuts` conserve le site d’origine et les coordonnées locales en mètres vers l’est et le sud. Une fosse contient son palier. Une galerie contient son cap, son nombre de tronçons et son état d’obstruction. Le chargement accepte les anciennes parties sans ce champ. La validation contrôle les sites, les limites spatiales et les valeurs des champs.
+`SpeeState.solarCuts` conserve le site d’origine et les coordonnées locales en mètres vers l’est et le sud. Une fosse contient son palier. Une galerie contient son cap, son nombre de tronçons et son état d’obstruction. Une galerie ramifiée conserve aussi la graine et les tirs de forage. Le chargement accepte les anciennes parties sans ce champ. La validation contrôle les sites, les limites spatiales et les valeurs des champs.
 
 Le jeu reprojette les travaux du même astre sur la carte de proximité, y compris au changement de méridien ou de repère polaire. Le relief procédural sous-jacent et la zone de pose nivelée peuvent varier avec le site sélectionné. Les limites du journal sont de 128 chantiers, dont 16 galeries au total, avec un maximum de 32 fosses par astre. Une demande dépassant une limite est refusée sans dépense de charge.
 

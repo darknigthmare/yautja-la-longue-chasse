@@ -3,7 +3,6 @@ import type {FlagshipHullSpec} from '../systems/flagshipHulls';
 import {CLASSIC_HULL} from './hull';
 import {spacePanel} from './SpacePanel';
 import {roaming} from './remoteFlight';
-import {orbitalPower} from './ShuttleView';
 import {PilotSeat,mounting} from './PilotSeat';
 import { type FlightPose, landingConfiguration, Panels } from './models';
 import { siteFor, wrap, type SpeeState } from './simulation';
@@ -112,15 +111,15 @@ export class Cockpit {
     ship.add(this.plate,this.readout);
   }
 
-  update(s:SpeeState,aspect:number,seated:boolean,m?:TerrainModel,pose?:FlightPose,camera?:T.PerspectiveCamera) {
+  update(s:SpeeState,aspect:number,seated:boolean,m?:TerrainModel,pose?:FlightPose,camera?:T.PerspectiveCamera,engine?:{cruise:number;power:number}) {
     const entering=s.phase==='cockpit';
     const progress=entering?T.MathUtils.clamp(s.elapsed/1.55,0,1):1;
     const mount=mounting(progress,s.player.x,s.player.z,this.seat.eye);
     const aisle=s.phase==='hangar'&&s.player.z>=.64&&s.player.z<5&&Math.abs(s.player.x)<=.83;
     const rest=aisle?T.MathUtils.smoothstep(s.player.z,2,4):mount.rest;
     const remote=seated&&roaming(s);
-    const power=remote?orbitalPower(Math.hypot(s.vx,s.vz,s.vertical)):entering?0:pose?.drive??0;
-    this.seat.update(seated||aisle,seated,aspect,power,entering?0:pose?.roll??0,
+    const power=entering?0:engine?.power??Math.abs(pose?.drive??0);
+    this.seat.update(seated||aisle,seated,aspect,engine?.cruise??power,entering?0:pose?.roll??0,
       entering?0:pose?.brake??0,mount.grab,rest);
     if(this.nav)this.nav.root.visible=false;
     if(remote&&m&&camera){

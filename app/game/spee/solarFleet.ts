@@ -39,7 +39,7 @@ function spacecraft(body:Definition) {
       new T.Vector3(0,0,-1),new T.Vector3(1,0,0),new T.Vector3(0,-1,0));
     carrier.root.quaternion.setFromRotationMatrix(basis);
     return {craft:carrier.root,dispose:()=>carrier.dispose(),
-      tick:(jd:number)=>carrier.update((jd-J2000)*86400,.12,false)};
+      tick:(jd:number)=>carrier.update((jd-J2000)*86400,0,false)};
   }
   const craft=new T.Group();
   const steel=new T.MeshLambertMaterial({color:0xc4d6df});

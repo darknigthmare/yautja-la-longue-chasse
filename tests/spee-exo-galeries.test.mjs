@@ -7,6 +7,8 @@ const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './exoTerrain';
     export * from './exoSurface';
+    export {excavateGallery} from './exoGalleries';
+    export {ruinsNear} from './exoRuins';
     export * from './gallery';
     export * from './GalleryMesh';
     export {galleryCamera} from './ExoGalleryView';
@@ -18,7 +20,7 @@ const {outputFiles}=await build({
     export {Raycaster,Vector3,MeshLambertMaterial,ShaderMaterial} from 'three';
   `},bundle:true,format:'esm',platform:'node',write:false,
 });
-const {travel,makeTerrain,rangeTo,stepExo,exoLook,exoCommand,validExo,validBiosphere,
+const {travel,makeTerrain,rangeTo,excavateGallery,ruinsNear,stepExo,exoLook,exoCommand,validExo,validBiosphere,
   newVoyage,START_JD,newStarflight,starCommand,starTarget,stepStarflight,starLanding,
   RAMP,DEPTH,GALLERY_LIMIT,MAX_SECTIONS,galleryWorld,galleryMove,galleryFront,gallerySample,
   extendGallery,buildGallery,releaseGallery,galleryOpenings,ExoGround,galleryCamera,
@@ -226,4 +228,96 @@ test('chart rebasing preserves the two GPU buffers, changes the frame and frees 
   view.update(travel(site,0,259,b.radius),b,terrain,0);
   assert.equal(disposed,2);
   assert.equal(tunnels.children.length,0);
+});
+
+test('free drilling follows the look direction, saves a fork, dislodges rock and returns through the original ramp',()=>{
+  let log=visit();
+  assert.equal(exoCommand(log,'carve'),false);
+  assert.ok(exoCommand(log,'bore'));
+  walk(log,7);
+  assert.ok(exoCommand(log,'carve'),log.interstellar.warning);
+  assert.equal(exoCommand(log,'bore'),false);
+  assert.ok(validExo(clone(log)));
+  walk(log,1);
+  assert.ok(passage(log).d>21);
+  assert.ok(exoCommand(log,'carve'),log.interstellar.warning);
+  const old=passage(log);
+  assert.ok(validExo(clone(log)));
+  assert.ok(exoCommand(log,'collapse'),log.interstellar.warning);
+  assert.ok(validExo(clone(log)));
+  walk(log,2);
+  assert.ok(passage(log).d<old.d+3);
+  assert.ok(exoCommand(log,'dig'),log.interstellar.warning);
+  log=clone(log);
+  assert.ok(validExo(log));
+  walk(log,.5);
+  const at=passage(log);
+  exoLook(log.exo,Math.PI/2,0);
+  assert.ok(exoCommand(log,'carve'),log.interstellar.warning);
+  walk(log,1.1);
+  const fork=passage(log);
+  assert.ok(fork.t>at.t+3);
+  assert.ok(validExo(clone(log)));
+  assert.ok(Math.abs(fork.d-at.d)<.02);
+  walk(log,-1.1);
+  exoLook(log.exo,-Math.PI/2,0);
+  walk(log,-13);
+  assert.equal(log.exo.underground,undefined);
+  assert.ok(exoCommand(log,'interact'),log.interstellar.warning);
+  assert.ok(validExo(log));
+  const corrupted=clone(log);
+  corrupted.exoGalleries[0].volume.strokes.push(0x7fffffff);
+  assert.equal(validExo(corrupted),false);
+});
+
+test('a gallery cannot start outside a ruin and undermine the stones or a city from the side',()=>{
+  const system='sys-c0de2a7b104f',body=system+'-b00';
+  const log=visit(system,body),e=log.exo,terrain=surface(log);
+  const [{site}]=ruinsNear({system,body},{lat:12,lon:34},9000,terrain);
+  const where=travel(site,0,35,terrain.radius);
+  Object.assign(e,{lat:where.lat,lon:where.lon,heading:rangeTo(where,site,terrain.radius).bearing,
+    floor:terrain.sample(where),ship:{...travel(site,0,60,terrain.radius),heading:0}});
+  assert.equal(exoCommand(log,'bore'),false);
+  assert.match(log.interstellar.warning,/Vestiges au-dessus/);
+  assert.equal(log.exoGalleries,undefined);
+  e.heading=0;
+  e.ship={...travel(where,Math.PI/2,36,terrain.radius),heading:0};
+  const city={...travel(where,0,310,terrain.radius),radius:300};
+  assert.equal(excavateGallery(log,{...terrain,cityAt:()=>({city,distance:307})},false),false);
+  assert.match(log.interstellar.warning,/cité/);
+  assert.equal(log.exoGalleries,undefined);
+  assert.ok(exoCommand(log,'bore'),log.interstellar.warning);
+});
+
+test('direct calls to the subterranean tool leave Earth untouched',()=>{
+  const log=visit(),terrain=surface(log);
+  log.exo.body='earth';
+  const before=clone(log.exo);
+  for(const action of [undefined,'carve','collapse']){
+    assert.equal(excavateGallery(log,terrain,false,action),false);
+    assert.deepEqual(log.exo,before);
+    assert.equal(log.exoGalleries,undefined);
+  }
+});
+
+test('both sloped forks support an underground reload and a walk back to the ship',()=>{
+  for(const sign of [-1,1]){
+    let log=visit();
+    assert.ok(exoCommand(log,'bore'));walk(log,7);
+    assert.ok(exoCommand(log,'carve'));walk(log,.7);
+    const start=passage(log);
+    exoLook(log.exo,Math.PI/2,sign*.8);
+    assert.ok(exoCommand(log,'carve'));
+    walk(log,1.2);
+    log=clone(log);
+    assert.ok(validExo(log));
+    const at=passage(log);
+    assert.ok(at.t>4&&sign*(at.floor-start.floor)>=.49);
+    walk(log,-1.2);
+    exoLook(log.exo,-Math.PI/2,0);
+    walk(log,-10);
+    assert.equal(log.exo.underground,undefined);
+    assert.ok(exoCommand(log,'interact'));
+    assert.ok(validExo(clone(log)));
+  }
 });

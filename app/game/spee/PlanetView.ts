@@ -16,7 +16,9 @@ import type {ShuttleFrame} from './ShuttleView.ts';
 import { PlanetActors } from './PlanetRig.ts';
 import { PlanetGround } from './PlanetTerrain.ts';
 import { PlanetMaps } from './PlanetMaps.ts';
-import { cloudMist,planetHaze } from './PlanetLighting.ts';
+import {surfaceWeather} from './planetForecast.ts';
+import {PlanetPrecipitation} from './PlanetPrecipitation.ts';
+import { EarthLightProbe,cloudMist,planetHaze } from './PlanetLighting.ts';
 import {PlanetClouds} from './PlanetClouds.ts';
 import type {Quality} from './fieldCamera.ts';
 import {cloudBase} from './planetWeather.ts';
@@ -122,6 +124,8 @@ export class PlanetView {
   private maps:PlanetMaps;
   private globe:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private readonly weather:PlanetClouds;
+  private readonly indirect=new EarthLightProbe();
+  private readonly precipitation=new PlanetPrecipitation();
   private clouds:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private stars=catalog();
   private actors:PlanetActors;
@@ -166,7 +170,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds,this.precipitation.mesh);
     this.scene.add(this.key,this.ambient,this.fill,this.backdrop,this.actors.root);
     this.scene.fog=this.fog;
     void this.loadCatalog();
@@ -264,11 +268,11 @@ export class PlanetView {
   quality(mode:Quality){this.weather.setQuality(mode);}
   get weatherStats(){return this.weather.stats;}
   get visibilityStats(){
-    return {gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
+    return {woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
       terrain:this.ground.stats,fauna:this.fauna.stats,stream:planetStreets.metrics,view:this.visibility.stats};
   }
 
-  invalidateTerrain(){this.pass.invalidate();this.ground.invalidate();}
+  invalidateTerrain(){this.indirect.invalidate();this.pass.invalidate();this.ground.invalidate();}
 
   // The planet and its vehicle are the same render objects on both sides
   // of 120 km. Only the distant cartographic sky is faded above 160 km.
@@ -289,11 +293,12 @@ export class PlanetView {
     this.sun.copy(u.sun.value).transformDirection(here.inverse);
     // Keep saved flight heights tied to the DEM. Only the local walking
     // surface raises the eye. Restore the chosen view on leaving the shelter.
-    let visual=frame;
+    let visual=frame,sheltered=false;
     if(frame.onFoot){
       const kit=fieldKit().snapshot();
       const deck=walkSurface(kit,frame);
-      let close=!!deck;
+      sheltered=!!deck;
+      let close=sheltered;
       if(!close&&frame.third&&baseRoof(kit,frame,5)!==null){
         for(let i=1;i<=9&&!close;i++){
           const q=advanceGeo(frame,frame.heading+Math.PI,i*.5);
@@ -306,7 +311,9 @@ export class PlanetView {
     // Keep a useful approach footprint even when the camera is at eye level.
     const span=Math.max(frame.onFoot?20:95,2.4*agl*Math.max(1,c.aspect),frame.speed*2);
     updateGlobeDetail(lat,lon,span,r.capabilities.maxTextureSize);
-    const fog=planetHaze(frame,this.sun);
+    this.maps.refine(span);
+    const local=frame.altitude<39000?surfaceWeather(frame,jd,frame.altitude-agl):undefined;
+    const fog=planetHaze(frame,this.sun,local);
     this.fog.color.copy(fog.color);
     u.haze.value.copy(fog.color).convertLinearToSRGB();
     u.mist.value=fog.density;
@@ -339,16 +346,20 @@ export class PlanetView {
       +Math.sqrt(Math.max(0,u.eyeNorm.value));
     const direct=T.MathUtils.smoothstep(elevation,-u.solarRadius.value,.017);
     this.key.color.set(0xff9254).lerp(warmSun,T.MathUtils.smoothstep(elevation,-.005,.19));
-    this.weather.update(r,c,lat,lon,frame.altitude-agl);
+    this.weather.update(r,c,frame,local);
+    this.precipitation.update(frame,c,here,local,this.weather.shared.weatherTier.value,daylight,sheltered);
     const air=this.weather.stats;
     this.fog.density=cloudMist(fog.density,air.immersion);
-    this.key.intensity=3.1*direct*(1-.59*air.shade);
+    const probe=this.indirect,front=this.weather.shared.localFront.value;
+    probe.update(here,frame,this.sun,daylight,air.shade,front);
+    this.weather.shared.indirect.value.set(probe.bounce.r,probe.bounce.g,probe.bounce.b,probe.stats.openness);
+    this.key.intensity=3.1*direct*(1-.59*air.shade)*(1-.32*front.y);
     this.ambient.intensity=.54+daylight*(.94-.08*air.shade);
     this.fill.position.set(-.6,.4,-.78).normalize();
     this.fill.color.set(0x9dcafb);
     this.fill.intensity=.55+.47*(1-daylight);
-    this.ambient.color.set(0xdbf2ff);
-    this.ambient.groundColor.set(0x645c57);
+    this.ambient.color.copy(probe.sky);
+    this.ambient.groundColor.copy(probe.groundLight);
     if(orbital>0){
       this.key.position.lerp(distantKey,orbital);
       this.key.color.lerp(new T.Color(0xffdcc0),orbital);
@@ -420,6 +431,7 @@ export class PlanetView {
     this.stars.geometry.dispose();
     this.stars.material.dispose();
     this.weather.dispose();
+    this.precipitation.dispose();
     this.globe.geometry.dispose();
     this.globe.material.dispose();
     this.clouds.material.dispose();

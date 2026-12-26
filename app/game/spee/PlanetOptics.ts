@@ -202,7 +202,7 @@ export class PlanetConsole {
         this.root.add(this.dial.root);
         u.orbital.value=this.dial.map;
       }
-      this.dial.update(f,orbit.helm,true,aspect,orbit.power);
+      this.dial.update(f,orbit.helm,true,aspect,power);
       this.dial.root.visible=false;
     }
     const compact=Math.min(.84,aspect*.92);
@@ -353,7 +353,6 @@ export class EntryWake {
     stream.speed.value=T.MathUtils.smoothstep(Math.hypot(vx,vz,climb),250,8200);
     stream.clock.value=u.clock.value;
     shell.quaternion.setFromUnitVectors(aft,direction);
-    shell.position.copy(ship.position);
-    shell.position.y+=2;
+    shell.position.set(0,2,0).applyQuaternion(ship.quaternion).add(ship.position);
   }
 }

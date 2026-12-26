@@ -1,7 +1,8 @@
 import * as T from 'three';
 import type {FlagshipHullSpec} from '../systems/flagshipHulls';
 import {CLASSIC_HULL,footprintRadius,pilotEye} from './hull';
-import {flightCamera,orbitalPower,type ShuttleFrame} from './ShuttleView';
+import {flightCamera,type ShuttleFrame} from './ShuttleView';
+import {alongVelocity,pilotJets,signedDrive,Turbine} from './Propulsion';
 import { geoToENU } from './geo';
 import { surfaceHeight, surfaceWet } from './planetSurface';
 import { landingPad } from './planetFlight';
@@ -294,6 +295,7 @@ export class PlanetActors {
   private readonly instruments:PlanetConsole;
   private readonly contact=footShadow();
   private readonly attitude=new FlightPose();
+  private readonly rotor=new Turbine();
   private readonly effects:Deployment;
   private readonly bounds:T.Box3[];
   private readonly ray=new T.Ray();
@@ -543,16 +545,25 @@ export class PlanetActors {
     const inside=flying&&!f.third||indoor;
     // Derive the same engine state on both sides of the atmospheric limit.
     const blend=flying?smoothstep(f.altitude,28_000,110_000):0;
-    const power=f.orbital?.power??orbitalPower(Math.hypot(velocity,climb));
-    const drive=lerp(attitude.drive,power,blend);
-    const brake=lerp(attitude.brake,f.orbital?.brake??0,blend);
+    const motion={x:dx*velocity,y:climb,z:dz*velocity};
+    const hover=.42*smoothstep(agl,0,1)*(1-blend);
+    const braking=!!(f.stick?.braking||f.orbital?.brake);
+    const jets=f.orbital?.jets??(braking?
+      alongVelocity(motion,ship.quaternion,-Math.min(1,Math.hypot(velocity,climb)/5)):
+      f.manual?pilotJets(f.stick,ship.quaternion,yaw,hover):undefined);
+    const drive=flying||recall?jets?.cruise??signedDrive(attitude.drive,attitude.brake):0;
+    const brake=jets?Number(braking):attitude.brake;
     const roll=f.roll===undefined?attitude.roll+this.bank:-f.roll;
     this.seat.update(inside,!f.third,camera.aspect,flying?drive:0,
       flying?roll*(1-smoothstep(f.altitude,170000,225000)):0,flying?brake:0,indoor?mount!.grab:1,
       bay?Math.max(mount!.rest,1-bay.slide):1,!!f.scan);
     const config=landingConfiguration(agl);
     const active=agl>0;
-    setShipFlying(ship,active,false,true,config,attitude.rotor);
+    // The automatic survey pass holds altitude above a rotating surface
+    // even outside the atmosphere. Manual flight can coast freely.
+    const holding=clamp(.42+climb*.014,.22,1)/(1+Math.max(0,f.altitude)/6371000)**2;
+    const lift=active?(jets?.thrust??holding*smoothstep(agl,0,1)):0;
+    setShipFlying(ship,active,false,true,config,this.rotor.sample(f.time,active?drive:0,lift),jets);
     this.struts(this.berth,1-smoothstep(agl,0,.36));
     if(this.berth&&config.ramp>0){
       this.ramp.rotation.x+=(this.berth.angle-rampGrade)*smoothstep(config.ramp,.62,1);
@@ -561,8 +572,7 @@ export class PlanetActors {
     // external view, power follows the wearer to the deployed vehicle.
     this.shipVision.update(f.thermal&&!indoor&&(f.third||f.onFoot),flying&&f.third?this.cloak:0,f.time);
     this.wake.update(f,ship,vx*velocity,f.vertical??climb,vz*velocity);
-    const lift=active?lerp(clamp(.42+climb*.014,.22,1)*smoothstep(agl,0,1),power*.16,blend):0;
-    this.instruments.update(f,camera.aspect,Math.max(Math.abs(drive),lift),config.gear,brake);
+    this.instruments.update(f,camera.aspect,Math.min(1,Math.hypot(drive,lift,jets?.side??0)),config.gear,brake);
     if(!ship.visible||flying&&!f.third) this.effects.hide();
     else {
       // Match the projected ring to the local terrain gradient without
@@ -582,8 +592,7 @@ export class PlanetActors {
         time:f.time,dust:this.ground,
         environment:{density:1.225*Math.exp(-Math.max(0,f.altitude)/8100),gravity:9.81,
           vacuum:f.altitude>100000,ground:this.fix?.wet?'#99cad0':'#b59972'},
-        ship:{model:ship,thrust:lift,cruise:flying||recall?drive:0,brake:flying||recall?brake:0,
-          velocity:{x:dx*velocity,y:climb,z:dz*velocity}},
+        ship:{model:ship,thrust:lift,cruise:drive,side:jets?.side,velocity:motion},
         landing:projectPad?{ground:this.ground,height:this.grade!,clearance:agl,size:footprintRadius(this.spec),
           active:active&&!!this.fix?.clear}:undefined,
       });

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {cellCoords,cellKey,levelY,occupied,volumeGrid,PITCH,fallAt,type Volume} from './voxel';
 import {
   GALLERY_LIMIT,GALLERY_WIDTH as W,RAMP,SECTION,DEPTH,
   galleryFront,galleryWorld,rampFloor,tunnelRoof,type Gallery,
@@ -99,6 +100,11 @@ function strata(mesh:T.Mesh,g:Gallery,surface:Surface,kind:GalleryKind){
       float lum=dot(diffuseColor.rgb,vec3(.28,.6,.12));
       vec3 tint=mix(diffuseColor.rgb,seamStone*lum*1.9,.8);
       diffuseColor.rgb=tint*(.48+.38*band+.66*gravel+.18*fleck)+seamColour*seam*.62;
+    `).replace('#include <opaque_fragment>',`
+      // Compress near-field lamp highlights without whitening the veins.
+      float rockPeak=max(outgoingLight.x,max(outgoingLight.y,outgoingLight.z));
+      outgoingLight/=1.+.95*max(0.,rockPeak-.43);
+      #include <opaque_fragment>
     `);
   };
 }
@@ -162,7 +168,7 @@ export function buildGallery(g:Gallery,surface:Surface,kind:GalleryKind='rock'){
         const t=W*(2*j/slices-1),u=W*(2*(j+1)/slices-1);
         stone.quad(row.roof[j],row.roof[j+1],point(RAMP,u,.09),point(RAMP,t,.09),wallColor,variation);
       }
-      if(next===end)stone.quad(row.floor[j],row.floor[j+1],row.roof[j+1],row.roof[j],
+      if(next===end&&!g.volume)stone.quad(row.floor[j],row.floor[j+1],row.roof[j+1],row.roof[j],
         g.blocked?0xa66946:0x5c4942,.52+.1*Math.sin(j*23));
     }
     for(const side of [-1,1]){
@@ -210,6 +216,7 @@ export function buildGallery(g:Gallery,surface:Surface,kind:GalleryKind='rock'){
       for(let k=0;k<4;k++)stone.triangle(apex,edge[k],edge[(k+1)%4],0xba7650,.7+.18*Math.sin(i*12+j+k));
     }
   }
+  if(g.volume)buildVolume(g.volume,end,point,stone,lights);
   root.name=g.blocked?'galerie-obstruee':'galerie';
   const mesh=stone.draw(false);
   strata(mesh,g,surface,kind);
@@ -226,4 +233,105 @@ export function releaseGallery(root:T.Group){
     }
   });
   root.clear();
+}
+
+/** One quad per contiguous exposed span. Air shared by two columns never
+ * emits a face. The camera, drill and mesh all use the same metre grid. */
+function buildVolume(volume:Volume,start:number,point:(d:number,t:number,y:number)=>T.Vector3,
+  stone:ReturnType<typeof faces>,lights:ReturnType<typeof faces>){
+  const grid=volumeGrid(volume),fall=fallAt(volume),vertices=new Map<number,T.Vector3>();
+  const step=PITCH;
+  const corner=(i:number,j:number,k:number)=>{
+    const key=cellKey(i,j)*64+k;
+    let v=vertices.get(key);
+    if(!v){
+      // Share a gentle horizontal fracture at every height. This keeps
+      // the wall watertight across floor steps and the entrance exact.
+      const offset=i?.054:0;
+      v=point(start+i*step+offset*Math.sin(i*12+j*23),j*step+offset*Math.cos(i*31-j*7),levelY(k));
+      vertices.set(key,v);
+    }
+    return v;
+  };
+  const spans=(mask:number,emit:(lo:number,hi:number)=>void)=>{
+    for(let i=0;i<32;){
+      if(!occupied(mask,i)){i++;continue;}
+      const lo=i++;
+      while(occupied(mask,i))i++;
+      emit(lo,i);
+    }
+  };
+  for(const [key,bits] of grid.air){
+    if(!bits)continue;
+    const {d:i,t:j}=cellCoords(key);
+    const tint=.72+.13*Math.cos(i*13+j*23);
+    const cap=(h:number,color:number,light:number)=>stone.quad(
+      corner(i,j,h),corner(i+1,j,h),corner(i+1,j+1,h),corner(i,j+1,h),color,light);
+    spans(bits,(lo,hi)=>{
+      cap(lo,0x89776b,tint);
+      cap(hi,0x6a5654,tint*.72);
+    });
+    const wall=(di:number,dj:number,x0:number,y0:number,x1:number,y1:number)=>{
+      const mask=bits&~(grid.air.get(cellKey(i+di,j+dj))??0);
+      if(!mask)return;
+      const x=(i+.5+di)*step,t=(j+.5+dj)*step;
+      const debris=fall&&Math.abs(fall.d-x)<1.25&&Math.abs(fall.t-t)<1.25;
+      spans(mask,(lo,hi)=>{
+        const v=corner(x0,y0,lo),w=corner(x1,y1,lo),u=corner(x1,y1,hi),z=corner(x0,y0,hi);
+        const rock=debris&&fall.y>=levelY(lo)-.3&&fall.y<levelY(hi);
+        stone.quad(v,w,u,z,rock?0xa35e37:0x736059,tint);
+        if(hi-lo<3)return;
+        // An angular fractured face stays inside the shoulder clearance.
+        const side=new T.Vector3().subVectors(w,v).normalize();
+        const normal=new T.Vector3(side.z,0,-side.x);
+        // A collapsed column breaks into angular blocks. Keep these
+        // inside the collision margin, even at the crest of a fracture.
+        const pieces=rock?Math.ceil((hi-lo)/2):1;
+        let a=v,b=w;
+        for(let piece=0;piece<pieces;piece++){
+          const crack=Math.sin(i*13+j*27+piece*7);
+          const height=(piece+1)/pieces;
+          const c=pieces===1?u:w.clone().lerp(u,height);
+          const h=pieces===1?z:v.clone().lerp(z,height);
+          const peak=a.clone().lerp(c,.46+.17*crack).addScaledVector(normal,rock?.21+.065*crack:.105+.042*crack);
+          for(const [p,q] of [[a,b],[b,c],[c,h],[h,a]])
+            stone.triangle(peak,p,q,rock?0xc57946:0x7d6760,tint*(.85+.14*crack));
+          a=h;b=c;
+        }
+      });
+    };
+    if(i||j< -3||j>2)wall(-1,0,i,j,i,j+1);
+    wall(1,0,i+1,j+1,i+1,j);
+    wall(0,-1,i+1,j,i,j);
+    wall(0,1,i,j+1,i+1,j+1);
+  }
+  // Match the flat opening to the original curved arch, including the
+  // intact side pillars where the first stroke did not remove any rock.
+  for(let j=-3;j<3;j++){
+    const bits=grid.air.get(cellKey(0,j))??0;
+    for(let half=0;half<2;half++){
+      const left=(j+.5*half)*step,right=left+step*.5;
+      const seal=(h:number,k:number)=>stone.quad(point(start,left,h),point(start,right,k),
+        point(start,right,tunnelRoof(right)),point(start,left,tunnelRoof(left)),0x68594d,.7);
+      if(!bits)seal(-DEPTH,-DEPTH);
+      else spans(bits,(lo,hi)=>{
+        seal(levelY(hi),levelY(hi));
+        if(Math.abs(levelY(lo)+DEPTH)>.01)
+          stone.quad(point(start,left,-DEPTH),point(start,right,-DEPTH),
+            point(start,right,levelY(lo)),point(start,left,levelY(lo)),0x68594d,.7);
+      });
+    }
+  }
+  // Project a breadcrumb along each cut back towards its origin.
+  for(const code of volume.strokes){
+    const d=(code&127)-4,t=((code>>7)&127)-64,angle=((code>>19)&31)*Math.PI/16;
+    const x=Math.round(d+2*Math.cos(angle)),z=Math.round(t+2*Math.sin(angle));
+    if(x<0)continue;
+    const h=(code>>14)&31,bits=grid.air.get(cellKey(x,z))??0;
+    if(!occupied(bits,h))continue;
+    let y=h;while(occupied(bits,y-1))y--;
+    const marker=(u:number,v:number)=>point(start+(x+.5)*step+u*Math.cos(angle)-v*Math.sin(angle),
+      (z+.5)*step+u*Math.sin(angle)+v*Math.cos(angle),levelY(y)+.052);
+    lights.triangle(marker(-.26,0),marker(.16,.18),marker(.16,-.18),0x6ae8ee,1);
+  }
 }

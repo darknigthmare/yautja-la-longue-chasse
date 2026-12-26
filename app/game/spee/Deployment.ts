@@ -1,5 +1,7 @@
 import * as T from 'three';
 import { Panels } from './models';
+import {signedDrive} from './Propulsion';
+import type { TrimPorts } from './flagshipShip';
 
 type Point = Pick<T.Vector3, 'x' | 'y' | 'z'>;
 // Thrust is a signed fraction of the available acceleration. Negative values
@@ -11,13 +13,13 @@ export interface DeploymentFrame {
   time: number;
   pod?: Drive & { position: Point; open: number };
   hunter?: Rig & { pose: Pose };
-  ship?: Rig & { cruise?:number; brake?:number };
+  ship?: Rig & { cruise?:number; brake?:number; side?:number };
   beacon?: Point;
   hook?: Point;
   dust?: Point;
   latched?: number;
   landing?: { ground:Point; height:(x:number,z:number)=>number; size:number; clearance:number; active:boolean };
-  environment?: { vacuum: boolean; gravity: number; density: number; ground: string };
+  environment?: { vacuum: boolean; gravity: number; density: number; ground: string|number };
 }
 
 const { sin, cos, PI } = Math;
@@ -224,6 +226,8 @@ function streams() {
   mesh.setAttribute('color', new T.Float32BufferAttribute(colours, 4));
   const result = new T.InstancedMesh(mesh, new T.MeshBasicMaterial({
     vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false,
+  // Up to 30 vertical streams (pod, skiff, harness), six longitudinal
+  // streams and four lateral streams in the same instanced draw.
   }), 40);
   result.frustumCulled = false;
   result.instanceMatrix.setUsage(T.DynamicDrawUsage);
@@ -332,8 +336,9 @@ export class Deployment {
   private readonly temp = new T.Object3D();
   private readonly tint = new T.Color();
   private readonly origin = new T.Vector3();
-  // Four pod jets, four lift jets and two suit nozzles may share a frame.
-  private readonly impacts = Array.from({length: 10}, () => new T.Vector3());
+  // At high bank and pitch all eight active ship ports can hit the ground
+  // together with the four pod jets and both suit nozzles.
+  private readonly impacts = Array.from({length: 14}, () => new T.Vector3());
   private impactCount = 0;
   private blast = 0;
   private wake = 1;
@@ -363,19 +368,41 @@ export class Deployment {
 
   // Les rotors sont construits directement sur anchors.thrusters. Leur +Z
   // suit le cardan de Feral et pointe vers le sol sur les anneaux de Kwei.
-  // La rétro-poussée avive les lèvres au lieu d'inventer des sorties au nez.
   private exhaust(ship:NonNullable<DeploymentFrame['ship']>,velocity:T.Vector3,time:number,ground?:Point) {
-    const {model,cruise=0,brake=0}=ship;
+    const {model,cruise=0,brake=0,side=0,thrust}=ship;
     const fans=model.getObjectByName('in-flight')!;
+    const ports:TrimPorts|undefined=fans.userData.ports;
+    const axial=signedDrive(cruise,brake);
+    if(!ports){
+      // Legacy survey hull: four independent, bidirectional lift outlets.
+      for(const s of sides) for(const z of [.3,3.3])
+        this.jet(model,s*3.35,thrust<0?3.18:1.14,z,.34,ship,velocity,time,ground);
+      if(axial>0)for(const s of sides)
+        this.trim(model,s*3.35,2,5,0,0,1,.53,axial,0x3da9ff,time,ground,true);
+    }
+    const fore=ports?.fore??[2.71,2,-2.88];
+    if(axial<0)for(const s of sides)
+      this.trim(model,s*fore[0],fore[1],fore[2],0,0,-1,ports?.13:.34,-axial,0xff9632,time,ground,true);
+    if(ports&&thrust<0){
+      const [x,y,z]=ports.roof;
+      for(const s of sides)this.trim(model,s*x,y,z,0,1,0,.13,-thrust,ice,time,ground);
+    }
+    if(side){
+      const sign=-Math.sign(side);
+      if(ports)for(const [x,y,z] of ports.side)
+        this.trim(model,x*sign,y,z,sign,0,0,.13,Math.abs(side),ice,time,ground);
+      else for(const z of [.58,2.58])
+        this.trim(model,4.5*sign,2.25,z,sign,0,0,.225,Math.abs(side),ice,time,ground);
+    }
+    if(!ports)return;
     for(const [i,fan] of fans.children.entries()){
       if(!fan.visible)continue;
-      const {radius=.7,thruster=0x47caff,lift}=fan.userData;
-      const reverse=cruise<0||brake>Math.abs(cruise);
-      const drive=lift?0:Math.max(Math.abs(cruise),brake);
-      const vertical=lift||!fans.userData.liftRings?ship.thrust:0;
+      const {radius,thruster,lift}=fan.userData;
+      const drive=lift?0:Math.max(0,axial);
+      const vertical=lift||!fans.userData.liftRings?Math.max(0,thrust):0;
       // A damaged drive coughs, a dead one is dark.
       const loss=(fan.userData.loss as number|undefined)??0,cough=loss&&loss<1?.55+.45*Math.sin(time*23+i*2)*Math.sin(time*7.3):1;
-      const power=unit(Math.max(drive,Math.abs(vertical)))*(1-loss)*cough;
+      const power=unit(Math.hypot(drive,vertical))*(1-loss)*cough;
       this.origin.copy(fan.position).applyQuaternion(model.quaternion).add(model.position);
       const lamp=this.lights[i]??=new T.PointLight();
       if(!lamp.parent){lamp.name='engine-light-'+i;this.root.add(lamp);}
@@ -383,16 +410,22 @@ export class Deployment {
       lamp.distance=4+radius;
       lamp.color.setHex(thruster);
       lamp.intensity=power*radius*9;
-      // Sur les propulseurs fixes le souffle de sustentation est défléchi
-      // vers le sol en sortie. Ne jamais projeter la poussière depuis le CG.
+      // Fixed engines vector their exhaust. Near the pad, focus the jet
+      // below the hull so the contact stays within its footprint.
       this.axis.set(0,0,1).applyQuaternion(fan.quaternion);
-      if(!fans.userData.vectoring&&!lift&&vertical>0&&ground){
-        this.axis.y=-vertical*3;
-        this.axis.normalize();
-      }
+      if(!fans.userData.vectoring&&!lift&&vertical>0)
+        this.axis.set(0,-vertical*(ground?3:1),drive).normalize();
       this.axis.applyQuaternion(model.quaternion);
-      this.plume(radius*.6,power,velocity,time,ground,thruster,reverse,drive);
+      this.plume(radius*.6,power,velocity,time,ground,thruster,false,drive);
     }
+  }
+
+  private trim(model:T.Group,x:number,y:number,z:number,nx:number,ny:number,nz:number,
+    radius:number,command:number,colour:number,time:number,ground?:Point,axial=false){
+    if(command<.016)return;
+    this.origin.set(x,y,z).applyQuaternion(model.quaternion).add(model.position);
+    this.axis.set(nx,ny,nz).applyQuaternion(model.quaternion);
+    this.plume(radius,unit(command),undefined,time,ground,colour,nz<0,axial?command:0);
   }
 
   private project(landing:DeploymentFrame['landing']) {
@@ -427,7 +460,7 @@ export class Deployment {
     this.plume(radius,unit(Math.abs(drive.thrust)),velocity,time,ground,0x47caff);
   }
 
-  private plume(radius:number,power:number,velocity:T.Vector3,time:number,ground:Point|undefined,
+  private plume(radius:number,power:number,velocity:T.Vector3|undefined,time:number,ground:Point|undefined,
     colour:number,reverse=false,drive=0) {
     if (power > 0) {
       const pulse=.9+.1*sin(37*time+4*this.origin.x+this.origin.z);
@@ -445,8 +478,8 @@ export class Deployment {
         this.blast = Math.max(this.blast, strength);
       }
     }
-    const speed = velocity.length();
-    if (speed > 24 && this.wake > 0) {
+    const speed = velocity?.length()??0;
+    if (velocity && speed > 24 && this.wake > 0) {
       this.axis.copy(velocity).normalize().negate();
       this.streak(radius*.18, Math.min(20, speed*.14), 0xcfedff, .27*this.wake*unit((speed-24)/73));
     }
@@ -462,7 +495,7 @@ export class Deployment {
     grains.value = 1-this.wake;
     if (environment) tint.value.set(environment.ground).multiplyScalar(1.35).addScalar(.065);
     else tint.value.setRGB(.47,.37,.24);
-    const g = environment?.gravity ?? 9.81;
+    const g = Math.max(.001,environment?.gravity ?? 9.81);
     const impulse = Math.sqrt(this.blast);
     const { position, age } = cloud.geometry.attributes;
     for (let i = 0; i < position.count; i++) {

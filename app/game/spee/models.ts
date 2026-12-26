@@ -1,6 +1,7 @@
 /** Original survey-craft and scout silhouettes for the experimental expedition.
  * Lengths in metres. -Z is forward, +Y is up. No dependency on legacy rigs. */
 import * as T from 'three';
+import type {Jets,Turbine} from './Propulsion';
 import {WELL_Z} from './planetFrame';
 import type { FlagshipHullSpec } from '../systems/flagshipHulls';
 import { buildFlagshipShip } from './flagshipShip';
@@ -232,7 +233,7 @@ export class FlightPose {
 }
 
 export function setShipFlying(ship: T.Group, flying: boolean, hatchOpen = false, cruise = true,
-  configuration:ReturnType<typeof landingConfiguration>&{z?:number}=landingConfiguration(flying?26:0), rotorAngle=0) {
+  configuration:ReturnType<typeof landingConfiguration>&{z?:number}=landingConfiguration(flying?26:0), rotorAngle:number|Turbine=0, jets?:Jets) {
   const legs=ship.getObjectByName('landing-gear')!;
   legs.visible=configuration.gear>0;
   legs.position.y=.87*(1-configuration.gear);
@@ -260,10 +261,14 @@ export function setShipFlying(ship: T.Group, flying: boolean, hatchOpen = false,
   }
   // Les nacelles latérales restent visibles et basculent vers le sol même à l'arrêt.
   const mounts=fans.userData.vectoring ? ship.getObjectByName('vector-mounts') : null;
+  const angle=jets&&(jets.cruise>0||jets.thrust>0)?
+    Math.atan2(Math.max(0,jets.thrust),Math.max(0,jets.cruise)):PI/2*(cruise?configuration.gear:1);
   for(let i=0;i<fans.children.length;i++){
     const fan=fans.children[i];
-    fan.rotation.z=(i%2===0?-1:1)*rotorAngle;
-    if(mounts) fan.rotation.x=mounts.children[i].rotation.x=PI/2*(cruise?configuration.gear:1);
+    const phase=typeof rotorAngle==='number'?rotorAngle:!fans.userData.liftRings?rotorAngle.combined:
+      fan.userData.lift?rotorAngle.lift:rotorAngle.aft;
+    if(fan.userData.loss!==1)fan.rotation.z=(i%2===0?-1:1)*phase;
+    if(mounts) fan.rotation.x=mounts.children[i].rotation.x=angle;
     if(fan.userData.overHatch) fan.visible=hatch.visible&&configuration.door===0;
   }
 }

@@ -31,6 +31,16 @@ export function BiosphereReadout({log}:{log:SpaceLog}){
         <dt>Autres décès</dt><dd>{a.losses}</dd>
         <dt>Départs en migration</dt><dd>{a.migrations}</dd>
       </dl>
+      {a.awaySeconds>0&&<>
+        <strong>Dont en votre absence</strong>
+        <dl data-absence={a.awaySeconds}>
+          <dt>Temps cumulé maximal</dt><dd>{Math.floor(a.awaySeconds/60)} min {a.awaySeconds%60} s</dd>
+          <dt>Naissances</dt><dd>{a.awayBirths}</dd>
+          <dt>Prises des prédateurs</dt><dd>{a.awayKills}</dd>
+          <dt>Autres décès</dt><dd>{a.awayLosses}</dd>
+          <dt>Départs en migration</dt><dd>{a.awayMigrations}</dd>
+        </dl>
+      </>}
     </div>
   </details>;
 }

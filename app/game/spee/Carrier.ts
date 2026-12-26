@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { Panels } from './models.ts';
+import type { Jets } from './Propulsion';
 
 type Point=[number,number,number];
 type Ring=Point[];
@@ -315,35 +316,59 @@ function nozzle(b:Panels,[z,x,y,r]:Section){
   }
 }
 
+// There are six aft drives. The other banks sit on the two nacelles,
+// leaving the ship's central launch and docking corridor entirely free.
+const axis=new T.Vector3(0,0,1);
+type Bank=keyof Jets;
+function port(bank:Bank,sign:number,x:number,y:number,z:number,r:number){
+  const direction=bank==='cruise'?new T.Vector3(0,0,sign):bank==='side'?
+    new T.Vector3(-sign,0,0):new T.Vector3(0,-sign,0);
+  const rotation=new T.Quaternion().setFromUnitVectors(axis,direction);
+  const transform=new T.Matrix4().compose(new T.Vector3(x,y,z),rotation,new T.Vector3(r,r,r));
+  return {bank,sign,x,y,z,r,rotation,transform};
+}
+const ports=engines.map(([z,x,y,r])=>port('cruise',1,x,y,z+.41*r,r));
+for(const s of sides){
+  ports.push(port('cruise',-1,s*257,21,-12.15,10.6));
+  for(const z of [77,112])ports.push(port('side',-s,s*299.85,22,z,8));
+  for(const up of sides)ports.push(port('thrust',-up,s*246,23+up*52,89,11));
+}
+
 function jets(){
   const geo=new T.CylinderGeometry(.13,.74,1,24,1,true).rotateX(PI/2).translate(0,0,.5);
   const mat=new T.ShaderMaterial({
     transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,
     uniforms:{clock:{value:0},power:{value:0}},
     vertexShader:`
-      uniform float power;
-      varying vec2 plume;
+      varying vec2 plume,drive;
       void main(){
         plume=uv;
+        drive=instanceColor.rg;
         vec3 p=position;
-        p.z*=.18+power*2.7;
-        p.xy*=.65+.35*power;
+        p.z*=.18+drive.x*2.7;
+        p.xy*=.65+.35*drive.x;
         gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(p,1.);
       }`,
     fragmentShader:`
-      uniform float power,clock;
-      varying vec2 plume;
+      uniform float clock;
+      varying vec2 plume,drive;
       void main(){
         float fade=pow(1.-plume.y,1.7);
         float jet=.85+.15*sin(plume.y*31.-clock*10.+sin(plume.x*50.2655));
         vec3 tint=mix(vec3(.035,.26,1.),vec3(.17,1.,.73),fade);
-        gl_FragColor=vec4(tint,jet*fade*(.085+.43*power));
+        tint=mix(tint,mix(vec3(.96,.15,.02),vec3(1.,.82,.38),fade),drive.y);
+        gl_FragColor=vec4(tint,jet*fade*(.085+.43*drive.x));
         #include <colorspace_fragment>
       }`,
   });
-  const mesh=new T.InstancedMesh(geo,mat,engines.length);
-  const m=new T.Matrix4();
-  engines.forEach(([z,x,y,r],i)=>mesh.setMatrixAt(i,m.makeScale(r,r,r).setPosition(x,y,z+.41*r)));
+  mat.forceSinglePass=true;
+  const mesh=new T.InstancedMesh(geo,mat,ports.length);
+  mesh.count=engines.length;
+  for(let i=0;i<mesh.count;i++)mesh.setMatrixAt(i,ports[i].transform);
+  mesh.setColorAt(0,new T.Color(0,0,0));
+  mesh.instanceColor!.setUsage(T.DynamicDrawUsage);
+  mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  mesh.visible=false;
   mesh.name='carrier-exhaust';
   mesh.frustumCulled=false;
   return mesh;
@@ -352,6 +377,7 @@ function jets(){
 export class Carrier {
   readonly root=new T.Group();
   private readonly plume=jets();
+  private readonly drive=new T.Color();
   private readonly approach={value:0};
   /** 1 while someone stands aboard: the hull shell then leaves the rooms aft of the hangar clear. */
   private readonly aboard={value:0};
@@ -366,6 +392,13 @@ export class Carrier {
       nacelle(b,s);
     }
     for(const engine of engines)nozzle(b,engine);
+    for(const p of ports.slice(engines.length)){
+      const {x,y,z,r,rotation}=p;
+      b.add(new T.CylinderGeometry(r*.88,r,r*.44,16).rotateX(PI/2).translate(0,0,-r*.23)
+        .applyQuaternion(rotation),iron,x,y,z);
+      b.add(new T.RingGeometry(r*.62,r*.86,16).applyQuaternion(rotation),bronze,x,y,z);
+      b.add(new T.RingGeometry(r*.52,r*.61,16).applyQuaternion(rotation),p.bank==='cruise'?amber:ice,x,y,z,true);
+    }
     const hull=b.build('carrier-hull'),runway=guides.build('carrier-guidance');
     // Both orbital views share this hull. A texture-free material keeps
     // the solar atlas free of renderer-owned environment lookup tables.
@@ -408,9 +441,20 @@ export class Carrier {
     this.root.add(hull,runway,this.plume);
   }
 
-  update(time:number,thrust:number,landing:boolean){
+  update(time:number,command:number|Jets,landing:boolean){
     this.clock.value=time%4096;
-    this.plume.material.uniforms.power.value=T.MathUtils.clamp(thrust,0,1);
+    const plume=this.plume;
+    plume.count=0;
+    for(const port of ports){
+      const demand=typeof command==='number'?(port.bank==='cruise'?command:0):command[port.bank];
+      const strength=T.MathUtils.clamp(demand*port.sign,0,1);
+      if(strength<.016)continue;
+      plume.setMatrixAt(plume.count,port.transform);
+      plume.setColorAt(plume.count++,this.drive.setRGB(strength,Number(port.bank==='cruise'&&port.sign<0),0));
+    }
+    plume.visible=plume.count>0;
+    if(plume.visible)plume.instanceMatrix.needsUpdate=plume.instanceColor!.needsUpdate=true;
+    plume.material.uniforms.power.value=T.MathUtils.clamp(typeof command==='number'?command:command.cruise,0,1);
     this.approach.value=Number(landing);
   }
 

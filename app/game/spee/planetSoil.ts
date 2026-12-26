@@ -110,6 +110,7 @@ varying vec3 soil;
 varying vec2 dock;
 varying float cloudShade;
 uniform int weatherTier;
+uniform vec4 localFront,indirect;
 ${oceanModes}
 ${oceanReflection}
 ${oceanShore}
@@ -260,9 +261,16 @@ void main(){
       base=mix(base,ground,detail);
     }
     float diffuse=max(0.,dot(sunlight,normal));
-    float bounce=.33+.24*normal.y;
+    // Nearby upward slopes see the sky, tilted faces see more of the
+    // surrounding soil. Fade the camera probe before the distant rings.
+    float localLight=1.-smoothstep(80.,1600.,reach);
+    float bounce=(.33+.24*normal.y)*mix(1.,indirect.w,localLight*.72);
+    vec3 fill=indirect.rgb*localLight*(.08+.39*slope);
+    float wet=localFront.y*(1.-soil.z)*(1.-smoothstep(250.,3500.,reach));
     vec3 warm=mix(vec3(1.,.61,.38),vec3(1.,.99,.91),smoothstep(.0,.42,light));
-    sum=base*base*(vec3(.014,.025,.054)+day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94*(1.-.59*cloudShade)))+lights;
+    sum=base*base*(1.-.29*wet)*(vec3(.014,.025,.054)+fill+vec3(.22,.26,.34)*localFront.z+
+      day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94*(1.-.59*cloudShade)*(1.-.32*localFront.y)))+lights;
+    if(wet>.01)sum+=day*wet*(1.-soaked)*vec3(.18,.22,.29)*pow(1.-clamp(dot(normal,view),0.,1.),4.);
     if(soaked>.01){
       vec3 film=normalize(mix(up,normal,.25));
       float sheen=pow(1.-clamp(dot(view,film),0.,1.),4.)*soaked;
@@ -378,7 +386,8 @@ void main(){
     float glitter=mix(pow(specular,220.)+.8*pow(specular,680.),.50*pow(specular,74.),rough)+.37*pow(specular,38.);
     vec3 sky=reflectSky(reflected,up,light);
     vec3 sea=mix(water*water,sky,.065-.035*inland+(.68+.06*inland)*fresnel);
-    sea*=1.+gust*.34;
+    sea*=1.+gust*.34-.17*localFront.y;
+    sea+=vec3(.18,.23,.31)*localFront.z;
     sea+=vec3(.045,.34,.27)*glow*(1.-fresnel);
     vec3 sunTint=mix(vec3(1.,.42,.13),vec3(1.,.88,.69),smoothstep(.0,.34,light));
     sea=(sea+vec3(.67,.81,.84)*min(1.,froth))*(1.-.29*cloudShade);
@@ -408,7 +417,7 @@ export function soilShader(contacts:T.Texture,center:T.Vector2,day?:T.Texture,ni
   const noise=reliefNoise();
   const uniforms={
     ...T.UniformsUtils.clone(T.UniformsLib.fog),...satelliteUniforms,
-    ...weather??{weatherTier:{value:0},cloudSolar:{value:new T.Vector3()},cloudImage:{value:null},
+    ...weather??{indirect:{value:new T.Vector4(0,0,0,1)},localFront:{value:new T.Vector4()},weatherTier:{value:0},cloudSolar:{value:new T.Vector3()},cloudImage:{value:null},
       cloudNoise:{value:null},cloudSpin:{value:new T.Vector2(1,0)},localCover:{value:0}},
     hasWeather:{value:!!weather},swell:{value:swellUniforms()},
     earthBasis:{value:new T.Matrix4()},center:{value:new T.Vector2()},heightScale:{value:0},

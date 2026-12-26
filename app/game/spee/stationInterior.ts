@@ -1,4 +1,5 @@
 import {capacity,fieldKit,supplies,total,type Material} from './fieldKit';
+import {handleFreight,type FreightAction} from './freight';
 import {seedOf} from './starCatalog';
 import {starInfo,type StarFlight} from './starflight';
 import type {SpaceLog} from './space';
@@ -8,7 +9,7 @@ type Point={x:number;z:number};
 export const terminals=['market','cargo','scope','home'] as const;
 export type Terminal=typeof terminals[number];
 export const stops={market:'Comptoir',cargo:'Fret',scope:'Belvédère',home:'Cabine'};
-export type StationAction=Terminal|'interact'|'back'|'guide'|'view'|'refine'|'cancel'|'collect'|
+export type StationAction=Terminal|FreightAction|'interact'|'back'|'guide'|'view'|'refine'|'cancel'|'collect'|
   `sell-${Material}`|`order-${Material}`;
 export type StationInterior=Point&{
   version:1;system:string;station:string;yaw:number;pitch:number;third:boolean;
@@ -179,6 +180,8 @@ export function stationAction(log:SpaceLog,action:StationAction){
     if(item)return kit.run(undefined,{type:'sell',item},state.revision).ok;
   }
   if(near==='cargo'){
+    if(action==='seal'||action==='unload'||action==='return-load')
+      return !s.order&&handleFreight(log,action);
     if(action==='cancel'&&s.order){s.order=null;s.loading=0;return true;}
     if(action==='collect'&&s.order&&cartPhase(s)==='ready'){
       if(!kit.run(undefined,{type:'buy',item:s.order},state.revision).ok)return false;

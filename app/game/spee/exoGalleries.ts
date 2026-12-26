@@ -1,10 +1,12 @@
 import {starSystem,type StarNode} from './starCatalog';
 import {
-  GALLERY_LIMIT,GALLERY_WIDTH,WALL_MARGIN,MAX_SECTIONS,
-  galleryFront,galleryLocal,validGallery,extendGallery,
+  GALLERY_LIMIT,GALLERY_WIDTH,MAX_SECTIONS,drillGallery,shoulderBlocked,
+  galleryFront,galleryLength,galleryLocal,volumeDistance,validGallery,extendGallery,
 } from './gallery';
 import {galleryFrame,makeTerrain,travel,wrap,type ExoGallery,type ExoTerrain} from './exoTerrain';
 import type {SpaceLog} from './space';
+import {volumeGrid} from './voxel';
+import {ruinsNear,RUIN_RADIUS} from './exoRuins';
 
 export const GALLERY_REACH=3;
 const BORE_OFFSET=3;
@@ -18,6 +20,7 @@ type Frame=ReturnType<typeof galleryFrame>;
 function overlap(a:Frame,b:Frame,radius:number){
   const u=a.project(b.site);
   if(u.range>a.length+b.length+clearWidth)return false;
+  if(a.site.volume||b.site.volume)return true;
   const tip=(g:Frame)=>travel(g.site,g.site.heading,g.length,radius);
   const end=tip(b);
   if(Math.min(a.distance(b.site),a.distance(end),b.distance(a.site),b.distance(tip(a)))<clearWidth)return true;
@@ -33,13 +36,13 @@ export function validGalleries(value:ExoGallery[]|undefined){
   if(!Array.isArray(value)||value.length>GALLERY_LIMIT)return false;
   const checked:Frame[]=[];
   for(const g of value){
-    if(!g||typeof g!=='object'||Array.isArray(g)||Object.keys(g).length!==7||
+    if(!g||typeof g!=='object'||Array.isArray(g)||Object.keys(g).length!==(g.volume===undefined?7:8)||
       typeof g.system!=='string'||typeof g.body!=='string'||
       !Number.isFinite(g.lat)||Math.abs(g.lat)>90||!Number.isFinite(g.lon)||Math.abs(g.lon)>180||
       Math.abs(g.heading)>Math.PI||g.blocked&&g.sections!==3&&g.sections!==5||
-      !validGallery({x:0,z:0,heading:g.heading,sections:g.sections,blocked:g.blocked}))return false;
+      !validGallery({x:0,z:0,heading:g.heading,sections:g.sections,blocked:g.blocked,volume:g.volume}))return false;
     const b=starSystem(g.system)?.bodies.find(n=>n.id===g.body);
-    if(!b||(b.kind!=='planet'&&b.kind!=='moon'))return false;
+    if(!b||b.id==='earth'||(b.kind!=='planet'&&b.kind!=='moon'))return false;
     const axis=galleryFrame(g,b.radius);
     if(checked.some(h=>g.system===h.site.system&&g.body===h.site.body&&overlap(axis,h,b.radius)))return false;
     checked.push(axis);
@@ -55,20 +58,62 @@ export function validFloor(log:SpaceLog,b:StarNode){
   const terrain=makeTerrain(b,log.exoDigs,log.interstellar!.systemId,log.exoGalleries);
   const at=e.onFoot&&terrain.passage(e,e.underground);
   if(e.underground!==undefined&&(e.underground!==true||!at||!at.underground))return false;
-  if(at&&(at.d>.91&&Math.abs(at.t)>GALLERY_WIDTH-WALL_MARGIN||at.d>galleryFront(at.local)-WALL_MARGIN))return false;
+  if(at&&(at.d>.91&&shoulderBlocked(at.local,at.d,at.t,at.floor)))return false;
   if(Math.abs((e.onFoot&&!at?terrain.footing(e):terrain.sample(e))+(at?at.floor:0)-e.floor)>.0001)return false;
   return e.onFoot?!!e.ship&&clearOfGalleries(terrain,e.ship):e.phase!=='landed'||clearOfGalleries(terrain,e);
 }
 
-/** Called for B or a rubble-removal G on foot. No terrain edit on refusal. */
-export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean){
+/** The drill starts outside the protected zone, but a long gallery can
+ * approach it from below. Test the footprint before publishing an edit.
+ * The city blend margin exceeds the longest gallery, so any city above
+ * the work lies in the same geographic cell as the entrance. */
+function protectedGround(terrain:ExoTerrain,frame:Frame){
+  const {site,local}=frame;
+  const buffer=RUIN_RADIUS+GALLERY_WIDTH;
+  if(ruinsNear(site,site,frame.length+buffer,terrain).some(p=>frame.distance(p.site)<buffer))
+    return 'Vestiges au-dessus de la galerie. Changez de direction.';
+  const town=terrain.cityAt(site);
+  if(town&&town.distance<town.city.radius+frame.length+GALLERY_WIDTH){
+    const p=frame.project(town.city),{d,t}=galleryLocal(local,p.x,p.z);
+    const arch=Math.hypot(d-Math.max(0,Math.min(d,galleryLength(local))),t);
+    if(Math.min(arch,volumeDistance(local,d,t))<town.city.radius+GALLERY_WIDTH)
+      return 'Dalle de la cité au-dessus de la galerie. Changez de direction.';
+  }
+  return '';
+}
+
+/** No terrain edit on refusal. Clearing an existing obstruction is always
+ * permitted, including on galleries from a previous save. */
+export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean,free?:'carve'|'collapse'){
   const e=log.exo!,f=log.interstellar!;
   const refuse=(message:string)=>{f.warning=message;return false;};
+  if(e.body==='earth')return refuse('Le terrain terrestre reste protégé.');
   if(!e.onFoot||!e.ship)return refuse('Le percement nécessite une sortie à pied.');
   const at=terrain.passage(e,e.underground);
   if(at?.open)return refuse('Suivez la rampe et approchez du front de taille.');
+  if(free&&!at)return refuse('Entre par la rampe et approche du front de taille.');
   let candidate:ExoGallery;
   if(at){
+    if(free||at.site.volume){
+      if(!free&&!clear)return refuse('Percement libre actif · I pour creuser');
+      const p=travel(at.site,Math.atan2(at.t,at.d)+at.site.heading,Math.hypot(at.d,at.t),terrain.radius);
+      const volume=drillGallery(at.local,at,e.heading-p.turn,e.pitch,free??'clear',
+        terrain.seed^Math.round(at.site.lat*1e6)^Math.round(at.site.lon*1e6));
+      if(typeof volume==='string')return refuse(volume);
+      const frame=galleryFrame({...at.site,volume},terrain.radius);
+      if(frame.distance(e.ship)<=skiffMargin||
+        terrain.passages.some(other=>other.site!==at.site&&overlap(frame,other,terrain.radius)))
+        return refuse('Zone réservée à la navette ou à une autre galerie.');
+      if(free==='carve'){
+        const reason=protectedGround(terrain,frame);
+        if(reason)return refuse(reason);
+      }
+      const cave=volumeGrid(volume).caverns!==(at.site.volume?volumeGrid(at.site.volume).caverns:0);
+      f.warning=volume.fall!==undefined?'Éboulement · G pour déblayer':
+        at.site.volume?.fall!==undefined?'Gravats déblayés':cave?'Cavité naturelle ouverte':'Forage libre · '+volume.strokes.length+' tirs';
+      at.site.volume=volume;e.alert=6;
+      return true;
+    }
     if(galleryFront(at.local)-at.d>GALLERY_REACH)return refuse('Approchez à moins de 3 m du front de taille.');
     if(clear){
       if(!at.site.blocked)return refuse('Le passage est dégagé.');
@@ -89,6 +134,8 @@ export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean){
   if(axis.distance(e.ship)<=skiffMargin)return refuse('La navette et sa rampe doivent rester sur un sol stable.');
   if(terrain.passages.some(other=>other.site!==at?.site&&overlap(axis,other,terrain.radius)))
     return refuse('Tracé trop proche d’une autre galerie.');
+  const reason=protectedGround(terrain,axis);
+  if(reason)return refuse(reason);
   if(at)Object.assign(at.site,candidate);
   else (log.exoGalleries??=[]).push(candidate);
   e.alert=6;

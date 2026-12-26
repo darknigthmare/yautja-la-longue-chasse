@@ -59,6 +59,7 @@ import {LeapView,kicked} from './ExoLeapView';
 import {offer,sit,stand} from './ExoMountView';
 import type {HuntScene} from './exoHuntSession';
 import {missionJD,type SpeeState} from './simulation';
+import {deckJets,Turbine,type Stick} from './Propulsion';
 
 /** Solid parts throw and receive shade; glows, glass and flat marks do not. */
 function shadowed(mesh:T.Mesh){
@@ -139,6 +140,9 @@ export class ExoView{
   private revision='';
   private clearance=0;
   private touchdown=0;
+
+  private readonly rotor=new Turbine();
+  private previousHeight?:number;
 
   constructor(private readonly world:World){
     this.hunter=fieldScout(world.hunterId).scout;
@@ -245,7 +249,7 @@ export class ExoView{
     if(dt>0&&way<1.6)this.pace=T.MathUtils.damp(this.pace,Math.min(11,way/dt),12,dt);
     return this.pace;
   }
-  render(s:SpeeState,dt:number,hunt?:HuntScene){
+  render(s:SpeeState,dt:number,hunt?:HuntScene,controls?:Stick){
     const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
     if(!b||!this.world.fit(dt))return;
     const {renderer}=this.world,c=this.camera,size=renderer.getSize(this.size);
@@ -263,9 +267,11 @@ export class ExoView{
     }
     const h=this.clearance*(1-T.MathUtils.smoothstep(this.touchdown,0,1));
     const flying=!foot&&h>.01;
+    const climb=this.previousHeight!==undefined&&dt>0?(h-this.previousHeight)/dt:0;
+    this.previousHeight=h;
     const terrainFade=1-T.MathUtils.smoothstep(h,5100,11700);
     const revision=(log.exoDigs?.reduce((n,d)=>n+d.depth,0)??0)+'|'+
-      (log.exoGalleries?.map(g=>g.sections+(g.blocked?'x':'')).join(',')??'');
+      (log.exoGalleries?.map(g=>g.sections+(g.blocked?'x':'')+(g.volume?':'+g.volume.strokes.length+(g.volume.fall===undefined?'':'!'):'')).join(',')??'');
     if(!this.terrain||this.revision!==revision){
       this.terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);this.revision=revision;
     }
@@ -384,14 +390,21 @@ export class ExoView{
         this.craft.position.copy(e.ship&&chart?chart.position(e.ship):cameraTarget);
         if(seated)this.craft.quaternion.copy(c.quaternion);
         else this.craft.rotation.set(0,-(chart?.yaw(vehicle,vehicle.heading)??yaw),0);
-        const config=landingConfiguration(h),power=flying?.56:0;
-        setShipFlying(this.craft,flying,foot,true,config,f.time*5);
-        this.seat.update(seated,seated,c.aspect,power,0,0);
+        const config=landingConfiguration(h),hover=e.phase==='ascent'?.82:e.phase==='approach'?.24:.42;
+        const jets=deckJets(controls,this.craft.quaternion,yaw,flying?hover:0);
+        const power=flying?Math.hypot(jets.cruise,jets.side,jets.thrust):0;
+        setShipFlying(this.craft,flying,foot,true,config,this.rotor.sample(f.time,flying?jets.cruise:0,flying?jets.thrust:0),flying?jets:undefined);
+        this.seat.update(seated,seated,c.aspect,flying?jets.cruise:0,0,0);
         this.instruments.update({time:f.time,heading:e.heading,pitch,agl:h,altitude:h,third:third,onFoot:foot},
           c.aspect,power,config.gear,0);
+        if(flying&&third){
+          const bearing=yaw+Math.atan2(controls?.right??0,controls?.forward??0);
+          const velocity={x:e.motion*Math.sin(bearing),y:climb,z:-e.motion*Math.cos(bearing)};
+          this.drive.update({time:f.time,dust:pos,ship:{model:this.craft,velocity,...jets},
+            environment:{vacuum:h>18000,density:1-seenFromAbove(h),gravity:gravityOf(b),ground:tint[1]}});
+        }
       }
-      if(flying&&third)this.drive.update({time:f.time,ship:{model:this.craft,thrust:.56},dust:pos});
-      else this.drive.hide();
+      if(!this.craft.visible||!flying||!third)this.drive.hide();
       this.galleries.update(e,chart,pos);
       this.hunter.visible=foot&&!this.world.firstPerson;
       if(this.hunter.visible){

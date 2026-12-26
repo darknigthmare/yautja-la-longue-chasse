@@ -1,4 +1,4 @@
-import {galleryMove,gallerySample,galleryLength,galleryLocal,GALLERY_WIDTH,RAMP,type Gallery} from './gallery';
+import {galleryMove,gallerySample,galleryLength,galleryLocal,GALLERY_WIDTH,RAMP,reachOf,volumeDistance,type Gallery} from './gallery';
 import {V,add,mul,sub,norm,dot,cross,unit,clamp,seedOf,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
 import {makeRelief,octave,riverBed,spatialHash} from './exoRelief';
@@ -11,7 +11,7 @@ export type ExoPoint={lat:number;lon:number};
 /** Ground kept free of plants: 16 m around a ruin, less around a halt. */
 export type ExoClearing=ExoPoint&{clear?:number};
 export const clearingKey=(list:readonly ExoClearing[])=>list.map(c=>c.lat+','+c.lon).join('|');
-export type ExoGallery=ExoPoint&Pick<Gallery,'heading'|'sections'|'blocked'>&{system:string;body:string};
+export type ExoGallery=ExoPoint&Pick<Gallery,'heading'|'sections'|'blocked'|'volume'>&{system:string;body:string};
 export type ExoDig=ExoPoint&{system:string;body:string;depth:number};
 export const CUT_RADIUS=4.2;
 const rad=Math.PI/180;
@@ -55,8 +55,8 @@ export function rotateBody(v:Vec3,b:StarNode,time:number,inverse=false){
 // chart. Projection onto that entrance's tangent plane works at both poles.
 export function galleryFrame(site:ExoGallery,radius:number){
   const axes=surfaceFrame(site),origin=mul(axes.up,radius);
-  const local:Gallery={x:0,z:0,heading:site.heading,sections:site.sections,blocked:site.blocked};
-  const length=galleryLength(local);
+  const local:Gallery={x:0,z:0,heading:site.heading,sections:site.sections,blocked:site.blocked,volume:site.volume};
+  const length=reachOf(local),arch=galleryLength(local);
   function project(p:ExoPoint){
     const delta=sub(mul(surfaceFrame(p).up,radius),origin);
     return {x:dot(delta,axes.east),z:-dot(delta,axes.north),range:norm(delta)};
@@ -65,7 +65,7 @@ export function galleryFrame(site:ExoGallery,radius:number){
     const {x,z,range}=project(p);
     if(range>length+100)return range-length;
     const {d,t}=galleryLocal(local,x,z);
-    return Math.hypot(d-clamp(d,0,length),t);
+    return Math.min(Math.hypot(d-clamp(d,0,arch),t),volumeDistance(local,d,t));
   }
   function opening(x:number,y:number,z:number){
     const delta=V(x-origin.x,y-origin.y,z-origin.z);
@@ -94,11 +94,11 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     const a=mul(surfaceFrame(p).up,radius);
     return opening(a.x,a.y,a.z);
   }
-  function passage(p:ExoPoint,underground=false){
+  function passage(p:ExoPoint&{floor?:number},underground=false){
     for(const g of passages){
       const {x,z,range}=g.project(p);
       if(range>g.length+GALLERY_WIDTH)continue;
-      const at=gallerySample(g.local,x,z,underground);
+      const at=gallerySample(g.local,x,z,underground,g.local.volume&&p.floor!==undefined?p.floor-sample(p):undefined);
       if(at.underground||at.open)return {...at,site:g.site,local:g.local};
     }
     return null;
@@ -164,14 +164,14 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     const v=mul(surfaceFrame(p).up,radius),c=cities.at(v.x,v.y,v.z);
     return c&&{city:c,...cityLocal(c,v),distance:Math.hypot(v.x-c.up.x*radius,v.y-c.up.y*radius,v.z-c.up.z*radius)};
   };
-  function step(from:ExoPoint,to:ExoPoint,below=false){
+  function step(from:ExoPoint&{floor?:number},to:ExoPoint,below=false){
     for(const g of passages){
       const a=g.project(from);
       if(a.range>g.length+GALLERY_WIDTH+1)continue;
       const b=g.project(to);
-      const move=galleryMove(g.local,a.x,a.z,b.x,b.z,below);
+      const move=galleryMove(g.local,a.x,a.z,b.x,b.z,below,g.local.volume&&from.floor!==undefined?from.floor-sample(from):undefined);
       if(!move.allowed||move.underground||move.floor!==0){
-        return {allowed:move.allowed,underground:move.underground,height:footing(to)+move.floor};
+        return {allowed:move.allowed,underground:move.underground,height:sample(to)+move.floor};
       }
     }
     return {allowed:true,underground:false,height:footing(to)};

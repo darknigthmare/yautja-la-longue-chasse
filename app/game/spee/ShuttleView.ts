@@ -4,6 +4,7 @@ import {SKIFF_LIMIT,type PlanetFrame} from './planetFrame';
 import {surfaceHeight} from './planetSurface';
 import type {SpeeState} from './simulation';
 import type {Helm} from './space';
+import type {Jets,Stick} from './Propulsion';
 
 const {clamp,smoothstep,lerp}=T.MathUtils;
 const {sin,cos,hypot}=Math;
@@ -12,28 +13,23 @@ const RIGHT=new T.Vector3(1,0,0);
 // These optional fields are only a view of the current helm. Neither the
 // rendering clock nor the physical flight history is reset at the air limit.
 export type ShuttleFrame=PlanetFrame & {
-  orbital?:{helm:Helm;power:number;brake:number;pulse:number};
+  stick?:Stick & {braking:boolean};
+  orbital?:{helm:Helm;jets?:Jets;brake:number;pulse:number};
 };
 
-export function orbitalPower(velocity:number){
-  return clamp(.06+.55*smoothstep(velocity,0,180)+smoothstep(velocity,45,SKIFF_LIMIT)*.39,0,1);
-}
-
-export function orbitalFrame(s:SpeeState,dt:number):ShuttleFrame {
+export function orbitalFrame(s:SpeeState,dt:number,jets?:Jets):ShuttleFrame {
   const log=s.space!;
   const h=log.skiff!;
   const {lat,lon,altitude,heading,pitch,east,north,up}=h;
   const speed=hypot(east,north);
-  const velocity=hypot(speed,up);
   const brake=Number(log.order==='brake');
   const pulse=log.pulse?smoothstep(altitude,130000,180000):0;
-  const power=brake?0:Math.min(1,orbitalPower(velocity)+pulse);
   return {
     lat,lon,altitude,heading,pitch,roll:h.roll??0,course:speed>.01?Math.atan2(east,north):heading,
     agl:Math.max(0,altitude-surfaceHeight(lat,lon)),speed,vertical:up,
     manual:true,thermal:false,cloak:false,third:s.third,ship:null,onFoot:false,
     jd:s.epoch+s.physical/86400,time:s.time,dt,mask:true,charge:s.charge,entryHeat:0,
-    orbital:{helm:h,power,brake,pulse},
+    orbital:{helm:h,jets,brake,pulse},
   };
 }
 

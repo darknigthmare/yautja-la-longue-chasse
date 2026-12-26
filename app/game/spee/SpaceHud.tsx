@@ -28,7 +28,7 @@ export function Satellite({f,game}:View){
     title="Désactiver les orthophotos locales">Photos locales · {d.loaded?'z'+d.zoom:d.files+' tuiles'}</button>;
   return <button aria-pressed={d.online} data-spee-action="satellite" onClick={()=>game.detail(!d.online)}
     title="Imagerie Sentinel-2 · Envoie les numéros de tuiles de la zone visible à EOX">
-    {d.online?d.loading?'EOX '+d.loaded+'/'+d.total:d.errors?'EOX · repli':d.loaded?'EOX · z'+d.zoom:'EOX · zoomer':'Satellite HD · en ligne'}
+    {d.online?d.transport.offline?'Satellite · hors ligne':d.errors?'EOX · repli':d.preloading?'EOX · cible':d.loaded?'EOX · z'+d.zoom:'Satellite · auto':'Satellite HD · en ligne'}
   </button>;
 }
 
@@ -39,6 +39,8 @@ export function ImageryPanel({game,f}:View){
     <summary data-imagery-mode={d.mode}>Photos aériennes · {d.local?d.files+' locales':d.online?'Sentinel-2':'Atlas intégré'}</summary>
     <p data-marble-ready={d.marble.ready}>NASA · Blue Marble · Mai 2004 · Monde 21 600 × 10 800
       {d.marble.ready?' · Détail actif':d.marble.loading?' · Lecture en cours':' · Zoom pour le détail'}</p>
+    <p>Par défaut, EOX reçoit les numéros des tuiles visibles ou sélectionnées et ton adresse IP. Le choix de l’atlas intégré est mémorisé sur cet appareil.</p>
+    <p data-map-workers={d.transport.active}>Lectures satellite et OSM · {d.transport.active} / {d.transport.limit} · Pic {d.transport.peak}</p>
     <p>Charge tes orthophotos XYZ dans un dossier z/x/y.jpg ou sous forme de fichiers z-x-y.png. Niveaux 3 à 22, JPEG, PNG ou WebP, côtés de 256 ou 512 pixels. Conserve les droits et crédits du fournisseur.</p>
     <p>Le lot local remplace la source en ligne. Les images restent sur l’appareil pour cette session.</p>
     <div className={panel.tools}>
@@ -86,7 +88,7 @@ export function GroundTools({f,game}:View){
     <div><button data-spee-action="inspect" onClick={()=>game.inspect()}>Zoom local</button><Satellite game={game} f={f}/></div>
     <button data-spee-action="streets" aria-pressed={online} onClick={()=>game.streets(!online)}
       title="OpenFreeMap reçoit les numéros de tuiles de la sélection et de la vue rapprochée">
-      {online?streets.unavailable?'OSM indisponible · désactiver':streets.loading?'Chargement OSM…':'OpenFreeMap · '+streets.loaded+' / 9':'Routes et bâtiments en ligne'}</button>
+      {online?f.detail.transport.offline?'OSM · hors ligne':streets.unavailable?'OSM · repli':streets.loaded?'OpenFreeMap · '+streets.loaded+' / 9':'OSM · auto':'Routes et bâtiments en ligne'}</button>
     {online&&<small>{streetCredits}</small>}
     <small data-spee-surface={ground.wet?'water':'land'}>{ground.name||(ground.wet?'Eau · survol':'Sol')} · {Math.round(ground.height).toLocaleString('fr-FR')} m
       {f.detail.online?' · '+(f.detail.errors?'Imagerie partielle':f.detail.source):' · '+f.detail.source}</small>

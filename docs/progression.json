@@ -67,7 +67,7 @@
         {"titre": "Course dans les arbres", "etat": "fait"},
         {"titre": "Tresses propres à chaque chasseur, mouvement physique", "etat": "fait"},
         {"titre": "Dégâts et réparation du vaisseau", "etat": "fait"},
-        {"titre": "Contrats de station", "etat": "reste"},
+        {"titre": "Contrats de station", "etat": "fait"},
         {"titre": "Cérémonie et vie à bord", "etat": "reste"},
         {"titre": "Salles du vaisseau de clan : trophées, passerelle, grande salle", "etat": "fait"},
         {"titre": "Autres salles du clan, capsule jouable et cockpits distincts", "etat": "reste"},

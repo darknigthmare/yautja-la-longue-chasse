@@ -4,13 +4,28 @@ import {useState,type ChangeEvent} from 'react';
 import {planetDemStatus,selectPlanetDEM,selectPlanetTerrarium,setPlanetDEMOnline} from './planetDEM';
 import {hgtAt} from './planetDemWindow';
 import {terrariumAt} from './planetTerrarium';
+import {scanStatus,selectScans} from './planetScans';
 import css from './PlanetDemPanel.module.css';
 
 export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position?:{lat:number;lon:number}}) {
   const hgt=position&&hgtAt(position.lat,position.lon);
   const xyz=position&&[9,12,14,20].map(z=>terrariumAt(position.lat,position.lon,z)).filter(Boolean);
+  const [scans,setScans]=useState(scanStatus);
   const [status,setStatus]=useState(planetDemStatus);
   const [error,setError]=useState('');
+  function meshes(event?:ChangeEvent<HTMLInputElement>){
+    const input=event?.currentTarget;
+    if(locked||(input&&!input.files?.length))return;
+    try{
+      selectScans(input?.files??null);
+      setScans(scanStatus());
+      setError('');
+    }catch(error){
+      setError(error instanceof Error?error.message:'Relevé PLY illisible.');
+    }finally{
+      if(input)input.value='';
+    }
+  }
   function select(event?:ChangeEvent<HTMLInputElement>,png=false) {
     const input=event?.currentTarget;
     if(locked||(input&&!input.files?.length))return;
@@ -68,6 +83,26 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
         {!!status.pngFiles&&<button type="button" disabled={locked} data-testid="planet-dem-png-clear"
           onClick={()=>select(undefined,true)}>Retirer les PNG</button>}
       </div>
+    </details>
+    <details>
+      <summary data-testid="planet-scan-toggle">Photogrammétrie locale · {scans.files?scans.files+' PLY':'Maillages PLY'}</summary>
+      <p>Choisis des relevés PLY binaires triangulés, en mètres, axes est, nord, haut et couleurs RVB.
+        Nomme chaque fichier latitude_longitude_altitude_niveau.ply, par exemple <code>43.73_7.42_2.2_1.ply</code>.
+        Les niveaux vont de 0 à 2, du plus léger au plus détaillé.</p>
+      <p>Affichage visuel uniquement. Les relevés proches se chargent en vol. Les fichiers restent locaux pour cette session.</p>
+      <div className={css.tools}>
+        <label data-locked={locked}>
+          Dossier PLY
+          <input type="file" data-testid="planet-scan-folder" disabled={locked} multiple
+            {...{webkitdirectory:''}} onChange={meshes}/>
+        </label>
+        <label data-locked={locked}>
+          Fichiers PLY
+          <input type="file" data-testid="planet-scan-files" disabled={locked} multiple accept=".ply" onChange={meshes}/>
+        </label>
+        {!!scans.files&&<button type="button" disabled={locked} data-testid="planet-scan-clear" onClick={()=>meshes()}>Retirer les PLY</button>}
+      </div>
+      {!!scans.files&&<p role="status">{scans.sites} emplacement(s) · {scans.errors} fichier(s) illisible(s)</p>}
     </details>
     {error&&<p role="alert">{error}</p>}
     <p>Relief en ligne facultatif. En vol sous 110 km, Mapzen sur AWS reçoit ton adresse IP et les numéros des tuiles proches de ta position dans le jeu. Les détails augmentent sous 30 km puis sous 1 200 m.</p>

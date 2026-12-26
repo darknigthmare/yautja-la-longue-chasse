@@ -3,7 +3,7 @@ import { Orbit } from './Orbit';
 import { RemoteTerrain, NEAR_SURFACE, FAR_SURFACE } from './RemoteTerrain';
 import { remoteCamera } from './RemoteCamera';
 import { mappedBody, meridianTurn, roaming } from './remoteFlight';
-import { orbitalPower } from './ShuttleView';
+import { deckJets,signedDrive,Turbine,type Stick } from './Propulsion';
 import { berthOffset, helm } from './space';
 import { BodyOrbit } from './BodyOrbit';
 import { Cockpit } from './Cockpit';
@@ -86,6 +86,7 @@ export class World {
     this.spec=spec;
   }
   private readonly pose=new FlightPose();
+  private readonly rotor=new Turbine();
   private room?:Hangar;
   private surface?:Terrain;
   private relief?:RemoteTerrain;
@@ -309,7 +310,7 @@ export class World {
     }
   }
 
-  private local(s:SpeeState,moving:boolean,id:string) {
+  private local(s:SpeeState,moving:boolean,id:string,controls?:Stick) {
     const craft=this.craft;
     const deployment=this.deployment??=new Deployment(this.scene);
     if(!craft.parent) this.scene.add(craft);
@@ -337,7 +338,6 @@ export class World {
     const nose=guided?Math.max(-.26,Math.min(.18,s.vertical/2600)):0;
     craft.rotation.set(this.pose.pitch+nose,-yaw,this.pose.roll,'YXZ');
     const mapped=roaming(s);
-    const drive=mapped?orbitalPower(Math.hypot(s.vx,s.vertical,s.vz)):0;
     if(mapped&&(phase==='flight'||phase==='landing'||phase==='landed')){
       remoteCamera(s,this.ground!,this.camera,craft);
       this.firstPerson=!s.third;
@@ -347,19 +347,27 @@ export class World {
     const retrieval=s.visited&&Math.abs(p.z-a.z-SOCKET)<.01&&Math.abs(p.x-a.x)<.01;
     const low=phase==='landing'||phase==='flight'||phase==='ascent'&&!retrieval&&s.insertion==='ship';
     const config=landingConfiguration(low?clearance:inAir?26:0);
-    setShipFlying(craft,inAir,stowing,true,config,mapped?s.time*(3+8*drive):this.pose.rotor);
     const powered=['flight','landing','descent','ascent'].includes(phase);
     const brake=vehicle[fall?s.insertion:'ship'].brake;
     const thrust=air&&s.thrust<0?Math.max(-1,s.thrust/brake):
       T.MathUtils.clamp(s.thrust/((air?.gravity??9.81)+brake),0,1);
     const velocity={x:s.vx,y:s.vertical,z:s.vz};
+    const manual=phase==='flight'&&!s.auto&&controls;
+    // Mapped flight actively arrests residual speed on stick release.
+    const jets=manual?deckJets({...manual,lift:0},craft.quaternion,s.yaw,thrust,mapped?velocity:undefined):undefined;
+    const cruise=phase==='flight'?jets?.cruise??this.pose.drive:
+      guided?.38+.48*Math.min(1,Math.abs(s.vertical)/850):0;
+    const lift=powered?jets?.thrust??thrust:inAir?.37:0;
+    const axial=signedDrive(cruise,phase==='flight'&&!jets?this.pose.brake:0);
+    const power=Math.min(1,Math.hypot(lift,axial,jets?.side??0));
+    setShipFlying(craft,inAir,stowing,true,config,this.rotor.sample(s.time,axial,lift),jets);
     const surface=fall?zone:{x:a.x,y:level,z:a.z};
     const f:DeploymentFrame={
       time:s.time, dust:surface,
       latched:winch?T.MathUtils.smoothstep(s.progress,.456,.5):1,
       environment:world&&air?{vacuum:world.vacuum,ground:world.ground,gravity:air.gravity,density:air.density}:undefined,
-      ship:{model:craft,thrust:mapped&&phase==='flight'?drive*.16:powered?thrust:inAir?.37:0,velocity:powered?velocity:undefined,
-        cruise:phase==='flight'?(mapped?drive:this.pose.drive):guided?.38+.48*Math.min(1,Math.abs(s.vertical)/850):0,brake:phase==='flight'?this.pose.brake:0},
+      ship:{model:craft,thrust:lift,velocity:powered?velocity:undefined,
+        cruise:axial,side:jets?.side},
     };
     const attached={x:a.x,y:a.y-(pod?3.45:1.75),z:a.z+SOCKET};
     const carried=phase==='release'||phase==='descent'||phase==='ascent';
@@ -427,13 +435,14 @@ export class World {
       this.lamp.target.position.set(Math.sin(s.yaw)*Math.cos(pitch),Math.sin(pitch),
         -Math.cos(s.yaw)*Math.cos(pitch)).add(this.lamp.position);
     }
+    return {cruise:axial,power};
   }
 
-  render(s:SpeeState,atlas:boolean,dt:number,moving:boolean) {
+  render(s:SpeeState,atlas:boolean,dt:number,moving:boolean,controls?:Stick) {
     const info=this.renderer.info;
     info.autoReset=false;
     info.reset();
-    try { this.draw(s,atlas,dt,moving); }
+    try { this.draw(s,atlas,dt,moving,controls); }
     finally { info.autoReset=true; }
   }
 
@@ -459,7 +468,7 @@ export class World {
     return true;
   }
 
-  private draw(s:SpeeState,atlas:boolean,dt:number,moving:boolean) {
+  private draw(s:SpeeState,atlas:boolean,dt:number,moving:boolean,controls?:Stick) {
     if(!this.fit(dt))return;
     const {bench}=this;
     if(this.benchView&&(this.benchView.work.piece.id!==bench?.piece.id||this.benchView.work.step!==bench.step)){this.benchView.dispose();this.benchView=undefined;}
@@ -507,12 +516,15 @@ export class World {
       this.room.departure(bay.z,bay.shadow,high,bay.clamps);
       this.room.update(s.time,jd,carrier??site,docking);
     }
+    let engine;
     if (hangar) {
       this.deployment?.hide();
       craft.visible=true;
       craft.position.set(bay.x,bay.y,bay.z);
       craft.rotation.set(bay.pitch,arrival?.yaw??0,arrival?.roll??0,'YXZ');
-      setShipFlying(craft,(launching||docking)&&bay.power>0,false,true,bay,s.time*5);
+      const cruise=arrival?signedDrive(arrival.cruise,arrival.brake):bay.velocity?bay.power*(s.abort?-.68:.68):0;
+      const thrust=bay.power*.56;
+      setShipFlying(craft,(launching||docking)&&bay.power>0,false,true,bay,this.rotor.sample(s.time,cruise,thrust));
       if(launching||docking) {
         if(lens){
           cam.position.set(lens.x,lens.y,lens.z);
@@ -522,8 +534,7 @@ export class World {
         const direction=s.abort?-1:1;
         const velocity=arrival?{x:direction*arrival.vx,y:direction*arrival.vy,z:direction*arrival.velocity}:
           {x:0,y:0,z:-direction*bay.velocity};
-        this.deployment.update({time:s.time,ship:{model:craft,thrust:bay.power*.56,
-          cruise:arrival?.cruise??bay.power*.68,brake:arrival?.brake??0,velocity},
+        this.deployment.update({time:s.time,ship:{model:craft,thrust,cruise,velocity},
           dust:bay.z>-12?{x:bay.x,y:0,z:bay.z}:undefined});
       }else if (s.phase==='cockpit') {
         this.firstPerson=true;
@@ -544,12 +555,12 @@ export class World {
           this.relief.foreground(this.scene,s,this.ground!,new T.Vector3().copy(surfaceSun(site,jd)));
         }else this.surface??=new Terrain(this.scene,site,this.ground!);
       }
-      this.local(s,moving,id);
+      engine=this.local(s,moving,id,controls);
       this.surface?.update(s.time,cam,s.thermal,surfaceSun(site,jd),s.samples,jd,s);
     }
     const seated=s.phase==='cockpit'||cockpit;
     if(seated||hangar&&s.player.z<5) this.instruments??=new Cockpit(craft,this.spec);
-    this.instruments?.update(s,cam.aspect,seated,hangar?undefined:this.ground,this.pose,cam);
+    this.instruments?.update(s,cam.aspect,seated,hangar?undefined:this.ground,this.pose,cam,engine);
     // Inside the bay a longer boom would put the eye behind the aft wall.
     // Widen the lens for the wingtips until the camera itself clears the hatch.
     const width=this.spec.dimensions.beam/2+.5;

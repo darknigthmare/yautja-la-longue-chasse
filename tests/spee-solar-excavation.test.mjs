@@ -66,6 +66,10 @@ test('A collapse never entombs the pilot, a cleared face reopens and excavation 
   s.player=under(m,gallery(),RAMP);
   assert.equal(excavateSolar(s,m,'collapse'),'');
   assert.ok(gallery().blocked);
+  const charge=s.charge;
+  assert.ok(excavateSolar(s,m,'collapse'));
+  assert.ok(gallery().blocked);
+  assert.equal(s.charge,charge);
   assert.equal(excavateSolar(s,m,'dig'),'');
   for(let i=2;i<=6;i++){
     s.player=under(m,gallery(),galleryFront(gallery())-1.6);
@@ -124,4 +128,33 @@ test('Earth, untrusted saves, protected zones and insufficient power cannot auth
   assert.ok(excavateSolar(s,m));
   assert.equal(s.charge,1);
   assert.equal(s.solarCuts,undefined);
+});
+
+test('free bore under Mars preserves the site height and charges once per edit',()=>{
+  const m=createTerrain(worldSite('mars',2,45)),s=astronaut(m);
+  assert.ok(excavateSolar(s,m,'carve'));
+  assert.equal(excavateSolar(s,m,'tunnel'),'');
+  const g=s.solarCuts[0].gallery;
+  s.player=under(m,g,galleryLength(g)-.8);
+  assert.equal(excavateSolar(s,m,'carve'),'');
+  assert.equal(s.charge,88);
+  assert.ok(validSolarCuts(structuredClone(s.solarCuts)));
+  const p=under(m,g,galleryLength(g)+2);
+  near(m.floor(p.x,p.z,p.y),p.y);
+  near(m.floor(p.x,p.z,p.y+DEPTH),p.y+DEPTH);
+  assert.equal(m.excavation.canMove(s.player,p.x,p.z),true);
+  s.player=p;
+  assert.equal(excavateSolar(s,m,'carve'),'');
+  assert.equal(excavateSolar(s,m,'collapse'),'');
+  const wall=under(m,g,galleryLength(g)+5.2);
+  assert.equal(m.excavation.canMove(p,wall.x,wall.z),false);
+  assert.ok(validSolarCuts(structuredClone(s.solarCuts)));
+  assert.equal(excavateSolar(s,m,'dig'),'');
+  assert.equal(m.excavation.canMove(p,wall.x,wall.z),true);
+  assert.equal(s.charge,76);
+  const forged=structuredClone(s.solarCuts);
+  forged[0].gallery.volume.strokes[0]=-1;
+  assert.equal(validSolarCuts(forged),false);
+  const earth={...m,site:{...m.site,bodyId:'earth'}};
+  assert.ok(excavateSolar(s,earth,'carve'));
 });

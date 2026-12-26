@@ -1,6 +1,7 @@
 import {stepStation} from './stationInterior';
 import {stepExo} from './exoSurface';
 import type {ResidentControl,Surroundings} from './biosphere';
+import {stepBiosphere} from './biosphere';
 import { flyMapped, localGate, meridianTurn, mappedBody, roaming } from './remoteFlight';
 import {beginDocking, capture, dockStart, DOCK_SECONDS, DOCK_FAST, dockingInstruction, isDockingState, stepDocking} from './docking';
 import {newSpace, bayCommand, validSpace, separate, spaceCommand, berthOffset, groundGate, sameOrbit, spaceRate as helmRate, helm, speed, type SpaceLog} from './space';
@@ -915,6 +916,8 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
   // Do not advance on an obsolete model, even for one tick after changing maps.
   if(m&&m.site.id!==s.siteId)return;
   const count=rate(s,m);
+  // stepExo owns this clock during an approach, on the ground and on ascent.
+  if(s.space?.biosphere&&!s.space.exo)stepBiosphere(s.space,dt);
   s.time+=dt;s.elapsed+=dt;
   if(s.phase==='space'&&s.space){
     const log=s.space;

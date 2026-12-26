@@ -1,3 +1,4 @@
+import {consignment} from './freight';
 import {MissionLine} from './MissionHud';
 import {useState,type ReactNode} from 'react';
 import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './earthRegister';
@@ -139,12 +140,16 @@ function Routes({game,f}:Props){
   const log=f.s.space!,system=starSystem(id)??STAR_SYSTEMS[0];
   const entry=system.bodies.find(b=>b.id===system.entry)!;
   const cost=starEntryCost(!!log.skiff),charge=log.interstellar?.charge??log.voyage?.charge??log.reserve??100;
+  const delivery=log.charts?.freight?.aboard?consignment(log.charts.freight.aboard):undefined;
   const seen=log.charts?.observations??{};
   // The chart announces the port of entry. The rest is named by whoever goes and looks.
   const called=(b:StarNode)=>calledAs({...b,known:b.id===system.entry||identified(log,b.id)});
   return <div className={css.split}>
     <div className={css.list}>
       <FrontierRoutes selected={id} onSelect={choose} flight={log.interstellar} charts={log.charts}/>
+      {delivery&&<button data-freight-target={delivery.target.system} onClick={()=>choose(delivery.target.system)}>
+        Fret · {delivery.target.name}
+      </button>}
       <small>{charted.length} systèmes répertoriés · {Object.keys(seen).length} relevés</small>
       {charted.map((s,i)=><button key={s.id} data-star-route={s.id} aria-pressed={s.id===system.id} onClick={()=>choose(s.id)}>
         <b>{index(i+1)}</b>{s.name}<span>{s.bodies.filter(b=>seen[b.id]).length}/{s.bodies.length}</span>
@@ -175,6 +180,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
   const {system,target,speed,range,surface,bearing,pitch,traffic,station,returning}=info;
   const fight=!!f.duel?.fight;
   const berthed=flight.mode==='docked',job=log.charts?.contract,offer=stationJob(log);
+  const stock=log.charts?.freight,load=stock?.aboard?consignment(stock.aboard):undefined;
   const goal=job&&chartObject(job.sampled?job.station:job.object);
   const labels={docked:'À quai',coast:'Vol libre',jump:'Hypersaut',boost:'Hyperespace',transit:returning?flight.origin?'Retour · '+starSystem(flight.origin.systemId)?.starName:'Retour solaire':'Transit',brake:'Freinage'};
   const action=(id:StarAction|'scan'|'job'|'abandon',key:string,label:string,disabled=false)=>
@@ -188,6 +194,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
     <div className={base.mission+' '+css.helm}>
       <div className={base.eyebrow}>{system.name}</div>
       <h2>{labels[flight.mode]}</h2>
+      {load&&<small>Fret · {load.count} {load.item} · {load.target.name} / {load.target.port}</small>}
       {f.mission&&!f.mission.here&&<MissionLine mission={f.mission}/>}
       <select aria-label="Destination locale" data-spee-action="stellar-target" value={target.id} disabled={!!flight.leg||berthed}
         onChange={e=>{game.stellarTarget(e.currentTarget.value);e.currentTarget.blur();}}>
@@ -201,6 +208,9 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
       <strong data-space-speed>{units(speed)}/s</strong>
       <small>Énergie · {Math.floor(flight.charge)} %</small>
       {!flight.leg&&flight.charge<100&&<button data-star-action="cell" disabled={!cellCount()} onClick={()=>game.drive('cell')}>Cellule ×{cellCount()}</button>}
+      {stock&&stock.delivered.length>stock.used&&<button data-star-action="freight-cell"
+        disabled={flight.mode!=='coast'||flight.charge>75} onClick={()=>game.useFreight()}
+        title="Utilisable en vol libre à 75 % de charge ou moins">Bon de fret +25 % ×{stock.delivered.length-stock.used}</button>}
       <small>Trafic · {traffic.length}</small>
       {traffic.slice(0,2).map(p=><small key={p.id}>{p.label} · {units(p.range)}</small>)}
     </div>
