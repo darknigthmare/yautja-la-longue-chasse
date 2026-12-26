@@ -2,6 +2,8 @@ import * as T from 'three';
 import { earthAsset, type Orbit } from './Orbit';
 import { BODIES, position } from './solar';
 import { SolarMaterials } from './solarMaterials';
+import { homeCentre, learnHomeSky } from './starfield';
+import { STAR_SYSTEMS } from './starCatalog';
 import { voyageFrame, type Voyage } from './voyage';
 
 const rad=Math.PI/180;
@@ -120,11 +122,14 @@ export class VoyageSky {
       if(!data.ok)return;
       const stars=(await data.json()).data as [number,number,number][];
       if(signal.aborted)return;
-      const xyz=new Float32Array(stars.length*3),mag=new Float32Array(stars.length);
+      // The charted systems are drawn with the measured stars: each of them can be reached.
+      const total=stars.length+STAR_SYSTEMS.length,xyz=new Float32Array(total*3),mag=new Float32Array(total).fill(2.2);
       stars.forEach(([lum,ra,dec],i)=>{
         equatorial(ra,dec).toArray(xyz,3*i);
         mag[i]=lum;
       });
+      learnHomeSky(xyz,mag.subarray(0,stars.length));
+      STAR_SYSTEMS.forEach((s,i)=>new T.Vector3().copy(s.centreM!).sub(homeCentre).normalize().toArray(xyz,3*(stars.length+i)));
       this.catalogue.geometry.setAttribute('position',new T.BufferAttribute(xyz,3));
       this.catalogue.geometry.setAttribute('mag',new T.BufferAttribute(mag,1));
       this.catalogue.visible=true;

@@ -3,6 +3,10 @@ import {blend,identityOf} from './exoIdentity';
 import {voyageBasis} from './VoyageSky';
 import {starScene,type StarFlight,type StarNode,type StarSystem} from './starflight';
 import {seedOf} from './starCatalog';
+import {SkyShells} from './SkyShells';
+import {STAR_NOISE as dust} from './starNoise';
+import {seenFromAbove} from './airLayers';
+import {placeOf,skyOf} from './starfield';
 import {portModel,contactModel} from './starModels';
 import {globeDetail,hiddenGlobe} from './stellarVisibility';
 import {StarDuelView} from './StarDuelView';
@@ -12,17 +16,6 @@ import {boulder,paintRock,rockSkin} from './StarRocks';
 import type {FindScene} from './spaceFindsSession';
 
 const vec=()=>new T.Vector3();
-const dust=/* glsl */`
-  uniform sampler2D noiseMap;
-  float noise3(vec3 p){
-    vec2 g=p.xy+vec2(57.,23.)*floor(p.z);
-    float t=fract(p.z);
-    return mix(texture2D(noiseMap,g/256.).r,texture2D(noiseMap,(g+vec2(57.,23.))/256.).r,t*t*(3.-2.*t));
-  }
-  float terrain(vec3 p){
-    return .52*noise3(p)+.275*noise3(p*2.7)+.145*noise3(p*6.4)+.06*noise3(p*14.);
-  }`;
-
 function sky(noise:T.Texture){
   const u={noiseMap:{value:noise},tint:{value:new T.Color()},sunA:{value:vec()},sunB:{value:vec()},
     radii:{value:new T.Vector2()},hueA:{value:new T.Color()},hueB:{value:new T.Color()},offset:{value:0},pulsar:{value:0}};
@@ -61,20 +54,37 @@ function sky(noise:T.Texture){
 }
 
 function stars(){
-  const p=new Float32Array(4000*3),color=new Float32Array(p.length);
-  for(let i=0;i<4000;i++){
-    const seed=seedOf('sky-'+i);
-    const theta=seed%8192/8192*2*Math.PI,z=(seed>>>13)/262144-1,r=Math.sqrt(1-z*z);
-    p.set([r*Math.cos(theta),z,r*Math.sin(theta)],i*3);
-    const lum=.13+.87*Math.pow((seed%127)/127,5);
-    color.set([lum*(i%3?.8:1),lum*.87,lum*(i%3?1:.64)],i*3);
-  }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.BufferAttribute(p,3));geo.setAttribute('color',new T.BufferAttribute(color,3));
-  const points=new T.Points(geo,new T.PointsMaterial({vertexColors:true,size:1.28,sizeAttenuation:false,
-    depthTest:false,depthWrite:false,transparent:true,blending:T.AdditiveBlending}));
+  const points=new T.Points(new T.BufferGeometry(),new T.ShaderMaterial({
+    uniforms:{ratio:{value:1}},vertexColors:true,depthTest:false,depthWrite:false,transparent:true,blending:T.AdditiveBlending,
+    vertexShader:`
+      attribute float light;varying vec3 hue;varying float lit;uniform float ratio;
+      void main(){
+        vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);
+        gl_Position=vec4(p.xy,p.w,p.w);hue=color;lit=light;
+        gl_PointSize=(1.7+4.6*light*light)*ratio;
+      }`,
+    fragmentShader:`
+      varying vec3 hue;varying float lit;
+      void main(){
+        float r=length(gl_PointCoord-.5)*2.;
+        // A white heart, the colour of the star around it.
+        gl_FragColor=vec4(mix(hue,vec3(1.),.35+.4*exp(-r*r*7.)),lit*(exp(-r*r*5.)+.2*max(0.,1.-r)));
+      }`,
+  }));
   points.frustumCulled=false;
   return points;
+}
+/** Every point is a system that exists: the pilot can aim at it and go there. */
+function fillStars(points:ReturnType<typeof stars>,systemId:string){
+  const from=placeOf(systemId),list=skyOf(systemId),n=list.length,tint=new T.Color();
+  const at=new Float32Array(n*3),hue=new Float32Array(n*3),light=new Float32Array(n);
+  list.forEach((s,i)=>{
+    vec().copy(s.centreM).sub(from).normalize().toArray(at,3*i);
+    tint.setHex(s.color).toArray(hue,3*i);light[i]=s.light;
+  });
+  points.geometry.dispose();
+  points.geometry=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(at,3))
+    .setAttribute('color',new T.BufferAttribute(hue,3)).setAttribute('light',new T.BufferAttribute(light,1));
 }
 
 const palette:Record<string,[number,number,number]>={
@@ -103,12 +113,19 @@ function globe(b:StarNode,noise:T.Texture,geometry:T.SphereGeometry){
     void main(){
       vec3 normal=normalize(n),v=normalize(eye),q=normalize(local);
       float mu=dot(normal,star);
-      float light=.081+.94*pow(max(0.,mu),.67);
+      float light=.081+(gas>.5?.94:.74)*pow(max(0.,mu),.67);
       float edge=pow(1.-clamp(dot(normal,v),0.,1.),3.8);
       float c=terrain(q*6.+base),f=terrain(q*44.+base);
-      float land=smoothstep(.43,.58,c+.12*(f-.5));
-      vec3 color=mix(sea,rock*(.65+.65*f),land);
-      float clouds=smoothstep(.45,.71,terrain(q*16.+vec3(base+phase,0.,0.))+.18*(c-.6));
+      // Coming down, finer and finer country comes out of the same map.
+      float grain=length(fwidth(q));
+      vec3 seen=1.-smoothstep(.12,.45,grain*vec3(330.,2300.,15000.));
+      float g=0.,puff=0.;
+      if(seen.x>0.){g+=seen.x*(terrain(q*330.+base)-.5);puff+=.5*seen.x*(terrain(q*190.+vec3(base+phase*9.,7.,0.))-.5);}
+      if(seen.y>0.){g+=.7*seen.y*(terrain(q*2300.+base)-.5);puff+=.36*seen.y*(terrain(q*1500.+vec3(base+phase*60.,3.,0.))-.5);}
+      if(seen.z>0.)g+=.5*seen.z*(terrain(q*15000.+base)-.5);
+      float land=smoothstep(.43,.58,c+.12*(f-.5)+.22*g);
+      vec3 color=mix(sea,rock*(.65+.65*f),land)*(1.+1.5*g*(.25+.75*land));
+      float clouds=smoothstep(.45,.71,terrain(q*16.+vec3(base+phase,0.,0.))+.18*(c-.6)+puff);
       if(gas>.5){
         float belts=.53+.26*sin(q.y*44.+c*4.)+.18*sin(q.y*138.+f*2.);
         color=mix(rock,air,belts)*(.83+.27*f);
@@ -118,8 +135,10 @@ function globe(b:StarNode,noise:T.Texture,geometry:T.SphereGeometry){
         color+=vec3(.37)*pow(max(0.,dot(reflect(-star,normal),v)),44.)*(1.-land);
       }
       color*=light;
-      color+=air*(1.-moon*.77)*edge*(.13+.84*smoothstep(-.33,.68,mu));
-      gl_FragColor=vec4(color,1.);
+      // The air itself is drawn over the globe. This only softens its last edge.
+      color+=air*(gas>.5?1.:.3)*(1.-moon*.77)*edge*(.13+.84*smoothstep(-.33,.68,mu));
+      // Bright lands and clouds keep their drawing instead of burning white.
+      gl_FragColor=vec4(gas>.5?color:1.-exp(-color*.9),1.);
       #include <colorspace_fragment>
     }`});
   const body=new T.Mesh(geometry,mat);
@@ -135,7 +154,7 @@ function globe(b:StarNode,noise:T.Texture,geometry:T.SphereGeometry){
     }));
     rings.rotation.x=Math.PI/2;body.add(rings);
   }
-  return {body,u,b,d:0,offset:vec(),extent:b.kind==='gas-giant'?2.1:1,detail:0};
+  return {body,u,b,tint:air,d:0,offset:vec(),extent:b.kind==='gas-giant'?2.1:1,detail:0};
 }
 function field(b:StarNode,noise:T.Texture){
   const geometry=boulder(300,9),glow=new T.InstancedBufferAttribute(new Float32Array(168*4),4);
@@ -180,6 +199,9 @@ export class StarView{
   private readonly contacts:ReturnType<typeof contactModel>[]=[];
   private readonly key=new T.DirectionalLight(0xffedcd,2.7);
   private readonly dust:ReturnType<typeof sky>;
+  private readonly field=stars();
+  private readonly air:SkyShells;
+  private readonly toSun=vec();
   private readonly noise:T.Texture;
   private active?:StarSystem;
   private station?:ReturnType<typeof portModel>;
@@ -187,8 +209,8 @@ export class StarView{
   private duels?:StarDuelView;
   private finds?:SpaceFindsView;
   constructor(noise:T.Texture){
-    this.noise=noise;this.dust=sky(noise);
-    this.background.add(this.dust.mesh,stars());
+    this.noise=noise;this.dust=sky(noise);this.air=new SkyShells(noise);
+    this.background.add(this.dust.mesh,this.field);
   }
   private clear(){
     release(this.local);
@@ -197,7 +219,7 @@ export class StarView{
     this.objects=[];this.station=undefined;this.active=undefined;
   }
   private system(s:StarSystem,f:StarFlight){
-    this.clear();this.active=s;
+    this.clear();this.active=s;fillStars(this.field,s.id);
     const rim=new T.DirectionalLight(0x81dafa,2.35);
     rim.position.set(1,1,-1);
     this.local.add(new T.HemisphereLight(0xb9dbff,0x644940,1.3),this.key,rim);
@@ -241,7 +263,8 @@ export class StarView{
       u.sunB.value.normalize();u.hueB.value.setHex(b.color);
     }
     this.sunlight.copy(u.sunA.value).applyQuaternion(basis.invert());
-    this.key.position.copy(u.sunA.value);
+    this.key.position.copy(u.sunA.value);this.toSun.copy(u.sunA.value);
+    this.field.material.uniforms.ratio.value=renderer.getPixelRatio();
     renderer.autoClear=true;renderer.render(this.background,cam);renderer.autoClear=false;
 
     // All orbital passes are centred on the camera. The same normalised
@@ -266,6 +289,9 @@ export class StarView{
       uniforms.star.value.copy(u.sunA.value).transformDirection(cam.matrixWorldInverse);
       uniforms.phase.value=(f.time/380)%256;
       renderer.clearDepth();renderer.render(body,cam);
+      // Its air, as soon as its whole depth covers more than a hair of the picture.
+      const h=(d-1)*planet.radius;
+      if(scale*2e5>d*planet.radius)this.air.render(renderer,cam,planet,world.tint,offset,h,this.toSun,f.time,seenFromAbove(h),1);
     }
 
     cam.near=.6;cam.far=400000;cam.updateProjectionMatrix();
@@ -302,8 +328,13 @@ export class StarView{
     if(duel)(this.duels??=new StarDuelView()).render(renderer,cam,eye,f,duel,u.sunA.value,hull);
     else if(this.duels){this.duels.dispose();this.duels=undefined;}
   }
+  /** Lights of the high air over the night of the ground, once its sky is drawn. */
+  nightGlow(renderer:T.WebGLRenderer,id:string,altitude:number,time:number,share:number){
+    const w=this.worlds.find(v=>v.b.id===id);
+    if(w&&share>.01)this.air.render(renderer,this.camera,w.b,w.tint,w.offset,altitude,this.toSun,time,0,share);
+  }
   dispose(){
-    this.clear();release(this.background);this.duels?.dispose();this.finds?.dispose();
+    this.clear();release(this.background);this.air.dispose();this.duels?.dispose();this.finds?.dispose();
     for(const geometry of this.shells)geometry.dispose();
   }
 }

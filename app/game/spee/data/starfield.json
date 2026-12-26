@@ -1,0 +1,11 @@
+{
+  "levels": 4,
+  "reach": 5.5,
+  "base": 0.42,
+  "slope": 0.17,
+  "lucky": 0.3,
+  "homeNear": 3,
+  "homeStep": 1.1,
+  "aimDeg": 1.1,
+  "named": 14
+}
