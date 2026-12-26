@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9981,
-  "bytes": 3689572226,
+  "files": 9986,
+  "bytes": 3689613434,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -3595,8 +3595,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 670909,
-      "sha256": "9d87a99018b0b39c387ef577f41ad01dbd7b211de5e54f29ba2ec34ad7622f98"
+      "bytes": 671035,
+      "sha256": "d07dee82a58b9cf881bba6fc6091b15bc33a244748a48b71ba8e4968f9fa06aa"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -6119,6 +6119,11 @@
       "sha256": "96e234f6d88e067aecb1543d0db56d1dcc88c94e3b7830164a26eb945ead886e"
     },
     {
+      "path": "app/game/data/decorKitV1.json",
+      "bytes": 3763,
+      "sha256": "91fb811789c08863598246c0117704b5a27a57bd279e89f796aeae0a08fdbf47"
+    },
+    {
       "path": "app/game/data/dialoguesV6-101-200.json",
       "bytes": 472502,
       "sha256": "6afdd1c803a7acefdcdf1660468a2a3fc4251468d9e2bfbc76150995801efa67"
@@ -6672,6 +6677,11 @@
       "path": "app/game/data/houndCatalogueAdditionsV251.json",
       "bytes": 1351,
       "sha256": "972fbe2b73a5a4a8fe363c62ad91d6d28794b5c2ce7789db8afdec37ed796446"
+    },
+    {
+      "path": "app/game/data/humanBodiesV1.json",
+      "bytes": 3961,
+      "sha256": "fe66199a6a2a1052297a6b5324ed1530e7188c2c0f97523e222260f353461b06"
     },
     {
       "path": "app/game/data/huntCourseV1.json",
@@ -7265,8 +7275,8 @@
     },
     {
       "path": "app/game/data/islesTrafficV1.json",
-      "bytes": 14363,
-      "sha256": "06d6903dcaf587311c8241084b1a5c9ef6d49c0bde9479e95d24b422bba49f0b"
+      "bytes": 14369,
+      "sha256": "b75446814d47f66465fadf86609761de3655cd2602c2efd0887cb5245c9f3a82"
     },
     {
       "path": "app/game/data/islesTraverseeV1.json",
@@ -9375,8 +9385,8 @@
     },
     {
       "path": "app/game/isles/islesActorPoseV1.ts",
-      "bytes": 11089,
-      "sha256": "1e380eb013c024441f9a575a83d301ab535886e130ef7afea724dc3c7aedd33f"
+      "bytes": 11109,
+      "sha256": "7390530cc809c3bdf306762205643b904c03e7b7e771ec2304134b4c3ebbb5cf"
     },
     {
       "path": "app/game/isles/islesActorSensesV2.ts",
@@ -9694,6 +9704,11 @@
       "sha256": "dd10137d2d448818c08a5c4bce72cccb65e0940ec2c686f1b65a0710a390079e"
     },
     {
+      "path": "app/game/isles/islesDecorKitV1.ts",
+      "bytes": 4606,
+      "sha256": "d9906a0f354bf059f84707ae491188b1c4a4fa3e3b7c442b63ff56d4e385bbcb"
+    },
+    {
       "path": "app/game/isles/islesDoorsV1.ts",
       "bytes": 3463,
       "sha256": "86d36fde347ef5c8c7c11d1e40f015d1eb5d58331b0cde790fa9e9b5958c1cf4"
@@ -9842,6 +9857,11 @@
       "path": "app/game/isles/islesHonorStyleV1.ts",
       "bytes": 4190,
       "sha256": "5331b6460c526470619572be7eb7bdeb31e6cb66bfcf8502ae4650ae00532139"
+    },
+    {
+      "path": "app/game/isles/islesHumanBodyV1.ts",
+      "bytes": 13534,
+      "sha256": "94e04524c3ef2839bca0821e63de3e268d7b787c6c8f846450855f898be99a36"
     },
     {
       "path": "app/game/isles/islesHunterBadBloodStatusV1.ts",
@@ -10155,8 +10175,8 @@
     },
     {
       "path": "app/game/isles/islesPoseRigV1.ts",
-      "bytes": 3927,
-      "sha256": "ccd8f9f587c82d7b053fa234bd91fbb9090649f95b11f84a5389906965b98840"
+      "bytes": 4101,
+      "sha256": "f730b6df32ae671c5ca8dc10c077093564fe3b5c67fca2cf45245992f48614d1"
     },
     {
       "path": "app/game/isles/islesProjectileCollisionV283.ts",
@@ -10280,8 +10300,8 @@
     },
     {
       "path": "app/game/isles/islesSceneV1.ts",
-      "bytes": 221389,
-      "sha256": "52e1bb4a30371c99871d6397c7abac7e1d7a4c0a27db970d2d66b2354d5890ad"
+      "bytes": 229835,
+      "sha256": "17f16c144908b6f41e9ec448782e26c26d5421170f0251a09f7daa197622334b"
     },
     {
       "path": "app/game/isles/islesSeasonEventsV1.ts",
@@ -11490,8 +11510,8 @@
     },
     {
       "path": "app/game/spee/ExoPreyView.ts",
-      "bytes": 11605,
-      "sha256": "3305b57f43e017059530f4f225400ae1094e47001237a2d654864bd358abf2c2"
+      "bytes": 12001,
+      "sha256": "30bcf98cb094b988c330a5c1e26212ee40eba666c01d4474cd2285cff4389ef3"
     },
     {
       "path": "app/game/spee/ExoRelicView.ts",
@@ -13237,6 +13257,11 @@
       "path": "app/game/spee/humanPrey.ts",
       "bytes": 28981,
       "sha256": "7baf22c72942ef8926b5846975db4e89a63e4952cc65ddfa8fa6993986d998e8"
+    },
+    {
+      "path": "app/game/spee/humanSkin.ts",
+      "bytes": 4335,
+      "sha256": "a9468eae648aff736462f681252eb401b021f67ef8fdd95703a2de50cdb7ac7e"
     },
     {
       "path": "app/game/spee/inputs.ts",
@@ -48525,8 +48550,8 @@
     },
     {
       "path": "tests/isles-render-resources-v270.test.mjs",
-      "bytes": 39616,
-      "sha256": "1cef6ad4288601ef1f1a04a5c9262f83ec79f2863756b2a928972194d505bf0b"
+      "bytes": 41457,
+      "sha256": "1c23030b944f7347ffd519e0742e540ede06191eb4306e6ee99afddbaa662de8"
     },
     {
       "path": "tests/isles-reverse-hunt-cities-v1.test.mjs",
