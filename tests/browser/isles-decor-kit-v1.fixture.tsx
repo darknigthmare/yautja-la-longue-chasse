@@ -1,7 +1,9 @@
 /** The props of the Blender kit (islesDecorKitV1) in the real Three scene of The Isles, on a small flat world laid out like its
- * places: a street, a camp, a yard, a room, and the tall structures. `?volumes` keeps the simple volumes, for comparison. */
+ * places: a street, a camp, a yard, a room, and the tall structures. `?volumes` keeps the simple volumes, for comparison.
+ * `?flotte`: the trains, aircraft, ships, lorries, lights and road signs instead, on a shore. */
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesViewEntityV1} from "../../app/game/isles/islesSceneV1";
 import {decorKitDataV1} from "../../app/game/isles/islesDecorKitV1";
+import {islesTrainCarsV1, type IslesTransportNetworkV1, type IslesVehicleV1} from "../../app/game/isles/islesTransportV1";
 import type {IslesMapV1} from "../../app/game/isles/islesMapV1";
 import type {IslesCameraTuningV1} from "../../app/game/isles/islesCameraV1";
 import tuningJson from "../../app/game/data/islesTuningV1.json";
@@ -31,7 +33,9 @@ row(90, 10, 14, S, ["water-tower", "hunting-stand", "billboard", "wind-turbine",
 const town = [[4, 6, 4], [12, 7, 6.8], [21, 6, 10], [29, 9, 13.2], [40, 7, 6.8], [49, 8, 22.8], [59, 9, 35.6], [70, 7, 10], [79, 6, 6.8], [87, 8, 16.4], [97, 7, 4], [106, 8, 29.2]];
 const tower = (tx: number, tz: number) => tz >= 106 && tz <= 112 ? town.find(([from, wide]) => tx >= from && tx < from + wide) : undefined;
 const paved = (tx: number, tz: number) => tz >= 15 && tz <= 24 || tz >= 52 && tz <= 60 || tz >= 64 && tz <= 72 || tz >= 113 && tz <= 118;
+const query = new URLSearchParams(location.search), fleet = query.has("flotte");
 const sample = (tx: number, tz: number) => {
+  if (fleet) return tz < 44 ? {kind: "water" as const, height: 0} : {kind: tz >= 58 && tz <= 62 ? "road" as const : "grass" as const, height: 0};
   const ground = paved(tx, tz) ? "road" as const : "grass" as const, prop = placed.get(tz * SIZE + tx);
   const built = tower(tx, tz);
   if (built) return {kind: "building" as const, height: built[2]};
@@ -39,9 +43,20 @@ const sample = (tx: number, tz: number) => {
 };
 const map: IslesMapV1 = {id: "isles-decor-kit", name: "Décor", width: SIZE, depth: SIZE, tileMeters: 2, kinds: [], heights: new Float32Array(0), markers: {}, sample};
 const canvas = document.createElement("canvas"); canvas.style.cssText = "width:100vw;height:100vh;display:block"; document.body.style.margin = "0"; document.body.append(canvas);
-const volumes = new URLSearchParams(location.search).has("volumes"), models = decorKitDataV1.vehicles as Record<string, IslesModelSpecV1>;
+const volumes = query.has("volumes"), models = decorKitDataV1.vehicles as Record<string, IslesModelSpecV1>;
 const scene = createIslesSceneV1(canvas, map, tuningJson.camera as unknown as IslesCameraTuningV1, {models: volumes ? undefined : models, decor: !volumes, streamRadius: 2});
-const entities: IslesViewEntityV1[] = Object.keys(models).map((model, i) => ({id: "road:" + model, kind: "vehicle", model, x: 14 + i * 12, y: 0, z: i % 2 ? 39.2 : 40.8, facing: i % 2 ? W : E, size: [4.4, 1.8, 1.5], color: ["#8c2f2f", "#2f4f7a", "#c8c4b8", "#3a3d40"][i % 4]}));
+const machine = (model: string, x: number, z: number, facing = E, more: Partial<IslesViewEntityV1> = {}): IslesViewEntityV1 => ({id: model + x + ":" + z, kind: "vehicle", model, x, y: 0, z, facing, size: [6, 2, 2], color: "#8d949c", ...more});
+/** The trains, laid on a track that turns at its end like those of the islands. */
+const trains = () => Object.entries(decorKitDataV1.trains).flatMap(([kind, cars], i) => {
+  const z = 98 + i * 7, path = [{x: 20, y: 0, z, s: 0}, {x: 200, y: 0, z, s: 180}, {x: 250, y: 0, z: z + 30, s: 180 + Math.hypot(50, 30)}], length = cars.reduce((sum, car) => sum + car.length, 0);
+  const network = {lines: [{id: kind, loop: false, path}]} as unknown as IslesTransportNetworkV1, train = {lineId: kind, s: 225 - length / 2} as IslesVehicleV1;
+  return islesTrainCarsV1(network, train, cars).map((car, index) => machine(car.model, car.x, car.z, car.yaw, {id: kind + index, moving: true, color: car.color ?? "#7d8794"}));
+});
+const fleetEntities = (): IslesViewEntityV1[] => [machine("cargo", 110, 18), machine("caboteur", 60, 46), machine("ferry", 150, 46), ...["bateau", "chalutier", "caseyeur", "voilier", "vedette-promenade", "patrouilleur", "go-fast", "barge"].map((model, i) => machine(model, 20 + i * 27, 72, 0.5)), ...trains(),
+  machine("camion", 30, 121.6, E), machine("poids-lourd", 48, 121.6, E, {color: "#2f5f9a"}), machine("pickup", 60, 121.6, E), machine("bus", 72, 121.6, E),
+  ...["#3ee06a", "#ffb02e", "#ff3b30"].map((color, i) => machine("feu", 82 + i * 2.5, 126, 0, {kind: "decor", color})), ...["cedez", "priorite-a-droite", "limite-20", "limite-30", "limite-50"].map((sign, i) => machine("panneau-" + sign, 91 + i * 2, 126, 0, {kind: "decor"})),
+  machine("helicoptere", 40, 146, 0.6), machine("helicoptere-militaire", 62, 146, 0.6, {moving: true, y: 3}), machine("helicoptere-argos", 84, 146, 0.6), machine("telepherique", 104, 144, 0.6, {y: 2}), machine("avion-brousse", 126, 146, 0.6), machine("avion", 170, 160, 0.6), machine("avion", 210, 190, 0.6, {id: "vol", moving: true, y: 25})];
+const entities: IslesViewEntityV1[] = fleet ? fleetEntities() : ["voiture", "utilitaire", "taxi", "moto", "secours", "depanneuse", "bus", "motoneige"].map((model, i) => ({id: "road:" + model, kind: "vehicle", model, x: 14 + i * 12, y: 0, z: i % 2 ? 39.2 : 40.8, facing: i % 2 ? W : E, size: [4.4, 1.8, 1.5], color: ["#8c2f2f", "#2f4f7a", "#c8c4b8", "#3a3d40"][i % 4]}));
 let eye = {x: 20, y: 0, z: 41, yaw: Math.PI, pitch: 0, fov: 70}, above: {x: number; z: number; half: number} | null = null;
 const frame = (now: number) => {
   scene.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio);

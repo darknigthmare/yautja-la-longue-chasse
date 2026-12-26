@@ -283,20 +283,19 @@ test("merged LOD rebuilds retain night shapes and pool textures until scene clos
   assert.equal(scene.stats().resources.resources, 0); assert.equal(scene.stats().resources.scopes, 0);
 });
 
-test("merged helicopter tints, kits and headlights keep private and shared ownership distinct", async () => {
+test("helicopter tints and headlights keep private and shared ownership distinct", async () => {
   const asset = skinnedAsset("helicopter"), sharedGeometryCount = disposals(asset.geometry), sharedTextureCount = disposals(asset.texture);
   let loads = 0;
   const {scene, renderer} = fixture({models: {
-    "helicoptere-militaire": {url: "same-helicopter", length: 13, tint: "#4b5933", kit: "militaire"},
-    "helicoptere-argos": {url: "same-helicopter", length: 13, tint: "#384656", kit: "argos"},
+    "helicoptere-militaire": {url: "same-helicopter", length: 13, tint: "#4b5933"},
+    "helicoptere-argos": {url: "same-helicopter", length: 13, tint: "#384656"},
   }}, async () => { loads++; return asset; });
   const army = entity("army", "vehicle", {model: "helicoptere-militaire"}), argos = entity("argos", "vehicle", {model: "helicoptere-argos"});
   const frame = actors => ({...state(actors), night: true, nightFactor: 1});
   scene.render(frame([army, argos])); await flush(); scene.render(frame([army, argos]));
   assert.equal(loads, 1); assert.equal(scene.stats().modelsReady, 2);
-  const first = renderer.scene.children.find(root => root.getObjectByName("kit-militaire"));
-  const second = renderer.scene.children.find(root => root.getObjectByName("kit-argos"));
-  assert.ok(first && second); assert.equal(meshes(first.getObjectByName("kit-militaire")).length, 6);
+  const [first, second] = renderer.scene.children.filter(root => root.getObjectByName("lights"));
+  assert.ok(first && second);
   const lightMaterials = new Set([first, second].flatMap(root => meshes(root.getObjectByName("lights")).flatMap(mesh => Array.isArray(mesh.material) ? mesh.material : [mesh.material])));
   const sharedLightCounts = [...lightMaterials].map(disposals);
   for (const [root, tint] of [[first, "#4b5933"], [second, "#384656"]]) {
@@ -312,7 +311,7 @@ test("merged helicopter tints, kits and headlights keep private and shared owner
   const privateCounts = graphResources(first).filter(resource => resource !== asset.geometry && !lightMaterials.has(resource)).map(disposals);
   const survivorCounts = graphResources(second).filter(resource => resource !== asset.geometry && !lightMaterials.has(resource)).map(disposals);
   scene.render(frame([argos]));
-  assert.ok(privateCounts.every(count => count() === 1), "departed model, kit and lamp geometry are released exactly once");
+  assert.ok(privateCounts.every(count => count() === 1), "departed model and lamp geometry are released exactly once");
   assert.ok(survivorCounts.every(count => count() === 0), "another active helicopter keeps its private resources");
   assert.ok(sharedLightCounts.every(count => count() === 0)); assert.equal(sharedGeometryCount(), 0); assert.equal(sharedTextureCount(), 0);
   scene.dispose(); scene.dispose();

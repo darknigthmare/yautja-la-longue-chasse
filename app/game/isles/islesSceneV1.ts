@@ -5,7 +5,7 @@ import {
   AnimationMixer, Box3, LoopRepeat, LoadingManager, type AnimationAction, type AnimationClip, type Texture,
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Uint8BufferAttribute, Frustum, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
-  Object3D, OrthographicCamera, PerspectiveCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
+  Object3D, CircleGeometry, OrthographicCamera, PerspectiveCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
   BackSide, DoubleSide, RingGeometry, SphereGeometry, MeshPhongMaterial, type MeshStandardMaterial, DataTexture, RGBAFormat, Fog, Points, PointsMaterial, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -30,7 +30,7 @@ import {ISLES_BOSS_TELEGRAPH_V2} from "./islesActorSensesV2";
 import {buildIslesDoorV1} from "./islesDoorV1";
 import {ISLES_FACADE_STRIDE_V1, islesFacadeFabricV1} from "./islesFacadeV1";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
-import {decorBodyV1, decorLevelV1, decorMaterialV1, decorSheetOfV1, decorTintsV1, decorUrlV1, readDecorSheetV1, type DecorSheetV1} from "./islesDecorKitV1";
+import {decorBodyV1, turnDecorPartsV1, type DecorPartV1, decorLevelV1, decorMaterialV1, decorSheetOfV1, decorTintsV1, decorUrlV1, readDecorSheetV1, type DecorSheetV1} from "./islesDecorKitV1";
 import type {IslesAntiTilingLevelV1} from "./islesAntiTilingV1";
 import {islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
@@ -1086,10 +1086,16 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
 export interface IslesModelSpecV1 { url: string; height?: number; length?: number; yaw?: number; runUrl?: string;
   /** A colour variant of the same model: its texture read as light and dark, recoloured with this tint (the military helicopters). */
   tint?: string;
-  /** Small original additions over the model: `militaire` (side pods, a pale band, a tail stripe), `argos` (pods, a dark band). */
-  kit?: string;
-  /** The prop of a decor sheet (islesDecorKitV1) drawn as this model. */
-  decor?: string }
+  /** The prop of a decor sheet (islesDecorKitV1) drawn as this model. Without `length` it keeps its true size and its place: a hull goes below its waterline. */
+  decor?: string;
+  /** Pieces mounted on it: rotors, propeller, landing gear. */
+  parts?: DecorPartV1[];
+  /** Lit lenses of a road signal: the one of the colour of the entity shines. */
+  lenses?: {color: string; at: number[]}[];
+  /** Metres of a hull brought to another length that stay below the water. */
+  sink?: number;
+  /** No headlights at the corners: a ship, a plane, a cabin, a car behind the head of a train. */
+  unlit?: boolean }
 
 /** Options of the scene: zone streaming radius (in zones of 32 tiles) and runtime models. `undergroundStartTz`: first tile row
  * of the band of places below and inside (islesArchipelagoGenV1 `surfaceDepth`); with it, the surface north of the band is
@@ -1675,20 +1681,6 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     material.customProgramCacheKey = () => cacheKey + "-tint";
     return material;
   }
-  /** Original small additions of a helicopter variant, along the facing (z): side pods, a band, a stripe on the tail. */
-  function buildKit(kit: string, length: number): Group {
-    const group = new Group(), argos = kit === "argos";
-    const pod = lambert(argos ? "#3b3f44" : "#3d4630", uniforms), band = lambert(argos ? "#1d2024" : "#d8d2b8", uniforms);
-    for (const side of [-1, 1]) {
-      const body = new Mesh(new CylinderGeometry(0.32, 0.32, length * 0.2, 8), pod); body.rotation.x = Math.PI / 2; body.position.set(side * 1.55, 1.15, length * 0.05);
-      const arm = new Mesh(new BoxGeometry(1.1, 0.12, 0.5), pod); arm.position.set(side * 1.05, 1.3, length * 0.05);
-      group.add(body, arm);
-    }
-    const stripe = new Mesh(new BoxGeometry(0.5, 0.9, 0.35), band); stripe.position.set(0, 2.4, -length * 0.38); group.add(stripe);
-    const belly = new Mesh(new BoxGeometry(2.05, 0.18, length * 0.12), band); belly.position.set(0, 1.9, length * 0.12); group.add(belly);
-    group.name = "kit-" + kit;
-    return group;
-  }
   let modelsReady = 0;
   const modelDimensions=new Map<string,{width:number;height:number;length:number}>();
   /** Replaces the simple volume of a person by its modelled body (islesHumanBodyV1), once loaded. The volume only shows if the file
@@ -1775,11 +1767,17 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       const model = slot.resources.tree(sheet && decorBodyV1(sheet, spec.decor!, sheet.material) || cloneSkinned(gltf.scene));
       const box = new Box3().setFromObject(sheet ? model : gltf.scene);
       const height = Math.max(0.01, box.max.y - box.min.y), length = Math.max(0.01, box.max.x - box.min.x, box.max.z - box.min.z);
-      const k = spec.length ? spec.length / length : (spec.height ?? 1.8) / height;
+      const k = sheet && !spec.length ? 1 : spec.length ? spec.length / length : (spec.height ?? 1.8) / height;
       model.scale.setScalar(k);
       if(entity.model)modelDimensions.set(entity.model,{width:(box.max.x-box.min.x)*k,height:(box.max.y-box.min.y)*k,length:(box.max.z-box.min.z)*k});
-      model.position.set(-(box.min.x + box.max.x) / 2 * k, -box.min.y * k, -(box.min.z + box.max.z) / 2 * k);
+      if (!sheet || spec.length) model.position.set(-(box.min.x + box.max.x) / 2 * k, -box.min.y * k - (spec.sink ?? 0), -(box.min.z + box.max.z) / 2 * k);
       const holder = slot.resources.own(new Group(), "object"); holder.rotation.y = spec.yaw ?? 0; holder.add(model);
+      if (sheet && spec.parts) {
+        slot.parts = {rate: 0, list: spec.parts.flatMap(part => {
+          const node = decorBodyV1(sheet, part.decor, sheet.material); if (!node) return [];
+          slot.resources.tree(node); node.position.fromArray(part.at); model.add(node); return [{node, part}];
+        })};
+      }
       model.traverse(object => {
         const mesh = object as Mesh;
         if (!mesh.isMesh) return;
@@ -1795,6 +1793,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         };
         mesh.material = Array.isArray(mesh.material) ? mesh.material.map(swap) : swap(mesh.material);
       });
+      if (spec.lenses) slot.lenses = spec.lenses.map(lens => {
+        const node = slot.resources.tree(new Mesh(new CircleGeometry(0.1, 20), new MeshBasicMaterial({color: lens.color}))); node.position.fromArray(lens.at); holder.add(node); return {node, color: lens.color};
+      });
       fallback.visible = false;
       // The size of the model in the frame of the body (the holder is not attached yet, so its world is its own).
       let scarSize: Box3 | null = null;
@@ -1803,7 +1804,6 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       if (entity.scars && scarSize) {
         addScars(slot, entity.scars, scarSize);
       }
-      if (spec.kit) slot.object.add(slot.resources.tree(buildKit(spec.kit, spec.length ?? 13)));
       const clips: AnimationClip[] = gltf.animations ?? [];
       if (clips.length) {
         slot.mixer = new AnimationMixer(model);
@@ -1889,7 +1889,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
    * clock of the last frame it stood, for its fall. */
   /** How far a body seems to be, in metres: seen from above through a parallel lens, only the height of the picture tells it. */
   const seenFrom = (object: Object3D): number => activeView === firstPersonView ? activeView.position.distanceTo(object.position) * Math.tan(firstPersonView.fov * Math.PI / 360) / 0.767 : (view.top - view.bottom) / view.zoom * 0.65;
-  interface Slot { beast?: AnimalRigV1; yautja?: {rig: YautjaRigV1; motion: HumanMotionV1}; human?: {rig: HumanRigV1; motion: HumanMotionV1; arm(): void}; boss?: ReturnType<typeof createIslesBossRigV1>; bossBody?: Group; bossStoodAt?: number; patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
+  interface Slot { parts?: {rate: number; list: {node: Object3D; part: DecorPartV1}[]}; lenses?: {node: Mesh; color: string}[]; beast?: AnimalRigV1; yautja?: {rig: YautjaRigV1; motion: HumanMotionV1}; human?: {rig: HumanRigV1; motion: HumanMotionV1; arm(): void}; boss?: ReturnType<typeof createIslesBossRigV1>; bossBody?: Group; bossStoodAt?: number; patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
     /** Eased pose and phase of the legs (in cycles) of a posed body. */
     poseV1?: IslesBodyPoseV1; strideV1?: number; infestationKey?: string;
     /** Ring of the telegraph of a boss attack (ISLES-IA-ANIM-2), added to the scene, not to the posed body. */
@@ -2055,7 +2055,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       attachHuman(slot, entity, body, volume); return slot;
     }
     if (entity.kind === "prey") return ownSlot({object: buildPrey(uniforms), kind: entity.kind});
-    if (entity.kind === "plane") return ownSlot({object: buildPlane(uniforms), kind: entity.kind});
+    if (entity.kind === "plane") return withModel({...entity, model: entity.model ?? "avion-brousse"}, buildPlane(uniforms));
     if (entity.kind === "beacon") {
       const beam = new Mesh(new CylinderGeometry(0.5, 0.5, 30, 8, 1, true), withCutaway(beaconMaterial.clone(),uniforms,false,false,false,false,islesEntityVisionSignatureV268(entity))); beam.position.y = 15;
       const group = new Group(); group.add(beam); return ownSlot({object: group, kind: entity.kind});
@@ -2097,8 +2097,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const band = new Mesh(new BoxGeometry(width * 1.02, height * 0.2, length * 0.94), lambert("#1f2a33", uniforms)); band.position.y = height * 0.72; group.add(band);
       const roof = new Mesh(new BoxGeometry(width * 0.96, height * 0.12, length * 0.98), lambert("#d9dde0", uniforms)); roof.position.y = height * 0.94; group.add(roof);
       const slot = withModel(entity, group);
-      slot.lights = slot.resources.tree(buildVehicleLights(entity.model ?? "", length, width, height));
-      slot.lights.visible = lightsShown; slot.object.add(slot.lights);
+      if (!(entity.model && options.models?.[entity.model]?.unlit)) slot.lights = slot.resources.tree(buildVehicleLights(entity.model ?? "", length, width, height));
+      if (slot.lights) { slot.lights.visible = lightsShown; slot.object.add(slot.lights); }
       return slot;
     }
     if (entity.kind === "marker") {
@@ -2597,6 +2597,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         slot.mixer.timeScale = moving ? entity.pose ? Math.max(0.3, Math.min(1.6, entity.pose.stride / cadence || 0.3)) : 1 : 0;
         slot.mixer.update(Math.max(0, Math.min(0.1, state.seconds - lastSeconds)));
       }
+      if (slot.parts) turnDecorPartsV1(slot.parts.list, slot.parts, Boolean(entity.moving), Math.max(0, Math.min(0.1, state.seconds - lastSeconds)));
+      if (slot.lenses) for (const lens of slot.lenses) lens.node.visible = lens.color === entity.color;
       if (entity.kind === "piece") object.children[1].position.y = 1.6 + Math.sin(state.seconds * 3) * 0.15;
       if (entity.kind === "infestation") animateInfestation(object, entity.x, entity.z, Math.max(0, Math.min(0.1, state.seconds - lastSeconds)));
       if ((entity.kind === "npc" || entity.kind === "animal") && entity.downed) {

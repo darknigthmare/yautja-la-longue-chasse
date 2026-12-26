@@ -37,8 +37,9 @@ def curve(points):
 class Kit:
     """Un objet du décor. `add` pose une pièce ; `twins` en pose des copies qui partagent la même texture."""
     def __init__(self, dense=1.): self.parts, self.dense = [], dense
-    def add(self, bm, mat, bevel=.004, twins=(), steps=1, dense=1.):
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.transform(AXES); self.parts.append((G.finish(bm, 'piece', bevel, steps=steps), mat, [AXES @ t @ AXES.inverted() for t in twins], dense)); return self
+    def add(self, bm, mat, bevel=.004, twins=(), steps=1, dense=1., turned=False):
+        if not turned: bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.transform(AXES); self.parts.append((G.finish(bm, 'piece', bevel, steps=steps), mat, [AXES @ t @ AXES.inverted() for t in twins], dense)); return self
     @staticmethod
     def place(at, turn=(0, 0, 0)): return Matrix.Translation(at) @ Matrix.Rotation(turn[1], 4, 'Y') @ Matrix.Rotation(turn[0], 4, 'X') @ Matrix.Rotation(turn[2], 4, 'Z')
     @staticmethod

@@ -25,6 +25,17 @@ export function readDecorSheetV1(root: Object3D): DecorSheetV1 | null {
   return material && shapes.size ? {material, shapes} : null;
 }
 
+/** A piece mounted on a prop: a propeller that turns while the machine moves (`spin`: axis), or a landing gear drawn at rest only. */
+export interface DecorPartV1 { decor: string; at: number[]; spin?: string; rest?: boolean }
+/** Turns the pieces of a machine: full speed on the move, slowing down to a stop at rest. */
+export function turnDecorPartsV1(parts: {node: Object3D; part: DecorPartV1}[], state: {rate: number}, moving: boolean, dt: number): void {
+  state.rate += ((moving ? 1 : 0) - state.rate) * Math.min(1, dt * 0.8); if (state.rate < 0.002) state.rate = 0;
+  for (const {node, part} of parts) {
+    if (part.rest) node.visible = !moving;
+    else node.rotation[part.spin as "x" | "y" | "z"] += state.rate * dt * (part.spin === "y" ? 23 : 41);
+  }
+}
+
 /** Level of detail of a zone: coarse in the far ring, middle in the near one, full around an eye at ground level. */
 export function decorLevelV1(far: boolean, eyeLevel: boolean, away: number, quality: "low" | "medium" | "high"): 0 | 1 | 2 {
   return far ? 2 : eyeLevel && away < kit.near[quality] ? 0 : 1;
@@ -33,7 +44,10 @@ export function decorLevelV1(far: boolean, eyeLevel: boolean, away: number, qual
 /** One prop alone (a car that drives): its levels of detail, painted with `paint`. */
 export function decorBodyV1(sheet: DecorSheetV1, prop: string, material: Material): LOD | null {
   const shape = sheet.shapes.get(prop); if (!shape) return null;
-  const body = new LOD(); shape.levels.forEach((geometry, i) => { const mesh = new Mesh(geometry, material); mesh.scale.setScalar(shape.scale); mesh.receiveShadow = true; body.addLevel(mesh, [0, 16, 55][i]); });
+  const body = new LOD(); shape.levels[0].computeBoundingSphere();
+  // A ship keeps its detail as far as it fills the view: the distances grow with the size, a car being the measure.
+  const large = Math.max(1, shape.levels[0].boundingSphere!.radius * shape.scale / 3);
+  shape.levels.forEach((geometry, i) => { const mesh = new Mesh(geometry, material); mesh.scale.setScalar(shape.scale); mesh.receiveShadow = true; body.addLevel(mesh, [0, 16, 55][i] * large); });
   return body;
 }
 

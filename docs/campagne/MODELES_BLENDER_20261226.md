@@ -10,11 +10,20 @@ Demande : remplacer les modèles assemblés avec des cubes par de vraies formes,
 
 ## Décor et véhicules de The Isles
 
-- Cent dix-neuf objets en cinq feuilles (`public/game/models/decor/`) : véhicules, rue, nature, intérieurs, grandes structures. Table : `app/game/data/decorKitV1.json`.
+- Cent cinquante-quatre objets en dix feuilles (`public/game/models/decor/`) : véhicules, rue, nature, intérieurs, grandes structures, aéronefs, rails et poids lourds, navires, bateaux, signaux. Table : `app/game/data/decorKitV1.json`.
 - Une feuille se charge la première fois qu'une zone en a besoin ; les volumes simples restent visibles jusque-là, et sans réseau.
-- Trois niveaux de détail, refaits pièce par pièce : les roues restent rondes, les feuillages sont éclaircis mais agrandis, les treillis gardent leurs barres.
-- La circulation roule avec ces véhicules ; le poids lourd garde son modèle précédent.
+- Trois niveaux de détail, refaits pièce par pièce : les roues restent rondes, les vitres gardent leur contour, les feuillages sont éclaircis mais agrandis, les treillis gardent leurs barres.
+- La circulation roule avec ces véhicules.
 - Reflet du ciel et du sol calculé dans la matière (`islesDecorKitV1.ts`), sans carte d'environnement.
+
+## Flotte de The Isles
+
+- Air : hydravion de brousse, avion de ligne de 37 m, hélicoptère léger, hélicoptère militaire, hélicoptère ARGOS. Rotors et hélice s'élancent et ralentissent avec le mouvement ; le train de l'avion se rentre en vol.
+- Rail : métro de quatre voitures, train de voyageurs (locomotive et trois voitures), fret (locomotive et neuf wagons). Chaque voiture suit la courbe de la voie (`islesTrainCarsV1`), au lieu d'une seule boîte de 60 à 160 m. La longueur totale reste celle des règles : on marche toujours sur un toit.
+- Mer : porte-conteneurs de 180 m, vraquier, ferry, chalutier, caseyeur, voilier, vedette de promenade, patrouilleur, vedette rapide, hydroglisseur. Les huit types de bateaux du trafic étaient des boîtes.
+- Route : semi-remorque, porteur bâché, pick-up de chasse, cabine de téléphérique.
+- Feux et panneaux : le feu allumé est celui de la simulation ; panneaux « cédez », « priorité à droite » et limites 20, 30, 50.
+- Données : `vehicles` (modèle, pièces mobiles, lentilles, tirant d'eau) et `trains` de `decorKitV1.json`.
 
 ## Animaux de The Isles
 
@@ -46,6 +55,7 @@ Demande : remplacer les modèles assemblés avec des cubes par de vraies formes,
 - Animaux : anatomie générale de chaque espèce, sans photo comparée une par une.
 
 - Véhicules, mobilier et structures : formes courantes à taille réelle, sans marque ni modèle nommé.
+- Capteurs et nacelles armées de l'hélicoptère ARGOS, livrées et couleurs de la flotte : inventés pour le jeu.
 - Lanterne au sommet du lampadaire, tirants de la grue, paysage de l'affiche : inventés pour le jeu.
 - Anatomies, tissus et peaux de base : paquets CC0 de MakeHuman, retravaillés. Équipement et armes : modelés pour le jeu.
 - Sere Voss et Ilya Rhen sont des femmes, Marek Toll et Oren Kest des hommes, selon leur texte de rôle 2D.
@@ -53,12 +63,13 @@ Demande : remplacer les modèles assemblés avec des cubes par de vraies formes,
 
 ## Contrôles
 
-- `tests/isles-human-body-v1.test.mjs`, `tests/isles-decor-kit-v1.test.mjs`, `tests/isles-animal-body-v1.test.mjs`, `tests/isles-yautja-body-v1.test.mjs`, `tests/isles-render-resources-v270.test.mjs`, recette `qa-isles-decor-kit-v1.mjs` (`--volumes` pour l'état d'avant ; `--only ville,facades,pres,tours,dessus-ville` pour les façades), recette `qa-isles-living-look-v1.mjs` (`--faune` pour les corps d'animaux, `--yautja` pour les chasseurs), recette SPEE `reserve` (vues `220a` de près).
+- `tests/isles-human-body-v1.test.mjs`, `tests/isles-decor-kit-v1.test.mjs`, `tests/isles-animal-body-v1.test.mjs`, `tests/isles-yautja-body-v1.test.mjs`, `tests/isles-render-resources-v270.test.mjs`, recette `qa-isles-decor-kit-v1.mjs` (`--volumes` pour l'état d'avant ; `--flotte` pour les trains, aéronefs, navires, feux et panneaux ; `--only ville,facades,pres,tours,dessus-ville` pour les façades), recette `qa-isles-living-look-v1.mjs` (`--faune` pour les corps d'animaux, `--yautja` pour les chasseurs), recette SPEE `reserve` (vues `220a` de près).
 - Comparaisons : `production/qa/evidence/modeles-blender-20261226/`.
 - Non mesuré : performance sur une vraie carte graphique.
 
 ## Reste
 
-- Hydravion, porte-conteneurs, feux et panneaux : encore en volumes simples.
+- Sur les virages en un seul point des voies (jusqu'à 151°), deux voitures voisines se recoupent.
+- Épaves et façades des événements : encore en volumes simples.
 
 Sources et reconstruction : `art-source/modeles-blender/README.md`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** The Isles · the props modelled in Blender (islesDecorKitV1) in the real Three scene, in Chromium: a street, a camp, a yard, a
- * room, the tall structures. `--volumes`: the same views with the simple volumes, for comparison. WebGL runs on SwiftShader.
- * Usage: node scripts/qa-isles-decor-kit-v1.mjs --output dir [--volumes] [--only name,name] [--chromium path] */
+ * room, the tall structures. `--flotte`: trains, aircraft, ships, lorries, lights and signs. `--volumes`: the same views with the simple volumes, for comparison. WebGL runs on SwiftShader.
+ * Usage: node scripts/qa-isles-decor-kit-v1.mjs --output dir [--flotte] [--volumes] [--only name,name] [--chromium path] */
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {createServer} from 'node:http';
@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import {chromium} from 'playwright-core';
 
-const root = fileURLToPath(new URL('../', import.meta.url)), argv = process.argv.slice(2);
+const root = fileURLToPath(new URL('../', import.meta.url)), argv = process.argv.slice(2), fleet = argv.includes('--flotte');
 const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
 const out = path.resolve(root, option('--output', 'production/qa/evidence/modeles-blender-20261226'));
 await mkdir(out, {recursive: true});
@@ -35,9 +35,13 @@ try {
   const page = await (await browser.newContext({viewport: {width: 1280, height: 720}, deviceScaleFactor: 2})).newPage();
   page.on('pageerror', error => report.errors.push(String(error)));
   page.on('console', message => { if (message.type() === 'error' && /shader|program/i.test(message.text())) report.errors.push(message.text().slice(0, 900)); });
-  await page.goto('http://127.0.0.1:' + server.address().port + '/' + (argv.includes('--volumes') ? '?volumes' : ''));
+  await page.goto('http://127.0.0.1:' + server.address().port + '/' + '?' + (argv.includes('--volumes') ? 'volumes&' : '') + (fleet ? 'flotte' : ''));
   await page.waitForFunction(() => window.__islesDecor?.stats().zones > 0, null, {timeout: 60000});
-  const only = option('--only', ''), views = {
+  const only = option('--only', ''), views = fleet ? {
+    porte: {stand: [{x: 60, z: 90, yaw: 2.6, y: 3, fov: 80, pitch: 0.12}]}, navires: {stand: [{x: 110, z: 96, yaw: Math.PI, y: 6, fov: 80}]}, bateaux: {stand: [{x: 40, z: 90, yaw: 2.9, y: 1, fov: 75}]}, 'bateaux-2': {stand: [{x: 160, z: 92, yaw: 3.0, y: 2, fov: 75}]},
+    trains: {stand: [{x: 235, z: 98, yaw: -1.35, y: 4, fov: 70}]}, metro: {stand: [{x: 214, z: 93, yaw: -0.9, fov: 70}]}, fret: {stand: [{x: 120, z: 124, yaw: 2.3, y: 1, fov: 80}]}, route: {stand: [{x: 60, z: 132, yaw: 2.85, fov: 80}]}, signaux: {stand: [{x: 90, z: 132, yaw: Math.PI, fov: 75, pitch: 0.15}]},
+    helicopteres: {stand: [{x: 62, z: 164, yaw: Math.PI, fov: 75}]}, avions: {stand: [{x: 150, z: 186, yaw: 2.75, fov: 80, pitch: 0.1}]}, vol: {stand: [{x: 200, z: 214, yaw: 2.9, fov: 70, pitch: 0.7}]}, 'dessus-flotte': {look: [70, 130, 34]}, 'dessus-mer': {look: [110, 40, 46]}
+  } : {
     rue: {stand: [{x: 27, z: 43, yaw: 2.05}]}, voitures: {stand: [{x: 22, z: 39.4, yaw: 2.6, fov: 60}]}, trottoir: {stand: [{x: 40, z: 45, yaw: 2.4}]}, marche: {stand: [{x: 86, z: 44, yaw: -0.6, fov: 60}]}, circulation: {stand: [{x: 58, z: 46, yaw: 2.5, fov: 60}]}, parc: {stand: [{x: 30, z: 31, yaw: 2.7}]},
     camp: {stand: [{x: 20, z: 83, yaw: 2.9}]}, campagne: {stand: [{x: 30, z: 91, yaw: 2.9}]}, chantier: {stand: [{x: 26, z: 120, yaw: 2.6}]}, piece: {stand: [{x: 24, z: 138, yaw: 2.7}]}, salle: {stand: [{x: 26, z: 146, yaw: 2.8}]},
     'chateau-eau': {stand: [{x: 26, z: 214, yaw: 2.7, pitch: 0.4}]}, structures: {stand: [{x: 80, z: 226, yaw: 2.9, pitch: 0.2, fov: 80}]}, grue: {stand: [{x: 180, z: 226, yaw: 2.8, pitch: 0.35, fov: 80}]}, ville: {stand: [{x: 60, z: 236, yaw: Math.PI, fov: 75, pitch: 0.12}]}, facades: {stand: [{x: 26, z: 233, yaw: Math.PI, fov: 60, pitch: 0.12}]}, pres: {stand: [{x: 48, z: 230, yaw: 2.6, fov: 60, pitch: 0.05}]}, tours: {stand: [{x: 112, z: 246, yaw: Math.PI, fov: 80, pitch: 0.35}]}, 'dessus-ville': {look: [50, 228, 16]}, dessus: {look: [40, 40, 11]}, 'dessus-camp': {look: [30, 82, 10]}};
