@@ -7,6 +7,7 @@ import {Forge, gearMaterial, type Joint} from './yautjaForge';
 import {coarser} from './sculpt';
 import {cover, gape, headOf, type Head} from './yautjaHead';
 import {castMask} from './yautjaMasks';
+import {regalia} from './yautjaRegalia';
 import {barsOf} from './yautjaLocks';
 import {Veil, yields} from './yautjaVeil';
 import {FIRST_HUNTER, HUNTERS, hunterLook, KIN, type HunterLook} from './yautjaRoster';
@@ -20,7 +21,7 @@ const gears = new Map<string, Map<Joint, T.BufferGeometry>>(), FLAP = {'flap-1':
 function gearOf(look: HunterLook) {
   const had = gears.get(look.id); if (had) return had;
   const {limb} = hide(look.build), f = new Forge({scout: limb.trunk, 'shoulder-1': limb['arm-1'], shoulder1: limb.arm1, 'elbow-1': limb['fore-1'], elbow1: limb.fore1, 'hip-1': limb['thigh-1'], hip1: limb.thigh1, 'knee-1': limb['shin-1'], knee1: limb.shin1, 'ankle-1': limb['foot-1'], ankle1: limb.foot1});
-  dress(f, look.suit); if (look.mask) castMask(f, look.mask);
+  dress(f, look.suit); if (look.suit.regalia) regalia[look.suit.regalia](f, look.suit); if (look.mask) castMask(f, look.mask);
   const made = f.build(); gears.set(look.id, made); return made;
 }
 const nails = new Map<string, T.BufferGeometry>(), nailsOf = (s: number, where: 'open' | 'grip' | 'foot') => nails.get(where + s) ?? nails.set(where + s, mergeGeometries(claws(s, where))!).get(where + s)!;
