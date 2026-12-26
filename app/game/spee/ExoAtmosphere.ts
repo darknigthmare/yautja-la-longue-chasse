@@ -78,6 +78,8 @@ export type SkyFrame={
   sun:T.Vector3;tint:number;weather:ExoWeather;bearing:number;time:number;dt:number;
   /** 1 on the ground, 0 once the world is seen from space. */
   coverage:number;lens?:Lens;
+  /** Near worlds: direction and sine of the apparent radius. */
+  discs?:readonly T.Vector4[];
   /** How much hotter than its animals the soil is, 0 to 1. */
   warmth?:number;tier:SkyTier;
 };
@@ -103,7 +105,7 @@ export class ExoAtmosphere{
   private readonly own={
     march:{value:26},lightSteps:{value:3},keyLight:{value:new T.Color()},above:{value:new T.Color()},below:{value:new T.Color()},
     clouds:{value:null as T.Texture|null},pixel:{value:new T.Vector2()},frame:{value:0},flash:{value:0},
-    coverage:{value:1},exoZenith:{value:new T.Vector3()},exoRim:{value:new T.Vector3()},night:{value:new T.Color(0x02040b)},hasClouds:{value:0},
+    coverage:{value:1},exoDiscs:{value:[0,1,2,3].map(()=>new T.Vector4(0,1,0,0))},exoZenith:{value:new T.Vector3()},exoRim:{value:new T.Vector3()},night:{value:new T.Color(0x02040b)},hasClouds:{value:0},
   };
   private readonly scene=new T.Scene();
   private readonly quad=quad();
@@ -200,7 +202,7 @@ export class ExoAtmosphere{
     this.skyPass=pass(`
       varying vec3 sky;varying vec2 at;
       ${AIR_GLSL}${CLOUD_GLSL}${composite}
-      uniform vec3 keyLight,above,below,night;uniform vec3 exoZenith,exoRim;uniform float coverage,exoCold,flash;
+      uniform vec3 keyLight,above,below,night;uniform vec3 exoZenith,exoRim;uniform float coverage,exoCold,flash;uniform vec4 exoDiscs[4];
       void main(){
         vec3 d=normalize(sky);
         float day=smoothstep(-.2,.14,exoSun.y);
@@ -228,10 +230,19 @@ export class ExoAtmosphere{
         float veil=coverage*max(max(smoothstep(0.,.45,day),1.-c.a),.86*exp(-max(0.,d.y)*7.));
         vec3 frozen=mix(exoZenith,exoRim,exp(-max(0.,d.y)*3.2));
         color=mix(color,frozen,exoCold);veil=mix(veil,coverage,exoCold);
-        gl_FragColor=vec4(color,veil);
+        gl_FragColor=vec4(color,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-      }`,'1.',{depthTest:false,transparent:true});
+        // A near world shows by day too, paler towards the horizon and behind the clouds. Stars stay drowned.
+        float through=0.;
+        for(int i=0;i<4;i++){
+          vec4 o=exoDiscs[i];
+          float off=length(cross(d,o.xyz)),edge=fwidth(off)+1e-5;
+          if(o.w>0.&&dot(d,o.xyz)>0.)through=max(through,1.-smoothstep(o.w-edge,o.w+edge,off));
+        }
+        through*=.66*c.a*(1.-.6*exp(-max(0.,d.y)*7.))*(1.-exoCold);
+        gl_FragColor=vec4(gl_FragColor.rgb*veil*(1.-.7*through),veil*(1.-through));
+      }`,'1.',{depthTest:false,transparent:true,premultipliedAlpha:true});
     this.veilPass=pass(`
       varying vec3 sky;varying vec2 at;
       ${composite}
@@ -275,7 +286,7 @@ export class ExoAtmosphere{
     this.horizon.setRGB(...low);
     u.exoGrey.value.fromArray(low);
     o.above.value.setRGB(...lift(zenith,1,.12));o.below.value.setRGB(...lift(bounce,.9,.04));
-    o.flash.value=w.flash;o.coverage.value=f.coverage;u.exoCold.value=f.lens?1:0;
+    o.flash.value=w.flash;o.coverage.value=f.coverage;f.discs?.forEach((v,i)=>o.exoDiscs.value[i].copy(v));u.exoCold.value=f.lens?1:0;
     const {east,north,up}=f.world.axes,wind=w.wind*f.dt,P=CLOUD_PERIOD;
     if(!this.started){this.started=true;this.drift.setScalar((f.time*3.1)%P);}
     const s=Math.sin(f.bearing)*wind*1.8,c=Math.cos(f.bearing)*wind*1.8;

@@ -57,6 +57,8 @@ export function ReservePanel({r, hold}: {r: ReserveReadout; hold: (down: boolean
       {r.goal && <p>{arrow(r.goal.turn)} {r.goal.label} · {metres(r.goal.distance)}</p>}
       {r.faults > 0 && <p data-hot>{many(r.faults, 'faute')} devant le clan</p>}
     </div>
+    {r.kin && !r.take && <div className={hunt.centre+' '+css.take}><button className={hunt.take} data-reserve-kin aria-label="Maintenir pour trancher les liens du captif"
+      onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); hold(true); }} onPointerUp={() => hold(false)} onPointerCancel={() => hold(false)} onLostPointerCapture={() => hold(false)} style={fill(r.kin.progress)}><kbd>E</kbd>Maintenir · Trancher les liens</button></div>}
     {r.take && <div className={hunt.centre+' '+css.take}><button className={hunt.take} data-reserve-take aria-label={'Maintenir pour capturer ' + r.take.name}
       onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); hold(true); }} onPointerUp={() => hold(false)} onPointerCancel={() => hold(false)} onLostPointerCapture={() => hold(false)} style={fill(r.take.progress)}><kbd>E</kbd>Maintenir · Capturer · {r.take.left} s</button></div>}
   </>;

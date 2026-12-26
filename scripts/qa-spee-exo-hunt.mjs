@@ -240,7 +240,7 @@ const skies={
 };
 // The clan ship aft of the hangar: the gate and the trophy room, then the bridge and its table, then the great hall.
 /** The hall, its council, then the open country itself: stand at a few places, meet the prey, take one, come back. */
-async function reserveHunt(id,name,views){
+async function reserveHunt(id,name,views,then){
   const g=await open('reserve-'+id),{page,key,pause}=g;page.setDefaultTimeout(90000);
   const wait=s=>page.locator(s).first().waitFor({state:'attached'});
   await page.evaluate(s=>window.speeAboard(s),{x:-19.4,z:129.8,yaw:2.52});await page.evaluate(()=>window.speeMount());
@@ -250,7 +250,8 @@ async function reserveHunt(id,name,views){
   await page.locator(`[data-reserve-world="${id}"]`).click();await page.locator('[data-reserve-prey="marek-toll"]').click();await page.locator('[data-reserve-prey="ilya-rhen"]').click();
   await page.getByLabel('Avance laissée').selectOption('0');await g.shot('219-conseil-'+id);
   await page.getByRole('button',{name:'Descendre sur '+name}).click();await wait('[data-prey="sere-voss"]');await pause(3000);await g.shot(views[0][0].slice(0,3)+'-arrivee-'+id);
-  for(const [label,at,look] of views){await page.evaluate(([a,l])=>window.speeReserve.stand(a[0],a[1],l),[at,look]);await pause(2600);await g.shot(label);}
+  for(const [label,at,look,pitch=0] of views){await page.evaluate(([a,l,p])=>window.speeReserve.stand(a[0],a[1],l,p),[at,look,pitch]);await pause(2600);await g.shot(label);}
+  await then?.(g);
   // Meet each of them face to face, then take the first one alive.
   const [n]=views[0][0].split('-'),near=async(who,far,side=0)=>page.evaluate(([i,d,side])=>window.speeReserve.meet(i,d,side),[who,far,side]);
   await near(1,15.6);await wait('[data-prey="marek-toll"][data-mode="aim"]');await pause(500);await g.shot(n+'b-en-joue-'+id);
@@ -286,7 +287,7 @@ async function arenaNight(){
   await wait('[data-arena="won"][role="dialog"]');await pause(800);await g.shot('260-victoire');
   const log=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.arena')));assert.equal(log.won,1);assert.equal(await honour(),before);
   await page.getByRole('button',{name:'Revenir au conseil'}).click();await wait('[data-event="rang-1-relais"]:enabled');await page.getByRole('button',{name:'Rester sur le sable'}).first().click();
-  await stand([-5,12],[4,-14]);await g.shot('261-cercle-et-cube');await stand([0,6],[0,-28]);await g.shot('262-tribune');await stand([-62,64],[0,0]);await g.shot('263-lune');await stand([9,103],[0,91]);await g.shot('264-entrainement');await stand([3,95],[0,91]);await wait('[data-arena-hears]');
+  await stand([-5,12],[4,-14]);await g.shot('261-cercle-et-cube');await stand([0,6],[0,-28]);await g.shot('262-tribune');await page.evaluate(()=>window.speeReserve.face(-62,64,'reserve-lune'));await pause(1800);await g.shot('263-lune');await stand([9,103],[0,91]);await g.shot('264-entrainement');await stand([3,95],[0,91]);await wait('[data-arena-hears]');
   await key('e');await wait('[data-arena="council"]');await page.locator('[data-arena-leave]').click();await wait('[data-spee="hangar"]');await pause(900);await g.shot('265-retour');await g.context.close();
 }
 async function clanRooms(names){
@@ -868,6 +869,12 @@ const scenes={
   async reserve(){await reserveHunt('vharuun','Vharuun',[['220-racines',[-392,112],[-250,20]],['221-cercle',[380,300],[448,318]],['222-balise',[580,-150],[612,-178]],['223-gue',[60,150],[110,60]]]);},
   async reserveavar(){await reserveHunt('avar-kesh','Avar’Kesh',[['225-couronnes',[-172,-228],[-60,-160]],['226-charnier',[190,215],[240,250]],['227-balise-avar',[525,-10],[560,-28]]]);},
   async reservekhar(){await reserveHunt('khar-duun','Khar-Duun',[['228-monolithe',[-110,250],[-30,150]],['229-carriere',[420,-140],[480,-200]],['230-balise-khar',[570,410],[604,432]]]);},
+  async reserveoth(){await reserveHunt('oth-varr','Oth-Varr',[['440-clairiere-des-cages',[-300,30],[-292,14]],['441-cage-pendue',[-268,4],[-277,-7]],['442-crete-des-mondes',[-70,-306],[-30,-420],.62],['443-camp-et-captif',[312,216],[304,236]],['444-foreuse',[446,-132],[478,-190]],['445-sous-la-foreuse',[458,-190],[500,-189]],['446-balise-oth',[640,96],[668,60]]],async({page,shot,pause})=>{
+    for(const [n,id] of [['a','voute'],['b','rayee'],['c','brisee']]){assert.ok((await page.evaluate(v=>window.speeReserve.face(-70,-306,v),'reserve-'+id))[1]>8,id);await pause(1500);await shot(`442${n}-${id}`);}
+    // Before the post: hold the key, the bonds fall and every prey still free is shown.
+    await page.evaluate(()=>window.speeReserve.stand(308.4,229.6,[306,232]));await page.locator('[data-reserve-kin]').waitFor();await pause(500);await shot('447-captif-au-poteau');
+    await page.keyboard.down('e');await page.locator('[data-reserve-kin]').waitFor({state:'detached'});await page.keyboard.up('e');await pause(2600);
+    assert.equal(await page.locator('[data-prey][data-known]').count(),3);await shot('448-captif-libre');});},
   async reserveiskhel(){await reserveHunt('iskhel','Iskhel',[['231-lac',[50,215],[90,120]],['232-forage',[570,85],[620,60]],['233-balise-iskhel',[380,-450],[410,-474]]]);},
   async siege(){
     const g=await open('siege'),{page,key,pause}=g;page.setDefaultTimeout(60000);

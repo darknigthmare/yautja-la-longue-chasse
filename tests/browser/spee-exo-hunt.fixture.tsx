@@ -55,7 +55,12 @@ ExoReserveSession.prototype.step=function(log,...rest){Object.assign(window,{spe
   /** Face them from this far, wherever the ground lets both see. */
   meet:(i:number,far:number,side:number)=>{const h=this.hunt!,k=countryOf(log.exo!.body)!,p=h.prey[i],r=(window as unknown as {speeReserve:{stand:(x:number,z:number,look:[number,number])=>void}}).speeReserve;
     for(let n=0;n<24;n++){const a=n*Math.PI/12,x=p.x+Math.sin(a)*far,z=p.z-Math.cos(a)*far;if(n<23&&(!sees(k,p,{x,z})||k.top(x,z)>.2||Math.abs(k.floor(x,z)-k.floor(p.x,p.z))>far*.16))continue;Object.assign(p,{heading:a,mode:'hold',leg:[],salvo:0,since:h.tick,until:h.tick+4000});r.stand(x,z,[p.x+Math.cos(a)*side,p.z+Math.sin(a)*side]);return;}},
-  stand:(x:number,z:number,look:[number,number])=>{const e=log.exo!,k=countryOf(e.body)!,p=k.point(x,z);Object.assign(e,p,{heading:Math.atan2(look[0]-x,z-look[1]),pitch:0});e.floor=makeTerrain(starSystem(RESERVE_ID)!.bodies.find(b=>b.id===e.body)!,undefined,RESERVE_ID).footing(p);}}});return reserveStep.call(this,log,...rest);};
+  stand:(x:number,z:number,look:[number,number],pitch=0)=>{const e=log.exo!,k=countryOf(e.body)!,p=k.point(x,z);Object.assign(e,p,{heading:Math.atan2(look[0]-x,z-look[1]),pitch});e.floor=makeTerrain(starSystem(RESERVE_ID)!.bodies.find(b=>b.id===e.body)!,undefined,RESERVE_ID).footing(p);},
+  /** Stand there and look straight at another world of the system, wherever it hangs at this hour. */
+  face:(x:number,z:number,id:string)=>{const e=log.exo!,t=log.interstellar!.time,sys=starSystem(RESERVE_ID)!,at=stellarPositions(sys,t),b=sys.bodies.find(v=>v.id===e.body)!,p=at.get(id)!,o=at.get(e.body)!;
+    const l=Math.hypot(p.x-o.x,p.y-o.y,p.z-o.z),v=rotateBody({x:(p.x-o.x)/l,y:(p.y-o.y)/l,z:(p.z-o.z)/l},b,t,true),f=surfaceFrame(countryOf(e.body)!.point(x,z)),on=(w:{x:number;y:number;z:number})=>v.x*w.x+v.y*w.y+v.z*w.z;
+    const az=Math.atan2(on(f.east),on(f.north)),el=Math.asin(on(f.up)),r=(window as unknown as {speeReserve:{stand:(x:number,z:number,look:[number,number],pitch:number)=>void}}).speeReserve;
+    r.stand(x,z,[x+Math.sin(az)*50,z-Math.cos(az)*50],el-.12);return [az,el].map(a=>Math.round(a*180/Math.PI));}}});return reserveStep.call(this,log,...rest);};
 const arenaStep=ExoArenaSession.prototype.step;
 ExoArenaSession.prototype.step=function(log,...rest){Object.assign(window,{speeArena:this,speeFoe:()=>flat(countryOf(log.exo!.body)!,this.bout!.foes[0].at)});return arenaStep.call(this,log,...rest);};
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};

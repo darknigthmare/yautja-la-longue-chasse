@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {COAT, Morph, RIG, bump, type V} from './exoMorph';
 import {arenaWork} from './arenaBodies';
+import {preserveWork} from './preserveBodies';
 import {bank, colour, fold, layered, mix, type Ground, type ReserveHues} from './exoStone';
 import {reserveRoll, workWidth, type ReserveWork} from './exoReserve';
 
@@ -87,6 +88,7 @@ export function reserveBody(w: ReserveWork, path: number[][], ground: Ground, h:
   const m = new Morph(detail), roll = reserveRoll(seed), r = w.r ?? 1, tall = w.h ?? 3, half = workWidth(w) / 2;
   const grey = barky('#4a4c49', '#8d8f86', h.live, h.biome === 'jungle' ? .4 : .15), rust = steel('#5b3a26', '#8a6a4a'), wood = barky('#3a2a1c', '#7b5c3b', '#43502c', .3);
   if (arenaWork(m, w, path, ground, h, roll, seed)) return m.done();
+  if (preserveWork(m, w, ground, h, seed)) return w.tilt ? m.done().rotateZ(w.tilt * Math.PI / 180) : m.done();
   switch (w.kind) {
     case 'wall': rootWall(m, w, path, ground, h, roll); break;
     case 'arch': {

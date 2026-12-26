@@ -349,7 +349,7 @@ export class ExoView{
       const tier=this.world.tier,weather=exoWeather(b,e,f.time);
       const own=identityOf(b),at3=mul(surfaceFrame(e).up,b.radius),land=palette(b,this.terrain.province(at3.x,at3.y,at3.z));
       const axes=chart?.axes??surfaceFrame(e),bearing=exoWind({system:f.systemId,body:b.id},missionJD(s));
-      air.update({world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:land[2],
+      air.update({discs:this.sky.discs,world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:land[2],
         weather,bearing,time:f.time,dt,coverage:1-seenFromAbove(h),lens,
         warmth:session?.thermal?groundWarmth(groundContrast(b.biome)):0,tier});
       air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit+(e.underground?0:19*weather.fury))/(3100+h*4.8);

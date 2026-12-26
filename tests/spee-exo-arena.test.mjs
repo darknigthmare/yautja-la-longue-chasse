@@ -32,7 +32,7 @@ function play(b, {parry = true, damage = 34, seconds = 400} = {}) {
 }
 
 test('la Fosse est un pays ouvert à part, sous une lune énorme, au soleil bas', () => {
-  assert.equal(api.RESERVES.length, 4); assert.ok(!api.STAR_SYSTEMS.some(s => s.id === api.RESERVE_ID));
+  assert.equal(api.RESERVES.length, 5); assert.ok(!api.STAR_SYSTEMS.some(s => s.id === api.RESERVE_ID));
   const log = api.arenaLog(site, jd); assert.ok(log && api.validSpace(log)); assert.equal(log.exo.body, ARENA.body); assert.ok(log.exo.onFoot);
   const s = api.starSystem(api.RESERVE_ID), at = api.stellarPositions(s, log.interstellar.time), b = at.get(ARENA.body), m = at.get(ARENA.moon.id), d = Math.hypot(m.x - b.x, m.y - b.y, m.z - b.z) - ARENA.radius;
   const wide = 2 * Math.asin(ARENA.moon.radius / d) * 180 / Math.PI; assert.ok(wide > 14 && wide < 26, 'lune de ' + wide.toFixed(1) + '°');
