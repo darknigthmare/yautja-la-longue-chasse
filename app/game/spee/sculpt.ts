@@ -157,6 +157,10 @@ export function coarser(g: T.BufferGeometry, cell: number) {
     const key = Math.floor(p.getX(i) / cell) + ',' + Math.floor(p.getY(i) / cell) + ',' + Math.floor(p.getZ(i) / cell) + ',' + side + ',' + (joint ? joint.getX(i) : 0) + ',' + (coat ? Math.round(coat.getY(i) * 5) : 0), at = first.get(key);
     if (at === undefined) first.set(key, i); one[i] = at ?? i;
   }
+  // Of all those in a cell, the one nearest to their middle stands for them: the first met would leave shards along a ridge.
+  const sum = new Map<number, number[]>(); for (let i = 0; i < p.count; i++) { const s = sum.get(one[i]) ?? sum.set(one[i], [0, 0, 0, 0]).get(one[i])!; s[0] += p.getX(i); s[1] += p.getY(i); s[2] += p.getZ(i); s[3]++; }
+  const best = new Map<number, [i: number, d: number]>(); for (let i = 0; i < p.count; i++) { const [x, y, z, k] = sum.get(one[i])!, d = (p.getX(i) - x / k) ** 2 + (p.getY(i) - y / k) ** 2 + (p.getZ(i) - z / k) ** 2, had = best.get(one[i]); if (!had || d < had[1]) best.set(one[i], [i, d]); }
+  for (let i = 0; i < p.count; i++) one[i] = best.get(one[i])![0];
   const count = g.index?.count ?? p.count, list: number[] = [];
   for (let i = 0; i < count; i += 3) { const [a, b, c] = [0, 1, 2].map(k => one[g.index ? g.index.getX(i + k) : i + k]); if (a !== b && b !== c && a !== c) list.push(a, b, c); }
   const out = new T.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a);

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {MATTER_GLSL, matterShade, matterTexture} from './matter.ts';
 
 /** What a part is made of. The number travels with each vertex. */
 export const matter = {steel: 0, bronze: 1, bone: 2, leather: 3, wood: 4, enamel: 5} as const;
@@ -65,7 +66,7 @@ export function softRod(r1: number, r0: number, long: number, sides: number, lim
 }
 
 const GRAIN = `
-varying vec3 vRub; varying float vMatter;
+varying vec3 vRub,vRubOut; varying float vMatter;
 float rubHash(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
 float rubNoise(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(mix(rubHash(i),rubHash(i+vec3(1,0,0)),f.x),mix(rubHash(i+vec3(0,1,0)),rubHash(i+vec3(1,1,0)),f.x),f.y),
@@ -101,8 +102,9 @@ export function forged<O extends T.Object3D>(root: O, depth: number): O {
     const rough = o.material.roughness;
     o.material.roughness = 1; o.material.metalness = 1;
     o.material.onBeforeCompile = shader => {
-      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float matter; varying vec3 vRub; varying float vMatter;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRub=position; vMatter=matter;');
-      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>' + GRAIN)
+      shader.uniforms.mMap = {value: matterTexture()};
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float matter; varying vec3 vRub,vRubOut; varying float vMatter;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRub=position; vRubOut=normal; vMatter=matter;');
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>' + MATTER_GLSL + GRAIN)
         .replace('#include <color_fragment>', `#include <color_fragment>
           int kind=int(vMatter+.5);
           float foot=length(fwidth(vRub)),near=1.-smoothstep(.0012,.006,foot),fair=1.-smoothstep(.006,.03,foot);
@@ -112,6 +114,9 @@ export function forged<O extends T.Object3D>(root: O, depth: number): O {
           float bend=(dot(turnX,stepX)+dot(turnY,stepY))/max(1e-9,dot(stepX,stepX)+dot(stepY,stepY));
           float ridge=smoothstep(45.,260.,bend)*(.45+.55*grit.y),hollow=smoothstep(30.,200.,-bend);
           float age=${depth.toFixed(2)},stain=mix(.5,grit.y,fair);
+          // The worked surface: hammer marks and nicks on metal, pores on bone, creases on leather, fibres on wood.
+          float lay=kind==3?3.:kind==2?4.:kind==4?5.:2.; vec4 worked=mLook(vRub,normalize(vRubOut),lay,kind==3?7.:kind==2?5.5:kind==4?4.:3.4,kind==5?.16:kind<2?.42:.6);
+          float cave=mix(1.,smoothstep(.32,.74,worked.z),kind==5?.4:.8),worn=worked.w-.5; diffuseColor.rgb*=.5+.58*cave;
           diffuseColor.rgb*=mix(1.,.55+.9*stain,age)*(1.-.45*hollow*age);
           if(kind==0){ diffuseColor.rgb*=.93+.14*mix(.5,grit.z,near); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.66,.69),ridge*.55); diffuseColor.rgb*=mix(vec3(1.),vec3(.78,.62,.5),smoothstep(.62,.86,stain)*age*.5); }
           else if(kind==1){ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.09,.17,.13),smoothstep(.56,.8,1.-stain)*age*.55); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.44,.25),ridge*.5); }
@@ -120,11 +125,11 @@ export function forged<O extends T.Object3D>(root: O, depth: number): O {
           else if(kind==4){ diffuseColor.rgb*=mix(1.,.55+.85*grit.z,.8*fair); diffuseColor.rgb*=1.+.45*ridge; }
           else { diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.3,.31,.32),smoothstep(.55,.95,ridge+age*.25*smoothstep(.7,.9,grit.y))*.7); }`)
         .replace('#include <roughnessmap_fragment>', `float roughnessFactor=kind==0?${(rough * .82).toFixed(3)}+.2*stain-.1*ridge:kind==1?${(rough + .06).toFixed(3)}+.24*(1.-stain)-.12*ridge:kind==2?.6+.2*grit.z:kind==3?.74+.14*(1.-grit.z):kind==4?.56+.22*(1.-grit.z):.32+.2*stain;
-          roughnessFactor=clamp(roughnessFactor,.14,1.);`)
+          roughnessFactor=clamp(roughnessFactor+worn*.6+.14*(1.-cave),.12,1.);`)
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=kind==0?.78:kind==1?.72-.35*smoothstep(.56,.8,1.-stain):kind==5?.12:0.;')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           { vec3 acrossX=cross(stepY,normal),acrossY=cross(normal,stepX); float det=dot(stepX,acrossX)*faceDirection;
-            float hx=grain(vRub+dFdx(vRub),kind,near).x-grit.x,hy=grain(vRub+dFdy(vRub),kind,near).x-grit.x; vec3 lean=sign(det)*(hx*acrossX+hy*acrossY)*fair;
+            float hx=grain(vRub+dFdx(vRub),kind,near).x-grit.x,hy=grain(vRub+dFdy(vRub),kind,near).x-grit.x; hx=hx*fair+dot(mSlope,dFdx(vRub));hy=hy*fair+dot(mSlope,dFdy(vRub)); vec3 lean=sign(det)*(hx*acrossX+hy*acrossY);
             normal=normalize(abs(det)*normal-lean); }`)
         // The metal mirrors the sky above and the ground below, taken from the light that fills the scene.
         .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
@@ -133,7 +138,8 @@ export function forged<O extends T.Object3D>(root: O, depth: number): O {
             vec3 sky=mix(hemisphereLights[0].groundColor*.8,hemisphereLights[0].skyColor*mix(1.25,.8,smoothstep(.1,.9,up)),smoothstep(-blur,blur,up));
             sky*=1.+.55*exp(-up*up/(blur*blur*.5));
             reflectedLight.indirectSpecular+=sky*.42*EnvironmentBRDF(normal,geometryViewDir,material.specularColorBlended,material.specularF90,roughnessFactor)*(1.-.5*hollow); }
-          #endif`);
+          #endif`)
+        .replace('#include <aomap_fragment>', matterShade('mix(1.,cave,.7)'));
     };
     o.material.customProgramCacheKey = () => 'forged-' + depth + '-' + rough;
   });
