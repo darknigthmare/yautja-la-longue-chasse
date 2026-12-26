@@ -1,0 +1,16 @@
+SPEE 20 · Trois départs rapides
+
+Ces missions de démonstration utilisent le profil local du jeu autonome. Elles sont facultatives. Si tu veux faire le trajet depuis le hangar, lance simplement SPEE.html.
+
+Pour essayer un départ, extrais les fichiers, ouvre la pause avec Échap et choisis Sauvegardes SPEE, puis Importer un fichier. Sélectionne un seul fichier JSON. Choisis Créer et charger la copie. La mission en cours est conservée et la copie devient la mission active. Le registre local reste partagé. Les exemples ne remplacent ni l’inventaire du profil ni les avaries.
+
+01-Babord.json
+Tu te trouves à 46 m de la trappe, semelles verrouillées, face au harnais. Laisse la combinaison immobile et presse E une fois. Le secouriste commence le retour après trois secondes. Continue jusqu’à la prise du canon à 92 m, puis au propulseur à 152 m, ou choisis R pour rentrer. Il reste environ 138 secondes d’air au chargement.
+
+02-Tribord.json
+Tu arrives au harnais de l’autre aile à 63 m, avec environ 134 secondes d’air. Après le secours, B libère les semelles. Espace monte, C descend, H stabilise. Reviens à moins de 50 cm du rail et verrouille avec B avant d’intervenir.
+
+03-Faucon.json
+Tu es à pied sur une exoplanète après une descente. Ouvre le bracelet avec 7 et lance le faucon en choisissant 6 sur la page Machines. Rouvre avec 7 et appuie deux fois sur Tab. La troisième page donne les commandes 8 pour reconnaître, 9 pour escorter et 0 pour surveiller. Le temps continue pendant que le bracelet est ouvert.
+
+Les deux exercices sur la coque commencent après préparation du sas avec un renfort. Ils sont indépendants. Pour enchaîner les deux secours dans une même mission, rappelle le chariot, puis choisis l’autre voie à la trappe au lieu de charger le second exemple.

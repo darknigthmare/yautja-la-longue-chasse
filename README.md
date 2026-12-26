@@ -16,6 +16,18 @@ Le navigateur associe la partie à une adresse et à un profil. Avant de changer
 
 Le jeu fonctionne hors connexion. Les fonds et les textures planétaires embarqués sont lus à la demande. Avec une connexion active, le zoom et l’approche terrestre activent par défaut les images Sentinel-2 cloudless 2016 d’EOX et la voirie OpenStreetMap via OpenFreeMap. Ces services reçoivent les numéros des tuiles consultées et l’adresse réseau. Les deux préférences sont indépendantes. Pour une session entièrement locale, coupe le réseau avant le lancement ou désactive ces sources avant de choisir un lieu.
 
+## Essayer une mission
+
+Le dossier [Departs](Departs) contient trois sauvegardes de démonstration pour le profil local. Ouvre la pause, choisis **Importer un fichier**, sélectionne un des fichiers JSON et clique sur **Créer et charger la copie**. La partie d’origine reste disponible.
+
+| Fichier | Point de départ | Premier geste |
+| --- | --- | --- |
+| 01-Babord.json | Harnais à 46 m | Presse E et reste immobile trois secondes |
+| 02-Tribord.json | Harnais à 63 m | Presse E puis rejoins le canon à 92 m |
+| 03-Faucon.json | Chasse à pied sur une exoplanète | Presse 7 puis 6 sur la page Machines |
+
+Les secours commencent après préparation du sas avec un renfort. Ils sont indépendants. Voir [les commandes des trois exercices](Departs/Lire-avant-de-jouer.txt).
+
 ## Secours en vol
 
 1. Dans le hangar, prends le vaisseau-mère et passe sur la passerelle à pied en vol libre. Confie les réserves à l’intendance dans les quartiers. Vérifie la gravité aux machines.

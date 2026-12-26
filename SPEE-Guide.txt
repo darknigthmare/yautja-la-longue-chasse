@@ -7,6 +7,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 La sauvegarde dépend de l’adresse du jeu et du profil du navigateur. Avant de changer de dossier ou de navigateur, exporte ta partie depuis la pause. Pour retrouver une expédition précédente, importe le fichier JSON. Les parties locales v1 à v5 sont acceptées après vérification. Les importations se font dans des copies au format v6. Les quartiers ajoutés par + OSM doivent être réinstallés avant de reprendre une mission qui en dépend.
 
+EXERCICES FACULTATIFS
+
+Le dossier Departs contient trois missions de démonstration. Dans la pause, importe un fichier JSON du dossier et choisis Créer et charger la copie. Le premier te place au harnais de bâbord, le deuxième au harnais de tribord, le troisième à pied sur une exoplanète. Lis Departs/Lire-avant-de-jouer.txt pour les commandes.
+
 Chapitre 20 · Horizons
 
 1. En vol libre du vaisseau-mère, prends la relève à pied. Prépare un renfort et le masque, décompresse le sas, pose le joint dans le caisson et sors sur la coque. G mène à bâbord et F à tribord. Avance avec Z ou W.
