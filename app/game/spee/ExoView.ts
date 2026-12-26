@@ -353,6 +353,7 @@ export class ExoView{
     }
     const clear=renderer.autoClear,reset=renderer.info.autoReset;
     renderer.info.autoReset=false;renderer.info.reset();
+    const framed=this.world.finish.begin(renderer,this.world.tier);
     try{
       this.sky.render(renderer,c,{...f,...surfaceOrbit(e,b,f.time)});
       const session=foot?hunt?.session:undefined,vision=session?.vision??'bare',lens=lensOf(vision),masked=!!lens,{air}=this;
@@ -504,7 +505,10 @@ export class ExoView{
       renderer.render(this.scene,c);
       if(!at)air.veil(renderer,c);
       if(heat>.01&&!masked)this.fire.render(renderer,c,this.way.set(0,Math.sign(rise),0).transformDirection(c.matrixWorldInverse),heat,f.time,this.world.still.matches);
+      if(framed)this.world.finish.end(renderer,{camera:c,tier,time:f.time,lens:masked,key:air.key,beam:e.underground||at?0:.2*(1-T.MathUtils.smoothstep(h,120,900))*(1-.8*weather.cover*weather.cover),
+        mist:air.uniforms.exoMist.value+.5*weather.fury,exposure:renderer.toneMappingExposure,floor:pos.y});
     }finally{
+      this.world.finish.drop(renderer);
       renderer.toneMapping=T.NoToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.enabled=false;
       renderer.autoClear=clear;
       renderer.info.autoReset=reset;

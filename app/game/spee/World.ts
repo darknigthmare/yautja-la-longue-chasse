@@ -1,3 +1,4 @@
+import {Finish,kindle} from './Finish';
 import * as T from 'three';
 import { Orbit } from './Orbit';
 import { RemoteTerrain, NEAR_SURFACE, FAR_SURFACE } from './RemoteTerrain';
@@ -46,6 +47,8 @@ export class World {
   private backgroundCamera=new T.PerspectiveCamera();
   private camera=new T.PerspectiveCamera(64,1,.04,1400);
   private scene=new T.Scene();
+  /** Last passes of the picture, shared by every view: one buffer for all. */
+  readonly finish=new Finish();private kindled=0;
   private hunter?:T.Group;
   /** The hunter that the player has chosen, for every view. */
   hunterId?:string;
@@ -576,6 +579,8 @@ export class World {
     if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix();}
     if(hangar||high){
       const target=sitePosition(site,{...s.ship,y:0});
+      if(hangar&&this.kindled--<=0){this.kindled=40;kindle(this.scene);}
+      const framed=hangar&&this.finish.begin(this.renderer,this.tier);
       if(hangar){
         // The bay faces along the actual insertion track. Convert the deck
         // camera's local bearing into the same east/up/south basis as flight.
@@ -602,7 +607,8 @@ export class World {
         this.renderer.autoClear=false;
         this.renderer.clearDepth();this.scene.background=null;
         this.renderer.render(this.scene,cam);
-      }finally{this.renderer.autoClear=clear;this.scene.background=bg;}
+        if(framed)this.finish.end(this.renderer,{camera:cam,tier:this.tier,time:s.time,lens:false});
+      }finally{this.finish.drop(this.renderer);this.renderer.autoClear=clear;this.scene.background=bg;}
       return;
     }
     const transition=['descent','ascent','fall','release'].includes(s.phase);
@@ -636,7 +642,7 @@ export class World {
     });
     this.scene.clear();
     releaseVerdant();
-    this.renderer.dispose();
+    this.finish.dispose();this.renderer.dispose();
     this.renderer.forceContextLoss();
   }
 }

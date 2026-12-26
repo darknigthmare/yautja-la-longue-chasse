@@ -93,8 +93,13 @@ export const SOIL_COLOR=`
     float thread=pow(1.-abs(2.*quick-1.),5.)*(.45+.9*slow);
     float lip=smoothstep(.62,.95,bank)*(.5+.5*fine);
     vec3 body=mix(streamDeep*.34,streamDeep,.25+.75*slow*(1.-.5*bank));
+    // Where the bed is shallow the ripples gather the sun into a net of light.
+    vec2 netAt=vec2(dot(rock,exoBasis[0]),dot(rock,exoBasis[2]))*1.7;float netFar=smoothstep(.25,.9,pixelSize*1.7);
+    float netA=abs(2.*exoSmooth(grainMap,vec3(netAt+slow*1.3,exoClock*.55))-1.),netB=abs(2.*exoSmooth(grainMap,vec3(netAt.yx*1.31+7.+slow,exoClock*.42+9.))-1.);
+    float caustic=pow(1.-min(1.,netA+netB),4.)*(1.-netFar)*smoothstep(.12,.55,bank)*(1.-smoothstep(.8,.98,bank));
+    body*=1.+1.6*caustic;
     streamShine=water*(streamDeep*(.22+.3*slow)+streamLit*(thread*1.1+lip*.75));
-    c=mix(c,body*.5+streamLit*.1*thread,water);
+    c=mix(c,body*.2+streamLit*.05*thread+(streamDeep*.7+vec3(.05))*caustic,water);
     soilHeight=mix(soilHeight,.05*quick+.04*slow,water);soilWet=max(soilWet,water*.85);
   }
   diffuseColor.rgb=c;
@@ -111,6 +116,7 @@ export const SOIL_NORMAL=`
 `;
 /** Wet ground mirrors the sky at grazing angles and the key light in the puddles. */
 export const SOIL_SHEEN=`
+  finishSoak=soilWet;
   if(soilWet>.01){
     vec3 toEye=normalize(vViewPosition),still=normalize(mix(normal,soilUp,.8));
     float grazing=.03+.97*pow(1.-max(0.,dot(still,toEye)),5.);
@@ -118,5 +124,6 @@ export const SOIL_SHEEN=`
     vec3 glint=directionalLights[0].color*pow(max(0.,dot(reflect(-toEye,still),directionalLights[0].direction)),240.)*exoSunShade;
     outgoingLight+=soilWet*(grazing*mix(exoSky(normalize(vec3(mirror.x,abs(mirror.y),mirror.z))),exoGrey,.8*exoCover)+glint*.5);
   }
-  outgoingLight+=streamShine*streamGlow;
+  // By day the sun drowns most of what the water gives off.
+  outgoingLight+=streamShine*streamGlow/(1.+1.4*dot(directionalLights[0].color*exoSunShade+exoGrey,vec3(.33)));
 `;
