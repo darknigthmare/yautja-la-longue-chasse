@@ -27,5 +27,12 @@
     "contrebandier": ["arme", "homme-veste"], "charognard": ["arme", "homme-veste"], "braconnier": ["arme"], "chasseur": ["randonneur"], "garde-forestier": ["arme"]
   },
   "weapon": "assaut",
-  "weapons": {"policier": "pistolet", "gardien-prison": "pompe", "douanier": "pistolet", "vigile": "pistolet", "garde-prive": "mitraillette", "militaire": "carabine", "swat": "carabine", "argos": "carabine", "gangster-docks": "mitraillette", "gangster-hauteurs": "pistolet", "cartel": "assaut", "contrebandier": "pompe", "charognard": "pompe", "braconnier": "chasse", "chasseur": "chasse", "garde-forestier": "chasse"}
+  "weapons": {"policier": "pistolet", "gardien-prison": "pompe", "douanier": "pistolet", "vigile": "pistolet", "garde-prive": "mitraillette", "militaire": "carabine", "swat": "carabine", "argos": "carabine", "gangster-docks": "mitraillette", "gangster-hauteurs": "pistolet", "cartel": "assaut", "contrebandier": "pompe", "charognard": "pompe", "braconnier": "chasse", "chasseur": "chasse", "garde-forestier": "chasse"},
+  "preysModel": "armes-proies",
+  "preys": {
+    "sere-voss": {"body": "proie-eclaireuse", "weapon": "court", "skin": "#a87455", "coat": "#4d2f1e", "legs": "#46301f", "hair": "#2a1c14"},
+    "oren-kest": {"body": "proie-mercenaire", "weapon": "court", "skin": "#a06e50", "coat": "#4d2f1e", "legs": "#46301f", "hair": "#24170f"},
+    "marek-toll": {"body": "proie-milicien", "weapon": "lourd", "skin": "#a9765a", "coat": "#4b4c44", "legs": "#50514b", "hair": "#3a3029"},
+    "ilya-rhen": {"body": "proie-tireuse", "weapon": "precision", "skin": "#99694b", "coat": "#786a4c", "legs": "#6b5e46", "hair": "#2a1c12"}
+  }
 }

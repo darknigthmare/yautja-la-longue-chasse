@@ -68,3 +68,13 @@ test("without a pose of the rules, the pace is read from the ground covered; a j
   for (let i = 1; i < 40; i++) pose = humanMotionV1(motion, {x: i * 0.2, z: 0}, 0.05); assert.ok(pose.swing > 0.5 && pose.stride > 1);
   const still = {x: 0, z: 0, speed: 0}; assert.equal(humanMotionV1(still, {x: 90, z: 0}, 0.05).swing, 0); assert.equal(humanMotionV1({}, {x: 0, z: 0, downed: true}, 0.05).fall, 1);
 });
+
+test("each human prey of the reserve has a body, a weapon with its grips and a full skeleton", () => {
+  const roster = JSON.parse(readFileSync(new URL("app/game/spee/data/exoPrey.json", root))), text = JSON.stringify(roster), guns = glb(data.preysModel).nodes.map(n => n.name);
+  for (const [id, who] of Object.entries(data.preys)) {
+    assert.ok(text.includes(`"${id}"`), id + " is no prey");
+    const names = glb(who.body).nodes.map(n => n.name);
+    for (const part of ["pelvis", "neck", "head", ...["arm", "fore", "hand", "leg", "shin", "foot"].flatMap(n => [n + "L", n + "R"]), "corps", "corps_1", "corps_2"]) assert.ok(names.includes(part), `${who.body} ${part}`);
+    for (const part of ["", "-avant", "-bouche"]) assert.ok(guns.includes(who.weapon + part), who.weapon + part);
+  }
+});

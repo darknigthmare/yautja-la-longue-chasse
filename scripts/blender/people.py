@@ -181,7 +181,11 @@ def paint(o, p, waist, density):
             for t in (big, fine): link.new(source, t.inputs['Vector'])
             if p.get('weave'): w = n.new('ShaderNodeTexWave'); w.inputs['Scale'].default_value = g; w.bands_direction = 'Z'; link.new(at.outputs['Object'], w.inputs['Vector']); fine = w
             add = n.new('ShaderNodeMath'); add.operation = 'MULTIPLY_ADD'; link.new(big.outputs[0], add.inputs[0]); add.inputs[1].default_value = .75; link.new(fine.outputs[1 if p.get('weave') else 0], add.inputs[2]); shade = n.new('ShaderNodeMapRange'); link.new(add.outputs[0], shade.inputs[0]); shade.inputs[1].default_value = .4; shade.inputs[2].default_value = 1.35; shade.inputs[3].default_value = .72; shade.inputs[4].default_value = 1.28
-            mix.operation = 'SCALE'; mix.inputs[0].default_value = p['plain']; link.new(shade.outputs[0], mix.inputs['Scale']); last = mix.outputs[0]; mean = np.array(p['plain'], np.float32); bump.inputs['Strength'].default_value = p.get('bump', .2); bump.inputs['Distance'].default_value = .002; link.new(fine.outputs[0], bump.inputs['Height']); link.new(bump.outputs[0], bsdf.inputs['Normal'])
+            mix.operation = 'SCALE'; mix.inputs[0].default_value = p['plain']
+            if 'worn' in p:  # peinture écaillée : la seconde couleur perce par plaques nettes
+                chips, edge, two = n.new('ShaderNodeTexNoise'), n.new('ShaderNodeMapRange'), n.new('ShaderNodeMix'); chips.inputs['Scale'].default_value = 16; chips.inputs['Detail'].default_value = 7; chips.inputs['Roughness'].default_value = .62; at_ = .68 - .36 * p['wear']; edge.inputs[1].default_value = at_; edge.inputs[2].default_value = at_ + .012
+                two.data_type = 'RGBA'; link.new(at.outputs['Object'], chips.inputs['Vector']); link.new(chips.outputs[0], edge.inputs[0]); link.new(edge.outputs[0], two.inputs[0]); two.inputs[6].default_value = (*p['plain'], 1); two.inputs[7].default_value = (*p['worn'], 1); link.new(two.outputs[2], mix.inputs[0])
+            link.new(shade.outputs[0], mix.inputs['Scale']); last = mix.outputs[0]; mean = np.array(p['plain'], np.float32); bump.inputs['Strength'].default_value = p.get('bump', .2); bump.inputs['Distance'].default_value = .002; link.new(fine.outputs[0], bump.inputs['Height']); link.new(bump.outputs[0], bsdf.inputs['Normal'])
         for k in faces: mesh.polygons[k].material_index = i
         if r in TINTED:
             if r != 'skin':
@@ -301,7 +305,7 @@ def build(name, spec, size=1024, hair=512):
                 if n.type in ('UVMAP', 'NORMAL_MAP'): n.uv_map = 'source'
     whole = join([o for o, _ in solid], 'corps'); whole.data.uv_layers.active = whole.data.uv_layers['atlas']
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(rotate=True, scale=True, margin=.004, merge_overlap=False); bpy.ops.object.mode_set(mode='OBJECT')
-    b = bake(whole, size, 24); orm = b['matiere'].copy(); orm[:, :, 0] = np.clip(np.maximum(b['ao'][:, :, 0] ** .9 * b['creux'][:, :, 0], b['oeil'][:, :, 0] * .85), 0, 1)
+    b = bake(whole, spec.get('size', size), 24); orm = b['matiere'].copy(); orm[:, :, 0] = np.clip(np.maximum(b['ao'][:, :, 0] ** .9 * b['creux'][:, :, 0], b['oeil'][:, :, 0] * .85), 0, 1)
     lum = b['couleur'].mean(2); orm[:, :, 1] = np.clip(orm[:, :, 1] + (.5 - lum) * .12, .2, 1)
     whole.data.materials.clear(); whole.data.materials.append(finish_material('corps', save_image('couleur', b['couleur']), save_image('relief', b['relief']), save_image('matiere-orm', orm)))
     for f in whole.data.polygons: f.material_index = 0

@@ -1,6 +1,6 @@
 """Armes des humains du jeu, modelées dans Blender : arêtes chanfreinées, relief et usure cuits dans un atlas commun.
 
-    <python avec bpy> scripts/blender/weapons.py <sortie>
+    <python avec bpy> scripts/blender/weapons.py <sortie> [proies]
 Canon vers -y (devant), poignée de la main droite à l'origine. Un repère vide `avant` par arme dit où va la main gauche, `bouche` la sortie du canon.
 Silhouettes d'armes réelles des années 1980-2020 : carabine, pistolet-mitrailleur, fusil à pompe, fusil de chasse à verrou, pistolet, fusil d'assaut à chargeur courbe."""
 import math, os, sys
@@ -96,11 +96,63 @@ def pistol():
     return g, (-.012, .008, -.035), (0, -.142, .038)
 
 
+def scrapper():
+    """Fusil à pompe court des pillards : deux tubes, pompe de bronze, crosse enveloppée de cuir."""
+    bronze, wrap = dict(plain=(.28, .15, .05), worn=(.08, .05, .02), wear=.3, rough=.4, metal=.35, grain=40, bump=.08), dict(plain=(.07, .035, .016), rough=.75, grain=120, bump=.4)
+    g = Gun().grip(WOOD, .4, (.034, .05, .11)).guard(-.045, -.002).box((0, -.1, .045), (.046, .25, .062), STEEL, bevel=.007).box((0, -.1, .08), (.026, .24, .012), STEEL, bevel=.004).box((.024, -.09, .056), (.003, .07, .022), RUBBER, bevel=.001)
+    g.plate([(.02, .07), (.24, .05), (.245, -.06), (.215, -.065), (.06, .016), (.02, .02)], .034, WOOD, bevel=.011).box((0, .248, -.005), (.037, .012, .116), RUBBER, bevel=.004)
+    for i in range(6): g.box((0, .1 + i * .02, .036 - i * .003), (.04, .013, .062 + i * .006), wrap, (.12, 0, 0), .004)
+    for x in (-.0135, .0135): g.tube(.0125, -.22, -.52, .064, STEEL, x, hollow=.0098)
+    g.tube(.0135, -.22, -.49, .034, STEEL).tube(.0155, -.485, -.503, .034, STEEL).tube(.024, -.27, -.42, .034, bronze, n=20)
+    for i in range(7): g.tube(.0258, -.28 - i * .02, -.29 - i * .02, .034, bronze, n=20)
+    g.box((0, -.5, .05), (.05, .016, .044), STEEL, bevel=.003).box((0, -.505, .084), (.004, .012, .014), BRIGHT, bevel=.001)
+    for i in range(5): g.tube(.0095, .0 - i * .024 - .02, .0 - i * .024 - .021, .05, RUBBER, -.03)
+    for i in range(4): g.box((-.031, -.045 - i * .026, .05), (.018, .02, .052), dict(plain=(.25, .025, .015), rough=.45, grain=40, bump=.03), bevel=.007).box((-.031, -.045 - i * .026, .028), (.0185, .0205, .012), bronze, bevel=.005)
+    return g, (0, -.345, .006), (0, -.54, .064)
+
+
+def heavy():
+    """Fusil lourd du milicien : poignée de transport à rail, garde-main ajouré, lance-grenades cannelé sous le canon."""
+    g = Gun().grip(POLY, .3, (.034, .05, .112)).guard(-.048, -.002).box((0, -.09, .05), (.046, .3, .062), STEEL, bevel=.006).box((0, -.02, .02), (.038, .15, .034), POLY, bevel=.005).box((.0245, -.1, .058), (.003, .08, .022), BRIGHT, bevel=.001)
+    for y in (.02, -.2): g.box((0, y, .097), (.024, .03, .044), STEEL, (.25 if y > 0 else -.25, 0, 0), .004)
+    g.box((0, -.09, .122), (.026, .29, .014), POLY, bevel=.004).rail(.04, -.22, .131).box((0, -.09, .149), (.03, .09, .02), POLY, bevel=.005).tube(.012, -.045, -.135, .166, POLY, n=18).box((0, -.1355, .166), (.018, .001, .018), dict(plain=(.05, .03, .12), rough=.06, metal=.4), bevel=.006)
+    g.box((0, -.13, -.03), (.03, .068, .12), STEEL, (-.1, 0, 0), .005).box((0, -.141, -.094), (.034, .074, .012), POLY, (-.1, 0, 0), .003)
+    for i in range(3): g.box((.0155, -.105 - i * .02, -.03), (.002, .006, .09), RUBBER, (-.1, 0, 0), .0005)
+    g.box((0, -.345, .06), (.056, .21, .058), POLY, bevel=.009)
+    for i in range(5):
+        for s in (-1, 1): g.box((s * .0285, -.265 - i * .038, .064), (.004, .022, .02), RUBBER, bevel=.003)
+    g.tube(.011, -.45, -.56, .066, STEEL).tube(.0175, -.545, -.61, .066, STEEL, n=20, hollow=.0075)
+    for i in range(3): g.tube(.0192, -.556 - i * .017, -.563 - i * .017, .066, RUBBER, n=20)
+    g.tube(.026, -.24, -.47, .004, STEEL, n=24).tube(.031, -.47, -.5, .004, STEEL, n=24, hollow=.0205).box((0, -.215, .006), (.05, .06, .052), POLY, bevel=.01).box((0, -.225, -.038), (.012, .012, .04), POLY, (.2, 0, 0), .003)
+    for i in range(8): g.tube(.029, -.27 - i * .024, -.283 - i * .024, .004, POLY, n=24)
+    g.box((0, .11, .058), (.032, .12, .044), POLY, bevel=.008).plate([(.13, .082), (.27, .084), (.275, -.055), (.24, -.06), (.19, .0), (.13, .03)], .038, POLY, bevel=.006).box((0, .277, .014), (.041, .014, .138), RUBBER, bevel=.004).box((0, .2, .088), (.03, .09, .012), RUBBER, bevel=.004).box((-.0245, -.03, .062), (.003, .02, .02), dict(plain=(.4, .06, .02), rough=.5, grain=20, bump=0), bevel=.001)
+    return g, (0, -.36, .0), (0, -.64, .066)
+
+
+def marksman():
+    """Fusil de précision de la tireuse : corps sable, canon long à frein, grande lunette, bipied replié vers l'avant."""
+    sand = dict(plain=(.2, .155, .085), worn=(.07, .055, .03), wear=.18, rough=.65, grain=110, bump=.15); glass = dict(plain=(.1, .07, .3), rough=.05, metal=.5)
+    g = Gun().grip(sand, .3, (.034, .048, .108)).guard(-.046, -.002).box((0, -.08, .028), (.044, .3, .034), sand, bevel=.008).box((0, -.08, .058), (.034, .27, .034), STEEL, bevel=.006).box((.018, -.07, .06), (.004, .08, .016), BRIGHT, bevel=.001).box((.034, .025, .052), (.04, .009, .009), BRIGHT, (0, .4, 0)).tube(.0085, .034, .018, .044, POLY, .055)
+    g.box((0, -.125, -.018), (.028, .075, .07), STEEL, bevel=.004).box((0, -.36, .044), (.046, .29, .048), sand, bevel=.01)
+    for i in range(6):
+        for s in (-1, 1): g.box((s * .0232, -.255 - i * .04, .046), (.004, .026, .014), RUBBER, bevel=.003)
+    g.rail(.06, -.24, .078).tube(.0125, -.5, -.86, .058, STEEL, r1=.0095).box((0, -.885, .058), (.026, .06, .022), STEEL, bevel=.004).tube(.0095, -.9, -.925, .058, STEEL, hollow=.005)
+    for y in (-.873, -.893): g.box((0, y, .058), (.028, .008, .012), RUBBER, bevel=.001)
+    g.tube(.0155, .06, -.2, .128, POLY, n=22).tube(.0155, -.12, -.17, .128, POLY, r1=.027, n=24).tube(.027, -.17, -.26, .128, POLY, n=28, hollow=.024).tube(.0215, .12, .05, .128, POLY, n=24).tube(.011, -.025, -.055, .15, STEEL, n=14).tube(.011, -.02, -.05, .128, STEEL, .021, 14)
+    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=24, radius=.0238); bm.transform(Matrix.Translation((0, -.268, .128)) @ Matrix.Rotation(math.pi / 2, 4, 'X')); g.put(bm, glass, 0)
+    for y in (.02, -.1): g.box((0, y, .101), (.024, .022, .034), STEEL, bevel=.003).tube(.0195, y + .01, y - .01, .128, STEEL, n=22)
+    g.plate([(.05, .05), (.15, .05), (.33, .066), (.335, -.065), (.3, -.07), (.2, -.012), (.05, .012)], .038, sand, bevel=.01).box((0, .338, .0), (.041, .016, .132), RUBBER, bevel=.005).box((0, .23, .075), (.034, .12, .02), sand, bevel=.008).box((0, .23, -.045), (.012, .012, .05), STEEL, bevel=.003)
+    g.box((0, -.49, .022), (.04, .03, .02), STEEL, bevel=.004)
+    for s in (-1, 1): g.box((s * .03, -.52, -.075), (.0105, .0105, .2), STEEL, (-.28, s * -.16, 0), .003).box((s * .045, -.548, -.172), (.018, .018, .02), RUBBER, (-.28, s * -.16, 0), .005)
+    return g, (0, -.33, .012), (0, -.93, .058)
+
+
+PREY = {'court': scrapper, 'lourd': heavy, 'precision': marksman}
 GUNS = {'carabine': carbine, 'mitraillette': smg, 'pompe': pump, 'chasse': hunting, 'assaut': assault, 'pistolet': pistol}
 
 if __name__ == '__main__':
-    P.fresh(); whole, marks = [], []
-    for k, (name, make) in enumerate(GUNS.items()):
+    sheet = 'armes-proies' if 'proies' in sys.argv else 'armes'; P.fresh(); whole, marks = [], []
+    for k, (name, make) in enumerate((PREY if sheet != 'armes' else GUNS).items()):
         g, fore, tip = make(); objects = []
         for o, m in g.parts:
             P.select(o); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.1, island_margin=.002) if o.data.uv_layers.new(name='UVMap') else 0; bpy.ops.object.mode_set(mode='OBJECT')
@@ -121,4 +173,4 @@ if __name__ == '__main__':
         for label, at in (('avant', fore), ('bouche', tip)): e = bpy.data.objects.new(f'{name}-{label}', None); bpy.context.scene.collection.objects.link(e); e.parent = c; e.location = at; keep.append(e)
     for o in list(bpy.data.objects):
         if o not in keep: bpy.data.objects.remove(o)
-    path = os.path.join(P.OUT, 'armes.glb'); os.makedirs(P.OUT, exist_ok=True); bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_image_format='WEBP', export_image_quality=84, export_animations=False); print('ARMES', os.path.getsize(path) // 1024, 'Ko')
+    path = os.path.join(P.OUT, sheet + '.glb'); os.makedirs(P.OUT, exist_ok=True); bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_image_format='WEBP', export_image_quality=84, export_animations=False); print('ARMES', os.path.getsize(path) // 1024, 'Ko')

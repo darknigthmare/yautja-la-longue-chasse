@@ -107,6 +107,16 @@ const HOLD = {
 const RIGHT = new Quaternion().setFromEuler(new Euler(-Math.PI / 2 + 0.18, 0, 0)), LEFT = new Quaternion().setFromEuler(new Euler(-Math.PI / 2, 0, 0)).multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), 1.25));
 const ELBOW_L = new Vector3(-0.55, -1, -0.35), ELBOW_R = new Vector3(0.6, -1, -0.1);
 
+/** Holds the weapon across the body, or at the shoulder to aim, and brings the hands to it. False when the left hand stays free. */
+export function holdGunV1(rig: HumanRigV1, aim: number, kick: number): boolean {
+  const j = rig.joints, gun = rig.gun, fore = rig.fore; if (!gun || !fore) return false;
+  const low = rig.oneHand ? HOLD.lowOne : HOLD.low, high = rig.oneHand ? HOLD.aimOne : HOLD.aim, mix = (k: number, key: "at" | "turn") => low[key][k] + (high[key][k] - low[key][k]) * aim, top = (j.armL.position.y + j.armR.position.y) / 2;
+  gun.position.set(mix(0, "at"), top - 0.25 + mix(1, "at"), mix(2, "at") - kick * 0.05); gun.rotation.set(mix(0, "turn") - kick * 0.08 - (j.spine.rotation.x + j.upper.rotation.x) * aim, mix(1, "turn"), 0);
+  hold.copy(gun.quaternion).multiply(RIGHT); reach(rig, "L", wrist.set(0, -0.012, -0.082).applyQuaternion(gun.quaternion).add(gun.position), ELBOW_L, hold);
+  if (rig.oneHand && aim <= 0.5) return false;
+  hold.copy(gun.quaternion).multiply(LEFT); reach(rig, "R", wrist.copy(fore).add(b.set(0.012, -0.045, -0.085)).applyQuaternion(gun.quaternion).add(gun.position), ELBOW_R, hold); return true;
+}
+
 /** Moves the joints of a body for a frame. `seconds` only drives the breath. The body as a whole (lean, tilt, fall) is turned by
  * applyIslesBodyPoseV1, called with no squash: this one bends the knees instead of flattening the person. */
 export function poseHumanV1(rig: HumanRigV1, pose: IslesBodyPoseV1, stride: number, seconds: number, armed: boolean): void {
@@ -127,10 +137,7 @@ export function poseHumanV1(rig: HumanRigV1, pose: IslesBodyPoseV1, stride: numb
   const guard = Math.max(0, Math.min(1, pose.guard)) * keep, aim = Math.max(0, Math.min(1, pose.aim)) * (1 - guard) * keep;
   if (rig.gun) rig.gun.visible = armed;
   if (armed && rig.gun && rig.fore && guard < 0.5 && keep > 0.5) {
-    const low = rig.oneHand ? HOLD.lowOne : HOLD.low, high = rig.oneHand ? HOLD.aimOne : HOLD.aim, mix = (k: number, key: "at" | "turn") => low[key][k] + (high[key][k] - low[key][k]) * aim, top = (j.armL.position.y + j.armR.position.y) / 2;
-    rig.gun.position.set(mix(0, "at"), top - 0.25 + mix(1, "at"), mix(2, "at") - pose.kick * 0.05); rig.gun.rotation.set(mix(0, "turn") - pose.kick * 0.08 - (j.spine.rotation.x + j.upper.rotation.x) * aim, mix(1, "turn"), 0);
-    hold.copy(rig.gun.quaternion).multiply(RIGHT); reach(rig, "L", wrist.set(0, -0.012, -0.082).applyQuaternion(rig.gun.quaternion).add(rig.gun.position), ELBOW_L, hold);
-    if (!rig.oneHand || aim > 0.5) { hold.copy(rig.gun.quaternion).multiply(LEFT); reach(rig, "R", wrist.copy(rig.fore).add(b.set(0.012, -0.045, -0.085)).applyQuaternion(rig.gun.quaternion).add(rig.gun.position), ELBOW_R, hold); return; }
+    if (holdGunV1(rig, aim, pose.kick)) return;
     free(rig, "R", phase, swingBy, pace, guard, 0, limp, crouch); return;
   }
   for (const s of ["L", "R"] as const) free(rig, s, phase, swingBy, pace, guard, aim, limp, crouch);

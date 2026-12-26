@@ -24,7 +24,7 @@ const server=createServer(async (req,res)=>{
   if(path==='/app.js')return send('text/javascript;charset=utf-8',js);
   if(path==='/app.css')return send('text/css;charset=utf-8',css);
   try{
-    if(!/^\/game\/(spee|the-pit\/campaign-rivals)\//.test(path)||path.includes('..'))throw 0;
+    if(!/^\/game\/(spee|models|the-pit\/campaign-rivals)\//.test(path)||path.includes('..'))throw 0;
     send(types[extname(path)]??'application/octet-stream',await readFile(join('public',path)));
   }catch{res.writeHead(404);res.end();}
 });
@@ -254,6 +254,8 @@ async function reserveHunt(id,name,views,then){
   await then?.(g);
   // Meet each of them face to face, then take the first one alive.
   const [n]=views[0][0].split('-'),near=async(who,far,side=0)=>page.evaluate(([i,d,side])=>window.speeReserve.meet(i,d,side),[who,far,side]);
+  // Each of them up close: the modelled bodies must have replaced the sculpted figures.
+  if(id==='vharuun')for(const [i,who] of [[0,'sere-voss'],[1,'marek-toll'],[2,'ilya-rhen']]){await near(i,4.2,1.3);await pause(420);await g.shot(n+'a-de-pres-'+who);}
   await near(1,15.6);await wait('[data-prey="marek-toll"][data-mode="aim"]');await pause(500);await g.shot(n+'b-en-joue-'+id);
   await near(0,2.1,1.5);await page.evaluate(()=>{const h=window.speeReserve.session.hunt,p=h.prey[0];p.stun=100;p.hp=12;p.mode='stunned';p.since=h.tick;p.until=h.tick+900;});
   await wait('[data-reserve-take]');await pause(700);await g.shot(n+'c-a-terre-'+id);await page.keyboard.down('e');await wait('[data-prey="sere-voss"][data-mode="taken"]');await page.keyboard.up('e');await pause(900);await g.shot(n+'d-captive-'+id);

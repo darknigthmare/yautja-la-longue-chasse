@@ -12,7 +12,7 @@ class Fit:
     """Le corps habillé, tel que l'équipement le touche."""
     def __init__(self, heads, objects):
         self.heads = heads; trunk = {'pelvis', 'spine', 'upper', 'neck'}; self.surfaces = {}
-        for name, keep in (('trunk', trunk), ('head', {'head', 'neck'}), ('all', None)):
+        for name, keep in (('trunk', trunk), ('head', {'head', 'neck'}), ('all', None), *((a + s, {a + s, b + s, c + s}) for a, b, c in (('arm', 'fore', 'fore'), ('leg', 'shin', 'foot')) for s in 'LR')):
             verts, faces = [], []
             for o in objects:
                 names = {g.index: g.name for g in o.vertex_groups}; base = len(verts)
@@ -228,8 +228,178 @@ def apron(fit, h):
     z = h['spine'].z; c = dict(plain=(.5, .5, .5), region='hat', **CLOTH); return [(wrap(fit, (h['armL'].z - .1, z), (-.62, .62), .008, .003, corner=.2, smooth=5, bevel=0), c), (wrap(fit, (z + .01, h['pelvis'].z - .13), (-1.25, 1.25), .012, .003, smooth=6, cols=36, bevel=0), c)]
 
 
-KIT = {'gilet-plaques': vest, 'haute-visibilite': highvis, 'ceinturon': belt, 'casque-chantier': hardhat, 'casque-balistique': helmet, 'paille': straw, 'casquette': cap, 'casquette-plate': lambda f, h: cap(f, h, True), 'sac': pack, 'grand-sac': lambda f, h: pack(f, h, True), 'cagoule': balaclava, 'tablier': apron}
-ON_HEAD = {'casque-chantier', 'casque-balistique', 'paille', 'casquette', 'casquette-plate'}
+# ---- Les proies armées des réserves, d'après leurs planches 2D : pillards en plaques rouges, milicien, tireuse en capuche.
+
+def dome(at, axis, r, spread, thick, bevel=.002, up=(0, 0, 1), dent=0., rim=0.):
+    """Coque bombée (genouillère, épaulière) : portion d'ellipsoïde de rayons r = (largeur, hauteur, saillie) tournée vers `axis`."""
+    n = Vector(axis).normalized(); side = Vector(up).cross(n).normalized(); top = n.cross(side); bm = bmesh.new(); rings = []
+    for i in range(1, 9):
+        t = spread * i / 8; row = []
+        for k in range(28):
+            a = 2 * PI * k / 28; u, v = math.cos(a), math.sin(a); q = (abs(u) ** 3 + abs(v) ** 3) ** (-1 / 3); wide = math.sin(t) * (1 + rim * (i == 8)); d = 1 - dent * math.exp(-((t - .55) / .1) ** 2)
+            row.append(bm.verts.new(Vector(at) + side * (u * q * wide * r[0]) + top * (v * q * wide * r[1]) + n * (math.cos(t) * r[2] * d)))
+        rings.append(row)
+    tip = bm.verts.new(Vector(at) + n * r[2])
+    for k in range(28): bm.faces.new((tip, rings[0][k], rings[0][(k + 1) % 28]))
+    for A, B in zip(rings, rings[1:]):
+        for k in range(28): bm.faces.new((A[k], B[k], B[(k + 1) % 28], A[(k + 1) % 28]))
+    return finish(bm, 'coque', bevel, thick)
+
+
+def limb(fit, a, b, z):
+    """Axe d'un membre à la hauteur z."""
+    p, q = fit.heads[a], fit.heads[b]; t = (p.z - z) / max(1e-3, p.z - q.z); c = p.lerp(q, t); return (c.x, c.y)
+
+
+SIDES = ((-1, 'L'), (1, 'R'))
+
+
+def pads(fit, h, m, strap, knee=(.062, .078, .05)):
+    """Genouillères bombées à deux sangles."""
+    out = []
+    for s, S in SIDES:
+        z = h['shin' + S].z; c = limb(fit, 'leg' + S, 'shin' + S, z); r = fit.radius(0, z, 'leg' + S, c) or .06; b = dict(bone='shin' + S)
+        out += [(dome((c[0], c[1] - r + knee[2] * .72, z - .005), (0, -1, .08), knee, 1.25, .006, dent=.05, rim=.06), {**m, **b}), (dome((c[0], c[1] - r + knee[2] * .72 - .012, z - .002), (0, -1, .08), (knee[0] * .62, knee[1] * .6, knee[2]), 1.0, .004), {**m, **b})]
+        for k in (.05, -.052): out.append((wrap(fit, (z + k + .011, z + k - .011), (.35, 2 * PI - .35), .004, .003, rows=2, cols=20, where='leg' + S, centre=c, smooth=2, bevel=0), {**strap, **b}))
+    return out
+
+
+def bracers(fit, h, m, strap, long=.17):
+    """Protège-avant-bras : coque extérieure, deux sangles."""
+    out = []
+    for s, S in SIDES:
+        top = h['fore' + S].z - .035; z = top - long / 2; c = limb(fit, 'fore' + S, 'hand' + S, z); b = dict(bone='fore' + S)
+        out.append((wrap(fit, (top, top - long), (s * PI / 2 - 1.35, s * PI / 2 + 1.35), .008, .006, rows=10, cols=18, dome=.006, corner=.4, where='arm' + S, centre=c), {**m, **b}))
+        for k in (.055, -.055): out.append((wrap(fit, (z + k + .009, z + k - .009), (0, 2 * PI), .006 if k else 0, .003, rows=2, cols=24, where='arm' + S, centre=c, smooth=2, bevel=0), {**strap, **b}))
+        e = h['fore' + S]; out.append((dome((e.x, e.y + .012, e.z), (s * .35, 1, 0), (.042, .055, .036), 1.2, .005), {**m, 'bone': 'fore' + S}))
+    return out
+
+
+def pauldrons(fit, h, m, layers=1, size=(.088, .1, .062), spikes=None):
+    """Épaulières : une coque, ou des lames qui se recouvrent vers le bras."""
+    out = []
+    for s, S in SIDES:
+        j = h['arm' + S]; b = dict(bone='arm' + S)
+        for i in range(layers):
+            z = j.z - .018 - i * .05; c = limb(fit, 'arm' + S, 'fore' + S, z); r = fit.radius(s * PI / 2, z, 'arm' + S, c) or .055; g = 1 - .07 * i
+            out.append((dome((c[0] + s * (r - size[2] * .62 + .012 - i * .004), c[1], z), (s, 0, .55 - .3 * i), (size[0] * g, size[1] * (g if layers == 1 else .72), size[2]), 1.42, .005, dent=.04 if layers > 1 else 0, rim=.07), {**(m if i % 2 == 0 or layers == 1 else spikes or m), **b}))
+        if spikes:
+            for k in (-1, 0, 1):
+                bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=.01, radius2=.0012, depth=.045); bm.transform(Matrix.Translation((j.x + s * .066, j.y + k * .042, j.z + .038 - abs(k) * .012)) @ Vector((s * .75, k * .3, .75)).to_track_quat('Z', 'Y').to_matrix().to_4x4()); out.append((finish(bm, 'pointe'), {**dict(plain=(.3, .29, .27), **METAL), **b}))
+    return out
+
+
+def pouches(fit, h, m, strap, at, z=None, size=(.07, .09, .036)):
+    z = z or h['pelvis'].z + .03; out = []
+    for a in at: out += [(block(fit, z - .012, a, size, .012, .008), m), (block(fit, z + .018, a, (size[0] + .004, .036, size[2] + .006), .012, .005), m), (block(fit, z + .004, a, (.014, .03, .004), .012 + size[2] + .003, .001), strap)]
+    return out
+
+
+def neckcloth(fit, h, m, out=.02, z=.0, folds=3):
+    """Foulard roulé autour du cou."""
+    n = h['neck']; res = []
+    for i in range(folds):
+        k = z + .012 + i * .023; prof = [(.93, -.014), (1.02, -.008), (1.05, .002), (1.0, .013), (.93, .016)]
+        def shape(q, a, r, hh, i=i): return Vector((q.x, q.y, q.z + .012 * math.sin(a + i * 1.7) - .022 * max(0, math.cos(a)) + .004 * math.sin(5 * a + i)))
+        res.append((lathe(prof, (0, n.y - .004, n.z + k), (.066 + out - i * .006, .068 + out - i * .006), 36, shape), m))
+    return res
+
+
+def mask(fit, h, m, high=-.022):
+    """Tissu tendu du nez au cou."""
+    c, w, d, top = crown(fit); return [(wrap(fit, (c.z + high, c.z - .135), (-PI, PI), .005, .002, rows=11, cols=36, where='head', centre=(0, c.y), smooth=2, bevel=0), {**m, 'bone': 'head'})]
+
+
+def cube(size, at, turn=None, bevel=.004):
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); [setattr(v, 'co', Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))) for v in bm.verts]; bm.transform(Matrix.Translation(at) @ (turn or Matrix())); return finish(bm, 'piece', bevel)
+
+
+def tall_boots(fit, h, plain):
+    """Tiges de bottes lacées, le pantalon rentré dedans."""
+    m, out = dict(plain=plain, worn=tuple(k * .4 for k in plain), wear=.2, rough=.68, grain=60, bump=.2), []
+    for s, S in SIDES:
+        z = h['foot' + S].z + .01; top = z + .2; c = limb(fit, 'shin' + S, 'foot' + S, z + .1); k = dict(where='leg' + S, centre=c); b = dict(bone='shin' + S)
+        out += [(wrap(fit, (top, z - .05), (-PI, PI), .003, .004, rows=9, cols=26, smooth=5, bevel=0, **k), {**m, **b}), (wrap(fit, (top + .012, top - .018), (-PI, PI), .006, .007, rows=2, cols=26, smooth=5, bevel=0, **k), {**m, **b}), (wrap(fit, (top - .01, z + .01), (-.24, .24), .009, .003, rows=8, cols=6, smooth=5, bevel=0, **k), {**dict(plain=tuple(v * .5 for v in plain), **CLOTH), **b})]
+        for i in range(6): out.append((wrap(fit, (z + .03 + i * .028, z + .021 + i * .028), (-.34, .34), .012, .004, rows=1, cols=8, smooth=3, bevel=0, **k), {**dict(plain=(.03, .025, .02), **WEB), **b}))
+    return out
+
+
+RED, BONEWHITE, LEATHER, CANVAS, SAND = (.2, .026, .016), (.3, .265, .215), (.075, .04, .02), (.2, .165, .1), (.34, .26, .155)
+STRAP = dict(plain=(.045, .035, .025), **WEB)
+
+
+def raider(fit, h):
+    """Pillard des frontières : plaques rouges écaillées sur blanc, foulard, masque de tissu, ceinture à boucle, machette."""
+    red, white = dict(plain=RED, worn=BONEWHITE, wear=.36, rough=.55, metal=.1, grain=40, bump=.1), dict(plain=BONEWHITE, worn=RED, wear=.36, rough=.6, metal=.1, grain=40, bump=.1); sh = h['armL'].z; out = []
+    for s in (-1, 1):
+        a = (.05, 1.02) if s > 0 else (-1.02, -.05); out.append((wrap(fit, (sh - .02, sh - .2), a, .012, .008, dome=.012, corner=.35), white if s > 0 else red)); out.append((wrap(fit, (sh - .19, sh - .31), (a[0], a[1] * .86) if s > 0 else (a[0] * .86, a[1]), .009, .007, dome=.006, corner=.35), red if s > 0 else white))
+        out.append((ribbon(over_shoulder(fit, s * .1, sh - .08, sh - .08, .016), .05, .006), STRAP))
+    out.append((wrap(fit, (sh + .0, sh - .27), (PI - .9, PI + .9), .012, .008, dome=.008, corner=.4), red)); out += pauldrons(fit, h, red, 3, spikes=white); out += bracers(fit, h, red, STRAP); out += pads(fit, h, red, STRAP, (.07, .09, .056)); out += tall_boots(fit, h, (.062, .04, .022))
+    out += neckcloth(fit, h, dict(plain=(.2, .035, .022), **CLOTH), .03); out += mask(fit, h, dict(plain=(.028, .036, .03), **CLOTH))
+    z = h['pelvis'].z + .04; leather = dict(plain=LEATHER, rough=.6, grain=70, bump=.15); out += [(wrap(fit, (z + .026, z - .026), (-PI, PI), .01, .006, rows=2, cols=36, smooth=2), leather), (block(fit, z, 0, (.062, .056, .012), .014, .004), dict(plain=(.6, .58, .52), **METAL)), (block(fit, z, 0, (.036, .03, .006), .025, .002), leather)]
+    out += pouches(fit, h, dict(plain=CANVAS, **CLOTH), STRAP, (-1.25, -.78, .8, 1.3, 2.6, 3.7), z - .03)
+    # Bandoulière de cartouches, du bout de l'épaule gauche à la hanche droite.
+    path = []
+    for i in range(17):
+        t = i / 16; a = .8 - 1.9 * t; zz = sh - .02 - .3 * t; r = fit.radius(a, zz) or .15; n = Vector((math.sin(a), -math.cos(a), 0)); path.append((Vector((0, 0, zz)) + n * (r + .024), n))
+    out.append((ribbon(path, .045, .004), leather))
+    for p, n in path[1:-1]:
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=.0095, radius2=.0095, depth=.05); bm.transform(Matrix.Translation(p + n * .013) @ Matrix.Rotation(.5, 4, 'Y')); out.append((finish(bm, 'cartouche', .0015), dict(plain=(.3, .03, .015), worn=(.45, .3, .1), wear=.3, **HARD)))
+    # Machette au côté droit.
+    leg = h['legL']; at = Vector((leg.x - .105, leg.y - .01, leg.z - .05)); bm = bmesh.new(); prof = [(-.02, 0), (.02, 0), (.03, -.2), (.045, -.33), (.02, -.4), (-.018, -.37), (-.022, -.18)]
+    face = bm.faces.new([bm.verts.new((0, x, z)) for x, z in prof]); ext = bmesh.ops.extrude_face_region(bm, geom=[face]); [setattr(v, 'co', v.co + Vector((.004, 0, 0))) for v in ext['geom'] if isinstance(v, bmesh.types.BMVert)]; bmesh.ops.recalc_face_normals(bm, faces=bm.faces); turn = Matrix.Rotation(.22, 4, 'X'); bm.transform(Matrix.Translation(at) @ turn)
+    b = dict(bone='legL'); out += [(finish(bm, 'lame', .0015), {**dict(plain=(.42, .42, .4), worn=(.16, .1, .06), wear=.25, **METAL), **b}), (cube((.026, .036, .12), at + turn @ Vector((.002, 0, .06)), turn, .008), {**dict(plain=(.09, .045, .02), rough=.6, grain=60, bump=.2), **b}), (cube((.012, .062, .014), at + turn @ Vector((.002, 0, .0)), turn, .003), {**dict(plain=(.2, .2, .2), **METAL), **b}), (cube((.02, .05, .05), at + turn @ Vector((.014, 0, -.02)), turn, .004), {**leather, **b})]
+    return out
+
+
+def militia(fit, h):
+    """Vétéran de milice : plaques olive, poches, radio à antenne, protections d'épaule, d'avant-bras et de genou."""
+    olive, web = dict(plain=(.115, .125, .045), worn=(.05, .05, .025), wear=.16, rough=.7, grain=50, bump=.1), dict(plain=(.085, .095, .04), **WEB); sh = h['armL'].z; low = sh - .34; out = [(wrap(fit, (sh + .0, low), (-1., 1.), .008, .02, dome=.012, corner=.45), web), (wrap(fit, (sh - .015, sh - .16), (-.62, .62), .03, .008, dome=.01, corner=.4), olive), (wrap(fit, (sh + .03, low), (PI - 1., PI + 1.), .008, .02, dome=.006, corner=.45), web)]
+    for s in (-1, 1): out += [(ribbon(over_shoulder(fit, s * .1, sh - .06, sh - .06, .016), .06, .012), web), (wrap(fit, (low + .15, low + .02), (s * .9, s * (PI - .9)), .006, .01, cols=16, rows=8), web), (cube((.022, .008, .03), Vector((s * .1, -(fit.radius(s * .5, sh - .04) or .15) * math.cos(.5) - .03, sh - .04)), None, .003), dict(plain=BLACK, **HARD))]
+    out += pouches(fit, h, web, STRAP, (-.72, -.25, .25, .72), low + .09, (.074, .1, .04)); out += pauldrons(fit, h, olive, 1, (.09, .108, .066)); out += bracers(fit, h, olive, STRAP); out += pads(fit, h, olive, STRAP, (.076, .1, .06)); out += tall_boots(fit, h, (.06, .046, .026)); out += neckcloth(fit, h, dict(plain=(.03, .034, .026), **CLOTH), .014)
+    for s, S in SIDES: j = h['arm' + S]; out.append((dome((j.x + s * .064, j.y - .004, j.z - .04), (s, 0, .12), (.02, .024, .012), 1.3, .002), dict(plain=(.42, .03, .015), worn=(.02, .02, .02), wear=.3, bone='arm' + S, **CLOTH)))
+    z = h['pelvis'].z + .04; out.append((wrap(fit, (z + .025, z - .025), (-PI, PI), .01, .006, rows=2, cols=36, smooth=2), web)); out += pouches(fit, h, web, STRAP, (-1.4, 1.4, 2.5, 3.8), z - .03)
+    r = fit.radius(PI, sh - .15) or .13; y = r + .03; dark = dict(plain=(.05, .055, .035), **HARD); out += [(cube((.29, .13, .32), Vector((0, y + .065, sh - .15)), None, .03), web), (cube((.22, .05, .16), Vector((0, y + .15, sh - .2)), None, .02), web), (cube((.08, .1, .23), Vector((-.17, y + .05, sh - .06)), None, .008), dark), (cube((.06, .012, .05), Vector((-.17, y - .002, sh - .0)), None, .002), dict(plain=(.2, .2, .18), **METAL))]
+    for dx in (-.02, .012): bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=.008, radius2=.007, depth=.02); bm.transform(Matrix.Translation((-.17 + dx, y + .03, sh + .064))); out.append((finish(bm, 'bouton', .001), dict(plain=BLACK, **HARD)))
+    for rad, z0, z1 in ((.009, .05, .11), (.0035, .1, .5), (.006, .5, .52)): bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=rad, radius2=rad * .8, depth=z1 - z0); bm.transform(Matrix.Translation((-.17, y + .075, sh + (z0 + z1) / 2))); out.append((finish(bm, 'antenne'), dict(plain=BLACK, **HARD)))
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=22, radius1=.055, radius2=.055, depth=.32); bm.transform(Matrix.Translation((.02, y + .07, sh + .055)) @ Matrix.Rotation(PI / 2, 4, 'Y')); out.append((finish(bm, 'couverture', .012), dict(plain=(.07, .075, .04), **CLOTH))); return out
+
+
+def visor(fit, h):
+    """Casque de milice : coque olive, bourrelet, courte visière, écouteur."""
+    c, w, d, top = crown(fit, .02); high = top - c.z + .016; shell = dict(plain=(.115, .125, .045), worn=(.05, .05, .025), wear=.16, rough=.65, grain=40, bump=.08); f = lambda a: .05 * max(0, math.cos(a)) ** .7 - .05 * max(0, -math.cos(a)) ** .8
+    def shape(q, a, r, k): return Vector((q.x, q.y - (.03 * max(0, math.cos(a)) ** 4 if r > 1.04 else 0), k + f(a) * max(0, 1 - k / high)))
+    out = [(lathe([(1.0, -.008), (1.06, -.006), (1.065, .006), (1.01, .014)] + [(max(0, math.cos(t)) ** .74, .014 + (high - .014) * math.sin(t)) for t in [i / 16 * PI / 2 for i in range(1, 17)]], c, (w, d), 44, shape, solid=.005), shell), (lathe([(1.03, .03), (1.045, .036), (1.045, .05), (1.02, .058)], c, (w, d), 44, shape), dict(plain=(.05, .055, .025), **WEB))]
+    for s in (-1, 1): out += [(cube((.04, .075, .085), Vector((s * (w + .004), c.y + .012, c.z - .03)), None, .014), shell), (cube((.012, .05, .055), Vector((s * (w + .024), c.y + .012, c.z - .03)), None, .006), dict(plain=(.04, .042, .025), **HARD)), (ribbon([(p, Vector((s * .8, -.3, -.4))) for p in (Vector((s * w * .97, c.y - .02, c.z - .05)), Vector((s * w * .78, c.y - .05, c.z - .085)), Vector((s * w * .4, c.y - .062, c.z - .114)), Vector((0, c.y - .068, c.z - .123)))], .014, .003), dict(plain=BLACK, **WEB))]
+    return out
+
+
+def hooded(fit, h):
+    """Tireuse : capuche de toile jusqu'aux épaules, lunettes claires, masque sombre, plaques sable."""
+    sand, cloth, web = dict(plain=(.3, .24, .135), worn=(.13, .1, .055), wear=.2, rough=.75, grain=50, bump=.1), dict(plain=SAND, rough=.95, grain=170, bump=.4), dict(plain=(.17, .135, .08), **WEB); c, w, d, top = crown(fit, .022); sh = h['armL'].z; bm = bmesh.new(); rows = []
+    neck = h['neck']; N, M = 22, 48
+    for i in range(N + 1):
+        t = i / N; z = (sh - .02) + (top + .022 - sh + .02) * t; u = max(0, min(1, (z - (c.z - .12)) / (top + .022 - c.z + .12))); low = max(0, 1 - (z - sh + .02) / (c.z - .12 - sh + .02)); wide = (w + .004) * (math.sqrt(max(0, 1 - max(0, (u - .45) / .55) ** 2.4)) if u > .45 else .9 + .1 * u / .45) + low ** 1.5 * .1; deep = (d + .006) * (math.sqrt(max(0, 1 - max(0, (u - .45) / .55) ** 2.4)) if u > .45 else .86 + .14 * u / .45) + low ** 1.6 * .045
+        gap = 0 if u <= 0 else .98 * min(1, u / .22) ** .6 * (1 if z < c.z + .045 else max(0, 1 - (z - c.z - .045) / .04) ** .5); row = []
+        for k in range(M + 1):
+            a = gap + (2 * PI - 2 * gap) * k / M; fold = .006 * math.sin(6 * a + 5 * t) * (.4 + low) + .005 * math.sin(11 * a - 7 * t) * low; back = max(0, -math.cos(a)); y = -math.cos(a) * (deep + fold) + back * .02 * u - (.012 if gap else 0) * math.exp(-((a - gap) / .25) ** 2) - (.012 if gap else 0) * math.exp(-((2 * PI - gap - a) / .25) ** 2); row.append(bm.verts.new((math.sin(a) * (wide + fold), c.y + y + low * (neck.y - c.y), z - low * .03 * max(0, abs(math.sin(a))) - low * .05 * max(0, math.cos(a)))))
+        rows.append(row)
+    for A, B in zip(rows, rows[1:]):
+        for k in range(M): bm.faces.new((A[k], A[k + 1], B[k + 1], B[k]))
+    out = [(finish(bm, 'capuche', 0, .004), {**cloth, 'soft': 1})]; out += mask(fit, h, dict(plain=(.03, .03, .032), **CLOTH), -.016)
+    head = dict(where='head', centre=(0, c.y), smooth=4); b = dict(bone='head'); out += [(wrap(fit, (c.z + .034, c.z - .028), (-.98, .98), .006, .014, rows=8, cols=24, corner=.3, **head), {**dict(plain=(.05, .05, .055), **HARD), **b}), (wrap(fit, (c.z + .024, c.z - .018), (-.8, .8), .019, .004, rows=8, cols=24, corner=.35, **head), {**dict(plain=(.3, .45, .56), rough=.08, metal=.35, grain=4, bump=0), **b})]
+    out.append((wrap(fit, (sh - .02, sh - .27), (-.95, .95), .008, .014, dome=.01, corner=.4), sand)); out.append((wrap(fit, (sh + .0, sh - .3), (PI - .95, PI + .95), .008, .014, corner=.4), web))
+    for s in (-1, 1): out += [(ribbon(over_shoulder(fit, s * .1, sh - .1, sh - .1, .014), .045, .006), web), (wrap(fit, (sh - .18, sh - .26), (s * .85, s * (PI - .85)), .006, .008, cols=14, rows=6), web)]
+    out += pouches(fit, h, web, STRAP, (-.5, 0, .5), sh - .24, (.056, .1, .034)); out += pauldrons(fit, h, sand, 1, (.08, .1, .06)); out += bracers(fit, h, sand, STRAP); out += pads(fit, h, sand, STRAP, (.068, .088, .054)); out += tall_boots(fit, h, (.1, .07, .036))
+    for s, S in SIDES: j = h['arm' + S]; out.append((dome((j.x + s * .06, j.y - .004, j.z - .04), (s, 0, .12), (.018, .022, .012), 1.3, .002), dict(plain=(.4, .03, .015), worn=(.03, .02, .02), wear=.3, bone='arm' + S, **CLOTH)))
+    z = h['pelvis'].z + .04; out.append((wrap(fit, (z + .024, z - .024), (-PI, PI), .01, .006, rows=2, cols=36, smooth=2), STRAP)); out += pouches(fit, h, web, STRAP, (-1.35, -.8, .8, 2.7, 3.6), z - .03)
+    leg = h['legL']; r = fit.radius(-PI / 2, leg.z - .16, 'legL', limb(fit, 'legL', 'shinL', leg.z - .16)) or .08
+    for k, dz in enumerate((-.12, -.23)): q = limb(fit, 'legL', 'shinL', leg.z + dz); out += [(cube((.045, .09, .095), Vector((q[0] - r - .02, q[1], leg.z + dz)), None, .01), {**web, 'bone': 'legL'}), (cube((.05, .094, .03), Vector((q[0] - r - .02, q[1], leg.z + dz + .036)), None, .006), {**web, 'bone': 'legL'})]
+    out.append((block(fit, sh - .16, PI, (.24, .26, .1), .024, .03), web)); return out
+
+
+KIT = {'pillard': raider, 'milicien': militia, 'casque-milice': visor, 'capuche-sable': hooded, 'gilet-plaques': vest, 'haute-visibilite': highvis, 'ceinturon': belt, 'casque-chantier': hardhat, 'casque-balistique': helmet, 'paille': straw, 'casquette': cap, 'casquette-plate': lambda f, h: cap(f, h, True), 'sac': pack, 'grand-sac': lambda f, h: pack(f, h, True), 'cagoule': balaclava, 'tablier': apron}
+ON_HEAD = {'casque-chantier', 'casque-balistique', 'paille', 'casquette', 'casquette-plate', 'casque-milice'}
 
 
 def make(name, heads, dressed):
@@ -240,7 +410,7 @@ def make(name, heads, dressed):
         while o.data.uv_layers: o.data.uv_layers.remove(o.data.uv_layers[0])
         o.data.uv_layers.new(name='UVMap'); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.1, island_margin=.002); bpy.ops.object.mode_set(mode='OBJECT')
         for v in o.data.vertices:
-            near = {'head': 1.} if name in ON_HEAD else {}
+            near = {p['bone']: 1.} if 'bone' in p else {'head': 1.} if name in ON_HEAD else {}
             if not near:
                 for _, i, dist in fit.tree.find_n(o.matrix_world @ v.co, 6):
                     for g, w in fit.points[i][1].items():
