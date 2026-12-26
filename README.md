@@ -1,8 +1,8 @@
-# SPEE 18 · Traversées
+# SPEE 19 · Liaisons
 
-[Télécharger le jeu, la carte mondiale, la bible et le classeur](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-18-hors-ligne.zip)
+[Télécharger le jeu, la carte mondiale, la bible et le classeur](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-19-hors-ligne.zip)
 
-![Salle des machines](SPEE-Machines.png)
+![Sortie sur la dorsale](SPEE-Coque.png)
 
 ## Lancement
 
@@ -16,12 +16,13 @@ Le navigateur associe la partie à une adresse et à un profil. Avant de changer
 
 Le jeu fonctionne hors connexion. Les fonds et les textures planétaires embarqués sont lus à la demande. Avec une connexion active, le zoom et l’approche terrestre activent par défaut les images Sentinel-2 cloudless 2016 d’EOX et la voirie OpenStreetMap via OpenFreeMap. Ces services reçoivent les numéros des tuiles consultées et l’adresse réseau. Les deux préférences sont indépendantes. Pour une session entièrement locale, coupe le réseau avant le lancement ou désactive ces sources avant de choisir un lieu.
 
-## La relève
+## Sortir sur le vaisseau-mère
 
-1. Prends le vaisseau-mère. En dérive ou lors d’un saut déjà engagé, choisis **Passerelle à pied**.
-2. Rejoins les **Machines** et confie une plaque au mécanicien. Après 14 secondes de jeu, prends le chemin du sas.
-3. Décompresse, installe le joint dans le caisson puis reviens dans le sas pour repressuriser. Change tes armes à l’armurerie et consulte les archives.
-4. Choisis **Passerelle** puis presse **E** devant la table pour reprendre le pilotage.
+1. En vol libre hors saut, choisis **Passerelle à pied**. Confie les réserves à l’intendance dans les quartiers. Règle la gravité aux machines.
+2. Prépare un renfort puis mets le masque et décompresse le sas. Pose le joint dans le caisson et choisis **Sortir sur la coque**.
+3. Avance onze mètres vers l’optique et arrête-toi. Presse **E**, reste stable trois secondes. La longe mesure 19 m. Tu as 150 secondes d’air.
+4. Presse **B** pour libérer les semelles, **Espace** ou **C** pour changer de hauteur et **H** pour stabiliser. Le bouclier se trouve trois mètres au-dessus du pont.
+5. Après la propulsion, **R** te ramène au caisson. Repressurise le sas. Reviens à la passerelle et presse **E** devant la table pour reprendre le pilotage.
 
 ## Le premier quart
 
@@ -30,7 +31,7 @@ Le jeu fonctionne hors connexion. Les fonds et les textures planétaires embarqu
 3. Rejoins le cercle du retour. Présente la bague et attends le témoin. Confirme la gravure.
 4. Rouvre le cercle après une reprise pour revoir la trace. La relecture ne verse aucun mérite supplémentaire.
 
-![Armurerie du bord](SPEE-Armurerie.png)
+![Optique alignée](SPEE-Relais.png)
 
 ## En vol
 
@@ -39,18 +40,22 @@ Le jeu fonctionne hors connexion. Les fonds et les textures planétaires embarqu
 - Sur Terre, les relevés PLY actifs, la voirie et le terrain conditionnent les approches. La couverture dépend des données disponibles. La Terre reste protégée des excavations.
 - Hors Terre, deux fronts de galerie qui se font face peuvent se rejoindre. Les régions et les chantiers utilisent des archives de taille bornée.
 
-## Ponts et galeries
+## Portes et passages
 
-Les ponts et les chemins jusqu’aux toits dépendent des données présentes. Les hauteurs des ponts sont estimées. Sur Mars et Europe, vise une paroi de galerie reliée pour percer une branche latérale avec **J**. Sur les exoplanètes, utilise **B**. Le journal conserve les traces écologiques de 128 régions.
+Le masque signale les portes praticables dans les 60 m. Les étages et les véhicules sont simulés. Les ponts utilisent les hauteurs disponibles. La Terre reste indestructible. Le rendu indirect des objets éloignés propose un repli WebGL. Les performances sur carte graphique physique restent à mesurer.
 
-![Une branche sur Mars](SPEE-Galerie.png)
+![Scène de contrôle en ville](SPEE-Terre.png)
+
+Sur Mars et Europe, vise la paroi entre les arceaux et presse **O** pour relier deux galeries compatibles. Essaie **I** sur une exoplanète. Observe les déplacements d’animaux après un effondrement.
+
+![Passage entre deux galeries sur Mars](SPEE-Galerie.png)
 
 ## Documents
 
-- **SPEE-Bible.html** contient le chapitre 18, une coupe interactive, 101 fiches et les références.
+- **SPEE-Bible.html** contient le chapitre 19, une coupe interactive, les quatre fiches de terrain de cette version.
 - **SPEE-Carte.html** est un atlas d’étude autonome.
-- **SPEE-18-suivi.xlsx** contient 34 feuilles avec 19 nouveaux contrôles manuels et les 13 repères du bord.
-- **SPEE-Guide.txt** contient les raccourcis et les guides précédents. Les deux extraits GeoJSON servent aux importations locales.
+- **SPEE-19-suivi.xlsx** contient 36 feuilles avec 23 nouveaux contrôles manuels et les trois coordonnées du pont dorsal.
+- **SPEE-Guide.txt** contient les raccourcis et le parcours de la version 19. Les deux extraits GeoJSON servent aux importations locales.
 - **SHA256SUMS.txt** donne les empreintes des fichiers. Les dossiers Donnees et Medias sont des fragments du jeu.
 
-[Sources du jeu et tests](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/codex/spee-18-traversees)
+[Sources du jeu et tests](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/codex/spee-19-liaisons)

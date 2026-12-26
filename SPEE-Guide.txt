@@ -1,4 +1,4 @@
-SPEE 18 · Traversées
+SPEE 19 · Liaisons
 
 Démarrage
 Ouvre SPEE.html dans un navigateur récent avec WebGL 2, IndexedDB et Web Crypto. Extrais le ZIP entier et conserve le dossier Medias et, si présent, le dossier Donnees à côté de la page. Les fichiers nécessaires au jeu hors ligne restent accessibles localement. Si le navigateur refuse l’enregistrement local, lance la commande suivante depuis le dossier contenant le jeu puis ouvre http://127.0.0.1:8000/SPEE.html
@@ -7,170 +7,13 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 La sauvegarde dépend de l’adresse du jeu et du profil du navigateur. Avant de changer de dossier ou de navigateur, exporte ta partie depuis la pause. Pour retrouver une expédition précédente, importe le fichier JSON. Les parties locales v1 à v5 sont acceptées après vérification. Les importations se font dans des copies au format v6. Les quartiers ajoutés par + OSM doivent être réinstallés avant de reprendre une mission qui en dépend.
 
-Chapitre 18 · Traversées
+Chapitre 19 · Liaisons
 
-1. Dans le hangar, prends le vaisseau-mère. Pendant la dérive ou un saut déjà engagé, choisis Passerelle à pied. La relève tient le cap. Pour reprendre le pilotage, reviens devant la table et presse E.
-2. Sur le plan du bord, va aux machines et confie une plaque au mécanicien. Attends 14 secondes de simulation. Une plaque est également nécessaire au premier quart.
-3. Décompresse dans le sas, installe le joint au caisson puis reviens au sas pour repressuriser. Le dépannage de la coque demande un autre renfort. À l’armurerie, change tes armes. Consulte les rapports et les reçus aux archives.
-4. À Singapour, rejoins le pont vers 1,2891904 N et 103,8610012 E depuis la rive. Essaie H sur un appui dégagé pour le treuil. Les dimensions dépendent des relevés disponibles. La Terre reste protégée.
-5. Pour ajouter une issue à deux galeries reliées, vise une paroi dans un tronçon droit. Presse J sur un sol solaire hors Terre ou B sur une exoplanète. Dégage les gravats avec N ou G respectivement.
-6. La bible illustrée contient les fiches de contrôle et les limites. Le classeur de suivi comporte 34 feuilles. Les indications du chapitre le plus récent priment sur les chapitres précédents.
+1. Dans le hangar, prends le vaisseau-mère et choisis Passerelle à pied en vol libre. Aux quartiers, confie les réserves à l’intendance. Essaie la gravité des machines avec Espace et C. Pour le premier quart, garde une plaque.
+2. Prépare un renfort, mets le masque et décompresse le sas. Dans le caisson pose le joint puis choisis Sortir sur la coque. La sortie exige une trajectoire hors saut.
+3. Marche onze mètres vers l’optique, arrête-toi puis presse E. Ne bouge pas pendant trois secondes. B libère les semelles. Espace et C gèrent la hauteur, H stabilise. Le bouclier se trouve trois mètres au-dessus du pont. R rappelle la combinaison. Repressurise dans le sas puis presse E devant la table de la passerelle.
+4. Sur Terre, le masque montre les portes compatibles à moins de 60 m. Les intérieurs et les véhicules sont simulés. Le treuil exige une verticale libre. Les ponts utilisent les cotes disponibles. La Terre reste indestructible.
+5. Pour relier deux galeries voisines déjà raccordées, vise la paroi entre les arceaux et presse O hors Terre dans le système solaire ou I sur une exoplanète. Les bêtes proches d’un éboulement cherchent un refuge. Les archives sont bornées.
+6. La bible illustrée comporte les quatre fiches de cette version. Le classeur SPEE-19-suivi.xlsx contient 36 feuilles dont 23 nouveaux essais et les trois relais.
 
-Chapitre 17 · Sillage
-
-1. Depuis le hangar, ouvre Plan du bord et va aux quartiers. Les étapes du premier quart se jouent avec E. Forge la bague, fixe-la en soute et rejoins le cercle du retour.
-2. Présente la trace devant le témoin. Après cinq secondes de jeu, confirme la gravure. Revoir ouvre ensuite le souvenir, même après la reprise de la partie.
-3. En station, achète plaques, cellules et pansements au comptoir. Ramène-les à la soute pour aider le clan. Les prix changent toutes les deux minutes de simulation et après chaque transaction.
-4. En descente par capsule, V ouvre la vue depuis le siège, Espace freine, C demande la vitesse de descente maximale et X prépare le retour.
-5. Les relevés PLY locaux sont des obstacles pour la marche, le vol et le treuil. La Terre reste protégée du forage. Sur les autres sols solides, deux galeries proches peuvent être reliées.
-6. La bible illustrée et le classeur de suivi détaillent les limites, les essais et les contrôles du chapitre 17. Les indications les plus récentes priment sur les commandes des archives.
-
-Chapitre 16 · De quai en quai
-
-1. Tu peux jouer sans réseau. Les photos et la voirie distantes se chargent par défaut si Internet est disponible. Les services voient les adresses des tuiles consultées. Pour rester hors ligne, coupe la connexion avant de lancer ou désactive ces deux sources dans les commandes de la carte. Les fichiers locaux se chargent à l’approche.
-2. En vol libre, accélère puis relâche les gaz et change de cap. Les jets montrent les ordres donnés aux propulseurs. La dérive se lit dans le mouvement des particules.
-3. Depuis le vaisseau-mère, Y ouvre les routes. Essaie C0DE-2A7B-104F. À l’arrivée, E amarre et I ouvre la station. Rejoins le fret puis interagis avec E et charge une caisse. X ferme le comptoir, H te guide au sas, E te ramène à bord. Quitte le quai avec E. Ouvre Y, choisis Fret et confirme le trajet. Livre au quai désigné et utilise ton bon de 25 points en vol libre interstellaire avec 75 % de charge ou moins.
-4. Le forage libre commence sous terre dans une galerie. Système solaire hors Terre, O perce, L provoque un éboulement, N dégage. Mondes interstellaires, I perce, Retour arrière provoque un éboulement, G dégage. La Terre reste protégée.
-5. Le chapitre 16 de SPEE-Bible.html détaille les relevés PLY, les conditions météo et les limites des données. Les indications les plus récentes priment sur les commandes des chapitres archivés.
-
-Chapitre 15 · Horizons
-
-La Terre est protégée. Toutes les commandes de creusement concernent les autres mondes solides. Les anciennes cuvettes terrestres enregistrées avec le chapitre 14 restent visibles.
-
-1. En vol planétaire terrestre, P ouvre la carte des 16 repères. Dans la pause, Photos aériennes donne accès aux orthophotos XYZ du joueur. Relief local lit les HGT et les PNG Terrarium. Le fond mondial de la NASA fonctionne hors ligne. Les téléchargements EOX, Mapzen et OpenFreeMap sont facultatifs. Les relevés réels détaillés dépendent des régions disponibles.
-2. Pour observer une migration, choisis Finnmark ou Yukon Flats. Les autres couloirs traversent la Bohême, la Tarentaise et le Dornod. Le calendrier du jeu règle les déplacements. À pied, garde tes distances et examine les traces avec L. L’atlas autonome montre deux issues possibles d’une poursuite en Alaska.
-3. Sur les 29 autres mondes solides du système solaire, descends à pied loin de la navette et du point de retour. N creuse une fosse. J ouvre une galerie, puis la prolonge à moins de 5 m du front. N ou J déblaye les gravats. B permet de faire demi-tour.
-4. Sur Féraar, ouvre le bilan Faune. G fore à la surface et dérange les animaux. B ouvre une rampe puis prolonge la galerie à moins de 3 m du front. Aux tronçons 3 et 5, approche des gravats puis utilise G. Recule pour rejoindre la coque. Chaque galerie est droite et limitée à 54 m avec la rampe. La simulation animale mémorise huit régions, jusqu’à 384 animaux.
-5. Pour ajuster les nuages et la houle, ouvre Affichage et performances. Économie, Adaptatif et Haute définition ajustent le coût de la traversée. Les vagues sont visuelles. Les mesures sur carte graphique physique restent à effectuer.
-
-Itinéraire du chapitre 14
-
-1. Dans le Registre terrestre, ouvre le site 01 et engage T-CT-01A. À pied, suis la flèche. L examine le premier indice puis T et L permettent de lire la trace suivante en thermique. En cas de crue, reviens vers le sec ou gagne le refuge. R guide vers la coque, E permet de remonter. Les contrats et les qualifications restent propres au SPEE.
-2. Sur Terre, le creusement est désactivé. En pause, ouvre Affichage et performances pour afficher les compteurs.
-3. Depuis Vaisseau-mère, Y ouvre les routes. Saisis C0DE-2A7B-104F, clique sur Ouvrir puis engage le transit. J inverse un transit en cours. Les 18 systèmes du registre et les 2⁴⁸ adresses utilisent des distances locales métriques et des durées de saut comprimées.
-4. À l’arrivée, E prend le quai du relais. I ouvre la station. Rejoins le comptoir à pied ou clique sur sa destination. E ouvre le terminal. Cède deux unités de fer, X ferme le panneau. Demande une caisse au fret, attends le chariot, puis retire-la. H guide vers la cabine, E permet de remonter, un autre E de quitter le quai.
-5. Sélectionne Féraar 104F I, presse J et attends la fin du saut. N engage l’approche et stabilise à 16 m du sol. Espace et C rendent le pilotage vertical. Sous 40 m, E pose la navette. Un autre E fait sortir. G à pied creuse à 5 m par paliers jusqu’à 6 m de profondeur. Le journal conserve jusqu’à 128 excavations.
-6. Reviens à moins de 12 m de la navette, E embarque, N rejoint l’orbite. K retourne au Soleil. Garde au moins 14 points de charge. La sauvegarde en cours permet de retrouver la surface et les forages. Chaque monde extérieur utilise un relief de fiction et une simulation locale de sa faune.
-7. Mercure, Vénus, Cérès et Encelade rejoignent la Lune et Mars pour l’altimétrie issue d’observations. Les détails sous la maille des grilles restent simulés. Le fichier SPEE-Bible.html réunit les contrôles, les sources et les limites.
-
-Nouveautés du chapitre 13
-1. Sur l’atlas terrestre, ouvre le Registre avec Y et choisis l’Okavango. Descends avec C ou N. E se pose et ouvre la rampe. À pied, avance vers le repère avec le masque actif et utilise L à moins de 7,5 m. G active le camouflage. Reviens par la rampe et remonte avec E.
-2. En orbite terrestre, Y puis Registre Terre vise un site sans déplacer la coque. Le vaisseau-mère sert de base orbitale. Prends la navette pour l’approche.
-3. En vol, Y ouvre aussi la galaxie. Essaie Nivalis, E pour prendre le quai, accepte une commande et sors avec E. Choisis Nivalis-K, J pour le saut et L pour le relevé. Reviens au quai pour remettre ton rapport. K retourne au Soleil.
-4. En navette, survole la Lune et Mars sur les altitudes LOLA et MOLA. Près du vaisseau-mère, U affiche le couloir de retour. R pointe le nez. Pilote avec ZQSD ou WASD et freine avec X. Les bras du berceau prennent le relais à 3,25 m.
-5. U ouvre l’atelier sur Terre et au hangar. Construis un poste, le vestibule puis les ailes. Depuis la pause générale, Expédition complète exporte la mission, le matériel, les bases et le Registre. Au retour, vérifie le résumé avant de remplacer le terrain partagé.
-6. La bible illustrée comporte 101 fiches et sept profils interactifs. SPEE-18-suivi.xlsx distingue les 20 reconnaissances des 59 lignes de contrats de campagne et des 28 annexes.
-
-Première traversée libre
-1. Ouvre Vaisseau-mère. Sélectionne Lune et appuie sur J. Le système vérifie les obstacles et engage la charge au départ. Tu peux modifier le cap, appuyer de nouveau sur J pour couper le saut ou sur X pour freiner.
-2. En orbite lunaire à 100 km, touche B pour engager l’impulsion et tourne avec les flèches. X freine. Choisis Terre et presse J pour revenir. Si la Lune masque la route, contourne-la. K change de repère entre orbite et espace interplanétaire quand les conditions le permettent.
-3. En navette, C descend. Espace remonte. Le passage à 120 km autour de la Terre se fait automatiquement en gardant les commandes. Dans le plan de vol, marque une destination et pilote vers elle. R permet d’activer le guidage à la demande. Les commandes de poussée annulent une approche.
-4. Autour de la Terre, sous 200 m/s et sans accélération, L lance la prospection et G extrait le minerai. Déplace-toi ou brouille les drones avec L. Quitter permet de reprendre le voyage.
-5. U ouvre l’atelier au hangar et sur Terre. Accepte un contrat, récolte à pied, fabrique, établis une balise, un poste ou une réserve de cellules. Une cellule fournit jusqu’à 45 points d’énergie au moteur spatial. Stock et installations restent locaux au profil du navigateur, hors export de la mission.
-6. Hors Terre, 29 mondes solides permettent la pose en navette sur un terrain local simulé. Espace pour décoller et regagner l’orbite. H vise le monde du vaisseau-mère, J permet de le rejoindre, puis H demande l’amarrage.
-7. Le Soleil et les géantes se visitent à distance. Les distances physiques sont en mètres. La gravité interplanétaire suit le catalogue solaire. Propulsion rapide et activités spatiales sont des mécaniques fictives. Les cartes et le relief restent de résolution variable.
-
-Vol libre depuis la passerelle
-1. Vaisseau-mère donne la main à la passerelle. V alterne poursuite et vue subjective. ZQSD ou WASD pour accélérer et dériver, flèches ou glissement pour orienter le nez, Espace et C pour monter ou descendre, Maj pour renforcer la poussée. X pour freiner.
-2. E stabilise le vaisseau-mère et rejoint le hangar. Avance au siège puis E et E pour lancer la navette. Sans destination, la sortie se poursuit en vol spatial. La navette conserve son élan après séparation.
-3. P ouvre le globe. Vise au clic ou choisis GPS, par exemple 52.53 et 13.46 pour Berlin. Zoom local cadre la zone. La molette ou deux doigts rapprochent la vue jusqu’à 150 m. Sélectionne Marquer le point ou Approche assistée en navette. F change la vitesse du temps. R reprend le guidage.
-4. La navette passe en survol terrestre quand elle franchit 120 km en descente manuelle. E engage la descente guidée vers la cible ou la verticale du vaisseau. À bord après la sortie au sol, Vers l’espace remonte au seuil spatial. H dans l’espace rejoint la baie et lance les 20 secondes d’amarrage. X interrompt la manœuvre. F accélère.
-5. Les options Satellite HD et Routes et bâtiments en ligne envoient les identifiants des tuiles aux fournisseurs concernés. L’atlas hors connexion utilise les données embarquées. Les images du monde entier n’ont pas toutes la même résolution. La météo, les commandes, les seuils de treuil et le maintien en vol sont simulés.
-6. Photos satellite en option · EOxCloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0. Reprojection et éclairage du jeu. https://cloudless.eox.at/ · https://maps.eox.at/ · https://creativecommons.org/licenses/by/4.0/ . Données cartographiques © OpenFreeMap, OpenMapTiles et contributeurs OpenStreetMap · ODbL 1.0.
-
-Départ du vaisseau de clan avec mission guidée
-1. Ouvre l’atlas, vérifie le temps réel ×1 et choisis Riviera · Trois escales ou une autre destination. Garde Vaisseau. Pour les sites ordinaires, active le guidage dans Insertion. E ouvre le hangar.
-2. Avance au centre de la rampe avec Z ou W. E pour t’asseoir. Lis le site sur le tableau de bord. E pour décoller.
-3. La caméra filme la coque par l’arrière pendant 7,5 s de sortie, puis pendant la descente. X permet de renoncer. La pause garde ta progression. Le trajet complet jusqu’au pilotage à Monaco dure environ 9 min 28 s à ×1. F accélère une fois le sas dégagé.
-4. À 42 m de l’aire ou au-dessus des obstacles, le vol libre te rend la main. V change de vue. E pour poser l’appareil, E pour sortir. Sur Riviera, vérifie les trois escales et le quai du port Hercule.
-
-Secours et pistage dans Terre entière
-1. Dans ce mode de vol libre, H à pied appelle la navette jusqu’à 12 km. Au besoin, suis la flèche vers le repli. H ou X interrompt la récupération. Le câble remonte le pilote puis la navette vise 408 km. Orages, rafales et visibilité peuvent empêcher la prise.
-2. Échap à bord indique les noms des dalles HGT et PNG Terrarium sous la coque. Ces fichiers restent locaux. Il faut les sélectionner de nouveau après fermeture.
-3. Sur SPEE-Carte.html, ouvre le suivi des migrations au Finnmark et en Alaska. Fais défiler le temps pour observer la poursuite en Alaska. La simulation jouable ajoute les réactions aux déplacements du pilote.
-
-Du port à 408 km
-1. Ouvre Terre entière. Si un vol existe déjà, reprends-le ou choisis un nouveau départ à Monaco. J cherche le prochain midi éclairé. Deux pressions sur F depuis le départ activent Grand trajet.
-2. Presse O pour la descente. Après la pose et la sortie, presse O pour marcher jusqu’au poste. À l’arrêt, masque en place, presse O pour relever le terrain. L’éclaireur rejoint la coque, remonte et repart à 408 km. X interrompt la manœuvre.
-3. L effectue une lecture du masque pour cinq points de réserve. Vise une trace puis son auteur. K ouvre le carnet et montre les rapprochements. Au poste, L valide le relevé et déclenche le retour.
-4. Le carnet local conserve les 24 dernières fiches dans ton navigateur, à part des sauvegardes de campagne. I fige le cadre pour une photo. Après la prise de vue, la vignette du carnet est téléchargeable.
-5. Pour observer les huit rennes, ouvre P et choisis Finnmark. Marque le point puis presse R. Reprends le repère à l’arrivée. Approche à pied depuis plus de 55 m. Essaie le curseur de SPEE-Carte.html pour voir les quatre étapes du trajet simulé, au printemps et en automne.
-6. P donne aussi accès aux extraits de New York et de Singapour. À bord, Échap permet d’ouvrir les dalles HGT et les tuiles OpenMapTiles de zoom 14. Les secteurs détaillés dépendent de la couverture disponible. Les deux services en ligne facultatifs reçoivent les numéros de tuiles et l’adresse IP lorsqu’ils sont activés. Ils restent coupés par défaut.
-7. Les fichiers locaux doivent être sélectionnés de nouveau après une sortie du vol. Les sources sont verrouillées pendant une pose et à pied. Le signet, le carnet et les alertes animales sont liés au navigateur utilisé.
-
-Deuxième sortie · Du Léman à la rampe
-1. Ouvre Terre entière, puis P et Léman. Marque le point puis presse R. Depuis l’allure de départ, deux pressions sur F activent Grand trajet. Après l’arrivée, J avance jusqu’au prochain midi éclairé et N descend à 12 m. Le lac est à 372 m au-dessus de la mer. E refuse la pose.
-2. Appuie sur P, choisis Léman puis Trouver une rive. Le cercle central propose une aire. Le cap influe sur le choix. Les flèches et le toucher déplacent le repère. Les boutons + et − changent la largeur observée de 200 m à 12,8 km. Le bouton de position en haut à gauche recentre la vue sur le pilote.
-3. Marque le point puis presse R, descends avec N et contrôle les instruments. E pose la coque et te fait sortir. La pente, l’eau, les appuis et le dégagement de la rampe peuvent bloquer la manœuvre. Marche quelques mètres, retourne à la coque avec R puis remonte à bord avec E.
-4. Si l’expédition permet encore de choisir son site, Préparer une mission ici transfère les coordonnées à l’atlas. L’insertion et la récupération se font ensuite en mission locale avec le vaisseau, la capsule ou le harnais.
-5. Pour changer de milieu, essaie la Seine ou le Titicaca. Tu peux viser n’importe quelles coordonnées. SPEE-Carte.html réunit 2 409 repères en eau et les cartes du relief, des milieux et des eaux intérieures. La carte et le jeu sont indépendants.
-6. Si un ancien signet de vol n’est plus sûr, le pilote reprend à 12 m au-dessus du terrain. Les sauvegardes GPS et les missions de la version 7 gardent leur terrain antérieur.
-
-La Terre entière en vol libre
-1. Ouvre Terre entière depuis la carte terrestre. Le départ de Monaco se fait à 140 km. P ouvre le plan de vol. Sélectionne Sahara et Marquer le point puis R ou choisis un point quelconque, y compris au-dessus de la mer. F deux fois depuis le départ active Grand trajet.
-2. ZQSD ou WASD déplace la coque. Espace et C changent l’altitude. X freine, R relance le guidage vers la cible quand elle est encore en mémoire. V change de vue. Les flèches et le glissement commandent le regard.
-3. À l’arrivée, J avance jusqu’au prochain midi éclairé. Attention, pendant la nuit polaire la date peut avancer de plusieurs mois. N descend à 12 m du sol, E pose la coque puis fait sortir le pilote. Si la rampe ou une aile est au-dessus de l’eau, éloigne-toi de la rive.
-4. À pied, M retire ou remet le masque. T utilise la vision thermique. G actionne le camouflage. Les deux systèmes consomment une réserve commune. Coupe-les pour la recharger. I ouvre le mode photo et E exporte une image PNG. Échap quitte le cadrage.
-5. R remonte le chemin vers la coque, E permet de rembarquer à moins de 13 m. H lance une montée vers 408 km. Après stabilisation, H vise 20 000 km.
-6. Échap met en pause. Le vol possède un signet local unique, indépendant de la sauvegarde et des exports de mission. À la prochaine ouverture de Terre entière, choisis Reprendre le vol. Remplacer le vol par ce départ remplace le signet. Ne change pas de navigateur ou d’adresse si tu veux le conserver.
-7. Survole une terre et sélectionne Préparer une mission ici avant d’avoir commencé les relevés. Tu retrouves le choix d’insertion dans l’atlas. Le relief et le biome suivent les coordonnées hors données locales plus fines. La mission charge sa propre bande de pose. Les anciens points GPS gardent leur terrain. Les nouvelles missions de rive reprennent les eaux du survol.
-8. Ouvre SPEE-Carte.html pour comparer les milieux et le relief sur 1 036 800 points. La carte est utilisable avec les flèches du clavier ou au toucher.
-9. Ouvre SPEE-Bible.html pour parcourir sept coupes interactives de la Terre. Le vol utilise les distances WGS84, le relief historique NOAA ETOPO5 de pas 5 minutes d’arc, les côtes Natural Earth et les couleurs NASA Blue Marble. Les détails de proximité sont simulés. Bâtiments et rues se trouvent dans les missions équipées de données locales.
-
-Sous le viaduc du Larvotto
-1. Dans la liste des sites sur Terre, choisis Missions régionales → Larvotto · Sous le viaduc. Tu peux aussi ouvrir Échap puis choisir Sous le viaduc depuis la carte. Le jeu sélectionne le vaisseau.
-2. Appuie sur E pour entrer au hangar. Avance au siège avec Z ou W, puis confirme avec E au siège et dans le cockpit. F accélère la descente. En vol libre, E pose le vaisseau sur son aire et E te fait descendre par la rampe.
-3. Sur le plan, suis la ligne jusqu’au point 1. R engage le guidage et F accélère la marche à ×8. E valide à moins de 2,5 m de la balise. Repars avec R puis F. Passe au nord du pont, longe le côté est et reviens au point 2, sous le premier. Confirme avec E. Tu peux marcher toi-même à tout moment.
-4. Appuie sur H sous le pont. Le tablier bloque le câble. Le repère vert suggère une verticale proche. Tu peux suivre le cap et la distance, ou bien presser R puis F pour aller à l’aire de récupération balisée. Lorsque le ciel est libre, H demande le rappel. X annule avant l’accrochage. Tu peux également regagner ta rampe à pied.
-5. Le treuil remonte le pilote. F accélère la remontée orbitale, E confirme l’amarrage. Avance jusqu’à la borne du hangar. Dépose le rapport avec E puis ouvre Échap pour consulter les deux relevés.
-
-Trois escales sur la Riviera
-1. Ouvre la liste Site de reconnaissance et choisis Riviera · Trois escales. Garde Vaisseau. Avance au hangar avec Z ou W et presse E au siège puis dans le cockpit. F accélère les trajets.
-2. En vol libre, E pose le vaisseau, puis E ouvre la sortie. À pied, vise la balise à moins de 23 m et presse E. La coche du port Hercule apparaît à gauche.
-3. Pour continuer en vol, fais B pour te retourner sur le quai, marche jusqu’à la rampe et utilise E pour embarquer puis E pour décoller vers Cap-d’Ail. F accélère le guidage à ×8. En vol libre, N change de destination, R réactive le guidage. Recommence à Cap-d’Ail et Roquebrune.
-4. Si tu préfères marcher, N après un relevé suit les rues vers l’escale suivante. F accélère à ×24. R réactive le guidage si tu reprends la main. X quitte la marche guidée. Le vaisseau reste à sa place. Une fois arrivé, H le rappelle sur un terrain dégagé.
-5. Le troisième relevé terminé, remonte, décolle et confirme l’amarrage en orbite. Avance à la borne et dépose le rapport. X à bord sur le sol permet de repartir avec un bilan partiel. Le journal retient le meilleur résultat en une seule sortie.
-
-Pistes croisées sur Verdant
-1. En vaisseau sur Verdant, dès la sortie à pied, N active la piste et le troupeau de vingt animaux. Deux d’entre eux laissent des empreintes lisibles. Choisis cette option avant de lire les indices du parcours classique.
-2. Vise la boue au pied de la rampe et utilise E à moins de 7 m. Le secteur ambre donne une direction probable. Observe le sol près du tronc et compare les pistes dans Échap → Lectures de terrain.
-3. P quitte le pisteur. À moins de 23 m, confirme l’animal visible avec E. Regagne le vaisseau et rapporte l’observation au hangar. La piste est confirmée si au moins une des marques lues provenait de cet animal.
-4. Observe le groupe à droite de la rampe. Regarde Échap → Verdant · Mémoire du troupeau et compare les fuites après une autre sortie.
-
-Première piste classique sur Verdant
-1. Ouvre la pause avec Échap puis choisis Prochaines expéditions et Verdant. Tu peux aussi sélectionner directement Verdant dans la liste terrestre.
-2. Sur l’atlas, clique sur le temps qu’il fait pour comparer six créneaux. Le 20 mars 2026 à 13 h UTC est dégagé. Pour essayer l’orage, ouvre Système solaire, règle le 20 mars 2026 à 16 h 55 puis applique l’heure à la mission terrestre.
-3. Choisis Vaisseau et rejoins le hangar. Avance au centre de la rampe avec Z ou W et presse E au siège. E lance le départ. La descente suit automatiquement. F accélère. En vol libre, V permet de consulter les instruments. E déclenche la pose puis ouvre la sortie.
-4. Appuie sur P ou sur Pisteur. Dirige-toi à droite de la rampe. Regarde le sol à 4 ou 5 m de chaque indice et utilise E. Suis l’empreinte, les tiges couchées et la piste fraîche. La vision thermique et le pisteur se partagent le capteur. Le chargement d’une sauvegarde conserve les analyses.
-5. Relève les yeux et vise la faune à moins de 23 m. E enregistre l’observation. Retourne à la rampe en suivant la flèche. E pour remonter puis décoller et confirmer l’amarrage en orbite. Avance jusqu’à la borne entre les deux consoles pour déposer ton rapport.
-6. Échap affiche ta progression sur 30 mondes, 90 sites du catalogue dont 7 quartiers OSM, plus les pistes, les échantillons et les retraits. Le journal garde 512 conclusions distinctes. Les suggestions évoluent avec les résultats.
-
-Photographie et qualité
-I ou l’icône appareil photo fige la scène à pied, dans le hangar ou en vol libre. Glisse pour cadrer, V change la vue et E enregistre une photo PNG. La grille d’aide au cadrage reste hors du fichier. I ou Échap reprend la mission.
-Dans la pause, Affichage et performances permet de choisir Adaptatif, Économie ou Haute définition et de suivre les images par seconde. Le réglage de qualité est local au navigateur.
-
-Première expédition lunaire
-1. Ouvre Système solaire. Choisis Lune, puis Préparer une mission, Tsiolkovski et Vaisseau. Garde le temps accéléré. Rejoins le hangar.
-2. Avance au centre de la rampe avec Z ou W, appuie sur E au siège puis E dans le cockpit. Le transfert débute après la sortie. F accélère les trajets. X en transit déclenche un demi-tour. Le bouton Son active les effets.
-3. La descente commence automatiquement à l’arrivée en orbite lunaire. En vol libre, E pose le vaisseau, puis E permet de sortir par la rampe.
-4. Appuie sur R pour rejoindre le premier dépôt, puis E pour prélever quand l’action s’affiche. Répète deux fois. Le plan est orienté au nord. Le point blanc représente l’extraction.
-5. R te ramène à la rampe. Appuie sur E pour embarquer, puis de nouveau pour décoller. En orbite, E lance le retour vers la Terre et l’amarrage. Avance jusqu’à la borne au fond du hangar. Dépose le rapport avec E et consulte le journal avec Échap.
-
-Autres expéditions
-Mars — Prépare Jezero en capsule. À l’altitude de largage, E déclenche la séparation. Après la collecte, rejoins le sas et appuie sur H. Le vaisseau récupère la capsule au treuil.
-Monaco — Choisis Capsule puis rejoins le hangar. Sur Terre, le largage s’effectue à 15 600 m. Au sol, vise la balise ambre à moins de 23 m et appuie sur E. Fais demi-tour avec B puis récupère la capsule avec H au sas.
-Verdant — L’île fictive se parcourt en vaisseau et à pied. Au sol, saute par-dessus le tronc ou contourne-le, puis observe l’animal.
-Harnais — E déclenche le saut, à 3 600 m sur Terre. Le freinage terminal est automatique. H demande une extraction en zone dégagée. Pendant la chute, X programme ou annule la récupération directe. Sur Vénus, la pression et la chaleur interdisent ce mode.
-
-Commandes
-ZQSD ou WASD pour marcher, Maj pour courir, flèches ou glisser pour regarder, V pour la vue, Espace pour sauter, T pour la vision thermique, M pour le masque sur Terre et G pour le camouflage. En vol, Espace monte, C descend, R rejoint l’aire de pose. X interrompt une approche. Échap affiche les commandes manette et les sauvegardes. La combinaison garde le masque scellé hors Terre. Quand la réserve EVA est épuisée, rejoins le point de retour ou demande une extraction.
-
-Fichiers joints
-La bible illustrée SPEE-Bible.html contient le nouveau chapitre avec sept coupes de terrain interactives et 101 fiches, accessibles hors connexion. Larvotto.geojson regroupe les deux balises superposées, les trois étapes et l’axe du pont. Les hauteurs relatives sont des propriétés de jeu. Riviera.geojson contient les trois parcours et les six points de jeu pour les comparer dans QGIS. Les tracés sont dérivés de données © OpenStreetMap contributors du 5 mars 2016, sous licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Ils servent à l’étude du jeu et ne conviennent pas à la navigation réelle.
-
-Cartes et limites
-Les distances suivent l’ellipsoïde WGS84. La grille NOAA couvre toute la Terre à 5 minutes d’arc. Natural Earth au 1:10 000 000 fournit les côtes, les grands lacs et des axes de rivière. Sur 1 346 plans d’eau, 118 niveaux disposent d’une référence documentée. Les autres sont estimés. Les largeurs fluviales sont simulées et certaines embouchures restent disjointes. La Riviera et Vaduz incluent des grilles régionales plus fines. Les autres données HGT facultatives s’ajoutent avant la compilation. Les crédits sont accessibles dans la pause et la bible.
-La traversée de 6,36 × 5,33 km reprend trois quartiers dans un même extrait de 2016, mer comprise. Les hauteurs des immeubles, les dimensions du pont et le relief sont approximatifs. Dans Échap → Affichage et performances, le compteur de façades suit le détail des bâtiments à proximité. Les sept extraits de Monaco, Cap-d’Ail, Roquebrune, New York, Baltimore, Vaduz et Singapour sont historiques (2015, 2016, 2019). © OpenStreetMap contributors, ODbL 1.0. Les hauteurs et largeurs absentes sont estimées. Les données dérivées et leurs sources sont accessibles en pause. Le plan affiche un cercle de pose et un bouton de zoom ×1, ×3 ou ×8. Le sol utilise le relief SRTM3 sur une partie de la Côte d’Azur et Copernicus GLO-30 à Vaduz. New York, Baltimore et Singapour ont un sol plat dans les extraits intégrés.
-+ OSM ajoute jusqu’à six autres quartiers à partir d’un petit extrait XML .osm avec bounds ou d’un JSON SPEE. Une tuile brute .hgt est facultative.
-Les dimensions et positions sont métriques. Les cartes ne reproduisent pas chaque rue dans le monde. Les missions à pied restent sectorisées. Hors Terre, 61 repères et des points libres permettent de parcourir des secteurs générés de 700 × 700 m. Les éphémérides sont approchées et la propulsion interplanétaire est fictive. Le Soleil et les quatre géantes restent en observation.
-Le fichier autonome comprend SPEE seul. Le Hunter Speeder reste présent dans le jeu principal.
+Les crédits des données de carte sont intégrés dans le jeu, la bible et l’atlas.
