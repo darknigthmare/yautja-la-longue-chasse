@@ -227,6 +227,33 @@ function darkSpear(s: Smith) {
   s.blade(scaled(leafTip, 1, .8), {color: tone.steel, thick: .024, bevel: .012}); s.point(.72, 1, .16, .026, tone.dark, 3, tone.steel);
   s.horn([[.36, .02, 0], [.5, .032, 0], [.64, .014, 0]], [.012, .01, .002], tone.steel, 7); s.point(-.84, -1, .22, .017, tone.steel);
 }
+/** Three points on a drawn-out shaft: a silver barbed one in the middle, two dark hooked ones that lean back towards it. */
+function trident(s: Smith) {
+  // Two bright rails over a black core, thinner at each stage, held by housings with a red lamp.
+  for (const [a, b, r] of [[-.2, .76, .0135], [-.62, -.16, .0115], [-1.02, -.58, .0085]]) {
+    s.rod(a, b, r, tone.black, r, 10);
+    for (const w of [-1, 1]) for (const v of [-1, 1]) s.tube([a, v * r * .62, w * r * .72], [b, v * r * .62, w * r * .72], r * .34, r * .34, tone.silver, 6);
+  }
+  for (const [u, r] of [[.3, .026], [-.18, .025], [-.6, .021]]) {
+    s.rod(u - .055, u + .055, r, tone.dark, r * .86, 9); s.ring(u - .055, r * .92, .0045, tone.black); s.ring(u + .055, r * .82, .0045, tone.black);
+    for (const v of [-1, 1]) s.horn([[u - .1, v * r * .6, 0], [u - .02, v * r * 1.32, 0], [u + .05, v * r * 1.2, 0], [u + .12, v * r * .6, 0]], [.003, .0085, .007, .001], tone.black, 7, .8);
+    s.slit(u, .004, r * 1.0, .03, .5, tone.red, .009); s.slit(u, -.006, r * 1.0, .02, -.6, tone.red, .006);
+  }
+  s.wrap([-.1, 0, 0], [.2, 0, 0], .0175, tone.wrap, 15);
+  // The cross: a knotted head with fins thrown back over the shaft.
+  s.horn([[.6, 0, 0], [.67, 0, 0], [.745, 0, 0], [.82, 0, 0]], [.015, .027, .036, .02], tone.dark, 12, .85); finned(s, .7, -1, .027, .1, tone.black, 5); s.ring(.765, .034, .005, tone.steel);
+  const half: UV[] = [[.76, .02], [.8, .034], [.808, .019], [.835, .018], [.868, .036], [.874, .018], [.9, .017], [.932, .033], [.938, .016], [.985, .015], [1.035, .046], [1.045, .03], [1.075, .031], [1.092, .037], [1.1, .024], [1.225, 0]];
+  s.blade([...half, ...flip(half).reverse().slice(1)], {color: tone.silver, edge: 0xe4eaec, thick: .021, bevel: .014, holes: [[[.985, 0], [1.03, -.006], [1.075, 0], [1.03, .006]]]});
+  const side: UV[] = [[.742, .018], [.748, .062], [.722, .098], [.676, .118], [.622, .139], [.676, .166], [.732, .181], [.79, .18], [.838, .162], [.872, .176], [.876, .153], [.925, .148], [.957, .163], [.96, .14], [1.01, .133], [1.036, .146], [1.042, .124], [1.1, .112], [1.165, .078],
+    [1.09, .096], [1.03, .108], [1.004, .098], [.992, .115], [.94, .122], [.91, .11], [.9, .126], [.85, .128], [.812, .124], [.794, .108], [.79, .088], [.838, .068], [.796, .058], [.79, .02]];
+  for (const v of [1, -1]) {
+    s.blade(v > 0 ? side : flip(side), {color: 0x3a3735, edge: 0x6a645d, thick: .026, bevel: .009});
+    // Swollen like a knuckle where it turns.
+    s.horn([[.765, v * .02, 0], [.758, v * .085, 0], [.75, v * .136, 0], [.8, v * .153, 0], [.88, v * .142, 0]], [.02, .018, .023, .019, .004], 0x4a4038, 11, .95); s.horn([[.74, v * .13, 0], [.68, v * .137, 0], [.625, v * .138, 0]], [.015, .009, .001], 0x5b4c40, 8, .9);
+  }
+  // A small claw closes the butt.
+  s.rod(-1.05, -1.0, .014, tone.dark, .012, 9); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU; s.horn([[-1.02, Math.sin(a) * .012, Math.cos(a) * .012], [-1.075, Math.sin(a) * .027, Math.cos(a) * .027], [-1.145, Math.sin(a) * .007, Math.cos(a) * .007]], [.006, .0065, .0006], tone.steel, 7); }
+}
 
 /* --- Glaives -------------------------------------------------------------------------------------- */
 function hookGlaive(s: Smith) {
@@ -312,6 +339,59 @@ function notchSword(s: Smith) {
   const outline = bent([[.1, .02], [.3, .026], [.42, .03], [.45, .05], [.49, .034], [.53, .055], [.57, .038], [.61, .06], [.65, .042], [.69, .062], [.73, .045], [.82, .03], [.93, -.02], [.83, -.052], [.68, -.066], [.5, -.056], [.3, -.036], [.1, -.02]], .07, .3, .65);
   s.blade(outline, {color: 0xa8895f, edge: tone.pale, thick: .013, bevel: .014, holes: [scaled(Array.from({length: 14}, (_, i): UV => [Math.cos(-i / 14 * TAU), Math.sin(-i / 14 * TAU)]), .009, .7, .012)]});
   s.horn([[-.14, -.02, 0], [-.05, .004, 0], [.12, 0, 0]], [.02, .021, .024], tone.leather, 10, .7); s.horn([[-.13, -.02, 0], [-.18, -.045, 0]], [.02, .012], tone.leather, 9, .7); s.ring(.11, .024, .006, tone.steel);
+}
+/** No round guard: dark red strands grow out of the grip and hold the root of a long bright blade. */
+function katana(s: Smith) {
+  const arc = (pts: readonly UV[]) => bent(pts, .075, .2, 1.15);
+  s.blade(arc([[.2, .024], [.7, .0245], [1.2, .023], [1.285, .02], [1.36, .004], [1.29, -.016], [1.2, -.021], [.7, -.024], [.2, -.024]]), {color: 0xaab4ba, edge: 0xf0f5f7, thick: .013, bevel: .011});
+  // The temper line, and the fine joints across it.
+  for (const w of [-1, 1]) {
+    for (let i = 0; i < 15; i++) { const [[u, v]] = arc([[.5 + i * .052, -.0085 + .0022 * Math.sin(i * 2.1)]]); s.add(new T.BoxGeometry(.0012, .0022, .056).rotateX(.075 / 1.15 + .05 * Math.cos(i * 2.1)), tone.steel, w * .0064, v, -u); }
+    for (const at of [.62, .84, 1.06]) { const [[u, v]] = arc([[at, -.001]]); s.add(new T.BoxGeometry(.0012, .036, .002).rotateX(.35), tone.steel, w * .0064, v, -u); }
+  }
+  const root = 0x571c1b;
+  s.horn([[.1, 0, 0], [.2, .004, 0], [.34, .004, 0], [.42, .004, 0]], [.021, .034, .027, .009], root, 12, .6);
+  for (const w of [-1, 1]) for (const [v0, v1, far, tint] of [[.026, .036, .5, root], [.012, .02, .44, tone.black], [-.002, .0, .47, root], [-.016, -.02, .4, tone.black], [-.026, -.034, .45, root]] as const)
+    s.horn([[.06, v0 * .7, w * .014], [.16, v0 * 1.35, w * .023], [.3, v1, w * .019], [far, v1 * .75 + .008, w * .0075]], [.006, .0088, .0066, .0008], tint, 7);
+  s.horn([[.33, .034, 0], [.4, .047, 0], [.485, .043, 0]], [.006, .0075, .0008], tone.gold, 7, .8); s.horn([[.35, -.028, 0], [.41, -.034, 0], [.475, -.026, 0]], [.005, .006, .0008], tone.gold, 7, .8);
+  s.wrap([-.22, 0, 0], [.09, 0, 0], .019, tone.redwood, 15, .0205);
+  s.rod(-.26, -.215, .0215, tone.redwood, .023, 10); s.ring(-.262, .02, .0045, tone.gold); s.point(-.262, -1, .085, .018, tone.gold);
+}
+/** One of the two temple sabres: ivory collar with its lamp, fluted plates, lights along the back, a broad rising point. */
+function templeSabre(s: Smith) {
+  const steel = 0x596067;
+  s.blade([[.06, .036], [.2, .035], [.24, .041], [.3, .037], [.4, .044], [.56, .056], [.61, .074], [.68, .072], [.79, .074], [.92, .082], [.82, .012], [.73, -.03], [.63, -.056], [.53, -.058], [.475, -.03], [.4, -.022], [.27, -.028], [.06, -.034]], {color: steel, edge: 0xa7b0b7, thick: .014, bevel: .0085});
+  // Plates laid one on the next, each fluted like a fan; a red light where two of them meet.
+  for (const [u0, u1] of [[.12, .2], [.2, .3], [.3, .415], [.415, .56]]) for (const w of [-1, 1]) {
+    s.blade([[u0, .03], [u1 - .012, .034 + (u1 - .3) * .05], [u1, .012], [u1 - .02, -.016], [u0, -.024]], {color: 0x474d54, edge: tone.silver, thick: .004, bevel: .003, w: w * .0072});
+    for (let i = 0; i < 7; i++) { const t = i / 6, long = (u1 - u0) * .62; s.add(new T.BoxGeometry(.0014, .0018, long).rotateX((t - .5) * .42), tone.pale, w * .0096, -.014 + t * .036, -(u0 + .016 + long / 2)); }
+  }
+  for (const [u, v] of [[.2, .036], [.3, .038], [.415, .045], [.565, .06]]) { s.add(new T.BoxGeometry(.0205, .02, .013).rotateX(.75), tone.black, 0, v - .004, -u); s.slit(u, v - .002, .0108, .018, .75, tone.red, .0055); s.add(new T.BoxGeometry(.011, .004, .017).rotateX(.75), tone.red, 0, v + .006, -u - .004, true); }
+  // Carved collar: a wing lies along the back, two lips close on the root of the blade.
+  s.horn([[-.01, 0, 0], [.035, .004, 0], [.085, 0, 0]], [.026, .046, .034], tone.ivory, 14, .62);
+  s.horn([[.03, .036, 0], [.09, .06, 0], [.15, .058, 0], [.205, .044, 0]], [.012, .0155, .01, .001], tone.ivory, 9, .8); s.horn([[.02, .04, 0], [.055, .078, 0], [.1, .088, 0]], [.01, .009, .001], tone.bone, 8, .7);
+  s.horn([[.03, -.034, 0], [.08, -.05, 0], [.13, -.036, 0]], [.012, .0125, .001], tone.ivory, 9, .8);
+  for (const w of [-1, 1]) { s.add(new T.TorusGeometry(.0165, .004, 7, 22).rotateY(Math.PI / 2), tone.bone, w * .029, .002, -.04); s.add(new T.SphereGeometry(.0125, 12, 8).scale(.5, 1, 1), tone.red, w * .029, .002, -.04, true); s.horn([[.0, .018, w * .022], [.045, .032, w * .026], [.1, .022, w * .016]], [.003, .005, .001], tone.bone, 6); }
+  s.wrap([-.165, 0, 0], [-.005, 0, 0], .0205, 0x5a3328, 8); s.rod(-.2, -.16, .025, tone.ivory, .023, 9); for (const w of [-1, 1]) s.add(new T.SphereGeometry(.009, 10, 7).scale(.5, 1, 1), tone.red, w * .0235, 0, .18, true);
+}
+/** The whole cutting side burns red, from the point down to the round notch before the guard. */
+function emberBlade(s: Smith) {
+  const k = 1.22, put = (pts: readonly UV[]): UV[] => scaled(pts, k, .1);
+  const cut: UV[] = [[.737, .19], [.69, .118], [.62, .058], [.55, .024], [.49, .0045], [.43, -.012], [.37, -.024], [.345, -.026], [.326, -.006], [.24, -.012], [.16, -.022], [.09, -.036], [.05, -.047], [.052, -.03], [.045, -.012], [.026, -.004], [.006, -.012]];
+  s.blade(put([[0, .034], [.16, .036], [.36, .062], [.5, .1], [.533, .121], [.555, .113], [.62, .137], ...cut, [0, -.02]]), {color: 0x646a70, edge: 0xdfe5e8, thick: .015, bevel: .012});
+  // White hot in the middle of a red line.
+  const line = put(cut.slice(0, 16));
+  for (const [r, c, wide] of [[.0072, tone.red, 1], [.0026, 0xffc4b0, 3]] as const) s.add(new T.TubeGeometry(new T.CatmullRomCurve3(line.map(([u, v]) => new T.Vector3(0, v, -u)), false, 'catmullrom', .35), 90, r, 7).scale(wide, 1, 1), c, 0, 0, 0, true);
+  const [[ku, kv]] = put([[.345, -.02]]); s.disc(ku, kv, .015, .0135, tone.steel, 16); s.disc(ku, kv, .007, .0155, tone.dark, 12);
+  // Long scars in the flat, worn bone along the back, and the double spur of the guard.
+  for (const w of [-1, 1]) {
+    for (const [a, b] of [[[.24, .022], [.5, .082]], [[.27, .012], [.47, .054]], [[.33, .012], [.43, .03]]] as [UV, UV][]) { const [[u0, v0], [u1, v1]] = put([a, b]); s.tube([u0, v0, w * .0078], [u1, v1, w * .0072], .0016, .0008, tone.black, 5); }
+    for (const [u, v, long, r, up] of [[.1, .022, .13, .014, .02], [.125, .044, .14, .013, .004], [.19, .03, .1, .0095, .018], [.225, .052, .09, .009, .002], [.15, .006, .07, .007, -.004]] as const) s.horn([[u - .02, v - .004, w * .006], [u + long * .3, v + up * .8, w * .011], [u + long * .65, v + up, w * .0095], [u + long, v + up * .7, w * .006]], [.004, r, r * .7, .001], u > .18 ? tone.bone : tone.ivory, 8, .75);
+  }
+  s.horn([[.07, .035, 0], [.13, .056, 0], [.2, .057, 0], [.33, .05, 0]], [.014, .016, .012, .001], tone.ivory, 9, .8);
+  s.horn([[.04, .03, 0], [.075, .012, 0], [.085, -.03, 0], [.05, -.08, 0]], [.012, .024, .02, .012], tone.dark, 11, .75);
+  for (const w of [-1, 1]) s.horn([[.066, -.06, w * .006], [.05, -.11, w * .011], [.03, -.16, w * .013], [.018, -.205, w * .012]], [.011, .0095, .0065, .0006], tone.silver, 8, .7);
+  s.wrap([-.19, 0, 0], [.055, .004, 0], .0205, tone.ivory, 10, .0225); s.horn([[-.18, 0, 0], [-.215, -.004, 0], [-.25, -.022, 0]], [.022, .025, .006], tone.dark, 10);
 }
 function boneSickle(s: Smith) {
   // Ringed horn growing out of the grip and closing on itself.
@@ -523,9 +603,9 @@ function shockGauntlet() {
 }
 
 const forge: Record<string, [(s: Smith) => void, number?, number?, number?]> = {
-  'bronze-spear': [bronzeSpear], 'silver-spear': [silverSpear, .28, .42], 'quarter-staff': [quarterStaff], 'exile-spear': [exileSpear], 'dark-spear': [darkSpear],
+  'bronze-spear': [bronzeSpear], 'silver-spear': [silverSpear, .28, .42], 'quarter-staff': [quarterStaff], 'exile-spear': [exileSpear], 'dark-spear': [darkSpear], trident: [trident, .3, .42],
   'hook-glaive': [hookGlaive], 'blade-glaive': [bladeGlaive], 'skull-glaive': [skullGlaive, .62, .06], 'fang-glaive': [fangGlaive, .6, .06], 'plasma-glaive': [plasmaGlaive], 'plasma-scythe': [plasmaScythe],
-  'elder-sword': [elderSword], 'long-sword': [longSword], 'fold-sword': [foldSword], 'notch-sword': [notchSword], 'bone-sickle': [boneSickle, .66, .04], 'hand-scythe': [handScythe],
+  'elder-sword': [elderSword], 'long-sword': [longSword], 'fold-sword': [foldSword], 'notch-sword': [notchSword], katana: [katana, .24, .46, .25], 'temple-sabres': [templeSabre], 'ember-blade': [emberBlade], 'bone-sickle': [boneSickle, .66, .04], 'hand-scythe': [handScythe],
   'great-axe': [greatAxe], 'war-hook': [warHook], 'war-club': [warClub], 'rune-hammer': [runeHammer], maul: [maul],
   'rite-dagger': [riteDagger, .26, .44], 'resin-dagger': [resinDagger, .55, .1], 'claw-knife': [clawKnife],
 };

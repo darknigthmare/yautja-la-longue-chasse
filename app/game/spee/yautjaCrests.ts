@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {both, type Volume, type XYZ} from './sculpt';
-import {abs, blade, DARK, facing, laid, LENS, LIGHT, oval, PI, pit, SECOND, SIDES, sin, smooth, V, type Cast} from './yautjaCast';
+import {abs, blade, DARK, facing, laid, LENS, LIGHT, PI, pit, SECOND, SIDES, sin, smooth, V, type Cast} from './yautjaCast';
 import type {Forge, Stuff} from './yautjaForge';
 
 /** The masks of the great costumes: each one borrows the helmet of a people its wearer hunted. */

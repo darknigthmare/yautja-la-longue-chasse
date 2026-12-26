@@ -33,10 +33,10 @@ function weigh(group) {
 }
 const finite = group => group.traverse(o => { if (o.isMesh) for (const n of o.geometry.attributes.position.array) assert.ok(Number.isFinite(n), o.name); });
 
-test('twenty-two hunters of the films, each its own, named in our words', () => {
-  assert.equal(K.HUNTERS.length, 22);
-  assert.equal(new Set(K.HUNTERS.map(h => h.id)).size, 22);
-  assert.equal(new Set(K.HUNTERS.map(h => h.name)).size, 22);
+test('thirty hunters of the films and games, each its own, named in our words', () => {
+  assert.equal(K.HUNTERS.length, 30);
+  assert.equal(new Set(K.HUNTERS.map(h => h.id)).size, 30);
+  assert.equal(new Set(K.HUNTERS.map(h => h.name)).size, 30);
   for (const h of K.HUNTERS) {
     assert.ok(h.height > 1.8 && h.height < 3.6, h.id);
     assert.ok(h.text.length > 30 && h.source.length > 10, h.id);

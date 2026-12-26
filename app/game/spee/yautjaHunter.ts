@@ -79,7 +79,7 @@ export function become(group: T.Group, id?: string): boolean {
     put(joint === 'scout' ? trunk : node(joint), g, gear, 'gear');
   }
   group.scale.setScalar(look.height / 2.2); group.userData.look = look.id; group.userData.live = live; group.userData.cloaked = undefined;
-  group.traverse(o => { const lock = o.name === 'locks' || o.name === 'lock-bands'; if (o instanceof T.Mesh && (lock || o.material === skin || o.material === gear) && (o.geometry.index?.count ?? o.geometry.getAttribute('position').count) > 900) live.fine.push({mesh: o, near: o.geometry, grain: lock ? .4 : o.name === 'planet-faceplate' ? .38 : o.material === gear ? .7 : 1}); });
+  group.traverse(o => { const lock = o.name === 'locks' || o.name === 'lock-bands'; if (o instanceof T.Mesh && (lock || o.material === skin || o.material === gear) && (o.geometry.index?.count ?? o.geometry.getAttribute('position').count) > 900) live.fine.push({mesh: o, near: o.geometry, grain: lock ? look.locks?.grain === 'plait' ? 1.25 : .4 : o.name === 'planet-faceplate' ? .38 : o.material === gear ? .7 : 1}); });
   unmask(group, live.off);
   return true;
 }

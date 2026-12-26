@@ -23,8 +23,10 @@ const {outputFiles} = await build({
       k.position.set(-3, 5, -5); k.castShadow = true; k.shadow.normalBias = .02; k.shadow.mapSize.set(2048, 2048); Object.assign(k.shadow.camera, {left: -2, right: 2, top: 3.4, bottom: -1}); b.position.set(4, 3, 5);
       s.add(new T.HemisphereLight(0xcfe0ff, 0x3a3026, 1.25), k, b, g); animateHunter(g, .3, false, false); g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
       for (const side of [-1, 1]) g.getObjectByName('shoulder' + side).rotation.z = side * .24;
+      // Crests, horns and antlers rise above the body: the frame opens for them.
+      s.updateMatrixWorld(true); const crest = new T.Box3(); g.traverse(o => { if (o.name === 'planet-faceplate') crest.expandByObject(o); }); const wide = Math.max(1, crest.max.y / (tall * 1.03));
       r.clear();
-      r.setViewport(0, 0, size * .56, size); r.render(s, look(new T.Vector3(0, tall * .5, 0), -.42, 5.3 * m, 26, .56));
+      r.setViewport(0, 0, size * .56, size); r.render(s, look(new T.Vector3(0, tall * .5 * wide, 0), -.42, 5.3 * m * wide, 26, .56));
       a.clearRect(0, 0, size, size); a.drawImage(r.domElement, 0, 0);
       unmask(g, 1); gape(g.userData.live.head, .22, 0); g.getObjectByName('planet-visor').visible = false;
       r.clear(); r.setViewport(size * .5, size * .3, size * .5, size * .62); r.setScissor(size * .5, size * .3, size * .5, size * .62); r.setScissorTest(true);
