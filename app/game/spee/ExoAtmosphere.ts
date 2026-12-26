@@ -1,3 +1,4 @@
+import {ALPHA_GLSL} from './Finish';
 import * as T from 'three';
 import {aired} from './yautjaVeil';
 import tuning from './data/exoSky.json';
@@ -78,6 +79,10 @@ export type SkyFrame={
   sun:T.Vector3;tint:number;weather:ExoWeather;bearing:number;time:number;dt:number;
   /** 1 on the ground, 0 once the world is seen from space. */
   coverage:number;lens?:Lens;
+  /** Near worlds: direction and sine of the apparent radius. */
+  discs?:readonly T.Vector4[];
+  /** The other suns of the system. w: 1 when there is one. */
+  suns?:readonly T.Vector4[];
   /** How much hotter than its animals the soil is, 0 to 1. */
   warmth?:number;tier:SkyTier;
 };
@@ -103,7 +108,7 @@ export class ExoAtmosphere{
   private readonly own={
     march:{value:26},lightSteps:{value:3},keyLight:{value:new T.Color()},above:{value:new T.Color()},below:{value:new T.Color()},
     clouds:{value:null as T.Texture|null},pixel:{value:new T.Vector2()},frame:{value:0},flash:{value:0},
-    coverage:{value:1},exoZenith:{value:new T.Vector3()},exoRim:{value:new T.Vector3()},night:{value:new T.Color(0x02040b)},hasClouds:{value:0},
+    coverage:{value:1},exoDiscs:{value:[0,1,2,3].map(()=>new T.Vector4(0,1,0,0))},exoSuns:{value:[0,1].map(()=>new T.Vector4(0,1,0,0))},exoZenith:{value:new T.Vector3()},exoRim:{value:new T.Vector3()},night:{value:new T.Color(0x02040b)},hasClouds:{value:0},
   };
   private readonly scene=new T.Scene();
   private readonly quad=quad();
@@ -200,7 +205,7 @@ export class ExoAtmosphere{
     this.skyPass=pass(`
       varying vec3 sky;varying vec2 at;
       ${AIR_GLSL}${CLOUD_GLSL}${composite}
-      uniform vec3 keyLight,above,below,night;uniform vec3 exoZenith,exoRim;uniform float coverage,exoCold,flash;
+      uniform vec3 keyLight,above,below,night;uniform vec3 exoZenith,exoRim;uniform float coverage,exoCold,flash;uniform vec4 exoDiscs[4],exoSuns[2];
       void main(){
         vec3 d=normalize(sky);
         float day=smoothstep(-.2,.14,exoSun.y);
@@ -222,16 +227,31 @@ export class ExoAtmosphere{
         float mu=dot(d,exoSun);
         vec3 tint=exp(-(exoDusk*.62+exoMie*.4)/(max(0.,exoSun.y)+.075));
         dry+=tint*(38.*smoothstep(.99972,.99984,mu)+.5*pow(max(0.,mu),900.)+.1*pow(max(0.,mu),70.))*step(-.03,exoSun.y);
+        // The other suns of the system: a disc and its glow, without a light of their own on the ground.
+        for(int i=0;i<2;i++){
+          vec4 o=exoSuns[i];if(o.w<.5)continue;
+          float nu=dot(d,o.xyz);vec3 warm=exp(-(exoDusk*.62+exoMie*.4)/(max(0.,o.y)+.075));
+          dry+=warm*(30.*smoothstep(.99978,.99988,nu)+.42*pow(max(0.,nu),900.)+.06*pow(max(0.,nu),70.))*step(-.03,o.y);
+        }
         vec3 color=dry*c.a+c.rgb+night*(1.-day)*(.6+.8*exp(-max(0.,d.y)*4.));
         color+=vec3(.5,.6,.8)*flash*.12;
         // At night the true stars of the chart shine through the clear parts.
         float veil=coverage*max(max(smoothstep(0.,.45,day),1.-c.a),.86*exp(-max(0.,d.y)*7.));
         vec3 frozen=mix(exoZenith,exoRim,exp(-max(0.,d.y)*3.2));
         color=mix(color,frozen,exoCold);veil=mix(veil,coverage,exoCold);
-        gl_FragColor=vec4(color,veil);
+        gl_FragColor=vec4(color,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-      }`,'1.',{depthTest:false,transparent:true});
+        // A near world shows by day too, paler towards the horizon and behind the clouds. Stars stay drowned.
+        float through=0.;
+        for(int i=0;i<4;i++){
+          vec4 o=exoDiscs[i];
+          float off=length(cross(d,o.xyz)),edge=fwidth(off)+1e-5;
+          if(o.w>0.&&dot(d,o.xyz)>0.)through=max(through,1.-smoothstep(o.w-edge,o.w+edge,off));
+        }
+        through*=.66*c.a*(1.-.6*exp(-max(0.,d.y)*7.))*(1.-exoCold);
+        gl_FragColor=vec4(gl_FragColor.rgb*veil*(1.-.7*through),veil*(1.-through));
+      }`,'1.',{depthTest:false,transparent:true,premultipliedAlpha:true});
     this.veilPass=pass(`
       varying vec3 sky;varying vec2 at;
       ${composite}
@@ -275,7 +295,7 @@ export class ExoAtmosphere{
     this.horizon.setRGB(...low);
     u.exoGrey.value.fromArray(low);
     o.above.value.setRGB(...lift(zenith,1,.12));o.below.value.setRGB(...lift(bounce,.9,.04));
-    o.flash.value=w.flash;o.coverage.value=f.coverage;u.exoCold.value=f.lens?1:0;
+    o.flash.value=w.flash;o.coverage.value=f.coverage;f.discs?.forEach((v,i)=>o.exoDiscs.value[i].copy(v));f.suns?.forEach((v,i)=>o.exoSuns.value[i].copy(v));u.exoCold.value=f.lens?1:0;
     const {east,north,up}=f.world.axes,wind=w.wind*f.dt,P=CLOUD_PERIOD;
     if(!this.started){this.started=true;this.drift.setScalar((f.time*3.1)%P);}
     const s=Math.sin(f.bearing)*wind*1.8,c=Math.cos(f.bearing)*wind*1.8;
@@ -332,10 +352,13 @@ export class ExoAtmosphere{
     m.onBeforeCompile=(shader,renderer)=>{
       before.call(m,shader,renderer);
       Object.assign(shader.uniforms,this.uniforms);
-      const head=`${AIR_GLSL}uniform float exoHaze,exoMist,exoCold,exoLines,exoMetal;uniform vec3 exoColdAir;uniform vec4 exoLens;\n`;
+      const head=`${ALPHA_GLSL}float finishSoak=0.;${AIR_GLSL}uniform float exoHaze,exoMist,exoCold,exoLines,exoMetal;uniform vec3 exoColdAir;uniform vec4 exoLens;\n`;
       if(!lambert){
         shader.fragmentShader=head+shader.fragmentShader.replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>',`
           gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(exoGrey,exoColdAir,exoCold),1.-exp(-pow(vFogDepth*exoHaze,1.35)));
+          #ifdef OPAQUE
+          gl_FragColor.a=finishLight(gl_FragColor.rgb);
+          #endif
           #include <tonemapping_fragment>`);
         return;
       }
@@ -373,11 +396,14 @@ export class ExoAtmosphere{
           float exoLow=exoMist*exp(-max(0.,cameraPosition.y+exoFrom.y-exoFloor)*.045);
           exoVeil=max(exoVeil,(1.-exp(-exoRange*.011))*exoLow);
           gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(exoAirlight(exoDir),exoColdAir,exoCold),exoVeil);
+          #ifdef OPAQUE
+          gl_FragColor.a=(finishSoak>.02?finishWet(finishSoak):finishLight(totalEmissiveRadiance))*(1.-exoVeil)+exoVeil;
+          #endif
           #include <tonemapping_fragment>`);
       shader.fragmentShader='uniform float exoFloor;\n'+shader.fragmentShader;
       shader.uniforms.exoFloor=this.floor;
     };
-    m.customProgramCacheKey=()=>key+'-exo-air-3';
+    m.customProgramCacheKey=()=>key+'-exo-air-4';
     m.needsUpdate=true;
   }
   private readonly ember=new T.Color();

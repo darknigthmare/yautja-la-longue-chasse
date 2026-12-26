@@ -30,7 +30,7 @@ Sources, fiches illustrées :
 Aucune image consultée n'est ajoutée au dépôt.
 
 **Interprétation** : les mesures sont lues sur les images. Les références gardent plus de variété dans la peau du torse et des épaulières plus élancées en 1990.
-Seul le masque de 1987 a été resculpté ici ; les autres reçoivent la matière, pas encore une nouvelle forme.
+Les autres masques sont repris dans la suite ci-dessous.
 
 ## De loin
 
@@ -54,4 +54,38 @@ Le budget de près passe de 190 000 à 280 000 triangles dans les tests ; deux b
 
 - Aucune mesure sur une vraie carte graphique. Les couches se préparent en une demi-seconde environ, une fois ; un chasseur se construit en 1,5 s environ au lieu de 1,1 s ici.
 - Le reflet vient des lumières du lieu, pas d'une image du ciel.
-- Les armes, les proies et les vaisseaux n'ont pas encore ces matières.
+- Les chiens de chasse, les coursiers et la trousse de soins gardent leur ancienne finition.
+
+## Suite : proies, armes, coques et douze masques
+
+Les mêmes six couches servent maintenant à tout ce qui se voit de près :
+
+- **Proies, peuples et colosses** : peau à écailles irrégulières et grands plis, gravier le long du dos, os pour les cornes et plaques. L'ancien quadrillage en briques a disparu. Les peuples ont un grain plus fin.
+- **Armes** : coups de marteau et entailles sur l'acier, pores de l'os, plis du cuir, fibres du bois.
+- **Coques** : une même couche de métal lue à trois tailles (tôle, bosses, rayures), suie qui coule vers l'arrière, reflets du lieu. L'ancien grain en carrés a disparu.
+
+Masques comparés à deux à quatre vues chacun, puis repris une seconde fois après comparaison :
+
+| Chasseur | Repris de la référence |
+|---|---|
+| 1990 | calotte sombre cerclée de laiton, front de métal nu, plaque de museau qui s'élargit |
+| 2004, novice marqué | large cuvette, marque du clan, deux ailes et une encoche derrière la calotte |
+| 2004, barreaux | cylindres aux joues, faisceaux de barreaux, yeux clairs grands ouverts |
+| 2004, longues lames | trois sillons ondulés, fente étroite, côtes qui s'enroulent sur les joues |
+| 2007 | métal froissé et rayé, collerette déchiquetée, piquants, balafre |
+| 2010, chef | laque noire, collerette brune à deux pointes, joues et mâchoire d'os, longues dents |
+| 2010, fauconnier | dôme dans une large collerette à oreilles, yeux encadrés, bec |
+| 2010, pisteur | dôme lisse, trous obliques, deux défenses ligaturées |
+| 2018 | dôme noir, agrafe et bouche d'or, yeux de braise |
+| 2022 | crâne à sutures, crochets latéraux, longue cavité nasale, appareil à la tempe |
+| 2025, père | front fendillé, yeux enfoncés, joues cannelées, second visage à crocs, bois ramifiés |
+| 2025, Nord | deux grandes ailes pointues, front de bronze, bouche ouverte entre des plaques |
+
+Sources de la suite :
+[bio-masques](https://www.avpcentral.com/top-10-predator-bio-masks), [casques d'os](https://www.avpcentral.com/skull-masked-yautja-predators-who-wore-bone-helmets),
+[barreaux](https://www.avpcentral.com/celtic-predator-leader-of-yautja-young-bloods), [longues lames](https://www.avpcentral.com/chopper-predator-short-lived-young-blood),
+[pisteur](https://www.avpcentral.com/tracker-predator-yautja-dog-handler), [2018](https://www.avpcentral.com/fugitive-predator-rogue-yautja),
+[Nord](https://www.avpcentral.com/viking-killer-predator-profile).
+
+**Non repris** : les deux frères de 2025, le duelliste du château, le seigneur de guerre et le chasseur entravé. Les vues trouvées ne montrent pas leur masque assez nettement ; leur forme reste l'ancienne.
+**Interprétation** : les mesures sont lues sur les images. Sous le masque du Nord, la bouche ouverte est une cavité peinte, pas la vraie gueule.

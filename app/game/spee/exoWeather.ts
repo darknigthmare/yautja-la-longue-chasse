@@ -1,5 +1,6 @@
 import tuning from './data/exoSky.json';
 import {climateOf,climateTuning,furyOf} from './exoClimate';
+import {countryOf} from './exoReserve';
 import {surfaceFrame,type ExoPoint} from './exoTerrain';
 import {seedOf} from './starCatalog';
 
@@ -34,7 +35,9 @@ function front(seed:number,p:ExoPoint,time:number){
 
 /** Weather of a distant world. Same world, place and time: same sky. Nothing is stored. */
 export function exoWeather(world:{id:string;biome:string},p:ExoPoint,time:number):ExoWeather{
-  const seed=seedOf('exo-weather-'+world.id),b=biomes[world.biome]??biomes.ruins;
+  const seed=seedOf('exo-weather-'+world.id),b=biomes[world.biome]??biomes.ruins,still=countryOf(world.id)?.world.settled;
+  if(still)return {kind:still.cover>.34?'cloud':'clear',name:still.cover>.34?names.cloud:names.clear,cover:still.cover,fall:0,wet:0,falling:b.fall as Fall,flash:0,fury:0,fog:still.fog,grit:0,
+    wind:still.wind,gust:still.wind*(1.25+.15*sin(time*.23)),base:b.base,depth:b.depth};
   const [low,high]=b.cover,now=front(seed,p,time);
   const cover=low+(high-low)*smooth(.14,.86,now);
   const climate=climateOf(world),fury=furyOf(now);
@@ -57,6 +60,7 @@ export function exoWeather(world:{id:string;biome:string},p:ExoPoint,time:number
 
 /** The storm over a place, or the next one the mask can see coming. `in` is 0 while it blows. */
 export function exoStorm(world:{id:string},p:ExoPoint,time:number):{in:number;for:number|null}|null{
+  if(countryOf(world.id)?.world.settled)return null;
   const seed=seedOf('exo-weather-'+world.id),{lookS,stepS,farS}=climateTuning.storm,at=(s:number)=>furyOf(front(seed,p,time+s))>.5;
   if(at(0)){for(let s=stepS;s<=farS;s+=stepS)if(!at(s))return {in:0,for:s};return {in:0,for:null};}
   for(let s=stepS;s<=lookS;s+=stepS)if(at(s))return {in:s,for:null};

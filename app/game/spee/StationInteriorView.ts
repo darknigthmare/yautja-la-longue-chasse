@@ -1,3 +1,4 @@
+import {kindle,type Finish,type FinishTier} from './Finish';
 import * as T from 'three';
 import {Panels,createHunter,animateHunter} from './models';
 import {become} from './yautjaHunter';
@@ -194,7 +195,7 @@ function loader(){
 }
 
 export class StationInteriorView{
-  private scene=new T.Scene();
+  private scene=new T.Scene();private kindled:unknown;
   private camera=new T.PerspectiveCamera(73,1,.04,66);
   private window=new T.PerspectiveCamera();
   private shutters=sides.map(shutter);
@@ -226,7 +227,7 @@ export class StationInteriorView{
     straps.box(ice,0,.05,-.52,.38,.07,.03,true);
     this.parcel.add(straps.build('sangles'));
   }
-  render(renderer:T.WebGLRenderer,log:SpaceLog,sky?:StarView,hunter?:string){
+  render(renderer:T.WebGLRenderer,log:SpaceLog,sky?:StarView,hunter?:string,last?:{finish:Finish;tier:FinishTier}){
     const s=log.interior,f=log.interstellar;
     if(!s||!f)return;
     if(this.port!==s.station){
@@ -264,6 +265,8 @@ export class StationInteriorView{
       animateHunter(this.actor,s.motion>.01?s.stride*.1:s.time,s.motion>.01,false);
     }
     const auto=renderer.autoClear;
+    if(this.kindled!==this.port){this.kindled=this.port;kindle(this.scene);}
+    const framed=last?.finish.begin(renderer,last.tier);
     try{
       renderer.autoClear=true;
       c.updateMatrixWorld();
@@ -282,7 +285,8 @@ export class StationInteriorView{
         renderer.clearDepth();renderer.autoClear=false;
       }
       renderer.render(this.scene,c);
-    }finally{renderer.autoClear=auto;}
+      if(framed)last!.finish.end(renderer,{camera:c,tier:last!.tier,time:s.time,lens:false,dry:true});
+    }finally{last?.finish.drop(renderer);renderer.autoClear=auto;}
   }
   private release(group:T.Object3D){
     group.traverse(o=>{

@@ -5,10 +5,11 @@ import {ExoRitesSession,type BenchAction} from './exoRitesSession';
 import {ExoReserveSession,type ReserveReport} from './exoReserveSession';
 import {preySounds} from './exoPreySounds';
 import {ExoArenaSession} from './exoArenaSession';
+import {ExoHomeSession} from './exoHomeSession';
 import {arenaSounds} from './exoArenaSounds';
 import type {ArenaCall} from './ArenaHud';
 import {ARENA} from './exoReserve';
-import {arenaLog,dropLog,leaveHall,returnToHall,type HallMemory} from './reserveDrop';
+import {arenaLog,dropLog,homeLog,leaveHall,returnToHall,type HallMemory} from './reserveDrop';
 import type {ReserveCall} from './ReserveHud';
 import {WarSiegeSession,type WarCall} from './warSiege';
 import {WarSiegeView} from './WarSiegeView';
@@ -220,6 +221,8 @@ export class Expedition {
   private readonly reserve=new ExoReserveSession();
   /** The arena: its council stands on the ground, not in the hall. */
   private readonly arena=new ExoArenaSession();
+  /** The first city: its doors, its people and what they say. */
+  private readonly homeland=new ExoHomeSession();
   private pit=false;
   private hall?:{report?:ReserveReport;refusal:string};
   private hallMemory?:HallMemory;
@@ -322,10 +325,12 @@ export class Expedition {
     this.sound.toggled(action.type!=='release');this.refresh();void this.save();
   }
   /** Trophies, catalogue and honour. Reading them suspends the hunt. */
-  huntBook(){
+  huntBook(page?:'forge'|'arms'){
     if(!this.book&&(this.paused||this.busy||this.framing||!this.active||!this.bridge?.exo&&this.state.phase!=='hangar'))return;
-    this.book=!this.book;this.last=0;this.refresh();
+    this.book=!this.book;this.bookPage=page;this.last=0;this.refresh();
   }
+  /** The page asked by a door of the city. */
+  private bookPage?:'forge'|'arms';
   /** The lid of the wrist computer: the world goes on while the hunter reads it. */
   private wrist={open:false,pick:0,last:null as TechKind|null};
   /** Fingers on the wrist: a digit chooses at once, a pad walks the list then confirms. */
@@ -549,7 +554,7 @@ export class Expedition {
   fireLeave=()=>{this.camps.close();this.refresh();};
   /** The forge works on the deck only. */
   equip(action:GearAction){
-    if(!this.book||!this.gear.answer(action,this.state.phase==='hangar'))return;
+    if(!this.book||!this.gear.answer(action,this.state.phase==='hangar'||this.atForge))return;
     if(action.type==='forge')this.sound.trophy();else this.sound.toggled(false);
     this.refresh();void this.save();
   }
@@ -1197,8 +1202,8 @@ export class Expedition {
     const hang=!!deck?.near&&deck.carried>0;
     const stellar=s.phase==='space'&&!s.space?.exo&&!s.space?.interior?s.space?.interstellar:null;
     const far=spatial&&s.space&&!this.duels.active?outlook(s.space,missionJD(s))?.far:null;
-    return {far:far?{name:far.star.name,cost:far.star.id===HOME_STAR?STAR_RETURN_COST:starEntryCost(!!s.space!.skiff)}:null,bench:this.rites.open?this.rites.bench():null,rites:wild?this.rites.readout(wild,this.hunting.hunt):null,hall:this.hall?{...this.hall,register:this.reserve.register,warning:this.reserve.warning}:null,reserve:wild?this.reserve.readout(wild):null,arena:wild?this.arena.readout(wild):null,pit:this.pit?{register:this.arena.register,warning:this.arena.warning,result:this.arena.result}:null,siege:this.siege?{begun:this.siege.begun,...this.siege.w.readout()}:null,duel:stellar?this.duels.readout(stellar):null,damage:stellar?this.damage.readout(stellar,this.gear.register.bag):null,finds:stellar?this.finds.readout(stellar):null,eventBook:this.book?{lived:this.wrath.register.lived.length,followed:this.dated.register.followed.length,stones:this.dated.register.taken.length}:null,findBook:this.book?structuredClone(this.finds.register):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,wrist:wild?{...this.wrist}:null,leap:s.phase==='space'&&s.space?.exo?.onFoot?this.leaps.readout(s.space):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.lode(wild):null,event:wild?this.dated.readout(wild):null,wrath:wild?this.wrath.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,climate:wild?this.climate.readout():null,mission:s.phase==='space'?this.missions.readout(s.space):null,missionBook:this.book?{register:structuredClone(this.missions.register),order:this.missions.readout(s.space)?.order??'',warning:this.missions.warning,locked:this.missions.locked}:null,wild:wild?this.outdoors(wild,missionJD(s)):null,banned:wild?this.banned.readout(wild,this.hunting.vision):null,bannedBook:this.book?{register:structuredClone(this.banned.register),warning:this.banned.warning}:null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,mount:wild?this.mounts.readout(wild,this.hunting.hunt):null,hound:wild?this.hounds.readout(wild):null,kennelBook:this.book?this.hounds.book(exoTrophies(this.hunting.hunt.save).length):null,mountBook:this.book?{list:this.mounts.book(),warning:this.mounts.warning,free:!this.mounts.aloft}:null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
-      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.away?'Reprenez d’abord ce que vous avez lancé':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,kinBook:this.book?{id:this.hunters.id,warning:this.hunters.warning}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
+    return {far:far?{name:far.star.name,cost:far.star.id===HOME_STAR?STAR_RETURN_COST:starEntryCost(!!s.space!.skiff)}:null,bench:this.rites.open?this.rites.bench():null,rites:wild?this.rites.readout(wild,this.hunting.hunt):null,hall:this.hall?{...this.hall,register:this.reserve.register,warning:this.reserve.warning}:null,reserve:wild?this.reserve.readout(wild):null,arena:wild?this.arena.readout(wild):null,home:wild?this.homeland.readout(wild):null,pit:this.pit?{register:this.arena.register,warning:this.arena.warning,result:this.arena.result}:null,siege:this.siege?{begun:this.siege.begun,...this.siege.w.readout()}:null,duel:stellar?this.duels.readout(stellar):null,damage:stellar?this.damage.readout(stellar,this.gear.register.bag):null,finds:stellar?this.finds.readout(stellar):null,eventBook:this.book?{lived:this.wrath.register.lived.length,followed:this.dated.register.followed.length,stones:this.dated.register.taken.length}:null,findBook:this.book?structuredClone(this.finds.register):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,wrist:wild?{...this.wrist}:null,leap:s.phase==='space'&&s.space?.exo?.onFoot?this.leaps.readout(s.space):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.lode(wild):null,event:wild?this.dated.readout(wild):null,wrath:wild?this.wrath.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,climate:wild?this.climate.readout():null,mission:s.phase==='space'?this.missions.readout(s.space):null,missionBook:this.book?{register:structuredClone(this.missions.register),order:this.missions.readout(s.space)?.order??'',warning:this.missions.warning,locked:this.missions.locked}:null,wild:wild?this.outdoors(wild,missionJD(s)):null,banned:wild?this.banned.readout(wild,this.hunting.vision):null,bannedBook:this.book?{register:structuredClone(this.banned.register),warning:this.banned.warning}:null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,mount:wild?this.mounts.readout(wild,this.hunting.hunt):null,hound:wild?this.hounds.readout(wild):null,kennelBook:this.book?this.hounds.book(exoTrophies(this.hunting.hunt.save).length):null,mountBook:this.book?{list:this.mounts.book(),warning:this.mounts.warning,free:!this.mounts.aloft}:null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
+      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,bookPage:this.bookPage,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.away?'Reprenez d’abord ce que vous avez lancé':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,kinBook:this.book?{id:this.hunters.id,warning:this.hunters.warning}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
       visibility:this.counter?this.globalView?.visibilityStats:undefined,
@@ -1315,6 +1320,7 @@ export class Expedition {
   reserveCall(call:ReserveCall) {
     const g=this.hall,s=this.state;if(!g||this.paused)return;
     if(call.type==='leave'||g.report)this.hall=undefined;
+    else if(call.type==='home'){if(!this.toHome()){g.refusal=s.visited?'Déposez d’abord le rapport au hangar.':'Le passage vers la cité ne répond pas.';this.refresh();return;}}
     else{
       const site=siteFor(s),log=dropLog(call.order,{lat:site.lat,lon:site.lon},missionJD(s));
       if(!log||s.visited){g.refusal=s.visited?'Déposez d’abord le rapport au hangar.':'Le passage vers la réserve ne répond pas.';this.refresh();return;}
@@ -1332,6 +1338,31 @@ export class Expedition {
   private council() {
     const log=this.state.space;if(!log||!this.arena.hears(log))return false;
     this.pit=true;this.sound.toggled(true);this.refresh();return true;
+  }
+  /** From the council of the hall down to the quays of the first city. */
+  private toHome() {
+    const s=this.state,site=siteFor(s),log=s.visited?null:homeLog({lat:site.lat,lon:site.lon},missionJD(s));if(!log)return false;
+    this.hallMemory=leaveHall(s,log);this.homeland.reset();this.hall=undefined;this.accumulator=0;
+    this.hunting.aboard(0);this.world.prepare(s);this.sound.mute();void this.save();return true;
+  }
+  /** The forges of the city work like that of the ship. */
+  private get atForge(){const log=this.bridge;return !!log&&this.homeland.readout(log)?.act==='gear';}
+  /** Someone at hand speaks, or the door of this place opens. */
+  knock=()=>{if(!this.paused)this.greet();};
+  private greet() {
+    const s=this.state,log=s.space;if(!log)return false;
+    const kept=exoTrophies(this.hunting.hunt.save).length,rank=callRank(this.calls.register.done.length).name,turn=this.homeland.act(log,w=>
+      w.do==='rank'?`« ${rank}. ${kept?`${kept} ${kept>1?'trophées portent':'trophée porte'} votre marque.`:'Aucun trophée ne porte encore votre marque.'} »`:
+      w.do==='audience'?kept?'« Les clans connaissent ton nom. Garde-le propre. »':'« Reviens avec une prise. Alors nous parlerons. »':w.do==='care'?'Vos plaies sont propres.':undefined);
+    if(!turn)return false;
+    if(turn.do==='care')this.hunting.rest(0);
+    if(turn.do==='gear'||turn.do==='arms'||turn.do==='records'){this.huntBook(turn.do==='gear'?'forge':turn.do==='arms'?'arms':undefined);return true;}
+    if(turn.do==='leave'||turn.do==='arena'){
+      returnToHall(s,this.hallMemory);this.hallMemory=undefined;this.homeland.reset();this.hunting.reset();
+      this.syncHull();this.refit();this.world.prepare(s);this.accumulator=0;this.sound.mute();
+      if(turn.do==='arena'){this.toArena();return true;}
+    }
+    this.sound.toggled(true);this.refresh();void this.save();return true;
   }
   askArena=()=>{if(!this.paused)this.council();};
   arenaCall(call:ArenaCall) {
@@ -1396,7 +1427,7 @@ export class Expedition {
   }
   load(s:SpeeState,register?:ReturnType<typeof readRegister>) {
     if(register){this.register=register;this.registerWarning=false;}
-    this.state=s;this.book=false;this.hunting.reset();this.wrist={open:false,pick:0,last:null};this.duels.reset();this.damage.reset();this.finds.reset();this.banned.reset();this.reserve.reset();this.arena.reset();this.pit=false;this.rites.reset();this.hall=undefined;this.hallMemory=undefined;this.ruins.close();this.camps.close();this.missions.reset();this.climate.reset();this.dated.reset();this.wrath.reset();this.wild.reset();this.rivals.reset();this.titans.reset();this.mounts.reset();this.hounds.reset();this.leaps.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
+    this.state=s;this.book=false;this.hunting.reset();this.wrist={open:false,pick:0,last:null};this.duels.reset();this.damage.reset();this.finds.reset();this.banned.reset();this.reserve.reset();this.arena.reset();this.homeland.reset();this.pit=false;this.rites.reset();this.hall=undefined;this.hallMemory=undefined;this.ruins.close();this.camps.close();this.missions.reset();this.climate.reset();this.dated.reset();this.wrath.reset();this.wild.reset();this.rivals.reset();this.titans.reset();this.mounts.reset();this.hounds.reset();this.leaps.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
     this.active=!!(s.space?.free&&(s.space.body||s.space.voyage));this.started=true;this.paused=true;this.problem='';
     this.home();this.refresh();
@@ -1503,7 +1534,7 @@ export class Expedition {
           if(this.leaps.busy){this.climbOn(s.space);return;}
           if(this.wrist.open){this.gauntlet(TECHS[this.wrist.pick]);return;}
           if(this.camps.talking){this.fire();return;}
-          if(this.council()||this.arena.bout)return;
+          if(this.council()||this.arena.bout||this.greet())return;
           if(this.climbOn(s.space)||this.saddle(s.space)||this.mounts.courting(s.space))return;
           if(this.errand()||this.stela()||this.consult())return;
           if(this.harvest())return;
@@ -1767,7 +1798,7 @@ export class Expedition {
         if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();planetStreets.close();}
         if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
         this.world.pieces=this.rites.register.pieces;
-        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),mission:this.missions.scene(s.space),event:this.dated.scene(s.space),wrath:this.wrath.scene(s.space),leap:this.leaps.scene(s.space),tree:this.leaps.tree(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),hounds:this.hounds.scene(s.space),wrist:this.wrist.open,wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)},banned:this.banned.scene(s.space),reserve:this.reserve.scene(s.space),arena:this.arena.scene(s.space)}:undefined;
+        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),mission:this.missions.scene(s.space),event:this.dated.scene(s.space),wrath:this.wrath.scene(s.space),leap:this.leaps.scene(s.space),tree:this.leaps.tree(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),hounds:this.hounds.scene(s.space),wrist:this.wrist.open,wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)},banned:this.banned.scene(s.space),reserve:this.reserve.scene(s.space),arena:this.arena.scene(s.space),home:this.homeland.scene(s.space)}:undefined;
         const exiled=this.banned.drain(),ring=this.arena.drain(),errands=this.missions.drain();
         if(hunted)for(const c of errands)if(c.type==='count')hunted.events.push({...c,tick:0});else if(c.type==='burst')hunted.events.push({type:'burst',kind:'destruct',at:c.at,tick:0});
         if(hunted)hunted.events=[...hunted.events,...exiled.filter(c=>bannedSeen.has(c.type)).flatMap(c=>bannedSound(c)),...ring.filter(c=>bannedSeen.has(c.type as BannedCue['type'])).flatMap(c=>bannedSound(c as BannedCue,this.arena.nearest(c.at)))];

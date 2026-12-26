@@ -14,6 +14,7 @@
     {"id": "rogue", "name": "Sans clan", "text": "Aucune règle, aucun jugement, aucune récompense du clan.", "faults": false}
   ],
   "stun": {"full": 100, "seconds": 15, "perDamage": 1.15, "shock": 100, "fade": 3, "downAt": 0.3},
+  "kin": {"rangeM": 3.4, "seconds": 2.6, "showS": 60},
   "capture": {"rangeM": 2.4, "seconds": 1.5},
   "windowS": 480, "boardS": 6, "extractM": 14, "extractS": 1.5,
   "sight": {"farM": 58, "veiledM": 9, "stillM": 5, "halfArcDeg": 78, "hearM": 13, "memoryS": 7},

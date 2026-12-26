@@ -5,6 +5,7 @@ import {
   type Dread, type Wrath, type WrathDate, type WrathRegister,
 } from './exoWrath';
 import {ARENA} from './exoReserve';
+import {HOME} from './exoHome';
 import {makeTerrain, rangeTo, travel, wrap, type ExoPoint, type ExoTerrain} from './exoTerrain';
 import type {Controls} from './simulation';
 import type {SpaceLog} from './space';
@@ -57,8 +58,8 @@ export class ExoWrathSession {
 
   private at(log: SpaceLog) {
     const world = exoWorldOf(log), e = log.exo;
-    // The clans raised the arena where the ground and the sky keep still.
-    if (!world || !e || !log.interstellar || world.body === ARENA.body) return null;
+    // The clans raised the arena and their first city where the ground and the sky keep still.
+    if (!world || !e || !log.interstellar || world.body === ARENA.body || world.body === HOME.body) return null;
     const key = [world.system, world.body, log.exoDigs, log.exoDigs?.reduce((n, d) => n + d.depth, 0), log.exoGalleries, log.exoGalleries?.reduce((n, d) => n + d.sections, 0)];
     if (!this.ground || key.some((k, i) => k !== this.ground!.key[i])) this.ground = {key, terrain: makeTerrain(exoHuntBody(world)!, log.exoDigs, world.system, log.exoGalleries)};
     return {world, e, terrain: this.ground.terrain, radius: this.ground.terrain.radius, time: log.interstellar.time};

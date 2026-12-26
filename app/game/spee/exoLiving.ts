@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type {FloraUniforms} from './exoFlora';
+import {MATTER_GLSL, matterTexture} from './matter';
 
 /** Instance values that pose and dress one individual. */
 export const LIVE_SLOTS = {
@@ -65,23 +66,19 @@ const CROWN = `if(exoCrown>0.){float crownGrain=fract(52.98*fract(dot(gl_FragCoo
 export function livingMaterial(uniforms: FloraUniforms, open = false) {
   const m = new T.MeshLambertMaterial({vertexColors: true, side: open ? T.DoubleSide : T.FrontSide});
   m.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = LIVE_GLSL + shader.vertexShader.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
-      vec3 liveAt=position;livePose(liveAt,objectNormal);
+    Object.assign(shader.uniforms, uniforms, {mMap: {value: matterTexture()}});
+    shader.vertexShader = 'varying vec3 hideOut;\n' + LIVE_GLSL + shader.vertexShader.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+      vec3 liveAt=position;hideOut=normal;livePose(liveAt,objectNormal);
       vLive=live;vMark=mark;vTone=tone;vWarn=mood.w;vScar=vec3(position.x,position.y,position.z-live.w)/max(.2,joint.w);
       hide=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz))/tone.w;`)
       .replace('#include <begin_vertex>', 'vec3 transformed=liveAt;');
-    shader.fragmentShader = `varying vec4 vLive,vMark,vTone;varying vec3 hide,vScar;varying float vWarn;uniform sampler2D grainMap;uniform float wet,loose;uniform vec3 looseTint;
+    shader.fragmentShader = `${MATTER_GLSL}
+      varying vec3 hideOut;varying vec4 vLive,vMark,vTone;varying vec3 hide,vScar;varying float vWarn;uniform sampler2D grainMap;uniform float wet,loose;uniform vec3 looseTint;
       float hideHeight,hideGloss,hideThin;
       float hideNoise(vec3 p){
         vec3 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
         vec2 a=mod(i.xy+vec2(37.,17.)*i.z,256.),b=a+vec2(37.,17.);
         return mix(textureLod(grainMap,(a+u.xy+.5)/256.,0.).r,textureLod(grainMap,(b+u.xy+.5)/256.,0.).r,u.z);
-      }
-      // Distance to the nearest plate border, on the plane that the surface faces.
-      float hideScale(vec2 p,float blur){
-        p.x+=.5*mod(floor(p.y),2.);vec2 c=fract(p)-.5;
-        return mix(1.-smoothstep(.26,.66,length(c*vec2(1.,1.12))),.55,smoothstep(.25,.8,blur));
       }
       /** Healed wounds of a named beast, on its flanks and shoulders: three claw lines, burns, punctures. */
       vec3 hideScar(vec3 coat,float code,float rough){
@@ -130,11 +127,17 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       vec3 hideFace=abs(normalize(cross(dFdx(hide),dFdy(hide)))),coat=diffuseColor.rgb,upright=vMark.w>.5?hide.xzy:hide;
       vec2 hidePlane=hideFace.x>max(hideFace.y,hideFace.z)?hide.zy:hideFace.y>hideFace.z?hide.xz:hide.xy;
       float hideWide=hideNoise(hide*3.+7.),hideMid=hideNoise(hide*11.),hideFine=.5,hideCell=.55;
-      vec2 hideAt=hidePlane*27.+2.6*vec2(hideMid,hideWide);
-      float hideBlur=length(fwidth(hideAt)),glowLine=0.,glowEmber=0.;
-      if(hideNear>0.){
-        hideFine=hideNoise(hide*46.);
-        if(kind<.5||kind>7.5)hideCell=mix(.55,hideScale(hideAt+.5*hideFine,hideBlur),hideNear);
+      float glowLine=0.,glowEmber=0.,hideCave=1.,hidePolish=0.;
+      if(hideNear>0.)hideFine=hideNoise(hide*46.);
+      // Folds and pads of hide below, gravel along the back; horn and plate have the grain of bone; machines are of metal.
+      bool skinned=kind<.5||kind>7.5&&kind<8.5,horned=kind>.5&&kind<1.5||kind>5.5&&kind<6.5,alloy=kind>9.5&&kind<10.5;
+      if(skinned||horned||alloy){
+        vec3 out3=normalize(hideOut);float slim=vMark.w>.5&&vMark.w<1.5?2.3:1.;float rough=skinned?smoothstep(.52,.86,up+.5*(hideWide-.5))*step(kind,.5):0.;
+        vec4 g=mLook(hide,out3,skinned?0.:horned?4.:2.,(skinned?1.9:horned?3.2:.9)*slim,(skinned?.95*(1.-.5*rough):horned?.5:.6)/slim);
+        // Wide folds under the grain: they still read when the pads no longer do.
+        vec4 fold=mLook(hide.yzx+.31,out3.yzx,skinned?0.:4.,.46*slim*slim,(skinned?1.5:.5)/slim);
+        if(rough>0.)g=mix(g,mLook(hide,out3,1.,2.1*slim,1.2*rough/slim),rough*.8);
+        hideCave=mix(1.,smoothstep(.3,.76,g.z),.35+.65*hideNear)*mix(1.,smoothstep(.34,.74,fold.z),slim>1.?.45:.8);hidePolish=g.w-.5;hideCell=g.z;
       }
       hideThin=0.;hideGloss=.05;hideHeight=0.;
       if(kind>10.5){
@@ -166,8 +169,8 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
           vec3 meat=mix(vec3(.2,.016,.014),vec3(.5,.075,.05),fibre);meat=mix(meat,vec3(.52,.36,.29),.38*sheath);meat=mix(meat,vec3(.6,.42,.22),.42*fat*up);
           coat=mix(coat,vec3(.78,.62,.5),(1.-peel)*smoothstep(-.12,-.02,edge)*.8);coat=mix(coat,meat*1.12,peel);
         }
-        coat*=1.22*(.62+.36*hideMid+.24*hideFine*hideNear)*(.8+.26*hideCell)*(.5+.5*up);
-        hideHeight=(.0024*hideCell*(1.-peel)+.009*hideMid)*hideNear;hideGloss=.03+.04*hideCell*hideNear*(1.-peel)+.13*peel;
+        coat*=1.22*(.62+.36*hideMid+.24*hideFine*hideNear)*(.5+.5*up);
+        hideHeight=.007*hideMid*hideNear;mSlope*=1.-peel;hideCave=mix(hideCave,1.,peel);hideGloss=clamp(.055-.1*hidePolish,.012,.12)*(1.-peel)+.16*peel;
         // A plate is worn along its rim and carries growth rings.
         if(kind>5.5&&kind<6.5){float ring=hideNoise(vec3(up*26.,hideWide*2.,1.));coat*=.72+.5*ring;hideHeight=(.006*ring+.004*hideFine)*hideNear;hideGloss=.22;}
         if(kind>7.5){coat*=1.08;hideGloss=.5;hideHeight*=.6;}
@@ -186,6 +189,7 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
         vec2 th=hidePlane*115.;float seen=hideNear*(1.-smoothstep(.4,1.4,length(fwidth(th)))),weave=.5+.5*sin(th.x)*sin(th.y);
         coat*=(.7+.4*hideWide)*(1.-.28*seen*(1.-weave))*(.45+.55*up);hideHeight=.0012*weave*seen;hideGloss=.02;
       }
+      coat*=.42+.66*hideCave;hideGloss*=.35+.65*hideCave;
       vec3 hideUp=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
       if(kind>1.5&&kind<5.5||kind>8.5)coat=mix(coat,looseTint*(.8+.25*hideFine),.75*loose*smoothstep(.25,.8,dot(normalize(vNormal),hideUp)));
       diffuseColor.rgb=coat*(1.-.28*wet);hideGloss=hideGloss*(vTone.w>1.5?.4:1.)+.25*wet*max(step(kind,1.5),step(8.5,kind));
@@ -194,7 +198,8 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       if(kind>2.5&&kind<3.5)normal=normalize(vNormal);
       vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);
       float det=dot(sx,r1);
-      normal=normalize(abs(det)*normal-sign(det)*(dFdx(hideHeight)*r1+dFdy(hideHeight)*r2));
+      vec2 lean=vTone.w*vec2(dot(mSlope,dFdx(hide)),dot(mSlope,dFdy(hide)))+vec2(dFdx(hideHeight),dFdy(hideHeight));
+      normal=normalize(abs(det)*normal-sign(det)*(lean.x*r1+lean.y*r2));
     }`)
       .replace('#include <opaque_fragment>', `
       #if NUM_DIR_LIGHTS > 0

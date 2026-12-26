@@ -30,7 +30,8 @@ export class ReserveView {
     const trunk = (g: ReserveWork, i: number) => { const ratio = g.h! / g.r!, slim = [7.6, 9.5, 12, 15, 19].reduce((a, b) => Math.abs(b - ratio) < Math.abs(a - ratio) ? b : a), form = i % 3; put({name: 'arbre/' + form + slim, turn: (g.turn ?? i * 67) * Math.PI / 180, size: g.r!, wide: g.h! * .62, reach: g.h! * 2.6, room: 90, tone: .86 + .28 * ((i * .618) % 1), sculpt: d => reserveTrunk(form, slim, h, d)}, ...g.at!); };
     w.works.forEach((g, i) => {
       if (g.kind === 'trunk') return trunk(g, i);
-      if (g.at) { const wide = Math.max(g.h!, (g.w ?? g.r! * 2)) * .8; put({name: 'ouvrage/' + i, turn: -(g.turn ?? 0) * Math.PI / 180, wide, reach: 60 + wide * 5, sculpt: d => reserveBody(g, [], () => 0, h, d, i + 1)}, ...g.at); return; }
+      if (g.kind === 'block') return put({name: 'maison/' + g.form, turn: -(g.turn ?? 0) * Math.PI / 180, size: g.r!, wide: g.r! * 2.2, reach: 26 + g.r! * 4, room: 130, tone: .82 + .06 * (i % 7), sculpt: d => reserveBody({...g, r: 1, h: 1}, [], () => 0, h, d, 1)}, ...g.at!);
+      if (g.at) { const wide = Math.max(g.h ?? 8, (g.w ?? g.r! * 2)) * (g.kind === 'digger' ? 1.3 : .8); put({name: 'ouvrage/' + i, turn: -(g.turn ?? 0) * Math.PI / 180, wide, reach: 60 + wide * 5, sculpt: d => reserveBody(g, [], g.kind === 'camp' ? (u, v) => soilAt(g.at![0] + u, g.at![1] + v) - soilAt(...g.at!) : () => 0, h, d, i + 1)}, ...g.at, soilAt(...g.at) + (g.air ?? 0)); return; }
       const path = workPath(g), x0 = path.map(p => p[0]), z0 = path.map(p => p[1]), x = (Math.min(...x0) + Math.max(...x0)) / 2, z = (Math.min(...z0) + Math.max(...z0)) / 2, y = soilAt(x, z), top = Math.max(...path.map(p => p[2])), wide = Math.hypot(Math.max(...x0) - x, Math.max(...z0) - z) + workWidth(g) + top * .6;
       put({name: 'ouvrage/' + i, wide, reach: 60 + wide * 4, sculpt: d => reserveBody(g, path.map(p => [p[0] - x, p[1] - z, p[2]]), (u, v) => soilAt(x + u, z + v) - y, h, d, i + 1)}, x, z, y);
     });

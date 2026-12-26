@@ -4,6 +4,7 @@ import {interstellarTrafficForV2} from '../systems/interstellarTrafficV2';
 import {AU,type Vec3} from './solar';
 import {generateFrontier,isFrontier,cellCentre} from './frontier';
 import {RESERVE_ID,reserveSystem} from './exoReserve';
+import {HOME_ID,homeSystem} from './exoHome';
 
 // The game registry owns identities. Its chart coordinates never become SI
 // distances. The synthetic dynamics below have an explicit, versioned origin.
@@ -88,8 +89,10 @@ export const STAR_SYSTEMS:readonly StarSystem[]=Object.freeze(GALAXY_SYSTEM_REGI
 }));
 /** The hunting grounds of the clans: charted, but outside the public list. */
 export const RESERVE_SYSTEM:StarSystem=reserveSystem(G,AU,solarMass);
-const catalog=new Map([...STAR_SYSTEMS,RESERVE_SYSTEM].map(s=>[s.id,s]));
-export {RESERVE_ID};
+/** The home world of the clans, under its three suns: outside the public list too. */
+export const HOME_SYSTEM:StarSystem=homeSystem(G,AU,solarMass);
+const catalog=new Map([...STAR_SYSTEMS,RESERVE_SYSTEM,HOME_SYSTEM].map(s=>[s.id,s]));
+export {RESERVE_ID,HOME_ID};
 const recent=new Map<string,StarSystem>();
 let current:StarSystem|undefined;
 export const FRONTIER_CACHE_LIMIT=8;
@@ -108,8 +111,12 @@ export function starSystem(id:string):StarSystem|undefined{
 // rapidly for these low eccentricities. The barycentre is the system origin.
 export function stellarPositions(system:StarSystem,time:number){
   const out=new Map<string,Vec3>();
-  const [a,b]=system.suns;
-  if(b){
+  const [a,b,c]=system.suns;
+  if(c){
+    // Three equal masses hold a triangle: side s, and the cube of s over G times all of them gives the turn.
+    const side=.125*AU,theta=turn*time/period(side,a.mass+b.mass+c.mass);
+    system.suns.forEach((s,i)=>{const v=theta+turn*i/3,r=side/Math.sqrt(3);out.set(s.id,V(0,r*Math.cos(v),r*Math.sin(v)));});
+  }else if(b){
     const separation=.048*AU,theta=turn*time/period(separation,a.mass+b.mass);
     const line=V(separation*Math.cos(theta),0,separation*Math.sin(theta));
     out.set(a.id,mul(line,-b.mass/(a.mass+b.mass)));

@@ -1,5 +1,7 @@
+import {HOME, HOME_ID} from './exoHome';
 import {ARENA, countryOf, reserveById, RESERVE_ID, type ReserveWorld} from './exoReserve';
-import {makeTerrain, rangeTo, rotateBody} from './exoTerrain';
+import {makeTerrain, rangeTo, rotateBody, surfaceFrame} from './exoTerrain';
+import {exoWeather} from './exoWeather';
 import {departSystem} from './navigation';
 import {clearAt, validOrder, type ReserveOrder} from './reservePrey';
 import {hangarFloor} from './Hangar';
@@ -24,22 +26,50 @@ function arenaHour(from: number, body: StarNode, up: {x: number; y: number; z: n
   }
   return best;
 }
+/** Where other worlds turn close by, one goes down under a clear sky, when each of them stands near its place over the poleward horizon. */
+function skyHour(from: number, body: StarNode, world: ReserveWorld) {
+  const system = starSystem(RESERVE_ID)!, span = Math.abs(body.spin) || 86400, ground = {lat: world.lat, lon: world.lon}, {up, north, east} = surfaceFrame(ground), rad = Math.PI / 180; let best = from, miss = 99;
+  const places = world.skies!.map(({id, stands: [az, el]}) => { const c = Math.cos(el * rad), n = c * Math.cos(az * rad), e = c * Math.sin(az * rad), u = Math.sin(el * rad); return {id, at: {x: north.x * n + east.x * e + up.x * u, y: north.y * n + east.y * e + up.y * u, z: north.z * n + east.z * e + up.z * u}}; });
+  for (let i = 0; i < 6000; i++) {
+    const t = from + span * i / 72, at = stellarPositions(system, t), b = at.get(body.id)!, ray = (id: string) => rotateBody(unit(sub(at.get(id)!, b)), body, t, true), high = dot(ray(system.suns[0].id), up);
+    if (high < .3 || high > .8) continue;
+    let m = 2 * Math.max(0, exoWeather(body, ground, t).cover - .32) + 1.4 * Math.max(0, exoWeather(body, ground, t + 200).cover - .4);
+    // Never behind one of them: an eclipse would put the whole country in the dark.
+    const star = ray(system.suns[0].id); for (const p of places) { const v = ray(p.id); m += 1 - dot(v, p.at) + 9 * Math.max(0, dot(star, v) - .88); }
+    if (m < miss) { miss = m; best = t; }
+  }
+  return best;
+}
 /** The clan carries its hunters down: a whole journey, made while the doors of the hall close. The log that waits in the hangar
  * comes back untouched. Returns null when the hall cannot send anyone. */
 export function dropLog(order: ReserveOrder, site: {lat: number; lon: number}, jd: number): SpaceLog | null {
   const world = reserveById(order.world); return world && validOrder(order, world) ? carry(world, order.drop, site, jd, goodHour) : null;
 }
+/** Home is reached at dawn, on a day when the three suns stand open in a triangle. */
+function homeHour(from: number, body: StarNode, up: {x: number; y: number; z: number}) {
+  const system = starSystem(HOME_ID)!, span = Math.abs(body.spin); let best = from, miss = 9;
+  // The year first: how squarely the triangle faces this world.
+  let day = from, open = 0; for (let i = 0; i < 160; i++) { const t = from + body.period * i / 240, b = unit(stellarPositions(system, t).get(body.id)!); if (Math.abs(b.x) > open) { open = Math.abs(b.x); day = t; } }
+  // Then the first light: the lowest of the three has just left the horizon, and the day is still to come.
+  let was = 9;
+  for (let i = 0; i < 1300; i++) {
+    const t = day + span * i / 640, at = stellarPositions(system, t), b = at.get(body.id)!, highs = system.suns.map(s => dot(rotateBody(unit(sub(at.get(s.id)!, b)), body, t, true), up)), low = Math.min(...highs), m = Math.abs(low - .11) + (low > was ? 0 : 1); was = low; if (m < miss) { miss = m; best = t; } if (m < .004) break;
+  }
+  return best;
+}
+/** The shuttle down to the quays of the first city. */
+export const homeLog = (site: {lat: number; lon: number}, jd: number) => carry(HOME, HOME.drops[0].id, site, jd, homeHour, HOME_ID);
 /** The same journey to the arena: the road of the names, on foot, with the ship left outside the blades. */
 export const arenaLog = (site: {lat: number; lon: number}, jd: number) => carry(ARENA, ARENA.drops[0].id, site, jd, arenaHour);
-function carry(world: ReserveWorld, drop0: string, site: {lat: number; lon: number}, jd: number, hour: typeof goodHour): SpaceLog | null {
+function carry(world: ReserveWorld, drop0: string, site: {lat: number; lon: number}, jd: number, hour: typeof goodHour, home = RESERVE_ID): SpaceLog | null {
   const log = newSpace(site); log.reserve = 100; separate(log); log.target = null;
-  if (!departSystem(log, RESERVE_ID, jd)) return null;
+  if (!departSystem(log, home, jd)) return null;
   const f = log.interstellar!; stepStarflight(f, idle, f.leg!.duration);
   if (f.anchor !== world.body) { f.charge = 100; if (!starTarget(f, world.body) || !starCommand(f, 'jump')) return null; stepStarflight(f, idle, f.leg!.duration); }
   f.velocity = {x: 0, y: 0, z: 0}; f.mode = 'coast'; f.warning = '';
-  const body = starSystem(RESERVE_ID)!.bodies.find(b => b.id === world.body)!, k = countryOf(world.body)!, terrain = makeTerrain(body, undefined, RESERVE_ID);
+  const body = starSystem(home)!.bodies.find(b => b.id === world.body)!, k = countryOf(world.body)!, terrain = makeTerrain(body, undefined, home);
   const drop = world.drops.find(d => d.id === drop0)!.at, q = clearAt(k, drop[0], drop[1]), at = k.point(q.x, q.z), ship = k.point(...world.ship), to = k.point(0, 0);
-  f.time = hour(f.time, body, k.up);
+  f.time = world.skies ? skyHour(f.time, body, world) : hour(f.time, body, k.up);
   log.exo = {...at, body: world.body, heading: rangeTo(at, to, body.radius).bearing, pitch: 0, motion: 0, altitude: 0, floor: terrain.footing(at), phase: 'foot', onFoot: true, ship: {...ship, heading: rangeTo(ship, to, body.radius).bearing}, alert: 0};
   return validSpace(log) ? log : null;
 }

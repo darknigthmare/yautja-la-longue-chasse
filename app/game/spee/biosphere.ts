@@ -65,7 +65,7 @@ function growth(b:StarNode){
 function makeHabitat(index:RegionIndex,b:StarNode,system:string,terrain:ExoTerrain):Habitat{
   const region:Habitat={...index,body:b.id,system,ticks:0,births:0,kills:0,losses:0,migrations:0,drills:0,
     plots:Array(27).fill(null),animals:[]};
-  const sites=regionSites(index,b.radius,terrain.seed);
+  const sites=regionSites(index,b.radius,terrain.seed),tame=!!terrain.country?.world.settled;
   const best=new Float64Array(27).fill(1);
   // One stable forage centre per 120 m patch. Rocks and bare cuts provide
   // no nutrients. Unoccupied parts of a Cartesian box remain empty.
@@ -77,7 +77,7 @@ function makeHabitat(index:RegionIndex,b:StarNode,system:string,terrain:ExoTerra
     region.plots[i]={...surfacePoint(p),food:growth(b)*(.73+.27*((seed*73)%1)),stress:0,litter:0};
   }
   for(const {position:p,seed} of sites){
-    if(seed>=.038||terrain.cut(p.x,p.y,p.z)||terrain.opening?.(p.x,p.y,p.z))continue;
+    if(tame||seed>=.038||terrain.cut(p.x,p.y,p.z)||terrain.opening?.(p.x,p.y,p.z))continue;
     const plot=plotIndex(p),home=surfacePoint(p);
     if(!region.plots[plot]||region.animals.some(a=>a.seed===seed))continue;
     region.animals.push({...home,home,heading:wrap(seed*230),seed,stride:0,hunter:seed<.0031,

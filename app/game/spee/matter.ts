@@ -103,3 +103,10 @@ export function clad(m: T.MeshStandardMaterial, kind: Matter, per: number, deep:
 /** Hollows keep the sky out, and a little of the sun. */
 export const matterShade = (shade: string) => `#include <aomap_fragment>
   {float mAo=${shade};reflectedLight.indirectDiffuse*=mAo;reflectedLight.indirectSpecular*=mAo*mAo;reflectedLight.directDiffuse*=mix(1.,mAo,.35);reflectedLight.directSpecular*=mix(1.,mAo,.7);}`;
+/** Light that goes under the skin: it comes out red past the edge of the shade, and through what is thin against the sun. */
+export const flesh = (tint: string, thin = '1.') => `#include <lights_fragment_end>
+  #if NUM_DIR_LIGHTS>0
+  {vec3 sun=directionalLights[0].direction,eye=normalize(vViewPosition);float turn=dot(normal,sun),under=smoothstep(-.42,.05,turn)*(1.-smoothstep(.02,.5,turn)),through=pow(clamp(dot(-eye,normalize(sun+normal*.35)),0.,1.),4.)*pow(1.-clamp(dot(normal,eye),0.,1.),1.5);
+  // Half of it obeys the cast shadow; the rest has come through the flesh.
+  vec3 come=mix(directionalLights[0].color,directLight.color,.6);reflectedLight.directDiffuse+=come*diffuseColor.rgb*(${tint})*(under*.16+through*.42*(${thin}));}
+  #endif`;
