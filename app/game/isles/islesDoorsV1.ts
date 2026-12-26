@@ -13,7 +13,7 @@ export interface IslesDoorRulesV1 {
   reach: number;
   /** Least height of wall over the ground, in metres, for a door to fit. */
   minWall: number;
-  width: number; height: number; color: string; frameColor: string;
+  width: number; height: number; colors: string[]; frameColor: string;
 }
 /** What the rule reads of a tile. */
 export interface IslesDoorTileV1 { kind: IslesTileKindV1; height: number; base?: number; mark?: number }

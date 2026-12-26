@@ -34,6 +34,7 @@ const report = {schema: 1, renderer: 'Chromium headless, WebGL2 via SwiftShader 
 try {
   const page = await (await browser.newContext({viewport: {width: 1280, height: 720}, deviceScaleFactor: 2})).newPage();
   page.on('pageerror', error => report.errors.push(String(error)));
+  page.on('console', message => { if (message.type() === 'error' && /shader|program/i.test(message.text())) report.errors.push(message.text().slice(0, 900)); });
   await page.goto('http://127.0.0.1:' + server.address().port + '/');
   await page.waitForFunction(() => window.__islesLook?.entities() > 0, null, {timeout: 60000});
   // Models load from public/game/isles/models; a sparse checkout without them keeps the simple volumes, and says so.
@@ -54,6 +55,17 @@ try {
   for (const [name, at] of Object.entries({oeil: [28.5, 43, Math.PI, 60], 'oeil-gardes': [48.5, 42.6, Math.PI, 60], 'oeil-visage': [27, 40.7, Math.PI, 45], 'oeil-loin': [37, 52, Math.PI, 60]})) {
     await page.evaluate(at => window.__islesLook.stand(...at), at); await page.waitForTimeout(1500);
     await writeFile(path.join(out, name + '.png'), await page.screenshot()); report.captures.push(name + '.png');
+  }
+  // Les corps sculptés, par gabarit, à hauteur d'homme : posés, en marche, en vol.
+  const data = JSON.parse(await readFile(path.join(root, 'app/game/data/animalBodiesV1.json'), 'utf8')).species, groups = [
+    ['geants', 7, 'walk', ['girafe', 'elephant', 'hippopotame', 'rhinoceros']], ['sabots', 2.7, 'walk', ['cheval', 'zebre', 'vache', 'bison', 'elan', 'renne']], ['sabots-2', 2.2, 'rest', ['gnou', 'boeuf-musque', 'mouflon', 'cerf-de-virginie', 'gazelle', 'phacochere']],
+    ['griffes', 1.7, 'walk', ['leopard', 'lynx', 'lycaon', 'hyene', 'ours-noir', 'renard']], ['petits', 0.7, 'walk', ['lapin', 'raton-laveur', 'castor', 'herisson', 'ecureuil', 'chat']], ['sol', 1.1, 'rest', ['aigle', 'corbeau', 'mouette', 'faisan', 'poule', 'ibis']],
+    ['vol', 2.2, 'fly', ['aigle', 'corbeau', 'mouette', 'perroquet', 'chauve-souris', 'harfang']], ['reptiles', 1.6, 'walk', ['iguane', 'tortue', 'serpent-a-sonnette', 'vipere', 'salamandre']], ['mer', 4.6, 'walk', ['requin-marteau', 'thon', 'dauphin', 'phoque', 'morse', 'raie']]];
+  if (argv.includes('--faune')) for (const [name, span, state, ids] of groups) {
+    assert.ok(ids.every(id => data[id]), name); const width = span * ids.length;
+    await page.evaluate(([ids, span, state]) => window.__islesLook.beasts(ids, span, state), [ids, span, state]);
+    await page.evaluate(([z, pitch]) => window.__islesLook.stand(46, z, Math.PI, 50, pitch), [38 + width * 0.66, -Math.max(0, Math.atan(1.3 / (width * 0.66)) - 0.12)]); await page.waitForTimeout(4500);
+    await writeFile(path.join(out, 'faune-' + name + '.png'), await page.screenshot()); report.captures.push('faune-' + name + '.png');
   }
   assert.deepEqual(report.errors, []);
   report.status = 'CAPTURED_VISUAL_REVIEW_SEPARATE';

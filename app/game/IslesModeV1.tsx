@@ -142,6 +142,7 @@ import type {IslesSeaRulesV1, IslesSeaV1} from "./isles/islesTrafficSeaV1";
 import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, islesVieCardV1, islesVieChildWitnessV1, islesVieNotorietyTextV1, islesVieOutfitV1,
   islesViePeopleRulesV1, islesVieResidentDiedV1, islesVieServicesTextV1, islesVieSitesV1, islesVieWitnessV1, stepIslesVieResidentsV1, type IslesVieResidentsDataV1, type IslesVieResidentsStateV1} from "./isles/islesVieResidentsV1";
 import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
+import {animalHasBodyV1} from "./isles/islesAnimalBodyV1";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {islesSaisonAtV1, islesSaisonFaunaRulesV1, islesSaisonMeteoRulesV1, islesSaisonSnowLineV1, islesSaisonTeinteCssV1, islesSaisonTeinteV1, islesSolEffetV1,
   islesSolHistoriqueV1, islesSolV1, type IslesMeteoSaisonsRulesV1, type IslesSolEffetV1, type IslesSolV1} from "./isles/islesMeteoSaisonsV1";
@@ -5627,8 +5628,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // larger than its species and wears its own tint.
         const seasonLook = islesSuite2LegendLookV1(ISLES_SUITE2_RULES_V1, animal.id);
         const legendLook = seasonLook ?? islesLegendaryLookV1(raw?.legendary);
-        list.push({id: animal.id, kind: "animal", model: shape ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
-          tint: legendLook?.tint ?? coat.tint, shape, scale: coat.scale * (member?.scale ?? 1) * (legendLook?.scale ?? 1), ...(seasonLook?.scars ? {scars: seasonLook.scars} : {}), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
+        // A species with its own sculpted body stands at true size in its own coat: no borrowed model, no borrowed tint.
+        const body = animalHasBodyV1(animal.species) ? animal.species : undefined;
+        list.push({id: animal.id, kind: "animal", body, airborne: animal.airborne, model: shape || body ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
+          tint: legendLook?.tint ?? (body ? undefined : coat.tint), shape, scale: (body ? coat.vary : coat.scale) * (member?.scale ?? 1) * (legendLook?.scale ?? 1), ...(seasonLook?.scars ? {scars: seasonLook.scars} : {}), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
           running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge", pose: animal.pose});
       }
       if (free) {

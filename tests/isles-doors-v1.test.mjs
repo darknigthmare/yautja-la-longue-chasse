@@ -25,7 +25,8 @@ function plan(rows) {
 test('the data: a door is narrower than a tile, lower than the least wall that takes it, and coloured in hex', () => {
   assert.ok(RULES.width < 2 && RULES.height < RULES.minWall);
   assert.ok(RULES.every >= 3 && RULES.reach > RULES.every);
-  for (const color of [RULES.color, RULES.frameColor]) assert.match(color, /^#[0-9a-f]{6}$/);
+  assert.ok(RULES.colors.length > 1);
+  for (const color of [...RULES.colors, RULES.frameColor]) assert.match(color, /^#[0-9a-f]{6}$/);
 });
 
 test('a house between a pavement and a carriageway: one door, in the middle of the wall on the pavement, none on the road', () => {

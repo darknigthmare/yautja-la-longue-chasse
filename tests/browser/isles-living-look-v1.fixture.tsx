@@ -3,6 +3,8 @@
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesViewEntityV1} from "../../app/game/isles/islesSceneV1";
 import {parseIslesMapV1, type IslesMapSourceV1} from "../../app/game/isles/islesMapV1";
 import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "../../app/game/isles/islesLivingLookV1";
+import {animalHasBodyV1, animalSpeciesV1} from "../../app/game/isles/islesAnimalBodyV1";
+import {ISLES_NEUTRAL_POSE_V1} from "../../app/game/isles/islesActorPoseV1";
 import type {IslesCameraTuningV1} from "../../app/game/isles/islesCameraV1";
 import testMapJson from "../../app/game/data/islesMapTestV1.json";
 import tuningJson from "../../app/game/data/islesTuningV1.json";
@@ -33,16 +35,23 @@ for (const [row, {z, from, step, ids}] of Object.entries(ROWS)) ids.forEach((id,
     const kind = types[id], worn = looks.person(id, key, kind.armed);
     entities.push({id: key, kind: "npc", model: row === "crowd" ? undefined : kind.model ?? id, x, y: 0, z, facing, person: worn, scale: worn.scale, color: worn.coat, surrendered: !kind.armed});
   } else {
-    const coat = looks.animal(id, key);
-    entities.push({id: key, kind: "animal", model: coat.shape ? undefined : species[id], x, y: coat.shape?.kind === "bird" ? 1.2 : 0, z, facing, tint: coat.tint, shape: coat.shape, scale: coat.scale});
+    const coat = looks.animal(id, key), body = animalHasBodyV1(id) ? id : undefined;
+    entities.push({id: key, kind: "animal", body, airborne: true, model: coat.shape || body ? undefined : species[id], x, y: coat.shape?.kind === "bird" ? 1.2 : 0, z, facing, tint: body ? undefined : coat.tint, shape: coat.shape, scale: body ? coat.vary : coat.scale});
   }
 });
-let view = {x: 37, z: 39, half: 6}, eye: {x: number; z: number; yaw: number; fov: number} | null = null;
+let view = {x: 37, z: 39, half: 6}, eye: {x: number; z: number; yaw: number; fov: number; pitch?: number} | null = null;
 const frame = (seconds: number) => {
   scene.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio);
-  scene.render({target: {x: view.x, y: 0, z: view.z}, feet: eye ? {x: eye.x, y: 0, z: eye.z} : {x: view.x, y: 40, z: view.z}, yaw: 0, ...(eye ? {firstPerson: {yaw: eye.yaw, pitch: 0, fovDegrees: eye.fov}} : {}), zoomHalfHeight: view.half, entities, thermal: false, seconds: seconds / 1000});
+  scene.render({target: {x: view.x, y: 0, z: view.z}, feet: eye ? {x: eye.x, y: 0, z: eye.z} : {x: view.x, y: 40, z: view.z}, yaw: 0, ...(eye ? {firstPerson: {yaw: eye.yaw, pitch: eye.pitch ?? 0, fovDegrees: eye.fov}} : {}), zoomHalfHeight: view.half, entities, thermal: false, seconds: seconds / 1000});
   requestAnimationFrame(frame);
 };
 scene.setCutaway(false);
 requestAnimationFrame(frame);
-Object.assign(window, {__islesLook: {rows: ROWS, entities: () => entities.length, look: (x: number, z: number, half: number) => { view = {x, z, half}; eye = null; }, stand: (x: number, z: number, yaw: number, fov: number) => { view = {x, z, half: 6}; eye = {x, z, yaw, fov}; }, stats: () => scene.stats()}});
+/** Replaces the line-up by the sculpted bodies of some species, side by side at eye level: `span` metres of room each, walking,
+ * at rest or in flight. */
+const beasts = (ids: string[], span: number, state: "rest" | "walk" | "fly") => {
+  entities.length = 0;
+  ids.forEach((id, i) => entities.push({id: "bete-" + state + "-" + id, kind: "animal", body: id, airborne: state === "fly", x: 46 + (i - (ids.length - 1) / 2) * span, y: state === "fly" ? span * 0.35 : 0, z: 38, facing: Math.PI * 0.3,
+    pose: {...ISLES_NEUTRAL_POSE_V1, stride: state === "walk" ? 0.9 : 0, swing: state === "walk" ? 0.45 : 0}}));
+};
+Object.assign(window, {__islesLook: {rows: ROWS, species: animalSpeciesV1(), beasts, entities: () => entities.length, look: (x: number, z: number, half: number) => { view = {x, z, half}; eye = null; }, stand: (x: number, z: number, yaw: number, fov: number, pitch = 0) => { view = {x, z, half: 6}; eye = {x, z, yaw, fov, pitch}; }, stats: () => scene.stats()}});

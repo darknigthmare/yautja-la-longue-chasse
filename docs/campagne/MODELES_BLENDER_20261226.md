@@ -16,7 +16,26 @@ Demande : remplacer les modèles assemblés avec des cubes par de vraies formes,
 - La circulation roule avec ces véhicules ; le poids lourd garde son modèle précédent.
 - Reflet du ciel et du sol calculé dans la matière (`islesDecorKitV1.ts`), sans carte d'environnement.
 
+## Animaux de The Isles
+
+- 141 espèces portent un corps sculpté (139 fichiers) (`public/game/models/faune/`), à la place des boîtes ou d'un modèle emprunté et teinté. Table : `app/game/data/animalBodiesV1.json`.
+- Le corps est calculé dans Blender : volumes d'anatomie fondus ensemble, puis plumes, nageoires, cornes, crinières et griffes posées une à une. Robe et relief (poil, écailles, plumes, rides) peints par espèce (`scripts/blender/faune/`).
+- Taille réelle tirée des données du jeu ; trois niveaux de détail, plus tôt simplifiés pour une petite bête.
+- Mouvement propre (`islesAnimalBodyV1.ts`) : pattes qui plient, encolure qui broute, ailes qui battent en vol, oiseau redressé sur ses pattes et ailes repliées au sol, queue qui nage de côté (poissons) ou de haut en bas (cétacés), anneaux de serpent, tentacules, cloche de méduse.
+- Robes variées pour les chevaux, poneys, vaches et chèvres. Une légendaire garde sa teinte et ses cicatrices.
+- Loup, cerf, ours, sanglier, lion, jaguar, buffle, crocodile, requin et leurs proches gardent leur modèle animé précédent.
+
+## Villes, nature vue de dessus et vitres
+
+- Façades (`islesFacadeV1.ts`) : quatre parements selon le bâtiment et sa hauteur (enduit, brique, bardage, mur-rideau), soubassement, corniche, coulures. Fenêtres avec encadrement, appui, croisée, rideaux ou store ; pièce visible en profondeur derrière la vitre, reflet du ciel. Les lampes de nuit restent à leur place.
+- Portes (`islesDoorV1.ts`) : encadrement, auvent, marche, panneaux, imposte vitrée, poignée ; quatre couleurs.
+- Vue de dessus : les arbres, buissons, fleurs, herbes et sols détaillés de la vue subjective remplacent les polyèdres et les aplats sur tout l'écran. Qualité basse : sans herbe.
+- Vitres des véhicules (`islesDecorKitV1.ts`) : reflet de la rue et des nuages, habitacle sombre de face.
+- Règles inchangées : collisions, couverts et lignes de vue ne lisent aucun de ces dessins.
+
 ## Interprétations
+
+- Animaux : anatomie générale de chaque espèce, sans photo comparée une par une.
 
 - Véhicules, mobilier et structures : formes courantes à taille réelle, sans marque ni modèle nommé.
 - Lanterne au sommet du lampadaire, tirants de la grue, paysage de l'affiche : inventés pour le jeu.
@@ -26,13 +45,12 @@ Demande : remplacer les modèles assemblés avec des cubes par de vraies formes,
 
 ## Contrôles
 
-- `tests/isles-human-body-v1.test.mjs`, `tests/isles-decor-kit-v1.test.mjs`, `tests/isles-render-resources-v270.test.mjs`, recette `qa-isles-decor-kit-v1.mjs` (`--volumes` pour l'état d'avant), recette `qa-isles-living-look-v1.mjs`, recette SPEE `reserve` (vues `220a` de près).
+- `tests/isles-human-body-v1.test.mjs`, `tests/isles-decor-kit-v1.test.mjs`, `tests/isles-animal-body-v1.test.mjs`, `tests/isles-render-resources-v270.test.mjs`, recette `qa-isles-decor-kit-v1.mjs` (`--volumes` pour l'état d'avant ; `--only ville,facades,pres,tours,dessus-ville` pour les façades), recette `qa-isles-living-look-v1.mjs` (`--faune` pour les corps d'animaux), recette SPEE `reserve` (vues `220a` de près).
 - Comparaisons : `production/qa/evidence/modeles-blender-20261226/`.
 - Non mesuré : performance sur une vraie carte graphique.
 
 ## Reste
 
-- Vitres opaques et peu réfléchissantes.
-- Animaux, oiseaux, hydravion, porte-conteneurs, chasseur Bad Blood, feux et panneaux, portes et fenêtres : encore en volumes simples.
+- Hydravion, porte-conteneurs, chasseur Bad Blood, feux et panneaux : encore en volumes simples.
 
 Sources et reconstruction : `art-source/modeles-blender/README.md`.

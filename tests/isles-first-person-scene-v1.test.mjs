@@ -166,8 +166,8 @@ test("eye-level surfaces preserve colliders, shadows, thermal bands and the over
       "vIslesSurfaceUV, floor(vIslesFinish.x + 0.5), vIslesUpright);"
     ));
     assert.ok(fragmentShader.includes(
-      "else if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);"
-    ));
+      "else if (uIslesOverview > 0.5) { if (floor(vIslesFinish.x + 0.5) == 4. && (vIslesUpright < 0.5 || vIslesFabric < 0.5)) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);"
+    ), "from above, roofs keep their own drawing and the rest wears the eye-level materials");
     const instances = renderer.scene.children.filter(node => node.isInstancedMesh);
     const cacheKeys = instances.map(node => node.material.customProgramCacheKey());
     for (const style of ["bark", "foliage", "crate", "metal"]) assert.ok(cacheKeys.some(key => key.endsWith("-surface-" + style)));
@@ -197,13 +197,15 @@ test("eye-level surfaces preserve colliders, shadows, thermal bands and the over
     assert.ok(air.uIslesDrift.value.x > 0);
     scene.render(state([], {firstPerson, seconds: 62, vision: "thermal", daylight: daylight(17, "orage")}));
     assert.equal(sunLight.position.x, 8 - 30); assert.equal(uniforms.uIslesWet.value, 0);
-    // Story ISLES-RENDU-B: at eye level the plants near the hunter take leaves; from above the simple volumes come back untouched.
+    // Story ISLES-RENDU-B: at eye level the plants near the hunter take leaves; from above the whole screen is dressed; below ground the simple volumes come back untouched.
     const dressed = () => renderer.scene.children.filter(node => node.name.startsWith("isles-fps-nature-")), plain = instances.filter(node => node.userData.islesNature);
     scene.render(state([], {firstPerson, seconds: 63, quality: "high"}));
     assert.ok(plain.length && plain.every(node => !node.visible)); assert.ok(dressed().some(node => node.name.endsWith("-tree") && node.visible));
     const count = dressed().length; scene.render(state([], {firstPerson, seconds: 64, quality: "high"})); assert.equal(dressed().length, count, "built once");
     scene.render(state([], {firstPerson, seconds: 65, quality: "low"})); assert.ok(dressed().every(node => !node.name.endsWith("-blades") || !node.visible));
-    scene.render(state([], {seconds: 66})); assert.ok(plain.every(node => node.visible)); assert.ok(dressed().every(node => !node.visible));
+    scene.render(state([], {seconds: 66})); assert.ok(plain.every(node => !node.visible)); assert.ok(dressed().some(node => node.name.endsWith("-tree") && node.visible));
+    scene.render(state([], {seconds: 66, quality: "low"})); assert.ok(dressed().every(node => !node.name.endsWith("-blades") || !node.visible), "no grass on a low setting");
+    scene.render(state([], {seconds: 67, underground: {kind: "cave", floor: -10}})); assert.ok(plain.every(node => node.visible)); assert.ok(dressed().every(node => !node.visible));
     for (const extra of [{firstPerson, vision: "thermal"}, {firstPerson, vision: "electro"}, {firstPerson, vision: "predtech"},
       {firstPerson, underground: {kind: "cave", floor: -10}}, {}]) {
       scene.render(state([], extra));

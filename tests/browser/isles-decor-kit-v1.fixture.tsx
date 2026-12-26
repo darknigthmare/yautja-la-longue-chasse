@@ -27,9 +27,14 @@ row(70, 8, 2, S, ["school-desk", "blackboard", "locker", "hospital-bed", "curtai
 // Tall structures.
 row(90, 10, 14, S, ["water-tower", "hunting-stand", "billboard", "wind-turbine", "relay-mast", "power-pylon-end"]); put(96, 90, "tower-crane", S);
 
-const paved = (tx: number, tz: number) => tz >= 15 && tz <= 24 || tz >= 52 && tz <= 60 || tz >= 64 && tz <= 72;
+// Town: buildings of every height along a street [first tile, width, height in metres].
+const town = [[4, 6, 4], [12, 7, 6.8], [21, 6, 10], [29, 9, 13.2], [40, 7, 6.8], [49, 8, 22.8], [59, 9, 35.6], [70, 7, 10], [79, 6, 6.8], [87, 8, 16.4], [97, 7, 4], [106, 8, 29.2]];
+const tower = (tx: number, tz: number) => tz >= 106 && tz <= 112 ? town.find(([from, wide]) => tx >= from && tx < from + wide) : undefined;
+const paved = (tx: number, tz: number) => tz >= 15 && tz <= 24 || tz >= 52 && tz <= 60 || tz >= 64 && tz <= 72 || tz >= 113 && tz <= 118;
 const sample = (tx: number, tz: number) => {
   const ground = paved(tx, tz) ? "road" as const : "grass" as const, prop = placed.get(tz * SIZE + tx);
+  const built = tower(tx, tz);
+  if (built) return {kind: "building" as const, height: built[2]};
   return prop ? {kind: "crate" as const, height: 0, base: 0, ground, ...prop} : {kind: ground, height: 0};
 };
 const map: IslesMapV1 = {id: "isles-decor-kit", name: "Décor", width: SIZE, depth: SIZE, tileMeters: 2, kinds: [], heights: new Float32Array(0), markers: {}, sample};

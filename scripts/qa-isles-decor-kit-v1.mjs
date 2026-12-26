@@ -34,12 +34,13 @@ const report = {schema: 1, renderer: 'Chromium headless, WebGL2 via SwiftShader 
 try {
   const page = await (await browser.newContext({viewport: {width: 1280, height: 720}, deviceScaleFactor: 2})).newPage();
   page.on('pageerror', error => report.errors.push(String(error)));
+  page.on('console', message => { if (message.type() === 'error' && /shader|program/i.test(message.text())) report.errors.push(message.text().slice(0, 900)); });
   await page.goto('http://127.0.0.1:' + server.address().port + '/' + (argv.includes('--volumes') ? '?volumes' : ''));
   await page.waitForFunction(() => window.__islesDecor?.stats().zones > 0, null, {timeout: 60000});
   const only = option('--only', ''), views = {
     rue: {stand: [{x: 27, z: 43, yaw: 2.05}]}, voitures: {stand: [{x: 22, z: 39.4, yaw: 2.6, fov: 60}]}, trottoir: {stand: [{x: 40, z: 45, yaw: 2.4}]}, marche: {stand: [{x: 86, z: 44, yaw: -0.6, fov: 60}]}, circulation: {stand: [{x: 58, z: 46, yaw: 2.5, fov: 60}]}, parc: {stand: [{x: 30, z: 31, yaw: 2.7}]},
     camp: {stand: [{x: 20, z: 83, yaw: 2.9}]}, campagne: {stand: [{x: 30, z: 91, yaw: 2.9}]}, chantier: {stand: [{x: 26, z: 120, yaw: 2.6}]}, piece: {stand: [{x: 24, z: 138, yaw: 2.7}]}, salle: {stand: [{x: 26, z: 146, yaw: 2.8}]},
-    'chateau-eau': {stand: [{x: 26, z: 214, yaw: 2.7, pitch: 0.4}]}, structures: {stand: [{x: 80, z: 226, yaw: 2.9, pitch: 0.2, fov: 80}]}, grue: {stand: [{x: 180, z: 226, yaw: 2.8, pitch: 0.35, fov: 80}]}, dessus: {look: [40, 40, 11]}, 'dessus-camp': {look: [30, 82, 10]}};
+    'chateau-eau': {stand: [{x: 26, z: 214, yaw: 2.7, pitch: 0.4}]}, structures: {stand: [{x: 80, z: 226, yaw: 2.9, pitch: 0.2, fov: 80}]}, grue: {stand: [{x: 180, z: 226, yaw: 2.8, pitch: 0.35, fov: 80}]}, ville: {stand: [{x: 60, z: 236, yaw: Math.PI, fov: 75, pitch: 0.12}]}, facades: {stand: [{x: 26, z: 233, yaw: Math.PI, fov: 60, pitch: 0.12}]}, pres: {stand: [{x: 48, z: 230, yaw: 2.6, fov: 60, pitch: 0.05}]}, tours: {stand: [{x: 112, z: 246, yaw: Math.PI, fov: 80, pitch: 0.35}]}, 'dessus-ville': {look: [50, 228, 16]}, dessus: {look: [40, 40, 11]}, 'dessus-camp': {look: [30, 82, 10]}};
   for (const [name, view] of Object.entries(views)) {
     if (only && !only.split(',').includes(name)) continue;
     await page.evaluate(view => { for (const [call, args] of Object.entries(view)) window.__islesDecor[call](...args); }, view);

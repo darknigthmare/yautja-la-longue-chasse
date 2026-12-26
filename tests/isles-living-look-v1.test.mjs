@@ -92,7 +92,7 @@ test("a crowd is varied: skins, sizes and clothes differ between citizens, and a
 });
 
 test("unknown ids fall back without throwing, and the cache returns the same look", () => {
-  assert.deepEqual(Object.keys(islesAnimalLookV1("espece-inconnue", "x", looks)), ["scale"]);
+  assert.deepEqual(Object.keys(islesAnimalLookV1("espece-inconnue", "x", looks)), ["scale", "vary"]);
   assert.match(islesPersonLookV1("type-inconnu", "x", true, looks).coat, HEX);
   const cache = createIslesLookCacheV1(looks, 4);
   const first = cache.person("citadin", "a", false);

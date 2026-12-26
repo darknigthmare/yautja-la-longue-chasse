@@ -55,7 +55,18 @@ export function decorMaterialV1<T extends Material>(material: T, paint = "#80808
   vec3 decorEye = normalize(vViewPosition), decorSky = hemisphereLights[0].direction;
   float decorUp = dot(reflect(-decorEye, normal), decorSky), decorGloss = (1.0 - roughnessFactor) * (1.0 - roughnessFactor);
   float decorEdge = mix(0.045 + 0.95 * pow(1.0 - clamp(dot(normal, decorEye), 0.0, 1.0), 5.0), 0.7, metalnessFactor * metalnessFactor);
-  reflectedLight.indirectSpecular += mix(hemisphereLights[0].groundColor * 0.5, hemisphereLights[0].skyColor * (0.65 + 0.35 * exp(-4.0 * abs(decorUp - 0.1))), smoothstep(-0.3, 0.35, decorUp)) * decorEdge * decorGloss;
+  // A window mirrors the street: a dark uneven skyline, then clouds; seen head on it lets the dark cabin through.
+  float decorGlass = 1.0 - smoothstep(0.09, 0.15, roughnessFactor);
+  if (decorGlass > 0.0) {
+    vec3 far = inverseTransformDirection(reflect(-decorEye, normal), viewMatrix); vec2 way = far.xz / max(0.2, length(far.xz));
+    float roofs = 0.05 + 0.05 * sin(way.x * 9.0 + way.y * 4.0) * sin(way.y * 13.0 - way.x * 3.0) + 0.03 * step(0.0, sin(way.x * 31.0 + way.y * 23.0));
+    vec2 drift = far.xz / (0.25 + abs(far.y)) * 1.7; float cloud = 0.5 + 0.25 * (sin(drift.x * 1.9 + 1.3 * sin(drift.y * 1.1)) + sin(drift.y * 2.7 + 1.7 * sin(drift.x * 1.6)));
+    vec3 mirrored = mix(hemisphereLights[0].skyColor * mix(vec3(0.42, 0.55, 0.70), vec3(1.0), smoothstep(0.45, 0.8, cloud) * 0.8), hemisphereLights[0].groundColor * 0.22, 1.0 - smoothstep(roofs - 0.015, roofs + 0.015, far.y));
+    float shine = 0.16 + 0.75 * pow(1.0 - clamp(dot(normal, decorEye), 0.0, 1.0), 3.0);
+    reflectedLight.indirectDiffuse *= 1.0 - 0.7 * decorGlass; reflectedLight.directDiffuse *= 1.0 - 0.7 * decorGlass;
+    reflectedLight.indirectSpecular += mirrored * shine * decorGlass;
+  }
+  reflectedLight.indirectSpecular += (1.0 - decorGlass) * mix(hemisphereLights[0].groundColor * 0.5, hemisphereLights[0].skyColor * (0.65 + 0.35 * exp(-4.0 * abs(decorUp - 0.1))), smoothstep(-0.3, 0.35, decorUp)) * decorEdge * decorGloss;
 #endif`);
   };
   material.customProgramCacheKey = () => key + "-decor"; return material;
