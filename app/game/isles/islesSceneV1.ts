@@ -26,6 +26,7 @@ import {islesCostumeFinishV1, islesCostumeTextureV1} from "./islesBossSculptV1";
 import {createIslesBossRigV1} from "./islesBossRigV1";
 import {ISLES_BOSS_TELEGRAPH_V2} from "./islesActorSensesV2";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
+import {decorBodyV1, decorLevelV1, decorMaterialV1, decorSheetOfV1, decorTintsV1, decorUrlV1, readDecorSheetV1, type DecorSheetV1} from "./islesDecorKitV1";
 import type {IslesAntiTilingLevelV1} from "./islesAntiTilingV1";
 import {islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
@@ -1073,7 +1074,9 @@ export interface IslesModelSpecV1 { url: string; height?: number; length?: numbe
   /** A colour variant of the same model: its texture read as light and dark, recoloured with this tint (the military helicopters). */
   tint?: string;
   /** Small original additions over the model: `militaire` (side pods, a pale band, a tail stripe), `argos` (pods, a dark band). */
-  kit?: string }
+  kit?: string;
+  /** The prop of a decor sheet (islesDecorKitV1) drawn as this model. */
+  decor?: string }
 
 /** Options of the scene: zone streaming radius (in zones of 32 tiles) and runtime models. `undergroundStartTz`: first tile row
  * of the band of places below and inside (islesArchipelagoGenV1 `surfaceDepth`); with it, the surface north of the band is
@@ -1083,6 +1086,8 @@ export interface IslesSceneOptionsV1 {
   /** How the props of the streamed world are turned from their surroundings (`props.facing` of the living-world data). */
   propFacing?: IslesPropFacingRulesV1;
   models?: Record<string, IslesModelSpecV1>;
+  /** Props drawn with their models (islesDecorKitV1) instead of simple volumes, once their sheet is there. */
+  decor?: boolean;
   undergroundStartTz?: number;
   hunter?: IslesHunterLoadoutV268;
   reducedMotion?:boolean;
@@ -1108,7 +1113,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const sun = new DirectionalLight("#fff1d6", 1.8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, {left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 160});
+  Object.assign(sun.shadow.camera, {left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 160}); sun.shadow.normalBias = 0.045;
   const ambient = new AmbientLight("#ffffff", 0.15);
   scene.add(hemi, sun, sun.target, ambient);
   // Below and inside: a lamp over the hunter, the glow of the lava nearby and the fog. They join the scene at the first
@@ -1192,7 +1197,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     }
     return propMaterials.get(kind)!;
   };
-  interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[]; resources: IslesResourceScopeV270; nature?: InstancedMesh[] }
+  interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[]; resources: IslesResourceScopeV270; nature?: InstancedMesh[]; furniture: FurnitureV1[]; furnitureLevel: number }
+  /** One kind of prop in a zone: where each stands, its colour, and the simple volumes shown until its model is there. */
+  interface FurnitureV1 { prop: string; places: Matrix4[]; tints: Color[]; volumes: Mesh[]; mesh?: InstancedMesh }
   // Night: lit windows, lamp heads and lighthouse beams, shown when the night factor passes `lightsOn`.
   const doorMaterial = lambert(DOORS.color, uniforms), doorFrameMaterial = lambert(DOORS.frameColor, uniforms);
   // Held by the scene: a far travel releases every zone with doors at once, and the next town must find them alive (QA ISLES-VIE-B).
@@ -1207,7 +1214,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const poolTexture = new DataTexture(poolPixels, poolSize, poolSize, RGBAFormat); poolTexture.needsUpdate = true;
   const poolMaterial = new MeshBasicMaterial({color: NIGHT.lampColor, map: poolTexture, transparent: true, opacity: NIGHT.poolOpacity, depthWrite: false, blending: AdditiveBlending});
   const beamMaterial = new MeshBasicMaterial({color: NIGHT.beamColor, transparent: true, opacity: 0.3, depthWrite: false, blending: AdditiveBlending, side: DoubleSide});
-  const windowGeometry = new BoxGeometry(1, 1, 1), lampGeometry = new OctahedronGeometry(0.45, 0), poolGeometry = new CylinderGeometry(NIGHT.poolRadius, NIGHT.poolRadius, 0.05, 12, 1, false);
+  const windowGeometry = new BoxGeometry(1, 1, 1), lampGeometry = new CylinderGeometry(0.255, 0.225, 0.42, 6), poolGeometry = new CylinderGeometry(NIGHT.poolRadius, NIGHT.poolRadius, 0.05, 12, 1, false);
   const pondGeometry = new PlaneGeometry(1, 1); pondGeometry.rotateX(-Math.PI / 2); sharedResources.own(pondGeometry, "geometry");
   const beamGeometry = new ConeGeometry(9, NIGHT.beamLength, 12, 1, true); beamGeometry.rotateZ(Math.PI / 2); beamGeometry.translate(NIGHT.beamLength / 2, 0, 0);
   const farCrownGeometry = new OctahedronGeometry(1, LOD.crownDetail);
@@ -1249,7 +1256,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
 
   function buildZone(zx: number, zz: number, lod: 0 | 1 = 0): ZoneV1 {
     const x0 = zx * ISLES_ZONE_TILES_V1, z0 = zz * ISLES_ZONE_TILES_V1, far = lod === 1;
-    const zone: ZoneV1 = {objects: [], triangles: 0, instances: 0, lod, loadedTriangles: 0, lights: [], beams: [], resources: renderResources.scope()};
+    const zone: ZoneV1 = {objects: [], triangles: 0, instances: 0, lod, loadedTriangles: 0, lights: [], beams: [], furniture: [], furnitureLevel: lod ? 2 : 1, resources: renderResources.scope()};
     if (nearSurface.size > 400000) nearSurface.clear();
     if (farSurface.size > 200000) farSurface.clear();
     const geometry = buildZoneGeometry(map, x0, z0, far ? LOD.terrainStep : 1, far ? farSurface : nearSurface);
@@ -1461,6 +1468,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
           if (angle === undefined) { angle = islesPropFacingV1(options.propFacing, (x, z) => map.sample!(x, z), tx, tz, prop as IslesPropKindV1, hash(tx, tz), !!shape.align); turns.set(key, angle); }
           return angle;
         };
+        const first = zone.objects.length, paints = decorTintsV1(prop, shape.parts[0].colors);
+        if (decorSheetOfV1(prop)) zone.furniture.push({prop, volumes: [], places: list.map(([tx, tz]) => new Matrix4().makeRotationY(turnOf(tx, tz)).setPosition((tx + .5) * t, base(tx, tz), (tz + .5) * t)),
+          tints: list.map(([tx, tz]) => new Color(paints[Math.floor(hash(tz, tx) * paints.length) % paints.length]))});
         // One instanced mesh per geometry of the prop: its parts of that geometry, for every tile that carries the prop.
         for (const [kind, geometry] of [["box", unitBox], ["cylinder", unitCylinder], ["cone", unitCone], ["rock", unitRock]] as const) {
           const parts = shape.parts.filter(part => part.shape === kind);
@@ -1473,11 +1483,54 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
             return [(tx + .5) * t + ox * cos + oz * sin, base(tx, tz) + oy + sy / 2, (tz + .5) * t - ox * sin + oz * cos, sx, sy, sz, angle];
           }, (tx, tz) => { const colors = tints[tinted++ % parts.length]; return colors[Math.floor(hash(tz, tx) * colors.length) % colors.length]; }, kind === "rock" && !far ? () => "rock" : undefined);
         }
+        if (decorSheetOfV1(prop)) zone.furniture.at(-1)!.volumes = zone.objects.slice(first);
       }
     }
     zone.loadedTriangles += zone.triangles;
     for (const object of zone.objects) { zone.resources.tree(object); scene.add(object); }
+    furnish(zone);
     return zone;
+  }
+  /** Gives the props of a zone their models (islesDecorKitV1) as soon as their sheet is read; asks for it the first time. */
+  const decorSheets = new Map<string, DecorSheetV1 | null>(), decorMaterials = new Map<string, Material>();
+  function furnish(zone: ZoneV1) {
+    if (!options.decor) return;
+    for (const item of zone.furniture) {
+      const name = decorSheetOfV1(item.prop)!;
+      if (item.mesh) continue;
+      if (!decorSheets.has(name)) {
+        decorSheets.set(name, null);
+        void modelCache.bind(decorUrlV1(name), undefined, sharedResources, gltf => {
+          decorSheets.set(name, readDecorSheetV1(gltf.scene)); sharedResources.tree(gltf.scene);
+          for (const other of loaded.values()) furnish(other);
+        });
+      }
+      const sheet = decorSheets.get(name), shape = sheet?.shapes.get(item.prop);
+      if (!sheet || !shape) continue;
+      const {levels, scale} = shape, size = new Vector3(scale, scale, scale);
+      let material = decorMaterials.get(item.prop);
+      if (!material) {
+        material = decorMaterialV1(withCutaway(sheet.material.clone(), uniforms, false, true, false, false, islesTileVisionSignatureV268(item.prop)));
+        decorMaterials.set(item.prop, sharedResources.material(material));
+      }
+      const mesh = item.mesh = new InstancedMesh(levels[zone.furnitureLevel] ?? levels[0], material, item.places.length);
+      item.places.forEach((place, i) => { mesh.setMatrixAt(i, place.scale(size)); mesh.setColorAt(i, item.tints[i]); });
+      mesh.name = "decor-" + item.prop; mesh.castShadow = zone.lod === 0; mesh.receiveShadow = true;
+      if (item.volumes.some(volume => volume.userData.islesNature)) dropNature(zone); // Drawn for the volumes: made again without them.
+      for (const volume of item.volumes) { scene.remove(volume); zone.objects.splice(zone.objects.indexOf(volume), 1); }
+      item.volumes = []; zone.objects.push(zone.resources.tree(mesh)); scene.add(mesh);
+    }
+  }
+  /** Full detail around an eye at ground level, less further away. */
+  function detailFurniture(eyeLevel: boolean, x: number, z: number, quality: "low" | "medium" | "high") {
+    const size = ISLES_ZONE_TILES_V1 * t;
+    for (const [key, zone] of loaded) {
+      const [zx, zz] = key.split(":").map(Number), away = Math.hypot(Math.max(zx * size - x, 0, x - (zx + 1) * size), Math.max(zz * size - z, 0, z - (zz + 1) * size));
+      const level = decorLevelV1(zone.lod === 1, eyeLevel, away, quality);
+      if (level === zone.furnitureLevel) continue;
+      zone.furnitureLevel = level;
+      for (const {prop, mesh} of zone.furniture) if (mesh) mesh.geometry = decorSheets.get(decorSheetOfV1(prop)!)!.shapes.get(prop)!.levels[level] ?? mesh.geometry;
+    }
   }
   /** Story ISLES-RENDU-B: leaves, blades and worn stones of the zones around the eye. They take the matrices of the volumes they
    * stand for, which are only hidden: the view from above never draws, builds or pays for them. */
@@ -1655,8 +1708,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     const spec = entity.model ? options.models?.[entity.model] : undefined;
     if (!spec) return slot;
     void modelCache.bind(spec.url, spec.runUrl, slot.resources, (gltf, run) => {
-      const model = slot.resources.tree(cloneSkinned(gltf.scene));
-      const box = new Box3().setFromObject(gltf.scene);
+      const sheet = spec.decor ? readDecorSheetV1(gltf.scene) : null;
+      const model = slot.resources.tree(sheet && decorBodyV1(sheet, spec.decor!, sheet.material) || cloneSkinned(gltf.scene));
+      const box = new Box3().setFromObject(sheet ? model : gltf.scene);
       const height = Math.max(0.01, box.max.y - box.min.y), length = Math.max(0.01, box.max.x - box.min.x, box.max.z - box.min.z);
       const k = spec.length ? spec.length / length : (spec.height ?? 1.8) / height;
       model.scale.setScalar(k);
@@ -1671,6 +1725,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
           const signature = islesEntityVisionSignatureV268(entity);
           const living = ["npc", "animal", "human", "prey", "yautja"].includes(entity.kind);
           const spectral = slot.resources.material(withCutaway(material.clone(), uniforms, living, !living, false, false, signature));
+          if (sheet) return decorMaterialV1(spectral, spec.tint ?? entity.color);
           // A helicopter variant is tinted by its model; an animal that borrows a model wears the coat of its own species.
           const tint = spec.tint ?? (entity.kind === "animal" ? entity.tint : undefined);
           return tint ? tinted(spectral, tint) : spectral;
@@ -2445,6 +2500,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     applyUnderwater(state, firstPerson ? 0 : camera.distance, billboardYaw);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
+    detailFurniture(!!firstPerson, activeView.position.x, activeView.position.z, state.quality ?? "medium");
     applyNature(!!firstPerson && !state.underground, activeView.position, air.wind, state.seconds, !!state.daylight?.still, state.quality ?? "medium");
     applyWater(state, !!firstPerson && plainSight);
 

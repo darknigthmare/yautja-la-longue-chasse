@@ -1,0 +1,31 @@
+{
+  "base": "/game/models/decor/",
+  "sheets": {
+    "vehicules": ["car", "taxi", "wreck-car", "van", "truck", "bus", "school-bus", "fire-truck", "motorbike", "bike", "snowmobile", "tractor", "forklift", "boat", "canoe", "container", "cart"],
+    "rue": ["barrel", "lamp", "post", "traffic-light", "hydrant", "street-tree", "bus-stop", "mailbox", "planter", "flower-bed", "hedge", "bollard", "dumpster", "cone", "barrier", "kiosk", "fountain", "statue", "bench", "sign", "bin", "manhole", "bike-rack", "recycling-bin", "metro-entrance", "ev-charger", "flagpole", "playground", "goal", "picnic-table", "market-stall", "antenna", "generator", "solar-panel", "tire-stack", "pallet", "crate-stack", "cable-reel", "pipe-stack", "sandbags", "tank", "column", "deckchair", "umbrella", "lifeguard-tower"],
+    "nature": ["tent", "campfire", "buoy", "net-rack", "drying-rack", "logs", "stump", "fallen-log", "boulder", "bones", "hay", "fence", "rock-pile", "termite", "grave", "trap", "scarecrow", "trough", "well", "beehive", "amphora", "trellis"],
+    "interieur": ["school-desk", "blackboard", "locker", "bed", "sofa", "dining-table", "kitchen-counter", "bathtub", "reception-desk", "office-desk", "cell-bars", "cell-bunk", "hospital-bed", "curtain", "trolley", "indoor-stall", "station-bench", "ticket-counter", "departure-board", "platform-edge", "machine", "conveyor", "shelf", "checkout", "filing-cabinet", "wardrobe", "locker-bench"],
+    "perchoirs": ["water-tower", "tower-crane", "hunting-stand", "billboard", "relay-mast", "wind-turbine", "power-pylon", "power-pylon-end"]
+  },
+  "tints": {
+    "water-tower": ["#c9cdc8", "#b8c2c6", "#d6d2c4"], "tower-crane": ["#e3b21c", "#d9a417"], "hunting-stand": ["#4f5a3a", "#6b5a42"],
+    "car": ["#7a2626", "#24416b", "#b9b6ae", "#2b2d30", "#56613a", "#cfcdc6", "#5d666e", "#1d3a34"],
+    "street-tree": ["#4d7a34", "#5d8638", "#6b7d33", "#3f6b36"], "planter": ["#4a7f3a", "#5a8a42"], "flower-bed": ["#c23a4a", "#7a4ab0", "#e8e2d6", "#d06a2a"],
+    "sign": ["#2a6a48", "#23558c", "#6b4a2f"], "flagpole": ["#a83232", "#2f5f9a", "#d8d2c4"], "market-stall": ["#b8342a", "#2f6b9a", "#3a7a4a", "#c98a24"],
+    "cable-reel": ["#a83a2a", "#d8a52a", "#3a5f7a"], "umbrella": ["#c8463a", "#2f78b0", "#d8b040"], "lifeguard-tower": ["#d8d4c8", "#c8503a", "#6fa0b4"],
+    "drying-rack": ["#b9a98a", "#c8bca0", "#a86a4a"], "scarecrow": ["#8a6a3a", "#5a6f8c", "#a8442a"], "well": ["#9b4f35", "#6b4a2f"], "trellis": ["#4f7a3a", "#5f8a42"],
+    "school-desk": ["#3a6a9a", "#c8302a", "#3a8a5a"], "bed": ["#3a5f8a", "#8a3a52", "#4a705a", "#b08a34"], "sofa": ["#7a3f3a", "#3a5570", "#5f684c", "#8a7a5e"], "bathtub": ["#8fb0b8", "#c8bfa8"],
+    "hospital-bed": ["#7fb0b8", "#a8c0a0", "#b8b0c8"], "curtain": ["#a8d0c8", "#c8b8d8", "#d8d0b0"], "indoor-stall": ["#b8342a", "#2f6aaa", "#2f8a4a", "#d89a24"], "conveyor": ["#d8a020"]
+  },
+  "vehicles": {
+    "voiture": {"url": "/game/models/decor/vehicules.glb", "decor": "car", "length": 4.3},
+    "utilitaire": {"url": "/game/models/decor/vehicules.glb", "decor": "van", "length": 5.2},
+    "taxi": {"url": "/game/models/decor/vehicules.glb", "decor": "taxi", "length": 4.3, "tint": "#e0b420"},
+    "moto": {"url": "/game/models/decor/vehicules.glb", "decor": "motorbike", "length": 2.1},
+    "secours": {"url": "/game/models/decor/vehicules.glb", "decor": "van", "length": 5.6, "tint": "#e8e8f0"},
+    "depanneuse": {"url": "/game/models/decor/vehicules.glb", "decor": "truck", "length": 7.2, "tint": "#d8a52a"},
+    "bus": {"url": "/game/models/decor/vehicules.glb", "decor": "bus", "length": 10.8, "tint": "#a8382a"},
+    "motoneige": {"url": "/game/models/decor/vehicules.glb", "decor": "snowmobile", "length": 2.8, "tint": "#b8302a"}
+  },
+  "near": {"low": 0, "medium": 10, "high": 26}
+}

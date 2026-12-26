@@ -14,7 +14,7 @@ const map = parseIslesMapV1(testMapJson as unknown as IslesMapSourceV1), looks =
 const models = modelsJson.models as Record<string, IslesModelSpecV1>, species = livingJson.speciesModels.models as Record<string, string>;
 const types = livingJson.people.types as Record<string, {armed: boolean; model?: string}>;
 const canvas = document.createElement("canvas"); canvas.style.cssText = "width:100vw;height:100vh;display:block"; document.body.style.margin = "0"; document.body.append(canvas);
-const scene = createIslesSceneV1(canvas, map, tuningJson.camera as unknown as IslesCameraTuningV1, {models, streamRadius: 3});
+const scene = createIslesSceneV1(canvas, map, tuningJson.camera as unknown as IslesCameraTuningV1, {models, decor: true, streamRadius: 3});
 
 /** Rows of the line-up, in metres on the open grass of the test island; each row faces the camera. */
 const ROWS: Record<string, {z: number; from: number; step: number; ids: string[]}> = {

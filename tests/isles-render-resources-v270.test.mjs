@@ -313,6 +313,32 @@ test("merged helicopter tints, kits and headlights keep private and shared owner
   assert.equal(scene.stats().resources.resources, 0); assert.equal(scene.stats().resources.scopes, 0);
 });
 
+test("decor sheets are read once, take the place of the simple volumes and leave nothing behind", async () => {
+  const sheets = new Map(), urls = [];
+  const {scene, renderer} = fixture({decor: true}, async url => {
+    urls.push(url);
+    const root = new THREE.Group(), material = new THREE.MeshStandardMaterial();
+    for (const prop of ["car", "barrel", "tent", "rock-pile"]) for (const level of ["", "_1", "_2"]) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(), material); mesh.name = prop + level; root.add(mesh);
+    }
+    sheets.set(url, {root, counts: graphResources(root).map(disposals)}); return {scene: root, scenes: [root], animations: []};
+  });
+  const volumes = renderer.scene.children.filter(node => node.isInstancedMesh).length;
+  await flush(); scene.render(state());
+  const props = renderer.scene.children.filter(node => node.name.startsWith("decor-"));
+  assert.deepEqual(props.map(node => node.name).sort(), ["decor-barrel", "decor-car", "decor-rock-pile", "decor-tent"]);
+  assert.ok(renderer.scene.children.filter(node => node.isInstancedMesh).length < volumes, "the simple volumes are gone");
+  assert.equal(new Set(urls).size, urls.length, "each sheet is asked for once");
+  const kept = props.map(disposals);
+  scene.render(state([], 144)); scene.render(state([], 144));
+  assert.ok(kept.every(count => count() === 1), "the props leave with their zone");
+  assert.ok([...sheets.values()].every(({counts}) => counts.every(count => count() === 0)), "the sheets stay for the next zone");
+  assert.equal(new Set(urls).size, urls.length);
+  scene.dispose(); scene.dispose();
+  assert.ok([...sheets.values()].every(({counts}) => counts.every(count => count() === 1)), "the sheets are freed once");
+  assert.equal(scene.stats().resources.resources, 0); assert.equal(scene.stats().resources.scopes, 0);
+});
+
 test("production async model replacement releases material arrays, skeletons and mixer bindings without a stale attachment", async () => {
   const body = deferred(), run = deferred(), asset = skinnedAsset("body"), running = skinnedAsset("body"); let calls = 0;
   asset.mesh.material = [asset.material, asset.material.clone()]; running.animations[0].name = "run";

@@ -186,6 +186,7 @@ import {createIslesReverseTrainingHostV1, islesReverseTrainingChoicesV1, ISLES_R
 import {applyFreeHuntWeaponHitV268, atVerdantRack, prepareVerdantWeapon, createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
 import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, recordIslesAsymMatchV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
+import {decorKitDataV1} from "./isles/islesDecorKitV1";
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type IslesViewEntityV1} from "./isles/islesSceneV1";
 import {islesFirstPersonMoveV1,islesFirstPersonRayV1} from "./isles/islesFirstPersonV1";
 import {aimIslesFpsV1,createIslesFpsControlV1,islesFpsAimViewV1,islesFpsStickLookV1,islesFpsEyeHeightV1,islesFpsViewV1,lookIslesFpsV1,releaseMovedIslesPostV1,selectIslesPresentationV1,type IslesPresentationV1} from "./isles/islesFpsControlsV1";
@@ -447,7 +448,7 @@ const trafficRules = ambientJson.traffic as unknown as IslesTrafficRulesV1;
 const audioRules = ambientJson.audio as unknown as IslesAudioRulesV1;
 const DEFAULT_AUDIO_MIX: IslesAudioMixV1 = {masterVolume: 0.8, musicVolume: 0.65, effectsVolume: 0.85};
 const WET_KINDS = new Set(["water", "ford"]), FOREST_KINDS = new Set(["jungle", "tree", "pine", "palm", "bush"]), BUILT_KINDS = new Set(["building", "roof", "wall", "road"]);
-const models = modelsJson.models as Record<string, IslesModelSpecV1>;
+const models: Record<string, IslesModelSpecV1> = {...modelsJson.models, ...decorKitDataV1.vehicles};
 // Free hunt of the whole archipelago (islesArchipelagoHuntV1.ts): contracts of the day and bounties, on the rules of the free hunt of Verdant.
 const huntBaseRules = huntJson as unknown as IslesHuntRulesV1;
 const huntBaseSources = islesHuntSourcesV1(freeRules, livingJson as unknown as Parameters<typeof islesHuntSourcesV1>[1]);
@@ -1317,7 +1318,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let scene: IslesSceneV1;
     try { scene = createIslesSceneV1(canvas, map, archipelago ? {...cameraTuning, distance: cameraTuning.distance * 3} : cameraTuning, {
-      models, streamRadius: 3, undergroundStartTz: archipelago?.surfaceDepth, hunter,reducedMotion,
+      models, decor: true, streamRadius: 3, undergroundStartTz: archipelago?.surfaceDepth, hunter,reducedMotion,
       propFacing: (livingJson as unknown as {props: {facing?: IslesPropFacingRulesV1}}).props.facing,
       loadHunterRenderer:kit=>import("./HuntCanvas").then(module=>module.createModularHunterCanvasRenderer(kit?{...kit,reducedMotion}:{...hunter,reducedMotion})),
     }); } catch {
@@ -5576,7 +5577,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       }
       // Road traffic thinned by the hour (islesTrafficShowsV1): rush hours full, the small hours nearly empty.
       if (living) for (const v of living.vehicles) if (islesTrafficShowsV1(v, worldHour() % 24, trafficRules, living.riding)) list.push({id: v.id, kind: "vehicle",
-        model: v.kind === "helicoptere" ? islesHelicopterModelV1(heliRules, {line: v.lineId}) : livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
+        model: v.kind === "helicoptere" ? islesHelicopterModelV1(heliRules, {line: v.lineId}) : models[v.kind] ? v.kind : livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
         facing: v.yaw, moving: !v.stopped && v.speed > 0, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
       // The cars of the streets around the hunter (islesVieTrafficV1), their light heads, and the boats at sea.
       if (living) {
