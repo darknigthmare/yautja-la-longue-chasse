@@ -1,4 +1,5 @@
 import data from './data/exoMissions.json';
+import tuning from './data/exoHuntTuning.json';
 import {exoHuntBody, exoSpecies, sameExoWorld, validHuntDate, type ExoWorld, type Niche} from './exoBestiary';
 import type {Bag} from './exoGear';
 import type {ExoHuntState} from './exoHuntState';
@@ -124,16 +125,18 @@ const keys = (v: unknown, fields: readonly string[]) => !!v && typeof v === 'obj
 const whole = (n: unknown, max: number) => Number.isSafeInteger(n) && (n as number) >= 0 && (n as number) <= max;
 const isKind = (k: unknown): k is MissionKind => typeof k === 'string' && Object.hasOwn(data.missions, k);
 const within = (n: unknown, max: number) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= max;
-function validActive(m: Mission, r: MissionRegister) {
-  if (!keys(m, ['kind', 'n', 'system', 'body', 'jd', 'site', 'step', 'found', 'takes']) || !isKind(m.kind) || m.n !== r.done.length || !validHuntDate(m.jd) || !exoHuntBody(m) ||
-      !missionSteps[m.kind].includes(m.step) || !whole(m.found, data.trail.traces) || !whole(m.takes, 512)) return false;
+function validActive(m: Mission, n: number) {
+  if (!keys(m, ['kind', 'n', 'system', 'body', 'jd', 'site', 'step', 'found', 'takes']) || !isKind(m.kind) || m.n !== n || !validHuntDate(m.jd) || !exoHuntBody(m) ||
+      !missionSteps[m.kind].includes(m.step) || !whole(m.found, data.trail.traces) || !whole(m.takes, tuning.limits.takes)) return false;
   if (m.site === null) return m.step === 'find' && !m.found;
   return keys(m.site, ['lat', 'lon', 'heading']) && within(m.site.lat, 90) && within(m.site.lon, 180) && within(m.site.heading, Math.PI);
 }
+/** The place of an errand that is over: what fell there stays there. */
+export const validEnded = (m: Mission) => !!m && whole(m.n, data.done) && validActive(m, m.n) && m.step === 'report' && m.site !== null;
 export function validMissionRegister(value: unknown): value is MissionRegister {
   const r = value as MissionRegister;
   return keys(r, ['version', 'active', 'done']) && r.version === 1 && Array.isArray(r.done) && r.done.length <= data.done &&
-    r.done.every((d, i) => keys(d, ['kind', 'n', 'jd']) && isKind(d.kind) && d.n === i && validHuntDate(d.jd)) && (r.active === null || validActive(r.active, r));
+    r.done.every((d, i) => keys(d, ['kind', 'n', 'jd']) && isKind(d.kind) && d.n === i && validHuntDate(d.jd)) && (r.active === null || validActive(r.active, r.done.length));
 }
 export function readMissionRegister(raw: string | null): MissionRegister | null {
   if (raw === null) return newMissionRegister();

@@ -10,7 +10,7 @@ export function CampBearing({camp}:{camp:CampReadout}){
   return <div className={css.bearings}>
     {smoke&&<div data-smoke-range={Math.round(smoke.distance)} data-smoke-turn={smoke.turn.toFixed(3)}><span>{smoke.known?'Feu connu':'Fumée'} · {range(smoke.distance)}</span>
       <b aria-hidden="true" style={{transform:'rotate('+smoke.turn+'rad)'}}>↑</b></div>}
-    {own&&<div data-camp-range={Math.round(own.distance)}><span>Votre camp · {range(own.distance)}</span>
+    {own&&<div data-camp-range={Math.round(own.distance)} data-camp-turn={own.turn.toFixed(3)}><span>Votre camp · {range(own.distance)}</span>
       <b aria-hidden="true" style={{transform:'rotate('+own.turn+'rad)'}}>↑</b></div>}
   </div>;
 }

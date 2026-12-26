@@ -1,5 +1,5 @@
-import {hangHeight, awe, benchStep, carcassAt, doneOn, layDown, newRitesRegister, omensOn, performRite, placeOf, readRites, respect, RITES_KEY, ritesFor, ritesTuning as data, studyPiece, tradePiece, validRites, wearPiece, workPiece, wornPieces, type Omen, type Piece, type Quality, type Rite, type RitesRegister} from './exoRites';
-import {exoHuntBody, exoSpecies} from './exoBestiary';
+import {hangHeight, awe, benchStep, carcassAt, doneOn, layDown, newRitesRegister, omensOn, performRite, placeOf, readRites, respect, RITES_KEY, ritesFor, ritesTuning as data, type Carcass, studyPiece, tradePiece, validRites, wearPiece, workPiece, wornPieces, type Omen, type Piece, type Quality, type Rite, type RitesRegister} from './exoRites';
+import {exoHuntBody, exoSpecies, sameExoWorld, type ExoWorld} from './exoBestiary';
 import type {ExoHunt, ExoHuntEvent} from './exoHunt';
 import {exoWorldOf} from './exoHuntSession';
 import {beastHorns, ecologyOf} from './exoLineages';
@@ -131,6 +131,12 @@ export class ExoRitesSession {
     return {pieces: r.pieces.map(p => ({...p, species: exoSpecies(p, p.niche)?.name ?? '', step: benchStep(p), known: r.known.includes(p.system + '/' + p.body + '/' + p.niche)})), respect: respect(r), worn: wornPieces(r).length, notice: this.notice, warning: this.warning};
   }
   reset() { this.carried = null; this.pick = null; this.body = null; this.time = 0; this.fear = 0; this.around = []; this.open = false; this.notice = ''; }
+  /** Bodies left on this world come back where they hang. The latest word on each one wins. */
+  recall(world: ExoWorld, kept: readonly Carcass[]) {
+    const {bodies} = this.register, known = new Set(bodies.map(b => b.id)), back = kept.filter(b => !known.has(b.id));
+    if (back.length) this.register = {...this.register, bodies: [...bodies.filter(b => !sameExoWorld(b, world)), ...back, ...bodies.filter(b => sameExoWorld(b, world))].slice(-data.bodies)};
+  }
+
   persist() {
     if (this.locked || !this.store || !validRites(this.register)) return;
     try {

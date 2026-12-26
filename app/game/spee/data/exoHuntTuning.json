@@ -1,7 +1,7 @@
 {
   "clock": { "hz": 40, "unitsPerSecond": 3600000, "maxSeconds": 60 },
   "limits": {
-    "worlds": 128, "takes": 512, "saveChars": 360000, "tracks": 80,
+    "worlds": 512, "takes": 1024, "saveChars": 900000, "tracks": 80,
     "minJd": 2300000, "maxJd": 100000000, "habitatCounter": 1000000000000
   },
   "hunter": {

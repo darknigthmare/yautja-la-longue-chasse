@@ -90,6 +90,9 @@ function makeHabitat(index:RegionIndex,b:StarNode,system:string,terrain:ExoTerra
   return region;
 }
 
+/** The herd that a region has when nobody ever came. */
+export const foundHabitat=(index:RegionIndex,b:StarNode,system:string,terrain:ExoTerrain)=>makeHabitat({x:index.x,y:index.y,z:index.z},b,system,terrain);
+
 function active(log:SpaceLog){
   const e=log.exo,f=log.interstellar;
   if(!f||!e||e.altitude>215)return;
@@ -484,7 +487,7 @@ const shape=(value:unknown,count:number)=>!!value&&typeof value==='object'&&!Arr
 const inRange=(n:number,min:number,max:number)=>Number.isFinite(n)&&min<=n&&n<=max;
 const coord=(p:ExoPoint)=>inRange(p.lat,-90,90)&&inRange(p.lon,-180,180);
 const count=(n:number)=>Number.isSafeInteger(n)&&n>=0&&n<=1e12;
-function validHabitat(h:Habitat){
+export function validHabitat(h:Habitat){
   if(!shape(h,13)||![h.x,h.y,h.z].every(Number.isSafeInteger)||
     ![h.ticks,h.births,h.kills,h.migrations,h.losses,h.drills].every(count)||
     !Array.isArray(h.plots)||h.plots.length!==27||!Array.isArray(h.animals)||h.animals.length>ANIMAL_LIMIT)return false;

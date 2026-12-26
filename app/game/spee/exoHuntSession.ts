@@ -441,6 +441,7 @@ export class ExoHuntSession {
     this.say(slot ? this.kit[slot].name + ' · En main' : 'Mains libres');
   }
 
+  private wrote?: string;
   persist() {
     this.body.persist();
     if (this.locked || !this.store) return !this.locked;
@@ -448,8 +449,10 @@ export class ExoHuntSession {
       const current = this.store.getItem(EXO_HUNT_KEY);
       // Someone who never set foot on a distant world leaves no trace of a hunt.
       if (current === null && !this.hunt.save.tick) return true;
-      const text = encodeExoHuntState(this.hunt.save, current);
+      // What this session wrote itself was checked then: a full book is not read again at each save.
+      const text = encodeExoHuntState(this.hunt.save, current === this.wrote ? null : current);
       if (text !== null && text !== current) this.store.setItem(EXO_HUNT_KEY, text);
+      if (text !== null) this.wrote = text;
       this.unsaved = text === null;
     } catch { this.unsaved = true; }
     return !this.unsaved;

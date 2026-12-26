@@ -302,7 +302,8 @@ export class ExoHabitat{
       if(!sameExoWorld(t,world)||rangeTo(this.viewer!,spot,radius).distance>170)continue;
       const age=save.tick-t.tick,taken=t.takenJd!==null,rites=session.rites?.doneOn(t.id)??[],hung=rites.includes('hang'),flayed=rites.includes('flay');
       if(rites.includes('erase'))continue;
-      if(taken&&age>tuning.clock.hz*600)continue;
+      // What hangs is a message: it stays for whoever comes back.
+      if(taken&&!hung&&age>tuning.clock.hz*600)continue;
       const gone=session.hunt.tech.melted.find(m=>m.lat===t.lat&&m.lon===t.lon),left=gone?1-(save.tick-gone.tick)/techTuning.solvent.meltTicks:1;
       if(left<=0)continue;
       const p=chart.position(spot),{x,y,z}=p;

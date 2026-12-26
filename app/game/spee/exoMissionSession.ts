@@ -2,7 +2,7 @@ import {
   MISSION_KEY, acceptMission, advance, avenged, bloodTrail, bodySite, dropMission, killerName, missionBlocks, missionCard, missionMemory, missionSite, missionTuning, newMissionRegister,
   readMissionRegister, reportMission, sitePoint, validMissionRegister, type Mission, type MissionKind, type MissionRegister, type Site,
 } from './exoMissions';
-import {exoHuntBody, sameExoWorld} from './exoBestiary';
+import {exoHuntBody, sameExoWorld, type ExoWorld} from './exoBestiary';
 import {costText} from './exoCampSession';
 import {barter} from './exoCamp';
 import type {ExoGearSession} from './exoGearSession';
@@ -19,6 +19,7 @@ export type MissionTurn = {text: string; done: boolean};
 /** What the view needs. `memory` runs from 0 to 1 while the mask of the dead plays. */
 export type MissionScene = {
   mission: Mission; site: Site; body: Site; trail: readonly Site[]; erased: boolean; memory: number | null; fuse: number | null;
+  /** An errand told long ago: the fire is out, the blood is gone. */ old: boolean;
   /** The wounded: where he stands, and whether he walks. */ walker: {at: Site; moving: boolean; tended: boolean} | null; bowing: boolean;
 };
 export type MissionAction = {type: 'accept'; kind: MissionKind} | {type: 'drop' | 'report'};
@@ -37,6 +38,7 @@ export class ExoMissionSession {
   private cues: MissionCue[] = [];
   private harm: {id: string; damage: number}[] = [];
   private dirty = false;
+  private kept: readonly Mission[] = [];
 
   constructor(private readonly gear: ExoGearSession, private readonly store: Store | null = browserStore()) {
     let raw: string | null = null;
@@ -75,6 +77,22 @@ export class ExoMissionSession {
   private place(log: SpaceLog) {
     const world = exoWorldOf(log), e = log.exo, m = this.register.active;
     return world && e && m && sameExoWorld(m, world) ? {world, e, m, radius: exoHuntBody(world)!.radius} : null;
+  }
+  /** What the world remembers of errands that are over, and what it should. */
+  recall(world: ExoWorld, kept: readonly Mission[]) { this.kept = kept.filter(m => sameExoWorld(m, world)); }
+  ended(world: ExoWorld): Mission[] {
+    const m = this.register.active, now = m?.site && m.step === 'report' && sameExoWorld(m, world) ? [m] : [];
+    this.kept = [...now, ...this.kept.filter(k => sameExoWorld(k, world) && !now.some(n => n.n === k.n))];
+    return [...this.kept];
+  }
+  /** The errand in hand, then the nearest place left by an older one. */
+  private around(log: SpaceLog) {
+    const p = this.place(log), world = exoWorldOf(log), {exo: e} = log;
+    if (!world || !e) return null;
+    const {radius} = exoHuntBody(world)!, seen = missionTuning.seenM + e.altitude;
+    if (p?.m.site && rangeTo(e, p.m.site, radius).distance <= seen) return {...p, old: false};
+    const m = this.kept.filter(k => sameExoWorld(k, world) && k.n !== p?.m.n).map(k => ({k, far: rangeTo(e, k.site!, radius).distance})).filter(k => k.far <= seen).sort((a, b) => a.far - b.far)[0]?.k;
+    return m ? {world, e, m, radius, old: true} : null;
   }
   private say(text: string, done = true) { this.notice = {text, done}; }
   private pass(patch?: {takes: number}) { this.register = advance(this.register, patch); this.dirty = true; }
@@ -120,7 +138,7 @@ export class ExoMissionSession {
     if (m.step === 'ship') this.lead(m, e, radius);
   }
   private learn(m: Mission, hunt: ExoHuntState) {
-    this.reading = null; this.pass({takes: Math.min(512, hunt.takes.length)}); this.cues.push({type: 'kept'});
+    this.reading = null; this.pass({takes: hunt.takes.length}); this.cues.push({type: 'kept'});
     this.say(m.kind === 'wreck' ? 'Le bracelet du mort tient encore · Posez la charge au cœur' : 'Le masque l’a vue · ' + killerName(m));
   }
   private blow(site: Site | null, far: number) {
@@ -171,20 +189,19 @@ export class ExoMissionSession {
   close() { this.reading = null; }
 
   hold(log: SpaceLog, before: {lat: number; lon: number; floor: number}) {
-    const p = this.place(log);
+    const p = this.around(log);
     if (!p?.e.onFoot || !p.m.site || this.erased(p.m) || before.lat === p.e.lat && before.lon === p.e.lon) return;
     if (missionBlocks(p.m, before, p.e, p.radius)) Object.assign(p.e, before, {motion: 0});
   }
   private erased(m: Mission) { return m.kind === 'wreck' && m.step === 'report'; }
   /** The landing gear keeps off the wreck, the pod and the wounded. */
-  under(log: SpaceLog) { const p = this.place(log); return !!p?.m.site && !this.erased(p.m) && rangeTo(p.e, p.m.site, p.radius).distance < (p.m.kind === 'wreck' ? 38 : 15); }
+  under(log: SpaceLog) { const p = this.around(log); return !!p?.m.site && !this.erased(p.m) && rangeTo(p.e, p.m.site, p.radius).distance < (p.m.kind === 'wreck' ? 38 : 15); }
 
   scene(log: SpaceLog): MissionScene | null {
-    const p = this.place(log); if (!p?.m.site) return null;
-    const {m, e, radius} = p, site = p.m.site;
-    if (rangeTo(e, site, radius).distance > missionTuning.seenM + e.altitude) return null;
+    const p = this.around(log); if (!p?.m.site) return null;
+    const {m, radius, old} = p, site = p.m.site;
     const body = bodySite(m, radius);
-    return {mission: m, site, body, trail: m.kind === 'trail' ? bloodTrail(m, radius) : [], erased: this.erased(m), memory: this.reading === null ? null : this.reading / readTicks,
+    return {mission: m, site, body, old, trail: m.kind === 'trail' && !old ? bloodTrail(m, radius) : [], erased: this.erased(m), memory: this.reading === null ? null : this.reading / readTicks,
       fuse: this.fuse === null ? null : this.fuse / HZ, bowing: this.reading !== null,
       walker: m.kind === 'kin' && m.step !== 'report' ? {at: this.walk?.at ?? body, moving: !!this.walk?.moving, tended: m.step === 'ship'} : null};
   }

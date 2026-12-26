@@ -1,0 +1,10 @@
+{
+  "habitats": 32,
+  "bodies": 48,
+  "sites": 16,
+  "writeSeconds": 20,
+  "relieve": {"digs": 64, "galleries": 8},
+  "growBackSeconds": 1800,
+  "settleSeconds": 5400,
+  "list": 200
+}

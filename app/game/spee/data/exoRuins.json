@@ -1,6 +1,6 @@
 {
   "cell": 1400, "share": 0.36, "ruinShare": 0.85, "slope": 5.5, "radius": 15, "quiet": 28,
-  "sense": 900, "overfly": 1800, "chain": 9000, "readRange": 3.4, "signs": 24, "known": 4, "teach": 2, "visits": 256,
+  "sense": 900, "overfly": 1800, "chain": 9000, "readRange": 3.4, "signs": 24, "known": 4, "teach": 2, "visits": 1024,
   "chronicles": [
     {"title": "Les pierres d’hiver", "lines": ["Avant la pluie rouge, nous marchions derrière les grands troupeaux.", "Le plus vieux portait une pierre pour chaque hiver.", "Quand les pierres furent trop lourdes, il les dressa ici.", "Ajoute la tienne, ou passe en silence."]},
     {"title": "Ceux du ciel", "lines": ["Ils sont tombés du ciel sans bruit, un soir de chaleur.", "Ils n’ont touché ni aux enfants, ni aux bêtes pleines.", "Ils ont cherché celui d’entre nous qui ne reculait pas.", "Nous avons gravé son nom. Ils ont emporté son crâne."]},

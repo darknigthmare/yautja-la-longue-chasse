@@ -2,6 +2,7 @@ import {MissionLine} from './MissionHud';
 import {useState,type ReactNode} from 'react';
 import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './earthRegister';
 import {FrontierRoutes} from './FrontierRoutes';
+import {KeptWorlds} from './KeptWorlds';
 import {FieldOrders,FieldWarnings} from './FieldOrders';
 import {RESERVE_ID} from './exoReserve';
 import {STAR_SYSTEMS,starLanding,starEntryCost,starInfo,starSystem,type StarSystem,type StarNode,type StarAction} from './starflight';
@@ -145,6 +146,7 @@ function Routes({game,f}:Props){
   return <div className={css.split}>
     <div className={css.list}>
       <FrontierRoutes selected={id} onSelect={choose} flight={log.interstellar} charts={log.charts}/>
+      {f.worlds&&<KeptWorlds {...f.worlds} jd={f.jd} selected={id} onSelect={choose}/>}
       <small>{charted.length} systèmes répertoriés · {Object.keys(seen).length} relevés</small>
       {charted.map((s,i)=><button key={s.id} data-star-route={s.id} aria-pressed={s.id===system.id} onClick={()=>choose(s.id)}>
         <b>{index(i+1)}</b>{s.name}<span>{s.bodies.filter(b=>seen[b.id]).length}/{s.bodies.length}</span>

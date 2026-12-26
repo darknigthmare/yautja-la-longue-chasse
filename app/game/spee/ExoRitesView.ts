@@ -112,7 +112,7 @@ export class RitesGround {
     const {signs, d} = this; signs.count = 0; this.root.visible = !!session?.rites; if (!session?.rites) return;
     const {save} = session.hunt, w = session.hunt.world; if (!w) return;
     for (const b of session.rites.register.bodies) {
-      if (b.done.includes('erase') || !sameExoWorld(b, w) || save.tick - b.tick > BODY_TICKS) continue;
+      if (b.done.includes('erase') || !sameExoWorld(b, w) || !b.high && save.tick - b.tick > BODY_TICKS) continue;
       const p = chart.position(b); if (p.distanceTo(eye) > 170) continue;
       const a = b.tick * .7 % 6.28;
       if (b.done.includes('mark') && signs.count < 24) { const r = 1.9; d.position.set(p.x + r * Math.sin(a + 1.6), p.y + .06, p.z + r * Math.cos(a + 1.6)); d.rotation.set(0, a, 0); d.scale.setScalar(.8); d.updateMatrix(); signs.setMatrixAt(signs.count++, d.matrix); }

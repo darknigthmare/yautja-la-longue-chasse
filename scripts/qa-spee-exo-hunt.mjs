@@ -723,6 +723,61 @@ const scenes={
     await page.waitForFunction(n=>document.querySelector('h2').textContent==='Vol libre'&&document.querySelector('h2').previousElementSibling.textContent.includes(n),name.split(' ')[0],{timeout:120000});
     await g.pause(600);await g.shot('423-arrivee');await g.context.close();
   },
+  /** A world is left for good, then found again: the shelter, the hole and the visit are still there, even after a reload. */
+  async memoire(){
+    const g=await open('memoire'),{page}=g;page.setDefaultTimeout(90000);
+    const sky={biome:'jungle',sun:.45,cover:.3};
+    await g.start({...home,sky,fire:'none',animals:[],third:true,quality:'eco',gear:{bag:{metal:4,crystal:2,resin:5},gear:[]}});
+    await page.locator('[data-exo-action="dig"]').click();await page.waitForFunction(()=>/Forage effectué/.test(document.body.textContent));
+    const raised=()=>page.evaluate(()=>!!JSON.parse(localStorage.getItem('spee.exo.camp')||'{}').camp);
+    // Firm ground: the shelter keeps clear of the hole.
+    await g.turn(1.6);for(let i=0;i<12&&!await raised();i++){
+      await page.keyboard.down('w');await g.pause(500);await page.keyboard.up('w');
+      if(await page.locator('[data-exo-action="camp"]').count()){await g.key('k');await g.pause(700);}
+    }
+    assert.ok(await raised(),'the shelter stands');await g.pause(500);await g.shot('430-traces');
+    const camp=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.camp')).camp);
+    const orbit=async()=>{
+      for(let i=0;i<60&&!await page.locator('[data-exo-action="interact"]').count();i++){
+        const turn=await page.evaluate(()=>{const t=+document.querySelector('[data-ship-turn]').dataset.shipTurn;return Math.atan2(Math.sin(t),Math.cos(t));});if(Math.abs(turn)>.12)await g.turn(turn);
+        await page.keyboard.down('w');await g.pause(260);await page.keyboard.up('w');
+      }
+      await page.locator('[data-exo-action="interact"]').click();await page.waitForFunction(()=>document.querySelector('[data-exo-phase]')?.dataset.exoPhase==='landed');
+      await page.keyboard.press('n');await page.locator('[data-exo-phase]').waitFor({state:'detached'});
+    };
+    await orbit();await g.pause(400);
+    const chart=async shot=>{
+      await page.locator('[data-spee-action="galaxy"]').click();await page.locator('[data-kept-worlds]').waitFor();await g.pause(500);await g.shot(shot);
+      return page.locator('[data-kept-world]').allTextContents();
+    };
+    const [line]=await chart('431-mondes-foules');assert.match(line,/1 descente · abri debout · 1 forage/);
+    await page.keyboard.press('Escape');await page.locator('[data-kept-worlds]').waitFor({state:'detached'});
+    await page.locator('[data-star-action="land"]').click();
+    await page.waitForFunction(()=>/Monde connu/.test(document.body.textContent),null,{polling:50});await g.shot('432-monde-connu');
+    await page.waitForFunction(()=>+document.querySelector('[data-exo-altitude]')?.dataset.exoAltitude<40);await g.pause(600);
+    // The world turned meanwhile. The bearing leads back to the shelter, by the stick alone.
+    const way=()=>page.evaluate(()=>{const d=document.querySelector('[data-camp-range]')?.dataset;return d?{far:+d.campRange,turn:+d.campTurn}:null;});
+    assert.ok(await way(),'the shelter is on the glass');await g.shot('433-retour');
+    await page.keyboard.down('Shift');for(let i=0,w;i<400&&(w=await way())&&w.far>150;i++){if(Math.abs(w.turn)>.05)await g.turn(w.turn);await page.keyboard.down('w');await g.pause(w.far>900?700:160);await page.keyboard.up('w');}
+    await page.keyboard.up('Shift');for(let i=0,w;i<120&&(w=await way())&&w.far>62;i++){if(Math.abs(w.turn)>.08)await g.turn(w.turn);await page.keyboard.down('w');await g.pause(110);await page.keyboard.up('w');}
+    await g.turn((await way()).turn+.3,-.2);await g.pause(700);await g.shot('434-abri-retrouve');
+    // Down again, and up to the fire on foot.
+    const down=page.getByRole('button',{name:/Se poser/});for(let i=0;i<20;i++){if(await down.count())await g.key('e');await g.pause(900);if(await page.evaluate(()=>document.querySelector('[data-exo-phase]')?.dataset.exoPhase==='landed'))break;await page.keyboard.down('w');await g.pause(90);await page.keyboard.up('w');}
+    await g.key('e');await page.waitForFunction(()=>document.querySelector('[data-exo-phase]')?.dataset.exoPhase==='foot'||document.querySelector('[data-hunt-health]'));
+    // The pilot steps out behind the hull: wide of it first, then straight to the fire.
+    const walk=async(key,ms)=>{await page.keyboard.down(key);await g.pause(ms);await page.keyboard.up(key);};
+    await g.turn((await way()).turn+Math.PI);await walk('w',2500);await g.turn(-Math.PI/2);await walk('w',5000);
+    // Towards the shelter by the bearing, then to its open side, where the hearth answers.
+    const fire=page.locator('[data-exo-action="rest"]'),from=(await way()).far;
+    for(let i=0;i<8;i++){const w=await way();if(!w||w.far<25)break;if(Math.abs(w.turn)>.05)await g.turn(w.turn);await walk('w',900);}
+    const left=await way();assert.ok(!left||left.far<from-3,'the walk closes in on the shelter, '+JSON.stringify([from,left]));
+    await page.evaluate(()=>window.speeCampFront());await g.pause(900);
+    assert.ok(await fire.count(),'the hunter stands by the old fire, '+JSON.stringify(await way()));
+    await g.turn(0,.15);await g.pause(600);await g.shot('435-au-feu');
+
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.camp')).camp),camp);
+    await g.context.close();
+  },
   async signaux(){
     const views={
       'epave-loin':[{kind:'wreck',step:'find',from:'site',distance:210}],'epave':[{kind:'wreck',step:'read',from:'site',distance:46,side:2.4}],'epave-flanc':[{kind:'wreck',step:'read',from:'site',distance:34,side:1.35}],

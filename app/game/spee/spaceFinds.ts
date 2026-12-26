@@ -11,7 +11,7 @@ export const findTuning = data;
 export type FindKind = keyof typeof data.kinds;
 export type Rock = {id: string; at: Vec3; radius: number; seed: number; material: 0 | 1 | 2; hull: number};
 export type Find = {kind: FindKind; key: string; at: Vec3; seed: number; ship: number; done: boolean; erased: boolean; hull: number; work: number};
-export const FINDS_KEY = 'spee.star.finds', FINDS_KEPT = 64;
+export const FINDS_KEY = 'spee.star.finds', FINDS_KEPT = 1024;
 export type FindRegister = {version: 1; taken: string[]; counts: Record<FindKind, number>; erased: number};
 export const findKinds = Object.keys(data.kinds) as FindKind[];
 

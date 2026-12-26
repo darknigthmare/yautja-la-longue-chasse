@@ -193,13 +193,13 @@ export class ExoMissionView {
     const {mission: m} = s, wreck = m.kind === 'wreck', key = [m.kind, m.n, s.trail.length].join(), kinHere = m.kind !== 'kin' || !!s.walker;
     this.time.value = v.time % 4096;
     if (this.laid !== key || this.chart !== v.chart) { this.laid = key; this.chart = v.chart; this.lay(s, v); }
-    this.hull!.root.visible = !s.erased; this.plates.visible = wreck; this.drops.visible = this.beads.visible = !s.erased; (this.beads.material as T.MeshBasicMaterial).color.setRGB(.24, 1, .05).multiplyScalar(.55 + .6 * v.night);
-    this.scar.uniforms.ember.value = s.erased ? 1 : wreck ? .35 : .08;
+    this.hull!.root.visible = !s.erased; this.plates.visible = wreck; this.drops.visible = this.beads.visible = !s.erased && !s.old; (this.beads.material as T.MeshBasicMaterial).color.setRGB(.24, 1, .05).multiplyScalar(.55 + .6 * v.night);
+    this.scar.uniforms.ember.value = s.old ? 0 : s.erased ? 1 : wreck ? .35 : .08;
     this.blood.uniforms.power.value = .5 + .75 * v.night;
-    const {size, tint, power} = this.smoke.uniforms; (size.value as T.Vector2).set(...(wreck ? [62, 165] : [9, 48]) as [number, number]); power.value = s.erased ? .55 : wreck ? .85 : .5;
+    const {size, tint, power} = this.smoke.uniforms; (size.value as T.Vector2).set(...(wreck ? [62, 165] : [9, 48]) as [number, number]); power.value = s.old ? 0 : s.erased ? .55 : wreck ? .85 : .5;
     (tint.value as T.Color).copy(v.sun).multiplyScalar(.24).lerp(new T.Color(.09, .085, .08), .5);
-    this.flames.forEach((f, i) => { f.visible = wreck && !(s.erased && i > 1) || !i && m.step === 'find'; const k = wreck ? 1 : .3; f.scale.setScalar(k); });
-    const blink = v.time * 1.1 % 1; this.lamp.visible = !s.erased; this.lamp.material.uniforms.power.value = v.still ? .6 : blink < .16 ? 1 : .12;
+    this.flames.forEach((f, i) => { f.visible = !s.old && wreck && !(s.erased && i > 1) || !i && m.step === 'find'; const k = wreck ? 1 : .3; f.scale.setScalar(k); });
+    const blink = v.time * 1.1 % 1; this.lamp.visible = !s.erased && !s.old; this.lamp.material.uniforms.power.value = v.still ? .6 : blink < .16 ? 1 : .12;
     this.charge.visible = this.stump.visible = wreck && m.step === 'charge';
     const spark = this.lamp.geometry.attributes.position as T.BufferAttribute; spark.setXYZ(1, this.charge.position.x, this.charge.visible && s.fuse !== null ? this.charge.position.y + .12 : -900, this.charge.position.z); spark.needsUpdate = true;
     if (this.charge.visible) {

@@ -43,6 +43,7 @@ import {exoHonorValue,exoResidentId,type ExoTake} from '../../app/game/spee/exoT
 import {exoSpecies} from '../../app/game/spee/exoBestiary';
 import {sees} from '../../app/game/spee/reservePrey';
 import {newRitesRegister,RITES_KEY,validRites,type Part,type Piece} from '../../app/game/spee/exoRites';
+import {ExoCampSession} from '../../app/game/spee/exoCampSession';
 import {ExoReserveSession} from '../../app/game/spee/exoReserveSession';
 import {flat} from '../../app/game/spee/exoArena';
 import {ExoArenaSession} from '../../app/game/spee/exoArenaSession';
@@ -56,6 +57,10 @@ ExoReserveSession.prototype.step=function(log,...rest){Object.assign(window,{spe
   meet:(i:number,far:number,side:number)=>{const h=this.hunt!,k=countryOf(log.exo!.body)!,p=h.prey[i],r=(window as unknown as {speeReserve:{stand:(x:number,z:number,look:[number,number])=>void}}).speeReserve;
     for(let n=0;n<24;n++){const a=n*Math.PI/12,x=p.x+Math.sin(a)*far,z=p.z-Math.cos(a)*far;if(n<23&&(!sees(k,p,{x,z})||k.top(x,z)>.2||Math.abs(k.floor(x,z)-k.floor(p.x,p.z))>far*.16))continue;Object.assign(p,{heading:a,mode:'hold',leg:[],salvo:0,since:h.tick,until:h.tick+4000});r.stand(x,z,[p.x+Math.cos(a)*side,p.z+Math.sin(a)*side]);return;}},
   stand:(x:number,z:number,look:[number,number])=>{const e=log.exo!,k=countryOf(e.body)!,p=k.point(x,z);Object.assign(e,p,{heading:Math.atan2(look[0]-x,z-look[1]),pitch:0});e.floor=makeTerrain(starSystem(RESERVE_ID)!.bodies.find(b=>b.id===e.body)!,undefined,RESERVE_ID).footing(p);}}});return reserveStep.call(this,log,...rest);};
+/** The last steps to one's own fire: the front of the shelter, where its hearth is, whatever side the walk came from. */
+const campHold=ExoCampSession.prototype.hold;
+ExoCampSession.prototype.hold=function(log,...rest){Object.assign(window,{speeCampFront:()=>{const e=log.exo!,camp=this.register.camp!,body=starSystem(log.interstellar!.systemId)!.bodies.find(b=>b.id===e.body)!,at=travel(camp,camp.heading+Math.PI,2.5,body.radius);
+  Object.assign(e,at,{heading:rangeTo(at,camp,body.radius).bearing,floor:makeTerrain(body,undefined,log.interstellar!.systemId).footing(at)});}});return campHold.call(this,log,...rest);};
 const arenaStep=ExoArenaSession.prototype.step;
 ExoArenaSession.prototype.step=function(log,...rest){Object.assign(window,{speeArena:this,speeFoe:()=>flat(countryOf(log.exo!.body)!,this.bout!.foes[0].at)});return arenaStep.call(this,log,...rest);};
 type Animal={niche:Niche;distance:number;bearing:number;heading?:number;protection?:ExoProtection};

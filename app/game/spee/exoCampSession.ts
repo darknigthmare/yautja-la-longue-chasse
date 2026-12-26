@@ -76,7 +76,7 @@ export class ExoCampSession {
     const site = campSite({world: p.world, terrain, at: p.e, ship: p.e.ship, digs: here});
     if (typeof site === 'string') return {text: site, done: false};
     if (this.around(log, jd)[0]?.distance < 14) return {text: 'Quelqu’un tient déjà cette halte', done: false};
-    const next = raiseCamp(this.register, p.world, site, jd), moved = !!this.register.camp;
+    const next = raiseCamp(this.register, p.world, site, jd), moved = !!campOn(this.register, p.world);
     if (next === this.register || !this.gear.trade(campTuning.cost, {})) return null;
     this.register = next;
     return {text: moved ? 'Camp dressé · L’ancien abri est abandonné' : 'Camp dressé', done: true};
@@ -173,11 +173,17 @@ export class ExoCampSession {
       fold: foot && !!own && own.distance <= campTuning.reachM + 1.6,
       afford: typeof barter(this.gear.register, campTuning.cost) !== 'string', cost: costText(campTuning.cost), rest: costText(campTuning.rest),
       smoke: host && host.distance <= fireTuning.senseM + p.e.altitude ? {distance: host.distance, turn: wrap(host.bearing - p.e.heading), known: !!meeting(this.register, host.fire.who)} : null,
-      camp: own && own.distance <= campTuning.senseM ? {distance: own.distance, turn: wrap(own.bearing - p.e.heading)} : null,
+      // The ship keeps the bearing of a shelter over the whole world: a return rarely comes down on the same spot.
+      camp: own && (!foot || own.distance <= campTuning.senseM) ? {distance: own.distance, turn: wrap(own.bearing - p.e.heading)} : null,
     };
   }
   /** Where the host sits, for the scene and for the tests. */
   static seat(fire: Fire, radius: number) { return campPoint(fire, campLayout.seatX, campLayout.seatZ, radius); }
+
+  /** The shelter of this world comes back into the book when the hunter does. One that already stands here stays. */
+  recall(world: ExoWorld, camp: Camp | null) {
+    if (!this.locked && !campOn(this.register, world)) this.register = {...this.register, camp};
+  }
 
   persist() {
     if (this.locked || !this.store) return !this.locked;

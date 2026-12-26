@@ -1,4 +1,6 @@
 import data from './data/exoCalls.json';
+import tuning from './data/exoHuntTuning.json';
+import ruinTuning from './data/exoRuins.json';
 import {spatialHash} from './exoTerrain';
 import {seedOf} from './starCatalog';
 import {exoHuntBody, exoSurveyProgress, validHuntDate} from './exoBestiary';
@@ -78,7 +80,7 @@ export function validCallRegister(value: unknown): value is CallRegister {
   const a = r.active;
   if (a === null) return true;
   return keys(a, ['kind', 'jd', 'start']) && isKind(a.kind) && validHuntDate(a.jd) && keys(a.start, ['takes', 'worlds', 'sites']) &&
-    whole(a.start.takes, 512) && whole(a.start.sites, 256) && Array.isArray(a.start.worlds) && a.start.worlds.length <= 128 &&
+    whole(a.start.takes, tuning.limits.takes) && whole(a.start.sites, ruinTuning.visits) && Array.isArray(a.start.worlds) && a.start.worlds.length <= tuning.limits.worlds &&
     new Set(a.start.worlds).size === a.start.worlds.length &&
     a.start.worlds.every(w => typeof w === 'string' && !!exoHuntBody({system: w.split('/')[0], body: w.split('/')[1]}));
 }

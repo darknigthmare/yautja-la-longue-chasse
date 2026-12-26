@@ -233,7 +233,7 @@ export function resettleExo(log:SpaceLog){
 function finite(v:number,lo:number,hi:number){return Number.isFinite(v)&&v>=lo&&v<=hi;}
 const record=(o:object,n:number)=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===n;
 const point=(p:ExoPoint)=>finite(p.lat,-90,90)&&finite(p.lon,-180,180);
-function validDig(d:ExoDig){
+export function validDig(d:ExoDig){
   if(!record(d,5)||!point(d)||![2,4,6].includes(d.depth)||typeof d.system!=='string'||typeof d.body!=='string')return false;
   const b=starSystem(d.system)?.bodies.find(node=>node.id===d.body);
   return b?.kind==='planet'||b?.kind==='moon';

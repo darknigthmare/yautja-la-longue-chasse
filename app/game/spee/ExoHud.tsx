@@ -118,7 +118,7 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
       <small>{onFoot?'Forages '+(log.exoDigs?.length??0)+' / '+DIG_LIMIT:'Rayon '+distance(b.radius)}</small>
       {ship&&<div className={css.compass}>
         {tunnel&&<span>{expeditionHull(s).label} · {distance(ship.distance)}</span>}
-        <b style={{transform:'rotate('+(ship.bearing-e.heading)+'rad)'}}>↑</b> {heading(ship.bearing)}
+        <b data-ship-turn={ship.bearing-e.heading} style={{transform:'rotate('+(ship.bearing-e.heading)+'rad)'}}>↑</b> {heading(ship.bearing)}
       </div>}
     </div>
     {!onFoot&&hunt?.notice&&<strong role="status" className={css.brief} data-tone={hunt.notice.tone}>{hunt.notice.text}</strong>}
