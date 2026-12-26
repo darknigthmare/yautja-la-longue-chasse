@@ -124,8 +124,7 @@ export async function loadIslesModelV270<T>(url: string, loader: {
   loadAsync(url: string): Promise<T>;
   parseAsync(data: ArrayBuffer, path: string): Promise<T>;
 }, request: typeof fetch = fetch): Promise<T> {
-  const directory = "/game/isles/models/";
-  if (!url.startsWith(directory) || !url.endsWith(".glb")) return loader.loadAsync(url);
+  if (!/^\/game\/(isles\/)?models\/.*\.glb$/.test(url)) return loader.loadAsync(url);
   const response = await request(url);
   if (!response.ok) throw new Error("GLB " + response.status + " " + url);
   const bytes = await response.arrayBuffer();

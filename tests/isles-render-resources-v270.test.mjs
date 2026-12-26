@@ -183,7 +183,14 @@ class RendererStub {
 class LoaderStub {
   constructor(manager) { harness.managers.push(manager); this.load = harness.load; }
   loadAsync(url) { return this.load(url); }
+  /** Bundled models are read whole: the fake file carries its own address after the header. */
+  parseAsync(bytes) { return this.load(new TextDecoder().decode(new Uint8Array(bytes, 12))); }
 }
+const wholeGlb = url => {
+  const name = new TextEncoder().encode(url), bytes = new Uint8Array(12 + name.length), header = new DataView(bytes.buffer);
+  header.setUint32(0, 0x46546c67, true); header.setUint32(4, 2, true); header.setUint32(8, bytes.length, true); bytes.set(name, 12);
+  return new Response(bytes);
+};
 globalThis[Symbol.for(harnessKey)] = {...THREE, AnimationMixer: ObservedMixer, WebGLRenderer: RendererStub, GLTFLoader: LoaderStub};
 const bundle = await build({stdin: {contents: 'export {createIslesSceneV1} from "./app/game/isles/islesSceneV1";', resolveDir: process.cwd(), loader: "ts"},
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent", plugins: [{name: "renderer-and-loader-only", setup(builder) {
@@ -313,7 +320,8 @@ test("merged helicopter tints, kits and headlights keep private and shared owner
   assert.equal(scene.stats().resources.resources, 0); assert.equal(scene.stats().resources.scopes, 0);
 });
 
-test("decor sheets are read once, take the place of the simple volumes and leave nothing behind", async () => {
+test("decor sheets are read once, take the place of the simple volumes and leave nothing behind", async t => {
+  t.mock.method(globalThis, "fetch", async url => wholeGlb(url));
   const sheets = new Map(), urls = [];
   const {scene, renderer} = fixture({decor: true}, async url => {
     urls.push(url);
@@ -324,7 +332,8 @@ test("decor sheets are read once, take the place of the simple volumes and leave
     sheets.set(url, {root, counts: graphResources(root).map(disposals)}); return {scene: root, scenes: [root], animations: []};
   });
   const volumes = renderer.scene.children.filter(node => node.isInstancedMesh).length;
-  await flush(); scene.render(state());
+  for (let i = 0; i < 5; i++) await flush();
+  scene.render(state());
   const props = renderer.scene.children.filter(node => node.name.startsWith("decor-"));
   assert.deepEqual(props.map(node => node.name).sort(), ["decor-barrel", "decor-car", "decor-rock-pile", "decor-tent"]);
   assert.ok(renderer.scene.children.filter(node => node.isInstancedMesh).length < volumes, "the simple volumes are gone");
@@ -475,4 +484,8 @@ test("Isles wildlife consumes the complete binary body and rejects broken local 
   }
   await assert.rejects(loadIslesModelV270(path, loader, async () => new Response(null,{status:404})), /404/);
   assert.equal(parses,1);
+  // Every bundled folder: a sheet read as a stream is cut by some browsers.
+  for (const url of ["/game/models/decor/rue.glb", "/game/models/humains/homme-veste.glb"]) {
+    assert.equal(await loadIslesModelV270(url, {parseAsync: async (_, directory) => directory, loadAsync: assert.fail}, async () => new Response(bytes)), url.slice(0, url.lastIndexOf("/") + 1));
+  }
 });
