@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9981,
-  "bytes": 3689572226,
+  "files": 9983,
+  "bytes": 3689600982,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11730,8 +11730,8 @@
     },
     {
       "path": "app/game/spee/Panels.ts",
-      "bytes": 3601,
-      "sha256": "76f1b0cb0c114e2845c6544a5269a39dbfd0e3ecd34e51280aa30e93aded9029"
+      "bytes": 5327,
+      "sha256": "3457082ebca1bf5a3ec7641b129fa06bddaaa93f2177b5e4c547bf5484d5b8a2"
     },
     {
       "path": "app/game/spee/PilotSeat.ts",
@@ -12060,8 +12060,8 @@
     },
     {
       "path": "app/game/spee/StationInteriorView.ts",
-      "bytes": 12669,
-      "sha256": "99eba7fbfa03225bc6b7ff194945910f6a11b90910e17fee33e907f4136fad4f"
+      "bytes": 6340,
+      "sha256": "12562185f6b85b3efe76f9e0430cdf232789e063c01663bd81eaac3a02a7b57e"
     },
     {
       "path": "app/game/spee/StreetMap.tsx",
@@ -13575,8 +13575,8 @@
     },
     {
       "path": "app/game/spee/starModels.ts",
-      "bytes": 4877,
-      "sha256": "a02f4a09adebb8a7f9bc31efbf4f94f587ec90e94ecda5a1cc1e20e060f22c26"
+      "bytes": 2347,
+      "sha256": "65b9e344235969bcbf164c6256498577183180682881c0498828bcf5a28e27ab"
     },
     {
       "path": "app/game/spee/starNoise.ts",
@@ -13599,9 +13599,19 @@
       "sha256": "677510381f128d6f9ea2579b2a9c72c0cd7168fa0d114af59783d890f39db19f"
     },
     {
+      "path": "app/game/spee/stationHall.ts",
+      "bytes": 24898,
+      "sha256": "5ce6a2d1b2609d278e2681be8e1a3c7fb962a0c7bb7be1d4d91d44e65592ca1b"
+    },
+    {
       "path": "app/game/spee/stationInterior.ts",
       "bytes": 12023,
       "sha256": "0be4ab43853a43ae8f5cb1fe44898bc78d046057e1bd24f3fe8f1991972341c2"
+    },
+    {
+      "path": "app/game/spee/stationPort.ts",
+      "bytes": 10991,
+      "sha256": "d327ac6825e3815d314a041dc8883d3190f40d58f9a7e014dff529e48ec6531f"
     },
     {
       "path": "app/game/spee/stellarVisibility.ts",
