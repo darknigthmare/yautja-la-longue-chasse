@@ -693,6 +693,36 @@ const scenes={
     assert.equal(await p.evaluate(()=>{const d=document.querySelector('[role=dialog]');return d.scrollWidth>d.clientWidth;}),false);await t.context.close();
   },
   /** The errands seen from afar and near: SPEE_QA_LIEUX picks some. */
+  /** The way out of a world, height after height, then the sky it opens on. */
+  async atmosphere(){
+    const views={jour:[.5,'ocean'],soir:[.06,'jungle'],nuit:[-.5,'ice']};
+    for(const [name,[sun,biome]] of Object.entries(views)){
+      if(!(process.env.SPEE_QA_LIEUX??name).split(',').includes(name))continue;
+      for(const km of (process.env.SPEE_QA_KM??'4,14,30,60,130,400,1500').split(',').map(Number)){
+        const g=await open('air-'+name+'-'+km);g.page.setDefaultTimeout(90000);
+        await skyStart(g)({...home,sky:{biome,sun,cover:.3},altitude:km*1000,animals:[],third:true,quality:'high'});
+        await g.pause(700);
+        await g.turn(0,km>600?.5:.95);
+        assert.ok(await g.page.locator('[data-air-layer]').textContent());
+        await g.shot('410-air-'+name+'-'+String(km).padStart(4,'0'));await g.context.close();
+      }
+    }
+  },
+  /** Leaving at full thrust: the hull burns through the high air, then a star is aimed at and reached. */
+  async etoiles(){
+    const g=await open('etoiles'),{page}=g;page.setDefaultTimeout(90000);
+    await skyStart(g)({...home,sky:{biome:'ocean',sun:-.3,cover:.2},altitude:24000,animals:[],third:true,quality:'high'});
+    await g.turn(0,.8);await page.keyboard.press('n');
+    const height=async km=>page.waitForFunction(m=>+document.querySelector('[data-exo-altitude]')?.dataset.exoAltitude>m,km*1000,{polling:20});
+    await height(38);await g.shot('420-feu');
+    await page.locator('[data-star-action="sweep"]').waitFor();await g.pause(900);
+    for(let i=0;i<24&&!await page.locator('[data-far-star]').count();i++)await g.turn(.37,i%5===0?.12:0);
+    await g.key('c');await g.pause(700);await g.shot('421-etoile-visee');
+    const name=(await page.locator('[data-far-star]').textContent()).replace(/^T?Vers /,'').split(' · ')[0];
+    await g.key('t');await page.waitForFunction(()=>/Transit/.test(document.querySelector('h2').textContent));await g.pause(900);await g.shot('422-saut');
+    await page.waitForFunction(n=>document.querySelector('h2').textContent==='Vol libre'&&document.querySelector('h2').previousElementSibling.textContent.includes(n),name.split(' ')[0],{timeout:120000});
+    await g.pause(600);await g.shot('423-arrivee');await g.context.close();
+  },
   async signaux(){
     const views={
       'epave-loin':[{kind:'wreck',step:'find',from:'site',distance:210}],'epave':[{kind:'wreck',step:'read',from:'site',distance:46,side:2.4}],'epave-flanc':[{kind:'wreck',step:'read',from:'site',distance:34,side:1.35}],

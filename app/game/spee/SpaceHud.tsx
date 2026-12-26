@@ -156,6 +156,7 @@ export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
       {button('view','V','Vue')}
       {!v&&log.target&&!home&&button('guide','R','Cap',log.order==='route')}
       {!v&&button('fast','F',log.boost?'×1':'Accélérer',log.boost)}
+      {f.far&&<button data-far-star onClick={e=>{game.starJump();e.currentTarget.blur();}} disabled={charge<f.far.cost}><kbd>T</kbd>Vers {f.far.name} · {f.far.cost} %</button>}
       {!v?.jump&&button('turn','Espace',pulse?'Couper':'Hyperespace',!!pulse)}
       <button data-spee-action="sweep" onClick={e=>{game.command('sweep');e.currentTarget.blur();}}><kbd>C</kbd>Scanner</button>
       <button data-spee-action="jump" aria-pressed={!!v?.jump} onClick={e=>{game.drive('jump');e.currentTarget.blur();}}><kbd>J</kbd>{v?.jump?'Interrompre':'Saut guidé'}</button>

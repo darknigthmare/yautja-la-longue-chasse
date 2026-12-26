@@ -110,6 +110,13 @@ const rootSelector = "[data-warp-search-v10]";
 async function enabled(page, selector, timeout = 25000) {
   await page.waitForFunction(selector => { const node = document.querySelector(selector); return node && !node.disabled; }, selector, { timeout });
 }
+/** Holds a key for at least 550 ms, and until the slow machines have drawn its effect on the flight. */
+async function hold(page, key, shown, than = 0) {
+  await page.keyboard.down(key); await page.waitForTimeout(550);
+  await page.waitForFunction(([shown, than]) => { const { position, velocity } = JSON.parse(document.querySelector("[data-qa-record]").textContent).flight;
+    return shown === "moves" ? position.x > 12 && velocity.x > 0 : Math.hypot(velocity.x, velocity.y) < than; }, [shown, than], { timeout: 10000 }).catch(() => {});
+  await page.keyboard.up(key);
+}
 async function stopped(page) { await page.locator('[data-warp-search-running="false"]').waitFor(); }
 async function capture(page, name) {
   assert.ok(captures.length < 4, "bounded screenshot count");
@@ -151,10 +158,10 @@ try {
     if (!viewport.touch) {
       await page.locator("[data-warp-search-map]").focus(); await page.keyboard.press("e");
       check("desktop: keyboard sensor command at range reads no clue", !(await record(page)).echoCleared);
-      await page.keyboard.down("ArrowRight"); await page.waitForTimeout(550); await page.keyboard.up("ArrowRight");
+      await hold(page, "ArrowRight", "moves");
       const moving = await record(page);
       check("desktop: held keyboard thrust changes native position and velocity", moving.flight.position.x > 12 && moving.flight.velocity.x > 0);
-      await page.keyboard.down(" "); await page.waitForTimeout(550); await page.keyboard.up(" ");
+      await hold(page, " ", "slows", Math.hypot(moving.flight.velocity.x, moving.flight.velocity.y));
       const braked = await record(page);
       check("desktop: braking dissipates inertia without resetting position", braked.flight.position.x >= moving.flight.position.x &&
         Math.hypot(braked.flight.velocity.x, braked.flight.velocity.y) < Math.hypot(moving.flight.velocity.x, moving.flight.velocity.y));

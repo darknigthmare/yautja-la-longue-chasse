@@ -222,6 +222,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
         {!flight.leg&&action('boost','Espace',flight.mode==='boost'?'Couper':'Hyperespace')}
         {!flight.leg&&<button data-star-action="sweep" onClick={e=>{game.command('sweep');e.currentTarget.blur();}}><kbd>C</kbd>Scanner</button>}
         {action('jump','J',flight.leg?flight.mode==='transit'?'Inverser':'Interrompre':'Saut · '+info.cost+' %')}
+        {f.far&&<button data-far-star onClick={e=>{game.starJump();e.currentTarget.blur();}} disabled={flight.charge<f.far.cost}><kbd>T</kbd>Vers {f.far.name} · {f.far.cost} %</button>}
         {!flight.leg&&action('scan','L','Relevé',range>surveyRange(target))}
         {!flight.leg&&action('brake','X','Frein')}
         {flight.mode!=='transit'&&action('return','K','Soleil')}

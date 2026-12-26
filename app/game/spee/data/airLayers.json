@@ -1,0 +1,15 @@
+{
+  "layers": [
+    {"id": "troposphere", "name": "Troposphère", "topM": 12000},
+    {"id": "stratosphere", "name": "Stratosphère", "topM": 50000},
+    {"id": "mesosphere", "name": "Mésosphère", "topM": 85000},
+    {"id": "ionosphere", "name": "Ionosphère", "topM": 600000},
+    {"id": "exosphere", "name": "Exosphère", "topM": 10000000}
+  ],
+  "referenceRadiusM": 6000000,
+  "leastScale": 0.35,
+  "moonStrength": 0.4,
+  "fade": {"fromM": 9000, "toM": 26000},
+  "aurora": [[4259694, 15609425], [7096063, 3829503], [5439487, 14629119], [16757850, 15615558]],
+  "heat": {"lowM": 16000, "bestM": 42000, "highM": 105000, "leastMps": 5000, "fullMps": 60000}
+}

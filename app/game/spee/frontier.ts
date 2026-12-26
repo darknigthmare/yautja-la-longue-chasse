@@ -78,17 +78,24 @@ function title(sample:(key:string)=>number){
     ['n','s','a','is','us','e','os','on','as','um','or','ia','ys','el','an','ar']];
   return syllables.map((list,i)=>list[Math.floor(sample('name'+i)*list.length)]).join('');
 }
-export function generateFrontier(id:string):StarSystem|undefined{
-  if(!isFrontier(id))return;
+/** Edge of one cell of the galaxy: one system lives in each. */
+export const CELL_M=8*LIGHT_YEAR;
+export const cellCentre=(n:number)=>(n-32767.5)*CELL_M;
+/** What a star shows from afar: its place, its name and its light. The whole system costs far more to draw up. */
+export function glimpse(id:string){
   const address=frontierAddress(id)!,sample=generator(id);
   const [x,y,z]=address.split('-').map(t=>Number.parseInt(t,16));
-  const coordinate=(n:number,key:string)=>(n-32767.5+sample('pos'+key)*.4-.2)*8*LIGHT_YEAR;
-  const centreM=Object.freeze({x:coordinate(x,'x'),y:coordinate(y,'y'),z:coordinate(z,'z')});
-  const starName=title(sample)+' '+address.slice(-4);
-  const type=Math.floor(photospheres.length*sample('spectrum'));
+  const at=(n:number,key:string)=>cellCentre(n)+(sample('pos'+key)*.4-.2)*CELL_M;
+  const type=Math.floor(photospheres.length*sample('spectrum')),[,category,scale,light]=photospheres[type];
+  return {cell:[x,y,z] as const,centreM:Object.freeze({x:at(x,'x'),y:at(y,'y'),z:at(z,'z')}),
+    get starName(){return title(sample)+' '+address.slice(-4);},type,category,scale,light,binary:sample('binary')<.15};
+}
+export function generateFrontier(id:string):StarSystem|undefined{
+  if(!isFrontier(id))return;
+  const address=frontierAddress(id)!,sample=generator(id),seen=glimpse(id);
+  const {cell:[x,y,z],centreM,starName,type,binary}=seen;
   const [letter,category,scale,light,accent]=photospheres[type];
   const spectral=letter+Math.floor(sample('subtype')*10)+'V';
-  const binary=sample('binary')<.15;
   const suns=Object.freeze(Array.from({length:binary?2:1},(_,i)=>{
     const m=i?scale*(.52+.36*sample('companion')):scale*(.94+.12*sample('primary'));
     return Object.freeze({id:id+'-star-'+i,name:starName+(binary?i?' B':' A':''),

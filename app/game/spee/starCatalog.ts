@@ -2,7 +2,7 @@ import {GALAXY_SECTOR_REGISTRY,GALAXY_SYSTEM_REGISTRY,type GalaxyBodyType} from 
 import {projectPlanetarySystemV1} from '../systems/planetaryOrbitV1';
 import {interstellarTrafficForV2} from '../systems/interstellarTrafficV2';
 import {AU,type Vec3} from './solar';
-import {generateFrontier,isFrontier} from './frontier';
+import {generateFrontier,isFrontier,cellCentre} from './frontier';
 import {RESERVE_ID,reserveSystem} from './exoReserve';
 
 // The game registry owns identities. Its chart coordinates never become SI
@@ -80,7 +80,10 @@ export const STAR_SYSTEMS:readonly StarSystem[]=Object.freeze(GALAXY_SYSTEM_REGI
     pilots.push(Object.freeze({id:entry+'-tug',label:'Remorqueur de quai',role:'tug'}),
       Object.freeze({id:entry+'-tender',label:'Navette de relève',role:'tender'}));
   }
-  return Object.freeze({id:s.id,name:s.name,starName:s.starName,starClass:s.starClass,summary:s.summary,
+  // The authored chart is flat: it lies around the home sun, one step for six points of the chart.
+  const centreM=Object.freeze({x:cellCentre(32768+Math.round((s.position.x-50)/6)),y:cellCentre(32766+seedOf(s.id)%5),
+    z:cellCentre(32768+Math.round((s.position.y-50)/6))});
+  return Object.freeze({id:s.id,centreM,name:s.name,starName:s.starName,starClass:s.starClass,summary:s.summary,
     sector:sector.name,accent:s.accent,bodies,suns,entry,pilots:Object.freeze(pilots)});
 }));
 /** The hunting grounds of the clans: charted, but outside the public list. */

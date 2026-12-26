@@ -34,6 +34,7 @@ import {MAX_SECTIONS,galleryFront} from './gallery';
 import {GALLERY_REACH} from './exoGalleries';
 import {BiosphereReadout} from './BiosphereReadout';
 import {exoWeather} from './exoWeather';
+import {airLayer} from './airLayers';
 import {ClimateEdge,ClimateLines} from './ExoClimateHud';
 import {EventLines,ImpactAlert,WrathAlert,WrathLines} from './ExoEventHud';
 import type {WrathReadout} from './exoWrathSession';
@@ -112,6 +113,7 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
       <small>{tunnel?blocked?'Éboulement':'Front de taille':onFoot?expeditionHull(s).label:'Hauteur sol'}</small>
       <strong>{tunnel?remaining.toFixed(1)+' m':distance(ship?.distance??e.altitude)}</strong>
       {tunnel&&<div className={css.layer}>↓ {(-tunnel.floor).toFixed(1)} m · Tronçon {tunnel.site.sections}/{MAX_SECTIONS}</div>}
+      {!onFoot&&<small data-air-layer>{airLayer(b,e.altitude)?.name??'Hors de l’air'}</small>}
       <small>Cap {heading(e.heading)} · {e.motion.toFixed(1)} m/s</small>
       <small>{onFoot?'Forages '+(log.exoDigs?.length??0)+' / '+DIG_LIMIT:'Rayon '+distance(b.radius)}</small>
       {ship&&<div className={css.compass}>
@@ -131,7 +133,7 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
     {steed&&hunting&&hold&&!reading&&<MountPanel mount={steed} hold={hold} quiet={!hunt.sight&&!hunt.threats.length}/>}
     {hound&&hunting&&hunter&&!reading&&!camp?.talk&&!mission?.memory&&<HoundPanel hound={hound} act={hunter}/>}
     {steed&&hunting&&plain&&<MountBearing mount={steed}/>}
-    {wild&&!tunnel&&plain&&<HamletBearing wild={wild}/>}
+    {wild&&!tunnel&&plain&&e.altitude<26000&&<HamletBearing wild={wild}/>}
     {ruins&&!tunnel&&plain&&<RuinBearing ruins={ruins}/>}
     {camp&&!tunnel&&plain&&<CampBearing camp={camp}/>}
     {event&&onFoot&&<ImpactAlert event={event}/>}

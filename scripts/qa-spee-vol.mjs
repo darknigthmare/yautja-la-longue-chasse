@@ -38,6 +38,18 @@ try{
   await page.locator('[data-quality="'+(process.env.SPEE_QA_QUALITY||'eco')+'"]').click();await key('Escape');
   await command('carrier');await wait('[data-spee="space"]');await page.waitForTimeout(900);
   await capture('260-orbite');
+  if(process.env.SPEE_QA_SOLEIL){
+    // From the solar system: a star of the measured sky is aimed at, then reached.
+    await key('k');await wait('[data-voyage]');await page.waitForTimeout(2500);
+    const far=page.locator('[data-far-star]');
+    for(let i=0;i<60&&!await far.count();i++)await hold([i%9===8?'ArrowUp':'ArrowRight'],130);
+    await key('c');await page.waitForTimeout(700);await capture('270-soleil-visee');
+    const name=(await far.innerText()).replace(/^T?\s*Vers /,'').split(' · ')[0];console.log(name);
+    await key('t');await wait('[data-stellar="transit"]');await page.waitForTimeout(1500);await capture('271-soleil-transit');
+    await wait('[data-stellar="coast"]',{timeout:110000});await page.waitForTimeout(500);await capture('272-soleil-arrivee');
+    assert.ok((await page.locator('body').innerText()).toLowerCase().includes(name.split(' ')[0].toLowerCase()));
+    assert.deepEqual(errors,[]);console.log('SPEE VOL OK');await browser.close();close();process.exit(0);
+  }
   await key('y');await command('interstellar');await wait('[data-stellar="coast"]',{timeout:90000});
   const select=page.locator('[data-spee-action="stellar-target"]');
   if(process.env.SPEE_QA_VIEW==='cockpit')await key('v');
