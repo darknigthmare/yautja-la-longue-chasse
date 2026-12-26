@@ -4,6 +4,7 @@ import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './eart
 import {FrontierRoutes} from './FrontierRoutes';
 import {FieldOrders,FieldWarnings} from './FieldOrders';
 import {RESERVE_ID} from './exoReserve';
+import {HOME_ID} from './exoHome';
 import {STAR_SYSTEMS,starLanding,starEntryCost,starInfo,starSystem,type StarSystem,type StarNode,type StarAction} from './starflight';
 import {stellarPositions} from './starCatalog';
 import {chartObject,identified,stationJob,surveyRange} from './galaxyRoutes';
@@ -18,8 +19,8 @@ import type {Expedition,Frame} from './Expedition';
 import base from './SpeeMode.module.css';
 import css from './ExpeditionAtlas.module.css';
 
-/** The reserves of the clans are on the chart, though no contract leads there. */
-const charted=[...STAR_SYSTEMS,starSystem(RESERVE_ID)!];
+/** The reserves of the clans and their home world are on the chart, though no contract leads there. */
+const charted=[...STAR_SYSTEMS,starSystem(RESERVE_ID)!,starSystem(HOME_ID)!];
 
 type Props={f:Frame;game:Expedition};
 const degrees=(n:number)=>Math.round(n*180/Math.PI)+'°';

@@ -33,6 +33,7 @@ import type {CampScene} from './exoCampSession';
 import type {WildScene} from './exoWildSession';
 import type {BannedScene} from './exoBannedSession';
 import type {ArenaScene} from './exoArenaSession';
+import type {HomeScene} from './exoHomeSession';
 import type {ReserveScene} from './exoReserveSession';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
@@ -505,5 +506,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {reserve?: ReserveScene | null; arena?: ArenaScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
+export type HuntScene = {reserve?: ReserveScene | null; arena?: ArenaScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

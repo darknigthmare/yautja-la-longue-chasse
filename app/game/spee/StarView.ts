@@ -17,7 +17,7 @@ import type {FindScene} from './spaceFindsSession';
 
 const vec=()=>new T.Vector3();
 function sky(noise:T.Texture){
-  const u={noiseMap:{value:noise},tint:{value:new T.Color()},sunA:{value:vec()},sunB:{value:vec()},
+  const u={noiseMap:{value:noise},tint:{value:new T.Color()},sunA:{value:vec()},sunB:{value:vec()},sunC:{value:vec()},hueC:{value:new T.Color()},third:{value:0},
     radii:{value:new T.Vector2()},hueA:{value:new T.Color()},hueB:{value:new T.Color()},offset:{value:0},pulsar:{value:0}};
   const mesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
     uniforms:u,depthTest:false,depthWrite:false,
@@ -29,7 +29,7 @@ function sky(noise:T.Texture){
       }`,
     fragmentShader:dust+`
       varying vec3 sky;
-      uniform vec3 tint,sunA,sunB,hueA,hueB;
+      uniform vec3 tint,sunA,sunB,sunC,hueA,hueB,hueC;uniform float third;
       uniform vec2 radii;
       uniform float offset,pulsar;
       vec3 disc(vec3 direction,vec3 sun,float r,vec3 hue){
@@ -45,6 +45,7 @@ function sky(noise:T.Texture){
         vec3 color=vec3(.004,.008,.021)+(.045+.4*band*lane)*mix(vec3(.11,.18,.33),tint,.48)*a;
         color+=disc(n,sunA,radii.x,hueA);
         if(radii.y>0.)color+=disc(n,sunB,radii.y,hueB);
+        if(third>0.)color+=disc(n,sunC,third,hueC);
         if(pulsar>.5)color+=hueA*exp(-abs(n.x-sunA.x)*180.-distance(n,sunA)*7.)*.46;
         gl_FragColor=vec4(color,1.);
       }`,
@@ -189,6 +190,8 @@ function release(root:T.Object3D,sharedRootGeometry=false){
  * and port approaches in metres. Only the shared noise texture is borrowed. */
 export class StarView{
   readonly sunlight=vec();
+  /** The other suns of the system, in the frame of the ground. w: 1 when there is one. */
+  readonly others=[0,1].map(()=>new T.Vector4(0,1,0,0));
   readonly destination=vec();
   private readonly camera=new T.PerspectiveCamera();
   private readonly background=new T.Scene();
@@ -258,7 +261,7 @@ export class StarView{
     cam.updateProjectionMatrix();cam.updateMatrixWorld();
     const eye=c.position.clone().applyQuaternion(basis).add(f.position);
     const delta=(id:string)=>vec().copy(relative(id)).sub(eye);
-    const u=this.dust.u,[a,b]=s.suns;
+    const u=this.dust.u,[a,b,third]=s.suns;
     this.destination.copy(delta(f.target)).normalize().transformDirection(cam.matrixWorldInverse);
     u.sunA.value.copy(delta(a.id));u.radii.value.x=a.radius/u.sunA.value.length();
     u.sunA.value.normalize();u.hueA.value.setHex(a.color);
@@ -267,7 +270,17 @@ export class StarView{
       u.sunB.value.copy(delta(b.id));u.radii.value.y=b.radius/u.sunB.value.length();
       u.sunB.value.normalize();u.hueB.value.setHex(b.color);
     }
-    this.sunlight.copy(u.sunA.value).applyQuaternion(basis.invert());
+    u.third.value=0;
+    if(third){
+      u.sunC.value.copy(delta(third.id));u.third.value=third.radius/u.sunC.value.length();
+      u.sunC.value.normalize();u.hueC.value.setHex(third.color);
+    }
+    const local=basis.invert();
+    this.sunlight.copy(u.sunA.value).applyQuaternion(local);
+    this.others.forEach((o,i)=>{
+      const v=vec().copy(i?u.sunC.value:u.sunB.value).applyQuaternion(local);
+      o.set(v.x,v.y,v.z,(i?third:b)?1:0);
+    });
     this.key.position.copy(u.sunA.value);this.toSun.copy(u.sunA.value);
     this.field.material.uniforms.ratio.value=renderer.getPixelRatio();
     renderer.autoClear=true;renderer.render(this.background,cam);renderer.autoClear=false;

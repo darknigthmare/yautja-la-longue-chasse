@@ -80,6 +80,8 @@ export type SkyFrame={
   coverage:number;lens?:Lens;
   /** Near worlds: direction and sine of the apparent radius. */
   discs?:readonly T.Vector4[];
+  /** The other suns of the system. w: 1 when there is one. */
+  suns?:readonly T.Vector4[];
   /** How much hotter than its animals the soil is, 0 to 1. */
   warmth?:number;tier:SkyTier;
 };
@@ -105,7 +107,7 @@ export class ExoAtmosphere{
   private readonly own={
     march:{value:26},lightSteps:{value:3},keyLight:{value:new T.Color()},above:{value:new T.Color()},below:{value:new T.Color()},
     clouds:{value:null as T.Texture|null},pixel:{value:new T.Vector2()},frame:{value:0},flash:{value:0},
-    coverage:{value:1},exoDiscs:{value:[0,1,2,3].map(()=>new T.Vector4(0,1,0,0))},exoZenith:{value:new T.Vector3()},exoRim:{value:new T.Vector3()},night:{value:new T.Color(0x02040b)},hasClouds:{value:0},
+    coverage:{value:1},exoDiscs:{value:[0,1,2,3].map(()=>new T.Vector4(0,1,0,0))},exoSuns:{value:[0,1].map(()=>new T.Vector4(0,1,0,0))},exoZenith:{value:new T.Vector3()},exoRim:{value:new T.Vector3()},night:{value:new T.Color(0x02040b)},hasClouds:{value:0},
   };
   private readonly scene=new T.Scene();
   private readonly quad=quad();
@@ -202,7 +204,7 @@ export class ExoAtmosphere{
     this.skyPass=pass(`
       varying vec3 sky;varying vec2 at;
       ${AIR_GLSL}${CLOUD_GLSL}${composite}
-      uniform vec3 keyLight,above,below,night;uniform vec3 exoZenith,exoRim;uniform float coverage,exoCold,flash;uniform vec4 exoDiscs[4];
+      uniform vec3 keyLight,above,below,night;uniform vec3 exoZenith,exoRim;uniform float coverage,exoCold,flash;uniform vec4 exoDiscs[4],exoSuns[2];
       void main(){
         vec3 d=normalize(sky);
         float day=smoothstep(-.2,.14,exoSun.y);
@@ -224,6 +226,12 @@ export class ExoAtmosphere{
         float mu=dot(d,exoSun);
         vec3 tint=exp(-(exoDusk*.62+exoMie*.4)/(max(0.,exoSun.y)+.075));
         dry+=tint*(38.*smoothstep(.99972,.99984,mu)+.5*pow(max(0.,mu),900.)+.1*pow(max(0.,mu),70.))*step(-.03,exoSun.y);
+        // The other suns of the system: a disc and its glow, without a light of their own on the ground.
+        for(int i=0;i<2;i++){
+          vec4 o=exoSuns[i];if(o.w<.5)continue;
+          float nu=dot(d,o.xyz);vec3 warm=exp(-(exoDusk*.62+exoMie*.4)/(max(0.,o.y)+.075));
+          dry+=warm*(30.*smoothstep(.99978,.99988,nu)+.42*pow(max(0.,nu),900.)+.06*pow(max(0.,nu),70.))*step(-.03,o.y);
+        }
         vec3 color=dry*c.a+c.rgb+night*(1.-day)*(.6+.8*exp(-max(0.,d.y)*4.));
         color+=vec3(.5,.6,.8)*flash*.12;
         // At night the true stars of the chart shine through the clear parts.
@@ -286,7 +294,7 @@ export class ExoAtmosphere{
     this.horizon.setRGB(...low);
     u.exoGrey.value.fromArray(low);
     o.above.value.setRGB(...lift(zenith,1,.12));o.below.value.setRGB(...lift(bounce,.9,.04));
-    o.flash.value=w.flash;o.coverage.value=f.coverage;f.discs?.forEach((v,i)=>o.exoDiscs.value[i].copy(v));u.exoCold.value=f.lens?1:0;
+    o.flash.value=w.flash;o.coverage.value=f.coverage;f.discs?.forEach((v,i)=>o.exoDiscs.value[i].copy(v));f.suns?.forEach((v,i)=>o.exoSuns.value[i].copy(v));u.exoCold.value=f.lens?1:0;
     const {east,north,up}=f.world.axes,wind=w.wind*f.dt,P=CLOUD_PERIOD;
     if(!this.started){this.started=true;this.drift.setScalar((f.time*3.1)%P);}
     const s=Math.sin(f.bearing)*wind*1.8,c=Math.cos(f.bearing)*wind*1.8;

@@ -1,5 +1,6 @@
 import data from './data/exoReserve.json' with {type: 'json'};
 import {riverBed} from './exoRelief';
+import {BLOCKS, HOME, ZIGGURAT, zigguratStep} from './exoHome';
 import type {StarNode} from './starCatalog';
 
 /** The reserves of the clans, as open countries laid on real planets: relief, water, trails and works are one
@@ -10,10 +11,11 @@ export const reserveData = data;
 type XZ = [x: number, z: number];
 export type ReserveWorkKind = 'wall' | 'arch' | 'gantry' | 'shelf' | 'deck' | 'palisade' | 'trunk' | 'stone' | 'idol' | 'fallen' | 'relay' | 'beacon' | 'slab' | 'fin' | 'cargo' | 'ice' | 'wreck' | 'vent' | 'drill' | 'bones' | 'nest'
   | 'tier' | 'rampart' | 'tribune' | 'blade' | 'stele' | 'tilt' | 'kerb'
-  | 'cage' | 'sail' | 'camp' | 'post' | 'digger' | 'track' | 'snag';
+  | 'cage' | 'sail' | 'camp' | 'post' | 'digger' | 'track' | 'snag'
+  | 'block' | 'hall' | 'ziggurat' | 'rim' | 'parapet' | 'stair' | 'bulwark' | 'guard' | 'banner' | 'brazier' | 'bust' | 'leg' | 'berth';
 /** Along a path the third number is the height over the ground. */
 export type ReserveWork = {kind: ReserveWorkKind; at?: XZ; path?: number[][]; ring?: number[]; from?: number; to?: number; r?: number; w?: number; d?: number; h?: number; turn?: number;
-  /** Metres over the ground: it only dresses the place, nobody stands on it. `tilt`: degrees, for what hangs askew. */ air?: number; tilt?: number};
+  /** Metres over the ground: it only dresses the place, nobody stands on it. `tilt`: degrees, for what hangs askew. */ air?: number; tilt?: number; /** Which stack of blocks. */ form?: number; /** What crowns the roof of a hall. */ crest?: string};
 type Stroke = {path?: number[][]; at?: number[]; r?: number[]; w?: number; h: number; soft: number};
 export type ReserveHazard = {kind: 'sinkhole' | 'thorns' | 'shards' | 'steam'; at: XZ; r: number; dps: number};
 export type ReservePlace = {id: string; name: string; at: XZ; r: number; note: string};
@@ -21,9 +23,11 @@ export type ReserveTrail = {name: string; high?: boolean; path: (number[] | [str
 export type ReserveWorld = {
   id: string; body: string; name: string; biome: 'jungle' | 'desert' | 'ice'; signature: string; accent: string; palette: string[]; summary: string; temperatureK: number;
   radius: number; spin: number; lat: number; lon: number; level: number; reach: number; blend: number; rough: number;
-  land: Stroke[]; water: {path?: number[][]; at?: number[]; r?: number[]}[]; places: ReservePlace[]; trails: ReserveTrail[];
+  land: Stroke[]; /** Great stairs: the third number is the level, over that of the country. */ ramps?: {path: number[][]; w: number; /** Width of its shoulders, in metres. */ soft?: number}[];
+  /** What runs in the rivers of this world is melted rock. */ molten?: {width: number; hues: [string, string]; glow: number}; water: {path?: number[][]; at?: number[]; r?: number[]}[]; places: ReservePlace[]; trails: ReserveTrail[];
   drops: {id: string; label: string; at: XZ}[]; ship: XZ; escape: XZ; works: ReserveWork[]; hazards: ReserveHazard[];
-  grove: {kind: 'trunk' | 'fin' | 'ice'; count: number; r: number[]; h: number[]; clear: number}; plants: {kind: string; near: string; count: number}[];
+  /** A city stands here: the sky keeps this cover and this wind, the ground is paved, and nothing wild, dated or dug comes near. */ settled?: {cover: number; fog: number; wind: number};
+  grove: {kind: 'trunk' | 'fin' | 'ice'; count: number; r: number[]; h: number[]; clear: number; /** Nothing wild grows nearer to the centre. */ from?: number}; plants: {kind: string; near: string; count: number}[];
   /** Worlds that turn close by, seen from the ground. */
   skies?: {id: string; name: string; kind: 'moon' | 'gas-giant'; biome: string; radius: number; axis: number; phase: number; inclination: number; summary: string; accent: string; /** Where the hunt waits to see it: degrees from the north, then above the horizon. */ stands: [number, number]}[];
 };
@@ -41,14 +45,15 @@ type Vec = {x: number; y: number; z: number};
 type Seg = {x: number; z: number; dx: number; dz: number; l2: number; a: number; b: number; w: number; round: boolean};
 const seg = (p: number[], q: number[], w = 0, round = false): Seg => ({x: p[0], z: p[1], dx: q[0] - p[0], dz: q[1] - p[1], l2: (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 || 1e-9, a: p[2] ?? 0, b: q[2] ?? p[2] ?? 0, w, round});
 const segs = (path: number[][], w = 0, round = false) => path.slice(1).map((q, i) => seg(path[i], q, w, round));
-let along = 0;
-const far2 = (s: Seg, x: number, z: number) => { const u = x - s.x, v = z - s.z, t = along = clamp((u * s.dx + v * s.dz) / s.l2); return (u - t * s.dx) ** 2 + (v - t * s.dz) ** 2; };
+/** Of the last `far2`: the share along the piece, and how much of it lies past its end. */
+let along = 0, past = 0;
+const far2 = (s: Seg, x: number, z: number) => { const u = x - s.x, v = z - s.z, o = (u * s.dx + v * s.dz) / s.l2, t = along = clamp(o); past = Math.abs(o - t); return (u - t * s.dx) ** 2 + (v - t * s.dz) ** 2; };
 /** One thing that stands: an oriented block or a round one. `low` is the share of the height left at its tail. */
 type Solid = {x: number; z: number; c: number; s: number; w: number; d: number; h: number; low: number; round: boolean; lean: number};
 
 /** Height profile of each round thing: how far its side leans in, and how wide its foot is. */
-const LEAN: Partial<Record<ReserveWorkKind, number>> = {trunk: .5, stone: .5, idol: .5, fin: .8, ice: .6, relay: 1, beacon: .4, bones: 1.2, nest: .5, fallen: .7, blade: 1.6, stele: .35, tilt: 1.4, kerb: .3, cage: .3, post: .3, track: .6, snag: .3};
-const FLAT = new Set<ReserveWorkKind>(['gantry', 'deck', 'arch', 'shelf', 'tier', 'rampart']);
+const LEAN: Partial<Record<ReserveWorkKind, number>> = {trunk: .5, stone: .5, idol: .5, fin: .8, ice: .6, relay: 1, beacon: .4, bones: 1.2, nest: .5, fallen: .7, blade: 1.6, stele: .35, tilt: 1.4, kerb: .3, cage: .3, post: .3, track: .6, snag: .3, block: .35, hall: .5, ziggurat: .3, guard: .5, bust: .5, leg: .5, banner: .1, brazier: .2};
+const FLAT = new Set<ReserveWorkKind>(['parapet', 'bulwark', 'gantry', 'deck', 'arch', 'shelf', 'tier', 'rampart']);
 const WIDE: Partial<Record<ReserveWorkKind, number>> = {palisade: .9};
 /** The points of a long work, rings included: x, z, height over the ground. */
 export function workPath(w: ReserveWork): number[][] {
@@ -78,6 +83,8 @@ export class ReserveCountry {
   readonly grove: ReserveWork[] = [];
   private readonly land: {segs: Seg[]; at?: number[]; r: number[]; h: number; soft: number}[];
   private readonly water: {segs: Seg[]; at?: number[]; r?: number[]}[];
+  private readonly stairs: {seg: Seg; w: number}[];
+  private readonly ramps: {segs: Seg[]; w: number; soft: number}[];
   private readonly cells = new Map<number, {paths: Seg[]; long: Seg[]; solids: Solid[]}>();
   private static readonly none = {paths: [] as Seg[], long: [] as Seg[], solids: [] as Solid[]};
   constructor(readonly world: ReserveWorld) {
@@ -90,6 +97,8 @@ export class ReserveCountry {
     this.trails = world.trails.map(t => ({name: t.name, high: !!t.high, from: t.path[0][0] as string, to: t.path[t.path.length - 1][0] as string, path: t.path.map(at)}));
     this.land = world.land.map(s => ({segs: s.path ? segs(s.path) : [], at: s.at, r: s.r ?? [s.w!, s.w!], h: s.h, soft: s.soft}));
     this.water = world.water.map(s => ({segs: s.path ? segs(s.path) : [], at: s.at, r: s.r}));
+    this.stairs = world.works.filter(w => w.kind === 'stair').flatMap(w => segs(workPath(w)).map(seg => ({seg, w: w.w!})));
+    this.ramps = (world.ramps ?? []).map(r => ({segs: segs(r.path), w: r.w, soft: r.soft ?? .6}));
     for (const t of this.trails) for (const s of segs(t.path)) this.lay(s, data.country.trailM + 9, 'paths');
     for (const w of world.works) this.build(w);
     this.seedGrove();
@@ -98,6 +107,12 @@ export class ReserveCountry {
   private build(w: ReserveWork) {
     if (w.kind === 'camp') for (const {x, z} of campRing(w.r!)) this.build({kind: 'snag', at: [w.at![0] + x, w.at![1] + z], r: .5, h: 6});
     if (w.air !== undefined) return;
+    if (w.kind === 'block' && w.form !== undefined || w.kind === 'ziggurat' && w.w! > w.h!) {
+      const a = (w.turn ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), put = (x: number, z: number, hw: number, hd: number, h: number, turn = 0, low = 1) => { const at = solidOf({kind: w.kind, at: [w.at![0] + x * c - z * s, w.at![1] + x * s + z * c], w: hw * 2, d: hd * 2, h, turn: (w.turn ?? 0) + turn}); at.low = low; this.lay(at, Math.hypot(hw, hd), 'solids'); };
+      if (w.kind === 'block') { for (const [hw, hd, h, x, z] of BLOCKS[w.form!]) put(x * w.r!, z * w.r!, hw * w.r!, hd * w.r!, h * w.r!); return; }
+      for (let i = 0; i < ZIGGURAT.steps; i++) { const t = zigguratStep(w, i); put(0, 0, t.half, t.half, t.h); }
+      const foot = w.w! * (.5 + ZIGGURAT.foot), head = zigguratStep(w, ZIGGURAT.steps - 1).half, run = (foot - head) / 2; put(0, head + run, run, w.w! * ZIGGURAT.stair / 2, w.h! + .15, -90, .01); return;
+    }
     if (w.at) { const s = solidOf(w); this.lay(s, Math.hypot(s.w, s.d), 'solids'); return; }
     const width = workWidth(w) / 2; for (const s of segs(workPath(w), width, !FLAT.has(w.kind))) this.lay(s, width, 'long');
   }
@@ -110,10 +125,10 @@ export class ReserveCountry {
   }
   private here(x: number, z: number) { const M = data.country.cellM; return this.cells.get(this.cell(Math.floor(x / M), Math.floor(z / M))) ?? ReserveCountry.none; }
   private seedGrove() {
-    const {count, r, h, clear, kind} = this.world.grove, roll = reserveRoll(this.world.radius), {reach} = this;
+    const {count, r, h, clear, kind, from = 0} = this.world.grove, roll = reserveRoll(this.world.radius), {reach} = this;
     for (let n = 0; n < count * 6 && this.grove.length < count; n++) {
       const a = roll() * Math.PI * 2, d = Math.sqrt(roll()) * (reach + 60), x = Math.sin(a) * d, z = Math.cos(a) * d, k = roll() ** 1.8, t = Math.round(roll() * 360), size = r[0] + (r[1] - r[0]) * k;
-      if (this.calm(x, z) > .02 || Math.abs(this.stream(x, z)) < 1.7 || this.world.places.some(p => Math.hypot(x - p.at[0], z - p.at[1]) < p.r + clear) || this.world.works.some(w => w.at && Math.hypot(x - w.at[0], z - w.at[1]) < size + 12) || this.world.works.some(w => !w.at && segs(workPath(w)).some(s => far2(s, x, z) < (clear + size) ** 2)) ||
+      if (d < from || this.calm(x, z) > .02 || Math.abs(this.stream(x, z)) < 1.7 || this.world.places.some(p => Math.hypot(x - p.at[0], z - p.at[1]) < p.r + clear) || this.world.works.some(w => w.at && Math.hypot(x - w.at[0], z - w.at[1]) < size + 12) || this.world.works.some(w => !w.at && segs(workPath(w)).some(s => far2(s, x, z) < (clear + size) ** 2)) ||
         this.grove.some(g => Math.hypot(x - g.at![0], z - g.at![1]) < g.r! + size + clear * .8)) continue;
       const g: ReserveWork = {kind, at: [Math.round(x * 10) / 10, Math.round(z * 10) / 10], r: Math.round(size * 100) / 100, h: Math.round((h[0] + (h[1] - h[0]) * (.55 * k + .45 * roll())) * 10) / 10, turn: t};
       this.grove.push(g);
@@ -158,9 +173,18 @@ export class ReserveCountry {
       if (s.at) d = Math.hypot((x - s.at[0]) / s.r[0], (z - s.at[1]) / s.r[1]); else for (const g of s.segs) d = Math.min(d, Math.sqrt(far2(g, x, z)) / s.r[0]);
       if (d < 1) h += s.h * (1 - step(d, 1 - s.soft, 1));
     }
-    const wild = (1 - .86 * this.calm(x, z)), water = Math.abs(this.stream(x, z));
+    let laid = 0;
+    for (const r of this.ramps) for (const g of r.segs) {
+      const d = Math.sqrt(far2(g, x, z)), y = g.a + (g.b - g.a) * along; if (d >= r.w) continue;
+      // The landing melts into the ground beyond the last step.
+      const k = smooth(clamp((r.w - d) / (r.soft + Math.min(r.w * .6, 3 * past * Math.sqrt(g.l2)))));
+      laid = Math.max(laid, k); h += (this.world.level + y - h) * k;
+    }
+    const wild = (1 - .86 * this.calm(x, z)) * (1 - laid), water = Math.abs(this.stream(x, z));
     return h + knoll * this.world.rough * wild + lump * wild * (water < 2 ? .1 + .45 * water : 1);
   }
+  /** How far the drawn earth sinks here, so that it never shows through the steps laid over it. */
+  under(x: number, z: number) { return this.stairs.some(s => Math.sqrt(far2(s.seg, x, z)) < s.w / 2 - .4 && !past) ? .34 : 0; }
   /** Is anything built within `m` metres? */
   near(x: number, z: number, m: number) { return this.top(x, z) > 0 || this.top(x + m, z) > 0 || this.top(x - m, z) > 0 || this.top(x, z + m) > 0 || this.top(x, z - m) > 0; }
   /** Ground and works together, without the small lumps: what people see over and walk on. */
@@ -184,7 +208,7 @@ const built = new Map<string, ReserveCountry>();
 /** The country laid on this body, if any. Built once. */
 export function countryOf(body: string): ReserveCountry | null {
   const had = built.get(body); if (had) return had;
-  const w = body.startsWith('reserve-') ? SETTLED.find(r => r.body === body) : undefined; if (!w) return null;
+  const w = body === HOME.body ? HOME : body.startsWith('reserve-') ? SETTLED.find(r => r.body === body) : undefined; if (!w) return null;
   const made = new ReserveCountry(w); built.set(body, made); return made;
 }
 

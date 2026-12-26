@@ -290,6 +290,24 @@ async function arenaNight(){
   await stand([-5,12],[4,-14]);await g.shot('261-cercle-et-cube');await stand([0,6],[0,-28]);await g.shot('262-tribune');await page.evaluate(()=>window.speeReserve.face(-62,64,'reserve-lune'));await pause(1800);await g.shot('263-lune');await stand([9,103],[0,91]);await g.shot('264-entrainement');await stand([3,95],[0,91]);await wait('[data-arena-hears]');
   await key('e');await wait('[data-arena="council"]');await page.locator('[data-arena-leave]').click();await wait('[data-spee="hangar"]');await pause(900);await g.shot('265-retour');await g.context.close();
 }
+/** Down to the first city from the council of the hall: its quays, its streets, a word with those who live there, and back. */
+const cityViews=[['451-avenue',[186,100],[76,-138],.12],['452-carrefour',[40,164],[62,34],.1],['453-grand-escalier',[40,152],[40,74],.14],['454-panorama',[70,-129],[-60,300],-.1],['455-pyramide',[76,-40],[76,-138],.3],['456-temple',[-42,-126],[-42,-176],.1],
+  ['457-bas-quartiers',[40,66],[-60,240],-.12],['458-marche',[-316,96],[-353,128],.04],['459-forges',[-122,112],[-138,152],.1],['460-esplanade',[-446,36],[-438,82],.3],['461-memoire',[-426,-88],[-426,-130],.1],['462-gouffre',[-196,221],[-120,330],-.5],['463-vieux-foyer',[-532,112],[-566,96],.04],['464-jambes',[-520,170],[-556,186],.16],['465-soleils',[93.6,-131],[400,-130],.3]];
+async function firstCity(views=cityViews){
+  const g=await open('cite'),{page,key,pause}=g;page.setDefaultTimeout(150000);
+  const wait=s=>page.locator(s).first().waitFor({state:'attached'}),stand=([x,z],look,pitch=0,rest=2200)=>page.evaluate(([a,l,p])=>window.speeReserve.stand(a[0],a[1],l,p),[[x,z],look,pitch]).then(()=>pause(rest));
+  await page.evaluate(s=>window.speeAboard(s),{x:-19.4,z:129.8,yaw:2.52});await page.evaluate(()=>window.speeMount());
+  await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1200);
+  await page.getByText('Conseil de la réserve').first().waitFor();await key('e');await wait('[data-reserve="council"]');await page.locator('[data-reserve-home]').click();
+  await wait('[data-home]');await pause(3500);await g.shot('450-quai');
+  for(const [label,at,look,pitch] of views){if(typeof look==='string'){await page.evaluate(([a,id])=>window.speeReserve.face(a[0],a[1],id),[at,look]);await pause(2200);}else await stand(at,look,pitch);await g.shot(label);}
+  // Someone at hand answers, and stops to do so.
+  await page.evaluate(()=>{const {log}=window.speeReserve,n=window.speeHome.someone(log);window.speeReserve.stand(n.x+.8,n.z+.8,[n.x,n.z]);});
+  await wait('[data-home="talk"]');await key('e');await wait('[data-home-said]');await pause(900);await g.shot('466-parole');
+  await stand([-160,50],[-160,22]);await wait('[data-home="care"]');await key('e');await wait('[data-home-said]');
+  await stand([-138,122],[-138,152]);await wait('[data-home="gear"]');await key('e');await pause(1200);await g.shot('467-forge-ouverte');await key('l');await pause(500);
+  await stand([440,206],[440,120]);await wait('[data-home="leave"]');await key('e');await wait('[data-spee="hangar"]');await pause(900);await g.shot('468-retour');await g.context.close();
+}
 async function clanRooms(names){
   const visit=async (name,at,shots)=>{
     const g=await open('salles-'+name),{page}=g;page.setDefaultTimeout(40000);
@@ -866,6 +884,7 @@ const scenes={
   },
   async salles(){await clanRooms(['porte','salle']);},
   async arene(){await arenaNight();},
+  async cite(){await firstCity();},
   async reserve(){await reserveHunt('vharuun','Vharuun',[['220-racines',[-392,112],[-250,20]],['221-cercle',[380,300],[448,318]],['222-balise',[580,-150],[612,-178]],['223-gue',[60,150],[110,60]]]);},
   async reserveavar(){await reserveHunt('avar-kesh','Avar’Kesh',[['225-couronnes',[-172,-228],[-60,-160]],['226-charnier',[190,215],[240,250]],['227-balise-avar',[525,-10],[560,-28]]]);},
   async reservekhar(){await reserveHunt('khar-duun','Khar-Duun',[['228-monolithe',[-110,250],[-30,150]],['229-carriere',[420,-140],[480,-200]],['230-balise-khar',[570,410],[604,432]]]);},

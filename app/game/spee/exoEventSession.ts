@@ -1,3 +1,4 @@
+import {countryOf} from './exoReserve';
 import {exoHuntBody, type ExoWorld} from './exoBestiary';
 import {
   EVENT_KEY, eventAt, eventTuning, herdsNear, ironOf, leadAt, newEventRegister, note, occurrence, onRoute, radiantOf, walkerPlace, reachOf, readEventRegister, strikeHarm, strikesNear,
@@ -62,7 +63,7 @@ export class ExoEventSession {
 
   private at(log: SpaceLog) {
     const world = exoWorldOf(log), e = log.exo;
-    if (!world || !e || !log.interstellar) return null;
+    if (!world || !e || !log.interstellar || countryOf(world.body)?.world.settled) return null;
     const key = [world.system, world.body, log.exoDigs, log.exoDigs?.reduce((n, d) => n + d.depth, 0), log.exoGalleries, log.exoGalleries?.reduce((n, d) => n + d.sections, 0)];
     if (!this.ground || key.some((k, i) => k !== this.ground!.key[i])) this.ground = {key, terrain: makeTerrain(exoHuntBody(world)!, log.exoDigs, world.system, log.exoGalleries)};
     return {world, e, terrain: this.ground.terrain, radius: this.ground.terrain.radius, time: log.interstellar.time};

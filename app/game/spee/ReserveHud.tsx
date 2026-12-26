@@ -6,7 +6,7 @@ import type {ReserveReadout, ReserveReport} from './exoReserveSession';
 import hunt from './ExoHunt.module.css';
 import css from './ReserveHud.module.css';
 
-export type ReserveCall = {type: 'begin'; order: ReserveOrder} | {type: 'leave'};
+export type ReserveCall = {type: 'begin'; order: ReserveOrder} | {type: 'home'} | {type: 'leave'};
 const metres = (m: number) => m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km', clock = (s: number) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 const states: Record<string, string> = {run: 'En fuite', hold: 'En fuite', aim: 'Vous vise', fire: 'Vous vise', stunned: 'À terre', taken: 'Captive', dead: 'Tuée', board: 'À la balise', gone: 'Échappée'};
 const fill = (k: number) => ({'--fill': Math.round(Math.max(0, Math.min(1, k)) * 100) + '%'}) as CSSProperties;
@@ -29,7 +29,7 @@ export function ReserveCouncil({call, register, warning, refusal}: {call: (c: Re
     </div>
     <p className={css.past}>{warning || (past.length ? `${world.name} · ${many(past.length, 'chasse')}, ${many(past.reduce((n, h) => n + h.captured, 0), 'capture')}, ${many(past.reduce((n, h) => n + h.escaped, 0), 'évasion')}` : `${world.name} · Vous n’y avez pas encore chassé`)}</p>
     {refusal && <p role="alert" className={css.past}>{refusal}</p>}
-    <div className={css.row}><button className={css.main} disabled={!prey.length} onClick={() => call({type: 'begin', order: {world: land, prey, armed, doctrine, headStart: head, drop}})}>{prey.length ? 'Descendre sur ' + world.name : 'Choisissez une proie'}</button><button onClick={() => call({type: 'leave'})}>Revenir à la salle</button></div>
+    <div className={css.row}><button className={css.main} disabled={!prey.length} onClick={() => call({type: 'begin', order: {world: land, prey, armed, doctrine, headStart: head, drop}})}>{prey.length ? 'Descendre sur ' + world.name : 'Choisissez une proie'}</button><button data-reserve-home onClick={() => call({type: 'home'})}>Descendre à la cité natale</button><button onClick={() => call({type: 'leave'})}>Revenir à la salle</button></div>
   </div></section>;
 }
 export function ReserveReportPanel({report: r, call}: {report: ReserveReport; call: (c: ReserveCall) => void}) {
