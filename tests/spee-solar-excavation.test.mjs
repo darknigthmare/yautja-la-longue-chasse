@@ -198,3 +198,64 @@ test('Mars · liaison des deux fronts, traversée, coût et reprise sous la voû
   assert.equal(s.solarCuts.length,2);
   assert.equal(s.charge,79);
 });
+
+test('Mars · carrefour à quatre accès et éboulement du raccord dégagé depuis le côté opposé',()=>{
+  const site=worldSite('mars',2,45),m=createTerrain(site),s=astronaut(m,-90);
+  assert.equal(excavateSolar(s,m,'tunnel'),'');
+  const g=s.solarCuts[0].gallery;
+  s.player=under(m,g,17);s.pitch=1;
+  assert.equal(excavateSolar(s,m,'tunnel'),'');
+  s.pitch=0;
+  for(const sign of [-1,1]){
+    s.player=under(m,g,15.5);s.yaw=sign*Math.PI/2;
+    assert.equal(excavateSolar(s,m,'tunnel'),'');
+    const before=s.solarCuts;
+    assert.ok(excavateSolar(s,m,'tunnel'));
+    assert.equal(s.solarCuts,before);
+    let p=s.player;
+    for(let i=1;i<=360;i++){
+      const lateral=(i>180?360-i:i)*.125;
+      const q=galleryWorld(g,15.5,-sign*lateral);
+      assert.ok(m.excavation.canMove(p,q.x,q.z),'traversée en '+lateral);
+      const y=m.floor(q.x,q.z,p.y);
+      assert.ok(Math.abs(y-p.y)<.36);
+      if(!lateral||lateral<9)near(m.nativeHeight(q.x,q.z)-y,DEPTH);
+      if(lateral>21.4)near(y,m.nativeHeight(q.x,q.z));
+      if(lateral>12&&lateral<18){
+        assert.ok(m.excavation.near(q,.01,true));
+        assert.ok(m.landing(q.x,q.z));
+      }
+      p={...q,y};
+    }
+    near(p.y,s.player.y);
+  }
+  assert.deepEqual(s.solarCuts[0].gallery.wings,[1,-1]);
+  assert.match(solarReading(s,m),/4 accès/);
+  const old=structuredClone(s.solarCuts);
+  s.yaw=Math.PI;s.player=under(m,g,17);
+  assert.equal(excavateSolar(s,m,'collapse'),'');
+  assert.equal(s.solarCuts[0].gallery.slide,1);
+  assert.equal(s.solarCuts[1].gallery.slide,3);
+  assert.equal(s.charge,61);
+  const saved=JSON.parse(JSON.stringify(s.solarCuts));
+  assert.ok(validSolarCuts(saved));
+  m.setCuts(saved);
+  const wall=under(m,g,21.25),edge=under(m,g,20);
+  assert.ok(m.excavation.occludes(wall.x,wall.z,wall.y+1));
+  assert.equal(m.excavation.canMove(edge,edge.x,edge.z+.16),false);
+  assert.match(solarReading(s,m),/Gravats/);
+  assert.ok(excavateSolar(s,m,'collapse'));
+  s.player=under(m,g,25);s.solarCuts=saved;
+  assert.equal(excavateSolar(s,m,'dig'),'');
+  assert.deepEqual(s.solarCuts,old);
+  assert.equal(s.charge,58);
+  assert.ok(!m.excavation.occludes(wall.x,wall.z,wall.y+1));
+  for(const change of [g=>g.wings=[-1,-1],g=>g.wings=[0],g=>g.wings=[2],g=>g.wings=[],g=>g.slide=1,g=>g.slide=0]){
+    const bad=structuredClone(old);
+    change(bad[0].gallery);
+    assert.equal(validSolarCuts(bad),false);
+  }
+  const bad=structuredClone(old);
+  bad.push({site:site.id,pit:{...galleryWorld(g,15.5,16),level:1}});
+  assert.equal(validSolarCuts(bad),false);
+});

@@ -141,3 +141,28 @@ test('the register is strict, and an unreadable one is never overwritten', () =>
   assert.ok(s.locked); s.guard(driveTuning.boost, false); assert.ok(!s.persist()); assert.equal(store.writes, 0); assert.ok(s.warning);
   const fresh = memory(); new StarDamageSession(fresh).persist(); assert.equal(fresh.writes, 0, 'a whole ship writes nothing');
 });
+
+test('the pressure bay repairs the carrier only and rolls back an unavailable damage journal',()=>{
+  const store=memory(),s=session(with_({port:15}),store);
+  const own=structuredClone(s.parts);
+  assert.equal(s.clanFault,undefined);
+  assert.equal(s.reinforceClan(),undefined);
+  s.register.ships[CLAN_SHIP]=with_({keel:1,port:20});
+  const label=s.clanFault;
+  assert.ok(label);
+  const write=store.setItem;
+  store.setItem=()=>{throw new Error('full');};
+  assert.equal(s.reinforceClan(),undefined);
+  assert.equal(s.register.ships[CLAN_SHIP].keel,1);
+  store.setItem=write;
+  assert.equal(s.reinforceClan(),label);
+  assert.ok(s.register.ships[CLAN_SHIP].keel>1);
+  assert.deepEqual(s.parts,own);
+  const restored=new StarDamageSession(store);
+  assert.deepEqual(restored.register,s.register);
+  assert.ok(s.reinforceClan());
+  assert.equal(s.clanFault,undefined);
+  assert.equal(s.reinforceClan(),undefined);
+  assert.deepEqual(s.register.ships[CLAN_SHIP],with_({keel:damageTuning.patch.to,port:damageTuning.patch.to}));
+  assert.deepEqual(new StarDamageSession(store).register,s.register);
+});

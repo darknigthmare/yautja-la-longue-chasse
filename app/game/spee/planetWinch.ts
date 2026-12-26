@@ -1,6 +1,7 @@
 import {WINCH_LINE,WINCH_GRIP,WINCH_HOVER,WINCH_CLEARANCE,winchTravel,WELL_Z} from './planetFrame.ts';
 import {advanceGeo,type LatLon} from './planetGeodesy.ts';
 import {surfacePoint} from './planetSurface.ts';
+import {occupiedAt} from './planetWalk.ts';
 import {flightRoof} from './planetObstacles.ts';
 
 // Local east / south deflection in metres and rates in m/s. The drum controls
@@ -97,7 +98,7 @@ export function validPendulum(value:Pendulum|undefined){
 // Check the next swept footprint, not just its endpoint. The broad phase
 // encloses the cable, shoulder offset and body. A near wall is tested against
 // smaller disks along the slant, including the swept radius between samples.
-export function clearWinch(point:LatLon,base:number,old:WinchPose,next:WinchPose,heading=0){
+export function clearWinch(point:LatLon,base:number,old:WinchPose,next:WinchPose,heading=0,elevated=false){
   if(!old.drop&&!next.drop)return true;
   const travel=winchTravel(next.lift);
   const motion=norm(next.swayX-old.swayX,next.swayZ-old.swayZ)+Math.abs(travel-winchTravel(old.lift));
@@ -108,20 +109,28 @@ export function clearWinch(point:LatLon,base:number,old:WinchPose,next:WinchPose
   if(loaded&&next.lift<3){
     const foot=advanceGeo(rail,bearing,radius);
     const ground=surfacePoint(foot.lat,foot.lon);
-    if(ground.wet||ground.height>base+next.lift+.01)return false;
+    if(ground.wet&&!elevated||ground.height>base+next.lift+.01)return false;
   }
   const broad=flightRoof(point.lat,point.lon,radius+motion+travel+.86);
   if(broad===null)return true;
   const bottom=base+WINCH_LINE+WINCH_GRIP-Math.max(old.drop,next.drop);
   const tip=advanceGeo(rail,bearing,radius);
-  if(loaded&&(flightRoof(tip.lat,tip.lon,.65+motion)??0)>base+Math.min(old.lift,next.lift))return false;
+  // The same face may support the pilot. Exclude only the contact
+  // tolerance under the boots, never a face higher along the cable.
+  const low=base+Math.min(old.lift,next.lift);
+  if(loaded&&(elevated?occupiedAt(tip,low+.3,low+2.4,.65+motion):
+    (flightRoof(tip.lat,tip.lon,.65+motion)??0)>low))return false;
   if(broad<bottom-.24)return true;
   const samples=Math.max(1,Math.ceil(radius/.24));
   for(let i=1;i<=samples;i++){
     const p=advanceGeo(rail,bearing,radius*i/samples);
-    const roof=flightRoof(p.lat,p.lon,.54+motion);
     const y=bottom+Math.max(old.drop,next.drop)*(1-i/samples);
-    if(roof!==null&&roof>=y-.24)return false;
+    if(elevated){
+      if(occupiedAt(p,y-.24,base+WINCH_LINE+WINCH_GRIP+.24,.54+motion))return false;
+    }else{
+      const roof=flightRoof(p.lat,p.lon,.54+motion);
+      if(roof!==null&&roof>=y-.24)return false;
+    }
   }
   return true;
 }

@@ -1,5 +1,6 @@
 import {starSystem,type StarNode} from './starCatalog';
 import {
+  accessCount,alongRamp,sideRamp,sharedEdit,withSlide,reciprocalSlide,galleryWorld,
   GALLERY_LIMIT,GALLERY_WIDTH,MAX_SECTIONS,drillGallery,shoulderBlocked,LINK_GAP,LINK_PITCH,RAMP,SECTION,
   galleryFront,galleryLength,galleryLocal,validGallery,extendGallery,
 } from './gallery';
@@ -26,6 +27,13 @@ function overlap(a:Frame,b:Frame,radius:number){
     for(const [from,to] of [[a,b],[b,a]]){
       for(let d=0;d<=galleryLength(from.local);d+=.5)
         if(to.distance(travel(from.site,from.site.heading,d,radius))<clearWidth)return true;
+      for(const n of from.local.wings??[]){
+        const side=sideRamp(from.local,n);
+        for(let d=0;d<=galleryLength(side);d+=.5){
+          const p=galleryWorld(side,d,0);
+          if(to.distance(travel(from.site,Math.atan2(p.x,-p.z),Math.hypot(p.x,p.z),radius))<clearWidth)return true;
+        }
+      }
       if(from.local.junction){
         const {gap,offset}=from.local.junction;
         for(let i=1;i<64;i++){
@@ -50,12 +58,15 @@ export function validGalleries(value:ExoGallery[]|undefined){
   if(value===undefined)return true;
   if(!Array.isArray(value)||value.length>GALLERY_LIMIT)return false;
   const checked:Frame[]=[],radii:number[]=[];
+  let accesses=0;
   for(const g of value){
-    if(!g||typeof g!=='object'||Array.isArray(g)||Object.keys(g).length!==7+Number(g.volume!==undefined)+Number(g.link!==undefined)||
+    if(!g||typeof g!=='object'||Array.isArray(g)||Object.keys(g).length!==7+Number(g.volume!==undefined)+Number(g.link!==undefined)+Number(g.wings!==undefined)+Number(g.slide!==undefined)||
       typeof g.system!=='string'||typeof g.body!=='string'||
       !Number.isFinite(g.lat)||Math.abs(g.lat)>90||!Number.isFinite(g.lon)||Math.abs(g.lon)>180||
       Math.abs(g.heading)>Math.PI||g.blocked&&g.sections!==3&&g.sections!==5||
-      !validGallery({x:0,z:0,heading:g.heading,sections:g.sections,blocked:g.blocked,volume:g.volume,link:g.link}))return false;
+      !validGallery({x:0,z:0,heading:g.heading,sections:g.sections,blocked:g.blocked,volume:g.volume,link:g.link,wings:g.wings,slide:g.slide}))return false;
+    accesses+=1+(g.wings?.length??0);
+    if(accesses>GALLERY_LIMIT)return false;
     const b=starSystem(g.system)?.bodies.find(n=>n.id===g.body);
     if(!b||b.id==='earth'||(b.kind!=='planet'&&b.kind!=='moon'))return false;
     radii.push(b.radius);
@@ -63,7 +74,7 @@ export function validGalleries(value:ExoGallery[]|undefined){
   // Validate both endpoints before projecting either one into a chart.
   for(const [i,g] of value.entries()){
     const peer=g.link===undefined?undefined:value[g.link];
-    if(g.link!==undefined&&(!peer||peer===g||peer.link!==i||peer.system!==g.system||peer.body!==g.body))return false;
+    if(g.link!==undefined&&(!peer||peer===g||peer.link!==i||!reciprocalSlide(g,peer)||peer.system!==g.system||peer.body!==g.body))return false;
     const axis=galleryFrame(g,radii[i],peer);
     if(peer&&!axis.local.junction)return false;
     if(checked.some(h=>g.system===h.site.system&&g.body===h.site.body&&h.site!==peer&&overlap(axis,h,radii[i])))return false;
@@ -80,7 +91,7 @@ export function validFloor(log:SpaceLog,b:StarNode){
   const terrain=makeTerrain(b,log.exoDigs,log.interstellar!.systemId,log.exoGalleries);
   const at=e.onFoot&&terrain.passage(e,e.underground);
   if(e.underground!==undefined&&(e.underground!==true||!at||!at.underground))return false;
-  if(at&&(at.d>.91&&shoulderBlocked(at.local,at.d,at.t,at.floor)))return false;
+  if(at&&(alongRamp(at.local,at.d,at.t)>.91&&shoulderBlocked(at.local,at.d,at.t,at.floor)))return false;
   if(Math.abs((e.onFoot&&!at?terrain.footing(e):terrain.sample(e))+(at?at.floor:0)-e.floor)>.0001)return false;
   return e.onFoot?!!e.ship&&clearOfGalleries(terrain,e.ship):e.phase!=='landed'||clearOfGalleries(terrain,e);
 }
@@ -115,7 +126,7 @@ function breakThrough(log:SpaceLog,terrain:ExoTerrain,site:ExoGallery){
   }
   const created=!peer,target=peer?list.indexOf(peer):list.length;
   if(!peer){
-    if(list.length>=GALLERY_LIMIT)return 'Mémoire des galeries pleine.';
+    if(list.reduce((sum,g)=>sum+1+(g.wings?.length??0),0)>=GALLERY_LIMIT)return 'Mémoire des galeries pleine.';
     const {lat,lon,turn}=travel(site,site.heading,distance,r);
     peer={system:site.system,body:site.body,lat,lon,heading:wrap(site.heading+turn+Math.PI),blocked:false,sections:1};
   }
@@ -147,7 +158,38 @@ export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean,fr
   if(free&&!at)return refuse('Entre par la rampe et approche du front de taille.');
   let candidate:ExoGallery;
   if(at){
-    if(at.site.link!==undefined)return refuse('Galeries reliées · Deux sorties accessibles.');
+    if(at.site.link!==undefined){
+      if(free==='carve')return refuse('B en visant une paroi pour ouvrir une issue.');
+      const {site,local}=at,entries=log.exoGalleries!,index=entries.indexOf(site),peer=at.site.link;
+      const turn=travel(site,Math.atan2(at.t,at.d)+site.heading,Math.hypot(at.d,at.t),terrain.radius).turn;
+      const edit=sharedEdit(local,at.d,at.t,e.heading-turn,free==='collapse'?'collapse':clear?'clear':'branch');
+      if(typeof edit==='string')return refuse(edit);
+      const next=entries.slice();
+      if(edit.wing!==undefined){
+        if(terrain.passages.reduce((sum,g)=>sum+accessCount(g.local),0)>=GALLERY_LIMIT)return refuse('Mémoire des galeries pleine.');
+        next[index]={...site,wings:[...site.wings??[],edit.wing]};
+        if(!validGalleries(next))return refuse('Issue trop proche d’une autre galerie ou mémoire pleine.');
+        const frame=galleryFrame(next[index],terrain.radius,next[peer]);
+        if(frame.distance(e.ship)<=skiffMargin)return refuse('La navette doit rester sur un sol stable.');
+        if(log.exoDigs?.some(p=>p.system===site.system&&p.body===site.body&&frame.distance(p)<GALLERY_WIDTH+CUT_RADIUS))
+          return refuse('Fosse sur le tracé de la nouvelle issue.');
+        const reason=protectedGround(terrain,frame);
+        if(reason)return refuse(reason);
+        const side=sideRamp(local,edit.wing);
+        const p=travel(site,Math.atan2(side.x,-side.z),Math.hypot(side.x,side.z),terrain.radius);
+        log.exoGalleries=next;
+        disturbBiosphere(log,p,true);
+        f.warning='Issue latérale ouverte · Suivez les flèches cyan';
+      }else{
+        next[index]=withSlide(site,edit.slide);
+        next[peer]=withSlide(entries[peer],edit.slide?4-edit.slide:0);
+        if(!validGalleries(next))return refuse('Le raccord est indisponible.');
+        log.exoGalleries=next;
+        f.warning=edit.slide?'Raccord effondré · G à moins de 5 m':'Raccord dégagé';
+      }
+      e.alert=6;
+      return true;
+    }
     if(free||at.site.volume){
       if(!free&&!clear)return refuse('Percement libre actif · I pour creuser');
       const p=travel(at.site,Math.atan2(at.t,at.d)+at.site.heading,Math.hypot(at.d,at.t),terrain.radius);
@@ -186,7 +228,7 @@ export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean,fr
     candidate={...at.site,sections:at.local.sections,blocked:at.local.blocked};
   }else{
     if(clear)return refuse('Aucun éboulement à déblayer.');
-    if((log.exoGalleries?.length??0)>=GALLERY_LIMIT)return refuse('Mémoire des galeries pleine.');
+    if((log.exoGalleries?.reduce((sum,g)=>sum+1+(g.wings?.length??0),0)??0)>=GALLERY_LIMIT)return refuse('Mémoire des galeries pleine.');
     const {lat,lon,turn}=travel(e,e.heading,BORE_OFFSET,terrain.radius);
     candidate={system:f.systemId,body:e.body,lat,lon,heading:wrap(e.heading+turn),sections:1,blocked:false};
   }

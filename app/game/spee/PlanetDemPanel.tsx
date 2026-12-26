@@ -89,7 +89,7 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       <p>Choisis des relevés PLY binaires triangulés, en mètres, axes est, nord, haut et couleurs RVB.
         Nomme chaque fichier latitude_longitude_altitude_niveau.ply, par exemple <code>43.73_7.42_2.2_1.ply</code>.
         Les niveaux vont de 0 à 2, du plus léger au plus détaillé.</p>
-      <p>Les relevés proches chargent le maillage et ses collisions en vol. Le sol de marche reste celui du relief. Les fichiers restent locaux pour cette session.</p>
+      <p>Les relevés proches chargent le maillage et ses collisions en vol. Les rampes, passerelles et toits accessibles portent le pilote sur leurs triangles. Les fichiers restent locaux pour cette session.</p>
       <div className={css.tools}>
         <label data-locked={locked}>
           Dossier PLY

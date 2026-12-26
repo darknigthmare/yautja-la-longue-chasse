@@ -80,6 +80,23 @@ export class StarDamageSession {
     this.work = null;
     this.suffer(before, worn(before, partFacing(f, at), n));
   }
+  get clanFault() {
+    const parts=this.register.ships[CLAN_SHIP];
+    const part=parts&&!this.locked&&!this.work?worst(parts):null;
+    return part?partName(part):undefined;
+  }
+  /** The workshop outside the inner seal uses its own reinforcement.
+   * It never repairs the currently selected shuttle by mistake. */
+  reinforceClan(){
+    const parts=this.register.ships[CLAN_SHIP],part=parts&&worst(parts);
+    if(this.locked||this.work||!part)return;
+    const before=this.register,ships={...before.ships},fixed=patched(parts,part);
+    if(isWhole(fixed))delete ships[CLAN_SHIP];
+    else ships[CLAN_SHIP]=fixed;
+    this.register={...before,ships};
+    if(!this.persist()){this.register=before;return;}
+    return partName(part);
+  }
   private resting(f: StarFlight) { return !f.leg && (f.mode === 'coast' || f.mode === 'brake') && norm(f.velocity) <= damageTuning.patch.restMps; }
   /** What can be done now, or why not. */
   offer(f: StarFlight, bag: Bag): {act: 'patch' | 'dock'; part: ShipPart | null; cost: Partial<Bag>} | {refused: string} | null {

@@ -154,6 +154,7 @@ export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
       {!v&&skiff&&log.body&&<small>Page ↓ · Descendre vers {BODY[log.body].name}　 Page ↑ · Monter</small>}
     </div>
     <div className={base.actions+' '+css.strip}>
+      {f.canWalkDeck&&<button data-spee-action="walk-deck" onClick={()=>game.walkDeck()}>Passerelle à pied</button>}
       {!v&&!log.body&&button('tracker','P','Carte')}
       {button('view','V','Vue')}
       {!v&&log.target&&!home&&button('guide','R','Cap',log.order==='route')}

@@ -15,10 +15,12 @@ const turn=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
 export function deckPath(s:SpeeState,stop:Stop):P[]{
   if(s.phase!=='hangar'||!Object.hasOwn(stops,stop))return [];
   const hull=expeditionHull(s),start=s.player,goal=stops[stop];
+  const blocked=(x:number,z:number)=>hangarBlocked(x,z,hull,s.shipLife,!!s.underway);
+  if(blocked(goal.x,goal.z))return [];
   function clear(a:P,b:P){
     const steps=Math.ceil(distance(a,b)*6);
     for(let i=1;i<=steps;i++)
-      if(hangarBlocked(a.x+(b.x-a.x)*i/steps,a.z+(b.z-a.z)*i/steps,hull))return false;
+      if(blocked(a.x+(b.x-a.x)*i/steps,a.z+(b.z-a.z)*i/steps))return false;
     return true;
   }
   if(clear(start,goal))return [goal];
@@ -35,7 +37,7 @@ export function deckPath(s:SpeeState,stop:Stop):P[]{
     for(const n of [id-1,id+1,id-width,id+width]){
       if(n<=0||n>=parent.length||parent[n])continue;
       const b=point(n);
-      if(hangarBlocked(b.x,b.z,hull)||!clear(p,b))continue;
+      if(blocked(b.x,b.z)||!clear(p,b))continue;
       parent[n]=id;queue[length++]=n;
     }
   }

@@ -1,7 +1,8 @@
 import type {Site} from './geo.ts';
 import {BODY} from './solar.ts';
 import {resolveWorldSite,SOLID_IDS} from './worlds.ts';
-import {joinArches,LINK_PITCH,LINK_GAP,SECTION,exitDistance,linkDistance,extendGallery,galleryFront,galleryLength,galleryLocal,galleryMove,gallerySample,
+import {sideRamp,sideDistance,alongRamp,networkCount,sharedEdit,withSlide,slideAt,slideTarget,reciprocalSlide,
+  bridgePoint,accessCount,joinArches,LINK_PITCH,LINK_GAP,SECTION,exitDistance,linkDistance,extendGallery,galleryFront,galleryLength,galleryLocal,galleryMove,gallerySample,
   galleryWorld,DEPTH,GALLERY_LIMIT,GALLERY_WIDTH,RAMP,validGallery,drillGallery,shoulderBlocked,volumeDistance,type Gallery} from './gallery.ts';
 import {cellCoords,PITCH,volumeGrid,volumeBounds,fallAt,aimSlope} from './voxel.ts';
 import type {SpeeState} from './simulation';
@@ -35,7 +36,7 @@ export function validSolarCuts(value:unknown):value is SolarCut[]{
       pits.set(id,n);
     }else if(Object.hasOwn(cut,'gallery')){
       const g=cut.gallery;
-      if(!keys(g,5+Number(g?.volume!==undefined)+Number(g?.link!==undefined))||g.junction!==undefined||!validGallery(g)||++galleries>GALLERY_LIMIT||!fits(g,GALLERY_WIDTH)||
+      if(!keys(g,5+Number(g?.volume!==undefined)+Number(g?.link!==undefined)+Number(g?.wings!==undefined)+Number(g?.slide!==undefined))||g.junction!==undefined||!validGallery(g)||(galleries+=accessCount(g))>GALLERY_LIMIT||!fits(g,GALLERY_WIDTH)||
         !fits(galleryWorld(g,galleryLength(g),0),GALLERY_WIDTH))return false;
       if(g.volume){
         const {length,left,right}=volumeBounds(g.volume);
@@ -54,7 +55,19 @@ export function validSolarCuts(value:unknown):value is SolarCut[]{
     const peer=value[g.link];
     if(!peer?.gallery||peer.site!==cut.site||peer.gallery.link!==i||i===g.link)return false;
     const j=joinArches(g,peer.gallery,false);
-    if(!j)return false;
+    if(!j||!reciprocalSlide(g,peer.gallery))return false;
+    for(const n of g.wings??[]){
+      const side=sideRamp(g,n);
+      if(!fits(side,GALLERY_WIDTH))return false;
+      for(const [k,q] of value.entries()){
+        if(i===k||k===g.link||q.site!==cut.site)continue;
+        for(let d=0;d<=galleryLength(side);d+=.5){
+          const p=galleryWorld(side,d,0);
+          if(q.gallery?separation(q.gallery,p)<2*GALLERY_WIDTH+.25:
+            distance(q.pit,p)<PIT_RADIUS+GALLERY_WIDTH+.25)return false;
+        }
+      }
+    }
     if(i>g.link)continue;
     for(const [k,q] of value.entries()){
       if(i===k||k===g.link||q.site!==cut.site)continue;
@@ -87,7 +100,7 @@ function project(source:Site,target:Site){
 
 function separation(g:Gallery,p:Point,length=galleryLength(g)){
   const {d,t}=galleryLocal(g,p.x,p.z);
-  return Math.min(Math.hypot(t,Math.max(-d,d-length,0)),length===RAMP?Infinity:Math.min(linkDistance(g,d,t),volumeDistance(g,d,t)));
+  return Math.min(sideDistance(g,d,t,length===RAMP),Math.hypot(t,Math.max(-d,d-length,0)),length===RAMP?Infinity:Math.min(linkDistance(g,d,t),volumeDistance(g,d,t)));
 }
 
 // One immutable list per save. Only nearby cuts are projected when the
@@ -155,7 +168,7 @@ export function solarField(site:Site,native:(x:number,z:number)=>number){
     for(const g of galleries){
       const q=gallerySample(g,x,z,y<base-.75,y-base);
       if(!q.open&&!q.underground)continue;
-      return q.d>.91&&shoulderBlocked(g,q.d,q.t,q.floor)||q.underground&&y+1.93>base+q.ceiling;
+      return alongRamp(g,q.d,q.t)>.91&&shoulderBlocked(g,q.d,q.t,q.floor)||q.underground&&y+1.93>base+q.ceiling;
     }
     return false;
   }
@@ -191,6 +204,15 @@ export function solarField(site:Site,native:(x:number,z:number)=>number){
   }
   function strike(index:number,time:number,observer?:Point){
     const pit=pits.find(q=>q.index===index),g=galleries.find(q=>q.index===index);
+    if(g?.junction&&g.slide){
+      const rock=bridgePoint(g,g.slide/4,0),p=galleryWorld(g,rock.d,rock.t);
+      if(observer){
+        const scale=1.15/Math.max(.01,distance(observer,p));
+        p.x+=(observer.x-p.x)*scale;p.z+=(observer.z-p.z)*scale;
+      }
+      impact={...p,y:native(p.x,p.z)-DEPTH+2.6,time,fall:true};
+      return;
+    }
     if(g?.volume){
       const rock=fallAt(g.volume);
       if(rock){
@@ -238,10 +260,10 @@ function unsafe(s:SpeeState,m:TerrainModel,p:Point,r:number,ignore=-1,peer=-1){
     return 'Un autre chantier traverse cet emplacement';
   return '';
 }
-function safeLine(s:SpeeState,m:TerrainModel,g:Gallery,start=0,ignore=-1){
+function safeLine(s:SpeeState,m:TerrainModel,g:Gallery,start=0,ignore=-1,peer=-1){
   for(let d=start;d<=galleryLength(g);d+=.5){
     const p=galleryWorld(g,d,0);
-    const reason=unsafe(s,m,p,GALLERY_WIDTH,ignore);
+    const reason=unsafe(s,m,p,GALLERY_WIDTH,ignore,peer);
     if(reason)return reason;
     if(d>0){
       const a=galleryWorld(g,d-.5,0);
@@ -278,7 +300,24 @@ export function excavateSolar(s:SpeeState,m:TerrainModel,action:Action='dig'):st
   if(current){
     const {g,d,remaining}=current,previous=cuts[g.index];
     if(!('gallery' in previous))return 'Galerie indisponible';
-    if(g.link!==undefined)return 'Galeries reliées · Deux sorties accessibles';
+    if(g.link!==undefined){
+      if(!current.underground)return 'Approche de la section souterraine';
+      if(action==='carve')return 'J en visant une paroi pour ouvrir une issue';
+      const edit=sharedEdit(g,d,current.t,s.yaw,action==='tunnel'?'branch':action==='dig'?'clear':'collapse');
+      if(typeof edit==='string')return edit;
+      if(edit.wing!==undefined){
+        const side=sideRamp(g,edit.wing),reason=safeLine(s,m,side,0,g.index,g.link);
+        if(reason)return reason;
+        const wings=[...g.wings??[],edit.wing];
+        return apply({site:previous.site,gallery:{...previous.gallery,wings}},7,g.index);
+      }
+      const peer=cuts[g.link];
+      if(!peer||!('gallery' in peer))return 'Raccord indisponible';
+      const updated=cuts.slice();
+      updated[g.index]={site:previous.site,gallery:withSlide(previous.gallery,edit.slide)};
+      updated[g.link]={site:peer.site,gallery:withSlide(peer.gallery,edit.slide?4-edit.slide:0)};
+      return commit(updated,edit.slide?4:3,g.index);
+    }
     const gallery={...previous.gallery};
     if(action==='carve'||g.volume){
       if(!current.underground)return 'Approche du front sous la voûte';
@@ -378,7 +417,11 @@ export function solarReading(s:SpeeState,m:TerrainModel):string{
   const current=atPassage(s,m);
   if(current){
     const {g,remaining}=current;
-    if(g.junction)return 'Galeries reliées · Sortie à '+metres(Math.max(0,exitDistance(g,current.d)));
+    if(g.junction){
+      const tip=g.slide?'Gravats à '+metres(Math.abs(slideAt(g)-current.d))+' · N pour déblayer':
+        slideTarget(g,current.d,current.t,s.yaw)?'L pour effondrer le raccord':'J vers une paroi pour percer';
+      return 'Galeries reliées · '+networkCount(g)+' accès · Sortie à '+metres(exitDistance(g,current.d,current.t))+' · '+tip;
+    }
     if(g.volume){
       const fall=fallAt(g.volume),p=fall&&galleryWorld(g,galleryLength(g)+fall.d,fall.t);
       if(p)return 'Gravats à '+metres(distance(p,s.player))+' · N pour déblayer';

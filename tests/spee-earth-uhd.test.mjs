@@ -14,6 +14,7 @@ test('SPEE · OSM architecture, terrain cover and coloured PLY all contribute pi
     resolveDir:fileURLToPath(new URL('../',import.meta.url)),contents:`
       import * as T from 'three';
       import {PlanetCity} from './app/game/spee/PlanetCity.ts';
+      import {footing} from './app/game/spee/planetWalk.ts';
       import {streamedRegions,flightRoof} from './app/game/spee/planetObstacles.ts';
       import {selectScans,SurveyMeshes} from './app/game/spee/planetScans.ts';
       import {tangent} from './app/game/spee/planetGrid.ts';
@@ -48,7 +49,8 @@ test('SPEE · OSM architecture, terrain cover and coloured PLY all contribute pi
           material:['brick','plaster','stone'][i],roofColor:['#a94e31','#41495b','#804534'][i]}));
         streamedRegions.set(id,{id,name:id,buildings,bounds:[lon-.004,lat-.004,lon+.004,lat+.004],
           trees:[point(11,2),point(-11,2)],water:[],
-          roads:[{id:'road',kind:'service',width:5,line:[point(-90,-2),point(90,-2)]}],
+          roads:[{id:'road',kind:'service',width:5,line:[point(-90,-2),point(90,-2)]},
+            {id:'bridge',kind:'footway',width:3.2,bridge:true,line:[point(-55,18),point(0,18),point(55,18)]}],
           parks:['forest','orchard','scrub'].map((cover,i)=>({
             id:i,cover,ring:[rect(0,-50,60,28),rect(-25,13,16,10),rect(22,12,16,9)][i]}))});
         selectScans([new File([Uint8Array.from(bytes)],lat+'_'+lon+'_'+h+'_2.ply')]);
@@ -77,7 +79,10 @@ test('SPEE · OSM architecture, terrain cover and coloured PLY all contribute pi
           layer.root.visible=true;
         }
         renderer.render(scene,camera);
-        const out={deltas,stems:trees.stats.drawn,buildings:city.stats.buildings,faces:scans.stats.collisionFaces,
+        const p=chart.foot(0,18);
+        const y=.5*(chart.project(-55,18).height+chart.project(55,18).height)+5.275;
+        const deck=footing(p,y,.4,true);
+        const out={deltas,deck:deck?.deck,deckError:deck?Math.abs(y-deck.altitude):null,stems:trees.stats.drawn,buildings:city.stats.buildings,faces:scans.stats.collisionFaces,
           gl:gl.getError(),clearance:flightRoof(lat,lon,.5)-h};
         scans.dispose();city.dispose();trees.dispose();selectScans(null);streamedRegions.clear();
         plane.geometry.dispose();plane.material.dispose();renderer.dispose();
@@ -104,6 +109,8 @@ test('SPEE · OSM architecture, terrain cover and coloured PLY all contribute pi
   assert.deepEqual(errors,[]);
   assert.equal(out.gl,0);
   assert.equal(out.faces,1);
+  assert.equal(out.deck,'bridge');
+  assert.ok(out.deckError<.01);
   assert.equal(out.buildings,3);
   assert.ok(out.stems>20&&out.released);
   assert.ok(out.clearance>6&&out.clearance<8);

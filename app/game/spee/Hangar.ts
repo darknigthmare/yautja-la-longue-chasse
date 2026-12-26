@@ -11,8 +11,9 @@ import type { ClanRooms } from './ClanRooms';
 
 // The outboard lanes are reserved for the docking arms. A pilot can enter
 // the central aisle only from the ramp foot, never through a wing or nose.
-export function hangarBlocked(x: number, z: number, spec:FlagshipHullSpec=CLASSIC_HULL) {
-  if (z > 19) return clanBlocked(x, z);
+export function hangarBlocked(x: number, z: number, spec:FlagshipHullSpec=CLASSIC_HULL,
+    hatch?:import('./clanDeck').Hatch,underway=false) {
+  if (z > 19||underway) return clanBlocked(x, z,clanDeck.body,hatch,underway);
   if (Math.abs(x) > 10 || z < -11) return true;
   if (Math.abs(Math.abs(x) - 2.7) < .96 && Math.abs(z - 17.4) < .83) return true;
   const sections=spec.silhouette.sections,side=Math.abs(x);
@@ -316,11 +317,12 @@ export class Hangar {
   }
 
   /** The rooms of the clan, aft of the gate: `rooms` is built once the hunter stands on the deck. */
-  enter(p:{x:number;y?:number;z:number},time:number,camera:T.PerspectiveCamera,tall:number,rooms:()=>ClanRooms,watch?:import('./clanWatch').Watch) {
+  enter(p:{x:number;y?:number;z:number},time:number,camera:T.PerspectiveCamera,tall:number,rooms:()=>ClanRooms,watch?:import('./clanWatch').Watch,
+    life?:import('./shipLife').ShipLife,underway=false,arms?:import('./exoArsenal').Loadout) {
     if(!this.aft){this.aft=rooms();this.root.add(this.aft.root);}
-    const open=gateOpening(p),inside=p.z>clanDeck.gate.z;
+    const open=underway?0:gateOpening(p),inside=p.z>clanDeck.gate.z;
     this.leaves.forEach((leaf,i)=>{leaf.position.x=(i?1:-1)*1.46*open;});
-    this.aft.update(p,time,camera,tall,watch);
+    this.aft.update(p,time,camera,tall,watch,life,underway,arms);
     const far=inside&&!open;
     this.structure.visible=!far;this.carrier?.board(true);if(this.carrier)this.carrier.root.visible=!far;
     this.shadow.visible&&=!far;
@@ -329,7 +331,8 @@ export class Hangar {
     if(far){
       const inWing=Math.abs(p.x)>3 && p.z>55 && p.z<68;
       if(inWing){
-        const x=Math.sign(p.x)*(10.3+6.6*T.MathUtils.smoothstep(Math.abs(p.x),11.2,16));
+        const x=Math.sign(p.x)*(10.3+6.6*T.MathUtils.smoothstep(Math.abs(p.x),11.2,16)+
+          7*T.MathUtils.smoothstep(Math.abs(p.x),17,23)+9*T.MathUtils.smoothstep(Math.abs(p.x),24,33));
         this.lamp.position.set(x+(x>0?1.1:-1.1),3.12,59.9);
         this.pad.position.set(x+(x>0?-1.8:1.8),3.33,63.4);
       }else if(p.z>68){

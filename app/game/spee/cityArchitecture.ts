@@ -1,3 +1,4 @@
+import {ridge} from './planetRoofs.ts';
 import * as T from 'three';
 import type { City, GroundPoint } from './osm';
 
@@ -170,27 +171,6 @@ function envelope(textures=finish(atlas())) {
 type Detail='all'|'shell'|'trim'|'coarse';
 function geometry(city:Pick<City,'id'>,buildings:City['buildings'],mode:Detail,cx=0,cz=0) {
   return finish(geometrySteps(city,buildings,mode,cx,cz));
-}
-
-// A ridge inferred from a cut polygon or a courtyard would close streets
-// and courtyards. Limit pitched roofs to near-rectangular surveyed walls.
-type House=City['buildings'][number];
-function ridge({roofShape,roofHeight,ring,holes,height,minHeight=0}:House){
-  if(!roofShape||roofShape==='flat'||holes.length||ring.length!==4)return;
-  const length=(a:GroundPoint,b:GroundPoint)=>Math.hypot(a.x-b.x,a.z-b.z);
-  for(let i=0;i<4;i++){
-    const a=ring[i],b=ring[(i+1)%4],c=ring[(i+2)%4];
-    const l=length(a,b),w=length(b,c);
-    if(l<1||Math.abs((b.x-a.x)*(c.x-b.x)+(b.z-a.z)*(c.z-b.z))>.09*l*w)return;
-  }
-  const i=length(ring[0],ring[1])>=length(ring[1],ring[2])?0:1;
-  const a=ring[i],b=ring[i+1],c=ring[i+2],d=ring[(i+3)%4];
-  const width=length(a,d),long=length(a,b);
-  const rise=roofHeight??Math.min(width*.28,(height-minHeight)*.26,6);
-  const inset=roofShape==='pyramidal'?.5:roofShape==='hipped'?Math.min(.5,width/(2*long)):0;
-  const at=(t:number)=>({x:((a.x+d.x)*(1-t)+(b.x+c.x)*t)*.5,z:((a.z+d.z)*(1-t)+(b.z+c.z)*t)*.5});
-  const left=at(inset),right=inset===.5?left:at(1-inset);
-  return {a,b,c,d,left,right,rise,gable:inset===0};
 }
 
 export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['buildings'][number]>,mode:Detail,cx=0,cz=0) {

@@ -72,11 +72,21 @@ export function clearContacts(){
 // Find both vertical extrema of a triangle clipped by a cylinder. These
 // are on an edge or on the circle along the slope of the triangle plane.
 // Edge intervals also handle vertical walls, blades and tangent contacts.
-function triangle(p:Float64Array,r:number,low:number,high:number){
+function triangle(p:Float64Array,r:number,low:number,high:number,grade:number){
   const ax=p[0],ay=p[1],az=p[2];
   const bx=p[3]-ax,by=p[4]-ay,bz=p[5]-az;
   const cx=p[6]-ax,cy=p[7]-ay,cz=p[8]-az;
   const det=bx*cz-bz*cx;
+  // A floor is an actual vertical intersection, never the top of a
+  // cylinder clipped by the step limit. PLY windings can be inconsistent.
+  if(grade!==Infinity){
+    if(Math.abs(det)<1e-12)return -Infinity;
+    const u=(az*cx-ax*cz)/det,v=(ax*bz-az*bx)/det;
+    if(u< -1e-8||v< -1e-8||u+v>1+1e-8)return -Infinity;
+    const y=ay+u*by+v*cy;
+    if(y<low||y>high||Math.hypot(by*cz-cy*bz,bx*cy-cx*by)>grade*Math.abs(det))return -Infinity;
+    return y;
+  }
   if(det===0&&bx*cy-by*cx===0&&by*cz-bz*cy===0)return -Infinity;
   let min=Infinity,max=-Infinity;
   for(let a=0;a<9;a+=3){
@@ -110,7 +120,7 @@ function triangle(p:Float64Array,r:number,low:number,high:number){
 }
 
 const vertices=new Float64Array(9);
-function probe(index:Contacts,origin:GeoPoint,r:number,low:number,high:number){
+function probe(index:Contacts,origin:GeoPoint,r:number,low:number,high:number,grade:number){
   const {frame,p,tri,order,bounds,base}=index;
   const at=frame.toENU(geoToECEF(origin));
   if(Math.abs(at.up)>20000||Math.abs(at.east)>513+r||Math.abs(at.north)>513+r)return -Infinity;
@@ -150,17 +160,17 @@ function probe(index:Contacts,origin:GeoPoint,r:number,low:number,high:number){
         vertices[3*v+1]=centre.up+u*x.y+h*y.y+w*z.y;
         vertices[3*v+2]=-centre.north+u*x.z+h*y.z+w*z.z;
       }
-      best=Math.max(best,triangle(vertices,r,low,high));
+      best=Math.max(best,triangle(vertices,r,low,high,grade));
       if(best>=high)return;
     }
   }
   visit(1);
   return best;
 }
-export function scanTop(origin:GeoPoint,radius:number,low=.28,high=Infinity){
+export function scanTop(origin:GeoPoint,radius:number,low=.28,high=Infinity,grade=Infinity){
   let top=-Infinity;
   for(const set of live.values())for(const index of set)
-    top=Math.max(top,probe(index,origin,radius,low,high));
+    top=Math.max(top,probe(index,origin,radius,low,high,grade));
   return top===-Infinity?null:top+origin.altitude;
 }
 export const scansActive=()=>live.size>0;

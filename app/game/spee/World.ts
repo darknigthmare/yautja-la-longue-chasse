@@ -187,7 +187,7 @@ export class World {
     for (let d=.15;s.third && d<4.2;d+=.15) {
       const x=p.x+dx*d,z=p.z+dz*d,y=p.y+1.86+(.21-forward.y)*d;
       const {beam,height}=this.spec.dimensions;
-      if (hangar ? (z>20.04||p.z>19.4?clanBlocked(x,z,.24)||y>clanRoof(x,z)||y<.25:z>(Math.abs(x)>3.5?19.45:20.04)||hangarBlocked(x,Math.min(z,19),this.spec)||z<6.8 && Math.abs(x)<beam/2+.5||y<.25) :
+      if (hangar ? (z>20.04||p.z>19.4?clanBlocked(x,z,.24,s.shipLife,!!s.underway)||y>clanRoof(x,z)||y<.25:z>(Math.abs(x)>3.5?19.45:20.04)||hangarBlocked(x,Math.min(z,19),this.spec)||z<6.8 && Math.abs(x)<beam/2+.5||y<.25) :
         (Math.abs(x-s.ship.x)<beam/2+.5 && Math.abs(z-s.ship.z)<Math.max(7,-this.spec.silhouette.sections[0].z) && y>s.ship.y-.2 && y<s.ship.y+height+.2 ||
           s.insertion==='pod' && Math.hypot(x-s.zone.x,z-s.zone.z)<1.76 && y<s.zone.y+3.9 ||
           this.ground!.blocked(x,z,y-1.6)||y<this.ground!.floor(x,z,p.y)+.2)) break;
@@ -443,11 +443,11 @@ export class World {
     return {cruise:axial,power};
   }
 
-  render(s:SpeeState,atlas:boolean,dt:number,moving:boolean,controls?:Stick) {
+  render(s:SpeeState,atlas:boolean,dt:number,moving:boolean,controls?:Stick,arms?:import('./exoArsenal').Loadout) {
     const info=this.renderer.info;
     info.autoReset=false;
     info.reset();
-    try { this.draw(s,atlas,dt,moving,controls); }
+    try { this.draw(s,atlas,dt,moving,controls,arms); }
     finally { info.autoReset=true; }
   }
 
@@ -473,7 +473,7 @@ export class World {
     return true;
   }
 
-  private draw(s:SpeeState,atlas:boolean,dt:number,moving:boolean,controls?:Stick) {
+  private draw(s:SpeeState,atlas:boolean,dt:number,moving:boolean,controls?:Stick,arms?:import('./exoArsenal').Loadout) {
     if(!this.fit(dt))return;
     const {bench}=this;
     if(this.benchView&&(this.benchView.work.piece.id!==bench?.piece.id||this.benchView.work.step!==bench.step)){this.benchView.dispose();this.benchView=undefined;}
@@ -545,7 +545,7 @@ export class World {
         this.firstPerson=true;
         // Cockpit.update interpole de l'allée à l'œil de cette coque.
       } else this.walk(s,moving,true);
-      if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms(),s.watch);
+      if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms(),s.watch,s.shipLife,!!s.underway,arms);
       if(this.pieces.length||this.shelf){(this.shelf??=new PieceShelf(this.room!.root,wallBays)).update(this.pieces);}
       if(this.takes.length||this.wall){
         this.wall??=new TrophyWall(this.room!.root);
@@ -592,7 +592,7 @@ export class World {
     if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix();}
     // Behind the sealed bulkhead there is no portal to space. Avoid
     // drawing the entire planet, bay craft and sky just to cover them.
-    if(s.phase==='hangar'&&s.player.z>clanDeck.gate.z&&!gateOpening(s.player)){
+    if(s.phase==='hangar'&&s.player.z>clanDeck.gate.z&&(s.underway||!gateOpening(s.player))){
       craft.visible=false;
       this.renderer.render(this.scene,cam);
       return;

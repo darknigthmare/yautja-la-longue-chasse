@@ -3,11 +3,13 @@ import * as T from 'three';
 import { type Orbit, earthAsset } from './Orbit.ts';
 import {Visibility} from './Visibility.ts';
 import {VisibilityPass} from './VisibilityPass.ts';
+import {IndirectStars} from './VisibilityStars.ts';
 import {planetStreets} from './planetStreets.ts';
 import {PlanetCity} from './PlanetCity.ts';
 import {EarthLandmarks} from './EarthLandmarks.ts';
 import {FieldObjects} from './FieldObjects.ts';
 import {fieldKit} from './fieldKit.ts';
+import {occupiedAt} from './planetWalk.ts';
 import {baseRoof,walkSurface} from './fieldHabitat.ts';
 import {advanceGeo} from './planetGeodesy.ts';
 import {PlanetFauna} from './PlanetFauna.ts';
@@ -128,6 +130,7 @@ export class PlanetView {
   private readonly precipitation=new PlanetPrecipitation();
   private clouds:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private stars=catalog();
+  private indirectStars=new IndirectStars();
   private actors:PlanetActors;
   private readonly visibility=new Visibility();
   private readonly pass:VisibilityPass;
@@ -170,7 +173,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds,this.precipitation.mesh);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds,this.precipitation.mesh);
     this.scene.add(this.key,this.ambient,this.fill,this.backdrop,this.actors.root);
     this.scene.fog=this.fog;
     void this.loadCatalog();
@@ -271,7 +274,7 @@ export class PlanetView {
   quality(mode:Quality){this.qualityMode=mode;this.weather.setQuality(mode);}
   get weatherStats(){return this.weather.stats;}
   get visibilityStats(){
-    return {woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
+    return {stars:this.indirectStars.stats,woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
       terrain:this.ground.stats,fauna:this.fauna.stats,stream:planetStreets.metrics,view:this.visibility.stats};
   }
 
@@ -294,18 +297,27 @@ export class PlanetView {
     this.sky(jd);
     u.toEarth.value.setFromMatrix4(here.matrix);
     this.sun.copy(u.sun.value).transformDirection(here.inverse);
-    // Keep saved flight heights tied to the DEM. Only the local walking
-    // surface raises the eye. Restore the chosen view on leaving the shelter.
+    // Raised urban surfaces and PLY have their own physical altitude.
+    // Avoid moving a chase camera through a ceiling, wall or overpass.
     let visual=frame,sheltered=false;
     if(frame.onFoot){
       const kit=fieldKit().snapshot();
-      const deck=walkSurface(kit,frame);
+      const deck=frame.deck?undefined:walkSurface(kit,frame);
       sheltered=!!deck;
       let close=sheltered;
       if(!close&&frame.third&&baseRoof(kit,frame,5)!==null){
         for(let i=1;i<=9&&!close;i++){
           const q=advanceGeo(frame,frame.heading+Math.PI,i*.5);
           close=!!walkSurface(kit,q);
+        }
+      }
+      if(!close&&frame.third){
+        const lift=Math.max(-.94,-4.3*Math.sin(frame.pitch-.075));
+        const back=Math.sqrt(4.3**2-lift*lift)*Math.sign(Math.cos(frame.pitch-.075));
+        for(let i=1;i<=9&&!close;i++){
+          const q=advanceGeo(frame,frame.heading+(back<0?0:Math.PI),Math.abs(back)*i/9);
+          const y=frame.altitude+1.48+lift*i/9;
+          close=occupiedAt(q,y-.25,y+.25,.25);
         }
       }
       if(close)visual={...frame,third:false,altitude:deck?.altitude??frame.altitude};
@@ -380,6 +392,7 @@ export class PlanetView {
       c.updateProjectionMatrix();
     }
     this.visibility.adapt(frame.dt,this.qualityMode);
+    this.indirectStars.update(r,c,this.stars,this.visibility.stats.pressure?6*1048576:26*1048576);
     this.visibility.begin(c,this.pass);
     // The local camera may be stationary while its tangent frame is moving.
     this.pass.begin(c,!split&&lat===this.lastLat&&lon===this.lastLon,this.visibility.detailScale,frame.dt);
@@ -434,6 +447,7 @@ export class PlanetView {
     this.field.dispose();
     this.fauna.dispose();
     this.ground.dispose();
+    this.indirectStars.dispose();
     this.stars.geometry.dispose();
     this.stars.material.dispose();
     this.weather.dispose();

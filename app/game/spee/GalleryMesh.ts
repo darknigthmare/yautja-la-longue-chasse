@@ -2,7 +2,7 @@ import * as T from 'three';
 import {cellCoords,cellKey,levelY,occupied,volumeGrid,PITCH,fallAt,type Volume} from './voxel';
 import {
   GALLERY_LIMIT,GALLERY_WIDTH as W,RAMP,SECTION,DEPTH,
-  bridgePoint,galleryFront,galleryWorld,rampFloor,tunnelRoof,type Gallery,
+  SLIDE_HALF,ribCentre,sideRamp,bridgePoint,galleryFront,galleryWorld,rampFloor,tunnelRoof,type Gallery,
 } from './gallery';
 
 /** Cut a real aperture in the original ground, leaving the roof beyond
@@ -35,7 +35,12 @@ export function galleryOpenings(material:T.Material){
   };
   material.customProgramCacheKey=()=>key+'-gallery-v1';
   material.needsUpdate=true;
-  return (galleries:readonly Gallery[])=>{
+  return (networks:readonly Gallery[])=>{
+    const galleries:Gallery[]=[];
+    for(const g of networks){
+      galleries.push(g);
+      for(const n of g.wings??[])galleries.push(sideRamp(g,n));
+    }
     if(galleries.length>GALLERY_LIMIT)throw new RangeError('Trop de galeries visibles');
     amount.value=galleries.length;
     for(let i=0;i<amount.value;i++){
@@ -136,116 +141,154 @@ function faces(){
 
 /** Two draws per tunnel. Floor, walls, arched ceiling, lintel and end wall
  * use the same heightfield and dimensions as the walkable volume. */
-export function buildGallery(g:Gallery,surface:Surface,kind:GalleryKind='rock'){
-  const stone=faces(),lights=faces(),end=galleryFront(g),root=new T.Group();
-  const point=(d:number,t:number,offset:number)=>{
-    const {x,z}=galleryWorld(g,d,t);
-    return new T.Vector3(x,surface(x,z)+offset,z);
-  };
-  const slices=12;
-  const ring=(d:number)=>{
-    const floor:T.Vector3[]=[],roof:T.Vector3[]=[];
-    for(let j=0;j<=slices;j++){
-      const t=W*(2*j/slices-1);
-      const base=point(d,t,rampFloor(d));
-      floor.push(base);
-      roof.push(base.clone().setY(base.y+tunnelRoof(t)-rampFloor(d)));
-    }
-    return {floor,roof};
-  };
-  const stoneColor=0x8c7970,wallColor=0x756057;
-  let previous=ring(0);
-  for(let d=0;d<end;d+=.5){
-    const next=Math.min(end,d+.5),row=ring(next),open=d<RAMP;
-    const shade=open?1-.36*d/RAMP:.63;
-    for(let j=0;j<slices;j++){
-      const variation=.97+.081*Math.sin(d*37+j*4.18);
-      stone.quad(previous.floor[j],previous.floor[j+1],row.floor[j+1],row.floor[j],stoneColor,shade*variation);
-      if(!open)stone.quad(previous.roof[j],row.roof[j],row.roof[j+1],previous.roof[j+1],
-        wallColor,(.38+.11*Math.cos(d*4+j*.7))*variation);
-      // The portal face closes the solid layer between surface and arch.
-      if(next===RAMP){
-        const t=W*(2*j/slices-1),u=W*(2*(j+1)/slices-1);
-        stone.quad(row.roof[j],row.roof[j+1],point(RAMP,u,.09),point(RAMP,t,.09),wallColor,variation);
-      }
-      if(next===end&&!g.volume&&!g.junction)stone.quad(row.floor[j],row.floor[j+1],row.roof[j+1],row.roof[j],
-        g.blocked?0xa66946:0x5c4942,.52+.1*Math.sin(j*23));
-    }
-    for(const side of [-1,1]){
-      const index=side===1?slices:0;
-      const lo=previous.floor[index],hi=row.floor[index];
-      const left=open?point(d,side*W,.09):previous.roof[index];
-      const right=open?point(next,side*W,.09):row.roof[index];
-      const layers=6;
-      for(let k=0;k<layers;k++){
-        const a=k/layers,b=(k+1)/layers;
-        const tint=(k===2?0xa77455:k===4?0x756358:wallColor);
-        const lum=shade*(.73+.26*a+.09*Math.sin(k*17+side*d*34));
-        stone.quad(lo.clone().lerp(left,a),hi.clone().lerp(right,a),
-          hi.clone().lerp(right,b),lo.clone().lerp(left,b),tint,lum);
-      }
-      // Directional chevrons point back to daylight.
-      if(d>1&&d%2===0&&d+.48<end){
-        const t=side*(W-.15),h=rampFloor(d);
-        lights.triangle(point(d,t,h+.065),point(d+.39,t-.29*side,rampFloor(d+.39)+.065),
-          point(d+.39,t,rampFloor(d+.39)+.065),0x6ae8ee,.98);
-      }
-    }
-    previous=row;
-  }
-
-  for(let d=RAMP;d<end-.25;d+=SECTION){
-    const rib=(along:number,t:number)=>point(along,t,tunnelRoof(t)-.06);
-    for(let i=0;i<slices;i++){
-      const t=W*(2*i/slices-1),u=W*(2*(i+1)/slices-1);
-      lights.quad(rib(d,t),rib(d,u),rib(d+.105,u),rib(d+.105,t),0xffbd66);
-    }
-    for(const side of [-1,1]){
-      const t=side*(W-.04),h=tunnelRoof(t);
-      lights.quad(point(d,t,-DEPTH),point(d,t,h),point(d+.105,t,h),point(d+.105,t,-DEPTH),0xffbd66);
-    }
-  }
-  if(g.blocked){
-    // Interlocking angular fragments backed by a closed collision face.
-    for(let j=0;j<4;j++)for(let i=0;i<6;i++){
-      const t=(i-2.5)*.75+.11*Math.sin(i+j);
-      const h=-DEPTH+.35+j*(tunnelRoof(t)+DEPTH-.72)/3;
-      const apex=point(end-.13-.20*(1+Math.sin(j*27+i*13))*.5,t,h);
-      const edge=[point(end+.01,t-.52,h-.44),point(end+.01,t+.52,h-.44),
-        point(end+.01,t+.52,h+.44),point(end+.01,t-.52,h+.44)];
-      for(let k=0;k<4;k++)stone.triangle(apex,edge[k],edge[(k+1)%4],0xba7650,.7+.18*Math.sin(i*12+j+k));
-    }
-  }
-  if(g.junction?.draw){
-    const steps=Math.ceil(g.junction.length*2);
-    const at=(u:number,t:number,h:number)=>{
-      const p=bridgePoint(g,u,t);
-      return point(p.d,p.t,h);
+export function buildGallery(main:Gallery,surface:Surface,kind:GalleryKind='rock'){
+  const stone=faces(),lights=faces(),root=new T.Group();
+  // Branches share materials and vertex streams with the main bore.
+  function emit(g:Gallery,lateral=false){
+    const end=galleryFront(g);
+    const point=(d:number,t:number,offset:number)=>{
+      const {x,z}=galleryWorld(g,d,t);
+      return new T.Vector3(x,surface(x,z)+offset,z);
     };
-    for(let i=0;i<steps;i++){
-      const a=i/steps,b=(i+1)/steps;
+    const slices=12;
+    const ring=(d:number)=>{
+      const floor:T.Vector3[]=[],roof:T.Vector3[]=[];
+      for(let j=0;j<=slices;j++){
+        const t=W*(2*j/slices-1);
+        const base=point(d,t,rampFloor(d));
+        floor.push(base);
+        const height=lateral?Math.min(tunnelRoof(t),tunnelRoof(W)+(end-d)*.75):tunnelRoof(t);
+        roof.push(base.clone().setY(base.y+height-rampFloor(d)));
+      }
+      return {floor,roof};
+    };
+    const stoneColor=0x8c7970,wallColor=0x756057;
+    let previous=ring(0),d=0;
+    const stops=Array.from({length:Math.ceil(end*2)},(_,i)=>Math.min(end,(i+1)/2));
+    if(g.wings){
+      const cuts=new Set(g.wings.map(ribCentre));
+      for(const c of cuts)stops.push(c-W,c+W);
+      stops.sort((a,b)=>a-b);
+    }
+    for(const next of stops){
+      const row=ring(next),open=d<RAMP;
+      const shade=open?1-.36*d/RAMP:.63;
       for(let j=0;j<slices;j++){
-        const t=W*(2*j/slices-1),v=W*(2*(j+1)/slices-1);
-        stone.quad(at(a,t,-DEPTH),at(a,v,-DEPTH),at(b,v,-DEPTH),at(b,t,-DEPTH),stoneColor,.68);
-        const roof=tunnelRoof(t),high=tunnelRoof(v);
-        stone.quad(at(a,t,roof),at(b,t,roof),at(b,v,high),at(a,v,high),wallColor,.51);
-        if(i%8===0)lights.quad(at(a,t,roof-.05),at(a,v,high-.05),
-          at(a+.2/steps,v,high-.05),at(a+.2/steps,t,roof-.05),0x6ae8ee);
+        const variation=.97+.081*Math.sin(d*37+j*4.18);
+        stone.quad(previous.floor[j],previous.floor[j+1],row.floor[j+1],row.floor[j],stoneColor,shade*variation);
+        if(!open)stone.quad(previous.roof[j],row.roof[j],row.roof[j+1],previous.roof[j+1],
+          wallColor,(.38+.11*Math.cos(d*4+j*.7))*variation);
+        // The portal face closes the solid layer between surface and arch.
+        if(next===RAMP){
+          const t=W*(2*j/slices-1),u=W*(2*(j+1)/slices-1);
+          stone.quad(row.roof[j],row.roof[j+1],point(RAMP,u,.09),point(RAMP,t,.09),wallColor,variation);
+        }
+        if(next===end&&!lateral&&!g.volume&&!g.junction)stone.quad(row.floor[j],row.floor[j+1],row.roof[j+1],row.roof[j],
+          g.blocked?0xa66946:0x5c4942,.52+.1*Math.sin(j*23));
       }
       for(const side of [-1,1]){
-        const t=side*W,h=tunnelRoof(t);
-        stone.quad(at(a,t,-DEPTH),at(b,t,-DEPTH),at(b,t,h),at(a,t,h),wallColor,.62);
-        if(i%4===0){
-          const u=a<.5?a:b,v=a<.5?b:a;
-          lights.triangle(at(u,t*.90,-DEPTH+.06),at(v,t*.74,-DEPTH+.06),at(v,t*.90,-DEPTH+.06),0x6ae8ee,.98);
+        if(g.wings?.some(n=>n*side>0&&Math.abs((d+next)*.5-ribCentre(n))<W))continue;
+        const index=side===1?slices:0;
+        const lo=previous.floor[index],hi=row.floor[index];
+        const left=open?point(d,side*W,.09):previous.roof[index];
+        const right=open?point(next,side*W,.09):row.roof[index];
+        const layers=6;
+        for(let k=0;k<layers;k++){
+          const a=k/layers,b=(k+1)/layers;
+          const tint=(k===2?0xa77455:k===4?0x756358:wallColor);
+          const lum=shade*(.73+.26*a+.09*Math.sin(k*17+side*d*34));
+          stone.quad(lo.clone().lerp(left,a),hi.clone().lerp(right,a),
+            hi.clone().lerp(right,b),lo.clone().lerp(left,b),tint,lum);
+        }
+        // Directional chevrons point back to daylight.
+        if(d>1&&d%2===0&&d+.48<end){
+          const t=side*(W-.15),h=rampFloor(d);
+          lights.triangle(point(d,t,h+.065),point(d+.39,t-.29*side,rampFloor(d+.39)+.065),
+            point(d+.39,t,rampFloor(d+.39)+.065),0x6ae8ee,.98);
+        }
+      }
+      previous=row;d=next;
+    }
+
+    for(let d=RAMP;d<end-.25;d+=SECTION){
+      const rib=(along:number,t:number)=>point(along,t,tunnelRoof(t)-.06);
+      for(let i=0;i<slices;i++){
+        const t=W*(2*i/slices-1),u=W*(2*(i+1)/slices-1);
+        lights.quad(rib(d,t),rib(d,u),rib(d+.105,u),rib(d+.105,t),0xffbd66);
+      }
+      for(const side of [-1,1]){
+        const t=side*(W-.04),h=tunnelRoof(t);
+        lights.quad(point(d,t,-DEPTH),point(d,t,h),point(d+.105,t,h),point(d+.105,t,-DEPTH),0xffbd66);
+      }
+    }
+    if(g.blocked){
+      // Interlocking angular fragments backed by a closed collision face.
+      for(let j=0;j<4;j++)for(let i=0;i<6;i++){
+        const t=(i-2.5)*.75+.11*Math.sin(i+j);
+        const h=-DEPTH+.35+j*(tunnelRoof(t)+DEPTH-.72)/3;
+        const apex=point(end-.13-.20*(1+Math.sin(j*27+i*13))*.5,t,h);
+        const edge=[point(end+.01,t-.52,h-.44),point(end+.01,t+.52,h-.44),
+          point(end+.01,t+.52,h+.44),point(end+.01,t-.52,h+.44)];
+        for(let k=0;k<4;k++)stone.triangle(apex,edge[k],edge[(k+1)%4],0xba7650,.7+.18*Math.sin(i*12+j+k));
+      }
+    }
+    if(g.junction?.draw){
+      const steps=Math.ceil(g.junction.length*2);
+      const at=(u:number,t:number,h:number)=>{
+        const p=bridgePoint(g,u,t);
+        return point(p.d,p.t,h);
+      };
+      if(g.slide){
+        const centre=g.slide/4;
+        for(const face of [-1,1]){
+          const u=centre+face*SLIDE_HALF/g.junction.length;
+          const rock=(t:number,height:number,depth=0)=>at(u+face*depth/g.junction!.length,t,height);
+          for(let i=0;i<slices;i++){
+            const a=W*(2*i/slices-1),b=W*(2*(i+1)/slices-1);
+            stone.quad(rock(a,-DEPTH),rock(b,-DEPTH),rock(b,tunnelRoof(b)),rock(a,tunnelRoof(a)),0x61362a,.6);
+            for(let k=0;k<4;k++){
+              const t=(a+b)/2,h=-DEPTH+(k+.5)*(tunnelRoof(t)+DEPTH)/4;
+              const tip=rock(t,h,.1+.17*(1+Math.sin(k*17+face*6+i*23))*.5);
+              const base=[rock(a,h-.46),rock(b,h-.46),rock(b,h+.46),rock(a,h+.46)];
+              for(let j=0;j<4;j++)stone.triangle(base[j],base[(j+1)%4],tip,0xc57846,.53+.14*j);
+            }
+          }
+          for(const sign of [-1,1])lights.quad(rock(-.62,-DEPTH+1.5+sign*.58,.32),rock(.62,-DEPTH+1.5-sign*.58,.32),
+            rock(.62,-DEPTH+1.59-sign*.58,.32),rock(-.62,-DEPTH+1.59+sign*.58,.32),0xff6327);
+        }
+      }
+      for(let i=0;i<steps;i++){
+        const a=i/steps,b=(i+1)/steps;
+        for(let j=0;j<slices;j++){
+          const t=W*(2*j/slices-1),v=W*(2*(j+1)/slices-1);
+          stone.quad(at(a,t,-DEPTH),at(a,v,-DEPTH),at(b,v,-DEPTH),at(b,t,-DEPTH),stoneColor,.68);
+          const roof=tunnelRoof(t),high=tunnelRoof(v);
+          stone.quad(at(a,t,roof),at(b,t,roof),at(b,v,high),at(a,v,high),wallColor,.51);
+          if(i%8===0)lights.quad(at(a,t,roof-.05),at(a,v,high-.05),
+            at(a+.2/steps,v,high-.05),at(a+.2/steps,t,roof-.05),0x6ae8ee);
+        }
+        for(const side of [-1,1]){
+          const t=side*W,h=tunnelRoof(t);
+          stone.quad(at(a,t,-DEPTH),at(b,t,-DEPTH),at(b,t,h),at(a,t,h),wallColor,.62);
+          if(i%4===0){
+            const u=a<.5?a:b,v=a<.5?b:a;
+            lights.triangle(at(u,t*.90,-DEPTH+.06),at(v,t*.74,-DEPTH+.06),at(v,t*.90,-DEPTH+.06),0x6ae8ee,.98);
+          }
         }
       }
     }
+    if(g.volume)buildVolume(g.volume,end,point,stone,lights);
+    for(const n of g.wings??[]){
+      const c=ribCentre(n),s=Math.sign(n);
+      const arrow=(x:number,t:number)=>point(c+x,s*t,-DEPTH+.06);
+      lights.triangle(arrow(0,W-.12),arrow(-.45,W-.85),arrow(.45,W-.85),0x6ae8ee,.98);
+      emit(sideRamp(g,n),true);
+    }
   }
-  if(g.volume)buildVolume(g.volume,end,point,stone,lights);
-  root.name=g.blocked?'galerie-obstruee':'galerie';
+  emit(main);
+  root.name=main.blocked?'galerie-obstruee':'galerie';
   const mesh=stone.draw(false);
-  strata(mesh,g,surface,kind);
+  strata(mesh,main,surface,kind);
   root.add(mesh,lights.draw(true));
   return root;
 }

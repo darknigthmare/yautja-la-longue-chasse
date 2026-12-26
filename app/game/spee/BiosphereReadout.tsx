@@ -26,6 +26,8 @@ export function BiosphereReadout({log}:{log:SpaceLog}){
         <dt>Matière organique</dt><dd>{a.litter} %</dd>
         <dt>Stress maximal du sol</dt><dd>{a.stress} %</dd>
         <dt>Forages de surface</dt><dd>{a.drills}</dd>
+        {a.pioneers>0&&<><dt>Pâturages pionniers</dt><dd>{a.pioneers}</dd></>}
+        {a.regrowing>0&&<><dt>Pâturages en reprise</dt><dd>{a.regrowing}</dd></>}
         <dt>Naissances</dt><dd>{a.births}</dd>
         <dt>Prises des prédateurs</dt><dd>{a.kills}</dd>
         <dt>Autres décès</dt><dd>{a.losses}</dd>

@@ -1,3 +1,4 @@
+import {crewCanFly,tickLife,validLife,type ShipLife} from './shipLife';
 import {validWatch,type Watch} from './clanWatch';
 import {openExchange,settle} from './portMarket';
 import {stepStation} from './stationInterior';
@@ -56,6 +57,8 @@ export const SOCKET=WINCH_SOCKET;
 export const ORBIT_HEIGHT=408000;
 export interface SpeeState {
   watch?:Watch;
+  shipLife?:ShipLife;
+  underway?:'first'|'third';
   solarCuts?:SolarCut[];
   sortie?:import('./planetFlight').PlanetFlight;
   space?:SpaceLog;
@@ -169,10 +172,12 @@ export function isSpeeState(value:unknown):value is SpeeState {
     (s.cloak||s.thermal)&&(!s.charge||s.phase!=='foot')||
     !Array.isArray(s.reports)||s.reports.length>512||new Set(s.reports).size!==s.reports.length||
     !s.reports.every(validReport)||s.watch!==undefined&&!validWatch(s.watch,s.time)) return false;
+  if(s.shipLife!==undefined&&!validLife(s))return false;
+  if(s.underway!==undefined&&(s.underway!=='first'&&s.underway!=='third'||s.phase!=='hangar'||!crewCanFly(s.space)))return false;
   const id=destination(s);
   if(s.space!==undefined){
     const log=s.space;
-    if(!validSpace(log)||s.phase!=='space'&&(log.voyage||log.survey))return false;
+    if(!validSpace(log)||s.phase!=='space'&&!s.underway&&(log.voyage||log.survey))return false;
     if(log.berth&&(typeof log.berth==='object'?s.phase!=='docking':s.phase!=='space'))return false;
     if(remoteFlight(s)){
       const h=log.skiff!;
@@ -224,7 +229,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
     if(s.visited||s.ship.x!==0||Math.abs(s.ship.z-pose.z)>.0001||Math.abs(s.ship.y-pose.y)>.0001||
       s.elapsed+.0001<s.progress*LAUNCH_SECONDS||s.player.z<.64||Math.hypot(s.player.x,s.player.z-.7)>1.1)return false;
   }
-  if(s.phase==='hangar'&&(hangarBlocked(s.player.x,s.player.z,expeditionHull(s))||Math.abs(hangarFloor(s.player.x,s.player.z)-s.player.y)>.01)) return false;
+  if(s.phase==='hangar'&&(hangarBlocked(s.player.x,s.player.z,expeditionHull(s),s.shipLife,!!s.underway)||Math.abs(hangarFloor(s.player.x,s.player.z)-s.player.y)>.01)) return false;
   if (['release','fall'].includes(s.phase)&&s.insertion==='ship'||s.phase==='opening'&&s.insertion!=='pod'||
     ['flight','landing','landed'].includes(s.phase)&&s.insertion!=='ship'||
     ['foot','disembark','board','landed','recall','winch','opening'].includes(s.phase)&&!s.visited) return false;
@@ -317,7 +322,8 @@ export function rescueBlock(s:SpeeState,m?:TerrainModel) {
 }
 export function message(s:SpeeState,m?:TerrainModel) {
   switch(s.phase) {
-    case 'hangar': if(clanPlace(s.player))return atClanTable(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Choisir une destination'):atWarDoor(s.player)?'Rejoindre le parti de guerre':atReserveDoor(s.player)?'Conseil de la réserve':atArenaDoor(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Descendre à la Fosse'):clanPlace(s.player)!;
+    case 'hangar': if(s.underway)return atClanTable(s.player)?'Reprendre le pilotage':clanPlace(s.player)??'Passerelle';
+      if(clanPlace(s.player))return atClanTable(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Choisir une destination'):atWarDoor(s.player)?'Rejoindre le parti de guerre':atReserveDoor(s.player)?'Conseil de la réserve':atArenaDoor(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Descendre à la Fosse'):clanPlace(s.player)!;
       return s.visited ? (distance(s.player,point(17))<2.1?'Déposer le rapport':'Rejoins la borne au fond du hangar')
       : distance(s.player,point(.7))<1.1?'Prendre les commandes':s.player.z<6&&Math.abs(s.player.x)<.84?'Avance jusqu’au siège':'Rejoins le vaisseau par la rampe';
     case 'space':return !s.space?.skiff?'Rejoindre le hangar':s.space.body?'Descendre vers '+BODY[s.space.body].name:'Descendre vers la Terre';
@@ -366,7 +372,8 @@ function enter(s:SpeeState,phase:Phase) {
 }
 export function canInteract(s:SpeeState,m?:TerrainModel) {
   switch(s.phase) {
-    case 'hangar':if(clanPlace(s.player))return atWarDoor(s.player)||atReserveDoor(s.player)||!s.visited&&(atClanTable(s.player)||atArenaDoor(s.player));
+    case 'hangar':if(s.underway)return atClanTable(s.player);
+      if(clanPlace(s.player))return atWarDoor(s.player)||atReserveDoor(s.player)||!s.visited&&(atClanTable(s.player)||atArenaDoor(s.player));
       return s.visited?distance(s.player,point(17))<2.1:distance(s.player,point(.7))<1.1;
     case 'release':return !!m&&!winchBlock(m,s.zone,s.insertion,'release');
     case 'flight':return !!m&&!m.landing(s.ship.x,s.ship.z);
@@ -400,7 +407,23 @@ function descend(s:SpeeState,m?:TerrainModel) {
   enter(s,'descent');
 }
 
+/** The same vessel keeps moving while the player is away from the helm.
+ * Launch and the hangar gate stay interlocked until the helm is occupied. */
+export function leaveHelm(s:SpeeState){
+  if(s.phase!=='space'||s.underway||!crewCanFly(s.space))return false;
+  s.underway=s.third?'third':'first';
+  s.player={x:-29.4,y:0,z:43};s.ship=point();s.third=true;
+  s.yaw=Math.PI/2;s.pitch=-.1;
+  enter(s,'hangar');
+  return true;
+}
+export function takeHelm(s:SpeeState){
+  if(!s.underway||s.phase!=='hangar'||!atClanTable(s.player)||!crewCanFly(s.space))return false;
+  s.third=s.underway==='third';delete s.underway;
+  enter(s,'space');return true;
+}
 export function pilotSpace(s:SpeeState,mode:'carrier'|'free',at:{lat:number;lon:number}){
+  if(s.underway||s.shipLife&&s.shipLife.pressure!==1||s.shipLife?.cycle)return false;
   if(s.visited||s.location!=='earth'||destination(s)!=='earth'||!['hangar','cockpit','orbit'].includes(s.phase)||
     (mode==='carrier'&&s.phase==='orbit'))return false;
   const log=s.space??newSpace(at);
@@ -592,6 +615,7 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
   if(action!=='interact'||!canInteract(s,m)) return;
   switch(p) {
     case 'hangar':
+      if(s.underway){takeHelm(s);return;}
       if(s.visited) {
         const w=s.wildlife;
         if(w) s.herd=rememberHerd(w);
@@ -664,7 +688,7 @@ function walk(s:SpeeState,c:Controls,dt:number,m?:TerrainModel) {
   const span=(c.sprint&&s.supply?7.2:4.2)*dt/Math.max(1,Math.hypot(c.right,c.forward));
   const move=(x:number,z:number)=>{
     if (hangar) {
-      if (hangarBlocked(x,z,expeditionHull(s))) return;
+      if (hangarBlocked(x,z,expeditionHull(s),s.shipLife,!!s.underway)) return;
       p.y=hangarFloor(x,z);
     } else if (m) {
       if(m.excavation&&!m.excavation.canMove(p,x,z))return;
@@ -922,6 +946,11 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
   // stepExo owns this clock during an approach, on the ground and on ascent.
   if(s.space?.biosphere&&!s.space.exo)stepBiosphere(s.space,dt);
   s.time+=dt;s.elapsed+=dt;
+  tickLife(s,dt);
+  if(s.phase==='hangar'&&s.underway&&s.space){
+    // No controls from the walking avatar are sent to the vessel.
+    navigate(s.space,neutral(),dt,missionJD(s));
+  }
   if(s.phase==='space'&&s.space){
     const log=s.space;
     if(log.exo){

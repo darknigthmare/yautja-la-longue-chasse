@@ -438,8 +438,9 @@ export class ClanRooms {
     who.position.set(H.x + r * sin(a) + side * cos(a), .97 * who.scale.y, H.z + r * cos(a) - side * sin(a)); who.rotation.y = a + (side < 0 ? .25 : -.2) + .3 * chance(this.asked);
     hold(who, 1, true); this.people.add(who);
   }
-  update(p: {x: number; z: number}, time: number, camera: T.PerspectiveCamera, tall: number, w?: Watch) {
-    const inside = p.z > gate.z, open = gateOpening(p);
+  update(p: {x: number; z: number}, time: number, camera: T.PerspectiveCamera, tall: number, w?: Watch,
+    life?:import('./shipLife').ShipLife,underway=false,arms?:import('./exoArsenal').Loadout) {
+    const inside = p.z > gate.z, open = underway?0:gateOpening(p);
     this.root.visible = inside || open > 0; if (!this.root.visible) return;
     this.clock.value = time % 4096;
     this.bridge.root.visible = p.x < 3 && p.z > 30 && p.z < 56 && inside;
@@ -451,7 +452,7 @@ export class ClanRooms {
     this.bridge.temple.rotation.y = time * .12; this.bridge.sign.rotation.y = camera.rotation.y - PI / 2;
     this.bridge.holo.position.y = 1.4 + .02 * sin(time * 1.3);
     if (inside && p.z>40) this.muster();
-    this.workshop.update(p,time,w);
+    this.workshop.update(p,time,w,life,arms);
     this.slim.update(camera, tall, [this.people,this.workshop.actors]);
   }
   dispose() {

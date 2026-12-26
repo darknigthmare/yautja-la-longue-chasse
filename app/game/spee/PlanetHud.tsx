@@ -9,6 +9,7 @@ import {surfaceBiome,surfacePoint} from './planetSurface';
 import {PlanetRecords,PlanetStreetPanel} from './PlanetRecords';
 import {PlanetDemPanel} from './PlanetDemPanel';
 import {planetStreets} from './planetStreets';
+import {deckName} from './planetWalk';
 import {cityDistrict} from './planetObstacles';
 import {biomeLabels} from './planetJournal';
 import {speciesNames} from './planetEcology';
@@ -66,7 +67,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const water=surface.wet?(surface.inland??'ocean'):'land';
   const label=surface.wet&&surface.inland?(surface.name||'Cours d’eau'):district??biomeLabels[biome];
   const level=surface.referenceLevel??surface.height;
-  const probe=dem.loading?'Lecture du relief…':
+  const probe=info.deck?deckName[info.deck]+' · '+format(s.altitude-surface.height)+' au-dessus du relief':dem.loading?'Lecture du relief…':
     info.roofClearance!==null&&s.agl<500?'Toit à '+format(info.roofClearance):
     water==='lake'?(surface.reservoir?'Réservoir':'Lac')+(surface.estimated?' ≈ ':' · ')+format(level):
     water==='river'?'Largeur estimée · '+format(surface.width??0):
@@ -98,7 +99,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <p>{coordinates(s)} · {utc(s.jd).replace('T',' ')} UTC</p>
       <p>{warning?'Enregistrement indisponible. Le vol reste en mémoire pour cette session.':'Position, appareil et commandes enregistrés dans ce navigateur.'} Le vol libre possède une sauvegarde indépendante de tes missions.</p>
       <p>Pour une mission classique avec passage au hangar, survole une terre et sélectionne « Préparer une mission ici ». La carte reprend ces coordonnées. Le hangar et les procédures du vaisseau, de la capsule et du harnais restent accessibles depuis la mission.</p>
-      <p>ZQSD ou WASD pour te déplacer. Glisse ou utilise les flèches pour regarder. Espace et C changent l’altitude. Maj accélère. I fige la scène pour la photographier. P ouvre le plan de vol. F règle le temps. N descend, H remonte et X freine. À pied, R ramène à la coque. H appelle la navette pour une extraction au treuil. H ou X annule avec dépose de sécurité.</p>
+      <p>ZQSD ou WASD pour te déplacer. Glisse ou utilise les flèches pour regarder. Espace et C changent l’altitude. Maj accélère. I fige la scène pour la photographier. P ouvre le plan de vol. F règle le temps. N descend, H remonte et X freine. À pied, R ramène à la coque. H appelle la navette pour une extraction au treuil. H ou X annule avec dépose de sécurité. À pied, suis la rampe pour accéder à un pont ou à une toiture. Le treuil demande un appui stable et une colonne dégagée.</p>
       <details>
         <summary>Données de la Terre</summary>
         <p>WGS84 · {RELIEF_SOURCE} · littoral Natural Earth · classes de couleur dérivées de Blue Marble, NASA Earth Observatory, mai 2004. Relief local de détail simulé. Les fonds marins restent sous la surface. Les valeurs sous le niveau marin à terre sont relevées pour le jeu.</p>
@@ -114,7 +115,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   if(chart)return <PlanetChart here={s} hull={expeditionHull(f.s)} onGo={p=>game.planetTarget(p)} onClose={()=>game.planetAction('chart')}/>;
   const status=s.onFoot?'À pied':s.landing?'Atterrissage':s.assist==='ascend'?'Ascension':s.assist==='descend'?'Descente':s.braking?'Freinage':s.auto?'Guidage':s.agl>=100000?'Vol spatial':s.agl>=11000?'Haute atmosphère':'Vol libre';
   return <section className={css.hud} data-planet-water={water} data-operation={op.phase} data-recall={recall.phase}
-    data-street-tiles={streets.loaded} data-dem-source={terrain?.source} data-records={planet.recordCount} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-manual={s.manual} data-flight-altitude={s.altitude} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
+    data-street-tiles={streets.loaded} data-planet-deck={info.deck} data-dem-source={terrain?.source} data-records={planet.recordCount} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-manual={s.manual} data-flight-altitude={s.altitude} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
     {op.heat>.01&&<div className={css.reentry} style={{opacity:op.heat}}/>}
     <header className={css.head}>
       <div><b>SPEE</b><span>TERRE ENTIÈRE</span></div>

@@ -99,33 +99,64 @@ function basin(matrix:T.Matrix4) {
   return geo;
 }
 
+// Count typed arrays exactly. The estimate for a prefetched surface point
+// also reserves space for the map entry and optional river fields.
+const sampleBytes=256,MiB=1048576;
+function groundScale(agl:number,speed:number,detail:number){
+  const bias=1+(detail-1)*T.MathUtils.smoothstep(agl,35,135);
+  return bias*Math.max(.5,agl/110,Math.min(agl/30,Math.abs(speed)*.016));
+}
+
 export class PlanetGround {
   readonly root=new T.Group();
   readonly stats={resident:0,active:0,tiles:0,drawn:0,triangles:0,submitted:0,
-    reused:0,sampled:0,compacted:0,prefetched:0,evicted:0,budget:192,budgetMs:.75};
+    reused:0,sampled:0,compacted:0,prefetched:0,evicted:0,budget:192,budgetMs:.75,
+    cpuBytes:0,gpuBytes:0,cpuLimit:0,gpuLimit:0,warm:0,landing:0,lead:0,peakCPU:0,peakGPU:0};
   private lastUsed=new Map<number,number>();
   private first=0;
   private clock=0;
   private chart?:Chart;
   get coverStats(){return this.cover.stats;}
 
-  private retire(){
+  private account(){
+    const s=this.stats;
+    s.resident=this.rings.size;
+    s.cpuBytes=s.gpuBytes=s.warm=0;
+    for(const ring of this.rings.values()){
+      s.cpuBytes+=ring.cpuBytes;s.gpuBytes+=ring.gpuBytes;s.warm+=ring.warmCount;
+    }
+    s.cpuBytes+=s.warm*sampleBytes;
+    s.peakCPU=Math.max(s.peakCPU,s.cpuBytes);s.peakGPU=Math.max(s.peakGPU,s.gpuBytes);
+  }
+  private retire(landing?:number){
+    const sample=this.rings.values().next().value;
+    const s=this.stats;
+    const limit=sample?Math.min(s.active+2,Math.floor(s.cpuLimit/sample.cpuBytes),
+      Math.floor(s.gpuLimit/sample.gpuBytes)):0;
     if(this.rings.size>this.stats.active){
       // Keep at most two idle buffers. Prefer the landing ring during a
       // brief altitude excursion, then the most recently active levels.
       const idle=[...this.lastUsed].filter(([,last])=>last!==this.clock)
-        .sort(([a,t],[b,u])=>Number(b===-1)-Number(a===-1)||u-t||a-b);
+        .sort(([a,t],[b,u])=>Number(b===landing)-Number(a===landing)||Number(b===-1)-Number(a===-1)||u-t||a-b);
       let retained=0;
       for(const [index,last] of idle){
-        if(this.clock-last<45&&retained++<2)continue;
         const ring=this.rings.get(index)!;
+        if(index!==landing)ring.cancelForecast();
+        if(this.clock-last<45&&retained++<limit-s.active)continue;
         ring.geometry.dispose();
         ring.mesh.removeFromParent();
         this.rings.delete(index);this.lastUsed.delete(index);
         this.stats.evicted++;
       }
     }
-    this.stats.resident=this.rings.size;
+    // Never evict an active ring. A reduced allowance cancels speculation first.
+    let available=s.cpuLimit;
+    for(const ring of this.rings.values())available-=ring.cpuBytes;
+    for(const ring of this.rings.values()){
+      const bytes=sampleBytes*ring.warmCount;
+      if(bytes>available)ring.cancelForecast();else available-=bytes;
+    }
+    this.account();
   }
 
   private rings=new Map<number,GroundRing>();
@@ -184,6 +215,12 @@ export class PlanetGround {
     const stats=this.stats;
     stats.active=stats.tiles=stats.drawn=stats.triangles=stats.submitted=0;
     stats.prefetched=stats.reused=stats.sampled=stats.compacted=0;
+    const priority=Math.max(visibility?.stats.pressure??0,
+      ((globalThis.navigator as Navigator & {deviceMemory?:number})?.deviceMemory??8)<=4?1:0);
+    stats.budget=192-priority*64;stats.budgetMs=.75-priority*.25;
+    stats.cpuLimit=(4.5-priority*.5)*MiB;
+    stats.gpuLimit=(3.5-priority*.35)*MiB;
+    stats.landing=stats.lead=0;
     const agl=Math.max(0,frame.agl);
     if(agl>=105)this.clearQuay();
     this.root.visible=agl<110000;
@@ -211,8 +248,8 @@ export class PlanetGround {
     if(agl<105)this.docks(frame,here,chart);
     // Never trade away the near terrain during touchdown or a walk.
     // The existing morph and the ring promotion use the same scale.
-    const bias=1+((visibility?.detailScale??1)-1)*T.MathUtils.smoothstep(agl,35,135);
-    const scale=bias*Math.max(.5,agl/110,Math.min(agl/30,Math.abs(frame.speed)*.016));
+    const detail=visibility?.detailScale??1;
+    const scale=groundScale(agl,frame.speed,detail);
     const fade=T.MathUtils.clamp(agl*6.5,65000,655000);
     const level=Math.floor(Math.log2(scale)),last=Math.ceil(Math.log2(1.42*fade/17));
     // During ascent retain the finest ring for another 12% after all its
@@ -250,18 +287,64 @@ export class PlanetGround {
       stats.reused+=counters.reused;stats.sampled+=counters.sampled;
       stats.compacted+=counters.compacted;
     }
-    this.retire();
-    if(visibility&&frame.speed>.1){
-      // Warm only likely future strips. The complete 360° rings and all
-      // mandatory collision samples are independent of this time slice.
-      const course=frame.course??frame.heading;
-      const vx=frame.speed*Math.sin(course),vz=-frame.speed*Math.cos(course);
-      const deadline=performance.now()+stats.budgetMs;
-      for(let i=first;i<=last&&stats.prefetched<stats.budget;i++){
-        if(performance.now()>=deadline)break;
-        stats.prefetched+=this.rings.get(i)!.anticipate(vx,vz,stats.budget-stats.prefetched,deadline);
+    if(visibility)this.forecast(frame,chart,first,last,detail);
+    else this.retire();
+  }
+
+  private forecast(frame:PlanetFrame,chart:Chart,first:number,last:number,detail:number){
+    const s=this.stats,eye=this.eye;
+    const deadline=performance.now()+s.budgetMs;
+    const course=frame.course??frame.heading,fall=frame.vertical??0;
+    const x=frame.speed*Math.sin(course),z=-frame.speed*Math.cos(course);
+    // Convert current east/south back to the resident chart, even near a pole.
+    const m=this.root.matrix.elements;
+    const vx=x*m[0]+z*m[2],vz=x*m[8]+z*m[10];
+    const dt=T.MathUtils.clamp(frame.dt||1/60,1/120,.1);
+    const jobs=[];
+    for(let i=first;i<=last;i++){
+      const ring=this.rings.get(i)!;
+      const step=ring.forecast(eye.x,eye.z,vx,vz,dt);
+      if(step)jobs.push({ring,...step});else ring.cancelForecast();
+    }
+    jobs.sort((a,b)=>a.eta-b.eta||a.ring.step-b.ring.step);
+    // The finer footprint becomes visible on descent at the actual morph
+    // threshold. Solve for its centre in flight time, independent of gaze.
+    const next=first-1,threshold=2**first,reference=this.rings.get(first)!;
+    if(fall<-.25&&next>=-1&&groundScale(Math.max(0,frame.agl+3*fall),frame.speed,detail)<threshold){
+      let lo=0,hi=3;
+      for(let i=0;i<10;i++){
+        const mid=(lo+hi)/2;
+        if(groundScale(Math.max(0,frame.agl+mid*fall),frame.speed,detail)<threshold)hi=mid;
+        else lo=mid;
+      }
+      if(!this.rings.has(next)&&this.rings.size<s.active+2&&
+        (this.rings.size+1)*reference.gpuBytes<=s.gpuLimit&&
+        (this.rings.size+1)*reference.cpuBytes<=s.cpuLimit){
+        const ring=new GroundRing(2**next,this.material);
+        ring.mesh.visible=false;
+        this.root.add(ring.mesh);this.rings.set(next,ring);
+      }
+      if(this.rings.has(next)){
+        this.lastUsed.set(next,this.clock-1);
+        s.lead=hi;
       }
     }
+    this.retire(s.lead?next:undefined);
+    let remaining=Math.min(s.budget,Math.floor((s.cpuLimit-s.cpuBytes)/sampleBytes));
+    if(remaining<=0)return;
+    const landing=s.lead?this.rings.get(next):undefined;
+    if(landing){
+      // Leave room for an imminent scroll during a diagonal approach.
+      const n=jobs.length&&jobs[0].eta<s.lead?Math.ceil(remaining/2):remaining;
+      s.landing=landing.prime(chart,eye.x+vx*s.lead,eye.z+vz*s.lead,n,deadline);
+      remaining-=s.landing;s.prefetched=s.landing;
+    }
+    for(const {ring,dx,dz} of jobs){
+      if(remaining<=0||performance.now()>=deadline)break;
+      const count=ring.anticipateStep(dx,dz,remaining,deadline);
+      remaining-=count;s.prefetched+=count;
+    }
+    if(s.prefetched||s.warm)this.account();
   }
 
   invalidate(){this.chart=undefined;}
@@ -272,7 +355,7 @@ export class PlanetGround {
     this.clearQuay();this.quayMaterial.dispose();
     this.cover.dispose();this.woodland.dispose();this.scans.dispose();
     for(const ring of this.rings.values()) ring.geometry.dispose();
-    this.rings.clear();this.lastUsed.clear();this.stats.resident=this.stats.active=0;
+    this.rings.clear();this.lastUsed.clear();this.stats.active=0;this.account();
     this.root.clear();
   }
 }

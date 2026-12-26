@@ -258,14 +258,15 @@ export class ExoHabitat{
   }
   private flora(plant:Plant,lod:number,tints:number[],plot:Plot|null|undefined,time:number){
     const {seed,p:{x,y,z}}=plant,phase=seed*97;
-    const vigor=plot?plot.food*(1-.64*plot.stress):.85;
+    const scar=plot?.scar??0;
+    const vigor=plot?plot.food*(1-.64*plot.stress)*(1-.34*scar):.85;
     if(lod===0)for(let j=0;j<plant.tufts.length;j++){
       const origin=plant.tufts[j],angle=phase+j*2.4;
       const size=(.26+.5*((seed*57+j*.61)%1))*vigor;
       if(size<.09)continue;
       for(let k=0;k<4;k++){
         const a=angle+k*2.4;
-        this.part(this.frond,k===3&&j%2?tints[4]:tints[3],origin.x+.17*Math.sin(a),origin.y+.37*size,
+        this.part(this.frond,scar>.44&&k===3?0xe8c777:k===3&&j%2?tints[4]:tints[3],origin.x+.17*Math.sin(a),origin.y+.37*size,
           origin.z+.17*Math.cos(a),.12*size,.68*size,.18*size,a,.32+.1*k+.13*Math.cos(time*2+phase));
       }
     }
@@ -279,6 +280,7 @@ export class ExoHabitat{
     const {me,tint,h:tall}=this.grown(plant,vigor),o=this.object;h=tall;
     // A starved patch yellows before it thins out.
     if(vigor<.5)tint.lerp(this.other.setRGB(1.15,.86,.5),.8*(1-vigor*2));
+    if(scar)tint.lerp(this.other.setRGB(.84,1.08,.46),scar*.6);
     this.rooted(o,plant,h,me);
     this.living.add(kind,lod,o.matrix,tint,{seed,warn:.35},me.mark,h);
     if(!lod)this.part(this.shadow,0x08131d,x,y+.054,z,h*.4,1,h*.36,phase);

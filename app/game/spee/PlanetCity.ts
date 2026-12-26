@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {facadeSteps,geometrySteps} from './cityArchitecture.ts';
-import {cityIndexes,type CityCell,type CitySurvey} from './planetObstacles.ts';
+import {cityIndexes,deckHeight,slabThickness,pierSpacing,pierRadius,parapetHeight,parapetWidth,type CityCell,type CitySurvey} from './planetObstacles.ts';
 import type {Visibility} from './Visibility.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
@@ -51,15 +51,83 @@ function asphalt() {
 
 // Use a strip draped over the flight DEM. Each road keeps its own width
 // and longitudinal paint phase across cell boundaries.
-function* streetGeometry(cell:CityCell,chart:Chart,lod:number) {
+function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey) {
   let batch=0;
   const submerged:boolean[]=[];
   const positions:number[]=[],colors:number[]=[],spans:number[]=[],uv:number[]=[],indices:number[]=[];
   const color=new T.Color(),step=lod===2?3:9;
   for(const piece of cell.roads){
-    const {a,b,length,offset,width,kind,radius,left,right}=piece;
+    const {a,b,length,offset,width,kind,radius,left,right,deck}=piece;
     const path=radius===width*.5;
     color.setHex(kind==='cycleway'?0x806253:path?0xb7af97:width<5?0x636365:0x505054);
+    if(deck&&deck.length){
+      survey.refreshDeck(deck);
+      // A closed strip gives the deck an underside visible from below.
+      // Insert both slope changes at every LOD so the walk surface and the
+      // mesh agree even when the centreline has no node at the crest.
+      const along=Math.ceil(length/(lod===2?5:12));
+      const samples=Array.from({length:along+1},(_,i)=>length*i/along);
+      for(const k of [deck.rise/.28,deck.length-deck.rise/.28]){
+        if(k>offset&&k<offset+length)samples.push(k-offset);
+      }
+      const guarded=radius>=.9,stride=guarded?20:8;
+      if(spans.length+samples.length*stride>38000)continue;
+      samples.sort((a,b)=>a-b);
+      let previous=-Infinity;
+      for(const s of samples){
+        if(s-previous<1e-6)continue;
+        if((batch+=8)>=160){yield;batch=0;}
+        const t=s/length,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
+        const nx=left.x+(right.x-left.x)*t,nz=left.z+(right.z-left.z)*t;
+        const y=deckHeight(deck,offset+s);
+        const edge=(d:number,sink:number,tint:number)=>{
+          const u=x+nx*d,v=z+nz*d,p=chart.foot(u,v),scale=1+(y-sink)/p.length;
+          positions.push(u*scale,y+p.y-sink,v*scale);
+          colors.push(color.r*tint,color.g*tint,color.b*tint);
+          spans.push(path?-radius:width*.5);
+          submerged.push(false);uv.push(d,offset+s);
+        };
+        const i=spans.length;
+        edge(-radius,0,1);edge(radius,0,1);
+        edge(radius,0,.81);edge(radius,slabThickness,.63);
+        edge(radius,slabThickness,.47);edge(-radius,slabThickness,.47);
+        edge(-radius,slabThickness,.63);edge(-radius,0,.81);
+        if(guarded)for(const side of [-1,1]){
+          const start=side===1?radius-parapetWidth:-radius;
+          const end=start+parapetWidth;
+          edge(start,0,.62);edge(start,-parapetHeight,.73);
+          edge(start,-parapetHeight,1.43);edge(end,-parapetHeight,1.43);
+          edge(end,-parapetHeight,.78);edge(end,0,.61);
+        }
+        if(previous!==-Infinity)for(let k=i;k<i+stride;k+=2)
+          indices.push(k-stride,k+1-stride,k,k+1-stride,k+1,k);
+        previous=s;
+      }
+      if(deck.length>=54){
+        const interval=pierSpacing(deck);
+        for(let k=Math.max(1,Math.ceil(offset/interval));k*interval<offset+length;k++){
+          const d=k*interval;
+          if(d>=deck.length-.001||spans.length+24>38000)break;
+          if((batch+=24)>=160){yield;batch=0;}
+          const t=(d-offset)/length,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
+          const p=chart.project(x,z),y=deckHeight(deck,d)+chart.foot(x,z).y-slabThickness+.08;
+          const bottom=p.y-(p.wet?5:.3);
+          if(y<=bottom)continue;
+          const first=spans.length;
+          for(let j=0;j<12;j++){
+            const angle=Math.PI*j/6,u=p.x+pierRadius*Math.sin(angle),v=p.z+pierRadius*Math.cos(angle);
+            for(const h of [bottom,y]){
+              const tint=h===bottom?.37:.64;
+              positions.push(u,h,v);colors.push(tint*.78,tint*.74,tint*.68);
+              submerged.push(false);spans.push(-radius);uv.push(angle*pierRadius,h);
+            }
+            const n=first+2*j,m=first+2*((j+1)%12);
+            indices.push(n,m,n+1,n+1,m,m+1);
+          }
+        }
+      }
+      continue;
+    }
     const along=Math.ceil(length/step),cross=Math.max(1,Math.ceil(radius*2/step));
     // A dense user file can fold back across a cell thousands of times.
     if(spans.length+(along+1)*(cross+1)>38000)continue;
@@ -157,7 +225,7 @@ export class PlanetCity {
       blocks=yield* geometrySteps(data,buildings(),mode,x,z);
       yield* bend(blocks,area.chart);
     }
-    const streets=lod&&cell.roads.length?yield* streetGeometry(cell,area.chart,lod):null;
+    const streets=lod&&cell.roads.length?yield* streetGeometry(cell,area.chart,lod,data):null;
     if(blocks)add('OSM · bâti',blocks,lod&&this.facade?this.facade:this.distant);
     if(streets)add('OSM · voirie',streets,this.roads);
     return {probe:{},bounds,world:new T.Box3(),revision:this.revision,group,bytes,lod,buildings:cell.buildings.length,pieces:lod?cell.roads.length:0};

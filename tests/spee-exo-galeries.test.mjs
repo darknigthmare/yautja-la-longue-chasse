@@ -382,3 +382,102 @@ test('deux fronts décalés partagent le même passage sans mur, trou ni double 
     assert.equal(joinArches(a,{...b,...change},true),undefined);
   }
 });
+
+test('Nivalis · embranchement praticable, signalisation et éboulement du raccord après reprise',()=>{
+  let log=visit();
+  assert.ok(exoCommand(log,'bore'));
+  walk(log,8);
+  log.exo.pitch=1;
+  assert.ok(exoCommand(log,'bore'));
+  log.exo.pitch=0;
+  const initial=clone(log),site=log.exoGalleries[0];
+  const r=surface(log).radius;
+  const place=(d,yaw=0)=>{
+    const p=travel(site,site.heading,d,r);
+    const bearing=site.heading+p.turn+yaw;
+    Object.assign(log.exo,{lat:p.lat,lon:p.lon,heading:Math.atan2(Math.sin(bearing),Math.cos(bearing)),
+      floor:surface(log).sample(p)-DEPTH,underground:true});
+  };
+  place(15.5,Math.PI/2);
+  assert.ok(exoCommand(log,'bore'),log.interstellar.warning);
+  assert.deepEqual(log.exoGalleries[0].wings,[1]);
+  assert.ok(validExo(clone(log)));
+  const g=passage(log).local,root=buildGallery(g,()=>0);
+  assert.equal(root.children.length,2);
+  const side=new Raycaster(new Vector3(0,-DEPTH+1.6,-15.5),new Vector3(1,0,0),0,8);
+  const axis=galleryWorld(g,15.5,0);
+  side.ray.origin.set(axis.x,-DEPTH+1.6,axis.z);
+  side.ray.direction.set(Math.cos(g.heading),0,Math.sin(g.heading));
+  assert.equal(side.intersectObject(root,true).length,0);
+  releaseGallery(root);
+  walk(log,2);
+  assert.ok(passage(log)?.underground&&passage(log).t>6);
+  assert.ok(validExo(clone(log)));
+  log=clone(log);
+  walk(log,2);
+  assert.ok(passage(log)?.open&&surface(log).openAt(log.exo));
+  walk(log,3.8);
+  assert.ok(!log.exo.underground&&!passage(log));
+  walk(log,-7.8);
+  assert.ok(log.exo.underground);
+  assert.ok(validExo(clone(log)));
+  place(17);
+  assert.ok(exoCommand(log,'collapse'));
+  assert.ok(validExo(clone(log)));
+  assert.deepEqual(log.exoGalleries.map(q=>q.slide),[1,3]);
+  const collapsed=clone(log);
+  walk(log,3);
+  assert.ok(passage(log).d<20.1&&passage(log).d>19);
+  assert.ok(validExo(clone(log)));
+  assert.equal(exoCommand(log,'collapse'),false);
+  log=clone(collapsed);
+  place(25,Math.PI);
+  assert.ok(exoCommand(log,'dig'));
+  assert.ok(!log.exoGalleries.some(q=>q.slide));
+  assert.deepEqual(log.exoGalleries[0].wings,[1]);
+  walk(log,2.4);
+  assert.ok(passage(log).d<17);
+  for(const change of [q=>q.slide=0,q=>delete q.slide,q=>q.wings=[1,1],q=>q.wings=[0],q=>q.wings=[2]]){
+    const bad=clone(collapsed);
+    change(bad.exoGalleries[0]);
+    assert.equal(validExo(bad),false);
+  }
+  log=initial;
+  place(23.5);
+  assert.ok(exoCommand(log,'collapse'));
+  assert.equal(log.exoGalleries[0].slide,3);
+  assert.ok(validExo(log));
+});
+
+test('plafond de seize accès avec raccord polaire obstrué, quatre maillages et seize découpes',t=>{
+  const log=visit(),b=starLanding(log.interstellar),r=b.radius;
+  const wings=Array.from({length:6},(_,i)=>[i+1,-1-i]).flat();
+  const a={system:log.interstellar.systemId,body:b.id,lat:89.9998,lon:179.99998,heading:0,sections:6,blocked:false,link:1,wings,slide:2};
+  const end=travel(a,a.heading,117,r),heading=end.turn+Math.PI;
+  const z={...a,lat:end.lat,lon:end.lon,heading:Math.atan2(Math.sin(heading),Math.cos(heading)),link:0,wings:[1,-1]};
+  log.exoGalleries=[a,z];
+  assert.ok(validExo(clone(log)));
+  const gs=surface(log).passages.map(q=>q.local);
+  const mat=new MeshLambertMaterial();
+  const shader={vertexShader:'void main(){ }',fragmentShader:'void main() { }',uniforms:{}};
+  const apertures=galleryOpenings(mat);
+  apertures(gs);
+  mat.onBeforeCompile(shader);
+  assert.equal(shader.uniforms.galleryCount.value,16);
+  assert.throws(()=>apertures([...gs,gallery()]),RangeError);
+  const roots=gs.map(g=>buildGallery(g,()=>0));
+  let bytes=0;
+  for(const root of roots){
+    assert.equal(root.children.length,2);
+    for(const mesh of root.children)for(const attr of Object.values(mesh.geometry.attributes)){
+      assert.ok(attr.array.every(Number.isFinite));
+      bytes+=attr.array.byteLength;
+    }
+  }
+  t.diagnostic('Seize accès sur deux galeries de six sections avec éboulement, quatre maillages, '+bytes+' octets d’attributs');
+  assert.ok(bytes<8*1024*1024);
+  for(const root of roots)releaseGallery(root);
+  mat.dispose();
+  z.wings.push(2);
+  assert.equal(validExo(clone(log)),false);
+});

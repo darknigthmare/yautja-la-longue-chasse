@@ -11,6 +11,7 @@
     "seats": [[-27.6, 40.2], [-27.6, 45.8], [-34.6, 39.4], [-34.6, 46.6]]},
   "south": {"from": 55, "to": 66.5, "half": 1.7, "high": 3.7},
   "service": {"z":62, "half":1.55, "entrance":7, "partition":13.6, "end":20.2, "front":57.2, "back":65.7, "high":4.1},
+  "plant": {"divider":27.6, "outer":32, "end":36.4, "cycle":6, "seal":0.16},
   "hall": {"name": "Grande salle", "x": 0, "z": 103, "radius": 37, "high": 19, "ring": 23,
     "doors": [-0.62, 0, 0.62], "door": {"wide": 4.9, "high": 2.9},
     "bones": [[-13, 92, 1.7], [15, 90, 1.9], [-20, 111, 2.3], [21, 108, 1.6], [9, 117, 1.5]]}

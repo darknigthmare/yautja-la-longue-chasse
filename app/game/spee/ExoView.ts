@@ -271,7 +271,7 @@ export class ExoView{
     this.previousHeight=h;
     const terrainFade=1-T.MathUtils.smoothstep(h,5100,11700);
     const revision=(log.exoDigs?.reduce((n,d)=>n+d.depth,0)??0)+'|'+
-      (log.exoGalleries?.map(g=>g.sections+(g.link===undefined?'':'~'+g.link)+(g.blocked?'x':'')+(g.volume?':'+g.volume.strokes.length+(g.volume.fall===undefined?'':'!'):'')).join(',')??'');
+      (log.exoGalleries?.map(g=>g.sections+(g.link===undefined?'':'~'+g.link+'~'+(g.wings?.join('.')??'')+'~'+(g.slide??0))+(g.blocked?'x':'')+(g.volume?':'+g.volume.strokes.length+(g.volume.fall===undefined?'':'!'):'')).join(',')??'');
     if(!this.terrain||this.revision!==revision){
       this.terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);this.revision=revision;
     }

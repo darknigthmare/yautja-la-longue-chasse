@@ -227,6 +227,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
       </>}
     </div>
     <div className={base.actions+' '+css.strip}>
+      {f.canWalkDeck&&<button data-spee-action="walk-deck" onClick={()=>game.walkDeck()}>Passerelle à pied</button>}
       <button onClick={()=>game.command('view')}><kbd>V</kbd>Vue</button>
       {!berthed&&<>
         {!flight.leg&&action('boost','Espace',flight.mode==='boost'?'Couper':'Hyperespace')}

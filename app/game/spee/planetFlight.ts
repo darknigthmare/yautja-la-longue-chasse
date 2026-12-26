@@ -5,10 +5,11 @@ import {clampFlightCoefficient} from '../systems/flagshipHulls.ts';
 import {floodAt,floodBlock,floodFor,type Flood} from './earthFlood.ts';
 import { beginRecall, cancelRecall, insideShip, rebaseRecall, recallInfo, recallMotion, stepRecall,
   validRecall, type FlightRecall, type RecallHazard } from './planetRecall.ts';
-import { ATMOSPHERE, bankAngle, MAX_BANK, MAX_PITCH, SKIFF_LIMIT, WINCH_HOVER } from './planetFrame.ts';
+import { ATMOSPHERE, bankAngle, MAX_BANK, MAX_PITCH, SKIFF_LIMIT } from './planetFrame.ts';
 import {withCuts,validCuts,type EarthCut} from './earthCuts.ts';
 import {scanRevision,scansActive} from './planetScanContacts.ts';
-import { flightRoof } from './planetObstacles.ts';
+import {deckName,footing,levelAt,occupiedAt,type Turn} from './planetWalk.ts';
+import { cityIndexes,flightRoof } from './planetObstacles.ts';
 import {fieldKit} from './fieldKit.ts';
 import {baseBlocks,baseRoof,bays,walkSurface} from './fieldHabitat.ts';
 import { hasPlanetDEM, withoutPlanetDEM } from './planetDEM.ts';
@@ -28,7 +29,7 @@ export type PlanetFlight=Omit<PlanetFrame,'dt'|'scan'|'entryHeat'|'recall'> & {
   cuts?:EarthCut[];
   mask:boolean;charge:number;fast:number;rate:number;vertical:number;course:number;
   orbitEntry:boolean;auto:boolean;target:LatLon|null;landing:boolean;braking:boolean;
-  assist:'ascend'|'descend'|null;guideAltitude:number;route:LatLon[];
+  assist:'ascend'|'descend'|null;guideAltitude:number;route:Turn[];
   recovery?:'water'|'slope'|'building';obstacle?:'water'|'slope'|'hull'|'building'|'flood';
   operation?:FlightOperation;recall?:FlightRecall;recallIssue?:'terrain'|RecallHazard;
   refusal?:'Aucun passage vers le relevé'|'Aire devenue impraticable'|'Façade · remonte la coque';
@@ -46,15 +47,15 @@ function roof(p:LatLon){
 }
 const structure=(p:LatLon)=>baseBlocks(fieldKit().snapshot(),p);
 function canBoard(s:PlanetFlight){
-  if(!s.ship)return false;
+  if(!s.ship||s.deck)return false;
   const path=inverseGeo(s,s.ship);
   if(path.metres>=13)return false;
   const kit=fieldKit().snapshot();
-  if(!kit.sites.length&&!scansActive())return true;
+  if(!kit.sites.length&&!scansActive()&&!cityIndexes(s.lat,s.lon,14).length)return true;
   if(walkSurface(kit,s)?.room)return false;
   for(let d=.35;d<path.metres;d+=.35){
     const p=advanceGeo(s,path.heading,d);
-    if(baseBlocks(kit,p,.3)||scansActive()&&building(p))return false;
+    if(baseBlocks(kit,p,.3)||building(p))return false;
   }
   return true;
 }
@@ -230,7 +231,7 @@ function board(s:PlanetFlight) {
   delete s.obstacle;delete s.recallIssue;
   const {lat,lon,heading}=s.ship;
   s.lat=lat;s.lon=lon;s.heading=heading;s.course=heading;
-  s.ship=null;s.onFoot=false;s.altitude=height(s)+FLOOR;s.agl=FLOOR;s.pitch=-.15;
+  delete s.deck;s.ship=null;s.onFoot=false;s.altitude=height(s)+FLOOR;s.agl=FLOOR;s.pitch=-.15;
   s.route=[];
   if(s.operation?.phase==='return'){
     s.operation.phase='ascent';
@@ -269,7 +270,7 @@ function beginDescent(s:PlanetFlight,spec:FlagshipHullSpec) {
 export function observeFlight(s:PlanetFlight):boolean {
   const op=s.operation;
   if(!s.onFoot||s.recall||!op||op.phase!=='survey'||!s.mask||s.charge<SCAN_COST||
-    inverseGeo(s,op.post).metres>SCAN_RADIUS)return false;
+    Math.hypot(inverseGeo(s,op.post).metres,s.altitude-height(op.post))>SCAN_RADIUS)return false;
   s.charge-=SCAN_COST;
   if(!s.charge)s.thermal=s.cloak=false;
   const {lat,lon,altitude,jd}=s;
@@ -282,7 +283,7 @@ function rememberTurn(s:PlanetFlight) {
   const last=s.route[s.route.length-1];
   if(!last||inverseGeo(s,last).metres>=1) {
     if(s.route.length>=MAX_TURNS) s.route.splice(1,1);
-    s.route.push({lat:s.lat,lon:s.lon});
+    s.route.push({lat:s.lat,lon:s.lon,...(s.deck?{level:Math.round(s.altitude*10000)/10000}:{})});
   }
 }
 
@@ -399,14 +400,14 @@ export function flightInfo(s:PlanetFlight,spec:FlagshipHullSpec=CLASSIC_HULL) {
   const feedback=s.obstacle==='flood'?'Passage fermé · voie haute à l’est':s.obstacle==='water'?'Rive atteinte':s.obstacle==='slope'?'Pente trop forte':
     s.obstacle==='building'?'Bâtiment':s.obstacle==='hull'?'Coque du vaisseau':'Rejoins le vaisseau';
   const wall=s.refusal==='Façade · remonte la coque';
-  const room=s.onFoot?walkSurface(fieldKit().snapshot(),s)?.room:undefined;
+  const room=s.onFoot&&!s.deck?walkSurface(fieldKit().snapshot(),s)?.room:undefined;
   const ready=s.onFoot?canBoard(s):!s.landing&&!block&&!wall;
-  const prompt=s.onFoot?(room?bays[room].name+' · U Équipement':ready?'Remonter à bord':feedback):
+  const prompt=s.onFoot?(s.deck?deckName[s.deck]+' · '+(s.obstacle?feedback:'H · Treuil'):room?bays[room].name+' · U Équipement':ready?'Remonter à bord':feedback):
     wall?s.refusal!:s.landing?'Atterrissage en cours':block??'Se poser et débarquer';
   const top=s.onFoot?null:roof(s);
   const operation=operationInfo(s,s.operation&&s.operation.phase!=='complete'?null:insertionBlock(s,pad,spec));
   if(s.recall)operation.enabled=false;
-  return {operation,recall,roofClearance:top===null?null:s.altitude-top,
+  return {operation,recall,deck:s.deck,roofClearance:top===null?null:s.altitude-top,
     distance:path?.metres??null,bearing:path?wrap(path.heading-s.heading):null,
     prompt:recall.active?recall.hint:prompt,enabled:ready&&!recall.active,mode:modes[s.fast],
     manual:atControls(s),velocity:Math.hypot(s.speed,s.vertical),
@@ -454,16 +455,19 @@ function walk(s:PlanetFlight,c:FlightControls,dt:number,flood?:Flood) {
   while(left>0) {
     const d=Math.min(left,.4);
     const p=advanceGeo(s,course,d),ground=surfacePoint(p.lat,p.lon);
-    const obstacle=ground.wet?'water':floodBlock(flood,s,p)?'flood':building(p)||structure(p)?'building':insideShip(ship,p)?'hull':
-      Math.abs(ground.height-s.altitude)>d*MAX_GRADE+1e-6?'slope':null;
-    if(obstacle) {
-      s.obstacle=obstacle;stop(s);
+    const level=footing(p,s.altitude,d,!!s.deck,ground);
+    const obstacle=!level?(occupiedAt(p,s.altitude+.302,s.altitude+2.4,.42)?'building':ground.wet?'water':'slope'):
+      !level.deck&&floodBlock(flood,s,p)?'flood':structure(p)?'building':insideShip(ship,p)?'hull':null;
+    if(!level||obstacle) {
+      s.obstacle=obstacle??'slope';stop(s);
       if(outbound)outbound.phase='survey';
       break;
     }
     delete s.obstacle;delete s.recallIssue;
     s.heading=compass(s.heading+p.heading-course);
-    s.course=course=p.heading;s.lat=p.lat;s.lon=p.lon;s.altitude=ground.height;
+    s.course=course=p.heading;s.lat=p.lat;s.lon=p.lon;s.altitude=level.altitude;
+    if(level.deck)s.deck=level.deck;
+    else delete s.deck;
     left-=d;
     if(returning&&!outbound&&inverseGeo(s,ship).metres<11.5&&canBoard(s)) {
       stop(s);
@@ -707,12 +711,12 @@ function extract(s:PlanetFlight,dt:number){
   s.rate=s.fast===3?2:1;
   const elapsed=dt*s.rate;
   if(stepRecall(s,elapsed)){
-    const {ship}=recallMotion(s);
+    const {ship}=recallMotion(s),end=s.recall!.end;
     stop(s);
     delete s.recall;delete s.recallIssue;
     s.ship=null;s.onFoot=false;s.route=[];
     s.heading=s.course=ship.heading;s.pitch=-.15;
-    s.agl=WINCH_HOVER;s.altitude=height(s)+WINCH_HOVER;
+    delete s.deck;s.altitude=end;s.agl=end-height(s);
     if(s.operation?.phase==='return')s.operation.phase='ascent';
     else delete s.operation;
     s.assist='ascend';s.guideAltitude=ORBIT;
@@ -729,7 +733,7 @@ export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number,linked=fals
   if(dt===0) {s.heading=compass(s.heading);return;}
   // A finished PLY read replaces its prior LOD in one render pass.
   // Recheck the craft, path, landing and winch before any subsequent motion.
-  if(scansActive()&&scanSeen.get(s)!==scanRevision()){
+  if((scansActive()||s.deck==='scan'||scanSeen.has(s))&&scanSeen.get(s)!==scanRevision()){
     scanSeen.set(s,scanRevision());
     rebasePlanetFlight(s,spec);
   }
@@ -760,7 +764,7 @@ export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number,linked=fals
 
 export function flightFrame(s:PlanetFlight,dt:number):PlanetFrame {
   const {lat,lon,heading,pitch,altitude,agl,jd,speed,thermal,onFoot,third,cloak,time,ship}=s;
-  return {lat,lon,heading,pitch,altitude,agl,jd,speed,dt,thermal,onFoot,third,cloak,time,ship:ship?{...ship}:null,
+  return {lat,lon,heading,pitch,altitude,agl,jd,speed,dt,thermal,onFoot,third,cloak,time,...(s.deck?{deck:s.deck}:{}),ship:ship?{...ship}:null,
     mask:s.mask,charge:s.charge,vertical:s.vertical,entryHeat:entryHeat(s),
     manual:atControls(s),roll:s.roll??0,course:s.course,
     ...(s.recall?recallMotion(s):{})};
@@ -770,7 +774,7 @@ const legacyFields=new Set([
   'lat','lon','heading','pitch','altitude','agl','jd','speed','thermal','onFoot','third','ship','cloak','time',
   'mask','charge','fast','rate','vertical','course','orbitEntry','auto','target','landing','braking','assist','guideAltitude','route',
 ]);
-const fields=new Set([...legacyFields,'cuts','recovery','obstacle','operation','refusal','recall','recallIssue','manual','roll']);
+const fields=new Set([...legacyFields,'cuts','recovery','obstacle','operation','refusal','recall','recallIssue','manual','roll','deck']);
 const validPoint=(p:LatLon)=>!!p&&typeof p==='object'&&finite(p.lat,-90,90)&&finite(p.lon,-180,180)&&p.lon<180;
 const validAngle=(v:number)=>finite(v,0,TAU)&&v<TAU;
 const oldHeight=(p:LatLon)=>surfaceHeightV7(p.lat,p.lon);
@@ -822,17 +826,22 @@ function checkFlight(value:unknown,legacy:boolean,ignoreBuildings:boolean,spec:F
     s.recovery!==undefined&&(s.onFoot||!['water','slope','building'].includes(s.recovery))||
     s.obstacle!==undefined&&(!s.onFoot||!['water','slope','hull','building','flood'].includes(s.obstacle))||
     !Array.isArray(s.route)||s.route.length>MAX_TURNS||!s.onFoot&&s.route.length>0||
-    !s.route.every(p=>validPoint(p)&&Object.keys(p).length===2&&dry(p)&&(legacy||ignoreBuildings||!building(p)))||
+    !s.route.every(p=>validPoint(p)&&(p.level===undefined?
+      Object.keys(p).length===2&&dry(p)&&(legacy||ignoreBuildings||!building(p)):
+      !legacy&&Object.keys(p).length===3&&finite(p.level,0,12000)&&(ignoreBuildings||!!levelAt(p,p.level))))||
     s.target!==null&&(!validPoint(s.target)||Object.keys(s.target).length!==2)||
     s.auto&&!s.onFoot&&!s.target) return false;
   const ground=legacy?oldHeight(s):height(s);
-  if(Math.abs(s.altitude-ground-s.agl)>.001) return false;
+  if(s.deck!==undefined){
+    if(legacy||!s.onFoot||!['bridge','roof','scan'].includes(s.deck)||s.altitude>12000||
+      !ignoreBuildings&&levelAt(s,s.altitude)!==s.deck)return false;
+  }else if(Math.abs(s.altitude-ground-s.agl)>.001)return false;
   if(!s.onFoot) return s.ship===null&&s.agl>=FLOOR&&validOperation(s)&&validRecall(s)&&
     (legacy||ignoreBuildings||s.altitude+.001>=(roof(s)??0)+FLOOR);
-  return s.agl===0&&dry(s)&&s.vertical===0&&!s.assist&&!s.landing&&s.ship!==null&&validPoint(s.ship)
+  return s.agl===0&&(!!s.deck||dry(s))&&s.vertical===0&&!s.assist&&!s.landing&&s.ship!==null&&validPoint(s.ship)
     &&validAngle(s.ship.heading)&&Object.keys(s.ship).length===3&&!insideShip(s.ship,s)
     &&(legacy?dry(s.ship):parkedPad(s.ship,ignoreBuildings,spec)?.block===null)
-    &&(legacy||ignoreBuildings||!building(s)&&!structure(s))&&validOperation(s)&&validRecall(s,ignoreBuildings)
+    &&(legacy||ignoreBuildings||(s.deck||!building(s))&&!structure(s))&&validOperation(s)&&validRecall(s,ignoreBuildings)
     &&(ignoreBuildings||!s.operation||!('post' in s.operation)||!wet(s.operation.post)&&!building(s.operation.post));
 }
 
@@ -859,15 +868,19 @@ function rebaseHere(s:PlanetFlight,spec:FlagshipHullSpec):void {
   if(s.onFoot||s.landing) {
     const berth=s.ship??s;
     const pad=s.onFoot?parkedPad(berth,false,spec):landingPad(berth,false,spec);
-    const flooded=ground.wet||!pad||pad.block===SHORE||s.route.some(wet);
-    const occupied=roof(berth)!==null||building(s)||structure(s)||s.route.some(building);
+    const level=s.deck?footing(s,s.altitude,0,true,ground):undefined;
+    const lost=!!s.deck&&!level?.deck;
+    if(level?.deck){s.deck=level.deck;s.altitude=level.altitude;}
+    const flooded=ground.wet&&!s.deck||!pad||pad.block===SHORE||s.route.some(p=>p.level===undefined&&wet(p));
+    const occupied=lost||roof(berth)!==null||!s.deck&&building(s)||structure(s)||
+      s.route.some(p=>p.level===undefined?building(p):!levelAt(p,p.level));
     if(flooded||occupied||pad.block!==null) {
       stop(s);
       delete s.operation;delete s.obstacle;delete s.refusal;
       s.recovery=flooded?'water':occupied?'building':'slope';
       delete s.recall;delete s.recallIssue;
-      s.agl=Math.max(12,s.agl);
-      s.onFoot=false;s.ship=null;s.route=[];
+      s.agl=Math.max(12,s.agl,s.deck?s.altitude-ground.height:0);
+      delete s.deck;s.onFoot=false;s.ship=null;s.route=[];
     }
   }
   if(!s.onFoot){
@@ -878,7 +891,7 @@ function rebaseHere(s:PlanetFlight,spec:FlagshipHullSpec):void {
       s.agl=deck+12-ground.height;
     }
   }
-  s.altitude=ground.height+s.agl;
+  if(!s.deck)s.altitude=ground.height+s.agl;
   rebaseRecall(s);
   if(s.recall&&!validRecall(s)){
     stop(s);delete s.recall;s.recallIssue='terrain';

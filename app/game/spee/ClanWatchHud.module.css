@@ -15,3 +15,8 @@
 @media(max-width:405px){.deck .grid button{font-size:12px;padding:6px;min-height:44px}}
 @media(max-width:800px){.deck{top:181px;width:min(279px,77vw);font-size:12px}.body{max-height:calc(100dvh - 402px)}}
 @media(max-height:650px){.deck{top:75px;left:auto;right:var(--gutter);justify-items:end;width:min(307px,45vw)}.body{max-height:calc(100dvh - 193px)}}
+.deck .flight{background:#051d27e6;color:#aceddf;padding:5px 8px;line-height:1.35;border-left:2px solid var(--mint)}
+.body label{display:grid;gap:3px;min-width:0;color:var(--mint)}
+.body select{font:inherit;width:100%;min-width:0;min-height:36px;border-radius:4px;padding:4px 6px;border:1px solid #97c6cb70;background:#09202a;color:#ecfffe}
+.deck:has(.flight) .body{max-height:max(100px,calc(100dvh - 456px))}
+@media(max-height:650px){.deck:has(.flight) .body{max-height:max(90px,calc(100dvh - 239px))}}

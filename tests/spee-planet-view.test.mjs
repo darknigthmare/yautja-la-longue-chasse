@@ -92,7 +92,9 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
       Object.assign(window,{r,p,draw,sample,selectScans,START_JD});
     `},bundle:true,jsx:'automatic',write:false,platform:'browser',format:'iife',
   });
-  const browser=await chromium.launch({executablePath,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
+  const indirect=process.env.SPEE_TEST_WEBGPU==='1';
+  const browser=await chromium.launch({executablePath,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader',
+    ...(indirect?['--enable-unsafe-webgpu','--use-vulkan=swiftshader']:[])]});
   t.after(()=>browser.close());
   const page=await browser.newPage({viewport:{width:640,height:720}});
   const errors=[];
@@ -137,6 +139,20 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   const night=await frame('night',{lat:33,lon:137,agl:4300000});
   const day=await frame('day',{lat:33,lon:137,agl:4300000,jd:2451545.49});
   assert.ok(night.stars&&night.bright<day.bright);
+  if(indirect){
+    const sky={lat:33,lon:137,agl:4300000,pitch:.16,third:false,time:15};
+    await page.waitForFunction(()=>p.visibilityStats.stars.stars>0);
+    const cold=await frame('star-cold',sky);
+    await frame('star-submit',sky);
+    await page.waitForFunction(()=>p.visibilityStats.stars.draws>0&&!p.visibilityStats.stars.inFlight);
+    const cached=await frame('star-indirect',sky);
+    const status=await page.evaluate(()=>p.visibilityStats.stars);
+    console.log('Indirect',status);
+    assert.ok(status.active&&status.reused&&status.bytes>0&&status.stars>8000&&!status.failures);
+    assert.ok(Math.abs(cold.bright-cached.bright)<1,'same catalogue exposure');
+    await frame('star-turn',{...sky,heading:Math.PI});
+    assert.ok(await page.evaluate(()=>!p.visibilityStats.stars.active&&p.stars.material.visible));
+  }
   const stratosphere=await frame('coast',{lat:43.7,lon:7.4,agl:37000,heading:1.3,pitch:-.32});
   assert.ok(stratosphere.clouds&&stratosphere.footprint);
   const fjords={lat:67.2,lon:14.3,heading:.85,pitch:-1.12,agl:145000,jd:jd+94};

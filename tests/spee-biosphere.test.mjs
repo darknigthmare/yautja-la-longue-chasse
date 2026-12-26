@@ -387,12 +387,12 @@ test('la biosphère conserve le sol exploité après éviction et un export rée
   const log=scene();
   let probe;
   for(let i=0;i<SOIL_LIMIT+12;i++){
-    log.exo.lat=-72+1.9*i;
+    log.exo.lat=-70+i;
     stepBiosphere(log,.125);
     disturbBiosphere(log,log.exo);
     const h=log.biosphere.regions.find(h=>h.drills&&h.plots.some(p=>p?.stress>.3)&&h.body===log.exo.body&&
       regionKey(regionOf(mul(surfaceFrame(log.exo).up,body().radius)))===regionKey(h));
-    if(i>SOIL_LIMIT-5&&!probe&&h)probe={e:json(log.exo),h:json(h)};
+    if(i>SOIL_LIMIT-5&&!probe&&h)probe={e:json(log.exo),h:json(h),clock:log.biosphere.clock};
   }
   const life=json(log.biosphere);
   assert.equal(life.regions.length,REGION_LIMIT);
@@ -437,7 +437,10 @@ test('la biosphère conserve le sol exploité après éviction et un export rée
   const h=resumed.biosphere.regions.find(q=>regionKey(q)===key);
   assert.equal(h.drills,probe.h.drills);
   const i=probe.h.plots.findIndex(p=>p?.stress>.3);
-  assert.ok(Math.abs(h.plots[i].stress-probe.h.plots[i].stress)<.004);
+  const previousStress=probe.h.plots[i].stress;
+  const expected=Math.max(0,previousStress-(life.clock-probe.clock+1)*.125/100);
+  assert.ok(h.plots[i].stress<=previousStress&&h.plots[i].scar>0);
+  assert.ok(Math.abs(h.plots[i].stress-expected)<.004);
   assert.ok(!resumed.biosphere.soils.some(q=>regionKey(q)===key));
   assert.ok(validBiosphere(resumed.biosphere));
   for(const soils of [null,[null],[soil,soil],[{...soil,patches:[]}],[{...soil,patches:Array(27).fill(0x1000000)}],
@@ -462,4 +465,52 @@ test('sauvegarde en cours de traversée et reprise à pied à la seconde ouvertu
   assert.equal(restored.biosphere.regions.reduce((n,h)=>n+h.drills,0),2);
   stepExo(restored,{...idle,forward:1},8);
   assert.ok(!restored.exo.underground&&validSpace(restored));
+});
+
+test('une région épuisée conserve sa raréfaction, puis récupère au rythme du jeu après éviction',()=>{
+  const log=scene();
+  stepBiosphere(log,.125);
+  const h=log.biosphere.regions.find(q=>q.animals.length>10);
+  const animal=h.animals[0],origin={lat:animal.lat,lon:animal.lon};
+  Object.assign(log.exo,origin);
+  disturbBiosphere(log,origin);
+  const key=regionKey(h),index=h.plots.findIndex(p=>p?.scar);
+  assert.ok(index>=0&&biosphereAudit(log).pioneers>0);
+  h.losses+=h.animals.length;h.animals=[];
+  for(let i=0;i<16&&!log.biosphere.soils?.some(q=>regionKey(q)===key);i++){
+    log.exo.lat=-67+i*4;
+    stepBiosphere(log,.125);
+  }
+  const life=json(log.biosphere),soil=life.soils.find(q=>regionKey(q)===key);
+  assert.ok(validBiosphere(life));
+  assert.deepEqual(soil.survey.slice(1,3),[0,0]);
+  const start={fraction:0,clock:life.clock,regions:[],soils:[soil]};
+  const legacy=json(start);
+  delete legacy.clock;
+  delete legacy.soils[0].survey;
+  assert.ok(validBiosphere(legacy));
+  for(const survey of [null,[],[life.clock+1,0,0],[0,48,1],[0,0,0,0],[0,0,0,7000],
+    [0,0,0,soil.survey[3],soil.survey[3]]])assert.equal(validBiosphere({...start,soils:[{...soil,survey}]}),false);
+  function revisit(seconds,rate){
+    const q={...scene(),biosphere:json(start)};
+    q.exo.altitude=500;
+    for(let i=0;i<seconds;i+=rate)stepBiosphere(q,rate);
+    q.exo.altitude=0;
+    Object.assign(q.exo,origin);
+    stepBiosphere(q,.125);
+    assert.ok(validBiosphere(q.biosphere));
+    return q.biosphere.regions.find(q=>regionKey(q)===key);
+  }
+  const early=revisit(0,1),middle=revisit(120,60),late=revisit(600,60);
+  assert.equal(early.animals.length,0);
+  assert.ok(early.plots[index].stress>.3);
+  assert.ok(middle.plots[index].scar<early.plots[index].scar);
+  assert.equal(middle.plots[index].stress,0);
+  assert.equal(late.plots[index].scar,undefined);
+  assert.ok(late.animals.length>early.animals.length);
+  assert.ok(late.plots[index].food>early.plots[index].food);
+  assert.equal(late.drills,1);
+  assert.deepEqual(middle,revisit(120,.5));
+  late.plots[index].scar=1.5;
+  assert.equal(validBiosphere({fraction:0,regions:[late]}),false);
 });

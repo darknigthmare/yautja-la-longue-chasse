@@ -122,7 +122,7 @@ function segment(a:Point,b:Point):[Point,Point]|null{
   return hi>lo?[at(lo),at(hi)]:null;
 }
 const widths=new Map(Object.entries({motorway:14,trunk:12,primary:10,secondary:8,tertiary:7,minor:5,
-  street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2}));
+  street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2,steps:2}));
 function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
   const z=p.z??14;
   if(!level(z))throw invalid();
@@ -241,11 +241,21 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
       } else {
         const kind=String(props.get('class')??'minor'),width=widths.get(kind);
         if(!width||props.get('brunnel')==='tunnel'||props.get('structure')==='tunnel')continue;
+        const bridge=props.get('brunnel')==='bridge'||props.get('structure')==='bridge'||props.get('bridge')==='yes';
         for(const line of paths(geom,extent)){
+          // Preserve the full continuous centreline so intermediate nodes
+          // do not send the bridge back down to water level.
+          let span:Survey['roads'][number]|undefined;
           for(let j=1;j<line.length&&streets<2000;j++){
             const ends=segment(line[j-1],line[j]);
-            if(!ends)continue;
-            survey.roads.push({id:id+'-'+features++,line:ends.map(point),kind,width});
+            if(!ends){span=undefined;continue;}
+            const [a,b]=ends.map(point),last=span?.line.at(-1);
+            if(span&&last&&last[0]===a[0]&&last[1]===a[1])span.line.push(b);
+            else{
+              const road={id:id+'-'+features++,line:[a,b],kind,width,...(bridge?{bridge:true}:{})};
+              survey.roads.push(road);
+              if(bridge)span=road;
+            }
             streets++;
           }
         }

@@ -260,3 +260,15 @@ test('vegetation has a separate budget, clips rings, keeps holes and assigns a b
   assert.equal(lots.parks.length,256);assert.equal(lots.trees.length,512);
   assert.equal(lots.buildings.length,1);assert.equal(lots.roads.length,2);
 });
+
+test('bridge segments share a single span while ordinary roads and tunnels keep their existing rules',()=>{
+  const parts=[[[24,60],[70,60],[350,65],[510,65]]];
+  const bridge={type:2,parts,tags:[0,0,1,1]};
+  const data=readVectorTile(cell,Uint8Array.from(layer('transportation',[
+    bridge,{...bridge,tags:[0,0,1,2]},line,
+  ],['class','brunnel'],['footway','bridge','tunnel'])));
+  assert.equal(data.roads.length,3);
+  assert.equal(data.roads[0].bridge,true);
+  assert.equal(data.roads[0].line.length,4);
+  assert.ok(data.roads.slice(1).every(r=>!r.bridge&&r.line.length===2));
+});

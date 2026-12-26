@@ -11,7 +11,7 @@ Approche sans changer la caméra. Dans **Affichage et performances**, la ligne *
 - Le treuil vérifie le passage de la charge et du câble pendant le mouvement. Une nouvelle face peut annuler une insertion ou imposer une remise en vol de sécurité.
 - **Retirer les PLY** supprime les contacts du lot. Les obstacles OSM, les bases et le relief restent actifs. La Terre reste protégée du forage.
 
-Le pilote marche sur le relief terrestre. Un toit scanné ne devient pas un nouveau sol praticable. Les contrôles utilisent les triangles des relevés et des gabarits de sécurité. Ils ne simulent ni la déformation de la coque ni chaque pièce mobile du vaisseau.
+Dans SPEE 17, le pilote marche sur le relief terrestre. [SPEE 18 ajoute les niveaux praticables](terre-18.md) sur les ponts, les toits et les maillages PLY accessibles. Les contrôles utilisent les triangles des relevés et des gabarits de sécurité. Ils ne simulent ni la déformation de la coque ni chaque pièce mobile du vaisseau.
 
 ## Lire les bâtiments et les arbres
 

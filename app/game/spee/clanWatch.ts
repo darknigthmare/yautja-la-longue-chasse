@@ -1,6 +1,7 @@
 import type {SpeeState} from './simulation';
 import type {ExoTake} from './exoTrophies';
-import {benches,clanRoom,serviceNames} from './clanDeck';
+import {addCharge,availableCharge,fabricationSeconds,inChamber,newLife} from './shipLife';
+import {benches,clanRoom,fixtures,serviceNames} from './clanDeck';
 import {goods,units,type Stores} from './portMarket';
 import {resolveSite,validReport} from './places';
 import {consignment} from './freight';
@@ -9,6 +10,8 @@ export type Service=keyof typeof serviceNames|'circle';
 export const places={...serviceNames,circle:'Cercle du retour',bridge:'Passerelle',trophies:'Trophées',gate:'Hangar'};
 export type Stop=keyof typeof places;
 export const stops:Record<Stop,{x:number;z:number}>={
+  armory:{x:-23.9,z:61.5},archives:{x:-32,z:61.6},engine:{x:23.9,z:61.8},
+  lock:{x:29.8,z:62},caisson:{x:34.2,z:61.6},
   gate:{x:0,z:17},bridge:{x:-29.4,z:43},trophies:{x:0,z:43},circle:{x:0,z:85.5},
   medical:{x:-10.3,z:61.3},forge:{x:10.3,z:61.3},quarters:{x:-16.9,z:61.3},hold:{x:16.9,z:61.3}
 };
@@ -49,7 +52,8 @@ export function validWatch(w:Watch,time:number){
 export function serviceAt(p:{x:number;z:number}):Service|undefined{
   const room=clanRoom(p.x,p.z);
   if(room==='hall'&&Math.hypot(p.x,p.z-stops.circle.z)<2.35)return 'circle';
-  const b=benches.find(b=>b.room===room&&Math.hypot(p.x-b.x,p.z-b.z)<=3.35);
+  if(room==='lock')return 'lock';
+  const b=fixtures.find(b=>b.room===room&&Math.hypot(p.x-b.x,p.z-b.z)<=3.55)??benches.find(b=>b.room===room&&Math.hypot(p.x-b.x,p.z-b.z)<=3.35);
   return b?.room;
 }
 export function proofName(key:string){
@@ -70,9 +74,10 @@ export function evidence(s:SpeeState,takes:readonly ExoTake[]){
   for(const id of s.space?.charts?.freight?.delivered??[])keys.push('cargo:'+id);
   return keys.filter(k=>!w?.marks.includes(k)&&validKey(k));
 }
-export type DeckAction='order'|'rest'|'treat'|'make'|'fit'|'stow'|'call'|'replay'|'inscribe'|'dismiss'|'power';
-export type Services={rest:()=>void;treat:()=>void;whole:boolean};
+export type DeckAction='order'|'rest'|'treat'|'make'|'fit'|'stow'|'call'|'replay'|'inscribe'|'dismiss'|'power'|'fabricate'|'maskUp'|'cycle'|'seal'|'repair';
+export type Services={rest:()=>void;treat:()=>void;whole:boolean;repair?:()=>string|undefined};
 const serviceOf:Record<DeckAction,Service>={
+  fabricate:'engine',maskUp:'lock',cycle:'lock',seal:'caisson',repair:'caisson',
   order:'quarters',rest:'quarters',treat:'medical',make:'forge',fit:'hold',stow:'hold',
   call:'circle',replay:'circle',inscribe:'circle',dismiss:'circle',power:'hold',
 };
@@ -82,7 +87,28 @@ export function deckAction(s:SpeeState,takes:readonly ExoTake[],care:Services,ac
   if(s.phase!=='hangar'||!Object.hasOwn(serviceOf,action)||serviceAt(s.player)!==serviceOf[action])return;
   const w=s.watch??newWatch(),x=s.space?.charts?.exchange;
   let text='';
+  const h=s.shipLife??newLife();
   switch(action){
+    case 'fabricate':
+      if(h.job!==null||h.patches>=3||!w.bins.plate)return;
+      w.bins.plate--;h.job=s.time;s.shipLife=h;
+      text='Une plaque confiée à la relève. Suis la fabrication aux machines.';break;
+    case 'maskUp':
+      if(s.mask||h.cycle||h.pressure!==1)return;
+      s.mask=true;text='Masque en place. Sas prêt à être isolé.';break;
+    case 'cycle':
+      if(!s.mask||h.cycle||!inChamber(s))return;
+      h.cycle=h.pressure===1?'vent':'fill';s.shipLife=h;
+      text=h.cycle==='vent'?'Sas isolé. Décompression en cours.':'Sas isolé. Retour à la pression du bord.';break;
+    case 'seal':
+      if(h.pressure!==0||h.cycle||!h.patches||h.seal||!s.mask)return;
+      h.seal=true;h.patches--;text='Joint de secours installé sur la coque. Retourne au sas.';break;
+    case 'repair':{
+      if(h.pressure!==0||h.cycle||!h.patches||!s.mask||!h.seal||!care.repair)return;
+      const part=care.repair();
+      if(!part)return;
+      h.patches--;h.repairs++;text='Réparation effectuée · '+part;break;
+    }
     case 'order':
       if(w.shift!=='off')return;
       w.shift='requested';text='Le verrou de soute bat. Forge sa bague, puis fixe-la au fret.';break;
@@ -108,8 +134,8 @@ export function deckAction(s:SpeeState,takes:readonly ExoTake[],care:Services,ac
       text='Unités remises au clan · '+(moved-units(x.hold));break;
     }
     case 'power':
-      if(!s.space||!w.bins.cell||(s.space.reserve??100)>75)return;
-      w.bins.cell--;s.space.reserve=(s.space.reserve??0)+25;text='Réserve de vol · +25 points';break;
+      if(!s.space||!w.bins.cell||availableCharge(s.space)>75||s.space.interstellar?.leg||s.space.voyage?.jump)return;
+      w.bins.cell--;addCharge(s.space);text='Réserve de vol · +25 points';break;
     case 'call':
       if(w.pending||!id||!evidence(s,takes).includes(id))return;
       w.pending={id,start:s.time};text='Le témoin rejoint le cercle.';break;
@@ -129,11 +155,26 @@ export function deckAction(s:SpeeState,takes:readonly ExoTake[],care:Services,ac
 }
 
 export const shiftHint={off:'Prends le quart dans les quartiers.',requested:'Forge la bague du verrou.',forged:'Fixe la bague dans la soute.',fitted:'Le verrou tient.'};
-export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean){
+export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean,damage?:string){
   const at=serviceAt(s.player),w=s.watch??newWatch(),log=s.space;
   const options:{action:DeckAction;title:string;id?:string;disabled:boolean}[]=[];
   const add=(action:DeckAction,title:string,disabled=false,id?:string)=>options.push({action,title,id,disabled});
+  const h=s.shipLife??newLife();
   switch(at){
+    case 'engine':
+      if(h.job!==null)add('fabricate','Fabrication · '+Math.ceil(fabricationSeconds-s.time+h.job)+' s',true);
+      else add('fabricate',h.patches>=3?'Étagère pleine':w.bins.plate?'Commander un renfort · 1 plaque':'Plaque requise · voir la soute',!w.bins.plate||h.patches>=3);
+      break;
+    case 'lock':
+      if(!s.mask)add('maskUp','Mettre le masque');
+      else if(h.cycle)add('cycle','Pression · '+Math.round(100*h.pressure)+' %',true);
+      else if(!inChamber(s))add('cycle','Éloigne-toi de la porte',true);
+      else add('cycle',h.pressure?'Isoler et décompresser':'Repressuriser le sas');
+      break;
+    case 'caisson':
+      if(!h.seal)add('seal',h.patches?'Installer le joint · 1 renfort':'Commander un renfort aux machines',!h.patches);
+      else add('repair',damage?h.patches?'Réparer · '+damage:'Renfort requis aux machines':'Aucune avarie réparable',!damage||!h.patches);
+      break;
     case 'quarters':
       if(w.shift==='off')add('order','Prendre le premier quart');
       add('rest','Reprendre son souffle');break;
@@ -145,7 +186,7 @@ export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean){
       if(w.shift==='forged')add('fit','Fixer la bague du verrou');
       const cargo=log?.charts?.exchange?.hold;
       if(cargo&&units(cargo))add('stow','Ravitailler le clan · '+units(cargo),goods.every(k=>!cargo[k]||w.bins[k]===binLimit));
-      if(log?.reserve!==undefined)add('power','Recharger le vaisseau · 1 cellule',!w.bins.cell||log.reserve>75);
+      if(log)add('power','Recharger le vaisseau · 1 cellule',!w.bins.cell||availableCharge(log)>75||!!log.interstellar?.leg||!!log.voyage?.jump);
       break;
     }
     case 'circle':{

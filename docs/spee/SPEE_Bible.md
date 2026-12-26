@@ -831,3 +831,13 @@ Depuis la [livraison 16](../spee-livraison/bible-spee-16.md), la [livraison 17](
 - [Visibilité](../spee-livraison/visibilite-17.md). Hi-Z et confirmation différée sur WebGL 2, repli conservateur si le test est indisponible. Mesurer sur un GPU physique avant d’attribuer un gain de cadence.
 - [Passages et mémoire du vivant](../spee-livraison/persistance-17.md). Deux accès par galerie, identité de naissance et conservation bornée des régions.
 - [Classeur de contrôle](../spee-livraison/SPEE-17-suivi.xlsx). Les essais manuels et les cotations initiales sont séparés des feuilles historiques.
+
+## Chapitre jouable 18 · Traversées
+
+Le [chapitre 18](../spee-livraison/bible-spee-18.md) prolonge le bord et les itinéraires de surface du chapitre précédent.
+
+- [Vaisseau-mère](../spee-livraison/bord-18.md). Relève du pilote, équipement, consultation des archives, travail aux machines et intervention dans le sas.
+- [Terre](../spee-livraison/terre-18.md). Accès aux toits par les rampes, franchissement des ponts à plusieurs niveaux et treuil depuis l’appui réel du joueur.
+- [Univers](../spee-livraison/persistance-18.md). Accès latéraux aux galeries, éboulements partagés, reprise des pâturages et mémoire de 128 régions.
+- [Rendu](../spee-livraison/visibilite-18.md). Dessin indirect du catalogue stellaire et préparation des anneaux de relief. Les essais logiciels ne mesurent pas la cadence sur matériel physique.
+- [Classeur de contrôle](../spee-livraison/SPEE-18-suivi.xlsx). Deux feuilles nouvelles réunissent 19 parcours de recette et les 13 destinations du plan du bord. Les 32 feuilles précédentes sont conservées.

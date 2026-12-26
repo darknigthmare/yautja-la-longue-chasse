@@ -49,7 +49,7 @@ export function readInstruments(s:SpeeState,m?:TerrainModel) {
       s.phase==='landed'?'RAMPE OUVERTE':approach?'ZONE LIBRE':s.phase==='ascent'?'MONTÉE':'DESCENTE')};
 }
 
-function bezel(spec:FlagshipHullSpec) {
+export function bezel(spec:FlagshipHullSpec) {
   const {palette,cockpit}=spec;
   const steel=new T.Color(palette.plate).getHex(),brass=new T.Color(palette.trim).getHex();
   const iron=new T.Color(palette.hull).multiplyScalar(.46).getHex(),cyan=new T.Color(cockpit.displays[1]).getHex();
@@ -57,6 +57,27 @@ function bezel(spec:FlagshipHullSpec) {
   b.box(iron,0,0,-.045,1.56,.422,.075);
   b.box(steel,0,0,-.079,1.61,.34,.079);
   for(const s of [-1,1]) {
+    // Cockpit-specific fittings stay outside the active 1.46 m screen.
+    if(cockpit.props.includes('wide-angular-viewport')){
+      for(let j=0;j<3;j++){
+        const x=s*(.76+j*.035);
+        b.beam(steel,[x,.14,-.04],[x+s*.095,.235,-.09],.025);
+        b.box(cyan,x,.12,-.008,.014,.025,.01,true);
+      }
+    }else if(cockpit.props.includes('rotor-levers')){
+      b.add(new T.TorusGeometry(.056,.013,6,16),brass,s*.8,0,.004);
+      b.add(new T.CylinderGeometry(.036,.038,.06,8).rotateX(PI/2),0xdec697,s*.8,0,.021);
+      b.beam(brass,[s*.8,0,.047],[s*.86,.062,.1],.017);
+    }else if(cockpit.props.includes('close-set-military-panels')){
+      for(let j=0;j<6;j++){
+        b.box(iron,s*.776,j*.037-.089,.006,.071,.032,.031);
+        b.box(j===1?cyan:steel,s*.776,j*.037-.089,.023,.05,.009,.006,j===1);
+      }
+    }else{
+      b.beam(brass,[s*.74,-.065,.001],[s*.78,.038,.001],.015);
+      b.beam(brass,[s*.78,.038,.001],[s*.82,-.065,.001],.015);
+      b.box(cyan,s*.78,-.063,.001,.079,.012,.014,true);
+    }
     b.box(brass,0,.209*s,-.038,1.37,.017,.032);
     for(let i=0;i<5;i++) b.box(i===0?cyan:steel,s*(.684-i*.042),.201,-.009,.024,.009,.01,i===0);
     for(const t of [-1,1]) {

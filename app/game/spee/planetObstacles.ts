@@ -1,5 +1,6 @@
 import { WGS84, MONACO, OSM_SITES, wrapLongitude } from './geo.ts';
 import { localRegions, osmRegion, polygonHit, type City, type GroundPoint } from './osm.ts';
+import {roofSurface} from './planetRoofs.ts';
 import { hasPlanetDEM, planetDemRevision } from './planetDEM.ts';
 import {scansActive,scanTop} from './planetScanContacts.ts';
 import { legacyCoast,surfaceHeight } from './planetSurface.ts';
@@ -11,7 +12,21 @@ type Road=Survey['roads'][number];
 type Bounds={x0:number;x1:number;z0:number;z1:number};
 type Feature=Bounds & {record:Outline; revision?:number; projected?:City['buildings'][number]};
 export type RoadPiece={a:GroundPoint;b:GroundPoint;left:GroundPoint;right:GroundPoint;kind:string;
-  width:number;radius:number;offset:number;length:number};
+  width:number;radius:number;offset:number;length:number;deck?:BridgeDeck};
+type BridgeDeck={length:number;start:number;end:number;rise:number};
+export const slabThickness=.36,parapetHeight=.92,parapetWidth=.12,pierRadius=.46;
+// Place supports away from both landings and leave the middle span open.
+// The interval is shared by rendering and the collision broad phase.
+export function pierSpacing(deck:BridgeDeck){
+  return deck.length/(2*Math.floor(deck.length/54)+1);
+}
+// Bridge tags rarely specify surveyed clearance. Join both mapped ends at
+// the measured banks and cap the estimated rise by the available run.
+export function deckHeight(deck:BridgeDeck,distance:number){
+  const {start,end,length,rise}=deck;
+  return start+(end-start)*distance/length+.075+Math.min(rise,.28*distance,.28*(length-distance));
+}
+export type Volume={kind:'bridge'|'roof';base:number;top:number;inside:boolean;grade:number;peak?:number};
 const paths=new Set(['footway','pedestrian','steps','path','track','cycleway']);
 export type CityCell=Bounds & {buildings:Feature[];roads:RoadPiece[]};
 const districts=OSM_SITES.map(site=>osmRegion(site)!);
@@ -188,6 +203,16 @@ function prepare(data:Survey,streamed:boolean) {
     }
   }
   let wallsReady=false,ready=false;
+  // Index the handful of marked bridges independently. A cold landing
+  // probe must not project all the unrelated streets, parks and trees.
+  const bridges=data.roads.filter(r=>r.bridge);
+  const hasBridges=!!bridges.length;
+  let spansReady=!hasBridges;
+  function* indexBridges(){
+    for(const record of bridges)yield* street(record);
+    spansReady=true;
+  }
+  const spans=indexBridges();
   function* index() {
     let count=0;
     for(const record of data.buildings){
@@ -197,7 +222,8 @@ function prepare(data:Survey,streamed:boolean) {
       assign(feature,feature);
     }
     wallsReady=true;probe=undefined;
-    for(const record of data.roads)yield* street(record);
+    while(!spansReady){spans.next();if(!spansReady)yield;}
+    for(const record of data.roads)if(!record.bridge)yield* street(record);
     for(const tree of data.trees){
       const p=project(tree),k=key(p.x,p.z);
       let group=groves.get(k);
@@ -226,11 +252,25 @@ function prepare(data:Survey,streamed:boolean) {
   }
   const task=index();
   function advance(){task.next();}
+  const updates=new WeakMap<BridgeDeck,()=>void>();
   let segments=0;
-  function* street({width,kind,line}:Road) {
+  function* street({width,kind,line,bridge}:Road) {
     if(line.length<2||width<=0)return;
     let a=project(line[0]),offset=0;
     let previous:RoadPiece|undefined;
+    const deck=bridge?{start:0,end:0,length:0,rise:0}:undefined;
+    if(deck){
+      let revision=-Infinity;
+      const banks=()=>{
+        const current=hasPlanetDEM()?planetDemRevision():-1;
+        if(current!==revision){
+          revision=current;
+          const [x,y]=line[0],[u,v]=line.at(-1)!;
+          deck.start=surfaceHeight(y,x);deck.end=surfaceHeight(v,u);
+        }
+      };
+      updates.set(deck,banks);banks();
+    }
     const radius=width*.5+(paths.has(kind)?0:Math.min(.95,width*.15));
     for(let i=1;i<line.length;i++){
       if(++segments===128){yield;segments=0;}
@@ -241,7 +281,7 @@ function prepare(data:Survey,streamed:boolean) {
       }
       const r=radius+.7;
       const normal={x:(a.z-b.z)/length,z:(b.x-a.x)/length};
-      const piece:RoadPiece={a,b,width,kind,length,offset,radius,left:normal,right:normal};
+      const piece:RoadPiece={a,b,width,kind,length,offset,radius,left:normal,right:normal,deck};
       if(previous){
         // Share the miter at a bend. A bounded join keeps hairpins from
         // producing long triangular spikes outside the mapped street.
@@ -253,6 +293,7 @@ function prepare(data:Survey,streamed:boolean) {
         z0:Math.min(a.z,b.z)-r,z1:Math.max(a.z,b.z)+r},undefined,piece);
       offset+=length;a=b;previous=piece;
     }
+    if(deck){deck.length=offset;deck.rise=Math.min(5.2,.10*offset);}
   }
   function building(f:Feature) {
     const revision=legacyCoast()?-2:hasPlanetDEM()?planetDemRevision():-1;
@@ -293,6 +334,69 @@ function prepare(data:Survey,streamed:boolean) {
     }
     return high;
   }
+  function volumes(x:number,z:number,radius:number,visit:(v:Volume)=>void,onlyBridges=false,point?:{lat:number;lon:number}){
+    if(onlyBridges&&!hasBridges)return;
+    while(!spansReady)spans.next();
+    function walls(features:Feature[]){
+      for(const f of features){
+        if(x+radius<f.x0||x-radius>f.x1||z+radius<f.z0||z-radius>f.z1)continue;
+        const b=building(f);
+        const inside=polygonHit(b,x,z);
+        if(!inside&&!polygonHit(b,x,z,radius))continue;
+        const surface=roofSurface(b,x,z);
+        visit({kind:'roof',base:b.minHeight?b.roof-b.height+b.minHeight:-Infinity,top:surface.height,
+          inside,grade:surface.grade});
+      }
+    }
+    const local=!onlyBridges&&!wallsReady&&point&&radius<=32&&e-w<.25&&n-s<.25&&Math.abs(point.lat)<84;
+    if(local)walls(nearbyWalls(x,z,point.lat,point.lon));
+    else if(!onlyBridges)while(!wallsReady)advance();
+    for(let i=Math.floor((x-radius)/side);i<=Math.floor((x+radius)/side);i++){
+      for(let j=Math.floor((z-radius)/side);j<=Math.floor((z+radius)/side);j++){
+        const bin=bins.get(i+j*65536);
+        if(!bin)continue;
+        if(!onlyBridges&&!local)walls(bin.walls);
+        if(!hasBridges)continue;
+        for(const piece of bin.roads){
+          const {deck,a,b,length,offset}=piece;
+          if(!deck||!deck.length)continue;
+          const dx=(b.x-a.x)/length,dz=(b.z-a.z)/length;
+          const u=(x-a.x)*dx+(z-a.z)*dz;
+          const across=Math.abs((z-a.z)*dx-(x-a.x)*dz);
+          const gap=Math.max(0,across-piece.radius);
+          if(gap>radius)continue;
+          const reach=Math.sqrt(radius*radius-gap*gap);
+          if(u< -reach||u>length+reach)continue;
+          updates.get(deck)!();
+          const d=offset+Math.max(0,Math.min(length,u));
+          const top=deckHeight(deck,d),slope=(deck.end-deck.start)/deck.length;
+          const grade=Math.abs(slope+(.28*d<deck.rise?.28:.28*(deck.length-d)<deck.rise?-.28:0));
+          // The pilot samples the centre. The hull and the ceiling test use
+          // both extrema of the swept interval, including slope changes.
+          const left=offset+Math.max(0,u-reach),right=offset+Math.min(length,u+reach);
+          const a0=deckHeight(deck,left),a1=deckHeight(deck,right),k=deck.rise/.28;
+          let peak=Math.max(a0,a1);
+          if(k>left&&k<right)peak=Math.max(peak,deckHeight(deck,k));
+          if(deck.length-k>left&&deck.length-k<right)peak=Math.max(peak,deckHeight(deck,deck.length-k));
+          visit({kind:'bridge',base:Math.min(a0,a1)-slabThickness,top,peak,
+            inside:gap===0&&u>=-1e-6&&u<=length+1e-6,grade});
+          if(piece.radius>=.9&&across+radius>=piece.radius-parapetWidth){
+            visit({kind:'bridge',base:top,top:top+parapetHeight,peak:peak+parapetHeight,
+              inside:false,grade:Infinity});
+          }
+          if(across<=radius+pierRadius&&deck.length>=54){
+            const interval=pierSpacing(deck);
+            for(let k=Math.max(1,Math.ceil((left-pierRadius)/interval));k*interval<=right+pierRadius;k++){
+              const d=k*interval;
+              if(d>=deck.length-.001||d<offset||d>=offset+length||
+                Math.hypot(across,u+offset-d)>radius+pierRadius)continue;
+              visit({kind:'bridge',base:-Infinity,top:deckHeight(deck,d)-slabThickness,inside:false,grade:Infinity});
+            }
+          }
+        }
+      }
+    }
+  }
   function paved(x:number,z:number) {
     while(!ready)advance();
     const bin=bins.get(key(x,z));
@@ -304,7 +408,7 @@ function prepare(data:Survey,streamed:boolean) {
     }
     return roof(x,z,.65)!==null;
   }
-  const result={id:data.id,lat,lon,locate,building,cells,roof,paved,installed:localRegions.size,
+  const result={id:data.id,lat,lon,locate,building,cells,roof,paved,volumes,hasBridges,refreshDeck:(deck:BridgeDeck)=>updates.get(deck)!(),installed:localRegions.size,
     trees:data.trees,treesAt,hasParks:data.parks.length>0,hasOrchards:data.parks.some(p=>p.cover==='orchard'),
     park,greenAt,streamed,contains:(y:number,x:number,margin=0)=>near(data,y,x,margin),
     advance,get ready(){return ready;},
@@ -323,6 +427,10 @@ export function cityRoof(lat:number,lon:number,radius=0,ceiling=Infinity):number
     const {x,z}=d.locate(lat,lon);
     const roof=d.roof(x,z,radius,lat,lon,ceiling);
     if(roof!==null&&(high===null||high<roof))high=roof;
+    if(d.hasBridges)d.volumes(x,z,radius,v=>{
+      const top=v.peak??v.top;
+      if(v.base<=ceiling&&(high===null||top>high))high=top;
+    },true);
   }
   return high;
 }

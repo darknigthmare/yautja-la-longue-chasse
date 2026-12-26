@@ -21,7 +21,7 @@ type Extract = {
   buildings: (Outline & BuildingStyle & { height: number })[];
   parks: (Outline & {cover?:Cover})[];
   water: Outline[];
-  roads: { id: string | number; line: Coordinates[]; width: number; kind: string }[];
+  roads: { id: string | number; line: Coordinates[]; width: number; kind: string; bridge?: boolean }[];
   trees: Coordinates[];
 };
 // Imported maps are selected by content ID only. Installing a different

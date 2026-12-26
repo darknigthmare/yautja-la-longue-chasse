@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {ClanPlant} from './ClanPlant';
+import {fabricationSeconds,type ShipLife} from './shipLife';
 import {Panels} from './Panels';
 import {benches,clanDeck} from './clanDeck';
 import {animateHunter} from './models';
@@ -20,7 +22,6 @@ function workshop(){
     const length=d.end-d.entrance,cx=x(d.entrance+length/2);
     box(iron,cx,-.10,mid,length,.2,depth);
     box(iron,cx,d.high+.1,mid,length,.2,depth);
-    box(coal,x(d.end),d.high/2,mid,.22,d.high,depth);
     for(const z of [d.front,d.back]){
       box(coal,cx,d.high/2,z,length, d.high,.18);
       for(let i=0;i<16;i++){
@@ -100,7 +101,16 @@ function workshop(){
 
 // Motion follows simulation time, including on reload. Both caretakers move
 // through the centre of their bulkhead opening, away from the work benches.
-export function duty(i:number,time:number,w?:Watch){
+export function duty(i:number,time:number,w?:Watch,life?:ShipLife){
+  if(i===3){
+    const age=life?.job!=null?time-life.job:Infinity;
+    // Keep a free lane between the panel and the outgoing gangway. The
+    // mechanic rejoins the same patrol at the end of the work order.
+    const u=Math.max(0,Math.min(1,age/2,(fabricationSeconds-age)/2));
+    const x=25.26+(1-u)*.92*cos(time*PI/6);
+    return {x,z:61.16,yaw:u===1?0:sin(time*PI/6)<0?-PI/2:PI/2,
+      moving:u<1,hand:u===1};
+  }
   if(i===2){
     const since=w?.pending?time-w.pending.start:Infinity,after=time-(w?.last??-100);
     const k=Number.isFinite(since)?Math.min(1,since/riteTime):Math.max(0,Math.min(1,1-(after-2)/riteTime));
@@ -116,6 +126,7 @@ export function duty(i:number,time:number,w?:Watch){
 export class ClanWorkshop{
   readonly root=new T.Group();
   private service=workshop();
+  private plant=new ClanPlant();
   readonly actors=new T.Group();
   private crew:T.Group[]=[];
   private ring=new T.Mesh(new T.RingGeometry(1.72,1.8,64).rotateX(-PI/2),new T.MeshBasicMaterial({color:amber,toneMapped:false}));
@@ -136,10 +147,11 @@ export class ClanWorkshop{
     }
     this.ring.position.set(0,.035,85.5);
     this.lock.position.set(16.9,1.37,59.49);
-    this.service.add(this.lock);
+    this.service.add(this.lock,this.plant.root);
     this.root.add(this.actors,this.service,b.build('return-circle'),this.ring);
   }
-  update(p:{x:number;z:number},time:number,w?:Watch){
+  update(p:{x:number;z:number},time:number,w?:Watch,life?:ShipLife,arms?:import('./exoArsenal').Loadout){
+    if(p.z>36&&p.z<84)this.plant.update(p.x,time,life,arms);
     this.lock.visible=w?.shift==='fitted';
     this.service.visible=p.z>36&&p.z<84;
     const ceremony=!!w?.pending,last=w?.last;
@@ -148,11 +160,11 @@ export class ClanWorkshop{
     const count=Math.min(12,w?.marks.length??0);
     for(let i=0;i<12;i++)this.marks[i].visible=i<count;
     let made=false;
-    for(let i=0;i<3;i++){
-      const pose=duty(i,time,w),dist=Math.hypot(pose.x-p.x,pose.z-p.z);
+    for(let i=0;i<4;i++){
+      const pose=duty(i,time,w,life),dist=Math.hypot(pose.x-p.x,pose.z-p.z);
       let actor=this.crew[i];
       if(!actor&&dist<24&&!made){
-        actor=this.crew[i]=yautja(['north','plains','ancient'][i]);
+        actor=this.crew[i]=yautja(['north','plains','ancient','city'][i]);
         made=true;this.actors.add(actor);
       }
       if(!actor)continue;

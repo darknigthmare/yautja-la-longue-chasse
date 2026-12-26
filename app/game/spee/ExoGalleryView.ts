@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {DEPTH,GALLERY_WIDTH,galleryFront,tunnelRoof} from './gallery';
+import {bridgePoint,DEPTH,GALLERY_WIDTH,galleryFront,tunnelRoof} from './gallery';
 import {fallAt} from './voxel';
 import {travel,type ExoTerrain} from './exoTerrain';
 import type {ExoSurface} from './exoSurface';
@@ -52,16 +52,17 @@ export class ExoGalleryView{
     this.stones.visible=false;
     if(!chart||!at||!at.underground||e.alert<=4.64)return;
     const rock=at.site.volume&&fallAt(at.site.volume);
-    if(!at.site.blocked&&!rock)return;
-    const centre=galleryFront(at.local)+(rock?.d??0),dd=at.d-centre,dt=at.t-(rock?.t??0);
+    const slide=at.local.slide&&at.local.junction?bridgePoint(at.local,at.local.slide/4,0):undefined;
+    if(!at.site.blocked&&!rock&&!slide)return;
+    const centre=slide?.d??galleryFront(at.local)+(rock?.d??0),dd=at.d-centre,dt=at.t-(slide?.t??rock?.t??0);
     const reach=Math.max(.001,Math.hypot(dd,dt));
     const obj=this.part,start=chart.position(at.site),yaw=chart.yaw(at.site,at.site.heading);
     const u=Math.sin(yaw),v=Math.cos(yaw);
     for(let i=0;i<this.stones.instanceMatrix.count;i++){
       const time=Math.max(0,6-e.alert-(i*7%11)*.047);
       const spread=Math.sin(i*93.23),radius=1.55+time*.72;
-      const d=rock?centre+(dd*radius-dt*.81*spread)/reach:centre-.2-Math.min(.94,time)*(.8+(i*7%13)/9);
-      const t=rock?rock.t+(dt*radius+dd*.81*spread)/reach:1.99*spread;
+      const d=rock||slide?centre+(dd*radius-dt*.81*spread)/reach:centre-.2-Math.min(.94,time)*(.8+(i*7%13)/9);
+      const t=rock||slide?(slide?.t??rock!.t)+(dt*radius+dd*.81*spread)/reach:1.99*spread;
       const x=start.x+u*d+v*t,z=start.z-v*d+u*t;
       const floor=chart.surface(x,z)+(rock?.y??-DEPTH);
       const fall=(rock?2.45:tunnelRoof(t)+DEPTH-.1)-5*time*time;

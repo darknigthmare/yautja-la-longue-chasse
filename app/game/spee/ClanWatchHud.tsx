@@ -1,15 +1,20 @@
 import {useState} from 'react';
 import type {Expedition,Frame} from './Expedition';
 import {newWatch,places,proofName,shiftHint,stops,type Stop} from './clanWatch';
+import {availableCharge,newLife,routing} from './shipLife';
+import {mains,wrists} from './exoArsenal';
+import {casters,rangeds} from './exoLaunchers';
 import css from './ClanWatchHud.module.css';
 
-const route:Stop[]=['quarters','hold','medical','forge','circle','bridge','trophies','gate'];
+const route:Stop[]=['quarters','hold','medical','forge','armory','archives','engine','lock','caisson','circle','bridge','trophies','gate'];
 
-export function ClanWatchHud({f,game}:{f:Frame;game:Expedition}){
+export function ClanWatchHud({f,game,reportName}:{f:Frame;game:Expedition;reportName:(key:string)=>string}){
   const [map,show]=useState(false);
   if(!f.aboard)return null;
-  const {goal,at,options,notice}=f.aboard;
+  const {goal,at,options,notice,arms,damage}=f.aboard;
   const {player,watch}=f.s,w=watch??newWatch(),bins=w.bins;
+  const h=f.s.shipLife??newLife(),status=routing(f.s);
+  const receipts=f.s.space?.charts?.freight?.delivered??[];
   const dist=(k:Stop)=>Math.ceil(Math.hypot(stops[k].x-player.x,stops[k].z-player.z));
   const hint=w.shift==='fitted'&&!w.marks.includes('watch')?'Présente la bague au cercle du retour.':shiftHint[w.shift];
   return <section className={css.deck} aria-label="Vie du bord">
@@ -20,19 +25,38 @@ export function ClanWatchHud({f,game}:{f:Frame;game:Expedition}){
           <path d="M12 2v20M3 9h18M3 6v6m18-6v6M5 18l7 4 7-4M7 5l5-3 5 3"/></svg>
         Plan du bord <span>{map?'Fermer ×':'›'}</span>
       </button>}
+    {status&&!goal&&<small className={css.flight} data-deck-flight>{status} · {Math.floor(availableCharge(f.s.space))} %</small>}
     {map?<div className={css.body}>
       <strong>Guidage à pied</strong><small>Reprends la main en marchant ou en tournant la caméra.</small>
       <div className={css.grid}>{route.map(k=><button key={k} data-deck-route={k} onClick={()=>{show(false);game.guideDeck(k);}}>
         {places[k]} <small>{dist(k)} m</small>
       </button>)}</div>
-      <p>{hint}</p>
+      <p>{f.s.underway?'Retourne à la passerelle pour reprendre le pilotage.':hint}</p>
       <strong>Registre · {w.marks.length}</strong>
       {[...w.marks].reverse().map(k=><small key={k}>{proofName(k)}</small>)}
     </div>:!goal&&at?<div className={css.body} data-deck-near={at}>
       <strong>{places[at]}</strong>
       {at==='circle'?<small>Registre · {w.marks.length} {w.pending?' · '+proofName(w.pending.id):''}</small>:
         <small>{bins.plate} plaques · {bins.aid} soins · {bins.cell} cellules</small>}
-      {notice?<p role="status">{notice}</p>:<small>{hint}</small>}
+      {notice?<p role="status">{notice}</p>:!['armory','archives','engine','lock','caisson'].includes(at)&&<small>{hint}</small>}
+      {arms&&([['main','Arme tenue',mains],['wrist','Poignets',wrists],['caster','Épaule',casters],['ranged','À distance',rangeds]] as const).map(([slot,name,list])=>
+        <label key={slot}>{name}<select data-deck-arm={slot} value={arms[slot]} onChange={e=>game.arm(slot,e.currentTarget.value)}>
+          {list.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}
+        </select></label>)}
+      {at==='archives'&&<>
+        <strong>Rapports · {f.s.reports.length}</strong>
+        {f.s.reports.map(k=><small key={k}>{reportName(k)}</small>)}
+        <strong>Livraisons · {receipts.length}</strong>
+        {receipts.map(k=><small key={k}>{proofName('cargo:'+k)}</small>)}
+        <strong>Cérémonies · {w.marks.length}</strong>
+        {w.marks.map(k=><small key={k}>{proofName(k)}</small>)}
+        {!f.s.reports.length&&!receipts.length&&!w.marks.length&&<small>Dépose un rapport au hangar, livre une cargaison ou participe au cercle du retour.</small>}
+      </>}
+      {(at==='engine'||at==='caisson')&&<>
+        <small>Renforts · {h.patches} / 3 · {h.repairs} réparation{h.repairs!==1?'s':''}</small>
+        <small>{h.seal?'Joint posé · retour en 4 s':'Joint à poser dans le caisson extérieur'}{damage?' · Avarie · '+damage:''}</small>
+      </>}
+      {at==='lock'&&<small data-pressure={h.pressure}>{h.cycle?'Deux portes verrouillées':h.pressure?'Porte intérieure ouverte':'Porte extérieure ouverte'} · {Math.round(h.pressure*100)} %</small>}
       {at==='circle'&&!options.length&&<small>Apporte la bague du quart, un rapport achevé, un reçu de fret ou une prise admissible déjà accrochée.</small>}
       {w.pending?.replay&&at==='circle'&&<small>Souvenir · La relecture ne change ni l’honneur ni le propriétaire.</small>}
       {options.map(o=><button key={o.id??o.action} data-deck-action={o.action} disabled={o.disabled}

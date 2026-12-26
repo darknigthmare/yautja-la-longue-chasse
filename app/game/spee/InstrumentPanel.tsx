@@ -117,6 +117,14 @@ export function Preferences({game,f}:View) {
     <button aria-pressed={f.metrics} onClick={()=>game.metrics()}>Compteur de performances</button>
     {v&&<p data-spee-visibility={v.cover.mode}>
       Relief · {v.terrain.drawn} / {v.terrain.tiles} tuiles · {v.terrain.resident} anneaux en mémoire<br/>
+      {v.terrain.resident>0&&<span data-spee-prefetch={v.terrain.warm}>
+        Relief · RAM {mib(v.terrain.cpuBytes)} / {mib(v.terrain.cpuLimit)} Mio · VRAM {mib(v.terrain.gpuBytes)} / {mib(v.terrain.gpuLimit)} Mio<br/>
+        Anticipation · {v.terrain.warm} points préparés · {v.terrain.reused} réutilisés
+        {v.terrain.lead>0&&' · niveau plus fin dans '+v.terrain.lead.toLocaleString('fr-FR',{maximumFractionDigits:1})+' s'}<br/>
+      </span>}
+      {v.stars.stars>0&&<span data-spee-indirect={v.stars.active}>
+        Étoiles · {v.stars.active?'WebGPU indirect':'WebGL'} · {v.stars.draws} calculs · {v.stars.reused} réutilisations · {mib(v.stars.bytes)} Mio<br/>
+      </span>}
       Quartiers · {v.city.drawn} / {v.city.resident} · {mib(v.city.bytes)} / {mib(v.city.budget)} Mio<br/>
       Végétation · {v.cover.mode} · {format(v.cover.visible)} / {format(v.cover.tested)} dans le champ<br/>
       Détail · portée à {Math.round(100/v.view.detailScale)} % · {v.view.uploadBudget/1024} Kio de préparation<br/>

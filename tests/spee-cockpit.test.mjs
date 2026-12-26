@@ -7,13 +7,14 @@ import { Raycaster, Vector3 } from 'three';
 const { outputFiles } = await build({
   stdin: { resolveDir: fileURLToPath(new URL('../', import.meta.url)), contents: `
     export { PilotSeat,mounting } from './app/game/spee/PilotSeat';
-    export { readInstruments } from './app/game/spee/Cockpit';
+    export {FLAGSHIP_HULL_IDS,flagshipHull} from './app/game/systems/flagshipHulls';
+    export { bezel,readInstruments } from './app/game/spee/Cockpit';
     export { createSpeeState } from './app/game/spee/simulation';
     export { hangarBlocked, hangarFloor } from './app/game/spee/Hangar';
     export { createShip } from './app/game/spee/models';
   ` }, bundle: true, write: false, platform: 'node', format: 'esm',
 });
-const { PilotSeat,mounting,readInstruments, createSpeeState, hangarBlocked, hangarFloor, createShip } = await import(
+const { FLAGSHIP_HULL_IDS,flagshipHull,bezel,PilotSeat,mounting,readInstruments, createSpeeState, hangarBlocked, hangarFloor, createShip } = await import(
   'data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
 
 test('the console derives the local datum, heading and target without writing flight state', () => {
@@ -88,4 +89,23 @@ test('the hangar pilot crosses the folded seat and closes each hand on its own s
   }
   controls.update(true,false,16/9,.5,0,.4);
   assert.ok(!left.visible&&!right.visible);
+});
+
+test('each of the four hulls has distinct console fittings outside the flight display',()=>{
+  const counts=new Set();
+  for(const id of FLAGSHIP_HULL_IDS){
+    const panel=bezel(flagshipHull(id));
+    let vertices=0;
+    panel.traverse(o=>{
+      if(!o.isMesh)return;
+      const p=o.geometry.getAttribute('position');
+      vertices+=p.count;
+      for(let i=0;i<p.count;i++){
+        if(p.getZ(i)>.0001)assert.ok(Math.abs(p.getX(i))>=.73||Math.abs(p.getY(i))>=.1825,id);
+      }
+      o.geometry.dispose();o.material.dispose();
+    });
+    counts.add(vertices);
+  }
+  assert.equal(counts.size,4);
 });

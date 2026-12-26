@@ -200,8 +200,8 @@ function Hud({f,game}:View) {
     {foot&&<Sensor f={f}/>}
     <div className={css.mission} data-region={field||crossing}>
       <div className={css.eyebrow}>{aboard?'Clan Ship':crossing?'Larvotto · '+stopCount(s.verified)+' / 2':field?'Riviera · '+stopCount(s.verified)+' / 3':f.id==='earth'?f.site.name:BODY[f.id].name+' · '+f.site.name}</div>
-      <h2>{p==='descent'&&f.spec.vacuum?'Descente orbitale':phases[p]}</h2>
-      {sensors&&f.distance!==null&&!f.aboard?.goal&&!f.aboard?.at&&<div className={css.bearing} data-spee-bearing={f.bearing}>
+      <h2>{p==='hangar'&&clanPlace(s.player)?clanPlace(s.player):p==='descent'&&f.spec.vacuum?'Descente orbitale':phases[p]}</h2>
+      {sensors&&!s.underway&&f.distance!==null&&!f.aboard?.goal&&!f.aboard?.at&&<div className={css.bearing} data-spee-bearing={f.bearing}>
         <span style={{transform:'rotate('+f.bearing+'rad)'}}>↑</span>
         {f.remaining!==undefined?measure(f.remaining):f.distance.toFixed(1)+' m'} · {crossing?(s.observed?'Treuil':s.verified?'Sous le pont':'Tablier'):foot?(s.observed||f.stopDone||!s.supply?(s.insertion==='ship'?'Rampe':s.insertion==='pod'?'Capsule':'Extraction'):eva?'Dépôt '+(s.samples+1):s.tracker?'Indice '+(s.traces+1):regional?stops[s.waypoint]:f.osm?'Balise':'Faune'):flying&&regional?stops[s.waypoint]:flying||p==='fall'?'Aire de pose':s.visited?'Borne de rapport':'Siège pilote'}
       </div>}
@@ -216,7 +216,7 @@ function Hud({f,game}:View) {
       {p==='launch'&&<small>Sortie · {Math.abs(s.ship.z).toFixed(1)} m · ×1</small>}
       {s.reports.length>0&&p==='hangar'&&<small>Rapports déposés · {s.reports.length}</small>}
     </div>
-    {p==='hangar'&&<ClanWatchHud game={game} f={f}/>}
+    {p==='hangar'&&<ClanWatchHud game={game} f={f} reportName={reportName}/>}
     {crossing&&sensors&&<LevelSurvey f={f}/>}
     {field&&sensors&&<Itinerary f={f} game={game}/>}
     {eva&&<SurveyMap f={f}/>}
@@ -262,7 +262,7 @@ function Hud({f,game}:View) {
     <div className={css.actions}>
       {p==='hangar'&&<button data-spee-action="equipment" onClick={()=>game.equipment()}><kbd>U</kbd>Atelier</button>}
       {f.gallery&&<button data-spee-action="trophies" onClick={()=>game.huntBook()}>Chasses lointaines</button>}
-      {p==='hangar'&&!s.visited&&f.id==='earth'&&<button data-spee-action="carrier" onClick={()=>game.pilot('carrier')}>Vaisseau-mère</button>}
+      {p==='hangar'&&!s.visited&&!s.underway&&s.shipLife?.pressure!==0&&!s.shipLife?.cycle&&f.id==='earth'&&<button data-spee-action="carrier" onClick={()=>game.pilot('carrier')}>Vaisseau-mère</button>}
       {p==='cockpit'&&!s.space?.free&&f.id==='earth'&&<button data-spee-action="free" onClick={()=>game.pilot('free')}>Sans destination</button>}
       {(walk||flying||capsule)&&button('view','V','Vue')}
       {walk&&button('turn','B','Demi-tour')}
@@ -422,12 +422,12 @@ export default function SpeeMode({onExit,selectedShipId}:{onExit:()=>void;select
     </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.huntBook?<ExoHuntBook save={f.huntBook} ruins={f.ruinBook} duels={f.duelBook} finds={f.findBook} events={f.eventBook} banned={f.bannedBook} gear={f.gearBook} arms={f.armsBook} arm={(slot,id)=>game.arm(slot,id)} kin={f.kinBook} wear={id=>game.wear(id)} equip={a=>game.equip(a)} calls={f.callBook} missions={f.missionBook} mission={a=>game.mission(a)} wild={f.wildBook} rivals={f.rivalBook} titans={f.titanBook} mounts={f.mountBook} stable={a=>game.stable(a)} hounds={f.kennelBook} kennel={a=>game.kennel(a)} cities={f.cityBook} aboard={f.s.phase==='hangar'} answer={a=>game.answer(a)} here={exoWorldOf(f.s.space)} onClose={()=>game.huntBook()}/>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<><PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>{!f.planet.chart&&<FieldSignal f={f}/>}</>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
       {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
       <header className={css.header}>
-        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':f.siege?'Guerre des clans':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>
+        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':f.siege?'Guerre des clans':f.s.underway?'Vaisseau-mère · en vol':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>
         <div className={css.row}>
           {f.globe&&!f.solar&&f.s.phase!=='space'&&f.id==='earth'&&<EarthEntry f={f} game={game}/>}
           {f.globe&&f.s.phase!=='space'&&<button onClick={()=>game.system(!f.solar)}><Icon id="system"/>{f.solar?BODY[f.id].name+' 3D':'Système solaire'}</button>}
           {log?.free&&!f.globe&&!log.interior&&!log.exo&&!log.interstellar?.leg&&log.interstellar?.mode!=='docked'&&!log.voyage?.jump&&!log.berth&&<button data-spee-action="galaxy" onClick={()=>game.directoryMode('galaxy')}><kbd>Y</kbd>Galaxie</button>}
-          {!f.siege&&!f.globe&&!log?.berth&&!log?.voyage&&!f.s.space?.body&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
+          {!f.siege&&!f.globe&&!f.s.underway&&!f.s.shipLife?.cycle&&f.s.shipLife?.pressure!==0&&!log?.berth&&!log?.voyage&&!f.s.space?.body&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
           {!f.siege&&!f.globe&&['hangar','foot','flight'].includes(f.s.phase)&&<button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>}
           {!f.globe&&<button aria-label="Son" title="Son" aria-pressed={f.audible} onClick={()=>game.audio()}><Icon id={f.audible?'sound':'mute'}/></button>}
           <button aria-label="Pause" title="Pause et journal" onClick={()=>game.pause()}><Icon id="pause"/><span>Pause</span></button>

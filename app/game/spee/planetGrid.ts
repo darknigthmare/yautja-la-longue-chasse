@@ -95,7 +95,14 @@ export class GroundRing {
   private warmX=0;
   private warmZ=0;
   private cursor=0;
+  private priming=false;
   readonly stats={tiles:0,drawn:0,triangles:0,submitted:0,reused:0,sampled:0,compacted:0};
+  readonly gpuBytes:number;
+  readonly cpuBytes:number;
+  get warmCount(){return this.warm.size;}
+  cancelForecast(){
+    this.warm.clear();this.warmX=Infinity;this.cursor=0;this.priming=false;
+  }
   private originX=Infinity;
   private originZ=Infinity;
   private chart?:Chart;
@@ -115,6 +122,8 @@ export class GroundRing {
     geo.setAttribute('tint',this.tint);
     geo.setAttribute('groundData',this.data);
     geo.setIndex(this.indices);
+    this.gpuBytes=Object.values(geo.attributes).reduce((n,a)=>n+a.array.byteLength,this.indices.array.byteLength);
+    this.cpuBytes=this.gpuBytes+this.complete.byteLength;
     for(const a of [this.indices,this.position,this.grid,this.coarser,this.stream,this.coarseStream,this.tint,this.data,this.harbour]) a.setUsage(T.DynamicDrawUsage);
     this.mesh=new T.Mesh(geo,material);
     this.mesh.frustumCulled=false;
@@ -122,12 +131,48 @@ export class GroundRing {
     this.mesh.name='WGS84-'+step;
   }
 
+  // Predict the next quantised step on the actual course. The nearer
+  // boundary wins unless both axes scroll during the same display frame.
+  forecast(east:number,south:number,vx:number,vz:number,dt:number){
+    const t=(p:number,o:number,v:number)=>Math.abs(v)<.001?Infinity:
+      Math.max(0,((o+2*Math.sign(v))*this.step-p)/v);
+    const tx=t(east,this.originX,vx),tz=t(south,this.originZ,vz);
+    const eta=Math.min(tx,tz);
+    if(eta>2.5)return;
+    const dx=tx<=eta+dt?4*Math.sign(vx):0,dz=tz<=eta+dt?4*Math.sign(vz):0;
+    return {eta,dx,dz};
+  }
+
+  // While descending the next finer level has no current vertices yet.
+  // Fill its future footprint in small slices, never adding a draw call.
+  prime(chart:Chart,east:number,south:number,allowance:number,deadline:number){
+    const x=4*Math.round(east/(4*this.step)),z=4*Math.round(south/(4*this.step));
+    if(chart!==this.chart){this.cancelForecast();this.chart=chart;this.originX=Infinity;}
+    if(!this.priming||x!==this.warmX||z!==this.warmZ){
+      this.priming=true;
+      this.cursor=0;this.warmX=x;this.warmZ=z;this.warm.clear();
+    }
+    let sampled=0;
+    while(this.cursor<capacity&&sampled<allowance){
+      if(!(sampled%8)&&performance.now()>=deadline)break;
+      const k=this.cursor++,i=x-radius+k%size,j=z-radius+Math.floor(k/size);
+      this.warm.set(address(i,j),{i,j,p:chart.project(i*this.step,j*this.step)});
+      sampled++;
+    }
+    return sampled;
+  }
+
   // Four-cell movement is the clipmap's scroll quantum. Sample at most
   // the exposed strips, never the existing interior or a speculative GPU mesh.
   anticipate(vx:number,vz:number,allowance:number,deadline:number){
     const dx=Math.abs(vx)>.15*this.step?4*Math.sign(vx):0;
     const dz=Math.abs(vz)>.15*this.step?4*Math.sign(vz):0;
-    if(!this.chart||(!dx&&!dz)||!allowance)return 0;
+    return this.anticipateStep(dx,dz,allowance,deadline);
+  }
+
+  anticipateStep(dx:number,dz:number,allowance:number,deadline:number){
+    if(!this.chart||(!dx&&!dz)||allowance<=0)return 0;
+    if(this.priming)this.cancelForecast();
     const x=this.originX+dx,z=this.originZ+dz;
     if(x!==this.warmX||z!==this.warmZ){
       this.cursor=0;this.warmX=x;this.warmZ=z;this.warm.clear();
@@ -148,8 +193,9 @@ export class GroundRing {
 
   update(chart:Chart,east:number,south:number,solid:boolean,visibility?:Visibility,world?:T.Matrix4) {
     this.stats.reused=this.stats.sampled=this.stats.compacted=0;
-    if(chart!==this.chart){this.warm.clear();this.warmX=Infinity;}
+    if(chart!==this.chart)this.cancelForecast();
     this.rebuild(chart,east,south,solid);
+    if(this.priming)this.cancelForecast();
     this.select(visibility,world);
   }
 
@@ -238,6 +284,7 @@ export class GroundRing {
       }
     }
     this.stats.triangles=count/3;
+    if(moved)this.cancelForecast();
   }
 
   private select(visibility?:Visibility,world?:T.Matrix4){
