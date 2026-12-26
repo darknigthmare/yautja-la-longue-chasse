@@ -24,6 +24,7 @@ export type Dress = {
 };
 /** Gives a material the lamps and the haze of the rooms. Positions are those of the hangar. */
 export function clanDress<M extends T.MeshStandardMaterial>(m: M, {glow = 0, wet = 0}: Dress = {}): M {
+  if (wet) m.userData.soak = wet * .7;
   m.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, {lampAt: {value: at}, lampTint: {value: tint}, lampReach: {value: reach}, own: {value: glow}, wet: {value: wet}});
     shader.vertexShader = 'varying vec3 roomAt;\n' + shader.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>

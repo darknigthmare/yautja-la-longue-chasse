@@ -321,7 +321,7 @@ async function clanRooms(names){
       await g.shot('200-porte');
     }],
     ['salle',{x:0,z:29.4,yaw:Math.PI},async g=>{
-      await g.page.keyboard.down('w');await g.page.getByText('Salle des trophées').first().waitFor();await g.pause(700);await g.page.keyboard.up('w');
+      await g.page.keyboard.down('w');await g.page.getByText('Atelier des trophées').first().waitFor();await g.pause(700);await g.page.keyboard.up('w');
       await g.shot('201-trophees');await g.key('v');await g.pause(400);await g.shot('202-trophees-yeux');
     }],
     ['passerelle',{x:-27.2,z:43,yaw:-Math.PI/2},async g=>{

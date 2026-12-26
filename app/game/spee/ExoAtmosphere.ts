@@ -1,3 +1,4 @@
+import {ALPHA_GLSL} from './Finish';
 import * as T from 'three';
 import {aired} from './yautjaVeil';
 import tuning from './data/exoSky.json';
@@ -351,10 +352,13 @@ export class ExoAtmosphere{
     m.onBeforeCompile=(shader,renderer)=>{
       before.call(m,shader,renderer);
       Object.assign(shader.uniforms,this.uniforms);
-      const head=`${AIR_GLSL}uniform float exoHaze,exoMist,exoCold,exoLines,exoMetal;uniform vec3 exoColdAir;uniform vec4 exoLens;\n`;
+      const head=`${ALPHA_GLSL}float finishSoak=0.;${AIR_GLSL}uniform float exoHaze,exoMist,exoCold,exoLines,exoMetal;uniform vec3 exoColdAir;uniform vec4 exoLens;\n`;
       if(!lambert){
         shader.fragmentShader=head+shader.fragmentShader.replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>',`
           gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(exoGrey,exoColdAir,exoCold),1.-exp(-pow(vFogDepth*exoHaze,1.35)));
+          #ifdef OPAQUE
+          gl_FragColor.a=finishLight(gl_FragColor.rgb);
+          #endif
           #include <tonemapping_fragment>`);
         return;
       }
@@ -392,11 +396,14 @@ export class ExoAtmosphere{
           float exoLow=exoMist*exp(-max(0.,cameraPosition.y+exoFrom.y-exoFloor)*.045);
           exoVeil=max(exoVeil,(1.-exp(-exoRange*.011))*exoLow);
           gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(exoAirlight(exoDir),exoColdAir,exoCold),exoVeil);
+          #ifdef OPAQUE
+          gl_FragColor.a=(finishSoak>.02?finishWet(finishSoak):finishLight(totalEmissiveRadiance))*(1.-exoVeil)+exoVeil;
+          #endif
           #include <tonemapping_fragment>`);
       shader.fragmentShader='uniform float exoFloor;\n'+shader.fragmentShader;
       shader.uniforms.exoFloor=this.floor;
     };
-    m.customProgramCacheKey=()=>key+'-exo-air-3';
+    m.customProgramCacheKey=()=>key+'-exo-air-4';
     m.needsUpdate=true;
   }
   private readonly ember=new T.Color();
