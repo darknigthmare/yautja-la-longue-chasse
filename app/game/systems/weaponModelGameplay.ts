@@ -349,7 +349,7 @@ export function resolveWeaponModelAttack(weaponId: WeaponId, base: HunterWeaponB
     rangePx: stable(attack.rangePx * p.reachMultiplier),
     energyCost: stable(attack.energyCost * p.energyMultiplier),
     projectileSpeedPx: stable(attack.projectileSpeedPx * p.projectileSpeedMultiplier),
-    maxTargetHits: p.maxTargetHits ?? attack.maxTargetHits };
+    maxTargetHits: p.maxTargetHits == null ? attack.maxTargetHits : p.maxTargetHits + (base.craft?.hits ?? 0) };
 }
 
 export interface WeaponModelProjectileV275 {

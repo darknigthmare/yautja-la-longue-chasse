@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9967,
-  "bytes": 3689380504,
+  "files": 9971,
+  "bytes": 3689406020,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -2320,8 +2320,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 786689,
-      "sha256": "2ae7a83c65a7a602288a32a4766f7f35af3dd45ebb2e17cace134af9017c4126"
+      "bytes": 788260,
+      "sha256": "22b4f002617dce1846bcefdfa572f367ce1cdb45ba3aae72bd125dec96c41c6c"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -3220,8 +3220,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1332222,
-      "sha256": "ab9f820112ac7b22ce8c7cea9f711f03d163063de7ebc76c329d57436157688e"
+      "bytes": 1332404,
+      "sha256": "bf6f73d2533e129d7a17c28487c8173b7d31b16ea2a99dd65116b57a9454b93d"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -5402,6 +5402,16 @@
       "path": "app/game/WarpRealtimeV207.tsx",
       "bytes": 4782,
       "sha256": "af696ff908be27f4b2b0f60b80c353cfa33b87b92137ed2225d60735105772d3"
+    },
+    {
+      "path": "app/game/WeaponCraftPanelV1.module.css",
+      "bytes": 1991,
+      "sha256": "07ebd5197f63f080b0294f98b11d29e127d8b2a8f98aa40452f522d4fb256054"
+    },
+    {
+      "path": "app/game/WeaponCraftPanelV1.tsx",
+      "bytes": 5481,
+      "sha256": "dc86c75d8337e84b82615f72fb06456e05cf08a978cdca27706150de0d610ec4"
     },
     {
       "path": "app/game/WeaponModelGameplayDetails.tsx",
@@ -8007,6 +8017,11 @@
       "path": "app/game/data/warpBranchActionV1.json",
       "bytes": 5093,
       "sha256": "a248f43590dc662b12f8f131daf994c10128a39344594ea58003d6b8d974d0e4"
+    },
+    {
+      "path": "app/game/data/weaponCraftV1.json",
+      "bytes": 3938,
+      "sha256": "72a23fa92adb5c71ebbc623cb63b4b954a2107c80059ed6ec55e257988fe7f3a"
     },
     {
       "path": "app/game/data/yautjaArchiveColorPalettes.json",
@@ -11060,8 +11075,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 197413,
-      "sha256": "bc464b93da8f0668091c545930d7e13656108adb234e0b63856bfb1e9c57199b"
+      "bytes": 197908,
+      "sha256": "6dd2af7ed90a9505ec497afba9db6c923658e782593759e97e70139c760f40a5"
     },
     {
       "path": "app/game/ship-level.css",
@@ -13865,8 +13880,8 @@
     },
     {
       "path": "app/game/systems/arsenal.ts",
-      "bytes": 32001,
-      "sha256": "85ab63685f9c32a54c63b7b65d384ed68c25c3e3a92bc22579a50fead5c21cd5"
+      "bytes": 32628,
+      "sha256": "dd8ef2b01886d32df67c349d849466b9144af3c2edd9fadd61a7d37f45312764"
     },
     {
       "path": "app/game/systems/ashExpeditionInput.ts",
@@ -14615,8 +14630,8 @@
     },
     {
       "path": "app/game/systems/clanWarHeroContractV116.ts",
-      "bytes": 13764,
-      "sha256": "ade2b64fd77af1197a585edec6acd06923bb1e0cc0b3a7a448462f661578eccd"
+      "bytes": 13934,
+      "sha256": "44561cc4c5c5f9272b05c2d6aa3d727a49e9065b6d94218635f81450fdbd24e2"
     },
     {
       "path": "app/game/systems/clanWarInterposeV145.ts",
@@ -17430,8 +17445,8 @@
     },
     {
       "path": "app/game/systems/huntSystems.ts",
-      "bytes": 76625,
-      "sha256": "1561fda451baa5cd98b62dd3fc38cf459f4c8ceae128a0fbefc11d7687892d42"
+      "bytes": 76946,
+      "sha256": "e35b62618579cb4737453c923edee4290c86bf72d973ce116035393ffe29e482"
     },
     {
       "path": "app/game/systems/huntTacticalOrdersV25.ts",
@@ -19260,8 +19275,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingNativeResumeV14.ts",
-      "bytes": 65562,
-      "sha256": "5877d2a16bbed77048c81003aac5d3be8770658a06bb8509f7e7bde92fe02bda"
+      "bytes": 65798,
+      "sha256": "215848a9a12e75654dc682c1b8f8a20394fc38ca7229653ed27206622990f552"
     },
     {
       "path": "app/game/systems/shipBoardingNativeSessionV13.ts",
@@ -19854,9 +19869,14 @@
       "sha256": "c150f53cc5525e0448911ab36c72071d17a37b2126aa1e35e428303cf5b5a714"
     },
     {
+      "path": "app/game/systems/weaponCraftV1.ts",
+      "bytes": 10167,
+      "sha256": "b5574ffd1ecd6fb0037c08315b86d20495644fbea630af3f860d145b81521aee"
+    },
+    {
       "path": "app/game/systems/weaponModelGameplay.ts",
-      "bytes": 53778,
-      "sha256": "94261d9e4f0017fe4bbd29bcd7e9005757f01ce975e63696ad45555aa094ba2f"
+      "bytes": 53829,
+      "sha256": "0089289e7882a4b866892c1f362a723d814e52278e2029ac9da4027add9df62a"
     },
     {
       "path": "app/game/systems/wolfCastle.ts",
@@ -20020,8 +20040,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 45497,
-      "sha256": "8b6700d097b1a643cc0ae25e443baedae4dafe5e98f0b3a740ab7a1c4aea08db"
+      "bytes": 45783,
+      "sha256": "29168972af0aa39f7951bc05dd76a4e1b3bfa05c028ac90ab05ffbba2b2e8bf7"
     },
     {
       "path": "app/game/useEarthDuelNetGestureV7.ts",

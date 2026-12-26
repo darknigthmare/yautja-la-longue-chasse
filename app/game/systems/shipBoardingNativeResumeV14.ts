@@ -11,6 +11,7 @@ import { carcassGeometryV112 } from "./carcassSupportsV112";
 import { animalCorpseResponseV112, restoreCorpseDiscoveryV112 } from "./corpseDiscoveryV112";
 import { normalizeFieldToolIdsV111 } from "./fieldToolsV111";
 import { normalizeHarvestInventoryV112, HARVEST_DEPOT_LIMIT_V112 } from "./harvestInventoryV112";
+import { normalizeWeaponCraftV1 } from "./weaponCraftV1";
 import { huntCustomLevelResumeIssueV1 } from "./huntCustomLevelV1";
 import { restoreHuntInsertion } from "./huntInsertion";
 import { restoreRitesRuntimeV77, type RiteRuntimeActorV77 } from "./huntRitesRuntimeV77";
@@ -123,7 +124,9 @@ export function validBoardingNativeConfigurationV14(raw: unknown): raw is Boardi
       !strings(loadout.weaponIds) || loadout.weaponIds.length !== 2 || !loadout.weaponIds.every(id => known(id, BOARDING_NATIVE_WEAPONS_V14)) ||
       !strings(loadout.gearIds) || loadout.gearIds.length !== 2 || !loadout.gearIds.every(id => known(id, GEAR_BY_ID)) ||
       !exact(inventory, ["fieldToolIds", "unlockedWeaponIds", "unlockedGearIds", "unlockedArmorIds",
-        "weaponUpgrades", "gearUpgrades", "armorUpgrades", ...(inventory.harvestV112 === undefined ? [] : ["harvestV112"])]) ||
+        "weaponUpgrades", "gearUpgrades", "armorUpgrades", ...(inventory.harvestV112 === undefined ? [] : ["harvestV112"]),
+        ...(inventory.weaponCraftV1 === undefined ? [] : ["weaponCraftV1"])]) ||
+      (inventory.weaponCraftV1 !== undefined && !normalizeWeaponCraftV1(inventory.weaponCraftV1)) ||
       !equal(inventory.fieldToolIds, normalizeFieldToolIdsV111(inventory.fieldToolIds)) ||
       !strings(inventory.unlockedWeaponIds) || !inventory.unlockedWeaponIds.every(id => known(id, BOARDING_NATIVE_WEAPONS_V14)) ||
       !strings(inventory.unlockedGearIds) || !inventory.unlockedGearIds.every(id => known(id, GEAR_BY_ID)) ||

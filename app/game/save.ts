@@ -62,6 +62,7 @@ import { inspectTrophyTutorialV6 } from "./systems/trophyTutorialV6";
 import {normalizeHomeworldArrivalRecoveryV111} from './systems/homeworldArrivalRecoveryLedgerV111';
 import {normalizeHomeworldArchiveContinuationV111,archiveContinuationActiveV111} from './systems/homeworldArchiveContinuationLedgerV111';
 import {emptyHarvestInventoryV112,normalizeHarvestInventoryV112,deliverHarvestV112} from "./systems/harvestInventoryV112";
+import {normalizeWeaponCraftV1} from "./systems/weaponCraftV1";
 import { normalizeHuntAccessibilityV112, DEFAULT_HUNT_ACCESSIBILITY_V112 } from "./systems/huntAccessibilityV112";
 import { normalizeFieldToolIdsV111 } from "./systems/fieldToolsV111";
 import { preservesFieldToolServiceV1 } from "./systems/fieldToolServiceSaveGuardV1";
@@ -1436,6 +1437,7 @@ export function normalizeSave(value: unknown): SaveGame {
     WEAPON_IDS,
     fallback.inventory.weaponUpgrades,
   );
+  const weaponCraftV1 = normalizeWeaponCraftV1(rawInventory.weaponCraftV1);
   const gearUpgrades = normalizeUpgradeRecord(
     rawInventory.gearUpgrades,
     GEAR_IDS,
@@ -1500,6 +1502,7 @@ export function normalizeSave(value: unknown): SaveGame {
       weaponUpgrades,
       gearUpgrades,
       armorUpgrades,
+      ...(weaponCraftV1 ? { weaponCraftV1 } : {}),
     },
     loadout: normalizeLoadout(
       source.loadout,
@@ -2561,6 +2564,8 @@ function inspectSavePayloadContent(value: unknown, planetaryFailure: SaveImportP
         (!Array.isArray(value.inventory.fieldToolIds) || !value.inventory.fieldToolIds.includes("flaying-tool"))))
       return {save:null,failure:"invalid-save"};
   }
+  if (isRecord(value.inventory) && value.inventory.weaponCraftV1 !== undefined && !normalizeWeaponCraftV1(value.inventory.weaponCraftV1))
+    return { save: null, failure: isRecord(value.inventory.weaponCraftV1) && Number(value.inventory.weaponCraftV1.version) > 1 ? "future-version" : "invalid-save" };
   // Partial fields inside a campaign are repairable. An arbitrary JSON object
   // is not a campaign and must never replace the player's existing progress.
   if (!isRecord(value.profile) || !isRecord(value.missionProgress)) {
