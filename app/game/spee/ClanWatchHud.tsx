@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import type {Expedition,Frame} from './Expedition';
 import {newWatch,places,proofName,shiftHint,stops,type Stop} from './clanWatch';
-import {availableCharge,newLife,routing,wingGravity,dutyText} from './shipLife';
+import {availableCharge,newLife,routing,wingGravity,dutyText,fullSuit} from './shipLife';
 import {mains,wrists} from './exoArsenal';
 import {casters,rangeds} from './exoLaunchers';
 import css from './ClanWatchHud.module.css';
@@ -57,6 +57,11 @@ export function ClanWatchHud({f,game,reportName}:{f:Frame;game:Expedition;report
       {(at==='engine'||at==='caisson')&&<>
         <small>Renforts · {h.patches} / 3 · {h.repairs} réparation{h.repairs!==1?'s':''}</small>
         <small>{h.seal?'Joint posé · retour en 4 s':'Joint à poser dans le caisson extérieur'}{damage?' · Avarie · '+damage:''}</small>
+      </>}
+      {(at==='archives'||at==='caisson'||at==='engine')&&<>
+        <small data-deck-rescues>Secours · Bâbord {(h.recovered??0)&1?'à bord':'sur rail'} · Tribord {(h.recovered??0)&2?'à bord':'sur rail'}</small>
+        <small>Prises contrôlées · {[1,2,4,8].filter(n=>(h.flanks??0)&n).length} / 4 · Réserve {fullSuit(h)} s</small>
+        {at==='caisson'&&<small>À la trappe, choisis G ou F pour rejoindre le secouriste. Deux prises contrôlées du même côté donnent 15 s d’air en plus à la prochaine sortie.</small>}
       </>}
       {at==='quarters'&&<small>La relève prélève sur le fret libre pour maintenir deux plaques, un soin et une cellule. Elle prépare un renfort si la réserve est vide et garde une plaque pour le quart.</small>}
       {['engine','quarters','hold'].includes(at)&&<small data-deck-duty>{dutyText(h,f.s.time)} · {h.crew?.deliveries??0} tâches</small>}

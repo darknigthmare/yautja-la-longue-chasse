@@ -61,6 +61,7 @@ import {ExoGearSession,type GearAction} from './exoGearSession';
 import {ArsenalSession,type ArmSlot} from './exoArsenal';
 import {HunterSession} from './exoHunter';
 import {hunterLook} from './yautjaRoster';
+import {scrambled} from './exoField';
 import {PAGE,TECHS,techTuning,type TechKind} from './exoTech';
 import type {ExoHuntEvent} from './exoHunt';
 import {rangeTo} from './exoTerrain';
@@ -519,7 +520,9 @@ export class Expedition {
     const giant=this.titans.step(log,jd,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked,sight:h.air.sight,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log)&&!this.wild.target(log)});
     const law=this.cities.step(log,jd,dt,{events:h.turn,dodging:h.dodging,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log)});
     const foe=this.rivals.step(log,jd,dt,{events:h.turn,hunt:h.hunt,quiet:this.titans.aloft||h.trophy(log)!==undefined});
-    const exile=this.banned.step(log,jd,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log),busy:h.hunted(log)||this.titans.aloft||this.mounts.aloft||!!this.cities.readout(log)?.inside||this.camps.talking});
+    const affected=h.hunt.tech.field.jammer&&log.exo&&h.hunt.world&&exoHuntBody(h.hunt.world);
+    const jammed=!!affected&&scrambled(h.hunt.tech,log.exo!,affected.radius);
+    const exile=this.banned.step(log,jd,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked||jammed,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log),busy:h.hunted(log)||this.titans.aloft||this.mounts.aloft||!!this.cities.readout(log)?.inside||this.camps.talking});
     const beast=this.mounts.step(log,jd,dt,{events:h.turn,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!h.trophy(log),airborne:this.leaps.busy||!!this.leaps.landing});
     const dog=this.hounds.step(log,dt,{events:h.turn,state:h.hunt});
     const prey=this.reserve.step(log,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log),heat:h.thermal,high:this.titans.aloft?99:this.leaps.high});
@@ -571,7 +574,7 @@ export class Expedition {
   }
   onHull(action:HullAction){
     if(!this.onDeck||!this.state.hullWalk)return;
-    const text=hullAction(this.state,action,this.damage.clanPart,()=>this.damage.reinforceClan());
+    const text=hullAction(this.state,action,this.damage.clanPart,part=>this.damage.reinforceClan(part));
     if(!text)return;
     this.deckNotice={until:this.state.time+3,text};
     this.refresh();void this.save();
@@ -1267,8 +1270,8 @@ export class Expedition {
     const resumeFlight=this.flightBackup?{lat:this.flightBackup.lat,lon:this.flightBackup.lon,altitude:this.flightBackup.altitude}:null;
     const groundPoint=this.onGlobe&&earth&&!this.solarOpen?surfacePoint(pos.lat,pos.lon):null;
     // Exports are made from the pause frame and must retain the full archive.
-    const hudState=!this.paused&&s.space?.biosphere?
-      {...s,space:{...s.space,biosphere:biosphereForHud(s.space)}}:s;
+    const hudState=!this.paused&&s.space&&(s.space.biosphere||s.space.systemArchive)?
+      {...s,space:{...s.space,systemArchive:undefined,biosphere:biosphereForHud(s.space)}}:s;
     const wild=s.phase==='space'&&s.space?.exo&&exoWorldOf(s.space)?s.space:null;
     const deck=this.active&&s.phase==='hangar'?this.hunting.gallery(s.player,this.world.sighted):null;
     const hang=!!deck?.near&&deck.carried>0;
@@ -1277,6 +1280,7 @@ export class Expedition {
     const canWalkDeck=s.phase==='space'&&crewCanFly(s.space)&&!this.duels.active&&!this.damage.work;
     const aboard=service&&{...service,arms:service.at==='armory'?{...this.arsenal.loadout}:undefined,
       damage:this.damage.clanFault,part:this.damage.clanPart,goal:this.deckGuide.goal,
+      systems:s.hullWalk?this.damage.register.ships[CLAN_SHIP]:undefined,
       notice:this.deckNotice&&s.time<this.deckNotice.until?this.deckNotice.text:undefined};
     const stellar=s.phase==='space'&&!s.space?.exo&&!s.space?.interior?s.space?.interstellar:null;
     const far=spatial&&s.space&&!this.duels.active?outlook(s.space,missionJD(s))?.far:null;
@@ -1554,6 +1558,7 @@ export class Expedition {
       if(action==='view'){this.state.third=!this.state.third;this.refresh();}
       else if(action==='interact')this.onHull('use');
       else if(action==='turn')this.onHull('boots');
+      else if(action==='fast'||action==='cloak')this.onHull(action==='fast'?'starboard':'port');
       else if(action==='guide'||action==='back')this.onHull('reel');
       else if(action==='recall')this.onHull('steady');
       return;
@@ -1834,6 +1839,8 @@ export class Expedition {
             const wild=s.phase==='space'&&s.space?.exo?s.space:undefined;
             const from=wild?.exo?.onFoot?{lat:wild.exo.lat,lon:wild.exo.lon,floor:wild.exo.floor}:undefined;
             this.hunting.fires=from&&wild?this.camps.fires(wild,missionJD(s)):undefined;
+            const ember=this.hunting.hunt.tech.field.ember;
+            if(from&&ember)this.hunting.fires=[...this.hunting.fires??[],ember];
             const hand=s.space?.exo?undefined:s.space?.interstellar,rush=hand&&!hand.leg&&hand.mode!=='boost'?norm(hand.velocity):0;
             if(s.space)this.damage.ship=(s.space.interstellar?.skiff??s.space.voyage?.skiff??!!s.space.skiff)?(this.world.hull??CLASSIC_HULL).id:CLAN_SHIP;
             // Combat thrust is always full: a dodge must not depend on a second key.

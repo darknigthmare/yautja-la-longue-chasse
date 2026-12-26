@@ -272,3 +272,20 @@ test('bridge segments share a single span while ordinary roads and tunnels keep 
   assert.equal(data.roads[0].line.length,4);
   assert.ok(data.roads.slice(1).every(r=>!r.bridge&&r.line.length===2));
 });
+
+test('traffic and public entrances match a shared MVT vertex regardless of layer order, without nearest guesses',()=>{
+  const ring=[[1600,1600],[2100,1600],[2500,1600],[2500,2500],[1600,2500]];
+  const tile=access=>readVectorTile(cell,Uint8Array.from([
+    ...layer('building',[{type:3,parts:[ring]}]),
+    ...layer('transportation',[{type:2,parts:[[[1500,1100],[2100,1100],[2500,1100]]],tags:[0,0,1,1]}],['class','maxspeed'],['primary','25 mph']),
+    ...layer('entrance',[{type:1,parts:[[[2100,1600]]],tags:[0,0,1,1]}],['entrance','access'],['main',access]),
+    ...layer('transportation_point',[{type:1,parts:[[[2100,1100]],[[2500,1101]]],tags:[0,0,1,1]}],['highway','crossing'],['crossing','traffic_signals']),
+  ]));
+  const publicTile=tile('yes');
+  assert.equal(publicTile.buildings[0].publicDoor,1);
+  assert.equal(publicTile.roads[0].speedKmh,40);
+  assert.deepEqual(publicTile.roads[0].crossings,[[1,'lights']]);
+  assert.deepEqual(publicTile.roads[1].crossings,[[0,'lights']]);
+  assert.equal(tile('private').buildings[0].closed,true);
+  assert.equal(tile('private').buildings[0].publicDoor,undefined);
+});

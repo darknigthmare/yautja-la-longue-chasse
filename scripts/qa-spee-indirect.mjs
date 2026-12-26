@@ -15,7 +15,8 @@ const {outputFiles}=await build({
 const browser=await chromium.launch({executablePath:process.env.SPEE_QA_CHROMIUM_PATH,
   args:['--disable-dev-shm-usage',...(mode==='physical'?['--enable-gpu','--disable-software-rasterizer']
     :mode==='off'?['--disable-webgpu','--enable-unsafe-swiftshader']
-    :['--enable-unsafe-swiftshader','--enable-unsafe-webgpu','--use-vulkan=swiftshader'])]});
+    :['--enable-unsafe-swiftshader','--enable-unsafe-webgpu','--use-vulkan=swiftshader',
+      '--use-angle=swiftshader','--enable-features=Vulkan,UseSkiaRenderer,WebGPUService','--enable-gpu-rasterization','--disable-vulkan-surface'])]});
 try{
   const page=await browser.newPage({offline:true});
   const errors=[];
@@ -42,7 +43,7 @@ try{
     const c=new T.PerspectiveCamera(60,2,.075,1550000),scene=new T.Scene();
     const next=()=>new Promise(requestAnimationFrame);
     const run=async rays=>{
-      const pass=new IndirectStars(),geo=new T.BufferGeometry();
+      const pass=new IndirectStars(mode==='software'),geo=new T.BufferGeometry();
       scene.add(pass.mesh);
       const positions=rays.flatMap(([x,y,z])=>new T.Vector3(x,y,z).normalize().toArray());
       geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));

@@ -1,9 +1,20 @@
 {
   "order": ["mine", "laser", "shock", "shield", "hook", "drone", "map", "sift", "solvent", "destruct",
-            "snare", "noose", "shard", "sampler", "beacon", "mimic", "keel", "pearl", "flayer", "shrine"],
-  "pages": ["Machines", "Outils de chasse"],
+            "snare", "noose", "shard", "sampler", "beacon", "mimic", "keel", "pearl", "flayer", "shrine",
+            "pod", "mist", "cuffs", "jammer", "kit", "ember", "relay", "forward", "follow", "watch"],
+  "pages": ["Machines", "Outils de chasse", "Expédition"],
   "useTicks": 16, "pickM": 2.4, "setM": 1.5, "leaveM": 420,
   "devices": {
+    "pod": {"name":"Cosse à pointes","short":"Cosse","note":"Vise une proie digne. La capsule s’ouvre au contact et immobilise brièvement. Aucun mérite pour une mise à mort mécanique.","source":"Adaptation de jeu · atelier du clan","charge":6,"carry":3},
+    "mist": {"name":"Gaz désintégrateur","short":"Brume","note":"Dissout les restes et les traces dans la zone visée. Prélève auparavant les trophées de valeur.","source":"Adaptation de jeu · atelier du clan","charge":9,"carry":2},
+    "cuffs": {"name":"Menottes de contention","short":"Menottes","note":"Approche une proie digne déjà prise à moins de 4 m. Prolonge la contention. Réutilise pour la libérer.","source":"Adaptation de jeu · atelier du clan","charge":4,"carry":2},
+    "jammer": {"name":"Générateur de brouillage","short":"Brouilleur","note":"Perturbe le ciblage des bannis dans un rayon de 12 m. Le faucon perd aussi son balayage depuis la zone.","source":"Adaptation de jeu · atelier du clan","charge":14,"carry":2},
+    "kit": {"name":"Mallette de nettoyage","short":"Mallette","note":"Efface les traces laissées autour de toi. Empêche le pistage olfactif pendant un court instant.","source":"Adaptation de jeu · atelier du clan","charge":0,"carry":2},
+    "ember": {"name":"Allume-feu","short":"Braise","note":"Dépose un foyer de secours pour t’abriter du climat. La lumière et le bruit signalent ta présence.","source":"Adaptation de jeu · atelier du clan","charge":3,"carry":2},
+    "relay": {"name":"Émetteur de charge","short":"Émetteur","note":"Pose une réserve. Reste à moins de quatre mètres pour transférer sa charge au masque.","source":"Adaptation de jeu · atelier du clan","charge":0,"carry":1},
+    "forward": {"name":"Faucon · Reconnaître","short":"Reconnaître","note":"Envoie le faucon en vol examiner une zone 64 m devant toi.","source":"Adaptation de jeu · atelier du clan","charge":2},
+    "follow": {"name":"Faucon · Escorter","short":"Escorter","note":"L’éclaireur déplace sa patrouille avec toi et sonde devant tes pas.","source":"Adaptation de jeu · atelier du clan","charge":2},
+    "watch": {"name":"Faucon · Surveiller","short":"Surveiller","note":"Maintiens la patrouille à sa position actuelle pour surveiller une piste.","source":"Adaptation de jeu · atelier du clan","charge":0},
     "mine":     {"name": "Mine de proximité", "short": "Mine", "note": "Lames repliées au sol. Elle ne saute que sous une proie digne.", "source": "Film de 2022", "carry": 3, "charge": 0},
     "laser":    {"name": "Mine à filet laser", "short": "Filet laser", "note": "Un éventail de rayons coupe ce qui le traverse. S’éteint seule.", "source": "Film de 2007", "carry": 2, "charge": 8},
     "shock":    {"name": "Mine sonique", "short": "Mine sonique", "note": "Assomme sans blesser, coupe les machines, et votre voile si vous restez près.", "source": "Jeu de 2005", "carry": 3, "charge": 0},
@@ -24,6 +35,11 @@
     "pearl":   {"name": "Bille de camouflage", "short": "Bille", "note": "Voile complet sans user le masque. Un coup donné la grille.", "source": "Film de 2018", "carry": 1, "charge": 0},
     "flayer":  {"name": "Outil de dépouille", "short": "Dépouille", "note": "Un trait rouge entre deux défenses. Prélève un trophée deux fois plus vite.", "source": "Film de 2007", "charge": 0},
     "shrine":  {"name": "Autel flottant", "short": "Autel", "note": "Rend souffle et charge près de lui, et tire sur ce qui vous attaque.", "source": "Jeu de 2003", "charge": 30}
+  },
+  "field": {
+    "podRange": 23, "podDamage": 22, "podHold": 54, "fogRange": 10, "fogRadius": 7,
+    "hold": 360, "jamTicks": 880, "jamM": 12, "emberTicks": 2700,
+    "relayTicks": 720, "relayM": 4, "kitTicks": 520, "scoutMps": 18, "scoutM": 64
   },
   "mine": {"throwM": 11, "armTicks": 44, "treadM": 3.6, "reachM": 5.2, "damage": 62, "staggerTicks": 40, "selfM": 3.4, "selfHarm": 28, "noise": 34},
   "laser": {"throwM": 9, "armTicks": 40, "reachM": 3.7, "damage": 15, "everyTicks": 14, "lifeTicks": 1600},

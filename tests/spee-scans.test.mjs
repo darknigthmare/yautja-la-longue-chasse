@@ -121,3 +121,43 @@ test('descent prepares a finer PLY invisibly and promotes it without another rea
   assert.equal(layer.stats.collisionFaces,count);
   assert.equal(visible().length,1);assert.match(visible()[0],/_2\.ply$/);
 });
+
+test('binary double coordinates and convex quads share the same two triangles with contact queries',async()=>{
+  const header=new TextEncoder().encode([
+    'ply','format binary_little_endian 1.0','element vertex 4','property double x','property float64 y',
+    'property double z','property uchar red','property uchar green','property uchar blue',
+    'element face 1','property list uchar int vertex_indices','end_header','',
+  ].join('\n'));
+  const bytes=new Uint8Array(header.length+27*4+17);
+  bytes.set(header);
+  const v=new DataView(bytes.buffer);
+  for(const [i,[x,y]] of [[0,0],[4,0],[4,4],[0,4]].entries()){
+    const k=header.length+i*27;
+    v.setFloat64(k,x,true);v.setFloat64(k+8,y,true);v.setFloat64(k+16,3,true);v.setUint8(k+24,255);
+  }
+  v.setUint8(bytes.length-17,4);
+  for(let i=0;i<4;i++)v.setUint32(bytes.length-16+i*4,i,true);
+  const {geometry}=await decodeScan(bytes.buffer);
+  assert.deepEqual([...geometry.index.array],[0,1,2,0,2,3]);
+  assert.equal(geometry.attributes.position.getY(2),3);
+  geometry.dispose();
+  v.setUint32(bytes.length-8,3,true);v.setUint32(bytes.length-4,2,true);
+  await assert.rejects(decodeScan(bytes.buffer),RangeError);
+  await assert.rejects(decodeScan(bytes.buffer.slice(0,-1)),RangeError);
+});
+
+test('three PLY sites along a flyby are prefetched, including the sites missed by the endpoint alone',async t=>{
+  const longitudes=['7.4240','7.4270','7.4300','7.4320'];
+  const layer=createLayer(t,longitudes.flatMap(lon=>[file(0,lon),file(1,lon),file(2,lon)]));
+  const f={...home,altitude:home.altitude+25,agl:25,speed:440,course:Math.PI*.5};
+  await settle(layer,f);
+  assert.equal(layer.stats.predicted,3);
+  assert.equal(layer.stats.drawn,4);
+  assert.equal(layer.stats.collisionFaces,4);
+  assert.equal(layer.root.children.filter(o=>o.visible&&o.name.endsWith('_2.ply')).length,0);
+  assert.ok(layer.root.children.some(o=>o.name.endsWith('7.4240_18.3_2.ply')&&!o.visible));
+  layer.update({...f,lon:7.424,speed:0},chart);
+  assert.ok(layer.stats.reused>0);
+  assert.equal(layer.stats.collisionFaces,4);
+  assert.ok(layer.root.children.some(o=>o.name.endsWith('7.4240_18.3_2.ply')&&o.visible));
+});

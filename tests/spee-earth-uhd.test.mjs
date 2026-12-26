@@ -47,9 +47,11 @@ test('SPEE · OSM architecture, terrain cover and coloured PLY all contribute pi
         const buildings=['gabled','hipped','pyramidal'].map((roofShape,i)=>({
           id:i,ring:rect(-22+22*i,-12,8,6),height:12,levels:3,roofShape,roofHeight:2.6,
           material:['brick','plaster','stone'][i],roofColor:['#a94e31','#41495b','#804534'][i]}));
+        buildings.push({id:3,levels:3,height:9.6,material:'brick',publicDoor:1,
+          ring:[[12,4],[20,4],[28,4],[28,14],[36,14],[36,25],[12,25]].map(([x,z])=>point(x,z))});
         streamedRegions.set(id,{id,name:id,buildings,bounds:[lon-.004,lat-.004,lon+.004,lat+.004],
           trees:[point(11,2),point(-11,2)],water:[],
-          roads:[{id:'road',kind:'service',width:5,line:[point(-90,-2),point(90,-2)]},
+          roads:[{id:'road',kind:'service',width:5,line:[point(-90,-2),point(0,-2),point(90,-2)],crossings:[[1,'lights']],speedKmh:18},
             {id:'bridge',kind:'footway',width:3.2,bridge:true,line:[point(-55,18),point(0,18),point(55,18)]}],
           parks:['forest','orchard','scrub'].map((cover,i)=>({
             id:i,cover,ring:[rect(0,-50,60,28),rect(-25,13,16,10),rect(22,12,16,9)][i]}))});
@@ -86,7 +88,19 @@ test('SPEE · OSM architecture, terrain cover and coloured PLY all contribute pi
         const p=chart.foot(0,18);
         const y=.5*(chart.project(-55,18).height+chart.project(55,18).height)+5.275;
         const deck=footing(p,y,.4,true);
-        const out={deltas,movement,cars:cars.count,deck:deck?.deck,deckError:deck?Math.abs(y-deck.altitude):null,stems:trees.stats.drawn,buildings:city.stats.buildings,faces:scans.stats.collisionFaces,
+        const marks=city.root.getObjectByName('OSM · traversées et feux');
+        // The large diagnostic PLY triangle hides the crossing in the wide shot.
+        // Check near street rendering independently during the pedestrian phase.
+        scans.root.visible=false;
+        camera.position.set(-4,h+4.4,7);camera.lookAt(0,h+1.4,-2);
+        city.update({...f,time:32});
+        marks.visible=false;
+        const bare=read().slice();
+        marks.visible=true;
+        const marked=read();
+        let crossingPixels=0;
+        for(let i=0;i<bare.length;i++)if(bare[i]!==marked[i])crossingPixels++;
+        const out={deltas,movement,crossingPixels,cars:cars.count,marks:marks?.count,pedestrians:city.stats.traffic.street.pedestrians,deck:deck?.deck,deckError:deck?Math.abs(y-deck.altitude):null,stems:trees.stats.drawn,buildings:city.stats.buildings,faces:scans.stats.collisionFaces,
           gl:gl.getError(),clearance:flightRoof(lat,lon,.5)-h};
         scans.dispose();city.dispose();trees.dispose();selectScans(null);streamedRegions.clear();
         plane.geometry.dispose();plane.material.dispose();renderer.dispose();
@@ -116,7 +130,9 @@ test('SPEE · OSM architecture, terrain cover and coloured PLY all contribute pi
   assert.ok(out.cars>0&&out.movement>.1,JSON.stringify(out));
   assert.equal(out.deck,'bridge');
   assert.ok(out.deckError<.01);
-  assert.equal(out.buildings,3);
+  assert.equal(out.buildings,4);
+  assert.ok(out.marks>10&&out.crossingPixels>500,JSON.stringify(out));
+  assert.equal(out.pedestrians,1);
   assert.ok(out.stems>20&&out.released);
   assert.ok(out.clearance>6&&out.clearance<8);
   assert.ok(out.deltas.every(n=>n>300),JSON.stringify(out));

@@ -255,6 +255,15 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
       roomFaces(room,(a,b,c,d,low,high,tint,light)=>{
         color.setHex(tint);kind=light?6:5;
         quad(a,b,c,d,low,high);
+      },(perimeter,hole,y,tint)=>{
+        // Keep concave wings and the open stairwell in the same footprint
+        // as the collision query. Interior surfaces are double sided.
+        color.setHex(tint);kind=5;
+        const first=family.length;
+        for(const p of perimeter)vertex(p,y,0,0);
+        for(const p of hole)vertex(p,y,0,0);
+        const triangles=T.ShapeUtils.triangulateShape(perimeter.map(vector),hole.length?[hole.map(vector)]:[]);
+        for(const [a,b,c] of triangles)indices.push(first+a,first+c,first+b);
       });
       // One interior can add more vertices than a dozen simple shells.
       yield;
@@ -286,8 +295,10 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
         const j=family.length;
         color.setHex(tint);
         kind=bays&&walls>=2.4?wall:5;
-        if(room&&loop===ring&&room.door===i){
-          const left=localPoint(room,-halfDoor,0),right=localPoint(room,halfDoor,0);
+        if(room&&loop===ring&&(room.door===i||room.publicDoor===i)){
+          const split=room.publicDoor!==undefined;
+          const left=split&&i===room.publicDoor?a:localPoint(room,-halfDoor,0);
+          const right=split&&i===room.door?b:localPoint(room,halfDoor,0);
           const panel=(start:GroundPoint,end:GroundPoint,x:number,z:number,low:number)=>{
             const k=family.length;
             vertex(start,low,u+bays*x,levels-(eave-low)/floor);
@@ -295,9 +306,10 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
             vertex(end,eave,u+bays*z,levels);vertex(start,eave,u+bays*x,levels);
             indices.push(k,k+1,k+2,k,k+2,k+3);
           };
-          const f=.5-halfDoor/len;
-          panel(a,left,0,f,bottom);panel(right,b,1-f,1,bottom);
-          panel(left,right,f,1-f,room.base+lintel);
+          const lo=Math.hypot(left.x-a.x,left.z-a.z)/len,hi=1-Math.hypot(b.x-right.x,b.z-right.z)/len;
+          if(lo>0)panel(a,left,0,lo,bottom);
+          if(hi<1)panel(right,b,hi,1,bottom);
+          panel(left,right,lo,hi,room.base+lintel);
           u=(u+bays)%8;
           continue;
         }

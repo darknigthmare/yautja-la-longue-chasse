@@ -406,7 +406,7 @@ export class PlanetView {
     this.fauna.update(frame,eco,this.visibility);
     this.visibility.finish();
     this.surface.update(r,c,this.surfaceLights,this.visibility.surface,frame.time,
-      split||frame.thermal?0:surfaceLimit(this.visibility.stats.pressure));
+      split||frame.thermal?0:surfaceLimit(this.visibility.stats.pressure,this.qualityMode==='high'));
     this.clouds.visible=u.deferred.value=c.position.y>cloudBase-220&&agl<110000;
     if(!split){
       try{r.render(this.scene,c);this.pass.end();}

@@ -7,6 +7,7 @@ export type ShipLife=Hatch&{
   // Pressure is relative to that of the deck. A job consumes its plate at
   // dispatch. Only completion increments the shelf, once per assignment.
   job:number|null; patches:number; seal:boolean; repairs:number;
+  recovered?:number;flanks?:number;
   aligned?:number;gravity?:1|0.38|0;
   crew?:{enabled:boolean;started:number|null;deliveries:number;fatigue:number};
 };
@@ -14,6 +15,12 @@ export function newLife():ShipLife{
   return {pressure:1,cycle:null,job:null,patches:0,seal:false,repairs:0};
 }
 
+// A tested pair of service sockets can feed an auxiliary bottle on the
+// next exit. Never refill a suit by unclipping and reattaching its rail.
+export function fullSuit(h:ShipLife){
+  const mask=h.flanks??0;
+  return 150+15*Number((mask&3)===3)+15*Number((mask&12)===12);
+}
 export function inChamber(s:SpeeState){
   const {x,z}=s.player,{plant,service,body}=clanDeck;
   return x>plant.divider+body+plant.seal&&x<plant.outer-body-plant.seal&&
@@ -63,7 +70,9 @@ function tickDuty(s:SpeeState,h:ShipLife,dt:number){
 }
 export function validLife(s:SpeeState){
   const h=s.shipLife;
-  if(!h||typeof h!=='object'||Array.isArray(h)||Object.keys(h).some(k=>!['pressure','cycle','job','patches','seal','repairs','aligned','gravity','crew'].includes(k))||
+  if(!h||typeof h!=='object'||Array.isArray(h)||Object.keys(h).some(k=>!['pressure','cycle','job','patches','seal','repairs','aligned','gravity','crew','recovered','flanks'].includes(k))||
+    h.recovered!==undefined&&(!Number.isInteger(h.recovered)||h.recovered<1||h.recovered>3||!h.seal)||
+    h.flanks!==undefined&&(!Number.isInteger(h.flanks)||h.flanks<1||h.flanks>15||!h.seal)||
     h.gravity!==undefined&&![0,.38,1].includes(h.gravity)||
     h.aligned!==undefined&&(!Number.isInteger(h.aligned)||h.aligned<0||h.aligned>7||!h.seal)||
     h.crew!==undefined&&(!s.watch||!h.crew||typeof h.crew!=='object'||Array.isArray(h.crew)||Object.keys(h.crew).length!==4||

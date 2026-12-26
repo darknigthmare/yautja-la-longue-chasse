@@ -291,7 +291,7 @@ export class SpaceView {
     this.aimCamera(log,h,s.third,fast,this.carrier.position.length(),pulse,Math.max(jump,warp*.62));
     if(s.hullWalk){
       if(!this.platform){this.platform=new HullWalkView();this.carrier.add(this.platform.root);}
-      this.platform.update(s,c,this.attitude);
+      this.platform.update(s,c,this.attitude,wounds?.parts);
       this.cockpit.visible=false;
     }else if(this.platform)this.platform.root.visible=false;
     // Near the air the skiff shares its camera with the atmospheric view: no tremor there.

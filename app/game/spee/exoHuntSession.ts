@@ -38,6 +38,7 @@ import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exoVision';
 import {exoWeather} from './exoWeather';
+import {isFieldAction} from './exoField';
 import {readTech, techOf, techTuning} from './exoTech';
 import {readGadgets} from './exoGadgets';
 import type {EventScene} from './exoEventSession';
@@ -309,6 +310,7 @@ export class ExoHuntSession {
       case 'tech': {
         const {name} = techOf(event.kind), {kind, state} = event;
         if (kind === 'destruct') this.say(state === 'used' ? 'Compte à rebours lancé · Éloignez-vous' : 'Compte à rebours arrêté', state === 'used' ? 'warn' : 'good');
+        else if (isFieldAction(kind)) this.say(name + (state === 'off' ? ' · Fin' : state === 'taken' ? ' · Repli' : kind==='jammer' ? ' · Balayage perturbé à 12 m' : kind==='relay' ? ' · Restez à moins de 4 m' : ' · Activé'));
         else if (kind === 'drone') this.say(state === 'used' ? 'Faucon en vol · Il marque ce qui vit' : state === 'off' ? 'Faucon rappelé' : 'Faucon rentré à l’épaule');
         else if (kind === 'sift') this.say(state === 'used' ? 'Puits planté · Restez à côté' : this.hunt.save.charge >= tuning.mask.charge ? 'Masque rechargé' : 'Puits replié', state === 'used' ? 'plain' : 'good');
         else if (kind === 'snare') this.say('Chaînes serrées · Elles brûlent', 'good');

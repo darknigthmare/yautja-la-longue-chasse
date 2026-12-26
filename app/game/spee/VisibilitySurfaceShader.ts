@@ -49,7 +49,7 @@ fn gather(@builtin(workgroup_id) id:vec3u,@builtin(local_invocation_index) lane:
 }
 struct Vertex {
   @builtin(position) pos:vec4f, @location(0) normal:vec3f, @location(1) tint:vec3f,
-  @location(2) @interpolate(flat) kind:u32
+  @location(2) @interpolate(flat) flags:u32
 }
 @vertex
 fn surface(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->Vertex{
@@ -63,32 +63,40 @@ fn surface(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->Vertex{
   let n=axes*(corner.normal.xyz/max(vec3f(1e-14),length2));
   var tint=corner.tint.xyz;
   if(item.range.z!=1u||corner.normal.w>.5){tint*=item.tint.rgb;}
-  return Vertex(vec4f(p.xy,.5*(p.z+p.w),p.w),normalize(n),tint,item.range.z);
+  return Vertex(vec4f(p.xy,.5*(p.z+p.w),p.w),normalize(n),tint,item.range.w);
 }
+struct Layer { @location(0) color:vec4f, @location(1) depth:vec4f }
 @fragment
-fn illuminate(in:Vertex,@builtin(front_facing) front:bool)->@location(0) vec4f{
-  if(!front&&in.kind==2u){discard;}
+fn illuminate(in:Vertex,@builtin(front_facing) front:bool)->Layer{
+  if(!front&&(in.flags&1073741824u)==0u){discard;}
   let n=normalize(select(-in.normal,in.normal,front));
   let light=mix(view.ground.rgb,view.sky.rgb,.5+.5*n.y)
     +view.keyRGB.rgb*max(0.,dot(n,view.sun.xyz))
     +view.fillRGB.rgb*max(0.,dot(n,view.fill.xyz));
-  let rgb=max(vec3f(0.),in.tint*light*.31830988618);
+  let emission=vec3f(vec3u(in.flags,in.flags>>10u,in.flags>>20u)&vec3u(1023u))/1023.;
+  let rgb=max(vec3f(0.),in.tint*light*.31830988618+emission);
   // Preserve dark colours in RGBA8. Tone mapping and fog belong to WebGL.
-  return vec4f(sqrt(rgb/(1.+rgb)),1.);
+  // A 24-bit depth difference is exact for z >= .5. Zero marks empty
+  // sky. Opaque alpha avoids premultiplication of the packed bytes.
+  let bits=min(16777215u,u32(round((1.-in.pos.z)*16777216.)));
+  let packed=vec3u(bits&255u,(bits>>8u)&255u,bits>>16u);
+  return Layer(vec4f(sqrt(rgb/(1.+rgb)),1.),vec4f(vec3f(packed)/255.,1.));
 }`;
 
 // A conventional depth test still runs against the terrain, detailed
-// foreground, ship and particles. Tags with zero alpha are empty sky.
+// foreground, ship and particles. Depth occupies the right half of the atlas.
 export const surfaceFragment=`
-uniform sampler2D layer, depths;
+uniform sampler2D layer;
 uniform vec2 viewport;
 uniform vec2 coefficients;
 #include <fog_pars_fragment>
 void main(){
   ivec2 pixel=ivec2(gl_FragCoord.x,viewport.y-gl_FragCoord.y);
+  vec3 bits=round(texelFetch(layer,pixel+ivec2(viewport.x,0),0).rgb*255.);
+  float packedZ=dot(bits,vec3(1.,256.,65536.));
+  if(packedZ==0.)discard;
+  float depth=1.-packedZ/16777216.;
   vec4 c=texelFetch(layer,pixel,0);
-  if(c.a<.5)discard;
-  float depth=texelFetch(depths,pixel,0).r;
   gl_FragDepth=depth;
   vec3 sq=c.rgb*c.rgb;
   gl_FragColor=vec4(sq/max(vec3(.001),1.-sq),1.);

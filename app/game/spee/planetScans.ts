@@ -71,40 +71,63 @@ export async function decodeScan(buffer:ArrayBuffer,stale:()=>boolean=()=>false)
   const faces=Number(/^element face (\d+)$/.exec(lines.at(-2)!)?.[1]);
   if(!(vertices>=3&&vertices<=65535&&faces>=1&&faces<=131072)||
     !/^property list (?:uchar|uint8) (?:int|uint|int32|uint32) vertex_indices$/.test(lines.at(-1)!))invalid();
-  const offset=new Map<string,number>();
+  const offset=new Map<string,number>(),wide=new Set<string>();
   let stride=0;
   for(const property of lines.slice(3,-2)){
     const [,type,key]=property.split(' ');
-    if(!/^property (?:float|float32|uchar|uint8) \w+$/.test(property)||offset.has(key))invalid();
+    if(!/^property (?:float|float32|double|float64|uchar|uint8) \w+$/.test(property)||offset.has(key))invalid();
     const isByte=type==='uchar'||type==='uint8';
     if((isByte&&['x','y','z'].includes(key))||(!isByte&&['red','green','blue'].includes(key)))invalid();
     offset.set(key,stride);
-    stride+=isByte?1:4;
+    if(type==='double'||type==='float64')wide.add(key);
+    stride+=isByte?1:wide.has(key)?8:4;
   }
   const channels=['x','y','z','red','green','blue'];
-  if(channels.some(key=>!offset.has(key))||stride>64||at+stride*vertices+13*faces!==buffer.byteLength)invalid();
+  // A quad uses four additional bytes and emits one additional triangle.
+  // Infer the exact upper bound before allocating and check per face too.
+  const quads=(buffer.byteLength-at-stride*vertices-13*faces)/4;
+  if(channels.some(key=>!offset.has(key))||stride>80||quads<0||!Number.isInteger(quads)||quads>faces||faces+quads>131072)invalid();
   const [x,y,z,r,g,b]=channels.map(key=>offset.get(key)!);
   const position=new Float32Array(3*vertices),color=new Float32Array(3*vertices);
-  const indices=new Uint16Array(3*faces);
+  const indices=new Uint16Array(3*(faces+quads));
   const view=new DataView(buffer);
+  const coordinate=(k:number,name:string)=>wide.has(name)?view.getFloat64(at+k,true):view.getFloat32(at+k,true);
   for(let i=0;i<vertices;i++,at+=stride){
     if(!(i%4096)){if(i)await pause();if(stale())return;}
-    const X=view.getFloat32(at+x,true),Y=view.getFloat32(at+y,true),Z=view.getFloat32(at+z,true);
+    const X=coordinate(x,'x'),Y=coordinate(y,'y'),Z=coordinate(z,'z');
     if(!(X*X+Y*Y+Z*Z<=512**2))invalid();
     position[i*3]=X;position[i*3+1]=Z;position[i*3+2]=-Y;
     color[i*3]=linear[view.getUint8(at+r)];
     color[i*3+1]=linear[view.getUint8(at+g)];
     color[i*3+2]=linear[view.getUint8(at+b)];
   }
+  let written=0;
+  const ac=new T.Vector3(),bd=new T.Vector3(),normal=new T.Vector3();
+  const arm=new T.Vector3(),cross=new T.Vector3(),anchor=new T.Vector3();
+  const vector=(v:T.Vector3,end:number,start:number)=>v.fromArray(position,3*end).sub(anchor.fromArray(position,3*start));
+  const side=(axis:T.Vector3,end:number,start:number)=>cross.crossVectors(axis,vector(arm,end,start)).dot(normal);
+  const batch=quads?2048:8192;
   for(let i=0;i<faces;i++){
-    if(!(i%8192)){if(i)await pause();if(stale())return;}
-    if(view.getUint8(at++)!==3)invalid();
-    for(let j=0;j<3;j++,at+=4){
+    if(!(i%batch)){if(i)await pause();if(stale())return;}
+    if(at>=buffer.byteLength)invalid();
+    const n=view.getUint8(at++);
+    if((n!==3&&n!==4)||at+4*n>buffer.byteLength||written+(n-2)*3>indices.length)invalid();
+    const first=written;
+    for(let j=0;j<n;j++,at+=4){
       const k=view.getUint32(at,true);
       if(k>=vertices)invalid();
-      indices[i*3+j]=k;
+      if(j===3){
+        const a=indices[first],b=indices[first+1],c=indices[first+2];
+        // Reject folded, degenerate and self-intersecting quads. Never
+        // create a collision surface across a missing photogrammetry seam.
+        normal.crossVectors(vector(ac,c,a),vector(bd,k,b));
+        if(side(ac,b,a)>=0||side(ac,k,a)<=0||side(bd,a,b)<=0||side(bd,c,b)>=0)invalid();
+        indices[written++]=a;indices[written++]=c;
+      }
+      indices[written++]=k;
     }
   }
+  if(at!==buffer.byteLength||written!==indices.length)invalid();
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.BufferAttribute(position,3));
   geometry.setAttribute('color',new T.BufferAttribute(color,3));
@@ -119,7 +142,8 @@ export class SurveyMeshes {
   private readonly cache=new Map<File,Ready>();
   private source=selection;
   private queue:Tile[]=[];
-  private ahead?:Tile;
+  private ahead:Tile[]=[];
+  private deferred=new Set<File>();
   private readonly hidden=new Set<File>();
   private predicted=new T.Vector3(Infinity,0,0);
   private anchor=new T.Vector3(Infinity,0,0);
@@ -136,7 +160,7 @@ export class SurveyMeshes {
   private async prepare(tile:Tile){
     const {patch,file}=tile;
     const generation=this.generation;
-    const stale=()=>selection!==this.source||generation!==this.generation||this.ahead?.file!==file&&!this.queue.some(t=>t.file===file);
+    const stale=()=>selection!==this.source||generation!==this.generation||!this.ahead.some(t=>t.file===file)&&!this.queue.some(t=>t.file===file);
     this.stats.loading=true;
     try{
       const data=await file.arrayBuffer();
@@ -151,8 +175,10 @@ export class SurveyMeshes {
       while(this.cache.size>=8||this.stats.bytes+bytes>capacity){
         // Keep the visible fallback and its contacts until the next complete
         // frame. Five full patches plus one replacement fit in the budget.
-        const victim=[...this.cache.keys()].find(f=>!this.cache.get(f)!.mesh.visible&&!this.queue.some(t=>t.file===f));
-        if(!victim){geometry.dispose();return;}
+        const spare=[...this.cache.keys()].filter(f=>!this.cache.get(f)!.mesh.visible&&!this.queue.some(t=>t.file===f));
+        const victim=spare.find(f=>!this.ahead.some(t=>t.file===f))??
+          (this.queue.some(t=>t.file===file)?spare[0]:undefined);
+        if(!victim){this.deferred.add(file);geometry.dispose();return;}
         this.evict(victim);
       }
       const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,alphaHash:true}));
@@ -165,7 +191,7 @@ export class SurveyMeshes {
       this.stats.resident=this.cache.size;
       // Predictive reads prepare both a mesh and its collision index. Neither
       // is eligible for display or contact until this exact LOD is requested.
-      if(this.ahead?.file===file){this.hidden.add(file);this.stats.predicted++;}
+      if(this.ahead.some(t=>t.file===file)){this.hidden.add(file);this.stats.predicted++;}
       this.root.add(mesh);
     }catch{
       if(!stale()){rejected.add(file);this.retry=true;}
@@ -174,7 +200,7 @@ export class SurveyMeshes {
   update(f:PlanetFrame,chart:Chart){
     this.stats.drawn=0;
     if(this.source!==selection||f.agl>3000){
-      if(this.source!==selection||this.cache.size||this.queue.length||this.ahead)this.dispose();
+      if(this.source!==selection||this.cache.size||this.queue.length||this.ahead.length)this.dispose();
       this.source=selection;
     }
     if(!selection.total||f.agl>3000)return;
@@ -184,22 +210,27 @@ export class SurveyMeshes {
     const lead=Math.hypot(speed,vertical)*dt>40;
     const future=lead?geoToECEF({...advanceGeo(f,f.course??f.heading??0,speed*dt),altitude:f.altitude+vertical*dt}):pos;
     const target=new T.Vector3(future.x,future.y,future.z);
-    if(this.retry||this.anchor.distanceToSquared(eye)>16**2||this.predicted.distanceToSquared(target)>64**2||!lead&&this.ahead){
+    if(this.retry||this.anchor.distanceToSquared(eye)>16**2||this.predicted.distanceToSquared(target)>64**2||!lead&&this.ahead.length){
       this.predicted.copy(target);
-      this.ahead=undefined;
+      this.ahead=[];this.deferred.clear();
       this.retry=false;
       this.anchor.copy(eye);
-      const queue:Tile[]=[];
+      const queue:Tile[]=[],predictions:Tile[]=[];
+      const motion=target.clone().sub(eye),delta=new T.Vector3();
+      const length2=motion.lengthSq();
       for(const patch of selection.patches){
         const distance=patch.point.distanceTo(eye);
-        // One speculative file behind all current requests. Obey the same
-        // eight-file limit, byte budget and single asynchronous decoder.
-        const ahead=target.distanceTo(patch.point);
-        if(lead&&ahead<Math.min(1850,distance-24,this.ahead?.distance??Infinity)){
-          const level=ahead<270?2:ahead<810?1:0;
-          const file=[level,1,0,2].map(n=>patch.files.get(n)).find(file=>file&&!rejected.has(file));
-          const current=distance<270?2:distance<810?1:0;
-          if(file&&(distance>2100||level>current))this.ahead={patch,distance:ahead,file};
+        // Rank by the closest approach to the swept path, so a high
+        // speed pass still finds a fine tile halfway to the projected end.
+        if(lead&&length2>0){
+          delta.subVectors(patch.point,eye);
+          const t=T.MathUtils.clamp(delta.dot(motion)/length2,0,1);
+          const ahead=delta.addScaledVector(motion,-t).length();
+          if(ahead<Math.min(1850,distance-24)){
+            const level=ahead<270?2:ahead<810?1:0;
+            const file=[level,1,0,2].map(n=>patch.files.get(n)).find(file=>file&&!rejected.has(file));
+            if(file)predictions.push({patch,distance:ahead+80*t,file});
+          }
         }
         if(distance>2100)continue;
         const old=this.queue.find(t=>t.patch===patch);
@@ -211,12 +242,15 @@ export class SurveyMeshes {
       this.queue=queue.sort((a,b)=>a.distance-b.distance).slice(0,5);
       for(const {file} of this.queue){
         if(this.hidden.delete(file))this.stats.reused++;
-        if(this.ahead?.file===file)this.ahead=undefined;
       }
+      // Three speculative slots leave priority to five requested sites.
+      // A stale direction cannot publish either contacts or geometry.
+      this.ahead=predictions.sort((a,b)=>a.distance-b.distance).filter(t=>
+        !this.queue.some(q=>q.file===t.file)).slice(0,3);
     }
     if(!this.stats.loading){
-      const next=this.queue.find(tile=>!this.cache.has(tile.file))??
-        (this.ahead&&!this.cache.has(this.ahead.file)?this.ahead:undefined);
+      const missing=(tile:Tile)=>!this.cache.has(tile.file)&&!this.deferred.has(tile.file);
+      const next=this.queue.find(missing)??this.ahead.find(missing);
       if(next)void this.prepare(next);
     }
     const set:Active[]=[];
@@ -246,7 +280,7 @@ export class SurveyMeshes {
   dispose(){
     this.generation++;
     publishContacts(this,[]);this.stats.collisionFaces=0;
-    this.queue=[];this.ahead=undefined;this.hidden.clear();
+    this.queue=[];this.ahead=[];this.hidden.clear();this.deferred.clear();
     this.anchor.set(Infinity,0,0);
     for(const file of this.cache.keys())this.evict(file);
     this.stats.drawn=0;

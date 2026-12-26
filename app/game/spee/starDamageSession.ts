@@ -90,10 +90,14 @@ export class StarDamageSession {
   }
   /** The workshop outside the inner seal uses its own reinforcement.
    * It never repairs the currently selected shuttle by mistake. */
-  reinforceClan(){
-    const parts=this.register.ships[CLAN_SHIP],part=parts&&worst(parts);
-    if(this.locked||this.work||!part)return;
-    const before=this.register,ships={...before.ships},fixed=patched(parts,part);
+  reinforceClan(socket?:ShipPart){
+    const parts=this.register.ships[CLAN_SHIP],part=socket??(parts&&worst(parts));
+    if(this.locked||this.work||!part||!parts||parts[part]===100)return;
+    // Only the four physical wing couplings allow a complete repair.
+    // The caisson and dorsal relays retain the field patch ceiling.
+    if(socket&&!['port','starboard','gunPort','gunStarboard'].includes(socket))return;
+    const before=this.register,ships={...before.ships};
+    const fixed=socket?{...parts,[part]:100}:patched(parts,part);
     if(isWhole(fixed))delete ships[CLAN_SHIP];
     else ships[CLAN_SHIP]=fixed;
     this.register={...before,ships};

@@ -125,9 +125,12 @@ export function Preferences({game,f}:View) {
       {v.stars.stars>0&&<span data-spee-indirect={v.stars.active}>
         Étoiles · {v.stars.active?'WebGPU indirect':'WebGL'} · {v.stars.draws} calculs · {v.stars.reused} réutilisations · {mib(v.stars.bytes)} Mio<br/>
       </span>}
-      {(v.surface.draws>0||v.surface.overBudget>0)&&<span data-spee-surface-gpu={v.surface.active}>
+      {(v.surface.draws>0||v.surface.overBudget>0||v.surface.failures>0)&&<span data-spee-surface-gpu={v.surface.active}>
         Surfaces · {v.surface.active?'WebGPU indirect':'WebGL'} · {v.surface.draws} dessins · {v.surface.reused} images composées<br/>
         Lots urbains {v.surface.buildings} · Arbres {v.surface.trees} · Segments animaux {v.surface.creatures}<br/>
+        Véhicules {v.surface.traffic} · Quais {v.surface.quays} · Prairie {v.surface.pasture}<br/>
+        Atlas · {v.surface.imports} imports · Dernier envoi {v.surface.importMs.toLocaleString('fr-FR',{maximumFractionDigits:2})} ms<br/>
+        Lots hors budget · {v.surface.overBudget} · Erreurs {v.surface.failures}<br/>
         Surfaces · RAM {mib(v.surface.ram)} Mio · VRAM {mib(v.surface.bytes)} / {mib(v.surface.budget)} Mio<br/>
       </span>}
       Quartiers · {v.city.drawn} / {v.city.resident} · {mib(v.city.bytes)} / {mib(v.city.budget)} Mio<br/>

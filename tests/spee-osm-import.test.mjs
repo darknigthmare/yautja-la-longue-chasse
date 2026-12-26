@@ -80,6 +80,22 @@ test('XML stays local, removes identities and clips ways without drawing across 
   await page.addScriptTag({content:src.outputFiles[0].text});
   const imported=await page.evaluate(text=>window.parser.readOSM(text,'exercice.osm'),xml);
   assert.deepEqual(await page.evaluate(text=>window.parser.readOSM(text,'exercice.xml'),xml),imported);
+  // Only an explicit public entrance sharing a vertex can open a facade.
+  const entrance=xml.replace('<node id="4"','<node id="15" lat="43.291" lon="5.3715"><tag k="entrance" v="main"/><tag k="access" v="yes"/></node><node id="4"')
+    .replace('<nd ref="2"/>','<nd ref="15"/><nd ref="2"/>')
+    .replace('lon="5.371"/><node id="6"', 'lon="5.371"><tag k="highway" v="crossing"/><tag k="crossing" v="zebra"/></node><node id="6"')
+    .replace('k="width" v="4.25 m"/>','k="width" v="4.25 m"/><tag k="maxspeed" v="20 mph"/>');
+  const custom=text=>page.evaluate(text=>window.parser.readOSM(text,'exercice.xml'),text);
+  const mapped=await custom(entrance);
+  assert.equal(mapped.buildings[0].publicDoor,1);
+  assert.deepEqual(mapped.roads[0].crossings,[[0,'marked']]);
+  assert.equal(mapped.roads[0].speedKmh,32);
+  assert.equal(mapped.roads[1].crossings,undefined,'the other clipped piece has no shared crossing vertex');
+  assert.deepEqual(parse(mapped),mapped);
+  for(const sample of [entrance.replace('access" v="yes','access" v="private'),entrance.replace('building" v="yes','building" v="house')]){
+    const b=(await custom(sample)).buildings[0];
+    assert.equal(b.closed,true);assert.equal(b.publicDoor,undefined);
+  }
   assert.equal(imported.name,'exercice');
   assert.equal(imported.date,'2016-03-05T00:26:02Z');
   assert.equal(imported.buildings[0].height,9);

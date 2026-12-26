@@ -1,3 +1,4 @@
+import {deploy,isFieldAction,scrambled,tendField} from './exoField';
 import hunting from './data/exoHuntTuning.json';
 import {gadgetThrow, sweepField} from './exoGadgets';
 import {anchorOf, plantedNear, plantedReady, techLeft, techOf, techTuning as tuning, type Planted, type TechKind} from './exoTech';
@@ -25,6 +26,7 @@ export function runTech(f: Frame, kind: TechKind, h: Hands) {
   if (now < t.nextUse) return no('busy');
   const said = (state: 'used' | 'taken' | 'off') => { t.nextUse = now + tuning.useTicks; if (state === 'used') t.shown = {kind, tick: now}; h.emit(f, {type: 'tech', kind, state}); };
 
+  if(isFieldAction(kind))return deploy(f,kind,h,said,no,pay);
   if (kind === 'map') { t.map = !t.map; return said(t.map ? 'used' : 'off'); }
   if (kind === 'shield') {
     if (t.shield !== null) { t.shield = null; return said('off'); }
@@ -124,11 +126,12 @@ export function tendTech(f: Frame, h: Hands) {
   const {hunt, e, terrain, log, world} = f, t = hunt.tech, now = hunt.save.tick, {radius} = terrain;
   if (t.line && now >= t.line.until) t.line = null;
   tendRelics(f, h);
+  tendField(f,h);
   if (t.falcon) {
     const {everyTicks, reachM, markTicks, restTicks, riseTicks} = tuning.drone;
     if (now >= t.falcon.until) { t.falcon = null; t.falconAt = now + restTicks; h.emit(f, {type: 'tech', kind: 'drone', state: 'taken'}); }
     else if (now >= t.falcon.from + riseTicks && (now - t.falcon.from) % everyTicks === 0) {
-      for (const {id, hunter: preys} of sweepField(log, world, t.falcon, radius, now, {reachM, markTicks, still: true})) h.emit(f, {type: 'sensed', id, hunter: preys, by: 'drone'});
+      if(!scrambled(t,t.falcon,radius))for (const {id, hunter: preys} of sweepField(log, world, t.falcon, radius, now, {reachM, markTicks, still: true})) h.emit(f, {type: 'sensed', id, hunter: preys, by: 'drone'});
       for (const id of Object.keys(t.falcon.marks)) if (t.falcon.marks[id] <= now) delete t.falcon.marks[id];
     }
   }

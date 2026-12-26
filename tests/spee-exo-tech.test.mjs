@@ -17,8 +17,9 @@ const planted = (s, kind, metres, age = 0) => {
 };
 const far = s => { s.log.exo.ship = {...travel(s.log.exo, Math.PI, 90, radius), heading: 0}; return s; };
 
-test('vingt appareils sur deux pages, un chiffre chacun, et aucun dans la sauvegarde', () => {
-  assert.equal(TECHS.length, 20); assert.equal(new Set(TECHS).size, 20); assert.equal(data.pages.length, 2);
+test('trente commandes sur trois pages, un chiffre chacun, et aucun dans la sauvegarde', () => {
+  assert.equal(TECHS.length, 30); assert.equal(new Set(TECHS).size, 30); assert.equal(data.pages.length, 3);
+  assert.equal(TECHS.slice(0,20).join(' '),'mine laser shock shield hook drone map sift solvent destruct snare noose shard sampler beacon mimic keel pearl flayer shrine');
   for (const kind of TECHS) for (const text of [techOf(kind).name, techOf(kind).note, techOf(kind).source]) assert.ok(text.length > 3);
   const s = scene(), before = copy(s), turn = use(s, 'mine');
   assert.deepEqual(copy(s), before, 'entrées intactes');
@@ -124,6 +125,93 @@ test('la bombe : refusée près de la navette, des petits et des habitants ; ell
 
 test('le bracelet se lit en entier : réserve, charge et comptes', () => {
   const s = scene(); s.hunt.save.charge = 5;
-  const r = readTech(s.hunt.tech, s.log.exo, radius, 0, 5, tuning.clock.hz);
-  assert.equal(r.devices.length, 20); assert.equal(r.devices.find(d => d.kind === 'drone').ready, false); assert.equal(r.devices.find(d => d.kind === 'mine').ready, true);
+  const r = readTech(s.hunt.tech, 0, tuning.clock.hz, s.log.exo, radius, 5);
+  assert.equal(r.devices.length, 30); assert.equal(r.devices.find(d => d.kind === 'drone').ready, false); assert.equal(r.devices.find(d => d.kind === 'mine').ready, true);
+});
+
+test('la cosse respecte les protections et les menottes prolongent une prise sans blessure supplémentaire',()=>{
+  for (const protection of ['nursing','helpless']) {
+    const s=scene('stalker',{distance:3,protection});
+    assert.equal(refused(use(s,'pod'))[0],'target');
+    assert.equal(techLeft(use(s,'pod').hunt.tech,'pod'),data.devices.pod.carry);
+  }
+  const s=scene('stalker',{distance:3});
+  assert.equal(refused(use(s,'cuffs'))[0],'target');
+  const struck=use(s,'pod');
+  assert.equal(struck.hunt.actors[s.id]?.mode,'held');
+  assert.equal(eventsOf(struck,'wound').length,1);
+  const caught=use(wait(struck,data.useTicks),'cuffs');
+  assert.equal(caught.hunt.tech.field.cuffs?.id,s.id);
+  assert.equal(eventsOf(caught,'wound').length,0);
+  assert.ok(caught.hunt.actors[s.id].until>struck.hunt.actors[s.id].until);
+  const release=use(wait(caught,data.useTicks),'cuffs');
+  assert.equal(release.hunt.tech.field.cuffs,undefined);
+  assert.notEqual(release.hunt.actors[s.id].mode,'held');
+  assert.equal(eventsOf(release,'freed')[0]?.id,s.id);
+});
+
+test('la brume préserve la prise de valeur et nettoie seulement la zone visée',()=>{
+  const s=scene(),e=s.log.exo; s.hunt.world=world;
+  const {lat,lon}=travel(e,e.heading,data.field.fogRange,radius);
+  s.hunt.save.takes.push({...world,lat,lon,value:3,takenJd:null,niche:'stalker'});
+  s.hunt.tracks.push({lat,lon,tick:0,kind:'blood'},{lat:e.lat,lon:e.lon,tick:0,kind:'blood'});
+  assert.equal(refused(use(s,'mist'))[0],'spoils');
+  s.hunt.save.takes[0].takenJd=2450000;
+  const turn=use(s,'mist');
+  assert.equal(eventsOf(turn,'melt').length,1);
+  assert.equal(turn.hunt.tracks.length,1);
+  assert.deepEqual(turn.hunt.save.takes,s.hunt.save.takes);
+  const kit=use(wait(turn,data.useTicks),'kit');
+  assert.ok(kit.hunt.tech.cleanUntil>kit.hunt.save.tick);
+  assert.equal(kit.hunt.tracks.length,0);
+});
+
+test('la réserve transfère une charge limitée et son repli ne la recharge pas',()=>{
+  const s=scene();
+  assert.equal(refused(use(s,'relay'))[0],'full');
+  s.hunt.world=world;s.hunt.save.charge=8;s.hunt.rechargeAt=500;
+  const turn=wait(use(s,'relay'),24);
+  assert.equal(turn.hunt.save.charge+turn.hunt.tech.field.relay.energy,56);
+  assert.ok(turn.hunt.save.charge>8);
+  assert.equal(techLeft(use(turn,'relay').hunt.tech,'relay'),0);
+  const drained=wait(turn,185);
+  assert.equal(drained.hunt.tech.field.relay,undefined);
+  assert.equal(drained.hunt.save.charge,56);
+});
+
+test('en avant, veille et suivi déplacent réellement le centre de vol sans prolonger la sortie',()=>{
+  const s=scene();
+  assert.equal(refused(use(s,'forward'))[0],'falcon');
+  const drone=use(s,'drone'),end=drone.hunt.tech.falcon.until;
+  const sent=wait(use(wait(drone,20),'forward'),120);
+  const distance=turn=>rangeTo(turn.log.exo,turn.hunt.tech.falcon,radius).distance;
+  assert.ok(Math.abs(distance(sent)-data.field.scoutM)<.1);
+  const still=wait(use(sent,'watch'),20);
+  assert.equal(still.hunt.tech.falcon.order,'watch');
+  assert.ok(Math.abs(distance(still)-distance(sent))<.1);
+  const back=wait(use(still,'follow'),140);
+  assert.ok(Math.abs(distance(back)-10)<.1);
+  assert.equal(back.hunt.tech.falcon.until,end);
+  assert.equal(drone.hunt.tech.falcon.order,undefined);
+});
+
+test('le brouillage coupe les balayages dans la zone, sa reprise les rétablit',()=>{
+  const s=scene('stalker',{distance:30});
+  const drone=wait(use(s,'drone'),20);
+  const near=wait(use(drone,'follow'),80);
+  const jam=wait(use(near,'jammer'),80);
+  assert.ok(jam.hunt.tech.field.jammer);
+  assert.equal(Object.keys(jam.hunt.tech.falcon.marks).length,0);
+  const recovered=wait(use(jam,'jammer'),20);
+  assert.equal(recovered.hunt.tech.field.jammer,undefined);
+  assert.ok(eventsOf(recovered,'sensed').some(e=>e.by==='drone'));
+  assert.equal(techLeft(recovered.hunt.tech,'jammer'),data.devices.jammer.carry);
+});
+
+test('la braise porte un minuteur indépendant et le chasseur peut l’éteindre',()=>{
+  const turn=use(scene(),'ember'),q=turn.hunt.tech.field.ember;
+  assert.equal(q.until-q.from,data.field.emberTicks);
+  const r=readTech(turn.hunt.tech,turn.hunt.save.tick,tuning.clock.hz,turn.log.exo,radius,80);
+  assert.ok(r.field[0].seconds>0&&r.field[0].distance<2);
+  assert.equal(use(wait(turn,18),'ember').hunt.tech.field.ember,undefined);
 });

@@ -1,16 +1,18 @@
 import * as T from 'three';
+import {checkCanvas,VisibilityCanvas} from './VisibilityCanvas.ts';
 
 // Only the optional indirect pass needs WebGPU. Keep the WebGL build and
 // Node tools independent of the browser's WebGPU type declarations.
-export type BufferHandle={destroy():void;mapAsync(mode:number):Promise<void>;getMappedRange():ArrayBuffer;unmap():void};
+export type BufferHandle={destroy():void};
 export type ColorTarget={destroy():void;createView():unknown};
 export type Pipeline={getBindGroupLayout(index:number):unknown};
 type Pass={setPipeline(pipe:Pipeline):void;setBindGroup(index:number,b:unknown):void;end():void};
 export type Device={
+  limits:{maxTextureDimension2D:number};
   lost:Promise<unknown>;destroy():void;
   addEventListener(event:'uncapturederror',handler:()=>void):void;
   queue:{writeBuffer(buffer:BufferHandle,offset:number,data:Float32Array|Uint32Array):void;
-    submit(commands:unknown[]):void};
+    submit(commands:unknown[]):void;onSubmittedWorkDone():Promise<void>};
   createBuffer(spec:object):BufferHandle;
   createTexture(spec:object):ColorTarget;
   createShaderModule(spec:object):unknown;
@@ -21,12 +23,20 @@ export type Device={
     clearBuffer(buffer:BufferHandle,offset:number,size:number):void;
     beginComputePass():Pass&{dispatchWorkgroups(n:number):void};
     beginRenderPass(spec:object):Pass&{drawIndirect(buffer:BufferHandle,offset:number):void};
-    copyTextureToBuffer(source:object,target:object,size:object):void;
+    copyTextureToTexture(source:object,target:object,size:object):void;
     finish():unknown;
   };
 };
-export type GPU={requestAdapter():Promise<{requestDevice():Promise<Device>}|null>};
-type Output={color:ColorTarget;bridge:BufferHandle;texture:T.DataTexture;w:number;h:number};
+type Adapter={requestDevice():Promise<Device>;isFallbackAdapter?:boolean;
+  info?:{isFallbackAdapter?:boolean;architecture?:string;description?:string}};
+export type GPU={requestAdapter():Promise<Adapter|null>};
+// An unaccelerated compositor may expose compute without a compatible
+// WebGPU swap chain. Only the dedicated Vulkan QA process opts into that.
+export function softwareAdapter(adapter:Adapter){
+  const i=adapter.info;
+  return !!(i?.isFallbackAdapter||adapter.isFallbackAdapter||/swiftshader|llvmpipe|software/i.test((i?.architecture??'')+' '+(i?.description??'')));
+}
+type Output={color:ColorTarget;atlas:VisibilityCanvas;w:number;h:number;imported:boolean};
 type Catalog=T.Points<T.BufferGeometry,T.ShaderMaterial>;
 const code=`
 struct View {
@@ -77,7 +87,7 @@ fn sparkle(in:Vertex)->@location(0) vec4f{
 // the Sun and Moon. Its counter is the draw's instance count. Only the final
 // colour layer crosses APIs. Neither the list nor the arguments leave the GPU.
 export class IndirectStars{
-  readonly stats={active:false,draws:0,reused:0,skipped:0,failures:0,stars:0,bytes:0,ram:0,inFlight:0,latencyMs:0};
+  readonly stats={active:false,draws:0,reused:0,skipped:0,failures:0,stars:0,bytes:0,ram:0,inFlight:0,latencyMs:0,importMs:0,imports:0};
   private device?:Device;
   private gpu?:{compute:Pipeline;draw:Pipeline;select:unknown;render:unknown;args:BufferHandle;
     params:BufferHandle};
@@ -93,26 +103,31 @@ export class IndirectStars{
   private size=new T.Vector2();
   private idle=0;
   readonly mesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    depthTest:false,depthWrite:false,blending:T.AdditiveBlending,uniforms:{sky:{value:null},width:{value:1}},
+    depthTest:false,depthWrite:false,blending:T.AdditiveBlending,uniforms:{sky:{value:null}},
     vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:'varying vec2 v; uniform sampler2D sky; uniform float width; void main(){gl_FragColor=vec4(texture2D(sky,vec2(v.x*width,1.-v.y)).rgb,1.);}',
+    fragmentShader:'varying vec2 v; uniform sampler2D sky; void main(){gl_FragColor=vec4(texture2D(sky,vec2(v.x,1.-v.y)).rgb,1.);}',
   }));
 
-  constructor(){
+  private readonly contextLife=new AbortController();
+  private readonly testSoftware:boolean;
+  constructor(testSoftware=false){
+    this.testSoftware=testSoftware;
     this.mesh.visible=this.mesh.frustumCulled=false;
     this.mesh.renderOrder=-999;
     this.mesh.name='Étoiles · WebGPU indirect';
   }
-  private async init(gpu:GPU,source:Catalog){
+  private async init(r:T.WebGLRenderer,gpu:GPU,source:Catalog){
     try{
       const adapter=await gpu.requestAdapter();
-      if(this.closed||!adapter)return;
+      if(this.closed||!adapter||!this.testSoftware&&softwareAdapter(adapter))return;
       const d=await adapter.requestDevice();
       if(this.closed){d.destroy();return;}
       this.device=d;
       const fail=()=>{if(d===this.device)this.fail();};
       void d.lost.then(fail);
       d.addEventListener('uncapturederror',fail);
+      if(!checkCanvas(r,d)){this.fail();return;}
+      r.domElement.addEventListener('webglcontextlost',fail,{signal:this.contextLife.signal});
       const format='rgba8unorm';
       const shader=d.createShaderModule({code});
       const add={operation:'add',srcFactor:'one',dstFactor:'one'};
@@ -149,10 +164,8 @@ export class IndirectStars{
     this.mesh.visible=s.active=false;source.material.visible=true;
     const {x:w,y:h}=r.getDrawingBufferSize(this.size);
     const count=source.geometry.attributes.mag?.count??0;
-    // WebGPU row copies are aligned to 256 bytes. Count the colour target,
-    // the bridge buffer and the WebGL texture. One packed copy stays in RAM.
-    const stride=Math.ceil(w/64)*64;
-    const bytes=32*count+208+(w+2*stride)*4*h;
+    // Colour target, transient presentation image and WebGL texture.
+    const bytes=32*count+208+w*h*12;
     if(this.closed||!source.visible||!count||!w||!h||bytes>budgetBytes){
       if(this.gpu&&++this.idle>60)this.trim();
       return;
@@ -161,11 +174,11 @@ export class IndirectStars{
     if(!this.source){
       this.source=source;
       const gpu=(globalThis.navigator as {gpu?:GPU})?.gpu;
-      if(gpu)void this.init(gpu,source);
+      if(gpu)void this.init(r,gpu,source);
       return;
     }
     const g=this.gpu,d=this.device;
-    if(!g||!d)return;
+    if(!g||!d||Math.max(w,h)>Math.min(d.limits.maxTextureDimension2D,r.capabilities.maxTextureSize))return;
     try{
       const u=source.material.uniforms,v=this.view;
       this.a.setFromMatrix3(u.starFrame.value).toArray(v);
@@ -181,7 +194,11 @@ export class IndirectStars{
         (i>=44?0:i===43?.002:.14/Math.max(w,h)));
       const stable=close(this.previous);
       this.previous.set(v);
-      if(this.ready&&close(this.snapshot)){
+      if(this.ready&&this.output&&close(this.snapshot)){
+        if(!this.output.imported){
+          s.importMs=this.output.atlas.present(r,this.output.color);
+          s.imports++;this.output.imported=true;
+        }
         s.active=true;s.reused++;
         this.mesh.material.transparent=source.material.transparent;
         this.mesh.visible=true;
@@ -192,12 +209,10 @@ export class IndirectStars{
       if(!this.output||this.output.w!==w||this.output.h!==h){
         this.trim();
         const color=d.createTexture({size:[w,h],format:'rgba8unorm',usage:16|1});
-        const bridge=d.createBuffer({size:stride*4*h,usage:1|8});
-        const texture=new T.DataTexture(new Uint8Array(stride*4*h),stride,h);
-        this.output={color,bridge,texture,w,h};
-        this.mesh.material.uniforms.sky.value=texture;
-        this.mesh.material.uniforms.width.value=w/stride;
-        s.bytes=bytes;s.ram=stride*4*h;
+        const atlas=new VisibilityCanvas(d,w,h,1);
+        this.output={color,atlas,w,h,imported:false};
+        this.mesh.material.uniforms.sky.value=atlas.texture;
+        s.bytes=bytes;s.ram=0;
       }
       const output=this.output;
       this.ready=false;this.snapshot.set(v);
@@ -212,17 +227,12 @@ export class IndirectStars{
         clearValue:[0,0,0,1],loadOp:'clear',storeOp:'store'}]});
       render.setPipeline(g.draw);render.setBindGroup(0,g.render);
       render.drawIndirect(g.args,0);render.end();
-      cmd.copyTextureToBuffer({texture:output.color},{buffer:output.bridge,bytesPerRow:stride*4},[w,h]);
+      output.imported=false;
       d.queue.submit([cmd.finish()]);
       s.inFlight=1;s.draws++;
-      void output.bridge.mapAsync(1).then(()=>{
+      void d.queue.onSubmittedWorkDone().then(()=>{
         if(output!==this.output)return;
-        // Drop obsolete colours before touching a full frame of CPU memory.
-        if(!this.idle&&close(this.snapshot)){
-          output.texture.image.data!.set(new Uint8Array(output.bridge.getMappedRange()));
-          output.texture.needsUpdate=true;this.ready=true;
-        }
-        output.bridge.unmap();
+        this.ready=!this.idle&&close(this.snapshot);
         s.inFlight=0;s.latencyMs=performance.now()-start;
       }).catch(()=>{if(this.output===output)this.fail();});
     }catch{this.fail();}
@@ -232,7 +242,7 @@ export class IndirectStars{
     const output=this.output;
     if(!output)return;
     this.output=undefined;this.ready=false;
-    output.color.destroy();output.bridge.destroy();output.texture.dispose();
+    output.color.destroy();output.atlas.dispose();
     this.mesh.material.uniforms.sky.value=null;
     this.stats.ram=this.stats.inFlight=0;
     this.stats.bytes=this.stats.stars*32+208;
@@ -242,7 +252,7 @@ export class IndirectStars{
   }
   dispose(){
     if(this.closed)return;
-    this.closed=true;
+    this.closed=true;this.contextLife.abort();
     this.mesh.visible=this.stats.active=false;
     if(this.source)this.source.material.visible=true;
     this.mesh.removeFromParent();this.mesh.material.dispose();this.mesh.geometry.dispose();

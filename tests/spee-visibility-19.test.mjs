@@ -14,11 +14,11 @@ import {streamedRegions} from '../app/game/spee/planetObstacles.ts';
 const f={lat:24.3,lon:9.5,speed:0,time:1,heading:0,agl:0,jd:2451545,thermal:false,onFoot:true};
 const altitude=surfaceHeight(f.lat,f.lon);
 
-test('Indirect surface budgets include row padding, depth, compaction, CPU arrays and both rendering APIs',()=>{
+test('Indirect surface budgets include exact RGB24 depth, compaction and both APIs without a JS image',()=>{
   const cost=surfaceCost(389,192,72,108,9,108);
-  assert.equal(cost.plane,448*4*192);
-  assert.equal(cost.bytes,cost.plane*4+389*192*8+(72*12+108+9*24+44)*4+16+16*108);
-  assert.equal(cost.ram,cost.plane*2+(72*12+108+9*48+44)*4);
+  assert.equal(cost.plane,389*4*192);
+  assert.equal(cost.bytes,cost.plane*7+(72*12+108+9*24+44)*4+16+16*108);
+  assert.equal(cost.ram,(72*12+108+9*48+44)*4);
   assert.ok(surfaceCost(1920,1080,0,0,0,0).bytes<surfaceLimit(0));
   assert.ok(surfaceCost(1920,1080,0,0,0,0).bytes>surfaceLimit(1));
   assert.ok(surfaceCost(3840,2160,0,0,0,0).bytes>surfaceLimit(0));
@@ -56,17 +56,17 @@ test('City, mapped woodland and animals register actual far geometry only and re
   assert.ok(set.creatures.every(m=>m.count>0&&!m.material.transparent));
   for(const list of Object.values(set))for(const m of list)assert.ok(m.visible&&m.isMesh&&m.geometry.attributes.normal);
   assert.equal(draw(false,18).creatures.length,0);
-  assert.deepEqual(draw(true),{buildings:[],trees:[],creatures:[]});
+  assert.deepEqual(draw(true),{buildings:[],trees:[],creatures:[],traffic:[],quays:[],pasture:[]});
   camera.rotation.y=Math.PI;
   assert.equal(draw().creatures.length,0);
   assert.ok(fauna.stats.resident===1&&city.stats.resident===2&&trees.stats.sectors>0);
   camera.rotation.y=0;assert.ok(draw().creatures.length>0);
-  v.begin(camera);assert.deepEqual(v.surface,{buildings:[],trees:[],creatures:[]});
+  v.begin(camera);assert.deepEqual(v.surface,{buildings:[],trees:[],creatures:[],traffic:[],quays:[],pasture:[]});
 });
 
 test('Inactive and incompatible renderers never suppress the native draw or allocate readback planes',()=>{
   const mesh=new T.Mesh(new T.BoxGeometry(),new T.MeshLambertMaterial());
-  const set={buildings:[mesh],trees:[],creatures:[]};
+  const set={buildings:[mesh],trees:[],creatures:[],traffic:[],quays:[],pasture:[]};
   const pass=new IndirectSurface(),camera=new T.PerspectiveCamera();
   const r={getDrawingBufferSize:s=>s.set(300,150),capabilities:{logarithmicDepthBuffer:true}};
   for(let i=0;i<90;i++)pass.update(r,camera,null,set,i,12*1048576);

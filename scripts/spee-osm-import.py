@@ -111,12 +111,107 @@ def category(tags):
         return 'parks'
 
 
+def road_style(tags):
+    result = {}
+    if tags.get('oneway') in ('yes', 'true', '1', '-1'):
+        result['oneway'] = -1 if tags['oneway'] == '-1' else 1
+    match = re.fullmatch(r'(\d{1,3})(?:\s*(mph|km/h|kph))?', tags.get('maxspeed', ''), re.I)
+    if match:
+        speed = round(int(match[1]) * (1.609344 if (match[2] or '').lower() == 'mph' else 1))
+        if 5 <= speed <= 160:
+            result['speedKmh'] = speed
+    return result
+
+
+def crossing(tags):
+    kind, mark = tags.get('highway'), tags.get('crossing')
+    if kind == 'stop':
+        return 'stop'
+    if kind == 'traffic_signals' and not mark:
+        return 'signal'
+    if kind == 'traffic_signals' or mark == 'traffic_signals' or tags.get('crossing:signals') == 'yes':
+        return 'lights'
+    if kind == 'crossing' and mark not in ('no', 'unmarked') and tags.get('crossing:markings') != 'no':
+        return 'marked'
+
+
+def point_key(point):
+    return tuple(round(v, 7) for v in point)
+
+
+def apply_marks(road, marks):
+    refs = [[j, mark] for j, p in enumerate(road['line']) if (mark := marks.get(point_key(p)))]
+    if refs:
+        road['crossings'] = refs
+
+
+def restricted_building(tags):
+    return tags.get('access') not in (None, 'yes', 'public') or tags.get('building') in (
+        'private', 'apartments', 'house', 'residential', 'detached', 'semidetached_house', 'terrace',
+        'bungalow', 'dormitory', 'military', 'prison', 'barracks', 'garage', 'garages', 'hut', 'cabin',
+        'farm', 'farmhouse')
+
+
+def traffic_layers(folder, dest):
+    """Use only the original, version-pinned road sources for the five game surveys."""
+    result = {'attribution': '© OpenStreetMap contributors', 'licence': 'ODbL-1.0', 'districts': {}, 'closed': {}}
+    for url, digest, zones in CATALOGUE:
+        source = folder / Path(url).name
+        if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+            raise ValueError(f'Source modifiée · {source.name}')
+        name = 'riviera' if digest == PBF_SHA else zones[0][0]
+        district = json.loads((OUT / f'osm-{name}.json').read_text(encoding='utf-8'))
+        if district['sourceSha256'] != digest:
+            raise ValueError(f'Extrait modifié · {name}')
+        marks, ways = {}, {}
+        closed, doors = set(), set()
+        for obj in osmium.FileProcessor(str(source)).with_locations():
+            if obj.is_node() and obj.tags.get('entrance'):
+                doors.add(point_key((obj.location.lon, obj.location.lat)))
+            if (obj.is_way() or obj.is_relation()) and restricted_building(obj.tags):
+                closed.add(('w' if obj.is_way() else 'r') + str(obj.id))
+            if obj.is_node() and (mark := crossing(obj.tags)):
+                marks[obj.id] = mark
+            if obj.is_way() and 'highway' in obj.tags:
+                # Match shared node references first. Rounding is used only
+                # to relocate a tagged vertex after clipping the same way.
+                ways[f'w{obj.id}'] = (road_style(obj.tags), {
+                    point_key((n.lon, n.lat)): marks[n.ref] for n in obj.nodes
+                    if n.ref in marks and n.location.valid()})
+        controls = {}
+        for road in district['roads']:
+            style, at = ways.get(road['id'].split('.')[0], ({}, {}))
+            row = {'line': road['line'], **style}
+            apply_marks(row, at)
+            del row['line']
+            if row:
+                controls[road['id']] = row
+        result['districts'][name] = controls
+        # The historical extracts retain no tagged public door. Exclude all
+        # mapped entrances and restricted footprints from fictional entry.
+        # Store only indices into the fixed survey, never the reason or a door.
+        west, south, east, north = district['bounds']
+        result['closed'][name] = [
+            i for i, b in enumerate(district['buildings'])
+            if b['id'].split('.')[0] in closed or any(
+                point_key((x, y)) in doors or not (west < x < east and south < y < north) for x, y in b['ring'])]
+        print(name, len(controls), 'voies,', sum(len(row.get('crossings', [])) for row in controls.values()), 'repères')
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / 'osm-traffic.json').write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+
+
 def read_features(source, rect):
     layers = {key: [] for key in LIMITS}
     coast = []
+    marks, doors = {}, {}
     for obj in osmium.FileProcessor(str(source)).with_areas():
         tags = obj.tags
         if obj.is_node():
+            if mark := crossing(tags):
+                marks[obj.id] = mark
+            if tags.get('entrance'):
+                doors[point_key((obj.location.lon, obj.location.lat))] = (
+                    tags.get('entrance') in ('main', 'yes') and tags.get('access') in ('yes', 'public'))
             if tags.get('natural') == 'tree' and rect.covers(geom.Point(obj.location.lon, obj.location.lat)):
                 layers['trees'].append([obj.location.lon, obj.location.lat])
         elif obj.is_way():
@@ -130,6 +225,7 @@ def read_features(source, rect):
             if any(not n.location.valid() for n in obj.nodes):
                 raise ValueError(f'Voie incomplète w{obj.id}. Fournir ses nœuds, y compris hors cadre.')
             line = geom.LineString([(n.lon, n.lat) for n in obj.nodes])
+            at = {point_key((n.lon, n.lat)): marks[n.ref] for n in obj.nodes if n.ref in marks}
             for i, segment in enumerate(parts(line.intersection(rect), geom.LineString)):
                 if shore:
                     coast.append(segment)
@@ -143,8 +239,8 @@ def read_features(source, rect):
                     width = metres(tags.get('width'))
                     item.update(kind=road, width=width or WIDTHS.get(road, 5),
                                 widthSource='width' if width else 'estimate')
-                    if tags.get('oneway') in ('yes', 'true', '1', '-1'):
-                        item['oneway'] = -1 if tags['oneway'] == '-1' else 1
+                    item.update(road_style(tags))
+                    apply_marks(item, at)
                     if tags.get('bridge') not in (None, 'no'):
                         item['bridge'] = True
                         ele = metres(tags.get('ele'))
@@ -162,7 +258,16 @@ def read_features(source, rect):
                 if not poly.intersects(rect):
                     continue
                 attrs = building(tags, poly) if layer == 'buildings' else {}
+                start = len(layers[layer])
                 polygons(layers[layer], f'{key}.{i}', poly, rect, attrs)
+                if layer == 'buildings':
+                    restricted = restricted_building(tags)
+                    for item in layers[layer][start:]:
+                        nodes = [doors.get(point_key(p)) for p in item['ring'][:-1]]
+                        if restricted or not rect.covers(poly) or False in nodes and True not in nodes:
+                            item['closed'] = True
+                        elif True in nodes:
+                            item['publicDoor'] = nodes.index(True)
     return layers, coast
 
 
@@ -246,6 +351,15 @@ def process_source(source, url, expected_digest, zones, exports, manifest, date=
         if latest_edit:
             meta['dateBasis'] = 'latest-edit'
         layers = extract(source, meta, seeds)
+        if expected_digest:
+            # Keep the byte-identical catalogue. Controls for the pinned
+            # surveys live in a separate layer generated by --traffic.
+            for record in layers['roads']:
+                for field in ('oneway', 'speedKmh', 'crossings'):
+                    record.pop(field, None)
+            for record in layers['buildings']:
+                record.pop('closed', None)
+                record.pop('publicDoor', None)
         counts = {k: len(v) for k, v in layers.items()}
         content = json.dumps({**meta, **layers}, ensure_ascii=False, allow_nan=False, separators=(',', ':')) + '\n'
         exports[file] = content.encode()
@@ -259,6 +373,7 @@ def main():
         'Voir docs/spee-livraison/osm.md pour les exemples et la licence ODbL.'))
     parser.add_argument('source', type=Path, help='Fichier local .osm ou .osm.pbf, ou dossier des PBF du catalogue')
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--traffic', action='store_true', help='Produire les contrôles de voirie depuis les PBF locaux du catalogue.')
     mode.add_argument('--catalogue', action='store_true', help='Reproduire le catalogue complet à partir des PBF documentés.')
     mode.add_argument('--riviera', action='store_true', help='Reproduire uniquement les trois secteurs de la Côte d’Azur.')
     parser.add_argument('--id', help='Identifiant stable du secteur, par exemple mon-quartier')
@@ -271,6 +386,9 @@ def main():
     parser.add_argument('--out', type=Path, help='Par défaut, work/spee-osm/export ou app/game/spee/data avec --catalogue.')
     args = parser.parse_args()
     dest = args.out or (OUT if args.catalogue else ROOT / 'work/spee-osm/export')
+    if args.traffic:
+        traffic_layers(args.source, args.out or OUT)
+        return
     if not args.catalogue and dest.resolve() == OUT.resolve():
         parser.error('Exporter dans un dossier de préparation pour préserver le manifeste embarqué.')
     exports, manifest = {}, []

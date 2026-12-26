@@ -246,6 +246,7 @@ export class PlanetGround {
     this.woodland.update(frame,chart,visibility);
     this.scans.update(frame,chart);
     if(agl<105)this.docks(frame,here,chart);
+    if(agl>=25&&agl<105&&!frame.thermal&&this.quay?.visible)visibility?.surface?.quays?.push(this.quay);
     // Never trade away the near terrain during touchdown or a walk.
     // The existing morph and the ring promotion use the same scale.
     const detail=visibility?.detailScale??1;

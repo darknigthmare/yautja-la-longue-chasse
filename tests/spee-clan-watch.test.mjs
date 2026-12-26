@@ -7,7 +7,12 @@ const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './clanWatch';
     export * from './hullWalk';
-    export {newLife} from './shipLife';
+    export {newLife,fullSuit} from './shipLife';
+    export {railPose,railEnd,stranded,railPost,airReserve,railFloor,dorsalHeight,railLine,shortLine} from './hullRail';
+    export {HullWalkView} from './HullWalkView';
+    export {Carrier} from './Carrier';
+    export {createSpeeStore} from './storage';
+    export {Raycaster,Quaternion,Vector3,PerspectiveCamera} from 'three';
     export {DeckGuide} from './clanRoute';
     export {hangarBlocked} from './Hangar';
     export {departSystem} from './navigation';
@@ -18,7 +23,8 @@ const {outputFiles}=await build({
     export {newSpace} from './space';
   `},bundle:true,format:'esm',platform:'node',write:false,
 });
-const {isSpeeState,DeckGuide,hullAction,reach,speedOf,nextRelay,stations,tether,newLife,departSystem,openHatch,leaveHelm,takeHelm,pilotSpace,createSpeeState,step,neutral,deckOptions,evidence,deckAction,stops,
+const {railLine,shortLine,fullSuit,railPose,railEnd,stranded,railPost,airReserve,railFloor,dorsalHeight,HullWalkView,
+  Carrier,createSpeeStore,Raycaster,Quaternion,Vector3,PerspectiveCamera,isSpeeState,DeckGuide,hullAction,reach,speedOf,nextRelay,stations,tether,newLife,departSystem,openHatch,leaveHelm,takeHelm,pilotSpace,createSpeeState,step,neutral,deckOptions,evidence,deckAction,stops,
   migrateSpeeState,hangarBlocked,openExchange,newSpace,validWatch,newWatch,riteTime}=
   await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
 
@@ -269,4 +275,165 @@ test('service gravity changes jump and drift, rejects airborne console use and k
   assert.ok(deckAction(s,[],care,'gravity'));assert.equal(s.shipLife.gravity,1);
   assert.throws(()=>load({...s,shipLife:{...s.shipLife,gravity:-1}}));
   assert.equal(isSpeeState({...s,player:null}),false);
+});
+function joinRail(s,side){
+  assert.ok(deckAction(s,[],care,'outside'));
+  hullAction(s,side<0?'port':'starboard');
+  assert.equal(s.hullWalk.rail.side,side);
+}
+function advance(s,target){
+  const p=s.hullWalk,side=p.rail.side;
+  const walk=Math.round((target-p.x*side)*15);
+  tick(s,Math.abs(walk),{forward:Math.sign(walk)});
+  tick(s,1);
+  assert.ok(Math.abs(target-p.x*side)<.1);
+}
+
+test('secouriste, harnais, remorquage et réparations des deux flancs persistent sans double dépense',async()=>{
+  let s=pressureBay();
+  const store=createSpeeStore('rail-20');
+  async function restart(){
+    const current=s.hullWalk;
+    const saved=await store.exportSave(s);
+    s=(await store.previewImport(saved)).state;
+    store.cancelImport();
+    assert.deepEqual(s.hullWalk,current);
+  }
+  for(const side of [-1,1]){
+    s.shipLife.patches=2;
+    joinRail(s,side);
+    const air=side<0?150:165;
+    assert.equal(s.hullWalk.air,air);
+    advance(s,stranded(side));
+    assert.equal(s.hullWalk.rail.medic,stranded(side));
+    hullAction(s,'use');tick(s,70);await restart();
+    assert.equal(s.hullWalk.check,0);
+    tick(s,1,{forward:1});tick(s,1);
+    assert.equal(s.hullWalk.check,null);
+    assert.ok(!s.hullWalk.rail.tow);
+    hullAction(s,'use');tick(s,181);
+    assert.ok(s.hullWalk.rail.tow);
+    const place=s.hullWalk.x;
+    tick(s,60);
+    assert.equal(s.hullWalk.x,place);
+    assert.ok(s.hullWalk.rail.medic<stranded(side)-4);
+    await restart();
+    for(const i of [1,2]){
+      advance(s,railPost(side,i));
+      hullAction(s,'use');tick(s,181);await restart();
+      assert.equal(s.shipLife.patches,3-i);
+      const calls=[];
+      hullAction(s,'use','eyes',()=>undefined);
+      assert.equal(s.shipLife.patches,3-i);
+      hullAction(s,'use','eyes',part=>{calls.push(part);return part;});
+      assert.deepEqual(calls,[i===1?side<0?'gunPort':'gunStarboard':side<0?'port':'starboard']);
+      assert.equal(s.shipLife.patches,2-i);
+    }
+    assert.equal(s.shipLife.recovered,side<0?1:3);
+    assert.equal(fullSuit(s.shipLife),air+15);
+    hullAction(s,'reel');tick(s,90);
+    assert.ok(s.hullWalk.reel);
+    await restart();tick(s,1450);
+    assert.equal(s.hullWalk,undefined);
+    assert.ok(isSpeeState(s));
+  }
+  assert.equal(s.shipLife.repairs,4);
+  assert.equal(s.shipLife.flanks,15);
+  joinRail(s,1);tick(s,120);
+  assert.equal(s.hullWalk.rail.medic,0);
+  assert.equal(s.hullWalk.air<180&&s.hullWalk.air>177,true);
+  hullAction(s,'use');assert.equal(s.hullWalk.rail,undefined);
+  hullAction(s,'use');assert.equal(s.hullWalk,undefined);
+});
+
+test('la réserve de retour suit les deux chariots, un rappel sans déverrouillage laisse le secours disponible',()=>{
+  let s=pressureBay();joinRail(s,1);
+  tick(s,640);
+  assert.equal(s.hullWalk.x,0);
+  s.hullWalk.air=airReserve(s.hullWalk)+.01;
+  tick(s,1);assert.ok(s.hullWalk.reel);s=load(s);
+  tick(s,180);assert.ok(s.hullWalk);
+  tick(s,440);assert.equal(s.hullWalk,undefined);
+  assert.equal(s.shipLife.recovered,undefined);
+  joinRail(s,1);tick(s,1800,{sprint:true,forward:1});
+  assert.equal(s.hullWalk.x,railEnd);
+  s.hullWalk.air=airReserve(s.hullWalk)+.01;
+  tick(s,2);s=load(s);
+  assert.ok(s.hullWalk.reel);
+  while(s.hullWalk){assert.ok(s.hullWalk.air>7.5);tick(s,1);}
+  assert.ok(!s.shipLife.recovered);
+});
+
+test('le rail est un appui borné et les imports impossibles sont refusés',()=>{
+  const s=pressureBay();joinRail(s,-1);
+  tick(s,330,{forward:1,right:1});tick(s,1);
+  const a=s.hullWalk,b=a.rail;
+  assert.ok(isSpeeState(s));
+  hullAction(s,'starboard');assert.equal(b.side,-1);
+  hullAction(s,'use');assert.equal(a.check,null);
+  for(const change of [{side:0},{medic:-1},{medic:64},{medic:0,tow:true},{tow:1},{fake:true}]){
+    assert.throws(()=>load({...s,hullWalk:{...a,rail:{...b,...change}}}));
+  }
+  for(const change of [{x:1.9},{x:-railEnd-.001},{z:2},{reel:true,boots:true},{air:6},{check:0},{rail:null},{rail:[]},{rail:undefined,y:2,boots:true}]){
+    assert.throws(()=>load({...s,hullWalk:{...a,...change}}));
+  }
+  for(const change of [{recovered:1},{recovered:4},{flanks:-1},{flanks:16},{recovered:1.2}]){
+    assert.throws(()=>load({...s,shipLife:{...s.shipLife,...change}}));
+  }
+});
+
+test('une excursion sur un flanc conserve le point d’ancrage, borne la dérive et revient par la voie',()=>{
+  let s=pressureBay();joinRail(s,1);
+  advance(s,92);const anchor=s.hullWalk.x;
+  hullAction(s,'use');tick(s,4);assert.equal(s.hullWalk.check,1);
+  hullAction(s,'boots');tick(s,120,{lift:1,forward:.5});
+  const p=s.hullWalk;
+  assert.ok(!p.boots&&p.check===null&&p.y>2);
+  assert.equal(p.rail.anchor,anchor);assert.ok(Math.abs(railLine(p)-shortLine)<.00001);
+  hullAction(s,'use');hullAction(s,'boots');assert.equal(p.check,null);assert.ok(!p.boots);
+  hullAction(s,'steady');assert.equal(speedOf(p),0);
+  s=load(s);assert.deepEqual(s.hullWalk.rail,p.rail);
+  for(const a of [null,anchor+12,-5,Infinity])assert.throws(()=>load({...s,hullWalk:{...p,rail:{...p.rail,anchor:a}}}));
+  tick(s,95,{lift:-1});hullAction(s,'boots');assert.ok(s.hullWalk.boots);
+  assert.equal(s.hullWalk.rail.anchor,undefined);
+  hullAction(s,'boots');tick(s,75,{lift:1});hullAction(s,'reel');
+  s=load(s);assert.ok(s.hullWalk.reel&&s.hullWalk.y>0);
+  tick(s,1000);assert.equal(s.hullWalk,undefined);
+});
+
+test('les voies passent au-dessus des membrures et la caméra reste hors coque lors du roulis',t=>{
+  const carrier=new Carrier(),view=new HullWalkView();
+  const ray=new Raycaster(),eye=new PerspectiveCamera(65,1.6,.04,3000),s=pressureBay();
+  const attitude=new Quaternion().setFromAxisAngle(new Vector3(1,2,1).normalize(),1.7);
+  const down=new Vector3(0,-1,0),point=new Vector3();
+  let clearance=100;
+  joinRail(s,1);s.third=true;
+  try{
+    for(const side of [-1,1]){
+      s.hullWalk.rail.side=side;
+      for(let d=0;d<railEnd;d+=2){
+        const {x,y}=railPose(side*d);
+        assert.ok(Math.abs(railFloor(x)-y)<.013);
+        s.hullWalk.x=side*d;
+        for(const z of [-2,0,3.8]){
+          ray.set(point.set(x,150,120+z),down);
+          const surface=ray.intersectObject(carrier.root,true)[0].point;
+          const margin=dorsalHeight+y-surface.y;
+          assert.ok(margin>.19,[x,z,margin].join());
+          clearance=Math.min(clearance,margin);
+        }
+        for(const heading of [0,side*Math.PI/2,-side*Math.PI/2]){
+          s.yaw=heading;
+          view.update(s,eye,attitude);
+          const camera=eye.position.clone().applyQuaternion(attitude.clone().invert());
+          assert.ok(camera.y>=dorsalHeight+railFloor(camera.x)+.64);
+          const actor=view.root.children.find(child=>child.name==='eva-scout');
+          const look=new Vector3(0,0,-1).applyQuaternion(eye.quaternion);
+          const centre=actor.position.clone().add(view.root.position).applyQuaternion(attitude);
+          assert.ok(centre.sub(eye.position).dot(look)>1.5);
+        }
+      }
+    }
+    t.diagnostic('Voie '+railEnd.toFixed(2)+' m, dégagement minimal échantillonné '+clearance.toFixed(2)+' m');
+  }finally{carrier.dispose();view.dispose();}
 });

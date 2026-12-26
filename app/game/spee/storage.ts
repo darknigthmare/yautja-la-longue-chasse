@@ -1,3 +1,4 @@
+import {archiveSize,SHELF_BYTES,type SystemPage} from './systemMemory';
 import { resettleExo } from './exoSurface';
 import { createHerd } from './wildlife';
 import verdant from '../data/islesVerdantWorldV1.json' with {type:'json'};
@@ -28,11 +29,14 @@ const validId = (id: unknown): id is string => typeof id === 'string' && /^[a-zA
 type Slot = { current: string; previous: string | null };
 type Preview = { slotId: string; revision: number; state: SpeeState; migrated: boolean };
 
-function checkSize(text: string) {
-  if (typeof text !== 'string') throw invalid();
-  if (text.length > MAX_SPEE_BYTES || encoder.encode(text).length > MAX_SPEE_BYTES) {
-    throw new Error('Le fichier SPEE dépasse la limite de 512 Kio.');
-  }
+function checkSize(text:string,pages?:SystemPage[],beforeParse=false) {
+  if(typeof text!=='string')throw invalid();
+  // Only the archive earns extra space. Arbitrary data or an oversized
+  // live scene must still fail the original 512 KiB contract.
+  const limit=MAX_SPEE_BYTES+(beforeParse&&text.includes('"systemArchive"')?SHELF_BYTES:
+    Array.isArray(pages)?Math.min(SHELF_BYTES,archiveSize(pages)):0);
+  if(text.length>limit||encoder.encode(text).length>limit)
+    throw new Error('Limite SPEE dépassée · mission 512 Kio et systèmes archivés 6 Mio.');
 }
 
 // Keep unknown fields out of portable files, including values inherited from
@@ -111,16 +115,17 @@ async function encode(profileId: string, slotId: string, revision: number, state
     schema: SCHEMA, worldKey: WORLD, catalog: CATALOG, profileId, slotId,
     revision, activeGameSeconds: state.time, payload: state,
   });
-  checkSize(body);
+  checkSize(body,state.space?.systemArchive);
   const text = JSON.stringify({ ...JSON.parse(body), sha256: await digest(body) });
-  checkSize(text);
+  checkSize(text,state.space?.systemArchive);
   return text;
 }
 
 async function decode(text: string, profileId: string, expectedSlot?: string): Promise<Preview> {
-  checkSize(text);
+  checkSize(text,undefined,true);
   let data;
   try { data = JSON.parse(text); } catch { throw invalid(); }
+  if(text.length>MAX_SPEE_BYTES/3)checkSize(text,data?.payload?.space?.systemArchive);
   if (data?.schema !== SCHEMA) throw new Error('Format ou version SPEE non pris en charge.');
   if (data.profileId !== profileId) throw new Error('Ce fichier appartient à un autre profil SPEE.');
   const migrated = PREVIOUS.includes(data.catalog);

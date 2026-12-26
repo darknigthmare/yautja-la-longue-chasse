@@ -41,5 +41,5 @@
   .line kbd {display:none}
   .column {top:auto;bottom:34%;left:4px}
 }
-@media (max-width:480px) {.panel li button {gap:6px;padding:6px 7px}.panel li strong {font-size:13px}}
+@media (max-width:480px) {.panel .turn span{padding:7px 3px;font-size:12px}.panel .turn{justify-content:space-between}.panel ol{grid-template-columns:repeat(2,minmax(0,1fr))}.panel li strong{min-width:0;overflow-wrap:anywhere}.panel li svg{display:none}.panel li button {gap:6px;padding:6px 7px}.panel li strong {font-size:13px}}
 @media (max-height:590px) {.panel {top:58px;bottom:auto;max-height:calc(100dvh - 68px)}.line {top:60px}.column {top:16%;bottom:auto;gap:5px}}

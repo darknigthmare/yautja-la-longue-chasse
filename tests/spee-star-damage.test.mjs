@@ -166,3 +166,23 @@ test('the pressure bay repairs the carrier only and rolls back an unavailable da
   assert.deepEqual(s.register.ships[CLAN_SHIP],with_({keel:damageTuning.patch.to,port:damageTuning.patch.to}));
   assert.deepEqual(new StarDamageSession(store).register,s.register);
 });
+
+test('une prise latérale restaure le circuit sélectionné même si une autre avarie est prioritaire',()=>{
+  const store=memory(),s=session(with_({starboard:5}),store);
+  const own=structuredClone(s.parts);
+  s.register.ships[CLAN_SHIP]=with_({keel:1,port:69,gunStarboard:33});
+  assert.equal(s.reinforceClan('keel'),undefined);
+  assert.equal(s.reinforceClan('starboard'),undefined);
+  const setter=store.setItem;
+  store.setItem=()=>{throw new Error('full');};
+  assert.equal(s.reinforceClan('port'),undefined);
+  assert.equal(s.register.ships[CLAN_SHIP].port,69);
+  store.setItem=setter;
+  assert.ok(s.reinforceClan('port'));
+  assert.equal(s.reinforceClan('port'),undefined);
+  assert.equal(s.clanPart,'keel');
+  assert.ok(s.reinforceClan('gunStarboard'));
+  assert.equal(store.writes,2);
+  assert.deepEqual(new StarDamageSession(store).register.ships[CLAN_SHIP],with_({keel:1}));
+  assert.deepEqual(s.parts,own);
+});

@@ -8,6 +8,8 @@ export type Interior={
   door:number;front:GroundPoint;ux:number;uz:number;vx:number;vz:number;
   half:number;depth:number;base:number;floor:number;levels:number;
   count:number;start:number;end:number;divider?:number;
+  // Irregular plans use the shell itself for floors and wall contacts.
+  outline?:GroundPoint[];publicDoor?:number;
 };
 const layouts=new WeakMap<House,Interior>();
 export const roomOf=(b:House)=>layouts.get(b);
@@ -15,12 +17,76 @@ export const halfDoor=1.48,lintel=2.65,halfStair=1.06,slab=.16,tread=.46;
 export const lane=(floor:number)=>floor%2?2.45:0;
 const len=(a:GroundPoint,b:GroundPoint)=>Math.hypot(b.x-a.x,b.z-a.z);
 
+// The depth of the free aisle is the first wall in the whole strip, not
+// just the intersection with its centre line. This rejects a re-entrant
+// corner cutting even a small part of a stair or its two landings.
+function clearAisle(p:Interior){
+  const ring=p.outline!;
+  const points=ring.map(q=>localAxes(p,q.x,q.z));
+  const low=-2.3,high=p.levels>2?4.5:2.3;
+  let depth=Infinity;
+  for(let i=0;i<points.length;i++){
+    if(i===p.door||i===p.publicDoor)continue;
+    let a=points[i],b=points[(i+1)%points.length];
+    if(a.u>b.u)[a,b]=[b,a];
+    if(b.u<low||a.u>high)continue;
+    const at=(u:number)=>a.v+(u-a.u)/(b.u-a.u)*(b.v-a.v);
+    const v=a.u<low?at(low):a.v,w=b.u>high?at(high):b.v;
+    if(Math.max(v,w)<-.2)continue;
+    depth=Math.min(depth,v,w);
+  }
+  return depth;
+}
+
+function irregular(b:House,outline:readonly number[][],floor:number,levels:number,count:number){
+  const ring=b.ring,n=ring.length,node=b.publicDoor;
+  if(n<5||n>18||node!==undefined&&(!Number.isInteger(node)||node<0||node>=n))return;
+  const area=ring.reduce((sum,p,i)=>{const q=ring[(i+1)%n];return sum+(p.x-ring[0].x)*(q.z-ring[0].z)-(p.z-ring[0].z)*(q.x-ring[0].x);},0);
+  if(Math.abs(area)<155||Math.abs(area)>7500)return;
+  const sign=Math.sign(area);
+  const base=b.roof-b.height+.058;
+  // A mapped public entrance is authoritative. Never substitute another
+  // facade if the entry is too close to a corner or the aisle is blocked.
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    if(node!==undefined&&node!==j)continue;
+    const k=node===undefined?j:(j+1)%n;
+    const a=ring[i],c=ring[k],width=len(a,c);
+    if(width<(node===undefined?9.5:6.9)||width>75)continue;
+    const ux=(c.x-a.x)/width,uz=(c.z-a.z)/width;
+    const front=node===undefined?{x:(a.x+c.x)/2,z:(a.z+c.z)/2}:ring[node];
+    if(node!==undefined&&(len(a,front)<2.4||len(front,c)<(levels>2?4.6:2.4)||
+      len(a,front)>width||len(front,c)>width||
+      Math.abs((front.x-a.x)*uz-(front.z-a.z)*ux)>.045))continue;
+    const half=Math.min(len(a,front),len(front,c));
+    const p:Interior={door:i,front,ux,uz,vx:-uz*sign,vz:ux*sign,half,depth:0,
+      base,floor,levels,count,start:0,end:0,outline:ring,publicDoor:node};
+    const depth=clearAisle(p);
+    if(!Number.isFinite(depth)||depth>80||depth-count*tread<4.4)continue;
+    const [lon,lat]=node===undefined?[(outline[i][0]+outline[j][0])/2,(outline[i][1]+outline[j][1])/2]:outline[node];
+    if(Math.abs(surfaceHeight(lat,lon)-base)>=.224)continue;
+    p.depth=depth;p.start=(depth-count*tread)/2;p.end=depth-p.start;
+    return p;
+  }
+}
+
 // Derive a fictional circulation core from the shell dimensions. No source
 // layouts, addresses or household data. Leave courtyards, overhangs,
 // truncated footprints and steep sites closed. Active Earth surveys only.
 export function planInterior(b:House,outline:readonly number[][]){
   const r=b.ring;
-  if(b.clipped||r.length!==4||b.holes.length||b.minHeight||b.roof-b.height-b.base>3.5)return;
+  if(b.clipped||b.closed||b.holes.length||b.minHeight||b.roof-b.height-b.base>3.5)return;
+  const wall=b.height-(ridge(b)?.rise??0);
+  const levels=b.levels??Math.max(1,Math.round(wall/3.2));
+  if(levels<2||levels>6||!Number.isInteger(levels))return;
+  const floor=wall/levels;
+  if(floor<2.88||floor>4.15)return;
+  const count=Math.ceil(floor/.182);
+  if(r.length!==4||b.publicDoor!==undefined){
+    const plan=irregular(b,outline,floor,levels,count);
+    if(plan)layouts.set(b,plan);
+    return plan;
+  }
   let door=len(r[0],r[1])<=len(r[1],r[2])?0:1;
   const nearGrade=(i:number)=>{
     const a=outline[i],b1=outline[(i+1)%4];
@@ -39,12 +105,6 @@ export function planInterior(b:House,outline:readonly number[][]){
   const vx=-uz*sign,vz=ux*sign;
   if(Math.hypot(e.x-a.x-vx*depth,e.z-a.z-vz*depth)>.14||
     Math.hypot(d.x-c.x-vx*depth,d.z-c.z-vz*depth)>.14)return;
-  const wall=b.height-(ridge(b)?.rise??0);
-  const levels=b.levels??Math.max(1,Math.round(wall/3.2));
-  if(levels<2||levels>6||!Number.isInteger(levels))return;
-  const floor=wall/levels;
-  if(floor<2.88||floor>4.15)return;
-  const count=Math.ceil(floor/.182);
   const start=(depth-count*tread)/2;
   if(start<2.16)return;
   const plan:Interior={
@@ -71,8 +131,18 @@ export function roomVolumes(p:Interior,x:number,z:number,r:number,inside:boolean
   const {base,depth,half,levels,floor,start,end,count,divider}=p;
   const solid=(low:number,high:number)=>visit({kind:'inside',base:low,top:high,inside:false,grade:Infinity});
   const gap=Math.abs(u)+r<halfDoor;
-  if(Math.abs(v)<=r+.055)solid(gap?base+lintel:-Infinity,roof);
-  if(Math.abs(v-depth)<=r+.085||Math.abs(u)>=half-r-.085)solid(-Infinity,roof);
+  if(p.outline){
+    for(let i=0;i<p.outline.length;i++){
+      const a=p.outline[i],b=p.outline[(i+1)%p.outline.length];
+      const dx=b.x-a.x,dz=b.z-a.z;
+      const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1)));
+      if((x-a.x-t*dx)**2+(z-a.z-t*dz)**2<=(r+.085)**2)
+        solid(gap&&(i===p.door||i===p.publicDoor)?base+lintel:-Infinity,roof);
+    }
+  }else{
+    if(Math.abs(v)<=r+.055)solid(gap?base+lintel:-Infinity,roof);
+    if(Math.abs(v-depth)<=r+.085||Math.abs(u)>=half-r-.085)solid(-Infinity,roof);
+  }
   if(!inside)return;
   // A low ceiling protects the upper storey even underneath a gabled roof.
   visit({kind:'roof',base:base+floor*levels-slab,top:roof,inside:true,grade});
@@ -98,7 +168,8 @@ export function roomVolumes(p:Interior,x:number,z:number,r:number,inside:boolean
 
 type Face=(a:GroundPoint,b:GroundPoint,c:GroundPoint,d:GroundPoint,low:number,high:number,tint:number,light?:boolean)=>void;
 // Faces join the existing district batch, including lights and edge stripes.
-export function roomFaces(p:Interior,emit:Face){
+type Deck=(ring:GroundPoint[],hole:GroundPoint[],y:number,tint:number)=>void;
+export function roomFaces(p:Interior,emit:Face,deck:Deck){
   const {half,depth,base,floor,levels,start,end,count,divider}=p;
   const point=(u:number,v:number)=>localPoint(p,u,v);
   const wall=(u:number,v:number,x:number,z:number,y:number,h:number,tint:number,light=false)=>{
@@ -119,11 +190,19 @@ export function roomFaces(p:Interior,emit:Face){
       panel(x,z,u,v,y,i%2?0x7d7770:0xa1a095);
       if(i)panel(x,z,u,v,y-slab,0xcac9b9);
     };
-    if(!i)plate(-half,0,half,depth);
-    else{
+    if(!i){
+      if(p.outline)deck(p.outline,[],y,0xa1a095);
+      else plate(-half,0,half,depth);
+    }else{
       const k=lane(i-1);
-      plate(-half,0,half,start);plate(-half,end,half,depth);
-      plate(-half,start,k-halfStair,end);plate(k+halfStair,start,half,end);
+      if(p.outline){
+        const hole=[point(k-halfStair,start),point(k+halfStair,start),point(k+halfStair,end),point(k-halfStair,end)];
+        deck(p.outline,hole,y,i%2?0x7d7770:0xa1a095);
+        deck(p.outline,hole,y-slab,0xcac9b9);
+      }else{
+        plate(-half,0,half,start);plate(-half,end,half,depth);
+        plate(-half,start,k-halfStair,end);plate(k+halfStair,start,half,end);
+      }
       for(const s of [-1,1]){
         const x=k+s*halfStair;
         wall(x,start,x,end,y-slab,y+.14,iron);
@@ -140,11 +219,13 @@ export function roomFaces(p:Interior,emit:Face){
       wall(divider,depth/2-halfDoor,divider,depth/2+halfDoor,y+lintel,ceiling,stone);
     }
     for(const z of [start/2,depth-start/2]){
-      panel(-half+.5,z,half-.5,z+.105,ceiling-.04,light,true);
-      panel(-half+.4,z,half-.4,z+.08,y+.01,brass);
+      const left=p.outline?-2.25:-half,right=p.outline?(levels>2?4.42:2.25):half;
+      panel(left+.5,z,right-.5,z+.105,ceiling-.04,light,true);
+      panel(left+.4,z,right-.4,z+.08,y+.01,brass);
     }
     if(i===levels-1){
-      panel(-half,0,half,depth,ceiling,0xd4cdb9);
+      if(p.outline)deck(p.outline,[],ceiling,0xd4cdb9);
+      else panel(-half,0,half,depth,ceiling,0xd4cdb9);
       continue;
     }
     const dir=i%2?-1:1,from=dir>0?start:end;

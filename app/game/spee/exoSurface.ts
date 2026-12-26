@@ -1,3 +1,4 @@
+import {openSystem} from './systemMemory';
 import relief from './data/exoRelief.json';
 import exoIdentityData from './data/exoIdentity.json';
 import exoMountsData from './data/exoMounts.json';
@@ -60,6 +61,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
   const block=(message:string)=>{f.warning=message;return false;};
   if(!e){
     if(action!=='land')return false;
+    if(!openSystem(log,f.systemId,validWorks))return block('Archive du système indisponible ou pleine. Les traces restent conservées.');
     log.exo=arrive(f,b,log.exoDigs);
     return true;
   }
@@ -245,10 +247,14 @@ function validDig(d:ExoDig){
   const b=starSystem(d.system)?.bodies.find(node=>node.id===d.body);
   return b?.kind==='planet'||b?.kind==='moon';
 }
-export function validExo(log:SpaceLog):boolean{
-  const digs=log.exoDigs,e=log.exo,f=log.interstellar;
+export function validWorks(log:Pick<SpaceLog,'exoDigs'|'exoGalleries'>){
+  const digs=log.exoDigs;
   if(digs!==undefined&&(!Array.isArray(digs)||digs.length>DIG_LIMIT||!digs.every(validDig)))return false;
-  if(!validGalleries(log.exoGalleries))return false;
+  return validGalleries(log.exoGalleries);
+}
+export function validExo(log:SpaceLog):boolean{
+  const e=log.exo,f=log.interstellar;
+  if(!validWorks(log))return false;
   if(e===undefined)return true;
   const b=f&&starLanding(f);
   if(!b||!f||log.interior||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,e?.underground===undefined?12:13)||!point(e)||b.id!==e.body||

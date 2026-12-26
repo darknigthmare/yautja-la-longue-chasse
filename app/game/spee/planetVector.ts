@@ -1,6 +1,6 @@
 import type {Survey} from './planetObstacles.ts';
 
-import {coverKind,vectorBuilding,streetStyle} from './osmStyles.ts';
+import {publicDoor,crossingType,type Crossing,coverKind,vectorBuilding,streetStyle} from './osmStyles.ts';
 
 // MVT 2.1 / OpenMapTiles. Buildings, roads and vegetation. All coordinates
 // stay in tile space until clipping, so adjacent edges share the same posts.
@@ -135,6 +135,10 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
   let vertices=0,streets=0,features=0;
   let leaves=0;
   const trees=new Set<string>();
+  const doors=new Map<string,boolean>(),crossings=new Map<string,Crossing>();
+  // Join only equal vertices in this survey. No nearest-building guess
+  // across a street, no arbitrary names, addresses or external identifiers.
+  const key=(point:number[])=>point[0]+':'+point[1];
   const layers:Uint8Array[]=[];
   const root=new Wire(bytes);
   while(root.pos<bytes.length){
@@ -165,13 +169,14 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
     }
     const blocks=name==='building';
     const green=name==='landcover'||name==='landuse'||name==='park'||name==='natural'||name==='poi'||name==='tree';
-    if(!blocks&&!green&&name!=='transportation'&&name!=='road')continue;
+    const marks=name==='entrance'||name==='crossing'||name==='transportation_point';
+    if(!marks&&!blocks&&!green&&name!=='transportation'&&name!=='road')continue;
     if(extent<256||extent>1048576)throw invalid();
     let batch=0;
     for(const item of items){
       if(++batch%32===0)yield;
       if(item.byteLength>131072)continue;
-      if(!green&&(blocks?(vertices>=12000||survey.buildings.length>=2000):streets>=2000))break;
+      if(!marks&&!green&&(blocks?(vertices>=12000||survey.buildings.length>=2000):streets>=2000))break;
       const props=new Map<string,string|number>();
       let geom:Uint8Array|undefined,type=0;
       new Wire(item).fields((k,v)=>{
@@ -188,6 +193,20 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
         }
       });
       if(!geom||geom.length>65536)continue;
+      if(type===1){
+        const get=(k:string)=>props.get(k);
+        const entrance=props.has('entrance'),crossing=crossingType(get);
+        if(entrance||crossing){
+          for(const [p] of paths(geom,extent)){
+            if(!p||p[0]<0||p[1]<0||p[0]>1||p[1]>1)continue;
+            const id=key(point(p));
+            if(entrance&&doors.size<512)doors.set(id,doors.get(id)!==false&&publicDoor(get));
+            if(crossing&&crossings.size<512)crossings.set(id,crossing);
+          }
+          continue;
+        }
+      }
+      if(marks)continue;
       if(green){
         const kind=props.get('subclass')??props.get('natural')??props.get('class')??name;
         if(type===1&&(kind==='tree'||name==='tree')&&trees.size<512){
@@ -263,6 +282,18 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
         }
       }
     }
+  }
+  if(doors.size)for(const b of survey.buildings){
+    if(b.clipped||b.closed)continue;
+    const i=b.ring.findIndex(p=>doors.get(key(p)));
+    if(i>=0)b.publicDoor=i;
+    else if(b.ring.some(p=>doors.has(key(p))))b.closed=true;
+  }
+  if(crossings.size)for(const road of survey.roads){
+    road.line.forEach((p,i)=>{
+      const kind=crossings.get(key(p));
+      if(kind)(road.crossings??=[]).push([i,kind]);
+    });
   }
   return survey;
 }

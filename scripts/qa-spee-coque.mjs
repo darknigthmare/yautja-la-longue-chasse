@@ -102,10 +102,36 @@ async function mission(){
   }
   await page.locator('[data-hull=reel]').click();await suit.waitFor({state:'detached'});
   await page.setViewportSize(viewport);
+  if(process.env.SPEE_QA_FLANK==='1'){
+    await act('outside');await suit.waitFor();
+    await page.locator('[data-hull=port]').click();
+    await page.locator('[data-flank="-1"]').waitFor();
+    const approach=async label=>{
+      await page.keyboard.down('w');
+      try{await page.getByText('E · '+label,{exact:true}).waitFor();}
+      finally{await page.keyboard.up('w');}
+      await page.getByText('0.0 m/s',{exact:true}).waitFor();
+    };
+    await approach('Libérer le harnais');
+    await page.locator('[data-rescue=ready]').waitFor();
+    await capture('06-Secours');await key('e');
+    await page.locator('[data-rescue=tow]').waitFor();
+    await capture('07-Remorquage');
+    await key('Escape');await page.getByRole('button',{name:'Reprendre',exact:true}).waitFor();
+    await page.reload();await phase('hangar');await page.locator('[data-flank="-1"]').waitFor();
+    await approach('Contrôler · Canon');await key('e');
+    await page.locator('[data-socket="1"][data-checked=true]').waitFor();
+    await page.locator('[data-rescue=safe]').waitFor();await capture('08-Canon');
+    await approach('Contrôler · Propulseur');await key('e');
+    await page.locator('[data-socket="2"][data-checked=true]').waitFor();
+    await capture('09-Aile');await key('r');await suit.waitFor({state:'detached'});
+    await page.locator('[data-deck-rescues]').filter({hasText:'Bâbord à bord'}).waitFor();
+    console.log('Rail bâbord · secours, reprise, canon, propulseur et rappel OK');
+  }
   await walk('lock');await act('cycle');await page.locator('[data-pressure="1"]').waitFor();
   await walk('bridge');await key('e');await phase('space');
   assert.deepEqual(errors,[]);
-  console.log('SPEE 19 coque OK');
+  console.log('SPEE 20 coque OK');
 }
 try{await mission();}catch(e){
   console.error(e,errors); if(!page.isClosed())console.error((await page.locator('body').innerText()).slice(-900));

@@ -1,3 +1,5 @@
+import type {Crossing,StreetStyle} from './osmStyles.ts';
+import signs from './data/osm-traffic.json' with {type:'json'};
 import { WGS84, MONACO, OSM_SITES, wrapLongitude } from './geo.ts';
 import { localRegions, osmRegion, polygonHit, type City, type GroundPoint } from './osm.ts';
 import {planInterior,roomOf,roomVolumes} from './planetRooms.ts';
@@ -13,7 +15,7 @@ type Road=Survey['roads'][number];
 type Bounds={x0:number;x1:number;z0:number;z1:number};
 type Feature=Bounds & {record:Outline; revision?:number; projected?:City['buildings'][number]};
 export type RoadPiece={a:GroundPoint;b:GroundPoint;left:GroundPoint;right:GroundPoint;kind:string;
-  width:number;radius:number;offset:number;length:number;deck?:BridgeDeck;oneway?:1|-1};
+  width:number;radius:number;offset:number;length:number;deck?:BridgeDeck;oneway?:1|-1;speedKmh?:number;startMark?:Crossing;endMark?:Crossing};
 type BridgeDeck={length:number;start:number;end:number;rise:number;crest?:number;source?:'ele'|'clearance'};
 export const slabThickness=.36,parapetHeight=.92,parapetWidth=.12,pierRadius=.46;
 // Place supports away from both landings and leave the middle span open.
@@ -262,10 +264,20 @@ function prepare(data:Survey,streamed:boolean) {
   function advance(){task.next();}
   const updates=new WeakMap<BridgeDeck,()=>void>();
   let segments=0;
-  function* street({width,kind,line,bridge,oneway,elevation,clearance}:Road) {
+  // Immutable district extracts retain their original manifests. The
+  // companion table is generated from the same five verified PBF sources.
+  const closed=new Set<Outline>();
+  if(surveys.includes(data))for(const i of (signs.closed as Record<string,number[]>)[data.id]??[]){
+    closed.add(data.buildings[i]);
+  }
+  const signals=surveys.includes(data)?(signs.districts as unknown as Record<string,Record<string,StreetStyle>>)[data.id]:undefined;
+  function* street(road:Road) {
+    const {width,kind,line,bridge,elevation,clearance}=road;
+    const {oneway,speedKmh,crossings}=signals?.[road.id]??road;
     if(line.length<2||width<=0)return;
     let a=project(line[0]),offset=0;
     let previous:RoadPiece|undefined;
+    const marks=crossings&&new Map(crossings);
     const deck:BridgeDeck|undefined=bridge?{start:0,end:0,length:0,rise:0}:undefined;
     if(deck){
       let revision=-Infinity;
@@ -303,7 +315,7 @@ function prepare(data:Survey,streamed:boolean) {
       }
       const r=radius+.7;
       const normal={x:(a.z-b.z)/length,z:(b.x-a.x)/length};
-      const piece:RoadPiece={a,b,width,kind,length,offset,radius,left:normal,right:normal,deck,oneway};
+      const piece:RoadPiece={a,b,width,kind,length,offset,radius,left:normal,right:normal,deck,oneway,speedKmh,startMark:marks?.get(i-1),endMark:marks?.get(i)};
       if(previous){
         // Share the miter at a bend. A bounded join keeps hairpins from
         // producing long triangular spikes outside the mapped street.
@@ -328,7 +340,7 @@ function prepare(data:Survey,streamed:boolean) {
     }
     f.revision=revision;
     const shape={...f.record,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
-    planInterior(shape,ring);
+    if(!closed.has(f.record))planInterior(shape,ring);
     return f.projected=shape;
   }
   function roof(x:number,z:number,radius:number,latitude?:number,longitude?:number,ceiling=Infinity):number|null {
@@ -459,7 +471,7 @@ function prepare(data:Survey,streamed:boolean) {
           const dx=room.front.x-x,dz=room.front.z-z,distance=Math.hypot(dx,dz);
           if(distance>(found?.distance??radius))continue;
           const bearing=(Math.round(Math.atan2(dx,-dz)*180/Math.PI)+360)%360;
-          found={distance,text:'Entrée simulée · '+Math.round(distance)+' m · cap '+bearing+'°'};
+          found={distance,text:(room.publicDoor!==undefined?'Entrée publique OSM · ':'Entrée simulée · ')+Math.round(distance)+' m · cap '+bearing+'°'};
         }
       }
     }

@@ -62,6 +62,7 @@ for f in nyc.osm.pbf bayfront_singapore.osm.pbf liechtenstein-latest.osm.pbf bal
   curl -fL "$valhalla/$f" -o "work/spee-osm/$f" || exit 1
 done
 python3 scripts/spee-osm-import.py work/spee-osm --catalogue --out work/spee-osm/export
+python3 scripts/spee-osm-import.py work/spee-osm --traffic --out work/spee-osm/export
 for f in app/game/spee/data/osm*.json
 do
   case "$f" in *osm-riviera*|*osm-larvotto*) continue ;; esac
@@ -69,6 +70,8 @@ do
 done
 python3 scripts/spee-osm-test.py
 ```
+
+La commande `--traffic` produit [les attributs de voirie et les exclusions des plans intérieurs](terre-20.md) dans une couche distincte. Elle vérifie les cinq PBF puis utilise le découpage des cinq districts intégrés au jeu.
 
 Les fichiers de la [carte régionale continue](riviera.md) ont une procédure de génération et un manifeste propres.
 

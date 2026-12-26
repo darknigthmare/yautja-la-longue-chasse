@@ -435,6 +435,10 @@ export class PlanetCity {
     if(active){
       const cars=this.traffic.update(frame,active.data,active.area.chart,active.area.group,roads);
       visibility?.buffer(cars.geometry,cars.visible);
+      // At street height, a moving car must always use the current pose.
+      if(agl>45&&!thermal&&cars.visible)visibility?.surface?.traffic?.push(cars);
+      const signs=this.traffic.signs;
+      if(signs)visibility?.buffer(signs.geometry,signs.visible);
     }else this.traffic.clear();
     for(const mat of [this.distant,this.roads,this.facade]){
       if(!mat)continue;

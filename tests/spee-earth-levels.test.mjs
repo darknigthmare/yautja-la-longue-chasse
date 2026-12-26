@@ -323,3 +323,99 @@ test('OSM vehicles use resident one-way road segments, hold at the walker, move 
   assert.ok(traffic.turns);
   city.update({...frame,agl:20000});assert.equal(traffic.cars,0);assert.equal(mesh.parent,null);
 });
+
+test('a public threshold in a concave L supports the whole staircase and keeps the missing wing empty',async t=>{
+  const {roomOf,localPoint}=await import('../app/game/spee/planetRooms.ts');
+  const {districtGeometry}=await import('../app/game/spee/cityArchitecture.ts');
+  const ring=[[-8,18],[0,18],[8,18],[8,30],[22,30],[22,38],[-8,38]].map(q=>point(...q));
+  const d=install(t,[{id:'arcade',height:9.6,levels:3,ring,publicDoor:1}]);
+  const b=d.building([...d.cells.values()][0].buildings[0]);
+  const p=roomOf(b);
+  assert.equal(p?.publicDoor,1);
+  close(p.front.x,0);close(p.front.z,18);
+  const s=walker();
+  assert.match(entranceHint(s.lat,s.lon,s.altitude,s.deck),/Entrée publique OSM/);
+  walk(s,27);
+  assert.equal(s.deck,'inside');close(s.altitude,p.base+3.2);
+  const support=(x,z)=>{
+    const [lon,lat]=point(x,z);
+    return footing({lat,lon},p.base+3.2,.1,true)?.deck;
+  };
+  assert.equal(support(19,34),'inside');assert.equal(support(19,24),undefined);
+  assert.equal(support(7.86,23),undefined,'outer wall blocks the body');
+  const geometry=districtGeometry(d,[b],'all');
+  const position=geometry.getAttribute('position'),index=geometry.getIndex();
+  let area=0;
+  for(let i=0;i<index.count;i+=3){
+    const vertices=[i,i+1,i+2].map(j=>index.getX(j));
+    if(vertices.some(j=>Math.abs(position.getY(j)-p.base-3.2)>.002))continue;
+    const [a,c,e]=vertices.map(j=>({x:position.getX(j),z:position.getZ(j)}));
+    area+=Math.abs((c.x-a.x)*(e.z-a.z)-(c.z-a.z)*(e.x-a.x))*.5;
+  }
+  assert.ok(Math.abs(area-(16*20+14*8-2.12*(p.end-p.start)))<2,area);
+  geometry.dispose();
+  const far=localPoint(p,0,p.end+1.5);
+  close(far.x,0);
+});
+
+test('public doors are never relocated around a recess, a blocked threshold or a private shell',async()=>{
+  const {planInterior}=await import('../app/game/spee/planetRooms.ts');
+  const outline=[[-8,18],[0,18],[8,18],[8,24],[2.5,24],[2.5,38],[-8,38]];
+  const ground=surfaceHeight(south(18).lat,south(18).lon);
+  const house={height:9.6,base:ground,roof:ground+9.6,levels:3,holes:[],publicDoor:1,
+    ring:outline.map(([x,z])=>({x,z}))};
+  assert.equal(planInterior(house,outline.map(q=>point(...q))),undefined);
+  house.ring[4].x=house.ring[5].x=6;
+  assert.ok(planInterior(house,outline.map(q=>point(...q))));
+  assert.equal(planInterior({...house,closed:true},outline.map(q=>point(...q))),undefined);
+  assert.equal(planInterior({...house,publicDoor:2},outline.map(q=>point(...q))),undefined);
+});
+
+test('a signal releases a one-way lane after the simulated pedestrian clears the crossing',t=>{
+  install(t,[],[{id:'street',line:[point(-162,0),point(0,0),point(162,0)],kind:'primary',
+    width:7,oneway:1,crossings:[[1,'lights']],speedKmh:36}]);
+  const city=new PlanetCity();
+  t.after(()=>city.dispose());
+  const frame={...home,agl:7,time:24,jd:START_JD,thermal:false,speed:0,onFoot:false};
+  for(let i=0;i<900;i++){city.update(frame);if(!city.stats.queued)break;}
+  const {traffic}=city.stats;
+  assert.equal(traffic.street.pedestrians,1);
+  let stopped=false,walking=false;
+  for(let i=0;i<145;i++){
+    frame.time+=.1;city.update(frame);
+    if(traffic.stopped&&traffic.signals&&traffic.yielding)stopped=true;
+    if(traffic.street.walking)walking=true;
+  }
+  assert.ok(walking&&stopped);
+  assert.equal(traffic.turns,0);
+  assert.equal(traffic.street.walking,0);
+  for(let i=0;i<215;i++){frame.time+=.1;city.update(frame);}
+  assert.ok(traffic.turns>0);
+});
+
+test('traffic attributes reference actual OSM road vertices in all five districts',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const data=async name=>JSON.parse(await readFile(new URL('../app/game/spee/data/osm-'+name+'.json',import.meta.url)));
+  const {districts,closed}=await data('traffic');
+  assert.equal(Object.keys(districts).length,5);
+  let controlled=0,oneway=0,speed=0,marks=0,excluded=0;
+  for(const [name,styles] of Object.entries(districts)){
+    const {roads,buildings}=await data(name);
+    assert.equal(new Set(closed[name]).size,closed[name].length);
+    for(const i of closed[name]){assert.ok(buildings[i]);excluded++;}
+    const lines=new Map(roads.map(r=>[r.id,r.line]));
+    for(const [id,style] of Object.entries(styles)){
+      const line=lines.get(id);
+      assert.ok(line,name+' '+id);controlled++;
+      if(style.oneway){assert.equal(Math.abs(style.oneway),1);oneway++;}
+      if(style.speedKmh){assert.ok(style.speedKmh>0&&style.speedKmh<=160);speed++;}
+      for(const [i,kind] of style.crossings??[]){
+        assert.ok(line[i]);
+        assert.ok(['marked','stop','signal','lights'].includes(kind));
+        marks++;
+      }
+    }
+  }
+  assert.equal(excluded,444);
+  assert.deepEqual({controlled,oneway,speed,marks},{controlled:1279,oneway:826,speed:212,marks:1091});
+});
