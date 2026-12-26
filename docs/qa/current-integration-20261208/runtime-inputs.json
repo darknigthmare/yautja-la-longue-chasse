@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9981,
-  "bytes": 3689572226,
+  "files": 9984,
+  "bytes": 3689673536,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -8050,8 +8050,8 @@
     },
     {
       "path": "app/game/data/yautjaHunters.json",
-      "bytes": 21734,
-      "sha256": "426afce3bb78de4be86536dd71f5f798afd2a85ff1473a2bf87cbaa7d934de88"
+      "bytes": 28461,
+      "sha256": "3d6c092750880c9f59a505595cf7847363ffd8eb3d46be94c6c0a067c6bbb30d"
     },
     {
       "path": "app/game/data/yautjaKin.json",
@@ -11235,8 +11235,8 @@
     },
     {
       "path": "app/game/spee/ExoArsenalModels.ts",
-      "bytes": 66709,
-      "sha256": "a0893fdcb69fd27ca7a76bf3304a8e292fa42822af554eeee708ac186db1b8b4"
+      "bytes": 76674,
+      "sha256": "54fdef45a75ae2ba1147d46cc4c859dd779a8ac0a0aec14c8692a06b7fc7e8da"
     },
     {
       "path": "app/game/spee/ExoArsenalPortraits.ts",
@@ -11320,8 +11320,8 @@
     },
     {
       "path": "app/game/spee/ExoCombatView.ts",
-      "bytes": 43091,
-      "sha256": "a64b75efeb503ab2dd7bd69416abf07caa0bdeafbc061e2f8e85501e2adf8dc8"
+      "bytes": 44713,
+      "sha256": "e20296d8e1ed203011f20cdfda0aaa2fd66b5674c47f49cf2e5baef06eda885b"
     },
     {
       "path": "app/game/spee/ExoEventHud.module.css",
@@ -12275,8 +12275,8 @@
     },
     {
       "path": "app/game/spee/data/exoArsenal.json",
-      "bytes": 13877,
-      "sha256": "48d74dbe91a08d854070257dc3a3763e8f63fe573d96e626c0d65f70789a33a9"
+      "bytes": 15301,
+      "sha256": "69e65ddd71e1b3a53e656f28123cb7239d96a742e58edf998e5dee0b7472a3e6"
     },
     {
       "path": "app/game/spee/data/exoBanned.json",
@@ -12665,8 +12665,8 @@
     },
     {
       "path": "app/game/spee/exoArsenal.ts",
-      "bytes": 5852,
-      "sha256": "0dc501577791003e35f8a25ef4b23a16b2530baf4a7d25b2813307ab7e5d6573"
+      "bytes": 5880,
+      "sha256": "6097df4712870d53a4bee2dd41800bd4dd8c5b8ff813b6dd1c48af73d8ba58bc"
     },
     {
       "path": "app/game/spee/exoBanned.ts",
@@ -13675,13 +13675,23 @@
     },
     {
       "path": "app/game/spee/yautjaArmour.ts",
-      "bytes": 33100,
-      "sha256": "92bbdd4bf87692fa599fe5132ecbb88b7ca06e9342732d54f9c66ddc73dcb105"
+      "bytes": 33235,
+      "sha256": "ff05520d7ae423376c0d05a4be589928270ce810eff95535ac521b0d128c031f"
     },
     {
       "path": "app/game/spee/yautjaBody.ts",
       "bytes": 26611,
       "sha256": "9641601f8900a052fb23a0450af43acaf8f2bf95792b508ba0756a8770e2764a"
+    },
+    {
+      "path": "app/game/spee/yautjaCast.ts",
+      "bytes": 7898,
+      "sha256": "c9fb2a3da98ed3de24be87d7d34c03928c8f174ca20d502b266bf34445128452"
+    },
+    {
+      "path": "app/game/spee/yautjaCrests.ts",
+      "bytes": 30919,
+      "sha256": "ec55a51174cb9e94b22573a615ff52641f602ee24aae472c470697b6d9ed919f"
     },
     {
       "path": "app/game/spee/yautjaFleet.ts",
@@ -13705,8 +13715,8 @@
     },
     {
       "path": "app/game/spee/yautjaHunter.ts",
-      "bytes": 15274,
-      "sha256": "fcc7a27b28ec143aa6f8a6afb43c687831078d90619e02d7d574d825f85414cf"
+      "bytes": 15419,
+      "sha256": "6fa26c3254f993ad3bb0835b86fe8b82a0bf44432ccbd1dc70902ee128b29e31"
     },
     {
       "path": "app/game/spee/yautjaLocks.ts",
@@ -13715,8 +13725,8 @@
     },
     {
       "path": "app/game/spee/yautjaMasks.ts",
-      "bytes": 37873,
-      "sha256": "a315d5972f56dce30a1c6ee6e51dd1f88bc976ce693d030229375eefe9a8e7e4"
+      "bytes": 31253,
+      "sha256": "01491560b5b3fc5678f3e0b028e4d95aef2df3a921c51eb53887c02e69d44839"
     },
     {
       "path": "app/game/spee/yautjaMedicomp.ts",
@@ -13737,6 +13747,11 @@
       "path": "app/game/spee/yautjaReach.ts",
       "bytes": 2055,
       "sha256": "e40b254b658890b06baf7d7123cb08ac056d980c0ea66bfadbc5dfbce92218d7"
+    },
+    {
+      "path": "app/game/spee/yautjaRegalia.ts",
+      "bytes": 49067,
+      "sha256": "dedb974c3f86285464cb7b6fe012ea054a746c2595e53087c2cfc4a8974a0aff"
     },
     {
       "path": "app/game/spee/yautjaRoster.ts",
