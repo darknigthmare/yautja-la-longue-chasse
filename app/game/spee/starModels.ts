@@ -1,64 +1,11 @@
 import * as T from 'three';
 import {Panels} from './models';
 import {seedOf} from './starCatalog';
+export {portModel} from './stationPort';
 import {fleetShip,type FleetId} from './yautjaFleet';
 import type {StarContact} from './starTraffic';
 
-const bronze=0x9a6038,metal=0x67788b,dark=0x263645,ivory=0xc6c0ab,ice=0x68f9fc,amber=0xffa646;
-
-// An axial berth, eight articulated freight booms and a rotating inhabited
-// wheel. Frame, drum and lamps are separate draw batches. All sizes in metres.
-export function portModel(id:string){
-  const n=seedOf(id),b=new Panels(),drum=new Panels();
-  const rim=[0x57f9eb,0xe29d55,0x829aff][n%3];
-  b.shell(metal,[[-132,0,0,26,26],[-99,0,0,64,64],[-65,0,0,65,65],[-40,0,0,42,42],
-    [54,0,0,42,42],[80,0,0,55,55],[114,0,0,48,48],[134,0,0,22,22]]);
-  for(const z of [-96,-66,66,103,127]){
-    b.add(new T.TorusGeometry(z>114?29:54,5,6,36),bronze,0,0,z);
-    b.add(new T.TorusGeometry(z>114?28:56,1.8,5,36),ice,0,0,z+4,true);
-  }
-  for(const r of [157,179,196]){
-    drum.add(new T.TorusGeometry(r,r===179?15:6,8,72),r===179?metal:bronze,0,0,0);
-    drum.add(new T.TorusGeometry(r+1,1.4,5,72),rim,0,0,r===179?15:6,true);
-  }
-  for(let i=0;i<48;i++){
-    const a=i*Math.PI/24,x=Math.cos(a),y=Math.sin(a);
-    const radial=(r:number,z:number):[number,number,number]=>[x*r,y*r,z];
-    const pod=(p:Panels,r:number,z:number,l:number,w:number,d:number,color:number,lit=false)=>
-      p.add(new T.BoxGeometry(l,w,d).rotateZ(a),color,...radial(r,z),lit);
-    pod(drum,178,0,30,16,43,i%3?dark:ivory);
-    for(let j=0;j<3;j++)pod(drum,170+j*7,22,3,13,1,i%5?rim:amber,true);
-    if(i%4)continue;
-    drum.beam(dark,radial(33,14),radial(165,0),12);
-    drum.beam(metal,radial(42,-25),radial(165,-4),6);
-    drum.beam(bronze,radial(66,13),radial(161,9),4);
-    pod(drum,91,15,54,4,3,rim,true);
-    pod(drum,134,0,24,17,32,ivory);
-    if(i%8)continue;
-    b.beam(steelTint(i),radial(34,-76),radial(213,-75),12);
-    b.beam(bronze,radial(42,-52),radial(195,-78),5);
-    pod(b,223,-72,32,30,70,dark);
-    pod(b,225,-34,28,21,6,ivory);
-    pod(b,223,-30,17,9,3,amber,true);
-    for(const side of [-1,1]){
-      const arm=a+side*.061;
-      const panel=new T.BoxGeometry(51,19,4).rotateZ(arm);
-      b.add(panel,0x203b5b,261*Math.cos(arm),261*Math.sin(arm),-77);
-      for(let j=0;j<5;j++)b.add(new T.BoxGeometry(1,19,5).rotateZ(arm),metal,
-        (239+j*10)*Math.cos(arm),(239+j*10)*Math.sin(arm),-77);
-    }
-    b.beam(metal,radial(42,72),radial(91,150),8);
-    b.beam(bronze,radial(53,78),radial(113,131),5);
-    pod(b,91,157,8,9,12,ice,true);
-    pod(b,80,127,7,8,21,ivory);
-  }
-  const root=b.build(id),wheel=drum.build('orbital-drum');
-  const lamps=new T.Mesh(new T.TorusGeometry(40,1.8,6,40),new T.MeshBasicMaterial({color:ice}));
-  lamps.position.z=140;
-  root.add(wheel,lamps);
-  return {root,wheel,lamps};
-}
-function steelTint(i:number){return i%3?metal:ivory;}
+const bronze=0x9a6038,metal=0x67788b,dark=0x263645,ivory=0xc6c0ab,ice=0x68f9fc;
 
 const scouts=['conque','carene','reserve','argent','ecu'] as const;
 /** The film ship behind each registered echo. A tug has no known model: it keeps its own. */

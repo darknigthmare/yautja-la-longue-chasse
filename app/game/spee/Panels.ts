@@ -1,8 +1,29 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { clad } from './matter';
 
 type XYZ = [number, number, number];
 const { PI, sin, cos } = Math;
+
+/** A block whose edges catch the light: every edge is cut, and shaded from one face to the next. */
+export function block(w: number, h: number, d: number, cut = Math.min(Math.min(w, h, d) * .16, Math.max(w, h, d) * .02)) {
+  const half = [w / 2, h / 2, d / 2], place: number[] = [], turn: number[] = [];
+  // The corner `s`, on the face that looks along `axis`.
+  const put = (s: number[], axis: number) => { for (let k = 0; k < 3; k++) { place.push(s[k] * (half[k] - (k === axis ? 0 : cut))); turn.push(k === axis ? s[k] : 0); } };
+  const quad = (q: [number[], number][], flip: boolean) => { for (const i of flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]) put(...q[i]); };
+  for (let a = 0; a < 3; a++) {
+    const b = (a + 1) % 3, c = (a + 2) % 3, at = (x: number, y: number, z: number) => { const s = [0, 0, 0]; s[a] = x; s[b] = y; s[c] = z; return s; };
+    for (const x of [-1, 1]) {
+      quad([[at(x, -1, -1), a], [at(x, 1, -1), a], [at(x, 1, 1), a], [at(x, -1, 1), a]], x < 0);
+      for (const y of [-1, 1]) quad([[at(x, y, -1), a], [at(x, y, -1), b], [at(x, y, 1), b], [at(x, y, 1), a]], x * y < 0);
+    }
+  }
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) for (const a of x * y * z > 0 ? [0, 1, 2] : [0, 2, 1]) put([x, y, z], a);
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(place, 3));
+  geo.setAttribute('normal', new T.Float32BufferAttribute(turn, 3));
+  return geo;
+}
 
 /** Batch parts per rigid joint, with a second unlit draw for instrument lights.
  * Materials and geometries belong exclusively to the returned graph. */
@@ -26,14 +47,14 @@ export class Panels {
   }
 
   box(color: number, x: number, y: number, z: number, w: number, h: number, d: number, lit = false) {
-    this.add(new T.BoxGeometry(w, h, d), color, x, y, z, lit);
+    this.add(lit ? new T.BoxGeometry(w, h, d) : block(w, h, d), color, x, y, z, lit);
   }
 
   beam(color: number, a: XYZ, b: XYZ, width: number, lit = false) {
     const start = new T.Vector3(...a), end = new T.Vector3(...b);
     const span = end.clone().sub(start);
     const middle = start.lerp(end, .5);
-    const geo = new T.BoxGeometry(width, width, span.length());
+    const geo = lit ? new T.BoxGeometry(width, width, span.length()) : block(width, width, span.length());
     geo.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), span.normalize()));
     this.add(geo, color, middle.x, middle.y, middle.z, lit);
   }
@@ -74,7 +95,8 @@ export class Panels {
       if (!parts.length) continue;
       const mesh = new T.Mesh(mergeGeometries(parts), parts === this.lights
         ? new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false })
-        : new T.MeshStandardMaterial({ vertexColors: true, roughness: .48, metalness: .32, ...finish }));
+        : finish?.onBeforeCompile ? new T.MeshStandardMaterial({ vertexColors: true, roughness: .48, metalness: .32, ...finish })
+          : clad(new T.MeshStandardMaterial({ vertexColors: true, roughness: .48, metalness: .32, ...finish }), 'metal', 1.25, .24));
       parts.forEach(part => part.dispose());
       root.add(mesh);
     }
