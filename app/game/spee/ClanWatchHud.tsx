@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import type {Expedition,Frame} from './Expedition';
 import {newWatch,places,proofName,shiftHint,stops,type Stop} from './clanWatch';
-import {availableCharge,newLife,routing} from './shipLife';
+import {availableCharge,newLife,routing,wingGravity,dutyText} from './shipLife';
 import {mains,wrists} from './exoArsenal';
 import {casters,rangeds} from './exoLaunchers';
 import css from './ClanWatchHud.module.css';
@@ -14,6 +14,7 @@ export function ClanWatchHud({f,game,reportName}:{f:Frame;game:Expedition;report
   const {goal,at,options,notice,arms,damage}=f.aboard;
   const {player,watch}=f.s,w=watch??newWatch(),bins=w.bins;
   const h=f.s.shipLife??newLife(),status=routing(f.s);
+  const gravity=wingGravity(f.s);
   const receipts=f.s.space?.charts?.freight?.delivered??[];
   const dist=(k:Stop)=>Math.ceil(Math.hypot(stops[k].x-player.x,stops[k].z-player.z));
   const hint=w.shift==='fitted'&&!w.marks.includes('watch')?'Présente la bague au cercle du retour.':shiftHint[w.shift];
@@ -26,6 +27,7 @@ export function ClanWatchHud({f,game,reportName}:{f:Frame;game:Expedition;report
         Plan du bord <span>{map?'Fermer ×':'›'}</span>
       </button>}
     {status&&!goal&&<small className={css.flight} data-deck-flight>{status} · {Math.floor(availableCharge(f.s.space))} %</small>}
+    {gravity!==undefined&&!goal&&<small className={css.flight} data-deck-gravity={gravity}>Gravité {gravity.toLocaleString('fr')} g · {player.y.toFixed(2)} m · Espace ↑ C ↓</small>}
     {map?<div className={css.body}>
       <strong>Guidage à pied</strong><small>Reprends la main en marchant ou en tournant la caméra.</small>
       <div className={css.grid}>{route.map(k=><button key={k} data-deck-route={k} onClick={()=>{show(false);game.guideDeck(k);}}>
@@ -56,11 +58,14 @@ export function ClanWatchHud({f,game,reportName}:{f:Frame;game:Expedition;report
         <small>Renforts · {h.patches} / 3 · {h.repairs} réparation{h.repairs!==1?'s':''}</small>
         <small>{h.seal?'Joint posé · retour en 4 s':'Joint à poser dans le caisson extérieur'}{damage?' · Avarie · '+damage:''}</small>
       </>}
+      {at==='quarters'&&<small>La relève prélève sur le fret libre pour maintenir deux plaques, un soin et une cellule. Elle prépare un renfort si la réserve est vide et garde une plaque pour le quart.</small>}
+      {['engine','quarters','hold'].includes(at)&&<small data-deck-duty>{dutyText(h,f.s.time)} · {h.crew?.deliveries??0} tâches</small>}
+      {at==='engine'&&<small>{h.aligned===7?'Trois relais alignés · fabrication en 10 s':'Aligne les trois relais de coque pour accélérer la fabrication.'}</small>}
       {at==='lock'&&<small data-pressure={h.pressure}>{h.cycle?'Deux portes verrouillées':h.pressure?'Porte intérieure ouverte':'Porte extérieure ouverte'} · {Math.round(h.pressure*100)} %</small>}
       {at==='circle'&&!options.length&&<small>Apporte la bague du quart, un rapport achevé, un reçu de fret ou une prise admissible déjà accrochée.</small>}
       {w.pending?.replay&&at==='circle'&&<small>Souvenir · La relecture ne change ni l’honneur ni le propriétaire.</small>}
       {options.map(o=><button key={o.id??o.action} data-deck-action={o.action} disabled={o.disabled}
-        onClick={()=>game.aboard(o.action,o.id)}>{o.title}</button>)}
+        onClick={e=>{if(e.detail)e.currentTarget.blur();game.aboard(o.action,o.id);}}>{o.title}</button>)}
       {at==='forge'&&<button onClick={()=>game.equipment()}>Ouvrir l’atelier</button>}
     </div>:notice?<p role="status">{notice}</p>:null}
   </section>;

@@ -1,6 +1,8 @@
 "use client";
 import {useEffect, useRef, useState} from 'react';
 import {ClanWatchHud} from './ClanWatchHud';
+import {HullWalkHud} from './HullWalkHud';
+import {wingGravity} from './shipLife';
 import {LevelSurvey,Itinerary,Compass,Forecast,Icon,Logbook,PhotoControls,Preferences,Sensor} from './InstrumentPanel';
 import {ExpeditionAtlas,FieldSignal} from './ExpeditionAtlas';
 import {EarthEntry,PlanetHud} from './PlanetHud';
@@ -175,6 +177,7 @@ function Hud({f,game}:View) {
   if(f.pit)return f.pit.result?<ArenaResultPanel result={f.pit.result} call={c=>game.arenaCall(c)}/>:<ArenaCouncil call={c=>game.arenaCall(c)} register={f.pit.register} warning={f.pit.warning}/>;
   if(f.hall)return f.hall.report?<ReserveReportPanel report={f.hall.report} call={c=>game.reserveCall(c)}/>:<ReserveCouncil call={c=>game.reserveCall(c)} register={f.hall.register} warning={f.hall.warning} refusal={f.hall.refusal}/>;
   const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
+  if(s.hullWalk)return <><HullWalkHud game={game} f={f}/><Pad game={game} flight/></>;
   if(p==='space'&&f.s.space?.interior)return <StationInteriorHud log={f.s.space} onAction={a=>game.station(a)} pad={<Pad game={game} flight={false}/>}/>;
   if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} rites={f.rites} reserve={f.reserve} arena={f.arena} council={game.askArena} event={f.event} wrath={f.wrath} climate={f.climate} mission={f.mission} errand={{act:()=>game.errand(),close:game.leaveMemory}} call={f.call} ruins={f.ruins} stela={()=>game.stela()} gear={f.gear} camp={f.camp} wild={f.wild} mount={f.mount} hound={f.hound} banned={f.banned} defy={game.defy} fires={game} harvest={()=>game.harvest()} consult={()=>game.consult()} hunt={f.hunt} wrist={f.wrist} gauntlet={game.gauntlet} hunter={a=>game.hunter(a)} hold={down=>game.inputs.hold('KeyE',down)} pull={(key,down)=>game.inputs.hold(key,down)} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot} leap={f.hunt?'KeyN':'Space'}/>} leap={f.leap}/>;
   if(p==='space')return <SpaceHud f={f} game={game} pad={<Pad game={game} flight space={!f.s.space?.berth&&!f.duel?.fight}/>}/>;
@@ -299,7 +302,7 @@ function Hud({f,game}:View) {
     </div>
     {(walk||flying)&&<>
       <div className={css.instructions}>ZQSD / WASD · Déplacement &nbsp; Maj · Sprint &nbsp; Flèches ou glisser · Regard</div>
-      <Pad game={game} flight={flying}/>
+      <Pad game={game} flight={flying||wingGravity(s)!==undefined}/>
     </>}
   </>;
 }
@@ -422,13 +425,13 @@ export default function SpeeMode({onExit,selectedShipId}:{onExit:()=>void;select
     </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.huntBook?<ExoHuntBook save={f.huntBook} ruins={f.ruinBook} duels={f.duelBook} finds={f.findBook} events={f.eventBook} banned={f.bannedBook} gear={f.gearBook} arms={f.armsBook} arm={(slot,id)=>game.arm(slot,id)} kin={f.kinBook} wear={id=>game.wear(id)} equip={a=>game.equip(a)} calls={f.callBook} missions={f.missionBook} mission={a=>game.mission(a)} wild={f.wildBook} rivals={f.rivalBook} titans={f.titanBook} mounts={f.mountBook} stable={a=>game.stable(a)} hounds={f.kennelBook} kennel={a=>game.kennel(a)} cities={f.cityBook} aboard={f.s.phase==='hangar'} answer={a=>game.answer(a)} here={exoWorldOf(f.s.space)} onClose={()=>game.huntBook()}/>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<><PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>{!f.planet.chart&&<FieldSignal f={f}/>}</>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
       {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
       <header className={css.header}>
-        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':f.siege?'Guerre des clans':f.s.underway?'Vaisseau-mère · en vol':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>
+        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':f.siege?'Guerre des clans':f.s.hullWalk?'Sortie sur coque':f.s.underway?'Vaisseau-mère · en vol':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>
         <div className={css.row}>
           {f.globe&&!f.solar&&f.s.phase!=='space'&&f.id==='earth'&&<EarthEntry f={f} game={game}/>}
           {f.globe&&f.s.phase!=='space'&&<button onClick={()=>game.system(!f.solar)}><Icon id="system"/>{f.solar?BODY[f.id].name+' 3D':'Système solaire'}</button>}
           {log?.free&&!f.globe&&!log.interior&&!log.exo&&!log.interstellar?.leg&&log.interstellar?.mode!=='docked'&&!log.voyage?.jump&&!log.berth&&<button data-spee-action="galaxy" onClick={()=>game.directoryMode('galaxy')}><kbd>Y</kbd>Galaxie</button>}
           {!f.siege&&!f.globe&&!f.s.underway&&!f.s.shipLife?.cycle&&f.s.shipLife?.pressure!==0&&!log?.berth&&!log?.voyage&&!f.s.space?.body&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
-          {!f.siege&&!f.globe&&['hangar','foot','flight'].includes(f.s.phase)&&<button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>}
+          {!f.siege&&!f.globe&&!f.s.hullWalk&&['hangar','foot','flight'].includes(f.s.phase)&&<button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>}
           {!f.globe&&<button aria-label="Son" title="Son" aria-pressed={f.audible} onClick={()=>game.audio()}><Icon id={f.audible?'sound':'mute'}/></button>}
           <button aria-label="Pause" title="Pause et journal" onClick={()=>game.pause()}><Icon id="pause"/><span>Pause</span></button>
           {f.atlas&&<button aria-label="Menu" onClick={async()=>{if(await game.exit()) onExit();}}><Icon id="menu"/><span>Menu</span></button>}

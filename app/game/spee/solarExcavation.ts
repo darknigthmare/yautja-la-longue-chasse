@@ -1,7 +1,7 @@
 import type {Site} from './geo.ts';
 import {BODY} from './solar.ts';
 import {resolveWorldSite,SOLID_IDS} from './worlds.ts';
-import {sideRamp,sideDistance,alongRamp,networkCount,sharedEdit,withSlide,slideAt,slideTarget,reciprocalSlide,
+import {addTie,targetTie,tieGeometry,attachTies,connected,surveyNetwork,crossPoint,sideTarget,sideRamp,sideDistance,alongRamp,networkCount,sharedEdit,withSlide,slideAt,slideTarget,reciprocalSlide,
   bridgePoint,accessCount,joinArches,LINK_PITCH,LINK_GAP,SECTION,exitDistance,linkDistance,extendGallery,galleryFront,galleryLength,galleryLocal,galleryMove,gallerySample,
   galleryWorld,DEPTH,GALLERY_LIMIT,GALLERY_WIDTH,RAMP,validGallery,drillGallery,shoulderBlocked,volumeDistance,type Gallery} from './gallery.ts';
 import {cellCoords,PITCH,volumeGrid,volumeBounds,fallAt,aimSlope} from './voxel.ts';
@@ -36,7 +36,7 @@ export function validSolarCuts(value:unknown):value is SolarCut[]{
       pits.set(id,n);
     }else if(Object.hasOwn(cut,'gallery')){
       const g=cut.gallery;
-      if(!keys(g,5+Number(g?.volume!==undefined)+Number(g?.link!==undefined)+Number(g?.wings!==undefined)+Number(g?.slide!==undefined))||g.junction!==undefined||!validGallery(g)||(galleries+=accessCount(g))>GALLERY_LIMIT||!fits(g,GALLERY_WIDTH)||
+      if(!keys(g,5+Number(g?.volume!==undefined)+Number(g?.link!==undefined)+Number(g?.wings!==undefined)+Number(g?.slide!==undefined)+Number(g?.ties!==undefined))||g.junction!==undefined||!validGallery(g)||(galleries+=accessCount(g))>GALLERY_LIMIT||!fits(g,GALLERY_WIDTH)||
         !fits(galleryWorld(g,galleryLength(g),0),GALLERY_WIDTH))return false;
       if(g.volume){
         const {length,left,right}=volumeBounds(g.volume);
@@ -80,6 +80,27 @@ export function validSolarCuts(value:unknown):value is SolarCut[]{
       }
     }
   }
+  if(value.some(c=>c.gallery?.ties)){
+    const projected=value.map((cut,i)=>{
+      const g=cut.gallery;
+      return g?.link===undefined?g:{...g,junction:joinArches(g,value[g.link].gallery,i<g.link)};
+    });
+    for(const [i,g] of projected.entries()){
+      if(g?.ties&&!attachTies(g,i,k=>value[k]?.site===value[i].site?projected[k]:undefined))return false;
+    }
+    for(const [i,g] of projected.entries())for(const c of g?.junction?.crosses??[]){
+      if(!c.draw)continue;
+      for(let n=0;n<=80;n++){
+        const q=crossPoint(c,n/80,0),p=galleryWorld(g,q.d,q.t);
+        if(!fits(p,GALLERY_WIDTH))return false;
+        for(const [k,q] of value.entries()){
+          if(i===k||k===c.peer||q.site!==value[i].site)continue;
+          if(q.gallery?separation(projected[k],p,undefined,q.gallery.link===i||q.gallery.link===c.peer)<2*GALLERY_WIDTH+.25:
+            distance(q.pit,p)<PIT_RADIUS+GALLERY_WIDTH+.25)return false;
+        }
+      }
+    }
+  }
   return true;
 }
 
@@ -98,9 +119,9 @@ function project(source:Site,target:Site){
   };
 }
 
-function separation(g:Gallery,p:Point,length=galleryLength(g)){
+function separation(g:Gallery,p:Point,length=galleryLength(g),ownBridge=false){
   const {d,t}=galleryLocal(g,p.x,p.z);
-  return Math.min(sideDistance(g,d,t,length===RAMP),Math.hypot(t,Math.max(-d,d-length,0)),length===RAMP?Infinity:Math.min(linkDistance(g,d,t),volumeDistance(g,d,t)));
+  return Math.min(sideDistance(g,d,t,length===RAMP),Math.hypot(t,Math.max(-d,d-length,0)),length===RAMP?Infinity:Math.min(ownBridge?Infinity:linkDistance(g,d,t),volumeDistance(g,d,t)));
 }
 
 // One immutable list per save. Only nearby cuts are projected when the
@@ -132,6 +153,11 @@ export function solarField(site:Site,native:(x:number,z:number)=>number){
     for(const g of galleries)if(g.link!==undefined){
       const peer=galleries.find(q=>q.index===g.link);
       if(peer)g.junction=joinArches(g,peer,g.index<peer.index);
+    }
+    if(galleries.some(g=>g.ties)){
+      const map=new Map(galleries.map(g=>[g.index,g]));
+      for(const g of galleries)if(g.ties)attachTies(g,g.index,k=>map.get(k));
+      surveyNetwork(map);
     }
     if(!dirty&&!pits.length&&!galleries.length)return false;
     revision++;
@@ -178,7 +204,7 @@ export function solarField(site:Site,native:(x:number,z:number)=>number){
     if(offset<-.75)for(const g of galleries){
       if(!g.junction||!gallerySample(g,p.x,p.z,true).underground)continue;
       // Either local frame can own the next step at the far arch.
-      for(const q of galleries)if(g===q||g.link===q.index){
+      for(const q of galleries)if(g===q||connected(g,q.index)){
         const at=gallerySample(q,x,z,true);
         if(at.underground)return !shoulderBlocked(q,at.d,at.t,at.floor);
       }
@@ -249,14 +275,14 @@ function atPassage(s:SpeeState,m:TerrainModel){
       return {g,...q,remaining:galleryFront(g)-q.d};
   }
 }
-function unsafe(s:SpeeState,m:TerrainModel,p:Point,r:number,ignore=-1,peer=-1){
+function unsafe(s:SpeeState,m:TerrainModel,p:Point,r:number,ignore=-1,peer=-1,tying=false){
   if(!fits(p,r))return 'Chantier hors du secteur';
   const berth=s.insertion==='ship'?s.ship:s.zone;
   if(distance(berth,p)<10+r)return 'Éloigne le chantier du point de retour';
   if(m.samples.some(marker=>distance(marker,p)<3+r))return 'Dépôt scientifique protégé';
   const field=m.excavation!;
   if(field.pits.some(q=>q.index!==ignore&&distance(q,p)<PIT_RADIUS+r+.25)||
-    field.galleries.some(g=>g.index!==ignore&&g.index!==peer&&separation(g,p)<GALLERY_WIDTH+r+.25))
+    field.galleries.some(g=>g.index!==ignore&&g.index!==peer&&separation(g,p,undefined,tying&&(g.link===ignore||g.link===peer))<GALLERY_WIDTH+r+.25))
     return 'Un autre chantier traverse cet emplacement';
   return '';
 }
@@ -302,7 +328,30 @@ export function excavateSolar(s:SpeeState,m:TerrainModel,action:Action='dig'):st
     if(!('gallery' in previous))return 'Galerie indisponible';
     if(g.link!==undefined){
       if(!current.underground)return 'Approche de la section souterraine';
-      if(action==='carve')return 'J en visant une paroi pour ouvrir une issue';
+      if(action==='carve'){
+        const rib=sideTarget(g,d,current.t,s.yaw);
+        if(!rib)return 'Vise une paroi libre depuis un arceau ambré';
+        if(g.ties?.length===2)return 'Deux liaisons latérales par galerie';
+        const candidates=field.galleries.filter(q=>q!==g&&cuts[q.index].site===previous.site);
+        const tie=targetTie(g,rib,candidates.map(q=>[q.index,q]));
+        if(!tie)return 'Aucune galerie parallèle reliée à moins de 40 m';
+        const [,index,end]=tie,target=cuts[index];
+        if(!('gallery' in target))return 'Galerie indisponible';
+        const c=tieGeometry(g,candidates.find(q=>q.index===index)!,tie,true)!;
+        let last=0;
+        for(let i=0;i<=80;i++){
+          const q=crossPoint(c,i/80,0),p=galleryWorld(g,q.d,q.t);
+          const reason=unsafe(s,m,p,GALLERY_WIDTH,g.index,index,true);
+          if(reason)return reason;
+          const y=m.nativeHeight(p.x,p.z);
+          if(i&&Math.abs(y-last)>.9*c.length/80)return 'Pente trop forte pour la liaison';
+          last=y;
+        }
+        const updated=cuts.slice();
+        updated[g.index]={site:previous.site,gallery:addTie(previous.gallery,tie)};
+        updated[index]={site:target.site,gallery:addTie(target.gallery,[end,g.index,rib])};
+        return commit(updated,9,g.index);
+      }
       const edit=sharedEdit(g,d,current.t,s.yaw,action==='tunnel'?'branch':action==='dig'?'clear':'collapse');
       if(typeof edit==='string')return edit;
       if(edit.wing!==undefined){
@@ -419,8 +468,8 @@ export function solarReading(s:SpeeState,m:TerrainModel):string{
     const {g,remaining}=current;
     if(g.junction){
       const tip=g.slide?'Gravats à '+metres(Math.abs(slideAt(g)-current.d))+' · N pour déblayer':
-        slideTarget(g,current.d,current.t,s.yaw)?'L pour effondrer le raccord':'J vers une paroi pour percer';
-      return 'Galeries reliées · '+networkCount(g)+' accès · Sortie à '+metres(exitDistance(g,current.d,current.t))+' · '+tip;
+        slideTarget(g,current.d,current.t,s.yaw)?'L pour effondrer le raccord':'J sortie · O vers une galerie parallèle';
+      return 'Galeries reliées · '+networkCount(g)+' accès'+(g.junction.loops?' · Boucles '+g.junction.loops:'')+' · Sortie à '+metres(exitDistance(g,current.d,current.t))+' · '+tip;
     }
     if(g.volume){
       const fall=fallAt(g.volume),p=fall&&galleryWorld(g,galleryLength(g)+fall.d,fall.t);

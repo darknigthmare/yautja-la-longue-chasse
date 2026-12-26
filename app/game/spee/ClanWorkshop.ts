@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {ClanPlant} from './ClanPlant';
-import {fabricationSeconds,type ShipLife} from './shipLife';
+import {jobDuration,deliverySeconds,type ShipLife} from './shipLife';
 import {Panels} from './Panels';
 import {benches,clanDeck} from './clanDeck';
 import {animateHunter} from './models';
@@ -106,10 +106,17 @@ export function duty(i:number,time:number,w?:Watch,life?:ShipLife){
     const age=life?.job!=null?time-life.job:Infinity;
     // Keep a free lane between the panel and the outgoing gangway. The
     // mechanic rejoins the same patrol at the end of the work order.
-    const u=Math.max(0,Math.min(1,age/2,(fabricationSeconds-age)/2));
+    const u=Math.max(0,Math.min(1,age/2,((life?jobDuration(life):0)-age)/2));
     const x=25.26+(1-u)*.92*cos(time*PI/6);
     return {x,z:61.16,yaw:u===1?0:sin(time*PI/6)<0?-PI/2:PI/2,
       moving:u<1,hand:u===1};
+  }
+  if(i===1&&life?.crew?.enabled){
+    const c=life.crew;
+    const phase=c.started===null?0:Math.min(1,(time-c.started)/deliverySeconds);
+    const u=Math.sin(phase*PI);
+    return {x:17.2+5.25*u,z:62.6,yaw:phase===0?0:phase<.5?-PI/2:PI/2,
+      moving:u>.01,hand:phase===0&&c.fatigue===0};
   }
   if(i===2){
     const since=w?.pending?time-w.pending.start:Infinity,after=time-(w?.last??-100);

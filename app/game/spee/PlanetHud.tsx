@@ -10,7 +10,7 @@ import {PlanetRecords,PlanetStreetPanel} from './PlanetRecords';
 import {PlanetDemPanel} from './PlanetDemPanel';
 import {planetStreets} from './planetStreets';
 import {deckName} from './planetWalk';
-import {cityDistrict} from './planetObstacles';
+import {cityDistrict,entranceHint} from './planetObstacles';
 import {biomeLabels} from './planetJournal';
 import {speciesNames} from './planetEcology';
 import {SCAN_COST} from './planetOperation';
@@ -67,6 +67,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const water=surface.wet?(surface.inland??'ocean'):'land';
   const label=surface.wet&&surface.inland?(surface.name||'Cours d’eau'):district??biomeLabels[biome];
   const level=surface.referenceLevel??surface.height;
+  const hint=s.mask&&s.onFoot?entranceHint(s.lat,s.lon,s.altitude,info.deck):undefined;
   const probe=info.deck?deckName[info.deck]+' · '+format(s.altitude-surface.height)+' au-dessus du relief':dem.loading?'Lecture du relief…':
     info.roofClearance!==null&&s.agl<500?'Toit à '+format(info.roofClearance):
     water==='lake'?(surface.reservoir?'Réservoir':'Lac')+(surface.estimated?' ≈ ':' · ')+format(level):
@@ -139,7 +140,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         {f.metrics&&f.visibility&&<small data-visibility={f.visibility.cover.mode}>
           {f.fps} i/s · {f.visibility.cover.mode} · {f.visibility.terrain.drawn} tuiles
         </small>}
-        <small>{probe}</small>
+        <small>{hint??probe}</small>
       </section>
       <section className={css.telemetry}>
         <small>{s.onFoot?'Altitude':'Hauteur sol'}</small>

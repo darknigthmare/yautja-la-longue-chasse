@@ -4,9 +4,14 @@
 import {voxelSample,validVolume,volumeBounds,editVolume,type Volume} from './voxel.ts';
 /** Only the reciprocal gallery indices are persisted. Geometry in the
  * tangent frame is rebuilt after projection or reload. */
-export type Junction={gap:number;offset:number;sin:number;cos:number;draw:boolean;length:number;exit:number;farWings?:number[]};
+// A crosscut stores reciprocal rib numbers. Projected rails and distances
+// are transient, like the existing head-on junction.
+export type Tie=[rib:number,peer:number,end:number];
+export type Cross={rib:number;peer:number;end:number;draw:boolean;length:number;
+  gap:number;shift:number;offset:number;scale:number;escape?:number};
+export type Junction={crosses?:Cross[];farCrosses?:Cross[];accesses?:number;loops?:number;gap:number;offset:number;sin:number;cos:number;draw:boolean;length:number;exit:number;farWings?:number[]};
 export const LINK_PITCH=.7,LINK_GAP=9,LINK_MAX=30;
-export type Gallery={link?:number;wings?:number[];slide?:number;junction?:Junction;x:number;z:number;heading:number;sections:number;blocked:boolean;volume?:Volume};
+export type Gallery={ties?:Tie[];link?:number;wings?:number[];slide?:number;junction?:Junction;x:number;z:number;heading:number;sections:number;blocked:boolean;volume?:Volume};
 export const GALLERY_WIDTH=2.4; // half width
 export const RAMP=12;
 export const SECTION=7;
@@ -24,6 +29,10 @@ export function validGallery(g:Gallery){
     (g.link===undefined||Number.isSafeInteger(g.link)&&g.link>=0&&!g.volume&&!g.blocked)&&
     (g.wings===undefined||g.link!==undefined&&Array.isArray(g.wings)&&g.wings.length>0&&g.wings.length<=2*g.sections&&
       new Set(g.wings).size===g.wings.length&&g.wings.every(n=>Number.isInteger(n)&&n!==0&&Math.abs(n)<=g.sections))&&
+    (g.ties===undefined||g.link!==undefined&&Array.isArray(g.ties)&&g.ties.length>0&&g.ties.length<=2&&
+      g.ties.every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isSafeInteger)&&a[0]!==0&&Math.abs(a[0])<=g.sections&&
+        a[1]>=0&&a[1]!==g.link&&a[2]!==0&&Math.abs(a[2])<=MAX_SECTIONS&&!g.wings?.includes(a[0]))&&
+      new Set(g.ties.map(a=>a[0])).size===g.ties.length)&&
     (g.slide===undefined||g.link!==undefined&&Number.isInteger(g.slide)&&g.slide>=1&&g.slide<=3)&&
     (g.volume===undefined||!g.blocked&&validVolume(g.volume));
 }
@@ -58,7 +67,7 @@ export function joinArches(a:Gallery,b:Gallery,draw:boolean):Junction|undefined{
 export const SIDE_REACH=GALLERY_WIDTH+RAMP+SECTION;
 export const ribCentre=(n:number)=>RAMP+(Math.abs(n)-.5)*SECTION;
 export const accessCount=(g:Gallery)=>1+(g.wings?.length??0);
-export const networkCount=(g:Gallery)=>accessCount(g)+(g.junction?1+(g.junction.farWings?.length??0):0);
+export const networkCount=(g:Gallery)=>g.junction?.accesses??(accessCount(g)+(g.junction?1+(g.junction.farWings?.length??0):0));
 export function sideRamp(g:Gallery,n:number):Gallery{
   const side=Math.sign(n);
   return {...galleryWorld(g,ribCentre(n),side*SIDE_REACH),heading:g.heading-side*Math.PI/2,sections:1,blocked:false};
@@ -69,13 +78,17 @@ export function sideDistance(g:Gallery,d:number,t:number,entrances=false){
     const y=t*Math.sign(n);
     nearest=Math.min(nearest,Math.hypot(d-ribCentre(n),Math.max(0,y-SIDE_REACH,SIDE_REACH-(entrances?RAMP:RAMP+SECTION)-y)));
   }
+  if(!entrances)for(const c of g.junction?.crosses??[]){
+    const u=Math.max(0,Math.min(1,(Math.sign(c.rib)*t-GALLERY_WIDTH)/c.gap));
+    nearest=Math.min(nearest,Math.hypot(d-ribCentre(c.rib)-u*c.offset,t*Math.sign(c.rib)-GALLERY_WIDTH-u*c.gap));
+  }
   return nearest;
 }
 export function sideTarget(g:Gallery,d:number,t:number,yaw:number){
   const aim=Math.sin(yaw-g.heading),rib=Math.floor((d-RAMP)/SECTION)+1;
   if(!g.junction||Math.abs(aim)<.65||Math.abs(t)>GALLERY_WIDTH||rib<1||rib>g.sections||Math.abs(d-ribCentre(rib))>2.65)return;
   const n=rib*Math.sign(aim);
-  if(!g.wings?.includes(n))return n;
+  if(!g.wings?.includes(n)&&!g.ties?.some(q=>q[0]===n))return n;
 }
 export const SLIDE_HALF=.78;
 export function slideAt(g:Gallery,n=g.slide){
@@ -148,11 +161,16 @@ export function linkDistance(g:Gallery,d:number,t:number){
 export function exitDistance(g:Gallery,d:number,t=0){
   const j=g.junction!,total=galleryLength(g)+j.length+j.exit;
   const barrier=slideAt(g),own=d<barrier,far=!g.slide||d>barrier;
-  const lateral=g.wings&&Math.abs(t)>GALLERY_WIDTH?Math.abs(t):0;
+  const lateral=(g.wings||g.ties)&&Math.abs(t)>GALLERY_WIDTH?Math.abs(t):0;
   let best=Math.min(own?d+lateral:Infinity,far?total-d+lateral:Infinity);
   if(own&&g.wings)for(const n of g.wings){
     const dx=Math.abs(d-ribCentre(n)),towards=Math.sign(n)*t;
     best=Math.min(best,dx<GALLERY_WIDTH&&towards>0?SIDE_REACH-towards:SIDE_REACH+dx+lateral);
+  }
+  if(far)for(const c of j.farCrosses??[])best=Math.min(best,total-d-ribCentre(c.rib)+(c.escape??Infinity)+lateral);
+  if(own)for(const c of j.crosses??[]){
+    const dx=Math.abs(d-ribCentre(c.rib)),towards=Math.sign(c.rib)*t;
+    best=Math.min(best,(c.escape??Infinity)+(dx<GALLERY_WIDTH&&towards>0?-towards:dx+lateral));
   }
   if(far&&j.farWings)for(const n of j.farWings)best=Math.min(best,total-d-ribCentre(n)+SIDE_REACH+lateral);
   return Math.max(0,best);
@@ -177,6 +195,10 @@ export function tunnelRoof(t:number){
  * standing on top of a tunnel remains above the roof until using the ramp. */
 export function gallerySample(g:Gallery,x:number,z:number,underground=false,y=-DEPTH){
   const {d,t}=galleryLocal(g,x,z);
+  if(underground&&g.junction?.crosses&&Math.abs(t)>=GALLERY_WIDTH)for(const c of g.junction.crosses){
+    const sample=crossSample(c,d,t);
+    if(sample)return sample;
+  }
   if(g.wings&&Math.abs(t)>=GALLERY_WIDTH)for(const n of g.wings){
     const s=d-ribCentre(n),along=SIDE_REACH-Math.abs(t);
     if(n*t<=0||Math.abs(s)>=GALLERY_WIDTH||along<=0)continue;
@@ -219,6 +241,7 @@ export function shoulderBlocked(g:Gallery,d:number,t:number,y:number){
   if(g.junction){
     if(Math.abs(d-slideAt(g))<SLIDE_HALF+WALL_MARGIN)return true;
     if(Math.abs(t)<=GALLERY_WIDTH-WALL_MARGIN)return false;
+    if(g.junction.crosses?.some(c=>c.rib*t>0&&Math.abs(d-ribCentre(c.rib))<=GALLERY_WIDTH-WALL_MARGIN))return false;
     return !g.wings?.some(n=>t*n>0&&Math.abs(d-ribCentre(n))<=GALLERY_WIDTH-WALL_MARGIN);
   }
   if(!g.volume||d<reach-WALL_MARGIN)return Math.abs(t)>GALLERY_WIDTH-WALL_MARGIN||d>galleryFront(g)-WALL_MARGIN;
@@ -235,7 +258,8 @@ export function shoulderBlocked(g:Gallery,d:number,t:number,y:number){
 }
 export function reachOf(g:Gallery){
   if(!g.volume){
-    const length=galleryLength(g)+(g.junction?.length??0);
+    let length=galleryLength(g)+(g.junction?.length??0);
+    for(const c of g.junction?.crosses??[])length=Math.max(length,Math.hypot(ribCentre(c.rib)+c.offset,c.gap+GALLERY_WIDTH));
     return g.wings?Math.max(length,Math.hypot(galleryLength(g),SIDE_REACH)):length;
   }
   const b=volumeBounds(g.volume);
@@ -253,4 +277,125 @@ export function drillGallery(g:Gallery,p:{d:number;t:number;floor:number},yaw:nu
   if(g.link!==undefined)return 'Galeries déjà reliées';
   if(g.blocked)return 'Déblaye les gravats avant de percer';
   return editVolume(g.volume,{d:p.d-galleryLength(g),t:p.t,floor:p.floor,yaw:yaw-g.heading,pitch},seed,action);
+}
+
+// Crosscuts connect two rib windows directly, entirely beneath the surface.
+// Both ends share the same ruled-strip geometry, even for skewed headings.
+export function crossPoint(c:Cross,u:number,side:number){
+  return {d:ribCentre(c.rib)+side+u*(c.offset+side*(c.scale-1)),
+    t:Math.sign(c.rib)*(GALLERY_WIDTH+u*(c.gap+c.shift*side))};
+}
+export function crossRoof(c:Cross,u:number,side:number){
+  return Math.min(tunnelRoof(side),tunnelRoof(GALLERY_WIDTH)+Math.min(u,1-u)*c.gap*.75);
+}
+function crossSample(c:Cross,d:number,t:number){
+  const x=t*Math.sign(c.rib)-GALLERY_WIDTH,y=d-ribCentre(c.rib);
+  if(x<0||x>(c.gap+GALLERY_WIDTH*Math.abs(c.shift))*.501||Math.abs(y)>GALLERY_WIDTH+Math.abs(c.offset))return;
+  // Fixed-point inversion stays bounded by the slope limits below.
+  let u=x/c.gap,side=y;
+  for(let i=0;i<5;i++){
+    side=(y-u*c.offset)/(1+u*(c.scale-1));
+    u=x/(c.gap+c.shift*side);
+  }
+  if(Math.abs(side)>=GALLERY_WIDTH||u>.5001)return;
+  // Each half reports its own parent coordinates. The two charts overlap
+  // by a few millimetres at the centre, eliminating polar rounding seams.
+  return {d:ribCentre(c.rib)+side,t:Math.sign(c.rib)*(GALLERY_WIDTH+u*c.length),
+    open:false,underground:true,floor:-DEPTH,ceiling:crossRoof(c,u,side)};
+}
+export function tieGeometry(a:Gallery,b:Gallery,[rib,peer,end]:Tie,draw:boolean):Cross|undefined{
+  const side=Math.sign(rib);
+  const position=(delta:number)=>{
+    const p=galleryWorld(b,ribCentre(end)+delta,GALLERY_WIDTH*Math.sign(end));
+    return galleryLocal(a,p.x,p.z);
+  };
+  const centre=position(0),edge=position(-side*Math.sign(end));
+  const gap=centre.t*side-GALLERY_WIDTH,offset=centre.d-ribCentre(rib);
+  const shift=side*(edge.t-centre.t),scale=edge.d-centre.d;
+  const length=Math.hypot(gap,offset);
+  if(!Number.isFinite(length)||gap<6||length>40||scale<.98||Math.abs(offset)>gap*.28||
+    Math.abs(offset*scale+gap*shift)>length*.28)return;
+  return {rib,peer,end,draw,length,gap,offset,scale,shift};
+}
+export function targetTie(g:Gallery,rib:number,candidates:Iterable<[number,Gallery]>){
+  let tie:Tie|undefined,best=Infinity;
+  for(const [index,b] of candidates){
+    if(b.link===undefined||index===g.link||b.ties?.length===2)continue;
+    for(let n=1;n<=b.sections;n++)for(const end of [n,-n]){
+      if(b.wings?.includes(end)||b.ties?.some(a=>a[0]===end))continue;
+      const t:Tie=[rib,index,end],c=tieGeometry(g,b,t,true);
+      if(!c||c.length>=best)continue;
+      best=c.length;tie=t;
+    }
+  }
+  return tie;
+}
+export function addTie<T extends {ties?:Tie[]}>(g:T,tie:Tie):T{
+  return {...g,ties:[...g.ties??[],tie]};
+}
+// Build only on the local, projected copy. Reject a half-written crossing,
+// a duplicate wall or a link into a neighbouring body before accepting it.
+export function attachTies(g:Gallery,index:number,project:(k:number)=>Gallery|undefined){
+  if(!g.ties)return true;
+  if(!g.junction)return false;
+  const crosses:Cross[]=[];
+  for(const tie of g.ties){
+    const [rib,peer,end]=tie,b=project(peer);
+    if(!b||peer===index||!b.ties?.some(([n,i,k])=>n===end&&i===index&&k===rib))return false;
+    const c=tieGeometry(g,b,tie,index<peer);
+    if(!c)return false;
+    crosses.push(c);
+  }
+  g.junction.crosses=crosses;
+  return true;
+}
+export function connected(g:Gallery,index:number){
+  return g.link===index||!!g.junction?.crosses?.some(c=>c.peer===index);
+}
+
+// Nodes are the rib centres, with a connection to the last arch. Compute
+// escape distances once per layout, never by scanning paths each walk step.
+export function surveyNetwork(rows:Map<number,Gallery>){
+  if(![...rows.values()].some(g=>g.junction?.crosses))return;
+  const done=new Set<number>();
+  for(const [root,g] of rows){
+    if(!g.junction?.crosses||done.has(root))continue;
+    let accesses=0,edges=0;
+    const group=new Set([root]);
+    for(const i of group){
+      const a=rows.get(i)!;
+      done.add(i);accesses+=accessCount(a);
+      if(a.junction&&!a.slide&&rows.has(a.link!)){a.junction.farCrosses=rows.get(a.link!)?.junction?.crosses;group.add(a.link!);edges++;}
+      for(const c of a.junction?.crosses??[])if(rows.has(c.peer)){group.add(c.peer);edges++;}
+    }
+    const dist=new Map<Cross,number>();
+    for(const i of group){
+      const a=rows.get(i)!,j=a.junction!;
+      j.accesses=accesses;j.loops=Math.max(0,edges/2-group.size+1);
+      for(const c of j.crosses??[])dist.set(c,exitDistance(a,ribCentre(c.rib)));
+    }
+    // Relax paths through other crosscuts, including detours around a
+    // collapsed central arch. Positive edge costs bound the work.
+    for(let pass=0;pass<=dist.size;pass++){
+      let improved=false;
+      for(const c of dist.keys()){
+        const back=rows.get(c.peer)!.junction!.crosses?.find(q=>q.rib===c.end);
+        if(back)c.escape=2*GALLERY_WIDTH+c.length+dist.get(back)!;
+      }
+      for(const c of dist.keys()){
+        const b=rows.get(c.peer)!,j=b.junction!;
+        const back=j.crosses?.find(q=>q.rib===c.end);
+        if(!back)continue;
+        for(const q of j.crosses??[]){
+          const step=Math.abs(ribCentre(q.rib)-ribCentre(c.end))+(q.escape??Infinity);
+          if(step<dist.get(back)!){dist.set(back,step);improved=true;}
+        }
+        if(!b.slide)for(const q of rows.get(b.link!)?.junction?.crosses??[]){
+          const step=galleryLength(b)-ribCentre(c.end)+j.length+j.exit-ribCentre(q.rib)+(q.escape??Infinity);
+          if(step<dist.get(back)!){dist.set(back,step);improved=true;}
+        }
+      }
+      if(!improved)break;
+    }
+  }
 }

@@ -1,6 +1,7 @@
 import type {SpeeState} from './simulation';
 import type {ExoTake} from './exoTrophies';
-import {addCharge,availableCharge,fabricationSeconds,inChamber,newLife} from './shipLife';
+import {addCharge,availableCharge,jobDuration,inChamber,newLife} from './shipLife';
+import {exitToHull,obstruction} from './hullWalk';
 import {benches,clanRoom,fixtures,serviceNames} from './clanDeck';
 import {goods,units,type Stores} from './portMarket';
 import {resolveSite,validReport} from './places';
@@ -74,21 +75,33 @@ export function evidence(s:SpeeState,takes:readonly ExoTake[]){
   for(const id of s.space?.charts?.freight?.delivered??[])keys.push('cargo:'+id);
   return keys.filter(k=>!w?.marks.includes(k)&&validKey(k));
 }
-export type DeckAction='order'|'rest'|'treat'|'make'|'fit'|'stow'|'call'|'replay'|'inscribe'|'dismiss'|'power'|'fabricate'|'maskUp'|'cycle'|'seal'|'repair';
+export type DeckAction='order'|'rest'|'treat'|'make'|'fit'|'stow'|'call'|'replay'|'inscribe'|'dismiss'|'power'|'fabricate'|'gravity'|'delegate'|'outside'|'maskUp'|'cycle'|'seal'|'repair';
 export type Services={rest:()=>void;treat:()=>void;whole:boolean;repair?:()=>string|undefined};
 const serviceOf:Record<DeckAction,Service>={
-  fabricate:'engine',maskUp:'lock',cycle:'lock',seal:'caisson',repair:'caisson',
+  delegate:'quarters',gravity:'engine',outside:'caisson',fabricate:'engine',maskUp:'lock',cycle:'lock',seal:'caisson',repair:'caisson',
   order:'quarters',rest:'quarters',treat:'medical',make:'forge',fit:'hold',stow:'hold',
   call:'circle',replay:'circle',inscribe:'circle',dismiss:'circle',power:'hold',
 };
 // Commands are checked at the actual position, even when a panel from an
 // earlier frame remains on screen. The witness only attests a recorded act.
 export function deckAction(s:SpeeState,takes:readonly ExoTake[],care:Services,action:DeckAction,id?:string){
-  if(s.phase!=='hangar'||!Object.hasOwn(serviceOf,action)||serviceAt(s.player)!==serviceOf[action])return;
+  if(s.phase!=='hangar'||s.hullWalk||s.player.y>.1||!Object.hasOwn(serviceOf,action)||serviceAt(s.player)!==serviceOf[action])return;
   const w=s.watch??newWatch(),x=s.space?.charts?.exchange;
   let text='';
   const h=s.shipLife??newLife();
   switch(action){
+    case 'delegate':{
+      const c=h.crew??={enabled:false,started:null,deliveries:0,fatigue:0};
+      c.enabled=!c.enabled;c.started=null;s.shipLife=h;
+      text=c.enabled?'Quart confié à l’intendance. Une plaque reste réservée.':'Intendance suspendue.';break;
+    }
+    case 'gravity':
+      h.gravity=h.gravity===.38?0:h.gravity===0?1:.38;
+      s.shipLife=h;s.vertical=0;
+      text='Gravité des ailes · '+h.gravity.toLocaleString('fr')+' g';break;
+    case 'outside':
+      if(!exitToHull(s))return;
+      text='Sortie sur la coque. Longe attachée.';break;
     case 'fabricate':
       if(h.job!==null||h.patches>=3||!w.bins.plate)return;
       w.bins.plate--;h.job=s.time;s.shipLife=h;
@@ -160,10 +173,12 @@ export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean,d
   const options:{action:DeckAction;title:string;id?:string;disabled:boolean}[]=[];
   const add=(action:DeckAction,title:string,disabled=false,id?:string)=>options.push({action,title,id,disabled});
   const h=s.shipLife??newLife();
+  if(s.hullWalk||s.player.y>.1)return {at:undefined,options};
   switch(at){
     case 'engine':
-      if(h.job!==null)add('fabricate','Fabrication · '+Math.ceil(fabricationSeconds-s.time+h.job)+' s',true);
+      if(h.job!==null)add('fabricate','Fabrication · '+Math.ceil(jobDuration(h)-s.time+h.job)+' s',true);
       else add('fabricate',h.patches>=3?'Étagère pleine':w.bins.plate?'Commander un renfort · 1 plaque':'Plaque requise · voir la soute',!w.bins.plate||h.patches>=3);
+      add('gravity','Gravité · '+(h.gravity??1).toLocaleString('fr')+' g → '+(h.gravity===.38?'0':h.gravity===0?'1':'0,38')+' g');
       break;
     case 'lock':
       if(!s.mask)add('maskUp','Mettre le masque');
@@ -174,10 +189,12 @@ export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean,d
     case 'caisson':
       if(!h.seal)add('seal',h.patches?'Installer le joint · 1 renfort':'Commander un renfort aux machines',!h.patches);
       else add('repair',damage?h.patches?'Réparer · '+damage:'Renfort requis aux machines':'Aucune avarie réparable',!damage||!h.patches);
+      if(h.seal)add('outside',obstruction(s)??'Sortir sur la coque',!!obstruction(s));
       break;
     case 'quarters':
       if(w.shift==='off')add('order','Prendre le premier quart');
-      add('rest','Reprendre son souffle');break;
+      add('rest','Reprendre son souffle');
+      add('delegate',h.crew?.enabled?'Suspendre l’intendance':'Confier les réserves à l’intendance');break;
     case 'medical':add('treat',whole?'Trousse pleine · aucune plaie':'Recevoir les soins · 1 pansement',whole||!w.bins.aid);break;
     case 'forge':
       if(w.shift==='requested')add('make','Forger la bague · 1 plaque',!w.bins.plate);

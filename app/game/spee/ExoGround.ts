@@ -104,7 +104,7 @@ export class ExoGround{
   private readonly origin=new T.Vector3();
   private readonly galleries=new T.Group();
   private readonly openings:ReturnType<typeof galleryOpenings>;
-  private readonly resident=new Map<ExoGallery,{root:T.Group;sections:number;blocked:boolean;volume?:ExoGallery['volume'];link?:number;wings?:number[];slide?:number}>();
+  private readonly resident=new Map<ExoGallery,{root:T.Group;sections:number;blocked:boolean;volume?:ExoGallery['volume'];link?:number;wings?:number[];ties?:ExoGallery['ties'];slide?:number}>();
   private readonly basis=new T.Matrix3();
   /** Turf colour and amount, wet ground, loose cover (snow, ash, sand) and its colour. */
   readonly soil={turf:{value:new T.Color()},turfAmount:{value:0},wet:{value:0},loose:{value:0},looseTint:{value:new T.Color()},ripples:{value:0},streamDeep:{value:new T.Color()},streamLit:{value:new T.Color()},streamGlow:{value:0}};
@@ -158,14 +158,14 @@ export class ExoGround{
       let saved=this.resident.get(site);
       if(g.project(origin).range>(saved?245:220))continue;
       keep.add(site);
-      if(!saved||saved.sections!==site.sections||saved.blocked!==site.blocked||saved.volume!==site.volume||saved.link!==site.link||saved.wings!==site.wings||saved.slide!==site.slide){
+      if(!saved||saved.sections!==site.sections||saved.blocked!==site.blocked||saved.volume!==site.volume||saved.link!==site.link||saved.wings!==site.wings||saved.ties!==site.ties||saved.slide!==site.slide){
         if(saved){this.galleries.remove(saved.root);releaseGallery(saved.root);}
         // Bake once in the entrance's tangent frame. The vertices remain
         // valid until an extension, collapse or removal of the rubble.
         const root=buildGallery(g.local,localChart(site,chart.terrain).surface,kind);
         root.matrixAutoUpdate=false;
         this.galleries.add(root);
-        saved={root,sections:site.sections,blocked:site.blocked,volume:site.volume,link:site.link,wings:site.wings,slide:site.slide};
+        saved={root,sections:site.sections,blocked:site.blocked,volume:site.volume,link:site.link,wings:site.wings,ties:site.ties,slide:site.slide};
         this.resident.set(site,saved);
       }
       alignFrame(site,chart,saved.root.matrix);

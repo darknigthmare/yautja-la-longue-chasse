@@ -7,7 +7,7 @@ import type {LatLon} from './planetGeodesy.ts';
 export type Deck=Volume['kind']|'scan';
 export type Turn=LatLon & {level?:number};
 export type Footing={altitude:number;deck?:Deck};
-export const deckName={bridge:'Pont',roof:'Toiture',scan:'Relevé PLY'};
+export const deckName={inside:'Intérieur simulé',steps:'Escalier',bridge:'Pont',roof:'Toiture',scan:'Relevé PLY'};
 const body=.42;
 
 function solids(p:LatLon,radius:number,visit:(volume:Volume)=>void){

@@ -80,9 +80,12 @@ export class StarDamageSession {
     this.work = null;
     this.suffer(before, worn(before, partFacing(f, at), n));
   }
-  get clanFault() {
+  get clanPart(){
     const parts=this.register.ships[CLAN_SHIP];
-    const part=parts&&!this.locked&&!this.work?worst(parts):null;
+    return parts&&!this.locked&&!this.work?worst(parts)??undefined:undefined;
+  }
+  get clanFault() {
+    const part=this.clanPart;
     return part?partName(part):undefined;
   }
   /** The workshop outside the inner seal uses its own reinforcement.

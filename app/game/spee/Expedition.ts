@@ -1,4 +1,5 @@
-import {crewCanFly} from './shipLife';
+import {hullAction,type HullAction} from './hullWalk';
+import {crewCanFly,wingGravity} from './shipLife';
 import {leaveHelm,takeHelm} from './simulation';
 import {DeckGuide} from './clanRoute';
 import {deckAction,deckOptions,serviceAt,type DeckAction,type Stop} from './clanWatch';
@@ -568,13 +569,21 @@ export class Expedition {
       !this.framing&&!this.chart&&!this.solarOpen&&!this.book&&!this.directory&&!this.outfitting&&
       !this.rites.open&&!this.siege&&!this.hall&&!this.pit;
   }
+  onHull(action:HullAction){
+    if(!this.onDeck||!this.state.hullWalk)return;
+    const text=hullAction(this.state,action,this.damage.clanPart,()=>this.damage.reinforceClan());
+    if(!text)return;
+    this.deckNotice={until:this.state.time+3,text};
+    this.refresh();void this.save();
+  }
   guideDeck(stop:Stop|null){
     if(!this.onDeck)return;
     this.deckNotice=undefined;
     if(!stop)this.deckGuide.stop();
     else if(!this.deckGuide.start(this.state,stop)){
       const air=this.state.shipLife;
-      const text=this.state.underway&&stop==='gate'?'Hangar isolé pendant la relève. Reprends le pilotage à la passerelle.':
+      const text=wingGravity(this.state)!==undefined&&this.state.player.y>.1?'Regagne le sol avec C pour utiliser le guidage.':
+        this.state.underway&&stop==='gate'?'Hangar isolé pendant la relève. Reprends le pilotage à la passerelle.':
         air?.cycle?'Le sas est en cours de manœuvre.':stop==='caisson'?'Décompresse le sas avant de sortir.':
         air?.pressure===0?'Reviens dans le sas et rétablis la pression.':'Passage bloqué. Rapproche-toi de la coursive.';
       this.deckNotice={until:this.state.time+5,text};
@@ -1264,10 +1273,10 @@ export class Expedition {
     const deck=this.active&&s.phase==='hangar'?this.hunting.gallery(s.player,this.world.sighted):null;
     const hang=!!deck?.near&&deck.carried>0;
     const service=deck?deckOptions(s,this.hunting.hunt.save.takes,this.hunting.fitForDuty,this.damage.clanFault):null;
-    const first=service?.options[0],primary=first&&!first.disabled?first:undefined;
+    const primary=service?.options.find(o=>!o.disabled);
     const canWalkDeck=s.phase==='space'&&crewCanFly(s.space)&&!this.duels.active&&!this.damage.work;
     const aboard=service&&{...service,arms:service.at==='armory'?{...this.arsenal.loadout}:undefined,
-      damage:this.damage.clanFault,goal:this.deckGuide.goal,
+      damage:this.damage.clanFault,part:this.damage.clanPart,goal:this.deckGuide.goal,
       notice:this.deckNotice&&s.time<this.deckNotice.until?this.deckNotice.text:undefined};
     const stellar=s.phase==='space'&&!s.space?.exo&&!s.space?.interior?s.space?.interstellar:null;
     const far=spatial&&s.space&&!this.duels.active?outlook(s.space,missionJD(s))?.far:null;
@@ -1302,6 +1311,7 @@ export class Expedition {
       this.world.prepare(this.state,true);
     }
     this.inputs.setMode(this.paused||this.book||this.directory||this.outfitting||this.chart||this.hall||this.pit||this.rites.open||this.siege&&(!this.siege.begun||this.siege.w.over)?'paused':this.siege?'war':this.framing?'photo':this.globeFlight?this.globeFlight.onFoot?'walk':'flight':this.onGlobe?'orbit':
+      phase==='hangar'&&this.state.hullWalk?'flight':
       phase==='space'&&this.state.space?.exo?.onFoot&&exoWorldOf(this.state.space)?'hunt':
       this.state.space?.interior||this.state.space?.exo?.onFoot||phase==='foot'||phase==='hangar'?'walk':phase==='space'&&this.state.space&&!this.state.space.exo&&!this.state.space.berth&&!this.duels.active?'space':phase==='flight'||phase==='space'||phase==='fall'&&this.state.insertion==='pod'||phase==='landed'&&this.state.space?.free?'flight':'transit');
     const live=!this.paused&&!this.directory&&this.onGlobe&&!this.solarOpen;
@@ -1540,6 +1550,14 @@ export class Expedition {
     }
     if(action==='pause') {if(this.paused)this.resume();else this.pause();return;}
     if(this.paused) return;
+    if(this.state.hullWalk){
+      if(action==='view'){this.state.third=!this.state.third;this.refresh();}
+      else if(action==='interact')this.onHull('use');
+      else if(action==='turn')this.onHull('boots');
+      else if(action==='guide'||action==='back')this.onHull('reel');
+      else if(action==='recall')this.onHull('steady');
+      return;
+    }
     if(isWarCall(action)){this.warCall(action.slice(4) as WarCall);return;}
     if(this.siege||this.hall||this.pit||this.rites.open)return;
     if(isHuntCommand(action)){this.hunter(action);return;}
@@ -1654,7 +1672,7 @@ export class Expedition {
       if(s.underway&&this.onDeck&&takeHelm(s)){
         this.deckGuide.stop();this.deckNotice=undefined;this.last=0;this.refresh();void this.save();return;
       }
-      const f=deckOptions(s,this.hunting.hunt.save.takes,this.hunting.fitForDuty,this.damage.clanFault).options[0];
+      const f=deckOptions(s,this.hunting.hunt.save.takes,this.hunting.fitForDuty,this.damage.clanFault).options.find(o=>!o.disabled);
       if(f&&!f.disabled){this.aboard(f.action,f.id);return;}
     }
     if(s.phase==='hangar'&&action==='interact'&&this.hunting.hang(s.player,missionJD(s))){
@@ -1688,7 +1706,7 @@ export class Expedition {
           this.measureStart=now;this.frames=0;
         }
       }
-      const controls=this.inputs.read(),s=this.state;
+      const controls=this.inputs.read(wingGravity(this.state)!==undefined),s=this.state;
       if(this.siege){
         const {w,view,begun}=this.siege;
         if(!this.paused&&!document.hidden&&this.world.fit(dt)){
@@ -1769,7 +1787,7 @@ export class Expedition {
       }
       if(this.pickup!==undefined&&(s.phase!=='foot'||!rescueBlock(s,this.world.ground))) this.pickup=undefined;
       if(!this.paused&&!document.hidden) {
-        const before=s.phase, frame=this.framing;
+        const before=s.phase, onHull=!!s.hullWalk, frame=this.framing;
         if(frame){
           const look=this.inputs.consumeLook();
           frame.yaw=wrap(frame.yaw+controls.yaw*dt+look.yaw);
@@ -1873,7 +1891,7 @@ export class Expedition {
         if(this.reserveEnd&&!this.paused){this.reserveEnd-=dt;if(this.reserveEnd<=0){this.reserveEnd=0;this.leaveReserve();}}
         const low=s.phase==='space'&&!!s.space?.skiff&&!s.space.body&&!s.space.voyage&&s.space.skiff.altitude<=230000;
         if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();selectScans(null);leaveEarthFlight();}
-        if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
+        if(this.spaceView&&s.phase!=='space'&&!s.hullWalk){this.spaceView.dispose();this.spaceView=undefined;}
         this.world.pieces=this.rites.register.pieces;
         const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),mission:this.missions.scene(s.space),event:this.dated.scene(s.space),wrath:this.wrath.scene(s.space),leap:this.leaps.scene(s.space),tree:this.leaps.tree(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),hounds:this.hounds.scene(s.space),wrist:this.wrist.open,wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)},banned:this.banned.scene(s.space),reserve:this.reserve.scene(s.space),arena:this.arena.scene(s.space)}:undefined;
         const exiled=this.banned.drain(),ring=this.arena.drain(),errands=this.missions.drain();
@@ -1904,11 +1922,11 @@ export class Expedition {
           }
         }
         if(this.solarOpen) this.solar!.render(dt,this.date);
-        else if(this.active&&s.phase==='space'){
+        else if(this.active&&(s.phase==='space'||s.hullWalk)){
           this.spaceView??=new SpaceView(this.world);
           if(low)this.ensurePlanetView();
           const swept=this.sweptAt===undefined?Infinity:s.time-this.sweptAt;
-          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted,this.duels.scene(),swept,s.space?.interstellar&&!s.space.exo?this.finds.scene(s.space.interstellar):undefined,{parts:this.damage.parts,mending:!!this.damage.work},controls);
+          this.spaceView.render(s,dt,low?this.globalView:undefined,hunted,this.duels.scene(),swept,s.space?.interstellar&&!s.space.exo?this.finds.scene(s.space.interstellar):undefined,{parts:this.damage.parts,mending:!!this.damage.work},s.hullWalk?undefined:controls);
           this.finds.eye=this.spaceView.eye;
           if(this.glass&&s.space)this.glass.update(this.duels.active?null:outlook(s.space,missionJD(s),s.space.interstellar?this.finds.sighted(s.space.interstellar):[]),this.spaceView.glass,clamp(1-swept/driveTuning.scan.namesS,0,1),swept<driveTuning.scan.namesS?this.starNames:undefined);
           if(this.audible&&s.space&&!s.space.exo)this.sound.drive(s.space.interstellar?.mode==='boost'||s.space.voyage?.mode==='boost'||!!s.space.pulse);
@@ -1921,8 +1939,9 @@ export class Expedition {
           this.world.render(frame??s,!this.active,frame?0:dt,!frame&&(moving||!!this.deckGuide.goal),frame?undefined:controls,this.arsenal.loadout);
         }
         if(frame)this.expose(frame);
-        if(before!==s.phase) this.refresh();
-        if(before!==s.phase||s.time-this.savedAt>=5) void this.save();
+        const changed=before!==s.phase||onHull!==!!s.hullWalk;
+        if(changed) this.refresh();
+        if(changed||s.time-this.savedAt>=5) void this.save();
         if(now-this.lastHUD>100) {this.publish(this.snapshot());this.lastHUD=now;}
       }
       this.raf=requestAnimationFrame(this.tick);

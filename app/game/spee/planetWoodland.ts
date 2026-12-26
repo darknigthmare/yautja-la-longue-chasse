@@ -402,6 +402,7 @@ export class Woodland {
     }
     for(const mesh of this.meshes.values()){
       mesh.visible=mesh.count>0;
+      if(mesh.visible&&!f.thermal&&mesh.name.endsWith('-loin'))visibility?.surface?.trees.push(mesh);
       if(mesh.visible)for(const attr of [mesh.instanceMatrix,mesh.instanceColor!]){
         attr.clearUpdateRanges();attr.addUpdateRange(0,attr.itemSize*mesh.count);attr.needsUpdate=true;
       }

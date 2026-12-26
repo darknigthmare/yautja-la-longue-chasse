@@ -1,6 +1,7 @@
 // Strictly geometric attributes shared by MVT, local XML and persisted
 // extracts. No free text, URLs, names or arbitrary OSM tags are retained.
 export type BuildingStyle={
+  clipped?:true;
   levels?:number;minHeight?:number;roofHeight?:number;
   roofShape?:'gabled'|'hipped'|'pyramidal'|'flat';
   material?:'brick'|'glass'|'concrete'|'plaster'|'stone'|'wood';
@@ -48,4 +49,20 @@ export function vectorBuilding(tags:Map<string,string|number>){
   const fallback=Number.isInteger(floors)&&floors>=1&&floors<=250?3*floors:9;
   const height=Number.isFinite(h)?Math.min(850,Math.max(2,h)):fallback;
   return {height,...buildingStyle(k=>tags.get(k),height)};
+}
+
+// Preserve only the physical dimensions of the span and driving direction.
+// A posted maxheight is a regulatory limit, not a deck elevation.
+export type StreetStyle={elevation?:number;clearance?:number;oneway?:1|-1};
+export function streetStyle(get:(key:string)=>unknown,bridge:boolean):StreetStyle{
+  const result:StreetStyle={},way=get('oneway');
+  if(way===1||way==='1'||way==='yes'||way==='true')result.oneway=1;
+  else if(way===-1||way==='-1')result.oneway=-1;
+  if(bridge){
+    const elevation=metric(get('ele')??get('elevation'));
+    const clearance=metric(get('bridge:clearance')??get('clearance'));
+    if(elevation>=0&&elevation<=9000)result.elevation=elevation;
+    if(clearance>0&&clearance<=300)result.clearance=clearance;
+  }
+  return result;
 }

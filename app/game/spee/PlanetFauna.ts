@@ -564,6 +564,8 @@ export class PlanetFauna {
       if(!mesh.visible)continue;
       this.root.visible=true;
       if(mesh!==this.shadows)mesh.material=this.thermal?this.heat:mesh===this.flesh||mesh===this.limb?this.daylight:this.fur;
+      if(!stats.near&&!this.thermal&&mesh!==this.shadows&&mesh!==this.prints)
+        visibility?.surface?.creatures.push(mesh);
       mesh.instanceMatrix.clearUpdateRanges();
       mesh.instanceMatrix.addUpdateRange(0,16*mesh.count);
       mesh.instanceMatrix.needsUpdate=true;

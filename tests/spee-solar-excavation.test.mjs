@@ -259,3 +259,59 @@ test('Mars · carrefour à quatre accès et éboulement du raccord dégagé depu
   bad.push({site:site.id,pit:{...galleryWorld(g,15.5,16),level:1}});
   assert.equal(validSolarCuts(bad),false);
 });
+
+test('Mars · boucle de quatre galeries, détour souterrain après effondrement puis réouverture',()=>{
+  const site=worldSite('mars',2,45),m=createTerrain(site),s=astronaut(m,-90);
+  for(const x of [-90,-65]){
+    Object.assign(s,{player:astronaut(m,x).player,pitch:0,yaw:Math.PI});
+    assert.equal(excavateSolar(s,m,'tunnel'),'');
+    const g=s.solarCuts.at(-1).gallery;
+    s.player=under(m,g,17);s.pitch=1;
+    assert.equal(excavateSolar(s,m,'tunnel'),'');
+  }
+  const [g,h]=s.solarCuts.map(c=>c.gallery);
+  for(const axis of [g,h]){
+    s.player=under(m,axis,15.5);s.yaw=Math.PI/2;s.pitch=0;
+    const before=s.solarCuts,charge=s.charge;
+    s.charge=8;
+    assert.match(excavateSolar(s,m,'carve'),/Charge/);
+    assert.equal(s.solarCuts,before);s.charge=charge;
+    assert.equal(excavateSolar(s,m,'carve'),'');
+    assert.ok(excavateSolar(s,m,'carve'));
+    assert.equal(s.charge,charge-9);
+  }
+  assert.match(solarReading(s,m),/4 accès · Boucles 1/);
+  const old=structuredClone(s.solarCuts);
+  s.yaw=Math.PI;s.player=under(m,g,17);
+  assert.equal(excavateSolar(s,m,'collapse'),'');
+  assert.match(solarReading(s,m),/4 accès · Sortie/);
+  assert.ok(!m.excavation.canMove(under(m,g,20),-90,46.25));
+  function line(x,z){
+    const from=s.player,n=Math.ceil(Math.hypot(x-from.x,z-from.z)/.15);
+    for(let i=1;i<=n;i++){
+      const p={x:from.x+(x-from.x)*i/n,z:from.z+(z-from.z)*i/n};
+      assert.ok(m.excavation.canMove(s.player,p.x,p.z),'liaison bloquée en '+JSON.stringify(p));
+      const y=m.floor(p.x,p.z,s.player.y);
+      near(y+DEPTH,m.nativeHeight(p.x,p.z));
+      assert.ok(!m.blocked(p.x,p.z,y));
+      assert.ok(m.ceiling(p.x,p.z,y)-y>2.1);
+      s.player={...p,y};
+    }
+  }
+  line(-90,41.5);line(-77.5,41.5);
+  s.solarCuts=JSON.parse(JSON.stringify(s.solarCuts));assert.ok(validSolarCuts(s.solarCuts));m.setCuts(s.solarCuts);
+  assert.ok(m.excavation.near(s.player,1)&&!m.excavation.near(s.player,1,true));
+  assert.ok(!m.excavation.canMove(s.player,s.player.x,s.player.z+2.2));
+  line(-65,41.5);line(-65,57.5);line(-90,57.5);line(-90,51);
+  assert.equal(excavateSolar(s,m,'dig'),'');
+  assert.deepEqual(s.solarCuts,old);
+  assert.match(solarReading(s,m),/Boucles 1/);
+  for(const change of [g=>delete g.ties,g=>g.ties[0][1]=0,g=>g.ties[0][2]=0,g=>g.ties.push(g.ties[0]),g=>g.wings=[g.ties[0][0]]]){
+    const bad=structuredClone(old);
+    change(bad[0].gallery);
+    assert.equal(validSolarCuts(bad),false);
+  }
+  const pit=structuredClone(old);
+  pit.push({site:site.id,pit:{x:-76,z:41.5,level:1}});
+  assert.equal(validSolarCuts(pit),false);
+});

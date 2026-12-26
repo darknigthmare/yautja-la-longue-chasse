@@ -2,11 +2,11 @@ import * as T from 'three';
 
 // Only the optional indirect pass needs WebGPU. Keep the WebGL build and
 // Node tools independent of the browser's WebGPU type declarations.
-type BufferHandle={destroy():void;mapAsync(mode:number):Promise<void>;getMappedRange():ArrayBuffer;unmap():void};
-type ColorTarget={destroy():void;createView():unknown};
-type Pipeline={getBindGroupLayout(index:number):unknown};
+export type BufferHandle={destroy():void;mapAsync(mode:number):Promise<void>;getMappedRange():ArrayBuffer;unmap():void};
+export type ColorTarget={destroy():void;createView():unknown};
+export type Pipeline={getBindGroupLayout(index:number):unknown};
 type Pass={setPipeline(pipe:Pipeline):void;setBindGroup(index:number,b:unknown):void;end():void};
-type Device={
+export type Device={
   lost:Promise<unknown>;destroy():void;
   addEventListener(event:'uncapturederror',handler:()=>void):void;
   queue:{writeBuffer(buffer:BufferHandle,offset:number,data:Float32Array|Uint32Array):void;
@@ -25,7 +25,7 @@ type Device={
     finish():unknown;
   };
 };
-type GPU={requestAdapter():Promise<{requestDevice():Promise<Device>}|null>};
+export type GPU={requestAdapter():Promise<{requestDevice():Promise<Device>}|null>};
 type Output={color:ColorTarget;bridge:BufferHandle;texture:T.DataTexture;w:number;h:number};
 type Catalog=T.Points<T.BufferGeometry,T.ShaderMaterial>;
 const code=`

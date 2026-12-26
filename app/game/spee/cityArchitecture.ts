@@ -1,5 +1,6 @@
 import {ridge} from './planetRoofs.ts';
 import * as T from 'three';
+import {roomOf,roomFaces,halfDoor,localPoint,lintel} from './planetRooms.ts';
 import type { City, GroundPoint } from './osm';
 
 // Eight columns of 96px bays. Pairs of rows share a style, the last two
@@ -202,6 +203,7 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
   for (const house of buildings) {
     const {id,ring,holes,roof,base,height,material,minHeight=0}=house;
     const pitch=ridge(house);
+    const room=mode==='all'||mode==='shell'?roomOf(house):undefined;
     const eave=roof-(pitch?.rise??0),ground=roof-height+minHeight;
     const walls=eave-ground;
     if(batch>=128){yield;batch=0;}
@@ -249,6 +251,14 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
       }
       if(minHeight){kind=5;color.setHex(tint).multiplyScalar(.56);slab(bottom,true);}
     }
+    if(room&&mode==='all'){
+      roomFaces(room,(a,b,c,d,low,high,tint,light)=>{
+        color.setHex(tint);kind=light?6:5;
+        quad(a,b,c,d,low,high);
+      });
+      // One interior can add more vertices than a dozen simple shells.
+      yield;
+    }
     const levels=house.levels??Math.max(1,Math.round(walls/(tower?3.7:3.18)));
     const floor=walls/levels;
     let u=style%8;
@@ -276,6 +286,21 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
         const j=family.length;
         color.setHex(tint);
         kind=bays&&walls>=2.4?wall:5;
+        if(room&&loop===ring&&room.door===i){
+          const left=localPoint(room,-halfDoor,0),right=localPoint(room,halfDoor,0);
+          const panel=(start:GroundPoint,end:GroundPoint,x:number,z:number,low:number)=>{
+            const k=family.length;
+            vertex(start,low,u+bays*x,levels-(eave-low)/floor);
+            vertex(end,low,u+bays*z,levels-(eave-low)/floor);
+            vertex(end,eave,u+bays*z,levels);vertex(start,eave,u+bays*x,levels);
+            indices.push(k,k+1,k+2,k,k+2,k+3);
+          };
+          const f=.5-halfDoor/len;
+          panel(a,left,0,f,bottom);panel(right,b,1-f,1,bottom);
+          panel(left,right,f,1-f,room.base+lintel);
+          u=(u+bays)%8;
+          continue;
+        }
         if(mode!=='trim') {
           vertex(a,bottom,u,levels-(eave-bottom)/floor); vertex(b,bottom,u+bays,levels-(eave-bottom)/floor);
           vertex(b,eave,u+bays,levels); vertex(a,eave,u,levels);

@@ -284,6 +284,10 @@ export class Hangar {
     scene.add(this.root);
   }
 
+  // SpaceView uses the carrier from outside, even when the camera is
+  // attached to the service platform aft of the hangar cutaway.
+  exterior(){this.carrier?.board(false);}
+
   /** Streaming the full orbital background through the open bay is optional
    * for isolated room previews. The shadow must stay on the flight deck. */
   departure(z:number,opacity:number,outside:boolean,clamps=1) {

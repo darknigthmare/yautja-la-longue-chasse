@@ -104,3 +104,20 @@ test('A damaged level falls back locally, an obsolete read cannot publish, and o
     assert.ok(layer.stats.bytes<=20*1024**2);
   }
 });
+
+test('descent prepares a finer PLY invisibly and promotes it without another read or duplicate contacts',async t=>{
+  const layer=createLayer(t,[file(0),file(1),file(2)]);
+  const descend=h=>({...home,altitude:home.altitude+h,agl:h,speed:0,vertical:-180});
+  await settle(layer,descend(600));
+  assert.equal(layer.stats.resident,2);
+  assert.equal(layer.stats.predicted,1);
+  assert.equal(layer.stats.reused,0);
+  const visible=()=>layer.root.children.filter(mesh=>mesh.visible).map(mesh=>mesh.name);
+  assert.equal(visible().length,1);assert.match(visible()[0],/_1\.ply$/);
+  const count=layer.stats.collisionFaces;
+  layer.update(descend(150),chart);
+  assert.equal(layer.stats.loading,false);
+  assert.equal(layer.stats.reused,1);
+  assert.equal(layer.stats.collisionFaces,count);
+  assert.equal(visible().length,1);assert.match(visible()[0],/_2\.ply$/);
+});

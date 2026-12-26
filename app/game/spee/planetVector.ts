@@ -1,6 +1,6 @@
 import type {Survey} from './planetObstacles.ts';
 
-import {coverKind,vectorBuilding} from './osmStyles.ts';
+import {coverKind,vectorBuilding,streetStyle} from './osmStyles.ts';
 
 // MVT 2.1 / OpenMapTiles. Buildings, roads and vegetation. All coordinates
 // stay in tile space until clipping, so adjacent edges share the same posts.
@@ -234,7 +234,9 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
             outer={id:id+'-'+features++,...style,ring:ring.map(point)};
             // A buffer cut is not a real gable end. Preserve the footprint
             // and height but never build a second ridge along the tile seam.
-            if(style.roofShape&&raw.some(([x,y])=>x<0||y<0||x>1||y>1))delete outer.roofShape;
+            if(raw.some(([x,y])=>x<0||y<0||x>1||y>1)){
+              delete outer.roofShape;outer.clipped=true;
+            }
             survey.buildings.push(outer);
           }
         }
@@ -252,7 +254,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
             const [a,b]=ends.map(point),last=span?.line.at(-1);
             if(span&&last&&last[0]===a[0]&&last[1]===a[1])span.line.push(b);
             else{
-              const road={id:id+'-'+features++,line:[a,b],kind,width,...(bridge?{bridge:true}:{})};
+              const road={id:id+'-'+features++,line:[a,b],kind,width,...streetStyle(k=>props.get(k),bridge),...(bridge?{bridge:true}:{})};
               survey.roads.push(road);
               if(bridge)span=road;
             }

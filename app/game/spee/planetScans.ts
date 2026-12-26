@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {buildScanContacts,publishContacts,clearContacts} from './planetScanContacts.ts';
 import {geoToECEF,wrapLongitude} from './geo.ts';
+import {advanceGeo} from './planetGeodesy.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 
@@ -114,10 +115,13 @@ export async function decodeScan(buffer:ArrayBuffer,stale:()=>boolean=()=>false)
 
 export class SurveyMeshes {
   readonly root=new T.Group();
-  readonly stats={resident:0,bytes:0,drawn:0,loading:false,collisionFaces:0};
+  readonly stats={resident:0,bytes:0,drawn:0,loading:false,collisionFaces:0,predicted:0,reused:0};
   private readonly cache=new Map<File,Ready>();
   private source=selection;
   private queue:Tile[]=[];
+  private ahead?:Tile;
+  private readonly hidden=new Set<File>();
+  private predicted=new T.Vector3(Infinity,0,0);
   private anchor=new T.Vector3(Infinity,0,0);
   private generation=0;
   private retry=false;
@@ -126,13 +130,13 @@ export class SurveyMeshes {
     this.stats.bytes-=bytes;
     this.root.remove(mesh);
     mesh.geometry.dispose();mesh.material.dispose();
-    this.cache.delete(file);
+    this.cache.delete(file);this.hidden.delete(file);
     this.stats.resident=this.cache.size;
   }
   private async prepare(tile:Tile){
     const {patch,file}=tile;
     const generation=this.generation;
-    const stale=()=>selection!==this.source||generation!==this.generation||!this.queue.some(t=>t.file===file);
+    const stale=()=>selection!==this.source||generation!==this.generation||this.ahead?.file!==file&&!this.queue.some(t=>t.file===file);
     this.stats.loading=true;
     try{
       const data=await file.arrayBuffer();
@@ -159,6 +163,9 @@ export class SurveyMeshes {
       this.cache.set(file,{mesh,bytes,basis,contacts});
       this.stats.bytes+=bytes;
       this.stats.resident=this.cache.size;
+      // Predictive reads prepare both a mesh and its collision index. Neither
+      // is eligible for display or contact until this exact LOD is requested.
+      if(this.ahead?.file===file){this.hidden.add(file);this.stats.predicted++;}
       this.root.add(mesh);
     }catch{
       if(!stale()){rejected.add(file);this.retry=true;}
@@ -167,17 +174,33 @@ export class SurveyMeshes {
   update(f:PlanetFrame,chart:Chart){
     this.stats.drawn=0;
     if(this.source!==selection||f.agl>3000){
-      if(this.source!==selection||this.cache.size||this.queue.length)this.dispose();
+      if(this.source!==selection||this.cache.size||this.queue.length||this.ahead)this.dispose();
       this.source=selection;
     }
     if(!selection.total||f.agl>3000)return;
     const pos=geoToECEF(f),eye=new T.Vector3(pos.x,pos.y,pos.z);
-    if(this.retry||this.anchor.distanceToSquared(eye)>16**2){
+    const speed=f.speed||0,vertical=f.vertical||0;
+    const dt=Math.min(2.5,1100/Math.max(1,Math.hypot(speed,vertical)));
+    const lead=Math.hypot(speed,vertical)*dt>40;
+    const future=lead?geoToECEF({...advanceGeo(f,f.course??f.heading??0,speed*dt),altitude:f.altitude+vertical*dt}):pos;
+    const target=new T.Vector3(future.x,future.y,future.z);
+    if(this.retry||this.anchor.distanceToSquared(eye)>16**2||this.predicted.distanceToSquared(target)>64**2||!lead&&this.ahead){
+      this.predicted.copy(target);
+      this.ahead=undefined;
       this.retry=false;
       this.anchor.copy(eye);
       const queue:Tile[]=[];
       for(const patch of selection.patches){
         const distance=patch.point.distanceTo(eye);
+        // One speculative file behind all current requests. Obey the same
+        // eight-file limit, byte budget and single asynchronous decoder.
+        const ahead=target.distanceTo(patch.point);
+        if(lead&&ahead<Math.min(1850,distance-24,this.ahead?.distance??Infinity)){
+          const level=ahead<270?2:ahead<810?1:0;
+          const file=[level,1,0,2].map(n=>patch.files.get(n)).find(file=>file&&!rejected.has(file));
+          const current=distance<270?2:distance<810?1:0;
+          if(file&&(distance>2100||level>current))this.ahead={patch,distance:ahead,file};
+        }
         if(distance>2100)continue;
         const old=this.queue.find(t=>t.patch===patch);
         const level=distance<(old&&old.file===patch.files.get(2)?320:270)?2:
@@ -186,16 +209,21 @@ export class SurveyMeshes {
         if(file)queue.push({patch,distance,file});
       }
       this.queue=queue.sort((a,b)=>a.distance-b.distance).slice(0,5);
+      for(const {file} of this.queue){
+        if(this.hidden.delete(file))this.stats.reused++;
+        if(this.ahead?.file===file)this.ahead=undefined;
+      }
     }
     if(!this.stats.loading){
-      const next=this.queue.find(tile=>!this.cache.has(tile.file));
+      const next=this.queue.find(tile=>!this.cache.has(tile.file))??
+        (this.ahead&&!this.cache.has(this.ahead.file)?this.ahead:undefined);
       if(next)void this.prepare(next);
     }
     const set:Active[]=[];
     this.stats.collisionFaces=0;
     for(const {mesh} of this.cache.values())mesh.visible=false;
     for(const tile of this.queue){
-      const active=this.cache.get(tile.file)??[...tile.patch.files.values()].map(file=>this.cache.get(file)).find(Boolean);
+      const active=this.cache.get(tile.file)??[...tile.patch.files.values()].map(file=>this.hidden.has(file)?undefined:this.cache.get(file)).find(Boolean);
       if(!active)continue;
       const mesh=active.mesh;
       if(active.chart!==chart){
@@ -218,7 +246,7 @@ export class SurveyMeshes {
   dispose(){
     this.generation++;
     publishContacts(this,[]);this.stats.collisionFaces=0;
-    this.queue=[];
+    this.queue=[];this.ahead=undefined;this.hidden.clear();
     this.anchor.set(Infinity,0,0);
     for(const file of this.cache.keys())this.evict(file);
     this.stats.drawn=0;

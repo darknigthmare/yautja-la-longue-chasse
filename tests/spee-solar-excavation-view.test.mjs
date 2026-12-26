@@ -87,6 +87,23 @@ test('Mars and Europa · walk into a real opening, restore a save underground an
       s.pitch=0;
       check(difference(front,draw('joined'))>2400,'missing link through the front arch');
       walk(-1,45);
+      const plain=await store.exportSave(s);
+      // A neighbouring pair of galleries, reached without opening the roof.
+      s.solarCuts=[...s.solarCuts,...s.solarCuts.slice(1).map(({site,gallery:g})=>({site,gallery:{...g,x:g.x-24,link:g.link+2}}))];
+      m.setCuts(s.solarCuts);
+      s.yaw=-Math.PI/2;
+      const seam=draw('cross-before');
+      use('carve');
+      check(difference(seam,draw('cross-after'))>2400,'missing lateral passage');
+      walk(1,171);
+      check(s.player.x<-26&&s.player.x>-30,'could not enter the lateral passage');
+      const cross=await store.previewImport(await store.exportSave(s));
+      m.setCuts();Object.assign(s,cross.state);world.prepare(s);
+      draw('cross-reload');
+      walk(1,172);
+      check(Math.abs(s.player.x+40)<1.2,'could not reach the other network '+JSON.stringify(s.player));
+      draw('cross-arrival');
+      m.setCuts();Object.assign(s,(await store.previewImport(plain)).state);world.prepare(s);
       s.yaw=-Math.PI/2;
       const wall=draw('side-wall');
       use('tunnel');

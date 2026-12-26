@@ -6,17 +6,19 @@ import {build} from 'esbuild';
 const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './clanWatch';
+    export * from './hullWalk';
+    export {newLife} from './shipLife';
     export {DeckGuide} from './clanRoute';
     export {hangarBlocked} from './Hangar';
     export {departSystem} from './navigation';
     export {openHatch} from './clanDeck';
-    export {createSpeeState,step,neutral,leaveHelm,takeHelm,pilotSpace} from './simulation';
+    export {isSpeeState,createSpeeState,step,neutral,leaveHelm,takeHelm,pilotSpace} from './simulation';
     export {migrateSpeeState} from './storage';
     export {openExchange} from './portMarket';
     export {newSpace} from './space';
   `},bundle:true,format:'esm',platform:'node',write:false,
 });
-const {DeckGuide,departSystem,openHatch,leaveHelm,takeHelm,pilotSpace,createSpeeState,step,neutral,deckOptions,evidence,deckAction,stops,
+const {isSpeeState,DeckGuide,hullAction,reach,speedOf,nextRelay,stations,tether,newLife,departSystem,openHatch,leaveHelm,takeHelm,pilotSpace,createSpeeState,step,neutral,deckOptions,evidence,deckAction,stops,
   migrateSpeeState,hangarBlocked,openExchange,newSpace,validWatch,newWatch,riteTime}=
   await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
 
@@ -166,4 +168,105 @@ test('a committed interstellar crossing finishes while walking and stays on its 
   assert.ok(!s.space.interstellar.leg);
   assert.equal(s.space.interstellar.systemId,dest);
   s=load(s);assert.ok(takeHelm(s));assert.equal(load(s).space.interstellar.systemId,dest);
+});
+
+function pressureBay(){
+  const s=createSpeeState();
+  assert.ok(pilotSpace(s,'carrier',{lat:32,lon:12}));s.space.carrier.east=160;
+  assert.ok(leaveHelm(s));walk(s,'lock');
+  s.shipLife={...newLife(),seal:true,patches:1,pressure:0};
+  walk(s,'caisson');return load(s);
+}
+function tick(s,n,c={}){
+  const cmd={...neutral(),...c};
+  for(let i=0;i<n;i++)step(s,cmd);
+}
+test('carrier exterior keeps ship motion and momentum, intercepts the tether and retracts through a save',()=>{
+  let s=pressureBay();
+  const lon=s.space.carrier.lon;
+  s.shipLife.seal=false;assert.ok(!deckAction(s,[],care,'outside'));
+  s.shipLife.seal=true;assert.ok(deckAction(s,[],care,'outside'));
+  assert.ok(!new DeckGuide().start(s,'bridge'));
+  assert.ok(!deckAction(s,[],care,'repair'));
+  assert.ok(!takeHelm(s));
+  assert.ok(hullAction(s,'boots'));
+  tick(s,60,{forward:1,lift:.4});
+  const vy=s.hullWalk.vy;
+  tick(s,30);assert.equal(s.hullWalk.vy,vy);s=load(s);
+  assert.notEqual(s.space.carrier.lon,lon);
+  assert.ok(!s.hullWalk.boots);hullAction(s,'boots');assert.ok(!s.hullWalk.boots);
+  tick(s,360,{forward:1});
+  assert.ok(Math.abs(reach(s.hullWalk)-tether)<1e-6);
+  tick(s,30,{right:1});assert.ok(s.hullWalk.vx>0);
+  assert.ok(reach(s.hullWalk)<=tether+.0001);
+  hullAction(s,'steady');assert.equal(speedOf(s.hullWalk),0);
+  const a=s.hullWalk;
+  for(const field of [{x:50},{y:-1},{vx:9},{boots:true,vy:1},{air:-1},{check:7},{check:null,progress:1},{extra:true}]){
+    assert.throws(()=>load({...s,hullWalk:{...a,...field}}));
+  }
+  assert.throws(()=>load({...s,underway:undefined}));
+  assert.throws(()=>load({...s,mask:false}));
+  hullAction(s,'reel');tick(s,30);s=load(s);
+  assert.ok(s.hullWalk.reel);
+  tick(s,240,{right:1});assert.equal(s.hullWalk,undefined);
+  walk(s,'lock');assert.ok(deckAction(s,[],care,'cycle'));
+  tick(s,241);walk(s,'bridge');assert.ok(takeHelm(s));
+});
+test('three relays require proximity and stability, cancellation, local fault, one expenditure and emergency return',()=>{
+  let s=pressureBay();deckAction(s,[],care,'outside');
+  tick(s,220,{forward:1});tick(s,1);
+  assert.ok(hullAction(s,'use'));tick(s,60);s=load(s);
+  assert.equal(s.hullWalk.check,0);
+  tick(s,10,{forward:1});assert.equal(s.hullWalk.check,null);
+  assert.equal(nextRelay(s),0);
+  for(const [i,station] of stations.entries()){
+    const {x,y,z}=station;
+    Object.assign(s.hullWalk,{x,y,z,boots:!y,vx:0,vy:0,vz:0});
+    assert.ok(hullAction(s,'use'));tick(s,181);
+    assert.ok((s.shipLife.aligned&(1<<i))!==0);
+    s=load(s);
+  }
+  assert.equal(nextRelay(s),-1);
+  let spend=0;
+  const repair=()=>{spend++;return 'Dérive';};
+  hullAction(s,'use','eyes',repair);assert.equal(spend,0);
+  hullAction(s,'use','keel',()=>undefined);assert.equal(s.shipLife.patches,1);
+  hullAction(s,'use','keel',repair);hullAction(s,'use','keel',repair);
+  assert.equal(spend,1);assert.equal(s.shipLife.patches,0);
+  s.hullWalk.air=8.05;tick(s,6);s=load(s);assert.ok(s.hullWalk.reel);
+  tick(s,190);assert.ok(!s.hullWalk);
+  walk(s,'lock');assert.ok(deckAction(s,[],care,'cycle'));tick(s,241);
+  walk(s,'engine');assert.ok(deckAction(s,[],care,'fabricate'));
+  tick(s,601);assert.equal(s.shipLife.patches,1);
+});
+test('quartermaster reserves a plate, pauses on request and refills low stores from actual cargo',()=>{
+  let s=createSpeeState();s.space=newSpace({lat:0,lon:0});openExchange(s.space,0);
+  walk(s,'quarters');
+  assert.ok(deckAction(s,[],care,'delegate'));tick(s,180);s=load(s);
+  assert.ok(s.shipLife.crew.started!==null);
+  assert.ok(deckAction(s,[],care,'delegate'));tick(s,500);
+  assert.equal(s.watch.bins.plate,2);
+  assert.ok(deckAction(s,[],care,'delegate'));tick(s,501);s=load(s);
+  assert.equal(s.watch.bins.plate,1);assert.notEqual(s.shipLife.job,null);
+  tick(s,900);assert.equal(s.shipLife.patches,1);
+  const hold=s.space.charts.exchange.hold;hold.plate=2;
+  s.watch.bins.aid=0;hold.aid=1;
+  tick(s,1600);assert.equal(hold.plate,1);assert.equal(hold.aid,0);
+  assert.equal(s.watch.bins.plate,2);assert.equal(s.watch.bins.aid,1);
+  assert.equal(s.shipLife.crew.deliveries,3);assert.ok(s.shipLife.crew.fatigue>0);
+  assert.throws(()=>load({...s,shipLife:{...s.shipLife,crew:{...s.shipLife.crew,started:s.time+1}}}));
+});
+test('service gravity changes jump and drift, rejects airborne console use and keeps the seal intact',()=>{
+  let s=createSpeeState();walk(s,'engine');
+  assert.ok(deckAction(s,[],care,'gravity'));
+  tick(s,22,{lift:1});assert.ok(s.player.y>.8);s=load(s);
+  assert.ok(!deckAction(s,[],care,'gravity'));
+  tick(s,145);assert.equal(s.player.y,0);
+  assert.ok(deckAction(s,[],care,'gravity'));assert.equal(s.shipLife.gravity,0);
+  tick(s,20,{lift:1});const y=s.player.y;tick(s,25);assert.ok(s.player.y>y);s=load(s);
+  tick(s,120);assert.equal(s.player.y,1.35);
+  tick(s,90,{lift:-1});assert.equal(s.player.y,0);
+  assert.ok(deckAction(s,[],care,'gravity'));assert.equal(s.shipLife.gravity,1);
+  assert.throws(()=>load({...s,shipLife:{...s.shipLife,gravity:-1}}));
+  assert.equal(isSpeeState({...s,player:null}),false);
 });

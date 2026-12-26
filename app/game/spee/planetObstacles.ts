@@ -1,5 +1,6 @@
 import { WGS84, MONACO, OSM_SITES, wrapLongitude } from './geo.ts';
 import { localRegions, osmRegion, polygonHit, type City, type GroundPoint } from './osm.ts';
+import {planInterior,roomOf,roomVolumes} from './planetRooms.ts';
 import {roofSurface} from './planetRoofs.ts';
 import { hasPlanetDEM, planetDemRevision } from './planetDEM.ts';
 import {scansActive,scanTop} from './planetScanContacts.ts';
@@ -12,21 +13,28 @@ type Road=Survey['roads'][number];
 type Bounds={x0:number;x1:number;z0:number;z1:number};
 type Feature=Bounds & {record:Outline; revision?:number; projected?:City['buildings'][number]};
 export type RoadPiece={a:GroundPoint;b:GroundPoint;left:GroundPoint;right:GroundPoint;kind:string;
-  width:number;radius:number;offset:number;length:number;deck?:BridgeDeck};
-type BridgeDeck={length:number;start:number;end:number;rise:number};
+  width:number;radius:number;offset:number;length:number;deck?:BridgeDeck;oneway?:1|-1};
+type BridgeDeck={length:number;start:number;end:number;rise:number;crest?:number;source?:'ele'|'clearance'};
 export const slabThickness=.36,parapetHeight=.92,parapetWidth=.12,pierRadius=.46;
 // Place supports away from both landings and leave the middle span open.
 // The interval is shared by rendering and the collision broad phase.
 export function pierSpacing(deck:BridgeDeck){
   return deck.length/(2*Math.floor(deck.length/54)+1);
 }
-// Bridge tags rarely specify surveyed clearance. Join both mapped ends at
-// the measured banks and cap the estimated rise by the available run.
+// The same grade breaks drive the road mesh, tyres and foot contacts.
+export const approachRun=(deck:BridgeDeck)=>deck.crest===undefined?deck.rise/.28:
+  Math.min(deck.length*.45,Math.max(1,(deck.crest-Math.min(deck.start,deck.end))/.28));
 export function deckHeight(deck:BridgeDeck,distance:number){
   const {start,end,length,rise}=deck;
+  if(deck.crest!==undefined){
+    const run=approachRun(deck);
+    if(distance<run)return start+.075+(deck.crest-start-.075)*distance/run;
+    if(length-distance<run)return end+.075+(deck.crest-end-.075)*(length-distance)/run;
+    return deck.crest;
+  }
   return start+(end-start)*distance/length+.075+Math.min(rise,.28*distance,.28*(length-distance));
 }
-export type Volume={kind:'bridge'|'roof';base:number;top:number;inside:boolean;grade:number;peak?:number};
+export type Volume={kind:'bridge'|'roof'|'inside'|'steps';base:number;top:number;inside:boolean;grade:number;peak?:number};
 const paths=new Set(['footway','pedestrian','steps','path','track','cycleway']);
 export type CityCell=Bounds & {buildings:Feature[];roads:RoadPiece[]};
 const districts=OSM_SITES.map(site=>osmRegion(site)!);
@@ -254,11 +262,11 @@ function prepare(data:Survey,streamed:boolean) {
   function advance(){task.next();}
   const updates=new WeakMap<BridgeDeck,()=>void>();
   let segments=0;
-  function* street({width,kind,line,bridge}:Road) {
+  function* street({width,kind,line,bridge,oneway,elevation,clearance}:Road) {
     if(line.length<2||width<=0)return;
     let a=project(line[0]),offset=0;
     let previous:RoadPiece|undefined;
-    const deck=bridge?{start:0,end:0,length:0,rise:0}:undefined;
+    const deck:BridgeDeck|undefined=bridge?{start:0,end:0,length:0,rise:0}:undefined;
     if(deck){
       let revision=-Infinity;
       const banks=()=>{
@@ -267,6 +275,20 @@ function prepare(data:Survey,streamed:boolean) {
           revision=current;
           const [x,y]=line[0],[u,v]=line.at(-1)!;
           deck.start=surfaceHeight(y,x);deck.end=surfaceHeight(v,u);
+          delete deck.crest;delete deck.source;
+          const high=Math.max(deck.start,deck.end);
+          // Ignore elevations inconsistent with both banks or obviously
+          // authored in a different datum. Clearance references the underside.
+          if(elevation!==undefined&&elevation>high+.075&&elevation-high<=300){
+            deck.crest=elevation;deck.source='ele';
+          }else if(clearance!==undefined&&clearance>0&&clearance<=300){
+            const mid=Math.floor((line.length-1)/2),a=line[mid],b=line[mid+1];
+            const t=line.length%2?0:.5;
+            const h=surfaceHeight(a[1]+(b[1]-a[1])*t,a[0]+(b[0]-a[0])*t);
+            if(h+clearance+slabThickness>high+.075){
+              deck.crest=h+clearance+slabThickness;deck.source='clearance';
+            }
+          }
         }
       };
       updates.set(deck,banks);banks();
@@ -281,7 +303,7 @@ function prepare(data:Survey,streamed:boolean) {
       }
       const r=radius+.7;
       const normal={x:(a.z-b.z)/length,z:(b.x-a.x)/length};
-      const piece:RoadPiece={a,b,width,kind,length,offset,radius,left:normal,right:normal,deck};
+      const piece:RoadPiece={a,b,width,kind,length,offset,radius,left:normal,right:normal,deck,oneway};
       if(previous){
         // Share the miter at a bend. A bounded join keeps hairpins from
         // producing long triangular spikes outside the mapped street.
@@ -305,7 +327,9 @@ function prepare(data:Survey,streamed:boolean) {
       base=Math.min(h,base);top=Math.max(h,top);
     }
     f.revision=revision;
-    return f.projected={...f.record,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
+    const shape={...f.record,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
+    planInterior(shape,ring);
+    return f.projected=shape;
   }
   function roof(x:number,z:number,radius:number,latitude?:number,longitude?:number,ceiling=Infinity):number|null {
     let high:number|null=null;
@@ -344,6 +368,11 @@ function prepare(data:Survey,streamed:boolean) {
         const inside=polygonHit(b,x,z);
         if(!inside&&!polygonHit(b,x,z,radius))continue;
         const surface=roofSurface(b,x,z);
+        const room=roomOf(b);
+        if(room){
+          roomVolumes(room,x,z,radius,inside,surface.height,surface.grade,visit);
+          continue;
+        }
         visit({kind:'roof',base:b.minHeight?b.roof-b.height+b.minHeight:-Infinity,top:surface.height,
           inside,grade:surface.grade});
       }
@@ -370,11 +399,13 @@ function prepare(data:Survey,streamed:boolean) {
           updates.get(deck)!();
           const d=offset+Math.max(0,Math.min(length,u));
           const top=deckHeight(deck,d),slope=(deck.end-deck.start)/deck.length;
-          const grade=Math.abs(slope+(.28*d<deck.rise?.28:.28*(deck.length-d)<deck.rise?-.28:0));
+          const k=approachRun(deck);
+          const grade=deck.crest===undefined?Math.abs(slope+(d<k?.28:deck.length-d<k?-.28:0)):
+            d<k?(deck.crest-deck.start-.075)/k:deck.length-d<k?(deck.crest-deck.end-.075)/k:0;
           // The pilot samples the centre. The hull and the ceiling test use
           // both extrema of the swept interval, including slope changes.
           const left=offset+Math.max(0,u-reach),right=offset+Math.min(length,u+reach);
-          const a0=deckHeight(deck,left),a1=deckHeight(deck,right),k=deck.rise/.28;
+          const a0=deckHeight(deck,left),a1=deckHeight(deck,right);
           let peak=Math.max(a0,a1);
           if(k>left&&k<right)peak=Math.max(peak,deckHeight(deck,k));
           if(deck.length-k>left&&deck.length-k<right)peak=Math.max(peak,deckHeight(deck,deck.length-k));
@@ -408,7 +439,33 @@ function prepare(data:Survey,streamed:boolean) {
     }
     return roof(x,z,.65)!==null;
   }
-  const result={id:data.id,lat,lon,locate,building,cells,roof,paved,volumes,hasBridges,refreshDeck:(deck:BridgeDeck)=>updates.get(deck)!(),installed:localRegions.size,
+  function entrance(x:number,z:number,altitude:number,onLevel:boolean){
+    if(!ready)return;
+    const radius=60;
+    let found:{distance:number;text:string}|undefined;
+    for(let i=Math.floor((x-radius)/side);i<=Math.floor((x+radius)/side);i++){
+      for(let j=Math.floor((z-radius)/side);j<=Math.floor((z+radius)/side);j++){
+        const bin=bins.get(i+j*65536);
+        if(!bin)continue;
+        for(const f of bin.walls){
+          if(x+radius<f.x0||x-radius>f.x1||z+radius<f.z0||z-radius>f.z1)continue;
+          const house=building(f),room=roomOf(house);
+          if(!room)continue;
+          if(onLevel){
+            if(!polygonHit(house,x,z))continue;
+            const floor=1+Math.floor((altitude-room.base+.02)/room.floor);
+            return {distance:0,text:'Intérieur simulé · niveau '+Math.min(room.levels,Math.max(1,floor))+'/'+room.levels};
+          }
+          const dx=room.front.x-x,dz=room.front.z-z,distance=Math.hypot(dx,dz);
+          if(distance>(found?.distance??radius))continue;
+          const bearing=(Math.round(Math.atan2(dx,-dz)*180/Math.PI)+360)%360;
+          found={distance,text:'Entrée simulée · '+Math.round(distance)+' m · cap '+bearing+'°'};
+        }
+      }
+    }
+    return found;
+  }
+  const result={id:data.id,lat,lon,locate,building,entrance,cells,roof,paved,volumes,hasBridges,refreshDeck:(deck:BridgeDeck)=>updates.get(deck)!(),installed:localRegions.size,
     trees:data.trees,treesAt,hasParks:data.parks.length>0,hasOrchards:data.parks.some(p=>p.cover==='orchard'),
     park,greenAt,streamed,contains:(y:number,x:number,margin=0)=>near(data,y,x,margin),
     advance,get ready(){return ready;},
@@ -453,4 +510,16 @@ export function cityPaving(lat:number,lon:number,nearby=citySurveys(lat,lon,24))
     if(d.paved(x,z))return true;
   }
   return false;
+}
+
+export function entranceHint(lat:number,lon:number,altitude:number,deck?:string){
+  const indoors=deck==='inside'||deck==='steps';
+  if(deck&&!indoors)return;
+  let found:{distance:number;text:string}|undefined;
+  for(const d of cityIndexes(lat,lon,60)){
+    const {x,z}=d.locate(lat,lon);
+    const hint=d.entrance(x,z,altitude,indoors);
+    if(hint&&(!found||hint.distance<found.distance))found=hint;
+  }
+  return found?.text;
 }

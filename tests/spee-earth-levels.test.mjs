@@ -7,7 +7,7 @@ import {newFlight,stepFlight,flightInfo,flightAction,flightFrame,isPlanetFlight,
 import {buildScanContacts,publishContacts,scanTop} from '../app/game/spee/planetScanContacts.ts';
 import {surfaceHeight,surfacePoint} from '../app/game/spee/planetSurface.ts';
 import {footing,occupiedAt} from '../app/game/spee/planetWalk.ts';
-import {citySurveys,flightRoof,streamedRegions} from '../app/game/spee/planetObstacles.ts';
+import {citySurveys,flightRoof,streamedRegions,entranceHint} from '../app/game/spee/planetObstacles.ts';
 import {roofSurface} from '../app/game/spee/planetRoofs.ts';
 import {PlanetCity} from '../app/game/spee/PlanetCity.ts';
 const idle={forward:0,right:0,lift:0,pitch:0,yaw:0,sprint:false};
@@ -227,4 +227,99 @@ test('the shipped Singapore crossing remains continuous over the water at pedest
   }
   close(metres,405.662,.01);close(wet,256.38,.1);
   assert.equal(steps,1310);
+});
+
+const rectangle=(left=-8,right=8,front=18,back=38)=>[
+  point(left,front),point(right,front),point(right,back),point(left,back)];
+test('the open door, three storeys and two opposed flights form one retraceable walk',async t=>{
+  storage(t);
+  const {roomOf}=await import('../app/game/spee/planetRooms.ts');
+  const d=install(t,[{id:'arcade',height:9.6,levels:3,ring:rectangle()}]);
+  const b=d.building([...d.cells.values()][0].buildings[0]);
+  const layout=roomOf(b);
+  assert.ok(layout);
+  const s=walker();
+  const hint=s=>entranceHint(s.lat,s.lon,s.altitude,s.deck);
+  assert.match(hint(s),/Entrée simulée.*180°/);
+  walk(s,12);
+  assert.match(hint(s),/niveau 1\/3/);
+  assert.equal(s.deck,'inside');close(s.altitude,layout.base);
+  flightAction(s,'recall');assert.equal(s.recall,undefined);
+  walk(s,6);
+  assert.equal(s.deck,'steps');assert.ok(s.altitude>layout.base+1);
+  assert.equal(isPlanetFlight(s),true);
+  assert.equal(saveFlight(s),true);
+  const back=restoreFlight();
+  assert.equal(back.deck,'steps');close(back.altitude,s.altitude);
+  walk(back,9);assert.equal(back.deck,'inside');close(back.altitude,layout.base+3.2);
+  const shift=(s,metres)=>stepFlight(s,{...idle,right:-1,sprint:true},metres/(7.2*16));
+  const rail=structuredClone(s);
+  shift(rail,3);
+  assert.equal(rail.obstacle,'building');
+  shift(back,2.45);walk(back,16,-1);
+  assert.equal(back.deck,'inside');close(back.altitude,layout.base+6.4);
+  assert.match(hint(back),/niveau 3\/3/);
+  assert.ok(isPlanetFlight(back));
+  walk(back,5,-1);
+  assert.equal(back.obstacle,'building','upper storey does not exit through the entrance below');
+  flightAction(back,'guide');
+  for(let i=0;i<200&&back.auto;i++)stepFlight(back,idle,.05);
+  assert.equal(back.deck,undefined);
+  assert.ok(distance(back)<13);
+  assert.equal(isPlanetFlight(back),true);
+  streamedRegions.delete(d.id);
+  const recovered=restoreFlight();
+  assert.equal(recovered.onFoot,false);assert.equal(recovered.recovery,'building');
+  assert.ok(isPlanetFlight(recovered));
+});
+
+test('the upper deck honours supplied elevation and clearance tags independently of road regulations',async t=>{
+  const {streetStyle}=await import('../app/game/spee/osmStyles.ts');
+  const parse=tags=>streetStyle(k=>tags[k],true);
+  assert.deepEqual(parse({maxheight:3.1,oneway:'-1'}),{oneway:-1});
+  assert.deepEqual(parse({'bridge:clearance':'6.5 m'}),{clearance:6.5});
+  assert.deepEqual(parse({'bridge:clearance':Infinity,ele:99999}),{});
+  const height=surfaceHeight(south(66).lat,south(66).lon)+8;
+  const survey=install(t,[],[
+    {id:'h',width:8,kind:'primary',bridge:true,line:[point(0,16),point(0,116)],elevation:height,oneway:-1},
+    {id:'clear',width:8,kind:'primary',bridge:true,line:[point(30,16),point(30,116)],clearance:6.5}]);
+  const roads=[...survey.cells.values()].flatMap(c=>c.roads);
+  assert.equal(roads[0].oneway,-1);
+  const s=walker();walk(s,57);
+  assert.equal(s.deck,'bridge');close(s.altitude,height);
+  const [lon,lat]=point(30,66);
+  assert.equal(roads[1].deck.source,'clearance');
+  const y=surfaceHeight(lat,lon)+6.5+.36;
+  close(footing({lat,lon},y,0,true).altitude,y);
+});
+
+test('OSM vehicles use resident one-way road segments, hold at the walker, move on and unload',t=>{
+  install(t,[],[
+    {id:'street',line:[point(-162,0),point(0,0),point(162,0)],kind:'primary',width:7,oneway:1},
+    {id:'walking',line:[point(0,-100),point(0,100)],kind:'footway',width:6}
+  ]);
+  const city=new PlanetCity();
+  t.after(()=>city.dispose());
+  const frame={...home,agl:0,time:0,jd:START_JD,thermal:false,speed:0,onFoot:true};
+  for(let i=0;i<900;i++){city.update(frame);if(!city.stats.queued)break;}
+  const traffic=city.stats.traffic,mesh=city.root.getObjectByName('OSM · circulation simulée');
+  assert.equal(traffic.lanes,2);
+  assert.ok(mesh&&mesh.count>0);
+  const x=()=>mesh.instanceMatrix.array[12];
+  const before=x();
+  city.update(frame);
+  assert.equal(x(),before);
+  frame.time+=.1;
+  city.update(frame);
+  assert.ok(x()>before);
+  for(let i=0;i<138;i++){
+    frame.time+=.1;city.update(frame);
+    assert.ok(mesh.count<=36);
+    for(let j=0;j<mesh.count;j++)close(mesh.instanceMatrix.array[16*j+14],0,.02);
+  }
+  assert.ok(traffic.stopped);
+  assert.equal(traffic.turns,0);
+  for(let i=0;i<120;i++){frame.time+=.1;city.update({...frame,agl:7,onFoot:false});}
+  assert.ok(traffic.turns);
+  city.update({...frame,agl:20000});assert.equal(traffic.cars,0);assert.equal(mesh.parent,null);
 });

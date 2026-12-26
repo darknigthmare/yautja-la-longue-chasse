@@ -13,7 +13,7 @@ const turn=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
 // Only run on an explicit request. Trace through the same spaces as walk(),
 // and shorten the path without cutting through pillars, bays or seats.
 export function deckPath(s:SpeeState,stop:Stop):P[]{
-  if(s.phase!=='hangar'||!Object.hasOwn(stops,stop))return [];
+  if(s.phase!=='hangar'||s.hullWalk||s.player.y>.1&&s.player.z>20||!Object.hasOwn(stops,stop))return [];
   const hull=expeditionHull(s),start=s.player,goal=stops[stop];
   const blocked=(x:number,z:number)=>hangarBlocked(x,z,hull,s.shipLife,!!s.underway);
   if(blocked(goal.x,goal.z))return [];

@@ -1,9 +1,9 @@
 // Local-only input. Rebuild every object from public geometry fields so that
 // uploader details, address tags, external markup and arbitrary keys never persist.
-import {buildingStyle,coverKind,type BuildingStyle,type Cover} from './osmStyles.ts';
+import {streetStyle,type StreetStyle,buildingStyle,coverKind,type BuildingStyle,type Cover} from './osmStyles.ts';
 type XY = number[];
 type Shape = { id: string; ring: XY[]; holes?: XY[][] };
-type Road = { id: string; line: XY[]; width: number; kind: string; widthSource?: string; bridge?: boolean };
+type Road = StreetStyle & { id: string; line: XY[]; width: number; kind: string; widthSource?: string; bridge?: boolean };
 type Building = Shape & BuildingStyle & { height: number; heightSource?: string };
 type Row = Record<string, unknown>;
 export type OSMExtract = {
@@ -150,7 +150,7 @@ function normalize(raw: Row): OSMExtract {
     check(typeof v.kind==='string' && /^[a-z][a-z_]{0,31}$/.test(v.kind) &&
       (v.widthSource==='width'||v.widthSource==='estimate'),'Type ou largeur de voie invalide.');
     return {id:key,line:line(v.line,false),kind:v.kind,width:number(v.width,.1,80),widthSource:v.widthSource,
-      ...(v.bridge===true?{bridge:true}:{})};
+      ...streetStyle(k=>v[k],v.bridge===true),...(v.bridge===true?{bridge:true}:{})};
   });
   const parks=read('parks',(v,key)=>{
     const cover=coverKind(v.cover);
@@ -247,7 +247,7 @@ function xml(text: string, filename: string): Row {
     return value;
   }
   function tags(el:Element) {
-    const allowed=/^(?:natural|highway|waterway|landuse|leisure|location|tunnel|area|bridge|building|building:(?:levels|material|colou?r)|roof:(?:shape|height|colou?r)|min_height|height|width|type)$/;
+    const allowed=/^(?:natural|highway|waterway|landuse|leisure|location|tunnel|area|bridge|bridge:clearance|ele|oneway|building|building:(?:levels|material|colou?r)|roof:(?:shape|height|colou?r)|min_height|height|width|type)$/;
     const values:Record<string,string>=Object.create(null);
     for(const tag of el.children){
       const key=tag.getAttribute('k');
@@ -298,7 +298,7 @@ function xml(text: string, filename: string): Row {
       const width=measure(t.width);
       for(const [i,line] of clipped(path,bounds).entries()){
         add('roads',{id:key+'.'+i,line,kind:t.highway,width:width??(Object.hasOwn(widths,t.highway)?widths[t.highway]:5),
-          widthSource:width===undefined?'estimate':'width',bridge:!!t.bridge && t.bridge!=='no'});
+          ...streetStyle(k=>t[k],!!t.bridge&&t.bridge!=='no'),widthSource:width===undefined?'estimate':'width',bridge:!!t.bridge && t.bridge!=='no'});
       }
     }
     if(!(building||water||park) || !path.every(inBounds)) continue;

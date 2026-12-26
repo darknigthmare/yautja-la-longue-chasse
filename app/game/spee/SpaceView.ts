@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {HullWalkView} from './HullWalkView';
 import type { World } from './World';
 import { missionJD, type SpeeState } from './simulation';
 import {starLanding} from './starflight';
@@ -135,6 +136,7 @@ export class SpaceView {
   private readonly key=new T.DirectionalLight(0xffdcc0,2.1);
   private readonly solarKey=new T.DirectionalLight(0xffeddb,0);
   private sky?:VoyageSky;
+  private platform?:HullWalkView;
   private stars?:StarView;
   private interior?:StationInteriorView;
   private exo?:ExoView;
@@ -163,6 +165,7 @@ export class SpaceView {
     const deck=new T.Scene();
     this.room=new Hangar(deck,world.orbit.bayMaps,world.hull);
     this.room.departure(0,0,false,0);
+    this.room.exterior();
     this.carrier.add(...deck.children,this.corridor.root);
     // Keep the hangar rim lights aimed at their deck as it recedes from
     // the floating origin. Three's default target stays at the world origin.
@@ -228,7 +231,7 @@ export class SpaceView {
     const range=this.carrier.position.distanceTo(c.position);
     const {renderer}=this.world;
     const {near,far}=c;
-    c.near=clamp(range/230,.12,500);
+    c.near=this.platform?.root.visible?.04:clamp(range/230,.12,500);
     c.far=range+1000;
     c.updateProjectionMatrix();
     renderer.clearDepth();
@@ -286,6 +289,11 @@ export class SpaceView {
     }else this.carrier.position.set(0,0,0);
     this.world.firstPerson=!s.third;
     this.aimCamera(log,h,s.third,fast,this.carrier.position.length(),pulse,Math.max(jump,warp*.62));
+    if(s.hullWalk){
+      if(!this.platform){this.platform=new HullWalkView();this.carrier.add(this.platform.root);}
+      this.platform.update(s,c,this.attitude);
+      this.cockpit.visible=false;
+    }else if(this.platform)this.platform.root.visible=false;
     // Near the air the skiff shares its camera with the atmospheric view: no tremor there.
     if(pulse&&(v||!shuttle)&&!this.still?.matches){
       // The hull trembles while the drive winds up, then settles.
@@ -306,7 +314,7 @@ export class SpaceView {
         mode??(log.pulse?'boost':log.order),h.heading,info?.progress,h.pitch);
     const power=Math.hypot(jets.cruise,jets.side,jets.thrust);
     if(!shuttle)this.carrier.quaternion.copy(this.attitude);
-    const visible=together&&(s.third||shuttle)&&this.carrier.position.distanceTo(c.position)<150000;
+    const visible=together&&(s.third||shuttle||!!s.hullWalk)&&this.carrier.position.distanceTo(c.position)<150000;
     if(visible)this.room.update(s.time,jd,log.carrier,shuttle,shuttle?0:jets);
     this.solarKey.intensity=0;
     if(globalView&&terrestrial&&shuttle){
@@ -355,6 +363,9 @@ export class SpaceView {
       }else if(terrestrial)orbit.render(dt,h.altitude,h,jd,c);
       else this.world.remoteSky(s,c,dt);
       renderer.autoClear=false;
+      if(s.hullWalk){
+        this.drawCarrier(c);return;
+      }
       this.trails.render(renderer,c,this.attitude,s.time,pulse,Math.max(jump,warp*.7),motion);
       this.pulseWave.render(renderer,c,this.attitude,swept);
       const activeSky=stellar?this.stars:this.sky;
@@ -381,7 +392,7 @@ export class SpaceView {
     this.marker.dispose();this.pulseWave.dispose();
     this.trails.dispose();this.scars.dispose();
     this.corridor.dispose();
-    this.room.dispose();
+    this.platform?.dispose();this.room.dispose();
     this.drive.dispose();
     this.dial.map.dispose();
     this.scene.traverse(node=>{

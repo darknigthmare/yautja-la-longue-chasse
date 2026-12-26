@@ -402,7 +402,7 @@ export function flightInfo(s:PlanetFlight,spec:FlagshipHullSpec=CLASSIC_HULL) {
   const wall=s.refusal==='Façade · remonte la coque';
   const room=s.onFoot&&!s.deck?walkSurface(fieldKit().snapshot(),s)?.room:undefined;
   const ready=s.onFoot?canBoard(s):!s.landing&&!block&&!wall;
-  const prompt=s.onFoot?(s.deck?deckName[s.deck]+' · '+(s.obstacle?feedback:'H · Treuil'):room?bays[room].name+' · U Équipement':ready?'Remonter à bord':feedback):
+  const prompt=s.onFoot?(s.deck?deckName[s.deck]+' · '+(s.obstacle?feedback:s.deck==='inside'||s.deck==='steps'?'R · Refaire le trajet':'H · Treuil'):room?bays[room].name+' · U Équipement':ready?'Remonter à bord':feedback):
     wall?s.refusal!:s.landing?'Atterrissage en cours':block??'Se poser et débarquer';
   const top=s.onFoot?null:roof(s);
   const operation=operationInfo(s,s.operation&&s.operation.phase!=='complete'?null:insertionBlock(s,pad,spec));
@@ -833,7 +833,7 @@ function checkFlight(value:unknown,legacy:boolean,ignoreBuildings:boolean,spec:F
     s.auto&&!s.onFoot&&!s.target) return false;
   const ground=legacy?oldHeight(s):height(s);
   if(s.deck!==undefined){
-    if(legacy||!s.onFoot||!['bridge','roof','scan'].includes(s.deck)||s.altitude>12000||
+    if(legacy||!s.onFoot||!['bridge','roof','scan','inside','steps'].includes(s.deck)||s.altitude>12000||
       !ignoreBuildings&&levelAt(s,s.altitude)!==s.deck)return false;
   }else if(Math.abs(s.altitude-ground-s.agl)>.001)return false;
   if(!s.onFoot) return s.ship===null&&s.agl>=FLOOR&&validOperation(s)&&validRecall(s)&&

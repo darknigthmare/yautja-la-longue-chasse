@@ -17,6 +17,7 @@ export function BiosphereReadout({log}:{log:SpaceLog}){
         <dt>Herbivores</dt><dd>{a.grazers}</dd>
         <dt>Prédateurs</dt><dd>{a.hunters}</dd>
         <dt>Dont juvéniles</dt><dd>{a.juveniles}</dd>
+        {a.generation>0&&<><dt>Génération locale</dt><dd>{a.generation}</dd></>}
         <dt>En fuite</dt><dd>{a.fleeing}</dd>
         <dt>En chasse</dt><dd>{a.tracking}</dd>
       </dl>
@@ -28,6 +29,8 @@ export function BiosphereReadout({log}:{log:SpaceLog}){
         <dt>Forages de surface</dt><dd>{a.drills}</dd>
         {a.pioneers>0&&<><dt>Pâturages pionniers</dt><dd>{a.pioneers}</dd></>}
         {a.regrowing>0&&<><dt>Pâturages en reprise</dt><dd>{a.regrowing}</dd></>}
+        {a.restored>0&&<><dt>Couvert régénéré</dt><dd>{a.restored}</dd></>}
+        {a.evacuations>0&&<><dt>Départs après éboulement</dt><dd>{a.evacuations}</dd></>}
         <dt>Naissances</dt><dd>{a.births}</dd>
         <dt>Prises des prédateurs</dt><dd>{a.kills}</dd>
         <dt>Autres décès</dt><dd>{a.losses}</dd>

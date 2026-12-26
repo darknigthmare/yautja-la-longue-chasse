@@ -78,11 +78,15 @@ test('SPEE · OSM architecture, terrain cover and coloured PLY all contribute pi
           deltas.push(diff);
           layer.root.visible=true;
         }
+        const cars=city.root.getObjectByName('OSM · circulation simulée');
+        const x=cars.instanceMatrix.array[12];
+        city.update({...f,time:3.18});
+        const movement=Math.abs(cars.instanceMatrix.array[12]-x);
         renderer.render(scene,camera);
         const p=chart.foot(0,18);
         const y=.5*(chart.project(-55,18).height+chart.project(55,18).height)+5.275;
         const deck=footing(p,y,.4,true);
-        const out={deltas,deck:deck?.deck,deckError:deck?Math.abs(y-deck.altitude):null,stems:trees.stats.drawn,buildings:city.stats.buildings,faces:scans.stats.collisionFaces,
+        const out={deltas,movement,cars:cars.count,deck:deck?.deck,deckError:deck?Math.abs(y-deck.altitude):null,stems:trees.stats.drawn,buildings:city.stats.buildings,faces:scans.stats.collisionFaces,
           gl:gl.getError(),clearance:flightRoof(lat,lon,.5)-h};
         scans.dispose();city.dispose();trees.dispose();selectScans(null);streamedRegions.clear();
         plane.geometry.dispose();plane.material.dispose();renderer.dispose();
@@ -109,6 +113,7 @@ test('SPEE · OSM architecture, terrain cover and coloured PLY all contribute pi
   assert.deepEqual(errors,[]);
   assert.equal(out.gl,0);
   assert.equal(out.faces,1);
+  assert.ok(out.cars>0&&out.movement>.1,JSON.stringify(out));
   assert.equal(out.deck,'bridge');
   assert.ok(out.deckError<.01);
   assert.equal(out.buildings,3);

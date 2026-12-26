@@ -143,8 +143,16 @@ def read_features(source, rect):
                     width = metres(tags.get('width'))
                     item.update(kind=road, width=width or WIDTHS.get(road, 5),
                                 widthSource='width' if width else 'estimate')
+                    if tags.get('oneway') in ('yes', 'true', '1', '-1'):
+                        item['oneway'] = -1 if tags['oneway'] == '-1' else 1
                     if tags.get('bridge') not in (None, 'no'):
                         item['bridge'] = True
+                        ele = metres(tags.get('ele'))
+                        clearance = metres(tags.get('bridge:clearance'))
+                        if ele is not None and 0 <= ele <= 9000:
+                            item['elevation'] = ele
+                        if clearance and 0 < clearance <= 300:
+                            item['clearance'] = clearance
                     layers['roads'].append(item)
         elif obj.is_area() and (layer := category(tags)):
             key = ('w' if obj.from_way() else 'r') + str(obj.orig_id())

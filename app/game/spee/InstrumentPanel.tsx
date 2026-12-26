@@ -125,6 +125,11 @@ export function Preferences({game,f}:View) {
       {v.stars.stars>0&&<span data-spee-indirect={v.stars.active}>
         Étoiles · {v.stars.active?'WebGPU indirect':'WebGL'} · {v.stars.draws} calculs · {v.stars.reused} réutilisations · {mib(v.stars.bytes)} Mio<br/>
       </span>}
+      {(v.surface.draws>0||v.surface.overBudget>0)&&<span data-spee-surface-gpu={v.surface.active}>
+        Surfaces · {v.surface.active?'WebGPU indirect':'WebGL'} · {v.surface.draws} dessins · {v.surface.reused} images composées<br/>
+        Lots urbains {v.surface.buildings} · Arbres {v.surface.trees} · Segments animaux {v.surface.creatures}<br/>
+        Surfaces · RAM {mib(v.surface.ram)} Mio · VRAM {mib(v.surface.bytes)} / {mib(v.surface.budget)} Mio<br/>
+      </span>}
       Quartiers · {v.city.drawn} / {v.city.resident} · {mib(v.city.bytes)} / {mib(v.city.budget)} Mio<br/>
       Végétation · {v.cover.mode} · {format(v.cover.visible)} / {format(v.cover.tested)} dans le champ<br/>
       Détail · portée à {Math.round(100/v.view.detailScale)} % · {v.view.uploadBudget/1024} Kio de préparation<br/>

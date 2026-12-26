@@ -3,6 +3,7 @@ import * as T from 'three';
 import { type Orbit, earthAsset } from './Orbit.ts';
 import {Visibility} from './Visibility.ts';
 import {VisibilityPass} from './VisibilityPass.ts';
+import {IndirectSurface,surfaceLimit} from './VisibilitySurface.ts';
 import {IndirectStars} from './VisibilityStars.ts';
 import {planetStreets} from './planetStreets.ts';
 import {PlanetCity} from './PlanetCity.ts';
@@ -131,6 +132,8 @@ export class PlanetView {
   private clouds:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private stars=catalog();
   private indirectStars=new IndirectStars();
+  private surface=new IndirectSurface();
+  private surfaceLights={key:this.key,fill:this.fill,ambient:this.ambient};
   private actors:PlanetActors;
   private readonly visibility=new Visibility();
   private readonly pass:VisibilityPass;
@@ -173,7 +176,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds,this.precipitation.mesh);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds,this.precipitation.mesh);
     this.scene.add(this.key,this.ambient,this.fill,this.backdrop,this.actors.root);
     this.scene.fog=this.fog;
     void this.loadCatalog();
@@ -274,7 +277,7 @@ export class PlanetView {
   quality(mode:Quality){this.qualityMode=mode;this.weather.setQuality(mode);}
   get weatherStats(){return this.weather.stats;}
   get visibilityStats(){
-    return {stars:this.indirectStars.stats,woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
+    return {stars:this.indirectStars.stats,surface:this.surface.stats,woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
       terrain:this.ground.stats,fauna:this.fauna.stats,stream:planetStreets.metrics,view:this.visibility.stats};
   }
 
@@ -402,8 +405,14 @@ export class PlanetView {
     this.field.update(frame);
     this.fauna.update(frame,eco,this.visibility);
     this.visibility.finish();
+    this.surface.update(r,c,this.surfaceLights,this.visibility.surface,frame.time,
+      split||frame.thermal?0:surfaceLimit(this.visibility.stats.pressure));
     this.clouds.visible=u.deferred.value=c.position.y>cloudBase-220&&agl<110000;
-    if(!split){r.render(this.scene,c);this.pass.end();return;}
+    if(!split){
+      try{r.render(this.scene,c);this.pass.end();}
+      finally{this.surface.restore();}
+      return;
+    }
     // Fit the near plane to the terrain while high above it. A second depth
     // range keeps the instruments, pilot and ship precise even at 20,000 km.
     const auto=r.autoClear,reset=r.info.autoReset;
@@ -439,7 +448,7 @@ export class PlanetView {
   dispose(){
     if(this.pending.signal.aborted)return;
     this.pending.abort();
-    this.visibility.dispose();
+    this.surface.dispose();this.visibility.dispose();
     this.pass.dispose();
     this.actors.dispose();
     this.city.dispose();

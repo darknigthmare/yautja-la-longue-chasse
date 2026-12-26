@@ -22,7 +22,7 @@ const {outputFiles}=await build({
     export {PerspectiveCamera,Vector3} from 'three';
   `},bundle:true,format:'esm',platform:'node',write:false,
 });
-const {worldSite,exoResidentId,SOIL_LIMIT,ANIMAL_LIMIT,REGION_LIMIT,ARCHIVE_LIMIT,stepBiosphere,disturbBiosphere,validBiosphere,biosphereAudit,
+const {worldSite,exoResidentId,SOIL_LIMIT,HISTORY_LIMIT,HISTORY_BYTES,ANIMAL_LIMIT,REGION_LIMIT,ARCHIVE_LIMIT,stepBiosphere,disturbBiosphere,disturbCollapse,validBiosphere,biosphereAudit,
   localHabitats,biosphereForHud,starSystem,starLanding,starTarget,starCommand,stepStarflight,
   createSpeeStore,createSpeeState,step,MAX_SPEE_BYTES,newSpace,separate,departSystem,validSpace,
   stepExo,exoCommand,makeTerrain,surfaceFrame,mul,rangeTo,travel,regionKey,regionOf,regionSites,nearbyRegions,
@@ -114,6 +114,66 @@ test('actual migrations, births and predation drive the population balance on na
     const change=log.biosphere.regions.flatMap(h=>h.animals).some(a=>a.age<120);
     assert.ok(change);
   }
+});
+test('une onde souterraine fait partir les mêmes animaux à pied, avant et après sauvegarde',()=>{
+  const log=scene();
+  stepBiosphere(log,.125);
+  const h=log.biosphere.regions.find(q=>q.animals.length>10),a=h.animals[0];
+  const p={lat:a.lat,lon:a.lon},id=exoResidentId(h,a.seed);
+  log.exo.underground=true;
+  const total=log.biosphere.regions.reduce((n,q)=>n+q.animals.length,0);
+  const evacuated=disturbCollapse(log,p);
+  assert.ok(evacuated>0);
+  assert.equal(a.activity,'flee');
+  assert.equal(rangeTo(a,p,body().radius).distance,0);
+  assert.ok(rangeTo(a,a.home,body().radius).distance>84);
+  const owner=log.biosphere.regions.find(q=>q.animals.includes(a));
+  assert.equal(exoResidentId(owner,a.seed),id);
+  assert.equal(log.biosphere.regions.reduce((n,q)=>n+q.animals.length,0),total);
+  assert.ok(validBiosphere(json(log.biosphere)));
+  const bad=json(log.biosphere);
+  bad.regions.find(h=>h.shock).shock.until+=1;
+  assert.equal(validBiosphere(bad),false);
+  const resumed=json(log);
+  stepBiosphere(log,4);
+  for(let i=0;i<32;i++)stepBiosphere(resumed,.125);
+  assert.deepEqual(json(log.biosphere),json(resumed.biosphere));
+  assert.ok(rangeTo(p,a,body().radius).distance>14);
+  stepBiosphere(log,17);
+  assert.ok(log.biosphere.regions.every(q=>!q.shock));
+  log.exo.underground=false;
+  assert.equal(biosphereAudit(log).evacuations,evacuated);
+  assert.ok(validBiosphere(log.biosphere));
+});
+test('les jeunes suivent et reçoivent de la nourriture de leur parent après une reprise',()=>{
+  const log=scene();
+  stepBiosphere(log,.125);
+  const h=log.biosphere.regions.find(q=>q.animals.length>10);
+  const [a,b]=h.animals.filter(v=>!v.hunter);
+  for(const candidate of [a,b])Object.assign(candidate,{lat:a.lat,lon:a.lon,plot:a.plot,home:{lat:a.lat,lon:a.lon},age:91,energy:1,rest:0});
+  h.animals=[a,b];h.plots[a.plot].food=1;log.exo.underground=true;
+  stepBiosphere(log,1);
+  const child=h.animals.find(v=>v.kin);
+  assert.ok(child&&child.kin.parent===a.seed&&child.kin.generation===1);
+  const start=json(log),key=regionKey(h);
+  const family=start.biosphere.regions.find(q=>regionKey(q)===key);
+  const pup=family.animals.find(v=>v.kin),parent=family.animals.find(v=>v.seed===pup.kin.parent);
+  const place=travel(parent,0,16,body().radius);
+  Object.assign(pup,{lat:place.lat,lon:place.lon,energy:.54});
+  const gap=()=>rangeTo(pup,parent,body().radius).distance;
+  stepBiosphere(start,4);
+  assert.ok(gap()<10);
+  stepBiosphere(start,4);
+  assert.ok(gap()<6&&pup.energy>.54);
+  assert.ok(validBiosphere(start.biosphere));
+  pup.kin.parent=pup.seed;
+  assert.ok(!validBiosphere(start.biosphere));
+  for(let i=0;i<8&&!log.biosphere.archive?.some(q=>regionKey(q)===key);i++){
+    log.exo.lat=-70+i*5;stepBiosphere(log,.125);
+  }
+  const packed=log.biosphere.archive.find(q=>regionKey(q)===key);
+  assert.ok(packed.animals.some(v=>v.length===15&&v[13]===a.seed));
+  assert.ok(validBiosphere(json(log.biosphere)));
 });
 test('drilling reduces forage, scares residents and heals without filling the crater',()=>{
   const log=scene();
@@ -383,6 +443,43 @@ test('un même individu migre hors de sa région sans créer une seconde cible n
   assert.equal(exoResidentId(back,a.seed),known.get(a.seed).id);
 });
 
+test('une région forée bien au-delà des 128 sols chauds survit à un export et revient une seule fois',async t=>{
+  const log=scene();
+  let probe;
+  for(let i=0;i<248;i++){
+    log.exo.lat=-70+i*.5;
+    stepBiosphere(log,.125);
+    disturbBiosphere(log,log.exo);
+    const key=regionKey(regionOf(mul(surfaceFrame(log.exo).up,body().radius)));
+    const h=log.biosphere.regions.find(q=>q.drills&&regionKey(q)===key);
+    if(!probe&&h)probe={e:json(log.exo),key,drills:h.drills};
+  }
+  assert.ok(probe);
+  const life=json(log.biosphere),match=h=>regionKey(h)===probe.key;
+  assert.ok(validBiosphere(life));
+  assert.ok(!life.soils.some(match));
+  const row=life.history.find(match);
+  assert.ok(row);
+  assert.ok(life.history.length<=HISTORY_LIMIT);
+  assert.ok(Buffer.byteLength(JSON.stringify(life.history))<=HISTORY_BYTES);
+  for(const history of [null,[null],{},[life.soils[0]],[row,row],[{...row,patches:[]}],Array(HISTORY_LIMIT+1).fill(row)]){
+    assert.equal(validBiosphere({...life,history}),false);
+  }
+  const state=createSpeeState();state.phase='space';state.space=ground();
+  state.space.biosphere=life;
+  const store=createSpeeStore('biosphere-19');
+  const text=await store.exportSave(state);
+  t.diagnostic('Historique '+life.history.length+' sols, export '+Buffer.byteLength(text)+' octets');
+  const restored=(await store.previewImport(text)).state.space.biosphere;
+  store.cancelImport();
+  assert.deepEqual(restored.history,life.history);
+  const resumed={...scene(),exo:probe.e,biosphere:restored};
+  stepBiosphere(resumed,.125);
+  assert.equal(restored.regions.find(match)?.drills,probe.drills);
+  assert.ok(!restored.history.some(match));
+  assert.ok(validBiosphere(restored));
+});
+
 test('la biosphère conserve le sol exploité après éviction et un export réel à capacité maximale',async t=>{
   const log=scene();
   let probe;
@@ -507,6 +604,10 @@ test('une région épuisée conserve sa raréfaction, puis récupère au rythme 
   assert.ok(middle.plots[index].scar<early.plots[index].scar);
   assert.equal(middle.plots[index].stress,0);
   assert.equal(late.plots[index].scar,undefined);
+  assert.ok(early.plots[index].cover<middle.plots[index].cover);
+  assert.ok(middle.plots[index].cover<late.plots[index].cover);
+  assert.ok(late.plots[index].cover>.78);
+  assert.equal(validBiosphere({...start,soils:[{...soil,cover:[0,0]}]}),false);
   assert.ok(late.animals.length>early.animals.length);
   assert.ok(late.plots[index].food>early.plots[index].food);
   assert.equal(late.drills,1);

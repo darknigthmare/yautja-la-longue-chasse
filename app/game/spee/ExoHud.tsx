@@ -77,7 +77,7 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
     volume?Math.hypot(tunnel.d,tunnel.t):galleryFront(tunnel.local)-tunnel.d):0;
   const instruction=joined?(slide?'Raccord effondré à '+rubble.toFixed(1)+' m · G à moins de 5 m':
     target?'⌫ pour effondrer le raccord · B vers une paroi pour percer':
-    'B en visant une paroi entre les arceaux ambrés · Flèches cyan vers les issues'):tunnel?.open?'Rampe · Suivez les repères ambrés vers le front de taille':
+    'Vise une paroi entre les arceaux ambrés · B sortie · I vers une galerie parallèle'):tunnel?.open?'Rampe · Suivez les repères ambrés vers le front de taille':
     rock?'Éboulement · G à moins de 4,8 m pour déblayer':
     volume?'I pour percer · Vise vers le haut ou le bas pour changer de niveau · Repères cyan vers la sortie':
     tunnel?blocked?'Éboulement · G à moins de 3 m pour déblayer':
@@ -130,7 +130,7 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
     <div className={base.telemetry}>
       <small>{tunnel?joined?'Sortie la plus proche':blocked?'Éboulement':volume?'Sortie · à vol d’oiseau':'Front de taille':onFoot?expeditionHull(s).label:'Hauteur sol'}</small>
       <strong>{tunnel?remaining.toFixed(1)+' m':distance(ship?.distance??e.altitude)}</strong>
-      {tunnel&&<div className={css.layer}>↓ {(-tunnel.floor).toFixed(1)} m · {joined?networkCount(tunnel.local)+' accès':volume?(volumeGrid(volume).caverns?'Grotte · ':'Forages · ')+volume.strokes.length+'/64':'Tronçon '+tunnel.site.sections+'/'+MAX_SECTIONS}</div>}
+      {tunnel&&<div className={css.layer}>↓ {(-tunnel.floor).toFixed(1)} m · {joined?networkCount(tunnel.local)+' accès'+(tunnel.local.junction?.loops?' · Boucles '+tunnel.local.junction.loops:''):volume?(volumeGrid(volume).caverns?'Grotte · ':'Forages · ')+volume.strokes.length+'/64':'Tronçon '+tunnel.site.sections+'/'+MAX_SECTIONS}</div>}
       {!onFoot&&<small data-air-layer>{airLayer(b,e.altitude)?.name??'Hors de l’air'}</small>}
       <small>Cap {heading(e.heading)} · {e.motion.toFixed(1)} m/s</small>
       <small>{onFoot?'Forages '+(log.exoDigs?.length??0)+' / '+DIG_LIMIT:'Rayon '+distance(b.radius)}</small>
@@ -186,6 +186,7 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
       {tent&&!gesture&&<button data-exo-action="camp" onClick={event=>{tent('camp');event.currentTarget.blur();}}><kbd>K</kbd>{camp!.fold?'Replier le camp':'Dresser le camp'}</button>}
       {onFoot&&!busy&&!saddled&&(tunnel?blocked:!ruins?.here&&!halt)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,slide?rubble>5:remaining>(rock?4.8:GALLERY_REACH))}
       {tunnel?.underground&&!busy&&!saddled&&joined&&action('bore','B',side?'Percer à '+(side>0?'droite':'gauche'):'Viser une paroi',!!side,!side)}
+      {tunnel?.underground&&!busy&&!saddled&&joined&&side&&action('carve','I','Liaison souterraine')}
       {tunnel?.underground&&!busy&&!saddled&&joined&&!slide&&action('collapse','⌫',target?'Éboulement · '+target+'/3':'Viser le raccord',false,!target)}
       {tunnel?.underground&&!busy&&!saddled&&!blocked&&!joined&&action('carve','I',!volume?'Forage libre':slope===0?'Horizontal':slope>0?'Montée':'Descente',
         !!volume,!volume&&remaining>GALLERY_REACH)}

@@ -481,3 +481,76 @@ test('plafond de seize accès avec raccord polaire obstrué, quatre maillages et
   z.wings.push(2);
   assert.equal(validExo(clone(log)),false);
 });
+
+test('Nivalis · double liaison, passage en tangentes obliques et détour après un éboulement',()=>{
+  let log=visit();
+  assert.ok(exoCommand(log,'bore'));walk(log,8);log.exo.pitch=1;
+  assert.ok(exoCommand(log,'bore'));log.exo.pitch=0;
+  const r=surface(log).radius,axis=log.exoGalleries[0];
+  const turn=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  const neighbour=travel(axis,axis.heading+Math.PI/2,24,r);
+  const mid={...axis,lat:neighbour.lat,lon:neighbour.lon,heading:turn(axis.heading+neighbour.turn+.055),link:3};
+  const end=travel(mid,mid.heading,47,r);
+  log.exoGalleries.push(mid,{...mid,lat:end.lat,lon:end.lon,heading:turn(mid.heading+end.turn+Math.PI),link:2});
+  assert.ok(validExo(clone(log)));
+  const place=(d,yaw)=>{
+    const p=travel(axis,axis.heading,d,r);
+    Object.assign(log.exo,{lat:p.lat,lon:p.lon,heading:turn(axis.heading+p.turn+yaw),floor:surface(log).sample(p)-DEPTH,underground:true});
+  };
+  for(const d of [15.5,31.5]){
+    place(d,Math.PI/2);
+    assert.ok(exoCommand(log,'carve'),log.interstellar.warning);
+    const old=clone(log.exoGalleries);
+    assert.ok(!exoCommand(log,'carve'));
+    assert.deepEqual(old,clone(log.exoGalleries));
+    assert.ok(validExo(clone(log)));
+  }
+  assert.equal(passage(log).local.junction.loops,1);
+  const list=log.exoGalleries;
+  for(const change of [q=>delete q.ties,q=>q.ties[0][1]=1,q=>q.ties[0][2]*=-1,q=>q.ties[0].push(0)]){
+    const bad=clone(log);
+    change(bad.exoGalleries[0]);assert.ok(!validExo(bad));
+  }
+  place(17,0);
+  // One marked resident above the arch must survive the edit in place.
+  const animals=log.biosphere.regions.flatMap(q=>q.animals).sort((a,b)=>rangeTo(log.exo,a,r).distance-rangeTo(log.exo,b,r).distance);
+  const witness=animals[0],above={lat:log.exo.lat,lon:log.exo.lon};
+  Object.assign(witness,above);
+  assert.ok(validBiosphere(clone(log.biosphere)));
+  assert.ok(exoCommand(log,'collapse'));
+  assert.ok(validBiosphere(clone(log.biosphere)));
+  assert.ok(log.biosphere.regions.some(q=>q.evacuations>0));
+  assert.equal(witness.activity,'flee');
+  assert.equal(rangeTo(above,witness,r).distance,0);
+  assert.ok(rangeTo(above,witness.home,r).distance>84);
+  assert.ok(validExo(clone(log)));
+  assert.equal(passage(log).local.junction.loops,0);
+  const ground=surface(log);
+  function traverse(i,j){
+    const from=list[i],to=list[j];
+    const p=travel(from,from.heading,15.5,r),q=travel(to,to.heading,15.5,r);
+    const {distance,bearing}=rangeTo(p,q,r);
+    let at=p;
+    for(let k=1;k<=180;k++){
+      const target=travel(p,bearing,distance*k/180,r),step=ground.step(at,target,true);
+      assert.ok(step.allowed&&step.underground,'couloir '+k);
+      assert.ok(Math.abs(step.height-ground.sample(target)+DEPTH)<.001);
+      assert.ok(!ground.openAt(target));
+      if(k===90){
+        Object.assign(log.exo,{lat:target.lat,lon:target.lon,floor:step.height});
+        log=clone(log);assert.ok(validExo(log));
+        assert.ok(!ground.step(target,travel(target,bearing+Math.PI/2,2.3,r),true).allowed);
+      }
+      at=target;
+    }
+  }
+  traverse(0,2);traverse(2,3);traverse(3,1);
+  place(25,Math.PI);
+  assert.ok(exoCommand(log,'dig'));
+  assert.ok(validExo(clone(log)));assert.equal(passage(log).local.junction.loops,1);
+  const origin=surface(log).passages[0].local,root=buildGallery(origin,()=>0);
+  const start=galleryWorld(origin,15.5,0);
+  const ray=new Raycaster(new Vector3(start.x,-DEPTH+1.6,start.z),new Vector3(Math.cos(origin.heading),0,Math.sin(origin.heading)),0,15);
+  assert.equal(ray.intersectObject(root,true).length,0);
+  releaseGallery(root);
+});

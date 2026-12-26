@@ -8,6 +8,10 @@ export const ANIMAL_LIMIT=48;
 const STEP=.125,TAU=2*Math.PI;
 export const ARCHIVE_LIMIT=12;
 export const SOIL_LIMIT=128;
+// Extra history never gets a simulation step. Its byte budget leaves room
+// for the active animals, construction work and other parts of a 512 KiB save.
+export const HISTORY_LIMIT=384;
+export const HISTORY_BYTES=128*1024;
 const DISTANT_TICKS=64;
 export const MATURITY=42;
 export const SENSE_RANGE=147;
@@ -19,52 +23,83 @@ type Grazer=ExoPoint&{home:ExoPoint;heading:number;seed:number;stride:number};
 type Activity='graze'|'flee'|'hunt'|'migrate'|'rest';
 const activities:Activity[]=['graze','flee','hunt','migrate','rest'];
 export type Resident=Grazer&{
-  origin?:RegionIndex;hunter:boolean;energy:number;age:number;rest:number;activity:Activity;plot:number;
+  origin?:RegionIndex;kin?:{parent:number;generation:number};hunter:boolean;energy:number;age:number;rest:number;activity:Activity;plot:number;
 };
-export type Plot=ExoPoint&{food:number;stress:number;litter:number;scar?:number};
+export type Plot=ExoPoint&{food:number;stress:number;litter:number;scar?:number;cover?:number};
 type Away={ticks:number;pending:number;births:number;kills:number;migrations:number;losses:number};
 export type Habitat=RegionIndex&{
   system:string;body:string;ticks:number;plots:(Plot|null)[];animals:Resident[];
   births:number;kills:number;losses:number;migrations:number;drills:number;
+  shock?:(ExoPoint&{until:number});evacuations?:number;
   away?:Away;crossings?:{arrivals:number;departures:number};
 };
 // Cold cells have no render objects. Preserve the seed exactly, quantise
 // coordinates to 1e-8 degrees, angles to 1e-5 radians and timers to 1 ms.
-type PackedAnimal=[number,number,number,number,number,number,number,number,number,number,number,number,number,...([]|[number,number,number])];
+type PackedAnimal=[number,number,number,number,number,number,number,number,number,number,number,number,number,...number[]];
 type Archive=Omit<Habitat,'animals'>&{animals:PackedAnimal[]};
 // After eviction, retain soil and ecological counters. Each patch has
 // three 8-bit channels (food, stress, litter). The optional survey keeps
 // the last simulation tick, both diet counts and sparse recovery tags.
 type Survey=[tick:number,grazers:number,hunters:number,...scars:number[]];
-type Soil=Omit<Habitat,'animals'|'plots'|'away'>&{patches:number[];survey?:Survey};
-export type Biosphere={regions:Habitat[];fraction:number;archive?:Archive[];soils?:Soil[];clock?:number};
+type Soil=Omit<Habitat,'animals'|'plots'|'away'|'shock'>&{patches:number[];cover?:number[];survey?:Survey};
+export type Biosphere={regions:Habitat[];fraction:number;archive?:Archive[];soils?:Soil[];history?:Soil[];clock?:number};
+
+// Immutable records share the same encoding and validation at both tiers.
+// Measure once per record. The weak cache isn't saved and cannot keep an
+// evicted soil alive.
+const historySizes=new WeakMap<Soil,number>();
+const utf8=new TextEncoder();
+function historySize(soil:Soil){
+  let bytes=historySizes.get(soil);
+  if(bytes===undefined){
+    bytes=utf8.encode(JSON.stringify(soil)).length+1;
+    historySizes.set(soil,bytes);
+  }
+  return bytes;
+}
+function displace(rows:Soil[]){
+  // Evict the oldest natural change first, before a player's drill record.
+  let i=rows.length-1;
+  while(i>=0&&rows[i].drills)i--;
+  return rows.splice(i<0?rows.length-1:i,1)[0];
+}
+function recall(rows:Soil[]|undefined,h:Habitat){
+  const i=rows?.findIndex(q=>q.body===h.body&&q.system===h.system&&q.x===h.x&&q.y===h.y&&q.z===h.z)??-1;
+  if(i>=0)return rows!.splice(i,1)[0];
+}
 
 function preserve(life:Biosphere,h:Archive){
-  if(!h.drills&&!h.losses&&!h.kills&&!h.crossings)return;
+  if(!h.drills&&!h.losses&&!h.kills&&!h.crossings&&!h.evacuations&&!h.plots.some(p=>p?.cover!==undefined))return;
   const {system,body,x,y,z,ticks,births,kills,losses,migrations,drills,crossings}=h;
   const byte=(n:number)=>Math.round(n*255);
   const patches=h.plots.map(p=>p?byte(p.food)*65536+byte(p.stress)*256+byte(p.litter):-1);
   const hunters=h.animals.reduce((n,a)=>n+a[11],0);
   const survey:Survey=[Math.max(0,(life.clock??0)-(h.away?.pending??0)),h.animals.length-hunters,hunters];
   h.plots.forEach((p,k)=>{if(p?.scar)survey.push(k*256+Math.max(1,byte(p.scar)));});
+  const cover:number[]=[];
+  h.plots.forEach((p,k)=>{if(p?.cover!==undefined)cover.push(k*256+byte(p.cover));});
   const soils=life.soils??=[];
-  soils.unshift({system,body,x,y,z,ticks,births,kills,losses,migrations,drills,...crossings&&{crossings},patches,survey});
+  soils.unshift({system,body,x,y,z,ticks,births,kills,losses,migrations,drills,...crossings&&{crossings},...h.evacuations&&{evacuations:h.evacuations},...cover.length&&{cover},patches,survey});
   if(soils.length>SOIL_LIMIT){
-    // A natural population change never displaces a player's drill record.
-    let i=soils.length-1;
-    while(i>=0&&soils[i].drills)i--;
-    soils.splice(i<0?soils.length-1:i,1);
+    const history=life.history??=[];
+    history.unshift(displace(soils));
+    let bytes=history.reduce((sum,row)=>sum+historySize(row),1);
+    while(history.length>HISTORY_LIMIT||bytes>HISTORY_BYTES)bytes-=historySize(displace(history));
   }
 }
 function restore(life:Biosphere,h:Habitat,fresh:Habitat[],body:StarNode){
-  const i=life.soils?.findIndex(q=>q.body===h.body&&q.system===h.system&&regionKey(h)===regionKey(q))??-1;
-  if(i>=0){
-    const {patches,survey,...history}=life.soils!.splice(i,1)[0];
+  const record=recall(life.soils,h)??recall(life.history,h);
+  if(record){
+    const {patches,survey,cover,...history}=record;
     Object.assign(h,history);
     h.plots.forEach((p,k)=>{
       const v=patches[k];
       if(p&&v>=0){p.food=(v>>16)/255;p.stress=((v>>8)&255)/255;p.litter=(v&255)/255;}
     });
+    for(const tag of cover??[]){
+      const patch=h.plots[tag>>8];
+      if(patch)patch.cover=(tag&255)/255;
+    }
     if(survey){
       const [stamp,herd,pack,...scars]=survey,passed=(life.clock??stamp)-stamp;
       for(const tag of scars){
@@ -96,7 +131,7 @@ function restore(life:Biosphere,h:Habitat,fresh:Habitat[],body:StarNode){
     if(q.system!==h.system||q.body!==h.body||!q.crossings?.arrivals)continue;
     for(const a of q.animals){
       if(Array.isArray(a)){
-        if(a[13]===h.x&&a[14]===h.y&&a[15]===h.z)away.add(a[0]);
+        if(a.length>=16&&a[13]===h.x&&a[14]===h.y&&a[15]===h.z)away.add(a[0]);
       }else if(a.origin&&regionKey(a.origin)===regionKey(h))away.add(a.seed);
     }
   }
@@ -109,12 +144,14 @@ function pack(h:Habitat):Archive{
     Math.round(a.home.lat*1e8),Math.round(a.home.lon*1e8),Math.trunc(a.heading*1e5),
     Math.trunc(a.stride*1e5),Math.round(a.age*1000),Math.max(1,Math.round(a.energy*1e6)),
     Math.round(a.rest*1000),a.plot,Number(a.hunter),activities.indexOf(a.activity),
-    ...(a.origin?[a.origin.x,a.origin.y,a.origin.z] as const:[] as const)])};
+    ...(a.origin?[a.origin.x,a.origin.y,a.origin.z]:[]),...(a.kin?[a.kin.parent,a.kin.generation]:[])])};
 }
 function unpack(h:Archive):Habitat{
-  return {...h,animals:h.animals.map(([seed,lat,lon,u,v,heading,stride,age,energy,rest,plot,hunter,activity,x,y,z])=>
+  return {...h,animals:h.animals.map(([seed,lat,lon,u,v,heading,stride,age,energy,rest,plot,hunter,activity,...tail])=>
     ({seed,lat:lat/1e8,lon:lon/1e8,home:{lat:u/1e8,lon:v/1e8},heading:heading/1e5,stride:stride/1e5,
-      age:age/1000,energy:energy/1e6,rest:rest/1000,plot,hunter:!!hunter,activity:activities[activity],...x!==undefined&&{origin:{x,y:y!,z:z!}}}))};
+      age:age/1000,energy:energy/1e6,rest:rest/1000,plot,hunter:!!hunter,activity:activities[activity],
+      ...tail.length>=3&&{origin:{x:tail[0],y:tail[1],z:tail[2]}},
+      ...tail.length%3===2&&{kin:{parent:tail.at(-2)!,generation:tail.at(-1)!}}}))};
 }
 
 type Steering={heading:number;rate:number;limit?:number};
@@ -274,7 +311,8 @@ function nearest(h:Habitat,a:Resident,r:number,range:number,mate=false){
   let best=range*range;
   for(const other of h.animals){
     if(other===a||other.energy<=0||(a.hunter===other.hunter)!==mate)continue;
-    if(mate&&(other.age<MATURITY||other.rest>0||other.energy<.69||other.activity==='flee'))continue;
+    if(mate&&(other.age<MATURITY||other.rest>0||other.energy<.69||other.activity==='flee'||
+      other.kin?.parent===a.seed||a.kin?.parent===other.seed||a.kin&&a.kin.parent===other.kin?.parent))continue;
     if(!mate&&!a.hunter&&(other.age<MATURITY||other.energy>=.55))continue;
     const q=geoid(other,r);
     const d=(p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2;
@@ -403,7 +441,7 @@ export function lifeNow(log:SpaceLog){
 function settle(h:Habitat,e:ExoPoint,terrain:ExoTerrain){
   const grazers=h.animals.filter(a=>!a.hunter).length,hunters=h.animals.length-grazers;
   const hunter=grazers>14&&hunters<2;
-  if(!hunter&&grazers>=6||h.animals.length>ANIMAL_LIMIT-3)return;
+  if(!hunter&&grazers>=6||h.animals.length>ANIMAL_LIMIT-(hunter?2:3))return;
   const ways=h.plots.flatMap((p,i)=>p&&p.food>.2&&rangeTo(e,p,terrain.radius).distance>SENSE_RANGE&&!blocked(terrain,p)?[i]:[]);
   if(!ways.length)return;
   const plot=ways[Math.floor(spatialHash(h.ticks,h.births,h.losses,terrain.seed)*ways.length)],home=point(h.plots[plot]!);
@@ -418,6 +456,9 @@ function settle(h:Habitat,e:ExoPoint,terrain:ExoTerrain){
 function breed(h:Habitat,a:Resident,terrain:ExoTerrain){
   if(a.rest>0||a.age<MATURITY||a.energy<.72||h.animals.length>=ANIMAL_LIMIT||
      a.activity==='flee'||a.activity==='migrate'||a.activity==='hunt')return;
+  // Keep the last pair of slots available for predators. Otherwise
+  // a temporarily unopposed herd can permanently lock out immigrants.
+  if(!a.hunter&&h.animals.length>=ANIMAL_LIMIT-2&&h.animals.filter(v=>!v.hunter).length>=ANIMAL_LIMIT-2)return;
   const forage=h.plots[a.plot]!;
   if(forage.food<.29||forage.stress>.45)return;
   const mate=nearest(h,a,terrain.radius,18,true)?.target;
@@ -429,6 +470,7 @@ function breed(h:Habitat,a:Resident,terrain:ExoTerrain){
   a.energy-=.21;mate.energy-=.16;
   a.rest=mate.rest=a.hunter?160:135;
   h.animals.push({...point(child),home:point(a.home),plot:a.plot,seed,hunter:a.hunter,age:0,
+    kin:{parent:a.seed,generation:1+Math.max(a.kin?.generation??0,mate.kin?.generation??0)},
     heading:a.heading,stride:0,energy:.58,rest:MATURITY,activity:'rest'});
   h.births++;
 }
@@ -441,6 +483,18 @@ function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain,around?:Surro
   if(home.distance>260){
     a.activity='migrate';
     return {heading:home.bearing,rate:4,limit:home.distance};
+  }
+  if(h.shock&&rangeTo(a,h.shock,r).distance<85){
+    const escape=rangeTo(h.shock,a.home,r).distance>84?home.bearing:rangeTo(a,h.shock,r).bearing+Math.PI;
+    a.activity='flee';
+    // Look ahead at the edge of ramps. The final movement check still
+    // guards the actual step and lets a resident escape a fresh opening.
+    const ds=Math.min(6,5*STEP*ticks+1);
+    for(const turn of [0,.62,-.62,1.35,-1.35,2.1,-2.1]){
+      const heading=escape+turn;
+      if(!blocked(terrain,travel(a,heading,ds,r)))return {heading,rate:a.age<MATURITY?4:5};
+    }
+    return {heading:escape,rate:4};
   }
   const contact=nearest(h,a,r,a.hunter?67:14);
   if(kin&&a.hunter){const chase=packHunt(h,a,kin,around.dark,contact,r);if(chase)return chase;}
@@ -467,6 +521,19 @@ function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain,around?:Surro
   }
   // One head goes up, the whole family runs the same way.
   if(herd?.alarm&&herd.alarm.until>h.ticks){a.activity='flee';return {heading:herd.alarm.heading,rate:a.age<MATURITY?3.9:5.1};}
+  if(a.kin&&a.age<MATURITY){
+    const parent=h.animals.find(o=>o.seed===a.kin!.parent&&o.hunter===a.hunter&&o.energy>0);
+    if(parent){
+      const to=rangeTo(a,parent,r);
+      if(to.distance>5&&to.distance<170){
+        a.activity='migrate';return {heading:to.bearing,rate:to.distance>12?4.2:2.4,limit:to.distance-3};
+      }
+      if(to.distance<=5&&a.energy<.7&&parent.energy>.6){
+        const share=Math.min(.7-a.energy,parent.energy-.6,.006*STEP*ticks);
+        parent.energy-=share;a.energy+=share;
+      }
+    }
+  }
   const mood=kin&&habit(h,a,kin,around.dark,terrain);
   if(mood)return mood;
   if(home.distance>22){
@@ -487,6 +554,7 @@ function forage(h:Habitat,a:Resident,b:StarNode,terrain:ExoTerrain,around?:Surro
 export type ResidentControl=(habitat:Readonly<Habitat>,animal:Readonly<Resident>)=>boolean;
 function regenerate(h:Habitat,b:StarNode,seconds:number){
   const fertility=growth(b);
+  if(h.shock&&h.ticks>=h.shock.until)delete h.shock;
   for(const p of h.plots){
     if(!p)continue;
     p.stress=Math.max(0,p.stress-seconds/100);
@@ -500,7 +568,13 @@ function regenerate(h:Habitat,b:StarNode,seconds:number){
       p.scar-=seconds*fertility*(.004+.005*p.litter)*(1-p.stress);
       if(p.scar<=0)delete p.scar;
     }
-    const ceiling=fertility*(1-p.stress*.7)*(1-.13*(p.scar??0));
+    // Secondary growth survives the shorter-lived wound. Bare soil
+    // cannot support a full herd. Nutrient-rich mature stands feed it.
+    if(p.cover!==undefined){
+      const gain=fertility*(.0028+.003*p.litter)*(1-p.stress)*(1-.7*(p.scar??0));
+      p.cover=saturate(p.cover+seconds*(gain-.002*p.stress));
+    }
+    const ceiling=fertility*(p.cover===undefined?1:.68+.39*p.cover)*(1-p.stress*.7)*(1-.13*(p.scar??0));
     p.food=saturate(p.food+(ceiling-p.food)*seconds*.02+decay*(1-p.food));
   }
 }
@@ -625,7 +699,8 @@ function exchange(log:SpaceLog,life:Biosphere,source:Habitat|Archive,distant:boo
   }
   if(choice){
     const {a,to,plot}=choice,target=sync(to);
-    if(target.animals.length<ANIMAL_LIMIT&&!target.animals.some(v=>v.seed===a.seed)){
+    if(target.animals.length<ANIMAL_LIMIT&&!target.animals.some(v=>v.seed===a.seed)&&
+      (a.hunter||target.animals.length<ANIMAL_LIMIT-2||target.animals.filter(v=>!v.hunter).length<ANIMAL_LIMIT-2)){
       const {x,y,z}=a.origin??donor;
       if(regionKey(target)===regionKey({x,y,z}))delete a.origin;
       else a.origin={x,y,z};
@@ -700,12 +775,75 @@ export function disturbBiosphere(log:SpaceLog,site:ExoPoint,newOpening=false){
         if(distance<reach){reach=distance;plot=candidate;}
       }
     }
-    if(plot){plot.food*=.68;plot.stress=saturate(plot.stress+.38);plot.scar=saturate((plot.scar??0)+.75);}
+    if(plot){plot.cover=.07;plot.food*=.68;plot.stress=saturate(plot.stress+.38);plot.scar=saturate((plot.scar??0)+.75);}
     h.drills++;
   }
   for(const region of regions)for(const a of region.animals){
     if(rangeTo(site,a,b.radius).distance<52)a.activity='flee';
   }
+}
+
+/** Collapse waves reach the plants and the families above the fault.
+ * Only change destinations here. Walking, encounters and mortality remain
+ * on the same clock, including after a save or a departure from the body. */
+export function disturbCollapse(log:SpaceLog,site:ExoPoint){
+  const current=active(log);
+  if(!current)return;
+  const {e,b,system}=current,r=b.radius;
+  const terrain=makeTerrain(b,log.exoDigs,system,log.exoGalleries);
+  const regions=load(log,e,b,system,terrain);
+  const refugees:{source:Habitat;a:Resident}[]=[];
+  const refuges:{target:Habitat;p:Plot;index:number}[]=[];
+  for(const h of regions){
+    for(const [index,p] of h.plots.entries()){
+      if(!p)continue;
+      const d=rangeTo(site,p,r).distance;
+      if(d<95){
+        p.cover=.025;p.scar=1;p.stress=saturate(p.stress+.58);p.food*=.49;
+      }else if(d<=250&&p.food>.19&&p.stress<.4&&!blocked(terrain,p)&&!terrain.taken?.(p,6)&&
+        (!e.ship||rangeTo(p,e.ship,r).distance>10))refuges.push({target:h,p,index});
+    }
+    for(const a of h.animals)if(rangeTo(site,a,r).distance<82)refugees.push({source:h,a});
+  }
+  for(const {source,a} of refugees){
+    const birth=a.origin??source;
+    let chosen:typeof refuges[number]|undefined,best=-Infinity;
+    for(const q of refuges){
+      const {target,p,index}=q;
+      if(target!==source&&(target.animals.length>=ANIMAL_LIMIT||target.animals.some(v=>v.seed===a.seed)))continue;
+      const distance=rangeTo(a,p,r).distance;
+      if(distance>180||natalDistance(p,birth,r)>390)continue;
+      const gain=quality(target,index,p)-distance*.002-target.animals.length*.004;
+      if(gain>best){best=gain;chosen=q;}
+    }
+    const target=chosen?.target??source;
+    if(chosen){
+      a.home=point(chosen.p);a.plot=chosen.index;
+    }else{
+      // A sliver at the edge of a cell may have no other grazing plot.
+      const outward=rangeTo(site,a,r).bearing;
+      for(const delta of [0,.8,-.8,1.6,-1.6,Math.PI]){
+        const q=travel(site,outward+delta,98,r);
+        if(natalDistance(q,birth,r)>410||natalDistance(q,source,r)>410||blocked(terrain,q)||
+          terrain.taken?.(q,6)||e.ship&&rangeTo(q,e.ship,r).distance<10)continue;
+        a.home=point(q);break;
+      }
+    }
+    if(target!==source){
+      const {x,y,z}=birth;
+      if(regionKey(target)===regionKey(birth))delete a.origin;
+      else a.origin={x,y,z};
+      source.animals.splice(source.animals.indexOf(a),1);
+      target.animals.push(a);
+      (source.crossings??={arrivals:0,departures:0}).departures++;
+      (target.crossings??={arrivals:0,departures:0}).arrivals++;
+    }
+    a.activity='flee';
+    target.shock={...point(site),until:target.ticks+160};
+    source.migrations++;source.evacuations=(source.evacuations??0)+1;
+    societies.delete(source);societies.delete(target);
+  }
+  return refugees.length;
 }
 
 export function biosphereAudit(log:SpaceLog){
@@ -714,9 +852,11 @@ export function biosphereAudit(log:SpaceLog){
   const {e,b}=current,regions=localHabitats(log.biosphere,e,b);
   if(!regions.length)return;
   let forage=0,stress=0,litter=0,patches=0,regrowing=0,pioneers=0,grazers=0,hunters=0,juveniles=0,fleeing=0,tracking=0,moving=0;
+  let evacuations=0,restored=0,generation=0;
   let births=0,kills=0,migrations=0,losses=0,drills=0,arrivals=0,departures=0;
   let awayBirths=0,awayKills=0,awayMigrations=0,awayLosses=0,awayTicks=0;
   for(const region of regions){
+    evacuations+=region.evacuations??0;
     births+=region.births;kills+=region.kills;migrations+=region.migrations;
     losses+=region.losses;drills+=region.drills;
     arrivals+=region.crossings?.arrivals??0;departures+=region.crossings?.departures??0;
@@ -728,19 +868,22 @@ export function biosphereAudit(log:SpaceLog){
     for(const plot of region.plots){
       if(plot){
         patches++;forage+=plot.food;litter+=plot.litter;stress=Math.max(stress,plot.stress);
-        if(plot.scar){if(plot.scar>.44)pioneers++;else regrowing++;}
+        if(plot.cover!==undefined){
+          if(plot.cover<.22)pioneers++;else if(plot.cover<.78)regrowing++;else restored++;
+        }else if(plot.scar){if(plot.scar>.44)pioneers++;else regrowing++;}
       }
     }
     for(const a of region.animals){
       if(rangeTo(e,a,b.radius).distance>SENSE_RANGE)continue;
       if(a.hunter)hunters++;else grazers++;
+      generation=Math.max(generation,a.kin?.generation??0);
       if(a.age<MATURITY)juveniles++;
       if(a.activity==='flee')fleeing++;
       if(a.activity==='hunt')tracking++;
       if(a.activity==='migrate')moving++;
     }
   }
-  return {grazers,hunters,juveniles,fleeing,tracking,moving,births,kills,losses,migrations,drills,arrivals,departures,pioneers,regrowing,
+  return {evacuations,restored,generation,grazers,hunters,juveniles,fleeing,tracking,moving,births,kills,losses,migrations,drills,arrivals,departures,pioneers,regrowing,
     awayBirths,awayKills,awayLosses,awayMigrations,awaySeconds:Math.floor(awayTicks*STEP),
     litter:Math.round(100*litter/Math.max(1,patches)),food:Math.round(100*forage/Math.max(1,patches)),stress:Math.round(100*stress)};
 }
@@ -750,10 +893,13 @@ const inRange=(n:number,min:number,max:number)=>Number.isFinite(n)&&min<=n&&n<=m
 const coord=(p:ExoPoint)=>inRange(p.lat,-90,90)&&inRange(p.lon,-180,180);
 const count=(n:number)=>Number.isSafeInteger(n)&&n>=0&&n<=1e12;
 function validHabitat(h:Habitat){
-  if(!shape(h,13+Number(h?.away!==undefined)+Number(h?.crossings!==undefined))||![h.x,h.y,h.z].every(Number.isSafeInteger)||
+  if(!shape(h,13+Number(h?.evacuations!==undefined)+Number(h?.shock!==undefined)+Number(h?.away!==undefined)+Number(h?.crossings!==undefined))||![h.x,h.y,h.z].every(Number.isSafeInteger)||
     typeof h.system!=='string'||typeof h.body!=='string'||
     ![h.ticks,h.births,h.kills,h.migrations,h.losses,h.drills].every(count)||
     !Array.isArray(h.plots)||h.plots.length!==27||!Array.isArray(h.animals)||h.animals.length>ANIMAL_LIMIT)return false;
+  if(h.evacuations!==undefined&&(!count(h.evacuations)||h.evacuations>h.migrations))return false;
+  if(h.shock!==undefined&&(!shape(h.shock,3)||!coord(h.shock)||!count(h.shock.until)||
+    h.shock.until<=h.ticks||h.shock.until>h.ticks+160))return false;
   if(h.crossings!==undefined){
     const q=h.crossings;
     if(!shape(q,2)||!count(q.arrivals)||!count(q.departures)||q.departures>h.migrations)return false;
@@ -775,19 +921,21 @@ function validHabitat(h:Habitat){
   }
   for(const [i,p] of h.plots.entries()){
     if(p===null)continue;
-    if(!shape(p,5+Number(p?.scar!==undefined))||p.scar!==undefined&&(!inRange(p.scar,0,1)||!p.scar)||!coord(p)||!inRange(p.food,0,1)||!inRange(p.stress,0,1)||!inRange(p.litter,0,1))return false;
+    if(!shape(p,5+Number(p?.cover!==undefined)+Number(p?.scar!==undefined))||p.cover!==undefined&&!inRange(p.cover,0,1)||p.scar!==undefined&&(!inRange(p.scar,0,1)||!p.scar)||!coord(p)||!inRange(p.food,0,1)||!inRange(p.stress,0,1)||!inRange(p.litter,0,1))return false;
     const pos=geoid(p,r);
     if(regionKey(regionOf(pos))!==key||plotIndex(pos)!==i)return false;
   }
   const seeds=new Set<number>();
   let immigrants=0;
   for(const a of h.animals){
-    if(!shape(a,12+Number(a?.origin!==undefined))||!coord(a)||!shape(a.home,2)||!coord(a.home)||!local(a.home)||!local(a)||
+    if(!shape(a,12+Number(a?.kin!==undefined)+Number(a?.origin!==undefined))||!coord(a)||!shape(a.home,2)||!coord(a.home)||!local(a.home)||!local(a)||
       !inRange(a.seed,0,1)||a.seed===1||seeds.has(a.seed)||!inRange(a.heading,-Math.PI,Math.PI)||
       !inRange(a.stride,0,TAU)||!inRange(a.age,0,880)||!inRange(a.energy,0,1)||!a.energy||
       !inRange(a.rest,0,160)||typeof a.hunter!=='boolean'||!Number.isInteger(a.plot)||!h.plots[a.plot]||
       !activities.includes(a.activity)||
       a.hunter&&a.activity==='graze'||!a.hunter&&a.activity==='hunt')return false;
+    if(a.kin!==undefined&&(!shape(a.kin,2)||!count(a.kin.generation)||!a.kin.generation||
+       !inRange(a.kin.parent,0,1)||a.kin.parent===1||a.kin.parent===a.seed))return false;
     if(a.origin!==undefined){
       const o=a.origin;
       if(!shape(o,3)||![o.x,o.y,o.z].every(Number.isSafeInteger)||regionKey(o)===key||
@@ -801,10 +949,11 @@ function validHabitat(h:Habitat){
 }
 export function validBiosphere(value:unknown):value is Biosphere{
   const life=value as Biosphere;
-  if(!shape(value,2+Number(life?.archive!==undefined)+Number(life?.soils!==undefined)+Number(life?.clock!==undefined))||
+  if(!shape(value,2+Number(life?.archive!==undefined)+Number(life?.soils!==undefined)+Number(life?.history!==undefined)+Number(life?.clock!==undefined))||
      life.clock!==undefined&&!count(life.clock)||!inRange(life.fraction,0,STEP)||life.fraction===STEP||
      life.archive!==undefined&&(!Array.isArray(life.archive)||life.archive.length>ARCHIVE_LIMIT)||
      life.soils!==undefined&&(!Array.isArray(life.soils)||life.soils.length>SOIL_LIMIT)||
+     life.history!==undefined&&(!Array.isArray(life.history)||life.history.length>HISTORY_LIMIT)||
      !Array.isArray(life.regions)||life.regions.length>REGION_LIMIT)return false;
   const seen=new Set<string>(),residents=new Set<string>();
   function accept(h:Habitat){
@@ -823,17 +972,27 @@ export function validBiosphere(value:unknown):value is Biosphere{
   for(const h of life.archive??[]){
     if(!Array.isArray(h?.animals)||h.animals.length>ANIMAL_LIMIT)return false;
     for(const a of h.animals){
-      if(!Array.isArray(a)||a.length!==13&&a.length!==16||!a.every((v,i)=>i?Number.isSafeInteger(v):Number.isFinite(v))||
+      if(!Array.isArray(a)||![13,15,16,18].includes(a.length)||
+        !a.every((v,i)=>i===0||(a.length===15||a.length===18)&&i===a.length-2?Number.isFinite(v):Number.isSafeInteger(v))||
         (a[11]!==0&&a[11]!==1))return false;
     }
     if(!accept(unpack(h)))return false;
   }
-  for(const soil of life.soils??[]){
-    if(!shape(soil,12+Number(soil?.crossings!==undefined)+Number(soil?.survey!==undefined))||
-      !soil.drills&&(!soil.survey||!soil.losses&&!soil.kills&&!soil.crossings)||
+  for(const soil of [...life.soils??[],...life.history??[]]){
+    if(!shape(soil,12+Number(soil?.cover!==undefined)+Number(soil?.evacuations!==undefined)+Number(soil?.crossings!==undefined)+Number(soil?.survey!==undefined))||
+      !soil.drills&&!soil.cover&&!soil.evacuations&&(!soil.survey||!soil.losses&&!soil.kills&&!soil.crossings)||
       !Array.isArray(soil.patches)||soil.patches.length!==27||
       !soil.patches.every(n=>Number.isSafeInteger(n)&&n>=-1&&n<=0xffffff))return false;
-    const {patches,survey,...h}=soil;
+    const {patches,survey,cover,...h}=soil;
+    if(cover!==undefined){
+      if(!Array.isArray(cover)||!cover.length||cover.length>27)return false;
+      let prior=-1;
+      for(const tag of cover){
+        const index=Math.floor(tag/256);
+        if(!count(tag)||index<=prior||index>=27||patches[index]<0)return false;
+        prior=index;
+      }
+    }
     if(survey!==undefined){
       if(!Array.isArray(survey)||survey.length<3||survey.length>30||!survey.every(count)||
         life.clock===undefined||survey[0]>life.clock||survey[1]+survey[2]>ANIMAL_LIMIT)return false;
@@ -846,5 +1005,5 @@ export function validBiosphere(value:unknown):value is Biosphere{
     }
     if(!accept({...h,plots:patches.map(()=>null),animals:[]}))return false;
   }
-  return true;
+  return !life.history||utf8.encode(JSON.stringify(life.history)).length<=HISTORY_BYTES;
 }

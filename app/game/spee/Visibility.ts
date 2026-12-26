@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type {SurfaceSet} from './VisibilitySurface.ts';
 import type {Quality} from './fieldCamera.ts';
 
 type LevelKey=string|number|object;
@@ -43,6 +44,7 @@ export class Visibility {
     s.detailScale+=T.MathUtils.clamp(target-s.detailScale,-step,step);
     s.uploadBudget=512*1024>>s.pressure;
   }
+  readonly surface:SurfaceSet={buildings:[],trees:[],creatures:[]};
   readonly preload=new T.Group();
   private readonly hidden=new T.MeshBasicMaterial({visible:false});
   private readonly buffers=new WeakMap<T.BufferGeometry,{version:number;bytes:number;staged:boolean}>();
@@ -56,6 +58,7 @@ export class Visibility {
   camera!:T.PerspectiveCamera;
 
   begin(camera:T.PerspectiveCamera,pass?:Occlusion){
+    this.surface.buildings.length=this.surface.trees.length=this.surface.creatures.length=0;
     this.preload.clear();
     this.stats.staged=this.stats.stagedBytes=this.stats.uploaded=0;
     this.camera=camera;
@@ -99,6 +102,7 @@ export class Visibility {
   }
 
   dispose(){
+    this.surface.buildings.length=this.surface.trees.length=this.surface.creatures.length=0;
     this.preload.clear();
     this.hidden.dispose();
     this.levels.clear();

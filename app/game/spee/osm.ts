@@ -1,5 +1,5 @@
 import { geoToECEF, geoToENU, localFrame, MONACO, type Site } from './geo.ts';
-import type { BuildingStyle,Cover } from './osmStyles.ts';
+import type { BuildingStyle,Cover,StreetStyle } from './osmStyles.ts';
 import type { OSMExtract } from './osmImport.ts';
 import source from './data/osm.json' with { type: 'json' };
 import cap from './data/osm-cap-d-ail.json' with { type: 'json' };
@@ -21,7 +21,7 @@ type Extract = {
   buildings: (Outline & BuildingStyle & { height: number })[];
   parks: (Outline & {cover?:Cover})[];
   water: Outline[];
-  roads: { id: string | number; line: Coordinates[]; width: number; kind: string; bridge?: boolean }[];
+  roads: (StreetStyle & { id: string | number; line: Coordinates[]; width: number; kind: string; bridge?: boolean })[];
   trees: Coordinates[];
 };
 // Imported maps are selected by content ID only. Installing a different

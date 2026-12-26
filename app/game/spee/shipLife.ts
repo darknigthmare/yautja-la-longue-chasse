@@ -7,6 +7,8 @@ export type ShipLife=Hatch&{
   // Pressure is relative to that of the deck. A job consumes its plate at
   // dispatch. Only completion increments the shelf, once per assignment.
   job:number|null; patches:number; seal:boolean; repairs:number;
+  aligned?:number;gravity?:1|0.38|0;
+  crew?:{enabled:boolean;started:number|null;deliveries:number;fatigue:number};
 };
 export function newLife():ShipLife{
   return {pressure:1,cycle:null,job:null,patches:0,seal:false,repairs:0};
@@ -17,13 +19,61 @@ export function inChamber(s:SpeeState){
   return x>plant.divider+body+plant.seal&&x<plant.outer-body-plant.seal&&
     z>=service.front+body&&z<=service.back-body;
 }
+export function wingGravity(s:SpeeState){
+  const {x,z}=s.player,{service}=clanDeck;
+  return s.phase==='hangar'&&!s.hullWalk&&Math.abs(x)>service.entrance&&
+    z>service.front&&z<service.back&&clanRoom(x,z)!=='lock'&&clanRoom(x,z)!=='caisson'?
+    s.shipLife?.gravity:undefined;
+}
+export function deckHeightValid(s:SpeeState,floor:number){
+  const y=s.player.y;
+  if(wingGravity(s)===undefined)return Math.abs(floor-y)<=.01;
+  return y>=0&&y<=1.35&&Math.abs(s.vertical)<=5.1;
+}
+export const jobDuration=(h:ShipLife)=>h.aligned===7?10:fabricationSeconds;
+export const deliverySeconds=8;
+export function dutyText(h:ShipLife,t:number){
+  const c=h.crew;
+  if(!c?.enabled)return 'Intendance manuelle';
+  if(c.started!==null)return 'Transfert en cours · '+Math.ceil(deliverySeconds-(t-c.started))+' s';
+  if(c.fatigue>0)return 'Repos · '+Math.ceil(c.fatigue)+' s';
+  return 'Intendance en veille';
+}
+function tickDuty(s:SpeeState,h:ShipLife,dt:number){
+  const c=h.crew,w=s.watch;
+  if(!c||!w)return;
+  c.fatigue=Math.max(0,c.fatigue-dt);
+  if(!c.enabled||c.fatigue>0)return;
+  const cargo=s.space?.charts?.exchange?.hold;
+  // A transfer is committed only on delivery. The pilot can still use
+  // the inventory while the quartermaster is walking.
+  const item=cargo&&(['plate','aid','cell'] as const).find(k=>cargo[k]>0&&w.bins[k]<(k==='plate'?2:1));
+  const manufacture=h.patches===0&&h.job===null&&w.bins.plate>1;
+  if(c.started===null){
+    if(item||manufacture)c.started=s.time;
+    return;
+  }
+  if(s.time-c.started<deliverySeconds)return;
+  c.started=null;
+  if(item&&cargo){cargo[item]--;w.bins[item]++;}
+  else if(manufacture){w.bins.plate--;h.job=s.time;}
+  else return;
+  c.deliveries++;
+  c.fatigue=c.deliveries%3===0?36:4;
+}
 export function validLife(s:SpeeState){
   const h=s.shipLife;
-  if(!h||typeof h!=='object'||Array.isArray(h)||Object.keys(h).length!==6||
+  if(!h||typeof h!=='object'||Array.isArray(h)||Object.keys(h).some(k=>!['pressure','cycle','job','patches','seal','repairs','aligned','gravity','crew'].includes(k))||
+    h.gravity!==undefined&&![0,.38,1].includes(h.gravity)||
+    h.aligned!==undefined&&(!Number.isInteger(h.aligned)||h.aligned<0||h.aligned>7||!h.seal)||
+    h.crew!==undefined&&(!s.watch||!h.crew||typeof h.crew!=='object'||Array.isArray(h.crew)||Object.keys(h.crew).length!==4||
+      typeof h.crew.enabled!=='boolean'||!Number.isFinite(h.crew.fatigue)||h.crew.fatigue<0||h.crew.fatigue>36||
+      !Number.isSafeInteger(h.crew.deliveries)||h.crew.deliveries<0||
+      h.crew.started!==null&&(!h.crew.enabled||h.crew.fatigue!==0||!Number.isFinite(h.crew.started)||h.crew.started<0||h.crew.started>s.time||s.time-h.crew.started>=deliverySeconds))||
     !Number.isFinite(h.pressure)||h.pressure<0||h.pressure>1||
     !(h.cycle===null||h.cycle==='vent'||h.cycle==='fill')||
     !Number.isInteger(h.patches)||h.patches<0||h.patches>3||
-    h.job!==null&&(!Number.isFinite(h.job)||h.job<0||h.job>s.time||s.time-h.job>=fabricationSeconds||h.patches>=3)||
+    h.job!==null&&(!Number.isFinite(h.job)||h.job<0||h.job>s.time||s.time-h.job>=jobDuration(h)||h.patches>=3)||
     typeof h.seal!=='boolean'||!Number.isSafeInteger(h.repairs)||h.repairs<0)return false;
   const {x,z}=s.player,room=clanRoom(x,z);
   if(h.cycle)return s.phase==='hangar'&&inChamber(s)&&s.mask&&
@@ -34,7 +84,8 @@ export function validLife(s:SpeeState){
 export function tickLife(s:SpeeState,dt:number){
   const h=s.shipLife;
   if(!h)return;
-  if(h.job!==null&&s.time-h.job>=fabricationSeconds){
+  tickDuty(s,h,dt);
+  if(h.job!==null&&s.time-h.job>=jobDuration(h)){
     h.job=null;h.patches++;
   }
   if(h.cycle){

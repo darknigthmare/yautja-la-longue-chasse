@@ -1,10 +1,11 @@
 import * as T from 'three';
 import {facadeSteps,geometrySteps} from './cityArchitecture.ts';
-import {cityIndexes,deckHeight,slabThickness,pierSpacing,pierRadius,parapetHeight,parapetWidth,type CityCell,type CitySurvey} from './planetObstacles.ts';
+import {cityIndexes,deckHeight,approachRun,slabThickness,pierSpacing,pierRadius,parapetHeight,parapetWidth,type CityCell,type CitySurvey} from './planetObstacles.ts';
 import type {Visibility} from './Visibility.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import {planetDemRevision} from './planetDEM.ts';
+import {StreetTraffic} from './planetTraffic.ts';
 import {localSun} from './physics.ts';
 
 type Resident={probe:object;bounds:T.Box3;world:T.Box3;revision:number;group:T.Group;lod:number;bytes:number;buildings:number;pieces:number};
@@ -67,7 +68,7 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
       // mesh agree even when the centreline has no node at the crest.
       const along=Math.ceil(length/(lod===2?5:12));
       const samples=Array.from({length:along+1},(_,i)=>length*i/along);
-      for(const k of [deck.rise/.28,deck.length-deck.rise/.28]){
+      for(const k of [approachRun(deck),deck.length-approachRun(deck)]){
         if(k>offset&&k<offset+length)samples.push(k-offset);
       }
       const guarded=radius>=.9,stride=guarded?20:8;
@@ -188,7 +189,8 @@ function release(cell:Resident) {
 
 export class PlanetCity {
   readonly root=new T.Group();
-  readonly stats={previews:0,resident:0,drawn:0,preloaded:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
+  private readonly traffic=new StreetTraffic();
+  readonly stats={traffic:this.traffic.stats,previews:0,resident:0,drawn:0,preloaded:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
     steps:0,maxSteps,indexing:0,painting:false,frameBudget};
   private readonly districts=new Map<CitySurvey,District>();
   private readonly costs=new WeakMap<CityCell,number[]>();
@@ -291,6 +293,7 @@ export class PlanetCity {
     this.root.visible=!!visible.length;
     this.stats.queued=0;
     if(!visible.length){
+      this.traffic.clear();
       this.pending=undefined;
       this.painting=undefined;
       return;
@@ -413,9 +416,26 @@ export class PlanetCity {
         (!visibility||visibility.staticBox(resident.probe,world.copy(bounds).applyMatrix4(area.group.matrix)));
       if(group.visible)this.stats.drawn++;
       if(visibility)for(const child of group.children){
-        if(child instanceof T.Mesh)visibility.buffer(child.geometry,group.visible);
+        if(child instanceof T.Mesh){
+          visibility.buffer(child.geometry,group.visible);
+          if(group.visible&&resident.lod===0&&child.material===this.distant&&!thermal)
+            visibility.surface?.buildings.push(child);
+        }
       }
     }
+    // Drive only along actual resident streets, independent of camera yaw.
+    const roads:CityCell[]=[];
+    let active:Request|undefined;
+    if(agl<360&&Number.isFinite(frame.time))for(const item of queue){
+      if(item.distance>335||roads.length===12)break;
+      if(!item.cell.roads.length||!item.area.cells.get(item.cell)?.lod)continue;
+      active??=item;
+      if(item.area===active.area)roads.push(item.cell);
+    }
+    if(active){
+      const cars=this.traffic.update(frame,active.data,active.area.chart,active.area.group,roads);
+      visibility?.buffer(cars.geometry,cars.visible);
+    }else this.traffic.clear();
     for(const mat of [this.distant,this.roads,this.facade]){
       if(!mat)continue;
       mat.color.setHex(thermal?0x42789c:0xffffff);
@@ -429,6 +449,7 @@ export class PlanetCity {
     this.stats.indexing=this.stats.queued=this.stats.steps=this.stats.drawn=this.stats.preloaded=0;
     this.stats.painting=false;
     for(const [data,area] of this.districts)this.remove(data,area);
+    this.traffic.dispose();
     this.facade?.map?.dispose();this.facade?.emissiveMap?.dispose();
     this.facade?.dispose();this.distant.dispose();this.roads.dispose();
   }

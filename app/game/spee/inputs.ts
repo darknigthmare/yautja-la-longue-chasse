@@ -158,7 +158,8 @@ export class Inputs {
     else this.touch.delete(code);
   }
 
-  read(): Controls {
+  // Crossing a gravity boundary must not reset held movement or pad axes.
+  read(walkLift=false): Controls {
     const idle = { forward: 0, right: 0, lift: 0, yaw: 0, pitch: 0, sprint: false };
     this.padHold = this.padFire = this.padLeap = false;
     if (editing(document.activeElement) || document.hidden) return idle;
@@ -191,7 +192,7 @@ export class Inputs {
       forward: clamp(Number(held('KeyW') || held('KeyZ')) - Number(held('KeyS')) - axis(1)),
       right: clamp(Number(held('KeyD')) - Number(held('KeyA') || held('KeyQ')) + axis(0)),
       ...((this.mode==='flight'||this.mode==='space')&&(held('Comma')||held('Period'))?{roll:Number(held('Period'))-Number(held('Comma'))}:{}),
-      lift: this.mode === 'walk' || this.mode === 'war' || this.mode === 'hunt' ? 0 : Number(held('PageUp') || this.mode !== 'space' && held('Space') || button(pad.RT)) - Number(held('PageDown') || this.mode !== 'space' && held('KeyC') || button(pad.LT)),
+      lift: (this.mode === 'walk' && !walkLift) || this.mode === 'war' || this.mode === 'hunt' ? 0 : Number(held('PageUp') || this.mode !== 'space' && held('Space') || button(pad.RT)) - Number(held('PageDown') || this.mode !== 'space' && held('KeyC') || button(pad.LT)),
       sprint: held('ShiftLeft') || held('ShiftRight') || button(pad.LS),
       yaw: 2.4 * clamp(Number(held('ArrowRight')) - Number(held('ArrowLeft')) + axis(2)),
       pitch: 1.8 * clamp(Number(held('ArrowUp')) - Number(held('ArrowDown')) - axis(3)),
