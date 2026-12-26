@@ -1,8 +1,8 @@
-# SPEE 19 · Liaisons
+# SPEE 20 · Horizons
 
-[Télécharger le jeu, la carte mondiale, la bible et le classeur](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-19-hors-ligne.zip)
+[Télécharger le jeu, la carte mondiale, la bible et le classeur](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-20-hors-ligne.zip)
 
-![Sortie sur la dorsale](SPEE-Coque.png)
+![Opération de secours à bâbord](SPEE-Coque.png)
 
 ## Lancement
 
@@ -16,46 +16,39 @@ Le navigateur associe la partie à une adresse et à un profil. Avant de changer
 
 Le jeu fonctionne hors connexion. Les fonds et les textures planétaires embarqués sont lus à la demande. Avec une connexion active, le zoom et l’approche terrestre activent par défaut les images Sentinel-2 cloudless 2016 d’EOX et la voirie OpenStreetMap via OpenFreeMap. Ces services reçoivent les numéros des tuiles consultées et l’adresse réseau. Les deux préférences sont indépendantes. Pour une session entièrement locale, coupe le réseau avant le lancement ou désactive ces sources avant de choisir un lieu.
 
-## Sortir sur le vaisseau-mère
+## Secours en vol
 
-1. En vol libre hors saut, choisis **Passerelle à pied**. Confie les réserves à l’intendance dans les quartiers. Règle la gravité aux machines.
-2. Prépare un renfort puis mets le masque et décompresse le sas. Pose le joint dans le caisson et choisis **Sortir sur la coque**.
-3. Avance onze mètres vers l’optique et arrête-toi. Presse **E**, reste stable trois secondes. La longe mesure 19 m. Tu as 150 secondes d’air.
-4. Presse **B** pour libérer les semelles, **Espace** ou **C** pour changer de hauteur et **H** pour stabiliser. Le bouclier se trouve trois mètres au-dessus du pont.
-5. Après la propulsion, **R** te ramène au caisson. Repressurise le sas. Reviens à la passerelle et presse **E** devant la table pour reprendre le pilotage.
+1. Dans le hangar, prends le vaisseau-mère et passe sur la passerelle à pied en vol libre. Confie les réserves à l’intendance dans les quartiers. Vérifie la gravité aux machines.
+2. Prépare un renfort, mets le masque et décompresse le sas. Dans le caisson pose le joint puis choisis **Sortir sur la coque**.
+3. Rejoins la voie **G** à bâbord ou **F** à tribord. Avance avec **Z** ou **W**. Le harnais se trouve à 46 ou 63 mètres. Quand le secouriste arrive, arrête-toi, presse **E** et reste immobile trois secondes.
+4. Le secouriste ramène le blessé. Contrôle les prises du canon et du propulseur à 92 et 152 mètres. **B** détache les semelles, **H** stabilise et **R** rappelle le chariot.
 
-## Le premier quart
+![Retour vers la trappe](SPEE-Remorquage.png)
 
-1. Rejoins le hangar. Dans **Plan du bord**, choisis **Quartiers**. La marche guidée cesse au premier mouvement manuel.
-2. Prends le premier quart avec **E**. Forge la bague et fixe-la sur le verrou dans la soute.
-3. Rejoins le cercle du retour. Présente la bague et attends le témoin. Confirme la gravure.
-4. Rouvre le cercle après une reprise pour revoir la trace. La relecture ne verse aucun mérite supplémentaire.
+## En chasse
 
-![Optique alignée](SPEE-Relais.png)
+Sur une exoplanète à pied, ouvre le bracelet avec **7**. Lance le faucon dans *Machines* avec **6**. Ouvre de nouveau le bracelet puis passe à *Expédition* avec **Tab**. Choisis **8** pour reconnaître, **9** pour escorter ou **0** pour surveiller. Les quatre premières touches déploient la cosse, le gaz, les menottes et le brouilleur.
 
-## En vol
+![Troisième page du bracelet](SPEE-Bracelet.png)
 
-- Dans une mission par capsule, utilise **V** pour la vue du siège, **Espace** pour freiner et **C** pour plonger. Le freinage final reste assisté.
-- Depuis le vaisseau-mère, ouvre les routes avec **Y** et vise **C0DE-2A7B-104F**. Amarre avec **E**. Entre avec **I**. Le comptoir permet de ravitailler le clan ou de commercer.
-- Sur Terre, les relevés PLY actifs, la voirie et le terrain conditionnent les approches. La couverture dépend des données disponibles. La Terre reste protégée des excavations.
-- Hors Terre, deux fronts de galerie qui se font face peuvent se rejoindre. Les régions et les chantiers utilisent des archives de taille bornée.
+Le menu de pause propose **Mémoire des mondes** dès que des travaux ou des habitats ont été enregistrés. La réserve des systèmes inactifs atteint au maximum 6 Mio et 192 pages. L’export de mission ne comprend pas le registre local des avaries.
 
-## Portes et passages
+## Terre et performances
 
-Le masque signale les portes praticables dans les 60 m. Les étages et les véhicules sont simulés. Les ponts utilisent les hauteurs disponibles. La Terre reste indestructible. Le rendu indirect des objets éloignés propose un repli WebGL. Les performances sur carte graphique physique restent à mesurer.
+Le globe entier reste sélectionnable et protégé. Les cinq districts intégrés réunissent 355 plans de jeu possibles, dont 271 irréguliers. Sur place, **M** affiche les portes compatibles. Ces intérieurs sont fictifs. L’anticipation des fichiers photogrammétriques s’applique aux relevés locaux disponibles.
 
-![Scène de contrôle en ville](SPEE-Terre.png)
+![Traversée dans la scène de contrôle](SPEE-Terre.png)
 
-Sur Mars et Europe, vise la paroi entre les arceaux et presse **O** pour relier deux galeries compatibles. Essaie **I** sur une exoplanète. Observe les déplacements d’animaux après un effondrement.
+Le rendu indirect de six familles de surfaces peut se replier sur WebGL. Les mesures sur carte graphique physique restent à effectuer.
 
-![Passage entre deux galeries sur Mars](SPEE-Galerie.png)
+## Fichiers
 
-## Documents
-
-- **SPEE-Bible.html** contient le chapitre 19, une coupe interactive, les quatre fiches de terrain de cette version.
+- **SPEE-Bible.html** contient le chapitre 20, la coupe interactive et les cinq fiches de terrain de cette version.
 - **SPEE-Carte.html** est un atlas d’étude autonome.
-- **SPEE-19-suivi.xlsx** contient 36 feuilles avec 23 nouveaux contrôles manuels et les trois coordonnées du pont dorsal.
-- **SPEE-Guide.txt** contient les raccourcis et le parcours de la version 19. Les deux extraits GeoJSON servent aux importations locales.
+- **SPEE-20-suivi.xlsx** contient 38 feuilles, dont les 27 nouveaux contrôles manuels et les dix commandes de la troisième page.
+- **SPEE-Guide.txt** contient les raccourcis et les étapes de cette version. Les deux extraits GeoJSON servent aux importations locales.
 - **SHA256SUMS.txt** donne les empreintes des fichiers. Les dossiers Donnees et Medias sont des fragments du jeu.
 
-[Sources du jeu et tests](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/codex/spee-19-liaisons)
+Données dérivées de [© contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. [Accès aux données routières et reproduction](https://github.com/darknigthmare/yautja-la-longue-chasse/blob/codex/spee-20-horizons/docs/spee-livraison/terre-20.md).
+
+[Sources du jeu et tests](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/codex/spee-20-horizons)

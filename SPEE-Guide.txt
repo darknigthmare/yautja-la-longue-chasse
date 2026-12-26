@@ -1,4 +1,4 @@
-SPEE 19 · Liaisons
+SPEE 20 · Horizons
 
 Démarrage
 Ouvre SPEE.html dans un navigateur récent avec WebGL 2, IndexedDB et Web Crypto. Extrais le ZIP entier et conserve le dossier Medias et, si présent, le dossier Donnees à côté de la page. Les fichiers nécessaires au jeu hors ligne restent accessibles localement. Si le navigateur refuse l’enregistrement local, lance la commande suivante depuis le dossier contenant le jeu puis ouvre http://127.0.0.1:8000/SPEE.html
@@ -7,13 +7,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 La sauvegarde dépend de l’adresse du jeu et du profil du navigateur. Avant de changer de dossier ou de navigateur, exporte ta partie depuis la pause. Pour retrouver une expédition précédente, importe le fichier JSON. Les parties locales v1 à v5 sont acceptées après vérification. Les importations se font dans des copies au format v6. Les quartiers ajoutés par + OSM doivent être réinstallés avant de reprendre une mission qui en dépend.
 
-Chapitre 19 · Liaisons
+Chapitre 20 · Horizons
 
-1. Dans le hangar, prends le vaisseau-mère et choisis Passerelle à pied en vol libre. Aux quartiers, confie les réserves à l’intendance. Essaie la gravité des machines avec Espace et C. Pour le premier quart, garde une plaque.
-2. Prépare un renfort, mets le masque et décompresse le sas. Dans le caisson pose le joint puis choisis Sortir sur la coque. La sortie exige une trajectoire hors saut.
-3. Marche onze mètres vers l’optique, arrête-toi puis presse E. Ne bouge pas pendant trois secondes. B libère les semelles. Espace et C gèrent la hauteur, H stabilise. Le bouclier se trouve trois mètres au-dessus du pont. R rappelle la combinaison. Repressurise dans le sas puis presse E devant la table de la passerelle.
-4. Sur Terre, le masque montre les portes compatibles à moins de 60 m. Les intérieurs et les véhicules sont simulés. Le treuil exige une verticale libre. Les ponts utilisent les cotes disponibles. La Terre reste indestructible.
-5. Pour relier deux galeries voisines déjà raccordées, vise la paroi entre les arceaux et presse O hors Terre dans le système solaire ou I sur une exoplanète. Les bêtes proches d’un éboulement cherchent un refuge. Les archives sont bornées.
-6. La bible illustrée comporte les quatre fiches de cette version. Le classeur SPEE-19-suivi.xlsx contient 36 feuilles dont 23 nouveaux essais et les trois relais.
-
-Les crédits des données de carte sont intégrés dans le jeu, la bible et l’atlas.
+1. En vol libre du vaisseau-mère, prends la relève à pied. Prépare un renfort et le masque, décompresse le sas, pose le joint dans le caisson et sors sur la coque. G mène à bâbord et F à tribord. Avance avec Z ou W.
+2. Rejoins le harnais à 46 m ou 63 m, attends le secouriste et presse E à l’arrêt. Trois secondes suffisent pour le dégager. Surveille le retour de la civière puis contrôle les prises à 92 et 152 m. B libère les semelles sur 4 m de longe. H stabilise, R rappelle.
+3. Sur Terre, le masque montre les portes compatibles à moins de 60 m. Les 355 plans admissibles des cinq districts sont simulés. Le globe reste protégé. Les relevés PLY sont propres à chaque dossier importé.
+4. À pied sur une exoplanète, ouvre le bracelet avec 7. Lance le faucon avec 6 dans Machines. Sur la troisième page, 8 envoie le faucon en reconnaissance, 9 le rapproche et 0 l’arrête en veille. Le brouilleur gêne aussi le faucon.
+5. Ouvre Mémoire des mondes dans les sauvegardes. Contrôle les forages, les galeries et les générations avant de restaurer un export. Les systèmes en réserve disposent de 6 Mio et 192 pages. Les avaries de bord restent dans le registre local.
+6. La bible illustrée contient les cinq fiches de la version 20. Le classeur SPEE-20-suivi.xlsx contient 38 feuilles dont 27 nouveaux essais et les dix commandes d’expédition. Les indications les plus récentes priment sur les archives.\n\nLes crédits de la carte sont dans le jeu, la bible et l’atlas.\n
