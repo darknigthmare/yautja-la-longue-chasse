@@ -80,7 +80,15 @@ async function mission(){
   await map.waitFor();
   await page.setViewportSize({width:390,height:844});await map.click();
   await page.locator('[data-deck-route=medical]').waitFor();
-  assert.ok(await page.locator('[data-deck-route=medical]').evaluate(n=>n.getBoundingClientRect().right<=innerWidth));
+  for(const button of await page.locator('[data-deck-route]').all()){
+    await button.scrollIntoViewIfNeeded();
+    assert.ok(await button.evaluate(n=>{
+      const r=n.getBoundingClientRect(),distance=n.querySelector('small');
+      return r.right<=innerWidth&&n.scrollWidth<=n.clientWidth&&distance.getClientRects().length===1&&
+        n.contains(document.elementFromPoint(r.right-6,r.top+r.height/2));
+    }),await button.innerText());
+  }
+  await page.locator('[data-deck-route=quarters]').scrollIntoViewIfNeeded();
   await capture('08-Mobile');
   assert.deepEqual(errors,[]);
   console.log('SPEE 17 bord OK');

@@ -9,6 +9,7 @@
 @media(max-width:969px) and (orientation:portrait){
   .survey{margin:0}
   .credit{right:10px;bottom:auto;top:50%}
+  [data-spee=hangar]>.credit{top:auto;bottom:max(2px,env(safe-area-inset-bottom))}
 }
 @media(max-height:590px){
   .credit{bottom:auto;top:51px;right:15px;font-size:10px}
