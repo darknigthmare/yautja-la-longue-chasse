@@ -458,8 +458,8 @@ const scenes={
       const g=await open('ratelier-'+name,{size,touch}),{page}=g;
       await g.start({...home,third:true,animals:[],surveyed:['stalker']});
       await page.keyboard.press('l');await page.getByRole('button',{name:'Arsenal'}).click();
-      await page.waitForFunction(()=>document.querySelector('[data-armory="100"]'),null,{timeout:60000,polling:100});
-      assert.equal(await page.locator('[data-arm]').count(),100);await g.shot('243-ratelier-'+name);
+      await page.waitForFunction(()=>document.querySelector('[data-armory="104"]'),null,{timeout:60000,polling:100});
+      assert.equal(await page.locator('[data-arm]').count(),104);await g.shot('243-ratelier-'+name);
       await page.locator('[data-arm=great-axe]').click();await page.locator('[data-arm=great-axe][data-worn]').waitFor();
       await page.locator('[data-arm=scimitar]').click();await page.locator('[data-arm=scimitar][data-worn]').waitFor();
       await page.locator('[data-arm=great-bow]').click();await page.locator('[data-arm=great-bow][data-worn]').waitFor();await g.shot('244-ratelier-choix-'+name);
@@ -473,7 +473,7 @@ const scenes={
       const g=await open('chasseurs-'+name,{size,touch}),{page}=g;
       await g.start({...home,third:true,animals:[],surveyed:['stalker']});
       await page.keyboard.press('l');await page.getByRole('button',{name:'Chasseur',exact:true}).click();
-      assert.equal(await page.locator('[data-hunter]').count(),22);
+      assert.equal(await page.locator('[data-hunter]').count(),30);
       await page.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('roster.webp')&&e.responseEnd>0),null,{polling:100});
       await g.shot('260-chasseurs-'+name);
       const ids=await page.locator('[data-hunter]').evaluateAll(l=>l.map(e=>e.dataset.hunter)),id=ids[6];
