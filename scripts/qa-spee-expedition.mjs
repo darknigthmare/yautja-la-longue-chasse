@@ -49,6 +49,10 @@ async function mission(){
   });
   await page.goto(url);await phase('atlas');
   await key('Escape');
+  if(process.env.SPEE_QA_PREVIEW){
+    await page.getByText('Affichage et performances',{exact:true}).click();
+    await page.locator('[data-quality="eco"]').click();
+  }
   // Generate these with SPEE_QA_WORLDS and SPEE_QA_FIELD in spee-system-memory.test.mjs.
   const input=page.getByLabel('Fichier SPEE');
   await input.setInputFiles(process.env.SPEE_QA_WORLDS);
@@ -75,7 +79,11 @@ async function mission(){
     for(let i=0;i<2&&!await page.locator('[data-tech="'+kind+'"]').count();i++){
       await key('Tab');await page.waitForTimeout(250);
     }
-    await page.locator('[data-tech="'+kind+'"]').click();
+    const button=page.locator('[data-tech="'+kind+'"]');
+    await button.waitFor();
+    assert.notEqual(await button.getAttribute('aria-disabled'),'true',kind);
+    if(process.env.SPEE_QA_PREVIEW)await button.evaluate(el=>el.click());
+    else await button.click();
     await wrist.waitFor({state:'hidden'});
     console.log(kind);
   };
@@ -97,9 +105,17 @@ async function mission(){
   await command('follow');await page.locator('[data-scout="follow"]').waitFor();
   await command('watch');await page.locator('[data-scout="watch"]').waitFor();
   for(const name of ['jammer','ember','relay']){
+    // Passive regeneration can top off the mask between clicks. Exercise the
+    // real cloak so a transfer remains possible even on slow renderers.
+    if(name==='relay'){
+      await key('c');
+      await page.locator('[data-hunt-veil="true"]').waitFor();
+    }
     await command(name);
     await page.locator('[data-field="'+name+'"]').waitFor();
   }
+  await key('c');
+  await page.locator('[data-hunt-veil="false"]').waitFor();
   await capture('04-Poste');
   await command('kit');
   await page.getByText('Sans odeur',{exact:false}).first().waitFor();
