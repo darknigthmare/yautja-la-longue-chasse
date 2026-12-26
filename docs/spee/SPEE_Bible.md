@@ -821,3 +821,13 @@ Graphe de quêtes solvable, mémoire et rivaux persistants, récompenses idempot
 
 - [V34 — matrice éclairage](SPEE_Lighting_Pipeline_Matrix_V120.json) — 100 capacités candidates, audit requis.
 - [Protocole éclairage AAA](SPEE_Lighting_Pipeline_Protocol_V120.md) — illumination, ombres, HDR et budgets; non exécuté.
+
+## Chapitre jouable 17 · Sillage
+
+Depuis la [livraison 16](../spee-livraison/bible-spee-16.md), la [livraison 17](../spee-livraison/bible-spee-17.md) raccorde les éléments suivants au mode 3D.
+
+- [Bord, cérémonies, comptoirs et capsule](../spee-livraison/bord-17.md). La première prise de quart, la remise du fret et le rappel d’une cérémonie sont jouables. Le rite et les quatre postes sont des créations du jeu. Les rubriques SHL et TRO restent à vérifier individuellement pour les autres situations.
+- [Contacts des relevés et végétation](../spee-livraison/terre-17.md). La Terre garde sa protection. Les triangles mesurés sont des obstacles dans la zone chargée. Les bâtiments sans relevé utilisent les données cartographiques disponibles.
+- [Visibilité](../spee-livraison/visibilite-17.md). Hi-Z et confirmation différée sur WebGL 2, repli conservateur si le test est indisponible. Mesurer sur un GPU physique avant d’attribuer un gain de cadence.
+- [Passages et mémoire du vivant](../spee-livraison/persistance-17.md). Deux accès par galerie, identité de naissance et conservation bornée des régions.
+- [Classeur de contrôle](../spee-livraison/SPEE-17-suivi.xlsx). Les essais manuels et les cotations initiales sont séparés des feuilles historiques.

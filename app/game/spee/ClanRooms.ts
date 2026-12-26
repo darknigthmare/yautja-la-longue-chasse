@@ -1,5 +1,7 @@
 import * as T from 'three';
 import {Panels} from './Panels';
+import {ClanWorkshop} from './ClanWorkshop';
+import type {Watch} from './clanWatch';
 import {clanDeck, clanPillars, gateOpening} from './clanDeck';
 import {clanDress} from './clanLight';
 import {RELIEF, carvedNormals, carvedPanel} from './clanRelief';
@@ -408,6 +410,7 @@ export class ClanRooms {
   private readonly core = new T.Group();
   private readonly trophies = trophyRoom(this.carved, this.clock);
   private readonly bridge = bridgeRoom(this.clock);
+  private readonly workshop = new ClanWorkshop();
   private readonly hall = greatHall(this.clock);
   private readonly people = new T.Group();
   private readonly slim = new Slim();
@@ -417,13 +420,15 @@ export class ClanRooms {
     this.root.name = 'clan-rooms';
     const b = new Panels(), warm = {rib: 0x6e4320, skin: 0x331b0e, line: 0xff8b3a}, cold = {rib: 0x40505a, skin: 0x1f2a32, line: 0x9fd8ff}, red = {rib: 0x3a3230, skin: 0x201a19, line: 0xff3b2c};
     corridor(b, R.z - R.radius - 21 + .1, spine.half, spine.high, (x, y, z) => [x, y, 21 + z], warm);
-    corridor(b, H.z - H.radius - 55.9, south.half, south.high, (x, y, z) => [x, y, 56.2 + z], cold);
+    const service = clanDeck.service;
+    for (const [from,to] of [[56.2,service.z-service.half],[service.z+service.half,H.z-H.radius+.3]])
+      corridor(b, to-from, south.half, south.high, (x, y, z) => [x, y, from + z], cold);
     corridor(b, -13.1 - B.to, west.half, west.high, (x, y, z) => [-13.1 - z, y, west.z + x], red);
     b.box(0x1b120d, 0, -.06, 25.6, 4.5, .12, 9.6); b.box(0x12181d, 0, -.06, 61.2, 4.5, .12, 11); b.box(0x14100f, (west.from + west.to) / 2, -.06, west.z, 11, .12, 4.5);
     const built = b.build('clan-corridors'), mesh = built.children[0] as T.Mesh; (mesh.material as T.Material).dispose(); mesh.material = clanDress(new T.MeshStandardMaterial({vertexColors: true, roughness: .55, metalness: .2, side: T.DoubleSide}));
     this.core.add(built, this.trophies.root);
     this.hall.add(this.people);
-    this.root.add(this.core, this.bridge.root, this.hall);
+    this.root.add(this.core, this.bridge.root, this.hall, this.workshop.root);
     this.root.updateMatrixWorld(true);
   }
   /** One figure at a time, from the moment the hunter has left the hangar. */
@@ -433,17 +438,21 @@ export class ClanRooms {
     who.position.set(H.x + r * sin(a) + side * cos(a), .97 * who.scale.y, H.z + r * cos(a) - side * sin(a)); who.rotation.y = a + (side < 0 ? .25 : -.2) + .3 * chance(this.asked);
     hold(who, 1, true); this.people.add(who);
   }
-  update(p: {x: number; z: number}, time: number, camera: T.PerspectiveCamera, tall: number) {
+  update(p: {x: number; z: number}, time: number, camera: T.PerspectiveCamera, tall: number, w?: Watch) {
     const inside = p.z > gate.z, open = gateOpening(p);
     this.root.visible = inside || open > 0; if (!this.root.visible) return;
     this.clock.value = time % 4096;
     this.bridge.root.visible = p.x < 3 && p.z > 30 && p.z < 56 && inside;
-    this.hall.visible = p.x > -15 || p.z > 66;
-    this.trophies.root.visible = p.x > -36 && p.z < 90;
+    const side = Math.abs(p.x)>6 && p.z>56 && p.z<66;
+    this.hall.visible = !side && (p.x > -15 || p.z > 66);
+    this.people.visible = this.hall.visible && p.z>50;
+    this.workshop.root.visible = p.z>34;
+    this.trophies.root.visible = !side && p.x > -36 && p.z < 90;
     this.bridge.temple.rotation.y = time * .12; this.bridge.sign.rotation.y = camera.rotation.y - PI / 2;
     this.bridge.holo.position.y = 1.4 + .02 * sin(time * 1.3);
-    if (inside) this.muster();
-    this.slim.update(camera, tall, [this.people]);
+    if (inside && p.z>40) this.muster();
+    this.workshop.update(p,time,w);
+    this.slim.update(camera, tall, [this.people,this.workshop.actors]);
   }
   dispose() {
     this.root.removeFromParent();

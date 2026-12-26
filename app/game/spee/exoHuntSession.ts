@@ -10,7 +10,7 @@ import type {RivalEdge} from './exoRivals';
 import type {RivalMark} from './exoRivalSession';
 import tuning from './data/exoHuntTuning.json';
 import {makeTerrain, rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerrain';
-import {stream as streamTuning} from './data/exoIdentity.json';
+import exoIdentityData from './data/exoIdentity.json';
 import {inStream} from './exoNaturalist';
 import {seedOf} from './starCatalog';
 import {exoHuntBody, exoSpecies, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
@@ -43,6 +43,8 @@ import {readGadgets} from './exoGadgets';
 import type {EventScene} from './exoEventSession';
 import type {WrathScene} from './exoWrathSession';
 import {airNote, clearAir, decoyTuning, senseAir, type SenseAir} from './exoSenses';
+
+const {stream:streamTuning}=exoIdentityData;
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 export type HuntNotice = {text: string; tone: 'plain' | 'good' | 'warn'; until: number};
@@ -402,6 +404,14 @@ export class ExoHuntSession {
   whole(kits: number) {
     const {save} = this.hunt, full = this.rested;
     return save.health >= full.health && save.stamina >= full.stamina && save.charge >= full.charge && !this.body.effects.open && (!kits || save.kits >= tuning.hunter.kits);
+  }
+  get fitForDuty(){
+    const s=this.hunt.save;
+    return s.health>=tuning.hunter.health&&s.kits>=tuning.hunter.kits&&!this.body.effects.open;
+  }
+  sleepAboard(){
+    const {stamina,charge}=this.rested;
+    this.hunt={...this.hunt,save:{...this.hunt.save,stamina,charge}};
   }
   /** A watch by a fire. Honour never changes here. */
   rest(kits: number) {

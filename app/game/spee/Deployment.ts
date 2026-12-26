@@ -82,12 +82,19 @@ function podBody() {
 
 function door(side: number) {
   const b = new Panels(), start = side < 0 ? -gap : 0;
-  shell(b, iron, [[1.33, .219], [1.44, .6], [1.39, 1.69], [1.08, 2.97],
-    [.97, 2.97], [1.29, 1.69], [1.36, .6], [1.24, .219], [1.33, .219]], gap, start);
+  // Pressure glazing travels with each leaf. Keep it pickable on both
+  // faces so a closed door remains a continuous barrier for the ray tests.
+  shell(b, iron, [[1.33, .219], [1.44, .6], [1.39, 1.32], [1.29, 1.32],
+    [1.36, .6], [1.24, .219], [1.33, .219]], gap, start);
+  shell(b, iron, [[1.16, 2.61], [1.08, 2.97], [.97, 2.97], [1.05, 2.61], [1.16, 2.61]], gap, start);
+  shell(b, ice, [[1.27,1.30],[1.27,1.33]],gap*.87,start+gap*.065,true);
+  shell(b, brass, [[1.06,2.59],[1.12,2.67]],gap,start);
   shell(b, brass, [[1.445, .49], [1.47, .59], [1.455, .72]], gap, start);
   shell(b, steel, [[1.43, .76], [1.408, 1.34]], gap*.87, start + gap*.07);
-  shell(b, black, [[1.376, 1.84], [1.2, 2.58]], gap*.87, start + gap*.07);
-  shell(b, 0x49b6ce, [[1.369, 1.98], [1.246, 2.47]], gap*.76, start + gap*.12);
+  for(let i=0;i<8;i++){
+    const a=side*(.14+i*.089);
+    b.box(i%3?ice:amber,1.20*sin(a),1.2,1.20*cos(a),.045,.04,.05,true);
+  }
   for (let i = 0; i < 4; i++) {
     shell(b, i ? black : amber, [[1.44, .84 + i*.115], [1.44, .89 + i*.115]], .28, start + .35, !i);
   }
@@ -97,7 +104,11 @@ function door(side: number) {
     b.beam(brass, [1.44*x,1.69,1.44*z], [1.115*x,2.95,1.115*z], .093);
     b.beam(ice, [1.43*x,2,1.43*z], [1.26*x,2.68,1.26*z], .036, true);
   }
-  return b.build('pod-door-' + side);
+  const leaf=b.build('pod-door-' + side);
+  const glass=new T.Mesh(new T.CylinderGeometry(1.11,1.35,1.33,12,1,true,start,gap),
+    new T.MeshBasicMaterial({color:0x51bfce,opacity:.115,transparent:true,side:T.DoubleSide,depthWrite:false}));
+  glass.name='pod-viewport';glass.position.y=1.96;leaf.add(glass);
+  return leaf;
 }
 
 function pack() {

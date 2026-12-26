@@ -31,7 +31,7 @@ Dans **Affichage et performances**, la ligne **Nuages** donne la résolution du 
 | Lot | 4 096 fichiers au plus, 4 Mio par fichier |
 | Chargement | Une lecture à la fois, cinq sites proches, huit maillages et 20 Mio de données géométriques en cache au plus |
 
-Le moteur lit les noms et tailles avant de décoder les relevés à proximité. Un niveau absent ou endommagé laisse la place à un niveau utilisable. Le survol à plus de 3 km du sol libère les géométries. Le plafond de 20 Mio exclut le fichier en cours de lecture et les copies du pilote graphique. Ce format ajoute une couche visuelle locale. Les collisions, le sol praticable et les altitudes d’approche continuent de dépendre du relief et des obstacles du jeu. Aucune couverture photogrammétrique mondiale n’est fournie.
+Le moteur lit les noms et tailles avant de décoder les relevés à proximité. Un niveau absent ou endommagé laisse la place à un niveau utilisable. Le survol à plus de 3 km du sol libère les géométries. Le plafond de 20 Mio exclut le fichier en cours de lecture et les copies du pilote graphique. Dans SPEE 16, les maillages ajoutaient une couche visuelle locale. [SPEE 17 ajoute les contacts sur les triangles actifs](terre-17.md) et compte leur index dans le plafond de 20 Mio. Le relief reste la référence du sol praticable. Aucune couverture photogrammétrique mondiale n’est fournie.
 
 ## Contrôles reproductibles
 

@@ -1,5 +1,6 @@
 "use client";
 import {useEffect, useRef, useState} from 'react';
+import {ClanWatchHud} from './ClanWatchHud';
 import {LevelSurvey,Itinerary,Compass,Forecast,Icon,Logbook,PhotoControls,Preferences,Sensor} from './InstrumentPanel';
 import {ExpeditionAtlas,FieldSignal} from './ExpeditionAtlas';
 import {EarthEntry,PlanetHud} from './PlanetHud';
@@ -183,6 +184,7 @@ function Hud({f,game}:View) {
   const eva=f.id!=='earth'&&foot;
   const sensors=!foot||s.mask;
   const cockpit=p==='cockpit'||flying&&f.firstPerson;
+  const capsule=p==='fall'&&s.insertion==='pod';
   const transit=['ascent','descent','docking','fall'].includes(p);
   const aboard=['hangar','cockpit','launch','docking'].includes(p);
   function button(action:Action,key:string,name:string,active?:boolean,disabled=false) {
@@ -199,7 +201,7 @@ function Hud({f,game}:View) {
     <div className={css.mission} data-region={field||crossing}>
       <div className={css.eyebrow}>{aboard?'Clan Ship':crossing?'Larvotto · '+stopCount(s.verified)+' / 2':field?'Riviera · '+stopCount(s.verified)+' / 3':f.id==='earth'?f.site.name:BODY[f.id].name+' · '+f.site.name}</div>
       <h2>{p==='descent'&&f.spec.vacuum?'Descente orbitale':phases[p]}</h2>
-      {sensors&&f.distance!==null&&<div className={css.bearing} data-spee-bearing={f.bearing}>
+      {sensors&&f.distance!==null&&!f.aboard?.goal&&!f.aboard?.at&&<div className={css.bearing} data-spee-bearing={f.bearing}>
         <span style={{transform:'rotate('+f.bearing+'rad)'}}>↑</span>
         {f.remaining!==undefined?measure(f.remaining):f.distance.toFixed(1)+' m'} · {crossing?(s.observed?'Treuil':s.verified?'Sous le pont':'Tablier'):foot?(s.observed||f.stopDone||!s.supply?(s.insertion==='ship'?'Rampe':s.insertion==='pod'?'Capsule':'Extraction'):eva?'Dépôt '+(s.samples+1):s.tracker?'Indice '+(s.traces+1):regional?stops[s.waypoint]:f.osm?'Balise':'Faune'):flying&&regional?stops[s.waypoint]:flying||p==='fall'?'Aire de pose':s.visited?'Borne de rapport':'Siège pilote'}
       </div>}
@@ -214,6 +216,7 @@ function Hud({f,game}:View) {
       {p==='launch'&&<small>Sortie · {Math.abs(s.ship.z).toFixed(1)} m · ×1</small>}
       {s.reports.length>0&&p==='hangar'&&<small>Rapports déposés · {s.reports.length}</small>}
     </div>
+    {p==='hangar'&&<ClanWatchHud game={game} f={f}/>}
     {crossing&&sensors&&<LevelSurvey f={f}/>}
     {field&&sensors&&<Itinerary f={f} game={game}/>}
     {eva&&<SurveyMap f={f}/>}
@@ -249,6 +252,7 @@ function Hud({f,game}:View) {
       {walk&&!crossing&&!(p==='hangar'&&clanPlace(s.player))&&<small>{eva?(!s.supply?'Réserve épuisée · Retour de secours':s.observed?'Échantillons scellés · R pour revenir':s.auto?'Guidage actif · Déplace-toi pour reprendre la main':'R pour rejoindre le dépôt · E pour prélever'):s.walkFrom>=0?s.auto?'Marche guidée · ×'+f.elapsedRate+' · Déplace-toi pour reprendre la main':'Suis le tracé · R pour reprendre le guidage':f.cue&&!s.observed?s.tracker?'P pour passer à l’observation · Échap pour les lectures':'P pour suivre les empreintes':s.tracker?'Approche à moins de 7 m et regarde le sol':regional&&f.stopDone&&!s.observed?'Balise relevée · Rejoins le vaisseau ou continue à pied':foot?(s.observed?'Observation enregistrée · retour à bord':f.osm?'Vise la balise à moins de 23 m':'Observe la faune à moins de 23 m'):'Suis la flèche vers ton objectif'}</small>}
       {flying&&<small>{s.auto?regional?'Guidage · ×'+f.elapsedRate+' · F pour changer l’allure':'Retour automatique vers l’aire centrale':regional?'N pour la prochaine aire · R pour le guidage':'Espace pour monter · C pour descendre'}</small>}
       {transit&&<small>{p==='fall'&&s.abort?'Extraction demandée à la pose':p==='docking'?s.abort?'Éloignement du sas':'Caméra arrière':modes[p==='fall'?s.insertion:'ship']+' · '+Math.floor(s.physical)+' s simulées'}</small>}
+      {capsule&&<small>Capsule · {Math.ceil(s.player.y-s.zone.y)} m du sol · {s.third?'Extérieur':'Hublot'} · Freinage final assisté</small>}
       {p==='release'&&<small>{f.id==='earth'?desc[s.insertion]:'Largage · '+measure(releaseHeight(f.id,s.insertion))}</small>}
       {eva&&<small data-solar-reading={s.solarCuts?.length??0}>{f.mining}</small>}
       {foot&&(s.observed||f.pickup!==undefined)&&f.rescue&&!s.auto&&<small>{f.rescue}</small>}
@@ -260,7 +264,7 @@ function Hud({f,game}:View) {
       {f.gallery&&<button data-spee-action="trophies" onClick={()=>game.huntBook()}>Chasses lointaines</button>}
       {p==='hangar'&&!s.visited&&f.id==='earth'&&<button data-spee-action="carrier" onClick={()=>game.pilot('carrier')}>Vaisseau-mère</button>}
       {p==='cockpit'&&!s.space?.free&&f.id==='earth'&&<button data-spee-action="free" onClick={()=>game.pilot('free')}>Sans destination</button>}
-      {(walk||flying)&&button('view','V','Vue')}
+      {(walk||flying||capsule)&&button('view','V','Vue')}
       {walk&&button('turn','B','Demi-tour')}
       {eva&&<>
         <button data-solar-action="dig" onClick={()=>game.mine('dig')}><kbd>N</kbd>Creuser</button>
@@ -286,6 +290,10 @@ function Hud({f,game}:View) {
         {button('cloak','G','Camouflage',s.cloak,!s.charge||!s.supply)}{!eva&&button('mask','M','Masque',s.mask)}
       </>}
       {(flying||eva||crossing)&&button('guide','R','Guidage',s.auto)}
+      {capsule&&<>{(['Space','KeyC'] as const).map((code,i)=><button key={code} data-pod-control={code}
+        onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);game.inputs.hold(code,true);}}
+        onPointerUp={()=>game.inputs.hold(code,false)} onLostPointerCapture={()=>game.inputs.hold(code,false)}
+        onPointerCancel={()=>game.inputs.hold(code,false)}><kbd>{i?'C':'Espace'}</kbd>{i?'Plonger':'Freiner'}</button>)}</>}
       {transit&&button('fast','F',s.fast?'Ralentir':'Accélérer',s.fast)}
       {back[p]&&!(p==='landed'&&s.observed)&&button('back','X',p==='fall'&&s.abort?'Maintenir la mission':back[p]!,p==='fall'||p==='recall'?s.abort:undefined)}
     </div>
@@ -333,6 +341,7 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
         <p>Y ouvre le Registre sur Terre ou la carte de la galaxie en vol spatial. Depuis l’orbite terrestre, Galaxie permet aussi de viser un site du Registre. Dans un autre système, E prend le quai, J engage le saut local, L relève la cible et K rejoint le Soleil.</p>
         <p>Pour rejoindre la baie depuis la navette, approche à moins de 3 km et presse U. R oriente le nez, X freine. Pilote jusqu’à 3,25 m du berceau. H lance le retour guidé.</p>
         <p>En vol libre, P ouvre la carte de la Terre. Sélectionne un point ou saisis ses coordonnées. F accélère le temps, X freine, R reprend le guidage et V change de vue. Depuis le vaisseau-mère, E rejoint le hangar. En navette, E lance la descente et H ramène au sas.</p>
+        <p>Le plan du bord propose des trajets à pied. Un mouvement interrompt le guidage. Prends ton premier quart dans les quartiers. En capsule, V change la vue, Espace ralentit la descente et C demande la vitesse maximale autorisée. X prépare le retour.</p>
         <p>Monte par la rampe et assieds-toi aux commandes. E au siège lance la navette. Sans destination, tu prends la main dans l’espace. Une mission sélectionnée depuis l’atlas déclenche la descente guidée. X permet de rentrer tant que la coque dégage la baie. Choisis le vaisseau, la capsule ou le harnais. Après la pose, observe la faune ou relève la balise urbaine, reviens au vaisseau et dépose ton rapport entre les deux bornes du hangar.</p>
         <p>ZQSD ou WASD pour marcher, Maj pour courir, flèches ou glisser pour regarder. E pour agir, X pour annuler une manœuvre. En vol, Espace monte et C descend. Sur la carte, utilise les flèches et + ou −.</p>
         <p>R guide vers l’aire de pose. F accélère les transits. E déclenche le largage, le débarquement ou le retour par la rampe. H appelle l’extraction sur terrain dégagé ou depuis la capsule. X interrompt l’approche avant accrochage.</p>

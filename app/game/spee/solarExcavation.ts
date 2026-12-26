@@ -1,7 +1,7 @@
 import type {Site} from './geo.ts';
 import {BODY} from './solar.ts';
 import {resolveWorldSite,SOLID_IDS} from './worlds.ts';
-import {extendGallery,galleryFront,galleryLength,galleryLocal,galleryMove,gallerySample,
+import {joinArches,LINK_PITCH,LINK_GAP,SECTION,exitDistance,linkDistance,extendGallery,galleryFront,galleryLength,galleryLocal,galleryMove,gallerySample,
   galleryWorld,DEPTH,GALLERY_LIMIT,GALLERY_WIDTH,RAMP,validGallery,drillGallery,shoulderBlocked,volumeDistance,type Gallery} from './gallery.ts';
 import {cellCoords,PITCH,volumeGrid,volumeBounds,fallAt,aimSlope} from './voxel.ts';
 import type {SpeeState} from './simulation';
@@ -35,7 +35,7 @@ export function validSolarCuts(value:unknown):value is SolarCut[]{
       pits.set(id,n);
     }else if(Object.hasOwn(cut,'gallery')){
       const g=cut.gallery;
-      if(!keys(g,g?.volume===undefined?5:6)||!validGallery(g)||++galleries>GALLERY_LIMIT||!fits(g,GALLERY_WIDTH)||
+      if(!keys(g,5+Number(g?.volume!==undefined)+Number(g?.link!==undefined))||g.junction!==undefined||!validGallery(g)||++galleries>GALLERY_LIMIT||!fits(g,GALLERY_WIDTH)||
         !fits(galleryWorld(g,galleryLength(g),0),GALLERY_WIDTH))return false;
       if(g.volume){
         const {length,left,right}=volumeBounds(g.volume);
@@ -47,6 +47,25 @@ export function validSolarCuts(value:unknown):value is SolarCut[]{
     const key=cut.site+'/'+point.x+'/'+point.z;
     if(origins.has(key))return false;
     origins.add(key);
+  }
+  for(const [i,cut] of value.entries()){
+    const g=cut.gallery;
+    if(g?.link===undefined)continue;
+    const peer=value[g.link];
+    if(!peer?.gallery||peer.site!==cut.site||peer.gallery.link!==i||i===g.link)return false;
+    const j=joinArches(g,peer.gallery,false);
+    if(!j)return false;
+    if(i>g.link)continue;
+    for(const [k,q] of value.entries()){
+      if(i===k||k===g.link||q.site!==cut.site)continue;
+      const other=q.gallery;
+      const projected=other&&other.link!==undefined?{...other,junction:joinArches(other,value[other.link]?.gallery??other,false)}:other;
+      for(let n=0;n<=64;n++){
+        const point=galleryWorld(g,galleryLength(g)+n*j.gap/64,n*j.offset/64);
+        if(projected?separation(projected,point)<2*GALLERY_WIDTH+.25:
+          distance(q.pit,point)<PIT_RADIUS+GALLERY_WIDTH+.25)return false;
+      }
+    }
   }
   return true;
 }
@@ -68,7 +87,7 @@ function project(source:Site,target:Site){
 
 function separation(g:Gallery,p:Point,length=galleryLength(g)){
   const {d,t}=galleryLocal(g,p.x,p.z);
-  return Math.min(Math.hypot(t,Math.max(-d,d-length,0)),length===RAMP?Infinity:volumeDistance(g,d,t));
+  return Math.min(Math.hypot(t,Math.max(-d,d-length,0)),length===RAMP?Infinity:Math.min(linkDistance(g,d,t),volumeDistance(g,d,t)));
 }
 
 // One immutable list per save. Only nearby cuts are projected when the
@@ -89,13 +108,17 @@ export function solarField(site:Site,native:(x:number,z:number)=>number){
       const point='pit' in cut?cut.pit:cut.gallery;
       const convert=source.id===site.id?null:project(source,site);
       const p=convert?convert(point):point;
-      if(!p||Math.max(Math.abs(p.x),Math.abs(p.z))>425)continue;
+      if(!p||Math.max(Math.abs(p.x),Math.abs(p.z))>500)continue;
       if('pit' in cut)pits.push({x:p.x,z:p.z,level:cut.pit.level,index:i});
       else{
         const g=cut.gallery,tip=convert?.(galleryWorld(g,1,0));
         const heading=tip?Math.atan2(tip.x-p.x,p.z-tip.z):g.heading;
         galleries.push({...g,x:p.x,z:p.z,heading,index:i});
       }
+    }
+    for(const g of galleries)if(g.link!==undefined){
+      const peer=galleries.find(q=>q.index===g.link);
+      if(peer)g.junction=joinArches(g,peer,g.index<peer.index);
     }
     if(!dirty&&!pits.length&&!galleries.length)return false;
     revision++;
@@ -139,6 +162,14 @@ export function solarField(site:Site,native:(x:number,z:number)=>number){
   function canMove(p:Point&{y:number},x:number,z:number){
     if(!galleries.length)return true;
     const offset=p.y-native(p.x,p.z);
+    if(offset<-.75)for(const g of galleries){
+      if(!g.junction||!gallerySample(g,p.x,p.z,true).underground)continue;
+      // Either local frame can own the next step at the far arch.
+      for(const q of galleries)if(g===q||g.link===q.index){
+        const at=gallerySample(q,x,z,true);
+        if(at.underground)return !shoulderBlocked(q,at.d,at.t,at.floor);
+      }
+    }
     return galleries.every(g=>galleryMove(g,p.x,p.z,x,z,offset<-.75,offset).allowed);
   }
   function follow(p:Point&{y:number},x:number,z:number){
@@ -196,14 +227,14 @@ function atPassage(s:SpeeState,m:TerrainModel){
       return {g,...q,remaining:galleryFront(g)-q.d};
   }
 }
-function unsafe(s:SpeeState,m:TerrainModel,p:Point,r:number,ignore=-1){
+function unsafe(s:SpeeState,m:TerrainModel,p:Point,r:number,ignore=-1,peer=-1){
   if(!fits(p,r))return 'Chantier hors du secteur';
   const berth=s.insertion==='ship'?s.ship:s.zone;
   if(distance(berth,p)<10+r)return 'Éloigne le chantier du point de retour';
   if(m.samples.some(marker=>distance(marker,p)<3+r))return 'Dépôt scientifique protégé';
   const field=m.excavation!;
   if(field.pits.some(q=>q.index!==ignore&&distance(q,p)<PIT_RADIUS+r+.25)||
-    field.galleries.some(g=>g.index!==ignore&&separation(g,p)<GALLERY_WIDTH+r+.25))
+    field.galleries.some(g=>g.index!==ignore&&g.index!==peer&&separation(g,p)<GALLERY_WIDTH+r+.25))
     return 'Un autre chantier traverse cet emplacement';
   return '';
 }
@@ -229,10 +260,8 @@ export function excavateSolar(s:SpeeState,m:TerrainModel,action:Action='dig'):st
   if(s.phase!=='foot'||s.auto||s.vertical||!s.mask||!s.supply)return 'Pose les pieds au sol et arrête le guidage';
   m.setCuts(s.solarCuts);
   const cuts=s.solarCuts??[],current=atPassage(s,m);
-  const apply=(cut:SolarCut,cost:number,index=cuts.length)=>{
+  const commit=(updated:SolarCut[],cost:number,index:number)=>{
     if(s.charge<cost)return 'Charge requise · '+cost;
-    const updated=cuts.slice();
-    updated[index]=cut;
     if(!validSolarCuts(updated))return 'Limite de chantiers atteinte';
     s.solarCuts=updated;
     m.setCuts(updated);
@@ -241,9 +270,15 @@ export function excavateSolar(s:SpeeState,m:TerrainModel,action:Action='dig'):st
     if(!s.charge)s.thermal=s.cloak=s.tracker=false;
     return '';
   };
+  const apply=(cut:SolarCut,cost:number,index=cuts.length)=>{
+    const updated=cuts.slice();
+    updated[index]=cut;
+    return commit(updated,cost,index);
+  };
   if(current){
     const {g,d,remaining}=current,previous=cuts[g.index];
     if(!('gallery' in previous))return 'Galerie indisponible';
+    if(g.link!==undefined)return 'Galeries reliées · Deux sorties accessibles';
     const gallery={...previous.gallery};
     if(action==='carve'||g.volume){
       if(!current.underground)return 'Approche du front sous la voûte';
@@ -274,6 +309,43 @@ export function excavateSolar(s:SpeeState,m:TerrainModel,action:Action='dig'):st
     }else{
       if(action!=='tunnel')return 'Utilise le forage pour prolonger la galerie';
       if(remaining>5)return 'Approche du front à moins de 5 m';
+      if((s.pitch??0)>=LINK_PITCH){
+        let peer=-1,best=Infinity;
+        for(const q of field.galleries){
+          if(q===g||q.link!==undefined||cuts[q.index].site!==previous.site)continue;
+          const j=joinArches(g,q,false);
+          if(j&&j.length<best){peer=q.index;best=j.length;}
+        }
+        const updated=cuts.slice();
+        if(peer<0){
+          if(m.site.id!==previous.site)return 'Reviens au secteur du chantier pour créer la sortie';
+          peer=cuts.length;
+          const ramp={...galleryWorld(g,galleryLength(g)+LINK_GAP+RAMP+SECTION,0),
+            heading:Math.atan2(-Math.sin(g.heading),-Math.cos(g.heading)),sections:1,blocked:false};
+          const reason=safeLine(s,m,ramp);
+          if(reason)return reason;
+          updated.push({site:previous.site,gallery:ramp});
+        }
+        const target=updated[peer];
+        if(!('gallery' in target))return 'Sortie invalide';
+        const j=joinArches(gallery,target.gallery,false);
+        if(!j)return 'Fronts non alignés';
+        const other=field.galleries.find(q=>q.index===peer);
+        const local=other?joinArches(g,other,false):j;
+        if(!local)return 'Fronts non alignés';
+        let last=0;
+        for(let i=0;i<=64;i++){
+          const p=galleryWorld(g,galleryLength(g)+local.gap*i/64,local.offset*i/64);
+          const reason=unsafe(s,m,p,GALLERY_WIDTH,g.index,peer);
+          if(reason)return reason;
+          const y=m.nativeHeight(p.x,p.z);
+          if(i&&Math.abs(y-last)>.9*local.length/64)return 'Pente trop forte pour cette galerie';
+          last=y;
+        }
+        updated[g.index]={site:previous.site,gallery:{...gallery,link:peer}};
+        updated[peer]={site:target.site,gallery:{...target.gallery,link:g.index}};
+        return commit(updated,other?7:14,g.index);
+      }
       if(!extendGallery(gallery))return 'Longueur maximale de la galerie';
       const reason=safeLine(s,m,{...g,sections:gallery.sections},galleryLength(g),g.index);
       if(reason)return reason;
@@ -306,6 +378,7 @@ export function solarReading(s:SpeeState,m:TerrainModel):string{
   const current=atPassage(s,m);
   if(current){
     const {g,remaining}=current;
+    if(g.junction)return 'Galeries reliées · Sortie à '+metres(Math.max(0,exitDistance(g,current.d)));
     if(g.volume){
       const fall=fallAt(g.volume),p=fall&&galleryWorld(g,galleryLength(g)+fall.d,fall.t);
       if(p)return 'Gravats à '+metres(distance(p,s.player))+' · N pour déblayer';
@@ -313,7 +386,7 @@ export function solarReading(s:SpeeState,m:TerrainModel):string{
       return 'O · '+(slope===0?'Horizontal':slope>0?'Montée':'Descente')+' · '+g.volume.strokes.length+'/64'+
         (volumeGrid(g.volume).caverns?' · Grotte':'')+' · Sortie à '+metres(distance(g,s.player));
     }
-    if(current.underground&&!g.blocked&&remaining<=3)return 'Front · O pour creuser librement · J pour une galerie droite';
+    if(current.underground&&!g.blocked&&remaining<=3)return 'Front · O pour creuser librement · J pour prolonger · Vise vers le haut et J pour relier';
     return 'Galerie '+galleryLength(g)+' m · '+(g.blocked?'Gravats':'Front')+' à '+metres(Math.max(0,remaining));
   }
   const p=ahead(s,6.5),aim=field.pits.find(q=>distance(q,p)<1.6);

@@ -1,6 +1,6 @@
 import relief from './data/exoRelief.json';
-import {stream as water} from './data/exoIdentity.json';
-import {ride as reins} from './data/exoMounts.json';
+import exoIdentityData from './data/exoIdentity.json';
+import exoMountsData from './data/exoMounts.json';
 import {disturbBiosphere,stepBiosphere,type ResidentControl,type Surroundings} from './biosphere';
 import {clearOfGalleries,excavateGallery,validFloor,validGalleries} from './exoGalleries';
 import {GALLERY_WIDTH} from './gallery';
@@ -14,6 +14,9 @@ import type {Controls} from './simulation';
 import type {SpaceLog} from './space';
 
 export type {ExoDig,ExoGallery} from './exoTerrain';
+
+const {stream:water}=exoIdentityData;
+const {ride:reins}=exoMountsData;
 export type ExoAction='land'|'interact'|'dig'|'bore'|'carve'|'collapse';
 type Skiff=ExoPoint&{heading:number};
 export type ExoSurface=Skiff&{

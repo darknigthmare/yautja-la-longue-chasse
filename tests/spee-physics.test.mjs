@@ -113,3 +113,21 @@ test('Time compression preserves physical arrival time, speed envelope and landi
   assert(runs[1].speed>runs[0].speed-22&&runs[1].speed<=runs[0].speed);
   assert.deepEqual(runs[0].position,runs[1].position);
 });
+
+test('pod controls add downward thrust or brake without reversing and without changing the touchdown height',()=>{
+  const burn=verticalStep(3200,-80,15,1/60,'pod',false,-1);
+  const coast=verticalStep(3200,-80,15,1/60,'pod');
+  const brake=verticalStep(3200,-80,15,1/60,'pod',false,1);
+  assert.ok(burn.v<coast.v&&coast.v<brake.v);
+  assert.ok(burn.thrust<0&&brake.thrust>0);
+  for(const lift of [-1,0,1]){
+    let pos={y:3200,v:-80};
+    for(let i=0;i<24000&&!pos.arrived;i++){
+      const before=pos;
+      pos=verticalStep(before.y,before.v,15,1/60,'pod',false,lift);
+      assert.ok(pos.y<=before.y&&pos.v<=0&&pos.y>=15);
+      if(pos.arrived)assert.ok(Math.abs(before.v)<1,'safe final approach');
+    }
+    assert.ok(pos.arrived);assert.equal(pos.y,15);
+  }
+});

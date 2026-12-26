@@ -7,7 +7,8 @@ import { beginRecall, cancelRecall, insideShip, rebaseRecall, recallInfo, recall
   validRecall, type FlightRecall, type RecallHazard } from './planetRecall.ts';
 import { ATMOSPHERE, bankAngle, MAX_BANK, MAX_PITCH, SKIFF_LIMIT, WINCH_HOVER } from './planetFrame.ts';
 import {withCuts,validCuts,type EarthCut} from './earthCuts.ts';
-import { cityRoof } from './planetObstacles.ts';
+import {scanRevision,scansActive} from './planetScanContacts.ts';
+import { flightRoof } from './planetObstacles.ts';
 import {fieldKit} from './fieldKit.ts';
 import {baseBlocks,baseRoof,bays,walkSurface} from './fieldHabitat.ts';
 import { hasPlanetDEM, withoutPlanetDEM } from './planetDEM.ts';
@@ -38,8 +39,9 @@ const R=6371000, FLOOR=3, TOP=20000000, TAU=2*Math.PI;
 const modes=['Temps réel','Croisière','Transit','Grand trajet'];
 const caps=[1,32,64,512];
 const MAX_TURNS=192;
+const scanSeen=new WeakMap<PlanetFlight,number>();
 function roof(p:LatLon){
-  const city=cityRoof(p.lat,p.lon,9),base=baseRoof(fieldKit().snapshot(),p,9);
+  const city=flightRoof(p.lat,p.lon,9),base=baseRoof(fieldKit().snapshot(),p,9);
   return city===null?base:base===null?city:Math.max(city,base);
 }
 const structure=(p:LatLon)=>baseBlocks(fieldKit().snapshot(),p);
@@ -48,12 +50,15 @@ function canBoard(s:PlanetFlight){
   const path=inverseGeo(s,s.ship);
   if(path.metres>=13)return false;
   const kit=fieldKit().snapshot();
-  if(!kit.sites.length)return true;
+  if(!kit.sites.length&&!scansActive())return true;
   if(walkSurface(kit,s)?.room)return false;
-  for(let d=.35;d<path.metres;d+=.35)if(baseBlocks(kit,advanceGeo(s,path.heading,d),.3))return false;
+  for(let d=.35;d<path.metres;d+=.35){
+    const p=advanceGeo(s,path.heading,d);
+    if(baseBlocks(kit,p,.3)||scansActive()&&building(p))return false;
+  }
   return true;
 }
-const building=(p:LatLon)=>cityRoof(p.lat,p.lon,.42)!==null;
+const building=(p:LatLon)=>flightRoof(p.lat,p.lon,.42,2.4)!==null;
 const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
 const wrap=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
 const compass=(v:number)=>(v%TAU+TAU)%TAU;
@@ -722,6 +727,12 @@ export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number,linked=fals
   if(!Number.isFinite(dt)||dt<0) return;
   // The host can apply a drag before the first frame after closing the map.
   if(dt===0) {s.heading=compass(s.heading);return;}
+  // A finished PLY read replaces its prior LOD in one render pass.
+  // Recheck the craft, path, landing and winch before any subsequent motion.
+  if(scansActive()&&scanSeen.get(s)!==scanRevision()){
+    scanSeen.set(s,scanRevision());
+    rebasePlanetFlight(s,spec);
+  }
   const seconds=Math.min(dt,1),count=Math.ceil(seconds*60),slice=seconds/count;
   if(c.forward||c.right||c.lift||s.manual&&c.roll&&!s.onFoot) {
     if(s.recall)cancelRecall(s);

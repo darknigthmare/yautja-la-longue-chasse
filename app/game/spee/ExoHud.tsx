@@ -30,7 +30,7 @@ import type {LeapReadout} from './exoLeapSession';
 import type {HuntCommand} from './inputs';
 import {BOARD_RANGE,LAND_HEIGHT,DIG_LIMIT,type ExoAction} from './exoSurface';
 import {makeTerrain,rangeTo,travel} from './exoTerrain';
-import {MAX_SECTIONS,galleryFront} from './gallery';
+import {LINK_PITCH,exitDistance,MAX_SECTIONS,galleryFront} from './gallery';
 import {fallAt,aimSlope,volumeGrid,fallTarget} from './voxel';
 import {GALLERY_REACH} from './exoGalleries';
 import {BiosphereReadout} from './BiosphereReadout';
@@ -62,19 +62,20 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
   const tunnel=onFoot&&log.exoGalleries?.length?
     makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries).passage(e,e.underground):null;
   const volume=tunnel?.site.volume,rock=volume&&fallAt(volume),slope=aimSlope(e.pitch);
+  const joined=!!tunnel?.local.junction,up=e.pitch>=LINK_PITCH;
   const blocked=tunnel?.site.blocked||!!rock;
   const depth=tunnel?tunnel.d-galleryFront(tunnel.local):0;
   const collapse=volume&&tunnel&&fallTarget(volume,depth,tunnel.t,tunnel.floor,
     e.heading-tunnel.site.heading-travel(tunnel.site,tunnel.site.heading+Math.atan2(tunnel.t,tunnel.d),
       Math.hypot(tunnel.d,tunnel.t),b.radius).turn);
-  const remaining=tunnel?(rock?Math.hypot(tunnel.d-galleryFront(tunnel.local)-rock.d,tunnel.t-rock.t,tunnel.floor-rock.y):
+  const remaining=tunnel?(joined?exitDistance(tunnel.local,tunnel.d):rock?Math.hypot(tunnel.d-galleryFront(tunnel.local)-rock.d,tunnel.t-rock.t,tunnel.floor-rock.y):
     volume?Math.hypot(tunnel.d,tunnel.t):galleryFront(tunnel.local)-tunnel.d):0;
-  const instruction=tunnel?.open?'Rampe · Suivez les repères ambrés vers le front de taille':
+  const instruction=joined?'Galeries reliées · Repères cyan vers les deux sorties':tunnel?.open?'Rampe · Suivez les repères ambrés vers le front de taille':
     rock?'Éboulement · G à moins de 4,8 m pour déblayer':
     volume?'I pour percer · Vise vers le haut ou le bas pour changer de niveau · Repères cyan vers la sortie':
     tunnel?blocked?'Éboulement · G à moins de 3 m pour déblayer':
-    tunnel.site.sections===MAX_SECTIONS?'I pour creuser librement · Flèches cyan vers la sortie':
-    'À moins de 3 m · B pour prolonger ou I pour creuser librement':
+    tunnel.site.sections===MAX_SECTIONS?'I pour creuser · B en visant vers le haut pour relier':
+    'À moins de 3 m · I pour creuser · B pour prolonger ou relier en visant vers le haut':
     'B · Ouvrir une galerie à 3 m G · Forer à 5 m';
   const boards=!ship||ship.distance<=BOARD_RANGE;
   const hunting=!!hunt&&onFoot&&!tunnel,town=wild?.city,reading=!!mission?.memory||!!ruins?.text||!!camp?.talk||!!town?.notice,facing=!!ruins?.stela&&onFoot&&!tunnel&&!hunt?.trophy,
@@ -100,7 +101,7 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
   return <section aria-label="Exploration planétaire" className={atWork?css.atWork:undefined} data-exo-body={b.id}
     data-exo-galleries={log.exoGalleries?.length??0} data-exo-layer={tunnel?e.underground?'tunnel':'ramp':'surface'}
     data-exo-penetrated={!!volume&&depth>=1.5} data-exo-volume={volume?.strokes.length} data-exo-cavern={volume&&!!volumeGrid(volume).caverns}
-    data-exo-sections={tunnel?.site.sections} data-exo-blocked={blocked}
+    data-exo-linked={joined} data-exo-sections={tunnel?.site.sections} data-exo-blocked={blocked}
     data-exo-altitude={e.altitude} data-exo-ground={ground} data-exo-lat={e.lat} data-exo-lon={e.lon} data-exo-heading={e.heading}>
     {climate&&onFoot&&<ClimateEdge climate={climate}/>}
     <div className={base.mission+' '+css.place}>
@@ -120,7 +121,7 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
       <BiosphereReadout log={log}/>
     </div>
     <div className={base.telemetry}>
-      <small>{tunnel?blocked?'Éboulement':volume?'Sortie · à vol d’oiseau':'Front de taille':onFoot?expeditionHull(s).label:'Hauteur sol'}</small>
+      <small>{tunnel?joined?'Sortie la plus proche':blocked?'Éboulement':volume?'Sortie · à vol d’oiseau':'Front de taille':onFoot?expeditionHull(s).label:'Hauteur sol'}</small>
       <strong>{tunnel?remaining.toFixed(1)+' m':distance(ship?.distance??e.altitude)}</strong>
       {tunnel&&<div className={css.layer}>↓ {(-tunnel.floor).toFixed(1)} m · {volume?(volumeGrid(volume).caverns?'Grotte · ':'Forages · ')+volume.strokes.length+'/64':'Tronçon '+tunnel.site.sections+'/'+MAX_SECTIONS}</div>}
       {!onFoot&&<small data-air-layer>{airLayer(b,e.altitude)?.name??'Hors de l’air'}</small>}
@@ -177,11 +178,11 @@ export function ExoHud({rites,reserve,arena,council,event,wrath,hound,climate,mi
         <kbd>E</kbd>{camp.host?'S’asseoir avec '+camp.host.name:'Veiller au feu · '+camp.rest}</button>}
       {tent&&!gesture&&<button data-exo-action="camp" onClick={event=>{tent('camp');event.currentTarget.blur();}}><kbd>K</kbd>{camp!.fold?'Replier le camp':'Dresser le camp'}</button>}
       {onFoot&&!busy&&!saddled&&(tunnel?blocked:!ruins?.here&&!halt)&&action('dig','G',blocked?'Déblayer':'Forer',!!blocked,remaining>(rock?4.8:GALLERY_REACH))}
-      {tunnel?.underground&&!busy&&!saddled&&!blocked&&action('carve','I',!volume?'Forage libre':slope===0?'Horizontal':slope>0?'Montée':'Descente',
+      {tunnel?.underground&&!busy&&!saddled&&!blocked&&!joined&&action('carve','I',!volume?'Forage libre':slope===0?'Horizontal':slope>0?'Montée':'Descente',
         !!volume,!volume&&remaining>GALLERY_REACH)}
       {tunnel?.underground&&!busy&&!saddled&&volume&&!blocked&&action('collapse','⌫',collapse===undefined?'Plafond à 3,2 m requis':'Éboulement',false,collapse===undefined)}
-      {onFoot&&!busy&&!saddled&&!blocked&&!volume&&(tunnel||!ruins?.here&&!halt)&&action('bore','B',tunnel?'Prolonger':'Percer une galerie',!hunting,
-        remaining>GALLERY_REACH||tunnel?.site.sections===MAX_SECTIONS)}
+      {onFoot&&!busy&&!saddled&&!blocked&&!volume&&!joined&&(tunnel||!ruins?.here&&!halt)&&action('bore','B',tunnel?up?'Relier / seconde sortie':'Prolonger':'Percer une galerie',!hunting,
+        remaining>GALLERY_REACH||!up&&tunnel?.site.sections===MAX_SECTIONS)}
       {!tunnel&&!vein&&!gesture&&!mount&&!riding&&!(hunting&&steed?.offer)&&!post&&!(outside&&(camp?.host||camp?.home))&&(!hunting||boards&&!hunt.trophy&&!wild?.gather)&&(!assist||e.altitude<=LAND_HEIGHT)&&action('interact','E',onFoot?'Embarquer':landed?'Sortir':'Se poser',!onFoot,
         ship?ship.distance>BOARD_RANGE:e.altitude>LAND_HEIGHT)}
       {!onFoot&&action('land','N',assist?'Pilotage libre':'Rejoindre l’orbite')}

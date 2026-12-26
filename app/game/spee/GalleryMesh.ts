@@ -2,7 +2,7 @@ import * as T from 'three';
 import {cellCoords,cellKey,levelY,occupied,volumeGrid,PITCH,fallAt,type Volume} from './voxel';
 import {
   GALLERY_LIMIT,GALLERY_WIDTH as W,RAMP,SECTION,DEPTH,
-  galleryFront,galleryWorld,rampFloor,tunnelRoof,type Gallery,
+  bridgePoint,galleryFront,galleryWorld,rampFloor,tunnelRoof,type Gallery,
 } from './gallery';
 
 /** Cut a real aperture in the original ground, leaving the roof beyond
@@ -168,7 +168,7 @@ export function buildGallery(g:Gallery,surface:Surface,kind:GalleryKind='rock'){
         const t=W*(2*j/slices-1),u=W*(2*(j+1)/slices-1);
         stone.quad(row.roof[j],row.roof[j+1],point(RAMP,u,.09),point(RAMP,t,.09),wallColor,variation);
       }
-      if(next===end&&!g.volume)stone.quad(row.floor[j],row.floor[j+1],row.roof[j+1],row.roof[j],
+      if(next===end&&!g.volume&&!g.junction)stone.quad(row.floor[j],row.floor[j+1],row.roof[j+1],row.roof[j],
         g.blocked?0xa66946:0x5c4942,.52+.1*Math.sin(j*23));
     }
     for(const side of [-1,1]){
@@ -214,6 +214,32 @@ export function buildGallery(g:Gallery,surface:Surface,kind:GalleryKind='rock'){
       const edge=[point(end+.01,t-.52,h-.44),point(end+.01,t+.52,h-.44),
         point(end+.01,t+.52,h+.44),point(end+.01,t-.52,h+.44)];
       for(let k=0;k<4;k++)stone.triangle(apex,edge[k],edge[(k+1)%4],0xba7650,.7+.18*Math.sin(i*12+j+k));
+    }
+  }
+  if(g.junction?.draw){
+    const steps=Math.ceil(g.junction.length*2);
+    const at=(u:number,t:number,h:number)=>{
+      const p=bridgePoint(g,u,t);
+      return point(p.d,p.t,h);
+    };
+    for(let i=0;i<steps;i++){
+      const a=i/steps,b=(i+1)/steps;
+      for(let j=0;j<slices;j++){
+        const t=W*(2*j/slices-1),v=W*(2*(j+1)/slices-1);
+        stone.quad(at(a,t,-DEPTH),at(a,v,-DEPTH),at(b,v,-DEPTH),at(b,t,-DEPTH),stoneColor,.68);
+        const roof=tunnelRoof(t),high=tunnelRoof(v);
+        stone.quad(at(a,t,roof),at(b,t,roof),at(b,v,high),at(a,v,high),wallColor,.51);
+        if(i%8===0)lights.quad(at(a,t,roof-.05),at(a,v,high-.05),
+          at(a+.2/steps,v,high-.05),at(a+.2/steps,t,roof-.05),0x6ae8ee);
+      }
+      for(const side of [-1,1]){
+        const t=side*W,h=tunnelRoof(t);
+        stone.quad(at(a,t,-DEPTH),at(b,t,-DEPTH),at(b,t,h),at(a,t,h),wallColor,.62);
+        if(i%4===0){
+          const u=a<.5?a:b,v=a<.5?b:a;
+          lights.triangle(at(u,t*.90,-DEPTH+.06),at(v,t*.74,-DEPTH+.06),at(v,t*.90,-DEPTH+.06),0x6ae8ee,.98);
+        }
+      }
     }
   }
   if(g.volume)buildVolume(g.volume,end,point,stone,lights);

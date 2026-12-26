@@ -7,6 +7,7 @@ import type {SpaceLog} from './space';
 export const ANIMAL_LIMIT=48;
 const STEP=.125,TAU=2*Math.PI;
 export const ARCHIVE_LIMIT=12;
+export const SOIL_LIMIT=64;
 const DISTANT_TICKS=64;
 export const MATURITY=42;
 export const SENSE_RANGE=147;
@@ -18,31 +19,68 @@ type Grazer=ExoPoint&{home:ExoPoint;heading:number;seed:number;stride:number};
 type Activity='graze'|'flee'|'hunt'|'migrate'|'rest';
 const activities:Activity[]=['graze','flee','hunt','migrate','rest'];
 export type Resident=Grazer&{
-  hunter:boolean;energy:number;age:number;rest:number;activity:Activity;plot:number;
+  origin?:RegionIndex;hunter:boolean;energy:number;age:number;rest:number;activity:Activity;plot:number;
 };
 export type Plot=ExoPoint&{food:number;stress:number;litter:number};
 type Away={ticks:number;pending:number;births:number;kills:number;migrations:number;losses:number};
 export type Habitat=RegionIndex&{
   system:string;body:string;ticks:number;plots:(Plot|null)[];animals:Resident[];
   births:number;kills:number;losses:number;migrations:number;drills:number;
-  away?:Away;
+  away?:Away;crossings?:{arrivals:number;departures:number};
 };
 // Cold cells have no render objects. Preserve the seed exactly, quantise
 // coordinates to 1e-8 degrees, angles to 1e-5 radians and timers to 1 ms.
-type PackedAnimal=[number,number,number,number,number,number,number,number,number,number,number,number,number];
+type PackedAnimal=[number,number,number,number,number,number,number,number,number,number,number,number,number,...([]|[number,number,number])];
 type Archive=Omit<Habitat,'animals'>&{animals:PackedAnimal[]};
-export type Biosphere={regions:Habitat[];fraction:number;archive?:Archive[]};
+// After eviction, retain counters and the 27 forage patches of worked
+// land. Each cell stores three 8-bit channels (food, stress, litter).
+type Soil=Omit<Habitat,'animals'|'plots'|'away'>&{patches:number[]};
+export type Biosphere={regions:Habitat[];fraction:number;archive?:Archive[];soils?:Soil[]};
+
+function preserve(life:Biosphere,h:Archive){
+  if(!h.drills)return;
+  const {system,body,x,y,z,ticks,births,kills,losses,migrations,drills,crossings}=h;
+  const byte=(n:number)=>Math.round(n*255);
+  const patches=h.plots.map(p=>p?byte(p.food)*65536+byte(p.stress)*256+byte(p.litter):-1);
+  const soils=life.soils??=[];
+  soils.unshift({system,body,x,y,z,ticks,births,kills,losses,migrations,drills,...crossings&&{crossings},patches});
+  if(soils.length>SOIL_LIMIT)soils.pop();
+}
+function restore(life:Biosphere,h:Habitat,fresh:Habitat[]){
+  const i=life.soils?.findIndex(q=>q.body===h.body&&q.system===h.system&&regionKey(h)===regionKey(q))??-1;
+  if(i>=0){
+    const {patches,...history}=life.soils!.splice(i,1)[0];
+    Object.assign(h,history);
+    h.plots.forEach((p,k)=>{
+      const v=patches[k];
+      if(p&&v>=0){p.food=(v>>16)/255;p.stress=((v>>8)&255)/255;p.litter=(v&255)/255;}
+    });
+  }
+  // An animal born here may still be alive in a neighbouring cell.
+  const away=new Set<number>();
+  for(const q of [...fresh,...life.regions,...life.archive??[]]){
+    if(q.system!==h.system||q.body!==h.body||!q.crossings?.arrivals)continue;
+    for(const a of q.animals){
+      if(Array.isArray(a)){
+        if(a[13]===h.x&&a[14]===h.y&&a[15]===h.z)away.add(a[0]);
+      }else if(a.origin&&regionKey(a.origin)===regionKey(h))away.add(a.seed);
+    }
+  }
+  if(away.size)h.animals=h.animals.filter(a=>!away.has(a.seed));
+  return h;
+}
 
 function pack(h:Habitat):Archive{
   return {...h,animals:h.animals.map(a=>[a.seed,Math.round(a.lat*1e8),Math.round(a.lon*1e8),
     Math.round(a.home.lat*1e8),Math.round(a.home.lon*1e8),Math.trunc(a.heading*1e5),
     Math.trunc(a.stride*1e5),Math.round(a.age*1000),Math.max(1,Math.round(a.energy*1e6)),
-    Math.round(a.rest*1000),a.plot,Number(a.hunter),activities.indexOf(a.activity)])};
+    Math.round(a.rest*1000),a.plot,Number(a.hunter),activities.indexOf(a.activity),
+    ...(a.origin?[a.origin.x,a.origin.y,a.origin.z] as const:[] as const)])};
 }
 function unpack(h:Archive):Habitat{
-  return {...h,animals:h.animals.map(([seed,lat,lon,u,v,heading,stride,age,energy,rest,plot,hunter,activity])=>
+  return {...h,animals:h.animals.map(([seed,lat,lon,u,v,heading,stride,age,energy,rest,plot,hunter,activity,x,y,z])=>
     ({seed,lat:lat/1e8,lon:lon/1e8,home:{lat:u/1e8,lon:v/1e8},heading:heading/1e5,stride:stride/1e5,
-      age:age/1000,energy:energy/1e6,rest:rest/1000,plot,hunter:!!hunter,activity:activities[activity]}))};
+      age:age/1000,energy:energy/1e6,rest:rest/1000,plot,hunter:!!hunter,activity:activities[activity],...x!==undefined&&{origin:{x,y:y!,z:z!}}}))};
 }
 
 type Steering={heading:number;rate:number;limit?:number};
@@ -132,7 +170,7 @@ function load(log:SpaceLog,e:ExoSurface,b:StarNode,system:string,terrain:ExoTerr
     let resident=life.regions.find(same);
     if(!resident){
       const i=life.archive?.findIndex(same)??-1;
-      resident=i>=0?unpack(life.archive!.splice(i,1)[0]):makeHabitat(index,b,system,terrain);
+      resident=i>=0?unpack(life.archive!.splice(i,1)[0]):restore(life,makeHabitat(index,b,system,terrain),fresh);
     }
     if(resident.away?.pending)distantCycle(resident,b,terrain);
     fresh.push(resident);
@@ -140,7 +178,10 @@ function load(log:SpaceLog,e:ExoSurface,b:StarNode,system:string,terrain:ExoTerr
   const warm=[...fresh,...life.regions.filter(r=>!fresh.includes(r))];
   if(warm.length>REGION_LIMIT){
     const displaced=warm.splice(REGION_LIMIT).filter(h=>h.animals.length||h.plots.some(Boolean)||h.drills);
-    if(displaced.length)life.archive=[...displaced.map(pack),...life.archive??[]].slice(0,ARCHIVE_LIMIT);
+    if(displaced.length){
+      life.archive=[...displaced.map(pack),...life.archive??[]];
+      while(life.archive.length>ARCHIVE_LIMIT)preserve(life,life.archive.pop()!);
+    }
   }
   life.regions=warm;
   return fresh;
@@ -162,9 +203,15 @@ function blocked(terrain:ExoTerrain,p:ExoPoint){
   const {x,y,z}=geoid(p,terrain.radius);
   return !!terrain.cut(x,y,z)||!!terrain.opening?.(x,y,z);
 }
-function quality(h:Habitat,i:number,plot:Plot){
+function quality(h:Habitat|Archive,i:number,plot:Plot){
   const season=.79+.21*Math.cos(h.ticks*STEP*.039+i*4.77);
   return plot.food*(1-plot.stress)*season;
+}
+// Trophy and encounter ids remain tied to the birth cell. Leave space
+// for fleeing around the new range without exceeding that identity bound.
+function natalDistance(p:ExoPoint,h:RegionIndex,r:number){
+  const q=geoid(p,r);
+  return Math.hypot(q.x-(h.x+.5)*REGION_SIZE,q.y-(h.y+.5)*REGION_SIZE,q.z-(h.z+.5)*REGION_SIZE);
 }
 function migrate(h:Habitat,a:Resident,r:number,terrain:ExoTerrain){
   const home=h.plots[a.plot]!;
@@ -178,7 +225,7 @@ function migrate(h:Habitat,a:Resident,r:number,terrain:ExoTerrain){
     const distance=rangeTo(a,p,r).distance;
     // Large diagonal transfers are too expensive for an exhausted animal.
     const gain=score-distance*.0005;
-    if(gain>best&&distance>32&&distance<165&&!blocked(terrain,p)){best=gain;index=i;}
+    if(gain>best&&(!a.origin||natalDistance(p,a.origin,r)<390)&&distance>32&&distance<165&&!blocked(terrain,p)){best=gain;index=i;}
   }
   if(index===a.plot)return;
   const target=h.plots[index]!;
@@ -318,7 +365,7 @@ export function lifeNow(log:SpaceLog){
   }
   return text;
 }
-/** An empty range does not stay empty: a pair or a small family walks in from the next region, out of sight. */
+/** A fallback for severely depleted ranges lacking enough incoming migrants. */
 function settle(h:Habitat,e:ExoPoint,terrain:ExoTerrain){
   const grazers=h.animals.filter(a=>!a.hunter).length,hunters=h.animals.length-grazers;
   const hunter=grazers>14&&hunters<2;
@@ -446,7 +493,7 @@ function evolve(h:Habitat,e:ExoSurface,b:StarNode,terrain:ExoTerrain,controlled?
     if(graze(a,visitor,b.radius,h.ticks*STEP,STEP,steer))a.activity='flee';
     // Avoid open ramps, cut rims and the parked shuttle. A newly excavated
     // site can overlap a resident, which must be allowed to leave it.
-    if(blocked(terrain,a)&&!blocked(terrain,was)||e.ship&&rangeTo(a,e.ship,b.radius).distance<6&&
+    if(a.origin&&natalDistance(a,a.origin,b.radius)>=REGION_SIZE*2-2||blocked(terrain,a)&&!blocked(terrain,was)||e.ship&&rangeTo(a,e.ship,b.radius).distance<6&&
        rangeTo(was,e.ship,b.radius).distance>=6){
       Object.assign(a,was);a.heading=wrap(a.heading+Math.PI*.61);
     }
@@ -472,7 +519,7 @@ function distantCycle(h:Habitat,b:StarNode,terrain:ExoTerrain){
     const heading=steer?.heading??Math.sin(h.ticks*.02125+a.seed*249)*1.6+a.seed*121;
     const ds=Math.min(steer?.limit??Infinity,(steer?.rate??.35)*seconds);
     const q=travel(a,heading,ds,b.radius);
-    if(!blocked(terrain,q)){
+    if(!blocked(terrain,q)&&(!a.origin||natalDistance(q,a.origin,b.radius)<REGION_SIZE*2-2)){
       a.lat=q.lat;a.lon=q.lon;a.heading=wrap(heading+q.turn);
       a.stride=(a.stride+ds*3.4)%TAU;
     }
@@ -493,6 +540,66 @@ function due(h:Habitat|Archive){
 function simulateAway(log:SpaceLog,h:Habitat){
   const b=starSystem(h.system)!.bodies.find(n=>n.id===h.body)!;
   distantCycle(h,b,makeTerrain(b,log.exoDigs,h.system,log.exoGalleries));
+}
+
+// One staggered check per region per 16 seconds. A real animal changes
+// home and walks there. No new seed, instant travel or second metabolism.
+function exchange(log:SpaceLog,life:Biosphere,source:Habitat|Archive,distant:boolean,visitor:ExoSurface|undefined,controlled?:ResidentControl){
+  const adjacent=(q:Habitat|Archive)=>q!==source&&q.system===source.system&&q.body===source.body&&
+    Math.max(Math.abs(q.x-source.x),Math.abs(q.y-source.y),Math.abs(q.z-source.z))<=1&&
+    q.animals.length<ANIMAL_LIMIT&&q.plots.some(Boolean);
+  const neighbours=[...life.regions,...life.archive??[]].filter(adjacent);
+  if(!neighbours.length)return;
+  const b=starSystem(source.system)!.bodies.find(n=>n.id===source.body)!;
+  const r=b.radius,terrain=makeTerrain(b,log.exoDigs,source.system,log.exoGalleries);
+  const cold=new Map<number,Habitat>();
+  function sync(region:Habitat|Archive){
+    const i=life.archive?.indexOf(region as Archive)??-1;
+    const h=i<0?region as Habitat:unpack(region as Archive);
+    if(h.away?.pending)distantCycle(h,b,terrain);
+    if(i>=0)cold.set(i,h);
+    return h;
+  }
+  const donor=sync(source);
+  const hunters=donor.animals.filter(a=>a.hunter).length;
+  let best=.085,choice:{a:Resident;to:Habitat|Archive;plot:number}|undefined;
+  for(const a of donor.animals){
+    if(a.age<MATURITY||a.energy<.38||a.activity==='hunt'||a.activity==='flee'||a.activity==='migrate'||
+      (a.hunter?hunters<=2:donor.animals.length-hunters<=6)||controlled?.(donor,a))continue;
+    const qualityHere=quality(donor,a.plot,donor.plots[a.plot]!);
+    const origin=a.origin??donor;
+    for(const to of neighbours){
+      const relief=(donor.animals.length-to.animals.length)/ANIMAL_LIMIT;
+      if(a.hunter&&to.animals.length<10)continue;
+      for(let i=0;i<to.plots.length;i++){
+        const p=to.plots[i];
+        if(!p||p.food<.21||p.stress>.45)continue;
+        const gain=quality(to,i,p)-qualityHere+relief*.26;
+        if(gain<=best)continue;
+        const distance=rangeTo(a,p,r).distance,score=gain-distance*.0007;
+        if(distance>172||score<=best||natalDistance(p,origin,r)>390||blocked(terrain,p)||
+          terrain.taken?.(p,6)||visitor?.ship&&rangeTo(visitor.ship,p,r).distance<10)continue;
+        best=score;choice={a,to,plot:i};
+      }
+    }
+  }
+  if(choice){
+    const {a,to,plot}=choice,target=sync(to);
+    if(target.animals.length<ANIMAL_LIMIT&&!target.animals.some(v=>v.seed===a.seed)){
+      const {x,y,z}=a.origin??donor;
+      if(regionKey(target)===regionKey({x,y,z}))delete a.origin;
+      else a.origin={x,y,z};
+      a.home=point(target.plots[plot]!);a.plot=plot;a.activity='migrate';
+      donor.animals.splice(donor.animals.indexOf(a),1);
+      target.animals.push(a);
+      (donor.crossings??={arrivals:0,departures:0}).departures++;
+      (target.crossings??={arrivals:0,departures:0}).arrivals++;
+      donor.migrations++;
+      if(distant&&donor.away)donor.away.migrations++;
+      societies.delete(donor);societies.delete(target);
+    }
+  }
+  for(const [i,h] of cold)life.archive![i]=pack(h);
 }
 
 /** Fixed 8 Hz ecosystem clock. An optional controller replaces the visitor alarm;
@@ -523,11 +630,18 @@ export function stepBiosphere(log:SpaceLog,seconds:number,controlled?:ResidentCo
       simulateAway(log,restored);
       life.archive[i]=pack(restored);
     }
+    const total=life.regions.length+(life.archive?.length??0);
+    for(let i=0;i<total;i++){
+      const h=i<life.regions.length?life.regions[i]:life.archive![i-life.regions.length];
+      if(h.animals.length<4||(h.ticks+(h.away?.pending??0)+17*h.x+29*h.y+43*h.z)%128)continue;
+      const here=current?.system===h.system&&current.b.id===h.body;
+      exchange(log,life,h,i>=regions.length,here?current.e:undefined,here?controlled:undefined);
+    }
   }
 }
-export function disturbBiosphere(log:SpaceLog,site:ExoPoint){
+export function disturbBiosphere(log:SpaceLog,site:ExoPoint,newOpening=false){
   const current=active(log);
-  if(!current||current.e.underground)return;
+  if(!current||current.e.underground&&!newOpening)return;
   const {e,b,system}=current;
   const terrain=makeTerrain(b,log.exoDigs,system,log.exoGalleries);
   const regions=load(log,e,b,system,terrain);
@@ -559,11 +673,12 @@ export function biosphereAudit(log:SpaceLog){
   const {e,b}=current,regions=localHabitats(log.biosphere,e,b);
   if(!regions.length)return;
   let forage=0,stress=0,litter=0,patches=0,grazers=0,hunters=0,juveniles=0,fleeing=0,tracking=0,moving=0;
-  let births=0,kills=0,migrations=0,losses=0,drills=0;
+  let births=0,kills=0,migrations=0,losses=0,drills=0,arrivals=0,departures=0;
   let awayBirths=0,awayKills=0,awayMigrations=0,awayLosses=0,awayTicks=0;
   for(const region of regions){
     births+=region.births;kills+=region.kills;migrations+=region.migrations;
     losses+=region.losses;drills+=region.drills;
+    arrivals+=region.crossings?.arrivals??0;departures+=region.crossings?.departures??0;
     if(region.away){
       awayBirths+=region.away.births;awayKills+=region.away.kills;
       awayLosses+=region.away.losses;awayMigrations+=region.away.migrations;
@@ -581,7 +696,7 @@ export function biosphereAudit(log:SpaceLog){
       if(a.activity==='migrate')moving++;
     }
   }
-  return {grazers,hunters,juveniles,fleeing,tracking,moving,births,kills,losses,migrations,drills,
+  return {grazers,hunters,juveniles,fleeing,tracking,moving,births,kills,losses,migrations,drills,arrivals,departures,
     awayBirths,awayKills,awayLosses,awayMigrations,awaySeconds:Math.floor(awayTicks*STEP),
     litter:Math.round(100*litter/Math.max(1,patches)),food:Math.round(100*forage/Math.max(1,patches)),stress:Math.round(100*stress)};
 }
@@ -591,10 +706,14 @@ const inRange=(n:number,min:number,max:number)=>Number.isFinite(n)&&min<=n&&n<=m
 const coord=(p:ExoPoint)=>inRange(p.lat,-90,90)&&inRange(p.lon,-180,180);
 const count=(n:number)=>Number.isSafeInteger(n)&&n>=0&&n<=1e12;
 function validHabitat(h:Habitat){
-  if(!shape(h,h?.away===undefined?13:14)||![h.x,h.y,h.z].every(Number.isSafeInteger)||
+  if(!shape(h,13+Number(h?.away!==undefined)+Number(h?.crossings!==undefined))||![h.x,h.y,h.z].every(Number.isSafeInteger)||
     typeof h.system!=='string'||typeof h.body!=='string'||
     ![h.ticks,h.births,h.kills,h.migrations,h.losses,h.drills].every(count)||
     !Array.isArray(h.plots)||h.plots.length!==27||!Array.isArray(h.animals)||h.animals.length>ANIMAL_LIMIT)return false;
+  if(h.crossings!==undefined){
+    const q=h.crossings;
+    if(!shape(q,2)||!count(q.arrivals)||!count(q.departures)||q.departures>h.migrations)return false;
+  }
   if(h.away!==undefined){
     const a=h.away;
     if(!shape(a,6)||![a.ticks,a.pending,a.births,a.kills,a.migrations,a.losses].every(count)||
@@ -617,38 +736,59 @@ function validHabitat(h:Habitat){
     if(regionKey(regionOf(pos))!==key||plotIndex(pos)!==i)return false;
   }
   const seeds=new Set<number>();
+  let immigrants=0;
   for(const a of h.animals){
-    if(!shape(a,12)||!coord(a)||!shape(a.home,2)||!coord(a.home)||!local(a.home)||!local(a)||
+    if(!shape(a,12+Number(a?.origin!==undefined))||!coord(a)||!shape(a.home,2)||!coord(a.home)||!local(a.home)||!local(a)||
       !inRange(a.seed,0,1)||a.seed===1||seeds.has(a.seed)||!inRange(a.heading,-Math.PI,Math.PI)||
       !inRange(a.stride,0,TAU)||!inRange(a.age,0,880)||!inRange(a.energy,0,1)||!a.energy||
       !inRange(a.rest,0,160)||typeof a.hunter!=='boolean'||!Number.isInteger(a.plot)||!h.plots[a.plot]||
       !activities.includes(a.activity)||
       a.hunter&&a.activity==='graze'||!a.hunter&&a.activity==='hunt')return false;
+    if(a.origin!==undefined){
+      const o=a.origin;
+      if(!shape(o,3)||![o.x,o.y,o.z].every(Number.isSafeInteger)||regionKey(o)===key||
+        ++immigrants>(h.crossings?.arrivals??0)||natalDistance(a,o,r)>=REGION_SIZE*2||
+        natalDistance(a.home,o,r)>420||
+        Math.abs(Math.hypot(o.x+.5,o.y+.5,o.z+.5)*REGION_SIZE-r)>REGION_SIZE*Math.sqrt(3)/2+10)return false;
+    }
     seeds.add(a.seed);
   }
   return true;
 }
 export function validBiosphere(value:unknown):value is Biosphere{
   const life=value as Biosphere;
-  if(!shape(value,life?.archive===undefined?2:3)||!inRange(life.fraction,0,STEP)||life.fraction===STEP||
+  if(!shape(value,2+Number(life?.archive!==undefined)+Number(life?.soils!==undefined))||!inRange(life.fraction,0,STEP)||life.fraction===STEP||
      life.archive!==undefined&&(!Array.isArray(life.archive)||life.archive.length>ARCHIVE_LIMIT)||
+     life.soils!==undefined&&(!Array.isArray(life.soils)||life.soils.length>SOIL_LIMIT)||
      !Array.isArray(life.regions)||life.regions.length>REGION_LIMIT)return false;
-  const seen=new Set<string>();
+  const seen=new Set<string>(),residents=new Set<string>();
   function accept(h:Habitat){
     if(!validHabitat(h))return false;
     const key=h.system+':'+h.body+':'+regionKey(h);
     if(seen.has(key))return false;
     seen.add(key);
+    for(const a of h.animals){
+      const id=h.system+':'+h.body+':'+regionKey(a.origin??h)+':'+a.seed;
+      if(residents.has(id))return false;
+      residents.add(id);
+    }
     return true;
   }
   if(!life.regions.every(accept))return false;
   for(const h of life.archive??[]){
     if(!Array.isArray(h?.animals)||h.animals.length>ANIMAL_LIMIT)return false;
     for(const a of h.animals){
-      if(!Array.isArray(a)||a.length!==13||!a.every((v,i)=>i?Number.isSafeInteger(v):Number.isFinite(v))||
+      if(!Array.isArray(a)||a.length!==13&&a.length!==16||!a.every((v,i)=>i?Number.isSafeInteger(v):Number.isFinite(v))||
         (a[11]!==0&&a[11]!==1))return false;
     }
     if(!accept(unpack(h)))return false;
+  }
+  for(const soil of life.soils??[]){
+    if(!shape(soil,12+Number(soil?.crossings!==undefined))||!soil.drills||
+      !Array.isArray(soil.patches)||soil.patches.length!==27||
+      !soil.patches.every(n=>Number.isSafeInteger(n)&&n>=-1&&n<=0xffffff))return false;
+    const {patches,...h}=soil;
+    if(!accept({...h,plots:patches.map(()=>null),animals:[]}))return false;
   }
   return true;
 }

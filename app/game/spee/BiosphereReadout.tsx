@@ -30,6 +30,10 @@ export function BiosphereReadout({log}:{log:SpaceLog}){
         <dt>Prises des prédateurs</dt><dd>{a.kills}</dd>
         <dt>Autres décès</dt><dd>{a.losses}</dd>
         <dt>Départs en migration</dt><dd>{a.migrations}</dd>
+        {(a.arrivals>0||a.departures>0)&&<>
+          <dt>Arrivées d’autres régions</dt><dd>{a.arrivals}</dd>
+          <dt>Départs vers une autre région</dt><dd>{a.departures}</dd>
+        </>}
       </dl>
       {a.awaySeconds>0&&<>
         <strong>Dont en votre absence</strong>

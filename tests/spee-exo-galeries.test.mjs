@@ -22,7 +22,7 @@ const {outputFiles}=await build({
 });
 const {travel,makeTerrain,rangeTo,excavateGallery,ruinsNear,stepExo,exoLook,exoCommand,validExo,validBiosphere,
   newVoyage,START_JD,newStarflight,starCommand,starTarget,stepStarflight,starLanding,
-  RAMP,DEPTH,GALLERY_LIMIT,MAX_SECTIONS,galleryWorld,galleryMove,galleryFront,gallerySample,
+  joinArches,bridgePoint,RAMP,DEPTH,GALLERY_LIMIT,MAX_SECTIONS,galleryWorld,galleryMove,galleryFront,gallerySample,
   extendGallery,buildGallery,releaseGallery,galleryOpenings,ExoGround,galleryCamera,
   Raycaster,Vector3,MeshLambertMaterial,ShaderMaterial}=
   await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
@@ -319,5 +319,66 @@ test('both sloped forks support an underground reload and a walk back to the shi
     assert.equal(log.exo.underground,undefined);
     assert.ok(exoCommand(log,'interact'));
     assert.ok(validExo(clone(log)));
+  }
+});
+
+test('percement vers le haut, sauvegarde sous le raccord et traversée des deux rampes',()=>{
+  let log=visit();
+  assert.ok(exoCommand(log,'bore'));
+  walk(log,8);
+  log.exo.pitch=1;
+  assert.ok(exoCommand(log,'bore'),log.interstellar.warning);
+  assert.deepEqual(log.exoGalleries.map(g=>g.link),[1,0]);
+  assert.ok(validExo(clone(log)));
+  log.exo.pitch=0;
+  walk(log,1.8);
+  assert.ok(passage(log)?.local.junction);
+  assert.ok(log.exo.underground);
+  assert.equal(surface(log).passage(log.exo,false),null);
+  log=clone(log);
+  assert.ok(validExo(log));
+  assert.equal(exoCommand(log,'carve'),false);
+  for(const change of [g=>delete g.link,g=>g.link=1,g=>g.heading+=.75,g=>g.body='earth']){
+    const bad=clone(log);
+    change(bad.exoGalleries[1]);
+    assert.equal(validExo(bad),false);
+  }
+  walk(log,7.2);
+  const end=log.exoGalleries[1],r=surface(log).radius;
+  assert.ok(!log.exo.underground);
+  assert.ok(rangeTo(log.exo,end,r).distance<8);
+  walk(log,-14);
+  assert.ok(!log.exo.underground);
+  assert.ok(rangeTo(log.exo,log.exoGalleries[0],r).distance<9);
+  assert.ok(validExo(clone(log)));
+});
+
+test('deux fronts décalés partagent le même passage sans mur, trou ni double rendu',t=>{
+  const a={...gallery(),link:1},b={...gallery(),x:3,z:-48,heading:Math.PI+.09,link:0};
+  a.junction=joinArches(a,b,true);
+  b.junction=joinArches(b,a,false);
+  assert.ok(a.junction&&b.junction);
+  const groups=[a,b].map(g=>buildGallery(g,()=>0));
+  let bytes=0;
+  for(const root of groups){
+    assert.equal(root.children.length,2);
+    for(const mesh of root.children)for(const attr of Object.values(mesh.geometry.attributes)){
+      assert.ok(attr.array.every(Number.isFinite));
+      bytes+=attr.array.byteLength;
+    }
+  }
+  t.diagnostic('Deux galeries reliées, quatre maillages, '+bytes+' octets de sommets, normales et couleurs');
+  const ray=new Raycaster(new Vector3(0,-DEPTH+1.6,-17),new Vector3(0,0,-1),0,8);
+  assert.equal(ray.intersectObjects(groups,true).length,0);
+  for(let i=1;i<32;i++)for(const t of [-1.7,0,1.7]){
+    const p=bridgePoint(a,i/32,t),q=galleryWorld(a,p.d,p.t);
+    const left=gallerySample(a,q.x,q.z,true),right=gallerySample(b,q.x,q.z,true);
+    assert.ok(left.underground&&right.underground);
+    assert.ok(Math.abs(left.t+right.t)<.001);
+    assert.equal(gallerySample(a,q.x,q.z,false).underground,false);
+  }
+  for(const root of groups)releaseGallery(root);
+  for(const change of [{heading:.2},{x:11},{z:-69},{blocked:true}]){
+    assert.equal(joinArches(a,{...b,...change},true),undefined);
   }
 });

@@ -20,7 +20,7 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
       import {inlandWater} from './app/game/spee/planetWater.ts';
       import {selectScans} from './app/game/spee/planetScans.ts';
       import {START_JD} from './app/game/spee/physics.ts';
-      const r=new T.WebGLRenderer({preserveDrawingBuffer:true,antialias:true});
+      const r=new T.WebGLRenderer({preserveDrawingBuffer:true,antialias:true,stencil:true});
       const canvas=r.domElement;
       document.body.appendChild(canvas);
       r.setSize(640,360);
@@ -231,6 +231,34 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   await page.evaluate(()=>selectScans(null));
   const snow=await frame('snow',{...ground,jd:2461126.875});
   assert.ok(snow.rain&&snow.snow===1&&snow.scans.resident===0);
+  // Exercise the real render order, including the cloud pass and its viewport.
+  const snapshot=await page.evaluate(async opts=>{
+    const gpu=p.visibilityStats.gpu,gl=r.getContext();
+    const glErrors=[];
+    for(let i=0;i<5;i++){
+      glErrors.push(draw(opts).glError);
+      await new Promise(requestAnimationFrame);
+    }
+    const supported=gl.getContextAttributes()?.stencil&&
+      gl.getParameter(gl.DEPTH_BITS)===24&&gl.getParameter(gl.STENCIL_BITS)===8;
+    return {glErrors,supported,depth:gpu.depth,tested:gpu.tested,frustum:gpu.frustum};
+  },ground);
+  assert.deepEqual(snapshot.glErrors,[0,0,0,0,0]);
+  assert.ok(snapshot.tested>snapshot.frustum);
+  if(snapshot.supported){
+    assert.ok(snapshot.depth.passes>0,JSON.stringify(snapshot));
+    await page.waitForFunction(()=>p.visibilityStats.gpu.depth.solutions>0,null,{timeout:5000});
+    const depth=await page.evaluate(()=>p.visibilityStats.gpu.depth);
+    if(process.env.SPEE_QA_CAPTURE)console.log('Hi-Z',depth);
+    assert.ok(depth.boxes>=32&&depth.bytes>0&&depth.failures===0);
+    const rebased=await page.evaluate(opts=>{
+      draw({...opts,lat:opts.lat+.001});
+      return p.visibilityStats.gpu;
+    },ground);
+    assert.equal(rebased.occluded,0);
+    assert.equal(rebased.depth.boxes,0);
+    assert.equal(rebased.pending,0);
+  }
   await page.evaluate(()=>r.setSize(330,554));
   await frame('polar',{lat:90,lon:-180,agl:75000,pitch:-1.1});
   await frame('south-pole',{lat:-90,lon:0,agl:150000,pitch:-.64});

@@ -257,3 +257,33 @@ test('The arrival probe agrees with the full map on distant blocks, courtyards a
   assert.deepEqual(check(),result);
   assert.equal(result.filter(v=>v===null).length,11);
 });
+
+test('pitched roofs keep their ridge and suspended underside through all LODs, courtyards stay open',async()=>{
+  const {districtGeometry}=await import('../app/game/spee/cityArchitecture.ts');
+  const ring=[{x:-8,z:-4},{x:8,z:-4},{x:8,z:4},{x:-8,z:4}];
+  const base={id:'gabled',height:12,base:34,roof:46,ring,holes:[],roofHeight:2,minHeight:4,material:'brick',levels:2};
+  for(const mode of ['coarse','shell','all'])for(const [roofShape,ridge] of [['gabled',8],['hipped',4],['pyramidal',0]]){
+    const g=districtGeometry({id:'mvt-fixture'},[{...base,roofShape}],mode);
+    const pos=g.attributes.position;
+    assert.ok(Object.values(g.attributes).every(a=>a.array.every(Number.isFinite)));
+    const ys=Array.from({length:pos.count},(_,i)=>pos.getY(i));
+    assert.equal(Math.max(...ys),46);assert.equal(Math.min(...ys),38);
+    assert.ok(ys.includes(44));
+    for(const [i,y] of ys.entries())if(y===46){
+      assert.equal(Math.abs(pos.getX(i)),ridge);
+      assert.equal(Math.abs(pos.getZ(i)),0);
+    }
+    g.dispose();
+  }
+  const holes=[ring.map(p=>({x:p.x*.5,z:p.z*.5}))];
+  const g=districtGeometry({id:'mvt-fixture'},[{...base,roofShape:'hipped',holes}],'shell');
+  const pos=g.attributes.position;
+  let plan=0;
+  for(let i=0;i<g.index.count;i+=3){
+    const [a,b,c]=[0,1,2].map(j=>g.index.getX(i+j));
+    if([a,b,c].every(j=>pos.getY(j)===46))plan+=Math.abs(
+      (pos.getX(b)-pos.getX(a))*(pos.getZ(c)-pos.getZ(a))-(pos.getZ(b)-pos.getZ(a))*(pos.getX(c)-pos.getX(a)))/2;
+  }
+  assert.equal(plan,96);
+  g.dispose();
+});

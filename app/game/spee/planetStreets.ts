@@ -89,7 +89,8 @@ export class StreetStream {
   private focus='';
   private queue:Request[]=[];
   // One retired column of the 3×3 window, outside collision ownership.
-  // The decoder caps each survey at 12,000 building and 4,000 road points.
+  // Each survey has at most 12,000 building, 4,000 road and 4,096 cover
+  // vertices, plus 512 individually mapped trees.
   private readonly retired=new Map<string,Survey>();
   private readonly totals={requested:0,committed:0,evicted:0,aborted:0,reused:0};
   private zoom=14;

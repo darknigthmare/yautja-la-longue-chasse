@@ -1,6 +1,8 @@
 import type {Survey} from './planetObstacles.ts';
 
-// MVT 2.1 / OpenMapTiles. Only read structures and transport. All coordinates
+import {coverKind,vectorBuilding} from './osmStyles.ts';
+
+// MVT 2.1 / OpenMapTiles. Buildings, roads and vegetation. All coordinates
 // stay in tile space until clipping, so adjacent edges share the same posts.
 const decoder=new TextDecoder();
 type Tile={x:number;y:number;z?:number};
@@ -131,6 +133,8 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
     origin:geo(p,.5,.5),buildings:[],parks:[],water:[],roads:[],trees:[]};
   const point=([x,y]:Point)=>geo(p,x,y);
   let vertices=0,streets=0,features=0;
+  let leaves=0;
+  const trees=new Set<string>();
   const layers:Uint8Array[]=[];
   const root=new Wire(bytes);
   while(root.pos<bytes.length){
@@ -160,13 +164,14 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
       yield;
     }
     const blocks=name==='building';
-    if(!blocks&&name!=='transportation'&&name!=='road')continue;
+    const green=name==='landcover'||name==='landuse'||name==='park'||name==='natural'||name==='poi'||name==='tree';
+    if(!blocks&&!green&&name!=='transportation'&&name!=='road')continue;
     if(extent<256||extent>1048576)throw invalid();
     let batch=0;
     for(const item of items){
       if(++batch%32===0)yield;
       if(item.byteLength>131072)continue;
-      if(blocks?(vertices>=12000||survey.buildings.length>=2000):streets>=2000)break;
+      if(!green&&(blocks?(vertices>=12000||survey.buildings.length>=2000):streets>=2000))break;
       const props=new Map<string,string|number>();
       let geom:Uint8Array|undefined,type=0;
       new Wire(item).fields((k,v)=>{
@@ -182,10 +187,40 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
           }
         }
       });
-      if(!geom||type!==(blocks?3:2)||geom.length>65536)continue;
+      if(!geom||geom.length>65536)continue;
+      if(green){
+        const kind=props.get('subclass')??props.get('natural')??props.get('class')??name;
+        if(type===1&&(kind==='tree'||name==='tree')&&trees.size<512){
+          // Half-open tile edges ensure one owner per trunk, even in buffers.
+          for(const [p] of paths(geom,extent)){
+            if(trees.size>=512)break;
+            if(!p||p[0]<0||p[1]<0||p[0]>=1||p[1]>=1)continue;
+            const key=p.join(',');
+            if(!trees.has(key)){trees.add(key);survey.trees.push(point(p));}
+          }
+          continue;
+        }
+        const cover=coverKind(kind)??coverKind(props.get('class'));
+        if(!cover||type!==3||survey.parks.length>=256||leaves>=4096)continue;
+        let outer:Survey['parks'][number]|undefined;
+        for(const raw of paths(geom,extent)){
+          const hole=area(raw)<0;
+          if(!hole)outer=undefined;
+          const ring=clipped(raw);
+          if(ring.length<3||Math.abs(area(ring))<1e-10)continue;
+          if(leaves+ring.length>4096||(!hole&&survey.parks.length>=256))break;
+          leaves+=ring.length;
+          if(hole){if(outer)(outer.holes??=[]).push(ring.map(point));}
+          else{
+            outer={id:id+'-g'+survey.parks.length,cover,ring:ring.map(point)};
+            survey.parks.push(outer);
+          }
+        }
+        continue;
+      }
+      if(type!==(blocks?3:2))continue;
       if(blocks){
-        const h=Number(props.get('render_height')??props.get('height')??9);
-        const height=Number.isFinite(h)?Math.min(850,Math.max(2,h)):9;
+        const style=vectorBuilding(props);
         let outer:Survey['buildings'][number]|undefined;
         for(const raw of paths(geom,extent)){
           const hole=area(raw)<0;
@@ -196,7 +231,10 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
           vertices+=ring.length;
           if(hole){if(outer)(outer.holes??=[]).push(ring.map(point));}
           else{
-            outer={id:id+'-'+features++,height,ring:ring.map(point)};
+            outer={id:id+'-'+features++,...style,ring:ring.map(point)};
+            // A buffer cut is not a real gable end. Preserve the footprint
+            // and height but never build a second ridge along the tile seam.
+            if(style.roofShape&&raw.some(([x,y])=>x<0||y<0||x>1||y>1))delete outer.roofShape;
             survey.buildings.push(outer);
           }
         }

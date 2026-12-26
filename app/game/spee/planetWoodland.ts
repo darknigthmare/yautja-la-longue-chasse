@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {geoToECEF,wrapLongitude} from './geo.ts';
 import {cityIndexes,cityPaving,type CitySurvey} from './planetObstacles.ts';
+import type {Cover} from './osmStyles.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import type {Chart} from './planetGrid.ts';
 import {surfaceBiome,surfacePoint} from './planetSurface.ts';
@@ -14,6 +15,9 @@ const profiles={
   acacia:{height:6,width:.65,color:0x869340},
   pine:{height:12,width:.35,color:0x446638},
   palm:{height:10,width:.34,color:0x527433},
+  eucalypt:{height:16,width:.29,color:0x597c61},
+  orchard:{height:4.7,width:.54,color:0x63833d},
+  scrub:{height:1.55,width:.86,color:0x827937},
 };
 type Form=keyof typeof profiles;
 
@@ -26,7 +30,8 @@ export function canopy(lat:number,lon:number,height:number,biome:ReturnType<type
   const tropical=cold<25;
   const mediterranean=lat>29&&lat<46&&lon> -11&&lon<40;
   const savanna=tropical&&(biome==='grass'||biome==='desert')&&!mapped;
-  const form:Form=cold>53?'spruce':mediterranean?'pine':savanna?'acacia':
+  const australia=lat< -14&&lat> -44&&lon>112&&lon<154;
+  const form:Form=cold>53?'spruce':mediterranean?'pine':australia?'eucalypt':savanna?'acacia':
     tropical?(wet||mapped?'palm':'rainforest'):'oak';
   let chance=forest?.81:wet?.26:biome==='mountain'?.12:biome==='desert'?0:savanna?.09:.042;
   if(mapped)chance=.31;
@@ -34,11 +39,25 @@ export function canopy(lat:number,lon:number,height:number,biome:ReturnType<type
   return {form,chance:chance*edge,scale:(.45+.55*edge)*(mapped?.78:1)};
 }
 
+// Treat mapped land-use as a density mask. It is not a census of
+// individual trees. A mapped trunk always takes precedence over a stand.
+function stand(lat:number,lon:number,h:number,mapped:boolean,cover:Cover|undefined){
+  const biome=surfaceBiome(lat,lon,h);
+  const local=canopy(lat,lon,h,biome,mapped||cover==='park');
+  if(!local||mapped||!cover)return local;
+  if(cover==='grass')return;
+  if(cover==='forest')return canopy(lat,lon,h,'forest');
+  if(cover==='park')return local;
+  const edge=1-T.MathUtils.smoothstep(Math.abs(lat)+Math.max(0,h-300)*.012,57,70);
+  return {form:cover,chance:(cover==='orchard'?.95:.63)*edge,scale:local.scale};
+}
+
 function geometry(form:Form,detailed:boolean){
-  const pos:number[]=[],colors:number[]=[],indices:number[]=[];
+  const pos:number[]=[],colors:number[]=[],indices:number[]=[],leaves:number[]=[];
+  let leaf=0;
   const sides=detailed?8:5;
   const point=(x:number,y:number,z:number,r:number,g:number,b:number)=>{
-    pos.push(x,y,z);colors.push(r,g,b);
+    pos.push(x,y,z);colors.push(r,g,b);leaves.push(leaf);
   };
   function join(a:number,b:number,n:number){
     for(let i=0;i<n;i++){
@@ -47,16 +66,18 @@ function geometry(form:Form,detailed:boolean){
     }
   }
   const conifer=form==='spruce',palm=form==='palm',umbrella=form==='acacia'||form==='pine';
-  const top=palm?.91:conifer?.82:umbrella?.76:.6;
-  const lean=palm?.24:.045;
+  const shrub=form==='scrub',gum=form==='eucalypt';
+  const top=palm?.91:conifer?.82:umbrella?.76:shrub?.34:.6;
+  const lean=palm?.24:gum?.14:.045;
   const width=palm?.044:conifer?.064:.043;
   const n=detailed?7:4;
   for(let i=0;i<3;i++)for(let j=0;j<n;j++){
     const a=tau*j/n,r=width*[2.1,1,.65][i];
     const c=.16+i*.081;
-    point(lean*i*i/4+r*Math.sin(a),[-.065,.13,top][i],r*Math.cos(a),c,c*.65,c*.4);
+    point(lean*i*i/4+r*Math.sin(a),[-.065,.13,top][i],r*Math.cos(a),gum?c*2:c,gum?c*1.94:c*.65,gum?c*1.82:c*.4);
   }
   join(0,n,n);join(n,n*2,n);
+  leaf=1;
   if(palm){
     const steps=detailed?5:2;
     for(let i=0;i<(detailed?12:8);i++){
@@ -85,8 +106,10 @@ function geometry(form:Form,detailed:boolean){
           point(x+Math.sin(a)*radius,y+h*(v+bump*.063),z+Math.cos(a)*radius,t,t*1.04,t*.81);
         }
         if(j)join(previous,first,sides);
-        if(j===0||j===layers.length-1)
-          for(let k=1;k<sides-1;k++)indices.push(first,first+k,first+k+1);
+        for(let k=1;k<sides-1;k++){
+          if(!j)indices.push(first,first+k,first+k+1);
+          else if(j===layers.length-1)indices.push(first,first+k+1,first+k);
+        }
         previous=first;
       }
     };
@@ -97,17 +120,47 @@ function geometry(form:Form,detailed:boolean){
         crown(0,.4+.4*f,0,1-f*.63,(detailed?.23:.3)-.033*f,i);
       }
     }else{
-      const h=umbrella?.16:.33,y=1-h;
-      crown(lean,y,0,detailed?.73:1,h,.4);
+      const h=umbrella?.16:gum?.225:shrub?.47:.33,y=1-h;
+      crown(lean,y,0,detailed?(gum?.58:.73):1,h,.4);
       if(detailed)for(let i=0;i<5;i++){
-        const a=i*2.4;
-        crown(lean+.51*Math.sin(a),y-.046*(1+Math.sin(a)),.51*Math.cos(a),.52,h*(.64+.1*Math.cos(a)),i);
+        const a=i*2.4,s=Math.sin(a),c=Math.cos(a);
+        const length=gum?.63:.51;
+        const level=y-(gum?.1:.046)*(1+s);
+        if(!shrub){
+          // Tapered branches, connected to the trunk and to each outer
+          // cluster of leaves. Part of the same near instanced geometry.
+          const j=pos.length/3;
+          leaf=0;
+          for(let k=0;k<2;k++)for(let v=0;v<4;v++){
+            const angle=tau*v/4,r=k?.012:.031;
+            const lateral=r*Math.cos(angle),along=k?length:0;
+            point(lean*(k?1:.71)+s*along+c*lateral,(k?level:top*.77)+r*Math.sin(angle),
+              c*along-s*lateral,gum?.42:.22,gum?.41:.16,gum?.38:.095);
+          }
+          join(j,j+4,4);leaf=1;
+        }
+        crown(lean+length*s,level,length*c,gum?.38:.52,h*(.64+.1*c),i);
+        // Small irregular, opaque leaf sprays break up the close silhouette.
+        // No alpha sorting or new draw call, also in thermal view.
+        for(let k=0;k<6;k++){
+          const q=a+1.24*(k-2.5)/2.5,dx=Math.sin(q),dz=Math.cos(q);
+          const extension=(gum?.28:.39)+.055*Math.cos(23*q);
+          const x=lean+length*s+extension*dx,z=length*c+extension*dz;
+          const y=level+h*.29*Math.sin(11*q);
+          const j=pos.length/3,b=.09+.03*Math.sin(k*17);
+          point(x-b*dz,y,z+b*dx,.61,.72,.54);
+          point(x+b*dz,y-.08*h,z-b*dx,.63,.77,.53);
+          point(x+.16*dx,y+h*.32,z+.16*dz,1.14,1.22,.91);
+          point(x+.21*dx,y-h*.13,z+.21*dz,.81,.97,.68);
+          indices.push(j,j+1,j+2,j+2,j+1,j+3);
+        }
       }
     }
   }
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.setAttribute('leaf',new T.Uint8BufferAttribute(leaves,1));
   g.setIndex(indices);g.computeVertexNormals();
   return g;
 }
@@ -144,22 +197,25 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[]){
       seed=(Math.imul(seed,1664525)+1013904223)|0;
       return (seed>>>0)/4294967296;
     };
-    let park=false;
+    let cover:Cover|undefined;
     for(const district of districts)if(district.contains(lat,lon)){
       if(!district.ready)return;
       const p=district.locate(lat,lon);
       if(mapped){
         if(district.roof(p.x,p.z,.12)!==null)return;
-      }else if(district.park(p.x,p.z))park=true;
-      else if(district.trees.length||district.hasParks)return;
+      }else{
+        const mask=district.greenAt(p.x,p.z);
+        if(mask)cover??=mask;
+        else if(!district.streamed&&(district.trees.length||district.hasParks))return;
+      }
     }
     const sample=surfacePoint(lat,lon);
     if(sample.wet||sample.shore<1.6||(!mapped&&cityPaving(lat,lon,districts)))return;
-    const style=canopy(lat,lon,sample.height,surfaceBiome(lat,lon,sample.height),mapped||park);
+    const style=stand(lat,lon,sample.height,mapped,cover);
     if(!style||(!mapped&&random()>style.chance))return;
     const {form}=style;
     const shape=profiles[form];
-    const height=shape.height*style.scale*(.61+random()*.57);
+    const height=shape.height*style.scale*(form==='orchard'?.88+random()*.2:.61+random()*.57);
     const radius=shape.width*height*(.86+.25*random());
     const p=geoToECEF({lat,lon,altitude:sample.height});
     const foot=new T.Vector3(p.x,p.y,p.z).applyMatrix4(chart.inverse);
@@ -167,14 +223,26 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[]){
     const color=new T.Color(shape.color).multiplyScalar(.69+random()*.54);
     stems.push({form,matrix,color,height,mapped});
   };
+  const existing=new Set<string>();
   for(const district of districts)for(const [lon,lat] of district.treesAt(cell.lat,cell.lon)){
-    if(Math.floor(lat*scale)===row&&Math.floor((wrapLongitude(lon)+180)*cols/360)===column)
-      plant(lat,lon,Math.floor(lat*1e7)^Math.floor(lon*1e7),true);
+    if(stems.length>=48)break;
+    if(Math.floor(lat*scale)!==row||Math.floor((wrapLongitude(lon)+180)*cols/360)!==column)continue;
+    const key=lat.toFixed(7)+'/'+lon.toFixed(7);
+    if(existing.has(key))continue;
+    existing.add(key);
+    plant(lat,lon,Math.floor(lat*1e7)^Math.floor(lon*1e7),true);
   }
+  const orchards=districts.filter(d=>d.hasOrchards);
   for(let j=0;j<5;j++)for(let i=0;i<5;i++){
     let seed=Math.imul(row*5+j,0x6c078965)^Math.imul(column*5+i,0x5f356495);
     const jitter=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return .15+(seed>>>0)*.7/4294967296;};
-    plant(south+(j+jitter())/(scale*5),west+(i+jitter())*72/cols,seed,false);
+    const lat=south+(j+.5)/(scale*5),lon=west+(i+.5)*72/cols;
+    const planted=orchards.some(d=>{
+      const p=d.locate(lat,lon);
+      return d.greenAt(p.x,p.z)==='orchard';
+    });
+    if(planted)plant(lat,lon,seed,false);
+    else plant(south+(j+jitter())/(scale*5),west+(i+jitter())*72/cols,seed,false);
   }
   return stems;
 }
@@ -183,13 +251,45 @@ function treeMaterial(time:{value:number}){
   const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   material.onBeforeCompile=shader=>{
     shader.uniforms.treeTime=time;
-    shader.vertexShader='uniform float treeTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+    const shared='varying vec3 treeLocal; varying float treeLeaf;\n';
+    shader.vertexShader=shared+'attribute float leaf;uniform float treeTime;\n'+shader.vertexShader
+      .replace('#include <color_vertex>',`
+        #include <color_vertex>
+        treeLeaf=leaf;
+        if(leaf<.5)vColor.rgb=color;
+      `).replace('#include <begin_vertex>',`
       #include <begin_vertex>
       vec3 base=(modelMatrix*instanceMatrix[3]).xyz;
       float reach=distance(cameraPosition,base);
+      treeLocal=mat3(instanceMatrix)*position;
       float gust=sin(dot(instanceMatrix[3].xz,vec2(.17,.13))+treeTime*1.31);
       transformed.x+=.028*position.y*position.y*gust;
       transformed*=1.-smoothstep(171.,224.,reach);
+    `);
+    shader.fragmentShader=shared+`
+      float treeGrain(vec3 v){
+        v=fract(v*vec3(.11369,.13787,.10987));
+        v+=dot(v,v.yzx+19.19);
+        return fract((v.x+v.y)*v.z);
+      }
+    `+shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      // Metre-scale detail follows the stem through recentering. Fade each
+      // frequency before it reaches subpixel coverage during an approach.
+      float footprint=length(fwidth(treeLocal));
+      float fine=1.-smoothstep(.021,.08,footprint);
+      float coarse=1.-smoothstep(.09,.36,footprint);
+      if(treeLeaf>.5){
+        float clump=treeGrain(floor(treeLocal*vec3(3.1,5.3,3.8)));
+        float speck=treeGrain(floor(treeLocal*vec3(17.,34.,20.)));
+        diffuseColor.rgb*=1.+coarse*(clump-.5)*.49+fine*(speck-.5)*.63;
+        diffuseColor.r+=fine*.041*smoothstep(.71,.95,speck);
+      }else{
+        float grain=treeGrain(floor(treeLocal*vec3(58.,1.61,58.)));
+        float groove=treeGrain(floor(treeLocal*vec3(15.,.41,15.)));
+        diffuseColor.rgb*=(.62+.38*smoothstep(0.,2.2,treeLocal.y))*
+          (1.+fine*(grain-.5)*.61+coarse*(groove-.5)*.39);
+      }
     `);
   };
   return material;
@@ -291,11 +391,11 @@ export class Woodland {
       // decorative trees never change the landing controller's clearance.
       if(p.x*p.x+p.z*p.z<(f.onFoot?1.6:10)**2)continue;
       if(visibility&&!visibility.sphereVisible(p.x,p.y+h*.5,p.z,h*.96))continue;
-      const close=(tree.lod=detailBand(distance,[62],tree.lod))===0;
+      const close=(tree.lod=detailBand(distance*(visibility?.detailScale??1),[62],tree.lod))===0;
       const mesh=this.batch(tree.form,close);
       if(mesh.count>=mesh.instanceMatrix.count)continue;
       const c=this.tinted.copy(tree.color);
-      if(tree.form==='oak'&&season)c.lerp(this.foliage,season*.78);
+      if((tree.form==='oak'||tree.form==='orchard')&&season)c.lerp(this.foliage,season*.78);
       mesh.setMatrixAt(mesh.count,tree.matrix);
       mesh.setColorAt(mesh.count++,c);
       stats.drawn++;if(close)stats.detailed++;

@@ -1,3 +1,5 @@
+import {validWatch,type Watch} from './clanWatch';
+import {openExchange,settle} from './portMarket';
 import {stepStation} from './stationInterior';
 import {stepExo} from './exoSurface';
 import type {ResidentControl,Surroundings} from './biosphere';
@@ -53,6 +55,7 @@ const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 export const SOCKET=WINCH_SOCKET;
 export const ORBIT_HEIGHT=408000;
 export interface SpeeState {
+  watch?:Watch;
   solarCuts?:SolarCut[];
   sortie?:import('./planetFlight').PlanetFlight;
   space?:SpaceLog;
@@ -165,7 +168,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
     !finite(s.vertical,-3000,3000)||!finite(s.scan,0,1)||(s.thermal&&!s.mask)||(s.observed&&!s.visited)||
     (s.cloak||s.thermal)&&(!s.charge||s.phase!=='foot')||
     !Array.isArray(s.reports)||s.reports.length>512||new Set(s.reports).size!==s.reports.length||
-    !s.reports.every(validReport)) return false;
+    !s.reports.every(validReport)||s.watch!==undefined&&!validWatch(s.watch,s.time)) return false;
   const id=destination(s);
   if(s.space!==undefined){
     const log=s.space;
@@ -617,7 +620,7 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
       }
       break;
     case 'flight':{const v=s.vertical;enter(s,'landing');s.vertical=v;break;}
-    case 'release':s.player={...s.zone,y:s.ship.y-(s.insertion==='pod'?3.45:1.75)};s.yaw=Math.PI;s.pitch=-.45;enter(s,'fall');break;
+    case 'release':s.player={...s.zone,y:s.ship.y-(s.insertion==='pod'?3.45:1.75)};s.yaw=Math.PI;s.pitch=s.insertion==='pod'?-.18:-.45;enter(s,'fall');break;
     case 'landed':
       if(!m) return;
       if(s.observed) enter(s,remoteFlight(s)?'flight':'ascent');
@@ -730,7 +733,7 @@ export function trajectory(s:SpeeState) {
     return arcAt(s,s.progress,true);
 }
 
-function travel(s:SpeeState,m:TerrainModel|undefined,dt:number) {
+function travel(s:SpeeState,m:TerrainModel|undefined,dt:number,lift=0) {
   const fall=s.phase==='fall',up=s.phase==='ascent',landing=s.phase==='landing';
   const p=fall?s.player:s.ship, mode=fall?s.insertion:'ship';
   if(!up&&!fall&&!landing&&m) {
@@ -762,8 +765,8 @@ function travel(s:SpeeState,m:TerrainModel|undefined,dt:number) {
   const goal=up?(p.y<join?join:s.orbitHeight):fall?s.zone.y:landing?m!.height(p.x,p.z):
     Math.max(s.zone.y+(earth?vehicle[s.insertion].release:releaseHeight(id,s.insertion)),m?.clearance(p.x,p.z)??0);
   // All coordinates are local ENU, but the atmosphere uses altitude above sea level.
-  const next=earth?verticalStep(p.y+msl,s.vertical,goal+msl,dt,mode,landing):
-    spaceStep(id,p.y,s.vertical,goal,dt,mode,landing);
+  const next=earth?verticalStep(p.y+msl,s.vertical,goal+msl,dt,mode,landing,lift):
+    spaceStep(id,p.y,s.vertical,goal,dt,mode,landing,lift);
   if(!up&&!m&&next.y<approachHeight(id)) return;
   p.y=next.arrived?goal:next.y-msl;
   s.vertical=next.v;s.thrust=next.thrust;
@@ -927,6 +930,10 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
     }
     if(log.interior){
       navigate(log,neutral(),dt,missionJD(s));
+      if(log.interior.panel==='market'){
+        const x=log.charts?.exchange;
+        if(x)settle(x,s.time);else openExchange(log,s.time);
+      }
       stepStation(log,c,dt);s.physical+=dt;s.thrust=0;
       return;
     }
@@ -957,11 +964,17 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
   }
   if(segment==='transfer') {progressTransfer(s,dt*count,m);return;}
   if(segment==='ascent'||segment==='descent'||segment==='fall') {
+    const capsule=segment==='fall'&&s.insertion==='pod';
+    const lift=capsule?(c.lift||-c.forward):0;
+    if(capsule&&!s.third){
+      s.yaw=wrap(Math.PI+clamp(wrap(s.yaw-Math.PI)+c.right*dt,-.65,.65));
+      s.pitch=clamp(s.pitch,-.58,.42);
+    }
     // Every accelerated tick is an exact sequence of physical 60 Hz
     // ticks. Stop at contact instead of spending spare time after it.
     for(let i=0;i<count&&s.phase===segment;i++) {
       s.physical+=dt;
-      if(segment!=='fall'||m) travel(s,m,dt);
+      if(segment!=='fall'||m) travel(s,m,dt,lift);
     }
     return;
   }

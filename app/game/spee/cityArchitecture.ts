@@ -172,6 +172,27 @@ function geometry(city:Pick<City,'id'>,buildings:City['buildings'],mode:Detail,c
   return finish(geometrySteps(city,buildings,mode,cx,cz));
 }
 
+// A ridge inferred from a cut polygon or a courtyard would close streets
+// and courtyards. Limit pitched roofs to near-rectangular surveyed walls.
+type House=City['buildings'][number];
+function ridge({roofShape,roofHeight,ring,holes,height,minHeight=0}:House){
+  if(!roofShape||roofShape==='flat'||holes.length||ring.length!==4)return;
+  const length=(a:GroundPoint,b:GroundPoint)=>Math.hypot(a.x-b.x,a.z-b.z);
+  for(let i=0;i<4;i++){
+    const a=ring[i],b=ring[(i+1)%4],c=ring[(i+2)%4];
+    const l=length(a,b),w=length(b,c);
+    if(l<1||Math.abs((b.x-a.x)*(c.x-b.x)+(b.z-a.z)*(c.z-b.z))>.09*l*w)return;
+  }
+  const i=length(ring[0],ring[1])>=length(ring[1],ring[2])?0:1;
+  const a=ring[i],b=ring[i+1],c=ring[i+2],d=ring[(i+3)%4];
+  const width=length(a,d),long=length(a,b);
+  const rise=roofHeight??Math.min(width*.28,(height-minHeight)*.26,6);
+  const inset=roofShape==='pyramidal'?.5:roofShape==='hipped'?Math.min(.5,width/(2*long)):0;
+  const at=(t:number)=>({x:((a.x+d.x)*(1-t)+(b.x+c.x)*t)*.5,z:((a.z+d.z)*(1-t)+(b.z+c.z)*t)*.5});
+  const left=at(inset),right=inset===.5?left:at(1-inset);
+  return {a,b,c,d,left,right,rise,gable:inset===0};
+}
+
 export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['buildings'][number]>,mode:Detail,cx=0,cz=0) {
   const positions:number[]=[], colors:number[]=[], indices:number[]=[], uv:number[]=[], family:number[]=[];
   const stucco=[0xf1dfbb,0xffdda7,0xf0bc9b,0xf8e8d2,0xe5ddd7,0xd4c0a3];
@@ -198,44 +219,69 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
   let detail=0;
   const limit=typeof window!=='undefined'&&window.matchMedia?.('(pointer:coarse)').matches?3200:7200;
   let batch=0;
-  for (const {id,ring,holes,roof,base,height} of buildings) {
+  for (const house of buildings) {
+    const {id,ring,holes,roof,base,height,material,minHeight=0}=house;
+    const pitch=ridge(house);
+    const eave=roof-(pitch?.rise??0),ground=roof-height+minHeight;
+    const walls=eave-ground;
     if(batch>=128){yield;batch=0;}
     batch+=ring.length;
     let style=0;
     for (const digit of String(id)) style=(Math.imul(style,31)+digit.charCodeAt(0))>>>0;
     const tower=height>(american?40:29)||city.id==='singapore'&&height>10;
-    const wall=tower?2:american?style%4!==0?3:1:style%3===1?1:0;
-    const palette=tower?glass:wall===3?brick:stucco;
+    const wall=material==='brick'?3:material==='glass'||tower?2:material?1:american?style%4!==0?3:1:style%3===1?1:0;
+    const palette=wall===2?glass:wall===3?brick:stucco;
+    const tint=house.wallColor?parseInt(house.wallColor.slice(1),16):
+      material==='concrete'?0xbeb9b1:material==='wood'?0xad7e52:material==='stone'?0xc5b29b:palette[style%palette.length];
     const roofPaint=tower||american||alpine?zinc:clay;
-    color.setHex(roofPaint[(style>>>4)%roofPaint.length]);
-    kind=4;
-    const start=family.length;
+    const tiles=house.roofColor?parseInt(house.roofColor.slice(1),16):roofPaint[(style>>>4)%roofPaint.length];
     const angle=Math.atan2(ring[1].z-ring[0].z,ring[1].x-ring[0].x);
     const co=Math.cos(angle),si=Math.sin(angle);
-    const roofVertex=(p:GroundPoint)=>vertex(p,roof,p.x*co+p.z*si,p.z*co-p.x*si);
     const contour=ring.map(vector);
     const sign=T.ShapeUtils.isClockWise(contour)?-1:1;
+    const bottom=minHeight?ground:base-2;
     if(mode!=='trim') {
-      ring.forEach(roofVertex);
-      for(const hole of holes) hole.forEach(roofVertex);
-      for(const [a,b,c] of T.ShapeUtils.triangulateShape(contour,holes.map(h=>h.map(vector)))) {
-        indices.push(start+a,start+c,start+b);
+      const place=(p:GroundPoint,y:number)=>vertex(p,y,p.x*co+p.z*si,p.z*co-p.x*si);
+      const slab=(y:number,underside:boolean)=>{
+        const start=family.length;
+        ring.forEach(p=>place(p,y));
+        for(const hole of holes)hole.forEach(p=>place(p,y));
+        for(const [a,b,c] of T.ShapeUtils.triangulateShape(contour,holes.map(h=>h.map(vector)))) {
+          if(underside)indices.push(start+a,start+b,start+c);
+          else indices.push(start+a,start+c,start+b);
+        }
+      };
+      kind=4;color.setHex(tiles);
+      if(!pitch)slab(roof,false);
+      else{
+        const {a,b,c,d,left,right,gable}=pitch;
+        const face=(a:GroundPoint,b:GroundPoint,top:GroundPoint,end?:GroundPoint)=>{
+          const j=family.length;
+          place(a,eave);place(b,eave);place(top,roof);
+          indices.push(j,j+1,j+2);
+          if(end&&end!==top){
+            place(end,roof);indices.push(j,j+2,j+3);
+          }
+        };
+        face(a,b,right,left);face(c,d,left,right);
+        if(gable){kind=5;color.setHex(tint);}
+        face(b,c,right);face(d,a,left);
       }
+      if(minHeight){kind=5;color.setHex(tint).multiplyScalar(.56);slab(bottom,true);}
     }
-    const bottom=base-2;
-    const levels=Math.max(1,Math.round(height/(tower?3.7:3.18)));
-    const floor=height/levels;
+    const levels=house.levels??Math.max(1,Math.round(walls/(tower?3.7:3.18)));
+    const floor=walls/levels;
     let u=style%8;
     for(const loop of [ring,...holes]) {
       if(mode==='coarse') {
         // Keep every mapped corner and interior courtyard. Adjacent walls
         // share their vertices in this untextured, far-distance mesh.
         const first=family.length;
-        color.setHex(palette[style%palette.length]);
+        color.setHex(tint);
         kind=wall;
         for(const p of loop) {
           vertex(p,bottom,0,0);
-          vertex(p,roof,0,0);
+          vertex(p,eave,0,0);
         }
         for(let i=0;i<loop.length;i++){
           const a=first+i*2,b=first+((i+1)%loop.length)*2;
@@ -248,15 +294,15 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
         const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
         const bays=Math.round(len/(tower?2.9:3.18+(style%4)*.24));
         const j=family.length;
-        color.setHex(palette[style%palette.length]);
-        kind=bays&&height>=2.4?wall:5;
+        color.setHex(tint);
+        kind=bays&&walls>=2.4?wall:5;
         if(mode!=='trim') {
-          vertex(a,bottom,u,levels-(roof-bottom)/floor); vertex(b,bottom,u+bays,levels-(roof-bottom)/floor);
-          vertex(b,roof,u+bays,levels); vertex(a,roof,u,levels);
+          vertex(a,bottom,u,levels-(eave-bottom)/floor); vertex(b,bottom,u+bays,levels-(eave-bottom)/floor);
+          vertex(b,eave,u+bays,levels); vertex(a,eave,u,levels);
           indices.push(j,j+1,j+2,j,j+2,j+3);
         }
         u=(u+bays)%8;
-        if(mode==='shell'||loop!==ring||len<2.8||detail+3>limit||height<3) continue;
+        if(mode==='shell'||loop!==ring||len<2.8||detail+3>limit||walls<3) continue;
         const d=Math.hypot((a.x+b.x)*.5-cx,(a.z+b.z)*.5-cz);
         if(d>225) continue;
         const nx=sign*dz/len,nz=-sign*dx/len;
@@ -270,7 +316,23 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
           quad(a,b,e,c,y-thickness,y-thickness);
           detail+=3;
         };
-        ledge(roof,.21,.23,tower?0x405463:0xf0dcc0);
+        ledge(eave,.21,.23,tower?0x405463:0xf0dcc0);
+        // Keep the doorway canopy aligned with the actual ground-floor
+        // bays of the atlas. All pieces share the existing trim draw call.
+        if(d<80&&!minHeight&&floor>=3&&floor<=5.2&&bays>0&&len/bays>=2.4){
+          for(let k=0;k<Math.min(3,bays)&&detail+4<=limit;k++){
+            const col=(u-bays+k+80)%8;
+            if(col%3&&!(wall===0&&col%4===0))continue;
+            const y=ground+.84*floor;
+            const p=(u:number,w:number)=>({x:a.x+dx*(k+u)/bays+nx*w,z:a.z+dz*(k+u)/bays+nz*w});
+            const c=p(.13,0),e=p(.87,0),l=p(.13,.74),r=p(.87,.74);
+            kind=5;color.setHex(wall===2?0x42545a:0x684635);
+            quad(c,e,r,l,y+.16,y);quad(l,r,r,l,y-.1,y);
+            color.multiplyScalar(.48);
+            quad(c,l,l,c,y-.1,y);quad(r,e,e,r,y-.1,y);
+            detail+=4;break;
+          }
+        }
         if(d>115||levels<2) continue;
         if(len>=5&&detail+2<=limit) {
           // Warm wall light over the street floor. Kept flush to the wall
@@ -278,7 +340,7 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
           const c={x:a.x+dx*.5+nx*.08,z:a.z+dz*.5+nz*.08};
           const a0={x:c.x-dx*.29/len,z:c.z-dz*.29/len};
           const b0={x:c.x+dx*.29/len,z:c.z+dz*.29/len};
-          const y=roof-height+2.67;
+          const y=ground+2.67;
           color.setHex(0x3e474b);
           quad(a0,b0,b0,a0,y,y+.26);
           const a1={x:c.x-dx*.23/len+nx*.025,z:c.z-dz*.23/len+nz*.025};
@@ -289,8 +351,8 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
         }
         const maxFloors=Math.min(levels,10);
         for(let l=1;l<maxFloors&&detail+3<=limit;l+=tower?2:1) {
-          const y=roof-height+l*floor;
-          if(y<roof-height+2.55) continue;
+          const y=ground+l*floor;
+          if(y<ground+2.55) continue;
           ledge(y,l===1?.22:.12,l===1?.21:.12,wall===3?0x8c695a:tower?0x65818c:0xe9dcc9);
         }
       }

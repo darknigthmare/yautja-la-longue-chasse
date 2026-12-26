@@ -13,6 +13,7 @@ const {outputFiles}=await build({
   }}],
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './stationInterior';
+    export {portBoard,settle,period} from './portMarket';
     export {validCharts} from './galaxyRoutes';
     export {freightDesk,redeemFreight} from './freight';
     export * from './starflight';
@@ -22,7 +23,7 @@ const {outputFiles}=await build({
 });
 const {STAR_SYSTEMS,starSystem,starCommand,newStarflight,stepStarflight,enterStation,stationAction,stepStation,
   validStationInterior,nearService,stationBlocked,cartPhase,cartZ,cartLimit,fieldKit,cargoSide,stationLook,
-  terminals,validCharts,freightDesk,redeemFreight}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
+  terminals,validCharts,freightDesk,redeemFreight,portBoard,settle,period}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
 const idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
 const ports=STAR_SYSTEMS.filter(s=>s.bodies.some(b=>b.kind==='station'));
 const valid=log=>validStationInterior(structuredClone(log.interior),log.interstellar);
@@ -194,4 +195,45 @@ test('one sealed shipment per origin, only the matching quay signs it off, one c
       assert.equal(validCharts({...dest.charts,freight:{...dest.charts.freight,...bad}}),false);
     }
   }
+});
+
+test('both hulls trade all three goods in thirteen ports with an actual spread and conserved cargo',()=>{
+  for(const port of ports)for(const skiff of [true,false]){
+    const log=enter(port,skiff);
+    assert.equal(stationAction(log,'acquire-plate'),false);
+    visit(log,'market');assert.ok(stationAction(log,'interact',period*2));
+    const x=log.charts.exchange;
+    assert.equal(x.tick,2);
+    const stock=structuredClone(x.stock);
+    for(const k of ['plate','aid','cell']){
+      const credit=x.credit;
+      assert.equal(stationAction(log,'deliver-'+k),false);
+      assert.ok(stationAction(log,'acquire-'+k));assert.equal(x.hold[k],1);
+      assert.ok(stationAction(log,'deliver-'+k));assert.equal(x.hold[k],0);
+      assert.equal(x.credit,credit-2);
+    }
+    assert.ok(validCharts(log.charts));assert.deepEqual(x.stock,stock);
+    const old=portBoard(log);
+    settle(x,period*2.99);assert.deepEqual(portBoard(log),old);
+    settle(x,period*3);const next=portBoard(log);
+    next.lines.forEach((v,i)=>assert.equal(v.n,old.lines[i].n+v.rate));
+    assert.deepEqual(next.lines.map(v=>v.rate).sort(),[-1,0,2]);
+  }
+});
+test('stale requests, full holds and corrupt books cannot create stock or debt',()=>{
+  const log=enter();visit(log,'market');assert.ok(stationAction(log,'interact'));
+  const x=log.charts.exchange;
+  x.credit=0;assert.equal(stationAction(log,'acquire-aid'),false);
+  x.credit=250;
+  for(let i=0;i<8;i++)assert.ok(stationAction(log,'acquire-plate'));
+  const same=structuredClone(x);
+  assert.equal(stationAction(log,'acquire-aid'),false);assert.deepEqual(x,same);
+  assert.ok(stationAction(log,'back'));assert.equal(stationAction(log,'deliver-plate'),false);
+  assert.ok(validCharts(log.charts));
+  for(const bad of [{stock:{}},{credit:-1},{hold:{...x.hold,aid:1}},{tick:2.5},{extra:1}]){
+    assert.equal(validCharts({...log.charts,exchange:{...x,...bad}}),false);
+  }
+  settle(x,100000000);
+  assert.ok(validCharts(log.charts));
+  assert.deepEqual(x.hold,same.hold);assert.equal(x.credit,same.credit);
 });

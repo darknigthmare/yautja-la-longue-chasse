@@ -129,3 +129,39 @@ test('A streamed street survey updates only the intersecting sectors and keeps t
   assert.equal(layer.stats.trees,old);
   assert.equal(layer.stats.mapped,0);
 });
+
+test('Geographic masks separate low scrub, orchards and woodland from grass, streets and explicit surveyed stems',async t=>{
+  const {streamedRegions}=await import('../app/game/spee/planetObstacles.ts');
+  const f=point(24.3,9.5),chart=tangent(f.lat,f.lon),layer=new Woodland();
+  const id='mvt-wood-garden';
+  const {lat,lon}=f;
+  const ring=[[lon-.004,lat-.004],[lon+.004,lat-.004],[lon+.004,lat+.004],[lon-.004,lat+.004]];
+  const trees=[[lon,lat+.00019],[lon,lat+.00019]];
+  const data={id,name:id,trees,bounds:[lon-.004,lat-.004,lon+.004,lat+.004],roads:[],buildings:[],water:[]};
+  const populate=cover=>{
+    streamedRegions.set(id,{...data,parks:[{id:'p',ring,cover}]});
+    citySurveys(lat,lon,370);
+    settle(f,layer,chart);
+    assert.equal(layer.stats.mapped,1);
+    return layer.stats.trees;
+  };
+  t.after(()=>{streamedRegions.delete(id);layer.dispose();});
+  assert.equal(canopy(-33,150,30,'forest').form,'eucalypt');
+  assert.equal(populate('grass'),1);
+  const sparse=populate('scrub');
+  assert.ok(sparse>100);
+  assert.ok(layer.root.children.some(m=>m.name.includes('scrub')&&m.count>0));
+  const orchard=populate('orchard');
+  assert.ok(orchard>sparse);
+  const m=new T.Matrix4(),p=new T.Vector3();
+  let measured=0;
+  for(const mesh of layer.root.children.filter(m=>m.name.includes('orchard')))for(let i=0;i<mesh.count;i++){
+    mesh.getMatrixAt(i,m);
+    const {lat}=ecefToGeo(p.setFromMatrixPosition(m).applyMatrix4(chart.matrix));
+    assert.ok(Math.abs((lat*10000)%1-.5)<.00001);
+    measured++;
+  }
+  assert.ok(measured>10);
+  assert.ok(populate('forest')>sparse);
+  assert.equal(populate('orchard'),orchard,'same sector placement after eviction');
+});

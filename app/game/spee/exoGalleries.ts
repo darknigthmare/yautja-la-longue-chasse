@@ -1,11 +1,12 @@
 import {starSystem,type StarNode} from './starCatalog';
 import {
-  GALLERY_LIMIT,GALLERY_WIDTH,MAX_SECTIONS,drillGallery,shoulderBlocked,
-  galleryFront,galleryLength,galleryLocal,volumeDistance,validGallery,extendGallery,
+  GALLERY_LIMIT,GALLERY_WIDTH,MAX_SECTIONS,drillGallery,shoulderBlocked,LINK_GAP,LINK_PITCH,RAMP,SECTION,
+  galleryFront,galleryLength,galleryLocal,validGallery,extendGallery,
 } from './gallery';
-import {galleryFrame,makeTerrain,travel,wrap,type ExoGallery,type ExoTerrain} from './exoTerrain';
+import {galleryFrame,makeTerrain,travel,wrap,CUT_RADIUS,type ExoGallery,type ExoTerrain} from './exoTerrain';
 import type {SpaceLog} from './space';
 import {volumeGrid} from './voxel';
+import {disturbBiosphere} from './biosphere';
 import {ruinsNear,RUIN_RADIUS} from './exoRuins';
 
 export const GALLERY_REACH=3;
@@ -21,6 +22,20 @@ function overlap(a:Frame,b:Frame,radius:number){
   const u=a.project(b.site);
   if(u.range>a.length+b.length+clearWidth)return false;
   if(a.site.volume||b.site.volume)return true;
+  if(a.local.junction||b.local.junction){
+    for(const [from,to] of [[a,b],[b,a]]){
+      for(let d=0;d<=galleryLength(from.local);d+=.5)
+        if(to.distance(travel(from.site,from.site.heading,d,radius))<clearWidth)return true;
+      if(from.local.junction){
+        const {gap,offset}=from.local.junction;
+        for(let i=1;i<64;i++){
+          const d=galleryLength(from.local)+gap*i/64,t=offset*i/64;
+          if(to.distance(travel(from.site,from.site.heading+Math.atan2(t,d),Math.hypot(d,t),radius))<clearWidth)return true;
+        }
+      }
+    }
+    return false;
+  }
   const tip=(g:Frame)=>travel(g.site,g.site.heading,g.length,radius);
   const end=tip(b);
   if(Math.min(a.distance(b.site),a.distance(end),b.distance(a.site),b.distance(tip(a)))<clearWidth)return true;
@@ -34,17 +49,24 @@ function overlap(a:Frame,b:Frame,radius:number){
 export function validGalleries(value:ExoGallery[]|undefined){
   if(value===undefined)return true;
   if(!Array.isArray(value)||value.length>GALLERY_LIMIT)return false;
-  const checked:Frame[]=[];
+  const checked:Frame[]=[],radii:number[]=[];
   for(const g of value){
-    if(!g||typeof g!=='object'||Array.isArray(g)||Object.keys(g).length!==(g.volume===undefined?7:8)||
+    if(!g||typeof g!=='object'||Array.isArray(g)||Object.keys(g).length!==7+Number(g.volume!==undefined)+Number(g.link!==undefined)||
       typeof g.system!=='string'||typeof g.body!=='string'||
       !Number.isFinite(g.lat)||Math.abs(g.lat)>90||!Number.isFinite(g.lon)||Math.abs(g.lon)>180||
       Math.abs(g.heading)>Math.PI||g.blocked&&g.sections!==3&&g.sections!==5||
-      !validGallery({x:0,z:0,heading:g.heading,sections:g.sections,blocked:g.blocked,volume:g.volume}))return false;
+      !validGallery({x:0,z:0,heading:g.heading,sections:g.sections,blocked:g.blocked,volume:g.volume,link:g.link}))return false;
     const b=starSystem(g.system)?.bodies.find(n=>n.id===g.body);
     if(!b||b.id==='earth'||(b.kind!=='planet'&&b.kind!=='moon'))return false;
-    const axis=galleryFrame(g,b.radius);
-    if(checked.some(h=>g.system===h.site.system&&g.body===h.site.body&&overlap(axis,h,b.radius)))return false;
+    radii.push(b.radius);
+  }
+  // Validate both endpoints before projecting either one into a chart.
+  for(const [i,g] of value.entries()){
+    const peer=g.link===undefined?undefined:value[g.link];
+    if(g.link!==undefined&&(!peer||peer===g||peer.link!==i||peer.system!==g.system||peer.body!==g.body))return false;
+    const axis=galleryFrame(g,radii[i],peer);
+    if(peer&&!axis.local.junction)return false;
+    if(checked.some(h=>g.system===h.site.system&&g.body===h.site.body&&h.site!==peer&&overlap(axis,h,radii[i])))return false;
     checked.push(axis);
   }
   return true;
@@ -68,17 +90,48 @@ export function validFloor(log:SpaceLog,b:StarNode){
  * The city blend margin exceeds the longest gallery, so any city above
  * the work lies in the same geographic cell as the entrance. */
 function protectedGround(terrain:ExoTerrain,frame:Frame){
-  const {site,local}=frame;
+  const {site}=frame;
   const buffer=RUIN_RADIUS+GALLERY_WIDTH;
   if(ruinsNear(site,site,frame.length+buffer,terrain).some(p=>frame.distance(p.site)<buffer))
     return 'Vestiges au-dessus de la galerie. Changez de direction.';
   const town=terrain.cityAt(site);
   if(town&&town.distance<town.city.radius+frame.length+GALLERY_WIDTH){
-    const p=frame.project(town.city),{d,t}=galleryLocal(local,p.x,p.z);
-    const arch=Math.hypot(d-Math.max(0,Math.min(d,galleryLength(local))),t);
-    if(Math.min(arch,volumeDistance(local,d,t))<town.city.radius+GALLERY_WIDTH)
+    if(frame.distance(town.city)<town.city.radius+GALLERY_WIDTH)
       return 'Dalle de la cité au-dessus de la galerie. Changez de direction.';
   }
+  return '';
+}
+
+// Reuse a facing arch if present. Otherwise bore an escape ramp beyond
+// the face. The new route and both indices are committed in one edit.
+function breakThrough(log:SpaceLog,terrain:ExoTerrain,site:ExoGallery){
+  const list=log.exoGalleries!,index=list.indexOf(site),r=terrain.radius;
+  const from=galleryFrame(site,r),distance=galleryLength(from.local)+LINK_GAP+RAMP+SECTION;
+  let peer:ExoGallery|undefined,best=Infinity;
+  for(const other of terrain.passages){
+    if(other.site===site||other.site.link!==undefined)continue;
+    const j=galleryFrame(site,r,other.site).local.junction;
+    if(j&&j.length<best){peer=other.site;best=j.length;}
+  }
+  const created=!peer,target=peer?list.indexOf(peer):list.length;
+  if(!peer){
+    if(list.length>=GALLERY_LIMIT)return 'Mémoire des galeries pleine.';
+    const {lat,lon,turn}=travel(site,site.heading,distance,r);
+    peer={system:site.system,body:site.body,lat,lon,heading:wrap(site.heading+turn+Math.PI),blocked:false,sections:1};
+  }
+  const pair=list.slice();
+  pair[index]={...site,link:target};pair[target]={...peer,link:index};
+  if(!validGalleries(pair))return 'Tracé incompatible avec une autre galerie.';
+  const link=galleryFrame(site,r,peer),exit=galleryFrame(peer,r);
+  for(const frame of [link,exit]){
+    if(frame.distance(log.exo!.ship!)<=skiffMargin)return 'La navette doit rester sur un sol stable.';
+    if(log.exoDigs?.some(p=>p.system===site.system&&p.body===site.body&&frame.distance(p)<GALLERY_WIDTH+CUT_RADIUS))
+      return 'Fosse au-dessus du raccord.';
+    const reason=protectedGround(terrain,frame);
+    if(reason)return reason;
+  }
+  log.exoGalleries=pair;
+  if(created)disturbBiosphere(log,peer,true);
   return '';
 }
 
@@ -94,6 +147,7 @@ export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean,fr
   if(free&&!at)return refuse('Entre par la rampe et approche du front de taille.');
   let candidate:ExoGallery;
   if(at){
+    if(at.site.link!==undefined)return refuse('Galeries reliées · Deux sorties accessibles.');
     if(free||at.site.volume){
       if(!free&&!clear)return refuse('Percement libre actif · I pour creuser');
       const p=travel(at.site,Math.atan2(at.t,at.d)+at.site.heading,Math.hypot(at.d,at.t),terrain.radius);
@@ -122,6 +176,12 @@ export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean,fr
       return true;
     }
     if(at.site.blocked)return refuse('Éboulement · Utilisez G pour déblayer.');
+    if(e.pitch>=LINK_PITCH){
+      const reason=breakThrough(log,terrain,at.site);
+      if(reason)return refuse(reason);
+      e.alert=6;f.warning='Galeries reliées · Repères cyan vers les deux sorties';
+      return true;
+    }
     if(!extendGallery(at.local))return refuse('Longueur maximale de la galerie atteinte.');
     candidate={...at.site,sections:at.local.sections,blocked:at.local.blocked};
   }else{

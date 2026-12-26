@@ -254,7 +254,7 @@ export class PlanetCity {
         const distance=Math.hypot(dx,dz);
         if(distance>radius)continue;
         const old=area.cells.get(cell);
-        const d=Math.hypot(agl,distance);
+        const d=Math.hypot(agl,distance)*(visibility?.detailScale??1);
         const desired=d<(old?.lod===2?215:160)?2:d<(old?.lod?1050:900)?1:0;
         if(!desired&&!cell.buildings.length)continue;
         // Put a cheap silhouette in every direction before refining the

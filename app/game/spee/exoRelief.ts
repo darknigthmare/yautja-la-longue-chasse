@@ -1,5 +1,7 @@
 import tuning from './data/exoRelief.json';
-import {province as provinces,stream as waters} from './data/exoIdentity.json';
+import exoIdentityData from './data/exoIdentity.json';
+
+const {province:provinces,stream:waters}=exoIdentityData;
 
 /** Large forms of the distant worlds: ranges, stepped cliffs, gorges with a flat floor, stone
  * needles and craters. A slow mask keeps plains between them, where camps and hamlets settle. */

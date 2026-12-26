@@ -1,4 +1,5 @@
 import {capacity,fieldKit,supplies,total,type Material} from './fieldKit';
+import {openExchange,trade,type Trade} from './portMarket';
 import {handleFreight,type FreightAction} from './freight';
 import {seedOf} from './starCatalog';
 import {starInfo,type StarFlight} from './starflight';
@@ -9,7 +10,7 @@ type Point={x:number;z:number};
 export const terminals=['market','cargo','scope','home'] as const;
 export type Terminal=typeof terminals[number];
 export const stops={market:'Comptoir',cargo:'Fret',scope:'Belvédère',home:'Cabine'};
-export type StationAction=Terminal|FreightAction|'interact'|'back'|'guide'|'view'|'refine'|'cancel'|'collect'|
+export type StationAction=Terminal|FreightAction|Trade|'interact'|'back'|'guide'|'view'|'refine'|'cancel'|'collect'|
   `sell-${Material}`|`order-${Material}`;
 export type StationInterior=Point&{
   version:1;system:string;station:string;yaw:number;pitch:number;third:boolean;
@@ -148,7 +149,7 @@ export function stationLook(s:StationInterior,yaw:number,pitch:number){
 function guide(s:StationInterior,target:Terminal){
   s.panel=null;s.target=target;s.guide=true;routes.delete(s);
 }
-export function stationAction(log:SpaceLog,action:StationAction){
+export function stationAction(log:SpaceLog,action:StationAction,time=0){
   const s=log.interior;
   if(!s||!desk(log.interstellar,s))return false;
   if(action==='view'){s.third=!s.third;return true;}
@@ -169,19 +170,21 @@ export function stationAction(log:SpaceLog,action:StationAction){
       delete log.interior;
       return true;
     }
+    if(near==='market')openExchange(log,time);
     s.panel=near;s.guide=false;s.motion=0;
     return true;
   }
   if(!near||near!==s.panel)return false;
   const kit=fieldKit(),state=kit.snapshot();
   if(near==='market'){
+    if(action.startsWith('acquire-')||action.startsWith('deliver-'))return trade(log,action as Trade,time);
     if(action==='refine')return kit.run(undefined,{type:'refine'},state.revision).ok;
     const item=supplies.find(k=>action==='sell-'+k);
     if(item)return kit.run(undefined,{type:'sell',item},state.revision).ok;
   }
   if(near==='cargo'){
     if(action==='seal'||action==='unload'||action==='return-load')
-      return !s.order&&handleFreight(log,action);
+      return !s.order&&handleFreight(log,action,time);
     if(action==='cancel'&&s.order){s.order=null;s.loading=0;return true;}
     if(action==='collect'&&s.order&&cartPhase(s)==='ready'){
       if(!kit.run(undefined,{type:'buy',item:s.order},state.revision).ok)return false;

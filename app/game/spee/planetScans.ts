@@ -1,11 +1,13 @@
 import * as T from 'three';
+import {buildScanContacts,publishContacts,clearContacts} from './planetScanContacts.ts';
 import {geoToECEF,wrapLongitude} from './geo.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 
 type Patch={lat:number;lon:number;altitude:number;point:T.Vector3;files:Map<number,File>};
 type Tile={patch:Patch;file:File;distance:number};
-type Ready={mesh:T.Mesh<T.BufferGeometry,T.MeshBasicMaterial>;bytes:number;basis:T.Matrix4;chart?:Chart};
+type Active=NonNullable<Awaited<ReturnType<typeof buildScanContacts>>>;
+type Ready={contacts:Active;mesh:T.Mesh<T.BufferGeometry,T.MeshBasicMaterial>;bytes:number;basis:T.Matrix4;chart?:Chart};
 const MiB=1024**2;
 const maxFile=4*MiB,capacity=20*MiB;
 const number='(-?\\d+(?:\\.\\d+)?)';
@@ -44,7 +46,7 @@ let selection={patches:[] as Patch[],total:0};
 const rejected=new Set<File>();
 export function selectScans(files:ArrayLike<File>|null){
   selection=files?scanIndex(files):{patches:[],total:0};
-  rejected.clear();
+  rejected.clear();clearContacts();
 }
 export const scanStatus=()=>({files:selection.total,sites:selection.patches.length,errors:rejected.size});
 
@@ -112,7 +114,7 @@ export async function decodeScan(buffer:ArrayBuffer,stale:()=>boolean=()=>false)
 
 export class SurveyMeshes {
   readonly root=new T.Group();
-  readonly stats={resident:0,bytes:0,drawn:0,loading:false};
+  readonly stats={resident:0,bytes:0,drawn:0,loading:false,collisionFaces:0};
   private readonly cache=new Map<File,Ready>();
   private source=selection;
   private queue:Tile[]=[];
@@ -137,11 +139,15 @@ export class SurveyMeshes {
       if(stale())return;
       const decoded=await decodeScan(data,stale);
       if(!decoded)return;
-      const {geometry,bytes}=decoded;
-      if(stale()){geometry.dispose();return;}
+      const {geometry}=decoded;
+      const contacts=await buildScanContacts(patch,geometry.attributes.position.array as Float32Array,
+        geometry.index!.array as Uint16Array,stale);
+      if(!contacts||stale()){geometry.dispose();return;}
+      const bytes=decoded.bytes+contacts.bytes;
       while(this.cache.size>=8||this.stats.bytes+bytes>capacity){
-        // Evict the least recently needed tile, never a nearer requested LOD.
-        const victim=[...this.cache.keys()].find(f=>!this.queue.some(t=>t.file===f));
+        // Keep the visible fallback and its contacts until the next complete
+        // frame. Five full patches plus one replacement fit in the budget.
+        const victim=[...this.cache.keys()].find(f=>!this.cache.get(f)!.mesh.visible&&!this.queue.some(t=>t.file===f));
         if(!victim){geometry.dispose();return;}
         this.evict(victim);
       }
@@ -150,7 +156,7 @@ export class SurveyMeshes {
       mesh.matrixAutoUpdate=false;
       mesh.visible=false;
       const basis=tangent(patch.lat,patch.lon).matrix.setPosition(patch.point);
-      this.cache.set(file,{mesh,bytes,basis});
+      this.cache.set(file,{mesh,bytes,basis,contacts});
       this.stats.bytes+=bytes;
       this.stats.resident=this.cache.size;
       this.root.add(mesh);
@@ -185,6 +191,8 @@ export class SurveyMeshes {
       const next=this.queue.find(tile=>!this.cache.has(tile.file));
       if(next)void this.prepare(next);
     }
+    const set:Active[]=[];
+    this.stats.collisionFaces=0;
     for(const {mesh} of this.cache.values())mesh.visible=false;
     for(const tile of this.queue){
       const active=this.cache.get(tile.file)??[...tile.patch.files.values()].map(file=>this.cache.get(file)).find(Boolean);
@@ -199,11 +207,17 @@ export class SurveyMeshes {
       mesh.material.opacity=1-T.MathUtils.smoothstep(distance,1450,1850);
       mesh.visible=mesh.material.opacity>0;
       mesh.material.color.setHex(f.thermal?0x234860:0xffffff);
-      if(mesh.visible)this.stats.drawn++;
+      if(mesh.visible){
+        this.stats.drawn++;
+        set.push(active.contacts);
+        this.stats.collisionFaces+=active.contacts.count;
+      }
     }
+    publishContacts(this,set);
   }
   dispose(){
     this.generation++;
+    publishContacts(this,[]);this.stats.collisionFaces=0;
     this.queue=[];
     this.anchor.set(Infinity,0,0);
     for(const file of this.cache.keys())this.evict(file);

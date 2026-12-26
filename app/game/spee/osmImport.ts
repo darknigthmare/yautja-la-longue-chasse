@@ -1,15 +1,16 @@
 // Local-only input. Rebuild every object from public geometry fields so that
 // uploader details, address tags, external markup and arbitrary keys never persist.
+import {buildingStyle,coverKind,type BuildingStyle,type Cover} from './osmStyles.ts';
 type XY = number[];
 type Shape = { id: string; ring: XY[]; holes?: XY[][] };
 type Road = { id: string; line: XY[]; width: number; kind: string; widthSource?: string; bridge?: boolean };
-type Building = Shape & { height: number; heightSource?: string };
+type Building = Shape & BuildingStyle & { height: number; heightSource?: string };
 type Row = Record<string, unknown>;
 export type OSMExtract = {
   id: string; name: string; file: string;
   source: string; attribution: string; licence: string; licenceUrl: string; attributionUrl: string;
   date: string; crs: string; url?: string; sourceSha256?: string;
-  bounds: XY; origin: XY; buildings: Building[]; parks: Shape[];
+  bounds: XY; origin: XY; buildings: Building[]; parks: (Shape & {cover?:Cover})[];
   water: (Shape & { kind?: string })[]; roads: Road[]; coast: { id: string; line: XY[] }[]; trees: XY[];
 };
 export const OSM_MAX_BYTES = 8 * 1024 * 1024;
@@ -142,7 +143,8 @@ function normalize(raw: Row): OSMExtract {
   }
   const buildings=read('buildings',(v,key)=>{
     check(v.heightSource==='height'||v.heightSource==='estimate'||v.heightSource==='levels','Provenance de hauteur manquante.');
-    return {...shape(v,key),height:number(v.height,.1,1000),heightSource:v.heightSource};
+    const height=number(v.height,.1,1000);
+    return {...shape(v,key),height,heightSource:v.heightSource,...buildingStyle(k=>v[k],height)};
   });
   const roads=read('roads',(v,key)=>{
     check(typeof v.kind==='string' && /^[a-z][a-z_]{0,31}$/.test(v.kind) &&
@@ -150,7 +152,10 @@ function normalize(raw: Row): OSMExtract {
     return {id:key,line:line(v.line,false),kind:v.kind,width:number(v.width,.1,80),widthSource:v.widthSource,
       ...(v.bridge===true?{bridge:true}:{})};
   });
-  const parks=read('parks',shape);
+  const parks=read('parks',(v,key)=>{
+    const cover=coverKind(v.cover);
+    return {...shape(v,key),...(cover?{cover}:{})};
+  });
   const water=read('water',(v,key)=>({...shape(v,key),...(v.kind==='sea'?{kind:'sea'}:{})}));
   const coast=read('coast',(v,key)=>({id:key,line:line(v.line,false)}));
   check(!coast.length || water.some(w=>w.kind==='sea'),'Littoral sans polygone de mer.');
@@ -242,7 +247,7 @@ function xml(text: string, filename: string): Row {
     return value;
   }
   function tags(el:Element) {
-    const allowed=/^(?:natural|highway|waterway|landuse|leisure|location|tunnel|area|bridge|building|building:levels|height|width|type)$/;
+    const allowed=/^(?:natural|highway|waterway|landuse|leisure|location|tunnel|area|bridge|building|building:(?:levels|material|colou?r)|roof:(?:shape|height|colou?r)|min_height|height|width|type)$/;
     const values:Record<string,string>=Object.create(null);
     for(const tag of el.children){
       const key=tag.getAttribute('k');
@@ -268,8 +273,8 @@ function xml(text: string, filename: string): Row {
     check(t.natural!=='coastline','Préparer le littoral et les bassins avec spee-osm-import.py.');
     const building=t.building && !['no','construction','ruins'].includes(t.building) && t.location!=='underground';
     const water=t.natural==='water' || t.waterway==='riverbank' || ['reservoir','basin'].includes(t.landuse) || t.leisure==='swimming_pool';
-    const park=['park','garden','pitch','common','nature_reserve'].includes(t.leisure) ||
-      ['forest','meadow','grass','recreation_ground'].includes(t.landuse) || ['wood','grassland','scrub'].includes(t.natural);
+    const cover=coverKind(t.landuse)??coverKind(t.natural)??coverKind(t.leisure);
+    const park=cover||t.leisure==='nature_reserve';
     if(el.tagName==='relation'){
       check(t.type!=='multipolygon' || !(building||water||park),'Préparer les multipolygones XML avec spee-osm-import.py.');
       continue;
@@ -306,9 +311,10 @@ function xml(text: string, filename: string): Row {
       const height=measure(t.height), levels=measure(t['building:levels']);
       const area=Math.abs(signedArea2(path))*.5*mx*my;
       const estimate=area<40?3:area<100?6:area<240?10:15;
-      add('buildings',{...outline,height:height??(levels===undefined?estimate:levels*3),
+      const total=height??(levels===undefined?estimate:levels*3);
+      add('buildings',{...outline,height:total,...buildingStyle(k=>t[k],total),
         heightSource:height!==undefined?'height':levels!==undefined?'levels':'estimate'});
-    } else add(water?'water':'parks',outline);
+    } else add(water?'water':'parks',water||!cover?outline:{...outline,cover});
   }
   const title=filename.split(/[\\/]/).pop()?.replace(/\.(?:osm|xml)$/i,'').trim();
   const name=title && /^[\p{L}\p{N} _.'’()-]{1,60}$/u.test(title)?title:'Secteur OSM';

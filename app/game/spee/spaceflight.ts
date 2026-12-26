@@ -86,14 +86,16 @@ export function releaseHeight(id: string, mode: Insertion) {
 
 /** One physical step along the local vertical. Thrust is signed acceleration
  * in m/s². The EVA harness and the capsule both have reversible thrusters. */
-export function spaceStep(id: string, y: number, v: number, goal: number, dt: number, mode: Insertion, landing = false) {
-  if (id === 'earth') return verticalStep(y, v, goal, dt, mode, landing);
+export function spaceStep(id: string, y: number, v: number, goal: number, dt: number, mode: Insertion, landing = false, lift = 0) {
+  if (id === 'earth') return verticalStep(y, v, goal, dt, mode, landing, lift);
   const air = worldAir(id, y), craft = vehicle[mode];
   const gap = Math.abs(goal - y), direction = Math.sign(goal - y);
   const cruise = speedLimit(id, y, air, mode);
   const brake = Math.min(landing ? 5 : craft.brake, .7 * cruise);
   const approach = Math.min(landing ? 16 : Infinity, cruise, Math.max(.5, 1.35 * gap));
-  const command = direction * Math.min(approach, Math.sqrt(2 * .78 * brake * gap));
+  const pod = mode === 'pod' && direction < 0 && !landing;
+  const limit = pod && lift > 0 ? approach + (Math.min(12, approach) - approach) * Math.min(1, lift) : approach;
+  const command = direction * Math.min(limit, Math.sqrt(2 * .78 * brake * gap));
   const passive = drag(air.density, v, mode) / craft.mass - air.gravity;
   const thrust = Math.max(-craft.brake, Math.min(air.gravity + craft.brake, (command - v) / dt - passive));
   const next = v + (passive + thrust) * dt;

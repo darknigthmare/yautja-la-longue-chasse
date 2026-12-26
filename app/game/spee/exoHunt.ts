@@ -3,7 +3,7 @@ import type {RivalEdge} from './exoRivals';
 import tuning from './data/exoHuntTuning.json';
 import {bodyTuning, type BodyEffects} from './exoBody';
 import {leapTuning as leaping, plungeDamage} from './exoLeap';
-import {light as fireLight} from './data/exoCamp.json';
+import exoCampData from './data/exoCamp.json';
 import {localHabitats, MATURITY, SENSE_RANGE, type Habitat, type Resident, type ResidentControl} from './biosphere';
 import {REGION_SIZE} from './habitatCells';
 import {clamp, mul, seedOf, type StarNode} from './starCatalog';
@@ -32,6 +32,8 @@ import {
   exoResidentId, recordExoTake, stepExoHarvest,
   type ExoTake, type ExoTaking, type ExoTrophy, type ExoWeapon,
 } from './exoTrophies';
+
+const {light:fireLight}=exoCampData;
 
 const {clock, hunter, plasma, parry, throw: cast, mask, aim, sense, predators, wound, survey, limits} = tuning;
 const perTick = clock.unitsPerSecond / clock.hz;
@@ -250,7 +252,7 @@ function prepare(frame: Frame, body: StarNode, old: ExoHunt) {
     if (!local.has(original) || !sameExoWorld(original, world)) return original;
     const h: Habitat = {...original, animals: []};
     for (const resident of original.animals) {
-      const id = exoResidentId(h, resident.seed);
+      const id = exoResidentId(original, resident.seed);
       if (!(resident.energy > 0) || dead.has(id)) continue;
       const index = h.animals.push(resident) - 1;
       if (!(resident.age >= MATURITY) || rangeTo(e, resident, body.radius).distance > SENSE_RANGE || frame.terrain.builtOver(resident)) continue;

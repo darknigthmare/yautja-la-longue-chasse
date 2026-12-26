@@ -70,7 +70,13 @@ async function mission(){
   await key('e');await stellar('docked');await key('i');
   await wait('[data-station-interior]');await capture('03-Quai');
   await at('market');await wait('[data-station-near="market"]');await key('e');
-  await wait('[data-station-panel="market"]');await at('sell-iron');await capture('04-Marche');
+  await wait('[data-station-panel="market"]');await at('sell-iron');
+  if(process.env.SPEE_QA_MARKET==='1'){
+    await wait('[data-exchange="28"]');await at('acquire-plate');await wait('[data-hold="1"]');
+    await at('deliver-plate');await wait('[data-exchange="26"][data-hold="0"]');
+    await at('acquire-cell');await wait('[data-hold="1"]');
+  }
+  await capture('04-Marche');
   await key('x');await at('cargo');await wait('[data-station-near="cargo"]');await key('e');
   await at('order-carbon');await wait('[data-station-cart=ready]');await capture('05-Commande');
   const leaveStation=async()=>{
@@ -103,7 +109,7 @@ async function mission(){
     await voucher.waitFor();
     assert.match(await voucher.innerText(),/\+25 % ×1$/);
     await capture('10-Bon');assert.deepEqual(errors,[]);
-    console.log('SPEE 16 fret OK',target,bill);
+    console.log('SPEE 17 fret OK',target,bill);
     return;
   }
   await leaveStation();
@@ -158,7 +164,7 @@ async function mission(){
   assert.equal(await root.getAttribute(galleries?'data-galleries':'data-excavations'),'1');
   await capture(galleries?'17-Retour':'11-Retour');
   assert.deepEqual(errors,[]);
-  console.log(voxels?'SPEE 16 volumes OK':'SPEE 16 OK');
+  console.log(voxels?'SPEE 17 volumes OK':'SPEE 17 OK');
 }
 try{await mission();}catch(e){
   console.error(e,errors); if(!page.isClosed())console.error((await page.locator('body').innerText()).slice(-900));

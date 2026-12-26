@@ -158,3 +158,43 @@ test('free bore under Mars preserves the site height and charges once per edit',
   const earth={...m,site:{...m.site,bodyId:'earth'}};
   assert.ok(excavateSolar(s,earth,'carve'));
 });
+
+test('Mars · liaison des deux fronts, traversée, coût et reprise sous la voûte',()=>{
+  const site=worldSite('mars',2,45),m=createTerrain(site),s=astronaut(m);
+  assert.equal(excavateSolar(s,m,'tunnel'),'');
+  const g=s.solarCuts[0].gallery;
+  s.player=under(m,g,17);s.pitch=1;
+  const before=s.solarCuts;
+  s.charge=13;
+  assert.ok(excavateSolar(s,m,'tunnel'));
+  assert.equal(s.solarCuts,before);
+  s.charge=100;
+  assert.equal(excavateSolar(s,m,'tunnel'),'');
+  assert.equal(s.charge,86);
+  const saved=JSON.parse(JSON.stringify(s.solarCuts));
+  assert.ok(validSolarCuts(saved));
+  assert.deepEqual(saved.map(c=>c.gallery.link),[1,0]);
+  m.setCuts(saved);
+  assert.match(solarReading(s,m),/reliées/);
+  let p=s.player;
+  for(let d=17.125;d<=34;d+=.125){
+    const q=under(m,g,d);
+    assert.ok(m.excavation.canMove(p,q.x,q.z),'traversée en '+d);
+    near(m.floor(q.x,q.z,q.y),q.y);
+    near(m.ceiling(q.x,q.z,q.y),q.y+3.5);
+    assert.ok(!m.blocked(q.x,q.z,q.y));
+    near(m.floor(q.x,q.z,q.y+DEPTH),q.y+DEPTH);
+    p=q;
+  }
+  const blocked=structuredClone(saved);
+  blocked.push({site:site.id,pit:{...galleryWorld(g,23,0),level:1}});
+  assert.equal(validSolarCuts(blocked),false);
+  delete saved[1].gallery.link;
+  assert.equal(validSolarCuts(saved),false);
+  delete saved[0].gallery.link;
+  assert.equal(validSolarCuts(saved),true);
+  s.solarCuts=structuredClone(saved);
+  assert.equal(excavateSolar(s,m,'tunnel'),'');
+  assert.equal(s.solarCuts.length,2);
+  assert.equal(s.charge,79);
+});

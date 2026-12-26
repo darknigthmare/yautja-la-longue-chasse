@@ -1,13 +1,12 @@
 import type {SpaceLog} from './space';
-import {seedOf,starSystem,STAR_SYSTEMS} from './starCatalog';
+import {ports as depots,supplyPort} from './portMarket';
+import {seedOf,starSystem} from './starCatalog';
 import {frontierOwner} from './frontier';
 
 // A signed-off shipment is retained, never evicted to make it payable again.
 // Only an origin is serialized. Contents, quantity and recipient are derived.
 export type Freight={aboard:string|null;delivered:string[];used:number};
 export const FREIGHT_LIMIT=128;
-const depots=STAR_SYSTEMS.flatMap(s=>s.bodies.filter(b=>b.kind==='station'&&b.id===s.entry)
-  .map(b=>({station:b.id,system:s.id,port:b.name,name:s.name})));
 const supplies=['filtres','balises','réservoirs','modules médicaux'] as const;
 
 export function consignment(id:string){
@@ -50,7 +49,7 @@ export function freightDesk(log:SpaceLog){
 export type FreightAction='seal'|'unload'|'return-load';
 
 // stationAction checks physical proximity, panel, cart and mooring first.
-export function handleFreight(log:SpaceLog,action:FreightAction){
+export function handleFreight(log:SpaceLog,action:FreightAction,time=0){
   const desk=freightDesk(log);
   if(!desk)return false;
   if(action==='seal'){
@@ -62,7 +61,10 @@ export function handleFreight(log:SpaceLog,action:FreightAction){
   }
   const f=log.charts?.freight;
   if(!f?.aboard)return false;
-  if(action==='unload'&&desk.arrival)f.delivered.push(f.aboard);
+  if(action==='unload'&&desk.arrival&&desk.load){
+    supplyPort(log,time,desk.load.item,desk.load.count);
+    f.delivered.push(f.aboard);
+  }
   else if(action!=='return-load'||!desk.home)return false;
   f.aboard=null;
   return true;

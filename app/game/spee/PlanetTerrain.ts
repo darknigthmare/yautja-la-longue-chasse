@@ -209,7 +209,10 @@ export class PlanetGround {
     this.woodland.update(frame,chart,visibility);
     this.scans.update(frame,chart);
     if(agl<105)this.docks(frame,here,chart);
-    const scale=Math.max(.5,agl/110,Math.min(agl/30,Math.abs(frame.speed)*.016));
+    // Never trade away the near terrain during touchdown or a walk.
+    // The existing morph and the ring promotion use the same scale.
+    const bias=1+((visibility?.detailScale??1)-1)*T.MathUtils.smoothstep(agl,35,135);
+    const scale=bias*Math.max(.5,agl/110,Math.min(agl/30,Math.abs(frame.speed)*.016));
     const fade=T.MathUtils.clamp(agl*6.5,65000,655000);
     const level=Math.floor(Math.log2(scale)),last=Math.ceil(Math.log2(1.42*fade/17));
     // During ascent retain the finest ring for another 12% after all its

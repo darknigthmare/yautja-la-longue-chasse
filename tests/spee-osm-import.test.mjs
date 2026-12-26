@@ -64,7 +64,11 @@ test('XML stays local, removes identities and clips ways without drawing across 
   <node id="7" lat="43.296" lon="5.385"/><node id="8" lat="43.296" lon="5.371"/>
   <node id="9" lat="43.295" lon="5.374"><tag k="natural" v="tree"/></node>
   <way id="10"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="1"/>
-  <tag k="building" v="yes"/><tag k="building:levels" v="3"/><tag k="addr:street" v="PRIVATE"/></way>
+  <tag k="building" v="yes"/><tag k="building:levels" v="3"/><tag k="addr:street" v="PRIVATE"/>
+  <tag k="roof:shape" v="hipped"/><tag k="roof:height" v="1.8 m"/>
+  <tag k="roof:colour" v="#bc3321"/><tag k="building:material" v="brick"/></way>
+  <way id="11"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="1"/>
+  <tag k="landuse" v="orchard"/></way>
   <way id="20"><nd ref="5"/><nd ref="6"/><nd ref="7"/><nd ref="8"/>
   <tag k="highway" v="residential"/><tag k="width" v="4.25 m"/></way></osm>`;
   const src=await build({entryPoints:['app/game/spee/osmImport.ts'],bundle:true,format:'iife',globalName:'parser',write:false});
@@ -80,6 +84,12 @@ test('XML stays local, removes identities and clips ways without drawing across 
   assert.equal(imported.date,'2016-03-05T00:26:02Z');
   assert.equal(imported.buildings[0].height,9);
   assert.equal(imported.buildings[0].heightSource,'levels');
+  assert.equal(imported.buildings[0].levels,3);
+  assert.equal(imported.buildings[0].roofShape,'hipped');
+  assert.equal(imported.buildings[0].roofHeight,1.8);
+  assert.equal(imported.buildings[0].roofColor,'#bc3321');
+  assert.equal(imported.buildings[0].material,'brick');
+  assert.equal(imported.parks[0].cover,'orchard');
   assert.deepEqual(imported.roads.map(r=>r.id),['w20.0','w20.1']);
   assert.deepEqual(imported.roads[1].line,[[5.38,43.296],[5.371,43.296]]);
   assert.equal(imported.roads[0].width,4.25);

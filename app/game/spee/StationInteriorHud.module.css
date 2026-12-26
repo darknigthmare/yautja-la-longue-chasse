@@ -64,3 +64,6 @@
 @media (max-height:345px){
   .routes {grid-template-columns:repeat(2,1fr)}
 }
+.trade {display:grid;gap:5px;border-top:1px solid #82cabb38;padding-block:8px}
+.trade > div {display:flex;flex-wrap:wrap;gap:6px}
+.trade b {font-weight:550;font-size:13px}

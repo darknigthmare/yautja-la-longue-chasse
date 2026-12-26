@@ -9,7 +9,7 @@ import { BodyOrbit } from './BodyOrbit';
 import { Cockpit } from './Cockpit';
 import { Hangar, hangarBlocked } from './Hangar';
 import { ClanRooms } from './ClanRooms';
-import { clanBlocked, clanRoof } from './clanDeck';
+import { clanBlocked, clanDeck, clanRoof, gateOpening } from './clanDeck';
 import {PieceShelf,wearTrophies} from './ExoRitesView';
 import {ExoBenchView,type BenchWork} from './ExoBenchView';
 import type {Piece} from './exoRites';
@@ -111,7 +111,8 @@ export class World {
 
   constructor(private canvas:HTMLCanvasElement,s:SpeeState,select:(point:GeoPoint)=>void) {
     this.spec=expeditionHull(s);
-    this.renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
+    // Request a matching D24S8 depth attachment for the terrestrial Hi-Z copy.
+    this.renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,stencil:true});
     this.renderer.setPixelRatio(this.nativeRatio);
     this.orbit=new Orbit(this.renderer,siteFor(s),select);
     this.other=new BodyOrbit(this.renderer,select);
@@ -270,7 +271,11 @@ export class World {
       frame(a.x,a.y+.3,a.z+2.7,6,2,13);
     } else if(s.phase==='fall') {
       const high=T.MathUtils.smoothstep(p.y-s.zone.y,6,80);
-      if(!s.third&&actor) {
+      if(pod&&!s.third){
+        this.firstPerson=true;
+        cam.position.set(p.x,p.y+1.96,p.z-.14);
+        cam.rotation.set(s.pitch,-s.yaw,0,'YXZ');
+      }else if(!s.third&&actor) {
         this.firstPerson=true;
         actor.visible=false;
         cam.position.set(p.x,p.y+1.67,p.z);
@@ -349,7 +354,7 @@ export class World {
     const config=landingConfiguration(low?clearance:inAir?26:0);
     const powered=['flight','landing','descent','ascent'].includes(phase);
     const brake=vehicle[fall?s.insertion:'ship'].brake;
-    const thrust=air&&s.thrust<0?Math.max(-1,s.thrust/brake):
+    const thrust=(air||fall&&pod)&&s.thrust<0?Math.max(-1,s.thrust/brake):
       T.MathUtils.clamp(s.thrust/((air?.gravity??9.81)+brake),0,1);
     const velocity={x:s.vx,y:s.vertical,z:s.vz};
     const manual=phase==='flight'&&!s.auto&&controls;
@@ -498,7 +503,7 @@ export class World {
     cam.aspect=w/h;
     // At altitude, keep sub-metre shorelines distinct in a 24-bit depth buffer.
     const cockpit=!s.third&&['flight','landing','landed','descent','ascent'].includes(s.phase);
-    cam.near=hangar||height<50?.04:cockpit?.12:T.MathUtils.clamp(height/200,.12,2);
+    cam.near=hangar||height<50||s.phase==='fall'&&!s.third&&s.insertion==='pod'?.04:cockpit?.12:T.MathUtils.clamp(height/200,.12,2);
     if(docking)cam.near=T.MathUtils.clamp(-s.ship.z/100,.09,2);
     cam.far=docking||launching?2200:hangar||high?300:height>1000?120000:6000;
     cam.updateProjectionMatrix();
@@ -540,7 +545,7 @@ export class World {
         this.firstPerson=true;
         // Cockpit.update interpole de l'allée à l'œil de cette coque.
       } else this.walk(s,moving,true);
-      if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms());
+      if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms(),s.watch);
       if(this.pieces.length||this.shelf){(this.shelf??=new PieceShelf(this.room!.root,wallBays)).update(this.pieces);}
       if(this.takes.length||this.wall){
         this.wall??=new TrophyWall(this.room!.root);
@@ -585,6 +590,13 @@ export class World {
     }
     const fov=lens?.fov??64+widen+(s.phase==='flight'?(s.third?7:2)*this.pose.speed:0);
     if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix();}
+    // Behind the sealed bulkhead there is no portal to space. Avoid
+    // drawing the entire planet, bay craft and sky just to cover them.
+    if(s.phase==='hangar'&&s.player.z>clanDeck.gate.z&&!gateOpening(s.player)){
+      craft.visible=false;
+      this.renderer.render(this.scene,cam);
+      return;
+    }
     if(hangar||high){
       const target=sitePosition(site,{...s.ship,y:0});
       if(hangar){

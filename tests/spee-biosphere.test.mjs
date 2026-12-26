@@ -6,6 +6,8 @@ import {build} from 'esbuild';
 const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './biosphere';
+    export {worldSite} from './worlds';
+    export {exoResidentId} from './exoTrophies';
     export * from './habitatCells';
     export {starSystem,mul} from './starCatalog';
     export {starTarget,starCommand,starLanding,stepStarflight} from './starflight';
@@ -20,7 +22,7 @@ const {outputFiles}=await build({
     export {PerspectiveCamera,Vector3} from 'three';
   `},bundle:true,format:'esm',platform:'node',write:false,
 });
-const {ANIMAL_LIMIT,REGION_LIMIT,ARCHIVE_LIMIT,stepBiosphere,disturbBiosphere,validBiosphere,biosphereAudit,
+const {worldSite,exoResidentId,SOIL_LIMIT,ANIMAL_LIMIT,REGION_LIMIT,ARCHIVE_LIMIT,stepBiosphere,disturbBiosphere,validBiosphere,biosphereAudit,
   localHabitats,biosphereForHud,starSystem,starLanding,starTarget,starCommand,stepStarflight,
   createSpeeStore,createSpeeState,step,MAX_SPEE_BYTES,newSpace,separate,departSystem,validSpace,
   stepExo,exoCommand,makeTerrain,surfaceFrame,mul,rangeTo,travel,regionKey,regionOf,regionSites,nearbyRegions,
@@ -106,7 +108,7 @@ test('actual migrations, births and predation drive the population balance on na
     const a=biosphereAudit(log);
     assert.ok(a.births>0&&a.kills>0&&a.migrations>0);
     for(const [i,h] of log.biosphere.regions.entries()){
-      assert.equal(h.animals.length,initial[i]+h.births-h.kills-h.losses);
+      assert.equal(h.animals.length,initial[i]+h.births-h.kills-h.losses+(h.crossings?.arrivals??0)-(h.crossings?.departures??0));
       assert.ok(h.animals.length<=ANIMAL_LIMIT);
     }
     const change=log.biosphere.regions.flatMap(h=>h.animals).some(a=>a.age<120);
@@ -251,12 +253,14 @@ test('orbital absence advances the food web, even through reloads and differing 
   stepBiosphere(a,.125);
   const audit=biosphereAudit(a);
   assert.equal(audit.awaySeconds,180);
+  assert.ok(audit.arrivals>0);
+  assert.equal(audit.arrivals,audit.departures);
   assert.ok(audit.awayBirths>0&&audit.awayKills>0&&audit.awayMigrations>0);
   assert.equal(audit.stress,0);
   for(const [i,h] of a.biosphere.regions.entries()){
     assert.equal(h.away.pending,0);
     assert.equal(h.ticks,1442);
-    assert.equal(h.animals.length,initial[i]+h.births-h.kills-h.losses);
+    assert.equal(h.animals.length,initial[i]+h.births-h.kills-h.losses+(h.crossings?.arrivals??0)-(h.crossings?.departures??0));
   }
   assert.deepEqual(biosphereAudit({...a,biosphere:biosphereForHud(a)}),audit);
 });
@@ -332,4 +336,130 @@ test('invalid dormant data and impossible counters do not enter a save',()=>{
     animals[0][index]=bad;
     assert.equal(validBiosphere({...life,archive:[{...row,animals}]}),false);
   }
+});
+
+test('un même individu migre hors de sa région sans créer une seconde cible ni perdre son identité',()=>{
+  const log=scene();
+  stepBiosphere(log,.125);
+  const known=new Map(log.biosphere.regions.flatMap(h=>h.animals.map(a=>[a.seed,{id:exoResidentId(h,a.seed),a}])));
+  let migrant;
+  for(let i=0;i<320&&!migrant;i++){
+    stepBiosphere(log,.125);
+    for(const h of log.biosphere.regions){
+      const a=h.animals.find(a=>a.origin&&known.has(a.seed));
+      if(a){migrant={a,h};break;}
+    }
+  }
+  assert.ok(migrant);
+  const {h,a}=migrant;
+  assert.equal(known.get(a.seed).a,a);
+  assert.equal(known.get(a.seed).id,exoResidentId(h,a.seed));
+  assert.equal(a.activity,'migrate');
+  assert.equal(log.biosphere.regions.flatMap(q=>q.animals).filter(q=>q.seed===a.seed).length,1);
+  assert.notEqual(regionKey(h),regionKey(a.origin));
+  assert.ok(rangeTo(a,a.home,body().radius).distance<=172);
+  const audit=biosphereAudit(log);
+  assert.ok(audit.arrivals>0);
+  assert.equal(audit.arrivals,audit.departures);
+  assert.ok(validBiosphere(json(log.biosphere)));
+  for(const change of [h=>h.crossings.arrivals=0,h=>h.crossings.departures=-1,h=>h.animals.find(q=>q.origin).origin.x=1e10]){
+    const life=json(log.biosphere);
+    change(life.regions.find(q=>regionKey(q)===regionKey(h)));
+    assert.equal(validBiosphere(life),false);
+  }
+  const start=json(log.exo);
+  for(let i=0;i<6&&!log.biosphere.archive?.some(q=>regionKey(q)===regionKey(h));i++){
+    log.exo.lat=-70+i*5;
+    stepBiosphere(log,.125);
+  }
+  const packed=log.biosphere.archive.find(q=>regionKey(q)===regionKey(h));
+  assert.ok(packed.animals.some(row=>row[0]===a.seed&&row.length===16));
+  const resumed=json(log);
+  assert.ok(validBiosphere(resumed.biosphere));
+  resumed.exo=start;
+  stepBiosphere(resumed,.125);
+  const back=resumed.biosphere.regions.find(q=>regionKey(q)===regionKey(h));
+  assert.ok(back.animals.some(q=>q.seed===a.seed));
+  assert.equal(exoResidentId(back,a.seed),known.get(a.seed).id);
+});
+
+test('la biosphère conserve le sol exploité après éviction et un export réel à capacité maximale',async t=>{
+  const log=scene();
+  let probe;
+  for(let i=0;i<SOIL_LIMIT+12;i++){
+    log.exo.lat=-72+1.9*i;
+    stepBiosphere(log,.125);
+    disturbBiosphere(log,log.exo);
+    const h=log.biosphere.regions.find(h=>h.drills&&h.plots.some(p=>p?.stress>.3)&&h.body===log.exo.body&&
+      regionKey(regionOf(mul(surfaceFrame(log.exo).up,body().radius)))===regionKey(h));
+    if(i>SOIL_LIMIT-5&&!probe&&h)probe={e:json(log.exo),h:json(h)};
+  }
+  const life=json(log.biosphere);
+  assert.equal(life.regions.length,REGION_LIMIT);
+  assert.equal(life.archive.length,ARCHIVE_LIMIT);
+  assert.equal(life.soils.length,SOIL_LIMIT);
+  assert.ok(validBiosphere(life));
+  assert.ok(probe);
+  const key=regionKey(probe.h),soil=life.soils.find(q=>regionKey(q)===key);
+  assert.ok(soil);
+  const state=createSpeeState();state.phase='space';state.space=ground();
+  state.space.biosphere=life;
+  const store=createSpeeStore('biosphere-17');
+  const baseline=Buffer.byteLength(await store.exportSave(state));
+  // Occupy all edit slots. Eight pairs in each system, 128 off-world
+  // drill marks and 112 solar pits distributed over four solid bodies.
+  const keyOf={body:body().id,system:demo};
+  state.space.exoDigs=Array.from({length:128},(_,i)=>({...keyOf,lat:-56,lon:i,depth:6}));
+  state.space.exoGalleries=[];state.solarCuts=[];
+  const site=worldSite('mars',2,45).id;
+  for(let i=0;i<8;i++){
+    const a={...keyOf,lat:0,lon:i,heading:0,sections:6,blocked:false,link:i*2+1};
+    const end=travel(a,0,117,body().radius);
+    state.space.exoGalleries.push(a,{...a,lat:end.lat,lon:end.lon,heading:Math.PI,link:i*2});
+    const g={x:-240+i*16,z:100,heading:0,sections:6,blocked:false,link:i*2+1};
+    state.solarCuts.push({site,gallery:g},{site,gallery:{...g,z:-17,heading:Math.PI,link:i*2}});
+  }
+  for(const id of ['mars','moon','europa','mercury']){
+    const site=worldSite(id,2,45).id;
+    for(let i=0;i<28;i++)state.solarCuts.push({site,pit:{x:50+i%7*15,z:35+Math.floor(i/7)*15,level:4}});
+  }
+  const text=await store.exportSave(state),bytes=Buffer.byteLength(text);
+  t.diagnostic('Sauvegarde UTF-8 '+baseline+' puis '+bytes+' / '+MAX_SPEE_BYTES+' octets avec chantiers, sols '+Buffer.byteLength(JSON.stringify(life.soils)));
+  assert.ok(bytes<MAX_SPEE_BYTES);
+  const full=(await store.previewImport(text)).state,restored=full.space;
+  store.cancelImport();
+  assert.deepEqual(full.solarCuts,json(state.solarCuts));
+  assert.deepEqual(restored.exoDigs,state.space.exoDigs);
+  assert.deepEqual(restored.exoGalleries,state.space.exoGalleries);
+  assert.deepEqual(restored.biosphere,life);
+  const resumed={...scene(),exo:probe.e,biosphere:restored.biosphere};
+  stepBiosphere(resumed,.125);
+  const h=resumed.biosphere.regions.find(q=>regionKey(q)===key);
+  assert.equal(h.drills,probe.h.drills);
+  const i=probe.h.plots.findIndex(p=>p?.stress>.3);
+  assert.ok(Math.abs(h.plots[i].stress-probe.h.plots[i].stress)<.004);
+  assert.ok(!resumed.biosphere.soils.some(q=>regionKey(q)===key));
+  assert.ok(validBiosphere(resumed.biosphere));
+  for(const soils of [null,[null],[soil,soil],[{...soil,patches:[]}],[{...soil,patches:Array(27).fill(0x1000000)}],
+    [...life.soils,soil],[{...soil,x:Number.MAX_SAFE_INTEGER}]])assert.equal(validBiosphere({...life,soils}),false);
+});
+
+test('sauvegarde en cours de traversée et reprise à pied à la seconde ouverture',async()=>{
+  const log=ground();
+  assert.ok(exoCommand(log,'bore'));
+  stepExo(log,{...idle,forward:1},8);
+  log.exo.pitch=1;
+  assert.ok(exoCommand(log,'bore'),log.interstellar.warning);
+  log.exo.pitch=0;
+  stepExo(log,{...idle,forward:1},1.6);
+  assert.ok(log.exo.underground);
+  const state=createSpeeState();state.phase='space';state.space=log;
+  const store=createSpeeStore('galleries-17');
+  const restored=(await store.previewImport(await store.exportSave(state))).state.space;
+  store.cancelImport();
+  assert.deepEqual(restored,json(log));
+  assert.equal(restored.exoGalleries.length,2);
+  assert.equal(restored.biosphere.regions.reduce((n,h)=>n+h.drills,0),2);
+  stepExo(restored,{...idle,forward:1},8);
+  assert.ok(!restored.exo.underground&&validSpace(restored));
 });

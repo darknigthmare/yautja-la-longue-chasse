@@ -265,7 +265,10 @@ export class PlanetView {
 
   }
 
-  quality(mode:Quality){this.weather.setQuality(mode);}
+  private qualityMode:Quality='auto';
+  private lastLat=NaN;
+  private lastLon=NaN;
+  quality(mode:Quality){this.qualityMode=mode;this.weather.setQuality(mode);}
   get weatherStats(){return this.weather.stats;}
   get visibilityStats(){
     return {woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
@@ -376,8 +379,11 @@ export class PlanetView {
       c.near=Math.min(500,agl*.018);
       c.updateProjectionMatrix();
     }
+    this.visibility.adapt(frame.dt,this.qualityMode);
     this.visibility.begin(c,this.pass);
-    this.pass.begin(c,!split);
+    // The local camera may be stationary while its tangent frame is moving.
+    this.pass.begin(c,!split&&lat===this.lastLat&&lon===this.lastLon,this.visibility.detailScale,frame.dt);
+    this.lastLat=lat;this.lastLon=lon;
     this.ground.update(frame,this.sun,frame.time,this.visibility);
     this.city.update(frame,this.visibility);
     this.field.update(frame);

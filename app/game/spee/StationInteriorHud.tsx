@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import {capacity,fieldKit,limits,names,supplies,total} from './fieldKit';
+import {portBoard,commodity,holdLimit} from './portMarket';
 import {freightDesk} from './freight';
 import {starInfo} from './starflight';
 import type {SpaceLog} from './space';
@@ -15,6 +16,7 @@ export function StationInteriorHud({log,pad,onAction}:{
 }){
   const s=log.interior,f=log.interstellar;
   if(!s||!f)return null;
+  const board=s.panel==='market'?portBoard(log):undefined;
   const {system,target,traffic}=starInfo(f),kit=fieldKit(),stock=kit.snapshot();
   const near=s.guide?null:nearService(s),phase=cartPhase(s);
   const desk=s.panel==='cargo'&&!s.order?freightDesk(log):undefined,bill=desk?.load??desk?.offer;
@@ -72,6 +74,17 @@ export function StationInteriorHud({log,pad,onAction}:{
             {button('sell-'+k as StationAction,'Céder 2',stock.bag[k]<2||stock.ore>=limits.ore||stock.market[k]>limits.market-2)}
           </div>)}
           {button('refine','3 minerais → 1 cellule de saut',stock.ore<3||stock.cells>=limits.cells)}
+          {board&&<div className={css.bill} data-exchange={board.credit} data-hold={board.used}>
+            <strong>Marché de {board.port.port}</strong>
+            <small>{board.credit} crédits · Soute {board.used} / {holdLimit} · Stocks toutes les 2 min</small>
+            {board.lines.map(q=><div key={q.k} className={css.trade}>
+              <b>{commodity[q.k]} · {q.n} en stock {q.rate===2?'↑':q.rate<0?'↓':'·'} · {q.own} à bord</b>
+              <div>{button('acquire-'+q.k as StationAction,'Acheter · '+q.ask,!q.buy)}
+                {button('deliver-'+q.k as StationAction,'Vendre · '+q.bid,!q.sell)}</div>
+              {q.best>q.bid&&<small>Reprise à {q.best} · {q.buyer.name}</small>}
+            </div>)}
+            <small>Les réserves du clan acceptent les lots en soute au retour. Un envoi scellé livré rapporte aussi un crédit par unité.</small>
+          </div>}
         </>:s.order?<>
           <div className={css.line}>{freight}</div>
           <p>Le chariot livre au marquage ambre. Le retrait coûte un minerai.</p>
@@ -82,7 +95,7 @@ export function StationInteriorHud({log,pad,onAction}:{
             <small>Fret interstellaire · {desk.received} unités reçues</small>
             {bill?<>
               <b>{bill.count} {bill.item} · {bill.target.port}</b>
-              <span>{bill.from} → {bill.target.name} · 1 bon de recharge de 25 %</span>
+              <span>{bill.from} → {bill.target.name} · +{bill.count} crédits et 1 bon de recharge de 25 %</span>
               {desk.offer?button('seal','Charger la caisse scellée'):
                desk.arrival?button('unload','Livrer et prendre le bon'):
                desk.home?button('return-load','Restituer et annuler'):<small>À bord · Y pour choisir le système en vol</small>}

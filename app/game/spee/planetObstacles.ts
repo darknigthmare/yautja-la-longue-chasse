@@ -1,6 +1,7 @@
 import { WGS84, MONACO, OSM_SITES, wrapLongitude } from './geo.ts';
 import { localRegions, osmRegion, polygonHit, type City, type GroundPoint } from './osm.ts';
 import { hasPlanetDEM, planetDemRevision } from './planetDEM.ts';
+import {scansActive,scanTop} from './planetScanContacts.ts';
 import { legacyCoast,surfaceHeight } from './planetSurface.ts';
 
 export type Survey=NonNullable<ReturnType<typeof osmRegion>>;
@@ -156,13 +157,24 @@ function prepare(data:Survey,streamed:boolean) {
     probe={x,z,walls};
     return walls;
   }
-  const parks:{x0:number;x1:number;z0:number;z1:number;shape:ReturnType<typeof garden>}[]=[];
+  type Garden=Bounds & {shape:ReturnType<typeof garden>};
+  const parks=new Map<number,Garden[]>();
   function garden(record:Survey['parks'][number]){
-    return {id:record.id,ring:polygon(record.ring),holes:(record.holes??[]).map(polygon)};
+    return {cover:record.cover??'park',id:record.id,ring:polygon(record.ring),holes:(record.holes??[]).map(polygon)};
   }
-  function park(x:number,z:number){
-    return parks.some(p=>x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1&&polygonHit(p.shape,x,z));
+  function greenAt(x:number,z:number){
+    const areas=parks.get(key(x,z));
+    if(!areas)return;
+    let fallback;
+    for(const p of areas){
+      if(x<p.x0||x>p.x1||z<p.z0||z>p.z1||!polygonHit(p.shape,x,z))continue;
+      // A general recreation area can contain an explicit orchard or pitch.
+      if(p.shape.cover!=='park')return p.shape.cover;
+      fallback=p.shape.cover;
+    }
+    return fallback;
   }
+  const park=(x:number,z:number)=>!!greenAt(x,z);
   // Share the survey's tangent grid with tree queries, so loading a
   // 55 m sector never walks the full regional inventory.
   const groves=new Map<number,Survey['trees']>();
@@ -200,7 +212,14 @@ function prepare(data:Survey,streamed:boolean) {
         bounds.x0=Math.min(x,bounds.x0);bounds.x1=Math.max(x,bounds.x1);
         bounds.z0=Math.min(z,bounds.z0);bounds.z1=Math.max(z,bounds.z1);
       }
-      parks.push(bounds);
+      for(let i=Math.floor(bounds.x0/side);i<=Math.floor(bounds.x1/side);i++){
+        for(let j=Math.floor(bounds.z0/side);j<=Math.floor(bounds.z1/side);j++){
+          const k=i+j*65536;
+          let list=parks.get(k);
+          if(!list)parks.set(k,list=[]);
+          list.push(bounds);
+        }
+      }
       if(++count>=16){yield;count=0;}
     }
     ready=true;
@@ -238,21 +257,22 @@ function prepare(data:Survey,streamed:boolean) {
   function building(f:Feature) {
     const revision=legacyCoast()?-2:hasPlanetDEM()?planetDemRevision():-1;
     if(f.projected&&f.revision===revision)return f.projected;
-    const {id,height,ring,holes}=f.record;
+    const {height,ring,holes}=f.record;
     let base=Infinity,top=-Infinity;
     for(const [lon,lat] of ring) {
       const h=surfaceHeight(lat,lon);
       base=Math.min(h,base);top=Math.max(h,top);
     }
     f.revision=revision;
-    return f.projected={id,height,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
+    return f.projected={...f.record,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
   }
-  function roof(x:number,z:number,radius:number,latitude?:number,longitude?:number):number|null {
+  function roof(x:number,z:number,radius:number,latitude?:number,longitude?:number,ceiling=Infinity):number|null {
     let high:number|null=null;
     function inspect(walls:Feature[]){
       for(const f of walls){
         if(x+radius<f.x0||x-radius>f.x1||z+radius<f.z0||z-radius>f.z1)continue;
         const b=building(f);
+        if(b.minHeight&&b.roof-b.height+b.minHeight>ceiling)continue;
         if((high===null||b.roof>high)&&polygonHit(b,x,z,radius))high=b.roof;
       }
     }
@@ -285,7 +305,8 @@ function prepare(data:Survey,streamed:boolean) {
     return roof(x,z,.65)!==null;
   }
   const result={id:data.id,lat,lon,locate,building,cells,roof,paved,installed:localRegions.size,
-    trees:data.trees,treesAt,hasParks:data.parks.length>0,park,contains:(y:number,x:number,margin=0)=>near(data,y,x,margin),
+    trees:data.trees,treesAt,hasParks:data.parks.length>0,hasOrchards:data.parks.some(p=>p.cover==='orchard'),
+    park,greenAt,streamed,contains:(y:number,x:number,margin=0)=>near(data,y,x,margin),
     advance,get ready(){return ready;},
     release:()=>{if(surveysByData.get(data)===result)surveysByData.delete(data);}};
   return result;
@@ -295,15 +316,27 @@ export type CitySurvey=ReturnType<typeof prepare>;
 
 /** Highest occupied level in a horizontal disk, measured above sea level.
  * This query is independent of 3D uploads and the distance culling budget. */
-export function cityRoof(lat:number,lon:number,radius=0):number|null {
+export function cityRoof(lat:number,lon:number,radius=0,ceiling=Infinity):number|null {
   if(!Number.isFinite(lat)||Math.abs(lat)>90||!Number.isFinite(radius)||radius<0)throw new RangeError('Sonde urbaine invalide');
   let high:number|null=null;
   for(const d of cityIndexes(lat,lon,radius+1)){
     const {x,z}=d.locate(lat,lon);
-    const roof=d.roof(x,z,radius,lat,lon);
+    const roof=d.roof(x,z,radius,lat,lon,ceiling);
     if(roof!==null&&(high===null||high<roof))high=roof;
   }
   return high;
+}
+
+// The scanner is transient, so keep its obstacles out of permanent base and
+// campaign validation. Walking can pass below an overhang. A landing, recall
+// or vertical cable must instead clear the whole column above the ground.
+export function flightRoof(lat:number,lon:number,radius:number,head=Infinity){
+  const scans=scansActive();
+  const altitude=head!==Infinity||scans?surfaceHeight(lat,lon):0;
+  const city=cityRoof(lat,lon,radius,altitude+head);
+  if(!scans)return city;
+  const scan=scanTop({lat,lon,altitude},radius,.28,head);
+  return scan===null?city:city===null?scan:Math.max(city,scan);
 }
 
 export function cityPaving(lat:number,lon:number,nearby=citySurveys(lat,lon,24)) {

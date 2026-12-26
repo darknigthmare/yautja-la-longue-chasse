@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type {Quality} from './fieldCamera.ts';
 
 type LevelKey=string|number|object;
 type Level={level:number;frame:number};
@@ -19,7 +20,29 @@ export function detailBand(distance:number,levels:readonly number[],previous?:nu
  * occlusion, so stale queries cannot hide a moving animal. */
 export class Visibility {
   readonly stats={tested:0,frustum:0,visible:0,levels:0,transitions:0,
-    staged:0,stagedBytes:0,uploaded:0,uploadBudget:512*1024};
+    staged:0,stagedBytes:0,uploaded:0,uploadBudget:512*1024,pressure:0,detailScale:1};
+  private mode:Quality='auto';
+  private slow=0;
+  private fast=0;
+  get detailScale(){return this.stats.detailScale;}
+
+  // Keep the 360° resident radius independent of model detail. Respond to
+  // sustained pressure, then recover slowly to avoid rebuilding urban shells
+  // on every expensive frame. Pausing and tab suspension do not change LOD.
+  adapt(dt:number,mode:Quality){
+    const s=this.stats;
+    if(this.mode!==mode){this.mode=mode;this.slow=this.fast=0;s.pressure=mode==='eco'?2:0;}
+    if(!(dt>0&&dt<=.25))return;
+    if(mode==='auto'){
+      this.slow=dt>1/32?this.slow+1:0;
+      this.fast=dt<1/48?this.fast+1:0;
+      if(this.slow>=15){s.pressure=Math.min(2,s.pressure+1);this.slow=0;}
+      if(this.fast>=120){s.pressure=Math.max(0,s.pressure-1);this.fast=0;}
+    }
+    const target=1+.3*s.pressure,step=Math.min(.04,dt*.7);
+    s.detailScale+=T.MathUtils.clamp(target-s.detailScale,-step,step);
+    s.uploadBudget=512*1024>>s.pressure;
+  }
   readonly preload=new T.Group();
   private readonly hidden=new T.MeshBasicMaterial({visible:false});
   private readonly buffers=new WeakMap<T.BufferGeometry,{version:number;bytes:number;staged:boolean}>();
@@ -106,7 +129,7 @@ export class Visibility {
 
   lod(key:LevelKey,distance:number,levels:readonly number[],hysteresis=.12){
     const old=this.levels.get(key);
-    const level=detailBand(distance,levels,old?.level,hysteresis);
+    const level=detailBand(distance*this.detailScale,levels,old?.level,hysteresis);
     if(old){
       if(old.level!==level)this.stats.transitions++;
       old.frame=this.frame;old.level=level;
