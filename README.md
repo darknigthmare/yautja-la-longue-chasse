@@ -1,8 +1,8 @@
-# SPEE 16 · De quai en quai
+# SPEE 17 · Sillage
 
-[Télécharger le jeu, la carte mondiale, la bible et le classeur de suivi](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-16-hors-ligne.zip) · [Code source et tests](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/codex/spee-16-continuite)
+[Télécharger le jeu, la carte mondiale, la bible et le classeur](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-17-hors-ligne.zip)
 
-![Passage en orbite au-dessus de Féraar](SPEE-Orbite.png)
+![Forge du bord](SPEE-Forge.png)
 
 ## Lancement
 
@@ -16,25 +16,28 @@ Le navigateur associe la partie à une adresse et à un profil. Avant de changer
 
 Le jeu fonctionne hors connexion. Les fonds et les textures planétaires embarqués sont lus à la demande. Avec une connexion active, le zoom et l’approche terrestre activent par défaut les images Sentinel-2 cloudless 2016 d’EOX et la voirie OpenStreetMap via OpenFreeMap. Ces services reçoivent les numéros des tuiles consultées et l’adresse réseau. Les deux préférences sont indépendantes. Pour une session entièrement locale, coupe le réseau avant le lancement ou désactive ces sources avant de choisir un lieu.
 
-## Une livraison à essayer
+## Le premier quart
 
-1. Choisis **Vaisseau-mère**, ouvre les routes avec **Y** et entre l’adresse `C0DE-2A7B-104F`. Ouvre la fiche et engage le transit.
-2. À l’arrivée, **E** amarre le vaisseau et **I** ouvre la station. Rejoins le fret puis interagis avec **E**. Charge la caisse scellée et note le nom du quai.
-3. Ferme le comptoir avec **X**. **H** guide vers le sas. **E** ramène à bord et **E** quitte le quai. Dans **Y**, clique sur **Fret** puis confirme la route indiquée.
-4. Amarre-toi à la destination et livre au fret. En vol libre interstellaire avec 75 % de charge ou moins, échange le bon contre 25 points.
+1. Rejoins le hangar. Dans **Plan du bord**, choisis **Quartiers**. La marche guidée cesse au premier mouvement manuel.
+2. Prends le premier quart avec **E**. Forge la bague et fixe-la sur le verrou dans la soute.
+3. Rejoins le cercle du retour. Présente la bague et attends le témoin. Confirme la gravure.
+4. Rouvre le cercle après une reprise pour revoir la trace. La relecture ne verse aucun mérite supplémentaire.
 
-![Une caisse scellée au départ du relais](SPEE-Fret.png)
+![Le cercle du retour](SPEE-Cercle.png)
 
-## Explorer
+## En vol
 
-- **SPEE-Bible.html** présente le chapitre 16, les commandes, les limites des données et 91 fiches.
-- **SPEE-Carte.html** est un atlas d’étude autonome. La vue 3D du jeu gère les photos et rues distantes.
-- **SPEE-16-suivi.xlsx** contient les 13 trajets du registre et une recette manuelle à remplir.
-- **SPEE-Guide.txt** contient les raccourcis des chapitres précédents. Les deux extraits GeoJSON servent aux importations locales.
-- **SHA256SUMS.txt** permet de vérifier les fichiers avec `sha256sum -c SHA256SUMS.txt`.
+- Dans une mission par capsule, utilise **V** pour la vue du siège, **Espace** pour freiner et **C** pour plonger. Le freinage final reste assisté.
+- Depuis le vaisseau-mère, ouvre les routes avec **Y** et vise **C0DE-2A7B-104F**. Amarre avec **E**. Entre avec **I**. Le comptoir permet de ravitailler le clan ou de commercer.
+- Sur Terre, les relevés PLY actifs, la voirie et le terrain conditionnent les approches. La couverture dépend des données disponibles. La Terre reste protégée des excavations.
+- Hors Terre, deux fronts de galerie qui se font face peuvent se rejoindre. Les régions et les chantiers utilisent des archives de taille bornée.
 
-La Terre est protégée du forage. Sur les mondes solides compatibles, ouvre une galerie avant d’utiliser le forage dirigé. Les reliefs mesurés sont complétés par des détails procéduraux. Les maillages PLY importés sont visuels.
+## Documents
 
-![Chantier sous la glace d’Europe](SPEE-Galerie.png)
+- **SPEE-Bible.html** contient le chapitre 17, une coupe interactive, 96 fiches et les références.
+- **SPEE-Carte.html** est un atlas d’étude autonome.
+- **SPEE-17-suivi.xlsx** contient 32 feuilles avec 19 nouveaux contrôles manuels et les 39 cotations du registre.
+- **SPEE-Guide.txt** contient les raccourcis et les guides précédents. Les deux extraits GeoJSON servent aux importations locales.
+- **SHA256SUMS.txt** donne les empreintes des fichiers. Les dossiers Donnees et Medias sont des fragments du jeu.
 
-Données terrestres embarquées NASA, NOAA et Natural Earth. [EOxCloudless](https://cloudless.eox.at) par EOX IT Services GmbH, données Copernicus Sentinel modifiées de 2016, CC BY 4.0. [OpenFreeMap](https://openfreemap.org/), © OpenMapTiles, [© contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. Voir les crédits du jeu pour les autres sources.
+[Sources du jeu et tests](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/codex/spee-17-sillage)

@@ -1,4 +1,4 @@
-SPEE 16 · De quai en quai
+SPEE 17 · Sillage
 
 Démarrage
 Ouvre SPEE.html dans un navigateur récent avec WebGL 2, IndexedDB et Web Crypto. Extrais le ZIP entier et conserve le dossier Medias et, si présent, le dossier Donnees à côté de la page. Les fichiers nécessaires au jeu hors ligne restent accessibles localement. Si le navigateur refuse l’enregistrement local, lance la commande suivante depuis le dossier contenant le jeu puis ouvre http://127.0.0.1:8000/SPEE.html
@@ -6,6 +6,15 @@ Ouvre SPEE.html dans un navigateur récent avec WebGL 2, IndexedDB et Web Crypto
 python3 -m http.server 8000 --bind 127.0.0.1
 
 La sauvegarde dépend de l’adresse du jeu et du profil du navigateur. Avant de changer de dossier ou de navigateur, exporte ta partie depuis la pause. Pour retrouver une expédition précédente, importe le fichier JSON. Les parties locales v1 à v5 sont acceptées après vérification. Les importations se font dans des copies au format v6. Les quartiers ajoutés par + OSM doivent être réinstallés avant de reprendre une mission qui en dépend.
+
+Chapitre 17 · Sillage
+
+1. Depuis le hangar, ouvre Plan du bord et va aux quartiers. Les étapes du premier quart se jouent avec E. Forge la bague, fixe-la en soute et rejoins le cercle du retour.
+2. Présente la trace devant le témoin. Après cinq secondes de jeu, confirme la gravure. Revoir ouvre ensuite le souvenir, même après la reprise de la partie.
+3. En station, achète plaques, cellules et pansements au comptoir. Ramène-les à la soute pour aider le clan. Les prix changent toutes les deux minutes de simulation et après chaque transaction.
+4. En descente par capsule, V ouvre la vue depuis le siège, Espace freine, C demande la vitesse de descente maximale et X prépare le retour.
+5. Les relevés PLY locaux sont des obstacles pour la marche, le vol et le treuil. La Terre reste protégée du forage. Sur les autres sols solides, deux galeries proches peuvent être reliées.
+6. La bible illustrée et le classeur de suivi détaillent les limites, les essais et les contrôles du chapitre 17. Les indications les plus récentes priment sur les commandes des archives.
 
 Chapitre 16 · De quai en quai
 
@@ -41,7 +50,7 @@ Nouveautés du chapitre 13
 3. En vol, Y ouvre aussi la galaxie. Essaie Nivalis, E pour prendre le quai, accepte une commande et sors avec E. Choisis Nivalis-K, J pour le saut et L pour le relevé. Reviens au quai pour remettre ton rapport. K retourne au Soleil.
 4. En navette, survole la Lune et Mars sur les altitudes LOLA et MOLA. Près du vaisseau-mère, U affiche le couloir de retour. R pointe le nez. Pilote avec ZQSD ou WASD et freine avec X. Les bras du berceau prennent le relais à 3,25 m.
 5. U ouvre l’atelier sur Terre et au hangar. Construis un poste, le vestibule puis les ailes. Depuis la pause générale, Expédition complète exporte la mission, le matériel, les bases et le Registre. Au retour, vérifie le résumé avant de remplacer le terrain partagé.
-6. La bible illustrée comporte 91 fiches et sept profils interactifs. SPEE-16-suivi.xlsx distingue les 20 reconnaissances des 59 lignes de contrats de campagne et des 28 annexes.
+6. La bible illustrée comporte 96 fiches et sept profils interactifs. SPEE-17-suivi.xlsx distingue les 20 reconnaissances des 59 lignes de contrats de campagne et des 28 annexes.
 
 Première traversée libre
 1. Ouvre Vaisseau-mère. Sélectionne Lune et appuie sur J. Le système vérifie les obstacles et engage la charge au départ. Tu peux modifier le cap, appuyer de nouveau sur J pour couper le saut ou sur X pour freiner.
@@ -148,7 +157,7 @@ Commandes
 ZQSD ou WASD pour marcher, Maj pour courir, flèches ou glisser pour regarder, V pour la vue, Espace pour sauter, T pour la vision thermique, M pour le masque sur Terre et G pour le camouflage. En vol, Espace monte, C descend, R rejoint l’aire de pose. X interrompt une approche. Échap affiche les commandes manette et les sauvegardes. La combinaison garde le masque scellé hors Terre. Quand la réserve EVA est épuisée, rejoins le point de retour ou demande une extraction.
 
 Fichiers joints
-La bible illustrée SPEE-Bible.html contient le nouveau chapitre avec sept coupes de terrain interactives et 91 fiches, accessibles hors connexion. Larvotto.geojson regroupe les deux balises superposées, les trois étapes et l’axe du pont. Les hauteurs relatives sont des propriétés de jeu. Riviera.geojson contient les trois parcours et les six points de jeu pour les comparer dans QGIS. Les tracés sont dérivés de données © OpenStreetMap contributors du 5 mars 2016, sous licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Ils servent à l’étude du jeu et ne conviennent pas à la navigation réelle.
+La bible illustrée SPEE-Bible.html contient le nouveau chapitre avec sept coupes de terrain interactives et 96 fiches, accessibles hors connexion. Larvotto.geojson regroupe les deux balises superposées, les trois étapes et l’axe du pont. Les hauteurs relatives sont des propriétés de jeu. Riviera.geojson contient les trois parcours et les six points de jeu pour les comparer dans QGIS. Les tracés sont dérivés de données © OpenStreetMap contributors du 5 mars 2016, sous licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Ils servent à l’étude du jeu et ne conviennent pas à la navigation réelle.
 
 Cartes et limites
 Les distances suivent l’ellipsoïde WGS84. La grille NOAA couvre toute la Terre à 5 minutes d’arc. Natural Earth au 1:10 000 000 fournit les côtes, les grands lacs et des axes de rivière. Sur 1 346 plans d’eau, 118 niveaux disposent d’une référence documentée. Les autres sont estimés. Les largeurs fluviales sont simulées et certaines embouchures restent disjointes. La Riviera et Vaduz incluent des grilles régionales plus fines. Les autres données HGT facultatives s’ajoutent avant la compilation. Les crédits sont accessibles dans la pause et la bible.
