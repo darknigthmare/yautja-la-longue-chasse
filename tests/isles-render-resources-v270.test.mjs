@@ -183,7 +183,14 @@ class RendererStub {
 class LoaderStub {
   constructor(manager) { harness.managers.push(manager); this.load = harness.load; }
   loadAsync(url) { return this.load(url); }
+  /** Bundled models are read whole: the fake file carries its own address after the header. */
+  parseAsync(bytes) { return this.load(new TextDecoder().decode(new Uint8Array(bytes, 12))); }
 }
+const wholeGlb = url => {
+  const name = new TextEncoder().encode(url), bytes = new Uint8Array(12 + name.length), header = new DataView(bytes.buffer);
+  header.setUint32(0, 0x46546c67, true); header.setUint32(4, 2, true); header.setUint32(8, bytes.length, true); bytes.set(name, 12);
+  return new Response(bytes);
+};
 globalThis[Symbol.for(harnessKey)] = {...THREE, AnimationMixer: ObservedMixer, WebGLRenderer: RendererStub, GLTFLoader: LoaderStub};
 const bundle = await build({stdin: {contents: 'export {createIslesSceneV1} from "./app/game/isles/islesSceneV1";', resolveDir: process.cwd(), loader: "ts"},
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent", plugins: [{name: "renderer-and-loader-only", setup(builder) {
@@ -206,17 +213,18 @@ function fixture(options = {}, load) {
 }
 
 test("production zone streaming preserves the four unit prop buffers through repeated unload and reload", () => {
-  const {scene, renderer} = fixture(), first = renderer.scene.children.filter(node => node.isInstancedMesh);
+  const {scene, renderer} = fixture(), nature = node => node.name.startsWith("isles-fps-nature-"), volumes = () => renderer.scene.children.filter(node => node.isInstancedMesh && !nature(node)), first = volumes();
   // A prop is drawn as composed volumes: one instanced mesh per unit shape it uses (the tent is a cone and a box).
   assert.equal(first.length, 10, "trunks, crowns, second crowns of some broadleaf trees, bushes, crates and the volumes of the four props are represented");
   const shapeCounts = new Map(first.map(mesh => [mesh.geometry, disposals(mesh.geometry)])), instanceCounts = first.map(disposals);
   const terrain = renderer.scene.children.find(node => node.name.startsWith("zone-")), terrainCount = disposals(terrain.geometry);
+  const leaves = renderer.scene.children.filter(nature), leafCounts = leaves.map(disposals); assert.ok(leaves.length, "the plants of the zone are dressed from above");
   const baseline = scene.stats().resources.resources;
   for (let i = 0; i < 12; i++) { scene.render(state([], i % 2 ? 16 : 144)); assert.equal(scene.stats().zones, 1); assert.equal(scene.stats().resources.resources, baseline); }
-  assert.equal(terrainCount(), 1); assert.deepEqual(instanceCounts.map(count => count()), Array(10).fill(1));
+  assert.equal(terrainCount(), 1); assert.deepEqual(instanceCounts.map(count => count()), Array(10).fill(1)); assert.ok(leafCounts.every(count => count() === 1), "the leaves go with their zone");
   // The two crown meshes share one shape, and so do the boxes of the car and of the tent: eight distinct shapes for ten instanced meshes.
   assert.deepEqual([...shapeCounts.values()].map(count => count()), Array(8).fill(0));
-  assert.ok(renderer.scene.children.filter(node => node.isInstancedMesh).every(mesh => shapeCounts.has(mesh.geometry)));
+  assert.ok(volumes().every(mesh => shapeCounts.has(mesh.geometry)));
   scene.dispose(); scene.dispose(); assert.deepEqual([...shapeCounts.values()].map(count => count()), Array(8).fill(1));
   assert.equal(scene.stats().resources.resources, 0); assert.equal(renderer.disposals, 1);
 });
@@ -275,20 +283,19 @@ test("merged LOD rebuilds retain night shapes and pool textures until scene clos
   assert.equal(scene.stats().resources.resources, 0); assert.equal(scene.stats().resources.scopes, 0);
 });
 
-test("merged helicopter tints, kits and headlights keep private and shared ownership distinct", async () => {
+test("helicopter tints and headlights keep private and shared ownership distinct", async () => {
   const asset = skinnedAsset("helicopter"), sharedGeometryCount = disposals(asset.geometry), sharedTextureCount = disposals(asset.texture);
   let loads = 0;
   const {scene, renderer} = fixture({models: {
-    "helicoptere-militaire": {url: "same-helicopter", length: 13, tint: "#4b5933", kit: "militaire"},
-    "helicoptere-argos": {url: "same-helicopter", length: 13, tint: "#384656", kit: "argos"},
+    "helicoptere-militaire": {url: "same-helicopter", length: 13, tint: "#4b5933"},
+    "helicoptere-argos": {url: "same-helicopter", length: 13, tint: "#384656"},
   }}, async () => { loads++; return asset; });
   const army = entity("army", "vehicle", {model: "helicoptere-militaire"}), argos = entity("argos", "vehicle", {model: "helicoptere-argos"});
   const frame = actors => ({...state(actors), night: true, nightFactor: 1});
   scene.render(frame([army, argos])); await flush(); scene.render(frame([army, argos]));
   assert.equal(loads, 1); assert.equal(scene.stats().modelsReady, 2);
-  const first = renderer.scene.children.find(root => root.getObjectByName("kit-militaire"));
-  const second = renderer.scene.children.find(root => root.getObjectByName("kit-argos"));
-  assert.ok(first && second); assert.equal(meshes(first.getObjectByName("kit-militaire")).length, 6);
+  const [first, second] = renderer.scene.children.filter(root => root.getObjectByName("lights"));
+  assert.ok(first && second);
   const lightMaterials = new Set([first, second].flatMap(root => meshes(root.getObjectByName("lights")).flatMap(mesh => Array.isArray(mesh.material) ? mesh.material : [mesh.material])));
   const sharedLightCounts = [...lightMaterials].map(disposals);
   for (const [root, tint] of [[first, "#4b5933"], [second, "#384656"]]) {
@@ -304,12 +311,40 @@ test("merged helicopter tints, kits and headlights keep private and shared owner
   const privateCounts = graphResources(first).filter(resource => resource !== asset.geometry && !lightMaterials.has(resource)).map(disposals);
   const survivorCounts = graphResources(second).filter(resource => resource !== asset.geometry && !lightMaterials.has(resource)).map(disposals);
   scene.render(frame([argos]));
-  assert.ok(privateCounts.every(count => count() === 1), "departed model, kit and lamp geometry are released exactly once");
+  assert.ok(privateCounts.every(count => count() === 1), "departed model and lamp geometry are released exactly once");
   assert.ok(survivorCounts.every(count => count() === 0), "another active helicopter keeps its private resources");
   assert.ok(sharedLightCounts.every(count => count() === 0)); assert.equal(sharedGeometryCount(), 0); assert.equal(sharedTextureCount(), 0);
   scene.dispose(); scene.dispose();
   assert.ok(privateCounts.every(count => count() === 1)); assert.ok(survivorCounts.every(count => count() === 1));
   assert.ok(sharedLightCounts.every(count => count() === 1)); assert.equal(sharedGeometryCount(), 1); assert.equal(sharedTextureCount(), 1);
+  assert.equal(scene.stats().resources.resources, 0); assert.equal(scene.stats().resources.scopes, 0);
+});
+
+test("decor sheets are read once, take the place of the simple volumes and leave nothing behind", async t => {
+  t.mock.method(globalThis, "fetch", async url => wholeGlb(url));
+  const sheets = new Map(), urls = [];
+  const {scene, renderer} = fixture({decor: true}, async url => {
+    urls.push(url);
+    const root = new THREE.Group(), material = new THREE.MeshStandardMaterial();
+    for (const prop of ["car", "barrel", "tent", "rock-pile"]) for (const level of ["", "_1", "_2"]) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(), material); mesh.name = prop + level; root.add(mesh);
+    }
+    sheets.set(url, {root, counts: graphResources(root).map(disposals)}); return {scene: root, scenes: [root], animations: []};
+  });
+  const volumes = renderer.scene.children.filter(node => node.isInstancedMesh).length;
+  for (let i = 0; i < 5; i++) await flush();
+  scene.render(state());
+  const props = renderer.scene.children.filter(node => node.name.startsWith("decor-"));
+  assert.deepEqual(props.map(node => node.name).sort(), ["decor-barrel", "decor-car", "decor-rock-pile", "decor-tent"]);
+  assert.ok(renderer.scene.children.filter(node => node.isInstancedMesh).length < volumes, "the simple volumes are gone");
+  assert.equal(new Set(urls).size, urls.length, "each sheet is asked for once");
+  const kept = props.map(disposals);
+  scene.render(state([], 144)); scene.render(state([], 144));
+  assert.ok(kept.every(count => count() === 1), "the props leave with their zone");
+  assert.ok([...sheets.values()].every(({counts}) => counts.every(count => count() === 0)), "the sheets stay for the next zone");
+  assert.equal(new Set(urls).size, urls.length);
+  scene.dispose(); scene.dispose();
+  assert.ok([...sheets.values()].every(({counts}) => counts.every(count => count() === 1)), "the sheets are freed once");
   assert.equal(scene.stats().resources.resources, 0); assert.equal(scene.stats().resources.scopes, 0);
 });
 
@@ -449,4 +484,8 @@ test("Isles wildlife consumes the complete binary body and rejects broken local 
   }
   await assert.rejects(loadIslesModelV270(path, loader, async () => new Response(null,{status:404})), /404/);
   assert.equal(parses,1);
+  // Every bundled folder: a sheet read as a stream is cut by some browsers.
+  for (const url of ["/game/models/decor/rue.glb", "/game/models/humains/homme-veste.glb"]) {
+    assert.equal(await loadIslesModelV270(url, {parseAsync: async (_, directory) => directory, loadAsync: assert.fail}, async () => new Response(bytes)), url.slice(0, url.lastIndexOf("/") + 1));
+  }
 });

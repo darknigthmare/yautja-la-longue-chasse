@@ -16,6 +16,8 @@ import {
   ISLES_WATER_SURFACE_V1, ISLES_WATER_VERTEX_V1,
 } from "./islesWaterV1";
 
+import {ISLES_FACADE_GLSL_V1, ISLES_FACADE_SIGHT_V1, ISLES_FACADE_STRIDE_V1} from "./islesFacadeV1";
+
 type Finish = "terrain" | "foliage" | "bark" | "crate" | "metal" | "water";
 
 // The terrain carries four bytes per vertex. Horizontal faces: finish, four
@@ -54,7 +56,7 @@ uniform sampler2D uIslesNoise;
 vec4 islesGrain(vec2 p) { return texture2D(uIslesNoise, p * (1.0 / 128.0)); }
 `;
 const SURFACE = NOISE + `
-uniform float uIslesSurface;
+uniform float uIslesSurface, uIslesOverview;
 uniform float uIslesRoom;
 uniform sampler2D uIslesPlate;
 uniform sampler2D uIslesFern;
@@ -105,7 +107,8 @@ float islesEdge(float flags, vec4 edges) {
   vec4 ds = mix(vec4(3.), edges, marked);
   return min(min(ds.x, ds.y), min(ds.z, ds.w));
 }
-` + ISLES_VAULT_V1 + ISLES_ROOM_SURFACE_V1 + `
+float islesHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+` + ISLES_VAULT_V1 + ISLES_ROOM_SURFACE_V1 + ISLES_FACADE_GLSL_V1 + `
 vec3 islesTerrainFinish(vec3 paint, vec2 p) {
   // Only the wall distances interpolate. Recover integer tags after the
   // perspective division, including on long grazing triangles.
@@ -120,6 +123,7 @@ vec3 islesTerrainFinish(vec3 paint, vec2 p) {
     float base = vIslesFinish.z * unitScale, cap = vIslesFinish.w * unitScale;
     float rain = islesGrain(p * vec2(13., 0.55)).r;
     float wash = rain * 0.36 + clouds.r * 0.48 + fleck.r * 0.16;
+    if (kind == 4. && vIslesFabric > 0.5) return islesFacade(paint, p, base, cap, fleck, clouds, relief);
     float damp = 1.0 - smoothstep(0.1, 1.55, base + wash - 0.62);
     float tone = clamp(0.94 + relief + 0.84 * (wash - 0.5), 0.28, 1.65);
     vec3 surface = mix(paint, vec3(0.064, 0.089, 0.042), damp * 0.61);
@@ -188,9 +192,7 @@ vec3 islesTerrainFinish(vec3 paint, vec2 p) {
 // windows and a coping on the facades; a parapet, joints and a few roof
 // units on flat roofs; courses of tiles on pitched red roofs. Arithmetic
 // hash only: no texture is needed outside the eye-level camera.
-uniform float uIslesOverview;
 uniform vec4 uIslesGround[9];
-float islesHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float islesValue(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(islesHash(i), islesHash(i + vec2(1., 0.)), f.x), mix(islesHash(i + vec2(0., 1.)), islesHash(i + vec2(1., 1.)), f.x), f.y);
@@ -427,6 +429,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
       vault = resources.tree(makeBackground(uniforms.uIslesNoise.value!, skyColor, horizon, night, air, uniforms));
       scene.add(vault);
     }
+    if (overview && !enabled && atLevel !== "off") loadDetails(); // The ground seen from above wears the same materials.
     if (vault) vault.visible = !!room;
     uniforms.uIslesRoom.value = room ? ISLES_ROOM_V1[room] : 0;
     if (sky) sky.visible = enabled;
@@ -496,9 +499,9 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
       initial.call(this, shader, renderer);
       Object.assign(shader.uniforms, uniforms, terrain ? atUniforms : {});
       shader.vertexShader = "varying vec2 vIslesSurfaceUV;\n"
-        + (terrain ? "attribute vec4 islesFinish; varying vec4 vIslesFinish; varying float vIslesUpright;\n" : "")
+        + (terrain ? "attribute vec4 islesFinish; varying vec4 vIslesFinish; varying float vIslesUpright; varying float vIslesFabric;\n" : "")
         + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n" + (terrain ? `
-          vIslesFinish = islesFinish;
+          vIslesFabric = floor(islesFinish.x / ${ISLES_FACADE_STRIDE_V1}.); vIslesFinish = vec4(islesFinish.x - vIslesFabric * ${ISLES_FACADE_STRIDE_V1}., islesFinish.yzw);
           vIslesUpright = 1. - abs(normal.y);
           vIslesSurfaceUV = normal.y > 0.5 ? position.xz : vec2(abs(normal.x) > 0.5 ? position.z : position.x, position.y);
         ` : "vIslesSurfaceUV = uv;"));
@@ -507,8 +510,8 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
       shader.fragmentShader = SURFACE
         + (terrain ? ISLES_ANTI_TILING_GLSL_V1 + ISLES_SHORE_GLSL_V1 + TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
-          "#include <color_fragment>\n" + (terrain ? "islesViewDistance = length(vViewPosition);\nislesATPrepare(vIslesSurfaceUV);\n" : "") + "if (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
-          + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);"
+          "#include <color_fragment>\n" + (terrain ? "islesViewDistance = uIslesOverview > 0.5 ? 9. : length(vViewPosition);\nislesATPrepare(vIslesSurfaceUV);\n" + ISLES_FACADE_SIGHT_V1 : "") + "if (uIslesSurface > 0.5" + (terrain ? "" : " || uIslesOverview > 0.5") + ") diffuseColor.rgb = " + sample + ";"
+          + (terrain ? "\nelse if (uIslesOverview > 0.5) { if (floor(vIslesFinish.x + 0.5) == 4. && (vIslesUpright < 0.5 || vIslesFabric < 0.5)) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV); else diffuseColor.rgb = min(vec3(1.), " + sample + " * 1.55); }" // The eye-level dress is made for a grazing light.
             + "\nelse if (uIslesRoom > 0.5) diffuseColor.rgb = islesRoomFace(diffuseColor.rgb, islesRoomParallax(vIslesSurfaceUV, vIslesWorld, abs((vec4(vNormal, 0.) * viewMatrix).x)), vIslesWorld, vIslesGlow);" + ISLES_BED_COLOR_V1 + WET_COLOR + LAY_COLOR + ISLES_LAVA_COLOR_V1 : ""));
       if (terrain) shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", WET_SHEEN + ISLES_LAVA_LIGHT_V1 + "#include <opaque_fragment>");
       // A tall backing wall above the plane shows the same ceiling as the background. Low ledges, stairs and roofs keep their tops.

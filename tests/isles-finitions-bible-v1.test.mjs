@@ -42,8 +42,8 @@ test('légendaires de saison : plus grands, teinte et balafres propres, même mo
   assert.equal(A.islesSuite2LegendLookV1(R, 'leg:inconnu'), null);
   // Le jeu applique l'allure sur le modèle de l'espèce (pas de modèle remplacé), et la scène pose les balafres sur le modèle chargé.
   assert.match(mode, /islesSuite2LegendLookV1\(ISLES_SUITE2_RULES_V1, animal\.id\)/);
-  assert.match(mode, /model: shape \? undefined : models\.models\[animal\.species/);
-  assert.match(mode, /scale: coat\.scale \* \(member\?\.scale \?\? 1\) \* \(legendLook\?\.scale \?\? 1\)/);
+  assert.match(mode, /model: shape \|\| body \? undefined : models\.models\[animal\.species/);
+  assert.match(mode, /scale: \(body \? coat\.vary : coat\.scale\) \* \(member\?\.scale \?\? 1\) \* \(legendLook\?\.scale \?\? 1\)/);
   assert.match(scene, /if \(entity\.scars && scarSize\)/);
 });
 

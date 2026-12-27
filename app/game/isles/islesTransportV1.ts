@@ -126,6 +126,8 @@ export interface IslesVehicleV1 {
   nextStopId: string;
   length: number; width: number; height: number;
   reverse: boolean;
+  /** Distance of its middle along the path of its line. */
+  s?: number;
 }
 
 /** Next passage of a line at a stop. */
@@ -364,7 +366,30 @@ function vehicleOnLine(tuning: IslesTransportTuningV1, line: IslesTransportLineV
   return {id: line.id + "#" + (number + 1), lineId: line.id, kind: line.kind, cls: line.cls,
     x: point.x - Math.cos(heading) * right, y: floorHeight(tuning, line, leg, done, point.y), z: point.z + Math.sin(heading) * right, yaw: wrapAngle(yaw), speed,
     stopped: !moving, stopId: moving ? null : line.stopIds[at], nextStopId: line.stopIds[moving || held ? leg.to : next.to],
-    length: spec.length, width: spec.width, height: spec.height, reverse: leg.reverse && moving};
+    length: spec.length, width: spec.width, height: spec.height, reverse: leg.reverse && moving, s};
+}
+
+/** One car of a train: its model, and where its middle and its floor stand. */
+export interface IslesTrainCarV1 { model: string; color?: string; x: number; y: number; z: number; yaw: number; length: number }
+
+/** The cars of a train laid on the curve of its line, head first. `cars` lists them from the head: model, length, and `turned` for a
+ * tail car that looks back. Together they fill the length of the vehicle; past the end of an open line the track goes straight on. */
+export function islesTrainCarsV1(network: IslesTransportNetworkV1, vehicle: IslesVehicleV1, cars: readonly {model: string; length: number; turned?: boolean; color?: string}[]): IslesTrainCarV1[] {
+  const line = network.lines.find(item => item.id === vehicle.lineId), middle = vehicle.s;
+  if (!line || middle === undefined) return [];
+  const {path} = line, end = path[path.length - 1].s;
+  const on = (s: number) => {
+    const point = pointAt(path, s, line.loop), over = line.loop ? 0 : s < 0 ? s : Math.max(0, s - end);
+    if (!over) return point;
+    const a = pointAt(path, over < 0 ? 0 : Math.max(0, end - 4), false), b = pointAt(path, over < 0 ? Math.min(end, 4) : end, false), run = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+    return {x: point.x + (b.x - a.x) / run * over, y: point.y, z: point.z + (b.z - a.z) / run * over};
+  };
+  const total = cars.reduce((sum, car) => sum + car.length, 0); let front = middle + total / 2;
+  return cars.map(car => {
+    // A car rests on its two bogies, about a third of its length from its middle.
+    const at = front - car.length / 2, a = on(at - car.length * 0.35), b = on(at + car.length * 0.35); front -= car.length;
+    return {model: car.model, color: car.color, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2, yaw: Math.atan2(b.x - a.x, b.z - a.z) + (car.turned ? Math.PI : 0), length: car.length};
+  });
 }
 
 /** Point of the timetable under a vehicle: the middle of its road for a road vehicle (which rides `keepRightMeters`

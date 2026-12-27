@@ -34,7 +34,8 @@ export interface IslesLivingLookRulesV1 {
 }
 
 /** Look of one animal: `tint` recolours a borrowed model; `shape` replaces the model by a simple silhouette. */
-export interface IslesAnimalLookV1 { scale: number; tint?: string; shape?: {kind: IslesAnimalShapeV1; length: number; color: string; mark?: string; detail?: string;
+/** `vary`: the size of this one among its own species, for a body already at true size. */
+export interface IslesAnimalLookV1 { scale: number; vary: number; tint?: string; shape?: {kind: IslesAnimalShapeV1; length: number; color: string; mark?: string; detail?: string;
   /** Dedicated shape of a species of the ecosystem (islesEcosystemFormV1): boxes in metres, drawn in place of the silhouette. */
   parts?: readonly {size: readonly [number, number, number]; at: readonly [number, number, number]; color: string}[]} }
 
@@ -58,15 +59,15 @@ const between = (range: readonly number[] | undefined, id: string, channel: numb
 
 /** Look of the animal `id` of `species`. An unknown species keeps its model untouched, with the individual size only. */
 export function islesAnimalLookV1(species: string, id: string, rules: IslesLivingLookRulesV1): IslesAnimalLookV1 {
-  const spec = rules.animals.species[species] ?? {}, vary = Math.max(0, rules.animals.vary);
-  const scale = (spec.scale ?? 1) * (1 + (islesLookHashV1(id, 1) * 2 - 1) * vary);
+  const spec = rules.animals.species[species] ?? {}, vary = 1 + (islesLookHashV1(id, 1) * 2 - 1) * Math.max(0, rules.animals.vary);
+  const scale = (spec.scale ?? 1) * vary;
   if (spec.shape && SHAPES.includes(spec.shape)) {
     const color = pick(spec.colors, id, 2) ?? spec.color ?? "#5a4334";
-    return {scale, shape: {kind: spec.shape as IslesAnimalShapeV1, length: Math.max(0.1, spec.length ?? 1), color,
+    return {scale, vary, shape: {kind: spec.shape as IslesAnimalShapeV1, length: Math.max(0.1, spec.length ?? 1), color,
       ...(spec.mark ? {mark: spec.mark} : {}), ...(spec.detail ? {detail: spec.detail} : {})}};
   }
   const tint = pick(spec.tints, id, 2) ?? spec.tint;
-  return tint ? {scale, tint} : {scale};
+  return tint ? {scale, vary, tint} : {scale, vary};
 }
 
 /** Look of the person `id` of `type`. An unknown type wears the shared civil or armed clothes. */
