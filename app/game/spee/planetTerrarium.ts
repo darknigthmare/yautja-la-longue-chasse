@@ -1,5 +1,6 @@
 import {earthBudget} from './earthBudget.ts';
 import {wrapLongitude} from './geo.ts';
+import {mapFetch} from './mapCache.ts';
 import type {DemPosition} from './planetDemWindow.ts';
 import type {DemDetail} from './planetDEM.ts';
 
@@ -58,7 +59,7 @@ export function decodeTerrarium(rgba:Uint8ClampedArray) {
 
 async function download(x:number,y:number,signal:AbortSignal,zoom:number) {
   const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+zoom+'/'+x+'/'+y+'.png';
-  const response=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors'});
+  const response=await mapFetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors'});
   if(!response.ok||!response.body)throw Error('Tuile Mapzen indisponible');
   const reader=response.body.getReader(),pieces:Uint8Array<ArrayBuffer>[]=[];
   let length=0;

@@ -1,4 +1,5 @@
 import {earthBudget,type EarthBudget,type ReleaseMapSlot} from './earthBudget.ts';
+import {mapFetch} from './mapCache.ts';
 import {advanceGeo} from './planetGeodesy.ts';
 import {noteTile,streamedRegions,type Survey} from './streamedRegions.ts';
 import {streamVectorTile,vectorCell,vectorLimit,vectorTileName} from './planetVector.ts';
@@ -47,13 +48,13 @@ export function streetFiles(files:ArrayLike<File>){
   return found;
 }
 
-async function remote(url:string,signal:AbortSignal,max=vectorLimit){
-  const r=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+async function remote(url:string,signal:AbortSignal,max=vectorLimit,fresh=false){
+  const r=await mapFetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'},{fresh});
   if(!r.ok)throw Error('Service de voirie indisponible');
   return bytes(r.body,max);
 }
 async function onlineSource(signal:AbortSignal){
-  const catalog=JSON.parse(new TextDecoder().decode(await remote(endpoint,signal,262144)));
+  const catalog=JSON.parse(new TextDecoder().decode(await remote(endpoint,signal,262144,true)));
   const pattern=catalog?.tiles?.[0];
   if(typeof pattern!=='string'||new URL(pattern).origin!=='https://tiles.openfreemap.org'||
     !['{z}','{x}','{y}'].every(t=>pattern.includes(t)))throw Error('Catalogue OSM absent');

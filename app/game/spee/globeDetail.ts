@@ -1,3 +1,4 @@
+import {mapFetch} from './mapCache.ts';
 import {marble,marbleShader} from './blueMarble.ts';
 import {earthBudget,type EarthBudget,type ReleaseMapSlot} from './earthBudget.ts';
 import {CanvasTexture,Matrix3,Matrix4,Vector4,type Texture} from 'three';
@@ -62,7 +63,7 @@ export function globeWindow(lat:number,lon:number,widthM:number,photos?:PhotoInd
 export function isGlobeJPEG(bytes:Uint8Array){return jpegSide(bytes)===256;}
 
 async function download(url:string,signal:AbortSignal){
-  const res=await fetch(url,{signal,referrerPolicy:'no-referrer',credentials:'omit',mode:'cors',redirect:'error'});
+  const res=await mapFetch(url,{signal,referrerPolicy:'no-referrer',credentials:'omit',mode:'cors',redirect:'error'});
   if(!res.ok||!res.body)throw Error('Image Sentinel indisponible');
   const reader=res.body.getReader(),bytes=new Uint8Array(maxBytes);
   let length=0;
