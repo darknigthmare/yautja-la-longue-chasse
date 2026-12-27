@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 10004,
-  "bytes": 3689936880,
+  "bytes": 3689942248,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -12210,8 +12210,8 @@
     },
     {
       "path": "app/game/spee/arenaBodies.ts",
-      "bytes": 21936,
-      "sha256": "438ce0f3b068b386e9f0f005687e591b0ca4ac39cd106ded41ca97a3a879e733"
+      "bytes": 21725,
+      "sha256": "4a07ea068df5946e5df97e22a9b26a427d6e8bf0249ce5adc851b0da72794fc8"
     },
     {
       "path": "app/game/spee/arenaGestures.ts",
@@ -12270,8 +12270,8 @@
     },
     {
       "path": "app/game/spee/cityBodies.ts",
-      "bytes": 22152,
-      "sha256": "954f754d57d6b0a030ec39902442cf8cdd66c363b78657cf5df87797582bebbe"
+      "bytes": 22110,
+      "sha256": "a16916414ad3cd36a7d2cf62697e839f69b35a23a2225e3d5432f0fa56fb1a1b"
     },
     {
       "path": "app/game/spee/clanDeck.ts",
@@ -12965,8 +12965,8 @@
     },
     {
       "path": "app/game/spee/exoMorph.ts",
-      "bytes": 14189,
-      "sha256": "f6e9eb45205911cc4899658b4e426ef0875f1468b7ae02ea0dbe14713fb9edb5"
+      "bytes": 15475,
+      "sha256": "5d78aaad3a7a9ecd0d981285f45bc629ff0e8e21f074f2cef813ff30b4542bb6"
     },
     {
       "path": "app/game/spee/exoMountSession.ts",
@@ -13025,8 +13025,8 @@
     },
     {
       "path": "app/game/spee/exoReserveBodies.ts",
-      "bytes": 31650,
-      "sha256": "bc9059d7d920eaf40f52fb937ccc8df60244c885fd399ce23e2d0fe3ba1d5d58"
+      "bytes": 35985,
+      "sha256": "b1e53794779b081032c96e2602042a9e4af30848157c885a0827b062c39fba04"
     },
     {
       "path": "app/game/spee/exoReserveMachines.ts",
@@ -43296,7 +43296,7 @@
     {
       "path": "scripts/emit-runtime-inventory-delta-v113.mjs",
       "bytes": 12481,
-      "sha256": "16e72932c357e90808af762ca7aaab2beea324b0a2fc6d56705b843b5373cea2"
+      "sha256": "962c3aafa7e2037a049c215cf2dbfc156fa0f64fcf321acb1dd1d4621263c32f"
     },
     {
       "path": "scripts/export-biomask-revisions-20261209.mjs",
@@ -49621,7 +49621,7 @@
     {
       "path": "tests/runtime-inventory-delta-v113.test.mjs",
       "bytes": 15997,
-      "sha256": "6a4aa363958b13a63d897bd9732074b3168150a29def583562e169593ad14565"
+      "sha256": "91aa3dc4f452b4b222fdf9281954d3bc97f3221f52f00a6b25e415aa5fe121c4"
     },
     {
       "path": "tests/runtime-replacements-20261203.test.mjs",
