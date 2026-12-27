@@ -20,6 +20,9 @@ for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseF
   files[file]='data:'+media[file.split('.').pop()]+';base64,'+data.toString('base64');
 }
 files['roster.webp']='data:image/webp;base64,'+(await readFile('public/game/spee/hunters/roster.webp')).toString('base64');
+// The sculpted animals of the Earth, named by their module.
+const herd=[...(await readFile('app/game/spee/EarthHerd.ts','utf8')).split('const files')[1].split('};')[0].matchAll(/'([a-z]+(?:-[a-z]+)*)'/g)].map(m=>m[1]);
+for(const name of new Set(herd))files[name+'.glb']='data:model/gltf-binary;base64,'+(await readFile('public/game/models/faune/'+name+'.glb')).toString('base64');
 const licence=files[manifest.licenseFile];
 delete files[manifest.licenseFile];
 const notices=await Promise.all(['react','react-dom','scheduler','three'].map(

@@ -323,7 +323,7 @@ def giraffe():
 
 def boarlike(kind):
     """Pigs: a wedge of a body on short legs and a flat disc of a nose."""
-    n = dict(cochon=(.78, 1.12, .48, .44, .42), pecari=(.50, .62, .32, .27, .24), phacochere=(.72, 1.0, .42, .34, .34))[kind]; H, L, F, R, W = n; q = H / .72; low = .72 * q ** .8
+    n = dict(cochon=(.78, 1.12, .48, .44, .42), pecari=(.50, .62, .32, .27, .24), phacochere=(.72, 1.0, .42, .34, .34), sanglier=(.84, 1.12, .55, .43, .37))[kind]; H, L, F, R, W = n; q = H / .72; low = .72 * q ** .8
     def snout(b):
         P, d, up, long, mh = b.marks["mouth"]; tip = P + d * long; b.loft([(*(tip - d * .05 * q), .040 * q, .040 * q, .038 * q), (*(tip + d * .012 * q), .048 * q, .046 * q, .044 * q)], "muzzle", "head", .012 * q, power=3)
         b.marks["nostril"] = (tip + d * .045 * q + V(.018 * q, 0, 0), .009 * q, up, d)
@@ -331,19 +331,25 @@ def boarlike(kind):
             horn(b, [(.052, .52, .80), (.115, .53, .83), (.15, .60, .83), (.12, .68, .81)], .016, tag="tusk"); horn(b, [(.050, .50, .78), (.09, .52, .80), (.10, .57, .79)], .011, tag="tusk")
             b.loft([(.10, .62, .70, .03, .03, .03), (.135, .625, .70, .014, .014, .014)], "head", "head", .02); b.loft([(.085, .56, .79, .022, .02, .02), (.11, .565, .79, .01, .01, .01)], "head", "head", .02)
             locks(b, [(.01, .93, .52), (.01, .84, .30), (.01, .76, 0), (.01, .74, -.25)], .20, .04, 26, out=.07, seed=5)
+        if kind == "sanglier":
+            for a, r, w in ((.80, .0125, 1.0), (.88, .008, .8)):
+                r0 = P + d * long * a; horn(b, [(.034, r0[1] - .038, r0[2]), (.066 * w + .006, r0[1] - .020, r0[2] + .012), (.070 * w + .006, r0[1] + .028 * w, r0[2] - .002)], r, tag="tusk")
+            [locks(b, [(x, .865 - x, .52), (x, .905 - x, .30), (x, .865 - x, .02), (x, .80 - x, -.34)], .09, .026, 58, out=.03, seed=7 + i, back=.13, droop=1.7) for i, x in enumerate((.006, .028))]
         if kind == "pecari": locks(b, [(.01, .57, .26), (.01, .54, 0), (.01, .52, -.2)], .06, .03, 20, out=.04, back=.05)
     def curly(b):
         if kind == "cochon": tail(b, [(.03 * math.cos(t * 9), .66 + .03 * math.sin(t * 9) - .04 * t, -.60 - .10 * t, .012 - .006 * t) for t in np.linspace(0, 1, 9)])
+        elif kind == "sanglier": tail(b, [(0, .72, -.62, .017), (0, .62, -.68, .012), (0, .46, -.685, .008)], tuft=(.13, .014))
         elif kind == "phacochere": tail(b, [(0, .66, -.54, .016), (0, .60, -.60, .011), (0, .40, -.60, .008)], tuft=(.10, .012))
     def more(s, c):
         c = np.where(s.is_("tusk")[:, None], rgb("#e6dcc2"), c)
         if kind == "pecari": c = mix(c, rgb("#b3ab98"), step(.045, .03, np.abs(s.p[:, 2] - .17 - .35 * (s.p[:, 1] - .4))) * s.is_("body", "neck", "leg") * step(.25, .35, s.p[:, 1])); c = mix(c, c * 1.9, step(.6, .75, noise(s.p, .012, 4)) * .6)
         return c
-    looks = dict(cochon=dict(base="#e3ab98", under="#ecc0ae", dark="#a8705f", muzzle="#d98f7e", hoof="#8a7360", vary=.12, lips=False), pecari=dict(base="#4e463e", under="#6a6155", dark="#211c18", lips=False), phacochere=dict(base="#75665a", under="#86776a", dark="#2b231d", mane="#7a4f2c", lips=False))[kind]
-    head = dict(cochon=((.72, .58), (.50, .90), .10, .12, .042, .044), pecari=((.47, .33), (.31, .58), .068, .075, .024, .025), phacochere=((.72, .52), (.47, .90), .098, .10, .056, .048))[kind]
-    b = grazer(kind, H, L, F, R, W, *head, .010 * q ** .6, .37 * q if kind != "phacochere" else .44, low, .62 * q, neck=(.20 * q, .15 * q), voxel=.0078 * q ** .8, belly=.03 if kind == "cochon" else 0, faced=dict(at=.34 if kind != "phacochere" else .16, eyeup=.5, nostril=(1, .4, 0)), hump=.04 if kind != "cochon" else 0,
+    looks = dict(cochon=dict(base="#e3ab98", under="#ecc0ae", dark="#a8705f", muzzle="#d98f7e", hoof="#8a7360", vary=.12, lips=False), pecari=dict(base="#4e463e", under="#6a6155", dark="#211c18", lips=False), phacochere=dict(base="#75665a", under="#86776a", dark="#2b231d", mane="#7a4f2c", lips=False), sanglier=dict(base="#54463a", under="#6b5b4b", dark="#1d1713", legs="#241d19", muzzle="#6e5a4e", mane="#2a211b", lips=False))[kind]
+    head = dict(cochon=((.72, .58), (.50, .90), .10, .12, .042, .044), pecari=((.47, .33), (.31, .58), .068, .075, .024, .025), phacochere=((.72, .52), (.47, .90), .098, .10, .056, .048), sanglier=((.80, .60), (.475, .955), .112, .160, .043, .052))[kind]
+    b = grazer(kind, H, L, F, R, W, *head, .010 * q ** .6, .37 * q if kind != "phacochere" else .44, low * (.90 if kind == "sanglier" else 1), .62 * q, neck=(.20 * q, .15 * q), voxel=.0078 * q ** .8, belly=.03 if kind == "cochon" else 0, faced=dict(at=.34 if kind != "phacochere" else .16, eyeup=.5, nostril=(1, .4, 0)), hump=.04 if kind != "cochon" else 0,
         ears=dict(base=(.075 * q, head[0][0] + .06 * q, head[0][1] - .01), tip=((.13 if kind != "cochon" else .15) * q, head[0][0] + (.19 if kind != "cochon" else .15) * q, head[0][1] + (.0 if kind != "cochon" else .10)), wide=(.10 if kind == "cochon" else .06) * q, turn=.7), horns=snout, tailed=curly, neckw=.62, look=looks)
     if kind == "phacochere": b.hair["depth"] = .12; b.relief = lambda s: .004 * (fbm(s.p, .03, 33, 3) - .5) * ~s.is_("eye", "tusk", "mane")
+    if kind == "sanglier": b.hair.update(depth=.42, bump=.7, length=.05)
     if kind == "cochon": b.hair.update(depth=.05, bump=.15)
     return b
 
@@ -426,4 +432,27 @@ SPECIES |= {"vache": (cow, {"size": 1024}), "gnou": (gnou, {"size": 1024}), "bis
             "elephant": (elephant, {"size": 1024}), "hippopotame": (hippo, {"size": 1024}), "rhinoceros": (rhino, {"size": 1024})}
 SPECIES |= {k: (lambda k=k: goat(k), {}) for k in ("chevre", "mouflon", "bouquetin", "mouton")}
 SPECIES |= {k: (lambda k=k: deer(k), {}) for k in ("chevreuil", "gazelle", "antilope", "antilocapre", "cerf-de-virginie")}
-SPECIES |= {k: (lambda k=k: boarlike(k), {}) for k in ("cochon", "pecari", "phacochere")}
+SPECIES |= {k: (lambda k=k: boarlike(k), {}) for k in ("cochon", "pecari", "phacochere", "sanglier")}
+
+
+def young(make, mark=None):
+    """The same body before its first horns; the game shrinks it. `mark`: the coat of a fawn or of a piglet."""
+    b = make(); b.extra = [e for e in b.extra if e["tag"] not in ("horn", "tusk", "mane", "tuft")]; adult = b.paint
+    if mark: b.paint = lambda s: mark(s, adult(s))
+    return b
+
+
+def fawn(s, c):
+    """Rows of pale spots along the back and the flanks."""
+    near, _, who = cells(s.p * V(1, 1.15, 1), .062, 9); top = s.is_("body") * step(.62, .70, s.p[:, 1]) + s.is_("leg") * step(.72, .80, s.p[:, 1])
+    return mix(c, rgb("#f2e9d8"), step(.27, .18, near) * np.clip(top, 0, 1) * .9)
+
+
+def piglet(s, c):
+    """Cream stripes from the shoulder to the rump."""
+    back = s.is_("body", "neck", "leg") * step(.44, .52, s.p[:, 1]); wave = np.sin(s.p[:, 1] * 62 + 1.1 * noise(s.p, .22, 4) + 2.2 * np.abs(s.p[:, 0]) * 6)
+    return mix(mix(c, rgb("#8a6040"), .55 * s.is_("body", "neck", "head", "leg")), rgb("#e0c08c"), step(.45, .72, wave) * back * step(-.60, -.50, s.p[:, 2]) * .9)
+
+
+SPECIES |= {"cerf-jeune": (lambda: young(lambda: deer("cerf-de-virginie"), fawn), {}), "gazelle-jeune": (lambda: young(lambda: deer("gazelle")), {}), "bouquetin-jeune": (lambda: young(lambda: goat("bouquetin")), {}),
+            "renne-jeune": (lambda: young(reindeer), {}), "sanglier-jeune": (lambda: young(lambda: boarlike("sanglier"), piglet), {})}

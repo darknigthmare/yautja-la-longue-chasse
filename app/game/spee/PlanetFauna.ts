@@ -6,6 +6,7 @@ import { tangent, type Chart } from './planetGrid.ts';
 import { planetDemRevision } from './planetDEM.ts';
 import { inverseGeo } from './planetGeodesy.ts';
 import { PlanetPasture } from './PlanetPasture.ts';
+import { EarthHerd, type Step } from './EarthHerd.ts';
 
 const {sin,cos,PI}=Math;
 const {clamp,smoothstep}=T.MathUtils;
@@ -174,6 +175,10 @@ export class PlanetFauna {
   private tone=1;
   private bodyHeat=hot;
   private pasture?:PlanetPasture;
+  private readonly herd=new EarthHerd();
+  // Right fore, right hind, left fore, left hind: the order of the legs in the sculpted files.
+  private readonly steps:Step[]=Array.from({length:4},()=>({ahead:0,height:0}));
+  private sculpted=false;
 
   constructor(){
     this.root.name='Faune terrestre';
@@ -181,6 +186,8 @@ export class PlanetFauna {
   }
 
   private mark(mesh:T.InstancedMesh,parent:T.Matrix4,tint:number,heat:number){
+    // A sculpted body replaces every simple volume; only its contact shadows remain.
+    if(this.sculpted&&mesh!==this.shadows)return;
     this.part.compose(this.center,this.quaternion,this.size).premultiply(parent);
     mesh.setMatrixAt(mesh.count,this.part);
     if(mesh!==this.shadows){
@@ -300,6 +307,8 @@ export class PlanetFauna {
     const {species,state,scale}=a;
     const {height,width,chest,neck,belly,legs}=builds[species];
     const near=level<2,detail=level===0;
+    const body=this.herd.take(a.id,species,a.juvenile===true);
+    this.sculpted=!!body;
     this.stats.drawn++;
     if(near)this.stats.near++;
     if(detail)this.stats.detailed++;
@@ -392,6 +401,8 @@ export class PlanetFauna {
         const rootY=y+(back?rear:front);
         const kneeY=rootY*(wolf?.34:.47)+footY*(wolf?.66:.53);
         const kneeZ=z+(swing+stance)*.54+(back?.112:-.02)+.52*lift;
+        const step4=this.steps[(side>0?0:2)+(back?1:0)];
+        step4.ahead=-swing-stance;step4.height=ground+lift;
         const limbWidth=width*(boar?.46:wolf?.41:.34);
         if(near){
           // Shoulder / hindquarter, stifle and hock, then the narrow cannon.
@@ -427,6 +438,14 @@ export class PlanetFauna {
       yaw+=clamp(Math.atan2(sin(bearing),cos(bearing)),-.49,.49);
     }
     const endY=startY+neck*sin(neckAngle),endZ=startZ-neck*cos(neckAngle);
+    if(body){
+      const up=(wolf?.28*alert+.93*parade:.28*alert+.54*parade)-.12*run;
+      this.herd.pose(body,{matrix:base,level,rise:y-height+(front+rear)/2,tilt,neck:angle-(wolf?.41:boar?-.09:.84),
+        head:up,yaw,graze:grazing,run,wave:time*2.8+phase,youth,steps:this.steps,tone:.86+.28*id,frost:winter*(wolf||polar?.8:boar||slim?0:.28),
+        heat:this.thermal?this.paint.setHex(this.bodyHeat):null});
+      this.sculpted=false;
+      return;
+    }
     const size=(boar?1.12:slim?.73:species==='ibex'?.82:1)*(1+.18*youth);
     const pitch=((wolf?-.14:boar?-.45:-.32)+.28*alert+(wolf?.93:.54)*parade)*(1-grazing)-1.09*grazing;
     const muzzle=(wolf?.245:.34)*size;
@@ -517,6 +536,8 @@ export class PlanetFauna {
     if(this.pasture)this.pasture.root.visible=false;
     for(const pose of this.poses.values())pose.seen=false;
     for(const mesh of this.meshes)mesh.count=0;
+    this.herd.begin();
+    let drawn=0;
     if(snapshot&&frame.agl<240){
       const here=tangent(frame.lat,frame.lon);
       if(snapshot.patches?.length&&frame.agl<55){
@@ -531,13 +552,14 @@ export class PlanetFauna {
           // Keep the distance band for every neighbour when the hunter
           // turns away. The ecological simulation owns the full snapshot.
           const level=visibility?visibility.lod(animal.id,range,detailLevels):range<24?0:range<48?1:2;
-          if(this.torso.count>=herdLimit)continue;
+          if(drawn>=herdLimit)continue;
           const site=this.mount(here,animal),e=this.base.elements;
           if(visibility&&!visibility.sphereVisible(e[12],e[13],e[14],3.5*animal.scale)){
             const pose=this.poses.get(animal.id);
             if(pose)pose.seen=true;
             continue;
           }
+          drawn++;
           const prey=animal.preyId?snapshot.animals.find(a=>a.id===animal.preyId):undefined;
           this.animal(site,animal,frame.time,level,season,prey);
         }
@@ -558,7 +580,9 @@ export class PlanetFauna {
       }
     }
     for(const [id,pose] of this.poses)if(!pose.seen)this.poses.delete(id);
-    this.root.visible=!!this.pasture?.root.visible;
+    this.herd.end();
+    if(this.herd.root.visible&&!this.herd.root.parent)this.root.add(this.herd.root);
+    this.root.visible=!!this.pasture?.root.visible||this.herd.root.visible;
     for(const mesh of this.meshes){
       mesh.visible=mesh.count>0;
       if(!mesh.visible)continue;
@@ -577,6 +601,7 @@ export class PlanetFauna {
 
   dispose(){
     this.pasture?.dispose();
+    this.herd.dispose();
     this.poses.clear();
     this.stamps.length=0;
     this.root.removeFromParent();

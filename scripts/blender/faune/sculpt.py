@@ -356,7 +356,10 @@ def spread(picture, on, rest, turns=10):
     picture[~on] = rest; return picture
 
 
-def swap(name): return name[:-1] + {"L": "R", "R": "L"}[name[-1]] if name[-1] in "LR" else {"leg2": "leg0", "leg3": "leg1", "shin2": "shin0", "shin3": "shin1", "foot2": "foot0", "foot3": "foot1"}.get(name, name)
+def swap(name):
+    """The bone of the other flank, both ways: L and R, legs 0 and 2, 1 and 3."""
+    if name[-1] in "LR": return name[:-1] + {"L": "R", "R": "L"}[name[-1]]
+    return name[:-1] + "2301"[int(name[-1])] if name[:-1] in ("leg", "shin", "foot") else name
 
 
 def mirrored(beast, m, bones):

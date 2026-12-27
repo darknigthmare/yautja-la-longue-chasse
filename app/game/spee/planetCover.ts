@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { cityPaving, citySurveys } from './planetObstacles.ts';
 import { FrustumBatch } from './FrustumBatch.ts';
+import { pebble } from './fieldStone.ts';
 import type { Chart } from './planetGrid.ts';
 
 function blades() {
@@ -77,6 +78,11 @@ function coverMaterial(grass:boolean) {
       transformed.xz+=vec2(dot(axis,drift),dot(vec2(-axis.y,axis.x),drift))*position.y*position.y;
       `:''}
       transformed*=factor;`);
+    // A blade against the sun lets a yellower light through.
+    if(grass)shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+      #if NUM_DIR_LIGHTS > 0
+      reflectedLight.directDiffuse+=directionalLights[0].color*diffuseColor.rgb*vec3(1.05,1.,.45)*.42*max(0.,dot(-normal,directionalLights[0].direction));
+      #endif`);
   };
   return {material,time};
 }
@@ -97,7 +103,7 @@ export class GroundCover {
   private rock=coverMaterial(false);
   private grass=new T.InstancedMesh(blades(),this.foliage.material,2704);
   private herbs=new T.InstancedMesh(rosette(),this.foliage.material,640);
-  private pebbles=new T.InstancedMesh(new T.DodecahedronGeometry(1),this.rock.material,600);
+  private pebbles=new T.InstancedMesh(pebble(),this.rock.material,600);
   private readonly batch=new FrustumBatch();
   // Originals stay resident in every direction. Only the compacted prefix
   // of each instanced geometry is uploaded when the visibility mask changes.

@@ -7,10 +7,13 @@ import {surfaceHeight} from './planetSurface.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import {assembleHabitat} from './fieldArchitecture.ts';
+import {bedrock,ores} from './fieldStone.ts';
 import {fieldDeposits,fieldKit,limits,type Kit} from './fieldKit.ts';
 
 const tints={iron:0xf29848,quartz:0x69edfa,carbon:0xc899fe};
-const core={iron:0x99533a,quartz:0x6aadae,carbon:0x443650};
+const core={iron:0x7d5644,quartz:0x9a948a,carbon:0x4a4744};
+// True colours of the minerals; the bright tints above belong to the mask.
+const ore={iron:0x7c3a26,quartz:0xe9e4da,carbon:0x25252a};
 const metal=0x485258,edge=0xd4a468,plate=0x8e603d;
 const up=new T.Vector3(0,1,0);
 
@@ -25,13 +28,15 @@ function batch(name:string,geometry:T.BufferGeometry,material:T.Material,count:n
 // The graph is rebuilt only on movement, terrain changes or an equipment edit.
 export class FieldObjects {
   readonly root=new T.Group();
-  private stone=new T.MeshLambertMaterial();
+  private stone=new T.MeshLambertMaterial({vertexColors:true});
+  private gem=new T.MeshPhongMaterial({vertexColors:true,shininess:86,specular:0x8d8a84});
   private alloy=new T.MeshPhongMaterial({shininess:54,specular:0x625e56});
   private light=new T.MeshBasicMaterial({toneMapped:false});
   private contact=new T.MeshBasicMaterial({color:0x141412,transparent:true,opacity:.37,
     depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-1});
-  private rocks=batch('Affleurements',new T.DodecahedronGeometry(1),this.stone,320);
-  private veins=batch('Filons',new T.OctahedronGeometry(1),this.alloy,320);
+  private rocks=batch('Affleurements',bedrock(),this.stone,320);
+  private veins={iron:batch('Filons · iron',ores.iron(),this.gem,320),quartz:batch('Filons · quartz',ores.quartz(),this.gem,320),
+    carbon:batch('Filons · carbon',ores.carbon(),this.gem,320)};
   // A fully equipped, shut shelter uses 734 boxes, 153 strips and 47
   // rods. Allocate once for the 16-site limit, including nearby clusters.
   private rods=batch('Trépieds',new T.CylinderGeometry(.76,1,1,8),this.alloy,limits.sites*56);
@@ -40,7 +45,7 @@ export class FieldObjects {
   private lamps=batch('Signaux',new T.OctahedronGeometry(1),this.light,196);
   private rings=batch('Repères',new T.TorusGeometry(1,.044,5,24).rotateX(-Math.PI/2),this.light,128);
   private shadows=batch('Contacts',new T.CircleGeometry(1,12).rotateX(-Math.PI/2),this.contact,96);
-  private batches=[this.rocks,this.veins,this.rods,this.panels,this.lamps,this.rings,this.shadows,this.strips];
+  private batches=[this.rocks,...Object.values(this.veins),this.rods,this.panels,this.lamps,this.rings,this.shadows,this.strips];
   private anchor?:LatLon;
   private chart?:Chart;
   private stored?:Kit;
@@ -132,8 +137,10 @@ export class FieldObjects {
       for(let i=0;i<5;i++){
         const a=i*2.39+seed,c=Math.cos(a),s=Math.sin(a),r=.085*i;
         const h=.14+.032*((seed+i)%5);
-        this.draw(this.rocks,i%2?0x564f49:core[d.material],s*r,.035,c*r,.29,h*.63,.21,.08,a,.14);
-        this.draw(this.veins,light,s*r*.84,h*.88,c*r*.84,.098,h*1.18,.096,.16+i*.106,a,.085);
+        this.draw(this.rocks,i%2?0x6d665e:core[d.material],s*r,.035,c*r,.29,h*.63,.21,.08,a,.14);
+        // Prisms stand up; nodules and slabs lie in the rock.
+        const tall=d.material==='quartz',w=tall?.1:.125;
+        this.draw(this.veins[d.material],ore[d.material],s*r*.84,h*(tall?.8:.62),c*r*.84,w,tall?h*1.18:.085,w*.94,tall?.16+i*.106:.12*i,a,.085);
       }
       if(mask){
         this.draw(this.lamps,light,0,.53,0,.046,.09,.046);
@@ -163,11 +170,12 @@ export class FieldObjects {
     this.light.color.setScalar(.85+.15*Math.sin(frame.time*3.1));
     this.stone.emissive.setHex(frame.thermal?0x052a46:0);
     this.alloy.emissive.setHex(frame.thermal?0x183048:0);
+    this.gem.emissive.setHex(frame.thermal?0x183048:0);
   }
   dispose(){
     this.root.removeFromParent();
     for(const mesh of this.batches){mesh.geometry.dispose();mesh.dispose();}
-    for(const mat of [this.stone,this.alloy,this.contact,this.light])mat.dispose();
+    for(const mat of [this.stone,this.gem,this.alloy,this.contact,this.light])mat.dispose();
     this.root.clear();this.maps=[];this.stored=undefined;
   }
 }
