@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10123,
-  "bytes": 3691253774,
+  "files": 10126,
+  "bytes": 3691282000,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11955,8 +11955,8 @@
     },
     {
       "path": "app/game/spee/PlanetCity.ts",
-      "bytes": 27619,
-      "sha256": "4d61fc422aa3c426cd889d85034e50c19bc5c24e50121996ac37955eb3913fa2"
+      "bytes": 27621,
+      "sha256": "2e49ef4ab0b8ccb2556c9149b1e974959f771a8dacb3031e1fd97d08d813fa70"
     },
     {
       "path": "app/game/spee/PlanetClouds.ts",
@@ -12490,8 +12490,8 @@
     },
     {
       "path": "app/game/spee/cityArchitecture.ts",
-      "bytes": 26441,
-      "sha256": "5a43712d8530bb917dc648cf90702f71c3c49e070be2424278e9620c98150c79"
+      "bytes": 27289,
+      "sha256": "6ea046a6f115a9e6123b0e4b1d760a0ddb8871d618aa355864ccf840c840e63e"
     },
     {
       "path": "app/game/spee/cityBodies.ts",
@@ -12552,6 +12552,11 @@
       "path": "app/game/spee/data/earthCrops.json",
       "bytes": 3706,
       "sha256": "3517f8fe813ed08f41579a6c2c93313398ef3f8073b08e59d4836d7009ee3dd3"
+    },
+    {
+      "path": "app/game/spee/data/earthFacades.json",
+      "bytes": 5877,
+      "sha256": "db54a9c663e232a8404d92760a117f080c0c254b6d3fef1b406a4e266253f817"
     },
     {
       "path": "app/game/spee/data/earthMonuments.json",
@@ -13564,6 +13569,11 @@
       "sha256": "fa9f25ab13331a765d78e867ec9f55d32f37299743fed0b266f6f746f46a9e7f"
     },
     {
+      "path": "app/game/spee/facadePaint.ts",
+      "bytes": 18717,
+      "sha256": "f7c0d6a9d44fc483786e31168a919425558f541fb01568e42a804767c2c11b3d"
+    },
+    {
       "path": "app/game/spee/farmland.ts",
       "bytes": 5672,
       "sha256": "5414a9fbb2614f32b98cc28373418928257cdee0059d14eda82b6359b08d5b24"
@@ -14000,8 +14010,8 @@
     },
     {
       "path": "app/game/spee/planetVector.ts",
-      "bytes": 22702,
-      "sha256": "c5320bf7e852371241bfffa2f8c97287c0459e8f61397932f76f3668301c919a"
+      "bytes": 22956,
+      "sha256": "612b7e06da12631e94e5c35f47a1baf0eaefec98c491e47a1b835119164fd592"
     },
     {
       "path": "app/game/spee/planetWalk.ts",
@@ -14227,6 +14237,11 @@
       "path": "app/game/spee/storage.ts",
       "bytes": 16059,
       "sha256": "f469bb08f21c54d92301e1321db223000b5c2e1b1701e0ce206486e6c3a24589"
+    },
+    {
+      "path": "app/game/spee/storeys.ts",
+      "bytes": 2528,
+      "sha256": "5f15326a4cd4a86b396deb1f389e6b1e62a8f42f95c4957b37d02591ad7f92df"
     },
     {
       "path": "app/game/spee/streamedRegions.ts",
