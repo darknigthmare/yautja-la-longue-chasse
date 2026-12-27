@@ -341,6 +341,7 @@ export class Expedition {
     if(kind){this.wrist.pick=TECHS.indexOf(kind);this.wrist.last=kind;this.hunter(`tech:${kind}`);}
     this.sound.toggled(!!kind);this.refresh();
   };
+  skipOuting=()=>{this.hunting.skipOuting();this.refresh();};
   hunter(action:HuntCommand|'thermal'|'core'|`tech:${TechKind}`){
     const log=this.bridge;
     if(!log?.exo?.onFoot||!exoWorldOf(log)||this.directory||this.framing)return;

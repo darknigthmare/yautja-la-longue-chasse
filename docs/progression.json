@@ -114,7 +114,7 @@
         {"titre": "Voies de vie", "etat": "reste"},
         {"titre": "Apprentis", "etat": "reste"},
         {"titre": "Enfance et jeunesse", "etat": "reste"},
-        {"titre": "Première chasse, entraînement", "etat": "reste"},
+        {"titre": "Première chasse, entraînement", "etat": "fait"},
         {"titre": "Temple, rite du trio", "etat": "reste"},
         {"titre": "Épreuves d’élite et de l’ancien", "etat": "reste"},
         {"titre": "Chef de clan, fin de jeu", "etat": "reste"},

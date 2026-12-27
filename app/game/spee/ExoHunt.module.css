@@ -86,6 +86,7 @@
   .vitals {top:142px;bottom:auto;left:12px}
   .card {top:58px;right:196px}
   .centre {bottom:132px;width:300px}
+  .hud:has([data-hunt-other][aria-pressed=true]) .centre {bottom:182px}
   .ride {bottom:132px}
   .hud:has(~ .ride) .centre {bottom:240px}
 }

@@ -521,6 +521,23 @@ const scenes={
       await g.context.close();
     }
   },
+  /** The guided first hunt: the tool in hand, a charge read to its end, then the hunter who already knows. */
+  async premiere(){
+    const g=await open('premiere'),{page}=g;page.setDefaultTimeout(60000);
+    await g.start({...home,third:false,animals:[stalker(11)],surveyed:['stalker'],hunt:{health:100,kits:1}});
+    await page.locator('[data-outing=tool]').waitFor();await g.shot('240-outil');
+    await g.key('o');await page.locator('[data-outing=read]').waitFor();
+    await g.at('[data-outing-read="1"]','241-une-charge-lue');await g.go();
+    await page.getByText('Je connais la chasse').evaluate(b=>b.click());await page.locator('[data-outing]').waitFor({state:'detached'});
+    await g.context.close();
+    const m=await open('premiere-tactile',{size:[844,390],touch:true});m.page.setDefaultTimeout(60000);
+    await m.start({...home,third:false,animals:[],hunt:{health:100,kits:1}});
+    await m.page.locator('[data-outing=tool]').waitFor();await m.shot('242-outil-tactile');await m.context.close();
+    const w=await open('premiere-blessee',{size:[844,390],touch:true});w.page.setDefaultTimeout(60000);
+    await w.start({...home,third:false,animals:[stalker(9)],surveyed:['stalker'],hunt:{health:60,kits:1}});
+    await w.page.locator('[data-hunt-action=hands],[data-hunt-other]').first().click();await w.page.locator('[data-hunt-action=hands]').click();
+    await w.page.locator('[data-outing=read]').waitFor();await w.at('[data-mode=tell]','243-lecture-tactile');await w.context.close();
+  },
   async rivale(){
     const g=await open('rivale'),{page}=g;
     // An old enemy: scars on its hide, its name under the reticle, a feint before the charge.

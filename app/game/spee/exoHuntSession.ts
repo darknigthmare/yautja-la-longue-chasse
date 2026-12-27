@@ -19,6 +19,7 @@ import {finishing,
   type ExoHunt, type ExoHuntInput, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
 } from './exoHunt';
 import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
+import {FirstOuting} from './exoFirstOuting';
 import type {ExoRitesSession} from './exoRitesSession';
 import {atTrophyWall, exoCarried, exoResidentId, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
 import type {ResidentControl} from './biosphere';
@@ -114,6 +115,8 @@ export class ExoHuntSession {
   crowd = false;
   /** Set by the expedition: the rites, the bench and the trophies worn. */
   rites?: ExoRitesSession;
+  /** The guided first hunt, for one who never took a trophy. */
+  readonly outing: FirstOuting;
   /** The body, limb by limb. */
   readonly body: ExoBodySession;
   /** Limbs of the trees around, as the view draws them. */
@@ -166,6 +169,7 @@ export class ExoHuntSession {
     const slot = readExoHuntState(raw);
     this.locked = !('state' in slot);
     this.hunt = createExoHunt('state' in slot ? slot.state : undefined);
+    this.outing = new FirstOuting(store, !('state' in slot) || exoTrophies(slot.state).length > 0);
   }
 
   get warning() {
@@ -195,6 +199,8 @@ export class ExoHuntSession {
   }
   /** Strikes the chosen posture, or drops it. */
   posture(next = false) { const p = next ? this.presence.next() : this.presence.chosen; if (next) this.say(p.name + ' · ' + p.text); else { if (p.id === 'blades') this.hands.free(); this.presence.strike(); } }
+  /** Taught nothing more: this hunter knows the trade. */
+  skipOuting() { this.outing.skip(); }
   toggleVeil() {
     if (this.presence.faceless) { this.say(BARE, 'warn'); return; }
     this.veil = !this.veil;
@@ -282,6 +288,7 @@ export class ExoHuntSession {
     if (world && log.exo?.onFoot) this.events.push(...this.hands.step(seconds, {now: this.hunt.save.tick, hunt: this.hunt, kit: this.kit, events: turn.events, moving: log.exo.motion > .05,
       alert: this.hunt.cloaked || !!leap?.high || !!mount?.saddle || perched || Object.values(this.hunt.actors).some(a => a.mode !== 'lost' && a.mode !== 'flee')}));
     else this.hands.reset();
+    if (world) this.outing.step({onFoot: !!log.exo?.onFoot, armed: !!this.hands.kept || !!this.hunt.blade, actors: this.hunt.actors, events: turn.events});
     if (this.events.length > 64) this.events.splice(0, this.events.length - 64);
     return turn.log;
   }
@@ -477,7 +484,7 @@ export class ExoHuntSession {
     return {
       ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: save.honor,
       gesture: this.hunt.blade?.phase ?? (this.hunt.guard ? save.tick < this.hunt.guard.until ? 'guard' : 'open' : undefined) ?? (this.hunt.swell ? 'swell' : this.hunt.fired && save.tick - this.hunt.fired.tick < 14 ? 'shot' : undefined),
-      presence: this.presence.readout(), veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
+      outing: this.outing.readout, presence: this.presence.readout(), veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
       wounds: this.body.register.wounds.map(w => ({slot: w.slot, name: slotName(w.slot), severity: w.severity})),
       healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0, treatment: healUntil ? careWord(this.kitOfCare, 1 - (healUntil - save.tick) / tuning.hunter.healTicks) : null,
       trophy: target ? {value: target.value, progress: (taking?.ticks ?? 0) / tuning.trophy.holdTicks} : null,
