@@ -20,6 +20,7 @@ export type Suit = {
   cape?: 'cloth' | 'fur' | 'spines';
   extra?: ('back-skulls' | 'belt-skull' | 'tubes' | 'armbands' | 'pouches' | 'hump' | 'satchel' | 'pack' | 'sash' | 'rope' | 'flasks' | 'cage')[];
   /** Two more arms under the first pair. */ four?: boolean;
+  /** The side of the hand that was rebuilt in steel. */ fist?: -1 | 1;
   /** Pieces that only this costume has. */ regalia?: RegaliaId;
 };
 const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), {PI, sin, cos, abs} = Math, SIDES = [-1, 1] as const, bone: Stuff = ['#c4b48e', .6, 0], old: Stuff = ['#8f7a55', .7, 0], pit: Stuff = ['#0e0d0d', .7, .1], glyph: Stuff = ['#d8180c', .25, 0];

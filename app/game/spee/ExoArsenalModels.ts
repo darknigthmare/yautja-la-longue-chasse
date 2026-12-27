@@ -663,6 +663,27 @@ export function wristModel(id: string): T.Group {
         s.loft(i % 3 === 1 ? tone.steel : tone.silver, [ring(end, i === n - 1 ? .0004 : r * .62, 0), ring(u + .012, r * .92, slant), ring(u + .004, r * 1.12, slant), ring(u, r * .8, slant)]);
       }
     }
+  } else if (id === 'gatherer') {
+    // Two long claws, each made of four sheaths that come out of one another, split along their length; a chipped iron lies over the root.
+    rough = .62; metal = .06;
+    const fall = (u: number) => -.46 * Math.max(0, u - .05) ** 2.3;
+    for (const w of [-1, 1]) {
+      const long = w > 0 ? .8 : .73, side = (u: number) => w * (.021 - .008 * u);
+      for (let i = 0; i < 4; i++) {
+        const a = i * .24 * long, b = Math.min(long, a + .3 * long), r = .031 - .0052 * i, end = i === 3;
+        s.horn([[a, fall(a), side(a)], [a + (b - a) * .12, fall(a + (b - a) * .12), side(a)], [(a + b) / 2, fall((a + b) / 2), side((a + b) / 2)], [b, fall(b), side(b)]], [r * .86, r, r * (end ? .62 : .9), end ? .0008 : r * .72], [0x82755d, 0x6f6550, 0x5d5748, 0x4a473d][i], 12, .56);
+        for (const q of [-1, 1]) for (const v of [-.3, .32]) { const at = (t: number): UVW => { const u = a + (b - a) * t; return [u, fall(u) + v * r, side(u) + q * r * .5]; }; s.horn([at(.16), at(.45), at(end ? .6 : .82)], [.0012, .0034, .0008], 0x2b261e, 6, .5); }
+      }
+    }
+    s.blade([[-.16, .03], [-.02, .034], [.12, .03], [.21, -.004], [.1, .006], [-.16, .012]], {color: 0x3f4a49, edge: 0x8d9a98, thick: .02, bevel: .009});
+    for (const u of [-.1, -.03, .045]) s.wrap([u, .002, 0], [u + .038, .002, 0], .037, tone.wrap, 4);
+    for (const [u, w] of [[-.13, -1], [-.06, 1], [.01, -1]] as const) { s.horn([[u, .02, w * .02], [u - .02, .062, w * .05], [u - .03, .1, w * .075]], [.0085, .0075, .0095], tone.ivory, 9); s.add(new T.SphereGeometry(.0115, 10, 8), tone.bone, w * .077, .103, -(u - .03)); }
+  } else if (id === 'narwhal') {
+    // One narrow spike in bands, four faces that turn a little from one to the next, hinged under a keeled guard.
+    const n = 10, long = .92, face = (k: number, r: number, turn: number): [number, number, number][] => Array.from({length: 8}, (_, q) => { const a = q / 8 * TAU + turn, c = q % 2 ? .8 : 1; return [Math.cos(a) * r * c * .8, .004 - .035 * k * k + Math.sin(a) * r * c, -k * long]; });
+    for (let i = 0; i < n; i++) { const k = i / n, next = Math.min(1, (i + 1.04) / n), r = .0225 * (1 - k * .86), last = i === n - 1; s.loft(i % 2 ? 0x8f9187 : 0xa8a699, [face(next, last ? .0004 : .0225 * (1 - next * .86) * .93, i * .16), face(k + .012, r, i * .16), face(k, r * .84, i * .16)]); if (i) s.ring(k * long, r * .86, .0024, 0x4d4a42, .004 - .035 * k * k); }
+    for (const w of [-1, 1]) s.blade([[-.17, .02], [-.1, .052], [.0, .062], [.1, .04], [.13, .02], [.06, .024], [-.1, .02]], {color: 0x7d8589, edge: 0xc6ced1, thick: .012, bevel: .008, w: w * .021});
+    s.horn([[-.17, .03, 0], [-.08, .066, 0], [.02, .07, 0], [.12, .036, 0]], [.006, .013, .013, .004], tone.gold, 9, .8); s.disc(0, .004, .026, .031, tone.dark, 20); s.disc(0, .004, .012, .034, tone.gold, 14);
   } else if (id === 'scimitar') {
     // One blade as long as a leg, with a spike under the wrist and a hollow near its root.
     s.blade(bent([[-.2, .03], [-.02, .042], [.06, .028], [.12, .045], [.2, .075], [.23, .05], [.42, .045], [.52, .066], [.55, .04], [.76, .028], [1.04, -.012], [.8, -.028], [.56, -.04], [.42, -.052], [.36, -.09], [.3, -.055], [.16, -.05], [.08, -.03], [0, -.055], [-.06, -.04], [-.2, -.03]], .05, .3, .74), {color: tone.steel, edge: 0xdce6ec, thick: .015, bevel: .014, holes: [oval(.2, .004, .06, .015), oval(-.07, .003, .05, .011)]});

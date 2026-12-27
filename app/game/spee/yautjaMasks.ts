@@ -2,10 +2,11 @@ import * as T from 'three';
 import {both, type Volume, type XYZ} from './sculpt';
 import {abs, blade, bone, brow, CAP, capped, collar, DARK, eyes, gun, laid, LENS, lens, LIGHT, onCap, oval, PI, pit, scored, SECOND, shell, sight, sin, smooth, V, type Cast} from './yautjaCast';
 import {crests, type CrestId} from './yautjaCrests';
+import {helms, type HelmId} from './yautjaHelms';
 import type {Forge, Stuff} from './yautjaForge';
 
 /** Every mask of the films, cast in the space of the skull (see yautjaHead). The eyes stand at y .112, the chin at -.05. */
-export type MaskId = 'visor' | 'bronze' | 'disc' | 'grille' | 'grooved' | 'notched' | 'cracked' | 'jawbone' | 'vented' | 'tusked' | 'ram' | 'bone' | 'folded' | 'banded' | 'antlered' | 'horned' | 'kabuto' | 'likeness' | 'breather' | 'crested' | 'browed' | 'ridged' | 'finned' | 'hornhead' | 'goggles' | CrestId;
+export type MaskId = 'visor' | 'bronze' | 'disc' | 'grille' | 'grooved' | 'notched' | 'cracked' | 'jawbone' | 'vented' | 'tusked' | 'ram' | 'bone' | 'folded' | 'banded' | 'antlered' | 'horned' | 'kabuto' | 'likeness' | 'breather' | 'crested' | 'browed' | 'ridged' | 'finned' | 'hornhead' | 'goggles' | CrestId | HelmId;
 function visor(metal: Stuff, dark: Stuff): Cast {
   // The first hunter of the jungle: a great cap with a dished plate, its lip falling in a V over two long slits; under it one smooth muzzle, flat in front, hollow at the cheeks.
   return {volumes: [{at: [0, .1, -.076], r: [.102, .085, .072], k: .03}, {at: [0, .012, -.092], r: [.062, .078, .06], k: .035}, {box: [0, .022, -.142], half: [.031, .052, .014], round: .014, turn: [-.08, 0, 0], k: .022},
@@ -29,7 +30,7 @@ const horns = (f: Forge, m: Stuff, tall: number, side: number) => {
   if (side) for (const s of [-1, 1]) blade(f, [[s * .085, .19, -.1], [s * .15, .235, -.085], [s * (.165 + side * .1), .29 + side * .4, -.08], [s * (.12 + side * .1), .3 + side, -.09]], .034, m, .62);
 };
 const masks: Record<MaskId, () => Cast> = {
-  ...crests,
+  ...crests, ...helms,
   crested: () => ring({extra: (f, m) => horns(f, m, .27, .17)}),
   browed: () => ring({extra: (f, m) => { horns(f, m, .2, 0); for (const s of [-1, 1]) blade(f, [[s * .07, .2, -.12], [s * .115, .26, -.09], [s * .13, .33, -.05]], .02, m, .7); }}),
   ridged: () => ring({ridge: true, slats: true, extra: (f, m) => { for (const s of [-1, 1]) blade(f, [[s * .1, .16, -.09], [s * .145, .22, -.05], [s * .16, .3, .0]], .017, m, .7); }}),

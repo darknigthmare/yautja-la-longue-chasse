@@ -44,4 +44,28 @@ Preuves : `production/qa/evidence/spee-tenues-20261226/`.
 - Les mâchoires de défenses du capitaine sont plus fines que sur la référence.
 - Les plaques des sabres sont cannelées ; les gravures exactes de la référence ne sont pas toutes reprises.
 - Le boîtier d'avant-bras reste visible sur toutes les tenues.
-- Tenues connues non faites : valkyrie, colosse du nord, exilé, émissaire, bionique, amazone, pirate.
+- Tenues tirées des vues officielles réunies pour ce lot : toutes faites (voir la seconde série).
+
+## Seconde série (27 décembre 2026)
+
+Trente-sept chasseurs au choix. Les sept tenues qui manquaient suivent chacune leur vue officielle ([pages du jeu de 2020](https://store.steampowered.com/app/1556200/)).
+
+| Tenue | Repères repris |
+|---|---|
+| Choisisseuse des braves | Casque gravé, bande d'acier bleu rivetée jusqu'entre les yeux, face d'or, ailes à trois plumes, cotte courte, entrelacs sur le cœur. |
+| Colosse du nord | Cornes plates tournées vers l'intérieur, quatre crocs de bronze, une seule bretelle, ceinture à écusson, pagne en lames, épines de peau. |
+| Proscrit des bois taillés | Masque de planches gravées, défenses aux joues, cuirasse en blocs, spirale à l'épaule gauche, feuille dressée, quatre signes rouges au bras. |
+| Émissaire au treillis | Dôme noir cerclé, museau de laiton, gilet bariolé à pièces rivetées, tablier de sangles, genouillères. |
+| Moitié machine | Coque lisse sur mâchoire mécanique, bras droit et cuisse gauche d'acier, main d'acier, cœur rouge, emblème sur pan gris. |
+| Glaneuse d'os | Crâne de fauve sanglé, fourrure en deux bandes, os à l'épaule gauche et aux bras, bouclier ovale. |
+| Corsaire des récifs | Crâne nu à bandes sombres, œil gauche couvert, anneau au museau, gilet en mâchoires de requin, écharpe turquoise. |
+
+Deux jeux de lames de poignet s'ajoutent, vus sur les mêmes images : **Griffes de la glaneuse** (deux griffes à fourreaux, longues et discrètes) et **Épine des récifs** (une pointe annelée, vive à revenir). Le marteau à runes et la lame bionique de ces images existaient déjà.
+
+### Écarts restants
+
+- Ces images montrent rarement le dos, et seul le colosse a plusieurs vues : le dos des six autres est une interprétation, comme leurs jambes quand l'image les coupe.
+- Le corps reste celui du modèle commun : les tenues féminines sont plus fines, sans anatomie propre.
+- La moitié machine porte son masque ; l'image officielle le montre à la main. L'œil gauche ambre n'est pas distingué : les deux yeux sont rouges.
+- Noms, textes et valeurs de combat : créations du projet.
+- La recette `arsenal` expire parfois pour les lames de poignet, y compris les anciennes : défaut de la recette, non corrigé ici.

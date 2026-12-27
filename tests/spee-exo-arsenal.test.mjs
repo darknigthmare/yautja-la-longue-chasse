@@ -21,10 +21,10 @@ const swung = (s, id, input = {}) => { const k = kit(id); return pinned(s, {acti
 const wounds = turn => eventsOf(turn, 'wound');
 const memory = (raw = {}) => ({raw, getItem: k => raw[k] ?? null, setItem(k, v) { raw[k] = v; }});
 
-test('trente-sept armes tenues et dix-neuf jeux de lames, tous complets et distincts', () => {
-  assert.equal(mains.length, 37); assert.equal(wrists.length, 19);
-  assert.equal(new Set([...mains, ...wrists].map(w => w.id)).size, 56);
-  assert.equal(new Set([...mains, ...wrists].map(w => w.name)).size, 56);
+test('trente-sept armes tenues et vingt et un jeux de lames, tous complets et distincts', () => {
+  assert.equal(mains.length, 37); assert.equal(wrists.length, 21);
+  assert.equal(new Set([...mains, ...wrists].map(w => w.id)).size, 58);
+  assert.equal(new Set([...mains, ...wrists].map(w => w.name)).size, 58);
   for (const m of mains) {
     for (const key of ['startup', 'active', 'recovery', 'cost', 'damage', 'range', 'halfArcDeg', 'noise']) assert.ok(m[key] > 0, m.id + ' ' + key);
     assert.ok(m.name && m.text && m.source, m.id); assert.ok(m.cost < tuning.hunter.stamina, m.id);

@@ -8,12 +8,12 @@ export type CrestId = 'arena-crest' | 'jackal' | 'steel-crown' | 'war-lacquer' |
 const {cos} = Math, open: Volume = {box: [0, .1, .13], half: [.3, .4, .1], round: 0, k: .012, cut: true};
 const steel: Stuff = ['#84878d', .32, .72], gold: Stuff = ['#c39a45', .28, .8], brass: Stuff = ['#a27c3e', .36, .7], ivory: Stuff = ['#d8cba6', .5, 0], wood: Stuff = ['#6b5a45', .85, 0], cordage: Stuff = ['#5a4634', .92, 0], ember: Stuff = ['#d8180c', .2, 0];
 /** Three red dots at the right temple. */
-const dots = (f: Forge, x: number, y: number, z: number) => { f.block('mask', [x - .006, y, z], [.012, .034, .03], ['#3a0d0a', .3, .2]); for (let i = 0; i < 3; i++) f.stud('mask', V(x + .002, y + (i ? .006 : -.007), z + (i === 1 ? .007 : i === 2 ? -.007 : 0)), .004, ember); };
-const ringOf = (f: Forge, at: T.Vector3, r: number, t: number, stuff: Stuff, face = V(0, 0, 1)) => f.add('mask', new T.TorusGeometry(r, t, 6, 18).applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 0, 1), face.clone().normalize())).translate(at.x, at.y, at.z), stuff);
+export const dots = (f: Forge, x: number, y: number, z: number) => { f.block('mask', [x - .006, y, z], [.012, .034, .03], ['#3a0d0a', .3, .2]); for (let i = 0; i < 3; i++) f.stud('mask', V(x + .002, y + (i ? .006 : -.007), z + (i === 1 ? .007 : i === 2 ? -.007 : 0)), .004, ember); };
+export const ringOf = (f: Forge, at: T.Vector3, r: number, t: number, stuff: Stuff, face = V(0, 0, 1)) => f.add('mask', new T.TorusGeometry(r, t, 6, 18).applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 0, 1), face.clone().normalize())).translate(at.x, at.y, at.z), stuff);
 /** A curl engraved or cast on a face. */
-const curl = (cx: number, cy: number, r: number, turns: number, from = 0, way = 1, n = 16) => Array.from({length: n + 1}, (_, i) => { const t = i / n, a = from + way * t * turns * PI * 2; return [cx + cos(a) * r * (1 - .82 * t), cy + sin(a) * r * (1 - .82 * t)] as const; });
+export const curl = (cx: number, cy: number, r: number, turns: number, from = 0, way = 1, n = 16) => Array.from({length: n + 1}, (_, i) => { const t = i / n, a = from + way * t * turns * PI * 2; return [cx + cos(a) * r * (1 - .82 * t), cy + sin(a) * r * (1 - .82 * t)] as const; });
 /** A flat plume in the plane of the skull or beside it, `path` in y and z, `wide` along the way. */
-const fin = (f: Forge, x: number, path: readonly (readonly [y: number, z: number])[], wide: readonly number[], stuff: Stuff, thick = .016, lean = 0) => {
+export const fin = (f: Forge, x: number, path: readonly (readonly [y: number, z: number])[], wide: readonly number[], stuff: Stuff, thick = .016, lean = 0) => {
   const c = new T.CatmullRomCurve3(path.map(([y, z]) => V(0, y, z)));
   f.sheet('mask', (u, v, l) => { const p = c.getPoint(u), d = c.getTangent(u), k = u * (wide.length - 1), i = Math.min(wide.length - 2, Math.floor(k)), w = T.MathUtils.lerp(wide[i], wide[i + 1], k - i), q = v - .5; return V(x + lean * u + l - thick / 2, p.y + d.z * q * w, p.z - d.y * q * w); }, stuff, {rows: 14, cols: 6, thick, rim: .6});
 };

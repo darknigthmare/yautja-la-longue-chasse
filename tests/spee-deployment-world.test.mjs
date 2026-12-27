@@ -100,7 +100,8 @@ test('one WebGL context spans lunar approach, EVA sampling, retrieval and a norm
       press();
       run(() => s.phase === 'hangar');
       draw();
-      const hangar = !lamp.visible && !suit.visible && !scene.getObjectByName('deployment').visible;
+      // Aboard, the world lets go of the ground gear: gone counts as hidden.
+      const hangar = !lamp.visible && !suit.visible && !scene.getObjectByName('deployment')?.visible;
       w.dispose();
       return { approach: overhead > threshold && blend < threshold,
         pod, external, internal, concealed, complete, cable, hangar, released: gl.isContextLost() };

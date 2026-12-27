@@ -8,6 +8,7 @@ import {coarser} from './sculpt';
 import {cover, gape, headOf, type Head} from './yautjaHead';
 import {castMask} from './yautjaMasks';
 import {regalia} from './yautjaRegalia';
+import {attire} from './yautjaAttire';
 import {barsOf} from './yautjaLocks';
 import {Veil, yields} from './yautjaVeil';
 import {FIRST_HUNTER, HUNTERS, hunterLook, KIN, type HunterLook} from './yautjaRoster';
@@ -21,7 +22,7 @@ const gears = new Map<string, Map<Joint, T.BufferGeometry>>(), FLAP = {'flap-1':
 function gearOf(look: HunterLook) {
   const had = gears.get(look.id); if (had) return had;
   const {limb} = hide(look.build), f = new Forge({scout: limb.trunk, 'shoulder-1': limb['arm-1'], shoulder1: limb.arm1, 'elbow-1': limb['fore-1'], elbow1: limb.fore1, 'hip-1': limb['thigh-1'], hip1: limb.thigh1, 'knee-1': limb['shin-1'], knee1: limb.shin1, 'ankle-1': limb['foot-1'], ankle1: limb.foot1});
-  dress(f, look.suit); if (look.suit.regalia) regalia[look.suit.regalia](f, look.suit); if (look.mask) castMask(f, look.mask);
+  dress(f, look.suit); if (look.suit.regalia) (regalia[look.suit.regalia] ?? attire[look.suit.regalia])!(f, look.suit); if (look.mask) castMask(f, look.mask);
   const made = f.build(); gears.set(look.id, made); return made;
 }
 const nails = new Map<string, T.BufferGeometry>(), nailsOf = (s: number, where: 'open' | 'grip' | 'foot') => nails.get(where + s) ?? nails.set(where + s, mergeGeometries(claws(s, where))!).get(where + s)!;
@@ -54,11 +55,11 @@ export function become(group: T.Group, id?: string): boolean {
   trunk.traverse(o => { if (o.userData.own) old.push(o); });
   for (const o of old) { o.removeFromParent(); o.traverse(m => { if (m instanceof T.Mesh) { done.add(m.material as T.Material); (m.geometry as T.BufferGeometry).dispose(); } if (m instanceof T.SkinnedMesh) m.skeleton.dispose(); }); }
   for (const m of done) m.dispose();
-  const skin = skinMaterial(look.skin), gear = gearMaterial(), horn = clad(new T.MeshStandardMaterial({vertexColors: true, roughness: .42}), 'bone', 22, .4), claw = clad(new T.MeshStandardMaterial({color: 0x15110e, roughness: .34}), 'bone', 24, .4);
+  const skin = skinMaterial(look.skin), gear = gearMaterial(), horn = clad(new T.MeshStandardMaterial({vertexColors: true, roughness: .42}), 'bone', 22, .4), claw = clad(new T.MeshStandardMaterial({color: 0x15110e, roughness: .34}), 'bone', 24, .4), steel = clad(new T.MeshStandardMaterial({color: 0x8f979f, roughness: .34, metalness: .6}), 'metal', 18, .6);
   const put = (to: T.Object3D, g: T.BufferGeometry, m: T.Material, name: string) => { const mesh = new T.Mesh(g, m); mesh.name = name; to.add(own(mesh)); return mesh; };
   const {h, mesh} = flesh(look.build, skin, trunk, group.userData.bones); own(mesh);
   for (const s of [-1, 1] as const) {
-    for (const pose of ['open', 'grip'] as const) { const hand = new T.Group(); hand.name = 'hand-' + pose; hand.visible = pose === 'open'; put(hand, h.hands[`${pose}${s}`], skin, 'hide'); put(hand, nailsOf(s, pose), claw, 'claw'); node('elbow' + s).add(own(hand)); }
+    for (const pose of ['open', 'grip'] as const) { const hand = new T.Group(); hand.name = 'hand-' + pose; hand.visible = pose === 'open'; const rebuilt = look.suit.fist === s; put(hand, h.hands[`${pose}${s}`], rebuilt ? steel : skin, 'hide'); put(hand, nailsOf(s, pose), rebuilt ? steel : claw, 'claw'); node('elbow' + s).add(own(hand)); }
     put(node('ankle' + s), nailsOf(s, 'foot'), claw, 'claw');
   }
   // Two more arms, lower on the flanks: `stir` makes them follow the first pair.
@@ -70,7 +71,7 @@ export function become(group: T.Group, id?: string): boolean {
   }
   const neck = node('planet-neck'), hinge = node('planet-visor'), head = headOf(look, skin, horn, look.id, barsOf(look.build, [padOf(look, -1), padOf(look, 1)])), stare = stareOf(look.stare ?? '#ffc23a'); neck.add(own(head.root), own(stare)); head.locks?.bind(trunk);
   // Locks and eyes have their own: the whole head goes with the front.
-  const cut = new Set<T.Material>([skin, gear, horn, claw]); head.root.traverse(o => { if (o instanceof T.Mesh && o.material instanceof T.MeshStandardMaterial) cut.add(o.material); });
+  const cut = new Set<T.Material>([skin, gear, horn, claw, steel]); head.root.traverse(o => { if (o instanceof T.Mesh && o.material instanceof T.MeshStandardMaterial) cut.add(o.material); });
   for (const m of cut) yields(m, veilOf(group).uniforms);
   const before = liveOf(group), live: Live = {head, more, neck, hinge, flaps: [], legs: [node('hip-1'), node('hip1')], last: before?.last ?? 0, gait: 0, open: 0, roar: -1, roarFor: 1.7, roarOpen: 1, mood: 'calm', tense: 0, blink: 0, stare, flare: 0, masked: false, off: before?.off ?? 0, fine: [], level: 0};
   for (const [joint, g] of gearOf(look)) {
@@ -101,7 +102,7 @@ export function unmask(group: T.Object3D, off: number) {
   const live = liveOf(group); if (!live) return;
   live.off = off; place(live);
   // A breather leaves the face in the open.
-  const id = hunterLook(group.userData.look).mask, worn = off < .06 && !!id && id !== 'breather' && id !== 'goggles';
+  const id = hunterLook(group.userData.look).mask, worn = off < .06 && !!id && id !== 'breather' && id !== 'goggles' && id !== 'corsair';
   if (live.masked !== worn) { live.masked = worn; cover(live.head, worn); }
 }
 function place({hinge, neck, off}: Live) {

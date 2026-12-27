@@ -57,6 +57,8 @@
     {"id":"tusk","name":"Lames de défense","build":"twin","text":"Taillées dans des défenses, presque muettes.","source":"Jeu de 2020, alpha","factors":{"damage":1.03,"noise":0.8,"recovery":1.06}},
     {"id":"bionic","name":"Lame bionique","build":"single","text":"Croissant à deux cornes.","source":"Jeu de 2020, bionique","factors":{"damage":1.18,"startup":1.25,"cost":1.2,"range":1.2}},
     {"id":"needle","name":"Lames torsadées","build":"twin","text":"Deux aiguilles torses.","source":"Film de 2025","factors":{"range":1.2,"damage":0.98}},
-    {"id":"scimitar","name":"Grande lame de bras","build":"single","text":"Aussi longue qu’une jambe, lente à revenir.","source":"Film de 2004 : un sabre fixé à l’avant-bras","factors":{"range":1.45,"damage":1.25,"startup":1.4,"recovery":1.25,"cost":1.3}}
+    {"id":"scimitar","name":"Grande lame de bras","build":"single","text":"Aussi longue qu’une jambe, lente à revenir.","source":"Film de 2004 : un sabre fixé à l’avant-bras","factors":{"range":1.45,"damage":1.25,"startup":1.4,"recovery":1.25,"cost":1.3}},
+    {"id":"gatherer","name":"Griffes de la glaneuse","build":"twin","text":"Deux longues griffes à fourreaux, liées à des os.","source":"Jeu de 2020 : tenue d’amazone, griffes segmentées et fendues sous un fer éclaté","factors":{"range":1.32,"startup":1.16,"noise":0.85,"cost":1.1}},
+    {"id":"narwhal","name":"Épine des récifs","build":"single","text":"Une pointe longue et fine, vive à revenir.","source":"Jeu de 2020 : tenue de pirate, épine à anneaux sous une garde en carène","factors":{"range":1.42,"damage":1.02,"startup":1.12,"recovery":0.94,"cost":1.08}}
   ]
 }
