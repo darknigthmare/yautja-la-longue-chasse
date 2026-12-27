@@ -198,8 +198,15 @@
 /* Mémoire du biomask : lecture pendant la pause native. */
 .fpsMaskEchoV1 { position: absolute; inset: 0; color: #ffe2c8; background: #10080a; isolation: isolate; text-shadow: 0 2px 6px black; }
 .fpsMaskEchoV1 canvas { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -1; }
-.fpsMaskEchoV1 h2 { text-align: center; margin: 0; padding: 5svh 12px 0; font-size: clamp(14px, 2.4svh, 22px); letter-spacing: .05em; }
-.fpsMaskEchoV1 > div { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: center; padding: 24px max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, #090305de); }
-.fpsMaskEchoV1 p { margin: 0; text-align: center; font-size: 13px; line-height: 1.4; }
-.fpsMaskEchoV1 button { min-height: 44px; padding: 8px 18px; border: 1px solid #e8ab77; border-radius: 6px; color: inherit; background: #221512f0; }
+.fpsMaskEchoV1 h2 { display: grid; gap: .15em; text-align: center; margin: 0; padding: 3svh 12px 0; font-size: clamp(16px, 3.2svh, 26px); letter-spacing: .03em; }
+.fpsMaskEchoV1 small { font: 600 clamp(10px, 1.5svh, 13px)/1.4 monospace; color: #d6ad85; letter-spacing: .04em; }
+.fpsMaskEchoV1 > div { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: clamp(4px, 1svh, 12px); padding: 24px max(10px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, #090305ed 40%); }
+.fpsMaskEchoV1 p { margin: 0; text-align: center; font: 500 clamp(13px, 2svh, 17px)/1.35 system-ui; text-wrap: balance; }
+.fpsMaskEchoV1 [role=group] { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.fpsMaskEchoV1 button { min-width: 44px; min-height: 44px; padding: 6px 12px; border: 1px solid #986d4a; border-radius: 4px; color: inherit; background: #21130eee; font-size: 14px; cursor: pointer; }
+.fpsMaskEchoV1 button[data-current=true] { border-color: #fac382; box-shadow: inset 0 -3px #f2a061; }
+.fpsMaskEchoV1 button[aria-pressed=true], .fpsMaskEchoV1 button:hover { color: #160e10; background: #ffce91; }
+.fpsMaskEchoV1 button:focus-visible { outline: 2px solid #85fff0; outline-offset: 1px; }
+@media (max-width: 465px) { .fpsMaskEchoV1 button:last-child { width: min(100%, 228px); } }
+@media (max-height: 420px) { .fpsMaskEchoV1 h2 { font-size: 14px; padding-top: 2svh; } .fpsMaskEchoV1 > div { padding-top: 12px; } }
 .firstPersonPassageToolsV1 button[data-hunt-fps-memory-open] { min-height: 44px; }

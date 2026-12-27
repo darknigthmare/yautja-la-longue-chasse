@@ -20,7 +20,7 @@ export interface HuntFpsSceneryV1 {
 
 type Site = {
   source: HTMLImageElement; x: number; y: number; width: number; height: number;
-  depth: number; worldX: number; opacity: number; flip: boolean; hanging: boolean; rock: boolean;
+  depth: number; worldX: number; opacity: number; flip: boolean; hanging: boolean; rock: boolean; trim: boolean;
 };
 
 function variation(i: number) {
@@ -34,12 +34,12 @@ export function huntMarginSitesV1(frame: HuntFpsFrameV1): Site[] {
   const sites: Site[] = [];
   if (!scenery) return sites;
   function site(source: HTMLImageElement | null | undefined, worldX: number, anchor: number, edge: number,
-    span: number, opacity: number, mirrored: boolean, hanging = false, rock = false) {
+    span: number, opacity: number, mirrored: boolean, hanging = false, rock = false, trim = false) {
     if (!source?.naturalHeight || !source.naturalWidth || !(span > 0) || worldX < 0 || worldX > (frame.passageWidth ?? Infinity)) return;
     const depth = (worldX - c.x) * c.facing;
     if (depth < c.near || depth >= c.far || !Number.isFinite(depth)) return;
     if (!hanging && scenery?.pits?.some(pit => worldX >= pit.x && worldX <= pit.x + pit.width)) return;
-    const scale = c.focal / depth, width = span * scale, height = rock
+    const scale = c.focal / depth, width = span * scale, height = rock || trim
       ? width * (source.naturalHeight - 48) / (source.naturalWidth - 48) : width * source.naturalHeight / source.naturalWidth;
     const x = c.width * 0.5 + (edge + Math.sign(edge) * span * 0.5) * scale * c.facing;
     const y = c.horizon + (anchor - c.eyeY) * scale - (hanging ? 0 : height);
@@ -50,7 +50,7 @@ export function huntMarginSitesV1(frame: HuntFpsFrameV1): Site[] {
     const fade = Math.min(1, (clearance - .047) * 13, (c.far - depth) / 550);
     if (fade <= 0) return;
     sites.push({source, x, y, width, height, depth, worldX, opacity: opacity * fade / (1 + depth / 1700),
-      flip: mirrored !== (c.facing < 0), hanging, rock});
+      flip: mirrored !== (c.facing < 0), hanging, rock, trim});
   }
   for (const layer of scenery.placements) for (const prop of layer) {
     const hanging = prop.anchor === "ceiling";
@@ -59,19 +59,72 @@ export function huntMarginSitesV1(frame: HuntFpsFrameV1): Site[] {
     site(scenery.images[prop.asset.runtimeUrl], prop.x, hanging ? prop.anchorY : floorY, edge,
       prop.estimatedWidth, prop.opacity, prop.mirrored, hanging);
   }
+  // Pair the banks in world space. A crown, gantry or fractured lintel can
+  // cross the sight line only well above eye level. When climbing up to its
+  // elevation, the side supports remain, the crosspiece gradually disappears.
+  const habitat = relief?.habitat, column = relief?.column;
+  if (habitat && column && column.naturalWidth > 48 && column.naturalHeight > 48) {
+    const canopy = habitat === "canopy", foundry = habitat === "foundry", gallery = habitat === "gallery";
+    const stride = foundry ? 402 : canopy ? 371 : 332;
+    const extent = Math.min(1960, c.far);
+    const first = Math.floor((c.x + Math.min(0, c.facing * extent)) / stride);
+    const last = Math.floor((c.x + Math.max(0, c.facing * extent)) / stride);
+    for (let i = first; i <= last; i++) {
+      const a = variation(i + 349), b = variation(i + 718);
+      const wx = (i + (foundry ? .5 : .16 + .58 * a)) * stride;
+      const depth = (wx - c.x) * c.facing;
+      if (wx < 0 || wx > (frame.passageWidth ?? Infinity) || depth < c.near || depth >= extent ||
+        scenery.pits?.some(pit => wx >= pit.x && wx <= pit.x + pit.width)) continue;
+      const rise = foundry ? 366 : canopy ? 320 + b * 132 : 310 + a * 113;
+      const edge = foundry ? 158 : 125 + b * 79;
+      const span = rise * (column.naturalWidth - 48) / (column.naturalHeight - 48);
+      const top = floorY - rise;
+      const cap = gallery ? relief.basaltLip : relief.crossing;
+      const opacity = Math.min(1, (extent - depth) / 420);
+      for (const sign of [-1, 1]) {
+        const strong = sign === (i % 2 ? 1 : -1);
+        const rooted = strong || foundry || a > (canopy ? .71 : .38);
+        if (!rooted) continue;
+        const lip = edge + (strong || foundry ? 0 : b * 48);
+        site(column, wx, floorY, sign * lip, span, opacity, sign < 0, false, false, true);
+        if (!cap?.naturalWidth || !cap.naturalHeight || cap.naturalWidth <= 48 || cap.naturalHeight <= 48) continue;
+        if (canopy) {
+          site(cap, wx, top + 81, sign * (lip * .58), 303, opacity, sign < 0, false, false, true);
+        }
+        // Keep the chains/vines and mineral breaks on the side they were
+        // generated on, including after a half turn in the mobile view.
+        if (gallery || habitat === "frost") {
+          site(relief.detail, wx, floorY, sign * (lip * .71), 80 + 130 * (strong ? b : a), opacity, sign > 0, false, false, true);
+        } else if (strong || b > .62) {
+          const width = foundry ? 44 : 216;
+          site(relief.detail, wx, top + (canopy ? 49 : 8), sign * (lip * .71), width, opacity, b < .5, true, false, true);
+        }
+      }
+      if (canopy || !cap || cap.naturalWidth <= 48 || cap.naturalHeight <= 48 || (!foundry && a < .38)) continue;
+      const scale = c.focal / depth, width = (edge * 2 + span * 1.65) * scale;
+      const height = width * (cap.naturalHeight - 48) / (cap.naturalWidth - 48);
+      const y = c.horizon + (top - c.eyeY) * scale - height * .63;
+      const air = (c.horizon - y - height) / c.height;
+      const fade = Math.min(1, (air - .09) * 10);
+      if (fade > 0 && y + height > 0) sites.push({source: cap, x: c.width * .5, y, width, height,
+        depth, worldX: wx, opacity: fade * opacity / (1 + depth / 1700), flip: (i % 2 === 0) !== (c.facing < 0),
+        hanging: true, rock: false, trim: true});
+    }
+  }
   // Procedural banks use the existing material families only. The same
   // integer cell comes back into view from the opposite side on retreat.
-  if (scenery.ferns || scenery.trunks || relief?.rubble || relief?.cover) {
+  if (scenery.ferns || scenery.trunks || relief?.rubble || relief?.cover || relief?.verge) {
     const stride = 319, extent = Math.min(c.far, 2300);
     const first = Math.floor((c.x + Math.min(0, c.facing * extent)) / stride);
     const last = Math.floor((c.x + Math.max(0, c.facing * extent)) / stride);
     for (let i = first; i <= last; i++) {
       const a = variation(i), b = variation(i + 734), sign = i % 2 ? -1 : 1;
       const x = (i + .16 + .57 * a) * stride;
-      const far = scenery.trunks ?? relief?.cover;
+      const far = scenery.trunks ?? (habitat && column?.naturalWidth ? undefined : relief?.cover);
       site(far, x, floorY, sign * (238 + b * 90), far === scenery.trunks ? 390 + b * 130 : 330 + b * 175,
         .91, b < .5, false, !!far && far === relief?.cover);
-      const near = scenery.ferns ?? relief?.rubble;
+      const near = scenery.ferns ?? (habitat && column?.naturalWidth ? undefined : relief?.rubble);
+      site(relief?.verge, x + stride * .17, floorY, sign * (95 + 29 * b), 120 + 103 * a, .99, a < .5, false, false, true);
       site(near, x - stride * .3, floorY, -sign * (133 + a * 38), 157 + b * 165, .99, a < .5, false, !!near && near === relief?.rubble);
     }
   }
@@ -124,7 +177,7 @@ function drawAbutments(ctx: CanvasRenderingContext2D, frame: HuntFpsFrameV1) {
         const contact = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
         contact.addColorStop(0, "#020303"); contact.addColorStop(1, "rgba(3,3,2,0)");
         ctx.fillStyle = contact; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
-        const basalt = frame.relief?.basaltPier;
+        const basalt = frame.relief?.basaltPier ?? (frame.relief?.habitat === "frost" ? frame.relief.column : null);
         if (basalt?.naturalWidth && basalt.naturalHeight) {
           ctx.drawImage(basalt, 24, 24, basalt.naturalWidth - 48, basalt.naturalHeight - 48,
             -width * .75, 0, width * 1.5, height);
@@ -161,7 +214,7 @@ export function drawHuntPassageDepthV1(ctx: CanvasRenderingContext2D, frame: Hun
     const {x, y, width, height, opacity, source} = prop;
     ctx.save(); ctx.translate(x, y);
     if (prop.flip) ctx.scale(-1, 1);
-    if (!prop.hanging) {
+    if (!prop.hanging && source !== frame.relief?.crossing) {
       ctx.save();
       ctx.translate(0, height);
       ctx.scale(width * .71, width * .15 * Math.min(1, Math.abs(frame.floorY - frame.camera.eyeY) / prop.depth * 3));
@@ -171,7 +224,21 @@ export function drawHuntPassageDepthV1(ctx: CanvasRenderingContext2D, frame: Hun
     }
     ctx.globalAlpha = opacity;
     if (prop.rock) drawHuntFpsMarginStoneV1(ctx, source, frame.palette, width, height);
-    else {
+    else if (prop.trim) {
+      ctx.drawImage(source, 24, 24, source.naturalWidth - 48, source.naturalHeight - 48, -width * .5, 0, width, height);
+      if (source === frame.relief?.crossing && frame.relief.habitat === "foundry") {
+        // Recessed paired work lights beneath each real span.
+        for (const sign of [-1, 1]) {
+          ctx.save(); ctx.translate(sign * width * .295, height * .61);
+          const light = ctx.createRadialGradient(0, 0, 0, 0, 0, height * .48);
+          light.addColorStop(0, "#ffcb81"); light.addColorStop(.14, "rgba(255,111,34,.5)");
+          light.addColorStop(1, "rgba(255,80,10,0)");
+          ctx.fillStyle = light; ctx.fillRect(-height, -height, height * 2, height * 2);
+          ctx.fillStyle = "#ffebae"; ctx.fillRect(-height * .13, 0, height * .26, height * .047);
+          ctx.restore();
+        }
+      }
+    } else {
       ctx.drawImage(source, -width * .5, 0, width, height);
       // A trunk plate is open at its top. Continue its central bark into
       // the canopy, leaving its roots at the measured ground contact.

@@ -145,6 +145,17 @@
         {"titre": "Coopération réseau", "etat": "reste"},
         {"titre": "Base d’ancien", "etat": "reste"}
       ]
+    },
+    {
+      "nom": "Vues FPS · 27 décembre 2026",
+      "mesure": "lots de cette passe vérifiés",
+      "ecarts": [
+        {"titre": "Finitions sur 72 compositions et recul après tir", "etat": "fait"},
+        {"titre": "Flexion et enchaînement des prises", "etat": "fait"},
+        {"titre": "Appuis, orientations et réactions des adversaires", "etat": "fait"},
+        {"titre": "Parcours, guets et repères des passages", "etat": "fait"},
+        {"titre": "Trois mémoires distinctes sur Cinder-12", "etat": "fait"}
+      ]
     }
   ]
 }

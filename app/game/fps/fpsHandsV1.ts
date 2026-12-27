@@ -1,8 +1,11 @@
+import { fpsWeaponImpulseV1, paintFpsWeaponFinishV1 } from "./fpsWeaponFinishV1";
 import { paintFpsBowV1, poseFpsBowV1, type FpsBowPoseV1 } from "./fpsBowV1";
 import {fpsHandLightFilterV1, type FpsHandLightV1} from "./fpsHandLightV1";
 import type { FpsHandSurfaceV1 } from "./fpsHandSurfaceV1";
 import { beginFpsHandSurfaceV1, finishFpsHandSurfaceV1 } from "./fpsHandDepositsV1";
 import { fpsGripWristV1, sampleFpsGripV1, type FpsGripGestureV1, type FpsGripMotionV1 } from "./fpsGripGestureV1";
+import { paintFpsFingersV1 } from "./fpsFingerRigV1";
+import { fpsFingerGuardV1, type FpsFingerPoseV1 } from "./fpsFingerPoseV1";
 import type { FpsImmersionV1 } from "./fpsImmersionV1";
 import type { HunterAppearance, WeaponId } from "../types";
 import type { ProducedArsenalRegistration } from "../producedArsenal";
@@ -26,6 +29,8 @@ import { fpsReferenceViewmodelPathsV1, layoutFpsReferenceViewmodelV1, selectFpsR
 export interface FpsHandsFrameV1 {
   appearance: HunterAppearance; weaponId: WeaponId; modelId?: string | null;
   seconds: number; attack: number; charge: number; bladeExtension?: number; cloaked?: boolean;
+  /** Elapsed simulation seconds after a confirmed discharge of this exact model. */
+  shotAge?: number; weaponHeat?: number;
   /** Host-owned physical possession (for a thrown last item), never inferred here. */
   held?: boolean;
   /** Existing eight-second support state, read only for the matching model. */
@@ -49,6 +54,8 @@ type NativeVisual=FpsArsenalVisualV1;
 export interface FpsHandsPortV1 {
   side:"left"|"right"; pose:FpsHandPoseV1; grip:FpsHandsPointV1; wrist:FpsHandsPointV1;
   requestedRole:FpsGripRoleV1;
+  /** A loaded role-specific hand can close directly at the end of the reach. */
+  closingGrip?:FpsHandsPortV1;
   /** Registration provenance only. The image loader must still verify the pixels. */
   artSource:"specialized"|"legacy-fallback"|"gesture-atlas"|"missing";
   contactBasis:"inspected-handle"|"native-pivot"|"legacy-layout-estimate"|"none";
@@ -465,7 +472,7 @@ function resolveForegroundPlan(frame:FpsHandsFrameV1,width:number,height:number)
     state:active.state??"default",
     held:frame.held!==false,medicalAction:frame.medicalAction};
   const reference=selectFpsReferenceViewmodelV1(selection);
-  const foreground=reference?layoutFpsReferenceViewmodelV1(reference,selection,camera,aimScreenNormalized,vp,frame.attack):null;
+  const foreground=reference?layoutFpsReferenceViewmodelV1(reference,selection,camera,aimScreenNormalized,vp,fpsWeaponImpulseV1(reference.id,frame)):null;
   return {width,height,camera,family,active,activeId,effectiveAnchor,visuals,anchor,aimScreenNormalized,foreground};
 }
 
@@ -474,18 +481,31 @@ function resolveForegroundPlan(frame:FpsHandsFrameV1,width:number,height:number)
 function transitionHand(side:"left"|"right",motion:FpsGripMotionV1,family:FpsHandFamilyV1,camera:Camera):FpsHandsPortV1 {
   const pose=motion.poses![side],art=fpsHandArtV1(family,side,pose)!;
   const path=fpsGripWristV1(motion,side),wrist=handAnchor(camera,path.x,path.above,path.depth);
-  const size=.49;
-  const source=artQuad(wrist,art,size,path.roll);
-  const grip=add(wrist,sub(wrist,quadPoint(source,...art.wrist)));
-  const quad=artQuad(grip,art,size,path.roll);
-  const exit:[FpsHandsPointV1,FpsHandsPointV1]=[quadPoint(quad,...art.exit[0]),quadPoint(quad,...art.exit[1])];
-  return {side,pose,grip,wrist,quad,art,exit,cutBoundary:exit,interactionTip:null,fitScale:size/.52,
-    artSource:"gesture-atlas",requestedRole:"free-open",contactBasis:"none"};
+  const role=motion.roles[side];
+  function attach(cell:FpsHandArtV1,source:FpsHandsPortV1["artSource"]):FpsHandsPortV1 {
+    const size=.49;
+    const origin=artQuad(wrist,cell,size,path.roll);
+    const grip=add(wrist,sub(wrist,quadPoint(origin,...cell.wrist)));
+    const quad=artQuad(grip,cell,size,path.roll);
+    const point=(uv:FpsHandUvV1)=>quadPoint(quad,...uv);
+    const exit:[FpsHandsPointV1,FpsHandsPointV1]=[point(cell.exit[0]),point(cell.exit[1])];
+    return {side,pose:cell.pose,grip,wrist,quad,art:cell,exit,cutBoundary:[...exit,...(cell.cutCorners??[]).map(point)],
+      interactionTip:null,fitScale:size/.52,artSource:source,requestedRole:role,contactBasis:"none"};
+  }
+  const port=attach(art,"gesture-atlas");
+  if(motion.trigger!=="release"&&motion.reach>=(motion.lead===side?.64:.74)&&role!=="free-open"&&role!=="mounted-relaxed"){
+    const cell=fpsGripHandArtV1(family,side,role,motion.profileId);
+    if(cell){
+      const target=attach(cell,"specialized");
+      if(target.cutBoundary!.every(p=>(projectFpsHandsPointV1(p,camera)?.y??0)>camera.height+3))port.closingGrip=target;
+    }
+  }
+  return port;
 }
 
 function gripFrame(frame:FpsHandsFrameV1,motion:FpsGripMotionV1|null) {
   if(motion?.phase!=="lower"||!frame.gesture)return frame;
-  return {...frame,...frame.gesture.previous,attack:0,charge:0};
+  return {...frame,...frame.gesture.previous,attack:0,charge:0,shotAge:undefined,weaponHeat:0};
 }
 
 function emptyGrip(plan:ReturnType<typeof resolveForegroundPlan>,gesture:FpsGripMotionV1):FpsHandsLayoutV1 {
@@ -746,7 +766,7 @@ function texture(ctx:CanvasRenderingContext2D,image:HTMLImageElement,crop:readon
   for(let y=0;y<ys.length-1;y++)for(let x=0;x<xs.length-1;x++){const u=xs[x],v=ys[y],r=xs[x+1],b=ys[y+1];if(cut&&(u+r)/2>cut[0]&&(u+r)/2<cut[0]+cut[2]&&(v+b)/2>cut[1]&&(v+b)/2<cut[1]+cut[3])continue;textureTriangle(ctx,image,crop,quad,camera,[[u,v],[r,v],[r,b]],overlap);textureTriangle(ctx,image,crop,quad,camera,[[u,v],[r,b],[u,b]],overlap);}
 }
 function validImage(image:HTMLImageElement|null,width?:number,height?:number):image is HTMLImageElement{return !!image&&image.complete&&image.naturalWidth>0&&(width===undefined||image.naturalWidth===width)&&(height===undefined||image.naturalHeight===height);}
-function drawArt(ctx:CanvasRenderingContext2D,port:FpsHandsPortV1,camera:Camera,imageFor:(src:string)=>HTMLImageElement|null,front=false,light="none"){
+function drawArt(ctx:CanvasRenderingContext2D,port:FpsHandsPortV1,camera:Camera,imageFor:(src:string)=>HTMLImageElement|null,front=false,light="none",fingers?:FpsFingerPoseV1){
   const art=port.art,image=art?imageFor(art.src):null;if(!art||!port.quad||!validImage(image,art.width,art.height))return false;
   // The transverse shaft sits behind the full closed knuckles. Showing only
   // the old finger islands leaves a stripe through the back of each hand.
@@ -755,6 +775,17 @@ function drawArt(ctx:CanvasRenderingContext2D,port:FpsHandsPortV1,camera:Camera,
   if((fullFront&&!front)||(!fullFront&&front&&!art.foregroundPolygons?.length))return true;
   ctx.save();
   if(light!=="none")ctx.filter=light;
+  if(fingers&&art.pose==="open"&&!front){
+    const [x,y,w,h]=art.crop;
+    const a=projectFpsHandsPointV1(port.quad[0],camera),b=projectFpsHandsPointV1(port.quad[1],camera),d=projectFpsHandsPointV1(port.quad[3],camera);
+    if(a&&b&&d){
+      const ux=(b.x-a.x)/w,uy=(b.y-a.y)/w,vx=(d.x-a.x)/h,vy=(d.y-a.y)/h;
+      ctx.save();ctx.transform(ux,uy,vx,vy,a.x-x*ux-y*vx,a.y-x*uy-y*vy);
+      const drawn=paintFpsFingersV1(ctx,art,image,fingers,camera.focal/Math.hypot(ux,uy));
+      ctx.restore();
+      if(drawn){ctx.restore();return true;}
+    }
+  }
   if(front&&!fullFront){ctx.beginPath();for(const poly of art.foregroundPolygons!){const points=poly.map(uv=>projectFpsHandsPointV1(quadPoint(port.quad!,...uv),camera));if(points.some(p=>!p))continue;points.forEach((p,i)=>i?ctx.lineTo(p!.x,p!.y):ctx.moveTo(p!.x,p!.y));ctx.closePath();}ctx.clip();}
   if((fullFront||port.requestedRole==="wrist-braced-fist")&&art.crop[1]>0){
     // Exclude the atlas row above the sprite from bilinear sampling.
@@ -845,9 +876,14 @@ export function drawFpsHandsV1(target:CanvasRenderingContext2D,current:FpsHandsF
   if(motion?.poses){
     const {left,right}=emptyGrip(plan,motion),atlas=imageFor(left.art!.src);
     if(validImage(atlas,left.art!.width,left.art!.height)){
-      for(const hand of motion.lead==="left"?[right,left]:[left,right])drawArt(ctx,hand,c,()=>atlas,false,light);
+      const painted={left,right};
+      for(const hand of motion.lead==="left"?[right,left]:[left,right]){
+        const closing=hand.closingGrip;
+        if(closing&&drawArt(ctx,closing,c,imageFor,false,light))painted[hand.side]=closing;
+        else drawArt(ctx,hand,c,()=>atlas,false,light,motion.fingers[hand.side]);
+      }
       ctx.restore();
-      if(layer)finishFpsHandSurfaceV1(target,layer,projectArm(left),projectArm(right),frame.seconds);
+      if(layer)finishFpsHandSurfaceV1(target,layer,projectArm(painted.left),projectArm(painted.right),frame.seconds);
       return {foregroundDrawn:false,foregroundId:null,foregroundSrc:null};
     }
     // If the atlas is unavailable, the selected native pose remains usable.
@@ -857,20 +893,27 @@ export function drawFpsHandsV1(target:CanvasRenderingContext2D,current:FpsHandsF
     const t=foreground.transform,cos=Math.cos(t.rotationRadians),sin=Math.sin(t.rotationRadians);
     ctx.transform(t.scale*cos,t.scale*sin,-t.scale*sin,t.scale*cos,t.translateX,t.translateY);
     if(light!=="none")ctx.filter=light;
-    ctx.drawImage(foregroundImage,...foreground.crop,...foreground.crop);ctx.restore();
+    ctx.drawImage(foregroundImage,...foreground.crop,...foreground.crop);
+    paintFpsWeaponFinishV1(ctx,foreground,foregroundImage,frame);
+    ctx.restore();
     if(layer)finishFpsHandSurfaceV1(target,layer,projectArm(foreground.hands.left),projectArm(foreground.hands.right),frame.seconds);
     return {foregroundDrawn:true,foregroundId:foreground.id,foregroundSrc:foreground.src};
   }
   const layout=resolveLayeredHands(frame,plan);
   const pointing=layout.right.requestedRole==="wrist-control"&&layout.right.interactionTip!==null;
   const baseHands=pointing?[layout.left]:[layout.left,layout.right];
-  for(const hand of baseHands)if(!drawArt(ctx,hand,c,imageFor,false,light))fallbackHand(ctx,hand,c);
+  const free=(hand:FpsHandsPortV1)=>hand.requestedRole==="free-open"||hand.requestedRole==="mounted-relaxed";
+  for(const hand of baseHands){
+    const other=hand.side==="right"?layout.left:layout.right;
+    const guard=free(hand)&&!frame.surface?.reducedMotion?fpsFingerGuardV1(other.requestedRole,frame.attack,frame.charge):undefined;
+    if(!drawArt(ctx,hand,c,imageFor,false,light,guard))fallbackHand(ctx,hand,c);
+  }
   for(const model of layout.items.filter(m=>m.mount==="hand-grip")){
     if(layout.bow?.style&&paintFpsBowV1(ctx,model,layout.bow,c,imageFor,texture,registered+"arrow.webp"))continue;
     drawItem(ctx,model,frame,c,imageFor);
   }
   if(layout.bow&&!layout.bow.style){const b=layout.bow,points=b.tips?[b.tips[0],b.nock,b.tips[1]].map(p=>projectFpsHandsPointV1(p,c)):[];if(points.length&&points.every(Boolean)){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p!.x,p!.y):ctx.moveTo(p!.x,p!.y));ctx.strokeStyle="#d1c9a7";ctx.lineWidth=1.5;ctx.stroke();}const arrow=clamp(frame.charge)>0?imageFor(registered+"arrow.webp"):null;if(validImage(arrow)){const across={x:0,y:.005,z:0};texture(ctx,arrow,[121,219,125,20],[add(b.nock,across),add(b.arrowTip,across),sub(b.arrowTip,across),sub(b.nock,across)],c);}}
-  for(const hand of baseHands)if(!drawArt(ctx,hand,c,imageFor,true,light))fallbackHand(ctx,hand,c,true);
+  for(const hand of baseHands)if(!free(hand)&&!drawArt(ctx,hand,c,imageFor,true,light))fallbackHand(ctx,hand,c,true);
   // Dorsal and shoulder hardware lies above skin, never under a second palm.
   for(const model of layout.items.filter(m=>m.mount!=="hand-grip"))drawItem(ctx,model,frame,c,imageFor);
   if(pointing&&!drawArt(ctx,layout.right,c,imageFor,false,light))fallbackHand(ctx,layout.right,c);

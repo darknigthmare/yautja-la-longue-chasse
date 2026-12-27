@@ -16,6 +16,19 @@ export const ISLES_VAULT_V1 = `
 uniform float uIslesCeiling;
 uniform vec3 uIslesRoomMist;
 uniform vec3 uIslesRoomLamp;
+// XY is the native doorway in world metres. Z is availability. These are
+// albedo landmarks only, with no disc in the scene and no new collision.
+uniform vec3 uIslesExit;
+float islesShaftRim(vec2 d) {
+  vec2 fractured = d * vec2(.85, 1.18);
+  float chip = dot(sin(d * vec2(9., 7.) + d.yx * 3.), vec2(.085, .092));
+  return length(fractured) + chip + .067 * cos(13. * (d.x + d.y));
+}
+vec3 islesShaftLight() {
+  if (uIslesRoom < 1.5) return vec3(.34, .78, .81);
+  if (uIslesRoom < 2.5) return vec3(1., .49, .19);
+  return uIslesRoom < 3.5 ? vec3(.62, .92, .78) : vec3(.96, .81, .54);
+}
 
 float islesLip(float x, float r) {
   return 1. - smoothstep(r, r + max(0.012, fwidth(x)), abs(x));
@@ -65,6 +78,24 @@ vec3 islesVault(vec3 sight) {
     float glow = (0.09 + 0.13 * light) / (1. + dot(bay, bay) * 8.);
     roof = uIslesRoomMist + uIslesRoomLamp * (0.095 * soot * (1. - slots * 0.74 - socket * 0.79)
       + (0.73 * lamp + glow) * intact);
+  }
+  // One shallow shaft exactly over the usable exit. The upper opening
+  // shifts against the lower rim, giving it a visible wall on approach.
+  if (uIslesExit.z > .5) {
+    vec2 d = p - uIslesExit.xy;
+    vec2 high = d + .58 * ray.xz / max(.23, ray.y);
+    bool built = uIslesRoom > 2.5;
+    float rim = built ? max(abs(d.x), abs(d.y)) : islesShaftRim(d) + (rock.b - .5) * .29;
+    float inner = built ? max(abs(high.x), abs(high.y)) : islesShaftRim(high) + (rock.g - .5) * .28;
+    float shaft = 1. - smoothstep(.91, .99, rim);
+    float opening = (1. - smoothstep(.81, .9, inner)) * shaft;
+    float grille = built ? islesLip(islesCourses(high, vec2(.22)).x, .024) : 0.;
+    vec3 glow = islesShaftLight();
+    roof *= 1. - .76 * shaft;
+    float lip = built ? .22 * islesLip(rim - 1.04, .023) : rock.g * .24 * islesLip(rim - 1.04, .061);
+    float strata = islesLip(fract((rim - .71 * inner) * 7. + .57 * rock.g) - .5, .14);
+    roof += glow * (opening * (1. - .95 * grille) * (.61 + .24 * rock.b) + lip
+      + shaft * (.039 + .08 * rock.r + .054 * strata) + .09 / (1. + dot(d, d) * .85));
   }
   return mix(uIslesRoomMist, roof, 1. - smoothstep(8., 26., distanceToRoof));
 }
@@ -132,6 +163,25 @@ vec3 islesRoomFace(vec3 paint, vec2 p, vec3 point, float glow) {
     vec2 cell = fract(point.xz / uIslesTile);
     float gap = islesEdge(floor(vIslesFinish.y + 0.5), vec4(1. - cell.x, cell.x, 1. - cell.y, cell.y) * uIslesTile);
     tone *= 0.4 + 0.6 * smoothstep(0., 0.84, gap);
+  }
+  // A splash of light reveals the same threshold from the floor. Keep the
+  // lava cells above untouched. The spill does not extend beyond three metres.
+  if (uIslesExit.z > .5) {
+    vec2 d = point.xz - uIslesExit.xy;
+    float distance2 = dot(d, d);
+    float falloff = 1. - smoothstep(1., 9., distance2);
+    float mark = 0.;
+    if (!wall && uIslesRoom > 2.5) {
+      float edge = max(abs(d.x), abs(d.y));
+      float hatch = islesLip(edge - .91, .121);
+      float stripe = smoothstep(.09, .12, abs(islesCourses(vec2(d.x + d.y), vec2(.42)).x));
+      mark = hatch * (.09 + .67 * stripe) + .63 * islesLip(edge - 1.12, .02);
+    } else if (!wall) {
+      float splash = 1. - smoothstep(.34, 1.4, islesShaftRim(d) + (stone.g - .5) * .46);
+      mark = splash * (.28 + grain.g);
+    }
+    paint += islesShaftLight() * falloff * (.075 + .24 * stone.b + mark * .75);
+    tone += falloff * (.32 + .26 * mark);
   }
   return paint * clamp(tone, 0.095, 1.65);
 }

@@ -37,20 +37,20 @@ type Body={x:number;y:number;width:number;height:number;facing:number;velocityX:
 
 /** Apply to the native body artwork only. Labels, health, restraint meshes
  * and effects are still located at the original bounds. */
-export function huntBodyResponseV1(body:Body,seconds:number,reducedMotion:boolean,grounded:boolean){
+export function huntBodyResponseV1(body:Body,seconds:number,reducedMotion:boolean,grounded:boolean,cycle?:number){
   const still={lean:0,compression:0,step:0};
   if(reducedMotion||!body.alive||body.boss||!grounded||body.restrainedUntil>seconds||(body.nettedUntilV275??0)>seconds)return still;
   const impact=unit(Math.max(body.hitFlash/.12,Math.min(.5,body.hitStunSeconds/.22)));
   const brace=body.telegraph>0?1-ease(body.telegraph/.60):0;
   const run=body.telegraph>0?0:unit((Math.abs(body.velocityX)-18)/105)*(1-impact);
-  const step=Math.sin(seconds*14)*run;
+  const step=Math.sin(cycle===undefined?seconds*14:cycle*2*Math.PI)*run;
   return {lean:body.facing*(.043*brace-.068*impact+.014*step),compression:.054*impact+.065*brace+.022*Math.abs(step),step};
 }
 
 export function paintHuntCrowdBodyV1(ctx:CanvasRenderingContext2D,body:Body,seconds:number,reducedMotion:boolean,
-  grounded:boolean,paint:()=>void){
+  grounded:boolean,paint:()=>void,cycle?:number){
   if(!grounded||!body.alive||body.boss){paint();return;}
-  const pose=huntBodyResponseV1(body,seconds,reducedMotion,grounded);
+  const pose=huntBodyResponseV1(body,seconds,reducedMotion,grounded,cycle);
   ctx.save();
   try{
     const x=body.x+body.width/2,y=body.y+body.height;
@@ -63,4 +63,41 @@ export function paintHuntCrowdBodyV1(ctx:CanvasRenderingContext2D,body:Body,seco
     ctx.translate(-x,-y);
     paint();
   }finally{ctx.restore();}
+}
+
+/** A brief contact on the torso at eye level. Scanning keeps the four
+ * targeting corners independent of damage. No opaque box across a limb. */
+export function paintFpsContactV1(ctx:CanvasRenderingContext2D,body:Body,scanned:boolean,accent:string,reduced:boolean){
+  const hit=unit(body.hitFlash/.12),h=body.height,w=body.width;
+  ctx.save();
+  ctx.translate(body.x+w/2,body.y+h/2);
+  if(scanned){
+    ctx.strokeStyle=accent;ctx.globalAlpha*=.78;ctx.lineWidth=1;
+    const k=Math.min(w,h)*.13;
+    ctx.beginPath();
+    for(const i of [-1,1])for(const j of [-1,1]){
+      const x=i*(w*.5+3),y=j*(h*.5+3);
+      ctx.moveTo(x-i*k,y);ctx.lineTo(x,y);ctx.lineTo(x,y-j*k);
+    }
+    ctx.stroke();
+  }
+  if(hit>0){
+    // Coarse combat events have no point of entry. A short flash over the
+    // chest confirms a hit without claiming a particular organ was struck.
+    ctx.translate(0,-h*.10);
+    ctx.strokeStyle="#fff7db";ctx.lineWidth=Math.max(.65,h*.009);
+    ctx.globalAlpha*=reduced?.75:Math.sqrt(hit);
+    const r=Math.min(w,h)*(reduced?.105:.145-.08*hit);
+    if(!reduced&&!body.boss){
+      const light=ctx.createRadialGradient(0,0,0,0,0,r*2.35);
+      light.addColorStop(0,"#ffefd59a");light.addColorStop(.45,"#ffa86250");light.addColorStop(1,"#e0350000");
+      ctx.fillStyle=light;ctx.fillRect(-r*2.35,-r*2.35,r*4.7,r*4.7);
+    }
+    ctx.beginPath();
+    for(const i of [-1,1])for(const j of [-1,1]){
+      ctx.moveTo(i*r*.42,j*r*.42);ctx.lineTo(i*r,j*r);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
 }

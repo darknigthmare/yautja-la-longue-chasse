@@ -6,14 +6,17 @@ import type { HuntCustomMaterialsV1 } from "../systems/huntCustomLevelV1.ts";
 import type { HuntFpsFrameV1, HuntFpsPlatformFaceV1, HuntFpsPlatformV1, HuntFpsRectV1 } from "./huntFirstPersonV1.ts";
 import { drawHuntLedgeGrainV1 } from "./huntGroundV1.ts";
 
-type ReliefKind = "cover" | "rubble" | "climb" | "ledge" | "basaltLip" | "basaltPier";
-export type HuntFpsReliefV1 = Partial<Record<ReliefKind, HTMLImageElement | null>>;
+type ReliefKind = "cover" | "rubble" | "climb" | "ledge" | "basaltLip" | "basaltPier" | "column" | "crossing" | "detail" | "verge";
+export type HuntFpsReliefV1 = Partial<Record<ReliefKind, HTMLImageElement | null>> & {
+  habitat?: "gallery" | "foundry" | "canopy" | "frost";
+};
 type Palette = HuntFpsFrameV1["palette"];
 
 /** Resolve only the material families requested by this native level. The
  * caller owns the per-hunt bank, just as it owns the floor and panorama. */
 export function loadHuntFpsReliefV1(materials: HuntCustomMaterialsV1 | undefined,
-  catalogue: readonly EnvironmentPropRuntimeAsset[], load: (url: string) => Promise<HTMLImageElement | null>, volcanic = false): HuntFpsReliefV1 {
+  catalogue: readonly EnvironmentPropRuntimeAsset[], load: (url: string) => Promise<HTMLImageElement | null>, volcanic = false,
+  world?: { levelId?: string; biome: string }): HuntFpsReliefV1 {
   const bank: HuntFpsReliefV1 = {};
   function request(kind: ReliefKind, id: string, biome = "desert") {
     const source = catalogue.find(a => a.id === "environment-prop-v19-" + biome + "-" + id);
@@ -22,6 +25,37 @@ export function loadHuntFpsReliefV1(materials: HuntCustomMaterialsV1 | undefined
   if (volcanic || materials?.ledge === "ash-basalt" || materials?.ledge === "cave-basalt") {
     request("basaltLip", "plt-basalt-slab-01-low-wide", "volcano");
     request("basaltPier", "plt-basalt-slab-02-high-narrow", "volcano");
+  }
+  // A custom hunt inherits its host biome even when it takes place in a
+  // completely different environment. Only use the biome on the native map.
+  if (world) {
+    const ground = materials?.ground ?? materials?.ledge;
+    if (world.levelId?.startsWith("queen-descent-action-") || ground === "ice" || (!world.levelId && world.biome === "ice")) {
+      bank.habitat = "frost";
+      request("column", "cov-fractured-ice-pillar-01-narrow", "ice");
+      request("crossing", "plt-glacier-shelf-01-low-wide", "ice");
+      request("detail", "orn-mineral-nodule-03-cluster", "ice");
+      request("verge", "srf-frost-shard-trail-03-ridge", "ice");
+    } else if (materials?.ledge === "reserve-metal") {
+      bank.habitat = "foundry";
+      request("column", "cov-reactive-stela-01-narrow", "ruins");
+      request("crossing", "plt-sentinel-gantry-01-low-wide", "ruins");
+      request("detail", "clm-suspended-chain-05-paired", "volcano");
+      request("verge", "srf-electrostatic-debris-03-ridge", "ruins");
+    } else if (materials?.ledge === "cave-basalt") {
+      bank.habitat = "gallery";
+      request("column", "cov-obsidian-pylon-01-narrow", "volcano");
+      request("detail", "cov-obsidian-pylon-04-fallen", "volcano");
+    } else if (ground === "jungle-wood" || ground === "marsh-root" ||
+      (!world.levelId && (world.biome === "jungle" || world.biome === "swamp"))) {
+      bank.habitat = "canopy";
+      request("column", "cov-strangler-root-wall-01-narrow", "jungle");
+      request("crossing", "plt-canopy-crown-03-forked", "jungle");
+      request("detail", "orn-vine-curtain-03-cluster", "jungle");
+      request("verge", "srf-crushed-fern-bed-03-ridge", "jungle");
+    }
+    if (bank.habitat === "gallery" || volcanic || materials?.ledge === "ash-basalt")
+      request("verge", "srf-obsidian-shard-bed-03-ridge", "volcano");
   }
   if (!materials) return bank;
   if ((materials.cover ?? materials.ledge) === "wet-rock") {
@@ -116,7 +150,8 @@ export function drawHuntFpsLedgeV1(ctx: CanvasRenderingContext2D, frame: HuntFps
   platform: HuntFpsPlatformV1, face: HuntFpsPlatformFaceV1, halfWidth: number): boolean {
   if (face.kind !== "front" || platform.collision !== "one-way") return false;
   const bank = frame.scenery;
-  const assigned = frame.relief?.basaltLip ?? (platform.id && bank?.platformImage?.(platform.id));
+  const assigned = frame.relief?.basaltLip ?? (frame.relief?.habitat === "frost" ? frame.relief.crossing : null)
+    ?? (platform.id && bank?.platformImage?.(platform.id));
   const image = assigned || frame.relief?.ledge;
   const plate = platform.material === "root" ? bank?.root : platform.material === "metal" ? bank?.metal : bank?.stone;
   const c = frame.camera, scale = c.focal / face.near;
@@ -137,6 +172,35 @@ export function drawHuntFpsLedgeV1(ctx: CanvasRenderingContext2D, frame: HuntFps
   const { source } = plan, w = plan.clip?.width ?? width, h = w * source.height / source.width;
   if (h < height * .8 || h > height * 1.6) return false;
   drawStone(ctx, image, frame.palette, source, x + (width - w) / 2, y, w, h);
+  return true;
+}
+
+// Invert the projection for each band of a visible soffit. The cross-section
+// comes from the actual ledge texture and reverses with the hunter. Mirrored
+// repeats meet at the same rock seam in world space, even under the ledge.
+function shadeSoffit(ctx: CanvasRenderingContext2D, frame: HuntFpsFrameV1, platform: HuntFpsPlatformV1,
+  top: number, bottom: number) {
+  const {camera: c, relief} = frame;
+  const skin = relief?.basaltLip ?? relief?.ledge ?? (relief?.habitat === "frost" || relief?.habitat === "canopy" ? relief.crossing : null);
+  const height = c.eyeY - platform.y - platform.height;
+  if (!skin?.naturalWidth || skin.naturalWidth <= 48 || skin.naturalHeight <= 48 || height <= 0) return false;
+  const half = platform.collision === "solid" && platform.height >= 96 ? 115 : 80;
+  const sw = skin.naturalWidth - 48, sh = skin.naturalHeight - 48;
+  const pitch = 3.5 * half * sh / sw;
+  const slice = Math.max(2, Math.ceil((bottom - top) / 96));
+  ctx.save();
+  ctx.translate(c.width * .5, 0); ctx.scale(c.facing, 1);
+  ctx.globalAlpha = .63;
+  for (let y = top; y < bottom; y += slice) {
+    const mid = (y + Math.min(bottom, y + slice)) * .5;
+    const depth = height * c.focal / (c.horizon - mid);
+    const u = (c.x + c.facing * depth - platform.x) / pitch;
+    const fraction = Math.abs(u - 2 * Math.round(u * .5));
+    const thickness = Math.min(sh, Math.max(1, sh * slice * depth / ((c.horizon - mid) * pitch)));
+    const radius = half * (c.horizon - y) / height;
+    ctx.drawImage(skin, 24, 24 + fraction * (sh - thickness), sw, thickness, -radius, y, radius * 2, slice + .5);
+  }
+  ctx.restore();
   return true;
 }
 
@@ -211,7 +275,11 @@ export function shadeHuntFpsPlatformV1(ctx: CanvasRenderingContext2D, frame: Hun
     const y = c.horizon + (platform.y - c.eyeY) * c.focal / face.depth;
     ctx.drawImage(frame.groundTexture, c.width / 2 - span / 2, y, span, span);
   }
-  if (frame.scenery && bottom - top >= 5 && right - left >= 5) shadeSpan(ctx, frame, platform, face, material?.lip ?? palette.haze);
+  if (frame.scenery && bottom - top >= 5 && right - left >= 5) {
+    if (face.kind !== "underside" || !shadeSoffit(ctx, frame, platform, top, bottom)) {
+      shadeSpan(ctx, frame, platform, face, material?.lip ?? palette.haze);
+    }
+  }
   ctx.globalAlpha = Math.min(.42, face.depth / c.far * .6);
   ctx.fillStyle = palette.haze;
   ctx.fillRect(left, top, right - left, bottom - top);

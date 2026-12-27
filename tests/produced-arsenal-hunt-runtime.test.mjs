@@ -465,8 +465,9 @@ test("LOT16 PHG bow keeps its charge and the handheld caster fires immediately t
       assert.equal(f.state.player.weaponCooldown, attack.cooldownSeconds);
       assert.equal(f.state.player.weaponChargeSeconds, 0);
       const release = runtime.nativeFpsRangedGestureV1.get(f.state);
-      assert.equal(release?.modelId, weaponId === "yautja-bow" ? id : undefined);
-      if (weaponId === "yautja-bow") assert.equal(release.at, f.state.elapsed);
+      assert.equal(release.id, weaponId);
+      assert.equal(release.modelId, id);
+      assert.equal(release.at, f.state.elapsed);
       runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
       assert.equal(runtime.nativeFpsRangedGestureV1.get(f.state), release, "a refused shot does not restart the hand animation");
       assert.equal(f.state.projectiles.length, 1, "cooldown prevents a second free shot");

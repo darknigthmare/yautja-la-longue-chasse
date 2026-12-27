@@ -53,6 +53,9 @@ export function fpsHandsDiagnosticsV1(frame: FpsHandsFrameV1, width: number, hei
   const hand = (port: FpsHandsPortV1) => ({
     side: port.side, pose: port.pose, requestedRole: port.requestedRole, artSource: port.artSource,
     contactBasis: port.contactBasis,
+    ...(port.closingGrip?.art ? { closingGrip: { src: port.closingGrip.art.src,
+      crop: [...port.closingGrip.art.crop], pose: port.closingGrip.pose,
+      wrist: projectFpsHandsPointV1(port.closingGrip.wrist, layout.camera) } } : {}),
     gripFit: port.gripFit ? structuredClone(port.gripFit) : null,
     src: port.art?.src ?? null, crop: port.art ? [...port.art.crop] : null,
     grip: projectFpsHandsPointV1(port.grip, layout.camera),

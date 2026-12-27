@@ -108,22 +108,77 @@ test("the four vault finishes reuse a single depth-safe background and release i
   try{
     for(const [index,room] of ["cave","lava","metro","interior"].entries()){
       surfaces.enable(false,0,false,room);
-      surfaces.setVault(4+index,new Color("#273842"),new Color("#b09f8d"));
+      surfaces.setVault(4+index,new Color("#273842"),new Color("#b09f8d"),{x:27+index,z:95-index});
+      assert.deepEqual(u.uIslesExit.value.toArray(),[27+index,95-index,1]);
       const current=scene.getObjectByName("isles-fps-vault");
       assert(current.visible&&!scene.getObjectByName("isles-fps-sky").visible);
       assert.equal(current.material.depthWrite,false);assert.equal(current.castShadow,false);
       assert.equal(current.material.uniforms.uIslesCeiling.value,4+index);
+      assert.equal(current.material.uniforms.uIslesExit,u.uIslesExit);
       assert.equal(u.uIslesRoom.value,index+1);assert.equal(u.uIslesSurface.value,0);
       if(!vault){
         vault=current;
         for(const resource of [vault.material,vault.geometry,u.uIslesNoise.value])resource.addEventListener("dispose",()=>disposed++);
       }
       assert.equal(vault,current);assert.equal(scene.children.length,2);
-      surfaces.enable(false,0);assert.equal(u.uIslesRoom.value,0);assert(!vault.visible);
+      surfaces.enable(false,0);assert.equal(u.uIslesRoom.value,0);assert(!vault.visible);assert.deepEqual(u.uIslesExit.value.toArray(),[0,0,0]);
     }
     surfaces.enable(true,.3);
     assert(!vault.visible&&scene.getObjectByName("isles-fps-sky").visible);
     assert.equal(u.uIslesSurface.value,1);assert.equal(disposed,0);
   }finally{resources.dispose();material.dispose();}
   assert.equal(disposed,3);
+});
+
+test("authored settings own their V19 material families even when the host biome differs",async()=>{
+  const catalogue=ENVIRONMENT_PROP_RUNTIME_ASSETS.filter(a=>ENVIRONMENT_PROP_AVAILABLE_RUNTIME_IDS.includes(a.id));
+  const loaded=[], load=async url=>{loaded.push(url);return {url,naturalWidth:320,naturalHeight:650};};
+  for(const [habitat,ledge,levelId,expected] of [
+    ["gallery","cave-basalt","amengi-p-m05-native-v1","cov-obsidian-pylon"],
+    ["foundry","reserve-metal","amengi-p-m08-native-v1","cov-reactive-stela"],
+    ["canopy","marsh-root","jungle-level","cov-strangler-root-wall"],
+    ["canopy",undefined,undefined,"cov-strangler-root-wall"],
+    ["frost",undefined,"queen-descent-action-7","cov-fractured-ice-pillar"],
+  ]){
+    const bank=loadHuntFpsReliefV1(ledge?{ledge}:undefined,catalogue,load,false,{levelId,biome:"jungle"});
+    await Promise.resolve();
+    assert.equal(bank.habitat,habitat);assert(bank.column.url.includes(expected));
+    assert(bank.detail&&bank.verge&&(bank.crossing||bank.basaltLip));
+    assert(!bank.column.url.includes("/clm/"),"scenery must not advertise a playable ladder");
+  }
+  assert(loaded.every(url=>url.includes("/v19/biome-decor/")));
+  const fallback=loadHuntFpsReliefV1(undefined,[],load,false,{levelId:"other-world",biome:"jungle"});
+  assert.deepEqual(fallback,{});
+});
+
+test("raised crosspieces keep the aim corridor clear through climbing, reversing, portrait, zoom and pits",()=>{
+  const column={naturalWidth:302,naturalHeight:768}, crossing={naturalWidth:768,naturalHeight:207};
+  const relief={habitat:"foundry",column,crossing,detail:imagery,verge:ferns};
+  const pit={x:1820,width:484};
+  const scene={...frame,relief,scenery:{placements:[],images:{},pits:[pit]}};
+  let caps=0, shafts=0;
+  for(const facing of [-1,1]) for(const zoom of [1,2,4]) for(const [width,height] of [[1280,720],[393,852]]) {
+    for(const y of [508,318,114]) {
+      const c=huntFirstPersonCameraV1({...player,x:2550,facing,y},width,height,zoom);
+      const sites=huntMarginSitesV1({...scene,camera:c});
+      assert.deepEqual(sites,huntMarginSitesV1({...scene,camera:c,mode:"fixed",seconds:33}));
+      for(const s of sites){
+        assert(s.worldX<pit.x||s.worldX>pit.x+pit.width);
+        assert(s.depth>=c.near&&s.depth<c.far);
+        assert(s.opacity>0&&s.opacity<=1);
+        approx(c.x+s.depth*c.facing,s.worldX);
+        if(s.source===crossing){
+          caps++;approx(s.x,c.width/2);
+          assert(s.y+s.height<c.horizon-.09*height);
+        } else {
+          assert(Math.abs(s.x-width/2)>s.width/2+.047*Math.min(width,height*4/3));
+          if(s.source===column){
+            shafts++;approx(s.y+s.height,c.horizon+(624-c.eyeY)*c.focal/s.depth);
+          }
+        }
+      }
+    }
+  }
+  assert(caps>0&&shafts>0);
+  assert.deepEqual(huntMarginSitesV1({...scene,relief:{...relief,column:null,verge:null}}),[]);
 });

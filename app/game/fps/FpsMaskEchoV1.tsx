@@ -1,13 +1,14 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { HunterAppearance, WeaponId } from "../types";
 import { fpsRiteFamilyV1 } from "./fpsRiteHandsV1";
 import { FPS_REFERENCE_VIEWMODEL_ART_V1, layoutFpsReferenceViewmodelV1 } from "./fpsReferenceViewmodelsV1";
 import type { FpsMaskSignalV1 } from "./fpsImmersionV1";
+import { cinderMemories, cinderMoment, drawCinderMemory, memoryLength, observations } from "./fpsCinderMemoryV1";
 import styles from "../HuntCanvas.module.css";
 
-/** Local playback inside the native pause. The only provenance is the
- * scanned mark. No identity, witness, outcome or physical item is inferred. */
+/** Each fragment is a reconstruction for this mark. Only the local playback
+ * clock advances. Pausing, isolating a clue or replaying never steps the hunt. */
 export function FpsMaskEchoV1({ signal, appearance, weaponId, fallback, onReturn }: {
   signal: FpsMaskSignalV1;
   appearance: HunterAppearance;
@@ -17,13 +18,20 @@ export function FpsMaskEchoV1({ signal, appearance, weaponId, fallback, onReturn
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const family = fpsRiteFamilyV1(appearance);
+  const scene = cinderMemories[signal.number - 1] ?? cinderMemories[0];
+  const [beat, setBeat] = useState(0);
+  const [pausedAt, setPausedAt] = useState<number | null>(null);
+  const seek = useRef<(instant: number | null) => void>(() => undefined);
   useEffect(() => {
     const canvas = ref.current, ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const source = FPS_REFERENCE_VIEWMODEL_ART_V1.find(v => v.family === family && v.mode === "wrist-computer");
     const echo = new Image(), backdrop = new Image(), wrist = new Image();
-    const length = 7;
+    const object = scene.object ? new Image() : undefined;
+    const length = memoryLength;
+    let freeze: number | null = null, lastBeat = -1;
+    let failed = false;
     let frame = 0, start = 0, elapsed = 0;
     let layout: ReturnType<typeof layoutFpsReferenceViewmodelV1> | undefined;
     function draw(now: number) {
@@ -36,19 +44,20 @@ export function FpsMaskEchoV1({ signal, appearance, weaponId, fallback, onReturn
           { family, activeItem: { kind: "weapon", id: weaponId }, mounts: [], visualIds: [], state: "default", held: true },
           { width, height, focal: height }, { x: .5, y: .44 });
       }
-      const landscape = echo.naturalWidth ? echo : backdrop;
-      if (!start && landscape.naturalWidth) start = now;
-      elapsed = start ? Math.min(length, (now - start) / 1000) : 0;
+      const ready = echo.naturalWidth || failed;
+      if (!start && ready) start = now;
+      const moment = cinderMoment(freeze ?? (start ? (now - start) / 1000 : 0));
+      elapsed = moment.time;
+      if (lastBeat !== moment.beat) { lastBeat = moment.beat; setBeat(moment.beat); }
       const still = reduced.matches;
       const w = width, h = height;
       ctx.fillStyle = "#160e10"; ctx.fillRect(0, 0, w, h);
-      if (landscape.naturalWidth) {
-        const fit = Math.max(w / landscape.naturalWidth, h / landscape.naturalHeight);
-        const dw = landscape.naturalWidth * fit, dh = landscape.naturalHeight * fit;
-        ctx.drawImage(landscape, (w - dw) * (.5 + (signal.number - 2) * .22), (h - dh) * .55, dw, dh);
+      if (echo.naturalWidth) drawCinderMemory(ctx, signal.number, elapsed, still, echo, object);
+      else if (backdrop.naturalWidth) {
+        const fit = Math.max(w / backdrop.naturalWidth, h / backdrop.naturalHeight);
+        const dw = backdrop.naturalWidth * fit, dh = backdrop.naturalHeight * fit;
+        ctx.drawImage(backdrop, (w - dw) / 2, (h - dh) / 2, dw, dh);
       }
-      // Ash crosses the reconstructed view at three depths. It never adds
-      // targets, recognisable faces or a fabricated account of the last blow.
       for (let i = 0; i < 72; i++) {
         const z = 1 + (i % 3), t = still ? 0 : elapsed;
         const x = ((i * .618 + t * .013 * z + signal.number * .17) % 1) * w;
@@ -83,23 +92,43 @@ export function FpsMaskEchoV1({ signal, appearance, weaponId, fallback, onReturn
       }
       ctx.fillStyle = "#511b19"; ctx.fillRect(w * .3, h * .145, w * .4, unit * .005);
       ctx.fillStyle = "#ffc796"; ctx.fillRect(w * .3, h * .145, w * .4 * progress, unit * .005);
-      canvas.dataset.phase = !start ? "loading" : elapsed < 1.5 ? "link" : elapsed < length ? "echo" : "end";
-      if (start && elapsed < length) frame = requestAnimationFrame(draw);
+      canvas.dataset.phase = !start ? "loading" : freeze === null ? moment.phase : "held";
+      canvas.dataset.clue = String(moment.beat + 1);
+      if (start && freeze === null && elapsed < length) frame = requestAnimationFrame(draw);
     }
     const redraw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+    seek.current = instant => {
+      if (instant === null) start = 0;
+      freeze = instant; setPausedAt(instant); redraw();
+    };
     echo.onload = backdrop.onload = wrist.onload = redraw;
-    echo.src = "/game/assets/fps/rites-v1/cinder-echo.webp"; backdrop.src = fallback;
+    echo.onerror = () => { failed = true; redraw(); };
+    if (object && scene.object) { object.onload = redraw; object.src = scene.object; }
+    echo.src = scene.sky; backdrop.src = fallback;
     if (source) wrist.src = source.src;
     const resize = new ResizeObserver(redraw); resize.observe(canvas); redraw();
+    reduced.addEventListener("change", redraw);
     return () => {
-      echo.onload = backdrop.onload = wrist.onload = null;
+      reduced.removeEventListener("change", redraw);
+      echo.onload = echo.onerror = backdrop.onload = wrist.onload = null;
+      if (object) object.onload = null;
+      seek.current = () => undefined;
       resize.disconnect(); cancelAnimationFrame(frame);
     };
-  }, [family, fallback, signal.number, weaponId]);
+  }, [family, fallback, signal.number, scene, weaponId]);
+  const replay = () => seek.current(null);
   return <div className={styles.fpsMaskEchoV1}>
-    <canvas ref={ref} data-hunt-fps-memory={signal.id} aria-label="Fragment visuel du biomask, pentes volcaniques de Cinder-12" />
-    <h2 id="hunt-memory-title">Mémoire du biomask · marque {signal.number}</h2>
-    <div><p>Cinder-12 · fragment reconstitué<br />Porteur non identifié</p>
-      <button type="button" data-hunt-fps-memory-return onClick={onReturn}>Reprendre la chasse</button></div>
+    <canvas ref={ref} data-hunt-fps-memory={signal.id} aria-label={scene.title} />
+    <h2 id="hunt-memory-title"><small>Cinder-12 · Mémoire du biomask {signal.number} / 3</small>{scene.title}</h2>
+    <div>
+      <p aria-live="polite" aria-atomic="true">{scene.clues[beat]}</p>
+      <div role="group" aria-label="Isoler un indice du fragment">
+        {observations.map((t, i) => <button key={t} type="button" aria-label={`Arrêt sur l’indice ${i+1}`}
+          aria-pressed={pausedAt === t} data-current={beat === i} onClick={() => seek.current(t)}>0{i+1}</button>)}
+        <button type="button" data-hunt-fps-replay onClick={replay}>Revoir</button>
+        <button type="button" data-hunt-fps-memory-return onClick={onReturn}>Reprendre la chasse</button>
+      </div>
+      <small>Fragment reconstitué · Porteur non identifié</small>
+    </div>
   </div>;
 }

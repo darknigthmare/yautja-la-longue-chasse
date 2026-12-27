@@ -1,0 +1,728 @@
+[
+  {
+    "id": "classic-reference-netgun-v2",
+    "mode": "mobile",
+    "painted": 83402,
+    "changed": 38024,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-netgun-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-burner-v2",
+    "mode": "mobile",
+    "painted": 98094,
+    "changed": 80087,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-burner-repos.webp",
+      "classic-burner-tir.webp",
+      "classic-burner-retour.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-wolf-v2",
+    "mode": "mobile",
+    "painted": 95335,
+    "changed": 39026,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-wolf-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-net-v2",
+    "mode": "mobile",
+    "painted": 95781,
+    "changed": 57817,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-net-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-ahab-v2",
+    "mode": "mobile",
+    "painted": 146736,
+    "changed": 57635,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-ahab-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-scarface-v2",
+    "mode": "mobile",
+    "painted": 134522,
+    "changed": 58144,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-scarface-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-combi-v2",
+    "mode": "mobile",
+    "painted": 25777,
+    "changed": 4778,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-combi-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-disc-v2",
+    "mode": "mobile",
+    "painted": 60103,
+    "changed": 13736,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-disc-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-bolter-v2",
+    "mode": "mobile",
+    "painted": 35514,
+    "changed": 16094,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-bolter-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-sword-v2",
+    "mode": "mobile",
+    "painted": 28519,
+    "changed": 7970,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-sword-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-computer-v1",
+    "mode": "mobile",
+    "painted": 107366,
+    "changed": 12272,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-computer-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-wristblades-v1",
+    "mode": "mobile",
+    "painted": 94774,
+    "changed": 28640,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-wristblades-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-medicomp-v1",
+    "mode": "mobile",
+    "painted": 12733,
+    "changed": 9836,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-medicomp-action.webp"
+    ]
+  },
+  {
+    "id": "avp-reference-netgun-v2",
+    "mode": "fixed",
+    "painted": 72947,
+    "changed": 31819,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-burner-v2",
+    "mode": "fixed",
+    "painted": 98409,
+    "changed": 80764,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "avp-burner-repos.webp",
+      "avp-burner-tir.webp",
+      "avp-burner-retour.webp"
+    ]
+  },
+  {
+    "id": "avp-reference-wolf-v2",
+    "mode": "fixed",
+    "painted": 95137,
+    "changed": 38892,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-net-v2",
+    "mode": "fixed",
+    "painted": 95894,
+    "changed": 57896,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-ahab-v2",
+    "mode": "fixed",
+    "painted": 146087,
+    "changed": 57492,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-scarface-v2",
+    "mode": "fixed",
+    "painted": 110468,
+    "changed": 46405,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "avp-scarface-action.webp"
+    ]
+  },
+  {
+    "id": "avp-reference-combi-v2",
+    "mode": "fixed",
+    "painted": 19273,
+    "changed": 2274,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-disc-v2",
+    "mode": "fixed",
+    "painted": 60216,
+    "changed": 13724,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-bolter-v2",
+    "mode": "fixed",
+    "painted": 35184,
+    "changed": 15139,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "avp-bolter-action.webp"
+    ]
+  },
+  {
+    "id": "avp-reference-sword-v2",
+    "mode": "fixed",
+    "painted": 26269,
+    "changed": 7387,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-computer-v1",
+    "mode": "fixed",
+    "painted": 107369,
+    "changed": 12272,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-wristblades-v1",
+    "mode": "fixed",
+    "painted": 94858,
+    "changed": 28721,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "avp-wristblades-action.webp"
+    ]
+  },
+  {
+    "id": "avp-reference-medicomp-v1",
+    "mode": "fixed",
+    "painted": 14441,
+    "changed": 10802,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "avp-medicomp-action.webp"
+    ]
+  },
+  {
+    "id": "feral-reference-netgun-v2",
+    "mode": "mobile",
+    "painted": 77939,
+    "changed": 32443,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-burner-v2",
+    "mode": "mobile",
+    "painted": 97707,
+    "changed": 80277,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "feral-burner-repos.webp",
+      "feral-burner-tir.webp",
+      "feral-burner-retour.webp"
+    ]
+  },
+  {
+    "id": "feral-reference-wolf-v2",
+    "mode": "mobile",
+    "painted": 95493,
+    "changed": 39159,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-net-v2",
+    "mode": "mobile",
+    "painted": 96080,
+    "changed": 58030,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-ahab-v2",
+    "mode": "mobile",
+    "painted": 145207,
+    "changed": 57349,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-scarface-v2",
+    "mode": "mobile",
+    "painted": 99536,
+    "changed": 36830,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "feral-scarface-action.webp"
+    ]
+  },
+  {
+    "id": "feral-reference-combi-v2",
+    "mode": "mobile",
+    "painted": 10443,
+    "changed": 30,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-disc-v2",
+    "mode": "mobile",
+    "painted": 61862,
+    "changed": 14068,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-bolter-v2",
+    "mode": "mobile",
+    "painted": 32591,
+    "changed": 14813,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "feral-bolter-action.webp"
+    ]
+  },
+  {
+    "id": "feral-reference-sword-v2",
+    "mode": "mobile",
+    "painted": 24555,
+    "changed": 6677,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-computer-v1",
+    "mode": "mobile",
+    "painted": 107259,
+    "changed": 12272,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-wristblades-v1",
+    "mode": "mobile",
+    "painted": 96954,
+    "changed": 28562,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "feral-wristblades-action.webp"
+    ]
+  },
+  {
+    "id": "feral-reference-medicomp-v1",
+    "mode": "mobile",
+    "painted": 14251,
+    "changed": 10643,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "feral-medicomp-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-assassin-v3",
+    "mode": "mobile",
+    "painted": 60655,
+    "changed": 23195,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-assassin-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-city-launcher-v3",
+    "mode": "mobile",
+    "painted": 123692,
+    "changed": 57952,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-city-launcher-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-alpha-v3",
+    "mode": "mobile",
+    "painted": 26614,
+    "changed": 11911,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-alpha-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-shield-folded-v3",
+    "mode": "mobile",
+    "painted": 52729,
+    "changed": 14934,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-shield-folded-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-shield-v3",
+    "mode": "mobile",
+    "painted": 255050,
+    "changed": 77912,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-shield-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-jungle-v3",
+    "mode": "mobile",
+    "painted": 59697,
+    "changed": 16062,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-jungle-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-jungle-open-v3",
+    "mode": "mobile",
+    "painted": 93458,
+    "changed": 21367,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-jungle-open-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-rest-v3",
+    "mode": "mobile",
+    "painted": 93911,
+    "changed": 26393,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-rest-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-spear-v3",
+    "mode": "mobile",
+    "painted": 26727,
+    "changed": 6380,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-spear-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-city-net-v3",
+    "mode": "mobile",
+    "painted": 101753,
+    "changed": 45805,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-city-net-action.webp"
+    ]
+  },
+  {
+    "id": "classic-reference-wolf-star-v3",
+    "mode": "mobile",
+    "painted": 92601,
+    "changed": 41840,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "classic-wolf-star-action.webp"
+    ]
+  },
+  {
+    "id": "avp-reference-assassin-v3",
+    "mode": "fixed",
+    "painted": 33165,
+    "changed": 15768,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-city-launcher-v3",
+    "mode": "fixed",
+    "painted": 124904,
+    "changed": 58531,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "avp-city-launcher-action.webp"
+    ]
+  },
+  {
+    "id": "avp-reference-alpha-v3",
+    "mode": "fixed",
+    "painted": 28557,
+    "changed": 12495,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-shield-folded-v3",
+    "mode": "fixed",
+    "painted": 52718,
+    "changed": 14934,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-shield-v3",
+    "mode": "fixed",
+    "painted": 256148,
+    "changed": 78105,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-jungle-v3",
+    "mode": "fixed",
+    "painted": 59560,
+    "changed": 16062,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-jungle-open-v3",
+    "mode": "fixed",
+    "painted": 93469,
+    "changed": 21426,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-rest-v3",
+    "mode": "fixed",
+    "painted": 93593,
+    "changed": 26393,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-spear-v3",
+    "mode": "fixed",
+    "painted": 26193,
+    "changed": 6337,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-city-net-v3",
+    "mode": "fixed",
+    "painted": 101689,
+    "changed": 45691,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "avp-reference-wolf-star-v3",
+    "mode": "fixed",
+    "painted": 98037,
+    "changed": 43751,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-assassin-v3",
+    "mode": "mobile",
+    "painted": 54868,
+    "changed": 21453,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-city-launcher-v3",
+    "mode": "mobile",
+    "painted": 108088,
+    "changed": 51840,
+    "spill": 0,
+    "unstable": 0,
+    "captures": [
+      "feral-city-launcher-action.webp"
+    ]
+  },
+  {
+    "id": "feral-reference-alpha-v3",
+    "mode": "mobile",
+    "painted": 27662,
+    "changed": 12062,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-shield-folded-v3",
+    "mode": "mobile",
+    "painted": 52733,
+    "changed": 14934,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-shield-v3",
+    "mode": "mobile",
+    "painted": 256526,
+    "changed": 78158,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-jungle-v3",
+    "mode": "mobile",
+    "painted": 59751,
+    "changed": 16062,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-jungle-open-v3",
+    "mode": "mobile",
+    "painted": 93415,
+    "changed": 21614,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-rest-v3",
+    "mode": "mobile",
+    "painted": 93291,
+    "changed": 26393,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-spear-v3",
+    "mode": "mobile",
+    "painted": 27143,
+    "changed": 6488,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-city-net-v3",
+    "mode": "mobile",
+    "painted": 102602,
+    "changed": 46077,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  },
+  {
+    "id": "feral-reference-wolf-star-v3",
+    "mode": "mobile",
+    "painted": 94511,
+    "changed": 42226,
+    "spill": 0,
+    "unstable": 0,
+    "captures": []
+  }
+]
