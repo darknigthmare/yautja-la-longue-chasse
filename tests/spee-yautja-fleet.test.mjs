@@ -10,7 +10,7 @@ const {outputFiles} = await build({
     export {duelTuning} from './starDuel'; export {Box3, Vector3, Raycaster, DoubleSide} from 'three';
   `}, bundle: true, format: 'iife', globalName: 'fleet', platform: 'node', write: false,
 });
-const {fleetIds, fleetShip, fleetScale, contactShip, contactModel, PODS, STAR_SYSTEMS, duelTuning, Box3, Vector3, Raycaster, DoubleSide} = runInThisContext(outputFiles[0].text + '\nfleet');
+const {fleetIds, fleetShip, fleetScale, contactShip, contactModel, tugShip, PODS, STAR_SYSTEMS, duelTuning, Box3, Vector3, Raycaster, DoubleSide} = runInThisContext(outputFiles[0].text + '\nfleet');
 const box = root => { root.updateMatrixWorld(true); return new Box3().setFromObject(root, true); };
 const size = root => box(root).getSize(new Vector3());
 const skin = root => { const all = root.getObjectsByProperty('isMesh', true); for (const m of all) m.material.side = DoubleSide; return all; };
@@ -69,4 +69,12 @@ test('every registered echo is a film ship at its own scale; only the quay tug i
   assert.equal(mother.pods.length, PODS); assert.equal(scout.pods, undefined);
   assert.ok(size(mother.root).z > 300 && size(mother.root).z < 380 && fleetScale('conque') === 1);
   for (const {root, lamp} of [mother, scout, make('tug')]) assert.ok(root.children.includes(lamp) && lamp.position.y > 0);
+});
+
+test('the quay tug has a real hull of its own, no larger than its echo', () => {
+  const root = tugShip(), {x, z} = size(root), b = box(root);
+  let triangles = 0;
+  for (const m of root.getObjectsByProperty('isMesh', true)) { assert.ok(m.geometry.attributes.position.array.every(Number.isFinite)); triangles += (m.geometry.index ?? m.geometry.attributes.position).count / 3; }
+  assert.ok(triangles > 12000 && triangles < 33000, String(triangles));
+  assert.ok(Math.abs(b.max.x + b.min.x) < .2 && Math.hypot(x, z) / 2 < 19);
 });
