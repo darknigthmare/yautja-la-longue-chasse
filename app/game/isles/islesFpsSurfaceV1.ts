@@ -406,8 +406,8 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
   let sky: ReturnType<typeof makeBackground> | undefined, vault: typeof sky;
   /** Eye-level finish and sky when `enabled`; otherwise the overview finish of built volumes when `overview`.
    * `day`: colour of the far air at this hour. `room`: the hunter looks from inside a place of this kind; its ceiling, walls and floor take their own finish. */
-  function enable(enabled: boolean, nightFactor: number, overview = false, room?: IslesUndergroundKindV1, day?: Color) {
-    uniforms.uIslesOverview.value = overview && !enabled ? 1 : 0;
+  function enable(enabled: boolean, nightFactor: number, overview = false, room?: IslesUndergroundKindV1, day?: Color, relief = false) {
+    uniforms.uIslesOverview.value = overview && !enabled ? relief ? 2 : 1 : 0; // 2: plainer ground, for a slow machine (islesReliefV1)
     if ((enabled || room) && !sky) {
       const noise = grain(); uniforms.uIslesPlate.value = noise;
       sky = resources.tree(makeBackground(noise, skyColor, horizon, night, air));
@@ -512,8 +512,8 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
       shader.fragmentShader = SURFACE
         + (terrain ? ISLES_ANTI_TILING_GLSL_V1 + ISLES_SHORE_GLSL_V1 + TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
-          "#include <color_fragment>\n" + (terrain ? "islesViewDistance = uIslesOverview > 0.5 ? 9. : length(vViewPosition);\nislesATPrepare(vIslesSurfaceUV);\n" + ISLES_FACADE_SIGHT_V1 : "") + "if (uIslesSurface > 0.5" + (terrain ? "" : " || uIslesOverview > 0.5") + ") diffuseColor.rgb = " + sample + ";"
-          + (terrain ? "\nelse if (uIslesOverview > 0.5) { if (floor(vIslesFinish.x + 0.5) == 4. && (vIslesUpright < 0.5 || vIslesFabric < 0.5)) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV); else diffuseColor.rgb = min(vec3(1.), " + sample + " * 1.55); }" // The eye-level dress is made for a grazing light.
+          "#include <color_fragment>\n" + (terrain ? "islesViewDistance = uIslesOverview > 0.5 ? 9. : length(vViewPosition);\nif (uIslesOverview < 1.5) islesATPrepare(vIslesSurfaceUV);\n" + ISLES_FACADE_SIGHT_V1 : "") + "if (uIslesSurface > 0.5" + (terrain ? "" : " || uIslesOverview > 0.5") + ") diffuseColor.rgb = " + sample + ";"
+          + (terrain ? "\nelse if (uIslesOverview > 0.5) { if (uIslesOverview > 1.5 || floor(vIslesFinish.x + 0.5) == 4. && (vIslesUpright < 0.5 || vIslesFabric < 0.5)) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV) * (uIslesOverview > 1.5 ? 0.46 : 1.); else diffuseColor.rgb = min(vec3(1.), " + sample + " * 1.55); }" // The eye-level dress is made for a grazing light.
             + "\nelse if (uIslesRoom > 0.5) diffuseColor.rgb = islesRoomFace(diffuseColor.rgb, islesRoomParallax(vIslesSurfaceUV, vIslesWorld, abs((vec4(vNormal, 0.) * viewMatrix).x)), vIslesWorld, vIslesGlow);" + ISLES_BED_COLOR_V1 + WET_COLOR + LAY_COLOR + ISLES_LAVA_COLOR_V1 : ""));
       if (terrain) shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", WET_SHEEN + ISLES_LAVA_LIGHT_V1 + "#include <opaque_fragment>");
       // A tall backing wall above the plane shows the same ceiling as the background. Low ledges, stairs and roofs keep their tops.

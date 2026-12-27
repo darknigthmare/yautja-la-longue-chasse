@@ -73,3 +73,8 @@ Demande : remplacer les modèles assemblés avec des cubes par de vraies formes,
 - Épaves et façades des événements : encore en volumes simples.
 
 Sources et reconstruction : `art-source/modeles-blender/README.md`.
+
+## Allègement automatique de la vue de dessus (27/12)
+
+Le nouveau rendu de la vue de dessus allongeait chaque image d'environ 15 % sur une machine sans carte graphique (sol ≈ 10 %, mobilier fin ≈ 5 %), et bien plus à deux clients : c'est la cause des échecs répétés de la recette V277.
+Après douze images de suite au-dessus de 125 ms, le jeu passe à l'ancien sol, à la même luminosité, et au mobilier simplifié (`islesReliefV1.ts`). La qualité « haute » le refuse. Captures : `production/qa/evidence/isles-relief-20261227/`.

@@ -166,7 +166,7 @@ test("eye-level surfaces preserve colliders, shadows, thermal bands and the over
       "vIslesSurfaceUV, floor(vIslesFinish.x + 0.5), vIslesUpright);"
     ));
     assert.ok(fragmentShader.includes(
-      "else if (uIslesOverview > 0.5) { if (floor(vIslesFinish.x + 0.5) == 4. && (vIslesUpright < 0.5 || vIslesFabric < 0.5)) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);"
+      "else if (uIslesOverview > 0.5) { if (uIslesOverview > 1.5 || floor(vIslesFinish.x + 0.5) == 4. && (vIslesUpright < 0.5 || vIslesFabric < 0.5)) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV)"
     ), "from above, roofs keep their own drawing and the rest wears the eye-level materials");
     const instances = renderer.scene.children.filter(node => node.isInstancedMesh);
     const cacheKeys = instances.map(node => node.material.customProgramCacheKey());

@@ -21,6 +21,7 @@ import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {islesBlendPoseV1, ISLES_NEUTRAL_POSE_V1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./islesActorPoseV1";
 import {applyIslesBodyPoseV1, forgetIslesLimbsV1} from "./islesPoseRigV1";
+import {islesReliefV1, type IslesReliefV1} from "./islesReliefV1";
 import {outcastLookV1, poseYautjaV1, yautjaDetailV1, yautjaLookV1, yautjaRigV1, yautjaUrlV1, type YautjaRigV1} from "./islesYautjaBodyV1";
 import {animalCoatV1, animalDetailV1, animalHasBodyV1, animalRigV1, animalUrlV1, poseAnimalV1, type AnimalRigV1} from "./islesAnimalBodyV1";
 import {HUMAN_WEAPONS_URL_V1, armHumanV1, humanBodyForV1, humanDetailV1, humanMotionV1, humanRigV1, humanUrlV1, humanWeaponForV1, poseHumanV1, tintHumanV1, type HumanMotionV1, type HumanRigV1} from "./islesHumanBodyV1";
@@ -1547,16 +1548,17 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     }
   }
   /** Full detail around an eye at ground level, less further away. */
-  function detailFurniture(eyeLevel: boolean, x: number, z: number, quality: "low" | "medium" | "high") {
+  function detailFurniture(eyeLevel: boolean, x: number, z: number, quality: "low" | "medium" | "high", relief: boolean) {
     const size = ISLES_ZONE_TILES_V1 * t;
     for (const [key, zone] of loaded) {
       const [zx, zz] = key.split(":").map(Number), away = Math.hypot(Math.max(zx * size - x, 0, x - (zx + 1) * size), Math.max(zz * size - z, 0, z - (zz + 1) * size));
-      const level = decorLevelV1(zone.lod === 1, eyeLevel, away, quality);
+      const level = decorLevelV1(zone.lod === 1 || relief, eyeLevel, away, quality);
       if (level === zone.furnitureLevel) continue;
       zone.furnitureLevel = level;
       for (const {prop, mesh} of zone.furniture) if (mesh) mesh.geometry = decorSheets.get(decorSheetOfV1(prop)!)!.shapes.get(prop)!.levels[level] ?? mesh.geometry;
     }
   }
+  const slowness: IslesReliefV1 = {last: 0, slow: 0, on: false};
   /** Story ISLES-RENDU-B: leaves, blades and worn stones of the zones around the eye. They take the matrices of the volumes they
    * stand for, which are only hidden: the view from above never draws, builds or pays for them. */
   const natureGeometries = new Map<string, BufferGeometry>();
@@ -2561,12 +2563,13 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const plainSight = vision === "normal" && !state.underground;
     // Below or inside, the subjective view has a ceiling of its own; the view from above keeps its cut plane.
     const room = firstPerson && vision === "normal" ? state.underground?.kind : undefined;
-    const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight, room, airClear === null ? undefined : dayHorizon);
+    const relief = !firstPerson && islesReliefV1(slowness, performance.now(), state.quality);
+    const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight, room, airClear === null ? undefined : dayHorizon, relief);
     applyUnderground(state, horizon, airClear ?? 1);
     applyUnderwater(state, firstPerson ? 0 : camera.distance, billboardYaw);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
-    detailFurniture(!!firstPerson, activeView.position.x, activeView.position.z, state.quality ?? "medium");
+    detailFurniture(!!firstPerson, activeView.position.x, activeView.position.z, state.quality ?? "medium", relief);
     applyNature(!state.underground, firstPerson ? activeView.position : state.target, air.wind, state.seconds, !!state.daylight?.still, state.quality ?? "medium", firstPerson ? 0 : half * Math.max(aspect, 1 / sp) + 6);
     applyWater(state, !!firstPerson && plainSight);
 
