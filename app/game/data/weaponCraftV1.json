@@ -1,0 +1,61 @@
+{
+  "rungs": [
+    {"level": 1, "honor": 60, "units": 2},
+    {"level": 2, "honor": 140, "units": 4}
+  ],
+  "materials": {
+    "metal": {"name": "Métal", "source": "gardiens anciens, automates, exosquelettes, lots des clans forgerons"},
+    "chitin": {"name": "Chitine et acide figé", "source": "ruches, scarabées cuirassés"},
+    "bone": {"name": "Os et cuir", "source": "faune des mondes de chasse"},
+    "component": {"name": "Composants", "source": "synthétiques et drones"}
+  },
+  "groups": {
+    "melee": ["wristblades", "combistick", "polearm", "sword", "heavy-melee", "hook", "whip"],
+    "energy": ["plasma-caster", "energy-rifle", "wrist-cannon"],
+    "projectile": ["smart-disc", "yautja-bow", "rifle", "spear-gun", "shuriken"]
+  },
+  "tree": {
+    "melee": {
+      "power": [
+        {"name": "Tranchant repris", "text": "Le fil est repris à la forge : chaque coup entame davantage.", "needs": ["metal"], "effect": {"damage": 1.08, "heavyDamage": 1.1}},
+        {"name": "Fil d'acide figé", "text": "Le coup traverse et atteint une proie de plus.", "needs": ["chitin", "metal"], "effect": {"damage": 1.06, "heavyDamage": 1.08, "hits": 1}}
+      ],
+      "stealth": [
+        {"name": "Prise de cuir", "text": "La poignée gainée étouffe le choc.", "needs": ["bone"], "effect": {"noise": 0.78}},
+        {"name": "Glissières garnies", "text": "Le mécanisme sort sans claquer.", "needs": ["bone", "chitin"], "effect": {"noise": 0.65}}
+      ],
+      "utility": [
+        {"name": "Équilibre d'os", "text": "Le poids revient dans la main : le geste fatigue moins.", "needs": ["bone"], "effect": {"staminaCost": 0.86}},
+        {"name": "Contrepoids", "text": "L'arme revient en garde plus vite.", "needs": ["bone", "metal"], "effect": {"cooldownSeconds": 0.86, "staminaCost": 0.92}}
+      ]
+    },
+    "energy": {
+      "power": [
+        {"name": "Canon renforcé", "text": "Le tube supporte une décharge plus dense.", "needs": ["metal"], "effect": {"damage": 1.08, "heavyDamage": 1.12}},
+        {"name": "Canon ouvert", "text": "Le souffle s'élargit, et le tir s'entend de plus loin.", "needs": ["metal", "component"], "effect": {"heavyDamage": 1.08, "splash": 1.35, "noise": 1.12}}
+      ],
+      "stealth": [
+        {"name": "Lentille resserrée", "text": "Le trait se concentre : moins de bruit, moins de souffle.", "needs": ["component"], "effect": {"noise": 0.8, "splash": 0.9}},
+        {"name": "Lentille froide", "text": "Le tir porte plus loin et trahit moins le chasseur.", "needs": ["component", "chitin"], "effect": {"noise": 0.72, "rangePx": 1.12}}
+      ],
+      "utility": [
+        {"name": "Cellule d'énergie", "text": "La réserve se vide moins vite.", "needs": ["component"], "effect": {"energyCost": 0.86}},
+        {"name": "Cellule double", "text": "La charge revient plus vite entre deux tirs.", "needs": ["component", "metal"], "effect": {"energyCost": 0.9, "cooldownSeconds": 0.86}}
+      ]
+    },
+    "projectile": {
+      "power": [
+        {"name": "Pointe alourdie", "text": "Le projectile mord plus profond.", "needs": ["metal"], "effect": {"damage": 1.08, "heavyDamage": 1.1}},
+        {"name": "Pointe d'acide figé", "text": "Le projectile atteint une proie de plus.", "needs": ["chitin", "metal"], "effect": {"damage": 1.05, "hits": 1}}
+      ],
+      "stealth": [
+        {"name": "Empennage de cuir", "text": "Le départ claque moins.", "needs": ["bone"], "effect": {"noise": 0.78}},
+        {"name": "Ressort garni", "text": "Le tir devient un souffle.", "needs": ["bone", "chitin"], "effect": {"noise": 0.65}}
+      ],
+      "utility": [
+        {"name": "Tension reprise", "text": "Le projectile part plus vite et plus loin.", "needs": ["bone"], "effect": {"projectileSpeedPx": 1.1, "rangePx": 1.08}},
+        {"name": "Rappel rapide", "text": "La main retrouve l'arme plus tôt.", "needs": ["bone", "component"], "effect": {"cooldownSeconds": 0.85}}
+      ]
+    }
+  }
+}
