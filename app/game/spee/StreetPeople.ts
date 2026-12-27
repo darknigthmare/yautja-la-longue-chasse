@@ -5,7 +5,7 @@ import bodies from '../data/humanBodiesV1.json' with {type:'json'};
 import looks from '../data/islesLivingLookV1.json' with {type:'json'};
 import {humanDetailV1,humanRigV1,humanUrlV1,poseHumanV1,tintHumanV1,humanMotionV1,type HumanMotionV1,type HumanRigV1} from '../isles/islesHumanBodyV1.ts';
 import {islesPersonLookV1,type IslesLivingLookRulesV1} from '../isles/islesLivingLookV1.ts';
-import {side,type CitySurvey,type RoadPiece} from './planetObstacles.ts';
+import {side,tracks,type CitySurvey,type RoadPiece} from './planetObstacles.ts';
 import {solid,streetPieces} from './streetLayout.ts';
 import type {GroundPoint} from './osm.ts';
 import type {Chart} from './planetGrid.ts';
@@ -24,7 +24,7 @@ const random=(i:number)=>((Math.imul(i^0x51f3,2654435761)>>>0)/4294967296);
 export function footways(roads:Iterable<RoadPiece>){
   const ends=new Map<string,RoadPiece[]>(),all=new Set<RoadPiece>();
   for(const r of roads){
-    if(all.has(r)||r.deck||noWalk.has(r.kind)||r.length<.25)continue;all.add(r);
+    if(all.has(r)||r.deck||noWalk.has(r.kind)||tracks.has(r.kind)||r.length<.25)continue;all.add(r);
     for(const p of [r.a,r.b]){const k=node(p),l=ends.get(k);if(l)l.push(r);else ends.set(k,[r]);}
   }
   return {ends,all:[...all]};

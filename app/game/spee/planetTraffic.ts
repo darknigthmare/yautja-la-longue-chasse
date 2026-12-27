@@ -6,6 +6,7 @@ import {deckHeight,type CityCell,type CitySurvey,type RoadPiece} from './planetO
 import type {PlanetFrame} from './planetFrame.ts';
 import type {GroundPoint} from './osm.ts';
 import type {Chart} from './planetGrid.ts';
+import {StreetTrains} from './StreetTrains.ts';
 import {StreetPeople} from './StreetPeople.ts';
 import {darkness} from './StreetFurniture.ts';
 import {vehicleOf,vehicleHalf,StreetFleet,type Vehicle} from './StreetFleet.ts';
@@ -126,6 +127,7 @@ export class StreetTraffic{
   /** The modelled vehicles and people; until their files are there, the plain ones are drawn. */
   readonly fleet=new StreetFleet();
   readonly people=new StreetPeople();
+  readonly trains=new StreetTrains();
   private district?:CitySurvey;
   private cells:CityCell[]=[];
   private graph:Graph=streets([],false);
@@ -133,10 +135,10 @@ export class StreetTraffic{
   private last=-1;
   private seed=0;
   private cursor=0;
-  readonly stats={cars:0,stopped:0,turns:0,lanes:0,signals:0,yielding:0,street:this.crossings.stats,people:this.people.stats};
+  readonly stats={cars:0,stopped:0,turns:0,lanes:0,signals:0,yielding:0,street:this.crossings.stats,people:this.people.stats,trains:this.trains.stats};
   clear(){
     if(!this.district)return;
-    this.mesh?.removeFromParent();this.fleet.hide();this.people.clear();
+    this.mesh?.removeFromParent();this.fleet.hide();this.people.clear();this.trains.clear();
     this.crossings.clear();this.signs=undefined;
     this.stats.yielding=this.stats.signals=0;
     this.graph=streets([],false);this.cars=[];this.cells=[];this.district=undefined;
@@ -162,6 +164,7 @@ export class StreetTraffic{
     const distance=(p:GroundPoint)=>Math.hypot(p.x-eye.x,p.z-eye.z);
     this.crossings.sculpted=this.people.ready;
     this.signs=this.crossings.update(this.graph.marks,f,chart,parent,eye);
+    this.trains.update(f,data,chart,parent);
     this.people.update(f,data,chart,parent,this.crossings.passers,dt,darkness(f));
     const drivers=this.cars,positions=drivers.map(centre);
     // Keep neighbours on all sides of the player. A paused or repeated
@@ -206,6 +209,7 @@ export class StreetTraffic{
       if(f.onFoot&&Math.abs(f.altitude-level)<2.5)check(eye,1.65);
       if(ship)check(ship,10);
       if(!lane.piece.deck)for(const q of this.people.walkers)if(Math.abs(q.x-p.x)<14&&Math.abs(q.z-p.z)<14)check(q,1.35);
+      if(!lane.piece.deck)for(const q of this.trains.body)if(Math.abs(q.x-p.x)<30&&Math.abs(q.z-p.z)<30)check(q,2.7);
       // Look through short road segments before entering the stopping
       // distance. Signals and crossing movements share the same clock.
       let remaining=end;
@@ -280,7 +284,7 @@ export class StreetTraffic{
     return mesh;
   }
   dispose(){
-    this.clear();this.crossings.dispose();this.fleet.dispose();this.people.dispose();
+    this.clear();this.crossings.dispose();this.fleet.dispose();this.people.dispose();this.trains.dispose();
     if(this.mesh){this.mesh.geometry.dispose();this.mesh.material.dispose();this.mesh.dispose();this.mesh=undefined;}
   }
 }

@@ -37,7 +37,9 @@ export function deckHeight(deck:BridgeDeck,distance:number){
   return start+(end-start)*distance/length+.075+Math.min(rise,.28*distance,.28*(length-distance));
 }
 export type Volume={kind:'bridge'|'roof'|'inside'|'steps';base:number;top:number;inside:boolean;grade:number;peak?:number};
-const paths=new Set(['footway','pedestrian','steps','path','track','cycleway']);
+/** Kinds of way that carry rails: no wheel, no walker, no lamp. */
+export const tracks=new Set(['rail','siding','metro','tram']);
+const paths=new Set([...tracks,'footway','pedestrian','steps','path','track','cycleway']);
 export type CityCell=Bounds & {buildings:Feature[];roads:RoadPiece[]};
 const districts=OSM_SITES.map(site=>osmRegion(site)!);
 // The larger single survey contains the three coastal districts. Merging

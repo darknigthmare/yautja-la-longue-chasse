@@ -1,4 +1,4 @@
-import {cityIndexes,side,type CitySurvey} from './planetObstacles.ts';
+import {cityIndexes,side,tracks,type CitySurvey} from './planetObstacles.ts';
 import {fittings,type Fitting} from './osmStyles.ts';
 import {tangent} from './planetGrid.ts';
 import {townAt} from './streamedRegions.ts';
@@ -24,8 +24,8 @@ export function streetPieces(data:CitySurvey,i:number,j:number):Placed[]{
   /** The nearest way: how far its middle is, its half width, and the direction from the piece to it. */
   const street=(x:number,z:number,most:number,wheels=false)=>{
     let best:{gap:number;far:number;half:number;nx:number;nz:number;dx:number;dz:number}|undefined;
-    for(const {a,b,length,radius,width,deck} of roads){
-      if(deck||wheels&&width<4.5)continue;
+    for(const {a,b,length,radius,width,deck,kind} of roads){
+      if(deck||tracks.has(kind)||wheels&&width<4.5)continue;
       const dx=(b.x-a.x)/length,dz=(b.z-a.z)/length,t=Math.max(0,Math.min(length,(x-a.x)*dx+(z-a.z)*dz));
       const ox=a.x+dx*t-x,oz=a.z+dz*t-z,far=Math.hypot(ox,oz),gap=far-radius;
       if(gap<(best?.gap??most))best={gap,far,half:radius,dx,dz,nx:far>.05?ox/far:-dz,nz:far>.05?oz/far:dx};

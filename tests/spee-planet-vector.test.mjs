@@ -82,7 +82,7 @@ test('MVT polygons preserve courtyards, clip an overlap, bound heights and disca
     ...layer('building',[building,{...building,tags:[0,1],parts:[across]},{...building,tags:[],parts:[square]}],
       ['render_height'],[45,1200]),
     ...layer('transportation',[line,{...line,tags:[0,0,1,1]},{...line,tags:[0,2]}],
-      ['class','brunnel'],['primary','tunnel','rail']),
+      ['class','brunnel'],['primary','tunnel','ferry']),
     ...layer('road',[line,{...line,tags:[0,0,1,1]}],['class','structure'],['service','tunnel']),
     ...layer('water',[building,{...building,tags:[0,1]},{...building,tags:[1,2]}],['class','intermittent'],['river','swimming_pool',1]),
   ]);
@@ -306,4 +306,11 @@ test('traffic and public entrances match a shared MVT vertex regardless of layer
   assert.deepEqual(publicTile.roads[1].crossings,[[0,'lights']]);
   assert.equal(tile('private').buildings[0].closed,true);
   assert.equal(tile('private').buildings[0].publicDoor,undefined);
+});
+
+test('surface tracks are read as rail, siding, tram or open underground; tunnels stay below',()=>{
+  const line=(tags)=>({type:2,parts:[[[100,100],[3000,1200]]],tags});
+  const bytes=layer('transportation',[line([0,0]),line([0,0,1,2]),line([0,1,2,3]),line([0,1,2,4]),line([0,0,3,5])],
+    ['class','service','subclass','brunnel'],['rail','transit','yard','tram','subway','tunnel']);
+  assert.deepEqual(readVectorTile(cell,Uint8Array.from(bytes)).roads.map(r=>r.kind),['rail','siding','tram','metro']);
 });

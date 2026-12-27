@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {facadeSteps,geometrySteps} from './cityArchitecture.ts';
-import {cityIndexes,deckHeight,approachRun,slabThickness,pierSpacing,pierRadius,parapetHeight,parapetWidth,type CityCell,type CitySurvey} from './planetObstacles.ts';
+import {cityIndexes,deckHeight,approachRun,slabThickness,pierSpacing,pierRadius,parapetHeight,parapetWidth,tracks,type CityCell,type CitySurvey} from './planetObstacles.ts';
 import type {Visibility} from './Visibility.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
@@ -43,6 +43,20 @@ function asphalt() {
           float joint=step(.93,fract(street.y*1.35));
           vec3 sidewalk=vec3(.34,.32,.28)*(.94+grit*.12-.17*joint*nearRoad);
           diffuseColor.rgb=mix(diffuseColor.rgb,sidewalk,curb);
+        } else if(street.z<-250.) {
+          // The running face is bright, the web is rust.
+          diffuseColor.rgb*=.9+.2*grit;
+        } else if(street.z<-50.) {
+          float bed=step(street.z,-150.),near=1.-smoothstep(.08,.3,px);
+          float grain=fract(sin(dot(floor(street.xy*22.),vec2(12.9898,78.233)))*43758.5453);
+          vec3 stones=diffuseColor.rgb*(1.+(.55*grain-.3)*near*(1.-bed));
+          float sleeper=(1.-smoothstep(1.28,1.28+px,edge))*step(fract(street.y/.6),.43);
+          stones=mix(stones,vec3(.21,.195,.175)*(.9+.2*grain),mix(.35*step(edge,1.28),sleeper,near)*(1.-bed));
+          float rail=1.-smoothstep(.036,.036+px,abs(edge-.754));
+          // In the street a groove runs along each rail.
+          float groove=1.-smoothstep(.024,.024+px,abs(edge-.685));
+          stones=mix(stones,vec3(.05),groove*bed*near);
+          diffuseColor.rgb=mix(stones,vec3(.45,.44,.42),rail*mix(.35,1.,near));
         } else {
           vec2 seam=abs(fract(street.xy*1.6)-.5);
           diffuseColor.rgb*=1.-.19*smoothstep(.43,.5,max(seam.x,seam.y))*nearRoad;
@@ -50,6 +64,29 @@ function asphalt() {
       `);
   };
   return mat;
+}
+
+/** The two rails of a track, 1.435 m apart, standing 15 cm over the stones. */
+function* rails(cell:CityCell,chart:Chart,survey:CitySurvey,positions:number[],colors:number[],spans:number[],uv:number[],indices:number[]){
+  let batch=0;
+  const profile=[[-.036,0,.24],[-.036,.15,.3],[-.036,.15,1.25],[.036,.15,1.25],[.036,.15,.3],[.036,0,.24]] as const;
+  for(const {a,b,length,offset,left,right,deck,kind} of cell.roads){
+    if(!tracks.has(kind)||kind==='tram')continue;
+    if(deck)survey.refreshDeck(deck);
+    const along=Math.ceil(length/4);
+    if(spans.length+(along+1)*12>60000)return;
+    for(const hand of [-1,1])for(let i=0;i<=along;i++){
+      if((batch+=6)>=160){yield;batch=0;}
+      const t=i/along,s=length*t,nx=left.x+(right.x-left.x)*t,nz=left.z+(right.z-left.z)*t;
+      const x=a.x+(b.x-a.x)*t+nx*.754*hand,z=a.z+(b.z-a.z)*t+nz*.754*hand;
+      const flat=deck?.length?undefined:chart.project(x,z),foot=flat?undefined:chart.foot(x,z);
+      const y=flat?flat.y+.055:deckHeight(deck!,offset+s)+foot!.y,n=spans.length;
+      for(const [d,h,tint] of profile){
+        positions.push((flat?.x??x)+nx*d,y+h,(flat?.z??z)+nz*d);colors.push(.36*tint,.33*tint,.3*tint);spans.push(-300);uv.push(d,offset+s);
+      }
+      if(i)for(const k of [0,2,4])indices.push(n-6+k,n-5+k,n+k,n-5+k,n+1+k,n+k);
+    }
+  }
 }
 
 // Use a strip draped over the flight DEM. Each road keeps its own width
@@ -61,9 +98,9 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
   const color=new T.Color(),step=lod===2?3:9;
   for(const piece of cell.roads){
     const {a,b,length,offset,width,kind,radius,left,right,deck}=piece;
-    const path=radius===width*.5;
+    const path=radius===width*.5,bed=tracks.has(kind)?kind==='tram'?-200:-100:0;
     // Away from houses, a path is trodden earth.
-    color.setHex(kind==='cycleway'?0x806253:kind==='track'||path&&!cell.buildings.length?0x7f7258:path?0xb7af97:width<5?0x636365:0x505054);
+    color.setHex(bed===-200?0x55555a:bed?0x6d6459:kind==='cycleway'?0x806253:kind==='track'||path&&!cell.buildings.length?0x7f7258:path?0xb7af97:width<5?0x636365:0x505054);
     if(deck&&deck.length){
       survey.refreshDeck(deck);
       // A closed strip gives the deck an underside visible from below.
@@ -88,7 +125,7 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
           const u=x+nx*d,v=z+nz*d,p=chart.foot(u,v),scale=1+(y-sink)/p.length;
           positions.push(u*scale,y+p.y-sink,v*scale);
           colors.push(color.r*tint,color.g*tint,color.b*tint);
-          spans.push(path?-radius:width*.5);
+          spans.push(bed&&!sink?bed:path?-radius:width*.5);
           submerged.push(false);uv.push(d,offset+s);
         };
         const i=spans.length;
@@ -144,9 +181,9 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
         const d=radius*(2*j/cross-1);
         const p=chart.project(x+nx*d,z+nz*d);
         const q=spans.length;
-        positions.push(p.x,p.y+(lod===2?.055:.14)+(path?0:.012),p.z);
+        positions.push(p.x,p.y+(lod===2?.055:.14)+(bed===-200?.024:path?0:.012),p.z);
         colors.push(color.r,color.g,color.b);
-        spans.push(path?-radius:width*.5);
+        spans.push(bed||(path?-radius:width*.5));
         submerged.push(p.wet&&(p.harbour??0)>.5);
         uv.push(d,offset+s);
         if(i&&j&&!submerged[q-cross-1]&&!submerged[q-1]){
@@ -157,6 +194,7 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
       }
     }
   }
+  if(lod===2)yield* rails(cell,chart,survey,positions,colors,spans,uv,indices);
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));

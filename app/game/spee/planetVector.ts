@@ -128,7 +128,12 @@ function segment(a:Point,b:Point):[Point,Point]|null{
   return hi>lo?[at(lo),at(hi)]:null;
 }
 const widths=new Map(Object.entries({motorway:14,trunk:12,primary:10,secondary:8,tertiary:7,minor:5,
-  street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2,steps:2}));
+  street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2,steps:2,rail:3.4,siding:3.4,metro:3.4,tram:2.7}));
+/** Tracks: a siding keeps its trains at rest, a tram runs in the street. */
+const trackOf=(kind:string,get:(key:string)=>unknown)=>{
+  if(kind==='rail')return get('service')?'siding':'rail';
+  return get('subclass')==='tram'?'tram':'metro';
+};
 function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
   const z=p.z??14;
   if(!level(z))throw invalid();
@@ -320,7 +325,13 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
           }
         }
       } else {
-        const kind=String(props.get('class')??'minor'),width=widths.get(kind);
+        let kind=String(props.get('class')??'minor');
+        if(kind==='rail'||kind==='transit'){
+          // What runs below the street, or within a station, is not to be seen.
+          if(props.get('indoor')===1||Number(props.get('layer')??0)<0)continue;
+          kind=trackOf(kind,k=>props.get(k));
+        }
+        const width=widths.get(kind);
         if(!width||props.get('brunnel')==='tunnel'||props.get('structure')==='tunnel')continue;
         const bridge=props.get('brunnel')==='bridge'||props.get('structure')==='bridge'||props.get('bridge')==='yes';
         for(const line of paths(geom,extent)){
