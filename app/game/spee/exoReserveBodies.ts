@@ -95,7 +95,7 @@ function idolHead(m: Morph, r: number, y0: number, f: number, grey: (t: number, 
   m.tube([[0, y0 + f * .78, -r * .78], [0, y0 + f * 1.06, -r * .3], [0, y0 + f * 1.05, r * .4], [0, y0 + f * .7, r * .98]], [[0, r * .08, r * .12], [.4, r * .13, r * .26], [1, r * .06, r * .1]], {sides: 9, steps: 20, up: [0, 1, 0], paint: grey, coat: COAT.stone, shape: t => 1 + .12 * Math.sin(t * 46)});
 }
 /** The skull of a great beast, its brow at `at`, snout towards -z: orbits, nose, teeth, jaw and two broken horns. */
-function beastSkull(m: Morph, at: V, r: number, bone: (t: number, a: number) => T.Color) {
+export function beastSkull(m: Morph, at: V, r: number, bone: (t: number, a: number) => T.Color) {
   const on = (x: number, y: number, z: number): V => [at[0] + x * r, at[1] + y * r, at[2] + z * r], side = (a: number) => Math.abs(Math.atan2(Math.sin(a), Math.cos(a)));
   const orbit = (t: number, a: number) => bump(side(a), 1.12, .3) * bump(t, .4, .075), nose = (t: number, a: number) => bump(side(a), .3, .2) * bump(t, .9, .05);
   m.tube([on(0, -.05, .95), on(0, .1, .2), on(0, -.12, -.8), on(0, -.32, -1.5)], [[0, r * .3, r * .28], [.12, r * .56, r * .46], [.32, r * .66, r * .52], [.5, r * .5, r * .42], [.72, r * .34, r * .3], [.94, r * .32, r * .24], [1, r * .14, r * .1]], {sides: 40, steps: 50, up: [0, 1, 0], paint: (t, a) => bone(t, a).lerp(c('#1d1610'), Math.min(1, 1.2 * orbit(t, a) + nose(t, a))), coat: COAT.horn, shape: (t, a) => 1 - .5 * orbit(t, a) - .4 * nose(t, a) + .16 * bump(side(a), .85, .25) * bump(t, .34, .06) + .06 * bump(side(a), 0, .12) * (t < .45 ? 1 : 0), hollow: (t, a) => 1 - .85 * Math.min(1, orbit(t, a) + nose(t, a))});

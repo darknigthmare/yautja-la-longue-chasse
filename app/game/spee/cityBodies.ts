@@ -8,19 +8,21 @@ import {reserveRoll, workWidth, type ReserveWork} from './exoReserve';
  * that overhang, few amber lights), the 2025 film (long low house under a roof of spines) and the buildings drawn for the 2D
  * city (basalt, bronze edges, amber slits, red banners, tusks at the doors). Sizes are ours: see the doc of the lot. */
 const {sin, cos, PI, max, min, round, abs, hypot} = Math, TAU = PI * 2;
-const STONE = {coat: COAT.stone}, METAL = {coat: COAT.metal};
-const pit = c('#0b0706'), gold = c('#a87a44'), bone = c('#cfc7b4'), amber = c('#ff9a34');
-const basalt = (k: number) => mix('#241e1b', '#66564a', .5 + .34 * sin(k * 2.7) + .12 * sin(k * 7.1));
-const bronze = (k: number) => mix('#3f2f22', '#7d6143', .5 + .4 * sin(k * 3.1));
+export const STONE = {coat: COAT.stone}, METAL = {coat: COAT.metal};
+const pit = c('#0b0706'), gold = c('#a87a44');
+export const bone = c('#cfc7b4');
+const amber = c('#ff9a34');
+export const basalt = (k: number) => mix('#241e1b', '#66564a', .5 + .34 * sin(k * 2.7) + .12 * sin(k * 7.1));
+export const bronze = (k: number) => mix('#3f2f22', '#7d6143', .5 + .4 * sin(k * 3.1));
 type Spot = {x: number; z: number; /** Out of the wall. */ nx: number; nz: number};
 /** Points along the four sides of a block. */
-function sides(hw: number, hd: number, pitch: number, f: (p: Spot, i: number, side: number) => void, x = 0, z = 0) {
+export function sides(hw: number, hd: number, pitch: number, f: (p: Spot, i: number, side: number) => void, x = 0, z = 0) {
   [[0, -1], [0, 1], [1, 0], [-1, 0]].forEach(([nx, nz], side) => { const l = nx ? hd : hw, n = max(1, round(l * 2 / pitch)); for (let i = 0; i < n; i++) { const u = -l + (i + .5) * 2 * l / n; f({x: x + nx * hw + (nx ? 0 : u), z: z + nz * hd + (nx ? u : 0), nx, nz}, i, side); } });
 }
 /** Half sizes of a piece laid on a wall: along it, up, and out of it. */
 const on = (p: Spot, wide: number, high: number, out: number): V => p.nx ? [out, high, wide] : [wide, high, out];
 /** One block of masonry between two levels: battered walls, a foot, a slab that overhangs and its bronze edge. `s`: grain of the details, in metres. */
-function mass(m: Morph, x: number, z: number, hw: number, hd: number, y0: number, y1: number, s: number, k: number, over = .5) {
+export function mass(m: Morph, x: number, z: number, hw: number, hd: number, y0: number, y1: number, s: number, k: number, over = .5) {
   const h = (y1 - y0) / 2;
   m.box([x, y0 + h, z], [hw * .985, h, hd * .985], {paint: basalt(k), ...STONE, taper: .97});
   m.box([x, y0 + .3 * s, z], [hw + .16 * s, .3 * s, hd + .16 * s], {paint: basalt(k + 1), ...STONE, taper: .97});
@@ -35,19 +37,19 @@ function banner(m: Morph, at: V, wide: number, long: number, turn: number) {
   for (let i = 0; i < 4; i++) for (const s of [-1, 1]) m.box([x + sx * .22 + side[0] * s * wide * .28, y - long * (.2 + .16 * i), z + sz * .22 + side[2] * s * wide * .28], [wide * .3, .05 * wide, .02], {paint: gold, coat: COAT.cloth, turn: [0, -turn, s * (i % 2 ? .8 : -.8)]});
 }
 /** Dark mouth of a house, its bronze frame, its threshold and the light behind. On the side of −Z. */
-function door(m: Morph, z: number, wide: number, high: number, s: number) {
+export function door(m: Morph, z: number, wide: number, high: number, s: number) {
   m.box([0, high / 2, z], [wide, high / 2, .14 * s], {paint: pit, ...STONE, ao: 1});
   m.box([0, high * .42, z - .15 * s], [wide * .1, high * .3, .03], {paint: amber, glow: .75, coat: COAT.horn});
   for (const e of [-1, 1]) { m.box([e * (wide + .25 * s), high * .52, z - .22 * s], [.3 * s, high * .54, .3 * s], {paint: bronze(e), ...METAL, taper: .78}); m.box([e * wide * .74, high * .45, z - .15 * s], [.05 * s, high * .3, .04], {paint: amber, glow: .6, coat: COAT.horn}); }
   m.box([0, high + .28 * s, z - .26 * s], [wide + .85 * s, .3 * s, .42 * s], {paint: bronze(2), ...METAL}); m.box([0, high + .5 * s, z - .5 * s], [.42 * s, .42 * s, .2 * s], {paint: gold, ...METAL, turn: [0, 0, PI / 4]});
   for (let i = 0; i < 3; i++) m.box([0, .1 + .14 * (2 - i), z - (.6 + .42 * i) * s], [wide + (.7 + .3 * i) * s, .1 + .14 * (2 - i), .24 * s], {paint: basalt(i + 5), ...STONE});
 }
-const slit = (m: Morph, p: Spot, y: number, high: number, s: number, lit: boolean) => {
+export const slit = (m: Morph, p: Spot, y: number, high: number, s: number, lit: boolean) => {
   m.box([p.x + p.nx * .03 * s, y, p.z + p.nz * .03 * s], on(p, .2 * s, high + .16 * s, .06 * s), {paint: lit ? bronze(p.x) : pit, coat: lit ? COAT.metal : COAT.stone});
   m.box([p.x + p.nx * .09 * s, y, p.z + p.nz * .09 * s], on(p, .09 * s, high, .04 * s), {paint: lit ? amber : pit, glow: lit ? .8 : 0, coat: COAT.horn});
 };
 /** Curved horns that hold a door or crown a roof. */
-const tusk = (m: Morph, from: V, mid: V, to: V, r: number, paint: T.Color, coat: number = COAT.horn) => m.tube([from, mid, to], [[0, r, r * .8], [.6, r * .62, r * .5], [1, r * .06, r * .06]], {sides: 12, steps: 16, up: [0, 0, -1], coat, paint: t => paint.clone().multiplyScalar(.7 + .35 * abs(sin(t * 21))), shape: t => 1 + .05 * Math.tanh(4 * sin(t * 40))});
+export const tusk = (m: Morph, from: V, mid: V, to: V, r: number, paint: T.Color, coat: number = COAT.horn) => m.tube([from, mid, to], [[0, r, r * .8], [.6, r * .62, r * .5], [1, r * .06, r * .06]], {sides: 12, steps: 16, up: [0, 0, -1], coat, paint: t => paint.clone().multiplyScalar(.7 + .35 * abs(sin(t * 21))), shape: t => 1 + .05 * Math.tanh(4 * sin(t * 40))});
 
 /** A dark house of the lower streets, for a half width of one metre. */
 function block(m: Morph, form: number) {

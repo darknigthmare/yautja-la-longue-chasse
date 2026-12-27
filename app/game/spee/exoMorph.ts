@@ -154,6 +154,9 @@ export class Morph {
   get mark() { return this.p.length; }
   lay(from: number, matrix: T.Matrix4) { const v = new T.Vector3(); for (let i = from; i < this.p.length; i += 3) { v.set(this.p[i], this.p[i + 1], this.p[i + 2]).applyMatrix4(matrix); this.p[i] = v.x; this.p[i + 1] = v.y; this.p[i + 2] = v.z; } return this; }
 
+  /** The same, for a piece made around the origin: turned about y by `yaw`, tipped by `pitch`, then set down at x, y, z. */
+  pose(from: number, x: number, y: number, z: number, pitch: number, yaw: number) { return this.lay(from, new T.Matrix4().makeRotationFromEuler(new T.Euler(pitch, yaw, 0, 'XYZ')).setPosition(x, y, z)); }
+
   /** Hewn or welded block; `turn` is in radians: x, y, z. Near, its edges are worn round: they catch the light, and the same 24 points still carry it. */
   box(centre: V, half: V, o: {paint: Paint; coat?: number; turn?: V; glow?: number; ao?: number; taper?: number; worn?: number}) {
     if (this.far && Math.max(...half) < .12) return this;
