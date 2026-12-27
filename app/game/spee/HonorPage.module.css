@@ -1,0 +1,25 @@
+.hearing {display:grid;gap:6px;max-width:66ch;padding:16px 18px;background:#1b1512cc;border-left:2px solid #ffb45e}
+.hearing small {color:#b9d0d0}
+.record.record {display:grid;gap:10px;grid-template-columns:1fr}
+.record li {gap:1px}
+.record strong {font-weight:570;color:#eff9f7}
+.record span {font-size:14px;color:#b9d0d0}
+.ranks {display:grid;gap:10px}
+.ranks ol {display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none}
+.ranks li {display:grid;gap:2px;flex:1 1 104px;padding:9px 12px 0 0;border-top:3px solid #ffffff24;color:#8fa9a9}
+.ranks li[data-reached] {border-color:#ffb45e;color:#eff9f7}
+.ranks li[aria-current] strong {color:#ffd9ab}
+.ranks strong {font-weight:570;font-size:16px}
+.ranks small {min-height:1.3em;font:13px ui-monospace,monospace}
+.codes {display:grid;gap:12px}
+.codes li {padding-left:12px;border-left:2px solid #ffffff24}
+.codes li[data-held] {border-color:#ffb45e}
+.codes li[data-here] {border-color:var(--mint)}
+.codes li>span {font-size:13px;color:#9fc9c6}
+.codes li strong {font-weight:570;color:#eff9f7}
+.codes li small {margin-top:auto;font:13px ui-monospace,monospace;color:#b9d0d0}
+.codes li[data-held] small {color:#ffd9ab}
+.codes.codes li p {margin-bottom:4px;font-size:14px}
+@media (max-width:520px) {.ranks li {flex-basis:45%}}
+.leave {display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.leave p {flex-basis:100%}

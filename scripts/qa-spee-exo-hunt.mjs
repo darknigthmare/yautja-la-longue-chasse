@@ -538,6 +538,51 @@ const scenes={
     await w.page.locator('[data-hunt-action=hands],[data-hunt-other]').first().click();await w.page.locator('[data-hunt-action=hands]').click();
     await w.page.locator('[data-outing=read]').waitFor();await w.at('[data-mode=tell]','243-lecture-tactile');await w.context.close();
   },
+  /** The rank page: the elder hears two acts, the sentence freezes the rank, and the code of a world is said on the first step. */
+  async tribunal(){
+    for(const size of [[1280,800],[390,844]]){
+      const small=size[0]<400,end=small?'-390':'',g=await open('tribunal'+end,{size,touch:small}),{page,pause}=g;page.setDefaultTimeout(60000);const wait=s=>page.locator(s).first().waitFor({state:'attached'});
+      await page.evaluate(s=>window.speeHangar(s),{hung:6,carried:0,systems:[home.system],faults:['nursing','helpless']});await page.evaluate(()=>window.speeMount());await wait('[data-spee="atlas"]');
+      await page.locator('[data-spee-action="interact"]').click();await wait('[data-spee="hangar"]');await pause(500);
+      await page.getByRole('button',{name:'L’ancien vous attend'}).waitFor();await g.shot('249-appele'+end);await page.locator('[data-spee-action="trophies"]').click();
+      await wait('[data-hearing="2"]');await pause(300);await g.shot('250-audience'+end);
+      assert.equal(await page.evaluate(()=>{const d=document.querySelector('[role=dialog]');return d.scrollWidth>d.clientWidth;}),false);
+      await page.locator('[data-plea="deny"]').evaluate(b=>b.click());await wait('[data-sentence="3"]');await wait('[data-honor-frozen]');await pause(300);await g.shot('251-reparation'+end);
+      await page.getByRole('button',{name:'Appels',exact:true}).evaluate(b=>b.click());await wait('[data-calls-shunned]');await g.context.close();
+    }
+    const g=await open('code');g.page.setDefaultTimeout(60000);await g.start({...home,third:true,animals:[],hunt:{health:100,kits:1}});
+    await g.page.getByText('Code de ce monde').waitFor();await g.shot('252-code-du-monde');await g.context.close();
+  },
+  /** The pod of an outlaw, the outlaw in bonds, an enforcer behind an outcast, then the page of one without a clan. */
+  async mandat(){
+    const pick=(process.env.SPEE_QA_LIEUX??'capsule,liens,justicier,page').split(','),state=p=>p.evaluate(()=>({...document.querySelector('[data-banned]')?.dataset}));
+    if(pick.includes('capsule')){
+      const g=await open('capsule'),{page}=g;page.setDefaultTimeout(90000);await g.start({...home,mandate:'pod',third:true,animals:[],hunt:{health:100,kits:1}});await g.pause(1200);await g.shot('253-capsule');
+      for(let i=0;i<80&&!await page.locator('[data-exo-action="errand"]').count();i++){const t=await page.evaluate(()=>document.querySelector('[data-mission-turn]')?.dataset.missionTurn);if(Math.abs(+t)>.1)await g.turn(+t);await page.keyboard.down('w');await g.pause(350);await page.keyboard.up('w');}
+      await g.pause(300);await g.shot('254-lire');await g.key('e');await page.getByText('« ').first().waitFor();await g.pause(200);await g.shot('255-cap');await g.context.close();
+    }
+    for(const [name,extra] of [['liens',{mandate:'lair'}],['justicier',{outcast:true}]]){
+      if(!pick.includes(name))continue;
+      const g=await open(name),{page}=g;page.setDefaultTimeout(90000);
+      await g.start({...home,...extra,...name==='justicier'?{sky:{exile:0,biome:'',sun:.4,fall:0}}:{},third:true,animals:[],hunt:{health:100,kits:3},away:60,meetS:3,meetM:14,meetHp:70,meetHarm:3});
+      await page.locator('[data-banned]').first().waitFor({state:'attached'});let called=false,shot=false;
+      for(let i=0;i<500;i++){
+        const d=await state(page);if(d.banned==='down')break;if(d.bannedTurn&&Math.abs(+d.bannedTurn)>.06)await g.turn(+d.bannedTurn);
+        if(await page.locator('[data-banned-call]').count()&&!called){called=true;await g.shot(name==='liens'?'256-defi':'259-justicier');await g.key('e');await g.pause(500);continue;}
+        if(+d.bannedDistance>3){await page.keyboard.down('w');await g.pause(+d.bannedDistance>8?400:120);await page.keyboard.up('w');}
+        else{if(!shot){shot=true;await g.shot(name==='liens'?'257-duel':'260-duel');}await g.key(i%2?'1':'f');await g.pause(160);}
+      }
+      await page.locator('[data-banned-gather]').waitFor({timeout:30000}).catch(()=>{});
+      for(let i=0;i<30&&!await page.locator('[data-banned-gather]').count();i++){const d=await state(page);if(d.bannedTurn)await g.turn(+d.bannedTurn);await page.keyboard.down('w');await g.pause(150);await page.keyboard.up('w');}
+      await g.shot(name==='liens'?'258-a-genoux':'261-a-genoux');const text=page.getByText(name==='liens'?'est lié':'reprend son arme');await page.keyboard.down('e');await text.first().waitFor();await page.keyboard.up('e');await g.pause(700);await g.shot(name==='liens'?'258-lie':'262-repart');await g.context.close();
+    }
+    if(pick.includes('page')){
+      const g=await open('sans-clan'),{page}=g;page.setDefaultTimeout(60000);await page.evaluate(s=>window.speeHangar(s),{hung:16,carried:0,systems:[home.system]});await page.evaluate(()=>window.speeMount());await page.locator('[data-spee-action="interact"]').click();
+      await page.locator('[data-spee-action="trophies"]').click();await page.getByRole('button',{name:'Rang',exact:true}).click();await page.locator('[data-leave]').click();await g.pause(200);await g.shot('263-partir');
+      await page.getByRole('button',{name:'Appels',exact:true}).click();await g.pause(300);await g.shot('264-mandats');
+      await page.getByRole('button',{name:'Rang',exact:true}).click();await page.locator('[data-leave]').click();await page.locator('[data-leave-sure]').click();await page.locator('[data-exile]').waitFor();await g.pause(200);await g.shot('265-sans-clan');await g.context.close();
+    }
+  },
   async rivale(){
     const g=await open('rivale'),{page}=g;
     // An old enemy: scars on its hide, its name under the reticle, a feint before the charge.
