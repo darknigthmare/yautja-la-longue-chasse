@@ -206,7 +206,8 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   assert.equal(lake.tile,approach.tile);
   assert.equal(lake.tile,lower.tile,'same GPU mask at the same coordinates');
   assert.equal(lower.altitude-1900,water.level,'the simulation keeps the complete lake level');
-  const [before,after]=await page.evaluate(options=>[109_990,110_010].map(agl=>draw({...options,agl})),basin);
+  // The view jumps here from 1,900 m: one image lets the bounced light settle before the two that are compared.
+  const [,before,after]=await page.evaluate(options=>[109_990,109_990,110_010].map(agl=>draw({...options,agl})),basin);
   assert.ok(before.footprint&&!after.footprint);
   assert.equal(before.tile,after.tile);
   assert.ok(Math.abs(before.bright-after.bright)<2,'fading the local ground must not cause a flash');

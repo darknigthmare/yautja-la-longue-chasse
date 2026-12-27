@@ -1,5 +1,6 @@
 import {ridge} from './planetRoofs.ts';
 import * as T from 'three';
+import regions from './data/earthRoofs.json' with {type:'json'};
 import {roomOf,roomFaces,halfDoor,localPoint,lintel} from './planetRooms.ts';
 import type { City, GroundPoint } from './osm';
 
@@ -149,6 +150,22 @@ function envelope(textures=finish(atlas())) {
           vec2 joint=abs(fract(bay*.34)-.5);
           float panel=smoothstep(.463,.50,max(joint.x,joint.y))*(1.-smoothstep(.2,.8,px));
           diffuseColor.rgb*=.95+closeDetail*(.145*cos(tile.x*6.283)-.26*seam)-.11*panel;
+        } else if (districtIndex>6.5) {
+          // Ashlar of a church, and one high pointed window every other bay above the plinth.
+          vec2 course=bay*vec2(3.4,7.);
+          course.x+=step(.5,fract(course.y*.5))*.5;
+          vec2 seam=abs(fract(course)-.5);
+          float block=fract(sin(dot(floor(course),vec2(12.9898,78.233)))*43758.5453);
+          diffuseColor.rgb*=.94+closeDetail*(.13*(block-.5)-.2*smoothstep(.44,.5,max(seam.x,seam.y)));
+          vec2 light=vec2(fract(bay.x*.5)-.5,mod(bay.y-1.4,5.));
+          float half_=.17*sqrt(clamp((3.7-light.y)/1.1,0.,1.));
+          float open_=(1.-smoothstep(half_-px*.5,half_+px*.5,abs(light.x)))*step(1.4,bay.y)*step(.0,light.y)*step(light.y,3.7);
+          float frame=(1.-smoothstep(half_+.05,half_+.07+px*.5,abs(light.x)))*step(1.3,bay.y)*step(light.y,3.85);
+          float lead=max(1.-smoothstep(.008,.014+px*.5,abs(light.x)),step(.94,fract(light.y*2.4)))*closeDetail;
+          diffuseColor.rgb*=1.-.22*frame*closeDetail;
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.05,.065,.085)+.05*lead,open_*.93);
+          diffuseColor.rgb*=mix(.72,1.,smoothstep(-.6,.92,bay.y));
+          glass=.35*open_*(1.-lead);
         } else if (districtIndex>5.5) {
           lamps=vec3(2.4,1.51,.61);
         }
@@ -170,11 +187,16 @@ function envelope(textures=finish(atlas())) {
 // Extra ledges extend at most 22 cm and stay above the walkable ground
 // floor. Riviera separates this decorative pass from the permanent shells.
 type Detail='all'|'shell'|'trim'|'coarse';
-function geometry(city:Pick<City,'id'>,buildings:City['buildings'],mode:Detail,cx=0,cz=0) {
+type Town=Pick<City,'id'>&{lat?:number;lon?:number;streamed?:boolean};
+const tones=(list:string[])=>list.map(c=>parseInt(c,16));
+const habits=regions.regions.map(r=>({...r,roofs:tones(r.roofs),walls:tones(r.walls)}));
+/** How towns are built where no survey tells the colour of a wall or of a roof. */
+export const habitOf=(lat:number,lon:number)=>habits.find(({box:[w,s,e,n]})=>lon>=w&&lon<e&&lat>=s&&lat<n);
+function geometry(city:Town,buildings:City['buildings'],mode:Detail,cx=0,cz=0) {
   return finish(geometrySteps(city,buildings,mode,cx,cz));
 }
 
-export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['buildings'][number]>,mode:Detail,cx=0,cz=0) {
+export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][number]>,mode:Detail,cx=0,cz=0) {
   const positions:number[]=[], colors:number[]=[], indices:number[]=[], uv:number[]=[], family:number[]=[];
   const stucco=[0xf1dfbb,0xffdda7,0xf0bc9b,0xf8e8d2,0xe5ddd7,0xd4c0a3];
   const brick=[0xbf765f,0xae6755,0xa55744,0xdbbc8f,0xd69874,0xcf886b];
@@ -197,6 +219,7 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
   const vector=({x,z}:GroundPoint)=>new T.Vector2(x,z);
   const american=city.id==='new-york'||city.id==='baltimore';
   const alpine=city.id==='vaduz';
+  const habit=city.streamed&&city.lat!==undefined&&city.lon!==undefined?habitOf(city.lat,city.lon):undefined;
   let detail=0;
   const limit=typeof window!=='undefined'&&window.matchMedia?.('(pointer:coarse)').matches?3200:7200;
   let batch=0;
@@ -210,18 +233,19 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
     batch+=ring.length;
     let style=0;
     for (const digit of String(id)) style=(Math.imul(style,31)+digit.charCodeAt(0))>>>0;
-    const tower=height>(american?40:29)||city.id==='singapore'&&height>10;
-    const wall=material==='brick'?3:material==='glass'||tower?2:material?1:american?style%4!==0?3:1:style%3===1?1:0;
-    const palette=wall===2?glass:wall===3?brick:stucco;
+    const tower=height>(habit?.tower??(american?40:29))||city.id==='singapore'&&height>10;
+    const wall=material==='brick'?3:material==='glass'||tower&&!material?2:material?1:habit?style%100<habit.brick*100?3:(style>>>7)%100<habit.shutters*100?0:1:american?style%4!==0?3:1:style%3===1?1:0;
+    const palette=wall===2?glass:wall===3?brick:habit?.walls??stucco;
     const tint=house.wallColor?parseInt(house.wallColor.slice(1),16):
       material==='concrete'?0xbeb9b1:material==='wood'?0xad7e52:material==='stone'?0xc5b29b:palette[style%palette.length];
-    const roofPaint=tower||american||alpine?zinc:clay;
+    const roofPaint=tower||material==='stone'&&habit?zinc:habit?.roofs??(american||alpine?zinc:clay);
     const tiles=house.roofColor?parseInt(house.roofColor.slice(1),16):roofPaint[(style>>>4)%roofPaint.length];
     const angle=Math.atan2(ring[1].z-ring[0].z,ring[1].x-ring[0].x);
     const co=Math.cos(angle),si=Math.sin(angle);
     const contour=ring.map(vector);
     const sign=T.ShapeUtils.isClockWise(contour)?-1:1;
-    const bottom=minHeight?ground:base-2;
+    // The spire of a church stands on a ridge that no survey draws: it goes down to the roof.
+    const bottom=minHeight?ground-(house.sacred?12:0):base-2;
     if(mode!=='trim') {
       const place=(p:GroundPoint,y:number)=>vertex(p,y,p.x*co+p.z*si,p.z*co-p.x*si);
       const slab=(y:number,underside:boolean)=>{
@@ -233,7 +257,7 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
           else indices.push(start+a,start+c,start+b);
         }
       };
-      kind=4;color.setHex(tiles);
+      kind=4;color.setHex(tiles);if(mode==='coarse')color.multiplyScalar(.93);
       if(!pitch)slab(roof,false);
       else{
         const {a,b,c,d,left,right,gable}=pitch;
@@ -268,15 +292,17 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
       // One interior can add more vertices than a dozen simple shells.
       yield;
     }
-    const levels=house.levels??Math.max(1,Math.round(walls/(tower?3.7:3.18)));
+    // Whole windows from the plinth to the eaves, whatever the height of the nave.
+    const levels=house.sacred?5*Math.max(1,Math.round(walls/17)):house.levels??Math.max(1,Math.round(walls/(tower?3.7:3.18)));
     const floor=walls/levels;
-    let u=style%8;
+    let u=house.sacred?0:style%8;
     for(const loop of [ring,...holes]) {
       if(mode==='coarse') {
         // Keep every mapped corner and interior courtyard. Adjacent walls
         // share their vertices in this untextured, far-distance mesh.
         const first=family.length;
-        color.setHex(tint);
+        // Windows darken a wall: seen from afar it keeps the mean of its bays.
+        color.setHex(tint).multiplyScalar(wall===2?.62:.7);
         kind=wall;
         for(const p of loop) {
           vertex(p,bottom,0,0);
@@ -291,10 +317,10 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
       for(let i=0;i<loop.length;i++) {
         const a=loop[i], b=loop[(i+1)%loop.length];
         const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
-        const bays=Math.round(len/(tower?2.9:3.18+(style%4)*.24));
+        const bays=house.sacred?2*Math.round(len/7):Math.round(len/(tower?2.9:3.18+(style%4)*.24));
         const j=family.length;
         color.setHex(tint);
-        kind=bays&&walls>=2.4?wall:5;
+        kind=bays&&walls>=2.4?house.sacred?7:wall:5;
         if(room&&loop===ring&&(room.door===i||room.publicDoor===i)){
           const split=room.publicDoor!==undefined;
           const left=split&&i===room.publicDoor?a:localPoint(room,-halfDoor,0);
@@ -319,7 +345,7 @@ export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['bui
           indices.push(j,j+1,j+2,j,j+2,j+3);
         }
         u=(u+bays)%8;
-        if(mode==='shell'||loop!==ring||len<2.8||detail+3>limit||walls<3) continue;
+        if(mode==='shell'||house.sacred||loop!==ring||len<2.8||detail+3>limit||walls<3) continue;
         const d=Math.hypot((a.x+b.x)*.5-cx,(a.z+b.z)*.5-cz);
         if(d>225) continue;
         const nx=sign*dz/len,nz=-sign*dx/len;

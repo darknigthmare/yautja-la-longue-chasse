@@ -11,8 +11,8 @@ import {localSun} from './physics.ts';
 type Resident={probe:object;bounds:T.Box3;world:T.Box3;revision:number;group:T.Group;lod:number;bytes:number;buildings:number;pieces:number};
 type District={chart:Chart;group:T.Group;cells:Map<CityCell,Resident>};
 type Request={preview:boolean;data:CitySurvey;area:District;cell:CityCell;lod:number;distance:number;x:number;z:number};
-const budget=20*1024*1024;
-const maximum=90;
+// Bytes of geometry and number of cells of 224 m, by setting.
+const extents={eco:[20,90],auto:[44,170],high:[80,280]} as const;
 const maxSteps=64;
 const frameBudget=4;
 
@@ -60,7 +60,8 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
   for(const piece of cell.roads){
     const {a,b,length,offset,width,kind,radius,left,right,deck}=piece;
     const path=radius===width*.5;
-    color.setHex(kind==='cycleway'?0x806253:path?0xb7af97:width<5?0x636365:0x505054);
+    // Away from houses, a path is trodden earth.
+    color.setHex(kind==='cycleway'?0x806253:kind==='track'||path&&!cell.buildings.length?0x7f7258:path?0xb7af97:width<5?0x636365:0x505054);
     if(deck&&deck.length){
       survey.refreshDeck(deck);
       // A closed strip gives the deck an underside visible from below.
@@ -190,7 +191,7 @@ function release(cell:Resident) {
 export class PlanetCity {
   readonly root=new T.Group();
   private readonly traffic=new StreetTraffic();
-  readonly stats={traffic:this.traffic.stats,previews:0,resident:0,drawn:0,preloaded:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
+  readonly stats={traffic:this.traffic.stats,previews:0,resident:0,drawn:0,preloaded:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget:extents.eco[0]*1048576,maximum:extents.eco[1] as number,
     steps:0,maxSteps,indexing:0,painting:false,frameBudget};
   private readonly districts=new Map<CitySurvey,District>();
   private readonly costs=new WeakMap<CityCell,number[]>();
@@ -204,6 +205,8 @@ export class PlanetCity {
   constructor(){
     this.root.name='Terre · quartiers OSM';
   }
+  /** How much of the city may stand around the eye. */
+  extent(tier:keyof typeof extents){const [size,cells]=extents[tier];this.stats.budget=size*1048576;this.stats.maximum=cells;}
 
   private *build(request:Request):Generator<void,Resident> {
     const {data,area,cell,lod,x,z}=request;
@@ -335,7 +338,7 @@ export class PlanetCity {
       }
     }
     queue.sort((a,b)=>a.distance-b.distance);
-    queue.length=Math.min(queue.length,maximum);
+    queue.length=Math.min(queue.length,this.stats.maximum);
     // Reserve room in distance order from actual previous upload sizes.
     // Avoid re-tessellating rejected distant streets on every frame.
     let reserved=0;
@@ -343,9 +346,9 @@ export class PlanetCity {
       const request=queue[i];
       const sizes=this.costs.get(request.cell);
       if(!sizes)continue;
-      while(request.lod>0&&sizes[request.lod]>budget)request.lod--;
+      while(request.lod>0&&sizes[request.lod]>this.stats.budget)request.lod--;
       reserved+=sizes[request.lod]??0;
-      if(reserved>budget){queue.length=i;break;}
+      if(reserved>this.stats.budget){queue.length=i;break;}
     }
     const keep=new Set(queue.map(q=>q.cell));
     for(const area of this.districts.values()){
@@ -390,7 +393,7 @@ export class PlanetCity {
       sizes[lod]=next.bytes;
       this.costs.set(cell,sizes);
       count++;
-      if(this.stats.bytes+next.bytes-(old?.bytes??0)>budget) {
+      if(this.stats.bytes+next.bytes-(old?.bytes??0)>this.stats.budget) {
         release(next);
         break;
       }

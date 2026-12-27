@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setImmediate as tick} from 'node:timers/promises';
 import {gzipSync} from 'node:zlib';
-import {readVectorTile,vectorCell,vectorLimit,vectorTileName} from '../app/game/spee/planetVector.ts';
+import {readVectorTile,streamVectorTile,vectorCell,vectorLimit,vectorTileName} from '../app/game/spee/planetVector.ts';
 import {StreetStream,streetWindow,streetFiles} from '../app/game/spee/planetStreets.ts';
 import {streamedRegions,cityRoof} from '../app/game/spee/planetObstacles.ts';
 
@@ -84,12 +84,13 @@ test('MVT polygons preserve courtyards, clip an overlap, bound heights and disca
     ...layer('transportation',[line,{...line,tags:[0,0,1,1]},{...line,tags:[0,2]}],
       ['class','brunnel'],['primary','tunnel','rail']),
     ...layer('road',[line,{...line,tags:[0,0,1,1]}],['class','structure'],['service','tunnel']),
-    ...layer('water',[building],['class'],['river']),
+    ...layer('water',[building,{...building,tags:[0,1]},{...building,tags:[1,2]}],['class','intermittent'],['river','swimming_pool',1]),
   ]);
   const out=readVectorTile(cell,bytes);
   assert.deepEqual(out.buildings.map(b=>b.height),[45,850,9]);
   assert.equal(out.buildings[0].holes[0].length,4);
-  assert.equal(out.water.length,0);
+  assert.equal(out.water.length,1);
+  assert.deepEqual(out.water.map(w=>w.kind),['river']);
   assert.deepEqual(out.roads.map(r=>r.width),[10,10,4,4]);
   const [west,south,east,north]=out.bounds;
   assert.equal(out.roads[0].line[0][0],west);
@@ -114,14 +115,31 @@ test('Reject damaged varints, lengths, commands, tags, extents and addresses bef
   assert.throws(()=>readVectorTile(cell,new Uint8Array(vectorLimit+1)),RangeError);
 });
 
-test('A dense tile caps points, building count and road segments independently',()=>{
+const lean=bytes=>streamVectorTile(cell,bytes,new AbortController().signal,undefined,undefined,true);
+test('A dense tile caps points, building count and road segments independently, lower on small machines',async()=>{
   const roads=layer('transportation',Array(1100).fill(line),['class'],['minor']);
   const buildings=layer('building',Array(1600).fill(building),['height'],[10]);
-  const tile=readVectorTile(cell,Uint8Array.from([...buildings,...roads]));
+  const bytes=Uint8Array.from([...buildings,...roads]),whole=readVectorTile(cell,bytes);
+  assert.equal(whole.buildings.length,1600);
+  assert.equal(whole.roads.length,2200);
+  const tile=await lean(bytes);
   assert.equal(tile.buildings.length*8,12000);
   assert.equal(tile.roads.length,2000);
   const small=layer('building',Array(2100).fill({...building,parts:[square],tags:[]}));
-  assert.equal(readVectorTile(cell,Uint8Array.from(small)).buildings.length,2000);
+  assert.equal((await lean(Uint8Array.from(small))).buildings.length,2000);
+  const city=layer('building',Array(12100).fill({...building,parts:[square],tags:[]}));
+  assert.equal(readVectorTile(cell,Uint8Array.from(city)).buildings.length,12000);
+});
+
+test('an outline surveyed part by part gives way to its parts, unless they leave most of it bare',()=>{
+  const plate=(west,east)=>[[west,1000],[east,1000],[east,3000],[west,3000]];
+  const of=parts=>readVectorTile(cell,Uint8Array.from([
+    ...layer('building',[{...building,parts:[plate(1000,3000)],tags:[0,0,1,2]},...parts.map(p=>({...building,parts:[p],tags:[0,1]}))],['render_height','hide_3d'],[11,30,1]),
+    ...layer('poi',[{type:1,parts:[[[2000,2000]]],tags:[0,0]}],['class'],['place_of_worship']),
+  ])).buildings;
+  assert.deepEqual(of([plate(1000,2900)]).map(b=>b.height),[30]);
+  assert.deepEqual(of([plate(1000,1500)]).map(b=>b.height),[30,11]);
+  assert.ok(of([plate(1000,1500)]).every(b=>b.sacred&&b.material==='stone'));
 });
 
 test('Local index accepts flat names or folder paths and rejects ambiguous or oversized selections',()=>{
@@ -251,7 +269,7 @@ test('vegetation has a separate budget, clips rings, keeps holes and assigns a b
   assert.equal(d.greenAt(mid.x,mid.z),undefined);
   assert.equal(d.greenAt(wood.x,wood.z),'forest');
 
-  const lots=readVectorTile(cell,Uint8Array.from([
+  const lots=await lean(Uint8Array.from([
     ...layer('natural',[{...tree,parts:Array.from({length:600},(_,i)=>[[i,70]])}],['class'],['tree']),
     ...layer('landuse',Array(310).fill(building),['class'],['orchard']),
     ...layer('building',[building],['render_height'],[45]),

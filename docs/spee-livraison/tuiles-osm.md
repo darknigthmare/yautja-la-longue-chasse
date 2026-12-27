@@ -1,6 +1,6 @@
 # SPEE 11 · Tuiles de routes et bâtiments
 
-La [ville en vol libre](ville-planete.md) peut compléter les extraits intégrés et les cartes importées avec des tuiles vectorielles au zoom 14. Le mode **Cartes embarquées** est actif par défaut. Aucune requête au service de voirie ne part dans ce mode.
+La [ville en vol libre](ville-planete.md) peut compléter les extraits intégrés et les cartes importées avec des tuiles vectorielles au zoom 14. Depuis le [lot Terre 1:1](../campagne/SPEE_TERRE_1_1_20261227.md), les cartes en ligne sont actives par défaut. Dans le mode **Cartes embarquées**, aucune requête au service de voirie ne part.
 
 ## Voir les rues dans l’atlas terrestre
 
@@ -37,7 +37,7 @@ Le décodeur MVT lit les polygones de la couche `building` et les lignes de `tra
 
 - Les toits utilisent `render_height`, puis `height`, avec une plage comprise entre 2 et 850 m. Une hauteur absente ou illisible donne 9 m.
 - Les largeurs des voies dépendent de la classe. Une autoroute mesure 14 m, une voie principale 10 m, une rue résidentielle 5 m et un sentier 2 m. Le lecteur ignore les tunnels identifiés et les classes inconnues.
-- Chaque tuile accepte jusqu’à 2 000 bâtiments, 12 000 sommets de contours et 2 000 segments de voie. Les éléments supplémentaires peuvent manquer dans les quartiers très denses. La version et la couverture de la source influent aussi sur la présence d’un bâtiment. La date de relevé des objets reste inconnue.
+- Chaque tuile accepte jusqu’à 12 000 bâtiments, 80 000 sommets de contours et 20 000 segments de voie ; en qualité économe, 2 000, 12 000 et 2 000. Les éléments supplémentaires peuvent manquer dans les quartiers très denses. La version et la couverture de la source influent aussi sur la présence d’un bâtiment. La date de relevé des objets reste inconnue.
 
 ## Validation
 

@@ -232,7 +232,8 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
   }
 
   function update(p:DemPosition){
-    if(p.onFoot||p.landing)return false;
+    // On foot the relief follows only where it is already measured, and never moves underfoot.
+    if(p.landing||p.onFoot&&(!active||reset))return false;
     let changed=false;
     const available=(online||local)&&p.agl<=110000&&Number.isFinite(p.lon)&&Math.abs(p.lat)<mercatorLimit;
     if(!available&&!reset&&!windows.length)return false;
@@ -246,9 +247,16 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
     }
     if(available){
       const time=now();
-      changed=plan(p,time)||changed;
+      const before=p.onFoot?detail(p.lat,p.lon):null;
+      // A walker on a tower keeps the finest relief, as one in the street.
+      changed=plan(p.onFoot?{...p,agl:0}:p,time)||changed;
       for(const w of windows){
         if(w.pending===undefined)continue;
+        if(p.onFoot){
+          const old=w.active;w.active=w.pending??undefined;
+          const after=detail(p.lat,p.lon);w.active=old;
+          if(!before||!after||Math.abs(after.height-before.height)>.04||Math.abs(after.weight-before.weight)>.01)continue;
+        }
         changed=changed||!!w.active||!!w.pending;
         w.active=w.pending??undefined;
         w.pending=undefined;

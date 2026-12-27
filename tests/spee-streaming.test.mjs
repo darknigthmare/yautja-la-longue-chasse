@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {EarthBudget} from '../app/game/spee/earthBudget.ts';
 import {createGlobeStream,globeDetailStatus} from '../app/game/spee/globeDetail.ts';
 import {StreetStream,planetStreets} from '../app/game/spee/planetStreets.ts';
-import {startEarthSources,chooseSatellite,chooseStreets} from '../app/game/spee/earthSources.ts';
+import {planetDemStatus} from '../app/game/spee/planetDEM.ts';
+import {startEarthSources,chooseSatellite,chooseStreets,chooseRelief,leaveEarthFlight} from '../app/game/spee/earthSources.ts';
 import {readVectorTile,streamVectorTile} from '../app/game/spee/planetVector.ts';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
@@ -13,26 +14,32 @@ function override(t,name,value){
   t.after(()=>{if(before)Object.defineProperty(globalThis,name,before);else delete globalThis[name];});
 }
 
-test('map preferences default to both providers, survive restart independently, and need no storage',t=>{
+test('map preferences default to every provider, survive restart independently, and need no storage',t=>{
   const data=new Map();
   override(t,'localStorage',{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)});
-  const modes=()=>[globeDetailStatus().mode,planetStreets.status().mode];
+  const modes=()=>[globeDetailStatus().mode,planetStreets.status().mode,planetDemStatus().online?'world':'off'];
   const start=()=>{startEarthSources(false);return modes();};
-  assert.deepEqual(start(),['world','world']);
+  assert.deepEqual(start(),['world','world','world']);
   assert.equal(planetStreets.metrics.requested,0);
   chooseSatellite(false);
-  assert.deepEqual(start(),['off','world']);
+  assert.deepEqual(start(),['off','world','world']);
   chooseStreets(null);
-  assert.deepEqual(start(),['off','off']);
+  assert.deepEqual(start(),['off','off','world']);
   chooseSatellite(true);
-  assert.deepEqual(start(),['world','off']);
-  data.set('spee.maps.v1','-1');
-  assert.deepEqual(start(),['world','world']);
-  assert.deepEqual([...data.keys()],['spee.maps.v1']);
+  chooseRelief(false);
+  assert.deepEqual(start(),['world','off','off']);
+  leaveEarthFlight();
+  assert.deepEqual(modes(),['world','off','off'],'leaving the Earth forgets no refusal');
+  assert.deepEqual([...data.keys()],['spee.maps.v2']);
+  // An older choice knew two providers: both answers are kept.
+  data.clear();data.set('spee.maps.v1','1');
+  assert.deepEqual(start(),['world','off','world']);
+  data.clear();data.set('spee.maps.v2','-1');
+  assert.deepEqual(start(),['world','world','world']);
   override(t,'localStorage',{getItem(){throw Error();},setItem(){throw Error();}});
-  assert.deepEqual(start(),['world','world']);
-  chooseSatellite(false);chooseStreets(null);
-  assert.deepEqual(modes(),['off','off']);
+  assert.deepEqual(start(),['world','world','world']);
+  chooseSatellite(false);chooseStreets(null);chooseRelief(false);
+  assert.deepEqual(modes(),['off','off','off']);
 });
 
 test('satellite and street requests share slots, separate retries and respect pause, slow networks and loss of signal',t=>{

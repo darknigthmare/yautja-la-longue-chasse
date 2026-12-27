@@ -1,4 +1,4 @@
-import {satelliteShader,satelliteUniforms} from './globeDetail.ts';
+import {horizonShader,satelliteShader,satelliteUniforms} from './globeDetail.ts';
 import * as T from 'three';
 import type {PlanetClouds} from './PlanetClouds.ts';
 import {cloudFunctions} from './planetWeather.ts';
@@ -95,6 +95,7 @@ void main(){
 
 const fragmentShader=`
 ${satelliteShader}
+${horizonShader}
 uniform sampler2D noiseMap,earthDay,earthNight,contacts;
 uniform sampler2D shoreTile;
 uniform vec2 shoreCenter;
@@ -202,16 +203,25 @@ void main(){
       lights=city*city*farMix*(1.-day);
     }
   }
+  float photo=0.;
   if(satelliteFrame.w>.5&&thermal<.5&&dry>0.){
     vec3 n=normalize(geo);
     vec2 uv=vec2(atan(n.y,n.x+1.e-10)*.15915494,asin(clamp(n.z,-1.,1.))*.31830989)+.5;
     vec4 survey=satelliteNear(uv,world);
+    if(survey.a<.999&&horizonFrame.w>.5){
+      vec4 wide=horizonNear(uv,world);
+      survey=vec4(mix(wide.rgb,survey.rgb,survey.a),max(survey.a,wide.a));
+    }
     // At walking height preserve real colours where close photographs
     // resolve them. Coarser imagery contributes only at longer distances.
     float texel=satelliteCurve.w;
     float closeWeight=1.-smoothstep(.20,2.,texel);
     float resolved=mix(smoothstep(2.*texel,35.*texel,reach),.96,closeWeight);
-    base=mix(base,survey.rgb,survey.a*dry*.93*resolved);
+    photo=survey.a*dry*resolved;
+    // Woods come out nearly black and blue in these pictures: give the shade of the leaves some light back.
+    float luma=dot(survey.rgb,vec3(.3,.6,.1));
+    survey.rgb+=vec3(.016,.024,.002)*(1.-smoothstep(.01,.09,luma));
+    base=mix(base,survey.rgb,photo*.93);
   }
   vec3 sum=vec3(0.);
   float detail=1.-farMix;
@@ -224,7 +234,8 @@ void main(){
       vec4 patchwork=texture2D(noiseMap,twist*metric/337.+warp*.96);
       vec4 bed=texture2D(noiseMap,metric/18.+patchwork.r*.31);
       vec4 fine=texture2D(noiseMap,twist*metric/1.76+bed.r*.14);
-      float stone=smoothstep(.003,.051,slope);
+      // Turf and woods hold up to some twenty degrees; a photograph already shows its own rock.
+      float stone=smoothstep(.05,.2,slope)*(1.-.8*photo);
       float ridge=abs(bed.r-.48);
       float veins=(1.-smoothstep(.004,.038+fwidth(bed.r),ridge))*(1.-smoothstep(.06,.45,length(fwidth(metric))));
       vec3 rock=mix(vec3(.26,.26,.27),vec3(.68,.65,.56),patchwork.r);
@@ -236,7 +247,7 @@ void main(){
         float snow=smoothstep(.53,.71,exposed-.67*slope);
         vec3 scree=mix(vec3(.23,.27,.25),vec3(.54,.55,.57),bed.r);
         scree*=1.-veins*.36;
-        ground=mix(ground,mix(scree,vec3(.79,.86,.92),snow),palette.w);
+        ground=mix(ground,mix(scree,vec3(.79,.86,.92),snow),palette.w*(1.-.85*photo));
       }
       ground=mix(ground,sand,.51*beach*(1.-soil.z));
       // A strand a few metres wide, its edge broken by the dune grass.
@@ -308,7 +319,8 @@ void main(){
   }
   if(dry<1.) {
     vec3 water=mix(vec3(.030,.235,.375),vec3(.10,.50,.55),beach*.8);
-    vec3 fresh=mix(vec3(.068,.34,.39),vec3(.18,.48,.42),max(.55*river,beach));
+    // Rivers carry silt: green and brown in the plain, clearer on the shoals.
+    vec3 fresh=mix(mix(vec3(.068,.34,.39),vec3(.18,.48,.42),beach),mix(vec3(.155,.265,.235),vec3(.27,.36,.27),beach),max(river,smoothstep(1.05,1.6,waterData.y)));
     water=mix(water,fresh,inland);
     vec3 wave=up;
     float froth=0.;

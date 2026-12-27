@@ -5,7 +5,7 @@ import type {LatLon} from './planetGeodesy.ts';
 import type {Chart} from './planetGrid.ts';
 import {treeGeometry,treeKinds} from './treeShapes.ts';
 
-type Rooted={x:number;y:number;z:number;kind:number;twist:number;size:number;tint:T.Color};
+export type Rooted={x:number;y:number;z:number;kind:number;twist:number;size:number;tint:T.Color};
 type Chunk={x:number;y:number;z:number;trees:Rooted[]};
 const twins=2,most=[60,320,4200] as const;
 /** Metres of forest around the eye, by setting, and where each level of detail ends. */
@@ -90,7 +90,7 @@ export class EarthWoods{
   private readonly seen=new Set<string>();
 
   /** `east`, `south`: the eye in the chart. `hull`: where the ship stands or hovers, there. */
-  update(chart:Chart,east:number,south:number,agl:number,time:number,dt:number,thermal:boolean,hull:{x:number;z:number}|null,camera?:T.Camera){
+  update(chart:Chart,east:number,south:number,agl:number,time:number,dt:number,thermal:boolean,hull:{x:number;z:number}|null,camera?:T.Camera,guests:readonly Rooted[]=[]){
     this.root.visible=this.reach>0&&agl<900;
     if(!this.root.visible)return;
     if(this.chart!==chart){this.chart=chart;this.chunks.clear();this.stale.clear();}
@@ -116,15 +116,9 @@ export class EarthWoods{
       if(chunk===undefined){missing.push([away,i,j]);continue;}
       // Near the hunter, trees behind the eye still throw their shadow into the picture.
       if(!chunk||away>80&&camera&&!frustum.intersectsSphere(ball.set(ball.center.set(chunk.x,chunk.y+8,chunk.z),42)))continue;
-      for(const t of chunk.trees){
-        const d=Math.hypot(t.x-eye.x,camera?t.y-eye.y:0,t.z-eye.z);if(d>this.reach+4)continue;
-        let level:0|1|2=d<woods.near&&this.reach>woods.eco?0:d<woods.middle?1:2,mesh=this.pool(t.kind,Number(t.twist>.5),level);
-        while(mesh.count>=most[level]&&level<2){level=level?2:1;mesh=this.pool(t.kind,Number(t.twist>.5),level);}
-        if(mesh.count>=most[level])continue;
-        m.compose(p.set(t.x,t.y,t.z),q.setFromAxisAngle(up,t.twist*12.57),s.set(t.size,t.size*(.92+.16*t.twist),t.size));
-        mesh.setMatrixAt(mesh.count,m);mesh.setColorAt(mesh.count++,t.tint);
-      }
+      this.raise(chunk.trees,eye,!!camera,m,q,s,p,up);
     }
+    this.raise(guests,eye,!!camera,m,q,s,p,up,camera?frustum:undefined,ball);
     missing.sort((a,b)=>a[0]-b[0]);
     for(const [,i,j] of missing.slice(0,woods.perFrame*(missing.length>120?4:1))){const key=i+':'+j;this.stale.delete(key);this.chunks.set(key,this.plant(chart,i,j));}
     for(const mesh of this.pools.values()){
@@ -132,6 +126,21 @@ export class EarthWoods{
       for(const a of [mesh.instanceMatrix,mesh.instanceColor!]){a.clearUpdateRanges();a.addUpdateRange(0,mesh.count*a.itemSize);a.needsUpdate=true;}
     }
   }
+
+  private raise(trees:readonly Rooted[],eye:T.Vector3,seen:boolean,m:T.Matrix4,q:T.Quaternion,s:T.Vector3,p:T.Vector3,up:T.Vector3,frustum?:T.Frustum,ball?:T.Sphere){
+    for(const t of trees){
+      const d=Math.hypot(t.x-eye.x,seen?t.y-eye.y:0,t.z-eye.z);if(d>this.reach+4)continue;
+      if(frustum&&ball&&d>80&&!frustum.intersectsSphere(ball.set(ball.center.set(t.x,t.y+6,t.z),12)))continue;
+      let level:0|1|2=d<woods.near&&this.reach>woods.eco?0:d<woods.middle?1:2,mesh=this.pool(t.kind,Number(t.twist>.5),level);
+      while(mesh.count>=most[level]&&level<2){level=level?2:1;mesh=this.pool(t.kind,Number(t.twist>.5),level);}
+      if(mesh.count>=most[level])continue;
+      m.compose(p.set(t.x,t.y,t.z),q.setFromAxisAngle(up,t.twist*12.57),s.set(t.size,t.size*(.92+.16*t.twist),t.size));
+      mesh.setMatrixAt(mesh.count,m);mesh.setColorAt(mesh.count++,t.tint);
+    }
+  }
+
+  /** Trees standing around the eye, and those of the last picture. */
+  get stats(){let trees=0,drawn=0;if(this.root.visible){for(const c of this.chunks.values())trees+=c?.trees.length??0;for(const m of this.pools.values())drawn+=m.count;}return {trees,drawn};}
 
   dispose(){for(const m of this.pools.values()){m.dispose();m.geometry.dispose();}this.pools.clear();this.material.dispose();this.depth.dispose();}
 }

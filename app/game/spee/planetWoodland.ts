@@ -2,7 +2,9 @@ import * as T from 'three';
 import {geoToECEF,wrapLongitude} from './geo.ts';
 import {cityIndexes,cityPaving,type CitySurvey} from './planetObstacles.ts';
 import type {Cover} from './osmStyles.ts';
-import {cellSide} from './earthForest.ts';
+import {cellOf,cellSide,chill,wild} from './earthForest.ts';
+import type {Rooted} from './EarthWoods.ts';
+import {treeKinds,type TreeKind} from './treeShapes.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import type {Chart} from './planetGrid.ts';
 import {surfaceBiome,surfacePoint} from './planetSurface.ts';
@@ -21,6 +23,8 @@ const profiles={
   scrub:{height:1.55,width:.86,color:0x827937},
 };
 type Form=keyof typeof profiles;
+// The same kinds as in the woods of the open country, with their height in metres at size 1.
+const grown:Partial<Record<Form,[TreeKind,number]>>={oak:['oak',10.2],pine:['pine',14.1],spruce:['pine',14.1],rainforest:['jungle',26],acacia:['acacia',7],palm:['palm',9]};
 
 // A visual assemblage, never a claim about a surveyed species. The treeline
 // falls towards the poles and up the mountains. Wet shores use a lower canopy.
@@ -169,16 +173,18 @@ function geometry(form:Form,detailed:boolean){
 // Latitude rows share a fixed origin on WGS84. Quantising longitude per
 // row keeps sectors roughly 55 m wide without a discontinuity at ±180°.
 const scale=2000;
+const autumn=new T.Color(1.7,.86,.36);
 const columns=(row:number)=>Math.round(360*scale*Math.cos((row+.5)/scale*Math.PI/180));
 type Sector={key:number;row:number;column:number;cols:number;distance:number;lat:number;lon:number};
-function neighbourhood(f:PlanetFrame){
+function neighbourhood(f:PlanetFrame,radius:number){
+  const n=Math.ceil(radius);
   const list:Sector[]=[];
   const row=Math.floor(f.lat*scale);
-  for(let i=row-5;i<=row+5;i++){
+  for(let i=row-n;i<=row+n;i++){
     const cols=columns(i),u=(wrapLongitude(f.lon)+180)*cols/360;
-    for(let j=Math.floor(u)-5;j<=Math.floor(u)+5;j++){
+    for(let j=Math.floor(u)-n;j<=Math.floor(u)+n;j++){
       const distance=(i+.5-f.lat*scale)**2+(j+.5-u)**2;
-      if(distance>5.3**2)continue;
+      if(distance>(radius+.3)**2)continue;
       const column=(j+cols)%cols;
       list.push({key:i*1e6+column,row:i,column,cols,distance,lat:(i+.5)/scale,lon:(column+.5)*360/cols-180});
     }
@@ -186,13 +192,13 @@ function neighbourhood(f:PlanetFrame){
   return list.sort((a,b)=>a.distance-b.distance);
 }
 
-type Stem={form:Form;matrix:T.Matrix4;color:T.Color;height:number;lod?:number;mapped:boolean};
+type Stem={form:Form;matrix:T.Matrix4;color:T.Color;height:number;lod?:number;mapped:boolean;/** Stands for the woods of the open country, beyond their reach. */distant?:boolean;rooted?:Rooted;leaves?:T.Color};
 function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
   const stems:Stem[]=[];
   const {row,column,cols}=cell;
   const west=column*360/cols-180;
   const south=row/scale;
-  const plant=(lat:number,lon:number,seed:number,mapped:boolean)=>{
+  const plant=(lat:number,lon:number,seed:number,mapped:boolean,row=false)=>{
     if(stems.length>=48)return;
     const random=()=>{
       seed=(Math.imul(seed,1664525)+1013904223)|0;
@@ -205,7 +211,7 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
       if(!district.ready)return;
       const p=district.locate(lat,lon);
       if(mapped){
-        if(district.roof(p.x,p.z,.12)!==null)return;
+        if(district.roof(p.x,p.z,row?1.6:.12)!==null)return;
       }else{
         const mask=district.greenAt(p.x,p.z);
         if(mask)cover??=mask;
@@ -213,18 +219,23 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
       }
     }
     const sample=surfacePoint(lat,lon);
-    if(sample.wet||sample.shore<1.6||(!mapped&&cityPaving(lat,lon,districts)))return;
+    if(sample.wet||sample.shore<1.6||((row||!mapped)&&cityPaving(lat,lon,districts)))return;
+    const cell=cellOf(lat,lon),distant=!mapped&&cover!=='orchard'&&wild(cell.row,cell.col);
+    if(distant&&cover!=='forest')return;
     const style=stand(lat,lon,sample.height,mapped,cover);
     if(!style||(!mapped&&random()>style.chance))return;
-    const {form}=style;
+    // Far off, the same trees as those that stand near, a few crowns merged into one.
+    const form=distant?Math.abs(lat)<17?'rainforest':chill(lat,sample.height)>53?'spruce':'oak':style.form;
     const shape=profiles[form];
-    const height=shape.height*style.scale*(form==='orchard'?.88+random()*.2:.61+random()*.57);
-    const radius=shape.width*height*(.86+.25*random());
+    const height=shape.height*style.scale*(row||form==='orchard'?.88+random()*.2:.61+random()*.57);
+    const radius=shape.width*height*(.86+.25*random())*(distant?form==='spruce'?1.7:1.45:1);
     const p=geoToECEF({lat,lon,altitude:sample.height});
     const foot=new T.Vector3(p.x,p.y,p.z).applyMatrix4(chart.inverse);
     const matrix=new T.Matrix4().makeRotationY(tau*random()).scale(new T.Vector3(radius,height,radius)).setPosition(foot);
-    const color=new T.Color(shape.color).multiplyScalar(.69+random()*.54);
-    stems.push({form,matrix,color,height,mapped});
+    const color=new T.Color(shape.color).multiplyScalar((.69+random()*.54)*(distant&&form!=='spruce'?.55:1));
+    const kind=grown[form],shade=.82+.3*random();
+    const leaves=new T.Color(shade,shade,shade*.95);
+    stems.push({form,matrix,color,height,mapped,distant,leaves,rooted:distant?undefined:kind&&{x:foot.x,y:foot.y-.05,z:foot.z,kind:treeKinds.indexOf(kind[0]),twist:random(),size:height/kind[1],tint:leaves.clone()}});
   };
   const existing=new Set<string>();
   for(const district of districts)for(const [lon,lat] of district.treesAt(cell.lat,cell.lon)){
@@ -234,6 +245,9 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
     if(existing.has(key))continue;
     existing.add(key);
     plant(lat,lon,Math.floor(lat*1e7)^Math.floor(lon*1e7),true);
+  }
+  for(const district of districts)for(const [lon,lat] of district.rowsAt(cell.lat,cell.lon)){
+    if(Math.floor(lat*scale)===row&&Math.floor((wrapLongitude(lon)+180)*cols/360)===column)plant(lat,lon,Math.floor(lat*1e7)^Math.floor(lon*1e7),true,true);
   }
   const orchards=districts.filter(d=>d.hasOrchards);
   for(let j=0;j<5;j++)for(let i=0;i<5;i++){
@@ -250,12 +264,12 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
   return stems;
 }
 
-function treeMaterial(time:{value:number}){
+function treeMaterial(time:{value:number},far:{value:number}){
   const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   material.onBeforeCompile=shader=>{
-    shader.uniforms.treeTime=time;
+    shader.uniforms.treeTime=time;shader.uniforms.treeFar=far;
     const shared='varying vec3 treeLocal; varying float treeLeaf;\n';
-    shader.vertexShader=shared+'attribute float leaf;uniform float treeTime;\n'+shader.vertexShader
+    shader.vertexShader=shared+'attribute float leaf;uniform float treeTime,treeFar;\n'+shader.vertexShader
       .replace('#include <color_vertex>',`
         #include <color_vertex>
         treeLeaf=leaf;
@@ -267,7 +281,7 @@ function treeMaterial(time:{value:number}){
       treeLocal=mat3(instanceMatrix)*position;
       float gust=sin(dot(instanceMatrix[3].xz,vec2(.17,.13))+treeTime*1.31);
       transformed.x+=.028*position.y*position.y*gust;
-      transformed*=1.-smoothstep(171.,224.,reach);
+      transformed*=1.-smoothstep(.763*treeFar,treeFar,reach);
     `);
     shader.fragmentShader=shared+`
       float treeGrain(vec3 v){
@@ -305,7 +319,15 @@ export class Woodland {
   private readonly urban:boolean;
   constructor(urban=false){this.urban=urban;}
   private readonly time={value:0};
-  private readonly material=treeMaterial(this.time);
+  private readonly far={value:224};
+  private readonly material=treeMaterial(this.time,this.far);
+  /** Metres at which the last trees of the towns are drawn. */
+  get reach(){return this.far.value;}
+  set reach(metres:number){
+    if(this.far.value===metres)return;
+    this.far.value=metres;this.lastLat=Infinity;
+    for(const [key,mesh] of this.meshes){mesh.removeFromParent();mesh.dispose();mesh.geometry.dispose();this.meshes.delete(key);}
+  }
   private readonly cells=new Map<number,Stem[]>();
   private readonly dirty=new Set<number>();
   private readonly meshes=new Map<string,T.InstancedMesh>();
@@ -317,11 +339,15 @@ export class Woodland {
   private queue:Sector[]=[];
   private lastLat=Infinity;
   private lastLon=Infinity;
+  /** Trees near enough for the full shapes of the woods, which draw them. */
+  readonly guests:Rooted[]=[];
+  /** Metres up to which they are handed over. */
+  handover=0;
   private batch(form:Form,near:boolean){
     const key=form+(near?'-proche':'-loin');
     let mesh=this.meshes.get(key);
     if(!mesh){
-      mesh=new T.InstancedMesh(geometry(form,near),this.material,near?288:1600);
+      mesh=new T.InstancedMesh(geometry(form,near),this.material,near?288:this.far.value>224?9000:1600);
       mesh.name='Arbre · '+key;
       mesh.frustumCulled=false;
       mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
@@ -333,6 +359,7 @@ export class Woodland {
     return mesh;
   }
   reset(){
+    this.guests.length=0;
     this.cells.clear();this.dirty.clear();this.queue=[];this.districts=[];this.chart=undefined;
     this.root.visible=false;
     for(const mesh of this.meshes.values())mesh.count=0;
@@ -340,12 +367,12 @@ export class Woodland {
   }
   update(f:PlanetFrame,chart:Chart,visibility?:Visibility){
     const stats=this.stats;
-    if(f.agl>380||Math.abs(f.lat)>69.1){
+    if(f.agl>this.far.value*1.7||Math.abs(f.lat)>69.1){
       if(this.chart)this.reset();
       return;
     }
     this.root.visible=true;
-    const districts=cityIndexes(f.lat,f.lon,370);
+    const districts=cityIndexes(f.lat,f.lon,this.far.value+146);
     const changed=this.chart!==chart||districts.length!==this.districts.length||districts.some((d,i)=>d!==this.districts[i]);
     if(changed){
       if(this.chart!==chart){
@@ -362,7 +389,7 @@ export class Woodland {
     }
     if(changed||Math.abs(f.lat-this.lastLat)+Math.abs(f.lon-this.lastLon)>.00014){
       this.lastLat=f.lat;this.lastLon=f.lon;
-      this.queue=neighbourhood(f);
+      this.queue=neighbourhood(f,this.far.value<=224?5:this.far.value/55);
       const wanted=new Set(this.queue.map(c=>c.key));
       for(const key of this.cells.keys())if(!wanted.has(key))this.cells.delete(key);
       for(const key of this.dirty)if(!wanted.has(key))this.dirty.delete(key);
@@ -378,7 +405,7 @@ export class Woodland {
       if(++stats.prepared>=3||performance.now()>=deadline)break;
     }
     stats.sectors=this.cells.size;
-    stats.trees=stats.drawn=stats.detailed=stats.mapped=0;
+    stats.trees=stats.drawn=stats.detailed=stats.mapped=this.guests.length=0;
     for(const mesh of this.meshes.values())mesh.count=0;
     this.material.emissive.setHex(f.thermal?0x052a46:0);
     this.time.value=f.time;
@@ -392,10 +419,15 @@ export class Woodland {
       const h=tree.height;
       const p=this.eye.setFromMatrixPosition(tree.matrix).applyMatrix4(this.root.matrixWorld);
       const distance=camera?p.distanceTo(camera):Math.hypot(p.x,p.y-f.altitude,p.z);
-      if(distance>=224||distance<1.25)continue;
+      if(distance>=this.far.value||distance<1.25)continue;
       // Preserve the ramp, landing area and pilot's silhouette. These
       // decorative trees never change the landing controller's clearance.
       if(p.x*p.x+p.z*p.z<(f.onFoot?1.6:10)**2)continue;
+      if(tree.distant&&distance<this.handover)continue;
+      if(tree.rooted&&distance<this.handover){
+        if(tree.form==='oak')tree.rooted.tint.copy(tree.leaves!).lerp(autumn,season*.7);
+        this.guests.push(tree.rooted);stats.drawn++;stats.detailed++;continue;
+      }
       if(visibility&&!visibility.sphereVisible(p.x,p.y+h*.5,p.z,h*.96))continue;
       const close=(tree.lod=detailBand(distance*(visibility?.detailScale??1),[62],tree.lod))===0;
       const mesh=this.batch(tree.form,close);

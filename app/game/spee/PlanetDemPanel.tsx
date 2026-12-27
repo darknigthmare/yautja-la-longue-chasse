@@ -1,7 +1,8 @@
 'use client';
 
 import {useState,type ChangeEvent} from 'react';
-import {planetDemStatus,selectPlanetDEM,selectPlanetTerrarium,setPlanetDEMOnline} from './planetDEM';
+import {planetDemStatus,selectPlanetDEM,selectPlanetTerrarium} from './planetDEM';
+import {chooseRelief} from './earthSources';
 import {hgtAt} from './planetDemWindow';
 import {terrariumAt} from './planetTerrarium';
 import {scanStatus,selectScans} from './planetScans';
@@ -105,11 +106,11 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       {!!scans.files&&<p role="status">{scans.sites} emplacement(s) · {scans.errors} fichier(s) illisible(s)</p>}
     </details>
     {error&&<p role="alert">{error}</p>}
-    <p>Relief en ligne facultatif. En vol sous 110 km, Mapzen sur AWS reçoit ton adresse IP et les numéros des tuiles proches de ta position dans le jeu. Les détails augmentent sous 30 km puis sous 1 200 m.</p>
+    <p>Relief mesuré en ligne, actif au départ, à couper ici. Ton choix est retenu. En vol sous 110 km, Mapzen sur AWS reçoit ton adresse IP et les numéros des tuiles proches de ta position dans le jeu. Les détails augmentent sous 30 km puis sous 1 200 m.</p>
     <div className={css.tools}>
       <button type="button" disabled={locked||!!status.pngFiles} aria-pressed={status.online} data-testid="planet-dem-online"
         onClick={()=>{
-          setPlanetDEMOnline(!status.online);
+          chooseRelief(!status.online);
           setStatus(planetDemStatus());
         }}>{status.online?'Désactiver Mapzen':'Activer Mapzen'}</button>
       {!!status.pngFiles&&<span>Retire le lot PNG pour activer Mapzen.</span>}

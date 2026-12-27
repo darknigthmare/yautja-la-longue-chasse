@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {bladeGeometry,cellSize} from './grassBlades.ts';
+import {greenAt,townAt} from './streamedRegions.ts';
 import {cityPaving,citySurveys} from './planetObstacles.ts';
 import type {Chart} from './planetGrid.ts';
 
@@ -82,7 +83,7 @@ export class EarthGrass{
     const corner=(i:number,j:number)=>{
       const key=i+':'+j,known=this.corners.get(key);if(known)return known;
       const p=chart.project(i*cellSize,j*cellSize);
-      const c={x:p.x,y:p.y,z:p.z,biome:p.biome,free:!p.wet&&p.shore>4&&!(p.harbour&&p.harbour>.45&&p.height<13&&p.shore<13)&&!cityPaving(p.lat,p.lon,surveys)};
+      const c={x:p.x,y:p.y,z:p.z,biome:p.biome,free:!p.wet&&!((townAt(p.lat,p.lon)?.weight??0)>.5&&!greenAt(p.lat,p.lon))&&p.shore>4&&!(p.harbour&&p.harbour>.45&&p.height<13&&p.shore<13)&&!cityPaving(p.lat,p.lon,surveys)};
       this.corners.set(key,c);return c;
     };
     const u=new T.Vector3(),v=new T.Vector3(),up=new T.Vector3();

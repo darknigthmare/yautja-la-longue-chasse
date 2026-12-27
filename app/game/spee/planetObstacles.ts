@@ -7,9 +7,9 @@ import {roofSurface} from './planetRoofs.ts';
 import { hasPlanetDEM, planetDemRevision } from './planetDEM.ts';
 import {scansActive,scanTop} from './planetScanContacts.ts';
 import { legacyCoast,surfaceHeight } from './planetSurface.ts';
+import {streamedRegions,waterRevision,type Survey} from './streamedRegions.ts';
 
-export type Survey=NonNullable<ReturnType<typeof osmRegion>>;
-export const streamedRegions=new Map<string,Survey>();
+export {streamedRegions,type Survey};
 type Outline=Survey['buildings'][number];
 type Road=Survey['roads'][number];
 type Bounds={x0:number;x1:number;z0:number;z1:number};
@@ -203,6 +203,35 @@ function prepare(data:Survey,streamed:boolean) {
   // Share the survey's tangent grid with tree queries, so loading a
   // 55 m sector never walks the full regional inventory.
   const groves=new Map<number,Survey['trees']>();
+  const rows=new Map<number,[number,number][]>();
+  /** Rows of trees along the larger streets of a town whose trees nobody surveyed: an evocation, the street itself is real. */
+  function avenue({line,kind,width,bridge}:Road){
+    const share=kind==='primary'||kind==='secondary'?.62:kind==='tertiary'?.34:0;
+    if(!share||bridge||line.length<2||permanentDistrict(line[0][1],line[0][0]))return;
+    const draw=(a:number,b:number)=>((Math.imul(Math.round(a*1e5),0x5f356495)^Math.imul(Math.round(b*1e5),0x6c078965))>>>0)/4294967296;
+    if(draw(line[0][0]*.02,line[0][1]*.02)>share)return;
+    let left=4.5;
+    for(let i=1;i<line.length;i++){
+      const [x0,y0]=line[i-1],[x1,y1]=line[i],kx=111320*Math.cos(y0*rad),dx=(x1-x0)*kx,dy=(y1-y0)*110574,length=Math.hypot(dx,dy);
+      for(;left<length;left+=9){
+        const t=left/length,off=width*.5+Math.min(.95,width*.15)+.9;
+        for(const side of [-1,1]){
+          const lon=x0+(x1-x0)*t-side*dy/length*off/kx,lat=y0+(y1-y0)*t+side*dx/length*off/110574;
+          if(draw(lon,lat)>.86)continue;
+          const p=project([lon,lat]),k=key(p.x,p.z);let group=rows.get(k);
+          if(!group)rows.set(k,group=[]);
+          group.push([lon,lat]);
+        }
+      }
+      left-=length;
+    }
+  }
+  function* rowsAt(latitude:number,longitude:number){
+    const {x,z}=locate(latitude,longitude);
+    for(let i=Math.floor((x-42)/side);i<=Math.floor((x+42)/side);i++)for(let j=Math.floor((z-42)/side);j<=Math.floor((z+42)/side);j++){
+      const row=rows.get(i+j*65536);if(row)yield* row;
+    }
+  }
   function* treesAt(latitude:number,longitude:number){
     const {x,z}=locate(latitude,longitude);
     for(let i=Math.floor((x-42)/side);i<=Math.floor((x+42)/side);i++){
@@ -234,6 +263,7 @@ function prepare(data:Survey,streamed:boolean) {
     wallsReady=true;probe=undefined;
     while(!spansReady){spans.next();if(!spansReady)yield;}
     for(const record of data.roads)if(!record.bridge)yield* street(record);
+    if(streamed&&data.trees.length<40)for(const record of data.roads){avenue(record);if(++count>=256){yield;count=0;}}
     for(const tree of data.trees){
       const p=project(tree),k=key(p.x,p.z);
       let group=groves.get(k);
@@ -282,7 +312,7 @@ function prepare(data:Survey,streamed:boolean) {
     if(deck){
       let revision=-Infinity;
       const banks=()=>{
-        const current=hasPlanetDEM()?planetDemRevision():-1;
+        const current=hasPlanetDEM()?planetDemRevision():-3-waterRevision();
         if(current!==revision){
           revision=current;
           const [x,y]=line[0],[u,v]=line.at(-1)!;
@@ -330,7 +360,7 @@ function prepare(data:Survey,streamed:boolean) {
     if(deck){deck.length=offset;deck.rise=Math.min(5.2,.10*offset);}
   }
   function building(f:Feature) {
-    const revision=legacyCoast()?-2:hasPlanetDEM()?planetDemRevision():-1;
+    const revision=legacyCoast()?-2:hasPlanetDEM()?planetDemRevision():-3-waterRevision();
     if(f.projected&&f.revision===revision)return f.projected;
     const {height,ring,holes}=f.record;
     let base=Infinity,top=-Infinity;
@@ -478,7 +508,7 @@ function prepare(data:Survey,streamed:boolean) {
     return found;
   }
   const result={id:data.id,lat,lon,locate,building,entrance,cells,roof,paved,volumes,hasBridges,refreshDeck:(deck:BridgeDeck)=>updates.get(deck)!(),installed:localRegions.size,
-    trees:data.trees,treesAt,hasParks:data.parks.length>0,hasOrchards:data.parks.some(p=>p.cover==='orchard'),
+    trees:data.trees,treesAt,rowsAt,hasParks:data.parks.length>0,hasOrchards:data.parks.some(p=>p.cover==='orchard'),
     park,greenAt,streamed,contains:(y:number,x:number,margin=0)=>near(data,y,x,margin),
     advance,get ready(){return ready;},
     release:()=>{if(surveysByData.get(data)===result)surveysByData.delete(data);}};

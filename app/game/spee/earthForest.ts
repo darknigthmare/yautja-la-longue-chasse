@@ -1,5 +1,6 @@
 import {MathUtils} from 'three';
-import {citySurveys} from './planetObstacles.ts';
+import {cityIndexes,cityPaving,citySurveys} from './planetObstacles.ts';
+import {groundAt,townAt} from './streamedRegions.ts';
 import {surfaceBiome,surfacePoint} from './planetSurface.ts';
 import {geoToECEF} from './geo.ts';
 import {inverseGeo,type LatLon} from './planetGeodesy.ts';
@@ -22,10 +23,15 @@ function patch(p:{x:number;y:number;z:number},scale:number,salt:number){
   const face=(c:number)=>l(l(at(0,0,c),at(1,0,c),u),l(at(0,1,c),at(1,1,c),u),v);
   return l(face(0),face(1),w);
 }
+/** Cold felt by the trees: latitude, and height above it. Beyond 53, conifers. */
+export const chill=(lat:number,height:number)=>Math.abs(lat)+Math.max(0,height-300)*.012;
 /** Which tree stands on this land, and what share of the ground it takes. `grove`: from 0 to 1, open to dense. */
 export function standOf(biome:string,lat:number,height:number,shore:number,grove:number):[TreeKind,number]|null{
   const abs=Math.abs(lat),s=MathUtils.smoothstep;
-  if(biome==='forest'){const full=.18+.72*s(grove,.24,.5);return abs<17?['jungle',full]:abs>50||height>1100&&abs>28?['pine',full]:['oak',full*.9];}
+  if(biome==='rock'||biome==='ice'||biome==='sand')return null;
+  if(biome==='field')return ['oak',.006];
+  if(biome==='forest'){const full=.18+.72*s(grove,.24,.5);return abs<17?['jungle',full]:chill(lat,height)>53?['pine',full]:['oak',full*.9];}
+  if(biome==='scrub')return ['oak',.72];
   if(biome==='wetland')return ['palm',.34*s(grove,.4,.7)];
   if(biome==='grass')return abs<27?['acacia',.012+.07*s(grove,.55,.8)]:[abs>52?'pine':'oak',.004+.5*s(grove,.72,.86)];
   if(biome==='mountain')return height<2500?['pine',.5*s(grove,.42,.7)]:null;
@@ -44,18 +50,39 @@ function spotOf(row:number,col:number,u:number,v:number):LatLon{return {lat:(row
 /** Middle of a cell. */
 export const heartOf=(row:number,col:number)=>spotOf(row,col,.5,.5);
 
+const country=new Map<string,boolean>();let mapped=-1;
+/** Whether the woods of the open country hold this cell: outside every survey, or in a tile where nothing is built. */
+export function wild(row:number,col:number){
+  const revision=planetDemRevision();
+  if(revision!==mapped||country.size>20000){mapped=revision;country.clear();}
+  const key=row+':'+col;let is=country.get(key);
+  if(is===undefined){
+    const heart=heartOf(row,col),around=cityIndexes(heart.lat,heart.lon,cellSide);
+    country.set(key,is=around.every(d=>d.streamed)&&!townAt(heart.lat,heart.lon));
+  }
+  return is;
+}
+
 /** The trees of a cell: always the same ones, wherever the hunter comes from. */
 export function treesIn(row:number,col:number):Tree[]{
   const heart=heartOf(row,col),trees:Tree[]=[];
-  if(Math.abs(heart.lat)>82||citySurveys(heart.lat,heart.lon,cellSide).length)return trees;
+  if(Math.abs(heart.lat)>82||!wild(row,col))return trees;
+  const surveys=citySurveys(heart.lat,heart.lon,cellSide);
   for(let a=0;a<across;a++)for(let b=0;b<across;b++){
     const u=col*across+a,v=row*across+b,at=spotOf(row,col,(a+.12+.76*hash(u,v,1))/across,(b+.12+.76*hash(u,v,2))/across),p=surfacePoint(at.lat,at.lon);
     if(p.wet||p.shore<4||p.harbour&&p.harbour>.3)continue;
-    const here=geoToECEF({...at,altitude:0}),stand=standOf(surfaceBiome(at.lat,at.lon,p.height),at.lat,p.height,p.shore,patch(here,58,1)*.72+patch(here,17,2)*.28);
+    const here=geoToECEF({...at,altitude:0}),land=groundAt(at.lat,at.lon),grove=patch(here,58,1)*.72+patch(here,17,2)*.28;
+    // Orchards are planted with the towns. A surveyed wood has no clearing but its own.
+    if(land?.kind==='orchard')continue;
+    const low=land?.kind==='scrub';
+    const biome=surfaceBiome(at.lat,at.lon,p.height),open=biome==='forest'&&land?.woods?'grass':biome;
+    if(land?.kind==='forest'&&p.height>2450)continue;
+    const stand=standOf(land?.kind==='park'?'grass':land?.kind||open,at.lat,p.height,p.shore,land?.kind==='forest'?.4+.3*grove:grove);
     if(!stand||hash(u,v,3)>stand[1])continue;
+    if(surveys.length&&(cityPaving(at.lat,at.lon,surveys)||surveys.some(d=>{const q=d.locate(at.lat,at.lon);return d.roof(q.x,q.z,1.6)!==null;})))continue;
     const old=hash(u,v,4),shade=.8+.34*hash(u,v,5);
-    trees.push({...at,height:p.height,kind:stand[0]==='oak'&&patch(here,41,3)>.66?'pine':stand[0]==='jungle'&&old<.12?'palm':stand[0],
-      twist:hash(u,v,6),size:old<.17?.26+old:.6+.55*Math.sqrt(old),tone:[shade*(.94+.2*hash(u,v,7)),shade,shade*.95]});
+    trees.push({...at,height:p.height,kind:stand[0]==='oak'&&(low?old>.94:patch(here,41,3)>.66)?'pine':stand[0]==='jungle'&&old<.12?'palm':stand[0],
+      twist:hash(u,v,6),size:low&&old<=.94?.13+.24*old:old<.17?.26+old:.6+.55*Math.sqrt(old),tone:[shade*(.94+.2*hash(u,v,7)),shade*(low?.9:1),shade*(low?.8:.95)]});
   }
   return trees;
 }

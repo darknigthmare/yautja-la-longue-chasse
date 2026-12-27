@@ -263,12 +263,29 @@ test('Moving the fine window keeps correctly located old pixels until the next c
   await new Promise(resolve=>setTimeout(resolve,1));
   assert.equal(stream.status().pending,true);
   assert.equal(stream.status().bytes,8*1024**2);
-  assert.equal(stream.update({...move,onFoot:true}),false);
-  near(stream.sample(0,0).height,8191.5);
-  assert.equal(stream.update(move),true);
+  // The walker stands on the same metre in both: the relief may follow the walk.
+  assert.equal(stream.update({...move,onFoot:true}),true);
+  assert.equal(stream.update(move),false);
   near(stream.sample(0,.015).height,8192);
   near(stream.sample(0,0).height,100);
   assert.equal(stream.status().bytes,6.75*1024**2);
+});
+
+test('Relief that would lift or drop the walker waits for the next flight',async()=>{
+  let level=100;
+  const {stream,load,advance}=run(async()=>flat(level));
+  const start={...position(),agl:10},walk={...start,lon:.03,agl:0,onFoot:true};
+  // Nothing is measured yet: a first survey never appears underfoot.
+  stream.toggle(true);
+  assert.equal(stream.update({...start,onFoot:true}),false);
+  assert.equal(stream.status().loading,false);
+  for(let i=0;i<3;i++)await load(start);
+  near(stream.sample(0,.03).height,100);
+  level=130;
+  stream.update(walk);advance(351);
+  for(let i=0;i<4;i++){assert.equal(stream.update(walk),false);await new Promise(resolve=>setTimeout(resolve,1));}
+  near(stream.sample(0,.03).height,100);
+  assert.equal(stream.update({...walk,onFoot:false}),true);
 });
 
 test('Local z20 works across the antimeridian with seven-digit x and sub-metre spacing',async()=>{

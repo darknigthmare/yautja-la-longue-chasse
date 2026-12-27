@@ -2,6 +2,7 @@ import * as T from 'three';
 import type { Visibility } from './Visibility.ts';
 import { geoToECEF, WGS84 } from './geo.ts';
 import { surfacePoint, surfaceBiome } from './planetSurface.ts';
+import {greenAt,groundAt,townAt,type Ground} from './streamedRegions.ts';
 
 const rad=Math.PI/180;
 const a=WGS84.a,b=WGS84.b,flatten=a*a/(b*b)-1;
@@ -15,6 +16,7 @@ function pigment(c:number,d:number,t:number) {
   return channel(16)|channel(8)|channel(0);
 }
 
+const mapped:Record<Exclude<Ground,''>,number>={forest:0x3d4f2b,orchard:0x6d7a42,scrub:0x737a48,park:0x64803f,grass:0x74894a,field:0xa39660,wetland:0x5d6b43,sand:0xd3bd8e,rock:swatch.mountain,ice:swatch.ice};
 // The cover atlas is categorical. Feather its land colours across adjacent
 // cell centres, preserving the height and shoreline masks independently.
 function landColor(p:ReturnType<Chart['project']>) {
@@ -216,12 +218,15 @@ export class GroundRing {
         const hit=cached&&cached.i===i&&cached.j===j;
         const p=hit?cached.p:chart.project(i*s,j*s);
         if(hit)this.stats.reused++;else this.stats.sampled++;
-        const c=landColor(p);
+        const lies=p.wet?undefined:groundAt(p.lat,p.lon)?.kind;
+        const town=p.wet?undefined:townAt(p.lat,p.lon),land=lies?mapped[lies]:landColor(p);
+        // Between the walls of a town the ground is paved, except where the survey shows a lawn.
+        const c=town&&!greenAt(p.lat,p.lon)?pigment(land,0x8d877d,town.weight*.9):land;
         this.position.setXYZ(k,p.x,p.y,p.z);
         this.grid.setXY(k,i*s,j*s);
         this.harbour.setXY(k,p.height,p.harbour??0);
-        this.tint.setXYZW(k,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,p.biome==='mountain'?1:0);
-        this.data.setXYZW(k,s,p.shore,p.biome==='desert'?1:0,p.biome==='ice'?1:0);
+        this.tint.setXYZW(k,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,(lies?lies==='rock':p.biome==='mountain')?1:0);
+        this.data.setXYZW(k,s,p.shore,(lies?lies==='sand':p.biome==='desert')?1:0,(lies?lies==='ice':p.biome==='ice')?1:0);
         // Encode the centreline in normal form. Interpolating a common
         // intercept rather than unrelated endpoint distances lets one
         // valid edge carry a narrow channel across a coarse triangle.
@@ -229,7 +234,7 @@ export class GroundRing {
           const dx=Math.sin(p.flow),dz=-Math.cos(p.flow);
           const intercept=p.lateral+p.x*dz-p.z*dx;
           this.stream.setXYZW(k,intercept,p.width*.5,dx,dz);
-        } else this.stream.setXYZW(k,0,p.inland?1:0,0,0);
+        } else this.stream.setXYZW(k,0,p.inland==='river'?2:p.inland?1:0,0,0); // 2: silt of a river without a known current
       }
       // Preserve the same diagonal as the coarser cell during the transition.
       const pos=this.position.array,coarse=this.coarser.array;

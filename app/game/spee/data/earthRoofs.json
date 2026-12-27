@@ -1,0 +1,21 @@
+{
+  "note": "Teintes de toits et de murs par région, quand le relevé ne donne pas la couleur du bâtiment. La première région qui contient le lieu l'emporte. brick : part de murs en brique ; shutters : part de façades à volets et balcons ; tower : hauteur en mètres à partir de laquelle un immeuble sans matériau connu est une tour de verre.",
+  "regions": [
+    {"name": "France du Nord", "box": [-5, 46.4, 6.4, 50.4], "brick": 0.04, "shutters": 0.06, "tower": 62, "roofs": ["8e969c", "788791", "a3a5a3", "687379", "8a6f62"], "walls": ["e9dfc8", "e2d6bc", "d9cfb9", "efe6d3", "d6cdbd"]},
+    {"name": "Îles Britanniques", "box": [-11, 49.8, 2, 61], "brick": 0.62, "shutters": 0.06, "tower": 48, "roofs": ["5d646b", "6d6f72", "7a5a4c", "525a62"], "walls": ["d9d2c4", "cfc6b4", "e4ded2", "bcb4a6"]},
+    {"name": "Nord et Bénélux", "box": [2, 50, 13, 58], "brick": 0.5, "shutters": 0.06, "tower": 48, "roofs": ["8a4b3b", "6f7276", "9b5641", "5f666c"], "walls": ["e3dccd", "d5cbb9", "ece6da", "c8bfae"]},
+    {"name": "Scandinavie", "box": [4, 55, 32, 72], "brick": 0.2, "shutters": 0.06, "tower": 45, "roofs": ["55606a", "7c4438", "6c757b", "4c5257"], "walls": ["e8dcbc", "dcb98a", "d9cbb8", "c98f6b", "ece8dd"]},
+    {"name": "Méditerranée", "box": [-10, 35, 30, 46.4], "brick": 0.04, "shutters": 0.66, "tower": 45, "roofs": ["c47552", "ab644d", "c57850", "b87358", "d8c8a8"], "walls": ["f1dfbb", "ffdda7", "f0bc9b", "f8e8d2", "e5ddd7", "d4c0a3"]},
+    {"name": "Europe centrale", "box": [6, 45.5, 24, 55], "brick": 0.12, "shutters": 0.06, "tower": 48, "roofs": ["a8543c", "9c4a35", "8b4a3a", "7e7a74", "b0634a"], "walls": ["efe3c8", "e8d7ae", "e6dccb", "d9d3c6", "e9cda4"]},
+    {"name": "Europe orientale et Sibérie", "box": [22, 44, 180, 78], "brick": 0.3, "shutters": 0.06, "tower": 60, "roofs": ["767b7d", "8d9294", "6b6562", "7f5a4c"], "walls": ["ddd6c8", "cfcabe", "e6dcc2", "b9b4aa"]},
+    {"name": "Maghreb et Proche-Orient", "box": [-18, 12, 60, 37.5], "brick": 0.05, "shutters": 0.4, "tower": 60, "roofs": ["d9cdb8", "c9bda8", "bfb5a4", "a9a197"], "walls": ["e8dabd", "d9c6a1", "efe6d4", "cdb793"]},
+    {"name": "Amérique du Nord", "box": [-170, 24.5, -52, 72], "brick": 0.55, "shutters": 0.06, "tower": 40, "roofs": ["8b8d8e", "6d7173", "a9a9a5", "5c5a57", "7b6a5e"], "walls": ["d8d2c6", "c9beac", "e6e0d5", "b8ab98"]},
+    {"name": "Amérique latine", "box": [-118, -56, -34, 24.5], "brick": 0.28, "shutters": 0.45, "tower": 50, "roofs": ["b0705a", "a9a59d", "8f9190", "9b5c48", "c3b8a6"], "walls": ["eadcc0", "e3b98f", "d9d3c8", "cfa98a", "c3d0cf"]},
+    {"name": "Japon", "box": [128, 30, 146, 46], "brick": 0.05, "shutters": 0.06, "tower": 60, "roofs": ["4f5a66", "6b7177", "8a8f92", "5b5350"], "walls": ["e4e0d8", "d2ccc1", "c1bbb0", "ece9e2"]},
+    {"name": "Chine et Corée", "box": [73, 21, 132, 50], "brick": 0.12, "shutters": 0.06, "tower": 110, "roofs": ["8f9395", "a5a39e", "6e7478", "7a5b50"], "walls": ["dcd5c8", "cdbfa9", "e6e0d6", "b8a891"]},
+    {"name": "Asie du Sud", "box": [60, 5, 98, 36], "brick": 0.24, "shutters": 0.06, "tower": 60, "roofs": ["c4bbab", "aaa297", "b5a48c", "8f8a83"], "walls": ["e6d6b6", "dcb58c", "d3c9b8", "c7d1c9"]},
+    {"name": "Asie du Sud-Est", "box": [92, -12, 155, 25], "brick": 0.06, "shutters": 0.06, "tower": 55, "roofs": ["9a5a47", "8c8f90", "a86c55", "76797a"], "walls": ["e9e1cf", "d8c9ad", "dfe0d8", "c8bfae"]},
+    {"name": "Afrique subsaharienne", "box": [-18, -35, 52, 15], "brick": 0.2, "shutters": 0.06, "tower": 45, "roofs": ["9a9c9b", "8a6350", "a8784f", "77797a"], "walls": ["d9c39d", "c9a77b", "e3d9c4", "b99a78"]},
+    {"name": "Océanie", "box": [110, -50, 180, -9], "brick": 0.4, "shutters": 0.06, "tower": 45, "roofs": ["8d5545", "7e8486", "a3a5a2", "5f656a"], "walls": ["e2dac9", "d0c4ae", "ece7dc", "bfb09a"]}
+  ]
+}

@@ -171,9 +171,10 @@ export class PlanetGround {
   readonly grass=new EarthGrass();
   readonly woods=new EarthWoods();
   private relief='';
-  private woodland=new Woodland(true);
+  readonly woodland=new Woodland(true);
   private scans=new SurveyMeshes();
-  get woodlandStats(){return this.woodland.stats;}
+  /** The surveyed trees of the towns and the woods of the open country. */
+  get woodlandStats(){const town=this.woodland.stats,wild=this.woods.stats;return {...town,trees:town.trees+wild.trees,drawn:town.drawn+wild.drawn};}
   private details=new T.Group();
   get scanStats(){return this.scans.stats;}
   private quayMaterial=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
@@ -269,8 +270,9 @@ export class PlanetGround {
     const yards=fieldKit().snapshot().sites,relief=planetDemRevision()+':'+cutRevision()+yards.map(y=>','+y.lat+y.lon+!!y.base).join('');this.woods.yards=yards;
     if(this.relief!==relief){this.relief=relief;this.grass.uproot();this.woods.uproot();}
     const hull=frame.ship?chart.project(...this.place(chart,frame.ship.lat,frame.ship.lon)):!frame.onFoot&&agl<42?eye:null;
-    this.woods.update(chart,eye.x,eye.z,agl,time,frame.dt,frame.thermal,hull,visibility?.camera);
+    this.woodland.handover=agl<900?this.woods.reach*.84:0;
     this.woodland.update(frame,chart,visibility);
+    this.woods.update(chart,eye.x,eye.z,agl,time,frame.dt,frame.thermal,hull,visibility?.camera,this.woodland.guests);
     this.scans.update(frame,chart);
     if(agl<105)this.docks(frame,here,chart);
     if(agl>=25&&agl<105&&!frame.thermal&&this.quay?.visible)visibility?.surface?.quays?.push(this.quay);

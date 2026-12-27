@@ -1,14 +1,20 @@
 import type {Survey} from './planetObstacles.ts';
 
-import {publicDoor,crossingType,type Crossing,coverKind,vectorBuilding,streetStyle} from './osmStyles.ts';
+import {publicDoor,crossingType,type Crossing,coverKind,landKind,vectorBuilding,streetStyle} from './osmStyles.ts';
 
 // MVT 2.1 / OpenMapTiles. Buildings, roads and vegetation. All coordinates
 // stay in tile space until clipping, so adjacent edges share the same posts.
 const decoder=new TextDecoder();
 type Tile={x:number;y:number;z?:number};
 type Point=[number,number];
+/** Points of interest whose walls are of stone. */
+const stately=new Set(['place_of_worship','castle','museum','town_hall','monument','courthouse']);
 const level=(z:number)=>Number.isInteger(z)&&z>=14&&z<=17;
 export const vectorLimit=4*1024*1024;
+// A tile of the centre of Paris holds some 50,000 corners of buildings: below that a real city shows holes.
+const full={corners:80000,buildings:12000,streets:20000,greens:2000,leaves:32000,trees:4096};
+/** For small machines and slow lines. */
+const lean={corners:12000,buildings:2000,streets:2000,greens:256,leaves:4096,trees:512};
 const invalid=()=>new RangeError('Tuile vectorielle invalide ou trop dense.');
 
 export function vectorCell(lat:number,lon:number,z=14):Tile|null{
@@ -123,7 +129,7 @@ function segment(a:Point,b:Point):[Point,Point]|null{
 }
 const widths=new Map(Object.entries({motorway:14,trunk:12,primary:10,secondary:8,tertiary:7,minor:5,
   street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2,steps:2}));
-function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
+function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
   const z=p.z??14;
   if(!level(z))throw invalid();
   const size=2**z;
@@ -133,8 +139,9 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
     origin:geo(p,.5,.5),buildings:[],parks:[],water:[],roads:[],trees:[]};
   const point=([x,y]:Point)=>geo(p,x,y);
   let vertices=0,streets=0,features=0;
-  let leaves=0;
+  let leaves=0,shores=0,grounds=0;
   const trees=new Set<string>();
+  const outlines:{shell:Survey['buildings'][number];size:number}[]=[],monuments:(Point&{sacred?:boolean})[]=[];
   const doors=new Map<string,boolean>(),crossings=new Map<string,Crossing>();
   // Join only equal vertices in this survey. No nearest-building guess
   // across a street, no arbitrary names, addresses or external identifiers.
@@ -168,15 +175,16 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
       yield;
     }
     const blocks=name==='building';
+    const water=name==='water'||name==='ocean'||name==='water_polygons';
     const green=name==='landcover'||name==='landuse'||name==='park'||name==='natural'||name==='poi'||name==='tree';
     const marks=name==='entrance'||name==='crossing'||name==='transportation_point';
-    if(!marks&&!blocks&&!green&&name!=='transportation'&&name!=='road')continue;
+    if(!marks&&!blocks&&!green&&!water&&name!=='transportation'&&name!=='road')continue;
     if(extent<256||extent>1048576)throw invalid();
     let batch=0;
     for(const item of items){
       if(++batch%32===0)yield;
-      if(item.byteLength>131072)continue;
-      if(!marks&&!green&&(blocks?(vertices>=12000||survey.buildings.length>=2000):streets>=2000))break;
+      if(item.byteLength>131072){if(water)shores=Infinity;continue;}
+      if(!marks&&!green&&!water&&(blocks?(vertices>=most.corners||survey.buildings.length>=most.buildings):streets>=most.streets))break;
       const props=new Map<string,string|number>();
       let geom:Uint8Array|undefined,type=0;
       new Wire(item).fields((k,v)=>{
@@ -192,7 +200,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
           }
         }
       });
-      if(!geom||geom.length>65536)continue;
+      if(!geom||geom.length>65536){if(water&&geom)shores=Infinity;continue;}
       if(type===1){
         const get=(k:string)=>props.get(k);
         const entrance=props.has('entrance'),crossing=crossingType(get);
@@ -207,12 +215,16 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
         }
       }
       if(marks)continue;
+      if(type===1&&name==='poi'&&stately.has(String(props.get('class')))&&monuments.length<512){
+        for(const [p] of paths(geom,extent))if(p&&p[0]>=0&&p[1]>=0&&p[0]<=1&&p[1]<=1)monuments.push(Object.assign(point(p),{sacred:props.get('class')==='place_of_worship'}));
+        continue;
+      }
       if(green){
         const kind=props.get('subclass')??props.get('natural')??props.get('class')??name;
-        if(type===1&&(kind==='tree'||name==='tree')&&trees.size<512){
+        if(type===1&&(kind==='tree'||name==='tree')&&trees.size<most.trees){
           // Half-open tile edges ensure one owner per trunk, even in buffers.
           for(const [p] of paths(geom,extent)){
-            if(trees.size>=512)break;
+            if(trees.size>=most.trees)break;
             if(!p||p[0]<0||p[1]<0||p[0]>=1||p[1]>=1)continue;
             const key=p.join(',');
             if(!trees.has(key)){trees.add(key);survey.trees.push(point(p));}
@@ -220,14 +232,26 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
           continue;
         }
         const cover=coverKind(kind)??coverKind(props.get('class'));
-        if(!cover||type!==3||survey.parks.length>=256||leaves>=4096)continue;
+        const land=cover?undefined:landKind(kind)??landKind(props.get('class'));
+        if(land&&type===3&&grounds<most.leaves){
+          let whole:NonNullable<Survey['lands']>[number]|undefined;
+          for(const raw of paths(geom,extent)){
+            const hole=area(raw)<0,ring=clipped(raw);
+            if(!hole)whole=undefined;
+            if(ring.length<3||Math.abs(area(ring))<1e-10)continue;
+            grounds+=ring.length;
+            if(hole){if(whole)(whole.holes??=[]).push(ring.map(point));}
+            else (survey.lands??=[]).push(whole={kind:land,ring:ring.map(point)});
+          }
+        }
+        if(!cover||type!==3||survey.parks.length>=most.greens||leaves>=most.leaves)continue;
         let outer:Survey['parks'][number]|undefined;
         for(const raw of paths(geom,extent)){
           const hole=area(raw)<0;
           if(!hole)outer=undefined;
           const ring=clipped(raw);
           if(ring.length<3||Math.abs(area(ring))<1e-10)continue;
-          if(leaves+ring.length>4096||(!hole&&survey.parks.length>=256))break;
+          if(leaves+ring.length>most.leaves||(!hole&&survey.parks.length>=most.greens))break;
           leaves+=ring.length;
           if(hole){if(outer)(outer.holes??=[]).push(ring.map(point));}
           else{
@@ -237,16 +261,42 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
         }
         continue;
       }
+      if(water){
+        // The class says at which level it lies. Pools and dry beds stay ground.
+        const kind=name==='ocean'?'ocean':String(props.get('class')??props.get('kind')??'lake');
+        if(type!==3||kind==='swimming_pool'||props.get('intermittent')===1||props.get('brunnel')==='tunnel')continue;
+        const level=kind==='ocean'?'ocean':kind==='river'||kind==='canal'||kind==='stream'?'river':'lake';
+        let outer:Survey['water'][number]|undefined;
+        for(const raw of paths(geom,extent)){
+          const hole=area(raw)<0;
+          if(!hole)outer=undefined;
+          const ring=clipped(raw);
+          if(ring.length<3||Math.abs(area(ring))<1e-10)continue;
+          shores+=ring.length;
+          if(shores>24000)break;
+          if(hole){if(outer)(outer.holes??=[]).push(ring.map(point));}
+          else survey.water.push(outer={id:id+'-e'+survey.water.length,kind:level,ring:ring.map(point)});
+        }
+        continue;
+      }
       if(type!==(blocks?3:2))continue;
       if(blocks){
         const style=vectorBuilding(props);
+        // The outline of a building surveyed part by part would swallow its towers and naves.
+        const hidden=props.get('hide_3d')===1;
         let outer:Survey['buildings'][number]|undefined;
         for(const raw of paths(geom,extent)){
           const hole=area(raw)<0;
           if(!hole)outer=undefined;
           const ring=clipped(raw);
           if(ring.length<3||Math.abs(area(ring))<1e-10)continue;
-          if(vertices+ring.length>12000||survey.buildings.length>=2000)break;
+          if(vertices+ring.length>most.corners||survey.buildings.length>=most.buildings)break;
+          if(hidden){
+            const size=Math.abs(area(ring)),last=outlines.at(-1);
+            if(!hole){if(outlines.length>=4096)break;outlines.push({shell:outer={id:id+'-o'+outlines.length,...style,clipped:true,ring:ring.map(point)},size});}
+            else if(outer&&last){last.size-=size;(outer.holes??=[]).push(ring.map(point));}
+            continue;
+          }
           vertices+=ring.length;
           if(hole){if(outer)(outer.holes??=[]).push(ring.map(point));}
           else{
@@ -267,7 +317,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
           // Preserve the full continuous centreline so intermediate nodes
           // do not send the bridge back down to water level.
           let span:Survey['roads'][number]|undefined;
-          for(let j=1;j<line.length&&streets<2000;j++){
+          for(let j=1;j<line.length&&streets<most.streets;j++){
             const ends=segment(line[j-1],line[j]);
             if(!ends){span=undefined;continue;}
             const [a,b]=ends.map(point),last=span?.line.at(-1);
@@ -282,6 +332,38 @@ function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
         }
       }
     }
+  }
+  // Half a coastline would drown the land: too dense a tile keeps the world survey.
+  if(shores>24000){survey.water=[];survey.hydro=false;}else if(shores)survey.hydro=true;
+  // Churches, castles and museums are of stone, with all the parts of the same building.
+  const within=([x,y]:readonly number[],ring:number[][])=>{
+    let inside=false;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[c,d]=ring[j];if((b>y)!==(d>y)&&x<a+(y-b)*(c-a)/(d-b))inside=!inside;}
+    return inside;
+  };
+  // Some palaces are only surveyed in part: their outline then stays, and the parts rise out of it.
+  const cell=survey.bounds;
+  const heartOf=(ring:number[][])=>[ring.reduce((s,p)=>s+p[0],0)/ring.length,ring.reduce((s,p)=>s+p[1],0)/ring.length];
+  for(const {shell,size} of outlines){
+    yield;
+    let west=Infinity,south=Infinity,east=-Infinity,north=-Infinity,covered=0;
+    for(const [x,y] of shell.ring){west=Math.min(west,x);east=Math.max(east,x);south=Math.min(south,y);north=Math.max(north,y);}
+    for(const b of survey.buildings){
+      const [x,y]=b.ring[0];
+      if(b===shell||x<west||x>east||y<south||y>north||!within(heartOf(b.ring),shell.ring))continue;
+      covered+=Math.abs(area(b.ring.map(([u,v]):Point=>[(u-cell[0])/(cell[2]-cell[0]),(v-cell[1])/(cell[3]-cell[1])])));
+    }
+    if(covered<size*.7&&vertices+shell.ring.length<=most.corners&&survey.buildings.length<most.buildings){vertices+=shell.ring.length;survey.buildings.push(shell);}
+  }
+  const shells=monuments.length?outlines.map(o=>({ring:o.shell.ring,of:monuments.filter(p=>within(p,o.shell.ring))})).filter(s=>s.of.length):[];
+  for(let i=0;monuments.length&&i<survey.buildings.length;i++){
+    if(i%64===0)yield;
+    const b=survey.buildings[i],heart=heartOf(b.ring);
+    const mine=monuments.filter(p=>Math.abs(p[0]-heart[0])<.004&&Math.abs(p[1]-heart[1])<.003&&within(p,b.ring))
+      .concat(shells.filter(s=>within(heart,s.ring)).flatMap(s=>s.of));
+    if(!mine.length)continue;
+    b.material??='stone';
+    if(mine.some(p=>p.sacred))b.sacred=true;
   }
   if(doors.size)for(const b of survey.buildings){
     if(b.clipped||b.closed)continue;
@@ -315,8 +397,8 @@ async function yieldToGame(){
 }
 
 export async function streamVectorTile(p:Tile,bytes:Uint8Array,signal:AbortSignal,
-  pause:()=>Promise<void>=yieldToGame,clock=()=>performance.now()){
-  const steps=decodeTile(p,bytes);
+  pause:()=>Promise<void>=yieldToGame,clock=()=>performance.now(),small=false){
+  const steps=decodeTile(p,bytes,small?lean:full);
   for(;;){
     signal.throwIfAborted();
     const until=clock()+1.6;

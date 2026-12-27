@@ -114,7 +114,7 @@ import { World } from './World';
 import {planetStreets} from './planetStreets';
 import {waitAtRefuge} from './earthFlood';
 import {selectScans} from './planetScans';
-import {updatePlanetDEM,closePlanetDEM} from './planetDEM';
+import {updatePlanetDEM,closePlanetDEM,planetDemRevision} from './planetDEM';
 import {PlanetEcology,ecologySight,type EcologySight} from './planetEcology';
 import {archiveEntries,fieldRecord,framePrint,persistJournal,restoreJournal,type FieldRecord} from './planetJournal';
 import {entryHeat,SCAN_COST} from './planetOperation';
@@ -1897,10 +1897,10 @@ export class Expedition {
             frame.pitch=clamp(frame.pitch+controls.pitch*dt+look.pitch,-1.55,1.55);
           }else{
             const terrain=updatePlanetDEM(flight);
-            const structures=planetStreets.update(flight);
+            const laid=planetDemRevision(),structures=planetStreets.update(flight);
             if(terrain||structures){
-              rebasePlanetFlight(flight,this.hull);
-              if(terrain)this.globalView?.invalidateTerrain();
+              if(!flight.onFoot)rebasePlanetFlight(flight,this.hull);
+              if(terrain||laid!==planetDemRevision())this.globalView?.invalidateTerrain();
             }
             this.scanTime=Math.max(0,this.scanTime-dt);
             flight.heading+=look.yaw;

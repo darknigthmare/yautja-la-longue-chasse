@@ -2,6 +2,8 @@
 // extracts. No free text, URLs, names or arbitrary OSM tags are retained.
 export type BuildingStyle={
   clipped?:true;
+  /** A place of worship: bare stone and high pointed windows. */
+  sacred?:true;
   // A vertex index, never an address. Only explicitly public nodes qualify.
   publicDoor?:number;
   closed?:true;
@@ -12,6 +14,17 @@ export type BuildingStyle={
 };
 export type Cover='forest'|'orchard'|'grass'|'scrub'|'park';
 
+/** Bare or farmed land: no wood grows there, and the ground shows what it is. */
+export type Land='rock'|'ice'|'sand'|'field'|'wetland';
+export function landKind(value:unknown):Land|undefined{
+  switch(value){
+    case 'rock':case 'bare_rock':case 'scree':return 'rock';
+    case 'ice':case 'glacier':case 'ice_shelf':return 'ice';
+    case 'sand':case 'beach':case 'dune':return 'sand';
+    case 'farmland':case 'farm':case 'vineyard':case 'plant_nursery':case 'allotments':return 'field';
+    case 'wetland':return 'wetland';
+  }
+}
 export function coverKind(value:unknown):Cover|undefined{
   switch(value){
     case 'forest':case 'wood':return 'forest';
@@ -46,6 +59,22 @@ export function crossingType(get:(key:string)=>unknown):Crossing|undefined{
   if(kind==='crossing'&&crossing!=='unmarked'&&crossing!=='no'&&get('crossing:markings')!=='no')return 'marked';
 }
 
+// The names mappers use most, as the web defines them.
+const names:Record<string,string>={white:'ffffff',black:'000000',grey:'808080',gray:'808080',silver:'c0c0c0',lightgrey:'d3d3d3',lightgray:'d3d3d3',
+  darkgrey:'a9a9a9',darkgray:'a9a9a9',dimgray:'696969',dimgrey:'696969',beige:'f5f5dc',ivory:'fffff0',cream:'fffdd0',tan:'d2b48c',wheat:'f5deb3',linen:'faf0e6',
+  yellow:'ffff00',lightyellow:'ffffe0',gold:'ffd700',orange:'ffa500',red:'ff0000',darkred:'8b0000',maroon:'800000',brown:'a52a2a',sandybrown:'f4a460',
+  pink:'ffc0cb',salmon:'fa8072',green:'008000',darkgreen:'006400',lightgreen:'90ee90',olive:'808000',teal:'008080',blue:'0000ff',lightblue:'add8e6',
+  darkblue:'00008b',navy:'000080',purple:'800080',khaki:'f0e68c',peachpuff:'ffdab9',burlywood:'deb887',chocolate:'d2691e',sienna:'a0522d',firebrick:'b22222'};
+/** A mapped colour as #rrggbb. Paint in the sun is never as vivid as a screen: pure tones are toned down to masonry. */
+function shade(value:unknown){
+  if(typeof value!=='string')return;
+  const v=value.trim().toLowerCase(),short=v.match(/^#([a-f\d])([a-f\d])([a-f\d])$/);
+  const hex=/^#[a-f\d]{6}$/.test(v)?v.slice(1):short?short.slice(1).map(c=>c+c).join(''):names[v.replace(/[\s_-]/g,'')];
+  if(!hex)return;
+  if(v[0]==='#')return '#'+hex;
+  const rgb=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)),mean=(rgb[0]+rgb[1]+rgb[2])/3;
+  return '#'+rgb.map(c=>Math.round(Math.min(238,Math.max(38,mean+(c-mean)*.55))).toString(16).padStart(2,'0')).join('');
+}
 export function buildingStyle(get:(key:string)=>unknown,height:number):BuildingStyle{
   const result:BuildingStyle={};
   if(get('closed')===true||restrictedBuilding(get))result.closed=true;
@@ -54,16 +83,16 @@ export function buildingStyle(get:(key:string)=>unknown,height:number):BuildingS
   const rise=metric(get('roof:height')??get('roof_height')??get('roofHeight'));
   const shape=get('roof:shape')??get('roof_shape')??get('roofShape');
   const material=get('building:material')??get('material');
-  const wall=get('building:colour')??get('building:color')??get('wallColor');
-  const roof=get('roof:colour')??get('roof:color')??get('roofColor');
+  const wall=shade(get('building:colour')??get('building:color')??get('colour')??get('wallColor'));
+  const roof=shade(get('roof:colour')??get('roof:color')??get('roofColor'));
   if(Number.isInteger(levels)&&levels>=1&&levels<=250)result.levels=levels;
   if(bottom>0&&bottom<=height-1)result.minHeight=bottom;
   if(shape==='gabled'||shape==='hipped'||shape==='pyramidal'||shape==='flat')result.roofShape=shape;
   if(rise>0&&rise<=Math.min(50,height-(result.minHeight??0)-1))result.roofHeight=rise;
   if(material==='brick'||material==='glass'||material==='concrete'||material==='plaster'||
     material==='stone'||material==='wood')result.material=material;
-  if(typeof wall==='string'&&/^#[a-f\d]{6}$/i.test(wall))result.wallColor=wall;
-  if(typeof roof==='string'&&/^#[a-f\d]{6}$/i.test(roof))result.roofColor=roof;
+  if(wall)result.wallColor=wall;
+  if(roof)result.roofColor=roof;
   return result;
 }
 export function vectorBuilding(tags:Map<string,string|number>){

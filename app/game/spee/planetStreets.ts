@@ -1,9 +1,9 @@
 import {earthBudget,type EarthBudget,type ReleaseMapSlot} from './earthBudget.ts';
 import {advanceGeo} from './planetGeodesy.ts';
-import {streamedRegions,type Survey} from './planetObstacles.ts';
+import {noteTile,streamedRegions,type Survey} from './streamedRegions.ts';
 import {streamVectorTile,vectorCell,vectorLimit,vectorTileName} from './planetVector.ts';
 
-const limit=9,cacheLimit=3;
+const limit=9,cacheLimit=3,walkLimit=30;
 type Position={lat:number;lon:number;agl:number;speed:number;course?:number;onFoot:boolean;landing:boolean;auto:boolean;target:{lat:number;lon:number}|null};
 type Request={key:string;x:number;y:number;z:number};
 const endpoint='https://tiles.openfreemap.org/planet';
@@ -75,6 +75,12 @@ export function streetWindow(lat:number,lon:number,z=14){
   return items.sort((a,b)=>distance(a)-distance(b));
 }
 
+/** Far enough for its ground, water and walls to change nothing near the walker. */
+function clearOf({bounds:[w,s,e,n]}:Survey,f:{lat:number;lon:number}){
+  const across=111320*Math.cos(f.lat*Math.PI/180);
+  return Math.hypot(across*Math.max(w-f.lon,f.lon-e,0),111320*Math.max(s-f.lat,f.lat-n,0))>420;
+}
+
 export class StreetStream {
   private readonly budget?:EarthBudget;
   constructor(budget?:EarthBudget){this.budget=budget;}
@@ -89,8 +95,7 @@ export class StreetStream {
   private focus='';
   private queue:Request[]=[];
   // One retired column of the 3×3 window, outside collision ownership.
-  // Each survey has at most 12,000 building, 4,000 road and 4,096 cover
-  // vertices, plus 512 individually mapped trees.
+  // The decoder bounds each survey, less for small machines.
   private readonly retired=new Map<string,Survey>();
   private readonly totals={requested:0,committed:0,evicted:0,aborted:0,reused:0};
   private zoom=14;
@@ -124,7 +129,7 @@ export class StreetStream {
     this.failures=0;this.wake=0;this.retry=0;this.stableAt=0;this.unavailable=false;
   }
   close(){
-    this.select(null);this.totals.evicted+=streamedRegions.size;streamedRegions.clear();this.fresh=false;
+    this.select(null);this.totals.evicted+=streamedRegions.size;streamedRegions.forEach(d=>noteTile(d,-1));streamedRegions.clear();this.fresh=false;
   }
 
   private async load(item:Request,release?:ReleaseMapSlot){
@@ -149,8 +154,10 @@ export class StreetStream {
         raw=await bytes(new Blob([new Uint8Array(raw)]).stream().pipeThrough(new DecompressionStream('gzip')));
       }
       if(c.signal.aborted)return;
-      const data=await streamVectorTile({x,y,z},raw,c.signal);
+      const data=await streamVectorTile({x,y,z},raw,c.signal,undefined,undefined,!!this.budget?.limited);
       if(c.signal.aborted||this.active.get(key)!==c)return;
+      // A world tile without any water layer is all land.
+      data.hydro??=this.mode==='world';
       this.waiting.set(key,data);
       this.failures=0;result='ok';
     }catch{
@@ -175,15 +182,19 @@ export class StreetStream {
   // Commit one decoded tile at a frame boundary. No callback mutates live
   // collision data, including when a read completes during a landing.
   update(f:Position){
-    if(f.onFoot||f.landing)return false;
+    if(f.landing)return false;
+    // On foot the world still comes in ahead, but never under the walker, and nothing leaves:
+    // the ship and the way back stand on the tiles already there.
+    const walking=f.onFoot;
     let changed=false;
-    if(this.fresh){
+    if(this.fresh&&!walking){
       this.totals.evicted+=streamedRegions.size;
       changed=streamedRegions.size>0;
+      streamedRegions.forEach(d=>noteTile(d,-1));
       streamedRegions.clear();
       this.fresh=false;
     }
-    if(this.mode==='off'||f.agl<12)return changed;
+    if(this.mode==='off'||this.fresh||!walking&&f.agl<12||walking&&(this.mode!=='world'||streamedRegions.size>=walkLimit))return changed;
     const target=f.auto&&f.target;
     const world=this.mode==='world',now=performance.now();
     // In orbit only the chosen destination matters. The complete 360°
@@ -214,7 +225,7 @@ export class StreetStream {
       this.levels.find(level=>this.files.has(address(target||f,level)))??this.zoom;
     this.zoom=z;
     const here=address(f,z),ahead=address(p,z);
-    const focus=(target?'guide':'flight')+count+':'+here+'>'+ahead;
+    const focus=(target?'guide':walking?'foot':'flight')+count+':'+here+'>'+ahead;
     if(focus!==this.focus){
       this.focus=focus;
       if(world&&this.budget)this.stableAt=now+(flying?85:count===1?420:190);
@@ -241,18 +252,20 @@ export class StreetStream {
           this.totals.reused++;
         }
       }
-      for(const [key,data] of streamedRegions)if(!keep.has(key)){
+      for(const [key,data] of streamedRegions)if(!walking&&!keep.has(key)){
         streamedRegions.delete(key);
         this.totals.evicted++;
+        noteTile(data,-1);
         this.retired.set(key,data);
         if(this.retired.size>cacheLimit)this.retired.delete(this.retired.keys().next().value!);
         changed=true;
       }
     }
-    const ready=this.queue.find(t=>this.waiting.has(t.key));
+    const ready=this.queue.find(t=>this.waiting.has(t.key)&&(!walking||clearOf(this.waiting.get(t.key)!,f)));
     if(ready){
       const {key}=ready;
       this.totals.committed++;
+      noteTile(this.waiting.get(key),1);
       streamedRegions.set(key,this.waiting.get(key)!);this.waiting.delete(key);changed=true;
     }
     // Only one catalog fetch. Failed tiles retry after a quiet interval.

@@ -1,5 +1,5 @@
 import { geoToECEF, geoToENU, localFrame, MONACO, type Site } from './geo.ts';
-import type { BuildingStyle,Cover,StreetStyle } from './osmStyles.ts';
+import type { BuildingStyle,Cover,Land,StreetStyle } from './osmStyles.ts';
 import type { OSMExtract } from './osmImport.ts';
 import source from './data/osm.json' with { type: 'json' };
 import cap from './data/osm-cap-d-ail.json' with { type: 'json' };
@@ -20,7 +20,11 @@ type Extract = {
   origin: Coordinates;
   buildings: (Outline & BuildingStyle & { height: number })[];
   parks: (Outline & {cover?:Cover})[];
-  water: Outline[];
+  water: (Outline & {kind?:string})[];
+  /** Rock, ice, sand, fields and marshes of the tiles. */
+  lands?: { kind: Land; ring: number[][]; holes?: number[][][] }[];
+  /** The survey tells water from land everywhere inside its bounds. */
+  hydro?: boolean;
   roads: (StreetStyle & { id: string | number; line: Coordinates[]; width: number; kind: string; bridge?: boolean })[];
   trees: Coordinates[];
 };

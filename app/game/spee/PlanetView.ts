@@ -467,8 +467,10 @@ export class PlanetView {
     this.pass.begin(c,!split&&lat===this.lastLat&&lon===this.lastLon,this.visibility.detailScale,frame.dt);
     this.lastLat=lat;this.lastLon=lon;
     this.ground.woods.reach=woods[this.film?.tier??'eco'];
+    this.ground.woodland.reach={eco:224,auto:480,high:760}[this.film?.tier??'eco'];
     this.ground.grass.reach=this.film?.tier==='high'?44:this.film?.tier==='auto'?30:0;
     this.ground.update(frame,this.sun,frame.time,this.visibility);
+    this.city.extent(this.film?.tier??'eco');
     this.city.update(frame,this.visibility);
     this.field.update(frame);
     this.fauna.update(frame,eco,this.visibility);

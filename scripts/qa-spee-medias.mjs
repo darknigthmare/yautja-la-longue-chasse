@@ -43,7 +43,7 @@ try{
   page.on('pageerror',error=>errors.push(error.message));
   page.on('console',message=>{if(message.type()==='error')errors.push(message.text().slice(0,200));});
   await page.addInitScript(()=>{
-    localStorage.setItem('spee.maps.v1','0');
+    localStorage.setItem('spee.maps.v2','0');
     Object.defineProperty(navigator,'onLine',{value:false});
   });
   page.setDefaultTimeout(155000);

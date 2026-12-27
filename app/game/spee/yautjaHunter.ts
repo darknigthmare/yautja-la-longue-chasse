@@ -91,9 +91,9 @@ export function become(group: T.Group, id?: string): boolean {
 /** Metres from the eye where each lighter body takes over, and the grain it is drawn with. */
 export const BODY_DETAIL = [{from: 9, cell: .022}, {from: 30, cell: .045}] as const;
 /** Close to the eye every wart counts; far from it only the shape does. A step back of a tenth before the finer one returns. */
-export function focus(live: Pick<Live, 'fine' | 'level'>, metres: number) {
+export function focus(live: Pick<Live, 'fine' | 'level' | 'hoses'>, metres: number) {
   const level = BODY_DETAIL.reduce((n, d, i) => metres > d.from * (live.level > i ? .9 : 1) ? i + 1 : n, 0); if (level === live.level) return;
-  live.level = level; for (const {mesh, near, grain} of live.fine) mesh.geometry = level ? coarser(near, BODY_DETAIL[level - 1].cell * grain) : near;
+  live.level = level; if (live.hoses) live.hoses.root.visible = !level; for (const {mesh, near, grain} of live.fine) mesh.geometry = level ? coarser(near, BODY_DETAIL[level - 1].cell * grain) : near;
 }
 const liveOf = (group: T.Object3D) => group.userData.live as Live | undefined;
 /** True when a mask can leave this face. */

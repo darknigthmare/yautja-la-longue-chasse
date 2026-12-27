@@ -30,7 +30,7 @@ async function profile(limited){
   const gate=Promise.withResolvers();
   const busy={photos:0,streets:0},peak={photos:0,streets:0,total:0};
   const action=name=>page.locator('[data-spee-action="'+name+'"]');
-  const pref=()=>page.evaluate(()=>localStorage.getItem('spee.maps.v1'));
+  const pref=()=>page.evaluate(()=>localStorage.getItem('spee.maps.v2'));
   const checkActive=async(enabled)=>{
     for(const id of ['satellite','streets']){
       await action(id).waitFor();
@@ -71,6 +71,8 @@ async function profile(limited){
     if(u.origin===new URL(url).origin&&/^\/Medias\/[\w.-]+\.js$/.test(u.pathname)){
       return route.fulfill({path:join(dirname(file),u.pathname),contentType:'text/javascript'});
     }
+    // The measured relief has its own recipe (qa-spee-planet-dem): here it stays out of reach.
+    if(address.startsWith('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'))return route.abort();
     const jpeg=/^https:\/\/tiles\.maps\.eox\.at\/wmts\/1\.0\.0\/s2cloudless_3857\/default\/g\/(?:[3-9]|1[0-4])\/\d+\/\d+\.jpg$/.test(address);
     const pbf=/^https:\/\/tiles\.openfreemap\.org\/planet\/14\/\d+\/\d+\.pbf$/.test(address);
     if(!jpeg&&!pbf&&address!==catalog){
@@ -147,10 +149,10 @@ async function profile(limited){
       await page.keyboard.press('Escape');
       // Check both independent switches before revisiting the same place.
       await action('satellite').click();
-      assert.equal(await pref(),'2');
+      assert.equal(await pref(),'6');
       assert.equal(await action('streets').getAttribute('aria-pressed'),'true');
       await action('streets').click();
-      assert.equal(await pref(),'0');
+      assert.equal(await pref(),'4');
       await checkActive(false);
       const before=requested.length;
       await page.reload();
@@ -159,7 +161,7 @@ async function profile(limited){
       await zoom();
       await quiet();
       assert.equal(requested.length,before,'opt-out must survive a fresh navigation');
-      assert.equal(await pref(),'0');
+      assert.equal(await pref(),'4');
       console.log('Choix mémorisés · aucune nouvelle requête');
     }else{
       await page.getByRole('dialog',{name:'Vol planétaire en pause'}).waitFor();

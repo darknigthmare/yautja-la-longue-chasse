@@ -349,15 +349,24 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
 
 const service=createGlobeStream(download,()=>performance.now(),readOrthophoto,earthBudget);
 export const prewarmGlobe=service.prewarm;
-export const releaseGlobeDetail=service.reset;
-export const setGlobeDetailOnline=service.toggle;
-export const setGlobeDetailLocal=service.local;
+// The same mosaic eight times wider, three levels coarser: colours of the land up to the horizon around the player.
+const horizon=createGlobeStream(download,()=>performance.now(),readOrthophoto,earthBudget);
+export const releaseGlobeDetail=()=>{service.reset();horizon.reset();};
+export const setGlobeDetailOnline=(on:boolean)=>{service.toggle(on);horizon.toggle(on);};
+export const setGlobeDetailLocal=(files:ArrayLike<File>)=>{service.local(files);horizon.toggle(false);};
 export const globeDetailStatus=()=>({...service.status(),marble:marble.status(),transport:earthBudget.metrics});
 export function updateGlobeDetail(lat:number,lon:number,widthM:number,maxSize=4096){
   marble.update(lat,lon,widthM,maxSize);
   service.update(lat,lon,widthM,maxSize);
+  // The ground underfoot comes first; the horizon follows once it is there.
+  const near=service.status();
+  if(widthM<60000&&(near.loaded>=4||horizon.status().loaded))horizon.update(lat,lon,Math.max(24000,widthM*8),Math.min(maxSize,1024));
+  else if(widthM>=60000)horizon.update(lat,lon,Infinity,maxSize);
 }
-export const satelliteUniforms={...service.uniforms,...marble.uniforms};
+const {satelliteAxes:_axes,...wide}=horizon.uniforms;
+void _axes;
+export const satelliteUniforms={...service.uniforms,...marble.uniforms,
+  ...Object.fromEntries(Object.entries(wide).map(([k,u])=>[k.replace('satellite','horizon'),u]))};
 
 // UV starts in the south-west, WMTS in the north-west. Fade the border
 // before the atlas ends and keep unavailable pixels fully transparent.
@@ -392,3 +401,6 @@ vec4 satelliteNear(vec2 uv,vec3 localPoint) {
   delta+=satelliteCurve.x*vec2(-metres.x*metres.y,.5*(metres.x*metres.x-metres.y*metres.y));
   return satelliteRead(satelliteAnchor.xy+delta*satelliteAnchor.zw);
 }`;
+/** Colours of the land beyond the detailed mosaic, for the ground of the flight only. */
+export const horizonShader=(['uniform sampler2D satelliteMap;','uniform vec4 satelliteFrame,satelliteAnchor,satelliteCurve;','uniform mat4 satelliteBlend;'].join('\n')+
+  satelliteShader.slice(satelliteShader.indexOf('vec4 satelliteRead'))).replaceAll('satellite','horizon');
