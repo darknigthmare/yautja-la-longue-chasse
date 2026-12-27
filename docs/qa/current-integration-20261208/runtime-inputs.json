@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10097,
-  "bytes": 3690966416,
+  "files": 10103,
+  "bytes": 3691043811,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11945,8 +11945,8 @@
     },
     {
       "path": "app/game/spee/PlanetCity.ts",
-      "bytes": 21040,
-      "sha256": "a94bb31091976bae6e1abcbf24878ea2325ce1833241c57ad563d08a43a2aa4f"
+      "bytes": 23642,
+      "sha256": "aa9fabdd068faed9abcc4a5ad42c78caf83079832c72802ffc01acfc5241d058"
     },
     {
       "path": "app/game/spee/PlanetClouds.ts",
@@ -12030,8 +12030,8 @@
     },
     {
       "path": "app/game/spee/PlanetView.ts",
-      "bytes": 27480,
-      "sha256": "7d63a083c2445e6aef87c1c19942419c28738fc51d5468e6822e16ac2429a292"
+      "bytes": 27752,
+      "sha256": "81342b93ed0db9ffabfd0af34dbcc305bc3285fad27bdbe4e203d2cb3a15bf12"
     },
     {
       "path": "app/game/spee/Propulsion.ts",
@@ -12269,9 +12269,29 @@
       "sha256": "12562185f6b85b3efe76f9e0430cdf232789e063c01663bd81eaac3a02a7b57e"
     },
     {
+      "path": "app/game/spee/StreetFleet.ts",
+      "bytes": 5791,
+      "sha256": "465b8bcaa010734643f9360f2584f67cb0494410638e21845b1ad8628f55f4b5"
+    },
+    {
+      "path": "app/game/spee/StreetFurniture.ts",
+      "bytes": 10703,
+      "sha256": "3fa17dbbbd837f14da7fd0c212af0ef25e25ee810c673f81f83d418e837dabb8"
+    },
+    {
       "path": "app/game/spee/StreetMap.tsx",
       "bytes": 13108,
       "sha256": "582fea82bfd12229fd273a250958be495280995d94dc1ef5241b5db1972485f6"
+    },
+    {
+      "path": "app/game/spee/StreetPeople.ts",
+      "bytes": 10885,
+      "sha256": "e792d0fcf4651ec23233be8e962bbf01df730d779a8784868a38b5092cfc4d86"
+    },
+    {
+      "path": "app/game/spee/StreetTrains.ts",
+      "bytes": 8430,
+      "sha256": "904f389e9b6da7e8a16f6b52cad44e675e7983e2ff8f42a570acedfe8d544448"
     },
     {
       "path": "app/game/spee/SurveyPanel.tsx",
@@ -13265,8 +13285,8 @@
     },
     {
       "path": "app/game/spee/exoMorph.ts",
-      "bytes": 18005,
-      "sha256": "07eb564d6c72bc61189de3a43e2436d272eb6ea48b1ff8feaccbf77cb0f0f3b8"
+      "bytes": 18046,
+      "sha256": "944e521f54fb52c8692a3809f0730c0f38a6222935c7dff15fe94c35f5df05cc"
     },
     {
       "path": "app/game/spee/exoMountSession.ts",
@@ -13710,8 +13730,8 @@
     },
     {
       "path": "app/game/spee/osm.ts",
-      "bytes": 9001,
-      "sha256": "79f6b13d9fce82839ffbea10dacf328fb72aafd5c4c30522eb63c2ebce22ba61"
+      "bytes": 9114,
+      "sha256": "bd99ed8b35faad30828847753be3d63927480321c7dca5d2d77e41a71c69c02d"
     },
     {
       "path": "app/game/spee/osmImport.ts",
@@ -13720,8 +13740,8 @@
     },
     {
       "path": "app/game/spee/osmStyles.ts",
-      "bytes": 7208,
-      "sha256": "f2b2dc455785e74f4023baf99de6b3d2b4d05c0dac55bc1c1526c4516b96fa27"
+      "bytes": 8634,
+      "sha256": "d9fb3568dc437570122ebf3ee15603bdaaa7f98d89ba9be50784e37fa78c8b1e"
     },
     {
       "path": "app/game/spee/osmView.ts",
@@ -13760,8 +13780,8 @@
     },
     {
       "path": "app/game/spee/planetCrossings.ts",
-      "bytes": 5406,
-      "sha256": "cadaddc91d48ea64e0f504f4e6c2d8b832d83ffc2dd468e7862300c5bce6d2e9"
+      "bytes": 7766,
+      "sha256": "9f882d5997c7ab74ae0844fc2398414b7a5b5865341081fa7b71c9791d9819a9"
     },
     {
       "path": "app/game/spee/planetDEM.ts",
@@ -13780,8 +13800,8 @@
     },
     {
       "path": "app/game/spee/planetFlight.ts",
-      "bytes": 45260,
-      "sha256": "45c08b338c383049b19ac419d0677c565d7b01d97f8b100b5793406446006df8"
+      "bytes": 45343,
+      "sha256": "1b86e1557816d799c5a7d80720636eb0612769f00acc82ca4338ae0c85be9c77"
     },
     {
       "path": "app/game/spee/planetForecast.ts",
@@ -13815,8 +13835,8 @@
     },
     {
       "path": "app/game/spee/planetObstacles.ts",
-      "bytes": 26479,
-      "sha256": "c6b4980da0151f9f72910f4f6f9dbe42fb0b7e49d14a522fa674488d4afc9d2a"
+      "bytes": 26834,
+      "sha256": "5edeff323fa066fc33c3ff4d57a233e77afcaccc5ca50605ba43a11cf851f1de"
     },
     {
       "path": "app/game/spee/planetOcean.ts",
@@ -13895,13 +13915,13 @@
     },
     {
       "path": "app/game/spee/planetTraffic.ts",
-      "bytes": 12948,
-      "sha256": "b6858f99ea677f64e85e5d8459ac5941a12ea355ef7380f65e1e83d153f1b421"
+      "bytes": 14310,
+      "sha256": "d2a49b89561a4e7b035fb94a18e1bf16ca5825c2c9ec6cb62f53a2438767cd0a"
     },
     {
       "path": "app/game/spee/planetVector.ts",
-      "bytes": 18371,
-      "sha256": "b16420f2289f38a3d3634d025fbbd82c1847d31f5d6eccef89c095f873f9e3de"
+      "bytes": 19658,
+      "sha256": "8d213dcd8f265a237179b00f9803e8b92009c14f164e8a7cf01c1599433b7b21"
     },
     {
       "path": "app/game/spee/planetWalk.ts",
@@ -14117,6 +14137,16 @@
       "path": "app/game/spee/streamedRegions.ts",
       "bytes": 4069,
       "sha256": "785f964b8a0db84583c11af777c0e228a666e4419e02e00b7532664676be86ca"
+    },
+    {
+      "path": "app/game/spee/streetLayout.ts",
+      "bytes": 5598,
+      "sha256": "f4d4fca1263a94b77c992cada8dd811f6856f69b5abbde68c04ad7abf90238e3"
+    },
+    {
+      "path": "app/game/spee/streetModels.ts",
+      "bytes": 26087,
+      "sha256": "f2dde71db429471f9caa360edf4add223082414e8333b6f474a5ef020acb2147"
     },
     {
       "path": "app/game/spee/surfaceWeather.ts",
