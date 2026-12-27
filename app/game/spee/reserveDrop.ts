@@ -1,6 +1,6 @@
 import {HOME, HOME_ID} from './exoHome';
 import {ARENA, countryOf, reserveById, RESERVE_ID, type ReserveWorld} from './exoReserve';
-import {makeTerrain, rangeTo, rotateBody, surfaceFrame} from './exoTerrain';
+import {makeTerrain, rangeTo, rotateBody, surfaceFrame, type ExoPoint} from './exoTerrain';
 import {exoWeather} from './exoWeather';
 import {departSystem} from './navigation';
 import {clearAt, validOrder, type ReserveOrder} from './reservePrey';
@@ -12,8 +12,8 @@ import type {SpeeState} from './simulation';
 
 const idle = {forward: 0, right: 0, lift: 0, pitch: 0, yaw: 0, roll: 0, sprint: false};
 /** The clan waits for the light it wants: the next moment when the star stands a third of the way up. */
-function goodHour(from: number, body: StarNode, up: {x: number; y: number; z: number}) {
-  const system = starSystem(RESERVE_ID)!, span = Math.abs(body.spin) || 86400; let best = from, miss = 9;
+function goodHour(from: number, body: StarNode, up: {x: number; y: number; z: number}, home = RESERVE_ID) {
+  const system = starSystem(home)!, span = Math.abs(body.spin) || 86400; let best = from, miss = 9;
   for (let i = 0; i < 96; i++) { const t = from + span * i / 96, at = stellarPositions(system, t), a = at.get(system.suns[0].id)!, b = at.get(body.id)!, ray = rotateBody(unit(sub(a, b)), body, t, true), m = Math.abs(dot(ray, up) - .52); if (m < miss) { miss = m; best = t; } if (m < .03) break; }
   return best;
 }
@@ -71,6 +71,18 @@ function carry(world: ReserveWorld, drop0: string, site: {lat: number; lon: numb
   const drop = world.drops.find(d => d.id === drop0)!.at, q = clearAt(k, drop[0], drop[1]), at = k.point(q.x, q.z), ship = k.point(...world.ship), to = k.point(0, 0);
   f.time = world.skies ? skyHour(f.time, body, world) : hour(f.time, body, k.up);
   log.exo = {...at, body: world.body, heading: rangeTo(at, to, body.radius).bearing, pitch: 0, motion: 0, altitude: 0, floor: terrain.footing(at), phase: 'foot', onFoot: true, ship: {...ship, heading: rangeTo(ship, to, body.radius).bearing}, alert: 0};
+  return validSpace(log) ? log : null;
+}
+/** To a mark of the war map: on foot at the edge of the place, the ship left behind the lines. */
+export function warLog(world: {system: string; body: string}, place: {drop: ExoPoint; ship: ExoPoint; site: ExoPoint}, site: {lat: number; lon: number}, jd: number): SpaceLog | null {
+  const log = newSpace(site); log.reserve = 100; separate(log); log.target = null;
+  if (!departSystem(log, world.system, jd)) return null;
+  const f = log.interstellar!; stepStarflight(f, idle, f.leg!.duration);
+  if (f.anchor !== world.body) { f.charge = 100; if (!starTarget(f, world.body) || !starCommand(f, 'jump')) return null; stepStarflight(f, idle, f.leg!.duration); }
+  f.velocity = {x: 0, y: 0, z: 0}; f.mode = 'coast'; f.warning = '';
+  const body = starSystem(world.system)!.bodies.find(b => b.id === world.body)!, terrain = makeTerrain(body, undefined, world.system), {drop, ship} = place, to = place.site;
+  f.time = goodHour(f.time, body, surfaceFrame(drop).up, world.system);
+  log.exo = {lat: drop.lat, lon: drop.lon, body: world.body, heading: rangeTo(drop, to, body.radius).bearing, pitch: 0, motion: 0, altitude: 0, floor: terrain.footing(drop), phase: 'foot', onFoot: true, ship: {lat: ship.lat, lon: ship.lon, heading: rangeTo(ship, to, body.radius).bearing}, alert: 0};
   return validSpace(log) ? log : null;
 }
 /** The state goes from the hall to the ground. `null` when it cannot leave. */

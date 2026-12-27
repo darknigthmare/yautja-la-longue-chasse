@@ -991,8 +991,8 @@ const scenes={
     await page.evaluate(s=>window.speeAboard(s),{x:0,z:133.4,yaw:Math.PI});await page.evaluate(()=>window.speeMount());
     await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1500);
     const purse=()=>page.evaluate(()=>localStorage.getItem('spee.exo.hunt')),before=await purse();
-    await page.keyboard.down('w');await page.getByText('Rejoindre le parti de guerre').first().waitFor();await page.keyboard.up('w');await g.shot('210-porte-de-guerre');
-    await key('e');await wait('[data-siege="briefing"]');await pause(2500);await g.shot('211-conseil');
+    await page.keyboard.down('w');await page.getByText('Conseil de guerre').first().waitFor();await page.keyboard.up('w');await g.shot('210-porte-de-guerre');
+    await key('e');await page.getByRole('button',{name:'Siège d’entraînement'}).click();await wait('[data-siege="briefing"]');await pause(2500);await g.shot('211-conseil');
     await page.getByRole('button',{name:'Lancer l’assaut'}).click();await wait('[data-siege="approche"]');
     for(const n of [1,2,3]){await key(String(n));await key('v');await key('e');}
     await wait('[data-squad="lanciers"][data-mode="advance"]');await wait('[data-squad="combistick"][data-mode="advance"]');await pause(2500);await g.shot('212-ordres');
@@ -1005,12 +1005,33 @@ const scenes={
     assert.equal(await purse(),before);
     await g.context.close();
   },
+  /** The war map, then each battle of SPEE_QA_BATAILLES (all by default) on its own ground, and the news brought back. */
+  async conquete(){
+    const g=await open('conquete'),{page,key,pause}=g;page.setDefaultTimeout(120000);const wait=s=>page.locator(s).first().waitFor({state:'attached'}),board=()=>page.evaluate(()=>({...document.querySelector('[data-battle]')?.dataset}));
+    const [clan,entropy]=(process.env.SPEE_QA_GUERRE||'gardiens-des-hautes-branches/7').split('/');
+    await page.evaluate(s=>window.speeAboard(s),{x:0,z:135.4,yaw:Math.PI});await page.evaluate(([c,n])=>window.speeWar(c,n),[clan,+entropy]);await page.evaluate(()=>window.speeMount());
+    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await page.getByText('Conseil de guerre').first().waitFor();
+    await key('e');await wait('[data-conquest="council"]');await pause(6000);await g.shot('360-carte');
+    const kinds=await page.evaluate(()=>[...new Set([...document.querySelectorAll('[data-war-kind]')].map(b=>b.dataset.warKind))]),asked=(process.env.SPEE_QA_BATAILLES||kinds.filter(k=>k!=='siege'&&k!=='duel').join()).split(',');console.log(kinds.join(' '));
+    let n=361;for(const kind of asked){
+      await page.locator(`[data-war-kind="${kind}"]:not([data-done])`).first().evaluate(b=>b.click());await pause(2600);if(n===361)await g.shot(n+++'-point-choisi');
+      await page.getByRole('button',{name:'Débarquer'}).click();await wait('[data-battle]');await pause(5000);await g.shot(`${n++}-${kind}-depose`);
+      // Towards the place, close enough to see its works, without a blow.
+      const from=await board();console.log(kind,JSON.stringify(from));
+      if(kind!=='hunt'){for(let i=0;i<9;i++){const b=await board();if(b.battle!==kind||+b.battleZ<(process.env.SPEE_QA_PRES??46))break;await page.keyboard.down('Shift');await page.keyboard.down('w');await pause(1100);await page.keyboard.up('w');await page.keyboard.up('Shift');}
+        await pause(700);await g.shot(`${n++}-${kind}-place`);console.log(JSON.stringify(await board()));}
+      const back=page.getByRole('button',{name:'Sonner le repli'});if(await back.count())await back.evaluate(b=>b.click());
+      await wait('[data-conquest="retreat"],[data-conquest="defeat"]');if(kind===asked[0]){await pause(1500);await g.shot(`${n++}-compte-rendu`);}
+      await page.getByRole('button',{name:'Revenir à la carte'}).click();await wait('[data-conquest="council"]');
+    }
+    await page.getByRole('button',{name:'Revenir au vaisseau'}).click();await wait('[data-spee="hangar"]');await g.context.close();
+  },
   async siegetactile(){
     const g=await open('siegetactile',{size:[390,844],touch:true}),{page,pause}=g;page.setDefaultTimeout(60000);
     const wait=s=>page.locator(s).first().waitFor({state:'attached'});
     await page.evaluate(s=>window.speeAboard(s),{x:0,z:135.4,yaw:Math.PI});await page.evaluate(()=>window.speeMount());
-    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await page.getByText('Rejoindre le parti de guerre').first().waitFor();
-    await page.locator('[data-spee-action="interact"]').click();await wait('[data-siege="briefing"]');await pause(1500);await g.shot('216-conseil-tactile');
+    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await page.getByText('Conseil de guerre').first().waitFor();
+    await page.locator('[data-spee-action="interact"]').click();await page.getByRole('button',{name:'Siège d’entraînement'}).click();await wait('[data-siege="briefing"]');await pause(1500);await g.shot('216-conseil-tactile');
     await page.getByRole('button',{name:'Lancer l’assaut'}).tap();await wait('[data-siege="approche"]');await page.locator('[data-squad="boucliers"]').tap();await page.locator('[data-war=advance]').tap();
     await wait('[data-squad="boucliers"][data-mode="advance"]');await pause(1500);await g.shot('217-siege-tactile');await g.context.close();
   },

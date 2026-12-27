@@ -1,5 +1,6 @@
 /** Staged encounters for scripts/qa-spee-exo-hunt.mjs. The real SpeeMode, store, rules
  * and view run unchanged; only the starting save places animals near the hunter. */
+import {CONQUEST_KEY,declareWar,newConquest} from '../../app/game/spee/exoWar';
 import {createRoot} from 'react-dom/client';
 import SpeeMode from '../../app/game/spee/SpeeMode';
 import {createSpeeStore} from '../../app/game/spee/storage';
@@ -448,6 +449,9 @@ function pieces(){
   register.pieces=rows.map(([part,state,worn],i)=>({...w,id:'corps-'+i+'/'+part,part,niche:i%3===1?'alpha':'stalker',jd,quality:'blooded',state,worn,studied:false}));
   if(!validRites(register))throw Error('Registre des rites refusé');localStorage.setItem(RITES_KEY,JSON.stringify(register));
 }
-Object.assign(globalThis,{speePieces:pieces,speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
+Object.assign(globalThis,{speePieces:pieces,
+  /** A war already declared, so that its map is known beforehand. */
+  speeWar(clan:string,entropy:number){localStorage.setItem(CONQUEST_KEY,JSON.stringify(declareWar(newConquest(),clan,entropy,1)));},
+  speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});

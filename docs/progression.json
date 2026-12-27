@@ -72,7 +72,7 @@
         {"titre": "Salles du vaisseau de clan : trophées, passerelle, grande salle", "etat": "fait"},
         {"titre": "Autres salles du clan, capsule jouable et cockpits distincts", "etat": "reste"},
         {"titre": "Guerre de clan en 3D : siège", "etat": "fait"},
-        {"titre": "Guerre de clan en 3D : autres théâtres et conquête", "etat": "reste"},
+        {"titre": "Guerre de clan en 3D : autres théâtres et conquête", "etat": "fait"},
         {"titre": "Réserve en 3D, en monde ouvert", "etat": "fait"},
         {"titre": "Monde natal en 3D", "etat": "fait"}
       ]
@@ -124,7 +124,7 @@
         {"titre": "Résidence", "etat": "reste"},
         {"titre": "Arène", "etat": "fait"},
         {"titre": "Réserve", "etat": "reste"},
-        {"titre": "Guerre de clan", "etat": "reste"},
+        {"titre": "Guerre de clan", "etat": "fait"},
         {"titre": "Mausolée, derniers regards", "etat": "reste"},
         {"titre": "Station", "etat": "reste"},
         {"titre": "Pilotage et relevés", "etat": "fait"},

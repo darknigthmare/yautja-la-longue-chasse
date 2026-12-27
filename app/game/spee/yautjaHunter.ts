@@ -10,13 +10,14 @@ import {castMask} from './yautjaMasks';
 import {regalia} from './yautjaRegalia';
 import {attire} from './yautjaAttire';
 import {barsOf} from './yautjaLocks';
+import {HOSES, MaskHoses} from './yautjaHoses';
 import {Veil, yields} from './yautjaVeil';
 import {FIRST_HUNTER, HUNTERS, hunterLook, KIN, type HunterLook} from './yautjaRoster';
 
 export {FIRST_HUNTER, HUNTERS, hunterLook, KIN, type HunterLook};
 
 export type Mood = 'calm' | 'alert';
-type Live = {head: Head; more: T.Object3D[]; flaps: T.Object3D[]; legs: T.Object3D[]; cape?: T.Object3D; neck: T.Object3D; hinge: T.Object3D; last: number; gait: number; open: number; roar: number; roarFor: number; roarOpen: number; mood: Mood; tense: number; blink: number; stare: T.Group; flare: number; masked: boolean; /** 0 on the face, 1 at the belt. */ off: number; /** Parts that grow lighter with distance, and how light they are now. */ fine: {mesh: T.Mesh; near: T.BufferGeometry; /** Thin things keep a finer grain. */ grain: number}[]; level: number};
+type Live = {head: Head; hoses?: MaskHoses; more: T.Object3D[]; flaps: T.Object3D[]; legs: T.Object3D[]; cape?: T.Object3D; neck: T.Object3D; hinge: T.Object3D; last: number; gait: number; open: number; roar: number; roarFor: number; roarOpen: number; mood: Mood; tense: number; blink: number; stare: T.Group; flare: number; masked: boolean; /** 0 on the face, 1 at the belt. */ off: number; /** Parts that grow lighter with distance, and how light they are now. */ fine: {mesh: T.Mesh; near: T.BufferGeometry; /** Thin things keep a finer grain. */ grain: number}[]; level: number};
 const gears = new Map<string, Map<Joint, T.BufferGeometry>>(), FLAP = {'flap-1': [0, .05, -.135], flap1: [0, .05, .135], cape: [0, .69, .1]} as const;
 /** The plates of one hunter, made once. */
 function gearOf(look: HunterLook) {
@@ -53,7 +54,7 @@ export function become(group: T.Group, id?: string): boolean {
   const look = hunterLook(id); if (group.userData.look === look.id) return false;
   const trunk = group.children[0] as T.Group, node = (n: string) => trunk.getObjectByName(n)!, old: T.Object3D[] = [], done = new Set<T.Material>();
   trunk.traverse(o => { if (o.userData.own) old.push(o); });
-  for (const o of old) { o.removeFromParent(); o.traverse(m => { if (m instanceof T.Mesh) { done.add(m.material as T.Material); (m.geometry as T.BufferGeometry).dispose(); } if (m instanceof T.SkinnedMesh) m.skeleton.dispose(); }); }
+  for (const o of old) { o.removeFromParent(); o.traverse(m => { if (m instanceof T.Mesh || m instanceof T.Points) { done.add(m.material as T.Material); (m.geometry as T.BufferGeometry).dispose(); } if (m instanceof T.SkinnedMesh) m.skeleton.dispose(); }); }
   for (const m of done) m.dispose();
   const skin = skinMaterial(look.skin), gear = gearMaterial(), horn = clad(new T.MeshStandardMaterial({vertexColors: true, roughness: .42}), 'bone', 22, .4), claw = clad(new T.MeshStandardMaterial({color: 0x15110e, roughness: .34}), 'bone', 24, .4), steel = clad(new T.MeshStandardMaterial({color: 0x8f979f, roughness: .34, metalness: .6}), 'metal', 18, .6);
   const put = (to: T.Object3D, g: T.BufferGeometry, m: T.Material, name: string) => { const mesh = new T.Mesh(g, m); mesh.name = name; to.add(own(mesh)); return mesh; };
@@ -72,8 +73,11 @@ export function become(group: T.Group, id?: string): boolean {
   const neck = node('planet-neck'), hinge = node('planet-visor'), head = headOf(look, skin, horn, look.id, barsOf(look.build, [padOf(look, -1), padOf(look, 1)])), stare = stareOf(look.stare ?? '#ffc23a'); neck.add(own(head.root), own(stare)); head.locks?.bind(trunk);
   // Locks and eyes have their own: the whole head goes with the front.
   const cut = new Set<T.Material>([skin, gear, horn, claw, steel]); head.root.traverse(o => { if (o instanceof T.Mesh && o.material instanceof T.MeshStandardMaterial) cut.add(o.material); });
+  // Hoses only where a sealed plate feeds them.
+  const hoses = sealed(look.mask) ? new MaskHoses(new T.MeshStandardMaterial({color: 0x5d5a52, roughness: .42, metalness: .55})) : undefined;
+  if (hoses) { neck.add(own(hoses.root)); hoses.root.traverse(o => { if (o instanceof T.Mesh) cut.add(o.material); }); }
   for (const m of cut) yields(m, veilOf(group).uniforms);
-  const before = liveOf(group), live: Live = {head, more, neck, hinge, flaps: [], legs: [node('hip-1'), node('hip1')], last: before?.last ?? 0, gait: 0, open: 0, roar: -1, roarFor: 1.7, roarOpen: 1, mood: 'calm', tense: 0, blink: 0, stare, flare: 0, masked: false, off: before?.off ?? 0, fine: [], level: 0};
+  const before = liveOf(group), live: Live = {head, hoses, more, neck, hinge, flaps: [], legs: [node('hip-1'), node('hip1')], last: before?.last ?? 0, gait: 0, open: 0, roar: -1, roarFor: 1.7, roarOpen: 1, mood: 'calm', tense: 0, blink: 0, stare, flare: 0, masked: false, off: before?.off ?? 0, fine: [], level: 0};
   for (const [joint, g] of gearOf(look)) {
     if (joint === 'mask') { put(hinge, g, gear, 'planet-faceplate'); continue; }
     if (joint === 'cape' || joint === 'flap-1' || joint === 'flap1') { const pivot = new T.Group(); pivot.name = joint; pivot.position.fromArray(FLAP[joint]); trunk.add(own(pivot)); put(pivot, g, gear, 'gear'); if (joint === 'cape') live.cape = pivot; else live.flaps.push(pivot); continue; }
@@ -102,10 +106,15 @@ export function unmask(group: T.Object3D, off: number) {
   const live = liveOf(group); if (!live) return;
   live.off = off; place(live);
   // A breather leaves the face in the open.
-  const id = hunterLook(group.userData.look).mask, worn = off < .06 && !!id && id !== 'breather' && id !== 'goggles' && id !== 'corsair';
+  const worn = lifted(off) < .06 && sealed(hunterLook(group.userData.look).mask); live.hoses?.set(off);
   if (live.masked !== worn) { live.masked = worn; cover(live.head, worn); }
 }
-function place({hinge, neck, off}: Live) {
+/** A plate that covers the whole face, and not a breather or glasses. */
+const sealed = (id?: string | null) => !!id && id !== 'breather' && id !== 'goggles' && id !== 'corsair';
+/** The way of the plate itself, once its hoses are off: 0 on the face, 1 at the belt. */
+export const lifted = (off: number) => T.MathUtils.clamp((off - HOSES) / (1 - HOSES), 0, 1);
+function place({hinge, neck, off: clock}: Live) {
+  const off = lifted(clock);
   if (off <= 0) { hinge.position.copy(neck.position); hinge.quaternion.copy(neck.quaternion); return; }
   const {smoothstep} = T.MathUtils, down = smoothstep(off, .14, 1), out = smoothstep(off, 0, .22) * (1 - smoothstep(off, .5, 1));
   hinge.quaternion.slerpQuaternions(neck.quaternion, hung, smoothstep(off, .3, 1));

@@ -6,6 +6,7 @@ import {peopleHome} from '../../app/game/spee/exoPeoples';
 import {landmarkBody} from '../../app/game/spee/ExoLandmarkView';
 import {reserveBody, type ReserveHues} from '../../app/game/spee/exoReserveBodies';
 import {ARENA, RESERVES, workPath, type ReserveWork} from '../../app/game/spee/exoReserve';
+import {warPiece, type WarPiece} from '../../app/game/spee/warPieces';
 import {HOME} from '../../app/game/spee/exoHome';
 import {landmarkTuning, type LandmarkKind} from '../../app/game/spee/exoLandmarks';
 import {citizens, machines} from '../../app/game/spee/ExoCityView';
@@ -48,6 +49,9 @@ function townsman(id: string) {
   return {...citizens({style: style as CityStyle, seed: +seed})[role], id, name: role, note: style};
 }
 const town = ['neon/11', 'ivoire/42', 'forge/7'].flatMap(c => ['c0', 'c1', 'c2', 'garde', 'lame', 'tireur', 'cuirasse', 'drone', 'trunk', 'shank'].map(r => 'cite/' + c + '/' + r));
+/** The works of a battlefield: `guerre/<form>`. */
+const war = ['barrier', 'broken', 'core', 'tower', 'relay', 'supply', 'crate', 'bench', 'shelter', 'medical', 'beacon', 'arch', 'banner', 'sled'].map(f => 'guerre/' + f);
+const warWork = (id: string) => ({id, name: id.slice(7), note: '', kingdom: 'plant', pattern: 0, hues: ['#33464a', '#8a6a44', '#ff9a2a'], sculpt: (d: number) => warPiece(id.slice(7) as WarPiece, {detail: d})} as unknown as ReturnType<typeof landmark>);
 type Pose = {gait?: number[]; mood?: number[]; yaw?: number; detail?: number; zoom?: number; high?: number; home?: boolean; scars?: number; act?: Act};
 /** One instant of a fight: what the rules say, and the sign they gave `since` seconds ago. */
 type Act = {mode?: string; age: number; outcome?: Outcome; stride?: number; cue?: MonsterCue['kind'][]; since?: number; fast?: boolean};
@@ -78,7 +82,7 @@ function draw(l: Lineage, [x, y, w, h]: number[], {gait = [1.1, .5, .05, .1], mo
   return {id: l.id, name: l.name, note: l.note, triangles, took: Math.round(took * 10) / 10};
 }
 Object.assign(window, {
-  ids: (k: keyof ReturnType<typeof lineages> | 'landmark' | 'city' | 'work' | 'campagne') => k === 'campagne' ? campaignBeasts.map(l => l.id) : k === 'work' ? works : k === 'landmark' ? marks : k === 'city' ? town : lineages()[k].map(l => l.id), individual,
+  ids: (k: keyof ReturnType<typeof lineages> | 'landmark' | 'city' | 'work' | 'campagne' | 'guerre') => k === 'guerre' ? war : k === 'campagne' ? campaignBeasts.map(l => l.id) : k === 'work' ? works : k === 'landmark' ? marks : k === 'city' ? town : lineages()[k].map(l => l.id), individual,
   /** A row per beast, a column per instant of its attack. */
   film(ids: string[], cell: number, pose: Pose) {
     const T0: Act[] = [{mode: 'circle', age: 0}, {mode: 'tell', age: 26, cue: ['tell'], since: .3}, {mode: 'charge', age: 6, stride: .6, cue: ['charge', 'step'], since: .22, fast: true}, {mode: 'recover', age: 3, outcome: 'hit', cue: ['blow'], since: .07},
@@ -89,6 +93,6 @@ Object.assign(window, {
   sheet(ids: string[], columns: number, cell: number, pose: Pose = {}) {
     const rows = Math.ceil(ids.length / columns), w = columns * cell, h = rows * Math.round(cell * .8), ch = Math.round(cell * .8);
     renderer.setPixelRatio(1); renderer.setSize(w, h); document.body.style.margin = '0';
-    return ids.map((id, i) => draw(id.startsWith('ouvrage/') ? work(id) : id.startsWith('repere/') ? landmark(id) : id.startsWith('cite/') ? townsman(id) : lineage(id)!, [i % columns * cell, h - (Math.floor(i / columns) + 1) * ch, cell, ch], pose));
+    return ids.map((id, i) => draw(id.startsWith('guerre/') ? warWork(id) : id.startsWith('ouvrage/') ? work(id) : id.startsWith('repere/') ? landmark(id) : id.startsWith('cite/') ? townsman(id) : lineage(id)!, [i % columns * cell, h - (Math.floor(i / columns) + 1) * ch, cell, ch], pose));
   },
 });

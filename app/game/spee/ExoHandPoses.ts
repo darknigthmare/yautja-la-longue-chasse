@@ -23,7 +23,7 @@ const ease = (k: number) => smoothstep(k, 0, 1);
 /** Towards the weapon, then from there to the guard. */
 function pass(k: number, from: number, by: number, to: number) { const {swap} = handling; return k < swap ? lerp(from, by, ease(k / swap)) : lerp(by, to, ease((k - swap) / (1 - swap))); }
 /** How far a telescopic shaft has come out, once it is in the fist. */
-export const unfolded = (k: number) => .38 + .62 * smoothstep(k, handling.swap + .06, .96);
+export const unfolded = (k: number) => clamp((k - handling.swap - .04) / (.98 - handling.swap - .04), 0, 1);
 
 export type Limbs = {arm: T.Euler; elbow: T.Euler; other: T.Euler; bend: T.Euler};
 export const limbsOf = (hunter: T.Object3D): Limbs => { const of = (n: string) => hunter.getObjectByName(n)!.rotation; return {arm: of('shoulder1'), elbow: of('elbow1'), other: of('shoulder-1'), bend: of('elbow-1')}; };

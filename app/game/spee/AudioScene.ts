@@ -79,14 +79,21 @@ const foldSound = {
   draw: { tones: [tone(1250, 1300, .04, .014, .08), tone(1650, 1700, .04, .014, .15), tone(2200, 2260, .05, .016, .22)], noises: [noise(1800, 5600, .26, .06)] },
   stow: { tones: [tone(2100, 2050, .04, .012, .04), tone(1500, 1450, .04, .012, .11), tone(1050, 980, .05, .014, .18)], noises: [noise(5200, 1500, .24, .05)] },
 };
+/** Steel that runs out of the gauntlet, rings, and locks; then the long slide home and its stop. The arm of the caster turns on two small motors. */
+const mechanisms = {
+  out: { tones: [tone(2350, 3900, .1, .014, .02), tone(3150, 3060, .42, .012, .13), tone(4720, 4600, .3, .006, .14), tone(210, 120, .06, .04, .15)], noises: [noise(2600, 8200, .15, .13), noise(5200, 2400, .05, .1, .15)] },
+  home: { tones: [tone(3300, 1900, .2, .009), tone(170, 95, .07, .035, .24)], noises: [noise(7000, 1700, .24, .08), noise(1500, 500, .05, .07, .24)] },
+  wake: { tones: [tone(190, 520, .22, .018), tone(620, 700, .06, .014, .26), tone(1240, 1240, .07, .01, .34)], noises: [noise(1200, 2600, .24, .025), noise(3000, 900, .04, .05, .24)] },
+  sleep: { tones: [tone(500, 170, .3, .016)], noises: [noise(2200, 800, .3, .022), noise(900, 300, .05, .05, .32)] },
+};
 /** Throat and chest: a cry that opens, breaks and falls. */
 const roarSound = { tones: [tone(88, 210, .5, .15), tone(210, 74, 1.1, .16, .42), tone(133, 318, .42, .07, .04), tone(318, 96, 1.05, .08, .4)], noises: [noise(420, 1900, .5, .16), noise(1700, 260, 1.2, .2, .4)] };
 /** A stolen laugh: seven beats that slow and sink. */
 const laughSound = { tones: [0, .19, .37, .56, .78, 1.03, 1.33].flatMap((at, i) => [tone(196 - 13 * i, 128 - 9 * i, .15 + .012 * i, .085, at), tone(392 - 26 * i, 250 - 17 * i, .12, .03, at)]), noises: [0, .37, .78, 1.33].map(at => noise(900, 340, .13, .05, at)) };
-/** The two hoses let go, then the seal; the same steps backwards when it is worn again. */
+/** The two hoses let go one after the other, then the seal; the same steps backwards when it is worn again. */
 const maskSound = {
-  off: { tones: [tone(1240, 880, .05, .02, .02), tone(1180, 820, .05, .02, .26), tone(150, 92, .24, .04, .5)], noises: [noise(5200, 1500, .34, .11), noise(4600, 1300, .3, .1, .26), noise(700, 240, .3, .07, .52)] },
-  on: { tones: [tone(120, 170, .2, .04, 1.5), tone(880, 1320, .07, .022, 1.78), tone(660, 990, .2, .022, 1.95)], noises: [noise(300, 900, .2, .07, 1.5), noise(1500, 5000, .26, .09, 1.74)] },
+  off: { tones: [tone(1240, 880, .05, .02, .33), tone(1180, 820, .05, .02, .63), tone(150, 92, .24, .04, .92)], noises: [noise(5200, 1500, .36, .13, .33), noise(4600, 1300, .34, .12, .63), noise(700, 240, .3, .07, .94)] },
+  on: { tones: [tone(120, 170, .2, .04, 1.95), tone(880, 1320, .07, .022, 2.32), tone(660, 990, .2, .022, 2.62)], noises: [noise(300, 900, .2, .07, 1.95), noise(1500, 5000, .22, .09, 2.3), noise(1500, 5000, .26, .09, 2.6)] },
 };
 const shortSound = { tones: [tone(1900, 260, .34, .035), tone(97, 97, .3, .05)], noises: [noise(6200, 900, .4, .15), noise(2600, 5200, .12, .1, .2)] };
 const careSound = { tones: [tone(520, 470, .05, .018, .16), tone(760, 700, .05, .02, .34)], noises: [noise(1600, 700, .1, .06), noise(2600, 900, .09, .07)] };
@@ -369,6 +376,8 @@ export class AudioScene {
     }
   }
 
+  /** What the arm of the hunter does by itself. A veiled hunter keeps it quiet. */
+  mechanics(list: readonly (keyof typeof mechanisms)[], cloaked: boolean) { if (this.disposed || this.context?.state !== 'running') return; for (const k of list) this.cue(this.feet[1], mechanisms[k], 0, undefined, cloaked ? .35 : 1); }
   /** Combat events, once each. Threats keep their own slot: a blade or a
    * footfall never hides the warning that a beast is about to charge. */
   hunt(events: readonly ExoHuntEvent[], e: Pick<ExoSurface, 'onFoot' | 'motion'>, cloaked: boolean, dt: number, main?: MainWeapon) {

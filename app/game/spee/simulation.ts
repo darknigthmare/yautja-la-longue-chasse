@@ -313,7 +313,7 @@ export function rescueBlock(s:SpeeState,m?:TerrainModel) {
 }
 export function message(s:SpeeState,m?:TerrainModel) {
   switch(s.phase) {
-    case 'hangar': if(clanPlace(s.player))return atClanTable(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Choisir une destination'):atWarDoor(s.player)?'Rejoindre le parti de guerre':atReserveDoor(s.player)?'Conseil de la réserve':atArenaDoor(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Descendre à la Fosse'):clanPlace(s.player)!;
+    case 'hangar': if(clanPlace(s.player))return atClanTable(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Choisir une destination'):atWarDoor(s.player)?'Conseil de guerre':atReserveDoor(s.player)?'Conseil de la réserve':atArenaDoor(s.player)?(s.visited?'Déposez d’abord le rapport au hangar':'Descendre à la Fosse'):clanPlace(s.player)!;
       return s.visited ? (distance(s.player,point(17))<2.1?'Déposer le rapport':'Rejoins la borne au fond du hangar')
       : distance(s.player,point(.7))<1.1?'Prendre les commandes':s.player.z<6&&Math.abs(s.player.x)<.84?'Avance jusqu’au siège':'Rejoins le vaisseau par la rampe';
     case 'space':return !s.space?.skiff?'Rejoindre le hangar':s.space.body?'Descendre vers '+BODY[s.space.body].name:'Descendre vers la Terre';

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {bend, poses, type Pose} from './ExoBannedView';
-import {maskAt, moodOf, roar, unmask} from './yautjaHunter';
+import {lifted, maskAt, moodOf, roar, unmask} from './yautjaHunter';
+import {pull} from './yautjaHoses';
 import {linger, stepLength, stride} from './yautjaGait';
 import {handTo} from './yautjaReach';
 import type {PostureId} from './exoPresence';
@@ -65,9 +66,12 @@ export class Presence {
     const trunk = this.body.children[0];
     if (i.off <= 0 && !i.leaving && !this.off) return;
     this.off = i.off; unmask(this.body, i.off);
+    // The left hand takes the two hoses off, one after the other.
+    const neck = trunk.getObjectByName('planet-neck')!, plate = lifted(i.off), tug = trunk.getObjectByName('mask-hoses') ? pull(i.off, this.spot) : 0;
+    if (tug > .01) { this.edge.copy(this.spot).applyQuaternion(neck.quaternion).add(neck.position); handTo(trunk, -1, this.edge, tug); }
     // Both hands to the edges of the mask, then the right one alone lays it at the belt.
-    const reach = smoothstep(i.off, 0, .05) * (1 - smoothstep(i.off, .93, 1)); if (reach < .01) return;
-    maskAt(this.body, this.spot); const {x, y, z} = this.spot, pair = 1 - smoothstep(i.off, .3, .5);
-    handTo(trunk, 1, this.edge.set(x + .085, y - .02, z + .01), reach); if (pair > .01) handTo(trunk, -1, this.edge.set(x - .085, y - .02, z + .01), reach * pair);
+    const near = smoothstep(i.off, .2, .32), reach = near * (1 - smoothstep(plate, .93, 1)); if (reach < .01) return;
+    maskAt(this.body, this.spot); const {x, y, z} = this.spot, pair = 1 - smoothstep(plate, .3, .5);
+    handTo(trunk, 1, this.edge.set(x + .085, y - .02, z + .01), reach); if (pair > .01 && tug < .5) handTo(trunk, -1, this.edge.set(x - .085, y - .02, z + .01), reach * pair * (1 - tug));
   }
 }

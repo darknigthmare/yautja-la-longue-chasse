@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {bend, poses, type Pose} from './ExoBannedView';
 import {wristModel} from './ExoArsenalModels';
+import {extend} from './yautjaMechanics';
 import {launcherModel} from './ExoLauncherModels';
 import {animateHunter} from './models';
 import {Slim} from './Slim';
@@ -191,7 +192,7 @@ export class WarSiegeView {
     const since = time - me.swing, goal = me.down ? poses.fallen : since < .12 ? me.blow % 2 ? poses.back1 : poses.back2 : since < .34 ? me.blow % 2 ? poses.cut1 : poses.cut2 : time - me.guard < tuning.player.guard.seconds ? pose({lean: -.2, rx: 1.5, ry: .7, rz: .1, re: 1.6, lx: 1.5, ly: -.7, lz: -.1, le: 1.6, hr: -.2, kr: -.4, hl: .55, kl: -.6}) : since < 4 || time - me.shot < 2 ? poses.guard : poses.rest;
     this.move(this.hero, me.x, 0, me.z, me.yaw, me.cloaked, goal, dt, clock, since < .4 ? 30 : 12);
     this.hero.laid = damp(this.hero.laid, Number(me.down > 0), 5, dt); if (this.hero.laid > .01) { this.hero.body.rotateX(this.hero.laid * 1.5); this.hero.body.position.y += .16 * this.hero.laid; }
-    this.hero.body.traverse(o => { if (o.name === 'war-blade') o.visible = !me.cloaked && !me.down; }); this.caster.visible = !me.cloaked; const gun = this.caster.getObjectByName('gun'); if (gun) gun.rotation.x = me.pitch;
+    this.hero.body.traverse(o => { if (o.name === 'war-blade') { extend(o, waiting || me.down ? 0 : 1); o.visible = !me.cloaked && !me.down; } }); this.caster.visible = !me.cloaked; const gun = this.caster.getObjectByName('gun'); if (gun) gun.rotation.x = me.pitch;
     this.field.update(w.state, clock, dt, this.still); this.follow(w, dt); this.mark(w, figures); this.motes(dt);
     this.flash = Math.max(0, this.flash - dt * 2.4); this.flare.intensity = 380 * this.flash;
     // The barrage of the ship above is light first, then dust.

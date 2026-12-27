@@ -6,6 +6,7 @@ import {bareOf, Reveal} from './yautjaVeil';
 import type {ArmsKit} from './exoArsenal';
 import {handheld, handling} from './exoHandling';
 import {unfolded} from './ExoHandPoses';
+import {extend} from './yautjaMechanics';
 import type {HuntScene} from './exoHuntSession';
 import type {ExoPoint} from './exoTerrain';
 
@@ -62,6 +63,8 @@ export class ExoLauncherView {
   private readonly nets = [0, 1, 2, 3].map(mesh);
   /** What leaves a hidden hand takes shape on its way. */
   readonly reveal = new Reveal();
+  /** The caster of the shoulder has left its bed. */
+  awake = false;
   /** Asked by the hunter's light. */
   readonly light = {at: new T.Vector3(), power: 0, color: new T.Color(0x9beaff)};
 
@@ -77,12 +80,12 @@ export class ExoLauncherView {
       const w = kit[slot], old = this.worn[slot];
       if (old?.w === w) continue;
       if (old) { for (const g of [...old.rest, ...old.loads, ...old.fist ? [old.fist] : [], ...old.near ? [old.near] : []]) discard(g); this.shots = this.shots.filter(s => s.w !== old.w); }
-      const model = launcherModel(w.id), next: Worn = {w, rest: [model], loads: []};
+      const model = launcherModel(w.id), copy = () => model.userData.extend ? launcherModel(w.id) : model.clone(true), next: Worn = {w, rest: [model], loads: []};
       if (w.mount === 'twin') next.rest.push(model.clone(true));
       // What is carried by several is seen by several.
-      if (several(w)) for (let i = 1; i < w.carry!; i++) next.rest.push(model.clone(true));
+      if (several(w)) for (let i = 1; i < w.carry!; i++) next.rest.push(copy());
       if (!shouldered(w) && w.mount !== 'helmet') {
-        next.fist = model.clone(true); next.near = model.clone(true);
+        next.fist = copy(); next.near = copy(); next.rest.forEach(g => extend(g, 0));
         const wrist = w.mount === 'wrist' && w.shot !== 'star';
         (wrist || w.shot === 'arrow' ? this.left : this.right).add(next.near); next.near.position.set(0, wrist ? -.004 : -.012, wrist ? .02 : -.15);
       }
@@ -166,7 +169,7 @@ export class ExoLauncherView {
     this.kick = Math.max(0, this.kick - dt * 5);
     const held = busy ? undefined : this.held(scene), loading = hunt.swell?.slot === 'caster', recent = hunt.fired?.slot === 'caster' && now - hunt.fired.tick < flightTuning.drawnTicks * 2;
     const alert = loading || recent || !!sight && !!caster && sight.distance <= caster.w.range;
-    this.wake = lerp(this.wake, alert ? 1 : 0, 1 - Math.exp(-dt * 7)); this.spin += dt * (hunt.volley && caster?.w.turns ? 34 : loading ? 8 : 0);
+    this.awake = !!caster && alert; this.wake = lerp(this.wake, alert ? 1 : 0, 1 - Math.exp(-dt * 7)); this.spin += dt * (hunt.volley && caster?.w.turns ? 34 : loading ? 8 : 0);
     // Folded against the back until the mask finds someone, then up on its arm and along the gaze.
     if (caster && (shouldered(caster.w) || caster.w.mount === 'helmet')) for (const g of caster.rest) {
       const gun = g.getObjectByName('gun')!, helmet = caster.w.mount === 'helmet', asleep = 1 - this.wake;
@@ -183,7 +186,7 @@ export class ExoLauncherView {
       if (several(v.w)) { const left = stockLeft(hunt.stock, v.w) - Number(mine && !flying); v.rest.forEach((g, i) => { g.visible = i < left; }); }
       else v.rest[0].visible = !gone && !covered && (wrist || !mine);
       v.fist.visible = !wrist && mine && !flying && !gone; v.near!.visible = wrist ? !covered : mine && !flying && !gone;
-      if (v.w.mount === 'back' && v.w.shot === 'spear' && held?.slot === slot) { const k = unfolded(held.out); v.fist.scale.z = FAR * k; v.near!.scale.z = k; }
+      if (held?.slot === slot) { const k = unfolded(held.out); extend(v.fist, k); extend(v.near, k); }
       if (v.w.shot === 'arrow') for (const g of [v.near!, v.fist]) this.string(g, held?.load ?? 0, v.loads.length > 0 && stockLeft(hunt.stock, v.w) > 0 && !!hunt.swell);
       const loaded = v.w.id === 'fork-gun' ? stockLeft(hunt.stock, v.w) > 0 && (!mine || held.age > .5 || !!hunt.swell) : true;
       if (v.w.id === 'fork-gun') for (const g of [...v.rest, v.fist, v.near!]) { const f = g.getObjectByName('loaded'); if (f) f.visible = loaded; }

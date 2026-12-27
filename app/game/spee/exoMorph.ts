@@ -212,6 +212,14 @@ export class Morph {
     });
     return this;
   }
+  /** A plate cut to a drawn outline, its edges bevelled. The outline is in x and y; the plate stands on z = 0, half in front, half behind. */
+  plate(outline: readonly (readonly [number, number])[], thick: number, o: {paint: Paint; coat?: number; bevel?: number; at?: V; turn?: V; glow?: number; ao?: number}) {
+    if (this.far && thick < .05) return this;
+    const bevel = this.far ? 0 : Math.min(thick * .3, o.bevel ?? .03), g = new T.ExtrudeGeometry(new T.Shape(outline.map(([x, y]) => new T.Vector2(x, y))), {depth: thick - 2 * bevel, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 1}).translate(0, 0, bevel - thick / 2);
+    const p = g.getAttribute('position'), v = new T.Vector3(), low = Math.min(...outline.map(q => q[1])), high = Math.max(...outline.map(q => q[1])), m = new T.Matrix4().makeRotationFromEuler(new T.Euler(...(o.turn ?? [0, 0, 0]), 'YXZ')).setPosition(...(o.at ?? [0, 0, 0]));
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const t = (v.y - low) / (high - low || 1); this.index.push(this.put(v.applyMatrix4(m), typeof o.paint === 'function' ? o.paint(t, 0) : o.paint, (o.ao ?? .7) + (1 - (o.ao ?? .7)) * t, o.coat ?? COAT.metal, o.glow ?? 0, undefined, 0)); }
+    g.dispose(); return this;
+  }
   get triangles() { return this.index.length / 3; }
 
   done() {

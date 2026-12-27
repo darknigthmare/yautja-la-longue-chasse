@@ -22,17 +22,18 @@ float wh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y
 float wn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(wh(i),wh(i+vec3(1,0,0)),f.x),mix(wh(i+vec3(0,1,0)),wh(i+vec3(1,1,0)),f.x),f.y),mix(mix(wh(i+vec3(0,0,1)),wh(i+vec3(1,0,1)),f.x),mix(wh(i+vec3(0,1,1)),wh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float wf(vec3 p){return .5*wn(p)+.25*wn(p*2.03+7.)+.125*wn(p*4.1+3.)+.0625*wn(p*8.3+1.);}
 `;
-/** Matter with grain, stains and small relief computed from the place itself: no texture to load. `courses`: cut blocks. */
-export function warMatter({grain = 1.6, bump = .5, courses = 0, rough = .92, metal = 0, ground = false, sculpted = false, shine = false} = {}) {
+/** Matter with grain, stains and small relief computed from the place itself: no texture to load. `courses`: cut blocks.
+ * `still`: the grain belongs to the piece, for a world whose origin follows the walker. */
+export function warMatter({grain = 1.6, bump = .5, courses = 0, rough = .92, metal = 0, ground = false, sculpted = false, shine = false, still = false} = {}) {
   const m = new T.MeshStandardMaterial({vertexColors: true, roughness: rough, metalness: metal});
   m.onBeforeCompile = s => {
-    s.vertexShader = 'varying vec3 warAt;varying vec3 warN;\n' + (sculpted ? 'attribute vec4 live;varying vec4 warLive;\n' : '') + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+    s.vertexShader = 'varying vec3 warAt;varying vec3 warN;\n' + (still ? 'varying vec3 warX;varying vec3 warY;\n' : '') + (sculpted ? 'attribute vec4 live;varying vec4 warLive;\n' : '') + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vec4 warP=vec4(transformed,1.);vec3 warNo=objectNormal;
       #ifdef USE_INSTANCING
         warP=instanceMatrix*warP;warNo=mat3(instanceMatrix)*warNo;
       #endif
-      ${sculpted ? 'warLive=live;' : ''}warAt=(modelMatrix*warP).xyz;warN=normalize(mat3(modelMatrix)*warNo);`);
-    s.fragmentShader = 'varying vec3 warAt;varying vec3 warN;\n' + (sculpted ? 'varying vec4 warLive;\n' : '') + noise + `
+      ${sculpted ? 'warLive=live;' : ''}warAt=(modelMatrix*warP).xyz;warN=normalize(mat3(modelMatrix)*warNo);${still ? 'warAt=warP.xyz;warN=normalize(warNo);warX=mat3(modelViewMatrix)*vec3(1.,0.,0.);warY=mat3(modelViewMatrix)*vec3(0.,1.,0.);' : ''}`);
+    s.fragmentShader = 'varying vec3 warAt;varying vec3 warN;\n' + (still ? 'varying vec3 warX;varying vec3 warY;\n' : '') + (sculpted ? 'varying vec4 warLive;\n' : '') + noise + `
       // Blocks: x the seam, y the shade of this stone.
       vec2 warCut(vec3 p,vec3 n){
         vec2 q=abs(n.y)>.7?p.xz*vec2(.6,.8):vec2(abs(n.x)>.7?p.z:p.x,p.y)*vec2(.42,.8);
@@ -56,9 +57,9 @@ export function warMatter({grain = 1.6, bump = .5, courses = 0, rough = .92, met
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {float k=${bump.toFixed(2)}*smoothstep(70.,6.,length(vViewPosition));if(k>.01){vec3 w=normalize(warN);float e=${(grain > 10 ? .066 / grain : .03).toFixed(4)},h=warHigh(warAt,w);
         vec3 g=vec3(warHigh(warAt+vec3(e,0,0),w)-h,warHigh(warAt+vec3(0,e,0),w)-h,warHigh(warAt+vec3(0,0,e),w)-h)/e;g-=w*dot(g,w);
-        normal=normalize(normal-(viewMatrix*vec4(g,0.)).xyz*k*.16);}}`);
+        normal=normalize(normal-${still ? '(warX*g.x+warY*g.y+cross(warX,warY)*g.z)' : '(viewMatrix*vec4(g,0.)).xyz'}*k*.16);}}`);
   };
-  m.customProgramCacheKey = () => `war-${grain}-${bump}-${courses}-${ground}-${sculpted}-${shine}`;
+  m.customProgramCacheKey = () => `war-${grain}-${bump}-${courses}-${ground}-${sculpted}-${shine}-${still}`;
   return m;
 }
 /** Joins what `Panels` gathered into one mesh of the given matter. */

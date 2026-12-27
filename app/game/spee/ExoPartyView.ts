@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {weaponModel, wristModel} from './ExoArsenalModels';
+import {extend} from './yautjaMechanics';
 import {bend, poses, type BannedFrame, type Pose} from './ExoBannedView';
 import {stand} from './ExoMountView';
 import type {PartnerId} from './exoParty';
@@ -15,7 +16,7 @@ const BOLT: Pose = {...poses.guard, lean: -.24, rx: 1.15, ry: .5, rz: .1, re: 1.
 const arms: Record<PartnerId, {wrist: string; pole?: string}> = {saar: {wrist: 'elder', pole: 'bronze-spear'}, vek: {wrist: 'tracker'}};
 const still: Partial<Record<PartyMood, Pose>> = {guard: poses.guard, point: POINT, face: BOLT, down: poses.fallen, care: poses.care};
 const free = (o: T.Object3D) => { o.removeFromParent(); o.traverse(m => { if (m instanceof T.Mesh) { if (!m.userData.shared) m.geometry.dispose(); (m.material as T.Material).dispose(); } }); };
-type Actor = {body: T.Group; gear: T.Object3D[]; now: Pose; spot?: T.Vector3; gait: number; laid: number; mood: PartyMood};
+type Actor = {body: T.Group; gear: T.Object3D[]; now: Pose; spot?: T.Vector3; gait: number; laid: number; edge: number; mood: PartyMood};
 
 /** Saar and Vek on foot: the bodies of the clan, in the clothes of their plate, with the blades of a hunter. */
 export class ExoPartyView {
@@ -25,7 +26,7 @@ export class ExoPartyView {
     const body = yautja(id), trunk = body.children[0], gear: T.Object3D[] = [], {wrist, pole} = arms[id];
     for (const s of [1, -1]) { const m = wristModel(wrist); m.position.set(.06 * s, -.13, -.1); m.rotation.set(-Math.PI / 2, 0, 0); m.scale.set(1.5 * s, 1.35, 1.22); trunk.getObjectByName('elbow' + s)!.add(m); gear.push(m); }
     if (pole) { const m = weaponModel(pole); m.position.set(0, -.36, -.03); m.rotation.set(-.62, 0, 0); m.scale.setScalar(1.15); trunk.getObjectByName('elbow1')!.add(m); gear.push(m); }
-    this.root.add(body); return {body, gear, now: {...poses.rest}, gait: 0, laid: 0, mood: 'stand'};
+    this.root.add(body); return {body, gear, now: {...poses.rest}, gait: 0, laid: 0, edge: 0, mood: 'stand'};
   }
   update(party: readonly PartnerPose[] | undefined, v: Omit<BannedFrame, 'feet' | 'camera' | 'first'> & {eye: T.Vector3}) {
     this.root.visible = !!party?.length;
@@ -56,7 +57,8 @@ export class ExoPartyView {
     else for (const key of Object.keys(a.now) as (keyof Pose)[]) a.now[key] = lerp(a.now[key], poses.rest[key], 1 - Math.exp(-dt * 9));
     a.laid = damp(a.laid, Number(down), 5, dt); if (a.laid > .01) { body.rotateX(a.laid * 1.5); body.position.y += .16 * a.laid; }
     for (const s of [1, -1] as const) hold(body, s, blow || p.mood === 'face' || p.mood === 'guard' || s === 1 && a.gear.length > 2 && !down && p.mood !== 'care');
-    a.gear.forEach((g, i) => { g.visible = !veiled && !down && p.mood !== 'care' && !(i < 2 && p.mood === 'stand' && !moving); });
+    a.edge = clamp(a.edge + dt * (blow || p.mood === 'guard' || p.mood === 'face' ? 5.9 : -3.8), 0, 1);
+    a.gear.forEach((g, i) => { extend(g, i < 2 ? a.edge : clamp(a.edge + Number(moving && p.pace > 4), 0, 1)); g.visible = !veiled && !down && !(i > 1 && p.mood === 'care'); });
     body.updateWorldMatrix(true, true); v.places.set(p.id, a.spot!);
   }
   dispose() { for (const {body, gear} of this.actors.values()) { gear.forEach(free); free(body); } this.actors.clear(); free(this.root); }

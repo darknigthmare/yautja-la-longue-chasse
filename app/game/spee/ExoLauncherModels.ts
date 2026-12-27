@@ -1,3 +1,4 @@
+import {telescopic} from './yautjaMechanics';
 import * as T from 'three';
 import {Smith, flip, scaled, tone as metals, type UV, type UVW} from './ExoArsenalModels';
 import {launcherOf} from './exoLaunchers';
@@ -297,10 +298,12 @@ function sixStar(s: Smith) {
   for (const a of [.1, PI - .1]) s.tube([cos(a) * .012, -.012, 0], [...oval(.042, a), 0], .004, .004, tone.steel, 7);
   for (let i = 0; i < 6; i++) {
     const a = PI * 1.16 - i * .73, [u, v] = oval(.05, a), out = Math.atan2(v, u);
-    s.blade(turned(fold, out, 0).map(([x, y]): UV => [x + u, y + v]), {color: 0x6f7470, edge: tone.silver, thick: .011, bevel: .006});
+    // Shut, the six lie over one another across the hub, like the leaves of an iris.
+    const leaf = s.leaf([u, v, 0], -2.8, (i - 2.5) * .0042);
+    leaf.blade(turned(fold, out, 0).map(([x, y]): UV => [x + u, y + v]), {color: 0x6f7470, edge: tone.silver, thick: .011, bevel: .006});
     // Hinge, rivet, and the groove that follows the blade.
-    s.disc(u, v, .0115, .011, tone.dark, 14); s.disc(u, v, .005, .013, tone.silver, 10); const at = (x: number, y: number): UV => [u + x * cos(out) - y * sin(out), v + x * sin(out) + y * cos(out)]; s.disc(...at(.082, .003), .005, .0075, tone.dark, 10);
-    for (const w of sides) s.horn([[...at(.1, .002), w * .0056], [...at(.15, -.006), w * .0058], [...at(.205, -.034), w * .0056]], [.001, .0018, .0006], tone.dark, 5);
+    s.disc(u, v, .0115, .011, tone.dark, 14); s.disc(u, v, .005, .013, tone.silver, 10); const at = (x: number, y: number): UV => [u + x * cos(out) - y * sin(out), v + x * sin(out) + y * cos(out)]; leaf.disc(...at(.082, .003), .005, .0075, tone.dark, 10);
+    for (const w of sides) leaf.horn([[...at(.1, .002), w * .0056], [...at(.15, -.006), w * .0058], [...at(.205, -.034), w * .0056]], [.001, .0018, .0006], tone.dark, 5);
   }
 }
 const crescentBlade: UV[] = [[.052, .02], [.088, .03], [.13, .036], [.18, .03], [.228, .01], [.272, -.032], [.3, -.082], [.25, -.044], [.232, -.045], [.226, -.031], [.19, -.018], [.172, -.021], [.168, -.009], [.13, -.002], [.112, -.006], [.106, .001], [.07, -.004]];
@@ -314,12 +317,14 @@ function twinStar(s: Smith) {
   }
   for (const k of sides) {
     const p = (u: number, v: number): UV => [k * u, k * v];
-    s.blade(crescentBlade.map(([u, v]) => p(u, v)), {color: 0x62666a, edge: tone.silver, thick: .009, bevel: .006});
+    // The crescent turns back over the clasp.
+    const leaf = s.leaf([...p(.056, .012), 0], -2.5, k * .011);
+    leaf.blade(crescentBlade.map(([u, v]) => p(u, v)), {color: 0x62666a, edge: tone.silver, thick: .009, bevel: .006});
     s.blade(crescentBase.map(([u, v]) => p(u, v)), {color: 0x5f5040, edge: 0x7a674f, thick: .0145, bevel: .005});
-    s.horn([[...p(.036, -.006), 0], [...p(.05, -.022), 0], [...p(.068, -.034), 0]], [.008, .0065, .0015], tone.dark, 8, .8); s.disc(...p(.056, .012), .0085, .0095, tone.steel, 18); s.disc(...p(.056, .012), .0035, .011, tone.dark, 10); s.disc(...p(.108, .02), .0055, .009, tone.steel, 14);
+    s.horn([[...p(.036, -.006), 0], [...p(.05, -.022), 0], [...p(.068, -.034), 0]], [.008, .0065, .0015], tone.dark, 8, .8); s.disc(...p(.056, .012), .0085, .0095, tone.steel, 18); s.disc(...p(.056, .012), .0035, .011, tone.dark, 10); leaf.disc(...p(.108, .02), .0055, .009, tone.steel, 14);
     for (const w of sides) {
       for (let i = 0; i < 4; i++) s.horn([[...p(.07 + i * .014, .034), w * .0076], [...p(.075 + i * .014, .022), w * .0082], [...p(.068 + i * .014, .01), w * .0076]], [.0006, .0014, .0006], 0x7a674f, 5);
-      for (const [u, v] of [[.165, .012], [.2, .001], [.235, -.018]]) s.add(new T.SphereGeometry(.0024, 7, 5).scale(.6, 1, 1.5), tone.red, w * .0047, k * v, -k * u, true);
+      for (const [u, v] of [[.165, .012], [.2, .001], [.235, -.018]]) leaf.add(new T.SphereGeometry(.0024, 7, 5).scale(.6, 1, 1.5), tone.red, w * .0047, k * v, -k * u, true);
     }
   }
 }
@@ -416,6 +421,8 @@ export function launcherModel(id: string): T.Group {
   if (!g) {
     const make = single[id]; if (!make) throw Error('Arme à distance inconnue : ' + id);
     const root = forged(make, 'launcher-' + id);
+    // Its barrels slide out over the central rod.
+    if (id === 'scoped-gun') telescopic(root, {ahead: [[.24, .6]]});
     if (id === 'great-bow') root.add(bowString());
     if (id === 'fork-gun') { const shaft = forged(forkShaft, 'loaded'); shaft.position.set(0, .044, -.3); root.add(shaft); }
     return root;

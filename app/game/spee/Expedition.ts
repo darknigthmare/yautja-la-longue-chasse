@@ -9,7 +9,11 @@ import {ExoHomeSession} from './exoHomeSession';
 import {arenaSounds} from './exoArenaSounds';
 import type {ArenaCall} from './ArenaHud';
 import {ARENA} from './exoReserve';
-import {arenaLog,dropLog,homeLog,leaveHall,returnToHall,type HallMemory} from './reserveDrop';
+import {arenaLog,dropLog,homeLog,leaveHall,returnToHall,warLog,type HallMemory} from './reserveDrop';
+import {ExoWarSession,type WarOrder,type WarReport} from './exoWarSession';
+import {battleKind,campaignOf,pointOf,warData,warIssue,WAR_CLANS} from './exoWar';
+import {WarMapView} from './WarMapView';
+import type {WarTableCall} from './WarHud';
 import type {ReserveCall} from './ReserveHud';
 import {WarSiegeSession,type WarCall} from './warSiege';
 import {WarSiegeView} from './WarSiegeView';
@@ -49,6 +53,7 @@ import type {HoundOrder,KennelAction} from './exoHounds';
 import {partyTuning,type PartnerId,type PartyOrder} from './exoParty';
 import {ExoPartySession} from './exoPartySession';
 import {bannedFights} from './exoBanned';
+import type {WarCue} from './exoWarBattle';
 import {mountSounds} from './exoMountSounds';
 import type {StableAction} from './exoMounts';
 import {ExoCitySession} from './exoCitySession';
@@ -164,6 +169,17 @@ const bannedSound=({type,at,left}:BannedCue,id='banni'):ExoHuntEvent[]=>{
 /** What the eye shares with the hunt: blood, sparks and the last blast. */
 /** What an errand lets hear, with the voices the mask already has. */
 const missionSound=(c:MissionCue):ExoHuntEvent[]=>c.type==='burst'||c.type==='count'?[]:[{tick:0,...c.type==='signal'?{type:'sensed' as const,id:'signal',hunter:true}:c.type==='armed'?{type:'gadget' as const,kind:'trap' as const,state:'ready' as const}:{type:c.type==='tended'?'healed' as const:'spear' as const}}];
+/** What a battle lets hear, with the voices the mask and the hunt already have. */
+const warSound=(c:WarCue):ExoHuntEvent[]=>{
+  switch(c.type){
+    case 'wound':case 'turned':case 'victory':case 'defeat':return [];
+    case 'read':case 'saved':case 'calm':return [{type:'sensed',id:'guerre',hunter:true,tick:0} as ExoHuntEvent];
+    case 'sabotage':return [{type:'gadget',kind:'trap',state:'ready',tick:0} as ExoHuntEvent];
+    case 'burst':return [{type:'burst',kind:'mine',at:c.at,tick:0}];
+    case 'alarm':case 'horn':case 'casualty':return [{type:'charge',id:c.id??'guerre',tick:0}];
+    default:return bannedSound(c as BannedCue,c.id);
+  }
+};
 const bannedSeen=new Set<BannedCue['type']>(['wound','turned','burst']);
 const keptAtOnce=(e:ExoHuntEvent)=>e.type==='trophy'||e.type==='defeat'||e.type==='core'||e.type==='fall'||e.type==='scan'&&e.bonus>0;
 
@@ -237,7 +253,10 @@ export class Expedition {
   private hallMemory?:HallMemory;
   private reserveEnd=0;
   /** The siege of the clan war, behind the middle door of the great hall. The ship waits meanwhile. */
-  private siege?:{w:WarSiegeSession;view:WarSiegeView;begun:boolean};
+  private siege?:{w:WarSiegeSession;view:WarSiegeView;begun:boolean;/** The mark of the war map it was fought for. */order?:WarOrder};
+  /** The war of the clans: the map in the hall, then a battle at a time on the ground of its world. */
+  private readonly clash=new ExoWarSession();
+  private table?:{view:WarMapView;clan:string;point?:string;refusal:string;report:WarReport|null};
   private book=false;
   private directory:'earth'|'galaxy'|null=null;
   private register=readRegister();
@@ -557,17 +576,18 @@ export class Expedition {
     const turn=this.wild.step(log,jd,dt,{events:h.turn,dodging:h.dodging||this.titans.aloft||this.leaps.clear,quiet:h.gear?.steps??1,veiled:h.hunt.cloaked||this.titans.aloft,hunted:h.hunted(log),holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log)});
     const giant=this.titans.step(log,jd,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked,sight:h.air.sight,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log)&&!this.wild.target(log)});
     const law=this.cities.step(log,jd,dt,{events:h.turn,dodging:h.dodging,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log)});
-    const foe=this.rivals.step(log,jd,dt,{events:h.turn,hunt:h.hunt,quiet:this.titans.aloft||h.trophy(log)!==undefined});
-    const exile=this.banned.step(log,jd,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log),busy:h.hunted(log)||this.titans.aloft||this.mounts.aloft||!!this.cities.readout(log)?.inside||this.camps.talking});
+    const foe=this.rivals.step(log,jd,dt,{events:h.turn,hunt:h.hunt,quiet:this.titans.aloft||h.trophy(log)!==undefined||!!this.clash.battle});
+    const exile=this.banned.step(log,jd,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log),busy:h.hunted(log)||this.titans.aloft||this.mounts.aloft||!!this.cities.readout(log)?.inside||this.camps.talking||!!this.clash.scene(log)});
     const beast=this.mounts.step(log,jd,dt,{events:h.turn,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!h.trophy(log),airborne:this.leaps.busy||!!this.leaps.landing});
     const dog=this.hounds.step(log,dt,{events:h.turn,state:h.hunt});
-    const foeNow=this.banned.scene(log)?.foe,pair=this.party.step(log,dt,{events:h.turn,hunt:h.hunt,novice:h.outing.state.phase!=='done',apart:!!this.reserve.scene(log)||!!this.arena.scene(log)||!!this.homeland.scene(log),duel:!!foeNow&&bannedFights(foeNow)});
+    const foeNow=this.banned.scene(log)?.foe,pair=this.party.step(log,dt,{events:h.turn,hunt:h.hunt,novice:h.outing.state.phase!=='done',apart:!!this.reserve.scene(log)||!!this.arena.scene(log)||!!this.homeland.scene(log)||!!this.clash.battle&&this.clash.battle.kind!=='hunt',duel:!!foeNow&&bannedFights(foeNow)});
     const prey=this.reserve.step(log,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log),heat:h.thermal,high:this.titans.aloft?99:this.leaps.high});
     const state=h.hunt.save,duel=this.arena.step(log,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked,health:state.health,full:h.fullHealth,high:this.leaps.high});
+    const fight=this.clash.step(log,dt,{events:h.turn,dodging:h.dodging||this.leaps.clear,veiled:h.hunt.cloaked,holding:!this.rites.pick&&this.inputs.holding&&!this.mounts.aloft&&!h.trophy(log),health:state.health,takes:this.clash.battle?.kind==='hunt'?this.preyOf(exoWorldOf(log)!):0});
     if(this.arena.takeCare())h.rest(0);
     if(this.arena.result&&!this.pit){this.pit=true;this.refresh();}
     if(this.reserve.over&&!this.reserveEnd)this.reserveEnd=2.4;
-    for(const t of [turn,giant,law,foe,exile,beast,dog,pair,prey,duel,rite] as (WildTurn|null)[])if(t){
+    for(const t of [turn,giant,law,foe,exile,beast,dog,pair,prey,duel,fight,rite] as (WildTurn|null)[])if(t){
     h.tell(t.text,t.good);
     if(t.kits||t.charge)h.gain(t);
     if(t.good)void this.save();
@@ -806,7 +826,7 @@ export class Expedition {
   }
   metrics() {this.counter=!this.counter;this.refresh();}
   photo() {
-    if(this.siege||this.paused||this.busy||this.chart||this.onGlobe||(!this.globeFlight&&!['foot','hangar','flight'].includes(this.state.phase))) return;
+    if(this.siege||this.table||this.paused||this.busy||this.chart||this.onGlobe||(!this.globeFlight&&!['foot','hangar','flight'].includes(this.state.phase))) return;
     if(this.framing) this.framing=undefined;
     else {
       this.framing=structuredClone(this.state);
@@ -969,7 +989,7 @@ export class Expedition {
     window.addEventListener('pagehide',()=>this.pause(),options);
     window.addEventListener('keydown',e=>{
       if(this.paused||this.busy||e.ctrlKey||e.metaKey||e.altKey||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement) return;
-      if(this.siege||this.bridge?.interior||this.bridge?.exo)return;
+      if(this.siege||this.table||this.bridge?.interior||this.bridge?.exo)return;
       if(e.code==='KeyI'&&this.bridge?.interstellar?.mode==='docked'&&!this.directory&&!e.repeat){
         this.station('enter');return;
       }
@@ -1251,7 +1271,7 @@ export class Expedition {
     const hang=!!deck?.near&&deck.carried>0;
     const stellar=s.phase==='space'&&!s.space?.exo&&!s.space?.interior?s.space?.interstellar:null;
     const far=spatial&&s.space&&!this.duels.active?outlook(s.space,missionJD(s))?.far:null;
-    return {far:far?{name:far.star.name,cost:far.star.id===HOME_STAR?STAR_RETURN_COST:starEntryCost(!!s.space!.skiff)}:null,bench:this.rites.open?this.rites.bench():null,rites:wild?this.rites.readout(wild,this.hunting.hunt):null,hall:this.hall?{...this.hall,register:this.reserve.register,warning:this.reserve.warning}:null,reserve:wild?this.reserve.readout(wild):null,arena:wild?this.arena.readout(wild):null,home:wild?this.homeland.readout(wild):null,pit:this.pit?{register:this.arena.register,warning:this.arena.warning,result:this.arena.result}:null,siege:this.siege?{begun:this.siege.begun,...this.siege.w.readout()}:null,duel:stellar?this.duels.readout(stellar):null,damage:stellar?this.damage.readout(stellar,this.gear.register.bag):null,finds:stellar?this.finds.readout(stellar):null,eventBook:this.book?{lived:this.wrath.register.lived.length,followed:this.dated.register.followed.length,stones:this.dated.register.taken.length}:null,findBook:this.book?structuredClone(this.finds.register):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,wrist:wild?{...this.wrist}:null,leap:s.phase==='space'&&s.space?.exo?.onFoot?this.leaps.readout(s.space):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.lode(wild):null,event:wild?this.dated.readout(wild):null,wrath:wild?this.wrath.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,climate:wild?this.climate.readout():null,mission:s.phase==='space'?this.errandAt(s.space):null,mandateBook:this.book?{register:structuredClone(this.mandates.register),met:structuredClone(this.banned.register),order:this.mandates.readout(s.space)?.order??'',warning:this.mandates.warning,locked:this.mandates.locked}:null,missionBook:this.book?{register:structuredClone(this.missions.register),order:this.missions.readout(s.space)?.order??'',warning:this.missions.warning,locked:this.missions.locked}:null,wild:wild?this.outdoors(wild,missionJD(s)):null,banned:wild?this.banned.readout(wild,this.hunting.vision):null,bannedBook:this.book?{register:structuredClone(this.banned.register),warning:this.banned.warning}:null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,mount:wild?this.mounts.readout(wild,this.hunting.hunt):null,hound:wild?this.hounds.readout(wild):null,party:wild?this.party.readout(wild):null,partyBook:this.book?this.party.book():null,kennelBook:this.book?this.hounds.book(exoTrophies(this.hunting.hunt.save).length):null,mountBook:this.book?{list:this.mounts.book(),warning:this.mounts.warning,free:!this.mounts.aloft}:null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
+    return {far:far?{name:far.star.name,cost:far.star.id===HOME_STAR?STAR_RETURN_COST:starEntryCost(!!s.space!.skiff)}:null,bench:this.rites.open?this.rites.bench():null,rites:wild?this.rites.readout(wild,this.hunting.hunt):null,hall:this.hall?{...this.hall,register:this.reserve.register,warning:this.reserve.warning}:null,reserve:wild?this.reserve.readout(wild):null,arena:wild?this.arena.readout(wild):null,home:wild?this.homeland.readout(wild):null,pit:this.pit?{register:this.arena.register,warning:this.arena.warning,result:this.arena.result}:null,clash:wild?this.clash.readout(wild):null,table:this.table?{clan:this.table.clan,point:this.table.point,refusal:this.table.refusal,report:this.table.report,register:this.clash.register,warning:this.clash.warning}:null,siege:this.siege?{begun:this.siege.begun,...this.siege.w.readout()}:null,duel:stellar?this.duels.readout(stellar):null,damage:stellar?this.damage.readout(stellar,this.gear.register.bag):null,finds:stellar?this.finds.readout(stellar):null,eventBook:this.book?{lived:this.wrath.register.lived.length,followed:this.dated.register.followed.length,stones:this.dated.register.taken.length}:null,findBook:this.book?structuredClone(this.finds.register):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,wrist:wild?{...this.wrist}:null,leap:s.phase==='space'&&s.space?.exo?.onFoot?this.leaps.readout(s.space):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.lode(wild):null,event:wild?this.dated.readout(wild):null,wrath:wild?this.wrath.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,climate:wild?this.climate.readout():null,mission:s.phase==='space'?this.errandAt(s.space):null,mandateBook:this.book?{register:structuredClone(this.mandates.register),met:structuredClone(this.banned.register),order:this.mandates.readout(s.space)?.order??'',warning:this.mandates.warning,locked:this.mandates.locked}:null,missionBook:this.book?{register:structuredClone(this.missions.register),order:this.missions.readout(s.space)?.order??'',warning:this.missions.warning,locked:this.missions.locked}:null,wild:wild?this.outdoors(wild,missionJD(s)):null,banned:wild?this.banned.readout(wild,this.hunting.vision):null,bannedBook:this.book?{register:structuredClone(this.banned.register),warning:this.banned.warning}:null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,mount:wild?this.mounts.readout(wild,this.hunting.hunt):null,hound:wild?this.hounds.readout(wild):null,party:wild?this.party.readout(wild):null,partyBook:this.book?this.party.book():null,kennelBook:this.book?this.hounds.book(exoTrophies(this.hunting.hunt.save).length):null,mountBook:this.book?{list:this.mounts.book(),warning:this.mounts.warning,free:!this.mounts.aloft}:null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
       huntBook:this.book?structuredClone(this.hunting.hunt.save):null,bookPage:this.bookPage,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.away?'Reprenez d’abord ce que vous avez lancé':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,kinBook:this.book?{id:this.hunters.id,warning:this.hunters.warning}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,summoned:s.phase==='hangar'&&!this.hearings.locked&&summons(this.hearings.register,this.hunting.hunt.save).length>0,honorBook:this.book?{register:structuredClone(this.hearings.register),locked:this.hearings.locked,marks:this.calls.register.done.length}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
@@ -1281,7 +1301,7 @@ export class Expedition {
       // until the site changes so moving the GPS cursor doesn't rebuild it.
       this.world.prepare(this.state,true);
     }
-    this.inputs.setMode(this.paused||this.book||this.directory||this.outfitting||this.chart||this.hall||this.pit||this.rites.open||this.siege&&(!this.siege.begun||this.siege.w.over)?'paused':this.siege?'war':this.framing?'photo':this.globeFlight?this.globeFlight.onFoot?'walk':'flight':this.onGlobe?'orbit':
+    this.inputs.setMode(this.paused||this.book||this.directory||this.outfitting||this.chart||this.hall||this.pit||this.rites.open||this.table||this.siege&&(!this.siege.begun||this.siege.w.over)?'paused':this.siege?'war':this.framing?'photo':this.globeFlight?this.globeFlight.onFoot?'walk':'flight':this.onGlobe?'orbit':
       phase==='space'&&this.state.space?.exo?.onFoot&&exoWorldOf(this.state.space)?'hunt':
       this.state.space?.interior||this.state.space?.exo?.onFoot||phase==='foot'||phase==='hangar'?'walk':phase==='space'&&this.state.space&&!this.state.space.exo&&!this.state.space.berth&&!this.duels.active?'space':phase==='flight'||phase==='space'||phase==='landed'&&this.state.space?.free?'flight':'transit');
     const live=!this.paused&&!this.directory&&this.onGlobe&&!this.solarOpen;
@@ -1348,10 +1368,57 @@ export class Expedition {
   }
   /** The door opens on the camp: the council speaks first, the clock starts at the player's word. */
   private war() {
-    if(this.siege||this.hall||this.rites.open)return;
-    this.sound.mute();
-    this.siege={w:new WarSiegeSession(Date.now()>>>0,missionJD(this.state)),view:new WarSiegeView(this.world.hunterId,this.world.still.matches),begun:false};
-    this.refresh();
+    if(this.siege||this.table||this.hall||this.rites.open)return;
+    const at=this.clash.register.campaigns.find(c=>c.status==='active')?.clanId??WAR_CLANS[0].id;
+    this.sound.mute();this.openTable(at,null);
+  }
+  private openTable(clan:string,report:WarReport|null){
+    this.table={view:new WarMapView(this.world.still.matches),clan,refusal:'',report};this.spread();this.refresh();
+  }
+  /** The map follows what the council looks at. */
+  private spread(){
+    const g=this.table,c=g&&campaignOf(this.clash.register,g.clan);if(g){if(c)g.view.show(c,g.point);else g.view.clear();}
+  }
+  private lay(order?:WarOrder){
+    this.table?.view.dispose();this.table=undefined;
+    this.siege={w:new WarSiegeSession(Date.now()>>>0,missionJD(this.state)),view:new WarSiegeView(this.world.hunterId,this.world.still.matches),begun:false,order};
+  }
+  tableCall(call:WarTableCall){
+    const g=this.table,s=this.state;if(!g||this.paused)return;g.refusal='';
+    if(call.type==='read')g.report=null;
+    else if(call.type==='clan'){g.clan=call.id;g.point=undefined;}
+    else if(call.type==='point')g.point=call.id;
+    else if(call.type==='declare'){if(this.clash.declare(g.clan,crypto.getRandomValues(new Uint32Array(1))[0],Date.now()))g.point=undefined;else g.refusal='Cette guerre ne peut pas être déclarée.';}
+    else if(call.type==='siege')this.lay();
+    else if(call.type==='leave'){g.view.dispose();this.table=undefined;}
+    else if(call.type==='go'){
+      const c=campaignOf(this.clash.register,g.clan),q=c&&g.point?pointOf(c,g.point):undefined;if(!c||!q)return;
+      const order={clan:g.clan,point:q.point.id};
+      if(warIssue(c,q.point.id))g.refusal=warIssue(c,q.point.id)!;
+      else if(battleKind(q.point)==='siege')this.lay(order);
+      else{
+        const ready=s.visited?null:this.clash.prepare(order,w=>this.preyOf(w)),site=siteFor(s),log=ready&&warLog(ready.world,ready.place,{lat:site.lat,lon:site.lon},missionJD(s));
+        if(!ready||!log)g.refusal=s.visited?'Déposez d’abord le rapport au hangar.':'Le passage vers ce monde ne répond pas.';
+        else{
+          this.hallMemory=leaveHall(s,log);g.view.dispose();this.table=undefined;this.accumulator=0;this.clash.begin(order,ready);
+          this.hunting.aboard(0);this.world.prepare(s);this.sound.mute();void this.save();
+        }
+      }
+    }
+    if(this.table)this.spread();
+    this.sound.toggled(true);this.refresh();
+  }
+  /** Great preys already taken on a world: what a hunt of the war counts. */
+  private preyOf(w:{system:string;body:string}){return this.hunting.hunt.save.takes.filter(t=>t.system===w.system&&t.body===w.body&&(t.niche==='alpha'||t.niche==='stalker')).length;}
+  soundRetreat=()=>{const log=this.state.space;if(!this.paused&&log&&this.clash.retreat(log))this.refresh();};
+  /** The clan carries everyone home; the map changes by the rules of the campaign. */
+  private leaveClash(){
+    const {order,battle:b}=this.clash,s=this.state;if(!order||!b)return;
+    const report=this.clash.settle(order,b.over??'retreat',Date.now(),b);this.clash.reset();
+    // Flown away under their own power: the news waits at the table.
+    if(s.phase!=='space'||!s.space?.exo){this.hallMemory=undefined;this.refresh();return;}
+    returnToHall(s,this.hallMemory);this.hallMemory=undefined;this.hunting.reset();this.hunting.rest(0);this.syncHull();this.refit();this.world.prepare(s);this.accumulator=0;this.sound.mute();
+    this.openTable(order.clan,report);void this.save();
   }
   /** Before the wall of the hangar, or anywhere in the trophy room of the clan. */
   private get bench(){const s=this.state;return s.phase==='hangar'&&(atTrophyWall(s.player)||clanPlace(s.player)==='Salle des trophées');}
@@ -1436,12 +1503,14 @@ export class Expedition {
   warCall(call:WarCall|'begin'|'leave') {
     const g=this.siege;if(!g||this.paused)return;
     if(call==='begin'){g.begun=true;this.sound.toggled(true);}
-    else if(call==='leave'){if(g.begun&&!g.w.over)return;this.siege=undefined;g.view.dispose();this.sound.mute();}
+    else if(call==='leave'){if(g.begun&&!g.w.over)return;
+      const r=g.w.readout(),told=g.order&&g.begun&&r.outcome?this.clash.settle(g.order,r.outcome,Date.now(),null,r.reason??''):null;
+      this.siege=undefined;g.view.dispose();this.sound.mute();if(g.order)this.openTable(g.order.clan,told);}
     else if(g.begun)g.w.act(call);
     this.refresh();
   }
   atlas() {
-    if (this.siege||this.paused||this.busy||this.bridge?.berth||this.bridge?.interstellar) return;
+    if (this.siege||this.table||this.paused||this.busy||this.bridge?.berth||this.bridge?.interstellar) return;
     this.active=false;
     this.home();
     this.refresh();
@@ -1476,7 +1545,7 @@ export class Expedition {
   }
   load(s:SpeeState,register?:ReturnType<typeof readRegister>) {
     if(register){this.register=register;this.registerWarning=false;}
-    this.state=s;this.book=false;this.hunting.reset();this.wrist={open:false,pick:0,last:null};this.duels.reset();this.damage.reset();this.finds.reset();this.banned.reset();this.reserve.reset();this.arena.reset();this.homeland.reset();this.pit=false;this.rites.reset();this.hall=undefined;this.hallMemory=undefined;this.ruins.close();this.camps.close();this.missions.reset();this.climate.reset();this.dated.reset();this.wrath.reset();this.wild.reset();this.rivals.reset();this.titans.reset();this.mounts.reset();this.hounds.reset();this.party.reset();this.leaps.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
+    this.state=s;this.book=false;this.hunting.reset();this.wrist={open:false,pick:0,last:null};this.duels.reset();this.damage.reset();this.finds.reset();this.banned.reset();this.reserve.reset();this.arena.reset();this.clash.reset();this.table?.view.dispose();this.table=undefined;this.homeland.reset();this.pit=false;this.rites.reset();this.hall=undefined;this.hallMemory=undefined;this.ruins.close();this.camps.close();this.missions.reset();this.climate.reset();this.dated.reset();this.wrath.reset();this.wild.reset();this.rivals.reset();this.titans.reset();this.mounts.reset();this.hounds.reset();this.party.reset();this.leaps.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
     this.active=!!(s.space?.free&&(s.space.body||s.space.voyage));this.started=true;this.paused=true;this.problem='';
     this.home();this.refresh();
@@ -1484,7 +1553,7 @@ export class Expedition {
   async save() {
     const state=this.state;
     this.savedAt=state.time;
-    this.hunting.persist();this.ruins.persist();this.gear.persist();this.duels.persist();this.damage.persist();this.finds.persist();this.banned.persist();this.reserve.persist();this.arena.persist();this.rites.persist();this.camps.persist();this.missions.persist();this.climate.persist();this.dated.persist();this.wrath.persist();this.calls.persist();this.mandates.persist();this.hearings.persist();this.wild.persist();this.rivals.persist();this.titans.persist();this.mounts.persist();this.hounds.persist();this.party.persist();this.cities.persist();
+    this.hunting.persist();this.ruins.persist();this.gear.persist();this.duels.persist();this.damage.persist();this.finds.persist();this.banned.persist();this.reserve.persist();this.arena.persist();this.clash.persist();this.rites.persist();this.camps.persist();this.missions.persist();this.climate.persist();this.dated.persist();this.wrath.persist();this.calls.persist();this.mandates.persist();this.hearings.persist();this.wild.persist();this.rivals.persist();this.titans.persist();this.mounts.persist();this.hounds.persist();this.party.persist();this.cities.persist();
     try {
       await this.store.save(state);
       if (state===this.state&&this.problem) {this.problem='';this.refresh();}
@@ -1534,7 +1603,7 @@ export class Expedition {
     if(action==='pause') {if(this.paused)this.resume();else this.pause();return;}
     if(this.paused) return;
     if(isWarCall(action)){this.warCall(action.slice(4) as WarCall);return;}
-    if(this.siege||this.hall||this.pit||this.rites.open)return;
+    if(this.siege||this.table||this.hall||this.pit||this.rites.open)return;
     if(isHuntCommand(action)){this.hunter(action);return;}
     if(action==='sweep'){this.sweepSpace();return;}
     if(this.globeFlight){
@@ -1576,7 +1645,7 @@ export class Expedition {
       if(s.space.exo&&action!=='view'){
         if(action==='interact'){
           // A held gesture on a fallen prey, then the ship, then the drilled core.
-          if(this.rites.pick||this.hunting.trophy(s.space)||this.wild.target(s.space)||this.titans.target(s.space)||this.cities.target(s.space)||this.banned.target(s.space)||this.reserve.target(s.space))return;
+          if(this.rites.pick||this.hunting.trophy(s.space)||this.wild.target(s.space)||this.titans.target(s.space)||this.cities.target(s.space)||this.banned.target(s.space)||this.reserve.target(s.space)||this.clash.target(s.space))return;
           if(!this.titans.aloft&&!this.mounts.aloft&&!this.leaps.busy&&this.defy())return;
           if(this.titans.aloft)return;
           if(this.mounts.aloft){this.saddle(s.space);return;}
@@ -1672,6 +1741,13 @@ export class Expedition {
         }
       }
       const controls=this.inputs.read(),s=this.state;
+      if(this.table){
+        if(!this.paused&&!document.hidden&&this.world.fit(dt)){
+          const {view}=this.table;this.inputs.consumeLook();view.update(Math.min(dt,.1));view.render(this.world.renderer);
+          if(now-this.lastHUD>100){this.publish(this.snapshot());this.lastHUD=now;}
+        }
+        this.raf=requestAnimationFrame(this.tick);return;
+      }
       if(this.siege){
         const {w,view,begun}=this.siege;
         if(!this.paused&&!document.hidden&&this.world.fit(dt)){
@@ -1799,14 +1875,14 @@ export class Expedition {
             this.leaps.limbs=this.hunting.limbs;
             if(from&&s.space?.exo&&!this.titans.aloft)this.leaps.step(s.space,1/60,this.inputs.leaping,this.mounts.riding?this.mounts.breath:breath);
             const flown=this.leaps.airborne&&s.space?.exo?{lat:s.space.exo.lat,lon:s.space.exo.lon}:undefined;
-            if(from&&s.space?.exo){this.camps.hold(s.space,from,missionJD(s));this.wild.hold(s.space,from);this.titans.hold(s.space,from);this.mounts.hold(s.space,from);this.hounds.hold(s.space,from);this.party.hold(s.space,from);this.missions.hold(s.space,from);this.mandates.hold(s.space,from);const world=exoWorldOf(s.space);if(world&&s.space.exo.onFoot&&!s.space.exo.underground)holdLandmarks(world,s.space.exo,from);}
+            if(from&&s.space?.exo){this.camps.hold(s.space,from,missionJD(s));this.wild.hold(s.space,from);this.titans.hold(s.space,from);this.mounts.hold(s.space,from);this.hounds.hold(s.space,from);this.party.hold(s.space,from);this.missions.hold(s.space,from);this.mandates.hold(s.space,from);this.clash.hold(s.space,from,this.leaps.high);const world=exoWorldOf(s.space);if(world&&s.space.exo.onFoot&&!s.space.exo.underground)holdLandmarks(world,s.space.exo,from);}
             if(flown&&(flown.lat!==s.space!.exo!.lat||flown.lon!==s.space!.exo!.lon))this.leaps.halt();
             if(s.space){this.duelStep(s.space,1/60);this.findStep(s.space,1/60);}
             this.hunting.waterproof=hunterLook(this.hunters.id).veil==='ember';this.hunting.kitOfCare=hunterLook(this.hunters.id).care??'field';this.hunting.rites=this.rites;this.hunting.gear=this.gear.effects;this.hunting.kit=this.arsenal.kit;
             if(wild&&s.space?.exo){
-              for(const foe of [this.wild,this.titans,this.cities,this.banned,this.mounts,this.reserve,this.arena])this.hunting.suffer(foe.takeHarm());
+              for(const foe of [this.wild,this.titans,this.cities,this.banned,this.mounts,this.reserve,this.arena,this.clash])this.hunting.suffer(foe.takeHarm());
               const {range}=this.hunting.kit.ranged,log=s.space;
-              this.hunting.mark=Math.min(...[this.banned,this.cities,this.titans,this.reserve,this.arena].map(foe=>foe.ahead(log,range)??Infinity));
+              this.hunting.mark=Math.min(...[this.banned,this.cities,this.titans,this.reserve,this.arena,this.clash].map(foe=>foe.ahead(log,range)??Infinity));
               this.hunting.draw=this.inputs.drawing;
               this.hunting.rival=this.rivals.edge(s.space);this.hunting.known=this.rivals.mark;
               const {landing}=this.leaps;
@@ -1845,15 +1921,17 @@ export class Expedition {
         }
         // The last word stays on the mask a moment, then the hall opens again.
         if(this.reserveEnd&&!this.paused){this.reserveEnd-=dt;if(this.reserveEnd<=0){this.reserveEnd=0;this.leaveReserve();}}
+        if(this.clash.battle&&!this.paused&&(this.clash.ending>=warData.endS||s.phase!=='space'||!s.space?.exo))this.leaveClash();
         const low=s.phase==='space'&&!!s.space?.skiff&&!s.space.body&&!s.space.voyage&&s.space.skiff.altitude<=230000;
         if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();planetStreets.close();}
         if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
         this.world.pieces=this.rites.register.pieces;
-        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),mission:this.missions.scene(s.space)??this.mandates.scene(s.space),event:this.dated.scene(s.space),wrath:this.wrath.scene(s.space),leap:this.leaps.scene(s.space),tree:this.leaps.tree(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),hounds:this.hounds.scene(s.space),party:this.party.scene(s.space),wrist:this.wrist.open,wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)},banned:this.banned.scene(s.space),reserve:this.reserve.scene(s.space),arena:this.arena.scene(s.space),home:this.homeland.scene(s.space)}:undefined;
+        const hunted=s.phase==='space'&&s.space?.exo?{session:this.hunting,events:this.hunting.drain(),ruins:this.ruins.scene(s.space),veins:this.gear.scene(s.space),camp:this.camps.scene(s.space,missionJD(s)),mission:this.missions.scene(s.space)??this.mandates.scene(s.space),event:this.dated.scene(s.space),wrath:this.wrath.scene(s.space),leap:this.leaps.scene(s.space),tree:this.leaps.tree(s.space),leapt:this.leaps.drain(),mounts:this.mounts.scene(s.space),hounds:this.hounds.scene(s.space),party:this.party.scene(s.space),wrist:this.wrist.open,wild:{...this.wild.scene(s.space,missionJD(s)),titans:this.titans.scene(s.space),city:this.cities.scene(s.space,this.hunting.hunt.cloaked)},banned:this.banned.scene(s.space),reserve:this.reserve.scene(s.space),arena:this.arena.scene(s.space),clash:this.clash.scene(s.space),home:this.homeland.scene(s.space)}:undefined;
         const beside=this.party.drain();
-        const exiled=this.banned.drain(),ring=this.arena.drain(),errands=this.missions.drain();
+        const exiled=this.banned.drain(),ring=this.arena.drain(),fray=this.clash.drain(),errands=this.missions.drain();
         if(hunted)for(const c of errands)if(c.type==='count')hunted.events.push({...c,tick:0});else if(c.type==='burst')hunted.events.push({type:'burst',kind:'destruct',at:c.at,tick:0});
         if(hunted)hunted.events=[...hunted.events,...exiled.filter(c=>bannedSeen.has(c.type)).flatMap(c=>bannedSound(c)),...ring.filter(c=>bannedSeen.has(c.type as BannedCue['type'])).flatMap(c=>bannedSound(c as BannedCue,this.arena.nearest(c.at)))];
+        if(hunted)hunted.events=[...hunted.events,...fray.filter(c=>c.type==='wound'||c.type==='turned').flatMap(c=>bannedSound(c as BannedCue,c.id??this.clash.nearest(c.at)))];
         if(hunted)hunted.events=[...hunted.events,...beside.flatMap(c=>bannedSound(c as BannedCue,c.id))];
         if(hunted)this.hunting.follow(s.space!,hunted.events,dt);
         if(hunted?.events.some(keptAtOnce))void this.save();
@@ -1873,7 +1951,8 @@ export class Expedition {
             this.sound.creatures(arenaSounds(ring,s.space!.exo!,ARENA.radius));
             this.sound.creatures(preySounds(this.reserve.drain(),s.space!.exo!));
             const e=s.space!.exo!,roots=this.wild.drain(),radius=exoHuntBody(exoWorldOf(s.space)!)?.radius,{wild}=hunted;
-            this.sound.hunt([...hunted.events.filter(v=>!spoken.has(v.type)),...exiled.filter(c=>!bannedSeen.has(c.type)).flatMap(c=>bannedSound(c)),...ring.filter(c=>c.type==='tell').flatMap(c=>bannedSound(c as BannedCue)),...errands.flatMap(missionSound),...roots.flatMap(struck),...giants.flatMap(struck),...this.cities.drain().flatMap(citySound)],e,this.hunting.hunt.cloaked,dt,this.hunting.kit.main);
+            this.sound.mechanics(this.spaceView?.mechanics()??[],this.hunting.hunt.cloaked);
+            this.sound.hunt([...hunted.events.filter(v=>!spoken.has(v.type)),...exiled.filter(c=>!bannedSeen.has(c.type)).flatMap(c=>bannedSound(c)),...ring.filter(c=>c.type==='tell').flatMap(c=>bannedSound(c as BannedCue)),...fray.flatMap(warSound),...errands.flatMap(missionSound),...roots.flatMap(struck),...giants.flatMap(struck),...this.cities.drain().flatMap(citySound)],e,this.hunting.hunt.cloaked,dt,this.hunting.kit.main);
             if(radius&&e.onFoot)this.sound.creatures([...creatureSounds(this.hunting.monsters.cues,e.heading),...giantSounds([...roots,...giants],[
               ...wild.snares.map(n=>({id:n.site.id,at:n.at,size:n.site.size,seed:n.site.seed,timbre:snareTimbre((lineage(n.site.lineage) as Snare).attack)})),
               ...wild.titans.states.map(n=>({id:n.site.id,at:n.at,size:n.site.size,seed:n.site.seed,timbre:titanTimbre(titanOf(n.site).plan)}))],e,radius)]);
@@ -1914,7 +1993,7 @@ export class Expedition {
     if(this.globeFlight){setCuts();closePlanetDEM();}
     planetStreets.close();
     this.solar?.dispose();
-    this.siege?.view.dispose();
+    this.siege?.view.dispose();this.table?.view.dispose();
     this.sound.dispose();
     this.transit?.dispose();
     this.spaceView?.dispose();

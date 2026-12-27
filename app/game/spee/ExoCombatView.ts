@@ -16,6 +16,7 @@ import {handling, restOf} from './exoHandling';
 import {RiteHands} from './ExoRiteHands';
 import {careFar, careNear, catchFar, catchNear, drawFar, drawNear, gesture, idleFar, idleKind, idleNear, idleWeapon, limbsOf, still, unfolded} from './ExoHandPoses';
 import type {HuntScene} from './exoHuntSession';
+import {extend} from './yautjaMechanics';
 import type {ExoSurface} from './exoSurface';
 
 const {plasma, parry, hunter: body} = tuning;
@@ -36,6 +37,13 @@ function hold(id: string, scale = 1): Hold {
   const model = weaponModel(id); lash(model, 0, 0); model.updateMatrixWorld(true);
   const box = new T.Box3().setFromObject(model); model.scale.setScalar(scale); model.visible = false;
   return {model, box};
+}
+/** Seconds the blades of the wrist take to come out, then to go home. */
+const slide = {out: .17, home: .26};
+/** The room a shut weapon takes: only what is drawn counts. */
+function shutBox(g: T.Object3D, box: T.Box3) {
+  const p = new T.Vector3(); box.makeEmpty();
+  g.traverse(o => { if (!(o instanceof T.Mesh) || !o.visible) return; const at = o.geometry.getAttribute('position') as T.BufferAttribute, n = Math.min(at.count, o.geometry.drawRange.count); for (let i = 0; i < n; i++) box.expandByPoint(p.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld)); });
 }
 /** How the weapon turns in the fist: up or down, across, then edge first, for each kind of blow. */
 function turn(style: SwingStyle, back: number, across: number, u: number, active: boolean, first: boolean, out: T.Euler) {
@@ -121,6 +129,9 @@ export class ExoCombatView {
   private held!: Hold;
   private farHeld!: Hold;
   /** The second blade of a pair, in the other hand, near and far. */
+  private wanted = 0; private alert = false;
+  /** Mechanisms that moved since the last look: blades, then the arm of the caster. */
+  noises: ('out' | 'home' | 'wake' | 'sleep')[] = [];
   private twin?: Hold; private farTwin?: Hold;
   /** From the grip to the butt of the weapon in the hand. */
   private butt = 0;
@@ -230,8 +241,9 @@ export class ExoCombatView {
   }
   /** Where the main weapon rests on the far body: across the back, blades down, or coiled at the hip. */
   private stow({main}: ArmsKit) {
-    const {model, box} = this.slung, mid = box.getCenter(new T.Vector3()), long = box.max.z - box.min.z;
-    model.scale.set(1.1, 1.1, main.folds && long > 1.2 ? .6 : 1.1);
+    const {model, box} = this.slung; extend(model, 0); if (main.folds) { model.position.set(0, 0, 0); model.rotation.set(0, 0, 0); model.scale.setScalar(1); model.updateMatrixWorld(true); shutBox(model, box); }
+    const mid = box.getCenter(new T.Vector3());
+    model.scale.setScalar(1.1);
     if (main.style === 'lash') { model.scale.setScalar(.8); model.rotation.set(0, 0, .12); mid.multiply(model.scale); model.position.set(.27, -.02 - mid.y, .02 - mid.z); return; }
     const up = main.style === 'sweep' || main.style === 'stab' ? -1 : 1;
     model.rotation.set(up * Math.PI / 2, -.62 * up, Math.PI / 2); // Flat against the back.
@@ -343,18 +355,17 @@ export class ExoCombatView {
     const work = session.rites?.gesture(), craft = this.rites.begin(work, dt);
     if (craft.hit && view.work) this.burst(view.work.clone().add(new T.Vector3((craft.move!.stroke % 3 - 1) * .16, work!.rite === 'mark' || work!.rite === 'erase' ? .06 : Math.max(.34, 1.3 * (view.bulk ?? 0)), 0)), work!.rite === 'hang' ? 0 : work!.rite === 'erase' ? 9 : work!.rite === 'spine' ? 16 : 11, work!.rite === 'erase' ? 0x6a5a48 : 0x7c0f16, 1.9, .034);
     const ready = craft.move ? craft.move.blade : stance === 'blades' || stance === 'raise' || stance === 'roar' ? 1 : thrust ? 0 : pose?.blades ? pose.blades : guard || now < hunt.riposteUntil || swing || taking || threatened ? 1 : 0;
-    this.reach = lerp(this.reach, ready, 1 - Math.exp(-dt * 16));
-    this.near.scale.z = this.far.scale.z = Math.max(.02, this.reach);
-    this.near.visible = this.far.visible = this.reach > .04;
-
     const busy = !!swing && !cut || !!guard || taking || !!hunt.healUntil;
     this.launchers.root.visible = true;
     this.launchers.update(scene, {eye, side, axis, first, pitch: e.pitch, dt, time, still: !!this.motion?.matches, camera, places, at: view.at}, true, busy);
     const gun = busy ? undefined : this.launchers.held(scene);
-    if (gun) { this.reach = 0; this.near.visible = this.far.visible = false; }
     const out = main.arm ? 0 : hands.out.main, grab = out > 0, fist = out > handling.swap, idle = grab && !own;
-    if (main.folds) { const k = unfolded(out); this.held.model.scale.z = k; this.farHeld.model.scale.z = FAR * k; }
-    if (fist) { this.reach = 0; this.near.visible = this.far.visible = false; }
+    if (main.folds) { const k = unfolded(out); extend(this.held.model, k); extend(this.farHeld.model, k); }
+    // The blades run out in a sixth of a second and go home a little slower: a hand that takes a weapon sends them back.
+    const wanted = fist || gun ? 0 : ready; if (wanted !== this.wanted) { this.wanted = wanted; this.noises.push(wanted > this.reach ? 'out' : 'home'); }
+    if (this.launchers.awake !== this.alert) { this.alert = this.launchers.awake; this.noises.push(this.alert ? 'wake' : 'sleep'); }
+    this.reach = wanted > this.reach ? Math.min(wanted, this.reach + dt / slide.out) : Math.max(wanted, this.reach - dt / slide.home);
+    extend(this.near, this.reach); extend(this.far, this.reach); this.near.visible = this.far.visible = true;
     this.held.model.visible = main.arm ? true : fist; this.farHeld.model.visible = main.arm ? !first : fist;
     this.slung.model.visible = !main.arm && !fist && !hunt.spear;
     // A fist closes on what it holds.

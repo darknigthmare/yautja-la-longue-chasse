@@ -136,6 +136,8 @@ export class SpaceView {
   private stars?:StarView;
   private interior?:StationInteriorView;
   private exo?:ExoView;
+  /** Blades and caster that moved since the last call. */
+  mechanics(){return this.exo?.mechanics()??[];}
   private readonly gaze=new T.Quaternion();
   private readonly shift=new T.Vector3();
   private readonly bearing=new T.Vector3();
