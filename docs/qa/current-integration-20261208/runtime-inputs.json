@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10019,
-  "bytes": 3690098993,
+  "files": 10023,
+  "bytes": 3690108401,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11490,18 +11490,18 @@
     },
     {
       "path": "app/game/spee/ExoHud.module.css",
-      "bytes": 2255,
-      "sha256": "11322756253f6782aae8719829e82325623dd0415e9670b059afb7b4aad564ee"
+      "bytes": 2389,
+      "sha256": "74b21a6aa79b449fc763f115452c352e18641c24cb2dd1076273fbe4c7b58a5a"
     },
     {
       "path": "app/game/spee/ExoHud.tsx",
-      "bytes": 16321,
-      "sha256": "bd414285a8ef242870850472ac68c3766d64a2654466f941d55b7885f888046d"
+      "bytes": 16479,
+      "sha256": "5b479b722df93bd7b72d1731cb8da3fbd9104909ff802d601fa95d7bd5e5d9a9"
     },
     {
       "path": "app/game/spee/ExoHunt.module.css",
-      "bytes": 10000,
-      "sha256": "55cbcd02e32243d2ce39654b389debe0cc7bb857b4dbacaaf9193b58966b99e2"
+      "bytes": 10072,
+      "sha256": "d69eb4a2bae72de49aecf86df41e7561225051e93edc40ff606be6b8754843e6"
     },
     {
       "path": "app/game/spee/ExoHuntBook.tsx",
@@ -11690,8 +11690,8 @@
     },
     {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 109278,
-      "sha256": "79a99cc6c123642250cad3fe2fb2e56d521562aab8297dcd2657142b32bba581"
+      "bytes": 109340,
+      "sha256": "978247aa69d0097b935844f1be7e8f24873fa2560402eb3738dcf2e2243dd3a9"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -11817,6 +11817,16 @@
       "path": "app/game/spee/OrbitSurface.ts",
       "bytes": 14136,
       "sha256": "d3d41abc1e0ddfd453ea6dc36af54e5278991c306d9a6f97602af926fa64164d"
+    },
+    {
+      "path": "app/game/spee/OutingHud.module.css",
+      "bytes": 1388,
+      "sha256": "69147053268bb7cdf7b560a9e1c75b44c8d8d1163ff554587e55e5905f3fb6ee"
+    },
+    {
+      "path": "app/game/spee/OutingHud.tsx",
+      "bytes": 849,
+      "sha256": "a9482c155922d6a0d5f7600393b38f8e120cdd20b83897198c6ce1ab66fa34fe"
     },
     {
       "path": "app/game/spee/Panels.ts",
@@ -12085,8 +12095,8 @@
     },
     {
       "path": "app/game/spee/SpeeMode.tsx",
-      "bytes": 42026,
-      "sha256": "4b7aa55170645f19725ef97ae20652f86cfeef5169903488a81734306eb75f43"
+      "bytes": 42049,
+      "sha256": "058d24db7c2251d108cbaa96234f56b1a83838824947d290289c9638be9b7e94"
     },
     {
       "path": "app/game/spee/Spray.ts",
@@ -12427,6 +12437,11 @@
       "path": "app/game/spee/data/exoEvents.json",
       "bytes": 1116,
       "sha256": "bbe70fcc523069073aac9eea10e5a44a9e86603bfab2a7d1fc5f76a9070af627"
+    },
+    {
+      "path": "app/game/spee/data/exoFirstOuting.json",
+      "bytes": 813,
+      "sha256": "c9a2cf1df29da5da2d94bde7898c6f3df1966470d2178524096738c9fc859b80"
     },
     {
       "path": "app/game/spee/data/exoGadgets.json",
@@ -12894,6 +12909,11 @@
       "sha256": "4c5cc566dc675000d48802b30d90600d100f0c22267da7d0334dc2e80d14e11e"
     },
     {
+      "path": "app/game/spee/exoFirstOuting.ts",
+      "bytes": 5383,
+      "sha256": "691a8d3f41a875e3e4ed0e772511d32a6e32e9856941c1e8a0e7b7f0162e88a2"
+    },
+    {
       "path": "app/game/spee/exoFlora.ts",
       "bytes": 8651,
       "sha256": "edba6b55de1d46c3c761c8ab36bf7fc6f8c8ad27d70a6b75c56ff36a401b75d6"
@@ -12955,8 +12975,8 @@
     },
     {
       "path": "app/game/spee/exoHuntSession.ts",
-      "bytes": 34293,
-      "sha256": "95d797f1b71b939251b48fe0f46e51f9c4ef6648de9f1f06ed1e5f595db1fc49"
+      "bytes": 34819,
+      "sha256": "cc1803efc62f13978d1dee81f74918f4a54734e705684b4d166668187a3f7f5f"
     },
     {
       "path": "app/game/spee/exoHuntState.ts",
