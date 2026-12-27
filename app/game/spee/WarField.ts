@@ -23,7 +23,7 @@ float wn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(w
 float wf(vec3 p){return .5*wn(p)+.25*wn(p*2.03+7.)+.125*wn(p*4.1+3.)+.0625*wn(p*8.3+1.);}
 `;
 /** Matter with grain, stains and small relief computed from the place itself: no texture to load. `courses`: cut blocks. */
-export function warMatter({grain = 1.6, bump = .5, courses = 0, rough = .92, metal = 0, ground = false, sculpted = false} = {}) {
+export function warMatter({grain = 1.6, bump = .5, courses = 0, rough = .92, metal = 0, ground = false, sculpted = false, shine = false} = {}) {
   const m = new T.MeshStandardMaterial({vertexColors: true, roughness: rough, metalness: metal});
   m.onBeforeCompile = s => {
     s.vertexShader = 'varying vec3 warAt;varying vec3 warN;\n' + (sculpted ? 'attribute vec4 live;varying vec4 warLive;\n' : '') + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
@@ -49,15 +49,16 @@ export function warMatter({grain = 1.6, bump = .5, courses = 0, rough = .92, met
         ${courses ? 'vec2 c=warCut(warAt,normalize(warN));diffuseColor.rgb*=mix(.42,1.,c.x)*(.78+.42*c.y);diffuseColor.rgb*=1.-.35*smoothstep(3.,0.,warAt.y)*a*1.4;' : ''}
         ${ground ? 'float g=smoothstep(.56,.72,wf(warAt*vec3(.7,1.,.7)+11.));diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.62,.6,.6),g*.7);float steep=smoothstep(.86,.62,normalize(warN).y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.105,.075,.058)*(.55+.9*wf(warAt*vec3(.5,2.4,.5))),steep);diffuseColor.rgb*=1.-.5*(1.-steep)*warCrack(warAt)*far;' : ''}${sculpted ? 'diffuseColor.rgb*=mix(.35,1.,warLive.x);' : ''}}`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-        ${sculpted ? 'float warMetal=step(9.5,warLive.y)*step(warLive.y,10.5);roughnessFactor=mix(roughnessFactor,.42,warMetal);' : ''}`)
+        ${sculpted ? `float warMetal=step(9.5,warLive.y)*step(warLive.y,10.5);roughnessFactor=mix(roughnessFactor,${shine ? '.34+.3*wf(warAt*60.)' : '.42'},warMetal);` : ''}`)
+      .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${shine ? 'metalnessFactor=.72*warMetal;' : ''}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         ${sculpted ? 'totalEmissiveRadiance+=vColor.rgb*warLive.z*2.4;' : ''}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        {float k=${bump.toFixed(2)}*smoothstep(70.,6.,length(vViewPosition));if(k>.01){vec3 w=normalize(warN);float e=.03,h=warHigh(warAt,w);
+        {float k=${bump.toFixed(2)}*smoothstep(70.,6.,length(vViewPosition));if(k>.01){vec3 w=normalize(warN);float e=${(grain > 10 ? .066 / grain : .03).toFixed(4)},h=warHigh(warAt,w);
         vec3 g=vec3(warHigh(warAt+vec3(e,0,0),w)-h,warHigh(warAt+vec3(0,e,0),w)-h,warHigh(warAt+vec3(0,0,e),w)-h)/e;g-=w*dot(g,w);
         normal=normalize(normal-(viewMatrix*vec4(g,0.)).xyz*k*.16);}}`);
   };
-  m.customProgramCacheKey = () => `war-${grain}-${bump}-${courses}-${ground}-${sculpted}`;
+  m.customProgramCacheKey = () => `war-${grain}-${bump}-${courses}-${ground}-${sculpted}-${shine}`;
   return m;
 }
 /** Joins what `Panels` gathered into one mesh of the given matter. */
