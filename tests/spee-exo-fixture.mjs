@@ -68,6 +68,9 @@ const {outputFiles} = await build({
     export * from './exoRivalSession';
     export {default as rivalData} from './data/exoRivals.json';
     export * from './exoCalls';
+    export * from './exoHonor';
+    export * from './exoMandates';
+    export * from './exoMandateSession';
     export * from './exoRuins';
     export * from './exoRuinSession';
     export * from './biosphere';

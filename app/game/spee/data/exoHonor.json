@@ -1,0 +1,32 @@
+{
+  "codes": {
+    "face": {"name": "Qu’elle te voie", "text": "Affronte chaque proie de face, à la lame ou à la lance."},
+    "silent": {"name": "Sans être vu", "text": "Approche chaque proie sans qu’elle te remarque."},
+    "cold": {"name": "Sans arme à énergie", "text": "Aucun tir de plasma sur ce monde."},
+    "blade": {"name": "Lames seules", "text": "Les lames du poignet, et rien d’autre."},
+    "crown": {"name": "Le dominant seul", "text": "N’abats que le dominant. Laisse vivre les autres."}
+  },
+  "streak": 2,
+  "ranks": [
+    {"id": "young", "name": "Young Blood", "honor": 0, "trial": null, "text": ""},
+    {"id": "blooded", "name": "Blooded", "honor": 190, "trial": "alpha", "goal": 1, "text": "Prendre un dominant de face, à la lame"},
+    {"id": "elite", "name": "Elite", "honor": 625, "trial": "codes", "goal": 5, "text": "Tenir le code de cinq mondes"},
+    {"id": "elder", "name": "Elder", "honor": 1000, "trial": "words", "goal": 10, "text": "Tenir dix paroles données aux anciens"}
+  ],
+  "hearing": {
+    "blame": 1, "judgment": 2, "lie": 1, "again": 1, "max": 4, "verdicts": 64, "exileAt": 3, "exileClean": 4, "chainDuels": 2,
+    "gravity": {"massacre": "blame", "pregnant": "judgment", "nursing": "judgment", "helpless": "judgment"},
+    "charge": {
+      "massacre": "Tu as tué sans t’arrêter.", "pregnant": "Tu as tué une femelle pleine.",
+      "nursing": "Tu as tué une mère et laissé ses petits.", "helpless": "Tu as tué une bête qui ne pouvait plus se défendre."
+    },
+    "call": "Ton masque est arrivé avant toi. Viens t’asseoir, et ne parle pas trop vite.",
+    "admitted": "Tu l’as dit toi-même. C’est peu, mais c’est un début. Va réparer.",
+    "lied": "Le masque a parlé, et il dit autre chose que toi. Tu répareras aussi ce mensonge.",
+    "cleared": "Elles sont venues à toi, l’une après l’autre. Je le vois. Garde ta place.",
+    "exiled": "Trois fois tu t’es assis là. Il n’y aura pas de quatrième. Prends tes armes, laisse ta place.",
+    "left": "Tu pars debout. Un justicier viendra te demander pourquoi. Aie une réponse.",
+    "back": "Il a parlé pour toi, et tes prises aussi. Assieds-toi. On ne dira pas ce mot une deuxième fois.",
+    "mended": "J’ai vu ces prises. Elles sont propres. Ton rang respire à nouveau."
+  }
+}

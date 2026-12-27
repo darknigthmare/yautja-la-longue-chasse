@@ -19,6 +19,7 @@ import {finishing,
   type ExoHunt, type ExoHuntInput, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
 } from './exoHunt';
 import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
+import {codeStanding, isFault, worldCode} from './exoHonor';
 import {FirstOuting} from './exoFirstOuting';
 import type {ExoRitesSession} from './exoRitesSession';
 import {atTrophyWall, exoCarried, exoResidentId, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
@@ -115,6 +116,8 @@ export class ExoHuntSession {
   crowd = false;
   /** Set by the expedition: the rites, the bench and the trophies worn. */
   rites?: ExoRitesSession;
+  /** World whose code the mask has just said. */
+  private told = '';
   /** The guided first hunt, for one who never took a trophy. */
   readonly outing: FirstOuting;
   /** The body, limb by limb. */
@@ -288,6 +291,12 @@ export class ExoHuntSession {
     if (world && log.exo?.onFoot) this.events.push(...this.hands.step(seconds, {now: this.hunt.save.tick, hunt: this.hunt, kit: this.kit, events: turn.events, moving: log.exo.motion > .05,
       alert: this.hunt.cloaked || !!leap?.high || !!mount?.saddle || perched || Object.values(this.hunt.actors).some(a => a.mode !== 'lost' && a.mode !== 'flee')}));
     else this.hands.reset();
+    // The code of a world is said once, on the first step outside.
+    if (!log.exo?.onFoot || !world) this.told = '';
+    else if (this.told !== world.system + '/' + world.body) {
+      this.told = world.system + '/' + world.body;
+      if (!this.notice && !codeStanding(this.hunt.save, world).held) { const c = worldCode(world); this.say('Code de ce monde · ' + c.name); }
+    }
     if (world) this.outing.step({onFoot: !!log.exo?.onFoot, armed: !!this.hands.kept || !!this.hunt.blade, actors: this.hunt.actors, events: turn.events});
     if (this.events.length > 64) this.events.splice(0, this.events.length - 64);
     return turn.log;
@@ -371,12 +380,15 @@ export class ExoHuntSession {
       case 'healCancel': this.say('Soin interrompu', 'warn'); break;
       case 'interrupted': this.say('Prélèvement interrompu', 'warn'); break;
       case 'fall':
-        this.say(event.take.value ? 'Proie abattue · Rejoindre le corps' : styleNote[event.take.style] + ' · Aucun honneur dans cette mort',
+        this.say(event.take.value ? 'Proie abattue · Rejoindre le corps' : styleNote[event.take.style] + (isFault(event.take) ? ' · Aucun honneur · Les anciens l’apprendront' : ' · Aucun honneur dans cette mort'),
           event.take.value ? 'good' : 'warn');
         break;
       case 'finished': this.say('Coup de grâce', 'good'); break;
       case 'found': if (event.fear > 4) this.say(event.hunter ? 'Un prédateur vient lire le corps' : 'La harde a trouvé le corps · La peur gagne'); break;
-      case 'trophy': this.say('Trophée prélevé · Honneur +' + event.trophy.value, 'good'); break;
+      case 'trophy': {
+        const {save} = this.hunt, code = codeStanding(save, event.trophy), before = codeStanding({...save, takes: save.takes.map(t => t.id === event.trophy.id ? {...t, takenJd: null} : t)}, event.trophy);
+        this.say('Trophée prélevé · Honneur +' + event.trophy.value + (code.held && !before.held ? ' · Code tenu : ' + worldCode(event.trophy).name : ''), 'good'); break;
+      }
       case 'defeat':
         this.veil = false; this.vision = 'bare'; this.body.mend();
         this.say('Blessure grave · Ramené à la navette. Trophées conservés.', 'warn');

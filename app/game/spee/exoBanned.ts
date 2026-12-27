@@ -21,6 +21,7 @@ export type BannedFoe = {
   who: Banished; look: string; tick: number; units: number; at: ExoPoint; heading: number; mode: BannedMode; since: number; until: number;
   hp: number; full: number; side: number; blow: number; hit: boolean; veiled: boolean; shown: number; shots: number; bolts: BannedShot[];
   oath: Oath; faithless: boolean; healed: boolean; wrecked: boolean; hold: number; torn: boolean; pace: number; /** Times in a row without a line of fire. */ blocked: number; /** Where the next shot is fixed. */ blowAt?: ExoPoint;
+  /** An enforcer of the clans: kneels without a last trick, and leaves alive. */ lawful?: boolean; freed?: boolean;
   /** Of the arena: a name of their own, a school, and a mask that stays on. */ id?: string; stats?: FoeStats; masked?: boolean;
   /** How they come in; then, once beaten, how long they have been leaving, and whether they are out. */ gesture?: EntryGesture; leaving?: number; gone?: boolean;
 };
@@ -112,6 +113,8 @@ export function stepBanned(s: BannedFoe, seconds: number, o: BannedInput) {
         if (d > shadow.farM) walk(s, o, way.bearing, (o.still ? 1 : 1.7) * shadow.speed / hz);
         else if (d < shadow.nearM) walk(s, o, way.bearing + Math.PI + .5 * s.side, 1.5 * shadow.speed / hz);
         else if (seen && s.tick % 160 < 90) walk(s, o, way.bearing + 1.5 * s.side, shadow.speed / hz);
+        // An enforcer looks for a veiled hunter without finding a line to shoot along.
+        if (s.lawful && o.veiled && d > shadow.slipM) { s.until = s.tick + 50; break; }
         if (!over) break;
         s.side = roll(s, 1) < .5 ? 1 : -1;
         if (!armed || s.shots >= r.shots || d < shadow.slipM) { go(s, 'close', 6 * hz); s.veiled = false; cue('close'); }
@@ -165,7 +168,7 @@ export function stepBanned(s: BannedFoe, seconds: number, o: BannedInput) {
         break;
       case 'swear': face(s, way.bearing, .2); if (over) go(s, 'circle', 24); break;
       case 'down': {
-        const honoured = s.oath === 'sworn', near = d < end.handM && o.holding && o.still;
+        const honoured = s.oath === 'sworn' || !!s.lawful, near = d < end.handM && o.holding && o.still;
         s.hold = near ? s.hold + 1 : Math.max(0, s.hold - 2);
         if (!honoured && !s.torn) {
           const left = s.until - s.tick;
@@ -175,7 +178,7 @@ export function stepBanned(s: BannedFoe, seconds: number, o: BannedInput) {
           const near2 = Math.max(0, 1 - d / end.reachM);
           if (near2) harm.push({id: 'blast', damage: Math.round(end.damage * near2 ** .7)});
           go(s, 'spent', 40); cue('burst');
-        } else if (s.hold >= end.takeTicks) { go(s, 'dead', 1e6); s.hold = 0; cue('taken'); }
+        } else if (s.hold >= end.takeTicks) { s.hold = 0; if (s.lawful) { s.freed = s.healed = s.veiled = true; s.shown = 0; s.oath = 'none'; go(s, 'care', care.ticks * 2); } else go(s, 'dead', 1e6); cue('taken'); }
         break;
       }
     }
@@ -186,7 +189,7 @@ export function stepBanned(s: BannedFoe, seconds: number, o: BannedInput) {
 
 /** What the arms of the hunter do to them. */
 function receive(s: BannedFoe, o: BannedInput, cue: (type: BannedCue['type']) => void) {
-  if (s.mode === 'down' || s.mode === 'dead' || s.mode === 'spent' || s.mode === 'swear') return;
+  if (s.mode === 'down' || s.mode === 'dead' || s.mode === 'spent' || s.mode === 'swear' || s.freed) return;
   if (o.parried && (s.mode === 'strike' || s.mode === 'tell')) { go(s, 'reel', guard.reel); cue('reel'); }
   if (o.stunned) { go(s, 'reel', wounds.stunned); s.veiled = false; s.shown = s.tick + aim.shown; cue('reel'); }
   if (!o.weapon) return;
@@ -203,7 +206,7 @@ function receive(s: BannedFoe, o: BannedInput, cue: (type: BannedCue['type']) =>
     s.hp -= o.damage * (facing > Math.PI * .65 ? wounds.back : 1) * (open ? wounds.open : 1); cue('wound');
   }
   s.veiled = false; s.shown = s.tick + aim.shown;
-  if (s.hp <= 0) { s.hp = 0; s.bolts = []; s.hold = 0; go(s, 'down', end.countTicks); cue(s.oath === 'sworn' ? 'beaten' : 'down'); return; }
+  if (s.hp <= 0) { s.hp = 0; s.bolts = []; s.hold = 0; go(s, 'down', end.countTicks); cue(s.oath === 'sworn' || s.lawful ? 'beaten' : 'down'); return; }
   if (s.oath === 'sworn' && s.faithless && s.hp < s.full * duel.breakAt) { s.oath = 'broken'; s.shots = 0; s.veiled = true; s.shown = 0; go(s, 'shadow', 60); cue('broken'); return; }
   if (s.mode === 'shadow' || s.mode === 'aim' || s.mode === 'care') { go(s, 'close', 6 * hz); cue('close'); }
 }

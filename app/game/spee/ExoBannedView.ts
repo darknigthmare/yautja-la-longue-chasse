@@ -53,8 +53,8 @@ function wanted(s: BannedFoe): Pose {
     case 'reel': return poses.reel;
     case 'care': return s.tick - s.since < care.ticks * .55 ? poses.rest : poses.care;
     case 'swear': return s.gesture ? {...REST, ...entryPoses[s.gesture]} : poses.oath;
-    case 'down': return s.torn ? poses.fallen : s.oath === 'sworn' ? poses.yield : poses.count;
-    case 'dead': case 'spent': return poses.fallen;
+    case 'down': return s.torn ? poses.fallen : s.oath === 'sworn' || s.lawful ? poses.yield : poses.count;
+    case 'dead': case 'spent': return s.freed ? poses.yield : poses.fallen;
     default: return poses.rest;
   }
 }
@@ -120,7 +120,7 @@ export class ExoBannedView {
     if (near) this.spot!.lerp(to, 1 - Math.exp(-dt * 22)); else this.spot = to.clone();
     const spot = this.spot!, turned = v.yaw(s.at, s.heading);
     body.position.copy(spot); const was = near ? body.rotation.y : -turned; body.rotation.set(0, was + Math.atan2(Math.sin(-turned - was), Math.cos(-turned - was)) * (1 - Math.exp(-dt * 12)), 0);
-    if (this.mode !== s.mode) { if (s.mode === 'swear' && (!s.gesture || s.gesture === 'roar') || s.mode === 'down' && s.oath !== 'sworn') roar(body); this.mode = s.mode; }
+    if (this.mode !== s.mode) { if (s.mode === 'swear' && (!s.gesture || s.gesture === 'roar') || s.mode === 'down' && s.oath !== 'sworn' && !s.lawful) roar(body); this.mode = s.mode; }
 
     const strolling = s.pace > .3 && (!!s.leaving || s.mode === 'close'), running = s.pace > 1.2 || strolling, steps = s.mode === 'shadow' || s.mode === 'close' || s.mode === 'care', moving = running && steps;
     this.gait += dt * clamp(s.pace / 4.4, .5, 1.7);
@@ -131,7 +131,7 @@ export class ExoBannedView {
     for (const key of Object.keys(REST) as (keyof Pose)[]) this.now[key] = lerp(this.now[key], goal[key], k);
     if (!moving) bend(trunk, this.now, running ? Math.sin(this.gait * 9) * .22 : 0, v.time);
     else if (s.mode === 'close' && s.leaving === undefined && s.since) for (const [side, x, e] of [['1', this.now.rx, this.now.re], ['-1', this.now.lx, this.now.le]] as const) { trunk.getObjectByName('shoulder' + side)!.rotation.x += x * .55; trunk.getObjectByName('elbow' + side)!.rotation.x = e; }
-    const down = s.mode === 'dead' || s.mode === 'spent' || s.mode === 'down' && s.torn;
+    const down = s.mode === 'dead' && !s.freed || s.mode === 'spent' || s.mode === 'down' && s.torn;
     this.laid = damp(this.laid, Number(down), 5, dt);
     if (this.laid > .01) { body.rotateX(this.laid * 1.5); body.position.y += .16 * this.laid; }
     // Under oath the mask leaves the face; after the duel it goes with the winner.
@@ -148,7 +148,7 @@ export class ExoBannedView {
   }
   /** Four windows of signs that go out one after the other. */
   private count(s: BannedFoe) {
-    const on = s.mode === 'down' && s.oath !== 'sworn' && !s.torn; this.lid.visible = on; if (!on) return;
+    const on = s.mode === 'down' && s.oath !== 'sworn' && !s.lawful && !s.torn; this.lid.visible = on; if (!on) return;
     const {lid, signs} = this.lid.userData as {lid: T.Group; signs: T.Mesh[]}, left = (s.until - s.tick) / end.countTicks;
     lid.rotation.z = 1.9; signs.forEach((m, i) => { m.userData.shared = true; m.geometry = glyph(Math.floor((s.until - s.tick) / (6 + i * 9)) + i * 3); m.visible = left > i / 4; });
   }

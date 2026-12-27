@@ -1,0 +1,17 @@
+{
+  "done": 512, "offers": 2, "rank": 1, "outcastWord": "Un banni vous regarde passer. Il baisse son canon.", "readM": 5,
+  "gain": {"alive": {"metal": 4, "crystal": 3, "resin": 1}, "dead": {"metal": 1, "crystal": 0, "resin": 0}},
+  "signal": "Capsule du fugitif",
+  "words": [
+    "Il a pris le trophée d’un autre et l’a nettoyé devant son fils. Ramène-le, qu’il s’explique.",
+    "Il a laissé deux jeunes seuls face à la meute. Je veux l’entendre le dire.",
+    "Il a vendu nos lames à des mains qui ne savent pas les tenir. Vivant, si tu peux.",
+    "Il a tué un frère endormi. Nous ne ferons pas pareil. Ramène-le debout."
+  ],
+  "trace": ["La couche est froide. Les cartes du bord pointent vers ", "Du sang sec, un pansement neuf. Le dernier cap mène à ", "Il a arraché la balise, pas la mémoire. Prochaine pose : "],
+  "alive": "Il marche seul jusqu’à la salle. C’est tout ce qui lui reste, laisse-le-lui.",
+  "dead": "Il ne dira plus rien, donc. Pose ce que tu as rapporté et va dormir.",
+  "law": {
+    "names": ["Thar-Okun", "Vessh-Kaar", "Oruk-Daal", "Neth-Varga"], "rank": 2, "after": 3, "clean": 4, "veilM": 14, "veilS": 12
+  }
+}
