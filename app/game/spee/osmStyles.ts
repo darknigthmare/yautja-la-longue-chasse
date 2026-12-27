@@ -6,6 +6,10 @@ export type BuildingStyle={
   sacred?:true;
   /** A plain block under a monument modelled apart: it stops and carries, and is never drawn. */
   hidden?:true;
+  /** No hill there: it is not raised. */
+  flat?:boolean;
+  /** A portal: where the way leads underground, some 45 m further in, the two flanks of its hill, its width, and whether it carries rails. */
+  mouth?:{inward:[number,number];beside:[number,number][];width:number;rail:boolean};
   /** A bare volume without windows or doors: tomb, temple, ruin, canopy of a station. */
   ruin?:true;
   // A vertex index, never an address. Only explicitly public nodes qualify.

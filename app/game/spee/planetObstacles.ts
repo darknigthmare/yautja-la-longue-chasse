@@ -388,7 +388,11 @@ function prepare(data:Survey,streamed:boolean) {
       base=Math.min(h,base);top=Math.max(h,top);
     }
     f.revision=revision;
-    const shape={...f.record,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
+    // Under a street of the plain a tunnel has no hill to enter: nothing stands there.
+    // The hill may rise ahead, or on one side of a way that runs along a valley.
+    const {mouth}=f.record,rises=(lon:number,lat:number)=>surfaceHeight(lat,lon)-base>=5;
+    const flat=!!mouth&&![mouth.inward,...mouth.beside].some(p=>rises(p[0],p[1]));
+    const shape={...f.record,flat,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
     if(!closed.has(f.record))planInterior(shape,ring);
     return f.projected=shape;
   }
@@ -398,6 +402,7 @@ function prepare(data:Survey,streamed:boolean) {
       for(const f of walls){
         if(x+radius<f.x0||x-radius>f.x1||z+radius<f.z0||z-radius>f.z1)continue;
         const b=building(f);
+        if(b.flat)continue;
         if(b.minHeight&&b.roof-b.height+b.minHeight>ceiling)continue;
         if((high===null||b.roof>high)&&polygonHit(b,x,z,radius))high=b.roof;
       }
@@ -426,6 +431,7 @@ function prepare(data:Survey,streamed:boolean) {
       for(const f of features){
         if(x+radius<f.x0||x-radius>f.x1||z+radius<f.z0||z-radius>f.z1)continue;
         const b=building(f);
+        if(b.flat)continue;
         const inside=polygonHit(b,x,z);
         if(!inside&&!polygonHit(b,x,z,radius))continue;
         const surface=roofSurface(b,x,z);

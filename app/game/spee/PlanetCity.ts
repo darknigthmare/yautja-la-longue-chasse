@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {mouthGeometry,mouthMaterial} from './TunnelMouths.ts';
 import {facadeSteps,geometrySteps} from './cityArchitecture.ts';
 import {cityIndexes,deckHeight,approachRun,slabThickness,pierSpacing,pierRadius,parapetHeight,parapetWidth,platformHeight,tracks,type CityCell,type CitySurvey} from './planetObstacles.ts';
 import type {GroundPoint} from './osm.ts';
@@ -292,6 +293,7 @@ export class PlanetCity {
   private readonly costs=new WeakMap<CityCell,number[]>();
   private readonly distant=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   private readonly roads=asphalt();
+  private readonly mouths=mouthMaterial();
   private facade?:T.MeshLambertMaterial;
   private painting?:ReturnType<typeof facadeSteps>;
   private pending?:{cell:CityCell;lod:number;job:Generator<void,Resident>};
@@ -326,6 +328,8 @@ export class PlanetCity {
       yield* bend(blocks,area.chart);
     }
     const streets=lod&&(cell.roads.length||cell.squares.length)?yield* streetGeometry(cell,area.chart,lod,data):null;
+    const mouths=lod?mouthGeometry(cell,data):undefined;
+    if(mouths){yield* bend(mouths,area.chart);add('OSM · tunnels',mouths,this.mouths);}
     if(blocks)add('OSM · bâti',blocks,lod&&this.facade?this.facade:this.distant);
     if(streets)add('OSM · voirie',streets,this.roads);
     return {probe:{},bounds,world:new T.Box3(),revision:this.revision,group,bytes,lod,buildings:cell.buildings.length,pieces:lod?cell.roads.length:0};
@@ -538,10 +542,10 @@ export class PlanetCity {
       const signs=this.traffic.signs;
       if(signs)visibility?.buffer(signs.geometry,signs.visible);
     }else this.traffic.clear();
-    for(const mat of [this.distant,this.roads,this.facade]){
+    for(const mat of [this.distant,this.roads,this.mouths,this.facade]){
       if(!mat)continue;
       mat.color.setHex(thermal?0x42789c:0xffffff);
-      mat.emissive.setHex(thermal?0x0b3247:mat===this.facade?0xffffff:0);
+      mat.emissive.setHex(thermal?0x0b3247:mat===this.facade||mat===this.mouths?0xffffff:0);
       mat.emissiveIntensity=thermal?1:1-T.MathUtils.smoothstep(localSun(frame.jd,lat,lon).y,-.12,.08);
     }
   }
@@ -553,6 +557,6 @@ export class PlanetCity {
     for(const [data,area] of this.districts)this.remove(data,area);
     this.traffic.dispose();
     this.facade?.map?.dispose();this.facade?.emissiveMap?.dispose();
-    this.facade?.dispose();this.distant.dispose();this.roads.dispose();
+    this.facade?.dispose();this.distant.dispose();this.roads.dispose();this.mouths.dispose();
   }
 }

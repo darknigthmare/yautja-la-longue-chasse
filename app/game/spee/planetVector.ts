@@ -2,6 +2,7 @@ import type {Survey} from './planetObstacles.ts';
 import type {Place} from './planetNames.ts';
 
 import {markCrossings} from './streetCrossings.ts';
+import {openTunnels,type Bore} from './tunnelPlaces.ts';
 import {estimateHeights} from './storeys.ts';
 import {stationYards} from './stationYards.ts';
 import {raiseMonuments} from './monumentPlaces.ts';
@@ -161,6 +162,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
   let leaves=0,shores=0,grounds=0,lettered=0,paving=0;
   const trees=new Set<string>();
   const outlines:{shell:Survey['buildings'][number];size:number}[]=[],monuments:(Point&{sacred?:boolean})[]=[];
+  const bores:Bore[]=[],openings=new Set<string>();
   const doors=new Map<string,boolean>(),crossings=new Map<string,Crossing>();
   // Join only equal vertices in this survey. No nearest-building guess
   // across a street, no arbitrary names, addresses or external identifiers.
@@ -383,9 +385,15 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
           kind=trackOf(kind,k=>props.get(k));
         }
         const width=widths.get(kind);
-        if(!width||props.get('brunnel')==='tunnel'||props.get('structure')==='tunnel')continue;
+        if(!width)continue;
+        if(props.get('brunnel')==='tunnel'||props.get('structure')==='tunnel'){
+          const rail=kind==='rail'||kind==='siding';
+          if((rail||width>=5&&kind!=='metro'&&kind!=='tram')&&bores.length<256)for(const line of paths(geom,extent))if(line.length>1)bores.push({line,width:rail?4.4:width,rail});
+          continue;
+        }
         const bridge=props.get('brunnel')==='bridge'||props.get('structure')==='bridge'||props.get('bridge')==='yes';
         for(const line of paths(geom,extent)){
+          if(line.length>1)for(const p of [line[0],line.at(-1)!])openings.add(key(p));
           // Preserve the full continuous centreline so intermediate nodes
           // do not send the bridge back down to water level.
           let span:Survey['roads'][number]|undefined;
@@ -452,6 +460,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
   yield* estimateHeights(survey);
   yield* stationYards(survey);
   raiseMonuments(survey);
+  openTunnels(survey,bores,openings,point);
   return survey;
 }
 
