@@ -12,6 +12,8 @@ type Resident={probe:object;bounds:T.Box3;world:T.Box3;revision:number;group:T.G
 type District={chart:Chart;group:T.Group;cells:Map<CityCell,Resident>};
 type Request={preview:boolean;data:CitySurvey;area:District;cell:CityCell;lod:number;distance:number;x:number;z:number};
 // Bytes of geometry and number of cells of 224 m, by setting.
+/** People on the pavements at once, by setting. */
+const strollers={eco:6,auto:14,high:22} as const;
 const extents={eco:[20,90],auto:[44,170],high:[80,280]} as const;
 const maxSteps=64;
 const frameBudget=4;
@@ -206,7 +208,7 @@ export class PlanetCity {
     this.root.name='Terre · quartiers OSM';
   }
   /** How much of the city may stand around the eye. */
-  extent(tier:keyof typeof extents){const [size,cells]=extents[tier];this.stats.budget=size*1048576;this.stats.maximum=cells;}
+  extent(tier:keyof typeof extents){const [size,cells]=extents[tier];this.stats.budget=size*1048576;this.stats.maximum=cells;this.traffic.people.most=strollers[tier];}
 
   private *build(request:Request):Generator<void,Resident> {
     const {data,area,cell,lod,x,z}=request;

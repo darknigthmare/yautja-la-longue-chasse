@@ -39,7 +39,8 @@ export class Morph {
   private readonly index: number[] = [];
   /** Vertices whose normal leaves a centre, so that a crown is lit as one volume. */
   private readonly soft: [number, T.Vector3, number][] = [];
-  constructor(readonly detail = 1) {}
+  readonly detail: number;
+  constructor(detail = 1) { this.detail = detail; }
   /** Far away, claws, teeth and scales are smaller than a pixel. */
   private get far() { return this.detail < .3; }
   private n(count: number, least: number) { return Math.max(least, Math.round(count * this.detail)); }

@@ -27,6 +27,8 @@ type Extract = {
   hydro?: boolean;
   roads: (StreetStyle & { id: string | number; line: Coordinates[]; width: number; kind: string; bridge?: boolean })[];
   trees: Coordinates[];
+  /** Street furniture: its kind in `fittings`, longitude, latitude. */
+  fittings?: [number, number, number][];
 };
 // Imported maps are selected by content ID only. Installing a different
 // survey can never change the terrain of an existing coordinate save.

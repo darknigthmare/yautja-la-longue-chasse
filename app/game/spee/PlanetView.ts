@@ -7,6 +7,7 @@ import {IndirectSurface,surfaceLimit} from './VisibilitySurface.ts';
 import {IndirectStars} from './VisibilityStars.ts';
 import {planetStreets} from './planetStreets.ts';
 import {PlanetCity} from './PlanetCity.ts';
+import {StreetFurniture,furnished} from './StreetFurniture.ts';
 import {EarthLandmarks} from './EarthLandmarks.ts';
 import {FieldObjects} from './FieldObjects.ts';
 import {kindle,type Finish,type FinishTier} from './Finish.ts';
@@ -144,6 +145,7 @@ export class PlanetView {
   private readonly visibility=new Visibility();
   private readonly pass:VisibilityPass;
   private city=new PlanetCity();
+  private street=new StreetFurniture();
   readonly landmarks=new EarthLandmarks();
   private field=new FieldObjects();
   private fauna=new PlanetFauna();
@@ -189,7 +191,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.city.root,this.street.root,this.field.root,this.landmarks.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
     this.spray.root.matrixAutoUpdate=false;
     this.key.shadow.mapSize.set(2048,2048);this.key.shadow.normalBias=.03;this.key.shadow.bias=-.0004;this.key.shadow.radius=2.2;
     this.scene.add(this.key,this.key.target,this.ambient,this.fill,this.backdrop,this.actors.root);
@@ -343,7 +345,7 @@ export class PlanetView {
   quality(mode:Quality){this.qualityMode=mode;this.weather.setQuality(mode);}
   get weatherStats(){return this.weather.stats;}
   get visibilityStats(){
-    return {stars:this.indirectStars.stats,surface:this.surface.stats,woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
+    return {stars:this.indirectStars.stats,surface:this.surface.stats,woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,street:this.street.stats,
       terrain:this.ground.stats,fauna:this.fauna.stats,stream:planetStreets.metrics,view:this.visibility.stats};
   }
 
@@ -472,6 +474,8 @@ export class PlanetView {
     this.ground.update(frame,this.sun,frame.time,this.visibility);
     this.city.extent(this.film?.tier??'eco');
     this.city.update(frame,this.visibility);
+    this.street.reach=furnished[this.film?.tier??'eco'];
+    this.street.update(frame,this.visibility);
     this.field.update(frame);
     this.fauna.update(frame,eco,this.visibility);
     this.visibility.finish();
@@ -533,7 +537,7 @@ export class PlanetView {
     this.surface.dispose();this.visibility.dispose();
     this.pass.dispose();
     this.actors.dispose();
-    this.city.dispose();
+    this.city.dispose();this.street.dispose();
     this.landmarks.dispose();
     this.field.dispose();
     this.fauna.dispose();

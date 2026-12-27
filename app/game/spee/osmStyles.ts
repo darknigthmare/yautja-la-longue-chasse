@@ -16,6 +16,34 @@ export type Cover='forest'|'orchard'|'grass'|'scrub'|'park';
 
 /** Bare or farmed land: no wood grows there, and the ground shows what it is. */
 export type Land='rock'|'ice'|'sand'|'field'|'wetland';
+/** What stands in the streets, each at its surveyed place; `lamp` and `lantern` are ours, laid along the surveyed streets. */
+export const fittings=['lamp','lantern','bollard','bin','post','stop','shelter','racks','rental','fountain','phone','toilets','board','guidepost','recycling','barrier','gate','play','scooters','statue','subway','picnic','staggered'] as const;
+export type Fitting=typeof fittings[number];
+export function fittingKind(kind:unknown,sub:unknown):Fitting|undefined{
+  switch(sub){
+    case 'bollard':return 'bollard';
+    case 'waste_basket':return 'bin';
+    case 'post_box':return 'post';
+    case 'bus_stop':case 'tram_stop':return 'stop';
+    case 'shelter':return 'shelter';
+    case 'bicycle_parking':return 'racks';
+    case 'bicycle_rental':return 'rental';
+    case 'drinking_water':return 'fountain';
+    case 'telephone':return 'phone';
+    case 'toilets':return 'toilets';
+    case 'board':case 'map':return 'board';
+    case 'guidepost':return 'guidepost';
+    case 'recycling':return 'recycling';
+    case 'lift_gate':return 'barrier';
+    case 'gate':return 'gate';
+    case 'playground':return 'play';
+    case 'motorcycle_parking':return 'scooters';
+    case 'artwork':case 'monument':case 'statue':case 'memorial':return 'statue';
+    case 'subway_entrance':return 'subway';
+    case 'picnic_site':case 'picnic_table':return 'picnic';
+    case 'cycle_barrier':return 'staggered';
+  }
+}
 export function landKind(value:unknown):Land|undefined{
   switch(value){
     case 'rock':case 'bare_rock':case 'scree':return 'rock';

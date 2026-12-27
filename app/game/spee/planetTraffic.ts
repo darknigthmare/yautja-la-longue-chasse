@@ -6,6 +6,9 @@ import {deckHeight,type CityCell,type CitySurvey,type RoadPiece} from './planetO
 import type {PlanetFrame} from './planetFrame.ts';
 import type {GroundPoint} from './osm.ts';
 import type {Chart} from './planetGrid.ts';
+import {StreetPeople} from './StreetPeople.ts';
+import {darkness} from './StreetFurniture.ts';
+import {vehicleOf,vehicleHalf,StreetFleet,type Vehicle} from './StreetFleet.ts';
 
 const directions:Record<string,number>={motorway:25,trunk:20,primary:13.8,secondary:12,tertiary:11,minor:9,
   residential:8,street:8,service:5,living_street:4,unclassified:8};
@@ -15,7 +18,7 @@ const orient=(a:GroundPoint,b:GroundPoint)=>node(a)+'>'+node(b);
 const random=(i:number)=>((Math.imul(i^0x7358,2654435761)>>>0)/4294967296);
 type Lane={piece:RoadPiece;from:GroundPoint;to:GroundPoint;dx:number;dz:number;side:number;
   speed:number;reverse:boolean;end:string;key:string};
-type Driver={lane:Lane;s:number;speed:number;seed:number;entry?:GroundPoint;wait?:number};
+type Driver={lane:Lane;s:number;speed:number;seed:number;entry?:GroundPoint;wait?:number;kind:Vehicle};
 type Graph={marks:Map<string,StreetMark>;lanes:Map<string,Lane>;exits:Map<string,Lane[]>;spawns:Lane[]};
 
 // Nodes come only from connected OSM vertices. A crossing in screen space
@@ -120,6 +123,9 @@ export class StreetTraffic{
   private mesh?:ReturnType<typeof carriage>;
   private crossings=new CrossingBatch();
   signs?:ReturnType<CrossingBatch['update']>;
+  /** The modelled vehicles and people; until their files are there, the plain ones are drawn. */
+  readonly fleet=new StreetFleet();
+  readonly people=new StreetPeople();
   private district?:CitySurvey;
   private cells:CityCell[]=[];
   private graph:Graph=streets([],false);
@@ -127,10 +133,10 @@ export class StreetTraffic{
   private last=-1;
   private seed=0;
   private cursor=0;
-  readonly stats={cars:0,stopped:0,turns:0,lanes:0,signals:0,yielding:0,street:this.crossings.stats};
+  readonly stats={cars:0,stopped:0,turns:0,lanes:0,signals:0,yielding:0,street:this.crossings.stats,people:this.people.stats};
   clear(){
     if(!this.district)return;
-    this.mesh?.removeFromParent();
+    this.mesh?.removeFromParent();this.fleet.hide();this.people.clear();
     this.crossings.clear();this.signs=undefined;
     this.stats.yielding=this.stats.signals=0;
     this.graph=streets([],false);this.cars=[];this.cells=[];this.district=undefined;
@@ -154,13 +160,15 @@ export class StreetTraffic{
     const dt=Math.max(0,Math.min(.2,this.last<0?0:f.time-this.last));
     const {spawns}=this.graph,eye=data.locate(f.lat,f.lon),ship=f.ship?data.locate(f.ship.lat,f.ship.lon):null;
     const distance=(p:GroundPoint)=>Math.hypot(p.x-eye.x,p.z-eye.z);
+    this.crossings.sculpted=this.people.ready;
     this.signs=this.crossings.update(this.graph.marks,f,chart,parent,eye);
+    this.people.update(f,data,chart,parent,this.crossings.passers,dt,darkness(f));
     const drivers=this.cars,positions=drivers.map(centre);
     // Keep neighbours on all sides of the player. A paused or repeated
     // render cannot move the stream, duplicate a car or change a junction.
     if(this.last!==f.time)for(let k=0;k<8&&drivers.length<maxCars&&spawns.length;k++){
       const lane=spawns[(this.cursor++)%spawns.length],seed=++this.seed;
-      const d={lane,seed,s:this.last<0?lane.piece.length*(.22+.56*random(seed)):2.3,speed:lane.speed*.58};
+      const d={lane,seed,s:this.last<0?lane.piece.length*(.22+.56*random(seed)):2.3,speed:lane.speed*.58,kind:vehicleOf(random(seed*7+3),lane.piece.width,data.lat,data.lon)};
       const p=centre(d);
       if(distance(p)>315||distance(p)<(this.last<0?12:35)||ship&&Math.hypot(p.x-ship.x,p.z-ship.z)<14||
         positions.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<18))continue;
@@ -170,6 +178,7 @@ export class StreetTraffic{
     const mesh=this.mesh??=carriage();
     if(mesh.parent!==parent)parent.add(mesh);
     const surfaces=drivers.map(d=>d.lane.piece);
+    this.fleet.begin();
     const heights=drivers.map(d=>pavedHeight(d,d.s,data,chart)??Infinity);
     const locks=new Set<string>();
     for(const d of drivers)if(d.entry&&d.s<6)locks.add(node(d.lane.from));
@@ -181,20 +190,22 @@ export class StreetTraffic{
       const end=lane.piece.length-d.s;
       const branch=(this.graph.exits.get(lane.end)?.length??0)>2;
       let gap=Infinity;
-      const check=(q:GroundPoint,r:number)=>{
+      const front=vehicleHalf[d.kind]+.25;
+      const check=(q:GroundPoint,r:number,length=r)=>{
         const x=q.x-p.x,z=q.z-p.z;
         const ahead=x*lane.dx+z*lane.dz,across=Math.abs(x*lane.dz-z*lane.dx);
-        if(ahead>0&&across<r)gap=Math.min(gap,ahead-r-2.4);
+        if(ahead>0&&across<r)gap=Math.min(gap,ahead-length-front);
       };
       // Cars on different bridge levels never queue behind one another.
       const level=heights[i];
       if(!Number.isFinite(level))continue;
       for(let j=0;j<positions.length;j++)if(i!==j){
         if(lane.piece.deck!==surfaces[j].deck&&Math.abs(level-heights[j])>2.6)continue;
-        check(positions[j],2.08);
+        check(positions[j],2.08,vehicleHalf[drivers[j].kind]);
       }
       if(f.onFoot&&Math.abs(f.altitude-level)<2.5)check(eye,1.65);
       if(ship)check(ship,10);
+      if(!lane.piece.deck)for(const q of this.people.walkers)if(Math.abs(q.x-p.x)<14&&Math.abs(q.z-p.z)<14)check(q,1.35);
       // Look through short road segments before entering the stopping
       // distance. Signals and crossing movements share the same clock.
       let remaining=end;
@@ -253,11 +264,13 @@ export class StreetTraffic{
       pose.updateMatrix();
       mesh.setMatrixAt(count,pose.matrix);
       mesh.setColorAt(count,color.setHex(paint[d.seed%paint.length]));
+      this.fleet.add(d.kind,pose.matrix,d.seed,Math.hypot(at.x-eye.x,f.agl,at.z-eye.z));
       drivers[count++]=d;
     }
     drivers.length=count;
+    const modelled=this.fleet.flush(parent,f);
     mesh.count=this.stats.cars=count;
-    mesh.visible=count>0;
+    mesh.visible=count>0&&!modelled;
     if(count){
       mesh.instanceMatrix.needsUpdate=true;
       mesh.instanceColor!.needsUpdate=true;
@@ -267,7 +280,7 @@ export class StreetTraffic{
     return mesh;
   }
   dispose(){
-    this.clear();this.crossings.dispose();
+    this.clear();this.crossings.dispose();this.fleet.dispose();this.people.dispose();
     if(this.mesh){this.mesh.geometry.dispose();this.mesh.material.dispose();this.mesh.dispose();this.mesh=undefined;}
   }
 }

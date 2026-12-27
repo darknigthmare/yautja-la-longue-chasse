@@ -44,7 +44,8 @@ const districts=OSM_SITES.map(site=>osmRegion(site)!);
 // the clipped extracts into it would duplicate walls along their borders.
 const riviera=osmRegion({...MONACO,id:'riviera'})!;
 const surveys=[riviera,...districts.filter(d=>!['cap-d-ail','monaco','roquebrune'].includes(d.id))];
-const side=224;
+/** Side of a square of the survey, in metres. */
+export const side=224;
 const key=(x:number,z:number)=>Math.floor(x/side)+Math.floor(z/side)*65536;
 const surveysByData=new WeakMap<Survey,CitySurvey>();
 
@@ -508,7 +509,7 @@ function prepare(data:Survey,streamed:boolean) {
     return found;
   }
   const result={id:data.id,lat,lon,locate,building,entrance,cells,roof,paved,volumes,hasBridges,refreshDeck:(deck:BridgeDeck)=>updates.get(deck)!(),installed:localRegions.size,
-    trees:data.trees,treesAt,rowsAt,hasParks:data.parks.length>0,hasOrchards:data.parks.some(p=>p.cover==='orchard'),
+    trees:data.trees,/** Square of 224 m of the survey: what stands in the streets is laid from it. */ square:(i:number,j:number)=>bins.get(i+j*65536),fittings:data.fittings??[],treesAt,rowsAt,hasParks:data.parks.length>0,hasOrchards:data.parks.some(p=>p.cover==='orchard'),
     park,greenAt,streamed,contains:(y:number,x:number,margin=0)=>near(data,y,x,margin),
     advance,get ready(){return ready;},
     release:()=>{if(surveysByData.get(data)===result)surveysByData.delete(data);}};

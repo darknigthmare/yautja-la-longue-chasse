@@ -1,6 +1,6 @@
 import type {Survey} from './planetObstacles.ts';
 
-import {publicDoor,crossingType,type Crossing,coverKind,landKind,vectorBuilding,streetStyle} from './osmStyles.ts';
+import {fittingKind,fittings,publicDoor,crossingType,type Crossing,coverKind,landKind,vectorBuilding,streetStyle} from './osmStyles.ts';
 
 // MVT 2.1 / OpenMapTiles. Buildings, roads and vegetation. All coordinates
 // stay in tile space until clipping, so adjacent edges share the same posts.
@@ -12,9 +12,9 @@ const stately=new Set(['place_of_worship','castle','museum','town_hall','monumen
 const level=(z:number)=>Number.isInteger(z)&&z>=14&&z<=17;
 export const vectorLimit=4*1024*1024;
 // A tile of the centre of Paris holds some 50,000 corners of buildings: below that a real city shows holes.
-const full={corners:80000,buildings:12000,streets:20000,greens:2000,leaves:32000,trees:4096};
+const full={corners:80000,buildings:12000,streets:20000,greens:2000,leaves:32000,trees:4096,fittings:6000};
 /** For small machines and slow lines. */
-const lean={corners:12000,buildings:2000,streets:2000,greens:256,leaves:4096,trees:512};
+const lean={corners:12000,buildings:2000,streets:2000,greens:256,leaves:4096,trees:512,fittings:800};
 const invalid=()=>new RangeError('Tuile vectorielle invalide ou trop dense.');
 
 export function vectorCell(lat:number,lon:number,z=14):Tile|null{
@@ -217,6 +217,16 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
       if(marks)continue;
       if(type===1&&name==='poi'&&stately.has(String(props.get('class')))&&monuments.length<512){
         for(const [p] of paths(geom,extent))if(p&&p[0]>=0&&p[1]>=0&&p[0]<=1&&p[1]<=1)monuments.push(Object.assign(point(p),{sacred:props.get('class')==='place_of_worship'}));
+        continue;
+      }
+      const fitting=type===1&&name==='poi'?fittingKind(props.get('class'),props.get('subclass')):undefined;
+      if(fitting){
+        // What is under the street or inside a building does not stand in the street.
+        if(props.get('indoor')===1||Number(props.get('layer')??0)<0||fitting!=='subway'&&Number(props.get('level')??0)!==0)continue;
+        // Half-open edges, as for the trees: one tile owns each piece.
+        for(const [p] of paths(geom,extent))if(p&&p[0]>=0&&p[1]>=0&&p[0]<1&&p[1]<1&&(survey.fittings??=[]).length<most.fittings){
+          const [lon,lat]=point(p);survey.fittings!.push([fittings.indexOf(fitting),lon,lat]);
+        }
         continue;
       }
       if(green){
