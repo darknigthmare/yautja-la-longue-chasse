@@ -1674,6 +1674,7 @@ export class Expedition {
             const eco=this.ecology?.update(view);
             this.sight=eco&&view.mask&&view.charge&&view.agl<240?ecologySight(view,eco):null;
             globalView.landmarks.update(view,this.register);
+            globalView.film={finish:this.world.finish,tier:this.world.tier};
             globalView.render(view,eco);
             if(this.toPrint){
               this.toPrint=false;

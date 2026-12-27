@@ -6,7 +6,7 @@ import { surfacePoint, surfaceBiome } from './planetSurface.ts';
 const rad=Math.PI/180;
 const a=WGS84.a,b=WGS84.b,flatten=a*a/(b*b)-1;
 const swatch={
-  grass:0x9ca05b, forest:0x477648, wetland:0x51775a, ice:0xd9ecf4,
+  grass:0x9ca05b, forest:0x566a3c, wetland:0x5d7048, ice:0xd9ecf4,
   desert:0xe1b379, mountain:0x777e81, ocean:0xc9bd92,
 };
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;

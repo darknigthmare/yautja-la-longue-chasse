@@ -7,6 +7,7 @@ import {climbPose,layAgainst} from './ExoClimb';
 import * as T from 'three';
 import {PilotSeat} from './PilotSeat';
 import {PlanetConsole} from './PlanetOptics';
+import {Spray} from './Spray';
 import {Deployment} from './Deployment';
 import {ExoGround,palette,type ExoChart} from './ExoGround';
 import {gravityOf} from './exoLeap';
@@ -85,6 +86,7 @@ export class ExoView{
   private readonly veil=new ExoStormVeil();
   private readonly camera=new T.PerspectiveCamera(63,1,.08,48000);
   private readonly size=new T.Vector2();
+  private readonly froth=new T.Color(0xe6f1f6);
   private readonly ground:ExoGround;
   private readonly galleries=new ExoGalleryView();
   private readonly life:ExoHabitat;
@@ -93,6 +95,7 @@ export class ExoView{
   private readonly seat:PilotSeat;
   private readonly instruments:PlanetConsole;
   private readonly drive=new Deployment(this.scene);
+  private readonly spray=new Spray(1200);
   private warmed=false;
   private readonly hunter:T.Group;
   private readonly combat=new ExoCombatView();
@@ -158,6 +161,7 @@ export class ExoView{
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
     this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.arena.root,this.city.root,this.prey.root);
+    this.scene.add(this.spray.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.events.root,this.wrath.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.grains.mesh,this.veil.mesh,this.shadow,this.aim,this.leap.mark,this.trail.mesh);
@@ -403,6 +407,18 @@ export class ExoView{
       }
       if(flying&&third)this.drive.update({time:f.time,ship:{model:this.craft,thrust:.56},dust:pos});
       else this.drive.hide();
+      // Water thrown up by the hull and by the stride, wherever a river runs.
+      this.spray.step(dt,size.y*renderer.getPixelRatio(),air.fill.color,air.fill.intensity,air.key);
+      if(masked)this.spray.root.visible=false;
+      else if(!e.underground&&!at&&h<22&&Math.abs(this.terrain.stream(at3.x,at3.y,at3.z))<.95){
+        this.tone.copy(soil.streamLit.value).lerp(this.froth,.6);
+        if(!foot)this.spray.wash(pos.x,pos.y,pos.z,h,22,true,this.tone,dt);
+        else if(h<.4&&e.motion>.05){
+          const quick=Math.min(1,e.motion/5);
+          this.spray.puff('drop',feet.x,feet.y,feet.z,this.spray.share(50*quick,dt),{ring:.35,speed:1.5*quick,rise:2.4*quick,tint:this.tone});
+          this.spray.puff('mist',feet.x,feet.y,feet.z,this.spray.share(4*quick,dt),{ring:.4,speed:.6,rise:.4,tint:this.tone});
+        }
+      }
       this.galleries.update(e,chart,pos);
       this.hunter.visible=foot&&!this.world.firstPerson;
       if(this.hunter.visible){
@@ -516,7 +532,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.arena.dispose();this.city.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.spray.dispose();this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.arena.dispose();this.city.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

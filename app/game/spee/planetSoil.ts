@@ -110,6 +110,26 @@ varying vec3 soil;
 varying vec2 dock;
 varying float cloudShade;
 uniform int weatherTier;
+#ifdef SUN_SHADOW
+uniform highp sampler2DShadow sunShadow;
+uniform mat4 sunShadowAt;
+#endif
+// Share of the sun that reaches the ground past what stands on it.
+float sunOpen(){
+#ifdef SUN_SHADOW
+  vec4 c=sunShadowAt*vec4(world,1.);
+  vec2 rim=smoothstep(vec2(0.),vec2(.06),c.xy)*smoothstep(vec2(1.),vec2(.94),c.xy);
+  if(rim.x*rim.y<=0.||c.z>1.)return 1.;
+  float turn=6.2831853*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),sum=0.;
+  for(int i=0;i<8;i++){
+    float a=turn+float(i)*2.3999632;
+    sum+=texture(sunShadow,vec3(c.xy+vec2(cos(a),sin(a))*sqrt((float(i)+.5)/8.)*.0011,c.z-.0006));
+  }
+  return mix(1.,sum/8.,rim.x*rim.y);
+#else
+  return 1.;
+#endif
+}
 ${oceanModes}
 ${oceanReflection}
 ${oceanShore}
@@ -259,16 +279,17 @@ void main(){
       }
       base=mix(base,ground,detail);
     }
+    float open=sunOpen();
     float diffuse=max(0.,dot(sunlight,normal));
     float bounce=.33+.24*normal.y;
     vec3 warm=mix(vec3(1.,.61,.38),vec3(1.,.99,.91),smoothstep(.0,.42,light));
-    sum=base*base*(vec3(.014,.025,.054)+day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94*(1.-.59*cloudShade)))+lights;
+    sum=base*base*(vec3(.014,.025,.054)+day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94*(1.-.59*cloudShade)*open))+lights;
     if(soaked>.01){
       vec3 film=normalize(mix(up,normal,.25));
       float sheen=pow(1.-clamp(dot(view,film),0.,1.),4.)*soaked;
       vec3 mirrored=reflect(-view,film);
       sum=mix(sum,reflectSky(mirrored,up,light)*(.03+.9*day),.58*sheen);
-      sum+=warm*pow(clamp(dot(sunlight,mirrored),0.,1.),90.)*soaked*day*(1.-.85*cloudShade)*.5;
+      sum+=warm*pow(clamp(dot(sunlight,mirrored),0.,1.),90.)*soaked*day*(1.-.85*cloudShade)*.5*open;
     }
     if(farMix>0.) {
       vec2 broad=metric/118000.;
@@ -382,7 +403,7 @@ void main(){
     sea+=vec3(.045,.34,.27)*glow*(1.-fresnel);
     vec3 sunTint=mix(vec3(1.,.42,.13),vec3(1.,.88,.69),smoothstep(.0,.34,light));
     sea=(sea+vec3(.67,.81,.84)*min(1.,froth))*(1.-.29*cloudShade);
-    sea=(sea+sunTint*glitter*(1.-.85*cloudShade)*1.5)*(.025+day*.94);
+    sea=(sea+sunTint*glitter*(1.-.85*cloudShade)*1.5*sunOpen())*(.025+day*.94);
     // Floating pack ice is a visual cover. Water remains non-landable.
     float polar=(1.-inland)*smoothstep(.963,.988,normalize(geo).z);
     if(polar>0.) {
@@ -416,6 +437,7 @@ export function soilShader(contacts:T.Texture,center:T.Vector2,day?:T.Texture,ni
     contacts:{value:contacts},coverCenter:{value:center},dockCenter:{value:new T.Vector3()},
     shoreTile:{value:tile?.map??noise},shoreCenter:{value:tile?.center??new T.Vector2()},hasTile:{value:tile?1:0},
     hasMap:{value:day?1:0},hasNight:{value:night?1:0},clockTime:{value:0},
+    sunShadow:{value:null as T.Texture|null},sunShadowAt:{value:new T.Matrix4()},
     sunlight:{value:new T.Vector3()},thermal:{value:0},fadeStart:{value:65000},opacity:{value:1},
   };
   const shader=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms,

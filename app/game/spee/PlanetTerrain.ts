@@ -3,8 +3,12 @@ import type { PlanetFrame } from './planetFrame.ts';
 import { tangent, GroundRing, type Chart } from './planetGrid.ts';
 import type {PlanetClouds} from './PlanetClouds.ts';
 import {updateSwell} from './planetOcean.ts';
+import { EarthWoods } from './EarthWoods.ts';
+import { EarthGrass } from './EarthGrass.ts';
 import { soilShader, type ShoreTile } from './planetSoil.ts';
 import { geoToECEF } from './geo.ts';
+import { cutRevision } from './earthCuts.ts';
+import { planetDemRevision } from './planetDEM.ts';
 import { portEdges } from './planetBanks.ts';
 import type { Visibility } from './Visibility.ts';
 import { GroundCover } from './planetCover.ts';
@@ -130,6 +134,9 @@ export class PlanetGround {
   private material:T.ShaderMaterial;
   private eye=new T.Vector3();
   private cover=new GroundCover();
+  readonly grass=new EarthGrass();
+  readonly woods=new EarthWoods();
+  private relief=-1;
   private quayMaterial=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   private quay?:T.Mesh;
   private basin?:T.Mesh;
@@ -167,7 +174,20 @@ export class PlanetGround {
     this.material=soilShader(this.cover.contacts,this.cover.center,day,night,shore,weather);
     this.root.name='Terre · relief WGS84';
     this.root.matrixAutoUpdate=false;
-    this.root.add(this.cover.root);
+    this.root.add(this.cover.root,this.grass.root,this.woods.root);
+  }
+
+  /** The ground takes the shadow of what stands on it. */
+  shade(key:T.DirectionalLight){
+    const {uniforms,defines}=this.material,map=key.castShadow?key.shadow.map?.depthTexture:null,on=!!map?.compareFunction;
+    uniforms.sunShadow.value=map??null;uniforms.sunShadowAt.value=key.shadow.matrix;
+    // An empty shadow reader is refused by the card: without a map the shader has none.
+    if('SUN_SHADOW' in defines!==on){if(on)defines.SUN_SHADOW='';else delete defines.SUN_SHADOW;this.material.needsUpdate=true;}
+  }
+
+  private place(chart:Chart,lat:number,lon:number):[number,number]{
+    const p=new T.Vector3().copy(geoToECEF({lat,lon,altitude:0})).applyMatrix4(chart.inverse);
+    return [p.x,p.z];
   }
 
   update(frame:PlanetFrame,sun:T.Vector3,time=frame.time,visibility?:Visibility) {
@@ -178,7 +198,7 @@ export class PlanetGround {
     const agl=Math.max(0,frame.agl);
     if(agl>=105)this.clearQuay();
     this.root.visible=agl<110000;
-    if(!this.root.visible){this.cover.root.visible=false;this.retire();return;}
+    if(!this.root.visible){this.cover.root.visible=this.grass.root.visible=this.woods.root.visible=false;this.retire();return;}
     const here=tangent(frame.lat,frame.lon);
     const eye=this.eye.setFromMatrixPosition(here.matrix);
     if(this.chart) eye.applyMatrix4(this.chart.inverse);
@@ -192,6 +212,12 @@ export class PlanetGround {
     this.root.matrix.multiplyMatrices(here.inverse,chart.matrix);
     this.root.matrixWorldNeedsUpdate=true;
     this.cover.update(chart,eye.x,eye.z,agl,time,frame.thermal,visibility?.camera);
+    this.grass.update(chart,eye.x,eye.z,agl,time,frame.thermal,frame.onFoot,visibility?.camera);
+    // Finer relief just arrived, or the ground was dug: what grows is set on it again.
+    const relief=planetDemRevision()*4096+cutRevision();
+    if(this.relief!==relief){this.relief=relief;this.grass.uproot();this.woods.uproot();}
+    const hull=frame.ship?chart.project(...this.place(chart,frame.ship.lat,frame.ship.lon)):!frame.onFoot&&agl<42?eye:null;
+    this.woods.update(chart,eye.x,eye.z,agl,time,frame.dt,frame.thermal,hull,visibility?.camera);
     if(agl<105)this.docks(frame,here,chart);
     const scale=Math.max(.5,agl/110,Math.min(agl/30,Math.abs(frame.speed)*.016));
     const fade=T.MathUtils.clamp(agl*6.5,65000,655000);
@@ -252,6 +278,8 @@ export class PlanetGround {
     this.material.dispose();
     this.clearQuay();this.quayMaterial.dispose();
     this.cover.dispose();
+    this.grass.dispose();
+    this.woods.dispose();
     for(const ring of this.rings.values()) ring.geometry.dispose();
     this.rings.clear();this.lastUsed.clear();this.stats.resident=this.stats.active=0;
     this.root.clear();
