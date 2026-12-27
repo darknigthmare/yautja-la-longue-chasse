@@ -1,0 +1,15 @@
+{
+  "slack": 1,
+  "fly": {
+    "roamM": 9, "circleM": 6.5, "tellM": 8.5, "fleeM": 13, "reachM": 1.9, "houndM": 2.5, "climbMps": 5, "diveMps": 12, "fallMps": 9,
+    "hunt": {"orbitM": 11, "tellTicks": 34, "chargeTicks": 48, "recoverTicks": 66}
+  },
+  "burrow": {
+    "restM": 0.6, "underM": 1.5, "tellM": 0.45, "coverM": 0.9, "digMps": 3, "burstMps": 9, "throughEarth": 0.35,
+    "hunt": {"orbitM": 5, "tellTicks": 36, "recoverTicks": 60}
+  },
+  "regrow": {
+    "waitTicks": 180, "awayTicks": 50, "share": 0.06, "cap": 0.85, "retreatTicks": 320, "returnTicks": 520,
+    "rage": {"circle": 0.6, "charge": 1.15, "damage": 1.2}
+  }
+}

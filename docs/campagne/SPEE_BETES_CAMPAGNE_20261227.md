@@ -8,11 +8,11 @@ Les dix espèces de `app/game/enemyRosterV7.ts` existent maintenant dans SPEE, s
 | Brute River Ghost | volcan, ruines | traqueur | griffes |
 | Kalisk juvénile | glace, ruines | alpha | griffes |
 | Cryostalker alpha | glace, océan | alpha | bond |
-| Vermine ailée LV-1201 | glace, fongique | ciel | aucune |
+| Vermine ailée LV-1201 | glace, fongique | traqueur et ciel | plongeon, morsure |
 | Brouteur dos-rasoir | glace, jungle | brouteur | charge |
 | Rôdeur des tourbières d’ambre | marais, océan | traqueur | morsure |
 | Ravageur à crête osseuse | jungle, ruines | alpha | charge |
-| Razorwing de canopée | jungle, ruines | ciel | aucune |
+| Razorwing de canopée | jungle, ruines | traqueur et ciel | passage plané, griffes |
 | Gueule-cendre volcanique | volcan, autres | traqueur | morsure |
 
 ## Références
@@ -30,15 +30,25 @@ Les dix espèces de `app/game/enemyRosterV7.ts` existent maintenant dans SPEE, s
 - L’ombre de contact des bêtes, du chasseur et des stations a maintenant un bord fondu (`contactShade.ts`), au lieu d’un disque à facettes visible en qualité économe.
 - Rites, trophées, montures, combat et sons passent par les règles existantes du bestiaire.
 
+## Vol, enfouissement, régénération
+
+Les gestes suivent la fiche 2D de chaque bête (`exoGifts.ts`).
+
+- **Vermine et Razorwing** : tournent à 6,5 m, montent à l’annonce, plongent sur le masque puis restent au sol 1,65 s. En l’air, seuls le tir et l’explosif les atteignent ; piège et chien ne les prennent que près du sol. Au repos, elles sont posées et se laissent surprendre. Une bête abattue en vol tombe.
+- **Rôdeur et Gueule-cendre** : tournent sous terre, visibles seulement par une levée de terre. Ni œil ni tir ne passent ; un coup qui étourdit, le chien ou un compagnon les atteignent. Un piège les prend quand ils ressortent. Enfouies, elles ne perçoivent que les pas : immobile, le chasseur leur échappe.
+- **Kalisk** : à sa retraite, ses plaies se referment jusqu’à 85 % de sa vie, puis il revient une fois plus dur. Une plaie qui saigne, un coup récent ou un piège arrêtent la guérison.
+- Ces bêtes comptent comme les autres traqueurs et alphas pour l’honneur, les rites et les trophées.
+
 ## Interprétation
 
 - Les planches montrent un seul profil : dos, dessous et face avant sont déduits.
 - Les tailles en mètres, la répartition par biome et la part de 30 % sont des choix.
-- La Vermine et le Razorwing volent en nuée et ne se chassent pas encore, comme les autres animaux du ciel.
-- Le Kalisk ne se régénère pas et le Rôdeur ne s’enfouit pas encore : leurs corps sont faits, pas ces deux mécaniques.
+- Hauteurs, durées, vitesses et part de vie reprise (`data/exoGifts.json`) sont des choix ; l’équilibrage n’a pas été joué à la main.
 
 ## Contrôles
 
 - Six des bêtes rencontrées en jeu, sur leur monde : `node scripts/qa-spee-exo-hunt.mjs campagne`.
+- Vol et enfouissement en jeu : `node scripts/qa-spee-exo-hunt.mjs dons`. Captures dans `production/qa/evidence/spee-betes-dons-20261227/`. La guérison du Kalisk est vérifiée par test, pas photographiée.
+- `tests/spee-beast-gifts.test.mjs` : portée, plongeon, pièges, terre, guérison.
 - `tests/spee-campaign-beasts.test.mjs` : noms, corps sains, contact au sol, budgets, répartition.
 - Planches : `node scripts/qa-spee-lineages.mjs campagne 0 10 3`. Captures dans `production/qa/evidence/spee-betes-20261227/`.

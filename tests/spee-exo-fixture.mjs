@@ -22,6 +22,7 @@ const {outputFiles} = await build({
     export * from './exoTrophies';
     export * from './exoHuntState';
     export * from './exoHunt';
+    export * from './exoGifts';
     export * from './exoHuntSession';
     export * from './exoVision';
     export * from './exoGear';

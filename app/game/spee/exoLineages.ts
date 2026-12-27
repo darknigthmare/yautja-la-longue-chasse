@@ -194,7 +194,9 @@ export function ecologyOf(w: ExoWorld, biome: string): Ecology {
   const met = campaignBeasts.filter(b => b.biomes.includes(home));
   if (met.length && roll('campaign') < campaign.share) {
     const b = met[Math.floor(roll('campaign', 6) * met.length)], role = b.roles[0];
-    if (role === 'sky') life.sky[0] = b; else life.beasts[role as Niche] = b;
+    life.beasts[role as Niche] = b;
+    // What flies also crosses the sky with its own.
+    if (b.roles.includes('sky')) life.sky[0] = b;
   }
   for (const n of Object.keys(life.beasts) as Niche[]) life.beasts[n] = adapt(life.beasts[n], i);
   life.sky = life.sky.map(l => adapt(l, i)); life.floor = life.floor.map(l => adapt(l, i));

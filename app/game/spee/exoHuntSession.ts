@@ -368,6 +368,10 @@ export class ExoHuntSession {
       }
       case 'snared': this.say('Piège refermé · Une bête est prise', 'good'); break;
       case 'freed': this.say('La bête s’est dégagée', 'warn'); break;
+      case 'gift': {
+        const text = {under: 'La bête s’enfouit · Restez immobile ou frappez lourd', mends: 'Ses plaies se ferment · Ne lui laissez pas de répit', raged: 'La bête revient, plus dure', aloft: '', out: ''}[event.state];
+        if (text) this.say(text, 'warn'); break;
+      }
       case 'netted': this.say('Proie immobilisée · Elle se débat', 'good'); break;
       case 'caught': this.say(launcherOf(event.by)!.name + ' · En main', 'good'); break;
       case 'stuck': this.say(launcherOf(event.by)!.name + ' · Plantée, à reprendre', 'warn'); break;

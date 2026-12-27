@@ -39,7 +39,9 @@ test('elles vivent sur une part des mondes, dans leur biome et sous leurs couleu
   let met = 0; const seen = new Set();
   for (const {w, b} of worlds) {
     const life = api.ecologyOf(w, b.biome), found = [...Object.entries(life.beasts), ...life.sky.map(l => ['sky', l])].filter(([, l]) => l.kin);
-    assert.ok(found.length <= 1); if (!found.length) continue;
+    if (!found.length) continue;
+    // What flies is hunted, and crosses the sky too: one lineage, two places.
+    assert.equal(new Set(found.map(([, l]) => l.kin)).size, 1); assert.ok(found.length === 1 || found[0][1].roles.includes('sky'));
     const [[role, l]] = found; met++; seen.add(l.kin);
     assert.ok(l.biomes.includes(b.biome) && l.roles.includes(role), `${l.name} sur ${w.body}`);
     assert.deepEqual(l.hues, api.lineage(l.id).hues);

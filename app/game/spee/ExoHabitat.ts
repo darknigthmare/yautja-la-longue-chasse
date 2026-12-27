@@ -306,8 +306,11 @@ export class ExoHabitat{
       if(taken&&age>tuning.clock.hz*600)continue;
       const gone=session.hunt.tech.melted.find(m=>m.lat===t.lat&&m.lon===t.lon),left=gone?1-(save.tick-gone.tick)/techTuning.solvent.meltTicks:1;
       if(left<=0)continue;
-      const p=chart.position(spot),{x,y,z}=p;
+      const p=chart.position(spot);
       if(p.distanceTo(camera)>130)continue;
+      // Struck in the air, it drops from there; struck under the earth, it is thrown out of it.
+      p.y+=(this.highs.get(t.id)??0)*Math.max(0,1-(age/16)**2);
+      const {x,y,z}=p;
       const drop=Math.min(1,age/16),l=this.ecology!.beasts[t.niche],b=beastBuild(l),big=(t.niche==='alpha'?1.24:1)*l.size*1.06*(.25+.75*left);
       const a=t.tick*.7%6.28,side=t.tick%2?1:-1,fell=drop*drop*(3-2*drop),work=session.rites?.gesture(t.id),hoist=!borne&&(hung||work?.rite==='hang')?this.ropes.hold(t.id,spot,session.rites!,{chart,half:b.long*big,girth:b.wide*.6*big,lies:p,yaw:-a}):undefined;
       if(work){this.laid.id=t.id;this.laid.head.set(Math.sin(a),0,-Math.cos(a)).multiplyScalar(b.long*big);this.laid.wide=b.wide*big;}
@@ -406,6 +409,8 @@ export class ExoHabitat{
     return this.cards.get(key);
   }
   private regionOf?:Habitat;
+  /** Drawn height of what flies or digs, eased between two rule ticks; colour of the earth it lifts. */
+  private highs=new Map<string,number>();private earth=0;
   private animal(entity:Resident,chart:ExoChart,world:ExoWorld,fraction:number,id='',time=0){
     // Reject far residents before evaluating local relief and cuts. Their
     // motion and interactions have already advanced on the fixed clock.
@@ -425,6 +430,9 @@ export class ExoHabitat{
       p.copy(this.places.get(id)!);
       if(actor)this.keepClear(entity,p,chart);
     }
+    const ground=p.y,goal=id?this.hunted!.session.hunt.rise[id]??0:0,was=id?this.highs.get(id):undefined,high=was===undefined?goal:was+(goal-was)*(1-Math.exp(-this.hunted!.dt*18));
+    if(id&&(goal||was!==undefined)){if(this.highs.size>300)this.highs.clear();this.highs.set(id,high);}
+    p.y+=high;
     if(!this.visibility.sphereVisible(p.x,p.y+1,p.z,3.8))return;
     const lod=this.visibility.lod(entity,this.visibility.camera.position.distanceTo(p),detail);
     if(lod>=3)return;
@@ -437,8 +445,12 @@ export class ExoHabitat{
     const mode=actor?.mode,plan=planOf(l),flinch=actor?.woundTick?Math.max(0,1-(now-actor.woundTick)/monsterTuning.motion.flinchTicks):0;
     const body=bodyPose(plan,{mode,age:watched?now-watched.since:0,niche,outcome:watched?.outcome??null,fled:mode==='flee',activity,moving:watched?watched.pace>.5:['flee','hunt','migrate'].includes(activity),
       stride:g.stride,lean:watched?.lean??0,flinch,time,seed:entity.seed});
+    // Off the ground the wings beat, and the body leans into its turn; a glide holds them still.
+    const aloft=l.plan==='voilier'?Math.min(1,Math.max(0,high)/1.6):0;
+    if(l.plan==='voilier')p.y+=.42*scale*(1-aloft);
+    if(aloft){const glide=mode==='charge'?.25:.62+.38*Math.sin(time*.7+entity.seed*40);body.walk=Math.max(body.walk,aloft*glide);body.roll+=.3*aloft*(mode==='circle'?1:.5);body.rear=(mode==='charge'?-.42:mode==='tell'?.38:0)*aloft;body.crouch=0;}
     const crouch=body.crouch*b.hip*scale;
-    const pose:LivePose={scars:foe?.scars,stride:g.stride,walk:body.walk,crouch,seed:entity.seed,pitch:body.head,gape:body.gape,stir:body.stir,warn:body.warn};
+    const pose:LivePose={scars:foe?.scars,stride:aloft?time*(mode==='tell'?11:mode==='flee'?9:6.2)+entity.seed*60:g.stride,walk:body.walk,crouch,seed:entity.seed,pitch:body.head,gape:body.gape,stir:body.stir,warn:body.warn};
     const x=p.x,y=p.y,z=p.z,hip=y+b.hip*scale-crouch,known=this.known.get(niche),card=id?known:undefined;
     const reach=session?.vision==='relief'||session?.vision==='living'?vision.weakPointM.relief:vision.weakPointM.plain;
     const hung=id&&session?.hunt.tech.hung?.id===id?session.hunt.tech.hung:undefined;
@@ -448,7 +460,16 @@ export class ExoHabitat{
     stance(o.matrix,body,b);
     if(hung)this.hang(chart.position(hung.at),p,Math.min(1,(now-hung.from)/9),b.long*scale,plan.feet,time);
     this.living.add(l,lod,o.matrix,tint,pose,me.mark,scale,heat,this.living.film==='living'?hurt?0xffffff:livingTone(mode??(activity==='flee'?'flee':undefined),age<MATURITY||analyseExoAnimal(this.regionOf!,entity)?.protection!=='worthy'):undefined);
-    if(lod<2)this.part(this.shadow,0x08131d,x,y+.08,z,b.wide*1.8*scale,1,b.long*1.4*scale,-a);
+    if(high<-.12){
+      // Its back lifts the soil: a ridge of broken earth that travels, and falls apart behind it.
+      const deep=Math.min(1,-high/.7),moves=(watched?.pace??0)>.5||mode==='circle';
+      for(let i=0;i<9;i++){
+        const h=(n:number)=>spatialHash(i,n,Math.floor(entity.seed*1e6)%997,83),back=(i/8-.35)*b.long*2.1*scale,side=(h(1)-.5)*b.wide*2.4*scale,big=(.13+.17*h(2))*scale*deep*(1-.5*Math.abs(i/8-.4));
+        this.part(this.boulder,this.tint.setHex(this.earth).multiplyScalar(.55+.35*h(3)).getHex(),x-dx*back-dz*side,ground+big*(.25+(moves?.16*Math.sin(time*13+i*2.1):0)),z-dz*back+dx*side,big*1.5,big,big*1.3,h(4)*6.3+(moves?time*1.5:0),h(5));
+      }
+      if(moves&&Math.floor(time*7)!==Math.floor((time-this.hunted!.dt)*7))this.fx.puff(new T.Vector3(x-dx*b.long*scale*.6,ground+.1,z-dz*b.long*scale*.6),.32,undefined,.5);
+    }
+    if(lod<2&&high>-.5)this.part(this.shadow,0x08131d,x,ground+.08,z,b.wide*1.8*scale*(1+aloft),1,b.long*1.4*scale,-a);
   }
   /** Caught by the wire: the hind legs go up, the head hangs down and the whole body swings. */
   private hang(peg:T.Vector3,p:T.Vector3,age:number,long:number,feet:number[][],time:number){
@@ -507,7 +528,7 @@ export class ExoHabitat{
     this.visibility.begin(camera);
     this.shadow.visible=!this.cast;
     const mask=this.batch.mask(camera,this.identity,this.bounds,this.plants.length,this.revision);
-    const tints=palette(body);
+    const tints=palette(body);this.earth=tints[0];
     const regions=localHabitats(life,e,body);
     const plots=new Map(regions.map(h=>[regionKey(h),h.plots]));
     for(let i=0;i<this.plants.length;i++){

@@ -521,6 +521,22 @@ const scenes={
       await g.context.close();
     }
   },
+  /** What flies, what hunts from under the ground, what heals: the body follows the rule. */
+  async dons(){
+    const only=process.env.SPEE_QA_LIEUX?.split(',');
+    for(const [label,system,niche,body,moon,up] of [['razorwing','system-kaail','stalker',0,false,.42],['vermine','system-umbra','stalker',0,false,.42],['rodeur','system-naraka','stalker',0,false,-.12],['cendre','system-cinder','stalker',0,false,-.12]]){
+      if(only&&!only.includes(label))continue;
+      const g=await open('dons-'+label);g.page.setDefaultTimeout(120000);
+      await g.start({system,body,moon,lat:12,lon:-50,third:false,animals:[{...stalker(9),niche}],surveyed:[niche],hunt:{health:100,kits:1}});
+      // High above, the level reticle never meets it: raise the eyes instead.
+      const facing=async(selector,pitch,shot)=>{await g.page.evaluate(q=>window.speeHold(q),selector);await g.page.waitForFunction(()=>window.speeHeld(),null,{polling:30});await g.turn(await g.page.evaluate(()=>Number(document.querySelector('[data-bearing]')?.dataset.bearing??0)),pitch,.5);await g.page.evaluate(()=>window.speeRedraw());await g.shot(shot);await g.go();};
+      await facing('[data-mode=tell]',up,'351-'+label+'-annonce');await g.turn(0,-up,.5);
+      await g.at('[data-mode=charge]','352-'+label+'-charge');await g.at('[data-mode=recover]','353-'+label+'-au-sol');
+      // Back to its circle: high above, or a ridge of earth that travels.
+      await g.page.waitForFunction(()=>!document.querySelector('[data-mode=recover]'),null,{polling:30});await g.pause(up>0?1300:750);await facing('[data-hunt-health]',up,'350-'+label+'-attend');console.log(label);
+      await g.context.close();
+    }
+  },
   /** The guided first hunt: the tool in hand, a charge read to its end, then the hunter who already knows. */
   async premiere(){
     const g=await open('premiere'),{page}=g;page.setDefaultTimeout(60000);
