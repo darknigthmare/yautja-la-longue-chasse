@@ -250,6 +250,9 @@ function tilePoint(lat:number,lon:number,bank:NonNullable<ReturnType<typeof tile
   return {height:Math.max(.001,base?lerp(base.height,height,weight):height),wet:false,shore:base?Math.min(base.shore,shore):shore,...about};
 }
 
+/** Summits that the thirty-metre relief wears away: place, height above the sea, half width of the top, fall of the sides.
+ * The one of Corcovado reads some 150 m too low, and its top 170 m too far west. */
+const summits=[[-22.95194,-43.21056,704,18,.95]] as const;
 export function surfacePoint(lat:number,lon:number):SurfacePoint{
   if(!Number.isFinite(lat)||Math.abs(lat)>90)throw new RangeError('Latitude terrestre invalide');
   lon=wrapLongitude(lon);
@@ -267,6 +270,11 @@ export function surfacePoint(lat:number,lon:number):SurfacePoint{
   if(!ground.wet&&ground.shore>=12){
     const depth=depthAt(lat,lon);
     if(depth>0)ground.height=Math.min(ground.height,Math.max(.1,ground.height-depth));
+  }
+  if(!oldSurface&&!ground.wet)for(const [y,x,top,flat,fall] of summits){
+    if(Math.abs(lat-y)>.007||Math.abs(lon-x)>.008)continue;
+    const d=Math.hypot((lat-y)*111320,(lon-x)*111320*Math.cos(y*Math.PI/180)),height=top-fall*Math.max(0,d-flat);
+    if(ground.height>top-400&&height>ground.height)ground.height=height;
   }
   return ground;
 }

@@ -36,11 +36,17 @@ export function deckHeight(deck:BridgeDeck,distance:number){
   }
   return start+(end-start)*distance/length+.075+Math.min(rise,.28*distance,.28*(length-distance));
 }
-export type Volume={kind:'bridge'|'roof'|'inside'|'steps';base:number;top:number;inside:boolean;grade:number;peak?:number};
+export type Volume={kind:'bridge'|'roof'|'inside'|'steps'|'quay';base:number;top:number;inside:boolean;grade:number;peak?:number};
 /** Kinds of way that carry rails: no wheel, no walker, no lamp. */
 export const tracks=new Set(['rail','siding','metro','tram']);
 const paths=new Set([...tracks,'footway','pedestrian','steps','path','track','cycleway']);
-export type CityCell=Bounds & {buildings:Feature[];roads:RoadPiece[]};
+/** A surveyed square or platform, in the plane of its survey. */
+export type PavedArea=Bounds & {kind:'square'|'platform';ring:GroundPoint[];holes:GroundPoint[][]};
+/** How far a station platform stands over its track. */
+export const platformHeight=.55;
+/** One climbs onto a platform in three strides: metres around it, and height reached. */
+const strides=[[1.3,.19],[.65,.37],[0,platformHeight]] as const;
+export type CityCell=Bounds & {buildings:Feature[];roads:RoadPiece[];squares:PavedArea[]};
 const districts=OSM_SITES.map(site=>osmRegion(site)!);
 // The larger single survey contains the three coastal districts. Merging
 // the clipped extracts into it would duplicate walls along their borders.
@@ -120,26 +126,28 @@ function prepare(data:Survey,streamed:boolean) {
   const cells=new Map<number,CityCell>();
   // Render each outline or road segment exactly once. Neighbouring cells
   // also reference the same feature for the CPU collision broad phase.
-  const bins=new Map<number,{walls:Feature[];roads:RoadPiece[]}>();
-  function assign(bounds:Bounds,wall?:Feature,road?:RoadPiece) {
+  const bins=new Map<number,{walls:Feature[];roads:RoadPiece[];squares:PavedArea[]}>();
+  function assign(bounds:Bounds,wall?:Feature,road?:RoadPiece,square?:PavedArea) {
     const {x0,x1,z0,z1}=bounds;
     const k=key((x0+x1)/2,(z0+z1)/2);
     let cell=cells.get(k);
     if(!cell){
-      cell={x0,x1,z0,z1,buildings:[],roads:[]};
+      cell={x0,x1,z0,z1,buildings:[],roads:[],squares:[]};
       cells.set(k,cell);
     }
     cell.x0=Math.min(cell.x0,x0);cell.x1=Math.max(cell.x1,x1);
     cell.z0=Math.min(cell.z0,z0);cell.z1=Math.max(cell.z1,z1);
     if(wall)cell.buildings.push(wall);
     if(road)cell.roads.push(road);
+    if(square)cell.squares.push(square);
     for(let i=Math.floor(x0/side);i<=Math.floor(x1/side);i++) {
       for(let j=Math.floor(z0/side);j<=Math.floor(z1/side);j++) {
         const k=i+j*65536;
         let bin=bins.get(k);
-        if(!bin){bin={walls:[],roads:[]};bins.set(k,bin);}
+        if(!bin){bin={walls:[],roads:[],squares:[]};bins.set(k,bin);}
         if(wall)bin.walls.push(wall);
         if(road)bin.roads.push(road);
+        if(square)bin.squares.push(square);
       }
     }
   }
@@ -244,7 +252,7 @@ function prepare(data:Survey,streamed:boolean) {
       }
     }
   }
-  let wallsReady=false,ready=false;
+  let wallsReady=false,ready=false,hasPlatforms=false;
   // Index the handful of marked bridges independently. A cold landing
   // probe must not project all the unrelated streets, parks and trees.
   const bridges=data.roads.filter(r=>r.bridge);
@@ -267,6 +275,14 @@ function prepare(data:Survey,streamed:boolean) {
     while(!spansReady){spans.next();if(!spansReady)yield;}
     for(const record of data.roads)if(!record.bridge)yield* street(record);
     if(streamed&&data.trees.length<40)for(const record of data.roads){avenue(record);if(++count>=256){yield;count=0;}}
+    for(const {kind,ring,holes} of data.squares??[]){
+      if(streamed&&permanentDistrict(ring[0][1],ring[0][0]))continue;
+      const area:PavedArea={kind,ring:polygon(ring),holes:(holes??[]).map(polygon),x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity};
+      for(const {x,z} of area.ring){area.x0=Math.min(area.x0,x);area.x1=Math.max(area.x1,x);area.z0=Math.min(area.z0,z);area.z1=Math.max(area.z1,z);}
+      if(kind==='platform')hasPlatforms=true;
+      assign(area,undefined,undefined,area);
+      if(++count>=32){yield;count=0;}
+    }
     for(const tree of data.trees){
       const p=project(tree),k=key(p.x,p.z);
       let group=groves.get(k);
@@ -430,6 +446,12 @@ function prepare(data:Survey,streamed:boolean) {
         const bin=bins.get(i+j*65536);
         if(!bin)continue;
         if(!onlyBridges&&!local)walls(bin.walls);
+        if(!onlyBridges&&hasPlatforms&&point)for(const area of bin.squares){
+          const wide=radius+strides[0][0];
+          if(area.kind!=='platform'||x+wide<area.x0||x-wide>area.x1||z+wide<area.z0||z-wide>area.z1)continue;
+          const ground=surfaceHeight(point.lat,point.lon);
+          for(const [around,height] of strides)if(polygonHit(area,x,z,radius+around))visit({kind:'quay',base:-Infinity,top:ground+height,inside:polygonHit(area,x,z,around),grade:0});
+        }
         if(!hasBridges)continue;
         for(const piece of bin.roads){
           const {deck,a,b,length,offset}=piece;
@@ -482,6 +504,7 @@ function prepare(data:Survey,streamed:boolean) {
       const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(length*length)));
       if((x-a.x-t*dx)**2+(z-a.z-t*dz)**2<=(radius+.65)**2)return true;
     }
+    if(bin.squares.some(a=>x>=a.x0&&x<=a.x1&&z>=a.z0&&z<=a.z1&&polygonHit(a,x,z)))return true;
     return roof(x,z,.65)!==null;
   }
   function entrance(x:number,z:number,altitude:number,onLevel:boolean){

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {facadeSteps,geometrySteps} from './cityArchitecture.ts';
-import {cityIndexes,deckHeight,approachRun,slabThickness,pierSpacing,pierRadius,parapetHeight,parapetWidth,tracks,type CityCell,type CitySurvey} from './planetObstacles.ts';
+import {cityIndexes,deckHeight,approachRun,slabThickness,pierSpacing,pierRadius,parapetHeight,parapetWidth,platformHeight,tracks,type CityCell,type CitySurvey} from './planetObstacles.ts';
+import type {GroundPoint} from './osm.ts';
 import type {Visibility} from './Visibility.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
@@ -85,6 +86,55 @@ function* rails(cell:CityCell,chart:Chart,survey:CitySurvey,positions:number[],c
         positions.push((flat?.x??x)+nx*d,y+h,(flat?.z??z)+nz*d);colors.push(.36*tint,.33*tint,.3*tint);spans.push(-300);uv.push(d,offset+s);
       }
       if(i)for(const k of [0,2,4])indices.push(n-6+k,n-5+k,n+k,n-5+k,n+1+k,n+k);
+    }
+  }
+}
+
+/** Squares and platforms, cut along a grid so that they lie on the relief. */
+function* paving(cell:CityCell,chart:Chart,lod:number,positions:number[],colors:number[],spans:number[],uv:number[],indices:number[]){
+  const step=lod===2?4:16,sun=new T.Color(0xaaa391),grey=new T.Color(0x8d8b85),white=new T.Color(0xd6d3c8);let batch=0;
+  const put=(x:number,z:number,h:number,c:T.Color,u=x,v=z)=>{const p=chart.project(x,z);positions.push(p.x,p.y+(lod===2?.03:.12)+h,p.z);colors.push(c.r,c.g,c.b);spans.push(-1);uv.push(u,v);return spans.length-1;};
+  /** Keeps the side of a convex outline where `at` is above 0. */
+  const cut=(ring:GroundPoint[],at:(p:GroundPoint)=>number)=>{
+    const kept:GroundPoint[]=[];
+    ring.forEach((a,i)=>{const b=ring[(i+1)%ring.length],u=at(a),v=at(b);if(u>=0)kept.push(a);if(u>=0!==v>=0){const t=u/(u-v);kept.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t});}});
+    return kept;
+  };
+  for(const {kind,ring,holes} of cell.squares){
+    const high=kind==='platform',lift=high?platformHeight:0,outline=[ring,...holes],points=outline.flat(),v2=(r:GroundPoint[])=>r.map(p=>new T.Vector2(p.x,p.z));
+    for(const face of T.ShapeUtils.triangulateShape(v2(ring),holes.map(v2))){
+      const tri=face.map(i=>points[i]),x0=Math.min(...tri.map(p=>p.x)),x1=Math.max(...tri.map(p=>p.x)),z0=Math.min(...tri.map(p=>p.z)),z1=Math.max(...tri.map(p=>p.z));
+      const turn=(tri[1].x-tri[0].x)*(tri[2].z-tri[0].z)-(tri[1].z-tri[0].z)*(tri[2].x-tri[0].x)>0;
+      for(let i=Math.floor(x0/step);i*step<x1;i++){
+        const column=cut(cut(tri,p=>p.x-i*step),p=>(i+1)*step-p.x);if(column.length<3)continue;
+        for(let j=Math.floor(z0/step);j*step<z1;j++){
+          const piece=cut(cut(column,p=>p.z-j*step),p=>(j+1)*step-p.z);if(piece.length<3)continue;
+          if(spans.length+piece.length>60000)return;
+          if((batch+=piece.length)>=160){yield;batch=0;}
+          const at=piece.map(p=>put(p.x,p.z,lift,high?grey:sun));
+          for(let k=2;k<at.length;k++)indices.push(at[0],turn?at[k]:at[k-1],turn?at[k-1]:at[k]);
+        }
+      }
+    }
+    if(!high)continue;
+    // The wall of the platform, and the white line along its edge.
+    for(const r of outline){
+      const clock=T.ShapeUtils.isClockWise(v2(r));
+      for(let i=0;i<r.length;i++){
+        const a=r[i],b=r[(i+1)%r.length],length=Math.hypot(b.x-a.x,b.z-a.z);if(length<.1)continue;
+        const parts=Math.ceil(length/step),side=(r===ring?1:-1)*(clock?-1:1),nx=-(b.z-a.z)/length*side,nz=(b.x-a.x)/length*side;
+        for(let k=0;k<parts;k++){
+          if(spans.length+8>60000)return;
+          if((batch+=8)>=160){yield;batch=0;}
+          const p={x:a.x+(b.x-a.x)*k/parts,z:a.z+(b.z-a.z)*k/parts},q={x:a.x+(b.x-a.x)*(k+1)/parts,z:a.z+(b.z-a.z)*(k+1)/parts};
+          // One face each way, with its own corners: shared ones would cancel their light.
+          const w=[put(p.x,p.z,-.1,grey,0,0),put(q.x,q.z,-.1,grey,length/parts,0),put(q.x,q.z,lift,grey,length/parts,lift),put(p.x,p.z,lift,grey,0,lift)];
+          if(side<0)indices.push(w[0],w[1],w[2],w[0],w[2],w[3]);else indices.push(w[0],w[2],w[1],w[0],w[3],w[2]);
+          if(lod<2)continue;
+          const l=([[p,.45],[q,.45],[q,.6],[p,.6]] as [GroundPoint,number][]).map(([s,d])=>put(s.x+nx*d,s.z+nz*d,lift+.012,white));
+          if(side<0)indices.push(l[0],l[1],l[2],l[0],l[2],l[3]);else indices.push(l[0],l[2],l[1],l[0],l[3],l[2]);
+        }
+      }
     }
   }
 }
@@ -198,6 +248,7 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
       }
     }
   }
+  if(cell.squares.length)yield* paving(cell,chart,lod,positions,colors,spans,uv,indices);
   if(lod===2)yield* rails(cell,chart,survey,positions,colors,spans,uv,indices);
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
@@ -274,7 +325,7 @@ export class PlanetCity {
       blocks=yield* geometrySteps(data,buildings(),mode,x,z);
       yield* bend(blocks,area.chart);
     }
-    const streets=lod&&cell.roads.length?yield* streetGeometry(cell,area.chart,lod,data):null;
+    const streets=lod&&(cell.roads.length||cell.squares.length)?yield* streetGeometry(cell,area.chart,lod,data):null;
     if(blocks)add('OSM · bâti',blocks,lod&&this.facade?this.facade:this.distant);
     if(streets)add('OSM · voirie',streets,this.roads);
     return {probe:{},bounds,world:new T.Box3(),revision:this.revision,group,bytes,lod,buildings:cell.buildings.length,pieces:lod?cell.roads.length:0};

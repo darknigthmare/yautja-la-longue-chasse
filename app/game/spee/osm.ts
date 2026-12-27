@@ -28,6 +28,8 @@ type Extract = {
   hydro?: boolean;
   roads: (StreetStyle & { id: string | number; line: Coordinates[]; width: number; kind: string; bridge?: boolean })[];
   trees: Coordinates[];
+  /** Paved ground surveyed as an area: squares and forecourts, and the platforms of the stations. */
+  squares?: { kind: 'square'|'platform'; ring: number[][]; holes?: number[][][] }[];
   /** Street furniture: its kind in `fittings`, longitude, latitude. */
   fittings?: [number, number, number][];
   /** Settlements, quarters, landmarks and summits the tiles name. */
@@ -90,7 +92,7 @@ function ringHit(ring: GroundPoint[], x: number, z: number, radius: number) {
   return inside ? 'inside' : 'outside';
 }
 
-export function polygonHit(poly: Polygon, x: number, z: number, radius=0) {
+export function polygonHit(poly: Pick<Polygon,'ring'|'holes'>, x: number, z: number, radius=0) {
   return ringHit(poly.ring,x,z,radius) !== 'outside' &&
     !poly.holes.some(hole => ringHit(hole,x,z,radius) === 'inside');
 }

@@ -411,7 +411,8 @@ export class Woodland {
     this.material.emissive.setHex(f.thermal?0x052a46:0);
     this.time.value=f.time;
     const offset=(f.jd-2451545)/365.2425+(f.lat<0?.5:0);
-    const season=Number.isFinite(offset)?Math.max(0,Math.cos((offset-.8)*tau))**5:0;
+    // Between the tropics and a little beyond, the woods stay green all year.
+    const season=Number.isFinite(offset)?Math.max(0,Math.cos((offset-.8)*tau))**5*T.MathUtils.smoothstep(Math.abs(f.lat),25,36):0;
     this.root.updateWorldMatrix(true,false);
     const camera=visibility?.camera.position;
     for(const stems of this.cells.values())for(const tree of stems){

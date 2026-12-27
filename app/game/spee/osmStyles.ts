@@ -4,6 +4,10 @@ export type BuildingStyle={
   clipped?:true;
   /** A place of worship: bare stone and high pointed windows. */
   sacred?:true;
+  /** A plain block under a monument modelled apart: it stops and carries, and is never drawn. */
+  hidden?:true;
+  /** A bare volume without windows or doors: tomb, temple, ruin, canopy of a station. */
+  ruin?:true;
   // A vertex index, never an address. Only explicitly public nodes qualify.
   publicDoor?:number;
   closed?:true;

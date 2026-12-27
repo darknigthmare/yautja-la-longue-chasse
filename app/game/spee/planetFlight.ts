@@ -843,7 +843,7 @@ function checkFlight(value:unknown,legacy:boolean,ignoreBuildings:boolean,spec:F
     s.auto&&!s.onFoot&&!s.target) return false;
   const ground=legacy?oldHeight(s):height(s);
   if(s.deck!==undefined){
-    if(legacy||!s.onFoot||!['bridge','roof','scan','inside','steps'].includes(s.deck)||s.altitude>12000||
+    if(legacy||!s.onFoot||!['bridge','roof','scan','inside','steps','quay'].includes(s.deck)||s.altitude>12000||
       !ignoreBuildings&&levelAt(s,s.altitude)!==s.deck)return false;
   }else if(Math.abs(s.altitude-ground-s.agl)>.001)return false;
   if(!s.onFoot) return s.ship===null&&s.agl>=FLOOR&&validOperation(s)&&validRecall(s)&&

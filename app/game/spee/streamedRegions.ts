@@ -20,7 +20,8 @@ export const latticePlace=(i:number,j:number)=>({lat:Math.atan(Math.sinh(Math.PI
 export function noteTile(data:Survey|undefined,sign:1|-1){
   if(!data||!data.water.length&&!data.buildings.length&&!data.parks.length&&!data.lands?.length)return;
   waters++;
-  for(const {ring} of data.buildings)for(const [lon,lat] of ring){
+  // An open square belongs to its town as much as the walls around it.
+  for(const {ring} of [...data.buildings,...data.squares??[]])for(const [lon,lat] of ring){
     const k=key(Math.floor(column(lon)),Math.floor(row(lat))),n=(built.get(k)??0)+sign;
     if(n>0)built.set(k,n);else built.delete(k);
   }

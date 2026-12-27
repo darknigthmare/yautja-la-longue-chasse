@@ -2,6 +2,8 @@ import type {Survey} from './planetObstacles.ts';
 import type {Place} from './planetNames.ts';
 
 import {markCrossings} from './streetCrossings.ts';
+import {stationYards} from './stationYards.ts';
+import {raiseMonuments} from './monumentPlaces.ts';
 import {fittingKind,fittings,publicDoor,crossingType,type Crossing,coverKind,landKind,vectorBuilding,streetStyle} from './osmStyles.ts';
 
 // MVT 2.1 / OpenMapTiles. Buildings, roads and vegetation. All coordinates
@@ -155,7 +157,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
     origin:geo(p,.5,.5),buildings:[],parks:[],water:[],roads:[],trees:[]};
   const point=([x,y]:Point)=>geo(p,x,y);
   let vertices=0,streets=0,features=0;
-  let leaves=0,shores=0,grounds=0,lettered=0;
+  let leaves=0,shores=0,grounds=0,lettered=0,paving=0;
   const trees=new Set<string>();
   const outlines:{shell:Survey['buildings'][number];size:number}[]=[],monuments:(Point&{sacred?:boolean})[]=[];
   const doors=new Map<string,boolean>(),crossings=new Map<string,Crossing>();
@@ -324,6 +326,21 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
         }
         continue;
       }
+      if(type===3&&name==='transportation'){
+        const sub=props.get('subclass'),tie=props.get('brunnel')??props.get('structure');
+        if(props.get('class')!=='path'||sub!=='pedestrian'&&sub!=='footway'&&sub!=='platform'||tie==='tunnel'||tie==='bridge'||
+          props.get('indoor')===1||Number(props.get('layer')??0)!==0)continue;
+        let outer:NonNullable<Survey['squares']>[number]|undefined;
+        for(const raw of paths(geom,extent)){
+          const hole=area(raw)<0,ring=clipped(raw);
+          if(!hole)outer=undefined;
+          if(ring.length<3||Math.abs(area(ring))<1e-10)continue;
+          if((paving+=ring.length)>most.leaves)break;
+          if(hole){if(outer)(outer.holes??=[]).push(ring.map(point));}
+          else (survey.squares??=[]).push(outer={kind:sub==='platform'?'platform':'square',ring:ring.map(point)});
+        }
+        continue;
+      }
       if(type!==(blocks?3:2))continue;
       if(blocks){
         const style=vectorBuilding(props);
@@ -428,6 +445,8 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
       if(kind)(road.crossings??=[]).push([i,kind]);
     });
   }else yield* markCrossings(survey);
+  yield* stationYards(survey);
+  raiseMonuments(survey);
   return survey;
 }
 

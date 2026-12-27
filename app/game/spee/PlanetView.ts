@@ -10,6 +10,7 @@ import {PlanetCity} from './PlanetCity.ts';
 import {StreetFurniture,furnished} from './StreetFurniture.ts';
 import {EarthLandmarks} from './EarthLandmarks.ts';
 import {FieldObjects} from './FieldObjects.ts';
+import {EarthMonuments} from './EarthMonuments.ts';
 import {kindle,type Finish,type FinishTier} from './Finish.ts';
 import {farms} from './EarthCrops.ts';
 import {woods} from './EarthWoods.ts';
@@ -148,6 +149,7 @@ export class PlanetView {
   private city=new PlanetCity();
   private street=new StreetFurniture();
   readonly landmarks=new EarthLandmarks();
+  readonly monuments=new EarthMonuments();
   private field=new FieldObjects();
   private fauna=new PlanetFauna();
   private ground:PlanetGround;
@@ -192,7 +194,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.city.root,this.street.root,this.field.root,this.landmarks.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.city.root,this.street.root,this.field.root,this.landmarks.root,this.monuments.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
     this.spray.root.matrixAutoUpdate=false;
     this.key.shadow.mapSize.set(2048,2048);this.key.shadow.normalBias=.03;this.key.shadow.bias=-.0004;this.key.shadow.radius=2.2;
     this.scene.add(this.key,this.key.target,this.ambient,this.fill,this.backdrop,this.actors.root);
@@ -302,7 +304,7 @@ export class PlanetView {
     if(this.frames++%12&&inside===this.hollow)return;
     this.hollow=inside;
     kindle(this.field.root);kindle(this.landmarks.root);
-    for(const root of [this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.actors.root])root.traverse(o=>{
+    for(const root of [this.city.root,this.field.root,this.landmarks.root,this.monuments.root,this.fauna.root,this.actors.root])root.traverse(o=>{
       if(!(o instanceof T.Mesh)||o instanceof T.Points)return;
       const m=([o.material].flat() as T.Material[])[0],solid=!m.transparent&&!(m instanceof T.MeshBasicMaterial);
       // From the seat, the hull would only darken its own cabin.
@@ -478,6 +480,7 @@ export class PlanetView {
     this.city.update(frame,this.visibility);
     this.street.reach=furnished[this.film?.tier??'eco'];
     this.street.update(frame,this.visibility);
+    this.monuments.update(frame,this.film?.tier??'eco');
     this.field.update(frame);
     this.fauna.update(frame,eco,this.visibility);
     this.visibility.finish();
@@ -540,7 +543,7 @@ export class PlanetView {
     this.pass.dispose();
     this.actors.dispose();
     this.city.dispose();this.street.dispose();
-    this.landmarks.dispose();
+    this.landmarks.dispose();this.monuments.dispose();
     this.field.dispose();
     this.fauna.dispose();
     this.spray.dispose();

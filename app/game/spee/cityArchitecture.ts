@@ -196,6 +196,8 @@ function geometry(city:Town,buildings:City['buildings'],mode:Detail,cx=0,cz=0) {
   return finish(geometrySteps(city,buildings,mode,cx,cz));
 }
 
+/** Neutral once lit by the greenish light of the open ground. */
+const pale=new T.Color(.86,.62,1);
 export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][number]>,mode:Detail,cx=0,cz=0) {
   const positions:number[]=[], colors:number[]=[], indices:number[]=[], uv:number[]=[], family:number[]=[];
   const stucco=[0xf1dfbb,0xffdda7,0xf0bc9b,0xf8e8d2,0xe5ddd7,0xd4c0a3];
@@ -224,6 +226,7 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
   const limit=typeof window!=='undefined'&&window.matchMedia?.('(pointer:coarse)').matches?3200:7200;
   let batch=0;
   for (const house of buildings) {
+    if(house.hidden)continue;
     const {id,ring,holes,roof,base,height,material,minHeight=0}=house;
     const pitch=ridge(house);
     const room=mode==='all'||mode==='shell'?roomOf(house):undefined;
@@ -273,7 +276,8 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
         if(gable){kind=5;color.setHex(tint);}
         face(b,c,right);face(d,a,left);
       }
-      if(minHeight){kind=5;color.setHex(tint).multiplyScalar(.56);slab(bottom,true);}
+      // Only the ground lights an underside: a pale tint stands for what it sends back.
+      if(minHeight){kind=5;color.setHex(tint).lerp(pale,.8);slab(bottom,true);}
     }
     if(room&&mode==='all'){
       roomFaces(room,(a,b,c,d,low,high,tint,light)=>{
@@ -317,7 +321,7 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
       for(let i=0;i<loop.length;i++) {
         const a=loop[i], b=loop[(i+1)%loop.length];
         const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
-        const bays=house.sacred?2*Math.round(len/7):Math.round(len/(tower?2.9:3.18+(style%4)*.24));
+        const bays=house.ruin?0:house.sacred?2*Math.round(len/7):Math.round(len/(tower?2.9:3.18+(style%4)*.24));
         const j=family.length;
         color.setHex(tint);
         kind=bays&&walls>=2.4?house.sacred?7:wall:5;
@@ -345,7 +349,7 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
           indices.push(j,j+1,j+2,j,j+2,j+3);
         }
         u=(u+bays)%8;
-        if(mode==='shell'||house.sacred||loop!==ring||len<2.8||detail+3>limit||walls<3) continue;
+        if(mode==='shell'||house.ruin||house.sacred||loop!==ring||len<2.8||detail+3>limit||walls<3) continue;
         const d=Math.hypot((a.x+b.x)*.5-cx,(a.z+b.z)*.5-cz);
         if(d>225) continue;
         const nx=sign*dz/len,nz=-sign*dx/len;
