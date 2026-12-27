@@ -11,8 +11,9 @@ import type { ClanRooms } from './ClanRooms';
 
 // The outboard lanes are reserved for the docking arms. A pilot can enter
 // the central aisle only from the ramp foot, never through a wing or nose.
-export function hangarBlocked(x: number, z: number, spec:FlagshipHullSpec=CLASSIC_HULL) {
-  if (z > 19) return clanBlocked(x, z);
+export function hangarBlocked(x: number, z: number, spec:FlagshipHullSpec=CLASSIC_HULL,
+    hatch?:import('./clanDeck').Hatch,underway=false) {
+  if (z > 19||underway) return clanBlocked(x, z,clanDeck.body,hatch,underway);
   if (Math.abs(x) > 10 || z < -11) return true;
   if (Math.abs(Math.abs(x) - 2.7) < .96 && Math.abs(z - 17.4) < .83) return true;
   const sections=spec.silhouette.sections,side=Math.abs(x);
@@ -283,6 +284,10 @@ export class Hangar {
     scene.add(this.root);
   }
 
+  // SpaceView uses the carrier from outside, even when the camera is
+  // attached to the service platform aft of the hangar cutaway.
+  exterior(){this.carrier?.board(false);}
+
   /** Streaming the full orbital background through the open bay is optional
    * for isolated room previews. The shadow must stay on the flight deck. */
   departure(z:number,opacity:number,outside:boolean,clamps=1) {
@@ -302,7 +307,7 @@ export class Hangar {
     this.shadow.material.opacity=.63*opacity;
   }
 
-  update(time:number,jd:number,point:{lat:number;lon:number},landing=false,thrust=.14) {
+  update(time:number,jd:number,point:{lat:number;lon:number},landing=false,thrust:number|import('./Propulsion').Jets=0) {
     if(this.carrier?.root.visible)this.carrier.update(time,thrust,landing);
     const {x,y,z}=sunPosition(jd);
     this.solar.set(x,y,z);
@@ -311,18 +316,34 @@ export class Hangar {
     const lat=point.lat*Math.PI/180,lon=point.lon*Math.PI/180;
     const c=Math.cos(lat),s=Math.sin(lat),u=Math.cos(lon),v=Math.sin(lon);
     this.axes.set(s*u,c*u,-v, s*v,c*v,u, -c,s,0);
+    this.lamp.position.set(0,2.9,3.69);this.pad.position.set(0,4,10);
     this.lamp.intensity = 25 + 2.4*Math.sin(time * 2.3);
   }
 
   /** The rooms of the clan, aft of the gate: `rooms` is built once the hunter stands on the deck. */
-  enter(p:{x:number;y?:number;z:number},time:number,camera:T.PerspectiveCamera,tall:number,rooms:()=>ClanRooms) {
+  enter(p:{x:number;y?:number;z:number},time:number,camera:T.PerspectiveCamera,tall:number,rooms:()=>ClanRooms,watch?:import('./clanWatch').Watch,
+    life?:import('./shipLife').ShipLife,underway=false,arms?:import('./exoArsenal').Loadout) {
     if(!this.aft){this.aft=rooms();this.root.add(this.aft.root);}
-    const open=gateOpening(p),inside=p.z>clanDeck.gate.z;
+    const open=underway?0:gateOpening(p),inside=p.z>clanDeck.gate.z;
     this.leaves.forEach((leaf,i)=>{leaf.position.x=(i?1:-1)*1.46*open;});
-    this.aft.update(p,time,camera,tall);
+    this.aft.update(p,time,camera,tall,watch,life,underway,arms);
     const far=inside&&!open;
     this.structure.visible=!far;this.carrier?.board(true);if(this.carrier)this.carrier.root.visible=!far;
     this.shadow.visible&&=!far;
+    // Once the gate closes the two bay lamps are out of sight. Reuse
+    // them on fixed overhead tracks at the counters and at the witness.
+    if(far){
+      const inWing=Math.abs(p.x)>3 && p.z>55 && p.z<68;
+      if(inWing){
+        const x=Math.sign(p.x)*(10.3+6.6*T.MathUtils.smoothstep(Math.abs(p.x),11.2,16)+
+          7*T.MathUtils.smoothstep(Math.abs(p.x),17,23)+9*T.MathUtils.smoothstep(Math.abs(p.x),24,33));
+        this.lamp.position.set(x+(x>0?1.1:-1.1),3.12,59.9);
+        this.pad.position.set(x+(x>0?-1.8:1.8),3.33,63.4);
+      }else if(p.z>68){
+        this.lamp.position.set(2.15,4,86.75);
+        this.pad.position.set(-2.2,4.2,84.8);
+      }
+    }
     // The same five lights serve every room, so that no material is ever rebuilt on the way.
     const hall=T.MathUtils.smoothstep(p.z,56,68),bridge=T.MathUtils.smoothstep(-p.x,13,23)*(1-hall),room=T.MathUtils.smoothstep(p.z,20,29)*(1-hall)*(1-bridge),home=Math.max(0,1-hall-bridge-room);
     const parts=[[clanMoods.hangar,home],[clanMoods.trophies,room],[clanMoods.bridge,bridge],[clanMoods.hall,hall]] as const;

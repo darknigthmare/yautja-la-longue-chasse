@@ -3,7 +3,7 @@ import {fieldKit,readArchive,type FieldKit} from './fieldKit';
 
 /** The flight keeps its own version and validation inside the portable envelope.
  * Existing save-v1 files and single-slot backups still use the original reader. */
-export const BUNDLE_LIMIT=1024*1024;
+export const BUNDLE_LIMIT=14*1024*1024;
 const schema='spee/expedition-v1';
 const invalid=()=>new Error('Archive d’expédition endommagée ou incompatible.');
 const encoder=new TextEncoder();

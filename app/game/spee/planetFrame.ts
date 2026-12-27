@@ -7,6 +7,7 @@ export type PlanetFrame={
   thermal:boolean;onFoot:boolean;third:boolean;
   ship:{lat:number;lon:number;heading:number}|null;
   cloak:boolean;time:number;
+  deck?:import('./planetWalk.ts').Deck;
   manual?:boolean;roll?:number;course?:number;
   recall?:RecallVisual;
   mask?:boolean;charge?:number;vertical?:number;scan?:boolean;entryHeat?:number;

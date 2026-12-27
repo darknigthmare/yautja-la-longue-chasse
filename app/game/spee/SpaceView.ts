@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {HullWalkView} from './HullWalkView';
 import type { World } from './World';
 import { missionJD, type SpeeState } from './simulation';
 import {starLanding} from './starflight';
@@ -18,6 +19,7 @@ import {fromBody} from './voyage';
 import { VoyageMarker } from './VoyageMarker';
 import { VoyageSky, voyageBasis } from './VoyageSky';
 import { SpaceTrails } from './SpaceTrails';
+import { deckJets, spatialJets, Turbine, type Stick } from './Propulsion';
 import { SpaceSurveyView } from './SpaceSurveyView';
 import type { PlanetView } from './PlanetView';
 import { orbitalFrame } from './ShuttleView';
@@ -129,10 +131,12 @@ export class SpaceView {
   private readonly world:World;
   private readonly survey=new SpaceSurveyView();
   private readonly trails=new SpaceTrails();
+  private readonly rotor=new Turbine();
   private readonly marker=new VoyageMarker();
   private readonly key=new T.DirectionalLight(0xffdcc0,2.1);
   private readonly solarKey=new T.DirectionalLight(0xffeddb,0);
   private sky?:VoyageSky;
+  private platform?:HullWalkView;
   private stars?:StarView;
   private interior?:StationInteriorView;
   private exo?:ExoView;
@@ -163,6 +167,7 @@ export class SpaceView {
     const deck=new T.Scene();
     this.room=new Hangar(deck,world.orbit.bayMaps,world.hull);
     this.room.departure(0,0,false,0);
+    this.room.exterior();
     this.carrier.add(...deck.children,this.corridor.root);
     // Keep the hangar rim lights aimed at their deck as it recedes from
     // the floating origin. Three's default target stays at the world origin.
@@ -228,7 +233,7 @@ export class SpaceView {
     const range=this.carrier.position.distanceTo(c.position);
     const {renderer}=this.world;
     const {near,far}=c;
-    c.near=clamp(range/230,.12,500);
+    c.near=this.platform?.root.visible?.04:clamp(range/230,.12,500);
     c.far=range+1000;
     c.updateProjectionMatrix();
     renderer.clearDepth();
@@ -238,13 +243,13 @@ export class SpaceView {
     c.updateProjectionMatrix();
   }
 
-  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene,swept=Infinity,finds?:FindScene,wounds?:ScarSource){
+  render(s:SpeeState,dt:number,globalView?:PlanetView,hunt?:HuntScene,duel?:DuelScene,swept=Infinity,finds?:FindScene,wounds?:ScarSource,controls?:Stick){
     const log=s.space;
     if(log?.exo){
       const key=this.groundKey(log);
       if(this.exo&&this.exoKey!==key){this.exo.dispose();this.exo=undefined;}
       if(!this.exo){this.exo=new ExoView(this.world);this.exoKey=key;}
-      this.landed=true;this.exo.render(s,dt,hunt);
+      this.landed=true;this.exo.render(s,dt,hunt,controls);
       return;
     }
     // Close enough to go down: the ground is made ready while the world still fills the window.
@@ -269,14 +274,13 @@ export class SpaceView {
     const mode=stellar?.mode??v?.mode;
     const velocity=info?.speed??speed(h);
     const fast=smoothstep(velocity,45,shuttle?11500:8300);
-    const pulse=Number(v?mode==='boost':!!log.pulse);
+    const pulse=Number(mode?mode==='boost':!!log.pulse);
     const jump=(mode==='jump'||mode==='transit')&&info?Math.sin(Math.PI*clamp(info.progress,0,1)):0;
     // Beyond the speed of any local flight the stars draw out and the field closes around the hull.
     const warp=stellar?.mode==='boost'||v?.mode==='boost'?smoothstep(Math.log10(1+velocity),4.2,8.4):0;
-    const brake=Number(v?mode==='brake':log.order==='brake');
+    const brake=Number((mode??log.order)==='brake');
     const motion={velocity:info?.relativeVelocity??{x:h.east,y:h.up,z:-h.north},
       basis:stellar?voyageBasis(stellar):v?voyageBasis(v):undefined,brake:!!brake,cockpit:!s.third};
-    const power=brake?0:clamp(.06+.55*smoothstep(velocity,0,180)+fast*.39+pulse+jump,0,1);
     const bodyId=log.body??'earth';
     const terrestrial=!v&&bodyId==='earth';
     const together=v?!shuttle:sameOrbit(log);
@@ -287,6 +291,11 @@ export class SpaceView {
     }else this.carrier.position.set(0,0,0);
     this.world.firstPerson=!s.third;
     this.aimCamera(log,h,s.third,fast,this.carrier.position.length(),pulse,Math.max(jump,warp*.62));
+    if(s.hullWalk){
+      if(!this.platform){this.platform=new HullWalkView();this.carrier.add(this.platform.root);}
+      this.platform.update(s,c,this.attitude,wounds?.parts);
+      this.cockpit.visible=false;
+    }else if(this.platform)this.platform.root.visible=false;
     // Near the air the skiff shares its camera with the atmospheric view: no tremor there.
     if(pulse&&(v||!shuttle)&&!this.still?.matches){
       // The hull trembles while the drive winds up, then settles.
@@ -300,12 +309,18 @@ export class SpaceView {
       this.shift.copy(c.position).applyQuaternion(basis);
       this.gaze.copy(basis).multiply(c.quaternion).invert();
     }
+    const retreat=log.berth==='exit'||log.berth==='guide';
+    const jets=log.berth&&!brake?deckJets(retreat?{forward:-1,right:0,lift:0,sprint:false}:
+      typeof log.berth==='object'?undefined:controls,this.attitude,bayHeading(log)+Math.PI):
+      spatialJets(motion.velocity,motion.basis??this.attitude,controls,
+        mode??(log.pulse?'boost':log.order),h.heading,info?.progress,h.pitch);
+    const power=Math.hypot(jets.cruise,jets.side,jets.thrust);
     if(!shuttle)this.carrier.quaternion.copy(this.attitude);
-    const visible=together&&(s.third||shuttle)&&this.carrier.position.distanceTo(c.position)<150000;
-    if(visible)this.room.update(s.time,jd,log.carrier,shuttle,shuttle?.1:power);
+    const visible=together&&(s.third||shuttle||!!s.hullWalk)&&this.carrier.position.distanceTo(c.position)<150000;
+    if(visible)this.room.update(s.time,jd,log.carrier,shuttle,shuttle?0:jets);
     this.solarKey.intensity=0;
     if(globalView&&terrestrial&&shuttle){
-      const entry=orbitalFrame(s,dt);
+      const entry=orbitalFrame(s,dt,jets);
       globalView.renderOrbital(entry,orbit,eye=>{
         this.trails.render(renderer,eye,this.attitude,s.time,entry.orbital?.pulse??0,0,motion);
         this.survey.render(log,renderer,eye);
@@ -315,11 +330,13 @@ export class SpaceView {
     }
     this.skiff.visible=shuttle;
     if(shuttle){
-      setShipFlying(this.skiff,true,false,true,undefined,s.time*(3+8*power));
+      setShipFlying(this.skiff,true,false,true,undefined,this.rotor.sample(s.time,jets.cruise,jets.thrust),jets);
       if(wounds)this.scars.update(wounds,s.time,this.world.renderer,c);
-      this.seat.update(!s.third,!s.third,c.aspect,power,0,brake);
-      this.drive.update({time:s.time,ship:{model:this.skiff,thrust:power*.16,cruise:power,brake,
-        velocity:v?{x:0,y:0,z:-velocity}:{x:h.east,y:h.up,z:-h.north}}});
+      this.seat.update(!s.third,!s.third,c.aspect,jets.cruise,0,brake);
+      // Vacuum has no condensation wake. The optical field below shows
+      // inertial drift even with every nozzle closed.
+      this.drive.update({time:s.time,ship:{model:this.skiff,...jets},
+        environment:{vacuum:true,density:0,gravity:0,ground:'#000000'}});
     }else this.drive.hide();
     this.dial.update(s,h,shuttle,c.aspect,power,v&&info?{speed:info.speed,range:info.surface,charge:stellar?.charge??v.charge}:undefined);
     if(!shuttle&&!s.third){
@@ -350,6 +367,9 @@ export class SpaceView {
       }else if(terrestrial)orbit.render(dt,h.altitude,h,jd,c);
       else this.world.remoteSky(s,c,dt);
       renderer.autoClear=false;
+      if(s.hullWalk){
+        this.drawCarrier(c);return;
+      }
       if(framed&&info&&info.surface<12000)finish.still(renderer);
       this.trails.render(renderer,c,this.attitude,s.time,pulse,Math.max(jump,warp*.7),motion);
       this.pulseWave.render(renderer,c,this.attitude,swept);
@@ -379,7 +399,7 @@ export class SpaceView {
     this.marker.dispose();this.pulseWave.dispose();
     this.trails.dispose();this.scars.dispose();
     this.corridor.dispose();
-    this.room.dispose();
+    this.platform?.dispose();this.room.dispose();
     this.drive.dispose();
     this.dial.map.dispose();
     this.scene.traverse(node=>{

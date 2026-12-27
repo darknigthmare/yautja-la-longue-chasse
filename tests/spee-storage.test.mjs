@@ -8,6 +8,8 @@ import { chromium } from 'playwright-core';
 
 const modules = `
   export { createSpeeStore } from './app/game/spee/storage';
+  export { newSpace } from './app/game/spee/space';
+  export { STAR_SYSTEMS } from './app/game/spee/starCatalog';
   export { createTerrain } from './app/game/spee/terrainModel';
   export { VERDANT } from './app/game/spee/geo';
   export { createWildlife } from './app/game/spee/wildlife';
@@ -18,8 +20,8 @@ const bundle = await build({
   bundle: true, write: false, format: 'iife', globalName: 'spee', platform: 'browser', logLevel: 'silent',
 });
 const script = bundle.outputFiles[0].text;
-const { createTerrain, VERDANT, createWildlife, createSpeeState, createSpeeStore } = await import('data:text/javascript;base64,' +
-  Buffer.from(script + '\nexport const { createTerrain, VERDANT, createWildlife, createSpeeState, createSpeeStore } = spee;').toString('base64'));
+const { newSpace, STAR_SYSTEMS, createTerrain, VERDANT, createWildlife, createSpeeState, createSpeeStore } = await import('data:text/javascript;base64,' +
+  Buffer.from(script + '\nexport const { newSpace, STAR_SYSTEMS, createTerrain, VERDANT, createWildlife, createSpeeState, createSpeeStore } = spee;').toString('base64'));
 
 const added={herd:null,waypoint:0,verified:0,walkFrom:-1,pathIndex:0,wildlife:null};
 const oldCatalog = 'spee/local-v1/isles-verdant-free-v1/generator-v1/1/20261128/tile-2m';
@@ -283,7 +285,7 @@ test('pause menu previews a previous revision, exports JSON, imports on a copy a
           window.time = state.time;
           root.render(<Archives store={store} state={state} onLoad={render} onBusy={v => window.busy = v} />);
         }
-        (async () => {
+        window.ready = (async () => {
           const state = createSpeeState();
           await store.save(state);
           state.time += 75;
@@ -302,6 +304,8 @@ test('pause menu previews a previous revision, exports JSON, imports on a copy a
     await page.goto('https://spee.test/');
     await page.addStyleTag({ content: ui.outputFiles.find(file => file.path.endsWith('.css')).text });
     await page.addScriptTag({ content: ui.outputFiles.find(file => file.path.endsWith('.js')).text });
+    // Wait for the two actual IndexedDB writes before timing UI interactions.
+    await page.evaluate(() => window.ready);
     const click = name => page.getByRole('button', { name, exact: true }).click();
     await click('Version précédente');
     await page.getByRole('heading', { name: /Aperçu .* révision 1/ }).waitFor();
@@ -356,4 +360,23 @@ test('v5 retains regional receipts and a live encounter without fabricating a pr
     await assert.rejects(store.previewImport(legacyArchive(catalog,{...fields,...changes})),/invalides/);
   }
   assert.equal((await store.previewImport(await store.exportSave(state))).migrated,false);
+});
+
+test('mission exports keep the sealed cargo, receipt history and spent vouchers together',async()=>{
+  const state=createSpeeState();
+  state.phase='space';
+  state.space=newSpace({lat:43.72,lon:7.42});
+  const origins=STAR_SYSTEMS.flatMap(s=>s.bodies.filter(b=>b.kind==='station').map(b=>b.id));
+  const freight={aboard:origins[0],delivered:origins.slice(1,3),used:1};
+  state.space.charts={observations:{},completed:[],freight};
+  const store=createSpeeStore('freight');
+  const data=await store.exportSave(state);
+  const loaded=(await store.previewImport(data)).state;
+  store.cancelImport();
+  assert.deepEqual(loaded.space.charts.freight,freight);
+  freight.aboard=origins[1];
+  await assert.rejects(store.exportSave(state));
+  freight.aboard=null;
+  freight.used=3;
+  await assert.rejects(store.exportSave(state));
 });

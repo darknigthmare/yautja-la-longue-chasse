@@ -1,10 +1,40 @@
 import {CanvasTexture,Vector4,type Texture} from 'three';
 import {wrapLongitude} from './geo.ts';
+import {readOrbitImage,orbitTexture,refineTexture} from './localMedia.ts';
 
-declare const SPEE_EMBEDDED:Record<string,string>|undefined;
 export const earthDayMap=(limit:number)=>limit>=5400?'may/earth.jpg':'blue-marble-200405.jpg';
-export const marbleAsset=(name:string)=>typeof SPEE_EMBEDDED==='undefined'
-  ?'/game/spee/earth/'+name:SPEE_EMBEDDED[name];
+
+// Begin with an 8 MiB map. A stable intermediate view can benefit from
+// 5400 px, while close-ups use the regional mosaic instead.
+export function dayAtlas(limit:number,ready?:()=>void,failed?:()=>void){
+  const map=orbitTexture(earthDayMap(2048),ready,failed);
+  const memory=typeof navigator==='undefined'?undefined:(navigator as Navigator&{deviceMemory?:number}).deviceMemory;
+  const detail=earthDayMap(memory&&memory<=4?2048:limit);
+  let due=0,complete=false,loading:AbortController|undefined;
+  const cancel=()=>{
+    loading?.abort();
+    loading=undefined;
+    due=0;
+  };
+  map.addEventListener('dispose',cancel);
+  const refine=(span:number)=>{
+    if(!map.image||complete||detail===earthDayMap(2048))return;
+    if(span<2_000_000||span>10_000_000){
+      cancel();
+      return;
+    }
+    const now=performance.now();
+    if(!due)due=now+350;
+    if(now<due||loading)return;
+    const c=loading=new AbortController();
+    void refineTexture(map,detail,c.signal).then(()=>{
+      if(map.image)complete=true;
+    },()=>{
+      if(loading===c){loading=undefined;due=performance.now()+30_000;}
+    });
+  };
+  return {map,refine};
+}
 
 const cellSize=900;
 export function marbleWindow(lat:number,lon:number){
@@ -21,17 +51,9 @@ type Patch=ReturnType<typeof marbleWindow>;
 type Sheet={width:number;height:number;close():void};
 type Read=(name:string,signal:AbortSignal)=>Promise<Sheet>;
 
-async function readSheet(name:string,signal:AbortSignal){
-  const res=await fetch(marbleAsset(name),{signal,credentials:'omit',referrerPolicy:'no-referrer'});
-  if(!res.ok)throw Error('Mosaïque NASA absente');
-  const blob=await res.blob();
-  signal.throwIfAborted();
-  return createImageBitmap(blob,{colorSpaceConversion:'none'});
-}
-
 // Keep just the existing patch during a change of sector. A single decoder
 // feeds a staging canvas and publishes only a complete, still-current window.
-export function createMarble(read:Read=readSheet,now=()=>performance.now()){
+export function createMarble(read:Read=readOrbitImage,now=()=>performance.now()){
   const uniforms={marbleMap:{value:null as Texture|null},marbleFrame:{value:new Vector4()}};
   let active='',wanted:Patch|undefined,controller:AbortController|undefined;
   let revision=0,failures=0,due=0,born=0;

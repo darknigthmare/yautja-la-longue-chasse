@@ -10,7 +10,7 @@ import type {RivalEdge} from './exoRivals';
 import type {RivalMark} from './exoRivalSession';
 import tuning from './data/exoHuntTuning.json';
 import {makeTerrain, rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerrain';
-import {stream as streamTuning} from './data/exoIdentity.json';
+import exoIdentityData from './data/exoIdentity.json';
 import {inStream} from './exoNaturalist';
 import {seedOf} from './starCatalog';
 import {exoHuntBody, exoSpecies, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
@@ -43,11 +43,14 @@ import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exoVision';
 import {exoWeather} from './exoWeather';
+import {isFieldAction} from './exoField';
 import {readTech, techOf, techTuning} from './exoTech';
 import {readGadgets} from './exoGadgets';
 import type {EventScene} from './exoEventSession';
 import type {WrathScene} from './exoWrathSession';
 import {airNote, clearAir, decoyTuning, senseAir, type SenseAir} from './exoSenses';
+
+const {stream:streamTuning}=exoIdentityData;
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 export type HuntNotice = {text: string; tone: 'plain' | 'good' | 'warn'; until: number};
@@ -326,6 +329,7 @@ export class ExoHuntSession {
       case 'tech': {
         const {name} = techOf(event.kind), {kind, state} = event;
         if (kind === 'destruct') this.say(state === 'used' ? 'Compte à rebours lancé · Éloignez-vous' : 'Compte à rebours arrêté', state === 'used' ? 'warn' : 'good');
+        else if (isFieldAction(kind)) this.say(name + (state === 'off' ? ' · Fin' : state === 'taken' ? ' · Repli' : kind==='jammer' ? ' · Balayage perturbé à 12 m' : kind==='relay' ? ' · Restez à moins de 4 m' : ' · Activé'));
         else if (kind === 'drone') this.say(state === 'used' ? 'Faucon en vol · Il marque ce qui vit' : state === 'off' ? 'Faucon rappelé' : 'Faucon rentré à l’épaule');
         else if (kind === 'sift') this.say(state === 'used' ? 'Puits planté · Restez à côté' : this.hunt.save.charge >= tuning.mask.charge ? 'Masque rechargé' : 'Puits replié', state === 'used' ? 'plain' : 'good');
         else if (kind === 'snare') this.say('Chaînes serrées · Elles brûlent', 'good');
@@ -428,6 +432,14 @@ export class ExoHuntSession {
   whole(kits: number) {
     const {save} = this.hunt, full = this.rested;
     return save.health >= full.health && save.stamina >= full.stamina && save.charge >= full.charge && !this.body.effects.open && (!kits || save.kits >= tuning.hunter.kits);
+  }
+  get fitForDuty(){
+    const s=this.hunt.save;
+    return s.health>=tuning.hunter.health&&s.kits>=tuning.hunter.kits&&!this.body.effects.open;
+  }
+  sleepAboard(){
+    const {stamina,charge}=this.rested;
+    this.hunt={...this.hunt,save:{...this.hunt.save,stamina,charge}};
   }
   /** A watch by a fire. Honour never changes here. */
   rest(kits: number) {

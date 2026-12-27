@@ -113,13 +113,38 @@ export function Preferences({game,f}:View) {
     <div className={css.quality}>{modes.map(mode=>
       <button key={mode} aria-pressed={mode===f.quality} data-quality={mode} onClick={()=>game.setQuality(mode)}>{options[mode]}</button>)}
     </div>
-    <p>Le mode adaptatif ajuste la résolution selon la cadence. Le réglage est conservé dans ce navigateur.</p>
+    <p>Le mode adaptatif ajuste la résolution et le niveau de détail sur Terre selon la cadence. Le réglage est conservé dans ce navigateur.</p>
     <button aria-pressed={f.metrics} onClick={()=>game.metrics()}>Compteur de performances</button>
     {v&&<p data-spee-visibility={v.cover.mode}>
       Relief · {v.terrain.drawn} / {v.terrain.tiles} tuiles · {v.terrain.resident} anneaux en mémoire<br/>
+      {v.terrain.resident>0&&<span data-spee-prefetch={v.terrain.warm}>
+        Relief · RAM {mib(v.terrain.cpuBytes)} / {mib(v.terrain.cpuLimit)} Mio · VRAM {mib(v.terrain.gpuBytes)} / {mib(v.terrain.gpuLimit)} Mio<br/>
+        Anticipation · {v.terrain.warm} points préparés · {v.terrain.reused} réutilisés
+        {v.terrain.lead>0&&' · niveau plus fin dans '+v.terrain.lead.toLocaleString('fr-FR',{maximumFractionDigits:1})+' s'}<br/>
+      </span>}
+      {v.stars.stars>0&&<span data-spee-indirect={v.stars.active}>
+        Étoiles · {v.stars.active?'WebGPU indirect':'WebGL'} · {v.stars.draws} calculs · {v.stars.reused} réutilisations · {mib(v.stars.bytes)} Mio<br/>
+      </span>}
+      {(v.surface.draws>0||v.surface.overBudget>0||v.surface.failures>0)&&<span data-spee-surface-gpu={v.surface.active}>
+        Surfaces · {v.surface.active?'WebGPU indirect':'WebGL'} · {v.surface.draws} dessins · {v.surface.reused} images composées<br/>
+        Lots urbains {v.surface.buildings} · Arbres {v.surface.trees} · Segments animaux {v.surface.creatures}<br/>
+        Véhicules {v.surface.traffic} · Quais {v.surface.quays} · Prairie {v.surface.pasture}<br/>
+        Atlas · {v.surface.imports} imports · Dernier envoi {v.surface.importMs.toLocaleString('fr-FR',{maximumFractionDigits:2})} ms<br/>
+        Lots hors budget · {v.surface.overBudget} · Erreurs {v.surface.failures}<br/>
+        Surfaces · RAM {mib(v.surface.ram)} Mio · VRAM {mib(v.surface.bytes)} / {mib(v.surface.budget)} Mio<br/>
+      </span>}
       Quartiers · {v.city.drawn} / {v.city.resident} · {mib(v.city.bytes)} / {mib(v.city.budget)} Mio<br/>
       Végétation · {v.cover.mode} · {format(v.cover.visible)} / {format(v.cover.tested)} dans le champ<br/>
+      Détail · portée à {Math.round(100/v.view.detailScale)} % · {v.view.uploadBudget/1024} Kio de préparation<br/>
       Occlusion · {v.gpu.occluded} masqués · {v.gpu.pending} requêtes en attente<br/>
+      {v.gpu.depth.boxes>0&&<span data-spee-hiz={v.gpu.depth.boxes}>
+        Hi-Z · {v.gpu.depth.covered} candidats sur {v.gpu.depth.boxes} · {v.gpu.confirmed} confirmés · {mib(v.gpu.depth.bytes)} Mio
+        {v.gpu.depth.timing.measurements>0&&' · '+v.gpu.depth.timing.gpuMs.toLocaleString('fr-FR',{maximumFractionDigits:2})+' ms GPU'}<br/>
+      </span>}
+      Nuages · {v.weather.width} × {v.weather.height} · {v.weather.steps} pas · {v.weather.reused} réutilisations
+      {v.weather.timing.measurements>0&&' · '+v.weather.timing.gpuMs.toLocaleString('fr-FR',{maximumFractionDigits:2})+' ms GPU'}<br/>
+      Arbres · {format(v.woodland.drawn)} / {format(v.woodland.trees)} · {v.woodland.sectors} secteurs<br/>
+      {v.scans.resident>0&&<>Relevés PLY · {v.scans.drawn} / {v.scans.resident} · {mib(v.scans.bytes)} / 20 Mio · {format(v.scans.collisionFaces)} triangles actifs<br/></>}
       Faune · {v.fauna.drawn} / {v.fauna.resident} · {v.fauna.detailed} détaillés
     </p>}
     {b&&<p data-spee-cells={b.loaded}>Bâti · {b.loaded} / {b.cells} cellules détaillées · {b.queued} en attente · {b.evicted} libérées<br/>

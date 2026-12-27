@@ -1,0 +1,1762 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "tickets": [
+    {
+      "id": "PERSIST-001",
+      "work": "Inventorier clés IndexedDB/localStorage et propriétaires"
+    },
+    {
+      "id": "PERSIST-002",
+      "work": "Tracer transactions FieldKit, ExoGear, trophées et fret"
+    },
+    {
+      "id": "PERSIST-003",
+      "work": "Tester concurrence et interruption inter-registres"
+    },
+    {
+      "id": "PERSIST-004",
+      "work": "Spécifier manifest transfert campagne/SPEE"
+    },
+    {
+      "id": "PERSIST-005",
+      "work": "Implémenter transfert minimal sur branche dédiée"
+    },
+    {
+      "id": "PERSIST-006",
+      "work": "Séparer atlas durable et caches galaxyRoutes"
+    },
+    {
+      "id": "SPACE-001",
+      "work": "Identités et génération versionnée"
+    },
+    {
+      "id": "SPACE-002",
+      "work": "Navigation et transitions"
+    },
+    {
+      "id": "SPACE-003",
+      "work": "Orbites et étoiles accessibles"
+    },
+    {
+      "id": "SPACE-004",
+      "work": "Atlas et découvertes"
+    },
+    {
+      "id": "SPACE-005",
+      "work": "Astres officiels et originaux"
+    },
+    {
+      "id": "WORLD-001",
+      "work": "Réserves et biomes"
+    },
+    {
+      "id": "WORLD-002",
+      "work": "PCG cohérent"
+    },
+    {
+      "id": "WORLD-003",
+      "work": "Planètes officielles"
+    },
+    {
+      "id": "TERRAIN-001",
+      "work": "Streaming et origine flottante"
+    },
+    {
+      "id": "TERRAIN-002",
+      "work": "Budget streaming/culling"
+    },
+    {
+      "id": "TERRAIN-003",
+      "work": "Données géographiques"
+    },
+    {
+      "id": "TERRAIN-004",
+      "work": "Modifications durables"
+    },
+    {
+      "id": "CAVE-001",
+      "work": "Galeries existantes"
+    },
+    {
+      "id": "CAVE-002",
+      "work": "Branches et streaming souterrain"
+    },
+    {
+      "id": "CAVE-003",
+      "work": "Ruines, pyramides et ruches"
+    },
+    {
+      "id": "LIFE-001",
+      "work": "Identités espèces et individus"
+    },
+    {
+      "id": "LIFE-002",
+      "work": "Compagnons et montures"
+    },
+    {
+      "id": "LIFE-003",
+      "work": "Écologie et migrations"
+    },
+    {
+      "id": "LIFE-004",
+      "work": "Civilisations et campements"
+    },
+    {
+      "id": "LIFE-005",
+      "work": "Espèces officielles et originales"
+    },
+    {
+      "id": "BUILD-001",
+      "work": "Construction/démontage atomique"
+    },
+    {
+      "id": "BUILD-002",
+      "work": "Sockets et étages"
+    },
+    {
+      "id": "BUILD-003",
+      "work": "Droits et propriété"
+    },
+    {
+      "id": "BUILD-004",
+      "work": "Mobilier et forge"
+    },
+    {
+      "id": "QUEST-001",
+      "work": "Machine d'états et RunId"
+    },
+    {
+      "id": "QUEST-002",
+      "work": "Cibles individuelles"
+    },
+    {
+      "id": "QUEST-003",
+      "work": "Contrats et reçus"
+    },
+    {
+      "id": "QUEST-004",
+      "work": "Journal et objectifs"
+    },
+    {
+      "id": "QUEST-005",
+      "work": "Contrats chasse/secours/récupération"
+    },
+    {
+      "id": "DISCOVERY-001",
+      "work": "Atlas durable"
+    },
+    {
+      "id": "DISCOVERY-002",
+      "work": "Archéologie et inscriptions"
+    },
+    {
+      "id": "DISCOVERY-003",
+      "work": "Artefacts et épaves"
+    },
+    {
+      "id": "DISCOVERY-004",
+      "work": "Fossiles et collections"
+    },
+    {
+      "id": "EVENT-001",
+      "work": "Événements déterministes"
+    },
+    {
+      "id": "EVENT-002",
+      "work": "Rencontres galactiques"
+    },
+    {
+      "id": "EVENT-003",
+      "work": "Crises et secours"
+    },
+    {
+      "id": "EVENT-004",
+      "work": "Événements saisonniers"
+    },
+    {
+      "id": "STREAM-001",
+      "work": "Propriété et durée de vie textures"
+    },
+    {
+      "id": "STREAM-002",
+      "work": "Budget mémoire en octets"
+    },
+    {
+      "id": "STREAM-003",
+      "work": "Compression et mipmaps"
+    },
+    {
+      "id": "STREAM-004",
+      "work": "Priorités et annulation streaming"
+    },
+    {
+      "id": "CITY-001",
+      "work": "inventaire ville actuelle et références Prey 2"
+    },
+    {
+      "id": "CITY-002",
+      "work": "prototype quartier vertical avec trois niveaux connectés"
+    },
+    {
+      "id": "CITY-003",
+      "work": "navigation multi-étages et trafic"
+    },
+    {
+      "id": "CITY-004",
+      "work": "population et agenda persistants"
+    },
+    {
+      "id": "CITY-005",
+      "work": "registre primes et cible individuelle"
+    },
+    {
+      "id": "CITY-006",
+      "work": "enquête, filature, capture et remise"
+    },
+    {
+      "id": "CITY-007",
+      "work": "économie, services et logements"
+    },
+    {
+      "id": "CITY-008",
+      "work": "factions, juridictions et réputation"
+    },
+    {
+      "id": "CITY-009",
+      "work": "audio/éclairage/streaming urbains"
+    },
+    {
+      "id": "CITY-010",
+      "work": "catalogue architecture/espèces/tenues"
+    },
+    {
+      "id": "CITY-011",
+      "work": "prototype vertical complet : arrivée → contrat → enquête → poursuite → remise → retour"
+    },
+    {
+      "id": "CITY-012",
+      "work": "extension villes multi-planètes"
+    }
+  ],
+  "entries": [
+    {
+      "id": "PCG-CAND-001",
+      "family": "Galaxies",
+      "name": "Distribution stellaire",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Distribution stellaire, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-002",
+      "family": "Galaxies",
+      "name": "Bras galactiques",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Bras galactiques, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-003",
+      "family": "Galaxies",
+      "name": "Amas",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Amas, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-004",
+      "family": "Galaxies",
+      "name": "Routes",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Routes, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-005",
+      "family": "Galaxies",
+      "name": "Nébuleuses",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Nébuleuses, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-006",
+      "family": "Galaxies",
+      "name": "Systèmes binaires",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Systèmes binaires, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-007",
+      "family": "Galaxies",
+      "name": "Systèmes multiples",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Systèmes multiples, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-008",
+      "family": "Galaxies",
+      "name": "Zones frontières",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Zones frontières, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-009",
+      "family": "Galaxies",
+      "name": "Secteurs catalogués",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Secteurs catalogués, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-010",
+      "family": "Galaxies",
+      "name": "Ancrages officiels",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Ancrages officiels, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-011",
+      "family": "Planètes",
+      "name": "Rayon",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Rayon, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-012",
+      "family": "Planètes",
+      "name": "Gravité",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Gravité, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-013",
+      "family": "Planètes",
+      "name": "Orbites",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Orbites, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-014",
+      "family": "Planètes",
+      "name": "Lunes",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Lunes, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-015",
+      "family": "Planètes",
+      "name": "Atmosphère",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Atmosphère, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-016",
+      "family": "Planètes",
+      "name": "Océans",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Océans, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-017",
+      "family": "Planètes",
+      "name": "Rotation",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Rotation, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-018",
+      "family": "Planètes",
+      "name": "Saisons",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Saisons, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-019",
+      "family": "Planètes",
+      "name": "Anneaux",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Anneaux, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-020",
+      "family": "Planètes",
+      "name": "Habitabilité fictive",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Habitabilité fictive, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-021",
+      "family": "Terrains",
+      "name": "Continents",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Continents, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-022",
+      "family": "Terrains",
+      "name": "Relief",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Relief, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-023",
+      "family": "Terrains",
+      "name": "Érosion hydraulique candidate",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Érosion hydraulique candidate, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-024",
+      "family": "Terrains",
+      "name": "Érosion thermique",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Érosion thermique, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-025",
+      "family": "Terrains",
+      "name": "Bassins versants",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Bassins versants, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-026",
+      "family": "Terrains",
+      "name": "Masques biomes",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Masques biomes, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-027",
+      "family": "Terrains",
+      "name": "Transitions",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Transitions, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-028",
+      "family": "Terrains",
+      "name": "Roches",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Roches, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-029",
+      "family": "Terrains",
+      "name": "Raccords LOD",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Raccords LOD, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-030",
+      "family": "Terrains",
+      "name": "Deltas persistants",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Deltas persistants, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-031",
+      "family": "Sous-sol",
+      "name": "Graphe cavernes",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Graphe cavernes, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-032",
+      "family": "Sous-sol",
+      "name": "Entrées",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Entrées, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-033",
+      "family": "Sous-sol",
+      "name": "Boucles",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Boucles, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-034",
+      "family": "Sous-sol",
+      "name": "Puits",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Puits, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-035",
+      "family": "Sous-sol",
+      "name": "Salles",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Salles, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-036",
+      "family": "Sous-sol",
+      "name": "Rivières",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Rivières, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-037",
+      "family": "Sous-sol",
+      "name": "Cavités marines",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Cavités marines, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-038",
+      "family": "Sous-sol",
+      "name": "Minerais",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Minerais, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-039",
+      "family": "Sous-sol",
+      "name": "Ruines",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Ruines, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-040",
+      "family": "Sous-sol",
+      "name": "Validation accessibilité",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Validation accessibilité, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-041",
+      "family": "Villes",
+      "name": "Quartiers",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Quartiers, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-042",
+      "family": "Villes",
+      "name": "Parcelles",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Parcelles, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-043",
+      "family": "Villes",
+      "name": "Rues",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Rues, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-044",
+      "family": "Villes",
+      "name": "Étages",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Étages, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-045",
+      "family": "Villes",
+      "name": "Passerelles",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Passerelles, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-046",
+      "family": "Villes",
+      "name": "Intérieurs",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Intérieurs, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-047",
+      "family": "Villes",
+      "name": "Services",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Services, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-048",
+      "family": "Villes",
+      "name": "Transport",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Transport, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-049",
+      "family": "Villes",
+      "name": "Architecture culturelle",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Architecture culturelle, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-050",
+      "family": "Villes",
+      "name": "Navigation",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Navigation, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-051",
+      "family": "Écosystèmes",
+      "name": "Niches",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Niches, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-052",
+      "family": "Écosystèmes",
+      "name": "Flore",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Flore, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-053",
+      "family": "Écosystèmes",
+      "name": "Faune",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Faune, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-054",
+      "family": "Écosystèmes",
+      "name": "Réseau trophique",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Réseau trophique, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-055",
+      "family": "Écosystèmes",
+      "name": "Population initiale",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Population initiale, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-056",
+      "family": "Écosystèmes",
+      "name": "Migration",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Migration, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-057",
+      "family": "Écosystèmes",
+      "name": "Pollinisation",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Pollinisation, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-058",
+      "family": "Écosystèmes",
+      "name": "Saisonnalité",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Saisonnalité, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-059",
+      "family": "Écosystèmes",
+      "name": "Capacité habitat",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Capacité habitat, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-060",
+      "family": "Écosystèmes",
+      "name": "Équilibre borné",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Équilibre borné, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-061",
+      "family": "Civilisations",
+      "name": "Morphologie originale",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Morphologie originale, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-062",
+      "family": "Civilisations",
+      "name": "Culture",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Culture, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-063",
+      "family": "Civilisations",
+      "name": "Langue originale",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Langue originale, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-064",
+      "family": "Civilisations",
+      "name": "Architecture",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Architecture, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-065",
+      "family": "Civilisations",
+      "name": "Technologie fictive",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Technologie fictive, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-066",
+      "family": "Civilisations",
+      "name": "Factions",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Factions, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-067",
+      "family": "Civilisations",
+      "name": "Métiers",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Métiers, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-068",
+      "family": "Civilisations",
+      "name": "Commerce",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Commerce, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-069",
+      "family": "Civilisations",
+      "name": "Relations",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Relations, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-070",
+      "family": "Civilisations",
+      "name": "Personnages nommés",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Personnages nommés, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-071",
+      "family": "Vaisseaux et épaves",
+      "name": "Coque modulaire",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Coque modulaire, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-072",
+      "family": "Vaisseaux et épaves",
+      "name": "Compartiments",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Compartiments, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-073",
+      "family": "Vaisseaux et épaves",
+      "name": "Cockpit",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Cockpit, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-074",
+      "family": "Vaisseaux et épaves",
+      "name": "Sas",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Sas, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-075",
+      "family": "Vaisseaux et épaves",
+      "name": "Hangar",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Hangar, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-076",
+      "family": "Vaisseaux et épaves",
+      "name": "Cargo",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Cargo, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-077",
+      "family": "Vaisseaux et épaves",
+      "name": "Réseaux fictifs",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Réseaux fictifs, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-078",
+      "family": "Vaisseaux et épaves",
+      "name": "Épave",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Épave, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-079",
+      "family": "Vaisseaux et épaves",
+      "name": "Accessibilité",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Accessibilité, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-080",
+      "family": "Vaisseaux et épaves",
+      "name": "Identité de classe",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Identité de classe, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-081",
+      "family": "Missions",
+      "name": "Contrat",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Contrat, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-082",
+      "family": "Missions",
+      "name": "Exploration",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Exploration, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-083",
+      "family": "Missions",
+      "name": "Chasse",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Chasse, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-084",
+      "family": "Missions",
+      "name": "Secours",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Secours, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-085",
+      "family": "Missions",
+      "name": "Archéologie",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Archéologie, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-086",
+      "family": "Missions",
+      "name": "Événement climatique",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Événement climatique, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-087",
+      "family": "Missions",
+      "name": "Commerce",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Commerce, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-088",
+      "family": "Missions",
+      "name": "Diplomatie",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Diplomatie, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-089",
+      "family": "Missions",
+      "name": "Conditions résolution",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Conditions résolution, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-090",
+      "family": "Missions",
+      "name": "Récompense idempotente",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Récompense idempotente, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-091",
+      "family": "Outils auteur",
+      "name": "Seed inspecteur",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Seed inspecteur, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-092",
+      "family": "Outils auteur",
+      "name": "Éditeur biome",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Éditeur biome, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-093",
+      "family": "Outils auteur",
+      "name": "Éditeur terrain",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Éditeur terrain, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-094",
+      "family": "Outils auteur",
+      "name": "Éditeur ville",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Éditeur ville, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-095",
+      "family": "Outils auteur",
+      "name": "Éditeur caverne",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Éditeur caverne, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-096",
+      "family": "Outils auteur",
+      "name": "Éditeur vaisseau",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Éditeur vaisseau, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-097",
+      "family": "Outils auteur",
+      "name": "Placement manuel",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Placement manuel, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-098",
+      "family": "Outils auteur",
+      "name": "Verrou canon",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Verrou canon, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-099",
+      "family": "Outils auteur",
+      "name": "Migration version",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Migration version, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "PCG-CAND-100",
+      "family": "Outils auteur",
+      "name": "Validation graphe",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Validation graphe, les registres SPEE et Base; définir contraintes, seed versionnée, identités stables, overrides auteur, validation et fallback.",
+      "acceptance": [
+        "audit and provenance",
+        "deterministic generation",
+        "constraint validation",
+        "manual override preservation",
+        "V27 performance and regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    }
+  ],
+  "status": "NOT_RUN",
+  "generationOrder": [
+    "catalog anchors",
+    "systems",
+    "world profiles",
+    "terrain and hydrology",
+    "biomes and caves",
+    "sites and infrastructure",
+    "ecology and population",
+    "missions"
+  ],
+  "precedence": [
+    "validated canonical anchors",
+    "approved author overrides",
+    "procedural base",
+    "persistent gameplay deltas"
+  ],
+  "notes": "Precedence is conceptual; gameplay deltas may not overwrite protected anchors. No new content IDs."
+}

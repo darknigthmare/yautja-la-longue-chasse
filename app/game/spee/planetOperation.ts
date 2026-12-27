@@ -1,6 +1,6 @@
 import {advanceGeo,inverseGeo,type LatLon} from './planetGeodesy.ts';
 import {surfacePoint} from './planetSurface.ts';
-import {cityRoof} from './planetObstacles.ts';
+import {flightRoof} from './planetObstacles.ts';
 import type {PlanetFlight} from './planetFlight.ts';
 
 type Observation=LatLon & {altitude:number;jd:number};
@@ -29,7 +29,7 @@ export function entryHeat(s:PlanetFlight){
 export function surveyPost(ship:NonNullable<PlanetFlight['ship']>):LatLon|null {
   const exit=advanceGeo(ship,ship.heading+Math.PI,9);
   const start=surfacePoint(exit.lat,exit.lon);
-  if(start.wet||cityRoof(exit.lat,exit.lon,.42)!==null)return null;
+  if(start.wet||flightRoof(exit.lat,exit.lon,.42,2.4)!==null)return null;
   let best:LatLon|null=null,range=10,clear=false;
   for(const offset of [0,30,-30,60,-60,90,-90]){
     const heading=exit.heading+offset*Math.PI/180;
@@ -37,12 +37,12 @@ export function surveyPost(ship:NonNullable<PlanetFlight['ship']>):LatLon|null {
     for(let i=1;i<=80;i++){
       const d=i*.4,p=advanceGeo(exit,heading,d);
       const sample=surfacePoint(p.lat,p.lon);
-      if(sample.wet||Math.abs(height-sample.height)>.4*MAX_GRADE+1e-6||cityRoof(p.lat,p.lon,.42)!==null)break;
+      if(sample.wet||Math.abs(height-sample.height)>.4*MAX_GRADE+1e-6||flightRoof(p.lat,p.lon,.42,2.4)!==null)break;
       height=sample.height;
       if(d<=10)continue;
       // Prefer a dry winch column, retaining ordinary walking posts if no
       // full-width area can be reached from this ramp.
-      const open=sample.shore>=3&&cityRoof(p.lat,p.lon,9)===null;
+      const open=sample.shore>=3&&flightRoof(p.lat,p.lon,9)===null;
       if(open&&!clear||open===clear&&d>range){
         best={lat:p.lat,lon:p.lon};
         range=d;clear=open;

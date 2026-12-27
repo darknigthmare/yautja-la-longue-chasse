@@ -129,7 +129,9 @@ vec3 sky(vec3 ray,float b,float impact,float solar) {
   // Thin, dim airglow seen almost tangent to the night-side atmosphere.
   float layer=(impact-87500.)/15500.;
   result+=vec3(.016,.076,.059)*(1.-day)*exp(-layer*layer)*smoothstep(60000.,190000.,height);
-  result+=sunlight(ray,mass);
+  result+=sunlight(ray,mass)*(1.-localFront.y*.91);
+  float veil=localFront.y*(1.-smoothstep(3500.,6900.,height));
+  result=mix(result,haze,veil*.62)+vec3(.18,.22,.29)*localFront.z;
   if(thermal) result=vec3(.006,.022,.054)+vec3(.012,.065,.09)*thick+vec3(.83,.58,.21)*pow(sunward,2500.);
   return result;
 }

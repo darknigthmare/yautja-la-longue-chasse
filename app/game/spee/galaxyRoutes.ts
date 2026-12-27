@@ -1,3 +1,5 @@
+import {validExchange,type Exchange} from './portMarket';
+import {validFreight,type Freight} from './freight';
 import type {SpaceLog} from './space';
 import {RESERVE_SYSTEM,STAR_SYSTEMS,starSystem,type StarNode} from './starCatalog';
 import {starInfo,starScene} from './starflight';
@@ -9,6 +11,8 @@ export type StarCharts={
   observations:Record<string,number>;
   completed:string[];
   recent?:string[];
+  freight?:Freight;
+  exchange?:Exchange;
   /** Bodies named by the ship's scanner, without a close record. */
   sighted?:string[];
   departure?:{jd:number;local:boolean;reference:string};
@@ -33,7 +37,9 @@ function oldest(ids:string[],protectedId?:string){
 export function validCharts(value:unknown):value is StarCharts{
   if(!value||typeof value!=='object'||Array.isArray(value))return false;
   const c=value as StarCharts;
-  if(Object.keys(c).some(k=>!['observations','completed','contract','departure','recent','sighted'].includes(k))
+  if(Object.keys(c).some(k=>!['observations','completed','contract','departure','recent','sighted','freight','exchange'].includes(k))
+    ||c.exchange!==undefined&&!validExchange(c.exchange)
+    ||c.freight!==undefined&&!validFreight(c.freight)
     ||c.recent!==undefined&&(!Array.isArray(c.recent)||c.recent.length>RECENT_SYSTEM_LIMIT||
       !c.recent.every(isFrontier)||new Set(c.recent).size!==c.recent.length)
     ||c.sighted!==undefined&&(!Array.isArray(c.sighted)||c.sighted.length>objects.size+SIGHT_LIMIT||

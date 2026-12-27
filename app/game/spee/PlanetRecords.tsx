@@ -1,6 +1,7 @@
 'use client';
 
 import {useState,type ChangeEvent} from 'react';
+import {chooseStreets} from './earthSources';
 import {planetStreets,streetCredits} from './planetStreets';
 import {utc} from './SolarPanel';
 import type {Frame,Expedition} from './Expedition';
@@ -38,7 +39,7 @@ export function PlanetStreetPanel({locked}:{locked:boolean}){
   function select(files:'world'|FileList|null){
     if(locked)return;
     try{
-      planetStreets.select(files);
+      chooseStreets(files);
       setStatus(planetStreets.status());
       setError('');
     }catch(e){setError(e instanceof Error?e.message:'Sélection indisponible');}
@@ -54,8 +55,8 @@ export function PlanetStreetPanel({locked}:{locked:boolean}){
     <p>En vol libre, les extraits OSM intégrés et importés ont priorité. Choisis des tuiles vectorielles OpenMapTiles aux niveaux 14 à 17, au format z/x/y.pbf ou z-x-y.mvt. Le jeu retient le niveau le plus fin disponible au centre de la zone.</p>
     <div><label>Dossier <input data-testid="planet-street-folder" type="file" disabled={locked} multiple {...{webkitdirectory:''}} onChange={change}/></label>
     <label>Tuiles <input data-testid="planet-street-files" type="file" accept=".pbf,.mvt,.gz" multiple disabled={locked} onChange={change}/></label></div>
-    <p>En activant le service en ligne, ton navigateur demande à OpenFreeMap les tuiles de ta position ou de ta destination. Les coordonnées de ces tuiles et ton adresse IP sont alors visibles par ce service. Ce choix dure jusqu’à la sortie du vol.</p>
-    <div><button disabled={locked} aria-pressed={status.mode==='world'} onClick={()=>select('world')}>Activer OpenFreeMap</button>
+    <p>Par défaut, OpenFreeMap reçoit les numéros des tuiles proches du vaisseau ou de la destination et ton adresse IP. Cartes embarquées coupe ces requêtes. Le navigateur mémorise ce choix.</p>
+    <div><button disabled={locked} aria-pressed={status.mode==='world'} onClick={()=>select('world')}>OpenFreeMap automatique</button>
     <button disabled={locked||status.mode==='off'} onClick={()=>select(null)}>Cartes embarquées</button></div>
     <p role="status">{locked?'Reviens à bord pour changer de source.':status.unavailable?'Service inaccessible. Les extraits intégrés restent disponibles.':(status.loaded===1?'1 tuile active':status.loaded+' tuiles actives')+' · '+(status.errors===1?'1 erreur':status.errors+' erreurs')}</p>
     {error&&<p role="alert">{error}</p>}

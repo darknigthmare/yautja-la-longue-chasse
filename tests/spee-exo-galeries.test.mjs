@@ -7,6 +7,8 @@ const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './exoTerrain';
     export * from './exoSurface';
+    export {excavateGallery} from './exoGalleries';
+    export {ruinsNear} from './exoRuins';
     export * from './gallery';
     export * from './GalleryMesh';
     export {galleryCamera} from './ExoGalleryView';
@@ -18,9 +20,9 @@ const {outputFiles}=await build({
     export {Raycaster,Vector3,MeshLambertMaterial,ShaderMaterial} from 'three';
   `},bundle:true,format:'esm',platform:'node',write:false,
 });
-const {travel,makeTerrain,rangeTo,stepExo,exoLook,exoCommand,validExo,validBiosphere,
+const {travel,makeTerrain,rangeTo,excavateGallery,ruinsNear,stepExo,exoLook,exoCommand,validExo,validBiosphere,
   newVoyage,START_JD,newStarflight,starCommand,starTarget,stepStarflight,starLanding,
-  RAMP,DEPTH,GALLERY_LIMIT,MAX_SECTIONS,galleryWorld,galleryMove,galleryFront,gallerySample,
+  joinArches,bridgePoint,RAMP,DEPTH,GALLERY_LIMIT,MAX_SECTIONS,galleryWorld,galleryMove,galleryFront,gallerySample,
   extendGallery,buildGallery,releaseGallery,galleryOpenings,ExoGround,galleryCamera,
   Raycaster,Vector3,MeshLambertMaterial,ShaderMaterial}=
   await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
@@ -226,4 +228,329 @@ test('chart rebasing preserves the two GPU buffers, changes the frame and frees 
   view.update(travel(site,0,259,b.radius),b,terrain,0);
   assert.equal(disposed,2);
   assert.equal(tunnels.children.length,0);
+});
+
+test('free drilling follows the look direction, saves a fork, dislodges rock and returns through the original ramp',()=>{
+  let log=visit();
+  assert.equal(exoCommand(log,'carve'),false);
+  assert.ok(exoCommand(log,'bore'));
+  walk(log,7);
+  assert.ok(exoCommand(log,'carve'),log.interstellar.warning);
+  assert.equal(exoCommand(log,'bore'),false);
+  assert.ok(validExo(clone(log)));
+  walk(log,1);
+  assert.ok(passage(log).d>21);
+  assert.ok(exoCommand(log,'carve'),log.interstellar.warning);
+  const old=passage(log);
+  assert.ok(validExo(clone(log)));
+  assert.ok(exoCommand(log,'collapse'),log.interstellar.warning);
+  assert.ok(validExo(clone(log)));
+  walk(log,2);
+  assert.ok(passage(log).d<old.d+3);
+  assert.ok(exoCommand(log,'dig'),log.interstellar.warning);
+  log=clone(log);
+  assert.ok(validExo(log));
+  walk(log,.5);
+  const at=passage(log);
+  exoLook(log.exo,Math.PI/2,0);
+  assert.ok(exoCommand(log,'carve'),log.interstellar.warning);
+  walk(log,1.1);
+  const fork=passage(log);
+  assert.ok(fork.t>at.t+3);
+  assert.ok(validExo(clone(log)));
+  assert.ok(Math.abs(fork.d-at.d)<.02);
+  walk(log,-1.1);
+  exoLook(log.exo,-Math.PI/2,0);
+  walk(log,-13);
+  assert.equal(log.exo.underground,undefined);
+  assert.ok(exoCommand(log,'interact'),log.interstellar.warning);
+  assert.ok(validExo(log));
+  const corrupted=clone(log);
+  corrupted.exoGalleries[0].volume.strokes.push(0x7fffffff);
+  assert.equal(validExo(corrupted),false);
+});
+
+test('a gallery cannot start outside a ruin and undermine the stones or a city from the side',()=>{
+  const system='sys-c0de2a7b104f',body=system+'-b00';
+  const log=visit(system,body),e=log.exo,terrain=surface(log);
+  const [{site}]=ruinsNear({system,body},{lat:12,lon:34},9000,terrain);
+  const where=travel(site,0,35,terrain.radius);
+  Object.assign(e,{lat:where.lat,lon:where.lon,heading:rangeTo(where,site,terrain.radius).bearing,
+    floor:terrain.sample(where),ship:{...travel(site,0,60,terrain.radius),heading:0}});
+  assert.equal(exoCommand(log,'bore'),false);
+  assert.match(log.interstellar.warning,/Vestiges au-dessus/);
+  assert.equal(log.exoGalleries,undefined);
+  e.heading=0;
+  e.ship={...travel(where,Math.PI/2,36,terrain.radius),heading:0};
+  const city={...travel(where,0,310,terrain.radius),radius:300};
+  assert.equal(excavateGallery(log,{...terrain,cityAt:()=>({city,distance:307})},false),false);
+  assert.match(log.interstellar.warning,/cité/);
+  assert.equal(log.exoGalleries,undefined);
+  assert.ok(exoCommand(log,'bore'),log.interstellar.warning);
+});
+
+test('direct calls to the subterranean tool leave Earth untouched',()=>{
+  const log=visit(),terrain=surface(log);
+  log.exo.body='earth';
+  const before=clone(log.exo);
+  for(const action of [undefined,'carve','collapse']){
+    assert.equal(excavateGallery(log,terrain,false,action),false);
+    assert.deepEqual(log.exo,before);
+    assert.equal(log.exoGalleries,undefined);
+  }
+});
+
+test('both sloped forks support an underground reload and a walk back to the ship',()=>{
+  for(const sign of [-1,1]){
+    let log=visit();
+    assert.ok(exoCommand(log,'bore'));walk(log,7);
+    assert.ok(exoCommand(log,'carve'));walk(log,.7);
+    const start=passage(log);
+    exoLook(log.exo,Math.PI/2,sign*.8);
+    assert.ok(exoCommand(log,'carve'));
+    walk(log,1.2);
+    log=clone(log);
+    assert.ok(validExo(log));
+    const at=passage(log);
+    assert.ok(at.t>4&&sign*(at.floor-start.floor)>=.49);
+    walk(log,-1.2);
+    exoLook(log.exo,-Math.PI/2,0);
+    walk(log,-10);
+    assert.equal(log.exo.underground,undefined);
+    assert.ok(exoCommand(log,'interact'));
+    assert.ok(validExo(clone(log)));
+  }
+});
+
+test('percement vers le haut, sauvegarde sous le raccord et traversée des deux rampes',()=>{
+  let log=visit();
+  assert.ok(exoCommand(log,'bore'));
+  walk(log,8);
+  log.exo.pitch=1;
+  assert.ok(exoCommand(log,'bore'),log.interstellar.warning);
+  assert.deepEqual(log.exoGalleries.map(g=>g.link),[1,0]);
+  assert.ok(validExo(clone(log)));
+  log.exo.pitch=0;
+  walk(log,1.8);
+  assert.ok(passage(log)?.local.junction);
+  assert.ok(log.exo.underground);
+  assert.equal(surface(log).passage(log.exo,false),null);
+  log=clone(log);
+  assert.ok(validExo(log));
+  assert.equal(exoCommand(log,'carve'),false);
+  for(const change of [g=>delete g.link,g=>g.link=1,g=>g.heading+=.75,g=>g.body='earth']){
+    const bad=clone(log);
+    change(bad.exoGalleries[1]);
+    assert.equal(validExo(bad),false);
+  }
+  walk(log,7.2);
+  const end=log.exoGalleries[1],r=surface(log).radius;
+  assert.ok(!log.exo.underground);
+  assert.ok(rangeTo(log.exo,end,r).distance<8);
+  walk(log,-14);
+  assert.ok(!log.exo.underground);
+  assert.ok(rangeTo(log.exo,log.exoGalleries[0],r).distance<9);
+  assert.ok(validExo(clone(log)));
+});
+
+test('deux fronts décalés partagent le même passage sans mur, trou ni double rendu',t=>{
+  const a={...gallery(),link:1},b={...gallery(),x:3,z:-48,heading:Math.PI+.09,link:0};
+  a.junction=joinArches(a,b,true);
+  b.junction=joinArches(b,a,false);
+  assert.ok(a.junction&&b.junction);
+  const groups=[a,b].map(g=>buildGallery(g,()=>0));
+  let bytes=0;
+  for(const root of groups){
+    assert.equal(root.children.length,2);
+    for(const mesh of root.children)for(const attr of Object.values(mesh.geometry.attributes)){
+      assert.ok(attr.array.every(Number.isFinite));
+      bytes+=attr.array.byteLength;
+    }
+  }
+  t.diagnostic('Deux galeries reliées, quatre maillages, '+bytes+' octets de sommets, normales et couleurs');
+  const ray=new Raycaster(new Vector3(0,-DEPTH+1.6,-17),new Vector3(0,0,-1),0,8);
+  assert.equal(ray.intersectObjects(groups,true).length,0);
+  for(let i=1;i<32;i++)for(const t of [-1.7,0,1.7]){
+    const p=bridgePoint(a,i/32,t),q=galleryWorld(a,p.d,p.t);
+    const left=gallerySample(a,q.x,q.z,true),right=gallerySample(b,q.x,q.z,true);
+    assert.ok(left.underground&&right.underground);
+    assert.ok(Math.abs(left.t+right.t)<.001);
+    assert.equal(gallerySample(a,q.x,q.z,false).underground,false);
+  }
+  for(const root of groups)releaseGallery(root);
+  for(const change of [{heading:.2},{x:11},{z:-69},{blocked:true}]){
+    assert.equal(joinArches(a,{...b,...change},true),undefined);
+  }
+});
+
+test('Nivalis · embranchement praticable, signalisation et éboulement du raccord après reprise',()=>{
+  let log=visit();
+  assert.ok(exoCommand(log,'bore'));
+  walk(log,8);
+  log.exo.pitch=1;
+  assert.ok(exoCommand(log,'bore'));
+  log.exo.pitch=0;
+  const initial=clone(log),site=log.exoGalleries[0];
+  const r=surface(log).radius;
+  const place=(d,yaw=0)=>{
+    const p=travel(site,site.heading,d,r);
+    const bearing=site.heading+p.turn+yaw;
+    Object.assign(log.exo,{lat:p.lat,lon:p.lon,heading:Math.atan2(Math.sin(bearing),Math.cos(bearing)),
+      floor:surface(log).sample(p)-DEPTH,underground:true});
+  };
+  place(15.5,Math.PI/2);
+  assert.ok(exoCommand(log,'bore'),log.interstellar.warning);
+  assert.deepEqual(log.exoGalleries[0].wings,[1]);
+  assert.ok(validExo(clone(log)));
+  const g=passage(log).local,root=buildGallery(g,()=>0);
+  assert.equal(root.children.length,2);
+  const side=new Raycaster(new Vector3(0,-DEPTH+1.6,-15.5),new Vector3(1,0,0),0,8);
+  const axis=galleryWorld(g,15.5,0);
+  side.ray.origin.set(axis.x,-DEPTH+1.6,axis.z);
+  side.ray.direction.set(Math.cos(g.heading),0,Math.sin(g.heading));
+  assert.equal(side.intersectObject(root,true).length,0);
+  releaseGallery(root);
+  walk(log,2);
+  assert.ok(passage(log)?.underground&&passage(log).t>6);
+  assert.ok(validExo(clone(log)));
+  log=clone(log);
+  walk(log,2);
+  assert.ok(passage(log)?.open&&surface(log).openAt(log.exo));
+  walk(log,3.8);
+  assert.ok(!log.exo.underground&&!passage(log));
+  walk(log,-7.8);
+  assert.ok(log.exo.underground);
+  assert.ok(validExo(clone(log)));
+  place(17);
+  assert.ok(exoCommand(log,'collapse'));
+  assert.ok(validExo(clone(log)));
+  assert.deepEqual(log.exoGalleries.map(q=>q.slide),[1,3]);
+  const collapsed=clone(log);
+  walk(log,3);
+  assert.ok(passage(log).d<20.1&&passage(log).d>19);
+  assert.ok(validExo(clone(log)));
+  assert.equal(exoCommand(log,'collapse'),false);
+  log=clone(collapsed);
+  place(25,Math.PI);
+  assert.ok(exoCommand(log,'dig'));
+  assert.ok(!log.exoGalleries.some(q=>q.slide));
+  assert.deepEqual(log.exoGalleries[0].wings,[1]);
+  walk(log,2.4);
+  assert.ok(passage(log).d<17);
+  for(const change of [q=>q.slide=0,q=>delete q.slide,q=>q.wings=[1,1],q=>q.wings=[0],q=>q.wings=[2]]){
+    const bad=clone(collapsed);
+    change(bad.exoGalleries[0]);
+    assert.equal(validExo(bad),false);
+  }
+  log=initial;
+  place(23.5);
+  assert.ok(exoCommand(log,'collapse'));
+  assert.equal(log.exoGalleries[0].slide,3);
+  assert.ok(validExo(log));
+});
+
+test('plafond de seize accès avec raccord polaire obstrué, quatre maillages et seize découpes',t=>{
+  const log=visit(),b=starLanding(log.interstellar),r=b.radius;
+  const wings=Array.from({length:6},(_,i)=>[i+1,-1-i]).flat();
+  const a={system:log.interstellar.systemId,body:b.id,lat:89.9998,lon:179.99998,heading:0,sections:6,blocked:false,link:1,wings,slide:2};
+  const end=travel(a,a.heading,117,r),heading=end.turn+Math.PI;
+  const z={...a,lat:end.lat,lon:end.lon,heading:Math.atan2(Math.sin(heading),Math.cos(heading)),link:0,wings:[1,-1]};
+  log.exoGalleries=[a,z];
+  assert.ok(validExo(clone(log)));
+  const gs=surface(log).passages.map(q=>q.local);
+  const mat=new MeshLambertMaterial();
+  const shader={vertexShader:'void main(){ }',fragmentShader:'void main() { }',uniforms:{}};
+  const apertures=galleryOpenings(mat);
+  apertures(gs);
+  mat.onBeforeCompile(shader);
+  assert.equal(shader.uniforms.galleryCount.value,16);
+  assert.throws(()=>apertures([...gs,gallery()]),RangeError);
+  const roots=gs.map(g=>buildGallery(g,()=>0));
+  let bytes=0;
+  for(const root of roots){
+    assert.equal(root.children.length,2);
+    for(const mesh of root.children)for(const attr of Object.values(mesh.geometry.attributes)){
+      assert.ok(attr.array.every(Number.isFinite));
+      bytes+=attr.array.byteLength;
+    }
+  }
+  t.diagnostic('Seize accès sur deux galeries de six sections avec éboulement, quatre maillages, '+bytes+' octets d’attributs');
+  assert.ok(bytes<8*1024*1024);
+  for(const root of roots)releaseGallery(root);
+  mat.dispose();
+  z.wings.push(2);
+  assert.equal(validExo(clone(log)),false);
+});
+
+test('Nivalis · double liaison, passage en tangentes obliques et détour après un éboulement',()=>{
+  let log=visit();
+  assert.ok(exoCommand(log,'bore'));walk(log,8);log.exo.pitch=1;
+  assert.ok(exoCommand(log,'bore'));log.exo.pitch=0;
+  const r=surface(log).radius,axis=log.exoGalleries[0];
+  const turn=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  const neighbour=travel(axis,axis.heading+Math.PI/2,24,r);
+  const mid={...axis,lat:neighbour.lat,lon:neighbour.lon,heading:turn(axis.heading+neighbour.turn+.055),link:3};
+  const end=travel(mid,mid.heading,47,r);
+  log.exoGalleries.push(mid,{...mid,lat:end.lat,lon:end.lon,heading:turn(mid.heading+end.turn+Math.PI),link:2});
+  assert.ok(validExo(clone(log)));
+  const place=(d,yaw)=>{
+    const p=travel(axis,axis.heading,d,r);
+    Object.assign(log.exo,{lat:p.lat,lon:p.lon,heading:turn(axis.heading+p.turn+yaw),floor:surface(log).sample(p)-DEPTH,underground:true});
+  };
+  for(const d of [15.5,31.5]){
+    place(d,Math.PI/2);
+    assert.ok(exoCommand(log,'carve'),log.interstellar.warning);
+    const old=clone(log.exoGalleries);
+    assert.ok(!exoCommand(log,'carve'));
+    assert.deepEqual(old,clone(log.exoGalleries));
+    assert.ok(validExo(clone(log)));
+  }
+  assert.equal(passage(log).local.junction.loops,1);
+  const list=log.exoGalleries;
+  for(const change of [q=>delete q.ties,q=>q.ties[0][1]=1,q=>q.ties[0][2]*=-1,q=>q.ties[0].push(0)]){
+    const bad=clone(log);
+    change(bad.exoGalleries[0]);assert.ok(!validExo(bad));
+  }
+  place(17,0);
+  // One marked resident above the arch must survive the edit in place.
+  const animals=log.biosphere.regions.flatMap(q=>q.animals).sort((a,b)=>rangeTo(log.exo,a,r).distance-rangeTo(log.exo,b,r).distance);
+  const witness=animals[0],above={lat:log.exo.lat,lon:log.exo.lon};
+  Object.assign(witness,above);
+  assert.ok(validBiosphere(clone(log.biosphere)));
+  assert.ok(exoCommand(log,'collapse'));
+  assert.ok(validBiosphere(clone(log.biosphere)));
+  assert.ok(log.biosphere.regions.some(q=>q.evacuations>0));
+  assert.equal(witness.activity,'flee');
+  assert.equal(rangeTo(above,witness,r).distance,0);
+  assert.ok(rangeTo(above,witness.home,r).distance>84);
+  assert.ok(validExo(clone(log)));
+  assert.equal(passage(log).local.junction.loops,0);
+  const ground=surface(log);
+  function traverse(i,j){
+    const from=list[i],to=list[j];
+    const p=travel(from,from.heading,15.5,r),q=travel(to,to.heading,15.5,r);
+    const {distance,bearing}=rangeTo(p,q,r);
+    let at=p;
+    for(let k=1;k<=180;k++){
+      const target=travel(p,bearing,distance*k/180,r),step=ground.step(at,target,true);
+      assert.ok(step.allowed&&step.underground,'couloir '+k);
+      assert.ok(Math.abs(step.height-ground.sample(target)+DEPTH)<.001);
+      assert.ok(!ground.openAt(target));
+      if(k===90){
+        Object.assign(log.exo,{lat:target.lat,lon:target.lon,floor:step.height});
+        log=clone(log);assert.ok(validExo(log));
+        assert.ok(!ground.step(target,travel(target,bearing+Math.PI/2,2.3,r),true).allowed);
+      }
+      at=target;
+    }
+  }
+  traverse(0,2);traverse(2,3);traverse(3,1);
+  place(25,Math.PI);
+  assert.ok(exoCommand(log,'dig'));
+  assert.ok(validExo(clone(log)));assert.equal(passage(log).local.junction.loops,1);
+  const origin=surface(log).passages[0].local,root=buildGallery(origin,()=>0);
+  const start=galleryWorld(origin,15.5,0);
+  const ray=new Raycaster(new Vector3(start.x,-DEPTH+1.6,start.z),new Vector3(Math.cos(origin.heading),0,Math.sin(origin.heading)),0,15);
+  assert.equal(ray.intersectObject(root,true).length,0);
+  releaseGallery(root);
 });

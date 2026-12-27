@@ -1,0 +1,1737 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "tickets": [
+    {
+      "id": "PERSIST-001",
+      "work": "Inventorier clés IndexedDB/localStorage et propriétaires"
+    },
+    {
+      "id": "PERSIST-002",
+      "work": "Tracer transactions FieldKit, ExoGear, trophées et fret"
+    },
+    {
+      "id": "PERSIST-003",
+      "work": "Tester concurrence et interruption inter-registres"
+    },
+    {
+      "id": "PERSIST-004",
+      "work": "Spécifier manifest transfert campagne/SPEE"
+    },
+    {
+      "id": "PERSIST-005",
+      "work": "Implémenter transfert minimal sur branche dédiée"
+    },
+    {
+      "id": "PERSIST-006",
+      "work": "Séparer atlas durable et caches galaxyRoutes"
+    },
+    {
+      "id": "SPACE-001",
+      "work": "Identités et génération versionnée"
+    },
+    {
+      "id": "SPACE-002",
+      "work": "Navigation et transitions"
+    },
+    {
+      "id": "SPACE-003",
+      "work": "Orbites et étoiles accessibles"
+    },
+    {
+      "id": "SPACE-004",
+      "work": "Atlas et découvertes"
+    },
+    {
+      "id": "SPACE-005",
+      "work": "Astres officiels et originaux"
+    },
+    {
+      "id": "WORLD-001",
+      "work": "Réserves et biomes"
+    },
+    {
+      "id": "WORLD-002",
+      "work": "PCG cohérent"
+    },
+    {
+      "id": "WORLD-003",
+      "work": "Planètes officielles"
+    },
+    {
+      "id": "TERRAIN-001",
+      "work": "Streaming et origine flottante"
+    },
+    {
+      "id": "TERRAIN-002",
+      "work": "Budget streaming/culling"
+    },
+    {
+      "id": "TERRAIN-003",
+      "work": "Données géographiques"
+    },
+    {
+      "id": "TERRAIN-004",
+      "work": "Modifications durables"
+    },
+    {
+      "id": "CAVE-001",
+      "work": "Galeries existantes"
+    },
+    {
+      "id": "CAVE-002",
+      "work": "Branches et streaming souterrain"
+    },
+    {
+      "id": "CAVE-003",
+      "work": "Ruines, pyramides et ruches"
+    },
+    {
+      "id": "RENDER-001",
+      "work": "Culling conservatif"
+    },
+    {
+      "id": "RENDER-002",
+      "work": "LOD/HLOD et géométrie haute densité"
+    },
+    {
+      "id": "RENDER-003",
+      "work": "Stabilité temporelle"
+    },
+    {
+      "id": "RENDER-004",
+      "work": "Résolution dynamique"
+    },
+    {
+      "id": "MATERIAL-001",
+      "work": "Matières existantes"
+    },
+    {
+      "id": "MATERIAL-002",
+      "work": "PBR peau/armures"
+    },
+    {
+      "id": "MATERIAL-003",
+      "work": "Armes, proies et coques"
+    },
+    {
+      "id": "MATERIAL-004",
+      "work": "Textures UHD officielles"
+    },
+    {
+      "id": "STREAM-001",
+      "work": "Propriété et durée de vie textures"
+    },
+    {
+      "id": "STREAM-002",
+      "work": "Budget mémoire en octets"
+    },
+    {
+      "id": "STREAM-003",
+      "work": "Compression et mipmaps"
+    },
+    {
+      "id": "STREAM-004",
+      "work": "Priorités et annulation streaming"
+    },
+    {
+      "id": "AUDIO-001",
+      "work": "Cycle de vie audio"
+    },
+    {
+      "id": "AUDIO-002",
+      "work": "HRTF et occlusion"
+    },
+    {
+      "id": "AUDIO-003",
+      "work": "Réverbération et propagation"
+    },
+    {
+      "id": "AUDIO-004",
+      "work": "Voix et streaming"
+    },
+    {
+      "id": "AUDIO-005",
+      "work": "Musique adaptative"
+    },
+    {
+      "id": "PERF-001",
+      "work": "Protocole GPU réel"
+    },
+    {
+      "id": "PERF-002",
+      "work": "Mémoire et streaming"
+    },
+    {
+      "id": "PERF-003",
+      "work": "Charge simulation"
+    },
+    {
+      "id": "PERF-004",
+      "work": "Mobile et longues sessions"
+    },
+    {
+      "id": "CITY-001",
+      "work": "inventaire ville actuelle et références Prey 2"
+    },
+    {
+      "id": "CITY-002",
+      "work": "prototype quartier vertical avec trois niveaux connectés"
+    },
+    {
+      "id": "CITY-003",
+      "work": "navigation multi-étages et trafic"
+    },
+    {
+      "id": "CITY-004",
+      "work": "population et agenda persistants"
+    },
+    {
+      "id": "CITY-005",
+      "work": "registre primes et cible individuelle"
+    },
+    {
+      "id": "CITY-006",
+      "work": "enquête, filature, capture et remise"
+    },
+    {
+      "id": "CITY-007",
+      "work": "économie, services et logements"
+    },
+    {
+      "id": "CITY-008",
+      "work": "factions, juridictions et réputation"
+    },
+    {
+      "id": "CITY-009",
+      "work": "audio/éclairage/streaming urbains"
+    },
+    {
+      "id": "CITY-010",
+      "work": "catalogue architecture/espèces/tenues"
+    },
+    {
+      "id": "CITY-011",
+      "work": "prototype vertical complet : arrivée → contrat → enquête → poursuite → remise → retour"
+    },
+    {
+      "id": "CITY-012",
+      "work": "extension villes multi-planètes"
+    }
+  ],
+  "entries": [
+    {
+      "id": "STREAM-CAND-001",
+      "family": "Transitions",
+      "name": "Galaxie vers système",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Galaxie vers système dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-002",
+      "family": "Transitions",
+      "name": "Système vers orbite",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Système vers orbite dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-003",
+      "family": "Transitions",
+      "name": "Orbite vers atmosphère",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Orbite vers atmosphère dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-004",
+      "family": "Transitions",
+      "name": "Atmosphère vers surface",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Atmosphère vers surface dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-005",
+      "family": "Transitions",
+      "name": "Surface vers caverne",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Surface vers caverne dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-006",
+      "family": "Transitions",
+      "name": "Surface vers océan",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Surface vers océan dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-007",
+      "family": "Transitions",
+      "name": "Entrée bâtiment",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Entrée bâtiment dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-008",
+      "family": "Transitions",
+      "name": "Entrée vaisseau",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Entrée vaisseau dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-009",
+      "family": "Transitions",
+      "name": "Sortie EVA",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Sortie EVA dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-010",
+      "family": "Transitions",
+      "name": "Retour 2D 3D",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Retour 2D 3D dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-011",
+      "family": "Partition",
+      "name": "Cube sphere",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Cube sphere dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-012",
+      "family": "Partition",
+      "name": "Quadtree",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Quadtree dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-013",
+      "family": "Partition",
+      "name": "Octree local",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Octree local dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-014",
+      "family": "Partition",
+      "name": "Cellules urbaines",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Cellules urbaines dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-015",
+      "family": "Partition",
+      "name": "Étages",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Étages dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-016",
+      "family": "Partition",
+      "name": "Portails",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Portails dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-017",
+      "family": "Partition",
+      "name": "Cellules océaniques",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Cellules océaniques dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-018",
+      "family": "Partition",
+      "name": "Graphe cavernicole",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Graphe cavernicole dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-019",
+      "family": "Partition",
+      "name": "Frontières",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Frontières dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-020",
+      "family": "Partition",
+      "name": "Identités stables",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Identités stables dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-021",
+      "family": "Coordonnées",
+      "name": "Repère galactique",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Repère galactique dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-022",
+      "family": "Coordonnées",
+      "name": "Repère système",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Repère système dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-023",
+      "family": "Coordonnées",
+      "name": "Repère planétaire",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Repère planétaire dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-024",
+      "family": "Coordonnées",
+      "name": "Repère local",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Repère local dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-025",
+      "family": "Coordonnées",
+      "name": "Floating origin",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Floating origin dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-026",
+      "family": "Coordonnées",
+      "name": "Rebase physique",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Rebase physique dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-027",
+      "family": "Coordonnées",
+      "name": "Rebase audio",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Rebase audio dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-028",
+      "family": "Coordonnées",
+      "name": "Rebase particules",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Rebase particules dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-029",
+      "family": "Coordonnées",
+      "name": "Rebase navigation",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Rebase navigation dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-030",
+      "family": "Coordonnées",
+      "name": "Précision sauvegarde",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Précision sauvegarde dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-031",
+      "family": "Prédiction",
+      "name": "Direction caméra",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Direction caméra dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-032",
+      "family": "Prédiction",
+      "name": "Vitesse joueur",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Vitesse joueur dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-033",
+      "family": "Prédiction",
+      "name": "Trajectoire vaisseau",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Trajectoire vaisseau dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-034",
+      "family": "Prédiction",
+      "name": "Route véhicule",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Route véhicule dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-035",
+      "family": "Prédiction",
+      "name": "Préchargement portail",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Préchargement portail dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-036",
+      "family": "Prédiction",
+      "name": "Priorité collision",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Priorité collision dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-037",
+      "family": "Prédiction",
+      "name": "Annulation requête",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Annulation requête dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-038",
+      "family": "Prédiction",
+      "name": "Hystérésis",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Hystérésis dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-039",
+      "family": "Prédiction",
+      "name": "File prioritaire",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer File prioritaire dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-040",
+      "family": "Prédiction",
+      "name": "Backpressure",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Backpressure dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-041",
+      "family": "Visibilité",
+      "name": "Frustum culling",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Frustum culling dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-042",
+      "family": "Visibilité",
+      "name": "Occlusion conservatrice",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Occlusion conservatrice dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-043",
+      "family": "Visibilité",
+      "name": "Portal culling",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Portal culling dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-044",
+      "family": "Visibilité",
+      "name": "Horizon culling",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Horizon culling dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-045",
+      "family": "Visibilité",
+      "name": "Distance culling",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Distance culling dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-046",
+      "family": "Visibilité",
+      "name": "LOD géométrique",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer LOD géométrique dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-047",
+      "family": "Visibilité",
+      "name": "HLOD",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer HLOD dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-048",
+      "family": "Visibilité",
+      "name": "Impostors",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Impostors dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-049",
+      "family": "Visibilité",
+      "name": "GPU instancing",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer GPU instancing dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-050",
+      "family": "Visibilité",
+      "name": "Batching",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Batching dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-051",
+      "family": "Ressources",
+      "name": "Textures mipmaps",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Textures mipmaps dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-052",
+      "family": "Ressources",
+      "name": "KTX2 candidat",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer KTX2 candidat dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-053",
+      "family": "Ressources",
+      "name": "Mesh streaming",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Mesh streaming dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-054",
+      "family": "Ressources",
+      "name": "Animation streaming",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Animation streaming dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-055",
+      "family": "Ressources",
+      "name": "Audio streaming",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Audio streaming dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-056",
+      "family": "Ressources",
+      "name": "Shader cache",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Shader cache dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-057",
+      "family": "Ressources",
+      "name": "Décompression worker",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Décompression worker dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-058",
+      "family": "Ressources",
+      "name": "Upload GPU borné",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Upload GPU borné dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-059",
+      "family": "Ressources",
+      "name": "Cache contenu hashé",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Cache contenu hashé dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-060",
+      "family": "Ressources",
+      "name": "Éviction ressources",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Éviction ressources dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-061",
+      "family": "Mémoire",
+      "name": "Budget RAM",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Budget RAM dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-062",
+      "family": "Mémoire",
+      "name": "Budget GPU estimé",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Budget GPU estimé dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-063",
+      "family": "Mémoire",
+      "name": "Compteurs résidents",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Compteurs résidents dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-064",
+      "family": "Mémoire",
+      "name": "Références actives",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Références actives dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-065",
+      "family": "Mémoire",
+      "name": "LRU pondéré",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer LRU pondéré dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-066",
+      "family": "Mémoire",
+      "name": "Pooling",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Pooling dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-067",
+      "family": "Mémoire",
+      "name": "Libération GPU",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Libération GPU dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-068",
+      "family": "Mémoire",
+      "name": "Gestion pression mémoire",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Gestion pression mémoire dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-069",
+      "family": "Mémoire",
+      "name": "Perte contexte",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Perte contexte dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-070",
+      "family": "Mémoire",
+      "name": "Reprise réseau",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Reprise réseau dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-071",
+      "family": "Simulation distante",
+      "name": "Population agrégée",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Population agrégée dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-072",
+      "family": "Simulation distante",
+      "name": "Économie distante",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Économie distante dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-073",
+      "family": "Simulation distante",
+      "name": "Météo distante",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Météo distante dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-074",
+      "family": "Simulation distante",
+      "name": "Orbites",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Orbites dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-075",
+      "family": "Simulation distante",
+      "name": "Migrations",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Migrations dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-076",
+      "family": "Simulation distante",
+      "name": "Missions persistantes",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Missions persistantes dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-077",
+      "family": "Simulation distante",
+      "name": "Promotion agent",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Promotion agent dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-078",
+      "family": "Simulation distante",
+      "name": "Démotion agent",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Démotion agent dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-079",
+      "family": "Simulation distante",
+      "name": "Horloge bornée",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Horloge bornée dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-080",
+      "family": "Simulation distante",
+      "name": "Transactions idempotentes",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Transactions idempotentes dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-081",
+      "family": "Intérieurs",
+      "name": "Quartier vertical",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Quartier vertical dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-082",
+      "family": "Intérieurs",
+      "name": "Ascenseur",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Ascenseur dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-083",
+      "family": "Intérieurs",
+      "name": "Sas",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Sas dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-084",
+      "family": "Intérieurs",
+      "name": "Hangar",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Hangar dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-085",
+      "family": "Intérieurs",
+      "name": "Pyramide",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Pyramide dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-086",
+      "family": "Intérieurs",
+      "name": "Ruche",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Ruche dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-087",
+      "family": "Intérieurs",
+      "name": "Marché",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Marché dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-088",
+      "family": "Intérieurs",
+      "name": "Colonie",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Colonie dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-089",
+      "family": "Intérieurs",
+      "name": "Base joueur",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Base joueur dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-090",
+      "family": "Intérieurs",
+      "name": "Vaisseau mobile",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Vaisseau mobile dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-091",
+      "family": "Validation",
+      "name": "Approche rapide",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Approche rapide dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-092",
+      "family": "Validation",
+      "name": "Téléportation autorisée",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Téléportation autorisée dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-093",
+      "family": "Validation",
+      "name": "Frontière LOD",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Frontière LOD dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-094",
+      "family": "Validation",
+      "name": "Collision prête",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Collision prête dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-095",
+      "family": "Validation",
+      "name": "Cache froid",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Cache froid dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-096",
+      "family": "Validation",
+      "name": "Cache chaud",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Cache chaud dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-097",
+      "family": "Validation",
+      "name": "Réseau dégradé",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Réseau dégradé dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-098",
+      "family": "Validation",
+      "name": "Mémoire saturée",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Mémoire saturée dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-099",
+      "family": "Validation",
+      "name": "Sauvegarde reprise",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Sauvegarde reprise dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "STREAM-CAND-100",
+      "family": "Validation",
+      "name": "Régression modes historiques",
+      "status": "AUDIT_REQUIRED",
+      "prompt": "Auditer Régression modes historiques dans le moteur existant; résoudre chemins V26 et propriétaire. Définir contrat, budget, fallback, instrumentation et tests V27; préserver modes historiques.",
+      "acceptance": [
+        "source SHA and existing implementation audit",
+        "bounded queue and memory",
+        "collision readiness where applicable",
+        "cancellation and recovery",
+        "V27 evidence"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    }
+  ],
+  "status": "NOT_RUN",
+  "cellStates": [
+    "UNLOADED",
+    "QUEUED",
+    "FETCHING",
+    "DECODING",
+    "CPU_READY",
+    "GPU_READY",
+    "ACTIVE",
+    "EVICTING",
+    "FAILED"
+  ],
+  "notes": "Collision readiness independent of visual readiness; activation requires relevant gates."
+}

@@ -1,5 +1,8 @@
 "use client";
 import {useEffect, useRef, useState} from 'react';
+import {ClanWatchHud} from './ClanWatchHud';
+import {HullWalkHud} from './HullWalkHud';
+import {wingGravity} from './shipLife';
 import {LevelSurvey,Itinerary,Compass,Forecast,Icon,Logbook,PhotoControls,Preferences,Sensor} from './InstrumentPanel';
 import {ExpeditionAtlas,FieldSignal} from './ExpeditionAtlas';
 import {EarthEntry,PlanetHud} from './PlanetHud';
@@ -176,6 +179,7 @@ function Hud({f,game}:View) {
   if(f.pit)return f.pit.result?<ArenaResultPanel result={f.pit.result} call={c=>game.arenaCall(c)}/>:<ArenaCouncil call={c=>game.arenaCall(c)} register={f.pit.register} warning={f.pit.warning}/>;
   if(f.hall)return f.hall.report?<ReserveReportPanel report={f.hall.report} call={c=>game.reserveCall(c)}/>:<ReserveCouncil call={c=>game.reserveCall(c)} register={f.hall.register} warning={f.hall.warning} refusal={f.hall.refusal}/>;
   const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
+  if(s.hullWalk)return <><HullWalkHud game={game} f={f}/><Pad game={game} flight/></>;
   if(p==='space'&&f.s.space?.interior)return <StationInteriorHud log={f.s.space} onAction={a=>game.station(a)} pad={<Pad game={game} flight={false}/>}/>;
   if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} skip={game.skipOuting} rites={f.rites} reserve={f.reserve} arena={f.arena} clash={f.clash} retreat={game.soundRetreat} council={game.askArena} home={f.home} knock={game.knock} event={f.event} wrath={f.wrath} climate={f.climate} mission={f.mission} errand={{act:()=>game.errand(),close:game.leaveMemory}} call={f.call} ruins={f.ruins} stela={()=>game.stela()} gear={f.gear} camp={f.camp} wild={f.wild} mount={f.mount} hound={f.hound} party={f.party} banned={f.banned} defy={game.defy} fires={game} harvest={()=>game.harvest()} consult={()=>game.consult()} hunt={f.hunt} wrist={f.wrist} gauntlet={game.gauntlet} hunter={a=>game.hunter(a)} hold={down=>game.inputs.hold('KeyE',down)} pull={(key,down)=>game.inputs.hold(key,down)} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot} leap={f.hunt?'KeyN':'Space'}/>} leap={f.leap}/>;
   if(p==='space')return <SpaceHud f={f} game={game} pad={<Pad game={game} flight space={!f.s.space?.berth&&!f.duel?.fight}/>}/>;
@@ -185,6 +189,7 @@ function Hud({f,game}:View) {
   const eva=f.id!=='earth'&&foot;
   const sensors=!foot||s.mask;
   const cockpit=p==='cockpit'||flying&&f.firstPerson;
+  const capsule=p==='fall'&&s.insertion==='pod';
   const transit=['ascent','descent','docking','fall'].includes(p);
   const aboard=['hangar','cockpit','launch','docking'].includes(p);
   function button(action:Action,key:string,name:string,active?:boolean,disabled=false) {
@@ -200,8 +205,8 @@ function Hud({f,game}:View) {
     {foot&&<Sensor f={f}/>}
     <div className={css.mission} data-region={field||crossing}>
       <div className={css.eyebrow}>{aboard?'Clan Ship':crossing?'Larvotto · '+stopCount(s.verified)+' / 2':field?'Riviera · '+stopCount(s.verified)+' / 3':f.id==='earth'?f.site.name:BODY[f.id].name+' · '+f.site.name}</div>
-      <h2>{p==='descent'&&f.spec.vacuum?'Descente orbitale':phases[p]}</h2>
-      {sensors&&f.distance!==null&&<div className={css.bearing} data-spee-bearing={f.bearing}>
+      <h2>{p==='hangar'&&clanPlace(s.player)?clanPlace(s.player):p==='descent'&&f.spec.vacuum?'Descente orbitale':phases[p]}</h2>
+      {sensors&&!s.underway&&f.distance!==null&&!f.aboard?.goal&&!f.aboard?.at&&<div className={css.bearing} data-spee-bearing={f.bearing}>
         <span style={{transform:'rotate('+f.bearing+'rad)'}}>↑</span>
         {f.remaining!==undefined?measure(f.remaining):f.distance.toFixed(1)+' m'} · {crossing?(s.observed?'Treuil':s.verified?'Sous le pont':'Tablier'):foot?(s.observed||f.stopDone||!s.supply?(s.insertion==='ship'?'Rampe':s.insertion==='pod'?'Capsule':'Extraction'):eva?'Dépôt '+(s.samples+1):s.tracker?'Indice '+(s.traces+1):regional?stops[s.waypoint]:f.osm?'Balise':'Faune'):flying&&regional?stops[s.waypoint]:flying||p==='fall'?'Aire de pose':s.visited?'Borne de rapport':'Siège pilote'}
       </div>}
@@ -216,6 +221,7 @@ function Hud({f,game}:View) {
       {p==='launch'&&<small>Sortie · {Math.abs(s.ship.z).toFixed(1)} m · ×1</small>}
       {s.reports.length>0&&p==='hangar'&&<small>Rapports déposés · {s.reports.length}</small>}
     </div>
+    {p==='hangar'&&<ClanWatchHud game={game} f={f} reportName={reportName}/>}
     {crossing&&sensors&&<LevelSurvey f={f}/>}
     {field&&sensors&&<Itinerary f={f} game={game}/>}
     {eva&&<SurveyMap f={f}/>}
@@ -251,6 +257,7 @@ function Hud({f,game}:View) {
       {walk&&!crossing&&!(p==='hangar'&&clanPlace(s.player))&&<small>{eva?(!s.supply?'Réserve épuisée · Retour de secours':s.observed?'Échantillons scellés · R pour revenir':s.auto?'Guidage actif · Déplace-toi pour reprendre la main':'R pour rejoindre le dépôt · E pour prélever'):s.walkFrom>=0?s.auto?'Marche guidée · ×'+f.elapsedRate+' · Déplace-toi pour reprendre la main':'Suis le tracé · R pour reprendre le guidage':f.cue&&!s.observed?s.tracker?'P pour passer à l’observation · Échap pour les lectures':'P pour suivre les empreintes':s.tracker?'Approche à moins de 7 m et regarde le sol':regional&&f.stopDone&&!s.observed?'Balise relevée · Rejoins le vaisseau ou continue à pied':foot?(s.observed?'Observation enregistrée · retour à bord':f.osm?'Vise la balise à moins de 23 m':'Observe la faune à moins de 23 m'):'Suis la flèche vers ton objectif'}</small>}
       {flying&&<small>{s.auto?regional?'Guidage · ×'+f.elapsedRate+' · F pour changer l’allure':'Retour automatique vers l’aire centrale':regional?'N pour la prochaine aire · R pour le guidage':'Espace pour monter · C pour descendre'}</small>}
       {transit&&<small>{p==='fall'&&s.abort?'Extraction demandée à la pose':p==='docking'?s.abort?'Éloignement du sas':'Caméra arrière':modes[p==='fall'?s.insertion:'ship']+' · '+Math.floor(s.physical)+' s simulées'}</small>}
+      {capsule&&<small>Capsule · {Math.ceil(s.player.y-s.zone.y)} m du sol · {s.third?'Extérieur':'Hublot'} · Freinage final assisté</small>}
       {p==='release'&&<small>{f.id==='earth'?desc[s.insertion]:'Largage · '+measure(releaseHeight(f.id,s.insertion))}</small>}
       {eva&&<small data-solar-reading={s.solarCuts?.length??0}>{f.mining}</small>}
       {foot&&(s.observed||f.pickup!==undefined)&&f.rescue&&!s.auto&&<small>{f.rescue}</small>}
@@ -260,14 +267,15 @@ function Hud({f,game}:View) {
     <div className={css.actions}>
       {p==='hangar'&&<button data-spee-action="equipment" onClick={()=>game.equipment()}><kbd>U</kbd>Atelier</button>}
       {f.gallery&&<button data-spee-action="trophies" onClick={()=>game.huntBook()}>{f.summoned?'L’ancien vous attend':'Chasses lointaines'}</button>}
-      {p==='hangar'&&!s.visited&&f.id==='earth'&&<button data-spee-action="carrier" onClick={()=>game.pilot('carrier')}>Vaisseau-mère</button>}
+      {p==='hangar'&&!s.visited&&!s.underway&&s.shipLife?.pressure!==0&&!s.shipLife?.cycle&&f.id==='earth'&&<button data-spee-action="carrier" onClick={()=>game.pilot('carrier')}>Vaisseau-mère</button>}
       {p==='cockpit'&&!s.space?.free&&f.id==='earth'&&<button data-spee-action="free" onClick={()=>game.pilot('free')}>Sans destination</button>}
-      {(walk||flying)&&button('view','V','Vue')}
+      {(walk||flying||capsule)&&button('view','V','Vue')}
       {walk&&button('turn','B','Demi-tour')}
       {eva&&<>
         <button data-solar-action="dig" onClick={()=>game.mine('dig')}><kbd>N</kbd>Creuser</button>
         <button data-solar-action="tunnel" onClick={()=>game.mine('tunnel')}><kbd>J</kbd>Galerie</button>
-        <button data-solar-action="collapse" onClick={()=>game.mine('collapse')}>Éboulement</button>
+        <button data-solar-action="carve" onClick={()=>game.mine('carve')}><kbd>O</kbd>Forage libre</button>
+        <button data-solar-action="collapse" onClick={()=>game.mine('collapse')}><kbd>L</kbd>Éboulement</button>
       </>}
       {foot&&regional&&f.stopDone&&!s.observed&&button('field','N','Continuer à pied')}
       {foot&&s.walkFrom>=0&&<>
@@ -287,12 +295,16 @@ function Hud({f,game}:View) {
         {button('cloak','G','Camouflage',s.cloak,!s.charge||!s.supply)}{!eva&&button('mask','M','Masque',s.mask)}
       </>}
       {(flying||eva||crossing)&&button('guide','R','Guidage',s.auto)}
+      {capsule&&<>{(['Space','KeyC'] as const).map((code,i)=><button key={code} data-pod-control={code}
+        onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);game.inputs.hold(code,true);}}
+        onPointerUp={()=>game.inputs.hold(code,false)} onLostPointerCapture={()=>game.inputs.hold(code,false)}
+        onPointerCancel={()=>game.inputs.hold(code,false)}><kbd>{i?'C':'Espace'}</kbd>{i?'Plonger':'Freiner'}</button>)}</>}
       {transit&&button('fast','F',s.fast?'Ralentir':'Accélérer',s.fast)}
       {back[p]&&!(p==='landed'&&s.observed)&&button('back','X',p==='fall'&&s.abort?'Maintenir la mission':back[p]!,p==='fall'||p==='recall'?s.abort:undefined)}
     </div>
     {(walk||flying)&&<>
       <div className={css.instructions}>ZQSD / WASD · Déplacement &nbsp; Maj · Sprint &nbsp; Flèches ou glisser · Regard</div>
-      <Pad game={game} flight={flying}/>
+      <Pad game={game} flight={flying||wingGravity(s)!==undefined}/>
     </>}
   </>;
 }
@@ -334,6 +346,7 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
         <p>Y ouvre le Registre sur Terre ou la carte de la galaxie en vol spatial. Depuis l’orbite terrestre, Galaxie permet aussi de viser un site du Registre. Dans un autre système, E prend le quai, J engage le saut local, L relève la cible et K rejoint le Soleil.</p>
         <p>Pour rejoindre la baie depuis la navette, approche à moins de 3 km et presse U. R oriente le nez, X freine. Pilote jusqu’à 3,25 m du berceau. H lance le retour guidé.</p>
         <p>En vol libre, P ouvre la carte de la Terre. Sélectionne un point ou saisis ses coordonnées. F accélère le temps, X freine, R reprend le guidage et V change de vue. Depuis le vaisseau-mère, E rejoint le hangar. En navette, E lance la descente et H ramène au sas.</p>
+        <p>Le plan du bord propose des trajets à pied. Un mouvement interrompt le guidage. Prends ton premier quart dans les quartiers. En capsule, V change la vue, Espace ralentit la descente et C demande la vitesse maximale autorisée. X prépare le retour.</p>
         <p>Monte par la rampe et assieds-toi aux commandes. E au siège lance la navette. Sans destination, tu prends la main dans l’espace. Une mission sélectionnée depuis l’atlas déclenche la descente guidée. X permet de rentrer tant que la coque dégage la baie. Choisis le vaisseau, la capsule ou le harnais. Après la pose, observe la faune ou relève la balise urbaine, reviens au vaisseau et dépose ton rapport entre les deux bornes du hangar.</p>
         <p>ZQSD ou WASD pour marcher, Maj pour courir, flèches ou glisser pour regarder. E pour agir, X pour annuler une manœuvre. En vol, Espace monte et C descend. Sur la carte, utilise les flèches et + ou −.</p>
         <p>R guide vers l’aire de pose. F accélère les transits. E déclenche le largage, le débarquement ou le retour par la rampe. H appelle l’extraction sur terrain dégagé ou depuis la capsule. X interrompt l’approche avant accrochage.</p>
@@ -414,13 +427,13 @@ export default function SpeeMode({onExit,selectedShipId}:{onExit:()=>void;select
     </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.huntBook?<ExoHuntBook save={f.huntBook} first={f.bookPage} ruins={f.ruinBook} duels={f.duelBook} finds={f.findBook} events={f.eventBook} banned={f.bannedBook} gear={f.gearBook} arms={f.armsBook} arm={(slot,id)=>game.arm(slot,id)} kin={f.kinBook} wear={id=>game.wear(id)} equip={a=>game.equip(a)} calls={f.callBook} honor={f.honorBook} plead={a=>game.plead(a)} mandates={f.mandateBook} mandate={a=>game.mandate(a)} missions={f.missionBook} mission={a=>game.mission(a)} wild={f.wildBook} rivals={f.rivalBook} titans={f.titanBook} mounts={f.mountBook} stable={a=>game.stable(a)} party={f.partyBook} partner={(id,comes)=>game.partner(id,comes)} hounds={f.kennelBook} kennel={a=>game.kennel(a)} cities={f.cityBook} aboard={f.s.phase==='hangar'} answer={a=>game.answer(a)} here={exoWorldOf(f.s.space)} onClose={()=>game.huntBook()}/>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<><PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>{!f.planet.chart&&<FieldSignal f={f}/>}</>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
       {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
       <header className={css.header}>
-        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':f.siege?'Guerre des clans':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>
+        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':f.siege?'Guerre des clans':f.s.hullWalk?'Sortie sur coque':f.s.underway?'Vaisseau-mère · en vol':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>
         <div className={css.row}>
           {f.globe&&!f.solar&&f.s.phase!=='space'&&f.id==='earth'&&<EarthEntry f={f} game={game}/>}
           {f.globe&&f.s.phase!=='space'&&<button onClick={()=>game.system(!f.solar)}><Icon id="system"/>{f.solar?BODY[f.id].name+' 3D':'Système solaire'}</button>}
           {log?.free&&!f.globe&&!log.interior&&!log.exo&&!log.interstellar?.leg&&log.interstellar?.mode!=='docked'&&!log.voyage?.jump&&!log.berth&&<button data-spee-action="galaxy" onClick={()=>game.directoryMode('galaxy')}><kbd>Y</kbd>Galaxie</button>}
-          {!f.siege&&!f.globe&&!log?.berth&&!log?.voyage&&!f.s.space?.body&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
-          {!f.siege&&!f.globe&&['hangar','foot','flight'].includes(f.s.phase)&&<button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>}
+          {!f.siege&&!f.globe&&!f.s.underway&&!f.s.shipLife?.cycle&&f.s.shipLife?.pressure!==0&&!log?.berth&&!log?.voyage&&!f.s.space?.body&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
+          {!f.siege&&!f.globe&&!f.s.hullWalk&&['hangar','foot','flight'].includes(f.s.phase)&&<button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>}
           {!f.globe&&<button aria-label="Son" title="Son" aria-pressed={f.audible} onClick={()=>game.audio()}><Icon id={f.audible?'sound':'mute'}/></button>}
           <button aria-label="Pause" title="Pause et journal" onClick={()=>game.pause()}><Icon id="pause"/><span>Pause</span></button>
           {f.atlas&&<button aria-label="Menu" onClick={async()=>{if(await game.exit()) onExit();}}><Icon id="menu"/><span>Menu</span></button>}

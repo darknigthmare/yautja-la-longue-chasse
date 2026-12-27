@@ -301,6 +301,39 @@ function nacelle(out: Panels, { colors: c, lift, at }: HullFrame, anchor: T.Vect
   out.add(new T.CircleGeometry(.255, 24), c.recess, 0, 0, -.04);
 }
 
+// Repères mesurés sur le blindage fixe du côté tribord, en mètres depuis le
+// pont. Les éjecteurs opposés sont symétriques. N'ajouter ni moteur principal
+// ni draw call : les lèvres entrent dans le même lot que la coque.
+type Lip = readonly [number, number, number];
+export type TrimPorts = { fore: Lip; roof: Lip; side: readonly Lip[] };
+const trimPorts: Record<FlagshipHullSpec['id'], TrimPorts> = {
+  'classic-predator-spaceship': { fore: [1, 1.66, -4.5], roof: [1.5, 2.56, 0],
+    side: [[1.77, 1.72, -1], [1.92, 1.72, 1]] },
+  'wolf-ship': { fore: [.5, 1.66, -2.7], roof: [1.5, 1.77, 0],
+    side: [[1.54, 1.72, -.5], [1.36, 1.72, 1]] },
+  'feral-spaceship': { fore: [1.25, 1.32, -3.86], roof: [1.7, 2.16, -1.5],
+    side: [[2.37, 1.38, -2], [2.28, 1.38, 2.5]] },
+  'kwei-ship': { fore: [1, 2.1, -.96], roof: [3.6, 4.37, 2],
+    side: [[5.88, 1.72, -2], [5.66, 1.72, 1.5]] },
+};
+
+function trim(b: Panels, { colors: c, spec, fork }: HullFrame) {
+  const ports = trimPorts[spec.id];
+  for (const sign of sides) {
+    const lip = ([x, y, z]: Lip, nx: number, ny: number, nz: number) => {
+      const normal = new T.Vector3(nx, ny, nz);
+      const turn = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), normal);
+      // A bevel without end caps keeps the six Kwei vents within 84 triangles.
+      const socket = new T.CylinderGeometry(.076, .129, .067, 7, 1, true).rotateX(PI / 2).translate(0, 0, -.034);
+      b.add(socket.applyQuaternion(turn), c.glow, sign * x, y, z, true);
+    };
+    lip(ports.fore, 0, 0, -1);
+    if (!fork) lip(ports.roof, 0, 1, 0); // Les deux anneaux de Kwei ont déjà leur sortie dorsale.
+    for (const p of ports.side) lip(p, sign, 0, 0);
+  }
+  return ports;
+}
+
 function engines(b: Panels, f: HullFrame, leaves: Panels[], caps: Panels[]) {
   const { spec, colors: c, lift } = f;
   const { features } = spec.silhouette;
@@ -309,6 +342,7 @@ function engines(b: Panels, f: HullFrame, leaves: Panels[], caps: Panels[]) {
   mounts.name = 'vector-mounts';
   const vectoring = features.includes('rotating-side-thrusters');
   const single = features.includes('single-large-aft-thruster');
+  fans.userData.ports = trim(b, f);
   fans.userData.vectoring = vectoring;
   fans.userData.liftRings = features.includes('ventral-lift-rings');
   for (const [i, anchor] of spec.anchors.thrusters.entries()) {

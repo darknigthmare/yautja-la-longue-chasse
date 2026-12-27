@@ -1,10 +1,11 @@
 import * as T from 'three';
 import {facadeSteps,geometrySteps} from './cityArchitecture.ts';
-import {cityIndexes,type CityCell,type CitySurvey} from './planetObstacles.ts';
+import {cityIndexes,deckHeight,approachRun,slabThickness,pierSpacing,pierRadius,parapetHeight,parapetWidth,type CityCell,type CitySurvey} from './planetObstacles.ts';
 import type {Visibility} from './Visibility.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import {planetDemRevision} from './planetDEM.ts';
+import {StreetTraffic} from './planetTraffic.ts';
 import {localSun} from './physics.ts';
 
 type Resident={probe:object;bounds:T.Box3;world:T.Box3;revision:number;group:T.Group;lod:number;bytes:number;buildings:number;pieces:number};
@@ -51,15 +52,83 @@ function asphalt() {
 
 // Use a strip draped over the flight DEM. Each road keeps its own width
 // and longitudinal paint phase across cell boundaries.
-function* streetGeometry(cell:CityCell,chart:Chart,lod:number) {
+function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey) {
   let batch=0;
   const submerged:boolean[]=[];
   const positions:number[]=[],colors:number[]=[],spans:number[]=[],uv:number[]=[],indices:number[]=[];
   const color=new T.Color(),step=lod===2?3:9;
   for(const piece of cell.roads){
-    const {a,b,length,offset,width,kind,radius,left,right}=piece;
+    const {a,b,length,offset,width,kind,radius,left,right,deck}=piece;
     const path=radius===width*.5;
     color.setHex(kind==='cycleway'?0x806253:path?0xb7af97:width<5?0x636365:0x505054);
+    if(deck&&deck.length){
+      survey.refreshDeck(deck);
+      // A closed strip gives the deck an underside visible from below.
+      // Insert both slope changes at every LOD so the walk surface and the
+      // mesh agree even when the centreline has no node at the crest.
+      const along=Math.ceil(length/(lod===2?5:12));
+      const samples=Array.from({length:along+1},(_,i)=>length*i/along);
+      for(const k of [approachRun(deck),deck.length-approachRun(deck)]){
+        if(k>offset&&k<offset+length)samples.push(k-offset);
+      }
+      const guarded=radius>=.9,stride=guarded?20:8;
+      if(spans.length+samples.length*stride>38000)continue;
+      samples.sort((a,b)=>a-b);
+      let previous=-Infinity;
+      for(const s of samples){
+        if(s-previous<1e-6)continue;
+        if((batch+=8)>=160){yield;batch=0;}
+        const t=s/length,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
+        const nx=left.x+(right.x-left.x)*t,nz=left.z+(right.z-left.z)*t;
+        const y=deckHeight(deck,offset+s);
+        const edge=(d:number,sink:number,tint:number)=>{
+          const u=x+nx*d,v=z+nz*d,p=chart.foot(u,v),scale=1+(y-sink)/p.length;
+          positions.push(u*scale,y+p.y-sink,v*scale);
+          colors.push(color.r*tint,color.g*tint,color.b*tint);
+          spans.push(path?-radius:width*.5);
+          submerged.push(false);uv.push(d,offset+s);
+        };
+        const i=spans.length;
+        edge(-radius,0,1);edge(radius,0,1);
+        edge(radius,0,.81);edge(radius,slabThickness,.63);
+        edge(radius,slabThickness,.47);edge(-radius,slabThickness,.47);
+        edge(-radius,slabThickness,.63);edge(-radius,0,.81);
+        if(guarded)for(const side of [-1,1]){
+          const start=side===1?radius-parapetWidth:-radius;
+          const end=start+parapetWidth;
+          edge(start,0,.62);edge(start,-parapetHeight,.73);
+          edge(start,-parapetHeight,1.43);edge(end,-parapetHeight,1.43);
+          edge(end,-parapetHeight,.78);edge(end,0,.61);
+        }
+        if(previous!==-Infinity)for(let k=i;k<i+stride;k+=2)
+          indices.push(k-stride,k+1-stride,k,k+1-stride,k+1,k);
+        previous=s;
+      }
+      if(deck.length>=54){
+        const interval=pierSpacing(deck);
+        for(let k=Math.max(1,Math.ceil(offset/interval));k*interval<offset+length;k++){
+          const d=k*interval;
+          if(d>=deck.length-.001||spans.length+24>38000)break;
+          if((batch+=24)>=160){yield;batch=0;}
+          const t=(d-offset)/length,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
+          const p=chart.project(x,z),y=deckHeight(deck,d)+chart.foot(x,z).y-slabThickness+.08;
+          const bottom=p.y-(p.wet?5:.3);
+          if(y<=bottom)continue;
+          const first=spans.length;
+          for(let j=0;j<12;j++){
+            const angle=Math.PI*j/6,u=p.x+pierRadius*Math.sin(angle),v=p.z+pierRadius*Math.cos(angle);
+            for(const h of [bottom,y]){
+              const tint=h===bottom?.37:.64;
+              positions.push(u,h,v);colors.push(tint*.78,tint*.74,tint*.68);
+              submerged.push(false);spans.push(-radius);uv.push(angle*pierRadius,h);
+            }
+            const n=first+2*j,m=first+2*((j+1)%12);
+            indices.push(n,m,n+1,n+1,m,m+1);
+          }
+        }
+      }
+      continue;
+    }
     const along=Math.ceil(length/step),cross=Math.max(1,Math.ceil(radius*2/step));
     // A dense user file can fold back across a cell thousands of times.
     if(spans.length+(along+1)*(cross+1)>38000)continue;
@@ -120,7 +189,8 @@ function release(cell:Resident) {
 
 export class PlanetCity {
   readonly root=new T.Group();
-  readonly stats={previews:0,resident:0,drawn:0,preloaded:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
+  private readonly traffic=new StreetTraffic();
+  readonly stats={traffic:this.traffic.stats,previews:0,resident:0,drawn:0,preloaded:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
     steps:0,maxSteps,indexing:0,painting:false,frameBudget};
   private readonly districts=new Map<CitySurvey,District>();
   private readonly costs=new WeakMap<CityCell,number[]>();
@@ -157,7 +227,7 @@ export class PlanetCity {
       blocks=yield* geometrySteps(data,buildings(),mode,x,z);
       yield* bend(blocks,area.chart);
     }
-    const streets=lod&&cell.roads.length?yield* streetGeometry(cell,area.chart,lod):null;
+    const streets=lod&&cell.roads.length?yield* streetGeometry(cell,area.chart,lod,data):null;
     if(blocks)add('OSM · bâti',blocks,lod&&this.facade?this.facade:this.distant);
     if(streets)add('OSM · voirie',streets,this.roads);
     return {probe:{},bounds,world:new T.Box3(),revision:this.revision,group,bytes,lod,buildings:cell.buildings.length,pieces:lod?cell.roads.length:0};
@@ -223,6 +293,7 @@ export class PlanetCity {
     this.root.visible=!!visible.length;
     this.stats.queued=0;
     if(!visible.length){
+      this.traffic.clear();
       this.pending=undefined;
       this.painting=undefined;
       return;
@@ -254,7 +325,7 @@ export class PlanetCity {
         const distance=Math.hypot(dx,dz);
         if(distance>radius)continue;
         const old=area.cells.get(cell);
-        const d=Math.hypot(agl,distance);
+        const d=Math.hypot(agl,distance)*(visibility?.detailScale??1);
         const desired=d<(old?.lod===2?215:160)?2:d<(old?.lod?1050:900)?1:0;
         if(!desired&&!cell.buildings.length)continue;
         // Put a cheap silhouette in every direction before refining the
@@ -345,9 +416,30 @@ export class PlanetCity {
         (!visibility||visibility.staticBox(resident.probe,world.copy(bounds).applyMatrix4(area.group.matrix)));
       if(group.visible)this.stats.drawn++;
       if(visibility)for(const child of group.children){
-        if(child instanceof T.Mesh)visibility.buffer(child.geometry,group.visible);
+        if(child instanceof T.Mesh){
+          visibility.buffer(child.geometry,group.visible);
+          if(group.visible&&resident.lod===0&&child.material===this.distant&&!thermal)
+            visibility.surface?.buildings.push(child);
+        }
       }
     }
+    // Drive only along actual resident streets, independent of camera yaw.
+    const roads:CityCell[]=[];
+    let active:Request|undefined;
+    if(agl<360&&Number.isFinite(frame.time))for(const item of queue){
+      if(item.distance>335||roads.length===12)break;
+      if(!item.cell.roads.length||!item.area.cells.get(item.cell)?.lod)continue;
+      active??=item;
+      if(item.area===active.area)roads.push(item.cell);
+    }
+    if(active){
+      const cars=this.traffic.update(frame,active.data,active.area.chart,active.area.group,roads);
+      visibility?.buffer(cars.geometry,cars.visible);
+      // At street height, a moving car must always use the current pose.
+      if(agl>45&&!thermal&&cars.visible)visibility?.surface?.traffic?.push(cars);
+      const signs=this.traffic.signs;
+      if(signs)visibility?.buffer(signs.geometry,signs.visible);
+    }else this.traffic.clear();
     for(const mat of [this.distant,this.roads,this.facade]){
       if(!mat)continue;
       mat.color.setHex(thermal?0x42789c:0xffffff);
@@ -361,6 +453,7 @@ export class PlanetCity {
     this.stats.indexing=this.stats.queued=this.stats.steps=this.stats.drawn=this.stats.preloaded=0;
     this.stats.painting=false;
     for(const [data,area] of this.districts)this.remove(data,area);
+    this.traffic.dispose();
     this.facade?.map?.dispose();this.facade?.emissiveMap?.dispose();
     this.facade?.dispose();this.distant.dispose();this.roads.dispose();
   }

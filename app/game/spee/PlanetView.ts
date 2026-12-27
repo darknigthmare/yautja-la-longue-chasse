@@ -3,6 +3,8 @@ import * as T from 'three';
 import { type Orbit, earthAsset } from './Orbit.ts';
 import {Visibility} from './Visibility.ts';
 import {VisibilityPass} from './VisibilityPass.ts';
+import {IndirectSurface,surfaceLimit} from './VisibilitySurface.ts';
+import {IndirectStars} from './VisibilityStars.ts';
 import {planetStreets} from './planetStreets.ts';
 import {PlanetCity} from './PlanetCity.ts';
 import {EarthLandmarks} from './EarthLandmarks.ts';
@@ -12,6 +14,7 @@ import {woods} from './EarthWoods.ts';
 import {Spray} from './Spray.ts';
 import {surfacePoint} from './planetSurface.ts';
 import {fieldKit} from './fieldKit.ts';
+import {occupiedAt} from './planetWalk.ts';
 import {baseRoof,walkSurface} from './fieldHabitat.ts';
 import {advanceGeo} from './planetGeodesy.ts';
 import {PlanetFauna} from './PlanetFauna.ts';
@@ -20,7 +23,9 @@ import type {ShuttleFrame} from './ShuttleView.ts';
 import { PlanetActors } from './PlanetRig.ts';
 import { PlanetGround } from './PlanetTerrain.ts';
 import { PlanetMaps } from './PlanetMaps.ts';
-import { cloudMist,planetHaze } from './PlanetLighting.ts';
+import {surfaceWeather} from './planetForecast.ts';
+import {PlanetPrecipitation} from './PlanetPrecipitation.ts';
+import { EarthLightProbe,cloudMist,planetHaze } from './PlanetLighting.ts';
 import {PlanetClouds} from './PlanetClouds.ts';
 import type {Quality} from './fieldCamera.ts';
 import {cloudBase} from './planetWeather.ts';
@@ -128,8 +133,13 @@ export class PlanetView {
   private maps:PlanetMaps;
   private globe:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private readonly weather:PlanetClouds;
+  private readonly indirect=new EarthLightProbe();
+  private readonly precipitation=new PlanetPrecipitation();
   private clouds:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private stars=catalog();
+  private indirectStars=new IndirectStars();
+  private surface=new IndirectSurface();
+  private surfaceLights={key:this.key,fill:this.fill,ambient:this.ambient};
   private actors:PlanetActors;
   private readonly visibility=new Visibility();
   private readonly pass:VisibilityPass;
@@ -179,7 +189,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.spray.root,this.clouds);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
     this.spray.root.matrixAutoUpdate=false;
     this.key.shadow.mapSize.set(2048,2048);this.key.shadow.normalBias=.03;this.key.shadow.bias=-.0004;this.key.shadow.radius=2.2;
     this.scene.add(this.key,this.key.target,this.ambient,this.fill,this.backdrop,this.actors.root);
@@ -327,14 +337,17 @@ export class PlanetView {
     }
   }
 
-  quality(mode:Quality){this.weather.setQuality(mode);}
+  private qualityMode:Quality='auto';
+  private lastLat=NaN;
+  private lastLon=NaN;
+  quality(mode:Quality){this.qualityMode=mode;this.weather.setQuality(mode);}
   get weatherStats(){return this.weather.stats;}
   get visibilityStats(){
-    return {gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
+    return {stars:this.indirectStars.stats,surface:this.surface.stats,woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
       terrain:this.ground.stats,fauna:this.fauna.stats,stream:planetStreets.metrics,view:this.visibility.stats};
   }
 
-  invalidateTerrain(){this.pass.invalidate();this.ground.invalidate();}
+  invalidateTerrain(){this.indirect.invalidate();this.pass.invalidate();this.ground.invalidate();}
 
   // The planet and its vehicle are the same render objects on both sides
   // of 120 km. Only the distant cartographic sky is faded above 160 km.
@@ -353,17 +366,27 @@ export class PlanetView {
     this.sky(jd);
     u.toEarth.value.setFromMatrix4(here.matrix);
     this.sun.copy(u.sun.value).transformDirection(here.inverse);
-    // Keep saved flight heights tied to the DEM. Only the local walking
-    // surface raises the eye. Restore the chosen view on leaving the shelter.
-    let visual=frame;
+    // Raised urban surfaces and PLY have their own physical altitude.
+    // Avoid moving a chase camera through a ceiling, wall or overpass.
+    let visual=frame,sheltered=false;
     if(frame.onFoot){
       const kit=fieldKit().snapshot();
-      const deck=walkSurface(kit,frame);
-      let close=!!deck;
+      const deck=frame.deck?undefined:walkSurface(kit,frame);
+      sheltered=!!deck;
+      let close=sheltered;
       if(!close&&frame.third&&baseRoof(kit,frame,5)!==null){
         for(let i=1;i<=9&&!close;i++){
           const q=advanceGeo(frame,frame.heading+Math.PI,i*.5);
           close=!!walkSurface(kit,q);
+        }
+      }
+      if(!close&&frame.third){
+        const lift=Math.max(-.94,-4.3*Math.sin(frame.pitch-.075));
+        const back=Math.sqrt(4.3**2-lift*lift)*Math.sign(Math.cos(frame.pitch-.075));
+        for(let i=1;i<=9&&!close;i++){
+          const q=advanceGeo(frame,frame.heading+(back<0?0:Math.PI),Math.abs(back)*i/9);
+          const y=frame.altitude+1.48+lift*i/9;
+          close=occupiedAt(q,y-.25,y+.25,.25);
         }
       }
       if(close)visual={...frame,third:false,altitude:deck?.altitude??frame.altitude};
@@ -372,7 +395,9 @@ export class PlanetView {
     // Keep a useful approach footprint even when the camera is at eye level.
     const span=Math.max(frame.onFoot?20:95,2.4*agl*Math.max(1,c.aspect),frame.speed*2);
     updateGlobeDetail(lat,lon,span,r.capabilities.maxTextureSize);
-    const fog=planetHaze(frame,this.sun);
+    this.maps.refine(span);
+    const local=frame.altitude<39000?surfaceWeather(frame,jd,frame.altitude-agl):undefined;
+    const fog=planetHaze(frame,this.sun,local);
     this.fog.color.copy(fog.color);
     u.haze.value.copy(fog.color).convertLinearToSRGB();
     u.mist.value=fog.density;
@@ -405,16 +430,20 @@ export class PlanetView {
       +Math.sqrt(Math.max(0,u.eyeNorm.value));
     const direct=T.MathUtils.smoothstep(elevation,-u.solarRadius.value,.017);
     this.key.color.set(0xff9254).lerp(warmSun,T.MathUtils.smoothstep(elevation,-.005,.19));
-    this.weather.update(r,c,lat,lon,frame.altitude-agl);
+    this.weather.update(r,c,frame,local);
+    this.precipitation.update(frame,c,here,local,this.weather.shared.weatherTier.value,daylight,sheltered);
     const air=this.weather.stats;
     this.fog.density=cloudMist(fog.density,air.immersion);
-    this.key.intensity=3.1*direct*(1-.59*air.shade);
+    const probe=this.indirect,front=this.weather.shared.localFront.value;
+    probe.update(here,frame,this.sun,daylight,air.shade,front);
+    this.weather.shared.indirect.value.set(probe.bounce.r,probe.bounce.g,probe.bounce.b,probe.stats.openness);
+    this.key.intensity=3.1*direct*(1-.59*air.shade)*(1-.32*front.y);
     this.ambient.intensity=.54+daylight*(.94-.08*air.shade);
     this.fill.position.set(-.6,.4,-.78).normalize();
     this.fill.color.set(0x9dcafb);
     this.fill.intensity=.55+.47*(1-daylight);
-    this.ambient.color.set(0xdbf2ff);
-    this.ambient.groundColor.set(0x645c57);
+    this.ambient.color.copy(probe.sky);
+    this.ambient.groundColor.copy(probe.groundLight);
     if(orbital>0){
       this.key.position.lerp(distantKey,orbital);
       this.key.color.lerp(new T.Color(0xffdcc0),orbital);
@@ -431,8 +460,12 @@ export class PlanetView {
       c.near=Math.min(500,agl*.018);
       c.updateProjectionMatrix();
     }
+    this.visibility.adapt(frame.dt,this.qualityMode);
+    this.indirectStars.update(r,c,this.stars,this.visibility.stats.pressure?6*1048576:26*1048576);
     this.visibility.begin(c,this.pass);
-    this.pass.begin(c,!split);
+    // The local camera may be stationary while its tangent frame is moving.
+    this.pass.begin(c,!split&&lat===this.lastLat&&lon===this.lastLon,this.visibility.detailScale,frame.dt);
+    this.lastLat=lat;this.lastLon=lon;
     this.ground.woods.reach=woods[this.film?.tier??'eco'];
     this.ground.grass.reach=this.film?.tier==='high'?44:this.film?.tier==='auto'?30:0;
     this.ground.update(frame,this.sun,frame.time,this.visibility);
@@ -440,6 +473,8 @@ export class PlanetView {
     this.field.update(frame);
     this.fauna.update(frame,eco,this.visibility);
     this.visibility.finish();
+    this.surface.update(r,c,this.surfaceLights,this.visibility.surface,frame.time,
+      split||frame.thermal?0:surfaceLimit(this.visibility.stats.pressure,this.qualityMode==='high'));
     this.clouds.visible=u.deferred.value=c.position.y>cloudBase-220&&agl<110000;
     const film=space||split||this.film?.tier==='eco'?undefined:this.film;
     this.cast(visual,!!film&&!frame.thermal&&direct>.01);
@@ -455,7 +490,7 @@ export class PlanetView {
         // Dawn and mist thicken the air that the beams cross.
         if(framed)film!.finish.end(r,{camera:c,tier:film!.tier,time:frame.time,lens:frame.thermal,dry:true,key:this.key,film:frame.thermal?0:.7*fade*Math.min(1,direct*2.5),
           beam:frame.agl>nearLight.top?0:.13*fade*(1-.6*air.shade),mist:.35+.65*(1-T.MathUtils.smoothstep(this.sun.y,.05,.45))+Math.min(1,air.immersion),floor:frame.altitude-frame.agl});
-      }finally{film?.finish.drop(r);r.shadowMap.enabled=shadows;r.shadowMap.type=type;}
+      }finally{film?.finish.drop(r);r.shadowMap.enabled=shadows;r.shadowMap.type=type;this.surface.restore();}
       return;
     }
     // Fit the near plane to the terrain while high above it. A second depth
@@ -493,7 +528,7 @@ export class PlanetView {
   dispose(){
     if(this.pending.signal.aborted)return;
     this.pending.abort();
-    this.visibility.dispose();
+    this.surface.dispose();this.visibility.dispose();
     this.pass.dispose();
     this.actors.dispose();
     this.city.dispose();
@@ -503,9 +538,11 @@ export class PlanetView {
     this.spray.dispose();
     this.key.shadow.dispose();
     this.ground.dispose();
+    this.indirectStars.dispose();
     this.stars.geometry.dispose();
     this.stars.material.dispose();
     this.weather.dispose();
+    this.precipitation.dispose();
     this.globe.geometry.dispose();
     this.globe.material.dispose();
     this.clouds.material.dispose();

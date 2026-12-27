@@ -23,8 +23,9 @@ export type ExoApproach = {unseen: boolean; challenged: boolean; cloaked: boolea
 
 /** The seed is unique only in its home region. Preserve even the low tag bits
  * of habitatCells; never use a pose, name, array index or date for identity. */
-export function exoResidentId(h: ExoWorld & RegionIndex, seed: number) {
-  return `${h.system}/${h.body}/${regionKey(h)}/${seed}`;
+export function exoResidentId(h: ExoWorld & RegionIndex & Partial<Pick<Habitat, 'crossings' | 'animals'>>, seed: number) {
+  const origin = h.crossings?.arrivals ? h.animals?.find(a => a.seed === seed)?.origin : undefined;
+  return `${h.system}/${h.body}/${regionKey(origin ?? h)}/${seed}`;
 }
 
 /** Protected individuals, indiscriminate chains and noncombatants confer no merit. */

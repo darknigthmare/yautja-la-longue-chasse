@@ -1,6 +1,8 @@
 import type {Survey} from './planetObstacles.ts';
 
-// MVT 2.1 / OpenMapTiles. Only read structures and transport. All coordinates
+import {publicDoor,crossingType,type Crossing,coverKind,vectorBuilding,streetStyle} from './osmStyles.ts';
+
+// MVT 2.1 / OpenMapTiles. Buildings, roads and vegetation. All coordinates
 // stay in tile space until clipping, so adjacent edges share the same posts.
 const decoder=new TextDecoder();
 type Tile={x:number;y:number;z?:number};
@@ -44,8 +46,8 @@ class Wire {
     if(this.pos>this.data.length)throw invalid();
     return this.data.subarray(from,this.pos);
   }
-  fields(visit:(key:number,value:number|Uint8Array,type:number)=>void){
-    while(this.pos<this.data.length){
+  fields(visit:(key:number,value:number|Uint8Array,type:number)=>void,count=Infinity){
+    while(this.pos<this.data.length&&count-->0){
       const tag=this.read(),type=tag%8,key=Math.floor(tag/8);
       if(type===0)visit(key,this.read(),type);
       else if(type===2)visit(key,this.bytes(this.read()),type);
@@ -120,8 +122,8 @@ function segment(a:Point,b:Point):[Point,Point]|null{
   return hi>lo?[at(lo),at(hi)]:null;
 }
 const widths=new Map(Object.entries({motorway:14,trunk:12,primary:10,secondary:8,tertiary:7,minor:5,
-  street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2}));
-export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
+  street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2,steps:2}));
+function* decodeTile(p:Tile,bytes:Uint8Array):Generator<void,Survey>{
   const z=p.z??14;
   if(!level(z))throw invalid();
   const size=2**z;
@@ -131,24 +133,50 @@ export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
     origin:geo(p,.5,.5),buildings:[],parks:[],water:[],roads:[],trees:[]};
   const point=([x,y]:Point)=>geo(p,x,y);
   let vertices=0,streets=0,features=0;
-  new Wire(bytes).fields((key,layer)=>{
-    if(key!==3||typeof layer==='number')return;
+  let leaves=0;
+  const trees=new Set<string>();
+  const doors=new Map<string,boolean>(),crossings=new Map<string,Crossing>();
+  // Join only equal vertices in this survey. No nearest-building guess
+  // across a street, no arbitrary names, addresses or external identifiers.
+  const key=(point:number[])=>point[0]+':'+point[1];
+  const layers:Uint8Array[]=[];
+  const root=new Wire(bytes);
+  while(root.pos<bytes.length){
+    root.fields((key,layer)=>{
+      if(key===3&&typeof layer!=='number')layers.push(layer);
+      if(layers.length>256)throw invalid();
+    },256);
+    yield;
+  }
+  for(const layer of layers){
+    const wire=new Wire(layer);
     let name='',extent=4096;
     const keys:string[]=[],values:(string|number)[]=[],items:Uint8Array[]=[];
-    new Wire(layer).fields((k,v)=>{
+    const field=(k:number,v:Uint8Array|number)=>{
       if(k===5&&typeof v==='number')extent=v;
       if(typeof v==='number')return;
+      if((k===1||k===3)&&v.length>1024)throw invalid();
+      if(k===4&&v.length>65536)throw invalid();
       if(k===1)name=decoder.decode(v);
       if(k===2)items.push(v);
       if(k===3)keys.push(decoder.decode(v));
       if(k===4)values.push(attribute(v));
       if(items.length>50000||keys.length>4096||values.length>65536)throw invalid();
-    });
+    };
+    while(wire.pos<layer.length){
+      wire.fields(field,256);
+      yield;
+    }
     const blocks=name==='building';
-    if(!blocks&&name!=='transportation'&&name!=='road')return;
+    const green=name==='landcover'||name==='landuse'||name==='park'||name==='natural'||name==='poi'||name==='tree';
+    const marks=name==='entrance'||name==='crossing'||name==='transportation_point';
+    if(!marks&&!blocks&&!green&&name!=='transportation'&&name!=='road')continue;
     if(extent<256||extent>1048576)throw invalid();
+    let batch=0;
     for(const item of items){
-      if(blocks?(vertices>=12000||survey.buildings.length>=2000):streets>=2000)break;
+      if(++batch%32===0)yield;
+      if(item.byteLength>131072)continue;
+      if(!marks&&!green&&(blocks?(vertices>=12000||survey.buildings.length>=2000):streets>=2000))break;
       const props=new Map<string,string|number>();
       let geom:Uint8Array|undefined,type=0;
       new Wire(item).fields((k,v)=>{
@@ -164,10 +192,54 @@ export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
           }
         }
       });
-      if(!geom||type!==(blocks?3:2)||geom.length>65536)continue;
+      if(!geom||geom.length>65536)continue;
+      if(type===1){
+        const get=(k:string)=>props.get(k);
+        const entrance=props.has('entrance'),crossing=crossingType(get);
+        if(entrance||crossing){
+          for(const [p] of paths(geom,extent)){
+            if(!p||p[0]<0||p[1]<0||p[0]>1||p[1]>1)continue;
+            const id=key(point(p));
+            if(entrance&&doors.size<512)doors.set(id,doors.get(id)!==false&&publicDoor(get));
+            if(crossing&&crossings.size<512)crossings.set(id,crossing);
+          }
+          continue;
+        }
+      }
+      if(marks)continue;
+      if(green){
+        const kind=props.get('subclass')??props.get('natural')??props.get('class')??name;
+        if(type===1&&(kind==='tree'||name==='tree')&&trees.size<512){
+          // Half-open tile edges ensure one owner per trunk, even in buffers.
+          for(const [p] of paths(geom,extent)){
+            if(trees.size>=512)break;
+            if(!p||p[0]<0||p[1]<0||p[0]>=1||p[1]>=1)continue;
+            const key=p.join(',');
+            if(!trees.has(key)){trees.add(key);survey.trees.push(point(p));}
+          }
+          continue;
+        }
+        const cover=coverKind(kind)??coverKind(props.get('class'));
+        if(!cover||type!==3||survey.parks.length>=256||leaves>=4096)continue;
+        let outer:Survey['parks'][number]|undefined;
+        for(const raw of paths(geom,extent)){
+          const hole=area(raw)<0;
+          if(!hole)outer=undefined;
+          const ring=clipped(raw);
+          if(ring.length<3||Math.abs(area(ring))<1e-10)continue;
+          if(leaves+ring.length>4096||(!hole&&survey.parks.length>=256))break;
+          leaves+=ring.length;
+          if(hole){if(outer)(outer.holes??=[]).push(ring.map(point));}
+          else{
+            outer={id:id+'-g'+survey.parks.length,cover,ring:ring.map(point)};
+            survey.parks.push(outer);
+          }
+        }
+        continue;
+      }
+      if(type!==(blocks?3:2))continue;
       if(blocks){
-        const h=Number(props.get('render_height')??props.get('height')??9);
-        const height=Number.isFinite(h)?Math.min(850,Math.max(2,h)):9;
+        const style=vectorBuilding(props);
         let outer:Survey['buildings'][number]|undefined;
         for(const raw of paths(geom,extent)){
           const hole=area(raw)<0;
@@ -178,23 +250,80 @@ export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
           vertices+=ring.length;
           if(hole){if(outer)(outer.holes??=[]).push(ring.map(point));}
           else{
-            outer={id:id+'-'+features++,height,ring:ring.map(point)};
+            outer={id:id+'-'+features++,...style,ring:ring.map(point)};
+            // A buffer cut is not a real gable end. Preserve the footprint
+            // and height but never build a second ridge along the tile seam.
+            if(raw.some(([x,y])=>x<0||y<0||x>1||y>1)){
+              delete outer.roofShape;outer.clipped=true;
+            }
             survey.buildings.push(outer);
           }
         }
       } else {
         const kind=String(props.get('class')??'minor'),width=widths.get(kind);
         if(!width||props.get('brunnel')==='tunnel'||props.get('structure')==='tunnel')continue;
+        const bridge=props.get('brunnel')==='bridge'||props.get('structure')==='bridge'||props.get('bridge')==='yes';
         for(const line of paths(geom,extent)){
+          // Preserve the full continuous centreline so intermediate nodes
+          // do not send the bridge back down to water level.
+          let span:Survey['roads'][number]|undefined;
           for(let j=1;j<line.length&&streets<2000;j++){
             const ends=segment(line[j-1],line[j]);
-            if(!ends)continue;
-            survey.roads.push({id:id+'-'+features++,line:ends.map(point),kind,width});
+            if(!ends){span=undefined;continue;}
+            const [a,b]=ends.map(point),last=span?.line.at(-1);
+            if(span&&last&&last[0]===a[0]&&last[1]===a[1])span.line.push(b);
+            else{
+              const road={id:id+'-'+features++,line:[a,b],kind,width,...streetStyle(k=>props.get(k),bridge),...(bridge?{bridge:true}:{})};
+              survey.roads.push(road);
+              if(bridge)span=road;
+            }
             streets++;
           }
         }
       }
     }
-  });
+  }
+  if(doors.size)for(const b of survey.buildings){
+    if(b.clipped||b.closed)continue;
+    const i=b.ring.findIndex(p=>doors.get(key(p)));
+    if(i>=0)b.publicDoor=i;
+    else if(b.ring.some(p=>doors.has(key(p))))b.closed=true;
+  }
+  if(crossings.size)for(const road of survey.roads){
+    road.line.forEach((p,i)=>{
+      const kind=crossings.get(key(p));
+      if(kind)(road.crossings??=[]).push([i,kind]);
+    });
+  }
   return survey;
+}
+
+// Synchronous reader for imports and tooling. The flight loop uses short,
+// cancellable slices so an entire city tile never owns the next frame.
+export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
+  const steps=decodeTile(p,bytes);
+  for(;;){
+    const step=steps.next();
+    if(step.done)return step.value;
+  }
+}
+
+async function yieldToGame(){
+  const scheduler=(globalThis as typeof globalThis & {scheduler?:{yield?:()=>Promise<void>}}).scheduler;
+  if(scheduler?.yield)await scheduler.yield();
+  else await new Promise<void>(resolve=>setTimeout(resolve,0));
+}
+
+export async function streamVectorTile(p:Tile,bytes:Uint8Array,signal:AbortSignal,
+  pause:()=>Promise<void>=yieldToGame,clock=()=>performance.now()){
+  const steps=decodeTile(p,bytes);
+  for(;;){
+    signal.throwIfAborted();
+    const until=clock()+1.6;
+    do{
+      const step=steps.next();
+      if(step.done)return step.value;
+    }while(clock()<until);
+    await pause();
+  }
 }

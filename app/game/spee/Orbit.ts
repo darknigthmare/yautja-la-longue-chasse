@@ -1,4 +1,5 @@
-import {earthDayMap,marbleAsset} from './blueMarble';
+import {dayAtlas} from './blueMarble';
+import {earthAsset,lunarDisc,orbitTexture} from './localMedia.ts';
 import {zoomCenter} from './globeZoom.ts';
 import {satelliteShader} from './globeDetail.ts';
 import { earthSampling } from './earthSampling';
@@ -12,10 +13,7 @@ import { OrbitLabels, type Pin } from './OrbitLabels';
 import { bridgeFrame, isBridgeSite } from './BridgeAtlas';
 import { isRivieraOrigin, rivieraFrame } from './RivieraAtlas';
 
-// The optional offline build embeds the local, licensed resources.
-declare const SPEE_EMBEDDED: Record<string,string> | undefined;
-export const earthAsset=(name:string)=>name.startsWith('may/')?marbleAsset(name):typeof SPEE_EMBEDDED==='undefined'
-  ? '/game/spee/'+(['blue-marble-200405.jpg','night-2012.png','stars.json'].includes(name)?'earth/':'solar/')+name : SPEE_EMBEDDED[name];
+export {earthAsset};
 const RAD = Math.PI / 180;
 const FOV = 43;
 const HALF_VIEW = Math.tan(FOV * RAD / 2);
@@ -519,6 +517,7 @@ export class Orbit {
   private readonly canvas: HTMLCanvasElement;
   private readonly previousTouchAction: string;
   private readonly globe: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
+  private readonly daylight:ReturnType<typeof dayAtlas>;
   private readonly dayMap: THREE.Texture;
   private readonly nightMap: THREE.Texture;
   private readonly cursor = new THREE.Vector3();
@@ -560,21 +559,14 @@ export class Orbit {
       this.distance=this.zoomTarget;
     }
     this.scene.background = new THREE.Color(0x020810);
-    const loader = new THREE.TextureLoader();
-    const load = (name: string) => {
-      const texture = loader.load(earthAsset(name), map => {
-        if (this.disposed) { map.dispose(); return; }
-        this.loaded++;
-      }, undefined, () => { if (!this.disposed) this.lastError = 'Carte orbitale indisponible · ' + name; });
-      texture.wrapS = THREE.RepeatWrapping;
-      return texture;
-    };
-    this.dayMap = load(earthDayMap(renderer.capabilities.maxTextureSize));
-    this.nightMap = load('night-2012.png');
-    this.moonMap = loader.load(earthAsset('moon.jpg'), map => {
-      if (this.disposed) map.dispose();
-      else this.mappedMoon = true;
-    }, undefined, () => { if (!this.disposed) this.lastError = 'Texture lunaire indisponible'; });
+    const ready=()=>{this.loaded++;};
+    const unavailable=()=>{this.lastError='Carte orbitale indisponible';};
+    this.daylight=dayAtlas(renderer.capabilities.maxTextureSize,ready,unavailable);
+    this.dayMap=this.daylight.map;
+    this.nightMap=orbitTexture('night-2012.png',ready,unavailable);
+    this.moonMap=orbitTexture(lunarDisc,()=>{this.mappedMoon=true;},
+      ()=>{this.lastError='Texture lunaire indisponible';});
+    this.moonMap.wrapS=THREE.ClampToEdgeWrapping;
     const material = new THREE.ShaderMaterial({
       vertexShader: screenVertex, fragmentShader: globeFragment, transparent: true,
       depthWrite: false, depthTest: false,
@@ -917,6 +909,7 @@ export class Orbit {
       uniforms.galacticCore.value.copy(direction(-28.9362,266.4051)).applyMatrix4(frame.stars);
     }
     uniforms.mappedMoon.value = this.mappedMoon;
+    this.daylight.refine(2*this.halfView*Math.max(1,aspect)*this.distance);
     this.ground.update(this.distance,this.lat,this.lon,point??this.destination,this.camera.position,2*this.halfView*Math.max(1,aspect),this.renderer.capabilities.maxTextureSize);
     uniforms.shift.value = this.shift;
     uniforms.viewSize.value.set(this.halfView*aspect,this.halfView);

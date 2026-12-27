@@ -1,3 +1,4 @@
+import {ExoFieldView} from './ExoFieldView';
 import * as T from 'three';
 import tuning from './data/exoHuntTuning.json';
 import {falconPath, plantedReady, techTuning, type PlantedKind} from './exoTech';
@@ -34,6 +35,7 @@ const discard = (root: T.Object3D) => { root.removeFromParent(); root.traverse(o
 /** Everything that leaves the bracelet, and what it shows above the wrist. Reads the rules, never drives them. */
 export class ExoTechView {
   readonly root = new T.Group();
+  private readonly field = new ExoFieldView();
   private readonly relics = new ExoRelicView();
   private readonly pools: Record<Machine, T.Group[]>;
   private readonly falcon = falconModel();
@@ -76,7 +78,7 @@ export class ExoTechView {
     this.drops = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), new T.MeshBasicMaterial({color: 0x4aa8ff, fog: false, toneMapped: false}), DROPS);
     this.stain = new T.Mesh(puddle(), new T.MeshBasicMaterial({vertexColors: true, side: T.DoubleSide, ...skin, blending: T.NormalBlending, polygonOffset: true, polygonOffsetFactor: -2}));
     for (const m of [this.relief, this.pips, this.drops, this.cable]) m.frustumCulled = false;
-    this.root.add(...Object.values(this.pools).flat(), this.falcon, this.hook, this.cable, this.map, ...this.blast, this.wave, this.drops, this.stain, this.relics.root);
+    this.root.add(...Object.values(this.pools).flat(), this.falcon, this.hook, this.cable, this.map, ...this.blast, this.wave, this.drops, this.stain, this.field.root, this.relics.root);
     this.hide();
   }
 
@@ -104,6 +106,7 @@ export class ExoTechView {
     const ease = (k: number) => 1 - Math.exp(-dt * k), at = (p: ExoPoint) => { const q = v.chart.position(p); return q.setY(v.surface(q.x, q.z)); };
     const eye = v.feet.clone().setY(v.feet.y + tuning.aim.eyeM), ahead = new T.Vector3(Math.sin(v.yaw), 0, -Math.cos(v.yaw)), side = new T.Vector3(Math.cos(v.yaw), 0, Math.sin(v.yaw));
     this.planted(tech, now, v, at, eye);
+    this.field.update(tech, now, at, v.places, still);
 
     // The fan of blades and the lid of the bracelet.
     this.fan += (Number(tech.shield !== null) - this.fan) * ease(tech.shield === null ? 14 : 20);

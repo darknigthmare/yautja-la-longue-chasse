@@ -204,3 +204,88 @@ test('Optional remote transport uses a single catalog, sends no credentials, pre
   assert.equal(seen.length,3);
   assert.equal(tiles.status().errors,1);
 });
+
+test('OSM tags retain only bounded structural attributes and leave an elevated walkway clear',async t=>{
+  const {flightRoof}=await import('../app/game/spee/planetObstacles.ts');
+  const crossing=[[2024,2034],[2072,2034],[2072,2062],[2024,2062]];
+  const keys=['building:levels','render_min_height','roof:shape','roof:height','building:material','building:colour','roof:colour','name'];
+  const values=[5,6,'gabled','2 m','brick','#778899','javascript:PRIVATE','PRIVATE'];
+  const tags=keys.flatMap((_,i)=>[i,i]);
+  const data=readVectorTile(cell,Uint8Array.from(layer('building',[
+    {type:3,parts:[crossing],tags},
+    {type:3,parts:[[[-50,70],[80,70],[80,120],[-50,120]]],tags},
+  ],keys,values)));
+  const [b,clipped]=data.buildings;
+  assert.equal(b.height,15);assert.equal(b.minHeight,6);
+  assert.equal(b.levels,5);assert.equal(b.roofShape,'gabled');
+  assert.equal(b.roofHeight,2);assert.equal(b.material,'brick');
+  assert.equal(b.wallColor,'#778899');assert.equal(b.roofColor,undefined);
+  assert.equal(clipped.roofShape,undefined);
+  assert.equal(JSON.stringify(data).includes('PRIVATE'),false);
+  streamedRegions.set(data.id,data);
+  t.after(()=>streamedRegions.delete(data.id));
+  assert.equal(flightRoof(f.lat,f.lon,.42,2.4),null);
+  assert.ok(flightRoof(f.lat,f.lon,9)>0);
+});
+
+test('vegetation has a separate budget, clips rings, keeps holes and assigns a boundary tree only once',async t=>{
+  const {citySurveys}=await import('../app/game/spee/planetObstacles.ts');
+  const stems=[[0,117],[4096,38],[401,400],[401,400],[-20,40]].map(p=>[p]);
+  const tree={type:1,parts:stems,tags:[0,0]};
+  const data=readVectorTile(cell,Uint8Array.from([
+    ...layer('poi',[tree],['class'],['tree']),
+    ...layer('natural',[tree],['natural'],['tree']),
+    ...layer('landcover',[building],['class'],['wood']),
+    ...layer('landuse',[{...building,tags:[0,1]}],['class'],['forest','industrial']),
+    ...layer('building',[building],['render_height'],[45]),
+  ]));
+  assert.equal(data.trees.length,2);
+  assert.equal(data.trees[0][0],data.bounds[0]);
+  assert.equal(data.buildings[0].id,blank.id.slice(4)+'-0');
+  assert.equal(data.parks.length,1);
+  assert.equal(data.parks[0].cover,'forest');
+  streamedRegions.set(data.id,data);
+  t.after(()=>streamedRegions.delete(data.id));
+  const d=citySurveys(f.lat,f.lon,10).find(d=>d.id===data.id);
+  const mid=d.locate(f.lat,f.lon),wood=d.locate(f.lat+.001,f.lon);
+  assert.equal(d.greenAt(mid.x,mid.z),undefined);
+  assert.equal(d.greenAt(wood.x,wood.z),'forest');
+
+  const lots=readVectorTile(cell,Uint8Array.from([
+    ...layer('natural',[{...tree,parts:Array.from({length:600},(_,i)=>[[i,70]])}],['class'],['tree']),
+    ...layer('landuse',Array(310).fill(building),['class'],['orchard']),
+    ...layer('building',[building],['render_height'],[45]),
+    ...layer('road',[line],['class'],['service']),
+  ]));
+  assert.equal(lots.parks.length,256);assert.equal(lots.trees.length,512);
+  assert.equal(lots.buildings.length,1);assert.equal(lots.roads.length,2);
+});
+
+test('bridge segments share a single span while ordinary roads and tunnels keep their existing rules',()=>{
+  const parts=[[[24,60],[70,60],[350,65],[510,65]]];
+  const bridge={type:2,parts,tags:[0,0,1,1]};
+  const data=readVectorTile(cell,Uint8Array.from(layer('transportation',[
+    bridge,{...bridge,tags:[0,0,1,2]},line,
+  ],['class','brunnel'],['footway','bridge','tunnel'])));
+  assert.equal(data.roads.length,3);
+  assert.equal(data.roads[0].bridge,true);
+  assert.equal(data.roads[0].line.length,4);
+  assert.ok(data.roads.slice(1).every(r=>!r.bridge&&r.line.length===2));
+});
+
+test('traffic and public entrances match a shared MVT vertex regardless of layer order, without nearest guesses',()=>{
+  const ring=[[1600,1600],[2100,1600],[2500,1600],[2500,2500],[1600,2500]];
+  const tile=access=>readVectorTile(cell,Uint8Array.from([
+    ...layer('building',[{type:3,parts:[ring]}]),
+    ...layer('transportation',[{type:2,parts:[[[1500,1100],[2100,1100],[2500,1100]]],tags:[0,0,1,1]}],['class','maxspeed'],['primary','25 mph']),
+    ...layer('entrance',[{type:1,parts:[[[2100,1600]]],tags:[0,0,1,1]}],['entrance','access'],['main',access]),
+    ...layer('transportation_point',[{type:1,parts:[[[2100,1100]],[[2500,1101]]],tags:[0,0,1,1]}],['highway','crossing'],['crossing','traffic_signals']),
+  ]));
+  const publicTile=tile('yes');
+  assert.equal(publicTile.buildings[0].publicDoor,1);
+  assert.equal(publicTile.roads[0].speedKmh,40);
+  assert.deepEqual(publicTile.roads[0].crossings,[[1,'lights']]);
+  assert.deepEqual(publicTile.roads[1].crossings,[[0,'lights']]);
+  assert.equal(tile('private').buildings[0].closed,true);
+  assert.equal(tile('private').buildings[0].publicDoor,undefined);
+});
