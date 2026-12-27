@@ -144,3 +144,38 @@ test('generated ports use their own identity, recover mid-walk and reject a save
   assert.equal(nearService(a.interior),'scope');
   assert.equal(a.interior.guide,false);
 });
+test('blocks keep their size and turn every face outwards; the hall keeps its walkways clear and the port its dimensions',async()=>{
+  const out=await build({stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
+    export {block} from './Panels';export {portModel} from './stationPort';export {concourse,roof} from './stationHall';
+    export {enterStation,stationBlocked,deckElevation} from './stationInterior';export * as T from 'three';`},
+    bundle:true,format:'esm',platform:'node',write:false});
+  const kit=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].text).toString('base64')),{T}=kit;
+  const g=kit.block(2,1,.5),p=g.attributes.position,n=g.attributes.normal,v=[0,1,2].map(()=>new T.Vector3()),face=new T.Vector3();
+  g.computeBoundingBox();assert.deepEqual(g.boundingBox.getSize(new T.Vector3()).toArray(),[2,1,.5]);assert.equal(p.count,132);
+  for(let i=0;i<p.count;i+=3){
+    v.forEach((a,k)=>a.fromBufferAttribute(p,i+k));face.crossVectors(v[1].clone().sub(v[0]),v[2].clone().sub(v[0]));
+    assert.ok(face.length()>0&&face.dot(v[0].clone().add(v[1]).add(v[2]))>0);
+    for(let k=0;k<3;k++)assert.ok(face.dot(new T.Vector3().fromBufferAttribute(n,i+k))>0);
+  }
+  const port=kit.portModel(ports[0].bodies.find(b=>b.kind==='station').id),box=new T.Box3().setFromObject(port.root,true);
+  assert.equal(port.wheel.name,'orbital-drum');assert.ok(box.max.x<330&&box.max.z<170&&box.min.z>-210,JSON.stringify(box));
+  const drawing=new Proxy({},{get:()=>()=>{},set:()=>true});
+  globalThis.document={createElement:()=>({getContext:()=>drawing})};
+  try{
+    for(const station of ports){
+      const log=enter(station),s=log.interior,hall=kit.concourse(s,station.name);s.cart=99;s.gate=1;
+      let triangles=0;const seen=new T.Vector3();
+      hall.updateMatrixWorld(true);hall.traverse(o=>{
+        if(!o.isMesh)return;const q=o.geometry.attributes.position;triangles+=(o.geometry.index?.count??q.count)/3;
+        if(o.parent.name!=='quai'&&o.parent.name!=='voute')return;
+        // Nothing solid at the height of a body where a body may stand.
+        for(let i=0;i<q.count;i++){
+          seen.fromBufferAttribute(q,i);const y=seen.y-kit.deckElevation(seen.z);
+          if(y>.3&&y<2.1&&Math.abs(seen.z)<13)assert.ok(kit.stationBlocked(s,seen.x,seen.z),seen.toArray().map(a=>a.toFixed(2)).join());
+        }
+      });
+      assert.ok(triangles>60000&&triangles<260000,String(triangles));
+    }
+    assert.ok(kit.roof(0)>6&&kit.roof(11.9)<4.6);
+  }finally{delete globalThis.document;}
+});

@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9990,
-  "bytes": 3689784563,
+  "files": 9983,
+  "bytes": 3689600982,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -2320,8 +2320,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 788260,
-      "sha256": "22b4f002617dce1846bcefdfa572f367ce1cdb45ba3aae72bd125dec96c41c6c"
+      "bytes": 786689,
+      "sha256": "2ae7a83c65a7a602288a32a4766f7f35af3dd45ebb2e17cace134af9017c4126"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -3220,8 +3220,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1332404,
-      "sha256": "bf6f73d2533e129d7a17c28487c8173b7d31b16ea2a99dd65116b57a9454b93d"
+      "bytes": 1332222,
+      "sha256": "ab9f820112ac7b22ce8c7cea9f711f03d163063de7ebc76c329d57436157688e"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -5402,16 +5402,6 @@
       "path": "app/game/WarpRealtimeV207.tsx",
       "bytes": 4782,
       "sha256": "af696ff908be27f4b2b0f60b80c353cfa33b87b92137ed2225d60735105772d3"
-    },
-    {
-      "path": "app/game/WeaponCraftPanelV1.module.css",
-      "bytes": 1991,
-      "sha256": "07ebd5197f63f080b0294f98b11d29e127d8b2a8f98aa40452f522d4fb256054"
-    },
-    {
-      "path": "app/game/WeaponCraftPanelV1.tsx",
-      "bytes": 5481,
-      "sha256": "dc86c75d8337e84b82615f72fb06456e05cf08a978cdca27706150de0d610ec4"
     },
     {
       "path": "app/game/WeaponModelGameplayDetails.tsx",
@@ -8019,11 +8009,6 @@
       "sha256": "a248f43590dc662b12f8f131daf994c10128a39344594ea58003d6b8d974d0e4"
     },
     {
-      "path": "app/game/data/weaponCraftV1.json",
-      "bytes": 3938,
-      "sha256": "72a23fa92adb5c71ebbc623cb63b4b954a2107c80059ed6ec55e257988fe7f3a"
-    },
-    {
       "path": "app/game/data/yautjaArchiveColorPalettes.json",
       "bytes": 445137,
       "sha256": "90a9ac8b2db9f16b1c385013ffc92d853009d6b91d00d8d4c178dcd959c11365"
@@ -8065,8 +8050,8 @@
     },
     {
       "path": "app/game/data/yautjaHunters.json",
-      "bytes": 34362,
-      "sha256": "35852f4b28f040a57d3f9277589357e1942f9281ba15da54867dbf044121651a"
+      "bytes": 21734,
+      "sha256": "426afce3bb78de4be86536dd71f5f798afd2a85ff1473a2bf87cbaa7d934de88"
     },
     {
       "path": "app/game/data/yautjaKin.json",
@@ -11075,8 +11060,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 197908,
-      "sha256": "6dd2af7ed90a9505ec497afba9db6c923658e782593759e97e70139c760f40a5"
+      "bytes": 197413,
+      "sha256": "bc464b93da8f0668091c545930d7e13656108adb234e0b63856bfb1e9c57199b"
     },
     {
       "path": "app/game/ship-level.css",
@@ -11250,8 +11235,8 @@
     },
     {
       "path": "app/game/spee/ExoArsenalModels.ts",
-      "bytes": 79509,
-      "sha256": "247c0d9f68f14f4ffc7b5f6d36f7bd8bba534cd98fc7ca1dd7b6a39be458e67c"
+      "bytes": 66709,
+      "sha256": "a0893fdcb69fd27ca7a76bf3304a8e292fa42822af554eeee708ac186db1b8b4"
     },
     {
       "path": "app/game/spee/ExoArsenalPortraits.ts",
@@ -11335,8 +11320,8 @@
     },
     {
       "path": "app/game/spee/ExoCombatView.ts",
-      "bytes": 44713,
-      "sha256": "e20296d8e1ed203011f20cdfda0aaa2fd66b5674c47f49cf2e5baef06eda885b"
+      "bytes": 43091,
+      "sha256": "a64b75efeb503ab2dd7bd69416abf07caa0bdeafbc061e2f8e85501e2adf8dc8"
     },
     {
       "path": "app/game/spee/ExoEventHud.module.css",
@@ -11745,8 +11730,8 @@
     },
     {
       "path": "app/game/spee/Panels.ts",
-      "bytes": 3601,
-      "sha256": "76f1b0cb0c114e2845c6544a5269a39dbfd0e3ecd34e51280aa30e93aded9029"
+      "bytes": 5327,
+      "sha256": "3457082ebca1bf5a3ec7641b129fa06bddaaa93f2177b5e4c547bf5484d5b8a2"
     },
     {
       "path": "app/game/spee/PilotSeat.ts",
@@ -12075,8 +12060,8 @@
     },
     {
       "path": "app/game/spee/StationInteriorView.ts",
-      "bytes": 12669,
-      "sha256": "99eba7fbfa03225bc6b7ff194945910f6a11b90910e17fee33e907f4136fad4f"
+      "bytes": 6340,
+      "sha256": "12562185f6b85b3efe76f9e0430cdf232789e063c01663bd81eaac3a02a7b57e"
     },
     {
       "path": "app/game/spee/StreetMap.tsx",
@@ -12290,8 +12275,8 @@
     },
     {
       "path": "app/game/spee/data/exoArsenal.json",
-      "bytes": 15881,
-      "sha256": "56e6e2ff28a748ec9682aadeeaf7c0653e1b842a54d7c58f5d128da5c68422ff"
+      "bytes": 13877,
+      "sha256": "48d74dbe91a08d854070257dc3a3763e8f63fe573d96e626c0d65f70789a33a9"
     },
     {
       "path": "app/game/spee/data/exoBanned.json",
@@ -12680,8 +12665,8 @@
     },
     {
       "path": "app/game/spee/exoArsenal.ts",
-      "bytes": 5880,
-      "sha256": "6097df4712870d53a4bee2dd41800bd4dd8c5b8ff813b6dd1c48af73d8ba58bc"
+      "bytes": 5852,
+      "sha256": "0dc501577791003e35f8a25ef4b23a16b2530baf4a7d25b2813307ab7e5d6573"
     },
     {
       "path": "app/game/spee/exoBanned.ts",
@@ -13590,8 +13575,8 @@
     },
     {
       "path": "app/game/spee/starModels.ts",
-      "bytes": 4877,
-      "sha256": "a02f4a09adebb8a7f9bc31efbf4f94f587ec90e94ecda5a1cc1e20e060f22c26"
+      "bytes": 2347,
+      "sha256": "65b9e344235969bcbf164c6256498577183180682881c0498828bcf5a28e27ab"
     },
     {
       "path": "app/game/spee/starNoise.ts",
@@ -13614,9 +13599,19 @@
       "sha256": "677510381f128d6f9ea2579b2a9c72c0cd7168fa0d114af59783d890f39db19f"
     },
     {
+      "path": "app/game/spee/stationHall.ts",
+      "bytes": 24898,
+      "sha256": "5ce6a2d1b2609d278e2681be8e1a3c7fb962a0c7bb7be1d4d91d44e65592ca1b"
+    },
+    {
       "path": "app/game/spee/stationInterior.ts",
       "bytes": 12023,
       "sha256": "0be4ab43853a43ae8f5cb1fe44898bc78d046057e1bd24f3fe8f1991972341c2"
+    },
+    {
+      "path": "app/game/spee/stationPort.ts",
+      "bytes": 10991,
+      "sha256": "d327ac6825e3815d314a041dc8883d3190f40d58f9a7e014dff529e48ec6531f"
     },
     {
       "path": "app/game/spee/stellarVisibility.ts",
@@ -13690,28 +13685,13 @@
     },
     {
       "path": "app/game/spee/yautjaArmour.ts",
-      "bytes": 33307,
-      "sha256": "a2d6200ddd87d3d853a2a0f7583ba41696426023fc39bf1b5bd6edf7851214e6"
-    },
-    {
-      "path": "app/game/spee/yautjaAttire.ts",
-      "bytes": 52710,
-      "sha256": "a1145d8cd2cade5a7d3e24f450e0e7b60d40c67657ebab6bd66700bf72a9ec0d"
+      "bytes": 33100,
+      "sha256": "92bbdd4bf87692fa599fe5132ecbb88b7ca06e9342732d54f9c66ddc73dcb105"
     },
     {
       "path": "app/game/spee/yautjaBody.ts",
       "bytes": 26611,
       "sha256": "9641601f8900a052fb23a0450af43acaf8f2bf95792b508ba0756a8770e2764a"
-    },
-    {
-      "path": "app/game/spee/yautjaCast.ts",
-      "bytes": 7898,
-      "sha256": "c9fb2a3da98ed3de24be87d7d34c03928c8f174ca20d502b266bf34445128452"
-    },
-    {
-      "path": "app/game/spee/yautjaCrests.ts",
-      "bytes": 30947,
-      "sha256": "d0ab2b5463410eb32a19a340a0bc01274c81e5c519900d6f94eb553a3df34ddb"
     },
     {
       "path": "app/game/spee/yautjaFleet.ts",
@@ -13734,14 +13714,9 @@
       "sha256": "c46ad0174062e3e2666dc739eb7b518591da503db6f26c0d981bab9c5ddd3ed0"
     },
     {
-      "path": "app/game/spee/yautjaHelms.ts",
-      "bytes": 22876,
-      "sha256": "6db3dca7932f24a031e2b31226ce66a46f0ec860a485ff687769d69cfb11c9da"
-    },
-    {
       "path": "app/game/spee/yautjaHunter.ts",
-      "bytes": 15700,
-      "sha256": "865d1f85b86bf67965e8aab0bfd01681fb97fd4e27c5520ffa6790f3c241da64"
+      "bytes": 15274,
+      "sha256": "fcc7a27b28ec143aa6f8a6afb43c687831078d90619e02d7d574d825f85414cf"
     },
     {
       "path": "app/game/spee/yautjaLocks.ts",
@@ -13750,8 +13725,8 @@
     },
     {
       "path": "app/game/spee/yautjaMasks.ts",
-      "bytes": 31322,
-      "sha256": "9c069433a3c57340034d5e74561d58ef373b75f10dc5884d62ae84de1c6fa547"
+      "bytes": 37873,
+      "sha256": "a315d5972f56dce30a1c6ee6e51dd1f88bc976ce693d030229375eefe9a8e7e4"
     },
     {
       "path": "app/game/spee/yautjaMedicomp.ts",
@@ -13772,11 +13747,6 @@
       "path": "app/game/spee/yautjaReach.ts",
       "bytes": 2055,
       "sha256": "e40b254b658890b06baf7d7123cb08ac056d980c0ea66bfadbc5dfbce92218d7"
-    },
-    {
-      "path": "app/game/spee/yautjaRegalia.ts",
-      "bytes": 49226,
-      "sha256": "8b3e893f422ad982de2ba8b44977ecde12f4dc1f9e99285d02222f3c5adfa172"
     },
     {
       "path": "app/game/spee/yautjaRoster.ts",
@@ -13975,8 +13945,8 @@
     },
     {
       "path": "app/game/systems/arsenal.ts",
-      "bytes": 32628,
-      "sha256": "dd8ef2b01886d32df67c349d849466b9144af3c2edd9fadd61a7d37f45312764"
+      "bytes": 32001,
+      "sha256": "85ab63685f9c32a54c63b7b65d384ed68c25c3e3a92bc22579a50fead5c21cd5"
     },
     {
       "path": "app/game/systems/ashExpeditionInput.ts",
@@ -14725,8 +14695,8 @@
     },
     {
       "path": "app/game/systems/clanWarHeroContractV116.ts",
-      "bytes": 13934,
-      "sha256": "44561cc4c5c5f9272b05c2d6aa3d727a49e9065b6d94218635f81450fdbd24e2"
+      "bytes": 13764,
+      "sha256": "ade2b64fd77af1197a585edec6acd06923bb1e0cc0b3a7a448462f661578eccd"
     },
     {
       "path": "app/game/systems/clanWarInterposeV145.ts",
@@ -17540,8 +17510,8 @@
     },
     {
       "path": "app/game/systems/huntSystems.ts",
-      "bytes": 76946,
-      "sha256": "e35b62618579cb4737453c923edee4290c86bf72d973ce116035393ffe29e482"
+      "bytes": 76625,
+      "sha256": "1561fda451baa5cd98b62dd3fc38cf459f4c8ceae128a0fbefc11d7687892d42"
     },
     {
       "path": "app/game/systems/huntTacticalOrdersV25.ts",
@@ -19370,8 +19340,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingNativeResumeV14.ts",
-      "bytes": 65798,
-      "sha256": "215848a9a12e75654dc682c1b8f8a20394fc38ca7229653ed27206622990f552"
+      "bytes": 65562,
+      "sha256": "5877d2a16bbed77048c81003aac5d3be8770658a06bb8509f7e7bde92fe02bda"
     },
     {
       "path": "app/game/systems/shipBoardingNativeSessionV13.ts",
@@ -19964,14 +19934,9 @@
       "sha256": "c150f53cc5525e0448911ab36c72071d17a37b2126aa1e35e428303cf5b5a714"
     },
     {
-      "path": "app/game/systems/weaponCraftV1.ts",
-      "bytes": 10167,
-      "sha256": "b5574ffd1ecd6fb0037c08315b86d20495644fbea630af3f860d145b81521aee"
-    },
-    {
       "path": "app/game/systems/weaponModelGameplay.ts",
-      "bytes": 53829,
-      "sha256": "0089289e7882a4b866892c1f362a723d814e52278e2029ac9da4027add9df62a"
+      "bytes": 53778,
+      "sha256": "94261d9e4f0017fe4bbd29bcd7e9005757f01ce975e63696ad45555aa094ba2f"
     },
     {
       "path": "app/game/systems/wolfCastle.ts",
@@ -20135,8 +20100,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 45783,
-      "sha256": "29168972af0aa39f7951bc05dd76a4e1b3bfa05c028ac90ab05ffbba2b2e8bf7"
+      "bytes": 45497,
+      "sha256": "8b6700d097b1a643cc0ae25e443baedae4dafe5e98f0b3a740ab7a1c4aea08db"
     },
     {
       "path": "app/game/useEarthDuelNetGestureV7.ts",
