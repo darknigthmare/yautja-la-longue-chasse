@@ -10,12 +10,12 @@ export const RESERVE_ID = data.system.id;
 export const reserveData = data;
 type XZ = [x: number, z: number];
 export type ReserveWorkKind = 'wall' | 'arch' | 'gantry' | 'shelf' | 'deck' | 'palisade' | 'trunk' | 'stone' | 'idol' | 'fallen' | 'relay' | 'beacon' | 'slab' | 'fin' | 'cargo' | 'ice' | 'wreck' | 'vent' | 'drill' | 'bones' | 'nest'
-  | 'tier' | 'rampart' | 'tribune' | 'blade' | 'stele' | 'tilt' | 'kerb'
+  | 'tier' | 'rampart' | 'tribune' | 'blade' | 'stele' | 'tilt' | 'kerb' | 'pods' | 'spire' | 'vault' | 'panel' | 'cradle' | 'coffin' | 'lid' | 'deck'
   | 'cage' | 'sail' | 'camp' | 'post' | 'digger' | 'track' | 'snag'
   | 'block' | 'hall' | 'ziggurat' | 'rim' | 'parapet' | 'stair' | 'bulwark' | 'guard' | 'banner' | 'brazier' | 'bust' | 'leg' | 'berth';
 /** Along a path the third number is the height over the ground. */
 export type ReserveWork = {kind: ReserveWorkKind; at?: XZ; path?: number[][]; ring?: number[]; from?: number; to?: number; r?: number; w?: number; d?: number; h?: number; turn?: number;
-  /** Metres over the ground: it only dresses the place, nobody stands on it. `tilt`: degrees, for what hangs askew. */ air?: number; tilt?: number; /** Which stack of blocks. */ form?: number; /** What crowns the roof of a hall. */ crest?: string};
+  /** Metres over the ground: it only dresses the place, nobody stands on it. `tilt`: degrees, for what hangs askew. */ air?: number; tilt?: number; /** Which stack of blocks; for a rack of pods, the sum of 1, 2, 4, 8 for the bays that hold a body of their own. */ form?: number; /** What crowns the roof of a hall. */ crest?: string};
 type Stroke = {path?: number[][]; at?: number[]; r?: number[]; w?: number; h: number; soft: number};
 export type ReserveHazard = {kind: 'sinkhole' | 'thorns' | 'shards' | 'steam'; at: XZ; r: number; dps: number};
 export type ReservePlace = {id: string; name: string; at: XZ; r: number; note: string};
@@ -185,6 +185,12 @@ export class ReserveCountry {
   }
   /** How far the drawn earth sinks here, so that it never shows through the steps laid over it. */
   under(x: number, z: number) { return this.stairs.some(s => Math.sqrt(far2(s.seg, x, z)) < s.w / 2 - .4 && !past) ? .34 : 0; }
+  /** How far under a roof one stands: 0 in the open, 1 two metres inside. */
+  roof(x: number, z: number) {
+    let k = 0;
+    for (const w of this.world.works) if (w.kind === 'lid') { const a = (w.turn ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), u = x - w.at![0], v = z - w.at![1]; k = Math.max(k, clamp(Math.min(w.w! / 2 - Math.abs(u * c + v * s), w.d! / 2 - Math.abs(v * c - u * s)) / 2)); }
+    return k;
+  }
   /** Is anything built within `m` metres? */
   near(x: number, z: number, m: number) { return this.top(x, z) > 0 || this.top(x + m, z) > 0 || this.top(x - m, z) > 0 || this.top(x, z + m) > 0 || this.top(x, z - m) > 0; }
   /** Ground and works together, without the small lumps: what people see over and walk on. */

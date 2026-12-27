@@ -1,4 +1,4 @@
-import {ARENA_KEY, arenaRival, arenaStart, arenaTitle, arenaTuning, clockLeft, flat, hitTarget, newArena, openBout, readArena, rivalFoe, settle, standing, stepArena, strikeTarget, trapAt,
+import {captiveBy, ARENA_KEY, arenaRival, arenaStart, arenaTitle, arenaTuning, clockLeft, flat, hitTarget, newArena, openBout, readArena, rivalFoe, settle, standing, stepArena, strikeTarget, trapAt,
   type ArenaBout, type ArenaCue, type ArenaOrder, type ArenaRegister, type LostBy} from './exoArena';
 import {bannedInLine, type BannedFoe} from './exoBanned';
 import {blowIn, type ExoHuntEvent} from './exoHunt';
@@ -103,7 +103,7 @@ export class ExoArenaSession {
   readout(log: SpaceLog) {
     const g = this.ground(log); if (!g?.e.onFoot) return null;
     const b = this.bout, [a, c] = ARENA.council, far = Math.hypot(g.at.x - a, g.at.z - c), way = Math.atan2(a - g.at.x, g.at.z - c) - g.e.heading, trap = b && trapAt(b);
-    return {title: arenaTitle(this.register), hears: this.hears(log), stone: {distance: far, turn: Math.atan2(Math.sin(way), Math.cos(way))},
+    return {title: arenaTitle(this.register), hears: this.hears(log), captive: b ? null : captiveBy(g.at.x, g.at.z), stone: {distance: far, turn: Math.atan2(Math.sin(way), Math.cos(way))},
       bout: b && {name: b.line.name, kind: b.line.kind, phase: b.phase, tier: b.line.tier, stage: b.stage, of: b.line.kind === 'melee' ? 1 : Math.max(1, b.line.rivals.length), left: Math.ceil(clockLeft(b)), faults: b.faults, done: b.done, goal: arenaTuning.training.goal, outside: b.outside > 0,
         trap: trap ? {state: trap.state, on: Math.hypot(g.at.x - trap.x, g.at.z - trap.z) < trap.r} : null,
         foes: b.foes.filter(f => f.leaving === undefined || b.line.kind === 'melee').map(f => { const q = flat(g.k, f.at), turn = Math.atan2(q.x - g.at.x, g.at.z - q.z) - g.e.heading; return {id: f.id!, name: f.who.name, hp: f.hp / f.full, mode: f.leaving === undefined ? f.mode : 'down' as const, distance: Math.hypot(q.x - g.at.x, q.z - g.at.z), turn: Math.atan2(Math.sin(turn), Math.cos(turn))}; })}};

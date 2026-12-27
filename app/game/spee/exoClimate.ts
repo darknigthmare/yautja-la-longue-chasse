@@ -17,10 +17,10 @@ export const furyOf = (front: number) => {
   return t * t * (3 - 2 * t);
 };
 
-export type ShelterKind = 'ship' | 'camp' | 'cave' | 'street' | 'lee';
+export type ShelterKind = 'ship' | 'camp' | 'cave' | 'street' | 'roof' | 'lee';
 /** `share` is what still reaches the hunter: 0 under a roof, 1 in the open. */
 export type Shelter = {kind: ShelterKind; share: number} | null;
-export const shelterName: Record<ShelterKind, string> = {ship: 'Sous la navette', camp: 'Près du feu', cave: 'Sous terre', street: 'Entre les murs', lee: 'Sous le vent'};
+export const shelterName: Record<ShelterKind, string> = {ship: 'Sous la navette', camp: 'Près du feu', cave: 'Sous terre', street: 'Entre les murs', roof: 'Sous un toit', lee: 'Sous le vent'};
 /** Rock cuts the wind, never a gas or a ray. */
 export const behindRock = (c: Climate): Shelter => c.wind ? {kind: 'lee', share: data.shelter.lee} : null;
 

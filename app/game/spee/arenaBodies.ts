@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {COAT, Morph, type V} from './exoMorph';
 import {bank, colour as c, fold, layered, mix, type ReserveHues} from './exoStone';
+import {captiveWork} from './captiveBodies';
 import {reserveRoll, workWidth, type ReserveWork} from './exoReserve';
 
 /** Bodies of the arena, in metres. References: the oval enclosure of a 2025 comic story (two storeys of arched stands,
@@ -91,7 +92,7 @@ export function arenaWork(m: Morph, w: ReserveWork, path: number[][], ground: (x
     case 'stele': stele(m, w.r!, w.h!, h, seed); return true;
     case 'tilt': tilt(m, w, h, roll); return true;
     case 'kerb': m.rock([0, .3, 0], [w.r! * 1.05, w.h! - .2, w.r!], {paint: layered('#6d5a48', '#b59370'), coat: COAT.stone, seed: seed}); return true;
-    default: return false;
+    default: return captiveWork(m, w, roll, seed);
   }
 }
 

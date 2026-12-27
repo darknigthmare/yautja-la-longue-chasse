@@ -75,6 +75,15 @@ export type ArenaBout = {
 };
 export type ArenaInput = Omit<BannedInput, 'wait' | 'open' | 'clear'> & {/** Health left, and the most of it. */ health: number; full: number; high: number};
 const {hz, trap, training} = data;
+/** Those who sleep in the hall beside the ring: each once killed a hunter. `at`: where they stand, `turn`: degrees they face, from the north. */
+export type Captive = {id: string; name: string; what: string; text: string; at: number[]; turn: number; tall?: number; body?: string; skin?: string; coat?: string; legs?: string; hair?: string};
+export const CAPTIVES = data.hall.captives as readonly Captive[];
+/** Whose pod the hunter stands before. */
+export function captiveBy(x: number, z: number): Captive | null {
+  let best: Captive | null = null, near = Infinity;
+  for (const c of CAPTIVES) { const d = Math.hypot(x - c.at[0], z - c.at[1]); if (d < (c.body ? data.hall.readM : data.hall.beastM) && d < near) { near = d; best = c; } }
+  return best;
+}
 /** Metres of the plan of the country. */
 export function flat(k: ReserveCountry, p: ExoPoint) { const {up} = surfaceFrame(p), r = k.radius; return k.local(up.x * r, up.y * r, up.z * r); }
 const centre = (b: ArenaBout): [number, number] => b.line.kind === 'lesson' ? [training.at[0], training.at[1]] : [0, 0];

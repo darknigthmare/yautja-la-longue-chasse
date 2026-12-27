@@ -56,5 +56,13 @@
     {"id": "campaign-rukh", "name": "Rukh Quatre-Sceaux", "tier": 5, "style": "Étau à quatre mains", "family": "heavy", "gesture": "hands", "entry": "Ses quatre avant-bras s’ouvrent devant le harnais", "wrist": "elder"},
     {"id": "campaign-drehl", "name": "Drehl, la Corne noire", "tier": 5, "style": "Contre du champion", "family": "counter", "gesture": "bow", "entry": "Elle incline la tête et dégage la ligne de sa corne", "wrist": "falcon"},
     {"id": "campaign-tharek", "name": "Tharek des Braises", "tier": 5, "style": "Briseur de garde", "family": "heavy", "gesture": "roar", "entry": "Il prend le centre du cercle et rugit", "wrist": "super-twin", "pole": "quarter-staff"}
-  ]
+  ],
+  "hall": {"readM": 3.4, "beastM": 7, "guards": [{"at": [-190.4, 50.4], "turn": 70, "arm": "none"}, {"at": [-190.9, 54.2], "turn": 100, "arm": "none"}, {"at": [-163.6, 67.6], "turn": 0, "arm": "spear"}, {"at": [-146.4, 46.6], "turn": 100, "arm": "spear"}],
+    "captives": [
+      {"id": "skene", "name": "Halvard Skene", "what": "Pêcheur des glaces", "text": "Deux nuits sur une banquise, un harpon, et le chasseur est resté sous la glace.", "at": [-155.25, 44.88], "turn": 180, "body": "homme-chemise", "skin": "#b08468", "coat": "#4f5449", "legs": "#3b352b", "hair": "#a58d62", "tall": 1.86},
+      {"id": "dunn", "name": "Mirela Dunn", "what": "Pilote de secours", "text": "Elle a fait tomber son appareil sur celui qui la suivait, puis elle est sortie du feu.", "at": [-174.75, 44.88], "turn": 180, "body": "femme-tshirt", "skin": "#a5745a", "coat": "#6f756c", "legs": "#39423f", "hair": "#1d1613", "tall": 1.72},
+      {"id": "amari", "name": "Josué Amari", "what": "Sergent d’une guerre oubliée", "text": "Son unité a disparu en une heure. Il a tenu jusqu’à l’aube et gardé une lame qui n’était pas à lui.", "at": [-174.75, 59.12], "turn": 0, "body": "soldat", "skin": "#6f4a35", "coat": "#50563f", "legs": "#474b38", "hair": "#17110e", "tall": 1.8},
+      {"id": "hamasaki", "name": "Teru Hamasaki", "what": "Bûcheron", "text": "Il ne savait pas ce qu’il avait tué. Il l’a enterré, et il a prié pour lui.", "at": [-199.25, 59.12], "turn": 0, "body": "ouvrier", "skin": "#b98d6b", "coat": "#5b3f2c", "legs": "#383a36", "hair": "#120f0d", "tall": 1.7},
+      {"id": "bete", "name": "Sans nom", "what": "Bête aux huit bras", "text": "Elle a vidé un vaisseau entier. Personne n’a encore demandé à l’affronter.", "at": [-203.6, 52], "turn": 90}
+    ]}
 }

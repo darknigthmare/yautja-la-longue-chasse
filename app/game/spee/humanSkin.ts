@@ -5,7 +5,7 @@ import bodies from '../data/humanBodiesV1.json' with {type: 'json'};
 import {armHumanV1, holdGunV1, humanDetailV1, humanRigV1, humanUrlV1, tintHumanV1, type HumanRigV1} from '../isles/islesHumanBodyV1.ts';
 
 /** The modelled bodies of the reserve's people (scripts/blender), worn over the joints that already walk, kneel and fall. */
-type Who = {body: string; weapon: string; skin: string; coat: string; legs: string; hair: string};
+export type Who = {body: string; weapon: string; skin: string; coat: string; legs: string; hair: string};
 export type HumanSkin = {rig: HumanRigV1; mats: T.MeshStandardMaterial[]; muzzle: T.Object3D; k: number};
 export const preySkin = (id: string) => (bodies.preys as Record<string, Who | undefined>)[id];
 /** Height of a hip joint over the ground, in the units of the shared joints. */
@@ -13,8 +13,8 @@ const HIP = .965, files = new Map<string, Promise<T.Group>>();
 const file = (name: string) => { let had = files.get(name); if (!had) { had = new GLTFLoader().loadAsync(humanUrlV1(name)).then(g => g.scene); had.catch(() => files.delete(name)); files.set(name, had); } return had; };
 
 /** Dresses a joint figure once the files are there. Without them (offline build, lost network) the sculpted figure stays. */
-export async function dressHuman(group: T.Group, id: string, worn: (skin: HumanSkin) => void): Promise<void> {
-  const who = preySkin(id); if (!who || typeof document === 'undefined') return;
+export async function dressHuman(group: T.Group, id: string, worn: (skin: HumanSkin) => void, who = preySkin(id)): Promise<void> {
+  if (!who || typeof document === 'undefined') return;
   let made: [T.Group, T.Group]; try { made = await Promise.all([file(who.body), file(bodies.preysModel)]); } catch { return; }
   if (!group.parent) return;
   const model = clone(made[0]) as T.Group, rig = humanRigV1(model), source = made[1].getObjectByName(who.weapon), fore = source?.getObjectByName(who.weapon + '-avant'); if (!rig || !source || !fore) return;

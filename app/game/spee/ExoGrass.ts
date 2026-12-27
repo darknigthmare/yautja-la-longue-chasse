@@ -4,12 +4,15 @@ import tuning from './data/exoSky.json';
 import type {ExoChart} from './ExoGround';
 import type {FloraUniforms} from './exoFlora';
 import {TURF_GLSL} from './exoSoil';
-import {clearingKey,spatialHash,surfaceFrame,type ExoClearing,type ExoPoint} from './exoTerrain';
+import {clearingKey,spatialHash,surfaceFrame,type ExoClearing,type ExoPoint,type ExoTerrain} from './exoTerrain';
 
 type Lawn={height:number;width:number};
 type Cell={p:ExoPoint;h:number[];seed:number;bare:boolean};
 type Patch={matrix:T.Matrix4;x:number;y:number;z:number;thick:number};
 const capacity=1500,near=17;
+
+/** Nothing grows under the roofs of a country. */
+const indoors=(t:ExoTerrain,q:{x:number;y:number;z:number})=>{const k=t.country,l=k?.local(q.x,q.y,q.z);return !!l&&l.far<k!.reach&&k!.roof(l.x,l.z)>0;};
 
 /** Low growth around the hunter. Patches belong to fixed cells of the world, blades stand only
  * where the soil shader paints turf, lean with the wind of the hunt and part under the feet. */
@@ -113,7 +116,7 @@ export class ExoGrass{
             z:(f.up.z+f.east.z*u*k+f.north.z*v*k)*radius});
           const [c,d,g]=[at(0,0),at(1,0),at(0,1)];
           cell={p,h:[c,d,g].map(q=>terrain.base(q.x,q.y,q.z)),seed:spatialHash(i,column,7,terrain.seed),
-            bare:[c,d,g].some(q=>terrain.cut(q.x,q.y,q.z)>0||!!terrain.opening?.(q.x,q.y,q.z))||Math.abs(terrain.stream(c.x,c.y,c.z))<1};
+            bare:[c,d,g].some(q=>terrain.cut(q.x,q.y,q.z)>0||!!terrain.opening?.(q.x,q.y,q.z)||indoors(terrain,q))||Math.abs(terrain.stream(c.x,c.y,c.z))<1};
           this.cells.set(key,cell);
         }
         if(cell.bare||this.patches.length>=capacity)continue;

@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 /** What the surface shader does with a point of the body. */
-export const COAT = {skin: 0, horn: 1, crest: 2, foliage: 3, blade: 4, bark: 5, shell: 6, cloth: 7, flesh: 8, stone: 9, metal: 10, glass: 11} as const;
+export const COAT = {skin: 0, horn: 1, crest: 2, foliage: 3, blade: 4, bark: 5, shell: 6, cloth: 7, flesh: 8, stone: 9, metal: 10, /** Metal that is looked after: stained, never rusted. */ alloy: 10.25, glass: 11} as const;
 /** How a point moves. Read by `LIVE_GLSL`, once per vertex, on the graphics card. */
 export const RIG = {still: 0, leg: 1, tail: 2, head: 3, jaw: 4, wing: 5, sway: 6, lobe: 7, arm: 8, wave: 9} as const;
 /** kind, phase, weight along the part (0 at its root), strength. `at` is its joint. */
@@ -146,13 +146,13 @@ export class Morph {
     return this;
   }
   /** A thin skin stretched over a grid, `at(u, v)` in 0..1: a membrane, a wing. Both of its faces are drawn. */
-  sheet(at: (u: number, v: number) => V, across: number, down: number, o: {paint: (u: number, v: number) => T.Color; coat?: number; rig?: Rig; ao?: number}) {
+  sheet(at: (u: number, v: number) => V, across: number, down: number, o: {paint: (u: number, v: number) => T.Color; coat?: number; rig?: Rig; ao?: number; glow?: number}) {
     const nu = this.n(across, 4), nv = this.n(down, 2);
     for (const face of [0, 1]) {
       const first = this.p.length / 3;
       for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
         const u = i / nu, v = j / nv;
-        this.put(vec(at(u, v)), o.paint(u, v), o.ao ?? .85, o.coat ?? COAT.crest, 0, o.rig, u);
+        this.put(vec(at(u, v)), o.paint(u, v), o.ao ?? .85, o.coat ?? COAT.crest, o.glow ?? 0, o.rig, u);
         if (i && j) { const d = first + i * (nv + 1) + j, c = d - 1, b = d - nv - 1, a = b - 1; this.index.push(...(face ? [a, b, c, b, d, c] : [a, c, b, b, c, d])); }
       }
     }

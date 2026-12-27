@@ -292,6 +292,21 @@ async function arenaNight(){
   await stand([-5,12],[4,-14]);await g.shot('261-cercle-et-cube');await stand([0,6],[0,-28]);await g.shot('262-tribune');await page.evaluate(()=>window.speeReserve.face(-62,64,'reserve-lune'));await pause(1800);await g.shot('263-lune');await stand([9,103],[0,91]);await g.shot('264-entrainement');await stand([3,95],[0,91]);await wait('[data-arena-hears]');
   await key('e');await wait('[data-arena="council"]');await page.locator('[data-arena-leave]').click();await wait('[data-spee="hangar"]');await pause(900);await g.shot('265-retour');await g.context.close();
 }
+/** The hall of the captives beside the ring: its aisle, the sleepers, the beast, the red room. `SPEE_QA_LIEUX` picks views. */
+async function captiveHall(){
+  const g=await open('captifs'),{page,key,pause}=g;page.setDefaultTimeout(150000);
+  await page.evaluate(s=>window.speeAboard(s),{x:19.4,z:129.8,yaw:-2.52});await page.evaluate(()=>window.speeMount());
+  await page.locator('[data-spee="atlas"]').waitFor({state:'attached'});await page.locator('[data-spee-action="interact"]').click();await pause(1200);
+  await page.getByText('Descendre à la Fosse').first().waitFor();await key('e');await page.locator('[data-arena="ground"]').waitFor({state:'attached'});await pause(3000);
+  const only=process.env.SPEE_QA_LIEUX?.split(',');
+  for(const [label,at,look,pitch,who] of [['500-nef-de-loin',[-128,8],[-176,48],.1],['501-entree',[-138,51],[-200,52],.12],['502-allee',[-166,54],[-200,51],.1],['503-dormeur',[-155.25,47.9],[-155.25,44],.06,'skene'],['504-dormeuse',[-174.75,47.9],[-174.75,44],.04,'dunn'],
+    ['505-sergent',[-174.75,56.1],[-174.75,60],.05,'amari'],['506-bete',[-197.5,52],[-205,52],.14,'bete'],['507-gardes-et-caisson',[-186.6,49],[-190.9,50.9],-.02],['508-chambre-rouge',[-157,56.5],[-160,66],.04],['509-lune',[-150,51],[-60,60],.1]]){
+    if(only&&!only.includes(label.slice(0,3)))continue;
+    await page.evaluate(([a,l,p])=>window.speeReserve.stand(a[0],a[1],l,p),[at,look,pitch]);await pause(who?4500:2600);
+    if(who)await page.locator(`[data-captive="${who}"]`).waitFor();await g.shot(label);
+  }
+  await g.context.close();
+}
 /** Down to the first city from the council of the hall: its quays, its streets, a word with those who live there, and back. */
 const cityViews=[['451-avenue',[186,100],[76,-138],.12],['452-carrefour',[40,164],[62,34],.1],['453-grand-escalier',[40,152],[40,74],.14],['454-panorama',[70,-129],[-60,300],-.1],['455-pyramide',[76,-40],[76,-138],.3],['456-temple',[-42,-126],[-42,-176],.1],
   ['457-bas-quartiers',[40,66],[-60,240],-.12],['458-marche',[-316,96],[-353,128],.04],['459-forges',[-122,112],[-138,152],.1],['460-esplanade',[-446,36],[-438,82],.3],['461-memoire',[-426,-88],[-426,-130],.1],['462-gouffre',[-196,221],[-120,330],-.5],['463-vieux-foyer',[-532,112],[-566,96],.04],['464-jambes',[-520,170],[-556,186],.16],['465-soleils',[93.6,-131],[400,-130],.3]];
@@ -974,6 +989,7 @@ const scenes={
   },
   async salles(){await clanRooms(['porte','salle']);},
   async arene(){await arenaNight();},
+  async captifs(){await captiveHall();},
   async cite(){await firstCity();},
   async reserve(){await reserveHunt('vharuun','Vharuun',[['220-racines',[-392,112],[-250,20]],['221-cercle',[380,300],[448,318]],['222-balise',[580,-150],[612,-178]],['223-gue',[60,150],[110,60]]]);},
   async reserveavar(){await reserveHunt('avar-kesh','Avar’Kesh',[['225-couronnes',[-172,-228],[-60,-160]],['226-charnier',[190,215],[240,250]],['227-balise-avar',[525,-10],[560,-28]]]);},

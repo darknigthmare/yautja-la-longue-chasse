@@ -256,6 +256,11 @@ export class ExoView{
     this.medic.root.visible=shown;this.medic.settle(body.register);
     this.medic.update({k:Math.max(0,k),slot:this.wounded,kit:session.kitOfCare,time,dt,surface,body:body.register,still:this.world.still.matches});
   }
+  /** How far under a roof of the country the hunter stands. */
+  private indoors(e:{lat:number;lon:number},radius:number,h:number){
+    const k=this.terrain?.country;if(!k||h>12)return 0;
+    const p=mul(surfaceFrame(e).up,radius),l=k.local(p.x,p.y,p.z);return l.far<k.reach?k.roof(l.x,l.z):0;
+  }
   private gait(feet:T.Vector3,dt:number){
     const way=Math.hypot(feet.x-this.stood.x,feet.z-this.stood.z);this.stood.copy(feet);
     if(dt>0&&way<1.6)this.pace=T.MathUtils.damp(this.pace,Math.min(11,way/dt),12,dt);
@@ -373,12 +378,14 @@ export class ExoView{
     try{
       this.sky.render(renderer,c,{...f,...surfaceOrbit(e,b,f.time)});
       const session=foot?hunt?.session:undefined,vision=session?.vision??'bare',lens=lensOf(vision),masked=!!lens,{air}=this;
-      const tier=this.world.tier,weather=exoWeather(b,e,f.time);
+      const tier=this.world.tier,outside=exoWeather(b,e,f.time),indoors=this.indoors(e,b.radius,h),weather=indoors?{...outside,fall:outside.fall*(1-indoors),fury:outside.fury*(1-indoors),grit:outside.grit*(1-indoors),fog:outside.fog*(1-.6*indoors),flash:outside.flash*(1-indoors)}:outside;
       const own=identityOf(b),at3=mul(surfaceFrame(e).up,b.radius),land=palette(b,this.terrain.province(at3.x,at3.y,at3.z));
       const axes=chart?.axes??surfaceFrame(e),bearing=exoWind({system:f.systemId,body:b.id},missionJD(s));
       air.update({discs:this.sky.discs,suns:this.sky.others,world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:land[2],
         weather,bearing,time:f.time,dt,coverage:1-seenFromAbove(h),lens,
         warmth:session?.thermal?groundWarmth(groundContrast(b.biome)):0,tier});
+      // Under a roof the sky no longer lights anything: what is left comes from the lamps.
+      if(indoors&&!masked){air.key.intensity*=1-.94*indoors;air.fill.intensity*=1-.8*indoors;}
       air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit+(e.underground?0:19*weather.fury))/(3100+h*4.8);
       air.uniforms.exoMist.value=masked?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
       air.floor.value=pos.y;

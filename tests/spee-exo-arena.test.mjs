@@ -115,3 +115,14 @@ test('la session appelle au bord de la pierre, joue la soirée, l’écrit et so
   const now = {events: [], dodging: true, veiled: false, health: 90, full: 100, high: 0}; for (let i = 0; i < 40 * 7; i++) s.step(log, dt, now); assert.equal(s.readout(log).bout.phase, 'fight'); assert.equal(s.readout(log).bout.foes.length, 1); assert.ok(!s.hears(log));
   s.bout.foes[0].hp = 0; s.bout.foes[0].mode = 'down'; for (let i = 0; i < 40 * 5 && s.bout; i++) s.step(log, dt, now); assert.ok(s.result.won && s.result.reward && s.care); s.persist(); assert.equal(JSON.parse(map.get(api.ARENA_KEY)).won, 1); assert.ok(!('honour' in JSON.parse(map.get(api.ARENA_KEY))));
 });
+test('la nef des captifs : un toit qui abrite, une allée libre, chaque dormeur à sa vitre', () => {
+  const {CAPTIVES, captiveBy} = api, racks = ARENA.works.filter(w => w.kind === 'pods');
+  for (let x = -200; x <= -150; x += 5) { if (Math.abs(x + 187) > 4) assert.equal(k.top(x, 52), 0, 'allée ' + x); assert.equal(k.roof(x, 52), 1); }
+  assert.equal(k.roof(-140, 52), 0); assert.equal(k.roof(0, 0), 0); assert.equal(k.top(-159.5, 59.8), 0, 'la chambre rouge reste ouverte sur l’allée');
+  const levels = [-200, -180, -160].map(x => k.floor(x, 52)); assert.ok(Math.max(...levels) - Math.min(...levels) < .05, 'sol plat');
+  // A sleeper of flesh stands in a bay that its rack keeps empty.
+  for (const c of CAPTIVES.filter(c => c.body)) assert.ok(racks.some(w => { const s = w.turn === 180 ? -1 : 1, u = (c.at[0] - w.at[0]) * s, bay = Math.round(u / 2.5 + 1.5); return Math.abs(u - (bay - 1.5) * 2.5) < .01 && bay >= 0 && bay < 4 && w.form >> bay & 1 && Math.abs((c.at[1] - w.at[1]) * s - 1.88) < .01; }), c.id);
+  assert.equal(racks.reduce((n, w) => n + [0, 1, 2, 3].filter(i => w.form >> i & 1).length, 0), 4);
+  assert.equal(new Set(CAPTIVES.map(c => c.id)).size, 5); assert.equal(captiveBy(-155.25, 47.5).id, 'skene'); assert.equal(captiveBy(-176, 52), null); assert.equal(captiveBy(-198, 52).id, 'bete');
+  const said = JSON.stringify(CAPTIVES); assert.ok(!/predator|yautja|dutch|naru|harrigan/i.test(said));
+});
