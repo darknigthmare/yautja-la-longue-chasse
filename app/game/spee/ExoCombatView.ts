@@ -120,6 +120,8 @@ export class ExoCombatView {
   /** Main weapon: before the eye, in the fist of the far body, in the air or the ground, at rest on the back. */
   private held!: Hold;
   private farHeld!: Hold;
+  /** The second blade of a pair, in the other hand, near and far. */
+  private twin?: Hold; private farTwin?: Hold;
   /** From the grip to the butt of the weapon in the hand. */
   private butt = 0;
   private flown!: Hold;
@@ -211,11 +213,17 @@ export class ExoCombatView {
       this.far.position.set(.06, -.13, -.1); this.far.rotation.set(-Math.PI / 2, 0, 0); this.far.scale.set(1.5, 1.35, FAR);
     }
     if (main !== kit.main.id) {
-      if (main) for (const h of [this.held, this.farHeld, this.flown, this.slung]) discard(h.model);
+      if (main) for (const h of [this.held, this.farHeld, this.flown, this.slung, this.twin, this.farTwin]) if (h) discard(h.model);
+      this.twin = this.farTwin = undefined;
       this.held = hold(kit.main.id); this.farHeld = hold(kit.main.id, FAR); this.flown = hold(kit.main.id, 1.4); this.slung = hold(kit.main.id, 1.1); this.butt = new T.Box3().setFromObject(this.farHeld.model).max.z;
       this.root.add(this.flown.model);
       if (kit.main.arm) { this.left.add(this.held.model); this.held.model.position.set(0, .012, -.07); this.held.model.visible = true; }
       else { this.right.add(this.held.model); this.held.model.position.set(.004, -.05, -.17); }
+      if (kit.main.pair) {
+        this.twin = hold(kit.main.id); this.farTwin = hold(kit.main.id, FAR); this.left.add(this.twin.model); this.twin.model.position.set(-.004, -.05, -.17);
+        // Crossed on the back.
+        const other = weaponModel(kit.main.id); other.position.x = .035; other.rotation.x = -.9; this.slung.model.add(other);
+      }
       this.stow(kit);
     }
     this.mount();
@@ -236,6 +244,7 @@ export class ExoCombatView {
     trunk.getObjectByName('elbow1')!.add(this.far); trunk.add(this.slung.model);
     if (this.kit.main.arm) { const {model} = this.farHeld; trunk.getObjectByName('elbow-1')!.add(model); model.position.set(0, -.27, -.02); model.rotation.set(-Math.PI / 2, 0, 0); }
     else trunk.add(this.farHeld.model);
+    if (this.farTwin) trunk.add(this.farTwin.model);
     this.body.userData.cloaked = undefined;
   }
 
@@ -305,6 +314,7 @@ export class ExoCombatView {
     const {main} = this.kit;
     this.root.visible = shown;
     if (!shown) this.flash.intensity = 0;
+    if (!shown && this.farTwin) this.farTwin.model.visible = false;
     if (!shown) this.far.visible = this.farHeld.model.visible = this.slung.model.visible = false;
     this.jolt = Math.max(0, this.jolt - dt * 2.7);
     this.scan = Math.max(0, this.scan - dt * 1.3);
@@ -348,17 +358,18 @@ export class ExoCombatView {
     this.held.model.visible = main.arm ? true : fist; this.farHeld.model.visible = main.arm ? !first : fist;
     this.slung.model.visible = !main.arm && !fist && !hunt.spear;
     // A fist closes on what it holds.
-    const right = fist || !!gun && gun.arm === 'right', left = !!gun && (gun.arm === 'bow' || gun.w.mount === 'back') || fist && !!main.two && own;
+    const right = fist || !!gun && gun.arm === 'right', left = !!gun && (gun.arm === 'bow' || gun.w.mount === 'back') || fist && (!!main.two && own || !!main.pair);
     close(hunter, 1, right); close(hunter, -1, left); close(this.rig, 1, right); close(this.rig, -1, left);
     const mine = own && style || main.style, euler = turn(mine, back, across, u, swing?.phase === 'active', first, this.euler);
     if (idle) euler.set(main.style === 'thrust' || main.style === 'spin' && !!main.two ? first ? .16 : 1.2 : main.style === 'lash' ? .3 : .9, 0, first ? -1 : 0, 'YXZ');
     if (idle && stance === 'raise') euler.set(first ? .5 : 1.45, 0, 0, 'YXZ');
     if (idle && pose && hands.idle!.slot === 'main') idleWeapon(euler, pose);
     if (!main.arm) { this.held.model.rotation.copy(euler); this.farHeld.model.rotation.copy(euler); }
+    for (const t of [this.twin, this.farTwin]) if (t) { t.model.visible = fist; t.model.rotation.set(euler.x, -euler.y, -euler.z, euler.order); }
     const whip = main.style === 'lash' ? idle && pose?.whip ? pose.whip : own ? swing!.phase === 'active' ? smoothstep(u, 0, .5) : swing!.phase === 'startup' ? .22 * back : 1 - smoothstep(u, .25, .85) : 0 : 0;
     if (main.style === 'lash') { lash(this.held.model, whip, time); lash(this.farHeld.model, whip, time); }
     for (const h of [this.held, this.farHeld]) { const ram = h.model.getObjectByName('ram'); if (ram) ram.position.z = own ? .07 * back - .15 * across : 0; }
-    this.sweep(eye, side, axis, camera, first, thrust ? style : swing?.arm, swing?.phase, u, cut ? undefined : main.glow ? main.family === 'plasma' ? 0x7f9dff : main.style === 'lash' ? 0xb4ff70 : 0x9fe6ff : undefined);
+    this.sweep(eye, side, axis, camera, first, thrust ? style : swing?.arm, swing?.phase, u, cut ? undefined : main.glow ? main.family === 'plasma' ? 0x7f9dff : main.style === 'lash' ? 0xb4ff70 : main.style === 'sweep' ? 0xff4a2c : 0x9fe6ff : undefined);
     const home = hunt.spear?.home;
     this.fly(dt, hunt.spear ? view.spear : undefined, home === undefined ? undefined : {k: T.MathUtils.clamp((now - hunt.spear!.called!) / (home - hunt.spear!.called!), 0, 1), to: eye.clone().addScaledVector(side, .3).add(new T.Vector3(0, -.3, 0))});
     const {tech} = hunt;
@@ -406,6 +417,8 @@ export class ExoCombatView {
       if (pose && !busy) idleNear(this.right, this.left, pose, narrow);
       if (gun) { if (!own) drawNear(gun.arm === 'bow' ? this.left : this.right, restOf(this.kit, gun.slot), gun.out, narrow, gun.arm === 'bow' ? -1 : 1); this.launchers.grip(gun, hunter, e.pitch, pose && hands.idle!.slot === gun.slot ? r => idleWeapon(r, pose) : undefined, time); }
       else if (grab) drawNear(this.right, restOf(this.kit, 'main'), out, narrow);
+      // The other blade answers the first: both arms open, then cross.
+      if (main.pair && fist && !busy || main.pair && own) { const {position: p, rotation: r} = this.right; this.left.position.set(-p.x, p.y - .035 * across, p.z + .05 * across); this.left.rotation.set(r.x, -r.y, -r.z); }
       if (guard) { this.left.position.lerp(new T.Vector3(-.13 * narrow, -.17, -.42), guard); this.left.rotation.set(.75 * guard, -.5 * guard, -.85 * guard); }
       // The lid is read like a watch: the forearm lies across the chest, its back to the eye.
       if (this.read > .01) { this.left.position.lerp(new T.Vector3(-.2 * narrow, -.2 - bob, -.52), this.read); this.left.quaternion.slerp(reading, this.read); }
@@ -449,6 +462,8 @@ export class ExoCombatView {
       if (hunt.taking) { hunter.children[0].rotation.x -= .24; hunter.children[0].position.y -= .05; }
       if (now < hunt.dodgeUntil) hunter.children[0].rotation.x -= .34 * Math.sin(Math.PI * (1 - (hunt.dodgeUntil - now) / body.dodgeTicks));
       if (gun) this.launchers.grip(gun, hunter, e.pitch, pose && hands.idle!.slot === gun.slot ? r => idleWeapon(r, pose) : undefined, time);
+      if (main.pair && fist && (own || !busy)) { other.rotation.set(arm.rotation.x, -arm.rotation.y, -arm.rotation.z); bend.rotation.set(elbow.rotation.x, -elbow.rotation.y, -elbow.rotation.z); }
+      if (this.farTwin && fist) { bend.updateWorldMatrix(true, false); hunter.children[0].worldToLocal(bend.localToWorld(this.farTwin.model.position.set(0, -.36, -.03))); }
       // The weapon follows the fist and keeps its own bearing, whatever the arm does.
       if (fist) { elbow.updateWorldMatrix(true, false); hunter.children[0].worldToLocal(elbow.localToWorld(this.farHeld.model.position.set(0, -.36, -.03)));
         if (pose?.plant && idle && hands.idle!.slot === 'main') { const p = this.farHeld.model.position, gap = hunter.children[0].position.y + p.y - this.butt; p.y -= Math.max(0, gap) * pose.e; } }
@@ -463,7 +478,7 @@ export class ExoCombatView {
     this.flash.intensity = 0;
     if (main.glow && this.held.model.visible) { this.flash.position.copy(eye).addScaledVector(side, .3).addScaledVector(axis, first ? .9 : .6); this.flash.intensity = this.motion?.matches ? 2 : style ? 9 : 4; }
     const {light} = this.launchers;
-    if (light.power) { this.flash.position.copy(light.at); this.flash.color.copy(light.color); this.flash.intensity = light.power; } else this.flash.color.setHex(0x9beaff);
+    if (light.power) { this.flash.position.copy(light.at); this.flash.color.copy(light.color); this.flash.intensity = light.power; } else this.flash.color.setHex(main.glow && main.style === 'sweep' ? 0xff5236 : 0x9beaff);
     this.drawSparks(dt);
   }
 
@@ -554,5 +569,5 @@ export class ExoCombatView {
     this.veiledAt = time; this.rig.userData.cloaked = cloaked; this.reveal.update(dt, time, kind, still); this.launchers.reveal.update(dt, time, kind, still);
     this.cloth.update(Number(cloaked), fresh ? 9 : dt, time, kind, 1.1, still);
   }
-  dispose() { this.rites.dispose(); this.sparks.dispose(); this.launchers.dispose(); for (const g of [this.near, this.far, this.held.model, this.farHeld.model, this.flown.model, this.slung.model]) discard(g); }
+  dispose() { this.rites.dispose(); this.sparks.dispose(); this.launchers.dispose(); for (const g of [this.near, this.far, this.held.model, this.farHeld.model, this.flown.model, this.slung.model, this.twin?.model, this.farTwin?.model]) if (g) discard(g); }
 }
