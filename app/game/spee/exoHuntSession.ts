@@ -21,6 +21,7 @@ import {finishing,
 import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
 import {codeStanding, isFault, worldCode} from './exoHonor';
 import {FirstOuting} from './exoFirstOuting';
+import type {PartnerPose} from './exoPartySession';
 import type {ExoRitesSession} from './exoRitesSession';
 import {atTrophyWall, exoCarried, exoResidentId, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
 import type {ResidentControl} from './biosphere';
@@ -259,7 +260,7 @@ export class ExoHuntSession {
   coreReady(log: SpaceLog) { return exoCoreReady(this.hunt, log); }
 
   /** Returns the log to adopt. Same object when nothing changed. */
-  step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram' | 'hound'>): SpaceLog {
+  step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram' | 'hound' | 'party'>): SpaceLog {
     this.time += seconds;
     if (this.body.step(seconds)) this.say('Une entaille s’est refermée', 'good');
     if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
@@ -525,5 +526,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {reserve?: ReserveScene | null; arena?: ArenaScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
+export type HuntScene = {party?: PartnerPose[]; reserve?: ReserveScene | null; arena?: ArenaScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

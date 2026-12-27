@@ -348,7 +348,7 @@ const scenes={
   },
   async charge(){
     const g=await open('charge');
-    await g.start({...home,animals:[stalker(13)],surveyed:['stalker']});
+    await g.start({...home,animals:[stalker(26)],surveyed:['stalker']});
     await g.meet('tell','05-annonce');await g.go();
     await g.at('[data-mode=charge]','06-charge');
     await g.context.close();
@@ -524,7 +524,7 @@ const scenes={
   /** The guided first hunt: the tool in hand, a charge read to its end, then the hunter who already knows. */
   async premiere(){
     const g=await open('premiere'),{page}=g;page.setDefaultTimeout(60000);
-    await g.start({...home,third:false,animals:[stalker(11)],surveyed:['stalker'],hunt:{health:100,kits:1}});
+    await g.start({...home,party:null,third:false,animals:[stalker(11)],surveyed:['stalker'],hunt:{health:100,kits:1}});
     await page.locator('[data-outing=tool]').waitFor();await g.shot('240-outil');
     await g.key('o');await page.locator('[data-outing=read]').waitFor();
     await g.at('[data-outing-read="1"]','241-une-charge-lue');await g.go();
@@ -1472,6 +1472,39 @@ const scenes={
       (report.chien??={})[breed]={state:await state(),distance:Number(await page.locator('[data-hound]').getAttribute('data-hound-distance'))};
       await g.key('y');await page.locator('[data-hound-order=heel]').waitFor();
       await g.context.close();
+    }
+  },
+  /** Saar and Vek: out of the shuttle, on the trail, around the beast, in the way of a charge, down and tended, then on their page. */
+  async compagnons(){
+    const pick=(process.env.SPEE_QA_LIEUX??'suivre,piste,couvrir,soin,page,tactile').split(','),near={...home,third:true,party:['saar','vek'],sky:{biome:process.env.SPEE_QA_BIOME||'jungle',sun:.6,cover:.25},quality:process.env.SPEE_QA_QUALITY||'high'};
+    const there=p=>p.locator('[data-party="2"]').waitFor(),face=async(g,id)=>{for(let i=0;i<4;i++){const t=await g.page.locator('[data-partner='+id+']').getAttribute('data-partner-turn');if(Math.abs(+t)>.15)await g.turn(+t,0,.5);}};
+    if(pick.includes('suivre')){
+      const g=await open('compagnons',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(200000);await g.start({...near,animals:[],hunt:{health:100,kits:1}});await there(page);
+      await g.pause(3500);await face(g,'saar');await g.pause(600);await g.shot('270-a-vos-cotes');await face(g,'vek');await g.pause(400);await g.shot('271-vek');
+      await page.keyboard.down('w');await g.pause(1500);await g.shot('272-en-marche');await page.keyboard.up('w');await g.context.close();
+    }
+    if(pick.includes('piste')){
+      const g=await open('piste',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(400000);await g.start({...near,animals:[stalker(34,0)],hunt:{health:100,kits:1}});await there(page);await page.getByRole('button',{name:'Je connais la chasse'}).click();
+      await g.key('i');await page.locator('[data-party-order=track]').waitFor();
+      await page.locator('[data-party-point]').waitFor();await face(g,'vek');await g.pause(400);await g.shot('273-vek-montre');
+      await g.key('i');await page.locator('[data-party-holds]').waitFor();const sight=async()=>{for(let i=0;i<4;i++){const a=await page.locator('[data-party-prey]').getAttribute('data-party-prey',{timeout:9000}).catch(()=>0);if(Math.abs(+a)>.1)await g.turn(+a,0,.5);}};await sight();
+      for(let i=0;i<14&&+(await page.locator('[data-party-prey-distance]').getAttribute('data-party-prey-distance').catch(()=>0))>11;i++){await page.keyboard.down('w');await g.pause(700);await page.keyboard.up('w');}
+      await sight();await g.shot('274-le-verrou');await g.context.close();
+    }
+    if(pick.includes('couvrir')){
+      const g=await open('couvrir',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(200000);await g.start({...near,animals:[stalker(13)],hunt:{health:100,kits:1}});await there(page);await page.getByRole('button',{name:'Je connais la chasse'}).click({timeout:9000}).catch(()=>{});
+      await g.key('Shift+I');await page.locator('[data-party-order=guard]').waitFor();await g.turn(.5,0,.5);await page.getByText('brise la charge').first().waitFor();await g.shot('275-charge-brisee');await g.context.close();
+    }
+    if(pick.includes('page')){
+      const g=await open('page-compagnons',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(90000);await g.start({...near,party:['vek'],animals:[],hunt:{health:100,kits:1}});
+      await page.keyboard.press('l');await page.getByRole('button',{name:'Chasseur',exact:true}).click();await g.pause(400);await g.shot('276-page');
+      await page.locator('[data-partner-ask=saar]').click();await page.locator('[data-partner-ask=saar][aria-pressed=true]').waitFor();
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.party'))),{version:1,along:['saar','vek']});await g.context.close();
+    }
+    if(pick.includes('tactile'))for(const [name,size] of [['portrait',[390,844]],['couche',[844,390]]]){
+      const g=await open('compagnons-'+name,{size,touch:true}),{page}=g;page.setDefaultTimeout(120000);await g.start({...near,party:null,quality:'eco',animals:[],hunt:{health:100,kits:1}});await there(page);
+      await page.locator('[data-outing]').waitFor();await g.pause(400);await g.shot('277-'+name);await page.getByRole('button',{name:'Ordres',exact:true}).click();await g.pause(200);await g.shot('278-ordres-'+name);
+      await page.locator('[data-party-act=guard]').click();await page.locator('[data-party-order=guard]').waitFor();await g.context.close();
     }
   },
   /** Three horned hounds: beside the hunter, then all around the beast. */

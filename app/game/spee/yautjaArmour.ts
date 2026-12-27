@@ -14,16 +14,16 @@ export type Suit = {
   shin?: {n: number; knee?: boolean; high?: boolean; /** One edged plate over the knee, hide bands down to the foot. */ bound?: boolean};
   foot: 'bare' | 'sandal' | 'claw' | 'boot';
   belt: 'plates' | 'leather' | 'teeth' | 'wrap' | 'ornate';
-  front?: 'fringe' | 'tasset' | 'scales' | 'spines' | 'cloth' | 'pouches' | 'strips' | 'plaque'; back?: 'fringe' | 'cloth' | 'spines' | 'strips'; skirt?: boolean | 'leaves' | 'robe';
+  front?: 'fringe' | 'tasset' | 'scales' | 'spines' | 'cloth' | 'pouches' | 'strips' | 'plaque'; back?: 'fringe' | 'cloth' | 'spines' | 'strips'; skirt?: boolean | 'leaves' | 'robe' | 'shorts';
   collar?: 'teeth' | 'skulls' | 'chain' | 'gorget' | 'vertebrae' | 'mantle' | 'claws' | 'scarf';
   straps?: 'cross' | 'broad' | 'diagonal' | 'bones';
   cape?: 'cloth' | 'fur' | 'spines';
-  extra?: ('back-skulls' | 'belt-skull' | 'tubes' | 'armbands' | 'pouches' | 'hump' | 'satchel' | 'pack' | 'sash' | 'rope' | 'flasks' | 'cage')[];
+  extra?: ('back-skulls' | 'belt-skull' | 'tubes' | 'armbands' | 'pouches' | 'hump' | 'satchel' | 'pack' | 'sash' | 'girdle' | 'rope' | 'flasks' | 'cage')[];
   /** Two more arms under the first pair. */ four?: boolean;
   /** The side of the hand that was rebuilt in steel. */ fist?: -1 | 1;
   /** Pieces that only this costume has. */ regalia?: RegaliaId;
 };
-const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), {PI, sin, cos, abs} = Math, SIDES = [-1, 1] as const, bone: Stuff = ['#c4b48e', .6, 0], old: Stuff = ['#8f7a55', .7, 0], pit: Stuff = ['#0e0d0d', .7, .1], glyph: Stuff = ['#d8180c', .25, 0];
+const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), {PI, sin, cos, abs, max} = Math, SIDES = [-1, 1] as const, bone: Stuff = ['#c4b48e', .6, 0], old: Stuff = ['#8f7a55', .7, 0], pit: Stuff = ['#0e0d0d', .7, .1], glyph: Stuff = ['#d8180c', .25, 0];
 export const J = (n: 'shoulder' | 'elbow' | 'hip' | 'knee' | 'ankle', s: Side) => `${n}${s}` as Joint;
 
 const skullShape: Volume[] = [{at: [0, .02, .012], r: [.036, .034, .044], k: .01}, {at: [0, -.012, -.02], r: [.024, .026, .02], k: .012}, {at: [0, -.036, -.018], r: [.018, .01, .018], k: .008}, ...SIDES.flatMap((s): Volume[] => [{at: [s * .013, .003, -.036], r: [.0085, .008, .012], k: .003, cut: true, tag: 1}, {from: [s * .024, -.004, -.022], to: [s * .031, 0, .006], r0: .005, r1: .005, k: .006}]), {at: [0, -.012, -.04], r: [.004, .008, .01], k: .003, cut: true, tag: 1}];
@@ -188,6 +188,14 @@ function waist(f: Forge, w: Suit) {
       const a = from + (to - from) * v, y = .1 - u * (long + .06 * sin(v * 9 + from * 5)), r = .15 + out + .05 * u + .012 * abs(sin(v * 13)) * u + l; return V(s * sin(a) * r, y, -cos(a) * r);
     }, stuff, {rows: 9, cols: 14, thick: .006, rim: .12});
   }
+  if (w.skirt === 'shorts') {
+    // Loose breeches to the middle of the thigh, under the flared hem of the tunic.
+    for (const s of SIDES) {
+      f.sheet(J('hip', s), (u, v, l) => { const a = v * PI * 2, r = .108 + .036 * Math.sqrt(u) + .008 * sin(a * 7 + u * 3) * (.35 + u) + l, y = .12 - u * (.35 + .012 * sin(a * 5)), inner = max(0, -s * sin(a)) * .032 * (1 - u); return V(s * .012 + sin(a) * (r - inner), y, -cos(a) * r * 1.04); }, cloth, {rows: 10, cols: 34, thick: .007, rim: .08});
+      f.sheet(J('hip', s), (u, v, l) => { const a = v * PI * 2, r = .146 + .008 * sin(a * 7 + 3) * 1.35 + l, y = -.205 - u * .022; return V(s * .012 + sin(a) * r, y, -cos(a) * r * 1.04); }, trim, {rows: 2, cols: 34, thick: .005, rim: .1});
+    }
+    for (let i = 0; i < 9; i++) { const a = -PI + (i + .5) * PI * 2 / 9; f.sheet('scout', (u, v, l) => { const q = 2 * v - 1, b = a + q * .4 * (1 - .3 * u * u), p = f.over('scout', .115, b, .034 + l); const out = 1 + .38 * u + .05 * (1 - q * q); return V(p.x * out, .115 - u * (.19 - .06 * abs(q)), p.z * out); }, i % 2 ? leather : cloth, {rows: 6, cols: 8, thick: .007, rim: .12}); }
+  } else
   if (w.skirt === 'leaves') {
     // Pointed leaves of hide in three rows, sewn around each hip and free over the loin.
     for (const s of SIDES) for (let row = 2; row >= 0; row--) for (let i = 0; i < 6; i++) {
@@ -225,6 +233,12 @@ function rest(f: Forge, w: Suit) {
     else if (x === 'satchel') { const p = f.over('scout', .06, .5, .07); f.block('scout', [p.x, p.y, p.z], [.2, .13, .09], w.leather, [0, -.5, 0]).block('scout', [p.x * 1.05, p.y + .035, p.z * 1.09], [.2, .06, .07], w.trim, [0, -.5, 0]); f.stud('scout', V(p.x * 1.1, p.y - .01, p.z * 1.28), .011, w.metal); }
     else if (x === 'pack') { f.block('scout', [0, .5, .22], [.26, .34, .13], w.leather).block('scout', [0, .6, .235], [.28, .09, .14], w.trim); for (let i = 0; i < 4; i++) f.add('scout', new T.CylinderGeometry(.024, .024, .24 + .05 * (i % 2), 10).translate(-.09 + i * .06, .76, .23), i % 2 ? w.cloth : w.trim); }
     else if (x === 'sash') { f.belt('scout', .12, .11, ['#7a2622', .95, 0], .026); hang(f, -1, ['#7a2622', .95, 0], {w: .036, w1: .046, long: .62, x: .05, off: .03, ragged: .1, bow: .2}); hang(f, -1, ['#6b1f1c', .95, 0], {w: .028, w1: .034, long: .5, x: .1, off: .036, ragged: .1, bow: .2}); }
+    else if (x === 'girdle') {
+      // A broad rust cloth wound twice around the waist, its end falling between the thighs.
+      const rust: Stuff = ['#7e3518', .93, 0], deep: Stuff = ['#642812', .95, 0];
+      f.sheet('scout', (u, v, l) => { const a = v * PI * 2 - PI, y = .19 - u * .11; return f.over('scout', y, a, .03 + l + .006 * abs(sin(u * 9 + a * 1.5))); }, rust, {rows: 10, cols: 48, thick: .008, rim: .06});
+      hang(f, -1, rust, {w: .058, w1: .072, long: .42, off: .044, ragged: .06, bow: .3}); hang(f, -1, deep, {w: .044, w1: .05, long: .3, x: .02, off: .056, ragged: .08, bow: .3});
+    }
     else if (x === 'rope') for (let i = 0; i < 5; i++) { const g = new T.TorusGeometry(.105 + .006 * (i % 3), .011, 7, 26).scale(.8, 1.25, 1).rotateY(PI / 2).translate(.215 + .016 * i, -.06 + .006 * i, -.02); f.add('scout', g, ['#9a7a4c', .9, 0]); }
     else if (x === 'flasks') for (let i = 0; i < 3; i++) { const p = f.over('scout', .04 - i * .012, .75 + i * .32, .055); f.add('scout', new T.CylinderGeometry(.026, .026, .12, 12).translate(p.x, p.y, p.z), ['#3fb4b8', .15, .1]); for (const k of [-1, 1]) f.add('scout', new T.CylinderGeometry(.031, .031, .026, 12).translate(p.x, p.y + k * .062, p.z), w.trim); }
     else if (x === 'cage') { for (let i = 0; i < 5; i++) for (const s of SIDES) f.cord('scout', [f.over('scout', .6 - i * .055, s * .08, .02), f.over('scout', .585 - i * .055, s * .5, .03), f.over('scout', .6 - i * .05, s * 1.05, .022)], .009, bone, 8); }

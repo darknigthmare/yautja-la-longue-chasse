@@ -104,7 +104,7 @@
         {"titre": "Meute", "etat": "fait"},
         {"titre": "Montures et tournoi", "etat": "reste"},
         {"titre": "Véhicules et garage", "etat": "reste"},
-        {"titre": "Compagnons chasseurs", "etat": "reste"},
+        {"titre": "Compagnons chasseurs", "etat": "fait"},
         {"titre": "Capture vivante et soute", "etat": "reste"},
         {"titre": "Faune et écologie", "etat": "fait"},
         {"titre": "Rangs et épreuves", "etat": "fait"},

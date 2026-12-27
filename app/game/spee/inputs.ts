@@ -1,4 +1,5 @@
 import type {HoundOrder} from './exoHounds';
+import type {PartyOrder} from './exoParty';
 import {
   GAMEPAD_TUNING_V1, PAD_BUTTON_V1 as pad, freshPadEdgeStateV1, padAxisV1,
   pickPadV1, readPadsV1, stepPadActionsV1,
@@ -9,11 +10,13 @@ import type { WarCall } from './warSiege';
 /** 'space' is free flight between worlds: the great drive and the scanner take the keys that lift a craft in air. */
 type Mode = 'war' | 'photo' | 'walk' | 'hunt' | 'flight' | 'space' | 'orbit' | 'paused' | 'transit';
 /** On foot on a distant world only. Everywhere else the keys keep their meaning. */
-export type HuntCommand = 'blade' | 'heavy' | 'lance' | 'parry' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp' | 'decoy' | 'leap' | 'trap' | 'sensor' | 'launch' | 'mount' | 'gauntlet' | 'again' | 'hands' | 'rite' | 'face' | 'posture' | 'posture:next' | 'second:main' | 'second:caster' | 'second:ranged' | HoundCommand;
+export type HuntCommand = 'blade' | 'heavy' | 'lance' | 'parry' | 'plasma' | 'dodge' | 'scan' | 'heal' | 'veil' | 'book' | 'camp' | 'decoy' | 'leap' | 'trap' | 'sensor' | 'launch' | 'mount' | 'gauntlet' | 'again' | 'hands' | 'rite' | 'face' | 'posture' | 'posture:next' | 'second:main' | 'second:caster' | 'second:ranged' | HoundCommand | PartyCommand;
 type Command = Exclude<Action,'dock'> | 'pause' | 'sweep' | HuntCommand | `war:${WarCall}`;
-const huntCommands: readonly string[] = ['blade', 'heavy', 'lance', 'parry', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp', 'decoy', 'leap', 'trap', 'sensor', 'launch', 'mount', 'gauntlet', 'again', 'hands', 'rite', 'face', 'posture', 'posture:next', 'second:main', 'second:caster', 'second:ranged', 'hound', 'hound:shift', 'hound:heel', 'hound:stay', 'hound:guard', 'hound:seek', 'hound:flush'];
+const huntCommands: readonly string[] = ['blade', 'heavy', 'lance', 'parry', 'plasma', 'dodge', 'scan', 'heal', 'veil', 'book', 'camp', 'decoy', 'leap', 'trap', 'sensor', 'launch', 'mount', 'gauntlet', 'again', 'hands', 'rite', 'face', 'posture', 'posture:next', 'second:main', 'second:caster', 'second:ranged', 'hound', 'hound:shift', 'hound:heel', 'hound:stay', 'hound:guard', 'hound:seek', 'hound:flush', 'party', 'party:shift', 'party:follow', 'party:guard', 'party:hold', 'party:track', 'party:flank', 'party:regroup', 'party:extract'];
 export type HoundCommand = 'hound' | 'hound:shift' | `hound:${HoundOrder}`;
 export const isHoundCommand = (action: string): action is HoundCommand => action === 'hound' || action.startsWith('hound:');
+export type PartyCommand = 'party' | 'party:shift' | `party:${PartyOrder}`;
+export const isPartyCommand = (action: string): action is PartyCommand => action === 'party' || action.startsWith('party:');
 export const isHuntCommand = (action: string): action is HuntCommand => huntCommands.includes(action);
 const buttons: Record<Exclude<Command,'field' | 'sweep' | HuntCommand | `war:${WarCall}`>, number> = {
   pause: pad.START, back: pad.B, interact: pad.A, jump: pad.X, view: pad.Y,
@@ -32,7 +35,7 @@ const huntButtons = {
 const huntShortcuts: Partial<Record<string, Command>> = {
   Escape: 'pause', KeyE: 'interact', KeyV: 'view', KeyG: 'cloak', KeyB: 'turn', KeyT: 'thermal',
   Digit1: 'heavy', Digit2: 'lance', Digit3: 'parry', Digit4: 'trap', Digit5: 'sensor', Digit6: 'launch', Digit7: 'gauntlet', Digit8: 'again',
-  KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book', KeyK: 'camp', KeyJ: 'decoy', KeyN: 'leap', KeyU: 'mount', KeyO: 'hands', KeyY: 'hound', KeyP: 'rite', KeyM: 'face', Semicolon: 'face', Digit9: 'posture', Digit0: 'posture:next',
+  KeyF: 'blade', KeyR: 'plasma', Space: 'dodge', KeyX: 'scan', KeyC: 'veil', KeyH: 'heal', KeyL: 'book', KeyK: 'camp', KeyJ: 'decoy', KeyN: 'leap', KeyU: 'mount', KeyO: 'hands', KeyY: 'hound', KeyI: 'party', KeyP: 'rite', KeyM: 'face', Semicolon: 'face', Digit9: 'posture', Digit0: 'posture:next',
 };
 /** At war the figures call the squads, and the letters keep the meaning they have on the 2D field wherever a hand is free. */
 const warShortcuts: Partial<Record<string, Command>> = {
@@ -149,7 +152,7 @@ export class Inputs {
     if (source.has(code) || (this.mode === 'paused' && code !== 'Escape')) return;
     source.add(code);
     const action = this.shortcuts[code];
-    const second = action && (source.has('ShiftLeft') || source.has('ShiftRight')) && ({blade: 'heavy', dodge: 'leap', lance: 'second:main', plasma: 'second:caster', launch: 'second:ranged', hound: 'hound:shift'} as Partial<Record<Command, Command>>)[action];
+    const second = action && (source.has('ShiftLeft') || source.has('ShiftRight')) && ({blade: 'heavy', dodge: 'leap', lance: 'second:main', plasma: 'second:caster', launch: 'second:ranged', hound: 'hound:shift', party: 'party:shift'} as Partial<Record<Command, Command>>)[action];
     if (action) this.dispatch(second || action);
   }
 

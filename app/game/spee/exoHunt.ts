@@ -28,6 +28,7 @@ import {
 } from './exoBestiary';
 import {newExoHuntState, type ExoHuntState} from './exoHuntState';
 import {houndTuning, type HoundPresence} from './exoHounds';
+import type {PartyPresence} from './exoParty';
 import {
   exoResidentId, recordExoTake, stepExoHarvest,
   type ExoTake, type ExoTaking, type ExoTrophy, type ExoWeapon,
@@ -76,6 +77,8 @@ export type ExoHuntInput = {
   ram?: {range: number; halfArcDeg: number; damage: number; noise: number; staggerTicks: number};
   /** The hound at work. */
   hound?: HoundPresence;
+  /** The hunters who walk with this one. */
+  party?: readonly PartyPresence[];
   /** People live around: no hunter arms the end of a street. */
   crowd?: boolean;
   /** Bodies left in the open: what finds one reads it. */
@@ -168,8 +171,9 @@ type Cue =
   /** The line is taut: it carries the hunter to this point, at this height over the datum. */
   | {type: 'hauled'; to: ExoPoint; height: number}
   /** Cornered by the hound, then its teeth answer; or a charge that the hound broke. */
-  | {type: 'bayed'; id: string}
-  | {type: 'snapped' | 'broken'; id: string; harm: number}
+  /** `by`: a hunter of the party did it, not the hound. */
+  | {type: 'bayed'; id: string; by?: string}
+  | {type: 'snapped' | 'broken'; id: string; harm: number; by?: string}
   | {type: 'melt'; at: ExoPoint}
   | {type: 'count'; left: number}
   | {type: 'miss'; weapon: ExoWeapon; by?: string}
@@ -557,26 +561,27 @@ function lured(frame: Frame, target: Target) {
 
 /** What the hound does to a beast: it corners one, and breaks the charge of any. It bites nobody to death. */
 function hounded(frame: Frame, target: Target) {
-  const {hunt, terrain, e} = frame, hound = frame.input.hound, {a, id, h, card, full} = target, {tick} = hunt.save, actor = hunt.actors[id];
-  if (!hound || target.protection !== 'worthy' || actor?.mode === 'held') { if (hunt.bayed?.id === id) hunt.bayed = null; return false; }
-  const to = rangeTo(a, hound.at, terrain.radius), {bay, guard} = houndTuning, big = card.niche === 'alpha' ? 'alpha' as const : 'stalker' as const;
-  if (hound.guards && actor && (actor.mode === 'tell' || actor.mode === 'charge') && to.distance <= guard.reachM) {
+  const {hunt, terrain, e} = frame, {input} = frame, {a, id, h, card, full} = target, {tick} = hunt.save, actor = hunt.actors[id];
+  const beside: (HoundPresence & {by?: string})[] = [...input.hound ? [input.hound] : [], ...input.party ?? []];
+  const leaves = () => { if (hunt.bayed?.id === id) hunt.bayed = null; return false; };
+  if (!beside.length || target.protection !== 'worthy' || actor?.mode === 'held') return leaves();
+  const {bay, guard} = houndTuning, big = card.niche === 'alpha' ? 'alpha' as const : 'stalker' as const, far = (p: HoundPresence) => rangeTo(a, p.at, terrain.radius);
+  if (actor && (actor.mode === 'tell' || actor.mode === 'charge')) for (const p of beside) {
+    const to = far(p); if (!p.guards || to.distance > guard.reachM) continue;
     actor.mode = 'recover'; actor.until = tick + guard.staggerTicks; h.animals[target.index] = a; a.activity = 'hunt'; a.heading = to.bearing;
-    emit(frame, {type: 'broken', id, harm: guard.harm[big]});
+    emit(frame, {type: 'broken', id, harm: guard.harm[big], ...p.by && {by: p.by}});
     return true;
   }
-  // A fresh wound, a charge or the hunter at arm's length matter more than a hound.
-  const fresh = actor && actor.hp < full && tick - actor.woundTick < bay.woundTicks;
-  if (hound.bays !== id || to.distance > bay.reachM || fresh || actor && actor.mode !== 'circle' && actor.mode !== 'lost' || rangeTo(a, e, terrain.radius).distance < bay.hunterM && detect(frame, target)) {
-    if (hunt.bayed?.id === id) hunt.bayed = null;
-    return false;
-  }
+  // A fresh wound, a charge or the hunter at arm's length matter more than who stands there.
+  const holds = beside.find(p => p.bays === id && far(p).distance <= bay.reachM), fresh = actor && actor.hp < full && tick - actor.woundTick < bay.woundTicks;
+  if (!holds || fresh || actor && actor.mode !== 'circle' && actor.mode !== 'lost' || rangeTo(a, e, terrain.radius).distance < bay.hunterM && detect(frame, target)) return leaves();
+  const by = holds.by && {by: holds.by}, to = far(holds);
   if (actor) { if (actor.hp === full) delete hunt.actors[id]; else actor.mode = 'lost'; }
-  if (hunt.bayed?.id !== id) { hunt.bayed = {id, tick}; emit(frame, {type: 'bayed', id}); }
+  if (hunt.bayed?.id !== id) { hunt.bayed = {id, tick}; emit(frame, {type: 'bayed', id, ...by}); }
   h.animals[target.index] = a; a.activity = 'hunt';
   if (card.niche !== 'stalker' && card.niche !== 'alpha') { a.activity = 'flee'; move(frame, target, to.bearing + Math.PI, bay.herdMps); return true; }
   a.heading = wrap(a.heading + Math.max(-.06, Math.min(.06, wrap(to.bearing - a.heading))));
-  if ((tick - hunt.bayed.tick) % bay.snapTicks === bay.snapTicks - 1) emit(frame, {type: 'snapped', id, harm: bay.snap[big]});
+  if ((tick - hunt.bayed.tick) % bay.snapTicks === bay.snapTicks - 1) emit(frame, {type: 'snapped', id, harm: bay.snap[big], ...by});
   return true;
 }
 

@@ -23,7 +23,7 @@ Un repli ou une chute est dit tel quel, et la sortie reprend du début à la pos
 
 ## Différences avec la 2D
 
-- Saar et Vek parlent par le masque ; ils ne marchent pas encore à côté du chasseur (système « Compagnons chasseurs », à faire).
+- Saar et Vek marchent à côté du chasseur : voir [les compagnons](SPEE_COMPAGNONS_20261227.md). Une charge qu'ils brisent ne compte pas comme lue.
 - La répartition des trois postes et la répétition commune ne sont donc pas reprises.
 - Proie vivante du monde visité, au lieu du drone d'exercice.
 

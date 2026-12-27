@@ -44,6 +44,9 @@ const {outputFiles} = await build({
     export * from './exoMounts';
     export {ExoMountSession} from './exoMountSession';
     export * from './exoHounds';
+    export * from './exoParty';
+    export {ExoPartySession} from './exoPartySession';
+    export {PARTNERS} from './yautjaRoster';
     export {ExoHoundSession} from './exoHoundSession';
     export {houndSounds} from './exoHoundSounds';
     export {isHoundCommand, isHuntCommand} from './inputs';

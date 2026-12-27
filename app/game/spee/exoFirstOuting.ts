@@ -66,6 +66,8 @@ export class FirstOuting {
     if (s.phase === 'tool') { if (armed) this.set({phase: 'read'}); return; }
     if (s.phase !== 'read') return;
     for (const e of events) if (e.type === 'wound' && this.watched.has(e.id)) this.watched.set(e.id, true);
+    // A charge that a partner or a hound broke was not read to its end.
+    else if (e.type === 'broken') this.watched.delete(e.id);
     let read = s.read;
     for (const [id, a] of Object.entries(actors)) {
       if (a.mode === 'tell' || a.mode === 'charge') { if (!this.watched.has(id)) this.watched.set(id, false); }
