@@ -1,3 +1,4 @@
+import {earthBudget} from './earthBudget.ts';
 import {wrapLongitude} from './geo.ts';
 import type {DemPosition} from './planetDemWindow.ts';
 import type {DemDetail} from './planetDEM.ts';
@@ -261,7 +262,8 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
         w.active=w.pending??undefined;
         w.pending=undefined;
       }
-      if(!inFlight&&time>=retryAt){
+      // Without a network nothing is asked for: the windows wait.
+      if(!inFlight&&time>=retryAt&&(local||!earthBudget.offline)){
         const w=windows.find(w=>time>=w.due);
         if(w)void load(w);
       }

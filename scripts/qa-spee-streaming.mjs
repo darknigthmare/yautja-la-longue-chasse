@@ -52,7 +52,8 @@ async function profile(limited){
   };
   page.on('pageerror',error=>errors.push(error.message.slice(0,200)));
   page.on('console',message=>{
-    if(message.type()==='error')errors.push(message.text().slice(0,200));
+    // The relief this recipe itself keeps out of reach is the one refusal expected.
+    if(message.type()==='error'&&!message.location().url.startsWith('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'))errors.push(message.text().slice(0,200));
   });
   // Choose deterministic device profiles, leaving all SPEE settings untouched.
   await page.addInitScript(slow=>{
@@ -138,8 +139,11 @@ async function profile(limited){
     assert.match(images,/16 \/ 16 tuiles/);
     assert.equal(requested.filter(x=>x===catalog).length,1);
     assert.equal(requested.filter(x=>x.endsWith('.pbf')).length,9);
-    assert.equal(requested.filter(x=>x.endsWith('.jpg')).length,16);
-    assert.equal(new Set(requested).size,26,'no duplicate catalogue or tile');
+    // The land up to the horizon has its own mosaic of 16 tiles, three levels coarser.
+    const levels=requested.filter(x=>x.endsWith('.jpg')).map(x=>Number(x.split('/').at(-3))),finest=Math.max(...levels),wide=levels.filter(z=>z!==finest);
+    assert.equal(levels.length-wide.length,16);
+    assert.ok(wide.length<=16&&wide.every(z=>z===finest-3),'horizon '+wide);
+    assert.equal(new Set(requested).size,requested.length,'no duplicate catalogue or tile');
     assert.equal(peak.total,limit);
     assert.ok(peak.photos<=lane&&peak.streets<=lane);
     assert.deepEqual(errors,[]);

@@ -288,6 +288,19 @@ test('Relief that would lift or drop the walker waits for the next flight',async
   assert.equal(stream.update({...walk,onFoot:false}),true);
 });
 
+test('Without a network no relief is asked for, and it comes once the line is back',async()=>{
+  const previous=Object.getOwnPropertyDescriptor(globalThis,'navigator');let asked=0,line=false;
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{get onLine(){return line;}}});
+  try{
+    const {stream,load}=run(async()=>{asked++;return flat(100);}),start={...position(),agl:10};
+    stream.toggle(true);
+    for(let i=0;i<3;i++)await load(start);
+    assert.equal(asked,0);
+    line=true;for(let i=0;i<3;i++)await load(start);
+    assert.ok(asked>0);near(stream.sample(0,0).height,100);
+  }finally{Object.defineProperty(globalThis,'navigator',previous);}
+});
+
 test('Local z20 works across the antimeridian with seven-digit x and sub-metre spacing',async()=>{
   const {stream,load}=run(async x=>flat(x===0?102:100));
   const names=[0,1048575].flatMap(x=>[524287,524288].map(y=>png('20-'+x+'-'+y+'.png')));

@@ -56,7 +56,8 @@ const browser=await chromium.launch({executablePath:process.env.SPEE_QA_CHROMIUM
   args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
 const errors=[],requests=[];
 try{
-  const page=await browser.newPage({offline:true,viewport:{width:800,height:600}});
+  // Every request is answered below. The page counts as online: the game asks for nothing otherwise.
+  const page=await browser.newPage({viewport:{width:800,height:600}});
   page.setDefaultTimeout(45000);
   page.on('pageerror',err=>errors.push(err.message.slice(0,200)));
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text().slice(-460));});
@@ -101,8 +102,11 @@ try{
   const on=await snap('04-Berlin-satellite');
   assert.notDeepEqual(on,off);
   if(jpeg)await page.screenshot({path:join(target,'04b-Berlin-EOX.png'),clip:{x:172,y:72,width:456,height:456}});
-  assert.equal(requests.length,16);
-  assert.equal(new Set(requests).size,16);
+  // Sixteen tiles of the view, then those of the horizon three levels coarser.
+  const fine=requests.filter(x=>x.includes('/12/'));
+  assert.equal(fine.length,16);
+  assert.ok(requests.every(x=>x.includes('/12/')||x.includes('/9/'))&&requests.length<=32);
+  assert.equal(new Set(requests).size,requests.length);
   assert.ok(requests[0].endsWith('/12/1342/2200.jpg'));
   await page.evaluate(()=>window.fly());
   await snap('05-Berlin-vol');
