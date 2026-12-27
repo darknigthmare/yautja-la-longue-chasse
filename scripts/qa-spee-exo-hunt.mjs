@@ -1050,7 +1050,7 @@ const scenes={
   async conquete(){
     const g=await open('conquete'),{page,key,pause}=g;page.setDefaultTimeout(120000);const wait=s=>page.locator(s).first().waitFor({state:'attached'}),board=()=>page.evaluate(()=>({...document.querySelector('[data-battle]')?.dataset}));
     const [clan,entropy]=(process.env.SPEE_QA_GUERRE||'gardiens-des-hautes-branches/7').split('/');
-    await page.evaluate(s=>window.speeAboard(s),{x:0,z:135.4,yaw:Math.PI});await page.evaluate(([c,n])=>window.speeWar(c,n),[clan,+entropy]);await page.evaluate(()=>window.speeMount());
+    await page.evaluate(s=>window.speeAboard(s),{x:0,z:135.4,yaw:Math.PI});await page.evaluate(([c,n,won])=>window.speeWar(c,n,won),[clan,+entropy,process.env.SPEE_QA_BATAILLES==='duel']);await page.evaluate(()=>window.speeMount());
     await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await page.getByText('Conseil de guerre').first().waitFor();
     await key('e');await wait('[data-conquest="council"]');await pause(6000);await g.shot('360-carte');
     const kinds=await page.evaluate(()=>[...new Set([...document.querySelectorAll('[data-war-kind]')].map(b=>b.dataset.warKind))]),asked=(process.env.SPEE_QA_BATAILLES||kinds.filter(k=>k!=='siege'&&k!=='duel').join()).split(',');console.log(kinds.join(' '));

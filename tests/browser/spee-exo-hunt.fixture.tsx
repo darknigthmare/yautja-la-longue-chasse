@@ -1,6 +1,6 @@
 /** Staged encounters for scripts/qa-spee-exo-hunt.mjs. The real SpeeMode, store, rules
  * and view run unchanged; only the starting save places animals near the hunter. */
-import {CONQUEST_KEY,declareWar,newConquest} from '../../app/game/spee/exoWar';
+import {CONQUEST_KEY,battleKind,campaignOf,declareWar,newConquest,warIssue,warResult} from '../../app/game/spee/exoWar';
 import {createRoot} from 'react-dom/client';
 import SpeeMode from '../../app/game/spee/SpeeMode';
 import {createSpeeStore} from '../../app/game/spee/storage';
@@ -454,7 +454,11 @@ function pieces(){
 }
 Object.assign(globalThis,{speePieces:pieces,
   /** A war already declared, so that its map is known beforehand. */
-  speeWar(clan:string,entropy:number){localStorage.setItem(CONQUEST_KEY,JSON.stringify(declareWar(newConquest(),clan,entropy,1)));},
+  /** `won`: every point but the chief's is already taken, one true result after the other. */
+  speeWar(clan:string,entropy:number,won=false){
+    let r=declareWar(newConquest(),clan,entropy,1);
+    for(let t=2;won&&t<200;t++){const c=campaignOf(r,clan)!,p=c.regions.flatMap(q=>q.points).find(q=>battleKind(q)!=='duel'&&!warIssue(c,q.id));if(!p)break;r=warResult(r,clan,p.id,'victory',t).register??r;}
+    localStorage.setItem(CONQUEST_KEY,JSON.stringify(r));},
   speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});

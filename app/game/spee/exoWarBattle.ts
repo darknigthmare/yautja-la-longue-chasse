@@ -112,7 +112,7 @@ export function battleSolid(b: Pick<Battle, 'kind' | 'site' | 'radius'>, p: ExoP
   });
 }
 const finish = (b: Battle, over: BattleOutcome, why: string, cues: WarCue[], at: ExoPoint) => { if (b.over) return; b.over = over; b.why = why; b.since = b.tick; cues.push({type: over === 'victory' ? 'victory' : 'defeat', at}); for (const f of [...upright(b), ...b.allies]) if (f.mode !== 'down') Object.assign(f, {mode: 'shadow', veiled: false, pace: 0, bolts: []}); };
-export const breakOff = (b: Battle, cues: WarCue[], at: ExoPoint) => finish(b, 'retreat', 'Le parti de guerre se replie en emportant ses morts.', cues, at);
+export const breakOff = (b: Battle, cues: WarCue[], at: ExoPoint) => finish(b, 'retreat', b.allies.length ? 'Le parti de guerre se replie en emportant ses morts.' : 'Venu seul, tu te replies seul.', cues, at);
 
 function stroll(f: BannedFoe, goal: ExoPoint, speed: number, stop: number, dt: number, o: Pick<WarInput, 'radius' | 'open'>) {
   const {distance, bearing} = rangeTo(f.at, goal, o.radius); f.pace *= Math.exp(-dt * 8);

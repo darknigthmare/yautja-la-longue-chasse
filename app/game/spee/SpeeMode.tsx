@@ -419,7 +419,8 @@ export default function SpeeMode({onExit,selectedShipId}:{onExit:()=>void;select
     data-camera={f?.firstPerson?'internal':f&&['descent','launch','flight','ascent','transfer','docking','space'].includes(f.s.phase)?'chase':undefined}
     data-time-rate={f?.elapsedRate} data-spee={f?.planet?'planet':f?.solar?'solar':f?.atlas?'atlas':f?.siege?'siege':f?.s.phase??'loading'}>
     <canvas className={css.canvas} tabIndex={-1} ref={canvas} aria-label="SPEE · Exploration spatiale et planétaire en 3D"/>
-    {f?.detail.active&&f.id==='earth'&&!f.solar&&<ImageryCredit detail={f.detail}/>}
+    {/* Only where the photographs of the Earth are on screen. */}
+    {f?.detail.active&&f.id==='earth'&&!f.solar&&!f.siege&&!f.table&&!log?.exo&&<ImageryCredit detail={f.detail}/>}
     {error||!f||!game?<div className={css.overlay}><div className={css.dialog}>
       <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>
       {error&&<p role="alert">{error} Le mode 3D nécessite WebGL 2.</p>}
