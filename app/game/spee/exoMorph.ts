@@ -146,17 +146,31 @@ export class Morph {
     return this;
   }
   /** Hewn or welded block: six flat faces, so that its edges stay sharp. `turn` is in radians: x, y, z. */
-  box(centre: V, half: V, o: {paint: Paint; coat?: number; turn?: V; glow?: number; ao?: number; taper?: number}) {
+  /** A block. Near, its edges are worn round: they catch the light, and the same 24 points still carry it. */
+  box(centre: V, half: V, o: {paint: Paint; coat?: number; turn?: V; glow?: number; ao?: number; taper?: number; worn?: number}) {
     if (this.far && Math.max(...half) < .12) return this;
+    const thin = Math.min(...half), worn = this.far ? 0 : Math.min(thin * .34, o.worn ?? .05 + .012 * Math.max(...half)), start = this.p.length / 3;
+    // Point of a face: axis 0..2, its side, then the two signs along the axes that follow.
+    const id = (axis: number, d: number[]) => start + (axis * 2 + (d[axis] > 0 ? 0 : 1)) * 4 + [0, 1, 3, 2][(d[(axis + 1) % 3] > 0 ? 1 : 0) + (d[(axis + 2) % 3] > 0 ? 2 : 0)];
     const q = new T.Quaternion().setFromEuler(new T.Euler(...(o.turn ?? [0, 0, 0]), 'YXZ')), v = new T.Vector3();
     for (const [axis, sign] of [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]]) {
       const u = (axis + 1) % 3, w = (axis + 2) % 3, first = this.p.length / 3;
       for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-        const d = [0, 0, 0]; d[axis] = sign; d[u] = a; d[w] = b; const k = d[1] > 0 ? o.taper ?? 1 : 1;
-        v.set(d[0] * half[0] * k, d[1] * half[1], d[2] * half[2] * k).applyQuaternion(q); v.x += centre[0]; v.y += centre[1]; v.z += centre[2];
+        const d = [0, 0, 0]; d[axis] = sign; d[u] = a; d[w] = b; const k = d[1] > 0 ? o.taper ?? 1 : 1, side = (i: number) => d[i] * (half[i] - (i === axis ? 0 : worn));
+        v.set(side(0) * k, side(1), side(2) * k).applyQuaternion(q); v.x += centre[0]; v.y += centre[1]; v.z += centre[2];
         this.put(v, typeof o.paint === 'function' ? o.paint((d[1] + 1) / 2, axis) : o.paint, (o.ao ?? .62) + (1 - (o.ao ?? .62)) * (d[1] + 1) / 2, o.coat ?? COAT.metal, o.glow ?? 0, undefined, 0);
       }
       this.index.push(...(sign > 0 ? [first, first + 1, first + 2, first, first + 2, first + 3] : [first, first + 2, first + 1, first, first + 3, first + 2]));
+    }
+    if (worn) for (const x of [-1, 1]) for (const y of [-1, 1]) {
+      const even = x * y > 0;
+      for (let axis = 0; axis < 3; axis++) {
+        // The edge along `axis`, between the faces of the two others.
+        const u = (axis + 1) % 3, w = (axis + 2) % 3, a = [0, 0, 0], b = [0, 0, 0]; a[u] = b[u] = x; a[w] = b[w] = y; a[axis] = -1; b[axis] = 1;
+        const [i, j, k, l] = [id(u, a), id(u, b), id(w, b), id(w, a)];
+        this.index.push(...(even ? [i, k, j, i, l, k] : [i, j, k, i, k, l]));
+      }
+      for (const z of [-1, 1]) { const d = [x, y, z], [i, j, k] = [id(0, d), id(1, d), id(2, d)]; this.index.push(...(even === z > 0 ? [i, j, k] : [i, k, j])); }
     }
     return this;
   }

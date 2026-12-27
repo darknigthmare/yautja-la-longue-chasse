@@ -4,6 +4,9 @@ import {lineages, lineage, individual, type Lineage} from '../../app/game/spee/e
 import {lineageBody} from '../../app/game/spee/exoBodies';
 import {peopleHome} from '../../app/game/spee/exoPeoples';
 import {landmarkBody} from '../../app/game/spee/ExoLandmarkView';
+import {reserveBody, type ReserveHues} from '../../app/game/spee/exoReserveBodies';
+import {ARENA, RESERVES, workPath, type ReserveWork} from '../../app/game/spee/exoReserve';
+import {HOME} from '../../app/game/spee/exoHome';
 import {landmarkTuning, type LandmarkKind} from '../../app/game/spee/exoLandmarks';
 import {citizens, machines} from '../../app/game/spee/ExoCityView';
 import type {CityStyle} from '../../app/game/spee/exoCityPlan';
@@ -31,6 +34,12 @@ const marks = Object.keys(landmarkTuning.kinds).flatMap(kind => [0, 1, 2].map(fo
 function landmark(id: string) {
   const [, kind, form] = id.split('/'), biome = landmarkTuning.biomes[kind === 'lanternes' || kind === 'ronces' || kind === 'ilots' ? 'jungle' : kind === 'geode' ? 'ice' : 'desert'];
   return {id, name: kind, note: form, kingdom: 'plant', pattern: 0, hues: [biome.rock, biome.live, biome.glow], sculpt: (d: number) => landmarkBody(kind as LandmarkKind, +form, biome, d)} as unknown as Lineage & {sculpt(d: number): T.BufferGeometry};
+}
+/** One of each kind of work in every reserve, the arena and the high city: `ouvrage/<world>/<index>`. */
+const lands = [...RESERVES, ARENA, HOME], works = lands.flatMap(w => { const seen = new Set<string>(); return w.works.flatMap((g, i) => { const key = g.kind + (g.form ?? ''); if (seen.has(key)) return []; seen.add(key); return ['ouvrage/' + w.id + '/' + i]; }); });
+function work(id: string) {
+  const [, land, i] = id.split('/'), w = lands.find(l => l.id === land)!, g = w.works[+i] as ReserveWork, h: ReserveHues = {rock: '#7d6a55', live: '#4f6b35', soil: '#6a5a44', glow: '#ff8a3a', biome: w.biome}, path = g.at ? [] : workPath(g), [x, z] = path.length ? [0, 1].map(k => path.reduce((s, p) => s + p[k], 0) / path.length) : [0, 0];
+  return {id, name: g.kind, note: land, kingdom: 'plant', pattern: 0, hues: [h.rock, h.live, h.glow], sculpt: (d: number) => reserveBody(g.kind === 'block' ? {...g, r: 1, h: 1} : g, path.map(p => [p[0] - x, p[1] - z, p[2]]), () => 0, h, d, +i + 1)} as unknown as ReturnType<typeof landmark>;
 }
 /** The law of a city and its passers-by: `cite/<style>/<seed>/<role>`. */
 function townsman(id: string) {
@@ -69,7 +78,7 @@ function draw(l: Lineage, [x, y, w, h]: number[], {gait = [1.1, .5, .05, .1], mo
   return {id: l.id, name: l.name, note: l.note, triangles, took: Math.round(took * 10) / 10};
 }
 Object.assign(window, {
-  ids: (k: keyof ReturnType<typeof lineages> | 'landmark' | 'city') => k === 'landmark' ? marks : k === 'city' ? town : lineages()[k].map(l => l.id), individual,
+  ids: (k: keyof ReturnType<typeof lineages> | 'landmark' | 'city' | 'work') => k === 'work' ? works : k === 'landmark' ? marks : k === 'city' ? town : lineages()[k].map(l => l.id), individual,
   /** A row per beast, a column per instant of its attack. */
   film(ids: string[], cell: number, pose: Pose) {
     const T0: Act[] = [{mode: 'circle', age: 0}, {mode: 'tell', age: 26, cue: ['tell'], since: .3}, {mode: 'charge', age: 6, stride: .6, cue: ['charge', 'step'], since: .22, fast: true}, {mode: 'recover', age: 3, outcome: 'hit', cue: ['blow'], since: .07},
@@ -80,6 +89,6 @@ Object.assign(window, {
   sheet(ids: string[], columns: number, cell: number, pose: Pose = {}) {
     const rows = Math.ceil(ids.length / columns), w = columns * cell, h = rows * Math.round(cell * .8), ch = Math.round(cell * .8);
     renderer.setPixelRatio(1); renderer.setSize(w, h); document.body.style.margin = '0';
-    return ids.map((id, i) => draw(id.startsWith('repere/') ? landmark(id) : id.startsWith('cite/') ? townsman(id) : lineage(id)!, [i % columns * cell, h - (Math.floor(i / columns) + 1) * ch, cell, ch], pose));
+    return ids.map((id, i) => draw(id.startsWith('ouvrage/') ? work(id) : id.startsWith('repere/') ? landmark(id) : id.startsWith('cite/') ? townsman(id) : lineage(id)!, [i % columns * cell, h - (Math.floor(i / columns) + 1) * ch, cell, ch], pose));
   },
 });

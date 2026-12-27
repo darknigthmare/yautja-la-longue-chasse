@@ -1,3 +1,4 @@
+import {reserveMachine} from './exoReserveMachines';
 import * as T from 'three';
 import {COAT, Morph, RIG, bump, type V} from './exoMorph';
 import {arenaWork} from './arenaBodies';
@@ -60,16 +61,6 @@ export function reserveTrunk(form: number, slim: number, h: ReserveHues, detail:
 }
 
 const steel = (a: string, b: string) => (t: number, k: number) => mix(a, b, .5 + .5 * Math.sin(t * 9 + k * 4));
-function cargo(m: Morph, w: number, d: number, h: number, paint: string, trim: string, snow?: string) {
-  // Octagonal hull container: ribs, corner posts, one door, a yellow band.
-  const plate = steel(paint, '#8d8b82'), cut = Math.min(d, h) * .2;
-  for (const x of [-1, 1]) m.box([x * (w - .16), h / 2 - .1, 0], [.16, h / 2 + .1, d], {paint: c(trim)});
-  m.box([0, h / 2 - .1, 0], [w - .3, h / 2 + .06, d - .12], {paint: plate}); m.box([0, h - .06, 0], [w - .3, .06, d - cut], {paint: c(trim)});
-  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) m.box([(-1 + (i + .5) / 3) * (w - .5), h / 2, s * (d - .06)], [.09, h / 2 - .1, .06], {paint: c(trim)});
-  for (const s of [-1, 1]) m.box([0, h * .66, s * (d - .02)], [w - .5, .13, .04], {paint: c('#c08a2c')});
-  m.box([w - .02, h * .46, 0], [.05, h * .36, d * .62], {paint: mix(paint, '#2a2a2a', .5)}); m.box([w + .03, h * .46, .12], [.03, h * .3, .05], {paint: c('#6d6a61')});
-  if (snow) for (let i = 0; i < 9; i++) m.ball([(-1 + i / 4) * (w - .8), h, (i % 3 - 1) * d * .42], [w * .22, .2, d * .42], {sides: 12, steps: 6, paint: c(snow), coat: COAT.crest, shape: v => 1 + .14 * Math.sin(v.x * 5 + i)});
-}
 const facet = (a: number, n: number) => { const s = Math.PI / n, k = ((a % (2 * s)) + 2 * s) % (2 * s) - s; return Math.cos(s) / Math.cos(k) * 1.06; };
 function sharpRock(m: Morph, r: number, h: number, glass: boolean, hue: ReserveHues, roll: () => number) {
   // Obsidian: split blades leaning on one another, with hot veins; ice: the same growth, blue and pale.
@@ -90,6 +81,7 @@ export function reserveBody(w: ReserveWork, path: number[][], ground: Ground, h:
   const grey = barky('#4a4c49', '#8d8f86', h.live, h.biome === 'jungle' ? .4 : .15), rust = steel('#5b3a26', '#8a6a4a'), wood = barky('#3a2a1c', '#7b5c3b', '#43502c', .3);
   if (cityWork(m, w, path, ground, roll, seed)) return m.done();
   if (arenaWork(m, w, path, ground, h, roll, seed)) return m.done();
+  if (reserveMachine(m, w, h, roll)) return m.done();
   if (preserveWork(m, w, ground, h, seed)) return w.tilt ? m.done().rotateZ(w.tilt * Math.PI / 180) : m.done();
   switch (w.kind) {
     case 'wall': rootWall(m, w, path, ground, h, roll); break;
@@ -125,9 +117,15 @@ export function reserveBody(w: ReserveWork, path: number[][], ground: Ground, h:
       let k = 0;
       for (let i = 1; i < path.length; i++) {
         const a = path[i - 1], b = path[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / .46), turn = Math.atan2(-(b[1] - a[1]), b[0] - a[0]);
-        for (let j = 0; j < n; j++) { const t = (j + .5) / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, g = ground(x, z), y = a[2] * (.86 + .2 * roll()), e = .17 + .07 * roll(), lx = .16 * (roll() - .5), lz = .16 * (roll() - .5); m.tube([[x, g - .6, z], [x + lx, g + y * .86, z + lz], [x + lx, g + y, z + lz]], [[0, e], [.84, e * .9], [1, .025]], {sides: 7, steps: 7, up: [0, 0, 1], paint: wood, coat: COAT.bark}); k++; }
+        for (let j = 0; j < n; j++) { const t = (j + .5) / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, g = ground(x, z), y = a[2] * (.86 + .2 * roll()), e = .17 + .07 * roll(), lx = .16 * (roll() - .5), lz = .16 * (roll() - .5); const own = roll(), knot = 6.283 * own; m.tube([[x, g - .6, z], [x + lx, g + y * .86, z + lz], [x + lx, g + y, z + lz]], [[0, e], [.84, e * .9], [1, .025]], {sides: 9, steps: 9, up: [Math.sin(knot), 0, Math.cos(knot)], paint: (t, a) => (wood(t * .3 + own, a + knot) as T.Color).multiplyScalar(.72 + .5 * own), coat: COAT.bark, shape: (t, a) => 1 + .07 * Math.sin(a * 2 + knot) + .05 * Math.sin(a * 5 + t * 9 + knot)}); k++; }
         for (const y of [.34, .7]) { const g0 = ground(a[0], a[1]), g1 = ground(b[0], b[1]); for (const s of [-1, 1]) { const ox = Math.sin(turn) * .3 * s, oz = Math.cos(turn) * .3 * s; m.tube([[a[0] + ox, g0 + a[2] * y, a[1] + oz], [b[0] + ox, g1 + a[2] * y, b[1] + oz]], [[0, .09], [1, .1]], {sides: 6, steps: 2, paint: wood, coat: COAT.bark}); } }
-        if (i % 2) { const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, g = ground(x, z); for (const s of [-1, 1]) for (let q = 0; q < 26; q++) m.leaf([x + (roll() - .5) * L * .9 * Math.cos(turn) + Math.sin(turn) * .34 * s, g + a[2] * (.35 + .55 * roll()), z - (roll() - .5) * L * .9 * Math.sin(turn) + Math.cos(turn) * .34 * s], [roll() - .5, -.8, roll() - .5], [Math.sin(turn) * s, .2, Math.cos(turn) * s], .7, .22, {paint: mix('#4d4a2c', h.live, roll()), rows: 2, coat: COAT.foliage, ao: .8}); }
+        if (i % 2) { const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, g = ground(x, z); for (const s of [-1, 1]) for (let q = 0; q < 5; q++) {
+          // A climber: one stem that wanders up the stakes, small leaves on both sides of it.
+          let u = (roll() - .5) * L * .85; const top = a[2] * (.45 + .5 * roll()), n = 11, out = .27, put = (along: number, y: number, off: number): V => [x + along * Math.cos(turn) + Math.sin(turn) * off * s, g + y, z - along * Math.sin(turn) + Math.cos(turn) * off * s];
+          const stem = Array.from({length: n}, (_, k) => { u += (roll() - .5) * .42; return put(u, top * k / (n - 1), out + .05 * roll()); });
+          m.tube(stem, [[0, .028], [1, .007]], {sides: 4, steps: 10, paint: c('#4a3a24'), coat: COAT.bark});
+          for (let k = 1; k < n; k++) for (let j = 0; j < 5; j++) { const p = stem[k], e = j % 2 ? 1 : -1, size = (.15 + .1 * roll()) * (1.25 - .5 * k / n); m.leaf([p[0], p[1] + (roll() - .5) * .22, p[2]], [e * Math.cos(turn) + Math.sin(turn) * s * .5, .15 - .9 * roll(), -e * Math.sin(turn) + Math.cos(turn) * s * .5], [Math.sin(turn) * s, .35, Math.cos(turn) * s], size, size * .42, {paint: mix('#33421f', h.live, .25 + .75 * roll()), rows: 2, fall: .7, wide: t => t < .5 ? .5 + t : 2 * (1 - t), coat: COAT.foliage, ao: .7}); }
+        } }
       }
       for (let i = 0; i < Math.min(5, k / 20); i++) { const p = path[1 + Math.floor(roll() * (path.length - 2))]; m.tube([[p[0] + 1.2, ground(p[0], p[1]) - .3, p[1]], [p[0] - .4, ground(p[0], p[1]) + p[2] * 1.05, p[1]]], [[0, .16], [1, .03]], {sides: 6, steps: 3, paint: wood, coat: COAT.bark}); }
       break;
@@ -167,22 +165,6 @@ export function reserveBody(w: ReserveWork, path: number[][], ground: Ground, h:
       for (let i = 0; i < 8; i++) { const x = (roll() - .5) * L * 1.5; m.ball([x, tall * (.3 + .7 * (x / (r * 1.55) + 1) / 2) - .12, (roll() - .5) * D], [.5, .1, .4], {sides: 9, steps: 5, paint: mix(h.live, '#2c3d1e', .4), coat: COAT.foliage}); }
       break;
     }
-    case 'relay': case 'beacon': {
-      if (w.kind === 'relay') {
-        // A probe of the prey's shuttle, driven in at a slant: ribs, one red eye, torn cables.
-        m.tube([[r * .5, -.8, 0], [r * .2, tall * .5, 0], [-r * .1, tall, 0]], [[0, r * .98], [.7, r * .94], [.78, r * .7], [.95, r * .62], [1, r * .3]], {sides: 26, steps: 44, up: [0, 0, 1], paint: steel('#3f4442', '#8a8d84'), coat: COAT.metal, shape: (t, a) => 1 + .05 * Math.tanh(6 * Math.sin(t * 50)) - .05 * (Math.sin(a * 6) > .92 ? 1 : 0), hollow: t => .55 + .3 * Math.sin(t * 50) ** 2});
-        m.ball([r * .2, tall * .6, -r * .9], [r * .24, r * .24, r * .14], {sides: 16, steps: 9, paint: c('#ff4b2e'), glow: .9}); m.turned([r * .2, tall * .6, -r * .86], [[r * .3, -.05], [r * .36, .02]], {sides: 16, paint: c('#23262a')});
-        for (let i = 0; i < 7; i++) { const a = i * .9 + 1, y = tall * (.3 + .5 * roll()); m.tube([[Math.sin(a) * r * .8, y, Math.cos(a) * r * .8], [Math.sin(a) * r * 1.35, y * .5, Math.cos(a) * r * 1.35], [Math.sin(a + .4) * r * 1.7, .05, Math.cos(a + .4) * r * 1.7]], [[0, .07], [1, .05]], {sides: 5, steps: 10, paint: i % 3 ? c('#1c1d1f') : c('#7c3b1c')}); }
-        for (let i = 0; i < 6; i++) m.box([(roll() - .5) * r * 3.4, .1, (roll() - .5) * r * 3.4], [.3 + .5 * roll(), .06, .3 + .4 * roll()], {turn: [.3 * roll(), roll() * 6, .3 * roll()], paint: steel('#3f4442', '#8a8d84')});
-      } else {
-        // Emergency beacon: a grey mast on three feet, a pale eye, one aerial.
-        for (let i = 0; i < 3; i++) { const a = i * 2.094; m.tube([[Math.sin(a) * r, -.2, Math.cos(a) * r], [Math.sin(a) * r * .5, tall * .3, Math.cos(a) * r * .5], [0, tall * .5, 0]], [[0, .13], [1, .1]], {sides: 6, steps: 6, paint: rust, coat: COAT.metal}); }
-        m.tube([[0, -.4, 0], [0, tall, 0]], [[0, r * .55], [.5, r * .46], [.56, r * .62], [.8, r * .62], [.86, r * .34], [1, r * .28]], {sides: 8, steps: 30, up: [0, 0, 1], paint: steel('#52585a', '#a2a59c'), coat: COAT.metal});
-        for (const s of [0, Math.PI]) m.ball([Math.sin(s) * r * .58, tall * .68, -Math.cos(s) * r * .58], [r * .3, r * .3, r * .12], {sides: 14, steps: 8, paint: c(h.biome === 'ice' ? '#7fe8ff' : '#ff8a3c'), glow: .95});
-        m.tube([[0, tall, 0], [.05, tall * 1.45, 0]], [[0, .05], [1, .015]], {sides: 5, steps: 3, paint: c('#2b2d2e')}); m.box([0, tall * .98, 0], [r * .5, .05, r * .5], {paint: c('#c08a2c')});
-      }
-      break;
-    }
     case 'slab': {
       const W = w.w! / 2, D = w.d! / 2, stone = h.biome === 'jungle' ? grey : layered(h.rock, '#e2b27c');
       m.tube([[-W * 1.02, tall * .5 - .5, 0], [0, tall * .5 - .5, 0], [W * 1.02, tall * .5 - .5, 0]], [[0, D * .9, tall * .5 + .4], [.05, D, tall * .5 + .5], [.95, D, tall * .5 + .5], [1, D * .9, tall * .5 + .4]], {sides: 34, steps: 40, up: [0, 1, 0], paint: stone, coat: COAT.stone, shape: (t, a) => (Math.abs(Math.sin(a)) ** 9 + Math.abs(Math.cos(a)) ** 9) ** (-1 / 9) * (1 + (Math.cos(a) > .7 ? 0 : .05 * Math.tanh(4 * Math.sin(Math.cos(a) * 9 + t * 4)) + .03 * fold(t * 21 + a))), hollow: (_, a) => .45 + .55 * Math.max(0, .5 + .5 * Math.cos(a))});
@@ -192,37 +174,6 @@ export function reserveBody(w: ReserveWork, path: number[][], ground: Ground, h:
     }
     case 'fin': sharpRock(m, r, tall, true, h, roll); break;
     case 'ice': sharpRock(m, r, tall, false, h, roll); break;
-    case 'cargo': cargo(m, w.w! / 2, w.d! / 2, tall, h.biome === 'ice' ? '#5a6a72' : '#77706a', '#4a4540', h.biome === 'ice' ? '#eef7fa' : undefined);
-      for (let i = 0; i < 10; i++) { const s = h.biome === 'ice' ? '#e9f5f9' : h.soil; m.ball([(roll() - .5) * w.w! * 1.1, -.12, (i % 2 ? 1 : -1) * (w.d! / 2 + .1)], [1 + 1.3 * roll(), .4 + .7 * roll(), .7 + .5 * roll()], {sides: 11, steps: 6, paint: c(s), coat: COAT.crest}); }
-      break;
-    case 'wreck': {
-      // The freighter of the ice: a broken hull, ribs in the open, frost on its back.
-      const W = w.w! / 2, D = w.d! / 2, hull = steel('#4d585c', '#8b9698');
-      m.tube([[-W, tall * .4, 0], [0, tall * .44, 0], [W * .92, tall * .36, 0], [W * 1.1, tall * .2, 0]], [[0, D * .92, tall * .58], [.3, D, tall * .58], [.75, D * .92, tall * .6], [.95, D * .6, tall * .42], [1, D * .2, tall * .14]], {sides: 34, steps: 60, up: [0, 1, 0], paint: (t, a) => Math.cos(a) > .5 ? mix('#dff0f5', '#a9c6d1', .5 + .5 * Math.sin(t * 31 + a * 6)) : hull(t * 6, a), coat: COAT.metal, shape: (t, a) => (Math.abs(Math.sin(a)) ** 5 + Math.abs(Math.cos(a)) ** 5) ** (-.2) * (1 + (Math.cos(a) > .7 ? 0 : .025 * Math.tanh(8 * Math.sin(t * 70)))), hollow: (_, a) => .4 + .6 * Math.max(0, .5 + .5 * Math.cos(a))});
-      for (let i = 0; i < 7; i++) { const x = -W + .3 - i * .9, k = 1 - i * .09; m.tube([[x, -.3, -D * .95 * k], [x - .1, tall * .7 * k, -D * .9 * k], [x, tall * k, 0], [x - .1, tall * .7 * k, D * .9 * k], [x, -.3, D * .95 * k]].slice(0, i % 3 === 2 ? 3 : 5) as V[], [[0, .2], [1, .16]], {sides: 6, steps: 22, up: [1, 0, 0], paint: c('#4b4f50'), coat: COAT.metal}); }
-      for (let i = 0; i < 6; i++) { const x = -W * .7 + i * W * .3; m.box([x, tall * .56, -D * .99], [.9, .5, .1], {paint: c(i === 2 ? '#7fe0ff' : '#141a1e'), glow: i === 2 ? .7 : 0, coat: COAT.horn}); }
-      m.box([W * .3, tall + .1, 0], [W * .22, .5, D * .34], {paint: hull(2, 1)}); m.box([-W * .2, tall * .3, D * 1.02], [W * .2, tall * .22, .12], {paint: c('#a63a22')});
-      for (let i = 0; i < 26; i++) { const x = (roll() - .5) * W * 1.9, s = i % 2 ? 1 : -1; m.spike([x, tall * .8, s * D * .97], [x, tall * .8 - .6 - 2.4 * roll() ** 2, s * D], .1, {paint: c('#c9ebf6'), glow: .05}); }
-      for (let i = 0; i < 14; i++) m.ball([(roll() - .5) * W * 2.3, -.2, (i % 2 ? 1 : -1) * D * (1.02 + .1 * roll())], [2 + 2 * roll(), 1 + roll(), 1.2], {sides: 12, steps: 7, paint: c('#e8f4f8'), coat: COAT.crest});
-      break;
-    }
-    case 'vent': {
-      const W = w.w! / 2;
-      m.tube([[-W, tall * .5, 0], [W, tall * .5, 0]], [[0, w.d! / 2, tall * .5], [1, w.d! / 2, tall * .5]], {sides: 22, steps: 90, up: [0, 1, 0], paint: steel('#5b6468', '#96a0a2'), coat: COAT.metal, shape: t => 1 + .06 * Math.tanh(7 * Math.sin(t * 38)), hollow: (_, a) => .5 + .5 * Math.max(0, .5 + .5 * Math.cos(a))});
-      for (const x of [-.5, .1, .6]) { m.tube([[x * W, tall * .8, 0], [x * W, tall * 1.2, 0]], [[0, .2], [1, .16]], {sides: 8, steps: 2, up: [0, 0, 1], paint: c('#6b7274')}); m.turned([x * W, tall * 1.2, 0], [[.5, -.05], [.56, 0], [.5, .05], [.38, 0], [.5, -.05]], {sides: 16, paint: c('#a8321e')}); }
-      for (const x of [-.8, .8]) m.box([x * W, tall * .2, 0], [.3, tall * .3, w.d! / 2 + .1], {paint: c('#3f4648')});
-      break;
-    }
-    case 'drill': {
-      // Overturned drill: yellow body, tracks in the air, its auger in the snow, two red lamps.
-      const W = w.w! / 2, D = w.d! / 2, yellow = steel('#a8781c', '#d9a535');
-      m.box([-W * .1, tall * .44, 0], [W * .62, tall * .44, D * .8], {paint: yellow, taper: .9}); m.box([-W * .66, tall * .4, 0], [W * .3, tall * .36, D * .66], {paint: c('#3a3d3c')}); m.box([W * .3, tall * .92, 0], [W * .22, tall * .1, D * .5], {paint: c('#2b2d2c')});
-      for (const s of [-1, 1]) { m.tube([[-W * .7, tall * .3, s * D * .84], [W * .4, tall * .3, s * D * .84]], [[0, .9, 1.2], [.06, 1, 1.7], [.94, 1, 1.7], [1, .9, 1.2]], {sides: 14, steps: 40, up: [0, 1, 0], paint: c('#26292a'), coat: COAT.metal, shape: t => 1 + .06 * Math.tanh(8 * Math.sin(t * 90))}); for (let i = 0; i < 5; i++) m.ball([(-.6 + i * .24) * W, tall * .3, s * (D * .84 + 1)], [.55, .55, .16], {sides: 14, steps: 6, paint: c('#8b6a24')}); m.ball([W * .5, tall * .74, s * D * .56], [.26, .26, .2], {sides: 10, steps: 6, paint: c('#ff3a22'), glow: .95}); }
-      const auger: V[] = []; for (let i = 0; i <= 40; i++) { const t = i / 40, a = t * 26, e = (1 - t) * D * .5 + .15; auger.push([W * (.52 + .5 * t), tall * .42 * (1 - .4 * t) + Math.cos(a) * e, Math.sin(a) * e]); }
-      m.tube(auger, [[0, .22], [1, .08]], {sides: 6, steps: 90, paint: c('#8e9597')}); m.tube([[W * .5, tall * .42, 0], [W * 1.02, tall * .25, 0]], [[0, D * .36], [1, .15]], {sides: 12, steps: 6, paint: c('#5d6365')});
-      for (let i = 0; i < 9; i++) m.ball([(roll() - .5) * W * (i < 4 ? .9 : 2), i < 4 ? tall * .88 : -.1, (roll() - .5) * D * (i < 4 ? .7 : 2.2)], [i < 4 ? 1 : 1.5, .22, .9], {sides: 11, steps: 6, paint: c('#edf6f9'), coat: COAT.crest});
-      break;
-    }
     case 'bones': {
       const bone = (t: number, a: number) => mix('#8d8064', '#e2d6b6', .5 + .5 * Math.sin(t * 13 + a * 2));
       for (let i = 0; i < 26; i++) { const a = roll() * 6.3, d = r * .8 * Math.sqrt(roll()), y = (1 - d / r) * tall * .8, b = roll() * 6.3, l = .5 + r * .35 * roll(); m.tube([[Math.sin(a) * d - Math.sin(b) * l, y * .8, Math.cos(a) * d - Math.cos(b) * l], [Math.sin(a) * d, y + .2, Math.cos(a) * d], [Math.sin(a) * d + Math.sin(b) * l, y * .9, Math.cos(a) * d + Math.cos(b) * l]], [[0, .2], [.12, .11], [.88, .1], [1, .19]], {sides: 7, steps: 12, paint: bone, coat: COAT.horn}); }
