@@ -1,5 +1,5 @@
 // Real places of the Earth, seen from the game with the online tiles: streets, water, woods and measured relief.
-// SPEE_QA_CHROMIUM_PATH=… SPEE_QA_CAPTURE=<dir> node scripts/qa-spee-terre-reelle.mjs "nom,lat,lon,agl,heading,pitch[,pied|libre[,heure]]" …
+// SPEE_QA_CHROMIUM_PATH=… SPEE_QA_CAPTURE=<dir> node scripts/qa-spee-terre-reelle.mjs "nom,lat,lon,agl,heading,pitch[,pied|libre[,heure[,jours]]]" …
 // The tiles are read by this script and kept in <dir>/tuiles; the browser itself has no network.
 import {execFile} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
@@ -40,14 +40,14 @@ const {outputFiles}=await build({stdin:{resolveDir:join(import.meta.dirname,'..'
     if(f.free)p.scene.remove(p.actors.root);else p.scene.add(p.actors.root);
     shot={jd:START_JD,speed:0,dt:1/30,cloak:false,thermal:false,ship:null,...f};
     // Midday where the picture is taken, whatever the longitude.
-    shot.jd=Math.floor(START_JD)-f.lon/360+(f.hour??0)/24;
+    shot.jd=Math.floor(START_JD)-f.lon/360+(f.hour??0)/24+(f.days??0);
     shot.altitude=surfaceHeight(f.lat,f.lon)+f.agl;
     // The city and its trees settle on a tiny picture; only the last ones are drawn in full.
     let ms=0,frames=0;const step=async()=>{const a=performance.now();time+=1/30;frames++;p.render({...shot,time});ms=Math.max(ms,performance.now()-a);await new Promise(requestAnimationFrame);};
     r.setSize(160,90,false);const end=performance.now()+100000;
-    while(performance.now()<end&&(frames<60||p.city.stats.queued||p.ground.woodland.stats.prepared||p.street.stats.waiting||planetStreets.metrics.active))await step();
+    while(performance.now()<end&&(frames<60||p.city.stats.queued||p.ground.woodland.stats.prepared||p.street.stats.waiting||p.ground.crops.stats.waiting||planetStreets.metrics.active))await step();
     r.setSize(1280,720);for(let i=0;i<8;i++)await step();
-    return {woods:p.ground.woodlandStats,frames,city:p.city.stats,street:p.street.stats,ms};
+    return {woods:p.ground.woodlandStats,crops:p.ground.crops.stats,frames,city:p.city.stats,street:p.street.stats,ms};
   };
   window.ready=1;
 `},bundle:true,format:'iife',write:false,loader:{'.png':'dataurl','.webp':'dataurl','.jpg':'dataurl','.glb':'binary'},define:{'process.env.NODE_ENV':'"production"'},logLevel:'error'});
@@ -68,8 +68,8 @@ await page.route(/^https?:/,async route=>{
 await page.goto('https://spee.test/');await page.addScriptTag({content:outputFiles[0].text});await page.waitForFunction(()=>window.ready,null,{timeout:120000});
 const report={};
 for(const place of process.argv.slice(2)){
-  const [name,lat,lon,agl,heading,pitch,how,hour]=place.split(',');
-  const f={lat:+lat,lon:+lon,agl:+agl,heading:heading*Math.PI/180,pitch:pitch*Math.PI/180,onFoot:how==='pied',third:how!=='libre',free:how==='libre',hour:+(hour??0)};
+  const [name,lat,lon,agl,heading,pitch,how,hour,days]=place.split(',');
+  const f={lat:+lat,lon:+lon,agl:+agl,heading:heading*Math.PI/180,pitch:pitch*Math.PI/180,onFoot:how==='pied',third:how!=='libre',free:how==='libre',hour:+(hour??0),days:+(days??0)};
   const state=await page.evaluate(f=>settle(f),f),drawn=await page.evaluate(f=>draw(f),f);
   await page.screenshot({path:join(out,name+'.jpg'),type:'jpeg',quality:88});
   report[name]={...state,...drawn};console.log(name,JSON.stringify(report[name]));

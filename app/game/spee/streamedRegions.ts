@@ -39,7 +39,7 @@ export function townAt(lat:number,lon:number){
   return weight>0?{weight,posts}:undefined;
 }
 
-const side=128,kinds=['','field','wetland','sand','rock','ice','grass','park','scrub','orchard','forest'] as const;
+const side=128,kinds=['','field','vineyard','wetland','sand','rock','ice','grass','park','scrub','orchard','forest'] as const;
 export type Ground=typeof kinds[number];
 type Land={cells:Uint8Array;woods:boolean};
 const lands=new WeakMap<Survey,Land>();
@@ -66,6 +66,43 @@ export function groundAt(lat:number,lon:number):{kind:Ground;woods:boolean}|unde
     let land=lands.get(data);
     if(!land)lands.set(data,land=paint(data));
     return {kind:kinds[land.cells[Math.min(side-1,Math.floor((lat-s)/(n-s)*side))*side+Math.min(side-1,Math.floor((lon-w)/(e-w)*side))]],woods:land.woods};
+  }
+}
+type Area=NonNullable<Survey['lands']>[number];
+type Farms={side:number;cells:Map<number,number[]>};
+const farms=new WeakMap<Survey,Farms>();
+/** Inside an outline, crossings counted along a parallel. */
+const inside=(ring:number[][],lon:number,lat:number)=>{
+  let is=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[c,d]=ring[j];if((b>lat)!==(d>lat)&&lon<a+(lat-b)*(c-a)/(d-b))is=!is;}
+  return is;
+};
+/** The mapped field or vineyard at a place, to the exact line of its limits. */
+export function fieldAt(lat:number,lon:number):{area:Area;index:number;bounds:readonly number[]}|undefined{
+  for(const data of streamedRegions.values()){
+    const [w,s,e,n]=data.bounds;
+    if(lon<w||lon>=e||lat<s||lat>=n)continue;
+    let map=farms.get(data);
+    if(!map){
+      const side=32,cells=new Map<number,number[]>();
+      const clamp=(x:number)=>Math.max(0,Math.min(side-1,Math.floor(x*side)));
+      (data.lands??[]).forEach((area,index)=>{
+        if(area.kind!=='field'&&area.kind!=='vineyard')return;
+        const x=area.ring.map(p=>(p[0]-w)/(e-w)),y=area.ring.map(p=>(p[1]-s)/(n-s));
+        for(let j=clamp(Math.min(...y));j<=clamp(Math.max(...y));j++)for(let i=clamp(Math.min(...x));i<=clamp(Math.max(...x));i++){
+          const k=j*side+i,list=cells.get(k);if(list)list.push(index);else cells.set(k,[index]);
+        }
+      });
+      farms.set(data,map={side,cells});
+    }
+    const list=map.cells.get(Math.floor((lat-s)/(n-s)*map.side)*map.side+Math.floor((lon-w)/(e-w)*map.side));
+    if(!list)return;
+    // The last drawn lies on top: a vineyard inside a plain.
+    for(let k=list.length-1;k>=0;k--){
+      const area=data.lands![list[k]];
+      if(inside(area.ring,lon,lat)&&!area.holes?.some(h=>inside(h,lon,lat)))return {area,index:list[k],bounds:data.bounds};
+    }
+    return;
   }
 }
 const lawns=new Set<Ground>(['grass','park','scrub','orchard','forest']);

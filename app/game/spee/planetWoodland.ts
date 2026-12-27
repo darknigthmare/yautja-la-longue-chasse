@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {geoToECEF,wrapLongitude} from './geo.ts';
 import {cityIndexes,cityPaving,type CitySurvey} from './planetObstacles.ts';
+import {fieldAt} from './streamedRegions.ts';
 import type {Cover} from './osmStyles.ts';
 import {cellOf,cellSide,chill,wild} from './earthForest.ts';
 import type {Rooted} from './EarthWoods.ts';
@@ -221,7 +222,7 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
     const sample=surfacePoint(lat,lon);
     if(sample.wet||sample.shore<1.6||((row||!mapped)&&cityPaving(lat,lon,districts)))return;
     const cell=cellOf(lat,lon),distant=!mapped&&cover!=='orchard'&&wild(cell.row,cell.col);
-    if(distant&&cover!=='forest')return;
+    if(distant&&cover!=='forest'||!mapped&&fieldAt(lat,lon))return;
     const style=stand(lat,lon,sample.height,mapped,cover);
     if(!style||(!mapped&&random()>style.chance))return;
     // Far off, the same trees as those that stand near, a few crowns merged into one.

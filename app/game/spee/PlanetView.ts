@@ -11,6 +11,7 @@ import {StreetFurniture,furnished} from './StreetFurniture.ts';
 import {EarthLandmarks} from './EarthLandmarks.ts';
 import {FieldObjects} from './FieldObjects.ts';
 import {kindle,type Finish,type FinishTier} from './Finish.ts';
+import {farms} from './EarthCrops.ts';
 import {woods} from './EarthWoods.ts';
 import {Spray} from './Spray.ts';
 import {surfacePoint} from './planetSurface.ts';
@@ -469,6 +470,7 @@ export class PlanetView {
     this.pass.begin(c,!split&&lat===this.lastLat&&lon===this.lastLon,this.visibility.detailScale,frame.dt);
     this.lastLat=lat;this.lastLon=lon;
     this.ground.woods.reach=woods[this.film?.tier??'eco'];
+    this.ground.crops.reach=farms[this.film?.tier??'eco'];
     this.ground.woodland.reach={eco:224,auto:480,high:760}[this.film?.tier??'eco'];
     this.ground.grass.reach=this.film?.tier==='high'?44:this.film?.tier==='auto'?30:0;
     this.ground.update(frame,this.sun,frame.time,this.visibility);

@@ -1,10 +1,12 @@
 import * as T from 'three';
 import {bladeGeometry,cellSize} from './grassBlades.ts';
 import {greenAt,townAt} from './streamedRegions.ts';
+import {growthOf,parcelAt} from './farmland.ts';
+import type {Growth} from './farmland.ts';
 import {cityPaving,citySurveys} from './planetObstacles.ts';
 import type {Chart} from './planetGrid.ts';
 
-type Corner={x:number;y:number;z:number;biome:string;free:boolean};
+type Corner={x:number;y:number;z:number;biome:string;free:boolean;crop?:Growth|null};
 type Patch={matrix:T.Matrix4;x:number;y:number;z:number;thick:number;tint:T.Color;tall:number};
 const capacity=1300,near=15;
 /** Height in metres, share of blades kept, and colour of the low growth of each land. */
@@ -21,6 +23,8 @@ export class EarthGrass{
   private patches:Patch[]=[];
   private chart?:Chart;
   private at='';
+  /** Date of the fields. */
+  day=2461120;
   private readonly own={reach:{value:1},breeze:{value:0},feet:{value:new T.Vector4()}};
   private readonly close:T.InstancedMesh;
   private readonly far:T.InstancedMesh;
@@ -37,10 +41,10 @@ export class EarthGrass{
         {
           vec3 foot=(instanceMatrix*vec4(transformed,1.)).xyz,seen=(modelMatrix*vec4(foot,1.)).xyz;
           vec2 land=mod(foot.xz,4096.);
-          float range=distance(seen,cameraPosition),t=shape.y,seed=shape.w,rich=smoothstep(.12,.62,lump(land*.23)*.62+lump(land*.9)*.38);
-          float kept=thick.x*mix(.5,1.,rich)*mix(1.,.4,smoothstep(8.,14.,range))*(1.-smoothstep(reach*.55,reach,range));
+          float range=distance(seen,cameraPosition),t=shape.y,seed=shape.w,sown=step(1.5,thick.x),rich=max(sown,smoothstep(.12,.62,lump(land*.23)*.62+lump(land*.9)*.38));
+          float kept=(thick.x-2.*sown)*mix(.5,1.,rich)*mix(1.,.4,smoothstep(8.,14.,range))*(1.-smoothstep(reach*.55,reach,range));
           float life=smoothstep(0.,.12,kept-position.z);
-          float tall=thick.y*life*mix(.45,1.,rich)*(.5+.75*seed),wide=.017*(.7+.6*fract(seed*7.3))*(1.+range*.06);
+          float tall=thick.y*life*mix(.45,1.,rich)*mix(.5+.75*seed,.86+.2*seed,sown),wide=.017*(.7+.6*fract(seed*7.3))*(1.+range*.06);
           float gust=lump(land*.12-vec2(breeze*.55,breeze*.2));
           vec2 lean=vec2(.94,.34)*(.12+.75*gust*gust+.05*sin(breeze*5.+seed*40.))+vec2(cos(shape.z*3.),sin(shape.z*3.))*(.14+.3*fract(seed*3.7));
           vec2 away=foot.xz-feet.xz;float apart=length(away);
@@ -83,19 +87,22 @@ export class EarthGrass{
     const corner=(i:number,j:number)=>{
       const key=i+':'+j,known=this.corners.get(key);if(known)return known;
       const p=chart.project(i*cellSize,j*cellSize);
-      const c={x:p.x,y:p.y,z:p.z,biome:p.biome,free:!p.wet&&!((townAt(p.lat,p.lon)?.weight??0)>.5&&!greenAt(p.lat,p.lon))&&p.shore>4&&!(p.harbour&&p.harbour>.45&&p.height<13&&p.shore<13)&&!cityPaving(p.lat,p.lon,surveys)};
+      const parcel=p.wet?undefined:parcelAt(p.lat,p.lon);
+      const c={x:p.x,y:p.y,z:p.z,biome:p.biome,crop:parcel&&growthOf(parcel,p.lat,this.day),free:!p.wet&&!((townAt(p.lat,p.lon)?.weight??0)>.5&&!greenAt(p.lat,p.lon))&&p.shore>4&&!(p.harbour&&p.harbour>.45&&p.height<13&&p.shore<13)&&!cityPaving(p.lat,p.lon,surveys)};
       this.corners.set(key,c);return c;
     };
     const u=new T.Vector3(),v=new T.Vector3(),up=new T.Vector3();
     for(let i=i0-n;i<=i0+n;i++)for(let j=j0-n;j<=j0+n;j++){
       if((i-i0)**2+(j-j0)**2>n*n||this.patches.length>=capacity)continue;
-      const a=corner(i,j),b=corner(i+1,j),c=corner(i,j+1),d=corner(i+1,j+1),kind=meadows[a.biome];
+      const a=corner(i,j),b=corner(i+1,j),c=corner(i,j+1),d=corner(i+1,j+1),crop=a.crop;
+      // A field bears what was sown there: corn stands as blades, the plants set in rows are drawn apart.
+      const kind=crop?crop.form==='blade'&&crop.tall>.05?{tall:crop.tall*1.12,full:crop.cover,sown:2,tint:crop.tint}:undefined:meadows[a.biome];
       if(!kind||!a.free||!b.free||!c.free||!d.free)continue;
       u.set(b.x-a.x,b.y-a.y,b.z-a.z).normalize();v.set(c.x-a.x,c.y-a.y,c.z-a.z);up.crossVectors(v,u).normalize();v.crossVectors(u,up);
       const steep=T.MathUtils.smoothstep(up.y,.76,.92);if(steep<=0)continue;
       const seed=Math.abs(Math.sin(i*127.1+j*311.7)*43758.55)%1,mx=(a.x+d.x)/2,my=(a.y+b.y+c.y+d.y)/4,mz=(a.z+d.z)/2;
       this.patches.push({matrix:new T.Matrix4().makeBasis(u.clone(),up.clone(),v.clone()).setPosition(mx,my-.02,mz),x:mx,y:my,z:mz,
-        thick:kind.full*steep,tall:kind.tall*(.8+.4*seed),tint:new T.Color(kind.tint).multiplyScalar(.85+.3*seed)});
+        thick:kind.full*steep+('sown' in kind?kind.sown:0),tall:kind.tall*(.8+.4*seed),tint:new T.Color(kind.tint).multiplyScalar(.85+.3*seed)});
     }
   }
 

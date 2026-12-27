@@ -1,6 +1,6 @@
 import {MathUtils} from 'three';
 import {cityIndexes,cityPaving,citySurveys} from './planetObstacles.ts';
-import {groundAt,townAt} from './streamedRegions.ts';
+import {fieldAt,groundAt,townAt} from './streamedRegions.ts';
 import {surfaceBiome,surfacePoint} from './planetSurface.ts';
 import {geoToECEF} from './geo.ts';
 import {inverseGeo,type LatLon} from './planetGeodesy.ts';
@@ -28,8 +28,8 @@ export const chill=(lat:number,height:number)=>Math.abs(lat)+Math.max(0,height-3
 /** Which tree stands on this land, and what share of the ground it takes. `grove`: from 0 to 1, open to dense. */
 export function standOf(biome:string,lat:number,height:number,shore:number,grove:number):[TreeKind,number]|null{
   const abs=Math.abs(lat),s=MathUtils.smoothstep;
-  if(biome==='rock'||biome==='ice'||biome==='sand')return null;
-  if(biome==='field')return ['oak',.006];
+  if(biome==='rock'||biome==='ice'||biome==='sand'||biome==='vineyard')return null;
+  if(biome==='field')return ['oak',.0008];
   if(biome==='forest'){const full=.18+.72*s(grove,.24,.5);return abs<17?['jungle',full]:chill(lat,height)>53?['pine',full]:['oak',full*.9];}
   if(biome==='scrub')return ['oak',.72];
   if(biome==='wetland')return ['palm',.34*s(grove,.4,.7)];
@@ -73,7 +73,7 @@ export function treesIn(row:number,col:number):Tree[]{
     if(p.wet||p.shore<4||p.harbour&&p.harbour>.3)continue;
     const here=geoToECEF({...at,altitude:0}),land=groundAt(at.lat,at.lon),grove=patch(here,58,1)*.72+patch(here,17,2)*.28;
     // Orchards are planted with the towns. A surveyed wood has no clearing but its own.
-    if(land?.kind==='orchard')continue;
+    if(land?.kind==='orchard'||fieldAt(at.lat,at.lon)?.area.kind==='vineyard')continue;
     const low=land?.kind==='scrub';
     const biome=surfaceBiome(at.lat,at.lon,p.height),open=biome==='forest'&&land?.woods?'grass':biome;
     if(land?.kind==='forest'&&p.height>2450)continue;

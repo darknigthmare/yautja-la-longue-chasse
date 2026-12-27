@@ -15,7 +15,7 @@ export type BuildingStyle={
 export type Cover='forest'|'orchard'|'grass'|'scrub'|'park';
 
 /** Bare or farmed land: no wood grows there, and the ground shows what it is. */
-export type Land='rock'|'ice'|'sand'|'field'|'wetland';
+export type Land='rock'|'ice'|'sand'|'field'|'vineyard'|'wetland';
 /** What stands in the streets, each at its surveyed place; `lamp` and `lantern` are ours, laid along the surveyed streets. */
 export const fittings=['lamp','lantern','bollard','bin','post','stop','shelter','racks','rental','fountain','phone','toilets','board','guidepost','recycling','barrier','gate','play','scooters','statue','subway','picnic','staggered'] as const;
 export type Fitting=typeof fittings[number];
@@ -49,7 +49,8 @@ export function landKind(value:unknown):Land|undefined{
     case 'rock':case 'bare_rock':case 'scree':return 'rock';
     case 'ice':case 'glacier':case 'ice_shelf':return 'ice';
     case 'sand':case 'beach':case 'dune':return 'sand';
-    case 'farmland':case 'farm':case 'vineyard':case 'plant_nursery':case 'allotments':return 'field';
+    case 'farmland':case 'farm':case 'plant_nursery':case 'allotments':return 'field';
+    case 'vineyard':return 'vineyard';
     case 'wetland':return 'wetland';
   }
 }

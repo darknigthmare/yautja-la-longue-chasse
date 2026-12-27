@@ -77,6 +77,6 @@ test('surveyed woods stand where the tiles draw them, and nowhere on rock, ice, 
   assert.ok(around.length<wood.length&&around.every(p=>Math.max(Math.abs(p.lat-heart.lat)/metre,Math.abs(p.lon-heart.lon)/wide)>9));
   for(const kind of ['rock','ice','sand']){lay({lands:[{kind,ring:square(60)}]});assert.equal(treesIn(row,col).length,0,kind);}
   lay(town);assert.equal(wild(row,col),false);assert.equal(treesIn(row,col).length,0);
-  assert.equal(landKind('glacier'),'ice');assert.equal(landKind('vineyard'),'field');assert.equal(landKind('wood'),undefined);
+  assert.equal(landKind('glacier'),'ice');assert.equal(landKind('vineyard'),'vineyard');assert.equal(landKind('wood'),undefined);
   assert.equal(standOf('forest',45.9,1100,9e4,.5)[0],'pine');assert.equal(standOf('forest',51.5,60,9e4,.5)[0],'oak');
 });

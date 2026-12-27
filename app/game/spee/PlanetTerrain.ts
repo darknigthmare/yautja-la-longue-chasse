@@ -5,6 +5,8 @@ import { tangent, GroundRing, type Chart } from './planetGrid.ts';
 import type {PlanetClouds} from './PlanetClouds.ts';
 import {updateSwell} from './planetOcean.ts';
 import { EarthWoods } from './EarthWoods.ts';
+import {EarthCrops} from './EarthCrops.ts';
+import {farmDay,farmPlants} from './farmland.ts';
 import { EarthGrass } from './EarthGrass.ts';
 import { soilShader, type ShoreTile } from './planetSoil.ts';
 import { geoToECEF } from './geo.ts';
@@ -169,6 +171,7 @@ export class PlanetGround {
   private eye=new T.Vector3();
   private cover=new GroundCover();
   readonly grass=new EarthGrass();
+  readonly crops=new EarthCrops();
   readonly woods=new EarthWoods();
   private relief='';
   readonly woodland=new Woodland(true);
@@ -215,7 +218,7 @@ export class PlanetGround {
     this.root.name='Terre · relief WGS84';
     this.root.matrixAutoUpdate=false;
     this.details.name='Terre · détails locaux';
-    this.details.add(this.grass.root,this.woods.root,this.woodland.root,this.scans.root);
+    this.details.add(this.grass.root,this.crops.root,this.woods.root,this.woodland.root,this.scans.root);
     this.root.add(this.cover.root,this.details);
   }
 
@@ -247,11 +250,13 @@ export class PlanetGround {
     if(agl>=105)this.clearQuay();
     this.root.visible=agl<110000;
     if(!this.root.visible){
-      this.cover.root.visible=this.grass.root.visible=this.woods.root.visible=false;
+      this.cover.root.visible=this.grass.root.visible=this.crops.root.visible=this.woods.root.visible=false;
       if(this.woodland.stats.sectors)this.woodland.reset();
       if(this.scans.stats.resident||this.scans.stats.loading)this.scans.dispose();
       this.retire();return;
     }
+    // The seasons go by in the fields: their colours are laid again when the date moves.
+    if(farmPlants(this.crops.reach>0)||Math.abs(this.grass.day-frame.jd)>3){farmDay(this.grass.day=frame.jd);this.grass.uproot();this.invalidate();}
     const here=tangent(frame.lat,frame.lon);
     const eye=this.eye.setFromMatrixPosition(here.matrix);
     if(this.chart) eye.applyMatrix4(this.chart.inverse);
@@ -267,12 +272,13 @@ export class PlanetGround {
     this.cover.update(chart,eye.x,eye.z,agl,time,frame.thermal,visibility?.camera);
     this.grass.update(chart,eye.x,eye.z,agl,time,frame.thermal,frame.onFoot,visibility?.camera);
     // Finer relief just arrived, the ground was dug, or a place was built: what grows is set on it again.
-    const yards=fieldKit().snapshot().sites,relief=planetDemRevision()+':'+cutRevision()+yards.map(y=>','+y.lat+y.lon+!!y.base).join('');this.woods.yards=yards;
-    if(this.relief!==relief){this.relief=relief;this.grass.uproot();this.woods.uproot();}
+    const yards=fieldKit().snapshot().sites,relief=planetDemRevision()+':'+cutRevision()+yards.map(y=>','+y.lat+y.lon+!!y.base).join('');this.woods.yards=this.crops.yards=yards;
+    if(this.relief!==relief){this.relief=relief;this.grass.uproot();this.crops.uproot();this.woods.uproot();}
     const hull=frame.ship?chart.project(...this.place(chart,frame.ship.lat,frame.ship.lon)):!frame.onFoot&&agl<42?eye:null;
     this.woodland.handover=agl<900?this.woods.reach*.84:0;
     this.woodland.update(frame,chart,visibility);
     this.woods.update(chart,eye.x,eye.z,agl,time,frame.dt,frame.thermal,hull,visibility?.camera,this.woodland.guests);
+    this.crops.update(chart,eye.x,eye.z,agl,time,frame.jd,frame.thermal,frame.onFoot,hull,visibility?.camera);
     this.scans.update(frame,chart);
     if(agl<105)this.docks(frame,here,chart);
     if(agl>=25&&agl<105&&!frame.thermal&&this.quay?.visible)visibility?.surface?.quays?.push(this.quay);
@@ -384,7 +390,7 @@ export class PlanetGround {
     this.material.dispose();
     this.clearQuay();this.quayMaterial.dispose();
     this.cover.dispose();
-    this.grass.dispose();
+    this.grass.dispose();this.crops.dispose();
     this.woods.dispose();
     this.woodland.dispose();this.scans.dispose();
     for(const ring of this.rings.values()) ring.geometry.dispose();
