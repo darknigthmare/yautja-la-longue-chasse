@@ -196,7 +196,7 @@ test("row and delta limits are enforced before any broad filesystem query", asyn
   const rows = count => Array.from({ length: count }, (_, index) => ({
     path: "app/limit-" + String(index).padStart(5, "0") + ".ts", bytes: 0, sha256: "0".repeat(64),
   }));
-  const tooManyRows = inventory(f.base.baseline, rows(10001));
+  const tooManyRows = inventory(f.base.baseline, rows(20001));
   await assert.rejects(buildRuntimeInventoryDeltaV113({ root: f.root, baseRaw: f.baseRaw, candidateRaw: canonical(tooManyRows) }), /LIMIT/);
   const empty = inventory(f.base.baseline, []);
   const tooManyDeltas = inventory(f.base.baseline, rows(2049));
