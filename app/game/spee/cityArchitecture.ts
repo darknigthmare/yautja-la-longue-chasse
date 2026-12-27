@@ -1,12 +1,11 @@
 import {ridge} from './planetRoofs.ts';
 import * as T from 'three';
 import regions from './data/earthRoofs.json' with {type:'json'};
+import building from './data/earthFacades.json' with {type:'json'};
+import {facadeColumns,facadeRows,manners,paintFacades,type Manner} from './facadePaint.ts';
 import {roomOf,roomFaces,halfDoor,localPoint,lintel} from './planetRooms.ts';
 import type { City, GroundPoint } from './osm';
 
-// Eight columns of 96px bays. Pairs of rows share a style, the last two
-// rows hold shopfronts and residential entrances. The glass mask occupies A.
-const cell = 96;
 // Ground missions build synchronously. Flight advances the same routines
 // in short steps without changing the resulting pixels or indices.
 function finish<T>(task:Generator<void,T>) {
@@ -16,88 +15,19 @@ function finish<T>(task:Generator<void,T>) {
 }
 
 function* atlas() {
-  const size=cell*8;
-  const paint=new Uint8Array(size*size*4), light=new Uint8Array(paint.length);
-  for(let row=0;row<8;row++) for(let col=0;col<8;col++) {
-    const seed=(row*71+col*41+row*col*11)%101;
-    const mediterranean=row<2, office=row>=4&&row<6, shop=row===6, ground=row>=6;
-    const door=ground&&(col%3===0||row===7&&col%4===0);
-    const side=door?29:office?3:shop?6:mediterranean?24:19;
-    const sill=door?1:office?8:shop?9:mediterranean?19:18;
-    const head=shop?68:office?89:door?72:77;
-    const blind=!door&&!shop&&seed%5===1;
-    const lit=seed%9<3||shop&&seed%3!==0||door;
-    for(let y=0;y<cell;y++) for(let x=0;x<cell;x++) {
-      if(x===0&&y%24===0)yield;
-      const index=((row*cell+y)*size+col*cell+x)*4;
-      const grain=((x*271+y*139+x*y*113+seed*179)%43)/43;
-      const dx=Math.min(x,95-x);
-      // Recesses, lintels, sill shadows, drip streaks and a shaded plinth.
-      let shade=235+grain*14-(y>=90?(y-89)*8:0);
-      if(ground&&y<13) shade=155+grain*22;
-      if(dx>side-6&&y>=sill-9&&y<sill) shade*=.64+.03*(sill-y);
-      if(dx>=side-5&&y>=sill-4&&y<sill) shade=y===sill-4?95:255;
-      if(dx>=side-5&&y>head&&y<head+5) shade=y===head+1?120:255;
-      if(y===0||y===89) shade*=.67;
-      if(!office&&((y+1)%16===0||x%48===(Math.floor(y/16)%2)*24)) shade*=.93;
-      let red=shade, green=shade, blue=shade, glass=0, glow=0;
-      const pane=dx>=side&&y>=sill&&y<=head;
-      if(pane) {
-        const trim=dx<side+3||y<sill+3||y>head-3||Math.abs(x-48)<1.6||
-          y===head-15||y===head-16||office&&dx===24;
-        if(trim) {
-          const v=mediterranean?224:office?58:ground?56:164;
-          red=v; green=v+5; blue=v+9;
-        } else {
-          const recess=Math.min(1,.54+.08*Math.min(dx-side-2,head-y-2));
-          const sky=(y-sill)/(head-sill);
-          const shade=(.56+sky*.52+seed*.0025)*recess;
-          red=63*shade; green=102*shade; blue=133*shade;
-          glass=office?255:174;
-          glow=lit?(.63+sky*.35)*recess:0;
-          // Blinds, interior silhouettes and the two leaves of the entrance.
-          if(blind&&y>35+seed%34) {
-            red=green=blue=y%4?182:121; glass=16; glow*=.19;
-          } else if(!office&&!door&&dx<side+8+Math.sin(y*.1)*2) {
-            red=158; green=143; blue=128; glass=0; glow*=.34;
-          } else if(door&&y<25) {
-            red=89; green=67; blue=56; glass=0; glow=0;
-          } else if(door&&Math.abs(dx-41)<2&&y>27&&y<42) {
-            red=242; green=215; blue=160; glass=0; glow=0;
-          } else if(y<34&&((x+seed)%29<16)) {
-            glow*=.36; red*=.63; green*=.71; blue*=.74;
-          }
-        }
-      } else if(mediterranean&&seed%4!==1&&dx>=6&&dx<side-1&&y>=sill&&y<=head) {
-        const v=dx===6||dx===side-2||y%4===0?.58:1;
-        red=47*v; green=100*v; blue=95*v;
-      } else if(shop&&y>70&&y<85&&dx>1) {
-          const stripe=x%16<8;
-          red=stripe?197:237; green=stripe?74:221; blue=stripe?47:178;
-          if(col>=4){red=stripe?37:221;green=stripe?86:209;blue=stripe?99:189;}
-        if(y<75) {red*=.63;green*=.63;blue*=.63;}
-      }
-      if(mediterranean&&seed%3!==0&&dx>14&&y>=16&&y<32&&(y<19||y>=29||x%6===0)) {
-        red=42; green=54; blue=57; glass=0; glow=0;
-      }
-      paint[index]=red;paint[index+1]=Math.min(255,green);paint[index+2]=Math.min(255,blue);paint[index+3]=glass;
-      light[index]=glow*(office&&seed%2?175:255);
-      light[index+1]=glow*(165+seed%62); light[index+2]=glow*(office&&seed%2?231:85+seed%64);
-      light[index+3]=255;
-    }
-  }
-  function texture(pixels:Uint8Array) {
-    const t=new T.DataTexture(pixels,size,size);
-    t.wrapS=t.wrapT=T.RepeatWrapping;
+  const coarse=typeof window!=='undefined'&&window.matchMedia?.('(pointer:coarse)').matches;
+  const sheet=yield* paintFacades(coarse?.5:1);
+  const texture=(pixels:Uint8Array,width:number,height:number)=>{
+    const t=new T.DataTexture(pixels,width,height);
     t.colorSpace=T.SRGBColorSpace;
     t.generateMipmaps=true;
     t.minFilter=T.LinearMipmapLinearFilter;
     t.magFilter=T.LinearFilter;
-    t.anisotropy=2;
+    t.anisotropy=4;
     t.needsUpdate=true;
     return t;
-  }
-  return {map:texture(paint),emissiveMap:texture(light)};
+  };
+  return {map:texture(sheet.paint,sheet.width,sheet.height),emissiveMap:texture(sheet.light,sheet.lightWidth,sheet.lightHeight)};
 }
 
 export function* facadeSteps() {
@@ -118,30 +48,50 @@ function envelope(textures=finish(atlas())) {
         vec2 du=dFdx(bay), dv=dFdy(bay);
         float px=max(length(du),length(dv));
         float closeDetail=1.-smoothstep(.032,.19,px);
-        float glass=0.;
+        float glass=0., own=0.;
         vec3 lamps=vec3(0.);
         float districtIndex=floor(vDistrict+.5);
-        if (districtIndex<3.5) {
-          float family=districtIndex>2.5?1.:districtIndex;
-          bool lobby=bay.y<1. && bay.y>=0.;
-          float row=lobby ? (districtIndex<.5 ? 7. : 6.)+clamp(bay.y,.012,.988)
-                          : 2.*family+mod(bay.y-1.,2.);
-          float shift=floor(fract(floor(bay.y*.5)*.381966)*8.);
-          vec2 coords=vec2(bay.x+shift,row)/8.;
-          vec4 wall=textureGrad(map,coords,du/8.,dv/8.);
-          glass=wall.a;
-          lamps=textureGrad(emissiveMap,coords,du/8.,dv/8.).rgb;
+        float trade=step(31.5,districtIndex);
+        districtIndex-=32.*trade;
+        if (districtIndex<3.5||districtIndex>7.5) {
+          bool crown=districtIndex>15.5;
+          float manner=crown?4.:districtIndex<3.5?districtIndex:districtIndex-4.;
+          bool lobby=bay.y<1.;
           vec2 suite=floor(bay);
+          // Rounded, or the noise of interpolation would change the shop from one dot to the next.
+          vec3 house=floor(vColor.rgb*200.+.5)/200.;
+          float row=mod(bay.y-1.,2.),shift=floor(fract(floor(bay.y*.5)*.381966)*8.);
+          if(crown) { row=3.+clamp(fract(bay.y),.012,.988); shift=0.; }
+          else if(lobby) {
+            row=2.; shift=0.;
+            if(trade>.5) { manner=${manners.indexOf('shops')}.; row=floor(4.*fract(sin(floor(bay.x*.5)*12.99+dot(house,vec3(41.,97.,23.)))*4375.85)); }
+            row+=clamp(bay.y,.012,.988);
+          }
+          vec2 coords=vec2(mod(manner,2.)*8.+mod(bay.x+shift,8.),floor(manner*.5)*4.+row)/vec2(${facadeColumns}.,${facadeRows}.);
+          vec2 fine=vec2(${facadeColumns}.,${facadeRows}.);
+          vec4 wall=textureGrad(map,coords,du/fine,dv/fine);
+          own=smoothstep(.0,.5,wall.a);
+          glass=smoothstep(.55,1.,wall.a);
+          if(manner>1.5&&manner<2.5) own*=.55;
+          lamps=textureGrad(emissiveMap,coords,du/fine,dv/fine).rgb;
           float occupancy=fract((suite.x*.1847+suite.y*.5311)*(suite.y*.195+1.91));
           if(!lobby) lamps*=mix(.03,1.,smoothstep(.19,.62,occupancy));
           diffuseColor.rgb*=wall.rgb;
+          // The shutters of one house share one paint.
+          if(manner<.5) {
+            float pot=fract(dot(house,vec3(71.,157.,43.))*3.7);
+            vec3 joinery=pot<.3?vec3(.36,.60,.50):pot<.55?vec3(.58,.70,.78):pot<.78?vec3(.72,.46,.32):vec3(.86,.84,.78);
+            diffuseColor.rgb*=mix(vec3(1.),joinery,own*(1.-glass));
+          }
           float baseShade=mix(.62,1.,smoothstep(-.6,.92,bay.y));
-          diffuseColor.rgb*=baseShade*(.82+.18*smoothstep(.0,.13,1.-fract(bay.y)));
-          if(districtIndex>2.5) {
+          diffuseColor.rgb*=baseShade;
+          bool bricks=manner>2.5&&manner<3.5||manner>4.5&&manner<6.5;
+          if(bricks) {
             vec2 brick=bay*vec2(12.,36.);
             brick.x+=step(.5,fract(brick.y*.5))*.5;
             vec2 seam=abs(fract(brick)-.5);
-            diffuseColor.rgb*=1.-.24*(1.-glass)*smoothstep(.436,.50,max(seam.x,seam.y))*closeDetail;
+            float block=fract(sin(dot(floor(brick),vec2(12.9898,78.233)))*43758.5453);
+            diffuseColor.rgb*=1.+(1.-own)*closeDetail*(.16*(block-.5)-.24*smoothstep(.436,.50,max(seam.x,seam.y)));
           }
         } else if (districtIndex<4.5) {
           vec2 tile=bay*vec2(4.5,2.7);
@@ -170,6 +120,8 @@ function envelope(textures=finish(atlas())) {
           lamps=vec3(2.4,1.51,.61);
         }
       `)
+      // Painted wood, iron and glass keep their own colour; only masonry takes that of the house.
+      .replace('#include <color_fragment>','diffuseColor.rgb*=mix(vColor.rgb,vec3(1.),own);')
       .replace('#include <emissivemap_fragment>',`
         totalEmissiveRadiance*=lamps;
         if(glass>.01) {
@@ -192,12 +144,24 @@ const tones=(list:string[])=>list.map(c=>parseInt(c,16));
 const habits=regions.regions.map(r=>({...r,roofs:tones(r.roofs),walls:tones(r.walls)}));
 /** How towns are built where no survey tells the colour of a wall or of a roof. */
 export const habitOf=(lat:number,lon:number)=>habits.find(({box:[w,s,e,n]})=>lon>=w&&lon<e&&lat>=s&&lat<n);
+const quarters=building.places.map(p=>({...p,styles:Object.entries(p.styles) as [Craft,number][],walls:'walls' in p&&p.walls?tones(p.walls):undefined}));
+type Craft=keyof typeof building.limits;
+/** The manners of building met at a place, the first that holds it. */
+export const quarterOf=(lat:number,lon:number)=>quarters.find(({box:[w,s,e,n]})=>lon>=w&&lon<e&&lat>=s&&lat<n);
+/** The manner of one block, drawn from its identity: always the same one. `material` is what the survey tells. */
+export function craftOf(quarter:NonNullable<ReturnType<typeof quarterOf>>,seed:number,levels:number,material?:string):Craft|undefined{
+  let draw=(Math.imul(seed^seed>>>15,0x9e3779b1)>>>0)/4294967296;
+  for(const [craft,share] of quarter.styles){
+    const [low,high]=building.limits[craft];
+    if((draw-=share)<0)return levels<low||levels>high||material&&!(material==='brick'?craft==='canal'||craft==='tenement':material==='stone'?craft==='haussmann':material==='concrete'&&(craft==='slab'||craft==='panel'))?undefined:craft;
+  }
+}
 function geometry(city:Town,buildings:City['buildings'],mode:Detail,cx=0,cz=0) {
   return finish(geometrySteps(city,buildings,mode,cx,cz));
 }
 
 /** Neutral once lit by the greenish light of the open ground. */
-const pale=new T.Color(.86,.62,1);
+const pale=new T.Color(.86,.62,1),cornice=new T.Color(0xf0dcc0);
 export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][number]>,mode:Detail,cx=0,cz=0) {
   const positions:number[]=[], colors:number[]=[], indices:number[]=[], uv:number[]=[], family:number[]=[];
   const stucco=[0xf1dfbb,0xffdda7,0xf0bc9b,0xf8e8d2,0xe5ddd7,0xd4c0a3];
@@ -222,6 +186,7 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
   const american=city.id==='new-york'||city.id==='baltimore';
   const alpine=city.id==='vaduz';
   const habit=city.streamed&&city.lat!==undefined&&city.lon!==undefined?habitOf(city.lat,city.lon):undefined;
+  const quarter=city.lat!==undefined&&city.lon!==undefined?quarterOf(city.lat,city.lon):undefined;
   let detail=0;
   const limit=typeof window!=='undefined'&&window.matchMedia?.('(pointer:coarse)').matches?3200:7200;
   let batch=0;
@@ -237,8 +202,10 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
     let style=0;
     for (const digit of String(id)) style=(Math.imul(style,31)+digit.charCodeAt(0))>>>0;
     const tower=height>(habit?.tower??(american?40:29))||city.id==='singapore'&&height>10;
-    const wall=material==='brick'?3:material==='glass'||tower&&!material?2:material?1:habit?style%100<habit.brick*100?3:(style>>>7)%100<habit.shutters*100?0:1:american?style%4!==0?3:1:style%3===1?1:0;
-    const palette=wall===2?glass:wall===3?brick:habit?.walls??stucco;
+    const levels=house.sacred?5*Math.max(1,Math.round(walls/17)):house.levels??Math.max(1,Math.round(walls/(tower?3.7:3.18)));
+    const craft=quarter&&!tower&&!house.sacred&&!house.ruin?craftOf(quarter,style,levels,material):undefined;
+    const wall=craft?manners.indexOf(craft as Manner)+4:material==='brick'?3:material==='glass'||tower&&!material?2:material?1:habit?style%100<habit.brick*100?3:(style>>>7)%100<habit.shutters*100?0:1:american?style%4!==0?3:1:style%3===1?1:0;
+    const palette=craft&&quarter?.walls?quarter.walls:wall===2?glass:wall===3?brick:habit?.walls??stucco;
     const tint=house.wallColor?parseInt(house.wallColor.slice(1),16):
       material==='concrete'?0xbeb9b1:material==='wood'?0xad7e52:material==='stone'?0xc5b29b:palette[style%palette.length];
     const roofPaint=tower||material==='stone'&&habit?zinc:habit?.roofs??(american||alpine?zinc:clay);
@@ -297,9 +264,18 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
       yield;
     }
     // Whole windows from the plinth to the eaves, whatever the height of the nave.
-    const levels=house.sacred?5*Math.max(1,Math.round(walls/17)):house.levels??Math.max(1,Math.round(walls/(tower?3.7:3.18)));
     const floor=walls/levels;
+    // The last floor of a stone block hides behind zinc, over a balcony that runs along the front.
+    const crown=craft==='haussmann'?floor:0,crest=eave-crown,top=levels-(crown?1:0);
+    const trade=quarter&&!minHeight&&!house.sacred&&!house.ruin&&wall!==2&&levels>1&&(Math.imul(style^style>>>13,0x85ebca6b)>>>0)%100<quarter.shops*100?32:0;
     let u=house.sacred?0:style%8;
+    const attic=(a:GroundPoint,b:GroundPoint,bays:number)=>{
+      if(!crown)return;
+      const k=family.length;
+      kind=bays?16:5;color.setHex(tiles);
+      vertex(a,crest,u,0);vertex(b,crest,u+bays,0);vertex(b,eave,u+bays,.99);vertex(a,eave,u,.99);
+      indices.push(k,k+1,k+2,k,k+2,k+3);
+    };
     for(const loop of [ring,...holes]) {
       if(mode==='coarse') {
         // Keep every mapped corner and interior courtyard. Adjacent walls
@@ -321,10 +297,10 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
       for(let i=0;i<loop.length;i++) {
         const a=loop[i], b=loop[(i+1)%loop.length];
         const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
-        const bays=house.ruin?0:house.sacred?2*Math.round(len/7):Math.round(len/(tower?2.9:3.18+(style%4)*.24));
+        const bays=house.ruin?0:house.sacred?2*Math.round(len/7):Math.round(len/(craft?building.bays[craft]:tower?2.9:3.18+(style%4)*.24));
         const j=family.length;
         color.setHex(tint);
-        kind=bays&&walls>=2.4?house.sacred?7:wall:5;
+        kind=bays&&walls>=2.4?house.sacred?7:wall+trade:5;
         if(room&&loop===ring&&(room.door===i||room.publicDoor===i)){
           const split=room.publicDoor!==undefined;
           const left=split&&i===room.publicDoor?a:localPoint(room,-halfDoor,0);
@@ -333,20 +309,22 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
             const k=family.length;
             vertex(start,low,u+bays*x,levels-(eave-low)/floor);
             vertex(end,low,u+bays*z,levels-(eave-low)/floor);
-            vertex(end,eave,u+bays*z,levels);vertex(start,eave,u+bays*x,levels);
+            vertex(end,crest,u+bays*z,top);vertex(start,crest,u+bays*x,top);
             indices.push(k,k+1,k+2,k,k+2,k+3);
           };
           const lo=Math.hypot(left.x-a.x,left.z-a.z)/len,hi=1-Math.hypot(b.x-right.x,b.z-right.z)/len;
           if(lo>0)panel(a,left,0,lo,bottom);
           if(hi<1)panel(right,b,hi,1,bottom);
           panel(left,right,lo,hi,room.base+lintel);
+          attic(a,b,bays);
           u=(u+bays)%8;
           continue;
         }
         if(mode!=='trim') {
           vertex(a,bottom,u,levels-(eave-bottom)/floor); vertex(b,bottom,u+bays,levels-(eave-bottom)/floor);
-          vertex(b,eave,u+bays,levels); vertex(a,eave,u,levels);
+          vertex(b,crest,u+bays,top); vertex(a,crest,u,top);
           indices.push(j,j+1,j+2,j,j+2,j+3);
+          attic(a,b,bays);
         }
         u=(u+bays)%8;
         if(mode==='shell'||house.ruin||house.sacred||loop!==ring||len<2.8||detail+3>limit||walls<3) continue;
@@ -363,13 +341,23 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
           quad(a,b,e,c,y-thickness,y-thickness);
           detail+=3;
         };
-        ledge(eave,.21,.23,tower?0x405463:0xf0dcc0);
+        ledge(eave,.21,.23,tower?0x405463:color.setHex(tint).lerp(cornice,.4).getHex());
+        if(crown&&d<150)for(const l of [2,levels-1]){
+          // Its two long balconies, on the second floor and at the foot of the zinc.
+          const y=ground+l*floor,rail=(low:number,high:number,x=0,z=1)=>{
+            const p=(t:number)=>({x:a.x+dx*t+nx*.5,z:a.z+dz*t+nz*.5});
+            kind=5;color.setHex(0x26282b);quad(p(x),p(z),p(z),p(x),y+low,y+high);detail++;
+          };
+          if(l>=levels||detail+8>limit)continue;
+          ledge(y+.02,.55,.2,0xe6dcc6);rail(.94,1);rail(.1,.14);
+          if(d<70)for(let t=.12;t<len&&detail<limit;t+=.24)rail(.14,.94,t/len,(t+.025)/len);
+        }
         // Keep the doorway canopy aligned with the actual ground-floor
         // bays of the atlas. All pieces share the existing trim draw call.
-        if(d<80&&!minHeight&&floor>=3&&floor<=5.2&&bays>0&&len/bays>=2.4){
+        if(d<80&&!minHeight&&!trade&&(!craft||craft==='tenement')&&floor>=3&&floor<=5.2&&bays>0&&len/bays>=2.4){
           for(let k=0;k<Math.min(3,bays)&&detail+4<=limit;k++){
             const col=(u-bays+k+80)%8;
-            if(col%3&&!(wall===0&&col%4===0))continue;
+            if(col%3)continue;
             const y=ground+.84*floor;
             const p=(u:number,w:number)=>({x:a.x+dx*(k+u)/bays+nx*w,z:a.z+dz*(k+u)/bays+nz*w});
             const c=p(.13,0),e=p(.87,0),l=p(.13,.74),r=p(.87,.74);

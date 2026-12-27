@@ -449,8 +449,8 @@ export class PlanetCity {
     for(const area of this.districts.values()){
       for(const cell of area.cells.keys())if(!keep.has(cell))this.drop(area,cell);
     }
-    if(!this.facade&&agl<1800){
-      this.paint(Math.min(deadline,performance.now()+1));
+    if(!this.facade&&agl<6000){
+      this.paint(Math.min(deadline,performance.now()+1.6));
       this.stats.painting=!this.facade;
     }
     // Keep at most one unfinished mesh, and only while its cell and LOD

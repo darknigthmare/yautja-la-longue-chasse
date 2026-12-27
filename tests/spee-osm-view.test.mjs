@@ -33,7 +33,7 @@ test('All OSM cities keep one building mesh, exact roof heights, finite UVs and 
     }
     assert.equal(roofs,source.length);
     assert.ok(mesh.material.emissiveMap.image.data.some((v,i)=>i%4===0&&v>0));
-    assert.equal(mesh.material.map.image.width,768);
+    assert.equal(mesh.material.map.image.width,2048);
     mesh.material.map.dispose();
     mesh.material.emissiveMap.dispose();
     mesh.material.dispose();

@@ -1,0 +1,218 @@
+{
+ "note": "Manières de bâtir par lieu, quand le relevé ne donne pas le matériau. Le premier lieu qui contient l'immeuble l'emporte. styles : parts, dans l'ordre du tirage ; ce qui reste suit les teintes régionales de earthRoofs.json. limits : niveaux entre lesquels une manière se rencontre. bays : largeur d'une travée en mètres. shops : part des immeubles qui ont des commerces au rez-de-chaussée. storeys : étages estimés là où la carte ignore la hauteur, du quartier le plus lâche au plus serré.",
+ "limits": {
+  "haussmann": [4, 9],
+  "canal": [2, 6],
+  "tenement": [3, 12],
+  "panel": [4, 26],
+  "tiled": [3, 20],
+  "medina": [1, 8],
+  "slab": [3, 40],
+  "verandah": [2, 16]
+ },
+ "bays": {"haussmann": 2.7, "canal": 2, "tenement": 2.3, "panel": 3.2, "tiled": 3.4, "medina": 3, "slab": 3.3, "verandah": 3},
+ "places": [
+  {
+   "name": "Paris",
+   "box": [2.22, 48.8, 2.43, 48.91],
+   "styles": {"haussmann": 0.74, "slab": 0.16},
+   "shops": 0.7,
+   "walls": ["e9dfc8", "e4d9bf", "ded2b8", "efe6d3", "d8ccb4"],
+   "storeys": [2, 6]
+  },
+  {
+   "name": "Bruxelles",
+   "box": [4.3, 50.81, 4.42, 50.88],
+   "styles": {"haussmann": 0.3, "slab": 0.12},
+   "shops": 0.45,
+   "walls": ["ead9b4", "e2cfa6", "efe2c4", "d9c79f"],
+   "storeys": [2, 4.4]
+  },
+  {
+   "name": "Marseille",
+   "box": [5.35, 43.27, 5.42, 43.33],
+   "styles": {"haussmann": 0.3, "slab": 0.12},
+   "shops": 0.45,
+   "walls": ["ead9b4", "e2cfa6", "efe2c4", "d9c79f"],
+   "storeys": [2, 5]
+  },
+  {
+   "name": "Lyon",
+   "box": [4.79, 45.72, 4.88, 45.79],
+   "styles": {"haussmann": 0.3, "slab": 0.12},
+   "shops": 0.45,
+   "walls": ["ead9b4", "e2cfa6", "efe2c4", "d9c79f"],
+   "storeys": [2, 5]
+  },
+  {
+   "name": "Bordeaux",
+   "box": [-0.62, 44.8, -0.54, 44.87],
+   "styles": {"haussmann": 0.3, "slab": 0.12},
+   "shops": 0.45,
+   "walls": ["ead9b4", "e2cfa6", "efe2c4", "d9c79f"],
+   "storeys": [2, 3.4]
+  },
+  {
+   "name": "Pays-Bas et Flandre",
+   "box": [2.5, 50.75, 7.1, 53.6],
+   "styles": {"canal": 0.66, "slab": 0.2},
+   "shops": 0.4,
+   "walls": ["8c6654", "7d5a4c", "9d7560", "6f5247", "645048", "e4ddcf"],
+   "storeys": [2, 4]
+  },
+  {
+   "name": "France du Nord",
+   "box": [-5, 46.4, 6.4, 50.75],
+   "styles": {"haussmann": 0.12, "slab": 0.22},
+   "shops": 0.35,
+   "storeys": [1.6, 3]
+  },
+  {
+   "name": "Îles Britanniques",
+   "box": [-11, 49.8, 2, 61],
+   "styles": {"slab": 0.16},
+   "shops": 0.35,
+   "storeys": [2, 3]
+  },
+  {
+   "name": "New York et Nord-Est",
+   "box": [-80, 38.5, -69.8, 43.5],
+   "styles": {"tenement": 0.74, "slab": 0.16},
+   "shops": 0.6,
+   "walls": ["97695a", "a67564", "80594d", "b99a80", "c4ac92", "8c6a5e"],
+   "storeys": [2, 5]
+  },
+  {
+   "name": "Chicago et Grands Lacs",
+   "box": [-93, 40, -80, 47],
+   "styles": {"tenement": 0.55, "slab": 0.2},
+   "shops": 0.4,
+   "walls": ["997362", "b0957b", "8a6255", "c2ae94"],
+   "storeys": [1.6, 3]
+  },
+  {
+   "name": "Amérique du Nord",
+   "box": [-170, 24.5, -52, 72],
+   "styles": {"slab": 0.34, "tenement": 0.12},
+   "shops": 0.3,
+   "storeys": [1.2, 2.6]
+  },
+  {
+   "name": "Japon",
+   "box": [128.2, 30, 146, 46],
+   "styles": {"tiled": 0.72, "slab": 0.12},
+   "shops": 0.5,
+   "walls": ["d9d2c4", "c2b8a6", "a9826a", "e4e0d8", "b7b1a8", "8f7a6a"],
+   "storeys": [1.9, 4]
+  },
+  {
+   "name": "Corée",
+   "box": [124.5, 33, 131, 43],
+   "styles": {"panel": 0.4, "tiled": 0.4},
+   "shops": 0.5,
+   "walls": ["e2ddd2", "c8bfae", "b0846a", "d6cdbd"],
+   "storeys": [1.8, 4]
+  },
+  {
+   "name": "Viêt Nam, Laos et Cambodge",
+   "box": [101.5, 8, 109.6, 23],
+   "styles": {"verandah": 0.72, "slab": 0.1},
+   "shops": 0.6,
+   "walls": ["e8d9a8", "d9c088", "c9d6d2", "e6ddcd", "dcb79a", "bfcbb4"],
+   "storeys": [1.8, 5]
+  },
+  {
+   "name": "Taïwan, Chine et Hong Kong",
+   "box": [73, 18, 124.5, 54],
+   "styles": {"verandah": 0.5, "panel": 0.26, "tiled": 0.1},
+   "shops": 0.55,
+   "storeys": [2, 6]
+  },
+  {
+   "name": "Europe orientale et Asie centrale",
+   "box": [20.6, 44, 180, 78],
+   "styles": {"panel": 0.58, "slab": 0.08},
+   "shops": 0.25,
+   "walls": ["d6d2c8", "c9c4b8", "dcd3c0", "bfc4c2", "cbbfae"],
+   "storeys": [1.3, 4]
+  },
+  {
+   "name": "Pologne, Tchéquie, Slovaquie, Hongrie, Roumanie",
+   "box": [14.2, 43.6, 29.7, 54.9],
+   "styles": {"panel": 0.3, "slab": 0.08},
+   "shops": 0.35,
+   "storeys": [1.5, 4]
+  },
+  {
+   "name": "Europe centrale et du Nord",
+   "box": [4, 45.5, 32, 72],
+   "styles": {"slab": 0.24},
+   "shops": 0.35,
+   "storeys": [1.7, 4]
+  },
+  {
+   "name": "Méditerranée",
+   "box": [-10, 36.6, 28, 46.4],
+   "styles": {"slab": 0.26},
+   "shops": 0.45,
+   "storeys": [1.7, 4.4]
+  },
+  {
+   "name": "Turquie et Caucase",
+   "box": [26, 36, 50, 44],
+   "styles": {"slab": 0.6, "medina": 0.08},
+   "shops": 0.45,
+   "storeys": [2, 5]
+  },
+  {
+   "name": "Le Caire",
+   "box": [31.0, 29.85, 31.5, 30.25],
+   "styles": {"slab": 0.8},
+   "shops": 0.5,
+   "walls": ["c9ad86", "b98a68", "d8c4a0", "a97c5e"],
+   "storeys": [3, 8]
+  },
+  {
+   "name": "Maghreb et Proche-Orient",
+   "box": [-18, 12, 60, 37.5],
+   "styles": {"medina": 0.62, "slab": 0.24},
+   "shops": 0.4,
+   "storeys": [1.4, 3.2]
+  },
+  {
+   "name": "Asie du Sud",
+   "box": [60, 5, 92, 37],
+   "styles": {"verandah": 0.55, "medina": 0.22},
+   "shops": 0.5,
+   "storeys": [1.3, 4]
+  },
+  {
+   "name": "Asie du Sud-Est",
+   "box": [92, -12, 142, 25],
+   "styles": {"verandah": 0.66, "slab": 0.14},
+   "shops": 0.5,
+   "storeys": [1.3, 4.4]
+  },
+  {
+   "name": "Amérique latine",
+   "box": [-118, -56, -34, 32],
+   "styles": {"slab": 0.42},
+   "shops": 0.4,
+   "storeys": [1.2, 3]
+  },
+  {
+   "name": "Afrique subsaharienne",
+   "box": [-18, -35, 52, 15],
+   "styles": {"slab": 0.36, "verandah": 0.16},
+   "shops": 0.35,
+   "storeys": [1.1, 2.4]
+  },
+  {
+   "name": "Océanie",
+   "box": [110, -50, 180, -9],
+   "styles": {"slab": 0.3},
+   "shops": 0.3,
+   "storeys": [1.1, 2.4]
+  }
+ ]
+}

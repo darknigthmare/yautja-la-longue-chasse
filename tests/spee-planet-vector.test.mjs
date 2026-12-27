@@ -127,8 +127,18 @@ test('A dense tile caps points, building count and road segments independently, 
   assert.equal(tile.roads.length,2000);
   const small=layer('building',Array(2100).fill({...building,parts:[square],tags:[]}));
   assert.equal((await lean(Uint8Array.from(small))).buildings.length,2000);
-  const city=layer('building',Array(12100).fill({...building,parts:[square],tags:[]}));
-  assert.equal(readVectorTile(cell,Uint8Array.from(city)).buildings.length,12000);
+  const city=layer('building',Array(16100).fill({...building,parts:[square],tags:[]}));
+  assert.equal(readVectorTile(cell,Uint8Array.from(city)).buildings.length,16000);
+});
+
+test('A town kept in one single feature is read whole',()=>{
+  // Hanoi, Marrakech, Tokyo: every house of unknown height shares one feature of more than 128 KiB.
+  const parts=Array.from({length:9000},(_,i)=>{const x=i%95*43,y=Math.floor(i/95)*43;return [[x,y],[x+30,y],[x+30,y+30],[x,y+30]];});
+  const bytes=layer('building',[{...building,parts,tags:[0,0]}],['render_height'],[5]);
+  assert.ok(bytes.length>65536);
+  const town=readVectorTile(cell,Uint8Array.from(bytes)).buildings;
+  assert.equal(town.length,9000);
+  assert.ok(town.every(b=>b.height!==5),'no house keeps the height written for want of a survey');
 });
 
 test('an outline surveyed part by part gives way to its parts, unless they leave most of it bare',()=>{
