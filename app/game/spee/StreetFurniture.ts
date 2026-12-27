@@ -1,16 +1,18 @@
 import * as T from 'three';
-import {cityIndexes,side,type CitySurvey} from './planetObstacles.ts';
+import {cityIndexes,deckHeight,side,type CitySurvey,type RoadPiece} from './planetObstacles.ts';
 import type {Fitting} from './osmStyles.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import {planetDemRevision} from './planetDEM.ts';
 import {waterRevision} from './streamedRegions.ts';
 import {streetPieces} from './streetLayout.ts';
+import {wiresOf,type Wiring} from './overheadLines.ts';
 import {boothColour,postColour,streetMaterial,streetModel} from './streetModels.ts';
 import {localSun} from './physics.ts';
 import type {Visibility} from './Visibility.ts';
 
-type Stood={kind:Fitting;at:T.Matrix4;x:number;z:number;tint:T.Color;pool?:T.Matrix4};
+type Kind=Fitting|Wiring;
+type Stood={kind:Kind;at:T.Matrix4;x:number;z:number;tint:T.Color;pool?:T.Matrix4;/** Metres from the middle to an end, for the long ones. */half?:number};
 type Pool={body:T.InstancedMesh;panes?:T.InstancedMesh};
 /** Metres of street furnished around the eye, by setting; `near` ends the full shapes. */
 export const furnished={eco:90,auto:200,high:320,near:38} as const;
@@ -45,7 +47,7 @@ export class StreetFurniture{
       shader.fragmentShader='varying vec2 disc;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n float far=dot(disc,disc);diffuseColor.a*=max(0.,1.-far)/(1.+5.*far);');
     };
   }
-  private pool(kind:Fitting,far:boolean,need:number):Pool{
+  private pool(kind:Kind,far:boolean,need:number):Pool{
     const key=kind+(far?'-loin':''),old=this.pools.get(key);
     if(old&&old.body.instanceMatrix.count>=need)return old;
     const room=Math.max(16,Math.ceil(need*1.5)),model=old?{body:old.body.geometry,panes:old.panes?.geometry}:streetModel(kind,far);
@@ -74,6 +76,19 @@ export class StreetFurniture{
         piece.pool=new T.Matrix4().makeBasis(ex.multiplyScalar(r),up,ez.multiplyScalar(r)).setPosition(q.x,q.y+.16,q.z).premultiply(to);
       }
       out.push(piece);
+    }
+    // The rails stand 15 cm over their stones, on the ground or on the deck of a bridge.
+    const spot=(q:{x:number;z:number;h:number;piece?:RoadPiece;at?:number})=>{
+      const deck=q.piece?.deck;if(!deck){const p=own.project(q.x,q.z);return new T.Vector3(p.x,p.y+.2+q.h,p.z);}
+      data.refreshDeck(deck);const foot=own.foot(q.x,q.z),h=deckHeight(deck,q.piece!.offset+q.at!)+.15,k=1+h/foot.length;return new T.Vector3(q.x*k,foot.y+h+q.h,q.z*k);
+    };
+    for(const w of wiresOf(data,i,j)){
+      const a=spot(w),at=new T.Matrix4();let half=0;
+      if(w.to){
+        const b=spot(w.to),z=new T.Vector3().subVectors(b,a),x=new T.Vector3().crossVectors(new T.Vector3(0,1,0),z).normalize();half=z.length()/2;
+        at.makeBasis(x,new T.Vector3(0,1,0),z).setPosition(a.add(b).multiplyScalar(.5));
+      }else at.makeRotationY(w.yaw).setPosition(a);
+      at.premultiply(to);out.push({kind:w.kind,at,x:at.elements[12],z:at.elements[14],tint:new T.Color(0xffffff),half});
     }
     return out;
   }
@@ -110,14 +125,14 @@ export class StreetFurniture{
     stats.squares=wanted.length;
     const lens=visibility?.camera,lookout=eye.clone(),frustum=new T.Frustum(),ball=new T.Sphere(new T.Vector3(),5),camera=lens&&frustum.setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(lens.projectionMatrix,lens.matrixWorldInverse).multiply(this.root.matrixWorld));
     if(lens)lookout.setFromMatrixPosition(lens.matrixWorld).applyMatrix4(this.root.matrixWorld.clone().invert());
-    const groups=new Map<string,{kind:Fitting;far:boolean;list:Stood[]}>(),lights:Stood[]=[];
+    const groups=new Map<string,{kind:Kind;far:boolean;list:Stood[]}>(),lights:Stood[]=[];
     for(const square of wanted)for(const piece of square){
       stats.pieces++;
       const d=Math.hypot(piece.x-lookout.x,piece.at.elements[13]-lookout.y,piece.z-lookout.z);
-      if(d>(small.has(piece.kind)?this.reach*.4:this.reach))continue;
+      if(d>(small.has(piece.kind as Fitting)?this.reach*.4:this.reach))continue;
       // Under the ship, and right in front of the eye, nothing may stand.
       if(frame.ship===null&&!frame.onFoot&&frame.agl<14&&Math.hypot(piece.x-eye.x,piece.z-eye.z)<9||d<.5)continue;
-      if(camera&&d>24&&!frustum.intersectsSphere(ball.set(ball.center.set(piece.x,piece.at.elements[13]+2.5,piece.z),6)))continue;
+      if(camera&&d>24&&!frustum.intersectsSphere(ball.set(ball.center.set(piece.x,piece.at.elements[13]+2.5,piece.z),6+(piece.half??0))))continue;
       const far=d>furnished.near,key=piece.kind+far;let group=groups.get(key);if(!group)groups.set(key,group={kind:piece.kind,far,list:[]});
       group.list.push(piece);stats.drawn++;if(piece.pool)lights.push(piece);
     }

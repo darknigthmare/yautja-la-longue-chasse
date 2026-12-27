@@ -40,6 +40,12 @@ export function railLines(pieces:Iterable<RoadPiece>):Line[]{
   }
   return out;
 }
+/** Every line of a survey, joined once. */
+export function surveyLines(data:CitySurvey){
+  let list=known.get(data);
+  if(!list){const all:RoadPiece[]=[];for(let i=-12;i<12;i++)for(let j=-12;j<12;j++)all.push(...data.square(i,j)?.roads??[]);known.set(data,list=railLines(all));}
+  return list;
+}
 /** What a line carries. */
 export function trainOf(line:Line):Carriage[]{
   const {seed,kind}=line;
@@ -79,11 +85,6 @@ export class StreetTrains{
   private gone=false;
   private readonly pools=new Map<string,T.InstancedMesh>();
 
-  lines(data:CitySurvey){
-    let list=known.get(data);
-    if(!list){const all:RoadPiece[]=[];for(let i=-12;i<12;i++)for(let j=-12;j<12;j++)all.push(...data.square(i,j)?.roads??[]);known.set(data,list=railLines(all));}
-    return list;
-  }
   private load(){
     if(this.asked||typeof document==='undefined')return;this.asked=true;
     new GLTFLoader().loadAsync(decorUrlV1('rails')).then(g=>{
@@ -92,7 +93,7 @@ export class StreetTrains{
     },()=>undefined);
   }
   update(f:PlanetFrame,data:CitySurvey,chart:Chart,parent:T.Group){
-    const eye=data.locate(f.lat,f.lon),lines=this.lines(data);
+    const eye=data.locate(f.lat,f.lon),lines=surveyLines(data);
     this.body.length=0;this.stats.lines=lines.length;this.stats.cars=0;
     if(lines.length)this.load();
     for(const m of this.pools.values())m.count=0;

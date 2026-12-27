@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {COAT,Morph,type V} from './exoMorph.ts';
 import type {Fitting} from './osmStyles.ts';
+import {overhead,type Wiring} from './overheadLines.ts';
 
 // Everyday things of the streets, at their true sizes in metres, without any maker's mark. +z is their front.
 const c=(hex:number)=>new T.Color(hex);
@@ -57,7 +58,28 @@ function statue(m:Morph){
 const glass=c(0x9fb9bd);
 type Model=(m:Morph,g:Morph)=>void;
 /** `g` holds the panes of glass, drawn apart. */
-const signs:Record<'signal'|'halt',Model>={
+const copper=c(0x6d5a49),cable=c(0x2b2d2e),porcelain=c(0x5b2f22),{rail:line,tram:street}=overhead;
+/** A wire one metre long along z, stretched between two supports: only its length changes. */
+const strand=(m:Morph,r:number,p:T.Color,y:(t:number)=>number,steps=16)=>m.tube(Array.from({length:steps+1},(_,i):V=>[0,y(i/steps),i/steps-.5]),[[0,r],[1,r]],{sides:5,steps,paint:p,coat:COAT.alloy});
+const signs:Record<'signal'|'halt'|Wiring,Model>={
+  // A mast of rolled steel on its block, the hinged bracket, its insulators and the arm that holds the wire over the rails.
+  mast(m){
+    const far=line.asideM,{contactM:low,carrierM:high}=line;
+    box(m,[0,.18,0],[.36,.2,.36],concrete,COAT.stone,{worn:.03});for(const s of [-1,1])box(m,[0,4.1,s*.11],[.12,3.75,.008],grey);box(m,[0,4.1,0],[.006,3.75,.11],grey);
+    for(const s of [-1,1])for(const t of [-1,1])rod(m,[s*.2,.36,t*.2],[s*.2,.44,t*.2],.016,steel);
+    const tip:V=[0,high,far],foot:V=[0,low+.35,.2];
+    rod(m,[0,high+.25,.2],tip,.022,steel);rod(m,foot,[0,high-.06,far-.12],.032,steel);rod(m,[0,low+.6,.9],[0,low+.42,far+.5],.02,steel);bent(m,[[0,low+.42,far+.45],[0,low+.3,far+.3],[0,low+.05,far]],.013,steel,COAT.alloy,8);
+    for(const [a,b] of [[[0,high+.25,.16],[0,high+.22,.52]],[foot,[0,low+.478,.56]]] as [V,V][])m.tube([a,b],Array.from({length:15},(_,i):[number,number]=>[i/14,i%2?.03:.062]),{sides:12,steps:28,paint:porcelain,coat:COAT.glass});
+    box(m,[.13,2.2,0],[.004,.12,.08],white,COAT.shell);
+  },
+  wire(m){
+    const {contactM:low,carrierM:high}=line,sag=(t:number)=>high-3.2*t*(1-t);
+    // The droppers are flat here: the length of the wire gives them back their thickness.
+    strand(m,.013,copper,()=>low);strand(m,.012,cable,sag,20);for(let i=1;i<8;i++)box(m,[0,(low+sag(i/8))/2,i/8-.5],[.005,(sag(i/8)-low)/2,.0001],cable,COAT.alloy);
+  },
+  pole(m){m.turned([0,0,0],[[.19,0],[.19,.05],[.12,.1],[.11,1.2],[.075,street.poleM+.25],[.02,street.poleM+.34],[.001,street.poleM+.35]],{paint:iron,coat:COAT.alloy,sides:18});ring(m,[0,street.poleM,0],.095,.014,steel,COAT.alloy,false,14);},
+  trolley(m){strand(m,.013,copper,t=>street.contactM-.18*t*(1-t));},
+  cable(m){strand(m,.009,cable,()=>0,2);m.tube([[0,0,-.1],[0,0,-.06]],[[0,.03],[.5,.045],[1,.03]],{paint:porcelain,coat:COAT.glass,sides:10,steps:6});},
   signal(m){
     m.turned([0,0,0],[[.13,0],[.13,.04],[.07,.08],[.055,1.2],[.05,3.3],[.001,3.34]],{paint:iron,coat:COAT.alloy,sides:14});
     box(m,[0,2.75,0],[.17,.42,.12],dark,COAT.alloy,{worn:.03});box(m,[0,2.75,0],[.23,.49,.012],dark,COAT.shell);
