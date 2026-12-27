@@ -24,8 +24,21 @@ type Graph={marks:Map<string,StreetMark>;lanes:Map<string,Lane>;exits:Map<string
 
 // Nodes come only from connected OSM vertices. A crossing in screen space
 // is not a junction, so traffic never turns from an overpass onto the road below.
+/** Lights around one junction, even one of two carriageways, keep the same clock. */
+function joinLights(marks:Iterable<StreetMark>,nodes:GroundPoint[]){
+  const heart=nodes.map((_,i)=>i),find=(i:number):number=>heart[i]===i?i:heart[i]=find(heart[i]);
+  nodes.forEach((p,i)=>{for(let j=0;j<i;j++)if(Math.hypot(p.x-nodes[j].x,p.z-nodes[j].z)<28)heart[Math.max(find(i),find(j))]=Math.min(find(i),find(j));});
+  for(const m of marks){
+    if(m.kind!=='lights')continue;
+    let best=45,pick=-1;
+    nodes.forEach((p,i)=>{const d=Math.hypot(p.x-m.p.x,p.z-m.p.z);if(d<best){best=d;pick=i;}});
+    if(pick<0||best<1)continue;
+    const p=nodes[find(pick)];m.toward=nodes[pick];m.offset=Math.abs(Math.round(p.x*.31+p.z*.17))%40;
+  }
+}
 function streets(cells:Iterable<CityCell>,left:boolean){
   const graph:Graph={marks:new Map(),lanes:new Map(),exits:new Map(),spawns:[]};
+  const arms=new Map<string,{p:GroundPoint;n:number}>();
   let used=0;
   outer:for(const cell of cells)for(const piece of cell.roads){
     if(used++>=maxEdges)break outer;
@@ -38,6 +51,7 @@ function streets(cells:Iterable<CityCell>,left:boolean){
       const offset=Math.abs(Math.round(p.x*.31+p.z*.17))%40;
       graph.marks.set(key,{kind,width,p,offset,dx:(b.x-a.x)/length,dz:(b.z-a.z)/length});
     };
+    if(!piece.deck&&kind!=='service')for(const p of [a,b]){const at=arms.get(node(p));if(at)at.n++;else arms.set(node(p),{p,n:1});}
     mark(a,piece.startMark);mark(b,piece.endMark);
     const add=(from:GroundPoint,to:GroundPoint,reverse:boolean)=>{
       const key=orient(from,to);
@@ -53,6 +67,7 @@ function streets(cells:Iterable<CityCell>,left:boolean){
     if(oneway!==-1)add(a,b,false);
     if(oneway===-1||!oneway&&width>=4.8)add(b,a,true);
   }
+  joinLights(graph.marks.values(),[...arms].filter(([,at])=>at.n>=3).sort(([a],[b])=>a<b?-1:1).map(([,at])=>at.p));
   return graph;
 }
 function following(graph:Graph,d:Driver,lane=d.lane){
@@ -223,7 +238,7 @@ export class StreetTraffic{
           if(kind==='stop'){
             if(k===0&&limit<.45&&d.speed<.2)d.wait=(d.wait??0)+dt;
             if((d.wait??0)<1.25)gap=Math.min(gap,Math.max(k===0?0:end+.001,limit));
-          }else if(kind==='signal'||kind==='lights'){
+          }else if((kind==='signal'||kind==='lights')&&!(mark.toward&&(mark.toward.x-q.x)*approach.dx+(mark.toward.z-q.z)*approach.dz<0)){
             const signal=light(mark,f.time,approach.dx,approach.dz);
             if(signal==='red'||signal==='amber'&&limit>d.speed*d.speed/12){
               gap=Math.min(gap,limit);this.stats.signals++;

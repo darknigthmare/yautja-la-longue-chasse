@@ -1,6 +1,7 @@
 import type {Survey} from './planetObstacles.ts';
 import type {Place} from './planetNames.ts';
 
+import {markCrossings} from './streetCrossings.ts';
 import {fittingKind,fittings,publicDoor,crossingType,type Crossing,coverKind,landKind,vectorBuilding,streetStyle} from './osmStyles.ts';
 
 // MVT 2.1 / OpenMapTiles. Buildings, roads and vegetation. All coordinates
@@ -426,7 +427,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
       const kind=crossings.get(key(p));
       if(kind)(road.crossings??=[]).push([i,kind]);
     });
-  }
+  }else yield* markCrossings(survey);
   return survey;
 }
 

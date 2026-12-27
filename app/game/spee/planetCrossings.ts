@@ -6,7 +6,9 @@ import type {Chart} from './planetGrid.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {streetMaterial,streetModel} from './streetModels.ts';
 
-export type StreetMark={p:GroundPoint;kind:Crossing;dx:number;dz:number;width:number;offset:number};
+export type StreetMark={p:GroundPoint;kind:Crossing;dx:number;dz:number;width:number;offset:number;
+  /** Where the lights lead: they hold only those who arrive, and share the clock of the junction. */
+  toward?:GroundPoint};
 const period=40;
 const elapsed=(m:StreetMark,time:number)=>time+m.offset;
 export const pedestrianPriority=(m:StreetMark,time:number)=>zebra(m.kind)&&elapsed(m,time)%period>=24;

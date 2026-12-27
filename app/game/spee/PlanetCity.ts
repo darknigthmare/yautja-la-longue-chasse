@@ -169,7 +169,11 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
       }
       continue;
     }
-    const along=Math.ceil(length/step),cross=Math.max(1,Math.ceil(radius*2/step));
+    // The pavement dips a little under every carriageway, and a side street under the avenue it meets.
+    const curbs=!path&&!bed,inner=curbs?width*.5:radius,strips=Math.max(1,Math.ceil(inner*2/step));
+    const columns=Array.from({length:strips+1},(_,j)=>inner*(2*j/strips-1));
+    if(curbs){columns.unshift(-radius);columns.push(radius);}
+    const along=Math.ceil(length/step),cross=columns.length-1,crown=bed===-200?.024:path?0:bed?.012:.012+Math.min(width,16)*.0012;
     // A dense user file can fold back across a cell thousands of times.
     if(spans.length+(along+1)*(cross+1)>38000)continue;
     for(let i=0;i<=along;i++){
@@ -178,10 +182,10 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
       const x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
       const nx=left.x+(right.x-left.x)*t,nz=left.z+(right.z-left.z)*t;
       for(let j=0;j<=cross;j++){
-        const d=radius*(2*j/cross-1);
+        const d=columns[j];
         const p=chart.project(x+nx*d,z+nz*d);
         const q=spans.length;
-        positions.push(p.x,p.y+(lod===2?.055:.14)+(bed===-200?.024:path?0:.012),p.z);
+        positions.push(p.x,p.y+(lod===2?.055:.14)+(curbs&&(!j||j===cross)?-.01:crown),p.z);
         colors.push(color.r,color.g,color.b);
         spans.push(bed||(path?-radius:width*.5));
         submerged.push(p.wet&&(p.harbour??0)>.5);
