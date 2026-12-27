@@ -1,4 +1,5 @@
 import type {Survey} from './planetObstacles.ts';
+import type {Place} from './planetNames.ts';
 
 import {fittingKind,fittings,publicDoor,crossingType,type Crossing,coverKind,landKind,vectorBuilding,streetStyle} from './osmStyles.ts';
 
@@ -9,12 +10,21 @@ type Tile={x:number;y:number;z?:number};
 type Point=[number,number];
 /** Points of interest whose walls are of stone. */
 const stately=new Set(['place_of_worship','castle','museum','town_hall','monument','courthouse']);
+const settlements=new Map<unknown,Place['kind']>(Object.entries({city:'city',town:'town',village:'village',hamlet:'village',suburb:'quarter',quarter:'quarter',neighbourhood:'quarter'}));
+const landmarks=new Set<unknown>(['museum','castle','monument','stadium','place_of_worship','town_hall','attraction','theatre','zoo']);
+/** French first, then Latin letters. A name is text from outside: one line, of a bounded length. */
+function nameOf(props:Map<string,string|number>){
+  const raw=props.get('name:fr')??props.get('name:latin')??props.get('name');
+  if(typeof raw!=='string')return;
+  const name=raw.replace(/[\p{C}\s]+/gu,' ').trim();
+  return name&&name.length<=60?name[0].toLocaleUpperCase('fr')+name.slice(1):undefined;
+}
 const level=(z:number)=>Number.isInteger(z)&&z>=14&&z<=17;
 export const vectorLimit=4*1024*1024;
 // A tile of the centre of Paris holds some 50,000 corners of buildings: below that a real city shows holes.
-const full={corners:80000,buildings:12000,streets:20000,greens:2000,leaves:32000,trees:4096,fittings:6000};
+const full={corners:80000,buildings:12000,streets:20000,greens:2000,leaves:32000,trees:4096,fittings:6000,names:3000};
 /** For small machines and slow lines. */
-const lean={corners:12000,buildings:2000,streets:2000,greens:256,leaves:4096,trees:512,fittings:800};
+const lean={corners:12000,buildings:2000,streets:2000,greens:256,leaves:4096,trees:512,fittings:800,names:600};
 const invalid=()=>new RangeError('Tuile vectorielle invalide ou trop dense.');
 
 export function vectorCell(lat:number,lon:number,z=14):Tile|null{
@@ -144,7 +154,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
     origin:geo(p,.5,.5),buildings:[],parks:[],water:[],roads:[],trees:[]};
   const point=([x,y]:Point)=>geo(p,x,y);
   let vertices=0,streets=0,features=0;
-  let leaves=0,shores=0,grounds=0;
+  let leaves=0,shores=0,grounds=0,lettered=0;
   const trees=new Set<string>();
   const outlines:{shell:Survey['buildings'][number];size:number}[]=[],monuments:(Point&{sacred?:boolean})[]=[];
   const doors=new Map<string,boolean>(),crossings=new Map<string,Crossing>();
@@ -183,13 +193,14 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
     const water=name==='water'||name==='ocean'||name==='water_polygons';
     const green=name==='landcover'||name==='landuse'||name==='park'||name==='natural'||name==='poi'||name==='tree';
     const marks=name==='entrance'||name==='crossing'||name==='transportation_point';
-    if(!marks&&!blocks&&!green&&!water&&name!=='transportation'&&name!=='road')continue;
+    const named=name==='place'||name==='mountain_peak'||name==='transportation_name';
+    if(!marks&&!blocks&&!green&&!water&&!named&&name!=='transportation'&&name!=='road')continue;
     if(extent<256||extent>1048576)throw invalid();
     let batch=0;
     for(const item of items){
       if(++batch%32===0)yield;
       if(item.byteLength>131072){if(water)shores=Infinity;continue;}
-      if(!marks&&!green&&!water&&(blocks?(vertices>=most.corners||survey.buildings.length>=most.buildings):streets>=most.streets))break;
+      if(!marks&&!green&&!water&&!named&&(blocks?(vertices>=most.corners||survey.buildings.length>=most.buildings):streets>=most.streets))break;
       const props=new Map<string,string|number>();
       let geom:Uint8Array|undefined,type=0;
       new Wire(item).fields((k,v)=>{
@@ -206,7 +217,25 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
         }
       });
       if(!geom||geom.length>65536){if(water&&geom)shores=Infinity;continue;}
+      if(name==='transportation_name'){
+        const text=type===2&&nameOf(props);
+        if(text)for(const line of paths(geom,extent)){
+          if(line.length<2||(lettered+=line.length)>most.names*4)break;
+          (survey.streets??=[]).push({name:text,line:line.map(point)});
+        }
+        continue;
+      }
       if(type===1){
+        const place=name==='place'?settlements.get(props.get('class')):name==='mountain_peak'?'peak':
+          name==='poi'&&(landmarks.has(props.get('class'))||props.get('class')==='railway'&&props.get('subclass')==='station')?'landmark':undefined;
+        const text=place&&nameOf(props);
+        if(text&&(survey.places?.length??0)<most.names){
+          let fame=0;for(const key of props.keys())if(key.startsWith('name:'))fame++;
+          for(const [p] of paths(geom,extent))if(p&&p[0]>=0&&p[1]>=0&&p[0]<1&&p[1]<1){
+            const [lon,lat]=point(p);(survey.places??=[]).push({kind:place,name:text,lon,lat,fame});
+          }
+        }
+        if(named)continue;
         const get=(k:string)=>props.get(k);
         const entrance=props.has('entrance'),crossing=crossingType(get);
         if(entrance||crossing){
@@ -219,7 +248,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
           continue;
         }
       }
-      if(marks)continue;
+      if(marks||named)continue;
       if(type===1&&name==='poi'&&stately.has(String(props.get('class')))&&monuments.length<512){
         for(const [p] of paths(geom,extent))if(p&&p[0]>=0&&p[1]>=0&&p[0]<=1&&p[1]<=1)monuments.push(Object.assign(point(p),{sacred:props.get('class')==='place_of_worship'}));
         continue;

@@ -10,7 +10,8 @@ import {PlanetRecords,PlanetStreetPanel} from './PlanetRecords';
 import {PlanetDemPanel} from './PlanetDemPanel';
 import {planetStreets} from './planetStreets';
 import {deckName} from './planetWalk';
-import {cityDistrict,entranceHint} from './planetObstacles';
+import {entranceHint} from './planetObstacles';
+import {marksAhead,namesAt,placeName} from './planetNames';
 import {biomeLabels} from './planetJournal';
 import {speciesNames} from './planetEcology';
 import {SCAN_COST} from './planetOperation';
@@ -50,7 +51,9 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const {operation:op,recall}=info;
   const streets=planetStreets.status();
   const dem=planetDemStatus();
-  const district=cityDistrict(s.lat,s.lon);
+  const district=placeName(s.lat,s.lon);
+  const here=s.mask?namesAt(s.lat,s.lon,s.agl<60):{};
+  const marks=s.mask&&s.agl<12000?marksAhead(s.lat,s.lon,s.heading,s.agl):[];
   const scanning=scanTime>0&&s.mask;
   const locked=s.onFoot||s.landing;
   const post=!!op.post;
@@ -66,6 +69,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const terrain=demDetail(s.lat,s.lon);
   const water=surface.wet?(surface.inland??'ocean'):'land';
   const label=surface.wet&&surface.inland?(surface.name||'Cours d’eau'):district??biomeLabels[biome];
+  const place=here.street??label,around=[...new Set([here.quarter,here.town])].filter(n=>n&&n!==place).join(' · ');
   const level=surface.referenceLevel??surface.height;
   const hint=s.mask&&s.onFoot?entranceHint(s.lat,s.lon,s.altitude,info.deck):undefined;
   const probe=info.deck?deckName[info.deck]+' · '+format(s.altitude-surface.height)+' au-dessus du relief':dem.loading?'Lecture du relief…':
@@ -133,7 +137,8 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
     </header>
     {s.mask&&<>
       <section className={css.reading}>
-        <small>{status}</small><strong title={label}>{label}</strong>
+        <small>{status}</small><strong title={place}>{place}</strong>
+        {around&&<small data-planet-place>{around}</small>}
         <small data-planet-position>{coordinates(s)}</small>
         <small>{utc(s.jd).slice(11)} UTC · {sun.y<0?'Nuit':'Jour'} · {heading(s.heading)}</small>
         {terrain&&s.agl<100&&<small>{terrain.source} · {terrain.resolutionM} m</small>}
@@ -149,6 +154,9 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         <small>Masque · {Math.round(s.charge)} %</small>
         <meter min={0} max={100} value={s.charge} aria-label="Charge"/>
       </section>
+      {marks.length>0&&<div className={css.band} aria-label="Lieux en vue">
+        {marks.map(m=><span key={m.name} data-planet-mark style={{left:50+m.offset*50+'%'}}><b>{m.name}</b>{m.distance<1000?Math.round(m.distance/10)*10+' m':(m.distance/1000).toFixed(1).replace('.',',')+' km'}</span>)}
+      </div>}
       {scanning&&<div className={css.scanPulse}/>}
       {(scanning||contact)&&<div className={css.contact} data-contact={sight?.kind??'fix'}>
         {scanning?scanResult+' · Archivé':contact+' · '+format(sight!.target.distance)}

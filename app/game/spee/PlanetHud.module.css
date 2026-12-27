@@ -153,3 +153,9 @@ button.start {background:#123a38e8;color:var(--mint);border-color:#71efce85}
   .compass[data-winch] {left:57%}
   .winch div:nth-child(3) {display:none}
 }
+.band {position:absolute;left:50%;top:150px;width:min(640px,calc(100vw - 660px));height:38px;transform:translateX(-50%);border-top:1px solid #90f3c55c;background:linear-gradient(90deg,#04131e00,#04131eb3 14% 86%,#04131e00)}
+.band span {position:absolute;top:0;transform:translateX(-50%);padding-top:7px;font:11px ui-monospace,monospace;color:#d9ecf4;text-align:center;white-space:nowrap;transition:left .12s linear}
+.band span::before {content:'';position:absolute;left:50%;top:0;height:5px;border-left:2px solid var(--mint)}
+.band b {display:block;font-size:12px;font-weight:600;color:var(--mint);max-width:24ch;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px){.band {display:none}}
+@media (prefers-reduced-motion:reduce){.band span {transition:none}}

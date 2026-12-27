@@ -1,5 +1,6 @@
 import { geoToECEF, geoToENU, localFrame, MONACO, type Site } from './geo.ts';
 import type { BuildingStyle,Cover,Land,StreetStyle } from './osmStyles.ts';
+import type { NamedStreet, Place } from './planetNames.ts';
 import type { OSMExtract } from './osmImport.ts';
 import source from './data/osm.json' with { type: 'json' };
 import cap from './data/osm-cap-d-ail.json' with { type: 'json' };
@@ -29,6 +30,9 @@ type Extract = {
   trees: Coordinates[];
   /** Street furniture: its kind in `fittings`, longitude, latitude. */
   fittings?: [number, number, number][];
+  /** Settlements, quarters, landmarks and summits the tiles name. */
+  places?: Place[];
+  streets?: NamedStreet[];
 };
 // Imported maps are selected by content ID only. Installing a different
 // survey can never change the terrain of an existing coordinate save.

@@ -314,3 +314,14 @@ test('surface tracks are read as rail, siding, tram or open underground; tunnels
     ['class','service','subclass','brunnel'],['rail','transit','yard','tram','subway','tunnel']);
   assert.deepEqual(readVectorTile(cell,Uint8Array.from(bytes)).roads.map(r=>r.kind),['rail','siding','tram','metro']);
 });
+
+test('names come in French first, then in Latin letters, bounded, with their fame; streets keep their line',()=>{
+  const dot=(tags,x=2000)=>({type:1,parts:[[[x,2000]]],tags});
+  const tile=readVectorTile(cell,Uint8Array.from([
+    ...layer('place',[dot([0,0,1,1,2,2,3,3]),dot([0,0,1,1],5000),dot([0,4,1,5])],['class','name','name:latin','name:fr'],['city','東京','Tokyo','tokyo\n ville','quarter','x'.repeat(61)]),
+    ...layer('poi',[dot([0,0,1,1]),dot([0,2,1,3]),dot([0,4,2,5,1,6]),dot([0,4,2,7,1,1])],['class','name','subclass'],['museum','Musée','hospital','Clinique','railway','station','Gare','subway']),
+    ...layer('transportation_name',[{type:2,parts:[[[100,100],[900,100]]],tags:[0,0]}],['name'],['rue Haute'])]));
+  assert.deepEqual(tile.places.map(p=>[p.kind,p.name,p.fame]),[['city','Tokyo ville',2],['landmark','Musée',0],['landmark','Gare',0]]);
+  assert.equal(tile.streets[0].name,'Rue Haute');assert.equal(tile.streets[0].line.length,2);
+  assert.equal(readVectorTile(cell,block).places,undefined);
+});
