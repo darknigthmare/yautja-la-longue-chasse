@@ -27,8 +27,8 @@ export type MainWeapon = ArmProfile & {
   thrown?: {damage: number; range: number};
   /** What the trophy remembers. Absent: a held weapon. */
   family?: 'blade' | 'plasma';
-  /** Both hands, collapsible, fixed on the forearm, gives light. */
-  two?: 1; folds?: 1; arm?: 1; glow?: 1;
+  /** Both hands, collapsible, fixed on the forearm, gives light, one in each hand. */
+  two?: 1; folds?: 1; arm?: 1; glow?: 1; pair?: 1;
 };
 export type WristSet = {id: string; name: string; build: 'twin' | 'single'; text: string; source: string;
   factors: Partial<Record<'startup' | 'recovery' | 'cost' | 'damage' | 'range' | 'noise', number>>};

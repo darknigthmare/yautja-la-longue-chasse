@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type {Volume} from './sculpt';
 import type {Forge, Joint, Stuff} from './yautjaForge';
+import type {RegaliaId} from './yautjaRegalia';
 
 /** What a hunter wears, piece by piece, as the films show it. Everything here is laid on the body by the forge. */
 type Side = -1 | 1;
@@ -13,18 +14,20 @@ export type Suit = {
   shin?: {n: number; knee?: boolean; high?: boolean; /** One edged plate over the knee, hide bands down to the foot. */ bound?: boolean};
   foot: 'bare' | 'sandal' | 'claw' | 'boot';
   belt: 'plates' | 'leather' | 'teeth' | 'wrap' | 'ornate';
-  front: 'fringe' | 'tasset' | 'scales' | 'spines' | 'cloth' | 'pouches' | 'strips' | 'plaque'; back?: 'fringe' | 'cloth' | 'spines' | 'strips'; skirt?: boolean | 'leaves' | 'robe';
+  front?: 'fringe' | 'tasset' | 'scales' | 'spines' | 'cloth' | 'pouches' | 'strips' | 'plaque'; back?: 'fringe' | 'cloth' | 'spines' | 'strips'; skirt?: boolean | 'leaves' | 'robe';
   collar?: 'teeth' | 'skulls' | 'chain' | 'gorget' | 'vertebrae' | 'mantle' | 'claws' | 'scarf';
   straps?: 'cross' | 'broad' | 'diagonal' | 'bones';
   cape?: 'cloth' | 'fur' | 'spines';
   extra?: ('back-skulls' | 'belt-skull' | 'tubes' | 'armbands' | 'pouches' | 'hump' | 'satchel' | 'pack' | 'sash' | 'rope' | 'flasks' | 'cage')[];
   /** Two more arms under the first pair. */ four?: boolean;
+  /** The side of the hand that was rebuilt in steel. */ fist?: -1 | 1;
+  /** Pieces that only this costume has. */ regalia?: RegaliaId;
 };
 const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z), {PI, sin, cos, abs} = Math, SIDES = [-1, 1] as const, bone: Stuff = ['#c4b48e', .6, 0], old: Stuff = ['#8f7a55', .7, 0], pit: Stuff = ['#0e0d0d', .7, .1], glyph: Stuff = ['#d8180c', .25, 0];
-const J = (n: 'shoulder' | 'elbow' | 'hip' | 'knee' | 'ankle', s: Side) => `${n}${s}` as Joint;
+export const J = (n: 'shoulder' | 'elbow' | 'hip' | 'knee' | 'ankle', s: Side) => `${n}${s}` as Joint;
 
 const skullShape: Volume[] = [{at: [0, .02, .012], r: [.036, .034, .044], k: .01}, {at: [0, -.012, -.02], r: [.024, .026, .02], k: .012}, {at: [0, -.036, -.018], r: [.018, .01, .018], k: .008}, ...SIDES.flatMap((s): Volume[] => [{at: [s * .013, .003, -.036], r: [.0085, .008, .012], k: .003, cut: true, tag: 1}, {from: [s * .024, -.004, -.022], to: [s * .031, 0, .006], r0: .005, r1: .005, k: .006}]), {at: [0, -.012, -.04], r: [.004, .008, .01], k: .003, cut: true, tag: 1}];
-function skull(f: Forge, joint: Joint, at: T.Vector3, size = 1, yaw = 0, pitch = 0) {
+export function skull(f: Forge, joint: Joint, at: T.Vector3, size = 1, yaw = 0, pitch = 0) {
   f.cast(joint, skullShape, {0: bone, 1: pit}, .0055, new T.Box3(V(-.05, -.06, -.06), V(.05, .07, .07)), undefined, new T.Matrix4().compose(at, new T.Quaternion().setFromEuler(new T.Euler(pitch, yaw, 0, 'YXZ')), V(size, size, size)));
 }
 /** A vertebra: a body and three wings. */
@@ -34,7 +37,7 @@ function vertebra(f: Forge, joint: Joint, at: T.Vector3, size: number, long = 1,
   f.spike(joint, at, V(0, -.3, -1).applyQuaternion(turn), size * .24, size * .9, bone);
 }
 /** Hanging sheet, from the waist down, in the space of its own hinge. */
-function hang(f: Forge, s: Side, stuff: Stuff, o: {w: number; w1?: number; long: number; x?: number; ragged?: number; bow?: number; off?: number; thick?: number}) {
+export function hang(f: Forge, s: Side, stuff: Stuff, o: {w: number; w1?: number; long: number; x?: number; ragged?: number; bow?: number; off?: number; thick?: number}) {
   const joint = `flap${s}` as Joint;
   f.sheet(joint, (u, v, l) => {
     const q = 2 * v - 1, w = T.MathUtils.lerp(o.w, o.w1 ?? o.w, u), x = (o.x ?? 0) + q * w, long = o.long * (1 - (o.ragged ?? 0) * (.5 + .5 * sin(v * 23 + (o.x ?? 0) * 90)) * u);
