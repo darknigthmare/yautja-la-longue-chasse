@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10126,
-  "bytes": 3691282000,
+  "files": 10128,
+  "bytes": 3691293109,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11955,8 +11955,8 @@
     },
     {
       "path": "app/game/spee/PlanetCity.ts",
-      "bytes": 27621,
-      "sha256": "2e49ef4ab0b8ccb2556c9149b1e974959f771a8dacb3031e1fd97d08d813fa70"
+      "bytes": 27926,
+      "sha256": "63f19405ce2a90da0ad9bde972dd39513e144d9df293fbc1cbb92c2a007321e7"
     },
     {
       "path": "app/game/spee/PlanetClouds.ts",
@@ -12337,6 +12337,11 @@
       "path": "app/game/spee/TrophyWall.ts",
       "bytes": 12117,
       "sha256": "ce24dcd1e145574e9113d0c44f1e0cccd8ef5141a25f2298880445df5609ccc7"
+    },
+    {
+      "path": "app/game/spee/TunnelMouths.ts",
+      "bytes": 7499,
+      "sha256": "6b3b88333529df8cd34e7bfdfacd326498ac6b8520ed234393c9c8829ec3f379"
     },
     {
       "path": "app/game/spee/Visibility.ts",
@@ -13820,8 +13825,8 @@
     },
     {
       "path": "app/game/spee/osmStyles.ts",
-      "bytes": 8886,
-      "sha256": "18e0529092095709009aa1bf11d43df59e0919c354f6e9eb10626cdedd537a55"
+      "bytes": 9174,
+      "sha256": "eda71a2551a44bbd3863ef10420bff565534c4ac59999385540ccd4ef7d6fd43"
     },
     {
       "path": "app/game/spee/osmView.ts",
@@ -13925,8 +13930,8 @@
     },
     {
       "path": "app/game/spee/planetObstacles.ts",
-      "bytes": 28557,
-      "sha256": "c87d428d6f694ae4f41a073391b75183cb0caea65694a31c7ccccdc3534215a7"
+      "bytes": 28961,
+      "sha256": "8768872cff57ff9ff88a2acdb2e913e4bdce6236ecdabafb5677f6ee1635d926"
     },
     {
       "path": "app/game/spee/planetOcean.ts",
@@ -14010,8 +14015,8 @@
     },
     {
       "path": "app/game/spee/planetVector.ts",
-      "bytes": 22956,
-      "sha256": "612b7e06da12631e94e5c35f47a1baf0eaefec98c491e47a1b835119164fd592"
+      "bytes": 23470,
+      "sha256": "fba0a375b1bd9dad4c5003b026a77b44a5d1009efe145e54d0c358a06b830508"
     },
     {
       "path": "app/game/spee/planetWalk.ts",
@@ -14292,6 +14297,11 @@
       "path": "app/game/spee/treeShapes.ts",
       "bytes": 9696,
       "sha256": "455ae42a5e371cb64cb2c305e8c12900aecb2a90a2d47ebfd09ec41c5f6dfb52"
+    },
+    {
+      "path": "app/game/spee/tunnelPlaces.ts",
+      "bytes": 2099,
+      "sha256": "85fa680a2431a4d7a9564b447f94e1697974d491eca71ee28d61ce6221466793"
     },
     {
       "path": "app/game/spee/viaductMission.ts",
