@@ -1579,7 +1579,8 @@ export class Expedition {
     }
     this.sound.toggled(true);this.refresh();void this.save();return true;
   }
-  askArena=()=>{if(!this.paused)this.council();};
+  askArena=()=>{if(!this.paused&&!this.seal())this.council();};
+  private seal(){const log=this.state.space;if(!log||!this.arena.touch(log))return false;this.sound.toggled(true);this.refresh();return true;}
   arenaCall(call:ArenaCall) {
     const s=this.state,log=s.space;if(!this.pit||this.paused||!log)return;
     if(call.type==='begin'){
@@ -1763,7 +1764,7 @@ export class Expedition {
           if(this.leaps.busy){this.climbOn(s.space);return;}
           if(this.wrist.open){this.gauntlet(TECHS[this.wrist.pick]);return;}
           if(this.camps.talking){this.fire();return;}
-          if(this.council()||this.arena.bout||this.greet())return;
+          if(this.seal()||this.council()||this.arena.bout||this.greet())return;
           if(this.climbOn(s.space)||this.saddle(s.space)||this.mounts.courting(s.space))return;
           if(this.errand()||this.stela()||this.consult())return;
           if(this.harvest())return;

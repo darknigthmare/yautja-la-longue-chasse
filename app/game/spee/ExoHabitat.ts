@@ -162,7 +162,7 @@ export class ExoHabitat{
         const town=terrain.cities.at(x,y,z);
         if(town){const q=cityLocal(town,position);if(Math.hypot(q.x,q.z)<town.radius+3&&!town.lots.some(l=>l.kind==='jardin'&&Math.max(Math.abs(q.x-l.x),Math.abs(q.z-l.z))<14))continue;}
         // The works and the trodden ground of a reserve stay clear.
-        if(terrain.country){const q=terrain.country.local(x,y,z);if(q.far<terrain.country.reach&&(!!terrain.country.world.settled||terrain.country.calm(q.x,q.z)>.45||terrain.country.near(q.x,q.z,2.4)))continue;}
+        if(terrain.country){const q=terrain.country.local(x,y,z);if(q.far<terrain.country.reach&&(!!terrain.country.world.settled||terrain.country.calm(q.x,q.z)>.45||terrain.country.roof(q.x,q.z)>0||terrain.country.near(q.x,q.z,2.4)))continue;}
         const p=chart.project(position,terrain.base(x,y,z));
         if(bare.some(c=>(c.x-p.x)**2+(c.z-p.z)**2<c.r**2))continue;
         const patch=Math.floor(spatialHash(Math.floor(x/26),Math.floor(y/26),Math.floor(z/26),7141)*1e6);

@@ -66,7 +66,7 @@ export function rivalFoe(rival: ArenaRival, kind: Parameters<typeof rivalStats>[
 
 export type ArenaPhase = 'enter' | 'gesture' | 'fight' | 'between' | 'won' | 'lost';
 export type LostBy = 'fall' | 'clock' | 'law' | 'ring';
-export type ArenaCue = BannedCue | {type: 'enter' | 'warn' | 'flame' | 'gong' | 'fault' | 'cheer' | 'target'; at: ExoPoint};
+export type ArenaCue = BannedCue | {type: 'enter' | 'warn' | 'flame' | 'gong' | 'fault' | 'cheer' | 'target' | 'stone'; at: ExoPoint};
 export type ArenaBout = {
   order: ArenaOrder; line: NonNullable<ReturnType<typeof lineup>>; phase: ArenaPhase; tick: number; units: number; since: number; stage: number;
   foes: BannedFoe[]; /** Ticks of the present round. */ clock: number; faults: number; outside: number; lostBy?: LostBy; cheer: number;

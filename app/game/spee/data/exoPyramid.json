@@ -1,0 +1,32 @@
+{
+  "note": "The old pyramid of the trials. Metres from its middle: u to the east, v to the south, where its stair starts. Proportions read on stills of the 2004 film; plan, sizes and rhythm are ours.",
+  "half": 56, "shoulder": 30, "shoulderM": 18, "head": 8, "highM": 38, "steps": 9,
+  "stair": {"half": 5, "foot": 57, "cheek": 1.2},
+  "wallM": 60, "leanM": 0.3,
+  "notch": [-25, 28, -19, 60],
+  "rooms": [
+    {"id": "porche", "name": "Couloir d’entrée", "text": "Les blocs se referment derrière vous. Aucun joint ne laisse passer une lame.", "box": [-25, 13, -19, 30], "high": 6.5},
+    {"id": "gardiens", "name": "Salle des gardiens", "text": "Six chasseurs de pierre tiennent la lance à deux pointes. Au sol, le sceau de l’épreuve.", "box": [-30, -8, -8, 14], "high": 12},
+    {"id": "ouest", "name": "Croisée de l’ouest", "text": "Deux couloirs partent vers l’est. Un seul reste ouvert quand la pierre bouge.", "box": [-30, -20, -19, -7], "high": 7},
+    {"id": "court", "name": "Couloir court", "text": "Des glyphes de trois peuples couvrent les murs. Ceux du clan passent par-dessus.", "box": [-20, -12.5, 20, -9], "high": 6},
+    {"id": "long", "name": "Couloir long", "text": "Au milieu, une porte basse s’ouvre au nord. L’air y est glacé.", "box": [-20, -20, 20, -16.5], "high": 6},
+    {"id": "est", "name": "Croisée de l’est", "text": "La salle du sarcophage est au sud.", "box": [19, -20, 30, -7], "high": 7},
+    {"id": "sarcophage", "name": "Salle du sarcophage", "text": "Trois canons d’épaule attendent sous le couvercle ouvert. Le sceau du socle commande les murs.", "box": [8, -8, 30, 11], "high": 11},
+    {"id": "passage", "name": "Passage des offrandes", "text": "La dalle au-dessus de vous descend quand les murs bougent.", "box": [16, 10, 22, 15], "high": 5},
+    {"id": "offrandes", "name": "Salle des offrandes", "text": "Des dalles en rayon, des côtes ouvertes de l’intérieur, et les œufs que personne n’a ramassés.", "box": [8, 14, 30, 30], "high": 12},
+    {"id": "seuil", "name": "Seuil du nord", "text": "Du givre sur les blocs. Les chaînes tintent sans vent.", "box": [-2.5, -22, 2.5, -19], "high": 5},
+    {"id": "mere", "name": "Chambre de la Mère", "text": "Elle pond dans les chaînes depuis des siècles. Elle dort. Ne la réveillez pas.", "box": [-14, -34, 14, -21], "high": 12.5}
+  ],
+  "gates": [
+    {"box": [-11, -12.5, -9, -9], "high": 6, "open": 1},
+    {"box": [9, -20, 11, -16.5], "high": 6, "open": 0},
+    {"box": [16, 11.5, 22, 13.5], "high": 5, "open": 1}
+  ],
+  "seal": {"at": [-19, 3], "r": 2.3},
+  "guardians": {"at": [[-27.6, -3.5, 90], [-27.6, 3, 90], [-27.6, 9.5, 90], [-10.4, -3.5, -90], [-10.4, 3, -90], [-10.4, 9.5, -90]], "r": 1.25, "h": 6.2},
+  "sarcophagus": {"at": [19, 1.5], "w": 5, "d": 2.2, "h": 1.15, "touchM": 2.6},
+  "offerings": {"at": [19, 22.5], "ring": 4.6, "count": 8, "long": 2.5, "wide": 1.05, "h": 0.75},
+  "eggs": [[10, 16, 1], [11.6, 15.4, 0.9], [9.6, 18.2, 1.1], [28.3, 16.4, 1], [27, 15.3, 1.15], [28.7, 18.8, 0.9], [9.8, 27.6, 1.05], [11.4, 28.7, 0.9], [9.4, 25.4, 0.85], [28.4, 27.8, 1.1], [26.6, 28.8, 0.95], [28.8, 25.4, 1], [14.2, 28.9, 0.85], [24, 28.9, 0.9]],
+  "mother": {"at": [0, -29.6], "r": 2.4, "h": 1.1},
+  "shift": {"everyS": 45, "moveS": 3.2, "clearM": 1.1}
+}

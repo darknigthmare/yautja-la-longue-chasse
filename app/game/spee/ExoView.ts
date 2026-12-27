@@ -13,6 +13,7 @@ import {Deployment} from './Deployment';
 import {ExoGround,palette,type ExoChart} from './ExoGround';
 import {gravityOf} from './exoLeap';
 import type {ExoHuntSession} from './exoHuntSession';
+import {stepBack} from './roofView';
 import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
 import {ExoGrass} from './ExoGrass';
 import {ExoHabitat} from './ExoHabitat';
@@ -360,6 +361,13 @@ export class ExoView{
     }
     if(chart&&foot&&third&&this.terrain.passages.some(g=>g.distance(e)<reach+5)){
       this.world.firstPerson=!galleryCamera(c.position,e,this.terrain,look);
+    }else if(chart&&foot&&third&&country&&this.indoors(e,b.radius,h)>0){
+      // Under a roof there is no way over: the view steps back as far as the walls and the ceiling let it.
+      const overhead=(x:number,z:number)=>{const {east,up,north}=chart.axes,q=country.local(up.x*b.radius+east.x*x-north.x*z,up.y*b.radius+east.y*x-north.y*z,up.z*b.radius+east.z*x-north.z*z);return country.ceiling(q.x,q.z);};
+      const head=new T.Vector3(0,2.05,0),full=c.position.clone();
+      full.y=Math.min(full.y,overhead(pos.x,pos.z)-.6);
+      c.position.lerpVectors(head,full,stepBack(head,full,(x,y,z)=>{const u=pos.x+x,v=pos.z+z,up=y+cameraTarget.y;return up-solid(u,v)<.15||up-surface(u,v)>overhead(u,v)-.3;}));
+      this.world.firstPerson=c.position.distanceTo(head)<.75;
     }else if(chart&&third){
       // A wall behind the hunter brings the camera closer instead of lifting it over the edge.
       const full=c.position.clone(),near=new T.Vector3(full.x*.4,Math.max(1.9,full.y*.75),full.z*.4);

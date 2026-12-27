@@ -307,6 +307,30 @@ async function captiveHall(){
   }
   await g.context.close();
 }
+/** The old pyramid of the arena world: its face, its stair, its rooms, then the seal that moves its walls. Metres from its middle. */
+const pyramidViews=[['514-porche',[-22,50],[-22,20],.05],['515-couloir',[-22,27],[-22,0],.04],
+  ['516-gardiens',[-19,13],[-19,-8],.12],['517-gardien',[-23,3],[-28,3],.2],['518-sceau',[-19,8.5],[-19,2],-.5],['519-croisee',[-23,-9],[-30,-15],.05],['520-couloir-court',[-17,-10.7],[20,-10.7],.03],['521-couloir-long',[-17,-18.2],[20,-18.2],.03],
+  ['522-seuil',[0,-17],[0,-30],.12],['523-mere',[0,-23.4],[0,-30],.32],['524-mere-de-cote',[-10,-25],[0,-29.6],.24],['525-sarcophage',[19,8],[19,0],-.05],['526-trois-canons',[19,4.2],[19,1.4],-.62],['527-offrandes',[19,15.4],[19,24],.02],['528-dalle',[16,19.4],[18,17.5],-.5],['529-oeufs',[13,18],[9.4,16.6],-.35]],
+  // From outside, last: the storm of the first minutes has passed.
+  pyramidFaces=[['510-face',[6,104],[0,0],.16],['511-trois-quarts',[-70,84],[-6,0],.14],['512-escalier',[0,60],[0,0],.45],['513-sommet',[0,3],[0,90],-.25]];
+async function pyramidRooms(){
+  const g=await open('pyramide'),{page,key,pause}=g;page.setDefaultTimeout(150000);
+  await page.evaluate(s=>window.speeAboard(s),{x:19.4,z:129.8,yaw:-2.52});await page.evaluate(()=>window.speeMount());
+  await page.locator('[data-spee="atlas"]').waitFor({state:'attached'});await page.locator('[data-spee-action="interact"]').click();await pause(1200);
+  await page.getByText('Descendre à la Fosse').first().waitFor();await key('e');await page.locator('[data-arena="ground"]').waitFor({state:'attached'});await pause(3000);
+  const only=process.env.SPEE_QA_LIEUX?.split(','),stand=([u,v],[a,b],p=0)=>page.evaluate(([u,v,a,b,p])=>window.speeReserve.stand(u-160,v-100,[a-160,b-100],p),[u,v,a,b,p]);
+  for(const [label,at,look,pitch] of pyramidViews){if(only&&!only.includes(label.slice(0,3)))continue;await stand(at,look,pitch);await pause(2600);await g.shot(label);}
+  if(!only||only.includes('530')){
+    // The seal, then the slab that comes down in the short corridor while the long one stays open.
+    await stand([19,4.4],[19,0],-.3);await page.locator('[data-pyramid="sarcophage"]').waitFor();await key('e');await page.locator('[data-pyramid-next]').waitFor();await g.shot('530-sceau-presse');
+    await stand([4,-18.2],[14,-18.2],.02);await page.evaluate(()=>{window.speeArena.shift.clock+=43;});await page.waitForFunction(()=>window.speeReserve.country().tomb.gates[1]>.35,undefined,{timeout:150000});await g.shot('531-dalle-qui-descend');
+    await page.waitForFunction(()=>window.speeReserve.country().tomb.gates[1]===1,undefined,{timeout:150000});await g.shot('532-couloir-ferme');
+    const gates=await page.evaluate(()=>[...window.speeReserve.country().tomb.gates]);if(gates[0]!==0||gates[2]!==0)throw Error('Aucune issue : '+gates);
+  }
+  await page.evaluate(()=>window.speeReserve.later(150));
+  for(const [label,at,look,pitch] of pyramidFaces){if(only&&!only.includes(label.slice(0,3)))continue;await stand(at,look,pitch);await pause(2600);await g.shot(label);}
+  await g.context.close();
+}
 /** Down to the first city from the council of the hall: its quays, its streets, a word with those who live there, and back. */
 const cityViews=[['451-avenue',[186,100],[76,-138],.12],['452-carrefour',[40,164],[62,34],.1],['453-grand-escalier',[40,152],[40,74],.14],['454-panorama',[70,-129],[-60,300],-.1],['455-pyramide',[76,-40],[76,-138],.3],['456-temple',[-42,-126],[-42,-176],.1],
   ['457-bas-quartiers',[40,66],[-60,240],-.12],['458-marche',[-316,96],[-353,128],.04],['459-forges',[-122,112],[-138,152],.1],['460-esplanade',[-446,36],[-438,82],.3],['461-memoire',[-426,-88],[-426,-130],.1],['462-gouffre',[-196,221],[-120,330],-.5],['463-vieux-foyer',[-532,112],[-566,96],.04],['464-jambes',[-520,170],[-556,186],.16],['465-soleils',[93.6,-131],[400,-130],.3]];
@@ -990,6 +1014,7 @@ const scenes={
   async salles(){await clanRooms(['porte','salle']);},
   async arene(){await arenaNight();},
   async captifs(){await captiveHall();},
+  async pyramide(){await pyramidRooms();},
   async cite(){await firstCity();},
   async reserve(){await reserveHunt('vharuun','Vharuun',[['220-racines',[-392,112],[-250,20]],['221-cercle',[380,300],[448,318]],['222-balise',[580,-150],[612,-178]],['223-gue',[60,150],[110,60]]]);},
   async reserveavar(){await reserveHunt('avar-kesh','Avar’Kesh',[['225-couronnes',[-172,-228],[-60,-160]],['226-charnier',[190,215],[240,250]],['227-balise-avar',[525,-10],[560,-28]]]);},

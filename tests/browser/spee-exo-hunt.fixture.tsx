@@ -62,6 +62,9 @@ ExoReserveSession.prototype.step=function(log,...rest){Object.assign(window,{spe
   /** Face them from this far, wherever the ground lets both see. */
   meet:(i:number,far:number,side:number)=>{const h=this.hunt!,k=countryOf(log.exo!.body)!,p=h.prey[i],r=(window as unknown as {speeReserve:{stand:(x:number,z:number,look:[number,number])=>void}}).speeReserve;
     for(let n=0;n<24;n++){const a=n*Math.PI/12,x=p.x+Math.sin(a)*far,z=p.z-Math.cos(a)*far;if(n<23&&(!sees(k,p,{x,z})||k.top(x,z)>.2||Math.abs(k.floor(x,z)-k.floor(p.x,p.z))>far*.16))continue;Object.assign(p,{heading:a,mode:'hold',leg:[],salvo:0,since:h.tick,until:h.tick+4000});r.stand(x,z,[p.x+Math.cos(a)*side,p.z+Math.sin(a)*side]);return;}},
+  country:()=>countryOf(log.exo!.body),
+  /** Later the same day. */
+  later:(seconds:number)=>{log.interstellar!.time+=seconds;},
   stand:(x:number,z:number,look:[number,number],pitch=0)=>{const e=log.exo!,k=countryOf(e.body)!,p=k.point(x,z);Object.assign(e,p,{heading:Math.atan2(look[0]-x,z-look[1]),pitch});e.floor=makeTerrain(starSystem(log.interstellar!.systemId)!.bodies.find(b=>b.id===e.body)!,undefined,log.interstellar!.systemId).footing(p);},
   /** Stand there and look straight at another world of the system, wherever it hangs at this hour. */
   face:(x:number,z:number,id:string)=>{const e=log.exo!,t=log.interstellar!.time,sys=starSystem(log.interstellar!.systemId)!,at=stellarPositions(sys,t),b=sys.bodies.find(v=>v.id===e.body)!,p=at.get(id)!,o=at.get(e.body)!;

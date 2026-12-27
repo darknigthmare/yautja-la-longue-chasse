@@ -7,7 +7,7 @@ import {build} from 'esbuild';
 
 const root = f => new URL('../' + f, import.meta.url), json = f => JSON.parse(readFileSync(root(f), 'utf8'));
 const {outputFiles} = await build({stdin: {resolveDir: fileURLToPath(root('app/game/spee/')), contents: `
-  export * from './exoReserve'; export * from './exoArena'; export * from './exoArenaSession'; export * from './reserveDrop'; export {entryPoses} from './arenaGestures';
+  export * from './exoReserve'; export * from './exoPyramid'; export * from './roofView'; export * from './exoArena'; export * from './exoArenaSession'; export * from './reserveDrop'; export {entryPoses} from './arenaGestures';
   export {makeTerrain, rangeTo} from './exoTerrain'; export {starSystem, stellarPositions, STAR_SYSTEMS} from './starCatalog'; export {validSpace} from './space'; export {RIVALS} from './yautjaRoster';`},
   bundle: true, write: false, platform: 'node', format: 'esm'});
 const api = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
@@ -125,4 +125,34 @@ test('la nef des captifs : un toit qui abrite, une allée libre, chaque dormeur 
   assert.equal(racks.reduce((n, w) => n + [0, 1, 2, 3].filter(i => w.form >> i & 1).length, 0), 4);
   assert.equal(new Set(CAPTIVES.map(c => c.id)).size, 5); assert.equal(captiveBy(-155.25, 47.5).id, 'skene'); assert.equal(captiveBy(-176, 52), null); assert.equal(captiveBy(-198, 52).id, 'bete');
   const said = JSON.stringify(CAPTIVES); assert.ok(!/predator|yautja|dutch|naru|harrigan/i.test(said));
+});
+
+test('la pyramide : un sol plat, un escalier qu’on gravit, des salles qui se tiennent', () => {
+  const {pyramid, pyramidRoom} = api, p = k.tomb, top = (u, v) => p.top(p.at[0] + u, p.at[1] + v), ground = [[-50, -50], [50, -50], [50, 50], [-50, 50], [0, 0]].map(([u, v]) => k.height(p.at[0] + u, p.at[1] + v, 1, 1));
+  assert.ok(Math.max(...ground) - Math.min(...ground) < .01, 'fondation plate');
+  let last = 0; for (let v = 57; v >= 0; v -= .5) { const h = top(0, v); assert.ok(h >= last && h - last < .6, 'escalier à ' + v); last = h; } assert.equal(last, pyramid.highM);
+  // From the open air to every room, on foot, with every slab up.
+  const open = new Set(), key = (u, v) => u + ',' + v, queue = [[-22, 58]]; open.add(key(-22, 58));
+  while (queue.length) { const [u, v] = queue.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = [u + a * .5, v + b * .5]; if (Math.abs(q[0]) > 40 || Math.abs(q[1]) > 60 || q[1] > 58 || open.has(key(...q)) || top(...q) > .3 || top(u + a * .25, v + b * .25) > .3) continue; open.add(key(...q)); queue.push(q); } }
+  const seen = new Set([...open].map(q => pyramidRoom(...q.split(',').map(Number))?.id)); for (const r of pyramid.rooms) assert.ok(seen.has(r.id), r.id);
+  assert.equal(k.roof(p.at[0] - 19, p.at[1] + 3), 1); assert.equal(k.roof(p.at[0], p.at[1]), 0); assert.equal(k.roof(p.at[0] - 22, p.at[1] + 40), 0);
+  // The stone never covers a room higher than what stands over it.
+  for (const r of pyramid.rooms) { const [a, b, c, d] = r.box, far = Math.max(-a, -b, c, r.id === 'porche' ? 0 : d); assert.ok(api.pyramidFace(far) > r.high + 1, r.id); }
+  for (const g of k.grove) assert.ok(!p.covers(...g.at)); assert.ok(!/predator|yautja|weyland|bouvet/i.test(JSON.stringify(pyramid.rooms)));
+});
+test('les murs de la pyramide : une issue reste toujours, personne n’est écrasé, le sceau les calme', () => {
+  const {pyramid} = api, p = k.tomb, s = new api.ExoArenaSession({getItem: () => null, setItem() {}}), log = api.arenaLog(site, jd), put = (u, v) => Object.assign(log.exo, k.point(p.at[0] + u, p.at[1] + v)), now = {events: [], dodging: false, veiled: false, health: 100, full: 100, high: 0}, wait = t => { for (let i = 0; i < t * 10; i++) s.step(log, .1, now); };
+  s.reset(); put(-22, 20); assert.ok(!s.touch(log)); assert.equal(s.readout(log).pyramid.id, 'porche');
+  const [u, v] = pyramid.sarcophagus.at; put(u, v + 3); assert.ok(s.readout(log).pyramid.seal); assert.ok(s.touch(log)); assert.ok(s.drain().some(c => c.type === 'stone')); wait(5);
+  assert.deepEqual([...p.gates], [0, 1, 0].map((x, i) => +api.gateShut(i, 0))); for (const state of [0, 1]) assert.ok([0, 1].some(i => !api.gateShut(i, state)), 'un couloir reste ouvert');
+  // Under a slab at the moment it should fall: it waits, then falls behind the hunter.
+  const [a, b, c, d] = pyramid.gates[0].box; put((a + c) / 2, (b + d) / 2); const shut = [0, 1].find(q => api.gateShut(0, q)); wait(pyramid.shift.everyS * (shut + 2) + 6 - s.shift.clock); assert.ok(api.gateShut(0, s.shift.state)); assert.equal(p.gates[0], 0, 'la dalle attend'); assert.equal(k.top(p.at[0] + (a + c) / 2, p.at[1] + (b + d) / 2), 0);
+  put((a + c) / 2 + 6, (b + d) / 2); wait(5); assert.equal(p.gates[0], 1); assert.ok(k.top(p.at[0] + (a + c) / 2, p.at[1] + (b + d) / 2) > 5);
+  put(u, v + 3); assert.ok(s.touch(log)); wait(5); assert.deepEqual([...p.gates], [0, 0, 0]); assert.equal(s.readout(log).pyramid.moving, false); s.reset();
+});
+
+test('sous un toit la vue recule jusqu’au mur, sans jamais passer derrière', () => {
+  const wall = (x, y, z) => z > 2 && z < 2.4, far = api.stepBack({x: 0, y: 2, z: 0}, {x: 0, y: 3, z: 5}, wall); assert.ok(far * 5 < 2 - .2 && far * 5 > 1.2);
+  assert.equal(api.stepBack({x: 0, y: 2, z: 0}, {x: 0, y: 3, z: 1.2}, wall), 1); assert.equal(api.stepBack({x: 0, y: 2, z: 0}, {x: 0, y: 2, z: 5}, () => true), 0);
+  const {pyramid} = api, p = k.tomb; for (const r of pyramid.rooms) assert.equal(p.ceiling(p.at[0] + (r.box[0] + r.box[2]) / 2, p.at[1] + (r.box[1] + r.box[3]) / 2), r.high); assert.equal(p.ceiling(0, 0), Infinity); assert.equal(k.ceiling(0, 0), Infinity); assert.ok(k.ceiling(-176, 52) < 20);
 });
