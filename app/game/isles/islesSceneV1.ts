@@ -21,7 +21,7 @@ import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {islesBlendPoseV1, ISLES_NEUTRAL_POSE_V1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./islesActorPoseV1";
 import {applyIslesBodyPoseV1, forgetIslesLimbsV1} from "./islesPoseRigV1";
-import {islesReliefV1, type IslesReliefV1} from "./islesReliefV1";
+import {ISLES_RELIEF_V1, islesReliefV1, type IslesReliefV1} from "./islesReliefV1";
 import {outcastLookV1, poseYautjaV1, yautjaDetailV1, yautjaLookV1, yautjaRigV1, yautjaUrlV1, type YautjaRigV1} from "./islesYautjaBodyV1";
 import {animalCoatV1, animalDetailV1, animalHasBodyV1, animalRigV1, animalUrlV1, poseAnimalV1, type AnimalRigV1} from "./islesAnimalBodyV1";
 import {HUMAN_WEAPONS_URL_V1, armHumanV1, humanBodyForV1, humanDetailV1, humanMotionV1, humanRigV1, humanUrlV1, humanWeaponForV1, poseHumanV1, tintHumanV1, type HumanMotionV1, type HumanRigV1} from "./islesHumanBodyV1";
@@ -1559,6 +1559,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     }
   }
   const slowness: IslesReliefV1 = {last: 0, slow: 0, on: false};
+  let reliefShown = false, cssPixels = 1;
   /** Story ISLES-RENDU-B: leaves, blades and worn stones of the zones around the eye. They take the matrices of the volumes they
    * stand for, which are only hidden: the view from above never draws, builds or pays for them. */
   const natureGeometries = new Map<string, BufferGeometry>();
@@ -2564,6 +2565,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     // Below or inside, the subjective view has a ceiling of its own; the view from above keeps its cut plane.
     const room = firstPerson && vision === "normal" ? state.underground?.kind : undefined;
     const relief = !firstPerson && islesReliefV1(slowness, performance.now(), state.quality);
+    if (relief !== reliefShown) { reliefShown = relief; sizePixels(); }
     const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight, room, airClear === null ? undefined : dayHorizon, relief);
     applyUnderground(state, horizon, airClear ?? 1);
     applyUnderwater(state, firstPerson ? 0 : camera.distance, billboardYaw);
@@ -2748,15 +2750,18 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }
   }
 
+  function sizePixels() {
+    renderer.setPixelRatio(cssPixels * (reliefShown ? ISLES_RELIEF_V1.pixels : 1));
+    renderer.setSize(cssWidth, cssHeight, false);
+    renderer.getDrawingBufferSize(captureSize);cloakScene.setSize(captureSize.x,captureSize.y);
+  }
   return {
     render,
     standingLift,
     resize(width, height, pixelRatio) {
       if(disposed)return;
       cssWidth = Math.max(1, width); cssHeight = Math.max(1, height);
-      renderer.setPixelRatio(Math.min(2, pixelRatio));
-      renderer.setSize(cssWidth, cssHeight, false);
-      renderer.getDrawingBufferSize(captureSize);cloakScene.setSize(captureSize.x,captureSize.y);
+      cssPixels = Math.min(2, pixelRatio); sizePixels();
     },
     project(x, y, z) {
       const v = new Vector3(x, y, z).project(activeView);
