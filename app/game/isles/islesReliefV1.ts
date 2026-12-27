@@ -1,4 +1,4 @@
-/** Relief of the view from above on a machine that cannot follow: a plainer ground and coarser furniture, the same world. */
+/** Relief of the view from above on a machine that cannot follow: a plainer ground without its blades of grass and coarser furniture, the same world. */
 export interface IslesReliefV1 { last: number; slow: number; on: boolean }
 /** Milliseconds: an image slower than `slow` counts; a pause longer than `pause` (hidden tab, loading) is not an image. */
 export const ISLES_RELIEF_V1 = {slow: 125, pause: 5000, images: 12};

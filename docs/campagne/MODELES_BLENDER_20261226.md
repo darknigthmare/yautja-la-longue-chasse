@@ -77,4 +77,6 @@ Sources et reconstruction : `art-source/modeles-blender/README.md`.
 ## Allègement automatique de la vue de dessus (27/12)
 
 Le nouveau rendu de la vue de dessus allongeait chaque image d'environ 15 % sur une machine sans carte graphique (sol ≈ 10 %, mobilier fin ≈ 5 %), et bien plus à deux clients : c'est la cause des échecs répétés de la recette V277.
-Après douze images de suite au-dessus de 125 ms, le jeu passe à l'ancien sol, à la même luminosité, et au mobilier simplifié (`islesReliefV1.ts`). La qualité « haute » le refuse. Captures : `production/qa/evidence/isles-relief-20261227/`.
+Après douze images de suite au-dessus de 125 ms, le jeu passe à l'ancien sol, à la même luminosité, sans brins d’herbe, et au mobilier simplifié (`islesReliefV1.ts`). La qualité « haute » le refuse. Captures : `production/qa/evidence/isles-relief-20261227/`.
+
+Les brins d’herbe ont été ajoutés à cet allègement après un échec de la recette PHG (scène de l’arbalète) sur une machine de CI lente. Mesure locale en rendu logiciel, quatre passages en alternance : `main` 0,28 s par image, cette branche 0,32 s ; elle était à 0,40 s avec l’herbe (trois passages).

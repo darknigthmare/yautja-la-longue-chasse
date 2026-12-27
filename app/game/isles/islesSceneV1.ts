@@ -2570,7 +2570,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
     detailFurniture(!!firstPerson, activeView.position.x, activeView.position.z, state.quality ?? "medium", relief);
-    applyNature(!state.underground, firstPerson ? activeView.position : state.target, air.wind, state.seconds, !!state.daylight?.still, state.quality ?? "medium", firstPerson ? 0 : half * Math.max(aspect, 1 / sp) + 6);
+    applyNature(!state.underground, firstPerson ? activeView.position : state.target, air.wind, state.seconds, !!state.daylight?.still, relief ? "low" : state.quality ?? "medium", firstPerson ? 0 : half * Math.max(aspect, 1 / sp) + 6);
     applyWater(state, !!firstPerson && plainSight);
 
     const seen = new Set<string>();
