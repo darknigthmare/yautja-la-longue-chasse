@@ -223,6 +223,8 @@ export interface HunterWeaponBaseStats {
   staminaCost: number;
   energyCost: number;
   ammo: number | null;
+  /** Workshop pieces that act on the resolved attack rather than on the base values. */
+  craft?: { noise?: number; splash?: number; hits?: number };
 }
 
 export interface ResolvedHunterWeaponAttack {
@@ -866,6 +868,11 @@ export function resolveHunterWeaponAttack(
     noiseLoudness += (1 - chargeRatio) * 0.08;
     noiseRadius += (1 - chargeRatio) * 50;
   }
+
+  noiseLoudness *= base.craft?.noise ?? 1;
+  noiseRadius *= base.craft?.noise ?? 1;
+  splashRadius *= base.craft?.splash ?? 1;
+  maxTargetHits += base.craft?.hits ?? 0;
 
   return {
     weaponId,

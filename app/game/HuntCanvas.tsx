@@ -3020,10 +3020,7 @@ function makeGameState(
   );
   const difficultyDef = DIFFICULTY_BY_ID[difficulty];
   const weaponAmmo = loadout.weaponIds.map((weaponId) => {
-    const weapon = effectiveWeaponStats(
-      weaponId,
-      inventory.weaponUpgrades[weaponId] ?? 0,
-    );
+    const weapon = effectiveWeaponStats(weaponId, inventory.weaponUpgrades[weaponId] ?? 0, inventory.weaponCraftV1);
     return weaponModelAmmunitionCapacity(weaponId, selectedProducedArsenal(appearance, weaponId)?.id,
       weapon.ammo) ?? -1;
   }) as [number, number];
@@ -14040,10 +14037,7 @@ function playerMelee(
   ).id;
   const meleeWeaponId = weaponModelMeleeWeaponFor(activeWeaponId, player.weaponAmmo[player.activeWeaponSlot],
     selectedProducedArsenal(appearance ?? state.fieldWorkAppearanceV270 ?? {}, activeWeaponId)?.id);
-  const meleeStats = effectiveWeaponStats(
-    meleeWeaponId,
-    inventory.weaponUpgrades[meleeWeaponId],
-  );
+  const meleeStats = effectiveWeaponStats(meleeWeaponId, inventory.weaponUpgrades[meleeWeaponId] ?? 0, inventory.weaponCraftV1);
   const modelId = appearance ? selectedProducedArsenal(appearance, meleeWeaponId)?.id : undefined;
   const meleeAttack = modelId ? resolveWeaponModelAttack(meleeWeaponId, meleeStats, 0, modelId)
     : resolveHunterWeaponAttack(meleeWeaponId, meleeStats);
@@ -14169,10 +14163,7 @@ function playerMeleeTechnique(
   ).id;
   const meleeWeaponId = weaponModelMeleeWeaponFor(activeWeaponId, player.weaponAmmo[player.activeWeaponSlot],
     selectedProducedArsenal(appearance ?? state.fieldWorkAppearanceV270 ?? {}, activeWeaponId)?.id);
-  const meleeStats = effectiveWeaponStats(
-    meleeWeaponId,
-    inventory.weaponUpgrades[meleeWeaponId],
-  );
+  const meleeStats = effectiveWeaponStats(meleeWeaponId, inventory.weaponUpgrades[meleeWeaponId] ?? 0, inventory.weaponCraftV1);
   const modelId = appearance ? selectedProducedArsenal(appearance, meleeWeaponId)?.id : undefined;
   const meleeAttack = modelId ? resolveWeaponModelAttack(meleeWeaponId, meleeStats, 0, modelId)
     : resolveHunterWeaponAttack(meleeWeaponId, meleeStats);
@@ -14592,7 +14583,7 @@ function playerCasterPairWeaponV2(state: GameState, mission: MissionDefinition, 
     Boolean(state.fieldGadgetsV1?.operation) || loadout.weaponIds[player.activeWeaponSlot] !== "plasma-caster";
   if (blocked || !casterPairModeV2(appearance, loadout.weaponIds)) return;
   const units = player.casterUnitsV2 ?? createHuntCasterUnitsV2(true, false, player.aimAngle, player.facing);
-  const weapon = effectiveWeaponStats("plasma-caster", inventory.weaponUpgrades["plasma-caster"]);
+  const weapon = effectiveWeaponStats("plasma-caster", inventory.weaponUpgrades["plasma-caster"] ?? 0, inventory.weaponCraftV1);
   const plan = planCasterPairShotV2({ appearance, weaponIds: loadout.weaponIds, units, mechanics: player.weaponMechanics,
     base: weapon, energy: player.energy, stamina: player.stamina, totalAmmo: player.weaponAmmo[player.activeWeaponSlot],
     legacyPrimaryCooldown: player.weaponCooldown });
@@ -14679,10 +14670,7 @@ function playerWeapon(
     announce(state, 'Le grappin moderne ne fait pas partie de cette mémoire. Utilise les appuis et les prises du lieu.', 3, 'routine');
     return;
   }
-  const weapon = effectiveWeaponStats(
-    weaponDefinition.id,
-    inventory.weaponUpgrades[weaponDefinition.id],
-  );
+  const weapon = effectiveWeaponStats(weaponDefinition.id, inventory.weaponUpgrades[weaponDefinition.id] ?? 0, inventory.weaponCraftV1);
   const modelId = selectedProducedArsenal(appearance ?? state.fieldWorkAppearanceV270 ?? {}, weapon.id)?.id;
   const profile = resolveWeaponModelGameplay(weapon.id, modelId);
   if (state.phase === "dead" || state.phase === "finished") return;
@@ -15863,7 +15851,7 @@ function updateAimState(
   const activeVisual = producedArsenalVisualFor(appearance, activeWeaponId);
   const activeModelId = selectedProducedArsenal(appearance, activeWeaponId)?.id;
   const energySelected = resolveWeaponModelAttack(activeWeaponId,
-    effectiveWeaponStats(activeWeaponId, inventory.weaponUpgrades[activeWeaponId]), 0, activeModelId).energyCost > 0;
+    effectiveWeaponStats(activeWeaponId, inventory.weaponUpgrades[activeWeaponId] ?? 0, inventory.weaponCraftV1), 0, activeModelId).energyCost > 0;
   const plasmaBlocked = state.paused || player.health <= 0 || wristCannonActionBlocked(state) || Boolean(state.fieldGadgetsV1?.operation);
   if (pairMode) {
     player.casterUnitsV2 ??= createHuntCasterUnitsV2(plasmaSelected, plasmaBlocked, player.aimAngle, player.facing);
@@ -15939,7 +15927,7 @@ function updateAimState(
   }
 
   if (plasmaAiming) {
-    const weapon = effectiveWeaponStats("plasma-caster", inventory.weaponUpgrades["plasma-caster"]);
+    const weapon = effectiveWeaponStats("plasma-caster", inventory.weaponUpgrades["plasma-caster"] ?? 0, inventory.weaponCraftV1);
     state.plasmaLock = player.maskOn && hunterInitialMaskState(appearance) && !state.energyWeaponsLocked
       ? stepHuntPlasmaLock(state.plasmaLock, {
           origin,
@@ -16838,10 +16826,7 @@ function updatePlayer(
       ).id;
       const meleeWeaponId = weaponModelMeleeWeaponFor(activeWeaponId, player.weaponAmmo[player.activeWeaponSlot],
         selectedProducedArsenal(appearance, activeWeaponId)?.id);
-      const contextualMeleeStats = effectiveWeaponStats(
-        meleeWeaponId,
-        inventory.weaponUpgrades[meleeWeaponId],
-      );
+      const contextualMeleeStats = effectiveWeaponStats(meleeWeaponId, inventory.weaponUpgrades[meleeWeaponId] ?? 0, inventory.weaponCraftV1);
       const contextualReach = resolveWeaponModelAttack(
         meleeWeaponId,
         contextualMeleeStats,
@@ -24038,7 +24023,7 @@ export default function HuntCanvas({
   const weaponGameplay = resolveWeaponModelGameplay(weapon.id, selectedProducedArsenal(appearance, weapon.id)?.id);
   const mechanism = ui.weaponMechanics?.models[weaponGameplay.modelId];
   const plasmaShot = weapon.id === "plasma-caster" && ui.aiming && !ui.paused
-    ? resolveWeaponModelAttack(weapon.id, effectiveWeaponStats(weapon.id, inventory.weaponUpgrades[weapon.id]), ui.plasmaChargeSeconds,
+    ? resolveWeaponModelAttack(weapon.id, effectiveWeaponStats(weapon.id, inventory.weaponUpgrades[weapon.id] ?? 0, inventory.weaponCraftV1), ui.plasmaChargeSeconds,
         weaponGameplay.modelId)
     : null;
   const maskAvailable = ui.biomaskV1 !== undefined ? ui.biomaskV1 !== null

@@ -36,6 +36,8 @@ import { huntCargoWasExtractedV1 } from "./systems/huntRetreatV1";
 import { preySectorLabelR4 } from "./systems/huntPreyIntersectorR4";
 import { PIT_CAREER_RULES_VERSION, settlePitCareerWin } from "./systems/pitCampaignCareerSave";
 import ProducedArsenalSection from "./ProducedArsenalSection";
+import WeaponCraftPanelV1 from "./WeaponCraftPanelV1";
+import { forgeWeaponCraftV1, type CraftBranchV1 } from "./systems/weaponCraftV1";
 import { badlandsNativeReportSavePatchV1 } from "./systems/badlandsNativeProgressV1";
 import { amengiMemoryUnlockedV1, amengiNextRunIdV1, beginAmengiMissionV1 } from "./systems/amengiCampaignV1";
 import { amengiPlayerReturnPatchV1 } from "./systems/amengiPlayerMedicalV1";
@@ -7269,6 +7271,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       persistSocialProgress, playSound, save, screen, settingsOpen],
   );
 
+  /** Honour, materials and the mounted piece leave in one durable write, or nothing does. */
+  const forgeWeaponPieceV1 = useCallback((weaponId: WeaponId, branch: CraftBranchV1, step: 1 | 2): { ok: boolean; message: string } => {
+    const current = saveRef.current;
+    if (screen !== "armory" || settingsOpen || campaignSaveBusy || archiveTransferBusy || archiveRecoveryIssue ||
+        nurseryWriteAttemptRef.current || current.createdAt !== entry.ownerCreatedAt)
+      return { ok: false, message: "La forge attend la fin de l’enregistrement en cours." };
+    const result = forgeWeaponCraftV1(current, weaponId, branch, step);
+    if (!result.ok) return { ok: false, message: "Le devis a changé : relis le coût avant de confirmer." };
+    if (!persistSocialProgress({ profile: result.save.profile, inventory: result.save.inventory }))
+      return { ok: false, message: "Pièce non confirmée. Vérifie la sauvegarde et réessaie le même geste." };
+    void playSound("select");
+    return { ok: true, message: `« ${result.quote.rung?.name} » : pièce montée pour ${result.quote.honor} honneur.` };
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, persistSocialProgress, playSound, screen, settingsOpen]);
+
   const commitChromaticsV113 = useCallback((draft: HunterChromaticsV113): boolean => {
     if (!sessionAliveRef.current || screen !== "customization" || settingsOpen ||
       campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue ||
@@ -10256,15 +10272,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 </ArmorySection>
                 <ProducedArsenalSection save={save} onEquip={selectProducedArsenal}
                   disabled={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy} />
+                {!newGamePhase && <WeaponCraftPanelV1 save={save} onForge={forgeWeaponPieceV1}
+                  disabled={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy} />}
                 <ArmorySection title="Armes de chasse">
                   {WEAPONS.map((weapon) => {
                     const unlocked =
                       save.inventory.unlockedWeaponIds.includes(weapon.id);
                     const selected = save.loadout.weaponIds.includes(weapon.id);
-                    const effectiveWeapon = effectiveWeaponStats(
-                      weapon.id,
-                      save.inventory.weaponUpgrades[weapon.id] ?? 0,
-                    );
+                    const effectiveWeapon = effectiveWeaponStats(weapon.id, save.inventory.weaponUpgrades[weapon.id] ?? 0, save.inventory.weaponCraftV1);
                     const upgradeQuote = quoteUpgrade(save, {
                       domain: "weapon",
                       id: weapon.id,

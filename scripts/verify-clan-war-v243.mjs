@@ -48,7 +48,7 @@ if (!staticOnly) {
   await run('tests', ['--experimental-strip-types', '--test', '--test-reporter=tap', '--test-concurrency=1', ...files]);
 }
 if (!testsOnly) {
-  await run('typescript', ['--max-old-space-size=2048', 'node_modules/typescript/bin/tsc', '--noEmit', '-p', 'tsconfig.clan-war-rts25d-v243.json']);
+  await run('typescript', ['--max-old-space-size=4096', 'node_modules/typescript/bin/tsc', '--noEmit', '-p', 'tsconfig.clan-war-rts25d-v243.json']);
   const source = [
     'app/game/ClanWarArtGalleryV235.tsx', 'app/game/ClanWarAssaultCommandDockV235.tsx', 'app/game/ClanWarAssaultStageV234.tsx',
     'app/game/ClanWarOperationsV115.tsx', 'app/game/ClanWarRts25dV234.tsx', 'app/game/ClanWarRtsMissionPanelV243.tsx',

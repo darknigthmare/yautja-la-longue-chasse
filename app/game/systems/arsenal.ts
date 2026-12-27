@@ -13,8 +13,10 @@ import type {
   PlayerInventory,
   SaveGame,
   UpgradeLevel,
+  WeaponCraftV1,
   WeaponId,
 } from "../types";
+import { craftEffectV1 } from "./weaponCraftV1";
 import { isFieldGadgetV1, stepFieldGadgetsV1,
   type FieldGadgetContextV1, type FieldGadgetsStateV1, type FieldGadgetEventV1 } from "./fieldGadgetsV1";
 import { isHuntDeviceRecoveryLedgerV276, cloneHuntDeviceRecoveryLedgerV276,
@@ -164,11 +166,14 @@ export interface EffectiveWeaponStats {
   staminaCost: number;
   energyCost: number;
   ammo: number | null;
+  craft?: { noise?: number; splash?: number; hits?: number };
 }
 
+/** The weapon as this hunter really carries it: forge level, then the pieces of the workshop tree. */
 export function effectiveWeaponStats(
   weaponId: WeaponId,
   level: UpgradeLevel,
+  craft?: WeaponCraftV1,
 ): EffectiveWeaponStats {
   const definition = WEAPON_BY_ID[weaponId];
   const resolvedLevel = upgradeLevel(level);
@@ -176,7 +181,7 @@ export function effectiveWeaponStats(
   const heavyMultiplier = 1 + resolvedLevel * 0.15;
   const cooldownMultiplier = 1 - resolvedLevel * 0.08;
   const costMultiplier = 1 - resolvedLevel * 0.06;
-  return {
+  const stats: EffectiveWeaponStats = {
     id: weaponId,
     upgradeLevel: resolvedLevel,
     damage: stableNumber(definition.damage * damageMultiplier),
@@ -196,6 +201,13 @@ export function effectiveWeaponStats(
         : weaponId === "laser-mine" ? 5
         : definition.ammo + (resolvedLevel === 2 ? 2 : resolvedLevel),
   };
+  const effect = craftEffectV1(craft, weaponId);
+  if (!effect) return stats;
+  const { noise, splash, hits, ...multipliers } = effect;
+  stats.craft = { noise, splash, hits };
+  for (const [key, value] of Object.entries(multipliers) as [keyof typeof multipliers, number][])
+    stats[key] = stableNumber(stats[key] * value);
+  return stats;
 }
 
 export interface EffectiveArmorStats {
