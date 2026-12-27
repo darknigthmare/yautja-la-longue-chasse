@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type { PlanetFrame } from './planetFrame.ts';
+import {fieldKit} from './fieldKit.ts';
 import { tangent, GroundRing, type Chart } from './planetGrid.ts';
 import type {PlanetClouds} from './PlanetClouds.ts';
 import {updateSwell} from './planetOcean.ts';
@@ -136,7 +137,7 @@ export class PlanetGround {
   private cover=new GroundCover();
   readonly grass=new EarthGrass();
   readonly woods=new EarthWoods();
-  private relief=-1;
+  private relief='';
   private quayMaterial=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   private quay?:T.Mesh;
   private basin?:T.Mesh;
@@ -213,8 +214,8 @@ export class PlanetGround {
     this.root.matrixWorldNeedsUpdate=true;
     this.cover.update(chart,eye.x,eye.z,agl,time,frame.thermal,visibility?.camera);
     this.grass.update(chart,eye.x,eye.z,agl,time,frame.thermal,frame.onFoot,visibility?.camera);
-    // Finer relief just arrived, or the ground was dug: what grows is set on it again.
-    const relief=planetDemRevision()*4096+cutRevision();
+    // Finer relief just arrived, the ground was dug, or a place was built: what grows is set on it again.
+    const yards=fieldKit().snapshot().sites,relief=planetDemRevision()+':'+cutRevision()+yards.map(y=>','+y.lat+y.lon+!!y.base).join('');this.woods.yards=yards;
     if(this.relief!==relief){this.relief=relief;this.grass.uproot();this.woods.uproot();}
     const hull=frame.ship?chart.project(...this.place(chart,frame.ship.lat,frame.ship.lon)):!frame.onFoot&&agl<42?eye:null;
     this.woods.update(chart,eye.x,eye.z,agl,time,frame.dt,frame.thermal,hull,visibility?.camera);

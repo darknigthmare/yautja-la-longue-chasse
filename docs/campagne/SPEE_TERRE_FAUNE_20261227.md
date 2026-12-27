@@ -12,6 +12,8 @@ Story : SPEE-TERRE-V30. Demandes du 26/12 (modèles) et du 27/12 (huit technolog
 - **Herbe** : brins en vraie géométrie, par biome, courbés par le vent et par les pas (`EarthGrass.ts`).
 - **Forêts** : chênes, résineux, grands arbres de jungle, acacias, palmiers (`treeShapes.ts`, `EarthWoods.ts`).
   Le biome, la latitude, l'altitude et l'éclaircie choisissent l'essence.
+  Chaque arbre a sa place fixe sur le globe (`earthForest.ts`) : on le retrouve d'où que l'on vienne.
+  Les troncs dévient le marcheur sans le bloquer ; le retour automatique les contourne.
 - **Embruns et poussière** : souffle de la coque sur l'eau et le sol, course, troupeaux (`Spray.ts`). Aussi sur les mondes lointains.
 
 ## Les huit technologies demandées
@@ -39,7 +41,7 @@ jungle 13 312 / 2 706 / 450. Au plus 60, 320 et 4 200 arbres par niveau. Aucune 
 ## Interprétation et limites
 
 - Paysages réels : aucune référence de franchise à reproduire. Formes, densités et couleurs sont interprétées.
-- Les troncs n'arrêtent pas encore le chasseur. Aucun arbre dans les villes.
+- Aucun arbre dans les villes ni sur les bases bâties. Le vaisseau traverse les cimes ; elles s'ouvrent à 15 m autour de lui.
 - L'horizon reste nu au-delà de la portée de la forêt.
 
 ## Preuves

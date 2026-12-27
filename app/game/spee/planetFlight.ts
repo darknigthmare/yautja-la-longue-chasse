@@ -9,6 +9,7 @@ import { ATMOSPHERE, bankAngle, MAX_BANK, MAX_PITCH, SKIFF_LIMIT, WINCH_HOVER } 
 import {withCuts,validCuts,type EarthCut} from './earthCuts.ts';
 import { cityRoof } from './planetObstacles.ts';
 import {fieldKit} from './fieldKit.ts';
+import {trunkAt} from './earthForest.ts';
 import {baseBlocks,baseRoof,bays,walkSurface} from './fieldHabitat.ts';
 import { hasPlanetDEM, withoutPlanetDEM } from './planetDEM.ts';
 import { entryHeat, MAX_GRADE, operationInfo, ORBIT, SCAN_COST, SCAN_RADIUS, surveyPost,
@@ -445,10 +446,18 @@ function walk(s:PlanetFlight,c:FlightControls,dt:number,flood?:Flood) {
   s.braking=false;
   // Even the fastest walk checks each 40 cm against water, cliffs and the hull.
   let left=Math.min(speed*elapsed,returning?.metres??Infinity);
+  const yards=fieldKit().snapshot().sites,goal=outbound?.post??s.route[s.route.length-1]??ship;
   let course=yaw;
   while(left>0) {
     const d=Math.min(left,.4);
-    const p=advanceGeo(s,course,d),ground=surfacePoint(p.lat,p.lon);
+    let p=advanceGeo(s,course,d);
+    // A trunk turns the walker aside; it never holds them, and never hides the place they return to.
+    const trunk=trunkAt(p,ship,yards);
+    if(trunk&&!(returning&&inverseGeo(trunk.tree,goal).metres<trunk.keep+.4)){
+      const from=inverseGeo(trunk.tree,s).heading,side=Math.sin(inverseGeo(trunk.tree,p).heading-from)<0?-1:1;
+      p={...advanceGeo(trunk.tree,from+side*d/trunk.keep,trunk.keep+.01),heading:p.heading};
+    }
+    const ground=surfacePoint(p.lat,p.lon);
     const obstacle=ground.wet?'water':floodBlock(flood,s,p)?'flood':building(p)||structure(p)?'building':insideShip(ship,p)?'hull':
       Math.abs(ground.height-s.altitude)>d*MAX_GRADE+1e-6?'slope':null;
     if(obstacle) {

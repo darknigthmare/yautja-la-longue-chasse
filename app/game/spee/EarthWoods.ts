@@ -1,34 +1,22 @@
 import * as T from 'three';
-import {citySurveys} from './planetObstacles.ts';
+import {cellOf,cellSide as side,cleared,heartOf,treesIn,type Yard} from './earthForest.ts';
+import {geoToECEF} from './geo.ts';
+import type {LatLon} from './planetGeodesy.ts';
 import type {Chart} from './planetGrid.ts';
-import {treeGeometry,treeKinds,type TreeKind} from './treeShapes.ts';
+import {treeGeometry,treeKinds} from './treeShapes.ts';
 
-type Tree={x:number;y:number;z:number;kind:number;twist:number;size:number;tint:T.Color};
-type Chunk={x:number;y:number;z:number;trees:Tree[]};
-const side=32,twins=2,most=[60,320,4200] as const;
+type Rooted={x:number;y:number;z:number;kind:number;twist:number;size:number;tint:T.Color};
+type Chunk={x:number;y:number;z:number;trees:Rooted[]};
+const twins=2,most=[60,320,4200] as const;
 /** Metres of forest around the eye, by setting, and where each level of detail ends. */
 export const woods={eco:110,auto:260,high:340,near:24,middle:66,perFrame:3} as const;
-
-const hash=(a:number,b:number,c:number)=>{let h=Math.imul(a,0x6c078965)^Math.imul(b,0x5f356495)^Math.imul(c,0x27d4eb2d);h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h=Math.imul(h,0x297a2d39);h^=h>>>15;return (h>>>0)/4294967296;};
-function patch(x:number,z:number){
-  const i=Math.floor(x),j=Math.floor(z),u=T.MathUtils.smoothstep(x-i,0,1),v=T.MathUtils.smoothstep(z-j,0,1),l=T.MathUtils.lerp;
-  return l(l(hash(i,j,9),hash(i+1,j,9),u),l(hash(i,j+1,9),hash(i+1,j+1,9),u),v);
-}
-/** Which tree stands on this land, and what share of the ground it takes. `grove`: from 0 to 1, open to dense. */
-export function standOf(biome:string,lat:number,height:number,shore:number,grove:number):[TreeKind,number]|null{
-  const abs=Math.abs(lat),s=T.MathUtils.smoothstep;
-  if(biome==='forest'){const full=.18+.72*s(grove,.24,.5);return abs<17?['jungle',full]:abs>50||height>1100&&abs>28?['pine',full]:['oak',full*.9];}
-  if(biome==='wetland')return ['palm',.34*s(grove,.4,.7)];
-  if(biome==='grass')return abs<27?['acacia',.012+.07*s(grove,.55,.8)]:[abs>52?'pine':'oak',.004+.5*s(grove,.72,.86)];
-  if(biome==='mountain')return height<2500?['pine',.5*s(grove,.42,.7)]:null;
-  if(biome==='desert')return shore<90&&abs<36?['palm',.3*s(grove,.5,.75)]:null;
-  return null;
-}
 
 /** Woods of the Earth: each tree has its fixed place in the ground, and its detail follows the distance. */
 export class EarthWoods{
   readonly root=new T.Group();
   reach=0;
+  /** Places built by the player: no tree there. Changing them asks for `uproot`. */
+  yards:readonly Yard[]=[];
   private readonly chunks=new Map<string,Chunk|null>();
   private chart?:Chart;
   private readonly own={time:{value:0},reach:{value:1},clear:{value:new T.Vector4(0,0,0,0)}};
@@ -89,24 +77,17 @@ export class EarthWoods{
     return mesh;
   }
 
-  private plant(chart:Chart,i:number,j:number):Chunk|null{
-    const middle=chart.project((i+.5)*side,(j+.5)*side),trees:Tree[]=[];
-    if(citySurveys(middle.lat,middle.lon,side).length)return null;
-    const step=6.4,n=side/step;
-    for(let a=0;a<n;a++)for(let b=0;b<n;b++){
-      const u=i*n+a,v=j*n+b,x=(u+.12+.76*hash(u,v,1))*step,z=(v+.12+.76*hash(u,v,2))*step,p=chart.project(x,z);
-      if(p.wet||p.shore<4||p.harbour&&p.harbour>.3)continue;
-      const stand=standOf(p.biome,p.lat,p.height,p.shore,patch(x/58+7,z/58)*.72+patch(x/17,z/17+3)*.28);
-      if(!stand||hash(u,v,3)>stand[1])continue;
-      const old=hash(u,v,4),tone=.8+.34*hash(u,v,5);
-      trees.push({x:p.x,y:p.y-.05,z:p.z,kind:treeKinds.indexOf(stand[0]==='oak'&&patch(x/41,z/41+19)>.66?'pine':stand[0]==='jungle'&&old<.12?'palm':stand[0]),twist:hash(u,v,6),size:old<.17?.26+old:.6+.55*Math.sqrt(old),tint:new T.Color(tone*(.94+.2*hash(u,v,7)),tone,tone*.95)});
-    }
-    return trees.length?{x:middle.x,y:middle.y,z:middle.z,trees}:null;
+  private plant(chart:Chart,row:number,col:number):Chunk|null{
+    const put=(p:LatLon,altitude:number)=>new T.Vector3().copy(geoToECEF({lat:p.lat,lon:p.lon,altitude}) as T.Vector3).applyMatrix4(chart.inverse);
+    const trees=treesIn(row,col).filter(t=>!cleared(t,this.yards)).map((t):Rooted=>{const p=put(t,t.height-.05);return {x:p.x,y:p.y,z:p.z,kind:treeKinds.indexOf(t.kind),twist:t.twist,size:t.size,tint:new T.Color(...t.tone)};});
+    if(!trees.length)return null;
+    const middle=put(heartOf(row,col),0);return {x:middle.x,y:trees[0].y,z:middle.z,trees};
   }
 
   /** Heights under the trees changed: they are set again little by little, at the same places. */
   uproot(){for(const key of this.chunks.keys())this.stale.add(key);}
   private readonly stale=new Set<string>();
+  private readonly seen=new Set<string>();
 
   /** `east`, `south`: the eye in the chart. `hull`: where the ship stands or hovers, there. */
   update(chart:Chart,east:number,south:number,agl:number,time:number,dt:number,thermal:boolean,hull:{x:number;z:number}|null,camera?:T.Camera){
@@ -117,8 +98,9 @@ export class EarthWoods{
     if(hull)this.own.clear.value.set(hull.x,hull.z,15,0);
     this.open+=(Number(!!hull)-this.open)*(1-Math.exp(-dt*3));this.own.clear.value.w=this.open;
     this.material.emissive.setHex(thermal?0x052a46:0);this.material.color.setHex(thermal?0x33404a:0xffffff);
-    const i0=Math.floor(east/side),j0=Math.floor(south/side),n=Math.ceil(this.reach/side);
-    if(this.chunks.size>1400)for(const key of this.chunks.keys()){const [i,j]=key.split(':').map(Number);if(Math.hypot(i-i0,j-j0)>n+3){this.chunks.delete(key);this.stale.delete(key);}}
+    const home=chart.foot(east,south),row0=cellOf(home.lat,home.lon).row,n=Math.ceil(this.reach/side);
+    if(this.chunks.size>1400)for(const key of this.chunks.keys())if(!this.seen.has(key)){this.chunks.delete(key);this.stale.delete(key);}
+    this.seen.clear();
     for(const m of this.pools.values())m.count=0;
     const eye=new T.Vector3(east,0,south),frustum=new T.Frustum(),ball=new T.Sphere(new T.Vector3(),42);
     this.root.updateWorldMatrix(true,false);
@@ -127,10 +109,10 @@ export class EarthWoods{
       eye.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(this.root.matrixWorld.clone().invert());
     }
     const missing:[number,number,number][]=[],m=new T.Matrix4(),q=new T.Quaternion(),s=new T.Vector3(),p=new T.Vector3(),up=new T.Vector3(0,1,0);
-    for(let i=i0-n;i<=i0+n;i++)for(let j=j0-n;j<=j0+n;j++){
-      const away=Math.hypot((i+.5)*side-east,(j+.5)*side-south);
+    for(let dj=-n;dj<=n;dj++)for(let di=-n;di<=n;di++){
+      const line=cellOf(home.lat,home.lon,row0+dj),away=Math.hypot(di+.5-line.u,.5-line.v)*side;
       if(away>this.reach+side)continue;
-      const key=i+':'+j,chunk=this.chunks.get(key);if(this.stale.has(key))missing.push([away+1e3,i,j]);
+      const i=line.row,j=((line.col+di)%line.across+line.across)%line.across,key=i+':'+j,chunk=this.chunks.get(key);this.seen.add(key);if(this.stale.has(key))missing.push([away+1e3,i,j]);
       if(chunk===undefined){missing.push([away,i,j]);continue;}
       // Near the hunter, trees behind the eye still throw their shadow into the picture.
       if(!chunk||away>80&&camera&&!frustum.intersectsSphere(ball.set(ball.center.set(chunk.x,chunk.y+8,chunk.z),42)))continue;
