@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10095,
-  "bytes": 3690919996,
+  "files": 10097,
+  "bytes": 3690966416,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11210,13 +11210,13 @@
     },
     {
       "path": "app/game/spee/ArenaHud.tsx",
-      "bytes": 9494,
-      "sha256": "22a7a6b184946883782957df4defb89f19fff47c7adf2e190d16c1c061c743bb"
+      "bytes": 9625,
+      "sha256": "ecea0ba85d1e359724d5300abb0b12665f3535ef7a69f4fda61e8ff87acf7afc"
     },
     {
       "path": "app/game/spee/ArenaView.ts",
-      "bytes": 12318,
-      "sha256": "c5973f3d5e025bd3ca8aaef1a920048c68f9a51407c660172c4b7a3746a546ba"
+      "bytes": 12494,
+      "sha256": "0f378e01d57819f2e5cebbdbf38d994e0a56d03d28b150459fa3a708532730ee"
     },
     {
       "path": "app/game/spee/AudioScene.ts",
@@ -11262,6 +11262,11 @@
       "path": "app/game/spee/BridgeChart.ts",
       "bytes": 7693,
       "sha256": "94eb9e3174624416fc7fb9c6b2eecb0434f5803523e974e51264b5184ded6290"
+    },
+    {
+      "path": "app/game/spee/CaptiveHallView.ts",
+      "bytes": 7500,
+      "sha256": "0bbedac51048af5f18f8ac92bbc24cc12cd5023e6d0ca7e3e5b72febdc04f8fe"
     },
     {
       "path": "app/game/spee/Carrier.ts",
@@ -11480,8 +11485,8 @@
     },
     {
       "path": "app/game/spee/ExoGrass.ts",
-      "bytes": 9788,
-      "sha256": "4341e7e71232250926f569946040a9996e5da7e55725522ddc2bf480d1faefb8"
+      "bytes": 10030,
+      "sha256": "6140faae8bfc7989ade43fabc7bc00a52704cbb8bf01eaa679dd719b55b0cc4e"
     },
     {
       "path": "app/game/spee/ExoGround.ts",
@@ -11720,8 +11725,8 @@
     },
     {
       "path": "app/game/spee/ExoView.ts",
-      "bytes": 40254,
-      "sha256": "f70f8461596a419beb00674b036bb7927e4dfd26a633a96bc37633a0013db887"
+      "bytes": 40965,
+      "sha256": "accf921a402a3f606066ead5ed90cd5768840e015a7941c64ce2c2f883b03064"
     },
     {
       "path": "app/game/spee/ExoWarView.ts",
@@ -12385,8 +12390,8 @@
     },
     {
       "path": "app/game/spee/arenaBodies.ts",
-      "bytes": 21725,
-      "sha256": "4a07ea068df5946e5df97e22a9b26a427d6e8bf0249ce5adc851b0da72794fc8"
+      "bytes": 21794,
+      "sha256": "ea6b331fdb55a8b0c9a86eca6e6fc626ca78936859f79ea2e4d46198d54f0057"
     },
     {
       "path": "app/game/spee/arenaGestures.ts",
@@ -12442,6 +12447,11 @@
       "path": "app/game/spee/cabinFrame.ts",
       "bytes": 4449,
       "sha256": "c22eae3234a104da6d29b6bcb8e1652827e1fff5e5977e886dd82eb07710ef4f"
+    },
+    {
+      "path": "app/game/spee/captiveBodies.ts",
+      "bytes": 31221,
+      "sha256": "e84ccf31a39cc2c19bf3204386592b4246f06216708974b84fc2fb1edbfbcbb8"
     },
     {
       "path": "app/game/spee/cityArchitecture.ts",
@@ -12535,8 +12545,8 @@
     },
     {
       "path": "app/game/spee/data/exoArena.json",
-      "bytes": 9027,
-      "sha256": "c7bbe3adfebb7ba2e32f6dbe07fd552932b5a1e8d5b7c068a53b43670dcbd937"
+      "bytes": 10816,
+      "sha256": "3669dd015f1bf78fb400024a5eec8127a808c0e346de0eb4c9cb2aadb8494b5f"
     },
     {
       "path": "app/game/spee/data/exoArsenal.json",
@@ -12700,8 +12710,8 @@
     },
     {
       "path": "app/game/spee/data/exoReserve.json",
-      "bytes": 42360,
-      "sha256": "c52c4d182953ba895c5d79293f5f37b9bcea11fb33a56f06929ed9eac2f21402"
+      "bytes": 45119,
+      "sha256": "ff232405e9f7d9e668d758d4f8cead808c6bb04e38879f2f5301cb7fa3565910"
     },
     {
       "path": "app/game/spee/data/exoRites.json",
@@ -12970,13 +12980,13 @@
     },
     {
       "path": "app/game/spee/exoArena.ts",
-      "bytes": 20641,
-      "sha256": "438d02b50ffc89b5fcbc7d73d37d14e6a9d6eb10f716db733ed483c14faafce8"
+      "bytes": 21398,
+      "sha256": "f86d96bb162cfb3e52aafb313c06d7ca3a50330ffec7fc8c7614cbc0f6ba03b4"
     },
     {
       "path": "app/game/spee/exoArenaSession.ts",
-      "bytes": 10712,
-      "sha256": "de9d3d7cebb14edf14cdbba1ab7bb536e0f4264db2a19968e860bcd6eabeda6f"
+      "bytes": 10770,
+      "sha256": "674da56496c2bcb075c2afec91ce0cf2496559c8aef19441c5b4bf595a905596"
     },
     {
       "path": "app/game/spee/exoArenaSounds.ts",
@@ -13065,13 +13075,13 @@
     },
     {
       "path": "app/game/spee/exoClimate.ts",
-      "bytes": 3107,
-      "sha256": "5242676af1a540b04281d893d3e9971e2d0558e0702701e31f672c3de7aeef70"
+      "bytes": 3138,
+      "sha256": "d2127c1b2943ce12a3b559443972505e1fd50247dc74c46d7298a3ff8a59b89f"
     },
     {
       "path": "app/game/spee/exoClimateSession.ts",
-      "bytes": 7158,
-      "sha256": "7b9aba452e7f4900d9edea48b881db5be4baca042a3e80b2a2b23f2147029b2e"
+      "bytes": 7426,
+      "sha256": "f8c8ce68d583810136876262ff5e1e4dc8e0c2e6c52b02d152965ab13773cc21"
     },
     {
       "path": "app/game/spee/exoDay.ts",
@@ -13225,8 +13235,8 @@
     },
     {
       "path": "app/game/spee/exoLiving.ts",
-      "bytes": 17853,
-      "sha256": "0c70e38c7c00ac4d7f420ecb7bb616ab236d607744ad92b49e50decb864b6244"
+      "bytes": 17872,
+      "sha256": "bad7e18f83254c86fdaca8455e636a47e3655aee786859843decf2974f2740d0"
     },
     {
       "path": "app/game/spee/exoMandateSession.ts",
@@ -13255,8 +13265,8 @@
     },
     {
       "path": "app/game/spee/exoMorph.ts",
-      "bytes": 17908,
-      "sha256": "70675a4fdb62b681756b269a3fb707e8c8cd74d3f26353a2e2cdff90036a0678"
+      "bytes": 18005,
+      "sha256": "07eb564d6c72bc61189de3a43e2436d272eb6ea48b1ff8feaccbf77cb0f0f3b8"
     },
     {
       "path": "app/game/spee/exoMountSession.ts",
@@ -13320,8 +13330,8 @@
     },
     {
       "path": "app/game/spee/exoReserve.ts",
-      "bytes": 21128,
-      "sha256": "061a902f75cc16871f8e47365314391ec023496501b1ef77e2eaa375a7897a88"
+      "bytes": 21719,
+      "sha256": "200c1de09f1ba2f7551f0c38900bf792d1f4d7ad9c8f0c66facf94493870975f"
     },
     {
       "path": "app/game/spee/exoReserveBodies.ts",
@@ -13650,8 +13660,8 @@
     },
     {
       "path": "app/game/spee/humanSkin.ts",
-      "bytes": 4335,
-      "sha256": "a9468eae648aff736462f681252eb401b021f67ef8fdd95703a2de50cdb7ac7e"
+      "bytes": 4336,
+      "sha256": "3b4d17f454cd3be2fe2ab3a597434ccaca4e866eb42b7f10464ea3779428dd02"
     },
     {
       "path": "app/game/spee/inputs.ts",
