@@ -8,6 +8,7 @@ import {
   Object3D, CircleGeometry, OrthographicCamera, PerspectiveCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
   BackSide, DoubleSide, RingGeometry, SphereGeometry, MeshPhongMaterial, type MeshStandardMaterial, DataTexture, RGBAFormat, Fog, Points, PointsMaterial, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
+import {filmIslesColorV1, installIslesFilmV1, islesFilm} from "./islesFilmV1";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
 import {BODY_ABOVE_CHEST_V1, BODY_BELOW_CHEST_V1, type IslesCameraTuningV1} from "./islesCameraV1";
@@ -1123,8 +1124,12 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
   renderer.setClearColor("#1d3a40");
+  installIslesFilmV1(renderer);
   const scene = new Scene();
-  const uniforms = createCutawayUniforms();
+  // Only the picture on screen takes the film curve, never the background read by a cloak.
+  scene.onBeforeRender = (_renderer, _scene, _camera, target) => { haze.copy(fog.color); if (!target) filmIslesColorV1(fog.color, renderer.toneMappingExposure); };
+  scene.onAfterRender = () => { fog.color.copy(haze); };
+  const uniforms = createCutawayUniforms(), haze = new Color();
   const view = new OrthographicCamera(-10, 10, 10, -10, 0.1, camera.distance + 340);
   const firstPersonView = new PerspectiveCamera(75, 1, .06, camera.distance + 340);
   let activeView: OrthographicCamera | PerspectiveCamera = view;
@@ -2538,6 +2543,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     sea.material.color.set("#2a6f86");
     // Day to night through the twilights: the sun gives way to a pale blue moon, the lights come on past `lightsOn`.
     const nightFactor = state.nightFactor ?? (state.night ? 1 : 0);
+    // The mask's own colours and the map stay as they were drawn; in the dark the curve would swallow what must be seen.
+    renderer.toneMappingExposure = firstPerson && vision === "normal" && !state.underground && !state.underwater ? islesFilm.strength * (1 - nightFactor) : 0;
     hemi.intensity = 1.1 + (NIGHT.hemiNightIntensity - 1.1) * nightFactor;
     sun.intensity = 1.8 + (NIGHT.moonIntensity - 1.8) * nightFactor;
     sun.color.set("#fff1d6").lerp(moonColor.set(NIGHT.moonColor), nightFactor);

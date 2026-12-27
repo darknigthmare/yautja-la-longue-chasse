@@ -453,7 +453,7 @@ export class PlanetView {
         r.render(this.scene,c);
         this.pass.end();
         // Dawn and mist thicken the air that the beams cross.
-        if(framed)film!.finish.end(r,{camera:c,tier:film!.tier,time:frame.time,lens:frame.thermal,dry:true,key:this.key,film:frame.thermal?0:.7*fade,
+        if(framed)film!.finish.end(r,{camera:c,tier:film!.tier,time:frame.time,lens:frame.thermal,dry:true,key:this.key,film:frame.thermal?0:.7*fade*Math.min(1,direct*2.5),
           beam:frame.agl>nearLight.top?0:.13*fade*(1-.6*air.shade),mist:.35+.65*(1-T.MathUtils.smoothstep(this.sun.y,.05,.45))+Math.min(1,air.immersion),floor:frame.altitude-frame.agl});
       }finally{film?.finish.drop(r);r.shadowMap.enabled=shadows;r.shadowMap.type=type;}
       return;

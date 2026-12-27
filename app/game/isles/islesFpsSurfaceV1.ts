@@ -361,11 +361,13 @@ function makeBackground(noise: Texture, skyColor: Color, horizon: Color, night: 
       varying vec3 vRay;
       void main() {
         gl_FragColor = vec4(islesVault(vRay), 1.);
+        #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` : SKY + `
       varying vec3 vRay;
       void main() {
         gl_FragColor = vec4(islesSky(normalize(vRay)), 1.);
+        #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   });
