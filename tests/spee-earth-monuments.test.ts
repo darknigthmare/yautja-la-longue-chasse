@@ -38,10 +38,10 @@ test('un monument remplace ses murs relevés et garde des volumes solides, jamai
 test('les volumes solides suivent l’orientation du monument',()=>{
   // The Sphinx looks east: its paws reach further that way than its back.
   const s=survey('sphinx');raiseMonuments(s);
-  const {lat,lon}=place('sphinx'),kx=111320*Math.cos(lat*Math.PI/180),mine=s.buildings.filter(b=>b.id.startsWith('monument/sphinx')),east=mine.flatMap(b=>b.ring.map(p=>(p[0]-lon)*kx)),north=mine.flatMap(b=>b.ring.map(p=>(p[1]-lat)*111320));
+  const {lat,lon}=place('sphinx'),kx=111320*Math.cos(lat*Math.PI/180),mine=s.buildings.filter(b=>String(b.id).startsWith('monument/sphinx')),east=mine.flatMap(b=>b.ring.map(p=>(p[0]-lon)*kx)),north=mine.flatMap(b=>b.ring.map(p=>(p[1]-lat)*111320));
   assert.ok(Math.abs(Math.max(...east)-37)<1&&Math.abs(Math.min(...east)+36)<1);assert.ok(Math.max(...north)<9&&Math.min(...north)>-9);
   // Those of the great pyramid narrow as they rise.
-  const k=survey('kheops');raiseMonuments(k);const width=k.buildings.filter(b=>b.id.startsWith('monument/kheops')).map(b=>Math.abs(b.ring[1][0]-b.ring[0][0]));
+  const k=survey('kheops');raiseMonuments(k);const width=k.buildings.filter(b=>String(b.id).startsWith('monument/kheops')).map(b=>Math.abs(b.ring[1][0]-b.ring[0][0]));
   assert.ok(width.every((w,i)=>!i||w<width[i-1]));
 });
 

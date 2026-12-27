@@ -52,7 +52,7 @@ test('le chasseur monte sur le quai, y marche et en redescend',t=>{
   streamedRegions.set('gare',s);t.after(()=>streamedRegions.delete('gare'));
   const point=(z:number)=>({lat:at(0,z)[1],lon:at(0,z)[0]}),ground=(z:number)=>surfaceHeight(point(z).lat,point(z).lon);
   const idle={forward:0,right:0,lift:0,pitch:0,yaw:0,sprint:false};
-  const f=newFlight({...home,altitude:surfaceHeight(home.lat,home.lon)},START_JD,surfaceHeight(home.lat,home.lon)+3);flightAction(f,'interact');
+  const f=newFlight(home,START_JD,surfaceHeight(home.lat,home.lon)+3);flightAction(f,'interact');
   for(let i=0;i<100&&!f.onFoot;i++)stepFlight(f,idle,.05);
   assert.ok(f.onFoot);
   let high=false;
@@ -67,7 +67,7 @@ test('le chasseur monte sur le quai, y marche et en redescend',t=>{
 test('une place se dessine sur le relief, un quai au-dessus, tournés vers le ciel',t=>{
   const s=yard({rails:[-30],squares:[[-20,20,-28,-10]]});s.squares!.push({kind:'square',ring:box(-40,40,10,60),holes:[box(-10,10,20,40)]});
   streamedRegions.set('gare',s);const city=new PlanetCity();t.after(()=>{city.dispose();streamedRegions.delete('gare');});
-  const f=newFlight({...home,altitude:surfaceHeight(home.lat,home.lon)},START_JD,surfaceHeight(home.lat,home.lon)+3);
+  const f=newFlight(home,START_JD,surfaceHeight(home.lat,home.lon)+3);
   for(let i=0;i<900;i++){city.update(flightFrame(f,1/60));if(!city.stats.queued)break;}
   let paved=0,up=0,hole=0,above=0;
   city.root.traverse(o=>{
