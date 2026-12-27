@@ -32,3 +32,13 @@ Preuves : `production/qa/evidence/spee-corps-20261227/`.
 - Aucun modèle connu dans les films pour ces machines : formes tirées d'engins réels courants, sans marque.
 - Coût : une foreuse passe de 6 500 à 38 000 triangles de près, une conduite de 4 600 à 41 000. Pas de mesure sur une vraie carte graphique.
 - La foreuse est désormais debout ; l'ancienne se voulait renversée.
+
+## Suite : pierres, idoles et ossements (SPEE-CORPS-V2)
+
+- **Pierres détachées** : `Morph.rock` coupe une boule par treize plans. Elles ont de vraies faces ; la même graine redonne la même pierre.
+- **Pierre ancienne** : taches et mousse sans direction, à la place des rayures en spirale qui cachaient le visage des idoles.
+- **Idole tombée** : la vraie tête sculptée, brisée au cou, couronne dans le sol.
+- **Ossements** : cage thoracique sur sa colonne et crâne de bête avec orbites, dents, mâchoire et cornes. Animal inventé.
+- **Obsidienne et glace** : pointes droites de cristal ; la neige de la banquise forme des plaques et non des pastilles.
+
+Preuve : `pierres.webp`. Suite SPEE complète sans échec. Les volumes de collision n'ont pas changé.

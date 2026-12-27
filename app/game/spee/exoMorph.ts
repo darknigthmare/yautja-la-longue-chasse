@@ -145,8 +145,16 @@ export class Morph {
     }
     return this;
   }
-  /** Hewn or welded block: six flat faces, so that its edges stay sharp. `turn` is in radians: x, y, z. */
-  /** A block. Near, its edges are worn round: they catch the light, and the same 24 points still carry it. */
+  /** A broken stone: a ball cut by planes, so that it has true faces and worn edges. The same `seed` gives the same stone. */
+  rock(centre: V, size: V, o: {paint: Paint; coat?: number; seed?: number; glow?: number; fine?: number}) {
+    const cuts = Array.from({length: 13}, (_, i) => { const q = (n: number) => { const x = Math.sin(((o.seed ?? 0) + 1) * 12.9898 + i * 78.233 + n * 37.719) * 43758.5453; return x - Math.floor(x); }, y = 1 - 2 * (i + .5) / 13 + .22 * (q(1) - .5), a = i * 2.39996 + 1.3 * q(2), k = Math.sqrt(Math.max(0, 1 - y * y)); return {x: k * Math.sin(a), y, z: k * Math.cos(a), at: .72 + .26 * q(3)}; });
+    return this.ball(centre, size, {sides: Math.round(18 * (o.fine ?? 1)), steps: Math.round(12 * (o.fine ?? 1)), paint: o.paint, coat: o.coat ?? 9, glow: o.glow, shape: v => { let k = 1.12; for (const c of cuts) { const d = v.x * c.x + v.y * c.y + v.z * c.z; if (d > .01) k = Math.min(k, c.at / d); } return k; }});
+  }
+  /** Where the next piece will start: hand it back to `lay` to move everything sculpted since. */
+  get mark() { return this.p.length; }
+  lay(from: number, matrix: T.Matrix4) { const v = new T.Vector3(); for (let i = from; i < this.p.length; i += 3) { v.set(this.p[i], this.p[i + 1], this.p[i + 2]).applyMatrix4(matrix); this.p[i] = v.x; this.p[i + 1] = v.y; this.p[i + 2] = v.z; } return this; }
+
+  /** Hewn or welded block; `turn` is in radians: x, y, z. Near, its edges are worn round: they catch the light, and the same 24 points still carry it. */
   box(centre: V, half: V, o: {paint: Paint; coat?: number; turn?: V; glow?: number; ao?: number; taper?: number; worn?: number}) {
     if (this.far && Math.max(...half) < .12) return this;
     const thin = Math.min(...half), worn = this.far ? 0 : Math.min(thin * .34, o.worn ?? .05 + .012 * Math.max(...half)), start = this.p.length / 3;
