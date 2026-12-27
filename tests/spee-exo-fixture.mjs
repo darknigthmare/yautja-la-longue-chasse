@@ -77,6 +77,8 @@ const {outputFiles} = await build({
     export * from './exoMandateSession';
     export * as war from './exoWar';
     export * as battle from './exoWarBattle';
+    export {ExoWarSession} from './exoWarSession';
+    export {warLog} from './reserveDrop';
     export * from './exoRuins';
     export * from './exoRuinSession';
     export * from './biosphere';

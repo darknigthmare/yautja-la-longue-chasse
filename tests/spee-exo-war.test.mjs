@@ -113,3 +113,39 @@ test('les alliés ne prennent pas le dernier souffle du chef adverse', () => {
   for (let t = 0; t < 90 && !b.over; t += dt) W.stepBattle(b, dt, input(b, me, {dodging: true}));
   const f = b.foes.find(q => q.role === 'boss'); assert.ok(f && f.hp > 0 && f.fell === undefined);
 });
+
+/** A shelf in memory, and a session that has declared war on the people of the cisterns. */
+function campaign(raw = null) {
+  const shelf = {raw, writes: 0}, s = new api.ExoWarSession({getItem: () => shelf.raw, setItem: (_, v) => { shelf.raw = v; shelf.writes++; }});
+  return {s, shelf, declared: s.declare('peuple-des-citernes', 28, 1000)};
+}
+const still = {events: [], dodging: false, veiled: false, holding: false, health: 100, takes: 0};
+const orderOf = (s, kind) => { const c = war.campaignOf(s.register, 'peuple-des-citernes'), p = c.regions.filter(q => !q.capital).flatMap(q => q.points).find(q => war.battleKind(q) === kind && !war.warIssue(c, q.id)); return p && {clan: 'peuple-des-citernes', point: p.id}; };
+
+test('la bataille s’ouvre à pied sur le vrai sol du monde de la guerre, pour chaque sorte de point', () => {
+  const {s} = campaign(); let seen = 0;
+  for (const kind of [...KINDS, 'hunt']) {
+    const order = orderOf(s, kind); if (!order) continue; seen++;
+    const ready = s.prepare(order, () => 0); assert.ok(ready, kind); assert.deepEqual(s.prepare(order, () => 0).place, ready.place, 'toujours le même lieu');
+    const log = api.warLog(ready.world, ready.place, {lat: 10, lon: 20}, 2451000.5); assert.ok(log, kind); s.begin(order, ready);
+    assert.equal(log.exo.body, ready.world.body); assert.ok(log.exo.onFoot); assert.ok(!W.battleSolid(ready.battle, log.exo), 'dépôt libre');
+    for (let i = 0; i < 30; i++) s.step(log, 1 / 60, still);
+    const r = s.readout(log); assert.equal(r.kind, kind); assert.equal(r.over, null); assert.ok(r.label.length > 3); assert.ok(kind === 'hunt' || r.goal && r.goal.distance < 330, kind);
+  }
+  assert.ok(seen >= 5, 'sortes ouvertes : ' + seen);
+});
+
+test('le résultat d’une bataille ne s’applique qu’une fois ; partir est un repli', () => {
+  const {s, shelf} = campaign(), order = orderOf(s, 'assault'), ready = s.prepare(order, () => 0), log = api.warLog(ready.world, ready.place, {lat: 10, lon: 20}, 2451000.5);
+  s.begin(order, ready); s.step(log, 1 / 60, still); assert.ok(s.retreat(log)); assert.equal(s.retreat(log), false); assert.equal(s.battle.over, 'retreat');
+  assert.ok(s.settle(order, s.battle.over, 2000, s.battle)); const point = () => war.pointOf(war.campaignOf(s.register, order.clan), order.point).point; assert.notEqual(point().status, 'done');
+  assert.ok(s.settle(order, 'victory', 3000, null)); assert.equal(point().status, 'done'); const {raw, writes} = shelf;
+  assert.equal(s.settle(order, 'victory', 4000, null), null); assert.equal(s.prepare(order, () => 0), null); assert.deepEqual([shelf.raw, shelf.writes], [raw, writes]);
+  assert.deepEqual(new api.ExoWarSession({getItem: () => raw, setItem() {}}).register, s.register);
+});
+
+test('un registre de conquête illisible est gardé tel quel', () => {
+  const {s, shelf, declared} = campaign('{"version":9}'); assert.equal(declared, false); assert.match(s.warning, /conservé/); s.persist(); assert.deepEqual([shelf.raw, shelf.writes], ['{"version":9}', 0]);
+  // Written over by a later version while this one plays: nothing of it is lost.
+  const b = campaign(); b.shelf.raw = '{"version":9}'; b.s.persist(); assert.equal(b.shelf.raw, '{"version":9}');
+});
