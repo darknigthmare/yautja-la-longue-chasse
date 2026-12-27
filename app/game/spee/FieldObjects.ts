@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {contactDisc} from './contactShade.ts';
 import {geoToECEF,localFrame} from './geo.ts';
 import {inverseGeo,type LatLon} from './planetGeodesy.ts';
 import {planetDemRevision} from './planetDEM.ts';
@@ -32,7 +33,7 @@ export class FieldObjects {
   private gem=new T.MeshPhongMaterial({vertexColors:true,shininess:86,specular:0x8d8a84});
   private alloy=new T.MeshPhongMaterial({shininess:54,specular:0x625e56});
   private light=new T.MeshBasicMaterial({toneMapped:false});
-  private contact=new T.MeshBasicMaterial({color:0x141412,transparent:true,opacity:.37,
+  private contact=new T.MeshBasicMaterial({color:0x141412,vertexColors:true,transparent:true,opacity:.6,
     depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-1});
   private rocks=batch('Affleurements',bedrock(),this.stone,320);
   private veins={iron:batch('Filons · iron',ores.iron(),this.gem,320),quartz:batch('Filons · quartz',ores.quartz(),this.gem,320),
@@ -44,7 +45,7 @@ export class FieldObjects {
   private strips=batch('Conduites',new T.BoxGeometry(1,1,1),this.light,limits.sites*176);
   private lamps=batch('Signaux',new T.OctahedronGeometry(1),this.light,196);
   private rings=batch('Repères',new T.TorusGeometry(1,.044,5,24).rotateX(-Math.PI/2),this.light,128);
-  private shadows=batch('Contacts',new T.CircleGeometry(1,12).rotateX(-Math.PI/2),this.contact,96);
+  private shadows=batch('Contacts',contactDisc(),this.contact,96);
   private batches=[this.rocks,...Object.values(this.veins),this.rods,this.panels,this.lamps,this.rings,this.shadows,this.strips];
   private anchor?:LatLon;
   private chart?:Chart;

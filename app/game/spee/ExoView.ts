@@ -5,6 +5,7 @@ import {ExoMissionView,kneel} from './ExoMissionView';
 import type {TitanView} from './ExoTitanView';
 import {climbPose,layAgainst} from './ExoClimb';
 import * as T from 'three';
+import {contactDisc} from './contactShade.ts';
 import {PilotSeat} from './PilotSeat';
 import {PlanetConsole} from './PlanetOptics';
 import {Spray} from './Spray';
@@ -134,8 +135,8 @@ export class ExoView{
   private readonly jolt=new T.Vector3();
   private readonly fog=new T.FogExp2(0x87ceeb,.001);
   private readonly aim=loop(48,0x72ffeb,.88);
-  private readonly shadow=new T.Mesh(new T.CircleGeometry(1,32).rotateX(-Math.PI/2),
-    new T.MeshBasicMaterial({color:0x08121c,transparent:true,opacity:.48,depthWrite:false}));
+  private readonly shadow=new T.Mesh(contactDisc(),
+    new T.MeshBasicMaterial({color:0x08121c,vertexColors:true,transparent:true,opacity:.48,depthWrite:false}));
   private readonly sky:StarView;
   private readonly fire=new EntryFire();
   private readonly way=new T.Vector3();
@@ -454,7 +455,7 @@ export class ExoView{
       this.shadow.position.copy(pos);this.shadow.position.y+=.074;
       this.shadow.scale.set(foot?.57:5.7,1,foot?.43:7);
       this.shadow.rotation.y=-yaw;
-      this.shadow.material.opacity=.38*(1-h/48);
+      this.shadow.material.opacity=.6*(1-h/48);
       this.aim.visible=foot&&!at&&!jump&&!work&&!session?.rites?.carried&&!session?.sight&&!(session&&Object.keys(session.hunt.actors).length);
       if(this.aim.visible&&chart)this.target(e,b,chart);
       this.ruins.root.visible=!!chart&&!e.underground;

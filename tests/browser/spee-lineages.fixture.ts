@@ -1,6 +1,6 @@
 /** Contact sheets of the living catalogue: each lineage on neutral ground, one sun, real shaders. */
 import * as T from 'three';
-import {lineages, lineage, individual, type Lineage} from '../../app/game/spee/exoLineages';
+import {campaignBeasts, lineages, lineage, individual, type Lineage} from '../../app/game/spee/exoLineages';
 import {lineageBody} from '../../app/game/spee/exoBodies';
 import {peopleHome} from '../../app/game/spee/exoPeoples';
 import {landmarkBody} from '../../app/game/spee/ExoLandmarkView';
@@ -78,7 +78,7 @@ function draw(l: Lineage, [x, y, w, h]: number[], {gait = [1.1, .5, .05, .1], mo
   return {id: l.id, name: l.name, note: l.note, triangles, took: Math.round(took * 10) / 10};
 }
 Object.assign(window, {
-  ids: (k: keyof ReturnType<typeof lineages> | 'landmark' | 'city' | 'work') => k === 'work' ? works : k === 'landmark' ? marks : k === 'city' ? town : lineages()[k].map(l => l.id), individual,
+  ids: (k: keyof ReturnType<typeof lineages> | 'landmark' | 'city' | 'work' | 'campagne') => k === 'campagne' ? campaignBeasts.map(l => l.id) : k === 'work' ? works : k === 'landmark' ? marks : k === 'city' ? town : lineages()[k].map(l => l.id), individual,
   /** A row per beast, a column per instant of its attack. */
   film(ids: string[], cell: number, pose: Pose) {
     const T0: Act[] = [{mode: 'circle', age: 0}, {mode: 'tell', age: 26, cue: ['tell'], since: .3}, {mode: 'charge', age: 6, stride: .6, cue: ['charge', 'step'], since: .22, fast: true}, {mode: 'recover', age: 3, outcome: 'hit', cue: ['blow'], since: .07},

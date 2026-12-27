@@ -1,5 +1,6 @@
 import tuning from './data/exoHuntTuning.json';
 import {MATURITY, type Resident} from './biosphere';
+import {ecologyOf} from './exoLineages';
 import {spatialHash} from './exoTerrain';
 import {seedOf, starSystem} from './starCatalog';
 
@@ -71,7 +72,10 @@ export function exoProtection(w: ExoWorld, a: Pick<Resident, 'seed' | 'age' | 'e
   return !a.hunter || !(a.energy > data.exhausted) ? 'helpless' : 'worthy';
 }
 
-function speciesName(w: ExoWorld, niche: Niche) {
+/** A beast of the campaign keeps the name the hunter already knows; the others are named by their world. */
+function speciesName(w: ExoWorld, niche: Niche, biome: string) {
+  const known = ecologyOf(w, biome).beasts[niche];
+  if (known.kin) return known.name;
   return pick(data.starts, sample(w, niche + '/start')) + pick(data.links, sample(w, niche + '/link'))
     + pick(data.species[niche].ends, sample(w, niche + '/end'));
 }
@@ -88,8 +92,8 @@ export function exoSpecies(w: ExoWorld, niche: Niche): ExoSpecies | undefined {
   const weakSide = pick(sides, roll('weak'));
   const food = niche === 'alpha' ? 'stalker' : 'grazer';
   return {
-    system: w.system, body: w.body, niche, biome: body.biome, name: speciesName(w, niche),
-    diet: 'flightMps' in profile ? 'Herbivore · ' + biome.food : 'Carnivore · ' + speciesName(w, food),
+    system: w.system, body: w.body, niche, biome: body.biome, name: speciesName(w, niche, body.biome),
+    diet: 'flightMps' in profile ? 'Herbivore · ' + biome.food : 'Carnivore · ' + speciesName(w, food, body.biome),
     lengthCm: Math.round(min + (max - min) * roll('length')),
     temperament: profile.temper, attack: profile.attack, weakSide, weakSpot: data.weakSpots[weakSide],
     thermalDeltaK: biome.contrastK + profile.heatK + Math.round((2 * roll('heat') - 1) * data.thermalSpreadK),

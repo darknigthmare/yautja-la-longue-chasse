@@ -4,6 +4,7 @@ import {RopeRig} from './ExoRopeView';
 import {lineageBody} from './exoBodies';
 import {landmarkShape} from './ExoLandmarkView';
 import * as T from 'three';
+import {contactDisc} from './contactShade.ts';
 import {drawHerd} from './ExoEventView';
 import type {EventScene} from './exoEventSession';
 import {Visibility} from './Visibility';
@@ -60,7 +61,7 @@ export class ExoHabitat{
   readonly root=new T.Group();
   private readonly stone=pool(new T.IcosahedronGeometry(1,0),2600);
   private readonly glow=pool(new T.OctahedronGeometry(1),1400,true);
-  private readonly shadow=pool(new T.CircleGeometry(1,10).rotateX(-Math.PI/2),1500,true);
+  private readonly shadow=pool(contactDisc(),1500,true,new T.MeshBasicMaterial({vertexColors:true}));
   /** Drawn on the ground: pulled towards the eye so that a slope never cuts a print. */
   private readonly marks=pool(new T.CircleGeometry(1,12).rotateX(-Math.PI/2),2000,true,
     new T.MeshBasicMaterial({polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-60}));
@@ -108,7 +109,7 @@ export class ExoHabitat{
     this.pools=[this.stone,this.glow,this.shadow,this.marks,this.boulder,this.frond];
     this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.hounds.root,this.fx.root,this.ropes.root);
     const m=this.shadow.material;
-    m.transparent=true;m.opacity=.28;m.depthWrite=false;
+    m.transparent=true;m.opacity=.55;m.depthWrite=false;
   }
   private plant(seed:number,p:T.Vector3,size:number,pos:Vec3,chart:ExoChart,kind?:Growth){
     const i=this.plants.length;

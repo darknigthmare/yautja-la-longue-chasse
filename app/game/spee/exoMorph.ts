@@ -145,6 +145,19 @@ export class Morph {
     }
     return this;
   }
+  /** A thin skin stretched over a grid, `at(u, v)` in 0..1: a membrane, a wing. Both of its faces are drawn. */
+  sheet(at: (u: number, v: number) => V, across: number, down: number, o: {paint: (u: number, v: number) => T.Color; coat?: number; rig?: Rig; ao?: number}) {
+    const nu = this.n(across, 4), nv = this.n(down, 2);
+    for (const face of [0, 1]) {
+      const first = this.p.length / 3;
+      for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+        const u = i / nu, v = j / nv;
+        this.put(vec(at(u, v)), o.paint(u, v), o.ao ?? .85, o.coat ?? COAT.crest, 0, o.rig, u);
+        if (i && j) { const d = first + i * (nv + 1) + j, c = d - 1, b = d - nv - 1, a = b - 1; this.index.push(...(face ? [a, b, c, b, d, c] : [a, c, b, b, c, d])); }
+      }
+    }
+    return this;
+  }
   /** A broken stone: a ball cut by planes, so that it has true faces and worn edges. The same `seed` gives the same stone. */
   rock(centre: V, size: V, o: {paint: Paint; coat?: number; seed?: number; glow?: number; fine?: number}) {
     const cuts = Array.from({length: 13}, (_, i) => { const q = (n: number) => { const x = Math.sin(((o.seed ?? 0) + 1) * 12.9898 + i * 78.233 + n * 37.719) * 43758.5453; return x - Math.floor(x); }, y = 1 - 2 * (i + .5) / 13 + .22 * (q(1) - .5), a = i * 2.39996 + 1.3 * q(2), k = Math.sqrt(Math.max(0, 1 - y * y)); return {x: k * Math.sin(a), y, z: k * Math.cos(a), at: .72 + .26 * q(3)}; });

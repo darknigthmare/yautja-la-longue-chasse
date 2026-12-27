@@ -511,6 +511,16 @@ const scenes={
     const all=await count();console.log('sons',JSON.stringify({told,all}));assert.ok(all.voices>told.voices);assert.ok(all.peak>.02&&all.peak<1,'niveau '+all.peak);
     await g.context.close();
   },
+  /** The beasts of the campaign, met on the worlds where they live. */
+  async campagne(){
+    for(const [label,system,niche,name,body,moon] of [['gueule-cendre','system-cinder','stalker','Gueule-cendre volcanique',0],['traqueur','system-vardos','stalker','Traqueur Hell-Hound',1],['ravageur','system-eryndor','alpha','Ravageur à crête osseuse',0],['cryostalker','system-pelagos','alpha','Cryostalker alpha',0],['kalisk','system-oseris','alpha','Kalisk juvénile',1,true],['brute','system-kaail','stalker','Brute River Ghost',0,true]]){
+      const g=await open('campagne-'+label);g.page.setDefaultTimeout(90000);
+      await g.start({system,body,moon,lat:12,lon:-50,third:false,animals:[{...stalker(9),niche}],surveyed:[niche],hunt:{health:100,kits:1}});
+      await g.meet('tell','230-'+label);console.log(label);
+      assert.ok((await g.page.locator('body').innerText()).includes(name),name+' absent');
+      await g.context.close();
+    }
+  },
   async rivale(){
     const g=await open('rivale'),{page}=g;
     // An old enemy: scars on its hide, its name under the reticle, a feint before the charge.

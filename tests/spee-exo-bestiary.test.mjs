@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {api, copy, demo, destination, dt, eventsOf, jd, land, place, play, scene, specimen, tuning, world} from './spee-exo-fixture.mjs';
 
 const {analyseExoAnimal, exoHuntBody, exoSpecies, exoNiche, exoProtection, exoSurveyProgress, fileExoSurvey,
   validExoHuntState, newExoHuntState, readExoHuntState, encodeExoHuntState} = api;
+const campaign = Object.values(JSON.parse(readFileSync(new URL('../app/game/spee/data/exoCampaignBeasts.json', import.meta.url), 'utf8')).beasts).map(b => b.name);
 const niches = Object.keys(tuning.bestiary.species);
 
 test('espèces stables, prononçables et accessibles aux graines des deux rôles, même après sortie du cache stellaire', () => {
@@ -21,7 +23,7 @@ test('espèces stables, prononçables et accessibles aux graines des deux rôles
       assert.equal(exoNiche(w, a), niche);
       assert.equal(protection, a.hunter ? 'worthy' : 'helpless');
       assert.equal(card.biome, exoHuntBody(w).biome);
-      assert.match(card.name, /^\p{Lu}\p{Ll}{4,10}$/u);
+      assert.ok(/^\p{Lu}\p{Ll}{4,10}$/u.test(card.name) || campaign.includes(card.name), card.name);
       assert.ok(card.lengthCm > 0 && card.hp > 0 && Number.isFinite(card.thermalDeltaK));
       assert.equal(card.huntValue > 0, a.hunter);
       assert.ok(card.diet && card.temperament && card.attack && card.weakSpot.includes('·'));
