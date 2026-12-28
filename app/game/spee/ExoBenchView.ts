@@ -2,6 +2,7 @@ import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {TROPHY_WORKSHOP_TIMING as clock, type TrophyWorkshopInput, type TrophyWorkshopState} from '../systems/trophyWorkshop';
 import {bend, poses} from './ExoBannedView';
+import {benchBody, benchMatter, benchTool, benchWall, vial} from './benchWorks';
 import {shapeOf} from './ExoRitesView';
 import {createHunter} from './models';
 import {spatialHash} from './exoTerrain';
@@ -30,21 +31,18 @@ export class ExoBenchView {
   private readonly at = new T.Vector3(0, TOP + .02, .02); private readonly gone = {value: new Array<number>(8).fill(0)}; private readonly o = new T.Object3D(); private readonly tone = new T.Color(); private readonly tip = new T.Vector3(); private env?: T.WebGLRenderTarget;
   constructor(readonly work: BenchWork, hunterId: Parameters<typeof createHunter>[1]) {
     const {scene} = this, part = work.piece.part, how = lies[part]; scene.background = new T.Color(0x0a0d0e); scene.fog = new T.Fog(0x0a0d0e, 2.6, 5.4);
-    const top = new T.Mesh(new T.BoxGeometry(2.3, .1, .86), metal(0x3a3230, .62)), slab = new T.Mesh(new T.CylinderGeometry(.42, .46, .05, 8).scale(1.15, 1, .72), new T.MeshStandardMaterial({color: 0x3f3a36, roughness: .9})); top.position.y = TOP - .08; slab.position.set(0, TOP - .01, .02); slab.rotation.y = .39;
-    // Clan metal behind: ribs, and one strip of low amber light.
-    for (let i = -3; i <= 3; i++) { const rib = new T.Mesh(new T.CylinderGeometry(.11, .19, 3.4, 6), metal(0x2c2f2d, .55)); rib.position.set(i * .82, 1.6, -1.9 - .12 * (i % 2)); rib.rotation.z = -i * .035; scene.add(rib); }
-    const strip = new T.Mesh(new T.BoxGeometry(5, .03, .03), new T.MeshBasicMaterial({color: 0xff7a2a})); strip.position.set(0, .72, -1.72); const wall = new T.Mesh(new T.PlaneGeometry(8, 5), metal(0x1b1e1d, .8)); wall.position.set(0, 1.8, -2.15);
-    for (let i = 0; i < 4; i++) { const jar = new T.Mesh(new T.CylinderGeometry(.05, .058, .13 + .03 * (i % 2), 10), new T.MeshPhysicalMaterial({color: [0x5fae6a, 0xb5522a, 0x3a86a0, 0xc79a3a][i], roughness: .12, transparent: true, opacity: .72, emissive: [0x123a18, 0x3a1206, 0x062a3a, 0x3a2806][i]})); jar.position.set(-.86 + .13 * i, TOP + .05, -.24 + .04 * (i % 2)); jar.castShadow = true; const lid = new T.Mesh(new T.CylinderGeometry(.053, .053, .018, 10), metal(0x8a5f30, .35)); lid.position.y = .07 + .015 * (i % 2); jar.add(lid); scene.add(jar); }
-    for (let i = 0; i < 3; i++) { const t = toolShape(i); t.position.set(.62 + .13 * i, TOP - .01, -.12); t.rotation.set(Math.PI / 2, 0, .2 - .12 * i); scene.add(t); }
+    const stone = benchMatter(), top = new T.Mesh(benchBody(TOP), stone), wall = new T.Mesh(benchWall(), stone);
+    for (let i = 0; i < 4; i++) { const jar = vial(i, .145 + .035 * ((i * 3) % 4 % 3), [0x14401c, 0x4a0d06, 0x0d3f52, 0x6b3f08][i]); jar.position.set(-.9 + .125 * i, TOP - .03, -.27 + .05 * (i % 2)); jar.rotation.y = i * 1.3; scene.add(jar); }
+    for (let i = 0; i < 3; i++) { const t = benchTool(i); t.position.set(.61 + .13 * i, TOP - .002, -.12); t.rotation.set(Math.PI / 2, 0, .14 - .1 * i); scene.add(t); }
     this.lamp.position.set(-.5, 2.35, .75); this.lamp.target.position.set(0, TOP + .06, 0); this.lamp.castShadow = true; this.lamp.shadow.mapSize.set(1024, 1024); this.lamp.shadow.bias = -.0006;
-    const rim = new T.DirectionalLight(0x7fb8c8, 1.5); rim.position.set(1.8, 2.2, -1.6); const warm = new T.PointLight(0xff8436, 5, 4, 1.6); warm.position.set(0, .8, -1.5); scene.add(top, slab, strip, wall, this.lamp, this.lamp.target, rim, new T.HemisphereLight(0x7f949c, 0x3a2616, 1.25), warm, this.spark);
+    const rim = new T.DirectionalLight(0x7fb8c8, 1.5); rim.position.set(1.8, 2.2, -1.6); const warm = new T.PointLight(0xff8436, 5, 4, 1.6); warm.position.set(0, .8, -1.5); scene.add(top, wall, this.lamp, this.lamp.target, rim, new T.HemisphereLight(0x7f949c, 0x3a2616, 1.25), warm, this.spark);
     this.hunter = createHunter(false, hunterId); this.hunter.position.set(0, 0, -.62); this.hunter.rotation.y = Math.PI; scene.add(this.hunter); hold(this.hunter, 1, true); hold(this.hunter, -1, false);
-    this.tool = toolShape(work.step === 'clean' ? 0 : 1); scene.add(this.tool);
+    this.tool = benchTool(work.step === 'clean' ? 0 : 1); scene.add(this.tool);
     const g = shapeOf(part).clone(); g.computeBoundingBox(); const c = g.boundingBox!.getCenter(new T.Vector3()); g.translate(-c.x, -c.y, -c.z); g.scale(how.scale, how.scale, how.scale); g.rotateX(how.turn[0]).rotateZ(how.turn[2]); g.computeBoundingBox(); this.at.y -= g.boundingBox!.min.y * .92; this.half = T.MathUtils.clamp(g.boundingBox!.max.x * .8, .07, .24);
     this.body = new T.Mesh(g, new T.MeshPhysicalMaterial({vertexColors: true, roughness: .8, side: T.DoubleSide, clearcoat: 0})); if (work.step === 'clean') this.grime(g); this.body.castShadow = this.body.receiveShadow = true; this.piece.add(this.body); this.piece.position.copy(this.at); scene.add(this.piece);
     if (work.step === 'clean') this.soil(g); else this.fit(g, part);
     this.dirt.castShadow = true; this.dirt.frustumCulled = this.chips.frustumCulled = false; this.piece.add(this.dirt); scene.add(this.chips); this.dirt.count = this.crumbs.length;
-    top.receiveShadow = slab.receiveShadow = true; this.camera.position.set(.16, 1.82, 1.42);
+    top.castShadow = top.receiveShadow = wall.receiveShadow = true; this.camera.position.set(.16, 1.82, 1.42);
   }
   /** The film of blood and earth, share by share along the piece: each good gesture takes one away, with a ragged edge. */
   private grime(g: T.BufferGeometry) {
@@ -133,11 +131,3 @@ export class ExoBenchView {
 }
 /** A torn lump, never a ball. */
 function clump() { const g = new T.IcosahedronGeometry(1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = .78 + .4 * spatialHash(Math.round(p.getX(i) * 50), Math.round(p.getY(i) * 50), Math.round(p.getZ(i) * 50), 3); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } g.computeVertexNormals(); return g; }
-/** Scraper with a hooked edge, setting stylus, hammer. Tip down, 26 cm. */
-function toolShape(kind: number) {
-  const g = new T.Group(), grip = new T.Mesh(new T.CylinderGeometry(.013, .016, .13, 8).translate(0, .06, 0), new T.MeshStandardMaterial({color: 0x3b2a20, roughness: .85})), ring = new T.Mesh(new T.TorusGeometry(.016, .004, 6, 14).rotateX(Math.PI / 2).translate(0, -.006, 0), metal(0xb07a3a, .3)); g.add(grip, ring);
-  if (kind === 0) { const s = new T.Shape(); s.moveTo(-.008, 0); s.lineTo(.01, 0); s.quadraticCurveTo(.034, -.06, .004, -.125); s.quadraticCurveTo(.008, -.06, -.008, 0); g.add(new T.Mesh(new T.ExtrudeGeometry(s, {depth: .003, bevelEnabled: true, bevelSize: .0015, bevelThickness: .0015, bevelSegments: 1}), metal(0xb9c2c6, .22))); }
-  else if (kind === 1) g.add(new T.Mesh(new T.CylinderGeometry(.009, .0025, .12, 8).translate(0, -.066, 0), metal(0x9aa6aa, .25)), new T.Mesh(new T.SphereGeometry(.0045, 8, 6).translate(0, -.127, 0), new T.MeshBasicMaterial({color: 0xff8a3c})));
-  else g.add(new T.Mesh(new T.CylinderGeometry(.02, .02, .075, 8).rotateZ(Math.PI / 2).translate(0, -.03, 0), metal(0x7d7a74, .4)));
-  g.traverse(m => { m.castShadow = true; }); return g;
-}

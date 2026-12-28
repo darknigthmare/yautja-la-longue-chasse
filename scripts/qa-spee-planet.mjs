@@ -17,7 +17,7 @@ const {url,isolate,close}=await serveStandalone(target);
 const errors=[];
 page.setDefaultTimeout(240000);
 page.on('pageerror',error=>errors.push(error.message));
-page.on('console',message=>{if(message.type()==='error')errors.push(message.text().slice(0,320));});
+page.on('console',message=>{if(message.type()==='error'||/GL_INVALID/.test(message.text()))errors.push(message.text().slice(0,320));});
 page.on('request',req=>{if(/^https?:/.test(req.url())&&req.url()!==url)errors.push(req.url());});
 const key=k=>page.keyboard.press(k);
 const capture=name=>page.screenshot({path:join(output,name+'.png')});

@@ -2,6 +2,7 @@ import pack from './data/planetDEM.json' with { type: 'json' };
 import coast from './data/elevationRiviera.json' with { type: 'json' };
 import alps from './data/elevationVaduz.json' with { type: 'json' };
 import { wrapLongitude } from './geo.ts';
+import {waterRevision} from './streamedRegions.ts';
 import { createTerrarium } from './planetTerrarium.ts';
 import { createDemStream, demDistances, demKey as key, type DemPosition, type DemCrop } from './planetDemWindow.ts';
 
@@ -243,7 +244,8 @@ const stream=createDemStream(halo);
 const online=createTerrarium();
 let current:{lat:number;lon:number;sample:typeof atlas.sample}|undefined;
 let suppressed=false;
-export const planetDemRevision=()=>stream.revision()+online.revision();
+/** Moves with everything that changes the ground: local and online relief, and mapped water. */
+export const planetDemRevision=()=>stream.revision()+online.revision()+waterRevision();
 export function planetDemStatus(){
   const local=stream.status(),cloud=online.status();
   return {...local,online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,

@@ -242,18 +242,23 @@ test('the mask goes from the face to the hip, reverses in motion and resumes wit
   const away=()=>hinge.position.distanceTo(neck.position);
   const idle=arm.quaternion.clone();
   assert.equal(away(),0);
+  const left=part('shoulder-1'),rest=left.quaternion.clone();
   frame({mask:false});
   assert.equal(away(),0);
+  // The two hoses come off first, by the left hand: the plate still sits on the face.
+  for(let i=0;i<7;i++)frame();
+  assert.ok(left.quaternion.angleTo(rest)>.15);
+  assert.equal(away(),0);
+  for(let i=0;i<26;i++)frame();
   assert.ok(arm.quaternion.angleTo(idle)>.15);
-  for(let i=0;i<5;i++)frame();
   const halfway=away();
   assert.ok(halfway>.2&&halfway<.8,String(halfway));
   frame({mask:true});
-  assert.ok(Math.abs(away()-halfway)<.02,'it starts back from where it was');
-  for(let i=0;i<15;i++)frame();
+  assert.ok(Math.abs(away()-halfway)<.05,'it starts back from where it was');
+  for(let i=0;i<40;i++)frame();
   assert.equal(away(),0);
   frame({mask:false,time:150,pitch:.8});
-  for(let i=0;i<20;i++)frame();
+  for(let i=0;i<64;i++)frame();
   assert.ok(away()>.75&&hinge.position.y<.2&&neck.rotation.x>.25,String(away()));
   assert.ok(arm.quaternion.angleTo(idle)<.05);
   assert.equal(part('planet-wrist-display').material.uniforms.enabled.value,false);

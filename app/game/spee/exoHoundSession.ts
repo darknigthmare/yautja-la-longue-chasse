@@ -27,6 +27,18 @@ type Mate = {id: string; c: Carry; breakAt: number; hurtAt: number; snapped: num
 const idle = (order: HoundOrder): Task => ({order, prey: null, name: '', state: 'go', left: 0});
 const fresh = (at: ExoPoint, heading: number): Carry => ({at: {lat: at.lat, lon: at.lon}, heading, pace: 0, stride: 0, breath: 100, winded: false});
 
+/** Grown beasts worth a hunt. The young, the mothers and the peoples are never sought. Only a species already read by the mask is named. */
+export function quarryOf(log: SpaceLog, w: ExoWorld, from: ExoPoint, reach: number, radius: number, catalogue: ExoHunt['save']['catalogue']): (Prey & {distance: number; bearing: number})[] {
+  const life = exoHuntBody(w)!.biome, out: (Prey & {distance: number; bearing: number})[] = [];
+  for (const h of log.biosphere?.regions ?? []) if (sameExoWorld(h, w)) for (const a of h.animals) {
+    if (!(a.energy > 0) || exoProtection(w, a) !== 'worthy') continue;
+    const r = rangeTo(from, a, radius); if (r.distance > reach) continue;
+    const niche = exoNiche(w, a);
+    out.push({id: exoResidentId(h, a.seed), at: a, seen: {lat: a.lat, lon: a.lon}, name: catalogue.some(s => sameExoWorld(s, w) && s.sightings.some(v => v.niche === niche)) ? ecologyOf(w, life).beasts[niche].name : 'Espèce inconnue', beast: niche === 'stalker' || niche === 'alpha', ...r});
+  }
+  return out.sort((a, b) => a.distance - b.distance);
+}
+
 /** The kennel of the hunter, and the hound that walks beside them. */
 export class ExoHoundSession {
   register: HoundRegister;
@@ -66,6 +78,8 @@ export class ExoHoundSession {
     if (!this.ground || key.some((k, i) => k !== this.ground!.key[i])) this.ground = {key, world, terrain: makeTerrain(exoHuntBody(world)!, log.exoDigs, world.system, log.exoGalleries)};
     return {e, world, terrain: this.ground.terrain, radius: this.ground.terrain.radius};
   }
+  /** One of them is ready to answer. */
+  get led() { return !!this.own; }
   private get own() { return activeHound(this.register); }
   private cue(type: HoundCue['type'], at: ExoPoint, near = false) { const h = this.own; if (h && this.cues.length < 32) this.cues.push({type, at: {lat: at.lat, lon: at.lon}, near, breed: h.breed}); }
   private get out() { return new Set(this.mates.map(m => m.id)); }
@@ -74,17 +88,7 @@ export class ExoHoundSession {
 
   // ---- Orders ----
 
-  /** Grown beasts worth a hunt. The young, the mothers and the peoples are never sought. */
-  private quarry(log: SpaceLog, w: ExoWorld, from: ExoPoint, reach: number, radius: number): (Prey & {distance: number; bearing: number})[] {
-    const life = exoHuntBody(w)!.biome, out: (Prey & {distance: number; bearing: number})[] = [];
-    for (const h of log.biosphere?.regions ?? []) if (sameExoWorld(h, w)) for (const a of h.animals) {
-      if (!(a.energy > 0) || exoProtection(w, a) !== 'worthy') continue;
-      const r = rangeTo(from, a, radius); if (r.distance > reach) continue;
-      const niche = exoNiche(w, a);
-      out.push({id: exoResidentId(h, a.seed), at: a, seen: {lat: a.lat, lon: a.lon}, name: this.catalogue.some(s => sameExoWorld(s, w) && s.sightings.some(v => v.niche === niche)) ? ecologyOf(w, life).beasts[niche].name : 'Espèce inconnue', beast: niche === 'stalker' || niche === 'alpha', ...r});
-    }
-    return out.sort((a, b) => a.distance - b.distance);
-  }
+  private quarry(log: SpaceLog, w: ExoWorld, from: ExoPoint, reach: number, radius: number) { return quarryOf(log, w, from, reach, radius, this.catalogue); }
   private ready(log: SpaceLog): {word: HoundWord} | {p: NonNullable<ReturnType<ExoHoundSession['place']>>; h: Hound; c: Carry} {
     const p = this.place(log), h = this.own, no = (text: string) => ({word: {text, good: false}});
     if (!p?.e.onFoot) return no('');
@@ -187,6 +191,7 @@ export class ExoHoundSession {
     const c = this.carry!, most = breeds[h.breed].health; let word: HoundWord | null = null, {health, bond, down} = h;
     if (hunt.events.some(v => v.type === 'defeat')) { this.task = idle('heel'); }
     for (const v of hunt.events) {
+      if ('by' in v && v.by && (v.type === 'snapped' || v.type === 'broken' || v.type === 'bayed')) continue; // a hunter of the party did it
       const mate = v.type === 'broken' ? this.mates.find(m => m.id === this.shield) : v.type === 'snapped' ? this.bitten() : undefined;
       if (mate && (v.type === 'snapped' || v.type === 'broken')) { word = this.wound(mate, v.harm, v.type === 'broken') ?? word; continue; }
       if (v.type === 'snapped' || v.type === 'broken') {

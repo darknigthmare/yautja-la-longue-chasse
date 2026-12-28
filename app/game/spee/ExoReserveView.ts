@@ -4,13 +4,15 @@ import {hex, identityOf} from './exoIdentity';
 import {reserveRoll, workPath, workWidth, type ReserveCountry, type ReserveWork} from './exoReserve';
 import {reserveBody, reserveHazard, reservePlant, reserveTrunk, type ReserveHues} from './exoReserveBodies';
 import {BOWLS, crowdSeats} from './ArenaView';
+import {pyramid} from './exoPyramid';
+import {gateBody} from './pyramidBodies';
 import {bowlBody, chainBody, crowdBody, CUBE, cubeBody, grateBody} from './arenaBodies';
 import {arenaTuning} from './exoArena';
 import type {LivingPools} from './ExoLife';
 import type {StarNode} from './starCatalog';
 import type {Visibility} from './Visibility';
 
-type Piece = {name: string; at: T.Vector3; turn: number; size: number; wide: number; reach: number; room: number; tone: number; lean?: boolean; /** One of the crowd: when they rise. */ shout?: number; sculpt: (detail: number) => T.BufferGeometry};
+type Piece = {name: string; at: T.Vector3; turn: number; size: number; wide: number; reach: number; room: number; tone: number; lean?: boolean; /** One of the crowd: when they rise. */ shout?: number; /** A closed room: nobody sees it from farther than this. */ shut?: number; /** Metres it hangs over its place at this moment. */ lift?: () => number; sculpt: (detail: number) => T.BufferGeometry};
 const o = new T.Object3D(), frame = new T.Matrix4(), full = new T.Matrix4(), tint = new T.Color(), eye = new T.Vector3(), mid = new T.Vector3();
 const reach = [.34, .8];
 /** Everything that stands in a reserve, in the rigid frame of its country, sent to the pools of the living things. */
@@ -31,10 +33,13 @@ export class ReserveView {
     w.works.forEach((g, i) => {
       if (g.kind === 'trunk') return trunk(g, i);
       if (g.kind === 'block') return put({name: 'maison/' + g.form, turn: -(g.turn ?? 0) * Math.PI / 180, size: g.r!, wide: g.r! * 2.2, reach: 26 + g.r! * 4, room: 130, tone: .82 + .06 * (i % 7), sculpt: d => reserveBody({...g, r: 1, h: 1}, [], () => 0, h, d, 1)}, ...g.at!);
-      if (g.at) { const wide = Math.max(g.h ?? 8, (g.w ?? g.r! * 2)) * (g.kind === 'digger' ? 1.3 : .8); put({name: 'ouvrage/' + i, turn: -(g.turn ?? 0) * Math.PI / 180, wide, reach: 60 + wide * 5, sculpt: d => reserveBody(g, [], g.kind === 'camp' ? (u, v) => soilAt(g.at![0] + u, g.at![1] + v) - soilAt(...g.at!) : () => 0, h, d, i + 1)}, ...g.at, soilAt(...g.at) + (g.air ?? 0)); return; }
+      if (g.at) { const wide = Math.max(g.h ?? 8, (g.w ?? g.r! * 2)) * (g.kind === 'digger' ? 1.3 : .8); put({name: 'ouvrage/' + i, turn: -(g.turn ?? 0) * Math.PI / 180, wide, reach: 60 + wide * 5, ...(g.kind === 'pyramid' && g.form ? {shut: 46} : {}), sculpt: d => reserveBody(g, [], g.kind === 'camp' ? (u, v) => soilAt(g.at![0] + u, g.at![1] + v) - soilAt(...g.at!) : () => 0, h, d, i + 1)}, ...g.at, soilAt(...g.at) + (g.air ?? 0)); return; }
       const path = workPath(g), x0 = path.map(p => p[0]), z0 = path.map(p => p[1]), x = (Math.min(...x0) + Math.max(...x0)) / 2, z = (Math.min(...z0) + Math.max(...z0)) / 2, y = soilAt(x, z), top = Math.max(...path.map(p => p[2])), wide = Math.hypot(Math.max(...x0) - x, Math.max(...z0) - z) + workWidth(g) + top * .6;
       put({name: 'ouvrage/' + i, wide, reach: 60 + wide * 4, sculpt: d => reserveBody(g, path.map(p => [p[0] - x, p[1] - z, p[2]]), (u, v) => soilAt(x + u, z + v) - y, h, d, i + 1)}, x, z, y);
     });
+    const {tomb} = k;
+    // The slabs of the pyramid hang in the vault until the walls move.
+    if (tomb) pyramid.gates.forEach((g, i) => { const [u0, v0, u1, v1] = g.box; put({name: 'dalle/' + i, wide: 6, reach: 60, shut: 46, lift: () => g.high * (1 - tomb.gates[i]) + .02, sculpt: d => gateBody(i, d)}, tomb.at[0] + (u0 + u1) / 2, tomb.at[1] + (v0 + v1) / 2); });
     k.grove.forEach((g, i) => {
       if (g.kind === 'trunk') return trunk(g, i + 40);
       const form = i % 4, slim = g.h! / g.r! > 4.6 ? 5.4 : 3.8; put({name: g.kind + '/' + form + slim, turn: g.turn! * Math.PI / 180, size: g.r!, wide: g.h!, reach: 40 + g.h! * 5, room: 70, sculpt: d => reserveBody({...g, r: 1, h: slim}, [], () => 0, h, d, form + 60)}, ...g.at!);
@@ -67,9 +72,9 @@ export class ReserveView {
     if (eye.length() > 6000) return;
     for (const p of this.pieces) {
       mid.copy(p.at).applyMatrix4(frame); const far = mid.distanceTo(eye), wide = p.wide;
-      if (p.lean && far > (lean ? 46 : 95) || far > 2600 || far > p.reach * 14 || !visibility.sphereVisible(mid.x, mid.y + (p.lean ? 0 : wide * .5), mid.z, wide * 1.15)) continue;
+      if (far > (p.shut ?? Infinity) || p.lean && far > (lean ? 46 : 95) || far > 2600 || far > p.reach * 14 || !visibility.sphereVisible(mid.x, mid.y + (p.lean ? 0 : wide * .5), mid.z, wide * 1.15)) continue;
       const lod = Math.min(2, visibility.lod(p, far / (p.reach * (lean ? 1.1 : 2)), reach));
-      o.position.copy(p.at); o.rotation.set(0, p.turn, 0); o.scale.setScalar(p.size);
+      o.position.copy(p.at); if (p.lift) o.position.y += p.lift(); o.rotation.set(0, p.turn, 0); o.scale.setScalar(p.size);
       // They breathe, then stand up together when a blow lands.
       if (p.shout !== undefined) { const t = this.time * (2 + 5 * this.cheer) + p.shout; o.position.y += this.cheer ** 2 * .3 * Math.max(0, Math.sin(t)); o.rotation.z = .02 * Math.sin(t * .6) * (.4 + this.cheer); }
       o.updateMatrix(); full.multiplyMatrices(frame, o.matrix);

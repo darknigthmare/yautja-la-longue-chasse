@@ -146,7 +146,7 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
         coat*=(.7+.8*hideWide)*(.4+.6*up);glowEmber=(seam*(.4+.6*hideMid)+.35*fine*hideNear)*smoothstep(.95,.35,up)*vMark.w;hideHeight=(.02*hideWide-.01*seam)*hideNear;hideGloss=.38;
       }else if(kind>9.5){
         // Weathered metal: long stains under the edges, rust where the paint has gone, bright scratches.
-        float run=hideNoise(hide*vec3(5.,.7,5.)),worn=smoothstep(.46,.86,hideNoise(hide*1.1+3.)*.5+hideWide*.25+hideMid*.2+run*.12),nick=hideNear*smoothstep(.7,.85,hideNoise(hide*vec3(70.,5.,70.)));
+        float run=hideNoise(hide*vec3(5.,.7,5.)),worn=smoothstep(.46,.86,hideNoise(hide*1.1+3.)*.5+hideWide*.25+hideMid*.2+run*.12)*(kind>10.1?.14:1.),nick=hideNear*smoothstep(.7,.85,hideNoise(hide*vec3(70.,5.,70.)));
         coat*=(.62+.55*run+.18*hideFine*hideNear);coat=mix(coat,vec3(.24,.115,.055)*(.5+.9*hideMid),.7*worn);coat*=(.42+.58*up);
         hideHeight=(.004*worn*hideFine+.0015*hideFine)*hideNear;hideGloss=.32*(1.-.85*worn)+.2*nick;
       }else if(kind>8.5){

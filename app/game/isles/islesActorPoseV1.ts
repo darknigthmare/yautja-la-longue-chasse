@@ -3,7 +3,7 @@
  * a handful of numbers the scene applies to a volume or a model (islesPoseRigV1): crouch, lean, arms raised, a kick,
  * a fall that takes its time, the stride of the legs. Pure: no engine, no clock of the machine.
  * Tuning: `poses` of app/game/data/islesActorMotionV1.json. */
-import motionJson from "../data/islesActorMotionV1.json";
+import motionJson from "../data/islesActorMotionV1.json" with {type: "json"};
 
 /** What the scene needs to draw one body. Every field is a plain number so that two poses can be blended. */
 export interface IslesBodyPoseV1 {

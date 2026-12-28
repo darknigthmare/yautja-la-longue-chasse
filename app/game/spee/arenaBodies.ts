@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {COAT, Morph, type V} from './exoMorph';
 import {bank, colour as c, fold, layered, mix, type ReserveHues} from './exoStone';
+import {captiveWork} from './captiveBodies';
+import {pyramidWork} from './pyramidBodies';
 import {reserveRoll, workWidth, type ReserveWork} from './exoReserve';
 
 /** Bodies of the arena, in metres. References: the oval enclosure of a 2025 comic story (two storeys of arched stands,
@@ -53,7 +55,7 @@ function fin(m: Morph, r: number, tall: number, h: ReserveHues, roll: () => numb
   const stone = layered(h.rock, '#d79a63'), lean = tall * .24;
   m.tube([[0, -2, -r * .3], [0, tall * .3, -r * .1], [0, tall * .68, lean * .5], [0, tall, lean * 1.35]], [[0, r * .46, r * 1.05], [.28, r * .4, r * .98], [.6, r * .26, r * .66], [.86, r * .13, r * .32], [1, r * .02, r * .05]], {sides: 26, steps: 54, up: [0, 0, 1], coat: COAT.stone,
     paint: (t, a) => stone(t * 1.4, a * .4).multiplyScalar(.72 + .3 * Math.abs(Math.sin(a))), shape: (t, a) => 1 + .05 * fold(a * 3 + t * 6) + .045 * Math.tanh(5 * Math.sin(t * 21 + Math.sin(a) * 2)) - .16 * Math.max(0, Math.cos(a - Math.PI)) * Math.max(0, Math.sin(t * 9 + 1)) ** 8, hollow: (t, a) => .5 + .5 * Math.abs(Math.sin(a)) * (.7 + .3 * t)});
-  for (let i = 0; i < 9; i++) { const a = i * 2.4, d = r * (.75 + .5 * roll()), s = r * (.1 + .17 * roll()); m.ball([Math.sin(a) * d, s * .3, Math.cos(a) * d], [s, s * .7, s * 1.1], {sides: 9, steps: 6, paint: stone(i, 1), coat: COAT.stone, shape: v => 1 + .22 * fold(v.x * 2 + i)}); }
+  for (let i = 0; i < 9; i++) { const a = i * 2.4, d = r * (.75 + .5 * roll()), s = r * (.1 + .17 * roll()); m.rock([Math.sin(a) * d, s * .3, Math.cos(a) * d], [s, s * .7, s * 1.1], {paint: stone(i, 1), coat: COAT.stone, seed: i}); }
 }
 /** A standing stone cut with the signs of those who won. */
 function stele(m: Morph, r: number, tall: number, h: ReserveHues, seed: number) {
@@ -80,7 +82,7 @@ function tilt(m: Morph, w: ReserveWork, h: ReserveHues, roll: () => number) {
   const pts: V[] = [], rows: [number, number, number][] = []; for (let i = 0; i <= 8; i++) { const u = -1 + i / 4, top = y(u), thick = Math.min(top + 1.4, tall * (.42 + .1 * Math.sin(i * 2))); pts.push([u * W, top - thick / 2, 0]); rows.push([i / 8, D * (i === 8 ? .82 : i ? 1 : .7), thick / 2]); }
   m.tube(pts, rows, {sides: 34, steps: 60, up: [0, 1, 0], coat: COAT.stone, paint: (t, a) => stone(t * 2, a).multiplyScalar(Math.cos(a) > 0 ? 1 : .5).lerp(c(dun ? '#6a4a35' : '#9a3f22'), t > .9 ? .5 : .12), shape: (t, a) => (Math.abs(Math.sin(a)) ** 7 + Math.abs(Math.cos(a)) ** 7) ** (-1 / 7) * (1 + .03 * fold(t * 9 + a * 2) + .025 * Math.tanh(6 * Math.sin(t * 38)) * (Math.cos(a) < .7 ? 1 : 0)), hollow: (_, a) => .35 + .65 * Math.max(0, .5 + .5 * Math.cos(a)) ** .5});
   // What it broke when it rose: the skirt that also closes the side under the lip.
-  for (let i = 0; i < 26; i++) { const u = -.7 + 1.7 * roll(), s = i % 2 ? 1 : -1, k = tall * (.05 + .1 * roll()), end = i > 17; const x = end ? W * (.98 + .1 * roll()) : u * W, z = end ? (roll() * 2 - 1) * D : s * D * (.98 + .12 * roll()); m.ball([x, k * .5, z], [k * 1.5, k * (1 + .8 * Math.max(0, u)), k * 1.2], {sides: 11, steps: 7, paint: stone(i, 1), coat: COAT.stone, shape: v => 1 + .24 * fold(v.x * 2.2 + i) + .1 * Math.sin(v.y * 7)}); }
+  for (let i = 0; i < 26; i++) { const u = -.7 + 1.7 * roll(), s = i % 2 ? 1 : -1, k = tall * (.05 + .1 * roll()), end = i > 17; const x = end ? W * (.98 + .1 * roll()) : u * W, z = end ? (roll() * 2 - 1) * D : s * D * (.98 + .12 * roll()); m.rock([x, k * .5, z], [k * 1.5, k * (1 + .8 * Math.max(0, u)), k * 1.2], {paint: stone(i, 1), coat: COAT.stone, seed: i}); }
 }
 /** The works that only the arena knows. False when this one belongs to the reserves. */
 export function arenaWork(m: Morph, w: ReserveWork, path: number[][], ground: (x: number, z: number) => number, h: ReserveHues, roll: () => number, seed: number) {
@@ -90,8 +92,9 @@ export function arenaWork(m: Morph, w: ReserveWork, path: number[][], ground: (x
     case 'blade': fin(m, w.r!, w.h!, h, roll); return true;
     case 'stele': stele(m, w.r!, w.h!, h, seed); return true;
     case 'tilt': tilt(m, w, h, roll); return true;
-    case 'kerb': m.ball([0, .3, 0], [w.r! * 1.05, w.h! - .2, w.r!], {sides: 14, steps: 9, paint: layered('#6d5a48', '#b59370'), coat: COAT.stone, shape: v => 1 + .16 * fold(v.x * 2 + seed) + .06 * Math.sin(v.y * 8)}); return true;
-    default: return false;
+    case 'kerb': m.rock([0, .3, 0], [w.r! * 1.05, w.h! - .2, w.r!], {paint: layered('#6d5a48', '#b59370'), coat: COAT.stone, seed: seed}); return true;
+    case 'pyramid': pyramidWork(m, w.form!); return true;
+    default: return captiveWork(m, w, roll, seed);
   }
 }
 

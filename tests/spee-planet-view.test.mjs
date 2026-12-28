@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import {triangle} from './spee-scan-fixture.mjs';
 import { chromium } from 'playwright-core';
 
 const root=new URL('../',import.meta.url);
@@ -17,8 +18,9 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
       import {PlanetView} from './app/game/spee/PlanetView.ts';
       import {surfaceHeight} from './app/game/spee/planetSurface.ts';
       import {inlandWater} from './app/game/spee/planetWater.ts';
+      import {selectScans} from './app/game/spee/planetScans.ts';
       import {START_JD} from './app/game/spee/physics.ts';
-      const r=new T.WebGLRenderer({preserveDrawingBuffer:true,antialias:true});
+      const r=new T.WebGLRenderer({preserveDrawingBuffer:true,antialias:true,stencil:true});
       const canvas=r.domElement;
       document.body.appendChild(canvas);
       r.setSize(640,360);
@@ -46,11 +48,12 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
         const {width:w,height:h}=canvas;
         const pixels=new Uint8Array(w*h*4);
         gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
-        let sum=0,ink=0,hash=0;
+        let sum=0,ink=0,hash=0,pink=0;
         const bins=new Set();
         for(let i=0;i<pixels.length;i+=40){
           const y=(pixels[i]+pixels[i+1]+pixels[i+2])/3;
           sum+=y;
+          if(pixels[i]>200&&pixels[i+1]<30&&pixels[i+2]>200)pink++;
           ink+=Number(y>14);
           bins.add(y|0);
           hash=Math.imul(hash^pixels[i],16777619);
@@ -70,7 +73,9 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
         }
         const eye=p.camera.position;
         const dir=p.camera.getWorldDirection(new T.Vector3()).toArray();
-        return {hash,waterHash,cloudHash,opacity,weather:p.weatherStats,glError:gl.getError(),bright:sum*10/(w*h),ink:ink*10/(w*h),spread:bins.size,
+        return {pink,wood:p.ground.woodlandStats,scans:p.ground.scanStats,
+          rain:p.precipitation.mesh.visible,snow:p.precipitation.mesh.material.uniforms.snow.value,
+          hash,waterHash,cloudHash,opacity,weather:p.weatherStats,glError:gl.getError(),bright:sum*10/(w*h),ink:ink*10/(w*h),spread:bins.size,
           eye:eye.toArray(),altitude:f.altitude,dir,footprint:p.ground.root.visible,
           stars:p.stars.visible,clouds:p.clouds.visible,sky:p.globe.visible,
           clear:r.autoClear,phase:p.globe.material.uniforms.eyeNorm.value,
@@ -84,10 +89,12 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
         const basin=inlandWater(lat,lon);
         return {level:basin?.level,rgba:[...ctx.getImageData(x,y,1,1).data]};
       };
-      Object.assign(window,{r,p,draw,sample,START_JD});
+      Object.assign(window,{r,p,draw,sample,selectScans,START_JD});
     `},bundle:true,jsx:'automatic',write:false,platform:'browser',format:'iife',
   });
-  const browser=await chromium.launch({executablePath,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
+  const indirect=process.env.SPEE_TEST_WEBGPU==='1';
+  const browser=await chromium.launch({executablePath,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader',
+    ...(indirect?['--enable-unsafe-webgpu','--use-vulkan=swiftshader']:[])]});
   t.after(()=>browser.close());
   const page=await browser.newPage({viewport:{width:640,height:720}});
   const errors=[];
@@ -132,6 +139,20 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   const night=await frame('night',{lat:33,lon:137,agl:4300000});
   const day=await frame('day',{lat:33,lon:137,agl:4300000,jd:2451545.49});
   assert.ok(night.stars&&night.bright<day.bright);
+  if(indirect){
+    const sky={lat:33,lon:137,agl:4300000,pitch:.16,third:false,time:15};
+    await page.waitForFunction(()=>p.visibilityStats.stars.stars>0);
+    const cold=await frame('star-cold',sky);
+    await frame('star-submit',sky);
+    await page.waitForFunction(()=>p.visibilityStats.stars.draws>0&&!p.visibilityStats.stars.inFlight);
+    const cached=await frame('star-indirect',sky);
+    const status=await page.evaluate(()=>p.visibilityStats.stars);
+    console.log('Indirect',status);
+    assert.ok(status.active&&status.reused&&status.bytes>0&&status.stars>8000&&!status.failures);
+    assert.ok(Math.abs(cold.bright-cached.bright)<1,'same catalogue exposure');
+    await frame('star-turn',{...sky,heading:Math.PI});
+    assert.ok(await page.evaluate(()=>!p.visibilityStats.stars.active&&p.stars.material.visible));
+  }
   const stratosphere=await frame('coast',{lat:43.7,lon:7.4,agl:37000,heading:1.3,pitch:-.32});
   assert.ok(stratosphere.clouds&&stratosphere.footprint);
   const fjords={lat:67.2,lon:14.3,heading:.85,pitch:-1.12,agl:145000,jd:jd+94};
@@ -150,6 +171,7 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   const swell=await frame('swell',surface);
   assert.notEqual(calm.waterHash,swell.waterHash,'wind waves move in local simulation seconds');
   assert.equal(calm.cloudHash,swell.cloudHash,'same geographic pose and Julian date give a stable cloud layer');
+  assert.ok(swell.weather.reused>calm.weather.reused,'stationary camera reuses the integrated cloud layer');
   assert.equal(calm.weather.immersion,0);
   assert.ok(calm.opacity>.005&&calm.opacity<.65,'the sky contains clouds and clear regions');
   const inside={...surface,lon:-25.69,agl:3458,third:true,onFoot:false};
@@ -184,7 +206,8 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   assert.equal(lake.tile,approach.tile);
   assert.equal(lake.tile,lower.tile,'same GPU mask at the same coordinates');
   assert.equal(lower.altitude-1900,water.level,'the simulation keeps the complete lake level');
-  const [before,after]=await page.evaluate(options=>[109_990,110_010].map(agl=>draw({...options,agl})),basin);
+  // The view jumps here from 1,900 m: one image lets the bounced light settle before the two that are compared.
+  const [,before,after]=await page.evaluate(options=>[109_990,109_990,110_010].map(agl=>draw({...options,agl})),basin);
   assert.ok(before.footprint&&!after.footprint);
   assert.equal(before.tile,after.tile);
   assert.ok(Math.abs(before.bright-after.bright)<2,'fading the local ground must not cause a flash');
@@ -204,6 +227,55 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   const cockpit=await frame('cockpit',{lat:28,lon:13,pitch:-.17,agl:780,third:false});
   assert.equal(cockpit.eye[1],cockpit.altitude+2.42); // œil classique, y = 3.60/2 + .62
   assert.notEqual(cockpit.hash,sea.hash);
+  const jungle={lat:-3.27,lon:-60.26,jd:2461120.4166666665,heading:0,pitch:-.06,agl:2,onFoot:true,third:false};
+  const rain=await frame('rain',jungle);
+  assert.ok(rain.rain&&rain.snow===0&&rain.weather.precipitation>.9);
+  const marker=triangle();
+  const view=new DataView(marker);
+  for(const [i,v] of [[-2,6,1],[2,6,1],[0,6,7]].entries()){
+    const at=marker.byteLength-58+i*15;
+    for(let j=0;j<3;j++)view.setFloat32(at+4*j,v[j],true);
+    view.setUint8(at+12,255);view.setUint8(at+13,0);view.setUint8(at+14,255);
+  }
+  await page.evaluate(({bytes,altitude,options})=>{
+    selectScans([new File([new Uint8Array(bytes)],'-3.27_-60.26_'+altitude+'_2.ply')]);
+    draw(options);
+  },{bytes:Array.from(new Uint8Array(marker)),altitude:rain.altitude-jungle.agl,options:jungle});
+  await page.waitForFunction(()=>!p.ground.scanStats.loading);
+  const survey=await frame('survey',jungle);
+  assert.ok(survey.wood.trees>0&&survey.scans.drawn===1);
+  assert.ok(survey.pink>rain.pink+100,'the imported ENU triangle lands six metres north of the camera');
+  await page.evaluate(()=>selectScans(null));
+  const snow=await frame('snow',{...ground,jd:2461126.875});
+  assert.ok(snow.rain&&snow.snow===1&&snow.scans.resident===0);
+  // Exercise the real render order, including the cloud pass and its viewport.
+  const snapshot=await page.evaluate(async opts=>{
+    const gpu=p.visibilityStats.gpu,gl=r.getContext();
+    const glErrors=[];
+    for(let i=0;i<5;i++){
+      glErrors.push(draw(opts).glError);
+      await new Promise(requestAnimationFrame);
+    }
+    const supported=gl.getContextAttributes()?.stencil&&
+      gl.getParameter(gl.DEPTH_BITS)===24&&gl.getParameter(gl.STENCIL_BITS)===8;
+    return {glErrors,supported,depth:gpu.depth,tested:gpu.tested,frustum:gpu.frustum};
+  },ground);
+  assert.deepEqual(snapshot.glErrors,[0,0,0,0,0]);
+  assert.ok(snapshot.tested>snapshot.frustum);
+  if(snapshot.supported){
+    assert.ok(snapshot.depth.passes>0,JSON.stringify(snapshot));
+    await page.waitForFunction(()=>p.visibilityStats.gpu.depth.solutions>0,null,{timeout:5000});
+    const depth=await page.evaluate(()=>p.visibilityStats.gpu.depth);
+    if(process.env.SPEE_QA_CAPTURE)console.log('Hi-Z',depth);
+    assert.ok(depth.boxes>=32&&depth.bytes>0&&depth.failures===0);
+    const rebased=await page.evaluate(opts=>{
+      draw({...opts,lat:opts.lat+.001});
+      return p.visibilityStats.gpu;
+    },ground);
+    assert.equal(rebased.occluded,0);
+    assert.equal(rebased.depth.boxes,0);
+    assert.equal(rebased.pending,0);
+  }
   await page.evaluate(()=>r.setSize(330,554));
   await frame('polar',{lat:90,lon:-180,agl:75000,pitch:-1.1});
   await frame('south-pole',{lat:-90,lon:0,agl:150000,pitch:-.64});

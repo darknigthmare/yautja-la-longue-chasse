@@ -1,3 +1,4 @@
+import {extend} from './yautjaMechanics';
 import * as T from 'three';
 import {techTuning, type RelicKind} from './exoTech';
 import {beaconModel, chainsModel, dartModel, flayerModel, keelModel, nooseModel, pearlModel, samplerModel, shardModel, shrineModel, snareModel} from './ExoTechRelics';
@@ -104,7 +105,7 @@ export class ExoRelicView {
     const {hunt} = scene.session, t = hunt.tech, s = t.shown, age = s ? now - s.tick : 999, {far} = v.combat.wrist, q = v.camera.quaternion;
     this.blade += (Number(!!s && s.kind === 'keel' && age < 70 && !read && t.shield === null) - this.blade) * (1 - Math.exp(-v.dt * 14));
     this.keel.near.visible = v.first && this.blade > .03; this.keel.far.visible = !v.first && this.blade > .03;
-    this.keel.near.scale.setScalar(this.blade); this.keel.far.scale.setScalar(this.blade * 1.15);
+    extend(this.keel.near, this.blade); extend(this.keel.far, this.blade);
     for (const [kind, g] of Object.entries(this.held) as [RelicKind, T.Group][]) {
       const span = kind === 'shard' ? techTuning.shard.showTicks : kind === 'sampler' ? techTuning.sampler.showTicks : 34;
       const cutting = kind === 'flayer' && t.flay && !!hunt.taking, on = cutting || s?.kind === kind && age < span; g.visible = on && !read; if (!g.visible) continue;

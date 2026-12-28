@@ -1,4 +1,6 @@
 import { geoToECEF, geoToENU, localFrame, MONACO, type Site } from './geo.ts';
+import type { BuildingStyle,Cover,Land,StreetStyle } from './osmStyles.ts';
+import type { NamedStreet, Place } from './planetNames.ts';
 import type { OSMExtract } from './osmImport.ts';
 import source from './data/osm.json' with { type: 'json' };
 import cap from './data/osm-cap-d-ail.json' with { type: 'json' };
@@ -17,11 +19,22 @@ type Extract = {
   date: string;
   bounds: number[];
   origin: Coordinates;
-  buildings: (Outline & { height: number })[];
-  parks: Outline[];
-  water: Outline[];
-  roads: { id: string | number; line: Coordinates[]; width: number; kind: string }[];
+  buildings: (Outline & BuildingStyle & { height: number })[];
+  parks: (Outline & {cover?:Cover})[];
+  water: (Outline & {kind?:string})[];
+  /** Rock, ice, sand, fields and marshes of the tiles. */
+  lands?: { kind: Land; ring: number[][]; holes?: number[][][] }[];
+  /** The survey tells water from land everywhere inside its bounds. */
+  hydro?: boolean;
+  roads: (StreetStyle & { id: string | number; line: Coordinates[]; width: number; kind: string; bridge?: boolean })[];
   trees: Coordinates[];
+  /** Paved ground surveyed as an area: squares and forecourts, and the platforms of the stations. */
+  squares?: { kind: 'square'|'platform'; ring: number[][]; holes?: number[][][] }[];
+  /** Street furniture: its kind in `fittings`, longitude, latitude. */
+  fittings?: [number, number, number][];
+  /** Settlements, quarters, landmarks and summits the tiles name. */
+  places?: Place[];
+  streets?: NamedStreet[];
 };
 // Imported maps are selected by content ID only. Installing a different
 // survey can never change the terrain of an existing coordinate save.
@@ -56,7 +69,7 @@ export function hasOSM(point: MapPoint) {
 
 export type GroundPoint = { x: number; z: number };
 type Polygon = { id: string | number; ring: GroundPoint[]; holes: GroundPoint[][] };
-type Building = Polygon & { height: number; base: number; roof: number };
+type Building = Polygon & BuildingStyle & { height: number; base: number; roof: number };
 const cellSize = 32;
 const key = (i: number, j: number) => i + j * 65536;
 
@@ -79,7 +92,7 @@ function ringHit(ring: GroundPoint[], x: number, z: number, radius: number) {
   return inside ? 'inside' : 'outside';
 }
 
-export function polygonHit(poly: Polygon, x: number, z: number, radius=0) {
+export function polygonHit(poly: Pick<Polygon,'ring'|'holes'>, x: number, z: number, radius=0) {
   return ringHit(poly.ring,x,z,radius) !== 'outside' &&
     !poly.holes.some(hole => ringHit(hole,x,z,radius) === 'inside');
 }
@@ -130,7 +143,7 @@ export function createOSM(site: Site, height: (x:number,z:number)=>number) {
     if (poly.ring.length<3 || !(record.height>0)) continue;
     const ground=poly.ring.map(p=>height(p.x,p.z));
     const base=Math.min(...ground), roof=Math.max(...ground)+record.height;
-    buildings.push({...poly,height:record.height,base,roof});
+    buildings.push({...record,...poly,base,roof});
   }
   const parks=data.parks.map(polygon);
   const water=data.water.map(polygon);
@@ -141,7 +154,8 @@ export function createOSM(site: Site, height: (x:number,z:number)=>number) {
   const wet = (x:number,z:number,radius=0) => lakes(x,z).some(p=>polygonHit(p,x,z,radius));
   const covers = (x:number,z:number,radius=0) => ringHit(coverage,x,z,radius)==='inside';
   const occupied = (x:number,z:number,y:number,radius=0) =>
-    structures(x,z).some(b=>y < b.roof && polygonHit(b,x,z,radius));
+    structures(x,z).some(b=>y < b.roof && (!b.minHeight||y===-Infinity||y+2.4>=b.roof-b.height+b.minHeight) &&
+      polygonHit(b,x,z,radius));
   function clearance(x:number,z:number) {
     let safe=height(x,z)+31;
     for (const b of structures(x,z)) {

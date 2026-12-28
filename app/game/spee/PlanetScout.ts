@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {createHunter, Panels} from './models';
-import {become, maskAt, masks, unmask} from './yautjaHunter';
+import {become, lifted as plateAt, maskAt, masks, unmask} from './yautjaHunter';
+import {pull} from './yautjaHoses';
+import presence from './data/exoPresence.json' with {type:'json'};
 import type {mounting} from './PilotSeat';
 import {WINCH_GRIP, WINCH_LINE, type PlanetFrame} from './planetFrame';
 
@@ -127,7 +129,7 @@ const displayCentre=new T.Vector3(screenX,screenY,0).applyQuaternion(readForearm
   .addScaledVector(readElbow,.37).add(new T.Vector3(-.35,.641,0));
 const tap=new T.Vector3(-1,0,0).applyQuaternion(readForearm);
 const tapPole=new T.Vector3(.8,.33,-1).normalize();
-const visorPole=new T.Vector3(1,-.38,-.1).normalize();
+const visorPole=new T.Vector3(1,-.38,-.1).normalize(),hosePole=new T.Vector3(-1,-.38,-.1).normalize();
 const subjectiveAim=new T.Vector3(.86,.248,-.44).normalize();
 const subjectiveRotation=aimHand(subjectiveAim,new T.Vector3(.14,.47,1));
 const subjectiveTip=new T.Vector3(-.80,.345,-.495).normalize();
@@ -160,10 +162,7 @@ export class PlanetScout {
   private arm!:T.Object3D;
   private index!:T.Object3D;
   private readonly palm=new T.Vector3();
-  private mask=true;
   private lift=0;
-  private startLift=0;
-  private release=Infinity;
   private scanTime=0;
   private active=false;
   private read=0;
@@ -189,19 +188,13 @@ export class PlanetScout {
     const {neck,display,harness}=this.kit;
     const mask=f.mask!==false;
     if(reset){
-      this.release=Infinity;
       this.lift=mask?0:1;
       this.active=false;
       this.read=this.gaze=0;
-    }else if(this.mask!==mask){
-      this.release=0;
-      this.startLift=this.lift;
-    }
-    this.mask=mask;
-    this.release+=dt;
-    const visor=smoothstep(this.release,.16,.47);
-    this.lift=T.MathUtils.lerp(this.startLift,mask?0:1,visor);
-    const hand=masks(this.scout)?smoothstep(this.release,0,.16)*(1-smoothstep(this.release,.47,.74)):0;
+    }else this.lift=clamp(this.lift+(mask?-dt:dt)/presence.maskSeconds,0,1);
+    // One clock both ways: the hoses first, then the plate. Turned back halfway, it simply runs the other way.
+    const worn=masks(this.scout);
+    const hand=worn?smoothstep(this.lift,.2,.32)*(1-smoothstep(plateAt(this.lift),.93,1)):0;
     const recovery=f.recall;
     const lifted=recovery?.lift??0;
     const line=recovery?clamp(recovery.cable/WINCH_LINE,0,1):-1;
@@ -231,6 +224,8 @@ export class PlanetScout {
       touch(this.right,this.glove,displayCentre.clone().addScaledVector(tap,.126*(1-tapDown)),tapPole,reach);
     }
     unmask(this.scout,this.lift);
+    const tug=worn&&this.scout.getObjectByName('mask-hoses')?pull(this.lift,this.palm):0;
+    if(tug>.01)touch(this.left,this.wrist,this.palm.applyQuaternion(neck.quaternion).add(neck.position),hosePole,tug);
     // The hand goes with the mask, from the face to the hip.
     if(hand>0)touch(this.right,this.glove,maskAt(this.scout,this.palm).add(new T.Vector3(.1,-.01,-.03)),visorPole,hand);
     harness.visible=!!command||brace>0;

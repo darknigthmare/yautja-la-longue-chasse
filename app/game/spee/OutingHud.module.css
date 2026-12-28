@@ -1,0 +1,20 @@
+.outing {width:min(290px,36vw);margin-top:10px;padding-top:9px;border-top:1px solid #89efdc55;font:14px/1.42 system-ui,sans-serif;color:#eff9f7}
+.outing b {display:flex;align-items:center;gap:9px;font-weight:600;color:#ffd9ab}
+.outing i {display:inline-flex;gap:4px}
+.outing u {width:9px;height:9px;transform:rotate(45deg);border:1px solid #ffd9ab;text-decoration:none}
+.outing u[data-on] {background:#ffd9ab}
+.outing p {margin:3px 0 0;text-wrap:pretty}
+.outing kbd {margin-right:6px}
+.outing button {margin-top:6px;padding:0;min-height:26px;border:0;background:none;color:#9fc9c6;font:13px system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}
+.outing button:hover,.outing button:focus-visible {color:#fff}
+@media (max-width:700px),(max-height:510px) {
+  .outing {width:29vw;min-width:200px;margin-top:4px;padding-top:4px;font-size:12px;line-height:1.3}
+  .outing button {min-height:32px;font-size:12px}
+  /* Wounded, the gauge of life takes this place: only the voice and its marks stay. */
+  section:has([data-hunt-threats]:not([data-hunt-threats="0"])) .outing button {display:none}
+}
+/* A lying phone: the gauges move under the voice, which takes the place of the fauna line. */
+@media (max-height:590px) and (max-width:969px) {
+  section:has(.outing) [aria-label="État du chasseur"] {top:176px}
+  .outing ~ [data-biosphere] {display:none}
+}

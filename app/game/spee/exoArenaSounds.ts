@@ -15,6 +15,8 @@ function make(type: ArenaCue['type']): SceneAudioSound | null {
     case 'warn': return {tones: [tone(210, 260, .5, .05, 0, 'square')], noises: [noise(900, 2600, 1.1, .11), noise(4200, 5200, .8, .04, .2)]};
     case 'flame': return {tones: [tone(58, 40, .8, .14, 0, 'sine')], noises: [noise(420, 2100, .35, .3), noise(1500, 700, .9, .2, .12)]};
     case 'target': return {tones: [tone(180, 60, .12, .16)], noises: [noise(3600, 500, .2, .28), noise(900, 180, .6, .14, .06)]};
+    // Blocks as heavy as houses, that slide and then sit down.
+    case 'stone': return {tones: [tone(38, 31, 3.1, .2, 0, 'sawtooth'), tone(54, 26, .7, .26, 3, 'sine')], noises: [noise(240, 150, 3.1, .3), noise(900, 500, 2.8, .07, .1), noise(1500, 90, .5, .3, 3)]};
     default: return null;
   }
 }

@@ -17,7 +17,7 @@ export function LensColumn({seed}:{seed:number}){
   return <div className={css.column} aria-hidden="true">{Array.from({length:9},(_,i)=><Glyph key={i} n={seed*7+i*3+Math.floor((tick+i*5)/9)*(i+1)}/>)}</div>;
 }
 
-/** The open lid: two faces of ten devices, one digit each. The world does not wait. */
+/** The open lid: three faces of ten devices, one digit each. The world does not wait. */
 export function GauntletPanel({tech:t,wrist,press}:{tech:TechReadout;wrist:Wrist;press:(kind?:TechKind|'page'|null)=>void}){
   const page=Math.floor(wrist.pick/PAGE),shown=t.devices.slice(page*PAGE,(page+1)*PAGE);
   useEffect(()=>{
@@ -51,7 +51,8 @@ export function TechLine({tech:t,trail}:{tech:TechReadout;trail?:string|null}){
       <strong>{Math.ceil(bomb.seconds)} s · {Math.round(bomb.distance)} m</strong>
       <small>{bomb.safe?'Hors du souffle':'Dans le souffle · Fuyez à l’opposé'}{near==='destruct'?' · 7 puis 0 pour arrêter':''}</small>
     </div>}
-    {t.falcon!==null&&<small>Faucon · {Math.ceil(t.falcon)} s</small>}
+    {t.falcon!==null&&<small data-scout={t.scout??'orbit'}>Faucon · {t.scout==='follow'?'Suivi':t.scout==='watch'?'Veille':t.scout==='forward'?'En avant':'Orbite'} · {Math.ceil(t.falcon)} s · {t.marks} repère{t.marks===1?'':'s'}</small>}
+    {t.field.map(d=><small key={d.kind} data-field={d.kind}>{d.name} · {Math.round(d.distance)} m · {Math.ceil(d.seconds)} s{d.energy!==undefined?' · '+Math.ceil(d.energy)+'/48':''}</small>)}
     {t.shield&&<small>Bouclier ouvert</small>}
     {t.pearl>0&&<small>Voile de la bille · {Math.ceil(t.pearl)} s</small>}
     {t.trail&&<small>Piste · {trail??'Espèce prélevée'}</small>}

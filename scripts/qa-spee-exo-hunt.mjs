@@ -24,7 +24,7 @@ const server=createServer(async (req,res)=>{
   if(path==='/app.js')return send('text/javascript;charset=utf-8',js);
   if(path==='/app.css')return send('text/css;charset=utf-8',css);
   try{
-    if(!/^\/game\/(spee|the-pit\/campaign-rivals)\//.test(path)||path.includes('..'))throw 0;
+    if(!/^\/game\/(spee|models|the-pit\/campaign-rivals)\//.test(path)||path.includes('..'))throw 0;
     send(types[extname(path)]??'application/octet-stream',await readFile(join('public',path)));
   }catch{res.writeHead(404);res.end();}
 });
@@ -254,6 +254,8 @@ async function reserveHunt(id,name,views,then){
   await then?.(g);
   // Meet each of them face to face, then take the first one alive.
   const [n]=views[0][0].split('-'),near=async(who,far,side=0)=>page.evaluate(([i,d,side])=>window.speeReserve.meet(i,d,side),[who,far,side]);
+  // Each of them up close: the modelled bodies must have replaced the sculpted figures.
+  if(id==='vharuun')for(const [i,who] of [[0,'sere-voss'],[1,'marek-toll'],[2,'ilya-rhen']]){await near(i,4.2,1.3);await pause(420);await g.shot(n+'a-de-pres-'+who);}
   await near(1,15.6);await wait('[data-prey="marek-toll"][data-mode="aim"]');await pause(500);await g.shot(n+'b-en-joue-'+id);
   await near(0,2.1,1.5);await page.evaluate(()=>{const h=window.speeReserve.session.hunt,p=h.prey[0];p.stun=100;p.hp=12;p.mode='stunned';p.since=h.tick;p.until=h.tick+900;});
   await wait('[data-reserve-take]');await pause(700);await g.shot(n+'c-a-terre-'+id);await page.keyboard.down('e');await wait('[data-prey="sere-voss"][data-mode="taken"]');await page.keyboard.up('e');await pause(900);await g.shot(n+'d-captive-'+id);
@@ -289,6 +291,45 @@ async function arenaNight(){
   await page.getByRole('button',{name:'Revenir au conseil'}).click();await wait('[data-event="rang-1-relais"]:enabled');await page.getByRole('button',{name:'Rester sur le sable'}).first().click();
   await stand([-5,12],[4,-14]);await g.shot('261-cercle-et-cube');await stand([0,6],[0,-28]);await g.shot('262-tribune');await page.evaluate(()=>window.speeReserve.face(-62,64,'reserve-lune'));await pause(1800);await g.shot('263-lune');await stand([9,103],[0,91]);await g.shot('264-entrainement');await stand([3,95],[0,91]);await wait('[data-arena-hears]');
   await key('e');await wait('[data-arena="council"]');await page.locator('[data-arena-leave]').click();await wait('[data-spee="hangar"]');await pause(900);await g.shot('265-retour');await g.context.close();
+}
+/** The hall of the captives beside the ring: its aisle, the sleepers, the beast, the red room. `SPEE_QA_LIEUX` picks views. */
+async function captiveHall(){
+  const g=await open('captifs'),{page,key,pause}=g;page.setDefaultTimeout(150000);
+  await page.evaluate(s=>window.speeAboard(s),{x:19.4,z:129.8,yaw:-2.52});await page.evaluate(()=>window.speeMount());
+  await page.locator('[data-spee="atlas"]').waitFor({state:'attached'});await page.locator('[data-spee-action="interact"]').click();await pause(1200);
+  await page.getByText('Descendre à la Fosse').first().waitFor();await key('e');await page.locator('[data-arena="ground"]').waitFor({state:'attached'});await pause(3000);
+  const only=process.env.SPEE_QA_LIEUX?.split(',');
+  for(const [label,at,look,pitch,who] of [['500-nef-de-loin',[-128,8],[-176,48],.1],['501-entree',[-138,51],[-200,52],.12],['502-allee',[-166,54],[-200,51],.1],['503-dormeur',[-155.25,47.9],[-155.25,44],.06,'skene'],['504-dormeuse',[-174.75,47.9],[-174.75,44],.04,'dunn'],
+    ['505-sergent',[-174.75,56.1],[-174.75,60],.05,'amari'],['506-bete',[-197.5,52],[-205,52],.14,'bete'],['507-gardes-et-caisson',[-186.6,49],[-190.9,50.9],-.02],['508-chambre-rouge',[-157,56.5],[-160,66],.04],['509-lune',[-150,51],[-60,60],.1]]){
+    if(only&&!only.includes(label.slice(0,3)))continue;
+    await page.evaluate(([a,l,p])=>window.speeReserve.stand(a[0],a[1],l,p),[at,look,pitch]);await pause(who?4500:2600);
+    if(who)await page.locator(`[data-captive="${who}"]`).waitFor();await g.shot(label);
+  }
+  await g.context.close();
+}
+/** The old pyramid of the arena world: its face, its stair, its rooms, then the seal that moves its walls. Metres from its middle. */
+const pyramidViews=[['514-porche',[-22,50],[-22,20],.05],['515-couloir',[-22,27],[-22,0],.04],
+  ['516-gardiens',[-19,13],[-19,-8],.12],['517-gardien',[-23,3],[-28,3],.2],['518-sceau',[-19,8.5],[-19,2],-.5],['519-croisee',[-23,-9],[-30,-15],.05],['520-couloir-court',[-17,-10.7],[20,-10.7],.03],['521-couloir-long',[-17,-18.2],[20,-18.2],.03],
+  ['522-seuil',[0,-17],[0,-30],.12],['523-mere',[0,-23.4],[0,-30],.32],['524-mere-de-cote',[-10,-25],[0,-29.6],.24],['525-sarcophage',[19,8],[19,0],-.05],['526-trois-canons',[19,4.2],[19,1.4],-.62],['527-offrandes',[19,15.4],[19,24],.02],['528-dalle',[16,19.4],[18,17.5],-.5],['529-oeufs',[13,18],[9.4,16.6],-.35]],
+  // From outside, last: the storm of the first minutes has passed.
+  pyramidFaces=[['510-face',[6,104],[0,0],.16],['511-trois-quarts',[-70,84],[-6,0],.14],['512-escalier',[0,60],[0,0],.45],['513-sommet',[0,3],[0,90],-.25]];
+async function pyramidRooms(){
+  const g=await open('pyramide'),{page,key,pause}=g;page.setDefaultTimeout(150000);
+  await page.evaluate(s=>window.speeAboard(s),{x:19.4,z:129.8,yaw:-2.52});await page.evaluate(()=>window.speeMount());
+  await page.locator('[data-spee="atlas"]').waitFor({state:'attached'});await page.locator('[data-spee-action="interact"]').click();await pause(1200);
+  await page.getByText('Descendre à la Fosse').first().waitFor();await key('e');await page.locator('[data-arena="ground"]').waitFor({state:'attached'});await pause(3000);
+  const only=process.env.SPEE_QA_LIEUX?.split(','),stand=([u,v],[a,b],p=0)=>page.evaluate(([u,v,a,b,p])=>window.speeReserve.stand(u-160,v-100,[a-160,b-100],p),[u,v,a,b,p]);
+  for(const [label,at,look,pitch] of pyramidViews){if(only&&!only.includes(label.slice(0,3)))continue;await stand(at,look,pitch);await pause(2600);await g.shot(label);}
+  if(!only||only.includes('530')){
+    // The seal, then the slab that comes down in the short corridor while the long one stays open.
+    await stand([19,4.4],[19,0],-.3);await page.locator('[data-pyramid="sarcophage"]').waitFor();await key('e');await page.locator('[data-pyramid-next]').waitFor();await g.shot('530-sceau-presse');
+    await stand([4,-18.2],[14,-18.2],.02);await page.evaluate(()=>{window.speeArena.shift.clock+=43;});await page.waitForFunction(()=>window.speeReserve.country().tomb.gates[1]>.35,undefined,{timeout:150000});await g.shot('531-dalle-qui-descend');
+    await page.waitForFunction(()=>window.speeReserve.country().tomb.gates[1]===1,undefined,{timeout:150000});await g.shot('532-couloir-ferme');
+    const gates=await page.evaluate(()=>[...window.speeReserve.country().tomb.gates]);if(gates[0]!==0||gates[2]!==0)throw Error('Aucune issue : '+gates);
+  }
+  await page.evaluate(()=>window.speeReserve.later(150));
+  for(const [label,at,look,pitch] of pyramidFaces){if(only&&!only.includes(label.slice(0,3)))continue;await stand(at,look,pitch);await pause(2600);await g.shot(label);}
+  await g.context.close();
 }
 /** Down to the first city from the council of the hall: its quays, its streets, a word with those who live there, and back. */
 const cityViews=[['451-avenue',[186,100],[76,-138],.12],['452-carrefour',[40,164],[62,34],.1],['453-grand-escalier',[40,152],[40,74],.14],['454-panorama',[70,-129],[-60,300],-.1],['455-pyramide',[76,-40],[76,-138],.3],['456-temple',[-42,-126],[-42,-176],.1],
@@ -346,7 +387,7 @@ const scenes={
   },
   async charge(){
     const g=await open('charge');
-    await g.start({...home,animals:[stalker(13)],surveyed:['stalker']});
+    await g.start({...home,animals:[stalker(26)],surveyed:['stalker']});
     await g.meet('tell','05-annonce');await g.go();
     await g.at('[data-mode=charge]','06-charge');
     await g.context.close();
@@ -508,6 +549,94 @@ const scenes={
     await g.at('[data-mode=recover]','223-coup-porte');await g.pause(90);await g.shot('223-coup');await g.pause(500);await g.shot('224-essouffle');
     const all=await count();console.log('sons',JSON.stringify({told,all}));assert.ok(all.voices>told.voices);assert.ok(all.peak>.02&&all.peak<1,'niveau '+all.peak);
     await g.context.close();
+  },
+  /** The beasts of the campaign, met on the worlds where they live. */
+  async campagne(){
+    for(const [label,system,niche,name,body,moon] of [['gueule-cendre','system-cinder','stalker','Gueule-cendre volcanique',0],['traqueur','system-vardos','stalker','Traqueur Hell-Hound',1],['ravageur','system-eryndor','alpha','Ravageur à crête osseuse',0],['cryostalker','system-pelagos','alpha','Cryostalker alpha',0],['kalisk','system-oseris','alpha','Kalisk juvénile',1,true],['brute','system-kaail','stalker','Brute River Ghost',0,true]]){
+      const g=await open('campagne-'+label);g.page.setDefaultTimeout(90000);
+      await g.start({system,body,moon,lat:12,lon:-50,third:false,animals:[{...stalker(9),niche}],surveyed:[niche],hunt:{health:100,kits:1}});
+      await g.meet('tell','230-'+label);console.log(label);
+      assert.ok((await g.page.locator('body').innerText()).includes(name),name+' absent');
+      await g.context.close();
+    }
+  },
+  /** What flies, what hunts from under the ground, what heals: the body follows the rule. */
+  async dons(){
+    const only=process.env.SPEE_QA_LIEUX?.split(',');
+    for(const [label,system,niche,body,moon,up] of [['razorwing','system-kaail','stalker',0,false,.42],['vermine','system-umbra','stalker',0,false,.42],['rodeur','system-naraka','stalker',0,false,-.12],['cendre','system-cinder','stalker',0,false,-.12]]){
+      if(only&&!only.includes(label))continue;
+      const g=await open('dons-'+label);g.page.setDefaultTimeout(120000);
+      await g.start({system,body,moon,lat:12,lon:-50,third:false,animals:[{...stalker(9),niche}],surveyed:[niche],hunt:{health:100,kits:1}});
+      // High above, the level reticle never meets it: raise the eyes instead.
+      const facing=async(selector,pitch,shot)=>{await g.page.evaluate(q=>window.speeHold(q),selector);await g.page.waitForFunction(()=>window.speeHeld(),null,{polling:30});await g.turn(await g.page.evaluate(()=>Number(document.querySelector('[data-bearing]')?.dataset.bearing??0)),pitch,.5);await g.page.evaluate(()=>window.speeRedraw());await g.shot(shot);await g.go();};
+      await facing('[data-mode=tell]',up,'351-'+label+'-annonce');await g.turn(0,-up,.5);
+      await g.at('[data-mode=charge]','352-'+label+'-charge');await g.at('[data-mode=recover]','353-'+label+'-au-sol');
+      // Back to its circle: high above, or a ridge of earth that travels.
+      await g.page.waitForFunction(()=>!document.querySelector('[data-mode=recover]'),null,{polling:30});await g.pause(up>0?1300:750);await facing('[data-hunt-health]',up,'350-'+label+'-attend');console.log(label);
+      await g.context.close();
+    }
+  },
+  /** The guided first hunt: the tool in hand, a charge read to its end, then the hunter who already knows. */
+  async premiere(){
+    const g=await open('premiere'),{page}=g;page.setDefaultTimeout(60000);
+    await g.start({...home,party:null,third:false,animals:[stalker(11)],surveyed:['stalker'],hunt:{health:100,kits:1}});
+    await page.locator('[data-outing=tool]').waitFor();await g.shot('240-outil');
+    await g.key('o');await page.locator('[data-outing=read]').waitFor();
+    await g.at('[data-outing-read="1"]','241-une-charge-lue');await g.go();
+    await page.getByText('Je connais la chasse').evaluate(b=>b.click());await page.locator('[data-outing]').waitFor({state:'detached'});
+    await g.context.close();
+    const m=await open('premiere-tactile',{size:[844,390],touch:true});m.page.setDefaultTimeout(60000);
+    await m.start({...home,third:false,animals:[],hunt:{health:100,kits:1}});
+    await m.page.locator('[data-outing=tool]').waitFor();await m.shot('242-outil-tactile');await m.context.close();
+    const w=await open('premiere-blessee',{size:[844,390],touch:true});w.page.setDefaultTimeout(60000);
+    await w.start({...home,third:false,animals:[stalker(9)],surveyed:['stalker'],hunt:{health:60,kits:1}});
+    await w.page.locator('[data-hunt-action=hands],[data-hunt-other]').first().click();await w.page.locator('[data-hunt-action=hands]').click();
+    await w.page.locator('[data-outing=read]').waitFor();await w.at('[data-mode=tell]','243-lecture-tactile');await w.context.close();
+  },
+  /** The rank page: the elder hears two acts, the sentence freezes the rank, and the code of a world is said on the first step. */
+  async tribunal(){
+    for(const size of [[1280,800],[390,844]]){
+      const small=size[0]<400,end=small?'-390':'',g=await open('tribunal'+end,{size,touch:small}),{page,pause}=g;page.setDefaultTimeout(60000);const wait=s=>page.locator(s).first().waitFor({state:'attached'});
+      await page.evaluate(s=>window.speeHangar(s),{hung:6,carried:0,systems:[home.system],faults:['nursing','helpless']});await page.evaluate(()=>window.speeMount());await wait('[data-spee="atlas"]');
+      await page.locator('[data-spee-action="interact"]').click();await wait('[data-spee="hangar"]');await pause(500);
+      await page.getByRole('button',{name:'L’ancien vous attend'}).waitFor();await g.shot('249-appele'+end);await page.locator('[data-spee-action="trophies"]').click();
+      await wait('[data-hearing="2"]');await pause(300);await g.shot('250-audience'+end);
+      assert.equal(await page.evaluate(()=>{const d=document.querySelector('[role=dialog]');return d.scrollWidth>d.clientWidth;}),false);
+      await page.locator('[data-plea="deny"]').evaluate(b=>b.click());await wait('[data-sentence="3"]');await wait('[data-honor-frozen]');await pause(300);await g.shot('251-reparation'+end);
+      await page.getByRole('button',{name:'Appels',exact:true}).evaluate(b=>b.click());await wait('[data-calls-shunned]');await g.context.close();
+    }
+    const g=await open('code');g.page.setDefaultTimeout(60000);await g.start({...home,third:true,animals:[],hunt:{health:100,kits:1}});
+    await g.page.getByText('Code de ce monde').waitFor();await g.shot('252-code-du-monde');await g.context.close();
+  },
+  /** The pod of an outlaw, the outlaw in bonds, an enforcer behind an outcast, then the page of one without a clan. */
+  async mandat(){
+    const pick=(process.env.SPEE_QA_LIEUX??'capsule,liens,justicier,page').split(','),state=p=>p.evaluate(()=>({...document.querySelector('[data-banned]')?.dataset}));
+    if(pick.includes('capsule')){
+      const g=await open('capsule'),{page}=g;page.setDefaultTimeout(90000);await g.start({...home,mandate:'pod',third:true,animals:[],hunt:{health:100,kits:1}});await g.pause(1200);await g.shot('253-capsule');
+      for(let i=0;i<80&&!await page.locator('[data-exo-action="errand"]').count();i++){const t=await page.evaluate(()=>document.querySelector('[data-mission-turn]')?.dataset.missionTurn);if(Math.abs(+t)>.1)await g.turn(+t);await page.keyboard.down('w');await g.pause(350);await page.keyboard.up('w');}
+      await g.pause(300);await g.shot('254-lire');await g.key('e');await page.getByText('« ').first().waitFor();await g.pause(200);await g.shot('255-cap');await g.context.close();
+    }
+    for(const [name,extra] of [['liens',{mandate:'lair'}],['justicier',{outcast:true}]]){
+      if(!pick.includes(name))continue;
+      const g=await open(name),{page}=g;page.setDefaultTimeout(90000);
+      await g.start({...home,...extra,...name==='justicier'?{sky:{exile:0,biome:'',sun:.4,fall:0}}:{},third:true,animals:[],hunt:{health:100,kits:3},away:60,meetS:3,meetM:14,meetHp:70,meetHarm:3});
+      await page.locator('[data-banned]').first().waitFor({state:'attached'});let called=false,shot=false;
+      for(let i=0;i<500;i++){
+        const d=await state(page);if(d.banned==='down')break;if(d.bannedTurn&&Math.abs(+d.bannedTurn)>.06)await g.turn(+d.bannedTurn);
+        if(await page.locator('[data-banned-call]').count()&&!called){called=true;await g.shot(name==='liens'?'256-defi':'259-justicier');await g.key('e');await g.pause(500);continue;}
+        if(+d.bannedDistance>3){await page.keyboard.down('w');await g.pause(+d.bannedDistance>8?400:120);await page.keyboard.up('w');}
+        else{if(!shot){shot=true;await g.shot(name==='liens'?'257-duel':'260-duel');}await g.key(i%2?'1':'f');await g.pause(160);}
+      }
+      await page.locator('[data-banned-gather]').waitFor({timeout:30000}).catch(()=>{});
+      for(let i=0;i<30&&!await page.locator('[data-banned-gather]').count();i++){const d=await state(page);if(d.bannedTurn)await g.turn(+d.bannedTurn);await page.keyboard.down('w');await g.pause(150);await page.keyboard.up('w');}
+      await g.shot(name==='liens'?'258-a-genoux':'261-a-genoux');const text=page.getByText(name==='liens'?'est lié':'reprend son arme');await page.keyboard.down('e');await text.first().waitFor();await page.keyboard.up('e');await g.pause(700);await g.shot(name==='liens'?'258-lie':'262-repart');await g.context.close();
+    }
+    if(pick.includes('page')){
+      const g=await open('sans-clan'),{page}=g;page.setDefaultTimeout(60000);await page.evaluate(s=>window.speeHangar(s),{hung:16,carried:0,systems:[home.system]});await page.evaluate(()=>window.speeMount());await page.locator('[data-spee-action="interact"]').click();
+      await page.locator('[data-spee-action="trophies"]').click();await page.getByRole('button',{name:'Rang',exact:true}).click();await page.locator('[data-leave]').click();await g.pause(200);await g.shot('263-partir');
+      await page.getByRole('button',{name:'Appels',exact:true}).click();await g.pause(300);await g.shot('264-mandats');
+      await page.getByRole('button',{name:'Rang',exact:true}).click();await page.locator('[data-leave]').click();await page.locator('[data-leave-sure]').click();await page.locator('[data-exile]').waitFor();await g.pause(200);await g.shot('265-sans-clan');await g.context.close();
+    }
   },
   async rivale(){
     const g=await open('rivale'),{page}=g;
@@ -884,6 +1013,8 @@ const scenes={
   },
   async salles(){await clanRooms(['porte','salle']);},
   async arene(){await arenaNight();},
+  async captifs(){await captiveHall();},
+  async pyramide(){await pyramidRooms();},
   async cite(){await firstCity();},
   async reserve(){await reserveHunt('vharuun','Vharuun',[['220-racines',[-392,112],[-250,20]],['221-cercle',[380,300],[448,318]],['222-balise',[580,-150],[612,-178]],['223-gue',[60,150],[110,60]]]);},
   async reserveavar(){await reserveHunt('avar-kesh','Avar’Kesh',[['225-couronnes',[-172,-228],[-60,-160]],['226-charnier',[190,215],[240,250]],['227-balise-avar',[525,-10],[560,-28]]]);},
@@ -901,8 +1032,8 @@ const scenes={
     await page.evaluate(s=>window.speeAboard(s),{x:0,z:133.4,yaw:Math.PI});await page.evaluate(()=>window.speeMount());
     await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1500);
     const purse=()=>page.evaluate(()=>localStorage.getItem('spee.exo.hunt')),before=await purse();
-    await page.keyboard.down('w');await page.getByText('Rejoindre le parti de guerre').first().waitFor();await page.keyboard.up('w');await g.shot('210-porte-de-guerre');
-    await key('e');await wait('[data-siege="briefing"]');await pause(2500);await g.shot('211-conseil');
+    await page.keyboard.down('w');await page.getByText('Conseil de guerre').first().waitFor();await page.keyboard.up('w');await g.shot('210-porte-de-guerre');
+    await key('e');await page.getByRole('button',{name:'Siège d’entraînement'}).click();await wait('[data-siege="briefing"]');await pause(2500);await g.shot('211-conseil');
     await page.getByRole('button',{name:'Lancer l’assaut'}).click();await wait('[data-siege="approche"]');
     for(const n of [1,2,3]){await key(String(n));await key('v');await key('e');}
     await wait('[data-squad="lanciers"][data-mode="advance"]');await wait('[data-squad="combistick"][data-mode="advance"]');await pause(2500);await g.shot('212-ordres');
@@ -915,12 +1046,33 @@ const scenes={
     assert.equal(await purse(),before);
     await g.context.close();
   },
+  /** The war map, then each battle of SPEE_QA_BATAILLES (all by default) on its own ground, and the news brought back. */
+  async conquete(){
+    const g=await open('conquete'),{page,key,pause}=g;page.setDefaultTimeout(120000);const wait=s=>page.locator(s).first().waitFor({state:'attached'}),board=()=>page.evaluate(()=>({...document.querySelector('[data-battle]')?.dataset}));
+    const [clan,entropy]=(process.env.SPEE_QA_GUERRE||'gardiens-des-hautes-branches/7').split('/');
+    await page.evaluate(s=>window.speeAboard(s),{x:0,z:135.4,yaw:Math.PI});await page.evaluate(([c,n,won])=>window.speeWar(c,n,won),[clan,+entropy,process.env.SPEE_QA_BATAILLES==='duel']);await page.evaluate(()=>window.speeMount());
+    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await page.getByText('Conseil de guerre').first().waitFor();
+    await key('e');await wait('[data-conquest="council"]');await pause(6000);await g.shot('360-carte');
+    const kinds=await page.evaluate(()=>[...new Set([...document.querySelectorAll('[data-war-kind]')].map(b=>b.dataset.warKind))]),asked=(process.env.SPEE_QA_BATAILLES||kinds.filter(k=>k!=='siege'&&k!=='duel').join()).split(',');console.log(kinds.join(' '));
+    let n=361;for(const kind of asked){
+      await page.locator(`[data-war-kind="${kind}"]:not([data-done])`).first().evaluate(b=>b.click());await pause(2600);if(n===361)await g.shot(n+++'-point-choisi');
+      await page.getByRole('button',{name:'Débarquer'}).click();await wait('[data-battle]');await pause(5000);await g.shot(`${n++}-${kind}-depose`);
+      // Towards the place, close enough to see its works, without a blow.
+      const from=await board();console.log(kind,JSON.stringify(from));
+      if(kind!=='hunt'){for(let i=0;i<9;i++){const b=await board();if(b.battle!==kind||+b.battleZ<(process.env.SPEE_QA_PRES??46))break;await page.keyboard.down('Shift');await page.keyboard.down('w');await pause(1100);await page.keyboard.up('w');await page.keyboard.up('Shift');}
+        await pause(700);await g.shot(`${n++}-${kind}-place`);console.log(JSON.stringify(await board()));}
+      const back=page.getByRole('button',{name:'Sonner le repli'});if(await back.count())await back.evaluate(b=>b.click());
+      await wait('[data-conquest="retreat"],[data-conquest="defeat"]');if(kind===asked[0]){await pause(1500);await g.shot(`${n++}-compte-rendu`);}
+      await page.getByRole('button',{name:'Revenir à la carte'}).click();await wait('[data-conquest="council"]');
+    }
+    await page.getByRole('button',{name:'Revenir au vaisseau'}).click();await wait('[data-spee="hangar"]');await g.context.close();
+  },
   async siegetactile(){
     const g=await open('siegetactile',{size:[390,844],touch:true}),{page,pause}=g;page.setDefaultTimeout(60000);
     const wait=s=>page.locator(s).first().waitFor({state:'attached'});
     await page.evaluate(s=>window.speeAboard(s),{x:0,z:135.4,yaw:Math.PI});await page.evaluate(()=>window.speeMount());
-    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await page.getByText('Rejoindre le parti de guerre').first().waitFor();
-    await page.locator('[data-spee-action="interact"]').click();await wait('[data-siege="briefing"]');await pause(1500);await g.shot('216-conseil-tactile');
+    await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await page.getByText('Conseil de guerre').first().waitFor();
+    await page.locator('[data-spee-action="interact"]').click();await page.getByRole('button',{name:'Siège d’entraînement'}).click();await wait('[data-siege="briefing"]');await pause(1500);await g.shot('216-conseil-tactile');
     await page.getByRole('button',{name:'Lancer l’assaut'}).tap();await wait('[data-siege="approche"]');await page.locator('[data-squad="boucliers"]').tap();await page.locator('[data-war=advance]').tap();
     await wait('[data-squad="boucliers"][data-mode="advance"]');await pause(1500);await g.shot('217-siege-tactile');await g.context.close();
   },
@@ -1398,6 +1550,39 @@ const scenes={
       (report.chien??={})[breed]={state:await state(),distance:Number(await page.locator('[data-hound]').getAttribute('data-hound-distance'))};
       await g.key('y');await page.locator('[data-hound-order=heel]').waitFor();
       await g.context.close();
+    }
+  },
+  /** Saar and Vek: out of the shuttle, on the trail, around the beast, in the way of a charge, down and tended, then on their page. */
+  async compagnons(){
+    const pick=(process.env.SPEE_QA_LIEUX??'suivre,piste,couvrir,soin,page,tactile').split(','),near={...home,third:true,party:['saar','vek'],sky:{biome:process.env.SPEE_QA_BIOME||'jungle',sun:.6,cover:.25},quality:process.env.SPEE_QA_QUALITY||'high'};
+    const there=p=>p.locator('[data-party="2"]').waitFor(),face=async(g,id)=>{for(let i=0;i<4;i++){const t=await g.page.locator('[data-partner='+id+']').getAttribute('data-partner-turn');if(Math.abs(+t)>.15)await g.turn(+t,0,.5);}};
+    if(pick.includes('suivre')){
+      const g=await open('compagnons',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(200000);await g.start({...near,animals:[],hunt:{health:100,kits:1}});await there(page);
+      await g.pause(3500);await face(g,'saar');await g.pause(600);await g.shot('270-a-vos-cotes');await face(g,'vek');await g.pause(400);await g.shot('271-vek');
+      await page.keyboard.down('w');await g.pause(1500);await g.shot('272-en-marche');await page.keyboard.up('w');await g.context.close();
+    }
+    if(pick.includes('piste')){
+      const g=await open('piste',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(400000);await g.start({...near,animals:[stalker(34,0)],hunt:{health:100,kits:1}});await there(page);await page.getByRole('button',{name:'Je connais la chasse'}).click();
+      await g.key('i');await page.locator('[data-party-order=track]').waitFor();
+      await page.locator('[data-party-point]').waitFor();await face(g,'vek');await g.pause(400);await g.shot('273-vek-montre');
+      await g.key('i');await page.locator('[data-party-holds]').waitFor();const sight=async()=>{for(let i=0;i<4;i++){const a=await page.locator('[data-party-prey]').getAttribute('data-party-prey',{timeout:9000}).catch(()=>0);if(Math.abs(+a)>.1)await g.turn(+a,0,.5);}};await sight();
+      for(let i=0;i<14&&+(await page.locator('[data-party-prey-distance]').getAttribute('data-party-prey-distance').catch(()=>0))>11;i++){await page.keyboard.down('w');await g.pause(700);await page.keyboard.up('w');}
+      await sight();await g.shot('274-le-verrou');await g.context.close();
+    }
+    if(pick.includes('couvrir')){
+      const g=await open('couvrir',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(200000);await g.start({...near,animals:[stalker(13)],hunt:{health:100,kits:1}});await there(page);await page.getByRole('button',{name:'Je connais la chasse'}).click({timeout:9000}).catch(()=>{});
+      await g.key('Shift+I');await page.locator('[data-party-order=guard]').waitFor();await g.turn(.5,0,.5);await page.getByText('brise la charge').first().waitFor();await g.shot('275-charge-brisee');await g.context.close();
+    }
+    if(pick.includes('page')){
+      const g=await open('page-compagnons',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(90000);await g.start({...near,party:['vek'],animals:[],hunt:{health:100,kits:1}});
+      await page.keyboard.press('l');await page.getByRole('button',{name:'Chasseur',exact:true}).click();await g.pause(400);await g.shot('276-page');
+      await page.locator('[data-partner-ask=saar]').click();await page.locator('[data-partner-ask=saar][aria-pressed=true]').waitFor();
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.party'))),{version:1,along:['saar','vek']});await g.context.close();
+    }
+    if(pick.includes('tactile'))for(const [name,size] of [['portrait',[390,844]],['couche',[844,390]]]){
+      const g=await open('compagnons-'+name,{size,touch:true}),{page}=g;page.setDefaultTimeout(120000);await g.start({...near,party:null,quality:'eco',animals:[],hunt:{health:100,kits:1}});await there(page);
+      await page.locator('[data-outing]').waitFor();await g.pause(400);await g.shot('277-'+name);await page.getByRole('button',{name:'Ordres',exact:true}).click();await g.pause(200);await g.shot('278-ordres-'+name);
+      await page.locator('[data-party-act=guard]').click();await page.locator('[data-party-order=guard]').waitFor();await g.context.close();
     }
   },
   /** Three horned hounds: beside the hunter, then all around the beast. */

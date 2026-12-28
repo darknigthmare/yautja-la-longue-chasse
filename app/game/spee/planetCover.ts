@@ -1,6 +1,7 @@
 import * as T from 'three';
-import { cityPaving, citySurveys } from './planetObstacles.ts';
+import { cityIndexes, cityPaving } from './planetObstacles.ts';
 import { FrustumBatch } from './FrustumBatch.ts';
+import { pebble } from './fieldStone.ts';
 import type { Chart } from './planetGrid.ts';
 
 function blades() {
@@ -77,6 +78,11 @@ function coverMaterial(grass:boolean) {
       transformed.xz+=vec2(dot(axis,drift),dot(vec2(-axis.y,axis.x),drift))*position.y*position.y;
       `:''}
       transformed*=factor;`);
+    // A blade against the sun lets a yellower light through.
+    if(grass)shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+      #if NUM_DIR_LIGHTS > 0
+      reflectedLight.directDiffuse+=directionalLights[0].color*diffuseColor.rgb*vec3(1.05,1.,.45)*.42*max(0.,dot(-normal,directionalLights[0].direction));
+      #endif`);
   };
   return {material,time};
 }
@@ -97,7 +103,7 @@ export class GroundCover {
   private rock=coverMaterial(false);
   private grass=new T.InstancedMesh(blades(),this.foliage.material,2704);
   private herbs=new T.InstancedMesh(rosette(),this.foliage.material,640);
-  private pebbles=new T.InstancedMesh(new T.DodecahedronGeometry(1),this.rock.material,600);
+  private pebbles=new T.InstancedMesh(pebble(),this.rock.material,600);
   private readonly batch=new FrustumBatch();
   // Originals stay resident in every direction. Only the compacted prefix
   // of each instanced geometry is uploaded when the visibility mask changes.
@@ -112,6 +118,11 @@ export class GroundCover {
   private readonly eye=new T.Vector3();
   private revision=0;
   private resident=0;
+  // Reuse the overlapping part of the 48 m window, including rejected
+  // positions. A 6 m eastward step replaces just the exposed crescent.
+  private samples=new Array<{i:number;j:number;p:ReturnType<Chart['project']>;paved:boolean}>(48*48);
+  private districts:ReturnType<typeof cityIndexes>=[];
+  readonly sampling={fresh:0,reused:0};
   private submitted=0;
   private chart?:Chart;
   private x=NaN;
@@ -207,7 +218,22 @@ export class GroundCover {
     this.foliage.material.emissive.setHex(thermal?0x052a46:0);
     this.rock.material.emissive.copy(this.foliage.material.emissive);
     const cx=Math.round(east/6)*6,cz=Math.round(south/6)*6;
-    if(this.chart===chart && this.x===cx && this.z===cz) return this.compact(camera);
+    this.sampling.fresh=this.sampling.reused=0;
+    const center=chart.foot(cx,cz);
+    const surveys=cityIndexes(center.lat,center.lon,48);
+    const same=this.chart===chart&&surveys.length===this.districts.length&&surveys.every((s,i)=>s===this.districts[i]);
+    if(same&&this.x===cx&&this.z===cz)return this.compact(camera);
+    // PlanetCity finishes these indexes in bounded steps. Do not force
+    // thousands of road segments into the touchdown frame.
+    for(const survey of surveys)if(!survey.ready){
+      survey.advance();
+      if(!survey.ready){
+        if(this.chart===chart&&cx===this.x&&cz===this.z)return this.compact(camera);
+        this.root.visible=false;return;
+      }
+    }
+    if(!same){this.samples.length=0;this.samples.length=48*48;}
+    this.districts=surveys;
     this.x=cx;this.z=cz;this.chart=chart;
     this.center.set(cx,cz);
     this.pixels.fill(0);
@@ -215,8 +241,6 @@ export class GroundCover {
     const seed0=Math.floor(chart.matrix.elements[12])^Math.floor(chart.matrix.elements[14]);
     this.grass.count=this.pebbles.count=this.herbs.count=0;
     // The full 24 m patch fits inside this window, including shoulders.
-    const center=chart.foot(cx,cz);
-    const surveys=citySurveys(center.lat,center.lon,48);
     for(let j=cz-24;j<cz+24;j++) for(let i=cx-24;i<cx+24;i++) {
       if((j-cz)**2+(i-cx)**2>24*24) continue;
       let seed=Math.imul(i,0x6c078965)^Math.imul(j,0x5f356495)^Math.imul(seed0,0x27d4eb2d);
@@ -225,9 +249,16 @@ export class GroundCover {
         return (seed>>>0)/4294967296;
       };
       const x=i+random(),z=j+random();
-      const p=chart.project(x,z);
+      const slot=(i%48+48)%48+48*((j%48+48)%48);
+      let sample=this.samples[slot];
+      if(!sample||sample.i!==i||sample.j!==j){
+        const p=chart.project(x,z);
+        this.samples[slot]=sample={i,j,p,paved:cityPaving(p.lat,p.lon,surveys)};
+        this.sampling.fresh++;
+      }else this.sampling.reused++;
+      const {p}=sample;
       // Entire tufts and pebbles must clear the bank, even on high lakes.
-      if(p.wet || p.shore<.65 || (p.harbour&&p.harbour>.45&&p.height<13&&p.shore<13) || cityPaving(p.lat,p.lon,surveys)) continue;
+      if(p.wet || p.shore<.65 || (p.harbour&&p.harbour>.45&&p.height<13&&p.shore<13) || sample.paved) continue;
       const style=p.biome,ice=style==='ice';
       const rocky=style==='mountain'||style==='desert'||ice;
       const rock=random()<(rocky?.19:.06);
@@ -263,6 +294,7 @@ export class GroundCover {
   }
 
   dispose() {
+    this.districts=[];this.samples.length=0;
     this.batch.dispose();
     this.contacts.dispose();
     for(const mesh of [this.pebbles,this.grass,this.herbs]) {

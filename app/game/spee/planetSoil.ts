@@ -1,4 +1,4 @@
-import {satelliteShader,satelliteUniforms} from './globeDetail.ts';
+import {horizonShader,satelliteShader,satelliteUniforms} from './globeDetail.ts';
 import * as T from 'three';
 import type {PlanetClouds} from './PlanetClouds.ts';
 import {cloudFunctions} from './planetWeather.ts';
@@ -95,6 +95,7 @@ void main(){
 
 const fragmentShader=`
 ${satelliteShader}
+${horizonShader}
 uniform sampler2D noiseMap,earthDay,earthNight,contacts;
 uniform sampler2D shoreTile;
 uniform vec2 shoreCenter;
@@ -110,6 +111,27 @@ varying vec3 soil;
 varying vec2 dock;
 varying float cloudShade;
 uniform int weatherTier;
+uniform vec4 localFront,indirect;
+#ifdef SUN_SHADOW
+uniform highp sampler2DShadow sunShadow;
+uniform mat4 sunShadowAt;
+#endif
+// Share of the sun that reaches the ground past what stands on it.
+float sunOpen(){
+#ifdef SUN_SHADOW
+  vec4 c=sunShadowAt*vec4(world,1.);
+  vec2 rim=smoothstep(vec2(0.),vec2(.06),c.xy)*smoothstep(vec2(1.),vec2(.94),c.xy);
+  if(rim.x*rim.y<=0.||c.z>1.)return 1.;
+  float turn=6.2831853*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),sum=0.;
+  for(int i=0;i<8;i++){
+    float a=turn+float(i)*2.3999632;
+    sum+=texture(sunShadow,vec3(c.xy+vec2(cos(a),sin(a))*sqrt((float(i)+.5)/8.)*.0011,c.z-.0006));
+  }
+  return mix(1.,sum/8.,rim.x*rim.y);
+#else
+  return 1.;
+#endif
+}
 ${oceanModes}
 ${oceanReflection}
 ${oceanShore}
@@ -181,16 +203,25 @@ void main(){
       lights=city*city*farMix*(1.-day);
     }
   }
+  float photo=0.;
   if(satelliteFrame.w>.5&&thermal<.5&&dry>0.){
     vec3 n=normalize(geo);
     vec2 uv=vec2(atan(n.y,n.x+1.e-10)*.15915494,asin(clamp(n.z,-1.,1.))*.31830989)+.5;
     vec4 survey=satelliteNear(uv,world);
+    if(survey.a<.999&&horizonFrame.w>.5){
+      vec4 wide=horizonNear(uv,world);
+      survey=vec4(mix(wide.rgb,survey.rgb,survey.a),max(survey.a,wide.a));
+    }
     // At walking height preserve real colours where close photographs
     // resolve them. Coarser imagery contributes only at longer distances.
     float texel=satelliteCurve.w;
     float closeWeight=1.-smoothstep(.20,2.,texel);
     float resolved=mix(smoothstep(2.*texel,35.*texel,reach),.96,closeWeight);
-    base=mix(base,survey.rgb,survey.a*dry*.93*resolved);
+    photo=survey.a*dry*resolved;
+    // Woods come out nearly black and blue in these pictures: give the shade of the leaves some light back.
+    float luma=dot(survey.rgb,vec3(.3,.6,.1));
+    survey.rgb+=vec3(.016,.024,.002)*(1.-smoothstep(.01,.09,luma));
+    base=mix(base,survey.rgb,photo*.93);
   }
   vec3 sum=vec3(0.);
   float detail=1.-farMix;
@@ -203,7 +234,8 @@ void main(){
       vec4 patchwork=texture2D(noiseMap,twist*metric/337.+warp*.96);
       vec4 bed=texture2D(noiseMap,metric/18.+patchwork.r*.31);
       vec4 fine=texture2D(noiseMap,twist*metric/1.76+bed.r*.14);
-      float stone=smoothstep(.003,.051,slope);
+      // Turf and woods hold up to some twenty degrees; a photograph already shows its own rock.
+      float stone=smoothstep(.05,.2,slope)*(1.-.8*photo);
       float ridge=abs(bed.r-.48);
       float veins=(1.-smoothstep(.004,.038+fwidth(bed.r),ridge))*(1.-smoothstep(.06,.45,length(fwidth(metric))));
       vec3 rock=mix(vec3(.26,.26,.27),vec3(.68,.65,.56),patchwork.r);
@@ -215,7 +247,7 @@ void main(){
         float snow=smoothstep(.53,.71,exposed-.67*slope);
         vec3 scree=mix(vec3(.23,.27,.25),vec3(.54,.55,.57),bed.r);
         scree*=1.-veins*.36;
-        ground=mix(ground,mix(scree,vec3(.79,.86,.92),snow),palette.w);
+        ground=mix(ground,mix(scree,vec3(.79,.86,.92),snow),palette.w*(1.-.85*photo));
       }
       ground=mix(ground,sand,.51*beach*(1.-soil.z));
       // A strand a few metres wide, its edge broken by the dune grass.
@@ -259,16 +291,24 @@ void main(){
       }
       base=mix(base,ground,detail);
     }
+    float open=sunOpen();
     float diffuse=max(0.,dot(sunlight,normal));
-    float bounce=.33+.24*normal.y;
+    // Nearby upward slopes see the sky, tilted faces see more of the
+    // surrounding soil. Fade the camera probe before the distant rings.
+    float localLight=1.-smoothstep(80.,1600.,reach);
+    float bounce=(.33+.24*normal.y)*mix(1.,indirect.w,localLight*.72);
+    vec3 fill=indirect.rgb*localLight*(.08+.39*slope);
+    float wet=localFront.y*(1.-soil.z)*(1.-smoothstep(250.,3500.,reach));
     vec3 warm=mix(vec3(1.,.61,.38),vec3(1.,.99,.91),smoothstep(.0,.42,light));
-    sum=base*base*(vec3(.014,.025,.054)+day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94*(1.-.59*cloudShade)))+lights;
+    sum=base*base*(1.-.29*wet)*(vec3(.014,.025,.054)+fill+vec3(.22,.26,.34)*localFront.z+
+      day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94*(1.-.59*cloudShade)*(1.-.32*localFront.y)*open))+lights;
+    if(wet>.01)sum+=day*wet*(1.-soaked)*vec3(.18,.22,.29)*pow(1.-clamp(dot(normal,view),0.,1.),4.);
     if(soaked>.01){
       vec3 film=normalize(mix(up,normal,.25));
       float sheen=pow(1.-clamp(dot(view,film),0.,1.),4.)*soaked;
       vec3 mirrored=reflect(-view,film);
       sum=mix(sum,reflectSky(mirrored,up,light)*(.03+.9*day),.58*sheen);
-      sum+=warm*pow(clamp(dot(sunlight,mirrored),0.,1.),90.)*soaked*day*(1.-.85*cloudShade)*.5;
+      sum+=warm*pow(clamp(dot(sunlight,mirrored),0.,1.),90.)*soaked*day*(1.-.85*cloudShade)*.5*open;
     }
     if(farMix>0.) {
       vec2 broad=metric/118000.;
@@ -279,7 +319,8 @@ void main(){
   }
   if(dry<1.) {
     vec3 water=mix(vec3(.030,.235,.375),vec3(.10,.50,.55),beach*.8);
-    vec3 fresh=mix(vec3(.068,.34,.39),vec3(.18,.48,.42),max(.55*river,beach));
+    // Rivers carry silt: green and brown in the plain, clearer on the shoals.
+    vec3 fresh=mix(mix(vec3(.068,.34,.39),vec3(.18,.48,.42),beach),mix(vec3(.155,.265,.235),vec3(.27,.36,.27),beach),max(river,smoothstep(1.05,1.6,waterData.y)));
     water=mix(water,fresh,inland);
     vec3 wave=up;
     float froth=0.;
@@ -378,11 +419,12 @@ void main(){
     float glitter=mix(pow(specular,220.)+.8*pow(specular,680.),.50*pow(specular,74.),rough)+.37*pow(specular,38.);
     vec3 sky=reflectSky(reflected,up,light);
     vec3 sea=mix(water*water,sky,.065-.035*inland+(.68+.06*inland)*fresnel);
-    sea*=1.+gust*.34;
+    sea*=1.+gust*.34-.17*localFront.y;
+    sea+=vec3(.18,.23,.31)*localFront.z;
     sea+=vec3(.045,.34,.27)*glow*(1.-fresnel);
     vec3 sunTint=mix(vec3(1.,.42,.13),vec3(1.,.88,.69),smoothstep(.0,.34,light));
     sea=(sea+vec3(.67,.81,.84)*min(1.,froth))*(1.-.29*cloudShade);
-    sea=(sea+sunTint*glitter*(1.-.85*cloudShade)*1.5)*(.025+day*.94);
+    sea=(sea+sunTint*glitter*(1.-.85*cloudShade)*1.5*sunOpen())*(.025+day*.94);
     // Floating pack ice is a visual cover. Water remains non-landable.
     float polar=(1.-inland)*smoothstep(.963,.988,normalize(geo).z);
     if(polar>0.) {
@@ -408,7 +450,7 @@ export function soilShader(contacts:T.Texture,center:T.Vector2,day?:T.Texture,ni
   const noise=reliefNoise();
   const uniforms={
     ...T.UniformsUtils.clone(T.UniformsLib.fog),...satelliteUniforms,
-    ...weather??{weatherTier:{value:0},cloudSolar:{value:new T.Vector3()},cloudImage:{value:null},
+    ...weather??{indirect:{value:new T.Vector4(0,0,0,1)},localFront:{value:new T.Vector4()},weatherTier:{value:0},cloudSolar:{value:new T.Vector3()},cloudImage:{value:null},
       cloudNoise:{value:null},cloudSpin:{value:new T.Vector2(1,0)},localCover:{value:0}},
     hasWeather:{value:!!weather},swell:{value:swellUniforms()},
     earthBasis:{value:new T.Matrix4()},center:{value:new T.Vector2()},heightScale:{value:0},
@@ -416,6 +458,7 @@ export function soilShader(contacts:T.Texture,center:T.Vector2,day?:T.Texture,ni
     contacts:{value:contacts},coverCenter:{value:center},dockCenter:{value:new T.Vector3()},
     shoreTile:{value:tile?.map??noise},shoreCenter:{value:tile?.center??new T.Vector2()},hasTile:{value:tile?1:0},
     hasMap:{value:day?1:0},hasNight:{value:night?1:0},clockTime:{value:0},
+    sunShadow:{value:null as T.Texture|null},sunShadowAt:{value:new T.Matrix4()},
     sunlight:{value:new T.Vector3()},thermal:{value:0},fadeStart:{value:65000},opacity:{value:1},
   };
   const shader=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms,

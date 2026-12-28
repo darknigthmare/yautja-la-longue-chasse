@@ -2,6 +2,7 @@ import * as T from 'three';
 import {bend, poses, type Pose} from './ExoBannedView';
 import {animateHunter} from './models';
 import {bear, human, muzzle, type HumanLook} from './humanPrey';
+import {dressHuman, wearPose, type HumanSkin} from './humanSkin';
 import {unmask, yautja} from './yautjaHunter';
 import {kinAt} from './exoReserveSession';
 import {inPlay, preyOf, type Prey} from './reservePrey';
@@ -39,7 +40,8 @@ export class ExoPreyView {
     const had = this.bodies.get(p.id); if (had) return had;
     const who = preyOf(p.id), group = human(who.look as HumanLook, 1.7 + (p.id.length % 5) * .025), mats = new Set<T.MeshStandardMaterial>(), bonds = new T.Mesh(new T.TorusGeometry(.075, .012, 7, 18), new T.MeshStandardMaterial({color: 0x9c5a2c, metalness: .7, roughness: .4, emissive: 0xff3a10, emissiveIntensity: .8}));
     group.traverse(o => { if (o instanceof T.Mesh) mats.add(o.material as T.MeshStandardMaterial); }); bonds.position.set(0, .02, .2); bonds.rotation.x = 1.2; group.children[0].add(bonds);
-    const b: Body = {group, mats: [...mats], now: {...poses.rest}, gait: p.n, aim: 0, low: 1, laid: 0, kick: 0, bonds, round: -1}; this.bodies.set(p.id, b); this.root.add(group); return b;
+    const b: Body = {group, mats: [...mats], now: {...poses.rest}, gait: p.n, aim: 0, low: 1, laid: 0, kick: 0, bonds, round: -1}; this.bodies.set(p.id, b); this.root.add(group);
+    void dressHuman(group, p.id, skin => { b.mats.forEach(m => m.dispose()); b.mats = skin.mats; }); return b;
   }
   update(scene: ReserveScene | null | undefined, v: PreyFrame) {
     this.root.visible = !!scene;
@@ -58,13 +60,14 @@ export class ExoPreyView {
       const armed = h.order.armed && !down && p.mode !== 'taken' && p.mode !== 'board', gun = group.userData.gun as T.Group; gun.visible = armed;
       b.aim = damp(b.aim, Number(p.mode === 'aim'), 8, v.dt); b.low = damp(b.low, Number(!moving), 5, v.dt); b.kick = damp(b.kick, 0, 14, v.dt);
       if (p.mode === 'aim' && p.round !== b.round) { if (p.round > 0) b.kick = 1; b.round = p.round; } else if (p.mode !== 'aim') b.round = 0;
-      if (armed) { bear(group, b.aim, b.low, b.kick); if (b.aim > .5) trunk.rotation.y = 0; }
+      const skin = group.userData.skin as HumanSkin | undefined; if (armed) { if (!skin) bear(group, b.aim, b.low, b.kick); if (b.aim > .5) trunk.rotation.y = 0; }
+      wearPose(group, v.camera.position.distanceTo(b.spot!), armed, b.aim, b.kick, v.time + p.n);
       b.laid = damp(b.laid, Number(down), 6, v.dt); if (b.laid > .01) { group.rotateX(b.laid * 1.5); group.position.y += .13 * b.laid; }
       b.bonds.visible = p.mode === 'taken'; group.updateWorldMatrix(true, true);
       // A warm body glows through the mask; the dead cool down.
       const warm = v.vision === 'heat' ? p.mode === 'dead' ? .25 : 1.15 : 0; for (const m of b.mats) { m.emissive.copy(HEAT); m.emissiveIntensity = warm; }
       const last = h.shots.filter(s => (s as {id?: string}).id === p.id && tick - s.since < 3).pop(), spark = this.flash[fired];
-      if (last && spark) { b.kick = 1; fired++; spark.visible = true; muzzle(group, spark.position); spark.quaternion.setFromUnitVectors(new T.Vector3(0, 0, -1), here(last.to.x, last.to.z).setY(b.spot!.y + 1.2).sub(spark.position).normalize()); spark.scale.setScalar(.7 + .6 * Math.abs(Math.sin(tick * 7.3))); }
+      if (last && spark) { b.kick = 1; fired++; spark.visible = true; if (skin) skin.muzzle.getWorldPosition(spark.position); else muzzle(group, spark.position); spark.quaternion.setFromUnitVectors(new T.Vector3(0, 0, -1), here(last.to.x, last.to.z).setY(b.spot!.y + 1.2).sub(spark.position).normalize()); spark.scale.setScalar(.7 + .6 * Math.abs(Math.sin(tick * 7.3))); }
       if (inPlay(p) || p.mode === 'dead') v.places.set('proie/' + p.id, b.spot!); else v.places.delete('proie/' + p.id);
     }
     this.flash.forEach((s, i) => { if (i >= fired) s.visible = false; });

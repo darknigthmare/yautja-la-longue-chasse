@@ -1,5 +1,6 @@
 /** Staged encounters for scripts/qa-spee-exo-hunt.mjs. The real SpeeMode, store, rules
  * and view run unchanged; only the starting save places animals near the hunter. */
+import {CONQUEST_KEY,battleKind,campaignOf,declareWar,newConquest,warIssue,warResult} from '../../app/game/spee/exoWar';
 import {createRoot} from 'react-dom/client';
 import SpeeMode from '../../app/game/spee/SpeeMode';
 import {createSpeeStore} from '../../app/game/spee/storage';
@@ -19,7 +20,9 @@ import {makeTerrain,rangeTo,rotateBody,surfaceFrame,travel} from '../../app/game
 import {RUIN_KEY,ruinPoint,ruinsNear,type RuinKind,type RuinRegister} from '../../app/game/spee/exoRuins';
 import {banishedAt,banishedIn,foeShip,type FoeShip} from '../../app/game/spee/starDuel';
 import {MISSION_KEY,acceptMission,bloodTrail,bodySite,missionSite,missionTuning,newMissionRegister,sitePoint,type MissionKind,type MissionStep} from '../../app/game/spee/exoMissions';
-import {bannedTuning} from '../../app/game/spee/exoBanned';
+import {bannedTuning,newBanned} from '../../app/game/spee/exoBanned';
+import {HEARING_KEY,leaveClan,newHearings} from '../../app/game/spee/exoHonor';
+import {MANDATE_KEY,acceptMandate,mandateOffers,newMandates} from '../../app/game/spee/exoMandates';
 import {CAMP_KEY,campSite,fireSpan,firesNear,newCampRegister,type Person} from '../../app/game/spee/exoCamp';
 import {NATURALIST_KEY,hamletsNear,newNaturalist,snaresNear} from '../../app/game/spee/exoNaturalist';
 import {hasCities,type City} from '../../app/game/spee/exoCityPlan';
@@ -28,6 +31,7 @@ import {CITY_KEY} from '../../app/game/spee/exoCityRules';
 import {identityOf} from '../../app/game/spee/exoIdentity';
 import {titanBuild} from '../../app/game/spee/exoTitans';
 import {TITAN_KEY,newTitanRegister,onTitan,titanOf,titansNear,wakeTitan} from '../../app/game/spee/exoTitanRules';
+import {PARTY_KEY,type PartnerId} from '../../app/game/spee/exoParty';
 import {HOUND_KEY,amendHound,answerKennel,newHoundRegister,type Breed,type Hound} from '../../app/game/spee/exoHounds';
 import {MOUNT_KEY,adopt,newMountRegister,steedWorld,steedsNear} from '../../app/game/spee/exoMounts';
 import {landmarksNear} from '../../app/game/spee/exoLandmarks';
@@ -58,6 +62,9 @@ ExoReserveSession.prototype.step=function(log,...rest){Object.assign(window,{spe
   /** Face them from this far, wherever the ground lets both see. */
   meet:(i:number,far:number,side:number)=>{const h=this.hunt!,k=countryOf(log.exo!.body)!,p=h.prey[i],r=(window as unknown as {speeReserve:{stand:(x:number,z:number,look:[number,number])=>void}}).speeReserve;
     for(let n=0;n<24;n++){const a=n*Math.PI/12,x=p.x+Math.sin(a)*far,z=p.z-Math.cos(a)*far;if(n<23&&(!sees(k,p,{x,z})||k.top(x,z)>.2||Math.abs(k.floor(x,z)-k.floor(p.x,p.z))>far*.16))continue;Object.assign(p,{heading:a,mode:'hold',leg:[],salvo:0,since:h.tick,until:h.tick+4000});r.stand(x,z,[p.x+Math.cos(a)*side,p.z+Math.sin(a)*side]);return;}},
+  country:()=>countryOf(log.exo!.body),
+  /** Later the same day. */
+  later:(seconds:number)=>{log.interstellar!.time+=seconds;},
   stand:(x:number,z:number,look:[number,number],pitch=0)=>{const e=log.exo!,k=countryOf(e.body)!,p=k.point(x,z);Object.assign(e,p,{heading:Math.atan2(look[0]-x,z-look[1]),pitch});e.floor=makeTerrain(starSystem(log.interstellar!.systemId)!.bodies.find(b=>b.id===e.body)!,undefined,log.interstellar!.systemId).footing(p);},
   /** Stand there and look straight at another world of the system, wherever it hangs at this hour. */
   face:(x:number,z:number,id:string)=>{const e=log.exo!,t=log.interstellar!.time,sys=starSystem(log.interstellar!.systemId)!,at=stellarPositions(sys,t),b=sys.bodies.find(v=>v.id===e.body)!,p=at.get(id)!,o=at.get(e.body)!;
@@ -77,7 +84,7 @@ type Sky={/** This very world. */world?:string;/** Its own storm blows, comes wi
 /** `foot`: at the bottom of the tallest rise near by, facing it. `crest`: above the deepest drop. */
 /** A real city of this style. `at` and `look`: metres of its plan, or 'roof' for the nearest tall terrace. */
 type CityStage={style?:string;sun:number;at:[number,number]|'roof';look?:[number,number]};
-type Stage={/** A disaster of this world. `t`: seconds since it began (negative before) or, when it runs, before it reaches the hunter. `distance`: metres from it. */wrath?:{kind:WrathKind;sun:number;t:number;distance:number;up?:number;aside?:number};/** A dated event of this world, at a moment when the sun stands near `sun`. `age`: seconds since a stone fell, negative before. */event?:{kind:'sky'|'stone'|'herd';sun:number;age?:number;distance?:number;side?:number;ahead?:number;/** Where the head is raised to. */up?:number;/** Face the point the stones come from. */sky?:boolean};/** A hound already out: from the hunter, metres and side. */hound?:{/** How many more of the kennel. */mates?:number;breed:Breed;distance:number;bearing?:number;order?:Hound['order'];health?:number;down?:boolean;bond?:number};/** What is left of the mesh or the filter. */guard?:number;/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
+type Stage={/** Who walks beside the hunter; null: as in a first game. */party?:PartnerId[]|null;/** A disaster of this world. `t`: seconds since it began (negative before) or, when it runs, before it reaches the hunter. `distance`: metres from it. */wrath?:{kind:WrathKind;sun:number;t:number;distance:number;up?:number;aside?:number};/** A dated event of this world, at a moment when the sun stands near `sun`. `age`: seconds since a stone fell, negative before. */event?:{kind:'sky'|'stone'|'herd';sun:number;age?:number;distance?:number;side?:number;ahead?:number;/** Where the head is raised to. */up?:number;/** Face the point the stones come from. */sky?:boolean};/** A hound already out: from the hunter, metres and side. */hound?:{/** How many more of the kennel. */mates?:number;breed:Breed;distance:number;bearing?:number;order?:Hound['order'];health?:number;down?:boolean;bond?:number};/** What is left of the mesh or the filter. */guard?:number;/** An errand already at this step, the hunter this far from one of its places. */errand?:{kind:MissionKind;step:MissionStep;from:'site'|'body'|'core'|'trace';distance:number;side?:number;found?:number;/** Metres from the wounded to the shuttle. */ship?:number;/** Seconds of the charge. */fuse?:number};/** Walked out of the clan: an enforcer follows. */outcast?:boolean;/** On the ground of a mandate: this far from the pod of the outlaw, or on their own world. */mandate?:'pod'|'lair';/** Seconds before a banished hunter shows up, and how far behind. */meetS?:number;meetM?:number;meetHp?:number;meetHarm?:number;/** The nearest wild horse from this far, or a mount already won, of this species. */steed?:{distance:number;own?:string};/** The first moon of the system instead of a planet. */moon?:boolean;/** The first predator already knows the hunter. */rival?:{wounds:Record<'blade'|'plasma'|'lance',number>;dodge?:number;parry?:number;veil?:number;won?:boolean};city?:CityStage;nth?:number;/** Kind of landmark. */mark?:string;vista?:'foot'|'crest'|'wall'|'repere'|'dedans'|'fleuve'|'plaine';titan?:{plan:string;distance:number;side?:number;/** Within reach of a limb. */grab?:boolean};snare?:string;hamlet?:number;fire?:Person|'none';vein?:boolean;gear?:Partial<GearRegister>;arms?:Partial<Loadout>;sky?:Sky;quality?:string;altitude?:number;system:string;body?:number;lat:number;lon:number;heading?:number;third?:boolean;/** Metres to the shuttle, behind. */away?:number;animals:Animal[];hunt?:object;surveyed?:Niche[];call?:CallKind;
   /** Stand at a point of the plan of the nearest site of this kind, facing another. */
   ruin?:{kind:RuinKind;at:[number,number];look:[number,number];read?:number[];others?:number}};
 const jd=2451000.5,idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
@@ -135,6 +142,17 @@ function cityPlace({style,sun}:CityStage){
   throw Error('Aucune cité '+style);
 }
 async function stage(o:Stage){
+  localStorage.removeItem(HEARING_KEY);localStorage.removeItem(MANDATE_KEY);
+  if(o.outcast)localStorage.setItem(HEARING_KEY,JSON.stringify(leaveClan(newHearings(),newExoHuntState(),0,jd)));
+  if(o.mandate){
+    const w=mandateOffers(newMandates(),newBanned())[0],r=acceptMandate(newMandates(),newBanned(),w,jd),land=o.mandate==='pod'?w.trace:w.body,planets=starSystem(w.system)!.bodies.filter(b=>b.kind==='planet');
+    Object.assign(o,{system:w.system,body:planets.findIndex(b=>b.id===land)});
+    const ground=exoHuntBody({system:w.system,body:w.trace})!,terrain=makeTerrain(ground,[],w.system);let site=null;
+    for(let i=0;i<60&&!site;i++)site=missionSite({system:w.system,body:w.trace,kind:'kin',n:i,jd,site:null,step:'report',found:0,takes:0},travel({lat:o.lat,lon:o.lon},i*2.4,i*400,ground.radius),terrain);
+    localStorage.setItem(MANDATE_KEY,JSON.stringify({...r,active:{...r.active!,site,step:o.mandate==='pod'?'trace':'hunt'}}));
+    if(o.mandate==='pod'){const p=travel(site!,2.4,13,ground.radius);Object.assign(o,{lat:p.lat,lon:p.lon,heading:rangeTo(p,site!,ground.radius).bearing});}
+    else{bannedTuning.meet.firstS=o.meetS??4;if(o.meetM)bannedTuning.meet.farM=o.meetM;for(const k of bannedTuning.ranks)k.hp=o.meetHp??k.hp;}
+  }
   // Shortened for a robot that sees a few frames a second: the wait, the way and the wounds to give.
   if(o.sky?.exile!==undefined){bannedTuning.meet.firstS=o.meetS??4;if(o.meetM)bannedTuning.meet.farM=o.meetM;if(o.meetHp)for(const r of bannedTuning.ranks){r.hp=o.meetHp;if(o.meetHarm)r.damage=r.bolt=o.meetHarm;}}
   const town=o.city&&cityPlace(o.city),place=town?town.place:o.sky&&skyPlace(o.sky);
@@ -245,6 +263,8 @@ async function stage(o:Stage){
     if(!done)throw Error('Aucun colosse '+o.titan.plan);
   }
   localStorage.removeItem(MOUNT_KEY);localStorage.removeItem(HOUND_KEY);
+  // Nobody else unless a scene asks for them: the other scenes are about one hunter.
+  if(o.party===null)localStorage.removeItem(PARTY_KEY);else localStorage.setItem(PARTY_KEY,JSON.stringify({version:1,along:o.party??[]}));
   if(o.guard===undefined)localStorage.removeItem(CLIMATE_KEY);else localStorage.setItem(CLIMATE_KEY,JSON.stringify({version:1,guard:o.guard}));
   if(o.hound){
     const {breed,distance,bearing=1.2,order='heel',mates=0,...rest}=o.hound,p=travel(e,e.heading+bearing,distance,body.radius);let r=newHoundRegister();
@@ -401,15 +421,15 @@ async function star({rank,third=false,ship,armed}:{rank?:number;third?:boolean;s
   throw Error('Aucun repaire');
 }
 /** An honest register: every row passes the strict reader, as if it had been hunted. */
-async function trophies({hung,carried,systems}:{hung:number;carried:number;systems:string[]}){
+async function trophies({hung,carried,systems,faults=[]}:{hung:number;carried:number;systems:string[];/** Shameful kills, after the others. */ faults?:('pregnant'|'nursing'|'helpless')[]}){
   const takes:ExoTake[]=[],styles=['duel','stalk','ordinary'] as const;
-  for(let i=0;i<hung+carried;i++){
-    const system=systems[i%systems.length],planets=starSystem(system)!.bodies.filter(b=>b.kind==='planet');
+  for(let i=0;i<hung+carried+faults.length;i++){
+    const shame=faults[i-hung-carried],system=systems[i%systems.length],planets=starSystem(system)!.bodies.filter(b=>b.kind==='planet');
     const body=planets[i%planets.length],w={system,body:body.id},niche:Niche=i%3===1?'alpha':'stalker';
-    const lat=10+i*.02,lon=-40+i*.1,{seed}=specimen(w,{niche,distance:0,bearing:0},i),weapon=i%4===3?'plasma':'blade',style=styles[i%3];
+    const lat=10+i*.02,lon=-40+i*.1,{seed}=specimen(w,{niche,distance:0,bearing:0},i),weapon=i%4===3?'plasma':'blade',style=shame??styles[i%3];
     const value=exoHonorValue(exoSpecies(w,niche)!.huntValue,style,weapon);
     takes.push({id:exoResidentId({...w,...regionOf(mul(surfaceFrame({lat,lon}).up,body.radius))},seed),...w,niche,lat,lon,
-      tick:(i+1)*8000,jd,weapon,style,value,takenJd:jd,hungJd:i<hung?jd:null});
+      tick:(i+1)*8000,jd,weapon,style,value,takenJd:shame?null:jd,hungJd:i<hung?jd:null});
   }
   const save=Object.assign(newExoHuntState(),{tick:takes.length*8000,takes,honor:takes.reduce((n,t)=>n+t.value,0)});
   const text=encodeExoHuntState(save,null);
@@ -432,6 +452,13 @@ function pieces(){
   register.pieces=rows.map(([part,state,worn],i)=>({...w,id:'corps-'+i+'/'+part,part,niche:i%3===1?'alpha':'stalker',jd,quality:'blooded',state,worn,studied:false}));
   if(!validRites(register))throw Error('Registre des rites refusé');localStorage.setItem(RITES_KEY,JSON.stringify(register));
 }
-Object.assign(globalThis,{speePieces:pieces,speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
+Object.assign(globalThis,{speePieces:pieces,
+  /** A war already declared, so that its map is known beforehand. */
+  /** `won`: every point but the chief's is already taken, one true result after the other. */
+  speeWar(clan:string,entropy:number,won=false){
+    let r=declareWar(newConquest(),clan,entropy,1);
+    for(let t=2;won&&t<200;t++){const c=campaignOf(r,clan)!,p=c.regions.flatMap(q=>q.points).find(q=>battleKind(q)!=='duel'&&!warIssue(c,q.id));if(!p)break;r=warResult(r,clan,p.id,'victory',t).register??r;}
+    localStorage.setItem(CONQUEST_KEY,JSON.stringify(r));},
+  speeAboard:aboard,speeStage:stage,speeStar:star,speeHangar:trophies,speeMount:()=>{
   createRoot(document.getElementById('game')!).render(<SpeeMode onExit={()=>{}}/>);
 }});

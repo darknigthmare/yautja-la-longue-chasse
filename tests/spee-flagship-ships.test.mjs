@@ -64,11 +64,12 @@ function budget(ship, visibleOnly) {
 
 // Calculées AVANT modification sur main 24ca69db7ef0f5746a10eb00ab4d1adc500c6d35,
 // app/game/spee/models.ts (blob b848827f62f641c3f93b62dec0d5f846ac2650e3).
+// Empreintes reprises quand les arêtes des blocs ont été chanfreinées (Panels.block) ; arêtes vives, elles étaient inchangées.
 test('sans fiche, skiff de référence à l’identique, avec ou sans baie', () => {
-  const normal = 'a60beb616019764f813a6d3c097010a7290147cd8e87417dc4afcfa136814fc4';
+  const normal = '85b30519d0cec35755835fe28e4f37e45d7bba577227c94c54ee87613f87400c';
   assert.equal(fingerprint(createShip()), normal);
   assert.equal(fingerprint(createShip(false, undefined)), normal);
-  assert.equal(fingerprint(createShip(true)), 'fee81bacde0eb28500d5eb797f1e172e8cca324d4df4f6b4c0605c2e193b2dfc');
+  assert.equal(fingerprint(createShip(true)), 'c1a080492fd8b5c57d5520b8b2c791bad2df1239f804904bdba94c8a14357207');
 });
 
 // Lame de quille, tambour, ailes et berceau : repliés près du sol, hors gabarit en vol.

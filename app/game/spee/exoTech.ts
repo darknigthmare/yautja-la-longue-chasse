@@ -15,9 +15,13 @@ export const techOf = (kind: TechKind): {name: string; short: string; note: stri
 export type PlantedKind = 'mine' | 'laser' | 'shock' | 'sift' | 'destruct' | 'noose' | 'beacon' | 'shrine';
 /** Something of the gauntlet that stands on the ground. `next`: when a body can be touched again. */
 export type Planted = ExoPoint & {kind: PlantedKind; from: number; next: Record<string, number>};
-export type Falcon = ExoPoint & {from: number; until: number; marks: Record<string, number>};
+export type FieldKind = 'pod'|'mist'|'cuffs'|'jammer'|'kit'|'ember'|'relay';
+export type ScoutOrder = 'forward'|'follow'|'watch';
+export type FieldDevice = ExoPoint & {from:number;until:number;id?:string;energy?:number};
+export type Falcon = ExoPoint & {order?:ScoutOrder;goal?:ExoPoint;from: number; until: number; marks: Record<string, number>};
 export type Line = {to: ExoPoint; /** Metres over the ground at that end. */ rise: number; prey: string | null; from: number; until: number};
 export type TechState = {
+  field: Partial<Record<FieldKind,FieldDevice>>;
   out: Planted[];
   /** Thrown or poured since the hunter set foot here. */
   used: Partial<Record<TechKind, number>>;
@@ -45,10 +49,10 @@ export type TechState = {
   shown: {kind: TechKind; tick: number} | null;
 };
 export type TechRefusal = 'tech' | 'young' | 'crowd' | 'ship' | 'anchor' | 'falcon' | 'spoils' | 'bracelet' | 'full' | 'sample' | 'voice' | 'healthy' | 'stamina' | 'target';
-export const newTech = (): TechState => ({out: [], used: {}, falcon: null, falconAt: 0, shield: null, line: null, map: false, lost: false, nextUse: 0, cleanUntil: 0, melted: [],
+export const newTech = (): TechState => ({field:{}, out: [], used: {}, falcon: null, falconAt: 0, shield: null, line: null, map: false, lost: false, nextUse: 0, cleanUntil: 0, melted: [],
   bound: null, hung: null, trail: null, dart: null, ray: null, veilUntil: 0, voiceAt: 0, flay: false, shown: null});
 export const cloneTech = (t: TechState): TechState => ({
-  ...t, used: {...t.used}, out: t.out.map(p => ({...p, next: {...p.next}})), melted: [...t.melted], falcon: t.falcon && {...t.falcon, marks: {...t.falcon.marks}},
+  ...t, field:{...t.field}, used: {...t.used}, out: t.out.map(p => ({...p, next: {...p.next}})), melted: [...t.melted], falcon: t.falcon && {...t.falcon, marks: {...t.falcon.marks}},
   bound: t.bound && {...t.bound}, trail: t.trail && {...t.trail, marks: {...t.trail.marks}},
 });
 export const techLeft = (t: TechState, kind: TechKind) => { const {carry} = techOf(kind); return carry === undefined ? undefined : carry - (t.used[kind] ?? 0); };
@@ -70,7 +74,7 @@ export const countdown = (t: TechState, tick: number, hz: number) => { const p =
 export function falconPath(f: Falcon, tick: number) {
   const {riseTicks, orbitM, highM, turnTicks} = tuning.drone, age = Math.max(0, tick - f.from), home = Math.min(1, Math.max(0, (f.until - tick) / riseTicks));
   const k = Math.min(1, age / riseTicks, home), out = k * k * (3 - 2 * k), turn = age / turnTicks * Math.PI * 2;
-  return {out, turn, radius: orbitM * out, high: 1.6 + (highM - 1.6) * out};
+  return {out, turn, radius: (f.order==='watch'?5:orbitM) * out, high: 1.6 + (highM - 1.6) * out};
 }
 
 /** Where the gaze meets rock within the length of the line. A rim just above the point is preferred: the
@@ -96,6 +100,9 @@ export function anchorOf(terrain: ExoTerrain, at: ExoPoint & {heading: number; p
 export function readTech(t: TechState, tick: number, hz: number, eye: ExoPoint & {heading: number}, radius: number, charge: number) {
   const near = plantedNear(t, eye, radius), flag = t.out.filter(p => p.kind === 'beacon').map(p => rangeTo(eye, p, radius)).sort((a, b) => a.distance - b.distance)[0], bomb = t.out.find(p => p.kind === 'destruct'), to = bomb && rangeTo(eye, bomb, radius);
   return {
+    scout:t.falcon?.order, marks:Object.keys(t.falcon?.marks??{}).length,
+    field:Object.entries(t.field).map(([key,p])=>({name:techOf(key as FieldKind).short,kind:key,
+      seconds:Math.max(0,(p.until-tick)/hz),energy:p.energy,distance:rangeTo(eye,p,radius).distance})),
     lost: t.lost, shield: t.shield !== null, map: t.map, falcon: t.falcon ? Math.max(0, (t.falcon.until - tick) / hz) : null,
     clean: Math.max(0, (t.cleanUntil - tick) / hz), near: near?.kind ?? null, sifting: t.out.some(p => p.kind === 'sift'),
     pearl: Math.max(0, (t.veilUntil - tick) / hz), trail: t.trail && {niche: t.trail.niche, seconds: Math.max(0, (t.trail.until - tick) / hz), count: Object.keys(t.trail.marks).length},
@@ -103,8 +110,9 @@ export function readTech(t: TechState, tick: number, hz: number, eye: ExoPoint &
     bomb: to ? {seconds: countdown(t, tick, hz)!, distance: to.distance, turn: wrap(to.bearing - eye.heading), safe: to.distance > tuning.destruct.reachM} : null,
     devices: TECHS.map(kind => {
       const d = techOf(kind), left = techLeft(t, kind);
-      const on = kind === 'shield' ? t.shield !== null : kind === 'map' ? t.map : kind === 'drone' ? !!t.falcon : kind === 'sift' ? t.out.some(p => p.kind === 'sift') : kind === 'destruct' ? !!bomb : kind === 'shrine' ? t.out.some(p => p.kind === 'shrine') : kind === 'pearl' ? tick < t.veilUntil : kind === 'flayer' ? t.flay : kind === 'sampler' ? !!t.trail : near?.kind === kind;
-      return {kind, ...d, left, on, ready: !t.lost && (on || left !== 0 && charge >= d.charge && (kind !== 'drone' || tick >= t.falconAt) && (kind !== 'mimic' || tick >= t.voiceAt))};
+      const order=kind==='forward'||kind==='follow'||kind==='watch';
+      const on = order?t.falcon?.order===kind:kind==='cuffs'||kind==='ember'||kind==='jammer'||kind==='relay'?!!t.field[kind]:kind === 'shield' ? t.shield !== null : kind === 'map' ? t.map : kind === 'drone' ? !!t.falcon : kind === 'sift' ? t.out.some(p => p.kind === 'sift') : kind === 'destruct' ? !!bomb : kind === 'shrine' ? t.out.some(p => p.kind === 'shrine') : kind === 'pearl' ? tick < t.veilUntil : kind === 'flayer' ? t.flay : kind === 'sampler' ? !!t.trail : near?.kind === kind;
+      return {kind, ...d, left, on, ready: !t.lost && (!order||!!t.falcon) && (on || left !== 0 && charge >= d.charge && (kind !== 'drone' || tick >= t.falconAt) && (kind !== 'mimic' || tick >= t.voiceAt))};
     }),
   };
 }

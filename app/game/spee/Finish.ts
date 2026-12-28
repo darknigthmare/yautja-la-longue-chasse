@@ -43,6 +43,7 @@ export type FinishFrame = {
   /** Nothing here mirrors: blended layers leave any alpha they like. */ dry?: boolean;
   /** Through a lens the world is a reading: only the glow stays. */ lens: boolean;
   /** The light that casts the shadows, its strength in the air (0: none) and how misty that air is. */
+  /** Strength of the film curve, for worlds whose colours were made for the screen: deep toe, slow shoulder. */ film?: number;
   key?: T.DirectionalLight; beam?: number; mist?: number; exposure?: number; floor?: number;
 };
 
@@ -59,7 +60,7 @@ export class Finish {
   private readonly u = {
     picture: {value: null as T.Texture | null}, depthMap: {value: null as T.Texture | null}, lowMap: {value: null as T.Texture | null}, glowMap: {value: null as T.Texture | null}, source: {value: null as T.Texture | null},
     texel: {value: new T.Vector2()}, lowTexel: {value: new T.Vector2()}, project: {value: new T.Matrix4()}, unproject: {value: new T.Matrix4()}, world: {value: new T.Matrix4()}, up: {value: new T.Vector3(0, 1, 0)},
-    rays: {value: 8}, steps: {value: 12}, bounce: {value: 20}, plain: {value: 0}, clock: {value: 0}, floorAt: {value: 0},
+    rays: {value: 8}, steps: {value: 12}, bounce: {value: 20}, plain: {value: 0}, clock: {value: 0}, film: {value: 0}, floorAt: {value: 0},
     shadowMap: {value: null as T.Texture | null}, shadowAt: {value: new T.Matrix4()}, beam: {value: new T.Vector3()}, beamFrom: {value: new T.Vector3(0, 1, 0)}, thick: {value: new T.Vector2()},
   };
   private readonly make = (fragmentShader: string, more: T.ShaderMaterialParameters = {}) => new T.ShaderMaterial({uniforms: this.u, vertexShader: screen, fragmentShader, depthTest: false, depthWrite: false, toneMapped: false, ...more});
@@ -114,7 +115,8 @@ export class Finish {
     void main(){gl_FragColor=vec4((one(0.,0.)*4.+(one(1.,0.)+one(-1.,0.)+one(0.,1.)+one(0.,-1.))*2.+one(1.,1.)+one(-1.,1.)+one(1.,-1.)+one(-1.,-1.))/16.,1.);}`, {blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendEquation: T.AddEquation});
   private readonly last = this.make(`
     varying vec2 at;${view}
-    uniform sampler2D picture,lowMap,glowMap;uniform vec2 lowTexel;uniform mat4 project;uniform vec3 up;uniform float bounce,plain,clock;
+    uniform sampler2D picture,lowMap,glowMap;uniform vec2 lowTexel;uniform mat4 project;uniform vec3 up;uniform float bounce,plain,clock,film;
+    vec3 curve(vec3 x){return x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);}
     vec3 open(vec3 c){return pow(max(c,0.),vec3(2.2));}
     float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     void main(){
@@ -156,6 +158,7 @@ export class Finish {
       }
       vec3 glow=1.-exp(-texture2D(glowMap,at).rgb*${finishTuning.glow.gain.toFixed(2)});
       c=c+glow*(1.-min(c,vec3(1.))*.7);
+      if(film>0.)c=mix(c,curve(c*.6)/.78,film);
       // What passes white keeps its hue a little longer, as film does.
       float top=max(c.r,max(c.g,c.b));if(top>1.)c=mix(c/top,vec3(1.),1.-exp(-.6*(top-1.)));
       c=pow(max(c,0.),vec3(1./2.2));
@@ -192,7 +195,7 @@ export class Finish {
     this.before = {auto: renderer.autoClear, map: renderer.toneMapping}; renderer.autoClear = false; renderer.toneMapping = T.NoToneMapping;
     try {
       u.picture.value = frame.texture; u.depthMap.value = frame.depthTexture; u.lowMap.value = low!.texture; u.glowMap.value = glow[0].texture; u.project.value.copy(camera.projectionMatrix); u.unproject.value.copy(camera.projectionMatrixInverse); u.world.value.copy(camera.matrixWorld);
-      u.up.value.set(0, 1, 0).transformDirection(camera.matrixWorldInverse); u.rays.value = q.shade; u.steps.value = q.march; u.bounce.value = f.dry ? 0 : q.mirror; u.plain.value = f.lens ? 1 : 0; u.clock.value = f.time % 97; u.floorAt.value = f.floor ?? 0; u.lowTexel.value.set(1 / low!.width, 1 / low!.height);
+      u.up.value.set(0, 1, 0).transformDirection(camera.matrixWorldInverse); u.rays.value = q.shade; u.steps.value = q.march; u.bounce.value = f.dry ? 0 : q.mirror; u.plain.value = f.lens ? 1 : 0; u.clock.value = f.time % 97; u.film.value = f.film ?? 0; u.floorAt.value = f.floor ?? 0; u.lowTexel.value.set(1 / low!.width, 1 / low!.height);
       if (!f.lens) {
         if (beams) { u.shadowMap.value = map!; u.shadowAt.value.copy(shadow!.matrix); u.beamFrom.value.copy(f.key!.position).sub(f.key!.target.position).normalize(); const k = f.key!.intensity * f.beam! * (f.exposure ?? 1); u.beam.value.set(f.key!.color.r, f.key!.color.g, f.key!.color.b).multiplyScalar(k); u.thick.value.set(finishTuning.air.clear, finishTuning.air.mist * (f.mist ?? 0)); }
         u.texel.value.set(1 / frame.width, 1 / frame.height); this.draw(renderer, beams ? this.beamAir : this.plainAir, low!);

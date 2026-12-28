@@ -1,12 +1,14 @@
 import * as T from 'three';
+import {parcelAt,parcelTint} from './farmland.ts';
 import type { Visibility } from './Visibility.ts';
 import { geoToECEF, WGS84 } from './geo.ts';
 import { surfacePoint, surfaceBiome } from './planetSurface.ts';
+import {greenAt,groundAt,townAt,type Ground} from './streamedRegions.ts';
 
 const rad=Math.PI/180;
 const a=WGS84.a,b=WGS84.b,flatten=a*a/(b*b)-1;
 const swatch={
-  grass:0x9ca05b, forest:0x477648, wetland:0x51775a, ice:0xd9ecf4,
+  grass:0x9ca05b, forest:0x566a3c, wetland:0x5d7048, ice:0xd9ecf4,
   desert:0xe1b379, mountain:0x777e81, ocean:0xc9bd92,
 };
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
@@ -15,6 +17,7 @@ function pigment(c:number,d:number,t:number) {
   return channel(16)|channel(8)|channel(0);
 }
 
+const mapped:Record<Exclude<Ground,''>,number>={forest:0x3d4f2b,orchard:0x6d7a42,scrub:0x737a48,park:0x64803f,grass:0x74894a,field:0xa39660,vineyard:0x8a7f56,wetland:0x5d6b43,sand:0xd3bd8e,rock:swatch.mountain,ice:swatch.ice};
 // The cover atlas is categorical. Feather its land colours across adjacent
 // cell centres, preserving the height and shoreline masks independently.
 function landColor(p:ReturnType<Chart['project']>) {
@@ -95,7 +98,14 @@ export class GroundRing {
   private warmX=0;
   private warmZ=0;
   private cursor=0;
+  private priming=false;
   readonly stats={tiles:0,drawn:0,triangles:0,submitted:0,reused:0,sampled:0,compacted:0};
+  readonly gpuBytes:number;
+  readonly cpuBytes:number;
+  get warmCount(){return this.warm.size;}
+  cancelForecast(){
+    this.warm.clear();this.warmX=Infinity;this.cursor=0;this.priming=false;
+  }
   private originX=Infinity;
   private originZ=Infinity;
   private chart?:Chart;
@@ -115,6 +125,8 @@ export class GroundRing {
     geo.setAttribute('tint',this.tint);
     geo.setAttribute('groundData',this.data);
     geo.setIndex(this.indices);
+    this.gpuBytes=Object.values(geo.attributes).reduce((n,a)=>n+a.array.byteLength,this.indices.array.byteLength);
+    this.cpuBytes=this.gpuBytes+this.complete.byteLength;
     for(const a of [this.indices,this.position,this.grid,this.coarser,this.stream,this.coarseStream,this.tint,this.data,this.harbour]) a.setUsage(T.DynamicDrawUsage);
     this.mesh=new T.Mesh(geo,material);
     this.mesh.frustumCulled=false;
@@ -122,12 +134,48 @@ export class GroundRing {
     this.mesh.name='WGS84-'+step;
   }
 
+  // Predict the next quantised step on the actual course. The nearer
+  // boundary wins unless both axes scroll during the same display frame.
+  forecast(east:number,south:number,vx:number,vz:number,dt:number){
+    const t=(p:number,o:number,v:number)=>Math.abs(v)<.001?Infinity:
+      Math.max(0,((o+2*Math.sign(v))*this.step-p)/v);
+    const tx=t(east,this.originX,vx),tz=t(south,this.originZ,vz);
+    const eta=Math.min(tx,tz);
+    if(eta>2.5)return;
+    const dx=tx<=eta+dt?4*Math.sign(vx):0,dz=tz<=eta+dt?4*Math.sign(vz):0;
+    return {eta,dx,dz};
+  }
+
+  // While descending the next finer level has no current vertices yet.
+  // Fill its future footprint in small slices, never adding a draw call.
+  prime(chart:Chart,east:number,south:number,allowance:number,deadline:number){
+    const x=4*Math.round(east/(4*this.step)),z=4*Math.round(south/(4*this.step));
+    if(chart!==this.chart){this.cancelForecast();this.chart=chart;this.originX=Infinity;}
+    if(!this.priming||x!==this.warmX||z!==this.warmZ){
+      this.priming=true;
+      this.cursor=0;this.warmX=x;this.warmZ=z;this.warm.clear();
+    }
+    let sampled=0;
+    while(this.cursor<capacity&&sampled<allowance){
+      if(!(sampled%8)&&performance.now()>=deadline)break;
+      const k=this.cursor++,i=x-radius+k%size,j=z-radius+Math.floor(k/size);
+      this.warm.set(address(i,j),{i,j,p:chart.project(i*this.step,j*this.step)});
+      sampled++;
+    }
+    return sampled;
+  }
+
   // Four-cell movement is the clipmap's scroll quantum. Sample at most
   // the exposed strips, never the existing interior or a speculative GPU mesh.
   anticipate(vx:number,vz:number,allowance:number,deadline:number){
     const dx=Math.abs(vx)>.15*this.step?4*Math.sign(vx):0;
     const dz=Math.abs(vz)>.15*this.step?4*Math.sign(vz):0;
-    if(!this.chart||(!dx&&!dz)||!allowance)return 0;
+    return this.anticipateStep(dx,dz,allowance,deadline);
+  }
+
+  anticipateStep(dx:number,dz:number,allowance:number,deadline:number){
+    if(!this.chart||(!dx&&!dz)||allowance<=0)return 0;
+    if(this.priming)this.cancelForecast();
     const x=this.originX+dx,z=this.originZ+dz;
     if(x!==this.warmX||z!==this.warmZ){
       this.cursor=0;this.warmX=x;this.warmZ=z;this.warm.clear();
@@ -148,8 +196,9 @@ export class GroundRing {
 
   update(chart:Chart,east:number,south:number,solid:boolean,visibility?:Visibility,world?:T.Matrix4) {
     this.stats.reused=this.stats.sampled=this.stats.compacted=0;
-    if(chart!==this.chart){this.warm.clear();this.warmX=Infinity;}
+    if(chart!==this.chart)this.cancelForecast();
     this.rebuild(chart,east,south,solid);
+    if(this.priming)this.cancelForecast();
     this.select(visibility,world);
   }
 
@@ -170,12 +219,15 @@ export class GroundRing {
         const hit=cached&&cached.i===i&&cached.j===j;
         const p=hit?cached.p:chart.project(i*s,j*s);
         if(hit)this.stats.reused++;else this.stats.sampled++;
-        const c=landColor(p);
+        const lies=p.wet?undefined:groundAt(p.lat,p.lon)?.kind;
+        const town=p.wet?undefined:townAt(p.lat,p.lon),farm=!p.wet&&(!lies||lies==='field'||lies==='vineyard')?parcelAt(p.lat,p.lon):undefined,land=farm?parcelTint(farm,p.lat,s):lies?mapped[lies]:landColor(p);
+        // Between the walls of a town the ground is paved, except where the survey shows a lawn.
+        const c=town&&!greenAt(p.lat,p.lon)?pigment(land,0x8d877d,town.weight*.9):land;
         this.position.setXYZ(k,p.x,p.y,p.z);
         this.grid.setXY(k,i*s,j*s);
         this.harbour.setXY(k,p.height,p.harbour??0);
-        this.tint.setXYZW(k,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,p.biome==='mountain'?1:0);
-        this.data.setXYZW(k,s,p.shore,p.biome==='desert'?1:0,p.biome==='ice'?1:0);
+        this.tint.setXYZW(k,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,(lies?lies==='rock':p.biome==='mountain')?1:0);
+        this.data.setXYZW(k,s,p.shore,(lies?lies==='sand':p.biome==='desert')?1:0,(lies?lies==='ice':p.biome==='ice')?1:0);
         // Encode the centreline in normal form. Interpolating a common
         // intercept rather than unrelated endpoint distances lets one
         // valid edge carry a narrow channel across a coarse triangle.
@@ -183,7 +235,7 @@ export class GroundRing {
           const dx=Math.sin(p.flow),dz=-Math.cos(p.flow);
           const intercept=p.lateral+p.x*dz-p.z*dx;
           this.stream.setXYZW(k,intercept,p.width*.5,dx,dz);
-        } else this.stream.setXYZW(k,0,p.inland?1:0,0,0);
+        } else this.stream.setXYZW(k,0,p.inland==='river'?2:p.inland?1:0,0,0); // 2: silt of a river without a known current
       }
       // Preserve the same diagonal as the coarser cell during the transition.
       const pos=this.position.array,coarse=this.coarser.array;
@@ -238,6 +290,7 @@ export class GroundRing {
       }
     }
     this.stats.triangles=count/3;
+    if(moved)this.cancelForecast();
   }
 
   private select(visibility?:Visibility,world?:T.Matrix4){

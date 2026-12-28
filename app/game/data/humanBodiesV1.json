@@ -1,0 +1,38 @@
+{
+  "note": "Corps humains fabriqués dans Blender (scripts/blender). `types` : corps possibles d'un métier, choisis d'après le numéro de la personne ; `civil` et `armed` : ceux d'un métier absent de la liste ; `weapons` : arme tenue. Distances en mètres.",
+  "base": "/game/models/humains/",
+  "weaponsModel": "armes",
+  "lod": [16, 42],
+  "hairReach": 60,
+  "civil": ["homme-chemise", "homme-tshirt", "homme-raye", "homme-veste", "femme-chemise", "femme-tshirt", "femme-jupe", "femme-veste"],
+  "armed": ["arme", "homme-veste", "homme-tshirt"],
+  "types": {
+    "touriste": ["homme-tshirt", "femme-tshirt", "homme-raye", "femme-chemise"],
+    "employe": ["homme-costume", "homme-chemise", "femme-chemise", "femme-jupe"],
+    "enseignant": ["homme-chemise", "homme-costume", "femme-jupe", "femme-veste"],
+    "commercant": ["homme-chemise", "homme-raye", "femme-chemise", "femme-jupe"],
+    "serveur": ["homme-chemise", "femme-chemise"],
+    "ouvrier": ["ouvrier"], "docker": ["ouvrier"], "eboueur": ["ouvrier"], "pompier": ["ouvrier"],
+    "mecanicien": ["homme-salopette"], "fermier": ["homme-salopette", "paysan"], "jardinier": ["paysan", "homme-salopette"], "apiculteur": ["paysan"], "berger": ["paysan"],
+    "pecheur": ["homme-raye", "paysan", "homme-salopette"], "marin": ["homme-raye", "homme-chemise"], "plaisancier": ["homme-tshirt", "femme-tshirt", "homme-chemise"],
+    "villageois": ["paysan", "homme-chemise", "femme-chemise", "femme-tshirt", "homme-raye"],
+    "chercheur": ["homme-costume", "femme-veste", "homme-chemise"], "infirmier": ["femme-tshirt", "homme-tshirt"],
+    "randonneur": ["randonneur"], "photographe": ["randonneur", "femme-veste"], "archeologue": ["randonneur", "paysan"],
+    "joggeur": ["homme-tshirt", "femme-tshirt"], "surfeur": ["homme-tshirt", "femme-tshirt"], "maitre-nageur": ["homme-tshirt"],
+    "enfant": ["enfant"], "lyceen": ["adolescente", "enfant"], "pretre": ["homme-costume"], "pilote": ["policier"], "conducteur": ["policier", "homme-chemise"], "facteur": ["policier"],
+    "routier": ["homme-veste", "homme-raye"], "livreur": ["homme-tshirt", "homme-veste"], "sans-abri": ["homme-veste", "homme-raye"], "musicien": ["homme-tshirt", "homme-raye", "femme-tshirt"], "forain": ["homme-raye", "homme-chemise"], "bucheron": ["homme-veste"],
+    "policier": ["policier"], "gardien-prison": ["policier"], "douanier": ["policier"], "vigile": ["policier", "homme-costume"], "garde-prive": ["homme-costume", "tactique"],
+    "militaire": ["soldat"], "milice": ["arme", "soldat"], "swat": ["tactique"], "argos": ["tactique"],
+    "gangster-docks": ["arme", "homme-veste"], "gangster-hauteurs": ["homme-tshirt", "homme-costume"], "cartel": ["homme-chemise", "arme", "homme-costume"],
+    "contrebandier": ["arme", "homme-veste"], "charognard": ["arme", "homme-veste"], "braconnier": ["arme"], "chasseur": ["randonneur"], "garde-forestier": ["arme"]
+  },
+  "weapon": "assaut",
+  "weapons": {"policier": "pistolet", "gardien-prison": "pompe", "douanier": "pistolet", "vigile": "pistolet", "garde-prive": "mitraillette", "militaire": "carabine", "swat": "carabine", "argos": "carabine", "gangster-docks": "mitraillette", "gangster-hauteurs": "pistolet", "cartel": "assaut", "contrebandier": "pompe", "charognard": "pompe", "braconnier": "chasse", "chasseur": "chasse", "garde-forestier": "chasse"},
+  "preysModel": "armes-proies",
+  "preys": {
+    "sere-voss": {"body": "proie-eclaireuse", "weapon": "court", "skin": "#a87455", "coat": "#4d2f1e", "legs": "#46301f", "hair": "#2a1c14"},
+    "oren-kest": {"body": "proie-mercenaire", "weapon": "court", "skin": "#a06e50", "coat": "#4d2f1e", "legs": "#46301f", "hair": "#24170f"},
+    "marek-toll": {"body": "proie-milicien", "weapon": "lourd", "skin": "#a9765a", "coat": "#4b4c44", "legs": "#50514b", "hair": "#3a3029"},
+    "ilya-rhen": {"body": "proie-tireuse", "weapon": "precision", "skin": "#99694b", "coat": "#786a4c", "legs": "#6b5e46", "hair": "#2a1c12"}
+  }
+}

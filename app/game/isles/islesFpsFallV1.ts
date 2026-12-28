@@ -33,7 +33,8 @@ export function createIslesFpsFallV1() {
     void main() {
       float soft = (1. - vAt.x * vAt.x) * (1. - vAt.y * vAt.y);
       gl_FragColor = vec4(uTint, uAlpha * vFade * soft);
-      #include <colorspace_fragment>
+      #include <tonemapping_fragment>
+        #include <colorspace_fragment>
     }`});
   const mesh = new Mesh(geometry, material); mesh.name = "isles-fps-fall"; mesh.visible = false; mesh.frustumCulled = false; mesh.renderOrder = 4;
   mesh.raycast = () => {};

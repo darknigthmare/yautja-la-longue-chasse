@@ -71,6 +71,16 @@ test('one WebGL context spans lunar approach, EVA sampling, retrieval and a norm
       draw();
       const pod = scene.getObjectByName('drop-pod').visible;
       press();
+      press('view');
+      run(() => s.vertical < -40);
+      draw();
+      if(!w.firstPerson||!scene.getObjectByName('pod-viewport')?.material.transparent)
+        throw new Error('Capsule viewport missing');
+      const altitude=s.player.y;
+      run(() => s.vertical >= -12.1,{...neutral(),lift:1});
+      if(s.player.y>=altitude||s.vertical>0||s.phase!=='fall')throw new Error('Pod brake');
+      press('view');draw();
+      if(w.firstPerson)throw new Error('External view');
       run(() => s.phase === 'foot');
       const guide = () => { press('guide'); run(() => !s.auto && !s.vertical); };
       guide();

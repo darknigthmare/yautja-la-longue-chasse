@@ -1,3 +1,4 @@
+import {telescopic} from './yautjaMechanics';
 import * as T from 'three';
 import {Panels} from './Panels';
 import {plate, worn} from './ExoGadgetView';
@@ -123,7 +124,9 @@ export function keelModel() {
     p.beam(red, [s * .021, .036, .02], [s * .021, .037, .085], .004, true);
   }
   p.box(0x0c0d0e, 0, .012, -.175, .034, .006, .03); p.beam(0xb58a55, [0, .034, -.1], [0, .038, .1], .007);
-  root.add(worn(p.build('keel', {roughness: .4, metalness: .35}), .7)); return root;
+  root.add(worn(p.build('keel', {roughness: .4, metalness: .35}), .7));
+  // It slides whole out of the gauntlet.
+  telescopic(root, {ahead: [[-.15, .19]]}); return root;
 }
 /** The disc it spits: six hooked teeth, no wider than a coin of old. */
 export function dartModel() {

@@ -1,6 +1,6 @@
 import {speciesNames,type EcologySight} from './planetEcology.ts';
 import {surfaceBiome,surfacePoint} from './planetSurface.ts';
-import {cityDistrict} from './planetObstacles.ts';
+import {placeName} from './planetNames.ts';
 import type {PlanetFlight} from './planetFlight.ts';
 
 export const JOURNAL_KEY='spee.earth.field-journal.v1';
@@ -49,7 +49,7 @@ export function fieldRecord(s:PlanetFlight,mode:'scan'|'survey'|'photo',sight:Ec
   const target=mode==='scan'?sight:null;
   const {lat,lon,altitude}=target?.target??s;
   const sample=surfacePoint(lat,lon);
-  const habitat=sample.wet?(sample.name??'Océan'):cityDistrict(lat,lon)??biomeLabels[surfaceBiome(lat,lon,sample.height)];
+  const habitat=sample.wet?(sample.name??'Océan'):placeName(lat,lon)??biomeLabels[surfaceBiome(lat,lon,sample.height)];
   const kind=mode==='scan'?target?.kind??'position':mode;
   const label=target?(target.kind==='animal'?'Observation':'Empreinte')+' · '+speciesNames[target.target.species]:
     (mode==='photo'?'Photo':mode==='survey'?'Relevé':'Repère')+' · '+habitat;

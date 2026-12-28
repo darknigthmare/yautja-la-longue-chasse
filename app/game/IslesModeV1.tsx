@@ -142,6 +142,7 @@ import type {IslesSeaRulesV1, IslesSeaV1} from "./isles/islesTrafficSeaV1";
 import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, islesVieCardV1, islesVieChildWitnessV1, islesVieNotorietyTextV1, islesVieOutfitV1,
   islesViePeopleRulesV1, islesVieResidentDiedV1, islesVieServicesTextV1, islesVieSitesV1, islesVieWitnessV1, stepIslesVieResidentsV1, type IslesVieResidentsDataV1, type IslesVieResidentsStateV1} from "./isles/islesVieResidentsV1";
 import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
+import {animalHasBodyV1} from "./isles/islesAnimalBodyV1";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {islesSaisonAtV1, islesSaisonFaunaRulesV1, islesSaisonMeteoRulesV1, islesSaisonSnowLineV1, islesSaisonTeinteCssV1, islesSaisonTeinteV1, islesSolEffetV1,
   islesSolHistoriqueV1, islesSolV1, type IslesMeteoSaisonsRulesV1, type IslesSolEffetV1, type IslesSolV1} from "./isles/islesMeteoSaisonsV1";
@@ -173,7 +174,7 @@ import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEv
   type IslesEventsRulesV1} from "./isles/islesEventsV1";
 import {createIslesPeopleV1, ISLES_PEOPLE_TUNING_V1, islesPeopleDayV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleDissolveBodyV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1, type IslesPeopleStateV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
-  type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
+  islesTrainCarsV1, type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
 import {screenToWorldMoveV1, stepCameraLeadV1, viewBasisV1, type IslesCameraTuningV1} from "./isles/islesCameraV1";
 import {groundAtV1, heightAtV1, kindAtV1, isWalkableV1, isTreeKindV1, markerV1, parseIslesMapV1, tileAtV1, tileCenterV1, type IslesMapSourceV1, type IslesMapV1} from "./isles/islesMapV1";
@@ -186,6 +187,7 @@ import {createIslesReverseTrainingHostV1, islesReverseTrainingChoicesV1, ISLES_R
 import {applyFreeHuntWeaponHitV268, atVerdantRack, prepareVerdantWeapon, createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
 import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, recordIslesAsymMatchV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
+import {decorKitDataV1} from "./isles/islesDecorKitV1";
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type IslesViewEntityV1} from "./isles/islesSceneV1";
 import {islesFirstPersonMoveV1,islesFirstPersonRayV1} from "./isles/islesFirstPersonV1";
 import {aimIslesFpsV1,createIslesFpsControlV1,islesFpsAimViewV1,islesFpsStickLookV1,islesFpsEyeHeightV1,islesFpsViewV1,lookIslesFpsV1,releaseMovedIslesPostV1,selectIslesPresentationV1,type IslesPresentationV1} from "./isles/islesFpsControlsV1";
@@ -447,7 +449,9 @@ const trafficRules = ambientJson.traffic as unknown as IslesTrafficRulesV1;
 const audioRules = ambientJson.audio as unknown as IslesAudioRulesV1;
 const DEFAULT_AUDIO_MIX: IslesAudioMixV1 = {masterVolume: 0.8, musicVolume: 0.65, effectsVolume: 0.85};
 const WET_KINDS = new Set(["water", "ford"]), FOREST_KINDS = new Set(["jungle", "tree", "pine", "palm", "bush"]), BUILT_KINDS = new Set(["building", "roof", "wall", "road"]);
-const models = modelsJson.models as Record<string, IslesModelSpecV1>;
+const models: Record<string, IslesModelSpecV1> = {...modelsJson.models, ...decorKitDataV1.vehicles};
+/** The cars of a train, from its head: a vehicle of the network 60 to 160 m long is drawn car by car along its track. */
+const trainCars: Record<string, {model: string; length: number; turned?: boolean; color?: string}[] | undefined> = decorKitDataV1.trains;
 // Free hunt of the whole archipelago (islesArchipelagoHuntV1.ts): contracts of the day and bounties, on the rules of the free hunt of Verdant.
 const huntBaseRules = huntJson as unknown as IslesHuntRulesV1;
 const huntBaseSources = islesHuntSourcesV1(freeRules, livingJson as unknown as Parameters<typeof islesHuntSourcesV1>[1]);
@@ -1317,7 +1321,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let scene: IslesSceneV1;
     try { scene = createIslesSceneV1(canvas, map, archipelago ? {...cameraTuning, distance: cameraTuning.distance * 3} : cameraTuning, {
-      models, streamRadius: 3, undergroundStartTz: archipelago?.surfaceDepth, hunter,reducedMotion,
+      models, decor: true, streamRadius: 3, undergroundStartTz: archipelago?.surfaceDepth, hunter,reducedMotion,
       propFacing: (livingJson as unknown as {props: {facing?: IslesPropFacingRulesV1}}).props.facing,
       loadHunterRenderer:kit=>import("./HuntCanvas").then(module=>module.createModularHunterCanvasRenderer(kit?{...kit,reducedMotion}:{...hunter,reducedMotion})),
     }); } catch {
@@ -5361,7 +5365,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const altar = world?.sites.find(site => site.id === "autel");
     const fixed: IslesViewEntityV1[] = altar ? [
       {id: "autel", kind: "decor", model: "autel", x: altar.x, y: 9, z: altar.z - 12 * map.tileMeters, facing: 0},
-      {id: "soeur-de-pierre", kind: "yautja", x: markerV1(map, "altarFront").x + 3, y: 0, z: markerV1(map, "altarFront").z - 3, facing: Math.PI, color: "#6f6f80"},
+      {id: "soeur-de-pierre", kind: "yautja", yautja: "gardienne", x: markerV1(map, "altarFront").x + 3, y: 0, z: markerV1(map, "altarFront").z - 3, facing: Math.PI, color: "#6f6f80"},
     ] : [];
     const markerPoint = (name: string, index: number) => { const [x, z] = map.markers[name][index]; return tileCenterV1(map, x, z); };
 
@@ -5575,9 +5579,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (Math.hypot(hung.x - actor.x, hung.z - actor.z) < 260) list.push({id: cableRules.line + "#hanger", kind: "decor", x: hung.x, y: hung.y + cableRules.cabin.height, z: hung.z, facing: 0, size: [0.12, 0.12, 1.2], color: "#2b2d31"});
       }
       // Road traffic thinned by the hour (islesTrafficShowsV1): rush hours full, the small hours nearly empty.
-      if (living) for (const v of living.vehicles) if (islesTrafficShowsV1(v, worldHour() % 24, trafficRules, living.riding)) list.push({id: v.id, kind: "vehicle",
-        model: v.kind === "helicoptere" ? islesHelicopterModelV1(heliRules, {line: v.lineId}) : livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
-        facing: v.yaw, moving: !v.stopped && v.speed > 0, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
+      if (living) for (const v of living.vehicles) if (islesTrafficShowsV1(v, worldHour() % 24, trafficRules, living.riding)) {
+        const moving = !v.stopped && v.speed > 0, color = VEHICLE_COLORS[v.cls] ?? "#8d949c", cars = trainCars[v.kind] ? islesTrainCarsV1(living.network, v, trainCars[v.kind]!) : [];
+        cars.forEach((car, index) => list.push({id: v.id + ":" + index, kind: "vehicle", model: car.model, x: car.x, y: car.y, z: car.z, facing: car.yaw, moving, size: [car.length, v.width, v.height], color: car.color ?? color}));
+        if (!cars.length) list.push({id: v.id, kind: "vehicle",
+          model: v.kind === "helicoptere" ? islesHelicopterModelV1(heliRules, {line: v.lineId}) : models[v.kind] ? v.kind : livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
+          facing: v.yaw, moving, size: [v.length, v.width, v.height], color});
+      }
       // The cars of the streets around the hunter (islesVieTrafficV1), their light heads, and the boats at sea.
       if (living) {
         for (const v of islesVieRoadViewV1(living.road, vieRoadRules, actor, (x, z) => standY(x, z))) {
@@ -5585,14 +5593,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           list.push({id: "road:" + v.id, kind: "vehicle", model: models[v.kind] ? v.kind : undefined, x: v.x, y: v.y, z: v.z, facing: v.yaw, moving: v.speed > 0.2,
             size: [v.length, v.width, v.height], color: v.siren ? "#e8e8f0" : VIE_CAR_COLORS[Math.abs(hash) % VIE_CAR_COLORS.length]});
         }
-        for (const head of islesVieRoadSignalsV1(living.road, vieRoadRules, actor)) list.push({id: "feu:" + head.node + ":" + head.edge, kind: "decor", x: head.x, y: standY(head.x, head.z), z: head.z,
+        for (const head of islesVieRoadSignalsV1(living.road, vieRoadRules, actor)) list.push({id: "feu:" + head.node + ":" + head.edge, kind: "decor", model: "feu", x: head.x, y: standY(head.x, head.z), z: head.z,
           facing: head.yaw, size: [0.35, 0.35, 3], color: VIE_LIGHT_COLORS[head.light] ?? "#555555"});
-        // Road signs (islesVieTrafficV1): a grey post and its panel, red and white for give way, white for a limit.
+        // Road signs (islesVieTrafficV1): each on its mast, face to the driver.
         for (const sign of islesVieRoadSignsV1(living.road, vieRoadRules, actor)) {
           const y = standY(sign.x, sign.z);
-          list.push({id: "panneau:" + sign.id, kind: "decor", x: sign.x, y, z: sign.z, facing: sign.yaw, size: [0.1, 0.1, 2.2], color: "#6b6f74"});
-          list.push({id: "panneau-face:" + sign.id, kind: "decor", x: sign.x, y: y + 1.9, z: sign.z, facing: sign.yaw, size: [0.06, 0.75, 0.7],
-            color: sign.kind === "cedez" ? "#c8202a" : sign.kind === "priorite-a-droite" ? "#e8e4dc" : "#f2f2ee"});
+          const model = "panneau-" + (sign.kind === "limite" ? "limite-" + sign.speedKmh : sign.kind);
+          list.push({id: "panneau:" + sign.id, kind: "decor", model: models[model] ? model : undefined, x: sign.x, y, z: sign.z, facing: sign.yaw, size: [0.1, 0.1, 2.2], color: "#6b6f74"});
         }
         for (const part of wreckParts) if (Math.abs(part.x - actor.x) < 200 && Math.abs(part.z - actor.z) < 200)
           list.push({id: part.id, kind: "decor", x: part.x, y: part.y, z: part.z, facing: part.yaw, size: part.size, color: part.color});
@@ -5626,8 +5633,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // larger than its species and wears its own tint.
         const seasonLook = islesSuite2LegendLookV1(ISLES_SUITE2_RULES_V1, animal.id);
         const legendLook = seasonLook ?? islesLegendaryLookV1(raw?.legendary);
-        list.push({id: animal.id, kind: "animal", model: shape ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
-          tint: legendLook?.tint ?? coat.tint, shape, scale: coat.scale * (member?.scale ?? 1) * (legendLook?.scale ?? 1), ...(seasonLook?.scars ? {scars: seasonLook.scars} : {}), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
+        // A species with its own sculpted body stands at true size in its own coat: no borrowed model, no borrowed tint.
+        const body = animalHasBodyV1(animal.species) ? animal.species : undefined;
+        list.push({id: animal.id, kind: "animal", body, airborne: animal.airborne, model: shape || body ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
+          tint: legendLook?.tint ?? (body ? undefined : coat.tint), shape, scale: (body ? coat.vary : coat.scale) * (member?.scale ?? 1) * (legendLook?.scale ?? 1), ...(seasonLook?.scars ? {scars: seasonLook.scars} : {}), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
           running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge", pose: animal.pose});
       }
       if (free) {

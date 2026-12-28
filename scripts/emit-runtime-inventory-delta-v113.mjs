@@ -12,7 +12,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const ROOT_KEYS = ["scope", "baseline", "files", "bytes", "entries"];
 const ROW_KEYS = ["path", "bytes", "sha256"];
 const REPORT_KEYS = ["schemaVersion", "status", "sourceCommit", "base", "candidate", "unchangedCount", "added", "changed", "removed"];
-const MAX_ROWS = 10000, MAX_DELTAS = 2048, MAX_JSON_BYTES = 8 * 1024 * 1024, MAX_REPORT_BYTES = 4 * 1024 * 1024;
+const MAX_ROWS = 20000, MAX_DELTAS = 2048, MAX_JSON_BYTES = 8 * 1024 * 1024, MAX_REPORT_BYTES = 4 * 1024 * 1024;
 const STATUS = "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY";
 const canonical = value => Buffer.from(JSON.stringify(value, null, 2) + "\n");
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");

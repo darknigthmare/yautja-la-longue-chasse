@@ -1,5 +1,6 @@
 import data from './data/exoLineages.json';
 import giants from './data/exoTitans.json';
+import campaign from './data/exoCampaignBeasts.json';
 import {spatialHash} from './exoTerrain';
 import {seedOf} from './starCatalog';
 import {blend, hex, identityOf, identityTuning, type Identity} from './exoIdentity';
@@ -15,7 +16,10 @@ export type Role = Niche | 'sky' | 'floor';
 type Common = {id: string; name: string; label: string; note: string; biomes: string[]; seed: number; size: number;
   /** Skin or leaf, second colour, accent or bloom. */
   hues: [string, string, string]; pattern: number};
-export type Beast = Common & {kingdom: 'beast'; plan: BeastPlan; roles: Role[]; head: number; ornament: number; tail: number; eyes: number};
+export type Beast = Common & {kingdom: 'beast'; plan: BeastPlan; roles: Role[]; head: number; ornament: number; tail: number; eyes: number;
+  /** Set on the ten beasts of the first part of the game: a body of their own (exoCampaignBeasts). */
+  kin?: CampaignKin};
+export type CampaignKin = keyof typeof campaign.beasts;
 export type People = Common & {kingdom: 'people'; plan: 'people'; head: number; crest: number; garment: number; tool: number; home: number;
   arms: number; digitigrade: boolean; stature: number};
 export type Plant = Common & {kingdom: 'plant'; plan: PlantPlan; storey: number; look: number};
@@ -120,10 +124,14 @@ function titans(): Titan[] {
   return out;
 }
 
+/** The ten beasts of the first part of the game, under their own names. They keep their colours wherever they live. */
+export const campaignBeasts = Object.entries(campaign.beasts).map(([kin, b], i): Beast => ({kingdom: 'beast', id: 'campagne-' + kin, kin: kin as CampaignKin, plan: b.plan as BeastPlan, seed: 70000 + i, name: b.name,
+  label: b.label, note: b.note, biomes: b.biomes, roles: b.roles as Role[], head: 0, ornament: 5, pattern: b.pattern, tail: 0, eyes: 2, size: b.size, hues: b.hues as Beast['hues']}));
+
 type Catalogue = {beast: Beast[]; people: People[]; plant: Plant[]; snare: Snare[]; titan: Titan[]};
 let written: Catalogue | undefined, index: Map<string, Lineage> | undefined;
 export const lineages = (): Catalogue => written ??= {beast: beasts(), people: peoples(), plant: plants(), snare: snares(), titan: titans()};
-export const lineage = (id: string) => (index ??= new Map(Object.values(lineages()).flat().map(l => [l.id, l] as const))).get(id);
+export const lineage = (id: string) => (index ??= new Map([...Object.values(lineages()).flat(), ...campaignBeasts].map(l => [l.id, l] as const))).get(id);
 
 export type Ecology = {
   beasts: Record<Niche, Beast>; sky: Beast[]; floor: Beast[]; people: People | null;
@@ -136,6 +144,7 @@ const {coat, province} = identityTuning;
 /** The same kind, as this world grew it: other branches on the same trunk, other colours on the same body.
  * Its name, its size and its habits never move. */
 function adapt<L extends Lineage>(l: L, i: Identity): L {
+  if ('kin' in l && l.kin) return l;
   const [soil, crest, , leaf, bloom] = i.tones[1], [a, b, c] = l.hues.map(h => parseInt(h.slice(1), 16)), plant = l.kingdom === 'plant' || l.kingdom === 'snare';
   const own = plant ? coat.leaf : coat.skin, home = plant ? leaf : l.seed & 1 ? blend(soil, crest, .45) : blend(leaf, soil, .4);
   const hues: Lineage['hues'] = [hex(blend(a, home, own)), hex(blend(b, plant ? blend(leaf, bloom, .3) : crest, plant ? own * .7 : coat.second)), hex(blend(c, bloom, coat.accent))];
@@ -181,6 +190,14 @@ export function ecologyOf(w: ExoWorld, biome: string): Ecology {
     titans: i.titan ? draw(all.titan.filter(t => i.titan!.plans.includes(t.plan) && i.titan!.crowns.includes(t.ornament)).map(t => ({...t, biomes: [home, home]})), 'titan', giants.place.kinds)
       : roll('titan') < giants.place.worlds ? draw(all.titan, 'titan', giants.place.kinds) : [],
   };
+  // On some worlds a beast of the campaign holds one place, in its own biome: the hunter knows it by sight.
+  const met = campaignBeasts.filter(b => b.biomes.includes(home));
+  if (met.length && roll('campaign') < campaign.share) {
+    const b = met[Math.floor(roll('campaign', 6) * met.length)], role = b.roles[0];
+    life.beasts[role as Niche] = b;
+    // What flies also crosses the sky with its own.
+    if (b.roles.includes('sky')) life.sky[0] = b;
+  }
   for (const n of Object.keys(life.beasts) as Niche[]) life.beasts[n] = adapt(life.beasts[n], i);
   life.sky = life.sky.map(l => adapt(l, i)); life.floor = life.floor.map(l => adapt(l, i));
   known.set(key, life);

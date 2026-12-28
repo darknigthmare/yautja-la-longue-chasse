@@ -1,0 +1,14 @@
+{
+  "readings": 3,
+  "voices": {
+    "tool": {"who": "Le vétéran", "words": "Vérifie ton outil. Sors-le et garde-le en main.", "key": "O"},
+    "read": {"who": "Vek", "words": "Lis l’annonce, la charge, puis le retrait. Trois fois, sans frapper."},
+    "strike": {"who": "Vek", "words": "Frappe pendant le retrait. Le repli reste ton choix."},
+    "back": {"who": "Saar", "words": "Reviens à la navette. La blessure ne disparaît pas parce que la chasse est finie."}
+  },
+  "reports": {
+    "won": "Proie prise. Aucune marque ne t’est attribuée : la chasse commence maintenant.",
+    "withdrawn": "Repli consigné. Personne n’en fera une victoire. Le vétéran t’attend à la prochaine pose.",
+    "fallen": "Tu es tombé. Le résultat reste écrit tel quel. Recommence quand tu tiens debout."
+  }
+}

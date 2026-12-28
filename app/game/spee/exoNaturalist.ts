@@ -1,10 +1,12 @@
 import data from './data/exoNaturalist.json';
 import {exoHuntBody, sameExoWorld, validHuntDate, type ExoWorld} from './exoBestiary';
-import {stream as streamTuning} from './data/exoIdentity.json';
+import exoIdentityData from './data/exoIdentity.json';
 import {ecologyOf, lineage, type Snare} from './exoLineages';
 import {ruinsNear} from './exoRuins';
 import {mul, seedOf} from './starCatalog';
 import {rangeTo, spatialHash, surfaceFrame, surfacePoint, travel, wrap, type ExoPoint, type ExoTerrain} from './exoTerrain';
+
+const {stream:streamTuning}=exoIdentityData;
 
 /** The plants that hunt, the settled peoples, and what a naturalist hunter keeps of them.
  * A plant is never a trophy and nobody of a settled people is ever a target: no honour comes from here. */

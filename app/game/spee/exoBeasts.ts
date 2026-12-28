@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {Morph, COAT, RIG, back, bump, flank, radii, type Profile, type Rig, type V} from './exoMorph';
 import {gene, type Beast, type Titan} from './exoLineages';
+import campaign from './data/exoCampaignBeasts.json';
 
 /** Metres, feet at 0, facing -z. The frame keeps its own measures: rules, camera and weak points read them. */
 export type Frame = {
@@ -22,6 +23,14 @@ const frames: Record<string, Frame> = {
   echassier: {L: .56, W: .34, H: .4, hip: 1.86, rows: stout, arch: .06, neck: {length: .86, rise: .5, width: .13}, skull: .21, tail: .5},
   trotteur: {L: .8, W: .36, H: .4, hip: .86, rows: stout, arch: .06, neck: {length: .22, rise: .1, width: .24}, skull: .3, tail: .8},
 };
+/** Skull and rows of the campaign beasts, whose other measures stand with their species. */
+const kinRows: Record<string, [Profile, number]> = {'hell-hound-stalker': [lean, .31], 'cryostalker-alpha': [lean, .35], 'razorback-grazer': [stout, .27], 'amber-mire-lurker': [stout, .27], 'volcanic-ashmaw': [stout, .3], 'kalisk-juvenile': [stout, .33], 'river-ghost-brute': [stout, .2], 'canopy-razorwing': [lean, .17], 'lv1201-winged-vermin': [stout, .19]};
+/** The measures of a trunk: its plan, or its own when the species comes from the campaign. */
+export function beastFrame(l: Pick<Beast, 'plan' | 'kin'>): Frame | undefined {
+  if (!l.kin) return frames[l.plan];
+  const [rows, skull] = kinRows[l.kin] ?? [lean, .3];
+  return {...campaign.beasts[l.kin].frame, rows, skull, neck: {length: 0, rise: 0, width: 0}, tail: 0};
+}
 export const mixed = (a: string, b: string, k: number) => new T.Color(a).lerp(new T.Color(b), k);
 
 export class Sculptor {
@@ -60,7 +69,7 @@ export class Sculptor {
     return to;
   }
 
-  private jaw(at: V, s: number, length: number, width: number, teeth: number) {
+  protected jaw(at: V, s: number, length: number, width: number, teeth: number) {
     const hinge: V = [0, at[1] - .3 * s, at[2] + .15 * s], rig: Rig = {kind: RIG.jaw, at: hinge, power: 1, weight: () => 1};
     this.m.tube([[0, at[1] - .36 * s, at[2] + .3 * s], [0, at[1] - .46 * s, at[2] - .5 * length * s], [0, at[1] - .42 * s, at[2] - length * s]],
       [[0, .5 * width * s, .3 * s], [.4, .62 * width * s, .23 * s], [.85, .36 * width * s, .15 * s], [1, .03 * s]], {sides: 12, steps: 9, paint: this.skin, hollow: (_, a) => .5 + .3 * back(a), rig});
@@ -69,7 +78,7 @@ export class Sculptor {
       this.m.spike([x, at[1] - .3 * s, z], [x * .96, at[1] - (.12 - .1 * (i % 2)) * s, z - .03 * s], .045 * s, {paint: this.bone, rig, sides: 5});
     }
   }
-  private eyes(at: V, s: number, x: number, y: number, z: number, glow = 1.2) {
+  protected eyes(at: V, s: number, x: number, y: number, z: number, glow = 1.2) {
     const n = this.l.eyes / 2, rig: Rig = {kind: RIG.head, weight: () => 1};
     for (let i = 0; i < n; i++) for (const e of [-1, 1]) {
       const r = (n > 1 ? .085 : .105) * s * (1 - .16 * i), p: V = [at[0] + e * (x - .07 * i) * s, at[1] + (y + .12 * i) * s, at[2] - (z - .2 * i) * s];
@@ -338,6 +347,6 @@ export function beastBody(l: Beast, detail = 1) {
 export type BeastBuild = {hip: number; long: number; wide: number; tall: number};
 /** Measures of the trunk, for the mark of the weak side and the room that a body needs. */
 export function beastBuild(l: Beast): BeastBuild {
-  const f = frames[l.plan];
-  return f ? {hip: f.hip, long: f.L, wide: f.W, tall: f.H} : l.plan === 'octopode' ? {hip: .86, long: .8, wide: .5, tall: .4} : {hip: .55, long: .7, wide: .36, tall: .36};
+  const f = beastFrame(l);
+  return f && l.plan !== 'voilier' ? {hip: f.hip, long: f.L, wide: f.W, tall: f.H} : l.plan === 'octopode' ? {hip: .86, long: .8, wide: .5, tall: .4} : {hip: .55, long: .7, wide: .36, tall: .36};
 }

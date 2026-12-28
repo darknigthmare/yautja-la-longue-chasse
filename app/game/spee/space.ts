@@ -1,7 +1,8 @@
 import {validStationInterior,type StationInterior} from './stationInterior';
 import {validCuts,type EarthCut} from './earthCuts';
 import {validBiosphere,type Biosphere} from './biosphere';
-import {validExo,type ExoSurface,type ExoDig,type ExoGallery} from './exoSurface';
+import {validMemory,type SystemPage} from './systemMemory';
+import {validExo,validWorks,type ExoSurface,type ExoDig,type ExoGallery} from './exoSurface';
 import {validCharts,type StarCharts} from './galaxyRoutes';
 import {validStarFlight,type StarFlight} from './starflight';
 import {bankAngle,ATMOSPHERE,MAX_BANK} from './planetFrame';
@@ -22,6 +23,7 @@ import {cruiseVelocity,driveTuning} from './spaceDrive';
 export type Helm=GeoPoint&{roll?:number;heading:number;pitch:number;east:number;north:number;up:number};
 type Order='manual'|'brake'|'route'|'approach'|'return'|'align'|'surface';
 export type SpaceLog={
+  systemArchive?:SystemPage[];
   biosphere?:Biosphere;exoGalleries?:ExoGallery[];
   cuts?:EarthCut[];interior?:StationInterior;exo?:ExoSurface;exoDigs?:ExoDig[];
   charts?:StarCharts;interstellar?:StarFlight;berth?:BayMode;body?:string;carrierBody?:string;voyage?:Voyage;survey?:SpaceSurvey;
@@ -373,7 +375,7 @@ function validHelm(h:Helm,min:number){
     &&[h.east,h.north,h.up].every(Number.isFinite)&&speed(h)<=11500.01;
 }
 export function validSpace(log:SpaceLog){
-  return !!log&&Object.keys(log).every(k=>['biosphere','exoGalleries','cuts','interior','exo','exoDigs','charts','interstellar','berth','carrier','skiff','target','order','boost','free','warning','body','carrierBody','voyage','reserve','star','pulse','survey','mark'].includes(k))
+  return !!log&&Object.keys(log).every(k=>['systemArchive','biosphere','exoGalleries','cuts','interior','exo','exoDigs','charts','interstellar','berth','carrier','skiff','target','order','boost','free','warning','body','carrierBody','voyage','reserve','star','pulse','survey','mark'].includes(k))
     &&(log.body===undefined||SOLID_IDS.includes(log.body))&&(log.carrierBody===undefined||SOLID_IDS.includes(log.carrierBody))
     &&(log.skiff||sameOrbit(log))
     &&(log.star===undefined||typeof log.star==='string'&&Object.hasOwn(BODY,log.star))
@@ -390,7 +392,7 @@ export function validSpace(log:SpaceLog){
     &&(log.cuts===undefined||validCuts(log.cuts))
     &&(log.interior===undefined||!!log.interstellar&&log.interstellar.mode==='docked'&&!log.exo&&validStationInterior(log.interior,log.interstellar))
     &&(log.biosphere===undefined||validBiosphere(log.biosphere))
-    &&validExo(log)
+    &&validExo(log)&&validMemory(log,validWorks)
     &&(log.berth===undefined||!!log.skiff&&sameOrbit(log)&&!log.survey&&!log.voyage&&!log.pulse&&!log.boost&&
       (log.order==='manual'||log.order==='brake')&&validBay(bayFrame(log),log.berth))
     &&(log.target===null||position(log.target)&&Object.keys(log.target).length===2)

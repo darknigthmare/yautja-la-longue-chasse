@@ -10,7 +10,7 @@ import type {RivalEdge} from './exoRivals';
 import type {RivalMark} from './exoRivalSession';
 import tuning from './data/exoHuntTuning.json';
 import {makeTerrain, rangeTo, spatialHash, wrap, type ExoPoint} from './exoTerrain';
-import {stream as streamTuning} from './data/exoIdentity.json';
+import exoIdentityData from './data/exoIdentity.json';
 import {inStream} from './exoNaturalist';
 import {seedOf} from './starCatalog';
 import {exoHuntBody, exoSpecies, sameExoWorld, type ExoProtection, type ExoWorld} from './exoBestiary';
@@ -19,6 +19,9 @@ import {finishing,
   type ExoHunt, type ExoHuntInput, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
 } from './exoHunt';
 import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
+import {codeStanding, isFault, worldCode} from './exoHonor';
+import {FirstOuting} from './exoFirstOuting';
+import type {PartnerPose} from './exoPartySession';
 import type {ExoRitesSession} from './exoRitesSession';
 import {atTrophyWall, exoCarried, exoResidentId, exoTrophies, exoTrophyTarget, hangExoTrophies, type ExoTrophy} from './exoTrophies';
 import type {ResidentControl} from './biosphere';
@@ -33,17 +36,21 @@ import type {CampScene} from './exoCampSession';
 import type {WildScene} from './exoWildSession';
 import type {BannedScene} from './exoBannedSession';
 import type {ArenaScene} from './exoArenaSession';
+import type {WarScene} from './exoWarSession';
 import type {HomeScene} from './exoHomeSession';
 import type {ReserveScene} from './exoReserveSession';
 import type {SpaceLog} from './space';
 import type {Controls} from './simulation';
 import {PrintBook, heatContrast, lensOf, nextVision, type ExoVision} from './exoVision';
 import {exoWeather} from './exoWeather';
+import {isFieldAction} from './exoField';
 import {readTech, techOf, techTuning} from './exoTech';
 import {readGadgets} from './exoGadgets';
 import type {EventScene} from './exoEventSession';
 import type {WrathScene} from './exoWrathSession';
 import {airNote, clearAir, decoyTuning, senseAir, type SenseAir} from './exoSenses';
+
+const {stream:streamTuning}=exoIdentityData;
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 export type HuntNotice = {text: string; tone: 'plain' | 'good' | 'warn'; until: number};
@@ -114,6 +121,10 @@ export class ExoHuntSession {
   crowd = false;
   /** Set by the expedition: the rites, the bench and the trophies worn. */
   rites?: ExoRitesSession;
+  /** World whose code the mask has just said. */
+  private told = '';
+  /** The guided first hunt, for one who never took a trophy. */
+  readonly outing: FirstOuting;
   /** The body, limb by limb. */
   readonly body: ExoBodySession;
   /** Limbs of the trees around, as the view draws them. */
@@ -166,6 +177,7 @@ export class ExoHuntSession {
     const slot = readExoHuntState(raw);
     this.locked = !('state' in slot);
     this.hunt = createExoHunt('state' in slot ? slot.state : undefined);
+    this.outing = new FirstOuting(store, !('state' in slot) || exoTrophies(slot.state).length > 0);
   }
 
   get warning() {
@@ -195,6 +207,8 @@ export class ExoHuntSession {
   }
   /** Strikes the chosen posture, or drops it. */
   posture(next = false) { const p = next ? this.presence.next() : this.presence.chosen; if (next) this.say(p.name + ' · ' + p.text); else { if (p.id === 'blades') this.hands.free(); this.presence.strike(); } }
+  /** Taught nothing more: this hunter knows the trade. */
+  skipOuting() { this.outing.skip(); }
   toggleVeil() {
     if (this.presence.faceless) { this.say(BARE, 'warn'); return; }
     this.veil = !this.veil;
@@ -250,7 +264,7 @@ export class ExoHuntSession {
   coreReady(log: SpaceLog) { return exoCoreReady(this.hunt, log); }
 
   /** Returns the log to adopt. Same object when nothing changed. */
-  step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram' | 'hound'>): SpaceLog {
+  step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram' | 'hound' | 'party'>): SpaceLog {
     this.time += seconds;
     if (this.body.step(seconds)) this.say('Une entaille s’est refermée', 'good');
     if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
@@ -282,6 +296,13 @@ export class ExoHuntSession {
     if (world && log.exo?.onFoot) this.events.push(...this.hands.step(seconds, {now: this.hunt.save.tick, hunt: this.hunt, kit: this.kit, events: turn.events, moving: log.exo.motion > .05,
       alert: this.hunt.cloaked || !!leap?.high || !!mount?.saddle || perched || Object.values(this.hunt.actors).some(a => a.mode !== 'lost' && a.mode !== 'flee')}));
     else this.hands.reset();
+    // The code of a world is said once, on the first step outside.
+    if (!log.exo?.onFoot || !world) this.told = '';
+    else if (this.told !== world.system + '/' + world.body) {
+      this.told = world.system + '/' + world.body;
+      if (!this.notice && !codeStanding(this.hunt.save, world).held) { const c = worldCode(world); this.say('Code de ce monde · ' + c.name); }
+    }
+    if (world) this.outing.step({onFoot: !!log.exo?.onFoot, armed: !!this.hands.kept || !!this.hunt.blade, actors: this.hunt.actors, events: turn.events});
     if (this.events.length > 64) this.events.splice(0, this.events.length - 64);
     return turn.log;
   }
@@ -308,6 +329,7 @@ export class ExoHuntSession {
       case 'tech': {
         const {name} = techOf(event.kind), {kind, state} = event;
         if (kind === 'destruct') this.say(state === 'used' ? 'Compte à rebours lancé · Éloignez-vous' : 'Compte à rebours arrêté', state === 'used' ? 'warn' : 'good');
+        else if (isFieldAction(kind)) this.say(name + (state === 'off' ? ' · Fin' : state === 'taken' ? ' · Repli' : kind==='jammer' ? ' · Balayage perturbé à 12 m' : kind==='relay' ? ' · Restez à moins de 4 m' : ' · Activé'));
         else if (kind === 'drone') this.say(state === 'used' ? 'Faucon en vol · Il marque ce qui vit' : state === 'off' ? 'Faucon rappelé' : 'Faucon rentré à l’épaule');
         else if (kind === 'sift') this.say(state === 'used' ? 'Puits planté · Restez à côté' : this.hunt.save.charge >= tuning.mask.charge ? 'Masque rechargé' : 'Puits replié', state === 'used' ? 'plain' : 'good');
         else if (kind === 'snare') this.say('Chaînes serrées · Elles brûlent', 'good');
@@ -351,6 +373,10 @@ export class ExoHuntSession {
       }
       case 'snared': this.say('Piège refermé · Une bête est prise', 'good'); break;
       case 'freed': this.say('La bête s’est dégagée', 'warn'); break;
+      case 'gift': {
+        const text = {under: 'La bête s’enfouit · Restez immobile ou frappez lourd', mends: 'Ses plaies se ferment · Ne lui laissez pas de répit', raged: 'La bête revient, plus dure', aloft: '', out: ''}[event.state];
+        if (text) this.say(text, 'warn'); break;
+      }
       case 'netted': this.say('Proie immobilisée · Elle se débat', 'good'); break;
       case 'caught': this.say(launcherOf(event.by)!.name + ' · En main', 'good'); break;
       case 'stuck': this.say(launcherOf(event.by)!.name + ' · Plantée, à reprendre', 'warn'); break;
@@ -364,12 +390,15 @@ export class ExoHuntSession {
       case 'healCancel': this.say('Soin interrompu', 'warn'); break;
       case 'interrupted': this.say('Prélèvement interrompu', 'warn'); break;
       case 'fall':
-        this.say(event.take.value ? 'Proie abattue · Rejoindre le corps' : styleNote[event.take.style] + ' · Aucun honneur dans cette mort',
+        this.say(event.take.value ? 'Proie abattue · Rejoindre le corps' : styleNote[event.take.style] + (isFault(event.take) ? ' · Aucun honneur · Les anciens l’apprendront' : ' · Aucun honneur dans cette mort'),
           event.take.value ? 'good' : 'warn');
         break;
       case 'finished': this.say('Coup de grâce', 'good'); break;
       case 'found': if (event.fear > 4) this.say(event.hunter ? 'Un prédateur vient lire le corps' : 'La harde a trouvé le corps · La peur gagne'); break;
-      case 'trophy': this.say('Trophée prélevé · Honneur +' + event.trophy.value, 'good'); break;
+      case 'trophy': {
+        const {save} = this.hunt, code = codeStanding(save, event.trophy), before = codeStanding({...save, takes: save.takes.map(t => t.id === event.trophy.id ? {...t, takenJd: null} : t)}, event.trophy);
+        this.say('Trophée prélevé · Honneur +' + event.trophy.value + (code.held && !before.held ? ' · Code tenu : ' + worldCode(event.trophy).name : ''), 'good'); break;
+      }
       case 'defeat':
         this.veil = false; this.vision = 'bare'; this.body.mend();
         this.say('Blessure grave · Ramené à la navette. Trophées conservés.', 'warn');
@@ -403,6 +432,14 @@ export class ExoHuntSession {
   whole(kits: number) {
     const {save} = this.hunt, full = this.rested;
     return save.health >= full.health && save.stamina >= full.stamina && save.charge >= full.charge && !this.body.effects.open && (!kits || save.kits >= tuning.hunter.kits);
+  }
+  get fitForDuty(){
+    const s=this.hunt.save;
+    return s.health>=tuning.hunter.health&&s.kits>=tuning.hunter.kits&&!this.body.effects.open;
+  }
+  sleepAboard(){
+    const {stamina,charge}=this.rested;
+    this.hunt={...this.hunt,save:{...this.hunt.save,stamina,charge}};
   }
   /** A watch by a fire. Honour never changes here. */
   rest(kits: number) {
@@ -477,7 +514,7 @@ export class ExoHuntSession {
     return {
       ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: save.honor,
       gesture: this.hunt.blade?.phase ?? (this.hunt.guard ? save.tick < this.hunt.guard.until ? 'guard' : 'open' : undefined) ?? (this.hunt.swell ? 'swell' : this.hunt.fired && save.tick - this.hunt.fired.tick < 14 ? 'shot' : undefined),
-      presence: this.presence.readout(), veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
+      outing: this.outing.readout, presence: this.presence.readout(), veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
       wounds: this.body.register.wounds.map(w => ({slot: w.slot, name: slotName(w.slot), severity: w.severity})),
       healing: healUntil ? 1 - (healUntil - save.tick) / tuning.hunter.healTicks : 0, treatment: healUntil ? careWord(this.kitOfCare, 1 - (healUntil - save.tick) / tuning.hunter.healTicks) : null,
       trophy: target ? {value: target.value, progress: (taking?.ticks ?? 0) / tuning.trophy.holdTicks} : null,
@@ -506,5 +543,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {reserve?: ReserveScene | null; arena?: ArenaScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
+export type HuntScene = {party?: PartnerPose[]; reserve?: ReserveScene | null; arena?: ArenaScene | null; /** A battle of the clan war, and whose banners stand there. */ clash?: WarScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

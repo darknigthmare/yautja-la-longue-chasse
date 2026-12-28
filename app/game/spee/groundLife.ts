@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { pebble as stone } from './fieldStone';
 import type { Site } from './geo';
 import { hash, ledge, noise, shelter, type TerrainModel } from './terrainModel';
 import { trail } from './tracking';
@@ -103,7 +104,7 @@ export function forest(root:T.Group,model:TerrainModel,site:Site,palette:number[
   const trunks=batch(root,tinted(new T.CylinderGeometry(.56,1,1,6)),wood,n*2,'trunks');
   const crowns=batch(root,tinted(pine?new T.ConeGeometry(1,2,7):new T.IcosahedronGeometry(1)),foliage,n*4,'canopy');
   const sprays=tropical&&!model.osm?batch(root,leaves(8),foliage,520,'leaf-sprays'):null;
-  const stones=batch(root,tinted(new T.DodecahedronGeometry(1)),solid,n,'boulders');
+  const stones=batch(root,tinted(stone(3)),solid,n,'boulders');
   const bark=new T.Color(0x5b412f);
   const canopy=sprays?[trunks,crowns,stones,sprays]:[trunks,crowns,stones];
   const detail=new T.Group();
@@ -113,7 +114,7 @@ export function forest(root:T.Group,model:TerrainModel,site:Site,palette:number[
     const clues=trail(model);
     const grass=!bare?batch(detail,leaves(6,true),foliage,4900,'meadow'):null;
     const fern=tropical?batch(detail,leaves(11),foliage,720,'ferns'):null;
-    const pebble=batch(detail,tinted(new T.IcosahedronGeometry(1)),solid,1750,'scree');
+    const pebble=batch(detail,tinted(stone(1)),solid,1750,'scree');
     const flowers=!bare?batch(detail,tinted(new T.IcosahedronGeometry(1)),solid,700,'blooms'):null;
     const gold=new T.Color(0xfdd36b),red=new T.Color(0xff7844);
     for(let i=0;i<3200;i++) {

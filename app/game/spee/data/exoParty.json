@@ -1,0 +1,16 @@
+{
+  "ashoreS": 1.4,
+  "behindS": 6,
+  "partners": {
+    "saar": {"name": "Saar", "post": "Le verrou", "label": "Aîné observateur · Tient la charge et ferme la sortie de la bête", "color": "#d0ba90", "health": 170, "runMps": 10.4, "slope": 1.5, "breakS": 8, "gapM": 3.3, "side": 1},
+    "vek": {"name": "Vek", "post": "La piste", "label": "Pisteur · Lit les appuis, mène à la bête, puis coupe par le flanc", "color": "#9ec9cf", "health": 130, "runMps": 11.2, "slope": 1.6, "breakS": 14, "gapM": 2.7, "side": -1}
+  },
+  "follow": {"startM": 2.4, "abeam": 1.05, "shipM": 45, "farM": 26, "loseM": 320, "closeM": 5.5},
+  "track": {"rangeM": 260, "paceMps": 5.2, "leadM": 34, "pointM": 26, "giveUpM": 420},
+  "flank": {"holdS": 20, "breathS": 22, "wideArc": 1.35, "standM": 5},
+  "guard": {"reachM": 60, "aheadM": 4.2, "side": 0.5},
+  "harm": {"broken": 0.55, "snapped": 0.6},
+  "blowS": {"broken": 0.75, "snapped": 0.45},
+  "care": {"nearM": 3, "kit": 90, "riseS": 60, "ownS": 7, "riseHealth": 45, "calmS": 11, "regenS": 1.1, "aboardS": 3},
+  "cues": ["Appui lourd repéré", "Déviation repérée", "Approche dégagée"]
+}

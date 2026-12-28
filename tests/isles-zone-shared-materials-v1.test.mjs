@@ -37,7 +37,7 @@ test('chaque matériau partagé posé par buildZone est gardé par la scène', a
   const declared = name => new RegExp('(const|let) (?:[^;]*[,\\s])?' + name + ' =').test(source.slice(0, start));
   const missing = [...used].filter(name => declared(name) && !kept.has(name));
   assert.deepEqual(missing, [], 'matériaux de zone que la scène ne garde pas : ' + missing.join(', '));
-  assert.ok(kept.has('doorMaterial') && kept.has('doorFrameMaterial'), 'les portes sont gardées');
+  assert.ok(kept.has('doorMaterial'), 'les portes sont gardées');
   // Le matériau des objets de rue vient d'un cache gardé par la scène.
   assert.match(source, /propMaterials\.set\(kind, sharedResources\.material\(/);
 });

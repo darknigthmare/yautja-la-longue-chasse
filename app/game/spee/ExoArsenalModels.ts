@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {Panels} from './Panels';
 import {forged, softBox, softRod} from './ExoMatter';
+import {hinged, SHAFTS, telescopic, wristStages, type Leaf} from './yautjaMechanics';
 
 /** Weapons of the hunter. `u` runs from the grip towards the point (drawn towards -z), `v` upwards, `w` sideways.
  * The cutting edge faces down unless both sides cut. Metres, at the size of a hunter. */
@@ -143,7 +144,15 @@ export class Smith extends Panels {
   }
   /** Pours what was made here into another work, turned and moved as told. */
   pour(into: Smith, how: T.Matrix4) { for (const child of this.build('part').children as T.Mesh[]) { into.add(child.geometry.applyMatrix4(how), 0, 0, 0, 0, (child.material as T.Material).type === 'MeshBasicMaterial'); (child.material as T.Material).dispose(); } }
-  finish(name: string, rough = .36, metal = .34, wear = .55) { return forged(this.build(name, {roughness: rough, metalness: metal}), wear); }
+  private readonly leaves: {s: Smith; pivot: UVW; turn: number; lift: number}[] = [];
+  /** A piece that turns on a pin at `pivot`: it is drawn open, and folds by `turn`, a little to one side. */
+  leaf(pivot: UVW, turn: number, lift = 0) { const s = new Smith(); this.leaves.push({s, pivot, turn, lift}); return s; }
+  finish(name: string, rough = .36, metal = .34, wear = .55): T.Object3D {
+    const root = forged(this.build(name, {roughness: rough, metalness: metal}), wear);
+    const moving = this.leaves.map(({s, pivot, turn, lift}): Leaf => { const group = s.finish('leaf', rough, metal, wear), [x, y, z] = at([pivot[0], pivot[1]], pivot[2]); for (const m of group.children) (m as T.Mesh).geometry.translate(-x, -y, -z); group.position.set(x, y, z); root.add(group); return {group, turn, lift}; });
+    if (moving.length) hinged(root, moving);
+    return root;
+  }
 }
 
 /* --- Spears --------------------------------------------------------------------------------------- */
@@ -419,8 +428,9 @@ function greatAxe(s: Smith) {
   // Living collar, hub with three lit slits, crescent, upper horn, ring on the back.
   s.horn([[.76, .004, 0], [.86, .02, 0], [1, .006, 0], [1.12, 0, 0]], [.026, .046, .038, .03], tone.steel, 10, .72); s.horn([[.78, -.02, 0], [.88, -.05, 0], [.97, -.04, 0]], [.01, .015, .003], tone.pale, 7);
   s.disc(1.15, 0, .088, .034, tone.dark, 30, .088); s.disc(1.15, 0, .07, .038, tone.steel, 30); s.disc(1.15, 0, .05, .041, tone.dark, 30); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + .4; s.slit(1.15 + Math.cos(a) * .046, Math.sin(a) * .046, .042, .034, a, tone.red, .01); }
-  s.blade(axeHead, {color: tone.dark, edge: tone.pale, thick: .024, bevel: .018});
-  for (const w of [-1, 1]) for (const [u, v, r] of [[1.17, -.22, .035], [1.27, -.23, .026], [1.08, -.24, .024]]) s.add(new T.TorusGeometry(r, .0022, 4, 20, 5).rotateY(Math.PI / 2), tone.steel, w * .012, v, -u);
+  // The iron turns on its hub: folded, it lies back along the shaft.
+  const iron = s.leaf([1.15, 0, 0], -2.7, .03); iron.blade(axeHead, {color: tone.dark, edge: tone.pale, thick: .024, bevel: .018});
+  for (const w of [-1, 1]) for (const [u, v, r] of [[1.17, -.22, .035], [1.27, -.23, .026], [1.08, -.24, .024]]) iron.add(new T.TorusGeometry(r, .0022, 4, 20, 5).rotateY(Math.PI / 2), tone.steel, w * .012, v, -u);
   s.blade([[1.17, .04], [1.24, .02], [1.3, -.02], [1.37, -.12], [1.42, -.2], [1.41, -.1], [1.36, .03], [1.38, .12], [1.33, .16], [1.34, .1], [1.29, .06], [1.24, .085], [1.18, .095]], {color: tone.dark, edge: tone.steel, thick: .026, bevel: .01});
   s.horn([[1.2, .08, 0], [1.13, .15, 0], [1.03, .13, 0], [1.02, .055, 0]], [.012, .013, .012, .009], tone.steel, 8, .7);
 }
@@ -620,6 +630,7 @@ export function weaponModel(id: string): T.Group {
   const made = s.finish(id, rough, metal, wear) as T.Group;
   // The origin is the fist: this handle stands above its blade.
   if (id === 'maul') for (const part of made.children) if (part instanceof T.Mesh) part.geometry.translate(0, -.1, 0);
+  if (SHAFTS[id]) telescopic(made, SHAFTS[id]);
   return named(made, id);
 }
 const named = (g: T.Group, id: string) => { g.name = 'weapon-' + id; return g; };
@@ -698,5 +709,6 @@ export function wristModel(id: string): T.Group {
     }
   }
   const root = s.finish('hunt-blades', rough, metal, .4) as T.Group; root.name = 'wrist-' + id;
+  telescopic(root, wristStages(id, -new T.Box3().setFromObject(root).min.z));
   return root;
 }

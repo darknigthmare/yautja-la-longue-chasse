@@ -1,5 +1,6 @@
 import data from './data/exoMonsters.json';
 import tuning from './data/exoHuntTuning.json';
+import campaign from './data/exoCampaignBeasts.json';
 import type {SceneAudioSound} from '../systems/sceneAudio';
 import {exoHuntBody, exoNiche, type ExoWorld} from './exoBestiary';
 import type {ExoHunt, ExoHuntEvent} from './exoHunt';
@@ -15,7 +16,10 @@ export type AttackStyle = 'pounce' | 'claw' | 'bite' | 'stab' | 'coil' | 'ram' |
 export type Timbre = keyof typeof data.timbres;
 type Plan = keyof typeof data.plans;
 /** `foot`: side, place along the trunk, contact phase in half turns. */
-export const planOf = (l: Pick<Beast, 'plan'>) => data.plans[l.plan as Plan] as {attack: AttackStyle; timbre: Timbre; gallop: number; feet: number[][]};
+export const planOf = (l: Pick<Beast, 'plan' | 'kin'>): {attack: AttackStyle; timbre: Timbre; gallop: number; feet: number[][]} => {
+  const plan = data.plans[l.plan as Plan] as ReturnType<typeof planOf>, own = l.kin && campaign.beasts[l.kin];
+  return own ? {...plan, attack: own.attack as AttackStyle, timbre: own.timbre as Timbre} : plan;
+};
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (t: number) => { const k = clamp(t); return k * k * (3 - 2 * k); };

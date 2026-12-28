@@ -75,7 +75,7 @@ export class SpaceTrails {
   private readonly travel=new T.Vector3();
   private readonly velocity=new T.Vector3();
   private readonly preference=typeof window!=='undefined'?window.matchMedia?.('(prefers-reduced-motion: reduce)'):undefined;
-  private readonly uniforms={origin:{value:this.origin},aspect:{value:1},time:{value:0},pulse:{value:0},jump:{value:0},
+  private readonly uniforms={origin:{value:this.origin},aspect:{value:1},axial:{value:1},time:{value:0},pulse:{value:0},jump:{value:0},
     travel:{value:this.travel},velocity:{value:this.velocity},toEye:{value:new T.Matrix4()},power:{value:0},surge:{value:0}};
   private priorTime=-Infinity;
   private priorSpeed=0;
@@ -137,7 +137,7 @@ export class SpaceTrails {
       fragmentShader:`
         varying vec2 p;
         uniform vec3 origin;
-        uniform float aspect,time,jump,pulse;
+        uniform float aspect,time,jump,pulse,axial;
         void main(){
           vec2 d=(p-origin.xy)*vec2(aspect,1.);
           float a=atan(d.y,d.x);
@@ -146,7 +146,7 @@ export class SpaceTrails {
           float rays=.5+.3*sin(49.*a)+.15*sin(117.*a)+.05*sin(307.*a);
           float veil=smoothstep(.11,1.66,r)*(.56+.37*rays+.07*waves);
           vec3 hue=mix(vec3(.04,.39,.62),vec3(.33,.19,.59),.5+.5*cos(a*3.));
-          gl_FragColor=vec4(hue,veil*(jump*.76+pulse*.11));
+          gl_FragColor=vec4(hue,veil*(jump*.76+pulse*.11*axial));
         }`,
     }));
     this.halo.frustumCulled=this.rays.frustumCulled=false;
@@ -166,12 +166,13 @@ export class SpaceTrails {
     this.rotation.copy(c.quaternion);
     if(motion.basis)this.rotation.premultiply(motion.basis);
     u.toEye.value.makeRotationFromQuaternion(this.rotation.invert());
-    if(u.jump.value>.001){
+    if(u.jump.value>.001||u.pulse.value>.001){
       // On an interstellar return the nose may point away from the path.
       // Reverse the tunnel behind the eye, and fade to lateral streaks
       // before its vanishing point reaches the plane of the camera.
       const axis=this.origin.copy(this.velocity).transformDirection(u.toEye.value);
       const axial=T.MathUtils.smoothstep(Math.abs(axis.z),.56,.90);
+      u.axial.value=axial;
       u.pulse.value=Math.max(u.pulse.value,u.jump.value*(1-axial));
       u.jump.value*=axial;
       if(axial){
@@ -201,10 +202,10 @@ export class SpaceTrails {
       return;
     }
     const u=this.uniforms;
-    u.aspect.value=c.aspect;u.time.value=time;u.jump.value=jump;u.pulse.value=pulse;
+    u.axial.value=1;u.aspect.value=c.aspect;u.time.value=time;u.jump.value=jump;u.pulse.value=pulse;
     if(motion&&!this.drift(renderer,c,time,motion))return;
     if(pulse+jump<=.001)return;
-    if(!motion||jump<=.001)this.origin.set(0,0,-1).applyQuaternion(attitude).add(c.position).project(c);
+    if(!motion)this.origin.set(0,0,-1).applyQuaternion(attitude).add(c.position).project(c);
     renderer.render(this.halo,c);
     // The radial tunnel belongs to a jump. Under impulse the ship can
     // still skid sideways, so the velocity field alone supplies streaks.

@@ -1,5 +1,7 @@
+import {mapFetch} from './mapCache.ts';
 import {marble,marbleShader} from './blueMarble.ts';
-import {CanvasTexture,Matrix3,Vector4,type Texture} from 'three';
+import {earthBudget,type EarthBudget,type ReleaseMapSlot} from './earthBudget.ts';
+import {CanvasTexture,Matrix3,Matrix4,Vector4,type Texture} from 'three';
 import {jpegSide,orthophotos,readOrthophoto,type PhotoIndex} from './orthophotos.ts';
 import {WGS84,wrapLongitude} from './geo.ts';
 
@@ -61,7 +63,7 @@ export function globeWindow(lat:number,lon:number,widthM:number,photos?:PhotoInd
 export function isGlobeJPEG(bytes:Uint8Array){return jpegSide(bytes)===256;}
 
 async function download(url:string,signal:AbortSignal){
-  const res=await fetch(url,{signal,referrerPolicy:'no-referrer',credentials:'omit',mode:'cors',redirect:'error'});
+  const res=await mapFetch(url,{signal,referrerPolicy:'no-referrer',credentials:'omit',mode:'cors',redirect:'error'});
   if(!res.ok||!res.body)throw Error('Image Sentinel indisponible');
   const reader=res.body.getReader(),bytes=new Uint8Array(maxBytes);
   let length=0;
@@ -79,12 +81,15 @@ async function download(url:string,signal:AbortSignal){
 
 // The atlas, orbital shell and terrain rings borrow a single GPU mosaic.
 // Source bitmaps are closed on eviction, opt-out or cancelled reads.
-export function createGlobeStream(read:Reader=download,now=()=>performance.now(),readLocal=readOrthophoto){
+export function createGlobeStream(read:Reader=download,now=()=>performance.now(),readLocal=readOrthophoto,budget?:EarthBudget){
   const uniforms={
     satelliteMap:{value:null as Texture|null},satelliteFrame:{value:new Vector4(0,0,0,0)},
     satelliteAnchor:{value:new Vector4()},satelliteCurve:{value:new Vector4()},
-    satelliteAxes:{value:new Matrix3()},
+    satelliteAxes:{value:new Matrix3()},satelliteBlend:{value:new Matrix4()},
   };
+  const fadeStart=new Float64Array(16);
+  const published=new Array<string>(16).fill('');
+  let prefetch:Window|null=null,warm=false,lastVisible=0;
   let online=false,photos:PhotoIndex|undefined;
   let errors=0,loaded=0,revision=0,due=0,retry=0,nextUpload=0,fallback=0,pixelWidth=0;
   let wanted:Window|null=null,visible='',dirty=false,waiting=false;
@@ -96,7 +101,8 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
   let previousLat=NaN,previousLon=NaN,previousWidth=NaN,maxWidth=0,resolution=0;
   function reset(){
     for(const ctrl of pending.values())ctrl.abort();
-    keep.clear();
+    keep.clear();prefetch=null;warm=false;
+    published.fill('');fadeStart.fill(-Infinity);
     queue=[];waiting=false;
     wanted=null;previousLat=previousLon=previousWidth=NaN;
     visible='';loaded=errors=retry=nextUpload=fallback=pixelWidth=0;dirty=false;
@@ -118,7 +124,8 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     online=false;photos=indexed;
   }
 
-  async function fetchCell(item:Request){
+  async function fetchCell(item:Request,release?:ReleaseMapSlot){
+    let result:Parameters<ReleaseMapSlot>[0]='cancelled';
     const controller=new AbortController();
     const {key}=item,source=photos;
     pending.set(key,controller);
@@ -136,11 +143,11 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
         cache.get(oldest)!.close();
         cache.delete(oldest);
       }
-      cache.set(key,image);
+      cache.set(key,image);result='ok';
       dirty=true;
     }catch{
       if(source===photos&&keep.has(key)&&(expired||!controller.signal.aborted)){
-        errors++;
+        errors++;result='failed';
         retry=now()+30000;
         if(online&&errors>=3&&!loaded)queue=[];
         if(source){
@@ -156,7 +163,7 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
         }
       }
     }finally{
-      clearTimeout(timeout);
+      clearTimeout(timeout);release?.(result,now());
       pending.delete(key);
     }
   }
@@ -181,7 +188,7 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     // Preserve in-flight columns on a one-tile pan. Cancel anything that
     // cannot be used in the new frame without waiting on the old fetch.
     for(const [key,ctrl] of pending)if(!keep.has(key))ctrl.abort();
-    dirty=visible!==w.key&&cache.size>0;
+    dirty=cache.size>0;
   }
 
   function publish(w:Window,time:number,maxSize:number){
@@ -200,11 +207,16 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     });
     dirty=false;
     if(!loaded&&!fallback)return;
+    // Keep the existing level until the new centre is covered. This avoids
+    // blanking most of a valid view on receipt of a single outer cell.
+    if(visible&&visible!==w.key&&pending.size+queue.length>0&&
+      !tiles.slice(0,4).every(tile=>tile.image))return;
     const width=Math.min(side*w.side,maxSize);
     if(!ctx||pixelWidth!==width){
       const image=document.createElement('canvas');
       image.width=image.height=width;
-      ctx=image.getContext('2d')!;
+      ctx=image.getContext('2d')??undefined;
+      if(!ctx){errors++;retry=time+30000;return;}
       const map=new CanvasTexture(image);
       map.flipY=false;
       map.premultiplyAlpha=true;
@@ -214,6 +226,18 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
       pixelWidth=width;
     }
     const size=width/w.side;
+    if(online){
+      const old=new Map(published.map((key,i)=>[key,fadeStart[i]]));
+      published.fill('');
+      for(const {cell,image,scale} of tiles){
+        if(!image)continue;
+        const i=cell.y*4+cell.x,key=cell.key;
+        // Already visible neighbours (and cached parent crops on a zoom)
+        // keep their opacity. Newly decoded cells fade independently.
+        fadeStart[i]=old.get(key)??(scale>1?-Infinity:time);
+        published[i]=key;
+      }
+    }else uniforms.satelliteBlend.value.elements.fill(1);
     ctx.clearRect(0,0,width,width);
     for(const {cell,image,scale} of tiles){
       if(!image)continue;
@@ -243,11 +267,24 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     uniforms.satelliteAxes.value.set(-sl,cl,0,c*cl,c*sl,s,s*cl,s*sl,-c);
   }
 
+  // A distant selection only needs the landing tile. It stays off screen
+  // until its geographic footprint intersects the actual camera.
+  function prewarm(lat:number,lon:number){
+    if(!online)return;
+    const w=globeWindow(lat,lon,500);
+    if(w&&w.key!==prefetch?.key){
+      prefetch={...w,key:'landing:'+w.cells[0].key,cells:w.cells.slice(0,1)};
+      previousWidth=NaN;
+    }
+  }
   function update(lat:number,lon:number,widthM:number,maxSize=4096){
     if(!online&&!photos)return;
     const time=now();
     if(lat!==previousLat||lon!==previousLon||widthM!==previousWidth){
-      const next=globeWindow(lat,lon,widthM,photos,wanted??undefined);
+      let next=globeWindow(lat,lon,widthM,photos,wanted??undefined);
+      if(next)prefetch=null;
+      warm=!next&&!!prefetch&&widthM>3_500_000;
+      if(warm)next=prefetch;
       previousLat=lat;previousLon=lon;previousWidth=widthM;
       if(next?.key!==wanted?.key){
         wanted=next;
@@ -255,7 +292,7 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
         dirty=false;loaded=errors=fallback=0;
         if(next){
           prepare(next);
-          due=time+(photos?0:visible?100:340);
+          due=time+(photos?0:warm?460:visible?100:340);
         }else{
           keep.clear();queue=[];
           for(const ctrl of pending.values())ctrl.abort();
@@ -266,22 +303,41 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     if(!w){
       uniforms.satelliteFrame.value.w=0;
       visible='';
+      if(cache.size&&time-lastVisible>15000)reset();
       return;
     }
+    if(!warm)lastVisible=time;
+    if(budget?.limited)maxSize=Math.min(maxSize,photos?2048:1024);
     if(maxWidth!==maxSize){
       maxWidth=maxSize;
       if(visible===w.key){dirty=true;nextUpload=0;}
     }
     if(online&&!waiting&&errors&&time>=retry&&!pending.size&&!queue.length)prepare(w);
     if(waiting&&time>=due)waiting=false;
-    if(!waiting)while(queue.length&&pending.size<2&&!pending.has(queue[0].key))void fetchCell(queue.shift()!);
+    if(!waiting)while(queue.length&&pending.size<2&&!pending.has(queue[0].key)){
+      const release=online?budget?.take('photo',time):undefined;
+      if(online&&budget&&!release)break;
+      void fetchCell(queue.shift()!,release);
+    }
+    if(warm){
+      loaded=Number(cache.has(w.cells[0].key));dirty=false;visible='';
+      uniforms.satelliteFrame.value.w=0;
+      return;
+    }
     if(dirty&&(time>=nextUpload||(!queue.length&&!pending.size)))publish(w,time,maxSize);
+    if(online&&visible){
+      const blend=uniforms.satelliteBlend.value.elements;
+      for(let i=0;i<16;i++){
+        const a=Math.max(0,Math.min(1,(time-fadeStart[i])/300));
+        blend[i]=a*a*(3-2*a);
+      }
+    }
     anchor(lat,lon);
   }
 
   function status(){
     const mode:'world'|'local'|'off'=online?'world':photos?'local':'off';
-    return {online,local:!!photos,mode,active:online||!!photos,files:photos?.files.size??0,
+    return {online,local:!!photos,mode,preloading:warm,active:online||!!photos,files:photos?.files.size??0,
       minZoom:photos?.levels.at(-1)??(online?3:0),maxZoom:photos?.levels[0]??(online?14:0),
       metresPerPixel:loaded||fallback?uniforms.satelliteCurve.value.w:0,
       loading:!!(wanted&&(waiting||pending.size||queue.length||dirty)),loaded,fallback,pixelWidth,
@@ -289,18 +345,29 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
       source:photos?'Orthophotos XYZ locales':online?'Sentinel-2 cloudless 2016':'NASA · NOAA · Natural Earth',
       credit:photos?'Orthophotos XYZ locales · droits du fournisseur':online?globeDetailCredit:''};
   }
-  return {uniforms,update,toggle,local,status};
+  return {uniforms,update,toggle,local,status,prewarm,reset};
 }
 
-const service=createGlobeStream();
-export const setGlobeDetailOnline=service.toggle;
-export const setGlobeDetailLocal=service.local;
-export const globeDetailStatus=()=>({...service.status(),marble:marble.status()});
+const service=createGlobeStream(download,()=>performance.now(),readOrthophoto,earthBudget);
+export const prewarmGlobe=service.prewarm;
+// The same mosaic eight times wider, three levels coarser: colours of the land up to the horizon around the player.
+const horizon=createGlobeStream(download,()=>performance.now(),readOrthophoto,earthBudget);
+export const releaseGlobeDetail=()=>{service.reset();horizon.reset();};
+export const setGlobeDetailOnline=(on:boolean)=>{service.toggle(on);horizon.toggle(on);};
+export const setGlobeDetailLocal=(files:ArrayLike<File>)=>{service.local(files);horizon.toggle(false);};
+export const globeDetailStatus=()=>({...service.status(),marble:marble.status(),transport:earthBudget.metrics});
 export function updateGlobeDetail(lat:number,lon:number,widthM:number,maxSize=4096){
   marble.update(lat,lon,widthM,maxSize);
   service.update(lat,lon,widthM,maxSize);
+  // The ground underfoot comes first; the horizon follows once it is there.
+  const near=service.status();
+  if(widthM<60000&&(near.loaded>=4||horizon.status().loaded))horizon.update(lat,lon,Math.max(24000,widthM*8),Math.min(maxSize,1024));
+  else if(widthM>=60000)horizon.update(lat,lon,Infinity,maxSize);
 }
-export const satelliteUniforms={...service.uniforms,...marble.uniforms};
+const {satelliteAxes:_axes,...wide}=horizon.uniforms;
+void _axes;
+export const satelliteUniforms={...service.uniforms,...marble.uniforms,
+  ...Object.fromEntries(Object.entries(wide).map(([k,u])=>[k.replace('satellite','horizon'),u]))};
 
 // UV starts in the south-west, WMTS in the north-west. Fade the border
 // before the atlas ends and keep unavailable pixels fully transparent.
@@ -309,11 +376,13 @@ ${marbleShader}
 uniform sampler2D satelliteMap;
 uniform vec4 satelliteFrame,satelliteAnchor,satelliteCurve;
 uniform mat3 satelliteAxes;
+uniform mat4 satelliteBlend;
 vec4 satelliteRead(vec2 p) {
   float edge=max(abs(p.x),abs(p.y));
   if(edge>=.5)return vec4(0.);
   vec4 tile=texture2D(satelliteMap,p+.5);
-  return vec4(tile.rgb/max(tile.a,.001),tile.a*(1.-smoothstep(.44,.50,edge)));
+  ivec2 cell=ivec2(clamp((p+.5)*4.,0.,3.));
+  return vec4(tile.rgb/max(tile.a,.001),tile.a*satelliteBlend[cell.y][cell.x]*(1.-smoothstep(.44,.50,edge)));
 }
 vec4 satellitePatch(vec2 uv) {
   if(satelliteFrame.w<.5||abs(uv.y-.5)>.47250627)return vec4(0.);
@@ -333,3 +402,6 @@ vec4 satelliteNear(vec2 uv,vec3 localPoint) {
   delta+=satelliteCurve.x*vec2(-metres.x*metres.y,.5*(metres.x*metres.x-metres.y*metres.y));
   return satelliteRead(satelliteAnchor.xy+delta*satelliteAnchor.zw);
 }`;
+/** Colours of the land beyond the detailed mosaic, for the ground of the flight only. */
+export const horizonShader=(['uniform sampler2D satelliteMap;','uniform vec4 satelliteFrame,satelliteAnchor,satelliteCurve;','uniform mat4 satelliteBlend;'].join('\n')+
+  satelliteShader.slice(satelliteShader.indexOf('vec4 satelliteRead'))).replaceAll('satellite','horizon');

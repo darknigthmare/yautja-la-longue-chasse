@@ -26,7 +26,7 @@
 .card[data-known=true] {border-color:var(--mint)}
 .card>div {display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .card strong {font-size:17px;font-weight:600}
-.card span {font:13px ui-monospace,monospace}
+.card span {font:13px ui-monospace,monospace;white-space:nowrap}
 .hud .card small {color:#dcebea;font:13px/1.4 system-ui,sans-serif}
 .hud .card small[data-worthy=false] {color:#ffb59d}
 .wound {display:block}
@@ -86,6 +86,7 @@
   .vitals {top:142px;bottom:auto;left:12px}
   .card {top:58px;right:196px}
   .centre {bottom:132px;width:300px}
+  .hud:has([data-hunt-other][aria-pressed=true]) .centre {bottom:182px}
   .ride {bottom:132px}
   .hud:has(~ .ride) .centre {bottom:240px}
 }

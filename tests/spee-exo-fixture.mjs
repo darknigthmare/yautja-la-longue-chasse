@@ -22,6 +22,7 @@ const {outputFiles} = await build({
     export * from './exoTrophies';
     export * from './exoHuntState';
     export * from './exoHunt';
+    export * from './exoGifts';
     export * from './exoHuntSession';
     export * from './exoVision';
     export * from './exoGear';
@@ -44,6 +45,9 @@ const {outputFiles} = await build({
     export * from './exoMounts';
     export {ExoMountSession} from './exoMountSession';
     export * from './exoHounds';
+    export * from './exoParty';
+    export {ExoPartySession} from './exoPartySession';
+    export {PARTNERS} from './yautjaRoster';
     export {ExoHoundSession} from './exoHoundSession';
     export {houndSounds} from './exoHoundSounds';
     export {isHoundCommand, isHuntCommand} from './inputs';
@@ -68,6 +72,13 @@ const {outputFiles} = await build({
     export * from './exoRivalSession';
     export {default as rivalData} from './data/exoRivals.json';
     export * from './exoCalls';
+    export * from './exoHonor';
+    export * from './exoMandates';
+    export * from './exoMandateSession';
+    export * as war from './exoWar';
+    export * as battle from './exoWarBattle';
+    export {ExoWarSession} from './exoWarSession';
+    export {warLog} from './reserveDrop';
     export * from './exoRuins';
     export * from './exoRuinSession';
     export * from './biosphere';

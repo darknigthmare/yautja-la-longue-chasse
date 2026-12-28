@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {Turbine} from './Propulsion';
 import type {FlagshipHullSpec} from '../systems/flagshipHulls';
 import { createShip, setShipFlying } from './models';
 import { SolarMaterials } from './solarMaterials';
@@ -18,8 +19,11 @@ export class TransitView {
   private ship:T.Group;
   private sun=new T.Vector3(-.84,.32,.49).normalize();
   private dims=new T.Vector2();
+  private readonly rotor=new Turbine();
   private jets:T.Mesh[]=[];
   private streaks=new T.BufferGeometry();
+  private readonly lines=new T.LineSegments(this.streaks,
+    new T.LineBasicMaterial({color:0x9fe0fa,transparent:true,opacity:.25}));
 
   constructor(private renderer:T.WebGLRenderer,spec:FlagshipHullSpec) {
     this.ship=createShip(false,spec);
@@ -38,7 +42,7 @@ export class TransitView {
       nozzle.name='transit-plume';
       const light=new T.PointLight(thruster,3,4);
       // Repère de la lèvre, pas du centre de la boîte de la coque.
-      fan.add(nozzle,light);
+      fan.add(nozzle);nozzle.add(light);
       this.jets.push(nozzle);
     }
     const dots:number[]=[];
@@ -49,9 +53,8 @@ export class TransitView {
     this.stars.setAttribute('position',new T.Float32BufferAttribute(dots,3));
     const sky=new T.Points(this.stars,new T.PointsMaterial({color:0x96aabb,size:1.1,sizeAttenuation:false}));
     this.streaks.setAttribute('position',new T.BufferAttribute(new Float32Array(400*6),3));
-    const lines=new T.LineSegments(this.streaks,new T.LineBasicMaterial({color:0x9fe0fa,transparent:true,opacity:.25}));
-    lines.frustumCulled=false;
-    this.scene.add(sky,lines);
+    this.lines.frustumCulled=false;
+    this.scene.add(sky,this.lines);
   }
 
   render(s:SpeeState) {
@@ -78,7 +81,17 @@ export class TransitView {
     this.ship.scale.setScalar(.87*k);
     this.ship.position.set((-5.2+3.4*u)*k*k,-2.85,-27+2*power);
     this.ship.rotation.set(.25,-.42+.2*u,-.15*Math.sin(2*Math.PI*u));
-    for(const nozzle of this.jets) nozzle.scale.z=(nozzle.userData.lift?.13:1)*(.22+power*(5.2+.22*Math.sin(s.time*35)));
+    // The compressed transit uses the same -Z nose and +Z wake as the
+    // metre-scale chase view. No forward burn before departure or at rest.
+    this.lines.quaternion.copy(this.ship.quaternion);
+    this.lines.visible=power>.001;
+    this.lines.material.opacity=.25*power;
+    setShipFlying(this.ship,true,false,true,undefined,this.rotor.sample(s.time,power));
+    for(const nozzle of this.jets){
+      nozzle.visible=!nozzle.userData.lift&&power>.001;
+      (nozzle.children[0] as T.PointLight).intensity=3*power;
+      nozzle.scale.z=power*(5.2+.22*Math.sin(s.time*35));
+    }
     const stars=this.streaks.getAttribute('position');
     for(let i=0;i<stars.count/2;i++) {
       const d=9+(i*79.345%26),a=i*2.39996;

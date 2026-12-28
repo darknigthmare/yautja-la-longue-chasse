@@ -3,11 +3,21 @@ import * as T from 'three';
 import { type Orbit, earthAsset } from './Orbit.ts';
 import {Visibility} from './Visibility.ts';
 import {VisibilityPass} from './VisibilityPass.ts';
+import {IndirectSurface,surfaceLimit} from './VisibilitySurface.ts';
+import {IndirectStars} from './VisibilityStars.ts';
 import {planetStreets} from './planetStreets.ts';
 import {PlanetCity} from './PlanetCity.ts';
+import {StreetFurniture,furnished} from './StreetFurniture.ts';
 import {EarthLandmarks} from './EarthLandmarks.ts';
 import {FieldObjects} from './FieldObjects.ts';
+import {EarthMonuments} from './EarthMonuments.ts';
+import {kindle,type Finish,type FinishTier} from './Finish.ts';
+import {farms} from './EarthCrops.ts';
+import {woods} from './EarthWoods.ts';
+import {Spray} from './Spray.ts';
+import {surfacePoint} from './planetSurface.ts';
 import {fieldKit} from './fieldKit.ts';
+import {occupiedAt} from './planetWalk.ts';
 import {baseRoof,walkSurface} from './fieldHabitat.ts';
 import {advanceGeo} from './planetGeodesy.ts';
 import {PlanetFauna} from './PlanetFauna.ts';
@@ -16,7 +26,9 @@ import type {ShuttleFrame} from './ShuttleView.ts';
 import { PlanetActors } from './PlanetRig.ts';
 import { PlanetGround } from './PlanetTerrain.ts';
 import { PlanetMaps } from './PlanetMaps.ts';
-import { cloudMist,planetHaze } from './PlanetLighting.ts';
+import {surfaceWeather} from './planetForecast.ts';
+import {PlanetPrecipitation} from './PlanetPrecipitation.ts';
+import { EarthLightProbe,cloudMist,planetHaze } from './PlanetLighting.ts';
 import {PlanetClouds} from './PlanetClouds.ts';
 import type {Quality} from './fieldCamera.ts';
 import {cloudBase} from './planetWeather.ts';
@@ -24,12 +36,14 @@ import { globeFragment, globeVertex, cloudComposite } from './PlanetShader.ts';
 import { tangent, type Chart } from './planetGrid.ts';
 import { START_JD, sunPosition } from './physics.ts';
 import { BODY, J2000, position } from './solar.ts';
-import { WGS84 } from './geo.ts';
+import { WGS84,geoToECEF } from './geo.ts';
 import { waterPolygons } from './planetWater.ts';
 
 const RAD=Math.PI/180;
 const warmSun=new T.Color(0xfff1de);
 const distantKey=new T.Vector3(-5,4,9).normalize(),distantRim=new T.Vector3(6,9,-8).normalize();
+/** Half width in metres of the lit square around the hunter, and the height above which the picture has no finish. */
+export const nearLight={foot:46,flight:150,most:420,top:750} as const;
 type OrbitalPass={orbit:Orbit;afterSky?:(camera:T.PerspectiveCamera)=>void};
 
 /** Reuse the live 16° shoreline texture. Existing white land and black ocean
@@ -122,13 +136,20 @@ export class PlanetView {
   private maps:PlanetMaps;
   private globe:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private readonly weather:PlanetClouds;
+  private readonly indirect=new EarthLightProbe();
+  private readonly precipitation=new PlanetPrecipitation();
   private clouds:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private stars=catalog();
+  private indirectStars=new IndirectStars();
+  private surface=new IndirectSurface();
+  private surfaceLights={key:this.key,fill:this.fill,ambient:this.ambient};
   private actors:PlanetActors;
   private readonly visibility=new Visibility();
   private readonly pass:VisibilityPass;
   private city=new PlanetCity();
+  private street=new StreetFurniture();
   readonly landmarks=new EarthLandmarks();
+  readonly monuments=new EarthMonuments();
   private field=new FieldObjects();
   private fauna=new PlanetFauna();
   private ground:PlanetGround;
@@ -138,6 +159,13 @@ export class PlanetView {
   private source?:boolean;
   private actorTime=0;
   private offset=0;
+  /** Last passes of the picture, shared with the other worlds. Without them the image is drawn as before. */
+  film?:{finish:Finish;tier:FinishTier};
+  private readonly spray=new Spray();
+  private sprayAt?:Chart;
+  private frames=0;
+  private hollow=false;
+  private readonly dust=new T.Color();
   /** Another hunter, in the same ship. */
   wear(hunter?:string){this.actors.wear(hunter);}
 
@@ -166,8 +194,10 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds);
-    this.scene.add(this.key,this.ambient,this.fill,this.backdrop,this.actors.root);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.city.root,this.street.root,this.field.root,this.landmarks.root,this.monuments.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
+    this.spray.root.matrixAutoUpdate=false;
+    this.key.shadow.mapSize.set(2048,2048);this.key.shadow.normalBias=.03;this.key.shadow.bias=-.0004;this.key.shadow.radius=2.2;
+    this.scene.add(this.key,this.key.target,this.ambient,this.fill,this.backdrop,this.actors.root);
     this.scene.fog=this.fog;
     void this.loadCatalog();
   }
@@ -261,14 +291,68 @@ export class PlanetView {
 
   }
 
-  quality(mode:Quality){this.weather.setQuality(mode);}
+  /** The sun's shadow follows the hunter; everything solid that stands near them throws and takes it. */
+  private cast(f:ShuttleFrame,on:boolean){
+    const {key}=this;
+    key.castShadow=on;
+    if(!on)return;
+    const c=key.shadow.camera,half=f.onFoot?nearLight.foot:T.MathUtils.clamp(60+f.agl*1.4,nearLight.flight*.6,nearLight.most);
+    key.target.position.set(0,f.altitude-f.agl,0);
+    key.position.multiplyScalar(half*3).add(key.target.position);
+    if(c.right!==half){c.left=c.bottom=-half;c.right=c.top=half;c.near=1;c.far=half*7;c.updateProjectionMatrix();}
+    const inside=!f.onFoot&&!f.third;
+    if(this.frames++%12&&inside===this.hollow)return;
+    this.hollow=inside;
+    kindle(this.field.root);kindle(this.landmarks.root);
+    for(const root of [this.city.root,this.field.root,this.landmarks.root,this.monuments.root,this.fauna.root,this.actors.root])root.traverse(o=>{
+      if(!(o instanceof T.Mesh)||o instanceof T.Points)return;
+      const m=([o.material].flat() as T.Material[])[0],solid=!m.transparent&&!(m instanceof T.MeshBasicMaterial);
+      // From the seat, the hull would only darken its own cabin.
+      o.castShadow=solid&&!(inside&&root===this.actors.root);o.receiveShadow=solid;
+    });
+    this.ground.root.traverse(o=>{if(o instanceof T.Mesh&&!(o.material instanceof T.ShaderMaterial))o.receiveShadow=true;});
+  }
+
+  /** Spray under a hovering hull, splashes in the shallows, dust under a run. */
+  private blow(f:ShuttleFrame,here:Chart,eco:EcologyFrame|undefined,height:number){
+    const {spray}=this;
+    if(!this.sprayAt||Math.hypot(...new T.Vector3().setFromMatrixPosition(here.matrix).applyMatrix4(this.sprayAt.inverse).toArray())>400)this.sprayAt=here;
+    const chart=this.sprayAt;
+    spray.root.matrix.multiplyMatrices(here.inverse,chart.matrix);spray.root.matrixWorldNeedsUpdate=true;
+    spray.step(f.dt,height,this.ambient.color,this.ambient.intensity,this.key);
+    // The key light turns with the chart of the hunter; so do the rays through the spray.
+    if(f.thermal||f.dt<=0||f.agl>40)return;
+    const put=(lat:number,lon:number,altitude:number)=>new T.Vector3().copy(geoToECEF({lat,lon,altitude})).applyMatrix4(chart.inverse);
+    const soil=(lat:number,altitude:number)=>this.dust.setHex(Math.abs(lat)>66||altitude>3600?0xe8eef4:0xa8906c);
+    const water=new T.Color(0xdfeaf0);
+    if(!f.onFoot){
+      const g=surfacePoint(f.lat,f.lon),p=put(f.lat,f.lon,g.height);
+      spray.wash(p.x,p.y,p.z,f.agl,g.wet?22:15,g.wet,g.wet?water:soil(f.lat,g.height),f.dt);
+      return;
+    }
+    if(f.speed>.6){
+      const g=surfacePoint(f.lat,f.lon),p=put(f.lat,f.lon,f.altitude),quick=Math.min(1,f.speed/6);
+      if(g.wet){spray.puff('drop',p.x,p.y,p.z,spray.share(46*quick,f.dt),{ring:.35,speed:1.4*quick,rise:2.4*quick,tint:water});spray.puff('mist',p.x,p.y,p.z,spray.share(4*quick,f.dt),{ring:.4,speed:.6,rise:.4,tint:water});}
+      else if(f.speed>2.4)spray.puff('dust',p.x,p.y,p.z,spray.share(7*quick,f.dt),{ring:.25,speed:.5,rise:.35,tint:soil(f.lat,f.altitude)});
+    }
+    for(const a of eco?.animals??[]){
+      if(a.distance>55||a.speed<3)continue;
+      const p=put(a.lat,a.lon,a.altitude);
+      spray.puff('dust',p.x,p.y,p.z,spray.share(9*a.scale,f.dt),{ring:.5*a.scale,speed:.7,rise:.5,tint:soil(a.lat,a.altitude)});
+    }
+  }
+
+  private qualityMode:Quality='auto';
+  private lastLat=NaN;
+  private lastLon=NaN;
+  quality(mode:Quality){this.qualityMode=mode;this.weather.setQuality(mode);}
   get weatherStats(){return this.weather.stats;}
   get visibilityStats(){
-    return {gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
+    return {stars:this.indirectStars.stats,surface:this.surface.stats,woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,street:this.street.stats,
       terrain:this.ground.stats,fauna:this.fauna.stats,stream:planetStreets.metrics,view:this.visibility.stats};
   }
 
-  invalidateTerrain(){this.pass.invalidate();this.ground.invalidate();}
+  invalidateTerrain(){this.indirect.invalidate();this.pass.invalidate();this.ground.invalidate();}
 
   // The planet and its vehicle are the same render objects on both sides
   // of 120 km. Only the distant cartographic sky is faded above 160 km.
@@ -287,17 +371,27 @@ export class PlanetView {
     this.sky(jd);
     u.toEarth.value.setFromMatrix4(here.matrix);
     this.sun.copy(u.sun.value).transformDirection(here.inverse);
-    // Keep saved flight heights tied to the DEM. Only the local walking
-    // surface raises the eye. Restore the chosen view on leaving the shelter.
-    let visual=frame;
+    // Raised urban surfaces and PLY have their own physical altitude.
+    // Avoid moving a chase camera through a ceiling, wall or overpass.
+    let visual=frame,sheltered=false;
     if(frame.onFoot){
       const kit=fieldKit().snapshot();
-      const deck=walkSurface(kit,frame);
-      let close=!!deck;
+      const deck=frame.deck?undefined:walkSurface(kit,frame);
+      sheltered=!!deck;
+      let close=sheltered;
       if(!close&&frame.third&&baseRoof(kit,frame,5)!==null){
         for(let i=1;i<=9&&!close;i++){
           const q=advanceGeo(frame,frame.heading+Math.PI,i*.5);
           close=!!walkSurface(kit,q);
+        }
+      }
+      if(!close&&frame.third){
+        const lift=Math.max(-.94,-4.3*Math.sin(frame.pitch-.075));
+        const back=Math.sqrt(4.3**2-lift*lift)*Math.sign(Math.cos(frame.pitch-.075));
+        for(let i=1;i<=9&&!close;i++){
+          const q=advanceGeo(frame,frame.heading+(back<0?0:Math.PI),Math.abs(back)*i/9);
+          const y=frame.altitude+1.48+lift*i/9;
+          close=occupiedAt(q,y-.25,y+.25,.25);
         }
       }
       if(close)visual={...frame,third:false,altitude:deck?.altitude??frame.altitude};
@@ -306,7 +400,9 @@ export class PlanetView {
     // Keep a useful approach footprint even when the camera is at eye level.
     const span=Math.max(frame.onFoot?20:95,2.4*agl*Math.max(1,c.aspect),frame.speed*2);
     updateGlobeDetail(lat,lon,span,r.capabilities.maxTextureSize);
-    const fog=planetHaze(frame,this.sun);
+    this.maps.refine(span);
+    const local=frame.altitude<39000?surfaceWeather(frame,jd,frame.altitude-agl):undefined;
+    const fog=planetHaze(frame,this.sun,local);
     this.fog.color.copy(fog.color);
     u.haze.value.copy(fog.color).convertLinearToSRGB();
     u.mist.value=fog.density;
@@ -331,7 +427,7 @@ export class PlanetView {
     this.globe.material.transparent=this.stars.material.transparent=orbital>0;
     this.globe.visible=orbital<1;
     this.stars.visible=!!this.stars.geometry.attributes.mag&&!frame.thermal&&stars.exposure.value>.02;
-    this.key.position.copy(this.sun);
+    this.key.position.copy(this.sun);this.key.target.position.set(0,0,0);
     // At great heights the small-altitude horizon approximation can light
     // the hull through the planet. Test the actual scaled WGS84 tangent.
     const scale=WGS84.a/WGS84.b,s=u.sun.value;
@@ -339,16 +435,20 @@ export class PlanetView {
       +Math.sqrt(Math.max(0,u.eyeNorm.value));
     const direct=T.MathUtils.smoothstep(elevation,-u.solarRadius.value,.017);
     this.key.color.set(0xff9254).lerp(warmSun,T.MathUtils.smoothstep(elevation,-.005,.19));
-    this.weather.update(r,c,lat,lon,frame.altitude-agl);
+    this.weather.update(r,c,frame,local);
+    this.precipitation.update(frame,c,here,local,this.weather.shared.weatherTier.value,daylight,sheltered);
     const air=this.weather.stats;
     this.fog.density=cloudMist(fog.density,air.immersion);
-    this.key.intensity=3.1*direct*(1-.59*air.shade);
+    const probe=this.indirect,front=this.weather.shared.localFront.value;
+    probe.update(here,frame,this.sun,daylight,air.shade,front);
+    this.weather.shared.indirect.value.set(probe.bounce.r,probe.bounce.g,probe.bounce.b,probe.stats.openness);
+    this.key.intensity=3.1*direct*(1-.59*air.shade)*(1-.32*front.y);
     this.ambient.intensity=.54+daylight*(.94-.08*air.shade);
     this.fill.position.set(-.6,.4,-.78).normalize();
     this.fill.color.set(0x9dcafb);
     this.fill.intensity=.55+.47*(1-daylight);
-    this.ambient.color.set(0xdbf2ff);
-    this.ambient.groundColor.set(0x645c57);
+    this.ambient.color.copy(probe.sky);
+    this.ambient.groundColor.copy(probe.groundLight);
     if(orbital>0){
       this.key.position.lerp(distantKey,orbital);
       this.key.color.lerp(new T.Color(0xffdcc0),orbital);
@@ -365,15 +465,45 @@ export class PlanetView {
       c.near=Math.min(500,agl*.018);
       c.updateProjectionMatrix();
     }
+    this.visibility.adapt(frame.dt,this.qualityMode);
+    this.indirectStars.update(r,c,this.stars,this.visibility.stats.pressure?6*1048576:26*1048576);
     this.visibility.begin(c,this.pass);
-    this.pass.begin(c,!split);
+    // The local camera may be stationary while its tangent frame is moving.
+    this.pass.begin(c,!split&&lat===this.lastLat&&lon===this.lastLon,this.visibility.detailScale,frame.dt);
+    this.lastLat=lat;this.lastLon=lon;
+    this.ground.woods.reach=woods[this.film?.tier??'eco'];
+    this.ground.crops.reach=farms[this.film?.tier??'eco'];
+    this.ground.woodland.reach={eco:224,auto:480,high:760}[this.film?.tier??'eco'];
+    this.ground.grass.reach=this.film?.tier==='high'?44:this.film?.tier==='auto'?30:0;
     this.ground.update(frame,this.sun,frame.time,this.visibility);
+    this.city.extent(this.film?.tier??'eco');
     this.city.update(frame,this.visibility);
+    this.street.reach=furnished[this.film?.tier??'eco'];
+    this.street.update(frame,this.visibility);
+    this.monuments.update(frame,this.film?.tier??'eco');
     this.field.update(frame);
     this.fauna.update(frame,eco,this.visibility);
     this.visibility.finish();
+    this.surface.update(r,c,this.surfaceLights,this.visibility.surface,frame.time,
+      split||frame.thermal?0:surfaceLimit(this.visibility.stats.pressure,this.qualityMode==='high'));
     this.clouds.visible=u.deferred.value=c.position.y>cloudBase-220&&agl<110000;
-    if(!split){r.render(this.scene,c);this.pass.end();return;}
+    const film=space||split||this.film?.tier==='eco'?undefined:this.film;
+    this.cast(visual,!!film&&!frame.thermal&&direct>.01);
+    this.ground.shade(this.key);
+    this.blow(visual,here,eco,this.size.y*r.getPixelRatio());
+    if(!split){
+      const shadows=r.shadowMap.enabled,type=r.shadowMap.type,framed=!!film&&film.finish.begin(r,film.tier);
+      const fade=1-T.MathUtils.smoothstep(agl,nearLight.top*.45,nearLight.top);
+      try{
+        if(film){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;}
+        r.render(this.scene,c);
+        this.pass.end();
+        // Dawn and mist thicken the air that the beams cross.
+        if(framed)film!.finish.end(r,{camera:c,tier:film!.tier,time:frame.time,lens:frame.thermal,dry:true,key:this.key,film:frame.thermal?0:.7*fade*Math.min(1,direct*2.5),
+          beam:frame.agl>nearLight.top?0:.13*fade*(1-.6*air.shade),mist:.35+.65*(1-T.MathUtils.smoothstep(this.sun.y,.05,.45))+Math.min(1,air.immersion),floor:frame.altitude-frame.agl});
+      }finally{film?.finish.drop(r);r.shadowMap.enabled=shadows;r.shadowMap.type=type;this.surface.restore();}
+      return;
+    }
     // Fit the near plane to the terrain while high above it. A second depth
     // range keeps the instruments, pilot and ship precise even at 20,000 km.
     const auto=r.autoClear,reset=r.info.autoReset;
@@ -409,17 +539,21 @@ export class PlanetView {
   dispose(){
     if(this.pending.signal.aborted)return;
     this.pending.abort();
-    this.visibility.dispose();
+    this.surface.dispose();this.visibility.dispose();
     this.pass.dispose();
     this.actors.dispose();
-    this.city.dispose();
-    this.landmarks.dispose();
+    this.city.dispose();this.street.dispose();
+    this.landmarks.dispose();this.monuments.dispose();
     this.field.dispose();
     this.fauna.dispose();
+    this.spray.dispose();
+    this.key.shadow.dispose();
     this.ground.dispose();
+    this.indirectStars.dispose();
     this.stars.geometry.dispose();
     this.stars.material.dispose();
     this.weather.dispose();
+    this.precipitation.dispose();
     this.globe.geometry.dispose();
     this.globe.material.dispose();
     this.clouds.material.dispose();

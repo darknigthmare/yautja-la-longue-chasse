@@ -1,0 +1,1505 @@
+{
+  "schemaVersion": 1,
+  "indexBlob": "44fefec0e36b4af9fd55ff8c365783655b7d1460",
+  "tickets": [
+    {
+      "id": "PERSIST-001",
+      "work": "Inventorier clés IndexedDB/localStorage et propriétaires"
+    },
+    {
+      "id": "PERSIST-002",
+      "work": "Tracer transactions FieldKit, ExoGear, trophées et fret"
+    },
+    {
+      "id": "PERSIST-003",
+      "work": "Tester concurrence et interruption inter-registres"
+    },
+    {
+      "id": "PERSIST-004",
+      "work": "Spécifier manifest transfert campagne/SPEE"
+    },
+    {
+      "id": "PERSIST-005",
+      "work": "Implémenter transfert minimal sur branche dédiée"
+    },
+    {
+      "id": "PERSIST-006",
+      "work": "Séparer atlas durable et caches galaxyRoutes"
+    },
+    {
+      "id": "SPACE-001",
+      "work": "Identités et génération versionnée"
+    },
+    {
+      "id": "SPACE-002",
+      "work": "Navigation et transitions"
+    },
+    {
+      "id": "SPACE-003",
+      "work": "Orbites et étoiles accessibles"
+    },
+    {
+      "id": "SPACE-004",
+      "work": "Atlas et découvertes"
+    },
+    {
+      "id": "SPACE-005",
+      "work": "Astres officiels et originaux"
+    },
+    {
+      "id": "LIFE-001",
+      "work": "Identités espèces et individus"
+    },
+    {
+      "id": "LIFE-002",
+      "work": "Compagnons et montures"
+    },
+    {
+      "id": "LIFE-003",
+      "work": "Écologie et migrations"
+    },
+    {
+      "id": "LIFE-004",
+      "work": "Civilisations et campements"
+    },
+    {
+      "id": "LIFE-005",
+      "work": "Espèces officielles et originales"
+    },
+    {
+      "id": "BUILD-001",
+      "work": "Construction/démontage atomique"
+    },
+    {
+      "id": "BUILD-002",
+      "work": "Sockets et étages"
+    },
+    {
+      "id": "BUILD-003",
+      "work": "Droits et propriété"
+    },
+    {
+      "id": "BUILD-004",
+      "work": "Mobilier et forge"
+    },
+    {
+      "id": "ECONOMY-001",
+      "work": "Commerce atomique"
+    },
+    {
+      "id": "ECONOMY-002",
+      "work": "Stocks et prix"
+    },
+    {
+      "id": "ECONOMY-003",
+      "work": "Échanges et reçus"
+    },
+    {
+      "id": "ECONOMY-004",
+      "work": "Marchands et économie du clan"
+    },
+    {
+      "id": "QUEST-001",
+      "work": "Machine d'états et RunId"
+    },
+    {
+      "id": "QUEST-002",
+      "work": "Cibles individuelles"
+    },
+    {
+      "id": "QUEST-003",
+      "work": "Contrats et reçus"
+    },
+    {
+      "id": "QUEST-004",
+      "work": "Journal et objectifs"
+    },
+    {
+      "id": "QUEST-005",
+      "work": "Contrats chasse/secours/récupération"
+    },
+    {
+      "id": "FACTION-001",
+      "work": "Identité clans et territoires"
+    },
+    {
+      "id": "FACTION-002",
+      "work": "Réputation et diplomatie"
+    },
+    {
+      "id": "FACTION-003",
+      "work": "Bad Blood, Enforcers et clans"
+    },
+    {
+      "id": "FACTION-004",
+      "work": "Guerres et alliances"
+    },
+    {
+      "id": "EVENT-001",
+      "work": "Événements déterministes"
+    },
+    {
+      "id": "EVENT-002",
+      "work": "Rencontres galactiques"
+    },
+    {
+      "id": "EVENT-003",
+      "work": "Crises et secours"
+    },
+    {
+      "id": "EVENT-004",
+      "work": "Événements saisonniers"
+    },
+    {
+      "id": "CITY-001",
+      "work": "inventaire ville actuelle et références Prey 2"
+    },
+    {
+      "id": "CITY-002",
+      "work": "prototype quartier vertical avec trois niveaux connectés"
+    },
+    {
+      "id": "CITY-003",
+      "work": "navigation multi-étages et trafic"
+    },
+    {
+      "id": "CITY-004",
+      "work": "population et agenda persistants"
+    },
+    {
+      "id": "CITY-005",
+      "work": "registre primes et cible individuelle"
+    },
+    {
+      "id": "CITY-006",
+      "work": "enquête, filature, capture et remise"
+    },
+    {
+      "id": "CITY-007",
+      "work": "économie, services et logements"
+    },
+    {
+      "id": "CITY-008",
+      "work": "factions, juridictions et réputation"
+    },
+    {
+      "id": "CITY-009",
+      "work": "audio/éclairage/streaming urbains"
+    },
+    {
+      "id": "CITY-010",
+      "work": "catalogue architecture/espèces/tenues"
+    },
+    {
+      "id": "CITY-011",
+      "work": "prototype vertical complet : arrivée → contrat → enquête → poursuite → remise → retour"
+    },
+    {
+      "id": "CITY-012",
+      "work": "extension villes multi-planètes"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ECON-CAND-001",
+      "family": "Marchés",
+      "name": "Offre",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-002",
+      "family": "Marchés",
+      "name": "Demande",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-003",
+      "family": "Marchés",
+      "name": "Stocks",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-004",
+      "family": "Marchés",
+      "name": "Prix locaux",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-005",
+      "family": "Marchés",
+      "name": "Pénuries",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-006",
+      "family": "Marchés",
+      "name": "Surplus",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-007",
+      "family": "Marchés",
+      "name": "Commandes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-008",
+      "family": "Marchés",
+      "name": "Contrats",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-009",
+      "family": "Marchés",
+      "name": "Taxes fictives",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-010",
+      "family": "Marchés",
+      "name": "Historique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-011",
+      "family": "Monnaies",
+      "name": "Crédits",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-012",
+      "family": "Monnaies",
+      "name": "Monnaies locales",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-013",
+      "family": "Monnaies",
+      "name": "Troc",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-014",
+      "family": "Monnaies",
+      "name": "Jetons clan",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-015",
+      "family": "Monnaies",
+      "name": "Réputation non monétaire",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-016",
+      "family": "Monnaies",
+      "name": "Conversion bornée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-017",
+      "family": "Monnaies",
+      "name": "Frais",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-018",
+      "family": "Monnaies",
+      "name": "Portefeuille",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-019",
+      "family": "Monnaies",
+      "name": "Registre",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-020",
+      "family": "Monnaies",
+      "name": "Règlement atomique",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-021",
+      "family": "Ressources",
+      "name": "Extraction",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-022",
+      "family": "Ressources",
+      "name": "Récolte",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-023",
+      "family": "Ressources",
+      "name": "Récupération",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-024",
+      "family": "Ressources",
+      "name": "Raffinage fictif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-025",
+      "family": "Ressources",
+      "name": "Qualité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-026",
+      "family": "Ressources",
+      "name": "Rareté",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-027",
+      "family": "Ressources",
+      "name": "Stockage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-028",
+      "family": "Ressources",
+      "name": "Transport",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-029",
+      "family": "Ressources",
+      "name": "Consommation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-030",
+      "family": "Ressources",
+      "name": "Renouvellement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-031",
+      "family": "Industrie",
+      "name": "Recettes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-032",
+      "family": "Industrie",
+      "name": "Ateliers",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-033",
+      "family": "Industrie",
+      "name": "Forges Yautja",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-034",
+      "family": "Industrie",
+      "name": "Usines",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-035",
+      "family": "Industrie",
+      "name": "Chantiers spatiaux",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-036",
+      "family": "Industrie",
+      "name": "Maintenance",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-037",
+      "family": "Industrie",
+      "name": "Énergie",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-038",
+      "family": "Industrie",
+      "name": "Capacité",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-039",
+      "family": "Industrie",
+      "name": "Files production",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-040",
+      "family": "Industrie",
+      "name": "Recyclage",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-041",
+      "family": "Commerce spatial",
+      "name": "Routes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-042",
+      "family": "Commerce spatial",
+      "name": "Cargos",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-043",
+      "family": "Commerce spatial",
+      "name": "Manifestes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-044",
+      "family": "Commerce spatial",
+      "name": "Ports",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-045",
+      "family": "Commerce spatial",
+      "name": "Douanes fictives",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-046",
+      "family": "Commerce spatial",
+      "name": "Assurance fictive",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-047",
+      "family": "Commerce spatial",
+      "name": "Livraisons",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-048",
+      "family": "Commerce spatial",
+      "name": "Retards",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-049",
+      "family": "Commerce spatial",
+      "name": "Détours",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-050",
+      "family": "Commerce spatial",
+      "name": "Contrats interplanétaires",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-051",
+      "family": "Économie parallèle",
+      "name": "Marchés clandestins fictifs",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-052",
+      "family": "Économie parallèle",
+      "name": "Biens interdits fictifs",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-053",
+      "family": "Économie parallèle",
+      "name": "Réputation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-054",
+      "family": "Économie parallèle",
+      "name": "Confiscation scénarisée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-055",
+      "family": "Économie parallèle",
+      "name": "Primes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-056",
+      "family": "Économie parallèle",
+      "name": "Courtiers",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-057",
+      "family": "Économie parallèle",
+      "name": "Restrictions factions",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-058",
+      "family": "Économie parallèle",
+      "name": "Risques abstraits",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-059",
+      "family": "Économie parallèle",
+      "name": "Conséquences",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-060",
+      "family": "Économie parallèle",
+      "name": "Réhabilitation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-061",
+      "family": "Corporations",
+      "name": "Weyland-Yutani à sourcer",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-062",
+      "family": "Corporations",
+      "name": "Corporations originales",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-063",
+      "family": "Corporations",
+      "name": "Concessions",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-064",
+      "family": "Corporations",
+      "name": "Colonies",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-065",
+      "family": "Corporations",
+      "name": "Investissements fictifs",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-066",
+      "family": "Corporations",
+      "name": "Concurrence",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-067",
+      "family": "Corporations",
+      "name": "Monopoles",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-068",
+      "family": "Corporations",
+      "name": "Recherche",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-069",
+      "family": "Corporations",
+      "name": "Salaires",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-070",
+      "family": "Corporations",
+      "name": "Services",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-071",
+      "family": "Clans Yautja",
+      "name": "Tributs",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-072",
+      "family": "Clans Yautja",
+      "name": "Forge clan",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-073",
+      "family": "Clans Yautja",
+      "name": "Trophées non fongibles",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-074",
+      "family": "Clans Yautja",
+      "name": "Dons",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-075",
+      "family": "Clans Yautja",
+      "name": "Réserves",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-076",
+      "family": "Clans Yautja",
+      "name": "Réparations",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-077",
+      "family": "Clans Yautja",
+      "name": "Équipement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-078",
+      "family": "Clans Yautja",
+      "name": "Ravitaillement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-079",
+      "family": "Clans Yautja",
+      "name": "Guerres clans",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-080",
+      "family": "Clans Yautja",
+      "name": "Reconstruction",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-081",
+      "family": "Population",
+      "name": "Emplois",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-082",
+      "family": "Population",
+      "name": "Agendas",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-083",
+      "family": "Population",
+      "name": "Besoins",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-084",
+      "family": "Population",
+      "name": "Logement",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-085",
+      "family": "Population",
+      "name": "Consommation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-086",
+      "family": "Population",
+      "name": "Migration",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-087",
+      "family": "Population",
+      "name": "Chômage fictif",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-088",
+      "family": "Population",
+      "name": "Formation",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-089",
+      "family": "Population",
+      "name": "Services publics",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-090",
+      "family": "Population",
+      "name": "Événements sociaux",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-091",
+      "family": "Simulation et validation",
+      "name": "Horloge agrégée",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-092",
+      "family": "Simulation et validation",
+      "name": "Transactions idempotentes",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-093",
+      "family": "Simulation et validation",
+      "name": "Conservation stocks",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-094",
+      "family": "Simulation et validation",
+      "name": "Sources et puits monétaires",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-095",
+      "family": "Simulation et validation",
+      "name": "Prix bornés",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-096",
+      "family": "Simulation et validation",
+      "name": "Sauvegarde",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-097",
+      "family": "Simulation et validation",
+      "name": "Reprise hors écran",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-098",
+      "family": "Simulation et validation",
+      "name": "Audit registre",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-099",
+      "family": "Simulation et validation",
+      "name": "Stress test",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "ECON-CAND-100",
+      "family": "Simulation et validation",
+      "name": "Régression",
+      "status": "AUDIT_REQUIRED",
+      "acceptance": [
+        "audit existing implementation and Base provenance",
+        "bounded simulation",
+        "inventory and ledger invariants",
+        "save/replay and V27 regression"
+      ],
+      "execution": "NOT_AUTHORIZED"
+    }
+  ],
+  "status": "NOT_RUN"
+}

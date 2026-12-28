@@ -3,8 +3,8 @@ import {
 } from './exoClimate';
 import {exoHuntBody} from './exoBestiary';
 import {exoWind, exoWorldOf} from './exoHuntSession';
-import {makeTerrain, travel} from './exoTerrain';
-import {rangeTo} from './exoTerrain';
+import {makeTerrain, rangeTo, surfaceFrame, travel} from './exoTerrain';
+import {countryOf} from './exoReserve';
 import {exoStorm, exoWeather} from './exoWeather';
 import type {SpaceLog} from './space';
 
@@ -50,6 +50,7 @@ export class ExoClimateSession {
     if (e.underground) return {kind: 'cave', share: 0};
     if (e.ship && rangeTo(e, e.ship, radius).distance <= near.shipM) return {kind: 'ship', share: 0};
     if (fires.some(f => rangeTo(e, f, radius).distance <= near.fireM)) return {kind: 'camp', share: 0};
+    const country = countryOf(body.id); if (country) { const up = surfaceFrame(e).up, l = country.local(up.x * radius, up.y * radius, up.z * radius); if (l.far < country.reach && country.roof(l.x, l.z) >= 1) return {kind: 'roof', share: 0}; }
     const terrain = makeTerrain(body, log.exoDigs, world.system, log.exoGalleries);
     if (terrain.builtOver(e, 2)) return {kind: 'street', share: near.street};
     const rock = behindRock(climate);

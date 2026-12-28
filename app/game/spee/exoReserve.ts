@@ -1,6 +1,7 @@
 import data from './data/exoReserve.json' with {type: 'json'};
 import {riverBed} from './exoRelief';
 import {BLOCKS, HOME, ZIGGURAT, zigguratStep} from './exoHome';
+import {Pyramid} from './exoPyramid';
 import type {StarNode} from './starCatalog';
 
 /** The reserves of the clans, as open countries laid on real planets: relief, water, trails and works are one
@@ -10,12 +11,13 @@ export const RESERVE_ID = data.system.id;
 export const reserveData = data;
 type XZ = [x: number, z: number];
 export type ReserveWorkKind = 'wall' | 'arch' | 'gantry' | 'shelf' | 'deck' | 'palisade' | 'trunk' | 'stone' | 'idol' | 'fallen' | 'relay' | 'beacon' | 'slab' | 'fin' | 'cargo' | 'ice' | 'wreck' | 'vent' | 'drill' | 'bones' | 'nest'
-  | 'tier' | 'rampart' | 'tribune' | 'blade' | 'stele' | 'tilt' | 'kerb'
+  | 'tier' | 'rampart' | 'tribune' | 'blade' | 'stele' | 'tilt' | 'kerb' | 'pods' | 'spire' | 'vault' | 'panel' | 'cradle' | 'coffin' | 'lid' | 'deck'
+  | 'pyramid'
   | 'cage' | 'sail' | 'camp' | 'post' | 'digger' | 'track' | 'snag'
   | 'block' | 'hall' | 'ziggurat' | 'rim' | 'parapet' | 'stair' | 'bulwark' | 'guard' | 'banner' | 'brazier' | 'bust' | 'leg' | 'berth';
 /** Along a path the third number is the height over the ground. */
 export type ReserveWork = {kind: ReserveWorkKind; at?: XZ; path?: number[][]; ring?: number[]; from?: number; to?: number; r?: number; w?: number; d?: number; h?: number; turn?: number;
-  /** Metres over the ground: it only dresses the place, nobody stands on it. `tilt`: degrees, for what hangs askew. */ air?: number; tilt?: number; /** Which stack of blocks. */ form?: number; /** What crowns the roof of a hall. */ crest?: string};
+  /** Metres over the ground: it only dresses the place, nobody stands on it. `tilt`: degrees, for what hangs askew. */ air?: number; tilt?: number; /** Which stack of blocks; for a rack of pods, the sum of 1, 2, 4, 8 for the bays that hold a body of their own. */ form?: number; /** What crowns the roof of a hall. */ crest?: string};
 type Stroke = {path?: number[][]; at?: number[]; r?: number[]; w?: number; h: number; soft: number};
 export type ReserveHazard = {kind: 'sinkhole' | 'thorns' | 'shards' | 'steam'; at: XZ; r: number; dps: number};
 export type ReservePlace = {id: string; name: string; at: XZ; r: number; note: string};
@@ -81,6 +83,8 @@ export class ReserveCountry {
   readonly trails: {name: string; high: boolean; from: string; to: string; path: number[][]}[];
   /** Wild trunks, fins or blocks between the places. */
   readonly grove: ReserveWork[] = [];
+  /** The old pyramid of this country: rooms under a hill, with walls that move. */
+  tomb: Pyramid | null = null;
   private readonly land: {segs: Seg[]; at?: number[]; r: number[]; h: number; soft: number}[];
   private readonly water: {segs: Seg[]; at?: number[]; r?: number[]}[];
   private readonly stairs: {seg: Seg; w: number}[];
@@ -107,6 +111,7 @@ export class ReserveCountry {
   private build(w: ReserveWork) {
     if (w.kind === 'camp') for (const {x, z} of campRing(w.r!)) this.build({kind: 'snag', at: [w.at![0] + x, w.at![1] + z], r: .5, h: 6});
     if (w.air !== undefined) return;
+    if (w.kind === 'pyramid') { this.tomb = new Pyramid(w.at!); return; }
     if (w.kind === 'block' && w.form !== undefined || w.kind === 'ziggurat' && w.w! > w.h!) {
       const a = (w.turn ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), put = (x: number, z: number, hw: number, hd: number, h: number, turn = 0, low = 1) => { const at = solidOf({kind: w.kind, at: [w.at![0] + x * c - z * s, w.at![1] + x * s + z * c], w: hw * 2, d: hd * 2, h, turn: (w.turn ?? 0) + turn}); at.low = low; this.lay(at, Math.hypot(hw, hd), 'solids'); };
       if (w.kind === 'block') { for (const [hw, hd, h, x, z] of BLOCKS[w.form!]) put(x * w.r!, z * w.r!, hw * w.r!, hd * w.r!, h * w.r!); return; }
@@ -128,7 +133,7 @@ export class ReserveCountry {
     const {count, r, h, clear, kind, from = 0} = this.world.grove, roll = reserveRoll(this.world.radius), {reach} = this;
     for (let n = 0; n < count * 6 && this.grove.length < count; n++) {
       const a = roll() * Math.PI * 2, d = Math.sqrt(roll()) * (reach + 60), x = Math.sin(a) * d, z = Math.cos(a) * d, k = roll() ** 1.8, t = Math.round(roll() * 360), size = r[0] + (r[1] - r[0]) * k;
-      if (d < from || this.calm(x, z) > .02 || Math.abs(this.stream(x, z)) < 1.7 || this.world.places.some(p => Math.hypot(x - p.at[0], z - p.at[1]) < p.r + clear) || this.world.works.some(w => w.at && Math.hypot(x - w.at[0], z - w.at[1]) < size + 12) || this.world.works.some(w => !w.at && segs(workPath(w)).some(s => far2(s, x, z) < (clear + size) ** 2)) ||
+      if (d < from || this.tomb?.covers(x, z, size + clear) || this.calm(x, z) > .02 || Math.abs(this.stream(x, z)) < 1.7 || this.world.places.some(p => Math.hypot(x - p.at[0], z - p.at[1]) < p.r + clear) || this.world.works.some(w => w.at && Math.hypot(x - w.at[0], z - w.at[1]) < size + 12) || this.world.works.some(w => !w.at && segs(workPath(w)).some(s => far2(s, x, z) < (clear + size) ** 2)) ||
         this.grove.some(g => Math.hypot(x - g.at![0], z - g.at![1]) < g.r! + size + clear * .8)) continue;
       const g: ReserveWork = {kind, at: [Math.round(x * 10) / 10, Math.round(z * 10) / 10], r: Math.round(size * 100) / 100, h: Math.round((h[0] + (h[1] - h[0]) * (.55 * k + .45 * roll())) * 10) / 10, turn: t};
       this.grove.push(g);
@@ -185,13 +190,25 @@ export class ReserveCountry {
   }
   /** How far the drawn earth sinks here, so that it never shows through the steps laid over it. */
   under(x: number, z: number) { return this.stairs.some(s => Math.sqrt(far2(s.seg, x, z)) < s.w / 2 - .4 && !past) ? .34 : 0; }
+  /** How far under a roof one stands: 0 in the open, 1 two metres inside. */
+  roof(x: number, z: number) {
+    let k = this.tomb?.roof(x, z) ?? 0;
+    for (const w of this.world.works) if (w.kind === 'lid') { const a = (w.turn ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), u = x - w.at![0], v = z - w.at![1]; k = Math.max(k, clamp(Math.min(w.w! / 2 - Math.abs(u * c + v * s), w.d! / 2 - Math.abs(v * c - u * s)) / 2)); }
+    return k;
+  }
+  /** Metres from the ground to the lowest stone overhead; the sky is Infinity. */
+  ceiling(x: number, z: number) {
+    let h = this.tomb?.ceiling(x, z) ?? Infinity;
+    for (const w of this.world.works) if (w.kind === 'lid') { const a = (w.turn ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), u = x - w.at![0], v = z - w.at![1]; if (Math.abs(u * c + v * s) < w.w! / 2 && Math.abs(v * c - u * s) < w.d! / 2) h = Math.min(h, w.air!); }
+    return h;
+  }
   /** Is anything built within `m` metres? */
   near(x: number, z: number, m: number) { return this.top(x, z) > 0 || this.top(x + m, z) > 0 || this.top(x - m, z) > 0 || this.top(x, z + m) > 0 || this.top(x, z - m) > 0; }
   /** Ground and works together, without the small lumps: what people see over and walk on. */
   floor(x: number, z: number) { return this.height(x, z, 0, 0) + this.top(x, z) - riverBed(this.stream(x, z)); }
   /** What stands on the ground here, in metres over it. */
   top(x: number, z: number) {
-    const c = this.here(x, z); let h = 0;
+    const c = this.here(x, z); let h = this.tomb?.top(x, z) ?? 0;
     for (const s of c.long) {
       const d = far2(s, x, z); if (d >= s.w * s.w) continue;
       const t = Math.sqrt(d) / s.w, high = s.a + (s.b - s.a) * along; h = Math.max(h, s.round ? high * Math.min(1, (1 - t * t) * 2.6) : high * clamp((1 - t) * s.w / .3));

@@ -1,34 +1,18 @@
 import * as T from 'three';
+import {bladeGeometry,cellSize} from './grassBlades.ts';
 import tuning from './data/exoSky.json';
 import type {ExoChart} from './ExoGround';
 import type {FloraUniforms} from './exoFlora';
 import {TURF_GLSL} from './exoSoil';
-import {clearingKey,spatialHash,surfaceFrame,type ExoClearing,type ExoPoint} from './exoTerrain';
+import {clearingKey,spatialHash,surfaceFrame,type ExoClearing,type ExoPoint,type ExoTerrain} from './exoTerrain';
 
 type Lawn={height:number;width:number};
 type Cell={p:ExoPoint;h:number[];seed:number;bare:boolean};
 type Patch={matrix:T.Matrix4;x:number;y:number;z:number;thick:number};
-const cellSize=2.4,capacity=1500,near=17;
-const hash=(n:number)=>{const s=Math.sin(n*91.7+13.1)*24634.6345;return s-Math.floor(s);};
+const capacity=1500,near=17;
 
-/** Blades of one patch: root and rank, then side, height, bearing and seed. Low ranks survive the longest. */
-function bladeGeometry(blades:number,rows:number){
-  const g=new T.InstancedBufferGeometry(),root:number[]=[],shape:number[]=[],index:number[]=[];
-  for(let i=0;i<blades;i++){
-    const x=(hash(i)-.5)*cellSize*1.06,z=(hash(i+.31)-.5)*cellSize*1.06,seed=hash(i+.62),turn=hash(i+.87)*6.2832,first=root.length/3;
-    for(let r=0;r<=rows;r++)for(const side of r===rows?[0]:[-1,1]){root.push(x,z,(i+.5)/170);shape.push(side,r/rows,turn,seed);}
-    for(let r=0;r<rows;r++){
-      const a=first+2*r;
-      index.push(a,a+1,a+2);
-      if(r<rows-1)index.push(a+1,a+3,a+2);
-    }
-  }
-  g.setAttribute('position',new T.Float32BufferAttribute(root,3));
-  g.setAttribute('normal',new T.Float32BufferAttribute(root.map((_,i)=>i%3===1?1:0),3));
-  g.setAttribute('shape',new T.Float32BufferAttribute(shape,4));
-  g.setIndex(index);
-  return g;
-}
+/** Nothing grows under the roofs of a country. */
+const indoors=(t:ExoTerrain,q:{x:number;y:number;z:number})=>{const k=t.country,l=k?.local(q.x,q.y,q.z);return !!l&&l.far<k!.reach&&k!.roof(l.x,l.z)>0;};
 
 /** Low growth around the hunter. Patches belong to fixed cells of the world, blades stand only
  * where the soil shader paints turf, lean with the wind of the hunt and part under the feet. */
@@ -132,7 +116,7 @@ export class ExoGrass{
             z:(f.up.z+f.east.z*u*k+f.north.z*v*k)*radius});
           const [c,d,g]=[at(0,0),at(1,0),at(0,1)];
           cell={p,h:[c,d,g].map(q=>terrain.base(q.x,q.y,q.z)),seed:spatialHash(i,column,7,terrain.seed),
-            bare:[c,d,g].some(q=>terrain.cut(q.x,q.y,q.z)>0||!!terrain.opening?.(q.x,q.y,q.z))||Math.abs(terrain.stream(c.x,c.y,c.z))<1};
+            bare:[c,d,g].some(q=>terrain.cut(q.x,q.y,q.z)>0||!!terrain.opening?.(q.x,q.y,q.z)||indoors(terrain,q))||Math.abs(terrain.stream(c.x,c.y,c.z))<1};
           this.cells.set(key,cell);
         }
         if(cell.bare||this.patches.length>=capacity)continue;

@@ -394,3 +394,24 @@ test('traffic keeps to the right: a road vehicle rides beside the middle of its 
   assert.equal(back, 0, 'aucun véhicule à gauche de son cap');
   assert.ok(forth > 0);
 });
+
+test('the cars of a train follow the curve of its track, head first, without a gap', () => {
+  let straights = 0;
+  const cars = [{model: 'tete', length: 17}, {model: 'voiture', length: 24}, {model: 'queue', length: 19, turned: true}];
+  for (const line of network.lines.filter(item => ['metro', 'train', 'train-fret'].includes(item.kind))) for (let time = 0; time < line.roundSeconds; time += line.roundSeconds / 23) {
+    const train = vehicleAt(line.id + '#1', time), laid = T.islesTrainCarsV1(network, train, cars);
+    assert.deepEqual(laid.map(car => car.model), ['tete', 'voiture', 'queue']);
+    for (const [i, car] of laid.entries()) if (i) {
+      const away = flat(laid[i - 1], car), straight = (cars[i - 1].length + cars[i].length) / 2;
+      assert.ok(away <= straight + 1e-6 && away > straight * 0.2, line.id + ' ' + away);
+    }
+    // The tightest turn of the tracks is 151 degrees in one point: the centres of two cars are then a quarter of their length apart.
+    // Elsewhere the head looks the way of the track, the tail car the other way.
+    if (laid.some((car, i) => i && flat(laid[i - 1], car) < (cars[i - 1].length + cars[i].length) / 2 * 0.95)) continue;
+    straights++;
+    const track = Math.atan2(laid[0].x - laid[1].x, laid[0].z - laid[1].z);
+    assert.ok(Math.cos(laid[0].yaw - track) > 0.4 && Math.cos(laid[2].yaw - Math.atan2(laid[1].x - laid[2].x, laid[1].z - laid[2].z)) < -0.4, line.id);
+  }
+  assert.ok(straights > 20, 'straights ' + straights);
+  assert.deepEqual(T.islesTrainCarsV1(network, {...vehicleAt('M1#1', 0), lineId: 'inconnue'}, cars), []);
+});

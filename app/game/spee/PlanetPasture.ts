@@ -99,12 +99,14 @@ export class PlanetPasture{
     const revision=planetDemRevision()+cutRevision();
     if(this.revision!==revision){this.revision=revision;this.roots.clear();}
     for(const m of this.meshes)m.count=0;
+    let close=false;
     for(let i=0;i<Math.min(patches.length,limit);i++){
       const p=patches[i],site=tangent(p.lat,p.lon);
       this.base.multiplyMatrices(here.inverse,site.matrix).multiply(this.item.makeTranslation(0,p.altitude,0));
       const e=this.base.elements;
       if(visibility&&!visibility.sphereVisible(e[12],e[13]+.6,e[14],2.65))continue;
       const near=p.distance<22,medium=p.distance<41;
+      if(near)close=true;
       if(p.remains){
         // A hide and exposed ribs at the verified contact point decompose
         // over eight simulation days. They are never a loot container.
@@ -146,6 +148,7 @@ export class PlanetPasture{
       m.visible=m.count>0;
       if(!m.visible)continue;
       this.root.visible=true;
+      if(!close&&!frame.thermal&&m!==this.wings)visibility?.surface?.pasture?.push(m);
       for(const attr of [m.instanceMatrix,m.instanceColor!]){
         attr.clearUpdateRanges();attr.addUpdateRange(0,m.count*attr.itemSize);attr.needsUpdate=true;
       }

@@ -1,0 +1,36 @@
+.party{position:absolute;right:var(--gutter,24px);bottom:112px;width:226px;display:grid;gap:5px;padding:9px 12px;border-left:2px solid #d0ba90;background:linear-gradient(90deg,rgba(8,12,12,.86),rgba(8,12,12,.6));color:#f1ead9;font-size:12px;pointer-events:auto}
+.party[data-party-holds]{border-left-color:#ffcf5c}
+.party div[data-partner]{display:grid;gap:4px}
+.party div[data-down]{--own:#ff7656!important}
+.party header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.party strong{font-size:14px;letter-spacing:.02em;color:var(--own)}
+.party small,.party header small{color:#e4dfd0;opacity:1}
+.party b{display:inline-block}
+.bar{height:3px;background:rgba(255,255,255,.16)}
+.bar::before{content:'';display:block;height:100%;width:var(--fill);background:var(--own,#ffcf5c);transition:width .2s}
+.party .prey{color:#ffd98a}
+.party .orders{display:none;flex-wrap:wrap;gap:6px}
+.party .orders button,.party .toggle{min-width:44px;min-height:44px;padding:0 10px;border:1px solid rgba(241,234,217,.3);background:rgba(8,12,12,.6);color:inherit;font:inherit}
+.party .orders button[aria-pressed=true]{border-color:#d0ba90;color:#ffe2b4}
+.party .toggle{display:none}
+@media (pointer:coarse),(max-width:760px){
+  .party{left:12px;right:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 296px);width:168px;gap:3px;padding:5px 10px}
+  .party[data-over]{left:auto;right:12px;top:calc(env(safe-area-inset-top,0px) + 370px)}
+  .party .hints{display:none}
+  .party .toggle{display:block}
+  .party[data-open]{width:216px;z-index:3;background:#080c0cf5}
+  .party[data-open] .orders{display:flex}
+}
+@media (max-height:520px){
+  .party{left:calc(29vw + 62px);top:calc(env(safe-area-inset-top,0px) + 58px);width:142px;padding:4px 8px}
+  .party[data-over]{left:calc(29vw + 62px);right:auto;top:calc(env(safe-area-inset-top,0px) + 112px)}
+  .party[data-open]{width:340px}
+}
+.book{margin:0 0 20px;padding:12px 14px;border:1px solid rgba(241,234,217,.16)}
+.book h3{margin:0 0 6px;font-size:16px}
+.book p{margin:0 0 10px;max-width:64ch}
+.book ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.book li{display:grid;gap:6px;padding:10px 12px;border-left:2px solid var(--own)}
+.book strong{color:var(--own)}
+.book button{min-height:44px;padding:0 12px;border:1px solid rgba(241,234,217,.3);background:rgba(8,12,12,.6);color:inherit;font:inherit;cursor:pointer}
+.book button[aria-pressed=true]{border-color:var(--own)}

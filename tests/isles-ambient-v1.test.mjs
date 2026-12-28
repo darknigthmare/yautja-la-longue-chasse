@@ -15,6 +15,7 @@ const U = await load('app/game/isles/islesAudioV1');
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const R = await json('app/game/data/islesAmbientV1.json');
 const MODELS = (await json('app/game/data/islesModelsV1.json')).models;
+const KIT = await json('app/game/data/decorKitV1.json');
 const FREE = await json('app/game/data/islesFreeHuntV1.json');
 const SIEGE = await json('app/game/data/islesSiegeIronhookV1.json');
 const ARCHIPELAGO = await json('app/game/data/islesArchipelagoV1.json');
@@ -28,12 +29,14 @@ test('helicopters: army and ARGOS waves draw their military variant, traffic sta
   assert.equal(A.islesHelicopterModelV1(h, {line: 'H2'}), 'helicoptere');
   assert.equal(A.islesHelicopterModelV1({...h, militaryLines: ['H2']}, {line: 'H2'}), 'helicoptere-militaire');
   assert.equal(A.islesHelicopterModelV1(h, {}), 'helicoptere');
-  // The variants are registered models: a material variant of the civilian model (same file), never a new asset.
+  // The variants are registered models of the same sheet as the civilian machine, each with its own body and its own colour.
+  const drawn = {...MODELS, ...KIT.vehicles}, bodies = [h.civilian, ...Object.values(h.variants)].map(id => drawn[id].decor);
+  assert.equal(new Set(bodies).size, bodies.length);
   for (const id of Object.values(h.variants)) {
     assert.ok(MODELS[id], id);
-    assert.equal(MODELS[id].url, MODELS[h.civilian].url, id + ' : même modèle que le civil');
-    assert.match(MODELS[id].tint, /^#[0-9a-f]{6}$/i);
-    assert.ok(MODELS[id].kit, id + ' : ajouts originaux');
+    assert.equal(drawn[id].url, drawn[h.civilian].url, id + ' : même planche que le civil');
+    assert.match(drawn[id].tint, /^#[0-9a-f]{6}$/i);
+    assert.ok(drawn[id].parts.some(part => part.spin), id + ' : rotor');
   }
   // Every service the siege drops is covered by a variant.
   const services = new Set([...Object.keys(SIEGE.waves.base), ...Object.values(SIEGE.waves.fromStep).flatMap(Object.keys)]);

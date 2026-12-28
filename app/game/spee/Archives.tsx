@@ -4,6 +4,7 @@ import { phaseNames, siteFor, type SpeeState } from './simulation';
 import type { SpeeStore } from './storage';
 import { BUNDLE_LIMIT, openExpedition, packExpedition, restoreExpedition, type Bundle } from './expeditionArchive';
 import type { Register } from './earthRegister';
+import {archiveSize,systemReport,SHELF_BYTES} from './systemMemory';
 import styles from './Archives.module.css';
 
 type Props = {
@@ -25,6 +26,38 @@ function describe(s: SpeeState) {
   const title=site.bodyId?BODY[site.bodyId].name+' · '+site.name+' · '+s.samples+'/3':site.name;
   return [phaseNames[s.phase], title, Math.floor(s.time / 60) + ' min ' + Math.floor(s.time % 60) + ' s',
     count + (count > 1 ? ' rapports' : ' rapport')].join(' · ');
+}
+
+function Worlds({state}:{state:SpeeState}){
+  const [open,show]=useState(false);
+  const [id,pick]=useState('');
+  const log=state.space;
+  if(!log?.systemArchive&&!log?.biosphere&&!log?.exoDigs?.length&&!log?.exoGalleries?.length)return null;
+  const rows=open?systemReport(log):[];
+  const row=rows.find(q=>q.id===id)??rows[0];
+  const bytes=open&&log.systemArchive?archiveSize(log.systemArchive):0;
+  return <details className={styles.worlds} data-system-memory onToggle={e=>show(e.currentTarget.open)}>
+    <summary>Mémoire des mondes · {log.systemArchive?.length??0} en réserve</summary>
+    {row?<div className={styles.entries}>
+      <select aria-label="Système conservé" value={row.id} onChange={e=>pick(e.target.value)}>
+        {rows.map(r=><option key={r.id} value={r.id}>{r.name} · {r.dormant?'en réserve':'résident'}</option>)}
+      </select>
+      <small>{row.id} · {row.dormant?Math.floor(row.seconds)+' s de simulation à rattraper':'dernière surface chargée'}</small>
+      <dl>
+        <div><dt>Mondes</dt><dd>{row.bodies}</dd></div>
+        <div><dt>Forages</dt><dd>{row.digs} · {row.depth} m</dd></div>
+        <div><dt>Accès souterrains</dt><dd>{row.galleries}</dd></div>
+        <div><dt>Régions</dt><dd>{row.regions}</dd></div>
+        <div><dt>Effectif estimé</dt><dd>{row.animals}</dd></div>
+        <div><dt>Naissances</dt><dd>{row.births}</dd></div>
+        <div><dt>Filiations</dt><dd>{row.lineages} · G{row.generation}</dd></div>
+        <div><dt>Refuges rejoints</dt><dd>{row.evacuations}</dd></div>
+        <div><dt>Parcelles en reprise</dt><dd>{row.patches}</dd></div>
+      </dl>
+      <meter aria-label="Stockage des systèmes en réserve" value={bytes} max={SHELF_BYTES}/>
+      <small>{Math.ceil(bytes/1024).toLocaleString('fr')} / {SHELF_BYTES/1024} Kio · Restauration automatique à la descente. Le temps avance en jeu.</small>
+    </div>:open?<small> Aucun sol répertorié.</small>:null}
+  </details>;
 }
 
 export default function Archives({ store, state, register, onLoad, onBusy }: Props) {
@@ -90,7 +123,7 @@ export default function Archives({ store, state, register, onLoad, onBusy }: Pro
   }
 
   async function inspect(file?: File) {
-    if (file && file.size > BUNDLE_LIMIT) throw new Error('Le fichier SPEE dépasse la limite de 1 Mio.');
+    if (file && file.size > BUNDLE_LIMIT) throw new Error('Le fichier SPEE dépasse la limite de 14 Mio.');
     const source = file ? await file.text() : await store.previousCopy(target);
     if (source === null) throw new Error('Aucune version précédente pour cette partie.');
     const bundle = file && register ? await openExpedition(source) : undefined;
@@ -111,6 +144,7 @@ export default function Archives({ store, state, register, onLoad, onBusy }: Pro
         <h2>Sauvegardes SPEE</h2>
         <small>{slotName(store.slotId)} · {store.revision ? 'révision ' + store.revision : 'non enregistrée'}</small>
       </div>
+      {!preview&&<Worlds state={state}/>}
       <fieldset className={styles.actions} disabled={busy || !!preview}>
         {slots.length > 0 && (
           <div className={styles.row}>
@@ -140,13 +174,14 @@ export default function Archives({ store, state, register, onLoad, onBusy }: Pro
               void run(() => inspect(file));
             }} />
           {register && <button type="button" data-spee-action="save-all" onClick={() => run(() => download(true))}>Expédition complète ↓</button>}
-          <small>Mission seule · 512 Kio. Expédition avec bases, équipement et Registre · 1 Mio.</small>
+          <small>Mission · 512 Kio + 6 Mio de systèmes en réserve. Expédition complète · 14 Mio.</small>
         </div>
       </fieldset>
       {preview && (
         <div className={styles.preview}>
           <h3 ref={title} tabIndex={-1}>Aperçu · {slotName(preview.slotId)} · révision {preview.revision}</h3>
           <p>{describe(preview.state)}</p>
+          <Worlds state={preview.state}/>
           {preview.migrated && <small>Ancienne sauvegarde adaptée au vol par vaisseau.</small>}
           <small>La mission d’origine reste disponible. La copie devient la partie active.</small>
           {preview.bundle && <p>Cette archive contient {preview.bundle.sites} installations, {preview.bundle.cells} cellules et {preview.bundle.register.reports.length} relevés. Restaurer le tout remplace aussi le paquetage, les bases et le Registre partagés par les parties de ce navigateur.</p>}

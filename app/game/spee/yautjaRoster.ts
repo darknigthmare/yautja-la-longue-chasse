@@ -1,5 +1,6 @@
 import list from '../data/yautjaHunters.json' with {type: 'json'};
 import kin from '../data/yautjaKin.json' with {type: 'json'};
+import partners from '../data/yautjaPartners.json' with {type: 'json'};
 import rivals from '../data/yautjaRivals.json' with {type: 'json'};
 import warband from '../data/yautjaWarband.json' with {type: 'json'};
 import type {Suit} from './yautjaArmour';
@@ -17,9 +18,11 @@ export const FIRST_HUNTER = HUNTERS[0].id;
 const drawn = (list: unknown) => (list as (Partial<HunterLook> & {id: string; of: string})[]).map(({of, ...own}): HunterLook => ({...HUNTERS.find(h => h.id === of)!, mask: undefined, ...own}));
 /** Those met around the fires. */
 export const KIN = drawn(kin);
+/** Those who walk beside the hunter, after the plate of the cohort: bare-faced, as it draws them. */
+export const PARTNERS = drawn(partners);
 /** The two warbands of a siege, after the unit portraits of the clan war. */
 export const WARBAND = drawn(warband);
 /** The thirty fighters of the arena, after the plates of the campaign. */
 export const RIVALS = drawn(rivals);
 /** Unknown or absent choices fall back on the first hunter: an old save never breaks. */
-export const hunterLook = (id?: string) => HUNTERS.find(h => h.id === id) ?? KIN.find(h => h.id === id) ?? WARBAND.find(h => h.id === id) ?? RIVALS.find(h => h.id === id) ?? HUNTERS[0];
+export const hunterLook = (id?: string) => HUNTERS.find(h => h.id === id) ?? KIN.find(h => h.id === id) ?? WARBAND.find(h => h.id === id) ?? RIVALS.find(h => h.id === id) ?? PARTNERS.find(h => h.id === id) ?? HUNTERS[0];

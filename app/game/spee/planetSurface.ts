@@ -1,9 +1,10 @@
 import {depthAt} from './earthCuts.ts';
-import {demDetail} from './planetDEM.ts';
+import {demDetail,planetDemRevision} from './planetDEM.ts';
+import {latticePlace,townAt} from './streamedRegions.ts';
 import {marineMargin} from './planetShore.ts';
 import {inlandWater,WATER_RANGE} from './planetWater.ts';
 import {riverBank} from './planetRivers.ts';
-import {coastOverride,surveyedPort,portBank} from './planetBanks.ts';
+import {coastOverride,surveyedPort,portBank,tileBank} from './planetBanks.ts';
 import land from './data/land50m.json' with {type:'json'};
 import cover from './data/planetCover.json' with {type:'json'};
 import {wrapLongitude,type Site} from './geo.ts';
@@ -165,9 +166,36 @@ function bankProfile(dry:number,level:number,d:number,range:number){
   return lerp(bank,Math.max(bank,dry),smooth(clamp01(d/range)))+
     Math.min(0,dry-bank)*smooth(clamp01((d/range-.72)/.28));
 }
+// Radar sees roofs: in a town its relief bumps with every block. The street level is read
+// among the lowest of the heights around, once the general slope is taken out.
+const streets=new Map<number,number|null>();let streetsOf=NaN;
+function streetLevel(i:number,j:number){
+  const revision=planetDemRevision();
+  if(revision!==streetsOf||streets.size>60000){streetsOf=revision;streets.clear();}
+  const key=j*2**19+i;let level=streets.get(key);
+  if(level!==undefined)return level;
+  const at=latticePlace(i,j),north=24/110574,east=24/(111320*Math.cos(at.lat*rad)),heights:number[]=[];
+  for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){
+    const h=demDetail(at.lat+a*north,at.lon+b*east);
+    if(!h){streets.set(key,null);return null;}
+    heights.push(h.height);
+  }
+  const mean=heights.reduce((n,h)=>n+h,0)/25;let up=0,across=0;
+  heights.forEach((h,k)=>{up+=(Math.floor(k/5)-2)*h/50;across+=(k%5-2)*h/50;});
+  const rest=heights.map((h,k)=>h-(Math.floor(k/5)-2)*up-(k%5-2)*across-mean).sort((a,b)=>a-b);
+  level=mean+rest[6];streets.set(key,level);
+  return level;
+}
 function measuredGround(lat:number,lon:number,base:number) {
   const tile=demDetail(lat,lon);
-  return tile?lerp(base,Math.max(.1,tile.height),tile.weight):base;
+  if(!tile)return base;
+  const town=oldSurface?undefined:townAt(lat,lon);let height=tile.height;
+  if(town){
+    let level=0;
+    for(const p of town.posts)level+=p.share*(streetLevel(p.i,p.j)??height);
+    height=lerp(height,level,town.weight);
+  }
+  return lerp(base,Math.max(.1,height),tile.weight);
 }
 let oldSurface=false;
 export function withSurfaceV10<T>(fn:()=>T):T {
@@ -198,6 +226,33 @@ function portPoint(lat:number,lon:number,bank:{shore:number;weight:number}):Surf
   return {height:Math.max(.001,h),wet:false,shore:d,harbour:weight};
 }
 
+// Water found in the tiles lies on the measured relief, which is that of its own surface.
+// The lowest of five close heights keeps a stream in its bed on a slope.
+function inlandLevel(lat:number,lon:number,attenuation:number){
+  const north=4e-4,east=north/Math.max(.1,Math.cos(lat*rad));let level=Infinity;
+  for(const [a,b] of [[0,0],[north,0],[-north,0],[0,east],[0,-east]])
+    level=Math.min(level,measuredGround(lat+a,lon+b,groundShape(lat+a,lon+b,attenuation,planetHeight(lat+a,lon+b))));
+  return Math.max(.1,level-.5);
+}
+/** Land and water as mapped in the tiles in service. Outside them, the world survey takes over. */
+function tilePoint(lat:number,lon:number,bank:NonNullable<ReturnType<typeof tileBank>>):SurfacePoint{
+  const {shore,kind,weight,home}=bank,base=home?undefined:worldPoint(lat,lon);
+  if(base?.wet)return base;
+  const attenuation=Math.max(.000001,smooth(clamp01(marineMargin(lat,lon))));
+  const ground=measuredGround(lat,lon,groundShape(lat,lon,attenuation,planetHeight(lat,lon)));
+  const basin=kind&&kind!=='ocean'?inlandWater(lat,lon):null,known=basin&&basin.distance<300&&kind==='lake'?basin:null;
+  const stream=kind==='river'?riverBank(lat,lon):null;
+  const level=!kind||kind==='ocean'?0:known?known.level:inlandLevel(lat,lon,attenuation);
+  const about=kind&&kind!=='ocean'?{inland:kind,name:known?.name??(stream&&stream.distance<900?stream.name:undefined),
+    estimated:!known,flow:stream?.flow}:{};
+  if(home&&shore<0)return {height:level,wet:true,shore,...about};
+  const height=kind?bankProfile(ground,level,shore,48):ground;
+  return {height:Math.max(.001,base?lerp(base.height,height,weight):height),wet:false,shore:base?Math.min(base.shore,shore):shore,...about};
+}
+
+/** Summits that the thirty-metre relief wears away: place, height above the sea, half width of the top, fall of the sides.
+ * The one of Corcovado reads some 150 m too low, and its top 170 m too far west. */
+const summits=[[-22.95194,-43.21056,704,18,.95]] as const;
 export function surfacePoint(lat:number,lon:number):SurfacePoint{
   if(!Number.isFinite(lat)||Math.abs(lat)>90)throw new RangeError('Latitude terrestre invalide');
   lon=wrapLongitude(lon);
@@ -210,10 +265,16 @@ export function surfacePoint(lat:number,lon:number):SurfacePoint{
   }
   // Cut only the final dry ground, after DEM and bank blending. Altering
   // measuredGround itself would lower river axes and surveyed quay levels.
-  const ground=worldPoint(lat,lon);
+  const tile=oldSurface?undefined:tileBank(lat,lon);
+  const ground=tile?tilePoint(lat,lon,tile):worldPoint(lat,lon);
   if(!ground.wet&&ground.shore>=12){
     const depth=depthAt(lat,lon);
     if(depth>0)ground.height=Math.min(ground.height,Math.max(.1,ground.height-depth));
+  }
+  if(!oldSurface&&!ground.wet)for(const [y,x,top,flat,fall] of summits){
+    if(Math.abs(lat-y)>.007||Math.abs(lon-x)>.008)continue;
+    const d=Math.hypot((lat-y)*111320,(lon-x)*111320*Math.cos(y*Math.PI/180)),height=top-fall*Math.max(0,d-flat);
+    if(ground.height>top-400&&height>ground.height)ground.height=height;
   }
   return ground;
 }

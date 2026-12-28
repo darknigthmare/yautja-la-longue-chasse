@@ -1,4 +1,4 @@
-import {galleryMove,gallerySample,galleryLength,galleryLocal,GALLERY_WIDTH,RAMP,type Gallery} from './gallery';
+import {attachTies,surveyNetwork,connected,sideDistance,joinArches,linkDistance,shoulderBlocked,galleryMove,gallerySample,galleryLength,galleryLocal,GALLERY_WIDTH,RAMP,reachOf,volumeDistance,type Gallery} from './gallery';
 import {V,add,mul,sub,norm,dot,cross,unit,clamp,seedOf,type StarNode} from './starCatalog';
 import type {Vec3} from './solar';
 import {makeRelief,octave,riverBed,spatialHash} from './exoRelief';
@@ -11,7 +11,7 @@ export type ExoPoint={lat:number;lon:number};
 /** Ground kept free of plants: 16 m around a ruin, less around a halt. */
 export type ExoClearing=ExoPoint&{clear?:number};
 export const clearingKey=(list:readonly ExoClearing[])=>list.map(c=>c.lat+','+c.lon).join('|');
-export type ExoGallery=ExoPoint&Pick<Gallery,'heading'|'sections'|'blocked'>&{system:string;body:string};
+export type ExoGallery=ExoPoint&Pick<Gallery,'heading'|'sections'|'blocked'|'volume'|'link'|'slide'|'wings'|'ties'>&{system:string;body:string};
 export type ExoDig=ExoPoint&{system:string;body:string;depth:number};
 export const CUT_RADIUS=4.2;
 const rad=Math.PI/180;
@@ -53,27 +53,38 @@ export function rotateBody(v:Vec3,b:StarNode,time:number,inverse=false){
 
 // A tunnel belongs to a geographic entrance, never to the transient render
 // chart. Projection onto that entrance's tangent plane works at both poles.
-export function galleryFrame(site:ExoGallery,radius:number){
+export function galleryFrame(site:ExoGallery,radius:number,other?:ExoGallery,draw=false,all?:readonly ExoGallery[]){
   const axes=surfaceFrame(site),origin=mul(axes.up,radius);
-  const local:Gallery={x:0,z:0,heading:site.heading,sections:site.sections,blocked:site.blocked};
-  const length=galleryLength(local);
+  const local:Gallery={x:0,z:0,heading:site.heading,sections:site.sections,blocked:site.blocked,volume:site.volume,link:site.link,slide:site.slide,wings:site.wings,ties:site.ties};
   function project(p:ExoPoint){
     const delta=sub(mul(surfaceFrame(p).up,radius),origin);
     return {x:dot(delta,axes.east),z:-dot(delta,axes.north),range:norm(delta)};
   }
-  function distance(p:ExoPoint){
+  function relative(target:ExoGallery){
+    if(!target||target.system!==site.system||target.body!==site.body)return;
+    const base=project(target);
+    if(base.range>=165)return;
+    const tip=project(travel(target,target.heading,1,radius));
+    return {...target,x:base.x,z:base.z,heading:Math.atan2(tip.x-base.x,base.z-tip.z)};
+  }
+  if(other){
+    const peer=relative(other);
+    if(peer)local.junction=joinArches(local,peer,draw);
+  }
+  const tied=!all||attachTies(local,all.indexOf(site),i=>relative(all[i]));
+  const length=reachOf(local),arch=galleryLength(local);
+  function distance(p:ExoPoint,ownBridge=false){
     const {x,z,range}=project(p);
-    if(range>length+100)return range-length;
+    if(range>length+2000)return range-length;
     const {d,t}=galleryLocal(local,x,z);
-    return Math.hypot(d-clamp(d,0,length),t);
+    return Math.min(Math.hypot(d-clamp(d,0,arch),t),sideDistance(local,d,t),ownBridge?Infinity:linkDistance(local,d,t),volumeDistance(local,d,t));
   }
   function opening(x:number,y:number,z:number){
     const delta=V(x-origin.x,y-origin.y,z-origin.z);
-    if(dot(delta,delta)>(RAMP+GALLERY_WIDTH)**2)return false;
-    const {d,t}=galleryLocal(local,dot(delta,axes.east),-dot(delta,axes.north));
-    return d>0&&d<RAMP&&Math.abs(t)<GALLERY_WIDTH;
+    if(dot(delta,delta)>((local.wings?length:RAMP)+GALLERY_WIDTH)**2)return false;
+    return gallerySample(local,dot(delta,axes.east),-dot(delta,axes.north)).open;
   }
-  return {site,local,length,project,distance,opening};
+  return {site,local,length,project,distance,opening,relative,tied};
 }
 
 /** One continuous 3D field sampled on a sphere. No UV seam, polar cap or
@@ -85,7 +96,9 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
   const holes=digs.filter(d=>d.body===body.id&&(!system||d.system===system))
     .map(d=>({...mul(surfaceFrame(d).up,radius),depth:d.depth}));
   const passages=galleries.filter(g=>g.body===body.id&&(!system||g.system===system))
-    .map(g=>galleryFrame(g,radius));
+    .map(g=>g.link===undefined?galleryFrame(g,radius):
+      galleryFrame(g,radius,galleries[g.link],galleries.indexOf(g)<g.link,galleries));
+  if(passages.some(g=>g.local.ties))surveyNetwork(new Map(passages.map(g=>[galleries.indexOf(g.site),g.local])));
   function opening(x:number,y:number,z:number){
     return passages.some(g=>g.opening(x,y,z));
   }
@@ -94,11 +107,11 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     const a=mul(surfaceFrame(p).up,radius);
     return opening(a.x,a.y,a.z);
   }
-  function passage(p:ExoPoint,underground=false){
+  function passage(p:ExoPoint&{floor?:number},underground=false){
     for(const g of passages){
       const {x,z,range}=g.project(p);
       if(range>g.length+GALLERY_WIDTH)continue;
-      const at=gallerySample(g.local,x,z,underground);
+      const at=gallerySample(g.local,x,z,underground,g.local.volume&&p.floor!==undefined?p.floor-sample(p):undefined);
       if(at.underground||at.open)return {...at,site:g.site,local:g.local};
     }
     return null;
@@ -164,14 +177,24 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     const v=mul(surfaceFrame(p).up,radius),c=cities.at(v.x,v.y,v.z);
     return c&&{city:c,...cityLocal(c,v),distance:Math.hypot(v.x-c.up.x*radius,v.y-c.up.y*radius,v.z-c.up.z*radius)};
   };
-  function step(from:ExoPoint,to:ExoPoint,below=false){
+  function step(from:ExoPoint&{floor?:number},to:ExoPoint,below=false){
+    // Crossing the seam between the two tangent charts must not trigger
+    // either end wall. Shoulders still have to clear the receiving arch.
+    if(below){
+      const a=passage(from,true);
+      if(a?.local.junction&&a.underground){
+        const q=passage(to,true);
+        if(q?.underground&&(q.site===a.site||connected(a.local,galleries.indexOf(q.site))))
+          return {allowed:!shoulderBlocked(q.local,q.d,q.t,q.floor),underground:true,height:sample(to)+q.floor};
+      }
+    }
     for(const g of passages){
       const a=g.project(from);
       if(a.range>g.length+GALLERY_WIDTH+1)continue;
       const b=g.project(to);
-      const move=galleryMove(g.local,a.x,a.z,b.x,b.z,below);
+      const move=galleryMove(g.local,a.x,a.z,b.x,b.z,below,g.local.volume&&from.floor!==undefined?from.floor-sample(from):undefined);
       if(!move.allowed||move.underground||move.floor!==0){
-        return {allowed:move.allowed,underground:move.underground,height:footing(to)+move.floor};
+        return {allowed:move.allowed,underground:move.underground,height:sample(to)+move.floor};
       }
     }
     return {allowed:true,underground:false,height:footing(to)};

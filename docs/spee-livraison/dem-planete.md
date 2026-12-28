@@ -29,7 +29,7 @@ Dans la même pause, ouvre **Relief hors connexion · PNG Terrarium**. À Berlin
 
 ## Activer le relief Mapzen
 
-La pause du vol libre propose aussi **Activer Mapzen**. L’option démarre désactivée. Si tu l’actives, le navigateur communique à Amazon S3 ton adresse IP et les numéros des tuiles proches du vaisseau. Ces numéros décrivent une zone de la Terre choisie dans le jeu. Les requêtes n’envoient ni coordonnées GPS de ton appareil ni état de partie. **Désactiver Mapzen** interrompt les lectures et vide le cache du jeu. Quitter le vol ferme aussi cette session.
+La pause du vol libre propose aussi **Activer Mapzen**. L’option démarre activée depuis le [lot Terre 1:1](../campagne/SPEE_TERRE_1_1_20261227.md) et le choix est mémorisé. Tant qu’elle est active, le navigateur communique à Amazon S3 ton adresse IP et les numéros des tuiles proches du vaisseau. Ces numéros décrivent une zone de la Terre choisie dans le jeu. Les requêtes n’envoient ni coordonnées GPS de ton appareil ni état de partie. **Désactiver Mapzen** interrompt les lectures et vide le cache du jeu. Quitter le vol ferme aussi cette session.
 
 Le service [Terrain Tiles sur AWS Open Data](https://registry.opendata.aws/terrain-tiles/) propose les images Terrarium de Mapzen dans la projection Web Mercator. Le moteur charge les niveaux successivement et conserve les plus larges pendant la descente. Le tableau donne les dimensions approximatives à l’équateur. Elles diminuent avec le cosinus de la latitude. Le pas numérique ne garantit ni la résolution des [relevés d’origine](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md) ni leur précision verticale.
 

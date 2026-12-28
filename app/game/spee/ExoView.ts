@@ -5,12 +5,15 @@ import {ExoMissionView,kneel} from './ExoMissionView';
 import type {TitanView} from './ExoTitanView';
 import {climbPose,layAgainst} from './ExoClimb';
 import * as T from 'three';
+import {contactDisc} from './contactShade.ts';
 import {PilotSeat} from './PilotSeat';
 import {PlanetConsole} from './PlanetOptics';
+import {Spray} from './Spray';
 import {Deployment} from './Deployment';
 import {ExoGround,palette,type ExoChart} from './ExoGround';
 import {gravityOf} from './exoLeap';
 import type {ExoHuntSession} from './exoHuntSession';
+import {stepBack} from './roofView';
 import {galleryCamera,ExoGalleryView} from './ExoGalleryView';
 import {ExoGrass} from './ExoGrass';
 import {ExoHabitat} from './ExoHabitat';
@@ -28,8 +31,10 @@ import {ExoGadgetView} from './ExoGadgetView';
 import {gadgetMarks} from './exoGadgets';
 import {ExoTechView} from './ExoTechView';
 import {ArenaView} from './ArenaView';
+import {ExoWarView,warClearings} from './ExoWarView';
 import {HomeView} from './HomeView';
 import {ExoBannedView} from './ExoBannedView';
+import {ExoPartyView} from './ExoPartyView';
 import {ExoPreyView,lying} from './ExoPreyView';
 import {ExoRuinView} from './ExoRuinView';
 import {ExoVeinView} from './ExoVeinView';
@@ -60,6 +65,7 @@ import {LeapView,kicked} from './ExoLeapView';
 import {offer,sit,stand} from './ExoMountView';
 import type {HuntScene} from './exoHuntSession';
 import {missionJD,type SpeeState} from './simulation';
+import {deckJets,Turbine,type Stick} from './Propulsion';
 
 /** Solid parts throw and receive shade; glows, glass and flat marks do not. */
 function shadowed(mesh:T.Mesh){
@@ -85,6 +91,7 @@ export class ExoView{
   private readonly veil=new ExoStormVeil();
   private readonly camera=new T.PerspectiveCamera(63,1,.08,48000);
   private readonly size=new T.Vector2();
+  private readonly froth=new T.Color(0xe6f1f6);
   private readonly ground:ExoGround;
   private readonly galleries=new ExoGalleryView();
   private readonly life:ExoHabitat;
@@ -93,16 +100,20 @@ export class ExoView{
   private readonly seat:PilotSeat;
   private readonly instruments:PlanetConsole;
   private readonly drive=new Deployment(this.scene);
+  private readonly spray=new Spray(1200);
   private warmed=false;
   private readonly hunter:T.Group;
   private readonly combat=new ExoCombatView();
+  mechanics(){return this.combat.noises.splice(0);}
   private readonly rites=new RitesGround();
   /** How far the view has gone round the hunter at work, and back from what hangs. */
   private aside=0;private lofty=0;private round=0;private readonly bench=new T.Vector3();
   private readonly gadgets=new ExoGadgetView();
   private readonly tech=new ExoTechView();
   private readonly banned=new ExoBannedView();
+  private readonly party=new ExoPartyView();
   private readonly arena=new ArenaView();
+  private readonly clash=new ExoWarView();
   private readonly city=new HomeView();
   private readonly prey=new ExoPreyView();
   /** How far the mask of the hunter is lowered for a duel. */
@@ -131,8 +142,8 @@ export class ExoView{
   private readonly jolt=new T.Vector3();
   private readonly fog=new T.FogExp2(0x87ceeb,.001);
   private readonly aim=loop(48,0x72ffeb,.88);
-  private readonly shadow=new T.Mesh(new T.CircleGeometry(1,32).rotateX(-Math.PI/2),
-    new T.MeshBasicMaterial({color:0x08121c,transparent:true,opacity:.48,depthWrite:false}));
+  private readonly shadow=new T.Mesh(contactDisc(),
+    new T.MeshBasicMaterial({color:0x08121c,vertexColors:true,transparent:true,opacity:.48,depthWrite:false}));
   private readonly sky:StarView;
   private readonly fire=new EntryFire();
   private readonly way=new T.Vector3();
@@ -141,6 +152,9 @@ export class ExoView{
   private revision='';
   private clearance=0;
   private touchdown=0;
+
+  private readonly rotor=new Turbine();
+  private previousHeight?:number;
 
   constructor(private readonly world:World){
     this.hunter=fieldScout(world.hunterId).scout;
@@ -157,7 +171,8 @@ export class ExoView{
     this.sky=new StarView(noise);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
-    this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.arena.root,this.city.root,this.prey.root);
+    this.scene.add(this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.party.root,this.arena.root,this.clash.root,this.city.root,this.prey.root);
+    this.scene.add(this.spray.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.events.root,this.wrath.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
       this.rain.mesh,this.grains.mesh,this.veil.mesh,this.shadow,this.aim,this.leap.mark,this.trail.mesh);
@@ -242,12 +257,17 @@ export class ExoView{
     this.medic.root.visible=shown;this.medic.settle(body.register);
     this.medic.update({k:Math.max(0,k),slot:this.wounded,kit:session.kitOfCare,time,dt,surface,body:body.register,still:this.world.still.matches});
   }
+  /** How far under a roof of the country the hunter stands. */
+  private indoors(e:{lat:number;lon:number},radius:number,h:number){
+    const k=this.terrain?.country;if(!k||h>12)return 0;
+    const p=mul(surfaceFrame(e).up,radius),l=k.local(p.x,p.y,p.z);return l.far<k.reach?k.roof(l.x,l.z):0;
+  }
   private gait(feet:T.Vector3,dt:number){
     const way=Math.hypot(feet.x-this.stood.x,feet.z-this.stood.z);this.stood.copy(feet);
     if(dt>0&&way<1.6)this.pace=T.MathUtils.damp(this.pace,Math.min(11,way/dt),12,dt);
     return this.pace;
   }
-  render(s:SpeeState,dt:number,hunt?:HuntScene){
+  render(s:SpeeState,dt:number,hunt?:HuntScene,controls?:Stick){
     const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
     if(!b||!this.world.fit(dt))return;
     const {renderer}=this.world,c=this.camera,size=renderer.getSize(this.size);
@@ -265,9 +285,11 @@ export class ExoView{
     }
     const h=this.clearance*(1-T.MathUtils.smoothstep(this.touchdown,0,1));
     const flying=!foot&&h>.01;
+    const climb=this.previousHeight!==undefined&&dt>0?(h-this.previousHeight)/dt:0;
+    this.previousHeight=h;
     const terrainFade=1-T.MathUtils.smoothstep(h,5100,11700);
     const revision=(log.exoDigs?.reduce((n,d)=>n+d.depth,0)??0)+'|'+
-      (log.exoGalleries?.map(g=>g.sections+(g.blocked?'x':'')).join(',')??'');
+      (log.exoGalleries?.map(g=>g.sections+(g.link===undefined?'':'~'+g.link+'~'+(g.wings?.join('.')??'')+'~'+(g.slide??0))+(g.blocked?'x':'')+(g.volume?':'+g.volume.strokes.length+(g.volume.fall===undefined?'':'!'):'')).join(',')??'');
     if(!this.terrain||this.revision!==revision){
       this.terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);this.revision=revision;
     }
@@ -339,6 +361,13 @@ export class ExoView{
     }
     if(chart&&foot&&third&&this.terrain.passages.some(g=>g.distance(e)<reach+5)){
       this.world.firstPerson=!galleryCamera(c.position,e,this.terrain,look);
+    }else if(chart&&foot&&third&&country&&this.indoors(e,b.radius,h)>0){
+      // Under a roof there is no way over: the view steps back as far as the walls and the ceiling let it.
+      const overhead=(x:number,z:number)=>{const {east,up,north}=chart.axes,q=country.local(up.x*b.radius+east.x*x-north.x*z,up.y*b.radius+east.y*x-north.y*z,up.z*b.radius+east.z*x-north.z*z);return country.ceiling(q.x,q.z);};
+      const head=new T.Vector3(0,2.05,0),full=c.position.clone();
+      full.y=Math.min(full.y,overhead(pos.x,pos.z)-.6);
+      c.position.lerpVectors(head,full,stepBack(head,full,(x,y,z)=>{const u=pos.x+x,v=pos.z+z,up=y+cameraTarget.y;return up-solid(u,v)<.15||up-surface(u,v)>overhead(u,v)-.3;}));
+      this.world.firstPerson=c.position.distanceTo(head)<.75;
     }else if(chart&&third){
       // A wall behind the hunter brings the camera closer instead of lifting it over the edge.
       const full=c.position.clone(),near=new T.Vector3(full.x*.4,Math.max(1.9,full.y*.75),full.z*.4);
@@ -357,12 +386,14 @@ export class ExoView{
     try{
       this.sky.render(renderer,c,{...f,...surfaceOrbit(e,b,f.time)});
       const session=foot?hunt?.session:undefined,vision=session?.vision??'bare',lens=lensOf(vision),masked=!!lens,{air}=this;
-      const tier=this.world.tier,weather=exoWeather(b,e,f.time);
+      const tier=this.world.tier,outside=exoWeather(b,e,f.time),indoors=this.indoors(e,b.radius,h),weather=indoors?{...outside,fall:outside.fall*(1-indoors),fury:outside.fury*(1-indoors),grit:outside.grit*(1-indoors),fog:outside.fog*(1-.6*indoors),flash:outside.flash*(1-indoors)}:outside;
       const own=identityOf(b),at3=mul(surfaceFrame(e).up,b.radius),land=palette(b,this.terrain.province(at3.x,at3.y,at3.z));
       const axes=chart?.axes??surfaceFrame(e),bearing=exoWind({system:f.systemId,body:b.id},missionJD(s));
       air.update({discs:this.sky.discs,suns:this.sky.others,world:{axes,centre:chart?.centre??mul(axes.up,b.radius),radius:b.radius},sun:this.sky.sunlight,tint:land[2],
         weather,bearing,time:f.time,dt,coverage:1-seenFromAbove(h),lens,
         warmth:session?.thermal?groundWarmth(groundContrast(b.biome)):0,tier});
+      // Under a roof the sky no longer lights anything: what is left comes from the lamps.
+      if(indoors&&!masked){air.key.intensity*=1-.94*indoors;air.fill.intensity*=1-.8*indoors;}
       air.uniforms.exoHaze.value=(lens?.haze??1)*(.62+1.1*weather.fog+2.6*weather.grit+(e.underground?0:19*weather.fury))/(3100+h*4.8);
       air.uniforms.exoMist.value=masked?0:.62*weather.fog*(1-T.MathUtils.smoothstep(h,60,500));
       air.floor.value=pos.y;
@@ -395,14 +426,33 @@ export class ExoView{
         this.craft.position.copy(e.ship&&chart?chart.position(e.ship):cameraTarget);
         if(seated)this.craft.quaternion.copy(c.quaternion);
         else this.craft.rotation.set(0,-(chart?.yaw(vehicle,vehicle.heading)??yaw),0);
-        const config=landingConfiguration(h),power=flying?.56:0;
-        setShipFlying(this.craft,flying,foot,true,config,f.time*5);
-        this.seat.update(seated,seated,c.aspect,power,0,0);
+        const config=landingConfiguration(h),hover=e.phase==='ascent'?.82:e.phase==='approach'?.24:.42;
+        const jets=deckJets(controls,this.craft.quaternion,yaw,flying?hover:0);
+        const power=flying?Math.hypot(jets.cruise,jets.side,jets.thrust):0;
+        setShipFlying(this.craft,flying,foot,true,config,this.rotor.sample(f.time,flying?jets.cruise:0,flying?jets.thrust:0),flying?jets:undefined);
+        this.seat.update(seated,seated,c.aspect,flying?jets.cruise:0,0,0);
         this.instruments.update({time:f.time,heading:e.heading,pitch,agl:h,altitude:h,third:third,onFoot:foot},
           c.aspect,power,config.gear,0);
+        if(flying&&third){
+          const bearing=yaw+Math.atan2(controls?.right??0,controls?.forward??0);
+          const velocity={x:e.motion*Math.sin(bearing),y:climb,z:-e.motion*Math.cos(bearing)};
+          this.drive.update({time:f.time,dust:pos,ship:{model:this.craft,velocity,...jets},
+            environment:{vacuum:h>18000,density:1-seenFromAbove(h),gravity:gravityOf(b),ground:tint[1]}});
+        }
       }
-      if(flying&&third)this.drive.update({time:f.time,ship:{model:this.craft,thrust:.56},dust:pos});
-      else this.drive.hide();
+      if(!this.craft.visible||!flying||!third)this.drive.hide();
+      // Water thrown up by the hull and by the stride, wherever a river runs.
+      this.spray.step(dt,size.y*renderer.getPixelRatio(),air.fill.color,air.fill.intensity,air.key);
+      if(masked)this.spray.root.visible=false;
+      else if(!e.underground&&!at&&h<22&&Math.abs(this.terrain.stream(at3.x,at3.y,at3.z))<.95){
+        this.tone.copy(soil.streamLit.value).lerp(this.froth,.6);
+        if(!foot)this.spray.wash(pos.x,pos.y,pos.z,h,22,true,this.tone,dt);
+        else if(h<.4&&e.motion>.05){
+          const quick=Math.min(1,e.motion/5);
+          this.spray.puff('drop',feet.x,feet.y,feet.z,this.spray.share(50*quick,dt),{ring:.35,speed:1.5*quick,rise:2.4*quick,tint:this.tone});
+          this.spray.puff('mist',feet.x,feet.y,feet.z,this.spray.share(4*quick,dt),{ring:.4,speed:.6,rise:.4,tint:this.tone});
+        }
+      }
       this.galleries.update(e,chart,pos);
       this.hunter.visible=foot&&!this.world.firstPerson;
       if(this.hunter.visible){
@@ -438,7 +488,7 @@ export class ExoView{
       this.shadow.position.copy(pos);this.shadow.position.y+=.074;
       this.shadow.scale.set(foot?.57:5.7,1,foot?.43:7);
       this.shadow.rotation.y=-yaw;
-      this.shadow.material.opacity=.38*(1-h/48);
+      this.shadow.material.opacity=.6*(1-h/48);
       this.aim.visible=foot&&!at&&!jump&&!work&&!session?.rites?.carried&&!session?.sight&&!(session&&Object.keys(session.hunt.actors).length);
       if(this.aim.visible&&chart)this.target(e,b,chart);
       this.ruins.root.visible=!!chart&&!e.underground;
@@ -447,7 +497,7 @@ export class ExoView{
       else this.cities.root.visible=false;
       const halts=[...hunt?.camp?.fires.map(n=>n.fire)??[],...hunt?.camp?.camp?[hunt.camp.camp]:[]]
         .filter(p=>rangeTo(e,p,b.radius).distance<260).map(({lat,lon})=>({lat,lon,clear:4.6}));
-      this.life.clearings=[...town?[{lat:town.city.lat,lon:town.city.lon,clear:town.city.radius+3}]:[],...hunt?.ruins?.sites.map(r=>r.site)??[],...hunt?.reserve?lying(hunt.reserve):[],...halts,...ExoMissionView.clearings(hunt?.mission)];
+      this.life.clearings=[...town?[{lat:town.city.lat,lon:town.city.lon,clear:town.city.radius+3}]:[],...hunt?.ruins?.sites.map(r=>r.site)??[],...hunt?.reserve?lying(hunt.reserve):[],...halts,...ExoMissionView.clearings(hunt?.mission),...warClearings(hunt?.clash?.battle)];
       if(chart)this.ruins.update(hunt?.ruins,chart,b,f.time,vision,this.world.still.matches);
       if(chart&&!e.underground&&h<1200)this.camps.update(hunt?.camp,chart,{time:f.time,feet:pos,radius:b.radius,veiled:!!session?.hunt.cloaked,sun:air.key.color});
       else this.camps.hide();
@@ -463,8 +513,10 @@ export class ExoView{
       if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time,log.biosphere,session&&{session,world:{system:f.systemId,body:b.id},dt,fall:weather.fall,wet:weather.wet},{system:f.systemId,body:b.id},hunt?.wild);
       else this.life.root.visible=false;
       if(chart)this.banned.update(foot&&!e.underground?hunt?.banned:null,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),feet,camera:c,first:this.world.firstPerson,vision:session?.vision??'bare',places:this.life.places});
+      if(chart)this.party.update(foot&&!e.underground?hunt?.party:undefined,{dt,eye:c.position,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),vision:session?.vision??'bare',places:this.life.places});
       if(chart)this.city.update(e.underground||h>4000?null:hunt?.home,chart,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),camera:c},this.world.still.matches);
       if(chart){this.arena.update(e.underground||h>1500?null:hunt?.arena,chart,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),feet,camera:c,first:this.world.firstPerson,vision:session?.vision??'bare',places:this.life.places},this.world.still.matches);this.life.reserve.cheer=this.world.still.matches?0:this.arena.noise;}
+      if(chart)this.clash.update(e.underground||h>1500?null:hunt?.clash,chart,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),feet,camera:c,first:this.world.firstPerson,vision:session?.vision??'bare',places:this.life.places},p=>chart.terrain.sample(p));
       if(chart)this.prey.update(e.underground?null:hunt?.reserve,{dt,time:f.time,at:p=>{const v=chart.position(p);return v.setY(surface(v.x,v.z));},yaw:(p,h)=>chart.yaw(p,h),feet:pos,camera:c,vision:session?.vision??'bare',places:this.life.places});
       const sworn=hunt?.banned?.foe.oath==='sworn'&&hunt.banned.foe.mode!=='dead';this.oath+=(Number(sworn)-this.oath)*(1-Math.exp(-dt*3));
       if(this.hunter.visible&&(this.oath>.004||sworn)&&masks(this.hunter))unmask(this.hunter,this.oath<.01?0:this.oath);
@@ -500,7 +552,7 @@ export class ExoView{
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
       air.adopt(this.scene,shadowed);
       if(!this.warmed){this.warmed=true;renderer.compile(this.scene,c);}
-      this.slim.update(c,size.y*renderer.getPixelRatio(),[this.hunter,this.craft,this.banned.root,this.arena.root,this.city.root,this.prey.root,this.life.mounts.root,this.life.hounds.root,this.camps.root,this.missions.root,this.tech.root,this.gadgets.root,this.combat.root]);
+      this.slim.update(c,size.y*renderer.getPixelRatio(),[this.hunter,this.craft,this.banned.root,this.party.root,this.arena.root,this.clash.root,this.city.root,this.prey.root,this.life.mounts.root,this.life.hounds.root,this.camps.root,this.missions.root,this.tech.root,this.gadgets.root,this.combat.root]);
       renderer.clearDepth();
       renderer.render(this.scene,c);
       if(!at)air.veil(renderer,c);
@@ -516,7 +568,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.arena.dispose();this.city.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.spray.dispose();this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.party.dispose();this.arena.dispose();this.clash.dispose();this.city.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

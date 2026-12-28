@@ -1,9 +1,10 @@
-import {ARENA_KEY, arenaRival, arenaStart, arenaTitle, arenaTuning, clockLeft, flat, hitTarget, newArena, openBout, readArena, rivalFoe, settle, standing, stepArena, strikeTarget, trapAt,
+import {captiveBy, ARENA_KEY, arenaRival, arenaStart, arenaTitle, arenaTuning, clockLeft, flat, hitTarget, newArena, openBout, readArena, rivalFoe, settle, standing, stepArena, strikeTarget, trapAt,
   type ArenaBout, type ArenaCue, type ArenaOrder, type ArenaRegister, type LostBy} from './exoArena';
 import {bannedInLine, type BannedFoe} from './exoBanned';
 import {blowIn, type ExoHuntEvent} from './exoHunt';
 import {exoHuntBody} from './exoBestiary';
 import {exoWorldOf} from './exoHuntSession';
+import {pyramid, pyramidRoom, stepPyramid, type PyramidShift} from './exoPyramid';
 import {ARENA, countryOf, type ReserveCountry} from './exoReserve';
 import {makeTerrain, rangeTo, type ExoPoint} from './exoTerrain';
 import type {WildTurn} from './exoWildSession';
@@ -28,12 +29,14 @@ export class ExoArenaSession {
   private cues: ArenaCue[] = [];
   /** The healers of the ring have work: whole before an evening, never inside a relay. */
   care = false;
+  /** The walls of the pyramid move since its seal was pressed. */
+  shift: PyramidShift | null = null;
   constructor(private readonly store: Store | null = browserStore()) {
     let raw: string | null = null; try { raw = store?.getItem(ARENA_KEY) ?? null; } catch { this.failed = true; }
     const read = readArena(raw); this.locked = !read; this.register = read ?? newArena();
   }
   get warning() { return this.locked ? 'Registre de la Fosse illisible par cette version ; il est conservé.' : this.failed ? 'Registre de la Fosse non enregistré.' : ''; }
-  reset() { this.bout = null; this.result = null; this.harm = []; this.cues = []; this.care = false; }
+  reset() { this.shift = null; countryOf(ARENA.body)?.tomb?.gates.fill(0); this.bout = null; this.result = null; this.harm = []; this.cues = []; this.care = false; }
   takeHarm() { const {harm} = this; this.harm = []; return harm; }
   drain() { const {cues} = this; this.cues = []; return cues; }
   takeCare() { const {care} = this; this.care = false; return care; }
@@ -66,8 +69,24 @@ export class ExoArenaSession {
     const seen = standing(this.bout!).flatMap(f => bannedInLine(f, {at: g.e, heading: g.e.heading, radius: g.k.radius, clear: () => true}, reach)?.distance ?? []);
     return seen.length ? Math.min(...seen) : undefined;
   }
+  /** Metres of the plan of the pyramid, and what is there. */
+  private tomb(at: {x: number; z: number}, k: ReserveCountry) {
+    const p = k.tomb; if (!p) return null;
+    const u = at.x - p.at[0], v = at.z - p.at[1], room = pyramidRoom(u, v), {at: [a, b], w, d, touchM} = pyramid.sarcophagus;
+    return room && {p, u, v, room, seal: room.id === 'sarcophage' && Math.hypot(Math.max(0, Math.abs(u - a) - w / 2), Math.max(0, Math.abs(v - b) - d / 2)) < touchM};
+  }
+  /** A hand on the seal of the sarcophagus: the walls begin to change places, or rest again. */
+  touch(log: SpaceLog) {
+    const g = this.bout ? null : this.ground(log), t = g?.e.onFoot ? this.tomb(g.at, g.k) : null; if (!t?.seal) return false;
+    this.shift = this.shift ? null : {clock: 0, state: 0}; this.cues.push({type: 'stone', at: g!.k.point(g!.at.x, g!.at.z)}); return true;
+  }
+  /** The walls go on moving whatever the hunter does there. */
+  private walls(log: SpaceLog, seconds: number) {
+    const g = this.ground(log); if (!g?.k.tomb) return;
+    if (stepPyramid(g.k.tomb, this.shift, seconds, [g.at]) && this.tomb(g.at, g.k)) this.cues.push({type: 'stone', at: g.k.point(g.at.x, g.at.z - 4)});
+  }
   step(log: SpaceLog, seconds: number, now: {events: readonly ExoHuntEvent[]; dodging: boolean; veiled: boolean; health: number; full: number; high: number}): WildTurn | null {
-    const b = this.bout; if (!b) return null;
+    this.walls(log, seconds); const b = this.bout; if (!b) return null;
     const g = this.ground(log); if (!g?.e.onFoot || g.e.underground) { this.bout = null; return {text: 'Fosse quittée · Le combat est perdu', good: false}; }
     const {e, k} = g, blow = blowIn(now.events), was = b.phase, stage = b.stage, lesson = b.line.kind === 'lesson';
     const unfair = blow?.weapon === 'plasma' || now.veiled && b.tick % arenaTuning.hz === 0 || now.events.some(v => v.type === 'cloak' && v.on || v.type === 'tech' && v.state === 'used' && !FAIR.has(v.kind) || v.type === 'gadget' && v.state === 'thrown');
@@ -102,8 +121,9 @@ export class ExoArenaSession {
   }
   readout(log: SpaceLog) {
     const g = this.ground(log); if (!g?.e.onFoot) return null;
-    const b = this.bout, [a, c] = ARENA.council, far = Math.hypot(g.at.x - a, g.at.z - c), way = Math.atan2(a - g.at.x, g.at.z - c) - g.e.heading, trap = b && trapAt(b);
-    return {title: arenaTitle(this.register), hears: this.hears(log), stone: {distance: far, turn: Math.atan2(Math.sin(way), Math.cos(way))},
+    const b = this.bout, [a, c] = ARENA.council, far = Math.hypot(g.at.x - a, g.at.z - c), way = Math.atan2(a - g.at.x, g.at.z - c) - g.e.heading, trap = b && trapAt(b), tomb = b ? null : this.tomb(g.at, g.k);
+    return {title: arenaTitle(this.register), hears: this.hears(log), captive: b ? null : captiveBy(g.at.x, g.at.z),
+      pyramid: tomb && {id: tomb.room.id, name: tomb.room.name, text: tomb.room.text, seal: tomb.seal, moving: !!this.shift, next: this.shift ? Math.ceil(pyramid.shift.everyS - this.shift.clock % pyramid.shift.everyS) : 0}, stone: {distance: far, turn: Math.atan2(Math.sin(way), Math.cos(way))},
       bout: b && {name: b.line.name, kind: b.line.kind, phase: b.phase, tier: b.line.tier, stage: b.stage, of: b.line.kind === 'melee' ? 1 : Math.max(1, b.line.rivals.length), left: Math.ceil(clockLeft(b)), faults: b.faults, done: b.done, goal: arenaTuning.training.goal, outside: b.outside > 0,
         trap: trap ? {state: trap.state, on: Math.hypot(g.at.x - trap.x, g.at.z - trap.z) < trap.r} : null,
         foes: b.foes.filter(f => f.leaving === undefined || b.line.kind === 'melee').map(f => { const q = flat(g.k, f.at), turn = Math.atan2(q.x - g.at.x, g.at.z - q.z) - g.e.heading; return {id: f.id!, name: f.who.name, hp: f.hp / f.full, mode: f.leaving === undefined ? f.mode : 'down' as const, distance: Math.hypot(q.x - g.at.x, q.z - g.at.z), turn: Math.atan2(Math.sin(turn), Math.cos(turn))}; })}};

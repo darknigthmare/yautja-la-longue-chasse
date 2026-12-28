@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 /** What the surface shader does with a point of the body. */
-export const COAT = {skin: 0, horn: 1, crest: 2, foliage: 3, blade: 4, bark: 5, shell: 6, cloth: 7, flesh: 8, stone: 9, metal: 10, glass: 11} as const;
+export const COAT = {skin: 0, horn: 1, crest: 2, foliage: 3, blade: 4, bark: 5, shell: 6, cloth: 7, flesh: 8, stone: 9, metal: 10, /** Metal that is looked after: stained, never rusted. */ alloy: 10.25, glass: 11} as const;
 /** How a point moves. Read by `LIVE_GLSL`, once per vertex, on the graphics card. */
 export const RIG = {still: 0, leg: 1, tail: 2, head: 3, jaw: 4, wing: 5, sway: 6, lobe: 7, arm: 8, wave: 9} as const;
 /** kind, phase, weight along the part (0 at its root), strength. `at` is its joint. */
@@ -39,7 +39,8 @@ export class Morph {
   private readonly index: number[] = [];
   /** Vertices whose normal leaves a centre, so that a crown is lit as one volume. */
   private readonly soft: [number, T.Vector3, number][] = [];
-  constructor(readonly detail = 1) {}
+  readonly detail: number;
+  constructor(detail = 1) { this.detail = detail; }
   /** Far away, claws, teeth and scales are smaller than a pixel. */
   private get far() { return this.detail < .3; }
   private n(count: number, least: number) { return Math.max(least, Math.round(count * this.detail)); }
@@ -145,18 +146,56 @@ export class Morph {
     }
     return this;
   }
-  /** Hewn or welded block: six flat faces, so that its edges stay sharp. `turn` is in radians: x, y, z. */
-  box(centre: V, half: V, o: {paint: Paint; coat?: number; turn?: V; glow?: number; ao?: number; taper?: number}) {
+  /** A thin skin stretched over a grid, `at(u, v)` in 0..1: a membrane, a wing. Both of its faces are drawn. */
+  sheet(at: (u: number, v: number) => V, across: number, down: number, o: {paint: (u: number, v: number) => T.Color; coat?: number; rig?: Rig; ao?: number; glow?: number}) {
+    const nu = this.n(across, 4), nv = this.n(down, 2);
+    for (const face of [0, 1]) {
+      const first = this.p.length / 3;
+      for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+        const u = i / nu, v = j / nv;
+        this.put(vec(at(u, v)), o.paint(u, v), o.ao ?? .85, o.coat ?? COAT.crest, o.glow ?? 0, o.rig, u);
+        if (i && j) { const d = first + i * (nv + 1) + j, c = d - 1, b = d - nv - 1, a = b - 1; this.index.push(...(face ? [a, b, c, b, d, c] : [a, c, b, b, c, d])); }
+      }
+    }
+    return this;
+  }
+  /** A broken stone: a ball cut by planes, so that it has true faces and worn edges. The same `seed` gives the same stone. */
+  rock(centre: V, size: V, o: {paint: Paint; coat?: number; seed?: number; glow?: number; fine?: number}) {
+    const cuts = Array.from({length: 13}, (_, i) => { const q = (n: number) => { const x = Math.sin(((o.seed ?? 0) + 1) * 12.9898 + i * 78.233 + n * 37.719) * 43758.5453; return x - Math.floor(x); }, y = 1 - 2 * (i + .5) / 13 + .22 * (q(1) - .5), a = i * 2.39996 + 1.3 * q(2), k = Math.sqrt(Math.max(0, 1 - y * y)); return {x: k * Math.sin(a), y, z: k * Math.cos(a), at: .72 + .26 * q(3)}; });
+    return this.ball(centre, size, {sides: Math.round(18 * (o.fine ?? 1)), steps: Math.round(12 * (o.fine ?? 1)), paint: o.paint, coat: o.coat ?? 9, glow: o.glow, shape: v => { let k = 1.12; for (const c of cuts) { const d = v.x * c.x + v.y * c.y + v.z * c.z; if (d > .01) k = Math.min(k, c.at / d); } return k; }});
+  }
+  /** Where the next piece will start: hand it back to `lay` to move everything sculpted since. */
+  get mark() { return this.p.length; }
+  lay(from: number, matrix: T.Matrix4) { const v = new T.Vector3(); for (let i = from; i < this.p.length; i += 3) { v.set(this.p[i], this.p[i + 1], this.p[i + 2]).applyMatrix4(matrix); this.p[i] = v.x; this.p[i + 1] = v.y; this.p[i + 2] = v.z; } return this; }
+
+  /** The same, for a piece made around the origin: turned about y by `yaw`, tipped by `pitch`, then set down at x, y, z. */
+  pose(from: number, x: number, y: number, z: number, pitch: number, yaw: number) { return this.lay(from, new T.Matrix4().makeRotationFromEuler(new T.Euler(pitch, yaw, 0, 'XYZ')).setPosition(x, y, z)); }
+
+  /** Hewn or welded block; `turn` is in radians: x, y, z. Near, its edges are worn round: they catch the light, and the same 24 points still carry it. */
+  box(centre: V, half: V, o: {paint: Paint; coat?: number; turn?: V; glow?: number; ao?: number; taper?: number; worn?: number}) {
     if (this.far && Math.max(...half) < .12) return this;
+    const thin = Math.min(...half), worn = this.far ? 0 : Math.min(thin * .34, o.worn ?? .05 + .012 * Math.max(...half)), start = this.p.length / 3;
+    // Point of a face: axis 0..2, its side, then the two signs along the axes that follow.
+    const id = (axis: number, d: number[]) => start + (axis * 2 + (d[axis] > 0 ? 0 : 1)) * 4 + [0, 1, 3, 2][(d[(axis + 1) % 3] > 0 ? 1 : 0) + (d[(axis + 2) % 3] > 0 ? 2 : 0)];
     const q = new T.Quaternion().setFromEuler(new T.Euler(...(o.turn ?? [0, 0, 0]), 'YXZ')), v = new T.Vector3();
     for (const [axis, sign] of [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]]) {
       const u = (axis + 1) % 3, w = (axis + 2) % 3, first = this.p.length / 3;
       for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-        const d = [0, 0, 0]; d[axis] = sign; d[u] = a; d[w] = b; const k = d[1] > 0 ? o.taper ?? 1 : 1;
-        v.set(d[0] * half[0] * k, d[1] * half[1], d[2] * half[2] * k).applyQuaternion(q); v.x += centre[0]; v.y += centre[1]; v.z += centre[2];
+        const d = [0, 0, 0]; d[axis] = sign; d[u] = a; d[w] = b; const k = d[1] > 0 ? o.taper ?? 1 : 1, side = (i: number) => d[i] * (half[i] - (i === axis ? 0 : worn));
+        v.set(side(0) * k, side(1), side(2) * k).applyQuaternion(q); v.x += centre[0]; v.y += centre[1]; v.z += centre[2];
         this.put(v, typeof o.paint === 'function' ? o.paint((d[1] + 1) / 2, axis) : o.paint, (o.ao ?? .62) + (1 - (o.ao ?? .62)) * (d[1] + 1) / 2, o.coat ?? COAT.metal, o.glow ?? 0, undefined, 0);
       }
       this.index.push(...(sign > 0 ? [first, first + 1, first + 2, first, first + 2, first + 3] : [first, first + 2, first + 1, first, first + 3, first + 2]));
+    }
+    if (worn) for (const x of [-1, 1]) for (const y of [-1, 1]) {
+      const even = x * y > 0;
+      for (let axis = 0; axis < 3; axis++) {
+        // The edge along `axis`, between the faces of the two others.
+        const u = (axis + 1) % 3, w = (axis + 2) % 3, a = [0, 0, 0], b = [0, 0, 0]; a[u] = b[u] = x; a[w] = b[w] = y; a[axis] = -1; b[axis] = 1;
+        const [i, j, k, l] = [id(u, a), id(u, b), id(w, b), id(w, a)];
+        this.index.push(...(even ? [i, k, j, i, l, k] : [i, j, k, i, k, l]));
+      }
+      for (const z of [-1, 1]) { const d = [x, y, z], [i, j, k] = [id(0, d), id(1, d), id(2, d)]; this.index.push(...(even === z > 0 ? [i, j, k] : [i, k, j])); }
     }
     return this;
   }
@@ -173,6 +212,14 @@ export class Morph {
       }
     });
     return this;
+  }
+  /** A plate cut to a drawn outline, its edges bevelled. The outline is in x and y; the plate stands on z = 0, half in front, half behind. */
+  plate(outline: readonly (readonly [number, number])[], thick: number, o: {paint: Paint; coat?: number; bevel?: number; at?: V; turn?: V; glow?: number; ao?: number}) {
+    if (this.far && thick < .05) return this;
+    const bevel = this.far ? 0 : Math.min(thick * .3, o.bevel ?? .03), g = new T.ExtrudeGeometry(new T.Shape(outline.map(([x, y]) => new T.Vector2(x, y))), {depth: thick - 2 * bevel, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 1}).translate(0, 0, bevel - thick / 2);
+    const p = g.getAttribute('position'), v = new T.Vector3(), low = Math.min(...outline.map(q => q[1])), high = Math.max(...outline.map(q => q[1])), m = new T.Matrix4().makeRotationFromEuler(new T.Euler(...(o.turn ?? [0, 0, 0]), 'YXZ')).setPosition(...(o.at ?? [0, 0, 0]));
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const t = (v.y - low) / (high - low || 1); this.index.push(this.put(v.applyMatrix4(m), typeof o.paint === 'function' ? o.paint(t, 0) : o.paint, (o.ao ?? .7) + (1 - (o.ao ?? .7)) * t, o.coat ?? COAT.metal, o.glow ?? 0, undefined, 0)); }
+    g.dispose(); return this;
   }
   get triangles() { return this.index.length / 3; }
 

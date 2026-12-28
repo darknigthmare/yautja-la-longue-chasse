@@ -65,7 +65,7 @@ export function advance(r: MissionRegister, patch: Partial<Pick<Mission, 'takes'
 }
 
 /** Firm, level ground, away from stones, cities, water and drill holes. */
-function sound(w: ExoWorld, p: ExoPoint, t: ExoTerrain, slope: number) {
+export function sound(w: ExoWorld, p: ExoPoint, t: ExoTerrain, slope: number) {
   const heights: number[] = [];
   for (let i = 0; i <= 12; i++) {
     const q = i ? travel(p, i * Math.PI / 6, i % 2 ? 13 : 6, t.radius) : p, v = mul(surfaceFrame(q).up, t.radius);

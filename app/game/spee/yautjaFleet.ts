@@ -415,13 +415,67 @@ function capsule(b: Panels) {
   return [] as XYZ[];
 }
 
+// The quay tug. No film shows one: a stubby carapace, four claws that close on a
+// hull around a padded collar, two engines far too large for it, a winch behind.
+function tug(b: Panels) {
+  const metal = 0x6a5140, light = 0x9a7a58, dark = 0x1f2326, steel = 0x4f5558;
+  const skin = body([[-7.6, 2.1, .1, 2, -1.7], [-6.4, 3, .1, 2.9, -2.3], [-2.5, 4.1, 0, 3.8, -2.9], [2, 4, 0, 3.6, -2.8], [6, 2.9, .2, 2.6, -2], [8.4, 1.5, .4, 1.4, -1]], .82);
+  const pod = round(body([[-4.6, 1.3, 0, 1.3, -1.3], [-3.9, 1.9, 0, 1.9, -1.9], [-1, 2.3, 0, 2.2, -2.2], [2.4, 2, 0, 1.9, -1.9], [4.4, 1.5, 0, 1.4, -1.4]]));
+  for (const k of kits(b)) {
+    const {s, sheet, tile} = k;
+    sheet(dark, 32, 24, skin);
+    plates(k, skin, [metal, 0x5a4537, 0x7a6049], [.03, .2, .37, .54, .72, .96], [.09, .2, .32, .44], .16, .07);
+    for (let i = 0; i < 7; i++) tile(i % 2 ? steel : metal, 3, 6, .2, part(skin, .06 + .125 * i, .165 + .125 * i, .56, .97, -.04));
+    tile(light, 26, 3, .42, part(skin, .02, .97, .465, .54));
+    for (let i = 0; i < 9; i++) tile(i % 2 ? metal : steel, 2, 3, .5 - .03 * abs(i - 4), part(skin, .1 + .092 * i, .175 + .092 * i, 0, .07));
+    // Pilot's slit, wide and low, under a brow.
+    slit(k, skin, AMBER, .105, .155, .09, .31, .42);
+    tile(light, 3, 8, .55, part(skin, .165, .2, .08, .32));
+    // Claws: root on the collar, elbow out, tip back towards the axis.
+    for (const y of [1, -1]) {
+      b.add(new T.SphereGeometry(.62, 16, 10), steel, s * 2.6, y * 1.75, -7.4);
+      blade(b, s, light, [2.5, y * 1.7, -7.2], [5.6, y * 3.9, -11.2], [2.7, y * 1.9, -15], .95, .5, .5);
+      blade(b, s, dark, [2.2, y * 1.4, -7.2], [4.8, y * 3.3, -10.8], [2.4, y * 1.6, -13.6], .5, .5, .5);
+      b.beam(steel, [s * 2.2, y * .9, -7.2], [s * 4.05, y * 2.85, -10.8], .34);
+    }
+    const shell = carried(pod, [7.6, .3, 3.2]);
+    sheet(dark, 16, 22, shell);
+    for (let i = 0; i < 6; i++) {
+      tile(i % 2 ? steel : metal, 5, 4, .18, part(shell, .04, .47, i / 6 + .012, i / 6 + .155));
+      tile(i % 2 ? metal : light, 5, 4, .15, part(shell, .52, .95, i / 6 + .012, i / 6 + .155));
+    }
+    for (let i = 0; i < 4; i++) b.add(new T.TorusGeometry(1.42 - .2 * i, .13, 8, 28), i % 2 ? light : steel, s * 7.6, .3, -1.5 + .3 * i);
+    b.add(new T.CircleGeometry(1.3, 24).rotateY(PI), 0x0b0c0d, s * 7.6, .3, -.9);
+    for (const [y, z] of [[1.2, .6], [-.9, .6], [.2, 4.6]]) b.beam(y > 1 ? light : metal, [s * 3.2, y * .8, z], [s * 6, y + .3, z + .7], .8);
+    exhaust(b, [s * 7.6, .3, 8.2], 1.6, 2.4, metal, 0xff7a40);
+    for (const a of [-1, 0, 1]) blade(b, s, light, [9.3, .3 + a * 1.1, 4], [10.8, .3 + a * 1.9, 5.6], [10.6, .3 + a * 2.3, 9], .7, .14, 1 - abs(a));
+    b.box(RED, s * 9.95, .3, 2.2, .12, .22, 1.3, true);
+    b.box(AMBER, s * 1.7, -2.3, -5, .7, .3, .3, true);
+  }
+  // Padded collar that rests against the hull it pushes.
+  b.add(new T.TorusGeometry(2.1, .55, 12, 40), dark, 0, .1, -8.1);
+  for (let i = 0; i < 16; i++) { const a = (i + .5) * PI / 8; b.add(new T.BoxGeometry(.5, .72, .8).rotateZ(a - PI / 2), i % 2 ? steel : light, 2.1 * cos(a), .1 + 2.1 * sin(a), -8.2); }
+  b.add(new T.CylinderGeometry(1.7, 1.7, .5, 28).rotateX(PI / 2), metal, 0, .1, -7.6);
+  b.add(new T.TorusGeometry(.85, .14, 8, 24), AMBER, 0, .1, -7.95, true);
+  // Winch: drum, cable, hook.
+  b.add(new T.CylinderGeometry(.85, .85, 2.6, 24).rotateZ(PI / 2), dark, 0, 2.7, 5.6);
+  for (let i = 0; i < 9; i++) b.add(new T.TorusGeometry(.9, .13, 6, 22).rotateY(PI / 2), i % 2 ? steel : 0x4c5459, -1.04 + .26 * i, 2.7, 5.6);
+  for (const s of sides) b.add(new T.CylinderGeometry(1.25, 1.25, .2, 24).rotateZ(PI / 2), light, s * 1.4, 2.7, 5.6);
+  b.beam(steel, [0, 3.5, 5.9], [0, 1.9, 9.3], .16);
+  b.add(new T.TorusGeometry(.5, .16, 8, 18, 4.6).rotateY(PI / 2), light, 0, 1.4, 9.4);
+}
+
 const builders = {conque, carene, reserve, argent, harponneur, ecu, mere, capsule};
 export const fleetIds = Object.keys(builders) as FleetId[];
+
+const hullMatter = {roughness: .46, metalness: .46, onBeforeCompile: patina};
+/** The tug of the clan ports, 24 m from its claws to its engines. */
+export function tugShip() { const b = new Panels(); tug(b); return b.build('fleet-tug', hullMatter); }
 
 /** One draw for the metal, one for the lights. The guns are told in the frame of the ship. */
 export function fleetShip(id: FleetId) {
   const b = new Panels(), muzzles = builders[id](b);
-  const root = b.build('fleet-' + id, {roughness: .46, metalness: .46, onBeforeCompile: patina});
+  const root = b.build('fleet-' + id, hullMatter);
   root.userData.muzzles = muzzles;
   return {root, muzzles: muzzles.map(m => new T.Vector3(...m))};
 }

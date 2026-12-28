@@ -1,6 +1,9 @@
 import * as T from 'three';
 import {earthSampling} from './earthSampling.ts';
 import {cloudFunctions,cloudSize,weatherBudget,weatherVolume,weatherDensity,cloudTop,cloudCover} from './planetWeather.ts';
+import {WeatherTiming} from './weatherTiming.ts';
+import type {Weather} from './weather.ts';
+import type {PlanetFrame} from './planetFrame.ts';
 import type {Quality} from './fieldCamera.ts';
 
 const radius=6378137;
@@ -9,6 +12,7 @@ varying vec3 look;
 uniform sampler2D noiseMap;
 uniform vec3 sun,eye,haze;
 uniform int samples;
+uniform vec3 windShear;
 uniform bool thermal;
 uniform float height,cloudOffset,flatten,eyeNorm,groundHeight;
 const float PI=3.14159265359;
@@ -50,7 +54,8 @@ void main(){
   float centre=start+min(span*.46,17000./R);
   if(centre>=inner.x)centre+=gap;
   vec3 anchor=normalize((origin+ray*centre)*axis);
-  float cover=clouds(weatherUV(anchor));
+  // Resolve a near front progressively toward the shared orbital texture.
+  float cover=mix(clouds(weatherUV(anchor)),localFront.x,localFront.w);
   float farField=smoothstep(52000.,181000.,height);
   float day=smoothstep(-.13,.185,dot(anchor,sun));
   float dusk=exp(-abs(dot(anchor,sun)+.012)*13.);
@@ -59,6 +64,10 @@ void main(){
   vec3 ambient=mix(vec3(.026,.049,.107),vec3(.354,.443,.565),day);
   vec3 beam=mix(vec3(.95,.37,.11),vec3(.99,.97,.925),smoothstep(.012,.34,dot(anchor,sun)));
   beam*=smoothstep(-.075,.07,dot(anchor,sun));
+  float rain=localFront.y;
+  beam*=1.-.53*rain;
+  ambient*=1.-.38*rain;
+  ambient+=vec3(.39,.46,.56)*localFront.z;
   // Stable per-pixel stratification. The camera can stop without temporal
   // noise, history reprojection or disocclusion streaks.
   float jitter=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
@@ -92,8 +101,9 @@ void main(){
     vec3 p=startWind+x*windRay;
     float shape=formation(p);
     if(weatherTier>0&&metres<39000.){
-      float erosion=textureLod(cloudNoise,p/8940.,0.).r-.5;
-      if(weatherTier>1&&metres<14500.)erosion+=.53*(textureLod(cloudNoise,p/3020.,0.).r-.5);
+      vec3 eddies=p+windShear*(.24+.76*column);
+      float erosion=textureLod(cloudNoise,eddies/8940.,0.).r-.5;
+      if(weatherTier>1&&metres<14500.)erosion+=.53*(textureLod(cloudNoise,(eddies+.38*windShear)/3020.,0.).r-.5);
       shape+=erosion*.133*nearWeight;
     }
     // A long ray crosses more cells than it can resolve. Dampen sub-step
@@ -116,9 +126,12 @@ void main(){
         shade+=.48*massAt(farther,formation(p+lightDir*1680.),cover);
       }
     }
-    float direct=exp(-shade*1.72)*(1.-.27*d)+.17*high;
+    // Approximate a second diffuse scattering event in thick formations.
+    float transmission=exp(-shade*1.72);
+    float direct=transmission*(1.-.27*d)+.17*high;
+    float multiple=(1.-transmission)*(.084+.11*high)*(.6+.4*d);
     vec3 tint=ambient*(.88+.34*high)+beam*(.114+.47*direct+forwardScatter*(.19+.394*direct));
-    tint+=vec3(.27,.064,.023)*dusk*(.32+high);
+    tint+=beam*multiple+vec3(.27,.064,.023)*dusk*(.32+high);
     vec3 excess=max(vec3(0.),tint-.842);
     tint=min(tint,vec3(.842))+excess/(1.+excess*6.33);
     if(thermal)tint=vec3(.093,.27,.39)+vec3(.104,.156,.13)*(1.-high);
@@ -154,12 +167,20 @@ export class PlanetClouds {
     depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType),
     minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false,
   });
+  private timing=new WeatherTiming();
+  private lastView=new T.Matrix4();
+  private lastBasis=new T.Matrix3();
+  private lastLens=new T.Matrix4();
+  private lastDate=NaN;
+  private lastFloor=NaN;
+  private lastThermal=false;
   private quality:Quality='auto';
   private noise:Uint8Array;
   private centre=new T.Vector3();
   private reach=new T.Vector3();
   readonly shared;
-  readonly stats={width:0,height:0,steps:0,coverage:0,shade:0,immersion:0};
+  readonly stats={width:0,height:0,steps:0,coverage:0,shade:0,immersion:0,
+    timing:this.timing.stats,passes:0,reused:0,precipitation:0};
 
   constructor(screen:T.PlaneGeometry,vertexShader:string,uniforms:Record<string,T.IUniform>){
     this.noise=uniforms.noiseMap.value.image.data;
@@ -170,11 +191,12 @@ export class PlanetClouds {
     texture.needsUpdate=true;
     this.shared={
       weatherTier:{value:1},cloudNoise:{value:texture},cloudSpin:{value:new T.Vector2(1,0)},
+      localFront:{value:new T.Vector4()},indirect:{value:new T.Vector4(0,0,0,1)},
       localCover:{value:0},cloudSolar:{value:new T.Vector3()},cloudImage:{value:this.target.texture},
     };
     this.material=new T.ShaderMaterial({
       vertexShader,fragmentShader:march,depthTest:true,depthWrite:true,depthFunc:T.AlwaysDepth,
-      uniforms:{...uniforms,...this.shared,samples:{value:14},groundHeight:{value:0}},
+      uniforms:{...uniforms,...this.shared,samples:{value:14},windShear:{value:new T.Vector3()},groundHeight:{value:0}},
     });
     const plane=new T.Mesh(screen,this.material);
     plane.frustumCulled=false;
@@ -182,21 +204,38 @@ export class PlanetClouds {
     Object.assign(uniforms,this.shared,{cloudRange:{value:this.target.depthTexture}});
   }
 
-  setQuality(mode:Quality){this.quality=mode;}
+  setQuality(mode:Quality){
+    if(mode!==this.quality)this.lastDate=NaN;
+    this.timing.modeChanged(mode);
+    this.quality=mode;
+  }
 
-  update(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,lat:number,lon:number,floor:number){
+  update(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,frame:PlanetFrame,w:Weather|undefined){
+    const {lat,lon,jd,thermal,dt}=frame;
+    const floor=frame.altitude-frame.agl;
     const u=this.material.uniforms,height=u.height.value,offset=u.cloudOffset.value;
     const {width,height:h}=renderer.domElement;
-    const budget=weatherBudget(this.quality,width,h,height);
+    const gl=renderer.getContext() as WebGL2RenderingContext;
+    if(height<42000&&dt>0)this.timing.prepare(gl,dt);
+    const pressure=this.timing.stats.pressure;
+    const budget=weatherBudget(this.quality,width,h,height,pressure);
+    const sameBudget=this.stats.width===budget.width&&this.stats.height===budget.height&&this.stats.steps===budget.steps;
     u.groundHeight.value=floor;
     const sun=u.sun.value;
     const axis=u.flatten.value;
     this.shared.cloudSpin.value.set(Math.cos(offset*Math.PI*2),Math.sin(offset*Math.PI*2));
-    this.shared.weatherTier.value=budget.tier;
+    this.shared.weatherTier.value=pressure>=2?0:budget.tier;
     this.shared.cloudSolar.value.set(sun.x,sun.y,sun.z*axis);
     this.stats.width=budget.width;this.stats.height=budget.height;
     this.stats.steps=u.samples.value=budget.steps;
-    const cover=cloudCover(this.noise,lat,lon,offset);
+    const front=this.shared.localFront.value;
+    const near=1-T.MathUtils.smoothstep(height,6400,38500);
+    const rain=this.stats.precipitation=(w?.precipitation??0)*near;
+    front.set(w?.cloud??0,rain,thermal?0:(w?.lightning??0)*near,.64*near);
+    const phase=((jd-2451545)*86400/45)%(2*Math.PI);
+    u.windShear.value.set(w?.windX??0,0,w?.windZ??0)
+      .applyMatrix3(u.toEarth.value).multiplyScalar(45*near*Math.sin(phase));
+    const cover=T.MathUtils.lerp(cloudCover(this.noise,lat,lon,offset),front.x,front.w);
     this.stats.coverage=this.shared.localCover.value=cover;
     const p=this.centre.copy(u.eye.value).multiplyScalar(radius);
     p.z*=axis;
@@ -204,22 +243,41 @@ export class PlanetClouds {
     const level=Math.max(3450,height);
     const projected=this.reach.copy(p).addScaledVector(this.shared.cloudSolar.value,(level-height)/Math.max(.115,mu));
     this.stats.shade=height<cloudTop?
-      T.MathUtils.smoothstep(mu,.012,.19)*weatherDensity(this.field,projected,level,cover,offset):0;
-    this.stats.immersion=weatherDensity(this.field,p,height,cover,offset)*
+      T.MathUtils.smoothstep(mu,.012,.19)*weatherDensity(this.field,projected,level,cover,offset,rain):0;
+    this.stats.immersion=weatherDensity(this.field,p,height,cover,offset,rain)*
       T.MathUtils.smoothstep(height-floor,-110,610);
-    if(!u.globeOpacity.value)return;
+    if(!u.globeOpacity.value){this.lastDate=NaN;return;}
+    // A stationary view can share one integration for up to a metre of
+    // high-altitude wind travel. Never reuse through motion, fog or flashes.
+    const delta=Math.abs(jd-this.lastDate)*86400;
+    if(sameBudget&&this.lastThermal===thermal&&this.lastFloor===floor&&
+      (delta===0||delta<1/30&&this.stats.immersion===0&&front.z===0&&this.stats.precipitation<.005)&&
+      this.lastView.equals(camera.matrixWorld)&&this.lastLens.equals(camera.projectionMatrix)&&
+      this.lastBasis.equals(u.toEarth.value)&&!gl.isContextLost()){
+      this.stats.reused++;
+      return;
+    }
     const saved=renderer.getRenderTarget(),auto=renderer.autoClear;
     const face=renderer.getActiveCubeFace(),mip=renderer.getActiveMipmapLevel();
     try{
       this.target.setSize(budget.width,budget.height);
       renderer.setRenderTarget(this.target);
       renderer.autoClear=false;
+      if(height<42000&&dt>0)this.timing.begin();
       renderer.render(this.scene,camera);
+      this.stats.passes++;
+      this.lastView.copy(camera.matrixWorld);
+      this.lastLens.copy(camera.projectionMatrix);
+      this.lastBasis.copy(u.toEarth.value);
+      this.lastDate=jd;
+      this.lastThermal=thermal;
+      this.lastFloor=floor;
     }finally{
+      this.timing.end();
       renderer.setRenderTarget(saved,face,mip);
       renderer.autoClear=auto;
     }
   }
 
-  dispose(){this.material.dispose();this.volume.dispose();this.target.dispose();this.scene.clear();}
+  dispose(){this.timing.dispose();this.material.dispose();this.volume.dispose();this.target.dispose();this.scene.clear();}
 }

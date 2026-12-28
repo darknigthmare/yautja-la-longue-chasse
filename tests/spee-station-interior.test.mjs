@@ -13,6 +13,9 @@ const {outputFiles}=await build({
   }}],
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './stationInterior';
+    export {portBoard,settle,period} from './portMarket';
+    export {validCharts} from './galaxyRoutes';
+    export {freightDesk,redeemFreight} from './freight';
     export * from './starflight';
     export {STAR_SYSTEMS,starSystem} from './starCatalog';
     export {fieldKit} from './fieldKit';
@@ -20,7 +23,7 @@ const {outputFiles}=await build({
 });
 const {STAR_SYSTEMS,starSystem,starCommand,newStarflight,stepStarflight,enterStation,stationAction,stepStation,
   validStationInterior,nearService,stationBlocked,cartPhase,cartZ,cartLimit,fieldKit,cargoSide,stationLook,
-  terminals}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
+  terminals,validCharts,freightDesk,redeemFreight,portBoard,settle,period}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
 const idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
 const ports=STAR_SYSTEMS.filter(s=>s.bodies.some(b=>b.kind==='station'));
 const valid=log=>validStationInterior(structuredClone(log.interior),log.interstellar);
@@ -143,4 +146,129 @@ test('generated ports use their own identity, recover mid-walk and reject a save
   }
   assert.equal(nearService(a.interior),'scope');
   assert.equal(a.interior.guide,false);
+});
+test('blocks keep their size and turn every face outwards; the hall keeps its walkways clear and the port its dimensions',async()=>{
+  const out=await build({stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
+    export {block} from './Panels';export {portModel} from './stationPort';export {concourse,roof} from './stationHall';
+    export {enterStation,stationBlocked,deckElevation} from './stationInterior';export * as T from 'three';`},
+    bundle:true,format:'esm',platform:'node',write:false});
+  const kit=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].text).toString('base64')),{T}=kit;
+  const g=kit.block(2,1,.5),p=g.attributes.position,n=g.attributes.normal,v=[0,1,2].map(()=>new T.Vector3()),face=new T.Vector3();
+  g.computeBoundingBox();assert.deepEqual(g.boundingBox.getSize(new T.Vector3()).toArray(),[2,1,.5]);assert.equal(p.count,132);
+  for(let i=0;i<p.count;i+=3){
+    v.forEach((a,k)=>a.fromBufferAttribute(p,i+k));face.crossVectors(v[1].clone().sub(v[0]),v[2].clone().sub(v[0]));
+    assert.ok(face.length()>0&&face.dot(v[0].clone().add(v[1]).add(v[2]))>0);
+    for(let k=0;k<3;k++)assert.ok(face.dot(new T.Vector3().fromBufferAttribute(n,i+k))>0);
+  }
+  const port=kit.portModel(ports[0].bodies.find(b=>b.kind==='station').id),box=new T.Box3().setFromObject(port.root,true);
+  assert.equal(port.wheel.name,'orbital-drum');assert.ok(box.max.x<330&&box.max.z<170&&box.min.z>-210,JSON.stringify(box));
+  const drawing=new Proxy({},{get:()=>()=>{},set:()=>true});
+  globalThis.document={createElement:()=>({getContext:()=>drawing})};
+  try{
+    for(const station of ports){
+      const log=enter(station),s=log.interior,hall=kit.concourse(s,station.name);s.cart=99;s.gate=1;
+      let triangles=0;const seen=new T.Vector3();
+      hall.updateMatrixWorld(true);hall.traverse(o=>{
+        if(!o.isMesh)return;const q=o.geometry.attributes.position;triangles+=(o.geometry.index?.count??q.count)/3;
+        if(o.parent.name!=='quai'&&o.parent.name!=='voute')return;
+        // Nothing solid at the height of a body where a body may stand.
+        for(let i=0;i<q.count;i++){
+          seen.fromBufferAttribute(q,i);const y=seen.y-kit.deckElevation(seen.z);
+          if(y>.3&&y<2.1&&Math.abs(seen.z)<13)assert.ok(kit.stationBlocked(s,seen.x,seen.z),seen.toArray().map(a=>a.toFixed(2)).join());
+        }
+      });
+      assert.ok(triangles>60000&&triangles<260000,String(triangles));
+    }
+    assert.ok(kit.roof(0)>6&&kit.roof(11.9)<4.6);
+  }finally{delete globalThis.document;}
+});
+
+test('one sealed shipment per origin, only the matching quay signs it off, one charge per receipt',()=>{
+  function dock(port,charts){
+    const l=enter(port);
+    if(charts)l.charts=structuredClone(charts);
+    assert.equal(stationAction(l,'seal'),false);
+    visit(l,'cargo');
+    assert.equal(stationAction(l,'seal'),false);
+    assert.ok(stationAction(l,'interact'));
+    return l;
+  }
+  for(const port of ports){
+    const log=dock(port),offer=freightDesk(log).offer;
+    assert.ok(offer,port.name);
+    assert.notEqual(offer.target.system,port.id);
+    assert.ok(stationAction(log,'seal'));
+    assert.equal(stationAction(log,'seal'),false);
+    assert.equal(stationAction(log,'unload'),false);
+    assert.ok(stationAction(log,'return-load'));
+    assert.equal(log.charts.freight.aboard,null);
+    assert.ok(stationAction(log,'seal'));
+    assert.ok(validCharts(structuredClone(log.charts)));
+    const wrong=dock(ports.find(p=>p.id!==port.id&&p.id!==offer.target.system),log.charts);
+    for(const action of ['seal','unload','return-load'])assert.equal(stationAction(wrong,action),false);
+    const dest=dock(starSystem(offer.target.system),log.charts);
+    assert.ok(freightDesk(dest).arrival);
+    assert.ok(stationAction(dest,'unload'));
+    assert.equal(stationAction(dest,'unload'),false);
+    assert.equal(freightDesk(dest).received,offer.count);
+    assert.equal(stationAction(dock(port,dest.charts),'seal'),false);
+    const f=dest.interstellar;
+    f.charge=50;
+    assert.equal(redeemFreight(dest),false);
+    visit(dest,'home');
+    assert.ok(stationAction(dest,'interact'));
+    assert.ok(starCommand(f,'dock'));
+    f.charge=76;
+    assert.equal(redeemFreight(dest),false);
+    f.charge=50;
+    assert.ok(redeemFreight(dest));
+    assert.equal(f.charge,75);
+    assert.equal(redeemFreight(dest),false);
+    assert.ok(validCharts(structuredClone(dest.charts)));
+    for(const bad of [{used:2},{used:-1},{aboard:offer.id},{delivered:[offer.id,offer.id]},
+      {aboard:'unknown'},{delivered:[null]},{units:1000}]){
+      assert.equal(validCharts({...dest.charts,freight:{...dest.charts.freight,...bad}}),false);
+    }
+  }
+});
+
+test('both hulls trade all three goods in thirteen ports with an actual spread and conserved cargo',()=>{
+  for(const port of ports)for(const skiff of [true,false]){
+    const log=enter(port,skiff);
+    assert.equal(stationAction(log,'acquire-plate'),false);
+    visit(log,'market');assert.ok(stationAction(log,'interact',period*2));
+    const x=log.charts.exchange;
+    assert.equal(x.tick,2);
+    const stock=structuredClone(x.stock);
+    for(const k of ['plate','aid','cell']){
+      const credit=x.credit;
+      assert.equal(stationAction(log,'deliver-'+k),false);
+      assert.ok(stationAction(log,'acquire-'+k));assert.equal(x.hold[k],1);
+      assert.ok(stationAction(log,'deliver-'+k));assert.equal(x.hold[k],0);
+      assert.equal(x.credit,credit-2);
+    }
+    assert.ok(validCharts(log.charts));assert.deepEqual(x.stock,stock);
+    const old=portBoard(log);
+    settle(x,period*2.99);assert.deepEqual(portBoard(log),old);
+    settle(x,period*3);const next=portBoard(log);
+    next.lines.forEach((v,i)=>assert.equal(v.n,old.lines[i].n+v.rate));
+    assert.deepEqual(next.lines.map(v=>v.rate).sort(),[-1,0,2]);
+  }
+});
+test('stale requests, full holds and corrupt books cannot create stock or debt',()=>{
+  const log=enter();visit(log,'market');assert.ok(stationAction(log,'interact'));
+  const x=log.charts.exchange;
+  x.credit=0;assert.equal(stationAction(log,'acquire-aid'),false);
+  x.credit=250;
+  for(let i=0;i<8;i++)assert.ok(stationAction(log,'acquire-plate'));
+  const same=structuredClone(x);
+  assert.equal(stationAction(log,'acquire-aid'),false);assert.deepEqual(x,same);
+  assert.ok(stationAction(log,'back'));assert.equal(stationAction(log,'deliver-plate'),false);
+  assert.ok(validCharts(log.charts));
+  for(const bad of [{stock:{}},{credit:-1},{hold:{...x.hold,aid:1}},{tick:2.5},{extra:1}]){
+    assert.equal(validCharts({...log.charts,exchange:{...x,...bad}}),false);
+  }
+  settle(x,100000000);
+  assert.ok(validCharts(log.charts));
+  assert.deepEqual(x.hold,same.hold);assert.equal(x.credit,same.credit);
 });

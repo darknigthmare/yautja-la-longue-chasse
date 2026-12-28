@@ -33,18 +33,22 @@ export const vehicle={
 export function drag(density:number,velocity:number,mode:Insertion) {
   return -.5*density*vehicle[mode].area*velocity*Math.abs(velocity);
 }
-export function verticalStep(y:number,v:number,goal:number,dt:number,mode:Insertion,landing=false) {
+export function verticalStep(y:number,v:number,goal:number,dt:number,mode:Insertion,landing=false,lift=0) {
   const craft=vehicle[mode], air=atmosphere(y);
   const gap=Math.abs(goal-y), up=goal>y;
   const qLimit=mode==='ship'?45000:mode==='pod'?14000:4200;
   const cruise=Math.min(craft.speed,Math.sqrt(2*qLimit/Math.max(1e-8,air.density)));
   const brake=landing?5:craft.brake;
   const limit=landing?Math.min(16,Math.max(.5,gap*1.35)):cruise;
-  const command=(up?1:-1)*Math.min(limit,Math.sqrt(2*brake*.84*gap));
+  // In a pod the pilot controls descent speed inside the aerodynamic
+  // and braking envelope. Braking never reverses the capsule into its escort.
+  const pod=mode==='pod'&&!up&&!landing;
+  const target=pod&&lift>0?limit+(Math.min(12,limit)-limit)*Math.min(1,lift):limit;
+  const command=(up?1:-1)*Math.min(target,Math.sqrt(2*brake*.84*gap));
   const passive=drag(air.density,v,mode)/craft.mass-air.gravity;
   // A falling scout opens the retrothrusters only for terminal braking.
   const thrust=mode==='drop' && gap>340?0:Math.min(air.gravity+brake,
-    Math.max(mode==='ship'?-brake:0,(command-v)/dt-passive));
+    Math.max(mode==='ship'?-brake:pod&&lift<0?brake*Math.max(-1,lift):0,(command-v)/dt-passive));
   const speed=v+(passive+thrust)*dt;
   const dy=(speed+v)*.5*dt;
   if(gap<.001 || (up?dy>=gap:-dy>=gap)) return {y:goal,v:0,thrust,arrived:true};

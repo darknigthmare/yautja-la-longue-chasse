@@ -11,6 +11,9 @@ export type IslesLyingV1 = "back" | "side";
 interface Limbs { legL?: Object3D; legR?: Object3D; armL?: Object3D; armR?: Object3D; head?: Object3D; legs: Object3D[]; ears: Object3D[] }
 const limbsOf = new WeakMap<Object3D, Limbs>();
 
+/** A body that received other joints (its modelled version) looks for them again. */
+export function forgetIslesLimbsV1(object: Object3D): void { limbsOf.delete(object); }
+
 function limbs(object: Object3D): Limbs {
   let found = limbsOf.get(object);
   if (!found) {

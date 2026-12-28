@@ -1,6 +1,7 @@
+import {openSystem} from './systemMemory';
 import relief from './data/exoRelief.json';
-import {stream as water} from './data/exoIdentity.json';
-import {ride as reins} from './data/exoMounts.json';
+import exoIdentityData from './data/exoIdentity.json';
+import exoMountsData from './data/exoMounts.json';
 import {disturbBiosphere,stepBiosphere,type ResidentControl,type Surroundings} from './biosphere';
 import {clearOfGalleries,excavateGallery,validFloor,validGalleries} from './exoGalleries';
 import {GALLERY_WIDTH} from './gallery';
@@ -14,7 +15,10 @@ import type {Controls} from './simulation';
 import type {SpaceLog} from './space';
 
 export type {ExoDig,ExoGallery} from './exoTerrain';
-export type ExoAction='land'|'interact'|'dig'|'bore';
+
+const {stream:water}=exoIdentityData;
+const {ride:reins}=exoMountsData;
+export type ExoAction='land'|'interact'|'dig'|'bore'|'carve'|'collapse';
 type Skiff=ExoPoint&{heading:number};
 export type ExoSurface=Skiff&{
   body:string;phase:'approach'|'flight'|'landed'|'foot'|'ascent';onFoot:boolean;underground?:boolean;
@@ -57,6 +61,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
   const block=(message:string)=>{f.warning=message;return false;};
   if(!e){
     if(action!=='land')return false;
+    if(!openSystem(log,f.systemId,validWorks))return block('Archive du système indisponible ou pleine. Les traces restent conservées.');
     log.exo=arrive(f,b,log.exoDigs);
     return true;
   }
@@ -68,14 +73,18 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
   // Whoever built these stones, nobody digs under them.
   if((action==='bore'||action==='dig')&&!passage&&remains())return block('Vestiges sous vos pieds. Le forage reste au repos.');
   if((action==='bore'||action==='dig')&&!passage&&terrain.builtOver(e,12))return block('Dalle de la cité sous vos pieds. Le forage reste au repos.');
+  if(action==='carve'||action==='collapse')return excavateGallery(log,terrain,false,action);
   if(action==='bore'||action==='dig'&&passage){
     const changed=excavateGallery(log,terrain,action==='dig');
     if(changed&&!passage)disturbBiosphere(log,log.exoGalleries![log.exoGalleries!.length-1]);
     return changed;
   }
   if(action==='dig'){
+    if(b.id==='earth')return block('Le terrain terrestre reste protégé.');
     if(!e.onFoot||!e.ship)return block('Le forage se commande à pied.');
     const site=drillSite(e,b);
+    if(ruinHere({system:f.systemId,body:b.id},site,terrain)||terrain.builtOver(site,CUT_RADIUS))
+      return block('Sol protégé. Décalez le forage.');
     if(rangeTo(site,e.ship,b.radius).distance<6+CUT_RADIUS)return block('Forage bloqué sous le train de pose.');
     if(terrain.passages.some(g=>g.distance(site)<CUT_RADIUS+GALLERY_WIDTH))
       return block('Forage bloqué à proximité de la galerie.');
@@ -208,7 +217,7 @@ export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:Resid
     ![seconds,c.yaw,c.pitch,c.lift,c.right,c.forward].every(Number.isFinite))return;
   const duration=Math.min(60,seconds),steps=Math.ceil(duration*60);
   for(let i=0;i<steps&&log.exo;i++)tick(log,b,c,duration/steps);
-  if(log.exo)stepBiosphere(log,duration,controlled,around);
+  stepBiosphere(log,duration,controlled,around);
 }
 
 /** The wall under the hands: its slope (rise over run) and the bearing that climbs it. */
@@ -238,10 +247,14 @@ function validDig(d:ExoDig){
   const b=starSystem(d.system)?.bodies.find(node=>node.id===d.body);
   return b?.kind==='planet'||b?.kind==='moon';
 }
-export function validExo(log:SpaceLog):boolean{
-  const digs=log.exoDigs,e=log.exo,f=log.interstellar;
+export function validWorks(log:Pick<SpaceLog,'exoDigs'|'exoGalleries'>){
+  const digs=log.exoDigs;
   if(digs!==undefined&&(!Array.isArray(digs)||digs.length>DIG_LIMIT||!digs.every(validDig)))return false;
-  if(!validGalleries(log.exoGalleries))return false;
+  return validGalleries(log.exoGalleries);
+}
+export function validExo(log:SpaceLog):boolean{
+  const e=log.exo,f=log.interstellar;
+  if(!validWorks(log))return false;
   if(e===undefined)return true;
   const b=f&&starLanding(f);
   if(!b||!f||log.interior||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,e?.underground===undefined?12:13)||!point(e)||b.id!==e.body||
