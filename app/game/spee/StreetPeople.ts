@@ -5,7 +5,8 @@ import bodies from '../data/humanBodiesV1.json' with {type:'json'};
 import looks from '../data/islesLivingLookV1.json' with {type:'json'};
 import {humanDetailV1,humanRigV1,humanUrlV1,poseHumanV1,tintHumanV1,humanMotionV1,type HumanMotionV1,type HumanRigV1} from '../isles/islesHumanBodyV1.ts';
 import {islesPersonLookV1,type IslesLivingLookRulesV1} from '../isles/islesLivingLookV1.ts';
-import {side,tracks,type CitySurvey,type RoadPiece} from './planetObstacles.ts';
+import {platformHeight,side,tracks,type CitySurvey,type RoadPiece} from './planetObstacles.ts';
+import {PlatformCrowd} from './platformCrowd.ts';
 import {solid,streetPieces} from './streetLayout.ts';
 import type {GroundPoint} from './osm.ts';
 import type {Chart} from './planetGrid.ts';
@@ -58,6 +59,8 @@ type Body={name:string;group:T.Group;rig:HumanRigV1;mats:T.MeshStandardMaterial[
 /** The people of the towns: those of the pavements, and those the crossings send. */
 export class StreetPeople{
   readonly walkers:Stroller[]=[];
+  /** Those who wait for a train. */
+  readonly crowd=new PlatformCrowd();
   readonly stats={people:0,drawn:0};
   /** Bodies at once. */
   most=8;
@@ -72,7 +75,7 @@ export class StreetPeople{
   /** The crossings keep their plain figures until bodies are there. */
   get ready(){return [...this.files.values()].some(Boolean);}
 
-  clear(){this.walkers.length=0;this.data=undefined;this.at='';for(const b of this.pool){b.group.removeFromParent();b.owner=-1;}}
+  clear(){this.walkers.length=0;this.crowd.clear();this.data=undefined;this.at='';for(const b of this.pool){b.group.removeFromParent();b.owner=-1;}}
   /** Moves everyone. Kept apart from the drawing so that it can be played without a page. */
   walk(f:Pick<PlanetFrame,'onFoot'|'cloak'>,data:CitySurvey,eye:GroundPoint,ship:GroundPoint|null,dt:number,night=0){
     const i=Math.floor(eye.x/side),j=Math.floor(eye.z/side),at=i+','+j;
@@ -82,7 +85,9 @@ export class StreetPeople{
       for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)roads.push(...data.square(i+a,j+b)?.roads??[]);
       this.ways=footways(roads);
     }
-    const {walkers,ways}=this,far=(p:GroundPoint)=>Math.hypot(p.x-eye.x,p.z-eye.z),want=Math.round(this.most*(1-.6*night)),first=!walkers.length;
+    const {walkers,ways}=this,far=(p:GroundPoint)=>Math.hypot(p.x-eye.x,p.z-eye.z),all=Math.round(this.most*(1-.6*night));
+    this.crowd.wait(data,eye,ship,f.onFoot&&!f.cloak,Math.ceil(all*.6),dt);
+    const want=all-this.crowd.people.length,first=!walkers.length;
     for(let k=walkers.length;k--;)if(far(walkers[k])>strolling.reach+12||walkers.length>want)walkers.splice(k,1);
     for(let tries=0;tries<10&&walkers.length<want&&ways.all.length;tries++){
       const seed=++this.seed,piece=ways.all[Math.floor(random(seed)*ways.all.length)],mid={x:(piece.a.x+piece.b.x)/2,z:(piece.a.z+piece.b.z)/2};
@@ -145,7 +150,7 @@ export class StreetPeople{
   update(f:PlanetFrame,data:CitySurvey,chart:Chart,parent:T.Group,passers:readonly Passer[],dt:number,night:number){
     const eye=data.locate(f.lat,f.lon),ship=f.ship?data.locate(f.ship.lat,f.ship.lon):null;
     this.walk(f,data,eye,ship,dt,night);
-    this.stats.people=this.walkers.length;this.stats.drawn=0;
+    this.stats.people=this.walkers.length+this.crowd.people.length;this.stats.drawn=0;
     if(typeof document==='undefined'||this.failed&&!this.ready)return;
     for(const b of this.pool)b.used=false;
     const show=(id:number,x:number,y:number,z:number,heading:number)=>{
@@ -158,6 +163,7 @@ export class StreetPeople{
       for(const m of b.mats){m.emissive.setHex(f.thermal?0xd8701c:0);m.emissiveIntensity=f.thermal?1:0;m.color.setHex(f.thermal?0x604020:0xffffff);}
     };
     for(const w of this.walkers){const p=chart.project(w.x,w.z);if(!p.wet)show(w.seed,p.x,p.y+.06,p.z,w.heading);}
+    for(const w of this.crowd.people){const p=chart.project(w.x,w.z);show(300000+w.seed,p.x,p.y+platformHeight,p.z,w.heading);}
     for(const p of passers)show(100000+p.seed,p.x,p.y,p.z,p.heading);
     for(const b of this.pool)if(!b.used){b.group.visible=false;b.owner=-1;}
   }
