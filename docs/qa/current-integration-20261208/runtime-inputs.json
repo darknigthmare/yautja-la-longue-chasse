@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10128,
-  "bytes": 3691293109,
+  "files": 10131,
+  "bytes": 3691312002,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11955,8 +11955,8 @@
     },
     {
       "path": "app/game/spee/PlanetCity.ts",
-      "bytes": 27926,
-      "sha256": "63f19405ce2a90da0ad9bde972dd39513e144d9df293fbc1cbb92c2a007321e7"
+      "bytes": 28432,
+      "sha256": "ed221f732a75fa597cbf36f6f847fadcc137de112c06d62c9b2f2d9dd5b7f178"
     },
     {
       "path": "app/game/spee/PlanetClouds.ts",
@@ -12092,6 +12092,11 @@
       "path": "app/game/spee/RivieraAtlas.ts",
       "bytes": 1117,
       "sha256": "9d1c50351effaec3a8524eb9fece74d05c92de8a67f463f39e84f6eb984ea7cd"
+    },
+    {
+      "path": "app/game/spee/ShedView.ts",
+      "bytes": 6777,
+      "sha256": "6c1a5b9931b57c67cebd72b9d6e887122e87250649118ab4ae1e5e193ed08516"
     },
     {
       "path": "app/game/spee/ShipScars.ts",
@@ -12577,6 +12582,11 @@
       "path": "app/game/spee/data/earthRoofs.json",
       "bytes": 3816,
       "sha256": "e418892493d62cdfacc76e8e0a9fa80576b866ba93730af4cb28a815c9facf63"
+    },
+    {
+      "path": "app/game/spee/data/earthSheds.json",
+      "bytes": 1220,
+      "sha256": "0530e18a3a085512712904dfc3b8a63b2381fc6fe68780b73e70464467e48f5f"
     },
     {
       "path": "app/game/spee/data/elevationRiviera.json",
@@ -13825,8 +13835,8 @@
     },
     {
       "path": "app/game/spee/osmStyles.ts",
-      "bytes": 9174,
-      "sha256": "eda71a2551a44bbd3863ef10420bff565534c4ac59999385540ccd4ef7d6fd43"
+      "bytes": 9260,
+      "sha256": "291225ff09752f2556cf2b3e30cc798e8d4a4728c59f56128abe7f2f4ae75224"
     },
     {
       "path": "app/game/spee/osmView.ts",
@@ -13930,8 +13940,8 @@
     },
     {
       "path": "app/game/spee/planetObstacles.ts",
-      "bytes": 28961,
-      "sha256": "8768872cff57ff9ff88a2acdb2e913e4bdce6236ecdabafb5677f6ee1635d926"
+      "bytes": 29803,
+      "sha256": "b81b51ab9dd3fe9c561f9bf07bc2825f08bab2ab4b14956aeef6b7e82f46db02"
     },
     {
       "path": "app/game/spee/planetOcean.ts",
@@ -13960,8 +13970,8 @@
     },
     {
       "path": "app/game/spee/planetRoofs.ts",
-      "bytes": 2148,
-      "sha256": "677654085bcf37e276837a3bec5d273e0fee72a55d050d3258a91788b8ad6701"
+      "bytes": 2348,
+      "sha256": "5f945316b0e061069f5df643c44669fea42d362db0ea8169f2f87e4b8e1cfead"
     },
     {
       "path": "app/game/spee/planetRooms.ts",
@@ -14040,8 +14050,8 @@
     },
     {
       "path": "app/game/spee/planetWoodland.ts",
-      "bytes": 21878,
-      "sha256": "5bfa2d9a1725d9e564c4fafe5cdf191cfce5e923c6f603307f57c857dc36776d"
+      "bytes": 21923,
+      "sha256": "5de04e704db25981800c03e097725bc26569b7de028dad197e791769015d126e"
     },
     {
       "path": "app/game/spee/portMarket.ts",
@@ -14230,8 +14240,8 @@
     },
     {
       "path": "app/game/spee/stationYards.ts",
-      "bytes": 5137,
-      "sha256": "0adee719a301a224ebcf51287ac59a364e2a40fa84231a0b55578b041de69e90"
+      "bytes": 6113,
+      "sha256": "5a29ab9439b0f5f9c8586bd1ca1b47af2783038f68484e53b0509974cf749614"
     },
     {
       "path": "app/game/spee/stellarVisibility.ts",
@@ -14292,6 +14302,11 @@
       "path": "app/game/spee/tracking.ts",
       "bytes": 3871,
       "sha256": "3db5c5864be16f9e7bbf194626b882c2a42b44466359e19640532db608d394dc"
+    },
+    {
+      "path": "app/game/spee/trainSheds.ts",
+      "bytes": 8241,
+      "sha256": "e72bda4c9139cf416a90dbc29147efabf118c4442105b94c88df61d79399290b"
     },
     {
       "path": "app/game/spee/treeShapes.ts",
