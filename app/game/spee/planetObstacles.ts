@@ -392,7 +392,8 @@ function prepare(data:Survey,streamed:boolean) {
     // The hill may rise ahead, or on one side of a way that runs along a valley.
     const {mouth}=f.record,rises=(lon:number,lat:number)=>surfaceHeight(lat,lon)-base>=5;
     const flat=!!mouth&&![mouth.inward,...mouth.beside].some(p=>rises(p[0],p[1]));
-    const shape={...f.record,flat,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
+    const shed=f.record.shed?.whole?{...f.record.shed,frame:polygon(f.record.shed.whole.ring)}:f.record.shed;
+    const shape={...f.record,...shed?{shed}:{},flat,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
     if(!closed.has(f.record))planInterior(shape,ring);
     return f.projected=shape;
   }
@@ -440,7 +441,7 @@ function prepare(data:Survey,streamed:boolean) {
           roomVolumes(room,x,z,radius,inside,surface.height,surface.grade,visit);
           continue;
         }
-        visit({kind:'roof',base:b.minHeight?b.roof-b.height+b.minHeight:-Infinity,top:surface.height,
+        visit({kind:'roof',base:b.shed?surface.height-.9:b.minHeight?b.roof-b.height+b.minHeight:-Infinity,top:surface.height,
           inside,grade:surface.grade});
       }
     }
@@ -501,6 +502,17 @@ function prepare(data:Survey,streamed:boolean) {
       }
     }
   }
+  /** Within seven metres of a track: nothing is left to grow there. */
+  function tracked(x:number,z:number){
+    while(!ready)advance();
+    const reach=7,seen=(a:GroundPoint,b:GroundPoint,length:number)=>{
+      const t=Math.max(0,Math.min(1,((x-a.x)*(b.x-a.x)+(z-a.z)*(b.z-a.z))/(length*length)));
+      return Math.hypot(x-a.x-t*(b.x-a.x),z-a.z-t*(b.z-a.z))<reach;
+    };
+    for(let i=Math.floor((x-reach)/side);i<=Math.floor((x+reach)/side);i++)for(let j=Math.floor((z-reach)/side);j<=Math.floor((z+reach)/side);j++)
+      for(const {a,b,length,kind} of bins.get(i+j*65536)?.roads??[])if((kind==='rail'||kind==='siding')&&seen(a,b,length))return true;
+    return false;
+  }
   function paved(x:number,z:number) {
     while(!ready)advance();
     const bin=bins.get(key(x,z));
@@ -539,7 +551,7 @@ function prepare(data:Survey,streamed:boolean) {
     }
     return found;
   }
-  const result={id:data.id,lat,lon,locate,building,entrance,cells,roof,paved,volumes,hasBridges,refreshDeck:(deck:BridgeDeck)=>updates.get(deck)!(),installed:localRegions.size,
+  const result={id:data.id,lat,lon,locate,building,entrance,cells,roof,tracked,paved,volumes,hasBridges,refreshDeck:(deck:BridgeDeck)=>updates.get(deck)!(),installed:localRegions.size,
     trees:data.trees,/** Square of 224 m of the survey: what stands in the streets is laid from it. */ square:(i:number,j:number)=>bins.get(i+j*65536),fittings:data.fittings??[],treesAt,rowsAt,hasParks:data.parks.length>0,hasOrchards:data.parks.some(p=>p.cover==='orchard'),
     park,greenAt,streamed,contains:(y:number,x:number,margin=0)=>near(data,y,x,margin),
     advance,get ready(){return ready;},

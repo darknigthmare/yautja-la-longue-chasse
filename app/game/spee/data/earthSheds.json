@@ -1,0 +1,13 @@
+{
+  "source": "Relevé OpenStreetMap ; portées et hauteurs publiées : pages Wikipédia de chaque gare, lues le 27/12/2026.",
+  "lands": [[-10.5, 36, 32, 61]],
+  "standard": {"span": 38, "single": 80, "foot": 8, "slope": 0.36, "glass": 0.5, "iron": "#5f6f73", "clad": "#6c7074"},
+  "known": [
+    {"name": "St Pancras", "axis": [[51.53177, -0.126556], [51.530093, -0.125198]], "width": 73, "spans": 1, "crown": 30, "iron": "#7fa6bd", "clad": "#4d5257", "glass": 0.5},
+    {"name": "King's Cross", "axis": [[51.530977, -0.12332], [51.533185, -0.123156]], "width": 66, "spans": 2, "crown": 22, "iron": "#8a8f90", "clad": "#5a5f63", "glass": 0.6},
+    {"name": "Anvers-Central", "near": [51.2143, 4.4216, 260], "crown": 43, "iron": "#6a2f35", "clad": "#6f8f80", "glass": 0.72},
+    {"name": "Francfort, nef centrale", "axis": [[50.106116, 8.661155], [50.106995, 8.663391]], "width": 57.5, "spans": 1, "crown": 28, "iron": "#b9bdbd", "clad": "#85898b", "glass": 0.55, "whole": true},
+    {"name": "Francfort", "near": [50.1067, 8.6620, 320], "iron": "#b9bdbd", "clad": "#85898b", "glass": 0.55},
+    {"name": "Bordeaux-Saint-Jean", "near": [44.8256, -0.5562, 260], "iron": "#8398a6", "clad": "#8b9297", "glass": 0.5}
+  ]
+}

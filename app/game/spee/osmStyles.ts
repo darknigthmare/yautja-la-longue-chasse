@@ -10,6 +10,8 @@ export type BuildingStyle={
   flat?:boolean;
   /** A portal: where the way leads underground, some 45 m further in, the two flanks of its hill, its width, and whether it carries rails. */
   mouth?:{inward:[number,number];beside:[number,number][];width:number;rail:boolean};
+  /** The vaulted glass roof of a station. */
+  shed?:import('./trainSheds.ts').Shed;
   /** A bare volume without windows or doors: tomb, temple, ruin, canopy of a station. */
   ruin?:true;
   // A vertex index, never an address. Only explicitly public nodes qualify.

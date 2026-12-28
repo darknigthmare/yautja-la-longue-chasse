@@ -1,3 +1,4 @@
+import {glaze,valleys} from './trainSheds.ts';
 import type {Survey} from './planetObstacles.ts';
 
 
@@ -43,6 +44,8 @@ export function* stationYards(survey:Survey):Generator<void,void>{
     const u=.17/kx,v=.17/ky;
     posts.push({id:'station/poteau-'+posts.length,ring:[[x-u,y-v],[x+u,y-v],[x+u,y+v],[x-u,y+v]],height,ruin:true,closed:true,material:'concrete',wallColor:'#5d6266',roofColor:'#5d6266'} as Survey['buildings'][number]);
   };
+  // The parts cut away from a hall are read in their turn, and keep a flat roof.
+  const parts=new Set<unknown>(),keep=(part:Survey['buildings'][number])=>{parts.add(part);survey.buildings.push(part);};
   for(const b of survey.buildings){
     if(++count%256===0)yield;
     if(b.minHeight||b.hidden)continue;
@@ -69,8 +72,13 @@ export function* stationYards(survey:Survey):Generator<void,void>{
     let under=0;
     for(const [x,y] of near(box,0))if(x>box[0]&&x<box[2]&&y>box[1]&&y<box[3]&&inRing(x,y,b.ring))under++;
     if(under*5<18)continue;
-    if(b.height<headroom.hall+3)b.height=headroom.hall+3;
-    b.minHeight=headroom.hall;b.closed=true;
+    if(!parts.has(b)&&glaze(b,survey,headroom.hall,keep))for(const [x,y] of valleys(b)){
+      let clear=inRing(x,y,b.ring);for(const p of near([x,y,x,y],2.3))if(Math.hypot((p[0]-x)*kx,(p[1]-y)*ky)<2.3){clear=false;break;}
+      if(clear)post(x,y,headroom.hall);
+    }else{
+      if(b.height<headroom.hall+3)b.height=headroom.hall+3;
+      b.minHeight=headroom.hall;b.closed=true;
+    }
     for(let i=0;i<b.ring.length;i++){
       const a=b.ring[i],c=b.ring[(i+1)%b.ring.length],length=Math.hypot((c[0]-a[0])*kx,(c[1]-a[1])*ky),n=Math.floor(length/10);
       for(let k=0;k<=n;k++){
@@ -80,5 +88,11 @@ export function* stationYards(survey:Survey):Generator<void,void>{
       }
     }
   }
+  // Some stations are surveyed twice, floor by floor: the highest vault stays.
+  const vaulted=survey.buildings.filter(b=>b.shed),lost=new Set(vaulted.filter(b=>vaulted.some(o=>{
+    if(o===b||o.height<b.height||o.height===b.height&&vaulted.indexOf(o)>vaulted.indexOf(b))return false;
+    const [w,s,e,n]=boxOf(b.ring);return inRing((w+e)/2,(s+n)/2,o.ring);
+  })));
+  if(lost.size)survey.buildings=survey.buildings.filter(b=>!lost.has(b));
   survey.buildings.push(...posts);
 }

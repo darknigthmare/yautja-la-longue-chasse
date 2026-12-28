@@ -1,3 +1,4 @@
+import {vaults} from './trainSheds.ts';
 import type {City,GroundPoint} from './osm.ts';
 
 // A ridge inferred from a cut polygon or a courtyard would close streets
@@ -25,6 +26,7 @@ export function ridge({roofShape,roofHeight,ring,holes,height,minHeight=0}:House
 // Interpolate exactly the split used in geometrySteps, including a slightly
 // skewed rectangular footprint. The two vertical gables provide no footing.
 export function roofSurface(house:House,x:number,z:number){
+  if(house.shed){const {height,grade}=vaults(house.ring,house.shed,house.height).at(x,z);return {height:house.roof-house.height+house.shed.foot+height,grade};}
   const pitch=ridge(house);
   if(!pitch)return {height:house.roof,grade:0};
   const {a,b,c,d,left,right,rise}=pitch;

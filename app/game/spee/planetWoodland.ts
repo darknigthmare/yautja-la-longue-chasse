@@ -214,6 +214,7 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
       if(mapped){
         if(district.roof(p.x,p.z,row?1.6:.12)!==null)return;
       }else{
+        if(district.tracked(p.x,p.z))return;
         const mask=district.greenAt(p.x,p.z);
         if(mask)cover??=mask;
         else if(!district.streamed&&(district.trees.length||district.hasParks))return;
