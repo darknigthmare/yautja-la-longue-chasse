@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 10291,
-  "bytes": 3695124137,
+  "bytes": 3695126718,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11820,8 +11820,8 @@
     },
     {
       "path": "app/game/spee/ExoView.ts",
-      "bytes": 46945,
-      "sha256": "2d6b31bf2e9dbfc19d47bb3ee858d99ec50913ee28e638e3ed21f5ad32f57c01"
+      "bytes": 46950,
+      "sha256": "1d3b793ae288786dee4f83eeadb8749070cfde938ee11160fb7bc0af31af19a9"
     },
     {
       "path": "app/game/spee/ExoWarView.ts",
@@ -11840,8 +11840,8 @@
     },
     {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 156869,
-      "sha256": "dc180b2bdab3e0f564a9a5a8702a4af8f5c04fdcb57f7a2a6d52bbd365a5b375"
+      "bytes": 156884,
+      "sha256": "d6508819e8b7af6a8afcf09e2cfcaabe0cdb9c3a5c1f1cbcf016e44d022b61cd"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -11935,8 +11935,8 @@
     },
     {
       "path": "app/game/spee/Hangar.ts",
-      "bytes": 18034,
-      "sha256": "5af362cf750a465ea1b272410779450c6b7f5d84482486e91b170e474b55fb6a"
+      "bytes": 18356,
+      "sha256": "bf9f08ac7dfeaeb093bee6907bdd0a94f067f2f2918c08041aac6994600c93ff"
     },
     {
       "path": "app/game/spee/HerdView.ts",
@@ -11990,8 +11990,8 @@
     },
     {
       "path": "app/game/spee/HunterSpeederModel.ts",
-      "bytes": 11588,
-      "sha256": "5a451ffc4aefb5eb6229afd663813c0e1a3fad502d1a39f906ad6678a0f689d1"
+      "bytes": 13711,
+      "sha256": "f2a82014e18b07f646290804307897554d8cbb3967ebb29854b19d9beb33e140"
     },
     {
       "path": "app/game/spee/InstrumentPanel.tsx",
@@ -12425,8 +12425,8 @@
     },
     {
       "path": "app/game/spee/SpeederView.ts",
-      "bytes": 7575,
-      "sha256": "974c24920130710e332a558ca6b36dfc5c4c14a69e7c18e0ca6190c09727daaf"
+      "bytes": 7691,
+      "sha256": "b70ce0b2876c17e83f2103a4c035035560b4cf906df49a290428ec3860b03a5a"
     },
     {
       "path": "app/game/spee/Spray.ts",
