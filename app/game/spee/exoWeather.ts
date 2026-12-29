@@ -1,3 +1,4 @@
+import {localAir} from './regionalClimate';
 import tuning from './data/exoSky.json';
 import {climateOf,climateTuning,furyOf} from './exoClimate';
 import {countryOf} from './exoReserve';
@@ -16,6 +17,7 @@ export type ExoWeather={
   /** How hard the storm of this world blows here, 0 in fair weather. */
   fury:number;
   falling:Fall;base:number;depth:number;
+  slopeTint?:number;slopeBlend?:number;snow?:number;
 };
 type Biome=(typeof tuning.biomes)['jungle'];
 const biomes=tuning.biomes as unknown as Record<string,Biome>;
@@ -35,9 +37,17 @@ function front(seed:number,p:ExoPoint,time:number){
 
 /** Weather of a distant world. Same world, place and time: same sky. Nothing is stored. */
 export function exoWeather(world:{id:string;biome:string},p:ExoPoint,time:number):ExoWeather{
-  const seed=seedOf('exo-weather-'+world.id),b=biomes[world.biome]??biomes.ruins,still=countryOf(world.id)?.world.settled;
-  if(still)return {kind:still.cover>.34?'cloud':'clear',name:still.cover>.34?names.cloud:names.clear,cover:still.cover,fall:0,wet:0,falling:b.fall as Fall,flash:0,fury:0,fog:still.fog,grit:0,
+  const seed=seedOf('exo-weather-'+world.id),b=biomes[world.biome]??biomes.ruins,country=countryOf(world.id),still=country?.world.settled;
+  if(still&&country){
+    const w:ExoWeather={kind:still.cover>.34?'cloud':'clear',name:still.cover>.34?names.cloud:names.clear,cover:still.cover,fall:0,wet:0,falling:b.fall as Fall,flash:0,fury:0,fog:still.fog,grit:0,
     wind:still.wind,gust:still.wind*(1.25+.15*sin(time*.23)),base:b.base,depth:b.depth};
+    const u=surfaceFrame(p).up,r=country.radius,q=country.local(u.x*r,u.y*r,u.z*r);
+    if(q.far<country.edge){
+      localAir(q.x,q.z,w,time);
+      w.kind=w.fall>.07?w.falling:w.cover>.34?'cloud':'clear';w.name=names[w.kind];
+    }
+    return w;
+  }
   const [low,high]=b.cover,now=front(seed,p,time);
   const cover=low+(high-low)*smooth(.14,.86,now);
   const climate=climateOf(world),fury=furyOf(now);

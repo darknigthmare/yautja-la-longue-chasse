@@ -1,7 +1,8 @@
 import * as T from 'three';
 import {geoToECEF,wrapLongitude} from './geo.ts';
 import {cityIndexes,cityPaving,type CitySurvey} from './planetObstacles.ts';
-import {fieldAt} from './streamedRegions.ts';
+import {worldCover} from './worldCover.ts';
+import {fieldAt,groundAt} from './streamedRegions.ts';
 import type {Cover} from './osmStyles.ts';
 import {cellOf,cellSide,chill,wild} from './earthForest.ts';
 import type {Rooted} from './EarthWoods.ts';
@@ -48,7 +49,7 @@ export function canopy(lat:number,lon:number,height:number,biome:ReturnType<type
 // Treat mapped land-use as a density mask. It is not a census of
 // individual trees. A mapped trunk always takes precedence over a stand.
 function stand(lat:number,lon:number,h:number,mapped:boolean,cover:Cover|undefined){
-  const biome=surfaceBiome(lat,lon,h);
+  const biome=surfaceBiome(lat,lon,h,false);
   const local=canopy(lat,lon,h,biome,mapped||cover==='park');
   if(!local||mapped||!cover)return local;
   if(cover==='grass')return;
@@ -219,6 +220,11 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
         else if(!district.streamed&&(district.trees.length||district.hasParks))return;
       }
     }
+    if(!cover&&!mapped){
+      const surveyed=groundAt(lat,lon)?.kind;
+      if(surveyed==='forest'||surveyed==='grass'||surveyed==='park'||surveyed==='orchard'||surveyed==='scrub')cover=surveyed;
+      else if(surveyed&&surveyed!=='wetland')return;
+    }
     const sample=surfacePoint(lat,lon);
     if(sample.wet||sample.shore<1.6||((row||!mapped)&&cityPaving(lat,lon,districts)))return;
     const cell=cellOf(lat,lon),distant=!mapped&&cover!=='orchard'&&wild(cell.row,cell.col);
@@ -317,6 +323,7 @@ export class Woodland {
   readonly root=new T.Group();
   readonly stats={sectors:0,prepared:0,trees:0,mapped:0,drawn:0,detailed:0};
   /** `urban`: only the trees of the surveyed towns. */
+  private coverRevision=-1;
   private readonly urban:boolean;
   constructor(urban=false){this.urban=urban;}
   private readonly time={value:0};
@@ -373,6 +380,10 @@ export class Woodland {
       return;
     }
     this.root.visible=true;
+    if(this.coverRevision!==worldCover.revision()){
+      this.coverRevision=worldCover.revision();
+      for(const c of this.queue)this.dirty.add(c.key);
+    }
     const districts=cityIndexes(f.lat,f.lon,this.far.value+146);
     const changed=this.chart!==chart||districts.length!==this.districts.length||districts.some((d,i)=>d!==this.districts[i]);
     if(changed){

@@ -8,11 +8,8 @@ const {sin, cos, PI, max, min} = Math;
 const {lerp, smoothstep} = T.MathUtils;
 const sides = [-1, 1];
 
-/** Mouths of the twin plasma cannons, in the frame of the ship on its pads. */
-export const cannonMouths: Record<string, XYZ> = {
-  'classic-predator-spaceship': [.98, 1.27, -4.72], 'wolf-ship': [.82, 1.58, -3],
-  'feral-spaceship': [1.3, .72, -4.2], 'kwei-ship': [3.42, 2.3, -5.3],
-};
+import {cannonMouths} from './duelSockets';
+export {cannonMouths} from './duelSockets';
 
 /** Twin medium range plasma cannons under the brow: ribbed jacket, open mouth, live core. */
 export function cannons(b: Panels, {spec, colors: c}: HullFrame) {

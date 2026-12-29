@@ -74,6 +74,24 @@ try{
   const sheets=new Set(reads.filter(r=>/may-\d-\d/.test(r)));
   console.log('Sol ·',sheets.size,'feuilles ·',bytes(),'octets cumulés ·',names.length,'fichiers disponibles');
   assert.ok(sheets.size>0&&sheets.size<=4);
-  assert.ok(reads.every(path=>/^\/Medias\/(may-|night-)/.test(path)));
+  const relief=reads.filter(path=>path.includes('relief-terre-'));
+  console.log('Relief ETOPO 2022 · secteurs lus',relief);
+  assert.ok(relief.length>=1&&relief.length<=4&&new Set(relief).size===relief.length);
+  const population=reads.filter(path=>path.includes('relief-habitat-'));
+  console.log('Population estimée · secteurs lus',population);
+  assert.ok(population.length<=4&&new Set(population).size===population.length);
+  const water=reads.filter(path=>path.includes('relief-eaux-'));
+  console.log('Eaux · secteurs lus',water);
+  assert.ok(water.length<=4&&new Set(water).size===water.length);
+  const districts=reads.filter(path=>path.includes('relief-quartiers-'));
+  console.log('Relevé de bâti · secteurs lus',districts);
+  assert.ok(districts.length<=4&&new Set(districts).size===districts.length);
+  const places=reads.filter(path=>path.includes('relief-localites-'));
+  console.log('Localités · secteurs lus',places);
+  assert.ok(places.length<=4&&new Set(places).size===places.length);
+  const models=reads.filter(path=>path.includes('.glb-'));
+  console.log('Modèles demandés au sol',models);
+  assert.ok(reads.every(path=>/^\/Medias\/(may-|night-|relief-(?:(?:terre|habitat|localites)-\d{3}|(?:quartiers|eaux)-\d{4}|regions|aerien)\.bin-|(?:faune|humains|decor)-[a-z-]+\.glb-)/.test(path)),reads.join(', '));
+  assert.ok(new Set(models).size===models.length&&models.length<names.filter(p=>p.includes('.glb-')).length);
   assert.deepEqual(errors,[]);
 }finally{server.close();await browser.close();}

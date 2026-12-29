@@ -356,7 +356,7 @@
 .planner .insertion {padding-top:7px}
 .root .overview {border:1px solid #93d9ce83;box-shadow:0 10px 24px #02070f52}
 .zoom button {border-radius:50%;color:#bef3eb}
-.compass,.sensor,.clue,.scope,.camera,.fps,.attribution {position:absolute;pointer-events:none}
+.compass,.sensor,.clue,.scope,.camera,.fps {position:absolute;pointer-events:none}
 .compass {left:50%;transform:translateX(-50%);top:86px;width:clamp(236px,26vw,412px);font:500 10px ui-monospace,monospace;color:#e0ffff;filter:drop-shadow(0 1px 3px #010811)}
 .compass svg {display:block;width:100%;mask-image:linear-gradient(90deg,transparent 0%,black 11%,black 89%,transparent)}
 .compass text:last-child {font-weight:700;font-size:11px}
@@ -369,7 +369,8 @@
 .clue i[data-lit=true] {background:var(--amber)}
 .clue small {margin-top:7px;color:#edffff;font:13px/1.46 system-ui,sans-serif}
 .root .meteo {color:#ffd69e}
-.root .attribution {left:var(--gutter);top:200px;color:white;background:#020916ad;padding:4px}
+.root .mission .attribution {display:block;margin-top:3px;color:white;font-size:11px}
+.mission [data-visor] {margin-top:5px;max-width:100%;overflow-wrap:anywhere}
 .mission,.telemetry {background-color:#020e1591;backdrop-filter:blur(7px)}
 .mission {max-width:31vw}
 .mission .eyebrow {font-size:11px;letter-spacing:.14em;max-width:100%}
@@ -582,3 +583,19 @@
   .root[data-spee=space][data-camera=internal] .primary{padding:8px 10px}
 }
 .root[data-spee=space] .telemetry small:nth-of-type(2){text-transform:none}
+
+.header[data-watching] .brand small,.header[data-watching] button span{display:none}
+.header[data-watching]{border-bottom-color:transparent}
+@media(min-width:710px) and (max-width:1070px){
+  .header[data-watching] .brand strong{display:none}
+  .header[data-watching] button{min-width:33px;padding:4px}
+}
+
+/* Atlas text always uses device pixels, independently of WebGL resolution. */
+.orbitLegend{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.orbitLegend span{position:absolute;inset:2px auto auto 0;height:24px;
+  padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:600 12px/22px system-ui;color:#eff6ff;text-align:center;
+  border:1px solid #e7f3ff38;border-radius:6px;background:#031220c9}
+.orbitLegend [data-caption=target]{font-size:13px;font-weight:650;background:#041c27ee;color:#a0ffef;border-color:#72fce1c0}
+.orbitLegend [data-caption=town]{color:#ffdcab;border-color:#ffe8b359}

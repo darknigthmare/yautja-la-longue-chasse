@@ -2,6 +2,7 @@
 
 import {useState,type ChangeEvent} from 'react';
 import {chooseStreets} from './earthSources';
+import {fabricCredit} from './earthFabric';
 import {planetStreets,streetCredits} from './planetStreets';
 import {utc} from './SolarPanel';
 import type {Frame,Expedition} from './Expedition';
@@ -35,6 +36,8 @@ export function PlanetRecords({planet,game}:{planet:NonNullable<Frame['planet']>
 
 export function PlanetStreetPanel({locked}:{locked:boolean}){
   const [status,setStatus]=useState(()=>planetStreets.status());
+  const extra=planetStreets.buildingStatus();
+  const preview=planetStreets.estimateStatus();
   const [error,setError]=useState('');
   function select(files:'world'|FileList|null){
     if(locked)return;
@@ -55,11 +58,18 @@ export function PlanetStreetPanel({locked}:{locked:boolean}){
     <p>En vol libre, les extraits OSM intégrés et importés ont priorité. Choisis des tuiles vectorielles OpenMapTiles aux niveaux 14 à 17, au format z/x/y.pbf ou z-x-y.mvt. Le jeu retient le niveau le plus fin disponible au centre de la zone.</p>
     <div><label>Dossier <input data-testid="planet-street-folder" type="file" disabled={locked} multiple {...{webkitdirectory:''}} onChange={change}/></label>
     <label>Tuiles <input data-testid="planet-street-files" type="file" accept=".pbf,.mvt,.gz" multiple disabled={locked} onChange={change}/></label></div>
-    <p>Par défaut, OpenFreeMap reçoit les numéros des tuiles proches du vaisseau ou de la destination et ton adresse IP. Cartes embarquées coupe ces requêtes. Le navigateur mémorise ce choix.</p>
+    <p>Les bâtiments Overture complètent les zones sans contours OSM. Les hauteurs manquantes sont estimées, les intérieurs sont simulés. Les nouvelles collisions prennent effet en vol avant la pose.</p>
+    {status.mode==='world'&&extra&&<p data-building-infill={extra.additional}>Overture {extra.release} · {extra.additional.toLocaleString('fr-FR')} emprises supplémentaires{extra.loading?' · Lecture…':''}{extra.failed?' · Certaines zones restent sur les seules cartes OSM.':''}</p>}
+    <p>Par défaut, OpenFreeMap et Overture reçoivent ton adresse IP et les demandes de données correspondant aux secteurs proches du vaisseau ou de la destination. Cartes embarquées coupe ces requêtes. Le navigateur mémorise ce choix.</p>
     <div><button disabled={locked} aria-pressed={status.mode==='world'} onClick={()=>select('world')}>OpenFreeMap automatique</button>
     <button disabled={locked||status.mode==='off'} onClick={()=>select(null)}>Cartes embarquées</button></div>
     <p role="status">{locked?'Reviens à bord pour changer de source.':status.unavailable?'Service inaccessible. Les extraits intégrés restent disponibles.':(status.loaded===1?'1 tuile active':status.loaded+' tuiles actives')+' · '+(status.errors===1?'1 erreur':status.errors+' erreurs')}</p>
     {error&&<p role="alert">{error}</p>}
+    <p>© OpenStreetMap contributors, Overture Maps Foundation · <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noreferrer">Sources du bâti et ODbL 1.0</a></p>
+    {status.mode==='world'&&<details><summary>Bâti reconstitué · {preview?.houses.toLocaleString('fr-FR')??0} volumes</summary>
+      <p>En attendant les cartes, le jeu reconstitue des rues et des bâtiments à partir de la densité et de la hauteur moyenne du quartier. Les tracés et les intérieurs sont simulés. Les contours relevés ont priorité.</p>
+      <p>{fabricCredit.credit}</p><p>{fabricCredit.reference}</p>
+    </details>}
     <p>{streetCredits} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Licence des données</a></p>
   </details>;
 }

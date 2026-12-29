@@ -1,3 +1,4 @@
+import {tickService,validService,type Ward,type Yard} from './shipService';
 import {clanDeck,clanRoom,type Hatch} from './clanDeck';
 import type {SpeeState} from './simulation';
 import type {SpaceLog} from './space';
@@ -7,8 +8,9 @@ export type ShipLife=Hatch&{
   // Pressure is relative to that of the deck. A job consumes its plate at
   // dispatch. Only completion increments the shelf, once per assignment.
   job:number|null; patches:number; seal:boolean; repairs:number;
-  recovered?:number;flanks?:number;
+  recovered?:number;flanks?:number;panels?:number;
   aligned?:number;gravity?:1|0.38|0;
+  yard?:Yard;ward?:Ward;
   crew?:{enabled:boolean;started:number|null;deliveries:number;fatigue:number};
 };
 export function newLife():ShipLife{
@@ -29,7 +31,7 @@ export function inChamber(s:SpeeState){
 export function wingGravity(s:SpeeState){
   const {x,z}=s.player,{service}=clanDeck;
   return s.phase==='hangar'&&!s.hullWalk&&Math.abs(x)>service.entrance&&
-    z>service.front&&z<service.back&&clanRoom(x,z)!=='lock'&&clanRoom(x,z)!=='caisson'?
+    z>service.front&&z<service.back&&clanRoom(x,z)!=='vivarium'&&clanRoom(x,z)!=='lock'&&clanRoom(x,z)!=='caisson'?
     s.shipLife?.gravity:undefined;
 }
 export function deckHeightValid(s:SpeeState,floor:number){
@@ -70,8 +72,10 @@ function tickDuty(s:SpeeState,h:ShipLife,dt:number){
 }
 export function validLife(s:SpeeState){
   const h=s.shipLife;
-  if(!h||typeof h!=='object'||Array.isArray(h)||Object.keys(h).some(k=>!['pressure','cycle','job','patches','seal','repairs','aligned','gravity','crew','recovered','flanks'].includes(k))||
+  if(!h||typeof h!=='object'||Array.isArray(h)||Object.keys(h).some(k=>!['pressure','cycle','job','patches','seal','repairs','aligned','gravity','crew','recovered','flanks','panels','yard','ward'].includes(k))||
+    !validService(h,s.time)||
     h.recovered!==undefined&&(!Number.isInteger(h.recovered)||h.recovered<1||h.recovered>3||!h.seal)||
+    h.panels!==undefined&&(!Number.isInteger(h.panels)||h.panels<1||h.panels>127||!h.seal)||
     h.flanks!==undefined&&(!Number.isInteger(h.flanks)||h.flanks<1||h.flanks>15||!h.seal)||
     h.gravity!==undefined&&![0,.38,1].includes(h.gravity)||
     h.aligned!==undefined&&(!Number.isInteger(h.aligned)||h.aligned<0||h.aligned>7||!h.seal)||
@@ -94,6 +98,7 @@ export function tickLife(s:SpeeState,dt:number){
   const h=s.shipLife;
   if(!h)return;
   tickDuty(s,h,dt);
+  tickService(s,h,dt);
   if(h.job!==null&&s.time-h.job>=jobDuration(h)){
     h.job=null;h.patches++;
   }
@@ -107,7 +112,7 @@ export function tickLife(s:SpeeState,dt:number){
 // The helm can be vacated on a committed jump or during a quiet drift.
 // A shuttle, a live survey, an approach or a sustained drive needs its pilot.
 export function crewCanFly(log?:SpaceLog){
-  return !!log?.free&&!log.skiff&&!log.voyage?.skiff&&!log.interstellar?.skiff&&!log.berth&&!log.survey&&!log.exo&&!log.interior&&
+  return !!log?.free&&!log.skiff&&!log.voyage?.skiff&&!log.interstellar?.skiff&&!log.berth&&!log.survey&&!log.exo&&!log.interior&&!log.boarding&&
     !log.boost&&!log.pulse&&(log.order==='manual'||log.order==='brake')&&
     log.interstellar?.mode!=='docked'&&log.interstellar?.mode!=='boost'&&log.voyage?.mode!=='boost';
 }

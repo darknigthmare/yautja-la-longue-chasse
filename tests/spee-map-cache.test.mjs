@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {mapFetch} from '../app/game/spee/mapCache.ts';
+import {EarthBudget} from '../app/game/spee/earthBudget.ts';
+import {cacheOverview,mapRange,mapFetch} from '../app/game/spee/mapCache.ts';
 
 const settled = () => new Promise(r => setTimeout(r, 5));
 function shelf() {
@@ -33,3 +34,32 @@ test('les plus anciennes partent, et sans rangement tout marche encore', () => n
   assert.ok(store.kept.size <= 8 + 24, String(store.kept.size)); assert.ok(store.kept.has('t49')); assert.ok(!store.kept.has('t0'));
   assert.equal(await (await mapFetch('z', {}, {store: null})).text(), 'x'); assert.equal(await (await mapFetch('z', {}, {store: {...store, match: async () => { throw Error('fermé'); }}})).text(), 'x');
 }));
+
+test('une coupure déclarée lit aussi le catalogue et les blocs Overture déjà vus, sans lancer un seul fetch',async t=>{
+  const net=Object.getOwnPropertyDescriptor(globalThis,'navigator'),original=Object.getOwnPropertyDescriptor(globalThis,'caches');
+  const store=shelf(),signal=new AbortController().signal;
+  Object.defineProperty(globalThis,'caches',{configurable:true,value:{open:async()=>store}});
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{onLine:false}});
+  t.after(()=>{
+    if(net)Object.defineProperty(globalThis,'navigator',net);else delete globalThis.navigator;
+    if(original)Object.defineProperty(globalThis,'caches',original);else delete globalThis.caches;
+  });
+  const url='https://invalid.example/tiles.bin';
+  await store.put(url+'?segment=20-23',new Response(new Uint8Array([33,70,122,85])));
+  await store.put('catalogue',new Response('ancien'));
+  const before=cacheOverview().hits;
+  await network([],async asked=>{
+    assert.equal(await (await mapFetch('catalogue',{}, {fresh:true,store})).text(),'ancien');
+    assert.deepEqual([...await mapRange(url,20,4,signal)],[33,70,122,85]);
+    await assert.rejects(mapRange(url,15,4,signal),/hors connexion/);
+    await assert.rejects(mapFetch('vide',{}, {store}),/hors connexion/);
+    assert.deepEqual(asked,[]);
+  });
+  const b=new EarthBudget();
+  assert.equal(b.take('streets',0),undefined);
+  void b.replay;await settled();
+  assert.equal(cacheOverview().hits,before+2);
+  const a=b.take('streets',0,true);
+  assert.ok(a);assert.equal(b.metrics.active,1);
+  a('ok',64);assert.equal(b.metrics.active,0);
+});

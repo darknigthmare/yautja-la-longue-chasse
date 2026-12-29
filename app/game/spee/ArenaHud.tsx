@@ -1,19 +1,21 @@
 'use client';
 import {useState, type CSSProperties} from 'react';
-import {ARENA_EVENTS, ARENA_RIVALS, arenaTitle, arenaTuning, beaten, LESSONS, type ArenaOrder, type ArenaRegister} from './exoArena';
+import {ARENA_EVENTS, ARENA_RIVALS, arenaRival, arenaTitle, arenaTuning, beaten, LESSONS, type ArenaOrder, type ArenaRegister} from './exoArena';
 import {arenaLaws, type ArenaReadout, type ArenaResult} from './exoArenaSession';
 import base from './ReserveHud.module.css';
 import css from './ArenaHud.module.css';
 
 export type ArenaCall = {type: 'begin'; order: ArenaOrder} | {type: 'stay'} | {type: 'leave'};
-const offline = 'SPEE_EMBEDDED' in globalThis, ranks = ['I', 'II', 'III', 'IV', 'V', 'VI'], nature = {duel: 'Duel', relay: 'Relais', melee: 'Mêlée', champion: 'Champion'} as Record<string, string>;
+import {pitPortrait} from './localMedia';
+const ranks = ['I', 'II', 'III', 'IV', 'V', 'VI'], nature = {duel: 'Duel', relay: 'Relais', melee: 'Mêlée', champion: 'Champion'} as Record<string, string>;
 const fill = (k: number) => ({'--fill': Math.round(Math.max(0, Math.min(1, k)) * 100) + '%'}) as CSSProperties;
-const names = (ids: readonly string[]) => ids.map(id => ARENA_RIVALS.find(r => r.id === id)!.name).join(', ');
-/** The plates of the campaign. The offline page has none: a carved initial stands instead. */
+const names = (ids: readonly string[]) => ids.map(id => arenaRival(id)!.name).join(', ');
+/** The same campaign plates as on the cube. Guests have no rank. */
 function Face({id, dim}: {id: string; dim?: boolean}) {
-  const r = ARENA_RIVALS.find(q => q.id === id)!;
+  const r = arenaRival(id)!;
+  if(!ARENA_RIVALS.includes(r))return <b className={css.face} aria-hidden="true">{r.name[0]}</b>;
   // eslint-disable-next-line @next/next/no-img-element -- a small local plate, already compressed
-  return offline ? <b className={css.face} data-dim={dim || undefined} aria-hidden="true">{r.name[0]}</b> : <img className={css.face} data-dim={dim || undefined} src={`/game/the-pit/campaign-rivals/${id}/portrait.webp`} alt="" loading="lazy"/>;
+  return !pitPortrait(id) ? <b className={css.face} data-dim={dim || undefined} aria-hidden="true">{r.name[0]}</b> : <img className={css.face} data-dim={dim || undefined} src={pitPortrait(id)} alt="" loading="lazy"/>;
 }
 type Tab = 'career' | 'train' | 'free';
 /** The council of the arena, on the sand: tonight's bout, the training ring, those already beaten. */
@@ -55,10 +57,22 @@ export function ArenaResultPanel({result: r, call}: {result: ArenaResult; call: 
   </div></section>;
 }
 /** On the sand: who faces you, what is left of the clock, and what the ring forbids. */
-export function ArenaPanel({r, ask}: {r: ArenaReadout; ask: () => void}) {
+export function ArenaPanel({r, ask}: {r: ArenaReadout; ask: (alternate?:boolean) => void}) {
   const arrow = (turn: number) => <b className={base.arrow} style={{transform: `rotate(${turn}rad)`}} aria-hidden="true">↑</b>, b = r.bout;
+  const guest=r.guest;
+  if(!b&&guest&&!r.pyramid)return <div className={base.board+' '+css.board+' '+css.nave} data-arena="ground" data-guest={guest.id} data-guest-state={guest.stage}>
+    <div className={base.head}><strong>Nef des captifs</strong><span>Départs · {guest.free}/{guest.total}</span></div>
+    <p data-captive={guest.id}>
+      <strong>{guest.name}</strong> · {guest.stage==='sleep'?guest.what:<>{arrow(guest.bearing)} {Math.round(guest.metres)} m</>}
+    </p>
+    <p>{guest.message}{guest.remaining>0&&<> · {Math.ceil(guest.remaining)} m</>}</p>
+    <div>
+      {guest.action&&<button className={css.ask} data-guest-action="main" onClick={()=>ask()}><kbd>E</kbd> {guest.action}</button>}
+      {guest.extra&&<button className={css.ask} data-guest-action="other" onClick={()=>ask(true)}>{guest.extra}</button>}
+    </div>
+  </div>;
   if (!b) return <div className={base.board + ' ' + css.board} data-arena="ground" data-arena-hears={r.hears || undefined}><div className={base.head}><strong>La Fosse</strong><span>{r.title}</span></div>
-    {r.pyramid ? <><p data-pyramid={r.pyramid.id}><strong>{r.pyramid.name}</strong></p><p>{r.pyramid.text}</p>{r.pyramid.moving && <p data-hot={r.pyramid.next < 6 || undefined} data-pyramid-next={r.pyramid.next}>Les murs bougent dans {r.pyramid.next} s</p>}{r.pyramid.seal && <button className={css.ask} onClick={ask}><kbd>E</kbd> {r.pyramid.moving ? 'Calmer les murs' : 'Presser le sceau'}</button>}</> : r.captive ? <><p data-captive={r.captive.id}><strong>{r.captive.name}</strong> · {r.captive.what}</p><p>{r.captive.text}</p></> : r.hears ? <button className={css.ask} onClick={ask}><kbd>E</kbd> Parler au conseil</button> : <p>{arrow(r.stone.turn)} Conseil de la Fosse · {Math.round(r.stone.distance)} m</p>}</div>;
+    {r.pyramid ? <><p data-pyramid={r.pyramid.id}><strong>{r.pyramid.name}</strong></p><p>{r.pyramid.text}</p>{r.pyramid.moving && <p data-hot={r.pyramid.next < 6 || undefined} data-pyramid-next={r.pyramid.next}>Les murs bougent dans {r.pyramid.next} s</p>}{r.pyramid.seal && <button className={css.ask} onClick={()=>ask()}><kbd>E</kbd> {r.pyramid.moving ? 'Calmer les murs' : 'Presser le sceau'}</button>}</> : r.hears ? <button className={css.ask} onClick={()=>ask()}><kbd>E</kbd> Parler au conseil</button> : <p>{arrow(r.stone.turn)} Conseil de la Fosse · {Math.round(r.stone.distance)} m</p>}</div>;
   const lesson = b.kind === 'lesson', alarm = b.outside ? 'Revenez dans le cercle' : b.trap?.on ? 'Quittez la grille' : b.trap?.state === 'fire' ? 'La grille brûle' : b.trap ? 'Une grille chauffe' : '';
   return <div className={base.board + ' ' + css.board} data-arena={b.phase} data-arena-kind={b.kind} data-arena-left={b.left} data-arena-faults={b.faults} data-arena-stage={b.stage}>
     <div className={base.head}><strong>{b.name}{b.of > 1 && ` · ${b.stage + 1} sur ${b.of}`}</strong><span data-hot={b.left < 11 && b.phase === 'fight' || undefined}>{b.phase === 'fight' ? b.left + ' s' : b.phase === 'won' ? 'Gagné' : b.phase === 'lost' ? 'Perdu' : 'Attendez'}</span></div>

@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {MeshStream} from './meshStream';
+import type {MeshDraft} from './meshDraft';
 import {lineageBody} from './exoBodies';
 import {LIVE_SLOTS, livingHeat, livingMaterial, livingShade} from './exoLiving';
 import {peopleHome} from './exoPeoples';
@@ -21,6 +23,7 @@ const SLOTS = Object.entries(LIVE_SLOTS);
 /** One batch per species and per distance. A body is sculpted once, when it first comes into sight. */
 export class LivingPools {
   readonly root = new T.Group();
+  readonly stream=new MeshStream();
   private readonly pools = new Map<string, Pool>();
   private readonly closed: T.Material;
   private readonly open: T.Material;
@@ -37,12 +40,25 @@ export class LivingPools {
       const g = sculpt(), lit = open ? this.open : this.closed, draw = new T.InstancedMesh(g, lit, room);
       const slots = SLOTS.map(([name, n]) => { const a = new T.InstancedBufferAttribute(new Float32Array(room * n), n); a.setUsage(T.DynamicDrawUsage); g.setAttribute(name, a); return a; });
       draw.instanceMatrix.setUsage(T.DynamicDrawUsage); draw.setColorAt(0, new T.Color(1, 1, 1));
-      draw.customDepthMaterial = this.shade; draw.frustumCulled = false; draw.count = 0; draw.name = key;
+      draw.customDepthMaterial = this.shade; draw.frustumCulled = false; draw.count = 0; draw.visible=false; draw.name = key;
       this.root.add(draw); this.pools.set(key, p = {draw, lit, slots});
     }
     return p;
   }
-  begin() { for (const {draw} of this.pools.values()) draw.count = 0; }
+  begin() { this.stream.begin(); for (const {draw} of this.pools.values()) draw.count = 0; }
+  /** Keep the coarse mesh on screen until every buffer of the replacement
+   * is available. A shared key is built once, including for whole herds. */
+  private renderLevel(name:string,lod:number,room:number,open:boolean,draft:MeshDraft|undefined,priority:number){
+    const key=name+'/'+lod;
+    if(lod===2||!draft||this.pools.has(key))return lod;
+    const queued=this.stream.request(key,draft,GRAIN[lod],priority,mesh=>this.pool(key,room,open,()=>mesh));
+    if(!queued)return lod;
+    return lod===0&&this.pools.has(name+'/1')?1:2;
+  }
+  prime(name:string,lod:number,room:number,draft:MeshDraft,priority:number){
+    const key=name+'/'+lod;
+    if(!this.pools.has(key))this.stream.request(key,draft,GRAIN[lod],priority,mesh=>this.pool(key,room,true,()=>mesh));
+  }
   private put(p: Pool, o: T.Matrix4, tint: T.Color, l: Lineage, pose: LivePose, mark: number, scale: number) {
     const {draw, slots: [gait, mood, pattern, tone]} = p, i = draw.count;
     if (i >= draw.instanceMatrix.count) return;
@@ -53,23 +69,28 @@ export class LivingPools {
     second.set(l.hues[1]); tone.setXYZW(i, second.r, second.g, second.b, l.kingdom === 'titan' ? scale * .62 : 1);
   }
   /** Draws one individual. `heat` is the colour of its warmth when the mask reads it; `mind` what the lens of the living finds. */
-  add(l: Lineage, lod: number, o: T.Matrix4, tint: T.Color, pose: LivePose, mark = 1, scale = 1, heat?: number, mind = calm) {
-    const p = this.pool(l.id + '/' + lod, ROOM[l.kingdom][lod], l.kingdom === 'plant' || l.kingdom === 'snare' || l.kingdom === 'titan', () => lineageBody(l, GRAIN[lod]));
+  add(l: Lineage, lod: number, o: T.Matrix4, tint: T.Color, pose: LivePose, mark = 1, scale = 1, heat?: number, mind = calm, variant = l.id) {
+    const capacity=ROOM[l.kingdom],both=l.kingdom==='plant'||l.kingdom==='snare'||l.kingdom==='titan';
+    lod=this.renderLevel(variant,lod,capacity[lod],both,{kind:'life',lineage:l},(l.kingdom==='plant'?25:1)+lod*12);
+    const p = this.pool(variant + '/' + lod, lod===2?capacity[0]+capacity[1]+capacity[2]:capacity[lod], both, () => lineageBody(l, GRAIN[lod]));
     const {film} = this, hot = film !== null && heat !== undefined;
     p.draw.material = hot ? this.films[film] : p.lit;
     this.put(p, o, hot ? warmth.setHex(film === 'heat' ? heat : film === 'current' ? charged : mind) : tint, l, pose, mark, scale);
   }
   home(l: People, lod: number, o: T.Matrix4) {
+    lod=this.renderLevel('home/'+l.id,lod,24,true,{kind:'home',people:l},20+lod*20);
     this.put(this.pool('home/' + l.id + '/' + lod, 24, true, () => peopleHome(l, GRAIN[lod])), o, warmth.setRGB(1, 1, 1), l, {}, 0, 1);
   }
   /** What neither walks nor grows: same light, same weather. */
-  thing(name: string, lod: number, room: number, sculpt: (detail: number) => T.BufferGeometry, o: T.Matrix4, color: T.Color, hue: string, grain: number, seed: number) {
+  thing(name: string, lod: number, room: number, sculpt: (detail: number) => T.BufferGeometry, o: T.Matrix4, color: T.Color, hue: string, grain: number, seed: number, draft?: MeshDraft, distance=35) {
+    lod=this.renderLevel(name,lod,room,true,draft,distance+lod*12);
     const {draw, slots: [gait, mood, pattern, tone]} = this.pool(name + '/' + lod, room, true, () => sculpt(GRAIN[lod])), i = draw.count;
     if (i >= room) return;
     draw.setMatrixAt(i, o); draw.setColorAt(i, color); draw.count++;
     gait.setXYZW(i, 0, 0, 0, 0); mood.setXYZW(i, 0, 0, seed, 0); pattern.setXYZW(i, 0, .3, 0, 1); second.set(hue); tone.setXYZW(i, second.r, second.g, second.b, grain);
   }
   finish() {
+    this.stream.finish();
     for (const {draw, slots} of this.pools.values()) {
       draw.visible = draw.count > 0;
       if (!draw.count) continue;
@@ -78,6 +99,7 @@ export class LivingPools {
   }
   /** Another world, other species: the bodies of the last one leave the card. */
   clear() {
+    this.stream.clear();
     for (const {draw} of this.pools.values()) { this.root.remove(draw); draw.geometry.dispose(); draw.dispose(); }
     this.pools.clear();
   }

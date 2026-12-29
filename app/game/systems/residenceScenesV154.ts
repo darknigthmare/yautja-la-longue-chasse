@@ -97,7 +97,7 @@ export type SceneConditionV154 =
   | { k: "original" }
   | { k: "run"; actions: string[] | null }
   | { k: "rank"; ranks: string[] }
-  | { k: "never"; reason: string };
+  | { k: "foreign-guest" };
 export interface SceneTriggerV154 {
   /** Any alternative whose conditions all hold reaches the trigger. */
   any: SceneConditionV154[][];
@@ -146,7 +146,7 @@ export const TRIGGERS_V154: Readonly<Record<string, SceneTriggerV154>> = {
   "V5-HOME-CM12-S2": t(true, [{ k: "guests", min: 2 }]), // Deux témoins disponibles
   "V5-HOME-CM12-S3": t(true, [{ k: "furnish" }]), // Livraison de grand cadre
   "V5-HOME-CM13-S1": t(true, [{ k: "slot", slot: "bench" }]), // Premier usage prolongé de l’atelier
-  "V5-HOME-CM13-S2": t(true, [{ k: "never", reason: "Aucun invité d’une autre région n’existe dans le jeu : les invités sont les habitants du village." }]), // Invité venant d’une autre région
+  "V5-HOME-CM13-S2": t(false, [{ k: "foreign-guest" }]), // Invité venant d’une autre région
   "V5-HOME-CM13-S3": t(true, [{ k: "original" }]), // Objet minéral disponible
   "V5-HOME-CM14-S1": t(true, [{ k: "slot", slot: "bench" }, { k: "run", actions: null }]), // Atelier actif après un retour
   "V5-HOME-CM14-S2": t(true, [{ k: "original" }]), // Objet réparé confié
@@ -184,6 +184,8 @@ export interface SceneContextV154 extends ResidenceContextV149 {
   guestsPresent: GuestIdV150[];
   /** A visit to this house is invited or under way. */
   invitationPending: boolean;
+  /** A separate guest from an allied village, while actually seated. */
+  visitorRegionId?: string;
 }
 
 /** Guests inside `houseId` at the region tick, and whether an invitation is pending. */
@@ -220,7 +222,8 @@ function conditionMet(condition: SceneConditionV154, residence: ResidenceStateV1
       return { ok, label: condition.actions ? `dans cette sortie : ${condition.actions.map(a => ACTION_LABELS[a] ?? a).join(" ou ")}` : "retour d’une action de terrain dans cette sortie" };
     }
     case "rank": return { ok: condition.ranks.includes(context.rankId), label: "rang Elite" };
-    case "never": return { ok: false, label: condition.reason };
+    case "foreign-guest": return { ok: !!context.visitorRegionId && house.regionId !== context.visitorRegionId,
+      label: "un invité d’une autre région présent au foyer" };
   }
 }
 
@@ -242,7 +245,7 @@ export function sceneCompanyV154(scene: ResidenceSceneV149, residence: Residence
   const trigger = TRIGGERS_V154[scene.id];
   if (!trigger) return { ready: true, missing: [] };
   const groups = trigger.any.map(all => all.filter(condition =>
-    condition.k === "guests" || condition.k === "guest" || condition.k === "invitation")
+    condition.k === "guests" || condition.k === "guest" || condition.k === "foreign-guest" || condition.k === "invitation")
     .map(condition => conditionMet(condition, residence, scene.houseId, context)));
   const ready = groups.some(all => all.every(condition => condition.ok));
   return { ready, missing: ready ? [] : groups.map(all => all.filter(condition => !condition.ok)

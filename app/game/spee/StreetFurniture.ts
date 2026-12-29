@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {cityIndexes,deckHeight,side,type CitySurvey,type RoadPiece} from './planetObstacles.ts';
+import {cityIndexes,deckHeight,trackLevel,side,type CitySurvey,type RoadPiece} from './planetObstacles.ts';
 import type {Fitting} from './osmStyles.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
@@ -77,10 +77,11 @@ export class StreetFurniture{
       }
       out.push(piece);
     }
-    // The rails stand 15 cm over their stones, on the ground or on the deck of a bridge.
+    // The support and contact wire share the wheels' physical datum.
     const spot=(q:{x:number;z:number;h:number;piece?:RoadPiece;at?:number})=>{
-      const deck=q.piece?.deck;if(!deck){const p=own.project(q.x,q.z);return new T.Vector3(p.x,p.y+.2+q.h,p.z);}
-      data.refreshDeck(deck);const foot=own.foot(q.x,q.z),h=deckHeight(deck,q.piece!.offset+q.at!)+.15,k=1+h/foot.length;return new T.Vector3(q.x*k,foot.y+h+q.h,q.z*k);
+      const deck=q.piece?.deck,lift=q.piece?trackLevel(q.piece):.205;
+      if(!deck){const p=own.project(q.x,q.z);return new T.Vector3(p.x,p.y+lift+q.h,p.z);}
+      data.refreshDeck(deck);const foot=own.foot(q.x,q.z),h=deckHeight(deck,q.piece!.offset+q.at!)+lift,k=1+h/foot.length;return new T.Vector3(q.x*k,foot.y+h+q.h,q.z*k);
     };
     for(const w of wiresOf(data,i,j)){
       const a=spot(w),at=new T.Matrix4();let half=0;

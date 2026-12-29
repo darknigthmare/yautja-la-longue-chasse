@@ -1,3 +1,4 @@
+import {coverRevision} from './earthPaving.ts';
 import * as T from 'three';
 import type { PlanetFrame } from './planetFrame.ts';
 import {fieldKit} from './fieldKit.ts';
@@ -272,7 +273,7 @@ export class PlanetGround {
     this.cover.update(chart,eye.x,eye.z,agl,time,frame.thermal,visibility?.camera);
     this.grass.update(chart,eye.x,eye.z,agl,time,frame.thermal,frame.onFoot,visibility?.camera);
     // Finer relief just arrived, the ground was dug, or a place was built: what grows is set on it again.
-    const yards=fieldKit().snapshot().sites,relief=planetDemRevision()+':'+cutRevision()+yards.map(y=>','+y.lat+y.lon+!!y.base).join('');this.woods.yards=this.crops.yards=yards;
+    const yards=fieldKit().snapshot().sites,relief=planetDemRevision()+':'+cutRevision()+':'+coverRevision()+yards.map(y=>','+y.lat+y.lon+!!y.base).join('');this.woods.yards=this.crops.yards=yards;
     if(this.relief!==relief){this.relief=relief;this.grass.uproot();this.crops.uproot();this.woods.uproot();}
     const hull=frame.ship?chart.project(...this.place(chart,frame.ship.lat,frame.ship.lon)):!frame.onFoot&&agl<42?eye:null;
     this.woodland.handover=agl<900?this.woods.reach*.84:0;

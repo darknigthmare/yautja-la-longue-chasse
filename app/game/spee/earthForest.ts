@@ -1,3 +1,4 @@
+import {paving,coverRevision} from './earthPaving.ts';
 import {MathUtils} from 'three';
 import {cityIndexes,cityPaving,citySurveys} from './planetObstacles.ts';
 import {fieldAt,groundAt,townAt} from './streamedRegions.ts';
@@ -53,7 +54,7 @@ export const heartOf=(row:number,col:number)=>spotOf(row,col,.5,.5);
 const country=new Map<string,boolean>();let mapped=-1;
 /** Whether the woods of the open country hold this cell: outside every survey, or in a tile where nothing is built. */
 export function wild(row:number,col:number){
-  const revision=planetDemRevision();
+  const revision=planetDemRevision()+coverRevision();
   if(revision!==mapped||country.size>20000){mapped=revision;country.clear();}
   const key=row+':'+col;let is=country.get(key);
   if(is===undefined){
@@ -73,9 +74,10 @@ export function treesIn(row:number,col:number):Tree[]{
     if(p.wet||p.shore<4||p.harbour&&p.harbour>.3)continue;
     const here=geoToECEF({...at,altitude:0}),land=groundAt(at.lat,at.lon),grove=patch(here,58,1)*.72+patch(here,17,2)*.28;
     // Orchards are planted with the towns. A surveyed wood has no clearing but its own.
+    if(paving(at.lat,at.lon,land?.kind??'')>.42)continue;
     if(land?.kind==='orchard'||fieldAt(at.lat,at.lon)?.area.kind==='vineyard')continue;
     const low=land?.kind==='scrub';
-    const biome=surfaceBiome(at.lat,at.lon,p.height),open=biome==='forest'&&land?.woods?'grass':biome;
+    const biome=surfaceBiome(at.lat,at.lon,p.height,false),open=biome==='forest'&&land?.woods?'grass':biome;
     if(land?.kind==='forest'&&p.height>2450)continue;
     const stand=standOf(land?.kind==='park'?'grass':land?.kind||open,at.lat,p.height,p.shore,land?.kind==='forest'?.4+.3*grove:grove);
     if(!stand||hash(u,v,3)>stand[1])continue;
@@ -94,7 +96,7 @@ export const cleared=(p:LatLon,yards:readonly Yard[])=>yards.some(y=>Math.abs(y.
 const near=new Map<string,Tree[]>();let ground='';
 /** The trunk that a walker of `radius` metres would enter here, with the distance to keep. None around the ship or a built place. */
 export function trunkAt(p:LatLon,ship:LatLon|null,yards:readonly Yard[],radius=.34):{tree:Tree;keep:number}|null{
-  const relief=planetDemRevision()+':'+cutRevision();if(relief!==ground||near.size>64){ground=relief;near.clear();}
+  const relief=planetDemRevision()+':'+cutRevision()+':'+coverRevision();if(relief!==ground||near.size>64){ground=relief;near.clear();}
   const c=cellOf(p.lat,p.lon),edge=2.2/cellSide;
   for(let j=c.v<edge?-1:0;j<=(c.v>1-edge?1:0);j++){
     const r=cellOf(p.lat,p.lon,c.row+j);

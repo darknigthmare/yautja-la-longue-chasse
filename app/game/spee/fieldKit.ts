@@ -133,7 +133,7 @@ export function fieldDeposits(observer:Observer,state:Kit,distance=32):Deposit[]
 }
 
 function foot(f:PlanetFlight){
-  if(!point(f)||f.onFoot!==true||!f.ship||!point(f.ship)||f.recall||f.landing||f.agl!==0||
+  if(!point(f)||f.onFoot!==true||f.deck==='train'||f.deck==='tunnel'||!f.ship||!point(f.ship)||f.recall||f.landing||f.agl!==0||
       !Number.isFinite(f.ship.heading)||insideShip(f.ship,f)||
       !Number.isFinite(f.heading)||!Number.isFinite(f.altitude))return false;
   const terrain=surfacePoint(f.lat,f.lon);

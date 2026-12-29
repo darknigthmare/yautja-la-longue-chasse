@@ -10,6 +10,13 @@ import {
   OPEN_WORLD_V231, sampleTerrainV231, type TerrainPointV231,
 } from './homeworldTerrainV231';
 
+/** Graphic widths in the unprojected V231 plan. Both the campaign and
+ * the spherical surface refer to these original widths. */
+export const WAYSTATION_WIDTHS: Readonly<Record<HomeworldRegionIdV68, number>> = {
+  'cold-crown': 180, 'storm-chain': 165, 'leviathan-coast': 180, 'forbidden-reserve': 160,
+  'luminous-marshes': 175, 'pillar-jungle': 180, 'glass-desert': 180, 'thermal-caves': 160,
+  'ash-marches': 170, 'first-city-ruins': 160,
+};
 export type ExplorationKindV232 = 'camp' | 'vista' | 'cache' | 'archive';
 export interface ExplorationSiteV232 extends TerrainPointV231 {
   id: string; districtId: string; region: HomeworldRegionIdV68;
@@ -164,8 +171,11 @@ export function footMeleePriorityV232(state: Pick<OpenWorldStateV225, 'x' | 'y' 
   return state.mode === 'foot' && enemy.phase === 'attack' && Math.hypot(enemy.x - state.x, enemy.y - state.y) < 75
     && Math.max(0, state.hitCooldownLife - cooldownBudget) === 0;
 }
+export type ExplorationWorldV232 = Pick<OpenWorldStateV225, 'x' | 'y' | 'explorationVersion' | 'worldVersion'
+  | 'exploration' | 'discovered' | 'speed' | 'mode' | 'health' | 'condition' | 'enemies' | 'hitCooldownLife'
+  | 'log' | 'energy' | 'heat' | 'looted' | 'prayed'>;
 /** One rule for the simulation and its contextual prompt. The walkable route must reach the same elevation. */
-export function explorationInteractionV232(state: OpenWorldStateV225, terrainSample: typeof sampleTerrainV231 = sampleTerrainV231): ExplorationInteractionV232 | null {
+export function explorationInteractionV232(state: ExplorationWorldV232, terrainSample: typeof sampleTerrainV231 = sampleTerrainV231): ExplorationInteractionV232 | null {
   if (state.explorationVersion !== 232 || state.worldVersion !== 231 || !state.exploration) return null;
   const site = nearestExplorationSiteV232(state, 300); if (!site) return null;
   const known = state.discovered.includes(site.id), spent = state.exploration?.restedSites.includes(site.id);
@@ -187,7 +197,7 @@ export function explorationInteractionV232(state: OpenWorldStateV225, terrainSam
 }
 
 /** Called only after combat/door priority. A held key consumes the site interaction without repeating it. */
-export function interactExplorationV232(state: OpenWorldStateV225, pressed: boolean, events: OpenEventV225[],
+export function interactExplorationV232(state: ExplorationWorldV232, pressed: boolean, events: OpenEventV225[],
   terrainSample: typeof sampleTerrainV231 = sampleTerrainV231): boolean {
   const interaction = explorationInteractionV232(state, terrainSample);
   if (!interaction || Math.hypot(state.x - interaction.site.x, state.y - interaction.site.y) > interaction.site.radius) return false;

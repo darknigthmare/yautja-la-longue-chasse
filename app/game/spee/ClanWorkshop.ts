@@ -1,9 +1,12 @@
 import * as T from 'three';
+import {deliveryWay} from './Vivarium';
+import {vivarium} from './vivariumPlan';
 import {ClanPlant} from './ClanPlant';
 import {jobDuration,deliverySeconds,type ShipLife} from './shipLife';
 import {Panels} from './Panels';
 import {benches,clanDeck} from './clanDeck';
-import {animateHunter} from './models';
+import {readyPatient,wardSeconds} from './shipService';
+import {animateHunter,createHunter} from './models';
 import {hold,yautja} from './yautjaHunter';
 import {riteTime,type Watch} from './clanWatch';
 
@@ -23,9 +26,14 @@ function workshop(){
     box(iron,cx,-.10,mid,length,.2,depth);
     box(iron,cx,d.high+.1,mid,length,.2,depth);
     for(const z of [d.front,d.back]){
-      box(coal,cx,d.high/2,z,length, d.high,.18);
+      const arch=s>0&&z===d.back;
+      if(arch){
+        for(const [a,b] of [[d.entrance,vivarium.mouth-vivarium.half],[vivarium.mouth+vivarium.half,d.end]])
+          box(coal,(a+b)*.5,d.high/2,z,b-a,d.high,.18);
+      }else box(coal,cx,d.high/2,z,length,d.high,.18);
       for(let i=0;i<16;i++){
         const sx=x(d.entrance+.4+i*.82),q=z===d.front?1:-1;
+        if(arch&&Math.abs(sx-vivarium.mouth)<vivarium.half+.39)continue;
         box(i%2?steel:iron,sx,1.93,z+q*.11,.75,3.8,.18);
         for(let j=0;j<5;j++)box(coal,sx,2.52+j*.17,z+q*.21,.65,.065,.09);
         box(hue,sx,3.61,z+q*.23,.64,.035,.04,true);
@@ -102,6 +110,30 @@ function workshop(){
 // Motion follows simulation time, including on reload. Both caretakers move
 // through the centre of their bulkhead opening, away from the work benches.
 export function duty(i:number,time:number,w?:Watch,life?:ShipLife){
+  if(i===0&&life?.ward?.patient){
+    const t=life.ward.patient.elapsed,u=Math.min(1,t/5,(wardSeconds-t)/5);
+    // Come from the same lane that the medic was walking at admission.
+    const start=(time+(t<5?-t:wardSeconds-t))%30;
+    const k=Math.min(1,(start%15)/5.5);
+    const from=-9.15-8.8*(start>=15?1-k:k);
+    const x=from+(-8.04-from)*Math.min(1,u*1.6);
+    return {x,z:62.68-3.52*Math.max(0,(u-.625)/.375),yaw:u<.625?(t>wardSeconds/2?PI/2:-PI/2):u<.98?0:1.36,
+      moving:u<1,hand:u===1};
+  }
+  if(i===3&&life?.yard?.job){
+    const t=life.yard.job.elapsed;
+    // The carrying lane is inside all three open bulkheads. The stores
+    // keeper uses the opposite side of the same gangway.
+    const home=25.26+.92*cos(time*PI/6);
+    const path=[[0,home,61.16],[1,24.5,61.37],[5,18.55,61.37],[6,18.55,60.38],[8,18.55,60.38],
+      [8.6,18.55,61.37],[11,12.64,61.37],[12,12.64,59.22],[17,12.64,59.22],[18.4,12.64,61.37],
+      [26,25.39,61.37],[27,25.39,60.97],[31,25.39,60.97],[32,home,61.16]];
+    let i=1;
+    while(i<path.length-1&&path[i][0]<=t)i++;
+    const [a,x,z]=path[i-1],[b,v,w]=path[i],u=(t-a)/(b-a),moving=x!==v||z!==w;
+    const paused=life.job!==null||!life.patches;
+    return {x:x+(v-x)*u,z:z+(w-z)*u,yaw:moving?Math.atan2(x-v,z-w):t<=8?.74:t<=17?1.31:.56,moving:moving&&!paused,hand:!moving&&!paused};
+  }
   if(i===3){
     const age=life?.job!=null?time-life.job:Infinity;
     // Keep a free lane between the panel and the outgoing gangway. The
@@ -136,6 +168,9 @@ export class ClanWorkshop{
   private plant=new ClanPlant();
   readonly actors=new T.Group();
   private crew:T.Group[]=[];
+  private patient?:T.Group;
+  private dressing?:T.Mesh<T.TorusGeometry,T.MeshBasicMaterial>;
+  private parcel?:T.Group;
   private ring=new T.Mesh(new T.RingGeometry(1.72,1.8,64).rotateX(-PI/2),new T.MeshBasicMaterial({color:amber,toneMapped:false}));
   private marks: T.Mesh[]=[];
   private lock=new T.Mesh(new T.TorusGeometry(.23,.044,8,24),
@@ -154,7 +189,7 @@ export class ClanWorkshop{
     }
     this.ring.position.set(0,.035,85.5);
     this.lock.position.set(16.9,1.37,59.49);
-    this.service.add(this.lock,this.plant.root);
+    this.service.add(this.lock,this.plant.root,deliveryWay());
     this.root.add(this.actors,this.service,b.build('return-circle'),this.ring);
   }
   update(p:{x:number;z:number},time:number,w?:Watch,life?:ShipLife,arms?:import('./exoArsenal').Loadout){
@@ -166,6 +201,26 @@ export class ClanWorkshop{
     this.ring.scale.setScalar(ceremony?1+.03*Math.sin(time*4):1);
     const count=Math.min(12,w?.marks.length??0);
     for(let i=0;i<12;i++)this.marks[i].visible=i<count;
+    const side=life?.ward?.patient?.side??(life&&readyPatient(life));
+    if(this.patient)this.patient.visible=false;
+    if(this.dressing)this.dressing.visible=false;
+    if(side&&Math.hypot(p.x+10.3,p.z-58.65)<19){
+      if(!this.patient){
+        const casualty=this.patient=createHunter(true);
+        casualty.name='Infirmerie · rapatriement';
+        casualty.position.set(-9.19,1.51,58.65);
+        casualty.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(
+          new T.Vector3(0,0,1),new T.Vector3(-1,0,0),new T.Vector3(0,-1,0)));
+        this.dressing=new T.Mesh(new T.TorusGeometry(.773,.018,6,36,PI).rotateY(PI/2),new T.MeshBasicMaterial({color:mint}));
+        this.service.add(casualty,this.dressing);
+      }
+      this.patient.visible=true;
+      animateHunter(this.patient,time,false,false);
+      const a=life?.ward?.patient?.elapsed??0;
+      this.dressing!.visible=true;
+      this.dressing!.position.set(-10.3+.68*sin(a*1.44),1.042,58.65);
+      this.dressing!.material.color.setHex(life?.ward?.patient?mint:amber);
+    }
     let made=false;
     for(let i=0;i<4;i++){
       const pose=duty(i,time,w,life),dist=Math.hypot(pose.x-p.x,pose.z-p.z);
@@ -181,6 +236,19 @@ export class ClanWorkshop{
       actor.rotation.y=pose.yaw;
       animateHunter(actor,time+i,pose.moving,false,pose.moving?1.6:0);
       hold(actor,1,!pose.hand);
+      if(i===3){
+        if(!this.parcel){
+          const kit=new Panels();
+          kit.box(steel,0,0,0,.54,.38,.25);
+          for(const j of [-1,1])kit.box(brass,j*.18,0,0,.045,.408,.27);
+          kit.box(mint,0,.03,.13,.21,.06,.015,true);
+          this.parcel=kit.build('Cassette de réparation');
+          this.parcel.position.set(0,.32,.28);
+          actor.children[0].add(this.parcel);
+        }
+        const t=life?.yard?.job?.elapsed??0;
+        this.parcel.visible=t>7&&t<29;
+      }
       if(pose.hand){
         const body=actor.children[0];
         body.getObjectByName('shoulder1')!.rotation.x=1.05;

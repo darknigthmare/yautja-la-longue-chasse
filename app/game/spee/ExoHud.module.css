@@ -39,3 +39,7 @@
 .leap em {font-style:normal;color:#9fc4bf}
 /* While the hands work on a body the picture says everything. */
 .atWork>*:not([data-rites]) {opacity:0;pointer-events:none;transition:opacity .25s}
+@media (max-width:930px),(max-height:580px){
+  .place[data-civic-strip],section>div[data-civic-strip]{display:none}
+}
+.place[data-region-walk]{display:none}

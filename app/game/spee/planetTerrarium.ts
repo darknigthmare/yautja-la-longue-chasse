@@ -1,4 +1,4 @@
-import {earthBudget} from './earthBudget.ts';
+import {earthBudget,type EarthBudget,type ReleaseMapSlot} from './earthBudget.ts';
 import {wrapLongitude} from './geo.ts';
 import {mapFetch} from './mapCache.ts';
 import type {DemPosition} from './planetDemWindow.ts';
@@ -138,7 +138,7 @@ function sample(w:Window,m:Mosaic,xPos:number,yPos:number,lat:number,source:stri
     resolutionM:Math.max(.01,Math.round(Math.cos(lat*rad)*40075016.686/(size*w.n)*(w.zoom>15?100:1))/(w.zoom>15?100:1)),source};
 }
 
-export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.now()){
+export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.now(),budget?:EarthBudget){
   const cache=new Map<number,Float32Array>();
   let local:ReturnType<typeof indexTerrarium>|undefined;
   let online=false,active=false,reset=false,revision=0,retryAt=0;
@@ -160,7 +160,7 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
     if(value!==online||local)select(value?'world':null);
   }
 
-  async function load(w:Window) {
+  async function load(w:Window,release?:ReleaseMapSlot) {
     const controller=new AbortController();
     const {signal}=controller;
     inFlight={window:w,controller};
@@ -188,16 +188,20 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
       }
     }
     try {
-      await Promise.all([worker(),worker()]);
+      // A remote window occupies one shared HTTP lane. Local files can
+      // still decode two at a time without delaying street or photo traffic.
+      if(release)await worker();
+      else await Promise.all([worker(),worker()]);
       if(reset||!windows.includes(w))return;
       w.pending=assemble(w.x,w.y,results);
       w.errors=expected-(w.pending?.count??0);
       if(w.errors&&!local){
-        w.due=now()+30000;
+        w.due=now()+(budget?.offline?5000:30000);
         if(!w.pending)retryAt=w.due;
       }
     } finally {
       clearTimeout(timeout);
+      release?.(reset||!windows.includes(w)?'cancelled':w.errors&&!w.pending?'failed':'ok',now());
       inFlight=undefined;
     }
   }
@@ -263,10 +267,13 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
         w.active=w.pending??undefined;
         w.pending=undefined;
       }
-      // Without a network nothing is asked for: the windows wait.
-      if(!inFlight&&time>=retryAt&&(local||!earthBudget.offline)){
+      // With no network only a populated persistent cache may be read.
+      if(!inFlight&&time>=retryAt&&(local||!earthBudget.offline||budget?.replay)){
         const w=windows.find(w=>time>=w.due);
-        if(w)void load(w);
+        if(w){
+          const slot=local?undefined:budget?.take('relief',time,true);
+          if(local||!budget||slot)void load(w,slot);
+        }
       }
     }
     if(changed){revision++;active=windows.some(w=>w.active);}

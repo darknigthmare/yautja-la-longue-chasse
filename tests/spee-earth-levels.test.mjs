@@ -273,6 +273,89 @@ test('the open door, three storeys and two opposed flights form one retraceable 
   assert.ok(isPlanetFlight(recovered));
 });
 
+
+test('a flat terrace has a real stairwell, three landings and a safe descent, including a save on the roof',async t=>{
+  storage(t);
+  const {roomOf,localPoint,hatch,furnishings}=await import('../app/game/spee/planetRooms.ts');
+  const {districtGeometry}=await import('../app/game/spee/cityArchitecture.ts');
+  const d=install(t,[{id:'arcade',height:9.6,levels:3,ring:rectangle(),roofShape:'flat'}]);
+  const b=d.building([...d.cells.values()][0].buildings[0]);
+  const room=roomOf(b);
+  assert.equal(hatch(room).length,4);
+  const s=walker(),shift=(s,d)=>stepFlight(s,{...idle,right:-Math.sign(d),sprint:true},Math.abs(d)/(7.2*16));
+  walk(s,27);
+  assert.match(entranceHint(s.lat,s.lon,s.altitude,s.deck),/escalier vers le toit/);
+  shift(s,2.45);walk(s,16,-1);shift(s,-2.45);walk(s,16);
+  assert.equal(s.deck,'roof');close(s.altitude,b.roof);
+  assert.ok(isPlanetFlight(s));assert.ok(saveFlight(s));
+  const back=restoreFlight();assert.equal(back.deck,'roof');
+  walk(back,16,-1);
+  assert.equal(back.deck,'inside');close(back.altitude,room.base+6.4);
+  shift(back,2.45);walk(back,16);shift(back,-2.45);walk(back,27,-1);
+  assert.equal(back.deck,undefined);assert.ok(distance(back)<13);
+  for(const a of furnishings(room,1)){
+    const pos=localPoint(room,a.u,a.v),[lon,lat]=point(pos.x,pos.z);
+    assert.equal(footing({lat,lon},room.base+room.floor,.2,true),undefined);
+    assert.ok(occupiedAt({lat,lon},room.base+room.floor+.4,room.base+room.floor+2.35,.2));
+  }
+  const geo=districtGeometry(d,[b],'all');
+  const p=geo.getAttribute('position'),index=geo.getIndex();
+  let area=0;
+  for(let i=0;i<index.count;i+=3){
+    const tri=[i,i+1,i+2].map(j=>index.getX(j));
+    if(tri.some(j=>geo.getAttribute('district').getX(j)!==4||Math.abs(p.getY(j)-b.roof)>.002))continue;
+    const [a,c,e]=tri.map(j=>({x:p.getX(j),z:p.getZ(j)}));
+    area+=Math.abs((c.x-a.x)*(e.z-a.z)-(c.z-a.z)*(e.x-a.x))*.5;
+  }
+  // Measure only the slab, independent of the cornice and the flush upper tread.
+  close(area,16*20-2.12*(room.end-room.start),.08);
+  geo.dispose();
+});
+
+test('rooftop services follow inferred parcels, stay clear of doors and collide at their rendered height',async t=>{
+  const {appliances,roofContact,serviceFaces}=await import('../app/game/spee/roofServices.ts');
+  const {localAxes,roomOf}=await import('../app/game/spee/planetRooms.ts');
+  const {districtGeometry}=await import('../app/game/spee/cityArchitecture.ts');
+  const lot={id:'atelier-8',ring:rectangle(-8,8,18,57),height:9.85,estimated:true};
+  const d=install(t,[lot]);
+  const b=d.building([...d.cells.values()][0].buildings[0]),room=roomOf(b);
+  assert.ok(room?.terrace);
+  const styles=new Set();
+  for(let i=0;i<150;i++){
+    const house={...b,id:'toit-'+i};
+    const items=appliances(house);
+    assert.deepEqual(items,appliances({...house}));
+    assert.ok(items.length<=2);
+    for(const h of items){
+      styles.add(h.kind);
+      const vertices=[];
+      for(const fine of [true,false]){
+        serviceFaces(h,b.roof,fine,(a,b,c,d,lo,hi)=>vertices.push([a,lo],[b,lo],[c,hi],[d,hi]));
+      }
+      close(Math.max(...vertices.map(v=>v[1])),b.roof+h.height);
+      assert.ok(vertices.every(([p])=>Math.abs(p.x)<8&&p.z>=18&&p.z<=57));
+      close(roofContact(house,h.x,h.z,0),h.height);
+    }
+  }
+  assert.deepEqual([...styles].sort(),['plant','solar','tank','vent']);
+  for(const flag of [{minHeight:5},{roofShape:'gabled'},{closed:true},{estimated:false},{clipped:true},{holes:[b.ring]}])
+    assert.equal(appliances({...b,...flag}).length,0);
+  assert.ok(appliances(b).length);
+  for(const h of appliances(b)){
+    const {u,v}=localAxes(room,h.x,h.z);
+    assert.ok(u< -2.2||u>4.74||v<room.start-2||v>room.end+2);
+    const [lon,lat]=point(h.x,h.z);
+    close(flightRoof(lat,lon,.2),b.roof+h.height);
+    assert.equal(footing({lat,lon},b.roof,.1,true),undefined);
+  }
+  for(const lod of ['all','shell']){
+    const geo=districtGeometry(d,[b],lod);
+    assert.ok(geo.getAttribute('district').array.includes(17));
+    geo.computeBoundingBox();assert.ok(geo.boundingBox.max.y>b.roof);
+    geo.dispose();
+  }
+});
+
 test('the upper deck honours supplied elevation and clearance tags independently of road regulations',async t=>{
   const {streetStyle}=await import('../app/game/spee/osmStyles.ts');
   const parse=tags=>streetStyle(k=>tags[k],true);

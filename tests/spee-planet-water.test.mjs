@@ -23,7 +23,7 @@ test('One level and one metadata record apply to every part of each lake',()=>{
     assert.ok(source&&p.name&&p.rings.length>0&&Number.isFinite(p.referenceLevel));
     assert.equal(p.estimated,source.level===null);
     if(!p.estimated) assert.equal(p.referenceLevel,source.level);
-    assert.equal(p.level,Math.max(.1,p.referenceLevel));
+    assert.equal(p.level,p.referenceLevel);
     assert.equal(p.reservoir,source.reservoir);
     assert.equal(p.alkaline,source.alkaline);
     if(levels.has(p.id)) assert.equal(levels.get(p.id),p.level);
@@ -37,7 +37,7 @@ test('One level and one metadata record apply to every part of each lake',()=>{
 test('Known basins include mountain lakes, salt water and a reservoir with a constant model level',()=>{
   for(const [lat,lon,name,level] of [
     [46.45,6.6,'Léman',372],[47.6,-87,'Supérieur',184],[53,107.8,'Baïkal',455],
-    [-16,-69.35,'Titicaca',3812],[23.25,32.85,'Nasser',183],[31.5,35.5,'mer Morte',.1],
+    [-16,-69.35,'Titicaca',3812],[23.25,32.85,'Nasser',183],[31.5,35.5,'mer Morte',-422],
   ]) {
     const sample=inlandWater(lat,lon);
     assert.ok(sample&&sample.distance<0,name);
@@ -49,7 +49,7 @@ test('Known basins include mountain lakes, salt water and a reservoir with a con
   assert.ok(inlandWater(40.9,-112.6).alkaline);
   assert.ok(inlandWater(31.5,35.5).referenceLevel<0);
   assert.ok(inlandWater(42,51).referenceLevel<0);
-  assert.equal(inlandWater(42,51).level,.1);
+  assert.equal(inlandWater(42,51).level,-28);
 });
 
 test('Shores give a signed metric distance with an exact zero, stable saturation and no false sea hits',()=>{
@@ -75,7 +75,7 @@ test('Dateline-crossing ring and opposite-side hole are continuous across wrappe
   const {find}=createWaterIndex([basin]);
   for(const lon of [-540,-180,180,540]) {
     assert.equal(find(0,lon),null);
-    assert.equal(find(.5,lon).level,.1);
+    assert.equal(find(.5,lon).level,-12);
     assert.equal(find(.5,lon).referenceLevel,-12);
     assert.equal(find(.5,lon).distance,-WATER_RANGE);
   }

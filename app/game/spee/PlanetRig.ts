@@ -10,6 +10,7 @@ import { tangent } from './planetGrid';
 import { WELL_Z, WINCH_LINE, type PlanetFrame } from './planetFrame';
 import { animateHunter, createShip, FlightPose, landingConfiguration, setShipFlying } from './models';
 import { Deployment } from './Deployment';
+import {VisorView} from './VisorView';
 import { PlanetScout } from './PlanetScout';
 import { PilotSeat,mounting } from './PilotSeat';
 import { RescueWinch,recoveryPath } from './RetrievalRig';
@@ -283,6 +284,7 @@ export class PlanetActors {
   readonly ship:T.Group;
   readonly eye:ReturnType<typeof pilotEye>;
   private readonly observer:PlanetScout;
+  private readonly visor=new VisorView(this.root);
   private readonly scout:T.Group;
   private readonly wake=new EntryWake();
   private readonly plantFeet:ReturnType<typeof walkingRig>;
@@ -378,12 +380,12 @@ export class PlanetActors {
     return plane;
   }
 
-  private walk(f:PlanetFrame,camera:T.PerspectiveCamera,sun:T.Vector3,dt:number,turn:number,reset:boolean,course:number) {
+  private walk(f:ShuttleFrame,camera:T.PerspectiveCamera,sun:T.Vector3,dt:number,turn:number,reset:boolean,course:number) {
     const {ship,scout}=this;
     const anchor=f.ship;
     const recall=f.recall;
     const lift=recall?.lift??0;
-    const exiting=!!anchor&&!recall&&f.third&&this.transition<1.45&&f.speed<.15;
+    const exiting=!!anchor&&!recall&&!f.passenger&&f.third&&this.transition<1.45&&f.speed<.15;
     if(!exiting) this.transition=Infinity;
     let hover=exiting?3*(1-smoothstep(this.transition,0,.49)):0;
     if(anchor&&recall){
@@ -413,6 +415,10 @@ export class PlanetActors {
     }else ship.visible=false;
     if(!recall)ship.position.y+=hover;
     const path=recall&&recoveryPath(recall);
+    if(f.passenger){
+      this.contact.visible=scout.visible=this.observer.view.visible=false;
+      return hover;
+    }
     scout.position.set(0,f.altitude+lift,0);
     scout.rotation.set(0,-f.heading,0);
     if(recall&&path&&lift>0){
@@ -481,9 +487,17 @@ export class PlanetActors {
   }
 
   /** Another hunter walks out of the same ship. */
-  wear(id?:string){this.hunterVision.swap(()=>this.observer.wear(id));}
+  private garment='';
+  wear(id?:string){
+    this.garment='';
+    this.hunterVision.swap(()=>this.observer.wear(id));
+  }
 
   update(f:ShuttleFrame,sun:T.Vector3,camera:T.PerspectiveCamera) {
+    if(f.onFoot&&f.outfit&&this.garment!==f.outfit.id+':'+f.outfit.key){
+      this.garment=f.outfit.id+':'+f.outfit.key;
+      this.hunterVision.swap(()=>this.observer.wear(f.outfit!.id,f.outfit));
+    }
     const {ship,attitude}=this;
     const prev=this.previous;
     const consecutive=prev&&f.time>=prev.time&&f.time-prev.time<.5;
@@ -539,6 +553,17 @@ export class PlanetActors {
       if(!f.third)ship.position.copy(this.eye).negate().applyQuaternion(ship.quaternion).add(camera.position);
     }else agl=this.walk(f,camera,sun,dt,turn,!consecutive||!!switching,Math.atan2(vx,-vz));
     this.winch.update(f,ship,this.scout);
+    this.visor.update(this.scout,f.visor,p=>{
+      if(f.passage||p.practice||p.system!=='sol'||Math.abs(f.lat-p.lat)>.0013||f.agl>110)return;
+      const altitude=p.deck?p.height:surfaceHeight(p.lat,p.lon);
+      const q=geoToENU({lat:p.lat,lon:p.lon,altitude},position);
+      if(Math.hypot(q.east,q.north)>120||Math.abs(q.up-f.altitude)>112)return;
+      const pos=new T.Vector3(q.east,q.up,-q.north),yaw=p.heading;
+      if(p.deck)return {pos,yaw};
+      const {x,z}=pos,project=tangent(f.lat,f.lon).project,d=.17;
+      const normal=new T.Vector3(project(x-d,z).y-project(x+d,z).y,2*d,project(x,z-d).y-project(x,z+d).y).normalize();
+      return {pos,yaw,normal};
+    });
     const bay=recall&&recoveryPath(recall);
     const mount=bay&&mounting(bay.walk,0,WELL_Z,this.eye);
     const indoor=!!bay&&bay.seat>0;
@@ -605,6 +630,7 @@ export class PlanetActors {
 
   dispose() {
     this.root.removeFromParent();
+    this.visor.dispose();
     this.effects.dispose();
     this.instruments.dispose();
     this.shipVision.dispose();

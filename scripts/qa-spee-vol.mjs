@@ -57,6 +57,10 @@ try{
   const goal=await select.locator('option').evaluateAll(l=>l.map(o=>[o.value,o.textContent]).find(o=>/Planète inconnue/.test(o[1]))[0]);
   await select.selectOption(goal);
   assert.ok(await aim(goal),'the nose finds '+goal);
+  await page.locator('[data-flight-units="si"]').waitFor();
+  assert.match(await speed(),/m\/s$/);
+  await page.locator('[data-flight-units="si"]').click();
+  await page.locator('[data-flight-units="clan"]').waitFor();
   assert.match(await aimed.innerText(),/inconnue[\s\S]*(u|ks|Mks)/);await capture('261-inconnue');
   await hold(['w'],4200);console.log(await speed());assert.match(await speed(),/^3\d\d u\/s$/);await capture('262-croisiere');
   await page.keyboard.down('Shift');await page.waitForTimeout(5200);const fast=await speed();await capture('263-acceleration');await page.keyboard.up('Shift');

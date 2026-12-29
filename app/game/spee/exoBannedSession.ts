@@ -95,14 +95,19 @@ export class ExoBannedSession {
   /** The fallen one lies at hand: the confirm key belongs to them. */
   target(log: SpaceLog) { const p = this.foe?.mode === 'down' ? this.around(log) : null; return !!p && rangeTo(p.e, this.foe!.at, p.radius).distance < end.handM; }
   /** The call to a duel. False when there is no one to hear it. */
-  call(log: SpaceLog): WildTurn | null {
+  call(log: SpaceLog,lower?:()=>{ok:boolean;text:string}): WildTurn | null {
     const p = this.foe && this.around(log);
-    if (!p || !callBanned(this.foe!, this.reads(p))) return null;
+    if(!p)return null;
+    const reads=this.reads(p);
+    if(!mayCall(this.foe!,reads))return null;
+    const order=lower?.();
+    if(order&&!order.ok)return {text:order.text,good:false};
+    if(!callBanned(this.foe!,reads))return null;
     this.cues.push({type: 'sworn', at: this.foe!.at});
     return {text: this.foe!.who.name + ' relève le défi · Masques bas, lames seules', good: true};
   }
 
-  step(log: SpaceLog, jd: number, seconds: number, now: {events: readonly ExoHuntEvent[]; dodging: boolean; veiled: boolean; holding: boolean; busy: boolean}): WildTurn | null {
+  step(log: SpaceLog, jd: number, seconds: number, now: {events: readonly ExoHuntEvent[]; dodging: boolean; veiled: boolean; holding: boolean; busy: boolean; raised?:boolean}): WildTurn | null {
     const world = exoWorldOf(log), key = world ? world.system + '/' + world.body : '';
     if (key !== this.place) { this.reset(); this.place = key; }
     const p = this.around(log), who = world && (this.foe?.who ?? this.follower(world));
@@ -129,7 +134,7 @@ export class ExoBannedSession {
     const near = now.events.some(v => v.type === 'burst' && v.kind === 'shock' && rangeTo(v.at, s.at, radius).distance < 14);
     const {harm, cues} = stepBanned(s, seconds, {...reads, dodging: now.dodging, veiled: now.veiled, still: e.motion < .05, holding: now.holding, weapon: blow?.struck ? undefined : blow?.weapon, reachM: blow?.reachM ?? 0, arc: blow?.arc ?? 0, damage: blow?.damage ?? 0,
       parried: now.events.some(v => v.type === 'parried' && v.id === 'banni'), stunned: near,
-      unfair: blow?.weapon === 'plasma' || now.events.some(v => v.type === 'cloak' && v.on || v.type === 'tech' && v.state === 'used' && !FAIR.has(v.kind) || v.type === 'gadget' && v.state === 'thrown')});
+      unfair: !!now.raised || blow?.weapon === 'plasma' || now.events.some(v => v.type === 'cloak' && v.on || v.type === 'tech' && v.state === 'used' && !FAIR.has(v.kind) || v.type === 'gadget' && v.state === 'thrown')});
     this.harm.push(...harm); this.cues.push(...cues); if (this.cues.length > 48) this.cues.splice(0, this.cues.length - 48);
     let turn: WildTurn | null = null; const {name} = who;
     for (const c of cues) switch (c.type) {

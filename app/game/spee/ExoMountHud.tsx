@@ -34,7 +34,7 @@ export function MountPanel({mount:m,hold,quiet}:{mount:MountReadout;hold:(down:b
     <div><strong>{ride.name}</strong><span>{Math.round(ride.pace*3.6)} km/h</span></div>
     <div className={css.meter} data-low={ride.winded||undefined}><span>Souffle</span><i role="meter" aria-label="Souffle de la monture" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(ride.breath)} style={fill(ride.breath/100)}/></div>
     <div className={css.meter} data-low={ride.health<.3||undefined}><span>Santé</span><i role="meter" aria-label="Santé de la monture" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(ride.health)} style={fill(ride.health)}/></div>
-    <small>{ride.winded?'Essoufflée · Relâchez Maj':gaits[ride.gait]}</small></div>;
+    <small>{ride.winded?'Essoufflée · Relâchez Maj':gaits[ride.gait]+' · L · Montures'}</small></div>;
   if(!quiet)return null;
   if(wild?.near)return <div className={css.card} data-known data-steed={wild.mood} data-steed-trust={wild.trust.toFixed(2)} data-steed-distance={wild.distance.toFixed(1)}>
     <div><strong>Destrier sauvage</strong><span>{Math.round(wild.distance)} m</span></div>

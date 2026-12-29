@@ -1,3 +1,4 @@
+import {exchangeMask,type MaskKit} from './visor';
 import {FIRST_HUNTER, HUNTERS} from './yautjaRoster';
 
 /** Which hunter the player is. Looks only: no strength, no honour hangs on it. */
@@ -13,7 +14,12 @@ function browserStore(): Store | null { try { return typeof localStorage === 'un
 
 /** Remembers the choice. What this version cannot read is kept as it is. */
 export class HunterSession {
-  id = FIRST_HUNTER;
+  private host?:{hunter:string;mask:MaskKit;dress?:import('./tailor').Fitting};
+  private selected=FIRST_HUNTER;
+  get legacyChoice(){return this.selected;}
+  get id(){return this.host?.hunter??this.selected;}
+  set id(id:string){if(this.host)this.host.hunter=id;else this.selected=id;}
+  bind(p:{hunter:string;mask:MaskKit}){this.host=p;this.failed=false;}
   private locked = false;
   private failed = false;
   constructor(private readonly store: Store | null = browserStore()) {
@@ -24,12 +30,18 @@ export class HunterSession {
       if (validHunterChoice(seen)) this.id = seen.hunter; else this.locked = true;
     } catch { this.locked = true; }
   }
-  get warning() { return this.locked ? 'Choix de chasseur illisible par cette version. Il est conservé ; ce choix ne sera pas enregistré.' : this.failed ? 'Choix de chasseur non enregistré.' : ''; }
+  get warning() {
+    if(this.host?.mask.unit?.location==='ground')return 'Récupérez votre masque au sol pour changer de tenue.';
+    if(this.host?.mask.unit?.operation)return 'Terminez le geste du masque pour changer de tenue.';
+    if(this.host?.dress)return 'Changer de tenue rétablit les pièces d’origine. Les prothèses et les blessures restent les vôtres.';
+    return this.host?'':this.locked ? 'Choix de chasseur illisible par cette version. Il est conservé ; ce choix ne sera pas enregistré.' : this.failed ? 'Choix de chasseur non enregistré.' : ''; }
   /** False when this hunter does not exist or already hunts. */
   choose(id: string) {
     if (id === this.id || !HUNTERS.some(h => h.id === id)) return false;
+    if(this.host&&!exchangeMask(this.host.mask,id))return false;
+    if(this.host)delete this.host.dress;
     this.id = id;
-    if (this.locked) return true;
+    if (this.host||this.locked) return true;
     try { this.store?.setItem(HUNTER_KEY, JSON.stringify({version: 1, hunter: id} satisfies HunterChoice)); this.failed = !this.store; } catch { this.failed = true; }
     return true;
   }

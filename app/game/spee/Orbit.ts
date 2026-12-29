@@ -9,7 +9,8 @@ import { localSun, START_JD, sunPosition } from './physics';
 import { BODY, J2000, position } from './solar';
 import { elevationMSL } from './elevation';
 import { OrbitSurface } from './OrbitSurface';
-import { OrbitLabels, type Pin } from './OrbitLabels';
+import {localities} from './earthPlaces';
+import { OrbitLabels,localLimit,type Pin } from './OrbitLabels';
 import { bridgeFrame, isBridgeSite } from './BridgeAtlas';
 import { isRivieraOrigin, rivieraFrame } from './RivieraAtlas';
 
@@ -230,6 +231,7 @@ void main() {
     vec2 tile = delta*vec2(1.,-1.)/coastFrame.z;
     vec3 surveyMask=texture2D(shoreline,tile+.5).rgb;
     float shore=surveyMask.r;
+    if(coastFrame.z<=.25&&surveyMask.b>.9)shore=smoothstep(.25,.75,shore);
     float inlandWater=clamp(surveyMask.b-shore,0.,1.);
     float weight = (1.-smoothstep(.38,.5,max(abs(tile.x),abs(tile.y))))
                  * (1.-smoothstep(.10,.36,dist));
@@ -500,6 +502,8 @@ export class Orbit {
   private readonly labels = new OrbitLabels();
   private readonly visibleSites = new Set<Site>();
   private bridgeTaps:Pin[]=[];
+  private towns:Pin[]=[];
+  legend(layer:HTMLDivElement|null){this.labels.attach(layer);}
   private hovered: Site | null = null;
   private readonly moonMap: THREE.Texture;
   private mappedMoon = false;
@@ -588,8 +592,8 @@ export class Orbit {
     this.clouds.frustumCulled = false;
     this.globe.renderOrder = 1;
     this.scene.add(this.globe, this.stars, this.pins, this.labels.mesh);
-    this.pins.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3*(SITES.length+3)),3));
-    this.pins.geometry.setAttribute('selected', new THREE.BufferAttribute(new Float32Array(SITES.length+3),1));
+    this.pins.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3*(SITES.length+3+localLimit)),3));
+    this.pins.geometry.setAttribute('selected', new THREE.BufferAttribute(new Float32Array(SITES.length+3+localLimit),1));
     this.pins.geometry.setDrawRange(0,0);
     this.stars.visible = false;
     void this.loadStars();
@@ -768,6 +772,10 @@ export class Orbit {
       const delta = Math.hypot((ndc.x-x)*width/2,(ndc.y-y)*height/2);
       if (delta < best) { best = delta; nearest = site; }
     }
+    for(const town of this.towns){
+      const d=Math.hypot(town.x-clientX+left,town.y-clientY+top);
+      if(d<best&&town.place){best=d;nearest=town.place.point;}
+    }
     if (nearest) return nearest;
     const caption = this.labels.pick(clientX-left,clientY-top);
     if (caption) return caption;
@@ -791,15 +799,16 @@ export class Orbit {
     const selected = geometry.getAttribute('selected');
     this.visibleSites.clear();
     const pins:Pin[]=[];
-    this.bridgeTaps.length=0;
+    this.bridgeTaps.length=this.towns.length=0;
     let i=0;
-    const add=(p:THREE.Vector3,site:Site|null,focus:boolean,role?:Pin['role'])=>{
+    const add=(p:THREE.Vector3,site:Site|null,focus:boolean,role?:Pin['role'],place?:Pin['place'])=>{
       const ndc=this.cursor.copy(p).project(this.camera);
       const x=(ndc.x+1)*width/2, y=(1-ndc.y)*height/2;
       if(x< -20||x>width+20||y< -20||y>height+20) return;
       if(!focus && pins.some(pin=>Math.hypot(pin.x-x,pin.y-y)<(pin.focus?24:11))) return;
       if (site) this.visibleSites.add(site);
-      const pin={site,x,y,focus,role};
+      const pin={site,x,y,focus,role,place};
+      if(place)this.towns.push(pin);
       pins.push(pin);
       if(role) this.bridgeTaps.push(pin);
       position.setXYZ(i,p.x,p.y,p.z);
@@ -821,7 +830,22 @@ export class Orbit {
     for(const {point,normal,site} of markers) {
       if(this.view.subVectors(this.camera.position,point).dot(normal)>0) add(point,site,false);
     }
-    this.labels.draw(pins,this.destination,width,height,this.hovered,this.ground.uniforms.urban.value,this.ground.uniforms.riviera.value);
+    if(this.distance<=100000&&!this.ground.uniforms.riviera.value){
+      const home=localities.at(this.destination.lat,this.destination.lon);
+      const cities=localities.nearby(this.lat,this.lon).filter(t=>t.id!==home?.id&&
+        (!t.district||this.distance<7500)&&t.distance<=this.distance*1.7);
+      const names=new Set<string>();
+      for(const town of cities){
+        if(this.towns.length===localLimit)break;
+        if(names.has(town.name))continue;
+        const point={lat:town.lat,lon:town.lon,altitude:0};
+        const mark=surface(point);
+        if(this.view.subVectors(this.camera.position,mark).dot(direction(point.lat,point.lon))<=0)continue;
+        names.add(town.name);
+        add(mark,null,false,undefined,{point,title:town.name});
+      }
+    }
+    this.labels.draw(pins,this.destination,width,height,this.hovered,this.ground.uniforms.urban.value&&!this.ground.onlyEstimates,this.ground.uniforms.riviera.value);
     position.needsUpdate = selected.needsUpdate = true;
     geometry.setDrawRange(0,i);
   }
@@ -910,7 +934,8 @@ export class Orbit {
     }
     uniforms.mappedMoon.value = this.mappedMoon;
     this.daylight.refine(2*this.halfView*Math.max(1,aspect)*this.distance);
-    this.ground.update(this.distance,this.lat,this.lon,point??this.destination,this.camera.position,2*this.halfView*Math.max(1,aspect),this.renderer.capabilities.maxTextureSize);
+    this.ground.update(this.distance,this.lat,this.lon,point??this.destination,this.camera.position,2*this.halfView*Math.max(1,aspect),this.renderer.capabilities.maxTextureSize,
+      Math.max(size.x,size.y)*this.renderer.getPixelRatio());
     uniforms.shift.value = this.shift;
     uniforms.viewSize.value.set(this.halfView*aspect,this.halfView);
     uniforms.basis.value.setFromMatrix4(this.camera.matrixWorld);
@@ -919,7 +944,8 @@ export class Orbit {
     uniforms.pixelRatio.value = this.renderer.getPixelRatio();
     this.stars.material.uniforms.pixelRatio.value = this.pins.material.uniforms.pixelRatio.value = uniforms.pixelRatio.value;
     if(this.locked) uniforms.riviera.value=false;
-    this.labels.mesh.visible = this.pins.visible = !this.locked;
+    this.labels.mesh.visible=!this.locked&&!this.labels.sharp;
+    this.pins.visible=!this.locked;
     if (!this.locked) this.updatePins(size.x,size.y);
     this.renderer.render(this.scene,this.camera);
     if (altitude !== undefined) this.renderClouds(altitude,jd,point);

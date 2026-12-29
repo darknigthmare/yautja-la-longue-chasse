@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {decodeGlbScan,maxGlbBytes,type ScanTile} from './scanGlb.ts';
+import {earthBudget} from './earthBudget.ts';
 import {buildScanContacts,publishContacts,clearContacts} from './planetScanContacts.ts';
 import {geoToECEF,wrapLongitude} from './geo.ts';
 import {advanceGeo} from './planetGeodesy.ts';
@@ -8,27 +10,28 @@ import type {PlanetFrame} from './planetFrame.ts';
 type Patch={lat:number;lon:number;altitude:number;point:T.Vector3;files:Map<number,File>};
 type Tile={patch:Patch;file:File;distance:number};
 type Active=NonNullable<Awaited<ReturnType<typeof buildScanContacts>>>;
-type Ready={contacts:Active;mesh:T.Mesh<T.BufferGeometry,T.MeshBasicMaterial>;bytes:number;basis:T.Matrix4;chart?:Chart};
+type Ready={contacts:Active;mesh:T.Mesh<T.BufferGeometry,T.MeshBasicMaterial[]>;bytes:number;basis:T.Matrix4;chart?:Chart;dispose:()=>void};
 const MiB=1024**2;
-const maxFile=4*MiB,capacity=20*MiB;
+const maxFile=4*MiB;
 const number='(-?\\d+(?:\\.\\d+)?)';
-const filename=new RegExp('^'+number+'_'+number+'_'+number+'_([012])\\.ply$','i');
+const filename=new RegExp('^'+number+'_'+number+'_'+number+'_([012])\\.(?:ply|glb)$','i');
 
 // A file contributes only a reference and an ECEF anchor until we get close.
-// X/Y/Z in a tile are east/north/up in metres, relative to the filename.
+// ENU in a PLY, east/up/south in Blender's default +Y up glTF export.
 export function scanIndex(files:ArrayLike<File>){
   const patches=new Map<string,Patch>();
-  let total=0;
+  let total=0,glb=0;
   for(let i=0;i<files.length;i++){
     const file=files[i];
-    if(!/\.ply$/i.test(file.name))continue;
+    if(!/\.(?:ply|glb)$/i.test(file.name))continue;
+    const binary=/\.glb$/i.test(file.name);if(binary)glb++;
     const match=filename.exec(file.name);
-    if(!match)throw RangeError('Nom attendu · latitude_longitude_altitude_niveau.ply');
+    if(!match)throw RangeError('Nom attendu · latitude_longitude_altitude_niveau.ply ou .glb');
     const [,lat,longitude,altitude,lod]=match.map(Number);
     if(Math.abs(lat)>90||Math.abs(longitude)>180||altitude< -500||altitude>9000)
       throw RangeError('Position invalide · '+file.name);
-    if(file.size<64||file.size>maxFile)throw RangeError('Fichier PLY invalide ou supérieur à 4 Mio · '+file.name);
-    if(++total>4096)throw RangeError('Sélectionne au plus 4 096 fichiers PLY.');
+    if(file.size<64||file.size>(binary?maxGlbBytes:maxFile))throw RangeError('Relevé invalide ou trop lourd · PLY 4 Mio, GLB 8 Mio · '+file.name);
+    if(++total>4096)throw RangeError('Sélectionne au plus 4 096 fichiers.');
     const lon=wrapLongitude(longitude),id=[lat,lon,altitude].join('/');
     let patch=patches.get(id);
     if(!patch){
@@ -39,14 +42,14 @@ export function scanIndex(files:ArrayLike<File>){
     if(patch.files.has(lod))throw RangeError('Niveau en double · '+file.name);
     patch.files.set(lod,file);
   }
-  if(!total)throw RangeError('Aucun relevé PLY trouvé.');
-  return {patches:[...patches.values()],total};
+  if(!total)throw RangeError('Aucun relevé PLY ou GLB trouvé.');
+  return {patches:[...patches.values()],total,glb};
 }
 
-let selection={patches:[] as Patch[],total:0};
+let selection={patches:[] as Patch[],total:0,glb:0};
 const rejected=new Set<File>();
 export function selectScans(files:ArrayLike<File>|null){
-  selection=files?scanIndex(files):{patches:[],total:0};
+  selection=files?scanIndex(files):{patches:[],total:0,glb:0};
   rejected.clear();clearContacts();
 }
 export const scanStatus=()=>({files:selection.total,sites:selection.patches.length,errors:rejected.size});
@@ -136,6 +139,17 @@ export async function decodeScan(buffer:ArrayBuffer,stale:()=>boolean=()=>false)
   return {geometry,bytes:position.byteLength+color.byteLength+indices.byteLength};
 }
 
+async function readPatch(file:File,data:ArrayBuffer,stale:()=>boolean,edge:number):Promise<ScanTile|undefined>{
+  if(/\.glb$/i.test(file.name))return decodeGlbScan(data,stale,edge);
+  const decoded=await decodeScan(data,stale);
+  if(!decoded)return;
+  const {geometry,bytes}=decoded;
+  const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,alphaHash:true});
+  // A geometry using a material array needs a group even for a single PLY.
+  geometry.addGroup(0,geometry.index!.count,0);
+  return {geometry,materials:[material],bytes,dispose:()=>{geometry.dispose();material.dispose();}};
+}
+
 export class SurveyMeshes {
   readonly root=new T.Group();
   readonly stats={resident:0,bytes:0,drawn:0,loading:false,collisionFaces:0,predicted:0,reused:0};
@@ -150,10 +164,10 @@ export class SurveyMeshes {
   private generation=0;
   private retry=false;
   private evict(file:File){
-    const {mesh,bytes}=this.cache.get(file)!;
+    const {mesh,bytes,dispose}=this.cache.get(file)!;
     this.stats.bytes-=bytes;
     this.root.remove(mesh);
-    mesh.geometry.dispose();mesh.material.dispose();
+    dispose();
     this.cache.delete(file);this.hidden.delete(file);
     this.stats.resident=this.cache.size;
   }
@@ -162,15 +176,21 @@ export class SurveyMeshes {
     const generation=this.generation;
     const stale=()=>selection!==this.source||generation!==this.generation||!this.ahead.some(t=>t.file===file)&&!this.queue.some(t=>t.file===file);
     this.stats.loading=true;
+    let decoded:ScanTile|undefined;
     try{
       const data=await file.arrayBuffer();
       if(stale())return;
-      const decoded=await decodeScan(data,stale);
+      // Bound the sum of decoded textures, GPU mip chains, geometry
+      // and contact BVHs. Plain PLY keeps its original 20 MiB envelope.
+      const small=earthBudget.limited,capacity=(selection.glb?(small?48:112):20)*MiB;
+      const single=selection.patches.length===1;
+      const edge=small?512:single?2048:1024;
+      decoded=await readPatch(file,data,stale,edge);
       if(!decoded)return;
       const {geometry}=decoded;
       const contacts=await buildScanContacts(patch,geometry.attributes.position.array as Float32Array,
         geometry.index!.array as Uint16Array,stale);
-      if(!contacts||stale()){geometry.dispose();return;}
+      if(!contacts||stale())return;
       const bytes=decoded.bytes+contacts.bytes;
       while(this.cache.size>=8||this.stats.bytes+bytes>capacity){
         // Keep the visible fallback and its contacts until the next complete
@@ -178,15 +198,16 @@ export class SurveyMeshes {
         const spare=[...this.cache.keys()].filter(f=>!this.cache.get(f)!.mesh.visible&&!this.queue.some(t=>t.file===f));
         const victim=spare.find(f=>!this.ahead.some(t=>t.file===f))??
           (this.queue.some(t=>t.file===file)?spare[0]:undefined);
-        if(!victim){this.deferred.add(file);geometry.dispose();return;}
+        if(!victim){this.deferred.add(file);return;}
         this.evict(victim);
       }
-      const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,alphaHash:true}));
+      const mesh=new T.Mesh(geometry,decoded.materials);
       mesh.name='Relevé · '+file.name;
       mesh.matrixAutoUpdate=false;
       mesh.visible=false;
       const basis=tangent(patch.lat,patch.lon).matrix.setPosition(patch.point);
-      this.cache.set(file,{mesh,bytes,basis,contacts});
+      this.cache.set(file,{mesh,bytes,basis,contacts,dispose:decoded.dispose});
+      decoded=undefined;
       this.stats.bytes+=bytes;
       this.stats.resident=this.cache.size;
       // Predictive reads prepare both a mesh and its collision index. Neither
@@ -195,7 +216,7 @@ export class SurveyMeshes {
       this.root.add(mesh);
     }catch{
       if(!stale()){rejected.add(file);this.retry=true;}
-    }finally{this.stats.loading=false;}
+    }finally{decoded?.dispose();this.stats.loading=false;}
   }
   update(f:PlanetFrame,chart:Chart){
     this.stats.drawn=0;
@@ -266,9 +287,9 @@ export class SurveyMeshes {
         mesh.matrixWorldNeedsUpdate=true;
       }
       const distance=tile.patch.point.distanceTo(eye);
-      mesh.material.opacity=1-T.MathUtils.smoothstep(distance,1450,1850);
-      mesh.visible=mesh.material.opacity>0;
-      mesh.material.color.setHex(f.thermal?0x234860:0xffffff);
+      const opacity=1-T.MathUtils.smoothstep(distance,1450,1850);
+      mesh.visible=opacity>0;
+      for(const m of mesh.material){m.opacity=opacity;m.color.setHex(f.thermal?0x234860:0xffffff);}
       if(mesh.visible){
         this.stats.drawn++;
         set.push(active.contacts);

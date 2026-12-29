@@ -57,7 +57,7 @@ function coordinateSite(point:GeoPoint,loading:boolean,planet:0|7|8=0):Site | un
   if(landing&&(landing.wet||landing.shore<65))return;
   const ground=landing?.height??(continuous?surfaceHeightV7(lat,lon):0);
   if(continuous){
-    if(!ground)return;
+    if(!landing&&!ground)return;
   }else if(area) {
     const water=waterByRegion.get(area.id)??waters(area);
     waterByRegion.set(area.id,water);
@@ -67,7 +67,7 @@ function coordinateSite(point:GeoPoint,loading:boolean,planet:0|7|8=0):Site | un
     legacy=true;
   }
   const latitude=Math.abs(lat);
-  const cover=continuous?surfaceBiome(lat,lon,ground):undefined;
+  const cover=continuous?surfaceBiome(lat,lon,ground,false):undefined;
   const site:Site={
     id,name:(area?area.name+' · ':'Point ')+lat+'°, '+lon+'°',lat,lon,altitude:0,fictional:false,
     biome:cover&&cover!=='ocean'?cover:latitude>=67?'ice':latitude<16||latitude>47?'forest':'grass',

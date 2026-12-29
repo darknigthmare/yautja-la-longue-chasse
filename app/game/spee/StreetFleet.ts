@@ -1,5 +1,6 @@
 import * as T from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {ModelStream} from './modelStream.ts';
+import {trafficSheets} from './earthModels.ts';
 import {decorMaterialV1,decorTintsV1,decorUrlV1,readDecorSheetV1,type DecorSheetV1} from '../isles/islesDecorKitV1.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {darkness} from './StreetFurniture.ts';
@@ -24,8 +25,7 @@ const room=64;
 
 export class StreetFleet{
   private sheet?:DecorSheetV1;
-  private asked=false;
-  private gone=false;
+  private readonly stream=new ModelStream();
   private material?:T.MeshStandardMaterial;
   private readonly pools=new Map<string,T.InstancedMesh>();
   private readonly rides:Ride[]=[];
@@ -33,13 +33,11 @@ export class StreetFleet{
   private readonly glow=new T.MeshBasicMaterial({color:0xfff0cf,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
   get ready(){return !!this.sheet;}
   private load(){
-    if(this.asked||typeof document==='undefined')return;
-    this.asked=true;
-    // Without the file (offline page, lost network) the plain cars stay.
-    new GLTFLoader().loadAsync(decorUrlV1('vehicules')).then(g=>{
-      if(this.gone)return;const sheet=readDecorSheetV1(g.scene);if(!sheet)return;
+    if(this.sheet)return;
+    this.stream.request(decorUrlV1(trafficSheets.cars),model=>{
+      const sheet=readDecorSheetV1(model);if(!sheet)return;
       this.material=decorMaterialV1((sheet.material as T.MeshStandardMaterial).clone());this.sheet=sheet;
-    },()=>undefined);
+    });
   }
   begin(){this.rides.length=0;}
   add(kind:Vehicle,at:T.Matrix4,seed:number,distance:number){
@@ -54,7 +52,8 @@ export class StreetFleet{
   }
   /** Draws what was added. False while the models are not there. */
   flush(parent:T.Group,f:PlanetFrame){
-    this.load();if(!this.sheet||!this.material){return false;}
+    if(this.rides.length)this.load();
+    if(!this.sheet||!this.material){return false;}
     for(const m of this.pools.values())m.count=0;
     const night=f.thermal?0:darkness(f),m=new T.Matrix4(),white=new T.Color(1,1,1),put=(mesh:T.InstancedMesh,at:T.Matrix4,tint:T.Color)=>{if(mesh.count<room){mesh.setMatrixAt(mesh.count,at);mesh.setColorAt(mesh.count++,tint);}};
     for(const {kind,at,tint,distance} of this.rides){
@@ -74,7 +73,7 @@ export class StreetFleet{
     return true;
   }
   hide(){for(const m of this.pools.values()){m.count=0;m.visible=false;m.removeFromParent();}}
-  dispose(){this.gone=true;for(const m of this.pools.values()){m.removeFromParent();m.dispose();}this.pools.clear();this.sheet?.shapes.forEach(s=>s.levels.forEach(g=>g.dispose()));this.material?.dispose();this.beams.dispose();this.glow.dispose();this.sheet=undefined;}
+  dispose(){this.stream.dispose();for(const m of this.pools.values()){m.removeFromParent();if(m.material!==this.material)m.geometry.dispose();m.dispose();}this.pools.clear();this.material?.dispose();this.beams.dispose();this.glow.dispose();this.sheet=undefined;}
 }
 function lens(r:number,g:number,b:number){
   const geo=new T.SphereGeometry(.085,10,6).scale(1.35,.8,.35),n=geo.getAttribute('position').count,c=new Float32Array(n*3);for(let i=0;i<n;i++)c.set([r*2.4,g*2.4,b*2.4],3*i);

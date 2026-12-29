@@ -18,9 +18,19 @@ function browserStore(): Store | null {
 /** The bag and the tools of a hunter. An unreadable slot is kept as it is: digging
  * still works for the visit, and nothing is written over it. */
 export class ExoGearSession {
-  register: GearRegister;
-  readonly locked: boolean;
-  effects: GearEffects;
+  private host?:{gear:GearRegister};
+  private standalone:GearRegister;
+  private readonly legacyLocked:boolean;
+  private derived?:{gear:GearRegister;effects:GearEffects};
+  get locked(){return !this.host&&this.legacyLocked;}
+  legacyCopy(){return this.legacyLocked?undefined:structuredClone(this.standalone);}
+  get register(){return this.host?.gear??this.standalone;}
+  set register(next:GearRegister){if(this.host)this.host.gear=next;else this.standalone=next;}
+  get effects(){
+    if(this.derived?.gear!==this.register)this.derived={gear:this.register,effects:gearEffects(this.register)};
+    return this.derived.effects;
+  }
+  bind(p:{gear:GearRegister}){this.host=p;this.seen=undefined;this.failed=false;}
   private failed = false;
   private seen?: {world: string; at: ExoPoint; taken: readonly string[]; cuts: string; veins: Vein[]};
 
@@ -28,9 +38,8 @@ export class ExoGearSession {
     let raw: string | null = null;
     try { raw = store?.getItem(GEAR_KEY) ?? null; } catch { this.failed = true; }
     const known = readGearRegister(raw);
-    this.locked = !known;
-    this.register = known ?? newGearRegister();
-    this.effects = gearEffects(this.register);
+    this.legacyLocked = !known;
+    this.standalone = known ?? newGearRegister();
   }
   get warning() {
     return this.locked ? 'Paquetage illisible par cette version. Il est conservé ; ces récoltes ne seront pas enregistrées.'
@@ -38,7 +47,7 @@ export class ExoGearSession {
   }
   private adopt(next: GearRegister) {
     if (next === this.register) return false;
-    this.register = next; this.effects = gearEffects(next);
+    this.register = next;
     return true;
   }
   private ground(log: SpaceLog, world: ExoWorld) {
@@ -98,6 +107,7 @@ export class ExoGearSession {
   }
 
   persist() {
+    if(this.host)return true;
     if (this.locked || !this.store) return !this.locked;
     try {
       const current = this.store.getItem(GEAR_KEY);

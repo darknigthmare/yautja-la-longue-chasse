@@ -138,3 +138,14 @@
 .species [data-seen=false] .skull {fill:#17303a;stroke:#3a5c64}
 .species [data-seen=false] .socket {fill:#3a5c64}
 @media (max-width:600px) {.book nav {gap:0;justify-content:space-between}.book nav button {padding-inline:7px;font-size:12.5px}.book header {padding:14px 16px 10px;align-items:flex-start}.book h2 {font-size:18px}.book header p {white-space:nowrap}.book header button {font-size:13px}.book nav,.pages {padding-inline:16px}.wall {grid-template-columns:repeat(2,1fr)}}
+
+.hud .centre .catch{
+  pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:min(385px,61vw);
+  color:#bafee7;background:linear-gradient(90deg,rgba(8,28,30,.88),rgba(4,23,28,.8));border:1px solid #61beab88;
+  padding:7px 10px;font-size:12px;line-height:1.28;cursor:pointer;border-radius:4px;
+}
+.hud .centre .catch:hover,.hud .centre .catch:focus-visible{color:white;border-color:#94f9da}
+.hud .centre .catch kbd{white-space:nowrap}
+@media (max-height:510px),(max-width:560px){
+  .hud .centre .catch{max-width:54vw;font-size:10px;padding:4px 6px}
+}

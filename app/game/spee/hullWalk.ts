@@ -1,5 +1,6 @@
 import type {SpeeState,Controls} from './simulation';
 import type {ShipPart} from './starDamage';
+import {clipDive,diveAction,stepDive,validDive,type Dive} from './hullDive';
 import {clanRoom} from './clanDeck';
 import {crewCanFly,fullSuit} from './shipLife';
 import {airReserve,burn,clipRail,stepRail,interactOnRail,validRail,type Rail} from './hullRail';
@@ -14,7 +15,7 @@ export const stations=[
 ] as const;
 export type HullWalk={
   x:number;y:number;z:number;vx:number;vy:number;vz:number;
-  rail?:Rail;
+  rail?:Rail;dive?:Dive;
   boots:boolean;reel:boolean;air:number;check:number|null;progress:number;
 };
 export function circuit(part?:ShipPart){
@@ -40,14 +41,15 @@ export function exitToHull(s:SpeeState){
 }
 export function validHullWalk(s:SpeeState){
   const p=s.hullWalk;
-  return !!p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).length===11+Number(p.rail!==undefined)&&
+  return !!p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).length===11+Number(p.rail!==undefined)+Number(p.dive!==undefined)&&
     !obstruction(s)&&[p.x,p.y,p.z,p.vx,p.vy,p.vz,p.air,p.progress].every(Number.isFinite)&&
-    p.y>=0&&speedOf(p)<=7.001&&p.air>=0&&p.air<=fullSuit(s.shipLife!)&&
-    typeof p.boots==='boolean'&&typeof p.reel==='boolean'&&(!p.reel||!p.boots)&&(!p.boots||p.y===0&&p.vy===0)&&
+    p.air>=0&&p.air<=fullSuit(s.shipLife!)&&
+    typeof p.boots==='boolean'&&typeof p.reel==='boolean'&&(!p.reel||!p.boots)&&
+    (p.dive!==undefined?validDive(p,s.shipLife!):p.y>=0&&speedOf(p)<=7.001&&(!p.boots||p.y===0&&p.vy===0)&&
     (p.rail!==undefined?validRail(p,s.shipLife!):reach(p)<=tether+.0001&&
     (p.air>8||p.reel)&&
     (p.check===null?p.progress===0:!p.reel&&p.check>=0&&p.check===contact(p)&&
-      !((s.shipLife!.aligned??0) & (1<<p.check))&&p.progress>=0&&p.progress<checkTime));
+      !((s.shipLife!.aligned??0) & (1<<p.check))&&p.progress>=0&&p.progress<checkTime)));
 }
 function cancel(p:HullWalk){p.check=null;p.progress=0;}
 function inside(s:SpeeState){
@@ -60,11 +62,13 @@ export function retract(p:HullWalk){
 export function nextRelay(s:SpeeState){
   return stations.findIndex((_,i)=>!((s.shipLife?.aligned??0)&(1<<i)));
 }
-export type HullAction='use'|'reel'|'boots'|'steady'|'port'|'starboard';
+export type HullAction='use'|'reel'|'boots'|'steady'|'port'|'starboard'|'dive';
 export function hullAction(s:SpeeState,action:HullAction,fault?:ShipPart,repair?:(part?:ShipPart)=>string|undefined){
   const p=s.hullWalk,h=s.shipLife;
   if(!p||!h||p.reel)return;
   if(action==='reel'){retract(p);return 'Retour sur longe';}
+  if(action==='dive')return clipDive(s,fault);
+  if(p.dive)return diveAction(s,action,repair);
   if(action==='port'||action==='starboard')return clipRail(s,action==='port'?-1:1);
   if(action==='steady'){p.vx=p.vy=p.vz=0;return 'Dérive annulée';}
   if(action==='boots'){
@@ -93,6 +97,10 @@ export function hullAction(s:SpeeState,action:HullAction,fault?:ShipPart,repair?
 export function moveOnHull(s:SpeeState,c:Controls,dt:number){
   const p=s.hullWalk!,r=reach(p);
   p.air=Math.max(0,p.air-dt);
+  if(p.dive){
+    if(stepDive(s,c,dt))inside(s);
+    return;
+  }
   if(p.rail){
     if(stepRail(p,s.shipLife!,c,s.yaw,dt)){inside(s);return;}
     if(!p.reel&&p.air<=airReserve(p))retract(p);

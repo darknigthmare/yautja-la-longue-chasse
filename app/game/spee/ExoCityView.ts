@@ -3,7 +3,8 @@ import {Morph, COAT} from './exoMorph';
 import {dress, shots, type LivingPools} from './ExoLife';
 import {alignFrame, type ExoChart} from './ExoGround';
 import {cityTuning, roofAt, type City} from './exoCityPlan';
-import {cityMesh, hoverCar, pavement, BLOCK, PITCH, plazaM} from './exoCityMesh';
+import {residents} from './cityLife';
+import {cityMesh,civicMesh, hoverCar, pavement, BLOCK, PITCH, plazaM} from './exoCityMesh';
 import {kindOf, type Foe} from './exoCityRules';
 import {spatialHash} from './exoRelief';
 import {lineages, type People} from './exoLineages';
@@ -13,7 +14,7 @@ import type {Visibility} from './Visibility';
 const {traffic, styles} = cityTuning, o = new T.Object3D(), spot = new T.Vector3(), other = new T.Vector3(), tone = new T.Color(), place = new T.Matrix4(), back = new T.Matrix4(), part = new T.Matrix4();
 const HEAD = `
 varying vec2 vFace;flat varying vec2 vKind;varying float vRise;
-uniform vec3 cWall,cTrim,cGround,cTurf,cSky,cLight[3];uniform float cNight,cTime,cRadius;uniform vec4 cPlan;
+uniform vec3 cWall,cTrim,cGround,cTurf,cSky,cLight[3];uniform float cNight,cTime,cRadius,cGrid;uniform vec4 cPlan,cStatus;
 float cHash(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*57.31);}
 float cNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cHash(i),cHash(i+vec2(1.,0.)),f.x),mix(cHash(i+vec2(0.,1.)),cHash(i+1.),f.x),f.y);}
 // A band of width w around c, softened by one pixel and never brighter than its share.
@@ -63,7 +64,46 @@ function cityMaterial(uniforms: Record<string, T.IUniform>) {
           float blink=s>.985?.5+.5*step(.0,sin(cTime*2.2+vRise)):s>.955?1.:.86+.14*sin(cTime*1.7+s*40.);
           vec3 hue=s>.955?vec3(1.,.09,.05):s>.29&&s<.36?vec3(1.,.86,.62):cHue(fract(s*3.7));
           diffuseColor.rgb=hue*.5;cGlow+=hue*blink*(.5+1.9*cNight);
-        }else if(k==4){diffuseColor.rgb=base*cTrim*.8;cGloss=.35;
+        }else if(k==4){
+          vec2 uv=fract(p*vec2(4.,8.));
+          float brushed=1.-.6*smoothstep(.003,.019,w.y);
+          float seam=cBand(uv.x,.06,.021,w.x*4.)+cBand(uv.y,.32,.032,w.y*8.);
+          float grain=cNoise(p*vec2(5.,230.));
+          diffuseColor.rgb=base*cTrim*(.83+.24*grain*brushed)*(1.-.28*seam);
+          cGloss=.28+.38*grain;
+        }else if(k==8){
+          // An independent cell powers the street map in a blackout. Three
+          // physical services feed the three columns on the right.
+          vec2 t=vec2(p.x,p.y-1.744),q=t+vec2(.115,0.);
+          float px=max(max(w.x,w.y),.0004),r=length(q),a=atan(q.y,q.x+.00001)/6.2831853;
+          float dest=1.-step(.3,abs(s-cStatus.w));
+          vec3 beam=mix(mix(vec3(.08,.72,.74),cLight[0],.18),vec3(1.,.51,.13),dest);
+          vec3 text=vec3(.62,.95,.94);
+          float tick=cBand(fract(a*64.),.5,.072,fwidth(a)*64.);
+          float rim=cBand(r,.282,.0024,px)+.6*cBand(r,.319,.002,px)+tick*cBand(r,.302,.008,px);
+          float scan=pow(1.-fract(a+cTime*.145),4.)*(1.-smoothstep(.26,.281,r));
+          vec2 g=fract(q*15.3);
+          float grid=cBand(g.x,.5,.018,w.x*15.3)+cBand(g.y,.5,.018,w.y*15.3);
+          float contours=cNoise(q*12.+s)*.65+cNoise(q*22.)*.28+cNoise(q*48.)*.07;
+          float map=cBand(fract(contours*7.),.5,.06,fwidth(contours)*7.)*(1.-smoothstep(.265,.28,r));
+          float dots=cBand(length(fract(q*11.3)-.5),0.,.068,px*11.3)*step(.69,cHash(floor(q*11.3)+s))*step(r,.25);
+          float ping=cBand(r,.044+.205*fract(cTime*.83),.003,px)*(1.-fract(cTime*.83));
+          float pointer=cBand(max(abs(q.x)*1.75+q.y*.63,-q.y),.022,.004,px);
+          vec2 edge=abs(t);
+          float panel=cBand(edge.y,.384,.002,px)+cBand(edge.x,.498,.002,px);
+          float header=step(.24,edge.x)*cBand(edge.y,.354,.009,px)*step(.36,cHash(vec2(floor(t.x*94.),sign(t.y)*s)));
+          vec2 sl=t-vec2(.335,0.);
+          float col=clamp(floor((sl.x+.09)/.06),0.,2.);
+          float lit=col<1.?cStatus.x:col<2.?cStatus.y:cStatus.z;
+          float bar=cBand(sl.x,(col-1.)*.06,.018,px)*cBand(sl.y,.015,.176,px)*cBand(fract(sl.y*30.),.5,.32,px*30.);
+          float level=step(sl.y,-.038+.029*col+.156*lit+.011*sin(cTime*1.8+col));
+          float diodes=cBand(length(vec2(sl.x-(col-1.)*.06,sl.y+.236)),0.,.012,px);
+          float blip=cBand(sl.x,0.,.084,px)*cBand(sl.y,.247,.015,px)*step(.32,cHash(vec2(floor(sl.x*89.),s)));
+          diffuseColor.rgb=vec3(.005,.015,.018);cGloss=.29;
+          cGlow=beam*(.025+.055*grid+.4*rim+.22*scan+(.32+.45*scan)*map+.2*panel+.44*header+.42*blip+.14*bar)
+            +text*(dots+pointer+.42*ping)+mix(beam,vec3(.5,1.,.32),lit)*(bar*level*.72+diodes);
+          cGlow*=.96+.04*cos((p.y+.006*cTime)*800.);
+          cGlow=mix(cGlow,.18*beam,smoothstep(.006,.036,px));
         }else if(k==5){
           vec2 a=abs(mod(p+${(PITCH / 2).toFixed(1)},${PITCH.toFixed(1)})-${(PITCH / 2).toFixed(1)});float lane=min(a.x,a.y),along=a.x<a.y?p.y:p.x,px=max(w.x,w.y),r=length(p);
           float square=1.-smoothstep(${plazaM.toFixed(1)}-.5,${plazaM.toFixed(1)}+.5,r),road=(1.-smoothstep(5.1-px*.5,5.1+px*.5,lane))*(1.-square),both=1.-smoothstep(6.9,7.1,max(a.x,a.y));
@@ -87,6 +127,7 @@ function cityMaterial(uniforms: Record<string, T.IUniform>) {
           vec3 hue=cHue(fract(s*5.3)),paper=cHue(fract(s*9.1+.4));
           diffuseColor.rgb=vec3(.02);cGlow+=mix(paper*.1,mix(hue,vec3(1.),.25),mix(on,.32,far))*flick*(.35+1.25*cNight)*(.7+.5*row);
         }else if(k==7){diffuseColor.rgb=base*cTurf*(.55+.6*cNoise(p*1.3))*(.8+.4*cNoise(p*7.));}
+        if(k!=8)cGlow*=cGrid;
         // The street lights what stands near it.
         float low=exp(-max(0.,vRise)/17.);
         cGlow+=diffuseColor.rgb*mix(vec3(1.,.8,.6),cHue(fract(s*2.3)),.4)*low*cNight*(k==5||k==7?.55:.8);
@@ -138,7 +179,7 @@ const MAST = [2.8, 3.05] as const;
 /** Draws the nearest city: its stones at any distance, then its traffic, its people and its law. */
 export class CityView {
   readonly root = new T.Group();
-  private readonly uniforms = {cWall: {value: new T.Color()}, cTrim: {value: new T.Color()}, cGround: {value: new T.Color()}, cTurf: {value: new T.Color()}, cSky: {value: new T.Color()}, cLight: {value: [new T.Color(), new T.Color(), new T.Color()]}, cNight: {value: 0}, cTime: {value: 0}, cRadius: {value: 300}, cPlan: {value: new T.Vector4(2.6, 3.4, .6, .6)}};
+  private readonly uniforms = {cWall: {value: new T.Color()}, cTrim: {value: new T.Color()}, cGround: {value: new T.Color()}, cTurf: {value: new T.Color()}, cSky: {value: new T.Color()}, cLight: {value: [new T.Color(), new T.Color(), new T.Color()]}, cNight: {value: 0}, cTime: {value: 0}, cRadius: {value: 300}, cGrid:{value:1},cStatus:{value:new T.Vector4()},cPlan: {value: new T.Vector4(2.6, 3.4, .6, .6)}};
   private readonly skin = cityMaterial(this.uniforms);
   private readonly floor = cityMaterial(this.uniforms);
   private readonly town = new T.Group();
@@ -148,6 +189,8 @@ export class CityView {
   private readonly marks = shots(new T.OctahedronGeometry(.16), new T.MeshBasicMaterial({fog: false}), 6);
   private readonly lamp = new T.PointLight(0xffd6a8, 0, 34, 1.4);
   private city?: City;
+  private works=0;
+  private service?:T.Mesh;
   private folk?: Record<string, People>;
   constructor() {
     this.floor.polygonOffset = true; this.floor.polygonOffsetFactor = -6; this.floor.polygonOffsetUnits = -60;
@@ -165,7 +208,7 @@ export class CityView {
     if (this.city?.id === c.id) return;
     this.city = c; this.folk = citizens(c);
     for (const m of this.town.children) if (m instanceof T.Mesh && !(m instanceof T.InstancedMesh)) m.geometry.dispose();
-    this.town.clear();
+    this.town.clear();this.works=0;this.service=undefined;
     const look = styles[c.style], u = this.uniforms;
     u.cWall.value.set(look.wall); u.cTrim.value.set(look.trim); u.cGround.value.set(look.ground); look.lights.forEach((l, i) => u.cLight.value[i].set(l)); u.cRadius.value = c.radius;
     u.cPlan.value.set(...({neon: [2.2, 3.3, .72, .5], ivoire: [3.4, 4.2, .34, .7], forge: [4.6, 4.4, .42, .4], corail: [2.8, 3.8, .5, .62], prisme: [1.9, 3.5, .9, .86], monolithe: [5.2, 4.6, .16, .6]}[c.style] as [number, number, number, number]));
@@ -182,17 +225,25 @@ export class CityView {
     this.town.matrix.copy(place); this.town.matrixWorldNeedsUpdate = true;
     const u = this.uniforms; u.cNight.value = f.night; u.cTime.value = f.time; u.cSky.value.copy(f.sky); u.cTurf.value.setHex(f.turf);
     this.ghost.rotation.y = f.time * .22; this.ghost.children[1].rotation.z = f.time * .1;
-    this.traffic(c, f.time);
+    const facilities=scene.life?.works??0;
+    u.cGrid.value=scene.life&&!scene.life.stores.cell?.21:1;
+    u.cStatus.value.set(facilities&1,(facilities>>1)&1,(facilities>>2)&1,scene.life?.parcel?.to??-1);
+    if(this.works!==facilities){
+      if(this.service){this.town.remove(this.service);this.service.geometry.dispose();this.service=undefined;}
+      if(facilities){this.service=new T.Mesh(civicMesh(c,facilities),this.skin);this.town.add(this.service);}
+      this.works=facilities;
+    }
+    this.traffic(c,f.time,scene.life?residents(c,scene.life).traffic:1);
     for (const m of [this.beams, this.marks]) m.count = 0;
     if (scene.state) this.arms(scene, f.time);
     for (const m of [this.beams, this.marks]) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; m.instanceColor!.needsUpdate = true; }
     // At night the street lights whoever walks in it.
     spot.copy(f.feet).applyMatrix4(back); const inside = Math.hypot(spot.x, spot.z) < c.radius + 20;
-    this.lamp.position.set(f.feet.x + 2, f.feet.y + 5.6, f.feet.z + 2); this.lamp.color.set(styles[c.style].lights[0]).lerp(tone.set(0xffe2c0), .6); this.lamp.intensity = inside && f.high < 5 ? 62 * f.night : 0;
+    this.lamp.position.set(f.feet.x + 2, f.feet.y + 5.6, f.feet.z + 2); this.lamp.color.set(styles[c.style].lights[0]).lerp(tone.set(0xffe2c0), .6); this.lamp.intensity = inside && f.high < 5 ? 62 * f.night * u.cGrid.value : 0;
   }
-  private traffic(c: City, time: number) {
+  private traffic(c: City, time: number, share:number) {
     const n = Math.floor(c.radius / PITCH) - 1; let i = 0; this.cars.count = 0;
-    for (; i < traffic.count; i++) {
+    for (; i < Math.round(share*traffic.count); i++) {
       const r = (k: number) => spatialHash(i, k, 23, c.seed), street = Math.round((2 * r(1) - 1) * n) * PITCH, long = Math.sqrt(c.radius ** 2 - street ** 2) + 90, way = r(2) < .5 ? -1 : 1, speed = traffic.speedMps[0] + (traffic.speedMps[1] - traffic.speedMps[0]) * r(3), lane = Math.floor(r(4) * traffic.lanes.length);
       const s = (r(5) * 2 * long + time * speed) % (2 * long) - long, y = traffic.lanes[lane] + 1.6 * r(6) + .25 * Math.sin(time + i), fade = Math.min(1, (long - Math.abs(s)) / 26), x = way * 2.4 + street, turned = r(7) < .5;
       // Keep right, on each level; the bridges pass above.
@@ -231,7 +282,7 @@ export class CityView {
       if (p.inside >= .98) return;
       spot.set(p.x, 0, -p.z).applyMatrix4(place);
       if (!visibility.sphereVisible(spot.x, spot.y + 1, spot.z, 1.4)) return;
-      const l = this.folk!['c' + (i + p.block) % 3], {me, tint} = dress(l, p.seed), s = l.size * me.size, d = spot.distanceTo(eye);
+      const l = this.folk!['c' + Math.floor(p.seed*3)%3], {me, tint} = dress(l, p.seed), s = l.size * me.size, d = spot.distanceTo(eye);
       pools.add(l, band(d), put(p.x, 0, p.z, p.yaw, s * me.girth, s * (1 - p.inside)), tint, {stride: p.stride, walk: p.walk, pitch: .05 * Math.sin(time * .7 + i), seed: p.seed, warn: .5}, me.mark, s, 0xff9a4a);
     });
     for (const n of scene.state?.foes ?? []) this.foe(n, scene.tick, pools, put, band, visibility);

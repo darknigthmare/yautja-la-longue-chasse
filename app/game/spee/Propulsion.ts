@@ -1,4 +1,4 @@
-import {MathUtils,Vector3,Quaternion} from 'three';
+import {MathUtils,Vector3,Vector4,Quaternion,type Object3D} from 'three';
 import type {Controls} from './simulation';
 
 export type Stick=Pick<Controls,'forward'|'right'|'lift'|'sprint'|'duel'>;
@@ -87,16 +87,30 @@ export function signedDrive(cruise:number,brake:number){
   return brake>=.016?-Math.sign(cruise||1)*brake:cruise;
 }
 
+const chamberLevels=new WeakMap<Object3D,Vector4>();
+export function engineLamps(bank:Object3D){
+  let lights=chamberLevels.get(bank);
+  if(!lights){lights=new Vector4(0,0,0,0);chamberLevels.set(bank,lights);}
+  return lights;
+}
+/** Levels used by the fire, point lights and chamber paint alike. */
+export function chamberLevel(power:number,loss=0,time=0,i=0){
+  const flicker=loss&&loss<1?.55+.45*Math.sin(time*23+i*2)*Math.sin(time*7.3):1;
+  return MathUtils.clamp(power,0,1)*MathUtils.clamp(1-loss,0,1)*flicker;
+}
+
 /** Separate phase for Kwei's axial rotors and lift rings. On a vectored
  * installation both commands act on the same pair of turbines. */
 export class Turbine{
   private stamp=-Infinity;
+  get at(){return this.stamp;}
+  cruise=0;thrust=0;
   aft=0;
   lift=0;
   combined=0;
   sample(time:number,cruise:number,thrust=0){
     const dt=time-this.stamp;
-    this.stamp=time;
+    this.stamp=time;this.cruise=cruise;this.thrust=thrust;
     if(dt>0&&dt<1){
       const step=11*dt,a=Math.max(0,cruise),b=Math.max(0,thrust);
       this.aft=(this.aft+step*a)%(2*Math.PI);

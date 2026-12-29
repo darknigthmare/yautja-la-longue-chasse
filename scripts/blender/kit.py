@@ -218,7 +218,9 @@ class Shell:
 
 def export(props, sheet, out, size=2048, samples=20, most=10000, lattice=False):
     """Déplie, cuit un atlas commun, puis sort chaque objet en trois niveaux de détail."""
-    P.fresh(); whole = []; span = 0.; marks = []; tile = 0
+    # Les décors statiques n'utilisent ni squelette ni extension pour les corps humains.
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    whole = []; span = 0.; marks = []; tile = 0
     for name, make in props.items():
         k = make(); objects = []
         for o, mat, twins, dense in k.parts:

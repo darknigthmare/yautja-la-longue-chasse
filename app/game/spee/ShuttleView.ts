@@ -13,6 +13,8 @@ const RIGHT=new T.Vector3(1,0,0);
 // These optional fields are only a view of the current helm. Neither the
 // rendering clock nor the physical flight history is reset at the air limit.
 export type ShuttleFrame=PlanetFrame & {
+  visor?:import('./visor').MaskKit;
+  outfit?:import('./yautjaFittings').DressView;
   stick?:Stick & {braking:boolean};
   orbital?:{helm:Helm;jets?:Jets;brake:number;pulse:number};
 };

@@ -19,7 +19,7 @@ export function HamletBearing({wild:{hamlet:h,titan,city}}:{wild:WildReadout}){
     <span>{h.known?h.name:'Toits habités'} · {Math.round(h.distance/10)*10} m</span><b aria-hidden="true" style={{transform:'rotate('+h.turn+'rad)'}}>↑</b></div>}{titan&&titan.mode!=='dead'&&<TitanBearing titan={titan}/>}{city&&<CityBearing city={city}/>}</div>;
 }
 /** The plant in the axis, the root around the legs, the specimen at hand. */
-export function WildPanel({wild:w,hold,quiet,consult}:{wild:WildReadout;hold:(down:boolean)=>void;quiet:boolean;consult:()=>void}){
+export function WildPanel({wild:w,hold,quiet,consult}:{wild:WildReadout;hold:(down:boolean)=>void;quiet:boolean;consult:(action?:import('./cityLife').CivicAction)=>void}){
   const {snare:t,gather:g}=w;
   return <>
     {w.city&&<CityPanel city={w.city} quiet={quiet&&!t} consult={consult}/>}

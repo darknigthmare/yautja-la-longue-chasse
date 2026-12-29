@@ -2,16 +2,18 @@ import type {SpeeState} from './simulation';
 import type {ExoTake} from './exoTrophies';
 import {addCharge,availableCharge,jobDuration,inChamber,newLife} from './shipLife';
 import {exitToHull,obstruction} from './hullWalk';
+import {wingStop} from './vivariumPlan';
 import {benches,clanRoom,fixtures,serviceNames} from './clanDeck';
 import {goods,units,type Stores} from './portMarket';
 import {resolveSite,validReport} from './places';
+import {admit,crewName,readyPatient,serviceList,workName,yardModes,yardOrder,type YardCommand} from './shipService';
 import {consignment} from './freight';
 
 export type Service=keyof typeof serviceNames|'circle';
 export const places={...serviceNames,circle:'Cercle du retour',bridge:'Passerelle',trophies:'Trophées',gate:'Hangar'};
 export type Stop=keyof typeof places;
 export const stops:Record<Stop,{x:number;z:number}>={
-  armory:{x:-23.9,z:61.5},archives:{x:-32,z:61.6},engine:{x:23.9,z:61.8},
+  vivarium:wingStop,armory:{x:-23.9,z:61.5},archives:{x:-32,z:61.6},engine:{x:23.9,z:61.8},
   lock:{x:29.8,z:62},caisson:{x:34.2,z:61.6},
   gate:{x:0,z:17},bridge:{x:-29.4,z:43},trophies:{x:0,z:43},circle:{x:0,z:85.5},
   medical:{x:-10.3,z:61.3},forge:{x:10.3,z:61.3},quarters:{x:-16.9,z:61.3},hold:{x:16.9,z:61.3}
@@ -53,6 +55,7 @@ export function validWatch(w:Watch,time:number){
 export function serviceAt(p:{x:number;z:number}):Service|undefined{
   const room=clanRoom(p.x,p.z);
   if(room==='hall'&&Math.hypot(p.x,p.z-stops.circle.z)<2.35)return 'circle';
+  if(room==='vivarium')return 'vivarium';
   if(room==='lock')return 'lock';
   const b=fixtures.find(b=>b.room===room&&Math.hypot(p.x-b.x,p.z-b.z)<=3.55)??benches.find(b=>b.room===room&&Math.hypot(p.x-b.x,p.z-b.z)<=3.35);
   return b?.room;
@@ -75,9 +78,10 @@ export function evidence(s:SpeeState,takes:readonly ExoTake[]){
   for(const id of s.space?.charts?.freight?.delivered??[])keys.push('cargo:'+id);
   return keys.filter(k=>!w?.marks.includes(k)&&validKey(k));
 }
-export type DeckAction='order'|'rest'|'treat'|'make'|'fit'|'stow'|'call'|'replay'|'inscribe'|'dismiss'|'power'|'fabricate'|'gravity'|'delegate'|'outside'|'maskUp'|'cycle'|'seal'|'repair';
+export type DeckAction='order'|'rest'|'treat'|'make'|'fit'|'stow'|'call'|'replay'|'inscribe'|'dismiss'|'power'|'fabricate'|'gravity'|'delegate'|'outside'|'maskUp'|'cycle'|'seal'|'repair'|YardCommand;
 export type Services={rest:()=>void;treat:()=>void;whole:boolean;repair?:()=>string|undefined};
 const serviceOf:Record<DeckAction,Service>={
+  commission:'engine',standDown:'engine',priority:'engine',nurse:'medical',
   delegate:'quarters',gravity:'engine',outside:'caisson',fabricate:'engine',maskUp:'lock',cycle:'lock',seal:'caisson',repair:'caisson',
   order:'quarters',rest:'quarters',treat:'medical',make:'forge',fit:'hold',stow:'hold',
   call:'circle',replay:'circle',inscribe:'circle',dismiss:'circle',power:'hold',
@@ -90,6 +94,19 @@ export function deckAction(s:SpeeState,takes:readonly ExoTake[],care:Services,ac
   let text='';
   const h=s.shipLife??newLife();
   switch(action){
+    case 'nurse':{
+      if(!w.bins.aid)return;
+      const message=admit(h);
+      if(!message)return;
+      w.bins.aid--;s.shipLife=h;text=message;
+      break;
+    }
+    case 'commission':case 'standDown':case 'priority':{
+      const message=yardOrder(s,h,action,id);
+      if(!message)return;
+      s.shipLife=h;text=message;
+      break;
+    }
     case 'delegate':{
       const c=h.crew??={enabled:false,started:null,deliveries:0,fatigue:0};
       c.enabled=!c.enabled;c.started=null;s.shipLife=h;
@@ -178,6 +195,11 @@ export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean,d
     case 'engine':
       if(h.job!==null)add('fabricate','Fabrication · '+Math.ceil(jobDuration(h)-s.time+h.job)+' s',true);
       else add('fabricate',h.patches>=3?'Étagère pleine':w.bins.plate?'Commander un renfort · 1 plaque':'Plaque requise · voir la soute',!w.bins.plate||h.patches>=3);
+      if(h.yard?.job)add('standDown','Rappeler l’équipe de réparation');
+      else for(const task of serviceList(s,h)){
+        add('commission',workName(task)+' · '+task.before+' % · '+(task.refused??'→ '+task.after+' % · 1 renfort'),!!task.refused,task.id);
+      }
+      add('priority','Consigne · '+yardModes[h.yard?.level??'manual']);
       add('gravity','Gravité · '+(h.gravity??1).toLocaleString('fr')+' g → '+(h.gravity===.38?'0':h.gravity===0?'1':'0,38')+' g');
       break;
     case 'lock':
@@ -195,7 +217,12 @@ export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean,d
       if(w.shift==='off')add('order','Prendre le premier quart');
       add('rest','Reprendre son souffle');
       add('delegate',h.crew?.enabled?'Suspendre l’intendance':'Confier les réserves à l’intendance');break;
-    case 'medical':add('treat',whole?'Trousse pleine · aucune plaie':'Recevoir les soins · 1 pansement',whole||!w.bins.aid);break;
+    case 'medical':{
+      add('treat',whole?'Trousse pleine · aucune plaie':'Recevoir les soins · 1 pansement',whole||!w.bins.aid);
+      const side=readyPatient(h);
+      if(side)add('nurse','Soigner · '+crewName(side)+' · 1 pansement',!w.bins.aid);
+      break;
+    }
     case 'forge':
       if(w.shift==='requested')add('make','Forger la bague · 1 plaque',!w.bins.plate);
       break;

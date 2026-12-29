@@ -340,7 +340,9 @@ test('La mer interdit la pose, le marcheur s’arrête au rivage et peut revenir
   const s=land(advanceGeo(shore,0,28));
   s.fast=3;
   run(s,120,{forward:1,sprint:true});
-  assert.ok(ground(s)>0&&s.speed===0);
+  // A dry shore can be exactly at sea level. The coast polygon owns the stop.
+  assert.ok(!surfaceWet(s.lat,s.lon)&&s.speed===0);
+  assert.ok(inverseGeo(s,shore).metres<1);
   assert.ok(flightInfo(s).distance<29);
   flightAction(s,'guide');
   wait(s,v=>!v.auto);

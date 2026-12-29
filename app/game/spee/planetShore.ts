@@ -1,3 +1,5 @@
+import index from './data/coastDirectory.json' with {type:'json'};
+import {spatialDirectory} from './spatialDirectory.ts';
 import data from './data/planetShore.json' with {type:'json'};
 import {wrapLongitude} from './geo.ts';
 
@@ -43,107 +45,64 @@ export function worldOutlines():readonly Outline[]{
   return polygons=result;
 }
 
-const rows=720,cols=1440,range=.052;
-const stripe=(y:number)=>Math.floor((90+y)*64);
-const row=(y:number)=>Math.floor((90+y)*4);
-const col=(x:number)=>Math.floor((180+x)*4);
+const range=.052;
 const cos=(y:number)=>Math.max(.15,Math.cos(y*Math.PI/180));
+const paired=new Map(index.repair.map(([a,b])=>[a,b]));
+const latitude=(x:number,y:number)=>(Math.abs(x)===180e6?(paired.get(y)??y):y)/1e6;
 
-// Natural Earth clips the same coast independently at -180° and +180°.
-// The six cut intervals disagree by up to 1,384 microdegrees in latitude.
-// Cancel shared interior vertices to retain just the endpoints, then pair
-// them in geographic order. Raw deltas and orbital outlines stay untouched.
-function dateLine(outlines:readonly Outline[]){
-  const sides=[new Set<number>(),new Set<number>()];
-  for(const {bbox,rings} of outlines) {
-    if(bbox[0]>-180e6&&bbox[2]<180e6)continue;
-    for(const ring of rings){
-      let x=ring[0],y=ring[1];
-      for(let j=2;j<ring.length;j+=2){
-        if(Math.abs(x)===180e6&&ring[j]===0){
-          const side=sides[Number(x>0)];
-          for(const v of [y,y+ring[j+1]]) if(!side.delete(v))side.add(v);
-        }
-        x+=ring[j];y+=ring[j+1];
-      }
+const shore=spatialDirectory(index,data,false,cell=>{
+  const stripes:number[][]=Array.from({length:64},()=>[]);
+  const nearby:number[][]=Array.from({length:16},()=>[]);
+  const edges=new Float64Array(4*cell.edges);
+  const {hit,flips,south,west}=cell;
+  const row=(y:number)=>Math.floor((y-south)*4);
+  const col=(x:number)=>Math.floor((x-west)*4);
+  cell.walk((u,v,s,t,_owner,_ordinal,slot)=>{
+    const x=u/1e6,y=latitude(u,v),b=s/1e6,c=latitude(s,t);
+    const lo=Math.min(y,c),hi=Math.max(y,c);
+    const id=slot*4;
+    edges[id]=x;edges[id+1]=y;edges[id+2]=b;edges[id+3]=c;
+    if(y!==c&&hi>=south&&lo<=south+1){
+      const first=Math.max(0,Math.floor((lo-south)*64)),last=Math.min(63,Math.floor((hi-south)*64));
+      for(let k=first;k<=last;k++)stripes[k].push(id);
     }
-  }
-  const [west,east]=sides.map(side=>[...side].sort((a,b)=>a-b));
-  const paired=new Map<number,number>();
-  if(west.length!==east.length)throw new Error('Bords du rivage non appariés');
-  for(let i=0;i<west.length;i++){
-    if(Math.abs(west[i]-east[i])>2000)throw new Error('Décalage excessif du rivage à 180°');
-    const mean=(west[i]+east[i])/2;
-    paired.set(west[i],mean);paired.set(east[i],mean);
-  }
-  return (x:number,y:number)=>(Math.abs(x)===180e6?(paired.get(y)??y):y)/1e6;
-}
+    // Meridian and pole closures count for parity, never as beaches.
+    if((x===b&&Math.abs(x)===180)||hi===-90)return;
+    const pad=range/cos(Math.max(Math.abs(lo),Math.abs(hi))+range);
+    const shift=360*Math.round((west+.5-(b+x)/2)/360);
+    const left=Math.max(0,col(Math.min(x,b)+shift-pad)),right=Math.min(3,col(Math.max(x,b)+shift+pad));
+    const top=Math.min(3,row(hi+range));
+    for(let k=Math.max(0,row(lo-range));k<=top;k++)for(let l=left;l<=right;l++)nearby[k*4+l].push(id);
+  });
+  const sign=new Int8Array(16);
+  return {hit,flips,edges,nearby,stripes,sign,west,south};
+});
+export const coastStatus=shore.status;
+export const clearCoast=shore.clear;
 
-function build(){
-  const raster=new Int8Array(rows*cols).fill(-1);
-  const stripes:number[][]=Array.from({length:rows*16},()=>[]);
-  const nearby=new Map<number,number[]>();
-  const edges=new Float64Array(4*data.segments);
-  const outlines=worldOutlines(),latitude=dateLine(outlines);
-  let n=0;
-  for(const polygon of outlines)for(const ring of polygon.rings){
-    let u=ring[0],v=ring[1];
-    for(let j=2;j<ring.length;j+=2){
-      const x=u/1e6,y=latitude(u,v);
-      u+=ring[j];v+=ring[j+1];
-      const b=u/1e6,c=latitude(u,v);
-      const lo=Math.min(y,c),hi=Math.max(y,c);
-      const id=n;
-      edges[n++]=x;edges[n++]=y;edges[n++]=b;edges[n++]=c;
-      if(y!==c)for(let k=stripe(lo);k<=stripe(hi);k++)stripes[k]?.push(id);
-      // Longitude wrap and the south pole are polygon closures, not beaches.
-      if((x===b&&Math.abs(x)===180)||hi===-90)continue;
-      const pad=range/cos(Math.max(Math.abs(lo),Math.abs(hi))+range);
-      const west=col(Math.min(x,b)-pad),east=col(Math.max(x,b)+pad);
-      const top=Math.min(rows-1,row(hi+range));
-      for(let k=Math.max(0,row(lo-range));k<=top;k++)for(let l=west;l<=east;l++){
-        const cell=k*cols+(cols+l)%cols;
-        const list=nearby.get(cell);
-        if(list)list.push(id);else nearby.set(cell,[id]);
-      }
-    }
-  }
-  for(let k=0;k<rows;k++){
-    const y=(k+.5)/4-90,xs:number[]=[];
-    for(const i of stripes[stripe(y)]) {
-      const a=edges[i+1],b=edges[i+3];
-      if((a>y)!==(b>y))xs.push(edges[i]+(edges[i+2]-edges[i])*(y-a)/(b-a));
-    }
-    xs.sort((a,b)=>a-b);
-    for(let i=1;i<xs.length;i+=2){
-      const first=Math.max(0,Math.ceil((xs[i-1]+180)*4-.5));
-      const last=Math.min(cols,Math.ceil((xs[i]+180)*4-.5));
-      raster.fill(1,k*cols+first,k*cols+last);
-    }
-  }
-  for(const key of nearby.keys())raster[key]=0;
-  return {raster,stripes,nearby,edges};
-}
-let world:ReturnType<typeof build>|undefined;
 /** Normalized distance to the marine coast. Positive on land. Caller
  * supplies a validated latitude. Both representations of 180° agree. */
 export function marineMargin(lat:number,lon:number){
   if(lon< -180||lon>=180)lon=wrapLongitude(lon);
   if(lat>=89.99)return -1;
   if(lat<=-89.99)return 1;
-  const {raster,stripes,nearby,edges}=world??=build();
-  const cell=row(lat)*cols+Math.min(cols-1,col(lon));
-  if(raster[cell])return raster[cell];
-  let hit=false;
-  for(const i of stripes[stripe(lat)]){
+  const p=shore.at(Math.floor(lat)+90,Math.floor(lon)+180);
+  const dy=lat-p.south;
+  const cell=Math.min(3,Math.floor(dy*4))*4+Math.min(3,Math.floor((lon-p.west)*4));
+  if(p.sign[cell])return p.sign[cell];
+  let hit=p.hit;
+  const edges=p.edges;
+  for(const z of p.flips){if(z>lat)break;hit=!hit;}
+  for(const i of p.stripes[Math.min(63,Math.floor(dy*64))]){
     const y=edges[i+1],b=edges[i+3];
     if((y>lat)!==(b>lat)&&lon<edges[i]+(edges[i+2]-edges[i])*(lat-y)/(b-y))hit=!hit;
   }
+  const list=p.nearby[cell];
+  if(!list.length)return p.sign[cell]=hit?1:-1;
   const scale=cos(lat);
   let d=range*range;
-  for(const i of nearby.get(cell)!){
-    const x=edges[i],y=edges[i+1];
-    const b=lat-y,v=edges[i+3]-y;
+  for(const i of list){
+    const x=edges[i],y=edges[i+1],b=lat-y,v=edges[i+3]-y;
     if((b<0&&b<v||b>0&&b>v)&&Math.min(b*b,(b-v)**2)>=d)continue;
     const a=scale*wrapLongitude(lon-x),u=scale*(edges[i+2]-x);
     const t=Math.max(0,Math.min(1,(a*u+b*v)/(u*u+v*v||1)));

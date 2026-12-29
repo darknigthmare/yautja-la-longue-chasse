@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type { FlagshipHullSpec } from '../systems/flagshipHulls';
-import { Panels } from './Panels';
+import { Panels,type PilotLamp } from './Panels';
+import {engineLamps} from './Propulsion';
 import { patina, plating, type Surface } from './flagshipPlates';
 import { buildShell, hullFrame, type HullFrame } from './flagshipShell';
 import { flightParts } from './flagshipFlight';
@@ -173,7 +174,7 @@ function turned(profile: Profile, steps: number, start = 0, arc = 2 * PI) {
 
 // Axe local +Z, lèvre à l'ancre. Le réacteur unique de Wolf est coaxial au
 // sas : demi-fût supérieur sous le capot, inférieur sur les vantaux du sas.
-function nozzle(b: Panels, f: HullFrame, r: number, p: T.Vector3, ring: boolean, leaves: Panels[], caps: Panels[]) {
+function nozzle(b: Panels, f: HullFrame, r: number, p: T.Vector3, ring: boolean, leaves: Panels[], caps: Panels[],lamp:PilotLamp) {
   const { colors: c, wolf } = f;
   if (wolf) for (const s of sides) {
     // Les demi-bâtis rejoignent la rampe par les côtés, sans tableau carré.
@@ -207,7 +208,7 @@ function nozzle(b: Panels, f: HullFrame, r: number, p: T.Vector3, ring: boolean,
         }
         geo.computeVertexNormals();
       }
-      out.add(geo, paint, p.x, p.y, p.z, lit);
+      out.add(geo, paint, p.x, p.y, p.z, lit?lamp:false);
     };
     band(c.iron, [[.86, -length], [1, -.78], [.96, -.23], [.81, -.073], [.67, -.22], [.58, -.39]]);
     band(c.alloy, [[.978, -.81], [1.028, -.763], [1.028, -.612], [.976, -.566]]);
@@ -227,7 +228,7 @@ function nozzle(b: Panels, f: HullFrame, r: number, p: T.Vector3, ring: boolean,
     const out = wolf ? leaves[i] : b;
     const disk = (paint: number, inner: number, outer: number, z: number, lit = false) => {
       const geo = new T.RingGeometry(inner * r, outer * r, steps / 2, 1, -s * PI / 2, PI);
-      out.add(geo.translate(0, 0, z * r).rotateX(ring ? PI / 2 : 0), paint, p.x, p.y, p.z, lit);
+      out.add(geo.translate(0, 0, z * r).rotateX(ring ? PI / 2 : 0), paint, p.x, p.y, p.z, lit?lamp:false);
     };
     disk(c.recess, ring ? .34 : 0, .823, -.247);
     if (ring) disk(c.thruster, .36, .43, -.088, true);
@@ -241,14 +242,14 @@ function nozzle(b: Panels, f: HullFrame, r: number, p: T.Vector3, ring: boolean,
         colors.push(...hot.clone().lerp(cold, t ** 1.52).toArray());
       }
       glow.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
-      out.add(glow, c.thruster, p.x, p.y, p.z - .174 * r, true);
+      out.add(glow, c.thruster, p.x, p.y, p.z - .174 * r, lamp);
     }
   }
 }
 
 // Une rotule d'environ 2,4 m de diamètre par côté. La sortie vectorielle
 // n'occupe que le petit méplat extérieur ; l'axe du cardan passe par l'ancre.
-function nacelle(out: Panels, { colors: c, lift, at }: HullFrame, anchor: T.Vector3) {
+function nacelle(out: Panels, { colors: c, lift, at }: HullFrame, anchor: T.Vector3,lamp:PilotLamp) {
   const s = Math.sign(anchor.x), hub = -s * 1.06;
   const band = (color: number, profile: Profile, lit = false) => {
     // Réserver le débattement du cardan : à mi-course, le bord d'un
@@ -297,7 +298,7 @@ function nacelle(out: Panels, { colors: c, lift, at }: HullFrame, anchor: T.Vect
   }
   rim.computeVertexNormals();
   out.add(rim, c.edge, 0, 0, 0);
-  out.add(new T.RingGeometry(.232, .351, 24), c.thruster, 0, 0, 0, true);
+  out.add(new T.RingGeometry(.232, .351, 24), c.thruster, 0, 0, 0, lamp);
   out.add(new T.CircleGeometry(.255, 24), c.recess, 0, 0, -.04);
 }
 
@@ -345,7 +346,9 @@ function engines(b: Panels, f: HullFrame, leaves: Panels[], caps: Panels[]) {
   fans.userData.ports = trim(b, f);
   fans.userData.vectoring = vectoring;
   fans.userData.liftRings = features.includes('ventral-lift-rings');
+  const level=engineLamps(fans);
   for (const [i, anchor] of spec.anchors.thrusters.entries()) {
+    const lamp={level,index:i};
     const p = new T.Vector3(anchor.x, anchor.y + lift, anchor.z);
     const s = Math.sign(p.x);
     // V1 : sur Kwei les deux sorties axiales précèdent les deux anneaux.
@@ -354,18 +357,18 @@ function engines(b: Panels, f: HullFrame, leaves: Panels[], caps: Panels[]) {
     const r = ring ? 1.095 : vectoring ? .39 : single ? .837 : f.fork ? 1.018 : .536;
     if (vectoring) {
       const pod = new Panels();
-      nacelle(pod, f, p);
+      nacelle(pod, f, p,lamp);
       const mount = pod.build('vector-nozzle' + s, finish);
       mount.position.copy(p);
       mounts.add(mount);
-    } else nozzle(b, f, r, p, ring, leaves, caps);
+    } else nozzle(b, f, r, p, ring, leaves, caps,lamp);
     if (ring) {
       // Capot d'accès sur l'axe de chaque sustentateur.
       b.add(turned([[.806, -.332], [.81, .031], [.72, .139], [.545, .147], [.519, .066]], 24), c.dark, p.x, 4.213, p.z);
       b.add(new T.CircleGeometry(.56, 24).rotateX(-PI / 2), c.recess, p.x, 4.276, p.z);
-      b.add(new T.RingGeometry(.376, .427, 24).rotateX(-PI / 2), c.glow, p.x, 4.282, p.z, true);
+      b.add(new T.RingGeometry(.376, .427, 24).rotateX(-PI / 2), c.glow, p.x, 4.282, p.z, lamp);
       b.add(new T.RingGeometry(.568, .607, 24).rotateX(-PI / 2), c.edge, p.x, 4.367, p.z);
-      b.add(new T.CircleGeometry(.095, 16).rotateX(-PI / 2), c.thruster, p.x, 4.289, p.z, true);
+      b.add(new T.CircleGeometry(.095, 16).rotateX(-PI / 2), c.thruster, p.x, 4.289, p.z, lamp);
     }
 
     const wheel = new Panels();

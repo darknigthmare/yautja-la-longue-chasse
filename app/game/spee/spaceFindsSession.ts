@@ -2,6 +2,7 @@ import {
   FINDS_KEPT, FINDS_KEY, aimedAt, findTuning as data, lodeRocks, newFindRegister, pulseSignal, readFindRegister, rockCell, rockMaterial, rockYield, rocksAround, signalHere,
   type Find, type FindRegister, type Rock,
 } from './spaceFinds';
+import {betweenFrames,hullContact,shipPoint,snapshot,socketPoint,type ShotFrame} from './shotFrame';
 import {add, dot, mul, norm, sub} from './starCatalog';
 import {starScene, type StarFlight} from './starflight';
 import {materialCard, type Bag} from './exoGear';
@@ -13,7 +14,7 @@ type Store = Pick<Storage, 'getItem' | 'setItem'>;
 function browserStore(): Store | null {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
 }
-export type FindBolt = {side: 1 | -1; to: Vec3; born: number; left: number; hit: boolean};
+export type FindBolt = {side: 1 | -1; from:Vec3; to: Vec3; born: number; left: number; hit: boolean; target?:string};
 export type FindBurst = {at: Vec3; time: number; size: number; kind: 'chip' | 'rock' | 'ship'};
 export type FindScene = {time: number; rocks: readonly Rock[]; find: Find | null; bolts: readonly FindBolt[]; bursts: readonly FindBurst[]; aimed: string | null};
 type Notice = {text: string; tone: 'good' | 'warn' | 'plain'; until: number};
@@ -28,6 +29,7 @@ export class SpaceFindSession {
   private rocks: Rock[] = [];
   private cell = '';
   private anchor = '';
+  private previous:ShotFrame|undefined;
   private readonly gone = new Set<string>();
   private readonly hurt = new Map<string, number>();
   private time = 0;
@@ -93,14 +95,13 @@ export class SpaceFindSession {
   /** One step of flight. `stow` puts parts in the bag and tells how many found room. */
   step(f: StarFlight, firing: boolean, dt: number, stow: (bag: Bag) => number) {
     this.time += dt;
-    this.bolts = this.bolts.filter(b => this.time - b.born < b.left);
     if (this.bursts.length && this.time - this.bursts[0].time > 4) this.bursts.shift();
     let changed = false;
     if (this.anchor && this.anchor !== f.anchor) {
       // The ship now counts from another world: the signal keeps its place in the sky.
       const {system, relative} = starScene(f);
       if (this.find && system.bodies.some(b => b.id === this.anchor)) this.find.at = add(this.find.at, relative(this.anchor)); else this.find = null;
-      this.bolts = []; this.bursts = [];
+      this.bolts = []; this.bursts = []; this.previous=undefined;
     }
     this.anchor = f.anchor;
     this.cross(f, dt);
@@ -110,8 +111,13 @@ export class SpaceFindSession {
       this.cell = cell;
       this.rocks = [...rocksAround(f), ...this.find ? lodeRocks(this.find) : []].filter(r => !this.gone.has(r.id));
     }
-    this.bump(f);
-    if (firing && this.time >= this.nextShot && !f.leg && f.mode !== 'boost' && f.mode !== 'docked') changed = this.shoot(f, stow) || changed;
+    this.bump(f,dt);
+    this.bolts=this.bolts.filter(b=>{
+      if(this.time-b.born<b.left)return true;
+      if(b.hit)changed=this.hit(f,b,stow)||changed;
+      return false;
+    });
+    if (firing && this.time >= this.nextShot && !f.leg && f.mode !== 'boost' && f.mode !== 'docked') this.shoot(f);
     return this.work(f, dt, stow) || changed;
   }
   private cross(f: StarFlight, dt: number) {
@@ -139,20 +145,50 @@ export class SpaceFindSession {
   private knocks: {at: Vec3; speed: number}[] = [];
   takeKnocks() { return this.knocks.splice(0); }
   /** Stone is hard: the ship is pushed back and loses its way. The mother ship grinds it to dust. */
-  private bump(f: StarFlight) {
-    if (f.leg || f.mode === 'boost' || f.mode === 'docked') return;
-    const n = this.find, solid = n && !n.erased && n.kind !== 'lode' ? [{at: n.at, radius: data.kinds[n.kind].radiusM, rock: null as Rock | null}] : [];
-    for (const o of [...this.rocks.map(rock => ({at: rock.at, radius: rock.radius, rock: rock as Rock | null})), ...solid]) {
-      const away = sub(f.position, o.at), d = norm(away), least = o.radius * .92 + this.wide(f);
-      if (d >= least) continue;
-      if (o.rock && !f.skiff) { this.shatter(o.rock); continue; }
-      const out = d > .01 ? mul(away, 1 / d) : mul(f.forward, -1), into = dot(f.velocity, out);
-      f.position = add(o.at, out, least);
-      if (into < 0) {
-        f.velocity = mul(add(f.velocity, out, -into * 1.25), .45);
-        if (into < -25) { this.knocks.push({at: o.at, speed: -into}); this.cues.push({type: 'hurt', hull: false, harm: 0, at: f.position}); this.say('Choc · ' + (o.rock ? 'Roche' : 'Coque'), 'warn', 2); }
+  private bump(f: StarFlight,dt:number) {
+    if(f.leg||f.mode==='boost'||f.mode==='docked'){this.previous=undefined;return;}
+    const n=this.find,skiff=f.skiff;
+    // A transfer, camera cut or loaded pose is not a path through space.
+    const before=this.previous&&norm(sub(f.position,this.previous.position))<Math.max(3,dt*(norm(f.velocity)+45))?
+      this.previous:snapshot(f);
+    const id=skiff?this.hull:'carrier',max=skiff?24:390;
+    const velocity=norm(f.velocity),extent=max+norm(sub(f.position,before.position));
+    let closest=Infinity,at:Vec3|undefined,centre:Vec3|undefined,radius=0,stone=false;
+    const test=(p:Vec3,r:number,rock?:Rock)=>{
+      const limit=extent+r;
+      const x=p.x-f.position.x,y=p.y-f.position.y,z=p.z-f.position.z;
+      if(x*x+y*y+z*z>limit*limit)return;
+      const hit=hullContact(id,before,f,p,p,r);
+      if(!hit)return;
+      if(rock&&!skiff){this.shatter(rock);return;}
+      if(hit.fraction>=closest)return;
+      closest=hit.fraction;centre=p;radius=r;stone=!!rock;at=hit.local;
+    };
+    for(const rock of this.rocks)test(rock.at,rock.radius,rock);
+    if(n&&!n.erased&&n.kind!=='lode')test(n.at,data.kinds[n.kind].radiusM);
+    if(at&&centre){
+      const frame=betweenFrames(before,f,closest);
+      const touch=shipPoint(frame,at);
+      let axis=sub(touch,centre);
+      const d=norm(axis);
+      // The first sample can be a loaded save already inside the stone.
+      if(d<.001||!closest&&d<radius*.92)axis=sub(frame.position,centre);
+      const out=norm(axis)>.0001?mul(axis,1/norm(axis)):mul(f.forward,-1);
+      const into=dot(f.velocity,out);
+      if(closest>0||into<0||d<radius-.002){
+        Object.assign(f,frame);
+        f.position=add(frame.position,out,.01+Math.max(0,radius-d));
+        if(into<0){
+          f.velocity=mul(add(f.velocity,out,-into*1.25),.45);
+          if(into< -25){
+            this.knocks.push({at:touch,speed:Math.min(velocity,-into)});
+            this.cues.push({type:'hurt',hull:false,harm:0,at:touch});
+            this.say('Choc · '+(stone?'Roche':'Coque'),'warn',2);
+          }
+        }
       }
     }
+    this.previous=snapshot(f);
   }
   private shatter(r: Rock) {
     this.gone.add(r.id); this.hurt.delete(r.id);
@@ -161,21 +197,30 @@ export class SpaceFindSession {
     this.cues.push({type: 'broken'});
   }
   /** The camera, seen from the ship. */
+  hull='classic-predator-spaceship';
   eye: Vec3 = {x: 0, y: 0, z: 0};
   private targets() {
     const n = this.find, wreck = n?.kind === 'wreck' && !n.erased ? [{at: n.at, radius: data.kinds.wreck.radiusM, rock: null as Rock | null, id: n.key}] : [];
     return [...this.rocks.map(rock => ({at: rock.at, radius: rock.radius, rock: rock as Rock | null, id: rock.id})), ...wreck];
   }
-  private shoot(f: StarFlight, stow: (bag: Bag) => number) {
+  private shoot(f: StarFlight) {
     const g = data.gun, met = aimedAt(f, this.targets(), this.eye);
     this.nextShot = this.time + g.everyS; this.side = this.side > 0 ? -1 : 1;
-    const range = met?.range ?? g.rangeM, to = met ? add(met.target.at, mul(sub(f.position, met.target.at), met.target.radius / (norm(sub(f.position, met.target.at)) || 1))) : add(f.position, f.forward, g.rangeM);
-    this.bolts.push({side: this.side, to, born: this.time, left: Math.max(.06, range / g.speed), hit: !!met});
-    this.cues.push({type: 'shot', from: 'pilot', kind: 'plasma'});
-    if (!met) return false;
-    this.bursts.push({at: to, time: this.time + range / g.speed, size: 6, kind: 'chip'});
-    const {rock} = met.target;
-    if (!rock) return this.burn(f);
+    const from=socketPoint(f,f.skiff?this.hull:'carrier',this.side);
+    const target=met?.target;
+    const to=target?add(target.at,sub(from,target.at),target.radius/(norm(sub(from,target.at))||1)):
+      add(from,f.forward,g.rangeM);
+    const left=Math.max(.001,norm(sub(from,to))/g.speed);
+    this.bolts.push({side:this.side,from,to,born:this.time,left,hit:!!target,target:target?.id});
+    this.cues.push({type:'shot',from:'pilot',kind:'plasma'});
+  }
+  /** Commit the impact at time of arrival. Crossing a sector or an earlier
+   * shot breaking the rock makes a late second hit harmless. */
+  private hit(f:StarFlight,bolt:FindBolt,stow:(bag:Bag)=>number){
+    const rock=this.rocks.find(r=>r.id===bolt.target);
+    if(!rock&&(!this.find||this.find.key!==bolt.target||this.find.erased||this.find.kind!=='wreck'))return false;
+    this.bursts.push({at:bolt.to,time:this.time,size:6,kind:'chip'});
+    if(!rock)return this.burn(f);
     const left = (this.hurt.get(rock.id) ?? rock.hull) - 1;
     if (left > 0) { this.hurt.set(rock.id, left); return false; }
     this.shatter(rock);
@@ -249,7 +294,7 @@ export class SpaceFindSession {
     };
   }
   drain() { return this.cues.splice(0); }
-  reset() { this.find = this.offer = null; this.rocks = []; this.cell = this.anchor = ''; this.bolts = []; this.bursts = []; this.cues = []; this.notice = undefined; this.pulse = this.listened = 0; }
+  reset() { this.previous=undefined;this.knocks=[];this.find = this.offer = null; this.rocks = []; this.cell = this.anchor = ''; this.bolts = []; this.bursts = []; this.cues = []; this.notice = undefined; this.pulse = this.listened = 0; }
   persist() {
     if (this.locked || !this.store) return !this.locked;
     try {

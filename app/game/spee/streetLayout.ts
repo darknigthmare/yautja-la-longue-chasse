@@ -1,4 +1,5 @@
-import {cityIndexes,side,tracks,type CitySurvey} from './planetObstacles.ts';
+import {wiresOf} from './overheadLines.ts';
+import {cityIndexes,deckHeight,trackLevel,side,tracks,type CitySurvey} from './planetObstacles.ts';
 import {fittings,type Fitting} from './osmStyles.ts';
 import {tangent} from './planetGrid.ts';
 import {townAt} from './streamedRegions.ts';
@@ -70,6 +71,32 @@ export function streetPieces(data:CitySurvey,i:number,j:number):Placed[]{
   }
   if(squares.size>96)squares.clear();
   squares.set(key,out);return out;
+}
+
+/** The same support as the overhead geometry, including the viaduct level.
+ * Search across square boundaries while remaining independent of camera culling. */
+export function supportAt(p:{lat:number;lon:number},feet:number,radius=.34){
+  const reach=radius+.43;
+  for(const data of cityIndexes(p.lat,p.lon,reach)){
+    if(!data.ready||!data.rails.length)continue;
+    const {x,z}=data.locate(p.lat,p.lon);
+    for(let i=Math.floor((x-reach)/side);i<=Math.floor((x+reach)/side);i++)
+      for(let j=Math.floor((z-reach)/side);j<=Math.floor((z+reach)/side);j++)
+        for(const support of wiresOf(data,i,j)){
+          if(support.kind!=='mast'&&support.kind!=='pole')continue;
+          const keep=(support.kind==='mast'?.4:.17)+radius;
+          if(Math.hypot(support.x-x,support.z-z)>=keep)continue;
+          const chart=tangent(data.lat,data.lon),{lat,lon,height}=chart.project(support.x,support.z);
+          const piece=support.piece;
+          let base=height+(piece?trackLevel(piece):.205);
+          if(piece?.deck){
+            data.refreshDeck(piece.deck);
+            base=deckHeight(piece.deck,piece.offset+support.at!)+trackLevel(piece);
+          }
+          if(feet+2.35>base&&feet<base+(support.kind==='mast'?7.85:6.7))return {tree:{lat,lon},keep};
+        }
+  }
+  return null;
 }
 
 /** The piece of street a walker is about to enter, and the distance to keep from its middle. Ready surveys only. */

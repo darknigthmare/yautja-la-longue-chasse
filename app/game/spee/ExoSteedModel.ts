@@ -118,6 +118,29 @@ function trunkPiece(): Piece {
   const spine = Array.from({length: 15}, (_, i) => bump(trunk, .3 + i * .043, 0, .004, .021, deep.clone().lerp(red, .28), .8));
   return {flesh: [f, ...spine]};
 }
+/** Three inlaid chevrons, one for each marshal. The split red cloth and
+ * the raised rim follow the cross-sections of the moving croup. */
+function championCloth():Piece{
+  const metal:T.BufferGeometry[]=[],cloth:T.BufferGeometry[]=[];
+  const lining=new T.Color(0x5a1624),felt=new T.Color(0xb33428),leaf=new T.Color(0xf8c460);
+  for(const s of [-1,1]){
+    const shape=(u:number,t:number):[number,number]=>[.688+u*.247-.014*t,s*(.09+t*(1.68+.46*Math.sin(u*PI)))];
+    const off=(p:number,t:number)=>.126+.018*Math.sin(p*5*PI)-.025*t;
+    cloth.push(...sheet(trunk,shape,off,felt,lining,.014,18,17));
+    for(const k of [0,.935]){
+      metal.push(...sheet(trunk,(u,t)=>shape(k+.065*u,t),(u,t)=>off(k+.065*u,t)+.014,leaf,bronze,.009,3,17));
+    }
+    for(const k of [.31,.49,.67]){
+      const hem=(u:number,t:number)=>k+.061*t+.093*(1-Math.abs(2*u-1));
+      metal.push(...sheet(trunk,(u,t)=>shape(u,hem(u,t)),(u,t)=>off(u,hem(u,t))+.023,leaf,bronzeDark,.01,18,3));
+    }
+    for(const u of [.1,.29,.5,.71,.9]){
+      const [x,a]=shape(u,.89);
+      metal.push(bump(trunk,x,a,off(u,.89)+.018,.018,gold));
+    }
+  }
+  return {metal,cloth};
+}
 function barding(): Piece {
   const metal: T.BufferGeometry[] = [], cloth: T.BufferGeometry[] = [];
   for (const s of [-1, 1]) {
@@ -249,7 +272,7 @@ let stock: Record<string, Partial<Record<Kind, T.BufferGeometry>>> | undefined;
 function shapes() {
   if (stock) return stock;
   const list: Record<string, Piece> = {
-    trunk: trunkPiece(), barding: barding(), neck: neckPiece(neckLow, true), mid: neckPiece(neckHigh, false), head: headPiece(), headTack: headTack(), jaw: jawPiece(), fan: chinFan(), foot: footPiece(),
+    trunk: trunkPiece(), championCloth:championCloth(), barding: barding(), neck: neckPiece(neckLow, true), mid: neckPiece(neckHigh, false), head: headPiece(), headTack: headTack(), jaw: jawPiece(), fan: chinFan(), foot: footPiece(),
     ...Object.fromEntries(Array.from({length: TAIL}, (_, k) => ['tail' + k, tailPiece(k)])), shin: {flesh: [bone(shin, 6, 1.2, [[.16, PI, .1, .8, .12]], false)]}, armGuard: armGuard(arm, .5, .84, 5), shinGuard: armGuard(shin, .02, .7, 4),
     gaskin: {flesh: [bone(gaskin, 7, 2.6, [[.3, 0, .16, .7, .12], [.84, 0, .06, .5, .16]], false)]}, cannon: {flesh: [bone(cannon, 6, 1, [[.12, 0, .1, .5, .14]], false)]},
   };
@@ -270,6 +293,7 @@ type Leg = {s: number; fore: boolean; at: T.Vector3; upper: T.Group; lower: T.Gr
 export class SteedModel {
   readonly root = new T.Group();
   private readonly body = new T.Group();
+  private award?:T.Group;
   private readonly neck = new T.Group(); private readonly mid = new T.Group(); private readonly head = new T.Group(); private readonly jaw = new T.Group();
   private readonly tail = Array.from({length: TAIL}, () => new T.Group());
   private readonly legs: Leg[] = [];
@@ -304,6 +328,15 @@ export class SteedModel {
   }
   private put(name: string, to: T.Group, tack = false) {
     for (const k of kinds) { const g = shapes()[name][k]; if (!g) continue; const m = new T.Mesh(g, this.materials[k]); m.name = name; to.add(m); this.meshes.push({mesh: m, kind: k}); if (tack) this.tack.push(m); }
+  }
+  champion(won:boolean){
+    if(won&&!this.award){
+      this.award=new T.Group();
+      this.award.name='Barde du tournoi';
+      this.put('championCloth',this.award);
+      this.body.add(this.award);
+    }
+    if(this.award)this.award.visible=won;
   }
   /** Where the rider sits, in the space of the trunk. */
   seat(height: number, z: number, out = new T.Vector3()) { this.root.updateMatrixWorld(); return this.body.localToWorld(out.set(0, height - TRUNK, z)); }

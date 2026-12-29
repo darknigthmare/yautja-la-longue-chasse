@@ -44,7 +44,7 @@ export const poses = {
   yield: pose({lean: .06, head: .34, rx: .1, rz: .32, re: .3, lx: .1, lz: -.32, le: .3, hr: .1, kr: -1.6, hl: .1, kl: -1.6}),
   fallen: pose({rx: .3, rz: 1.1, re: .5, lx: .1, lz: -.8, le: .3, hr: .35, kr: -.7, hl: .05, kl: -.15, head: .1}),
 };
-function wanted(s: BannedFoe): Pose {
+export function combatPose(s: BannedFoe): Pose {
   const second = s.blow % 2 === 1;
   switch (s.mode) {
     case 'aim': return poses.aim;
@@ -136,7 +136,7 @@ export class ExoBannedView {
     // Their own mask reads the same veil: only the sight of currents undoes it.
     const veiled = s.veiled && v.vision !== 'current';
     animateHunter(body, moving || running ? this.gait : v.time, moving, veiled, s.pace); stand(body);
-    const goal = wanted(s), quick = s.mode === 'strike' ? 34 : s.mode === 'reel' ? 20 : 11, k = 1 - Math.exp(-dt * quick);
+    const goal = combatPose(s), quick = s.mode === 'strike' ? 34 : s.mode === 'reel' ? 20 : 11, k = 1 - Math.exp(-dt * quick);
     for (const key of Object.keys(REST) as (keyof Pose)[]) this.now[key] = lerp(this.now[key], goal[key], k);
     if (!moving) bend(trunk, this.now, running ? Math.sin(this.gait * 9) * .22 : 0, v.time);
     else if (s.mode === 'close' && s.leaving === undefined && s.since) for (const [side, x, e] of [['1', this.now.rx, this.now.re], ['-1', this.now.lx, this.now.le]] as const) { trunk.getObjectByName('shoulder' + side)!.rotation.x += x * .55; trunk.getObjectByName('elbow' + side)!.rotation.x = e; }

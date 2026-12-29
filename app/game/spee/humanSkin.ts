@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {loadModel} from './modelStream.ts';
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
 import bodies from '../data/humanBodiesV1.json' with {type: 'json'};
 import {armHumanV1, holdGunV1, humanDetailV1, humanRigV1, humanUrlV1, tintHumanV1, type HumanRigV1} from '../isles/islesHumanBodyV1.ts';
@@ -10,9 +10,9 @@ export type HumanSkin = {rig: HumanRigV1; mats: T.MeshStandardMaterial[]; muzzle
 export const preySkin = (id: string) => (bodies.preys as Record<string, Who | undefined>)[id];
 /** Height of a hip joint over the ground, in the units of the shared joints. */
 const HIP = .965, files = new Map<string, Promise<T.Group>>();
-const file = (name: string) => { let had = files.get(name); if (!had) { had = new GLTFLoader().loadAsync(humanUrlV1(name)).then(g => g.scene); had.catch(() => files.delete(name)); files.set(name, had); } return had; };
+const file = (name: string) => { let had = files.get(name); if (!had) { had = loadModel(humanUrlV1(name)); had.catch(() => files.delete(name)); files.set(name, had); } return had; };
 
-/** Dresses a joint figure once the files are there. Without them (offline build, lost network) the sculpted figure stays. */
+/** Dresses a joint figure once the files are there. While waiting for the models the sculpted figure stays. */
 export async function dressHuman(group: T.Group, id: string, worn: (skin: HumanSkin) => void, who = preySkin(id)): Promise<void> {
   if (!who || typeof document === 'undefined') return;
   let made: [T.Group, T.Group]; try { made = await Promise.all([file(who.body), file(bodies.preysModel)]); } catch { return; }

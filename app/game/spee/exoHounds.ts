@@ -25,12 +25,15 @@ const place = (p: MountPlace) => fields(p, 5) && text(p.system, 80) && text(p.bo
 const valid = (h: Hound) => fields(h, 10) && BREEDS.includes(h.breed) && text(h.id, clock.idMax) && text(h.name, 24) && amount(h.seed, 0, 1) && validHuntDate(h.joinedJd) && amount(h.health, 0, breeds[h.breed].health) && amount(h.bond, 0, 100) &&
   ['heel', 'stay', 'guard'].includes(h.order) && typeof h.down === 'boolean' && (h.at === null || place(h.at));
 /** Null when these bytes come from another version: they are then left alone. */
+export function validHounds(r:HoundRegister){
+  return fields(r,3)&&r.version===1&&Array.isArray(r.hounds)&&r.hounds.length<=clock.kennelMax&&r.hounds.every(valid)&&
+    new Set(r.hounds.map(h=>h.id)).size===r.hounds.length&&(r.active===null||r.hounds.some(h=>h.id===r.active));
+}
 export function readHounds(raw: string | null): HoundRegister | null {
   if (raw === null) return newHoundRegister();
   try {
     const r = JSON.parse(raw) as HoundRegister;
-    if (!fields(r, 3) || r.version !== 1 || !Array.isArray(r.hounds) || r.hounds.length > clock.kennelMax || !r.hounds.every(valid)) return null;
-    return new Set(r.hounds.map(h => h.id)).size === r.hounds.length && (r.active === null || r.hounds.some(h => h.id === r.active)) ? r : null;
+    return validHounds(r)?r:null;
   } catch { return null; }
 }
 export const activeHound = (r: HoundRegister) => r.hounds.find(h => h.id === r.active) ?? null;

@@ -5,7 +5,7 @@ import {surfaceFrame} from './exoTerrain';
 import type {SpaceLog} from './space';
 import {mul} from './starCatalog';
 
-export type HomeScene = {country: ReserveCountry; /** Seconds of the world: the same second, the same street. */ time: number; talking: string | null; /** Bearing towards the hunter, for the one who speaks. */ facing: number};
+export type HomeScene = {roads?:import('./regionalTravels').Travels;village?:import('./VillageView').VillageScene;selected?:string;country: ReserveCountry; /** Seconds of the world: the same second, the same street. */ time: number; talking: string | null; /** Bearing towards the hunter, for the one who speaks. */ facing: number};
 export type HomeTurn = {do: HomeService['do'] | 'talk'; who: string; text?: string};
 const SPEAK = 3.4, /** Before a door, only someone this close is meant rather than the door. */ TOUCH = 1.3, HOLD = 7;
 /** The first city, on the ground: who is at hand, what a door offers, and the last words heard. Nothing here is saved. */
@@ -33,9 +33,9 @@ export class ExoHomeSession {
     if (!s) return null;
     const who = HOME.places.find(q => q.id === s.at)!.name, text = s.words ? s.words[this.heard++ % s.words.length] : words(s); if (text) this.said = {who, text, until: g.time + HOLD + 3, id: null}; return {do: s.do, who, text};
   }
-  scene(log: SpaceLog): HomeScene | null {
+  scene(log: SpaceLog,selected?:string,village?:HomeScene['village'],roads?:HomeScene['roads']): HomeScene | null {
     const g = this.ground(log); if (!g) return null; const id = this.said && this.said.until > g.time ? this.said.id : null, r = id ? RESIDENTS.find(q => q.id === id) : null, n = r && residentAt(r, g.time);
-    return {country: g.k, time: g.time, talking: id, facing: n ? Math.atan2(g.at.x - n.x, n.z - g.at.z) : 0};
+    return {selected,village,roads,country: g.k, time: g.time, talking: id, facing: n ? Math.atan2(g.at.x - n.x, n.z - g.at.z) : 0};
   }
   readout(log: SpaceLog) {
     const g = this.ground(log); if (!g?.e.onFoot) return null;

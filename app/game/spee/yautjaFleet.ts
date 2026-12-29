@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {batteries,fleetSockets} from './duelSockets';
 import {Panels} from './Panels';
 import {patch, patina, plating, type Surface} from './flagshipPlates';
 
@@ -135,7 +136,7 @@ function conque(b: Panels) {
     // Brow lamps and the bulb under them.
     b.add(new T.SphereGeometry(.55, 16, 10), pale, s * .9, .5, -14.6);
     b.add(new T.SphereGeometry(.4, 14, 9), WHITE, s * 1.05, .62, -14.95, true);
-    cannon(b, s, [2.2, -1.5, -11.6], 3.4, .34, mid, dark);
+    cannon(b, s, ...batteries.conque, mid, dark);
     for (let i = 0; i < 7; i++) blade(b, s, i % 2 ? dark : mid, [.7 + .5 * i, 5.2 - .16 * i, 1.5 + 1.2 * i], [1 + .7 * i, 8.4 - .25 * i, 2.4 + 1.4 * i],
       [1.1 + .9 * i, 9.2 - .6 * i, 6.6 + 1.5 * i], 1.15, .2);
     blade(b, s, mid, [6.6, 1.2, 9], [11.4, .7, 12], [12.5, .2, 16.7], 2.2, .4);
@@ -144,7 +145,7 @@ function conque(b: Panels) {
   b.add(new T.SphereGeometry(.62, 18, 12), pale, 0, -1.2, -16.2);
   exhaust(b, [0, 2.6, 15.6], 1.9, 3.6, mid, AMBER);
   keelBlade(b, [0, -2.7, -1.6], 7.4, 1.25, pale, mid);
-  return [[2.2, -1.5, -13.4], [-2.2, -1.5, -13.4]] as XYZ[];
+  return fleetSockets('conque');
 }
 
 // Temple age and comic panels: a high dome over a folded belly, an arrow brow
@@ -177,11 +178,11 @@ function carene(b: Panels) {
     blade(b, s, lit, [11.4, .5, 3.8], [14.2, 1.8, 4.4], [15, 3.6, 7.6], 1.1, .24);
     blade(b, s, hull, [11.4, -2, 3.6], [14.4, -3.2, 3.4], [14.6, -5.6, 6], 1.1, .26);
     blade(b, s, hull, [10.6, -2.2, 3.4], [11.4, -4.2, 3], [10.6, -6, 4.6], .9, .24);
-    cannon(b, s, [4.2, -.2, -10], 3.2, .4, lit, dark);
+    cannon(b, s, ...batteries.carene, lit, dark);
     exhaust(b, [s * 2.4, 2.4, 14.6], 1.3, 2.4, hull, RED);
   }
   keelBlade(b, [0, -4.1, 1], 6.6, 1.2, lit, hull, .12);
-  return [[4.2, -.2, -11.8], [-4.2, -.2, -11.8], [11.6, -.7, 0], [-11.6, -.7, 0]] as XYZ[];
+  return [...fleetSockets('carene'), [11.6, -.7, 0], [-11.6, -.7, 0]] as XYZ[];
 }
 
 // 2010. Beetle drop with a raised leaf on the back, long vertebral plate, two
@@ -225,9 +226,9 @@ function reserve(b: Panels) {
     }
     b.beam(dark, [s * 5, .4, 1], [s * 8, .8, 1.4], 1.3);
     for (let i = 0; i < 5; i++) blade(b, s, steel, [5, -.6, -6.4 + i * .5], [6.6, -.5, -5.6 + i * .5], [7, -.9, -3.9 + i * .5], .28, .12);
-    cannon(b, s, [2.7, -1.9, -9.4], 3, .34, steel, dark);
+    cannon(b, s, ...batteries.reserve, steel, dark);
   }
-  return [[2.7, -1.9, -11.2], [-2.7, -1.9, -11.2]] as XYZ[];
+  return fleetSockets('reserve');
 }
 
 /** Flat faces between broken lines: rows of points from the nose to the stern. */
@@ -273,9 +274,9 @@ function argent(b: Panels) {
     facetPod(b, s, [12, -2.6, 1.6], 2, tones, 0xff6a3a, .2);
     exhaust(b, [s * 2, 1.4, 11.4], 1.15, 2.4, mid, 0xff6a3a);
     exhaust(b, [s * 4.6, .7, 8.4], .9, 2, mid, 0xff6a3a);
-    cannon(b, s, [3.4, -2.2, -10.6], 3.4, .4, silver, dark);
+    cannon(b, s, ...batteries.argent, silver, dark);
   }
-  return [[3.4, -2.2, -12.6], [-3.4, -2.2, -12.6]] as XYZ[];
+  return fleetSockets('argent');
 }
 
 // 1942. The pilot's own machine: wide dark lozenge under a raised angular dome,
@@ -303,7 +304,7 @@ function harponneur(b: Panels) {
     // Lower thruster of the pod, turned towards the ground.
     exhaust(b, [s * 15.2, -3.1, .8], .95, 1.6, metal, RED, [PI / 2 - .35, 0, 0]);
     exhaust(b, [s * 2.4, -.4, 9.6], 1.15, 2.2, metal, RED);
-    cannon(b, s, [3.6, -1.7, -8], 3.4, .36, metal, dark);
+    cannon(b, s, ...batteries.harponneur, metal, dark);
     // Harpoon launcher under the brow: three barbed heads on their rail.
     for (let i = 0; i < 3; i++) {
       const x = s * (5.2 + .55 * i), y = -1.5 + .1 * i, z = -5 + .5 * i;
@@ -316,7 +317,7 @@ function harponneur(b: Panels) {
     b.add(new T.CircleGeometry(.56, 12).rotateY(PI), 0x0b0d0d, s * 1.5, -2.5, -7.37);
     for (let i = 0; i < 6; i++) b.add(new T.SphereGeometry(.12, 8, 6), edge, s * 1.5 + .4 * cos(i * PI / 3), -2.5 + .4 * sin(i * PI / 3), -7.4);
   }
-  return [[3.6, -1.7, -10], [-3.6, -1.7, -10]] as XYZ[];
+  return fleetSockets('harponneur');
 }
 
 // 2018. Broad living shield drawn to a point, thick rolled rim, sunken oval well
@@ -350,9 +351,9 @@ function ecu(b: Panels) {
     exhaust(b, [s * 9.9, .2, 18.3], 1.4, 2.2, metal, 0xff6a3a);
     exhaust(b, [s * 3.4, .9, 17.4], 1.5, 2.6, metal, 0xff6a3a);
     for (let i = 0; i < 3; i++) blade(b, s, light, [5.4 + 1.3 * i, 3.2 - .3 * i, 9 + .8 * i], [6 + 1.5 * i, 4.8 - .4 * i, 13], [6.2 + 1.6 * i, 4.4 - .4 * i, 19 - i], 1, .2);
-    cannon(b, s, [3.4, -1.9, -13], 3.8, .46, light, dark);
+    cannon(b, s, ...batteries.ecu, light, dark);
   }
-  return [[3.4, -1.9, -15.2], [-3.4, -1.9, -15.2]] as XYZ[];
+  return fleetSockets('ecu');
 }
 
 // 2004. Ribbed vault of the clan ship over an open throat, separate prow slung

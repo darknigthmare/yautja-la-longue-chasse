@@ -3,13 +3,15 @@ import {alignFrame, type ExoChart} from './ExoGround';
 import {ExoBannedView, type BannedFrame} from './ExoBannedView';
 import {noise, upright} from './ExoCampView';
 import {CUBE} from './arenaBodies';
+import {GuestActors} from './GuestActors';
+import {guestOf} from './guestPath';
 import {CaptiveHallView} from './CaptiveHallView';
 import {PyramidView} from './PyramidView';
 import {ARENA_EVENTS, ARENA_RIVALS, arenaTuning, beaten, clockLeft, trapAt} from './exoArena';
 import {ARENA, reserveRoll} from './exoReserve';
 import type {ArenaScene} from './exoArenaSession';
 
-declare const SPEE_EMBEDDED: Record<string, string> | undefined;
+import {pitPortrait} from './localMedia';
 const {damp, clamp} = T.MathUtils, {trap} = arenaTuning;
 /** Fires that never go out: along the wall, at the gates, around the training ring. */
 export const BOWLS: readonly [x: number, z: number, y: number][] = [
@@ -47,6 +49,7 @@ export class ArenaView {
   private readonly glass = new T.MeshBasicMaterial({map: this.map, color: 0xb8a690});
   private readonly faces = new Map<string, HTMLImageElement | null>();
   private readonly upper: T.Mesh; private readonly lower: T.Mesh; private readonly thread: T.Mesh;
+  private readonly guests=new GuestActors();
   private readonly hall = new CaptiveHallView();
   private readonly pyramid = new PyramidView();
   private shown = '';
@@ -63,14 +66,14 @@ export class ArenaView {
     this.lower = new T.Mesh(new T.LatheGeometry([[.6, 0], [.56, .3], [.02, .78]].map(([r, v]) => new T.Vector2(r, v)), 22), sand); this.lower.position.y = y0 + .14;
     this.thread = new T.Mesh(new T.CylinderGeometry(.018, .025, half - .1, 6), sand); this.thread.position.y = y0 + half / 2 + .1;
     this.frame.add(this.upper, this.lower, this.thread, ...this.bowls, this.pit); this.pit.add(this.ember, ...this.jets, this.lamp); this.lamp.position.y = 1.6; this.pit.visible = false;
-    this.root.add(this.frame, this.hall.root, this.pyramid.root); this.root.visible = false;
+    this.root.add(this.frame, this.hall.root, this.pyramid.root,this.guests.root); this.root.visible = false;
   }
   /** Whether the stands shout: read by whoever moves the crowd. */
   get noise() { return this.root.visible ? this.cheer : .28; }
   private face(id: string) {
     if (this.faces.has(id)) return this.faces.get(id);
     this.faces.set(id, null);
-    if (typeof SPEE_EMBEDDED === 'undefined' && typeof Image !== 'undefined') { const image = new Image(); image.onload = () => { this.faces.set(id, image); this.shown = ''; }; image.src = `/game/the-pit/campaign-rivals/${id}/portrait.webp`; }
+    if (typeof Image !== 'undefined'&&pitPortrait(id)) { const image = new Image(); image.onload = () => { this.faces.set(id, image); this.shown = ''; }; image.src = pitPortrait(id); }
     return null;
   }
   /** Five fighters of the rank and the sign of the challenger. Those already beaten go dark. */
@@ -96,7 +99,7 @@ export class ArenaView {
     this.time.value = still ? 3 : v.time; this.cheer = damp(this.cheer, s.bout?.cheer ?? .28, 5, v.dt);
     alignFrame(s.country.point(0, 0), chart, this.frame.matrix); this.frame.matrix.decompose(this.frame.position, this.frame.quaternion, this.frame.scale); const floor = v.at(s.country.point(0, 0)).y; this.frame.position.y = floor;
     this.bowls.forEach((m, i) => { const [x, z, y] = BOWLS[i]; m.position.y = v.at(s.country.point(x, z)).y - floor + y + 1.6; });
-    this.paint(s); this.hall.update(s.country, v, still); this.pyramid.update(s.country, v, still);
+    this.paint(s); this.hall.update(s.country,v,still,s.guests);this.guests.update(s,v,still); this.pyramid.update(s.country, v, still);
     const b = s.bout, whole = b?.line.kind === 'lesson' ? arenaTuning.training.seconds : b?.line.kind === 'melee' ? arenaTuning.meleeClockS : arenaTuning.clockS, left = b ? clamp(clockLeft(b) / whole, 0, 1) : 1;
     this.upper.scale.setScalar(Math.max(.02, Math.cbrt(left))); this.lower.scale.set(1, Math.max(.03, 1 - left), 1); this.thread.visible = !!b && b.phase === 'fight' && left > 0;
     const hot = b && trapAt(b); this.pit.visible = !!hot;
@@ -105,12 +108,13 @@ export class ArenaView {
       const high = burn ? Math.min(1, hot.k * 7) * Math.min(1, (1 - hot.k) * 5) : 0; this.jets.forEach((m, i) => { m.visible = high > .02; m.material.uniforms.size.value.set(1.5, (2.3 + .9 * Math.sin(i * 2.1)) * high); m.material.uniforms.power.value = high; }); this.lamp.intensity = burn ? 150 * high : 22 * hot.k;
     } else this.lamp.intensity = 0;
     for (const f of [...b?.foes.filter(q => !q.gone) ?? [], ...s.idle && !b?.foes.some(q => q.id === s.idle!.id) ? [s.idle] : []]) {
+      if(guestOf(f.id!))continue;
       let view = this.fighters.get(f.id!); if (!view) { view = new ExoBannedView(f.id!); this.fighters.set(f.id!, view); this.root.add(view.root); }
       view.update({foe: f, tick: f.tick + f.units}, v);
     }
   }
   dispose() {
-    this.hall.dispose(); this.pyramid.dispose(); for (const view of this.fighters.values()) view.dispose(); this.fighters.clear();
+    this.guests.dispose();this.hall.dispose(); this.pyramid.dispose(); for (const view of this.fighters.values()) view.dispose(); this.fighters.clear();
     this.frame.traverse(m => { if (m instanceof T.Mesh) { m.geometry.dispose(); (m.material as T.Material).dispose(); } }); this.map.dispose(); this.root.removeFromParent();
   }
 }

@@ -1,4 +1,5 @@
-import {calledAs, duration, units} from './spaceDrive';
+import {calledAs, duration} from './spaceDrive';
+import {distanceLabel as units} from './flightUnits';
 import {edgeOf, type Outlook} from './spaceSight';
 import {lightYears, type FarSight} from './starfield';
 
@@ -34,6 +35,8 @@ export class SpaceMarks {
     const shown = new Set<string>(), taken: {x: number; y: number}[] = [], nose = view && glass({x: view.forward.x * 1e12, y: view.forward.y * 1e12, z: view.forward.z * 1e12});
     this.nose.hidden = !nose;
     if (nose) { this.put(this.nose, nose); this.nose.dataset.on = String(!!view.sight || !!view.far); }
+    const width=Math.max(1,this.host.clientWidth),height=Math.max(1,this.host.clientHeight);
+    const labels:{x:number;y:number}[]=[];
     for (const b of view?.all ?? []) {
       const aimed = view!.sight?.id === b.id, near = b.kind === 'signal' || b.kind === 'rock', mark = b.id === view!.target || near;
       if (!aimed && !mark && !(wave > 0 && b.known)) continue;
@@ -52,7 +55,25 @@ export class SpaceMarks {
       t.root.dataset.edge = String(!!edge);
       if (edge) t.root.style.setProperty('--turn', edge.turn.toFixed(3) + 'rad');
       t.root.dataset.state = aimed ? 'aimed' : mark ? 'target' : 'scan';
-      t.root.dataset.side = place.x > .45 ? 'left' : 'right';
+      // Keep the marker itself on the target. Shift only its lettering
+      // when a signal, a planet and a rock align on the same sight line.
+      const x=(place.x+1)*width/2,y=(1-place.y)*height/2;
+      const nearPort=b.id==='courier'&&range<160&&!edge;
+      const preferred=place.x>.45?-1:1;
+      let laid=false;
+      for(const lift of [0,-57,57,-113,113]){
+        for(const side of [preferred,-preferred]){
+          const tx=x+side*100,ty=y+lift;
+          if(tx<50||tx>width-50||ty<8||ty>height-36||labels.some(p=>Math.abs(p.x-tx)<172&&Math.abs(p.y-ty)<55))continue;
+          t.root.dataset.side=side===1?'right':'left';
+          t.root.style.setProperty('--shift',lift+'px');
+          if(!nearPort)labels.push({x:tx,y:ty});
+          laid=true;break;
+        }
+        if(laid)break;
+      }
+      t.root.dataset.compact=String(nearPort||!laid&&!aimed);
+      if(!laid&&aimed){t.root.dataset.side=preferred>0?'right':'left';t.root.style.setProperty('--shift','0px');}
       t.root.style.opacity = aimed ? '1' : mark ? '.85' : String(Math.min(.8, wave * 4));
       this.put(t.root, place); taken.push(place);
       shown.add(b.id);

@@ -66,7 +66,7 @@ vec4 shoreAt(vec2 uv){
   if(tile<=0.)return vec4(0.);
   vec3 mask=texture2D(landMap,.5+offset*vec2(.0625,-.0625)).rgb;
   float lake=max(0.,mask.b-mask.r);
-  float level=8160.*clamp((mask.g-mask.r)/max(.001,lake),0.,1.);
+  float level=8160.*clamp((mask.g-mask.r)/max(.001,lake),0.,1.)-512.;
   return vec4(smoothstep(.22,.78,mask.r),lake*tile*(1.-smoothstep(450000.,1500000.,height)),level,tile);
 }
 

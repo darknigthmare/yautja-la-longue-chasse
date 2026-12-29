@@ -1,4 +1,10 @@
 import * as T from 'three';
+import {panels} from './hullPanels';
+import {dorsalHeight} from './hullRail';
+import {BoardingView} from './BoardingView';
+import {courier} from './wreckOrbit';
+import {primeSkin} from './shotSkin';
+import {wholeShip} from './starDamage';
 import {HullWalkView} from './HullWalkView';
 import type { World } from './World';
 import { missionJD, type SpeeState } from './simulation';
@@ -137,8 +143,11 @@ export class SpaceView {
   private readonly solarKey=new T.DirectionalLight(0xffeddb,0);
   private sky?:VoyageSky;
   private platform?:HullWalkView;
+  private clanScars?:ShipScars;
+  private readonly pristine=wholeShip();
   private stars?:StarView;
   private interior?:StationInteriorView;
+  private salvage?:BoardingView;
   private exo?:ExoView;
   /** Blades and caster that moved since the last call. */
   mechanics(){return this.exo?.mechanics()??[];}
@@ -259,6 +268,15 @@ export class SpaceView {
     if(below&&!this.exo&&this.closing>1.5){this.exo=new ExoView(this.world);this.exoKey=this.groundKey(log!);}
     else if(below)this.exo?.warm();
     if(!log||!this.world.fit(dt))return;
+    if(log.boarding){
+      const w=courier(log);
+      if(w&&(log.boarding.phase==='deck'||log.boarding.phase==='clamp'&&log.boarding.progress>.58)){
+        this.salvage??=new BoardingView();
+        if(log.boarding.phase==='deck'){
+          this.salvage.render(this.world,log.boarding,w);return;
+        }
+      }
+    }else if(this.salvage){this.salvage.dispose();this.salvage=undefined;}
     if(log.interior){
       (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise),this.world.hunterId,this.world);
       return;
@@ -291,9 +309,18 @@ export class SpaceView {
     }else this.carrier.position.set(0,0,0);
     this.world.firstPerson=!s.third;
     this.aimCamera(log,h,s.third,fast,this.carrier.position.length(),pulse,Math.max(jump,warp*.62));
+    // The optical channel looks out of a fixed sensor in the bow. Its
+    // narrower field applies to the whole sky, contacts and reticles.
+    const magnification=duel&&!duel.duel.over?duel.duel.zoom:1;
+    if(magnification>1){
+      c.position.set(0,shuttle?1.85:18,shuttle?-5:-12.5);
+      c.quaternion.identity();
+      c.fov=360/Math.PI*Math.atan(Math.tan(64*Math.PI/360)/magnification);
+      c.updateProjectionMatrix();c.updateMatrixWorld();
+    }
     if(s.hullWalk){
-      if(!this.platform){this.platform=new HullWalkView();this.carrier.add(this.platform.root);}
-      this.platform.update(s,c,this.attitude,wounds?.parts);
+      if(!this.platform){this.platform=new HullWalkView(this.carrier.getObjectByName('carrier-hull'),this.world.hunterId);this.carrier.add(this.platform.root);}
+      this.platform.update(s,c,this.attitude,wounds?.clan??wounds?.parts);
       this.cockpit.visible=false;
     }else if(this.platform)this.platform.root.visible=false;
     // Near the air the skiff shares its camera with the atmospheric view: no tremor there.
@@ -317,7 +344,18 @@ export class SpaceView {
     const power=Math.hypot(jets.cruise,jets.side,jets.thrust);
     if(!shuttle)this.carrier.quaternion.copy(this.attitude);
     const visible=together&&(s.third||shuttle||!!s.hullWalk)&&this.carrier.position.distanceTo(c.position)<150000;
-    if(visible)this.room.update(s.time,jd,log.carrier,shuttle,shuttle?0:jets);
+    if(visible){
+      const parts=wounds?.clan??(shuttle?undefined:wounds?.parts);
+      if(!this.clanScars&&parts&&Object.values(parts).some(k=>k<100)){
+        const shell=this.carrier.getObjectByName('carrier-hull')!;
+        this.clanScars=new ShipScars(shell,'carrier',panels.map(a=>({
+          part:a.part,point:new T.Vector3(a.site[0],a.site[1]+dorsalHeight,a.site[2]+120),
+          normal:new T.Vector3().fromArray(a.axis),radius:a.part==='keel'?11:8,
+        })));
+      }
+      this.clanScars?.update({parts:parts??this.pristine,mending:!shuttle&&!!wounds?.mending},s.time,renderer,c);
+      this.room.update(s.time,jd,log.carrier,shuttle,shuttle?0:jets,parts);
+    }
     this.solarKey.intensity=0;
     if(globalView&&terrestrial&&shuttle){
       const entry=orbitalFrame(s,dt,jets);
@@ -352,8 +390,9 @@ export class SpaceView {
     try{
       this.key.position.set(-5,4,9);this.key.intensity=2.1;
       if(stellar){
+        if(duel)primeSkin(duel.duel.ownShip,shuttle?this.skiff:this.carrier.getObjectByName('carrier-hull')!);
         const sky=this.stars??=new StarView(orbit.bayMaps.noise);
-        sky.render(renderer,c,stellar,duel,(this.world.hull??CLASSIC_HULL).id,finds);
+        sky.render(renderer,c,stellar,duel,finds,log);
         this.key.position.copy(sky.sunlight);
         this.solarKey.position.copy(sky.sunlight);
         this.solarKey.intensity=2.1;
@@ -376,8 +415,8 @@ export class SpaceView {
       const activeSky=stellar?this.stars:this.sky;
       if(v&&activeSky&&!duel)this.marker.render(renderer,c,activeSky.destination,s.third,shuttle,size.y);
       if(terrestrial)this.survey.render(log,renderer,c);
-      if(visible)this.drawCarrier(c);
-      if(shuttle||!s.third){
+      if(visible&&magnification===1)this.drawCarrier(c);
+      if(magnification===1&&(shuttle||!s.third)){
         c.near=.04;c.far=160;
         c.updateProjectionMatrix();
         renderer.clearDepth();
@@ -392,12 +431,12 @@ export class SpaceView {
   }
 
   dispose(){
-    this.interior?.dispose();this.exo?.dispose();
+    this.salvage?.dispose();this.interior?.dispose();this.exo?.dispose();
     this.survey.dispose();
     this.sky?.dispose();
     this.stars?.dispose();
     this.marker.dispose();this.pulseWave.dispose();
-    this.trails.dispose();this.scars.dispose();
+    this.trails.dispose();this.scars.dispose();this.clanScars?.dispose();
     this.corridor.dispose();
     this.platform?.dispose();this.room.dispose();
     this.drive.dispose();

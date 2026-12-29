@@ -3,6 +3,7 @@ import type {Place} from './planetNames.ts';
 
 import {markCrossings} from './streetCrossings.ts';
 import {openTunnels,type Bore} from './tunnelPlaces.ts';
+import {traceTunnels} from './tunnelSurvey.ts';
 import {estimateHeights} from './storeys.ts';
 import {stationYards} from './stationYards.ts';
 import {raiseMonuments} from './monumentPlaces.ts';
@@ -149,12 +150,13 @@ const trackOf=(kind:string,get:(key:string)=>unknown)=>{
   if(kind==='rail')return get('service')?'siding':'rail';
   return get('subclass')==='tram'?'tram':'metro';
 };
-function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
+function* decodeTile(p:Tile,bytes:Uint8Array,most=full,buildingsOnly=false):Generator<void,Survey>{
   const z=p.z??14;
   if(!level(z))throw invalid();
   const size=2**z;
   if(!Number.isInteger(p.x)||!Number.isInteger(p.y)||Math.min(p.x,p.y)<0||Math.max(p.x,p.y)>=size||bytes.length>vectorLimit)throw invalid();
   const id=vectorTileName(p.x,p.y,z);
+  const explicit=new WeakSet<Survey['buildings'][number]>();
   const survey:Survey={id:'mvt-'+id,name:'OSM · '+id,date:'inconnue',bounds:[...geo(p,0,1),...geo(p,1,0)],
     origin:geo(p,.5,.5),buildings:[],parks:[],water:[],roads:[],trees:[]};
   const point=([x,y]:Point)=>geo(p,x,y);
@@ -195,7 +197,8 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
       wire.fields(field,256);
       yield;
     }
-    const blocks=name==='building';
+    const blocks=name==='building'||buildingsOnly&&name==='building_part';
+    if(buildingsOnly&&!blocks)continue;
     const water=name==='water'||name==='ocean'||name==='water_polygons';
     const green=name==='landcover'||name==='landuse'||name==='park'||name==='natural'||name==='poi'||name==='tree';
     const marks=name==='entrance'||name==='crossing'||name==='transportation_point';
@@ -349,9 +352,19 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
       }
       if(type!==(blocks?3:2))continue;
       if(blocks){
+        const surveyed=props.has('height')||props.has('num_floors')||props.has('building:levels')||props.has('levels');
+        if(buildingsOnly){
+          if(props.get('is_underground')===1||Number(props.get('level')??0)<0)continue;
+          for(const [attr,tag] of [['facade_color','wallColor'],['roof_color','roofColor'],
+            ['facade_material','material'],['num_floors','levels'],['subtype','building']]){
+            const value=props.get(attr);
+            if(value!==undefined)props.set(tag,value);
+          }
+          if(!props.has('height')&&!props.has('levels'))props.set('height',5);
+        }
         const style=vectorBuilding(props);
         // The outline of a building surveyed part by part would swallow its towers and naves.
-        const hidden=props.get('hide_3d')===1;
+        const hidden=props.get('hide_3d')===1||buildingsOnly&&props.get('has_parts')===1;
         let outer:Survey['buildings'][number]|undefined;
         for(const raw of paths(geom,extent)){
           const hole=area(raw)<0;
@@ -363,6 +376,7 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
             const size=Math.abs(area(ring)),last=outlines.at(-1);
             if(!hole){if(outlines.length>=4096)break;outlines.push({shell:outer={id:id+'-o'+outlines.length,...style,clipped:true,ring:ring.map(point)},size});}
             else if(outer&&last){last.size-=size;(outer.holes??=[]).push(ring.map(point));}
+            if(surveyed&&outer)explicit.add(outer);
             continue;
           }
           vertices+=ring.length;
@@ -375,20 +389,27 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
               delete outer.roofShape;outer.clipped=true;
             }
             survey.buildings.push(outer);
+            if(surveyed)explicit.add(outer);
           }
         }
       } else {
         let kind=String(props.get('class')??'minor');
+        const tunnel=props.get('brunnel')==='tunnel'||props.get('structure')==='tunnel';
+        const layer=Number(props.get('layer')??(tunnel?-1:0));
         if(kind==='rail'||kind==='transit'){
-          // What runs below the street, or within a station, is not to be seen.
-          if(props.get('indoor')===1||Number(props.get('layer')??0)<0)continue;
+          if(props.get('indoor')===1||!tunnel&&layer<0)continue;
           kind=trackOf(kind,k=>props.get(k));
         }
         const width=widths.get(kind);
         if(!width)continue;
-        if(props.get('brunnel')==='tunnel'||props.get('structure')==='tunnel'){
-          const rail=kind==='rail'||kind==='siding';
-          if((rail||width>=5&&kind!=='metro'&&kind!=='tram')&&bores.length<256)for(const line of paths(geom,extent))if(line.length>1)bores.push({line,width:rail?4.4:width,rail});
+        if(tunnel){
+          const rail=['rail','siding','metro','tram'].includes(kind);
+          const mode=kind==='metro'||kind==='tram'?kind:rail?'rail':
+            ['path','pedestrian','footway','steps','cycleway'].includes(kind)?'walk':'road';
+          if(bores.length<256&&Number.isInteger(layer))for(const line of paths(geom,extent)){
+            if(bores.length>=256)break;
+            if(line.length>1)bores.push({line,width:rail?4.4:Math.max(2.4,width),rail,kind:mode,layer});
+          }
           continue;
         }
         const bridge=props.get('brunnel')==='bridge'||props.get('structure')==='bridge'||props.get('bridge')==='yes';
@@ -457,10 +478,13 @@ function* decodeTile(p:Tile,bytes:Uint8Array,most=full):Generator<void,Survey>{
       if(kind)(road.crossings??=[]).push([i,kind]);
     });
   }else yield* markCrossings(survey);
-  yield* estimateHeights(survey);
-  yield* stationYards(survey);
-  raiseMonuments(survey);
-  openTunnels(survey,bores,openings,point);
+  yield* estimateHeights(survey,explicit);
+  if(!buildingsOnly){
+    yield* stationYards(survey);
+    raiseMonuments(survey);
+  }
+  traceTunnels(survey,bores,openings,point,segment);
+  openTunnels(survey,bores.filter(b=>b.rail||b.width>=5),openings,point);
   return survey;
 }
 
@@ -481,8 +505,8 @@ async function yieldToGame(){
 }
 
 export async function streamVectorTile(p:Tile,bytes:Uint8Array,signal:AbortSignal,
-  pause:()=>Promise<void>=yieldToGame,clock=()=>performance.now(),small=false){
-  const steps=decodeTile(p,bytes,small?lean:full);
+  pause:()=>Promise<void>=yieldToGame,clock=()=>performance.now(),small=false,buildingsOnly=false){
+  const steps=decodeTile(p,bytes,small?lean:full,buildingsOnly);
   for(;;){
     signal.throwIfAborted();
     const until=clock()+1.6;

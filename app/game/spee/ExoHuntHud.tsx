@@ -1,3 +1,4 @@
+import {MaskSignal,maskAction} from './MaskSignal';
 import type {CSSProperties} from 'react';
 import type {HuntCommand} from './inputs';
 import {protectionNote,type HuntReadout} from './exoHuntSession';
@@ -7,7 +8,7 @@ import {LensColumn} from './ExoTechHud';
 import css from './ExoHunt.module.css';
 import {useState} from 'react';
 
-type Props={hunt:HuntReadout;guard?:{name:string;guard:number}|null;act:(a:HuntCommand|'thermal')=>void;hold:(down:boolean)=>void;
+type Props={visor?:import('./visor').MaskInfo;companion?:{text:string;action:string};hunt:HuntReadout;guard?:{name:string;guard:number}|null;act:(a:HuntCommand|'thermal')=>void;hold:(down:boolean)=>void;
   /** A trigger pressed or let go, by the key that it stands for. */
   pull?:(key:'KeyR'|'Digit6',down:boolean)=>void};
 const percent=(n:number)=>Math.round(Math.min(1,Math.max(0,n))*100);
@@ -24,7 +25,7 @@ function Meter({name,value,low}:{name:string;value:number;low:number}){
 }
 
 /** The mask on a hunt. Nothing stays on screen that the moment does not need. */
-export function ExoHuntHud({hunt:h,guard,act,hold,pull}:Props){
+export function ExoHuntHud({visor,companion,hunt:h,guard,act,hold,pull}:Props){
   const {sight:t,gadgets:g}=h,known=!!t?.known;
   // Under a finger, one key gives the three weapons their other use.
   const [other,setOther]=useState(false);
@@ -49,6 +50,7 @@ export function ExoHuntHud({hunt:h,guard,act,hold,pull}:Props){
     {h.threats.map(a=><div key={a.id} className={css.threat} data-mode={a.mode} data-bearing={a.bearing.toFixed(3)} data-range={a.distance.toFixed(1)} aria-hidden="true"
       style={{transform:'rotate('+a.bearing+'rad)'}}><i/></div>)}
     <div className={css.vitals} aria-label="État du chasseur">
+      <MaskSignal info={visor}/>
       <Meter name="Vie" value={h.health} low={35}/>
       <Meter name="Souffle" value={h.stamina} low={26}/>
       <Meter name="Charge" value={h.charge} low={h.load}/>
@@ -71,6 +73,10 @@ export function ExoHuntHud({hunt:h,guard,act,hold,pull}:Props){
         <b style={{transform:'rotate('+h.wind+'rad)'}} aria-hidden="true">↑</b>{upwind?'Le vent porte votre odeur vers elle':'Vent favorable'}</small>}
     </div>}
     <div className={css.centre}>
+      {(companion||known&&t&&t.distance<=26&&!h.rival&&['helpless','worthy'].includes(t.protection))&&!h.trophy&&
+        <button data-hunt-action="capture" data-bay-action="" className={css.catch} onClick={e=>{act('capture');e.currentTarget.blur();}}>
+          <kbd>Maj X</kbd>{companion?companion.text+' · '+companion.action:t?.mode==='held'?'Sécuriser':'Vivier'}
+        </button>}
       {h.notice&&<strong role="status" data-tone={h.notice.tone}>{h.notice.text}</strong>}
       {h.warning&&<strong role="alert" data-tone="warn">{h.warning}</strong>}
       {h.trophy&&<button className={css.take} data-hunt-take aria-label="Maintenir pour prélever le trophée"
@@ -90,15 +96,15 @@ export function ExoHuntHud({hunt:h,guard,act,hold,pull}:Props){
     <div className={css.other}><button data-hunt-other aria-label="Second usage des armes" aria-pressed={other} onClick={e=>{setOther(!other);e.currentTarget.blur();}}><i aria-hidden="true">⇄</i>Second</button></div>
     <div className={css.touch}>
       {button('blade','Lames','⫽')}{other?alt('caster','◉'):trigger('plasma','KeyR','Plasma','◉',h.charge<h.load||h.caster.left===0)}
-      {other?button('hands',h.hands.kept?'Ranger':'En main','✋',!!h.hands.kept):button('heavy','Lourd','⚒')}{other?alt('main','⟋'):button('lance',h.weapon.short,'⟋',false,!!h.spear)}{other?alt('ranged','✧'):trigger('launch','Digit6',h.ranged.carry>1?h.ranged.short+' '+h.ranged.left:h.ranged.short,'✧',!h.ranged.left)}{button('parry','Parade','⛨',h.gesture==='guard')}
-      {other?button('face',h.presence.bare?'Masque':'Visage','☗',h.presence.bare):button('dodge','Esquive','⤺')}{other?button('posture',h.presence.name,'♜',h.presence.held):button('scan','Analyse','⌖')}{other&&button('posture:next','Autre geste','↻')}
+      {other?button('hands',h.hands.kept?'Ranger':'En main','✋',!!h.hands.kept):button('heavy','Lourd','⚒')}{other?alt('main','⟋'):button('lance',h.weapon.short,'⟋',false,!!h.spear)}{other?alt('ranged','✧'):trigger('launch','Digit6',h.ranged.carry>1?h.ranged.short+' '+h.ranged.left:h.ranged.short,'✧',!h.ranged.left)}{other&&visor?.id&&visor.location!=='ground'?button('face:drop','Déposer','⇣',false,!!visor.operation):button('parry','Parade','⛨',h.gesture==='guard')}
+      {other?button('face',visor?.id?maskAction(visor):'Visage','☗',h.presence.bare,!!visor&&(!visor.id||!!visor.operation)):button('dodge','Esquive','⤺')}{other?button('posture',h.presence.name,'♜',h.presence.held):button('scan','Analyse','⌖')}{other&&button('posture:next','Autre geste','↻')}
       {button('veil','Voile','◌',h.veil)}{button('thermal',lensOf(h.vision)?.label??'Vision','◐',h.vision!=='bare')}
       {button('decoy','Leurre','⌁',h.decoy.left>0,!h.decoy.ready)}
       {button('trap','Piège '+(g?.traps??0),'⛒',g?.near==='trap',!g||!g.traps&&g.near!=='trap')}{button('sensor','Capteur '+(g?.sensors??0),'⍟',g?.near==='sensor',!g||!g.sensors&&g.near!=='sensor')}
       {button('gauntlet','Bracelet','▤',false,h.tech?.lost)}{button('heal','Soin','✚',h.healing>0,!h.kits||h.health>=100&&!h.wounds.length)}{button('book','Trophées','◈')}
     </div>
     <div className={css.keys}><span><kbd>F</kbd>Lames</span><span><kbd>1</kbd>Lourd</span>{!h.spear&&<span><kbd>2</kbd>{h.weapon.short}</span>}<span><kbd>3</kbd>Parade</span><span><kbd>Maj</kbd>+ 2, 6, R · Second usage</span><span><kbd>O</kbd>{h.hands.kept?'Ranger':'En main'}</span><span><kbd>R</kbd>Plasma</span>{h.ranged.left>0&&<span><kbd>6</kbd>{h.ranged.short}{h.ranged.carry>1?' '+h.ranged.left:''}</span>}<span><kbd>Espace</kbd>Esquive</span><span><kbd>N</kbd>Bond</span>
-      <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Vision</span><span><kbd>M</kbd>{h.presence.bare?'Masque':'Visage'}</span><span><kbd>9</kbd>{h.presence.name}</span><span><kbd>0</kbd>Autre geste</span>{h.decoy.ready&&<span><kbd>J</kbd>Leurre</span>}{!!g?.traps&&<span><kbd>4</kbd>Piège</span>}{!!g?.sensors&&<span><kbd>5</kbd>Capteur</span>}{!h.tech?.lost&&<span><kbd>7</kbd>Bracelet</span>}<span><kbd>L</kbd>Trophées</span></div>
+      <span><kbd>X</kbd>Analyse</span><span><kbd>C</kbd>Voile</span><span><kbd>T</kbd>Vision</span>{visor?.id&&<span><kbd>M</kbd>{maskAction(visor)}{visor.location!=='ground'&&' · Maj + M Déposer'}</span>}<span><kbd>9</kbd>{h.presence.name}</span><span><kbd>0</kbd>Autre geste</span>{h.decoy.ready&&<span><kbd>J</kbd>Leurre</span>}{!!g?.traps&&<span><kbd>4</kbd>Piège</span>}{!!g?.sensors&&<span><kbd>5</kbd>Capteur</span>}{!h.tech?.lost&&<span><kbd>7</kbd>Bracelet</span>}<span><kbd>L</kbd>Trophées</span></div>
   </div>;
 }
 export const worldName=(w:{system:string;body:string})=>exoHuntBody(w)?.name??w.body;

@@ -20,13 +20,15 @@ const burnt = /* glsl */`
       float d=length(vScar-scars[i].xyz)/reaches[i]+(n-.5)*1.1,k=scars[i].w;
       r.x=max(r.x,(1.-smoothstep(.25*k,.35+.75*k,d))*(.45+.55*k));
       r.y=max(r.y,(1.-smoothstep(.1,.32,d))*step(.4,k)*step(.42,fine));
-      float seam=1.-smoothstep(0.,.07,abs(n-.5));
-      r.z=max(r.z,seam*(1.-smoothstep(.2,.75,d))*smoothstep(.55,1.,k));
+      float seam=1.-smoothstep(.002,.026,abs(n-.5));
+      float exposed=smoothstep(.43,.64,fine)*.6+.4;
+      r.z=max(r.z,seam*exposed*(1.-smoothstep(.12,.62,d))*smoothstep(.55,1.,k));
     }
     return r;
   }
 `;
-export type ScarSource = {parts: ShipParts; mending: boolean};
+export type ScarSource = {parts: ShipParts; mending: boolean;clan?:ShipParts};
+export type ScarLocation={part:ShipPart;point:T.Vector3;radius:number;normal:T.Vector3};
 
 /** Marks of the fights on the hull of the pilot: burnt plates, embers, sparks, and a dead drive without its flame. */
 export class ShipScars {
@@ -38,11 +40,16 @@ export class ShipScars {
   private readonly next = shipParts.map((_, i) => i * .37);
   private readonly at = new T.Vector3();
 
-  constructor(private readonly ship: T.Object3D, hull: string) {
-    this.uniforms.scars.value.forEach((v, i) => v.copy(this.place(shipParts[i], hull) as unknown as T.Vector4).setW(0));
+  constructor(private readonly ship:T.Object3D,hull:string,private readonly stations?:readonly ScarLocation[]){
+    this.uniforms.scars.value.forEach((v,i)=>{
+      const station=this.stations?.find(q=>q.part===shipParts[i]);
+      const at=station?.point??this.place(shipParts[i],hull);
+      v.set(at.x,at.y,at.z,0);
+      if(station)this.uniforms.reaches.value[i]=station.radius;
+    });
     ship.traverse(n => {
       if (!(n instanceof T.Mesh)) return;
-      for (const m of [n.material].flat() as T.Material[]) if (m instanceof T.MeshStandardMaterial || m instanceof T.MeshBasicMaterial) this.mark(m);
+      for (const m of [n.material].flat() as T.Material[]) if (m instanceof T.MeshStandardMaterial || m instanceof T.MeshBasicMaterial || m instanceof T.MeshPhongMaterial) this.mark(m);
     });
     this.sparks.points.visible = false;
     ship.add(this.sparks.points);
@@ -70,7 +77,7 @@ export class ShipScars {
     }
     return at.set(0, mid.y, z);
   }
-  private mark(m: T.MeshStandardMaterial | T.MeshBasicMaterial) {
+  private mark(m: T.MeshStandardMaterial | T.MeshBasicMaterial | T.MeshPhongMaterial) {
     const lamp = m instanceof T.MeshBasicMaterial;
     const before = m.onBeforeCompile, key = m.customProgramCacheKey();
     m.onBeforeCompile = (shader, renderer) => {
@@ -94,7 +101,7 @@ export class ShipScars {
     // The time of an expedition is too large for the shards: they count their own seconds.
     this.clock += Math.min(.1, Math.max(0, now - this.last)); this.last = now;
     const time = this.clock, u = this.uniforms, states = shipParts.map(p => partState(parts[p]));
-    this.ship.updateMatrixWorld(true);
+    this.ship.updateWorldMatrix(true,false);
     u.shipInverse.value.copy(this.ship.matrixWorld).invert();
     u.scarTime.value = time;
     shipParts.forEach((p, i) => { u.scars.value[i].w = states[i] === 'whole' ? 0 : .25 + .75 * (1 - parts[p] / 100); });
@@ -113,7 +120,10 @@ export class ShipScars {
       const roll = Math.abs(Math.sin(time * 91.7 + i * 13.1));
       this.next[i] = time + (states[i] === 'out' ? .35 : 1.1) * (.4 + 1.6 * roll) * (mending ? .3 : 1);
       const {x, y, z} = u.scars.value[i];
-      this.sparks.burst(this.at.set(x, y + .1, z), states[i] === 'out' ? 16 : 9, states[i] === 'out' ? 2.6 : 1.7, .7, time);
+      const socket=this.stations?.find(q=>q.part===p);
+      if(socket)this.at.copy(socket.point).addScaledVector(socket.normal,.31);
+      else this.at.set(x,y+.1,z);
+      this.sparks.burst(this.at, states[i] === 'out' ? 16 : 9, states[i] === 'out' ? 2.6 : 1.7, .7, time);
     });
     this.sparks.tick(time, renderer, cam);
   }

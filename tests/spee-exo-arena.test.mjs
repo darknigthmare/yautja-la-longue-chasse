@@ -7,6 +7,10 @@ import {build} from 'esbuild';
 
 const root = f => new URL('../' + f, import.meta.url), json = f => JSON.parse(readFileSync(root(f), 'utf8'));
 const {outputFiles} = await build({stdin: {resolveDir: fileURLToPath(root('app/game/spee/')), contents: `
+  export {stepExo} from './exoSurface'; export * from './guestPath'; export {EightArms} from './EightArms'; export {GuestFerry} from './GuestFerry';
+  export {CaptiveHallView} from './CaptiveHallView'; export {GuestActors} from './GuestActors';
+  export {PerspectiveCamera, Vector3} from 'three';
+  export {createSpeeState,isSpeeState} from './simulation'; export {migrateSpeeState} from './storage';
   export * from './exoReserve'; export * from './exoPyramid'; export * from './roofView'; export * from './exoArena'; export * from './exoArenaSession'; export * from './reserveDrop'; export {entryPoses} from './arenaGestures';
   export {makeTerrain, rangeTo} from './exoTerrain'; export {starSystem, stellarPositions, STAR_SYSTEMS} from './starCatalog'; export {validSpace} from './space'; export {RIVALS} from './yautjaRoster';`},
   bundle: true, write: false, platform: 'node', format: 'esm'});
@@ -155,4 +159,185 @@ test('sous un toit la vue recule jusqu’au mur, sans jamais passer derrière', 
   const wall = (x, y, z) => z > 2 && z < 2.4, far = api.stepBack({x: 0, y: 2, z: 0}, {x: 0, y: 3, z: 5}, wall); assert.ok(far * 5 < 2 - .2 && far * 5 > 1.2);
   assert.equal(api.stepBack({x: 0, y: 2, z: 0}, {x: 0, y: 3, z: 1.2}, wall), 1); assert.equal(api.stepBack({x: 0, y: 2, z: 0}, {x: 0, y: 2, z: 5}, () => true), 0);
   const {pyramid} = api, p = k.tomb; for (const r of pyramid.rooms) assert.equal(p.ceiling(p.at[0] + (r.box[0] + r.box[2]) / 2, p.at[1] + (r.box[1] + r.box[3]) / 2), r.high); assert.equal(p.ceiling(0, 0), Infinity); assert.equal(k.ceiling(0, 0), Infinity); assert.ok(k.ceiling(-176, 52) < 20);
+});
+
+const guestFixture=()=>{
+  const state=api.createSpeeState(),s=new api.ExoArenaSession(null),log=api.arenaLog(site,jd);
+  Object.assign(state,{space:log,phase:'space',insertion:'ship',third:false});
+  s.bind(state);
+  const land=api.makeTerrain(api.starSystem(log.interstellar.systemId).bodies.find(b=>b.id===ARENA.body),[],log.interstellar.systemId);
+  const stay=(x,z)=>{
+    const at=k.point(x,z);
+    Object.assign(log.exo,at,{floor:land.footing(at)});
+  };
+  const tick=(t=dt)=>s.step(log,t,{events:[],dodging:true,veiled:false,health:100,full:100,high:0});
+  const follow=()=>{
+    const v=s.guests.active;
+    let last=api.guestPlace(v),i=0;
+    while(++i<1500&&['road','leave'].includes(v.stage)){
+      assert.ok(api.validGuests(s.guests));
+      stay(last.x,last.z+2.6);tick(.1);
+      const p=api.guestPlace(v);
+      assert.ok(api.gap(p,last)<=.411,'le guide parcourt le trajet sans saut');
+      assert.ok(k.top(p.x,p.z)<.1,'passage libre');
+      last=p;
+    }
+    assert.ok(i<1500);
+  };
+  return {state,s,log,stay,tick,follow,land};
+};
+
+test('Cinq réveils et cinq libérations possibles, sans jamais imposer le combat',()=>{
+  const {s,log,state,stay,tick,follow}=guestFixture();
+  const saved=()=>api.migrateSpeeState(JSON.parse(JSON.stringify(state)));
+  stay(-199,52);assert.ok(!s.guest(log),'bête sous garde avant les quatre départs');
+  for(const id of api.guestIds){
+    const who=api.person(id),[x,z]=who.at;
+    stay(id==='bete'?x+4.4:x,z+(id==='bete'?0:who.turn?2.8:-2.8));
+    assert.equal(s.readout(log).guest.stage,'sleep');assert.ok(s.guest(log));
+    assert.ok(!s.guest(log));assert.ok(!s.begin(log,{kind:'guest',id}));
+    tick(2);
+    assert.deepEqual(saved().guests,s.guests);
+    tick(5);assert.equal(s.guests.active.stage,'ask');assert.ok(s.guest(log,true));
+    const v=s.guests.active;
+    assert.equal(v.stage,'leave');stay(-110,30);tick(1);
+    assert.equal(v.paused,true);assert.equal(v.metres,0);
+    assert.equal(saved().guests.active.paused,true);
+    follow();assert.equal(v.stage,'quay');assert.ok(s.guest(log));
+    tick(3.2);assert.equal(api.released(s.guests,id),false);
+    assert.equal(saved().guests.active.stage,'aboard');
+    tick(api.embark);assert.equal(s.guests.active,null);assert.ok(api.released(s.guests,id));
+    assert.equal(saved().guests.free,s.guests.free);
+    stay(id==='bete'?x+4.4:x,z+(id==='bete'?0:who.turn?2.8:-2.8));
+    assert.ok(!s.guest(log));assert.equal(s.readout(log).guest.stage,'empty');
+  }
+  assert.equal(s.guests.free,31);assert.equal(s.guests.wins,0);
+  assert.deepEqual(s.register,api.newArena());
+  s.bind(api.createSpeeState());assert.equal(s.guests.free,0);
+  s.bind(saved());assert.equal(s.guests.free,31);
+});
+
+test('Chaque volontaire rejoint le cercle à pied, défend son style puis repart sans trophée',()=>{
+  const {s,log,state,stay,tick,follow}=guestFixture(),styles=new Set();
+  for(const id of api.guestIds){
+    const c=api.person(id);
+    stay(id==='bete'?-199:c.at[0],id==='bete'?52:c.at[1]+(c.turn?2.8:-2.8));
+    assert.ok(s.guest(log));tick(7);assert.ok(s.guest(log));assert.equal(s.guests.active.stage,'road');
+    assert.ok(!s.begin(log,{kind:'guest',id}));
+    follow();assert.equal(s.guests.active.stage,'gate');
+    stay(-12,0);const snapshot=structuredClone(log.exo);
+    assert.ok(s.guest(log));assert.deepEqual(log.exo,snapshot);
+    const b=s.bout,f=b.foes[0];
+    assert.equal(f.id,id);assert.ok(!f.masked);styles.add(f.stats.reach);
+    assert.equal(b.line.kind,'guest');assert.ok(!b.line.first);
+    assert.ok(Math.abs(flat(k,f.at).x+6.3)<.001);assert.ok(api.validGuests(state.guests));
+    const {seconds}=play(b,{damage:46});assert.ok(seconds<400);
+    assert.equal(b.phase,'won',id);
+    assert.equal(api.settle(s.register,b).reward,null);
+    for(let i=0;i<320&&s.bout;i++)tick();
+    assert.equal(s.bout,null);assert.equal(s.result,null);
+    const at=api.guestPlace(s.guests.active);
+    assert.ok(s.guests.wins&api.sealOf(id));assert.equal(s.guests.active.stage,'after');
+    assert.ok(api.gap(at,flat(k,f.at))<.1);
+    stay(at.x,at.z+1.5);assert.ok(s.guest(log));
+    follow();assert.ok(s.guest(log));tick(30);
+  }
+  assert.equal(styles.size,5);assert.equal(state.guests.wins,31);
+  assert.deepEqual(s.register,api.newArena());
+});
+
+test('Un échec n’enferme personne. Le registre par partie refuse toute étape impossible',()=>{
+  const {s,log,state,stay,tick,follow}=guestFixture();
+  stay(-155.25,47.5);s.guest(log);tick(6);s.guest(log);follow();stay(-9,0);
+  assert.ok(s.guest(log));stay(24,0);
+  for(let i=0;i<600&&s.bout;i++)tick();
+  assert.equal(s.guests.active.stage,'after');assert.equal(s.guests.falls,1);
+  assert.ok(!s.guests.wins);
+  const p=api.guestPlace(s.guests.active);
+  stay(p.x,p.z+1);assert.ok(s.guest(log,true));
+  assert.equal(s.guests.active.stage,'gate');
+  assert.ok(api.gap(p,api.guestPlace(s.guests.active))<1e-6);
+  assert.ok(api.isSpeeState(state));
+  const errors=[
+    g=>g.version++,g=>{g.free=16;},g=>{g.free=1;},g=>{g.wins=4;},g=>{g.active.stage='clan';},
+    g=>{g.active.id='absent';},g=>{g.active.origin.x=120;},g=>{g.active.extra=false;},
+    g=>{g.active.metres=900;},g=>{g.active.time=-.2;},g=>{g.active.paused=true;},
+  ];
+  for(const corrupt of errors){
+    const bad=structuredClone(state);corrupt(bad.guests);assert.equal(api.isSpeeState(bad),false,String(corrupt));
+    assert.throws(()=>api.migrateSpeeState(bad));
+  }
+});
+
+test('Le corps de la Nef suit le parcours, quatre vitres et la cage se lèvent, les huit bras gardent leur portée',()=>{
+  const {s,log}=guestFixture(),view=new api.CaptiveHallView(),actors=new api.GuestActors(),scene=s.scene(log);
+  const camera=new api.PerspectiveCamera(),frame={
+    dt:1/60,time:3,camera,at:p=>{const {x,z}=flat(k,p);return new api.Vector3(x,0,z);},
+    yaw:(p,h)=>h,places:new Map(),feet:new api.Vector3(),vision:'normal',
+  };
+  camera.position.set(-177,2,52);view.update(k,frame,false,s.guests);
+  assert.deepEqual(view.byWindow.filter(Boolean).sort(),[...api.guestIds].sort());
+  actors.update(scene,frame,false);
+  assert.equal(actors.people.size,4);
+  const rig=actors.animal.root.children[0];
+  assert.ok(rig.isSkinnedMesh);assert.equal(rig.skeleton.bones.length,17);
+  const weights=rig.geometry.getAttribute('skinWeight');
+  for(let i=0;i<weights.count;i+=71){
+    assert.ok(Math.abs(weights.getX(i)+weights.getY(i)+weights.getZ(i)+weights.getW(i)-1)<1e-6);
+  }
+  for(const id of api.guestIds){
+    assert.ok(api.wake(scene.guests,id));const v=scene.guests.active;
+    api.advance(scene.guests,api.guestPlace(v),4);
+    view.update(k,frame,false,scene.guests);actors.update(scene,frame,false);
+    assert.ok(view.panes.instanceMatrix.array[view.byWindow.indexOf(id)*16+5]<.01);
+    api.advance(scene.guests,api.guestPlace(v),2);api.accept(v,true);
+    const body=id==='bete'?actors.animal.root:actors.people.get(id).body;
+    for(let i=0;i<180&&v.stage==='leave';i++){
+      const actor=api.guestPlace(v);
+      camera.position.set(actor.x,1.8,actor.z+4);
+      api.advance(scene.guests,actor,.35);actors.update(scene,frame,false);
+      assert.ok(body.visible);const p=api.guestPlace(v);
+      assert.ok(Math.hypot(body.position.x-p.x,body.position.z-p.z)<.001);
+    }
+    assert.equal(v.stage,'quay');assert.ok(actors.tender.root.visible);
+    api.accept(v);api.advance(scene.guests,api.guestPlace(v),8.6);
+    actors.update(scene,frame,false);assert.ok(actors.tender.root.position.y>1);
+    assert.equal(actors.tender.exhausts.filter(m=>m.visible).length,4);
+    api.advance(scene.guests,api.guestPlace(v),2.1);actors.update(scene,frame,false);
+    assert.equal(actors.tender.exhausts.filter(m=>m.visible).length,6);
+    for(const thruster of actors.tender.exhausts){
+      const thrust=new api.Vector3(0,1,0).applyQuaternion(thruster.quaternion);
+      assert.ok(thrust.y<-.999||thrust.z>.999);
+    }
+    api.advance(scene.guests,api.guestPlace(v),10);actors.update(scene,frame,false);
+    assert.ok(!body.visible);assert.ok(!actors.tender.root.visible);
+  }
+  for(const lod of actors.animal.skins)if(lod)for(const link of lod.arms){
+    assert.ok(Math.abs(link.root.quaternion.length()-1)<1e-6);
+    assert.ok(Math.abs(link.knee.quaternion.length()-1)<1e-6);
+  }
+  view.dispose();actors.dispose();
+});
+
+test('Quai de secours · train posé, attente au-dessus du joueur et coque solide pendant le chargement',()=>{
+  const {s,log,stay,land,tick,follow}=guestFixture(),pad=api.transportPad;
+  for(const z of [-13,-6.28,5.63,9.3,14.55])for(const x of [-7,-4.85,0,4.85,7]){
+    const p=k.point(pad.x+x,pad.z+z);
+    assert.ok(Math.abs(land.footing(p)-ARENA.level)<.01);
+  }
+  api.wake(s.guests,'skene');tick(api.thaw+.2);
+  const v=s.guests.active;
+  api.accept(v,true);stay(pad.x,pad.z);tick(9);
+  assert.equal(v.time,5.5);assert.equal(v.paused,true);
+  assert.match(api.guestReport(s.guests,pad,0).message,/stationnaire/);
+  follow();assert.equal(v.stage,'quay');
+  stay(pad.x,pad.z+16);
+  const c={forward:1,right:0,lift:0,pitch:0,yaw:0,sprint:false};
+  log.exo.heading=0;log.exo.motion=0;
+  api.stepExo(log,c,1.3,undefined,undefined,v);
+  let p=flat(k,log.exo);
+  assert.ok(p.z>=pad.z+14.45&&p.z<pad.z+15);
+  api.accept(v);tick(10);api.stepExo(log,c,.8,undefined,undefined,v);
+  p=flat(k,log.exo);
+  assert.ok(p.z<pad.z+14);
 });

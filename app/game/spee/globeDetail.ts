@@ -1,45 +1,48 @@
-import {mapFetch} from './mapCache.ts';
+import {mapBytes,mapFetch} from './mapCache.ts';
+import {geography,photoURL,updateGeography,type CameraSource} from './earthAerial.ts';
 import {marble,marbleShader} from './blueMarble.ts';
 import {earthBudget,type EarthBudget,type ReleaseMapSlot} from './earthBudget.ts';
 import {CanvasTexture,Matrix3,Matrix4,Vector4,type Texture} from 'three';
-import {jpegSide,orthophotos,readOrthophoto,type PhotoIndex} from './orthophotos.ts';
+import {jpegSide,photoSide,orthophotos,readOrthophoto,type PhotoIndex} from './orthophotos.ts';
 import {WGS84,wrapLongitude} from './geo.ts';
 
 export const globeDetailCredit='EOxCloudless · https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · CC BY 4.0';
 const base='https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/';
 const limit=85.0511287798066,maxBytes=256*1024,circumference=2*Math.PI*WGS84.a;
 type Cell={key:string;url:string;x:number;y:number;tx:number;ty:number};
-type Window={key:string;zoom:number;west:number;north:number;side:number;cells:Cell[]};
+type Window={key:string;zoom:number;west:number;north:number;side:number;cells:Cell[];provider?:CameraSource};
 type Reader=(url:string,signal:AbortSignal)=>Promise<ImageBitmap>;
 type Request={key:string;url:string};
 const mercatorY=(phi:number)=>(1-Math.asinh(Math.tan(phi))/Math.PI)*.5;
 const id=(z:number,x:number,y:number)=>z+'/'+y+'/'+x;
 
-function windowAt(lat:number,lon:number,zoom:number,side:number,previous?:Window):Window{
+function windowAt(lat:number,lon:number,zoom:number,side:number,previous?:Window,provider?:CameraSource):Window{
   const n=2**zoom;
   const x=(wrapLongitude(lon)+180)*n/360,y=mercatorY(lat*Math.PI/180)*n;
   const west=Math.round(x)-side/2,north=Math.round(y)-side/2;
-  const key=id(zoom,(west+n)%n,north);
+  const prefix=provider?provider.id+':':'';
+  const key=prefix+id(zoom,(west+n)%n,north);
   if(previous?.key===key)return previous;
   const cells:Cell[]=[];
   for(let j=0;j<side;j++)for(let i=0;i<side;i++){
     const tx=(west+i+n)%n,ty=north+j;
     if(ty<0||ty>=n)continue;
-    const key=id(zoom,tx,ty);
-    cells.push({key,url:base+key+'.jpg',x:i,y:j,tx,ty});
+    const key=prefix+id(zoom,tx,ty);
+    cells.push({key,url:provider?photoURL(provider,tx,ty,zoom):base+key+'.jpg',x:i,y:j,tx,ty});
   }
   const rank=(cell:Cell)=>(cell.x+.5+west-x)**2+(cell.y+.5+north-y)**2;
   cells.sort((a,b)=>rank(a)-rank(b));
-  return {key,zoom,west,north,cells,side};
+  return {key,zoom,west,north,cells,side,provider};
 }
 
 // Only indexed levels are visited for local sources. The outer half-tile
 // margin keeps the whole projected footprint inside the patch on a pan.
-export function globeWindow(lat:number,lon:number,widthM:number,photos?:PhotoIndex,previous?:Window):Window|null{
+export function globeWindow(lat:number,lon:number,widthM:number,photos?:PhotoIndex,previous?:Window,provider?:CameraSource):Window|null{
   if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>=limit||!(widthM>0)||widthM>3_500_000)return null;
   const side=photos?8:4;
   const span=circumference*Math.cos(lat*Math.PI/180)*(side-1);
   const target=Math.max(3,Math.floor(Math.log2(span/widthM)));
+  if(!photos&&provider&&target>14)return windowAt(lat,lon,Math.min(provider.zoom,target),side,previous,provider);
   if(!photos)return windowAt(lat,lon,Math.min(14,target),side,previous);
   // Sparse user pyramids often contain a world overview and only one
   // detailed city sheet. Prefer a nearby level before losing that sheet
@@ -64,7 +67,12 @@ export function isGlobeJPEG(bytes:Uint8Array){return jpegSide(bytes)===256;}
 
 async function download(url:string,signal:AbortSignal){
   const res=await mapFetch(url,{signal,referrerPolicy:'no-referrer',credentials:'omit',mode:'cors',redirect:'error'});
-  if(!res.ok||!res.body)throw Error('Image Sentinel indisponible');
+  if(!res.ok||!res.body)throw Error('Image aérienne indisponible');
+  if(!url.startsWith(base)){
+    const bytes=await mapBytes(res.body,maxBytes);
+    if(photoSide(bytes)!==256||bytes[0]!==255&&bytes[0]!==137)throw RangeError('Image aérienne incorrecte');
+    return createImageBitmap(new Blob([bytes.slice()],{type:bytes[0]===137?'image/png':'image/jpeg'}));
+  }
   const reader=res.body.getReader(),bytes=new Uint8Array(maxBytes);
   let length=0;
   try{
@@ -89,7 +97,8 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
   };
   const fadeStart=new Float64Array(16);
   const published=new Array<string>(16).fill('');
-  let prefetch:Window|null=null,warm=false,lastVisible=0;
+  let prefetch:Window|null=null,warm=false,lastVisible=0,previousProvider='';
+  let shown:CameraSource|undefined;
   let online=false,photos:PhotoIndex|undefined;
   let errors=0,loaded=0,revision=0,due=0,retry=0,nextUpload=0,fallback=0,pixelWidth=0;
   let wanted:Window|null=null,visible='',dirty=false,waiting=false;
@@ -105,7 +114,7 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     published.fill('');fadeStart.fill(-Infinity);
     queue=[];waiting=false;
     wanted=null;previousLat=previousLon=previousWidth=NaN;
-    visible='';loaded=errors=retry=nextUpload=fallback=pixelWidth=0;dirty=false;
+    visible='';previousProvider='';shown=undefined;loaded=errors=retry=nextUpload=fallback=pixelWidth=0;dirty=false;
     for(const image of cache.values())image.close();
     cache.clear();
     uniforms.satelliteMap.value?.dispose();
@@ -148,8 +157,11 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     }catch{
       if(source===photos&&keep.has(key)&&(expired||!controller.signal.aborted)){
         errors++;result='failed';
-        retry=now()+30000;
-        if(online&&errors>=3&&!loaded)queue=[];
+        retry=now()+(budget?.offline?10000:30000);
+        if(online&&!budget?.offline&&errors>=3&&!loaded){
+          if(!wanted?.provider)queue=[];
+          else if(key.includes(':'))queue=queue.filter(q=>!q.key.includes(':'));
+        }
         if(source){
           // A damaged tile can still use the corresponding crop from an
           // installed coarser sheet. No remote substitute is requested.
@@ -168,15 +180,30 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     }
   }
 
-  function parent(cell:Pick<Cell,'tx'|'ty'>,z:number,available:Map<string,ImageBitmap>|Map<string,File>){
+  function parent(cell:Pick<Cell,'tx'|'ty'>,z:number,available:Map<string,ImageBitmap>|Map<string,File>,provider?:CameraSource){
     for(let i=1;i<=z-3;i++){
       const key=id(z-i,cell.tx>>i,cell.ty>>i);
+      if(provider&&z-i>14){
+        const prior=provider.id+':'+key;
+        if(available.has(prior))return {key:prior,scale:2**i};
+      }
       if(available.has(key))return {key,scale:2**i};
     }
   }
   function prepare(w:Window){
     queue=[];keep.clear();
     loaded=errors=0;
+    // Keep a Sentinel underlay on direct arrivals from space, with
+    // up to nine parents at z15 and four above it. Reuse an existing
+    // crop on a pan, and never query this service for a local folder.
+    if(w.provider)for(const {tx,ty} of w.cells){
+      const shift=w.zoom-14,key=id(14,tx>>shift,ty>>shift);
+      if(keep.has(key))continue;
+      keep.add(key);
+      const tile=cache.get(key);
+      if(tile){cache.delete(key);cache.set(key,tile);}
+      else if(!pending.has(key)||pending.get(key)!.signal.aborted)queue.push({key,url:base+key+'.jpg'});
+    }
     for(const cell of w.cells){
       const key=!photos||photos.files.has(cell.key)?cell.key:parent(cell,w.zoom,photos.files)?.key;
       if(!key||keep.has(key))continue;
@@ -196,7 +223,7 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     loaded=fallback=0;
     const tiles=w.cells.map(cell=>{
       const direct=cache.get(cell.key);
-      const ancestor=direct?undefined:parent(cell,w.zoom,cache);
+      const ancestor=direct?undefined:parent(cell,w.zoom,cache,w.provider);
       const image=ancestor?cache.get(ancestor.key):direct;
       if(image){
         if(!loaded&&!fallback)resolution=Math.min(maxSize,w.side*image.width/(ancestor?.scale??1));
@@ -241,6 +268,15 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     ctx.clearRect(0,0,width,width);
     for(const {cell,image,scale} of tiles){
       if(!image)continue;
+      // Images covering an irregular footprint may have transparent
+      // margins. Preserve the underlying geographic colour in those pixels.
+      if(w.provider&&scale===1){
+        const ancestor=parent(cell,w.zoom,cache,w.provider);
+        if(ancestor){
+          const parentImage=cache.get(ancestor.key)!,s=ancestor.scale,side=parentImage.width/s;
+          ctx.drawImage(parentImage,(cell.tx%s)*side,(cell.ty%s)*side,side,side,cell.x*size,cell.y*size,size,size);
+        }
+      }
       const source=image.width/scale;
       ctx.drawImage(image,(cell.tx%scale)*source,(cell.ty%scale)*source,source,source,
         cell.x*size,cell.y*size,size,size);
@@ -249,6 +285,7 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     uniforms.satelliteMap.value!.needsUpdate=true;
     uniforms.satelliteFrame.value.set((w.west+w.side/2)/n,(w.north+w.side/2)/n,n/w.side,1);
     visible=w.key;
+    shown=loaded?w.provider:undefined;
     revision++;
     nextUpload=time+(photos?260:160);
   }
@@ -277,11 +314,12 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
       previousWidth=NaN;
     }
   }
-  function update(lat:number,lon:number,widthM:number,maxSize=4096){
+  function update(lat:number,lon:number,widthM:number,maxSize=4096,provider?:CameraSource){
     if(!online&&!photos)return;
     const time=now();
-    if(lat!==previousLat||lon!==previousLon||widthM!==previousWidth){
-      let next=globeWindow(lat,lon,widthM,photos,wanted??undefined);
+    if(lat!==previousLat||lon!==previousLon||widthM!==previousWidth||previousProvider!==(provider?.id??'')){
+      previousProvider=provider?.id??'';
+      let next=globeWindow(lat,lon,widthM,photos,wanted??undefined,online?provider:undefined);
       if(next)prefetch=null;
       warm=!next&&!!prefetch&&widthM>3_500_000;
       if(warm)next=prefetch;
@@ -302,7 +340,7 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     const w=wanted;
     if(!w){
       uniforms.satelliteFrame.value.w=0;
-      visible='';
+      visible='';shown=undefined;
       if(cache.size&&time-lastVisible>15000)reset();
       return;
     }
@@ -315,7 +353,7 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
     if(online&&!waiting&&errors&&time>=retry&&!pending.size&&!queue.length)prepare(w);
     if(waiting&&time>=due)waiting=false;
     if(!waiting)while(queue.length&&pending.size<2&&!pending.has(queue[0].key)){
-      const release=online?budget?.take('photo',time):undefined;
+      const release=online?budget?.take('photo',time,true):undefined;
       if(online&&budget&&!release)break;
       void fetchCell(queue.shift()!,release);
     }
@@ -337,13 +375,15 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
 
   function status(){
     const mode:'world'|'local'|'off'=online?'world':photos?'local':'off';
+    const active=online&&visible?shown:undefined;
     return {online,local:!!photos,mode,preloading:warm,active:online||!!photos,files:photos?.files.size??0,
-      minZoom:photos?.levels.at(-1)??(online?3:0),maxZoom:photos?.levels[0]??(online?14:0),
+      minZoom:photos?.levels.at(-1)??(online?3:0),maxZoom:photos?.levels[0]??(online?wanted?.provider?.zoom??14:0),
       metresPerPixel:loaded||fallback?uniforms.satelliteCurve.value.w:0,
       loading:!!(wanted&&(waiting||pending.size||queue.length||dirty)),loaded,fallback,pixelWidth,
       total:wanted?.cells.length??0,zoom:wanted?.zoom??0,errors,cached:cache.size,revision,
-      source:photos?'Orthophotos XYZ locales':online?'Sentinel-2 cloudless 2016':'NASA · NOAA · Natural Earth',
-      credit:photos?'Orthophotos XYZ locales · droits du fournisseur':online?globeDetailCredit:''};
+      aerial:active?.name,attribution:active?.link,
+      source:photos?'Orthophotos XYZ locales':online?active?.name??'Sentinel-2 cloudless 2016':'NASA · NOAA · Natural Earth',
+      credit:photos?'Orthophotos XYZ locales · droits du fournisseur':online?active?.credit??globeDetailCredit:''};
   }
   return {uniforms,update,toggle,local,status,prewarm,reset};
 }
@@ -352,16 +392,19 @@ const service=createGlobeStream(download,()=>performance.now(),readOrthophoto,ea
 export const prewarmGlobe=service.prewarm;
 // The same mosaic eight times wider, three levels coarser: colours of the land up to the horizon around the player.
 const horizon=createGlobeStream(download,()=>performance.now(),readOrthophoto,earthBudget);
-export const releaseGlobeDetail=()=>{service.reset();horizon.reset();};
+export const releaseGlobeDetail=()=>{service.reset();horizon.reset();geography.release();};
 export const setGlobeDetailOnline=(on:boolean)=>{service.toggle(on);horizon.toggle(on);};
 export const setGlobeDetailLocal=(files:ArrayLike<File>)=>{service.local(files);horizon.toggle(false);};
 export const globeDetailStatus=()=>({...service.status(),marble:marble.status(),transport:earthBudget.metrics});
 export function updateGlobeDetail(lat:number,lon:number,widthM:number,maxSize=4096){
   marble.update(lat,lon,widthM,maxSize);
-  service.update(lat,lon,widthM,maxSize);
+  const photos=service.status().online;
+  updateGeography(lat,lon,widthM,photos&&(!earthBudget.offline||earthBudget.replay));
+  const close=photos&&widthM<4200?geography.best(lat,lon,widthM):undefined;
+  service.update(lat,lon,widthM,maxSize,close);
   // The ground underfoot comes first; the horizon follows once it is there.
   const near=service.status();
-  if(widthM<60000&&(near.loaded>=4||horizon.status().loaded))horizon.update(lat,lon,Math.max(24000,widthM*8),Math.min(maxSize,1024));
+  if(widthM<60000&&(near.loaded>=4||horizon.status().loaded))horizon.update(lat,lon,Math.max(near.zoom>14?3200:24000,widthM*8),Math.min(maxSize,1024));
   else if(widthM>=60000)horizon.update(lat,lon,Infinity,maxSize);
 }
 const {satelliteAxes:_axes,...wide}=horizon.uniforms;

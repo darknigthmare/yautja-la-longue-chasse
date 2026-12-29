@@ -1,126 +1,117 @@
 import * as T from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {ModelStream} from './modelStream.ts';
+import {trafficSheets} from './earthModels.ts';
 import {decorMaterialV1,decorUrlV1,readDecorSheetV1,type DecorSheetV1} from '../isles/islesDecorKitV1.ts';
-import {deckHeight,tracks,type CitySurvey,type RoadPiece} from './planetObstacles.ts';
+import type {CitySurvey} from './planetObstacles.ts';
 import type {Chart} from './planetGrid.ts';
-import type {GroundPoint} from './osm.ts';
 import type {PlanetFrame} from './planetFrame.ts';
+import {wired} from './overheadLines.ts';
+import {Railway,type Position} from './planetRail.ts';
+import {RailCabin} from './RailCabin.ts';
+import {carriage} from './railSchedule.ts';
 
-/** Metres from coupling to coupling, and metres per second by kind of track. */
-export const carriage={locomotive:18.4,'coach-car':24.9,'metro-cab':15.9,'metro-car':15.9,'wagon-flat':16.1,'wagon-tank':16.1,'wagon-gondola':16.1} as const;
-export type Carriage=keyof typeof carriage;
-const speeds:Record<string,number>={rail:22,metro:13,tram:7.5,siding:0};
-const node=(p:GroundPoint)=>Math.round(p.x*20)+','+Math.round(p.z*20);
-/** A stretch of line: its pieces end to end, straight over the points. */
-export type Line={kind:string;length:number;seed:number;pieces:{piece:RoadPiece;back:boolean;from:number}[]};
-const known=new WeakMap<CitySurvey,Line[]>();
-
-/** Joins the pieces of track into lines, always the same way for the same survey. */
-export function railLines(pieces:Iterable<RoadPiece>):Line[]{
-  const ends=new Map<string,RoadPiece[]>(),left=new Set<RoadPiece>(),out:Line[]=[];
-  for(const p of pieces){
-    if(!tracks.has(p.kind)||left.has(p))continue;left.add(p);
-    for(const q of [p.a,p.b]){const k=node(q),l=ends.get(k);if(l)l.push(p);else ends.set(k,[p]);}
-  }
-  const way=(p:RoadPiece,back:boolean)=>{const k=(back?-1:1)/p.length;return [(p.b.x-p.a.x)*k,(p.b.z-p.a.z)*k];};
-  const next=(p:RoadPiece,back:boolean)=>{
-    const k=node(back?p.a:p.b),[x,z]=way(p,back);let best:{piece:RoadPiece;back:boolean}|undefined,most=.9;
-    for(const o of ends.get(k)??[]){
-      if(!left.has(o)||o.kind!==p.kind)continue;const turned=node(o.a)!==k,[u,v]=way(o,turned),straight=x*u+z*v;
-      if(straight>most){most=straight;best={piece:o,back:turned};}
-    }
-    if(best)left.delete(best.piece);return best;
-  };
-  for(const first of left){
-    left.delete(first);const list=[{piece:first,back:false}];
-    for(let n=next(first,false);n;n=next(n.piece,n.back))list.push(n);
-    for(let n=next(first,true);n;n=next(n.piece,n.back))list.unshift({piece:n.piece,back:!n.back});
-    let length=0;const run=list.map(o=>{const from=length;length+=o.piece.length;return {...o,from};});
-    out.push({kind:first.kind,length,pieces:run,seed:Math.abs(Math.imul(Math.round(first.a.x*3)^Math.imul(Math.round(first.a.z*3),0x5f356495),2654435761))%100003});
-  }
-  return out;
-}
-/** Every line of a survey, joined once. */
-export function surveyLines(data:CitySurvey){
-  let list=known.get(data);
-  if(!list){const all:RoadPiece[]=[];for(let i=-12;i<12;i++)for(let j=-12;j<12;j++)all.push(...data.square(i,j)?.roads??[]);known.set(data,list=railLines(all));}
-  return list;
-}
-/** What a line carries. */
-export function trainOf(line:Line):Carriage[]{
-  const {seed,kind}=line;
-  if(kind==='tram')return ['metro-cab','metro-cab'];
-  if(kind==='metro')return ['metro-cab','metro-car','metro-car','metro-car','metro-cab'];
-  if(kind==='siding'){const all=['wagon-flat','wagon-tank','wagon-gondola','coach-car'] as const;return Array.from({length:Math.min(6,Math.floor((line.length-20)/26))},()=>all[seed%4]);}
-  if(seed%5===0)return ['locomotive',...Array.from({length:9},(_,i)=>(['wagon-tank','wagon-gondola','wagon-flat'] as const)[(seed+(i>>1))%3])];
-  return ['locomotive',...Array<Carriage>(5).fill('coach-car')];
-}
-/** Where a line is, `s` metres from its start. */
-export function onLine(line:Line,s:number){
-  if(s<0||s>line.length)return;
-  let a=0,b=line.pieces.length-1;while(a<b){const m=(a+b+1)>>1;if(line.pieces[m].from<=s)a=m;else b=m-1;}
-  const {piece,back,from}=line.pieces[a],t=Math.min(piece.length,s-from),u=back?piece.length-t:t;
-  return {piece,at:u,x:piece.a.x+(piece.b.x-piece.a.x)*u/piece.length,z:piece.a.z+(piece.b.z-piece.a.z)*u/piece.length};
-}
-/** The cars of a line at a time: the middle of each, front first. The clock alone places them. */
-export function trainAt(line:Line,time:number):{car:Carriage;s:number;way:1|-1;turned:boolean}[]{
-  const way:1|-1=line.seed%2?1:-1,cars=trainOf(line),long=cars.reduce((n,c)=>n+carriage[c],0),speed=speeds[line.kind]??0;
-  if(!cars.length||speed&&line.length<120)return [];
-  let head:number;
-  if(!speed){if(line.seed%3||line.length<long+8)return [];head=(line.length+long)/2;}
-  else{const every=(line.length+long)/speed+(line.kind==='tram'?60:80)+line.seed%120;head=((time+line.seed)%every)*speed;}
-  return cars.map((car,i)=>{const s=head-carriage[car]/2;head-=carriage[car];return {car,s:way===1?s:line.length-s,way,turned:i>0&&i===cars.length-1&&car==='metro-cab'};})
-    .filter(c=>c.s>carriage[c.car]/2&&c.s<line.length-carriage[c.car]/2);
-}
+export {carriage,onLine,railLines,surveyLines,trainAt,trainOf,type Carriage,type Line} from './railSchedule.ts';
 
 const paints=['#c7cbca','#33566f','#7c2f2b','#40604c','#b9a64a','#8d9498'],room=56,reach=620;
 /** Trains, underground trains in the open and trams, on the surveyed tracks. */
 export class StreetTrains{
   readonly stats={lines:0,cars:0};
   /** Points along the cars of this moment, for whoever must wait at a crossing. */
-  readonly body:GroundPoint[]=[];
-  private sheet?:DecorSheetV1;
-  private material?:T.MeshStandardMaterial;
-  private asked=false;
-  private gone=false;
+  readonly body:Position[]=[];
+  private readonly local=new Railway();
+  private cabin?:RailCabin;
+  private readonly fallback=new T.BoxGeometry(1,1,1).translate(0,.5,0);
+  private readonly paint=new T.MeshStandardMaterial({roughness:.65,metalness:.18});
+  private readonly models=new Map<string,{sheet:DecorSheetV1;material:T.MeshStandardMaterial}>();
+  private readonly stream=new ModelStream();
   private readonly pools=new Map<string,T.InstancedMesh>();
 
-  private load(){
-    if(this.asked||typeof document==='undefined')return;this.asked=true;
-    new GLTFLoader().loadAsync(decorUrlV1('rails')).then(g=>{
-      if(this.gone)return;const sheet=readDecorSheetV1(g.scene);if(!sheet)return;
-      this.material=decorMaterialV1((sheet.material as T.MeshStandardMaterial).clone());this.sheet=sheet;
-    },()=>undefined);
+  private load(key:string){
+    this.stream.request(decorUrlV1(key),model=>{
+      const sheet=readDecorSheetV1(model);if(!sheet)return;
+      this.models.set(key,{sheet,material:decorMaterialV1((sheet.material as T.MeshStandardMaterial).clone())});
+    });
+  }
+  private draw(parent:T.Group,name:string,level:number,model:string,pose:T.Matrix4,tint:T.Color,box?:T.Vector3){
+    const files=this.models.get(model),shape=files?.sheet.shapes.get(name);
+    if(!shape&&!box)return;
+    const lod=shape?Math.min(shape.levels.length-1,level):0;
+    const key=shape?name+lod:model==='joint'?'joint':'silhouette';
+    let mesh=this.pools.get(key);
+    if(!mesh){
+      mesh=new T.InstancedMesh(shape?.levels[lod]??this.fallback,shape?files!.material:this.paint,room);
+      mesh.name='Rail · '+key;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      mesh.setColorAt(0,new T.Color());mesh.count=0;this.pools.set(key,mesh);
+    }
+    if(mesh.parent!==parent)parent.add(mesh);
+    if(mesh.count>=room)return;
+    mesh.setMatrixAt(mesh.count,pose.scale(shape?new T.Vector3().setScalar(shape.scale):box!));
+    mesh.setColorAt(mesh.count++,tint);
   }
   update(f:PlanetFrame,data:CitySurvey,chart:Chart,parent:T.Group){
-    const eye=data.locate(f.lat,f.lon),lines=surveyLines(data);
-    this.body.length=0;this.stats.lines=lines.length;this.stats.cars=0;
-    if(lines.length)this.load();
+    if(this.cabin)this.cabin.root.visible=false;
+    const network=f.railway??this.local;
+    network.around(f,f.time);
+    this.body.length=0;this.stats.lines=network.lines.length;this.stats.cars=0;
     for(const m of this.pools.values())m.count=0;
-    const height=(p:{piece:RoadPiece;at:number;x:number;z:number})=>{
-      if(p.piece.deck){data.refreshDeck(p.piece.deck);return deckHeight(p.piece.deck,p.piece.offset+p.at)+.15;}
-      return chart.project(p.x,p.z).height+.055+.15;
-    };
+    const source=network.chart,eye=data.locate(f.lat,f.lon);
+    const transform=source?new T.Matrix4().multiplyMatrices(chart.inverse,source.matrix):new T.Matrix4();
     const m=new T.Matrix4(),x=new T.Vector3(),y=new T.Vector3(),z=new T.Vector3();
-    for(const line of lines)for(const {car,s,way,turned} of trainAt(line,f.time)){
-      const half=carriage[car]*.36,a=onLine(line,s+half*way),b=onLine(line,s-half*way);if(!a||!b)continue;
-      const cx=(a.x+b.x)/2,cz=(a.z+b.z)/2,away=Math.hypot(cx-eye.x,f.agl,cz-eye.z);if(away>reach)continue;
-      if(away<150)for(const k of [-.45,-.15,.15,.45])this.body.push({x:cx+(a.x-b.x)*k*1.35,z:cz+(a.z-b.z)*k*1.35});
-      const shape=this.sheet?.shapes.get(car);if(!shape)continue;
-      const set=(p:NonNullable<ReturnType<typeof onLine>>)=>{const h=height(p),foot=chart.foot(p.x,p.z),k=1+h/foot.length;return new T.Vector3(p.x*k,foot.y+h,p.z*k);};
-      const front=set(a),rear=set(b);z.subVectors(front,rear).normalize();if(turned)z.negate();
-      x.crossVectors(y.set(0,1,0),z).normalize();y.crossVectors(z,x);
-      m.makeBasis(x,y,z).setPosition(front.add(rear).multiplyScalar(.5)).scale(new T.Vector3().setScalar(shape.scale));
-      const level=Math.min(shape.levels.length-1,away<45?0:away<150?1:2),key=car+level;
-      let mesh=this.pools.get(key);
-      if(!mesh){mesh=new T.InstancedMesh(shape.levels[level],this.material!,room);mesh.name='Rail · '+key;mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.setColorAt(0,new T.Color());mesh.count=0;this.pools.set(key,mesh);}
-      if(mesh.parent!==parent)parent.add(mesh);
-      if(mesh.count>=room)continue;
-      mesh.setMatrixAt(mesh.count,m);mesh.setColorAt(mesh.count++,new T.Color(paints[line.seed%paints.length]));this.stats.cars++;
+    const set=(p:Position)=>{
+      const foot=source!.foot(p.x,p.z),k=1+p.height/foot.length;
+      return new T.Vector3(p.x*k,foot.y+p.height,p.z*k).applyMatrix4(transform);
+    };
+    if(source)for(const seam of network.seams){
+      const road=source.project(seam.x,seam.z);
+      const p=new T.Vector3(road.x,road.y+.012,road.z).applyMatrix4(transform);
+      if(Math.hypot(p.x-eye.x,p.z-eye.z)>350)continue;
+      m.makeRotationY(seam.yaw).setPosition(road.x,road.y+.012,road.z).premultiply(transform);
+      this.draw(parent,'bed',0,'joint',m.clone(),new T.Color(seam.tram?0x55555a:0x6d6459),new T.Vector3(seam.width,seam.tram?.066:.044,seam.length));
+      for(const side of [-.754,.754]){
+        this.draw(parent,'track',0,'joint',m.clone().multiply(new T.Matrix4().makeTranslation(side,.04,0)),new T.Color(0x989893),
+          new T.Vector3(.072,seam.tram?.03:.153,seam.length));
+      }
     }
-    if(this.material){this.material.emissive.setHex(f.thermal?0x5c1c0c:0);this.material.color.setHex(f.thermal?0x555555:0xffffff);}
-    for(const mesh of this.pools.values()){mesh.visible=mesh.count>0;mesh.instanceMatrix.needsUpdate=mesh.instanceColor!.needsUpdate=true;}
+    for(const coach of network.near(f,f.time,reach)){
+      const {car:{car,turned},service:line,height}=coach;
+      const front=set(coach.front),rear=set(coach.rear);
+      const cx=(front.x+rear.x)*.5,cz=(front.z+rear.z)*.5;
+      const away=Math.hypot(cx-eye.x,f.altitude-height,cz-eye.z);if(away>reach)continue;
+      const tram=car==='tram-cab',model=tram?trafficSheets.tram:trafficSheets.trains;
+      if(!this.models.has(model))this.load(model);
+      if(away<150)for(const k of [-.45,-.15,.15,.45]){
+        this.body.push({x:cx+(front.x-rear.x)*k*1.35,z:cz+(front.z-rear.z)*k*1.35,height});
+      }
+      z.subVectors(front,rear).normalize();if(turned)z.negate();
+      x.crossVectors(y.set(0,1,0),z).normalize();y.crossVectors(z,x);
+      m.makeBasis(x,y,z).setPosition(front.add(rear).multiplyScalar(.5));
+      if(!f.third&&f.passenger?.service===line.id&&f.passenger.index===coach.car.index){
+        if(tram)m.multiply(new T.Matrix4().makeTranslation(0,-.53,0)).scale(new T.Vector3(.82,1,1));
+        (this.cabin??=new RailCabin()).show(parent,m,carriage[car],f.passenger.doors*(turned?-1:1));
+        this.stats.cars++;continue;
+      }
+      const level=away<45?0:away<150?1:2;
+      if(tram&&!turned&&wired('tram',data.lat,data.lon)){
+        const part=m.clone().multiply(new T.Matrix4().makeTranslation(0,0,-.92));
+        this.draw(parent,'tram-contact',level,model,part,new T.Color(0xffffff));
+      }
+      this.draw(parent,car,level,model,m,new T.Color(paints[line.seed%paints.length]),
+        new T.Vector3(tram?2.42:2.91,tram?3.15:3.54,carriage[car]-.3));
+      this.stats.cars++;
+    }
+    for(const mat of [this.paint,...Array.from(this.models.values(),q=>q.material)]){
+      mat.emissive.setHex(f.thermal?0x5c1c0c:0);mat.color.setHex(f.thermal?0x555555:0xffffff);
+    }
+    for(const mesh of this.pools.values()){
+      mesh.visible=mesh.count>0;
+      if(mesh.visible){mesh.computeBoundingSphere();mesh.instanceMatrix.needsUpdate=mesh.instanceColor!.needsUpdate=true;}
+    }
   }
-  clear(){this.body.length=0;for(const m of this.pools.values()){m.count=0;m.removeFromParent();}}
-  dispose(){this.gone=true;this.clear();for(const m of this.pools.values())m.dispose();this.pools.clear();this.sheet?.shapes.forEach(s=>s.levels.forEach(g=>g.dispose()));this.material?.dispose();this.sheet=undefined;}
+  clear(){this.cabin?.root.removeFromParent();this.local.clear();this.body.length=0;for(const m of this.pools.values()){m.count=0;m.removeFromParent();}}
+  dispose(){
+    this.stream.dispose();this.clear();this.cabin?.dispose();for(const m of this.pools.values())m.dispose();
+    this.pools.clear();this.paint.dispose();this.fallback.dispose();
+    for(const {material} of this.models.values())material.dispose();
+    this.models.clear();
+  }
 }

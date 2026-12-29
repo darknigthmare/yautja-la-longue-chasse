@@ -4,10 +4,10 @@ import {scansActive,scanTop} from './planetScanContacts.ts';
 import {surfacePoint} from './planetSurface.ts';
 import type {LatLon} from './planetGeodesy.ts';
 
-export type Deck=Volume['kind']|'scan';
+export type Deck=Volume['kind']|'scan'|'train'|'tunnel';
 export type Turn=LatLon & {level?:number};
 export type Footing={altitude:number;deck?:Deck};
-export const deckName={inside:'Intérieur simulé',steps:'Escalier',bridge:'Pont',roof:'Toiture',quay:'Quai',scan:'Relevé PLY'};
+export const deckName={inside:'Intérieur simulé',steps:'Escalier',bridge:'Pont',roof:'Toiture',quay:'Quai',train:'À bord de la rame',tunnel:'Tunnel OSM',scan:'Relevé 3D'};
 const body=.42;
 
 function solids(p:LatLon,radius:number,visit:(volume:Volume)=>void){

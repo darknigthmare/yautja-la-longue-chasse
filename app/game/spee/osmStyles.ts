@@ -2,6 +2,8 @@
 // extracts. No free text, URLs, names or arbitrary OSM tags are retained.
 export type BuildingStyle={
   clipped?:true;
+  /** Height estimated from the surrounding density in a vector tile. */
+  estimated?:true;
   /** A place of worship: bare stone and high pointed windows. */
   sacred?:true;
   /** A plain block under a monument modelled apart: it stops and carries, and is never drawn. */

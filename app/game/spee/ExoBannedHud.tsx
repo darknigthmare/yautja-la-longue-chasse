@@ -19,6 +19,7 @@ export function BannedPanel({foe: f, hold, call}: {foe: BannedReadout; hold: (do
       <div><strong>{f.name}</strong><span>{Math.round(f.distance)} m</span></div>
       <i role="meter" aria-label={'Vie de ' + f.name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(f.hp)} style={{'--fill': percent(f.hp) + '%'} as CSSProperties}/>
       <small data-hot={f.mode === 'tell' || f.mode === 'aim' || undefined}>{f.oath === 'sworn' && f.mode !== 'swear' ? 'Duel · ' : ''}{signs[f.mode] ?? ''}</small>
+      {f.oath==='sworn'&&<small>Remettre le masque rompt le serment.</small>}
     </div>}
     {!f.known && <i hidden data-banned={f.mode} data-banned-veiled data-banned-distance={f.distance.toFixed(1)} data-banned-turn={f.turn.toFixed(3)}/>}
     {f.mode === 'down' && <div className={css.card} data-banned="down" data-banned-oath={f.oath} data-banned-left={f.left ?? undefined}>

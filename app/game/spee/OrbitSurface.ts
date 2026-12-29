@@ -1,13 +1,15 @@
 import * as THREE from 'three';
 import { enuToGeo, localFrame, OSM_SITES, WGS84, wrapLongitude, type GeoPoint } from './geo';
-import { streamedRegions } from './planetObstacles.ts';
+import {surfaceWater} from './earthWater';
+import {estimatedRegions,streamedRegions} from './streamedRegions.ts';
+import {earthBudget} from './earthBudget.ts';
 import { localRegions, osmRegion, VIADUC_ID } from './osm';
 import { isRiviera, rivieraFrame } from './RivieraAtlas';
 import { bridgeFrame } from './BridgeAtlas';
 import { BRIDGE_ROAD_ID } from './bridge';
 import {globeTopography,paintGeography,topographySize} from './globeGeography';
 import {marble} from './blueMarble';
-import {satelliteUniforms,setGlobeDetailOnline,updateGlobeDetail} from './globeDetail';
+import {satelliteUniforms,setGlobeDetailOnline,globeDetailStatus,updateGlobeDetail} from './globeDetail';
 import coast from './data/elevationRiviera.json' with { type: 'json' };
 import vaduz from './data/elevationVaduz.json' with { type: 'json' };
 
@@ -54,11 +56,12 @@ function layer(size:number) {
 
 // Local planar cartography at the end of the atlas zoom. Keep the polygon
 // holes and metre widths used by the 3D terrain. No third-party tile requests.
-function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bounds,mode:'full'|'bridge'|'overlay'|'local'='full') {
+function* inkTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bounds,mode:'full'|'bridge'|'overlay'|'local'|'estimate'='full'){
+  let work=0;
   const [w,s,e,n]=bounds;
   const size=ctx.canvas.width, kx=size/(e-w), ky=size/(n-s);
-  const detail=mode==='overlay'||mode==='local';
-  if(mode!=='overlay'){
+  const detail=mode==='overlay'||mode==='local'||mode==='estimate';
+  if(mode!=='overlay'&&mode!=='estimate'){
     ctx.fillStyle='#827e6c';
     ctx.fillRect(0,0,size,size);
   }
@@ -83,9 +86,10 @@ function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bound
       if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
     }
   };
-  const paint=(polygons:Region['parks'],color:string)=>{
+  function* paint(polygons:Region['parks'],color:string){
     ctx.fillStyle=color;
     for(const shape of polygons) {
+      if(++work===96){yield;work=0;}
       if(!visible(shape.ring))continue;
       ctx.beginPath();
       path(shape.ring);
@@ -93,12 +97,17 @@ function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bound
       ctx.fill('evenodd');
     }
   };
-  paint(region.parks,'#365839');
-  paint(region.water,'#063956');
+  yield* paint(region.parks,'#365839');
+  yield* paint(region.water,'#063956');
   ctx.lineCap=ctx.lineJoin='round';
-  const roads=detail?region.roads.filter(road=>visible(road.line)):region.roads;
+  const roads:Region['roads']=detail?[]:region.roads;
+  if(detail)for(const road of region.roads){
+    if(++work===96){yield;work=0;}
+    if(visible(road.line))roads.push(road);
+  }
   for(const border of detail?[true,false]:[false]){
     for(const {line,width} of roads) {
+      if(++work===96){yield;work=0;}
       ctx.beginPath();
       path(line);
       const px=width*ky/111132;
@@ -109,9 +118,9 @@ function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bound
   }
   ctx.save();
   ctx.translate(1.7,2.4);
-  paint(region.buildings,'#383d42');
+  yield* paint(region.buildings,'#383d42');
   ctx.restore();
-  paint(region.buildings,'#c7bca9');
+  yield* paint(region.buildings,mode==='estimate'?'#ad997e':'#c7bca9');
   if(mode==='bridge'){
     const road=region.roads.find(way=>way.id===BRIDGE_ROAD_ID);
     if(!road) return;
@@ -127,10 +136,15 @@ function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bound
   }
 }
 
+function drawTown(...args:Parameters<typeof inkTown>){
+  const task=inkTown(...args);
+  while(!task.next().done){/* Fixed local districts are pre-authored. */}
+}
+
 const towns=OSM_SITES.map(site=>osmRegion(site)!);
 type WindowMap={
   lat:number;lon:number;span:number;bounds:number[];origin:ReturnType<typeof localFrame>;
-  overlays:Region[];surveys:Region[];
+  estimates:Region[];overlays:Region[];surveys:Region[];
 };
 
 function townWindow(lat:number,lon:number,span:number,old?:WindowMap){
@@ -147,20 +161,22 @@ function townWindow(lat:number,lon:number,span:number,old?:WindowMap){
     const shift=360*Math.round((lon-(w+e)*.5)/360);
     return w+shift<bounds[2]&&e+shift>bounds[0]&&s<bounds[3]&&n>bounds[1];
   };
+  const photos=globeDetailStatus();
+  const estimates=photos.loaded>=4&&photos.zoom>=15?[]:Array.from(estimatedRegions.values()).filter(overlaps);
   const overlays=Array.from(streamedRegions.values()).filter(overlaps);
   const surveys=[...towns,...localRegions.values()].filter(overlaps);
-  if(!overlays.length&&!surveys.length)return;
+  if(!overlays.length&&!surveys.length&&!estimates.length)return;
   const same=(a:Region[],b:Region[])=>a.length===b.length&&a.every((r,i)=>r===b[i]);
-  if(reuse&&same(old.overlays,overlays)&&same(old.surveys,surveys))return old;
-  return {lat,lon,span,bounds,origin:localFrame({lat,lon,altitude:0}),overlays,surveys};
+  if(reuse&&same(old.estimates,estimates)&&same(old.overlays,overlays)&&same(old.surveys,surveys))return old;
+  return {lat,lon,span,bounds,origin:localFrame({lat,lon,altitude:0}),estimates,overlays,surveys};
 }
 
-function drawWindow(ctx:CanvasRenderingContext2D,frame:WindowMap){
+function* drawWindow(ctx:CanvasRenderingContext2D,frame:WindowMap){
   const size=ctx.canvas.width;
   ctx.clearRect(0,0,size,size);
   const [west,s,east,n]=frame.bounds;
   const kx=size/(east-west),ky=size/(n-s);
-  function paint(region:Region,local:boolean){
+  function* paint(region:Region,mode:'local'|'overlay'|'estimate'){
     const [w,b,e,t]=region.bounds;
     // Unwrap each tile around the camera, including both sides of 180°.
     const shift=360*Math.round((frame.lon-(w+e)*.5)/360);
@@ -169,20 +185,28 @@ function drawWindow(ctx:CanvasRenderingContext2D,frame:WindowMap){
     ctx.beginPath();
     ctx.rect(Math.floor(x),Math.floor(y),Math.ceil((e-w)*kx)+1,Math.ceil((t-b)*ky)+1);
     ctx.clip();
-    drawTown(ctx,region,[west-shift,s,east-shift,n],local?'local':'overlay');
+    if(mode==='estimate')ctx.globalAlpha=.6;
+    yield* inkTown(ctx,region,[west-shift,s,east-shift,n],mode);
     ctx.restore();
   }
-  for(const region of frame.overlays)paint(region,false);
+  for(const region of frame.estimates)yield* paint(region,'estimate');
+  for(const region of frame.overlays)yield* paint(region,'overlay');
   // Permanent and player-installed maps cover only their own footprints.
-  for(const region of frame.surveys)paint(region,true);
+  for(const region of frame.surveys)yield* paint(region,'local');
 }
 
 export class OrbitSurface {
   private topography?:THREE.DataTexture;
+  private waterVersion=-1;
+  get onlyEstimates(){
+    const m=this.windowMap;
+    return !!m?.estimates.length&&!m.overlays.length&&!m.surveys.length;
+  }
   private coastTile?:ReturnType<typeof layer>;
   private cityTile?:ReturnType<typeof layer>;
   private region?:Region;
   private windowMap?:WindowMap;
+  private pending?:{map:WindowMap;task:ReturnType<typeof drawWindow>};
   private cropped=false;
   private readonly origin=localFrame(bridgeFrame.crossing);
   private relief=new Map<Survey,THREE.DataTexture>();
@@ -198,13 +222,63 @@ export class OrbitSurface {
     localCoast:{value:false}, regional:{value:false}, urban:{value:false},
   };
 
-  update(distance:number,lat:number,lon:number,target:GeoPoint & {id?:string},eye?:THREE.Vector3,viewRatio=1.5,maxSize=4096){
+  private cancelMap(){
+    if(!this.pending)return;
+    this.pending=undefined;
+    const ctx=this.cityTile?.ctx;
+    if(ctx){
+      if(typeof ctx.reset==='function')ctx.reset();
+      else ctx.canvas.width=ctx.canvas.width;
+    }
+  }
+
+  private paint(target:WindowMap,resolution:number){
+    const u=this.uniforms;
+    if(this.cityTile&&this.cityTile.ctx.canvas.width!==resolution){
+      this.cancelMap();this.cityTile.texture.dispose();
+      this.cityTile=this.windowMap=this.region=undefined;
+    }
+    const tile=this.cityTile??=layer(resolution);
+    const old=this.windowMap;
+    if(this.pending&&this.pending.map.bounds!==target.bounds)this.cancelMap();
+    if(!this.pending){
+      if(old===target)return old;
+      this.pending={map:target,task:drawWindow(tile.ctx,target)};
+    }
+    // A CanvasTexture already on the GPU stays untouched until the
+    // drawing has finished. Never show a half-cleared or mislocated map.
+    const until=performance.now()+(earthBudget.limited?1.7:3.1);
+    for(let i=0;i<64;i++){
+      if(this.pending.task.next().done){
+        const map=this.pending.map;
+        this.pending=undefined;
+        tile.texture.needsUpdate=true;
+        u.cityMap.value=tile.texture;
+        const [w,s,e,n]=map.bounds;
+        u.cityFrame.value.set(w,n,1/(e-w),1/(n-s));
+        this.windowMap=map;
+        this.region=undefined;
+        return map;
+      }
+      if(performance.now()>=until)break;
+    }
+    if(!old||Math.abs(old.lat-target.lat)>(old.bounds[3]-old.bounds[1])*.35||
+      Math.abs(wrapLongitude(old.lon-target.lon))>(old.bounds[2]-old.bounds[0])*.35)return;
+    return old;
+  }
+
+  get sheet(){
+    return {pixels:this.cityTile?.ctx.canvas.width??0,busy:!!this.pending,
+      estimates:this.windowMap?.estimates.length??0,surveys:this.windowMap?.overlays.length??0};
+  }
+
+  update(distance:number,lat:number,lon:number,target:GeoPoint & {id?:string},eye?:THREE.Vector3,viewRatio=1.5,maxSize=4096,screen=0){
     const u=this.uniforms;
     if(eye)u.eyeNorm.value=(eye.x**2+eye.y**2)/WGS84.a**2+eye.z**2/WGS84.b**2-1;
     updateGlobeDetail(lat,lon,distance*viewRatio,maxSize);
     u.localCoast.value=distance<2_400_000;
     u.regional.value=u.urban.value=u.riviera.value=u.crossing.value=false;
-    if(distance>18000)this.windowMap=undefined;
+    if(distance>18000){this.cancelMap();this.windowMap=undefined;}
     if(!u.localCoast.value) return;
     const frame=u.coastFrame.value;
     const map=u.elevationFrame.value;
@@ -220,9 +294,11 @@ export class OrbitSurface {
     }
     const footprint=distance*viewRatio/(111132*Math.max(.08,Math.cos(lat*Math.PI/180)));
     const span=Math.min(64,Math.max(1/64,2**Math.ceil(Math.log2(footprint*2.35))));
-    if(frame.z!==span || Math.abs(wrapLongitude(lon-frame.x))>span*.24 || Math.abs(lat-frame.y)>span*.24){
+    const water=span<=1?surfaceWater.revision():-1;
+    if(this.waterVersion!==water || frame.z!==span || Math.abs(wrapLongitude(lon-frame.x))>span*.24 || Math.abs(lat-frame.y)>span*.24){
       const tile=this.coastTile??=layer(1024);
       paintGeography(tile.ctx,lon,lat,span);
+      this.waterVersion=water;
       frame.set(lon,lat,span);
       u.shoreline.value=tile.texture;
       tile.texture.needsUpdate=true;
@@ -241,18 +317,11 @@ export class OrbitSurface {
     const viaduct=target.id===VIADUC_ID;
     const useWindow=!viaduct&&!isRiviera(target)&&Math.abs(lat)<85.1&&distance<=18000;
     const spanMetres=2**Math.ceil(Math.log2(Math.max(256,distance*viewRatio*1.7)));
-    const detail=useWindow?townWindow(lat,lon,spanMetres,this.windowMap):undefined;
-    if(detail){
-      if(detail!==this.windowMap){
-        const tile=this.cityTile??=layer(2048);
-        drawWindow(tile.ctx,detail);
-        tile.texture.needsUpdate=true;
-        u.cityMap.value=tile.texture;
-        const [w,s,e,n]=detail.bounds;
-        u.cityFrame.value.set(w,n,1/(e-w),1/(n-s));
-        this.windowMap=detail;
-        this.region=undefined;
-      }
+    const request=useWindow?townWindow(lat,lon,spanMetres,this.pending?.map??this.windowMap):undefined;
+    if(request){
+      const large=screen>=1500&&maxSize>=4096&&!earthBudget.limited&&distance<=9000;
+      const detail=this.paint(request,large?4096:2048);
+      if(!detail)return;
       if(eye){
         // Reuse the viaduct's camera-relative UV projection at street
         // scale. Subtracting longitudes on the GPU loses sub-metre detail.
@@ -268,7 +337,7 @@ export class OrbitSurface {
       u.urban.value=true;
       return;
     }
-    this.windowMap=undefined;
+    this.cancelMap();this.windowMap=undefined;
     const explicit=viaduct||isRiviera(target)||target.id?.startsWith('map-');
     const nearest=OSM_SITES.find(site=>Math.abs(site.lat-lat)<.024&&Math.abs(site.lon-lon)<.024);
     const region=(explicit?osmRegion(target):undefined)??osmRegion({lat,lon})??
@@ -313,6 +382,7 @@ export class OrbitSurface {
     marble.close();
     this.topography?.dispose();
     this.coastTile?.texture.dispose();
+    this.cancelMap();
     this.cityTile?.texture.dispose();
     this.windowMap=undefined;
     this.relief.forEach(texture=>texture.dispose());

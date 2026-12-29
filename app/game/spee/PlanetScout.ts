@@ -1,10 +1,11 @@
 import * as T from 'three';
 import {createHunter, Panels} from './models';
+import {maskGesture} from './visor';
 import {become, lifted as plateAt, maskAt, masks, unmask} from './yautjaHunter';
 import {pull} from './yautjaHoses';
 import presence from './data/exoPresence.json' with {type:'json'};
 import type {mounting} from './PilotSeat';
-import {WINCH_GRIP, WINCH_LINE, type PlanetFrame} from './planetFrame';
+import {WINCH_GRIP, WINCH_LINE} from './planetFrame';
 
 const {smoothstep,clamp,damp}=T.MathUtils;
 const {sin,cos}=Math;
@@ -182,9 +183,9 @@ export class PlanetScout {
     this.view.add(this.arm,this.index);
   }
   /** Another hunter takes the place, instruments kept. */
-  wear(id?:string){if(!become(this.scout,id))return false;this.lend();return true;}
+  wear(id?:string,view?:import('./yautjaFittings').DressView){if(!become(this.scout,id,view))return false;this.lend();return true;}
 
-  update(f:PlanetFrame,camera:T.PerspectiveCamera,dt:number,reset:boolean,phase:number,turn:number) {
+  update(f:import('./ShuttleView').ShuttleFrame,camera:T.PerspectiveCamera,dt:number,reset:boolean,phase:number,turn:number) {
     const {neck,display,harness}=this.kit;
     const mask=f.mask!==false;
     if(reset){
@@ -192,6 +193,7 @@ export class PlanetScout {
       this.active=false;
       this.read=this.gaze=0;
     }else this.lift=clamp(this.lift+(mask?-dt:dt)/presence.maskSeconds,0,1);
+    if(f.visor)this.lift=maskGesture(f.visor).off;
     // One clock both ways: the hoses first, then the plate. Turned back halfway, it simply runs the other way.
     const worn=masks(this.scout);
     const hand=worn?smoothstep(this.lift,.2,.32)*(1-smoothstep(plateAt(this.lift),.93,1)):0;

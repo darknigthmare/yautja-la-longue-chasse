@@ -1,3 +1,4 @@
+import {activityAt} from './earthSettlement.ts';
 import * as T from 'three';
 import {CrossingBatch,pedestrianPriority,light,type StreetMark} from './planetCrossings.ts';
 import {zebra,type Crossing} from './osmStyles.ts';
@@ -182,9 +183,12 @@ export class StreetTraffic{
     this.trains.update(f,data,chart,parent);
     this.people.update(f,data,chart,parent,this.crossings.passers,dt,darkness(f));
     const drivers=this.cars,positions=drivers.map(centre);
+    const volume=activityAt(f);
+    const motorway=spawns.some(q=>q.piece.kind==='motorway'||q.piece.kind==='trunk');
+    const target=Math.round(maxCars*Math.max(motorway?.4:0,volume?.driving??1));
     // Keep neighbours on all sides of the player. A paused or repeated
     // render cannot move the stream, duplicate a car or change a junction.
-    if(this.last!==f.time)for(let k=0;k<8&&drivers.length<maxCars&&spawns.length;k++){
+    if(this.last!==f.time)for(let k=0;k<8&&drivers.length<target&&spawns.length;k++){
       const lane=spawns[(this.cursor++)%spawns.length],seed=++this.seed;
       const d={lane,seed,s:this.last<0?lane.piece.length*(.22+.56*random(seed)):2.3,speed:lane.speed*.58,kind:vehicleOf(random(seed*7+3),lane.piece.width,data.lat,data.lon)};
       const p=centre(d);
@@ -224,7 +228,7 @@ export class StreetTraffic{
       if(f.onFoot&&Math.abs(f.altitude-level)<2.5)check(eye,1.65);
       if(ship)check(ship,10);
       if(!lane.piece.deck)for(const q of this.people.walkers)if(Math.abs(q.x-p.x)<14&&Math.abs(q.z-p.z)<14)check(q,1.35);
-      if(!lane.piece.deck)for(const q of this.trains.body)if(Math.abs(q.x-p.x)<30&&Math.abs(q.z-p.z)<30)check(q,2.7);
+      for(const q of this.trains.body)if(Math.abs(level-q.height)<2.6&&Math.abs(q.x-p.x)<30&&Math.abs(q.z-p.z)<30)check(q,2.7);
       // Look through short road segments before entering the stopping
       // distance. Signals and crossing movements share the same clock.
       let remaining=end;

@@ -4,8 +4,9 @@ type Sheet={paths:string[];size:number;type:string;sha256:string};
 declare const SPEE_EMBEDDED:Record<string,string>|undefined;
 declare const SPEE_SEGMENTS:Record<string,Sheet>|undefined;
 export const earthAsset=(name:string)=>typeof SPEE_EMBEDDED==='undefined'
-  ? '/game/spee/'+(name.startsWith('may/')||['blue-marble-200405.jpg','night-2012.png','stars.json'].includes(name)?'earth/':'solar/')+name
+  ? name.startsWith('/game/models/')||name.startsWith('/game/the-pit/campaign-rivals/')?name:name.startsWith('relief/')?'/game/spee/'+name:'/game/spee/'+(name.startsWith('may/')||['blue-marble-200405.jpg','night-2012.png','stars.json'].includes(name)?'earth/':'solar/')+name
   : SPEE_EMBEDDED[name];
+export const pitPortrait=(id:string)=>earthAsset('/game/the-pit/campaign-rivals/'+id+'/portrait.webp');
 export const lunarDisc=typeof SPEE_SEGMENTS==='undefined'?'moon.jpg':'lunar-disc.jpg';
 
 // Classic scripts also work in local folders where fetch(file://…) fails.
@@ -40,12 +41,16 @@ function fragment(path:string,signal:AbortSignal){
 }
 
 async function source(name:string,signal:AbortSignal){
+  signal.throwIfAborted();
   const sheet=typeof SPEE_SEGMENTS==='undefined'?undefined:SPEE_SEGMENTS[name];
   if(!sheet){
-    const res=await fetch(earthAsset(name),{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    const url=earthAsset(name);
+    if(!url)throw Error('Média non livré');
+    const res=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
     if(!res.ok)throw Error('Texture indisponible');
     return res.blob();
   }
+  if(!Number.isSafeInteger(sheet.size)||sheet.size<1||sheet.size>128*1024*1024||!/^([a-f0-9]{64})$/.test(sheet.sha256))throw Error('Index de média invalide');
   const bytes=new Uint8Array(sheet.size);
   let offset=0;
   for(const path of sheet.paths){
@@ -53,13 +58,46 @@ async function source(name:string,signal:AbortSignal){
     bytes.set(piece,offset);
     offset+=piece.length;
   }
-  if(offset!==sheet.size)throw Error('Texture incomplète');
+  signal.throwIfAborted();
+  if(offset!==sheet.size)throw Error('Média incomplet');
   if(globalThis.crypto?.subtle){
     const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
     if(digest.some((n,i)=>n!==parseInt(sheet.sha256.slice(2*i,2*i+2),16)))
-      throw Error('Texture endommagée');
+      throw Error('Média endommagé');
   }
   return new Blob([bytes],{type:sheet.type});
+}
+
+/** The small single-document build still carries ETOPO5. Both the web game
+ * and the streamed folder carry the full 60 arc-second atlas. */
+export const hasReliefFiles=()=>typeof document!=='undefined'&&typeof DecompressionStream!=='undefined'&&
+  (typeof SPEE_EMBEDDED==='undefined'||typeof SPEE_SEGMENTS!=='undefined');
+
+export const hasNameFiles=()=>typeof document!=='undefined'&&typeof DecompressionStream!=='undefined'&&
+  (typeof SPEE_EMBEDDED==='undefined'||typeof SPEE_SEGMENTS!=='undefined'||!!SPEE_EMBEDDED['relief/recherche-000.bin']);
+
+export async function reliefBytes(file:{file:string;size:number;sha256:string},signal:AbortSignal){
+  const media=await source(file.file,signal);
+  signal.throwIfAborted();
+  if(media.size!==file.size)throw Error('Secteur de relief incomplet');
+  if(typeof SPEE_SEGMENTS==='undefined'&&globalThis.crypto?.subtle){
+    const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',await media.arrayBuffer()));
+    if(sum.some((v,i)=>v!==parseInt(file.sha256.slice(2*i,2*i+2),16)))throw Error('Secteur de relief endommagé');
+  }
+  signal.throwIfAborted();
+  return media;
+}
+
+/** GLB models take the same checked route as imagery, on web, file: and in a single HTML. */
+export async function modelBytes(url:string,signal:AbortSignal){
+  const media=await source(url,signal);
+  signal.throwIfAborted();
+  const bytes=await media.arrayBuffer();
+  signal.throwIfAborted();
+  const header=new DataView(bytes);
+  if(bytes.byteLength<20||header.getUint32(0,true)!==0x46546c67||header.getUint32(4,true)!==2||
+    header.getUint32(8,true)!==bytes.byteLength)throw Error('Modèle GLB invalide');
+  return bytes;
 }
 
 // Only one full-resolution local image is ever being read and decoded.

@@ -1,4 +1,7 @@
 import data from './data/starDamage.json';
+import {dorsalHeight} from './hullRail';
+import {panels} from './hullPanels';
+import {shipLocal} from './shipBasis';
 import {cross, dot, norm, sub, unit} from './starCatalog';
 import type {Bag, Material} from './exoGear';
 import type {StarFlight} from './starflight';
@@ -45,7 +48,18 @@ export function trimOf(s: ShipParts): ShipTrim {
 
 const hurt = (s: ShipParts, p: ShipPart, n: number): ShipParts => ({...s, [p]: Math.max(0, Math.round(s[p] - Math.max(0, n)))});
 /** The part that faces a hit: the axes are right, up and forward of the ship. */
-export function partFacing(f: Pick<StarFlight, 'position' | 'forward' | 'up'>, at: Vec3): ShipPart {
+export function partFacing(f: Pick<StarFlight, 'position' | 'forward' | 'up'> & {skiff?:boolean}, at: Vec3): ShipPart {
+  // The carrier's reference sits in the bay, far from its centre. Project
+  // a direct hit into the same service frame as the seven EVA panels.
+  if(f.skiff===false){
+    const p=shipLocal(f,at);
+    let winner:ShipPart='keel',distance=Infinity;
+    for(const {part,site:[x,y,z]} of panels){
+      const d=(p.x-x)**2+(p.y-dorsalHeight-y)**2+(p.z-120-z)**2;
+      if(d<distance){winner=part;distance=d;}
+    }
+    return winner;
+  }
   const d = sub(at, f.position), n = norm(d) > .001 ? unit(d) : f.forward, right = cross(f.forward, f.up);
   const local = [dot(n, right), dot(n, f.up), dot(n, f.forward)];
   let best: ShipPart = 'keel', score = -Infinity;
@@ -93,18 +107,21 @@ export function dockWork(s: ShipParts, bag: Bag): {parts: ShipParts; cost: Parti
 }
 export const isWhole = (s: ShipParts) => shipParts.every(p => s[p] === 100);
 
+export const CLAN_SHIP = 'vaisseau-clan';
 export const DAMAGE_KEY = 'spee.star.damage';
 /** Only ships that carry a mark are written down, each under its own name. */
 export type DamageRegister = {version: 1; ships: Record<string, ShipParts>};
 export const newDamageRegister = (): DamageRegister => ({version: 1, ships: {}});
 const plain = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+export function validDamageRegister(r:unknown,known:(ship:string)=>boolean):r is DamageRegister{
+  return plain(r)&&Object.keys(r).length===2&&r.version===1&&plain(r.ships)&&
+    Object.entries(r.ships).every(([id,s])=>known(id)&&plain(s)&&Object.keys(s).length===shipParts.length&&
+      shipParts.every(p=>Object.hasOwn(s,p)&&Number.isInteger(s[p])&&(s[p] as number)>=0&&(s[p] as number)<=100)&&!isWhole(s as ShipParts));
+}
 export function readDamageRegister(raw: string | null, known: (ship: string) => boolean): DamageRegister | null {
   if (raw === null) return newDamageRegister();
   try {
     const r: unknown = JSON.parse(raw);
-    if (!plain(r) || Object.keys(r).length !== 2 || r.version !== 1 || !plain(r.ships)) return null;
-    const good = Object.entries(r.ships).every(([id, s]) => known(id) && plain(s) && Object.keys(s).length === shipParts.length &&
-      shipParts.every(p => Object.hasOwn(s, p) && Number.isInteger(s[p]) && (s[p] as number) >= 0 && (s[p] as number) <= 100) && !isWhole(s as ShipParts));
-    return good ? r as DamageRegister : null;
+    return validDamageRegister(r,known)?r:null;
   } catch { return null; }
 }

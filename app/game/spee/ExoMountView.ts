@@ -46,6 +46,7 @@ export class MountView {
         if (!m) { m = this.spare.pop() ?? new SteedModel(b.seed); this.steeds.set(b.id, m); this.root.add(m.root); }
         m.root.position.copy(at); m.root.rotation.set(0, -yaw, 0);
         m.pose({metres: Math.min(3, metres), pace: b.pace, gait: b.gait, time: p.time, dt: p.dt, seed: b.seed, tack: b.tack, down: b.down, kick: b.kick, heave: b.heave, look: b.look, turn: seen.turn, slope: seen.slope, graze: seen.graze, ridden: b.ridden, airborne: b.ridden && p.airborne, bowed: b.ridden && p.inside});
+        m.champion(b.tack&&!!scene?.winners?.includes(b.id));
         m.dress(b.ridden && p.veiled, p.thermal);
         if (b.ridden && scene?.rider) seat = {at: m.seat(scene.rider.saddle, scene.rider.seatZ), turn: m.turnOf(), high: scene.rider.saddle, rider: scene.rider, pose: b, girth: .3};
       } else {

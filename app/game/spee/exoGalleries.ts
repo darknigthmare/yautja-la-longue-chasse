@@ -1,3 +1,4 @@
+import {digsOn} from './digSites';
 import {starSystem,type StarNode} from './starCatalog';
 import {
   addTie,bridgePoint,crossPoint,targetTie,sideTarget,accessCount,alongRamp,sideRamp,sharedEdit,withSlide,reciprocalSlide,galleryWorld,
@@ -154,7 +155,7 @@ function breakThrough(log:SpaceLog,terrain:ExoTerrain,site:ExoGallery){
   const link=galleryFrame(site,r,peer),exit=galleryFrame(peer,r);
   for(const frame of [link,exit]){
     if(frame.distance(log.exo!.ship!)<=skiffMargin)return 'La navette doit rester sur un sol stable.';
-    if(log.exoDigs?.some(p=>p.system===site.system&&p.body===site.body&&frame.distance(p)<GALLERY_WIDTH+CUT_RADIUS))
+    if(digsOn(log.exoDigs,site.system,site.body).some(p=>frame.distance(p)<GALLERY_WIDTH+CUT_RADIUS))
       return 'Fosse au-dessus du raccord.';
     const reason=protectedGround(terrain,frame);
     if(reason)return reason;
@@ -196,7 +197,7 @@ export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean,fr
         if(!validGalleries(next))return refuse('Un autre chantier traverse le passage.');
         const frame=galleryFrame(next[index],terrain.radius,next[peer],true,next);
         if(frame.distance(e.ship)<=skiffMargin)return refuse('La navette doit rester sur un sol stable.');
-        if(log.exoDigs?.some(p=>p.system===site.system&&p.body===site.body&&frame.distance(p)<GALLERY_WIDTH+CUT_RADIUS))
+        if(digsOn(log.exoDigs,site.system,site.body).some(p=>frame.distance(p)<GALLERY_WIDTH+CUT_RADIUS))
           return refuse('Fosse sur le tracé du passage.');
         const reason=protectedGround(terrain,frame);
         if(reason)return refuse(reason);
@@ -213,7 +214,7 @@ export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean,fr
         if(!validGalleries(next))return refuse('Issue trop proche d’une autre galerie ou mémoire pleine.');
         const frame=galleryFrame(next[index],terrain.radius,next[peer]);
         if(frame.distance(e.ship)<=skiffMargin)return refuse('La navette doit rester sur un sol stable.');
-        if(log.exoDigs?.some(p=>p.system===site.system&&p.body===site.body&&frame.distance(p)<GALLERY_WIDTH+CUT_RADIUS))
+        if(digsOn(log.exoDigs,site.system,site.body).some(p=>frame.distance(p)<GALLERY_WIDTH+CUT_RADIUS))
           return refuse('Fosse sur le tracé de la nouvelle issue.');
         const reason=protectedGround(terrain,frame);
         if(reason)return refuse(reason);
@@ -247,6 +248,8 @@ export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean,fr
         terrain.passages.some(other=>other.site!==at.site&&overlap(frame,other,terrain.radius)))
         return refuse('Zone réservée à la navette ou à une autre galerie.');
       if(free==='carve'){
+        if(digsOn(log.exoDigs,at.site.system,at.site.body).some(p=>frame.distance(p)<GALLERY_WIDTH+CUT_RADIUS))
+          return refuse('Une fosse traverse la roche.');
         const reason=protectedGround(terrain,frame);
         if(reason)return refuse(reason);
       }
@@ -287,6 +290,14 @@ export function excavateGallery(log:SpaceLog,terrain:ExoTerrain,clear:boolean,fr
   if(axis.distance(e.ship)<=skiffMargin)return refuse('La navette et sa rampe doivent rester sur un sol stable.');
   if(terrain.passages.some(other=>other.site!==at?.site&&overlap(axis,other,terrain.radius)))
     return refuse('Tracé trop proche d’une autre galerie.');
+  // A shallow pilot hole on the open ramp is the original v14 way
+  // to start a mine. Protect the covered section and both shoulders.
+  if(digsOn(log.exoDigs,candidate.system,candidate.body).some(p=>{
+    if(axis.distance(p)>=GALLERY_WIDTH+CUT_RADIUS)return false;
+    const q=axis.project(p),{d,t}=galleryLocal(axis.local,q.x,q.z);
+    return p.depth>2||Math.abs(t)>1.2||d<0||d>RAMP-CUT_RADIUS;
+  }))
+    return refuse('Une fosse coupe la galerie.');
   const reason=protectedGround(terrain,axis);
   if(reason)return refuse(reason);
   if(at)Object.assign(at.site,candidate);

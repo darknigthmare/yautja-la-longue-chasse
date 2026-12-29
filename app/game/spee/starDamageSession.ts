@@ -1,6 +1,6 @@
 import {isFlagshipHullId} from '../systems/flagshipHulls';
 import {
-  DAMAGE_KEY, damageTuning, dockWork, isWhole, knockOf, materialFor, worn, newDamageRegister, partFacing, partName, partState, patchCost, patched, readDamageRegister, shipParts,
+  DAMAGE_KEY, CLAN_SHIP, damageTuning, dockWork, isWhole, knockOf, materialFor, worn, newDamageRegister, partFacing, partName, partState, patchCost, patched, readDamageRegister, shipParts,
   strainOf, strained, struck, trimOf, wholeShip, worst, WHOLE, type DamageRegister, type ShipPart, type ShipParts, type ShipTrim,
 } from './starDamage';
 import {norm} from './starCatalog';
@@ -13,7 +13,8 @@ type Store = Pick<Storage, 'getItem' | 'setItem'>;
 function browserStore(): Store | null {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
 }
-export const CLAN_SHIP = 'vaisseau-clan';
+export {CLAN_SHIP};
+type Fleet={shipDamage?:DamageRegister};
 const known = (id: string) => id === CLAN_SHIP || isFlagshipHullId(id);
 const words = {marked: 'marqué', damaged: 'endommagé', out: 'hors service'};
 type Say = (text: string, tone: 'good' | 'warn' | 'plain') => void;
@@ -22,11 +23,18 @@ export type Pay = (cost: Partial<Bag>) => boolean;
 
 /** The condition of the ship in use, and the work that mends it. An unreadable slot is kept as it is. */
 export class StarDamageSession {
-  register: DamageRegister;
-  readonly locked: boolean;
+  private readonly legacy:DamageRegister|null;
+  private standalone:DamageRegister;
+  private fleet?:Fleet;
+  get locked(){return !this.fleet&&!this.legacy;}
+  get register(){return this.fleet?.shipDamage??this.standalone;}
+  set register(value:DamageRegister){
+    if(this.fleet)this.fleet.shipDamage=value;
+    else this.standalone=value;
+  }
   /** The ship that flies now. */
   ship = CLAN_SHIP;
-  work: {part: ShipPart | null; left: number; whole: number} | null = null;
+  work: {ship:string;part: ShipPart | null; left: number; whole: number} | null = null;
   say: Say = () => {};
   private failed = false;
   private cues: DuelCue[] = [];
@@ -35,13 +43,22 @@ export class StarDamageSession {
     let raw: string | null = null;
     try { raw = store?.getItem(DAMAGE_KEY) ?? null; } catch { this.failed = true; }
     const read = readDamageRegister(raw, known);
-    this.locked = !read;
-    this.register = read ?? newDamageRegister();
+    this.legacy=read;
+    this.standalone=read?structuredClone(read):newDamageRegister();
+  }
+  /** One slot owns both the materials and the repairs. Read an old
+   * browser-wide register only when resuming an existing local voyage.
+   * Imported copies and fresh voyages never inherit a different fleet. */
+  bind(fleet:Fleet,localResume=false){
+    this.reset();this.ship=CLAN_SHIP;
+    this.fleet=fleet;
+    fleet.shipDamage??=localResume&&this.legacy?structuredClone(this.legacy):newDamageRegister();
+    this.failed=false;
   }
   get parts(): ShipParts { return this.register.ships[this.ship] ?? wholeShip(); }
   get trim(): ShipTrim { return this.register.ships[this.ship] ? trimOf(this.parts) : WHOLE; }
   get warning() {
-    return this.locked ? 'Carnet d’avaries illisible par cette version. Il est conservé tel quel.' : this.failed ? 'Avaries non enregistrées.' : '';
+    return !this.legacy ? 'Ancien carnet d’avaries illisible. Il est conservé tel quel.' : this.failed ? 'Avaries non enregistrées.' : '';
   }
   private keep(parts: ShipParts) {
     const ships = {...this.register.ships};
@@ -90,12 +107,12 @@ export class StarDamageSession {
   }
   /** The workshop outside the inner seal uses its own reinforcement.
    * It never repairs the currently selected shuttle by mistake. */
-  reinforceClan(socket?:ShipPart){
+  reinforceClan(socket?:ShipPart,external=false){
     const parts=this.register.ships[CLAN_SHIP],part=socket??(parts&&worst(parts));
     if(this.locked||this.work||!part||!parts||parts[part]===100)return;
-    // Only the four physical wing couplings allow a complete repair.
+    // Full repair needs the matching coupling on a wing or a hull panel.
     // The caisson and dorsal relays retain the field patch ceiling.
-    if(socket&&!['port','starboard','gunPort','gunStarboard'].includes(socket))return;
+    if(socket&&!external&&!['port','starboard','gunPort','gunStarboard'].includes(socket))return;
     const before=this.register,ships={...before.ships};
     const fixed=socket?{...parts,[part]:100}:patched(parts,part);
     if(isWhole(fixed))delete ships[CLAN_SHIP];
@@ -122,7 +139,7 @@ export class StarDamageSession {
     if (!o) return false;
     if ('refused' in o) { this.say(o.refused, 'warn'); return false; }
     const whole = o.act === 'dock' ? damageTuning.dock.seconds : damageTuning.patch.seconds;
-    this.work = {part: o.part, left: whole, whole};
+    this.work = {ship:this.ship,part: o.part, left: whole, whole};
     this.cues.push({type: 'mend', done: false});
     return true;
   }
@@ -130,7 +147,7 @@ export class StarDamageSession {
   step(f: StarFlight, dt: number, bag: Bag, pay: Pay) {
     const w = this.work;
     if (!w) return false;
-    if (w.part ? !this.resting(f) : f.mode !== 'docked') { this.work = null; this.say('Réparation interrompue', 'warn'); return false; }
+    if (w.ship!==this.ship||(w.part ? !this.resting(f)||this.parts[w.part]>=damageTuning.patch.to : f.mode !== 'docked'||isWhole(this.parts))) { this.work = null; this.say('Réparation interrompue', 'warn'); return false; }
     if ((w.left -= dt) > 0) return false;
     this.work = null;
     const s = this.parts;
@@ -146,10 +163,11 @@ export class StarDamageSession {
     this.cues.push({type: 'mend', done: true});
     return true;
   }
-  /** The hangar of the clan ship mends everything, for nothing: the shuttle and the great ship alike. */
+  /** Legacy standalone workshop. Bound voyages spend their own supplies
+   * at a service point. Entering a room can never repair another hull. */
   home() {
-    if (!Object.keys(this.register.ships).length) return false;
-    this.register = newDamageRegister(); this.work = null;
+    if(this.fleet||!this.register.ships[this.ship])return false;
+    this.keep(wholeShip());this.work=null;
     return true;
   }
   drain() { return this.cues.splice(0); }
@@ -166,6 +184,7 @@ export class StarDamageSession {
     };
   }
   persist() {
+    if(this.fleet)return true;
     if (this.locked || !this.store) return !this.locked;
     try {
       const current = this.store.getItem(DAMAGE_KEY);

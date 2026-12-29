@@ -65,6 +65,9 @@ const CROWN = `if(exoCrown>0.){float crownGrain=fract(52.98*fract(dot(gl_FragCoo
       if(vViewPosition.z<exoCrown*mix(2.7,4.3,crownGrain)*(1.-smoothstep(.5,1.05,length(vViewPosition.xy)/max(.1,vViewPosition.z))))discard;}`;
 export function livingMaterial(uniforms: FloraUniforms, open = false) {
   const m = new T.MeshLambertMaterial({vertexColors: true, side: open ? T.DoubleSide : T.FrontSide});
+  // Inside the carrier the key is a lamp. There is no atmospheric pass
+  // to insert the cloud visibility function into this program.
+  if(uniforms.indoorLight)m.customProgramCacheKey=()=> 'ward-living-1';
   m.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms, {mMap: {value: matterTexture()}});
     shader.vertexShader = 'varying vec3 hideOut;\n' + LIVE_GLSL + shader.vertexShader.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
@@ -72,7 +75,8 @@ export function livingMaterial(uniforms: FloraUniforms, open = false) {
       vLive=live;vMark=mark;vTone=tone;vWarn=mood.w;vScar=vec3(position.x,position.y,position.z-live.w)/max(.2,joint.w);
       hide=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz))/tone.w;`)
       .replace('#include <begin_vertex>', 'vec3 transformed=liveAt;');
-    shader.fragmentShader = `${MATTER_GLSL}
+    shader.fragmentShader = `${uniforms.indoorLight?'const float exoSunShade=1.;':''}
+      ${MATTER_GLSL}
       varying vec3 hideOut;varying vec4 vLive,vMark,vTone;varying vec3 hide,vScar;varying float vWarn;uniform sampler2D grainMap;uniform float wet,loose;uniform vec3 looseTint;
       float hideHeight,hideGloss,hideThin;
       float hideNoise(vec3 p){

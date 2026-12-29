@@ -88,7 +88,7 @@ export function weigh(whole: Sculpture, skin: T.BufferGeometry) {
   skin.setAttribute('skinIndex', new T.BufferAttribute(index, 4)); skin.setAttribute('skinWeight', new T.BufferAttribute(weight, 4)); return owner;
 }
 const same = new Map<string, Hide>();
-type Hide = {clay: Sculpture; skin: T.BufferGeometry; /** Each limb alone, in its own space: armour is laid on these. */ limb: Record<'trunk' | 'arm-1' | 'arm1' | 'thigh-1' | 'thigh1' | 'shin-1' | 'shin1' | 'foot-1' | 'foot1' | 'fore-1' | 'fore1', Sculpture>; hands: Record<'open-1' | 'open1' | 'grip-1' | 'grip1', T.BufferGeometry>};
+export type Hide = {clay: Sculpture; skin: T.BufferGeometry; /** Each limb alone, in its own space: armour is laid on these. */ limb: Record<'trunk' | 'arm-1' | 'arm1' | 'thigh-1' | 'thigh1' | 'shin-1' | 'shin1' | 'foot-1' | 'foot1' | 'fore-1' | 'fore1', Sculpture>; hands: Record<'open-1' | 'open1' | 'grip-1' | 'grip1', T.BufferGeometry>};
 
 /** `tone`: 0 on the belly, 1 on the back and the outer side. `mesh`: how much of the net covers it. */
 function paint(g: T.BufferGeometry, rule: (p: T.Vector3, n: T.Vector3) => {tone: number; mesh: number; limb: T.Vector3; red?: number}, clay?: Sculpture) {
@@ -102,14 +102,25 @@ function paint(g: T.BufferGeometry, rule: (p: T.Vector3, n: T.Vector3) => {tone:
 export {paint};
 
 /** Everything that depends on the build alone. Kept for the whole session: hunters of one build share it. */
-export function hide(b: Build): Hide {
-  const id = b.bulk + '/' + b.belly, had = same.get(id); if (had) return had;
+function anatomy(b: Build) {
   const frames = restFrames(), whole = new Sculpture().add(trunk(b), undefined, 0), limb = {trunk: new Sculpture().add(trunk(b))} as Hide['limb'];
   for (const s of [-1, 1] as const) {
     const o = s < 0 ? 0 : 4;
     whole.add(upperLeg(b, s), frames[1 + o], 1 + o).add(lowerLeg(b, s), frames[2 + o], 2 + o).add(foot(s), frames[3 + o], 3 + o).add(upperArm(b, s), frames[4 + o], 4 + o);
     limb[`arm${s}`] = new Sculpture().add(upperArm(b, s)); limb[`thigh${s}`] = new Sculpture().add(upperLeg(b, s)); limb[`shin${s}`] = new Sculpture().add(lowerLeg(b, s)); limb[`foot${s}`] = new Sculpture().add(foot(s)); limb[`fore${s}`] = new Sculpture().add(forearm(b, s));
   }
+  return {frames,whole,limb};
+}
+const bodyKey=(b:Build)=>b.bulk+'/'+b.belly;
+export const hasAnatomy=(b:Build)=>same.has(bodyKey(b));
+export function installHide(b:Build,surface:Pick<Hide,'skin'|'hands'>){
+  if(hasAnatomy(b))return;
+  const {whole,limb}=anatomy(b);
+  same.set(bodyKey(b),{clay:whole,limb,...surface});
+}
+export function hide(b: Build): Hide {
+  const id=bodyKey(b),had=same.get(id);if(had)return had;
+  const {frames,whole,limb}=anatomy(b);
   const skin = whole.skin(.0145, new T.Box3(V([-.72, -.99, -.27]), V([.72, .9, .24])));
   const owner = weigh(whole, skin), v = new T.Vector3(), back = frames.map(m => m.clone().invert());
   let i = 0;

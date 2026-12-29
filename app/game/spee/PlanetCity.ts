@@ -375,7 +375,7 @@ export class PlanetCity {
     }
   }
 
-  update(frame:PlanetFrame,visibility?:Visibility) {
+  update(frame:PlanetFrame,visibility?:Visibility,handOver?:(bounds:T.Box3,local:T.Matrix4)=>void) {
     const start=performance.now(),deadline=start+frameBudget;
     this.stats.steps=this.stats.indexing=this.stats.drawn=this.stats.preloaded=0;
     this.stats.painting=false;
@@ -514,6 +514,7 @@ export class PlanetCity {
       if(!resident)continue;
       if(distance>range)this.stats.preloaded++;
       const {group,bounds,world}=resident;
+      if(distance<=range&&resident.buildings&&!bounds.isEmpty())handOver?.(bounds,area.group.matrix);
       group.visible=distance<=range&&!bounds.isEmpty()&&
         (!visibility||visibility.staticBox(resident.probe,world.copy(bounds).applyMatrix4(area.group.matrix)));
       if(group.visible)this.stats.drawn++;

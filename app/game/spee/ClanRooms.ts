@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {Vivarium} from './Vivarium';
+import {inVivarium} from './vivariumPlan';
 import {Panels} from './Panels';
 import {ClanWorkshop} from './ClanWorkshop';
 import type {Watch} from './clanWatch';
@@ -411,6 +413,7 @@ export class ClanRooms {
   private readonly trophies = trophyRoom(this.carved, this.clock);
   private readonly bridge = bridgeRoom(this.clock);
   private readonly workshop = new ClanWorkshop();
+  private wing?:Vivarium;
   private readonly hall = greatHall(this.clock);
   private readonly people = new T.Group();
   private readonly slim = new Slim();
@@ -439,15 +442,21 @@ export class ClanRooms {
     hold(who, 1, true); this.people.add(who);
   }
   update(p: {x: number; z: number}, time: number, camera: T.PerspectiveCamera, tall: number, w?: Watch,
-    life?:import('./shipLife').ShipLife,underway=false,arms?:import('./exoArsenal').Loadout) {
+    life?:import('./shipLife').ShipLife,underway=false,arms?:import('./exoArsenal').Loadout,bay?:import('./wildCargo').Bay,noise?:T.Texture) {
     const inside = p.z > gate.z, open = underway?0:gateOpening(p);
     this.root.visible = inside || open > 0; if (!this.root.visible) return;
     this.clock.value = time % 4096;
     this.bridge.root.visible = p.x < 3 && p.z > 30 && p.z < 56 && inside;
-    const side = Math.abs(p.x)>6 && p.z>56 && p.z<66;
+    const garden=inVivarium(p.x,p.z);
+    const side = garden || Math.abs(p.x)>6 && p.z>56 && p.z<66;
+    if(garden&&!this.wing){this.wing=new Vivarium(noise);this.root.add(this.wing.root);}
+    if(this.wing){
+      this.wing.root.visible=garden||p.x>13&&p.z>=57&&p.z<66;
+      if(this.wing.root.visible)this.wing.update(time,camera,bay);
+    }
     this.hall.visible = !side && (p.x > -15 || p.z > 66);
     this.people.visible = this.hall.visible && p.z>50;
-    this.workshop.root.visible = p.z>34;
+    this.workshop.root.visible = p.z>34&&(!garden||p.x<44||Math.abs(p.z-67.64)<5);
     this.trophies.root.visible = !side && p.x > -36 && p.z < 90;
     this.bridge.temple.rotation.y = time * .12; this.bridge.sign.rotation.y = camera.rotation.y - PI / 2;
     this.bridge.holo.position.y = 1.4 + .02 * sin(time * 1.3);
@@ -456,7 +465,7 @@ export class ClanRooms {
     this.slim.update(camera, tall, [this.people,this.workshop.actors]);
   }
   dispose() {
-    this.root.removeFromParent();
+    this.root.removeFromParent();this.wing?.dispose();
     this.root.traverse(o => { if (o instanceof T.InstancedMesh) o.dispose(); if (o instanceof T.Mesh) { o.geometry.dispose(); for (const m of [o.material].flat()) m.dispose(); } });
     this.carved.map.dispose(); this.carved.normal.dispose(); this.trophies.ember.dispose(); this.root.clear();
   }

@@ -2,6 +2,7 @@ import data from './data/exoArena.json' with {type: 'json'};
 import banned from './data/exoBanned.json' with {type: 'json'};
 import {bannedAim, stepBanned, type BannedCue, type BannedFoe, type BannedInput, type FoeStats} from './exoBanned';
 import {rangeTo, surfaceFrame, wrap, type ExoPoint} from './exoTerrain';
+import {guestOf,guestLessons,guestRival,type GuestId} from './guestPath';
 import type {EntryGesture} from './arenaGestures';
 import type {ReserveCountry} from './exoReserve';
 
@@ -12,7 +13,10 @@ export const arenaTuning = data;
 type Family = keyof typeof data.families;
 export type ArenaRival = {id: string; name: string; tier: number; style: string; family: Family; gesture: EntryGesture; entry: string; wrist: string; pole?: string};
 export const ARENA_RIVALS = data.rivals as readonly ArenaRival[];
-export const arenaRival = (id: string) => ARENA_RIVALS.find(r => r.id === id);
+export const arenaRival = (id: string) => {
+  const guest=guestOf(id);
+  return guest?guestRival(guest):ARENA_RIVALS.find(r=>r.id===id);
+};
 export type EventKind = 'duel' | 'relay' | 'melee' | 'champion';
 export type ArenaEvent = {id: string; tier: number; kind: EventKind; name: string; rivals: readonly string[]};
 const five = (tier: number) => ARENA_RIVALS.slice(tier * 5, tier * 5 + 5).map(r => r.id);
@@ -24,7 +28,7 @@ export const ARENA_EVENTS: readonly ArenaEvent[] = data.titles.flatMap((_, tier)
 export type LessonId = 'parry' | 'dodge' | 'heavy' | 'riposte' | 'aim';
 export const LESSONS = data.lessons as readonly {id: LessonId; name: string; text: string}[];
 /** What the council calls: the next evening of the career or one already won, a beaten rival alone, a whole rank in one breath, a lesson. */
-export type ArenaOrder = {kind: 'event'; id: string} | {kind: 'free'; id: string} | {kind: 'series'; tier: number} | {kind: 'lesson'; id: LessonId};
+export type ArenaOrder = {kind:'guest';id:GuestId} | {kind: 'event'; id: string} | {kind: 'free'; id: string} | {kind: 'series'; tier: number} | {kind: 'lesson'; id: LessonId};
 
 export type ArenaRegister = {version: 1; /** Evenings of the career won, in order. */ won: number; lessons: LessonId[]; /** Ranks held in one breath. */ series: number[]; /** Free duels won. */ free: number};
 export const newArena = (): ArenaRegister => ({version: 1, won: 0, lessons: [], series: [], free: 0});
@@ -43,24 +47,30 @@ export function readArena(raw: string | null): ArenaRegister | null {
   } catch { return null; }
 }
 /** Who waits behind the gate for this order, or null when the council refuses it. */
-export function lineup(r: ArenaRegister, o: ArenaOrder): {tier: number; kind: EventKind | 'free' | 'series' | 'lesson'; name: string; rivals: readonly string[]; first: boolean} | null {
+export function lineup(r: ArenaRegister, o: ArenaOrder): {tier: number; kind: EventKind | 'free' | 'series' | 'lesson' | 'guest'; name: string; rivals: readonly string[]; first: boolean} | null {
+  if(o.kind==='guest'){
+    const id=guestOf(o.id);if(!id)return null;
+    const {tier,style}=guestLessons[id];
+    return {tier,kind:'guest',name:style,rivals:[id],first:false};
+  }
   if (o.kind === 'event') { const i = ARENA_EVENTS.findIndex(e => e.id === o.id), e = ARENA_EVENTS[i]; return !e || i > r.won ? null : {...e, first: i === r.won}; }
-  if (o.kind === 'free') { const v = arenaRival(o.id); return v && beaten(r, v.id) ? {tier: v.tier, kind: 'free', name: 'Duel libre', rivals: [v.id], first: false} : null; }
+  if (o.kind === 'free') { const v = ARENA_RIVALS.find(r=>r.id===o.id); return v && beaten(r, v.id) ? {tier: v.tier, kind: 'free', name: 'Duel libre', rivals: [v.id], first: false} : null; }
   if (o.kind === 'series') return whole(o.tier, 5) && r.won >= (o.tier + 1) * 3 ? {tier: o.tier, kind: 'series', name: 'Série du rang ' + (o.tier + 1), rivals: five(o.tier), first: !r.series.includes(o.tier)} : null;
   const l = LESSONS.find(q => q.id === o.id); return l ? {tier: 0, kind: 'lesson', name: l.name, rivals: o.id === 'aim' ? [] : [data.training.partner], first: !r.lessons.includes(l.id)} : null;
 }
 
 /** The numbers of a fighter: their rank, their school, and the weight of the evening. */
-export function rivalStats(rival: ArenaRival, kind: EventKind | 'free' | 'series' | 'lesson'): FoeStats {
+export function rivalStats(rival: ArenaRival, kind: EventKind | 'free' | 'series' | 'lesson' | 'guest'): FoeStats {
   const b = data.base, f = data.families[rival.family] as Record<string, number> & {circleTicks?: number[]}, t = rival.tier, champion = kind === 'champion';
   const full = champion ? b.championHp + b.championPerTier * t : b.hp * (b.factor + b.factorPerTier * (t + 1)) * (kind === 'melee' ? b.melee / (b.factor + b.factorPerTier * (t + 1)) : 1);
+  const guest=guestOf(rival.id);
   return {hp: Math.round(full), speed: b.speed + b.speedPerTier * t + (f.speed ?? 0), damage: Math.round(b.damage + b.damagePerTier * t + (f.damage ?? 0) + (champion ? b.championDamage : 0)), blows: f.blows,
     tell: Math.round(b.tell - b.tellPerTier * t + (f.tell ?? 0)), gap: b.gap, recover: Math.round(b.recover - b.recoverPerTier * t + (f.recover ?? 0) - (champion ? b.championRecover : 0)), bolt: 0, shots: 0,
-    circleM: f.circleM, circleTicks: f.circleTicks, startM: f.startM, reach: f.reach, lunge: f.lunge, answer: f.answer, breaks: f.breaks};
+    circleM: f.circleM, circleTicks: f.circleTicks, startM: f.startM, reach: f.reach, lunge: f.lunge, answer: f.answer, breaks: f.breaks,...(guest?guestLessons[guest].stats:{})};
 }
 export function rivalFoe(rival: ArenaRival, kind: Parameters<typeof rivalStats>[1], at: ExoPoint, heading: number, side: 1 | -1): BannedFoe {
   const stats = rivalStats(rival, kind);
-  return {who: {system: 'arene', body: rival.id, name: rival.name, rank: 0}, look: rival.id, id: rival.id, stats, masked: true, gesture: rival.gesture, tick: 0, units: 0, at, heading, mode: 'close', since: 0, until: 1e9, hp: stats.hp, full: stats.hp, side, blow: 0, hit: false,
+  return {who: {system: 'arene', body: rival.id, name: rival.name, rank: 0}, look: rival.id, id: rival.id, stats, masked: kind!=='guest', gesture: rival.gesture, tick: 0, units: 0, at, heading, mode: 'close', since: 0, until: 1e9, hp: stats.hp, full: stats.hp, side, blow: 0, hit: false,
     veiled: false, shown: 0, shots: 0, bolts: [], oath: 'sworn', faithless: false, healed: true, wrecked: false, hold: 0, torn: false, pace: 0, blocked: 0};
 }
 
@@ -191,7 +201,7 @@ function apart(k: ReserveCountry, b: ArenaBout, cx: number, cz: number, ring: nu
 }
 /** The grid burns one disc after the other, and spares nobody. */
 function grid(k: ReserveCountry, b: ArenaBout, o: ArenaInput, me: {x: number; z: number}, hurt: (id: string, damage: number) => void, cue: (type: 'warn' | 'flame' | 'beaten', at?: ExoPoint) => void) {
-  if (melee(b)) return;
+  if (melee(b)||b.order.kind==='guest') return;
   const period = trap.periodTicks - trap.periodPerTier * b.line.tier, warn = trap.warnTicks - trap.warnPerTier * b.line.tier;
   if (b.trap && b.tick - b.trap.from >= warn + trap.activeTicks) b.trap = null;
   if (b.clock % period === 0) { b.trap = {spot: b.round++ % trap.spots.length, from: b.tick}; const [x, z] = trap.spots[b.trap.spot]; cue('warn', k.point(x, z)); }
@@ -224,7 +234,7 @@ export function strikeTarget(b: ArenaBout, i: number) { if (i >= 0) { b.struck.p
 
 /** The register after a bout. A first victory brings a dressing and some charge, never honour. */
 export function settle(r: ArenaRegister, b: ArenaBout): {register: ArenaRegister; reward: {kits: number; charge: number} | null; title: string | null} {
-  if (b.phase !== 'won') return {register: r, reward: null, title: null};
+  if (b.phase !== 'won'||b.order.kind==='guest') return {register: r, reward: null, title: null};
   const {order: o, line} = b, reward = line.first ? data.reward : null;
   if (o.kind === 'event') { const next = line.first ? {...r, won: r.won + 1} : r; return {register: next, reward, title: line.first && next.won % 3 === 0 ? arenaTitle(next) : null}; }
   if (o.kind === 'series') return {register: line.first ? {...r, series: [...r.series, o.tier].sort()} : r, reward, title: null};

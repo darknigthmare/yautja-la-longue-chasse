@@ -1,6 +1,6 @@
 import {cross, dot, norm, sub} from './starCatalog';
 import {
-  DUEL_KEY, banishedAt, beaten, canChallenge, duelRank, duelTuning, exposed, foeShip, holds, newDuelRegister, readDuelRegister, startDuel, stepDuel, wonLaunchers,
+  DUEL_KEY, banishedAt, beaten, canChallenge, duelRank, duelTuning, exposed, foeShip, holds, intercept, newDuelRegister, readDuelRegister, startDuel, stepDuel, wonLaunchers,
   type Banished, type DuelCue, type DuelInput, type DuelRegister, type StarDuel,
 } from './starDuel';
 import {WHOLE, type ShipTrim} from './starDamage';
@@ -38,6 +38,11 @@ export class StarDuelSession {
   }
   /** Fallen on the ground: their ship has no one left to fly it. */
   gone: (w: {system: string; body: string}) => boolean = () => false;
+  get optics(){return this.duel&&!this.duel.over?this.duel.zoom:1;}
+  cycleOptics(){
+    if(!this.duel||this.duel.over)return;
+    const d=this.duel;d.zoom=d.zoom===1?3:d.zoom===3?6:1;
+  }
   get active() { return !!this.duel && !this.duel.over; }
   get warning() {
     return this.locked ? 'Registre des duels illisible par cette version. Il est conservé tel quel.' : this.failed ? 'Duel non enregistré.' : '';
@@ -56,8 +61,8 @@ export class StarDuelSession {
   /** The clock between two duels: without it a line of the ship would never leave the instrument. */
   rest(dt: number) { this.time += dt; }
 
-  challenge(f: StarFlight, trim: ShipTrim = WHOLE) {
-    const foe = this.waiting(f), duel = foe && startDuel(f, foe, wonLaunchers(this.register), trim);
+  challenge(f: StarFlight, trim: ShipTrim = WHOLE, hull = '') {
+    const foe = this.waiting(f), duel = foe && startDuel(f, foe, wonLaunchers(this.register), trim, hull);
     if (!duel) return false;
     this.duel = duel; this.flashes = []; this.cues.push({type: 'tell'});
     f.warning = '';
@@ -114,11 +119,12 @@ export class StarDuelSession {
     const wait = this.waiting(f);
     if (!d || d.over) return {foe: wait && {name: wait.name, rank: wait.rank}, fight: null, note, warning: this.warning};
     const delta = sub(d.position, f.position), along = dot(delta, f.forward), across = dot(delta, cross(f.forward, f.up)), over = dot(delta, f.up);
-    const p = d.pilot, seen = exposed(d);
+    const p = d.pilot, seen = exposed(d), sight=seen?intercept(d,f):null;
     return {
       foe: null, note, warning: this.warning,
       fight: {
-        name: d.foe.name, ship: foeShip(d.foe), sends: d.sends, hull: d.hull / duelRank(d.foe).hull, mode: d.mode, seen, range: norm(delta),
+        sight:sight&&{rate:sight.rate,locked:sight.locked,seconds:sight.reachable?sight.seconds:null,assist:d.trim.assist},
+        name: d.foe.name, zoom:d.zoom, ship: foeShip(d.foe), sends: d.sends, hull: d.hull / duelRank(d.foe).hull, mode: d.mode, seen, range: norm(delta),
         // Bearing on the glass: 0 is up. The ring shows where to turn, even behind.
         turn: Math.atan2(across, over), off: Math.acos(Math.max(-1, Math.min(1, along / (norm(delta) || 1)))),
         shield: p.shield / duelTuning.pilot.shield, own: p.hull / duelTuning.pilot.hull, heat: p.heat / 100, jammed: p.jammed,

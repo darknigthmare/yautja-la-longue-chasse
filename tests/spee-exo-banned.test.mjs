@@ -127,3 +127,15 @@ test('the fall of the hunter sends them away for a while', () => {
   assert.match(f.go({events: [{type: 'defeat', tick: 0}]})[0].text, /laisse au sol/); assert.equal(f.s.foe, null);
   f.go({}, 100 * hz); assert.equal(f.s.foe, null);
 });
+
+test('un geste refusé laisse le rival libre, une coque remise pendant le duel brise le serment',()=>{
+  const f=walkOn();f.go({},(t.meet.firstS+1)*hz);
+  const a=f.s.foe,e=f.log.exo;
+  a.at=api.travel(e,e.heading,3,radius(f.w));
+  Object.assign(a,{veiled:false,mode:'circle',faithless:false});
+  assert.equal(f.s.call(f.log,()=>({ok:false,text:'Appui nécessaire'}))?.good,false);
+  assert.equal(a.oath,'none');
+  assert.ok(f.s.call(f.log,()=>({ok:true,text:'Ceinture'}))?.good);
+  f.go({raised:false},5);assert.equal(a.oath,'sworn');
+  f.go({raised:true},3);assert.equal(a.oath,'stained');
+});

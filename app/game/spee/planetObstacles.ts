@@ -3,11 +3,12 @@ import signs from './data/osm-traffic.json' with {type:'json'};
 import { WGS84, MONACO, OSM_SITES, wrapLongitude } from './geo.ts';
 import { localRegions, osmRegion, polygonHit, type City, type GroundPoint } from './osm.ts';
 import {planInterior,roomOf,roomVolumes} from './planetRooms.ts';
+import {roofContact} from './roofServices.ts';
 import {roofSurface} from './planetRoofs.ts';
 import { hasPlanetDEM, planetDemRevision } from './planetDEM.ts';
 import {scansActive,scanTop} from './planetScanContacts.ts';
 import { legacyCoast,surfaceHeight } from './planetSurface.ts';
-import {streamedRegions,waterRevision,type Survey} from './streamedRegions.ts';
+import {estimatedRegions,streamedRegions,waterRevision,type Survey} from './streamedRegions.ts';
 
 export {streamedRegions,type Survey};
 type Outline=Survey['buildings'][number];
@@ -39,6 +40,10 @@ export function deckHeight(deck:BridgeDeck,distance:number){
 export type Volume={kind:'bridge'|'roof'|'inside'|'steps'|'quay';base:number;top:number;inside:boolean;grade:number;peak?:number};
 /** Kinds of way that carry rails: no wheel, no walker, no lamp. */
 export const tracks=new Set(['rail','siding','metro','tram']);
+/** Metres above terrain or deck. Tram rail heads lie flush in the paved groove. */
+export function trackLevel(piece:RoadPiece){
+  return piece.kind==='tram'?(piece.deck?0:.055+.024):(piece.deck?0:.055)+.15;
+}
 const paths=new Set([...tracks,'footway','pedestrian','steps','path','track','cycleway']);
 /** A surveyed square or platform, in the plane of its survey. */
 export type PavedArea=Bounds & {kind:'square'|'platform';ring:GroundPoint[];holes:GroundPoint[][]};
@@ -67,6 +72,10 @@ function near(data:Survey,lat:number,lon:number,margin:number) {
   return Math.abs(wrapLongitude(lon-(w+e)/2))<=(e-w)/2+dx;
 }
 
+export function mappedDistrict(lat:number,lon:number,margin:number){
+  for(const d of localRegions.values())if(near(d,lat,lon,margin))return true;
+  return surveys.some(d=>near(d,lat,lon,margin));
+}
 function permanentDistrict(lat:number,lon:number) {
   for(const d of localRegions.values())if(near(d,lat,lon,0))return d.name;
   return osmRegion({lat,lon})?.name??(near(riviera,lat,lon,0)?riviera.name:null);
@@ -95,6 +104,7 @@ export function cityIndexes(lat:number,lon:number,margin:number) {
   for(const d of localRegions.values())if(near(d,lat,lon,margin))hits.push(at(d));
   for(const d of surveys)if(near(d,lat,lon,margin))hits.push(at(d));
   for(const d of streamedRegions.values())if(near(d,lat,lon,margin))hits.push(at(d,true));
+  for(const d of estimatedRegions.values())if(near(d,lat,lon,margin))hits.push(at(d,true));
   return hits;
 }
 
@@ -124,6 +134,7 @@ function prepare(data:Survey,streamed:boolean) {
     return points;
   }
   const cells=new Map<number,CityCell>();
+  const rails:RoadPiece[]=[],platforms:PavedArea[]=[];
   // Render each outline or road segment exactly once. Neighbouring cells
   // also reference the same feature for the CPU collision broad phase.
   const bins=new Map<number,{walls:Feature[];roads:RoadPiece[];squares:PavedArea[]}>();
@@ -279,7 +290,7 @@ function prepare(data:Survey,streamed:boolean) {
       if(streamed&&permanentDistrict(ring[0][1],ring[0][0]))continue;
       const area:PavedArea={kind,ring:polygon(ring),holes:(holes??[]).map(polygon),x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity};
       for(const {x,z} of area.ring){area.x0=Math.min(area.x0,x);area.x1=Math.max(area.x1,x);area.z0=Math.min(area.z0,z);area.z1=Math.max(area.z1,z);}
-      if(kind==='platform')hasPlatforms=true;
+      if(kind==='platform'){hasPlatforms=true;platforms.push(area);}
       assign(area,undefined,undefined,area);
       if(++count>=32){yield;count=0;}
     }
@@ -365,6 +376,7 @@ function prepare(data:Survey,streamed:boolean) {
       const r=radius+.7;
       const normal={x:(a.z-b.z)/length,z:(b.x-a.x)/length};
       const piece:RoadPiece={a,b,width,kind,length,offset,radius,left:normal,right:normal,deck,oneway,speedKmh,startMark:marks?.get(i-1),endMark:marks?.get(i)};
+      if(tracks.has(kind))rails.push(piece);
       if(previous){
         // Share the miter at a bend. A bounded join keeps hairpins from
         // producing long triangular spikes outside the mapped street.
@@ -404,7 +416,10 @@ function prepare(data:Survey,streamed:boolean) {
         const b=building(f);
         if(b.flat)continue;
         if(b.minHeight&&b.roof-b.height+b.minHeight>ceiling)continue;
-        if((high===null||b.roof>high)&&polygonHit(b,x,z,radius))high=b.roof;
+        if((high===null||b.roof+2.32>high)&&polygonHit(b,x,z,radius)){
+          const roof=b.roof+roofContact(b,x,z,radius);
+          if(high===null||roof>high)high=roof;
+        }
       }
     }
     if(!wallsReady&&radius<=32&&e-w<.25&&n-s<.25&&latitude!==undefined&&longitude!==undefined&&Math.abs(latitude)<84){
@@ -436,6 +451,8 @@ function prepare(data:Survey,streamed:boolean) {
         if(!inside&&!polygonHit(b,x,z,radius))continue;
         const surface=roofSurface(b,x,z);
         const room=roomOf(b);
+        const rise=roofContact(b,x,z,radius,false);
+        if(rise)visit({kind:'roof',base:b.roof,top:b.roof+rise,inside:false,grade:Infinity});
         if(room){
           roomVolumes(room,x,z,radius,inside,surface.height,surface.grade,visit);
           continue;
@@ -528,7 +545,7 @@ function prepare(data:Survey,streamed:boolean) {
           if(onLevel){
             if(!polygonHit(house,x,z))continue;
             const floor=1+Math.floor((altitude-room.base+.02)/room.floor);
-            return {distance:0,text:'Intérieur simulé · niveau '+Math.min(room.levels,Math.max(1,floor))+'/'+room.levels};
+            return {distance:0,text:'Intérieur simulé · niveau '+Math.min(room.levels,Math.max(1,floor))+'/'+room.levels+(room.terrace===undefined?'':' · escalier vers le toit')};
           }
           const dx=room.front.x-x,dz=room.front.z-z,distance=Math.hypot(dx,dz);
           if(distance>(found?.distance??radius))continue;
@@ -539,7 +556,7 @@ function prepare(data:Survey,streamed:boolean) {
     }
     return found;
   }
-  const result={id:data.id,lat,lon,locate,building,entrance,cells,roof,paved,volumes,hasBridges,refreshDeck:(deck:BridgeDeck)=>updates.get(deck)!(),installed:localRegions.size,
+  const result={id:data.id,lat,lon,locate,building,entrance,cells,rails,platforms,roof,paved,volumes,hasBridges,refreshDeck:(deck:BridgeDeck)=>updates.get(deck)!(),installed:localRegions.size,
     trees:data.trees,/** Square of 224 m of the survey: what stands in the streets is laid from it. */ square:(i:number,j:number)=>bins.get(i+j*65536),fittings:data.fittings??[],treesAt,rowsAt,hasParks:data.parks.length>0,hasOrchards:data.parks.some(p=>p.cover==='orchard'),
     park,greenAt,streamed,contains:(y:number,x:number,margin=0)=>near(data,y,x,margin),
     advance,get ready(){return ready;},

@@ -1,3 +1,4 @@
+import {digsOn} from './digSites';
 import {
   CAMP_KEY, answerFire, barter, campBlocks, campOn, campPoint, campSite, campTuning, campLayout, fireSpan, fireTuning, firesNear, greet, mayAnswer, meeting,
   newCampRegister, raiseCamp, readCampRegister, someone, strikeCamp, type Camp, type CampRegister, type Cost, type Fire, type Person,
@@ -72,7 +73,7 @@ export class ExoCampSession {
     }
     if (hunted) return {text: 'Une bête vous suit · Pas de camp', done: false};
     if (typeof barter({...this.gear.register, bag}, campTuning.cost) === 'string') return {text: 'Il faut ' + costText(campTuning.cost), done: false};
-    const terrain = this.ground(log, p.world), here = log.exoDigs?.filter(d => d.system === p.world.system && d.body === p.world.body) ?? [];
+    const terrain = this.ground(log, p.world), here = digsOn(log.exoDigs,p.world.system,p.world.body);
     const site = campSite({world: p.world, terrain, at: p.e, ship: p.e.ship, digs: here});
     if (typeof site === 'string') return {text: site, done: false};
     if (this.around(log, jd)[0]?.distance < 14) return {text: 'Quelqu’un tient déjà cette halte', done: false};

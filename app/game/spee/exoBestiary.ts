@@ -1,5 +1,6 @@
 import tuning from './data/exoHuntTuning.json';
 import {MATURITY, type Resident} from './biosphere';
+import {beastMetres} from './beastMetres';
 import {ecologyOf} from './exoLineages';
 import {campaignCard} from './exoGifts';
 import {spatialHash} from './exoTerrain';
@@ -89,13 +90,13 @@ export function exoSpecies(w: ExoWorld, niche: Niche): ExoSpecies | undefined {
   const profile = data.species[niche];
   const roll = (tag: string) => sample(w, niche + '/' + tag);
   const vary = (base: number, spread: number, key: string) => Math.round(base * (1 + (2 * roll(key) - 1) * spread));
-  const [min, max] = profile.lengthCm;
+  const adult=beastMetres(ecologyOf(w,body.biome).beasts[niche],niche);
   const weakSide = pick(sides, roll('weak')), own = campaignCard(w, body.biome, niche), vigor = own.vigor ?? 1;
   const food = niche === 'alpha' ? 'stalker' : 'grazer';
   return {
     system: w.system, body: w.body, niche, biome: body.biome, name: speciesName(w, niche, body.biome),
     diet: 'flightMps' in profile ? 'Herbivore · ' + biome.food : 'Carnivore · ' + speciesName(w, food, body.biome),
-    lengthCm: Math.round(min + (max - min) * roll('length')),
+    lengthCm: Math.round(adult.length*100),
     temperament: own.temper ?? profile.temper, attack: own.says ?? profile.attack, weakSide, weakSpot: data.weakSpots[weakSide],
     thermalDeltaK: biome.contrastK + profile.heatK + Math.round((2 * roll('heat') - 1) * data.thermalSpreadK),
     huntValue: vary(profile.value * vigor, data.valueSpread, 'value'), hp: vary(profile.hp * vigor, data.healthSpread, 'hp'),

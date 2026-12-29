@@ -20,7 +20,7 @@ export type MountCue = {type: 'hoof' | 'neigh' | 'snort' | 'whistle' | 'up' | 'o
 /** One mount to draw, whoever it belongs to. */
 export type MountPose = {id: string; kind: string; from: ExoWorld; seed: number; at: ExoPoint; heading: number; stride: number; pace: number; gait: Gait; ridden: boolean; tack: boolean; down: boolean; wild: boolean;
   /** It throws its rider: which way, and how far into the gesture, from 0 to 1. */ kick: Buck['kick'] | null; heave: number; /** Head turned towards the hunter, in radians. */ look: number; trust: number};
-export type MountScene = {/** The open hand held out to a wild horse. */ offering?: boolean; beasts: MountPose[]; rider: {id: string; kind: string; saddle: number; seatZ: number; heading: number; pace: number; gait: Gait; buck: boolean} | null};
+export type MountScene = {winners?:string[];/** The open hand held out to a wild horse. */ offering?: boolean; beasts: MountPose[]; rider: {id: string; kind: string; saddle: number; seatZ: number; heading: number; pace: number; gait: Gait; buck: boolean} | null};
 
 type Origin = {type: 'steed'; site: SteedSite; trust: number} | {type: 'beast'; id: string; region: string; animal: Resident; kind: string; held: boolean};
 type Rodeo = {buck: Buck; from: Origin; world: ExoWorld};
@@ -29,8 +29,27 @@ const regionId = (h: ExoWorld & {x: number; y: number; z: number}) => [h.system,
 
 /** The stable of the hunter, wild horses around, and whoever carries the hunter now. */
 export class ExoMountSession {
-  register: MountRegister;
-  readonly locked: boolean;
+  private readonly legacy:MountRegister|null;
+  private standalone:MountRegister;
+  private host?:{stable?:MountRegister;racing?:import('./mountedRace').Racing};
+  get locked(){return !this.host&&!this.legacy;}
+  get register(){return this.host?.stable??this.standalone;}
+  set register(next:MountRegister){
+    if(this.host)this.host.stable=next;
+    else this.standalone=next;
+  }
+  /** Only a pre-slot game resumed locally can inherit the old profile.
+   * Neither an imported voyage nor a fresh one writes over those bytes. */
+  bind(state:{stable?:MountRegister;racing?:import('./mountedRace').Racing},local=false){
+    this.reset();this.time=0;this.failed=false;
+    this.host=state;
+    state.stable??=local&&this.legacy?structuredClone(this.legacy):newMountRegister();
+    this.swept=undefined;this.ramAt=0;this.hurtAt=-1e6;
+    const run=state.racing?.run;
+    if(run&&run.id===state.stable.active){
+      this.carry=structuredClone(run.seat);this.carried=run.id;this.up=true;
+    }
+  }
   private failed = false;
   private time = 0;
   private wilds: Record<string, WildSteed> = {};
@@ -53,7 +72,7 @@ export class ExoMountSession {
     let raw: string | null = null;
     try { raw = store?.getItem(MOUNT_KEY) ?? null; } catch { this.failed = true; }
     const known = readMounts(raw);
-    this.locked = !known; this.register = known ?? newMountRegister();
+    this.legacy=known;this.standalone=known?structuredClone(known):newMountRegister();
   }
   get warning() { return this.locked ? 'Registre des montures illisible par cette version. Il est conservé ; ces montures ne seront pas enregistrées.' : this.failed ? 'Registre des montures non enregistré.' : ''; }
 
@@ -68,6 +87,7 @@ export class ExoMountSession {
   private get stats() { const m = this.own; return m && mountStats(m.kind); }
   /** In the saddle of one's own mount. */
   get riding() { return this.up; }
+  get racingSeat(){return this.up&&this.carry?this.carry:undefined;}
   /** Holding on to a beast that wants none of it. */
   get breaking() { return !!this.rodeo; }
   /** Off the ground: neither drill, nor camp, nor harvest from here. */
@@ -197,6 +217,10 @@ export class ExoMountSession {
     const {carry} = this, e = log.exo;
     this.lean = {forward: raw.forward, right: raw.right};
     if (!this.aloft || !carry || !e?.onFoot) return c;
+    if(this.host?.racing?.run?.countdown){
+      carry.pace=0;
+      return {...c,forward:0,right:0,sprint:false,ride:{pace:0,heading:carry.heading,slope:this.stats!.slope}};
+    }
     if (this.rodeo) {
       const {buck} = this.rodeo, s = mountStats(this.kind)!, pull = buck.phase === 'rest' ? .35 : 1, side = buck.kick === 'left' ? -1 : buck.kick === 'right' ? 1 : 0;
       carry.heading = turnTo(carry.heading, carry.heading + side * 2, 1.9 * pull * dt);
@@ -312,8 +336,14 @@ export class ExoMountSession {
   /** Wounds of the hunter that come from a fall. Read once. */
   takeHarm() { const n = this.fallen; this.fallen = 0; return n ? [{id: 'monture', damage: n}] : []; }
 
-  private carryOn({e}: NonNullable<ReturnType<ExoMountSession['place']>>, dt: number, hunt: {events: readonly ExoHuntEvent[]; airborne: boolean}): MountWord | null {
-    const c = this.carry!, m = this.own!, far = c.pace * dt;
+  private carryOn({e, radius}: NonNullable<ReturnType<ExoMountSession['place']>>, dt: number, hunt: {events: readonly ExoHuntEvent[]; airborne: boolean}): MountWord | null {
+    const c = this.carry!, m = this.own!, move=rangeTo(c.at,e,radius+e.floor);
+    // Bond follows actual movement at the surface. Blocked feet, water
+    // and steep slopes must not accrue the requested flat-ground pace.
+    const far=Math.min(move.distance,ride.topMps*dt);
+    if(far>1e-6&&move.distance<=ride.topMps*dt+.01){
+      c.heading=wrap(c.heading+travel(c.at,move.bearing,move.distance,radius+e.floor).turn);
+    }
     c.at = {lat: e.lat, lon: e.lon};
     if (!hunt.airborne) {
       if (c.pace > .3 && !e.motion) c.pace = 0;
@@ -322,6 +352,8 @@ export class ExoMountSession {
     const {word, mount} = this.wounds(m, hunt.events, dt);
     this.register = amend(this.register, m.id, {...mount, ridden: m.ridden + far, bond: Math.min(100, mount.bond + far / ride.bondM)});
     if (hunt.events.some(v => v.type === 'wound' && v.by === 'monture')) { this.ramAt = this.time + ram.everyS; c.pace *= .62; this.cue('ram', e); }
+    const run=this.host?.racing?.run;
+    if(run&&run.id===m.id)run.seat={...c,stride:c.stride%(2*PI)};
     if (!mount.down) return word;
     this.up = false; this.fallen = rodeo.harm; c.pace = 0; this.cue('down', e);
     return word;
@@ -412,7 +444,7 @@ export class ExoMountSession {
       beasts.push({...none, id: m.id, kind: m.kind, from: m.from, seed: m.seed, at: {lat: at.lat, lon: at.lon}, heading, stride: live?.stride ?? 0, pace: live?.pace ?? 0, gait: gaitOf(live?.pace ?? 0, s), ridden: this.up && !!live, down: m.down, look: this.up ? 0 : look(at, heading, 16), trust: 1});
     }
     const s = this.aloft ? mountStats(this.kind) : null, c = this.carry;
-    return {offering: this.offering, beasts, rider: s && c ? {id: beasts.find(b => b.ridden)!.id, kind: this.kind, saddle: s.saddle, seatZ: s.seatZ, heading: c.heading, pace: c.pace, gait: gaitOf(c.pace, s), buck: !!this.rodeo} : null};
+    return {winners:this.host?.racing?.winners.map(t=>t.id),offering: this.offering, beasts, rider: s && c ? {id: beasts.find(b => b.ridden)!.id, kind: this.kind, saddle: s.saddle, seatZ: s.seatZ, heading: c.heading, pace: c.pace, gait: gaitOf(c.pace, s), buck: !!this.rodeo} : null};
   }
   readout(log: SpaceLog, hunt: ExoHunt) {
     const p = this.place(log);
@@ -442,6 +474,7 @@ export class ExoMountSession {
   reset() { this.bench(); this.seen = undefined; this.cues = []; this.fallen = 0; this.ashore = 0; this.ground = undefined; }
   persist() {
     this.sync();
+    if (this.host) return true;
     if (this.locked || !this.store) return !this.locked;
     try {
       const current = this.store.getItem(MOUNT_KEY);

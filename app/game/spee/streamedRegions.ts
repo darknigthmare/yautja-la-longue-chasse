@@ -1,8 +1,27 @@
 import type {osmRegion} from './osm.ts';
 
+import {coverGround} from './worldCover.ts';
+
 export type Survey=NonNullable<ReturnType<typeof osmRegion>>;
 /** Vector tiles in service around the eye, by address. Relief, walls and roads all read this one register. */
 export const streamedRegions=new Map<string,Survey>();
+// Reconstructions never claim water, names, surveyed roads or addresses.
+// Keep this registry distinct so a real MVT remains eligible for streaming.
+export const estimatedRegions=new Map<string,Survey>();
+let estimates=0;
+export const estimateRevision=()=>estimates;
+export function publishEstimate(key:string,data?:Survey){
+  const before=estimatedRegions.get(key);
+  if(before===data)return false;
+  if(data)estimatedRegions.set(key,data);
+  else estimatedRegions.delete(key);
+  estimates++;
+  return true;
+}
+export function estimateAt(lat:number,lon:number){
+  if(!estimatedRegions.size||Math.abs(lat)>85.05113)return;
+  return estimatedRegions.get('14/'+Math.floor(column(lon)/32)+'/'+Math.floor(row(lat)/32));
+}
 let waters=0;
 /** Moves each time a tile comes in or leaves: whatever stands on the relief is laid again. */
 export const waterRevision=()=>waters;
@@ -41,13 +60,13 @@ export function townAt(lat:number,lon:number){
 }
 
 const side=128,kinds=['','field','vineyard','wetland','sand','rock','ice','grass','park','scrub','orchard','forest'] as const;
-export type Ground=typeof kinds[number];
+export type Ground=typeof kinds[number]|'built'|'water';
 type Land={cells:Uint8Array;woods:boolean};
 const lands=new WeakMap<Survey,Land>();
 function paint(data:Survey):Land{
   const [w,s,e,n]=data.bounds,cells=new Uint8Array(side*side);
   // A wood within a park, a lawn within a field: the more precise survey covers the wider one.
-  const areas=[...(data.lands??[]).map(a=>({...a,code:kinds.indexOf(a.kind)})),...data.parks.map(a=>({...a,code:kinds.indexOf(a.cover??'grass')}))].sort((a,b)=>a.code-b.code);
+  const areas=[...(data.lands??[]).map(a=>({...a,code:kinds.indexOf(a.kind)})),...(data.parks??[]).map(a=>({...a,code:kinds.indexOf(a.cover??'grass')}))].sort((a,b)=>a.code-b.code);
   for(const {ring,holes=[],code} of areas)for(let j=0;j<side;j++){
     const y=s+(j+.5)/side*(n-s),cuts:number[]=[];
     for(const loop of [ring,...holes])for(let i=0;i<loop.length;i++){
@@ -66,8 +85,10 @@ export function groundAt(lat:number,lon:number):{kind:Ground;woods:boolean}|unde
     if(lon<w||lon>=e||lat<s||lat>=n)continue;
     let land=lands.get(data);
     if(!land)lands.set(data,land=paint(data));
-    return {kind:kinds[land.cells[Math.min(side-1,Math.floor((lat-s)/(n-s)*side))*side+Math.min(side-1,Math.floor((lon-w)/(e-w)*side))]],woods:land.woods};
+    const kind=kinds[land.cells[Math.min(side-1,Math.floor((lat-s)/(n-s)*side))*side+Math.min(side-1,Math.floor((lon-w)/(e-w)*side))]];
+    return kind?{kind,woods:land.woods}:coverGround(lat,lon)??{kind,woods:land.woods};
   }
+  return coverGround(lat,lon);
 }
 type Area=NonNullable<Survey['lands']>[number];
 type Farms={side:number;cells:Map<number,number[]>};

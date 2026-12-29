@@ -198,3 +198,42 @@ test('on a narrow screen the high camera never puts a capsule out of reach', () 
   f.position = add(s.find.at, V(0, -1), 400); assert.ok(!s.reach(f)); s.eye = V(0, 400, 1780); assert.ok(s.reach(f));
   f.position = add(s.find.at, V(0, -1), 1500); assert.ok(!s.reach(f), 'still a real approach');
 });
+
+test('Le rayon minier naît au tube et la ressource ne quitte sa roche qu’à l’impact',()=>{
+  const f=beside('asteroid-belt'),s=new SpaceFindSession(memory());
+  const r=swarm(f).find(o=>o.radius>=findTuning.rocks.materialM);
+  f.position=add(r.at,unit(sub(f.position,r.at)),r.radius+300);face(f,r.at);
+  let payouts=0;
+  const stow=()=>++payouts;
+  for(let i=0;i<r.hull;i++){
+    s.step(f,true,dt,stow);
+    const bolt=s.scene(f).bolts[0];
+    assert.equal(bolt.target,r.id);assert.ok(bolt.hit);
+    const socket=norm(sub(bolt.from,f.position));
+    assert.ok(socket>4&&socket<6);
+    assert.ok(Math.abs(norm(sub(bolt.to,r.at))-r.radius)<.00001);
+    const anchor=structuredClone(bolt.from);
+    f.position=add(f.position,f.forward,2);
+    s.step(f,false,bolt.left*.9,stow);
+    assert.equal(payouts,0);
+    assert.deepEqual(s.scene(f).bolts[0].from,anchor);
+    s.step(f,false,findTuning.gun.everyS+.001,stow);
+  }
+  assert.equal(payouts,1);
+  assert.ok(!s.scene(f).rocks.some(o=>o.id===r.id));
+});
+
+test('Une petite roche traverse le trajet en une seule image, la coque intercepte le contact',()=>{
+  const f=beside('asteroid-belt'),s=new SpaceFindSession(memory());
+  const rock=swarm(f).find(o=>o.radius<31);
+  assert.ok(rock);
+  const approach=unit(sub(f.position,rock.at));
+  f.position=add(rock.at,approach,63);face(f,rock.at);f.velocity=mul(approach,-8100);
+  s.step(f,false,dt,all);
+  assert.ok(!s.takeKnocks().length);
+  f.position=add(f.position,f.velocity,dt);
+  s.step(f,false,dt,all);
+  assert.ok(dot(sub(f.position,rock.at),approach)>0);
+  assert.ok(dot(f.velocity,approach)>0);
+  assert.equal(s.takeKnocks().length,1);assert.ok(validStarFlight(structuredClone(f)));
+});

@@ -1,0 +1,5 @@
+.signal{font:600 12px/1.26 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:#e3f7f6;background:linear-gradient(90deg,rgba(4,18,22,.86),rgba(4,18,22,.52));padding:5px 8px;display:grid;gap:2px;max-width:225px;border-inline-start:2px solid currentColor;pointer-events:none;text-align:left}
+.signal span+span,.signal[data-ready]{color:#a7f9dc}
+.signal[data-broken]{color:#ffc494}
+.signal b{display:inline-block;margin-inline-start:7px;font:700 16px/1 system-ui}
+@media(max-height:460px),(max-width:620px){.signal{font-size:11px;padding:4px 5px}}

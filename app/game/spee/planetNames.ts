@@ -1,3 +1,4 @@
+import {localities} from './earthPlaces.ts';
 import {cityDistrict,streamedRegions} from './planetObstacles.ts';
 
 export const placeKinds=['city','town','village','quarter','landmark','peak'] as const;
@@ -34,6 +35,13 @@ export function namesAt(lat:number,lon:number,low:boolean){
       if(d<score.street){score.street=d;best.street=name;}
     }
   }
+  if(!best.town||!best.quarter){
+    for(const p of localities.nearby(lat,lon)){
+      if(p.distance>p.reach)continue;
+      if(p.district){if(low)best.quarter??=p.name;}
+      else best.town??=p.name;
+    }
+  }
   return best;
 }
 /** Name of the district for the readings and the notebook; nothing where the tiles have none. */
@@ -56,6 +64,14 @@ export function marksAhead(lat:number,lon:number,heading:number,agl:number,most=
     if(Math.abs(offset)>1)continue;
     const weight=1-distance/far+p.fame/60,old=found.get(p.name);
     if(!old||old.weight<weight)found.set(p.name,{name:p.name,distance,offset,weight});
+  }
+  for(const p of localities.nearby(lat,lon)){
+    if(p.district||p.name===home||found.has(p.name)||p.distance<Math.max(800,p.reach*.5))continue;
+    const turn=Math.atan2(across(p.lon-lon)*sx,(p.lat-lat)*DEGREE)-heading;
+    const offset=Math.atan2(Math.sin(turn),Math.cos(turn))/bandAngle;
+    if(Math.abs(offset)>1||p.population<8000&&!p.capital)continue;
+    const weight=Math.log10(1+p.population)/12-p.distance/55000;
+    found.set(p.name,{name:p.name,distance:p.distance,offset,weight});
   }
   const shown:Mark[]=[],width=(m:Mark)=>Math.min(26,m.name.length)*.012+.06;
   for(const {name,distance,offset} of [...found.values()].sort((a,b)=>b.weight-a.weight)){

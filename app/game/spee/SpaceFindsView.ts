@@ -1,11 +1,10 @@
 import * as T from 'three';
 import {fleetShip, type FleetId} from './yautjaFleet';
-import {pilotMouth} from './StarDuelView';
 import {StarSparks} from './StarSparks';
 import {ROCK_SHAPES as SHAPES, boulder, paintRock, rockSkin} from './StarRocks';
 import {spatialHash} from './exoTerrain';
 import {findTuning, type Find} from './spaceFinds';
-import type {FindBolt, FindScene} from './spaceFindsSession';
+import type {FindScene} from './spaceFindsSession';
 import type {StarFlight} from './starflight';
 import {Slim} from './Slim';
 
@@ -62,7 +61,6 @@ export class SpaceFindsView {
   private readonly flash: T.Points<T.BufferGeometry, T.ShaderMaterial>;
   private model?: {key: string; root: T.Group; parts: T.Object3D[]; left?: number; ship: string};
   private readonly shown = new WeakSet<object>();
-  private readonly mouths = new WeakMap<FindBolt, T.Vector3>();
   private origin?: T.Vector3;
   private anchor = '';
   private readonly o = new T.Object3D();
@@ -116,13 +114,11 @@ export class SpaceFindsView {
       if (find.kind === 'kin') for (const m of skins(hull)) m.transparent = true;
       parts.push(hull); root.add(hull);
     }
-    // Drawn larger than life, as in a duel: at its true size a scout is a speck beside the mother ship.
-    if (find.kind !== 'lode') root.scale.setScalar(findTuning.kinds[find.kind].scale);
     this.scene.add(root);
     return this.model = {key: find.key, root, parts, ship};
   }
 
-  render(renderer: T.WebGLRenderer, cam: T.PerspectiveCamera, eye: T.Vector3, f: StarFlight, scene: FindScene, sun: T.Vector3, hull: string) {
+  render(renderer: T.WebGLRenderer, cam: T.PerspectiveCamera, eye: T.Vector3, f: StarFlight, scene: FindScene, sun: T.Vector3) {
     const {time, rocks, find} = scene, local = (p: {x: number; y: number; z: number}) => this.v.set(p.x - eye.x, p.y - eye.y, p.z - eye.z), o = this.o;
     this.key.position.copy(sun);
     for (const r of this.rocks) r.mesh.count = 0;
@@ -183,13 +179,11 @@ export class SpaceFindsView {
     this.bolts.count = 0;
     for (const b of scene.bolts.slice(-BOLTS)) {
       const to = local(b.to).clone();
-      let gap = this.mouths.get(b);
-      // The mouth moves with the ship: only its place on the hull is kept.
-      if (!gap) this.mouths.set(b, gap = pilotMouth(f, eye, b.side, hull));
-      const t = T.MathUtils.clamp((time - b.born) / b.left, 0, 1);
-      o.position.lerpVectors(gap, to, t);
-      const size = Math.min(1, Math.max(.06, o.position.length() / 160));
-      o.lookAt(to); o.scale.set(1.5 * size, 1.5 * size, 2.4 * size); o.updateMatrix();
+      const from=local(b.from);
+      const age=Math.max(0,time-b.born),t=T.MathUtils.clamp(age/b.left,0,1);
+      o.position.lerpVectors(from,to,t);
+      const trail=Math.min(.004,age)*findTuning.gun.speed;
+      o.lookAt(to);o.scale.set(.42,.42,Math.max(.025,trail/16));o.translateZ(-trail*.5);o.updateMatrix();
       this.bolts.setMatrixAt(this.bolts.count++, o.matrix);
     }
     this.bolts.instanceMatrix.needsUpdate = true;

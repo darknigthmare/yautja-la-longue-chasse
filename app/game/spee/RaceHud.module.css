@@ -1,0 +1,85 @@
+.book{
+  display:grid;gap:12px;padding:17px;margin:0 0 20px;
+  border:1px solid #456563;border-top:2px solid #7edfc8;
+  background:linear-gradient(125deg,#183133,#071b22 74%);font-size:14px;line-height:1.55
+}
+.book .intro,.book .winners>div,.book .receipt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
+.book .intro strong{font:650 22px/1.4 system-ui;color:#e0fff8}
+.book .stamp,.book .intro small{color:#92dbc9;font-size:12px;letter-spacing:.07em}
+.book .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:12px}
+.book .choices button{width:100%;margin-bottom:6px;min-height:42px}
+.book .choices button:enabled{color:#abffe7;border-color:#65cdb0;background:#153e37}
+.book .choices small,.book .receipt small{letter-spacing:.015em;text-transform:none;font-size:12px}
+.book .receipt small{width:100%;color:#e0c7a6}
+.book .receipt,.book .winners>div{border-top:1px solid #4f6966;padding:8px 0}
+.book .winners b,.book summary{color:#fff3c8}
+.book summary{cursor:pointer;padding:7px 0}
+.book .intro+p,.book .choices+p{font:14px/1.6 system-ui;color:#d9eae9}
+.book p[role=alert]{color:#ffcca5}
+.hud{
+  position:absolute;inset:max(79px,env(safe-area-inset-top)) 3vw 25px;z-index:3;pointer-events:none;
+  font-variant-numeric:tabular-nums;--edge:1px solid #88c7bc5e
+}
+.course,.bearing,.pace,.hint{position:absolute;background:linear-gradient(115deg,#051819ee,#07161fdb);border:var(--edge);border-radius:5px}
+.course{top:0;left:0;padding:11px;width:210px}
+.diagram{width:100%;display:block}
+.clock{padding:9px 3px 0}
+.clock>div,.pace>div,.reins,.reins>div{display:flex;justify-content:space-between;gap:5px}
+.clock>div{color:#a7e8d7;font:11px/1.75 ui-monospace,monospace}
+.clock>strong,.pace>strong{font-size:26px;font-weight:600;letter-spacing:.025em}
+.hud small{letter-spacing:.035em;text-transform:none;font-size:13px;color:#c1dad8}
+.hud [data-alert],.hud [data-alert] small{color:#ffb28e}
+.bearing,.hint{left:50%;transform:translateX(-50%);white-space:nowrap}
+.bearing{display:flex;gap:12px;align-items:center;min-width:236px;padding:9px 14px;top:0;color:#9cf4df}
+.bearing[data-charge]{color:#ffc579}
+.bearing>svg{width:44px}
+.bearing strong{font-size:17px;font-weight:650}
+.pace{right:0;bottom:0;padding:11px 15px;min-width:179px}
+.pace meter{width:100%;height:13px;accent-color:#69d6af}
+.pace>div{margin-top:5px}
+.hud button{pointer-events:auto;min-height:37px;flex:auto;padding:6px 9px;font-size:13px}
+.hint{bottom:0;padding:8px 15px;color:#d1eded;font:13px/1.5 system-ui}
+.count{position:absolute;top:32%;left:50%;transform:translateX(-50%);font:500 clamp(54px,8vw,130px)/1 system-ui;text-shadow:0 0 22px #001c16,0 1px 5px #00342c}
+.reins{display:none;position:absolute;inset:auto 0 0}
+.reins button{min-width:55px;min-height:50px;background:#011913db;border-color:#89d1c5;touch-action:none;font-size:15px}
+.reins button:last-child{color:#9ffbdd}
+.reins button:active{background:#185961}
+@media (max-width:980px),(max-height:590px){
+  .course{width:147px;padding:6px}
+  .clock>div,.hint{display:none}
+  .clock{padding:3px}
+  .clock>strong,.pace>strong{font-size:19px}
+  .hud small{font-size:11.5px}
+}
+@media (pointer:coarse),(max-width:900px){
+  .hud{inset:70px 14px 14px}
+  .reins{display:flex}
+  .hint{display:none}
+  .pace{bottom:70px;padding:6px 9px;min-width:145px}
+  .pace meter{display:block}
+  .pace>div{margin-top:3px}
+}
+@media (max-width:600px){
+  .course{width:112px}
+  .bearing{right:0;left:auto;min-width:0;transform:none;padding:6px 9px;gap:5px}
+  .bearing strong{font-size:13px}
+  .bearing svg{width:31px}
+  .hud small{font-size:11px}
+  .reins button{padding:3px;min-width:49px;font-size:13px}
+  .hud{inset:66px 9px 14px}
+}
+@media (max-height:455px){
+  .hud{top:55px}
+  .bearing{min-width:0;padding:4px 8px;gap:6px}
+  .bearing strong{font-size:14px}
+  .bearing svg{width:32px}
+  .course{width:124px}
+  .pace{padding:3px 6px}
+  .pace button{min-height:33px;padding:4px 6px}
+  .count{top:24%}
+}
+@media (max-width:360px){
+  .course{width:98px}
+  .bearing strong{font-size:12px}
+  .bearing svg{width:25px}
+}

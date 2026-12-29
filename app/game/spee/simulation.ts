@@ -1,7 +1,25 @@
+import {archiveSurvey} from './regionalSurvey';
+import {driveMachine} from './marshPassage';
+import {validTravels,stepVillage,lodgeStep,visiting,type Travels} from './regionalTravels';
+import {validCivic,chamberStep,type CivicRecord} from './civicWalk';
+import {validSurvivor,type Survivor} from './exoClinic';
+import {ageBay,atVivarium,manifest as cargoManifest,fitError,type Bay} from './wildCargo';
+import {validRacing,type Racing} from './mountedRace';
+import {validMounts,type MountRegister} from './exoMounts';
+import {validHounds,type HoundRegister} from './exoHounds';
+import {validBay} from './wildCargoSave';
+import {stepTrial,trialOrder} from './trialCircle';
+import {CLAN_SHIP,validDamageRegister,type DamageRegister} from './starDamage';
 import {moveOnHull,validHullWalk,type HullWalk} from './hullWalk';
+import {sortieOrder,sortieTick,syncSortie} from './sortieVisor';
 import {deckHeightValid,wingGravity,crewCanFly,tickLife,validLife,type ShipLife} from './shipLife';
 import {validWatch,type Watch} from './clanWatch';
 import {openExchange,settle} from './portMarket';
+import {validGuests,type Guests} from './guestPath';
+import {stepBoard,stepTow} from './boarding';
+import {courier,towDistance} from './wreckOrbit';
+import {snapshot} from './shipBasis';
+import {separateCourier} from './courierContact';
 import {stepStation} from './stationInterior';
 import {stepExo} from './exoSurface';
 import type {ResidentControl,Surroundings} from './biosphere';
@@ -57,8 +75,17 @@ const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 export const SOCKET=WINCH_SOCKET;
 export const ORBIT_HEIGHT=408000;
 export interface SpeeState {
+  survivor?:Survivor;
   watch?:Watch;
   shipLife?:ShipLife;
+  guests?:Guests;
+  bay?:Bay;
+  stable?:MountRegister;
+  racing?:Racing;
+  civic?:CivicRecord;
+  provinces?:Travels;
+  kennel?:HoundRegister;
+  shipDamage?:DamageRegister;
   hullWalk?:HullWalk;
   underway?:'first'|'third';
   solarCuts?:SolarCut[];
@@ -83,6 +110,11 @@ export function prepareHangarHull(s:SpeeState,selectedShipId?:string) {
   const hull=selectedHullId(selectedShipId);
   if(s.manifest.hull===hull)return;
   s.manifest={...s.manifest,hull};
+  // Switching to a narrower shuttle returns the shipment to its reserved stalls.
+  if(s.bay){
+    const loads=cargoManifest(s.bay);
+    if(loads.some(m=>fitError(s,s.bay!,m)))for(const m of loads)m.bed='pen';
+  }
   // Le pilote peut avoir été sauvegardé à côté de l'ancienne aile.
   if(hangarBlocked(s.player.x,s.player.z,expeditionHull(s),s.shipLife))s.player=point(17);
 }
@@ -176,6 +208,14 @@ export function isSpeeState(value:unknown):value is SpeeState {
     !s.reports.every(validReport)||s.watch!==undefined&&!validWatch(s.watch,s.time)) return false;
   if(![s.player,s.ship,s.zone,s.origin].every(p=>p&&finite(p.x,-10000,10000)&&finite(p.z,-10000,10000)
     &&finite(p.y,-1000,20000000))) return false;
+  if(s.stable!==undefined&&!validMounts(s.stable)||s.kennel!==undefined&&!validHounds(s.kennel))return false;
+  if(s.provinces!==undefined&&!validTravels(s,s.provinces))return false;
+  if(s.civic!==undefined&&!validCivic(s,s.civic))return false;
+  if(s.survivor!==undefined&&!validSurvivor(s.survivor))return false;
+  if(s.racing!==undefined&&!validRacing(s,s.racing))return false;
+  if(s.bay!==undefined&&(!validBay(s.bay,s)||s.bay.residents.some(m=>s.stable?.mounts.some(n=>n.id===m.id))))return false;
+  if(s.guests!==undefined&&!validGuests(s.guests))return false;
+  if(s.shipDamage!==undefined&&!validDamageRegister(s.shipDamage,id=>id===CLAN_SHIP||isFlagshipHullId(id)))return false;
   if(s.shipLife!==undefined&&!validLife(s))return false;
   if(s.hullWalk!==undefined&&!validHullWalk(s))return false;
   if(s.underway!==undefined&&(s.underway!=='first'&&s.underway!=='third'||s.phase!=='hangar'||!crewCanFly(s.space)))return false;
@@ -192,7 +232,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
       ||log.free&&(s.visited||id!=='earth'||s.location!=='earth'||s.insertion!=='ship'||
          !['space','launch','hangar','cockpit','docking'].includes(s.phase)))return false;
   }
-  if((s.space?.interior||s.space?.exo)&&s.phase!=='space')return false;
+  if((s.space?.boarding||s.space?.interior||s.space?.exo)&&s.phase!=='space')return false;
   if(s.phase==='space'&&!s.space?.free||s.phase==='docking'&&(!isDockingState(s)||s.space?.free&&!s.space.skiff))return false;
   if(!Number.isInteger(s.waypoint)||!finite(s.waypoint,0,2)||!Number.isInteger(s.verified)||!finite(s.verified,0,7)) return false;
   if(!Number.isInteger(s.walkFrom)||!finite(s.walkFrom,-1,2)||!Number.isInteger(s.pathIndex)||s.pathIndex<0) return false;
@@ -370,6 +410,7 @@ export function message(s:SpeeState,m?:TerrainModel) {
 function enter(s:SpeeState,phase:Phase) {
   s.phase=phase;s.elapsed=0;s.fast=false;s.auto=false;s.vertical=0;s.progress=0;s.thrust=0;
   s.vx=s.vz=0;
+  if(phase==='foot')syncSortie(s);
   if(phase==='docking'){s.third=true;beginDocking(s);}
   if (phase!=='foot') {s.walkFrom=-1;s.pathIndex=0;s.cloak=false;s.thermal=false;s.tracker=false;}
 }
@@ -518,6 +559,7 @@ function progressTransfer(s:SpeeState,dt:number,m?:TerrainModel) {
   else enter(s,dock?'docking':'orbit');
 }
 export function act(s:SpeeState,action:Action,m?:TerrainModel) {
+  if(s.civic?.inside||s.provinces?.inside)return;
   const p=s.phase;
   if(m&&m.site.id!==s.siteId)return;
   if(action==='view') {if(!['launch','transfer','descent','docking'].includes(p))s.third=!s.third;return;}
@@ -555,6 +597,11 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
   }
   if(p==='foot') {
     const eva=destination(s)!=='earth';
+    if(!eva&&s.survivor){
+      if(s.survivor.mask.unit?.operation)return;
+      if(action==='mask'){sortieOrder(s,m);return;}
+      if(action==='cloak'&&!s.mask)return;
+    }
     if(s.siteId==='riviera'&&m){
       if(action==='field'&&!s.observed&&checked(s.verified,s.waypoint)){
         s.walkFrom=s.waypoint;s.waypoint=nextStop(s);s.pathIndex=0;
@@ -949,6 +996,13 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
   // stepExo owns this clock during an approach, on the ground and on ascent.
   if(s.space?.biosphere&&!s.space.exo)stepBiosphere(s.space,dt);
   s.time+=dt;s.elapsed+=dt;
+  if(s.bay){
+    ageBay(s.bay,dt);
+    if(s.bay.trial){
+      if(atVivarium(s))stepTrial(s.bay,dt);
+      else trialOrder(s.bay,'leave');
+    }
+  }
   tickLife(s,dt);
   if(s.phase==='hangar'&&s.underway&&s.space){
     // No controls from the walking avatar are sent to the vessel.
@@ -957,7 +1011,20 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
   if(s.phase==='space'&&s.space){
     const log=s.space;
     if(log.exo){
-      stepExo(log,c,dt,controlled,around);s.physical+=dt;s.thrust=0;
+      const inside=s.civic?.inside;
+      if(s.provinces?.inside)lodgeStep(s,c,{yaw:0,pitch:0},dt);
+      else if(inside&&!s.civic?.meal?.state.pending){
+        const slower=s.civic?.meal?.state.activeDoses===3;
+        chamberStep(inside,slower?{...c,stride:(c.stride??1)*.94}:c,{yaw:0,pitch:0},dt);
+      }
+      const riding=driveMachine(s,c);
+      stepExo(log,c,dt,controlled,around,s.guests?.active,!!inside||!!s.provinces?.inside||riding,visiting(s),s.provinces?.speeder);s.physical+=dt;s.thrust=0;
+      if(log.exo?.onFoot)stepVillage(s);
+      else if(!log.exo||log.exo.altitude>=1000)archiveSurvey(s.provinces);
+      return;
+    }
+    if(log.boarding){
+      stepBoard(log,c,dt,s.time);s.physical+=dt;s.thrust=0;
       return;
     }
     if(log.interior){
@@ -970,7 +1037,13 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
       return;
     }
     let remaining=0;
+    const old=log.derelicts&&courier(log),before=old&&log.interstellar&&snapshot(log.interstellar);
+    const travel=old?towDistance(old):0;
     const event=navigate(log,c,dt,missionJD(s),time=>{remaining=time;});
+    if(log.derelicts){
+      stepTow(log,dt,s.time);
+      if(old&&old===courier(log))separateCourier(log,s.manifest.hull,before,travel,dt);
+    }
     if(remaining&&crossed)crossed(remaining);
     s.physical+=(dt-(crossed?remaining:0))*count;
     if(event==='surface'&&log.body){enterRemote(s);return;}
@@ -1023,6 +1096,7 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
         if(m&&s.wildlife) stepWildlife(s,m,dt);
         if(m&&(m.bridge||s.walkFrom>=0)) hike(s,c,m,dt);
         else if(m) walk(s,m.samples.length?suit(s,c,m,dt):c,dt,m);
+        if(s.survivor)sortieTick(s,m,dt);
       }
       break;
     case 'hangar':{

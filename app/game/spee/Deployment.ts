@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { Panels } from './models';
-import {signedDrive} from './Propulsion';
+import {signedDrive,chamberLevel,engineLamps} from './Propulsion';
 import type { TrimPorts } from './flagshipShip';
 
 type Point = Pick<T.Vector3, 'x' | 'y' | 'z'>;
@@ -406,14 +406,15 @@ export class Deployment {
         this.trim(model,4.5*sign,2.25,z,sign,0,0,.225,Math.abs(side),ice,time,ground);
     }
     if(!ports)return;
+    const lamps=engineLamps(fans);
     for(const [i,fan] of fans.children.entries()){
-      if(!fan.visible)continue;
+      if(!fan.visible){lamps.setComponent(i,0);continue;}
       const {radius,thruster,lift}=fan.userData;
       const drive=lift?0:Math.max(0,axial);
       const vertical=lift||!fans.userData.liftRings?Math.max(0,thrust):0;
       // A damaged drive coughs, a dead one is dark.
-      const loss=(fan.userData.loss as number|undefined)??0,cough=loss&&loss<1?.55+.45*Math.sin(time*23+i*2)*Math.sin(time*7.3):1;
-      const power=unit(Math.hypot(drive,vertical))*(1-loss)*cough;
+      const power=chamberLevel(Math.hypot(drive,vertical),fan.userData.loss,time,i);
+      lamps.setComponent(i,power);
       this.origin.copy(fan.position).applyQuaternion(model.quaternion).add(model.position);
       const lamp=this.lights[i]??=new T.PointLight();
       if(!lamp.parent){lamp.name='engine-light-'+i;this.root.add(lamp);}

@@ -41,8 +41,23 @@ export function quarryOf(log: SpaceLog, w: ExoWorld, from: ExoPoint, reach: numb
 
 /** The kennel of the hunter, and the hound that walks beside them. */
 export class ExoHoundSession {
-  register: HoundRegister;
-  readonly locked: boolean;
+  private readonly legacy:HoundRegister|null;
+  private standalone:HoundRegister;
+  private host?:{kennel?:HoundRegister};
+  get locked(){return !this.host&&!this.legacy;}
+  get register(){return this.host?.kennel??this.standalone;}
+  set register(next:HoundRegister){
+    if(this.host)this.host.kennel=next;
+    else this.standalone=next;
+  }
+  /** Only a pre-slot game resumed locally can inherit the old profile.
+   * Neither an imported voyage nor a fresh one writes over those bytes. */
+  bind(state:{kennel?:HoundRegister},local=false){
+    this.reset();this.time=0;this.failed=false;
+    this.host=state;
+    state.kennel??=local&&this.legacy?structuredClone(this.legacy):newHoundRegister();
+    this.task=idle(this.own?.order??'heel');
+  }
   private failed = false;
   private time = 0;
   private ground?: {key: unknown[]; terrain: ExoTerrain; world: ExoWorld};
@@ -68,7 +83,7 @@ export class ExoHoundSession {
     let raw: string | null = null;
     try { raw = store?.getItem(HOUND_KEY) ?? null; } catch { this.failed = true; }
     const known = readHounds(raw);
-    this.locked = !known; this.register = known ?? newHoundRegister();
+    this.legacy=known;this.standalone=known?structuredClone(known):newHoundRegister();
   }
   get warning() { return this.locked ? 'Registre du chenil illisible par cette version. Il est conservé ; ces chiens ne seront pas enregistrés.' : this.failed ? 'Registre du chenil non enregistré.' : ''; }
   private place(log: SpaceLog) {
@@ -385,6 +400,7 @@ export class ExoHoundSession {
   reset() { this.bench(); this.cues = []; this.ashore = 0; this.spent = 0; this.snapped = 0; this.ground = undefined; }
   persist() {
     this.sync();
+    if (this.host) return true;
     if (this.locked || !this.store) return !this.locked;
     try {
       const current = this.store.getItem(HOUND_KEY);

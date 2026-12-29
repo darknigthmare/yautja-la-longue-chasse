@@ -7,6 +7,10 @@ export type PlanetFrame={
   thermal:boolean;onFoot:boolean;third:boolean;
   ship:{lat:number;lon:number;heading:number}|null;
   cloak:boolean;time:number;
+  /** Shared, non-serialised snapshot of the streamed railway for this flight. */
+  passenger?:{service:number;index:number;doors:number};
+  railway?:import('./planetRail.ts').Railway;
+  passage?:import('./planetPassage.ts').Underground;
   deck?:import('./planetWalk.ts').Deck;
   manual?:boolean;roll?:number;course?:number;
   recall?:RecallVisual;

@@ -63,3 +63,28 @@
   .centre {bottom:62px;gap:3px}
   .strip {bottom:5px}
 }
+
+/* The player can board, fire or descend at the same time. Reserve a
+   separate touch target for each action in the small landscape HUD. */
+@media(max-height:520px){
+  .data.data{max-width:28vw;padding:4px 7px}
+  .data.data button{min-height:32px;font-size:12px;padding:4px 9px}
+  .data.data strong{font-size:15px}
+  .data.data small{font-size:10px;white-space:normal;letter-spacing:0}
+  .data.data [data-salvage] strong{font-size:12px}
+  .data.data [data-salvage] small:nth-of-type(2){display:block}
+  .data~[data-rocks] [data-find-fire]{bottom:62px;min-height:38px;min-width:72px}
+  .data~[data-duel-foe]{bottom:112px;padding:3px 7px;gap:7px;font-size:12px}
+  .data~[data-duel-foe] button{min-height:32px;font-size:12px;padding:4px 8px}
+  .data~.centre strong{max-width:45vw;font-size:12px}
+  .data~.strip button{font-size:12px;padding:4px 7px;min-height:35px}
+  .data~.centre:not(:empty):has(strong)~[data-duel-foe]{top:58px;bottom:auto}
+  .data~.centre:not(:empty):has(strong)~[data-duel-foe] span{display:none}
+}
+@media(max-width:740px) and (max-height:520px){
+  .data~[data-duel-foe] span{display:none}
+  .data~[data-duel-foe]{left:34%;bottom:115px}
+  .data~.strip{width:calc(100% - 165px);gap:3px}
+  .data~.strip button{font-size:11px;padding:4px 5px}
+  .data~.centre{max-width:41vw}
+}

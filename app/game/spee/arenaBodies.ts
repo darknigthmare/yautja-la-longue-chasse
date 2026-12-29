@@ -16,10 +16,25 @@ function stands(m: Morph, w: ReserveWork, path: number[][], ground: (x: number, 
   const r = w.ring![2], a0 = w.from! * Math.PI / 180, a1 = w.to! * Math.PI / 180, half = workWidth(w) / 2, tall = w.h!, high = w.kind === 'rampart', first = r < 23, start = path[0], cx = start[0] - Math.sin(a0) * r, cz = start[1] + Math.cos(a0) * r;
   const stone = layered(h.rock, '#e0ad78'), base = ground(start[0], start[1]), on = (q: number, a: number, y: number): V => { const p = at(q, a, base + y); return [p[0] + cx, p[1], p[2] + cz]; };
   bank(m, path, half, ground, high ? 12 : 16, {paint: (t, a) => stone(t * 5, a).multiplyScalar(high ? .8 : 1), coat: COAT.stone, relief: (t, a) => .012 * Math.tanh(6 * Math.sin(t * (high ? 260 : 330))) + .018 * fold(t * 43 + a * 3)});
-  const n = Math.round((a1 - a0) * r / (high ? 5.4 : first ? 2.9 : 2.2)), box = (q: number, a: number, y: number, half3: V, o: Parameters<Morph['box']>[2]) => m.box(on(q, a, y), half3, {coat: COAT.stone, ...o, turn: [o.turn?.[0] ?? 0, -a, 0]});
+  const n = Math.round((a1 - a0) * r / (high ? 5.4 : first ? 2.9 : 2.2)), box = (q: number, a: number, y: number, half3: V, o: Parameters<Morph['box']>[2]) => m.box(on(q, a, y), half3, {coat: COAT.stone, worn: m.detail < .7 ? 0 : undefined, ...o, turn: [o.turn?.[0] ?? 0, -a, 0]});
   const inner = r - half, span = (a1 - a0) / n;
   for (let i = 0; i <= n; i++) {
     const a = a0 + span * i, mid = a + span / 2, last = i === n;
+    if (m.detail < .3) {
+      // The parapet, recesses and roof line remain legible across the pass.
+      if (last || (!first && !high)) continue;
+      const wide = inner * span / 2;
+      if (first) {
+        box(inner - .12, mid, tall * .36, [wide - .45, tall * .35, .1], {paint: pit});
+        box(inner - .16, mid, tall, [wide, .12, .28], {paint:stone(i, 1)});
+      } else {
+        box(inner - .3, a, tall * .51, [.5, tall * .52, .55], {paint:stone(i,1),taper:.76});
+        box(inner - .12, mid, 9.75, [wide - .55, 1.3, .22], {paint:c('#33150f'),glow:.08});
+        box(inner - .9, mid, 11.7, [wide, .3, 1.35], {paint:stone(i * .9,0),turn:[.2,0,0]});
+        m.spike(on(r+.6,a,tall-.4),on(r+1.1,a,tall+2.2+1.4*Math.abs(Math.sin(i*1.7))),.34,{paint:stone(i,.8),coat:COAT.stone,sides:7});
+      }
+      continue;
+    }
     if (first) {
       // The wall of the ring: pilasters, round arches with a low red light behind their bars, and a worn coping.
       box(inner - .16, a, tall / 2 - .1, [.3, tall / 2 + .12, .22], {paint: stone(i, 1), taper: .86}); box(inner - .2, a, tall - .02, [.46, .13, .3], {paint: stone(i + 2, 0)});
@@ -28,7 +43,7 @@ function stands(m: Morph, w: ReserveWork, path: number[][], ground: (x: number, 
       box(inner - .06, mid, spring / 2 + .1, [wide, spring / 2, .12], {paint: pit, coat: COAT.stone, ao: 1});
       for (let k = 0; k < 5; k++) { const v = (k + .5) / 5, hw = wide * Math.sqrt(1 - v * v); box(inner - .06, mid, spring + .1 + v * wide * .92, [hw, wide * .095, .12], {paint: pit, coat: COAT.stone, ao: 1}); }
       box(inner - .19, mid, .36, [wide * .8, .2, .012], {paint: c(h.glow), coat: COAT.horn, glow: .3, ao: 1});
-      for (let k = 0; k < 9; k++) { const b = Math.PI * (k + .5) / 9, p = on(inner - .2, mid - Math.cos(b) * (wide + .13) / inner, spring + .1 + Math.sin(b) * (wide + .1)); m.box(p, [.13, .21, .13], {paint: stone(k * .7 + i, .4), coat: COAT.stone, turn: [0, -mid, -(b - Math.PI / 2)]}); }
+      for (let k = 0; k < 9; k++) { const b = Math.PI * (k + .5) / 9, p = on(inner - .2, mid - Math.cos(b) * (wide + .13) / inner, spring + .1 + Math.sin(b) * (wide + .1)); m.box(p, [.13, .21, .13], {worn:m.detail < .7 ? 0 : undefined, paint: stone(k * .7 + i, .4), coat: COAT.stone, turn: [0, -mid, -(b - Math.PI / 2)]}); }
       for (let k = -2; k <= 2; k++) box(inner - .25, mid + k * wide * .36 / inner, spring * .72, [.035, spring * .72, .035], {paint: iron, coat: COAT.metal});
       box(inner - .2, mid, tall + .02, [inner * span / 2, .1, .26], {paint: stone(i * .4, 0)});
     } else if (high) {
@@ -104,22 +119,36 @@ export function crowdBody(form: number, detail: number) {
   for (let i = 0; i < 4; i++) {
     const x = (i - 1.5) * 1.06 + .14 * (roll() - .5), up = roll() < .28, hide = c(hides[Math.floor(roll() * 5)]), suit = c(suits[Math.floor(roll() * 5)]), lock = c(roll() < .2 ? '#4a4640' : '#15110e'), lean = up ? .02 : .1 + .2 * roll(), hip = up ? .98 : .46, z = up ? -.2 : .12, turn = (roll() - .5) * .5, k = .94 + .14 * roll(), arm = roll();
     const s = (n: number) => n * k, neck: V = [x, hip + s(.74), z - lean], head: V = [x + turn * .1, hip + s(.98), z - lean - .08];
+    const mask = roll() < .55, metal = c(['#8b8574', '#6f6a61', '#8a6a3c'][Math.floor(roll() * 3)]), [hx, hy, hz] = head;
+    if(far){
+      // Keep the pose and colours of each of the four seated or standing
+      // spectators. Even the raised fist must not change sides with a new LOD.
+      const limb=(from:V,to:V,r:number,paint:T.Color)=>m.tube([from,to],[[0,r],[1,r*.73]],{sides:5,steps:1,up:[1,0,0],paint});
+      m.tube([[x,hip-.06,z],neck],[[0,.2,.16],[.73,.34,.19],[1,.28,.14]],{steps:12,sides:8,up:[0,0,1],paint:t=>t<.3?suit:hide});
+      m.box([hx,hy,hz+.04],[.18,.21,.21],{paint:lock,taper:.68});
+      m.box([hx,hy-.02,hz-.15],[.123,.173,.09],{paint:mask?metal:hide,taper:1.04});
+      for(const side of [-1,1]){
+        const fist=side>0&&arm>.72;
+        limb([x+side*.28,hip+s(.65),z-lean],[x+side*(fist?.4:.33),hip+(fist?1.26:.04),z-lean-(fist?.18:up?.1:.34)],.11,suit);
+        if(!up)limb([x+side*.13,hip,z],[x+side*.2,.49,z-.48],.132,hide);
+        limb([x+side*.15,hip,z-(up?0:.46)],[x+side*.18,.04,z-(up?0:.49)],.122,suit);
+      }
+    }else{
     // Waist, deep chest, thick neck; then what each of them wears over it.
     m.tube([[x, hip - .1, z], [x, hip + s(.24), z - lean * .4], [x, hip + s(.5), z - lean * .8], neck, [head[0], head[1] - .04, head[2] + .05]], [[0, .17, .14], [.24, .15, .12], [.5, .25, .17], [.68, .27, .16], [.78, .12, .11], [1, .09, .1]], {sides: 11, steps: 10, up: [0, 0, -1], paint: hide, coat: COAT.skin});
     m.box([x, hip + s(.52), z - lean * .85 - .13], [.17, .12, .05], {paint: suit, coat: COAT.metal, taper: .8, turn: [-lean * .6, 0, 0]}); m.box([x, hip + .03, z - .02], [.19, .05, .16], {paint: suit, coat: COAT.horn}); m.leaf([x, hip + .04, z - .17], [0, up ? -1 : -.35, up ? -.1 : -1], [0, 0, -1], .4, .13, {paint: suit, coat: COAT.horn, both: true, fall: 0});
     // Crown, brow, bare face or metal mask, and the locks thrown back over the shoulders.
-    const mask = roll() < .55, metal = c(['#8b8574', '#6f6a61', '#8a6a3c'][Math.floor(roll() * 3)]), [hx, hy, hz] = head;
     m.ball([hx, hy + .05, hz + .04], [.155, .19, .2], {sides: 11, steps: 7, paint: (t: number) => mix('#3b3423', '#1e1a12', t).lerp(hide, .5), coat: COAT.skin});
     m.ball([hx, hy - .04, hz - .11], [.125, .17, .12], {sides: 10, steps: 7, paint: mask ? metal : (t: number) => t < .5 ? hide.clone().lerp(c('#c9ae84'), .45) : hide, coat: mask ? COAT.metal : COAT.skin, shape: v => 1 - .22 * Math.max(0, -v.y) * Math.abs(v.x)});
-    m.box([hx, hy + .05, hz - .215], [.095, .02, .014], {paint: c('#0c0806'), coat: COAT.horn}); if (!mask && !far) for (const q of [-1, 1]) m.spike([hx + q * .05, hy - .12, hz - .2], [hx + q * .035, hy - .23, hz - .23], .022, {paint: c('#d8c8a0')});
-    if (far) m.tube([[hx, hy + .12, hz + .06], [hx, hy - .1, hz + .16], [hx, hy - .44, hz + .18]], [[0, .13, .1], [.4, .22, .1], [1, .19, .04]], {sides: 6, steps: 3, up: [0, 0, -1], paint: lock, coat: COAT.horn});
-    else for (let q = 0; q < 10; q++) { const a = -1.75 + q * .39 + Math.PI, u = Math.sin(a), v = -Math.cos(a), l = .42 + .12 * Math.sin(q * 5 + form); m.tube([[hx + u * .13, hy + .1, hz + .05 + v * .16], [hx + u * .21, hy - .04, hz + .06 + v * .25], [hx + u * .2, hy - l, hz + .08 + v * .22]], [[0, .027], [.8, .023], [1, .008]], {sides: 4, steps: 4, paint: lock, coat: COAT.horn}); }
+    m.box([hx, hy + .05, hz - .215], [.095, .02, .014], {paint: c('#0c0806'), coat: COAT.horn}); if (!mask) for (const q of [-1, 1]) m.spike([hx + q * .05, hy - .12, hz - .2], [hx + q * .035, hy - .23, hz - .23], .022, {paint: c('#d8c8a0')});
+    for (let q = 0; q < 10; q++) { const a = -1.75 + q * .39 + Math.PI, u = Math.sin(a), v = -Math.cos(a), l = .42 + .12 * Math.sin(q * 5 + form); m.tube([[hx + u * .13, hy + .1, hz + .05 + v * .16], [hx + u * .21, hy - .04, hz + .06 + v * .25], [hx + u * .2, hy - l, hz + .08 + v * .22]], [[0, .027], [.8, .023], [1, .008]], {sides: 4, steps: 4, paint: lock, coat: COAT.horn}); }
     for (const side of [-1, 1]) {
       const sh: V = [x + side * .33, hip + s(.64), z - lean], fist = side > 0 && arm > .72, knee: V = up ? [x + side * .16, .5, z - .06] : [x + side * .2, .47, z - .5];
       m.ball([sh[0], sh[1] + .03, sh[2]], [.14, .11, .15], {sides: 9, steps: 5, paint: suit, coat: COAT.metal});
       const el: V = fist ? [sh[0] + side * .12, sh[1] + .26, sh[2] - .12] : [sh[0] + side * .1, sh[1] - .32, sh[2] - (up ? .04 : .12)], ha: V = fist ? [sh[0] + side * .04, sh[1] + .6, sh[2] - .18] : up ? [sh[0] + side * .06, sh[1] - .64, sh[2] - .1] : [knee[0] + side * .02, knee[1] + .1, knee[2] + .06];
-      m.tube([sh, el, ha], [[0, .09], [.25, .085], [.48, .055], [.68, .078], [1, .042]], {sides: 7, steps: 7, paint: (t: number) => t > .55 && t < .9 ? suit : hide}); if (!far) m.ball(ha, [.06, .07, .06], {sides: 7, steps: 4, paint: hide});
+      m.tube([sh, el, ha], [[0, .09], [.25, .085], [.48, .055], [.68, .078], [1, .042]], {sides: 7, steps: 7, paint: (t: number) => t > .55 && t < .9 ? suit : hide}); m.ball(ha, [.06, .07, .06], {sides: 7, steps: 4, paint: hide});
       m.tube([[x + side * .13, hip, z], knee, [knee[0], .06, up ? z : z - .46]], [[0, .14], [.3, .13], [.5, .085], [.7, .1], [1, .055]], {sides: 8, steps: 8, up: [1, 0, 0], paint: (t: number) => t > .6 ? suit : hide}); m.box([knee[0], .05, (up ? z : z - .46) - .07], [.07, .05, .15], {paint: suit, coat: COAT.horn});
+    }
     }
     if (arm > .5 && arm < .6) { m.tube([[x + .46, 0, z - .4], [x + .46, 2.5, z - .4]], [[0, .018], [1, .016]], {sides: 5, steps: 1, paint: c('#6b6257'), coat: COAT.metal}); m.leaf([x + .46, 2.45, z - .4], [0, 1, 0], [0, 0, -1], .42, .06, {paint: c('#a7a49a'), coat: COAT.metal, both: true, fall: 0}); }
   }

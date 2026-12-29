@@ -1,0 +1,19 @@
+.lookup{min-width:0;margin-top:8px;font:400 14px/1.35 system-ui;color:#f2fafb;position:relative}
+.field{display:flex;align-items:center;gap:8px;background:#051823e6;padding:0 10px;color:var(--mint);border:1px solid var(--line);border-radius:4px}
+.field:focus-within{border-color:var(--mint)}
+.field>svg{width:17px;height:17px;flex-shrink:0}
+.lookup .field input{width:100%;min-width:0;min-height:39px;background:none;border:0;padding:5px 0;color:#f4fffe;font:inherit;outline:none}
+.field input::placeholder{color:var(--dim);opacity:1}
+.lookup[data-locality] input::placeholder{color:var(--mint)}
+.results{margin-top:4px;background:linear-gradient(120deg,#0b2430,#07111df5);border:1px solid var(--line);border-radius:4px}
+.line{display:block;color:#a6c3ce;padding:7px 10px;font-size:11px}
+.list{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;max-height:min(234px,31vh)}
+.lookup .list button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;max-width:100%;text-align:left;padding:6px 10px;gap:6px;
+  color:#e6f4f3;letter-spacing:normal;text-shadow:none;line-height:1.28;border:0;border-left:2px solid transparent;border-radius:0;background:transparent}
+.lookup .list button[aria-selected=true],.lookup .list button:hover{border-left-color:var(--mint);background:rgba(95,197,196,.16)}
+.list button>span{display:grid;min-width:0}
+.list button strong,.list button span span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;font:600 14px/1.33 system-ui}
+.list button span span{font-size:12px;font-weight:400;color:#b5cbd3}
+.list .iso{color:var(--mint);font:500 12px/1.2 ui-monospace,monospace}
+@media (max-width:760px){.lookup .field input{font-size:16px}}
+@media (max-height:600px){.lookup{margin-top:3px}.lookup .field input{min-height:32px}.list{max-height:132px}}

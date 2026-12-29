@@ -13,3 +13,8 @@
 .bar button:disabled{opacity:.65}
 @media(max-width:900px),(pointer:coarse){.suit article{width:min(248px,61vw);top:78px;font-size:12px;gap:4px;padding:10px;max-height:calc(100dvh - 366px)}.bar{bottom:188px;font-size:12px;gap:4px}.bar button{padding:7px 10px}}
 @media(max-height:570px){.suit article{top:62px;width:35vw;max-height:calc(100dvh - 195px)}.bar{bottom:auto;left:auto;top:66px;width:31vw;justify-content:end;max-height:calc(100dvh - 190px);overflow:auto;pointer-events:auto}.bar button{min-height:34px;padding:4px 8px}}
+
+.plan{width:100%;height:auto;background:radial-gradient(ellipse,#163742a3,transparent);border-block:1px solid #5ec0c838}
+.warn{color:#ff9467}
+.bar button[data-hull=dive]{background:#5c4325e6;border-color:#ffc78e}
+@media(max-height:700px),(max-width:790px){.plan{display:none}}

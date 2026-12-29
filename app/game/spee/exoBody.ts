@@ -62,19 +62,31 @@ type Store = Pick<Storage, 'getItem' | 'setItem'>;
 function browserStore(): Store | null { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; } }
 /** The body of the hunter through the hunts. An unreadable slot is kept as it is. */
 export class ExoBodySession {
-  register: BodyRegister; effects: BodyEffects;
-  private readonly locked: boolean; private failed = false;
+  private host?:{body:BodyRegister};
+  private standalone:BodyRegister;
+  private readonly legacyLocked:boolean;
+  private failed=false;
+  get locked(){return !this.host&&this.legacyLocked;}
+  legacyCopy(){return this.legacyLocked?undefined:structuredClone(this.standalone);}
+  get register(){return this.host?.body??this.standalone;}
+  set register(next:BodyRegister){if(this.host)this.host.body=next;else this.standalone=next;}
+  private derived?:{body:BodyRegister;effects:BodyEffects};
+  get effects(){
+    if(this.derived?.body!==this.register)this.derived={body:this.register,effects:bodyEffects(this.register)};
+    return this.derived.effects;
+  }
+  bind(p:{body:BodyRegister}){this.host=p;this.failed=false;}
   constructor(private readonly store: Store | null = browserStore()) {
     let raw: string | null = null; try { raw = store?.getItem(BODY_KEY) ?? null; } catch { this.failed = true; }
-    const read = readBody(raw); this.locked = !read; this.register = read ?? newBody(); this.effects = bodyEffects(this.register);
+    const read = readBody(raw); this.legacyLocked = !read; this.standalone = read ?? newBody();
   }
   get warning() { return this.locked ? 'Registre du corps illisible par cette version ; il est conservé.' : this.failed ? 'Registre du corps non enregistré.' : ''; }
-  private adopt(next: BodyRegister) { if (next === this.register) return false; this.register = next; this.effects = bodyEffects(next); return true; }
+  private adopt(next: BodyRegister) { if (next === this.register) return false; this.register = next; return true; }
   /** Returns the limb just opened, for the mask to name. */
-  hurt(id: string, damage: number, tick: number) {
-    const slot = struck(id, tick); return this.adopt(openWound(this.register, slot, damage)) ? this.register.wounds.at(-1)! : undefined;
+  hurt(id: string, damage: number, tick: number,contact?:BodySlot) {
+    const slot = contact??struck(id, tick); return this.adopt(openWound(this.register, slot, damage)) ? this.register.wounds.at(-1)! : undefined;
   }
   mend() { return this.adopt(closeWounds(this.register)); }
   step(dt: number) { const n = this.register.wounds.length; this.adopt(ageWounds(this.register, dt)); return this.register.wounds.length < n; }
-  persist() { if (this.locked || !this.store) return; if (!this.register.wounds.length && bodySlots.every(s => !this.register.scars[s])) return; try { this.store.setItem(BODY_KEY, JSON.stringify(this.register)); this.failed = false; } catch { this.failed = true; } }
+  persist() { if (this.host||this.locked || !this.store) return; if (!this.register.wounds.length && bodySlots.every(s => !this.register.scars[s])) return; try { this.store.setItem(BODY_KEY, JSON.stringify(this.register)); this.failed = false; } catch { this.failed = true; } }
 }

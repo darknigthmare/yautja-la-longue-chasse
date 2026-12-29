@@ -9,10 +9,14 @@ import {HOME_ID} from './exoHome';
 import {STAR_SYSTEMS,starLanding,starEntryCost,starInfo,starSystem,type StarSystem,type StarNode,type StarAction} from './starflight';
 import {stellarPositions} from './starCatalog';
 import {chartObject,identified,stationJob,surveyRange} from './galaxyRoutes';
-import {calledAs,units} from './spaceDrive';
+import {calledAs} from './spaceDrive';
+import {distanceLabel as units} from './flightUnits';
+import {SpeedDisplay} from './SpeedDisplay';
 import {SpaceGlass} from './SpaceGlass';
 import {cellCount} from './fieldKit';
 import {StarDuelHud} from './StarDuelHud';
+import {courier} from './wreckOrbit';
+import {RescueChannel} from './BoardingHud';
 import {StarFindHud} from './StarFindHud';
 import {StarDamageHud} from './StarDamageHud';
 import {AU} from './solar';
@@ -179,14 +183,14 @@ function Routes({game,f}:Props){
 export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
   const log=f.s.space!,flight=log.interstellar!,info=starInfo(flight);
   const {system,target,speed,range,surface,bearing,pitch,traffic,station,returning}=info;
-  const fight=!!f.duel?.fight;
+  const fight=!!f.duel?.fight,beacon=courier(log);
   const berthed=flight.mode==='docked',job=log.charts?.contract,offer=stationJob(log);
   const stock=log.charts?.freight,load=stock?.aboard?consignment(stock.aboard):undefined;
   const goal=job&&chartObject(job.sampled?job.station:job.object);
   const labels={docked:'À quai',coast:'Vol libre',jump:'Hypersaut',boost:'Hyperespace',transit:returning?flight.origin?'Retour · '+starSystem(flight.origin.systemId)?.starName:'Retour solaire':'Transit',brake:'Freinage'};
   const action=(id:StarAction|'scan'|'job'|'abandon',key:string,label:string,disabled=false)=>
     <button disabled={disabled} data-star-action={id} onClick={e=>{game.stellar(id);e.currentTarget.blur();}}>{key&&<kbd>{key}</kbd>}{label}</button>;
-  const duel=f.duel&&<StarDuelHud duel={f.duel} challenge={()=>game.challenge()} flee={()=>game.stellar('boost')} sweep={()=>game.stellar('scan')} fire={down=>game.inputs.hold('KeyR',down)} launch={kind=>game.launch(kind)}/>;
+  const duel=f.duel&&<StarDuelHud duel={f.duel} zoom={()=>game.duelZoom()} challenge={()=>game.challenge()} flee={()=>game.stellar('boost')} sweep={()=>game.stellar('scan')} fire={down=>game.inputs.hold('KeyR',down)} launch={kind=>game.launch(kind)}/>;
   const damage=f.damage&&<StarDamageHud damage={f.damage} fight={fight} mend={()=>game.mend()}/>;
   // A duel leaves the glass to its own instruments.
   if(fight)return <>{duel}{damage}{pad}</>;
@@ -205,20 +209,21 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
       {flight.leg?<><progress max="1" value={info.progress}/><small>{info.eta.toFixed(1)} s</small></>:<small>{kinds[target.kind]} · {log.charts?.observations[target.id]?'Relevé acquis':'À étudier'}</small>}
       {goal&&<small>Contrat · {goal.name}</small>}
     </div>
-    <div className={base.telemetry+' '+css.data}>
-      <strong data-space-speed>{units(speed)}/s</strong>
+    <div className={base.telemetry+' '+css.data} data-recovery={beacon?'near':undefined}>
+      <SpeedDisplay speed={speed}/>
       <small>Énergie · {Math.floor(flight.charge)} %</small>
       {!flight.leg&&flight.charge<100&&<button data-star-action="cell" disabled={!cellCount()} onClick={()=>game.drive('cell')}>Cellule ×{cellCount()}</button>}
       {stock&&stock.delivered.length>stock.used&&<button data-star-action="freight-cell"
         disabled={flight.mode!=='coast'||flight.charge>75} onClick={()=>game.useFreight()}
         title="Utilisable en vol libre à 75 % de charge ou moins">Bon de fret +25 % ×{stock.delivered.length-stock.used}</button>}
       <small>Trafic · {traffic.length}</small>
+      <RescueChannel log={log} call={()=>game.distress()}/>
       {traffic.slice(0,2).map(p=><small key={p.id}>{p.label} · {units(p.range)}</small>)}
     </div>
     <div className={base.prompt+' '+css.centre}>
-      {flight.warning&&<strong role="status">{flight.warning}</strong>}
+      {flight.warning&&!(beacon&&flight.warning.startsWith('SOS reçu'))&&<strong role="status">{flight.warning}</strong>}
       {starLanding(flight)&&<button data-star-action="land" onClick={()=>game.exo('land')}><kbd>N</kbd>Descendre sur {calledAs({...target,known:identified(log,target.id)})}</button>}
-      {!flight.leg&&station&&!berthed&&(info.canDock?action('dock','E','Amarrer'):range<8000&&<small>Approche du quai · Face au sas, sous 35 u/s</small>)}
+      {!flight.leg&&station&&!berthed&&(info.canDock?action('dock','E','Amarrer'):range<8000&&<small>Approche du quai · Face au sas, sous {units(35)}/s</small>)}
       {berthed&&<>
         {job?job.station===flight.target&&job.sampled?action('job','','Déposer le rapport · +35 %'):
           <><small>{job.sampled?'Livrer à ':'Scanner puis revenir · '}{goal?.name}</small>{action('abandon','','Annuler le contrat')}</>:

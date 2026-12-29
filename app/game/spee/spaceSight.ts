@@ -1,5 +1,6 @@
 import {BODIES, position, type Vec3} from './solar';
 import {starScene} from './starflight';
+import {approach,courier,courierName,towing} from './wreckOrbit';
 import {sightAlong, type Sight, type Sighted} from './spaceDrive';
 import {identified} from './galaxyRoutes';
 import {fromBody, voyageInfo, type Voyage} from './voyage';
@@ -27,16 +28,18 @@ export const scanned = (log: SpaceLog) => nearestStars(placeOf(log.interstellar?
  * elsewhere a body keeps its name to itself until it has been scanned, reached or recorded. */
 export function outlook(log: SpaceLog, jd: number, signals: readonly Sighted[] = []): Outlook | null {
   const f = log.interstellar;
-  if (log.exo || log.interior || log.berth || log.order === 'surface') return null;
+  if (log.boarding || log.exo || log.interior || log.berth || log.order === 'surface') return null;
   if (f) {
     if (f.mode === 'docked') return null;
     const {system, relative} = starScene(f), speed = Math.hypot(f.velocity.x, f.velocity.y, f.velocity.z), pulsing = f.mode === 'boost';
+    const w=courier(log);
     const all: Sighted[] = [
       ...system.bodies.map(b => ({id: b.id, kind: b.kind, name: b.name, known: identified(log, b.id), radius: b.radius, offset: sub(relative(b.id), f.position)})),
       ...system.suns.map(s => ({id: s.id, kind: 'star', name: s.name, known: true, radius: s.radius, offset: sub(relative(s.id), f.position)})),
+      ...(w&&!towing(w)?[{id:'courier',kind:'signal',known:true,name:(w.settled?'Prise · ':'SOS · ')+courierName(w),radius:0,offset:approach(w,f).delta}]:[]),
       ...signals,
     ];
-    const sight = sightAlong(f.forward, speed, pulsing, all.filter(b => b.kind !== 'rock'));
+    const sight = sightAlong(f.forward, speed, pulsing, all.filter(b => b.kind !== 'rock'&&b.id!=='courier'));
     return {forward: f.forward, up: f.up, speed, pulsing, target: f.target, all, sight, far: f.leg ? null : farUnder(f.forward, f.systemId, sight)}; // Nobody sets a course for a rock.
   }
   const v: Voyage = log.voyage ?? fromBody(helm(log), log.body ?? 'earth', jd, !!log.skiff), info = voyageInfo(v, jd), pulsing = v.mode === 'boost';

@@ -1,3 +1,4 @@
+import {approachClear} from './regionalStations';
 import data from './data/exoHome.json' with {type: 'json'};
 import type {ReserveWork, ReserveWorld} from './exoReserve';
 import type {StarNode, StarSystem} from './starCatalog';
@@ -30,13 +31,26 @@ const off = (path: readonly (readonly number[])[], x: number, z: number) => {
 function streets(w: ReserveWorld): ReserveWork[] {
   let h = 20260 >>> 0; const roll = () => { h = Math.imul(h ^ h >>> 15, 0x2c1b3c6d) + 0x9e3779b9 >>> 0; let t = h; t = Math.imul(t ^ t >>> 12, 0x297a2d39); return ((t ^ t >>> 15) >>> 0) / 4294967296; };
   const {cell, size, spread} = data.city, at = (p: number[] | [string]): XZ => typeof p[0] === 'string' ? w.places.find(q => q.id === p[0])!.at : p as unknown as XZ, ways = w.trails.map(t => t.path.map(at)), out: ReserveWork[] = [], n = Math.ceil(spread / cell);
+  // V232 waystations, observatories and approaches need actual ground.
+  // Reserve those lots, then use the nearest vacant peripheral parcels.
+  const spare:ReserveWork[]=[],reserved:ReserveWork[]=[];
   for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
     const x = (i + .7 * (roll() - .5)) * cell, z = (j + .7 * (roll() - .5)) * cell, d = Math.hypot(x, z), s = size[0] + (size[1] - size[0]) * roll() ** 1.4, form = Math.floor(roll() * BLOCKS.length), turn = Math.round(roll() * 3) * 90 + Math.round((roll() - .5) * 12), keep = roll();
-    if (d > spread || d > 430 && keep > .55) continue;
+    if (d > spread) continue;
     if (w.places.some(p => Math.hypot(x - p.at[0], z - p.at[1]) < p.r + s * 1.3 + 3) || ways.some(t => off(t, x, z) < s * 1.3 + 5)) continue;
     if (w.land.some(l => l.path ? off(l.path, x, z) < l.w! + s * 1.4 : l.h > 0 ? Math.abs(Math.hypot(x - l.at![0], z - l.at![1]) - l.r![0]) < s * 1.4 + 9 : Math.hypot((x - l.at![0]) / (l.r![0] + s * 1.4), (z - l.at![1]) / (l.r![1] + s * 1.4)) < 1)) continue;
     if (w.works.some(g => g.at ? Math.hypot(x - g.at[0], z - g.at[1]) < (g.w ? Math.hypot(g.w, g.d!) / 2 : g.r!) + s * 1.3 + (g.kind === 'hall' ? 5 : 2) : g.path && off(g.path, x, z) < (g.w ?? 3) / 2 + s * 1.3 + 2)) continue;
-    out.push({kind: 'block', form, at: [Math.round(x * 10) / 10, Math.round(z * 10) / 10], r: Math.round(s * 10) / 10, turn});
+    const vacant=d>430&&keep>.55,clear=approachClear(x,z,s*1.35);
+    if(vacant&&!clear)continue;
+    (vacant?spare:clear?out:reserved).push({kind: 'block', form, at: [Math.round(x * 10) / 10, Math.round(z * 10) / 10], r: Math.round(s * 10) / 10, turn});
+  }
+  for(const old of reserved){
+    let best=-1,score=Infinity;
+    for(const [i,p] of spare.entries()){
+      const [x,z]=p.at!,d=Math.hypot(x-old.at![0],z-old.at![1]);
+      if(d<score&&out.every(q=>Math.hypot(q.at![0]-x,q.at![1]-z)>1.39*(q.r!+p.r!)+2)){best=i;score=d;}
+    }
+    if(best!==-1)out.push(...spare.splice(best,1));
   }
   return out;
 }

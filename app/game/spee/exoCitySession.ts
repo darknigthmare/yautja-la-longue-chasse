@@ -1,3 +1,5 @@
+import {cityDeal,civicBoard,cityOffense,gates,honorNotice,localCity,passage,residents,settleCity,shiftFolk,type CivicAction,type Community} from './cityLife';
+import {openExchange} from './portMarket';
 import {exoHuntBody} from './exoBestiary';
 import {exoWorldOf} from './exoHuntSession';
 import {blowIn, type ExoHuntEvent} from './exoHunt';
@@ -19,7 +21,7 @@ const {contract, crowd, clock, blockM: BLOCK, pitchM: PITCH} = cityTuning;
 function browserStore(): Store | null { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; } }
 /** An unarmed passer-by on the pavement around a block. Never a target: no rule of the hunt can reach them. */
 export type Passer = {block: number; x: number; z: number; yaw: number; along: number; way: number; speed: number; stride: number; walk: number; inside: number; seed: number};
-export type CityScene = {city: City; state: CityState | null; tick: number; folk: Passer[]; reading: boolean; aimed: string | null; veiled: boolean};
+export type CityScene = {life?:Community;city: City; state: CityState | null; tick: number; folk: Passer[]; reading: boolean; aimed: string | null; veiled: boolean};
 const words: Partial<Record<CityCue['type'], [string, boolean]>> = {
   seen: ['Une sentinelle vous a remarqué · Quittez sa vue ou voilez-vous', false], alert: ['Alerte dans la cité', false], calm: ['La cité a perdu votre trace', true],
   machine: ['Un exécuteur quitte la grande place', false], silent: ['Frappe silencieuse', true], near: ['La cible vous a reconnu', false],
@@ -37,6 +39,9 @@ export class ExoCitySession {
   register: CityRegister;
   readonly locked: boolean;
   private failed = false;
+  private baseline:string|null=null;
+  private community?:Community;
+  private clock=-1;
   private state: CityState | null = null;
   private cues: CityCue[] = [];
   private harm: CityHarm[] = [];
@@ -47,6 +52,7 @@ export class ExoCitySession {
   constructor(private readonly store: Store | null = browserStore()) {
     let raw: string | null = null;
     try { raw = store?.getItem(CITY_KEY) ?? null; } catch { this.failed = true; }
+    this.baseline=raw;
     const known = readCities(raw);
     this.locked = !known; this.register = known ?? newCityRegister();
   }
@@ -72,7 +78,7 @@ export class ExoCitySession {
   lived(log: SpaceLog, reach: number) { const p = this.place(log), near = p && this.nearest(p, 900); return !!near && near.distance < near.city.radius + reach; }
   takeHarm() { const {harm} = this; this.harm = []; return harm; }
   drain() { const {cues} = this; this.cues = []; return cues; }
-  reset() { this.state = null; this.cues = []; this.harm = []; this.folk.clear(); this.fear = 0; this.reading = null; }
+  reset() { this.community=undefined;this.clock=-1;this.state = null; this.cues = []; this.harm = []; this.folk.clear(); this.fear = 0; this.reading = null; }
   /** The banned one lies at hand: the confirm key belongs to them. */
   target(log: SpaceLog) { const p = this.place(log); return !!p?.e.onFoot && !!this.state && !!fallenHere(this.state, this.spot(this.state.city, p.e, p.radius)); }
 
@@ -83,6 +89,17 @@ export class ExoCitySession {
     if (this.state?.city.id !== city.id || this.state.period !== periodOf(jd) && !this.state.level) { this.reset(); this.state = wakeCity(city, jd, this.register); }
     const s = this.state!, at = this.spot(city, e, radius), inside = e.onFoot && distance < city.radius;
     let turn: WildTurn | null = null;
+    if(inside&&!this.community){
+      this.community=localCity(log,city,world);
+      if(this.register.marks.some(m=>m.city===city.id&&m.period===s.period))this.community.claimed=s.period;
+      if((this.community.claimed??-Infinity)>=s.period)s.foes=s.foes.filter(f=>!isWanted(f.kind));
+    }
+    const life=this.community,ticks=log.biosphere?.clock??0;
+    if(life&&ticks!==this.clock){
+      const late=life.parcel&&life.parcel.until<=ticks;
+      settleCity(city,life,ticks);this.clock=ticks;
+      if(late)turn={text:'Délai dépassé · Le destinataire a fermé son comptoir',good:false};
+    }
     if (!e.onFoot) { this.crowd(city, at, seconds); return null; }
     const blow = blowIn(hunt.events), weapon = blow?.weapon, arm = blow ?? {reachM: tuning.blade.range, arc: 1, damage: 0, quiet: true, struck: false};
     // A guard that closed on a blow of the street leaves its author open.
@@ -92,14 +109,18 @@ export class ExoCitySession {
       const q = cityLocal(city, mul(surfaceFrame(v.at).up, radius));
       for (const f of s.foes) if (f.mode !== 'dead' && Math.hypot(f.x - q.x, f.z - q.z) <= techTuning.shock.reachM) { f.mode = 'recover'; f.since = s.tick; f.until = s.tick + techTuning.shock.machineTicks; }
     }
-    const next = stepCity(s, seconds, {at, inside, veiled: hunt.veiled, dodging: hunt.dodging, weapon: arm.struck ? undefined : weapon, quiet: arm.quiet, reachM: arm.reachM, arc: arm.arc, rangeM: arm.reachM, damage: arm.damage, holding: hunt.holding, still: !e.motion});
+    const next = stepCity(s, seconds, {at, inside, passage:life&&passage(life),veiled: hunt.veiled, dodging: hunt.dodging, weapon: arm.struck ? undefined : weapon, quiet: arm.quiet, reachM: arm.reachM, arc: arm.arc, rangeM: arm.reachM, damage: arm.damage, holding: hunt.holding, still: !e.motion});
     this.harm.push(...next.harm); this.cues.push(...next.cues);
     if (this.cues.length > 48) this.cues.splice(0, this.cues.length - 48);
     if (weapon && inside || s.level) this.fear = crowd.fearS;
     this.crowd(city, at, seconds);
-    if (this.reading && !this.post(city, at)) this.reading = null;
+    if (this.reading && (this.reading!==this.post(city,at)||s.level)) this.reading = null;
     for (const {type, id} of next.cues) {
       const say = words[type], f = s.foes.find(n => n.id === id);
+      if(life){
+        if(type==='alert')cityOffense(life,false);
+        if((type==='fall'||type==='silent')&&f&&!isWanted(f.kind))cityOffense(life,true);
+      }
       if (say) turn = {text: type === 'alert' ? alerts[s.level] : say[0], good: say[1]};
       if (type === 'fall' && f && isWanted(f.kind)) turn = {text: wantedIn(city, s.period).name + ' est à terre · Prélevez sa marque', good: true};
     }
@@ -109,7 +130,9 @@ export class ExoCitySession {
     }
     if (s.taking && s.taking.ticks >= contract.holdTicks) {
       const body = s.foes.find(f => f.id === s.taking!.id)!, called = this.register.contract?.city === city.id;
-      body.marked = true; s.taking = null; this.register = markWanted(this.register, s, jd);
+      body.marked=true;s.taking=null;
+      if(life&&!honorNotice(life,s.period))return turn;
+      this.register = markWanted(this.register, s, jd);
       turn = {text: called ? 'Avis honoré · ' + wantedIn(city, s.period).name : 'Marque prélevée · ' + wantedIn(city, s.period).name, good: true, kits: called ? contract.kits : 0, charge: contract.charge};
     }
     return turn;
@@ -118,6 +141,7 @@ export class ExoCitySession {
   private crowd(c: City, at: Spot, dt: number) {
     this.fear = Math.max(0, this.fear - dt);
     const keep = new Set<number>(), reach = cityTuning.peopleM;
+    const life=this.community,activity=life?residents(c,life).outside:1;
     c.lots.forEach((lot, i) => {
       if (lot.kind === 'jardin' || Math.hypot(lot.x - at.x, lot.z - at.z) > reach) return;
       keep.add(i);
@@ -127,11 +151,15 @@ export class ExoCitySession {
         return {block: i, ...onPavement(lot.x, lot.z, along), along, way: seed < .5 ? -1 : 1, speed: crowd.walkMps * (.75 + .6 * ((seed * 7) % 1)), stride: seed * 9, walk: .2, inside: 0, seed};
       }));
       for (const f of list) {
+        // Stable households have three watches. A curfew or a shortage
+        // changes who uses the street. People go through their nearest door.
+        const working=!life||Math.floor(f.seed*3)!==Math.floor(life.shift/4)%3;
+        const sheltered=(f.seed*59)%1>activity||!working;
         const scared = this.fear > 0 && Math.hypot(f.x - at.x, f.z - at.z) < crowd.fearM + 70 * f.seed;
-        if (scared) {
+        if (scared||sheltered) {
           // Doors stand in the middle of each side.
-          const door = Math.floor(f.along) + .5, left = door - f.along, step = crowd.runMps * dt / (BLOCK + 3.4);
-          if (Math.abs(left) > step) { f.along += Math.sign(left) * step; f.way = Math.sign(left); f.stride += crowd.runMps * dt * 2.6; f.walk = .7; }
+          const door = Math.floor(f.along) + .5, left = door - f.along, step = (scared?crowd.runMps:f.speed) * dt / (BLOCK + 3.4);
+          if (Math.abs(left) > step) { f.along += Math.sign(left) * step; f.way = Math.sign(left); f.stride += (scared?crowd.runMps:f.speed) * dt * 2.6; f.walk = scared?.7:.26; }
           else { f.inside = Math.min(1, f.inside + dt * 2); f.walk *= .8; }
         } else if (f.inside > 0) f.inside = Math.max(0, f.inside - dt * .5);
         else {
@@ -151,13 +179,27 @@ export class ExoCitySession {
     return i < 0 ? null : c.id + '#' + i;
   }
   /** The confirm key at a terminal: opens the notice, then takes it. */
-  consult(log: SpaceLog): {text: string; done: boolean} | null {
+  consult(log: SpaceLog,action?:CivicAction,time=0): {text: string; done: boolean} | null {
     const p = this.place(log), s = this.state;
     if (!p?.e.onFoot || !s) return null;
     const at = this.spot(s.city, p.e, p.radius), post = this.post(s.city, at);
     if (!post || s.level) return null;
-    if (this.reading !== post) { this.reading = post; return {text: '', done: false}; }
+    if(action&&this.reading!==post)return null;
+    if(action==='close'){this.reading=null;return {text:'',done:false};}
+    const life=this.community;
+    if(this.reading!==post){
+      this.reading=post;
+      if(life)openExchange(log,time);
+      return {text:'',done:false};
+    }
+    if(action){
+      if(!life||!log.charts?.exchange)return null;
+      const text=cityDeal(s.city,life,openExchange(log,time),Number(post.split('#').at(-1)),log.biosphere?.clock??0,action);
+      if(text&&(action==='dispatch'||action==='handOver'))this.reading=null;
+      return {text:text??'Offre indisponible · Vérifiez le stock et la soute.',done:!!text};
+    }
     this.reading = null;
+    if(life&&(life.claimed??-Infinity)>=s.period)return {text:'Marque déjà prélevée.',done:false};
     const after = takeContract(this.register, s.city.id, s.period);
     if (after === this.register) return {text: '', done: false};
     this.register = after;
@@ -167,13 +209,24 @@ export class ExoCitySession {
     if (this.locked || !this.store) return;
     const {visits, marks, contract} = this.register;
     // Nothing seen yet: a hunter who never met a city leaves no key behind.
-    try { if (visits.length || marks.length || contract || this.store.getItem(CITY_KEY) !== null) this.store.setItem(CITY_KEY, JSON.stringify(this.register)); this.failed = false; } catch { this.failed = true; }
+    try{
+      const current=this.store.getItem(CITY_KEY);
+      if(current!==this.baseline){this.failed=true;return;}
+      if(visits.length||marks.length||contract||current!==null){
+        const text=JSON.stringify(this.register);
+        if(text!==current){this.store.setItem(CITY_KEY,text);this.baseline=text;}
+      }
+      this.failed=false;
+    }catch{this.failed=true;}
   }
   scene(log: SpaceLog, veiled = false): CityScene | null {
     const p = this.place(log), near = p && this.nearest(p, cityTuning.drawM);
     if (!p || !near) return null;
     const mine = this.state?.city.id === near.city.id, s = mine ? this.state : null, at = this.spot(near.city, p.e, p.radius);
-    return {city: near.city, state: s, tick: s ? s.tick + s.units : 0, folk: mine ? [...this.folk.values()].flat() : [], reading: !!this.reading, aimed: s && p.e.onFoot ? cityAim(s, at, tuning.plasma.range)?.foe.id ?? null : null, veiled};
+    const life=mine?this.community:log.cityMemory?.find(v=>v.system===p.world.system&&v.id===near.city.id);
+    const folk=mine?[...this.folk.values()].flat():[];
+    if(life&&mine)folk.push(...shiftFolk(near.city,life));
+    return {city: near.city,life,state: s, tick: s ? s.tick + s.units : 0, folk, reading: !!this.reading, aimed: s && p.e.onFoot ? cityAim(s, at, tuning.plasma.range)?.foe.id ?? null : null, veiled};
   }
   readout(log: SpaceLog) {
     const p = this.place(log), near = p && this.nearest(p, p.e.onFoot ? cityTuning.signalM : cityTuning.overflyM);
@@ -183,12 +236,17 @@ export class ExoCitySession {
     const aim = s && inside ? cityAim(s, at, 60)?.foe : undefined, bearing = (q: {x: number; z: number}) => wrap(Math.atan2(q.x - at.x, q.z - at.z) - at.yaw);
     const show = (f: Foe) => ({id: f.id, kind: f.kind, name: isWanted(f.kind) && (hunted || s!.told) ? w.name : kindOf(f).name, note: kindOf(f).note, hp: f.hp / kindOf(f).hp, distance: Math.hypot(f.x - at.x, f.z - at.z), mode: f.mode, turn: bearing(f)});
     const banned = s?.foes.find(f => isWanted(f.kind)), body = s && e.onFoot ? fallenHere(s, at) : undefined, post = inside && s ? this.post(c, at) : null;
-    return {name: c.name, style: c.style as CityStyle, look: look.name, note: look.note, known: this.register.visits.some(v => v.id === c.id), distance, turn: wrap(way.bearing - e.heading), inside, roof: inside ? Math.round(at.y) : 0,
+    const life=s?this.community:undefined,ticks=log.biosphere?.clock??0,parcel=life?.parcel,dest=parcel&&c.posts[parcel.to];
+    const civic=life&&post&&this.reading===post&&log.charts?.exchange?
+      civicBoard(c,life,log.charts.exchange,Number(post.split('#').at(-1)),ticks):null;
+    const route=parcel&&dest?{place:gates[parcel.to],distance:Math.hypot(dest.x-at.x,dest.z-at.z),
+      turn:bearing(dest),seconds:Math.max(0,Math.ceil((parcel.until-ticks)/8)),arrived:post===c.id+'#'+parcel.to}:null;
+    return {civic,route,passage:life&&passage(life),name: c.name, style: c.style as CityStyle, look: look.name, note: look.note, known: this.register.visits.some(v => v.id === c.id), distance, turn: wrap(way.bearing - e.heading), inside, roof: inside ? Math.round(at.y) : 0,
       high: inside && Math.abs(at.y - roofAt(c, at.x, at.z)) < .6 && at.y > 4,
       level: s?.level ?? 0, alert: alerts[s?.level ?? 0], suspicion: s?.suspicion ?? 0, foe: aim ? show(aim) : null,
       wanted: hunted && banned && banned.mode !== 'dead' ? {...show(banned), name: w.name, lift: Math.round(banned.y - at.y)} : null,
       post: post ? {open: this.reading === post, blocked: !!s!.level} : null,
-      notice: post && this.reading === post ? {name: w.name, kind: cityTuning.foes[w.kind].name, note: cityTuning.foes[w.kind].note, taken: hunted, done: this.register.marks.some(m => m.city === c.id && m.period === period), lair: w.kind === 'tireur' ? 'Vu pour la dernière fois sur un toit' : 'Vu pour la dernière fois dans les jardins'} : null,
+      notice: post && this.reading === post ? {name: w.name, kind: cityTuning.foes[w.kind].name, note: cityTuning.foes[w.kind].note, taken: hunted, done: (life?.claimed??-Infinity)>=period||this.register.marks.some(m => m.city === c.id && m.period === period), lair: w.kind === 'tireur' ? 'Vu pour la dernière fois sur un toit' : 'Vu pour la dernière fois dans les jardins'} : null,
       gather: body ? {name: w.name, label: 'Prélever la marque', progress: s!.taking ? s!.taking.ticks / contract.holdTicks : 0} : null, warning: this.warning};
   }
 }

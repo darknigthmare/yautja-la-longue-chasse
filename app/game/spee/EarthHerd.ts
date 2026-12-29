@@ -1,18 +1,10 @@
 import * as T from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {ModelStream} from './modelStream.ts';
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type {EarthSpecies} from './planetEcology.ts';
 
-declare const SPEE_EMBEDDED: Record<string, string> | undefined;
-
-/** Sculpted bodies of the terrestrial fauna (scripts/blender/faune): true size, straight at rest, facing +z. */
-const files: Record<EarthSpecies, [adult: string, young: string]> = {
-  deer: ['cerf-de-virginie', 'cerf-jeune'], reindeer: ['renne', 'renne-jeune'], gazelle: ['gazelle', 'gazelle-jeune'],
-  boar: ['sanglier', 'sanglier-jeune'], ibex: ['bouquetin', 'bouquetin-jeune'], wolf: ['loup', 'loup'],
-};
-export const herdFile = (species: EarthSpecies, young: boolean) => files[species][Number(young)];
-export const herdFiles = [...new Set(Object.values(files).flat())];
-const address = (name: string) => typeof SPEE_EMBEDDED === 'undefined' ? '/game/models/faune/' + name + '.glb' : SPEE_EMBEDDED[name + '.glb'];
+import {herdFile, herdUrl} from './earthModels.ts';
+export {herdFile, herdFiles} from './earthModels.ts';
 
 const {atan2, acos, asin, sin, cos, hypot} = Math, {clamp, lerp} = T.MathUtils;
 /** Where a foot goes: metres ahead of its rest place, and height of the ground plus the lift. */
@@ -85,19 +77,13 @@ function living(m: T.MeshStandardMaterial, ears: number[]) {
 /** The herd around the hunter: one skinned body per animal, taken from a small reserve. */
 export class EarthHerd {
   readonly root = new T.Group();
-  private readonly kinds = new Map<string, Kind | null>();
+  private readonly kinds = new Map<string, Kind>();
   private readonly bodies: Body[] = [];
   private readonly owners = new Map<string, Body>();
   private readonly spare = new T.Object3D();
-  private gone = false;
+  private readonly files = new ModelStream();
   constructor() { this.root.name = 'Corps sculptés'; }
 
-  /** Reads the file once. Until it is there, the caller draws its simple body. */
-  private request(name: string) {
-    this.kinds.set(name, null);
-    if (typeof window === 'undefined') return;
-    new GLTFLoader().loadAsync(address(name)).then(g => { if (!this.gone) this.adopt(name, g.scene); }, () => undefined);
-  }
   /** Measures a loaded body: where its feet stand and how far its muzzle reaches. */
   adopt(name: string, scene: T.Object3D) {
     const feet = new Map<string, number>(), sum = new Map<string, [number, number]>(), nose = new T.Vector3(0, 0, -9);
@@ -146,7 +132,7 @@ export class EarthHerd {
   /** The body of an animal, or nothing while its file is on its way. */
   take(id: string, species: EarthSpecies, young: boolean): Body | null {
     const name = herdFile(species, young), kind = this.kinds.get(name);
-    if (kind === undefined) this.request(name);
+    if (kind === undefined) this.files.request(herdUrl(name), model => this.adopt(name, model));
     if (!kind) return null;
     let body = this.owners.get(id);
     if (body?.name !== name || body.used) {
@@ -189,16 +175,13 @@ export class EarthHerd {
   }
 
   dispose() {
-    this.gone = true; this.root.removeFromParent();
+    this.root.removeFromParent();
     const held = new Set<{dispose(): void}>();
     for (const b of this.bodies) {
       held.add(b.coat); held.add(b.glow);
-      for (const m of b.levels) { held.add(m.geometry); held.add(m.skeleton); }
+      for (const m of b.levels) { held.add(m.skeleton); }
     }
-    for (const kind of this.kinds.values()) kind?.scene.traverse(o => {
-      const mesh = o as T.SkinnedMesh; if (!mesh.isMesh) return;
-      const m = mesh.material as T.MeshStandardMaterial; held.add(mesh.geometry); held.add(m); if (m.map) held.add(m.map); if (m.normalMap) held.add(m.normalMap);
-    });
+    this.files.dispose();
     for (const thing of held) thing.dispose();
     this.bodies.length = 0; this.kinds.clear(); this.owners.clear(); this.root.clear();
   }

@@ -1,6 +1,9 @@
 import { cubeKey, cubeNeighbor, cubeTile, cubeTilePoint, advanceGeo, inverseGeo, type CubeTile, type LatLon } from './planetGeodesy.ts';
 import { surfacePoint, surfaceBiome } from './planetSurface.ts';
 import { planetDemRevision } from './planetDEM.ts';
+import {settlements} from './earthSettlement.ts';
+import {worldCover} from './worldCover.ts';
+import {estimateRevision,estimateAt,groundAt,townAt} from './streamedRegions.ts';
 import { cityDistrict, cityRoof, streamedRegions } from './planetObstacles.ts';
 import { localRegions } from './osm.ts';
 import type { Site } from './geo.ts';
@@ -106,7 +109,7 @@ const stationary={x:0,y:0,stride:0};
 // relief / urban coverage changes, never once per animal or footprint.
 const admissions=new Map<string,{signature:string;last:number}>();
 function admissible(b:Band){
-  const signature=[planetDemRevision(),...[...streamedRegions.values(),...localRegions.values()].map(s=>s.bounds.join(','))].join('/');
+  const signature=[planetDemRevision(),estimateRevision(),...[...streamedRegions.values(),...localRegions.values()].map(s=>s.bounds.join(','))].join('/');
   const prev=admissions.get(b.id);
   if(prev?.signature===signature)return prev.last;
   const camps=b.route!.camps;
@@ -191,7 +194,9 @@ function habitat(tile:CubeTile):Band|null {
   if(p.lat< -58||p.lat>75)return null;
   const h=surfacePoint(p.lat,p.lon);
   if(h.wet||h.shore<12||h.height>4300)return null;
-  const biome=surfaceBiome(p.lat,p.lon,h.height);
+  const terrain=groundAt(p.lat,p.lon)?.kind;
+  if(terrain==='built'||terrain==='water'||terrain==='ice')return null;
+  const biome=terrain==='forest'||terrain==='wetland'?terrain:terrain==='field'||terrain==='grass'?'grass':surfaceBiome(p.lat,p.lon,h.height,false);
   const species=biome==='desert'?'gazelle':biome==='mountain'?'ibex':
     p.lat>61?'reindeer':biome==='wetland'||(biome==='forest'&&random(seed+3)<.43)?'boar':'deer';
   if(biome==='ice'||biome==='ocean'||density>(biome==='desert'?.21:biome==='mountain'?.27:.39))return null;
@@ -204,7 +209,16 @@ function habitat(tile:CubeTile):Band|null {
     clock:random(seed+6),life:h.shore<60?48:biome==='wetland'?60:biome==='desert'?95:180};
 }
 
-function urban(p:LatLon) {return cityDistrict(p.lat,p.lon)!==null;}
+function urban(p:LatLon) {
+  const ground=groundAt(p.lat,p.lon);
+  if(ground?.kind==='built'||ground?.kind==='water')return true;
+  if(estimateAt(p.lat,p.lon)&&cityRoof(p.lat,p.lon,6)!==null)return true;
+  if(ground?.kind==='forest'||ground?.kind==='scrub'||ground?.kind==='field'||ground?.kind==='wetland'){
+    return !!townAt(p.lat,p.lon)||cityRoof(p.lat,p.lon,4)!==null;
+  }
+  const district=settlements.at(p.lat,p.lon);
+  return !!district&&(district.urban||district.rank>=5)||cityDistrict(p.lat,p.lon)!==null;
+}
 
 function neighbours(centre:CubeTile,previous:Map<string,Band|null>) {
   const next=new Map<string,Band|null>();
@@ -537,7 +551,7 @@ export class PlanetEcology {
     this.summary=null;
     if(f.agl>=240||f.lat< -59||f.lat>76)return {animals,tracks};
     const tile=cubeTile(f,LEVEL),key=cubeKey(tile);
-    const revision=planetDemRevision();
+    const revision=planetDemRevision()+worldCover.revision()+settlements.revision();
     if(revision!==this.revision){
       this.revision=revision;
       this.bands.clear();

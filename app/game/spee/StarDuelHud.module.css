@@ -44,3 +44,10 @@
   .call {bottom:104px}
   .note {top:22%;font-size:14px}
 }
+
+.range{position:absolute;left:var(--gutter);bottom:185px;display:grid;gap:4px;padding:8px 12px;color:#ffe1b9;background:#071319c9;font:12px/1.35 ui-monospace,monospace;letter-spacing:.04em}
+.range b{font-weight:500;color:#dbe5e8}
+.range[data-duel-lock=true]{box-shadow:inset 2px 0 #89efdc;color:#89efdc}
+@media (pointer:coarse),(max-width:900px),(max-height:535px){.range{display:none}}
+@media (max-height:635px){.keys{bottom:38px;gap:4px}.keys button{min-height:32px}}
+@media (max-width:530px){.keys{gap:4px}.keys button{min-height:36px;font-size:12px;padding:4px 8px}}

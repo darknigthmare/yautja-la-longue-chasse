@@ -1,20 +1,24 @@
+import {towTime} from './wreckOrbit';
+import {digDepth} from './digSites';
 import type {SpaceLog} from './space';
 import {resumeHabitats,validBiosphere,type Biosphere} from './biosphere';
 import {starSystem} from './starCatalog';
 import type {ExoGallery} from './exoTerrain';
 
-type WorldEdits=Pick<SpaceLog,'exoDigs'|'exoGalleries'|'biosphere'>;
+type WorldEdits=Pick<SpaceLog,'exoDigs'|'exoGalleries'|'biosphere'|'cityMemory'|'derelicts'>;
 // One immutable page per inactive star system. No terrain buffers, render
 // objects, campaign inventory or live quest handles belong in these pages.
 export type SystemPage={system:string;generator:string;version:1;data:string};
 export const SHELF_BYTES=6*1024*1024;
 export const SHELF_COUNT=192;
 const utf8=new TextEncoder();
-const fields=['exoDigs','exoGalleries','biosphere'];
+const fields=['derelicts','cityMemory','exoDigs','exoGalleries','biosphere'];
 const generator=(id:string)=>starSystem(id)?.generator??'atlas-1';
 const habitatKeys=['regions','archive','soils','history'] as const;
-function systems(data:WorldEdits){
+export function systems(data:WorldEdits){
   const ids=new Set<string>();
+  for(const w of data.derelicts??[])ids.add(w.system);
+  for(const c of data.cityMemory??[])ids.add(c.system);
   for(const d of data.exoDigs??[])ids.add(d.system);
   for(const g of data.exoGalleries??[])ids.add(g.system);
   for(const k of habitatKeys)for(const h of data.biosphere?.[k]??[])ids.add(h.system);
@@ -40,6 +44,10 @@ function works(data:WorldEdits,system:string){
 function select(data:WorldEdits,system:string):WorldEdits{
   const life=data.biosphere;
   const page:WorldEdits=works(data,system);
+  const hulls=data.derelicts?.filter(w=>w.system===system);
+  if(hulls?.length)page.derelicts=hulls;
+  const cities=data.cityMemory?.filter(c=>c.system===system);
+  if(cities?.length)page.cityMemory=cities;
   if(life){
     const same=(h:{system:string})=>h.system===system;
     const bio:Biosphere={regions:life.regions.filter(same),clock:life.clock??0,fraction:life.fraction};
@@ -58,7 +66,7 @@ type Validate=(page:WorldEdits)=>boolean;
 // without revalidating and regenerating all the star systems each time.
 const checked=new Map<string,{system:string;clock:number;generator:string}>();
 let cached=0;
-function validPage(p:SystemPage,clock:number,validate:Validate){
+export function validPage(p:SystemPage,clock:number,validate:Validate){
   if(!p||typeof p!=='object'||Array.isArray(p)||Object.keys(p).length!==4||p.version!==1||
     typeof p.system!=='string'||typeof p.data!=='string'||typeof p.generator!=='string')return false;
   const hit=checked.get(p.data);
@@ -92,12 +100,13 @@ export function validMemory(log:SpaceLog,validate:Validate){
   }catch{return false;}
 }
 
-// Commit only on atmospheric entry. A cancelled jump or a close fly-by
+// Commit only on atmospheric entry or an explicit distress survey. A cancelled jump or a close fly-by
 // must never evict a surface or apply offscreen time twice.
-export function openSystem(log:SpaceLog,id:string,validate:Validate){
-  if(log.exo||!starSystem(id))return false;
+export function openSystem(log:SpaceLog,id:string,validate:Validate,cold?:SystemPage){
+  if(log.exo||log.boarding||!starSystem(id))return false;
   const ids=systems(log),pages=log.systemArchive??[];
-  const from=pages.find(p=>p.system===id);
+  if(cold&&cold.system!==id)return false;
+  const from=pages.find(p=>p.system===id)??(!ids.has(id)?cold:undefined);
   if(!from&&(!ids.size||ids.size===1&&ids.has(id)))return true;
   const next=pages.filter(p=>p!==from);
   for(const system of ids)if(system!==id){
@@ -117,7 +126,7 @@ export function openSystem(log:SpaceLog,id:string,validate:Validate){
     }
     const candidate={...active,systemArchive:next.length?next:undefined};
     if(!validMemory(candidate as SpaceLog,validate))return false;
-    delete log.exoDigs;delete log.exoGalleries;delete log.biosphere;delete log.systemArchive;
+    delete log.derelicts;delete log.cityMemory;delete log.exoDigs;delete log.exoGalleries;delete log.biosphere;delete log.systemArchive;
     Object.assign(log,active);
     if(next.length)log.systemArchive=next;
     return true;
@@ -128,9 +137,18 @@ export function systemReport(log:SpaceLog){
   function details(id:string,d:WorldEdits,dormant:boolean){
     const life=d.biosphere,sites=new Set<string>();
     const row={id,name:starSystem(id)?.name??id,dormant,bodies:0,digs:0,galleries:0,depth:0,
+      cities:0,population:0,works:0,routes:0,couriers:0,rescued:0,towed:0,
       regions:0,animals:0,births:0,generation:0,lineages:0,evacuations:0,patches:0,
       seconds:Math.max(0,((log.biosphere?.clock??0)-(life?.clock??0))/8)};
-    for(const h of d.exoDigs??[])if(h.system===id){sites.add(h.body);row.digs++;row.depth+=h.depth;}
+    for(const w of d.derelicts??[])if(w.system===id){
+      sites.add(w.body);row.couriers++;if(w.settled)row.rescued++;
+      if(w.tender===towTime&&w.on.includes('tow'))row.towed++;
+    }
+    for(const c of d.cityMemory??[])if(c.system===id){
+      sites.add(c.body);row.cities++;row.population+=c.population;row.routes+=c.trips;
+      for(let bits=c.works;bits>0;bits>>=1)row.works+=bits&1;
+    }
+    for(const h of d.exoDigs??[])if(h.system===id){sites.add(h.body);row.digs+=1+(h.samples?.length??0);row.depth+=digDepth(h);}
     for(const h of d.exoGalleries??[])if(h.system===id){sites.add(h.body);row.galleries+=1+(h.wings?.length??0);}
     for(const k of habitatKeys)for(const h of life?.[k]??[])if(h.system===id){
       row.regions++;sites.add(h.body);row.births+=h.births;row.evacuations+=h.evacuations??0;

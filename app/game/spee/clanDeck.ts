@@ -1,14 +1,16 @@
+import {inVivarium,vivarium,vivariumObstacle} from './vivariumPlan';
 import data from './data/clanDeck.json';
 
 /** The clan ship aft of the hangar, in the metres of the hangar itself: bow towards -z, port towards -x.
  * One corridor leads to the round trophy room; the bridge opens to port, the great hall lies astern. */
 export const clanDeck = data;
-export type ClanRoom = 'spine' | 'trophies' | 'west' | 'bridge' | 'south' | 'hall' | 'passage' | 'forge' | 'hold' | 'quarters' | 'medical' | 'archives' | 'armory' | 'engine' | 'lock' | 'caisson';
+export type ClanRoom = 'vivarium' | 'spine' | 'trophies' | 'west' | 'bridge' | 'south' | 'hall' | 'passage' | 'forge' | 'hold' | 'quarters' | 'medical' | 'archives' | 'armory' | 'engine' | 'lock' | 'caisson';
 const {gate, spine, trophies, west, bridge, south, service, plant, hall, body} = data;
 const between = (v: number, a: number, b: number) => v >= a && v <= b;
 
 /** Which space holds this point, walls included in none. */
 export function clanRoom(x: number, z: number, r = 0): ClanRoom | null {
+  if (inVivarium(x,z,r)) return 'vivarium';
   if (Math.hypot(x - trophies.x, z - trophies.z) <= trophies.radius - r ||
     between(x, trophies.alcove.from, trophies.alcove.to - r) && Math.abs(z - trophies.z) <= trophies.alcove.half - r) return 'trophies';
   if (Math.hypot(x - hall.x, z - hall.z) <= hall.radius - r) return 'hall';
@@ -46,7 +48,7 @@ export const fixtures=[
   {room:'armory',x:-23.9,z:58.7,w:4.7,d:1.55},{room:'archives',x:-32,z:58.8,w:5.4,d:2},
   {room:'engine',x:23.9,z:59,w:4.4,d:2.55},{room:'caisson',x:34.2,z:58.8,w:2.35,d:1.96},
 ] as const;
-export const serviceNames = {medical:'Infirmerie', forge:'Forge', hold:'Soute', quarters:'Quartiers',armory:'Armurerie',archives:'Archives',engine:'Machines',lock:'Sas',caisson:'Caisson extérieur'} as const;
+export const serviceNames = {vivarium:'Vivier',medical:'Infirmerie', forge:'Forge', hold:'Soute', quarters:'Quartiers',armory:'Armurerie',archives:'Archives',engine:'Machines',lock:'Sas',caisson:'Caisson extérieur'} as const;
 export type Hatch={pressure:number;cycle:'vent'|'fill'|null};
 export function openHatch(h:Hatch|undefined,outer:boolean){
   if(!h)return !outer;
@@ -61,12 +63,15 @@ export function sealed(x:number,z:number,r:number,h?:Hatch,underway=false){
 const furniture=[...benches,...fixtures];
 /** Aft of the hangar, everything that is not a room is hull. */
 export function clanBlocked(x: number, z: number, r = body,h?:Hatch,underway=false) {
-  return !clanRoom(x, z, r)||sealed(x,z,r,h,underway)||
+  const room=clanRoom(x,z,r);
+  if(room==='vivarium')return vivariumObstacle(x,z,r);
+  return !room||sealed(x,z,r,h,underway)||
     furniture.some(b=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r) || obstacles.some(o => Math.hypot(x - o.x, z - o.z) < o.r + r);
 }
 /** Height free above the deck, for the camera. */
 export function clanRoof(x: number, z: number) {
   switch (clanRoom(x, z)) {
+    case 'vivarium':return x<vivarium.left?3.5:vivarium.height-.5;
     case 'archives':case 'armory':case 'engine':case 'lock':case 'caisson':
     case 'medical': case 'forge': case 'hold': case 'quarters': return service.high-.4;
     case 'trophies': return trophies.high - 1.7;

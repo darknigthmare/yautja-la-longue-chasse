@@ -1,4 +1,15 @@
-import {openSystem} from './systemMemory';
+import {struckSoil,digVersion,DIG_LIMIT,digsOn,editSites,validCluster} from './digSites';
+import type {RegionResidentVisitV68} from '../systems/homeworldRegionsV68';
+import {across,depositAt} from './regionalRelief';
+import {sceneryContact} from './regionalScenery';
+import {stationContact} from './regionalStations';
+import {marshContact} from './marshBanks';
+import type {HunterSpeeder} from '../systems/hunterSpeeder';
+import {waysideBlocked} from './regionalLand';
+import {tenderInWay,type Visit} from './guestPath';
+import {validCommunities} from './cityLife';
+import {validDerelicts} from './boardingSave';
+import {openSystem,type SystemPage} from './systemMemory';
 import relief from './data/exoRelief.json';
 import exoIdentityData from './data/exoIdentity.json';
 import exoMountsData from './data/exoMounts.json';
@@ -18,13 +29,13 @@ export type {ExoDig,ExoGallery} from './exoTerrain';
 
 const {stream:water}=exoIdentityData;
 const {ride:reins}=exoMountsData;
-export type ExoAction='land'|'interact'|'dig'|'bore'|'carve'|'collapse';
+export type ExoAction='land'|'interact'|'dig'|'bore'|'carve'|'collapse'|'trench'|'backfill';
 type Skiff=ExoPoint&{heading:number};
 export type ExoSurface=Skiff&{
   body:string;phase:'approach'|'flight'|'landed'|'foot'|'ascent';onFoot:boolean;underground?:boolean;
   pitch:number;altitude:number;floor:number;motion:number;alert:number;ship:Skiff|null;
 };
-export const DIG_LIMIT=128;
+export {DIG_LIMIT} from './digSites';
 export const BOARD_RANGE=12;
 export const LAND_HEIGHT=40;
 const pi=Math.PI;
@@ -55,13 +66,13 @@ export function drillSite(e:ExoSurface,b:StarNode){
   const {lat,lon}=travel(e,e.heading,5,b.radius);
   return {lat,lon};
 }
-export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
+export function exoCommand(log:SpaceLog,action:ExoAction,cold?:SystemPage,protectedSites:readonly ExoPoint[]=[]):boolean{
   const f=log.interstellar,b=f&&starLanding(f),e=log.exo;
   if(!f||!b||log.interior)return false;
   const block=(message:string)=>{f.warning=message;return false;};
   if(!e){
     if(action!=='land')return false;
-    if(!openSystem(log,f.systemId,validWorks))return block('Archive du système indisponible ou pleine. Les traces restent conservées.');
+    if(!openSystem(log,f.systemId,validWorks,cold))return block('Archive du système indisponible ou pleine. Les traces restent conservées.');
     log.exo=arrive(f,b,log.exoDigs);
     return true;
   }
@@ -71,7 +82,8 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
   const passage=e.onFoot&&terrain.passage(e,e.underground);
   const remains=()=>ruinHere({system:f.systemId,body:b.id},e,terrain);
   // Whoever built these stones, nobody digs under them.
-  if((action==='bore'||action==='dig')&&!passage&&remains())return block('Vestiges sous vos pieds. Le forage reste au repos.');
+  if((action==='trench'||action==='backfill')&&passage)return block('Revenez à la surface pour terrasser.');
+  if((action==='bore'||action==='dig'||action==='trench')&&!passage&&remains())return block('Vestiges sous vos pieds. Le forage reste au repos.');
   if((action==='bore'||action==='dig')&&!passage&&terrain.builtOver(e,12))return block('Dalle de la cité sous vos pieds. Le forage reste au repos.');
   if(action==='carve'||action==='collapse')return excavateGallery(log,terrain,false,action);
   if(action==='bore'||action==='dig'&&passage){
@@ -79,30 +91,33 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
     if(changed&&!passage)disturbBiosphere(log,log.exoGalleries![log.exoGalleries!.length-1]);
     return changed;
   }
-  if(action==='dig'){
+  if(action==='dig'||action==='trench'||action==='backfill'){
     if(b.id==='earth')return block('Le terrain terrestre reste protégé.');
     if(!e.onFoot||!e.ship)return block('Le forage se commande à pied.');
-    const site=drillSite(e,b);
-    if(ruinHere({system:f.systemId,body:b.id},site,terrain)||terrain.builtOver(site,CUT_RADIUS))
-      return block('Sol protégé. Décalez le forage.');
-    if(rangeTo(site,e.ship,b.radius).distance<6+CUT_RADIUS)return block('Forage bloqué sous le train de pose.');
-    if(terrain.passages.some(g=>g.distance(site)<CUT_RADIUS+GALLERY_WIDTH))
-      return block('Forage bloqué à proximité de la galerie.');
-    const cuts=log.exoDigs??=[];
-    const previous=cuts.find(d=>d.body===b.id&&d.system===f.systemId&&rangeTo(site,d,b.radius).distance<.85);
-    if(previous){
-      if(previous.depth===6)return block('Profondeur maximale atteinte.');
-      previous.depth+=2;
-    }else{
-      if(cuts.length>=DIG_LIMIT)return block('Mémoire de forage pleine. Les traces existantes sont conservées.');
-      cuts.push({...site,system:f.systemId,body:b.id,depth:2});
+    const fill=action==='backfill',sites=action==='trench'?
+      Array.from({length:6},(_,i)=>travel(e,e.heading,5+i*2,b.radius)):[drillSite(e,b)];
+    const world={system:f.systemId,body:b.id};
+    for(const site of sites){
+      if(!fill&&(ruinHere(world,site,terrain)||terrain.taken(site,CUT_RADIUS)))return block('Sol protégé. Décalez le forage.');
+      if(rangeTo(site,e.ship,b.radius).distance<6+CUT_RADIUS)return block('Forage bloqué sous le train de pose.');
+      if(terrain.passages.some(g=>g.distance(site)<CUT_RADIUS+GALLERY_WIDTH))
+        return block('Forage bloqué à proximité de la galerie.');
+      if(protectedSites.some(p=>rangeTo(p,site,b.radius).distance<5+CUT_RADIUS))return block('Zone occupée par un camp.');
     }
-    // A repeat may deepen an existing rim under the walker if the new
-    // targeting point was slightly offset from the original centre.
-    e.floor=makeTerrain(b,cuts,f.systemId).sample(e);
+    const change=editSites(log.exoDigs,f.systemId,b.id,b.radius,sites,fill);
+    if(!change)return block('Les chantiers sont pleins. Remblayez une fosse pour libérer du terrain.');
+    if(!change.delta)return block(fill?'Visez une fosse à 5 m.':'Profondeur maximale atteinte.');
+    const from=digVersion(log.exoDigs);
+    if(change.next.length)log.exoDigs=change.next;else delete log.exoDigs;
+    struckSoil(e,{from,to:digVersion(log.exoDigs),marks:change.marks,at:f.time,fill});
+    e.floor=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries).footing(e);
     e.alert=6;
-    disturbBiosphere(log,site);
-    f.warning='Forage effectué · '+(previous?.depth??2)+' m';
+    if(!fill){
+      disturbBiosphere(log,sites[0]);
+      if(sites.length>1)disturbBiosphere(log,sites.at(-1)!);
+    }
+    f.warning=fill?(change.deepest?'Remblai · Profondeur '+change.deepest+' m':'Sol rétabli à cet endroit'):
+      (action==='trench'?'Tranchée de 10 m':'Forage effectué')+' · '+change.deepest+' m';
     return true;
   }
   if(e.onFoot&&e.ship){
@@ -132,7 +147,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
   if(terrain.builtOver(e,130))return block('Espace aérien de la cité. Posez-vous hors de ses murs.');
   if(remains())return block('Vestiges sous la zone de pose. Décalez la navette.');
   if(!clearOfGalleries(terrain,e))return block('Galerie sous la zone de pose. Décalez la navette.');
-  if(log.exoDigs?.some(d=>d.body===b.id&&d.system===f.systemId&&rangeTo(e,d,b.radius).distance<6+CUT_RADIUS))
+  if(digsOn(log.exoDigs,f.systemId,b.id).some(d=>rangeTo(e,d,b.radius).distance<6+CUT_RADIUS))
     return block('Sol excavé sous le train. Décalez la navette.');
   e.phase='landed';e.pitch=0;e.altitude=0;e.motion=0;
   return true;
@@ -141,11 +156,12 @@ export function exoCommand(log:SpaceLog,action:ExoAction):boolean{
 /** Vertical assistance is interruptible. The pilot retains lateral control
  * through both crossings. Altitude is clearance above the edited heightfield,
  * including at zero clearance on foot. */
-function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
+function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number,guest?:Visit|null,indoors=false,visits?:readonly RegionResidentVisitV68[],parked?:HunterSpeeder){
   const e=log.exo!,f=log.interstellar!;
   f.time+=dt;
   stepTraffic(f,dt);
   e.alert=Math.max(0,e.alert-dt);
+  if(indoors)return; // Street and orbital clocks run, the threshold is fixed.
   const lift=clamp(c.lift,-1,1);
   if(e.phase==='landed'&&lift<=0)return;
   exoLook(e,c.yaw*dt,c.pitch*dt);
@@ -195,10 +211,27 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
     e.motion*=ds/Math.hypot(ds,trial.height-e.floor)*(trial.underground?1:rise>walkSlope?upFactor:rise<-walkSlope?downFactor:1);
     const at=mul(surfaceFrame(e).up,b.radius);
     if(!trial.underground&&Math.abs(terrain.stream(at.x,at.y,at.z))<1)e.motion*=water.wade;
+    if(!trial.underground&&terrain.country?.world.settled){
+      const p=terrain.country.local(at.x,at.y,at.z);
+      if(p.far<terrain.country.edge)e.motion*=depositAt(p.x,p.z)?.traction??1;
+    }
     next=travel(e,bearing,e.motion*dt,radius);
     const step=terrain.step(e,next,e.underground);
     if(!step.allowed||e.ship&&rangeTo(next,e.ship,b.radius).distance<6){e.motion=0;return;}
     if(!step.underground){
+      const country=terrain.country;
+      if(country&&(country.world.settled||guest&&country.world.id==='carriere')){
+        const place=(p:ExoPoint)=>{
+          const {x,y,z}=surfaceFrame(p).up,r=country.radius;
+          return country.local(x*r,y*r,z*r);
+        };
+        const target=place(next);
+        if(target.far<country.edge){
+          const from=place(e);
+          if(country.world.settled?across(from,target)||stationContact(from,target)||waysideBlocked(from,target,visits)||marshContact(from,target,parked)||sceneryContact(country,from,target)
+            :guest&&tenderInWay(guest,from,target)){e.motion=0;return;}
+        }
+      }
       const near=ruinHere({system:f.systemId,body:b.id},next,terrain);
       if(near&&ruinBlocks(near,e,next,b.radius)){e.motion=0;return;}
     }
@@ -211,12 +244,12 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number){
 }
 
 /** An active hunt passes its controller so that engaged animals are steered once. */
-export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:ResidentControl,around?:Surroundings){
+export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:ResidentControl,around?:Surroundings,guest?:Visit|null,indoors=false,visits?:readonly RegionResidentVisitV68[],parked?:HunterSpeeder){
   const b=log.interstellar&&starLanding(log.interstellar);
   if(!b||log.exo?.body!==b.id||seconds<=0||
     ![seconds,c.yaw,c.pitch,c.lift,c.right,c.forward].every(Number.isFinite))return;
   const duration=Math.min(60,seconds),steps=Math.ceil(duration*60);
-  for(let i=0;i<steps&&log.exo;i++)tick(log,b,c,duration/steps);
+  for(let i=0;i<steps&&log.exo;i++)tick(log,b,c,duration/steps,guest,indoors,visits,parked);
   stepBiosphere(log,duration,controlled,around);
 }
 
@@ -243,11 +276,12 @@ function finite(v:number,lo:number,hi:number){return Number.isFinite(v)&&v>=lo&&
 const record=(o:object,n:number)=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===n;
 const point=(p:ExoPoint)=>finite(p.lat,-90,90)&&finite(p.lon,-180,180);
 function validDig(d:ExoDig){
-  if(!record(d,5)||!point(d)||![2,4,6].includes(d.depth)||typeof d.system!=='string'||typeof d.body!=='string')return false;
+  if(!record(d,d?.samples===undefined?5:6)||!point(d)||![2,4,6].includes(d.depth)||typeof d.system!=='string'||typeof d.body!=='string')return false;
   const b=starSystem(d.system)?.bodies.find(node=>node.id===d.body);
-  return b?.kind==='planet'||b?.kind==='moon';
+  return !!b&&b.id!=='earth'&&(b.kind==='planet'||b.kind==='moon')&&validCluster(d,b.radius);
 }
-export function validWorks(log:Pick<SpaceLog,'exoDigs'|'exoGalleries'>){
+export function validWorks(log:Pick<SpaceLog,'exoDigs'|'exoGalleries'|'cityMemory'|'biosphere'|'derelicts'>){
+  if(!validCommunities(log)||!validDerelicts(log.derelicts))return false;
   const digs=log.exoDigs;
   if(digs!==undefined&&(!Array.isArray(digs)||digs.length>DIG_LIMIT||!digs.every(validDig)))return false;
   return validGalleries(log.exoGalleries);
@@ -257,7 +291,7 @@ export function validExo(log:SpaceLog):boolean{
   if(!validWorks(log))return false;
   if(e===undefined)return true;
   const b=f&&starLanding(f);
-  if(!b||!f||log.interior||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,e?.underground===undefined?12:13)||!point(e)||b.id!==e.body||
+  if(!b||!f||log.interior||log.boarding||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,e?.underground===undefined?12:13)||!point(e)||b.id!==e.body||
     !['approach','ascent','flight','landed','foot'].includes(e.phase)||!finite(e.heading,-pi,pi)||
     !finite(e.pitch,-1.28,1.26)||!finite(e.alert,0,6)||!finite(e.altitude,0,b.radius*2+1000)||
     !finite(e.floor,-relief.floorLimit,relief.floorLimit)||!validFloor(log,b)||

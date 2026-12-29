@@ -1,3 +1,4 @@
+import {worldCover} from './worldCover.ts';
 import {earthBudget} from './earthBudget.ts';
 import {setGlobeDetailOnline} from './globeDetail.ts';
 import {planetStreets} from './planetStreets.ts';
@@ -20,6 +21,7 @@ export function startEarthSources(eco:boolean){
   earthBudget.quality(eco);
   earthBudget.pause(false);
   setGlobeDetailOnline(!!(enabled&1));
+  worldCover.toggle(!!(enabled&1));
   setPlanetDEMOnline(!!(enabled&4));
   if(enabled&2)planetStreets.select('world');
   else planetStreets.close();
@@ -30,7 +32,7 @@ export function chooseRelief(on:boolean){
 }
 export function chooseSatellite(on:boolean){
   remember(1,on);
-  setGlobeDetailOnline(on);
+  setGlobeDetailOnline(on);worldCover.toggle(on);
 }
 export function chooseStreets(files:'world'|ArrayLike<File>|null){
   if(files===null||files==='world')remember(2,files==='world');

@@ -1,5 +1,7 @@
 import * as T from 'three';
+import {cannonMouths} from './duelSockets';
 import { Panels } from './models.ts';
+import {partState,type ShipParts} from './starDamage';
 import type { Jets } from './Propulsion';
 
 type Point=[number,number,number];
@@ -386,6 +388,18 @@ export class Carrier {
   constructor(){
     const b=new Plating(),guides=new Panels();
     gate(b,guides);
+    // Recessed plasma tubes above the approach chevrons, clear of the airlock.
+    const [x,y,z]=cannonMouths.carrier;
+    for(const s of sides){
+      const tube=(r:number,length:number,depth:number,colour:number,open=false)=>
+        b.add(new T.CylinderGeometry(r*.96,r,length,16,1,open).rotateX(Math.PI/2),colour,x*s,y,z+depth);
+      tube(1.7,6,6.1,iron);
+      tube(1.22,5,3.8,black);
+      for(let i=0;i<5;i++)tube(1.26+i*.08,.31,1.3+.68*i,i%2?steel:bronze,true);
+      tube(.99,1.45,.725,steel,true);
+      b.add(new T.CircleGeometry(.82,18).rotateY(Math.PI),ice,x*s,y,z+.38,true);
+      b.add(new T.RingGeometry(.98,1.18,20).rotateY(Math.PI),bronze,x*s,y,z);
+    }
     spine(b);
     for(const s of sides){
       wing(b,s);
@@ -412,7 +426,19 @@ export class Carrier {
       shader.uniforms.aboard=this.aboard;
       shader.vertexShader='varying vec3 plate;\n'+shader.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\n plate=position;');
-      shader.fragmentShader='varying vec3 plate;uniform float aboard;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+      shader.fragmentShader=`varying vec3 plate;uniform float aboard;
+        float skinHash(vec2 q){
+          vec3 a=fract(vec3(q.xyx)*vec3(.1031,.103,.0973));
+          a+=dot(a,a.yzx+33.33);
+          return fract((a.x+a.y)*a.z);
+        }
+        float skinGrain(vec2 q){
+          vec2 n=floor(q),p=fract(q);p=p*p*(3.-2.*p);
+          return mix(mix(skinHash(n),skinHash(n+vec2(1.,0.)),p.x),
+                     mix(skinHash(n+vec2(0.,1.)),skinHash(n+1.),p.x),p.y);
+        }
+        float plateRidge=0.;
+      `+shader.fragmentShader.replace('#include <color_fragment>',`
         #include <color_fragment>
         if(aboard*plate.z>21.)discard;
         vec2 st=vec2(plate.z*.091+plate.y*.041,abs(plate.x)*.063+plate.y*.026);
@@ -421,6 +447,41 @@ export class Carrier {
         vec2 seam=(1.-smoothstep(vec2(.005),.007+fw,d))*(1.-smoothstep(vec2(.03),vec2(.35),fw));
         float tile=fract(sin(dot(mod(floor(st+.5),32.),vec2(17.2,91.3)))*461.21);
         diffuseColor.rgb*=.88+.12*tile-.36*max(seam.x,seam.y);
+        // Metre-sized outer plating and hairline fasteners. Only the near
+        // view pays for the smaller detail. Fades before the Nyquist limit.
+        vec3 dx=dFdx(plate),dy=dFdy(plate);
+        float px=max(length(dx),length(dy));
+        vec3 axis=abs(cross(dx,dy));
+        vec2 face=axis.y>max(axis.x,axis.z)?plate.xz:(axis.x>axis.z?plate.zy:plate.xy);
+        float fade=1.-smoothstep(.06,.38,px);
+        if(fade>0.){
+          vec2 local=vec2(abs(face.x),face.y);
+          local.y+=.21*local.x+.76*sin(local.x*.13);
+          vec2 cell=local/vec2(7.84,3.69);
+          cell.x+=.32*mod(floor(cell.y),3.);
+          float seed=skinHash(floor(cell));
+          vec2 edge=min(fract(cell),1.-fract(cell))*vec2(7.84,3.69);
+          float bevel=min(min(edge.x,edge.y),(edge.x+edge.y-.42)*.707);
+          float joinery=1.-smoothstep(.009,.021+px,abs(bevel));
+          float lip=1.-smoothstep(.02,.031+px,abs(bevel-.034));
+          float detail=1.-smoothstep(.012,.065,px);
+          float bolt=length(edge-vec2(.363,.26));
+          float seat=1.-smoothstep(.023,.036+px,bolt);
+          float stud=1.-smoothstep(.012,.018+px,bolt);
+          vec2 mill=local*vec2(4.5,73.)+seed;
+          float grain=skinGrain(local*1.6)*.64+skinGrain(local*6.7)*.36;
+          float wear=(skinGrain(mill)-.5)*detail;
+          float scale=.82+.17*seed+.15*grain+.14*wear;
+          diffuseColor.rgb*=mix(1.,scale-.51*joinery+.17*lip+detail*(.61*stud-.68*seat),fade);
+          diffuseColor.rgb+=vec3(.034,.026,.014)*fade*lip*grain*detail;
+          plateRidge=fade*(.003*grain-.017*joinery+.007*lip+detail*(.005*stud-.006*seat+.0014*wear));
+        }
+      `).replace('#include <normal_fragment_maps>',`
+        #include <normal_fragment_maps>
+        vec3 a=-dFdx(vViewPosition),b=-dFdy(vViewPosition),r=cross(b,normal),q=cross(normal,a);
+        float det=dot(a,r);
+        vec3 slope=sign(det)*(dFdx(plateRidge)*r+dFdy(plateRidge)*q);
+        normal=normalize(normal-slope/max(abs(det),.0000001));
       `);
     };
     const markers=(runway.children[0] as T.Mesh<T.BufferGeometry,T.MeshBasicMaterial>).material;
@@ -441,13 +502,15 @@ export class Carrier {
     this.root.add(hull,runway,this.plume);
   }
 
-  update(time:number,command:number|Jets,landing:boolean){
+  update(time:number,command:number|Jets,landing:boolean,parts?:ShipParts){
     this.clock.value=time%4096;
     const plume=this.plume;
     plume.count=0;
     for(const port of ports){
       const demand=typeof command==='number'?(port.bank==='cruise'?command:0):command[port.bank];
-      const strength=T.MathUtils.clamp(demand*port.sign,0,1);
+      const part=Math.abs(port.x)<60?'keel':port.x<0?'port':'starboard';
+      const condition=parts?partState(parts[part]):'whole';
+      const strength=T.MathUtils.clamp(demand*port.sign,0,1)*(condition==='out'?0:condition==='damaged'?.55:1);
       if(strength<.016)continue;
       plume.setMatrixAt(plume.count,port.transform);
       plume.setColorAt(plume.count++,this.drive.setRGB(strength,Number(port.bank==='cruise'&&port.sign<0),0));

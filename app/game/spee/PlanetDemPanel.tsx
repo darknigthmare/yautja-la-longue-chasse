@@ -43,6 +43,10 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
   }
   return <details className={css.panel}>
     <summary data-testid="planet-dem-toggle">Relief local · {status.total?status.total+' HGT':'Dalles HGT'}{status.pngFiles?' · '+status.pngFiles+' PNG':status.online?' · Mapzen actif':''}</summary>
+    <p data-testid="planet-dem-world">Terre · ETOPO 2022 · 60″ · {status.world.tiles} secteur(s) en mémoire
+      {' · '}{(status.world.bytes/1048576).toFixed(1)} Mio
+      {status.world.loading?' · Lecture en cours':status.world.pending?' · Activation en vol':''}
+      {status.world.errors>0?' · Relief de secours disponible':''}</p>
     <p>Choisis un dossier ou plusieurs fichiers .hgt décompressés, à 0,5, 1 ou 3 secondes d’arc.</p>
     <p data-testid="planet-dem-hgt-name">{hgt?'Dalle sous la coque':'Exemple de nom'} · <code>{hgt??'N43E007.hgt'}</code></p>
     <p>Les données restent sur ton appareil. La lecture suit ta position en vol. La sélection remplace le lot précédent et dure jusqu’au retour à l’atlas.</p>
@@ -86,22 +90,24 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       </div>
     </details>
     <details>
-      <summary data-testid="planet-scan-toggle">Photogrammétrie locale · {scans.files?scans.files+' PLY':'Maillages PLY'}</summary>
+      <summary data-testid="planet-scan-toggle">Photogrammétrie locale · {scans.files?scans.files+' relevé(s)':'Maillages PLY et GLB'}</summary>
       <p>Choisis des relevés PLY binaires triangulés, en mètres, axes est, nord, haut et couleurs RVB.
         Nomme chaque fichier latitude_longitude_altitude_niveau.ply, par exemple <code>43.73_7.42_2.2_1.ply</code>.
         Les niveaux vont de 0 à 2, du plus léger au plus détaillé.</p>
+      <p>Un export Blender GLB statique est aussi accepté. Choisis l’option +Y vers le haut, en mètres, X vers l’est et Z vers le sud dans le fichier. Intègre les textures PNG ou JPEG. Exemple <code>43.73_7.42_2.2_2.glb</code>.</p>
+      <p>Limites par relevé · 512 m autour de l’origine, 65 535 sommets et 131 072 triangles. GLB de 8 Mio ou PLY de 4 Mio maximum. Les niveaux partagent une origine et peuvent mélanger les deux formats.</p>
       <p>Les relevés proches chargent le maillage et ses collisions en vol. Les rampes, passerelles et toits accessibles portent le pilote sur leurs triangles. Les fichiers restent locaux pour cette session.</p>
       <div className={css.tools}>
         <label data-locked={locked}>
-          Dossier PLY
+          Dossier de relevés
           <input type="file" data-testid="planet-scan-folder" disabled={locked} multiple
             {...{webkitdirectory:''}} onChange={meshes}/>
         </label>
         <label data-locked={locked}>
-          Fichiers PLY
-          <input type="file" data-testid="planet-scan-files" disabled={locked} multiple accept=".ply" onChange={meshes}/>
+          Fichiers PLY ou GLB
+          <input type="file" data-testid="planet-scan-files" disabled={locked} multiple accept=".ply,.glb" onChange={meshes}/>
         </label>
-        {!!scans.files&&<button type="button" disabled={locked} data-testid="planet-scan-clear" onClick={()=>meshes()}>Retirer les PLY</button>}
+        {!!scans.files&&<button type="button" disabled={locked} data-testid="planet-scan-clear" onClick={()=>meshes()}>Retirer les relevés</button>}
       </div>
       {!!scans.files&&<p role="status">{scans.sites} emplacement(s) · {scans.errors} fichier(s) illisible(s)</p>}
     </details>

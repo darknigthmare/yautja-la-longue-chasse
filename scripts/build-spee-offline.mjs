@@ -1,11 +1,20 @@
 /** Build the optional SPEE demo from the same React mode.
- * Pass --stream for a folder with on-demand local images, including on file://.
+ * Pass --stream for a folder with on-demand local images and GLBs, including on file://.
  * Standalone saves belong to the browser's local file origin.
  */
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { build } from 'esbuild';
+import aerial from '../app/game/spee/data/aerial.json' with {type:'json'};
+import countries from '../app/game/spee/data/countries.json' with {type:'json'};
+import names from '../app/game/spee/data/gazetteer.json' with {type:'json'};
+import water from '../app/game/spee/data/surfaceWater.json' with {type:'json'};
+import fabric from '../app/game/spee/data/fabric.json' with {type:'json'};
+import population from '../app/game/spee/data/settlement.json' with {type:'json'};
+import atlas2022 from '../app/game/spee/data/etopo2022.json' with {type:'json'};
+import arena from '../app/game/spee/data/exoArena.json' with {type:'json'};
+import {models} from './spee-offline-models.mjs';
 
 const folder='public/game/spee/earth';
 const args=process.argv.slice(2);
@@ -17,17 +26,19 @@ const marble=JSON.parse(await readFile(join(folder,'may/index.json'),'utf8'));
 const solar=JSON.parse(await readFile('public/game/spee/solar/manifest.json','utf8'));
 const media={jpg:'image/jpeg',png:'image/png',json:'application/json',pdf:'application/pdf'};
 const files={},segments={};
-for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseFile,sha256:manifest.licenseSha256},...solar.sources]) {
-  const {file,sha256}=source;
-  const data=await readFile(join(solar.sources.includes(source)?'public/game/spee/solar':folder,file));
-  if(createHash('sha256').update(data).digest('hex')!==sha256) throw Error('Empreinte invalide · '+file);
-  const type=media[file.split('.').pop()];
-  if(stream&&type.startsWith('image/')&&file!=='blue-marble-200405.jpg'){
+for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseFile,sha256:manifest.licenseSha256},...solar.sources,...names.lex,...Object.values(names.geo),...(stream?[countries,aerial,...atlas2022.files,...population.files.filter(Boolean),...Object.values(fabric.files),...Object.values(water.files)]:[]),...models.map(file=>({file}))]) {
+  const {file}=source,model=models.includes(file);
+  const data=await readFile(model?'public'+file:file.startsWith('relief/')?'public/game/spee/'+file:join(solar.sources.includes(source)?'public/game/spee/solar':folder,file));
+  const sha256=createHash('sha256').update(data).digest('hex');
+  if(!model&&sha256!==source.sha256)throw Error('Empreinte invalide · '+file);
+  if(model&&(data.toString('ascii',0,4)!=='glTF'||data.readUInt32LE(4)!==2||data.readUInt32LE(8)!==data.length))throw Error('GLB invalide · '+file);
+  const type=model?'model/gltf-binary':file.startsWith('relief/')?'application/octet-stream':media[file.split('.').pop()];
+  if(stream&&(model||file.startsWith('relief/')||type.startsWith('image/')&&file!=='blue-marble-200405.jpg')){
     // A classic script can read its own element in a file:// folder. Only the
     // requested fragment is exposed, and it has no global variable to retain it.
     const paths=[];
     for(let i=0;i<data.length;i+=1_800_000){
-      const path='Medias/'+file.replaceAll('/','-')+'-'+sha256.slice(0,12)+'-'+paths.length+'.js';
+      const path='Medias/'+file.replace('/game/models/','').replaceAll('/','-')+'-'+sha256.slice(0,12)+'-'+paths.length+'.js';
       await writeFile(join(target,path),'document.currentScript.speeImage="'+data.subarray(i,i+1_800_000).toString('base64')+'";\n');
       paths.push(path);
     }
@@ -42,9 +53,11 @@ for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseF
   }else files[file]='data:'+type+';base64,'+data.toString('base64');
 }
 files['roster.webp']='data:image/webp;base64,'+(await readFile('public/game/spee/hunters/roster.webp')).toString('base64');
-// The sculpted animals of the Earth, named by their module.
-const herd=[...(await readFile('app/game/spee/EarthHerd.ts','utf8')).split('const files')[1].split('};')[0].matchAll(/'([a-z]+(?:-[a-z]+)*)'/g)].map(m=>m[1]);
-for(const name of new Set(herd))files[name+'.glb']='data:model/gltf-binary;base64,'+(await readFile('public/game/models/faune/'+name+'.glb')).toString('base64');
+// The thirty small portrait plates are shared by the council and the 3D cube.
+for(const {id} of arena.rivals){
+  const file='/game/the-pit/campaign-rivals/'+id+'/portrait.webp';
+  files[file]='data:image/webp;base64,'+(await readFile('public'+file)).toString('base64');
+}
 const licence=files[manifest.licenseFile];
 delete files[manifest.licenseFile];
 const notices=await Promise.all(['react','react-dom','scheduler','three'].map(
@@ -55,7 +68,7 @@ const lakes=JSON.parse(await readFile('app/game/spee/data/planetLakes.json','utf
 const dem=JSON.parse(await readFile('app/game/spee/data/planetDEM.json','utf8'));
 const altimetry=await Promise.all(['moon','mars','mercury','venus','ceres','enceladus'].map(async name=>
   JSON.parse(await readFile('app/game/spee/data/'+name+'DEM.json','utf8')).credit));
-const credits=[...notices,marble.credit,marble.reference,...altimetry,relief,lakes.credit,dem.credit,planet.credit,planet.licenseText,'Blue Marble · classes de couleurs de surface dérivées pour SPEE','© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · Extraits disponibles dans la pause.','Natural Earth · terres, lacs et cours d’eau au 1:10 M, 1:50 M et 1:110 M · NACIS · Domaine public',manifest.copyright,
+const credits=[...notices,marble.credit,marble.reference,...altimetry,relief,names.credit,...names.sources.map(s=>s.url),...(stream?[countries.credit,countries.url,aerial.credit,aerial.source,atlas2022.credit,atlas2022.url,population.credit,population.populationURL,population.settlementURL,fabric.credit,fabric.reference,...fabric.sources.map(s=>s.url),water.credit,water.reference,'https://global-surface-water.appspot.com/download']:[]),lakes.credit,dem.credit,planet.credit,planet.licenseText,'Blue Marble · classes de couleurs de surface dérivées pour SPEE','© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · Extraits disponibles dans la pause.','Natural Earth · terres, lacs et cours d’eau au 1:10 M, 1:50 M et 1:110 M · NACIS · Domaine public',manifest.copyright,
   ...manifest.sources.map(source=>source.attribution),manifest.repository,solar.copyright,solar.terms,solar.repository,...solar.sources.map(source=>source.attribution)].join('\n\n');
 const code=`
 import {createRoot} from 'react-dom/client';
@@ -75,10 +88,13 @@ function launch(){
 replay.addEventListener('click',launch);
 launch();
 `;
+// Embedded so the same background geometry stream runs with no network.
+const figures=await build({entryPoints:['app/game/spee/shapeWorker.ts'],bundle:true,write:false,minify:true,target:'es2022'});
+const mesh=await build({entryPoints:['app/game/spee/meshWorker.ts'],bundle:true,write:false,minify:true,target:'es2022'});
 const {outputFiles}=await build({
   stdin:{contents:code,loader:'tsx',resolveDir:process.cwd()},
   bundle:true,write:false,jsx:'automatic',outfile:'spee.js',minify:true,target:'es2022',
-  define:{'process.env.NODE_ENV':'"production"',SPEE_EMBEDDED:JSON.stringify(files),SPEE_SEGMENTS:stream?JSON.stringify(segments):'undefined'},
+  define:{'process.env.NODE_ENV':'"production"',SPEE_FIGURE_WORKER:JSON.stringify(figures.outputFiles[0].text),SPEE_MESH_WORKER:JSON.stringify(mesh.outputFiles[0].text),SPEE_EMBEDDED:JSON.stringify(files),SPEE_SEGMENTS:stream?JSON.stringify(segments):'undefined'},
 });
 const css=outputFiles.find(f=>f.path.endsWith('.css')).text;
 const js=outputFiles.find(f=>f.path.endsWith('.js')).text;

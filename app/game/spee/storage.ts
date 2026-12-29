@@ -1,5 +1,11 @@
-import {archiveSize,SHELF_BYTES,type SystemPage} from './systemMemory';
-import { resettleExo } from './exoSurface';
+import type {SpaceLog} from './space';
+import {BUNDLE_LIMIT,openExpedition,packExpedition,type Bundle} from './expeditionArchive';
+import type {Register} from './earthRegister';
+import {damaged,fingerprint as digest,volumeInfo,type Volume,type SystemVolume} from './systemVolume';
+import {cleanStages,commit,conflict,discardStage,disk,listSlots,readSlot,seal,stage,unseal} from './volumeStore';
+import {isWorldFile,isWorldText,readWorldFile,worldFile} from './systemFile';
+import {archiveSize,SHELF_BYTES,SHELF_COUNT,systems,systemReport,validPage,type SystemPage} from './systemMemory';
+import { resettleExo,validWorks } from './exoSurface';
 import { createHerd } from './wildlife';
 import verdant from '../data/islesVerdantWorldV1.json' with {type:'json'};
 import {isPlanetFlight} from './planetFlight';
@@ -10,7 +16,6 @@ import { SPEE_STATE_VERSION, destination, expeditionDefaults, trackingDefaults, 
 
 // No campaign, Isles, PIT or clan-war storage is opened by this module.
 // Discarding an experimental profile never grants or removes native progress.
-const DATABASE = 'yautja.spee';
 const SCHEMA = 'spee/save-v1';
 const WORLD = 'earth-wgs84/enu-metres-v1';
 const TERRAIN = [verdant.id, 'generator-v1', verdant.version, verdant.seed, 'tile-2m'].join('/');
@@ -23,10 +28,8 @@ const PREVIOUS = [RIVIERA, TRACKING, EXPLORATION, EARTH_ONLY, 'spee/local-v1', '
 export const MAX_SPEE_BYTES = 512 * 1024;
 const encoder = new TextEncoder();
 const invalid = () => new Error('Données SPEE invalides ou incomplètes. Le fichier est conservé.');
-const conflict = () => new Error('Cet emplacement a changé. Exporte ta session ou recharge la version enregistrée.');
 const validId = (id: unknown): id is string => typeof id === 'string' && /^[a-zA-Z0-9._:-]{1,128}$/.test(id);
 
-type Slot = { current: string; previous: string | null };
 type Preview = { slotId: string; revision: number; state: SpeeState; migrated: boolean };
 
 function checkSize(text:string,pages?:SystemPage[],beforeParse=false) {
@@ -41,7 +44,7 @@ function checkSize(text:string,pages?:SystemPage[],beforeParse=false) {
 
 // Keep unknown fields out of portable files, including values inherited from
 // a different game mode. The simulation owns the actual gameplay constraints.
-const shape = {...createSpeeState(),space:undefined,sortie:undefined,solarCuts:undefined,watch:undefined,shipLife:undefined,hullWalk:undefined,underway:undefined};
+const shape = {...createSpeeState(),space:undefined,sortie:undefined,solarCuts:undefined,watch:undefined,guests:undefined,bay:undefined,stable:undefined,racing:undefined,civic:undefined,provinces:undefined,survivor:undefined,kennel:undefined,shipDamage:undefined,shipLife:undefined,hullWalk:undefined,underway:undefined};
 function checkState(state: unknown, legacy=false): asserts state is SpeeState {
   const known = (obj: object, model: object) => Object.keys(obj).every(k => Object.hasOwn(model, k));
   if (!isSpeeState(state) || !known(state, shape) || !known(state.manifest, shape.manifest) ||
@@ -100,12 +103,6 @@ function canonical(value: unknown): string {
     if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
     return Object.fromEntries(Object.keys(v).sort().map(key => [key, v[key]]));
   });
-}
-
-async function digest(text: string) {
-  if (!globalThis.crypto?.subtle) throw new Error('Utilise HTTPS ou localhost pour vérifier les sauvegardes SPEE.');
-  const bytes = await crypto.subtle.digest('SHA-256', encoder.encode(text));
-  return Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, '0')).join('');
 }
 
 async function encode(profileId: string, slotId: string, revision: number, state: SpeeState) {
@@ -167,153 +164,272 @@ async function decode(text: string, profileId: string, expectedSlot?: string): P
   return { slotId: body.slotId, revision: body.revision, state: current, migrated: migrated || state.version === 1 };
 }
 
-function storageError(error: unknown) {
-  if (error instanceof DOMException && error.name === 'QuotaExceededError') {
-    return new Error('Espace insuffisant. Exporte la session puis réessaie.');
+type Source=string|Blob;
+type Details=Preview&{bundle?:Bundle;worldCount?:number;worldSample?:ReturnType<typeof systemReport>};
+type Head={slotId:string;revision:number;text:string|null;mission:string|null;root:Volume|null;retire:string[];tree:SystemVolume};
+type Ticket={source?:Source;digest?:string};
+type Reading={head:Head;index?:string;id:string;result?:SystemPage|null;job:Promise<SystemPage|null>};
+const keyOf=(profileId:string,slotId:string):[string,string]=>[profileId,slotId];
+const json=(text:string)=>new Blob([text],{type:'application/json'});
+
+function residents(s:SpeeState){
+  const log=s.space,ids=systems(log??{});
+  if(log?.exo&&log.interstellar)ids.add(log.interstellar.systemId);
+  return ids;
+}
+function verifyPage(state:SpeeState,page:SystemPage){
+  if(!state.space||!validPage(page,state.space.biosphere?.clock??0,validWorks))throw damaged();
+}
+// Overlay unsaved changes as well. If a quota error interrupts a save the
+// pilot still has an export path, including the last world they just left.
+async function *merged(state:SpeeState,tree:SystemVolume,root:Volume|null){
+  const skip=residents(state);
+  const local=(state.space?.systemArchive??[]).slice().sort((a,b)=>a.system<b.system?-1:1);
+  let i=0;
+  for await(const p of tree.pages(root)){
+    while(i<local.length&&local[i].system<=p.system){
+      const entry=local[i++];skip.add(entry.system);yield entry;
+    }
+    if(!skip.has(p.system)){verifyPage(state,p);yield p;}
   }
-  return new Error('Stockage SPEE indisponible. Tu peux exporter la session.');
+  while(i<local.length)yield local[i++];
+}
+function withoutArchive(s:SpeeState){
+  if(!s.space?.systemArchive)return s;
+  const space={...s.space};
+  delete space.systemArchive;
+  return {...s,space};
 }
 
-async function transaction<T>(
-  mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>,
-): Promise<T> {
-  const db = await new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(DATABASE, 1);
-    request.onupgradeneeded = () => request.result.createObjectStore('slots');
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  }).catch(error => { throw storageError(error); });
-  try {
-    return await new Promise<T>((resolve, reject) => {
-      const tx = db.transaction('slots', mode);
-      const request = run(tx.objectStore('slots'));
-      tx.oncomplete = () => resolve(request.result);
-      tx.onabort = () => reject(storageError(tx.error));
-    });
-  } finally {
-    db.close();
+export type SpeeStore=ReturnType<typeof createSpeeStore>;
+
+export function createSpeeStore(profileId='local'){
+  if(!validId(profileId))throw invalid();
+  function fresh(slotId:string):Head{
+    if(!validId(slotId))throw invalid();
+    return {slotId,revision:0,text:null,mission:null,root:null,retire:[],tree:disk(keyOf(profileId,slotId))};
   }
-}
-
-function read(profileId: string, slotId: string) {
-  if (!validId(slotId)) throw invalid();
-  return transaction<Slot | undefined>('readonly', store => store.get([profileId, slotId]));
-}
-
-// IndexedDB serializes overlapping write transactions across tabs. Compare
-// the exact bytes previously validated, then atomically rotate the backup.
-// Never await a hash inside this transaction: it would auto-commit on idle.
-async function commit(profileId: string, slotId: string, expected: string | null, current: string) {
-  let failure: Error | undefined;
-  await transaction('readwrite', store => {
-    const key = [profileId, slotId];
-    const request = store.get(key);
-    request.onsuccess = () => {
-      const row = request.result;
-      if (expected === null ? row !== undefined : row?.current !== expected) {
-        failure = conflict();
-        return;
-      }
-      try {
-        if (expected !== current) store.put({ current, previous: expected } satisfies Slot, key);
-      } catch (error) {
-        failure = storageError(error);
-        store.transaction.abort();
-      }
-    };
-    return request;
-  }).catch(error => { throw failure ?? error; });
-  if (failure) throw failure;
-}
-
-export type SpeeStore = ReturnType<typeof createSpeeStore>;
-
-export function createSpeeStore(profileId = 'local') {
-  if (!validId(profileId)) throw invalid();
-  let head = { slotId: 'main', revision: 0, text: null as string | null };
-  let ready = true;
-  let previewed: { text?: string } | null = null;
-  let queue = Promise.resolve();
-  function serial<T>(work: () => Promise<T>) {
-    const job = queue.then(work);
-    queue = job.then(() => undefined, () => undefined);
+  let head=fresh('main');
+  let ready=true;
+  let reading:Reading|undefined;
+  let previewed:Ticket|null=null;
+  let queue=Promise.resolve();
+  function serial<T>(work:()=>Promise<T>){
+    const job=queue.then(work);
+    queue=job.then(()=>undefined,()=>undefined);
     return job;
   }
-
-  return {
-    get slotId() { return head.slotId; },
-    get revision() { return head.revision; },
-
-    listSlots() {
-      return serial(async () => {
-        const keys = await transaction('readonly', store =>
-          store.getAllKeys(IDBKeyRange.bound([profileId], [profileId, []])));
-        return keys.flatMap(k => Array.isArray(k) && validId(k[1]) ? [k[1]] : []);
-      });
-    },
-    load(slotId = 'main') {
-      return serial(async () => {
-        ready = false;
-        const row = await read(profileId, slotId);
-        const snapshot = row === undefined ? null : await decode(row?.current, profileId, slotId);
-        head = { slotId, revision: snapshot?.revision ?? 0, text: row?.current ?? null };
-        ready = true;
-        return snapshot?.state ?? null;
-      });
-    },
-    async save(state: SpeeState) {
-      // The physics loop can mutate state while another operation is pending.
-      const copy = structuredClone(state), target = head;
-      return serial(async () => {
-        // A load, even of this same slot, invalidates queued autosaves.
-        if (!ready || head !== target) throw conflict();
-        if (head.text && canonical(copy) === canonical(JSON.parse(head.text).payload)) {
-          await commit(profileId, head.slotId, head.text, head.text);
-          return head.revision;
+  async function saveSnapshot(s:SpeeState,target:Head,staged=false){
+    if(s.space?.systemArchive)checkState(s);
+    const {root,delta}=await target.tree.edit(target.root,s.space?.systemArchive??[],systems(s.space??{}));
+    if(root&&!s.space)throw damaged();
+    const state=withoutArchive(s),key=keyOf(profileId,target.slotId);
+    if(!staged&&!delta.put.size&&!delta.retire.size&&target.mission&&canonical(state)===canonical(JSON.parse(target.mission).payload)){
+      await commit(key,target.text,target.text!);
+      return state;
+    }
+    const revision=target.revision+1;
+    const mission=await encode(profileId,target.slotId,revision,state);
+    const text=await seal(mission,root,delta);
+    await commit(key,target.text,text,delta,target.retire,staged);
+    Object.assign(target,{revision,mission,text,root,retire:[...delta.retire]});
+    return state;
+  }
+  async function portable(s:SpeeState,h:Head,register?:Register,original?:string):Promise<Blob>{
+    checkState(s);
+    const pack=async(snapshot:SpeeState)=>{
+      const text=original??await encode(profileId,h.slotId,h.revision||1,snapshot);
+      return register?packExpedition(text,register):text;
+    };
+    if(!h.root)return json(await pack(s));
+    // Keep old small JSON files readable by older versions of the game.
+    const extra=s.space?.systemArchive??[];
+    if(h.root.index[2]+extra.length<=SHELF_COUNT&&h.root.index[3]+archiveSize(extra)+h.root.index[2]<=SHELF_BYTES){
+      const pending:SystemPage[]=[];
+      for await(const page of merged(s,h.tree,h.root))pending.push(page);
+      const state=withoutArchive(s);
+      if(pending.length&&state.space)state.space.systemArchive=pending;
+      return json(await pack(state));
+    }
+    const header=await pack(withoutArchive(s));
+    return worldFile(header,merged(s,h.tree,h.root));
+  }
+  function exportFile(state:SpeeState,register?:Register){
+    const copy=structuredClone(state),snapshot={...head},box=register&&structuredClone(register);
+    return serial(()=>portable(copy,snapshot,box));
+  }
+  function previousFile(slotId=head.slotId){
+    return serial(async()=>{
+      const past=fresh(slotId);
+      const backup=(await readSlot(keyOf(profileId,slotId)))?.previous;
+      if(backup==null)return null;
+      const directory=await unseal(backup);
+      const snapshot=await decode(directory.mission,profileId,slotId);
+      Object.assign(past,directory,{revision:snapshot.revision});
+      return portable(snapshot.state,past,undefined,past.root?undefined:backup);
+    });
+  }
+  async function inspect(source:Source,ticket:Ticket,target?:Head):Promise<Details>{
+    const confirm=()=>{if(previewed!==ticket)throw new Error('Prévisualisation SPEE annulée.');};
+    const parse=async(header:string)=>{
+      confirm();
+      const bundle=header.includes('spee/expedition-v1')?await openExpedition(header):undefined;
+      const snapshot=await decode(bundle?.mission??header,profileId);
+      return bundle?{...snapshot,bundle}:snapshot;
+    };
+    const streamed=typeof source==='string'?isWorldText(source):await isWorldFile(source);
+    if(!streamed){
+      if(typeof source!=='string'&&source.size>BUNDLE_LIMIT)throw invalid();
+      const text=typeof source==='string'?source:await source.text();
+      const plain=await parse(text);
+      const signature=await digest(text);
+      confirm();
+      if(target&&ticket.digest!==signature)throw invalid();
+      ticket.digest=signature;
+      return plain;
+    }
+    const file=typeof source==='string'?new Blob([source]):source;
+    let snapshot:Details|undefined;
+    const sample:ReturnType<typeof systemReport>=[];
+    const batch:SystemPage[]=[];
+    let bytes=0;
+    async function flush(){
+      if(!target||!batch.length)return;
+      const {root,delta}=await target.tree.edit(target.root,batch,new Set());
+      confirm();
+      await stage(keyOf(profileId,target.slotId),delta);
+      target.root=root;batch.length=0;bytes=0;
+    }
+    const result=await readWorldFile(file,async header=>{
+      snapshot=await parse(header);
+      const {state}=snapshot,live=residents(state);
+      if(!state.space||state.space.systemArchive)throw damaged();
+      const log=state.space;
+      return async page=>{
+        confirm();
+        if(live.has(page.system))throw damaged();
+        verifyPage(state,page);
+        if(sample.length<12)sample.push(...systemReport({cityMemory:undefined,exoDigs:undefined,exoGalleries:undefined,
+          biosphere:log.biosphere&&{regions:[],fraction:0,clock:log.biosphere.clock},systemArchive:[page]} as SpaceLog));
+        if(target){
+          batch.push(page);bytes+=page.data.length;
+          if(batch.length>=32||bytes>1048576)await flush();
         }
-        const revision = head.revision + 1;
-        const text = await encode(profileId, head.slotId, revision, copy);
-        await commit(profileId, head.slotId, head.text, text);
-        head.revision = revision;
-        head.text = text;
-        return revision;
+      };
+    });
+    if(!snapshot||target&&ticket.digest!==result.digest)throw damaged();
+    await flush();confirm();
+    ticket.digest=result.digest;
+    return {...snapshot,worldCount:result.count,worldSample:sample};
+  }
+  function readWorld(id:string):SystemPage|null|Promise<SystemPage|null>{
+    if(!head.root)return null;
+    const index=head.root.index[1];
+    if(reading&&reading.head===head&&reading.id===id&&reading.index===index)
+      return reading.result===undefined?reading.job:reading.result;
+    const pending:Reading={head,index,id,job:head.tree.get(head.root,id).then(page=>{
+      if(head!==pending.head)throw conflict();
+      if(index!==head.root?.index[1])return readWorld(id);
+      return pending.result=page??null;
+    })};
+    reading=pending;
+    pending.job.catch(()=>{if(reading===pending)reading=undefined;});
+    return pending.job;
+  }
+  return {
+    get slotId(){return head.slotId;},
+    get revision(){return head.revision;},
+    get volume(){return volumeInfo(head.root);},
+    listWorlds(start=0,limit=24){return head.tree.list(head.root,start,limit);},
+    async worldReport(state:SpeeState,id:string){
+      const page=await head.tree.get(head.root,id);
+      if(!page)return;
+      verifyPage(state,page);
+      const life=state.space!.biosphere;
+      return systemReport({biosphere:life&&{clock:life.clock,regions:[],fraction:0},systemArchive:[page]} as SpaceLog)[0];
+    },
+    readWorld,
+    listSlots(){
+      return serial(async()=>{
+        const keys=await listSlots(profileId);
+        void cleanStages(profileId).catch(()=>{});
+        return keys.flatMap(k=>Array.isArray(k)&&validId(k[1])?[k[1]]:[]);
       });
     },
-    exportSave(state: SpeeState) {
-      return encode(profileId, head.slotId, head.revision || 1, state);
-    },
-    previousCopy(slotId = head.slotId) {
-      return serial(async () => {
-        const backup = (await read(profileId, slotId))?.previous;
-        if (backup == null) return null;
-        await decode(backup, profileId, slotId);
-        return backup;
+    load(slotId='main'){
+      return serial(async()=>{
+        ready=false;
+        const next=fresh(slotId);
+        const row=await readSlot(keyOf(profileId,slotId));
+        let state:SpeeState|null=null;
+        if(row!==undefined){
+          const directory=await unseal(row.current);
+          const snapshot=await decode(directory.mission,profileId,slotId);
+          if(directory.root&&!snapshot.state.space)throw damaged();
+          Object.assign(next,directory,{revision:snapshot.revision,text:row.current});
+          state=snapshot.state;
+        }
+        head=next;ready=true;reading=undefined;
+        return state;
       });
     },
-    previewImport(text: string) {
-      const attempt: { text?: string } = {};
-      previewed = attempt;
-      return serial(async () => {
-        const snapshot = await decode(text, profileId);
-        if (previewed !== attempt) throw new Error('Prévisualisation SPEE annulée.');
-        attempt.text = text;
+    async save(state:SpeeState){
+      const copy=structuredClone(state),target=head;
+      const flushed=new Set(state.space?.systemArchive);
+      return serial(async()=>{
+        if(!ready||head!==target)throw conflict();
+        try{await saveSnapshot(copy,target);}catch(error){
+          // A second tab may already have retired our index before we
+          // reach the compare-and-swap. Distinguish that from a broken disk.
+          if(target.root&&target.text!==(await readSlot(keyOf(profileId,target.slotId)))?.current)throw conflict();
+          throw error;
+        }
+        // Keep anything the live simulation appended during the async save.
+        // On refusal, every unsaved record remains available for export.
+        const log=state.space;
+        if(flushed.size&&log?.systemArchive){
+          const keep=log.systemArchive.filter(p=>!flushed.has(p));
+          if(keep.length)log.systemArchive=keep;else delete log.systemArchive;
+        }
+        return target.revision;
+      });
+    },
+    exportFile,previousFile,
+    exportSave(state:SpeeState){
+      if(!head.root)return encode(profileId,head.slotId,head.revision||1,state);
+      return exportFile(state).then(file=>file.text());
+    },
+    async previousCopy(slotId=head.slotId){
+      const file=await previousFile(slotId);
+      return file?await file.text():null;
+    },
+    previewImport(source:Source){
+      const ticket:Ticket={};
+      previewed=ticket;
+      return serial(async()=>{
+        const snapshot=await inspect(source,ticket);
+        if(previewed!==ticket)throw new Error('Prévisualisation SPEE annulée.');
+        ticket.source=source;
         return snapshot;
       });
     },
-    cancelImport() { previewed = null; },
-    importCopy(source: string) {
-      const approved = previewed?.text === source ? previewed : null;
-      return serial(async () => {
-        if (!approved || approved !== previewed) throw new Error('Prévisualise le fichier SPEE avant de confirmer la copie.');
-        const { state } = await decode(source, profileId);
-        const slotId = 'copy-' + crypto.randomUUID();
-        const text = await encode(profileId, slotId, 1, state);
-        if (approved !== previewed) throw new Error('Import SPEE annulé.');
-        await commit(profileId, slotId, null, text);
-        head = { slotId, revision: 1, text };
-        ready = true;
-        if (approved === previewed) previewed = null;
-        return { state, slotId };
+    cancelImport(){previewed=null;},
+    importCopy(source:Source){
+      const approved=previewed?.source===source?previewed:null;
+      return serial(async()=>{
+        if(!approved||approved!==previewed)throw new Error('Prévisualise le fichier SPEE avant de confirmer la copie.');
+        const next=fresh('copy-'+crypto.randomUUID());
+        try{
+          const snapshot=await inspect(source,approved,next);
+          if(approved!==previewed)throw new Error('Import SPEE annulé.');
+          const state=await saveSnapshot(snapshot.state,next,!!next.root);
+          head=next;ready=true;reading=undefined;
+          if(approved===previewed)previewed=null;
+          return {state,slotId:next.slotId};
+        }catch(error){
+          if(next.root)await discardStage(keyOf(profileId,next.slotId)).catch(()=>{});
+          throw error;
+        }
       });
     },
   };

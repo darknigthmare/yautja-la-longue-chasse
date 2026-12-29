@@ -127,6 +127,8 @@ export class ExoHuntSession {
   readonly outing: FirstOuting;
   /** The body, limb by limb. */
   readonly body: ExoBodySession;
+  stature?:number;
+  recoveryRate=1;
   /** Limbs of the trees around, as the view draws them. */
   limbs: readonly Limb[] = [];
   /** Set by the expedition: what this hunter closes a wound with. */
@@ -198,6 +200,19 @@ export class ExoHuntSession {
     const size = Math.hypot(forward, right);
     this.dodge = size > .1 ? {forward: forward / size, right: right / size} : {forward: -1, right: 0};
   }
+  get handsOccupied() {
+    return !!this.action||!!this.hunt.blade||!!this.hunt.guard||!!this.hunt.healUntil||this.dodging;
+  }
+  lowerSight(){
+    this.vision='bare';this.veil=false;this.hunt.cloaked=false;
+  }
+  updateMask(was?:boolean) {
+    const active=!this.presence.faceless;
+    if(!active)this.lowerSight();
+    if(was!==undefined&&was!==active){
+      this.events.push({type:'presence',state:active?'on':'off',tick:this.hunt.save.tick});
+    }
+  }
   /** The mask leaves the face, or comes back. Without it: no vision, no veil, no reading, and a shorter breath. */
   toggleMask() {
     // Both hands are needed.
@@ -227,7 +242,8 @@ export class ExoHuntSession {
     this.last = {forward: c.forward, right: c.right};
     if (!log.exo?.onFoot) return c;
     // An open leg shortens every step, the leap aside included.
-    if (this.body.effects.pace < 1) c = {...c, stride: this.body.effects.pace};
+    const pace=Math.min(this.recoveryRate,this.body.effects.pace);
+    if(pace<1)c={...c,stride:pace};
     // The weight of the heavy cut carries the body into it, up to arm's length.
     const swing = this.hunt.blade;
     if (swing && steps(swing.arm, this.kit) && swing.phase !== 'recovery') return {...c, forward: (this.sight?.distance ?? 9) > tuning.heavy.stepUntilM ? 1 : 0, right: 0, sprint: true};
@@ -267,7 +283,7 @@ export class ExoHuntSession {
   step(log: SpaceLog, jd: number, seconds: number, holding = false, perched = false, leap?: {high: number; thud?: number; fallen?: number}, mount?: Pick<ExoHuntInput, 'saddle' | 'ram' | 'hound' | 'party'>): SpaceLog {
     this.time += seconds;
     if (this.body.step(seconds)) this.say('Une entaille s’est refermée', 'good');
-    if (!log.exo?.onFoot) { this.vision = 'bare'; this.veil = false; }
+    if (!log.exo?.onFoot||this.presence.faceless) { this.vision = 'bare'; this.veil = false; }
     if (this.jam > .3) {
       if (this.veil || this.vision !== 'bare') this.say('Champ brisé · Voile et visions coupés', 'warn');
       this.vision = 'bare'; this.veil = false;
@@ -284,7 +300,7 @@ export class ExoHuntSession {
     if (this.wading && this.veil && !this.waterproof) { this.veil = false; this.say('L’eau coupe le voile', 'warn'); this.events.push({type: 'presence', state: 'short', tick: this.hunt.save.tick}); }
     const said = this.presence.step(seconds, {onFoot: !!world && !!log.exo?.onFoot, broken: (log.exo?.motion ?? 0) > .05 || !!this.action || holding || perched || !!leap?.high || !!mount?.saddle || !!this.hunt.blade || !!this.hunt.guard || !!this.hunt.healUntil || this.hunt.save.tick < this.hunt.dodgeUntil});
     if (said) { this.cry = said; if (said.shows) this.veil = false; this.events.push({type: 'presence', state: said.id as 'roar', tick: this.hunt.save.tick}); }
-    const input = {jd, body: this.body.effects, breath: this.breath * this.body.effects.breath * (this.presence.faceless ? presenceTuning.bareBreath : 1), maskOn: !this.presence.faceless, taunt: this.cry, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
+    const input = {jd,stature:this.stature, body: this.body.effects, breath: this.breath * this.body.effects.breath * (this.presence.faceless ? presenceTuning.bareBreath : 1), maskOn: !this.presence.faceless, taunt: this.cry, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
       wind: world && exoWind(world, jd), gear: this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival, omens: this.rites?.omens(log, this.hunt), awe: this.rites?.awe, insight: this.rites?.insight, ...leap, ...mount};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
@@ -383,7 +399,12 @@ export class ExoHuntSession {
       case 'fetched': this.say('Projectile repris'); break;
       case 'sensed': if (event.hunter) this.say((event.by ? 'Faucon' : 'Capteur') + ' · Un prédateur entre dans le champ', 'warn'); break;
       case 'core': this.say('Carotte analysée · Un soin composé', 'good'); break;
-      case 'hurt': { const w = this.body.hurt(event.id, event.damage, this.hunt.save.tick); if (w) this.say(slotName(w.slot) + ' · ' + bodyTuning.severity[w.severity], 'warn'); break; }
+      case 'hurt': {
+        if(event.contact==='leftEye'||event.contact==='rightEye')break;
+        const w=this.body.hurt(event.id,event.damage,event.tick,event.contact);
+        if(w)this.say(slotName(w.slot)+' · '+bodyTuning.severity[w.severity],'warn');
+        break;
+      }
       case 'healStart': this.hands.free(); break;
       case 'healed': this.body.mend(); this.say('Plaies pincées', 'good'); break;
       case 'taking': this.notice = null; break;
@@ -543,5 +564,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {party?: PartnerPose[]; reserve?: ReserveScene | null; arena?: ArenaScene | null; /** A battle of the clan war, and whose banners stand there. */ clash?: WarScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
+export type HuntScene = {racetrack?:import('./mountedRace').TimeTrial;companion?:import('./BaySession').BayPose; party?: PartnerPose[]; reserve?: ReserveScene | null; arena?: ArenaScene | null; /** A battle of the clan war, and whose banners stand there. */ clash?: WarScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

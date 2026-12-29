@@ -3,7 +3,8 @@ import * as T from 'three';
 import regions from './data/earthRoofs.json' with {type:'json'};
 import building from './data/earthFacades.json' with {type:'json'};
 import {facadeColumns,facadeRows,manners,paintFacades,type Manner} from './facadePaint.ts';
-import {roomOf,roomFaces,halfDoor,localPoint,lintel} from './planetRooms.ts';
+import {appliances,serviceFaces} from './roofServices.ts';
+import {hatch,roomOf,roomFaces,halfDoor,localPoint,lintel} from './planetRooms.ts';
 import type { City, GroundPoint } from './osm';
 
 // Ground missions build synchronously. Flight advances the same routines
@@ -51,9 +52,74 @@ function envelope(textures=finish(atlas())) {
         float glass=0., own=0.;
         vec3 lamps=vec3(0.);
         float districtIndex=floor(vDistrict+.5);
+        // Winding varies between surveys. Give the room side its own
+        // painted surface without a second, coincident set of walls.
+        float interior=floor(districtIndex/64.);
+        districtIndex-=64.*interior;
+        bool roomSide=interior>0.5&&(gl_FrontFacing==(interior<1.5));
+        vec3 localLight=vec3(0.);
         float trade=step(31.5,districtIndex);
         districtIndex-=32.*trade;
-        if (districtIndex<3.5||districtIndex>7.5) {
+        if(roomSide){
+          float z=fract(bay.y-.018),w=abs(fract(bay.x)-.5);
+          float panel=smoothstep(.238,.245,z)*(1.-smoothstep(.819,.825,z))*(1.-smoothstep(.284,.291,w));
+          float pane=smoothstep(.265,.272,z)*(1.-smoothstep(.79,.797,z))*(1.-smoothstep(.251,.258,w));
+          float rail=1.-smoothstep(.005,.013,abs(z-.585));
+          float mullion=1.-smoothstep(.006,.013,w);
+          float dado=smoothstep(.305,.314,z),trim=1.-smoothstep(.009,.015,abs(z-.31));
+          float fleck=fract(sin(dot(floor(bay*185.),vec2(17.,62.)))*1935.3);
+          vec3 paint=mix(vec3(.26,.32,.31),vec3(.76,.715,.63),dado);
+          paint*=.86+closeDetail*.11*fleck;
+          paint=mix(paint,vec3(.21,.17,.13),max(trim,1.-smoothstep(.03,.036,z)));
+          paint*=.7+.3*smoothstep(.01,.13,min(z,1.-z));
+          own=1.;
+          diffuseColor.rgb=mix(paint,vec3(.105,.105,.094),panel);
+          float daylight=clamp(1.-emissive.r,0.,1.);
+          float view=pane*(1.-max(rail,mullion));
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.035,.075,.105),view);
+          localLight+=vec3(.43,.58,.68)*(.65+.35*z)*view*daylight;
+          localLight+=paint*vec3(.09,.084,.08)*(.82+.18*cos((bay.x+bay.y)*2.1));
+          lamps=vec3(.08,.071,.058)*paint;
+        }else if(districtIndex>20.5){
+          vec2 uv=bay/vec2(.61,.61);
+          vec2 cell=abs(fract(uv)-.5);
+          float width=clamp(px*.65,.002,.07);
+          float joint=smoothstep(.487-width,.495+width,max(cell.x,cell.y));
+          float grain=fract(sin(dot(floor(uv*86.),vec2(34.,16.)))*5316.4);
+          float square=fract(sin(dot(floor(uv),vec2(13.,83.)))*6547.2);
+          float panel=districtIndex<21.5?.96+.072*square:1.04-.034*square;
+          diffuseColor.rgb*=panel+closeDetail*(.062*(grain-.5)-.36*joint);
+          if(districtIndex>21.5)localLight=vec3(.137,.132,.113);
+          else localLight=vec3(.021,.017,.016);
+        }else if (districtIndex>16.5) {
+          if(districtIndex<17.5){
+            // Weathered waterproofing, laid in one-metre rolls. The
+            // underlying roof paint stays visible between seams.
+            vec2 tile=bay*vec2(.975,.18);
+            vec2 panel=abs(fract(tile)-.5);
+            float roll=fract(sin(dot(floor(tile),vec2(17.91,81.89)))*33758.81);
+            float stain=fract(sin(dot(floor(bay*1.38),vec2(19.89,47.51)))*43758.55);
+            float edge=smoothstep(.467,.5,max(panel.x,panel.y));
+            float full=1.-smoothstep(.24,1.14,px);
+            diffuseColor.rgb*=.89+full*(.13*(roll-.5)+.063*(stain-.5)-.27*edge);
+          }else if(districtIndex<18.5){
+            vec2 cells=abs(fract(bay*vec2(24.,12.))-.5);
+            vec2 edge=abs(fract(bay*vec2(4.,2.))-.5);
+            float rim=smoothstep(.464,.497,max(edge.x,edge.y))*closeDetail;
+            float line=smoothstep(.395,.49,max(cells.x,cells.y))*(1.-smoothstep(.006,.036,px));
+            diffuseColor.rgb=mix(vec3(.71,.91,1.4)+.43*line,vec3(3.2),rim);
+            glass=.9;
+          }else if(districtIndex<19.5){
+            vec2 q=vec2(fract(2.*bay.x),bay.y)-.5;
+            float r=length(q);
+            float grille=.58+.16*cos(r*128.)*(1.-smoothstep(.005,.04,px));
+            float blade=sin(atan(q.y,q.x)*7.+r*5.);
+            diffuseColor.rgb*=mix(grille+.16*blade,1.32,smoothstep(.39,.42,r));
+          }else{
+            float bar=smoothstep(.43,.5,abs(fract(12.*bay.y)-.5));
+            diffuseColor.rgb*=.63+.38*bar*closeDetail;
+          }
+        } else if (districtIndex<3.5||districtIndex>7.5) {
           bool crown=districtIndex>15.5;
           float manner=crown?4.:districtIndex<3.5?districtIndex:districtIndex-4.;
           bool lobby=bay.y<1.;
@@ -124,6 +190,8 @@ function envelope(textures=finish(atlas())) {
       .replace('#include <color_fragment>','diffuseColor.rgb*=mix(vColor.rgb,vec3(1.),own);')
       .replace('#include <emissivemap_fragment>',`
         totalEmissiveRadiance*=lamps;
+        totalEmissiveRadiance+=localLight;
+        if(!roomSide&&districtIndex==6.)totalEmissiveRadiance+=vec3(.46,.395,.33);
         if(glass>.01) {
           vec3 reflected=transformDirectionByInverseViewMatrix(reflect(-normalize(vViewPosition),normal),viewMatrix);
           float fresnel=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
@@ -219,15 +287,19 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
     if(mode!=='trim') {
       const place=(p:GroundPoint,y:number)=>vertex(p,y,p.x*co+p.z*si,p.z*co-p.x*si);
       const slab=(y:number,underside:boolean)=>{
+        const cuts=!underside&&mode==='all'&&room?.terrace!==undefined?[...holes,hatch(room)]:holes;
         const start=family.length;
         ring.forEach(p=>place(p,y));
-        for(const hole of holes)hole.forEach(p=>place(p,y));
-        for(const [a,b,c] of T.ShapeUtils.triangulateShape(contour,holes.map(h=>h.map(vector)))) {
+        for(const hole of cuts)hole.forEach(p=>place(p,y));
+        for(const [a,b,c] of T.ShapeUtils.triangulateShape(contour,cuts.map(h=>h.map(vector)))) {
           if(underside)indices.push(start+a,start+b,start+c);
           else indices.push(start+a,start+c,start+b);
         }
       };
-      kind=4;color.setHex(tiles);if(mode==='coarse')color.multiplyScalar(.93);
+      const membrane=!!house.estimated&&!pitch;
+      kind=membrane?17:4;color.setHex(tiles);
+      if(membrane&&!house.roofColor)color.multiplyScalar(.56+.45*((Math.imul(style,0x9e3779b1)>>>0)/4294967296));
+      if(mode==='coarse')color.multiplyScalar(.93);
       if(!pitch)slab(roof,false);
       else{
         const {a,b,c,d,left,right,gable}=pitch;
@@ -243,20 +315,40 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
         if(gable){kind=5;color.setHex(tint);}
         face(b,c,right);face(d,a,left);
       }
+      if(mode!=='coarse'){
+        for(const h of appliances(house)){
+          serviceFaces(h,roof,mode==='all',(a,b,c,d,lo,hi,tint,style)=>{
+            color.setHex(tint);kind=style;
+            const start=family.length;
+            vertex(a,lo,0,0);vertex(b,lo,1,0);vertex(c,hi,1,1);vertex(d,hi,0,1);
+            indices.push(start,start+1,start+2,start,start+2,start+3);
+          });
+          batch+=32;
+        }
+      }
       // Only the ground lights an underside: a pale tint stands for what it sends back.
       if(minHeight){kind=5;color.setHex(tint).lerp(pale,.8);slab(bottom,true);}
     }
     if(room&&mode==='all'){
-      roomFaces(room,(a,b,c,d,low,high,tint,light)=>{
-        color.setHex(tint);kind=light?6:5;
+      const plane=(p:GroundPoint,y:number)=>vertex(p,y,p.x*co+p.z*si,p.z*co-p.x*si);
+      roomFaces(room,(a,b,c,d,low,high,tint,light,finish)=>{
+        color.setHex(tint);
+        if(finish){
+          kind=finish==='tile'?21:22;
+          const start=family.length;
+          plane(a,low);plane(b,low);plane(c,high);plane(d,high);
+          indices.push(start,start+1,start+2,start,start+2,start+3);
+          return;
+        }
+        kind=light?6:5;
         quad(a,b,c,d,low,high);
-      },(perimeter,hole,y,tint)=>{
+      },(perimeter,hole,y,tint,ceiling)=>{
         // Keep concave wings and the open stairwell in the same footprint
         // as the collision query. Interior surfaces are double sided.
-        color.setHex(tint);kind=5;
+        color.setHex(tint);kind=ceiling?22:21;
         const first=family.length;
-        for(const p of perimeter)vertex(p,y,0,0);
-        for(const p of hole)vertex(p,y,0,0);
+        for(const p of perimeter)plane(p,y);
+        for(const p of hole)plane(p,y);
         const triangles=T.ShapeUtils.triangulateShape(perimeter.map(vector),hole.length?[hole.map(vector)]:[]);
         for(const [a,b,c] of triangles)indices.push(first+a,first+c,first+b);
       });
@@ -269,10 +361,11 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
     const crown=craft==='haussmann'?floor:0,crest=eave-crown,top=levels-(crown?1:0);
     const trade=quarter&&!minHeight&&!house.sacred&&!house.ruin&&wall!==2&&levels>1&&(Math.imul(style^style>>>13,0x85ebca6b)>>>0)%100<quarter.shops*100?32:0;
     let u=house.sacred?0:style%8;
+    const interior=room&&mode==='all'?(sign>0?64:128):0;
     const attic=(a:GroundPoint,b:GroundPoint,bays:number)=>{
       if(!crown)return;
       const k=family.length;
-      kind=bays?16:5;color.setHex(tiles);
+      kind=bays?16+interior:5;color.setHex(tiles);
       vertex(a,crest,u,0);vertex(b,crest,u+bays,0);vertex(b,eave,u+bays,.99);vertex(a,eave,u,.99);
       indices.push(k,k+1,k+2,k,k+2,k+3);
     };
@@ -300,7 +393,7 @@ export function* geometrySteps(city:Town,buildings:Iterable<City['buildings'][nu
         const bays=house.ruin?0:house.sacred?2*Math.round(len/7):Math.round(len/(craft?building.bays[craft]:tower?2.9:3.18+(style%4)*.24));
         const j=family.length;
         color.setHex(tint);
-        kind=bays&&walls>=2.4?house.sacred?7:wall+trade:5;
+        kind=bays&&walls>=2.4?house.sacred?7:wall+trade+interior:5;
         if(room&&loop===ring&&(room.door===i||room.publicDoor===i)){
           const split=room.publicDoor!==undefined;
           const left=split&&i===room.publicDoor?a:localPoint(room,-halfDoor,0);

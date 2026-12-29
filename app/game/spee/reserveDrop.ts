@@ -1,3 +1,6 @@
+import {clearRoom} from './regionalTravels';
+import {openSystem,type SystemPage} from './systemMemory';
+import {resettleExo,validWorks} from './exoSurface';
 import {HOME, HOME_ID} from './exoHome';
 import {ARENA, countryOf, reserveById, RESERVE_ID, type ReserveWorld} from './exoReserve';
 import {makeTerrain, rangeTo, rotateBody, surfaceFrame, type ExoPoint} from './exoTerrain';
@@ -8,6 +11,8 @@ import {hangarFloor} from './Hangar';
 import {newSpace, separate, validSpace, type SpaceLog} from './space';
 import {starCommand, starTarget, stepStarflight} from './starflight';
 import {dot, starSystem, stellarPositions, sub, unit, type StarNode} from './starCatalog';
+import {endRace} from './mountedRace';
+import {activePet,stow} from './wildCargo';
 import type {SpeeState} from './simulation';
 
 const idle = {forward: 0, right: 0, lift: 0, pitch: 0, yaw: 0, roll: 0, sprint: false};
@@ -85,8 +90,24 @@ export function warLog(world: {system: string; body: string}, place: {drop: ExoP
   log.exo = {lat: drop.lat, lon: drop.lon, body: world.body, heading: rangeTo(drop, to, body.radius).bearing, pitch: 0, motion: 0, altitude: 0, floor: terrain.footing(drop), phase: 'foot', onFoot: true, ship: {lat: ship.lat, lon: ship.lon, heading: rangeTo(ship, to, body.radius).bearing}, alert: 0};
   return validSpace(log) ? log : null;
 }
-/** The state goes from the hall to the ground. `null` when it cannot leave. */
-export function leaveHall(s: SpeeState, log: SpaceLog) {
+// A transfer changes the route, never the history of the destination. Keep
+// surface changes and the habitat clock on the active log even after a
+// reload on the ground, when the transient hangar camera no longer exists.
+function traces(to:SpaceLog,from:SpaceLog){
+  for(const key of ['derelicts','cityMemory','exoDigs','exoGalleries','biosphere','systemArchive','cuts'] as const){
+    if(from[key]===undefined)delete to[key];else Object.assign(to,{[key]:from[key]});
+  }
+}
+export function leaveHall(s: SpeeState, log: SpaceLog, page?:SystemPage) {
+  const pilot=log.exo,id=log.interstellar?.systemId;
+  if(s.space){
+    traces(log,s.space);
+    if(s.space.charts?.exchange&&log.charts)log.charts.exchange=s.space.charts.exchange;
+  }
+  delete log.exo;
+  if(!id||!pilot||!openSystem(log,id,validWorks,page))throw new Error('La mémoire de ce monde est indisponible. Le clan reste au hangar.');
+  log.exo=pilot;resettleExo(log);
+  if(!validSpace(log))throw new Error('La zone de pose de ce monde est indisponible.');
   const kept = {space: s.space, player: s.player, yaw: s.yaw, pitch: s.pitch, siteId: s.siteId, insertion: s.insertion, orbitHeight: s.orbitHeight, location: s.location};
   Object.assign(s, {space: log, phase: 'space', insertion: 'ship', elapsed: 0, fast: false, auto: false, vertical: 0, progress: 0, thrust: 0, vx: 0, vz: 0, third: true, abort: false, cloak: false, thermal: false, tracker: false, walkFrom: -1, pathIndex: 0});
   return kept;
@@ -94,7 +115,25 @@ export function leaveHall(s: SpeeState, log: SpaceLog) {
 export type HallMemory = ReturnType<typeof leaveHall>;
 /** Back in the hangar, with whatever waited there. Without memory (the game was reloaded on the ground), the hangar alone. */
 export function returnToHall(s: SpeeState, kept?: HallMemory) {
+  const active=s.space;
+  clearRoom(s);
+  if(s.civic){
+    if(s.civic.meal?.state.pending){s.civic.meal.state.pending=null;s.civic.meal.revision++;}
+    delete s.civic.inside;
+  }
+  // A return by the clan tender has no manual airlock to collect the rack.
+  if(s.racing?.run)endRace(s,'interrupted');
+  const carried=s.bay&&activePet(s.bay);
+  if(s.bay&&carried)stow(s.bay,carried);
   Object.assign(s, {phase: 'hangar', elapsed: 0, fast: false, auto: false, vertical: 0, progress: 0, thrust: 0, vx: 0, vz: 0, abort: false, cloak: false, thermal: false});
   if (kept) Object.assign(s, kept); else { delete s.space; s.ship = {x: 0, y: 0, z: 0}; s.player = {x: 0, y: hangarFloor(0, 1), z: 1}; s.yaw = Math.PI; s.pitch = -.1; }
+  if(active&&(active.derelicts||active.cityMemory||active.biosphere||active.exoDigs||active.exoGalleries||active.systemArchive||active.cuts||active.charts?.exchange)){
+    if(!s.space)s.space={...newSpace(active.carrier),free:false};
+    traces(s.space,active);
+    if(active.charts?.exchange){
+      const charts=s.space.charts??={observations:{},completed:[]};
+      charts.exchange=active.charts.exchange;
+    }
+  }
   if (!s.space) delete s.space;
 }

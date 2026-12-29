@@ -1,35 +1,20 @@
+import {clearOf,DistrictPreview} from './estimatedStream.ts';
+import {estimatedRegions} from './streamedRegions.ts';
+import {DistrictBuildings} from './earthBuildings.ts';
 import {earthBudget,type EarthBudget,type ReleaseMapSlot} from './earthBudget.ts';
-import {mapFetch} from './mapCache.ts';
+import {mapFetch,mapBytes} from './mapCache.ts';
 import {advanceGeo} from './planetGeodesy.ts';
 import {noteTile,streamedRegions,type Survey} from './streamedRegions.ts';
 import {streamVectorTile,vectorCell,vectorLimit,vectorTileName} from './planetVector.ts';
 
 const limit=9,cacheLimit=3,walkLimit=30;
-type Position={lat:number;lon:number;agl:number;speed:number;course?:number;onFoot:boolean;landing:boolean;auto:boolean;target:{lat:number;lon:number}|null};
+type Position={lat:number;lon:number;agl:number;speed:number;course?:number;onFoot:boolean;ship?:{lat:number;lon:number}|null;landing:boolean;auto:boolean;target:{lat:number;lon:number}|null};
 type Request={key:string;x:number;y:number;z:number};
 const endpoint='https://tiles.openfreemap.org/planet';
 const credits='© OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · ODbL 1.0';
 export {credits as streetCredits};
 
-async function bytes(stream:ReadableStream<Uint8Array>|null,max=vectorLimit) {
-  if(!stream)throw Error('Tuile absente');
-  const reader=stream.getReader();
-  const parts:Uint8Array[]=[];
-  let length=0;
-  try {
-    for(;;){
-      const {done,value}=await reader.read();
-      if(done)break;
-      length+=value.byteLength;
-      if(length>max)throw RangeError('Tuile trop grande');
-      parts.push(value);
-    }
-  }finally{await reader.cancel().catch(()=>{});}
-  const data=new Uint8Array(length);
-  let i=0;
-  for(const part of parts){data.set(part,i);i+=part.length;}
-  return data;
-}
+const bytes=(stream:ReadableStream<Uint8Array>|null,max=vectorLimit)=>mapBytes(stream,max);
 
 export function streetFiles(files:ArrayLike<File>){
   const found=new Map<string,File>();
@@ -76,15 +61,13 @@ export function streetWindow(lat:number,lon:number,z=14){
   return items.sort((a,b)=>distance(a)-distance(b));
 }
 
-/** Far enough for its ground, water and walls to change nothing near the walker. */
-function clearOf({bounds:[w,s,e,n]}:Survey,f:{lat:number;lon:number}){
-  const across=111320*Math.cos(f.lat*Math.PI/180);
-  return Math.hypot(across*Math.max(w-f.lon,f.lon-e,0),111320*Math.max(s-f.lat,f.lat-n,0))>420;
-}
-
 export class StreetStream {
   private readonly budget?:EarthBudget;
-  constructor(budget?:EarthBudget){this.budget=budget;}
+  private readonly buildings?:DistrictBuildings;
+  private readonly preview?:DistrictPreview;
+  constructor(budget?:EarthBudget,buildings?:DistrictBuildings,preview?:DistrictPreview){
+    this.budget=budget;this.buildings=buildings;this.preview=preview;
+  }
   private retry=0;
   private stableAt=0;
   private files=new Map<string,File>();
@@ -113,6 +96,8 @@ export class StreetStream {
       cached:this.retired.size,cacheLimit,resident:streamedRegions.size};
   }
 
+  estimateStatus(){return this.preview?.status();}
+  buildingStatus(){return this.buildings?.status();}
   status(){
     return {mode:this.mode,files:this.files.size,loaded:streamedRegions.size,loading:this.active.size,
       errors:this.failed.size,unavailable:this.unavailable};
@@ -120,6 +105,8 @@ export class StreetStream {
   select(files:'world'|ArrayLike<File>|null){
     const indexed=files&&files!=='world'?streetFiles(files):new Map<string,File>();
     for(const a of this.active.values())a.abort();
+    this.buildings?.close();
+    this.preview?.suspend();
     this.retired.clear();
     this.levels=indexed.size?[...new Set(Array.from(indexed.keys(),key=>Number(key.slice(0,2))))].sort((a,b)=>b-a):[14];
     this.zoom=this.levels[0];
@@ -130,7 +117,7 @@ export class StreetStream {
     this.failures=0;this.wake=0;this.retry=0;this.stableAt=0;this.unavailable=false;
   }
   close(){
-    this.select(null);this.totals.evicted+=streamedRegions.size;streamedRegions.forEach(d=>noteTile(d,-1));streamedRegions.clear();this.fresh=false;
+    this.select(null);this.preview?.close();this.totals.evicted+=streamedRegions.size;streamedRegions.forEach(d=>noteTile(d,-1));streamedRegions.clear();this.fresh=false;
   }
 
   private async load(item:Request,release?:ReleaseMapSlot){
@@ -164,8 +151,8 @@ export class StreetStream {
     }catch{
       if(this.active.get(key)===c){
         this.failed.add(key);result='failed';
-        if(this.mode==='world')this.retry=performance.now()+30000;
-        if(this.mode==='world'&&(!this.pattern||++this.failures>=3))this.unavailable=true;
+        if(this.mode==='world')this.retry=performance.now()+(this.budget?.offline?5000:30000);
+        if(this.mode==='world'&&(!this.pattern||!this.budget?.offline&&++this.failures>=3))this.unavailable=true;
       }
     }finally{
       clearTimeout(timer);release?.(result,performance.now());
@@ -176,6 +163,7 @@ export class StreetStream {
   // A preloaded survey is never a collider. During a landing we neither
   // swap the committed neighbourhood nor evict the ground beneath the pilot.
   suspend(){
+    this.buildings?.suspend();this.preview?.suspend();
     for(const c of this.active.values())c.abort();
     this.active.clear();this.waiting.clear();this.queue=[];this.focus='';
   }
@@ -188,16 +176,24 @@ export class StreetStream {
     // the ship and the way back stand on the tiles already there.
     const walking=f.onFoot;
     let changed=false;
+    const target=f.auto&&f.target;
+    const world=this.mode==='world',now=performance.now();
+    if(world)this.preview?.read(target||f,target?0:f.agl,now);
+    // A ground save resumed without surveys must not acquire a different
+    // river bed underfoot. Only dry reconstructions can resume early.
+    if(this.fresh&&walking&&world&&this.preview&&!streamedRegions.size){
+      return this.preview.step(f,streetWindow(f.lat,f.lon),this.waiting,true,true);
+    }
     if(this.fresh&&!walking){
       this.totals.evicted+=streamedRegions.size;
       changed=streamedRegions.size>0;
       streamedRegions.forEach(d=>noteTile(d,-1));
       streamedRegions.clear();
+      if(!world&&this.preview?.clear())changed=true;
       this.fresh=false;
     }
-    if(this.mode==='off'||this.fresh||!walking&&f.agl<12||walking&&(this.mode!=='world'||streamedRegions.size>=walkLimit))return changed;
-    const target=f.auto&&f.target;
-    const world=this.mode==='world',now=performance.now();
+    if(this.mode==='off'||this.fresh||!walking&&f.agl<12||walking&&!world)return changed;
+    const full=walking&&streamedRegions.size>=walkLimit;
     // In orbit only the chosen destination matters. The complete 360°
     // neighbourhood becomes useful during the final descent.
     if(world&&f.agl>30000&&!target){
@@ -262,19 +258,37 @@ export class StreetStream {
         changed=true;
       }
     }
-    const ready=this.queue.find(t=>this.waiting.has(t.key)&&(!walking||clearOf(this.waiting.get(t.key)!,f)));
+    const ready=!full&&this.queue.find(t=>{
+      const data=this.waiting.get(t.key);
+      if(!data)return false;
+      if(walking)return clearOf(data,f);
+      return !estimatedRegions.has(t.key)||f.agl>=260||clearOf(data,f,150);
+    });
     if(ready){
       const {key}=ready;
+      this.preview?.remove(key);
       this.totals.committed++;
       noteTile(this.waiting.get(key),1);
       streamedRegions.set(key,this.waiting.get(key)!);this.waiting.delete(key);changed=true;
     }
+    if(world&&this.buildings&&!walking){
+      const eligible=!!target||f.agl<8500&&f.speed<180;
+      if(this.buildings.update(eligible?this.queue:[],now,!changed,now>=this.stableAt))changed=true;
+    }
+    if(world&&this.preview){
+      // Give a healthy MVT provider first refusal. A disconnected pilot
+      // does not have to wait for the public catalogue to time out.
+      const need=!!target||f.agl<8500&&f.speed<180;
+      const start=need&&(!!this.budget?.offline&&!this.budget.replay||this.unavailable||now>this.stableAt+1050);
+      if(this.preview.step(f,this.queue,this.waiting,start,!changed))changed=true;
+    }
+    if(full)return changed;
     // Only one catalog fetch. Failed tiles retry after a quiet interval.
     if(this.active.size<(world&&!this.pattern?1:2)&&!this.unavailable&&now>=this.wake&&now>=this.stableAt){
       const next=this.queue.find(t=>!this.failed.has(t.key)&&!this.active.has(t.key)&&
         !this.waiting.has(t.key)&&!streamedRegions.has(t.key));
       if(next){
-        const release=world?this.budget?.take('streets',now):undefined;
+        const release=world?this.budget?.take('streets',now,true):undefined;
         if(world&&this.budget&&!release)return changed;
         if(world)this.wake=now+220;
         void this.load(next,release);
@@ -283,4 +297,4 @@ export class StreetStream {
     return changed;
   }
 }
-export const planetStreets=new StreetStream(earthBudget);
+export const planetStreets=new StreetStream(earthBudget,new DistrictBuildings(earthBudget),new DistrictPreview(earthBudget));

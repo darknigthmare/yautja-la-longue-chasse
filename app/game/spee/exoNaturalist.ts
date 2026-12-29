@@ -1,3 +1,4 @@
+import {depositAt} from './regionalRelief';
 import data from './data/exoNaturalist.json';
 import {exoHuntBody, sameExoWorld, validHuntDate, type ExoWorld} from './exoBestiary';
 import exoIdentityData from './data/exoIdentity.json';
@@ -43,7 +44,13 @@ export function slope(p: ExoPoint, terrain: ExoTerrain, reach: number) {
   return Math.max(...heights) - Math.min(...heights);
 }
 /** A river runs through here: nothing is built nor rooted in it. */
-export const inStream = (p: ExoPoint, terrain: ExoTerrain, margin = streamTuning.clear) => { const v = mul(surfaceFrame(p).up, terrain.radius); return Math.abs(terrain.stream(v.x, v.y, v.z)) < margin; };
+export const inStream = (p: ExoPoint, terrain: ExoTerrain, margin = streamTuning.clear) => { const v = mul(surfaceFrame(p).up, terrain.radius);
+  if(terrain.country?.world.settled){
+    const l=terrain.country.local(v.x,v.y,v.z);
+    if(l.far<terrain.country.edge&&depositAt(l.x,l.z)?.surface==='water')return true;
+  }
+  return Math.abs(terrain.stream(v.x, v.y, v.z)) < margin;
+};
 export function around<S extends ExoPoint>(p: ExoPoint, reach: number, cell: number, radius: number, find: (x: number, y: number, z: number) => S | null) {
   const o = mul(surfaceFrame(p).up, radius), out: {site: S; distance: number; bearing: number}[] = [];
   const lo = (v: number) => Math.floor((v - reach) / cell), hi = (v: number) => Math.floor((v + reach) / cell);

@@ -1,82 +1,14 @@
 import * as T from 'three';
 import {Panels} from './Panels';
+import {ways} from './serviceDeck';
 import {animateHunter,createHunter} from './models';
-import {checkedSocket,railPose,railPost,railSurface,recovered,socket,stranded} from './hullRail';
+import {checkedSocket,railPose,railPost,recovered,socket,stranded} from './hullRail';
 import type {ShipParts} from './starDamage';
 import type {SpeeState} from './simulation';
 
-const coal=0x172129,alloy=0x586673,brass=0xc7a065,amber=0xffac55,mint=0x6ee5dc;
+const coal=0x172129,brass=0xc7a065,amber=0xffac55,mint=0x6ee5dc;
 const sides=[-1,1] as const;
-const {PI,sin,cos}=Math;
-
-// The walkable faces and the suit share the very same arc-length samples.
-// Build the strips once instead of allocating a mesh per section.
-function ways(){
-  const p=new Panels();
-  const vertices:number[]=[],tints:number[]=[];
-  const color=new T.Color();
-  function strip(i:number,z:number,far:number,height:number,tint:number){
-    const a=railSurface[i],b=railSurface[i+1];
-    color.setHex(tint);
-    for(const side of sides){
-      const u=side<0?b:a,v=side<0?a:b;
-      const x=u.x*side,y=u.y+height,w=v.x*side,h=v.y+height;
-      vertices.push(x,y,z,x,y,far,w,h,far,x,y,z,w,h,far,w,h,z);
-      for(let j=0;j<6;j++)tints.push(color.r,color.g,color.b);
-    }
-  }
-  for(let i=4;i<railSurface.length-1;i++){
-    if(i>=40){
-      strip(i,-2.25,4,0,i%9===0?coal:i%9===1?0x45535d:0x384551);
-      strip(i,-2.25,-2.1,.017,brass);
-      strip(i,3.85,4,.017,brass);
-      strip(i,-.86,-.8,.019,alloy);
-      strip(i,.8,.86,.019,alloy);
-      strip(i,2.85,2.96,.019,coal);
-    }
-    strip(i,-.09,.09,.029,coal);
-    strip(i,-.035,.035,.032,brass);
-    strip(i,1.53,1.62,.029,alloy);
-  }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
-  geo.setAttribute('color',new T.Float32BufferAttribute(tints,3));
-  geo.computeVertexNormals();
-  p.add(geo,alloy,0,0,0);
-  for(const side of sides){
-    for(let i=5;i<railSurface.length;i+=8){
-      const {x,y,a}=railSurface[i];
-      for(const d of sides){
-        // Lit chevrons, outwards toward each wing.
-        p.beam(i%32===5?amber:mint,[x*side,y+.055,d*.17],
-          [(x-.4*cos(a))*side,y+.055-.4*sin(a),d*.58],.063,true);
-      }
-      if(x<21)continue;
-      if(i%16===5){
-        for(const z of [-1.76,3.5]){
-          p.box(coal,x*side,y-5.3,z,.41,10,.53);
-          p.box(brass,x*side,y-1.42,z,.54,.2,.65);
-          p.box(amber,x*side,y+.065,z,.26,.064,.23,true);
-        }
-      }
-      const b=railSurface[Math.min(railSurface.length-1,i+8)];
-      for(const z of [-2.13,3.88]){
-        p.beam(alloy,[side*x,y-.22,z],[side*b.x,b.y-.22,z],.41);
-      }
-    }
-    for(const i of [1,2]){
-      const {x,y,angle}=railPose(side*railPost(side,i));
-      for(const z of [-1.58,1.41]){
-        p.add(new T.BoxGeometry(1.48,.55,.57).rotateZ(angle),coal,x,y+.26,z);
-        for(let j=0;j<i+1;j++){
-          const d=(j-i*.5)*.37;
-          p.add(new T.BoxGeometry(.185,.58,.6).rotateZ(angle),brass,x+d*cos(angle),y+.32+d*sin(angle),z);
-        }
-      }
-    }
-  }
-  return p.build('Chemins de maintenance · flancs');
-}
+const {PI,sin}=Math;
 
 function medic(){
   const suit=createHunter(true);

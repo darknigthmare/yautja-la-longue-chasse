@@ -1,3 +1,5 @@
+import index from './data/riverDirectory.json' with {type:'json'};
+import {spatialDirectory} from './spatialDirectory.ts';
 import data from './data/planetRivers.json' with {type:'json'};
 import {wrapLongitude} from './geo.ts';
 
@@ -9,64 +11,39 @@ const names:Record<string,string>={Amazonas:'Amazone',Danube:'Danube',Rhine:'Rhi
 const column=(x:number)=>Math.min(cols-1,Math.floor((x+180)*8));
 const row=(y:number)=>Math.min(rows-1,Math.floor((y+90)*8));
 
-// One signed delta stream per path, then a sparse 1/8° spatial index.
-// Keep the original integers for the full inverse transform.
-function riverIndex(){
-  const raw=atob(data.data);
-  let offset=0;
-  function integer(){
-    let n=0,s=0;
-    for(;;){
-      const b=raw.charCodeAt(offset++);
-      n|=(b&127)<<s;
-      if(!(b&128))return n;
-      s+=7;
+// The regional directory keeps delta chains at source precision. Only a
+// degree's 8×8 buckets are rebuilt, from the same metres and ranks as the
+// global survey. A stable ordinal also de-duplicates cross-border reaches.
+const routes=spatialDirectory(index,data,true,cell=>{
+  const lines=new Float64Array(4*cell.edges),owners=new Uint16Array(cell.edges),ordinals=new Uint32Array(cell.edges);
+  const buckets:number[][]=Array.from({length:64},()=>[]);
+  const i0=(cell.west+180)*8,j0=(cell.south+90)*8;
+  cell.walk((x,y,u,v,f,id,slot)=>{
+    const a=x/1e5,b=y/1e5,dx=wrapLongitude(u/1e5-a),dy=v/1e5-b;
+    lines[slot*4]=a;lines[slot*4+1]=b;lines[slot*4+2]=dx;lines[slot*4+3]=dy;
+    owners[slot]=f;ordinals[slot]=id;
+    const pad=(widths[+data.features[f][1]]*.5+reach)/110000;
+    const margin=pad/Math.max(.05,Math.cos((Math.max(Math.abs(b),Math.abs(v/1e5))+pad)*rad));
+    const first=Math.floor((180+Math.min(a,a+dx)-margin)*8),last=Math.floor((180+Math.max(a,a+dx)+margin)*8);
+    const top=Math.min(j0+7,row(Math.max(b,b+dy)+pad));
+    for(let r=Math.max(j0,row(Math.min(b,b+dy)-pad));r<=top;r++)for(let k=first;k<=last;k++){
+      const w=(k+cols)%cols-i0;
+      if(w>=0&&w<8)buckets[(r-j0)*8+w].push(slot);
     }
-  }
-  function delta(){
-    const n=integer();
-    return n>>>1^-(n&1);
-  }
-  const lines=new Float64Array(4*data.segments);
-  const owners=new Uint16Array(data.segments);
-  const buckets=new Map<number,number[]>();
-  let id=0;
-  for(let f=0;f<data.features.length;f++){
-    const [,rank,count]=data.features[f] as [string,number,number];
-    const pad=(widths[rank]*.5+reach)/110000;
-    for(let i=0;i<count;i++){
-      const n=integer();
-      let x=delta(),y=delta();
-      for(let j=1;j<n;j++){
-        const a=x/1e5,b=y/1e5;
-        x+=delta();y+=delta();
-        const dx=wrapLongitude(x/1e5-a),dy=y/1e5-b;
-        lines[id*4]=a;lines[id*4+1]=b;lines[id*4+2]=dx;lines[id*4+3]=dy;
-        owners[id]=f;
-        const margin=pad/Math.max(.05,Math.cos((Math.max(Math.abs(b),Math.abs(y/1e5))+pad)*rad));
-        const first=Math.floor((180+Math.min(a,a+dx)-margin)*8),last=Math.floor((180+Math.max(a,a+dx)+margin)*8);
-        const top=row(Math.max(b,b+dy)+pad);
-        for(let r=Math.max(0,row(Math.min(b,b+dy)-pad));r<=top;r++)for(let k=first;k<=last;k++){
-          const cell=r*cols+(k+cols)%cols;
-          const list=buckets.get(cell);
-          if(list)list.push(id);else buckets.set(cell,[id]);
-        }
-        id++;
-      }
-    }
-  }
-  if(offset!==raw.length||id!==data.segments)throw new Error('Données fluviales incomplètes');
-  return {lines,owners,buckets};
-}
-let rivers:ReturnType<typeof riverIndex>|undefined;
+  });
+  return {lines,owners,ordinals,buckets};
+});
+export const riverStatus=routes.status;
+export const clearRivers=routes.clear;
 /** Closest bank, with negative distances inside. Orientation follows the
  * source polyline and is not necessarily the downstream hydrological axis. */
 export function riverBank(lat:number,lon:number){
   if(!Number.isFinite(lat)||Math.abs(lat)>90)throw new RangeError('Latitude terrestre invalide');
   lon=wrapLongitude(lon);
-  const {lines,owners,buckets}=rivers??=riverIndex();
-  const list=buckets.get(row(lat)*cols+column(lon));
-  if(!list)return null;
+  const j=row(lat),i=column(lon);
+  const {lines,owners,buckets}=routes.at(j>>3,i>>3);
+  const list=buckets[(j&7)*8+(i&7)];
+  if(!list.length)return null;
   let best=reach,index=-1,flow=0,width=0,lateral=0,axisLat=0,axisLon=0;
   const c=Math.cos(lat*rad),s=1-.00669437999014*(1-c*c);
   const east=111319.49079327358*c/Math.sqrt(s),north=110574.27582159436/(s*Math.sqrt(s));
@@ -92,15 +69,15 @@ export function riverBank(lat:number,lon:number){
  * Longitudes are unwrapped around the requested viewport. */
 export function visitRiverSegments(west:number,south:number,east:number,north:number,
   visit:(x:number,y:number,dx:number,dy:number,width:number)=>void){
-  const {lines,owners,buckets}=rivers??=riverIndex();
   const first=Math.floor((180+west)*8),last=Math.min(first+cols-1,Math.floor((180+east)*8));
   const seen=new Set<number>(),center=(west+east)/2;
   for(let j=Math.max(0,row(south));j<=row(north);j++)for(let i=first;i<=last;i++){
-    const list=buckets.get(j*cols+(i+cols)%cols);
-    if(!list)continue;
+    const x=(i%cols+cols)%cols;
+    const {lines,owners,buckets,ordinals}=routes.at(j>>3,x>>3);
+    const list=buckets[(j&7)*8+(x&7)];
     for(const id of list){
-      if(seen.has(id))continue;
-      seen.add(id);
+      if(seen.has(ordinals[id]))continue;
+      seen.add(ordinals[id]);
       const k=id*4;
       visit(center+wrapLongitude(lines[k]-center),lines[k+1],lines[k+2],lines[k+3],widths[+data.features[owners[id]][1]]);
     }

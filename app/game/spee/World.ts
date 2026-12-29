@@ -16,7 +16,11 @@ import {ExoBenchView,type BenchWork} from './ExoBenchView';
 import type {Piece} from './exoRites';
 import { wallBays, TrophyWall } from './TrophyWall';
 import { atTrophyWall, type ExoTake } from './exoTrophies';
-import {become} from './yautjaHunter';
+import {become,unmask} from './yautjaHunter';
+import {VisorView} from './VisorView';
+import {droppedAt} from './sortieVisor';
+import {maskGesture} from './visor';
+import type {DressView} from './yautjaFittings';
 import { animateHunter, createShip, createHunter, FlightPose, landingConfiguration, setShipFlying, showSamples } from './models';
 import { Deployment, type DeploymentFrame } from './Deployment';
 import { Terrain } from './Terrain';
@@ -47,11 +51,13 @@ export class World {
   private backgroundCamera=new T.PerspectiveCamera();
   private camera=new T.PerspectiveCamera(64,1,.04,1400);
   private scene=new T.Scene();
+  private readonly plate=new VisorView(this.scene);
   /** Last passes of the picture, shared by every view: one buffer for all. */
   readonly finish=new Finish();private kindled=0;
   private hunter?:T.Group;
   /** The hunter that the player has chosen, for every view. */
   hunterId?:string;
+  dress?:DressView;
   private suited?:T.Group;
   private wall?:TrophyWall;
   readonly still=window.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false};
@@ -165,13 +171,29 @@ export class World {
 
   private scout(s:SpeeState,moving:boolean) {
     const actor=this.eva?(this.suited??=createHunter(true)):(this.hunter??=createHunter(false,this.hunterId));
-    if(!this.eva){become(actor,this.hunterId);wearTrophies(actor,this.pieces.filter(p=>p.worn));}
+    if(!this.eva){
+      become(actor,this.hunterId,this.dress);wearTrophies(actor,this.pieces.filter(p=>p.worn));
+      const k=s.survivor?.mask;
+      if(k){
+        unmask(actor,Math.max(maskGesture(k).off,s.phase==='foot'&&!s.mask?1:0));
+
+      }
+    }
     if (!actor.parent) this.scene.add(actor);
     if(this.eva) showSamples(actor,s.samples);
     actor.visible=true;
     actor.position.copy(s.player);
     actor.rotation.y=-s.yaw;
     animateHunter(actor,s.time,moving,s.cloak,4.4);
+    if(!this.eva)this.plate.update(actor,s.survivor?.mask,p=>{
+      const m=this.ground;
+      if(!m||m.site.id!==s.siteId||!isOutside(s))return;
+      const at=droppedAt(m,p);
+      if(!at||Math.hypot(s.player.x-at.x,s.player.z-at.z)>125)return;
+      const {x,y,z,yaw}=at,r=.12;
+      const normal=new T.Vector3(m.floor(x-r,z)-m.floor(x+r,z),2*r,m.floor(x,z-r)-m.floor(x,z+r)).normalize();
+      return {pos:new T.Vector3(x,y,z),yaw,normal};
+    });
     return actor;
   }
 
@@ -510,6 +532,7 @@ export class World {
     if(docking)cam.near=T.MathUtils.clamp(-s.ship.z/100,.09,2);
     cam.far=docking||launching?2200:hangar||high?300:height>1000?120000:6000;
     cam.updateProjectionMatrix();
+    this.plate.hide();
     if(this.hunter) this.hunter.visible=false;
     if(this.suited) this.suited.visible=false;
     const craft=this.craft;
@@ -548,7 +571,7 @@ export class World {
         this.firstPerson=true;
         // Cockpit.update interpole de l'allée à l'œil de cette coque.
       } else this.walk(s,moving,true);
-      if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms(),s.watch,s.shipLife,!!s.underway,arms);
+      if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms(),s.watch,s.shipLife,!!s.underway,arms,s.bay,this.orbit.bayMaps.noise);
       if(this.pieces.length||this.shelf){(this.shelf??=new PieceShelf(this.room!.root,wallBays)).update(this.pieces);}
       if(this.takes.length||this.wall){
         this.wall??=new TrophyWall(this.room!.root);
@@ -654,7 +677,7 @@ export class World {
   }
 
   dispose() {
-    this.orbit.dispose();this.other.dispose();this.lamp.dispose();
+    this.plate.dispose();this.orbit.dispose();this.other.dispose();this.lamp.dispose();
     this.instruments?.dispose();
     this.benchView?.dispose();this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();this.relief?.dispose();
     this.scene.traverse(obj=>{

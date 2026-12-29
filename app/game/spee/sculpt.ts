@@ -146,23 +146,71 @@ export class Sculpture {
 }
 
 const plain = new WeakMap<T.BufferGeometry, Map<number, T.BufferGeometry>>();
+const immutable=new WeakSet<T.BufferGeometry>();
+function levels(g:T.BufferGeometry){
+  let known=plain.get(g);
+  if(!known){
+    const all=new Map<number,T.BufferGeometry>();
+    plain.set(g,all);
+    const release=()=>{
+      all.forEach(c=>c.dispose());
+      if(immutable.has(g))return;
+      plain.delete(g);g.removeEventListener('dispose',release);
+    };
+    g.addEventListener('dispose',release);
+    known=all;
+  }
+  return known;
+}
+/** Only the indices differ. Reuse the received fine attributes on
+ * every level, including the weights of each animated joint. */
+export function installIndices(g:T.BufferGeometry,cell:number,index:T.BufferAttribute){
+  immutable.add(g);
+  const alt=new T.BufferGeometry();
+  for(const [name,attr] of Object.entries(g.attributes))alt.setAttribute(name,attr);
+  alt.setIndex(index);alt.boundingSphere=g.boundingSphere;alt.boundingBox=g.boundingBox;
+  levels(g).set(cell,alt);
+}
+export const indicesOf=(g:T.BufferGeometry)=>plain.get(g);
 /** The same shape with fewer triangles: vertices that share a cell of `cell` metres, face the same way and are made of the same thing are drawn as one.
  * Only the list of triangles is new; positions, colours and joints stay those of the fine shape. */
 export function coarser(g: T.BufferGeometry, cell: number) {
-  let known = plain.get(g); if (!known) { known = new Map(); plain.set(g, known); const all = known; g.addEventListener('dispose', () => { all.forEach(c => c.dispose()); plain.delete(g); }); }
+  const known=levels(g);
   const before = known.get(cell); if (before) return before;
-  const p = g.getAttribute('position'), n = g.getAttribute('normal'), joint = g.getAttribute('skinIndex'), coat = g.getAttribute('coat'), first = new Map<string, number>(), one = new Uint32Array(p.count);
-  for (let i = 0; i < p.count; i++) {
-    const x = n.getX(i), y = n.getY(i), z = n.getZ(i), ax = Math.abs(x), ay = Math.abs(y), az = Math.abs(z), side = ax > ay && ax > az ? x > 0 ? 0 : 1 : ay > az ? y > 0 ? 2 : 3 : z > 0 ? 4 : 5;
-    const key = Math.floor(p.getX(i) / cell) + ',' + Math.floor(p.getY(i) / cell) + ',' + Math.floor(p.getZ(i) / cell) + ',' + side + ',' + (joint ? joint.getX(i) : 0) + ',' + (coat ? Math.round(coat.getY(i) * 5) : 0), at = first.get(key);
-    if (at === undefined) first.set(key, i); one[i] = at ?? i;
+  const p=g.getAttribute('position'),n=g.getAttribute('normal'),joint=g.getAttribute('skinIndex'),coat=g.getAttribute('coat');
+  // Quantise once. A numeric key is exact through 2^53. Unusual third-party
+  // models may go outside these ranges, so give them a disjoint string key.
+  const cells=new Map<string|number,number>(),one=new Uint32Array(p.count);
+  const sum=new Float64Array(4*p.count),best=new Uint32Array(p.count),distance=new Float64Array(p.count);
+  for(let i=0;i<p.count;i++){
+    const x=n.getX(i),y=n.getY(i),z=n.getZ(i),ax=Math.abs(x),ay=Math.abs(y),az=Math.abs(z);
+    const side=ax>ay&&ax>az?x>0?0:1:ay>az?y>0?2:3:z>0?4:5;
+    const px=p.getX(i),py=p.getY(i),pz=p.getZ(i);
+    const a=1024+Math.floor(px/cell),b=1024+Math.floor(py/cell),c=1024+Math.floor(pz/cell);
+    const j=joint?joint.getX(i):0,u=coat?Math.round(coat.getY(i)*5):0;
+    const key=a>=0&&a<2048&&b>=0&&b<2048&&c>=0&&c<2048&&j>=0&&j<512&&Number.isInteger(j)&&u>=0&&u<64?
+      ((((a*2048+b)*2048+c)*6+side)*512+j)*64+u:[a,b,c,side,j,u].join(',');
+    let at=cells.get(key);
+    if(at===undefined){
+      at=cells.size;cells.set(key,at);distance[at]=Infinity;
+    }
+    one[i]=at;
+    const s=at*4;sum[s]+=px;sum[s+1]+=py;sum[s+2]+=pz;sum[s+3]++;
   }
-  // Of all those in a cell, the one nearest to their middle stands for them: the first met would leave shards along a ridge.
-  const sum = new Map<number, number[]>(); for (let i = 0; i < p.count; i++) { const s = sum.get(one[i]) ?? sum.set(one[i], [0, 0, 0, 0]).get(one[i])!; s[0] += p.getX(i); s[1] += p.getY(i); s[2] += p.getZ(i); s[3]++; }
-  const best = new Map<number, [i: number, d: number]>(); for (let i = 0; i < p.count; i++) { const [x, y, z, k] = sum.get(one[i])!, d = (p.getX(i) - x / k) ** 2 + (p.getY(i) - y / k) ** 2 + (p.getZ(i) - z / k) ** 2, had = best.get(one[i]); if (!had || d < had[1]) best.set(one[i], [i, d]); }
-  for (let i = 0; i < p.count; i++) one[i] = best.get(one[i])![0];
-  const count = g.index?.count ?? p.count, list: number[] = [];
-  for (let i = 0; i < count; i += 3) { const [a, b, c] = [0, 1, 2].map(k => one[g.index ? g.index.getX(i + k) : i + k]); if (a !== b && b !== c && a !== c) list.push(a, b, c); }
+  // The vertex closest to the mean represents the cell. Keeping the first
+  // equal distance preserves the indices of the original artist's mesh.
+  for(let i=0;i<p.count;i++){
+    const at=one[i],s=at*4,k=sum[s+3];
+    if(k===1){best[at]=i;continue;}
+    const d=(p.getX(i)-sum[s]/k)**2+(p.getY(i)-sum[s+1]/k)**2+(p.getZ(i)-sum[s+2]/k)**2;
+    if(d<distance[at]){distance[at]=d;best[at]=i;}
+  }
+  for(let i=0;i<p.count;i++)one[i]=best[one[i]];
+  const index=g.index,count=index?.count??p.count,list:number[]=[];
+  for(let i=0;i<count;i+=3){
+    const a=one[index?index.getX(i):i],b=one[index?index.getX(i+1):i+1],c=one[index?index.getX(i+2):i+2];
+    if(a!==b&&b!==c&&a!==c)list.push(a,b,c);
+  }
   const out = new T.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a);
   out.setIndex(list); out.boundingSphere = g.boundingSphere; out.boundingBox = g.boundingBox; known.set(cell, out); return out;
 }

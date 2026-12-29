@@ -36,7 +36,7 @@ import { homeworldIdleBreathV1 } from './homeworldRigMotionV1';
 import { traversalHoundFrameV246, traversalHoundSourcesV246, traversalHoundIdentityV251, type TraversalHoundIdentityV251 } from './homeworldCompanionArtV246';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
 import {
-  explorationInteractionV232, explorationSiteV232, explorationSitesV232,
+  WAYSTATION_WIDTHS, explorationInteractionV232, explorationSiteV232, explorationSitesV232,
   type ExplorationKindV232, type ExplorationSiteV232,
 } from './systems/homeworldExplorationV232';
 import { drawTraversalAtmosphereV232 } from './homeworldTraversalAtmosphereV232';
@@ -103,11 +103,6 @@ const PALETTES: Record<HomeworldRegionIdV68, Palette> = {
 const CAPITAL_PALETTE: Palette = { ground: '#353630', light: '#5e5d4c', rock: '#514d42', shade: '#252824', path: '#99886b', glow: '#e4be75' };
 const TERRAIN_SPRITES = '/game/homeworld/traversal-v231/';
 const EXPLORATION_SPRITES = '/game/homeworld/traversal-v232/';
-const WAYSTATION_WIDTHS: Readonly<Record<HomeworldRegionIdV68, number>> = {
-  'cold-crown': 180, 'storm-chain': 165, 'leviathan-coast': 180, 'forbidden-reserve': 160,
-  'luminous-marshes': 175, 'pillar-jungle': 180, 'glass-desert': 180, 'thermal-caves': 160,
-  'ash-marches': 170, 'first-city-ruins': 160,
-};
 const images = new Map<string, HTMLImageElement>();
 const failed = new Set<string>();
 const canopyPresentationsV260 = new WeakMap<HTMLCanvasElement, CanopyGliderPresentationV260>();

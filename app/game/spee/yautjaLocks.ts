@@ -262,12 +262,19 @@ class Skin {
     g.setAttribute('skinIndex', new T.BufferAttribute(new Uint16Array(this.si), 4)); g.setIndex(this.ix); return g;
   }
 }
-const known = new Map<string, {strands: Strand[]; calm: Float32Array}>();
+type Hair={strands:Strand[];calm:Float32Array;shape?:ReturnType<typeof lockShapes>};
+const known=new Map<string,Hair>();
+export const restLocks=(key:string)=>known.get(key);
+export function installLocks(key:string,hair:Hair){
+  if(!known.has(key))known.set(key,hair);
+}
 /** The locks of one hunter, ready to hang from the head. `key` names a body whose locks always hang the same way at rest. */
 export function growLocks(key: string, o: LockLook, clay: Pick<Sculpture, 'cast'>, bars: readonly Bar[], root: T.Object3D): Locks | null {
   if (o.from === 'none') return null;
-  const seen = known.get(key), strands = seen?.strands ?? strandsOf(o, clay), locks = new Locks(strands, bars, root, seen?.calm, o.tied === 'mace' ? MACE : o.tied === 'high' ? HIGH : NAPE); if (!seen) known.set(key, {strands, calm: locks.calm});
-  const {flesh, bands} = lockShapes(o, strands), put = (g: T.BufferGeometry, m: T.Material, name: string) => {
+  const seen = known.get(key), strands = seen?.strands ?? strandsOf(o, clay), locks = new Locks(strands, bars, root, seen?.calm, o.tied === 'mace' ? MACE : o.tied === 'high' ? HIGH : NAPE);
+  const shape=seen?.shape??lockShapes(o,strands);
+  if(!seen)known.set(key,{strands,calm:locks.calm,shape});
+  const {flesh, bands} = shape, put = (g: T.BufferGeometry, m: T.Material, name: string) => {
     const mesh = new T.SkinnedMesh(g, m); mesh.name = name; mesh.bind(locks, new T.Matrix4()); mesh.onBeforeRender = (_r, _s, eye) => { const a = eye.matrixWorld.elements, b = root.matrixWorld.elements; locks.far = Math.hypot(a[12] - b[12], a[13] - b[13], a[14] - b[14]); }; g.boundingSphere = mesh.boundingSphere = new T.Sphere(V(0, -.1, .05), .75 + (o.long ?? .54)); root.add(mesh);
   };
   put(flesh, clad(new T.MeshStandardMaterial({vertexColors: true, roughness: o.grain && o.grain !== 'smooth' ? .66 : .47, metalness: 0}), 'lock', 11, .55), 'locks');

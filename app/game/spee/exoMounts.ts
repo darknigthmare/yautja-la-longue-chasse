@@ -216,13 +216,15 @@ function validMount(m: Mount) {
     amount(m.health, 0, s.health) && amount(m.bond, 0, 100) && amount(m.ridden, 0, 1e9) && (m.order === 'follow' || m.order === 'wait') && typeof m.down === 'boolean' && (m.at === null || validPlace(m.at));
 }
 /** Null when these bytes come from another version: they are then left alone. */
+export function validMounts(r:MountRegister){
+  return fields(r,3)&&r.version===1&&Array.isArray(r.mounts)&&r.mounts.length<=clock.stableMax&&r.mounts.every(validMount)&&
+    new Set(r.mounts.map(m=>m.id)).size===r.mounts.length&&(r.active===null||r.mounts.some(m=>m.id===r.active));
+}
 export function readMounts(raw: string | null): MountRegister | null {
   if (raw === null) return newMountRegister();
   try {
     const r = JSON.parse(raw) as MountRegister;
-    if (!fields(r, 3) || r.version !== 1 || !Array.isArray(r.mounts) || r.mounts.length > clock.stableMax || !r.mounts.every(validMount)) return null;
-    if (new Set(r.mounts.map(m => m.id)).size !== r.mounts.length || r.active !== null && !r.mounts.some(m => m.id === r.active)) return null;
-    return r;
+    return validMounts(r)?r:null;
   } catch { return null; }
 }
 export const stableFull = (r: MountRegister) => r.mounts.length >= clock.stableMax;

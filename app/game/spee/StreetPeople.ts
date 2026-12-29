@@ -1,5 +1,6 @@
 import * as T from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {activityAt} from './earthSettlement.ts';
+import {ModelStream} from './modelStream.ts';
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
 import bodies from '../data/humanBodiesV1.json' with {type:'json'};
 import looks from '../data/islesLivingLookV1.json' with {type:'json'};
@@ -61,20 +62,19 @@ export class StreetPeople{
   readonly stats={people:0,drawn:0};
   /** Bodies at once. */
   most=8;
-  private readonly files=new Map<string,T.Group|null>();
+  private readonly files=new Map<string,T.Group>();
   private readonly pool:Body[]=[];
   private ways:Ways=footways([]);
   private data?:CitySurvey;
   private at='';
   private seed=0;
-  private gone=false;
-  private failed=false;
+  private readonly stream=new ModelStream();
   /** The crossings keep their plain figures until bodies are there. */
   get ready(){return [...this.files.values()].some(Boolean);}
 
   clear(){this.walkers.length=0;this.data=undefined;this.at='';for(const b of this.pool){b.group.removeFromParent();b.owner=-1;}}
   /** Moves everyone. Kept apart from the drawing so that it can be played without a page. */
-  walk(f:Pick<PlanetFrame,'onFoot'|'cloak'>,data:CitySurvey,eye:GroundPoint,ship:GroundPoint|null,dt:number,night=0){
+  walk(f:Pick<PlanetFrame,'onFoot'|'cloak'>,data:CitySurvey,eye:GroundPoint,ship:GroundPoint|null,dt:number,night=0,presence=1){
     const i=Math.floor(eye.x/side),j=Math.floor(eye.z/side),at=i+','+j;
     if(this.data!==data||this.at!==at){
       if(this.data!==data)this.walkers.length=0;
@@ -82,8 +82,8 @@ export class StreetPeople{
       for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)roads.push(...data.square(i+a,j+b)?.roads??[]);
       this.ways=footways(roads);
     }
-    const {walkers,ways}=this,far=(p:GroundPoint)=>Math.hypot(p.x-eye.x,p.z-eye.z),want=Math.round(this.most*(1-.6*night)),first=!walkers.length;
-    for(let k=walkers.length;k--;)if(far(walkers[k])>strolling.reach+12||walkers.length>want)walkers.splice(k,1);
+    const {walkers,ways}=this,far=(p:GroundPoint)=>Math.hypot(p.x-eye.x,p.z-eye.z),want=Math.round(this.most*(1-.6*night)*presence),first=!walkers.length;
+    for(let k=walkers.length;k--;)if(far(walkers[k])>strolling.reach+12||walkers.length>want&&far(walkers[k])>32)walkers.splice(k,1);
     for(let tries=0;tries<10&&walkers.length<want&&ways.all.length;tries++){
       const seed=++this.seed,piece=ways.all[Math.floor(random(seed)*ways.all.length)],mid={x:(piece.a.x+piece.b.x)/2,z:(piece.a.z+piece.b.z)/2};
       if(far(mid)>strolling.reach||!first&&far(mid)<30)continue;
@@ -125,10 +125,7 @@ export class StreetPeople{
   private body(name:string,owner:number):Body|undefined{
     const had=this.pool.find(b=>b.owner===owner&&b.name===name);if(had)return had;
     const source=this.files.get(name);
-    if(source===undefined){
-      this.files.set(name,null);
-      new GLTFLoader().loadAsync(humanUrlV1(name)).then(g=>{if(!this.gone)this.files.set(name,g.scene);},()=>{this.failed=true;});
-    }
+    if(!source)this.stream.request(humanUrlV1(name),g=>this.files.set(name,g));
     if(!source)return;
     let b=this.pool.find(o=>o.name===name&&o.owner<0);
     if(!b){
@@ -144,9 +141,9 @@ export class StreetPeople{
   /** Shows them, in the frame of the survey. */
   update(f:PlanetFrame,data:CitySurvey,chart:Chart,parent:T.Group,passers:readonly Passer[],dt:number,night:number){
     const eye=data.locate(f.lat,f.lon),ship=f.ship?data.locate(f.ship.lat,f.ship.lon):null;
-    this.walk(f,data,eye,ship,dt,night);
+    this.walk(f,data,eye,ship,dt,night,activityAt(f)?.walking);
     this.stats.people=this.walkers.length;this.stats.drawn=0;
-    if(typeof document==='undefined'||this.failed&&!this.ready)return;
+    if(typeof document==='undefined')return;
     for(const b of this.pool)b.used=false;
     const show=(id:number,x:number,y:number,z:number,heading:number)=>{
       const away=Math.hypot(x-eye.x,f.agl,z-eye.z);if(away>120||this.stats.drawn>=this.most+8)return;
@@ -161,6 +158,12 @@ export class StreetPeople{
     for(const p of passers)show(100000+p.seed,p.x,p.y,p.z,p.heading);
     for(const b of this.pool)if(!b.used){b.group.visible=false;b.owner=-1;}
   }
-  dispose(){this.gone=true;this.clear();for(const b of this.pool)b.mats.forEach(m=>m.dispose());this.pool.length=0;
-    for(const g of this.files.values())g?.traverse(o=>{const m=o as T.Mesh;if(m.isMesh)m.geometry.dispose();});this.files.clear();}
+  dispose(){
+    this.clear();
+    for(const b of this.pool){
+      b.mats.forEach(m=>m.dispose());
+      b.group.traverse(o=>(o as T.SkinnedMesh).skeleton?.dispose());
+    }
+    this.pool.length=0;this.stream.dispose();this.files.clear();
+  }
 }

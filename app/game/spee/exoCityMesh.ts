@@ -3,7 +3,7 @@ import {spatialHash} from './exoRelief';
 import {cityTuning, type City, type Part} from './exoCityPlan';
 
 /** What the city shader does with a face. Every face carries its own metres, so windows never stretch. */
-export const FACE = {wall: 0, roof: 1, neon: 2, front: 3, metal: 4, street: 5, sign: 6, garden: 7} as const;
+export const FACE = {wall: 0, roof: 1, neon: 2, front: 3, metal: 4, street: 5, sign: 6, garden: 7, terminal: 8} as const;
 type V = [number, number, number];
 const {blockM: BLOCK, pitchM: PITCH, plazaM} = cityTuning;
 
@@ -91,7 +91,24 @@ export function cityMesh(c: City) {
     const q = c.radius - 9, gx = ux * q + uz * e * 9.5, gz = uz * q + ux * e * 9.5;
     m.block(gx, 0, gz, 1.5, 17, 1.5, FACE.metal, .2, .7); m.beam([gx - uz * e * 1.3 - ux * .1, 1, gz - ux * e * 1.3 - uz * .1], [gx - uz * e * .85, 16.4, gz - ux * e * .85], .16, FACE.neon, .1); m.block(gx, 17, gz, .5, 1.2, .5, FACE.neon, .12);
   }
-  for (const {x, z} of c.posts) { m.block(x, 0, -z, .42, 1.25, .3, FACE.metal, .2, .1); m.block(x, 1.2, -z, .62, 1.05, .1, FACE.sign, .77, 0, FACE.metal, true); m.block(x, 0, -z, .8, .05, .62, FACE.neon, .5); }
+  for(const [index,{x,z:front}] of c.posts.entries()){
+    const z=-front,{metal,neon}=FACE;
+    m.drum(x,0,z,.79,.095,metal,.22,.07,metal,12);
+    m.drum(x,.095,z,.68,.032,neon,.12,.02,metal,12);
+    m.block(x,.13,z,.44,1.08,.29,metal,.32,.11);
+    m.block(x,1.11,z,.58,.13,.27,metal,.44,.03,metal,true);
+    m.block(x,1.24,z,.618,1.025,.113,metal,.67,0,metal,true);
+    m.block(x,1.31,z,.556,.867,.12,FACE.terminal,index,0,metal);
+    m.block(x,2.25,z,.68,.073,.182,metal,.44,.032,metal,true);
+    for(const side of [-1,1]){
+      const xx=x+side*.617;
+      m.block(xx,1.2,z,.046,1.073,.161,metal,.28,.013,metal,true);
+      m.block(xx,1.67,z,.021,.42,.165,neon,.16,0,metal,true);
+      m.beam([x+.236*side,.36,z],[xx,1.25,z],.081,metal,.41);
+      m.block(x,1.198,z+.263*side,.45,.014,.026,neon,.44,0,neon,true);
+      for(let j=0;j<7;j++)m.block(x-.27+j*.09,1.242,z+.206*side,.032,.011,.033,j===index?neon:metal,.33);
+    }
+  }
   m.drum(0, 0, 0, 4.2, .5, FACE.metal, .5, .5, FACE.roof, 32); m.drum(0, .5, 0, 3.2, .08, FACE.neon, .4, 0, FACE.neon, 32);
   return m.done();
 }
@@ -128,3 +145,61 @@ export function hoverCar() {
   return m.done();
 }
 export {BLOCK, PITCH, plazaM};
+
+/** One extra batch when the first public service opens. Kiosks retain
+ * their original footprint. Signs and awnings leave 2.85 m of headroom. */
+export function civicMesh(c:City,works:number){
+  const m=new Mason(),{metal,neon,roof,sign}=FACE;
+  for(const [i,post] of c.posts.entries()){
+    const x=post.x,z=-post.z,s=i/6;
+    m.block(x,2.2,z,.17,.85,.1,metal,s,0,metal,true);
+    if(works&1){
+      // A freight gantry folds out above the desk.
+      m.block(x,2.95,z,1.52,.19,.3,metal,s,.04,metal,true);
+      for(const side of [-1,1]){
+        const u=x+side*1.35;
+        m.beam([x,2.23,z],[u,2.97,z],.085,metal,.3);
+        m.block(u,2.89,z,.17,.12,.34,neon,.12,0,roof,true);
+      }
+    }
+    if(works&2){
+      // The clinic's twin luminous chevrons are visible from either gate.
+      m.block(x,3.06,z,.56,1.26,.11,metal,s,.09,roof,true);
+      for(const side of [-1,1])for(const dz of [-.14,.14])for(const y of [3.18,3.61])
+        m.beam([x+side*.36,y+.34,z+dz],[x,y,z+dz],.066,neon,.68);
+    }
+    if(works&4){
+      // Ceramic collectors over the curb and insulated rails.
+      for(const d of [-1,1]){
+        const u=x+1.85*d;
+        m.beam([x,2.88,z],[u,3.72,z],.077,metal,.81);
+        for(let j=0;j<4;j++){
+          const v=z+(j-1.5)*.51;
+          m.block(u,3.7,v,.79,.087,.24,metal,.17,0,sign,true);
+          m.beam([u+.74*d,3.76,v-.21],[u+.74*d,3.76,v+.21],.032,neon,.87);
+        }
+      }
+    }
+  }
+  for(const lot of c.lots){
+    if(lot.kind!=='halle'&&lot.kind!=='terrasses')continue;
+    const top=lot.parts.at(-1)!;
+    const x=top.x,z=-top.z,h=top.h;
+    if(works&1&&lot.kind==='halle'){
+      for(const side of [-1,1]){
+        m.drum(x+3.4*side,h,z,1.42,3.6,metal,.13,.38,roof,12);
+        m.drum(x+3.4*side,h+3.15,z,1.21,.2,neon,.13,0,neon,12);
+        m.beam([x+3.4*side,h+3,z],[x,h+4.4,z],.25,metal,.8);
+      }
+    }
+    if(works&2){
+      m.block(x,h+.22,z,2.1,1.4,1.2,sign,.78,.26,roof);
+      m.block(x,h,z,2.3,.26,1.32,neon,.68);
+    }
+    if(works&4)for(const d of [-1,1]){
+      m.block(x,h,z+d*2.7,.32,1.04,.22,metal,.6);
+      for(let j=-3;j<=3;j++)m.block(x+j*1.1,h+1,z+d*2.7,.53,.15,.74,metal,.13,0,sign,true);
+    }
+  }
+  return m.done();
+}

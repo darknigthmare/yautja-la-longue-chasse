@@ -1,3 +1,5 @@
+import {ClinicPanel,type ClinicProps} from './ClinicPanel';
+import {BayBook,type BayProps} from './BayBook';
 import {MissionBoard} from './MissionHud';
 import type {MissionRegister} from './exoMissions';
 import type {MissionAction} from './exoMissionSession';
@@ -30,6 +32,7 @@ import type {ArmSlot} from './exoArsenal';
 import {Naturalist} from './ExoWildHud';
 import {TitanBook} from './ExoTitanHud';
 import type {TitanRegister} from './exoTitanRules';
+import {RaceBook,type RaceBookProps} from './RaceHud';
 import {StableBook} from './ExoMountHud';
 import {KennelBook} from './ExoHoundHud';
 import {PartyBook} from './ExoPartyHud';
@@ -48,7 +51,7 @@ import css from './ExoHunt.module.css';
 import {BannedBook} from './ExoBannedHud';
 import type {BannedRegister} from './exoBanned';
 
-type Props={party?:Party|null;partner?:(id:PartnerId,comes:boolean)=>void;honor?:HonorBook|null;plead?:(a:HearingAct)=>void;mandates?:MandateBook|null;mandate?:(a:MandateAction)=>void;/** Page opened at once, when a door of the city asks for it. */ first?:'forge'|'arms';events?:{followed:number;stones:number}|null;hounds?:Kennel|null;kennel?:(a:KennelAction)=>void;missions?:{register:MissionRegister;order:string;warning:string;locked:boolean}|null;mission?:(a:MissionAction)=>void;finds?:FindRegister|null;banned?:{register:BannedRegister;warning:string}|null;kin?:KinBook|null;wear?:(id:string)=>void;mounts?:{list:StableEntry[];warning:string;free:boolean}|null;stable?:(a:StableAction)=>void;arms?:ArmsBook|null;arm?:(slot:ArmSlot,id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+type Props={clinic?:ClinicProps;race?:RaceBookProps;bay?:BayProps;party?:Party|null;partner?:(id:PartnerId,comes:boolean)=>void;honor?:HonorBook|null;plead?:(a:HearingAct)=>void;mandates?:MandateBook|null;mandate?:(a:MandateAction)=>void;/** Page opened at once, when a door of the city asks for it. */ first?:'forge'|'arms'|'vivarium'|'mounts'|'clinic'|'wall'|'species'|'honor';events?:{followed:number;stones:number}|null;hounds?:Kennel|null;kennel?:(a:KennelAction)=>void;missions?:{register:MissionRegister;order:string;warning:string;locked:boolean}|null;mission?:(a:MissionAction)=>void;finds?:FindRegister|null;banned?:{register:BannedRegister;warning:string}|null;kin?:KinBook|null;wear?:(id:string)=>void;mounts?:{list:StableEntry[];warning:string;free:boolean}|null;stable?:(a:StableAction)=>void;arms?:ArmsBook|null;arm?:(slot:ArmSlot,id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
@@ -100,16 +103,19 @@ function Rivals({register,warning}:{register:RivalRegister;warning:string}){
     })}</>;
 }
 
-export function ExoHuntBook({party,partner,honor,plead,mandates,mandate,first,events,hounds,kennel,missions,mission,finds,banned,kin,wear,mounts,stable,rivals,save,ruins,duels,gear,equip,calls,wild,titans,cities,arms:armory,arm,aboard=false,answer,here,onClose}:Props){
+export function ExoHuntBook({clinic,race,bay,party,partner,honor,plead,mandates,mandate,first,events,hounds,kennel,missions,mission,finds,banned,kin,wear,mounts,stable,rivals,save,ruins,duels,gear,equip,calls,wild,titans,cities,arms:armory,arm,aboard=false,answer,here,onClose}:Props){
   const close=here?'Reprendre la chasse':'Fermer';
-  const [page,setPage]=useState<'wall'|'species'|'ruins'|'forge'|'calls'|'arms'|'flora'|'peoples'|'titans'|'cities'|'rivals'|'mounts'|'kennel'|'kin'|'honor'>(first??(aboard&&honor&&summons(honor.register,save).length?'honor':undefined)??(aboard&&!exoTrophies(save).length||(calls?.register.active||missions?.register.active)&&aboard?'calls':'wall'));
+  const [page,setPage]=useState<'clinic'|'vivarium'|'wall'|'species'|'ruins'|'forge'|'calls'|'arms'|'flora'|'peoples'|'titans'|'cities'|'rivals'|'mounts'|'kennel'|'kin'|'honor'>(first??(aboard&&honor&&summons(honor.register,save).length?'honor':undefined)??(aboard&&!exoTrophies(save).length||(calls?.register.active||missions?.register.active)&&aboard?'calls':'wall'));
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
   useEffect(()=>{back.current?.focus();},[]);
   useEffect(()=>{
+    panel.current?.querySelector('nav button[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  },[page]);
+  useEffect(()=>{
     const key=(e:KeyboardEvent)=>{
-      if(e.code==='KeyL'&&!e.repeat){e.preventDefault();onClose();return;}
+      if(e.code==='KeyL'&&!e.repeat&&!(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)){e.preventDefault();onClose();return;}
       if(e.key!=='Tab')return;
-      const stops=[...panel.current?.querySelectorAll<HTMLElement>('button')??[]];
+      const stops=[...panel.current?.querySelectorAll<HTMLElement>('button:not(:disabled),input,select,summary')??[]];
       const edge=e.shiftKey?stops[0]:stops[stops.length-1];
       if(document.activeElement===edge){e.preventDefault();(e.shiftKey?stops[stops.length-1]:stops[0]).focus();}
     };
@@ -127,11 +133,13 @@ export function ExoHuntBook({party,partner,honor,plead,mandates,mandate,first,ev
     <nav aria-label="Registre">
       <button aria-pressed={page==='wall'} onClick={()=>setPage('wall')}>Trophées</button>
       {honor&&<button aria-pressed={page==='honor'} onClick={()=>setPage('honor')}>Rang</button>}
+      {clinic&&<button data-book-clinic aria-pressed={page==='clinic'} onClick={()=>setPage('clinic')}>Corps et tenue</button>}
       <button aria-pressed={page==='species'} onClick={()=>setPage('species')}>Espèces</button>
       <button aria-pressed={page==='ruins'} onClick={()=>setPage('ruins')}>Vestiges</button>
       {rivals&&<button aria-pressed={page==='rivals'} onClick={()=>setPage('rivals')}>Rivales</button>}
       {wild&&<button aria-pressed={page==='flora'} onClick={()=>setPage('flora')}>Herbier</button>}
       {wild&&<button aria-pressed={page==='peoples'} onClick={()=>setPage('peoples')}>Peuples</button>}
+      {bay&&<button data-book-vivarium aria-pressed={page==='vivarium'} onClick={()=>setPage('vivarium')}>Vivier</button>}
       {mounts&&<button aria-pressed={page==='mounts'} onClick={()=>setPage('mounts')}>Montures</button>}
       {hounds&&<button aria-pressed={page==='kennel'} onClick={()=>setPage('kennel')}>Chenil</button>}
       {titans&&<button aria-pressed={page==='titans'} onClick={()=>setPage('titans')}>Colosses</button>}
@@ -141,12 +149,12 @@ export function ExoHuntBook({party,partner,honor,plead,mandates,mandate,first,ev
       {gear&&<button aria-pressed={page==='forge'} onClick={()=>setPage('forge')}>Équipement</button>}
       {calls&&<button aria-pressed={page==='calls'} onClick={()=>setPage('calls')}>Appels</button>}
     </nav>
-    <div className={css.pages}>
+    <div className={css.pages} key={page}>
       {page==='species'&&events&&<EventTally {...events}/>}
       {page==='wall'&&banned&&<BannedBook {...banned}/>}
       {page==='wall'&&!!duels?.length&&<p className={css.tally} data-book-duels={duels.length}>Duels gagnés dans le vide {duels.length} · {duels.slice(-6).map(d=>d.name).join(', ')}</p>}
       {page==='wall'&&finds&&Object.values(finds.counts).some(Boolean)&&<p className={css.tally} data-book-finds>Signaux suivis · Épaves {finds.counts.wreck}, dont {finds.erased} effacées · Capsules {finds.counts.capsule} · Saluts {finds.counts.kin} · Filons {finds.counts.lode}</p>}
-      {kin&&wear&&page==='kin'?<>{party&&<PartyBook book={party} ask={partner}/>}<ExoHunters book={kin} wear={wear}/></>:armory&&arm&&page==='arms'?<ExoArmory book={armory} arm={arm}/>:hounds&&page==='kennel'?<KennelBook book={hounds} answer={kennel}/>:mounts&&page==='mounts'?<StableBook book={mounts} answer={stable}/>:rivals&&page==='rivals'?<Rivals {...rivals}/>:cities&&page==='cities'?<CityBook register={cities}/>:titans&&page==='titans'?<TitanBook register={titans}/>:wild&&(page==='flora'||page==='peoples')?<Naturalist register={wild} page={page}/>:page==='honor'&&honor&&plead?<HonorPage book={honor} hunt={save} aboard={aboard} here={here} act={plead}/>:page==='calls'&&calls&&answer?<>{honor&&shunned(honor.register,save)&&<p className={css.empty} role="status" data-calls-shunned>Les anciens ne confient rien à qui doit encore répondre. Voir la page Rang.</p>}{missions&&mission&&<MissionBoard {...missions} aboard={aboard} act={mission}/>}{mandates&&mandate&&honor&&<MandateBoard book={mandates} open={honorRank(honor.register,save,honor.marks).index>=mandateTuning.rank&&!shunned(honor.register,save)} aboard={aboard} act={mandate}/>}<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/></>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
+      {clinic&&page==='clinic'?<ClinicPanel {...clinic}/>:bay&&page==='vivarium'?<BayBook {...bay}/>:kin&&wear&&page==='kin'?<>{party&&<PartyBook book={party} ask={partner}/>}<ExoHunters book={kin} wear={wear}/></>:armory&&arm&&page==='arms'?<ExoArmory book={armory} arm={arm}/>:hounds&&page==='kennel'?<KennelBook book={hounds} answer={kennel}/>:mounts&&page==='mounts'?<>{race&&<RaceBook {...race}/>}<StableBook book={mounts} answer={stable}/></>:rivals&&page==='rivals'?<Rivals {...rivals}/>:cities&&page==='cities'?<CityBook register={cities}/>:titans&&page==='titans'?<TitanBook register={titans}/>:wild&&(page==='flora'||page==='peoples')?<Naturalist register={wild} page={page}/>:page==='honor'&&honor&&plead?<HonorPage book={honor} hunt={save} aboard={aboard} here={here} act={plead}/>:page==='calls'&&calls&&answer?<>{honor&&shunned(honor.register,save)&&<p className={css.empty} role="status" data-calls-shunned>Les anciens ne confient rien à qui doit encore répondre. Voir la page Rang.</p>}{missions&&mission&&<MissionBoard {...missions} aboard={aboard} act={mission}/>}{mandates&&mandate&&honor&&<MandateBoard book={mandates} open={honorRank(honor.register,save,honor.marks).index>=mandateTuning.rank&&!shunned(honor.register,save)} aboard={aboard} act={mandate}/>}<ExoCalls calls={calls.register} locked={calls.locked} hunt={save} ruins={ruins??newRuinRegister()} aboard={aboard} act={answer}/></>:page==='forge'&&gear&&equip?<ExoForge register={gear.register} aboard={aboard} warning={gear.warning} act={equip}/>:page==='ruins'?<Ruins register={ruins}/>:page==='wall'?trophies.length?<ul className={css.wall}>{trophies.map(t=><li key={t.id} data-book-trophy={t.niche}>
         <Skull niche={t.niche}/><strong>{exoSpecies(t,t.niche)?.name}</strong>
         <small>{styleNote[t.style]} · {arms[t.weapon]}</small><small>{worldName(t)}</small><b>+{t.value}</b></li>)}</ul>:
         <p className={css.empty}>Le mur est nu. Abattez un rôdeur ou un dominant, rejoignez son corps et maintenez E pour prélever son crâne.</p>:
@@ -160,7 +168,7 @@ export function ExoHuntBook({party,partner,honor,plead,mandates,mandate,first,ev
               const seen=w.sightings.some(s=>s.niche===n),card=seen?exoSpecies(w,n):undefined;
               if(!card)return <li key={n} data-seen={false}><Skull niche={n}/><div><strong>Non relevé</strong><small>{role[n]}</small></div></li>;
               return <li key={n} data-seen={true} data-book-species={n}><Skull niche={n}/><div><strong>{card.name}</strong>
-                <small>{role[n]} · {card.temperament} · {(card.lengthCm/100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} m</small>
+                <small>{role[n]} · {card.temperament} · Adulte type · {(card.lengthCm/100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} m</small>
                 <small>{ecologyOf(w,exoHuntBody(w)!.biome).beasts[n].note}</small>
                 <dl>
                   <dt>Régime</dt><dd>{card.diet}</dd>

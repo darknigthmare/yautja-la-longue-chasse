@@ -1,6 +1,7 @@
 import type {Frame,Expedition} from './Expedition';
 import {checkTime,circuit,contact,nextRelay,reach,speedOf,stations,tether,type HullAction} from './hullWalk';
 import {airReserve,checkedSocket,railContact,railEnd,railLine,shortLine,railName,railPost,recovered,socket,stranded,workTime,type Side} from './hullRail';
+import {DiveHud} from './DiveHud';
 import css from './HullWalkHud.module.css';
 
 function Flank({f,side}:{f:Frame;side:Side}){
@@ -56,6 +57,9 @@ export function HullWalkHud({game,f}:{game:Expedition;f:Frame}){
     if(e.detail)e.currentTarget.blur();
     if(a==='view')game.command('view');else game.onHull(a);
   };
+  if(p.dive)return <section className={css.suit} data-hull-walk data-eva="" aria-label="Combinaison">
+    <DiveHud f={f} action={action}/>
+  </section>;
   return <section className={css.suit} data-hull-walk data-flank={r?.side} aria-label="Combinaison">
     <article>
       <strong>{r?'Rail · '+railName(r.side):'Maintenance extérieure'}</strong>
@@ -78,6 +82,7 @@ export function HullWalkHud({game,f}:{game:Expedition;f:Frame}){
     {!p.reel&&<div className={css.bar}>
       {task&&p.check===null&&<button data-hull="use" onClick={action('use')}>E · {task}</button>}
       {!r&&home&&p.boots&&<>
+        <button data-hull="dive" onClick={action('dive')}>J · Grande longe</button>
         <button data-hull="port" onClick={action('port')}>G · Bâbord</button>
         <button data-hull="starboard" onClick={action('starboard')}>F · Tribord</button>
       </>}

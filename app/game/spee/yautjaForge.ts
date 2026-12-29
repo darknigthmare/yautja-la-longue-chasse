@@ -94,10 +94,12 @@ export class Forge {
 /** One finish for metal, leather and bone: the vertex says which. Pitted, scratched, never clean. */
 export function gearMaterial() {
   const m = new T.MeshStandardMaterial({vertexColors: true, side: T.DoubleSide});
+  const wear=m.userData.shellWear={value:0},alloy=m.userData.alloy={value:new T.Vector4(1,1,1,0)};
   m.onBeforeCompile = shader => {
     shader.uniforms.mMap = {value: matterTexture()};
+    shader.uniforms.shellWear=wear;shader.uniforms.fittedAlloy=alloy;
     shader.vertexShader = 'attribute vec2 coat;attribute float shade;varying vec2 gCoat;varying vec3 gPos,gNor;varying float gShade;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ngCoat=coat;gPos=position;gNor=normal;gShade=shade;');
-    shader.fragmentShader = `varying vec2 gCoat;varying vec3 gPos,gNor;varying float gShade;float gHigh=0.,gCave,gPolish;${MATTER_GLSL}
+    shader.fragmentShader = `uniform float shellWear;uniform vec4 fittedAlloy;varying vec2 gCoat;varying vec3 gPos,gNor;varying float gShade;float gHigh=0.,gCave,gPolish;${MATTER_GLSL}
       float gHash(vec3 p){p=fract(p*.3183+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
       vec2 gCells(vec3 p){vec3 i=floor(p),f=fract(p);float a=9.,b=9.;for(int z=-1;z<=1;z++)for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec3 g=vec3(x,y,z),q=i+g,r=g+vec3(gHash(q),gHash(q+37.),gHash(q+71.))*.8+.1-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return vec2(sqrt(a),sqrt(b));}
       float gNoise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(gHash(i),gHash(i+vec3(1,0,0)),f.x),mix(gHash(i+vec3(0,1,0)),gHash(i+vec3(1,1,0)),f.x),f.y),mix(mix(gHash(i+vec3(0,0,1)),gHash(i+vec3(1,0,1)),f.x),mix(gHash(i+vec3(0,1,1)),gHash(i+vec3(1,1,1)),f.x),f.y),f.z);}\n` + shader.fragmentShader
@@ -108,10 +110,24 @@ export function gearMaterial() {
         float a=gNoise(gPos*13.),b=gNoise(gPos*47.),grime=smoothstep(.42,.75,a*.55+b*.25+(1.-gShade)*.75);
         // Carved like a shell: rows of scales cut into the plate, worn smooth on the crests.
         float wide=length(fwidth(gPos)),far=1.-smoothstep(.002,.007,wide);vec2 s=far*step(1.,gCoat.x)>0.?gCells(gPos*vec3(64.,34.,64.)):vec2(0.,1.);float groove=(1.-smoothstep(.0,.13,s.y-s.x))*smoothstep(.42,.75,gNoise(gPos*11.))*far;gHigh=-groove*.0009;
+        diffuseColor.rgb=mix(diffuseColor.rgb,fittedAlloy.rgb*(.25+.8*pale),fittedAlloy.a*metal);
         diffuseColor.rgb*=(.5+.56*gCave)*(.86+.3*b)*(1.-.42*groove);
         // Soot and dried mud settle in the hollows of a plate; its edges are rubbed bright.
         vec3 dirt=mix(vec3(.055,.045,.036),vec3(.15,.1,.06),b);diffuseColor.rgb=mix(diffuseColor.rgb,dirt,grime*mix(.35,.62,metal));gPolish+=grime*.5;
-        diffuseColor.rgb+=metal*(1.-grime)*smoothstep(.93,1.,gShade)*smoothstep(.5,.8,a)*.05;}`)
+        diffuseColor.rgb+=metal*(1.-grime)*smoothstep(.93,1.,gShade)*smoothstep(.5,.8,a)*.05;
+        // A deep diagonal score, then its branches. Coordinates are in the
+        // forged shell so they follow the same piece to the ground and back.
+        if(shellWear>0.){
+          vec2 uv=gPos.xy-vec2(.042,.13);
+          float t=uv.x+.58*uv.y+.009*(b-.5)+.004*sin(99.*uv.y);
+          float d=min(abs(t),abs(uv.y+.017-.53*t+.008*(b-.5))+.003*(1.-shellWear));
+          float edge=1.-smoothstep(.12*shellWear,.16*shellWear+.012,length(uv));
+          float lip=1.-smoothstep(.0008,.003+.002*shellWear+wide,d);
+          float cut=(1.-smoothstep(.0003,.0013+.001*shellWear+wide,d))*edge;
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52,.44,.33),edge*lip*.65)*(1.-.91*cut);
+          diffuseColor.rgb*=1.-.34*shellWear*grime;
+          gHigh+=.001*lip*edge-.0025*cut;gPolish+=.7*cut;
+        }}`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(fract(gCoat.x)+gPolish*.55+(1.-gCave)*.2,.1,1.);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=gCoat.y*(1.-.45*(1.-gCave));')
       .replace('#include <emissivemap_fragment>', sheen('metalnessFactor*1.35', 1.2, 'gShade*gCave'))

@@ -1,15 +1,15 @@
 /** Original survey-craft and scout silhouettes for the experimental expedition.
  * Lengths in metres. -Z is forward, +Y is up. No dependency on legacy rigs. */
 import * as T from 'three';
-import type {Jets,Turbine} from './Propulsion';
+import {chamberLevel,engineLamps,type Jets,type Turbine} from './Propulsion';
 import {WELL_Z} from './planetFrame';
 import type { FlagshipHullSpec } from '../systems/flagshipHulls';
 import { buildFlagshipShip } from './flagshipShip';
 import { openFlightParts } from './flagshipFlight';
 import { Panels } from './Panels';
-import {glare, stir, veilOf, yautja} from './yautjaHunter';
-import {linger, stride} from './yautjaGait';
-import {hunterLook} from './yautjaRoster';
+import {yautja} from './yautjaHunter';
+import {animateHunter} from './animateHunter';
+export {animateHunter};
 export { Panels };
 
 const { PI, sin, cos } = Math;
@@ -28,6 +28,7 @@ export function createShip(recoveryBay=false, spec?: FlagshipHullSpec): T.Group 
   const hatch = new T.Group(), rotors = new T.Group();
   hatch.name='aft-hatch';
   rotors.name='in-flight';
+  const level=engineLamps(rotors);
   const leaves:T.Group[]=[];
   if(recoveryBay) {
     const fore=WELL_Z-.98,aft=WELL_Z+.98;
@@ -70,6 +71,7 @@ export function createShip(recoveryBay=false, spec?: FlagshipHullSpec): T.Group 
     hull.beam(steel,[s*1.86,3.32,3.94],[s*2.02,2.23,4.1],.18);
     hull.beam(black,[s*1.33,1.07,4],[s*2.25,1.59,4.1],.23);
     hull.beam(steel,[s*1.37,3.75,4.13],[s*1.79,3.33,4.1],.19);
+    const lamp={level,index:s<0?0:1};
     // Swept pylons and twin segmented vector thrusters.
     hull.shell(steel, [[-4.9, 1.44*s, 1.6, .29, .12], [.6, 2.88*s, 1.45, 1.86, .65], [3.8, 2.88*s, 1.48, 1.17, .27]]);
     hull.shell(bronze, [[-5.22, 1.57*s, 1.9, .18, .06], [1.4, 3.93*s, 2, 1.07, .22], [3.88, 4.8*s, 2.96, .14, .23]]);
@@ -87,7 +89,7 @@ export function createShip(recoveryBay=false, spec?: FlagshipHullSpec): T.Group 
     hull.beam(bronze, [s*2.55, 2.77, .12], [s*3.1, 4.57, 4.28], .28);
     hull.beam(ice, [s*2.69, 3.05, 1.12], [s*3.14, 4.4, 4.3], .048, true);
     for (const [radius, color, depth] of [[.85, bronze, 4.67], [.75, dark, 4.73], [.57, ice, 4.78], [.45, black, 4.82], [.29, 0x419caf, 4.87],[.18,ice,4.91]]) {
-      hull.add(new T.CylinderGeometry(radius, radius, .12, 32).rotateX(PI / 2), color, s*3.35, 2, depth, color === ice);
+      hull.add(new T.CylinderGeometry(radius, radius, .12, 32).rotateX(PI / 2), color, s*3.35, 2, depth, color === ice?lamp:false);
     }
     for(let i=0;i<18;i++) {
       const a=i*PI/9;
@@ -95,7 +97,7 @@ export function createShip(recoveryBay=false, spec?: FlagshipHullSpec): T.Group 
       hull.add(new T.BoxGeometry(.185,.23,.58).rotateZ(-a),i%3?steel:bronze,x,y,4.64);
       hull.add(new T.BoxGeometry(.079,.148,.02).rotateZ(-a),black,x,y,4.938);
       hull.beam(i%3?steel:ice,[s*3.35+.31*sin(a),2+.31*cos(a),4.898],
-        [s*3.35+.45*sin(a+.18),2+.45*cos(a+.18),4.896],.036,i%3===0);
+        [s*3.35+.45*sin(a+.18),2+.45*cos(a+.18),4.896],.036,i%3===0?lamp:false);
     }
     for (const z of [-2.32, 2.82]) {
       gear.box(black, 2.17*s, .08, z, .84, .16, 1.3);
@@ -263,6 +265,8 @@ export function setShipFlying(ship: T.Group, flying: boolean, hatchOpen = false,
   const mounts=fans.userData.vectoring ? ship.getObjectByName('vector-mounts') : null;
   const angle=jets&&(jets.cruise>0||jets.thrust>0)?
     Math.atan2(Math.max(0,jets.thrust),Math.max(0,jets.cruise)):PI/2*(cruise?configuration.gear:1);
+  const level=engineLamps(fans),meter=typeof rotorAngle==='number'?undefined:rotorAngle;
+  const axial=Math.max(0,jets?.cruise??meter?.cruise??0),lift=Math.max(0,jets?.thrust??meter?.thrust??0);
   for(let i=0;i<fans.children.length;i++){
     const fan=fans.children[i];
     const phase=typeof rotorAngle==='number'?rotorAngle:!fans.userData.liftRings?rotorAngle.combined:
@@ -270,6 +274,10 @@ export function setShipFlying(ship: T.Group, flying: boolean, hatchOpen = false,
     if(fan.userData.loss!==1)fan.rotation.z=(i%2===0?-1:1)*phase;
     if(mounts) fan.rotation.x=mounts.children[i].rotation.x=angle;
     if(fan.userData.overHatch) fan.visible=hatch.visible&&configuration.door===0;
+    const drive=fan.userData.lift?0:axial;
+    const vertical=fans.userData.ports&&(fan.userData.lift||!fans.userData.liftRings)?lift:0;
+    level.setComponent(i,fans.visible&&fan.visible?
+      chamberLevel(Math.hypot(drive,vertical),fan.userData.loss,meter?.at,i):0);
   }
 }
 
@@ -367,47 +375,4 @@ export function createHunter(eva = false, id?: string): T.Group {
   }
   animateHunter(actor, 0, false, false);
   return actor;
-}
-
-const calm = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined;
-/** `pace` in metres per second gives a body of flesh the walk of a hunter; without it the plain one. A body with its own `Presence` walks by it. */
-export function animateHunter(group: T.Group, time: number, moving: boolean, cloaked: boolean, pace?: number) {
-  const phase = time * 10, step = moving ? sin(phase) : 0;
-  const body = group.children[0], flesh = !!group.userData.live, arms = flesh ? .21 : .124;
-  stir(group, time, moving);
-  // Keep the planted boot level, with the pelvis supported by the straight leg.
-  body.position.y = .075 + .89*cos(.49*step);
-  body.rotation.y = .075 * step;
-  body.rotation.x = moving ? -.09 : -.02 + .014*sin(3*time);
-  for (const s of [-1, 1]) {
-    const bend = moving ? .8 * Math.max(0, s*cos(phase)) : 0;
-    body.getObjectByName('hip' + s)!.rotation.set(s*.49*step + bend*.5 - body.rotation.x, 0, 0);
-    body.getObjectByName('knee' + s)!.rotation.x = -bend;
-    body.getObjectByName('ankle' + s)!.rotation.x = -s*.49*step + bend*.5;
-    body.getObjectByName('shoulder' + s)!.rotation.set(-.52*s*step, 0, s*arms);
-    body.getObjectByName('elbow' + s)!.rotation.x = moving ? flesh ? .5 - .2*s*step : .55 : .22;
-  }
-  if (flesh) {
-    if (pace !== undefined && !group.userData.present) {
-      body.position.x = body.rotation.z = 0; body.getObjectByName('planet-neck')!.rotation.set(0, 0, 0);
-      if (moving) stride(body, phase, pace, 1, 0, time); else linger(body, time, 1, group.id % 17);
-    }
-    // Light goes around a hunter; the eyes catch it as it turns.
-    const look = hunterLook(group.userData.look), was = group.userData.cloaked, dt = T.MathUtils.clamp(time - (group.userData.veiledAt ?? time), 0, .1);
-    group.userData.veiledAt = time; group.userData.cloaked = cloaked;
-    if (was !== undefined && was !== cloaked) glare(group);
-    veilOf(group).update(Number(cloaked), was === undefined ? 9 : dt, time, look.veil ?? 'liquid', 1.1, !!calm?.matches);
-    return;
-  }
-  if (group.userData.cloaked !== cloaked) {
-    group.userData.cloaked = cloaked;
-    body.traverse(part => {
-      if (!(part instanceof T.Mesh)) return;
-      const m = part.material;
-      m.transparent = cloaked;
-      m.opacity = cloaked ? .16 : 1;
-      m.depthWrite = !cloaked;
-      m.needsUpdate = true;
-    });
-  }
 }

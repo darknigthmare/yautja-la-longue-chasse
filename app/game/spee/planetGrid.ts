@@ -3,7 +3,8 @@ import {parcelAt,parcelTint} from './farmland.ts';
 import type { Visibility } from './Visibility.ts';
 import { geoToECEF, WGS84 } from './geo.ts';
 import { surfacePoint, surfaceBiome } from './planetSurface.ts';
-import {greenAt,groundAt,townAt,type Ground} from './streamedRegions.ts';
+import {paving,coverRevision} from './earthPaving.ts';
+import {groundAt,type Ground} from './streamedRegions.ts';
 
 const rad=Math.PI/180;
 const a=WGS84.a,b=WGS84.b,flatten=a*a/(b*b)-1;
@@ -17,14 +18,15 @@ function pigment(c:number,d:number,t:number) {
   return channel(16)|channel(8)|channel(0);
 }
 
-const mapped:Record<Exclude<Ground,''>,number>={forest:0x3d4f2b,orchard:0x6d7a42,scrub:0x737a48,park:0x64803f,grass:0x74894a,field:0xa39660,vineyard:0x8a7f56,wetland:0x5d6b43,sand:0xd3bd8e,rock:swatch.mountain,ice:swatch.ice};
+const mapped:Record<Exclude<Ground,''>,number>={forest:0x3d4f2b,orchard:0x6d7a42,scrub:0x737a48,park:0x64803f,grass:0x74894a,field:0xa39660,vineyard:0x8a7f56,wetland:0x5d6b43,sand:0xd3bd8e,rock:swatch.mountain,ice:swatch.ice,built:0x938e85,water:0x547577};
 // The cover atlas is categorical. Feather its land colours across adjacent
 // cell centres, preserving the height and shoreline masks independently.
-function landColor(p:ReturnType<Chart['project']>) {
+type GroundSample=Pick<ReturnType<Chart['project']>,'lat'|'lon'|'height'|'wet'|'shore'|'biome'>;
+function landColor(p:GroundSample) {
   if(p.biome==='ocean'||p.biome==='ice'||p.biome==='mountain') return swatch[p.biome];
   const x=p.lon*4-.5,y=p.lat*4-.5;
   const u=Math.floor(x),v=Math.floor(y);
-  const lookup=(i:number,j:number)=>swatch[surfaceBiome((j+.5)/4,(i+.5)/4,p.height)];
+  const lookup=(i:number,j:number)=>swatch[surfaceBiome((j+.5)/4,(i+.5)/4,p.height,p.wet)];
   const a=lookup(u,v),b=lookup(u+1,v),c=lookup(u,v+1),d=lookup(u+1,v+1);
   if(a===b&&b===c&&c===d) return a;
   const t=T.MathUtils.smoothstep(x-u,.16,.84);
@@ -64,7 +66,7 @@ export function tangent(lat:number,lon:number) {
     const {height,wet,shore,harbour,inland,flow,width,lateral}=surfacePoint(lat,lon);
     const scale=height/length;
     return {x:x+x*scale,y:y+scale*(linear+A*y),z:z+(r*sp-gz*cp)*scale,
-      lat,lon,height,wet,shore,harbour,inland,flow,width,lateral,biome:surfaceBiome(lat,lon,wet?0:height)};
+      lat,lon,height,wet,shore,harbour,inland,flow,width,lateral,biome:surfaceBiome(lat,lon,height,wet)};
   }
   return {matrix,inverse,project,foot};
 }
@@ -106,6 +108,8 @@ export class GroundRing {
   cancelForecast(){
     this.warm.clear();this.warmX=Infinity;this.cursor=0;this.priming=false;
   }
+  private coverRevision=-1;
+  private refresh=capacity;
   private originX=Infinity;
   private originZ=Infinity;
   private chart?:Chart;
@@ -196,10 +200,38 @@ export class GroundRing {
 
   update(chart:Chart,east:number,south:number,solid:boolean,visibility?:Visibility,world?:T.Matrix4) {
     this.stats.reused=this.stats.sampled=this.stats.compacted=0;
-    if(chart!==this.chart)this.cancelForecast();
+    const next=coverRevision();
+    if(chart!==this.chart){
+      this.cancelForecast();
+      this.refresh=capacity;
+    }else if(this.coverRevision!==next)this.refresh=0;
+    this.coverRevision=next;
     this.rebuild(chart,east,south,solid);
+    // Refresh only the two colour attributes, in bounded slices. These
+    // readings cannot invalidate the mesh, its spatial index or its DEM.
+    if(this.refresh<capacity&&this.step<=1024){
+      const end=Math.min(capacity,this.refresh+96);
+      for(let k=this.refresh;k<end;k++){
+        const {lat,lon}=chart.foot(this.grid.getX(k),this.grid.getY(k));
+        const height=this.harbour.getX(k),shore=this.data.getY(k),wet=shore<0;
+        this.color(k,{lat,lon,wet,shore,height,biome:surfaceBiome(lat,lon,height,wet)});
+      }
+      this.refresh=end;
+      this.tint.needsUpdate=this.data.needsUpdate=true;
+    }
     if(this.priming)this.cancelForecast();
     this.select(visibility,world);
+  }
+
+  private color(k:number,p:GroundSample){
+    const s=this.step;
+    const lies=p.wet||s>128?undefined:groundAt(p.lat,p.lon)?.kind;
+    const urban=p.wet||s>1024?0:paving(p.lat,p.lon,lies??'');
+    const farm=!p.wet&&(!lies||lies==='field'||lies==='vineyard')?parcelAt(p.lat,p.lon):undefined;
+    const land=farm?parcelTint(farm,p.lat,s):lies?mapped[lies]:landColor(p);
+    const c=urban?pigment(land,0x8a8882,urban):land;
+    this.tint.setXYZW(k,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,(lies?lies==='rock':p.biome==='mountain')?1:0);
+    this.data.setXYZW(k,s,p.shore,(lies?lies==='sand':p.biome==='desert')?1:0,(lies?lies==='ice':p.biome==='ice')?1:0);
   }
 
   private rebuild(chart:Chart,east:number,south:number,solid:boolean) {
@@ -219,15 +251,10 @@ export class GroundRing {
         const hit=cached&&cached.i===i&&cached.j===j;
         const p=hit?cached.p:chart.project(i*s,j*s);
         if(hit)this.stats.reused++;else this.stats.sampled++;
-        const lies=p.wet?undefined:groundAt(p.lat,p.lon)?.kind;
-        const town=p.wet?undefined:townAt(p.lat,p.lon),farm=!p.wet&&(!lies||lies==='field'||lies==='vineyard')?parcelAt(p.lat,p.lon):undefined,land=farm?parcelTint(farm,p.lat,s):lies?mapped[lies]:landColor(p);
-        // Between the walls of a town the ground is paved, except where the survey shows a lawn.
-        const c=town&&!greenAt(p.lat,p.lon)?pigment(land,0x8d877d,town.weight*.9):land;
         this.position.setXYZ(k,p.x,p.y,p.z);
         this.grid.setXY(k,i*s,j*s);
         this.harbour.setXY(k,p.height,p.harbour??0);
-        this.tint.setXYZW(k,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,(lies?lies==='rock':p.biome==='mountain')?1:0);
-        this.data.setXYZW(k,s,p.shore,(lies?lies==='sand':p.biome==='desert')?1:0,(lies?lies==='ice':p.biome==='ice')?1:0);
+        this.color(k,p);
         // Encode the centreline in normal form. Interpolating a common
         // intercept rather than unrelated endpoint distances lets one
         // valid edge carry a narrow channel across a coarse triangle.

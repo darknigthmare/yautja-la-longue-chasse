@@ -1,0 +1,111 @@
+import type {BufferGeometry} from 'three';
+import {order,receive,prepared,type Sculpt,type Rig,type Statue,type Shipment} from './shapeLibrary';
+import {carved} from './civicEffigy';
+
+declare const SPEE_FIGURE_WORKER: string|undefined;
+
+function start(){
+  if(typeof Worker==='undefined')return;
+  if(typeof SPEE_FIGURE_WORKER==='string'){
+    const url=URL.createObjectURL(new Blob([SPEE_FIGURE_WORKER],{type:'text/javascript'}));
+    try{return new Worker(url,{name:'SPEE · sculptures'});}
+    finally{URL.revokeObjectURL(url);}
+  }
+  if(!import.meta.url)return;
+  return new Worker(new URL('./shapeWorker.ts',import.meta.url),{type:'module',name:'SPEE · sculptures'});
+}
+const id=(r:Sculpt)=>'cast' in r?r.style+'/'+r.cast:'role' in r?'role/'+r.role:'look/'+r.look;
+type Job={subject:Sculpt;uid:string;priority:number;seen:number};
+type Response={data:Shipment;bytes:number}|null;
+/** A single sculptor for the city, its halls and the villages. Work has
+ * no gameplay effects. An actor outside the clip volume may still be
+ * prepared. The simulation never waits for a new face to finish. */
+export class FigureStream{
+  private worker?:Worker;
+  private active?:Job;
+  private wanted=new Map<string,Job>();
+  private returned=new Map<string,BufferGeometry[]>();
+  private failed=new Set<string>();
+  private disabled=false;
+  private timeout?:ReturnType<typeof setTimeout>;
+  private idle?:ReturnType<typeof setTimeout>;
+  readonly stats={count:0,bytes:0,fallback:0};
+  constructor(private create=start){}
+  get waiting(){return this.wanted.size+Number(!!this.active);}
+  private ask(subject:Sculpt,priority:number){
+    const uid=id(subject);
+    if(this.active?.uid===uid)return;
+    const now=performance.now(),prior=this.wanted.get(uid);
+    if(prior&&prior.priority<=priority&&now-prior.seen<210){
+      prior.seen=now;return;
+    }
+    this.wanted.set(uid,{subject,priority,uid,seen:now});
+    this.next();
+  }
+  request(r:Rig,priority:number){
+    if(this.disabled||this.failed.has(id(r))||prepared(r))return true;
+    this.ask(r,priority);
+    return this.disabled;
+  }
+  statue(s:Statue,priority:number){
+    const uid=id(s),out=this.returned.get(uid);
+    if(out){this.returned.delete(uid);return out;}
+    if(!this.disabled&&!this.failed.has(uid))this.ask(s,priority);
+    if(this.disabled||this.failed.has(uid))return carved(s.cast,s.style);
+  }
+  private next(){
+    if(this.active||this.disabled)return;
+    let job:Job|undefined;
+    const now=performance.now();
+    for(const [key,q] of this.wanted){
+      if(now-q.seen>4700||!('cast' in q.subject)&&prepared(q.subject)){this.wanted.delete(key);continue;}
+      if(!job||q.priority<job.priority)job=q;
+    }
+    clearTimeout(this.idle);
+    if(!job){
+      if(this.worker)this.idle=setTimeout(()=>this.stop(),12900);
+      return;
+    }
+    this.active=job;this.wanted.delete(job.uid);
+    try{
+      if(!this.worker){
+        const w=this.worker=this.create();
+        if(!w){this.abort();return;}
+        w.onmessage=({data}:MessageEvent<Response>)=>{
+          if(this.worker===w)this.accept(data);
+        };
+        w.onmessageerror=()=>{if(this.worker===w)this.abort();};
+        w.onerror=e=>{e.preventDefault();if(this.worker===w)this.abort();};
+      }
+      this.timeout=setTimeout(()=>this.abort(),30000);
+      this.worker!.postMessage(order(job.subject));
+    }catch{this.abort();}
+  }
+  private accept(packet:Response){
+    clearTimeout(this.timeout);
+    const q=this.active;this.active=undefined;
+    if(!q)return;
+    try{
+      if(!packet||!packet.data)throw Error();
+      const s=q.subject,entity=packet.data;
+      if('cast' in s?'rig' in entity:'stone' in entity||id(entity.rig)!==q.uid)throw Error();
+      const assets=receive(entity);
+      if(assets)this.returned.set(q.uid,assets);
+      this.stats.count++;this.stats.bytes+=packet.bytes;
+    }catch{this.failed.add(q.uid);this.stats.fallback++;}
+    this.next();
+  }
+  private abort(){
+    this.stats.fallback++;this.disabled=true;this.stop();this.wanted.clear();
+  }
+  private stop(){
+    clearTimeout(this.timeout);clearTimeout(this.idle);
+    this.worker?.terminate();this.worker=undefined;this.active=undefined;
+  }
+  dispose(){
+    this.stop();this.disabled=false;this.failed.clear();this.wanted.clear();
+    for(const models of this.returned.values())for(const g of models)g.dispose();
+    this.returned.clear();
+  }
+}
+export const figures=new FigureStream();

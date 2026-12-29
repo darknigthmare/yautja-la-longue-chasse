@@ -1,5 +1,9 @@
 import data from './data/exoReserve.json' with {type: 'json'};
 import {riverBed} from './exoRelief';
+import {flood} from './marshBanks';
+import {aboveStation,stations} from './regionalStations';
+import {aboveVillage,outerM} from './regionalLand';
+import {regionalHeight,bridgeFloor} from './regionalRelief';
 import {BLOCKS, HOME, ZIGGURAT, zigguratStep} from './exoHome';
 import {Pyramid} from './exoPyramid';
 import type {StarNode} from './starCatalog';
@@ -91,12 +95,14 @@ export class ReserveCountry {
   private readonly ramps: {segs: Seg[]; w: number; soft: number}[];
   private readonly cells = new Map<number, {paths: Seg[]; long: Seg[]; solids: Solid[]}>();
   private static readonly none = {paths: [] as Seg[], long: [] as Seg[], solids: [] as Solid[]};
+  private readonly foundation?:number[];
   constructor(readonly world: ReserveWorld) {
     const rad = Math.PI / 180, a = world.lat * rad, b = world.lon * rad;
     this.up = {x: Math.cos(a) * Math.sin(b), y: Math.sin(a), z: Math.cos(a) * Math.cos(b)};
     this.east = {x: Math.cos(b), y: 0, z: -Math.sin(b)};
     this.north = {x: this.up.y * this.east.z, y: this.up.z * this.east.x - this.up.x * this.east.z, z: -this.up.y * this.east.x};
-    this.radius = world.radius; this.reach = world.reach; this.edge = world.reach + world.blend;
+    this.radius = world.radius; this.reach = world.reach;
+    this.edge = (world===HOME?outerM:world.reach)+world.blend;
     const at = (p: number[] | [string]) => typeof p[0] === 'string' ? this.place(p[0]).at : p as number[];
     this.trails = world.trails.map(t => ({name: t.name, high: !!t.high, from: t.path[0][0] as string, to: t.path[t.path.length - 1][0] as string, path: t.path.map(at)}));
     this.land = world.land.map(s => ({segs: s.path ? segs(s.path) : [], at: s.at, r: s.r ?? [s.w!, s.w!], h: s.h, soft: s.soft}));
@@ -106,6 +112,9 @@ export class ReserveCountry {
     for (const t of this.trails) for (const s of segs(t.path)) this.lay(s, data.country.trailM + 9, 'paths');
     for (const w of world.works) this.build(w);
     this.seedGrove();
+    // Read the original planetary datum first. At the end of the river
+    // the valley floor is 44 metres below the upper streets.
+    if(world===HOME)this.foundation=stations.map(({at:p})=>this.height(p.x,p.z,0,0)-riverBed(this.stream(p.x,p.z)));
   }
   place(id: string) { return this.world.places.find(p => p.id === id)!; }
   private build(w: ReserveWork) {
@@ -153,7 +162,7 @@ export class ReserveCountry {
     return {lat: Math.atan2(p.y, Math.hypot(p.x, p.z)) / rad, lon: Math.atan2(p.x, p.z) / rad};
   }
   /** 1 in the country, 0 where the wild planet is untouched. */
-  weight(far: number) { return 1 - step(far, this.reach, this.edge); }
+  weight(far: number) { return 1 - step(far, this.world===HOME?outerM:this.reach, this.edge); }
   /** How trodden the ground is: 1 on trails and in the places. */
   calm(x: number, z: number) {
     const {trailM, placeSoftM} = data.country; let f = 0;
@@ -163,7 +172,7 @@ export class ReserveCountry {
   }
   /** Distance to the water, in half widths: under 1 one wades. */
   stream(x: number, z: number) {
-    let best = 9;
+    let best = this.world===HOME?flood(x,z):9;
     for (const w of this.water) {
       if (w.at) { const [rx, rz] = w.r!; best = Math.min(best, Math.hypot((x - w.at[0]) / rx, (z - w.at[1]) / rz) ** 3); }
       for (const s of w.segs) { const d = far2(s, x, z), half = s.a + (s.b - s.a) * along; if (d < (half * 9) ** 2) best = Math.min(best, Math.sqrt(d) / half); }
@@ -186,7 +195,12 @@ export class ReserveCountry {
       laid = Math.max(laid, k); h += (this.world.level + y - h) * k;
     }
     const wild = (1 - .86 * this.calm(x, z)) * (1 - laid), water = Math.abs(this.stream(x, z));
-    return h + knoll * this.world.rough * wild + lump * wild * (water < 2 ? .1 + .45 * water : 1);
+    const raw=h + knoll * this.world.rough * wild + lump * wild * (water < 2 ? .1 + .45 * water : 1);
+    if(!this.foundation)return raw;
+    const road=regionalHeight(x,z,raw,this.world.level,this.foundation,water);
+    // Generic terrain subtracts the depth of a river bed. Here the
+    // causeway was already built to the final grade of the submerged road.
+    return water<2.1&&flood(x,z)<2.1?road+riverBed(water):road;
   }
   /** How far the drawn earth sinks here, so that it never shows through the steps laid over it. */
   under(x: number, z: number) { return this.stairs.some(s => Math.sqrt(far2(s.seg, x, z)) < s.w / 2 - .4 && !past) ? .34 : 0; }
@@ -208,7 +222,8 @@ export class ReserveCountry {
   floor(x: number, z: number) { return this.height(x, z, 0, 0) + this.top(x, z) - riverBed(this.stream(x, z)); }
   /** What stands on the ground here, in metres over it. */
   top(x: number, z: number) {
-    const c = this.here(x, z); let h = this.tomb?.top(x, z) ?? 0;
+    const c = this.here(x, z);
+    let h = this.world===HOME?Math.max(aboveStation(x,z),aboveVillage(x,z)+bridgeFloor(x,z)):this.tomb?.top(x,z)??0;
     for (const s of c.long) {
       const d = far2(s, x, z); if (d >= s.w * s.w) continue;
       const t = Math.sqrt(d) / s.w, high = s.a + (s.b - s.a) * along; h = Math.max(h, s.round ? high * Math.min(1, (1 - t * t) * 2.6) : high * clamp((1 - t) * s.w / .3));

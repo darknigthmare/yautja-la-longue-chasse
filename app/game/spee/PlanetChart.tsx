@@ -1,5 +1,6 @@
 'use client';
 
+import {TownSearch} from './TownSearch';
 import { useState, type KeyboardEvent } from 'react';
 import { earthAsset } from './Orbit';
 import { OSM_SITES, wrapLongitude } from './geo';
@@ -210,6 +211,7 @@ export function PlanetChart({here,hull,onGo,onClose}:Props) {
           event.preventDefault();
           if(target&&canGo) onGo({lat:target.lat,lon:wrapLongitude(target.lon)});
         }}>
+          <TownSearch point={target} onPick={p=>select(p)}/>
           <div className={css.presets}>
             {destinations.map(p=><button type="button" key={p.name} aria-pressed={p===selected}
               onClick={()=>{

@@ -10,6 +10,8 @@ export type Interior={
   count:number;start:number;end:number;divider?:number;
   // Irregular plans use the shell itself for floors and wall contacts.
   outline?:GroundPoint[];publicDoor?:number;
+  /** A stairwell cut into the same flat slab used for contact. */
+  terrace?:number;
 };
 const layouts=new WeakMap<House,Interior>();
 export const roomOf=(b:House)=>layouts.get(b);
@@ -40,7 +42,7 @@ function clearAisle(p:Interior){
 
 function irregular(b:House,outline:readonly number[][],floor:number,levels:number,count:number){
   const ring=b.ring,n=ring.length,node=b.publicDoor;
-  if(n<5||n>18||node!==undefined&&(!Number.isInteger(node)||node<0||node>=n))return;
+  if(n<4||n>18||node!==undefined&&(!Number.isInteger(node)||node<0||node>=n))return;
   const area=ring.reduce((sum,p,i)=>{const q=ring[(i+1)%n];return sum+(p.x-ring[0].x)*(q.z-ring[0].z)-(p.z-ring[0].z)*(q.x-ring[0].x);},0);
   if(Math.abs(area)<155||Math.abs(area)>7500)return;
   const sign=Math.sign(area);
@@ -77,14 +79,26 @@ export function planInterior(b:House,outline:readonly number[][]){
   const r=b.ring;
   if(b.clipped||b.closed||b.holes.length||b.minHeight||b.roof-b.height-b.base>3.5)return;
   const wall=b.height-(ridge(b)?.rise??0);
+  const terrace=(!b.roofShape||b.roofShape==='flat')&&(b.estimated||b.roofShape==='flat')?b.roof:undefined;
   const levels=b.levels??Math.max(1,Math.round(wall/3.2));
   if(levels<2||levels>6||!Number.isInteger(levels))return;
   const floor=wall/levels;
   if(floor<2.88||floor>4.15)return;
   const count=Math.ceil(floor/.182);
-  if(r.length!==4||b.publicDoor!==undefined){
+  // Oblique four-sided plots have the same clearance constraints as
+  // larger polygons. A rectangular stairwell would escape the building.
+  const skew=r.length===4&&(()=>{
+    const [a,c,d,e]=r,u=c.x-a.x,v=c.z-a.z;
+    return Math.abs(u*(e.x-a.x)+v*(e.z-a.z))>.13*Math.hypot(u,v)||
+      Math.hypot(d.x-e.x-u,d.z-e.z-v)>.13;
+  })();
+  if(r.length!==4||b.publicDoor!==undefined||skew){
     const plan=irregular(b,outline,floor,levels,count);
-    if(plan)layouts.set(b,plan);
+    if(plan){
+      // A two-storey irregular house only guarantees one clear lane.
+      if(levels>=3&&terrace!==undefined)plan.terrace=terrace;
+      layouts.set(b,plan);
+    }
     return plan;
   }
   let door=len(r[0],r[1])<=len(r[1],r[2])?0:1;
@@ -110,7 +124,7 @@ export function planInterior(b:House,outline:readonly number[][]){
   const plan:Interior={
     door,front:{x:(a.x+c.x)/2,z:(a.z+c.z)/2},ux,uz,vx,vz,half:width/2,depth,
     base:b.roof-b.height+.058,floor,levels,count,start,end:depth-start,
-    divider:width>=13?-width*.29:undefined
+    divider:width>=13?-width*.29:undefined,terrace
   };
   layouts.set(b,plan);
   return plan;
@@ -122,6 +136,26 @@ export function localPoint(p:Interior,u:number,v:number){
 export function localAxes(p:Interior,x:number,z:number){
   const dx=x-p.front.x,dz=z-p.front.z;
   return {u:dx*p.ux+dz*p.uz,v:dx*p.vx+dz*p.vz};
+}
+
+export function hatch(p:Interior){
+  if(p.terrace===undefined)return [];
+  const x=lane(p.levels-1),a=x-halfStair,b=x+halfStair;
+  return [localPoint(p,a,p.start),localPoint(p,b,p.start),localPoint(p,b,p.end),localPoint(p,a,p.end)];
+}
+
+type Article={u:number;v:number;w:number;d:number;height:number;kind:'seat'|'shelf'|'desk'};
+// Fictional public lobby and landings. Keep both stair lanes, the door,
+// the other end of the flights and the transverse corridor clear.
+export function furnishings(p:Interior,i:number):Article[]{
+  if(p.outline||p.half<6.2||p.depth<12)return [];
+  const a=p.start+1.5,b=p.end-1.5;
+  const items:Article[]=[
+    {u:p.half-.49,v:a,w:.39,d:1.28,height:.96,kind:'seat'},
+    {u:p.half-.41,v:b,w:.31,d:1.2,height:2.24,kind:'shelf'},
+  ];
+  if(p.divider!==undefined&&p.half>7.5)items.push({u:-p.half+1.37,v:i%2?a:b,w:.55,d:1.48,height:.9,kind:'desk'});
+  return items;
 }
 
 // This is the narrow phase for the same floor rectangles and treads as the
@@ -145,30 +179,37 @@ export function roomVolumes(p:Interior,x:number,z:number,r:number,inside:boolean
   }
   if(!inside)return;
   // A low ceiling protects the upper storey even underneath a gabled roof.
-  visit({kind:'roof',base:base+floor*levels-slab,top:roof,inside:true,grade});
+  const k=lane(levels-1);
+  const stairTop=p.terrace!==undefined&&v>=start&&v<end&&Math.abs(u-k)<halfStair;
+  if(!stairTop)visit({kind:'roof',base:(p.terrace??base+floor*levels)-slab,top:roof,inside:true,grade});
+  if(p.terrace!==undefined&&Math.abs(u-k)<=halfStair+r&&Math.abs(v-((levels-1)%2?end:start))<r+.055)
+    solid(roof,roof+1.04);
   if(divider!==undefined&&Math.abs(u-divider)<=r+.06&&Math.abs(v-depth/2)+r>=halfDoor)solid(base,roof);
   for(let i=0;i<levels;i++){
     const y=base+i*floor,stepZone=v>=start&&v<end;
     const opening=i>0&&stepZone&&Math.abs(u-lane(i-1))<halfStair;
     if(!opening)visit({kind:'inside',base:i?y-slab:y-.25,top:y,inside:true,grade:0});
-    if(i===levels-1)continue;
+    for(const a of furnishings(p,i))if(Math.hypot(Math.max(0,Math.abs(u-a.u)-a.w),Math.max(0,Math.abs(v-a.v)-a.d))<=r)
+      solid(y,y+a.height);
+    if(i===levels-1&&p.terrace===undefined)continue;
+    const rise=i===levels-1?p.terrace!-y:floor;
     const edge=Math.abs(u-lane(i));
     if(edge>halfStair+r+.06||v<start-r||v>end+r)continue;
     const along=i%2?end-v:v-start;
     const at=Math.max(1,Math.min(count,Math.floor(along/tread)+1));
-    const top=y+floor*at/count;
+    const top=y+rise*at/count;
     if(stepZone&&edge<=halfStair)visit({kind:'steps',base:y,top,inside:true,grade:0});
     // Handrails beside both the flight and the hole on the next storey.
     if(Math.abs(edge-halfStair)<=r+.055){
       solid(y,top+.95);
-      solid(y+floor-slab,y+floor+.95);
+      solid(y+rise-slab,y+rise+.95);
     }
   }
 }
 
-type Face=(a:GroundPoint,b:GroundPoint,c:GroundPoint,d:GroundPoint,low:number,high:number,tint:number,light?:boolean)=>void;
+type Face=(a:GroundPoint,b:GroundPoint,c:GroundPoint,d:GroundPoint,low:number,high:number,tint:number,light?:boolean,finish?:'tile'|'ceiling')=>void;
 // Faces join the existing district batch, including lights and edge stripes.
-type Deck=(ring:GroundPoint[],hole:GroundPoint[],y:number,tint:number)=>void;
+type Deck=(ring:GroundPoint[],hole:GroundPoint[],y:number,tint:number,ceiling?:boolean)=>void;
 export function roomFaces(p:Interior,emit:Face,deck:Deck){
   const {half,depth,base,floor,levels,start,end,count,divider}=p;
   const point=(u:number,v:number)=>localPoint(p,u,v);
@@ -176,8 +217,8 @@ export function roomFaces(p:Interior,emit:Face,deck:Deck){
     const a=point(u,v),b=point(x,z);
     emit(a,b,b,a,y,h,tint,light);
   };
-  const panel=(u:number,v:number,x:number,z:number,y:number,tint:number,light=false)=>
-    emit(point(u,v),point(x,v),point(x,z),point(u,z),y,y,tint,light);
+  const panel=(u:number,v:number,x:number,z:number,y:number,tint:number,light=false,finish?:'tile'|'ceiling')=>
+    emit(point(u,v),point(x,v),point(x,z),point(u,z),y,y,tint,light,finish);
   const brass=0xdfa751,stone=0x9b9586,iron=0x505c63,light=0xf9eac7;
   for(const s of [-1,1]){
     wall(s*halfDoor,-.09,s*halfDoor,.13,base,base+lintel,iron);
@@ -185,10 +226,11 @@ export function roomFaces(p:Interior,emit:Face,deck:Deck){
   }
   wall(-halfDoor,-.07,halfDoor,-.07,base+lintel,base+lintel+.07,0x68f9d1,true);
   for(let i=0;i<levels;i++){
-    const y=base+i*floor,ceiling=y+floor-slab;
+    const y=base+i*floor,topFlight=i===levels-1&&p.terrace!==undefined;
+    const rise=topFlight?p.terrace!-y:floor,ceiling=y+rise-slab;
     const plate=(x:number,z:number,u:number,v:number)=>{
-      panel(x,z,u,v,y,i%2?0x7d7770:0xa1a095);
-      if(i)panel(x,z,u,v,y-slab,0xcac9b9);
+      panel(x,z,u,v,y,i%2?0x7d7770:0xa1a095,false,'tile');
+      if(i)panel(x,z,u,v,y-slab,0xcac9b9,false,'ceiling');
     };
     if(!i){
       if(p.outline)deck(p.outline,[],y,0xa1a095);
@@ -198,7 +240,7 @@ export function roomFaces(p:Interior,emit:Face,deck:Deck){
       if(p.outline){
         const hole=[point(k-halfStair,start),point(k+halfStair,start),point(k+halfStair,end),point(k-halfStair,end)];
         deck(p.outline,hole,y,i%2?0x7d7770:0xa1a095);
-        deck(p.outline,hole,y-slab,0xcac9b9);
+        deck(p.outline,hole,y-slab,0xcac9b9,true);
       }else{
         plate(-half,0,half,start);plate(-half,end,half,depth);
         plate(-half,start,k-halfStair,end);plate(k+halfStair,start,half,end);
@@ -223,24 +265,61 @@ export function roomFaces(p:Interior,emit:Face,deck:Deck){
       panel(left+.5,z,right-.5,z+.105,ceiling-.04,light,true);
       panel(left+.4,z,right-.4,z+.08,y+.01,brass);
     }
-    if(i===levels-1){
-      if(p.outline)deck(p.outline,[],ceiling,0xd4cdb9);
-      else panel(-half,0,half,depth,ceiling,0xd4cdb9);
+    for(const a of furnishings(p,i)){
+      const l=a.u-a.w,r=a.u+a.w,f=a.v-a.d,b=a.v+a.d,h=a.height;
+      const timber=i%2?0x89654b:0xab7955,format=a.kind==='shelf';
+      const box=(x:number,z:number,u:number,v:number,lo:number,hi:number,c:number)=>{
+        wall(x,z,u,z,y+lo,y+hi,c);wall(u,z,u,v,y+lo,y+hi,c);
+        wall(u,v,x,v,y+lo,y+hi,c);wall(x,v,x,z,y+lo,y+hi,c);
+        panel(x,z,u,v,y+hi,c);
+      };
+      if(a.kind==='seat'){
+        box(l+.05,f+.12,r-.05,b-.12,0,.33,iron);
+        box(l,f,r,b,.33,.48,timber);box(r-.11,f,r,b,.48,h,timber);
+        for(const z of [f+.09,b-.16])box(l,z,r,z+.07,.48,.68,iron);
+      }else if(format){
+        box(l,f,r,b,0,h,i%2?0x365353:0x57595c);
+        for(let j=0;j<4;j++){
+          const z=f+(b-f)*j/4;
+          wall(l-.012,z+.013,l-.012,z+.58,y+.1,y+h-.04,i%2?0x739185:0x8e999b);
+          wall(l-.017,z+.1,l-.017,z+.23,y+1.08,y+1.18,iron);
+          for(let m=0;m<3;m++)wall(l-.017,z+.14,l-.017,z+.46,y+1.86+m*.06,y+1.88+m*.06,iron);
+        }
+      }else{
+        box(l,f,r,b,h-.108,h,timber);
+        for(const z of [f+.14,b-.22])box(l+.1,z,r-.1,z+.08,0,h-.108,iron);
+      }
+    }
+    if(topFlight){
+      deck(p.outline??[point(-half,0),point(half,0),point(half,depth),point(-half,depth)],hatch(p),ceiling,0xd4cdb9,true);
+      const q=lane(i),l=q-halfStair,r=q+halfStair,z=i%2?end:start,top=y+rise;
+      for(const x of [l,r]){
+        wall(x,start,x,end,ceiling,top+.13,iron);wall(x,start,x,end,top+.85,top+.95,brass);
+        for(let j=0;j<=4;j++){
+          const v=start+(end-start)*j/4;
+          wall(x,v,x,v+.055,top,top+.92,iron);
+        }
+      }
+      wall(l,z,r,z,ceiling,top+.13,iron);wall(l,z,r,z,top+.91,top+1.04,brass);
+      for(const x of [l,q,r])wall(x,z,x+.055,z,top,top+1,iron);
+    }else if(i===levels-1){
+      if(p.outline)deck(p.outline,[],ceiling,0xd4cdb9,true);
+      else panel(-half,0,half,depth,ceiling,0xd4cdb9,false,'ceiling');
       continue;
     }
     const dir=i%2?-1:1,from=dir>0?start:end;
     const k=lane(i),a=k-halfStair,b=k+halfStair;
     for(let j=0;j<count;j++){
-      const v=from+dir*j*tread,z=v+dir*tread,top=y+floor*(j+1)/count;
-      wall(a,v,b,v,top-floor/count,top,iron);
+      const v=from+dir*j*tread,z=v+dir*tread,top=y+rise*(j+1)/count;
+      wall(a,v,b,v,top-rise/count,top,iron);
       panel(a,v,b,z,top,j%2?stone:0xc2bdb2);
       panel(a,v,b,v+dir*.035,top+.007,brass);
     }
     for(const x of [a,b]){
-      emit(point(x,from),point(x,from+dir*.085),point(x,from+dir*count*tread),point(x,from+dir*(count*tread-.085)),y+.95,y+floor+.95,brass);
+      emit(point(x,from),point(x,from+dir*.085),point(x,from+dir*count*tread),point(x,from+dir*(count*tread-.085)),y+.95,y+rise+.95,brass);
       for(let j=0;j<count;j+=4){
         const v=from+dir*j*tread;
-        wall(x,v,x,v+dir*.046,y+floor*j/count,y+floor*j/count+.97,iron);
+        wall(x,v,x,v+dir*.046,y+rise*j/count,y+rise*j/count+.97,iron);
       }
     }
   }

@@ -4,7 +4,7 @@ import {hangarBlocked} from './Hangar';
 import {expeditionHull} from './hull';
 
 type P={x:number;z:number};
-const width=173,depth=309;
+const width=281,depth=309;
 const cell=(p:P)=>Math.round(p.x*2)+86+width*(Math.round(p.z*2)+24);
 const point=(i:number)=>({x:(i%width-86)/2,z:(Math.floor(i/width)-24)/2});
 const distance=(a:P,b:P)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -74,7 +74,7 @@ export class DeckGuide{
     while(this.path.length&&distance(p,this.path[0])<.055)this.path.shift();
     const next=this.path[0];
     const facing=next?Math.atan2(next.x-p.x,p.z-next.z):
-      this.goal==='circle'?Math.PI:this.goal==='bridge'?-Math.PI/2:0;
+      this.goal==='circle'?Math.PI:this.goal==='bridge'?-Math.PI/2:this.goal==='vivarium'?Math.PI/2:0;
     const delta=turn(facing-s.yaw);
     if(!next&&Math.abs(delta)<.035){this.stop();return c;}
     const yaw=Math.max(-4.5,Math.min(4.5,delta*60));

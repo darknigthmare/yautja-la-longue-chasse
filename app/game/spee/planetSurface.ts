@@ -1,7 +1,9 @@
+import {basinHeight} from './earthBasins.ts';
 import {depthAt} from './earthCuts.ts';
-import {demDetail,planetDemRevision} from './planetDEM.ts';
+import {demDetail,measuredBank,planetDemRevision} from './planetDEM.ts';
 import {latticePlace,townAt} from './streamedRegions.ts';
 import {marineMargin} from './planetShore.ts';
+import {surfaceWater,waterRange} from './earthWater.ts';
 import {inlandWater,WATER_RANGE} from './planetWater.ts';
 import {riverBank} from './planetRivers.ts';
 import {coastOverride,surveyedPort,portBank,tileBank} from './planetBanks.ts';
@@ -119,9 +121,7 @@ function field(x:number,y:number,z:number) {
     lerp(lerp(random(i,j,k+1),random(i+1,j,k+1),a),lerp(random(i,j+1,k+1),random(i+1,j+1,k+1),a),b),c);
 }
 
-/** Shared height for every level of detail, steering, touchdown and walking.
- * 0 means ocean. Global survey flight exaggerates neither planetary curvature
- * nor the height field. Inland negative heights use a minimum above sea level. */
+/** Legacy V7 height for old landings. Its zero sentinel is not a water test in current flight. */
 export function surfaceHeightV7(lat:number,lon:number):number{
   if(!Number.isFinite(lat)||Math.abs(lat)>90)throw new RangeError('Latitude terrestre invalide');
   lon=wrapLongitude(lon);
@@ -138,8 +138,8 @@ function groundShape(lat:number,lon:number,attenuation:number,raw:number){
 }
 
 let classes:string|undefined;
-export function surfaceBiome(lat:number,lon:number,height:number):Site['biome']|'ocean'{
-  if(!height)return 'ocean';
+export function surfaceBiome(lat:number,lon:number,height:number,wet=height===0):Site['biome']|'ocean'{
+  if(wet)return 'ocean';
   const abs=Math.abs(lat);
   if(abs>76||lat< -64||height>Math.max(2200,5250-abs*44))return 'ice';
   if(height>1850)return 'mountain';
@@ -155,7 +155,7 @@ export function surfaceBiome(lat:number,lon:number,height:number):Site['biome']|
 
 export type SurfacePoint={
   height:number;wet:boolean;shore:number;harbour?:number;inland?:'lake'|'river';flow?:number;width?:number;lateral?:number;
-  name?:string;estimated?:boolean;reservoir?:boolean;referenceLevel?:number;
+  name?:string;waterGrid?:number;estimated?:boolean;reservoir?:boolean;referenceLevel?:number;
 };
 const clamp01=(t:number)=>Math.min(1,Math.max(0,t));
 // The pressure of a nearby bank decays smoothly into the native relief.
@@ -186,16 +186,26 @@ function streetLevel(i:number,j:number){
   level=mean+rest[6];streets.set(key,level);
   return level;
 }
+export const MIN_LAND_MSL=-500;
 function measuredGround(lat:number,lon:number,base:number) {
   const tile=demDetail(lat,lon);
+  if(!oldSurface&&tile?.weight!==1)base=basinHeight(lat,lon,base);
   if(!tile)return base;
-  const town=oldSurface?undefined:townAt(lat,lon);let height=tile.height;
+  const town=oldSurface||tile.resolutionM>200?undefined:townAt(lat,lon);let height=tile.height;
   if(town){
     let level=0;
     for(const p of town.posts)level+=p.share*(streetLevel(p.i,p.j)??height);
     height=lerp(height,level,town.weight);
   }
-  return lerp(base,Math.max(.1,height),tile.weight);
+  // A negative radar height on land is meaningful. Bathymetric posts at
+  // a coastal cut are not, so keep the dry bank where a sounding leaks in.
+  if(oldSurface)height=Math.max(.1,height);
+  else if(height<MIN_LAND_MSL)height=base;
+  else if(height<0&&tile.resolutionM>200){
+    const margin=marineMargin(lat,lon);
+    height=lerp(base,height,smooth(clamp01(margin*5)));
+  }
+  return lerp(base,height,tile.weight);
 }
 let oldSurface=false;
 export function withSurfaceV10<T>(fn:()=>T):T {
@@ -213,7 +223,7 @@ function portPoint(lat:number,lon:number,bank:{shore:number;weight:number}):Surf
     // pier. Keep a low apron, then return to the measured inland gradient.
     const attenuation=smooth(shore/6000);
     const relief=measuredGround(lat,lon,groundShape(lat,lon,attenuation,planetHeight(lat,lon)));
-    const grade=smooth(clamp01((shore-5)/Math.min(80,16+relief*2)));
+    const grade=smooth(clamp01((shore-5)/Math.min(80,16+Math.max(0,relief)*2)));
     const quay=lerp(2.2,relief,smooth(clamp01((relief-12)/32)));
     height=lerp(quay,Math.max(1.7,relief),grade);
   }
@@ -232,7 +242,7 @@ function inlandLevel(lat:number,lon:number,attenuation:number){
   const north=4e-4,east=north/Math.max(.1,Math.cos(lat*rad));let level=Infinity;
   for(const [a,b] of [[0,0],[north,0],[-north,0],[0,east],[0,-east]])
     level=Math.min(level,measuredGround(lat+a,lon+b,groundShape(lat+a,lon+b,attenuation,planetHeight(lat+a,lon+b))));
-  return Math.max(.1,level-.5);
+  return level-.5;
 }
 /** Land and water as mapped in the tiles in service. Outside them, the world survey takes over. */
 function tilePoint(lat:number,lon:number,bank:NonNullable<ReturnType<typeof tileBank>>):SurfacePoint{
@@ -247,7 +257,7 @@ function tilePoint(lat:number,lon:number,bank:NonNullable<ReturnType<typeof tile
     estimated:!known,flow:stream?.flow}:{};
   if(home&&shore<0)return {height:level,wet:true,shore,...about};
   const height=kind?bankProfile(ground,level,shore,48):ground;
-  return {height:Math.max(.001,base?lerp(base.height,height,weight):height),wet:false,shore:base?Math.min(base.shore,shore):shore,...about};
+  return {height:base?lerp(base.height,height,weight):height,wet:false,shore:base?Math.min(base.shore,shore):shore,...about};
 }
 
 /** Summits that the thirty-metre relief wears away: place, height above the sea, half width of the top, fall of the sides.
@@ -281,8 +291,11 @@ export function surfacePoint(lat:number,lon:number):SurfacePoint{
 function worldPoint(lat:number,lon:number):SurfacePoint {
   const sea=marineMargin(lat,lon);
   const shore=sea*6000;
-  const lake=inlandWater(lat,lon);
-  if(lake&&lake.distance<=0){
+  const body=inlandWater(lat,lon);
+  const lake=oldSurface&&body&&body.level<.1?{...body,level:.1}:body;
+  const post=oldSurface?undefined:measuredBank(lat,lon);
+  const localLake=lake&&post&&surfaceWater.covers(lat,lon);
+  if(lake&&lake.distance<=0&&!localLake){
     return {height:lake.level,wet:true,shore:Math.min(-.00001,lake.distance),inland:'lake',
       name:lake.name,estimated:lake.estimated,reservoir:lake.reservoir,referenceLevel:lake.referenceLevel};
   }
@@ -291,12 +304,29 @@ function worldPoint(lat:number,lon:number):SurfacePoint {
   const raw=planetHeight(lat,lon);
   let height=measuredGround(lat,lon,groundShape(lat,lon,attenuation,raw));
   const river=riverBank(lat,lon);
+  if(post){
+    // JRC observes surface area, not altitude. Keep surveyed lake levels
+    // (also below sea level), otherwise fit a bed to the surrounding DEM.
+    // Avoid the modelled centreline in a neighbourhood with observed water.
+    const d=post.shore;
+    if(d>=52&&d<waterRange)return {height,wet:false,shore:Math.min(shore,d)};
+    if(d<52){
+      const known=lake&&lake.distance<300?lake:undefined;
+      const level=known?.level??inlandLevel(lat,lon,attenuation);
+      const wet=d<=0;
+      return {height:wet?level:bankProfile(height,level,d,52),wet,
+        shore:wet?Math.min(-.00001,d):Math.min(shore,d),waterGrid:post.span===1?28:111,
+        inland:known?'lake':river?'river':'lake',flow:known?undefined:river?.flow,name:known?.name??river?.name,
+        estimated:known?.estimated??true,reservoir:known?.reservoir,referenceLevel:known?.referenceLevel};
+    }
+    if(localLake||river&&surfaceWater.covers(lat,lon))return {height,wet:false,shore};
+  }
   if(river){
     const d=river.distance;
     // Take the elevation at the centreline so both banks meet one surface.
     // The local reach can climb where the coarse DEM crosses a ridge.
     const axis=measuredGround(river.axisLat,river.axisLon,attenuation*Math.max(3,planetHeight(river.axisLat,river.axisLon)));
-    const level=Math.max(.1,axis-1.8*attenuation);
+    const level=Math.max(oldSurface?.1:MIN_LAND_MSL,axis-1.8*attenuation);
     // Apply the same two filters on both sides of the distance bisector.
     // Nearest-bank selection only changes the label, never the relief.
     height=bankProfile(height,level,d,350);

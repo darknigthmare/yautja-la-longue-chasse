@@ -71,7 +71,7 @@ test('first watch on foot, ordered work, saved witness, one inscription',()=>{
 });
 test('all deck stops are joined and a manual gesture cancels the route immediately',()=>{
   const s=createSpeeState();
-  for(const k of ['circle','medical','quarters','armory','archives','engine','lock','bridge','hold','trophies','forge','gate'])walk(s,k);
+  for(const k of ['circle','medical','quarters','armory','archives','engine','lock','bridge','hold','vivarium','trophies','forge','gate'])walk(s,k);
   const g=new DeckGuide();
   assert.ok(g.start(s,'hold'));
   const hand={...neutral(),right:1};
@@ -113,7 +113,7 @@ test('two interlocked doors, pressure and fabrication survive a save and never b
   const issue=(action,service=care)=>deckAction(s,[],service,action);
   const wait=n=>{for(let i=0;i<60*n;i++)step(s,neutral());};
   const go=k=>new DeckGuide().start(s,k);
-  assert.equal(Object.keys(stops).length,13);
+  assert.equal(Object.keys(stops).length,14);
   assert.ok(!go('caisson'));
   walk(s,'engine');
   assert.ok(issue('fabricate'));assert.ok(!issue('fabricate'));

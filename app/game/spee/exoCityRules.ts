@@ -91,6 +91,7 @@ const turn = (f: Foe, x: number, z: number, k: number) => { f.yaw = wrap(f.yaw +
 const chestOf = (f: Foe) => f.y + kindOf(f).tall * .62;
 
 export type CityInput = {
+  passage?:boolean;
   at: Spot & {yaw: number; pitch: number}; inside: boolean; veiled: boolean; dodging: boolean; weapon?: 'blade' | 'plasma'; /** Thrown, not fired. */ quiet?: boolean; reachM: number; arc: number; rangeM: number; damage: number; holding: boolean; still: boolean;
 };
 export type CityHarm = {id: string; damage: number};
@@ -140,7 +141,7 @@ function blow(s: CityState, o: CityInput, cues: CityCue[]) {
 }
 
 function sees(s: CityState, f: Foe, o: CityInput) {
-  if (o.veiled) return false;
+  if (o.veiled || o.passage && !s.level && !o.weapon && !isWanted(f.kind)) return false;
   const {at} = o, d = Math.hypot(at.x - f.x, at.z - f.z), alert = s.level > 0 || f.mode !== 'calm', far = alert ? alarm.alertSeeM : alarm.seeM;
   if (d > far || !alert && d > alarm.nearM && Math.abs(wrap(Math.atan2(at.x - f.x, at.z - f.z) - f.yaw)) > alarm.halfArcDeg * Math.PI / 180) return false;
   // From the street, a calm sentinel does not look up at the roofs.

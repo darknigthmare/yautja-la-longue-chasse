@@ -12,8 +12,8 @@ export type ExoPoint={lat:number;lon:number};
 export type ExoClearing=ExoPoint&{clear?:number};
 export const clearingKey=(list:readonly ExoClearing[])=>list.map(c=>c.lat+','+c.lon).join('|');
 export type ExoGallery=ExoPoint&Pick<Gallery,'heading'|'sections'|'blocked'|'volume'|'link'|'slide'|'wings'|'ties'>&{system:string;body:string};
-export type ExoDig=ExoPoint&{system:string;body:string;depth:number};
-export const CUT_RADIUS=4.2;
+import {digField,type ExoDig} from './digSites';
+export {CUT_RADIUS,type ExoDig} from './digSites';
 const rad=Math.PI/180;
 export const wrap=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
 
@@ -93,8 +93,7 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
   galleries:readonly ExoGallery[]=[]){
   const seed=seedOf(body.id),radius=body.radius;
   const rugged=body.biome==='volcano'?1.5:body.biome==='ice'||body.biome==='desert'?.75:1;
-  const holes=digs.filter(d=>d.body===body.id&&(!system||d.system===system))
-    .map(d=>({...mul(surfaceFrame(d).up,radius),depth:d.depth}));
+  const cut=digField(digs,system,body.id,radius);
   const passages=galleries.filter(g=>g.body===body.id&&(!system||g.system===system))
     .map(g=>g.link===undefined?galleryFrame(g,radius):
       galleryFrame(g,radius,galleries[g.link],galleries.indexOf(g)<g.link,galleries));
@@ -115,16 +114,6 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
       if(at.underground||at.open)return {...at,site:g.site,local:g.local};
     }
     return null;
-  }
-  function cut(x:number,y:number,z:number){
-    let depth=0;
-    for(const h of holes){
-      const dx=x-h.x;
-      if(Math.abs(dx)>=CUT_RADIUS)continue;
-      const r2=(dx*dx+(y-h.y)**2+(z-h.z)**2)/CUT_RADIUS**2;
-      if(r2<1)depth=Math.max(depth,h.depth*(1-r2)**2);
-    }
-    return depth;
   }
   const swell=octave(seed,7300),hill=octave(seed+1,720),knoll=octave(seed+2,91),lump=octave(seed+3,17),clod=octave(seed+4,3.8);
   const relief=makeRelief(body.biome,seed,identityOf(body));

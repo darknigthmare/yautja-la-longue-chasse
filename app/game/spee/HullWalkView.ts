@@ -1,46 +1,17 @@
 import * as T from 'three';
-import {Panels} from './Panels';
+import {SuitHarness} from './SuitHarness';
+import {platform} from './serviceDeck';
 import {animateHunter,createHunter} from './models';
-import {speedOf,stations,tether} from './hullWalk';
+import {speedOf,stations} from './hullWalk';
 import {dorsalHeight,railFloor,railPose} from './hullRail';
 import type {ShipParts} from './starDamage';
+import {HullDiveView} from './HullDiveView';
+import {primeHull} from './carrierContact';
 import {HullRailView} from './HullRailView';
 import type {SpeeState} from './simulation';
 
-const coal=0x172129,alloy=0x586673,brass=0xc7a065,amber=0xffac55,mint=0x6ee5dc;
+const amber=0xffac55,mint=0x6ee5dc;
 const {PI,cos,sin}=Math;
-function platform(){
-  const p=new Panels();
-  const drum=(r:number,h:number,n:number)=>new T.CylinderGeometry(r,r*.96,h,n);
-  const ring=(r:number)=>new T.TorusGeometry(r,.039,5,64).rotateX(-PI/2);
-  p.add(drum(21,5,48),coal,0,-2.53,0);
-  p.add(drum(20.8,.28,48),alloy,0,-.15,0);
-  for(const r of [2,6,12,17,tether,20.5])p.add(ring(r),r===tether?amber:coal,0,0,0,r===tether);
-  for(let i=0;i<48;i++){
-    const a=PI*i/24;
-    p.beam(coal,[sin(a)*2,0,cos(a)*2],[sin(a)*20.5,0,cos(a)*20.5],.035);
-    for(let k=0;k<4;k++){
-      const r=5+k*4.4;
-      p.add(new T.BoxGeometry(.22,.017,.65).rotateY(a),i%4?brass:mint,sin(a)*r,.018,cos(a)*r,i%4===0);
-    }
-    p.add(new T.BoxGeometry(1.95,.09,.38).rotateY(a),i%3?coal:amber,sin(a)*20,.04,cos(a)*20,i%3===0);
-  }
-  p.add(drum(1.45,.07,24),coal,0,.03,0);
-  p.add(ring(1.44),mint,0,.08,0,true);
-  for(let j=-2;j<=2;j++)p.box(brass,j*.32,.085,0,.19,.04,1.52);
-  for(const [i,q] of stations.entries()){
-    p.add(drum(1.75,.09,16),coal,q.x,.036,q.z);
-    p.add(ring(1.65),brass,q.x,.09,q.z);
-    for(let j=0;j<12;j++){
-      const a=j*PI/6;
-      p.add(new T.BoxGeometry(.3,.06,.52).rotateY(a),alloy,q.x+sin(a)*1.21,.1,q.z+cos(a)*1.21);
-    }
-    for(let j=0;j<=i;j++)p.box(mint,q.x+(j-i/2)*.24,.104,q.z,.12,.033,.78,true);
-    if(q.y)for(const d of [-1,1])p.beam(brass,[q.x+d*1.52,.1,q.z],[q.x+d*1.52,q.y+.12,q.z],.064);
-  }
-  return p.build('Dorsale · accès de maintenance');
-}
-
 export class HullWalkView{
   readonly root=new T.Group();
   private actor=createHunter(true);
@@ -53,15 +24,39 @@ export class HullWalkView{
   private axes=new T.Vector3(0,1,0);
   private away=new T.Vector3();
   private tetherEnd=new T.Vector3();
-  constructor(){
+  private exterior?:HullDiveView;
+  private readonly harness:SuitHarness;
+  constructor(ship?:T.Object3D,id?:string){
+    this.harness=new SuitHarness(this.actor,id);
     // The raised service ribs reach 80.7 m above the carrier origin.
     // Bed the drum in the spine and keep the walking surface clear.
     this.root.position.set(0,dorsalHeight,120);
-    this.root.add(platform(),this.rails.root,this.actor,this.cable,...this.beacons);
+    const deck=platform();
+    if(ship)primeHull(ship,deck,this.rails.root);
+    this.root.add(deck,this.rails.root,this.actor,this.cable,...this.beacons);
   }
   update(s:SpeeState,c:T.PerspectiveCamera,attitude:T.Quaternion,parts?:ShipParts){
     const p=s.hullWalk!;
     this.root.visible=true;this.actor.visible=s.third;
+    for(const [i,b] of this.beacons.entries()){
+      const q=stations[i];
+      b.rotation.x=-PI/2;
+      b.position.set(q.x,q.y+.19,q.z);
+      b.material.color.setHex(((s.shipLife?.aligned??0)&(1<<i))?mint:amber);
+      b.scale.setScalar(!p.dive&&!p.rail&&p.check===i?1+.18*sin(s.time*7):1);
+    }
+    this.harness.update(p,s.time);
+    if(p.dive){
+      if(!this.exterior){this.exterior=new HullDiveView();this.root.add(this.exterior.root);}
+      this.exterior.root.visible=true;this.cable.visible=false;
+      c.fov=65;
+      this.exterior.update(s,this.actor,this.harness,c,parts);
+      c.position.add(this.root.position).applyQuaternion(attitude);
+      c.quaternion.premultiply(attitude);
+      c.updateProjectionMatrix();c.updateMatrixWorld();
+      return;
+    }
+    if(this.exterior)this.exterior.root.visible=false;
     const pose=p.rail?railPose(p.x):p;
     const angle='angle' in pose?pose.angle:0;
     this.normal.set(-sin(angle),cos(angle),0);
@@ -84,13 +79,6 @@ export class HullWalkView{
       else this.cable.position.y+=1.02;
       this.cable.scale.y=length;
       this.cable.quaternion.setFromUnitVectors(this.axes,a.normalize());
-    }
-    for(const [i,b] of this.beacons.entries()){
-      const q=stations[i];
-      b.rotation.x=-PI/2;
-      b.position.set(q.x,q.y+.19,q.z);
-      b.material.color.setHex(((s.shipLife?.aligned??0)&(1<<i))?mint:amber);
-      b.scale.setScalar(!p.rail&&p.check===i?1+.18*sin(s.time*7):1);
     }
     c.fov=65;
     c.quaternion.setFromEuler(new T.Euler(s.pitch,-s.yaw,angle,'ZYX'));

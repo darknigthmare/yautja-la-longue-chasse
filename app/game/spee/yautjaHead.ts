@@ -92,6 +92,10 @@ const dyed = (g: T.BufferGeometry, c: T.Color) => { const n = g.getAttribute('po
 export {strand, dyed};
 
 const known = new Map<string, {clay: Sculpture; skin: T.BufferGeometry; /** The same face for the far side of a clearing. */ under: T.BufferGeometry; teeth: T.BufferGeometry; spines: T.BufferGeometry; arms: Record<string, {flesh: T.BufferGeometry; tusk: T.BufferGeometry}>}>();
+export const hasHead=(crown:Crown,jaws:Jaws)=>known.has(crown+jaws);
+export function installHead(crown:Crown,jaws:Jaws,volumes:Omit<ReturnType<typeof headShapes>,'clay'>){
+  if(!hasHead(crown,jaws))known.set(crown+jaws,{clay:new Sculpture().add(skull(crown,jaws)),...volumes});
+}
 export function headShapes(crown: Crown, jaws: Jaws) {
   const id = crown + jaws, had = known.get(id); if (had) return had;
   const clay = new Sculpture().add(skull(crown, jaws)), jawbones = mandibles(jaws), c = CHEEK[jaws], wide = crown === 'gaunt' ? .88 : crown === 'broad' ? 1.06 : 1, coarse = crown === 'spined' || crown === 'broad' ? 1.35 : 1;

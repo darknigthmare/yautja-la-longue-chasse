@@ -83,6 +83,14 @@ function skull(alpha: boolean, variant: number) {
   return mesh.geometry;
 }
 
+function skullVariant(t: ExoTrophy) {
+  return Math.floor(spatialHash(seedOf(t.system),seedOf(t.body),seedOf(t.niche),seedOf('spee-skull-v1'))*VARIANTS);
+}
+/** The consignment on the dock never receives a personal trophy identity. */
+export const convoyCast=()=>skull(true,1);
+/** Same casting on the ship, in the city and in a personal residence. */
+export function trophyCast(t:ExoTrophy){return skull(t.niche==='alpha',skullVariant(t));}
+
 function plate() {
   const b = new Panels();
   b.add(new T.CylinderGeometry(.37, .4, .05, 6).rotateX(Math.PI / 2), iron, 0, .02, .07);
@@ -141,8 +149,7 @@ export class TrophyWall {
 
   private shape(t: ExoTrophy) {
     const alpha = t.niche === 'alpha';
-    const roll = spatialHash(seedOf(t.system), seedOf(t.body), seedOf(t.niche), seedOf('spee-skull-v1'));
-    const variant = Math.floor(roll * VARIANTS), key = t.niche + variant;
+    const variant = skullVariant(t), key = t.niche + variant;
     let mesh = this.skulls.get(key);
     if (!mesh) {
       mesh = new T.InstancedMesh(skull(alpha, variant), this.material, trophySlots.length);

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {inVivarium,vivarium} from './vivariumPlan';
 import { earthSampling } from './earthSampling';
 import { START_JD, sunPosition } from './physics';
 import { Panels } from './models';
@@ -307,8 +308,8 @@ export class Hangar {
     this.shadow.material.opacity=.63*opacity;
   }
 
-  update(time:number,jd:number,point:{lat:number;lon:number},landing=false,thrust:number|import('./Propulsion').Jets=0) {
-    if(this.carrier?.root.visible)this.carrier.update(time,thrust,landing);
+  update(time:number,jd:number,point:{lat:number;lon:number},landing=false,thrust:number|import('./Propulsion').Jets=0,parts?:import('./starDamage').ShipParts) {
+    if(this.carrier?.root.visible)this.carrier.update(time,thrust,landing,parts);
     const {x,y,z}=sunPosition(jd);
     this.solar.set(x,y,z);
     this.drift.value=((jd-START_JD)%15)/15;
@@ -322,11 +323,11 @@ export class Hangar {
 
   /** The rooms of the clan, aft of the gate: `rooms` is built once the hunter stands on the deck. */
   enter(p:{x:number;y?:number;z:number},time:number,camera:T.PerspectiveCamera,tall:number,rooms:()=>ClanRooms,watch?:import('./clanWatch').Watch,
-    life?:import('./shipLife').ShipLife,underway=false,arms?:import('./exoArsenal').Loadout) {
+    life?:import('./shipLife').ShipLife,underway=false,arms?:import('./exoArsenal').Loadout,bay?:import('./wildCargo').Bay,noise?:T.Texture) {
     if(!this.aft){this.aft=rooms();this.root.add(this.aft.root);}
     const open=underway?0:gateOpening(p),inside=p.z>clanDeck.gate.z;
     this.leaves.forEach((leaf,i)=>{leaf.position.x=(i?1:-1)*1.46*open;});
-    this.aft.update(p,time,camera,tall,watch,life,underway,arms);
+    this.aft.update(p,time,camera,tall,watch,life,underway,arms,bay,noise);
     const far=inside&&!open;
     this.structure.visible=!far;this.carrier?.board(true);if(this.carrier)this.carrier.root.visible=!far;
     this.shadow.visible&&=!far;
@@ -334,7 +335,12 @@ export class Hangar {
     // them on fixed overhead tracks at the counters and at the witness.
     if(far){
       const inWing=Math.abs(p.x)>3 && p.z>55 && p.z<68;
-      if(inWing){
+      if(inVivarium(p.x,p.z)){
+        const v=vivarium,room=p.x>v.left;
+        const x=room?T.MathUtils.clamp(p.x,45,88):Math.max(19,p.x),z=room?p.z:v.mid;
+        this.lamp.position.set(x+1.6,room?4.6:3.26,z+(room?-2.4:0));
+        this.pad.position.set(x-1.6,room?5.4:3.12,z+(room?2.75:0));
+      }else if(inWing){
         const x=Math.sign(p.x)*(10.3+6.6*T.MathUtils.smoothstep(Math.abs(p.x),11.2,16)+
           7*T.MathUtils.smoothstep(Math.abs(p.x),17,23)+9*T.MathUtils.smoothstep(Math.abs(p.x),24,33));
         this.lamp.position.set(x+(x>0?1.1:-1.1),3.12,59.9);
@@ -350,7 +356,8 @@ export class Hangar {
     const blend=(key:'sky'|'ground'|'key'|'fill',out:T.Color)=>{out.setRGB(0,0,0);for(const [m,k] of parts)if(k)out.add(tone.set(m[key]).multiplyScalar(k));};
     const sum=(key:'dome'|'keyed'|'filled')=>parts.reduce((n,[m,k])=>n+m[key]*k,0);
     blend('sky',this.skylight.color);blend('ground',this.skylight.groundColor);blend('key',this.rim.color);blend('fill',this.fill.color);
-    this.skylight.intensity=sum('dome');this.rim.intensity=sum('keyed');this.fill.intensity=sum('filled');
+    const light=inVivarium(p.x,p.z)?T.MathUtils.smoothstep(p.x,32,49):0;
+    this.skylight.intensity=sum('dome')+light*1.25;this.rim.intensity=sum('keyed')+light*1.45;this.fill.intensity=sum('filled')+light*.61;
   }
 
   dispose() {

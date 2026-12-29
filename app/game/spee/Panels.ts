@@ -3,6 +3,35 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { clad } from './matter';
 
 type XYZ = [number, number, number];
+export type PilotLamp={level:T.Vector4;index:number};
+type Light=boolean|PilotLamp;
+
+/** Keep the original shared light pass. The triangles of a door move
+ * with the door and their illumination follows the same engine channel
+ * as the rest of the nozzle. LOD only changes indices, not vertex IDs. */
+function bindLamps(parts:T.BufferGeometry[],lamps:Map<T.BufferGeometry,PilotLamp>,material:T.MeshBasicMaterial){
+  let base=0,level:T.Vector4|undefined;
+  const runs:{first:number;end:number;index:number}[]=[];
+  for(const geo of parts){
+    const end=base+geo.getAttribute('position').count,lamp=lamps.get(geo);
+    if(lamp){
+      const last=runs.at(-1);
+      level=lamp.level;
+      if(last&&last.end===base&&last.index===lamp.index)last.end=end;
+      else runs.push({first:base,end,index:lamp.index});
+    }
+    base=end;
+  }
+  if(!level)return;
+  const apply=runs.map(({first,end,index})=>
+    'if(gl_VertexID >= '+first+' && gl_VertexID < '+end+') vColor.rgb=mix(vec3(.006,.009,.012),vColor.rgb,speeLamp['+index+']);').join('\n');
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.speeLamp={value:level};
+    shader.vertexShader='uniform vec4 speeLamp;\n'+shader.vertexShader.replace(
+      '#include <color_vertex>','#include <color_vertex>\n'+apply+'\n');
+  };
+  material.customProgramCacheKey=()=> 'spee-lamp-1|'+runs.map(r=>[r.first,r.end,r.index].join('.')).join('|');
+}
 const { PI, sin, cos } = Math;
 
 /** A block whose edges catch the light: every edge is cut, and shaded from one face to the next. */
@@ -30,8 +59,9 @@ export function block(w: number, h: number, d: number, cut = Math.min(Math.min(w
 export class Panels {
   private solid: T.BufferGeometry[] = [];
   private lights: T.BufferGeometry[] = [];
+  private litBy?:Map<T.BufferGeometry,PilotLamp>;
 
-  add(shape: T.BufferGeometry, color: number, x: number, y: number, z: number, lit = false) {
+  add(shape: T.BufferGeometry, color: number, x: number, y: number, z: number, lit:Light = false) {
     const geo = shape.index ? shape.toNonIndexed() : shape;
     if (geo !== shape) shape.dispose();
     geo.deleteAttribute('uv');
@@ -43,6 +73,7 @@ export class Panels {
       for (let i = 0; i < colors.length; i += 3) tint.toArray(colors, i);
       geo.setAttribute('color', new T.BufferAttribute(colors, 3));
     }
+    if(typeof lit==='object')(this.litBy??=new Map()).set(geo,lit);
     (lit ? this.lights : this.solid).push(geo);
   }
 
@@ -50,7 +81,7 @@ export class Panels {
     this.add(lit ? new T.BoxGeometry(w, h, d) : block(w, h, d), color, x, y, z, lit);
   }
 
-  beam(color: number, a: XYZ, b: XYZ, width: number, lit = false) {
+  beam(color: number, a: XYZ, b: XYZ, width: number, lit:Light = false) {
     const start = new T.Vector3(...a), end = new T.Vector3(...b);
     const span = end.clone().sub(start);
     const middle = start.lerp(end, .5);
@@ -97,6 +128,7 @@ export class Panels {
         ? new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false })
         : finish?.onBeforeCompile ? new T.MeshStandardMaterial({ vertexColors: true, roughness: .48, metalness: .32, ...finish })
           : clad(new T.MeshStandardMaterial({ vertexColors: true, roughness: .48, metalness: .32, ...finish }), 'metal', 1.25, .24));
+      if(this.litBy&&mesh.material instanceof T.MeshBasicMaterial)bindLamps(parts,this.litBy,mesh.material);
       parts.forEach(part => part.dispose());
       root.add(mesh);
     }

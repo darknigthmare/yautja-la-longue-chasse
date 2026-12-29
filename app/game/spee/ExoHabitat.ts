@@ -1,13 +1,19 @@
+import {adultScale} from './beastMetres';
 import {bestHolds,holdsOf,holdTuning,perchesOf,type Hold,type Perch,type Support} from './exoAnchors';
 import {canopyTuning,type Limb} from './exoCanopy';
 import {RopeRig} from './ExoRopeView';
 import {lineageBody} from './exoBodies';
 import {landmarkShape} from './ExoLandmarkView';
 import * as T from 'three';
+import {onEstate,oldPoint,nearRoads} from './regionalLand';
+import {pavedAt} from './regionalRelief';
+import {OPEN_WORLD_V231 as atlas} from '../systems/homeworldTerrainV231';
 import {contactDisc} from './contactShade.ts';
 import {drawHerd} from './ExoEventView';
 import type {EventScene} from './exoEventSession';
 import {Visibility} from './Visibility';
+import type {VisibilityPass} from './VisibilityPass';
+import type {Quality} from './fieldCamera';
 import {FrustumBatch} from './FrustumBatch';
 import {palette,type ExoChart} from './ExoGround';
 import {habitatSites,plotIndex,regionKey,regionOf} from './habitatCells';
@@ -22,6 +28,7 @@ import {bodyPose,monsterTuning,planOf} from './exoMonsters';
 import {MonsterFx,stance} from './ExoMonsterFx';
 import {TitanView} from './ExoTitanView';
 import {MountView} from './ExoMountView';
+import {FieldBody} from './BayBodies';
 import {HoundView} from './ExoHoundView';
 import {ReserveView} from './ExoReserveView';
 import {LandmarkView} from './ExoLandmarkView';
@@ -69,6 +76,7 @@ export class ExoHabitat{
   private readonly frond:T.InstancedMesh;
   /** One batch per species: every plant and animal of this world. */
   private readonly living:LivingPools;
+  private readonly companion=new FieldBody();
   private readonly wilds:WildLife;
   readonly titans:TitanView;
   readonly mounts=new MountView();
@@ -96,6 +104,19 @@ export class ExoHabitat{
   private readonly shift=new T.Matrix4();
   private readonly batch=new FrustumBatch();
   private readonly visibility=new Visibility();
+  private pass?:VisibilityPass;
+  private streamed=-1;
+  beginSight(pass:VisibilityPass,camera:T.PerspectiveCamera,dt:number,tier:Quality,chart?:ExoChart){
+    this.visibility.adapt(dt,tier);this.lean=tier==='eco';
+    // Switching charts changes the origin. A coarse model gaining its final
+    // windows also invalidates the depth queries of the previous view.
+    if(this.chart!==chart||this.streamed!==this.living.stream.stats.built){
+      pass.invalidate();this.streamed=this.living.stream.stats.built;
+    }
+    this.pass=chart?.terrain.country?pass:undefined;
+    camera.updateWorldMatrix(true,false);
+    pass.begin(camera,!!this.pass,this.visibility.detailScale,dt);
+  }
   private readonly bounds=new Float32Array(4*1600);
   private chart?:ExoChart;
   private plants:Plant[]=[];
@@ -107,7 +128,7 @@ export class ExoHabitat{
     this.frond=pool(frondGeometry(),2600,false,leaf);
     this.living=new LivingPools(flora);this.wilds=new WildLife(this.living);this.titans=new TitanView(this.living);this.landmarks=new LandmarkView(this.living);this.reserve=new ReserveView(this.living);
     this.pools=[this.stone,this.glow,this.shadow,this.marks,this.boulder,this.frond];
-    this.root.add(...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.hounds.root,this.fx.root,this.ropes.root);
+    this.root.add(this.companion.root,...this.pools,this.living.root,this.wilds.root,this.titans.root,this.mounts.root,this.hounds.root,this.fx.root,this.ropes.root);
     const m=this.shadow.material;
     m.transparent=true;m.opacity=.55;m.depthWrite=false;
   }
@@ -162,7 +183,15 @@ export class ExoHabitat{
         const town=terrain.cities.at(x,y,z);
         if(town){const q=cityLocal(town,position);if(Math.hypot(q.x,q.z)<town.radius+3&&!town.lots.some(l=>l.kind==='jardin'&&Math.max(Math.abs(q.x-l.x),Math.abs(q.z-l.z))<14))continue;}
         // The works and the trodden ground of a reserve stay clear.
-        if(terrain.country){const q=terrain.country.local(x,y,z);if(q.far<terrain.country.reach&&(!!terrain.country.world.settled||terrain.country.calm(q.x,q.z)>.45||terrain.country.roof(q.x,q.z)>0||terrain.country.near(q.x,q.z,2.4)))continue;}
+        if(terrain.country){
+          const k=terrain.country,q=k.local(x,y,z);
+          if(k.world.settled&&q.far<k.edge&&(q.far<k.reach||onEstate(q.x,q.z,3)||pavedAt(q.x,q.z)>.025))continue;
+          if(k.world.settled&&q.far<k.edge&&q.far>=k.reach){
+            const u=oldPoint(q.x,q.z);
+            if(u.x>=0&&u.x<atlas.width&&u.y>=0&&u.y<atlas.height||nearRoads(q.x,q.z).length)continue;
+          }
+          if(q.far<k.reach&&(k.calm(q.x,q.z)>.45||k.roof(q.x,q.z)>0||k.near(q.x,q.z,2.4)))continue;
+        }
         const p=chart.project(position,terrain.base(x,y,z));
         if(bare.some(c=>(c.x-p.x)**2+(c.z-p.z)**2<c.r**2))continue;
         const patch=Math.floor(spatialHash(Math.floor(x/26),Math.floor(y/26),Math.floor(z/26),7141)*1e6);
@@ -444,7 +473,7 @@ export class ExoHabitat{
     // The rules tell the four roles apart; the world decides which species plays each.
     const niche=exoNiche(world,entity),l=this.ecology!.beasts[niche],b=beastBuild(l),{me}=dress(l,entity.seed);
     const foe=id&&session?.known?.id===id?session.known:undefined;
-    const scale=(foe?.size??1)*l.size*me.size*(.48+.52*Math.min(1,age/MATURITY))*(niche==='alpha'?1.24:1)*1.06;
+    const scale=(foe?.size??1)*adultScale(l,niche,me.size)*(.48+.52*Math.min(1,age/MATURITY));
     const now=id?this.hunted!.session.now:0,hurt=!!actor?.woundTick&&now-actor.woundTick<7,watched=id?session?.monsters.states.get(id):undefined;
     const mode=actor?.mode,plan=planOf(l),flinch=actor?.woundTick?Math.max(0,1-(now-actor.woundTick)/monsterTuning.motion.flinchTicks):0;
     const body=bodyPose(plan,{mode,age:watched?now-watched.since:0,niche,outcome:watched?.outcome??null,fled:mode==='flee',activity,moving:watched?watched.pace>.5:['flee','hunt','migrate'].includes(activity),
@@ -517,7 +546,7 @@ export class ExoHabitat{
   }
 
   update(e:ExoSurface,body:StarNode,chart:ExoChart,camera:T.PerspectiveCamera,ship:T.Vector3,time:number,life?:Biosphere,hunted?:HuntedWildlife,
-    world:ExoWorld=hunted?.world??{system:'',body:body.id},wild?:WildScene){
+    world:ExoWorld=hunted?.world??{system:'',body:body.id},wild?:WildScene,companion?:import('./BaySession').BayPose){
     this.hunted=hunted;this.viewer=e;
     this.root.visible=e.altitude<180&&!e.underground;
     if(!this.root.visible)return;
@@ -529,7 +558,7 @@ export class ExoHabitat{
     for(const m of this.pools)m.count=0;
     this.settle(world,body);
     this.living.begin();this.living.film=hunted&&readsBodies(hunted.session.vision)?hunted.session.vision as 'heat':null;
-    this.visibility.begin(camera);
+    this.visibility.begin(camera,this.pass);
     this.shadow.visible=!this.cast;
     const mask=this.batch.mask(camera,this.identity,this.bounds,this.plants.length,this.revision);
     const tints=palette(body);this.earth=tints[0];
@@ -558,6 +587,7 @@ export class ExoHabitat{
     this.fx.update(hunted?.session.monsters.cues??[],{chart,camera,time,dust:tints[1],frost:body.biome==='ice'});
     if(hunted){this.fallen(chart,camera.position,time);this.blood(chart);this.prints(chart);}
     if(this.places.size>400)this.places.clear();
+    this.companion.update(this.living,companion,chart,time,camera.position);
     this.visibility.finish();this.living.finish();
     for(const m of this.pools){
       if(!m.count)continue;
@@ -571,5 +601,5 @@ export class ExoHabitat{
       }
     }
   }
-  dispose(){this.ropes.dispose();this.living.dispose();this.wilds.dispose();this.titans.dispose();this.fx.dispose();this.batch.dispose();this.visibility.dispose();}
+  dispose(){this.companion.dispose();this.ropes.dispose();this.living.dispose();this.wilds.dispose();this.titans.dispose();this.fx.dispose();this.batch.dispose();this.visibility.dispose();}
 }

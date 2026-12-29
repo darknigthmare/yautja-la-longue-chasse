@@ -2,7 +2,7 @@ import type {Survey} from './streamedRegions.ts';
 
 type Point=[number,number];
 /** An underground way as the tile draws it, in shares of the tile. */
-export type Bore={line:Point[];width:number;rail:boolean};
+export type Bore={line:Point[];width:number;rail:boolean;kind?:import('./tunnelSurvey.ts').Passage;layer?:number};
 /** Depth of the block of masonry, its margin beside the way, and how far in the hill is measured. */
 export const portal={deep:7,beside:1.5,high:6.4,sound:45} as const;
 

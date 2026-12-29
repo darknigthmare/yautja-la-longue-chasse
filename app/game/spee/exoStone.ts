@@ -10,17 +10,24 @@ export type ReserveHues = {rock: string; live: string; soil: string; glow: strin
 export type Ground = (x: number, z: number) => number;
 export type P3 = [x: number, y: number, z: number];
 
+/** The same metre positions are sent to the mesh worker and drawn synchronously. */
+export function forBankSamples(path:number[][],visit:(x:number,z:number,h:number,i:number,fraction:number)=>void){
+  path.forEach((p,i)=>{
+    const count=i<path.length-1?5:1,q=path[i+1]??p;
+    for(let k=0;k<count;k++){
+      const t=k/count;
+      visit(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t,i,t);
+    }
+  });
+}
+
 /** A solid bank along a line: walls of roots, sandstone benches, shelves of ice. `sharp`: how square its section is. */
 export function bank(m: Morph, path: number[][], half: number, ground: Ground, sharp: number, o: {paint: (t: number, a: number) => T.Color; coat: number; relief?: (t: number, a: number) => number; under?: number; glow?: number}) {
   const pts: V[] = [], rows: [number, number, number][] = [], lengths = path.slice(1).map((q, i) => Math.hypot(q[0] - path[i][0], q[1] - path[i][1])), total = lengths.reduce((a, b) => a + b, 0), under = o.under ?? 1.6;
-  let run = 0;
-  path.forEach((p, i) => {
-    const n = i < lengths.length ? 5 : 1;
-    for (let k = 0; k < n; k++) {
-      const t = k / n, q = path[i + 1] ?? p, x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t, h = p[2] + (q[2] - p[2]) * t, g = ground(x, z);
-      pts.push([x, g + (h - under) / 2, z]); rows.push([(run + t * (lengths[i] ?? 0)) / total, half, (h + under) / 2]);
-    }
-    run += lengths[i] ?? 0;
+  const starts=[0];for(const len of lengths)starts.push(starts[starts.length-1]+len);
+  forBankSamples(path,(x,z,h,i,t)=>{
+    const g=ground(x,z);
+    pts.push([x, g+(h-under)/2, z]);rows.push([(starts[i]+t*(lengths[i]??0))/total,half,(h+under)/2]);
   });
   const square = (a: number) => (Math.abs(Math.sin(a)) ** sharp + Math.abs(Math.cos(a)) ** sharp) ** (-1 / sharp);
   m.tube(pts, rows, {sides: 34, steps: Math.min(90, Math.max(14, Math.round(total * 1.5))), up: [0, 1, 0], paint: o.paint, coat: o.coat, glow: o.glow,

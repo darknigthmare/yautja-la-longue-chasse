@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {pavedAt} from './regionalRelief';
+import {onEstate} from './regionalLand';
 import {bladeGeometry,cellSize} from './grassBlades.ts';
 import tuning from './data/exoSky.json';
 import type {ExoChart} from './ExoGround';
@@ -12,7 +14,12 @@ type Patch={matrix:T.Matrix4;x:number;y:number;z:number;thick:number};
 const capacity=1500,near=17;
 
 /** Nothing grows under the roofs of a country. */
-const indoors=(t:ExoTerrain,q:{x:number;y:number;z:number})=>{const k=t.country,l=k?.local(q.x,q.y,q.z);return !!l&&l.far<k!.reach&&k!.roof(l.x,l.z)>0;};
+const indoors=(t:ExoTerrain,q:{x:number;y:number;z:number})=>{
+  const k=t.country;if(!k)return false;
+  const l=k.local(q.x,q.y,q.z);
+  if(l.far<k.edge&&k.world.settled&&(onEstate(l.x,l.z,2)||pavedAt(l.x,l.z)>.03))return true;
+  return l.far<k.reach&&k.roof(l.x,l.z)>0;
+};
 
 /** Low growth around the hunter. Patches belong to fixed cells of the world, blades stand only
  * where the soil shader paints turf, lean with the wind of the hunt and part under the feet. */
@@ -20,7 +27,7 @@ export class ExoGrass{
   readonly root=new T.Group();
   private readonly close:T.InstancedMesh;
   private readonly far:T.InstancedMesh;
-  private readonly own={reach:{value:40},lawn:{value:new T.Vector2(.5,.03)},feet:{value:new T.Vector4()},craft:{value:new T.Vector4()},
+  private readonly own={reach:{value:40},lawn:{value:new T.Vector2(.5,.03)},feet:{value:new T.Vector4()},weight:{value:new T.Vector4()},craft:{value:new T.Vector4()},
     bloom:{value:new T.Color()}};
   private readonly cells=new Map<string,Cell>();
   private patches:Patch[]=[];
@@ -36,7 +43,7 @@ export class ExoGrass{
       Object.assign(shader.uniforms,uniforms,this.own);
       shader.vertexShader=`
         uniform vec3 exoOrigin,exoDrift;uniform mat3 exoBasis;uniform sampler2D grainMap;
-        uniform float exoClock,exoGust,turfAmount,reach;uniform vec2 lawn,exoWindTo;uniform vec4 feet,craft;
+        uniform float exoClock,exoGust,turfAmount,reach;uniform vec2 lawn,exoWindTo;uniform vec4 feet,craft,weight;
         attribute vec4 shape;attribute float thick;varying vec3 blade;
         ${TURF_GLSL}
       `+shader.vertexShader.replace('#include <begin_vertex>',`
@@ -59,6 +66,12 @@ export class ExoGrass{
           vec2 away=foot.xz-feet.xz;float close_=length(away);
           float step_=feet.w*(1.-smoothstep(.25,1.05,close_));
           lean=mix(lean,away/max(.05,close_)*1.15,step_);
+          if(weight.w>.5){
+            vec2 aside=foot.xz-weight.xz;
+            float radius=length(aside),pressed=1.-smoothstep(.19,.39,radius);
+            lean=mix(lean,aside/max(.03,radius)*1.15,pressed);
+            tall*=1.-.98*pressed;
+          }
           float bend=min(1.25,length(lean));
           vec3 offset=vec3(lean.x,0.,lean.y)*tall*t*t*.85;
           offset.y=tall*t*(1.-.36*bend*t);
@@ -135,7 +148,7 @@ export class ExoGrass{
     }
   }
 
-  update(o:{chart:ExoChart;at:ExoPoint;biome:string;bloom:number;camera:T.PerspectiveCamera;feet?:T.Vector3;craft?:T.Vector3;
+  update(o:{chart:ExoChart;at:ExoPoint;biome:string;bloom:number;camera:T.PerspectiveCamera;weight?:T.Vector3;feet?:T.Vector3;craft?:T.Vector3;
     reach:number;height:number;clearings:readonly ExoClearing[]}){
     const lawn=(tuning.grass as Record<string,Lawn>)[o.biome]??tuning.grass.ruins,{own}=this;
     this.root.visible=o.reach>0&&o.height<70;
@@ -144,6 +157,7 @@ export class ExoGrass{
     if(this.chart!==o.chart||this.span!==o.reach||this.cleared!==cleared){this.cleared=cleared;this.load(o.chart,o.at,o.reach,o.clearings);}
     own.reach.value=o.reach;own.lawn.value.set(lawn.height,lawn.width);own.bloom.value.setHex(o.bloom);
     own.feet.value.set(o.feet?.x??0,o.feet?.y??0,o.feet?.z??0,o.feet?1:0);
+    own.weight.value.set(o.weight?.x??0,o.weight?.y??0,o.weight?.z??0,o.weight?1:0);
     own.craft.value.set(o.craft?.x??0,o.craft?.y??0,o.craft?.z??0,o.craft?0:99);
     this.view.multiplyMatrices(o.camera.projectionMatrix,o.camera.matrixWorldInverse);
     this.frustum.setFromProjectionMatrix(this.view,o.camera.coordinateSystem);

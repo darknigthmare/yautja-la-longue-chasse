@@ -76,7 +76,7 @@ const lit=T.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( 
 
 export type SkyFrame={
   world:{centre:Vec3;axes:{east:Vec3;up:Vec3;north:Vec3};radius:number};
-  sun:T.Vector3;tint:number;weather:ExoWeather;bearing:number;time:number;dt:number;
+  sun:T.Vector3;tint:number;vapour?:number;weather:ExoWeather;bearing:number;time:number;dt:number;
   /** 1 on the ground, 0 once the world is seen from space. */
   coverage:number;lens?:Lens;
   /** Near worlds: direction and sine of the apparent radius. */
@@ -106,7 +106,7 @@ export class ExoAtmosphere{
     exoLens:{value:new T.Vector4()},exoLines:{value:0},exoMetal:{value:0},
   };
   private readonly own={
-    march:{value:26},lightSteps:{value:3},keyLight:{value:new T.Color()},above:{value:new T.Color()},below:{value:new T.Color()},
+    aerosols:{value:new T.Color()},march:{value:26},lightSteps:{value:3},keyLight:{value:new T.Color()},above:{value:new T.Color()},below:{value:new T.Color()},
     clouds:{value:null as T.Texture|null},pixel:{value:new T.Vector2()},frame:{value:0},flash:{value:0},
     coverage:{value:1},exoDiscs:{value:[0,1,2,3].map(()=>new T.Vector4(0,1,0,0))},exoSuns:{value:[0,1].map(()=>new T.Vector4(0,1,0,0))},exoZenith:{value:new T.Vector3()},exoRim:{value:new T.Vector3()},night:{value:new T.Color(0x02040b)},hasClouds:{value:0},
   };
@@ -205,7 +205,7 @@ export class ExoAtmosphere{
     this.skyPass=pass(`
       varying vec3 sky;varying vec2 at;
       ${AIR_GLSL}${CLOUD_GLSL}${composite}
-      uniform vec3 keyLight,above,below,night;uniform vec3 exoZenith,exoRim;uniform float coverage,exoCold,flash;uniform vec4 exoDiscs[4],exoSuns[2];
+      uniform vec3 keyLight,above,below,night,aerosols;uniform vec3 exoZenith,exoRim;uniform float coverage,exoCold,flash;uniform vec4 exoDiscs[4],exoSuns[2];
       void main(){
         vec3 d=normalize(sky);
         float day=smoothstep(-.2,.14,exoSun.y);
@@ -234,6 +234,9 @@ export class ExoAtmosphere{
           dry+=warm*(30.*smoothstep(.99978,.99988,nu)+.42*pow(max(0.,nu),900.)+.06*pow(max(0.,nu),70.))*step(-.03,o.y);
         }
         vec3 color=dry*c.a+c.rgb+night*(1.-day)*(.6+.8*exp(-max(0.,d.y)*4.));
+        // Near-ground vapour preferentially absorbs the local mineral
+        // or pollen bands. Its depth vanishes toward the zenith.
+        color*=mix(vec3(1.),aerosols,day*(1.-smoothstep(.1,.76,d.y)));
         color+=vec3(.5,.6,.8)*flash*.12;
         // At night the true stars of the chart shine through the clear parts.
         float veil=coverage*max(max(smoothstep(0.,.45,day),1.-c.a),.86*exp(-max(0.,d.y)*7.));
@@ -292,8 +295,15 @@ export class ExoAtmosphere{
     const bounce=lifted.map((v,i)=>v*.3+keyed[i]*.2*(1-.6*w.cover)) as Rgb;
     this.fill.groundColor.setRGB(...bounce);this.fill.intensity=1.75+.4*w.flash*4;
     const low=lift(horizon,1,.05);
-    this.horizon.setRGB(...low);
-    u.exoGrey.value.fromArray(low);
+    const filter=o.aerosols.value.setRGB(1,1,1);
+    if(f.vapour&&!f.lens){
+      filter.setHex(f.tint);
+      const power=f.vapour*(.36+.56*w.fog);
+      filter.setRGB(1-power+.95*power*filter.r,1-power+power*filter.g,1-power+power*filter.b);
+      this.fill.color.lerp(this.horizon.copy(this.fill.color).multiply(filter),.56);
+    }
+    this.horizon.setRGB(...low).multiply(filter);
+    u.exoGrey.value.set(this.horizon.r,this.horizon.g,this.horizon.b);
     o.above.value.setRGB(...lift(zenith,1,.12));o.below.value.setRGB(...lift(bounce,.9,.04));
     o.flash.value=w.flash;o.coverage.value=f.coverage;f.discs?.forEach((v,i)=>o.exoDiscs.value[i].copy(v));f.suns?.forEach((v,i)=>o.exoSuns.value[i].copy(v));u.exoCold.value=f.lens?1:0;
     const {east,north,up}=f.world.axes,wind=w.wind*f.dt,P=CLOUD_PERIOD;

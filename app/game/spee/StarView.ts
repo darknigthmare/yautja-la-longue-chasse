@@ -11,6 +11,9 @@ import {portModel,contactModel} from './starModels';
 import {globeDetail,hiddenGlobe} from './stellarVisibility';
 import {StarDuelView} from './StarDuelView';
 import type {DuelScene} from './starDuelSession';
+import {CourierView} from './CourierView';
+import type {SpaceLog} from './space';
+import {courier,towTime} from './wreckOrbit';
 import {SpaceFindsView} from './SpaceFindsView';
 import {boulder,paintRock,rockSkin} from './StarRocks';
 import type {FindScene} from './spaceFindsSession';
@@ -216,6 +219,7 @@ export class StarView{
   private objects:{id:string;model:T.Object3D}[]=[];
   private duels?:StarDuelView;
   private finds?:SpaceFindsView;
+  private courrier?:CourierView;
   constructor(noise:T.Texture){
     this.noise=noise;this.dust=sky(noise);this.air=new SkyShells(noise);
     this.background.add(this.dust.mesh,this.field);
@@ -251,7 +255,7 @@ export class StarView{
       const shape=contactModel(ship);this.contacts.push(shape);this.local.add(shape.root,...shape.pods??[]);
     }
   }
-  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight,duel?:DuelScene,hull='',finds?:FindScene){
+  render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight,duel?:DuelScene,finds?:FindScene,log?:SpaceLog){
     const {system:s,relative}=starScene(f);
     // Chart validation may have evicted and regenerated an identical system.
     if(this.active?.id!==s.id)this.system(s,f);
@@ -348,8 +352,11 @@ export class StarView{
       }
     });
     renderer.clearDepth();renderer.render(this.local,cam);
-    if(finds&&(this.finds||finds.rocks.length||finds.find))(this.finds??=new SpaceFindsView(this.noise)).render(renderer,cam,eye,f,finds,u.sunA.value,hull);
-    if(duel)(this.duels??=new StarDuelView()).render(renderer,cam,eye,f,duel,u.sunA.value,hull);
+    if(finds&&(this.finds||finds.rocks.length||finds.find))(this.finds??=new SpaceFindsView(this.noise)).render(renderer,cam,eye,f,finds,u.sunA.value);
+    const beacon=log&&courier(log);
+    if(log&&beacon&&beacon.tender<towTime)(this.courrier??=new CourierView()).render(renderer,cam,eye,log,u.sunA.value);
+    else if(this.courrier){this.courrier.dispose();this.courrier=undefined;}
+    if(duel)(this.duels??=new StarDuelView()).render(renderer,cam,eye,f,duel,u.sunA.value);
     else if(this.duels){this.duels.dispose();this.duels=undefined;}
   }
   /** Lights of the high air over the night of the ground, once its sky is drawn. */
@@ -358,7 +365,7 @@ export class StarView{
     if(w&&share>.01)this.air.render(renderer,this.camera,w.b,w.tint,w.offset,altitude,this.toSun,time,0,share);
   }
   dispose(){
-    this.clear();release(this.background);this.air.dispose();this.duels?.dispose();this.finds?.dispose();
+    this.clear();release(this.background);this.air.dispose();this.duels?.dispose();this.finds?.dispose();this.courrier?.dispose();
     for(const geometry of this.shells)geometry.dispose();
   }
 }

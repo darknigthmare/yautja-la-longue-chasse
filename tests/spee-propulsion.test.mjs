@@ -12,13 +12,14 @@ const dir=fileURLToPath(new URL('../',import.meta.url));
 const {outputFiles}=await build({
   stdin:{resolveDir:dir,contents:`
     export * as T from 'three';
+    export {engineLamps} from './app/game/spee/Propulsion';
     export {Deployment} from './app/game/spee/Deployment';
     export {flagshipHulls} from './app/game/systems/flagshipHulls';
     export {createShip,setShipFlying} from './app/game/spee/models';
     export {Carrier} from './app/game/spee/Carrier';
   `},bundle:true,format:'iife',globalName:'rigJets',minify:true,write:false,
 });
-const {T,Deployment,createShip,setShipFlying,flagshipHulls,Carrier}=runInThisContext(outputFiles[0].text+'\nrigJets',{filename:'rig-jets.js'});
+const {T,Deployment,createShip,setShipFlying,flagshipHulls,Carrier,engineLamps}=runInThisContext(outputFiles[0].text+'\nrigJets',{filename:'rig-jets.js'});
 const neutral={right:0,lift:0,forward:0,sprint:false};
 const vacuum={vacuum:true,gravity:0,density:0,ground:'#000000'};
 const body=j=>new T.Vector3(j.side,j.thrust,-j.cruise);
@@ -171,6 +172,43 @@ for(const spec of flagshipHulls())test('SPEE · '+spec.id+' · signed jets, gimb
   assert.equal(scene.getObjectByName('engine-light-0').intensity,0);
 });
 
+test('SPEE · les chambres ont des circuits indépendants, asservis à la poussée et aux pertes de la coque',()=>{
+  for(const spec of [...flagshipHulls(),undefined]){
+    const model=createShip(false,spec),fans=model.getObjectByName('in-flight');
+    const lights=engineLamps(fans),meter=new Turbine(),zero={cruise:0,thrust:0,side:0};
+    const draw=(j,active=true)=>setShipFlying(model,active,false,true,undefined,meter.sample(2,j.cruise,j.thrust),j);
+    assert.deepEqual(lights.toArray(),[0,0,0,0]);
+    const covered=new Set();
+    model.traverse(o=>{
+      const mat=o.material;
+      if(!mat?.customProgramCacheKey?.().startsWith('spee-lamp-1'))return;
+      const shader={uniforms:{},vertexShader:'#include <color_vertex>'};
+      mat.onBeforeCompile(shader);
+      assert.equal(shader.uniforms.speeLamp.value,lights);
+      for(const row of shader.vertexShader.matchAll(/gl_VertexID >= (\d+) && gl_VertexID < (\d+).*speeLamp\[(\d+)\]/g)){
+        assert.ok(+row[1]<+row[2]&&+row[2]<=o.geometry.attributes.position.count);
+        covered.add(+row[3]);
+      }
+    });
+    assert.equal(covered.size,fans.children.length,spec?.id);
+    for(const j of [zero,{...zero,cruise:-1},{...zero,thrust:-1},{...zero,side:1}]){
+      draw(j);assert.deepEqual(lights.toArray(),[0,0,0,0]);
+    }
+    const demand={cruise:.8,thrust:.6,side:0};
+    draw(demand);
+    for(const [i,fan] of fans.children.entries()){
+      const level=fan.userData.lift ? .6 : (fans.userData.liftRings||!spec ? .8 : 1);
+      assert.ok(Math.abs(lights.getComponent(i)-level)<1e-6);
+    }
+    const other=lights.toArray().slice(1);
+    fans.children[0].userData.loss=1;draw(demand);
+    assert.equal(lights.x,0);assert.deepEqual(lights.toArray().slice(1),other);
+    fans.children[0].userData.loss=.45;draw(demand);
+    assert.ok(lights.x>0&&lights.x<.56);
+    draw(demand,false);assert.deepEqual(lights.toArray(),[0,0,0,0]);
+  }
+});
+
 test('SPEE · carrier exhaust uses only the requested banks, plus finite projected motion even in reverse',t=>{
   const ship=new Carrier(),pool=ship.root.getObjectByName('carrier-exhaust');
   t.after(()=>ship.dispose());
@@ -293,5 +331,45 @@ test('SPEE · Chromium confirms a single carrier exhaust draw and visibly distin
     assert.ok(sample.changed>10,JSON.stringify(sample));
   }
   if(process.env.SPEE_QA_CAPTURE)console.log('catalogue',craft);
+  // Isolate chamber paint. Equal meshes, rotor phase and exposure in all
+  // passes, no particles or extra point lights to fake the change.
+  const chambers=await page.evaluate(()=>{
+    const {T,flagshipHulls,createShip,setShipFlying}=window.rigJets;
+    const r=window.jetRenderer,gl=r.getContext();
+    const c=new T.PerspectiveCamera(54,720/420,.08,120);
+    const measurements=[];
+    for(const spec of [...flagshipHulls(),undefined]){
+      const model=createShip(false,spec),scene=new T.Scene();
+      scene.add(model,new T.HemisphereLight(0xcaedff,0x514333,1.3));
+      c.position.set(1,3.8,16);c.lookAt(0,2,1.8);
+      const frame=cruise=>{
+        setShipFlying(model,true,false,true,undefined,.8,{cruise,side:0,thrust:0});
+        r.render(scene,c);
+        const pixels=new Uint8Array(720*420*4);
+        gl.readPixels(0,0,720,420,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+        return pixels;
+      };
+      const baseline=frame(0);
+      const count=other=>{
+        let changed=0;
+        for(let i=0;i<baseline.length;i+=4){
+          if(Math.abs(baseline[i]-other[i])+Math.abs(baseline[i+1]-other[i+1])+Math.abs(baseline[i+2]-other[i+2])>28)changed++;
+        }
+        return changed;
+      };
+      const on=count(frame(1)),reverse=count(frame(-1));
+      for(const fan of model.getObjectByName('in-flight').children)fan.userData.loss=1;
+      const dead=count(frame(1));
+      measurements.push({id:spec?.id??'skiff',on,reverse,dead,error:gl.getError()});
+      model.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+    }
+    return measurements;
+  });
+  assert.deepEqual(errors,[]);
+  for(const sample of chambers){
+    assert.equal(sample.error,0);assert.ok(sample.on>14,JSON.stringify(sample));
+    assert.equal(sample.reverse,0,sample.id);assert.equal(sample.dead,0,sample.id);
+  }
+  if(process.env.SPEE_QA_CAPTURE)console.log('chambers',chambers);
   await page.evaluate(()=>window.releaseJets());
 });

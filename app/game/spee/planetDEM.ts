@@ -1,8 +1,16 @@
+import {clearBasins} from './earthBasins.ts';
+import {clearCoast} from './planetShore.ts';
+import {clearRivers} from './planetRivers.ts';
+import {clearLakes} from './planetWater.ts';
 import pack from './data/planetDEM.json' with { type: 'json' };
 import coast from './data/elevationRiviera.json' with { type: 'json' };
 import alps from './data/elevationVaduz.json' with { type: 'json' };
 import { wrapLongitude } from './geo.ts';
 import {waterRevision} from './streamedRegions.ts';
+import {earthReliefCredit,updateWorldRelief,worldRelief} from './earthRelief2022.ts';
+import {surfaceWater,updateSurfaceWater} from './earthWater.ts';
+import {settlements,updateSettlements} from './earthSettlement.ts';
+import {earthBudget} from './earthBudget.ts';
 import { createTerrarium } from './planetTerrarium.ts';
 import { createDemStream, demDistances, demKey as key, type DemPosition, type DemCrop } from './planetDemWindow.ts';
 
@@ -29,6 +37,7 @@ const builtins = [alps,coast].map((raw,id) => ({
   label:id === 0 ? 'Copernicus GLO-30' : 'SRTM3',
 }));
 export const demCredits = [
+  earthReliefCredit,
   ...builtins.map(({ raw, label }) => ({ source:label, datum:raw.datum, credit:raw.credit })),
   ...(pack.tiles.length ? [{ source:pack.source, datum:pack.datum, credit:pack.credit }] : []),
 ];
@@ -241,22 +250,26 @@ const atlas = createDemAtlas(pack);
 export const demCacheStats = atlas.stats;
 
 const stream=createDemStream(halo);
-const online=createTerrarium();
+const online=createTerrarium(undefined,undefined,earthBudget);
 let current:{lat:number;lon:number;sample:typeof atlas.sample}|undefined;
 let suppressed=false;
 /** Moves with everything that changes the ground: local and online relief, and mapped water. */
-export const planetDemRevision=()=>stream.revision()+online.revision()+waterRevision();
+export const terrainRevision=()=>stream.revision()+online.revision()+worldRelief.revision()+surfaceWater.revision();
+export const planetDemRevision=()=>terrainRevision()+waterRevision();
 export function planetDemStatus(){
   const local=stream.status(),cloud=online.status();
-  return {...local,online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
+  return {...local,world:worldRelief.status(),water:surfaceWater.status(),online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
     pngFiles:cloud.files,levels:cloud.levels,terrariumBytes:cloud.bytes,
     pending:local.pending||cloud.pending,loading:local.loading||cloud.loading};
 }
 export const setPlanetDEMOnline=online.toggle;
 export const selectPlanetTerrarium=(files:ArrayLike<File>|null)=>online.select(files);
 export const selectPlanetDEM=stream.select;
-export const hasPlanetDEM=()=>!suppressed&&(!!current||online.hasData());
+export const hasPlanetDEM=()=>!suppressed&&(!!current||online.hasData()||worldRelief.hasData()||surfaceWater.hasData());
 
+// A portable flight record is checked against the permanently resident
+// map. A late observation is installed by rebasePlanetFlight afterwards.
+export const measuredBank=(lat:number,lon:number)=>suppressed?undefined:surfaceWater.sample(lat,lon);
 export function withoutPlanetDEM<T>(read:()=>T):T {
   const previous=suppressed;
   suppressed=true;
@@ -265,9 +278,11 @@ export function withoutPlanetDEM<T>(read:()=>T):T {
 }
 
 export function updatePlanetDEM(p:DemPosition):boolean {
+  const globalChange=updateWorldRelief(p),bankChange=updateSurfaceWater(p);
+  updateSettlements(p);
   const networkChange=online.update(p);
   const result=stream.update(p);
-  if(result===undefined)return networkChange;
+  if(result===undefined)return networkChange||globalChange||bankChange;
   current=undefined;
   if(result) {
     const tiles=new Map<number,Grid>();
@@ -283,7 +298,9 @@ export function updatePlanetDEM(p:DemPosition):boolean {
 export function closePlanetDEM() {
   stream.select(null);
   online.toggle(false);
-  updatePlanetDEM({lat:0,lon:0,agl:0,onFoot:false,landing:false});
+  updatePlanetDEM({lat:0,lon:0,agl:2000000,onFoot:false,landing:false});
+  surfaceWater.close();settlements.close();worldRelief.close();
+  clearBasins();clearCoast();clearRivers();clearLakes();
 }
 
 function combine(hit:DemDetail|null,backup:DemDetail|null):DemDetail|null {
@@ -295,10 +312,10 @@ function combine(hit:DemDetail|null,backup:DemDetail|null):DemDetail|null {
 
 function permanentAndOnline(lat:number,lon:number){
   const local=atlas.sample(lat,lon);
-  if(suppressed||!online.hasData())return local;
-  if(online.isLocal())return combine(online.sample(lat,lon),local);
-  if(local?.weight===1)return local;
-  return combine(local,online.sample(lat,lon));
+  if(suppressed)return local;
+  const detail=!online.hasData()?local:online.isLocal()?combine(online.sample(lat,lon),local):
+    local?.weight===1?local:combine(local,online.sample(lat,lon));
+  return detail?.weight===1?detail:combine(detail,worldRelief.sample(lat,lon));
 }
 
 /** WGS84 degrees in, heights in metres relative to the source geoid.

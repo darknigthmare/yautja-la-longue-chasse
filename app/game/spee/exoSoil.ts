@@ -13,9 +13,11 @@ float exoTurf(sampler2D m,vec3 r){
 }
 `;
 export const SOIL_GLSL=TURF_GLSL+`
+varying float exoDig;
 uniform vec3 paveAt,paveEast,paveNorth;uniform float paving;
 uniform vec3 turf,looseTint;uniform float turfAmount,wet,loose,ripples;
 uniform mat3 exoBasis;varying float exoHigh;
+varying vec4 exoBands;vec3 lavaGlow=vec3(0.);
 uniform vec3 streamDeep,streamLit;uniform float streamGlow,exoClock;varying float exoStream;float water;vec3 streamShine=vec3(0.);
 float soilWet,soilHeight,soilNear,soilRange,wallHeight;vec3 soilUp;
 // Four octaves; each one settles to its mean before it gets finer than a pixel.
@@ -67,12 +69,22 @@ export const SOIL_COLOR=`
   c=mix(c,turf*(.34+.46*fine+.4*coarse+.7*(grit-.5)+1.7*(micro-.5)),grown*.85);
   float cover=loose*smoothstep(.55,.9,flatness)*smoothstep(.25,.6,coarse*.7+.45*loose+.12*(fine-.5));
   c=mix(c,looseTint*(.82+.2*fine+.1*(grit-.5)),cover);
+  // Depth below the original surface, in metres. Stratified rock follows
+  // the cut through adjacent tiles. No intact turf covers the fresh face.
+  float exposed=smoothstep(.018,.28,exoDig);
+  float erosion=exoDig+coarse*.58+fine*.15+grit*.042;
+  float layer=mix(.5,exoSmooth(grainMap,vec3(erosion*4.2,32.,48.)),exposed);
+  float stratum=(1.-smoothstep(.08,.22,abs(fract(erosion*1.94)-.5)))*(1.-smoothstep(.025,.25,pixelSize));
+  vec3 shelf=mix(soilBase,vec3(dot(soilBase,vec3(.32)))*vec3(1.34,1.02,.92),.54+.23*layer);
+  shelf*=.18+.50*layer+.33*coarse+.19*stratum+.78*grit+.78*(micro-.5);
+  c=mix(c,shelf*(1.-.38*smoothstep(.5,5.,exoDig)),exposed);
   // Hollows fill first when it rains.
   soilWet=wet*(1.-cover)*(1.-.6*cliff);
-  float pool=soilWet*smoothstep(.55,.4,coarse+.3*(fine-.5))*smoothstep(.93,.985,flatness)*soilNear;
+  float pool=soilWet*(1.-smoothstep(.4,.55,coarse+.3*(fine-.5)))*smoothstep(.93,.985,flatness)*soilNear;
   c*=1.-.42*soilWet;c=mix(c,c*.55,pool);
   float wave=ripples*soilNear*(1.-cliff)*sin((rock.x*.8+rock.z*.6+rock.y*.5+3.*coarse)*5.6+4.*fine);
   soilHeight=(.44*coarse+.1*fine+.03*grit*soilNear+.011*crumb*(1.-smoothstep(.3,.95,pixelSize*32.))+.003*grain*(1.-smoothstep(.3,.95,pixelSize*96.))+.05*pebble*(1.-smoothstep(.004,.016,pixelSize)))*(1.-pool)+.012*wave;
+  soilHeight+=exposed*(.04*stratum+.033*layer);
   soilWet=max(soilWet*.35,pool);
   // Paved streets: broad slabs of basalt, dark joints, and the dust that the wind leaves on them.
   if(paving>.5&&exoStream>20.){
@@ -84,6 +96,9 @@ export const SOIL_COLOR=`
     c=mix(c,mix(mix(slab,slab*.42,joint),c*.8,dust*.6),laid);
     soilHeight=mix(soilHeight,.03*fine+.02*mix(tone,.5,far)-.05*joint+.012*micro,laid*(1.-.6*dust));soilWet=max(soilWet,laid*(1.-joint)*(1.-dust)*.16);
   }
+  // A soaked causeway is still stone. Only puddles mirror the full
+  // sky. Uniform gloss otherwise hides the edge of the road at speed.
+  if(paving>.5)soilWet*=mix(.24,.75,pool);
   // The river: a dark bed, threads of light drawn along the current, a bright and broken edge.
   float bank=abs(exoStream);water=1.-smoothstep(.86,1.02,bank+.14*(fine-.5));
   if(water>0.){
@@ -101,6 +116,25 @@ export const SOIL_COLOR=`
     streamShine=water*(streamDeep*(.22+.3*slow)+streamLit*(thread*1.1+lip*.75));
     c=mix(c,body*.2+streamLit*.05*thread+(streamDeep*.7+vec3(.05))*caustic,water);
     soilHeight=mix(soilHeight,.05*quick+.04*slow,water);soilWet=max(soilWet,water*.85);
+  }
+  // Survey channels of the original atlas. Unlike a blanket palette
+  // switch the borders follow the interpolated terrain triangles.
+  if(dot(exoBands,vec4(1.))>.008){
+    vec4 edges=smoothstep(vec4(.14),vec4(.76),exoBands+.13*(fine-.5));
+    float flow=exoSmooth(grainMap,rock/6.+vec3(.13,.01,.05)*exoClock);
+    float threads=exoSmooth(grainMap,rock*.54+vec3(flow*2.,.21*exoClock,0.));
+    float caustic=pow(clamp(1.-abs(threads*2.-1.),0.,1.),5.);
+    vec3 runoff=mix(vec3(.006,.036,.048),vec3(.038,.197,.191),flow)+vec3(.085,.18,.196)*caustic;
+    c=mix(c,runoff,edges.x);soilWet=max(soilWet,edges.x*.96);
+    soilHeight=mix(soilHeight,flow*.043+threads*.082,edges.x);
+    c=mix(c,vec3(.077,.059,.032)*(.61+coarse*.48+grit*.43),edges.y);
+    soilWet=max(soilWet,.77*edges.y);soilHeight+=edges.y*.029*fine;
+    float heat=smoothstep(.15,.83,threads*.82+coarse*.35+grit*.17-.16);
+    c=mix(c,vec3(.04,.023,.021)*(.42+fine),edges.z);
+    lavaGlow=edges.z*mix(vec3(.33,.018,.002),vec3(2.74,.424,.032),heat)+edges.z*vec3(1.,.51,.063)*caustic;
+    soilHeight+=edges.z*.079*heat;soilWet*=1.-edges.z;
+    vec3 frost=mix(vec3(.013,.072,.126),vec3(.224,.427,.514),smoothstep(.19,.89,fine));
+    c=mix(c,frost,edges.w);soilWet=max(soilWet,.62*edges.w);
   }
   diffuseColor.rgb=c;
 `;
@@ -124,6 +158,7 @@ export const SOIL_SHEEN=`
     vec3 glint=directionalLights[0].color*pow(max(0.,dot(reflect(-toEye,still),directionalLights[0].direction)),240.)*exoSunShade;
     outgoingLight+=soilWet*(grazing*mix(exoSky(normalize(vec3(mirror.x,abs(mirror.y),mirror.z))),exoGrey,.8*exoCover)+glint*.5);
   }
+  outgoingLight+=lavaGlow;
   // By day the sun drowns most of what the water gives off.
   outgoingLight+=streamShine*streamGlow/(1.+1.4*dot(directionalLights[0].color*exoSunShade+exoGrey,vec3(.33)));
 `;

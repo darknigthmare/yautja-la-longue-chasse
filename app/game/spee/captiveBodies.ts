@@ -38,6 +38,8 @@ function sleeper(m: Morph, x: number, y: number, z: number, seed: number, near: 
 }
 /** Thin raised lines that turn at right angles over a wall, all in the plane z. */
 function circuit(m: Morph, x0: number, y0: number, w: number, h: number, z: number, roll: () => number, count: number, paint: Parameters<Morph['box']>[2]['paint'], lit = 0) {
+  if(m.detail < .3)return;
+  count=Math.ceil(count*m.detail);
   for (let i = 0; i < count; i++) {
     let x = x0 + (roll() - .5) * w, y = y0 + roll() * h; const up = roll() > .3;
     for (let k = 0; k < 3; k++) {
@@ -57,7 +59,24 @@ function frame(m: Morph, x: number, y: number, z: number, half: number, tall: nu
 /** One upright coffin in its bay. `z`: its face. `open`: the inside is left free for a body. */
 function pod(m: Morph, x: number, y: number, z: number, seed: number, near: boolean, open: boolean) {
   const paint = olive(seed), {low, high, half, tall, deep} = POD, mid = (low + high) / 2, wide = 1.07, back = z - deep;
-  m.box([x, y + low / 2 + .06, z - deep / 2], [wide, low / 2 - .06, deep / 2], {paint}); m.box([x, y + (high + tall) / 2 - .1, z - deep / 2], [wide, (tall - high) / 2 - .1, deep / 2], {paint, taper: .9});
+  if (m.detail < .3 || (!near && m.detail < .8)) {
+    // At a distance the frosted back, a silhouette and the two pillars read as
+    // one window. The recess of a door which can open is still a real recess.
+    const prism = (a: V, b: V, tint: Parameters<Morph['box']>[2]['paint'], glow=0) => m.box(a,b,{paint:tint,glow,worn:0});
+    if(!open)prism([x,y+low/2,z-deep/2],[wide,low/2,deep/2],paint);
+    prism([x,y+(high+tall)*.5,z-deep/2],[wide,(tall-high)*.5-.06,deep/2],paint);
+    for(const s of [-1,1]){
+      prism([x+s*(half+wide)*.5,y+mid,z-deep/2],[(wide-half)*.5,(high-low)*.5,deep/2],paint);
+      prism([x+s*.61,y+mid,back+.16],[.07,(high-low)*.5,.06],pale,.85);
+    }
+    prism([x,y+mid,back+.07],[half,(high-low)*.5,.05],mix('#35504b','#729089',hash(x,y,seed)),.29);
+    if(!open){
+      prism([x,y+mid-.3,z-.64],[.25,.44,.12],olive(seed+1,.4));
+      prism([x,y+mid+.23,z-.6],[.12,.15,.12],mix('#8d665a','#d2a580',hash(y,x,seed)));
+    }
+    return;
+  }
+  if(!open)m.box([x, y + low / 2 + .06, z - deep / 2], [wide, low / 2 - .06, deep / 2], {paint}); m.box([x, y + (high + tall) / 2 - .1, z - deep / 2], [wide, (tall - high) / 2 - .1, deep / 2], {paint, taper: .9});
   for (const s of [-1, 1]) {
     m.box([x + s * (half + wide) / 2, y + mid, z - deep / 2], [(wide - half) / 2, (high - low) / 2 + .03, deep / 2], {paint});
     m.box([x + s * .6, y + mid, back + .16], [.07, (high - low) / 2, .05], {paint: pale, glow: .95, coat: COAT.glass, ao: 1});
@@ -67,10 +86,10 @@ function pod(m: Morph, x: number, y: number, z: number, seed: number, near: bool
   m.box([x, y + mid, back + .03], [half, (high - low) / 2, .04], {paint: olive(seed + 2, .2), glow: .12});
   // Ice on the back wall; the pane itself belongs to the hall, which can see through it.
   m.sheet((u, v) => [x + (u - .5) * 2 * half, y + high - v * (high - low), back + .09], near ? 20 : 8, near ? 20 : 8, {paint: (u, v) => mix('#33524c', '#8fb0aa', Math.max(0, Math.min(1, frost(u * 1.5 + seed, v * 1.5, seed) * 1.6 - .3))), coat: COAT.glass, glow: .3, ao: 1});
-  if (!open) sleeper(m, x, y + mid, z - .62, seed, near);
+  if (!open) sleeper(m, x, y + mid, z - .62, seed, near && m.detail > .75);
   // The ribs that run from the window to both ends, the slits of the foot, the seams of the lid.
   m.box([x, y + high + .5, z + .03], [.1, .42, .05], {paint: copper, taper: .3}); for (const s of [-1, 1]) m.box([x + s * .3, y + high + .34, z + .02], [.05, .32, .04], {paint: copper, turn: [0, 0, s * .7]});
-  if (near) for (const s of [-1, 0, 1]) { m.box([x + s * .42, y + .3, z + .01], [.13, .035, .03], {paint: black}); m.box([x + s * .42, y + .42, z + .01], [.13, .035, .03], {paint: black}); }
+  if (near&&!open) for (const s of [-1, 0, 1]) { m.box([x + s * .42, y + .3, z + .01], [.13, .035, .03], {paint: black}); m.box([x + s * .42, y + .42, z + .01], [.13, .035, .03], {paint: black}); }
   m.box([x, y + 3.75, z - .03], [wide * .9, .02, .05], {paint: black});
 }
 function pods(m: Morph, w: ReserveWork, roll: () => number, seed: number) {
@@ -86,20 +105,21 @@ function pods(m: Morph, w: ReserveWork, roll: () => number, seed: number) {
 /** A stack seen from outside: storeys that draw back one after the other, and a few lights nobody reads. */
 function spire(m: Morph, w: ReserveWork, roll: () => number) {
   const n = 6, W = w.w! / 2, D = w.d! / 2, tall = w.h!; let y = -1.5;
-  for (let i = 0; i < n; i++) { const h = (tall + 1.5) * (i ? .13 : .35), k = 1 - i * .13, z = D * (1 - k) * (i % 2 ? .4 : -.4); m.box([0, y + h / 2 - .3, z], [W * k, h / 2 + .3, D * k], {paint: olive(i * 2, .55)}); m.box([0, y + h, z], [W * k + .12, .16, D * k + .12], {paint: black}); for (const s of [-1, 1]) { for (let q = 0; q < 4; q++) m.box([(q - 1.5) * W * k * .5, y + h / 2, z + s * (D * k + .04)], [.16, h * .47, .09], {paint: black}); circuit(m, 0, Math.max(0, y) + .3, W * k * 1.8, h - .6, z + s * (D * k + .01), roll, i ? 4 : 9, olive(i, .35), i % 3 ? 0 : 5); m.box([s * (W * k + .01), y + h / 2, z], [.05, h * .46, D * k * .1], {paint: olive(i, .3)}); } y += h; }
+  for (let i = 0; i < n; i++) { const h = (tall + 1.5) * (i ? .13 : .35), k = 1 - i * .13, z = D * (1 - k) * (i % 2 ? .4 : -.4); m.box([0, y + h / 2 - .3, z], [W * k, h / 2 + .3, D * k], {paint: olive(i * 2, .55)}); m.box([0, y + h, z], [W * k + .12, .16, D * k + .12], {paint: black}); if(m.detail>=.3)for (const s of [-1, 1]) { for (let q = 0; q < 4; q++) m.box([(q - 1.5) * W * k * .5, y + h / 2, z + s * (D * k + .04)], [.16, h * .47, .09], {paint: black}); circuit(m, 0, Math.max(0, y) + .3, W * k * 1.8, h - .6, z + s * (D * k + .01), roll, i ? 4 : 9, olive(i, .35), i % 3 ? 0 : 5); m.box([s * (W * k + .01), y + h / 2, z], [.05, h * .46, D * k * .1], {paint: olive(i, .3)}); } y += h; }
 }
 /** The wide window at the end of the aisle, and what fills it. */
-function vault(m: Morph, w: ReserveWork, roll: () => number, seed: number) {
+function vault(m: Morph, w: ReserveWork, roll: () => number) {
   const W = w.w! / 2, D = w.d! / 2, tall = w.h!, x1 = W - 1.5, y0 = 1.5, y1 = 7.7, mid = (y0 + y1) / 2, half = (y1 - y0) / 2, back = -D + .5;
   m.box([0, tall / 2 - .7, -D + .2], [W, tall / 2 + .7, .22], {paint: black}); m.box([0, y0 / 2 - .7, 0], [W, y0 / 2 + .7, D], {paint: olive(1, .3)}); m.box([0, (y1 + tall) / 2, 0], [W, (tall - y1) / 2, D], {paint: olive(2, .4)});
   for (const s of [-1, 1]) { m.box([s * (x1 + W) / 2, mid, 0], [(W - x1) / 2, half + .1, D], {paint: olive(3, .3)}); for (const v of [-1, 1]) m.box([s * x1, mid + v * half, D - .3], [.95, .95, .26], {paint: olive(4, .3), turn: [0, 0, Math.PI / 4]}); }
   frame(m, 0, mid, D + .05, x1, half, 1.3, .13); circuit(m, 0, y1 + 1.2, w.w! * .9, tall - y1 - 2, D + .02, roll, 26, olive(6)); circuit(m, 0, .1, w.w! * .9, 1.1, D + .02, roll, 12, copper);
   m.box([0, mid, back], [x1, half, .05], {paint: olive(5, .1), glow: .22}); circuit(m, 0, y0 + .2, x1 * 1.9, y1 - y0 - .4, back + .09, roll, 34, olive(9), 4);
   for (const x of [-.86, -.42, .42, .86]) m.box([x * x1, mid, back + .12], [.09, half, .05], {paint: pale, glow: .8, coat: COAT.glass, ao: 1});
-  captiveBeast(m, [0, mid - .1, -.2], x1, half, seed);
+  // The animal itself is mobile. One skeleton follows it all the way to the ring.
 }
 /** Held by its own limbs, spread from one edge of the window to the other: a lean trunk, a crown of spines, a dark red face. */
-function captiveBeast(m: Morph, [x0, y0, z0]: V, wide: number, tall: number, seed: number) {
+export function captiveBeast(m: Morph, [x0, y0, z0]: V, wide: number, tall: number, seed: number,
+  limb:(root:V,knee:V,tip:V,side:number,index:number)=>Morph) {
   const hide = (t: number, a: number) => mix('#150b11', '#5a2f3b', .36 + .3 * Math.sin(a * 5 + t * 14) + .2 * Math.sin(t * 61 + a * 3) + .16 * Math.sin(a * 13 - t * 33)), raw = (t: number, a: number) => mix('#4d1820', '#a8434a', .5 + .5 * Math.sin(t * 9 + a * 3)), nail = (t: number) => mix('#2a1d1a', '#9b8672', t), on = (x: number, y: number, z: number): V => [x0 + x, y0 + y, z0 + z];
   const folds = (n: number, k: number) => (t: number, a: number) => 1 + k * Math.sin(t * n + Math.sin(a * 2) * 1.4) + k * .6 * Math.sin(a * 9 + t * 21 + seed);
   m.tube([on(0, -2.5, -.35), on(0, -1.9, .05), on(0, -.9, .1), on(0, -.1, .06), on(0, .4, .16)], [[0, .05, .05], [.14, .24, .2], [.38, .5, .36], [.62, .66, .44], [.82, .5, .36], [1, .3, .28]], {sides: 34, steps: 80, up: [0, 0, 1], paint: hide, coat: COAT.skin, shape: folds(58, .035)});
@@ -120,6 +140,7 @@ function captiveBeast(m: Morph, [x0, y0, z0]: V, wide: number, tall: number, see
   const ends: [number, number, number][] = [[.9, .74, .2], [.94, .2, -.02], [.92, -.34, -.4], [.62, -.84, -.85]];
   for (const s of [-1, 1]) ends.forEach(([ex, ey, from], i) => {
     const root = on(s * .42, from, .05), knee = on(s * wide * [.36, .43, .4, .34][i], from + [1.15, .55, -.15, -.75][i], .55), tip = on(s * wide * ex, ey * tall * .92, -.25), mid = on((knee[0] - x0 + tip[0] - x0) / 2, (knee[1] - y0 + tip[1] - y0) / 2 + (i < 2 ? .28 : -.22), .2), end = on(s * wide * ex * .93, ey * tall * .92 + [-1, -.85, .8, .6][i], -.3), split: V = [knee[0] + (mid[0] - knee[0]) * .35, knee[1] + (mid[1] - knee[1]) * .35, knee[2] - .06];
+    const m=limb(root,knee,tip,s,i);
     m.tube([root, [(root[0] + knee[0]) / 2, (root[1] + knee[1]) / 2 + .12, .4 + z0], knee, mid, tip], [[0, .2, .18], [.18, .15, .13], [.4, .09, .085], [.5, .15, .135], [.6, .095, .085], [.92, .045], [1, .075, .04]], {sides: 18, steps: 84, paint: hide, coat: COAT.skin, shape: folds(74, .055)});
     m.tube([split, [(split[0] + end[0]) / 2, (split[1] + end[1]) / 2 - .1, .12 + z0], end], [[0, .075], [.5, .05], [.92, .032], [1, .06, .03]], {sides: 13, steps: 40, paint: hide, coat: COAT.skin, shape: folds(46, .06)});
     for (let k = 0; k < 7; k++) { const t = k / 7, p = [0, 1, 2].map(n => t < .5 ? root[n] + (knee[n] - root[n]) * t * 2 : knee[n] + (mid[n] - knee[n]) * (t - .5) * 2) as V; m.spike([p[0], p[1] + .08, p[2] + .03], [p[0] + s * .1, p[1] + .3, p[2] + .1], .028, {paint: nail, coat: COAT.horn, sides: 6}); }
@@ -184,7 +205,7 @@ export function captiveWork(m: Morph, w: ReserveWork, roll: () => number, seed: 
   switch (w.kind) {
     case 'pods': pods(m, w, roll, seed); return true;
     case 'spire': spire(m, w, roll); return true;
-    case 'vault': vault(m, w, roll, seed); return true;
+    case 'vault': vault(m, w, roll); return true;
     case 'panel': panel(m, w, roll); return true;
     case 'cradle': cradle(m, w, roll); return true;
     case 'coffin': coffin(m, w); return true;

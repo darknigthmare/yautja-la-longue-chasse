@@ -95,10 +95,10 @@ function pickup(s:PlanetFlight){
 // hull width before launch. The return flight reuses this same clear corridor.
 function clearance(ship:Ship,point:LatLon){
   const path=inverseGeo(ship,point),steps=Math.max(1,Math.ceil(path.metres/6));
-  let highest=0;
+  let highest=-Infinity;
   for(let i=0;i<=steps;i++){
     const p=advanceGeo(ship,path.heading,path.metres*i/steps);
-    highest=Math.max(highest,height(p),flightRoof(p.lat,p.lon,10)??0,baseRoof(fieldKit().snapshot(),p,10)??0,
+    highest=Math.max(highest,height(p),flightRoof(p.lat,p.lon,10)??-Infinity,baseRoof(fieldKit().snapshot(),p,10)??-Infinity,
       height(advanceGeo(p,p.heading+Math.PI/2,8)),height(advanceGeo(p,p.heading-Math.PI/2,8)));
   }
   return Math.ceil(highest+24);

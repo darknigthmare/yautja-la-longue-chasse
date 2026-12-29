@@ -1,4 +1,4 @@
-import {onLine,surveyLines,type Line} from './StreetTrains.ts';
+import {onLine,surveyLines,type Line} from './railSchedule.ts';
 import {side,tracks,type CitySurvey,type RoadPiece} from './planetObstacles.ts';
 
 /** What feeds the trains: a portal of steel beside the rails with its two wires, or a slim pole and one wire over a tramway. */

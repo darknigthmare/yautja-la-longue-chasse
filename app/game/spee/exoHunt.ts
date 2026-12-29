@@ -1,6 +1,7 @@
 import rivals from './data/exoRivals.json';
 import type {RivalEdge} from './exoRivals';
 import tuning from './data/exoHuntTuning.json';
+import {digsOn} from './digSites';
 import {bodyTuning, type BodyEffects} from './exoBody';
 import {leapTuning as leaping, plungeDamage} from './exoLeap';
 import exoCampData from './data/exoCamp.json';
@@ -29,6 +30,8 @@ import {
 import {newExoHuntState, type ExoHuntState} from './exoHuntState';
 import {houndTuning, type HoundPresence} from './exoHounds';
 import {buried, giftGoal, giftOfKin, giftStep, giftTuning, type Gift} from './exoGifts';
+import {beastMetres} from './beastMetres';
+import type {RecordSite} from './exoClinic';
 import {ecologyOf} from './exoLineages';
 import type {PartyPresence} from './exoParty';
 import {
@@ -50,6 +53,8 @@ type BladePhase = 'startup' | 'active' | 'recovery';
 type Behaviour = 'circle' | 'tell' | 'charge' | 'recover' | 'flee' | 'lost' | 'held';
 /** action is an edge, harvest and cloak are held. Wind blows towards this bearing in radians. */
 export type ExoHuntInput = {
+  /** Standing height in metres. Only the surface controller has an articulated target. */
+  stature?:number;
   /** What open wounds leave of the hunter. Absent, the body is whole. */
   body?: Pick<BodyEffects, 'reach' | 'open'>;
   /** Share of the usual breath that the climate gives back. */
@@ -139,6 +144,10 @@ export type ExoHunt = {
   bayed: {id: string; tick: number} | null;
   /** Resident that comes for the hunter without having sensed them. */
   rival: string | null;
+  /** Quiet offering in the current walk. The animal still uses its own feet and terrain. */
+  offering?: string;
+  /** Damage fraction intercepted by a trained companion at the hunter's side. */
+  screening?: number;
   taking: ExoTaking | null; actors: Record<string, ExoEncounter>; tracks: ExoTrack[];
   /** Metres over the ground of what flies, under it of what digs. */
   rise: Record<string, number>;
@@ -192,7 +201,8 @@ type Cue =
   | {type: 'feint' | 'stalked'; id: string}
   | {type: 'alert' | 'tell' | 'charge' | 'evaded' | 'flee' | 'taking' | 'interrupted'; id: string}
   | {type: 'wound'; id: string; weapon: ExoWeapon; hp: number; damage: number; weak: boolean; riposte?: true; by?: string}
-  | {type: 'hurt'; id: string; health: number; damage: number}
+  | {type: 'screened'; id: string; damage: number}
+  | {type: 'hurt'; id: string; health: number; damage: number;contact?:RecordSite}
   | {type: 'fall'; take: ExoTake}
   | {type: 'trophy'; trophy: ExoTrophy};
 /** Ordered, consumable once; audio and drawing never advance the clock. */
@@ -283,6 +293,25 @@ function prepare(frame: Frame, body: StarNode, old: ExoHunt) {
   frame.targets.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 
+/** A direct charge crosses the exposed face only at eye level, from
+ * the front. Elevation, size, flight and saddle lift change the contact.
+ * The muzzle height is an approximation from measured adult mesh bounds. */
+export function strikeRegion(height:number,azimuth:number,stature:number):RecordSite{
+  const side=Math.sin(azimuth)<0?'left':'right';
+  if(height<stature*.47)return side==='left'?'leftLeg':'rightLeg';
+  if(height>=stature*.82&&height<=stature*1.08&&Math.cos(azimuth)>.45)
+    return side==='left'?'leftEye':'rightEye';
+  if(Math.abs(Math.sin(azimuth))>.56)return side==='left'?'leftArm':'rightArm';
+  return 'torso';
+}
+function biteAt(frame:Frame,target:Target){
+  const {input,terrain,world,e}=frame;
+  if(!input.stature)return;
+  const {a,card:{niche}}=target;
+  const kind=ecologyOf(world,exoHuntBody(world)!.biome).beasts[niche];
+  const beak=terrain.sample(a)+lift(frame,target)+beastMetres(kind,niche,a.seed).height*.77;
+  return strikeRegion(beak-e.floor-above(frame),rangeTo(e,a,terrain.radius).bearing-e.heading,input.stature);
+}
 const above = ({input}: Frame) => (input.high ?? 0) + (input.saddle?.high ?? 0);
 function clearRay(frame: Frame, distance: number, bearing: number, rise: number) {
   const {e, terrain} = frame;
@@ -537,10 +566,14 @@ function predator(frame: Frame, target: Target, actor: ExoEncounter, niche: 'alp
     return;
   }
   if (reached && tick >= hunt.dodgeUntil) {
-    const damage = Math.min(hunt.save.health, p.damage * (edge?.bite ?? 1) * (frame.input.gear?.harm ?? 1) * (1 - (frame.input.saddle?.share ?? 0)));
+    const hit = p.damage * (edge?.bite ?? 1) * (frame.input.gear?.harm ?? 1) * (1 - (frame.input.saddle?.share ?? 0));
+    const screening = hit * (hunt.screening ?? 0);
+    if (screening > 0) emit(frame, {type: 'screened', id, damage: screening});
+    const damage = Math.min(hunt.save.health, hit - screening);
     hunt.save.health -= damage; frame.hurt = true;
     reveal(frame);
-    emit(frame, {type: 'hurt', id, damage, health: hunt.save.health});
+    emit(frame, {type: 'hurt', id, damage, health: hunt.save.health,
+      ...(frame.input.stature?{contact:biteAt(frame,target)}:{})});
   } else emit(frame, {type: 'evaded', id});
   actor.mode = 'recover'; actor.until = tick + p.recoverTicks;
 }
@@ -698,6 +731,15 @@ function react(frame: Frame, target: Target) {
     else { h.animals[target.index] = a; const to = rangeTo(a, e, frame.terrain.radius); if (to.distance > DRAG.stopM) move(frame, target, to.bearing, DRAG.mps); }
   }
   if (caught?.mode === 'held') return struggle(frame, target, caught);
+  if (hunt.offering === id && !a.hunter && !frame.hurt && !frame.noise && !hunt.cloaked &&
+    !caught?.bleed && !caught?.dragged && (caught?.hp ?? full) === full && e.motion < .55) {
+    h.animals[target.index] = a;
+    const to = rangeTo(a, e, frame.terrain.radius);
+    a.activity = to.distance > 3.8 ? 'migrate' : 'graze';
+    a.heading = to.bearing;
+    if (to.distance > 3.8) move(frame, target, to.bearing, 2.85);
+    return;
+  }
   if (hounded(frame, target)) return;
   const sensed = detect(frame, target);
   if (!sensed && (lured(frame, target) || warned(frame, target))) return;
@@ -762,7 +804,7 @@ export function exoCoreReady(hunt: ExoHunt, log: SpaceLog) {
   const site = field(log);
   if (!site || hunt.save.kits >= hunter.kits ||
       hunt.save.catalogue.some(s => sameExoWorld(s, site.world) && s.core)) return false;
-  return !!log.exoDigs?.some(d => sameExoWorld(d, site.world) && d.depth >= survey.coreDepth &&
+  return digsOn(log.exoDigs,site.world.system,site.world.body).some(d=>d.depth>=survey.coreDepth&&
     rangeTo(site.e, d, site.body.radius).distance <= survey.coreRange);
 }
 

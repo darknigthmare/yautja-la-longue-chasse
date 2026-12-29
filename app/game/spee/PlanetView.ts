@@ -1,11 +1,13 @@
 import {satelliteUniforms,updateGlobeDetail} from './globeDetail.ts';
 import * as T from 'three';
 import { type Orbit, earthAsset } from './Orbit.ts';
+import {PassageView} from './PassageView.ts';
 import {Visibility} from './Visibility.ts';
 import {VisibilityPass} from './VisibilityPass.ts';
 import {IndirectSurface,surfaceLimit} from './VisibilitySurface.ts';
 import {IndirectStars} from './VisibilityStars.ts';
 import {planetStreets} from './planetStreets.ts';
+import {SkylineView} from './SkylineView.ts';
 import {PlanetCity} from './PlanetCity.ts';
 import {StreetFurniture,furnished} from './StreetFurniture.ts';
 import {EarthLandmarks} from './EarthLandmarks.ts';
@@ -71,7 +73,7 @@ function updateShore(shore:PlanetMaps['shore'],lat:number,lon:number){
       }
       context.closePath();
     }
-    context.fillStyle='rgb(0,'+Math.round(level/32)+',255)';
+    context.fillStyle='rgb(0,'+Math.round((level+512)/32)+',255)';
     context.fill('evenodd');
   }
   context.restore();
@@ -124,6 +126,7 @@ function catalog(){
 }
 
 export class PlanetView {
+  private tunnel?:PassageView;
   private scene=new T.Scene();
   private camera=new T.PerspectiveCamera(64,1,.075,1_550_000);
   private size=new T.Vector2();
@@ -147,6 +150,7 @@ export class PlanetView {
   private readonly visibility=new Visibility();
   private readonly pass:VisibilityPass;
   private city=new PlanetCity();
+  private skyline=new SkylineView();
   private street=new StreetFurniture();
   readonly landmarks=new EarthLandmarks();
   readonly monuments=new EarthMonuments();
@@ -194,7 +198,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.city.root,this.street.root,this.field.root,this.landmarks.root,this.monuments.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.skyline.root,this.city.root,this.street.root,this.field.root,this.landmarks.root,this.monuments.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
     this.spray.root.matrixAutoUpdate=false;
     this.key.shadow.mapSize.set(2048,2048);this.key.shadow.normalBias=.03;this.key.shadow.bias=-.0004;this.key.shadow.radius=2.2;
     this.scene.add(this.key,this.key.target,this.ambient,this.fill,this.backdrop,this.actors.root);
@@ -252,14 +256,14 @@ export class PlanetView {
       // Follow the look direction without clipping through the ground when
       // the player pitches up. The chase arm widens on narrow displays.
       const orbit=T.MathUtils.smoothstep(h,120_000,9_000_000);
-      const distance=f.onFoot?4.3:T.MathUtils.clamp(21/Math.min(1,c.aspect),21,31)+26*orbit;
-      const pivot=f.onFoot?1.48:2.35;
+      const distance=f.passenger?18:f.onFoot?4.3:T.MathUtils.clamp(21/Math.min(1,c.aspect),21,31)+26*orbit;
+      const pivot=f.passenger?2.45:f.onFoot?1.48:2.35;
       // Keep the ground track in the centre and the hull in the lower third.
       // Looking straight down from orbit, move ahead of the ship far enough
       // that its silhouette cannot hide the entire Earth.
       const offset=f.onFoot?.075:.125+.22*orbit;
       const tilt=f.pitch-offset;
-      const lift=Math.max(-f.agl+.54-pivot,-distance*Math.sin(tilt));
+      const lift=Math.max(f.passenger?3.7:-f.agl+.54-pivot,-distance*Math.sin(tilt));
       const back=Math.sign(Math.cos(tilt))*Math.sqrt(Math.max(0,distance*distance-lift*lift));
       c.position.set(-Math.sin(f.heading)*back,h+pivot+lift,Math.cos(f.heading)*back);
       if(f.agl<60) {
@@ -348,7 +352,7 @@ export class PlanetView {
   quality(mode:Quality){this.qualityMode=mode;this.weather.setQuality(mode);}
   get weatherStats(){return this.weather.stats;}
   get visibilityStats(){
-    return {stars:this.indirectStars.stats,surface:this.surface.stats,woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,street:this.street.stats,
+    return {stars:this.indirectStars.stats,surface:this.surface.stats,woodland:this.ground.woodlandStats,scans:this.ground.scanStats,weather:this.weather.stats,gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,skyline:this.skyline.stats,street:this.street.stats,
       terrain:this.ground.stats,fauna:this.fauna.stats,stream:planetStreets.metrics,view:this.visibility.stats};
   }
 
@@ -377,8 +381,8 @@ export class PlanetView {
     if(frame.onFoot){
       const kit=fieldKit().snapshot();
       const deck=frame.deck?undefined:walkSurface(kit,frame);
-      sheltered=!!deck;
-      let close=sheltered;
+      sheltered=!!deck||frame.deck==='train'||!!frame.deck&&occupiedAt(frame,frame.altitude+2.42,frame.altitude+65,.08);
+      let close=!!deck;
       if(!close&&frame.third&&baseRoof(kit,frame,5)!==null){
         for(let i=1;i<=9&&!close;i++){
           const q=advanceGeo(frame,frame.heading+Math.PI,i*.5);
@@ -396,7 +400,17 @@ export class PlanetView {
       }
       if(close)visual={...frame,third:false,altitude:deck?.altitude??frame.altitude};
     }
+    if(frame.passage){
+      sheltered=true;
+      visual={...frame,third:false};
+    }else this.tunnel?.clear();
     this.viewpoint(visual,here);
+    const tunnel=frame.passage?(this.tunnel??=new PassageView()):undefined;
+    const opening=frame.passage?tunnel!.prepare(frame.passage,here,c,T.MathUtils.smoothstep(this.sun.y,-.13,.53),frame.thermal):undefined;
+    if(tunnel&&!opening){
+      tunnel.draw(r,c,false);
+      return;
+    }
     // Keep a useful approach footprint even when the camera is at eye level.
     const span=Math.max(frame.onFoot?20:95,2.4*agl*Math.max(1,c.aspect),frame.speed*2);
     updateGlobeDetail(lat,lon,span,r.capabilities.maxTextureSize);
@@ -410,7 +424,13 @@ export class PlanetView {
     u.thermal.value=frame.thermal;
     u.height.value=c.position.y;
     u.pixelAngle.value=2*Math.tan(c.fov*RAD/2)/Math.max(1,this.size.y*r.getPixelRatio());
-    const p=u.eye.value.copy(c.position).applyMatrix4(here.matrix).divideScalar(WGS84.a);
+    // The full-screen globe intersects a reference ellipsoid. Within a
+    // depression place that ellipsoid below the eye. Local terrain and all
+    // physical poses stay on their original signed mean-sea-level datum.
+    const bottom=Math.min(0,frame.altitude-agl)*(1-T.MathUtils.smoothstep(c.position.y,500,5000));
+    const p=u.eye.value.copy(c.position);
+    p.y=Math.max(.02,p.y-bottom);
+    p.applyMatrix4(here.matrix).divideScalar(WGS84.a);
     // Evaluate the constant term in binary64, before conversion to uniforms.
     u.eyeNorm.value=p.x*p.x+p.y*p.y+(p.z*WGS84.a/WGS84.b)**2-1;
     if(frame.altitude<1_500_050)updateShore(this.maps.shore,lat,lon);
@@ -477,7 +497,9 @@ export class PlanetView {
     this.ground.grass.reach=this.film?.tier==='high'?44:this.film?.tier==='auto'?30:0;
     this.ground.update(frame,this.sun,frame.time,this.visibility);
     this.city.extent(this.film?.tier??'eco');
-    this.city.update(frame,this.visibility);
+    this.skyline.streets.begin();
+    this.city.update(frame.passenger?visual:frame,this.visibility,this.skyline.streets.mark);
+    this.skyline.update(frame.passenger?visual:frame,this.film?.tier??'eco',this.sun.y,this.visibility);
     this.street.reach=furnished[this.film?.tier??'eco'];
     this.street.update(frame,this.visibility);
     this.monuments.update(frame,this.film?.tier??'eco');
@@ -487,7 +509,7 @@ export class PlanetView {
     this.surface.update(r,c,this.surfaceLights,this.visibility.surface,frame.time,
       split||frame.thermal?0:surfaceLimit(this.visibility.stats.pressure,this.qualityMode==='high'));
     this.clouds.visible=u.deferred.value=c.position.y>cloudBase-220&&agl<110000;
-    const film=space||split||this.film?.tier==='eco'?undefined:this.film;
+    const film=space||split||tunnel||this.film?.tier==='eco'?undefined:this.film;
     this.cast(visual,!!film&&!frame.thermal&&direct>.01);
     this.ground.shade(this.key);
     this.blow(visual,here,eco,this.size.y*r.getPixelRatio());
@@ -496,7 +518,12 @@ export class PlanetView {
       const fade=1-T.MathUtils.smoothstep(agl,nearLight.top*.45,nearLight.top);
       try{
         if(film){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;}
-        r.render(this.scene,c);
+        if(tunnel&&opening){
+          const planes=r.clippingPlanes;
+          try{r.clippingPlanes=[opening];r.render(this.scene,c);}
+          finally{r.clippingPlanes=planes;}
+          tunnel.draw(r,c,true);
+        }else r.render(this.scene,c);
         this.pass.end();
         // Dawn and mist thicken the air that the beams cross.
         if(framed)film!.finish.end(r,{camera:c,tier:film!.tier,time:frame.time,lens:frame.thermal,dry:true,key:this.key,film:frame.thermal?0:.7*fade*Math.min(1,direct*2.5),
@@ -541,8 +568,9 @@ export class PlanetView {
     this.pending.abort();
     this.surface.dispose();this.visibility.dispose();
     this.pass.dispose();
+    this.tunnel?.dispose();
     this.actors.dispose();
-    this.city.dispose();this.street.dispose();
+    this.city.dispose();this.skyline.dispose();this.street.dispose();
     this.landmarks.dispose();this.monuments.dispose();
     this.field.dispose();
     this.fauna.dispose();

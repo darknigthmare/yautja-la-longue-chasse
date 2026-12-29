@@ -1,16 +1,17 @@
+import {waterOverlay} from './waterOverlay.ts';
 import {worldOutlines} from './planetShore.ts';
 import {waterPolygons} from './planetWater.ts';
 import {visitRiverSegments} from './planetRivers.ts';
-import {planetGrid,RELIEF_STEP_DEG} from './planetRelief.ts';
+import {planetRows,RELIEF_STEP_DEG} from './planetRelief.ts';
 
 // A moving subset of the original NOAA posts, including signed bathymetry.
 // RG = height + 12 km in two bytes, BA = east and north facing gradients.
 // No resampling until rendering. Longitude wraps, latitude clamps.
 export const topographySize=257;
 export function globeTopography(bytes:Uint8Array,lat:number,lon:number){
-  const grid=planetGrid(),stride=Math.round(360/RELIEF_STEP_DEG),half=topographySize>>1;
+  const stride=Math.round(360/RELIEF_STEP_DEG),half=topographySize>>1;
   const x0=Math.round((lon+180)/RELIEF_STEP_DEG),y0=Math.round((90-lat)/RELIEF_STEP_DEG);
-  const height=stride/2;
+  const height=stride/2,grid=planetRows(y0-half-1,y0+half+1);
   const dy=111132*RELIEF_STEP_DEG;
   for(let j=0,k=0;j<topographySize;j++){
     const y=Math.min(height,Math.max(0,y0+j-half));
@@ -63,6 +64,7 @@ export function paintGeography(ctx:CanvasRenderingContext2D,lon:number,lat:numbe
       ctx.fill('evenodd');
     }
   }
+  const observed=waterOverlay(ctx,west,north,span);
   ctx.fillStyle='#002dff';
   for(const {bbox,rings} of waterPolygons()){
     if(bbox[1]>north||bbox[3]<south)continue;
@@ -84,4 +86,5 @@ export function paintGeography(ctx:CanvasRenderingContext2D,lon:number,lat:numbe
     ctx.lineWidth=Math.max(.7,stroke);
     ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0+dx*k,y0-dy*k);ctx.stroke();
   });
+  observed?.();
 }

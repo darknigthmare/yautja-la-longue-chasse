@@ -1,3 +1,4 @@
+import catalogue from './data/waterDirectory.json' with {type:'json'};
 import lakes from './data/planetLakes.json' with {type:'json'};
 import { WGS84, wrapLongitude } from './geo.ts';
 import { planetHeight } from './planetRelief.ts';
@@ -29,7 +30,7 @@ const stride=7, chunk=8;
 
 // Keep longitudes continuous across the date line, including islands whose
 // first vertex was encoded on the opposite side to the exterior ring.
-function geometry(rings:number[][]) {
+function geometry(rings:readonly number[][]) {
   let count=0;
   for(const ring of rings) count+=ring.length/2-1;
   const edges=new Float64Array(count*4);
@@ -146,20 +147,23 @@ function signedDistance(g:Geometry,x:number,y:number,mx:number,my:number) {
 
 /** Construct a bounded spatial index. The runtime keeps exactly one instance.
  * The constructor is also useful for checking isolated shoreline geometries. */
-export function createWaterIndex(records:readonly LakeRecord[]) {
+export function createWaterIndex(records:readonly LakeRecord[],directory?:number[][]) {
   const heads=new Uint32Array(cols*rows);
   const pairs=[0,0];
   const polygons:WaterPolygon[]=[];
-  const shapes:{g:Geometry;basin:Basin;deep:InlandWater;pad:number;center:number}[]=[];
+  const shapes:{g?:Geometry;basin:Basin;deep:InlandWater;pad:number;center:number}[]=[];
   for(const lake of records) {
-    const parts=lake.polygons.map(geometry);
-    const referenceLevel=lake.level??estimatedLevel(parts);
+    // All rims remain available to the global map. Only a queried basin
+    // needs a collision hierarchy and unpacked edge coordinates.
+    const parts=directory?undefined:lake.polygons.map(geometry);
+    const referenceLevel=lake.level??(parts?estimatedLevel(parts):directory![polygons.length][0]);
     const basin:Basin={id:lake.id,name:lake.name||(lake.reservoir?'Réservoir':'Lac'),
-      level:Math.max(.1,referenceLevel),referenceLevel,estimated:lake.level===null,
+      level:referenceLevel,referenceLevel,estimated:lake.level===null,
       reservoir:lake.reservoir,alkaline:lake.alkaline};
     const deep=Object.freeze({...basin,distance:-WATER_RANGE});
-    for(const g of parts) {
-      const {bbox,rings}=g;
+    for(let i=0;i<lake.polygons.length;i++){
+      const rings=lake.polygons[i],g=parts?.[i];
+      const bbox:Bounds=g?.bbox??directory![polygons.length].slice(1) as unknown as Bounds;
       polygons.push({...basin,bbox,rings});
       const [west,south,east,north]=bbox;
       const maxLat=Math.min(90,Math.max(Math.abs(south),Math.abs(north))+latitudeMargin);
@@ -178,6 +182,19 @@ export function createWaterIndex(records:readonly LakeRecord[]) {
     }
   }
   const links=Uint32Array.from(pairs);
+  const recent:number[]=[];
+  let bytes=0;
+  const limit=5*1024**2;
+  const memory=(g:Geometry)=>g.edges.byteLength+g.tree.byteLength;
+  function unpack(id:number){
+    const g=geometry(polygons[id].rings);
+    if(memory(g)>limit)return g;
+    while(recent.length&&(recent.length>=160||bytes+memory(g)>limit)){
+      const old=shapes[recent.shift()!];bytes-=memory(old.g!);old.g=undefined;
+    }
+    recent.push(id);bytes+=memory(g);shapes[id].g=g;
+    return g;
+  }
 
   function find(lat:number,lon:number):InlandWater|null {
     if(!Number.isFinite(lat)||Math.abs(lat)>90) throw new RangeError('Latitude terrestre invalide');
@@ -187,7 +204,7 @@ export function createWaterIndex(records:readonly LakeRecord[]) {
     if(!node) return null;
     let distance=Infinity,winner=-1,mx=0,my=0;
     while(node) {
-      const id=links[node],part=shapes[id],bbox=part.g.bbox;
+      const id=links[node],part=shapes[id],bbox=polygons[id].bbox;
       node=links[node+1];
       if(lat<bbox[1]-latitudeMargin||lat>bbox[3]+latitudeMargin) continue;
       const x=lon+360*Math.round((part.center-lon)/360);
@@ -198,7 +215,7 @@ export function createWaterIndex(records:readonly LakeRecord[]) {
         mx=rad*radius*Math.cos(phi);
         my=rad*radius*(1-WGS84.e2)/q;
       }
-      const d=signedDistance(part.g,x,lat,mx,my);
+      const d=signedDistance(part.g??unpack(id),x,lat,mx,my);
       // A containing basin wins over a nearby bank. Ties in overlapping
       // basins use the stable identifier, independent of file order.
       if(d<distance||d===distance&&winner>=0&&part.basin.id<shapes[winner].basin.id) {
@@ -209,13 +226,19 @@ export function createWaterIndex(records:readonly LakeRecord[]) {
     const {basin,deep}=shapes[winner];
     return distance===-WATER_RANGE?deep:{...basin,distance};
   }
-  return {find,polygons:Object.freeze(polygons)};
+  function clear(){
+    for(const id of recent)shapes[id].g=undefined;
+    recent.length=bytes=0;
+  }
+  return {find,polygons:Object.freeze(polygons),clear,status:()=>({bytes,limit,basins:recent.length})};
 }
 
 let water:ReturnType<typeof createWaterIndex>|undefined;
 function index() {
-  return water??=createWaterIndex(lakes.lakes);
+  return water??=createWaterIndex(lakes.lakes,catalogue.lakes);
 }
+export const waterStatus=()=>water?.status();
+export const clearLakes=()=>water?.clear();
 export function waterPolygons():readonly WaterPolygon[] {
   return index().polygons;
 }
