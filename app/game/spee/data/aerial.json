@@ -1,0 +1,13 @@
+{
+  "credit": "Contributeurs de l’Open Imagery Network · OpenAerialMap / HOT · CC BY 4.0 · catalogue et vues recadrées",
+  "source": "https://openaerialmap.org/about/",
+  "url": "https://api.openaerialmap.org/meta?limit=100&page=",
+  "records": 18871,
+  "inspected": 21492,
+  "cells": 2019,
+  "indices": 20221,
+  "raw": 905789,
+  "file": "relief/aerien.bin",
+  "size": 481717,
+  "sha256": "b3082351d1a6843ef8d8124d2ec130a5c37a252a02216dd51eeaf8944bab6d2a"
+}
