@@ -7,7 +7,7 @@ import { localRegions, osmRegion, VIADUC_ID } from './osm';
 import { isRiviera, rivieraFrame } from './RivieraAtlas';
 import { bridgeFrame } from './BridgeAtlas';
 import { BRIDGE_ROAD_ID } from './bridge';
-import {atlasRelief,atlasWidth} from './atlasRelief';
+import {atlasRelief,atlasWidth,surveyFrame} from './atlasRelief';
 import {globeTopography,paintGeography,topographySize} from './globeGeography';
 import {marble} from './blueMarble';
 import {satelliteUniforms,setGlobeDetailOnline,globeDetailStatus,updateGlobeDetail} from './globeDetail';
@@ -218,6 +218,7 @@ export class OrbitSurface {
   readonly uniforms={
     ...satelliteUniforms,
     elevationMap:{value:null as THREE.Texture|null},elevationFrame:{value:new THREE.Vector4()},fineRelief:{value:false},
+    surveyAxes:{value:new THREE.Matrix3()},surveyEye:{value:new THREE.Vector3()},surveyGrid:{value:new THREE.Vector4()},
     shoreline:{value:null as THREE.Texture|null}, coastFrame:{value:new THREE.Vector3()},
     cityMap:{value:null as THREE.Texture|null}, cityFrame:{value:new THREE.Vector4()},
     hillMap:{value:null as THREE.Texture|null}, hillFrame:{value:new THREE.Vector4()},
@@ -312,6 +313,12 @@ export class OrbitSurface {
       }
       u.elevationMap.value=this.surveyTexture;
       u.elevationFrame.value.set(local.lon,local.lat,local.dx*atlasWidth,local.dy*atlasWidth);
+      if(eye){
+        const {axes,eye:origin,c,s}=surveyFrame(local,eye);
+        u.surveyAxes.value.set(...axes);
+        u.surveyEye.value.set(...origin);
+        u.surveyGrid.value.set(c,s,local.sample,atlasWidth);
+      }else u.surveyGrid.value.set(0,0,0,0);
     }else{
       if(distance*viewRatio>460000&&this.surveyTexture)this.releaseSurvey();
       u.elevationMap.value=this.topography!;

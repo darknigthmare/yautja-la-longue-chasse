@@ -143,7 +143,7 @@ import { World } from './World';
 import {planetStreets} from './planetStreets';
 import {waitAtRefuge} from './earthFlood';
 import {selectScans} from './planetScans';
-import {localities,updateLocalities} from './earthPlaces';
+import {localities,naturalPlaces,updateLocalities} from './earthPlaces';
 import {worldCover} from './worldCover';
 import {updatePlanetDEM,closePlanetDEM,planetDemRevision} from './planetDEM';
 import {PlanetEcology,ecologySight,type EcologySight} from './planetEcology';
@@ -2388,7 +2388,7 @@ export class Expedition {
         this.mapsLastUsed=now;
       }else if(this.mapsLastUsed&&now-this.mapsLastUsed>5000){
         planetStreets.suspend();
-        releaseGlobeDetail();localities.close();
+        releaseGlobeDetail();localities.close();naturalPlaces.close();
         this.mapsLastUsed=0;
       }
       if(this.globeFlight){
@@ -2722,7 +2722,7 @@ export class Expedition {
     this.rememberFlight();this.globalView?.dispose();
     if(this.globeFlight){setCuts();selectScans(null);}
     closePlanetDEM();
-    worldCover.toggle(false);worldCover.clear();localities.close();planetStreets.close();
+    worldCover.toggle(false);worldCover.clear();localities.close();naturalPlaces.close();planetStreets.close();
     this.solar?.dispose();
     this.siege?.view.dispose();this.table?.view.dispose();this.chamberView?.dispose();
     this.sound.dispose();

@@ -1,4 +1,4 @@
-import {localities} from './earthPlaces.ts';
+import {localities,naturalPlaces} from './earthPlaces.ts';
 import {cityDistrict,streamedRegions} from './planetObstacles.ts';
 
 export const placeKinds=['city','town','village','quarter','landmark','peak'] as const;
@@ -49,7 +49,7 @@ export function placeName(lat:number,lon:number){
   const known=cityDistrict(lat,lon);
   if(known&&!known.startsWith('OSM · '))return known;
   const {quarter,town}=namesAt(lat,lon,false);
-  return quarter??town??null;
+  return quarter??naturalPlaces.at(lat,lon)?.name??town??null;
 }
 /** Names on the heading band: the most famous places ahead first, none over another, never the town one is in. `offset` runs from -1 (left) to 1. */
 export function marksAhead(lat:number,lon:number,heading:number,agl:number,most=4):Mark[]{
@@ -71,6 +71,14 @@ export function marksAhead(lat:number,lon:number,heading:number,agl:number,most=
     const offset=Math.atan2(Math.sin(turn),Math.cos(turn))/bandAngle;
     if(Math.abs(offset)>1||p.population<8000&&!p.capital)continue;
     const weight=Math.log10(1+p.population)/12-p.distance/55000;
+    found.set(p.name,{name:p.name,distance:p.distance,offset,weight});
+  }
+  for(const p of naturalPlaces.nearby(lat,lon)){
+    if(!p.feature||found.has(p.name)||p.distance<180||p.distance>Math.min(22000,2800+agl*2))continue;
+    const turn=Math.atan2(across(p.lon-lon)*sx,(p.lat-lat)*DEGREE)-heading;
+    const offset=Math.atan2(Math.sin(turn),Math.cos(turn))/bandAngle;
+    if(Math.abs(offset)>1)continue;
+    const weight=Math.min(.76,.11*Math.log2(1+p.feature.rank)+Math.max(0,p.feature.height??0)/15000)-p.distance/32000;
     found.set(p.name,{name:p.name,distance:p.distance,offset,weight});
   }
   const shown:Mark[]=[],width=(m:Mark)=>Math.min(26,m.name.length)*.012+.06;

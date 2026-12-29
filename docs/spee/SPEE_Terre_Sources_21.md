@@ -16,6 +16,25 @@ Les fichiers sont placés dans `public/game/spee/relief`. Les fiches de `app/gam
 - **terre** — NOAA National Centers for Environmental Information (2022). [ETOPO 2022 15 Arc-Second Global Relief Model](https://doi.org/10.25921/fd45-gt74). NOAA National Centers for Environmental Information. Variante fournie à 60 secondes d’arc, surface, référence EGM2008. Altitudes signées arrondies au mètre, découpage et compression de 233 280 000 échantillons. Espacement nord-sud voisin de 1,85 km. Fiche `etopo2022.json`, outil `spee-etopo-2022.py`.
 - **eaux** — Source: EC JRC/Google. [Global Surface Water, v1.4](https://global-surface-water.appspot.com/download), saisonnalité 2021. Pekel J.-F., Cottam A., Gorelick N., Belward A.S. (2016). [High-resolution mapping of global surface water and its long-term changes](https://doi.org/10.1038/nature20584). Nature 540, 418–422. Seuil de 11 mois d’eau observée, regroupement des cellules et conservation sélective de détails au voisinage des zones bâties à l’aide de WSF® 3D v02 du DLR (CC BY 4.0). Le masque peut manquer des rivières étroites et saisonnières. Fiche `surfaceWater.json`, outil `spee-world-water.py`.
 
+### Modèles de surface Copernicus
+
+Les fichiers **massif** sont des extraits de [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/). Le script `scripts/spee-massifs.py` conserve 481 × 481 échantillons par secteur, à leur position sur la grille WGS84. Les hauteurs se réfèrent à EGM2008. Un pas de 20 cm dans les fichiers limite l’erreur d’arrondi à 10 cm. La précision du relevé dépend du terrain et de la méthode d’acquisition.
+
+- GLO-30 couvre 78 fenêtres dont les 20 points du registre de missions. Une seconde d’arc de latitude correspond à environ 31 m. Le pas en longitude varie selon la bande de latitude. Le mont Ararat emploie GLO-90 à trois secondes d’arc.
+- Le découpage occupe 12 757 869 octets. Quatre fenêtres décompressées au maximum représentent 1 850 888 octets de hauteurs actives. Les bords rejoignent progressivement la couche suivante. Le jeu garde la grille fixe au posé et à pied.
+- Les deux produits sont des modèles de surface. Ils peuvent inclure des arbres et des immeubles. Les rues, les rives et les ouvrages disposent de corrections locales. La hauteur du terrain jouable peut donc différer du radar.
+- Pour 27 crêtes, une estimation combine le profil local et le repère GeoNames. La correction est positive, limitée à un voisinage de 145 à 570 m. Le repère doit se trouver près d’un maximum local et dans un relief suffisant. Les écarts de plus de 260 m au point visé sont écartés. Le détail de la carte distingue la mesure interpolée et la reconstruction.
+
+[Licences GLO-30 et GLO-90, articles 6](https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf). Toute redistribution est soumise aux obligations de l’article 6 des licences correspondantes. La diffusion de ces données n’implique aucune approbation du jeu par les organismes cités.
+
+> produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+>
+> The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+>
+> produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+>
+> The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.
+
 ## Habitat et activité
 
 - **quartiers** — DLR, [World Settlement Footprint® 3D v02](https://download.geoservice.dlr.de/WSF3D/files/global/), CC BY 4.0. Esch et al. (2022), [Remote Sensing of Environment 270, 112877](https://doi.org/10.1016/j.rse.2021.112877). Occupation du sol de 2017 à 2019 et hauteurs de 2011 à 2013. Agrégation et quantification des fractions bâties et hauteurs à partir d’une grille de 2,8 secondes d’arc, à plusieurs niveaux de détail. Les volumes, toits et façades sont des interprétations. Fiche `fabric.json`, outil `spee-world-fabric.py`.
@@ -25,6 +44,7 @@ Les fichiers sont placés dans `public/game/spee/relief`. Les fiches de `app/gam
 
 - **regions** — [Natural Earth](https://www.naturalearthdata.com/), contours administratifs au 1/10 000 000, domaine public. Conversion sur une grille de 30 secondes d’arc pour choisir un fournisseur et situer les repères. Les frontières restent indicatives. Fiche `countries.json`, outil `spee-countries.py`.
 - **localites et recherche** — [GeoNames](https://www.geonames.org/), [extraits du 28 décembre 2026](https://download.geonames.org/export/dump/), CC BY 4.0. Sélection de 238 080 points, dont 10 995 quartiers, répartis sur 246 codes de pays et territoires. Noms français et locaux, classement et indexation par position et par préfixe. Fiche `gazetteer.json`, outil `spee-world-names.py`.
+- **nature et nom-nature** — [GeoNames](https://www.geonames.org/), [extraits du 29 décembre 2026](https://download.geonames.org/export/dump/), CC BY 4.0. Le script `scripts/spee-natural.py` relie les graphies locales, les noms français, anglais et les variantes disponibles de 1 306 380 lieux physiques. 323 265 fiches comprennent une altitude indicative. Index, tri et compression par secteur pour la recherche et la carte.
 - **aerien** — [Contributeurs de l’Open Imagery Network, OpenAerialMap / HOT](https://openaerialmap.org/about/), CC BY 4.0. Index géographique de 18 871 prises de vue sélectionnées. Le fichier contient les références et emprises. Les images, quand le service est disponible, sont demandées en ligne et recadrées. Fiche `aerial.json`, outil `spee-aerial.py`.
 
 Les versions et les dates ci-dessus désignent les données disponibles lors de la compilation. Une nouvelle exécution contre un catalogue vivant peut produire un index différent. Les services de détail connectés, dont OpenStreetMap, conservent leurs propres crédits dans le jeu.

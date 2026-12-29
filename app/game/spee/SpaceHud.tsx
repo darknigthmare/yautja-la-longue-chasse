@@ -5,7 +5,7 @@ import {worldCover,worldCoverCredit} from './worldCover';
 import {estimateAt} from './streamedRegions';
 import {surfaceWater,surfaceWaterCredit} from './earthWater';
 import {fabric} from './earthFabric';
-import {localities,civilTime} from './earthPlaces';
+import {localities,naturalPlaces,civilTime} from './earthPlaces';
 import {streetCredits} from './planetStreets';
 import {StellarHud} from './ExpeditionAtlas';
 import {BayHud,BayButton} from './BayHud';
@@ -98,6 +98,7 @@ export function GroundTools({f,game}:View){
   const chart=f.s.phase==='space',locked=f.s.space?.order==='surface';
   const p=f.position;
   const place=localities.at(p.lat,p.lon),clock=place?.zone&&civilTime(f.jd,place.zone);
+  const natural=naturalPlaces.at(p.lat,p.lon);
   const model=estimateAt(p.lat,p.lon)&&fabric.at(p.lat,p.lon);
   return <div className={css.survey}>
     <div><button data-spee-action="inspect" onClick={()=>game.inspect()}>Zoom local</button><Satellite game={game} f={f}/></div>
@@ -105,6 +106,7 @@ export function GroundTools({f,game}:View){
       title="OpenFreeMap reçoit les numéros de tuiles de la sélection et de la vue rapprochée">
       {online?f.detail.transport.offline?'OSM · hors ligne':streets.unavailable?'OSM · repli':streets.loaded?'OpenFreeMap · '+streets.loaded+' / 9':'OSM · auto':'Routes et bâtiments en ligne'}</button>
     {place&&<small data-town-point={place.id}>{place.name}{clock?' · '+clock.stamp+' locale':''} · GeoNames</small>}
+    {natural?.feature&&<small data-natural-point={natural.id}>{natural.name} · {natural.feature.type} · GeoNames</small>}
     {model&&!ground.wet&&<small data-town-grid={model.metres}>Bâti simulé · WSF ≈ {model.metres} m · DLR · CC BY 4.0</small>}
     {surfaceWater.loaded(p.lat,p.lon)&&<small data-jrc={ground.waterGrid??0}>
       Rives 2021{ground.waterGrid?' · ≈ '+ground.waterGrid+' m':''} · {surfaceWaterCredit.source}</small>}
@@ -112,10 +114,14 @@ export function GroundTools({f,game}:View){
     <small data-spee-surface={ground.wet?'water':'land'}>{ground.name||(ground.wet?'Eau · survol':'Sol')} · {Math.round(ground.height).toLocaleString('fr-FR')} m
       {f.detail.online?' · '+(f.detail.errors?'Imagerie partielle':f.detail.source):' · '+f.detail.source}</small>
     {f.survey&&<details className={css.levels} data-relief-point={f.survey.source}>
-      <summary>{f.survey.source} · maille ≈ {f.survey.resolution.toLocaleString('fr-FR')} m{f.survey.mixed?' · raccord':''}</summary>
+      <summary>{f.survey.source} · maille ≈ {f.survey.resolution.toLocaleString('fr-FR')} m{f.survey.mixed?' · raccord':''}{f.survey.crest?' · crête estimée':''}</summary>
       <small>{ground.wet?'Eau':'Sol'} au point visé · mer H ≈ {f.survey.msl.toLocaleString('fr-FR',{maximumFractionDigits:2})} m</small>
       <small>Géoïde N ≈ {f.survey.n.toLocaleString('fr-FR',{maximumFractionDigits:2})} m · EGM2008 {f.survey.minutes.toLocaleString('fr-FR')}′</small>
       <small>WGS84 h ≈ {f.survey.h.toLocaleString('fr-FR',{maximumFractionDigits:2})} m</small>
+      {f.survey.crest&&<small data-dsm={f.survey.crest.id}>
+        Surface radar ≈ {f.survey.crest.observed.toLocaleString('fr-FR',{maximumFractionDigits:2})} m · crête estimée avec le repère GeoNames
+      </small>}
+      {natural?.feature?.height!==undefined&&<small>Altitude indiquée par GeoNames · {natural.feature.height.toLocaleString('fr-FR')} m</small>}
       <small>La maille indique l’espacement du relevé. La précision varie selon la source.</small>
     </details>}
     {chart?<>{!locked&&<div>

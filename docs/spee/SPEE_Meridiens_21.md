@@ -6,11 +6,12 @@ Le pilote choisit son lieu depuis l’orbite, garde la main sur le trajet et peu
 
 ### Sur Terre
 
-- Depuis l’atlas, cherche une ville, un quartier ou des coordonnées. Les noms proches deviennent sélectionnables à mesure que le globe grossit. La résolution du fond peut monter à 4 096 pixels selon le budget graphique.
+- Depuis l’atlas, cherche une ville, un quartier, un sommet, une île, un lac ou des coordonnées. Pour isoler un homonyme, ajoute le pays après une virgule. « Cervin, Suisse » et « Mont Fuji » fonctionnent aussi hors ligne dans la version avec médias. Les noms proches deviennent sélectionnables à mesure que le globe grossit. La résolution du fond peut monter à 4 096 pixels selon le budget graphique.
 - Une fois sur place, les données voisines arrivent par étapes. La rotation de la caméra ne vide pas les alentours. L’atlas hors ligne fournit les terres, les bassins, les contours, les lieux, l’habitat, la densité de population et les eaux. Une nouvelle couche prend la relève quand elle est prête.
 - Avec les services de carte disponibles, les plans de bâtiments et les voies d’OpenStreetMap prennent la priorité. Les emprises complémentaires d’Overture sont recherchées par plages d’octets. Les quartiers déduits de la densité et de la hauteur moyenne sont des estimations. Les détails d’étage et les meubles générés le sont aussi.
 - À pied, approche d’une rame à l’arrêt pour monter, descends à un autre arrêt et cherche les entrées de tunnel praticables. Sur les bâtiments accessibles, les escaliers peuvent rejoindre la terrasse. Un relevé local PLY ou GLB peut apporter une géométrie mesurée. Le relevé doit être autorisé et placé dans le bon repère.
 - Déplie la ligne du relevé sous « Zoom local » pour lire la maille disponible et les deux hauteurs au point visé. La carte attend la fin de chaque grille avant de remplacer son ombrage. Un changement de cible peut annuler la lecture précédente.
+- Dans les secteurs Copernicus, la carte suit la pente réelle du modèle de surface. Sur certaines cimes, un repère permet d’estimer une pointe que le radar a lissée. La mention « crête estimée » signale cette adaptation et la fiche conserve la mesure d’origine. Un repère de sommet ne garantit aucune zone sûre pour poser ton appareil.
 - En vol ou à pied, ouvre « Pause » puis « Relief local ». La hauteur ellipsoïdale du pilote est égale à son altitude au-dessus de la mer plus l’ondulation du géoïde. À 120 km, la navette passe d’un repère à l’autre sans déplacer sa caméra.
 - Pour charger un dossier HGT local, choisis d’abord sa référence verticale. SRTM utilise en général EGM96 et Copernicus GLO-30 utilise EGM2008. L’option WGS84 concerne les hauteurs déjà mesurées depuis l’ellipsoïde. Les fichiers d’origine restent intacts.
 - Le niveau moyen de la mer sert de zéro. Un point à −85 m peut être sec. Pour décider du poser, la simulation examine l’eau, le relief et l’espace sous les patins. Les sondages de terrain destructifs restent exclus sur Terre.
@@ -96,6 +97,8 @@ Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les co
 
 | Scénario | Critère contrôlé |
 |---|---|
+| Noms de lieux | 1 306 380 repères naturels et 2 224 884 entrées de recherche reliés aux mêmes points. Sélection du Fuji, du Vinson, de l’Ararat et de l’Everest dans le navigateur. |
+| Modèles de surface | 18 277 519 valeurs décodées, 79 fenêtres, 20 sites de mission couverts. À 27,98791° N et 86,92529° E, le relief de jeu reste à 8 848 m de la carte au vol. Le radar interpolé donne environ 8 700 m. |
 | Altimétrie mondiale | 37 333 440 hauteurs EGM2008 relues au centimètre stocké. Les 21 points de contrôle PROJ couvrent les pôles, les hautes montagnes et les deux côtés du méridien 180°. |
 | Passage à 120 km | Six traversées dans Chromium, en cockpit et en caméra de poursuite. Écart de position du bras de caméra inférieur à un millionième de mètre. |
 | Terre sans réseau | 1 036 800 cellules, 2 880 sondages aux pôles, 720 raccords à l’antiméridien et 2 409 repères contrôlés. |

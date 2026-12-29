@@ -21,10 +21,19 @@ export function sectorAt(lat:number,lon:number):Address{
   return {x,y,u:ew-x*w,v:ns-y*h,id:index(x,y)};
 }
 
-export async function decodeSector(blob:Blob,signal:AbortSignal){
+export function decodeSector(blob:Blob,signal:AbortSignal){
+  return decodeElevationGrid(blob,signal,stride,count,-11500,9000);
+}
+
+/** Two transposed byte planes of zigzagged XY predictors. The encoder
+ * uses signed 16-bit wrapping for both successive differences. Restore
+ * that width before checking bounds, also on a very steep cliff. */
+export async function decodeElevationGrid(blob:Blob,signal:AbortSignal,stride:number,count:number,low:number,high:number){
   signal.throwIfAborted();
+  if(!Number.isInteger(stride)||!Number.isInteger(count)||stride<=0||count<=0||count%stride||count>2**21)
+    throw Error('Taille de grille invalide');
   const stream=blob.stream().pipeThrough(new DecompressionStream('deflate'),{signal}).getReader();
-  const planes=new Uint8Array(sectorBytes);
+  const planes=new Uint8Array(2*count);
   let length=0;
   try{
     for(;;){
@@ -42,8 +51,8 @@ export async function decodeSector(blob:Blob,signal:AbortSignal){
     for(let x=0;x<stride;x++,i++){
       const n=planes[i]+(planes[i+count]<<8);
       delta+=(n>>>1)^-(n&1);
-      const value=out[i]=(i>=stride?out[i-stride]:0)+delta;
-      if(value< -11500||value>9000)throw Error('Altitude hors limites');
+      out[i]=(i>=stride?out[i-stride]:0)+delta;
+      if(out[i]<low||out[i]>high)throw Error('Altitude hors limites');
     }
   }
   return out;

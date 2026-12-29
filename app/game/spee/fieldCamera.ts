@@ -1,3 +1,4 @@
+import {earthHeights,heightSources} from './earthHeights';
 import { hasOSM } from './osm';
 import type { Site } from './geo';
 
@@ -25,12 +26,18 @@ export async function exportPhoto(canvas:HTMLCanvasElement,site:Site|{lat:number
   g.drawImage(canvas,0,0);
   const notices=[];
   const planetary=!('id' in site);
-  if(planetary)notices.push('Terre · NASA Blue Marble · NOAA ETOPO5 · Natural Earth',
+  if(planetary)notices.push('Terre · NASA Blue Marble · NOAA ETOPO5 / ETOPO 2022 · Natural Earth · GeoNames CC BY 4.0',
+    'Source: EC JRC/Google · WSF 3D © DLR · CC BY 4.0',
     'Cartes complémentaires · OpenFreeMap · OpenMapTiles · Mapzen Terrain Tiles');
   if(planetary||hasOSM(site)) notices.push('© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright');
-  if((planetary||!site.bodyId&&!site.fictional)&&site.lat>=47.04&&site.lat<=47.24&&site.lon>=9.42&&site.lon<=9.62){
-    notices.push('produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018',
-      'provided under COPERNICUS by the European Union and ESA; all rights reserved.');
+  const scene=planetary&&earthHeights.sample(site.lat,site.lon);
+  const vaduz=(planetary||!site.bodyId&&!site.fictional)&&site.lat>=47.04&&site.lat<=47.24&&site.lon>=9.42&&site.lon<=9.62;
+  if(scene||vaduz){
+    const coarse=scene&&scene.resolutionM>50;
+    const credit=coarse?heightSources.credit90:heightSources.credit;
+    const notice=coarse?heightSources.notice90:heightSources.notice;
+    const split=credit.indexOf(' provided ');
+    notices.push(credit.slice(0,split),credit.slice(split+1),notice);
   }
   if(notices.length){
     const size=Math.max(11,Math.floor(film.width/105));

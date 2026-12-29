@@ -1,20 +1,24 @@
+import nature from './data/naturalNames.json' with {type:'json'};
 import atlas from './data/gazetteer.json' with {type:'json'};
 import {earthPages,worldRelief} from './earthRelief2022.ts';
 import {wrapLongitude} from './geo.ts';
-import {hasNameFiles,reliefBytes} from './localMedia.ts';
+import {hasNameFiles,hasReliefFiles,reliefBytes} from './localMedia.ts';
 import {mapBytes} from './mapCache.ts';
 import type {LatLon} from './planetGeodesy.ts';
 
 export const placeCredit=atlas.credit;
 export const townStats=atlas.stats;
+export const naturalStats=nature.stats;
+export type Feature={type:string;rank:number;height?:number};
 export type Locality=LatLon & {id:number;name:string;native:string;country:string;
-  population:number;zone:string;capital:boolean;district:boolean;region:string;admin:string};
+  population:number;zone:string;capital:boolean;district:boolean;region:string;admin:string;feature?:Feature};
 export type Nearby=Locality & {distance:number;reach:number};
 type Page={file:string;size:number;raw:number;count:number;sha256:string};
 type Loader=(file:Page,signal:AbortSignal)=>Promise<Blob>;
 const regions:Record<number,Page>=atlas.geo;
+const landscape:Record<number,Page>=nature.geo;
 const stride=28,start=8;
-const maxBytes=Math.max(...[...Object.values(regions),...atlas.lex].map(f=>f.raw));
+const maxBytes=Math.max(...[...Object.values(regions),...atlas.lex,...Object.values(landscape),...nature.lex].map(f=>f.raw));
 const decoder=new TextDecoder('utf-8',{fatal:true});
 const bad=()=>new Error('Répertoire des localités incomplet');
 const digraphs:Record<string,string>={'œ':'oe','æ':'ae','ß':'ss','ø':'o','ł':'l','đ':'d','ð':'d','ı':'i','þ':'th','ŋ':'n'};
@@ -49,8 +53,14 @@ export async function decodePlaces(file:Page,lexical:boolean,signal:AbortSignal,
     if(!area)throw bad();
     const [admin,region]=area;
     if(Math.abs(lat)>90||Math.abs(lon)>180||zone===undefined||!/^[A-Z]{2}$/.test(country))throw bad();
-    return {lat,lon,country,zone,admin,region,id:view.getUint32(j,true),population:view.getUint32(j+12,true),
-      capital:kind===1,district:kind===2,name:parts[+lexical],native:parts[+lexical+1]};
+    const value=view.getUint32(j+12,true),name=parts[+lexical],native=parts[+lexical+1];
+    const point={lat,lon,country,zone,admin,region,id:view.getUint32(j,true),name,native,capital:kind===1,district:kind===2};
+    if(kind<4)return {...point,population:value};
+    const type=nature.types[kind-4];
+    if(!type||value&&(value<21768||value>41768))throw bad();
+    const feature:Feature={type,rank:raw[j+19]};
+    if(value)feature.height=value-32768;
+    return {...point,population:0,feature};
   }
   function lowerBound(check:(i:number)=>boolean){
     let a=0,b=file.count;
@@ -65,18 +75,22 @@ export async function decodePlaces(file:Page,lexical:boolean,signal:AbortSignal,
 type OpenPage=Awaited<ReturnType<typeof decodePlaces>>;
 const site=(lat:number,lon:number)=>Math.min(17,Math.floor((lat+90)/10))*30+Math.floor((wrapLongitude(lon)+180)/12);
 const cosine=(lat:number)=>Math.cos(lat*Math.PI/180);
-export function vicinity(p:LatLon){
+export function vicinity(p:LatLon,lookup=regions){
   const list=new Set<number>(),range=.255,east=range/Math.max(.05,cosine(p.lat));
   for(const north of [0,range,-range])for(const x of [0,east,-east]){
     const cell=site(Math.min(90,Math.max(-90,p.lat+north)),p.lon+x);
-    if(regions[cell])list.add(cell);
+    if(lookup[cell])list.add(cell);
   }
   return [...list];
 }
-const radius=(p:Locality)=>p.district?1320:Math.min(22500,Math.max(p.capital?4400:950,390+Math.sqrt(p.population)*7.4));
+const radius=(p:Locality)=>p.feature?
+  Math.min(15000,1350+240*p.feature.rank+Math.max(0,p.feature.height??0)*.62):p.district?1320:Math.min(22500,Math.max(p.capital?4400:950,390+Math.sqrt(p.population)*7.4));
 
-export function createLocalities(read:Loader=reliefBytes){
-  const files=earthPages((id,signal)=>decodePlaces(regions[id],false,signal,read),1,maxBytes,id=>!!regions[id],vicinity);
+export function createLocalities(read:Loader=reliefBytes,physical=false){
+  const lookup=physical?landscape:regions;
+  const cells=(p:LatLon)=>vicinity(p,lookup);
+  const bytes=Math.max(...Object.values(lookup).map(f=>f.raw));
+  const files=earthPages((id,signal)=>decodePlaces(lookup[id],false,signal,read),1,bytes,id=>!!lookup[id],cells);
   let last:{lat:number;lon:number;generation:number;places:Nearby[]}|undefined;
   let local:{lat:number;lon:number;generation:number;towns:(Locality&{reach:number})[]}|undefined;
   function nearby(lat:number,lon:number){
@@ -89,7 +103,7 @@ export function createLocalities(read:Loader=reliefBytes){
       // covers a 700 m displacement and changing parallel scale.
       if(!local||generation!==local.generation||Math.hypot((lat-local.lat)*111320,wrapLongitude(lon-local.lon)*scale)>700){
         local={lat,lon,generation,towns:[]};
-        for(const id of vicinity({lat,lon})){
+        for(const id of cells({lat,lon})){
           const page=files.page(id);
           if(!page)continue;
           const lo=page.lowerBound(i=>page.latitude(i)<lat-.25);
@@ -113,7 +127,7 @@ export function createLocalities(read:Loader=reliefBytes){
     return places;
   }
   function at(lat:number,lon:number){
-    return nearby(lat,lon).find(p=>!p.district&&p.distance<=p.reach);
+    return nearby(lat,lon).find(p=>!p.district&&p.distance<=(physical?Math.min(375,p.reach):p.reach));
   }
   function update(p:LatLon,agl:number,now=performance.now()){
     // Names never affect contact geometry. They may change while on foot.
@@ -122,12 +136,19 @@ export function createLocalities(read:Loader=reliefBytes){
   return {...files,at,nearby,update,close:()=>{files.close();last=undefined;local=undefined;}};
 }
 export const localities=createLocalities();
+export const naturalPlaces=createLocalities(reliefBytes,true);
 export function updateLocalities(p:LatLon,agl:number,now=performance.now()){
-  return hasNameFiles()&&!worldRelief.status().loading&&localities.update(p,agl,now);
+  if(!hasNameFiles()||worldRelief.status().loading)return false;
+  const installed=localities.update(p,agl,now);
+  // Avoid decoding place pages in competition with the relief or a fresh
+  // city search. The compact single-HTML edition only embeds city pages.
+  if(installed||localities.status().loading||!hasReliefFiles())return installed;
+  return naturalPlaces.update(p,agl,now);
 }
 
 let regionsFR:Intl.DisplayNames|undefined;
 export function countryName(code:string){
+  if(code==='ZZ')return 'Monde';
   try{
     regionsFR??=new Intl.DisplayNames(['fr'],{type:'region'});
     return regionsFR.of(code)??code;
@@ -140,7 +161,7 @@ export function nameQuery(value:string){
   if(!term||term.length<2&&/^[a-z0-9]$/.test(term))return;
   return {term,areas:parts.map(foldName).filter(Boolean)};
 }
-export function createFinder(read:Loader=reliefBytes){
+export function createFinder(read:Loader=reliefBytes,physical=false){
   const recent=new Map<Page,OpenPage>();
   async function find(value:string,signal:AbortSignal){
     signal.throwIfAborted();
@@ -149,7 +170,7 @@ export function createFinder(read:Loader=reliefBytes){
     const {term,areas}=query;
     const output=new Map<number,Locality&{score:number}>(),national=new Map<string,string>();
     let visited=0;
-    for(const entry of atlas.lex){
+    for(const entry of physical?nature.lex:atlas.lex){
       if(entry.last<term||entry.first>term+'\uffff')continue;
       let page=recent.get(entry);
       if(!page){
@@ -170,7 +191,10 @@ export function createFinder(read:Loader=reliefBytes){
         }
         // Exact names precede completions. A capital or a major town
         // normally comes before one of its districts of the same name.
-        const score=(key===term?32:0)+(a.capital?3:0)-(a.district?4:0)+Math.log10(1+a.population)-.018*(key.length-term.length);
+        const weight=a.feature?Math.min(9,Math.log2(1+a.feature.rank)*.91+Math.max(0,a.feature.height??0)/2400):
+          (a.capital?3:0)-(a.district?4:0)+Math.log10(1+a.population);
+        const preferred=a.feature&&key===term&&(term===foldName(a.name)||term===foldName(a.native));
+        const score=(key===term?32:0)+weight+(preferred?8:0)-.018*(key.length-term.length);
         if((output.get(a.id)?.score??-Infinity)<score)output.set(a.id,{...a,score});
         if(++visited%384===0){
           await new Promise(resolve=>setTimeout(resolve,0));
@@ -181,6 +205,22 @@ export function createFinder(read:Loader=reliefBytes){
     return [...output.values()].sort((a,b)=>b.score-a.score||a.id-b.id).slice(0,7);
   }
   return {find,clear:()=>recent.clear(),size:()=>recent.size};
+}
+
+/** Search the city and physical indexes independently. An unavailable
+ * optional page never erases results from the other layer. */
+export function createWorldFinder(read:Loader=reliefBytes,physical=hasReliefFiles()){
+  const towns=createFinder(read),land=createFinder(read,true);
+  async function find(value:string,signal:AbortSignal){
+    if(!physical)return towns.find(value,signal);
+    const results=await Promise.allSettled([towns.find(value,signal),land.find(value,signal)]);
+    signal.throwIfAborted();
+    const matches=results.flatMap(r=>r.status==='fulfilled'?r.value:[]);
+    const broken=results.find(r=>r.status==='rejected');
+    if(!matches.length&&broken)throw broken.reason;
+    return matches.sort((a,b)=>b.score-a.score||a.id-b.id).slice(0,7);
+  }
+  return {find,clear:()=>{towns.clear();land.clear();},size:()=>towns.size()+land.size()};
 }
 
 // One civil minute per active time zone. Daylight and the stars continue

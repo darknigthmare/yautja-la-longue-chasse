@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {localities} from './earthPlaces';
+import {localities,naturalPlaces} from './earthPlaces';
 import { SITES, type GeoPoint, type Site } from './geo';
 import { RIVIERA_DISTRICTS } from './osm';
 import { districtNames, rivieraFrame } from './RivieraAtlas';
@@ -185,7 +185,7 @@ export class OrbitLabels {
     const focus=pins.find(pin=>pin.focus);
     if(focus){
       const index=district(focus.site);
-      const town=focus.site?undefined:localities.at(destination.lat,destination.lon);
+      const town=focus.site?undefined:naturalPlaces.at(destination.lat,destination.lon)??localities.at(destination.lat,destination.lon);
       const name=focus.role==='crossing'?'Viaduc · Larvotto':index>=0?(index+1)+' · '+districtNames[index]:
         focus.site?.name??(town?town.name+' · '+town.country:destination.lat.toFixed(4)+'°  '+destination.lon.toFixed(4)+'°');
       if(this.selected!==name) { this.write(0,name); this.selected=name; }

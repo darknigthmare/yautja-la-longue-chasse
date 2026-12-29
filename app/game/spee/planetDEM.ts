@@ -8,6 +8,7 @@ import alps from './data/elevationVaduz.json' with { type: 'json' };
 import { wrapLongitude } from './geo.ts';
 import {waterRevision} from './streamedRegions.ts';
 import {earthReliefCredit,updateWorldRelief,worldRelief} from './earthRelief2022.ts';
+import {earthHeights,updateEarthHeights,heightSources} from './earthHeights.ts';
 import {surfaceWater,updateSurfaceWater} from './earthWater.ts';
 import {settlements,updateSettlements} from './earthSettlement.ts';
 import {geoid,updateGeoid,releaseGeoid,verticalBytes,undulation,residentGeoid} from './earthDatum.ts';
@@ -16,7 +17,7 @@ import { createTerrarium } from './planetTerrarium.ts';
 import { createDemStream, demDistances, demKey as key, type DemPosition, type DemCrop } from './planetDemWindow.ts';
 
 export type HgtDatum='EGM96'|'EGM2008'|'WGS84';
-export type DemDetail = { height:number; weight:number; resolutionM:number; source:string };
+export type DemDetail = { height:number; weight:number; resolutionM:number; source:string; crest?:{observed:number;name:string;id:number} };
 type Tile = { south:number; west:number; samplesPerDegree:number; blocks:string[] };
 type Manifest = {
   format:string; cells:number; halo:number; source:string; datum:string; credit:string; tiles:Tile[];
@@ -40,6 +41,8 @@ const builtins = [alps,coast].map((raw,id) => ({
 }));
 export const demCredits = [
   earthReliefCredit,
+  {source:'Copernicus GLO-30',datum:'EGM2008',credit:heightSources.credit},
+  {source:'Copernicus GLO-90',datum:'EGM2008',credit:heightSources.credit90},
   ...builtins.map(({ raw, label }) => ({ source:label, datum:raw.datum, credit:raw.credit })),
   ...(pack.tiles.length ? [{ source:pack.source, datum:pack.datum, credit:pack.credit }] : []),
 ];
@@ -275,7 +278,7 @@ export function withOriginalHeights<T>(fn:()=>T) {
   try{return fn();}finally{original=previous;}
 }
 /** Moves with everything that changes the ground: local and online relief, and mapped water. */
-export const terrainRevision=()=>stream.revision()+online.revision()+worldRelief.revision()+surfaceWater.revision()+geoid.revision();
+export const terrainRevision=()=>stream.revision()+online.revision()+earthHeights.revision()+worldRelief.revision()+surfaceWater.revision()+geoid.revision();
 export function planetDemRevision(){
   const rev=terrainRevision()+waterRevision();
   // Keep the live counter monotone. Portable and historical surfaces have
@@ -284,7 +287,7 @@ export function planetDemRevision(){
 }
 export function planetDemStatus(){
   const local=stream.status(),cloud=online.status();
-  return {...local,hgtDatum,world:worldRelief.status(),vertical:verticalBytes(),water:surfaceWater.status(),online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
+  return {...local,hgtDatum,world:worldRelief.status(),scenes:earthHeights.status(),vertical:verticalBytes(),water:surfaceWater.status(),online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
     pngFiles:cloud.files,levels:cloud.levels,terrariumBytes:cloud.bytes,
     pending:local.pending||cloud.pending,loading:local.loading||cloud.loading};
 }
@@ -297,7 +300,7 @@ export function selectPlanetDEM(files:ArrayLike<File>|null,datum:HgtDatum='EGM96
   stream.select(files);
   hgtDatum=files?datum:'EGM96';
 }
-export const hasPlanetDEM=()=>!suppressed&&(!!current||geoid.hasData()||online.hasData()||worldRelief.hasData()||surfaceWater.hasData());
+export const hasPlanetDEM=()=>!suppressed&&(!!current||geoid.hasData()||online.hasData()||earthHeights.hasData()||worldRelief.hasData()||surfaceWater.hasData());
 
 // A portable flight record is checked against the permanently resident
 // map. A late observation is installed by rebasePlanetFlight afterwards.
@@ -311,11 +314,11 @@ export function withoutPlanetDEM<T>(read:()=>T):T {
 
 export function updatePlanetDEM(p:DemPosition):boolean {
   const globalChange=updateWorldRelief(p),bankChange=updateSurfaceWater(p);
-  const verticalChange=updateGeoid(p);
+  const verticalChange=updateGeoid(p),sceneChange=updateEarthHeights(p);
   updateSettlements(p);
   const networkChange=online.update(p);
   const result=stream.update(p);
-  if(result===undefined)return networkChange||globalChange||bankChange||verticalChange;
+  if(result===undefined)return networkChange||globalChange||bankChange||verticalChange||sceneChange;
   current=undefined;
   if(result) {
     const tiles=new Map<number,Grid>();
@@ -332,7 +335,7 @@ export function closePlanetDEM() {
   selectPlanetDEM(null);
   online.toggle(false);
   updatePlanetDEM({lat:0,lon:0,agl:2000000,onFoot:false,landing:false});
-  surfaceWater.close();settlements.close();worldRelief.close();releaseGeoid();
+  surfaceWater.close();settlements.close();worldRelief.close();earthHeights.close();releaseGeoid();
   clearBasins();clearCoast();clearRivers();clearLakes();
 }
 
@@ -344,11 +347,24 @@ function combine(hit:DemDetail|null,backup:DemDetail|null):DemDetail|null {
 }
 
 function permanentAndOnline(lat:number,lon:number,canonical:boolean){
-  const local=atlas.sample(lat,lon,canonical);
-  if(suppressed)return local;
-  const detail=!online.hasData()?local:online.isLocal()?combine(online.sample(lat,lon),local):
-    local?.weight===1?local:combine(local,online.sample(lat,lon));
-  return detail?.weight===1?detail:combine(detail,worldRelief.sample(lat,lon));
+  if(suppressed)return atlas.sample(lat,lon,canonical);
+  // User HGT (above), then the user's XYZ window, the verified surface
+  // models, the remote mosaic, ETOPO 2022 and finally the resident 5′ map.
+  const xyz=online.hasData()&&online.isLocal();
+  let hit=xyz?online.sample(lat,lon):null;
+  if(hit?.weight===1)return hit;
+  if(earthHeights.hasData()){
+    const scene=earthHeights.sample(lat,lon,canonical);
+    hit=combine(hit,scene);
+    if(hit?.weight===1)return hit;
+  }
+  hit=combine(hit,atlas.sample(lat,lon,canonical));
+  if(hit?.weight===1)return hit;
+  if(!xyz&&online.hasData()){
+    hit=combine(hit,online.sample(lat,lon));
+    if(hit?.weight===1)return hit;
+  }
+  return combine(hit,worldRelief.sample(lat,lon));
 }
 
 /** WGS84 degrees in, heights in metres relative to the source geoid.

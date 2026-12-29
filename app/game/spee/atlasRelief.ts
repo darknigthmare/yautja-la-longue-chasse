@@ -22,7 +22,7 @@ export function pinSurvey(p:LatLon,msl:number){
   const sample=groundDetail(p.lat,p.lon);
   const local=sample&&sample.weight>0?sample:undefined;
   const mixed=!!local&&local.weight<1;
-  return {...altimetry({...p,altitude:msl}),mixed,source:local?.source??RELIEF_SOURCE,
+  return {...altimetry({...p,altitude:msl}),mixed,crest:local?.crest,source:local?.source??RELIEF_SOURCE,
     resolution:local?.resolutionM??Math.round(111132*RELIEF_STEP_DEG)};
 }
 const clampLat=(n:number)=>Math.min(90,Math.max(-90,n));
@@ -30,6 +30,18 @@ function grid(lat:number){
   const phi=lat*rad;
   const q=1-WGS84.e2*Math.sin(phi)**2,n=WGS84.a/Math.sqrt(q);
   return {x:n*rad*Math.cos(phi),y:n*rad*(1-WGS84.e2)/q};
+}
+
+/** Projection des normales WGS84 dans le repère du centre de la feuille.
+ * La caméra est projetée ici en double précision. Le fragment ne soustrait
+ * donc jamais deux longitudes presque égales pour dessiner une courbe. */
+export function surveyFrame(p:LatLon,eye:{x:number;y:number;z:number}){
+  const phi=p.lat*rad,lambda=p.lon*rad;
+  const c=Math.cos(phi),s=Math.sin(phi),a=Math.cos(lambda),b=Math.sin(lambda);
+  const polar=WGS84.a**2/WGS84.b**2;
+  const axes=[-b,a,0,-s*a,-s*b,c*polar,c*a,c*b,s*polar] as const;
+  const offset=(i:number)=>(axes[i]*eye.x+axes[i+1]*eye.y+axes[i+2]*eye.z)/WGS84.a;
+  return {axes,eye:[offset(0),offset(3),offset(6)] as const,c,s};
 }
 
 function prepare(p:Position,d:DemDetail,revision:number):Chart{
@@ -79,8 +91,13 @@ function rows(j:Job,row:number,read:Read){
     const value=Math.round(Math.max(-12000,Math.min(12000,h[at])))+12000;
     j.pixels[k++]=value>>8;
     j.pixels[k++]=value&255;
-    j.pixels[k++]=slope(dx>.001?(h[at-1]-h[at+1])/dx:0);
-    j.pixels[k++]=slope((h[at+halo]-h[at-halo])/dy);
+    // Octets B et A · composantes est et nord de la normale unitaire.
+    // Deux fois la maille entre les deux voisins du gradient central.
+    const east=dx>.001?(h[at-1]-h[at+1])/(2*dx):0;
+    const north=(h[at+halo]-h[at-halo])/(2*dy);
+    const inverse=1/Math.sqrt(1+east*east+north*north);
+    j.pixels[k++]=slope(east*inverse);
+    j.pixels[k++]=slope(north*inverse);
   }
 }
 

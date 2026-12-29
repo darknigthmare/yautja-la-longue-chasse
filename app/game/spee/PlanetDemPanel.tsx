@@ -3,6 +3,7 @@
 import {useState,type ChangeEvent} from 'react';
 import {altimetry,geoidCredit} from './earthDatum';
 import {planetDemStatus,selectPlanetDEM,selectPlanetTerrarium,type HgtDatum} from './planetDEM';
+import {heightSources} from './earthHeights';
 import {chooseRelief} from './earthSources';
 import {hgtAt} from './planetDemWindow';
 import {terrariumAt} from './planetTerrarium';
@@ -50,6 +51,16 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       {' · '}{(status.world.bytes/1048576).toFixed(1)} Mio
       {status.world.loading?' · Lecture en cours':status.world.pending?' · Activation en vol':''}
       {status.world.errors>0?' · Relief de secours disponible':''}</p>
+    <details data-testid="planet-dem-copernicus">
+      <summary>Copernicus · {status.scenes.tiles} / 4 relevés en mémoire · {(status.scenes.bytes/1048576).toFixed(1)} Mio</summary>
+      <p>{heightSources.fine} fenêtres GLO-30 et {heightSources.scenes-heightSources.fine} GLO-90 dans la version avec médias.
+        La grille mesure la surface, y compris les arbres et les toits. Les {heightSources.controls} estimations de crête
+        utilisent aussi une altitude GeoNames quand le relief voisin la confirme.</p>
+      {status.scenes.errors>0&&<p>Relevé absent ou incomplet. Les autres grilles restent actives.</p>}
+      <p>{heightSources.credit}</p><p>{heightSources.notice}</p>
+      <p>{heightSources.credit90}</p><p>{heightSources.notice90}</p>
+      <p>{heightSources.terms} <a rel="noopener noreferrer" target="_blank" href={heightSources.license}>Licences Copernicus</a></p>
+    </details>
     {fix&&<p data-geoid-spacing={fix.minutes}>
       <strong>Altitude du pilote · Terre</strong><br/>
       Mer H ≈ {fix.msl.toFixed(2)} m<br/>

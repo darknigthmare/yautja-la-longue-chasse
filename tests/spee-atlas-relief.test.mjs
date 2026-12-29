@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {atlasRelief,atlasWidth} from '../app/game/spee/atlasRelief.ts';
+import {atlasRelief,atlasWidth,surveyFrame} from '../app/game/spee/atlasRelief.ts';
+import {geoToECEF,WGS84,wrapLongitude} from '../app/game/spee/geo.ts';
 import {planetHeight} from '../app/game/spee/planetRelief.ts';
 import {groundDetail} from '../app/game/spee/planetDEM.ts';
 
@@ -100,4 +101,48 @@ test('Globe · le budget limite une trame lente à une ligne et borne une horlog
   globe.update(p,0);assert.equal(globe.status().rows,1);
   globe.update(p,10000);assert.equal(globe.status().rows,25);
   globe.close();assert.equal(globe.status().bytes,0);
+});
+
+test('Le rayon relatif retrouve la même latitude et la même longitude au voisinage des pôles et du méridien de changement de date',()=>{
+  const rad=Math.PI/180;
+  // Simulate the binary32 uniforms, projected ray and near hit, not the
+  // double-precision position which was already tested by the WGS84 suite.
+  const fp=Math.fround;
+  let worst=0;
+  for(const [lat,lon] of [[27.98791,86.92529],[0,179.99999],[0,-179.99999],[-78.52528,-85.61722],
+    [89.999,44],[-89.999,-123],[89.98,179.999],[-56.14,-88.1]]){
+    const origin={lat,lon};
+    for(const altitude of [150,2500,37300]){
+      const camera=geoToECEF({lat,lon:wrapLongitude(lon-.002),altitude});
+      const frame=surveyFrame(origin,camera);
+      for(const delta of [-.0123,-.00001,.00001,.0123])for(const fraction of [-1,-.002,0,.002,1]){
+        const end={lat:Math.min(89.999999,Math.max(-89.999999,lat+delta)),
+          lon:wrapLongitude(lon+fraction*Math.min(140,.024/Math.cos(lat*rad))),altitude:0};
+        const point=geoToECEF(end);
+        const diff=['x','y','z'].map(k=>point[k]-camera[k]);
+        const length=Math.hypot(...diff),ray=diff.map(v=>fp(v/length)),m=frame.axes.map(fp);
+        const [x,y,z]=frame.eye.map((v,i)=>fp(fp(v)+fp(fp(m[i*3]*ray[0]+m[i*3+1]*ray[1]+m[i*3+2]*ray[2])*fp(length/WGS84.a))));
+        const c=fp(frame.c),s=fp(frame.s),meridian=c*z-s*y;
+        const radius=Math.hypot(meridian,x);
+        const correction=meridian>0?x*x/(radius+meridian):radius-meridian;
+        const phi=lat+Math.atan2(y-s*correction,z+c*correction)/rad;
+        const lambda=lon+Math.atan2(x,meridian)/rad;
+        const metres=Math.hypot(111320*(phi-end.lat),111320*Math.cos(phi*rad)*wrapLongitude(lambda-end.lon));
+        worst=Math.max(worst,metres);
+      }
+    }
+  }
+  assert.ok(worst<.025,'Erreur maximale en mètres '+worst);
+});
+
+test('Les normales du globe conservent les différences entre des pentes de 45° et de 72°',()=>{
+  const normal=grade=>{
+    const report=suite((lat,lon)=>hill(1500+grade*111319.49*lon));
+    const s=report.build({lat:0,lon:0,span:1200});
+    assert.equal(s.pixels[centre+3],128);
+    return (s.pixels[centre+2]-128)/127;
+  };
+  for(const slope of [.05,.4,1,1.3,3,-3]){
+    assert.ok(Math.abs(normal(slope)+slope/Math.sqrt(1+slope**2))<.004);
+  }
 });
