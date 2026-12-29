@@ -311,15 +311,17 @@ export class PlanetGround {
     u.fadeStart.value=fade;
     u.opacity.value=1-T.MathUtils.smoothstep(agl,55000,110000);
     for(const ring of this.rings.values()) ring.mesh.visible=false;
+    // Keep fine geometry first in scene and buffer traversal. Preparing
+    // lighting in reverse must not reorder the ground under the camera.
+    for(let i=first;i<=last;i++)if(!this.rings.has(i)){
+      const ring=new GroundRing(2**i,this.material);
+      this.root.add(ring.mesh);
+      this.rings.set(i,ring);
+    }
     // Each child interpolates the normals of its already prepared parent.
     let parent:GroundRing|undefined;
     for(let i=last;i>=first;i--) {
-      let ring=this.rings.get(i);
-      if(!ring) {
-        ring=new GroundRing(2**i,this.material);
-        this.root.add(ring.mesh);
-        this.rings.set(i,ring);
-      }
+      const ring=this.rings.get(i)!;
       this.lastUsed.set(i,this.clock);
       ring.update(chart,eye.x,eye.z,i===first,visibility,this.root.matrix,parent);
       parent=ring;

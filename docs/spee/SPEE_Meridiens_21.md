@@ -15,6 +15,7 @@ Le pilote choisit son lieu depuis l’orbite, garde la main sur le trajet et peu
 - Au zoom rapproché, les 79 repères de relief embarqués disposent aussi d’images Sentinel-2. Déplie la source de l’image pour connaître sa date. Le chargement commence au choix de la cible ou à l’approche. La même image accompagne la descente. Une orthophoto locale ou aérienne plus précise peut la recouvrir. La couche du dessous reste visible dans les zones sans données.
 - En vol ou à pied, ouvre « Pause » puis « Relief local ». La hauteur ellipsoïdale du pilote est égale à son altitude au-dessus de la mer plus l’ondulation du géoïde. À 120 km, la navette passe d’un repère à l’autre sans déplacer sa caméra.
 - Pour charger un dossier HGT local, choisis d’abord sa référence verticale. SRTM utilise en général EGM96 et Copernicus GLO-30 utilise EGM2008. L’option WGS84 concerne les hauteurs déjà mesurées depuis l’ellipsoïde. Les fichiers d’origine restent intacts.
+- Le relief en ligne se règle au même endroit. Mapzen prépare les environs. Les mesures Copernicus arrivent au choix de la cible ou sous 15 km de hauteur. Aux bords de la couverture, une grille plus large prend progressivement le relais. Les mesures n’interrompent ni l’atterrissage ni la marche. Le navigateur peut retenir les fenêtres visitées pour un retour hors connexion.
 - Le niveau moyen de la mer sert de zéro. Un point à −85 m peut être sec. Pour décider du poser, la simulation examine l’eau, le relief et l’espace sous les patins. Les sondages de terrain destructifs restent exclus sur Terre.
 
 Les [fiches des levés et des licences](SPEE_Terre_Sources_21.md) détaillent la résolution, la couverture et les limites de chaque couche. Une position WGS84 et des distances en mètres ne garantissent pas la forme réelle d’une façade ou le contenu d’une pièce.
@@ -99,6 +100,7 @@ Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les co
 | Scénario | Critère contrôlé |
 |---|---|
 | Noms de lieux | 1 306 380 repères naturels et 2 224 884 entrées de recherche reliés aux mêmes points. Sélection du Fuji, du Vinson, de l’Ararat et de l’Everest dans le navigateur. |
+| Relief connecté | 57 réponses réelles décodées dans dix fenêtres, dont deux changements de maille et le méridien 180°. 5 000 points de raccord sur des pentes synthétiques. Grenoble en vol après coupure du réseau et 12 lectures du cache dans Chromium. |
 | Couleurs de surface | 74 images, 68 729 475 pixels couverts sur 68 740 866. Contrôle du Fuji, du Vinson, de Paris et de l’Everest hors connexion. Les normales de pente sont interpolées entre les anneaux. Les points de contact et le budget de 194 024 octets GPU par anneau restent inchangés. |
 | Modèles de surface | 18 277 519 valeurs décodées, 79 fenêtres, 20 sites de mission couverts. À 27,98791° N et 86,92529° E, le relief de jeu reste à 8 848 m de la carte au vol. Le radar interpolé donne environ 8 700 m. |
 | Altimétrie mondiale | 37 333 440 hauteurs EGM2008 relues au centimètre stocké. Les 21 points de contrôle PROJ couvrent les pôles, les hautes montagnes et les deux côtés du méridien 180°. |

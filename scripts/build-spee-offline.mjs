@@ -97,11 +97,12 @@ launch();
 `;
 // Embedded so the same background geometry stream runs with no network.
 const figures=await build({entryPoints:['app/game/spee/shapeWorker.ts'],bundle:true,write:false,minify:true,target:'es2022'});
+const survey=await build({entryPoints:['app/game/spee/surveyWorker.ts'],bundle:true,write:false,minify:true,target:'es2022'});
 const mesh=await build({entryPoints:['app/game/spee/meshWorker.ts'],bundle:true,write:false,minify:true,target:'es2022'});
 const {outputFiles}=await build({
   stdin:{contents:code,loader:'tsx',resolveDir:process.cwd()},
   bundle:true,write:false,jsx:'automatic',outfile:'spee.js',minify:true,target:'es2022',
-  define:{'process.env.NODE_ENV':'"production"',SPEE_FIGURE_WORKER:JSON.stringify(figures.outputFiles[0].text),SPEE_MESH_WORKER:JSON.stringify(mesh.outputFiles[0].text),SPEE_EMBEDDED:JSON.stringify(files),SPEE_SEGMENTS:stream?JSON.stringify(segments):'undefined'},
+  define:{'process.env.NODE_ENV':'"production"',SPEE_FIGURE_WORKER:JSON.stringify(figures.outputFiles[0].text),SPEE_MESH_WORKER:JSON.stringify(mesh.outputFiles[0].text),SPEE_SURVEY_WORKER:JSON.stringify(survey.outputFiles[0].text),SPEE_EMBEDDED:JSON.stringify(files),SPEE_SEGMENTS:stream?JSON.stringify(segments):'undefined'},
 });
 const css=outputFiles.find(f=>f.path.endsWith('.css')).text;
 const js=outputFiles.find(f=>f.path.endsWith('.js')).text;

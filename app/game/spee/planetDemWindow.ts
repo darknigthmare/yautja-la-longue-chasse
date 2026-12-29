@@ -54,7 +54,7 @@ function neighbours({x,y,files}:Request) {
 // Truncated Manhattan distance to the nearest missing post, shared by
 // the small permanent blocks and the live file reader. A void-free region
 // needs no mask. The source rows stay in place during interpolation.
-export function demDistances(posts:Int16Array,width:number,halo:number){
+export function demDistances(posts:Int16Array|Float32Array,width:number,halo:number){
   if(!posts.includes(-32768))return;
   const mask=new Uint8Array(posts.length);
   for(let i=0;i<posts.length;i++){
@@ -96,7 +96,7 @@ async function cropHGT(request:Request,south:number,west:number,tile:SurveyFile,
   return {x,y,width,height,posts,distances:demDistances(posts,width,halo)};
 }
 
-export type DemPosition={lat:number;lon:number;agl:number;onFoot:boolean;landing:boolean};
+export type DemPosition={lat:number;lon:number;agl:number;onFoot:boolean;landing:boolean;preload?:boolean};
 export function createDemStream(halo:number) {
   let files=new Map<number,SurveyFile>();
   let request:Request|undefined;

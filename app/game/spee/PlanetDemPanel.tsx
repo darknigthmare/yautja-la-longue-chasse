@@ -4,6 +4,7 @@ import {useState,type ChangeEvent} from 'react';
 import {altimetry,geoidCredit} from './earthDatum';
 import {planetDemStatus,selectPlanetDEM,selectPlanetTerrarium,type HgtDatum} from './planetDEM';
 import {heightSources} from './earthHeights';
+import {coverage} from './copernicus';
 import {chooseRelief} from './earthSources';
 import {hgtAt} from './planetDemWindow';
 import {terrariumAt} from './planetTerrarium';
@@ -46,7 +47,7 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
     }
   }
   return <details className={css.panel}>
-    <summary data-testid="planet-dem-toggle">Relief local · {status.total?status.total+' HGT':'Dalles HGT'}{status.pngFiles?' · '+status.pngFiles+' PNG':status.online?' · Mapzen actif':''}</summary>
+    <summary data-testid="planet-dem-toggle">Relief local · {status.total?status.total+' HGT':'Dalles HGT'}{status.pngFiles?' · '+status.pngFiles+' PNG':status.online?' · En ligne':''}</summary>
     <p data-testid="planet-dem-world">Terre · ETOPO 2022 · 60″ · {status.world.tiles} secteur(s) en mémoire
       {' · '}{(status.world.bytes/1048576).toFixed(1)} Mio
       {status.world.loading?' · Lecture en cours':status.world.pending?' · Activation en vol':''}
@@ -56,6 +57,13 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       <p>{heightSources.fine} fenêtres GLO-30 et {heightSources.scenes-heightSources.fine} GLO-90 dans la version avec médias.
         La grille mesure la surface, y compris les arbres et les toits. Les {heightSources.controls} estimations de crête
         utilisent aussi une altitude GeoNames quand le relief voisin la confirme.</p>
+      <p>En ligne · {coverage.fine.toLocaleString('fr-FR')} dalles GLO-30 et {coverage.additional} dalles GLO-90 supplémentaires au catalogue. Le jeu interpole les mesures sur leur grille d’origine.</p>
+      {status.online&&<p data-live-surveys={status.live.active}>
+        Planetary Computer · {status.live.active} portion(s) actives dont {status.live.coarse} en GLO-90 · {(status.live.bytes/1048576).toFixed(1)} Mio
+        {status.live.loading?' · Lecture en cours':status.live.pending?' · Activation à la reprise':''}
+        {!!status.live.queued&&' · '+status.live.queued+' en attente'}
+        {!!status.live.errors&&' · Relevé partiel, autres modèles disponibles'}
+      </p>}
       {status.scenes.errors>0&&<p>Relevé absent ou incomplet. Les autres grilles restent actives.</p>}
       <p>{heightSources.credit}</p><p>{heightSources.notice}</p>
       <p>{heightSources.credit90}</p><p>{heightSources.notice90}</p>
@@ -102,7 +110,7 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       <summary data-testid="planet-dem-png-toggle">Relief hors connexion · PNG Terrarium</summary>
       <p>Choisis des tuiles d’altitude Terrarium de 256 × 256 pixels, niveaux 1 à 20. Organise-les en dossiers z/x/y.png ou nomme-les z-x-y.png. Les images satellite et Terrain-RGB utilisent un autre codage.</p>
       {xyz&&<p data-testid="planet-dem-xyz-names">{xyz.length?'Sous la coque · '+xyz.join(' · '):'Hors couverture Web Mercator'}</p>}
-      <p>La sélection remplace le lot PNG précédent et désactive Mapzen. Le HGT local reste prioritaire.</p>
+      <p>La sélection remplace le lot PNG précédent et coupe le relief en ligne. Le HGT local reste prioritaire.</p>
       <div className={css.tools}>
         <label data-locked={locked}>
           Dossier PNG
@@ -141,14 +149,14 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       {!!scans.files&&<p role="status">{scans.sites} emplacement(s) · {scans.errors} fichier(s) illisible(s)</p>}
     </details>
     {error&&<p role="alert">{error}</p>}
-    <p>Relief mesuré en ligne, actif au départ, à couper ici. Ton choix est retenu. En vol sous 110 km, Mapzen sur AWS reçoit ton adresse IP et les numéros des tuiles proches de ta position dans le jeu. Les détails augmentent sous 30 km puis sous 1 200 m.</p>
+    <p>Relief mesuré en ligne, actif au départ, à couper ici. Ton choix est retenu. Mapzen sur AWS et Microsoft Planetary Computer reçoivent ton adresse IP et les numéros des dalles demandées. Mapzen couvre les environs sous 110 km. Le relief Copernicus se prépare au choix de la cible ou à moins de 15 km du sol. Les dalles déjà en cache restent utilisables hors connexion.</p>
     <div className={css.tools}>
       <button type="button" disabled={locked||!!status.pngFiles} aria-pressed={status.online} data-testid="planet-dem-online"
         onClick={()=>{
           chooseRelief(!status.online);
           setStatus(planetDemStatus());
-        }}>{status.online?'Désactiver Mapzen':'Activer Mapzen'}</button>
-      {!!status.pngFiles&&<span>Retire le lot PNG pour activer Mapzen.</span>}
+        }}>{status.online?'Couper le relief en ligne':'Activer le relief en ligne'}</button>
+      {!!status.pngFiles&&<span>Retire le lot PNG pour activer le relief en ligne.</span>}
     </div>
     {(status.online||!!status.pngFiles)&&<p role="status" data-testid="planet-dem-xyz-status">
       {status.online?'Mapzen':status.pngFiles===1?'1 PNG local':status.pngFiles+' PNG locaux'} · {status.tiles===1?'1 tuile':status.tiles+' tuiles'}

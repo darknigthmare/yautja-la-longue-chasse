@@ -237,7 +237,7 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
     return removed;
   }
 
-  function update(p:DemPosition){
+  function update(p:DemPosition,occupied=false){
     // On foot the relief follows only where it is already measured, and never moves underfoot.
     if(p.landing||p.onFoot&&(!active||reset))return false;
     let changed=false;
@@ -268,7 +268,7 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
         w.pending=undefined;
       }
       // With no network only a populated persistent cache may be read.
-      if(!inFlight&&time>=retryAt&&(local||!earthBudget.offline||budget?.replay)){
+      if((!occupied||local)&&!inFlight&&time>=retryAt&&(local||!earthBudget.offline||budget?.replay)){
         const w=windows.find(w=>time>=w.due);
         if(w){
           const slot=local?undefined:budget?.take('relief',time,true);
@@ -314,5 +314,5 @@ export function createTerrarium(read:ReadTile=readTerrarium,now=()=>performance.
     }
     return {online,files:local?.files.size??0,tiles,levels,cached:cache.size,bytes,loading:!!inFlight&&!reset,pending:pending||reset,errors};
   }
-  return {toggle,select,update,revision:()=>revision,sample:detail,hasData:()=>active,isLocal:()=>!!local,status};
+  return {toggle,select,update,revision:()=>revision,sample:detail,busy:()=>!!inFlight,hasData:()=>active,isLocal:()=>!!local,status};
 }

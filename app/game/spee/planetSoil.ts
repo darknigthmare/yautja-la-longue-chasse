@@ -189,7 +189,7 @@ void main(){
     // atan of the interpolated normal avoids stretching a triangle across
     // Greenwich when its corners straddle the date line.
     vec3 n=normalize(geo);
-    vec2 uv=vec2(atan(n.y,n.x+1.e-10)*.15915494,asin(clamp(n.z,-1.,1.))*.31830989)+.5;
+    vec2 uv=vec2(atan(n.y,n.x+1.e-10)*.15915494,atan(n.z,length(n.xy))*.31830989)+.5;
     if(hasTile>.5&&reach>23000.) {
       // Borrow the globe's filtered lake mask where individual triangles
       // become wider than its texels. Keep the fine shore near the player.
@@ -213,7 +213,7 @@ void main(){
   float photo=0.;
   if((satelliteFrame.w>.5||colourCurve.w>0.)&&thermal<.5&&dry>0.){
     vec3 n=normalize(geo);
-    vec2 uv=vec2(atan(n.y,n.x+1.e-10)*.15915494,asin(clamp(n.z,-1.,1.))*.31830989)+.5;
+    vec2 uv=vec2(atan(n.y,n.x+1.e-10)*.15915494,atan(n.z,length(n.xy))*.31830989)+.5;
     vec4 survey=satelliteFrame.w>.5?satelliteNear(uv,world):vec4(0.);
     if(survey.a<.999&&horizonFrame.w>.5){
       vec4 wide=horizonNear(uv,world);

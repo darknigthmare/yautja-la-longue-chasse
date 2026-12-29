@@ -117,3 +117,38 @@ export async function mapRange(url:string,start:number,size:number,signal:AbortS
   if(store&&size<=1024*1024)void keep(store,key,new Response(data),MAP_CACHE_TILES);
   return data;
 }
+
+/** A provider may return a much larger array than the actual measurements.
+ * Validate the input first. Cache only the compact survey, under a versioned
+ * local key, and validate both its size and its contents on the way back. */
+export async function mapSurvey(
+  url:string,key:string,signal:AbortSignal,max:number,expected:number,
+  compact:(bytes:Uint8Array)=>Promise<Uint8Array<ArrayBuffer>>,valid:(bytes:Uint8Array)=>boolean,
+){
+  if(!(expected>0&&expected<=max&&max<=1024*1024))throw RangeError('Dimensions du relevé incorrectes');
+  const store=await open();
+  if(store){
+    try{
+      const cached=await store.match(key);
+      if(cached){
+        const body=await mapBytes(cached.body,expected);
+        signal.throwIfAborted();
+        if(body.length===expected&&valid(body)){hits++;return body;}
+      }
+    }catch{signal.throwIfAborted();}
+  }
+  signal.throwIfAborted();
+  if(offline())throw missing();
+  const r=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+  if(r.status!==200||Number(r.headers.get('Content-Length')??0)>max){
+    await r.body?.cancel().catch(()=>{});
+    throw Error('Relevé de surface indisponible');
+  }
+  const bytes=await mapBytes(r.body,max);
+  signal.throwIfAborted();
+  const packed=await compact(bytes);
+  signal.throwIfAborted();
+  if(packed.length!==expected||!valid(packed))throw RangeError('Relevé incomplet');
+  if(store)void keep(store,key,new Response(packed),MAP_CACHE_TILES);
+  return packed;
+}

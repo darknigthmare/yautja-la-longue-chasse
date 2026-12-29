@@ -132,9 +132,7 @@ ${satelliteShader}
 
 // Subpixel texture, not additional geographic data. Anchor it to the globe
 // and fade each octave as soon as the pixel footprint is too large to sample.
-float surfaceGrain(vec2 uv) {
-  vec2 p = (uv-.5)*vec2(8192.,4096.);
-  float span = length(fwidth(p));
+float grainOctaves(vec2 p,float span) {
   if (span>1.8) return 0.;
   p += 2.4*vec2(noise(p*.25),noise(p*.25+49.));
   float coarse = (noise(p)-.5)*(1.-smoothstep(.7,1.8,span));
@@ -143,6 +141,23 @@ float surfaceGrain(vec2 uv) {
   float micro = span<.032 ? (noise(p*64.)-.5)*(1.-smoothstep(.012,.032,span)) : .0;
   float speck = span<.008 ? (noise(p*256.)-.5)*(1.-smoothstep(.003,.008,span)) : .0;
   return coarse*.41+medium*.35+fine*.24+micro*.24+speck*.22;
+}
+
+// A longitude grid would squeeze east-west grain by cos(latitude).
+// Use a stereographic tangent plane on both caps and blend the *values*,
+// leaving the imagery in the projection in which it was observed.
+float surfaceGrain(vec2 uv,vec3 normal) {
+  vec2 p=(uv-.5)*vec2(8192.,4096.);
+  vec2 polar=normal.xy*(8192./PI)/(1.+abs(normal.z));
+  vec2 dx=dFdx(p),dy=dFdy(p);
+  dx.x-=8192.*floor(dx.x/8192.+.5);
+  dy.x-=8192.*floor(dy.x/8192.+.5);
+  float planar=length(abs(dx)+abs(dy));
+  float cap=length(fwidth(polar));
+  float f=smoothstep(.57,.82,abs(normal.z));
+  if(f>=1.)return grainOctaves(polar,cap);
+  float q=grainOctaves(p,planar);
+  return f>0.?mix(q,grainOctaves(polar,cap),f):q;
 }
 
 // Resolve the elevation texture in local east, north, up. The eye is
@@ -248,10 +263,11 @@ void main() {
     gl_FragColor = vec4((halo*light+backdrop*(1.-light))/max(.001,a),a);
     return;
   }
-  float dist = t0 - sqrt(max(0.,(1.-edge)/dot(rd,rd)));
+  float farIntersection=t0+sqrt(max(0.,(1.-edge)/dot(rd,rd)));
+  float dist=eyeNorm/max(1e-9,dot(rd,rd)*farIntersection);
   vec3 p = eye + dist*ray;
   vec3 n = normalize(p*axis*axis);
-  vec2 uv = vec2(.5+atan(n.y,n.x)/(2.*PI),.5+asin(clamp(n.z,-1.,1.))/PI);
+  vec2 uv = vec2(.5+atan(n.y,n.x+1.e-12)/(2.*PI),.5+atan(n.z,length(n.xy))/PI);
   float incidence = dot(n,sun);
   float exposure = smoothstep(-.12,.13,incidence);
   float dawn = exp(-abs(incidence)*15.);
@@ -261,7 +277,7 @@ void main() {
   vec3 day = imagery ? marbleDay(uv,earthSample(dayMap,uv)) : vec3(.065,.14,.22);
   vec3 night = imagery ? earthSample(nightMap,uv) : vec3(0.);
   float detail = 1.-smoothstep(.13,.75,dist);
-  float grain = detail>.0 ? surfaceGrain(uv) : .0;
+  float grain = detail>.0 ? surfaceGrain(uv,n) : .0;
   float ocean = smoothstep(.01,.14,day.b-day.r);
   float depth = texture2D(depthMap,vec2(uv.x+.5/360.,(uv.y*180.+.5)/181.)).r;
   vec3 water = day*vec3(.18,.50,.64) + mix(vec3(.01,.10,.15),vec3(.002,.012,.06),smoothstep(.0,.68,depth));
@@ -291,10 +307,7 @@ void main() {
     vec2 d=degrees-elevationFrame.xy;
     d.x-=360.*floor(d.x/360.+.5);
     bool surveyed=fineRelief&&surveyGrid.w>0.;
-    if(surveyed){
-      float farRoot=t0+sqrt(max(0.,(1.-edge)/dot(rd,rd)));
-      d=surveyDelta(ray,eyeNorm/max(1e-9,dot(rd,rd)*farRoot));
-    }
+    if(surveyed)d=surveyDelta(ray,dist);
     vec2 grid=d*vec2(1.,-1.)/elevationFrame.zw;
     float amount=(1.-smoothstep(.325,.498,max(abs(grid.x),abs(grid.y))))
                 *(1.-smoothstep(.055,.175,dist));
@@ -362,11 +375,8 @@ void main() {
     night *= 1.-blend*max(wet,.80*smoothstep(.15,.55,hill.b));
   }
   if(satelliteFrame.w>.5||colourCurve.w>0.) {
-    // Recover the near hit from the long root and the camera's double
-    // precision norm. The local tangent projection preserves street detail.
-    float farHit=t0+sqrt(max(0.,(1.-edge)/dot(rd,rd)));
-    float nearHit=eyeNorm/max(1.e-9,dot(rd,rd)*farHit);
-    vec3 localHit=(satelliteAxes*ray)*(6378137.*nearHit);
+    // The local tangent projection preserves street detail.
+    vec3 localHit=(satelliteAxes*ray)*(6378137.*dist);
     vec3 surfaceVector=vec3(localHit.x,0.,localHit.z);
     vec4 remote=satelliteFrame.w>.5?satelliteNear(uv,surfaceVector):vec4(0.);
     vec4 natural=colourCurve.w>0.?colourNear(uv,surfaceVector):vec4(0.);
@@ -380,11 +390,7 @@ void main() {
   if (urban) {
     vec2 coord = (degrees-cityFrame.xy)*cityFrame.zw*vec2(1.,-1.);
     if(crossing) {
-      // The near ray root loses precision at hundreds of metres. Compute
-      // it from the long root and the camera norm measured in binary64.
-      float farRoot=t0+sqrt(max(0.,(1.-edge)/dot(rd,rd)));
-      float nearRoot=eyeNorm/(dot(rd,rd)*farRoot);
-      coord=.5+bridgeOffset.xy+(bridgeAxes*ray).xy*nearRoot;
+      coord=.5+bridgeOffset.xy+(bridgeAxes*ray).xy*dist;
     }
     vec2 radial = abs(2.*coord-1.);
     float edgeDist = max(radial.x,radial.y);

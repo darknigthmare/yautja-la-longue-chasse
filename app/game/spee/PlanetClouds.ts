@@ -21,7 +21,7 @@ ${earthSampling}
 ${cloudFunctions}
 
 vec2 weatherUV(vec3 n){
-  return vec2(.5+atan(n.y,n.x+1.e-12)/(2.*PI),.5+asin(clamp(n.z,-1.,1.))/PI);
+  return vec2(.5+atan(n.y,n.x+1.e-12)/(2.*PI),.5+atan(n.z,length(n.xy))/PI);
 }
 vec2 roots(float b,float h){
   float x=h/R;

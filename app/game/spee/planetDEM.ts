@@ -13,6 +13,7 @@ import {surfaceWater,updateSurfaceWater} from './earthWater.ts';
 import {settlements,updateSettlements} from './earthSettlement.ts';
 import {geoid,updateGeoid,releaseGeoid,verticalBytes,undulation,residentGeoid} from './earthDatum.ts';
 import {earthBudget} from './earthBudget.ts';
+import {createCopernicus} from './copernicusStream.ts';
 import { createTerrarium } from './planetTerrarium.ts';
 import { createDemStream, demDistances, demKey as key, type DemPosition, type DemCrop } from './planetDemWindow.ts';
 
@@ -266,6 +267,7 @@ export const demCacheStats = atlas.stats;
 
 const stream=createDemStream(halo);
 const online=createTerrarium(undefined,undefined,earthBudget);
+const globalSurvey=createCopernicus();
 let current:{lat:number;lon:number;sample:typeof atlas.sample}|undefined;
 let hgtDatum:HgtDatum='EGM96';
 let suppressed=false;
@@ -278,7 +280,7 @@ export function withOriginalHeights<T>(fn:()=>T) {
   try{return fn();}finally{original=previous;}
 }
 /** Moves with everything that changes the ground: local and online relief, and mapped water. */
-export const terrainRevision=()=>stream.revision()+online.revision()+earthHeights.revision()+worldRelief.revision()+surfaceWater.revision()+geoid.revision();
+export const terrainRevision=()=>stream.revision()+online.revision()+globalSurvey.revision()+earthHeights.revision()+worldRelief.revision()+surfaceWater.revision()+geoid.revision();
 export function planetDemRevision(){
   const rev=terrainRevision()+waterRevision();
   // Keep the live counter monotone. Portable and historical surfaces have
@@ -286,13 +288,20 @@ export function planetDemRevision(){
   return original?-3-2*rev-Number(suppressed):suppressed?-2:rev;
 }
 export function planetDemStatus(){
-  const local=stream.status(),cloud=online.status();
-  return {...local,hgtDatum,world:worldRelief.status(),scenes:earthHeights.status(),vertical:verticalBytes(),water:surfaceWater.status(),online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
+  const local=stream.status(),cloud=online.status(),live=globalSurvey.status();
+  return {...local,live,hgtDatum,world:worldRelief.status(),scenes:earthHeights.status(),vertical:verticalBytes(),water:surfaceWater.status(),online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
     pngFiles:cloud.files,levels:cloud.levels,terrariumBytes:cloud.bytes,
-    pending:local.pending||cloud.pending,loading:local.loading||cloud.loading};
+    pending:local.pending||cloud.pending||live.pending,loading:local.loading||cloud.loading||live.loading};
 }
-export const setPlanetDEMOnline=online.toggle;
-export const selectPlanetTerrarium=(files:ArrayLike<File>|null)=>online.select(files);
+export const suspendPlanetSurvey=globalSurvey.suspend;
+export function setPlanetDEMOnline(on:boolean){
+  online.toggle(on);
+  globalSurvey.toggle(on);
+}
+export function selectPlanetTerrarium(files:ArrayLike<File>|null){
+  online.select(files); // Index a replacement before disabling the active source.
+  globalSurvey.toggle(false);
+}
 export function selectPlanetDEM(files:ArrayLike<File>|null,datum:HgtDatum='EGM96'){
   if(!['EGM96','EGM2008','WGS84'].includes(datum))throw RangeError('Référence HGT inconnue');
   // Replace the convention only after a successful index. A window already
@@ -300,7 +309,7 @@ export function selectPlanetDEM(files:ArrayLike<File>|null,datum:HgtDatum='EGM96
   stream.select(files);
   hgtDatum=files?datum:'EGM96';
 }
-export const hasPlanetDEM=()=>!suppressed&&(!!current||geoid.hasData()||online.hasData()||earthHeights.hasData()||worldRelief.hasData()||surfaceWater.hasData());
+export const hasPlanetDEM=()=>!suppressed&&(!!current||geoid.hasData()||globalSurvey.hasData()||online.hasData()||earthHeights.hasData()||worldRelief.hasData()||surfaceWater.hasData());
 
 // A portable flight record is checked against the permanently resident
 // map. A late observation is installed by rebasePlanetFlight afterwards.
@@ -316,9 +325,14 @@ export function updatePlanetDEM(p:DemPosition):boolean {
   const globalChange=updateWorldRelief(p),bankChange=updateSurfaceWater(p);
   const verticalChange=updateGeoid(p),sceneChange=updateEarthHeights(p);
   updateSettlements(p);
-  const networkChange=online.update(p);
+  // A complete embedded observation or a local HGT takes precedence.
+  // Leave the common HTTP lane to the wider Mapzen horizon while busy.
+  const covered=earthHeights.hasData()&&earthHeights.sample(p.lat,p.lon)?.weight===1||
+    !!current&&current.sample(p.lat,p.lon)?.weight===1;
+  const surveyChange=globalSurvey.update(p,!online.busy(),covered);
+  const networkChange=online.update(p,globalSurvey.busy());
   const result=stream.update(p);
-  if(result===undefined)return networkChange||globalChange||bankChange||verticalChange||sceneChange;
+  if(result===undefined)return surveyChange||networkChange||globalChange||bankChange||verticalChange||sceneChange;
   current=undefined;
   if(result) {
     const tiles=new Map<number,Grid>();
@@ -333,7 +347,7 @@ export function updatePlanetDEM(p:DemPosition):boolean {
 
 export function closePlanetDEM() {
   selectPlanetDEM(null);
-  online.toggle(false);
+  setPlanetDEMOnline(false);
   updatePlanetDEM({lat:0,lon:0,agl:2000000,onFoot:false,landing:false});
   surfaceWater.close();settlements.close();worldRelief.close();earthHeights.close();releaseGeoid();
   clearBasins();clearCoast();clearRivers();clearLakes();
@@ -360,6 +374,10 @@ function permanentAndOnline(lat:number,lon:number,canonical:boolean){
   }
   hit=combine(hit,atlas.sample(lat,lon,canonical));
   if(hit?.weight===1)return hit;
+  if(!xyz&&globalSurvey.hasData()){
+    hit=combine(hit,globalSurvey.sample(lat,lon));
+    if(hit?.weight===1)return hit;
+  }
   if(!xyz&&online.hasData()){
     hit=combine(hit,online.sample(lat,lon));
     if(hit?.weight===1)return hit;

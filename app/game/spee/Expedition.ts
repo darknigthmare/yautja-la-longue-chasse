@@ -145,7 +145,7 @@ import {waitAtRefuge} from './earthFlood';
 import {selectScans} from './planetScans';
 import {localities,naturalPlaces,updateLocalities} from './earthPlaces';
 import {worldCover} from './worldCover';
-import {updatePlanetDEM,closePlanetDEM,planetDemRevision} from './planetDEM';
+import {updatePlanetDEM,closePlanetDEM,planetDemRevision,suspendPlanetSurvey} from './planetDEM';
 import {PlanetEcology,ecologySight,type EcologySight} from './planetEcology';
 import {archiveEntries,fieldRecord,framePrint,persistJournal,restoreJournal,type FieldRecord} from './planetJournal';
 import {entryHeat,SCAN_COST} from './planetOperation';
@@ -2388,7 +2388,7 @@ export class Expedition {
         this.mapsLastUsed=now;
       }else if(this.mapsLastUsed&&now-this.mapsLastUsed>5000){
         planetStreets.suspend();
-        releaseGlobeDetail();localities.close();naturalPlaces.close();
+        releaseGlobeDetail();suspendPlanetSurvey();localities.close();naturalPlaces.close();
         this.mapsLastUsed=0;
       }
       if(this.globeFlight){
@@ -2489,7 +2489,7 @@ export class Expedition {
             // still in space. Refinement follows the zoom, always sharing
             // the flight cache and its throttling and offline preferences.
             const preview=this.selectedGround?85000:140000;
-            updatePlanetDEM({lat:target.lat,lon:target.lon,agl:Math.min(orbit.altitude,preview),landing:false,onFoot:false});
+            updatePlanetDEM({lat:target.lat,lon:target.lon,agl:Math.min(orbit.altitude,preview),landing:false,onFoot:false,preload:!!this.selectedGround});
             if(this.selectedGround||orbit.altitude<160000)updateLocalities(target,0,now);
           }
           if(view===this.world.orbit&&planetStreets.status().mode!=='off'){
