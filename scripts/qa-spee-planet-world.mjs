@@ -19,11 +19,19 @@ const palette={
   lake:['Lac','#4faaff'],reservoir:['Réservoir','#ffbd6d'],river:['Cours d’eau','#5bf5dd'],
 };
 function classify(point,lat,lon,biome){
-  if(!point.wet)return biome(lat,lon,point.height);
+  if(!point.wet)return biome(lat,lon,point.height,false);
   return point.reservoir?'reservoir':point.inland||'ocean';
 }
 const keys=Object.keys(palette),counts=Object.fromEntries(keys.map(k=>[k,0]));
 const fields=Buffer.alloc(n);
+const lower={land:0,water:0};
+for(const [lat,lon,height,wet] of [[52.294,4.76,-4,false],[36.24,-116.82,-85.27,false],
+  [31.5,35.5,-422,true],[42,51,-28,true],[0,-30,0,true]]){
+  const point=surfacePoint(lat,lon);
+  assert.ok(Math.abs(point.height-height)<.00001);
+  assert.equal(point.wet,wet);
+  assert.equal(['lake','reservoir','river','ocean'].includes(classify(point,lat,lon,surfaceBiome)),wet);
+}
 for(let y=0;y<height;y++) {
   const lat=90-(y+.5)/4;
   assert.deepEqual(surfacePoint(lat,-180),surfacePoint(lat,180));
@@ -31,7 +39,9 @@ for(let y=0;y<height;y++) {
     const lon=(x+.5)/4-180,i=y*width+x;
     const point=surfacePoint(lat,lon),dem=planetHeight(lat,lon);
     const category=classify(point,lat,lon,surfaceBiome),index=keys.indexOf(category);
-    assert.ok(point.height>=0&&point.height<10000&&dem>=-12000&&dem<10000&&index>=0);
+    assert.ok(point.height>=-500&&point.height<10000&&dem>=-12000&&dem<10000&&index>=0,
+      lat+' '+lon+' '+point.height+' m · '+category);
+    if(point.height<0)lower[point.wet?'water':'land']++;
     assert.equal(point.shore<=0,point.wet);
     assert.equal(point.wet,['ocean','lake','reservoir','river'].includes(category));
     counts[category]++;
@@ -47,6 +57,8 @@ for(const pole of [-90,90]){
   }
 }
 assert.ok(Object.values(counts).every(v=>v>0));
+assert.ok(lower.land>0&&lower.water>0);
+console.log('Cellules sous le niveau moyen de la mer',lower);
 console.log('Cellules valides',n,'Pôles',2*width,'Raccords à 180°',height,counts);
 
 // Read each Natural Earth axis once for display. Only surfacePoint decides
