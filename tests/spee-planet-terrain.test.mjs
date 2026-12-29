@@ -4,6 +4,7 @@ import * as T from 'three';
 import { PlanetGround } from '../app/game/spee/PlanetTerrain.ts';
 import { GroundRing, tangent } from '../app/game/spee/planetGrid.ts';
 import { ecefToGeo, geoToECEF } from '../app/game/spee/geo.ts';
+import { undulation } from '../app/game/spee/earthDatum.ts';
 import { advanceGeo } from '../app/game/spee/planetGeodesy.ts';
 import { surfaceHeight, surfacePoint } from '../app/game/spee/planetSurface.ts';
 
@@ -22,7 +23,7 @@ test('A tangent chart resolves elevations on WGS84 including polar and antimerid
     const chart=tangent(lat,lon);
     for(const [x,z] of [[0,0],[.5,-1.7],[70,-900],[48000,-83000],[1240000,550000]]) {
       const p=chart.project(x,z);
-      const ecef=geoToECEF({lat:p.lat,lon:p.lon,altitude:p.height});
+      const ecef=geoToECEF({lat:p.lat,lon:p.lon,altitude:p.height+undulation(p.lat,p.lon)});
       const actual=new T.Vector3(p.x,p.y,p.z).applyMatrix4(chart.matrix);
       assert.ok(actual.distanceTo(ecef)<1e-6);
     }

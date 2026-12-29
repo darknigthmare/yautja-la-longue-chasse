@@ -4,6 +4,13 @@ Les distances au sol utilisent l’ellipsoïde WGS84. La précision des observat
 
 Les fichiers sont placés dans `public/game/spee/relief`. Les fiches de `app/game/spee/data` donnent les adresses de téléchargement, la version, les paramètres de grille et les empreintes disponibles. Les générateurs correspondants se trouvent dans `scripts`. Les adaptations des œuvres sous [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) sont décrites ci-dessous. Conserver les attributions et les liens en cas de redistribution.
 
+## Référence verticale
+
+- **Géoïde** — [NGA EGM2008 et EGM96 distribués par PROJ](https://github.com/OSGeo/PROJ-data/blob/master/us_nga/us_nga_README.txt), domaine public. La préparation par `scripts/spee-geoid.py` vérifie les empreintes des deux entrées et conserve les hauteurs signées au centimètre. La grille de référence EGM96 de PROJ s’appelle `egm96_15.gtx`. Le modèle [EGM2008 à 2,5 minutes d’arc](https://cdn.proj.org/us_nga_egm08_25.tif) comprend 8 640 colonnes et 4 321 lignes.
+- Les deux modèles à 15′ restent disponibles sans réseau. Les 648 secteurs EGM2008 plus fins occupent 16 126 394 octets dans la distribution complète. Quatre secteurs au maximum restent actifs, avec une cinquième lecture en attente. L’activation est suspendue pendant le poser et la marche.
+- L’altitude de vol et du sol est exprimée en mètres au-dessus de la mer. La position cartésienne ECEF prend la hauteur au-dessus de l’ellipsoïde WGS84, obtenue en ajoutant l’ondulation locale du géoïde. Le raccord des hauteurs SRTM à EGM2008 se fait avant le mélange des sources. Les rasters Terrarium sans référence verticale homogène gardent leur niveau publié.
+- La maille affichée dans l’atlas mesure le pas du relevé. L’arrondi au centimètre du géoïde décrit son encodage. La précision géographique réelle dépend du levé, des obstacles, des raccords et de la pente.
+
 ## Terrain et eau
 
 - **terre** — NOAA National Centers for Environmental Information (2022). [ETOPO 2022 15 Arc-Second Global Relief Model](https://doi.org/10.25921/fd45-gt74). NOAA National Centers for Environmental Information. Variante fournie à 60 secondes d’arc, surface, référence EGM2008. Altitudes signées arrondies au mètre, découpage et compression de 233 280 000 échantillons. Espacement nord-sud voisin de 1,85 km. Fiche `etopo2022.json`, outil `spee-etopo-2022.py`.

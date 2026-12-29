@@ -7,6 +7,7 @@ import { localRegions, osmRegion, VIADUC_ID } from './osm';
 import { isRiviera, rivieraFrame } from './RivieraAtlas';
 import { bridgeFrame } from './BridgeAtlas';
 import { BRIDGE_ROAD_ID } from './bridge';
+import {atlasRelief,atlasWidth} from './atlasRelief';
 import {globeTopography,paintGeography,topographySize} from './globeGeography';
 import {marble} from './blueMarble';
 import {satelliteUniforms,setGlobeDetailOnline,globeDetailStatus,updateGlobeDetail} from './globeDetail';
@@ -197,6 +198,10 @@ function* drawWindow(ctx:CanvasRenderingContext2D,frame:WindowMap){
 
 export class OrbitSurface {
   private topography?:THREE.DataTexture;
+  private readonly surveys=atlasRelief();
+  private surveyTexture?:THREE.DataTexture;
+  private baseFrame=new THREE.Vector4();
+  get reliefStatus(){return this.surveys.status();}
   private waterVersion=-1;
   get onlyEstimates(){
     const m=this.windowMap;
@@ -212,7 +217,7 @@ export class OrbitSurface {
   private relief=new Map<Survey,THREE.DataTexture>();
   readonly uniforms={
     ...satelliteUniforms,
-    elevationMap:{value:null as THREE.Texture|null},elevationFrame:{value:new THREE.Vector3()},
+    elevationMap:{value:null as THREE.Texture|null},elevationFrame:{value:new THREE.Vector4()},fineRelief:{value:false},
     shoreline:{value:null as THREE.Texture|null}, coastFrame:{value:new THREE.Vector3()},
     cityMap:{value:null as THREE.Texture|null}, cityFrame:{value:new THREE.Vector4()},
     hillMap:{value:null as THREE.Texture|null}, hillFrame:{value:new THREE.Vector4()},
@@ -279,18 +284,38 @@ export class OrbitSurface {
     u.localCoast.value=distance<2_400_000;
     u.regional.value=u.urban.value=u.riviera.value=u.crossing.value=false;
     if(distance>18000){this.cancelMap();this.windowMap=undefined;}
-    if(!u.localCoast.value) return;
+    if(!u.localCoast.value){
+      if(this.surveys.status().bytes)this.releaseSurvey();
+      return;
+    }
     const frame=u.coastFrame.value;
-    const map=u.elevationFrame.value;
+    const map=this.baseFrame;
     if(!map.z||Math.abs(wrapLongitude(lon-map.x))>5||Math.abs(lat-map.y)>5){
       if(!this.topography){
         this.topography=new THREE.DataTexture(new Uint8Array(topographySize**2*4),topographySize,topographySize);
         this.topography.magFilter=this.topography.minFilter=THREE.LinearFilter;
-        u.elevationMap.value=this.topography;
       }
       const area=globeTopography(this.topography.image.data as Uint8Array,lat,lon);
-      map.set(area.lon,area.lat,area.span);
+      map.set(area.lon,area.lat,area.span,area.span);
       this.topography.needsUpdate=true;
+    }
+    const local=this.surveys.update({lat,lon,span:distance*viewRatio});
+    u.fineRelief.value=!!local;
+    if(local){
+      if(!this.surveyTexture){
+        const tile=this.surveyTexture=new THREE.DataTexture(local.pixels,atlasWidth,atlasWidth);
+        tile.magFilter=tile.minFilter=THREE.LinearFilter;
+        tile.needsUpdate=true;
+      }else if(this.surveyTexture.image.data!==local.pixels){
+        this.surveyTexture.image.data=local.pixels;
+        this.surveyTexture.needsUpdate=true;
+      }
+      u.elevationMap.value=this.surveyTexture;
+      u.elevationFrame.value.set(local.lon,local.lat,local.dx*atlasWidth,local.dy*atlasWidth);
+    }else{
+      if(distance*viewRatio>460000&&this.surveyTexture)this.releaseSurvey();
+      u.elevationMap.value=this.topography!;
+      u.elevationFrame.value.copy(map);
     }
     const footprint=distance*viewRatio/(111132*Math.max(.08,Math.cos(lat*Math.PI/180)));
     const span=Math.min(64,Math.max(1/64,2**Math.ceil(Math.log2(footprint*2.35))));
@@ -377,7 +402,16 @@ export class OrbitSurface {
     u.riviera.value=isRiviera(target)&&distance<55_000;
   }
 
+  private releaseSurvey(){
+    this.surveys.close();
+    this.surveyTexture?.dispose();
+    this.surveyTexture=undefined;
+    this.uniforms.elevationMap.value=this.topography??null;
+    this.uniforms.fineRelief.value=false;
+  }
+
   dispose() {
+    this.releaseSurvey();
     setGlobeDetailOnline(false);
     marble.close();
     this.topography?.dispose();

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {chaseArm} from './launch';
 import {SKIFF_LIMIT,type PlanetFrame} from './planetFrame';
+import {orthometric} from './earthDatum';
 import {surfaceHeight} from './planetSurface';
 import type {SpeeState} from './simulation';
 import type {Helm} from './space';
@@ -22,10 +23,12 @@ export type ShuttleFrame=PlanetFrame & {
 export function orbitalFrame(s:SpeeState,dt:number,jets?:Jets):ShuttleFrame {
   const log=s.space!;
   const h=log.skiff!;
-  const {lat,lon,altitude,heading,pitch,east,north,up}=h;
+  const {lat,lon,heading,pitch,east,north,up}=h;
+  // The orbital log owns h. PlanetView and all of its actors share H.
+  const {altitude}=orthometric(h);
   const speed=hypot(east,north);
   const brake=Number(log.order==='brake');
-  const pulse=log.pulse?smoothstep(altitude,130000,180000):0;
+  const pulse=log.pulse?smoothstep(h.altitude,130000,180000):0;
   return {
     lat,lon,altitude,heading,pitch,roll:h.roll??0,course:speed>.01?Math.atan2(east,north):heading,
     agl:Math.max(0,altitude-surfaceHeight(lat,lon)),speed,vertical:up,

@@ -2,7 +2,7 @@ import grid from './data/fabric.json' with {type:'json'};
 import {fabric,type BlockSample} from './earthFabric.ts';
 import {surfaceWater} from './earthWater.ts';
 import {WGS84,wrapLongitude} from './geo.ts';
-import {demDetail} from './planetDEM.ts';
+import {groundDetail} from './planetDEM.ts';
 import {planetHeight} from './planetRelief.ts';
 import {marineMargin} from './planetShore.ts';
 import type {LatLon} from './planetGeodesy.ts';
@@ -99,7 +99,7 @@ function heightAt(lat:number,lon:number){
   // A crest may rise above terrain LOD. Skirts disappear into the ground
   // below it. A distant volume has neither collision nor a landing pad.
   if((surfaceWater.sample(lat,lon)?.shore??1)<2||marineMargin(lat,lon)<0)return;
-  const tile=demDetail(lat,lon);
+  const tile=groundDetail(lat,lon);
   const base=tile?.weight===1?tile.height:planetHeight(lat,lon);
   const h=tile?base+tile.weight*(tile.height-base):base;
   if(h< -500||h>5100)return;

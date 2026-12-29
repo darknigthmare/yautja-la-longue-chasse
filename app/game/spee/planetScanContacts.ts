@@ -1,4 +1,5 @@
-import {geoToECEF,localFrame,type GeoPoint} from './geo.ts';
+import type {GeoPoint} from './geo.ts';
+import {groundECEF,groundFrame,geoid} from './earthDatum.ts';
 
 // Keep only triangle offsets and a hierarchy of packed bounds. The index
 // borrows the exact east/up/south arrays submitted to the GPU.
@@ -52,7 +53,8 @@ export async function buildScanContacts(anchor:GeoPoint,p:Float32Array,tri:Uint1
       }
     }
   }
-  return {frame:localFrame(anchor),p,tri,base,bounds,order,count,bytes:order.byteLength+bounds.byteLength};
+  const origin={lat:anchor.lat,lon:anchor.lon,altitude:anchor.altitude};
+  return {origin,vertical:geoid.revision(),frame:groundFrame(origin),p,tri,base,bounds,order,count,bytes:order.byteLength+bounds.byteLength};
 }
 type Contacts=NonNullable<Awaited<ReturnType<typeof buildScanContacts>>>;
 const live=new Map<object,Contacts[]>();
@@ -121,12 +123,16 @@ function triangle(p:Float64Array,r:number,low:number,high:number,grade:number){
 
 const vertices=new Float64Array(9);
 function probe(index:Contacts,origin:GeoPoint,r:number,low:number,high:number,grade:number){
+  if(index.vertical!==geoid.revision()){
+    index.frame=groundFrame(index.origin);
+    index.vertical=geoid.revision();
+  }
   const {frame,p,tri,order,bounds,base}=index;
-  const at=frame.toENU(geoToECEF(origin));
+  const at=frame.toENU(groundECEF(origin));
   if(Math.abs(at.up)>20000||Math.abs(at.east)>513+r||Math.abs(at.north)>513+r)return -Infinity;
   // Transform to the probe's own up axis, including for tiles at the
   // antimeridian. Pad only the broad phase for the two different normals.
-  const here=localFrame(origin);
+  const here=groundFrame(origin);
   const centre=here.toENU(frame.toECEF({east:0,up:0,north:0}));
   const col=(east:number,up:number,north:number)=>{
     const q=here.toENU(frame.toECEF({east,up,north}));

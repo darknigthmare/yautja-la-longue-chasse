@@ -111,6 +111,13 @@ export function GroundTools({f,game}:View){
     {online&&!!streets.loaded&&<small>{streetCredits}</small>}
     <small data-spee-surface={ground.wet?'water':'land'}>{ground.name||(ground.wet?'Eau · survol':'Sol')} · {Math.round(ground.height).toLocaleString('fr-FR')} m
       {f.detail.online?' · '+(f.detail.errors?'Imagerie partielle':f.detail.source):' · '+f.detail.source}</small>
+    {f.survey&&<details className={css.levels} data-relief-point={f.survey.source}>
+      <summary>{f.survey.source} · maille ≈ {f.survey.resolution.toLocaleString('fr-FR')} m{f.survey.mixed?' · raccord':''}</summary>
+      <small>{ground.wet?'Eau':'Sol'} au point visé · mer H ≈ {f.survey.msl.toLocaleString('fr-FR',{maximumFractionDigits:2})} m</small>
+      <small>Géoïde N ≈ {f.survey.n.toLocaleString('fr-FR',{maximumFractionDigits:2})} m · EGM2008 {f.survey.minutes.toLocaleString('fr-FR')}′</small>
+      <small>WGS84 h ≈ {f.survey.h.toLocaleString('fr-FR',{maximumFractionDigits:2})} m</small>
+      <small>La maille indique l’espacement du relevé. La précision varie selon la source.</small>
+    </details>}
     {chart?<>{!locked&&<div>
       <button data-spee-action="course" onClick={()=>game.course()}>Marquer le point</button>
       {f.s.space?.skiff&&<button data-spee-action="approach" onClick={()=>game.course(true)}>Approche assistée</button>}

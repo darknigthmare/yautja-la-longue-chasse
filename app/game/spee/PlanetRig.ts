@@ -3,7 +3,7 @@ import type {FlagshipHullSpec} from '../systems/flagshipHulls';
 import {CLASSIC_HULL,footprintRadius,pilotEye} from './hull';
 import {flightCamera,type ShuttleFrame} from './ShuttleView';
 import {alongVelocity,pilotJets,signedDrive,Turbine} from './Propulsion';
-import { geoToENU } from './geo';
+import { groundENU } from './earthDatum';
 import { surfaceHeight, surfaceWet } from './planetSurface';
 import { landingPad } from './planetFlight';
 import { tangent } from './planetGrid';
@@ -526,7 +526,7 @@ export class PlanetActors {
     this.seated=f.recall?.seat?0:flying&&consecutive?this.seated+dt:Infinity;
     const position={lat:f.lat,lon:f.lon,altitude:0};
     const course=flying?f.course:undefined;
-    const delta=course===undefined&&f.speed>0&&consecutive&&!switching?geoToENU({...prev,altitude:0},position):null;
+    const delta=course===undefined&&f.speed>0&&consecutive&&!switching?groundENU({...prev,altitude:0},position):null;
     const travel=delta?Math.hypot(delta.east,delta.north):0;
     const vx=travel>1e-6?-delta!.east/travel:sin(course??f.heading);
     const vz=travel>1e-6?delta!.north/travel:-cos(course??f.heading);
@@ -590,7 +590,7 @@ export class PlanetActors {
     this.visor.update(this.scout,f.visor,p=>{
       if(f.passage||p.practice||p.system!=='sol'||Math.abs(f.lat-p.lat)>.0013||f.agl>110)return;
       const altitude=p.deck?p.height:surfaceHeight(p.lat,p.lon);
-      const q=geoToENU({lat:p.lat,lon:p.lon,altitude},position);
+      const q=groundENU({lat:p.lat,lon:p.lon,altitude},position);
       if(Math.hypot(q.east,q.north)>120||Math.abs(q.up-f.altitude)>112)return;
       const pos=new T.Vector3(q.east,q.up,-q.north),yaw=p.heading;
       if(p.deck)return {pos,yaw};

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {undulation} from '../app/game/spee/earthDatum.ts';
 import assert from 'node:assert/strict';
 import {MONACO} from '../app/game/spee/geo.ts';
 import {START_JD} from '../app/game/spee/physics.ts';
@@ -50,6 +51,8 @@ function storage(t){
   t.after(()=>{if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;});
   return data;
 }
+
+const adjust=({lat,lon},raw)=>raw+undulation(lat,lon,'EGM96')-undulation(lat,lon);
 
 test('A complete powered sortie remains continuous through entry, landing, survey and extraction after reload',t=>{
   const data=storage(t);
@@ -251,16 +254,16 @@ test('A streamed HGT approach saves against shipped relief without altering the 
   storage(t);t.after(closePlanetDEM);
   const s=flight(sahara,surfaceHeight(sahara.lat,sahara.lon)+300);
   await install(s,'N24E009.hgt');
-  close(s.altitude,2810);
+  close(s.altitude,adjust(s,2810));
   close(s.agl,300);
   op(s);until(s,p=>p.onFoot);
-  close(s.altitude,2510);
+  close(s.altitude,adjust(s,2510));
   const current=structuredClone(s);
   assert.ok(saveFlight(s));
   assert.deepEqual(s,current);
   const reloaded=restoreFlight();
   assert.ok(reloaded.onFoot);
-  close(reloaded.altitude,2510);
+  close(reloaded.altitude,adjust(reloaded,2510));
   closePlanetDEM();
   const permanent=restoreFlight();
   assert.ok(permanent.onFoot);

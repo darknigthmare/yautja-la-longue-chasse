@@ -2,7 +2,8 @@ import * as T from 'three';
 import {decodeGlbScan,maxGlbBytes,type ScanTile} from './scanGlb.ts';
 import {earthBudget} from './earthBudget.ts';
 import {buildScanContacts,publishContacts,clearContacts} from './planetScanContacts.ts';
-import {geoToECEF,wrapLongitude} from './geo.ts';
+import {wrapLongitude} from './geo.ts';
+import {groundECEF,geoid} from './earthDatum.ts';
 import {advanceGeo} from './planetGeodesy.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import type {PlanetFrame} from './planetFrame.ts';
@@ -10,7 +11,7 @@ import type {PlanetFrame} from './planetFrame.ts';
 type Patch={lat:number;lon:number;altitude:number;point:T.Vector3;files:Map<number,File>};
 type Tile={patch:Patch;file:File;distance:number};
 type Active=NonNullable<Awaited<ReturnType<typeof buildScanContacts>>>;
-type Ready={contacts:Active;mesh:T.Mesh<T.BufferGeometry,T.MeshBasicMaterial[]>;bytes:number;basis:T.Matrix4;chart?:Chart;dispose:()=>void};
+type Ready={contacts:Active;mesh:T.Mesh<T.BufferGeometry,T.MeshBasicMaterial[]>;bytes:number;basis:T.Matrix4;vertical?:number;chart?:Chart;dispose:()=>void};
 const MiB=1024**2;
 const maxFile=4*MiB;
 const number='(-?\\d+(?:\\.\\d+)?)';
@@ -35,7 +36,7 @@ export function scanIndex(files:ArrayLike<File>){
     const lon=wrapLongitude(longitude),id=[lat,lon,altitude].join('/');
     let patch=patches.get(id);
     if(!patch){
-      const p=geoToECEF({lat,lon,altitude});
+      const p=groundECEF({lat,lon,altitude});
       patch={lat,lon,altitude,point:new T.Vector3(p.x,p.y,p.z),files:new Map()};
       patches.set(id,patch);
     }
@@ -225,11 +226,11 @@ export class SurveyMeshes {
       this.source=selection;
     }
     if(!selection.total||f.agl>3000)return;
-    const pos=geoToECEF(f),eye=new T.Vector3(pos.x,pos.y,pos.z);
+    const pos=groundECEF(f),eye=new T.Vector3(pos.x,pos.y,pos.z);
     const speed=f.speed||0,vertical=f.vertical||0;
     const dt=Math.min(2.5,1100/Math.max(1,Math.hypot(speed,vertical)));
     const lead=Math.hypot(speed,vertical)*dt>40;
-    const future=lead?geoToECEF({...advanceGeo(f,f.course??f.heading??0,speed*dt),altitude:f.altitude+vertical*dt}):pos;
+    const future=lead?groundECEF({...advanceGeo(f,f.course??f.heading??0,speed*dt),altitude:f.altitude+vertical*dt}):pos;
     const target=new T.Vector3(future.x,future.y,future.z);
     if(this.retry||this.anchor.distanceToSquared(eye)>16**2||this.predicted.distanceToSquared(target)>64**2||!lead&&this.ahead.length){
       this.predicted.copy(target);
@@ -281,6 +282,11 @@ export class SurveyMeshes {
       const active=this.cache.get(tile.file)??[...tile.patch.files.values()].map(file=>this.hidden.has(file)?undefined:this.cache.get(file)).find(Boolean);
       if(!active)continue;
       const mesh=active.mesh;
+      if(active.vertical!==geoid.revision()){
+        tile.patch.point.copy(groundECEF(tile.patch));
+        active.basis.setPosition(tile.patch.point);
+        active.vertical=geoid.revision();active.chart=undefined;
+      }
       if(active.chart!==chart){
         mesh.matrix.multiplyMatrices(chart.inverse,active.basis);
         active.chart=chart;

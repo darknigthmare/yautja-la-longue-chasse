@@ -5,10 +5,10 @@ import { localRegions, osmRegion, polygonHit, type City, type GroundPoint } from
 import {planInterior,roomOf,roomVolumes} from './planetRooms.ts';
 import {roofContact} from './roofServices.ts';
 import {roofSurface} from './planetRoofs.ts';
-import { hasPlanetDEM, planetDemRevision } from './planetDEM.ts';
+import { planetDemRevision } from './planetDEM.ts';
 import {scansActive,scanTop} from './planetScanContacts.ts';
 import { legacyCoast,surfaceHeight } from './planetSurface.ts';
-import {estimatedRegions,streamedRegions,waterRevision,type Survey} from './streamedRegions.ts';
+import {estimatedRegions,streamedRegions,type Survey} from './streamedRegions.ts';
 
 export {streamedRegions,type Survey};
 type Outline=Survey['buildings'][number];
@@ -342,7 +342,7 @@ function prepare(data:Survey,streamed:boolean) {
     if(deck){
       let revision=-Infinity;
       const banks=()=>{
-        const current=hasPlanetDEM()?planetDemRevision():-3-waterRevision();
+        const current=planetDemRevision();
         if(current!==revision){
           revision=current;
           const [x,y]=line[0],[u,v]=line.at(-1)!;
@@ -391,7 +391,7 @@ function prepare(data:Survey,streamed:boolean) {
     if(deck){deck.length=offset;deck.rise=Math.min(5.2,.10*offset);}
   }
   function building(f:Feature) {
-    const revision=legacyCoast()?-2:hasPlanetDEM()?planetDemRevision():-3-waterRevision();
+    const revision=legacyCoast()?-1:planetDemRevision();
     if(f.projected&&f.revision===revision)return f.projected;
     const {height,ring,holes}=f.record;
     let base=Infinity,top=-Infinity;

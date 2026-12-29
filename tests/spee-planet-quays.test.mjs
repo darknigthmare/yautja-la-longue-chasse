@@ -95,13 +95,23 @@ test('Rapid manual approach preloads the next XYZ column and keeps the current t
   stream.select([here,next,target].map(r=>new File([],r.key.replaceAll('/','-')+'.pbf')));
   stream.update(frame);stream.update(frame);
   assert.equal(stream.status().loading,2);
-  await tick();
+  // A decoder may return control to the game mid-tile under load. Let both
+  // reads settle without presenting a frame, then verify the commit order.
+  async function ready(){
+    const end=performance.now()+5000;
+    while(stream.status().loading){
+      assert.ok(performance.now()<end);
+      await tick();
+    }
+  }
+  await ready();
+  assert.equal(stream.metrics.waiting,2);
   stream.update(frame);
   assert.deepEqual([...streamedRegions.keys()],[here.key]);
   stream.update(frame);
   assert.ok(streamedRegions.has(next.key));
   const guided={...frame,auto:true,target:MONACO};
-  stream.update(guided);await tick();stream.update(guided);
+  stream.update(guided);await ready();stream.update(guided);
   assert.ok(streamedRegions.has(here.key)&&streamedRegions.has(target.key));
   stream.update({...frame,...MONACO});
   assert.deepEqual([...streamedRegions.keys()],[target.key]);

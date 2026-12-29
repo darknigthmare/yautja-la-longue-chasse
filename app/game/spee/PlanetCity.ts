@@ -173,8 +173,8 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number,survey:CitySurvey)
         const nx=left.x+(right.x-left.x)*t,nz=left.z+(right.z-left.z)*t;
         const y=deckHeight(deck,offset+s);
         const edge=(d:number,sink:number,tint:number)=>{
-          const u=x+nx*d,v=z+nz*d,p=chart.foot(u,v),scale=1+(y-sink)/p.length;
-          positions.push(u*scale,y+p.y-sink,v*scale);
+          const u=x+nx*d,v=z+nz*d,p=chart.foot(u,v),ell=y-sink+p.offset;
+          positions.push(u*(1+ell/p.length),p.y+(y-sink)*p.up,v+ell*p.south);
           colors.push(color.r*tint,color.g*tint,color.b*tint);
           spans.push(bed&&!sink?bed:path?-radius:width*.5);
           submerged.push(false);uv.push(d,offset+s);
@@ -273,8 +273,8 @@ function* bend(geo:T.BufferGeometry,chart:Chart) {
       p=chart.foot(x,z);
       previousX=x;previousZ=z;
     }
-    const scale=1+y/p.length;
-    positions.setXYZ(i,x*scale,y+p.y,z*scale);
+    const ell=y+p.offset;
+    positions.setXYZ(i,x*(1+ell/p.length),p.y+y*p.up,z+ell*p.south);
   }
   geo.computeBoundingSphere();
 }

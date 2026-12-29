@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {contactDisc} from './contactShade.ts';
-import {geoToECEF,localFrame} from './geo.ts';
+import {groundECEF,groundFrame} from './earthDatum.ts';
 import {inverseGeo,type LatLon} from './planetGeodesy.ts';
 import {planetDemRevision} from './planetDEM.ts';
 import {streamedRegions,type Survey} from './planetObstacles.ts';
@@ -115,9 +115,9 @@ export class FieldObjects {
     this.stored=state;this.foot=frame.onFoot;this.mask=mask;
     this.dem=planetDemRevision();
     this.maps=Array.from(streamedRegions.values());
-    const space=localFrame({...this.anchor,altitude:0});
+    const space=groundFrame({...this.anchor,altitude:0});
     const place=(point:LatLon,altitude:number)=>{
-      const p=space.toENU(geoToECEF({lat:point.lat,lon:point.lon,altitude}));
+      const p=space.toENU(groundECEF({lat:point.lat,lon:point.lon,altitude}));
       this.centre.set(p.east,p.up,-p.north);
     };
     for(const mesh of this.batches)mesh.count=0;

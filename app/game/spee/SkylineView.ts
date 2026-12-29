@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {fabric} from './earthFabric.ts';
-import {geoToECEF} from './geo.ts';
+import {groundECEF} from './earthDatum.ts';
 import {terrainRevision} from './planetDEM.ts';
 import {tangent} from './planetGrid.ts';
 import {distantLots,limits,maximumLots,skylinePlan,type Band,type DistantLot,type SkylineSource,type SkylineTier} from './skyline.ts';
@@ -114,7 +114,7 @@ function* blockGeometry(b:Band,material:T.Material,source?:SkylineSource):Genera
   const bounds=new T.Box3();
   const base:number[]=[],dimensions:number[]=[];
   function add(p:DistantLot){
-    const v=geoToECEF({lat:p.lat,lon:p.lon,altitude:p.base});
+    const v=groundECEF({lat:p.lat,lon:p.lon,altitude:p.base});
     pos.set(v.x,v.y,v.z).applyMatrix4(chart.inverse);
     const skirt=Math.min(10,Math.max(3,.08*Math.max(p.width,p.depth)));
     base.push(pos.x,pos.y-skirt,pos.z,p.angle);

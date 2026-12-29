@@ -51,7 +51,7 @@ test('the skiff holds the same camera, solar lighting and framebuffer through 12
       if(source==='orbit'){
         view.renderOrbital(f,orbit,local=>{
           const offset=local.position.clone();
-          offset.y+=altitude;
+          offset.y+=f.altitude;
           cabinError=offset.distanceTo(view.camera.position);
         });
       }else{

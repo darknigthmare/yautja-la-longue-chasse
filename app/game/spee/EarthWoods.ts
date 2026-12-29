@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {cellOf,cellSide as side,cleared,heartOf,treesIn,type Yard} from './earthForest.ts';
-import {geoToECEF} from './geo.ts';
+import {groundECEF} from './earthDatum.ts';
 import type {LatLon} from './planetGeodesy.ts';
 import type {Chart} from './planetGrid.ts';
 import {treeGeometry,treeKinds} from './treeShapes.ts';
@@ -78,7 +78,7 @@ export class EarthWoods{
   }
 
   private plant(chart:Chart,row:number,col:number):Chunk|null{
-    const put=(p:LatLon,altitude:number)=>new T.Vector3().copy(geoToECEF({lat:p.lat,lon:p.lon,altitude}) as T.Vector3).applyMatrix4(chart.inverse);
+    const put=(p:LatLon,altitude:number)=>new T.Vector3().copy(groundECEF({lat:p.lat,lon:p.lon,altitude}) as T.Vector3).applyMatrix4(chart.inverse);
     const trees=treesIn(row,col).filter(t=>!cleared(t,this.yards)).map((t):Rooted=>{const p=put(t,t.height-.05);return {x:p.x,y:p.y,z:p.z,kind:treeKinds.indexOf(t.kind),twist:t.twist,size:t.size,tint:new T.Color(...t.tone)};});
     if(!trees.length)return null;
     const middle=put(heartOf(row,col),0);return {x:middle.x,y:trees[0].y,z:middle.z,trees};

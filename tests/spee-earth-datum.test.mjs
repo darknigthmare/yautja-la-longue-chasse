@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {surfaceBiome,surfacePoint,withSurfaceV10} from '../app/game/spee/planetSurface.ts';
 import {closePlanetDEM,demDetail,selectPlanetDEM,planetDemStatus,updatePlanetDEM} from '../app/game/spee/planetDEM.ts';
+import {undulation} from '../app/game/spee/earthDatum.ts';
 import {START_JD} from '../app/game/spee/physics.ts';
 import {FLIGHT_KEY,flightAction,flightFrame,flightInfo,isPlanetFlight,newFlight,restoreFlight,saveFlight,stepFlight} from '../app/game/spee/planetFlight.ts';
 import {inverseGeo} from '../app/game/spee/planetGeodesy.ts';
@@ -97,12 +98,14 @@ test('HGT elevation zero on dry land stays dry, signed detail wins and saves reb
     assert.equal(demDetail(p.lat,p.lon)?.height,level);
     const ground=surfacePoint(p.lat,p.lon);
     assert.ok(!ground.wet);
-    close(ground.height,level);
+    const adjusted=level+undulation(p.lat,p.lon,'EGM96')-undulation(p.lat,p.lon);
+    close(ground.height,adjusted);
     assert.notEqual(surfaceBiome(p.lat,p.lon,level,false),'ocean');
-    const s=newFlight(p,START_JD,level+9);
+    const s=newFlight(p,START_JD,adjusted+9);
     assert.ok(flightInfo(s).enabled&&saveFlight(s));
-    close(restoreFlight().altitude,level+9);
+    close(restoreFlight().altitude,adjusted+9);
     closePlanetDEM();
+    close(restoreFlight().agl,9);
     close(restoreFlight().altitude,5);
   }
 });

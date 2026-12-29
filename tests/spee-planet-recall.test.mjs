@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {undulation} from '../app/game/spee/earthDatum.ts';
 import assert from 'node:assert/strict';
 import {MONACO} from '../app/game/spee/geo.ts';
 import {selectPlanetDEM,updatePlanetDEM,closePlanetDEM,planetDemStatus} from '../app/game/spee/planetDEM.ts';
@@ -61,6 +62,8 @@ function house(t,p,id='recall',size=2){
     buildings:[{id:'house',height:80,ring}],parks:[],water:[],trees:[],roads:[]});
   t.after(()=>streamedRegions.delete(id));
 }
+
+const adjust=({lat,lon},raw)=>raw+undulation(lat,lon,'EGM96')-undulation(lat,lon);
 
 test('Remote extraction has a moving ship, a taut cable and a resumable survey through orbital handoff',t=>{
   storage(t);
@@ -256,7 +259,7 @@ test('A temporary HGT file can disappear mid-hoist while the pilot retains the s
   call(s);
   until(s,s=>frame(s).recall?.lift>8);
   const before=frame(s);
-  close(before.altitude,2510);
+  close(before.altitude,adjust(s,2510));
   assert.ok(saveFlight(s));
   assert.deepEqual(frame(s),before);
   closePlanetDEM();

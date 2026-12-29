@@ -1,3 +1,4 @@
+import {ellipsoidal,orthometric} from './earthDatum.ts';
 import {newFlight,type PlanetFlight} from './planetFlight.ts';
 import {MAX_BANK,MAX_PITCH,SKIFF_LIMIT} from './planetFrame.ts';
 import type {Helm} from './space.ts';
@@ -13,7 +14,7 @@ export function enterAtmosphere(h:Helm&{roll?:number},jd:number,boost=false,thir
   if(![east,north,up,heading,pitch,altitude,roll].every(Number.isFinite)||
     Math.abs(roll)>MAX_BANK||Math.abs(pitch)>MAX_PITCH||Math.hypot(east,north,up)>SKIFF_LIMIT+.01)
     throw new RangeError('État orbital de la navette invalide');
-  const flight=newFlight(h,jd,altitude);
+  const flight=newFlight(h,jd,orthometric(h).altitude);
   const speed=Math.hypot(east,north);
   flight.manual=true;
   flight.heading=compass(heading);
@@ -30,7 +31,7 @@ export function enterAtmosphere(h:Helm&{roll?:number},jd:number,boost=false,thir
 export function leaveAtmosphere(s:PlanetFlight):Helm&{roll:number}{
   if(s.onFoot||s.landing||s.recall)throw new RangeError('Navette indisponible pour le vol orbital');
   const ratio=Math.max(1,Math.hypot(s.speed,s.vertical)/SKIFF_LIMIT);
-  return {lat:s.lat,lon:s.lon,altitude:Math.min(20000000,s.altitude),
+  return {lat:s.lat,lon:s.lon,altitude:Math.min(20000000,ellipsoidal(s).altitude),
     heading:Math.atan2(Math.sin(s.heading),Math.cos(s.heading)),pitch:s.pitch,roll:s.roll??0,
     east:s.speed*Math.sin(s.course)/ratio,north:s.speed*Math.cos(s.course)/ratio,up:s.vertical/ratio};
 }

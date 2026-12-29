@@ -1,6 +1,6 @@
 import {basinHeight} from './earthBasins.ts';
 import {depthAt} from './earthCuts.ts';
-import {demDetail,measuredBank,planetDemRevision} from './planetDEM.ts';
+import {groundDetail,withOriginalHeights,measuredBank,planetDemRevision} from './planetDEM.ts';
 import {latticePlace,townAt} from './streamedRegions.ts';
 import {marineMargin} from './planetShore.ts';
 import {surfaceWater,waterRange} from './earthWater.ts';
@@ -176,7 +176,7 @@ function streetLevel(i:number,j:number){
   if(level!==undefined)return level;
   const at=latticePlace(i,j),north=24/110574,east=24/(111320*Math.cos(at.lat*rad)),heights:number[]=[];
   for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){
-    const h=demDetail(at.lat+a*north,at.lon+b*east);
+    const h=groundDetail(at.lat+a*north,at.lon+b*east);
     if(!h){streets.set(key,null);return null;}
     heights.push(h.height);
   }
@@ -188,7 +188,7 @@ function streetLevel(i:number,j:number){
 }
 export const MIN_LAND_MSL=-500;
 function measuredGround(lat:number,lon:number,base:number) {
-  const tile=demDetail(lat,lon);
+  const tile=groundDetail(lat,lon);
   if(!oldSurface&&tile?.weight!==1)base=basinHeight(lat,lon,base);
   if(!tile)return base;
   const town=oldSurface||tile.resolutionM>200?undefined:townAt(lat,lon);let height=tile.height;
@@ -211,7 +211,7 @@ let oldSurface=false;
 export function withSurfaceV10<T>(fn:()=>T):T {
   const previous=oldSurface;
   oldSurface=true;
-  try{return fn();}finally{oldSurface=previous;}
+  try{return withOriginalHeights(fn);}finally{oldSurface=previous;}
 }
 export function legacyCoast(){return oldSurface;}
 

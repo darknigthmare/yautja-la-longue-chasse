@@ -42,3 +42,8 @@
   .strip.strip button{min-height:28px;padding:4px 6px}
   .helm.helm,.readout.readout{padding:4px 7px}
 }
+
+.levels {color:#b4cecb;font:12px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+.levels summary {color:var(--mint);cursor:pointer;padding:5px 0}
+.levels summary:focus-visible {outline:2px solid #ffcc80;outline-offset:1px}
+.levels small {display:block}

@@ -81,7 +81,9 @@ export class StreetFurniture{
     const spot=(q:{x:number;z:number;h:number;piece?:RoadPiece;at?:number})=>{
       const deck=q.piece?.deck,lift=q.piece?trackLevel(q.piece):.205;
       if(!deck){const p=own.project(q.x,q.z);return new T.Vector3(p.x,p.y+lift+q.h,p.z);}
-      data.refreshDeck(deck);const foot=own.foot(q.x,q.z),h=deckHeight(deck,q.piece!.offset+q.at!)+lift,k=1+h/foot.length;return new T.Vector3(q.x*k,foot.y+h+q.h,q.z*k);
+      data.refreshDeck(deck);
+      const foot=own.foot(q.x,q.z),h=deckHeight(deck,q.piece!.offset+q.at!)+lift+q.h,ell=h+foot.offset;
+      return new T.Vector3(q.x*(1+ell/foot.length),foot.y+h*foot.up,q.z+ell*foot.south);
     };
     for(const w of wiresOf(data,i,j)){
       const a=spot(w),at=new T.Matrix4();let half=0;

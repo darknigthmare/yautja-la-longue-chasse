@@ -6,7 +6,7 @@ import { PlanetEcology, speciesNames, yukonCentre } from '../app/game/spee/plane
 import { surfaceHeight } from '../app/game/spee/planetSurface.ts';
 import { advanceGeo } from '../app/game/spee/planetGeodesy.ts';
 import { tangent } from '../app/game/spee/planetGrid.ts';
-import { geoToECEF } from '../app/game/spee/geo.ts';
+import { groundECEF } from '../app/game/spee/earthDatum.ts';
 import { START_JD } from '../app/game/spee/physics.ts';
 
 const observer=(lat=46.41039,lon=6.53217)=>({
@@ -47,7 +47,7 @@ test('SPEE · the same WGS84 positions, headings and physical scale survive movi
     const origin=tangent(f.lat,f.lon),site=tangent(a.lat,a.lon);
     view.update(f,{animals:[a],tracks:[]});
     const body=matrix(trunks).premultiply(origin.matrix);
-    const base=geoToECEF(a);
+    const base=groundECEF(a);
     const up=new T.Vector3().setFromMatrixColumn(site.matrix,1);
     const delta=new T.Vector3().setFromMatrixPosition(body).sub(base);
     assert.ok(Math.abs(delta.dot(up)-.87)<.012);

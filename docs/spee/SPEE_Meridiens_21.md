@@ -10,6 +10,9 @@ Le pilote choisit son lieu depuis l’orbite, garde la main sur le trajet et peu
 - Une fois sur place, les données voisines arrivent par étapes. La rotation de la caméra ne vide pas les alentours. L’atlas hors ligne fournit les terres, les bassins, les contours, les lieux, l’habitat, la densité de population et les eaux. Une nouvelle couche prend la relève quand elle est prête.
 - Avec les services de carte disponibles, les plans de bâtiments et les voies d’OpenStreetMap prennent la priorité. Les emprises complémentaires d’Overture sont recherchées par plages d’octets. Les quartiers déduits de la densité et de la hauteur moyenne sont des estimations. Les détails d’étage et les meubles générés le sont aussi.
 - À pied, approche d’une rame à l’arrêt pour monter, descends à un autre arrêt et cherche les entrées de tunnel praticables. Sur les bâtiments accessibles, les escaliers peuvent rejoindre la terrasse. Un relevé local PLY ou GLB peut apporter une géométrie mesurée. Le relevé doit être autorisé et placé dans le bon repère.
+- Déplie la ligne du relevé sous « Zoom local » pour lire la maille disponible et les deux hauteurs au point visé. La carte attend la fin de chaque grille avant de remplacer son ombrage. Un changement de cible peut annuler la lecture précédente.
+- En vol ou à pied, ouvre « Pause » puis « Relief local ». La hauteur ellipsoïdale du pilote est égale à son altitude au-dessus de la mer plus l’ondulation du géoïde. À 120 km, la navette passe d’un repère à l’autre sans déplacer sa caméra.
+- Pour charger un dossier HGT local, choisis d’abord sa référence verticale. SRTM utilise en général EGM96 et Copernicus GLO-30 utilise EGM2008. L’option WGS84 concerne les hauteurs déjà mesurées depuis l’ellipsoïde. Les fichiers d’origine restent intacts.
 - Le niveau moyen de la mer sert de zéro. Un point à −85 m peut être sec. Pour décider du poser, la simulation examine l’eau, le relief et l’espace sous les patins. Les sondages de terrain destructifs restent exclus sur Terre.
 
 Les [fiches des levés et des licences](SPEE_Terre_Sources_21.md) détaillent la résolution, la couverture et les limites de chaque couche. Une position WGS84 et des distances en mètres ne garantissent pas la forme réelle d’une façade ou le contenu d’une pièce.
@@ -93,6 +96,8 @@ Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les co
 
 | Scénario | Critère contrôlé |
 |---|---|
+| Altimétrie mondiale | 37 333 440 hauteurs EGM2008 relues au centimètre stocké. Les 21 points de contrôle PROJ couvrent les pôles, les hautes montagnes et les deux côtés du méridien 180°. |
+| Passage à 120 km | Six traversées dans Chromium, en cockpit et en caméra de poursuite. Écart de position du bras de caméra inférieur à un millionième de mètre. |
 | Terre sans réseau | 1 036 800 cellules, 2 880 sondages aux pôles, 720 raccords à l’antiméridien et 2 409 repères contrôlés. |
 | Largage planétaire | Séparation, annulation, palier, changement de cap au pôle Sud et reprise des trois modes. Les essais de rentrée depuis 120 km couvrent le Sahara, la vallée de la Mort et l’Antarctique. |
 | Module orbital | Vérification du rang à la forge, changement de coque, sauvegarde, gabarit fermé et trois charnières. Retour au treuil puis refus du second tir. |

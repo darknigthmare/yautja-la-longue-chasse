@@ -100,8 +100,9 @@ varying vec2 viewPlane;
 uniform sampler2D dayMap, nightMap, noiseMap, depthMap, hillMap, moonMap;
 uniform vec3 eye, sun, moon, eclipticPole, galacticPole, galacticCore;
 uniform sampler2D shoreline, cityMap, elevationMap;
-uniform vec3 coastFrame, elevationFrame;
-uniform vec4 hillFrame, cityFrame;
+uniform vec3 coastFrame;
+uniform vec4 hillFrame, cityFrame, elevationFrame;
+uniform bool fineRelief;
 uniform bool localCoast, urban, riviera, crossing;
 uniform mat3 bridgeAxes;
 uniform vec3 bridgeOffset;
@@ -225,6 +226,7 @@ void main() {
   float depth = texture2D(depthMap,vec2(uv.x+.5/360.,(uv.y*180.+.5)/181.)).r;
   vec3 water = day*vec3(.18,.50,.64) + mix(vec3(.01,.10,.15),vec3(.002,.012,.06),smoothstep(.0,.68,depth));
   day = mix(day,water,ocean);
+  float reliefLight=1.;
   if (localCoast) {
     vec2 delta = degrees-coastFrame.xy;
     delta.x -= 360.*floor(delta.x/360.+.5);
@@ -245,10 +247,10 @@ void main() {
     day = mix(day,mix(sea,land,shore),weight);
     ocean = mix(ocean,1.-shore,weight*max(fill,1.-shore));
     night *= 1.-weight*(1.-shore);
-    // Signed ETOPO5 posts and the local gradient, over land and sea.
+    // Signed survey posts, or the resident ETOPO5 grid while streaming.
     vec2 d=degrees-elevationFrame.xy;
     d.x-=360.*floor(d.x/360.+.5);
-    vec2 grid=d*vec2(1.,-1.)/elevationFrame.z;
+    vec2 grid=d*vec2(1.,-1.)/elevationFrame.zw;
     vec4 post=texture2D(elevationMap,.5+grid);
     float h=dot(post.rg,vec2(65280.,255.))-12000.;
     float amount=(1.-smoothstep(.325,.498,max(abs(grid.x),abs(grid.y))))
@@ -261,12 +263,15 @@ void main() {
     vec3 relief=mix(mix(day,upland,.31),mix(day,seabed,.71),ocean);
     // Isolines use the actual interpolated grid. Suppress them below one
     // pixel, on inland water, and on flat areas between identical posts.
-    float spacing=mix(50.,250.,smoothstep(.004,.035,dist));
+    float spacing=mix(fineRelief?10.:50.,250.,smoothstep(.004,.035,dist));
     float derivative=fwidth(h)/spacing;
     float isoline=abs(fract(h/spacing+.5)-.5);
     float ink=(1.-smoothstep(.0,max(.0001,derivative*1.35),isoline))
               *smoothstep(.0006,.002,derivative)*(1.-smoothstep(.12,.32,derivative));
     relief*=1.+shade-.20*ink;
+    // Keep fine local shadowing through the satellite blend without
+    // drawing artificial contour lines over the photographic layer.
+    if(fineRelief)reliefLight+=.32*shade*amount*(1.-inlandWater)*(1.-ocean);
     day=mix(day,relief,amount*(1.-inlandWater));
     night*=1.-.4*amount*ocean;
   }
@@ -296,7 +301,7 @@ void main() {
     float nearHit=eyeNorm/max(1.e-9,dot(rd,rd)*farHit);
     vec3 localHit=(satelliteAxes*ray)*(6378137.*nearHit);
     vec4 survey=satelliteNear(uv,vec3(localHit.x,0.,localHit.z));
-    day=mix(day,survey.rgb,survey.a);
+    day=mix(day,survey.rgb*reliefLight,survey.a);
     // Sentinel-2 supplies colour. Land/water selection remains geodetic.
     ocean*=1.-survey.a*.8;
     grain*=1.-survey.a*.9;
@@ -610,6 +615,7 @@ export class Orbit {
   get altitude() { return this.distance; }
   // Scale at the optical axis on the tangent plane, in CSS pixels.
   get metresPerPixel(){return 2*this.halfView*this.distance/Math.max(1,this.canvas.clientHeight);}
+  get reliefStatus(){return this.ground.reliefStatus;}
   get centre() { return {lat:this.lat,lon:wrapLongitude(this.lon)}; }
   // The bay borrows the orbital maps. Only the atlas owns their lifetime.
   get bayMaps() { return {day:this.dayMap,night:this.nightMap,noise:this.noise}; }

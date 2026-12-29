@@ -1,5 +1,6 @@
 import * as T from 'three';
-import {geoToECEF,wrapLongitude} from './geo.ts';
+import {wrapLongitude} from './geo.ts';
+import {groundECEF} from './earthDatum.ts';
 import {cityIndexes,cityPaving,type CitySurvey} from './planetObstacles.ts';
 import {worldCover} from './worldCover.ts';
 import {fieldAt,groundAt} from './streamedRegions.ts';
@@ -236,7 +237,7 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
     const shape=profiles[form];
     const height=shape.height*style.scale*(row||form==='orchard'?.88+random()*.2:.61+random()*.57);
     const radius=shape.width*height*(.86+.25*random())*(distant?form==='spruce'?1.7:1.45:1);
-    const p=geoToECEF({lat,lon,altitude:sample.height});
+    const p=groundECEF({lat,lon,altitude:sample.height});
     const foot=new T.Vector3(p.x,p.y,p.z).applyMatrix4(chart.inverse);
     const matrix=new T.Matrix4().makeRotationY(tau*random()).scale(new T.Vector3(radius,height,radius)).setPosition(foot);
     const color=new T.Color(shape.color).multiplyScalar((.69+random()*.54)*(distant&&form!=='spruce'?.55:1));

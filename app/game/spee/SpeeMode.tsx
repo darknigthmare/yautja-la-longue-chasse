@@ -127,7 +127,6 @@ function Atlas({f,game}:View) {
       {!chart&&<>
       {!probe&&unplanned?<small>Choisis un repère de vol ou décolle sans destination.</small>:f.probe?<div className={css.probe}>
         {f.canPlan&&<small>{!earth?(hasBodyDEM(id)?'Relief mesuré':'Relief simulé')+' · longitude positive à l’est':f.custom?hasOSM(f.custom)?'Emprise OSM · pose sur aire sûre proche':f.custom.id.endsWith('~8')?'Relief du vol libre · rive estimée':'Point GPS classique · terrain simulé':'Eau ou côte incertaine · pose indisponible'}</small>}
-        {f.coarse!==null&&!hasOSM(f.position)&&<small>ETOPO1 · maille 1° ≈ {Math.round(f.coarse)} m</small>}
         <button className={css.nearest} onClick={()=>game.select(f.canPlan?f.probe!:site)}>
           {f.canPlan?earth?'Site proche · '+f.probe.name:'Centrer sur '+f.probe.name:'Recentrer sur '+site.name} ↗</button>
       </div>:<div className={css.local}>

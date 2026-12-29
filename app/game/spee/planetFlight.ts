@@ -19,7 +19,8 @@ import {fieldKit} from './fieldKit.ts';
 import {trunkAt} from './earthForest.ts';
 import {fittingAt,supportAt} from './streetLayout.ts';
 import {baseBlocks,baseRoof,bays,walkSurface} from './fieldHabitat.ts';
-import { hasPlanetDEM, withoutPlanetDEM } from './planetDEM.ts';
+import { undulation } from './earthDatum.ts';
+import { hasPlanetDEM, withoutPlanetDEM, withOriginalHeights } from './planetDEM.ts';
 import { entryHeat, MAX_GRADE, operationInfo, ORBIT, SCAN_COST, SCAN_RADIUS, surveyPost,
   type FlightOperation } from './planetOperation.ts';
 import { WGS84, wrapLongitude } from './geo.ts';
@@ -565,7 +566,7 @@ function horizontalStep(s:PlanetFlight,c:FlightControls,limit:number,dt:number,p
 }
 
 function sweep(s:PlanetFlight,altitude:number,distance:number,path:ReturnType<typeof inverseGeo>|null,
-  arrived:boolean|null,course=s.course){
+  arrived:boolean|null,course=s.course,offset?:number){
   const origin=s.altitude;
   // Below the highest possible terrain, sweep short sections of the
   // projected geodesic instead of checking only the end of a time warp.
@@ -576,7 +577,10 @@ function sweep(s:PlanetFlight,altitude:number,distance:number,path:ReturnType<ty
     const p=advanceGeo(s,course,length/pieces);
     const next=arrived&&piece===pieces?s.target!:p;
     const ground=height(next);
-    const y=origin+(altitude-origin)*piece/pieces;
+    // In the upper atmosphere an inertial coast keeps ellipsoidal height,
+    // even over a changing geoid. At low altitude the pilot holds MSL.
+    const delta=offset===undefined?0:offset-undulation(next.lat,next.lon);
+    const y=origin+(altitude-origin)*piece/pieces+delta;
     const deck=y-ground<2000?roof(next):null;
     if(length&&deck!==null&&Math.max(s.altitude,y)<deck+FLOOR-.001){
       // A facade is a wall, not a step in the height field. Hold the last
@@ -714,36 +718,39 @@ function stickMotion(s:PlanetFlight,c:FlightControls,wall:number,dt:number,spec:
   }
   const altitude=s.altitude+(s.vertical+up)*dt*.5;
   const dx=(oldEast+east)*dt*.5,dz=(oldNorth+north)*dt*.5;
-  const distance=Math.hypot(dx,dz)*WGS84.a/(WGS84.a+(altitude+s.altitude)*.5);
+  const offset=undulation(s.lat,s.lon);
+  const distance=Math.hypot(dx,dz)*WGS84.a/(WGS84.a+(altitude+s.altitude)*.5+offset);
   return {heading,pitch,roll,east,north,up,distance,altitude,bearing:Math.atan2(dx,dz)};
 }
 
 /** Resolve the crossing in wall time. Evaluate trial steps from the same
  * state, then apply one position, orientation and velocity update. */
 function flyManual(s:PlanetFlight,c:FlightControls,seconds:number,linked:boolean,spec:FlagshipHullSpec){
-  if(linked&&s.altitude>=ATMOSPHERE&&s.vertical>0)return {wall:0,simulated:0,crossed:true};
+  if(linked&&s.altitude+undulation(s.lat,s.lon)>=ATMOSPHERE-1e-8&&s.vertical>0)return {wall:0,simulated:0,crossed:true};
   const moving=s.speed||s.vertical||c.forward||c.right||c.lift;
   s.rate=moving&&!s.braking?Math.min(caps[s.fast],manualLimits(s).rate):1;
   const count=Math.ceil(seconds*s.rate/.25),slice=seconds/count;
   for(let i=0;i<count;i++){
     let wall=slice;
     let v=stickMotion(s,c,wall,wall*s.rate,spec);
-    const crossed=linked&&s.altitude<=ATMOSPHERE&&v.altitude>=ATMOSPHERE&&v.up>0;
+    const shift=s.altitude>12000?undulation(s.lat,s.lon):undefined;
+    const ceiling=ATMOSPHERE-(shift??0);
+    const crossed=linked&&s.altitude<=ceiling&&v.altitude>=ceiling&&v.up>0;
     if(crossed){
       let lo=0,hi=wall;
       for(let j=0;j<36;j++){
         const mid=(lo+hi)*.5;
-        if(stickMotion(s,c,mid,mid*s.rate,spec).altitude<ATMOSPHERE)lo=mid;
+        if(stickMotion(s,c,mid,mid*s.rate,spec).altitude<ceiling)lo=mid;
         else hi=mid;
       }
       wall=hi;v=stickMotion(s,c,wall,wall*s.rate,spec);
-      v.altitude=ATMOSPHERE;
+      v.altitude=ceiling;
     }
     s.heading=v.heading;s.pitch=v.pitch;s.roll=v.roll;
     s.speed=Math.hypot(v.east,v.north);
     if(s.speed)s.course=compass(Math.atan2(v.east,v.north));
     s.vertical=v.up;
-    sweep(s,v.altitude,v.distance,null,false,v.bearing);
+    sweep(s,v.altitude,v.distance,null,false,v.bearing,shift);
     if(crossed){
       const used=i*slice+wall;
       return {wall:used,simulated:used*s.rate,crossed:true};
@@ -970,6 +977,15 @@ function rebaseHere(s:PlanetFlight,spec:FlagshipHullSpec):void {
   }
 }
 
+/** Validate historical flights in the source datum and migrate a detached
+ * copy. Never accept an arbitrary altitude on the strength of the AGL alone. */
+export function convertSurveyFlight(value:unknown,spec:FlagshipHullSpec=CLASSIC_HULL){
+  if(!withOriginalHeights(()=>isPlanetFlight(value,spec)))return;
+  const fixed=structuredClone(value) as PlanetFlight;
+  rebasePlanetFlight(fixed,spec);
+  if(isPlanetFlight(fixed,spec))return fixed;
+}
+
 function migrateFlight(value:unknown,legacy:boolean,spec:FlagshipHullSpec) {
   // A v2 bookmark from the earlier harbour survey is valid only against
   // the previous shoreline. Recheck its entire structure before migrating.
@@ -1012,7 +1028,7 @@ export function restoreFlight(spec:FlagshipHullSpec=CLASSIC_HULL,read?:(owner:un
     const record=JSON.parse(text);
     if(current===null&&record?.version===1)return migrateFlight(record.state,true,spec);
     if(current!==null&&record?.version===2){
-      const state=withoutPlanetDEM(()=>isPlanetFlight(record.state,spec)?record.state:migrateFlight(record.state,false,spec));
+      const state=withoutPlanetDEM(()=>isPlanetFlight(record.state,spec)?record.state:convertSurveyFlight(record.state,spec)??migrateFlight(record.state,false,spec));
       if(state&&(hasPlanetDEM()||state.recall&&!state.recall.dynamic))rebasePlanetFlight(state,spec);
       if(isPlanetFlight(state,spec)){
         resumePassage(state,record.passage);

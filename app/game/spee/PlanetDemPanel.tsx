@@ -1,18 +1,21 @@
 'use client';
 
 import {useState,type ChangeEvent} from 'react';
-import {planetDemStatus,selectPlanetDEM,selectPlanetTerrarium} from './planetDEM';
+import {altimetry,geoidCredit} from './earthDatum';
+import {planetDemStatus,selectPlanetDEM,selectPlanetTerrarium,type HgtDatum} from './planetDEM';
 import {chooseRelief} from './earthSources';
 import {hgtAt} from './planetDemWindow';
 import {terrariumAt} from './planetTerrarium';
 import {scanStatus,selectScans} from './planetScans';
 import css from './PlanetDemPanel.module.css';
 
-export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position?:{lat:number;lon:number}}) {
+export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position?:{lat:number;lon:number;altitude?:number}}) {
+  const fix=position?.altitude===undefined?undefined:altimetry({...position,altitude:position.altitude});
   const hgt=position&&hgtAt(position.lat,position.lon);
   const xyz=position&&[9,12,14,20].map(z=>terrariumAt(position.lat,position.lon,z)).filter(Boolean);
   const [scans,setScans]=useState(scanStatus);
   const [status,setStatus]=useState(planetDemStatus);
+  const [datum,setDatum]=useState<HgtDatum>(status.hgtDatum);
   const [error,setError]=useState('');
   function meshes(event?:ChangeEvent<HTMLInputElement>){
     const input=event?.currentTarget;
@@ -31,8 +34,8 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
     const input=event?.currentTarget;
     if(locked||(input&&!input.files?.length))return;
     try {
-      const apply=png?selectPlanetTerrarium:selectPlanetDEM;
-      apply(input?.files??null);
+      if(png)selectPlanetTerrarium(input?.files??null);
+      else selectPlanetDEM(input?.files??null,datum);
       setStatus(planetDemStatus());
       setError('');
     } catch(reason) {
@@ -47,7 +50,22 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       {' · '}{(status.world.bytes/1048576).toFixed(1)} Mio
       {status.world.loading?' · Lecture en cours':status.world.pending?' · Activation en vol':''}
       {status.world.errors>0?' · Relief de secours disponible':''}</p>
-    <p>Choisis un dossier ou plusieurs fichiers .hgt décompressés, à 0,5, 1 ou 3 secondes d’arc.</p>
+    {fix&&<p data-geoid-spacing={fix.minutes}>
+      <strong>Altitude du pilote · Terre</strong><br/>
+      Mer H ≈ {fix.msl.toFixed(2)} m<br/>
+      Géoïde N ≈ {fix.n.toFixed(2)} m · EGM2008 {fix.minutes.toLocaleString('fr-FR')}′<br/>
+      Ellipsoïde WGS84 h ≈ {fix.h.toFixed(2)} m<br/>
+      h = H + N · {geoidCredit}
+    </p>}
+    <p>Choisis un dossier ou plusieurs fichiers .hgt décompressés, à 0,5, 1 ou 3 secondes d’arc. Vérifie la référence des hauteurs auprès du fournisseur. Le jeu les raccorde à EGM2008.</p>
+    <label className={css.datum}>Hauteurs du prochain dossier HGT
+      <select value={datum} disabled={locked} onChange={event=>setDatum(event.target.value as HgtDatum)}>
+        <option value="EGM96">EGM96 · SRTM</option>
+        <option value="EGM2008">EGM2008 · Copernicus</option>
+        <option value="WGS84">WGS84 · ellipsoïde</option>
+      </select>
+    </label>
+    {!!status.total&&<p data-hgt-datum={status.hgtDatum}>Dossier indexé · {status.hgtDatum}</p>}
     <p data-testid="planet-dem-hgt-name">{hgt?'Dalle sous la coque':'Exemple de nom'} · <code>{hgt??'N43E007.hgt'}</code></p>
     <p>Les données restent sur ton appareil. La lecture suit ta position en vol. La sélection remplace le lot précédent et dure jusqu’au retour à l’atlas.</p>
     <div className={css.tools}>

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {geoToECEF} from './geo.ts';
+import {groundECEF} from './earthDatum.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import {linkAt} from './tunnelSurvey.ts';
 import {passageLevel,type Crossing,type Underground} from './planetPassage.ts';
@@ -220,7 +220,7 @@ export class PassageView {
     const back=Math.cos(-camera.rotation.y-heading)<0;
     const exit=back?c.start:c.end;
     const point=linkAt(c.path,exit.d);
-    const {x,y,z}=geoToECEF({...point,altitude:exit.altitude});
+    const {x,y,z}=groundECEF({...point,altitude:exit.altitude});
     const origin=new T.Vector3(x,y,z).applyMatrix4(here.inverse);
     const normal=new T.Vector3(Math.sin(point.heading),0,-Math.cos(point.heading)).multiplyScalar(back?-1:1);
     this.plane.setFromNormalAndCoplanarPoint(normal,origin);

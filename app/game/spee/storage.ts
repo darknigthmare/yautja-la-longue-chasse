@@ -8,7 +8,7 @@ import {archiveSize,SHELF_BYTES,SHELF_COUNT,systems,systemReport,validPage,type 
 import { resettleExo,validWorks } from './exoSurface';
 import { createHerd } from './wildlife';
 import verdant from '../data/islesVerdantWorldV1.json' with {type:'json'};
-import {isPlanetFlight} from './planetFlight';
+import {convertSurveyFlight,isPlanetFlight} from './planetFlight';
 import {withoutPlanetDEM} from './planetDEM';
 import {beginDocking} from './docking';
 import { expeditionHull, selectedHullId } from './hull';
@@ -78,6 +78,11 @@ export function migrateSpeeState(value: unknown): SpeeState {
   // Never touch the caller's record: the slot keeps its bytes until the next save.
   const {space} = state as Partial<SpeeState>;
   if (space?.exo) { state = structuredClone(state); resettleExo((state as SpeeState).space!); }
+  if(space?.order==='surface'&&isSpeeState(state)&&state.sortie!==undefined){
+    const flight=state.sortie,hull=expeditionHull(state);
+    const converted=withoutPlanetDEM(()=>isPlanetFlight(flight,hull)?undefined:convertSurveyFlight(flight,hull));
+    if(converted)state={...state,sortie:converted};
+  }
   checkState(state,value.version === 1);
   return state;
 }

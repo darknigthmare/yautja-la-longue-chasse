@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {undulation} from '../app/game/spee/earthDatum.ts';
 import assert from 'node:assert/strict';
 import {
   demDetail, updatePlanetDEM, closePlanetDEM, planetDemRevision,
@@ -48,6 +49,8 @@ async function load(p){
   await settle();
   return updatePlanetDEM(p)||first;
 }
+const adjust=({lat,lon},raw)=>raw+undulation(lat,lon,'EGM96')-undulation(lat,lon);
+
 test('The HGT folder only indexes metadata, then reads bounded strips around a moving aircraft',async t=>{
   t.after(closePlanetDEM);
   const a=tile('N24E009.hgt',(x,y)=>x+y,3600);
@@ -76,7 +79,7 @@ test('The HGT folder only indexes metadata, then reads bounded strips around a m
   assert.ok(a.stats.total<a.size/3);
   assert.ok(planetDemStatus().bytes<2.5*1024**2);
   assert.deepEqual(demDetail(sahara.lat,sahara.lon),{height:4320,weight:1,resolutionM:31,source:'HGT local'});
-  assert.equal(surfacePoint(sahara.lat,sahara.lon).height,4320);
+  near(surfacePoint(sahara.lat,sahara.lon).height,adjust(sahara,4320));
   near(demDetail(24.3001,9.5002).height,4320.36);
   assert.equal(demDetail(24.75,9.75),null);
   const reads=a.stats.reads;

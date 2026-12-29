@@ -10,10 +10,12 @@ import {waterRevision} from './streamedRegions.ts';
 import {earthReliefCredit,updateWorldRelief,worldRelief} from './earthRelief2022.ts';
 import {surfaceWater,updateSurfaceWater} from './earthWater.ts';
 import {settlements,updateSettlements} from './earthSettlement.ts';
+import {geoid,updateGeoid,releaseGeoid,verticalBytes,undulation,residentGeoid} from './earthDatum.ts';
 import {earthBudget} from './earthBudget.ts';
 import { createTerrarium } from './planetTerrarium.ts';
 import { createDemStream, demDistances, demKey as key, type DemPosition, type DemCrop } from './planetDemWindow.ts';
 
+export type HgtDatum='EGM96'|'EGM2008'|'WGS84';
 export type DemDetail = { height:number; weight:number; resolutionM:number; source:string };
 type Tile = { south:number; west:number; samplesPerDegree:number; blocks:string[] };
 type Manifest = {
@@ -123,10 +125,20 @@ export function createDemAtlas(manifest:Manifest, budgetBytes = 4 * 1024 * 1024)
     }
     tiles.set(id, {id:id + builtins.length, columns:n, rows:n, samplesPerDegree:n, blocks});
   }
-  return rasterSampler(tiles,manifest.source,budgetBytes,true);
+  return rasterSampler(tiles,manifest.source,budgetBytes,true,manifest.datum);
 }
 
-function rasterSampler(tiles:Map<number,Grid>,source:string,budgetBytes:number,includeRegional:boolean) {
+// Normalise each contributing survey before the edge/void fade. Correcting
+// a finished blend would also shift its Copernicus and NOAA components.
+function convert(hit:DemDetail|null,lat:number,lon:number,datum:string,canonical:boolean) {
+  if(hit&&canonical&&(datum==='EGM96'||datum==='WGS84')){
+    const sample=suppressed?residentGeoid:undulation;
+    hit.height+=(datum==='WGS84'?0:sample(lat,lon,'EGM96'))-sample(lat,lon);
+  }
+  return hit;
+}
+
+function rasterSampler(tiles:Map<number,Grid>,source:string,budgetBytes:number,includeRegional:boolean,datum:string) {
   const cache = new Map<number, Block>();
   let decodes = 0, evictions = 0, newest = -1;
   function get(grid:Grid, column:number, row:number) {
@@ -183,7 +195,7 @@ function rasterSampler(tiles:Map<number,Grid>,source:string,budgetBytes:number,i
     return {height,weight:smooth(confidence),resolutionM:Math.round(111320/grid.samplesPerDegree),source};
   }
 
-  function regional(lat:number, lon:number) {
+  function regional(lat:number, lon:number,canonical:boolean) {
     for (const grid of builtins) {
       const x = (lon - grid.raw.west) * grid.samplesPerDegree;
       const y = (grid.raw.north - lat) * grid.samplesPerDegree;
@@ -191,7 +203,7 @@ function rasterSampler(tiles:Map<number,Grid>,source:string,budgetBytes:number,i
       if (edge <= 0) continue;
       const result = interpolate(grid,x,y,grid.label);
       if (result) result.weight *= smooth(edge / (fade * grid.samplesPerDegree));
-      return result;
+      return convert(result,lat,lon,grid.raw.datum,canonical);
     }
     return null;
   }
@@ -229,12 +241,12 @@ function rasterSampler(tiles:Map<number,Grid>,source:string,budgetBytes:number,i
     return { height:total / valid, weight:smooth(edge/fade) * valid/sum, resolutionM, source };
   }
 
-  function sample(lat:number,lon:number):DemDetail|null {
+  function sample(lat:number,lon:number,canonical=false):DemDetail|null {
     if (!Number.isFinite(lat) || Math.abs(lat) >= 90 || !Number.isFinite(lon)) return null;
     lon = wrapLongitude(lon);
-    const hit = tiles.size ? local(lat,lon) : null;
+    const hit = tiles.size ? convert(local(lat,lon),lat,lon,datum,canonical) : null;
     if (!includeRegional || (hit && hit.weight >= 1)) return hit;
-    const backup = regional(lat,lon);
+    const backup = regional(lat,lon,canonical);
     if (!hit || !backup) return hit ?? backup;
     const rest = backup.weight * (1-hit.weight), weight = rest + hit.weight;
     return { ...hit, height:(hit.height*hit.weight + backup.height*rest)/weight, weight };
@@ -252,20 +264,40 @@ export const demCacheStats = atlas.stats;
 const stream=createDemStream(halo);
 const online=createTerrarium(undefined,undefined,earthBudget);
 let current:{lat:number;lon:number;sample:typeof atlas.sample}|undefined;
+let hgtDatum:HgtDatum='EGM96';
 let suppressed=false;
+let original=false;
+/** Only for a verified pre-geoid bookmark. Never change current flight
+ * state until the complete record has passed the earlier terrain check. */
+export function withOriginalHeights<T>(fn:()=>T) {
+  const previous=original;
+  original=true;
+  try{return fn();}finally{original=previous;}
+}
 /** Moves with everything that changes the ground: local and online relief, and mapped water. */
-export const terrainRevision=()=>stream.revision()+online.revision()+worldRelief.revision()+surfaceWater.revision();
-export const planetDemRevision=()=>terrainRevision()+waterRevision();
+export const terrainRevision=()=>stream.revision()+online.revision()+worldRelief.revision()+surfaceWater.revision()+geoid.revision();
+export function planetDemRevision(){
+  const rev=terrainRevision()+waterRevision();
+  // Keep the live counter monotone. Portable and historical surfaces have
+  // separate cache keys and must never leak street heights into live play.
+  return original?-3-2*rev-Number(suppressed):suppressed?-2:rev;
+}
 export function planetDemStatus(){
   const local=stream.status(),cloud=online.status();
-  return {...local,world:worldRelief.status(),water:surfaceWater.status(),online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
+  return {...local,hgtDatum,world:worldRelief.status(),vertical:verticalBytes(),water:surfaceWater.status(),online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
     pngFiles:cloud.files,levels:cloud.levels,terrariumBytes:cloud.bytes,
     pending:local.pending||cloud.pending,loading:local.loading||cloud.loading};
 }
 export const setPlanetDEMOnline=online.toggle;
 export const selectPlanetTerrarium=(files:ArrayLike<File>|null)=>online.select(files);
-export const selectPlanetDEM=stream.select;
-export const hasPlanetDEM=()=>!suppressed&&(!!current||online.hasData()||worldRelief.hasData()||surfaceWater.hasData());
+export function selectPlanetDEM(files:ArrayLike<File>|null,datum:HgtDatum='EGM96'){
+  if(!['EGM96','EGM2008','WGS84'].includes(datum))throw RangeError('Référence HGT inconnue');
+  // Replace the convention only after a successful index. A window already
+  // published retains its transform until the next eligible update.
+  stream.select(files);
+  hgtDatum=files?datum:'EGM96';
+}
+export const hasPlanetDEM=()=>!suppressed&&(!!current||geoid.hasData()||online.hasData()||worldRelief.hasData()||surfaceWater.hasData());
 
 // A portable flight record is checked against the permanently resident
 // map. A late observation is installed by rebasePlanetFlight afterwards.
@@ -279,10 +311,11 @@ export function withoutPlanetDEM<T>(read:()=>T):T {
 
 export function updatePlanetDEM(p:DemPosition):boolean {
   const globalChange=updateWorldRelief(p),bankChange=updateSurfaceWater(p);
+  const verticalChange=updateGeoid(p);
   updateSettlements(p);
   const networkChange=online.update(p);
   const result=stream.update(p);
-  if(result===undefined)return networkChange||globalChange||bankChange;
+  if(result===undefined)return networkChange||globalChange||bankChange||verticalChange;
   current=undefined;
   if(result) {
     const tiles=new Map<number,Grid>();
@@ -290,16 +323,16 @@ export function updatePlanetDEM(p:DemPosition):boolean {
       tiles.set(id,{id,columns:n,rows:n,samplesPerDegree:n,crop});
     }
     current={lat:(result.y+.5)/10,lon:(result.x+.5)/10,
-      sample:rasterSampler(tiles,'HGT local',0,false).sample};
+      sample:rasterSampler(tiles,'HGT local',0,false,hgtDatum).sample};
   }
   return true;
 }
 
 export function closePlanetDEM() {
-  stream.select(null);
+  selectPlanetDEM(null);
   online.toggle(false);
   updatePlanetDEM({lat:0,lon:0,agl:2000000,onFoot:false,landing:false});
-  surfaceWater.close();settlements.close();worldRelief.close();
+  surfaceWater.close();settlements.close();worldRelief.close();releaseGeoid();
   clearBasins();clearCoast();clearRivers();clearLakes();
 }
 
@@ -310,8 +343,8 @@ function combine(hit:DemDetail|null,backup:DemDetail|null):DemDetail|null {
   return {...hit,height:(hit.height*hit.weight+backup.height*rest)/weight,weight};
 }
 
-function permanentAndOnline(lat:number,lon:number){
-  const local=atlas.sample(lat,lon);
+function permanentAndOnline(lat:number,lon:number,canonical:boolean){
+  const local=atlas.sample(lat,lon,canonical);
   if(suppressed)return local;
   const detail=!online.hasData()?local:online.isLocal()?combine(online.sample(lat,lon),local):
     local?.weight===1?local:combine(local,online.sample(lat,lon));
@@ -320,17 +353,23 @@ function permanentAndOnline(lat:number,lon:number){
 
 /** WGS84 degrees in, heights in metres relative to the source geoid.
  * Apply weight to the difference between this height and the global survey. */
-export function demDetail(lat:number,lon:number):DemDetail|null {
+export function demDetail(lat:number,lon:number){return survey(lat,lon,false);}
+
+/** The local HGT reader defaults to the standard SRTM convention (EGM96).
+ * Untagged Terrarium and ETOPO heights stay at their supplied sea level. */
+export function groundDetail(lat:number,lon:number){return survey(lat,lon,!original);}
+
+function survey(lat:number,lon:number,canonical:boolean):DemDetail|null {
   if(current&&!suppressed&&Number.isFinite(lon)) {
     const edge=.15-Math.max(Math.abs(lat-current.lat),Math.abs(wrapLongitude(lon-current.lon)));
     if(edge>0){
-      const hit=current.sample(lat,lon);
+      const hit=current.sample(lat,lon,canonical);
       if(hit){
         hit.weight*=smooth(edge/fade);
         if(hit.weight>=1)return hit;
-        return combine(hit,permanentAndOnline(lat,lon));
+        return combine(hit,permanentAndOnline(lat,lon,canonical));
       }
     }
   }
-  return permanentAndOnline(lat,lon);
+  return permanentAndOnline(lat,lon,canonical);
 }

@@ -1,4 +1,6 @@
 import test from 'node:test';
+import {undulation} from '../app/game/spee/earthDatum.ts';
+import {demDetail} from '../app/game/spee/planetDEM.ts';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {cutAhead,cutRevision,depthAt,setCuts,validCuts,withCuts} from '../app/game/spee/earthCuts.ts';
@@ -89,12 +91,14 @@ test('A streamed HGT is excavated once, without changing its stored elevation',a
     await new Promise(resolve=>setTimeout(resolve,1));
   }
   updatePlanetDEM(observer);
-  near(point(site).height,257);
+  const delta=undulation(site.lat,site.lon,'EGM96')-undulation(site.lat,site.lon);
+  near(point(site).height,257+delta);
   withCuts([site],()=>{
-    near(point(site).height,255.4);
+    near(point(site).height,255.4+delta);
+    near(demDetail(site.lat,site.lon).height,257);
     near(withoutPlanetDEM(()=>point(site).height),base-1.6);
   });
-  near(point(site).height,257);
+  near(point(site).height,257+delta);
 });
 
 test('Earth is protected, including on dry land. A version 14 cut remains walkable after saving',t=>{

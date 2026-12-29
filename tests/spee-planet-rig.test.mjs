@@ -1,4 +1,6 @@
 import {test} from 'node:test';
+import {geoToENU} from '../app/game/spee/geo.ts';
+import {ellipsoidal} from '../app/game/spee/earthDatum.ts';
 import {flagshipHull} from '../app/game/systems/flagshipHulls.ts';
 const feral=flagshipHull('feral-spaceship');
 import assert from 'node:assert/strict';
@@ -28,8 +30,15 @@ test('the parked hull stays at the same geodetic fix across a pole and the date 
   ]){
     const observer=advanceGeo(anchor,anchor.heading,-9);
     const {position,quaternion}=parkedPose(observer,anchor,0);
-    assert.ok(Math.abs(position.length()-9)<1e-6);
-    assert.ok(position.y<0&&Math.abs(position.y)<1e-5);
+    const fix=p=>ellipsoidal({...p,altitude:0});
+    const {east,north,up}=geoToENU(fix(anchor),fix(observer));
+    assert.ok(position.distanceTo(new Vector3(east,up,-north))<1e-6);
+    // Nine geodesic metres on the ellipsoid, then lift each endpoint
+    // separately to sea level (the sea need not be level in WGS84).
+    const chord=geoToENU({...anchor,altitude:0},{...observer,altitude:0});
+    assert.ok(Math.abs(Math.hypot(chord.east,chord.north,chord.up)-9)<1e-6);
+    const sag=position.y-(fix(anchor).altitude-fix(observer).altitude);
+    assert.ok(sag<0&&Math.abs(sag)<1e-5);
     const rear=new Vector3(0,0,1).applyQuaternion(quaternion);
     assert.ok(rear.dot(position.normalize())<-.9999999);
   }

@@ -144,10 +144,7 @@ import {planetStreets} from './planetStreets';
 import {waitAtRefuge} from './earthFlood';
 import {selectScans} from './planetScans';
 import {localities,updateLocalities} from './earthPlaces';
-import {settlements,updateSettlements} from './earthSettlement';
 import {worldCover} from './worldCover';
-import {surfaceWater,updateSurfaceWater} from './earthWater';
-import {updateWorldRelief,worldRelief} from './earthRelief2022';
 import {updatePlanetDEM,closePlanetDEM,planetDemRevision} from './planetDEM';
 import {PlanetEcology,ecologySight,type EcologySight} from './planetEcology';
 import {archiveEntries,fieldRecord,framePrint,persistJournal,restoreJournal,type FieldRecord} from './planetJournal';
@@ -163,7 +160,8 @@ import { stableState, rebasePlanetFlight, observeFlight, dayFlight, flightAction
 import { SolarView } from './SolarView';
 import { BODY, julianDay } from './solar';
 import { hasOSM } from './osm';
-import { createElevation, elevationMSL } from './elevation';
+import {pinSurvey} from './atlasRelief';
+import { createElevation } from './elevation';
 import { type Insertion } from './physics';
 import {holdLandmarks,landmarkUnder} from './exoLandmarks';
 import { HearingSlot,rejoinClan,faced,hear,honorRank,leaveClan,pursued,redeem,shunned,summons,type HearingAct } from './exoHonor';
@@ -1671,6 +1669,7 @@ export class Expedition {
       canTransfer:!flight.drop&&!flight.release&&flight.deck!=='tunnel'&&flight.deck!=='train'&&!info.recall.active&&!info.operation.active&&!info.water&&!s.visited&&['hangar','cockpit','orbit'].includes(s.phase)&&!!planetarySite({...flight,altitude:0})}:null;
     const resumeFlight=this.flightBackup?{lat:this.flightBackup.lat,lon:this.flightBackup.lon,altitude:this.flightBackup.altitude}:null;
     const groundPoint=this.onGlobe&&earth&&!this.solarOpen?surfacePoint(pos.lat,pos.lon):null;
+    const survey=groundPoint?pinSurvey(pos,groundPoint.height):null;
     // Avoid copying the hunter’s records on every HUD update.
     const beacon=s.space&&courier(s.space);
     const hudState=!this.paused&&s.space&&(s.space.derelicts||s.space.biosphere||s.space.systemArchive||s.space.cityMemory)?
@@ -1702,7 +1701,7 @@ export class Expedition {
       photo:!!this.framing,photoStatus:this.photoStatus,
       conditions:weather(site,jd),clues,seen:s.tracker&&!s.wildlife&&m?visibleClue(s,m):undefined,id,spec:profile(id),crossing:cruising(s),audible:this.audible,
       canSwitch:this.canPlan&&s.location==='earth',samples:m?.samples??[],jd,arc,elapsedRate:rate(s,m),osm,goal:dest,
-      elevation:relief&&this.onGlobe&&bridge?relief.originMSL+bridge.pad.y:relief?.originMSL,elevationSource:relief?.source,resolution:relief?.resolutionM,coarse:earth&&this.onGlobe&&!site.fictional?elevationMSL(pos.lat,pos.lon):null,
+      elevation:relief&&this.onGlobe&&bridge?relief.originMSL+bridge.pad.y:relief?.originMSL,elevationSource:relief?.source,resolution:relief?.resolutionM,survey,
       daylight:surfaceSun(site,jd).y>0,air:worldAir(id,altitude),
       rescue,pad:m?.pad,conflict:this.onGlobe&&osm&&this.canPlan&&!probe&&!bridge?m?.landing(0,0):null,site,atlas:!this.active,globe:this.onGlobe,canPlan:this.canPlan,
       paused:this.paused,mapWarning:this.mapWarning,refusal:this.refusal,problem:this.problem,started:this.started,revision:this.store.revision,
@@ -2486,8 +2485,11 @@ export class Expedition {
             const orbit=this.world.orbit,target=orbit.altitude<=30000?orbit.centre:this.pin;
             worldCover.update({lat:target.lat,lon:target.lon,agl:orbit.altitude,landing:false,onFoot:false,
               auto:this.selectedGround&&orbit.altitude>30000,target});
-            const position={lat:target.lat,lon:target.lon,agl:Math.min(orbit.altitude,140000),landing:false,onFoot:false};
-            updateWorldRelief(position);updateSurfaceWater(position);updateSettlements(position);
+            // The chosen point can warm the coarsest 2 × 2 window while
+            // still in space. Refinement follows the zoom, always sharing
+            // the flight cache and its throttling and offline preferences.
+            const preview=this.selectedGround?85000:140000;
+            updatePlanetDEM({lat:target.lat,lon:target.lon,agl:Math.min(orbit.altitude,preview),landing:false,onFoot:false});
             if(this.selectedGround||orbit.altitude<160000)updateLocalities(target,0,now);
           }
           if(view===this.world.orbit&&planetStreets.status().mode!=='off'){
@@ -2718,8 +2720,9 @@ export class Expedition {
     this.events.abort();
     this.inputs.dispose();
     this.rememberFlight();this.globalView?.dispose();
-    if(this.globeFlight){setCuts();closePlanetDEM();selectScans(null);}
-    worldCover.toggle(false);worldCover.clear();surfaceWater.close();settlements.close();worldRelief.close();localities.close();planetStreets.close();
+    if(this.globeFlight){setCuts();selectScans(null);}
+    closePlanetDEM();
+    worldCover.toggle(false);worldCover.clear();localities.close();planetStreets.close();
     this.solar?.dispose();
     this.siege?.view.dispose();this.table?.view.dispose();this.chamberView?.dispose();
     this.sound.dispose();

@@ -58,8 +58,8 @@ export class StreetTrains{
     const transform=source?new T.Matrix4().multiplyMatrices(chart.inverse,source.matrix):new T.Matrix4();
     const m=new T.Matrix4(),x=new T.Vector3(),y=new T.Vector3(),z=new T.Vector3();
     const set=(p:Position)=>{
-      const foot=source!.foot(p.x,p.z),k=1+p.height/foot.length;
-      return new T.Vector3(p.x*k,foot.y+p.height,p.z*k).applyMatrix4(transform);
+      const foot=source!.foot(p.x,p.z),h=p.height+foot.offset;
+      return new T.Vector3(p.x*(1+h/foot.length),foot.y+p.height*foot.up,p.z+h*foot.south).applyMatrix4(transform);
     };
     if(source)for(const seam of network.seams){
       const road=source.project(seam.x,seam.z);

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {parcelAt,parcelTint} from './farmland.ts';
 import type { Visibility } from './Visibility.ts';
+import {undulation} from './earthDatum.ts';
 import { geoToECEF, WGS84 } from './geo.ts';
 import { surfacePoint, surfaceBiome } from './planetSurface.ts';
 import {paving,coverRevision} from './earthPaving.ts';
@@ -39,10 +40,14 @@ export function tangent(lat:number,lon:number) {
   const phi=lat*rad,lambda=lon*rad;
   const cp=Math.cos(phi),sp=Math.sin(phi),cl=Math.cos(lambda),sl=Math.sin(lambda);
   const c=geoToECEF({lat,lon,altitude:0});
+  // Solve the reference ellipsoid in binary64, then move the local
+  // coordinate origin along its normal to N. An altitude of zero in this
+  // chart means sea level, even in a region with negative undulation.
+  const geoidHeight=undulation(lat,lon);
   const matrix=new T.Matrix4().set(
-    -sl,cp*cl,sp*cl,c.x,
-     cl,cp*sl,sp*sl,c.y,
-      0,   sp,  -cp,c.z,
+    -sl,cp*cl,sp*cl,c.x+cp*cl*geoidHeight,
+     cl,cp*sl,sp*sl,c.y+cp*sl*geoidHeight,
+      0,   sp,  -cp,c.z+sp*geoidHeight,
       0,    0,    0,  1);
   const inverse=matrix.clone().invert();
   // Intersect a line parallel to the anchor's up axis with the ellipsoid.
@@ -59,16 +64,18 @@ export function tangent(lat:number,lon:number) {
     const length=Math.sqrt(gx*gx+gy*gy+gz*gz);
     const lat=Math.atan2(gz,Math.sqrt(gx*gx+gy*gy))/rad;
     const lon=Math.atan2(gy,gx)/rad;
-    return {lat,lon,length,linear,r,gz,y};
+    const offset=undulation(lat,lon);
+    const up=(linear+A*y)/length,south=(r*sp-gz*cp)/length;
+    return {lat,lon,length,linear,r,gz,offset,up,south,y:y+offset*up-geoidHeight};
   }
   function project(x:number,z:number) {
-    const {lat,lon,length,linear,r,gz,y}=foot(x,z);
+    const {lat,lon,length,offset,up,south,y}=foot(x,z);
     const {height,wet,shore,harbour,inland,flow,width,lateral}=surfacePoint(lat,lon);
-    const scale=height/length;
-    return {x:x+x*scale,y:y+scale*(linear+A*y),z:z+(r*sp-gz*cp)*scale,
+    const h=height+offset;
+    return {x:x+x*h/length,y:y+height*up,z:z+south*h,
       lat,lon,height,wet,shore,harbour,inland,flow,width,lateral,biome:surfaceBiome(lat,lon,height,wet)};
   }
-  return {matrix,inverse,project,foot};
+  return {matrix,inverse,project,foot,geoidHeight};
 }
 
 export type Chart=ReturnType<typeof tangent>;

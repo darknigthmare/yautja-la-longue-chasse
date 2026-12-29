@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {MONACO,WGS84} from '../app/game/spee/geo.ts';
+import {ellipsoidal} from '../app/game/spee/earthDatum.ts';
 import {START_JD} from '../app/game/spee/physics.ts';
 import {ATMOSPHERE,bankAngle,enterAtmosphere,leaveAtmosphere} from '../app/game/spee/pilotTransition.ts';
 import {MAX_BANK,MAX_PITCH,SKIFF_LIMIT} from '../app/game/spee/planetFrame.ts';
@@ -64,7 +65,7 @@ test('Upward crossing consumes only the exact fraction of controls and clocks be
     const start=structuredClone(s),c={...idle,yaw:.55,pitch:.42,roll:.7};
     const remaining=stepFlight(s,c,.2,true);
     assert.ok(remaining>0&&remaining<.2);
-    close(s.altitude,ATMOSPHERE,1e-8);
+    close(ellipsoidal(s).altitude,ATMOSPHERE,1e-8);
     close(remaining+s.time,.2,1e-10);
     const factor=boost?128:1;
     close(s.time*factor,.01,1e-7);
@@ -89,12 +90,12 @@ test('Manual upward handoff responds to a held stick even from zero vertical spe
   const remaining=stepFlight(s,c,.2,true);
   const expected=Math.sqrt(.8/144);
   close(.2-remaining,expected,1e-6);
-  close(s.altitude,ATMOSPHERE);
+  close(ellipsoidal(s).altitude,ATMOSPHERE);
   close(s.vertical,144*expected,.001);
   close(s.speed,288*Math.cos(Math.PI/6)*expected,.001);
   const standalone=from({altitude:119990,up:200,east:0,north:0});
   assert.equal(stepFlight(standalone,c,.2),undefined);
-  assert.ok(standalone.altitude>ATMOSPHERE);
+  assert.ok(ellipsoidal(standalone).altitude>ATMOSPHERE);
 });
 
 test('Neutral throttle retains vacuum momentum. Nose rotation, reverse thrust and braking have independent effects',()=>{
@@ -193,7 +194,7 @@ test('The same geodesic transport applies to the pilot and a coasting vector acr
 });
 
 test('The manual sweep blocks a wall at low altitude and does not jump onto its roof',()=>{
-  const s=from({...MONACO,heading:Math.PI*1.5,pitch:0,roll:0,east:0,north:0,up:0,altitude:15});
+  const s=from({...ellipsoidal({...MONACO,altitude:15}),heading:Math.PI*1.5,pitch:0,roll:0,east:0,north:0,up:0});
   until(s,()=>!!s.refusal,{forward:1,sprint:true});
   assert.equal(s.refusal,'Façade · remonte la coque');
   assert.equal(cityRoof(s.lat,s.lon,9),null);

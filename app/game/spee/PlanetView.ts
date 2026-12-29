@@ -38,7 +38,8 @@ import { globeFragment, globeVertex, cloudComposite } from './PlanetShader.ts';
 import { tangent, type Chart } from './planetGrid.ts';
 import { START_JD, sunPosition } from './physics.ts';
 import { BODY, J2000, position } from './solar.ts';
-import { WGS84,geoToECEF } from './geo.ts';
+import { WGS84 } from './geo.ts';
+import {groundECEF} from './earthDatum.ts';
 import { waterPolygons } from './planetWater.ts';
 
 const RAD=Math.PI/180;
@@ -326,7 +327,7 @@ export class PlanetView {
     spray.step(f.dt,height,this.ambient.color,this.ambient.intensity,this.key);
     // The key light turns with the chart of the hunter; so do the rays through the spray.
     if(f.thermal||f.dt<=0||f.agl>40)return;
-    const put=(lat:number,lon:number,altitude:number)=>new T.Vector3().copy(geoToECEF({lat,lon,altitude})).applyMatrix4(chart.inverse);
+    const put=(lat:number,lon:number,altitude:number)=>new T.Vector3().copy(groundECEF({lat,lon,altitude})).applyMatrix4(chart.inverse);
     const soil=(lat:number,altitude:number)=>this.dust.setHex(Math.abs(lat)>66||altitude>3600?0xe8eef4:0xa8906c);
     const water=new T.Color(0xdfeaf0);
     if(!f.onFoot){
@@ -371,7 +372,8 @@ export class PlanetView {
     const {lat,lon,jd,agl}=frame;
     const r=this.renderer,c=this.camera,u=this.globe.material.uniforms;
     const here=tangent(lat,lon);
-    const orbital=space?T.MathUtils.smoothstep(frame.altitude,160_000,226_000):0;
+    const orbitHeight=frame.orbital?.helm.altitude??frame.altitude+here.geoidHeight;
+    const orbital=space?T.MathUtils.smoothstep(orbitHeight,160_000,226_000):0;
     this.sky(jd);
     u.toEarth.value.setFromMatrix4(here.matrix);
     this.sun.copy(u.sun.value).transformDirection(here.inverse);
@@ -429,7 +431,10 @@ export class PlanetView {
     // physical poses stay on their original signed mean-sea-level datum.
     const bottom=Math.min(0,frame.altitude-agl)*(1-T.MathUtils.smoothstep(c.position.y,500,5000));
     const p=u.eye.value.copy(c.position);
-    p.y=Math.max(.02,p.y-bottom);
+    // The analytic ocean meets the local water at low altitude. Once the
+    // horizon spans several meridians, the orbit view uses the ellipsoid.
+    const blend=T.MathUtils.smoothstep(p.y,500,12000);
+    p.y=Math.max(.02,p.y-bottom)-(1-blend)*here.geoidHeight;
     p.applyMatrix4(here.matrix).divideScalar(WGS84.a);
     // Evaluate the constant term in binary64, before conversion to uniforms.
     u.eyeNorm.value=p.x*p.x+p.y*p.y+(p.z*WGS84.a/WGS84.b)**2-1;
@@ -536,7 +541,7 @@ export class PlanetView {
     const auto=r.autoClear,reset=r.info.autoReset;
     try{
       if(space&&orbital>0){
-        space.orbit.render(frame.dt,frame.altitude,frame,jd,this.helmCamera);
+        space.orbit.render(frame.dt,orbitHeight,frame,jd,this.helmCamera);
         r.autoClear=false;
         r.clearDepth();
         r.info.autoReset=false;
