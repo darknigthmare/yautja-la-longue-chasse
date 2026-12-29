@@ -1,3 +1,4 @@
+import {canReadColours,colours} from './earthColour.ts';
 import {mapBytes,mapFetch} from './mapCache.ts';
 import {geography,photoURL,updateGeography,type CameraSource} from './earthAerial.ts';
 import {marble,marbleShader} from './blueMarble.ts';
@@ -389,13 +390,16 @@ export function createGlobeStream(read:Reader=download,now=()=>performance.now()
 }
 
 const service=createGlobeStream(download,()=>performance.now(),readOrthophoto,earthBudget);
-export const prewarmGlobe=service.prewarm;
+export function prewarmGlobe(lat:number,lon:number){
+  service.prewarm(lat,lon);
+  if(canReadColours())colours.prewarm(lat,lon);
+}
 // The same mosaic eight times wider, three levels coarser: colours of the land up to the horizon around the player.
 const horizon=createGlobeStream(download,()=>performance.now(),readOrthophoto,earthBudget);
-export const releaseGlobeDetail=()=>{service.reset();horizon.reset();geography.release();};
+export const releaseGlobeDetail=()=>{service.reset();horizon.reset();colours.reset();geography.release();};
 export const setGlobeDetailOnline=(on:boolean)=>{service.toggle(on);horizon.toggle(on);};
 export const setGlobeDetailLocal=(files:ArrayLike<File>)=>{service.local(files);horizon.toggle(false);};
-export const globeDetailStatus=()=>({...service.status(),marble:marble.status(),transport:earthBudget.metrics});
+export const globeDetailStatus=()=>({...service.status(),colours:colours.status(),marble:marble.status(),transport:earthBudget.metrics});
 export function updateGlobeDetail(lat:number,lon:number,widthM:number,maxSize=4096){
   marble.update(lat,lon,widthM,maxSize);
   const photos=service.status().online;
@@ -404,18 +408,54 @@ export function updateGlobeDetail(lat:number,lon:number,widthM:number,maxSize=40
   service.update(lat,lon,widthM,maxSize,close);
   // The ground underfoot comes first; the horizon follows once it is there.
   const near=service.status();
+  if(canReadColours())colours.update(lat,lon,widthM,earthBudget.limited?Math.min(maxSize,960):maxSize,
+    near.local||!!near.aerial,service.uniforms.satelliteAxes.value);
   if(widthM<60000&&(near.loaded>=4||horizon.status().loaded))horizon.update(lat,lon,Math.max(near.zoom>14?3200:24000,widthM*8),Math.min(maxSize,1024));
   else if(widthM>=60000)horizon.update(lat,lon,Infinity,maxSize);
 }
 const {satelliteAxes:_axes,...wide}=horizon.uniforms;
 void _axes;
-export const satelliteUniforms={...service.uniforms,...marble.uniforms,
+export const satelliteUniforms={...service.uniforms,...marble.uniforms,...colours.uniforms,
   ...Object.fromEntries(Object.entries(wide).map(([k,u])=>[k.replace('satellite','horizon'),u]))};
 
 // UV starts in the south-west, WMTS in the north-west. Fade the border
 // before the atlas ends and keep unavailable pixels fully transparent.
 export const satelliteShader=`
 ${marbleShader}
+// The local image stays on the native WGS84 grid. Geodetic longitude
+// needs the same convergence term as Mercator, latitude has no y² term.
+uniform sampler2D colourMap;
+uniform vec4 colourFrame,colourAnchor,colourCurve;
+uniform bool colourBehind;
+vec4 colourRead(vec2 p) {
+  float edge=max(abs(p.x-.5),abs(p.y-.5));
+  if(edge>=.5||colourCurve.w<=0.)return vec4(0.);
+  vec4 c=texture2D(colourMap,p);
+  return vec4(c.rgb/max(c.a,.001),c.a*colourCurve.w*(1.-smoothstep(.405,.50,edge)));
+}
+vec4 colourPatch(vec2 uv) {
+  vec2 p=uv-colourFrame.xy;
+  p.x-=floor(p.x+.5);
+  return colourRead(.5+p*colourFrame.zw*vec2(1.,-1.));
+}
+vec4 colourNear(vec2 uv,vec3 point) {
+  vec2 metres=point.xz;
+  float extent=length(metres);
+  if(extent>18000.||extent*abs(colourCurve.x)>.008)return colourPatch(uv);
+  vec2 delta=metres*(1.-point.y*colourCurve.yz);
+  delta+=colourCurve.x*vec2(-metres.x*metres.y,.5*metres.x*metres.x);
+  return colourRead(colourAnchor.xy+delta*colourAnchor.zw);
+}
+// Composite independent alpha masks, including a partial custom photo.
+// For clipped snow keep the terrain shading instead of a white rectangle.
+vec4 landPhoto(vec4 net,vec4 sheet) {
+  if(!colourBehind)net.a*=1.-smoothstep(.967,1.,min(min(net.r,net.g),net.b));
+  vec4 a=colourBehind?net:sheet;
+  vec4 b=colourBehind?sheet:net;
+  float rest=b.a*(1.-a.a),alpha=a.a+rest;
+  vec3 color=(a.rgb*a.a+b.rgb*rest)/max(.0001,alpha);
+  return vec4(color,alpha);
+}
 uniform sampler2D satelliteMap;
 uniform vec4 satelliteFrame,satelliteAnchor,satelliteCurve;
 uniform mat3 satelliteAxes;

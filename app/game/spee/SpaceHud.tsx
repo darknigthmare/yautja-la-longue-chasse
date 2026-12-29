@@ -1,5 +1,6 @@
 import {useState,type ReactNode} from 'react';
 import panel from './PlanetDemPanel.module.css';
+import {earthColourCredits} from './earthColour';
 import {cacheOverview} from './mapCache';
 import {worldCover,worldCoverCredit} from './worldCover';
 import {estimateAt} from './streamedRegions';
@@ -39,6 +40,16 @@ export function Satellite({f,game}:View){
   </button>;
 }
 
+function LocalScene({detail}:{detail:Frame['detail']}){
+  const scene=detail.colours.selected;
+  if(!scene)return null;
+  return <p data-scene={scene.id}><b>{scene.source} · ≈ 10 m</b><br/>
+    {scene.scene?'Prise de vue '+scene.scene:'Composite médian annuel'} · couleurs adaptées et projetées sur le relief.<br/>
+    <a target="_blank" rel="noreferrer" href={scene.scene?earthColourCredits.terms:earthColourCredits.reference}>{scene.credit}</a>
+    {!scene.scene&&<> · <a target="_blank" rel="noreferrer" href={earthColourCredits.license}>CC BY 4.0</a></>}
+  </p>;
+}
+
 export function ImageryPanel({game,f}:View){
   const [message,setMessage]=useState('');
   const d=f.detail,classes=worldCover.status(),storage=cacheOverview();
@@ -48,6 +59,7 @@ export function ImageryPanel({game,f}:View){
       {d.marble.ready?' · Détail actif':d.marble.loading?' · Lecture en cours':' · Zoom pour le détail'}</p>
     <p>Par défaut, les fournisseurs reçoivent ton adresse IP et les numéros des tuiles visibles ou sélectionnées. EOX et Microsoft Planetary Computer couvrent le monde. Selon la zone, le zoom utilise aussi OpenAerialMap, BD ORTHO, PNOA, basemap.at, swisstopo, PDOK ou USGS. Le choix de l’atlas intégré est mémorisé sur cet appareil.</p>
     {d.aerial&&<p data-imagery-aerial={d.aerial}><a target="_blank" rel="noreferrer" href={d.attribution}>{d.credit}</a> · image projetée sur le relief. Le pas d’affichage peut être plus fin que la résolution de la prise de vue.</p>}
+    <LocalScene detail={d}/>
     <p data-cover-tiles={classes.tiles}>Occupation des sols · {classes.enabled?classes.tiles+' tuiles à environ 10 m'+(classes.reading?' · Lecture…':''):'Sources locales'}. Les contours OSM priment. Les teintes et la végétation s’adaptent avant la pose.</p>
     <p>{worldCoverCredit} · <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noreferrer">Atlas</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Licence</a></p>
     <p data-map-workers={d.transport.active}>Lectures cartographiques · {d.transport.active} / {d.transport.limit} · Pic {d.transport.peak}</p>
@@ -78,10 +90,11 @@ export function ImageryPanel({game,f}:View){
 export function ImageryCredit({detail}:{detail:Frame['detail']}){
   if(detail.local)return <details data-atlas-block className={css.credit}><summary>Orthophotos locales</summary>{detail.credit}</details>;
   return <details data-atlas-block className={css.credit}>
-    <summary>{detail.aerial??'EOxCloudless · CC BY 4.0'}</summary>
+    <summary>{detail.aerial??detail.colours.selected?.source??'EOxCloudless · CC BY 4.0'}</summary>
+    <LocalScene detail={detail}/>
     {detail.aerial&&<p><a target="_blank" rel="noreferrer" href={detail.attribution}>{detail.credit}</a> · reprojection et éclairage du jeu</p>}
-    <a target="_blank" rel="noreferrer" href="https://cloudless.eox.at/">EOxCloudless</a> by <a target="_blank" rel="noreferrer" href="https://eox.at/">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016) · <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br/>
-    <a target="_blank" rel="noreferrer" href="https://maps.eox.at/">Tuiles EOX</a> · reprojection et éclairage du jeu
+    {detail.online&&<><a target="_blank" rel="noreferrer" href="https://cloudless.eox.at/">EOxCloudless</a> by <a target="_blank" rel="noreferrer" href="https://eox.at/">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016) · <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br/>
+    <a target="_blank" rel="noreferrer" href="https://maps.eox.at/">Tuiles EOX</a> · reprojection et éclairage du jeu</>}
   </details>;
 }
 
@@ -112,7 +125,7 @@ export function GroundTools({f,game}:View){
       Rives 2021{ground.waterGrid?' · ≈ '+ground.waterGrid+' m':''} · {surfaceWaterCredit.source}</small>}
     {online&&!!streets.loaded&&<small>{streetCredits}</small>}
     <small data-spee-surface={ground.wet?'water':'land'}>{ground.name||(ground.wet?'Eau · survol':'Sol')} · {Math.round(ground.height).toLocaleString('fr-FR')} m
-      {f.detail.online?' · '+(f.detail.errors?'Imagerie partielle':f.detail.source):' · '+f.detail.source}</small>
+      {' · '+(f.detail.aerial??f.detail.colours.selected?.source??(f.detail.online&&f.detail.errors?'Imagerie partielle':f.detail.source))}</small>
     {f.survey&&<details className={css.levels} data-relief-point={f.survey.source}>
       <summary>{f.survey.source} · maille ≈ {f.survey.resolution.toLocaleString('fr-FR')} m{f.survey.mixed?' · raccord':''}{f.survey.crest?' · crête estimée':''}</summary>
       <small>{ground.wet?'Eau':'Sol'} au point visé · mer H ≈ {f.survey.msl.toLocaleString('fr-FR',{maximumFractionDigits:2})} m</small>

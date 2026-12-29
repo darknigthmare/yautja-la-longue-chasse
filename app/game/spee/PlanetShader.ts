@@ -186,8 +186,8 @@ vec3 surface(vec3 origin,vec3 ray,vec3 stepDir,vec3 axis,float t,float b,float i
     vec3 sheet=mix(vec3(.67,.79,.92),vec3(.995,1.,1.),drift);
     albedo=mix(albedo,sheet,pole*(1.-water));
   }
-  if(satelliteFrame.w>.5){
-    vec4 survey=satellitePatch(uv);
+  if(satelliteFrame.w>.5||colourCurve.w>0.){
+    vec4 survey=landPhoto(satelliteFrame.w>.5?satellitePatch(uv):vec4(0.),colourPatch(uv));
     albedo=mix(albedo,survey.rgb,survey.a*.96);
   }
   vec3 n=normalize(normal+(east*slope.x+north*slope.y)*(1.-water));

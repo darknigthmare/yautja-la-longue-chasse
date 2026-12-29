@@ -4,7 +4,10 @@
 .survey small{font-size:11px;letter-spacing:.015em}
 .credit{position:absolute;z-index:5;right:var(--gutter);bottom:3px;max-width:min(310px,90%);background:#031419dc;color:#d4ede9;padding:2px 6px;font-size:11px;border-radius:4px}
 .credit summary{cursor:pointer;list-style:revert}
-.credit[open]{padding:10px;font-size:13px}
+.credit[open]{padding:10px;font-size:13px;line-height:1.35;max-height:min(65%,360px);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;z-index:9}
+.credit[open] summary{position:sticky;top:-10px;background:#031419;padding:4px 0}
+.credit[open] p{margin:6px 0}
+@media (orientation:portrait){.credit[open]{max-height:min(42%,320px)}}
 .credit a{color:var(--mint);text-decoration:underline}
 @media(max-width:969px) and (orientation:portrait){
   .survey{margin:0}

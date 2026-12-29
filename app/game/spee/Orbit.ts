@@ -361,15 +361,18 @@ void main() {
     ocean = mix(ocean,wet,blend);
     night *= 1.-blend*max(wet,.80*smoothstep(.15,.55,hill.b));
   }
-  if(satelliteFrame.w>.5) {
+  if(satelliteFrame.w>.5||colourCurve.w>0.) {
     // Recover the near hit from the long root and the camera's double
     // precision norm. The local tangent projection preserves street detail.
     float farHit=t0+sqrt(max(0.,(1.-edge)/dot(rd,rd)));
     float nearHit=eyeNorm/max(1.e-9,dot(rd,rd)*farHit);
     vec3 localHit=(satelliteAxes*ray)*(6378137.*nearHit);
-    vec4 survey=satelliteNear(uv,vec3(localHit.x,0.,localHit.z));
+    vec3 surfaceVector=vec3(localHit.x,0.,localHit.z);
+    vec4 remote=satelliteFrame.w>.5?satelliteNear(uv,surfaceVector):vec4(0.);
+    vec4 natural=colourCurve.w>0.?colourNear(uv,surfaceVector):vec4(0.);
+    vec4 survey=landPhoto(remote,natural);
     day=mix(day,survey.rgb*reliefLight,survey.a);
-    terrainTone*=1.-survey.a;
+    terrainTone*=1.-survey.a*(1.-natural.a);
     // Sentinel-2 supplies colour. Land/water selection remains geodetic.
     ocean*=1.-survey.a*.8;
     grain*=1.-survey.a*.9;

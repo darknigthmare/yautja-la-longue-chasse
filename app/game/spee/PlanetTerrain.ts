@@ -99,7 +99,11 @@ function basin(matrix:T.Matrix4) {
   }
   geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   geo.setAttribute('coarser',new T.Float32BufferAttribute(coarse,4));
-  geo.setAttribute('groundData',new T.Float32BufferAttribute(Array(4).fill([1,-6,0,0]).flat(),4));
+  geo.setAttribute('groundData',new T.Float32BufferAttribute(Array(4).fill([1,-6]).flat(),2));
+  geo.setAttribute('soilFlags',new T.Uint8BufferAttribute(new Uint8Array(8),2,true));
+  for(const name of ['fineNormal','parentNormal']){
+    geo.setAttribute(name,new T.Int8BufferAttribute(Array(4).fill([0,127,0]).flat(),3,true));
+  }
   for(const key of ['stream','coarseStream','harbour','tint','gridPoint']){
     geo.setAttribute(key,new T.Float32BufferAttribute(new Float32Array(16),key==='gridPoint'?2:4));
   }
@@ -307,7 +311,9 @@ export class PlanetGround {
     u.fadeStart.value=fade;
     u.opacity.value=1-T.MathUtils.smoothstep(agl,55000,110000);
     for(const ring of this.rings.values()) ring.mesh.visible=false;
-    for(let i=first;i<=last;i++) {
+    // Each child interpolates the normals of its already prepared parent.
+    let parent:GroundRing|undefined;
+    for(let i=last;i>=first;i--) {
       let ring=this.rings.get(i);
       if(!ring) {
         ring=new GroundRing(2**i,this.material);
@@ -315,7 +321,8 @@ export class PlanetGround {
         this.rings.set(i,ring);
       }
       this.lastUsed.set(i,this.clock);
-      ring.update(chart,eye.x,eye.z,i===first,visibility,this.root.matrix);
+      ring.update(chart,eye.x,eye.z,i===first,visibility,this.root.matrix,parent);
+      parent=ring;
       visibility?.buffer(ring.geometry,ring.mesh.visible);
       const counters=ring.stats;
       stats.active++;

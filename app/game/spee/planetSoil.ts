@@ -44,7 +44,10 @@ function reliefNoise() {
 const vertexShader=`
 attribute vec4 coarser,stream,coarseStream;
 attribute vec2 gridPoint;
-attribute vec4 tint,groundData,harbour;
+attribute vec4 tint,harbour;
+attribute vec2 groundData,soilFlags;
+attribute vec3 fineNormal,parentNormal;
+varying vec3 hillside;
 uniform mat4 earthBasis;
 uniform vec2 center;
 uniform float heightScale;
@@ -66,11 +69,12 @@ void main(){
   blend=max(blend,smoothstep(1.25,2.,heightScale/stepM));
   vec3 p=mix(position,coarser.xyz,blend);
   world=(modelMatrix*vec4(p,1.)).xyz;
+  hillside=mat3(modelMatrix)*mix(fineNormal,parentNormal,blend);
   geo=(earthBasis*vec4(p,1.)).xyz*vec3(1.,1.,1.006739497);
   palette=tint;
   // Morph the signed shore and the watercourse with the same triangles
   // as the ground, including when a ring disappears during ascent.
-  soil=vec3(mix(groundData.y,coarser.w,blend),groundData.zw);
+  soil=vec3(mix(groundData.y,coarser.w,blend),soilFlags);
   waterData=mix(stream,coarseStream,blend);
   dock=mix(harbour.xy,harbour.zw,blend);
   metric=p.xz;
@@ -104,7 +108,7 @@ uniform vec2 coverCenter;
 uniform vec3 dockCenter;
 uniform vec3 sunlight;
 uniform float clockTime,thermal,hasMap,hasNight,fadeStart,opacity;
-varying vec3 world,geo;
+varying vec3 world,geo,hillside;
 varying vec2 metric;
 varying vec4 palette,waterData;
 varying vec3 soil;
@@ -144,7 +148,10 @@ void main(){
   float reach=length(view);
   view/=max(reach,.01);
   vec3 up=normalize(world+vec3(0.,6371000.,0.));
-  vec3 normal=normalize(cross(dFdx(world),dFdy(world)));
+  // A quay wall keeps its geometric normal. On natural slopes follow
+  // the measured neighbours, including across a ring's moving boundary.
+  vec3 faceNormal=normalize(cross(dFdx(world),dFdy(world)));
+  vec3 normal=normalize(mix(hillside,faceNormal,smoothstep(.22,.96,dock.y)));
   float slope=1.-clamp(dot(up,normal),0.,1.);
   float light=dot(sunlight,up);
   float day=smoothstep(-.16,.22,light);
@@ -204,17 +211,21 @@ void main(){
     }
   }
   float photo=0.;
-  if(satelliteFrame.w>.5&&thermal<.5&&dry>0.){
+  if((satelliteFrame.w>.5||colourCurve.w>0.)&&thermal<.5&&dry>0.){
     vec3 n=normalize(geo);
     vec2 uv=vec2(atan(n.y,n.x+1.e-10)*.15915494,asin(clamp(n.z,-1.,1.))*.31830989)+.5;
-    vec4 survey=satelliteNear(uv,world);
+    vec4 survey=satelliteFrame.w>.5?satelliteNear(uv,world):vec4(0.);
     if(survey.a<.999&&horizonFrame.w>.5){
       vec4 wide=horizonNear(uv,world);
       survey=vec4(mix(wide.rgb,survey.rgb,survey.a),max(survey.a,wide.a));
     }
+    vec4 natural=colourCurve.w>0.?colourNear(uv,world):vec4(0.);
+    float remoteWeight=survey.a;
+    survey=landPhoto(survey,natural);
     // At walking height preserve real colours where close photographs
     // resolve them. Coarser imagery contributes only at longer distances.
-    float texel=satelliteCurve.w;
+    float texel=satelliteFrame.w>.5?satelliteCurve.w:10.;
+    texel=mix(texel,10.,natural.a*(colourBehind?1.-remoteWeight:1.));
     float closeWeight=1.-smoothstep(.20,2.,texel);
     float resolved=mix(smoothstep(2.*texel,35.*texel,reach),.96,closeWeight);
     photo=survey.a*dry*resolved;
@@ -439,6 +450,13 @@ void main(){
       sea=mix(sea,cap*(.10+.83*day),polar*fractured);
     }
     sum=mix(sea,sum,dry);
+  }
+  if(dry>0.&&soil.z>0.){
+    float snowPeak=max(max(sum.r,sum.g),sum.b);
+    if(snowPeak>.58){
+      float snowLight=.58+.39*(1.-exp(-2.565*(snowPeak-.58)));
+      sum*=mix(1.,snowLight/snowPeak,dry*soil.z);
+    }
   }
   if(thermal>.5) sum=vec3(.008,.025,.084)+dry*(vec3(.05,.22,.26)*(.75-.38*slope))+lights*.3;
   gl_FragColor=vec4(sum,mask);

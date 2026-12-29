@@ -10,7 +10,7 @@ import { BRIDGE_ROAD_ID } from './bridge';
 import {atlasRelief,atlasWidth,surveyFrame} from './atlasRelief';
 import {globeTopography,paintGeography,topographySize} from './globeGeography';
 import {marble} from './blueMarble';
-import {satelliteUniforms,setGlobeDetailOnline,globeDetailStatus,updateGlobeDetail} from './globeDetail';
+import {satelliteUniforms,setGlobeDetailOnline,releaseGlobeDetail,globeDetailStatus,updateGlobeDetail} from './globeDetail';
 import coast from './data/elevationRiviera.json' with { type: 'json' };
 import vaduz from './data/elevationVaduz.json' with { type: 'json' };
 
@@ -419,7 +419,7 @@ export class OrbitSurface {
 
   dispose() {
     this.releaseSurvey();
-    setGlobeDetailOnline(false);
+    setGlobeDetailOnline(false);releaseGlobeDetail();
     marble.close();
     this.topography?.dispose();
     this.coastTile?.texture.dispose();

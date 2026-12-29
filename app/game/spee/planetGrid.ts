@@ -94,7 +94,12 @@ export class GroundRing {
   private coarseStream=new T.BufferAttribute(new Float32Array(4*capacity),4);
   private harbour=new T.BufferAttribute(new Float32Array(4*capacity),4);
   private tint=new T.BufferAttribute(new Uint8Array(4*capacity),4,true);
-  private data=new T.BufferAttribute(new Float32Array(4*capacity),4);
+  // Sand and ice are flags. Replacing two floats by two bytes pays
+  // exactly for two signed unit normals at each vertex.
+  private data=new T.BufferAttribute(new Float32Array(2*capacity),2);
+  private flags=new T.BufferAttribute(new Uint8Array(2*capacity),2,true);
+  private fineNormal=new T.BufferAttribute(new Int8Array(3*capacity),3,true);
+  private parentNormal=new T.BufferAttribute(new Int8Array(3*capacity),3,true);
   private indices=new T.BufferAttribute(new Uint16Array(6*(size-1)**2),1);
   // Keep the full tessellation in CPU memory. A mask change compacts
   // only the index stream, preserving one draw and one set of vertices.
@@ -135,10 +140,16 @@ export class GroundRing {
     geo.setAttribute('harbour',this.harbour);
     geo.setAttribute('tint',this.tint);
     geo.setAttribute('groundData',this.data);
+    geo.setAttribute('soilFlags',this.flags);
+    geo.setAttribute('fineNormal',this.fineNormal);
+    geo.setAttribute('parentNormal',this.parentNormal);
     geo.setIndex(this.indices);
     this.gpuBytes=Object.values(geo.attributes).reduce((n,a)=>n+a.array.byteLength,this.indices.array.byteLength);
     this.cpuBytes=this.gpuBytes+this.complete.byteLength;
-    for(const a of [this.indices,this.position,this.grid,this.coarser,this.stream,this.coarseStream,this.tint,this.data,this.harbour]) a.setUsage(T.DynamicDrawUsage);
+    this.indices.setUsage(T.DynamicDrawUsage);
+    for(const attr of Object.values(geo.attributes)){
+      if(attr instanceof T.BufferAttribute)attr.setUsage(T.DynamicDrawUsage);
+    }
     this.mesh=new T.Mesh(geo,material);
     this.mesh.frustumCulled=false;
     this.mesh.renderOrder=-50;
@@ -205,7 +216,7 @@ export class GroundRing {
     return sampled;
   }
 
-  update(chart:Chart,east:number,south:number,solid:boolean,visibility?:Visibility,world?:T.Matrix4) {
+  update(chart:Chart,east:number,south:number,solid:boolean,visibility?:Visibility,world?:T.Matrix4,parent?:GroundRing) {
     this.stats.reused=this.stats.sampled=this.stats.compacted=0;
     const next=coverRevision();
     if(chart!==this.chart){
@@ -213,8 +224,8 @@ export class GroundRing {
       this.refresh=capacity;
     }else if(this.coverRevision!==next)this.refresh=0;
     this.coverRevision=next;
-    this.rebuild(chart,east,south,solid);
-    // Refresh only the two colour attributes, in bounded slices. These
+    this.rebuild(chart,east,south,solid,parent);
+    // Refresh only the surface colours and flags in bounded slices. These
     // readings cannot invalidate the mesh, its spatial index or its DEM.
     if(this.refresh<capacity&&this.step<=1024){
       const end=Math.min(capacity,this.refresh+96);
@@ -224,7 +235,7 @@ export class GroundRing {
         this.color(k,{lat,lon,wet,shore,height,biome:surfaceBiome(lat,lon,height,wet)});
       }
       this.refresh=end;
-      this.tint.needsUpdate=this.data.needsUpdate=true;
+      this.tint.needsUpdate=this.data.needsUpdate=this.flags.needsUpdate=true;
     }
     if(this.priming)this.cancelForecast();
     this.select(visibility,world);
@@ -238,10 +249,38 @@ export class GroundRing {
     const land=farm?parcelTint(farm,p.lat,s):lies?mapped[lies]:landColor(p);
     const c=urban?pigment(land,0x8a8882,urban):land;
     this.tint.setXYZW(k,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,(lies?lies==='rock':p.biome==='mountain')?1:0);
-    this.data.setXYZW(k,s,p.shore,(lies?lies==='sand':p.biome==='desert')?1:0,(lies?lies==='ice':p.biome==='ice')?1:0);
+    this.data.setXY(k,s,p.shore);
+    this.flags.setXY(k,(lies?lies==='sand':p.biome==='desert')?1:0,(lies?lies==='ice':p.biome==='ice')?1:0);
   }
 
-  private rebuild(chart:Chart,east:number,south:number,solid:boolean) {
+  // Derive the lighting from the same toroidal samples as the collision
+  // surface. A scroll touches the new strips, one neighbouring strip and
+  // the perimeter. The coarse normal comes from the actual parent ring, so
+  // both sides light the same edge even while the finer level disappears.
+  private gradients(left:number,right:number,top:number,bottom:number,ox:number,oz:number,parent?:GroundRing){
+    const p=this.position.array,fine=this.fineNormal.array,low=this.parentNormal.array;
+    const source=parent?.fineNormal.array;
+    for(let j=top;j<=bottom;j++)for(let i=left;i<=right;i++){
+      if(i!==left&&i!==right&&j!==top&&j!==bottom&&Math.abs(i-ox)<radius&&Math.abs(j-oz)<radius)continue;
+      const a=3*address(Math.max(left,i-1),j),b=3*address(Math.min(right,i+1),j);
+      const c=3*address(i,Math.max(top,j-1)),d=3*address(i,Math.min(bottom,j+1));
+      const ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2];
+      const vx=p[d]-p[c],vy=p[d+1]-p[c+1],vz=p[d+2]-p[c+2];
+      const x=vy*uz-vz*uy,y=vz*ux-vx*uz,z=vx*uy-vy*ux;
+      const m=127/Math.sqrt(x*x+y*y+z*z);
+      const k=3*address(i,j);
+      fine[k]=Math.round(x*m);fine[k+1]=Math.round(y*m);fine[k+2]=Math.round(z*m);
+      if(source){
+        const l=3*address(Math.floor(i/2),Math.floor(j/2));
+        const r=3*address(Math.ceil(i/2),Math.ceil(j/2));
+        for(let q=0;q<3;q++)low[k+q]=Math.round((source[l+q]+source[r+q])*.5);
+      }else{
+        low[k]=fine[k];low[k+1]=fine[k+1];low[k+2]=fine[k+2];
+      }
+    }
+  }
+
+  private rebuild(chart:Chart,east:number,south:number,solid:boolean,parent?:GroundRing) {
     const s=this.step;
     const x=4*Math.round(east/(4*s)),z=4*Math.round(south/(4*s));
     const hx=solid?Infinity:2*Math.round(east/(2*s));
@@ -279,13 +318,14 @@ export class GroundRing {
         const dx=i&1,dz=j&1;
         const k=address(i,j),a=address(i-dx,j-dz),b=address(i+dx,j+dz);
         for(let n=0;n<3;n++) coarse[4*k+n]=(pos[3*a+n]+pos[3*b+n])*.5;
-        coarse[4*k+3]=(shore[4*a+1]+shore[4*b+1])*.5;
+        coarse[4*k+3]=(shore[2*a+1]+shore[2*b+1])*.5;
         const banks=this.harbour.array;
         banks[4*k+2]=(banks[4*a]+banks[4*b])*.5;
         banks[4*k+3]=(banks[4*a+1]+banks[4*b+1])*.5;
         for(let n=0;n<4;n++) lowRiver[4*k+n]=(river[4*a+n]+river[4*b+n])*.5;
       }
-      for(const field of [this.position,this.grid,this.coarser,this.stream,this.coarseStream,this.tint,this.data,this.harbour]) field.needsUpdate=true;
+      this.gradients(left,right,top,bottom,ox,oz,parent);
+      for(const field of Object.values(this.geometry.attributes))field.needsUpdate=true;
       this.geometry.boundingSphere=null;
       this.geometry.boundingBox=null;
     }

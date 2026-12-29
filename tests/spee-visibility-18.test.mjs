@@ -103,3 +103,41 @@ test('A turn, a polar rebase and an economy switch keep the resident grid within
   assert.equal(rebase.warm+rebase.reused,0);
   assert.equal(rebase.sampled,1681*rebase.active);
 });
+
+test('Éclairage des pentes · une même normale sur le bord de deux anneaux, y compris au défilement',t=>{
+  const material=new T.MeshBasicMaterial();
+  const fine=new GroundRing(8,material),parent=new GroundRing(16,material);
+  t.after(()=>{material.dispose();fine.geometry.dispose();parent.geometry.dispose();});
+  const chart=tangent(27.988,86.925);
+  // A measured ramp and a ridge reveal both orientation errors and stale
+  // neighbours at a wrap of the toroidal vertex buffer.
+  chart.project=(x,z)=>({x,z,y:.85*x-.32*z+26*Math.cos(z*.051)+4*Math.sin(x*.082),
+    height:5000,wet:false,biome:'ice',lat:28,lon:87,shore:6000});
+  const id=(i,j)=>(i%41+41)%41+41*((j%41+41)%41);
+  const a=fine.geometry.attributes,b=parent.geometry.attributes;
+  for(const [x,z] of [[0,0],[24,44],[-52,110],[-183,-58],[460,128],[470,153]]){
+    parent.update(chart,x,z,false);
+    fine.update(chart,x,z,true,undefined,undefined,parent);
+    const cold=new GroundRing(8,material);
+    cold.update(chart,x,z,true,undefined,undefined,parent);
+    for(const k of ['fineNormal','parentNormal','groundData','soilFlags','position']){
+      assert.deepEqual(a[k].array,cold.geometry.attributes[k].array,k);
+    }
+    cold.geometry.dispose();
+    for(let i=0;i<41*41;i++){
+      const n=new T.Vector3().fromBufferAttribute(a.fineNormal,i);
+      assert.ok(Math.abs(n.length()-1)<.007&&n.y>0&&n.x<0);
+      assert.equal(a.soilFlags.getY(i),1);
+      const ix=a.gridPoint.getX(i)/16,iz=a.gridPoint.getY(i)/16;
+      if(Number.isInteger(ix)&&Number.isInteger(iz)){
+        const j=id(ix,iz);
+        for(let q=0;q<3;q++)assert.equal(a.parentNormal.array[3*i+q],b.fineNormal.array[3*j+q]);
+      }
+    }
+    assert.equal(fine.gpuBytes,194024);
+  }
+  const last=a.fineNormal.version;
+  fine.update(chart,470,153,true,undefined,undefined,parent);
+  assert.equal(a.fineNormal.version,last);
+  assert.equal(fine.stats.sampled,0);
+});

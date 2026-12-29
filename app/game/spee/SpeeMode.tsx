@@ -450,7 +450,7 @@ export default function SpeeMode({onExit,selectedShipId}:{onExit:()=>void;select
     {!!game&&f?.globe&&f.id==='earth'&&!f.solar&&!f.siege&&!f.table&&
       <AtlasLegend game={game}/>}
     {/* Only where the photographs of the Earth are on screen. */}
-    {f?.detail.active&&f.id==='earth'&&!f.solar&&!f.siege&&!f.table&&!log?.exo&&<ImageryCredit detail={f.detail}/>}
+    {f&&(f.detail.active||f.detail.colours.selected)&&f.id==='earth'&&!f.solar&&!f.siege&&!f.table&&!log?.exo&&<ImageryCredit detail={f.detail}/>}
     {error||!f||!game?<div className={css.overlay}><div className={css.dialog}>
       <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>
       {error&&<p role="alert">{error} Le mode 3D nécessite WebGL 2.</p>}

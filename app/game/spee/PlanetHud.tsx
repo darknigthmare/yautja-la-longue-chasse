@@ -12,7 +12,7 @@ import {landClasses,worldCover} from './worldCover';
 import {surfaceBiome,surfacePoint} from './planetSurface';
 import {PlanetRecords,PlanetStreetPanel} from './PlanetRecords';
 import {PlanetDemPanel} from './PlanetDemPanel';
-import {civilTime,localities} from './earthPlaces';
+import {civilTime,countryName,localities,naturalPlaces} from './earthPlaces';
 import {fabric} from './earthFabric';
 import {estimateAt} from './streamedRegions';
 import {planetStreets} from './planetStreets';
@@ -88,7 +88,12 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const water=surface.wet?(surface.inland??'ocean'):'land';
   const label=surface.wet&&surface.inland?(surface.name||(surface.inland==='river'?'Cours d’eau':'Eau intérieure')):district??(postWSF?reconstructed!.name:biomeLabels[biome]);
   const country=surface.wet&&!surface.inland?undefined:geography.locate(s.lat,s.lon);
-  const place=here.street??label,around=[...new Set([here.quarter,here.town,country?.name])].filter(n=>n&&n!==place).join(' · ');
+  const place=here.street??label,natural=naturalPlaces.at(s.lat,s.lon);
+  // A point can have a different catalogue affiliation than a cell of
+  // the coarse administrative grid, particularly on mountain ridges.
+  const regionLabel=place===natural?.name&&natural.country!=='ZZ'?
+    countryName(natural.country)+' · GeoNames':country?.name;
+  const around=[...new Set([here.quarter,here.town,regionLabel])].filter(n=>n&&n!==place).join(' · ');
   const level=surface.referenceLevel??surface.height;
   const hint=s.mask&&s.onFoot&&!moving?entranceHint(s.lat,s.lon,s.altitude,info.deck):undefined;
   const probe=tunnel?'Profil estimé · sorties OSM':aboard?'La sauvegarde reprend au dernier quai':info.deck?deckName[info.deck]+' · '+format(s.altitude-surface.height)+' au-dessus du relief':dem.loading?'Lecture du relief…':

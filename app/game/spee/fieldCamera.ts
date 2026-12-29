@@ -1,3 +1,4 @@
+import {colours} from './earthColour';
 import {earthHeights,heightSources} from './earthHeights';
 import { hasOSM } from './osm';
 import type { Site } from './geo';
@@ -30,6 +31,8 @@ export async function exportPhoto(canvas:HTMLCanvasElement,site:Site|{lat:number
     'Source: EC JRC/Google · WSF 3D © DLR · CC BY 4.0',
     'Cartes complémentaires · OpenFreeMap · OpenMapTiles · Mapzen Terrain Tiles');
   if(planetary||hasOSM(site)) notices.push('© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright');
+  const photo=planetary&&colours.status().selected;
+  if(photo)notices.push(photo.credit+(photo.scene?' · '+photo.date:' · CC BY 4.0'));
   const scene=planetary&&earthHeights.sample(site.lat,site.lon);
   const vaduz=(planetary||!site.bodyId&&!site.fictional)&&site.lat>=47.04&&site.lat<=47.24&&site.lon>=9.42&&site.lon<=9.62;
   if(scene||vaduz){
