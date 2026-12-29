@@ -54,28 +54,41 @@ export function loadModel(url: string, signal = new AbortController().signal): P
   return request;
 }
 
-/** One request per visible source. The existing coarse body remains available during a retry. */
+/** Per-URL lifetime. A cache eviction can cancel just one awaiting GLB.
+ * The decoder may be running when the same URL is requested again. Keeping
+ * the old signal distinct prevents a stale model or retry entering the cache. */
+type Request = {controller: AbortController; retry: number; scene?: Group};
+
 export class ModelStream {
-  private readonly controller = new AbortController();
-  private readonly next = new Map<string, number>();
-  private readonly sources = new Set<Group>();
+  private disposed = false;
+  private readonly slots = new Map<string, Request>();
 
   request(url: string, adopt: (model: Group) => void) {
-    const {signal} = this.controller;
-    if (signal.aborted || typeof document === 'undefined' || performance.now() < (this.next.get(url) ?? 0)) return;
-    this.next.set(url, Infinity);
+    if (this.disposed || typeof document === 'undefined' || performance.now() < (this.slots.get(url)?.retry ?? 0)) return;
+    const slot: Request = {controller: new AbortController(), retry: Infinity};
+    this.slots.set(url, slot);
+    const {signal} = slot.controller;
     void loadModel(url, signal).then(model => {
       if (signal.aborted) { releaseModel(model); return; }
-      this.sources.add(model);
+      slot.scene = model;
       adopt(model);
-    }, () => {
-      if (!signal.aborted) this.next.set(url, performance.now() + 30000);
+    }).catch(() => {
+      if (signal.aborted) return;
+      if (slot.scene) { releaseModel(slot.scene); slot.scene = undefined; }
+      slot.retry = performance.now() + 30000;
     });
   }
+
+  release(url: string) {
+    const slot = this.slots.get(url);
+    if (!slot) return;
+    this.slots.delete(url);
+    slot.controller.abort();
+    if (slot.scene) releaseModel(slot.scene);
+  }
+
   dispose() {
-    this.controller.abort();
-    for (const scene of this.sources) releaseModel(scene);
-    this.sources.clear();
-    this.next.clear();
+    this.disposed = true;
+    for (const url of this.slots.keys()) this.release(url);
   }
 }

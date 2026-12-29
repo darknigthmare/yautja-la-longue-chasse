@@ -28,6 +28,14 @@ En vol ou à pied sur la Terre, mets le jeu en pause et ouvre **Écosystème**. 
 
 Sur la côte californienne, regarde au-dessus des taillis pour distinguer les grands séquoias. Les racines des palétuviers donnent plus de largeur au pied des arbres des Sundarbans. Dans le Kimberley, les eucalyptus partagent la savane avec les boabs. Les marais des Everglades, les forêts boréales et le Sonora disposent respectivement de cyprès chauves, de bouleaux et de saguaros. La [fiche des sources](SPEE_Terre_Sources_21.md) explique ce qui est mesuré et ce que simule le jeu.
 
+### Suivre un animal sur Terre
+
+Sur la piste, regarde la forme des traces. Une empreinte de félin, les longues pattes d’un animal qui bondit et la sole arrondie d’un éléphant donnent des indices différents. Avec le masque en place, vise une trace de près en optique et presse **L**. Chaque relevé utilise cinq points. Passe en thermique avec **T** pour chercher l’animal dans les herbes. Vise-le et presse à nouveau **L**. Le **carnet** (**K**) rapproche les deux observations si elles se rapportent au même individu.
+
+Le nom du modèle, le nom scientifique et le nombre d’observations GBIF dans la grande maille permettent de distinguer la rencontre jouée des relevés régionaux. « Habitat simulé » indique qu’aucun relevé du filtre n’a été trouvé pour ce taxon dans cette maille. Dans l’ouest de Madagascar, cherche par exemple les makis à front roux. Les rencontres varient avec l’endroit, l’heure et les déplacements des groupes.
+
+Les silhouettes lointaines et les modèles détaillés partagent l’orientation et le gabarit. Le moteur prépare les animaux dans toutes les directions et conserve les espèces actives quand le chasseur se retourne. Il relâche les anciens modèles à mesure que le groupe change. Les anciennes pistes du carnet sans identification précise gardent leur libellé de famille.
+
 ### Largage en vol libre terrestre
 
 Au-dessus d’une zone sèche, choisis le mode de sortie puis stabilise la navette avec **X**. **E** confirme le départ. La touche **3** ramène aux commandes de la navette tant que la charge est en soute. Le largage se joue sur la carte déjà sous la coque.
@@ -262,6 +270,7 @@ Le contrôle de marche prépare les prérequis de reconnaissance puis place la c
 | Scénario | Critère contrôlé |
 |---|---|
 | Milieux | Les 847 écorégions sont représentées sur la grille à 30″. Contrôle du contenu des 463 secteurs, des 14 biomes et des 12 silhouettes végétales sur deux variantes et trois niveaux de détail. |
+| Mammifères terrestres | [Milieux, anatomie, empreintes et sauvegarde](../../tests/spee-earth-wildlife.test.mjs). [Rendu hors ligne](../../tests/spee-earth-skins.test.mjs) des silhouettes et des modèles en optique et en thermique. Avec `SPEE_EARTH_ALL=1` et Chromium, les 89 modèles passent devant la même caméra pour contrôler gabarit et mémoire. |
 | Contrats de Terre | [144 parcours](../../tests/fixtures/spee-terre-v171.json) dans 21 régions. 361 objectifs et 55 duels. Sur le relief fourni, les seize orientations suffisent dans chaque cas. 42 197 pas de 100 ms pour le parcours de référence, 4 088 ordres, 50 trophées. |
 | ARGOS | Deux issues après capture. Évasion par les pièces de la base, puis sur une autre partie, sauvetage et retour pour le matériel. |
 | Registre terrestre | Dans Chromium, départ préparé vers le Kimberley et repère vérifié au hangar. Contrôle du registre, de la marche et du duel à quinze formats de 320 × 568 à 1 180 × 736. |

@@ -172,7 +172,12 @@ test('SPEE · a global ecology frame reaches the renderer without mutating simul
   const eco=new PlanetEcology().update(f),before=structuredClone(eco);
   assert.ok(eco.animals.some(a=>a.species==='gazelle'&&a.distance<15));
   view.update(f,eco);
-  assert.ok(trunks.count>0);
+  // No network in the test. The first draw is already the regional
+  // silhouette, in the same position, without the old generic torso.
+  const body=view.root.getObjectByName('fauna-'+eco.animals[0].kind);
+  assert.ok(body.visible&&body.count>0);
+  assert.ok(body.geometry.index.count>0);
+  assert.equal(trunks.count,0);
   assert.ok(prints.count>0);
   assert.deepEqual(eco,before);
 });
@@ -307,6 +312,10 @@ test('SPEE · live Yukon encounter renders the wolf, tracks and calf on the game
   assert.ok(snapshot.animals.some(a=>a.id===wolf.preyId&&a.juvenile));
   assert.ok(snapshot.tracks.some(a=>a.species==='wolf'&&a.distance<18));
   view.update(f,snapshot);
-  assert.ok(skulls.visible&&skulls.material.isShaderMaterial);
+  assert.equal(skulls.visible,false);
+  for(const name of ['loup','renne']){
+    const regional=view.root.getObjectByName('fauna-'+name);
+    assert.ok(regional.visible&&regional.count>0&&regional.material.isShaderMaterial);
+  }
   assert.ok(prints.count>0);
 });

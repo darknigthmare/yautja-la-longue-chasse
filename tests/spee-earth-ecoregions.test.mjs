@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {inflateSync,deflateSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
-import {setImmediate as tick} from 'node:timers/promises';
+import {setTimeout as wait} from 'node:timers/promises';
 import atlas from '../app/game/spee/data/ecoregions.json' with {type:'json'};
 import {createHabitats,decodeHabitat,overviewHabitat,habitatTile,ecoZones,habitatNames} from '../app/game/spee/earthEcoregions.ts';
 
@@ -11,7 +11,10 @@ const raw=f=>readFileSync(new URL('../public/game/spee/'+f.file,import.meta.url)
 const read=async f=>new Blob([raw(f)]);
 const view=(lat,lon)=>({lat,lon,agl:900,onFoot:false,landing:false});
 async function ready(m){
-  for(let i=0;i<800&&!m.status().pending;i++)await tick();
+  // DecompressionStream runs in the worker pool. A fixed number of event
+  // loop turns can elapse before that pool gets its next slice of CPU.
+  const limit=performance.now()+5000;
+  while(!m.status().pending&&m.status().loading&&performance.now()<limit)await wait(2);
   assert.ok(m.status().pending,JSON.stringify(m.status()));
 }
 async function reach(m,p){

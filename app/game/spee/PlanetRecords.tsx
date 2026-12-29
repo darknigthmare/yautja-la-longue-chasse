@@ -2,17 +2,26 @@
 
 import {useState,type ChangeEvent} from 'react';
 import {chooseStreets} from './earthSources';
+import {individualKey} from './planetJournal';
+import {mammalRange,occurrences,rangeCell,rangeCredit,type RegionalKind} from './regionalSpecies';
 import {fabricCredit} from './earthFabric';
 import {planetStreets,streetCredits} from './planetStreets';
 import {utc} from './SolarPanel';
 import type {Frame,Expedition} from './Expedition';
 import css from './PlanetHud.module.css';
 
+function SpeciesNote({animal,lat,lon}:{animal:RegionalKind;lat:number;lon:number}){
+  const n=occurrences(animal,rangeCell(lat,lon));
+  return <small data-species={animal}><i lang="la">{mammalRange[animal].name}</i> · {n
+    ? n.toLocaleString('fr-FR')+(n===1?' observation GBIF':' observations GBIF')+' dans la maille'
+    : 'Habitat simulé · aucun relevé CC0 dans la maille'}</small>;
+}
+
 export function PlanetRecords({planet,game}:{planet:NonNullable<Frame['planet']>;game:Expedition}){
   const [open,setOpen]=useState(planet.journalOpen);
   const items=planet.journal;
-  const individuals=new Set(items.filter(r=>r.kind==='animal'&&r.individual).map(r=>r.individual));
-  const matched=new Set(items.filter(r=>r.kind==='track'&&individuals.has(r.individual)).map(r=>r.individual));
+  const individuals=new Set(items.filter(r=>r.kind==='animal'&&r.individual).map(individualKey));
+  const matched=new Set(items.filter(r=>r.kind==='track'&&individuals.has(individualKey(r))).map(individualKey));
   return <details className={css.log} open={open} onToggle={event=>setOpen(event.currentTarget.open)}>
     <summary data-testid="planet-journal">Carnet du chasseur · {items.length}/24</summary>
     {planet.recordWarning&&<p role="alert">Stockage indisponible. Le carnet reste en mémoire pendant la session.</p>}
@@ -25,11 +34,13 @@ export function PlanetRecords({planet,game}:{planet:NonNullable<Frame['planet']>
         <strong>{item.label}</strong>
         <small>{utc(item.jd).replace('T',' ')} UTC · {Math.round(item.heading*180/Math.PI%360+360)%360}° · {item.thermal?'Thermique':'Optique'}</small>
         <small>{item.lat.toFixed(5)}°, {item.lon.toFixed(5)}° · {Math.round(item.altitude)} m</small>
-        {item.individual&&<small>{matched.has(item.individual)?'Piste recoupée':'Individu'} · {item.individual}</small>}
+        {item.species&&<SpeciesNote animal={item.species} lat={item.lat} lon={item.lon}/>}
+        {item.individual&&<small>{matched.has(individualKey(item))?'Piste recoupée':'Individu'} · {item.individual}</small>}
         {!planet.state.onFoot&&!planet.info.operation.active&&
           <button type="button" onClick={()=>game.guideToRecord(index)}>Guider vers ce point ↗</button>}
       </div>
     </article>)}
+    {items.some(p=>p.species)&&<p>{rangeCredit}. Les mailles de 1,40625° orientent les rencontres simulées. Les relevés ne donnent ni l’effectif ni la position d’un animal.</p>}
     {items.length>0&&<p>Les repères indiquent le lieu de l’observation. Un animal peut s’être déplacé. Images du jeu · NASA, NOAA, Natural Earth, {streetCredits}.</p>}
   </details>;
 }

@@ -24,7 +24,7 @@ export function summarize(animals:EarthAnimal[],signals:HabitatSignal[]):Biosphe
   if(!herd)return null;
   const {web}=herd;
   let young=0,predators=0,moving=0,count=0,yearlings=0;
-  let chase=false,feeding=false;
+  let chase=false,feeding=false,nonWolf=false;
   for(const a of animals){
     if(a.distance>100)break;
     count++;
@@ -34,10 +34,11 @@ export function summarize(animals:EarthAnimal[],signals:HabitatSignal[]):Biosphe
       predators++;
       chase ||= a.state==='chase'||a.state==='stalk';
       feeding ||= a.state==='feed';
+      nonWolf ||= a.state==='feed'&&!!a.kind&&a.kind!=='loup';
     }
     if(a.migration)moving++;
   }
-  const cue=feeding?'Repas du loup':chase?'Chasse en cours':herd.held?'Passage fermé':
+  const cue=feeding?(nonWolf?'Prédateur en train de manger':'Repas du loup'):chase?'Chasse en cours':herd.held?'Passage fermé':
     herd.moving?'Migration':web.stress>.1?'Troupeau méfiant':web.remains>0?'Restes de proie':
     herd.display?'Parade':web.forage<.18?'Pénurie':web.bloom>.35?'Floraison':'Pâture';
   const line=cue+' · Couvert '+percent(web.forage);

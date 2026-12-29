@@ -1,4 +1,5 @@
-import {speciesNames,type EcologySight} from './planetEcology.ts';
+import {mammals,type RegionalKind} from './regionalSpecies.ts';
+import {animalName,type EcologySight} from './planetEcology.ts';
 import {surfaceBiome,surfacePoint} from './planetSurface.ts';
 import {placeName} from './planetNames.ts';
 import type {PlanetFlight} from './planetFlight.ts';
@@ -9,7 +10,7 @@ export const biomeLabels={ice:'Glaces',forest:'Forêt',desert:'Désert',mountain
 const kinds=['animal','track','survey','position','photo'] as const;
 export type FieldRecord={
   kind:typeof kinds[number];label:string;lat:number;lon:number;altitude:number;jd:number;
-  heading:number;thermal:boolean;individual?:string;photo?:string;
+  heading:number;thermal:boolean;individual?:string;photo?:string;species?:RegionalKind;
 };
 const range=(n:number,a:number,b:number)=>Number.isFinite(n)&&n>=a&&n<=b;
 
@@ -18,16 +19,25 @@ function safe(entry:FieldRecord){
     !range(entry.lat,-90,90)||!range(entry.lon,-180,180)||!range(entry.altitude,-11000,20100000)||
     !range(entry.jd,2300000,2600000)||!Number.isFinite(entry.heading)||typeof entry.thermal!=='boolean')return false;
   if(entry.individual!==undefined&&(typeof entry.individual!=='string'||!/^[0-9-]{1,64}$/.test(entry.individual)))return false;
+  if(entry.species!==undefined&&(typeof entry.species!=='string'||!Object.hasOwn(mammals,entry.species)||
+    !entry.individual||(entry.kind!=='animal'&&entry.kind!=='track')))return false;
   if(entry.photo!==undefined&&(typeof entry.photo!=='string'||entry.photo.length>capacities.photo||
     !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(entry.photo)))return false;
   return true;
 }
+/** The same tile slot may have been inhabited by another animal before
+ * the regional atlas arrived. Historical entries only match each other. */
+export function individualKey(r:FieldRecord){
+  return r.individual?(r.species??'')+'/'+r.individual:undefined;
+}
+
 export function archiveEntries(entries:FieldRecord[]){
   let budget=capacities.total;
   return entries.filter(safe).slice(0,capacities.entries).map(entry=>{
     const {label,lat,lon,altitude,jd,heading,kind,individual,thermal,photo}=entry;
     const copy:FieldRecord={kind,label,lat,lon,altitude,jd,heading,thermal};
     if(individual)copy.individual=individual;
+    if(entry.species)copy.species=entry.species;
     if(photo&&photo.length<=budget){copy.photo=photo;budget-=photo.length;}
     return copy;
   });
@@ -51,9 +61,10 @@ export function fieldRecord(s:PlanetFlight,mode:'scan'|'survey'|'photo',sight:Ec
   const sample=surfacePoint(lat,lon);
   const habitat=sample.wet?(sample.name??'Océan'):placeName(lat,lon)??biomeLabels[surfaceBiome(lat,lon,sample.height,false)];
   const kind=mode==='scan'?target?.kind??'position':mode;
-  const label=target?(target.kind==='animal'?'Observation':'Empreinte')+' · '+speciesNames[target.target.species]:
+  const label=target?(target.kind==='animal'?'Observation':'Empreinte')+' · '+animalName(target.target):
     (mode==='photo'?'Photo':mode==='survey'?'Relevé':'Repère')+' · '+habitat;
-  return {lat,lon,altitude,jd,heading,thermal,kind,label:label.slice(0,100),individual:target?.target.id};
+  return {lat,lon,altitude,jd,heading,thermal,kind,label:label.slice(0,100),individual:target?.target.id,
+    ...(target?.target.kind?{species:target.target.kind}:{})};
 }
 
 /** Capture immediately after the WebGL draw, before buffer invalidation.

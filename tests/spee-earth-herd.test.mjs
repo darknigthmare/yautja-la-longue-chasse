@@ -135,3 +135,138 @@ test('Terre · les peaux de la chasse existent au bon chemin en ligne et hors li
     assert.equal(herd.root.children.length,0);
   }
 });
+
+test('SPEE · une réserve de corps est bornée en changeant de secteur et protège le rayon complet',async()=>{
+  const herd=new EarthHerd(2);
+  const sources=['loup','gazelle','sanglier','bouquetin'];
+  const arrived=await Promise.all(sources.map(load));
+  const drops=[];
+  function frame(names){
+    herd.begin();
+    for(const name of names)herd.preload(name);
+    herd.end();
+  }
+  herd.adopt('loup',arrived[0]);
+  herd.begin();
+  for(let i=0;i<24;i++){
+    const b=herd.takeNamed('loups'+i,'loup');
+    b.coat.addEventListener('dispose',()=>drops.push(i));
+  }
+  herd.end();
+  assert.equal(herd.root.children.length,24);
+  herd.adopt('gazelle',arrived[1]);
+  herd.begin();
+  for(let i=0;i<24;i++)herd.takeNamed('gazelles'+i,'gazelle');
+  herd.end();
+  assert.equal(herd.root.children.length,24);
+  assert.equal(drops.length,24);
+  assert.equal(new Set(drops).size,24);
+  // Three simultaneous neighbours are retained even above the idle budget.
+  herd.adopt('sanglier',arrived[2]);
+  frame(sources.slice(0,3));
+  assert.equal(herd.size,3);
+  frame(['loup','sanglier']);
+  assert.equal(herd.size,2);
+  assert.equal(herd.root.children.length,0);
+  herd.adopt('bouquetin',arrived[3]);
+  frame(['sanglier','bouquetin']);
+  assert.equal(herd.size,2);
+  herd.begin();
+  assert.equal(herd.takeNamed('missing','loup'),null);
+  assert.ok(herd.takeNamed('current','sanglier'));
+  herd.end();
+  herd.dispose();
+  assert.equal(herd.size,0);
+  assert.equal(herd.root.children.length,0);
+  assert.equal(drops.length,24);
+});
+
+test('SPEE · l’abandon d’un secteur annule son GLB et préserve le suivant sur la même URL',async t=>{
+  const {ModelStream}=await import('../app/game/spee/modelStream.ts');
+  const files=new ModelStream(),seen=[],requests=[];
+  const front=Promise.withResolvers(),ready=Promise.withResolvers();
+  const prior=Object.getOwnPropertyDescriptor(globalThis,'document');
+  t.after(()=>{
+    files.dispose();
+    if(prior)Object.defineProperty(globalThis,'document',prior);
+    else delete globalThis.document;
+  });
+  // Smallest local GLB containing one scene. No image, URL or GPU needed.
+  const text=Buffer.from(JSON.stringify({asset:{version:'2.0'},scene:0,scenes:[{nodes:[]}]}));
+  const n=(text.length+3)&~3,glb=Buffer.alloc(20+n,32);
+  [0x46546c67,2,20+n,n,0x4e4f534a].forEach((value,i)=>glb.writeUInt32LE(value,4*i));
+  text.copy(glb,20);
+  Object.defineProperty(globalThis,'document',{configurable:true,value:{}});
+  t.mock.method(globalThis,'fetch',(url,{signal})=>{
+    requests.push(url);
+    if(requests.length>1)return Promise.resolve(new Response(glb));
+    return new Promise((_,reject)=>{
+      signal.addEventListener('abort',()=>{seen.push('annulé');reject(signal.reason);},{once:true});
+      front.resolve();
+    });
+  });
+  files.request(skinUrl('sanglier'),()=>seen.push('ancien'));
+  files.request(skinUrl('sanglier'),()=>seen.push('doublon'));
+  files.request(skinUrl('gazelle'),()=>seen.push('inutile'));
+  await front.promise;
+  files.release(skinUrl('sanglier'));
+  files.release(skinUrl('gazelle'));
+  files.request(skinUrl('sanglier'),scene=>{seen.push(scene.type);ready.resolve();});
+  await ready.promise;
+  assert.deepEqual(seen,['annulé','Group']);
+  assert.deepEqual(requests,[skinUrl('sanglier'),skinUrl('sanglier')]);
+  files.dispose();
+  files.request('après',()=>assert.fail('reload after disposal'));
+});
+
+test('SPEE · les modèles régionaux gardent leur silhouette, quatre appuis et les trois distances',async()=>{
+  const {regionalFiles,regionalSculptures}=await import('../app/game/spee/earthModels.ts');
+  const {measured}=await import('../app/game/spee/regionalMeasures.ts');
+  const {regionalPose}=await import('../app/game/spee/regionalPose.ts');
+  const {releaseModel}=await import('../app/game/spee/modelStream.ts');
+  assert.equal(regionalSculptures.length,41);
+  const logs=[];
+  for(const name of regionalFiles){
+    const path=skinUrl(name);
+    assert.equal(models.filter(v=>v===path).length,1,path);
+    assert.equal(earthAsset(path),path);
+    const herd=new EarthHerd(),source=await load(name);
+    herd.adopt(name,source);
+    herd.begin();
+    const b=herd.takeNamed('guide',name);
+    assert.ok(b&&b.legs.length===4&&b.levels.length===3,name);
+    const bones=b.bones;
+    assert.ok(bones.has('neck')&&bones.has('head'),name);
+    if(name.startsWith('elephant'))assert.ok(bones.has('trunk6'));
+    const triangles=b.levels.map(k=>k.geometry.index.count/3);
+    assert.ok(triangles[0]>triangles[1]&&triangles[1]>triangles[2]&&triangles[0]<24500,name+' '+triangles);
+    const {radius}=measured[name];
+    const g=b.levels[0].geometry;
+    g.computeBoundingBox();
+    assert.ok(g.boundingBox.min.y>-.025&&g.boundingBox.min.y<.024,name+' · '+g.boundingBox.min.y);
+    const steps=still().steps;
+    for(let i=0;i<3;i++){
+      const pose={cycle:.136,alert:.1,run:i===2?1:0,stalk:0,display:.2,graze:i===1?1:0};
+      const forecast=regionalPose(name,b,pose,steps,(x,z)=>i===1?.14*x-.18*z:0,.1,i===2?9:0,1,.47,.04,false,false);
+      herd.pose(b,still({...forecast,level:i,heat:i===2?new T.Color(0xffc124):null}));
+      b.group.updateMatrixWorld(true);
+      assert.equal(b.levels.filter(m=>m.visible).length,1,name);
+      assert.equal(b.levels.findIndex(m=>m.visible),i,name);
+      for(const bone of bones.values())assert.ok(bone.matrixWorld.elements.every(Number.isFinite),name);
+      const mesh=b.levels[i],p=mesh.geometry.attributes.position,skin=new T.Vector3();
+      const bounds=new T.Box3();
+      for(let j=0;j<p.count;j++){
+        mesh.applyBoneTransform(j,skin.fromBufferAttribute(p,j)).applyMatrix4(mesh.matrixWorld);
+        bounds.expandByPoint(skin);
+      }
+      const reach=Math.max(bounds.min.length(),bounds.max.length());
+      if(!Number.isFinite(reach)||reach>radius||(!i&&Math.abs(bounds.min.y)>.039))
+        logs.push([name,i,bounds.min.y,reach,radius]);
+      if(forecast.bound!==undefined)assert.equal(steps[1].ahead,steps[3].ahead);
+    }
+    herd.end();
+    herd.dispose();
+    releaseModel(source);
+  }
+  assert.deepEqual(logs,[]);
+});

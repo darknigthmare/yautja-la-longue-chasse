@@ -6,6 +6,7 @@ import type {EarthSpecies} from './planetEcology.ts';
 import {herdFile, skinUrl} from './earthModels.ts';
 export {herdFile, herdFiles} from './earthModels.ts';
 
+type Body = HerdBody;
 const {atan2, acos, asin, sin, cos, hypot} = Math, {clamp, lerp} = T.MathUtils;
 /** Where a foot goes: metres ahead of its rest place, and height of the ground plus the lift. */
 export type Step = {ahead: number; height: number};
@@ -15,11 +16,11 @@ export type HerdPose = {
   neck: number; head: number; yaw: number; graze: number; run: number; wave: number; youth: number;
   /** In the order right fore, right hind, left fore, left hind. */
   steps: readonly Step[];
-  tone: number; frost: number; heat: T.Color | null;
+  bound?: number; tone: number; frost: number; heat: T.Color | null;
 };
 type Leg = {hip: T.Bone; shin: T.Bone; a: number; b: number; thigh: number; shank: number; bend: number; z: number};
 type Kind = {scene: T.Object3D; feet: Map<string, number>; nose: T.Vector3};
-type Body = {
+export type HerdBody = {
   name: string; group: T.Object3D; levels: T.SkinnedMesh[]; bones: Map<string, T.Bone>; legs: Leg[];
   neck: {rise: number; long: number; y: number}; nose: {rise: number; long: number};
   coat: T.MeshStandardMaterial; glow: T.ShaderMaterial; used: boolean;
@@ -82,7 +83,20 @@ export class EarthHerd {
   private readonly owners = new Map<string, Body>();
   private readonly spare = new T.Object3D();
   private readonly files = new ModelStream();
-  constructor() { this.root.name = 'Corps sculptés'; }
+  private readonly recent = new Map<string, number>();
+  private frame = 0;
+  private readonly capacity: number;
+  constructor(capacity = 12) {
+    this.capacity = capacity;
+    this.root.name = 'Corps sculptés';
+  }
+
+  get size() { return this.recent.size; }
+  private touch(name: string) {
+    if (this.recent.get(name) === this.frame) return;
+    this.recent.delete(name);
+    this.recent.set(name, this.frame);
+  }
 
   /** Measures a loaded body: where its feet stand and how far its muzzle reaches. */
   adopt(name: string, scene: T.Object3D) {
@@ -101,6 +115,7 @@ export class EarthHerd {
       }
     });
     for (const [id, [z, n]] of sum) feet.set(id, z / n);
+    if (!this.recent.has(name)) this.touch(name);
     this.kinds.set(name, {scene, feet, nose});
   }
 
@@ -136,18 +151,19 @@ export class EarthHerd {
     return body;
   }
 
-  begin() { for (const b of this.bodies) b.used = false; }
+  begin() { this.frame++; for (const b of this.bodies) b.used = false; }
   /** The body of an animal, or nothing while its file is on its way. */
   take(id: string, species: EarthSpecies, young: boolean): Body | null {
     return this.takeNamed(id,herdFile(species,young));
   }
   preload(name:string) {
+    this.touch(name);
     if (!this.kinds.has(name)) this.files.request(skinUrl(name), model => this.adopt(name, model));
   }
   takeNamed(id:string,name:string):Body|null{
     const kind = this.kinds.get(name);
-    if (!kind) this.preload(name);
-    if (!kind) return null;
+    if (!kind) { this.preload(name); return null; }
+    this.touch(name);
     let body = this.owners.get(id);
     if (body?.name !== name || body.used) {
       const owned = new Set(this.owners.values());
@@ -160,7 +176,29 @@ export class EarthHerd {
   end() {
     for (const b of this.bodies) b.group.visible = b.used;
     for (const [id, b] of this.owners) if (!b.used) this.owners.delete(id);
+    // Every animal in range is protected, including those behind the
+    // camera. Evict old sources in access order only after all poses.
+    for (const [name, last] of this.recent) {
+      if (this.recent.size <= this.capacity || last === this.frame) break;
+      this.recent.delete(name);
+      this.kinds.delete(name);
+      for (let i=this.bodies.length-1;i>=0;i--) if (this.bodies[i].name === name) this.drop(i);
+      this.files.release(skinUrl(name));
+    }
+    // A series of completely different herds should not reserve 24 clones
+    // of each source. The nearest 24 are the whole simulated population.
+    for (let i=this.bodies.length-1;i>=0 && this.bodies.length>24;i--) {
+      if (!this.bodies[i].used) this.drop(i);
+    }
     this.root.visible = this.bodies.some(b => b.used);
+  }
+
+  private drop(index: number) {
+    const [body] = this.bodies.splice(index, 1);
+    body.group.removeFromParent();
+    body.coat.dispose();
+    body.glow.dispose();
+    for (const skeleton of new Set(body.levels.map(m => m.skeleton))) skeleton.dispose();
   }
 
   pose(body: Body, p: HerdPose) {
@@ -170,6 +208,11 @@ export class EarthHerd {
     const root = bones.get('root')!, c = cos(p.tilt), s = sin(p.tilt);
     root.position.y = p.rise; root.rotation.x = -p.tilt;
     legs.forEach((leg, i) => {
+      if (p.bound !== undefined && i%2===0) {
+        leg.hip.rotation.x = .18 * p.bound * sin(p.wave) - .54 * p.run;
+        leg.shin.rotation.x = .29 * p.run + .08 * sin(p.wave + 1);
+        return;
+      }
       // The foot in the frame of the leaning trunk, then the two joints that reach it.
       const y = p.steps[i].height - p.rise, z = leg.z + p.steps[i].ahead, h = leg.hip.position;
       const [thigh, shank] = reach(y * c - z * s - h.y, y * s + z * c - h.z, leg.a, leg.b, leg.bend);
@@ -182,7 +225,18 @@ export class EarthHerd {
     bones.get('head')!.scale.setScalar(1 + .16 * p.youth);
     const flick = .16 * sin(p.wave * 1.3);
     turn('earL', -.25 * p.run, flick); turn('earR', -.25 * p.run, .16 * sin(p.wave * 1.7 + 2));
-    turn('tail', .75 * p.run + .08 * p.graze, .22 * sin(p.wave)); turn('tail1', .2 * p.run, .25 * sin(p.wave - .8));
+    if (p.bound !== undefined) {
+      // Counterbalance the tilted pelvis without pulling the tip through the ground.
+      turn('tail', p.tilt + .085 * p.bound, .066 * sin(p.wave));
+      turn('tail1', .12 * p.run, .083 * sin(p.wave - .8));
+    } else {
+      turn('tail', .75 * p.run + .08 * p.graze, .22 * sin(p.wave));
+      turn('tail1', .2 * p.run, .25 * sin(p.wave - .8));
+    }
+    if (bones.has('trunk0')) for (let i=0;i<7;i++) {
+      const sway=sin(p.wave*.63-i*.41);
+      turn('trunk'+i,.029*sway+.083*p.run+.08*p.head,.059*sin(p.wave*.47-i*.38),.052*sway);
+    }
     body.levels.forEach((mesh, i) => { mesh.visible = i === Math.min(p.level, body.levels.length - 1); mesh.material = p.heat ? glow : coat; });
     if (p.heat) glow.uniforms.tint.value.copy(p.heat);
     else coat.color.setRGB(p.tone * (1 + .35 * p.frost), p.tone * (1 + .42 * p.frost), p.tone * (1 + .55 * p.frost));
@@ -190,13 +244,8 @@ export class EarthHerd {
 
   dispose() {
     this.root.removeFromParent();
-    const held = new Set<{dispose(): void}>();
-    for (const b of this.bodies) {
-      held.add(b.coat); held.add(b.glow);
-      for (const m of b.levels) { held.add(m.skeleton); }
-    }
+    while (this.bodies.length) this.drop(this.bodies.length-1);
     this.files.dispose();
-    for (const thing of held) thing.dispose();
-    this.bodies.length = 0; this.kinds.clear(); this.owners.clear(); this.root.clear();
+    this.recent.clear(); this.kinds.clear(); this.owners.clear(); this.root.clear();
   }
 }

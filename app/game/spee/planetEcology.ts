@@ -2,6 +2,10 @@ import { cubeKey, cubeNeighbor, cubeTile, cubeTilePoint, advanceGeo, inverseGeo,
 import { surfacePoint, surfaceBiome } from './planetSurface.ts';
 import { planetDemRevision } from './planetDEM.ts';
 import {settlements} from './earthSettlement.ts';
+import {earthHabitats} from './earthEcoregions.ts';
+import {regionalBand} from './regionalWildlife.ts';
+import {measured} from './regionalMeasures.ts';
+import {mammals,type RegionalKind} from './regionalSpecies.ts';
 import {worldCover} from './worldCover.ts';
 import {estimateRevision,estimateAt,groundAt,townAt} from './streamedRegions.ts';
 import { cityDistrict, cityRoof, streamedRegions } from './planetObstacles.ts';
@@ -16,8 +20,13 @@ import type { PlanetFrame } from './planetFrame.ts';
 export const speciesNames={deer:'Cerf',ibex:'Bouquetin',gazelle:'Gazelle',reindeer:'Renne',boar:'Sanglier',wolf:'Loup'};
 export type EarthSpecies=keyof typeof speciesNames;
 type Fix=LatLon & {
-  id:string;species:EarthSpecies;altitude:number;heading:number;distance:number;
+  id:string;species:EarthSpecies;kind?:RegionalKind;altitude:number;heading:number;distance:number;
 };
+/** The six historical movement families remain stable in old saves.
+ * The actual animal, coat, footprint and field name share a regional key. */
+export function animalName(a:Pick<Fix,'species'|'kind'>){
+  return a.kind?mammals[a.kind].label:speciesNames[a.species];
+}
 export type EarthAnimal=Fix & {
   state:'rest'|'graze'|'walk'|'alert'|'flee'|'stalk'|'chase'|'feed'|'display';
   scale:number;speed:number;juvenile?:boolean;preyId?:string;motherId?:string;forage?:number;
@@ -42,7 +51,7 @@ const speciesRange={ibex:25,reindeer:43,gazelle:32,deer:21,boar:14};
 const torso={deer:.87,reindeer:.9,gazelle:.68,boar:.52,ibex:.67,wolf:.61};
 const speciesPace={ibex:8,reindeer:10,gazelle:12,deer:10,boar:7,wolf:11};
 type Band=Site & {
-  species:Exclude<EarthSpecies,'wolf'>;size:number;clock:number;angle:number;
+  species:Exclude<EarthSpecies,'wolf'>;kind?:RegionalKind;predator?:RegionalKind;size:number;clock:number;angle:number;
   route?:{calving:boolean;camps:Offset[];out:number;back:number;hour:number};wolf?:boolean;
   radius:number;range:number;life:number;
 };
@@ -86,7 +95,8 @@ function migration(stops:readonly LatLon[],group:Pick<Band,'name'|'size'|'altitu
     const line=inverseGeo(home,stop);
     return {x:Math.sin(line.heading)*line.metres,y:Math.cos(line.heading)*line.metres};
   });
-  return {...home,id:[winter.face,winter.x,winter.y].join('-'),
+  const skin={reindeer:'renne',ibex:'bouquetin',gazelle:'gazelle-mongole',deer:'cerf-elaphe',boar:'sanglier'} as const;
+  return {...home,kind:skin[group.species],predator:group.wolf?'loup':undefined,id:[winter.face,winter.x,winter.y].join('-'),
     ...group,fictional:false,range:1,clock:.18,angle:.6,life:180,radius:105,
     route:{...calendar,camps}};
 }
@@ -201,9 +211,12 @@ function habitat(tile:CubeTile):Band|null {
     p.lat>61?'reindeer':biome==='wetland'||(biome==='forest'&&random(seed+3)<.43)?'boar':'deer';
   if(biome==='ice'||biome==='ocean'||density>(biome==='desert'?.21:biome==='mountain'?.27:.39))return null;
   const radius=Math.min(105,h.shore-2);
-  return {...p,species,radius,altitude:h.height,biome,fictional:false,name:speciesNames[species],
-    wolf:p.lat>44&&(p.lon< -54||p.lon>5)&&radius>100&&
-      (species==='deer'||species==='reindeer')&&random(seed+7)<.037,
+  const wolf=p.lat>44&&(p.lon< -54||p.lon>5)&&radius>100&&
+    (species==='deer'||species==='reindeer')&&random(seed+7)<.037;
+  const local=regionalBand({...p,altitude:h.height,biome,fresh:!!h.inland&&h.shore<180},species,random(seed+8),radius>100?random(seed+9):1,wolf);
+  if(!local)return null;
+  return {...p,...local,species,radius,altitude:h.height,biome,fictional:false,name:mammals[local.kind].label,
+    wolf:!!local.predator,
     id,size:2+Math.floor(random(seed+4)*3),
     range:Math.min(1,radius/(speciesRange[species]+37)),angle:TAU*random(seed+5),
     clock:random(seed+6),life:h.shore<60?48:biome==='wetland'?60:biome==='desert'?95:180};
@@ -412,7 +425,7 @@ export function ecologySight(f:PlanetFrame,eco:EcologyFrame):EcologySight|null {
   function consider(s:EcologySight){
     const p=s.target,track=s.kind==='track';
     if(p.distance>(track?14:145)||Math.hypot(p.distance,p.altitude-f.altitude)>=240)return;
-    const h=p.altitude+(track?.035:torso[p.species]*s.target.scale);
+    const h=p.altitude+(track?.035:(p.kind?measured[p.kind].trunk:torso[p.species])*s.target.scale);
     const pitch=Math.atan2(h-eye(f),p.distance);
     const bearing=inverseGeo(f,p).heading;
     const dot=Math.sin(pitch)*Math.sin(f.pitch)+Math.cos(pitch)*Math.cos(f.pitch)*Math.cos(bearing-f.heading);
@@ -489,6 +502,11 @@ export class PlanetEcology {
     // normal play. Re-entering a cell after travel uses the same schedule.
     const start=reuse?prev.second+1:oldest;
     let last=position(b,i,start-1,alarms),period=NaN,life=b.life;
+    const kind=i===wolfSlot?b.predator:b.kind;
+    const stride=kind?measured[kind]:undefined;
+    const bound=kind&&mammals[kind].print==='bound';
+    const stagger=stride?Math.max(.018,Math.abs(stride.hip[0])*.78):.12;
+    const spacing=stride?Math.max(.244,Math.min(2.44,stride.trunk*(bound?3.12:1.55))):1.6;
     for(let time=start;time<=second;time++){
       const p=position(b,i,time,alarms);
       const dx=p.x-last.x,dy=p.y-last.y;
@@ -504,11 +522,13 @@ export class PlanetEcology {
           const {precipitation,dust}=weather(site,2451545+30*period/DAY);
           life=b.life/(1+1.6*precipitation+1.2*dust);
         }
-        const heading=head(dx,dy),steps=Math.min(5,Math.ceil(d/1.6));
+        const heading=head(dx,dy),steps=Math.min(bound?3:5,Math.ceil(d/spacing));
         for(let k=1;k<=steps;k++){
-          const left=(time+k-steps)%2===0,offset=left?-.12:.12;
-          prints.push({x:last.x+dx*k/steps+dy/d*offset,y:last.y+dy*k/steps-dx/d*offset,
-            at:time-1+k/steps,heading,left,life});
+          const x=last.x+dx*k/steps,y=last.y+dy*k/steps;
+          for(let foot=0;foot<(bound?2:1);foot++){
+            const left=bound?foot===0:(time+k-steps)%2===0,offset=left?-stagger:stagger;
+            prints.push({x:x+dy/d*offset,y:y-dx/d*offset,at:time-1+k/steps,heading,left,life});
+          }
         }
       }
       last=p;
@@ -551,7 +571,7 @@ export class PlanetEcology {
     this.summary=null;
     if(f.agl>=240||f.lat< -59||f.lat>76)return {animals,tracks};
     const tile=cubeTile(f,LEVEL),key=cubeKey(tile);
-    const revision=planetDemRevision()+worldCover.revision()+settlements.revision();
+    const revision=planetDemRevision()+worldCover.revision()+settlements.revision()+earthHabitats.revision();
     if(revision!==this.revision){
       this.revision=revision;
       this.bands.clear();
@@ -565,7 +585,7 @@ export class PlanetEcology {
     const t=seconds(f.jd);
     const active=this.history.alarms.filter(a=>t-a.at<=260&&t>=a.at);
     const foot=f.onFoot;
-    const candidates:{b:Band;id:string;species:EarthSpecies;scale:number;print:Print;d:number}[]=[];
+    const candidates:{b:Band;id:string;species:EarthSpecies;kind?:RegionalKind;scale:number;print:Print;d:number}[]=[];
     const alert=foot?(f.cloak?10:38)+Math.min(12,f.speed*2):52;
     const scare=foot?(f.cloak?4:17)+Math.min(8,f.speed):28;
     const corridor=routes.find(b=>Math.abs(f.lat-b.lat)<.32&&Math.abs(f.lon-b.lon)<.35);
@@ -643,7 +663,7 @@ export class PlanetEcology {
       for(const {id,i,alarms,p:prior,geo,distance,altitude,sensed,alive} of herd){
         const p=cycle.aborted===t?position(b,i,t,alarms):prior;
         const wolf=i===wolfSlot,juvenile=i===youngSlot;
-        const species=wolf?'wolf':b.species;
+        const species=wolf?'wolf':b.species,kind=wolf?b.predator:b.kind;
         const scale=wolf?1:juvenile?cycle.scale:i===yearlingSlot?.97:i===b.size-1?.79:.98+.03*i;
         const {heading,speed}=course(b,i,t,alarms,p);
         const pursuing=p.state==='chase'||p.state==='stalk'||p.state==='feed';
@@ -653,11 +673,11 @@ export class PlanetEcology {
           for(const print of this.trail(b,i,id,t,alarms)){
             if(t-print.at>=print.life)continue;
             const d=(print.x-east)**2+(print.y-north)**2;
-            if(d<=32*32)candidates.push({b,id,species,scale,print,d});
+            if(d<=32*32)candidates.push({b,id,species,kind,scale,print,d});
           }
         }
         if(!alive||distance>175||foot&&f.ship&&inverseGeo(f.ship,geo).metres<7.5)continue;
-        animals.push({...geo,altitude,id,species,state,speed,heading,distance,scale,
+        animals.push({...geo,altitude,id,species,kind,state,speed,heading,distance,scale,
           ...(!wolf?{forage:cycle.forage}:pursuing&&state!=='flee'?{preyId:cycle.target}:{}),
           ...(origin.stride>.1?{migration:b.name}:{}),
           ...(i===yearlingSlot?{yearling:true,motherId:b.id+'-0'}:{}),
@@ -672,11 +692,11 @@ export class PlanetEcology {
     // Project only the nearest marks onto the current surface. A submerged
     // or built-over print immediately disappears, even in a paused frame.
     candidates.sort((a,b)=>a.d-b.d||b.print.at-a.print.at);
-    for(const {b,id,species,scale,print,d} of candidates){
+    for(const {b,id,species,kind,scale,print,d} of candidates){
       const geo=project(b,print),altitude=safe(geo);
       if(altitude===null||f.ship&&inverseGeo(f.ship,geo).metres<7.5)continue;
       const age=t-print.at;
-      tracks.push({...geo,altitude,id,species,scale,heading:print.heading,left:print.left,
+      tracks.push({...geo,altitude,id,species,kind,scale,heading:print.heading,left:print.left,
         distance:Math.sqrt(d),age,strength:1-age/print.life});
       if(tracks.length>=100)break;
     }

@@ -28,6 +28,16 @@ Le script [spee-ecoregions.py](../../scripts/spee-ecoregions.py) vérifie l’em
 
 Cette carte décrit des milieux. Les peuplements, les âges, les dimensions individuelles et les positions précises des arbres relèvent de la simulation. Les limites fines des peuplements ne sont pas connues partout.
 
+### Mammifères et observations de terrain
+
+Le jeu utilise les [services cartographiques de GBIF.org](https://techdocs.gbif.org/en/openapi/v2/maps) et le total indépendant de recherche d’occurrences. L’extrait retient 299 352 observations humaines de présence de 1990 à 2025 sous [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), avec coordonnées et sans anomalie géographique signalée par GBIF. Les comptes sont agrégés par taxon et par cellule WGS84 de 1,40625° de côté, soit environ 156 km du nord au sud. La taille est-ouest varie avec la latitude.
+
+Le [fichier du jeu](../../app/game/spee/data/mammals.json) contient 7 389 couples non vides et les identifiants des 89 taxons. Seuls les comptes sont repris. Les cartes et le carnet ne diffusent ni les coordonnées précises ni les noms des observateurs. Les points GPS du carnet sont ceux des rencontres **dans la partie**. Aucun relevé du filtre ne couvre le dingo, l’anoa ou le sanglier de Java dans cet extrait. Leur présence relève intégralement de la simulation.
+
+Les conditions de [peuplement](../../app/game/spee/regionalWildlife.ts) dépendent du royaume biogéographique, de la région, de l’altitude, de l’eau et du milieu local. Un relevé isolé ne suffit pas à autoriser une espèce hors de sa région de jeu. Là où le comptage intervient dans le tirage, son multiplicateur est plafonné à trois. Les relevés favorisent les lieux visités et les espèces faciles à identifier. On ne peut en déduire une densité d’animaux, ni conclure qu’une espèce est absente dans une maille vide. Les secteurs approximatifs, les tailles individuelles, les portées et les comportements des prédateurs relèvent du jeu.
+
+La commande `/usr/bin/python3 scripts/spee-mammals.py --cache /tmp/spee-occurrences` s’appuie sur GDAL et curl. Elle confronte la somme des cellules à l’index de chaque taxon avant écriture. Une nouvelle collecte peut produire des totaux différents. Le [générateur Blender](../../scripts/blender/spee_faune_regions.py) ajoute 41 maillages articulés à la collection du jeu, en mètres. Depuis la racine, `node scripts/spee-wildlife-lod.mjs` tire des modèles les 89 silhouettes de premier affichage. Celles-ci regroupent 26 474 triangles dans le fichier de 245 890 octets. Elles restent utilisables au loin ou en attendant le détail, même en mode thermique.
+
 ### Modèles de surface Copernicus
 
 Les fichiers **massif** sont des extraits de [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/). Le script `scripts/spee-massifs.py` conserve 481 × 481 échantillons par secteur, à leur position sur la grille WGS84. Les hauteurs se réfèrent à EGM2008. Un pas de 20 cm dans les fichiers limite l’erreur d’arrondi à 10 cm. La précision du relevé dépend du terrain et de la méthode d’acquisition.

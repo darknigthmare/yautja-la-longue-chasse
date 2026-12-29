@@ -22,7 +22,7 @@ import {entranceHint} from './planetObstacles';
 import {marksAhead,namesAt,placeName} from './planetNames';
 import {earthHabitats,ecoregionCredit} from './earthEcoregions';
 import {biomeLabels} from './planetJournal';
-import {speciesNames} from './planetEcology';
+import {animalName} from './planetEcology';
 import {SCAN_COST} from './planetOperation';
 import {demDetail,demCredits,planetDemStatus} from './planetDEM';
 import lakes from './data/planetLakes.json';
@@ -81,8 +81,8 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const winching=['lower','hoist','stow','abort'].includes(recall.phase);
   const distance=recall.active?recall.distance:post?op.distance:info.distance;
   const angle=recall.active?recall.bearing:post?op.bearing:info.bearing;
-  const contact=sight?.kind==='animal'?speciesNames[sight.target.species]:
-    sight?'Empreinte · '+speciesNames[sight.target.species]:null;
+  const contact=sight?.kind==='animal'?animalName(sight.target):
+    sight?'Empreinte · '+animalName(sight.target):null;
   const altitude=s.altitude-s.agl;
   const biome=surfaceBiome(s.lat,s.lon,altitude,info.water);
   const surface=surfacePoint(s.lat,s.lon);

@@ -1,3 +1,4 @@
+import {mammals,type RegionalKind} from './regionalSpecies.ts';
 import type { Site } from './geo.ts';
 import type { EarthSpecies } from './planetEcology.ts';
 
@@ -7,7 +8,7 @@ const utc=(y:number,m:number,d:number)=>(Date.UTC(y,m,d)-946728000000)/1000;
 const birthMonth={deer:4,reindeer:4,boar:3,ibex:5,gazelle:4};
 const gestation={deer:230,reindeer:225,boar:116,ibex:168,gazelle:165};
 type Population=Site & {
-  species:Exclude<EarthSpecies,'wolf'>;size:number;clock:number;wolf?:boolean;
+  species:Exclude<EarthSpecies,'wolf'>;size:number;clock:number;wolf?:boolean;kind?:RegionalKind;
   route?:{calving:boolean};
 };
 
@@ -57,15 +58,23 @@ export function lifeCycle(b:Population,t:number,rescues:Rescue[],history:Pressur
   const alaska=b.route?.calving&&b.species==='reindeer';
   const date=new Date(946728000000+t*1000);
   let y=date.getUTCFullYear();
-  const month=birthMonth[b.species]+(b.lat<0?6:0);
+  // Authored migrations retain their precise calving dates. The previous
+  // northern calendar shifted southern births into the following year when
+  // the month crossed December. Always address a real month in the birth year.
+  const profile=!b.route&&b.kind?mammals[b.kind]:undefined;
+  const peak=profile?(profile.peak||1+Math.floor(b.clock*12))-1:birthMonth[b.species];
+  const month=(peak+(b.lat<0?6:0))%12;
+  const days=profile?.days??gestation[b.species];
+  const interval=profile?.interval??1;
   const due=alaska?25:5+Math.floor(b.clock*21);
   if(t<utc(y,month,due))y--;
+  y-=(y+Math.floor(b.clock*interval))%interval;
   const first=alaska?3600:DAY*(.75-b.lon/360+.06*b.clock);
-  const retain=b.route?.calving||!b.route&&b.lat>0&&b.size===3&&b.clock>.55;
+  const retain=interval>1||b.route?.calving||!b.route&&b.lat>0&&b.size===3&&b.clock>.55;
   // A cohort has one identity from birth to departure. Productive bands
   // keep it for a second summer, so two cohorts can coexist briefly.
   function cohort(year:number){
-    const birth=utc(year,month,due),mating=birth-gestation[b.species]*DAY;
+    const birth=utc(year,month,due),mating=birth-days*DAY;
     const id=b.id+'-'+youngSlot+'-'+year;
     // The dry-steppe herd can also use its nocturnal reserve. Sampling
     // just the UTC midday grazing pulse would rule out every birth there.
@@ -89,7 +98,7 @@ export function lifeCycle(b:Population,t:number,rescues:Rescue[],history:Pressur
   }
   const current=cohort(y);
   const {birth,end,id,ambush,interruption}=current;
-  const previous=retain?cohort(y-1):null;
+  const previous=retain&&interval===1?cohort(y-1):null;
   const yearling=previous&&t<previous.end+180&&previous.born?previous:null;
   const stamp=history.findLast(p=>p.id===b.id&&p.at<=t);
   const stress=pressureAt(history,b.id,t);
@@ -99,7 +108,7 @@ export function lifeCycle(b:Population,t:number,rescues:Rescue[],history:Pressur
   const death=current.killed?end:previous?.killed?previous.end:-Infinity;
   const dependents=Number(t<end)+Number(!!yearling&&t<yearling.end);
   const web=foodWeb(b,t,stress,dependents,(t-death)/DAY,trampled);
-  const rut=utc(y+1,month,due)-gestation[b.species]*DAY;
+  const rut=utc(y+interval,month,due)-days*DAY;
   const forage=web.forage;
   const display=Math.abs(t-rut)<12*DAY&&forage>.16&&stress<.6;
   let chase=Infinity,kill=false,aborted=Infinity;

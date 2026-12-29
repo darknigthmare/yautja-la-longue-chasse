@@ -20,7 +20,8 @@ import geoid from '../app/game/spee/data/geoid.json' with {type:'json'};
 import habitats from '../app/game/spee/data/ecoregions.json' with {type:'json'};
 import atlas2022 from '../app/game/spee/data/etopo2022.json' with {type:'json'};
 import arena from '../app/game/spee/data/exoArena.json' with {type:'json'};
-import {models} from './spee-offline-models.mjs';
+import mammals from '../app/game/spee/data/mammals.json' with {type:'json'};
+import {models,writeMediaParts} from './spee-offline-models.mjs';
 
 const folder='public/game/spee/earth';
 const args=process.argv.slice(2);
@@ -40,15 +41,7 @@ for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseF
   if(model&&(data.toString('ascii',0,4)!=='glTF'||data.readUInt32LE(4)!==2||data.readUInt32LE(8)!==data.length))throw Error('GLB invalide · '+file);
   const type=model?'model/gltf-binary':file.endsWith('.webp')?'image/webp':file.startsWith('relief/')?'application/octet-stream':media[file.split('.').pop()];
   if(stream&&(model||file.startsWith('relief/')||type.startsWith('image/')&&file!=='blue-marble-200405.jpg')){
-    // A classic script can read its own element in a file:// folder. Only the
-    // requested fragment is exposed, and it has no global variable to retain it.
-    const paths=[];
-    for(let i=0;i<data.length;i+=1_800_000){
-      const path='Medias/'+file.replace('/game/models/','').replaceAll('/','-')+'-'+sha256.slice(0,12)+'-'+paths.length+'.js';
-      await writeFile(join(target,path),'document.currentScript.speeImage="'+data.subarray(i,i+1_800_000).toString('base64')+'";\n');
-      paths.push(path);
-    }
-    segments[file]={paths,type,size:data.length,sha256};
+    segments[file]=await writeMediaParts(file,data,type,sha256,(path,script)=>writeFile(join(target,path),script));
     if(file==='moon.jpg'){
       // In the terrestrial sky the Moon spans a few pixels. Resolve its
       // full surface only when visiting the Moon in the solar system.
@@ -94,7 +87,8 @@ const lakes=JSON.parse(await readFile('app/game/spee/data/planetLakes.json','utf
 const dem=JSON.parse(await readFile('app/game/spee/data/planetDEM.json','utf8'));
 const altimetry=await Promise.all(['moon','mars','mercury','venus','ceres','enceladus'].map(async name=>
   JSON.parse(await readFile('app/game/spee/data/'+name+'DEM.json','utf8')).credit));
-const credits=[...notices,polar.credit,'Gerrish, Ireland, Fretwell, Cooper, Skachkova · SCAR · 2026 · tracé adapté et reprojeté',polar.license,
+const credits=[...notices,mammals.credit+' · observations humaines CC0 de 1990 à 2025 · agrégats de jeu',
+  mammals.source,'https://creativecommons.org/publicdomain/zero/1.0/',polar.credit,'Gerrish, Ireland, Fretwell, Cooper, Skachkova · SCAR · 2026 · tracé adapté et reprojeté',polar.license,
   'https://doi.org/'+polar.coarse.doi,'https://doi.org/'+polar.fine.doi,geoid.credit,geoid.url,geoid.license,habitats.credit,habitats.reference,habitats.source,habitats.license,marble.credit,marble.reference,...altimetry,relief,names.credit,...names.sources.map(s=>s.url),...(stream?[natural.credit,...natural.sources.map(s=>s.url),massifs.credit,massifs.notice,massifs.credit90,massifs.notice90,massifs.terms,massifs.license,massifs.sourceUrl,massifs.secondaryUrl,colours.credit,colours.license,colours.reference,colours.url,colours.scenes,colours.conditions,...colours.files.filter(f=>f.observation).map(f=>f.observation.href),countries.credit,countries.url,aerial.credit,aerial.source,atlas2022.credit,atlas2022.url,population.credit,population.populationURL,population.settlementURL,fabric.credit,fabric.reference,...fabric.sources.map(s=>s.url),water.credit,water.reference,'https://global-surface-water.appspot.com/download']:[]),lakes.credit,dem.credit,planet.credit,planet.licenseText,'Blue Marble · classes de couleurs de surface dérivées pour SPEE','© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · Extraits disponibles dans la pause.','Natural Earth · terres, lacs et cours d’eau au 1:10 M, 1:50 M et 1:110 M · NACIS · Domaine public',manifest.copyright,
   ...manifest.sources.map(source=>source.attribution),manifest.repository,solar.copyright,solar.terms,solar.repository,...solar.sources.map(source=>source.attribution)].join('\n\n');
 const code=`
