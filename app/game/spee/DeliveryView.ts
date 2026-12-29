@@ -27,8 +27,9 @@ export class DeliveryView {
   /** Resolve the walk through the hatch while the centre of the payload
    * stays fixed. The entrance path starts at the actual boarding point. */
   pose(f:ShuttleFrame,actor:T.Group,camera:T.PerspectiveCamera){
-    const d=f.payload!,pod=d.kind==='pod',h=f.altitude;
-    const glazed=pod&&d.open<.97;
+    const d=f.payload!,pod=d.kind!=='drop',spear=d.kind==='spear',h=f.altitude;
+    const deck=spear?.47:.235;
+    const glazed=d.kind==='pod'&&d.open<.97;
     const sn=Math.sin(d.heading),cs=Math.cos(d.heading);
     this.position.set(0,h,0);
     actor.rotation.set(0,-d.heading,0);
@@ -46,8 +47,8 @@ export class DeliveryView {
       const x=sn*POD_EXIT*d.walk,z=-cs*POD_EXIT*d.walk;
       actor.position.set(entry?lerp(x,entry.east,blend):x,h,entry?lerp(z,-entry.north,blend):z);
       const floor=tangent(f.lat,f.lon).project(actor.position.x,actor.position.z).y;
-      actor.position.y=lerp(h+.235,floor,smoothstep(d.walk,.35,.76));
-    }else actor.position.y+=.235;
+      actor.position.y=lerp(h+deck,floor,smoothstep(d.walk,.35,.76));
+    }else actor.position.y+=deck;
     actor.visible=f.third&&(!pod||d.open>.3);
     const focus=this.focus.copy(actor.position);
     focus.y+=pod?lerp(1.47,1.31,d.walk):1.1;
@@ -55,15 +56,15 @@ export class DeliveryView {
     if(!f.third){
       // Stay behind the pressure glazing. A pilot in a harness has a
       // freely orientable view throughout the descent.
-      const shift=pod?.14*(1-d.walk):0;
+      const shift=pod?(spear?-.65:.14)*(1-d.walk):0;
       // The central latch sits on the seam of both panes.
-      const offset=pod?.195*(1-d.walk):0;
+      const offset=glazed?.195*(1-d.walk):0;
       camera.position.copy(actor.position).add(this.eye.set(cs*offset-sn*shift,pod?1.725:1.75,sn*offset+cs*shift));
       camera.rotation.set(glazed?clamp(f.pitch,-.43,.38):f.pitch,-f.heading,0,'YXZ');
       return;
     }
     const narrows=1/Math.min(1,Math.max(.63,camera.aspect));
-    const arm=(pod?9.5:6.9)*narrows;
+    const arm=(spear?6.55+2.6*d.open:pod?9.5:6.9)*narrows;
     const pitch=clamp(f.pitch-.11,-1.34,.82);
     const stage=d.phase==='opening'||d.phase==='closing';
     // During separation and capture keep the hull and the load in view.

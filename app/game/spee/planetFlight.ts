@@ -1,3 +1,4 @@
+import {spearBlocks} from './orbitalSpear.ts';
 import {armDelivery,atPod,boardPod,cancelDelivery,deliveryBlock,deliveryInfo,deliveryVisual,launchDelivery,
   occupiesDeck,rebaseDelivery,STANDBY,stepDelivery,validDelivery,type DeliveryMode,type FlightDrop} from './planetInsertion.ts';
 import type {Register} from './earthRegister.ts';
@@ -55,7 +56,7 @@ function roof(p:LatLon){
 const structure=(p:LatLon)=>baseBlocks(fieldKit().snapshot(),p);
 function canBoard(s:PlanetFlight){
   if(!s.ship||s.deck)return false;
-  if(s.drop)return s.drop.kind==='pod'?atPod(s):inverseGeo(s,s.ship).metres<2;
+  if(s.drop)return s.drop.kind==='pod'?atPod(s):inverseGeo(s,s.ship).metres<(s.drop.kind==='spear'?3.9:2);
   const path=inverseGeo(s,s.ship);
   if(path.metres>=13)return false;
   const kit=fieldKit().snapshot();
@@ -177,7 +178,7 @@ export function supportPlane(pads:readonly {x:number;z:number}[],probe:(x:number
 
 // null is reserved for checking already parked v1 saves, never a new landing.
 const oldPads=[-2.32,2.82].flatMap(z=>[-2.17,2.17].map(x=>({x,z})));
-export function landingPad(s:NonNullable<PlanetFrame['ship']>,ignoreBuildings=false,
+export function landingPad(s:NonNullable<PlanetFrame['ship']>&Pick<PlanetFrame,'spear'>,ignoreBuildings=false,
   spec:FlagshipHullSpec|null=CLASSIC_HULL):LandingPad|null {
   const centre=surfacePoint(s.lat,s.lon);
   if(centre.wet) return null;
@@ -197,7 +198,7 @@ export function landingPad(s:NonNullable<PlanetFrame['ship']>,ignoreBuildings=fa
   const gap=Math.max(Math.abs(ramp-height-7*dz),Math.abs(clearance(-1.13,7)),Math.abs(clearance(1.13,7)));
   const approach=probe(0,8),exit=probe(0,9);
   const occupied=!ignoreBuildings&&(roof(s)!==null||building(advanceGeo(s,s.heading+Math.PI,9)));
-  const block=occupied?'Bâtiment sous la coque':water?SHORE:slope>8?'Pente trop forte':
+  const block=spearBlocks(s.spear,s,10)?'Pétales de Drop Spear':occupied?'Bâtiment sous la coque':water?SHORE:slope>8?'Pente trop forte':
     spread>.8||residual>.15?'Appuis instables':hump>.45?'Relief sous la coque':
     gap>.3||Math.max(Math.abs(exit-approach),Math.abs(approach-ramp))>MAX_GRADE?'Rampe impraticable':null;
   return {dx,dz,height,slope,spread,residual,block};
@@ -260,7 +261,7 @@ function insertionBlock(s:PlanetFlight,pad:LandingPad|null,spec:FlagshipHullSpec
   if(s.auto&&s.target){
     const path=inverseGeo(s,s.target);
     const heading=path.metres>.01?advanceGeo(s,path.heading,path.metres).heading:s.heading;
-    pad=landingPad({...s.target,heading},false,spec);
+    pad=landingPad({...s.target,heading,spear:s.spear},false,spec);
   }else if(s.speed>.01||s.vertical>0)return 'Stabilise la coque';
   return pad?pad.block:'Surface en eau';
 }
@@ -330,10 +331,11 @@ function interruptOperation(s:PlanetFlight) {
   delete s.refusal;
 }
 
-export function flightAction(s:PlanetFlight,action:FlightAction,spec:FlagshipHullSpec=CLASSIC_HULL) {
+export function flightAction(s:PlanetFlight,action:FlightAction,spec:FlagshipHullSpec=CLASSIC_HULL,launcher=false) {
+  if(!launcher&&(action==='spear'||action==='interact'&&s.release==='spear'))return;
   if(s.deck==='tunnel'&&!['interact','thermal','cloak','mask','turn','fast','back','brake'].includes(action))return;
   if(s.deck==='train'&&!['interact','view','thermal','cloak','mask','turn'].includes(action))return;
-  if(action==='pod'||action==='drop'||action==='ship'){armDelivery(s,action);return;}
+  if(action==='pod'||action==='drop'||action==='ship'||action==='spear'){armDelivery(s,action);return;}
   if(s.drop&&!s.onFoot){
     if(action==='back'||action==='brake'){cancelDelivery(s);return;}
     if(action==='interact'&&s.drop.phase==='fall'){
@@ -405,7 +407,7 @@ export function flightAction(s:PlanetFlight,action:FlightAction,spec:FlagshipHul
       if(s.release){launchDelivery(s);return;}
       if(s.onFoot){
         if(!trainInteraction(s)&&!passageInteraction(s)){
-          if(s.drop?.kind==='drop')flightAction(s,'recall',spec);
+          if(s.drop&&s.drop.kind!=='pod')flightAction(s,'recall',spec);
           else board(s);
         }
       }
@@ -429,7 +431,7 @@ export function flightInfo(s:PlanetFlight,spec:FlagshipHullSpec=CLASSIC_HULL) {
   const train=s.onFoot?railPrompt(s):undefined;
   const tunnel=s.onFoot&&!train?passageHint(s):undefined;
   const feedback=s.obstacle==='train'?'Voie occupée · laisse passer la rame':s.obstacle==='flood'?'Passage fermé · voie haute à l’est':s.obstacle==='water'?'Rive atteinte':s.obstacle==='slope'?'Pente trop forte':
-    s.obstacle==='building'?'Bâtiment':s.obstacle==='hull'?'Coque du vaisseau':'Rejoins le vaisseau';
+    s.obstacle==='building'?'Bâtiment':s.obstacle==='hull'?s.spear?'Pétales déployés':s.drop?'Paroi de la capsule':'Coque du vaisseau':'Rejoins le vaisseau';
   const wall=s.refusal==='Façade · remonte la coque';
   const room=s.onFoot&&!s.deck?walkSurface(fieldKit().snapshot(),s)?.room:undefined;
   const ready=s.onFoot?canBoard(s):!s.landing&&!block&&!wall;
@@ -441,10 +443,11 @@ export function flightInfo(s:PlanetFlight,spec:FlagshipHullSpec=CLASSIC_HULL) {
   if(s.deck==='tunnel'||s.deck==='train'||s.drop?.kind==='pod')recall.enabled=false;
   const mode=s.drop&&!s.onFoot?'Temps ×'+delivery!.rate:modes[s.fast];
   const action=delivery&&!s.deck&&!train&&!tunnel?.action;
-  return {operation,recall,delivery,deck:s.deck,roofClearance:top===null?null:s.altitude-top,
+  const winchKey=!!action&&s.onFoot&&s.drop?.kind!=='pod';
+  return {operation,recall,delivery,winchKey,deck:s.deck,roofClearance:top===null?null:s.altitude-top,
     distance:path?.metres??null,bearing:path?wrap(path.heading-s.heading):null,
-    prompt:recall.active?recall.hint:action?(s.onFoot&&(!delivery.ready||s.drop?.kind==='drop')?delivery.hint:delivery.prompt):train??tunnel?.prompt??prompt,
-    enabled:!recall.active&&(action?s.drop?.kind==='drop'&&s.onFoot?recall.enabled:delivery.ready:!!train||!!tunnel?.action||ready),mode,
+    prompt:recall.active?recall.hint:action?(s.onFoot&&!winchKey&&!delivery.ready?delivery.hint:delivery.prompt):train??tunnel?.prompt??prompt,
+    enabled:!recall.active&&(action?winchKey?recall.enabled:delivery.ready:!!train||!!tunnel?.action||ready),mode,
     manual:atControls(s),velocity:Math.hypot(s.speed,s.vertical),
     limit:s.deck==='train'?22:s.onFoot?7.2:s.drop?delivery!.limit:atControls(s)?manualLimits(s).horizontal:limits(s.agl).horizontal,
     pad,water:!s.onFoot&&(delivery?wet(s):!pad),canReturn:s.orbitEntry&&!s.onFoot&&!s.drop&&s.altitude>=100000};
@@ -761,6 +764,7 @@ function extract(s:PlanetFlight,dt:number){
     s.heading=s.course=ship.heading;s.pitch=-.15;
     delete s.deck;s.altitude=end;s.agl=end-height(s);
     if(s.drop){
+      if(s.drop.kind==='spear'&&s.spear)s.spear.used=true;
       delete s.drop;
       s.assist=null;s.fast=0;s.guideAltitude=s.altitude;
     }else{
@@ -820,14 +824,14 @@ export function flightFrame(s:PlanetFlight,dt:number):PlanetFrame {
     ...(s.deck==='tunnel'?{passage:underground(s)}:{railway:frameRailway(s)}),...(s.deck==='train'?{passenger:passenger(s)}:{}),
     mask:s.mask,charge:s.charge,vertical:s.vertical,entryHeat:entryHeat(s),
     manual:atControls(s),roll:s.roll??0,course:s.course,
-    ...(s.drop?{payload:deliveryVisual(s)}:{}),...(s.recall?recallMotion(s):{})};
+    ...(s.spear?{spear:{...s.spear}}:{}),...(s.drop?{payload:deliveryVisual(s)}:{}),...(s.recall?recallMotion(s):{})};
 }
 
 const legacyFields=new Set([
   'lat','lon','heading','pitch','altitude','agl','jd','speed','thermal','onFoot','third','ship','cloak','time',
   'mask','charge','fast','rate','vertical','course','orbitEntry','auto','target','landing','braking','assist','guideAltitude','route',
 ]);
-const fields=new Set([...legacyFields,'release','drop','cuts','recovery','obstacle','operation','refusal','recall','recallIssue','manual','roll','deck']);
+const fields=new Set([...legacyFields,'release','drop','spear','cuts','recovery','obstacle','operation','refusal','recall','recallIssue','manual','roll','deck']);
 const validPoint=(p:LatLon)=>!!p&&typeof p==='object'&&finite(p.lat,-90,90)&&finite(p.lon,-180,180)&&p.lon<180;
 const validAngle=(v:number)=>finite(v,0,TAU)&&v<TAU;
 const oldHeight=(p:LatLon)=>surfaceHeightV7(p.lat,p.lon);
@@ -939,6 +943,7 @@ function rebaseHere(s:PlanetFlight,spec:FlagshipHullSpec):void {
       s.recovery=flooded?'water':occupied?'building':'slope';
       delete s.recall;delete s.recallIssue;
       s.agl=Math.max(s.drop?STANDBY:12,s.agl,s.deck?s.altitude-ground.height:0);
+      if(s.drop?.kind==='spear'&&s.spear)s.spear.used=true;
       delete s.drop;
       delete s.deck;s.onFoot=false;s.ship=null;s.route=[];
     }

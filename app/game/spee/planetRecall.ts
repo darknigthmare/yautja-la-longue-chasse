@@ -1,4 +1,5 @@
 import {STANDBY} from './planetInsertion.ts';
+import {spearBlocks} from './orbitalSpear.ts';
 import {advanceGeo,inverseGeo,type LatLon} from './planetGeodesy.ts';
 import {surfaceHeight,surfacePoint} from './planetSurface.ts';
 import {footing,occupiedAt} from './planetWalk.ts';
@@ -71,7 +72,7 @@ function walkable(start:PlanetFlight,end:LatLon,ship:Ship){
   for(let i=1;i<=steps;i++){
     const p=advanceGeo(start,path.heading,path.metres*i/steps),ground=surfacePoint(p.lat,p.lon);
     if(ground.wet||Math.abs(ground.height-y)>MAX_GRADE*path.metres/steps+1e-6||
-      flightRoof(p.lat,p.lon,.42,2.4)!==null||baseBlocks(fieldKit().snapshot(),p)||!start.drop&&insideShip(ship,p))return false;
+      flightRoof(p.lat,p.lon,.42,2.4)!==null||baseBlocks(fieldKit().snapshot(),p)||spearBlocks(start.spear,p)||!start.drop&&insideShip(ship,p))return false;
     y=ground.height;
   }
   return true;

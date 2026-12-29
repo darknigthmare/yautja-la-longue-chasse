@@ -13,7 +13,7 @@ import {CLAN_SHIP,validDamageRegister,type DamageRegister} from './starDamage';
 import {moveOnHull,validHullWalk,type HullWalk} from './hullWalk';
 import {sortieOrder,sortieTick,syncSortie} from './sortieVisor';
 import {deckHeightValid,wingGravity,crewCanFly,tickLife,validLife,type ShipLife} from './shipLife';
-import {validWatch,type Watch} from './clanWatch';
+import {hasLauncher,validWatch,type Watch} from './clanWatch';
 import {openExchange,settle} from './portMarket';
 import {validGuests,type Guests} from './guestPath';
 import {stepBoard,stepTow} from './boarding';
@@ -212,6 +212,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
   if(s.provinces!==undefined&&!validTravels(s,s.provinces))return false;
   if(s.civic!==undefined&&!validCivic(s,s.civic))return false;
   if(s.survivor!==undefined&&!validSurvivor(s.survivor))return false;
+  if((s.sortie?.release==='spear'||s.sortie?.drop?.kind==='spear'||s.sortie?.spear)&&!hasLauncher(s))return false;
   if(s.racing!==undefined&&!validRacing(s,s.racing))return false;
   if(s.bay!==undefined&&(!validBay(s.bay,s)||s.bay.residents.some(m=>s.stable?.mounts.some(n=>n.id===m.id))))return false;
   if(s.guests!==undefined&&!validGuests(s.guests))return false;

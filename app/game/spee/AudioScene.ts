@@ -8,6 +8,8 @@ import type {ExoSurface} from './exoSurface';
 import type {DuelCue} from './starDuel';
 import type {PlanetFlight} from './planetFlight';
 import {inverseGeo} from './planetGeodesy';
+import {recallMotion} from './planetRecall';
+import {STANDBY} from './planetInsertion';
 import { GameSceneAudio, type SceneAudioSound } from '../systems/sceneAudio';
 import { isOutside, missionJD, siteFor, target, type Phase, type SpeeState } from './simulation';
 import type { TerrainModel } from './terrainModel';
@@ -275,7 +277,8 @@ export class AudioScene {
     if (!active) slot.loop(id, sound);
   }
 
-  private globalLast?:{onFoot:boolean;thermal:boolean;cloak:boolean;mask:boolean;auto:boolean};
+  private globalLast?:{onFoot:boolean;thermal:boolean;cloak:boolean;mask:boolean;auto:boolean;
+    drop?:NonNullable<PlanetFlight['drop']>['phase']};
   private driving=false;
   /** The great drive winds up, and falls back to the engines when it lets go. */
   drive(on:boolean) {
@@ -296,16 +299,30 @@ export class AudioScene {
     if(!previous)this.master.gain.setTargetAtTime(.75,this.context.currentTime,.036);
     const density=clamp(Math.sqrt(worldAir('earth',s.altitude).density/1.225));
     const speed=Math.hypot(s.speed,s.vertical);
-    const path=s.ship?inverseGeo(s,s.ship):null;
+    const retrieval=s.recall&&recallMotion(s);
+    const path=s.ship?inverseGeo(s,retrieval?.ship??s.ship):null;
     const power=clamp(speed/140);
-    this.layer(this.engine,'drive',drive,path ? .32*density/(1+(path.metres/13)**2):.22+.56*power,
-      path?Math.sin(path.heading-s.heading):0,240+740*power);
+    const stage=s.drop?.phase;
+    const height=retrieval?retrieval.recall.altitude-s.altitude-retrieval.recall.lift:s.drop?STANDBY:0;
+    const radial=Math.hypot(path?.metres??0,height);
+    const load=s.drop?.drive??0;
+    this.layer(this.engine,'drive',drive,path ? .32*density/(1+(radial/13)**2):
+      s.drop ? .09+.5*Math.abs(load)+.11*power:.22+.56*power,
+      path&&radial>.01?Math.sin(path.heading-s.heading)*path.metres/radial:0,240+740*power);
     this.layer(this.surroundings,'entry',grains,heat*.58,0,500+heat*2100);
     this.layer(this.wind,'wind',air,density*(s.onFoot?.09+.014*s.speed:.055+.62*power),0,650+power*1600);
     this.layer(this.helmet,'breath',breath,s.onFoot&&s.mask?.13+.07*Math.sin(s.time*1.6):0,0,800);
     this.layer(this.equipment,'field',field,s.cloak?.83:s.thermal?.36:0,0,880);
     if(previous){
-      if(s.onFoot!==previous.onFoot){this.stride=0;this.cue(this.feedback,s.onFoot?hatch:latch);}
+      if(previous.drop!==stage){
+        if(stage==='opening'&&s.drop?.kind==='spear'){
+          this.cue(this.movement,{tones:[tone(97,31,.49,.21)],noises:[noise(820,52,.67,.29),noise(3400,210,.56,.14,.12)]});
+          this.cue(this.feedback,{noises:[noise(1760,510,.73,.11,.13),noise(721,130,.18,.12,.87)]});
+        }else if(stage==='opening'||stage==='lift')this.cue(this.feedback,hatch);
+        else if(stage==='release'||stage==='withdraw'||stage==='closing'||stage===undefined||stage==='field'&&s.drop?.kind==='drop')
+          this.cue(this.feedback,latch);
+        this.stride=0;
+      }else if(s.onFoot!==previous.onFoot){this.stride=0;this.cue(this.feedback,s.onFoot?hatch:latch);}
       else if(s.mask!==previous.mask)this.cue(this.feedback,status(s.mask));
       else if(s.cloak!==previous.cloak)this.cue(this.feedback,status(s.cloak));
       else if(s.thermal!==previous.thermal)this.cue(this.feedback,status(s.thermal));
@@ -315,7 +332,7 @@ export class AudioScene {
         this.cue(this.movement,{tones:[tone(105,45,.16,.064)],noises:[noise(820,245,.14,.08)]},this.foot*.16);
       }
     }
-    this.globalLast={onFoot:s.onFoot,mask:s.mask,thermal:s.thermal,cloak:s.cloak,auto:s.auto};
+    this.globalLast={onFoot:s.onFoot,mask:s.mask,thermal:s.thermal,cloak:s.cloak,auto:s.auto,drop:stage};
   }
 
   toggled(on: boolean) {

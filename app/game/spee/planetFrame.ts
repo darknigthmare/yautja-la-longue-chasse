@@ -15,6 +15,7 @@ export type PlanetFrame={
   manual?:boolean;roll?:number;course?:number;
   recall?:RecallVisual;
   /** Render snapshot of the load and its sky escort. */
+  spear?:import('./orbitalSpear.ts').SpearSite;
   payload?:import('./planetInsertion.ts').DeliveryVisual;
   mask?:boolean;charge?:number;vertical?:number;scan?:boolean;entryHeat?:number;
 };

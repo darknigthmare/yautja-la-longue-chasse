@@ -30,5 +30,5 @@
 .part[data-hp="100"] b{color:#90e0d1}
 .order{border-left:2px solid #60b4a1;padding:7px 10px;display:grid;gap:4px;background:#21585d54}
 .order span{font-size:12px;color:#ffe2ae}
-.deck .body[data-deck-near=engine],.deck .body[data-deck-near=medical]{max-height:max(138px,calc(100dvh - 397px))}
-@media(max-height:650px){.deck .body[data-deck-near=engine],.deck .body[data-deck-near=medical]{max-height:max(115px,calc(100dvh - 230px))}}
+.deck .body:is([data-deck-near=engine],[data-deck-near=medical],[data-deck-near=forge]){max-height:max(138px,calc(100dvh - 397px))}
+@media(max-height:650px){.deck .body:is([data-deck-near=engine],[data-deck-near=medical],[data-deck-near=forge]){max-height:max(115px,calc(100dvh - 230px))}}

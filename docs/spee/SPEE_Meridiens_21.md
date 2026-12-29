@@ -14,6 +14,28 @@ Le pilote choisit son lieu depuis l’orbite, garde la main sur le trajet et peu
 
 Les [fiches des levés et des licences](SPEE_Terre_Sources_21.md) détaillent la résolution, la couverture et les limites de chaque couche. Une position WGS84 et des distances en mètres ne garantissent pas la forme réelle d’une façade ou le contenu d’une pièce.
 
+### Largage en vol libre terrestre
+
+Au-dessus d’une zone sèche, choisis le mode de sortie puis stabilise la navette avec **X**. **E** confirme le départ. La touche **3** ramène aux commandes de la navette tant que la charge est en soute. Le largage se joue sur la carte déjà sous la coque.
+
+| Choix | Hauteur au-dessus du terrain | Déplacement latéral maximal | Retour |
+|---|---|---|---|
+| **1** · Capsule récupérable | 55 à 15 600 m | 24 m/s | Au sol, **R** retrace le chemin. Devant les portes, **E** ramène la capsule et son passager à la navette. |
+| **2** · Harnais | 55 à 3 600 m | 16 m/s | **H** appelle le treuil. La charge peut être redéposée en cas d’annulation. |
+| **4** · Drop Spear | 55 à 120 000 m | 4,5 m/s | Une fois les trois pétales ouverts, sors par l’intervalle avant. **H** demande la récupération du chasseur seul. |
+
+Pendant la chute, déplace-toi avec **ZQSD** ou **WASD**. **Maj** donne la pleine vitesse. **V** alterne la vue extérieure et la vue du pilote. **Espace** freine tant qu’il reste enfoncé, **E** maintient un palier, **C** relance la descente. **F** accélère le temps sur une trajectoire verticale dégagée. Les manœuvres, les derniers 170 m, le déploiement et la récupération reviennent au temps réel. **X** inverse le rail de départ ou freine et remonte la charge en vol.
+
+La navette accompagne le largage puis reste à 32 m de la zone. La capsule contrôle ses quatre pieds, ses portes et le passage de sortie. Le harnais demande moins de largeur. La Drop Spear contrôle aussi la place nécessaire aux trois bras. Surveille la pression de l’air, la vitesse verticale et les avertissements du masque. Une rive, un toit, la végétation, une pente ou la météo peuvent imposer un déport ou une récupération. Le rapport de mission attend la fin de la remontée. Après une capsule le pilote reprend la main à 32 m, après le treuil à 16 m.
+
+#### Capsule à usage unique
+
+Le modèle 23 du catalogue de mobilité mesure **3,10 m de haut pour 1,10 m de diamètre fermé**. Le rang Blooded permet d’installer son module orbital à la forge du bord. L’installation appartient au chasseur et à la coque utilisés. Elle suit la sauvegarde. Sélectionner une autre coque ou changer de chasseur ne transfère aucun module.
+
+Un largage interrompu en vol garde la cartouche. L’impact consomme l’unique tir de cette sortie terrestre. Les trois protections restent sur place après l’extraction. Leurs intervalles restent praticables. La balise s’éteint une fois le chasseur à bord. L’onde visible au contact n’endommage aucun terrain terrestre.
+
+Le profil de vol de la Drop Spear est un réglage de jeu. Sa masse de 495 kg, son freinage de 38 m/s², son seuil de pression dynamique de 28 kPa, son coefficient de traînée, les hauteurs d’emploi et l’effet thermique sont des choix de simulation. Le freinage anticipe la densité des couches inférieures de l’atmosphère. Les corridors des missions préparées au hangar conservent leurs propres consignes de pose.
+
 ### En dehors du système solaire
 
 Les forages voisins sont réunis par sites. Les galeries, les habitats modifiés, les agglomérations et les épaves appartiennent au système où l’équipage les a laissés. Au retour, le temps écoulé entre dans l’évolution de la population et des métiers. Un système modifié peut passer sur disque quand le pilote le quitte.
@@ -55,6 +77,8 @@ Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les co
 | Scénario | Critère contrôlé |
 |---|---|
 | Terre sans réseau | 1 036 800 cellules, 2 880 sondages aux pôles, 720 raccords à l’antiméridien et 2 409 repères contrôlés. |
+| Largage planétaire | Séparation, annulation, palier, changement de cap au pôle Sud et reprise des trois modes. Les essais de rentrée depuis 120 km couvrent le Sahara, la vallée de la Mort et l’Antarctique. |
+| Module orbital | Vérification du rang à la forge, changement de coque, sauvegarde, gabarit fermé et trois charnières. Retour au treuil puis refus du second tir. |
 | Registre terrestre | 20 arrivées, marche vers la marque, remontée à bord et un seul rapport par site. |
 | Mémoire | 257 systèmes dans une session de navigateur, 128 sites par système, transfert, réouverture, quota et conflit d’écriture. |
 | Coque et hangar | Départ, voyage, sortie sur la Lune, récupération et amarrage dans le même contexte WebGL. |

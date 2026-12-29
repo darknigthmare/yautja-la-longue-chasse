@@ -11,6 +11,7 @@ import { WELL_Z, WINCH_LINE, type PlanetFrame } from './planetFrame';
 import { animateHunter, createShip, FlightPose, landingConfiguration, setShipFlying } from './models';
 import { Deployment } from './Deployment';
 import { DeliveryView } from './DeliveryView';
+import {SpearView} from './SpearView';
 import {VisorView} from './VisorView';
 import { PlanetScout } from './PlanetScout';
 import { PilotSeat,mounting } from './PilotSeat';
@@ -301,6 +302,7 @@ export class PlanetActors {
   private readonly rotor=new Turbine();
   private readonly effects:Deployment;
   private readonly load=new DeliveryView();
+  private spear?:SpearView;
   private readonly bounds:T.Box3[];
   private readonly ray=new T.Ray();
   private readonly hit=new T.Vector3();
@@ -580,6 +582,11 @@ export class PlanetActors {
       if(!f.third)ship.position.copy(this.eye).negate().applyQuaternion(ship.quaternion).add(camera.position);
     }else agl=this.walk(f,camera,sun,dt,turn,!consecutive||!!switching,Math.atan2(vx,-vz));
     this.winch.update(f,ship,this.scout);
+    if((f.spear||falling?.kind==='spear')&&!this.spear){
+      this.spear=new SpearView();
+      this.root.add(this.spear.root);
+    }
+    this.spear?.update(f);
     this.visor.update(this.scout,f.visor,p=>{
       if(f.passage||p.practice||p.system!=='sol'||Math.abs(f.lat-p.lat)>.0013||f.agl>110)return;
       const altitude=p.deck?p.height:surfaceHeight(p.lat,p.lon);
@@ -648,13 +655,14 @@ export class PlanetActors {
         time:f.time,dust:this.ground,
         pod:payload?.kind==='pod'&&payload.exposed>.01?{position:this.load.position,yaw:Math.PI-payload.heading,
           open:payload.open,clearance:f.onFoot?0:f.agl,thrust:payload.drive,velocity}:undefined,
+        spear:falling?.kind==='spear'&&this.spear?{model:this.spear.root,thrust:falling.drive,velocity}:undefined,
         hunter:falling?.kind==='drop'?{model:this.scout,thrust:falling.drive,
           pose:falling.phase==='lift'?'lift':'fall',velocity}:undefined,
         environment:{density:1.225*Math.exp(-Math.max(0,f.altitude)/8100),gravity:9.81,
           vacuum:f.altitude>100000,ground:this.fix?.wet?'#99cad0':'#b59972'},
         ship:{model:ship,thrust:lift,cruise:drive,side:jets?.side,velocity:motion},
         landing:projectPad?{ground:this.ground,height:this.grade!,clearance:f.agl,
-          size:falling?falling.kind==='pod'?1.8:.79:footprintRadius(this.spec),
+          size:falling?falling.kind==='pod'?1.8:falling.kind==='spear'?3.25:.79:footprintRadius(this.spec),
           active:falling?!falling.warning:active&&!!this.fix?.clear}:undefined,
       });
       // The ground's coordinates change in the floating frame even with a

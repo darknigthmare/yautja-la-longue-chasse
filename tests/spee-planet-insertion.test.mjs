@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {advanceGeo,inverseGeo} from '../app/game/spee/planetGeodesy.ts';
 import {surfaceHeight} from '../app/game/spee/planetSurface.ts';
 import {newRegister,earthSites,assignSite,advanceRegister,isRegister} from '../app/game/spee/earthRegister.ts';
+import {spearBlocks,spearEnvelope,spearPressure,spearSpeed} from '../app/game/spee/orbitalSpear.ts';
 import {vehicle} from '../app/game/spee/physics.ts';
 import {deliveryBlock,deliveryVisual,occupiesDeck,POD_EXIT,STANDBY} from '../app/game/spee/planetInsertion.ts';
 import {
@@ -285,4 +286,98 @@ test('Le rapport de mission attend la prise de la capsule par la navette',()=>{
   assert.equal(r.reports.length,1);
   assert.equal(r.reports[0].id,site.id);
   assert.ok(isRegister(r));
+});
+
+const fire=(s,a)=>flightAction(s,a,undefined,true);
+function launched(y=1000,lat=24.3,lon=9.5){
+  const s=prepared('spear',y,lat,lon);
+  assert.equal(s.release,undefined,'Un module orbital est requis.');
+  fire(s,'spear');
+  act(s,'interact');
+  assert.equal(s.drop,undefined);
+  fire(s,'interact');
+  assert.equal(s.drop?.kind,'spear');
+  return s;
+}
+test('Drop Spear · colonne entière en SI, pression contrôlée, temps et pose sur trois reliefs',()=>{
+  assert.equal(spearSpeed(90000),spearEnvelope.speed);
+  assert.ok(spearSpeed(8400)<spearSpeed(40000));
+  const tooHigh=prepared('spear',120000.1);
+  fire(tooHigh,'spear');
+  assert.equal(flightInfo(tooHigh).enabled,false);
+  for(const [lat,lon] of [[24.3,9.5],[36.24,-116.82],[-89.99,179.999]]){
+    const s=launched(120000,lat,lon);
+    let heat=0,pressure=0,fastest=0;
+    for(let i=0;i<12000&&!s.onFoot;i++){
+      stepFlight(s,idle,1/60);
+      heat=Math.max(heat,deliveryVisual(s).heat);
+      pressure=Math.max(pressure,flightInfo(s).delivery.pressure);
+      fastest=Math.max(fastest,-s.vertical);
+      if(!(i%300))assert.ok(isPlanetFlight(s));
+    }
+    assert.ok(heat>.7&&pressure>spearPressure*.99&&pressure<=spearPressure);
+    assert.ok(fastest>1250&&fastest<=spearEnvelope.speed);
+    assert.ok(s.time>140&&s.time<170);
+    assert.ok(s.onFoot&&!s.spear.used);
+    delta(inverseGeo(s.spear,{lat,lon}).metres,0);
+    delta(inverseGeo(s,s.spear).metres,POD_EXIT);
+    resume(s);
+  }
+});
+
+test('Drop Spear · trois protections, passage avant, balise et retour unique',()=>{
+  let s=launched(100);
+  s.heading=2.21;
+  wait(s,p=>p.drop?.phase==='opening');
+  s=resume(s);
+  assert.ok(!s.spear.used);
+  wait(s,p=>p.onFoot);
+  const a=s.spear;
+  for(let i=0;i<3;i++){
+    const gap=a.heading+i*2*Math.PI/3;
+    assert.ok(spearBlocks(a,advanceGeo(a,gap+Math.PI,1.9)));
+    assert.ok(!spearBlocks(a,advanceGeo(a,gap,1.9)));
+  }
+  assert.ok(occupiesDeck(s,a));
+  advance(s,1.1,{forward:-1});
+  assert.equal(s.obstacle,'hull');
+  assert.ok(!occupiesDeck(s,s));
+  advance(s,1,{forward:1});
+  act(s,'guide');
+  wait(s,p=>!p.auto);
+  assert.ok(s.onFoot);
+  act(s,'recall');
+  wait(s,p=>p.recall?.phase==='lower');
+  act(s,'back');
+  wait(s,p=>!p.recall);
+  assert.ok(s.onFoot&&!s.spear.used);
+  act(s,'interact');
+  wait(s,p=>!p.drop);
+  assert.ok(s.spear.used&&s.manual);
+  assert.equal(s.agl,16);
+  s=resume(s);
+  fire(s,'spear');
+  assert.match(flightInfo(s).delivery.block,/déjà/);
+  fire(s,'interact');
+  assert.ok(!s.drop);
+  fire(s,'ship');
+  assert.match(flightInfo(s).prompt,/Pétales/);
+  assert.equal(occupiesDeck(s,s.spear),true);
+  assert.ok(!isPlanetFlight({...s,spear:{...s.spear,used:false}}));
+});
+
+test('Drop Spear · renoncer avant le contact conserve la cartouche, même sur une reprise',()=>{
+  let s=launched(800);
+  advance(s,3);
+  assert.ok(!s.spear);
+  act(s,'back');
+  wait(s,p=>!p.drop);
+  s=resume(s);
+  fire(s,'spear');
+  assert.equal(flightInfo(s).enabled,true);
+  fire(s,'interact');
+  wait(s,p=>p.onFoot,65);
+  for(const field of [{used:true},{at:s.time+1},{lat:s.lat},{heading:Math.PI*2},{unknown:1}]){
+    assert.ok(!isPlanetFlight({...s,spear:{...s.spear,...field}}));
+  }
 });

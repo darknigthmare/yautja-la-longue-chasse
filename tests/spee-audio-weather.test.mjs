@@ -95,11 +95,34 @@ test('Web Audio · weather, pilot guidance and trace confirmation share a bounde
     frame();
     const vacuum = !a.wind.isPlaying() && !a.precipitation.isPlaying() &&
       !a.engine.isPlaying() && a.helmet.isPlaying();
+    a.mute();
+    const flight={lat:24.3,lon:9.5,time:0,speed:0,altitude:1820,vertical:0,onFoot:false,
+      mask:true,cloak:false,thermal:false,auto:false};
+    const triggered=[];
+    const cue=a.cue.bind(a);
+    a.cue=(slot,...args)=>{
+      triggered.push([flight.drop?.phase,slot===a.movement?'load':'feedback']);
+      cue(slot,...args);
+    };
+    a.planet(flight,1/60);
+    for(const phase of ['release','fall','opening','field']){
+      flight.drop={kind:'spear',phase,drive:phase==='fall'?.6:0};
+      if(phase==='field'){
+        flight.onFoot=true;
+        flight.ship={lat:flight.lat,lon:flight.lon,heading:1};
+      }
+      for(let i=0;i<30;i++)a.planet(flight,1/60);
+    }
+    const distanceGain=a.engine.spatial.gain;
+    a.mute();
+    a.planet(flight,1/60);
     a.dispose();
     a.dispose();
     await wait(60);
-    return { hangar, right, left, detected, rain, thunder, voices, muted, paused, replay, vacuum, state: c.state };
+    return { triggered,distanceGain,hangar, right, left, detected, rain, thunder, voices, muted, paused, replay, vacuum, state: c.state };
   });
+  assert.deepEqual(measurements.triggered,[['release','feedback'],['opening','load'],['opening','feedback']]);
+  assert.ok(measurements.distanceGain>0&&measurements.distanceGain<.065);
   assert.ok(measurements.hangar > .0005 && measurements.hangar < 1);
   assert.ok(measurements.right > .5 && measurements.left < -.5);
   assert.equal(measurements.detected, 3);

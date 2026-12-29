@@ -24,7 +24,7 @@ import {fieldOf} from './visorField';
 import {sortieInfo,sortieOrder} from './sortieVisor';
 import {bindSurvivor,assess,attend,gesture,raisedUnderOath,swearBare} from './SurvivorSession';
 import type {MedicalOrder,Workshop} from './exoClinic';
-import {deckAction,deckOptions,serviceAt,type DeckAction,type Stop} from './clanWatch';
+import {deckAction,deckOptions,hasLauncher,serviceAt,type DeckAction,type Stop} from './clanWatch';
 import {atArenaDoor,atReserveDoor,atWarDoor,clanPlace} from './clanDeck';
 import {atTrophyWall} from './exoTrophies';
 import type {BenchWork} from './ExoBenchView';
@@ -849,7 +849,7 @@ export class Expedition {
     if(!this.onDeck)return;
     this.deckGuide.stop();
     const text=deckAction(this.state,this.hunting.hunt.save.takes,{
-      whole:this.hunting.fitForDuty,rest:()=>this.hunting.sleepAboard(),
+      blooded:this.canFitLauncher,whole:this.hunting.fitForDuty,rest:()=>this.hunting.sleepAboard(),
       treat:()=>this.hunting.refit('Soins du bord'),repair:()=>this.damage.reinforceClan(),
     },action,id);
     if(!text)return;
@@ -1343,6 +1343,7 @@ export class Expedition {
           if(e.code==='Digit1')this.planetAction('pod');
           if(e.code==='Digit2')this.planetAction('drop');
           if(e.code==='Digit3')this.planetAction('ship');
+          if(e.code==='Digit4')this.planetAction('spear');
           if(e.code==='KeyJ')this.planetAction('day');
           if(e.code==='KeyO')this.planetAction('operation');
           if(e.code==='KeyL')this.planetAction('scan');
@@ -1449,6 +1450,7 @@ export class Expedition {
     this.globeFlight=flight;this.flightNotice=undefined;
     if(this.state.space?.order!=='surface')this.flightCabinet??=flightOwner(this.hunters.id,!flight.onFoot||flight.mask);
     const owner=this.flightOwner;
+    if(flight.release==='spear'&&!hasLauncher(this.state,owner?.hunter))delete flight.release;
     if(owner){syncTerrestrial(flight,owner.mask);this.globalView?.wear(owner.hunter);}
     this.returningToSpace=false;
     if(this.state.space?.order!=='surface'){this.spaceView?.dispose();this.spaceView=undefined;}
@@ -1467,6 +1469,13 @@ export class Expedition {
     if(!state||this.paused)return;
     if(state.drop&&!state.onFoot&&['chart','scan','day','drop-mask'].includes(action))return;
     const owner=this.flightOwner;
+    if(action==='spear'&&!hasLauncher(this.state,owner?.hunter)){
+      if(!state.onFoot&&!state.drop&&!this.chart){
+        this.flightNotice={until:state.time+3.4,text:'Drop Spear · Module orbital à monter à la forge du bord au rang Blooded.'};
+        this.refresh();
+      }
+      return;
+    }
     if(action==='drop-mask'||action==='mask'&&state.onFoot&&owner){
       if(this.chart||!owner||!state.onFoot)return;
       const r=terrestrialOrder(state,owner.mask,action==='drop-mask');
@@ -1474,7 +1483,7 @@ export class Expedition {
       this.sound.toggled(r.ok);this.refresh();return;
     }
     if(state.onFoot&&owner?.mask.unit?.operation&&action!=='view'&&action!=='turn')return;
-    if(['back','brake','descend','ascend','operation','interact','guide','ship','pod','drop'].includes(action))this.returningToSpace=false;
+    if(['back','brake','descend','ascend','operation','interact','guide','ship','pod','drop','spear'].includes(action))this.returningToSpace=false;
     if(action==='chart'){
       if(!state.onFoot)this.chart=!this.chart;
       this.last=0;
@@ -1491,7 +1500,7 @@ export class Expedition {
           state.charge-=SCAN_COST;
           if(state.charge<=0)state.thermal=state.cloak=false;
         }
-      } else flightAction(state,action,this.hull);
+      } else flightAction(state,action,this.hull,hasLauncher(this.state,owner?.hunter));
       if(!wasOnFoot&&state.onFoot&&owner)syncTerrestrial(state,owner.mask);
       if(wasOnFoot&&!state.onFoot)this.fieldProgress(state,true,1/60);
       const post=before==='survey'&&flightInfo(state,this.hull).operation.phase==='return';
@@ -1597,6 +1606,7 @@ export class Expedition {
     const flight=this.globeFlight;
     const info=flight?flightInfo(flight,this.hull):null;
     const planet=flight&&info?{
+      launcher:hasLauncher(s,this.flightOwner?.hunter),
       visor:flight.onFoot&&this.flightOwner?terrestrialInfo(flight,this.flightOwner.mask):undefined,
       visorNote:this.flightNotice&&this.flightNotice.until>flight.time?this.flightNotice.text:undefined,
       linked:s.space?.order==='surface',returning:this.returningToSpace,state:structuredClone(flight),info,warning:this.flightWarning,chart:this.chart,
@@ -1613,7 +1623,7 @@ export class Expedition {
     const wild=s.phase==='space'&&s.space?.exo&&exoWorldOf(s.space)?s.space:null;
     const deck=this.active&&s.phase==='hangar'?this.hunting.gallery(s.player,this.world.sighted):null;
     const hang=!!deck?.near&&deck.carried>0;
-    const service=deck?deckOptions(s,this.hunting.hunt.save.takes,this.hunting.fitForDuty,this.damage.clanFault):null;
+    const service=deck?deckOptions(s,this.hunting.hunt.save.takes,this.hunting.fitForDuty,this.damage.clanFault,this.canFitLauncher):null;
     const primary=service?.options.find(o=>!o.disabled);
     const canWalkDeck=s.phase==='space'&&crewCanFly(s.space)&&!this.duels.active&&!this.damage.work;
     const aboard=service&&{...service,arms:service.at==='armory'?{...this.arsenal.loadout}:undefined,
@@ -1851,6 +1861,10 @@ export class Expedition {
   private toHome() {
     const s=this.state,site=siteFor(s),log=s.visited?null:homeLog({lat:site.lat,lon:site.lon},missionJD(s));if(!log)return false;
     this.carry(log,()=>{this.homeland.reset();this.hall=undefined;});return true;
+  }
+  private get canFitLauncher(){
+    const rank=honorRank(this.hearings.register,this.hunting.hunt.save,this.calls.register.done.length);
+    return rank.index>=1&&!this.hearings.register.exile;
   }
   private get standingInCity(){
     const h=this.hunting.hunt.save;
@@ -2223,7 +2237,7 @@ export class Expedition {
       if(s.underway&&this.onDeck&&takeHelm(s)){
         this.deckGuide.stop();this.deckNotice=undefined;this.last=0;this.refresh();void this.save();return;
       }
-      const f=deckOptions(s,this.hunting.hunt.save.takes,this.hunting.fitForDuty,this.damage.clanFault).options.find(o=>!o.disabled);
+      const f=deckOptions(s,this.hunting.hunt.save.takes,this.hunting.fitForDuty,this.damage.clanFault,this.canFitLauncher).options.find(o=>!o.disabled);
       if(f&&!f.disabled){this.aboard(f.action,f.id);return;}
     }
     if(s.phase==='hangar'&&action==='interact'&&this.hunting.hang(s.player,missionJD(s))){

@@ -23,8 +23,8 @@ button.start {background:#123a38e8;color:var(--mint);border-color:#71efce85}
 .main,.bar,.quality {display:flex;justify-content:center;flex-wrap:wrap;gap:6px;align-items:center}
 .main strong {padding:10px 15px;font-size:14px;background:#04111cde}
 .main button {min-height:44px}
-.main button[data-planet-action=interact] {background:var(--mint);color:#082223;border-color:transparent;font-size:14px;font-weight:750}
-.main button[data-planet-action=interact] kbd {color:inherit;border-color:#16443a70}
+.main button:is([data-planet-action=interact],[data-planet-action=recall]) {background:var(--mint);color:#082223;border-color:transparent;font-size:14px;font-weight:750}
+.main button:is([data-planet-action=interact],[data-planet-action=recall]) kbd {color:inherit;border-color:#16443a70}
 .hud .transfer {min-height:32px;color:#ffdc94;font-size:12px;border-color:#ffdc9461}
 @media(min-width:970px){
   .hud .transfer {position:fixed;top:23px;left:50%;transform:translateX(-50%)}

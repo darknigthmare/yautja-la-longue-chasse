@@ -118,6 +118,7 @@ export function ClanWatchHud({f,game,reportName}:{f:Frame;game:Expedition;report
       {at==='engine'&&h.yard?.level&&h.yard.level!=='manual'&&<small>La relève prélève un renfort par pièce. Les avaries graves passent en premier.</small>}
       {options.map(o=><button key={o.id??o.action} data-deck-action={o.action} data-deck-order={o.action==='commission'?o.id:undefined} disabled={o.disabled}
         onClick={e=>{if(e.detail)e.currentTarget.blur();game.aboard(o.action,o.id);}}>{o.title}</button>)}
+      {at==='forge'&&options.some(o=>o.action==='orbital')&&<small>Ce module équipe la coque actuelle pour ce chasseur. En vol terrestre, 4 prépare un tir unique. H rappelle le treuil après l’impact.</small>}
       {at==='forge'&&<button onClick={()=>game.equipment()}>Ouvrir l’atelier</button>}
     </div>:notice?<p role="status">{notice}</p>:null}
   </section>;

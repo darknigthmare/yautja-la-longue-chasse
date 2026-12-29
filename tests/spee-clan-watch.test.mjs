@@ -6,6 +6,11 @@ import {build} from 'esbuild';
 const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './clanWatch';
+    export {SpearView} from './SpearView';
+    export {spearSize,spearAngles} from './orbitalSpear';
+    export {HUNTERS} from './yautjaRoster';
+    export {survivor} from './exoClinic';
+    export {FLAGSHIP_HULL_IDS} from '../systems/flagshipHulls';
     export * from './hullWalk';
     export {newLife,fullSuit} from './shipLife';
     export {railPose,railEnd,stranded,railPost,airReserve,railFloor,dorsalHeight,railLine,shortLine} from './hullRail';
@@ -23,7 +28,7 @@ const {outputFiles}=await build({
     export {newSpace} from './space';
   `},bundle:true,format:'esm',platform:'node',write:false,
 });
-const {railLine,shortLine,fullSuit,railPose,railEnd,stranded,railPost,airReserve,railFloor,dorsalHeight,HullWalkView,
+const {SpearView,spearSize,spearAngles,HUNTERS,survivor,FLAGSHIP_HULL_IDS,hasLauncher,railLine,shortLine,fullSuit,railPose,railEnd,stranded,railPost,airReserve,railFloor,dorsalHeight,HullWalkView,
   Carrier,createSpeeStore,Raycaster,Quaternion,Vector3,PerspectiveCamera,isSpeeState,DeckGuide,hullAction,reach,speedOf,nextRelay,stations,tether,newLife,departSystem,openHatch,leaveHelm,takeHelm,pilotSpace,createSpeeState,step,neutral,deckOptions,evidence,deckAction,stops,
   migrateSpeeState,hangarBlocked,openExchange,newSpace,validWatch,newWatch,riteTime}=
   await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
@@ -436,4 +441,66 @@ test('les voies passent au-dessus des membrures et la caméra reste hors coque l
     }
     t.diagnostic('Voie '+railEnd.toFixed(2)+' m, dégagement minimal échantillonné '+clearance.toFixed(2)+' m');
   }finally{carrier.dispose();view.dispose();}
+});
+
+test('Le module orbital est installé à la forge pour un propriétaire et une coque',()=>{
+  const s=createSpeeState(),authorized={...care,blooded:true};
+  s.survivor=survivor('2026-07-12T10:00:00.000Z');
+  assert.equal(deckAction(s,[],authorized,'orbital'),undefined);
+  walk(s,'forge');
+  assert.equal(deckAction(s,[],care,'orbital'),undefined);
+  assert.equal(hasLauncher(s),false);
+  assert.equal(deckOptions(s,[],true,undefined,true).options.find(o=>o.action==='orbital').disabled,false);
+  assert.match(deckAction(s,[],authorized,'orbital'),/Module orbital/);
+  assert.equal(deckAction(s,[],authorized,'orbital'),undefined);
+  assert.deepEqual(s.watch.bins,newWatch().bins);
+  const resumed=load(s);
+  assert.equal(hasLauncher(resumed),true);
+  assert.equal(hasLauncher(resumed,HUNTERS[1].id),false);
+  resumed.manifest.hull=FLAGSHIP_HULL_IDS[1];
+  assert.equal(hasLauncher(resumed),false);
+  assert.match(deckAction(resumed,[],authorized,'orbital'),/Module orbital/);
+  assert.equal(hasLauncher(load(resumed)),true);
+  const m=resumed.watch.launchers[0];
+  for(const forged of [[m,m],[{...m,hunter:'inconnu'}],[{...m,hull:'vide'}],[{...m,charge:999}],[],null]){
+    assert.equal(validWatch({...resumed.watch,launchers:forged},resumed.time),false);
+  }
+});
+
+test('Drop Spear · gabarit fermé du catalogue et débattement des trois bras',()=>{
+  const rig=new SpearView(),root=rig.root;
+  const f={lat:24.3,lon:9.5,altitude:300,time:22,payload:{kind:'spear',phase:'opening',heading:1.75,open:0,heat:.68,gap:32}};
+  const measure=open=>{
+    f.payload.open=open;
+    rig.update(f);root.updateMatrixWorld(true);
+    let radius=0,lo=Infinity,hi=-Infinity;
+    root.traverseVisible(o=>{
+      if(!o.isMesh||o.name==='spear-shock')return;
+      const p=o.geometry.getAttribute('position'),a=new Vector3();
+      for(let i=0;i<p.count;i++){
+        a.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld).sub(root.position);
+        radius=Math.max(radius,Math.hypot(a.x,a.z));lo=Math.min(lo,a.y);hi=Math.max(hi,a.y);
+      }
+    });
+    for(const i of spearAngles.keys()){
+      const joint=root.getObjectByName('orbital-hinge-'+i);
+      assert.equal(joint.parent.rotation.y,spearAngles[i]);
+      assert.equal(joint.rotation.x,open*spearSize.angle);
+      assert.equal(joint.position.y,spearSize.hinge);
+    }
+    return {radius,lo,hi};
+  };
+  const closed=measure(0),part=measure(.5),open=measure(1);
+  assert.ok(Math.abs(closed.hi-closed.lo-3.1)<1e-4);
+  assert.ok(closed.radius*2<=1.1&&closed.radius*2>1.099);
+  assert.ok(part.radius>closed.radius&&part.radius<open.radius);
+  assert.ok(open.radius>2.55&&open.radius<2.61&&open.lo>=0&&open.hi<2.08);
+  const a={...f,spear:{lat:f.lat,lon:f.lon,heading:1.75,at:f.time,used:false}};
+  rig.update(a);
+  assert.ok(root.getObjectByName('spear-shock').visible);
+  rig.update({...a,time:f.time+1});
+  assert.ok(!root.getObjectByName('spear-shock').visible);
+  assert.ok(root.getObjectByName('spear-homing').visible);
+  rig.update({...a,lat:50,payload:undefined});
+  assert.ok(!root.visible);
 });

@@ -13,6 +13,7 @@ export interface DeploymentFrame {
   time: number;
   pod?: Drive & { position: Point; open: number; yaw?:number; clearance?:number };
   hunter?: Rig & { pose: Pose };
+  spear?:Rig;
   ship?: Rig & { cruise?:number; brake?:number; side?:number };
   beacon?: Point;
   hook?: Point;
@@ -565,7 +566,7 @@ export class Deployment {
     position.needsUpdate = age.needsUpdate = true;
   }
 
-  update({time,pod,ship,hunter,beacon,hook,dust,environment,landing,latched=1}:DeploymentFrame) {
+  update({time,pod,ship,hunter,spear,beacon,hook,dust,environment,landing,latched=1}:DeploymentFrame) {
     this.root.visible = true;
     this.jets.count = 0;
     this.impactCount = 0;
@@ -583,7 +584,15 @@ export class Deployment {
         if (pod.thrust < 0) this.jet(this.pod, .92*s, 2.49, .58*t, .17, pod, v, time);
         else this.jet(this.pod, 1.13*s, .21, .67*t, .19, pod, v, time, dust);
       }
-    } else this.podMotion.reset();
+    }else if(spear?.model.visible){
+      const v=this.podMotion.sample(spear.model.position,time,spear.velocity);
+      const aft=spear.thrust<0;
+      // Three micro-plasma outlets on the lobes of the pressure collar.
+      for(let i=0;i<3;i++){
+        const a=i*PI*2/3,r=.336;
+        this.jet(spear.model,r*sin(a),aft?2.75:.142,r*cos(a),.083,spear,v,time,aft?undefined:dust);
+      }
+    }else this.podMotion.reset();
     this.harness.visible = !!hunter?.model.visible && !hunter.model.userData.cloaked;
     if (hunter) {
       const body = hunter.model.children[0];

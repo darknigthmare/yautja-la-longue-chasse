@@ -59,7 +59,9 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const {state:s,info,chart,warning,canTransfer,sight,scanTime,scanResult}=planet;
   const {operation:op,recall,delivery}=info;
   const deploying=!!s.drop&&!s.onFoot,pod=s.drop?.kind==='pod';
-  const canRelease=!s.drop&&!s.onFoot&&!s.landing&&!op.active&&(s.agl<=20000||!!s.release);
+  const beacon=s.drop?.kind==='spear';
+  const spearAvailable=planet.launcher&&!s.spear;
+  const canRelease=!s.drop&&!s.onFoot&&!s.landing&&!op.active&&(s.agl<=(spearAvailable?120000:20000)||!!s.release);
   const tunnel=s.deck==='tunnel',aboard=s.deck==='train',moving=tunnel||aboard;
   const streets=planetStreets.status();
   const reconstructed=estimateAt(s.lat,s.lon);
@@ -115,6 +117,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <PlanetStreetPanel locked={locked}/>
       <details>
         <summary>Insertion et extraction continues</summary>
+        <p>À la forge du bord, le rang Blooded permet d’équiper le chasseur et sa coque d’un module orbital. Avec ce module, 4 prépare la Drop Spear jusqu’à 120 km du sol. Le tir est consommé à l’impact. Le passage entre les pétales mène dehors. H appelle la navette au treuil. La capsule reste sur place pour cette sortie.</p>
         <p>En vol libre, choisis la capsule avec 1 ou le harnais avec 2. La touche 3 annule la sélection. Stabilise la navette avec X, entre 55 et 15 600 m du sol en capsule ou 3 600 m en harnais. E confirme le largage.</p>
         <p>Oriente la chute avec ZQSD ou WASD. Espace freine, E maintient l’altitude et C relance la descente. X ramène la charge à la navette. F accélère le temps en chute verticale, avec retour au temps réel près du sol.</p>
         <p>La navette reste en vol au-dessus de la zone. Après une sortie en capsule, R retrace le chemin et E permet de remonter par les portes. En harnais, H demande le treuil. Une rafale, un obstacle ou un point de chute inondé peuvent imposer un changement de trajectoire.</p>
@@ -189,6 +192,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
           <small>{decimal(s.speed)} m/s ↔</small>
           <small>{decimal(delivery.pressure/1000)} kPa · {Math.round(Math.abs(delivery.drive)*100)} %</small>
           <small>Navette +{decimal(delivery.gap)} m</small>
+          {delivery.kind==='spear'&&<small>Seuil {Math.round(delivery.qLimit/1000)} kPa</small>}
         </div>:<small>{Math.round(s.speed).toLocaleString('fr-FR')} m/s · ×{s.rate}</small>}
         <small>Masque · {Math.round(s.charge)} %</small>
         <meter min={0} max={100} value={s.charge} aria-label="Charge"/>
@@ -222,7 +226,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
             <div><dt>Angle</dt><dd>{decimal(recall.angle)}°</dd></div>
             <div><dt>Déport</dt><dd>{Math.round(recall.sway*100)} cm</dd></div>
             <div><dt>Tension</dt><dd>{Math.round(recall.tension)} N</dd></div>
-          </dl>:distance!==null&&<div>{recall.active?(recall.phase==='relocate'?'Repli':'Treuil'):post?'Poste':s.onFoot?pod?'Capsule':'Coque':'Cible'} · {format(distance)}</div>}
+          </dl>:distance!==null&&<div>{recall.active?(recall.phase==='relocate'?'Repli':'Treuil'):post?'Poste':s.onFoot?pod?'Capsule':beacon?'Balise':s.drop?'Navette':'Coque':'Cible'} · {format(distance)}</div>}
           {op.heat>.01&&<meter min={0} max={1} value={op.heat} aria-label="Échauffement"/>}
         </div>
       </div>}
@@ -245,16 +249,18 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         </div>}
       {!deploying&&<div className={css.actions}>
         {!moving&&!recall.active&&<button data-planet-action="register" onClick={()=>game.directoryMode('earth')}><kbd>Y</kbd>Registre</button>}
-        {s.onFoot&&!moving&&!pod&&act('recall',recall.label,'H',recall.active,!recall.enabled)}
+        {s.onFoot&&!moving&&!pod&&(!info.winchKey||recall.active)&&act('recall',recall.label,'H',recall.active,!recall.enabled)}
         {!delivery&&!moving&&!recall.active&&act('operation',op.label,'O',op.active,!op.enabled)}
         {!moving&&!recall.active&&act('scan',contact?'Identifier':'Scanner','L',scanning,!s.mask||s.charge<SCAN_COST||scanning)}
         {canRelease&&(s.release?act('ship','Navette','3'):<>
-          {act('pod','Capsule','1')}{act('drop','Harnais','2')}
+          {s.agl<=20000&&<>{act('pod','Capsule','1')}{act('drop','Harnais','2')}</>}
+          {spearAvailable&&act('spear','Drop Spear','4')}
         </>)}
       </div>}
       {!recall.active&&<div className={css.main}>
-        {info.enabled?act('interact',info.prompt,'E'):!s.release&&<strong>{info.prompt}</strong>}
-        {moving||deploying?null:s.onFoot?act('guide',pod?'Vers la capsule':'Vers la coque','R',s.auto):act('descend',s.assist==='descend'?'Stabiliser':'Descendre','N',s.assist==='descend')}
+        {info.winchKey?act('recall',beacon?'Balise de retour':info.prompt,'H',false,!info.enabled):
+          info.enabled?act('interact',info.prompt,'E'):!s.release&&<strong>{info.prompt}</strong>}
+        {moving||deploying?null:s.onFoot?act('guide',pod?'Vers la capsule':beacon?'Vers la balise':'Vers la coque','R',s.auto):act('descend',s.assist==='descend'?'Stabiliser':'Descendre','N',s.assist==='descend')}
         {!s.onFoot&&!deploying&&act('ascend',s.assist==='ascend'?'Stabiliser':'Monter','H',s.assist==='ascend')}
       </div>}
       <div className={css.bar}>

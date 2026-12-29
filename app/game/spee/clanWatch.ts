@@ -8,6 +8,9 @@ import {goods,units,type Stores} from './portMarket';
 import {resolveSite,validReport} from './places';
 import {admit,crewName,readyPatient,serviceList,workName,yardModes,yardOrder,type YardCommand} from './shipService';
 import {consignment} from './freight';
+import {FLAGSHIP_HULL_IDS,isFlagshipHullId,type FlagshipHullId} from '../systems/flagshipHulls';
+import {expeditionHull} from './hull';
+import {HUNTERS} from './yautjaRoster';
 
 export type Service=keyof typeof serviceNames|'circle';
 export const places={...serviceNames,circle:'Cercle du retour',bridge:'Passerelle',trophies:'Trophées',gate:'Hangar'};
@@ -23,6 +26,8 @@ export type Watch={
   // A single retaining ring moves from the forge to the freight lock.
   shift:'off'|'requested'|'forged'|'fitted';
   bins:Stores;
+  // Catalogue 23. Fitted by a hunter at the forge, never credited as stock.
+  launchers?:{hunter:string;hull:FlagshipHullId}[];
   marks:string[];
   pending:null|{id:string;start:number;replay?:true};
   last:number|null;
@@ -39,9 +44,25 @@ function validKey(id:string){
   if(id.startsWith('cargo:'))return !!consignment(id.slice(6));
   return id==='watch'||/^hunt:[a-zA-Z0-9._:-]+\/[a-zA-Z0-9._:-]+\/-?\d+,-?\d+,-?\d+\/\d+$/.test(id);
 }
+export function hasLauncher(s:SpeeState,hunter=s.survivor?.hunter){
+  return !!hunter&&hunter===s.survivor?.hunter&&
+    !!s.watch?.launchers?.some(m=>m.hunter===hunter&&m.hull===expeditionHull(s).id);
+}
+function validLaunchers(items:NonNullable<Watch['launchers']>){
+  if(!Array.isArray(items)||!items.length||items.length>FLAGSHIP_HULL_IDS.length*HUNTERS.length)return false;
+  const seen=new Set<string>();
+  for(const m of items){
+    if(!shape(m,['hunter','hull'])||!isFlagshipHullId(m.hull)||!HUNTERS.some(h=>h.id===m.hunter))return false;
+    const k=m.hunter+'/'+m.hull;
+    if(seen.has(k))return false;
+    seen.add(k);
+  }
+  return true;
+}
 export function validWatch(w:Watch,time:number){
   const date=(n:number)=>Number.isFinite(n)&&n>=0&&n<=time;
-  if(!shape(w,['shift','bins','marks','pending','last'])||
+  if(!shape(w,['shift','bins','marks','pending','last',...(w?.launchers!==undefined?['launchers']:[])])||
+    w.launchers!==undefined&&!validLaunchers(w.launchers)||
     !['off','requested','forged','fitted'].includes(w.shift)||
     !shape(w.bins,[...goods])||!goods.every(k=>Number.isInteger(w.bins[k])&&w.bins[k]>=0&&w.bins[k]<=binLimit)||
     !Array.isArray(w.marks)||w.marks.length>markLimit||new Set(w.marks).size!==w.marks.length||
@@ -78,10 +99,10 @@ export function evidence(s:SpeeState,takes:readonly ExoTake[]){
   for(const id of s.space?.charts?.freight?.delivered??[])keys.push('cargo:'+id);
   return keys.filter(k=>!w?.marks.includes(k)&&validKey(k));
 }
-export type DeckAction='order'|'rest'|'treat'|'make'|'fit'|'stow'|'call'|'replay'|'inscribe'|'dismiss'|'power'|'fabricate'|'gravity'|'delegate'|'outside'|'maskUp'|'cycle'|'seal'|'repair'|YardCommand;
-export type Services={rest:()=>void;treat:()=>void;whole:boolean;repair?:()=>string|undefined};
+export type DeckAction='orbital'|'order'|'rest'|'treat'|'make'|'fit'|'stow'|'call'|'replay'|'inscribe'|'dismiss'|'power'|'fabricate'|'gravity'|'delegate'|'outside'|'maskUp'|'cycle'|'seal'|'repair'|YardCommand;
+export type Services={blooded?:boolean;rest:()=>void;treat:()=>void;whole:boolean;repair?:()=>string|undefined};
 const serviceOf:Record<DeckAction,Service>={
-  commission:'engine',standDown:'engine',priority:'engine',nurse:'medical',
+  orbital:'forge',commission:'engine',standDown:'engine',priority:'engine',nurse:'medical',
   delegate:'quarters',gravity:'engine',outside:'caisson',fabricate:'engine',maskUp:'lock',cycle:'lock',seal:'caisson',repair:'caisson',
   order:'quarters',rest:'quarters',treat:'medical',make:'forge',fit:'hold',stow:'hold',
   call:'circle',replay:'circle',inscribe:'circle',dismiss:'circle',power:'hold',
@@ -94,6 +115,13 @@ export function deckAction(s:SpeeState,takes:readonly ExoTake[],care:Services,ac
   let text='';
   const h=s.shipLife??newLife();
   switch(action){
+    case 'orbital':{
+      const hunter=s.survivor?.hunter,hull=expeditionHull(s).id;
+      if(!hunter||care.blooded!==true||hasLauncher(s))return;
+      (w.launchers??=[]).push({hunter,hull});
+      text='Module orbital monté · Drop Spear disponible en vol terrestre.';
+      break;
+    }
     case 'nurse':{
       if(!w.bins.aid)return;
       const message=admit(h);
@@ -185,7 +213,7 @@ export function deckAction(s:SpeeState,takes:readonly ExoTake[],care:Services,ac
 }
 
 export const shiftHint={off:'Prends le quart dans les quartiers.',requested:'Forge la bague du verrou.',forged:'Fixe la bague dans la soute.',fitted:'Le verrou tient.'};
-export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean,damage?:string){
+export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean,damage?:string,blooded=false){
   const at=serviceAt(s.player),w=s.watch??newWatch(),log=s.space;
   const options:{action:DeckAction;title:string;id?:string;disabled:boolean}[]=[];
   const add=(action:DeckAction,title:string,disabled=false,id?:string)=>options.push({action,title,id,disabled});
@@ -225,6 +253,11 @@ export function deckOptions(s:SpeeState,takes:readonly ExoTake[],whole:boolean,d
     }
     case 'forge':
       if(w.shift==='requested')add('make','Forger la bague · 1 plaque',!w.bins.plate);
+      if(s.survivor){
+        const fitted=hasLauncher(s);
+        add('orbital',fitted?'Drop Spear · Module installé':
+          blooded?'Monter le module orbital · Drop Spear':'Drop Spear · Rang Blooded requis',fitted||!blooded);
+      }
       break;
     case 'hold':{
       if(w.shift==='forged')add('fit','Fixer la bague du verrou');
