@@ -6,6 +6,7 @@ import {
   type HomeworldRegionStateV68 as Run,
 } from '../systems/homeworldRegionsV68';
 import {RESIDENCE_HOUSES_V149 as homes,houseForBuildingV149 as residence} from '../systems/residenceV149';
+import {guideToPad} from './convoyPad';
 import {MARSH,boardingPoint} from './marshPassage';
 import {trouble} from './regionalRelief';
 import {postAt} from './regionalSurvey';
@@ -142,6 +143,17 @@ export function roadBrief(s:SpeeState,p:Spot,note?:string){
       target:{at:d.at,name:stop.site.kind==='camp'?'Foyer':'Support',...facing(d.at.x-p.x,d.at.z-p.z,p.heading),
         critical:false,hint:undefined},
       note:locked?'Remets le rapport du Désert de Verre.':stop.reason??'Consulte ton carnet avec le plan des territoires.',central:false};
+  }
+  const garage=b?.motors?.guide;
+  if(garage&&!estate){
+    const outbound=garage==='out',t=nearProvince(p);
+    const {target,remaining,ford}=guideToPad(p,outbound);
+    const d=Math.round(remaining);
+    return {heading:outbound?'Dépôt des Forges':'Forges profondes',subtitle:d+' m par les lacets',
+      name:'Aire des convois',region:t.id,key:undefined,kind:undefined,alert:undefined,
+      target:{at:target,name:target.name,...facing(target.x-p.x,target.z-p.z,p.heading),critical:false,
+        hint:ford?'Traverse le gué entre les deux berges.':d<5?outbound?'Approche de la selle.':'Entre et retrouve le mécanicien.':undefined},
+      note:trouble(p.x,p.z)??note,central:p.far<642};
   }
   if(!estate&&!mark&&p.far<642)return;
   const t=estate??(mark?byRegion.get(mark.region)!:nearProvince(p));

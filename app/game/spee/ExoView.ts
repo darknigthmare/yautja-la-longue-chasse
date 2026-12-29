@@ -72,6 +72,7 @@ import {createShip,landingConfiguration,setShipFlying} from './models';
 import type {World} from './World';
 import {CanopyTrail} from './ExoCanopyView';
 import {LeapView,kicked} from './ExoLeapView';
+import {ConvoyView} from './ConvoyView';
 import {SpeederView} from './SpeederView';
 import {leanOnBars,releaseBars,gripsOnly} from './HunterSpeederModel';
 import {offer,sit,stand} from './ExoMountView';
@@ -129,6 +130,7 @@ export class ExoView{
   private readonly street=new StreetCamera();
   private readonly mooring=new LandingCamera();
   private readonly race=new RaceView();
+  private readonly convoy=new ConvoyView();
   private readonly speeder=new SpeederView();
   private bars=false;
   private readonly sprayAt=new T.Vector3();
@@ -196,7 +198,7 @@ export class ExoView{
     this.sky=new StarView(noise);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
-    this.scene.add(this.speeder.root,this.race.root,this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.party.root,this.arena.root,this.clash.root,this.city.root,this.prey.root);
+    this.scene.add(this.convoy.root,this.speeder.root,this.race.root,this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.party.root,this.arena.root,this.clash.root,this.city.root,this.prey.root);
     this.scene.add(this.spray.root,this.soilHit.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.events.root,this.wrath.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
@@ -350,7 +352,15 @@ export class ExoView{
     if(!this.rig&&reserve?.hunt.order.transport)this.rig=new ReserveRig(this.scene);
     const drop=this.rig?.update(e.underground?null:reserve,chart,yaw,e.heading,f.time,this.world.still.matches);
     const ground=drop??(flown?pos.clone().setY(pos.y+jump.high):pos);
-    const bike=this.speeder.update(e.underground?null:hunt?.home,chart,ground,dt,this.world.still.matches);
+    const marsh=this.speeder.update(e.underground?null:hunt?.home,chart,ground,dt,this.world.still.matches);
+    const truck=this.convoy.update(e.underground?null:hunt?.home,chart,ground,yaw,dt,this.world.still.matches,h);
+    const bike=truck??marsh,driver=bike?.pose;
+    if(driver&&!third){
+      // At rest both wrists should fit under the horizon. Widen only the
+      // pilot's lens in portrait. Keep the driver's eye on the neck.
+      c.fov=83+17*(1-T.MathUtils.smoothstep(c.aspect,.56,1.15));
+      c.updateProjectionMatrix();
+    }
     if(this.bars&&!bike)releaseBars(this.hunter);
     this.bars=!!bike;
     const seat=chart?this.life.mounts.update(foot?hunt?.mounts:undefined,{chart,surface,feet:ground,time:f.time,dt,veiled:!!hunt?.session.hunt.cloaked,thermal:!!hunt?.session.thermal,airborne:!!flown,inside:!third}):undefined;
@@ -358,17 +368,21 @@ export class ExoView{
     else this.race.dispose();
     if(chart)this.life.hounds.update(foot?hunt?.hounds:undefined,{chart,surface,time:f.time,dt,thermal:!!hunt?.session.thermal});
     // The view follows the height of the saddle, never its shaking.
-    const feet=bike?bike.body.position.clone().add(new T.Vector3(0,third?.058:-.532,0)):hang?this.carried(hang.p,dt):seat?ground.clone().setY(ground.y+seat.high-.9):ground;
+    const feet=bike?bike.body.position.clone().add(new T.Vector3(0,third?driver?driver.hip.y-.66:.058:driver?driver.eye.y-1.88:-.532,0)):hang?this.carried(hang.p,dt):seat?ground.clone().setY(ground.y+seat.high-.9):ground;
     const sunk=this.leap.update(jump,foot?hunt?.leapt:undefined,dt,this.world.still.matches);
     if(foot&&chart)for(const c of hunt?.leapt??[])this.life.fx.thump(c.type==='land'?pos:feet,kicked(c));
     this.mounted=!!hang;
     const cameraTarget=feet.clone().add(new T.Vector3(0,h-sunk*(third?.45:1),0));
+    const load=third&&truck?.load;
+    // The aft buffers are about 32 m behind the driver. Centre the
+    // manoeuvre view between those buffers and the nose of the tractor.
+    if(load)cameraTarget.lerp(load,.668);
     const downward=T.MathUtils.smoothstep(Math.log10(h+1),1.2,5);
     const chute=airdrop?.focus.transport==='parachute';
     const released=airdrop?1-T.MathUtils.smoothstep(airdrop.focus.landed,0,airdrop.freight?.58:1.2):0;
-    const tilt=airdrop?.2+released*(chute?.15:.225):bike?third?.172:.197:at?(at.open?.38:.13):third?(hang?hang.seat.limb?.12:.42:foot?hunt?.2:.32:.27):foot?hunt?.06:.2:.12;
-    const lean=T.MathUtils.clamp(e.pitch-tilt-downward*1.04,-1.47,1.3);
-    const span=airdrop?(4.7+released*(chute?7.45:5.1))*Math.max(1,.89/c.aspect):third?at?3.05:(bike?7.34:hang?6.8:seat?6.3:foot?4.7:23)*Math.max(1,.95/c.aspect):0;
+    const tilt=airdrop?.2+released*(chute?.15:.225):bike?third?.172:driver?.275:.197:at?(at.open?.38:.13):third?(hang?hang.seat.limb?.12:.42:foot?hunt?.2:.32:.27):foot?hunt?.06:.2:.12;
+    const lean=load?T.MathUtils.clamp(e.pitch-.858,-1.42,-.697):T.MathUtils.clamp(e.pitch-tilt-downward*1.04,-1.47,1.3);
+    const span=load?42.6*Math.max(1,.95/c.aspect):airdrop?(4.7+released*(chute?7.45:5.1))*Math.max(1,.89/c.aspect):third?at?3.05:(bike?(driver?.follow??7.34):hang?6.8:seat?6.3:foot?4.7:23)*Math.max(1,.95/c.aspect):0;
     // At work on a body the view goes round to see the hands; it steps back for what goes up.
     const work=foot&&third?hunt?.session.rites?.gesture():undefined;
     // A posture and a face are seen from the front.
@@ -388,7 +402,7 @@ export class ExoView{
     if(!foot&&!third)c.position.copy(this.seat.eye).applyQuaternion(c.quaternion);
     else c.position.set(-Math.sin(look)*reach,(foot?(third?1.5-.84*this.knee:1.88):2)-arm*Math.sin(pitch),
       Math.cos(look)*reach);
-    if(bike&&!third)c.position.add(new T.Vector3(0,0,-.174).applyQuaternion(bike.body.quaternion));
+    if(bike&&!third)c.position.add(new T.Vector3(0,0,driver?.eye.z??-.174).applyQuaternion(bike.body.quaternion));
     if(foot&&third){
       // Along a wall the view passes to the open shoulder.
       const wide=arc?1.55*(1-T.MathUtils.smoothstep(arc,0,1)):airdrop?1.55*(1-released):bike?0:at?.64:hunt?1.55:1.13;
@@ -402,6 +416,7 @@ export class ExoView{
       c.position.x+=Math.cos(look)*shoulder;
       c.position.z+=Math.sin(look)*shoulder;
     }
+    if(chart&&foot&&third&&!load)this.convoy.clearCamera(cameraTarget,c.position);
     if(chart&&foot&&third&&this.terrain.passages.some(g=>g.distance(e)<reach+5)){
       this.world.firstPerson=!galleryCamera(c.position,e,this.terrain,look);
     }else if(chart&&foot&&third&&country&&this.indoors(e,b.radius,h)>0){
@@ -504,7 +519,7 @@ export class ExoView{
       else if(!e.underground&&!at&&h<22&&Math.abs(this.terrain.stream(at3.x,at3.y,at3.z))<.95){
         this.tone.copy(soil.streamLit.value).lerp(this.froth,.6);
         if(!foot)this.spray.wash(pos.x,pos.y,pos.z,h,22,true,this.tone,dt);
-        else if(bike&&!this.world.still.matches){
+        else if(marsh&&bike&&!this.world.still.matches){
           // The two fans start at the outer trailing edges at water
           // level and leave in the actual stern direction, even on return.
           for(const s of [-1,1]){
@@ -669,7 +684,7 @@ export class ExoView{
 
   dispose(){
     this.rig?.dispose();this.visor.dispose();this.sight.dispose();this.race.dispose();this.mooring.dispose();
-    this.spray.dispose();this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.party.dispose();this.arena.dispose();this.clash.dispose();this.city.dispose();this.speeder.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
+    this.spray.dispose();this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.party.dispose();this.arena.dispose();this.clash.dispose();this.city.dispose();this.speeder.dispose();this.convoy.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{
         if(o instanceof T.Mesh||o instanceof T.Line){

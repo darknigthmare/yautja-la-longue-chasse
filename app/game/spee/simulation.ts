@@ -1,4 +1,5 @@
 import {archiveSurvey} from './regionalSurvey';
+import {driveTick} from './convoy';
 import {driveMachine} from './marshPassage';
 import {validTravels,stepVillage,lodgeStep,visiting,type Travels} from './regionalTravels';
 import {validCivic,chamberStep,type CivicRecord} from './civicWalk';
@@ -64,7 +65,7 @@ export type Phase=keyof typeof phaseNames;
 export type Action='dock'|'interact'|'back'|'jump'|'view'|'mask'|'thermal'|'cloak'|'guide'|'fast'|'turn'|'recall'|'tracker'|'field';
 /** The legs of a mount: its own pace in m/s, its own heading, and the steepest rise that it climbs. */
 export type Reins={pace:number;heading:number;slope:number};
-export interface Controls { ride?:Reins; /** Share of the speed that damaged drives still give. */ thrust?:number; /** Share of the pace that hurt legs still give. */ stride?:number; /** A duel keeps its free, drifting flight. */ duel?:boolean; roll?:number; forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
+export interface Controls { brake?:boolean; ride?:Reins; /** Share of the speed that damaged drives still give. */ thrust?:number; /** Share of the pace that hurt legs still give. */ stride?:number; /** A duel keeps its free, drifting flight. */ duel?:boolean; roll?:number; forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
 export const neutral=():Controls=>({forward:0,right:0,lift:0,sprint:false,yaw:0,pitch:0});
 type Point={x:number;y:number;z:number};
 export const SPEE_STATE_VERSION=2;
@@ -1032,9 +1033,9 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
         const slower=s.civic?.meal?.state.activeDoses===3;
         chamberStep(inside,slower?{...c,stride:(c.stride??1)*.94}:c,{yaw:0,pitch:0},dt);
       }
-      const riding=driveMachine(s,c);
+      const riding=driveTick(s,c)||driveMachine(s,c);
       const prior=field&&log.exo.onFoot?{lat:log.exo.lat,lon:log.exo.lon,floor:log.exo.floor}:undefined;
-      stepExo(log,c,dt,controlled,around,s.guests?.active,!!inside||!!s.provinces?.inside||riding,visiting(s),s.provinces?.speeder);s.physical+=dt;s.thrust=0;
+      stepExo(log,c,dt,controlled,around,s.guests?.active,!!inside||!!s.provinces?.inside||riding,visiting(s),s.provinces?.speeder,s.provinces?.motors?.ledger.active??undefined);s.physical+=dt;s.thrust=0;
       if(field&&prior)holdPackage(log,field,prior);
       if(log.exo?.onFoot)stepVillage(s);
       else if(!log.exo||log.exo.altitude>=1000)archiveSurvey(s.provinces);

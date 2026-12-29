@@ -66,6 +66,7 @@ export class Inputs {
   private drag: { id: number; x: number; y: number } | null = null;
   private look = { yaw: 0, pitch: 0 };
   private padHold = false;
+  private padBrake = false;
   private padFire = false;
   private padLeap = false;
   private padLeaping = false;
@@ -108,6 +109,7 @@ export class Inputs {
 
   private get shortcuts() { return this.mode === 'war' ? warShortcuts : this.mode === 'hunt' ? huntShortcuts : this.mode === 'space' ? spaceShortcuts : shortcuts; }
   /** The confirm control is still down: a harvest is a held gesture, never an edge. */
+  get braking(){return this.padBrake||this.keys.has('Space')||this.touch.has('Space');}
   get secondaryTool(){return this.keys.has('ShiftLeft')||this.keys.has('ShiftRight');}
   get holding() { return this.keys.has('KeyE') || this.touch.has('KeyE') || this.padHold; }
 
@@ -130,7 +132,7 @@ export class Inputs {
   private reset() {
     this.keys.clear();
     this.touch.clear();
-    this.padHold = this.padFire = this.padLeap = false; this.padDraw = undefined;
+    this.padBrake = this.padHold = this.padFire = this.padLeap = false; this.padDraw = undefined;
     this.padState = freshPadEdgeStateV1();
     if (this.drag && this.canvas.hasPointerCapture(this.drag.id)) this.canvas.releasePointerCapture(this.drag.id);
     this.drag = null;
@@ -165,7 +167,7 @@ export class Inputs {
   // Crossing a gravity boundary must not reset held movement or pad axes.
   read(walkLift=false): Controls {
     const idle = { forward: 0, right: 0, lift: 0, yaw: 0, pitch: 0, sprint: false };
-    this.padHold = this.padFire = this.padLeap = false;
+    this.padBrake = this.padHold = this.padFire = this.padLeap = false;
     if (editing(document.activeElement) || document.hidden) return idle;
     const device = pickPadV1(readPadsV1(navigator));
     const frame = stepPadActionsV1<Command>(this.padState, device,
@@ -191,6 +193,7 @@ export class Inputs {
     const held = (code: string) => this.keys.has(code) || this.touch.has(code);
     const axis = (i: number) => this.padState.needsNeutral ? 0 : padAxisV1(device, i, GAMEPAD_TUNING_V1.helmDeadzone);
     const button = (i: number) => !this.padState.needsNeutral && !!device?.buttons[i]?.pressed;
+    this.padBrake = button(pad.LT);
     // event.code already maps AZERTY ZQSD onto the physical WASD positions.
     return {
       forward: clamp(Number(held('KeyW') || held('KeyZ')) - Number(held('KeyS')) - axis(1)),

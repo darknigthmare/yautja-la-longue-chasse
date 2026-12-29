@@ -8,6 +8,7 @@ import {
   HOMEWORLD_ALL_CONTRACTS_V69,bindContractsVillageRunV68,recordContractsFieldEventV68,
   normalizeHomeworldContractsV68,isHomeworldContractsV68,contractMarksV68,type HomeworldContractsV68,
 } from '../systems/homeworldContractsV68';
+import {mountedRun,netGarage,resolveMotor,validMotors,type MotorPool} from './motorLedger';
 import {MARSH,checkMachine,leaveMachine} from './marshPassage';
 import type {HunterSpeeder} from '../systems/hunterSpeeder';
 import {byStation} from './regionalStations';
@@ -42,6 +43,7 @@ export type Travels={
   trips:Partial<Record<RegionId,Journey>>;
   routes:Partial<Record<RegionId,number>>;
   house:ResidenceStateV149;life:ResidenceLifeV150;scenes:ResidenceScenesV154;
+  motors?:MotorPool;
   contracts?:HomeworldContractsV68;contractPin?:string;
   inside?:LocalRoom;speeder?:HunterSpeeder;survey?:Survey;mark?:Destination;envoy?:Envoy;stock?:PathObjectsV158;
 };
@@ -120,7 +122,7 @@ function unchanged(x:unknown,y:unknown):boolean{
     unchanged((x as Record<string,unknown>)[k],(y as Record<string,unknown>)[k]));
 }
 export function validTravels(s:SpeeState,b:Travels){
-  if(!allowed(b,['version','trips','routes','house','life','scenes','inside','mark','envoy','stock','survey','speeder','contracts','contractPin'])||b.version!==1||
+  if(!allowed(b,['version','trips','routes','house','life','scenes','inside','mark','envoy','stock','survey','speeder','contracts','contractPin','motors'])||b.version!==1||
     !allowed(b.trips,towns.map(t=>t.id))||!allowed(b.routes,towns.map(t=>t.id))||
     !b.house||!unchanged(b.house,normalizeResidenceV149(b.house))||
     !b.life||!unchanged(b.life,normalizeResidenceLifeV150(b.life))||
@@ -148,7 +150,7 @@ export function validTravels(s:SpeeState,b:Travels){
   if((b.trips['forbidden-reserve']||b.mark?.region==='forbidden-reserve')&&!allowedIn(b,'forbidden-reserve'))return false;
   if(b.survey&&!allowedIn(b,'forbidden-reserve')&&[...b.survey.filed,...b.survey.current].some(k=>
     byStation.get(k)?.site.region==='forbidden-reserve'))return false;
-  if(!validCommissions(s,b)||!validHouse(b)||!validVisitors(b)||!validStock(b))return false;
+  if(!validMotors(s,b,b.motors?homeGround(s.space):undefined)||!validCommissions(s,b)||!validHouse(b)||!validVisitors(b)||!validStock(b))return false;
   if(!indoor)return b.inside===undefined;
   const q=b.inside,at=localJourney(s);
   if(!q||!allowed(q,['id','yaw','pitch'])||q.id!==indoor.regionId||!Number.isFinite(q.yaw)||!Number.isFinite(q.pitch)||
@@ -213,6 +215,7 @@ export function contractLeg(b:Travels|undefined,id=b?.contractPin){
 export function followContract(s:SpeeState,id:string){
   const b=s.provinces,leg=contractLeg(b,id);
   if(!b||!leg)return false;
+  if(b.motors)delete b.motors.guide;
   if(leg.target){
     b.mark=leg.target;b.contractPin=id;
     if(s.civic)delete s.civic.way;
@@ -254,7 +257,7 @@ export function clanMarks(b:Travels){
   let spent=0;
   for(const [id,q] of Object.entries(b.scenes.scenes))if(q.choice!==null)
     spent+=sceneMaterialNeedsV158(id,q.choice).reduce((n,item)=>n+item.quantity,0);
-  return MATERIAL_PRICE_V158*(issued-items-spent)+(b.contracts?contractMarksV68(b.contracts):0);
+  return MATERIAL_PRICE_V158*(issued-items-spent)+(b.contracts?contractMarksV68(b.contracts):0)+(b.motors?netGarage(b.motors):0);
 }
 function validStock(b:Travels){
   const p=b.stock===undefined?emptyPathObjectsV158():b.stock;
@@ -306,6 +309,15 @@ export function newPatrol(s:SpeeState){
 }
 export function clearRoom(s:SpeeState){
   leaveMachine(s.provinces);
+  const book=s.provinces,a=mountedRun(book);
+  if(book&&a){
+    // Emergency extraction can only tow a vehicle. No rank or trophy
+    // evidence is available on that path, so it cannot issue rewards.
+    const rescued=resolveMotor(s,book.motors,clanMarks(book),{
+      rankId:'young-blood',exile:false,honor:0,hunterName:'',
+    },{type:'recover',runId:a.id});
+    if(rescued.next){delete rescued.next.guide;book.motors=rescued.next;}
+  }
   archiveSurvey(s.provinces);
   const b=s.provinces,p=b?.inside;
   if(!p||!b)return;
@@ -377,7 +389,7 @@ function stamp(s:SpeeState,p:Actual){
  * reducer. The player position is measured on the planet, never guessed
  * from local input. */
 export function stepVillage(s:SpeeState){
-  if(s.civic?.inside||s.provinces?.inside)return;
+  if(s.civic?.inside||s.provinces?.inside||mountedRun(s.provinces))return;
   const p=homeGround(s.space);
   if(!p)return;
   stamp(s,p);

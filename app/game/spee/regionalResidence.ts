@@ -181,6 +181,7 @@ export function handleHouse(s:SpeeState,rank:ProofContext,home:string,request:Ho
   b.house=v.state;
   if(request.kind==='accept'){
     delete b.contractPin;
+    if(b.motors)delete b.motors.guide;
     b.mark={region:r.regionId,goal:'trail'};
     if(s.civic)delete s.civic.way;
     return ok('Mission acceptée. Retrouve le pisteur, puis les repères de la corniche.');
@@ -190,6 +191,7 @@ export function handleHouse(s:SpeeState,rank:ProofContext,home:string,request:Ho
     const id=dst.regionId as RegionId;
     delete b.contractPin;
     if(s.civic)delete s.civic.way;
+    if(b.motors)delete b.motors.guide;
     b.mark={region:id,goal:byRegion.get(id)!.r.buildings.find(o=>houseAt(id,o.id)?.id===dst.id)!.id};
   }
   return ok(v.message);

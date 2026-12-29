@@ -575,7 +575,7 @@ export class World {
       if(this.pieces.length||this.shelf){(this.shelf??=new PieceShelf(this.room!.root,wallBays)).update(this.pieces);}
       if(this.takes.length||this.wall){
         this.wall??=new TrophyWall(this.room!.root);
-        this.wall.update(this.takes,s.time,cam,s.phase==='hangar'&&atTrophyWall(s.player),this.still.matches);
+        this.wall.update(this.takes,s.time,cam,s.phase==='hangar'&&atTrophyWall(s.player),this.still.matches,!!s.provinces?.motors?.ledger.trophyHallRefit);
       }
     } else {
       this.prepare(s);

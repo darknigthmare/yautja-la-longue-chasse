@@ -41,6 +41,8 @@ La [table des lecteurs](../../app/game/spee/personalRecords.ts) autorise les 24 
 
 - Les registres historiques `spee.exo.hunter`, `spee.exo.body` et `spee.exo.gear` alimentent déjà `survivor`, avec le masque et les soins.
 - `spee.exo.montures`, `spee.exo.hounds`, `spee.star.damage` et `yautja-spee-reserve-v1` ont leurs propres champs. La traque et le bilan de réserve en cours sont dans `pursuit`. Les visiteurs de l’arène sont dans `guests`.
+- `provinces.motors` garde la réservation, le pilote à bord, le permis, chaque châssis, le contenu de l’attelage, les livraisons, la dette et les reçus de l’atelier. L’absence de ce champ conserve les anciennes parties. Le trajet jusqu’au dépôt est indépendant du Hunter Speeder. Une réservation à zéro tour reste au dépôt et peut être annulée. La reprise en conduite vérifie le lieu et la position du pilote avec la même projection que la machine.
+- [Le registre des Forges](../../app/game/spee/motorLedger.ts) relit avec [les règles communes du garage](../../app/game/systems/mobility/garageLedger.ts) les preuves de propriété et les reçus unitaires. Les marques disponibles viennent des rapports et des contrats, diminuées des achats et augmentées une seule fois du prix de la livraison. Le registre sépare les dépenses de service des achats durables. Un échangeur offert et une plaque refondue remplacent chacun un niveau précis sur leur châssis.
 - Les mondes modifiés du même emplacement sont paginés dans la base du jeu. Les maillages générés, textures décodées et tuiles en cache restent reconstruisibles.
 
 ### Données terrestres et préférences du poste

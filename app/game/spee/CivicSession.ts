@@ -1,3 +1,8 @@
+import {
+  atDesk,depotVisit,driverHud,motorGuide,driveOrder,motorDesk,chooseMotor,
+  type MotorDesk,type WorkshopOrder,type DriverOrder,
+} from './convoy';
+import {mountedRun,type Motorist} from './motorLedger';
 import {commissionList,hasOffers,pinCommission,signContract,type CommissionList,type CommissionOrder} from './civicContracts';
 import {RegionalSession,type RegionOrder} from './RegionalSession';
 import {cockpit,operateMachine,type Cockpit} from './marshPassage';
@@ -9,8 +14,8 @@ import {METRE,byDoor,doorHere,cityDoors} from './civicDoors';
 import {blankCivic,civicRecord,enterRoom,leaveRoom,directions,facing,focusRoom,type Witness} from './civicWalk';
 import {contact,pointHere,pointName,lead,investigation,type Audience,type ProofContext,type ServicePoint} from './civicInquiry';
 
-export type ChamberOrder={do:'contracts';request:CommissionOrder}|{do:'speeder';cargo:boolean}|{do:'region';request:RegionOrder}|{do:'cup';request:CupRequest}|{do:'guide'|'close'|'view'|'act'}|{do:'way';id:string}|{do:'witness';choice:Witness}|{do:'service';point:ServicePoint};
-export type Street=NonNullable<ReturnType<typeof directions>>&{machine?:Cockpit;road?:ReturnType<RegionalSession['directions']>};
+export type ChamberOrder={do:'garage';request:WorkshopOrder}|{do:'convoy';request:DriverOrder}|{do:'contracts';request:CommissionOrder}|{do:'speeder';cargo:boolean}|{do:'region';request:RegionOrder}|{do:'cup';request:CupRequest}|{do:'guide'|'close'|'view'|'act'}|{do:'way';id:string}|{do:'witness';choice:Witness}|{do:'service';point:ServicePoint};
+export type Street=NonNullable<ReturnType<typeof directions>>&{depot?:ReturnType<typeof depotVisit>;machine?:Cockpit;road?:ReturnType<RegionalSession['directions']>};
 function floorNotes(s:SpeeState){
   const b=s.civic,p=b?.inside;
   if(!p||!b)return;
@@ -47,9 +52,11 @@ export class CivicSession{
   private carry=0;
   map?:Atlas;
   commissions?:CommissionList;
+  garage?:MotorDesk;
+  stopDrive?:{id:number;parked:boolean;until:number};
   private ledgerId=0;
   get stopped(){return this.region.stopped||!!this.map||!!this.speech||!!this.meal;}
-  close(){this.region.close();this.commissions=undefined;this.speech=this.map=this.meal=undefined;this.carry=0;}
+  close(){this.region.close();this.garage=undefined;this.stopDrive=undefined;this.commissions=undefined;this.speech=this.map=this.meal=undefined;this.carry=0;}
   /** Keep a reserved portion even when saving in the middle of the pour. */
   recover(s:SpeeState,rank:ProofContext){
     if(!this.stopped&&s.civic?.meal?.state.pending)this.meal=atTable(s,rank);
@@ -67,18 +74,26 @@ export class CivicSession{
   read(s:SpeeState){
     const p=s.phase==='space'&&homeGround(s.space);
     if(!p)return;
-    const street:Street={...directions(s,p)!,road:this.region.directions(s,p),machine:cockpit(s.provinces,p)};
-    return {commissions:this.commissions,district:this.region.read(s,p),third:this.third,street,glow:warmth(s,false),hall:floorNotes(s),speech:this.speech,map:this.map,meal:this.meal};
+    const q=s.provinces?.motors;
+    const reserve=q&&(!q.ledger.active||q.waiting)?{waiting:q.waiting,guide:q.guide}:undefined;
+    const street:Street={depot:depotVisit(s,p),...directions(s,p)!,road:this.region.directions(s,p),machine:cockpit(s.provinces,p)};
+    return {driver:driverHud(s,this.stopDrive),reserve,garage:this.garage,commissions:this.commissions,district:this.region.read(s,p),third:this.third,street,glow:warmth(s,false),hall:floorNotes(s),speech:this.speech,map:this.map,meal:this.meal};
   }
   enter(s:SpeeState){
     const d=doorHere(s.space);
     if(this.stopped||s.survivor?.mask.unit?.operation||!d||!enterRoom(s,d.id))return false;
+    if(d.id==='deep-forge'&&s.provinces?.motors?.guide==='back')delete s.provinces.motors.guide;
     this.reset();return true;
   }
-  order(s:SpeeState,a:ChamberOrder,context:ProofContext,vitals?:Vitals):boolean|ServicePoint{
+  order(s:SpeeState,a:ChamberOrder,context:ProofContext,vitals?:Vitals,pilot?:Motorist):boolean|ServicePoint{
     const pos=s.phase==='space'&&homeGround(s.space);
     if(!pos)return false;
     const b=s.civic,p=b?.inside;
+    if(a.do==='convoy'){
+      if(!pilot||this.stopped||!driveOrder(s,pilot,a.request))return false;
+      this.stopDrive=undefined;return true;
+    }
+    if(mountedRun(s.provinces))return false;
     if(a.do==='speeder'){
       if(this.stopped||!cockpit(s.provinces,pos))return false;
       return operateMachine(s,travelBook(s),pos,a.cargo);
@@ -97,6 +112,26 @@ export class CivicSession{
       }
       this.close();return true;
     }
+    if(a.do==='garage'){
+      const v=a.request,who=this.speech?.point,desk=this.garage;
+      if(v.order==='route'){
+        if(!this.map&&!this.region.sheet&&!desk||!motorGuide(s,v.outbound))return false;
+        this.close();return true;
+      }
+      if(!pilot||this.commissions||!atDesk(s,who))return false;
+      if(v.order==='open'){
+        if(desk)return false;
+        this.garage=motorDesk(s,pilot,++this.ledgerId);
+      }else if(!desk)return false;
+      else if(v.order==='back')this.garage=undefined;
+      else if(v.order==='choose'&&desk.revision===v.revision){
+        const note=chooseMotor(s,pilot,who,v.action);
+        if(!note)return false;
+        this.garage=motorDesk(s,pilot,++this.ledgerId,note);
+      }else return false;
+      return true;
+    }
+    if(this.garage)return false;
     if(a.do==='contracts'){
       const v=a.request,page=this.commissions,who=this.speech?.point;
       if(v.order==='open'){
@@ -137,6 +172,7 @@ export class CivicSession{
       if(a.do!=='way'||(a.id&&!byDoor.has(a.id)))return false;
       if(a.id){
         civicRecord(s).way=a.id;
+        if(s.provinces?.motors)delete s.provinces.motors.guide;
         if(s.provinces){delete s.provinces.mark;delete s.provinces.contractPin;}
       }
       else if(b)delete b.way;

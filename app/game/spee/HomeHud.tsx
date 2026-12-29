@@ -8,6 +8,16 @@ import sheet from './CivicPanel.module.css';
 const metres = (m: number) => m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km';
 /** In the first city: where you stand, what this door offers, what was just said, and the way to the next doors. */
 export function HomePanel({r,act,street,guide,load}:{r:HomeReadout;load?:()=>void;act:()=>void;street?:Street;guide?:()=>void}){
+  const depot=street?.depot;
+  if(depot)return <div className={sheet.trek} data-home="depot">
+    <div><small>{depot.job}</small><strong>{depot.name}</strong></div>
+    <p>{depot.blocked?'Déplace ton vaisseau pour dégager l’aire.':depot.ready?'Ta machine est prête. Suis les trois balises dans l’ordre.':
+      <><b className={base.arrow} style={{transform:'rotate('+depot.turn+'rad)'}} aria-hidden>↑</b> Approche à pied · {metres(depot.distance)}</>}</p>
+    <nav>
+      {depot.ready&&<button className={css.ask} data-home-act data-local="deposit" onClick={act}><kbd>E</kbd> Monter</button>}
+      <button className={css.ask} data-civic-guide onClick={guide}><kbd>P</kbd> Territoires</button>
+    </nav>
+  </div>;
   const bike=street?.machine;
   if(bike)return <div className={sheet.trek} data-home="speeder">
     <div><small>Chaussée des Racines</small><strong>Hunter Speeder</strong></div>

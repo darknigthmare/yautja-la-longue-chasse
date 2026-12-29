@@ -51,7 +51,20 @@ import css from './ExoHunt.module.css';
 import {BannedBook} from './ExoBannedHud';
 import type {BannedRegister} from './exoBanned';
 
-type Props={clinic?:ClinicProps;race?:RaceBookProps;bay?:BayProps;party?:Party|null;partner?:(id:PartnerId,comes:boolean)=>void;honor?:HonorBook|null;plead?:(a:HearingAct)=>void;mandates?:MandateBook|null;mandate?:(a:MandateAction)=>void;/** Page opened at once, when a door of the city asks for it. */ first?:'forge'|'arms'|'vivarium'|'mounts'|'clinic'|'wall'|'species'|'honor';events?:{followed:number;stones:number}|null;hounds?:Kennel|null;kennel?:(a:KennelAction)=>void;missions?:{register:MissionRegister;order:string;warning:string;locked:boolean}|null;mission?:(a:MissionAction)=>void;finds?:FindRegister|null;banned?:{register:BannedRegister;warning:string}|null;kin?:KinBook|null;wear?:(id:string)=>void;mounts?:{list:StableEntry[];warning:string;free:boolean}|null;stable?:(a:StableAction)=>void;arms?:ArmsBook|null;arm?:(slot:ArmSlot,id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
+type Alcoves={plan:import('./convoy').AlcovePlan;install:(id:string,revision:number,cost:number)=>void};
+function Expansion({plan,install}:Alcoves){
+  const [confirm,review]=useState(false);
+  return <section className={css.alcoves} data-alcoves={plan.slots}>
+    <h3>Salle des trophées · {plan.slots} alcôves</h3>
+    <p>{plan.slots===4?'Deux alcôves hautes ajoutent 24 supports et confient au pilote un porteur personnel.':''}</p>
+    {plan.why?<p role="status">{plan.why}</p>:
+      confirm?<><p>Le clan prélèvera {plan.cost} marques sur les {plan.marks} acquises.</p>
+        <button data-refit="yes" onClick={()=>install(plan.id!,plan.revision,plan.cost)}>Confirmer les travaux</button>
+        <button onClick={()=>review(false)}>Renoncer</button></>:
+      <button data-refit="review" onClick={()=>review(true)}>Agrandir · {plan.cost} marques</button>}
+  </section>;
+}
+type Props={alcoves?:Alcoves;clinic?:ClinicProps;race?:RaceBookProps;bay?:BayProps;party?:Party|null;partner?:(id:PartnerId,comes:boolean)=>void;honor?:HonorBook|null;plead?:(a:HearingAct)=>void;mandates?:MandateBook|null;mandate?:(a:MandateAction)=>void;/** Page opened at once, when a door of the city asks for it. */ first?:'forge'|'arms'|'vivarium'|'mounts'|'clinic'|'wall'|'species'|'honor';events?:{followed:number;stones:number}|null;hounds?:Kennel|null;kennel?:(a:KennelAction)=>void;missions?:{register:MissionRegister;order:string;warning:string;locked:boolean}|null;mission?:(a:MissionAction)=>void;finds?:FindRegister|null;banned?:{register:BannedRegister;warning:string}|null;kin?:KinBook|null;wear?:(id:string)=>void;mounts?:{list:StableEntry[];warning:string;free:boolean}|null;stable?:(a:StableAction)=>void;arms?:ArmsBook|null;arm?:(slot:ArmSlot,id:string)=>void;rivals?:{register:RivalRegister;warning:string}|null;wild?:NaturalistRegister|null;titans?:TitanRegister|null;cities?:CityRegister|null;duels?:readonly {system:string;body:string;name:string}[]|null;gear?:{register:GearRegister;warning:string}|null;equip?:(a:GearAction)=>void;save:ExoHuntState;ruins?:RuinRegister|null;calls?:{register:CallRegister;locked:boolean}|null;aboard?:boolean;answer?:(a:CallAction)=>void;here?:ExoWorld;onClose:()=>void};
 const niches=Object.keys(tuning.bestiary.species) as Niche[];
 const role:Record<Niche,string>={grazer:'Brouteur',runner:'Coureur',stalker:'Rôdeur',alpha:'Dominant'};
 const kelvin=(n:number)=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' K';
@@ -103,7 +116,7 @@ function Rivals({register,warning}:{register:RivalRegister;warning:string}){
     })}</>;
 }
 
-export function ExoHuntBook({clinic,race,bay,party,partner,honor,plead,mandates,mandate,first,events,hounds,kennel,missions,mission,finds,banned,kin,wear,mounts,stable,rivals,save,ruins,duels,gear,equip,calls,wild,titans,cities,arms:armory,arm,aboard=false,answer,here,onClose}:Props){
+export function ExoHuntBook({alcoves,clinic,race,bay,party,partner,honor,plead,mandates,mandate,first,events,hounds,kennel,missions,mission,finds,banned,kin,wear,mounts,stable,rivals,save,ruins,duels,gear,equip,calls,wild,titans,cities,arms:armory,arm,aboard=false,answer,here,onClose}:Props){
   const close=here?'Reprendre la chasse':'Fermer';
   const [page,setPage]=useState<'clinic'|'vivarium'|'wall'|'species'|'ruins'|'forge'|'calls'|'arms'|'flora'|'peoples'|'titans'|'cities'|'rivals'|'mounts'|'kennel'|'kin'|'honor'>(first??(aboard&&honor&&summons(honor.register,save).length?'honor':undefined)??(aboard&&!exoTrophies(save).length||(calls?.register.active||missions?.register.active)&&aboard?'calls':'wall'));
   const back=useRef<HTMLButtonElement>(null),panel=useRef<HTMLElement>(null);
@@ -151,6 +164,7 @@ export function ExoHuntBook({clinic,race,bay,party,partner,honor,plead,mandates,
     </nav>
     <div className={css.pages} key={page}>
       {page==='species'&&events&&<EventTally {...events}/>}
+      {page==='wall'&&alcoves&&<Expansion {...alcoves}/>}
       {page==='wall'&&banned&&<BannedBook {...banned}/>}
       {page==='wall'&&!!duels?.length&&<p className={css.tally} data-book-duels={duels.length}>Duels gagnés dans le vide {duels.length} · {duels.slice(-6).map(d=>d.name).join(', ')}</p>}
       {page==='wall'&&finds&&Object.values(finds.counts).some(Boolean)&&<p className={css.tally} data-book-finds>Signaux suivis · Épaves {finds.counts.wreck}, dont {finds.erased} effacées · Capsules {finds.counts.capsule} · Saluts {finds.counts.kin} · Filons {finds.counts.lode}</p>}

@@ -149,3 +149,8 @@
 @media (max-height:510px),(max-width:560px){
   .hud .centre .catch{max-width:54vw;font-size:10px;padding:4px 6px}
 }
+
+.book .alcoves{padding:14px 18px;border-left:2px solid #ffc07e;background:#0d282b;color:#d9efe8;margin:0 0 16px}
+.book .alcoves h3{margin:0 0 5px;color:#ffdea4}
+.book .alcoves button{border:1px solid #9a8060;padding:8px 13px;color:#ffe1b6;background:#352319;min-height:44px;margin:9px 5px 0 0}
+.book .alcoves p:empty{display:none}

@@ -1,6 +1,6 @@
+import type {MobilityRoute} from '../systems/mobility/course';
 import type {BufferGeometry} from 'three';
-import {order,receive,prepared,type Sculpt,type Rig,type Statue,type Shipment} from './shapeLibrary';
-import {carved} from './civicEffigy';
+import {castParts,order,receive,prepared,type Sculpt,type Rig,type Statue,type Shipment} from './shapeLibrary';
 
 declare const SPEE_FIGURE_WORKER: string|undefined;
 
@@ -47,11 +47,17 @@ export class FigureStream{
     this.ask(r,priority);
     return this.disabled;
   }
+  /** A signed reservation can prepare its static environment while the
+   * player is still walking there. Never run the fallback at the desk. */
+  prepareDepot(route?:MobilityRoute){
+    const target:Statue={cast:route??'practice',style:'depot'},uid=id(target);
+    if(!this.disabled&&!this.returned.has(uid)&&!this.failed.has(uid))this.ask(target,374**2);
+  }
   statue(s:Statue,priority:number){
     const uid=id(s),out=this.returned.get(uid);
     if(out){this.returned.delete(uid);return out;}
     if(!this.disabled&&!this.failed.has(uid))this.ask(s,priority);
-    if(this.disabled||this.failed.has(uid))return carved(s.cast,s.style);
+    if(this.disabled||this.failed.has(uid))return castParts(s);
   }
   private next(){
     if(this.active||this.disabled)return;
@@ -90,7 +96,16 @@ export class FigureStream{
       const s=q.subject,entity=packet.data;
       if('cast' in s?'rig' in entity:'stone' in entity||id(entity.rig)!==q.uid)throw Error();
       const assets=receive(entity);
-      if(assets)this.returned.set(q.uid,assets);
+      if(assets){
+        // Keep at most one unused yard even if the hunter changes orders
+        // at the counter. Installed meshes are owned by the active view.
+        if(q.uid.startsWith('depot/'))for(const [uid,parts] of this.returned){
+          if(!uid.startsWith('depot/'))continue;
+          for(const g of parts)g.dispose();
+          this.returned.delete(uid);
+        }
+        this.returned.set(q.uid,assets);
+      }
       this.stats.count++;this.stats.bytes+=packet.bytes;
     }catch{this.failed.add(q.uid);this.stats.fallback++;}
     this.next();

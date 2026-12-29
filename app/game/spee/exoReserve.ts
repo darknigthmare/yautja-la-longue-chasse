@@ -1,5 +1,6 @@
 import data from './data/exoReserve.json' with {type: 'json'};
 import {riverBed} from './exoRelief';
+import {padLevel,apron} from './convoyPad';
 import {flood} from './marshBanks';
 import {aboveStation,stations} from './regionalStations';
 import {aboveVillage,outerM} from './regionalLand';
@@ -165,6 +166,7 @@ export class ReserveCountry {
   weight(far: number) { return 1 - step(far, this.world===HOME?outerM:this.reach, this.edge); }
   /** How trodden the ground is: 1 on trails and in the places. */
   calm(x: number, z: number) {
+    if(this.world===HOME&&apron(x,z)<=2)return 1;
     const {trailM, placeSoftM} = data.country; let f = 0;
     for (const p of this.world.places) { const d = Math.hypot(x - p.at[0], z - p.at[1]); if (d < p.r + placeSoftM) f = Math.max(f, 1 - step(d, p.r * .7, p.r + placeSoftM)); }
     for (const s of this.here(x, z).paths) f = Math.max(f, 1 - step(Math.sqrt(far2(s, x, z)), trailM * .5, trailM + 8));
@@ -197,7 +199,7 @@ export class ReserveCountry {
     const wild = (1 - .86 * this.calm(x, z)) * (1 - laid), water = Math.abs(this.stream(x, z));
     const raw=h + knoll * this.world.rough * wild + lump * wild * (water < 2 ? .1 + .45 * water : 1);
     if(!this.foundation)return raw;
-    const road=regionalHeight(x,z,raw,this.world.level,this.foundation,water);
+    const road=padLevel(x,z,regionalHeight(x,z,raw,this.world.level,this.foundation,water),this.world.level);
     // Generic terrain subtracts the depth of a river bed. Here the
     // causeway was already built to the final grade of the submerged road.
     return water<2.1&&flood(x,z)<2.1?road+riverBed(water):road;

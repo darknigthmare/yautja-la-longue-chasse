@@ -1,3 +1,4 @@
+import {M} from './convoyPad';
 import {MOBILITY_YARD as yard,mobilityYardNpcs,courseCollision} from '../systems/mobility/course';
 import {MOUNT_TOURNAMENT_BOND_V156 as requiredBond,MOUNT_TOURNAMENT_MAX_TICKS_V156 as deadline,
   MOUNT_TOURNAMENT_MAX_IMPACTS_V156 as allowed,MOUNT_TOURNAMENT_CHARGE_GATE_V156 as charge,
@@ -15,7 +16,7 @@ const steppe=mountStats(STEED)!;
 /** Convert the V156 course with its own speed calibration. 107 yard
  * units per second at full gallop equals the existing steed's 17.5 m/s.
  * Keep metres in the world and course units in the rules and traffic. */
-export const metres=steppe.gallop/107;
+export const metres=M;
 export const beacons=[...yard.checkpoints,yard.depot];
 export const sectorLength=beacons.map((g,i)=>{
   const p=beacons.at(i-1)!;

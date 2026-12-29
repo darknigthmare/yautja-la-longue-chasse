@@ -200,12 +200,17 @@ function reach(a:T.Object3D,b:T.Object3D,length:number,to:T.Vector3,bend:T.Vecto
   b.quaternion.copy(a.quaternion).invert().multiply(offsetRotation.setFromUnitVectors(down,second));
 }
 const offsetRotation=new T.Quaternion();
-export type HoverSeat={body:T.Group;power:number;braking:boolean;turn:number};
+/** Extra chassis share the same two-bone solver and physical hunter. */
+export type DriverPose={
+  hip:{y:number;z:number};grip:T.Vector3Like;boot:T.Vector3Like;
+  tilt:number;eye:{y:number;z:number};follow:number;
+};
+export type HoverSeat={body:T.Group;power:number;braking:boolean;turn:number;pose?:DriverPose};
 export function leanOnBars(hunter:T.Group,seat:HoverSeat){
   const body=hunter.children[0],scale=hunter.scale.y,rig=seat.body;
   body.position.set(0,.965,0);
-  const tilt=1.112+.112*seat.power-(seat.braking?.071:0);
-  const {hip:{y:poseHeight,z:saddle},grip:bar,boot:peg}=sockets;
+  const tilt=(seat.pose?.tilt??1.112)+.112*seat.power-(seat.braking?.071:0);
+  const {hip:{y:poseHeight,z:saddle},grip:bar,boot:peg}=seat.pose??sockets;
   body.rotation.set(-tilt,0,-.073*seat.turn);
   hunter.quaternion.copy(rig.quaternion);
   hunter.position.copy(rig.position).add(offset.set(0,poseHeight-.965*scale,saddle).applyQuaternion(rig.quaternion));

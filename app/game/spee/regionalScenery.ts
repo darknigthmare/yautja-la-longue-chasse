@@ -1,6 +1,7 @@
 import {
   OPEN_WORLD_V231 as atlas,TERRAIN_SPRITES_V231 as artwork,terrainDetailsInCellV231,
 } from '../systems/homeworldTerrainV231';
+import {apron} from './convoyPad';
 import {MILE_ZERO,nearRoads,onEstate,openPoint,outerM,towns,U,type RegionId,type XZ} from './regionalLand';
 import {nearStation,stations} from './regionalStations';
 import {pavedAt} from './regionalRelief';
@@ -57,7 +58,7 @@ const hash=(x:number,z:number,n:number)=>{
 };
 function clear(x:number,z:number,half:number,k:ReserveCountry){
   const r=x*x+z*z;
-  if(r>outerM*outerM||r<243*243||onEstate(x,z,half+1.6)||nearStation(x,z,half+6))return false;
+  if(r>outerM*outerM||r<243*243||apron(x,z)<half+5||onEstate(x,z,half+1.6)||nearStation(x,z,half+6))return false;
   if(r<(k.reach+7)**2){
     // Retain every entrance, staircase and civic place. Decorative
     // clusters may grow on the verges around the eight inner sites.

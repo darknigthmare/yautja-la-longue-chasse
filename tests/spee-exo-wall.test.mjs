@@ -121,3 +121,29 @@ test('only a new arrival is animated, never a wall found on coming aboard', () =
   still.update(hung.takes, 1, eye, false);
   assert.ok(scale(still).every(z => z > 20.4));
 });
+
+test('Le porteur ouvre 24 supports en hauteur, chaque crâne est unique et la visée atteint le dernier',()=>{
+  const {T,TrophyWall,extendedSlots,trophySlots,wallOrder}=wall;
+  assert.equal(extendedSlots.length,72);
+  assert.deepEqual(extendedSlots.slice(0,48),trophySlots);
+  assert.equal(new Set(extendedSlots.map(t=>t.x+'/'+t.y)).size,72);
+  assert.ok(extendedSlots.every(p=>Math.abs(p.x)<9.6&&Math.abs(p.x)>3.7&&p.y<7.5));
+  const take=hangExoTrophies(harvest(),jd+5).takes[0];
+  const rows=Array.from({length:78},(_,i)=>({...take,tick:i+1,value:98-i,id:'crâne-'+i}));
+  const order=wallOrder(rows,true);
+  assert.equal(order.length,72);
+  assert.deepEqual(order.slice(0,48),wallOrder(rows));
+  const group=new T.Group(),panel=new TrophyWall(group),eye=new T.PerspectiveCamera();
+  const top=extendedSlots.at(-1);
+  eye.position.set(top.x,1.9,15.2);eye.lookAt(top.x,top.y,top.z-.3);
+  const count=()=>panel.root.children.filter(n=>n.isInstancedMesh).slice(2).reduce((a,c)=>a+c.count,0);
+  panel.update(rows,0,eye,true);assert.equal(count(),48);
+  panel.update(rows,1,eye,true,false,true);assert.equal(count(),72);
+  assert.equal(panel.sight.id,order.at(-1).id);
+  panel.update([...rows],1.2,eye,true,false,true);
+  assert.ok(panel.arriving.size>0);
+  panel.update(panel.source,1.2,eye,true,true,true);
+  assert.equal(panel.arriving.size,0);
+  panel.update(rows,2,eye,true,false,false);assert.equal(count(),48);
+  panel.dispose();assert.equal(group.children.length,0);
+});

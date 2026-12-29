@@ -17,9 +17,14 @@ export const wallBays = [5.07, -5.07, 8.17, -8.17], columns = [0, -.91, .91], ro
 export const trophySlots = [0, 2].flatMap(pair => rows.flatMap(y => columns.flatMap(c =>
   [wallBays[pair], wallBays[pair + 1]].map(x => ({x: x + c * Math.sign(x), y, z: 20.47})))));
 
+/** Two additional banks of twelve fit above the first four, clear of the
+ * clan passage and under the 8 m aft bulkhead. Never duplicate a trophy. */
+export const extendedSlots=trophySlots.concat([5.748,6.891].flatMap(y=>
+  [5.07,8.17].flatMap(mid=>columns.flatMap(offset=>[-1,1].map(s=>({x:(mid+offset)*s,y,z:20.47}))))));
+
 /** Hung trophies in the order of the wall. Equal values keep the date of the hunt. */
-export function wallOrder(takes: readonly ExoTake[]) {
-  return takes.filter((t): t is ExoTrophy => t.takenJd !== null && t.hungJd !== null).sort((a, b) => b.value - a.value || a.tick - b.tick).slice(0, trophySlots.length);
+export function wallOrder(takes: readonly ExoTake[],expanded=false) {
+  return takes.filter((t): t is ExoTrophy => t.takenJd !== null && t.hungJd !== null).sort((a, b) => b.value - a.value || a.tick - b.tick).slice(0,expanded?extendedSlots.length:trophySlots.length);
 }
 
 type XYZ = [number, number, number];
@@ -112,6 +117,17 @@ function ledges(count: number) {
     b.beam(bronze, [x - 1.37, 4.75, 20.52], [x, 4.98, 20.5], .06);
     b.beam(bronze, [x + 1.37, 4.75, 20.52], [x, 4.98, 20.5], .06);
   }
+  if(count===6)for(const s of [-1,1]){
+    const x=6.62*s;
+    b.box(iron,x,5.138,20.42,5.82,.094,.36);
+    b.box(0x87e9ca,x,5.136,20.204,5.6,.044,.032,true);
+    for(const k of [-1,1]){
+      const u=x+k*2.9;
+      b.beam(bronze,[u,5.138,20.52],[u,7.36,20.52],.075);
+      b.beam(bronze,[u,7.36,20.52],[x,7.71,20.52],.084);
+    }
+    for(let i=0;i<5;i++)b.box(i===2?0xffbe6c:bronze,x+(i-2)*.24,7.45,20.414,.138,.26-.075*Math.abs(i-2),.107,i===2);
+  }
   return b.build('trophy-ledges');
 }
 
@@ -127,11 +143,12 @@ export class TrophyWall {
     color: new T.Color(1.7, 1.45, 1.12), vertexColors: true, roughness: .74, metalness: .04,
   });
   private readonly metal = new T.MeshStandardMaterial({vertexColors: true, roughness: .44, metalness: .4});
-  private readonly plates = new T.InstancedMesh(plate(), this.metal, trophySlots.length);
+  private readonly plates = new T.InstancedMesh(plate(), this.metal, extendedSlots.length);
   private readonly marks = new T.InstancedMesh(new T.BoxGeometry(.5, .022, .03),
-    new T.MeshBasicMaterial({toneMapped: false}), trophySlots.length);
+    new T.MeshBasicMaterial({toneMapped: false}), extendedSlots.length);
   private readonly skulls = new Map<string, T.InstancedMesh>();
   private bank?: {count: number; root: T.Group};
+  private expanded=false;
   private source?: readonly ExoTake[];
   private shown: ExoTrophy[] = [];
   private known?: Set<string>;
@@ -152,7 +169,7 @@ export class TrophyWall {
     const variant = skullVariant(t), key = t.niche + variant;
     let mesh = this.skulls.get(key);
     if (!mesh) {
-      mesh = new T.InstancedMesh(skull(alpha, variant), this.material, trophySlots.length);
+      mesh = new T.InstancedMesh(skull(alpha, variant), this.material, extendedSlots.length);
       mesh.count = 0; mesh.frustumCulled = false;
       this.skulls.set(key, mesh); this.root.add(mesh);
     }
@@ -160,18 +177,23 @@ export class TrophyWall {
   }
 
   /** Redraws only when the register, the gaze or an arrival changes. */
-  update(takes: readonly ExoTake[], time: number, eye: T.Camera, near: boolean, still = false) {
-    const changed = takes !== this.source;
+  update(takes: readonly ExoTake[], time: number, eye: T.Camera, near: boolean, still = false, expanded=false) {
+    const changed = takes !== this.source||expanded!==this.expanded;
+    this.expanded=expanded;
     if (changed) {
       this.source = takes;
-      this.shown = wallOrder(takes);
+      this.shown = wallOrder(takes,expanded);
+      const here = new Set(this.shown.map(t => t.id));
+      for(const id of this.arriving.keys())if(!here.has(id))this.arriving.delete(id);
       const fresh = this.shown.filter(t => this.known && !this.known.has(t.id));
       if (!still) fresh.forEach((t, i) => this.arriving.set(t.id, time + .16 * i));
-      this.known = new Set(this.shown.map(t => t.id));
+      this.known = here;
     }
+    const finish = still && this.arriving.size>0;
+    if(finish)this.arriving.clear();
     const before = this.sight;
     this.sight = near ? this.aim(eye) : undefined;
-    if (!changed && before === this.sight && !this.arriving.size) return;
+    if (!changed && !finish && before === this.sight && !this.arriving.size) return;
     this.lay(time);
   }
 
@@ -181,7 +203,7 @@ export class TrophyWall {
     this.ray.direction.set(0, 0, -1).transformDirection(eye.matrixWorld);
     let best: ExoTrophy | undefined, gap = .5;
     this.shown.forEach((t, i) => {
-      const {x, y, z} = trophySlots[i];
+      const {x, y, z} = extendedSlots[i];
       const d = this.ray.distanceToPoint(this.root.localToWorld(this.spot.set(x, y, z - .3)));
       if (d < gap) { gap = d; best = t; }
     });
@@ -192,15 +214,15 @@ export class TrophyWall {
     const d = this.dummy;
     for (const mesh of this.skulls.values()) mesh.count = 0;
     // Bare mounts show what is still to be won, without lining an empty ship with them.
-    const mounts = this.shown.length > 21 ? trophySlots.length : 24;
-    const banks = mounts === trophySlots.length ? 4 : 2;
+    const banks = this.expanded?6:this.shown.length>21?4:2;
+    const mounts=banks*12;
     if (this.bank?.count !== banks) {
       this.strip();
       this.bank = {count: banks, root: ledges(banks)};
       this.root.add(this.bank.root);
     }
     for (let i = 0; i < mounts; i++) {
-      const {x, y, z} = trophySlots[i], t = this.shown[i];
+      const {x, y, z} = extendedSlots[i], t = this.shown[i];
       d.position.set(x, y, z); d.rotation.set(0, 0, 0); d.scale.setScalar(1); d.updateMatrix();
       this.plates.setMatrixAt(i, d.matrix);
       d.position.set(x, y - .43, z + .03); d.updateMatrix();

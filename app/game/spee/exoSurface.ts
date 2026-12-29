@@ -1,5 +1,7 @@
 import {struckSoil,digVersion,DIG_LIMIT,digsOn,editSites,validCluster} from './digSites';
 import type {RegionResidentVisitV68} from '../systems/homeworldRegionsV68';
+import {apron,padContact} from './convoyPad';
+import type {MobilityRun} from '../systems/mobility/garageLedger';
 import {across,depositAt} from './regionalRelief';
 import {sceneryContact} from './regionalScenery';
 import {stationContact} from './regionalStations';
@@ -144,6 +146,10 @@ export function exoCommand(log:SpaceLog,action:ExoAction,cold?:SystemPage,protec
     return true;
   }
   if(e.altitude>LAND_HEIGHT)return block('Descendez à moins de 40 m du sol.');
+  if(terrain.country?.world.settled){
+    const u=surfaceFrame(e).up,p=terrain.country.local(u.x*b.radius,u.y*b.radius,u.z*b.radius);
+    if(apron(p.x,p.z)<16)return block('Aire des convois sous la navette. Posez-vous au-delà des balises.');
+  }
   if(terrain.builtOver(e,130))return block('Espace aérien de la cité. Posez-vous hors de ses murs.');
   if(remains())return block('Vestiges sous la zone de pose. Décalez la navette.');
   if(!clearOfGalleries(terrain,e))return block('Galerie sous la zone de pose. Décalez la navette.');
@@ -156,7 +162,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction,cold?:SystemPage,protec
 /** Vertical assistance is interruptible. The pilot retains lateral control
  * through both crossings. Altitude is clearance above the edited heightfield,
  * including at zero clearance on foot. */
-function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number,guest?:Visit|null,indoors=false,visits?:readonly RegionResidentVisitV68[],parked?:HunterSpeeder){
+function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number,guest?:Visit|null,indoors=false,visits?:readonly RegionResidentVisitV68[],parked?:HunterSpeeder,run?:MobilityRun){
   const e=log.exo!,f=log.interstellar!;
   f.time+=dt;
   stepTraffic(f,dt);
@@ -228,7 +234,7 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number,guest?:Visit|null,ind
         const target=place(next);
         if(target.far<country.edge){
           const from=place(e);
-          if(country.world.settled?across(from,target)||stationContact(from,target)||waysideBlocked(from,target,visits)||marshContact(from,target,parked)||sceneryContact(country,from,target)
+          if(country.world.settled?padContact(from,target,run)||across(from,target)||stationContact(from,target)||waysideBlocked(from,target,visits)||marshContact(from,target,parked)||sceneryContact(country,from,target)
             :guest&&tenderInWay(guest,from,target)){e.motion=0;return;}
         }
       }
@@ -244,12 +250,12 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number,guest?:Visit|null,ind
 }
 
 /** An active hunt passes its controller so that engaged animals are steered once. */
-export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:ResidentControl,around?:Surroundings,guest?:Visit|null,indoors=false,visits?:readonly RegionResidentVisitV68[],parked?:HunterSpeeder){
+export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:ResidentControl,around?:Surroundings,guest?:Visit|null,indoors=false,visits?:readonly RegionResidentVisitV68[],parked?:HunterSpeeder,run?:MobilityRun){
   const b=log.interstellar&&starLanding(log.interstellar);
   if(!b||log.exo?.body!==b.id||seconds<=0||
     ![seconds,c.yaw,c.pitch,c.lift,c.right,c.forward].every(Number.isFinite))return;
   const duration=Math.min(60,seconds),steps=Math.ceil(duration*60);
-  for(let i=0;i<steps&&log.exo;i++)tick(log,b,c,duration/steps,guest,indoors,visits,parked);
+  for(let i=0;i<steps&&log.exo;i++)tick(log,b,c,duration/steps,guest,indoors,visits,parked,run);
   stepBiosphere(log,duration,controlled,around);
 }
 

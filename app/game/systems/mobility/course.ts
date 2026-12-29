@@ -1,6 +1,6 @@
 /** Fixed-step, deterministic driving yard. No film/hunt completion or reward lives here. */
 import { mobilityDefinition, mobilityStats, TROPHY_CARRIER_MODEL, type MobilityLevels } from './catalogue.ts';
-import {TOW_RIG_V24,validTowRigV24,followTowHeadingV24,towRigCollisionV24,damageTowRigV24,
+import {TOW_RIG_V24,validTowRigV24,followTowHeadingV24,nearTrailerV24,towPoseV24,towRigCollisionV24,damageTowRigV24,
   type TowRigV24} from './towRigV24';
 export const COURSE_STEP = 1 / 60;
 export const COURSE_MAX_TICKS = 72_000;
@@ -143,10 +143,31 @@ function rectanglePoint(t: number) {
   }
   return {x:400,y:80,heading:0};
 }
-export function mobilityYardNpcs(ticks: readonly number[], driver: {x:number;y:number}): MobilityNpcPose[] {
+export function mobilityYardNpcs(ticks: readonly number[], driver: {
+  x:number;y:number;heading?:number;cargoKg?:number;towV24?:TowRigV24;
+},route?:MobilityRoute): MobilityNpcPose[] {
+  const tow=driver.towV24&&driver.cargoKg&&driver.heading!==undefined?
+    towPoseV24(driver.x,driver.y,driver.heading,driver.towV24.heading):null;
+  // A 150 kg convoy takes priority. Service traffic finishes its leg
+  // under power and queues at the upper signal, outside the tow lane.
+  // Stop at the next signal crossing, without jumping a tick or a metre.
+  const advance=COURSE_STEP*16;
+  const phase=(i:number)=>(ticks[i]*advance+i*340)%680;
+  const stop=113;
+  const signal=(t:number)=>t<=stop&&t+advance>stop;
   return [0,1].map(i=>{
-    const p=rectanglePoint(ticks[i]*COURSE_STEP*16+i*340);
-    return {id:`yard-convoy-${i}`,modelId:TROPHY_CARRIER_MODEL,...p,state:Math.hypot(p.x-driver.x,p.y-driver.y)<65?'yielding':'moving'};
+    const distance=phase(i),p=rectanglePoint(distance);
+    const queued=(route===TOW_RIG_V24.route||tow)&&(signal(distance)||signal(phase(1-i))&&distance>=stop-58&&distance<=stop);
+    let wait=Math.hypot(p.x-driver.x,p.y-driver.y)<65||!!tow&&nearTrailerV24(tow,p,7);
+    if(wait&&tow){
+      // A service driver leaving a crossing must clear it, not stop
+      // between the tractor and the front of the passing load.
+      const q=rectanglePoint((ticks[i]+1)*COURSE_STEP*16+i*340);
+      const departing=(o:{x:number;y:number})=>
+        (p.x-o.x)*(q.x-p.x)+(p.y-o.y)*(q.y-p.y)>0;
+      if(departing(driver)&&tow.corners.every(departing))wait=false;
+    }
+    return {id:`yard-convoy-${i}`,modelId:TROPHY_CARRIER_MODEL,...p,state:queued||wait?'yielding':'moving'};
   });
 }
 export function courseCollision(x: number, y: number, route?: MobilityRoute): boolean {
@@ -191,8 +212,7 @@ export function stepMobilityCourse(
   const wind=route==='dunes-crossing'&&powered&&Math.abs(s.speed)>3?Math.sin(s.tick*dt*.48)*.17*dt:0;
   s.heading=Math.atan2(Math.sin(s.heading+turn+wind),Math.cos(s.heading+turn+wind));
   const x=s.x+Math.cos(s.heading)*s.speed*dt, y=s.y+Math.sin(s.heading)*s.speed*dt;
-  const movingNpc=mobilityYardNpcs(s.npcTicks,s);
-  movingNpc.forEach((npc,i)=>{ if(npc.state==='moving') s.npcTicks[i]++; });
+  const movingNpc=mobilityYardNpcs(s.npcTicks,s,route);
   const trafficHit=movingNpc.some(p=>Math.hypot(x-p.x,y-p.y)<36);
   const projectedTow=heavyTowV23&&s.towV24?
     followTowHeadingV24(s.towV24,s.heading,dt):null;
@@ -206,6 +226,9 @@ export function stepMobilityCourse(
         s.towV24??projectedTow,s.speed);
       s.impacts++;s.hitCooldown=.7;
     }
+    // Rolling back a blocked hitch includes its offset, which changes
+    // when the tractor turns even with no forward translation.
+    if(projectedTow)s.heading=previous.heading;
     s.speed=0;
   }else{
     s.distance+=Math.hypot(x-s.x,y-s.y);s.x=x;s.y=y;
@@ -229,6 +252,10 @@ export function stepMobilityCourse(
     }
     else if(s.cargoKg===cargo.kg&&parkedAtDepot(s)&&(!route||s.checkpoint===3)){s.cargoKg=0;s.cargoDelivered=true;}
   }
+  // Resolve priority after a coupled body has actually moved. An NPC
+  // cannot advance through the back of a stopped or turning trailer.
+  const traffic=heavyTowV23||s.towV24?mobilityYardNpcs(s.npcTicks,s,route):movingNpc;
+  traffic.forEach((npc,i)=>{if(npc.state==='moving')s.npcTicks[i]++;});
   s.tick++;
   return s;
 }

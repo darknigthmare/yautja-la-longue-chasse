@@ -114,3 +114,45 @@ test('Sculptures · une seule commande active, nouvelle distance prioritaire, r�
     assert.ok(unsupported.request(newer,0));assert.equal(unsupported.stats.fallback,1);unsupported.dispose();
   }
 });
+
+test('Forges · les quatre couches du dépôt arrivent du worker à l’identique, porteur et caisse compris',async t=>{
+  const worker=create();t.after(()=>worker.terminate());
+  for(const cast of ['practice','forge-delivery','trophy-convoy','derelict-haul','wreck-recovery','dunes-crossing']){
+    const subject={style:'depot',cast};
+    const {data,bytes}=await exchange(worker,pulled.order(subject));
+    const received=pulled.receive(data),fallback=local.castParts(subject);
+    assert.equal(received.length,4);assert.ok(bytes<4*1024*1024);
+    for(const [i,g] of received.entries()){
+      const a=createHash('sha256'),b=createHash('sha256');
+      stamp(g,a);stamp(fallback[i],b);
+      assert.equal(a.digest('hex'),b.digest('hex'));
+      assert.ok(g.boundingSphere.radius>0);
+      assert.ok(g.attributes.position.count>0);
+      assert.ok(g.attributes.position.array.every(Number.isFinite));
+      g.dispose();fallback[i].dispose();
+    }
+  }
+});
+
+test('Forges · une réservation précharge uniquement la dernière aire sans consommer la réponse',()=>{
+  let worker,job;
+  const stream=new pulled.FigureStream(()=>worker={postMessage(q){job=q;},terminate(){}});
+  try{
+    stream.prepareDepot('wreck-recovery');stream.prepareDepot('wreck-recovery');
+    assert.equal(stream.waiting,1);
+    worker.onmessage({data:local.bake(job)});
+    stream.prepareDepot('wreck-recovery');
+    assert.equal(stream.waiting,0);
+    const old=[...stream.returned.values()][0];
+    let disposed=0;
+    for(const g of old)g.addEventListener('dispose',()=>disposed++);
+    stream.prepareDepot('derelict-haul');
+    worker.onmessage({data:local.bake(job)});
+    assert.equal(disposed,4);
+    assert.equal(stream.returned.size,1);
+    const next=stream.statue({cast:'derelict-haul',style:'depot'},0);
+    assert.equal(next.length,4);assert.equal(stream.waiting,0);
+    assert.equal(stream.returned.size,0);
+    for(const g of next)g.dispose();
+  }finally{stream.dispose();}
+});

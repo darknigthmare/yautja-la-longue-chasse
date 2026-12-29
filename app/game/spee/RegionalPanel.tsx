@@ -9,6 +9,7 @@ import {knowledgeOf,cacheMaterial,contents} from './regionalSurvey';
 import {byRegion,openPoint,paths,towns,provinces,U,MILE_ZERO,type RegionId,type XZ,type Town} from './regionalLand';
 import {targetFor,errand} from './regionalGuide';
 import {reports,allowedIn,fieldTitle,guestList,type Destination} from './regionalTravels';
+import {RoadButton} from './GaragePanel';
 import {ContractButton} from './CommissionPanel';
 import {ResidencePanel} from './ResidencePanel';
 import {floorNames} from './regionalResidence';
@@ -178,6 +179,7 @@ function MapSheet({data,ask}:Props){
       {([['world','Régions'],['village','Village'],['sites','Sites'],['reports','Mission']] as const).map(([v,n])=>
         <button key={v} data-village={v} aria-pressed={tab===v} onClick={()=>{set(v);if(ref.current)ref.current.scrollTop=0;}}>{n}</button>)}
       <ContractButton ask={ask}/>
+      {book?.motors&&<RoadButton ask={ask} waiting={book.motors.waiting}/>}
       {book?.mark&&<button data-village="forget" onClick={()=>ask({do:'region',request:{order:'forget'}})}>Effacer</button>}
     </div>
     <div className={css.split}>

@@ -12,7 +12,7 @@ const catalogue = dir => readdirSync(new URL("../" + dir, import.meta.url)).filt
 
 const FILES = [
   "app/game/MobilityGarage.tsx", "app/game/MobilityDrivingYard.tsx",
-  "app/game/systems/mobility/ledger.ts", "app/game/systems/mobility/controller.ts",
+  "app/game/systems/mobility/ledger.ts", "app/game/systems/mobility/garageLedger.ts", "app/game/systems/mobility/controller.ts",
   "app/game/systems/mobility/mountsV153.ts", "app/game/systems/mobility/mountExpeditionsV153.ts",
   "app/game/systems/mobility/mountExpeditionsXVII.ts", "app/game/HomeworldHub.tsx", "app/game/GameClient.tsx",
   "app/game/HomeworldSideStoryV66.tsx", "app/game/systems/homeworldSideStoryV66.ts", "app/game/TrophyUsagesV147.tsx",

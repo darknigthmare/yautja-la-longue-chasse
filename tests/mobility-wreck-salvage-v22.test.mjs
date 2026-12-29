@@ -245,7 +245,7 @@ test('V22 schema rejects forged salvage receipts, invalid modules, and future ve
 test('the game connects recovery route, wreck visual, native cargo and paid Forge receipt',()=>{
  const garage=readFileSync('app/game/MobilityGarage.tsx','utf8');
  const yard=readFileSync('app/game/MobilityDrivingYard.tsx','utf8');
- const core=readFileSync('app/game/systems/mobility/ledger.ts','utf8');
+ const core=readFileSync('app/game/systems/mobility/garageLedger.ts','utf8');
  assert.match(garage,/data-wreck-recovery-v22/);
  assert.match(garage,/install-wreck-armor-v22/);
  assert.match(yard,/data-wreck-recovery-site-v22/);

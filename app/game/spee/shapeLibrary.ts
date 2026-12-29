@@ -1,6 +1,8 @@
 import * as T from 'three';
 import type {HomeworldCivilianRoleV72 as Role} from '../systems/homeworldIdentityV72';
 import {civicCostume} from './civicCostumes';
+import type {MobilityRoute} from '../systems/mobility/course';
+import {depotParts} from './ConvoyYard';
 import {carved} from './civicEffigy';
 import {hide,hasAnatomy,installHide,type Hide} from './yautjaBody';
 import {headShapes,hasHead,installHead} from './yautjaHead';
@@ -9,7 +11,9 @@ import {gearOf,installRig,hasRig,focus,yautja,hunterLook} from './yautjaHunter';
 import {Crate,unpack,type Solid} from './shapeTransfer';
 
 export type Rig={role:Role}|{look:string};
-export type Statue={cast:string;style:'guard'|'bust'|'crowd'};
+export type Statue={cast:string;style:'guard'|'bust'|'crowd'}|{cast:MobilityRoute|'practice';style:'depot'};
+export const castParts=(s:Statue)=>s.style==='depot'?
+  depotParts(s.cast==='practice'?undefined:s.cast):carved(s.cast,s.style);
 export type Sculpt=Rig|Statue;
 export type SculptOrder={target:Sculpt;body:boolean;head:boolean};
 const actor=(r:Rig)=>'role' in r?civicCostume(r.role).look:hunterLook(r.look);
@@ -52,7 +56,7 @@ function prepareRig(r:Rig,job:SculptOrder,c:Crate){
 export type Shipment=ReturnType<typeof prepareRig>|{stone:Solid[]};
 export function bake(job:SculptOrder){
   const t=job.target,crate=new Crate();
-  const data:Shipment='cast' in t?{stone:carved(t.cast,t.style).map(g=>crate.pack(g,false))}:prepareRig(t,job,crate);
+  const data:Shipment='cast' in t?{stone:castParts(t).map(g=>crate.pack(g,false))}:prepareRig(t,job,crate);
   return {data,bytes:crate.bytes,transfers:crate.buffers};
 }
 /** A single message installs a complete appearance. Rebuild only the

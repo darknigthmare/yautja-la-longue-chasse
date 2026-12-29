@@ -60,6 +60,7 @@ export function pinCommission(s:SpeeState,id:string){
   if(!d)return false;
   if(followContract(s,id))return true;
   if(s.provinces){delete s.provinces.mark;delete s.provinces.contractPin;}
+  if(s.provinces?.motors)delete s.provinces.motors.guide;
   civicRecord(s).way=d.buildingId;
   return true;
 }

@@ -72,7 +72,7 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
       "Compare les tactiques régionales : garde frontale des ruines et de la réserve, longue charge du givre ou du verre, braises et nappes persistantes, seconde onde du ressac. Chaque effet est annoncé et reste visible pendant sa durée réelle ; la récupération ouvre une occasion d’attaque. Les lames et le plasma ne frappent plus simultanément sur un même pas V243.",
       "Compare une halte, une cache, une mémoire et une vigie : chacune confirme son interaction dans la scène. Les haltes affichent si leur repos a déjà été utilisé pendant la sortie. Les découvertes rapportées restent consultables lors des départs suivants.",
       "En campagne, rejoins physiquement un hall de clan ou la capitale pour consigner les contrats et prises de chasse. Un retour de sécurité ou une défaite abandonne ces récompenses ; une prise nommée déjà remise n’accorde pas une seconde récompense. L’essai /dev conserve seulement son relevé temporaire et n’attribue rien à une campagne.",
-      "Recommencer remet le registre d’essai à son départ préparé. Pour vérifier une vraie reprise, utilise le Garage de campagne : choisis une destination carte ouverte, recharge puis reprends. Position, progression de chasse et destination reviennent à partir des ordres enregistrés, même sans déplacement après le choix."],
+      "Recommencer remet le registre d’essai à son départ préparé. Pour vérifier une reprise, ouvre le hangar de campagne. Choisis une destination en carte ouverte, recharge puis reprends. Position, progression de chasse et destination reviennent à partir des ordres enregistrés, même sans déplacement après le choix."],
   },
   {
     id: "dev-isles-world", category: "exercises", kind: "isles",

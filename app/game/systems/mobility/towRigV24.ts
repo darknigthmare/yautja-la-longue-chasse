@@ -76,6 +76,12 @@ function orientedRectangleHitsBox(
   ];
   return axes.every(a=>overlaps(corners,bx,a));
 }
+/** Right of way uses the same oriented envelope as impact. A vehicle
+ * about to enter the rear sweep yields a little before contact. */
+export function nearTrailerV24(pose:ReturnType<typeof towPoseV24>,p:TowPointV24,buffer=0){
+  const r=30+buffer;
+  return orientedRectangleHitsBox(pose.corners,pose.heading,{x:p.x-r,y:p.y-r,w:r*2,h:r*2});
+}
 export function towRigCollisionV24(
   x:number,y:number,carrierHeading:number,rig:TowRigV24,
   layout:{width:number;height:number;radius:number;obstacles:readonly {x:number;y:number;w:number;h:number}[]},
@@ -90,9 +96,7 @@ export function towRigCollisionV24(
   if(layout.obstacles.some(ob=>orientedRectangleHitsBox(pose.corners,rig.heading,ob)))return true;
   // Traffic safety: conservative AABB around a convoy's 24-unit collision
   // zone (the rotating trailer itself is still projected by SAT).
-  return npcPoints.some(p=>orientedRectangleHitsBox(pose.corners,rig.heading,{
-    x:p.x-30,y:p.y-30,w:60,h:60,
-  }));
+  return npcPoints.some(p=>nearTrailerV24(pose,p));
 }
 export function damageTowRigV24(rig:TowRigV24,speed:number):TowRigV24 {
   return {...rig,integrity:bound(rig.integrity-Math.max(1,Math.abs(speed)*.19),0,100)};

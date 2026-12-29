@@ -3239,7 +3239,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!result.ok) return { ok: false, message: result.message };
     if (!result.repeated && !persistSocialProgress({ biomaskCampaignV2: result.state,
       profile: { ...current.profile, clanMarks: result.clanMarks } }))
-      return { ok: false, message: "L’intervention n’est pas confirmée dans la sauvegarde. Le devis reste à vérifier avant de réessayer." };
+      return { ok: false, message: "L’intervention n’est pas confirmée dans la sauvegarde. Vérifie l’estimation avant de réessayer." };
     return { ok: true, message: result.message };
   }, [biomaskWorkshopContextV2, biomaskWorkshopOpenV2, persistSocialProgress]);
 
@@ -7278,7 +7278,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         nurseryWriteAttemptRef.current || current.createdAt !== entry.ownerCreatedAt)
       return { ok: false, message: "La forge attend la fin de l’enregistrement en cours." };
     const result = forgeWeaponCraftV1(current, weaponId, branch, step);
-    if (!result.ok) return { ok: false, message: "Le devis a changé : relis le coût avant de confirmer." };
+    if (!result.ok) return { ok: false, message: "L’estimation a changé. Relis le coût avant de confirmer." };
     if (!persistSocialProgress({ profile: result.save.profile, inventory: result.save.inventory }))
       return { ok: false, message: "Pièce non confirmée. Vérifie la sauvegarde et réessaie le même geste." };
     void playSound("select");

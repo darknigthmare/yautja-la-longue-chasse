@@ -66,6 +66,23 @@ for(const {id} of arena.rivals){
   const file='/game/the-pit/campaign-rivals/'+id+'/portrait.webp';
   files[file]='data:image/webp;base64,'+(await readFile('public'+file)).toString('base64');
 }
+// The original plates are large. Verify their identity before encoding
+// one small independent gallery fragment per eligible vehicle or mount.
+const plates=JSON.parse(await readFile('app/game/systems/mobility/source-art-20261202.json','utf8'));
+const {default:gallery}=await import('sharp');
+for(const art of plates.entries){
+  if(!art.eligible||!art.src)continue;
+  const png=await readFile('public'+art.src);
+  if(png.length!==art.bytes||createHash('sha256').update(png).digest('hex')!==art.sha256)
+    throw Error('Empreinte invalide · '+art.src);
+  const data=await gallery(png).resize({width:768,withoutEnlargement:true}).webp({quality:86}).toBuffer();
+  const sha256=createHash('sha256').update(data).digest('hex'),type='image/webp';
+  if(stream){
+    const path='Medias/forges-'+art.index+'-'+sha256.slice(0,12)+'.js';
+    await writeFile(join(target,path),'document.currentScript.speeImage="'+data.toString('base64')+'";\n');
+    segments[art.src]={paths:[path],type,size:data.length,sha256};
+  }else files[art.src]='data:'+type+';base64,'+data.toString('base64');
+}
 const licence=files[manifest.licenseFile];
 delete files[manifest.licenseFile];
 const notices=await Promise.all(['react','react-dom','scheduler','three'].map(

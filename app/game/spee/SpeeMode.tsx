@@ -3,6 +3,7 @@ import {TownSearch} from './TownSearch';
 import {MaskSignal,maskAction} from './MaskSignal';
 import {useEffect, useRef, useState} from 'react';
 import {CivicPanel} from './CivicPanel';
+import {ConvoyHud} from './ConvoyHud';
 import {SpeederHud} from './SpeederHud';
 import {RaceHud} from './RaceHud';
 import {TrialHud} from './BayBook';
@@ -200,6 +201,8 @@ function Hud({f,game}:View) {
   if(p==='space'&&f.s.space?.boarding)return <BoardingHud log={f.s.space} act={cmd=>game.board(cmd)} pad={<Pad game={game} flight={false}/>}/>;
   if(p==='space'&&f.s.space?.interior)return <StationInteriorHud log={f.s.space} onAction={a=>game.station(a)} pad={<Pad game={game} flight={false}/>}/>;
   if(f.chamber&&(f.chamber.hall||f.chamber.map||f.chamber.district))return <CivicPanel data={f.chamber} ask={game.chamber} pad={<Pad game={game} flight={false}/>}/>;
+  if(f.chamber?.driver)return <ConvoyHud r={f.chamber.driver} act={()=>game.knock()} stop={game.motorStop}
+    look={()=>game.command('view')} first={!s.third} hold={game.raceKey}/>;
   if(f.chamber?.street.machine?.mounted)return <SpeederHud r={f.chamber.street.machine}
     act={()=>game.knock()} look={()=>game.command('view')} map={()=>game.chamber({do:'guide'})} first={!s.third} hold={game.raceKey}/>;
   if(f.race&&s.racing?.run)return <RaceHud run={s.racing.run} info={f.race} ask={game.race} view={()=>game.command('view')} hold={game.raceKey}/>;
@@ -455,11 +458,11 @@ export default function SpeeMode({onExit,selectedShipId}:{onExit:()=>void;select
       <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>
       {error&&<p role="alert">{error} Le mode 3D nécessite WebGL 2.</p>}
       <button onClick={onExit}>Retour au menu</button>
-    </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.huntBook?<ExoHuntBook clinic={f.s.survivor&&f.workshop?{p:f.s.survivor,at:f.workshop,renderer:game.inspectionRenderer,
+    </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.huntBook?<ExoHuntBook alcoves={f.alcoves?{plan:f.alcoves,install:game.enlargeHall}:undefined} clinic={f.s.survivor&&f.workshop?{p:f.s.survivor,at:f.workshop,renderer:game.inspectionRenderer,
       ask:game.assist,fit:game.tailor,repair:game.restoreMask}:undefined} race={f.qualify?{book:f.s.racing,ask:game.race,qualify:f.qualify}:undefined} bay={{state:f.s,order:game.manageBay}} save={f.huntBook} first={f.bookPage} ruins={f.ruinBook} duels={f.duelBook} finds={f.findBook} events={f.eventBook} banned={f.bannedBook} gear={f.gearBook} arms={f.armsBook} arm={(slot,id)=>game.arm(slot,id)} kin={f.kinBook} wear={id=>game.wear(id)} equip={a=>game.equip(a)} calls={f.callBook} honor={f.honorBook} plead={a=>game.plead(a)} mandates={f.mandateBook} mandate={a=>game.mandate(a)} missions={f.missionBook} mission={a=>game.mission(a)} wild={f.wildBook} rivals={f.rivalBook} titans={f.titanBook} mounts={f.mountBook} stable={a=>game.stable(a)} party={f.partyBook} partner={(id,comes)=>game.partner(id,comes)} hounds={f.kennelBook} kennel={a=>game.kennel(a)} cities={f.cityBook} aboard={f.s.phase==='hangar'} answer={a=>game.answer(a)} here={exoWorldOf(f.s.space)} onClose={()=>game.huntBook()}/>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<><PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>{!f.planet.chart&&<FieldSignal f={f}/>}</>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
       {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
       <header data-atlas-block className={css.header} data-watching={!!f.s.bay?.trial||!!f.race||undefined}>
-        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':f.siege?'Guerre des clans':f.s.hullWalk?'Sortie sur coque':f.s.space?.boarding?'Abordage':f.chamber?.street.machine?.mounted?'Hunter Speeder':f.reserve?.fall?'Largage':f.s.space?.exo?.onFoot?'À pied':f.s.space?.interior?'Station':f.s.underway?'Vaisseau-mère · en vol':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>
+        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':f.siege?'Guerre des clans':f.s.hullWalk?'Sortie sur coque':f.s.space?.boarding?'Abordage':f.chamber?.driver?'Conduite':f.chamber?.street.machine?.mounted?'Hunter Speeder':f.reserve?.fall?'Largage':f.s.space?.exo?.onFoot?'À pied':f.s.space?.interior?'Station':f.s.underway?'Vaisseau-mère · en vol':['hangar','cockpit','launch','docking'].includes(f.s.phase)?`${phases[f.s.phase]} · ${expeditionHull(f.s).label}`:phases[f.s.phase]}</small></div>
         <div className={css.row}>
           {f.globe&&!f.solar&&f.s.phase!=='space'&&f.id==='earth'&&<EarthEntry f={f} game={game}/>}
           {f.globe&&f.s.phase!=='space'&&<button onClick={()=>game.system(!f.solar)}><Icon id="system"/>{f.solar?BODY[f.id].name+' 3D':'Système solaire'}</button>}

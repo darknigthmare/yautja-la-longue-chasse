@@ -1,5 +1,6 @@
 'use client';
 import {memo,useEffect,useRef,useState,type ReactNode} from 'react';
+import {GaragePanel,RoadButton} from './GaragePanel';
 import {CommissionPanel,ContractButton} from './CommissionPanel';
 import {hasOffers} from './civicContracts';
 import {RegionalPanel} from './RegionalPanel';
@@ -30,7 +31,7 @@ const CityPlan=memo(function CityPlan(){
     <g fill="#c6e7dc" fontSize="25"><text x="-554" y="365">100 m</text><text x="557" y="-308">N</text></g>
   </g>;
 });
-function Guide({map,ask}:{map:Atlas;ask:Ask}){
+function Guide({map,ask,reserve}:{map:Atlas;ask:Ask;reserve:ChamberInfo['reserve']}){
   const {report,streets,at}=map;
   const [picked,pick]=useState(map.way??report.lead?.door??streets[0].id);
   const [filter,show]=useState<'all'|'public'|'home'|'story'>('all');
@@ -53,6 +54,7 @@ function Guide({map,ask}:{map:Atlas;ask:Ask}){
         <button key={id} onClick={()=>{show(id);if(list.current)list.current.scrollTop=0;}}
           aria-pressed={filter===id} data-civic-filter={id}>{t}</button>)}
       <ContractButton ask={ask}/>
+      {reserve&&<RoadButton ask={ask} waiting={reserve.waiting}/>}
       <button data-regions onClick={()=>ask({do:'region',request:{order:'open'}})}>Régions</button>
     </div>
     <div className={css.split}>
@@ -162,6 +164,8 @@ function Talk({speech,ask}:{speech:Audience;ask:Ask}){
           <button data-civic-confirm className={css.do} onClick={()=>ask({do:'witness',choice:option.id})}>Confirmer la déposition</button>
         </>}
       </div>}
+      {speech.point==='forge-service'&&<button data-open-garage className={css.do}
+        onClick={()=>ask({do:'garage',request:{order:'open'}})}>Hangar des convois</button>}
       {hasOffers(speech.point)&&<ContractButton ask={ask}/>}
       {speech.service&&<button data-civic-service={speech.service} className={css.do}
         onClick={()=>ask({do:'service',point:speech.service!})}>{civicServices[speech.service]}</button>}
@@ -200,7 +204,7 @@ function Chart({hall}:{hall:Floor}){
 }
 export function CivicPanel({data,ask,pad}:{data:ChamberInfo;ask:Ask;pad:ReactNode}){
   const {speech,meal,map,hall,third,district,commissions}=data;
-  const ledger=!!commissions;
+  const ledger=!!commissions||!!data.garage;
   const regional=district?.speech??district?.start??district?.residence?.house.id;
   const seated=!!meal;
   const panel=useRef<HTMLDivElement>(null);
@@ -210,9 +214,9 @@ export function CivicPanel({data,ask,pad}:{data:ChamberInfo;ask:Ask;pad:ReactNod
     const last=document.activeElement;
     modal?.querySelector<HTMLButtonElement>('[data-civic-close]')?.focus({preventScroll:true});
     const keys=(event:KeyboardEvent)=>{
-      if(event.code==='KeyP'&&!event.repeat&&!seated){event.preventDefault();ask({do:'guide'});return;}
+      if(event.code==='KeyP'&&!event.repeat&&!seated&&!ledger){event.preventDefault();ask({do:'guide'});return;}
       if(!modal||event.key!=='Tab')return;
-      const all=modal.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+      const all=modal.querySelectorAll<HTMLElement>('button:not(:disabled), select:not(:disabled), input:not(:disabled)');
       if(!all.length)return;
       if(event.shiftKey&&document.activeElement===all[0]){event.preventDefault();all[all.length-1].focus();}
       if(!event.shiftKey&&document.activeElement===all[all.length-1]){event.preventDefault();all[0].focus();}
@@ -221,13 +225,14 @@ export function CivicPanel({data,ask,pad}:{data:ChamberInfo;ask:Ask;pad:ReactNod
     return ()=>{document.removeEventListener('keydown',keys);if(last instanceof HTMLElement&&last.isConnected)last.focus({preventScroll:true});};
   },[speech,map,seated,regional,ledger,ask]);
   const warmth=data.glow?.peripheralOpacity?<div aria-hidden className={css.warmth} style={{opacity:data.glow.peripheralOpacity}} data-noise={!!data.glow.bioMaskNoise||undefined}/>:null;
+  if(data.garage)return <div ref={panel} className={css.scrim}><GaragePanel d={data.garage} ask={ask}/></div>;
   if(commissions)return <div ref={panel} className={css.scrim}><CommissionPanel page={commissions} ask={ask}/></div>;
   if(district){
     const area=<RegionalPanel data={district} ask={ask} pad={pad} third={third}/>;
     return regional?<div ref={panel} className={css.scrim} data-speech={!!district.speech||undefined}>{area}</div>:area;
   }
   if(speech||meal||map)return <>{warmth}<div ref={panel} className={css.scrim} data-speech={!!speech||seated||undefined}>
-    {meal?<Meal meal={meal} ask={ask}/>:map?<Guide map={map} ask={ask}/>:speech&&<Talk speech={speech} ask={ask}/>}
+    {meal?<Meal meal={meal} ask={ask}/>:map?<Guide map={map} ask={ask} reserve={data.reserve}/>:speech&&<Talk speech={speech} ask={ask}/>}
   </div></>;
   if(!hall)return null;
   return <>{warmth}

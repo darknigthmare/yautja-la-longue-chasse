@@ -97,7 +97,7 @@ export class RegionalSession{
     if(o==='mark'){
       const q=request.target;
       if(!validDestination(q)||!allowedIn(s.provinces,q.region))return false;
-      const b=travelBook(s);b.mark={...q};delete b.contractPin;
+      const b=travelBook(s);b.mark={...q};delete b.contractPin;if(b.motors)delete b.motors.guide;
       if(s.civic)delete s.civic.way;
     }else if(o==='forget'){
       if(!this.sheet)return false;
@@ -107,6 +107,7 @@ export class RegionalSession{
       const b=travelBook(s);
       if(!b.contractPin){
         b.mark={region:v.region,goal:'trail'};
+        if(b.motors)delete b.motors.guide;
         if(s.civic)delete s.civic.way;
       }
     }else if(o==='service'){

@@ -1,3 +1,4 @@
+import {apron} from './convoyPad';
 import {stationSurface,nearStation} from './regionalStations';
 import {
   OPEN_WORLD_V231,sampleTerrainV231,terrainCollisionV231,terrainFeaturesV231,terrainRegionV231,
@@ -120,7 +121,7 @@ function restored(x:number,z:number){
 /** One channel per material shared by boots, mask and terrain shader.
  * V68 paths, V232 aprons and the original city are always kept clear. */
 export function depositAt(x:number,z:number){
-  return restored(x,z)?surfaceOf(x,z):undefined;
+  return apron(x,z)>1.5&&restored(x,z)?surfaceOf(x,z):undefined;
 }
 export function across(a:XZ,b:XZ){
   const next=depositAt(b.x,b.z);

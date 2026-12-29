@@ -115,6 +115,29 @@ Vingt foyers régionaux ont trois zones d’usage. Près d’une maison, H ouvre
 
 Quitter le journal conserve la demande et les preuves. Mettre la demande de côté chez le commanditaire conserve son historique, mais sa reprise exige une nouvelle sortie. Le solde se recalcule à partir des remises et des achats de la partie.
 
+### Hangar des convois
+
+1. Dans la capitale, va aux **Forges profondes**. Approche-toi du responsable, presse **E** et ouvre le **Hangar des convois**. L’initiation au Grav-Sled est accessible dès le premier rang. Tu peux annuler ta réservation au comptoir.
+2. Sors à pied. La flèche te conduit au dépôt par le ravin et le gué. Compte **969 m** par les lacets. Le trajet reste libre. Si tu reviens de l’autre rive, le plan peut redonner le cap vers les Forges.
+3. À moins de trois mètres de la machine, presse **E** pour monter. **ZQSD** ou le stick gauche commandent le déplacement. **Maj** ou le clic du stick gauche donnent de la poussée. **Espace** ou la gâchette gauche freinent. **V** alterne guidon et poursuite. Avec la carcasse attelée, une troisième vue en hauteur montre toute la remorque. Le pilote garde la main, y compris au chargement.
+4. Franchis les deux premières balises, immobilise-toi au quai et charge avec **E**. Passe la troisième balise. Au dépôt, arrête-toi, décharge puis confirme la remise. Le clan exige au moins 50 % de coque et dix secondes de conduite. La sortie dure au plus vingt minutes.
+5. Pour renoncer, arrête-toi et confirme deux fois avec **X**. Hors dépôt, seul l’engin est remorqué. Le pilote reste sur place. Les prêts sont récupérés gratuitement. Pour un châssis personnel, la distance et les chocs déterminent la dette à régler.
+
+Les traits turquoise au sol indiquent un itinéraire possible. L’anneau orange et la flèche désignent la prochaine opération. Les deux porteurs en service occupent leur propre voie. Dans le **Ravin des Anciens**, attends le dégagement de la voie au feu orange. Le gabarit rouge au quai signale un attelage impossible. Oriente le nez vers le bord proche en gardant de la place derrière le véhicule. Prends les virages au large pour protéger la remorque. Les anneaux turquoise indiquent l’avant du plateau. Les feux rouges s’intensifient au freinage. Sous 60 % d’intégrité, les voyants ambre s’allument près du chargement. Le clan refuse une épave dont l’attelage revient avec moins de 35 % d’intégrité.
+
+| Machine | Longueur × largeur × hauteur au repos | Accès et usage |
+|---|---|---|
+| Grav-Sled | 2,30 × 0,80 × 0,35 m | 25 kg. Un tour réussi donne le permis. Au rang Blooded, un tour d’initiation réussi donne aussi droit au châssis, avec son usure. Retire-le aux Forges. |
+| Glisseur de clan | 4,20 × 1,50 × 1,45 m | 420 marques. La première livraison rapporte 30 marques et donne droit à un échangeur. Le ravin des épaves fournit une pièce de blindage. |
+| Porteur de trophées | 3,40 × 1,80 × 0,90 m | Une prise exposée permet le prêt pour le coffre de 75 kg. Le porteur personnel accepte aussi la carcasse de 150 kg sur mandat des Anciens. |
+| Glisseur des dunes | 5,40 × 2,40 × 1,10 m | La piste vérifie la provenance des mandibules de la Matriarche de Serekh-9. L’accès depuis une nouvelle partie SPEE reste à ouvrir. |
+
+Le comptoir permet de repeindre la coque, les liserés et les feux, de recharger, de réparer et d’installer quatre modules de trois niveaux. Chaque exemplaire garde son état. Pour une carcasse complète, choisis entre la restituer au clan ou financer sa restauration. Le châssis restauré revient avec 20 % de coque et 5 % d’énergie.
+
+À bord du vaisseau de clan, accroche une prise honorable. Devant le mur, ouvre **Trophées**. Avec le permis, le rang Blooded et 120 marques, confirme l’agrandissement. Deux alcôves en hauteur portent la capacité de 48 à 72 supports et le porteur entre au registre des Forges. Les prises suivantes restent dans le livre. Les meilleures gardent les places à hauteur du regard.
+
+Les dimensions viennent de l’onglet `Modeles_50` du [classeur de mobilité](../../production/mobility-20261108/Yautja_Mobilite_Gameplay_20261108.xlsx), lignes des modèles 3, 5, 8 et 19. Les volumes, articulations et éclairages sont des interprétations 3D des planches du jeu. Le tracé d’exercice et son attelage reprennent les règles des parcours V1 et V24. La conversion spatiale reprend la foulée de la monture au galop dans le tournoi V156. Cette aire d’exercice mesure environ 164 × 101 m.
+
 ### Passage des Racines
 
 Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les consignes, charge le capteur, allume la machine et réussis l’essai de freinage. Prends le bon côté des racines pour atteindre le quai opposé. Remets le capteur, charge le relevé scellé et rapporte-le. V alterne le guidon et la vue arrière. La coque mesure 4,80 × 1,70 × 1,00 m suivant le modèle 6 du classeur de mobilité. Le prêt local et la propriété en campagne sont distincts.
@@ -142,5 +165,9 @@ Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les co
 | Seuils | 430 sorties simulées sur les 43 entrées et retour progressif en vue arrière. Contrôle du dégagement de la halle du marché en jeu. |
 | Contrats | 32 remises obtenues par les gestes du jeu dans les dix régions. Dans Chromium, « Sous la cuirasse de cendre » rapporte 2 + 18 marques. Le paiement survit à la copie de la partie. Les essais repositionnent le personnage entre des points de contrôle. |
 | Speeder | Gabarit de la coque et des bras sur 31 positions, quatre appuis du pilote, fret, aller-retour et reprise. |
+| Forges et dépôt | Aller-retour à pied au pas de 1/60 s. 39 156 points de l’aire de manœuvre au niveau du sol prévu. Gabarits fermés mesurés sur les quatre modèles. Contrôles de l’interface de 320 à 1 270 px de large. |
+| Convoi | Huit horaires de départ sur le parcours lourd. En jeu, attelage de 150 kg, virages en vue haute, retour sans collision, remise puis reprise de la sauvegarde. Les essais par navigateur placent le pilote au dépôt et rejouent les commandes. |
+| Chargement à distance | Sur la piste d’initiation, le décor et les deux porteurs passent ensemble de 28 702 à 174 triangles au loin. La cour reste prête dans toutes les directions. |
+| Mur des trophées | Essai en soute avec 76 prises. Le passage de quatre à six alcôves coûte 120 marques. Après rechargement, les 72 supports et le porteur attribué restent disponibles. |
 
 Les compteurs de [progression](../progression.json) portent sur des écarts définis à l’avance. La couverture exhaustive des variantes, arènes et cages reste à contrôler. Les mesures de rendu logiciel servent à repérer des défauts. Une fréquence d’images sur machine de jeu exige une mesure sur ce matériel.
