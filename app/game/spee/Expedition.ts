@@ -160,6 +160,7 @@ import { World } from './World';
 import {planetStreets} from './planetStreets';
 import {waitAtRefuge} from './earthFlood';
 import {selectScans} from './planetScans';
+import {earthHabitats,updateHabitats} from './earthEcoregions';
 import {localities,naturalPlaces,updateLocalities} from './earthPlaces';
 import {worldCover} from './worldCover';
 import {updatePlanetDEM,closePlanetDEM,planetDemRevision,suspendPlanetSurvey} from './planetDEM';
@@ -2658,7 +2659,7 @@ export class Expedition {
         this.mapsLastUsed=now;
       }else if(this.mapsLastUsed&&now-this.mapsLastUsed>5000){
         planetStreets.suspend();
-        releaseGlobeDetail();suspendPlanetSurvey();localities.close();naturalPlaces.close();
+        releaseGlobeDetail();suspendPlanetSurvey();localities.close();naturalPlaces.close();earthHabitats.close();
         this.mapsLastUsed=0;
       }
       if(this.globeFlight){
@@ -2673,6 +2674,7 @@ export class Expedition {
           }else{
             const terrain=updatePlanetDEM(flight);
             worldCover.update(flight);
+            updateHabitats(flight,now);
             if(flight.auto&&flight.target&&flight.agl>30000)updateLocalities(flight.target,0,now);
             else updateLocalities(flight,flight.agl,now);
             const laid=planetDemRevision(),structures=planetStreets.update(flight);
@@ -2761,7 +2763,8 @@ export class Expedition {
             // still in space. Refinement follows the zoom, always sharing
             // the flight cache and its throttling and offline preferences.
             const preview=this.selectedGround?85000:140000;
-            updatePlanetDEM({lat:target.lat,lon:target.lon,agl:Math.min(orbit.altitude,preview),landing:false,onFoot:false,preload:!!this.selectedGround});
+            const window={lat:target.lat,lon:target.lon,agl:Math.min(orbit.altitude,preview),landing:false,onFoot:false,preload:!!this.selectedGround};
+            updatePlanetDEM(window);updateHabitats(window,now);
             if(this.selectedGround||orbit.altitude<160000)updateLocalities(target,0,now);
           }
           if(view===this.world.orbit&&planetStreets.status().mode!=='off'){
@@ -3007,7 +3010,7 @@ export class Expedition {
     this.rememberFlight();this.globalView?.dispose();
     if(this.globeFlight){setCuts();selectScans(null);}
     closePlanetDEM();
-    worldCover.toggle(false);worldCover.clear();localities.close();naturalPlaces.close();planetStreets.close();
+    worldCover.toggle(false);worldCover.clear();localities.close();naturalPlaces.close();earthHabitats.close();planetStreets.close();
     this.solar?.dispose();
     this.siege?.view.dispose();this.table?.view.dispose();this.chamberView?.dispose();
     this.sound.dispose();

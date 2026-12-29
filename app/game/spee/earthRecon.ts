@@ -15,6 +15,7 @@ import {waterRevision} from './streamedRegions';
 import {maxGroundAnchors} from './earthLedger';
 import {baseBlocks} from './fieldHabitat';
 import {fittingAt,supportAt} from './streetLayout';
+import {earthHabitats} from './earthEcoregions';
 import {trunkAt} from './earthForest';
 import {ARGOS_ROOMS,EARTH_ARGOS_CONTRACT_ID} from '../systems/earthArgosEscape';
 import {roomOffsets,roomIds} from './earthPath';
@@ -91,7 +92,7 @@ export class GroundSearch{
   get exhausted(){return this.tested>=maxGroundAnchors;}
   constructor(readonly route:EarthFieldContract,first:number){this.candidate=first;}
   step(hull?:FlagshipHullSpec,budget=1.1){
-    const revision=[planetDemRevision(),scanRevision(),coverRevision(),waterRevision(),fieldKit().snapshot().revision,hull?.id].join('|');
+    const revision=[planetDemRevision(),scanRevision(),coverRevision(),earthHabitats.revision(),waterRevision(),fieldKit().snapshot().revision,hull?.id].join('|');
     if(revision!==this.revision){
       this.revision=revision;this.tested=0;this.probe=undefined;this.clear=false;
     }

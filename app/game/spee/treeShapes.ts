@@ -1,8 +1,8 @@
 import * as T from 'three';
 
 /** Trees of the Earth, grown once in code: a skeleton of boughs, then leaves around its tips. True sizes in metres. */
-export type TreeKind='oak'|'pine'|'jungle'|'acacia'|'palm';
-export const treeKinds:readonly TreeKind[]=['oak','pine','jungle','acacia','palm'];
+export const treeKinds=['oak','pine','jungle','acacia','palm','eucalypt','birch','mangrove','baobab','saguaro','redwood','cypress'] as const;
+export type TreeKind=typeof treeKinds[number];
 type Bough={at:T.Vector3[];r:number[]};
 type Tuft={at:T.Vector3;out:T.Vector3;wide:number;flat:number};
 type Grown={boughs:Bough[];tufts:Tuft[];crown:T.Vector3;span:number;bark:number;leaf:number;blade:number};
@@ -28,6 +28,72 @@ function grow(kind:TreeKind,seed:number):Grown{
     }
     if(depth===1)tufts.push({at:at[2].clone(),out:d.clone(),wide:o.tuft*.7,flat:o.flat});
   };
+  if(kind==='eucalypt'||kind==='birch'){
+    // A tall, open crown of hanging leaves, growing from a peeling pale shaft.
+    const gum=kind==='eucalypt',h=gum?10.4+3*r():6.7+1.6*r();
+    const bend=(r()-.5)*(gum?2.45:.8),top=v(bend,h,bend*.48),w=gum?.36:.183;
+    boughs.push({at:[v(0,-.55,0),v(0,.35,0),v(bend*.12,h*.31,.11),
+      v(-.08,h*.53,bend*.17),v(bend*.46,h*.76,bend*.34),top],r:[w*1.6,w*1.1,w*.89,w*.72,w*.54,w*.41]});
+    for(let i=0;i<6;i++){
+      const a=i*2.39+r()*.7,at=boughs[0].at[i>3?5:i>0?4:3];
+      const lift=i===5?1.84:.56+r()*.85;
+      fork(at,v(Math.cos(a),lift,Math.sin(a)).normalize(),(gum?3.23:2.06)*(1+r()*.29),w*.42,2,
+        {pull:gum?.29:.54,split:3,spread:gum?.92:.6,tuft:gum?1.16:.97,flat:gum?.97:.82,ratio:.66});
+    }
+    return {boughs,tufts,crown:v(0,h+.5,0),span:gum?7:4.7,bark:gum?0xab9277:0xd9cdae,leaf:gum?0x687d4d:0x7d9135,blade:gum?.38:.212};
+  }
+  if(kind==='mangrove'||kind==='baobab'){
+    const stilt=kind==='mangrove',h=stilt?2.79+.75*r():6.3+1.32*r();
+    const top=v(.18,h,-.11),w=stilt?.224:1.26;
+    boughs.push({at:[v(0,-.48,0),v(0,.26,0),v(.08,h*.43,0),v(-.08,h*.79,-.08),top],
+      r:[w*1.34,w*1.18,w*1.03,w*.89,w*.68]});
+    if(stilt){
+      // Prop roots curve outward before penetrating the saturated bank.
+      for(let i=0;i<8;i++){
+        const a=i*2.399963,c=Math.cos(a),s=Math.sin(a),l=1+r()*.74;
+        boughs.push({at:[v(.04,1.52+r()*.72,0),v(.45*c,1.48,.45*s),v(.8*l*c,.94,.8*l*s),
+          v(l*c,.4,l*s),v(l*c,-.39,l*s)],r:[.116,.104,.094,.084,.05]});
+      }
+    }
+    for(let i=0;i<6;i++){
+      const a=i*2.399963+r()*.38,lift=i===5?2.03:.78+.65*r();
+      fork(top.clone().setY(h*(1-.097*(i%3))),v(Math.cos(a),lift,Math.sin(a)).normalize(),
+        (stilt?1.56:3.34)*(.84+r()*.38),stilt?.119:.258,2,
+        {pull:stilt?.36:.65,split:3,spread:stilt?.83:1.14,tuft:stilt?.98:1.37,flat:stilt?.68:.55,ratio:.64});
+    }
+    return {boughs,tufts,crown:v(0,h*1.31,0),span:stilt?4:8,bark:stilt?0x574332:0x89715c,leaf:stilt?0x3e6e2d:0x73822e,blade:stilt?.245:.232};
+  }
+  if(kind==='saguaro'){
+    const h=7.8+3*r();
+    // Upturned arms with closed tips. No leaf cards on a columnar cactus.
+    boughs.push({at:[v(0,-.46,0),v(0,1.1,0),v(.035,h*.61,0),v(.073,h-.26,0),v(.073,h-.08,0),v(.073,h,0)],
+      r:[.36,.326,.298,.25,.183,.002]});
+    for(let i=0;i<3;i++){
+      const a=i*2.77+.36*r(),x=Math.cos(a),z=Math.sin(a),y=2+i*.85+.6*r(),l=.88+r()*.47,u=y+1.5+2*r();
+      boughs.push({at:[v(0,y,0),v(x*l*.7,y+.14,z*l*.7),v(x*l*.95,y+.48,z*l*.95),
+        v(x*l,y+1,z*l),v(x*l,u-.16,z*l),v(x*l,u, z*l)],r:[.27,.231,.22,.21,.17,.002]});
+    }
+    return {boughs,tufts,crown:v(0,h*.56,0),span:h*.58,bark:0x60824b,leaf:0x748842,blade:0};
+  }
+  if(kind==='redwood'||kind==='cypress'){
+    const giant=kind==='redwood',h=giant?46+14*r():12+4*r(),w=giant?1.16:.42;
+    const a=giant?.3:.18;
+    boughs.push({at:[v(0,-.67,0),v(0,.55,0),v(.08,2.4,.03),v(-a,h*.46,0),
+      v(a,h*.8,.08),v(0,h,0)],r:[w*1.72,w*1.17,w*.85,w*.62,w*.33,.018]});
+    if(!giant)for(let i=0;i<7;i++){
+      const a=i*2.399963,x=Math.cos(a),z=Math.sin(a);
+      boughs.push({at:[v(x*.94,-.32,z*.94),v(x*.56,.45,z*.56),v(x*.24,1.71,z*.24)],r:[.136,.174,.058]});
+    }
+    for(let i=0;i<12;i++){
+      const t=i/12,y=h*((giant?.35:.49)+(giant?.62:.5)*t),l=(1.03-t)**(giant?.52:.32)*(giant?6.24:3.05);
+      for(let j=0;j<4;j++){
+        const a=i*1.85+1.571*j+.4*r(),x=Math.cos(a),z=Math.sin(a),size=l*(.84+.3*r()),rise=giant?size*.15:.56;
+        boughs.push({at:[v(0,y,0),v(x*size*.61,y+rise*.74,z*size*.61),v(x*size,y+rise,z*size)],r:[giant?.113:.078,.045,.009]});
+        for(const k of [.52,.97])tufts.push({at:v(x*size*k,y+rise*k,z*size*k),out:v(x,.11,z),wide:(giant?1.52:.92)*(1.2-.48*t),flat:giant?1.48:.84});
+      }
+    }
+    return {boughs,tufts,crown:v(0,h*.7,0),span:h*.45,bark:giant?0x734834:0x6a5843,leaf:giant?0x355738:0x587737,blade:giant?.62:.273};
+  }
   if(kind==='oak'){
     const top=v((r()-.5)*.5,3.1+r(),(r()-.5)*.5);
     boughs.push({at:[v(0,-.4,0),v(0,.15,0),v(top.x*.3,1.2,top.z*.4),top],r:[.62,.44,.34,.3]});
@@ -87,7 +153,7 @@ export function treeGeometry(kind:TreeKind,seed:number,level:0|1|2):T.BufferGeom
   const least=[.006,.04,.15][level];
   for(const b of g.boughs){
     if(b.r[0]<least)continue;
-    const sides=b.r[0]>.15?[10,5,3][level]:[5,3,3][level],rows:number[]=[];
+    const sides=kind==='saguaro'?[28,12,4][level]:b.r[0]>.15?[10,5,3][level]:[5,3,3][level],rows:number[]=[];
     b.at.forEach((q,i)=>{
       d.copy(b.at[Math.min(i+1,b.at.length-1)]).sub(b.at[Math.max(0,i-1)]).normalize();
       x.set(1,0,0);if(Math.abs(d.x)>.8)x.set(0,0,1);x.cross(d).normalize();y.crossVectors(d,x);
@@ -128,7 +194,8 @@ export function treeGeometry(kind:TreeKind,seed:number,level:0|1|2):T.BufferGeom
         p.copy(t.at).add(x.copy(out).multiplyScalar(far).multiply(y.set(1,t.flat,1)));
         way.copy(out).multiplyScalar(.7).addScaledVector(t.out,pine?1.3:.6).addScaledVector(d.set(r()-.5,r()-.7,r()-.5),1).normalize();
         out.set(r()-.5,r()+.2,r()-.5).normalize();
-        const long=g.blade*grow_*(.7+.6*r());blade(p.clone(),way.clone(),long,long*(pine?[.26,.34,.34]:[.44,.52,.52])[level],.72+.56*r());
+        if(kind==='eucalypt')way.addScaledVector(up,-1.23).normalize();
+        const long=g.blade*grow_*(.7+.6*r());blade(p.clone(),way.clone(),long,long*(kind==='eucalypt'?[.22,.39,.45]:pine?[.26,.34,.34]:[.44,.52,.52])[level],.72+.56*r());
       }
     }
   }

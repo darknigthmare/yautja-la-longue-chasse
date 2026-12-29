@@ -30,7 +30,7 @@ export async function exportPhoto(canvas:HTMLCanvasElement,site:Site|{lat:number
   const notices=[];
   const planetary=!('id' in site);
   if(planetary)notices.push('Terre · NASA Blue Marble · NOAA ETOPO5 / ETOPO 2022 · Natural Earth · GeoNames CC BY 4.0',
-    'Source: EC JRC/Google · WSF 3D © DLR · CC BY 4.0',
+    'Source: EC JRC/Google · WSF 3D © DLR · RESOLVE 2017 · CC BY 4.0',
     'Cartes complémentaires · OpenFreeMap · OpenMapTiles · Mapzen Terrain Tiles');
   if(planetary||hasOSM(site)) notices.push('© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright');
   const photo=planetary&&colours.status().selected;

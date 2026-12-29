@@ -3,6 +3,7 @@
 import {useState,type ChangeEvent} from 'react';
 import {altimetry,geoidCredit} from './earthDatum';
 import {planetDemStatus,selectPlanetDEM,selectPlanetTerrarium,type HgtDatum} from './planetDEM';
+import {earthHabitats,ecoregionCredit} from './earthEcoregions';
 import {heightSources} from './earthHeights';
 import {scar} from './antarctic';
 import {coverage} from './copernicus';
@@ -13,6 +14,8 @@ import {scanStatus,selectScans} from './planetScans';
 import css from './PlanetDemPanel.module.css';
 
 export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position?:{lat:number;lon:number;altitude?:number}}) {
+  const habitat=position&&earthHabitats.at(position.lat,position.lon);
+  const regions=earthHabitats.status();
   const fix=position?.altitude===undefined?undefined:altimetry({...position,altitude:position.altitude});
   const hgt=position&&hgtAt(position.lat,position.lon);
   const xyz=position&&[9,12,14,20].map(z=>terrariumAt(position.lat,position.lon,z)).filter(Boolean);
@@ -53,6 +56,13 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       {' · '}{(status.world.bytes/1048576).toFixed(1)} Mio
       {status.world.loading?' · Lecture en cours':status.world.pending?' · Activation en vol':''}
       {status.world.errors>0?' · Relief de secours disponible':''}</p>
+    <details data-testid="planet-habitats">
+      <summary>Écorégions · {regions.tiles} / 4 secteurs · {Math.ceil(regions.bytes/1024)} Kio</summary>
+      {habitat&&position&&<p>{habitat.title} · {habitat.name} · {earthHabitats.fine(position.lat,position.lon)?'30″':'15′'}</p>}
+      <p>{ecoregionCredit.credit} · <a target="_blank" rel="noreferrer" href={ecoregionCredit.reference}>Publication</a>
+        {' · '}<a target="_blank" rel="noreferrer" href={ecoregionCredit.source}>Carte source</a> · {ecoregionCredit.license}</p>
+      {regions.errors>0&&<p>Un secteur manque. La carte générale reste disponible.</p>}
+    </details>
     <details data-testid="planet-dem-scar">
       <summary>Antarctique · SCAR {scar.edition} · {status.antarctic.tiles} / 4 secteurs détaillés</summary>
       <p>Au sud de 60° S, la côte distingue le continent, les plateformes glaciaires, les langues de glace et les zones de contact avec le fond. Les contours sont fixes. Les glaces de mer saisonnières restent de l’eau.</p>

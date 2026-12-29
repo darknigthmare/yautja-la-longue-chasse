@@ -22,6 +22,12 @@ Le pilote choisit son lieu depuis l’orbite, garde la main sur le trajet et peu
 
 Les [fiches des levés et des licences](SPEE_Terre_Sources_21.md) détaillent la résolution, la couverture et les limites de chaque couche. Une position WGS84 et des distances en mètres ne garantissent pas la forme réelle d’une façade ou le contenu d’une pièce.
 
+### Lire le milieu au sol
+
+En vol ou à pied sur la Terre, mets le jeu en pause et ouvre **Écosystème**. Le nom régional vient de la carte RESOLVE. La maille affichée indique si le secteur détaillé est chargé. **Relief local → Écorégions** précise combien de secteurs sont en mémoire. Un balayage de terrain donne aussi la famille de milieu.
+
+Sur la côte californienne, regarde au-dessus des taillis pour distinguer les grands séquoias. Les racines des palétuviers donnent plus de largeur au pied des arbres des Sundarbans. Dans le Kimberley, les eucalyptus partagent la savane avec les boabs. Les marais des Everglades, les forêts boréales et le Sonora disposent respectivement de cyprès chauves, de bouleaux et de saguaros. La [fiche des sources](SPEE_Terre_Sources_21.md) explique ce qui est mesuré et ce que simule le jeu.
+
 ### Largage en vol libre terrestre
 
 Au-dessus d’une zone sèche, choisis le mode de sortie puis stabilise la navette avec **X**. **E** confirme le départ. La touche **3** ramène aux commandes de la navette tant que la charge est en soute. Le largage se joue sur la carte déjà sous la coque.
@@ -255,7 +261,8 @@ Le contrôle de marche prépare les prérequis de reconnaissance puis place la c
 
 | Scénario | Critère contrôlé |
 |---|---|
-| Contrats de Terre | [144 parcours](../../tests/fixtures/spee-terre-v171.json) dans 21 régions. 361 objectifs et 55 duels. Sur le relief fourni, les seize orientations suffisent dans chaque cas. 42 172 pas de 100 ms pour le parcours de référence, 4 082 ordres, 50 trophées. |
+| Milieux | Les 847 écorégions sont représentées sur la grille à 30″. Contrôle du contenu des 463 secteurs, des 14 biomes et des 12 silhouettes végétales sur deux variantes et trois niveaux de détail. |
+| Contrats de Terre | [144 parcours](../../tests/fixtures/spee-terre-v171.json) dans 21 régions. 361 objectifs et 55 duels. Sur le relief fourni, les seize orientations suffisent dans chaque cas. 42 197 pas de 100 ms pour le parcours de référence, 4 088 ordres, 50 trophées. |
 | ARGOS | Deux issues après capture. Évasion par les pièces de la base, puis sur une autre partie, sauvetage et retour pour le matériel. |
 | Registre terrestre | Dans Chromium, départ préparé vers le Kimberley et repère vérifié au hangar. Contrôle du registre, de la marche et du duel à quinze formats de 320 × 568 à 1 180 × 736. |
 | Noms de lieux | 1 306 380 repères naturels et 2 224 884 entrées de recherche reliés aux mêmes points. Sélection du Fuji, du Vinson, de l’Ararat et de l’Everest dans le navigateur. |

@@ -1,12 +1,26 @@
 import * as T from 'three';
-import {cellOf,cellSide as side,cleared,heartOf,treesIn,type Yard} from './earthForest.ts';
+import {cellOf,cellSide as side,cleared,treesIn,type Yard} from './earthForest.ts';
 import {groundECEF} from './earthDatum.ts';
 import type {LatLon} from './planetGeodesy.ts';
 import type {Chart} from './planetGrid.ts';
 import {treeGeometry,treeKinds} from './treeShapes.ts';
 
 export type Rooted={x:number;y:number;z:number;kind:number;twist:number;size:number;tint:T.Color};
-type Chunk={x:number;y:number;z:number;trees:Rooted[]};
+type Chunk={x:number;y:number;z:number;radius:number;trees:Rooted[]};
+// Conservative geometric envelopes in metres, including movement at the tip.
+// Shared by all three LODs. A high crown may still be visible above a ridge.
+const crowns={
+  oak:[13,9],pine:[17,6],jungle:[29,14],acacia:[9,7],palm:[11,6],eucalypt:[21,10],
+  birch:[15,7],mangrove:[9,6],baobab:[17,8],saguaro:[11,3],redwood:[61,14],cypress:[18,7],
+} as const;
+const foliage=treeKinds.map(k=>crowns[k]);
+export function treeBounds(t:Pick<Rooted,'kind'|'size'|'twist'>,ball:T.Sphere){
+  const [cap,reach]=foliage[t.kind];
+  const y=cap*t.size*(.92+.16*t.twist),foot=1.13*t.size;
+  const h=(y+foot)*.5;
+  ball.center.set(0,h-foot,0);ball.radius=Math.hypot(reach*t.size+.55,h);
+  return ball;
+}
 const twins=2,most=[60,320,4200] as const;
 /** Metres of forest around the eye, by setting, and where each level of detail ends. */
 export const woods={eco:110,auto:260,high:340,near:24,middle:66,perFrame:3} as const;
@@ -81,7 +95,13 @@ export class EarthWoods{
     const put=(p:LatLon,altitude:number)=>new T.Vector3().copy(groundECEF({lat:p.lat,lon:p.lon,altitude}) as T.Vector3).applyMatrix4(chart.inverse);
     const trees=treesIn(row,col).filter(t=>!cleared(t,this.yards)).map((t):Rooted=>{const p=put(t,t.height-.05);return {x:p.x,y:p.y,z:p.z,kind:treeKinds.indexOf(t.kind),twist:t.twist,size:t.size,tint:new T.Color(...t.tone)};});
     if(!trees.length)return null;
-    const middle=put(heartOf(row,col),0);return {x:middle.x,y:trees[0].y,z:middle.z,trees};
+    const bound=new T.Sphere(),tree=new T.Sphere();
+    for(const t of trees){
+      treeBounds(t,tree);tree.center.x=t.x;tree.center.y+=t.y;tree.center.z=t.z;
+      bound.union(tree);
+    }
+    const {x,y,z}=bound.center;
+    return {x,y,z,radius:bound.radius,trees};
   }
 
   /** Heights under the trees changed: they are set again little by little, at the same places. */
@@ -115,8 +135,8 @@ export class EarthWoods{
       const i=line.row,j=((line.col+di)%line.across+line.across)%line.across,key=i+':'+j,chunk=this.chunks.get(key);this.seen.add(key);if(this.stale.has(key))missing.push([away+1e3,i,j]);
       if(chunk===undefined){missing.push([away,i,j]);continue;}
       // Near the hunter, trees behind the eye still throw their shadow into the picture.
-      if(!chunk||away>80&&camera&&!frustum.intersectsSphere(ball.set(ball.center.set(chunk.x,chunk.y+8,chunk.z),42)))continue;
-      this.raise(chunk.trees,eye,!!camera,m,q,s,p,up);
+      if(!chunk||away>80&&camera&&!frustum.intersectsSphere(ball.set(ball.center.set(chunk.x,chunk.y,chunk.z),chunk.radius)))continue;
+      this.raise(chunk.trees,eye,!!camera,m,q,s,p,up,camera?frustum:undefined,ball);
     }
     this.raise(guests,eye,!!camera,m,q,s,p,up,camera?frustum:undefined,ball);
     missing.sort((a,b)=>a[0]-b[0]);
@@ -130,7 +150,10 @@ export class EarthWoods{
   private raise(trees:readonly Rooted[],eye:T.Vector3,seen:boolean,m:T.Matrix4,q:T.Quaternion,s:T.Vector3,p:T.Vector3,up:T.Vector3,frustum?:T.Frustum,ball?:T.Sphere){
     for(const t of trees){
       const d=Math.hypot(t.x-eye.x,seen?t.y-eye.y:0,t.z-eye.z);if(d>this.reach+4)continue;
-      if(frustum&&ball&&d>80&&!frustum.intersectsSphere(ball.set(ball.center.set(t.x,t.y+6,t.z),12)))continue;
+      if(frustum&&ball&&d>80){
+        treeBounds(t,ball);ball.center.x=t.x;ball.center.y+=t.y;ball.center.z=t.z;
+        if(!frustum.intersectsSphere(ball))continue;
+      }
       let level:0|1|2=d<woods.near&&this.reach>woods.eco?0:d<woods.middle?1:2,mesh=this.pool(t.kind,Number(t.twist>.5),level);
       while(mesh.count>=most[level]&&level<2){level=level?2:1;mesh=this.pool(t.kind,Number(t.twist>.5),level);}
       if(mesh.count>=most[level])continue;

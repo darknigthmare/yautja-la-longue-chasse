@@ -68,7 +68,7 @@ export function framePrint(source:HTMLCanvasElement) {
     page.height=Math.max(1,Math.round(source.height*scale));
     ctx.drawImage(source,0,0,page.width,page.height);
     const names=['© OpenStreetMap contributors · ODbL · openstreetmap.org/copyright',
-      'NASA · NOAA · Natural Earth · OpenFreeMap · OpenMapTiles · Mapzen'];
+      'NASA · NOAA · Natural Earth · OpenFreeMap · OpenMapTiles · Mapzen · RESOLVE 2017 CC BY 4.0'];
     ctx.fillStyle='rgba(2,8,15,.8)';
     ctx.fillRect(0,page.height-23,page.width,23);
     ctx.font='9px system-ui';ctx.fillStyle='white';

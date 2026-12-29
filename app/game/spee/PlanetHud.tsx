@@ -20,6 +20,7 @@ import {planetStreets} from './planetStreets';
 import {deckName} from './planetWalk';
 import {entranceHint} from './planetObstacles';
 import {marksAhead,namesAt,placeName} from './planetNames';
+import {earthHabitats,ecoregionCredit} from './earthEcoregions';
 import {biomeLabels} from './planetJournal';
 import {speciesNames} from './planetEcology';
 import {SCAN_COST} from './planetOperation';
@@ -87,10 +88,13 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const surface=surfacePoint(s.lat,s.lon);
   const terrain=demDetail(s.lat,s.lon);
   const cover=worldCover.at(s.lat,s.lon),region=settlements.at(s.lat,s.lon);
+  const zone=surface.wet?undefined:earthHabitats.at(s.lat,s.lon);
   const water=surface.wet?(surface.inland??'ocean'):'land';
   const label=surface.polar&&surface.polar>1?iceKind(surface.polar):surface.wet&&surface.inland?(surface.name||(surface.inland==='river'?'Cours d’eau':'Eau intérieure')):district??(postWSF?reconstructed!.name:biomeLabels[biome]);
   const country=surface.wet&&!surface.inland?undefined:geography.locate(s.lat,s.lon);
-  const place=here.street??label,natural=naturalPlaces.at(s.lat,s.lon);
+  const wild=zone&&!here.street&&!district&&!postWSF&&water==='land'&&!tunnel&&
+    biome!=='ice'&&biome!=='mountain'&&label===biomeLabels[biome]?zone:undefined;
+  const place=here.street??wild?.title??label,natural=naturalPlaces.at(s.lat,s.lon);
   // A point can have a different catalogue affiliation than a cell of
   // the coarse administrative grid, particularly on mountain ridges.
   const regionLabel=place===natural?.name&&natural.country!=='ZZ'?
@@ -118,7 +122,13 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <Satellite game={game} f={f}/>
       <ImageryPanel game={game} f={f}/>
       <Preferences game={game} f={f}/>
-      {planet.biosphere&&<details data-biosphere="earth"><summary>Écosystème · {planet.biosphere.line}</summary><p>{planet.biosphere.details}</p></details>}
+      {(planet.biosphere||zone)&&<details data-biosphere="earth">
+        <summary>Écosystème · {planet.biosphere?.line??zone?.title}</summary>
+        {zone&&<p data-habitat={zone.id}><strong>{zone.title}</strong><br/>{zone.name} · {earthHabitats.fine(s.lat,s.lon)?'30″':'15′'}</p>}
+        {planet.biosphere&&<p>{planet.biosphere.details}</p>}
+        <p>Les écorégions indiquent les milieux naturels possibles. Les troupeaux et leurs déplacements sont simulés. Le relevé du sol et les constructions peuvent limiter la présence d’animaux.</p>
+        <p>{ecoregionCredit.credit} · <a href={ecoregionCredit.reference} target="_blank" rel="noreferrer">Publication</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
+      </details>}
       <PlanetRecords planet={planet} game={game}/>
       <PlanetDemPanel locked={locked} position={s}/>
       <PlanetStreetPanel locked={locked}/>
@@ -177,7 +187,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
     {tracking?<EarthDutyHud planet={planet} game={game}/>:<>
     {s.mask&&<>
       <section className={css.reading}>
-        <small>{status}</small>{planet.duty&&<small data-duty-flight={planet.duty.c.id}>◎ {planet.duty.c.id} · {planet.duty.c.region}</small>}<strong title={place}>{place}</strong>
+        <small>{status}</small>{planet.duty&&<small data-duty-flight={planet.duty.c.id}>◎ {planet.duty.c.id} · {planet.duty.c.region}</small>}<strong data-zone={wild?.id} title={place}>{place}</strong>
         {around&&<small data-planet-place>{around}</small>}
         <small data-planet-position>{coordinates(s)}</small>
         <small>{clock?<span data-local-clock={city?.zone}>{clock.stamp} locale</span>:utc(s.jd).slice(11)+' UTC'} · {sun.y<0?'Nuit':'Jour'} · {heading(s.heading)}</small>
@@ -186,6 +196,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         {reconstructed&&s.agl<8500&&!tunnel&&!surface.wet&&<small data-dlr={postWSF?.metres??0}>
           Bâti simulé · WSF{postWSF?' ≈ '+postWSF.metres+' m':''}</small>}
         {!reconstructed&&region&&region.rank>=4&&s.mask&&!surface.wet&&s.agl<800&&!tunnel&&<small data-human-density={region.rank}>Est. 2020 · {settlementSummary(region)}</small>}
+        {wild&&!cover&&s.agl<800&&<small data-cover-approx="">Couvert estimé · {biomeLabels[biome]}</small>}
         {cover&&s.mask&&!tunnel&&s.agl<800&&!surface.wet&&<small data-world-cover={cover}>ESA 2021 · {landClasses[cover]}</small>}
         {terrain&&s.agl<100&&<small>{terrain.source} · {terrain.resolutionM} m</small>}
         {f.metrics&&f.visibility&&<small data-visibility={f.visibility.cover.mode}>
@@ -213,6 +224,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       {scanning&&<div className={css.scanPulse}/>}
       {!deploying&&(scanning||contact)&&<div className={css.contact} data-contact={sight?.kind??'fix'}>
         {scanning?scanResult+' · Archivé':contact+' · '+format(sight!.target.distance)}
+        {scanning&&zone&&<small data-scan-habitat={zone.id}>{zone.title}</small>}
         {scanning&&planet.biosphere&&<small data-biosphere-scan="earth">{planet.biosphere.line}</small>}
         {!scanning&&sight?.kind==='animal'&&<small>{sight.target.juvenile?'Jeune · ':''}
           {{rest:'Au repos',graze:'Pâture',walk:'En marche',alert:'Aux aguets',flee:'En fuite',

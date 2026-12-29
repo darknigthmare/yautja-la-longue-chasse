@@ -2,6 +2,7 @@ import * as T from 'three';
 import {wrapLongitude} from './geo.ts';
 import {groundECEF} from './earthDatum.ts';
 import {cityIndexes,cityPaving,type CitySurvey} from './planetObstacles.ts';
+import {earthHabitats} from './earthEcoregions.ts';
 import {worldCover} from './worldCover.ts';
 import {fieldAt,groundAt} from './streamedRegions.ts';
 import type {Cover} from './osmStyles.ts';
@@ -27,7 +28,7 @@ const profiles={
 };
 type Form=keyof typeof profiles;
 // The same kinds as in the woods of the open country, with their height in metres at size 1.
-const grown:Partial<Record<Form,[TreeKind,number]>>={oak:['oak',10.2],pine:['pine',14.1],spruce:['pine',14.1],rainforest:['jungle',26],acacia:['acacia',7],palm:['palm',9]};
+const grown:Partial<Record<Form,[TreeKind,number]>>={oak:['oak',10.2],pine:['pine',14.1],spruce:['pine',14.1],rainforest:['jungle',26],acacia:['acacia',7],palm:['palm',9],eucalypt:['eucalypt',19]};
 
 // A visual assemblage, never a claim about a surveyed species. The treeline
 // falls towards the poles and up the mountains. Wet shores use a lower canopy.
@@ -38,7 +39,7 @@ export function canopy(lat:number,lon:number,height:number,biome:ReturnType<type
   const tropical=cold<25;
   const mediterranean=lat>29&&lat<46&&lon> -11&&lon<40;
   const savanna=tropical&&(biome==='grass'||biome==='desert')&&!mapped;
-  const australia=lat< -14&&lat> -44&&lon>112&&lon<154;
+  const australia=lat< -10.5&&lat> -44&&lon>112&&lon<154&&earthHabitats.at(lat,lon)?.realm==='Australasia';
   const form:Form=cold>53?'spruce':mediterranean?'pine':australia?'eucalypt':savanna?'acacia':
     tropical?(wet||mapped?'palm':'rainforest'):'oak';
   let chance=forest?.81:wet?.26:biome==='mountain'?.12:biome==='desert'?0:savanna?.09:.042;
@@ -233,7 +234,7 @@ function populate(cell:Sector,chart:Chart,districts:CitySurvey[],urban:boolean){
     const style=stand(lat,lon,sample.height,mapped,cover);
     if(!style||(!mapped&&random()>style.chance))return;
     // Far off, the same trees as those that stand near, a few crowns merged into one.
-    const form=distant?Math.abs(lat)<17?'rainforest':chill(lat,sample.height)>53?'spruce':'oak':style.form;
+    const form=distant?style.form==='eucalypt'?'eucalypt':Math.abs(lat)<17?'rainforest':chill(lat,sample.height)>53?'spruce':'oak':style.form;
     const shape=profiles[form];
     const height=shape.height*style.scale*(row||form==='orchard'?.88+random()*.2:.61+random()*.57);
     const radius=shape.width*height*(.86+.25*random())*(distant?form==='spruce'?1.7:1.45:1);
@@ -381,8 +382,9 @@ export class Woodland {
       return;
     }
     this.root.visible=true;
-    if(this.coverRevision!==worldCover.revision()){
-      this.coverRevision=worldCover.revision();
+    const source=worldCover.revision()+earthHabitats.revision();
+    if(this.coverRevision!==source){
+      this.coverRevision=source;
       for(const c of this.queue)this.dirty.add(c.key);
     }
     const districts=cityIndexes(f.lat,f.lon,this.far.value+146);

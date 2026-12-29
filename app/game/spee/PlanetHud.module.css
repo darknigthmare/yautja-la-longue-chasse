@@ -182,3 +182,12 @@ button.start {background:#123a38e8;color:var(--mint);border-color:#71efce85}
   .hud .credit {right:4px;left:4px;text-align:right;font-size:8px;line-height:1.06}
   .hud .dropData {gap:1px}
 }
+
+.reading strong[data-zone] {font-size:clamp(16px,1.95vw,23px)}
+@media(max-width:970px) {
+  .reading strong[data-zone] {font-size:clamp(13px,1.89vw,17px)}
+  .reading [data-cover-approx] {display:none}
+}
+@media(max-width:420px) {
+  .reading strong[data-zone] {max-width:45vw;font-size:12px}
+}
