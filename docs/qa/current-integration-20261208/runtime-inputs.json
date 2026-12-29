@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10321,
-  "bytes": 3703231380,
+  "files": 10322,
+  "bytes": 3703241796,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -12175,8 +12175,8 @@
     },
     {
       "path": "app/game/spee/PlanetTerrain.ts",
-      "bytes": 19482,
-      "sha256": "b1f656804047c52fb0cb1611764bfae9c396f3801e310f5f04d752305b125a09"
+      "bytes": 19569,
+      "sha256": "422764d82d3b8c6d8e8338bd5f11fffed3e306ed521bd3c30f56293e2baba903"
     },
     {
       "path": "app/game/spee/PlanetView.ts",
@@ -14210,8 +14210,8 @@
     },
     {
       "path": "app/game/spee/fieldKit.ts",
-      "bytes": 24211,
-      "sha256": "816efd1f838a21f050b0fcca23a5a4aa293ba63f205982a53064b09d59c440f2"
+      "bytes": 24298,
+      "sha256": "5081eb752607a2fe080d639ffff6dd0760812127ad6ccb64717b40605e332d53"
     },
     {
       "path": "app/game/spee/fieldLog.ts",
@@ -14367,6 +14367,11 @@
       "path": "app/game/spee/humanSkin.ts",
       "bytes": 4261,
       "sha256": "50f5215cae18d85fd3478794b75f4ccb2d6d15290c431070354bf3c42f6ebbdf"
+    },
+    {
+      "path": "app/game/spee/iceFront.ts",
+      "bytes": 5277,
+      "sha256": "a4e4d654059dafc184ae2018c8bade6a55242270dd6dbe2d864b21f2abe27a37"
     },
     {
       "path": "app/game/spee/inputs.ts",
@@ -14550,8 +14555,8 @@
     },
     {
       "path": "app/game/spee/planetCover.ts",
-      "bytes": 13888,
-      "sha256": "3f52210ee0f73e45799bd0ae32fdc4c6886908adf5e40b8c80c6d2af97415c12"
+      "bytes": 13906,
+      "sha256": "e444f9370f2b443b41efde5a232ce39425a86d0f58da5b3d62b6cc191c7c4a35"
     },
     {
       "path": "app/game/spee/planetCrossings.ts",
@@ -14575,8 +14580,8 @@
     },
     {
       "path": "app/game/spee/planetFlight.ts",
-      "bytes": 50985,
-      "sha256": "c20dfbebf8da2c5e7fe33b99a1f49a3c1ecd713c434eb8f80ac341c3a70d520c"
+      "bytes": 52483,
+      "sha256": "90e96c4e991018e08aa4ced7dc0a7aff16c929012fb8098f08851847e777e3ed"
     },
     {
       "path": "app/game/spee/planetForecast.ts",
@@ -14595,8 +14600,8 @@
     },
     {
       "path": "app/game/spee/planetGrid.ts",
-      "bytes": 19079,
-      "sha256": "afe56087e95ac6334cbe90ff89f24e7701fc1215521c299be80144a010dc704a"
+      "bytes": 19924,
+      "sha256": "f385ab182bc431fe5a3e0696d48b4cddf51dc5a5cb8b000151ed6f8f3de95506"
     },
     {
       "path": "app/game/spee/planetInsertion.ts",
@@ -14690,8 +14695,8 @@
     },
     {
       "path": "app/game/spee/planetSoil.ts",
-      "bytes": 24627,
-      "sha256": "c3c6b77cb3cb5ef3761288b946f3d9c1eb7f79a9129db16101b4e260fbb5f91d"
+      "bytes": 27231,
+      "sha256": "807f0378843cb02641a58fba9c9b99d2f910c470cbfc4415f8acf61c6278de66"
     },
     {
       "path": "app/game/spee/planetStreets.ts",
