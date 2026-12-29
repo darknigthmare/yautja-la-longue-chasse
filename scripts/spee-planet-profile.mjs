@@ -10,21 +10,28 @@ import {waterPolygons} from '../app/game/spee/planetWater.ts';
 
 // The regional crossings would be shorter than a pixel on the world map.
 // Fit each lake and its two shores to the same viewport, north up.
-function inset(name,a,b){
-  const lake=waterPolygons().find(p=>p.name===name);
-  assert.equal(lake?.rings.length,1,name);
-  const [west,south,east,north]=lake.bbox;
+function inset(feature,a,b){
+  const water=feature.kind==='lake';
+  const lakes=water?waterPolygons().filter(p=>p.name===feature.name):[];
+  assert.ok(!water||lakes.length,feature.name);
+  const west=Math.min(...lakes.map(p=>p.bbox[0]));
+  const south=Math.min(...lakes.map(p=>p.bbox[1]));
+  const east=Math.max(...lakes.map(p=>p.bbox[2]));
+  const north=Math.max(...lakes.map(p=>p.bbox[3]));
   const left=Math.min(west,a.lon,b.lon),right=Math.max(east,a.lon,b.lon);
   const bottom=Math.min(south,a.lat,b.lat),top=Math.max(north,a.lat,b.lat);
   const lat=(bottom+top)/2,lon=(left+right)/2;
   const cos=Math.cos(lat*Math.PI/180);
   const dy=Math.min(316/((right-left)*cos),146/(top-bottom));
-  const ring=lake.rings[0],outline=[];
-  let x=0,y=0;
-  for(let i=0;i<ring.length;i+=2){
-    x+=ring[i];y+=ring[i+1];
-    outline.push([y/1e6,x/1e6]);
-  }
+  const outline=lakes.flatMap(lake=>lake.rings.map(ring=>{
+    let x=0,y=0;
+    const points=[];
+    for(let i=0;i<ring.length;i+=2){
+      x+=ring[i];y+=ring[i+1];
+      points.push([y/1e6,x/1e6]);
+    }
+    return points;
+  }));
   return {lat,lon,dx:dy*cos,dy,outline};
 }
 
@@ -34,28 +41,36 @@ const tracks=[
   ['Amazonie → Antarctique',{lat:-3.4,lon:-61.7},{lat:-79.7,lon:85.6}],
   ['Japon → Polynésie',{lat:35.68,lon:139.69},{lat:-17.65,lon:-149.425}],
   ['Groenland → Sibérie',{lat:73,lon:-44},{lat:73,lon:136}],
-  ['Léman · Lausanne → Évian',{lat:46.5197,lon:6.6323},{lat:46.392,lon:6.588},'Léman'],
-  ['Titicaca · Pérou → Bolivie',{lat:-15.84,lon:-70.051},{lat:-15.532,lon:-69.25},'Titicaca'],
-].map(([label,a,b,lake])=>{
+  ['Léman · Lausanne → Évian',{lat:46.5197,lon:6.6323},{lat:46.392,lon:6.588},{kind:'lake',name:'Léman',level:372}],
+  ['Titicaca · Pérou → Bolivie',{lat:-15.84,lon:-70.051},{lat:-15.532,lon:-69.25},{kind:'lake',name:'Titicaca',level:3812}],
+  ['Mer Morte · d’ouest en est',{lat:31.5,lon:35.28},{lat:31.5,lon:35.72},{kind:'lake',name:'mer Morte',level:-422}],
+  ['Vallée de la Mort · fond du bassin',{lat:36.24,lon:-116.92},{lat:36.24,lon:-116.72},{kind:'land',level:-85.3}],
+  ['Mer Caspienne · traversée',{lat:42,lon:46},{lat:42,lon:56},{kind:'lake',name:'mer Caspienne',level:-28}],
+].map(([label,a,b,feature])=>{
   const path=inverseGeo(a,b);
-  const steps=lake?400:2*Math.ceil(path.metres/16000);
+  const steps=feature?400:2*Math.ceil(path.metres/16000);
   const samples=Array.from({length:steps+1},(_,i)=>{
     const {lat,lon}=i===0?a:i===steps?b:advanceGeo(a,path.heading,path.metres*i/steps);
     const p=surfacePoint(lat,lon);
     // Dry shores also carry the name of their nearest lake or river.
     const kind=p.wet?p.inland??'ocean':'land';
-    const z=kind==='ocean'?0:Math.max(p.wet ? 0.1 : 1,Math.round(p.height));
+    // A dry basin can be lower than an ocean. Keep the signed level
+    // and let the surface classifier decide whether water is present.
+    const z=Math.round(p.height*10)/10;
     const sample=[+lat.toFixed(5),+lon.toFixed(5),Math.round(planetHeight(lat,lon)),z,kind];
     if(p.wet&&p.inland)sample.push(p.name,!!p.estimated);
     return sample;
   });
-  if(lake){
+  if(feature){
     assert.equal(samples[0][4],'land');
     assert.equal(samples.at(-1)[4],'land');
-    assert.deepEqual(samples[steps/2].slice(3,6),[lake==='Léman'?372:3812,'lake',lake]);
+    const centre=samples[steps/2];
+    assert.equal(centre[3],feature.level);
+    assert.equal(centre[4],feature.kind);
+    assert.equal(centre[5],feature.name);
   }
   return {label,samples,metres:Math.round(path.metres),cap:Math.round(360+path.heading*180/Math.PI)%360,
-    local:lake?inset(lake,a,b):undefined};
+    local:feature?inset(feature,a,b):undefined};
 });
 const globe=await readFile(new URL('../public/game/spee/earth/blue-marble-200405.jpg',import.meta.url),'base64');
 process.stdout.write(`
@@ -81,12 +96,12 @@ process.stdout.write(`
 #profiles .terrain-key span::before{content:'';display:inline-block;width:11px;margin:0 3px 3px 0;border-top:3px solid}
 #profiles .terrain-key span:first-child::before{border-top:2px dashed}
 </style>
-<section id="profiles" aria-label="Explorer le relief de sept itinéraires">
+<section id="profiles" aria-label="Explorer le relief de ${tracks.length} itinéraires">
 <label><select aria-label="Itinéraire">${tracks.map((t,i)=>'<option value="'+i+'">'+t.label+'</option>').join('')}</select><span></span></label>
 <div class="terrain-pair">
 <svg id="trace-terre" viewBox="0 0 360 180" role="img" aria-label="Tracé du vol">
-  <polygon fill="#105779" stroke="#52c0ec" stroke-width=".75"/>
-  <path stroke="#baffd1"/><circle r="3" fill="#ffbf5b" stroke="#031226"/>
+  <path id="profile-water" style="fill:#105779;stroke-width:.75px" fill-rule="evenodd" stroke="#52c0ec"/>
+  <path id="profile-route" stroke="#baffd1"/><circle r="3" fill="#ffbf5b" stroke="#031226"/>
 </svg>
 <div>
 <div class="terrain-key"><span style="color:#c3ccd2">Grille NOAA</span><span style="color:#8cf0ad">Sol</span><span style="color:#45eaff">Eau intérieure</span><span style="color:#75a7ff">Océan</span></div>
@@ -105,7 +120,7 @@ process.stdout.write(`
 <output for="distance-terre"></output>
 </div>
 </div>
-<small>Déplace le curseur avec les flèches ou touche la coupe. Le trait gris suit la grille NOAA ETOPO5, y compris les fonds marins. Le trait coloré donne le niveau de la surface survolée dans le jeu. Les hauteurs sont amplifiées et l’échelle change pour les deux lacs. Les petits cours d’eau peuvent passer entre deux mesures.</small>
+<small>Déplace le curseur avec les flèches ou touche la coupe. Le trait gris suit la grille NOAA ETOPO5, y compris les fonds marins. Le trait coloré suit la surface de base du jeu avant le chargement du relief local. Les terres sèches et les lacs peuvent avoir une cote négative. Les hauteurs sont amplifiées et l’échelle change pour les deux lacs. Les petits cours d’eau peuvent passer entre deux mesures.</small>
 <small>Fond mondial NASA Blue Marble · côtes et lacs Natural Earth · © OpenStreetMap contributors</small>
 </section>
 <script>
@@ -149,8 +164,9 @@ process.stdout.write(`
    map.classList.toggle('local',!!track.local);
    q('.terrain-pair').classList.toggle('local',!!track.local);
    map.setAttribute('aria-label',track.label+' · tracé du vol, nord en haut');
-   q('polygon').setAttribute('points',track.local?track.local.outline.map(project).join(' '):'');
-   q('#trace-terre path').setAttribute('d',data.map((p,i)=>
+   q('#profile-water').setAttribute('d',track.local?
+     track.local.outline.map(ring=>'M'+ring.map(project).join(' ')+'Z').join(''):'');
+   q('#profile-route').setAttribute('d',data.map((p,i)=>
      (!i||Math.abs(p[1]-data[i-1][1])>90?'M':'L')+project(p)).join(' '));
    const values=data.flatMap(p=>[p[2],p[3]]);
    const min=Math.min(...values),max=Math.max(...values),margin=(max-min)*.2;

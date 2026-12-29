@@ -198,7 +198,10 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   assert.equal(water.level,3812);
   assert.equal(water.rgba[0],0);
   assert.equal(water.rgba[2],255);
-  assert.ok(water.level>3500&&Math.abs(water.rgba[1]*32-water.level)<=16);
+  // Channel G stores an unsigned 32 m bin with a -512 m origin. The
+  // signed range covers both high lakes and continental depressions.
+  const storedLevel=p=>p.rgba[1]*32-512;
+  assert.ok(Math.abs(storedLevel(water)-water.level)<=16);
   assert.deepEqual(land.rgba,[255,255,255,255]);
   const approach=await frame('titicaca-approach',{...basin,agl:75000,pitch:-1.04});
   const lower=await frame('titicaca-low',{...basin,agl:1900,pitch:-.19});
@@ -211,6 +214,13 @@ test('SPEE · continuous Earth camera from walking height to 20,000 km, poles, n
   assert.ok(before.footprint&&!after.footprint);
   assert.equal(before.tile,after.tile);
   assert.ok(Math.abs(before.bright-after.bright)<2,'fading the local ground must not cause a flash');
+  const deadSea=await frame('dead-sea',{lat:31.5,lon:35.5,agl:195,pitch:-.42});
+  const depression=await page.evaluate(()=>sample(31.5,35.5));
+  assert.equal(depression.level,-422);
+  assert.equal(depression.rgba[0],0);
+  assert.equal(depression.rgba[2],255);
+  assert.ok(Math.abs(storedLevel(depression)-depression.level)<=16);
+  assert.equal(deadSea.altitude-195,depression.level);
   await frame('leman-approach',{lat:46.10,lon:6.45,agl:65000,pitch:-1.36});
   const leman=await frame('leman-low',{lat:46.45,lon:6.53,heading:1.28,agl:625,pitch:-.11});
   const lakeLevel=await page.evaluate(()=>sample(46.45,6.53));

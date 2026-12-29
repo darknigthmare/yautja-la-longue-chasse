@@ -1,0 +1,91 @@
+[
+  {
+    "tab": "Terre 21",
+    "title": "Du globe à la rue",
+    "guide": "Comparer les relevés sur Terre à une même latitude et à la même date. Noter le fournisseur de chaque couche et la présence du réseau.",
+    "checks": [
+      ["Recherche","Chercher Paris avec un nom de quartier, puis le choisir dans la vue orbitale.","La caméra rejoint le bon point et les noms restent attachés au globe.","OrbitLabels.ts"],
+      ["Antiméridien","Faire glisser la carte de 179,99° à −179,99° et revenir.","Les lieux proches restent voisins. Le trajet ne fait pas le tour de la Terre.","planetGeodesy.ts"],
+      ["Dépression","Viser Badwater à 36,24° N et 116,82° O, puis le polder à 52,294° N et 4,76° E.","Les deux terrains sont secs malgré leur altitude négative. Contrôler le sol et le vol.","earthBasins.ts"],
+      ["Eau basse","Descendre à 31,5° N et 35,5° E puis lancer un poser.","La mer Morte reste en eau à la cote de référence −422 m. Les patins ne se posent pas.","planetSurface.ts"],
+      ["Eau haute","Comparer le lac Titicaca à 144 km puis 1 900 m de hauteur.","Même cote de 3 812 m dans la simulation. La texture approche cette cote à 16 m près.","PlanetView.ts"],
+      ["Relief","Désactiver le réseau et traverser la limite entre deux secteurs du relief.","Le sol reste visible entre les requêtes. Les secteurs froids sont libérés.","earthRelief2022.ts"],
+      ["Rives","Traverser une zone lacustre proche d’un bourg par deux côtés.","Les eaux permanentes restent liées au sol. Une observation sans cote est signalée comme estimation.","earthWater.ts"],
+      ["Bâti","Sans réseau, survoler une agglomération. Revenir avec les services de carte disponibles.","Les plans observés remplacent les volumes estimés, sans doublons superposés.","estimatedDistrict.ts"],
+      ["Bâtiments","Survoler Le Caire puis Lagos avec et sans accès à Overture.","Les emprises disponibles complètent les lots libres. Une réponse partielle conserve le décor précédent.","earthBuildings.ts"],
+      ["Occupation","Comparer une zone cultivée, une zone dense et un plan d’eau.","La couverture respecte les observations disponibles et garde le passage libre sur les chaussées.","earthSettlement.ts"],
+      ["Images","Approcher d’une prise de vue référencée. Contrôler son emprise et sa date.","Si elle est accessible, l’image locale arrive par fragments. L’index n’implique aucune couverture sous les nuages.","earthAerial.ts"],
+      ["Transport","Prendre place dans une rame à l’arrêt et sortir à un autre arrêt.","L’embarquement et la descente sont possibles au quai. Le corps garde sa place dans le véhicule.","planetRide.ts"],
+      ["Tunnel","Sur un passage souterrain praticable, descendre à pied puis ressortir à l’autre portail.","Le niveau suivi est celui du passage. Les limites du tunnel sont solides.","tunnelSurvey.ts"],
+      ["Photogrammétrie","Importer un relevé GLB autorisé, puis faire demi-tour et revenir.","La collision et le dessin partagent le même repère. Les niveaux de détail ne se superposent pas.","planetScans.ts"],
+      ["Protection","Tenter un forage sur Terre, puis sur un sol extraterrestre compatible.","La Terre reste protégée. Seul le second monde change et conserve la trace.","solarExcavation.ts"]
+    ]
+  },
+  {
+    "tab": "Mémoire 21",
+    "title": "Retrouver ses mondes",
+    "guide": "Toujours tester avec une copie. Conserver un export de référence avant les essais d’interruption ou de quota.",
+    "checks": [
+      ["Systèmes","Créer des changements dans plus de 192 systèmes. Revenir au premier et au dernier.","L’index permet les deux retours. La partie active ne contient pas la totalité des pages.","systemVolume.ts"],
+      ["Adresses","Rechercher directement un système absent, puis un système connu sur disque.","Une adresse manquante laisse la partie intacte. La bonne entrée reste consultable.","Archives.tsx"],
+      ["Forages","Creuser plusieurs fois sur un site puis lancer une autre zone à distance.","Les traces proches partagent le site. Les zones distinctes conservent leurs profondeurs.","digSites.ts"],
+      ["Habitats","Récolter puis quitter la planète. Avancer le temps avant de revenir.","L’évolution reprend depuis le dernier relevé et respecte l’état des habitats.","systemMemory.ts"],
+      ["Cité","Relever l’état de la ville et ses besoins. Changer de système puis revenir.","La population et les métiers tiennent compte de la durée d’absence.","cityLife.ts"],
+      ["Fichier long","Exporter une partie au-delà du budget JSON. Importer le fichier .spee complet.","Le registre et les pages sont contrôlés par morceaux avant mise en service.","systemFile.ts"],
+      ["Interruption","Ouvrir une copie tronquée du fichier précédent.","L’import est refusé. L’original et le dernier point de reprise restent accessibles.","storage.ts"],
+      ["Conflit","Ouvrir la même partie dans deux onglets. Écrire dans le premier, puis dans le second.","L’onglet plus ancien ne remplace pas le point récent à l’insu du joueur.","volumeStore.ts"]
+    ]
+  },
+  {
+    "tab": "Flotte 21",
+    "title": "De la baie à l’abordage",
+    "guide": "Exercices 01, 02 et 09. Vérifier les trajectoires dans les deux sens et comparer les plans rapprochés aux silhouettes lointaines.",
+    "checks": [
+      ["Baie","Sortir du hangar sans destination puis rentrer par l’approche d’amarrage.","Le même appareil franchit les cales et le seuil. Le sol conserve son éclairage.","Hangar.ts"],
+      ["Réacteurs","Pousser, freiner et laisser dériver successivement.","L’allumage suit les tuyères actives. Les dispositifs au repos restent éteints.","Propulsion.ts"],
+      ["Carène","Monter sur la coque et quitter la passerelle. Contourner un flanc.","Le scaphandre s’arrête sur les plaques et peut rejoindre la partie ventrale.","carrierContact.ts"],
+      ["Câble","Contourner un obstacle, surveiller la réserve puis revenir au sas.","La longe suit les changements de direction et le retour tient compte de la réserve.","hullDive.ts"],
+      ["Secouriste","Charger les exercices de bâbord puis de tribord. Libérer chaque harnais.","Un seul retour sur civière par blessé. Le suivi se poursuit en infirmerie.","hullWalk.ts"],
+      ["Équipage","À la machine, confier une réparation et vérifier le stock au terme du travail.","Une réparation réussie consomme la pièce une fois. La tâche survit à la reprise.","shipService.ts"],
+      ["Visée","En duel, changer le grossissement et tirer sur le bord d’une coque.","Le grossissement change la vue. La collision reste liée à la surface du modèle.","shotSkin.ts"],
+      ["SOS","Charger l’appel, avancer jusqu’à environ 180 m et freiner. Tenter l’amarrage.","La commande dépend de la distance et de la vitesse mesurées à l’approche.","wreckOrbit.ts"],
+      ["Pont","Franchir le sas, rejoindre les consoles et guider les survivants.","Les parois restent solides. Le sas permet de revenir au vaisseau.","boarding.ts"],
+      ["Remorque","Quitter le transport, revenir dans le même système et consulter le statut.","La remise en état et la récompense ne sont pas payées deux fois.","boardingSave.ts"]
+    ]
+  },
+  {
+    "tab": "Corps 21",
+    "title": "Équipement, soins et bêtes",
+    "guide": "Exercices 03, 07 et 08. Ouvrir une nouvelle copie avant de choisir une reconstruction permanente.",
+    "checks": [
+      ["Masque","Déposer le masque au sol, exporter et rouvrir. Revenir à portée.","Le masque réapparaît au même point. Les visions dépendent de son état et du port effectif.","visor.ts"],
+      ["Sur Terre","Déposer le masque dans un lieu calme, s’éloigner puis revenir à pied.","L’objet reste attaché à ses coordonnées et à la surface terrestre.","earthVisor.ts"],
+      ["Blessures","Dans l’exercice 07, comparer l’œil gauche et la jambe droite.","Le bilan distingue les deux atteintes. Le choix de soins de l’une n’écrase pas l’autre.","exoClinic.ts"],
+      ["Reconstruction","Confirmer une reconstruction permanente et examiner la pièce à la forge.","La modification visible survit à la sauvegarde et préserve le gabarit d’origine.","yautjaFittings.ts"],
+      ["Tenues","Essayer plusieurs plaques et armures. Revenir à la silhouette d’origine.","Les pièces incompatibles ne sont pas proposées. L’aperçu correspond au retour en jeu.","tailor.ts"],
+      ["Capture","Après observation, capturer une bête admissible. Essayer de la charger dans une coque trop petite.","Le transport dépend du gabarit. La même bête ne réapparaît pas libre à côté de la caisse.","wildCargo.ts"],
+      ["Vivier","Charger l’exercice 08 et consulter les pensionnaires, l’œuf et les rations.","La parenté est conservée. Le climat de l’enclos et les besoins influencent les soins.","wildCargoSave.ts"],
+      ["Arène","Essayer les trois épreuves d’entraînement.","Chaque rencontre suit le temps et la position des deux participants.","trialCircle.ts"],
+      ["Tournoi","Parcourir les portes à dos de monture. Reprendre entre deux portes.","L’ordre, les collisions, le temps et la récompense restent cohérents.","mountedRace.ts"]
+    ]
+  },
+  {
+    "tab": "Territoires 21",
+    "title": "Foyers et chemins du monde natal",
+    "guide": "Exercices 04 à 06. Vérifier les gestes, les trajets et la sauvegarde dans chaque lieu.",
+    "checks": [
+      ["Seuils","Depuis les forges, ouvrir P et visiter un édifice public et une maison.","Le bon intérieur s’ouvre. La sortie ramène au seuil correspondant.","civicDoors.ts"],
+      ["Enquête","Recueillir les indices, ouvrir l’audience et choisir la suite.","Les décisions restent acquises après réouverture et les témoins gardent leur rôle.","civicInquiry.ts"],
+      ["Accueil","Demander l’hospitalité. Suivre le récipient et écouter l’hôte.","Le geste s’achève une seule fois à table. La visite peut se poursuivre.","civicHospitality.ts"],
+      ["Vallées","Rejoindre un village, franchir le pont et revenir en sens inverse.","Le chasseur ne traverse ni les garde-corps ni les murs de maison.","regionalLand.ts"],
+      ["Patrouille","Accepter un trajet puis s’écarter du chemin et revenir à la borne.","La distance reconnue suit le déplacement du joueur.","regionalTravels.ts"],
+      ["Foyer","Visiter l’entrée et les deux pièces d’un foyer autorisé. Déposer un objet.","L’objet occupe l’emplacement choisi et reste visible à la reprise.","regionalResidence.ts"],
+      ["Hôte","Inviter un habitant, attendre son arrivée puis le raccompagner.","Il n’existe qu’une instance du visiteur pendant le trajet.","regionalVisitors.ts"],
+      ["Déménagement","Changer de maison et contrôler les objets avant et après.","Aucun objet n’est perdu ou copié pendant le transfert.","regionalKeepsakes.ts"],
+      ["Relais","Utiliser la halte et y retourner au cours de la même expédition.","Un second passage ne renouvelle pas immédiatement la récupération.","regionalSurvey.ts"],
+      ["Terrain","Traverser un dépôt actif puis rejoindre une berge sans danger.","L’effet local suit la position réelle et cesse hors de la zone.","regionalScenery.ts"],
+      ["Conduite","Charger le capteur, allumer, accélérer et freiner près du quai.","Le pilote tient les deux poignées et les repose-pieds. Les bras restent dans le gabarit.","HunterSpeederModel.ts"],
+      ["Fret","Passer les deux gués, remettre le capteur et ramener le relevé scellé.","La cargaison suit le sens de la mission. La remise finale clôt le convoi.","marshPassage.ts"]
+    ]
+  }
+]

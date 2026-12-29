@@ -137,7 +137,7 @@ export function ExoHud({visor,companion,skip,rites,reserve,arena,clash,retreat,c
       {mission&&<MissionLine mission={mission}/>}
       <BiosphereReadout log={log}/>
     </div>
-    {!town?.notice&&<div className={base.telemetry} data-civic-strip={street?true:undefined}>
+    {!town?.notice&&<div className={base.telemetry+' '+css.telemetry} data-civic-strip={street?true:undefined}>
       <small>{tunnel?joined?'Sortie la plus proche':blocked?'Éboulement':volume?'Sortie · à vol d’oiseau':'Front de taille':onFoot?expeditionHull(s).label:'Hauteur sol'}</small>
       <strong>{tunnel?remaining.toFixed(1)+' m':distance(ship?.distance??e.altitude)}</strong>
       {tunnel&&<div className={css.layer}>↓ {(-tunnel.floor).toFixed(1)} m · {joined?networkCount(tunnel.local)+' accès'+(tunnel.local.junction?.loops?' · Boucles '+tunnel.local.junction.loops:''):volume?(volumeGrid(volume).caverns?'Grotte · ':'Forages · ')+volume.strokes.length+'/64':'Tronçon '+tunnel.site.sections+'/'+MAX_SECTIONS}</div>}

@@ -642,7 +642,7 @@ aside>section{width:100%}select{margin-bottom:0}form{padding-top:12px}form butto
 <div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
 <circle cx="30" cy="30" r="20"/><ellipse cx="30" cy="30" rx="30" ry="9" transform="rotate(-32 30 30)"/>
 <ellipse cx="30" cy="30" rx="9" ry="20" transform="rotate(-32 30 30)"/><circle cx="49" cy="13" r="3" fill="currentColor"/></svg>
-<div><div class="wordmark">S P E E　 /　 Exploration　 10</div><h1>Atlas de la Terre</h1></div></div>
+<div><div class="wordmark">S P E E　 /　 Méridiens　 21</div><h1>Atlas de la Terre</h1></div></div>
 <nav aria-label="Couches"><button data-layer id="hydro" aria-pressed="true">Hydrographie</button><button data-layer id="cover" aria-pressed="false">Milieux</button><button data-layer id="height" aria-pressed="false">Relief et fonds marins</button></nav>
 </header>
 <main>

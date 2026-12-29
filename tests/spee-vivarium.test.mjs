@@ -339,7 +339,7 @@ test('détresse · 90 s de jeu, secours local ou inscription définitive et aucu
     assert.ok(!alert.ok&&x.rescue===90);assert.ok(w.validBay(b,q.s));
     return {q,x,b,log:f.log};
   }
-  const {q,x,b,log}=risk();
+  const {q,b,log}=risk();
   const cause=q.kennel.step(q.s,q.hunt,[],90);
   assert.ok(cause.message.includes('mémorial'));assert.equal(b.lost,1);
   assert.ok(!b.residents.length&&w.validBay(b,q.s));
