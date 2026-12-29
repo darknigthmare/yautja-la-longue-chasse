@@ -1,20 +1,29 @@
 import * as T from 'three';
 import {Panels,block,type PilotLamp} from './Panels';
 import {hold} from './yautjaHunter';
-import {U} from './regionalLand';
 
-/** The two V34 side elevations share a 200 x 80 world-unit envelope.
- * +Z points astern. The width, unseen top and underbody are adaptations
- * to fit the 4.385 m deck even at the 56-unit edge of the lane. */
-export const speederSize={length:200*U,height:80*U,width:1.62};
+/** Modeles_50 #6, Yautja_Mobilite_Gameplay_20261108. The 200 × 80
+ * frame of the V34 profile includes margins and is shared by other bikes.
+ * Preserve its curves in drawing space and register them once in metres.
+ * The skeleton, cargo and thrust vectors all use the unscaled root. */
+export const speederSize={length:4.8,height:1,width:1.7} as const;
+const sx=speederSize.width/1.62,sy=speederSize.height/1.84,sz=speederSize.length/4.6;
+export const sockets={
+  hip:{y:1.255*sy+.087,z:.316*sz},
+  grip:{x:.438,y:.921,z:-.882},
+  boot:{x:.687,y:.475,z:.693},
+  lift:{x:.367*sx,front:-1.144*sz,back:1.119*sz},
+  thrust:{x:.329*sx,y:.532*sy,z:2.137*sz},
+} as const;
 type Point=[number,number,number];
 const sides=[-1,1] as const;
 const {sin,cos,PI}=Math;
 const iron=0x594f47,unlit=0x171719,hide=0x362b25,plate=0x796f63,deep=0x393435,
   trim=0xc6a270,bronze=0x8c6942,green=0xc8ff8b;
-const front=-speederSize.length/2,tail=-front;
-const saddle=.316,leather=1.255,bar={x:.41,y:1.66,z:-.595},peg={x:.562,y:.665,z:-.012};
-const poseHeight=leather+.078;
+const front=-2.3,tail=-front;
+const saddle=.316,leather=1.255;
+const drawing=({x,y,z}:T.Vector3Like)=>({x:x/sx,y:y/sy,z:z/sz});
+const bar=drawing(sockets.grip),peg=drawing(sockets.boot);
 type Profile=[z:number,y:number,width:number,depth:number];
 function bladder(p:Panels,color:number,x:number,n:number,form:Profile[]){
   p.loft(color,form.map(([z,y,r,h])=>Array.from({length:n},(_,i):Point=>{
@@ -52,11 +61,11 @@ export function speederBody(){
   bladder(p,unlit,0,12,[[-1.7,1.229,.21,.055],[-1.248,1.466,.285,.062],[-.82,1.434,.225,.043]]);
   p.beam(bronze,[0,1.24,-.807],[0,bar.y,bar.z],.14);
   p.beam(iron,[-.551,bar.y,bar.z],[.551,bar.y,bar.z],.062);
-  p.add(block(.42,.151,.117).rotateX(-.52),unlit,0,1.557,-.677);
+  p.add(block(.42,.232,.117).rotateX(-.63),unlit,0,1.626,bar.z-.028);
   for(let i=0;i<9;i++){
     const dx=(i-4)*.036;
     p.add(new T.BoxGeometry(.02,.042+(4-Math.abs(i-4))*.012,.013).rotateX(-.52),
-      i<6?green:0xff9f42,dx,1.588,-.617,lamp(i<6?0:1));
+      i<6?green:0xff9f42,dx,1.701,bar.z+.047,lamp(i<6?0:1));
   }
   for(const s of sides){
     // Gilt visor, cowl ridge and three open throat slots.
@@ -78,16 +87,16 @@ export function speederBody(){
       [-.73,.404,.835,.66,.738],[-.489,.425,.756,.537,.58],[-.318,.492,.567,.345,.39],
     ],.029);
     shield(p,s,plate,[
-      [.057,.536,.584,.369,.44],[.45,.435,.813,.6,.709],[.739,.42,.965,.689,.798],
+      [.057,.536,.584,.369,.44],[.45,.435,.668,.431,.476],[.816,.42,.699,.46,.5],[1.062,.422,.941,.675,.798],
       [1.42,.406,.963,.685,.803],[1.889,.366,.841,.607,.733],[tail-.01,.294,.343,.564,.632],
     ],.032);
     // Brass catches in the inset of the rear plate. The fasteners
     // are flush, preserving the width the rider needs on the viaduct.
-    p.box(bronze,s*.794,.68,1.022,.028,.222,.474);
-    p.box(unlit,s*.806,.68,1.022,.007,.13,.286);
-    p.box(deep,s*.807,.682,1.022,.006,.078,.152);
+    p.box(bronze,s*.794,.68,1.334,.028,.222,.474);
+    p.box(unlit,s*.806,.68,1.334,.007,.13,.286);
+    p.box(deep,s*.807,.682,1.334,.006,.078,.152);
     for(const bolt of [-.187,.187])for(const y of [.612,.748])
-      p.add(new T.CylinderGeometry(.018,.018,.015,8).rotateZ(PI/2),unlit,s*.802,y,1.022+bolt);
+      p.add(new T.CylinderGeometry(.018,.018,.015,6).rotateZ(PI/2),unlit,s*.802,y,1.334+bolt);
     for(const z of [-.651]){
       const x=s*.713;
       p.add(new T.CylinderGeometry(.102,.102,.031,16).rotateZ(PI/2),trim,x,.63,z);
@@ -103,31 +112,59 @@ export function speederBody(){
     }
     p.add(new T.CylinderGeometry(.046,.046,.262,12).rotateZ(PI/2),hide,s*bar.x,bar.y,bar.z);
     for(const x of [.25,.545])p.add(new T.CylinderGeometry(.06,.06,.033,12).rotateZ(PI/2),trim,s*x,bar.y,bar.z);
-    p.beam(bronze,[s*.186,1.329,-.547],[s*.248,bar.y,bar.z],.052);
+    p.beam(bronze,[s*.186,1.329,-.693],[s*.248,bar.y,bar.z],.052);
     p.beam(trim,[s*.255,bar.y-.042,bar.z-.056],[s*.465,bar.y-.081,bar.z-.074],.023);
-    p.box(deep,s*peg.x,peg.y-.127,peg.z-.076,.24,.055,.43);
-    for(let i=0;i<5;i++)p.box(bronze,s*peg.x,peg.y-.097,peg.z+.066-i*.07,.188,.014,.025);
+    p.beam(bronze,[s*.422,.592,.674],[s*peg.x,peg.y-.183,peg.z],.096);
+    p.box(deep,s*peg.x,peg.y-.181,peg.z-.076,.24,.069,.43);
+    for(let i=0;i<5;i++)p.add(new T.BoxGeometry(.188,.014,.025),bronze,s*peg.x,peg.y-.14,peg.z+.066-i*.07);
     // Four matched induction assemblies. Inactive inserts are dark glass.
     for(const z of [-1.144,1.119]){
       const x=s*.367;
-      p.add(new T.CylinderGeometry(.359,.317,.227,20),deep,x,.294,z);
+      p.add(new T.CylinderGeometry(.359,.317,.227,16),deep,x,.294,z);
       for(let i=0;i<2;i++){
         const radius=.32-i*.062,y=.185-i*.095;
-        p.add(new T.CylinderGeometry(radius,radius-.019,.048,20),green,x,y,z,lamp(0));
-        p.add(new T.CylinderGeometry(radius+.004,radius-.051,.059,20),bronze,x,y-.051,z);
+        p.add(new T.CylinderGeometry(radius,radius-.019,.048,16,1,true),green,x,y,z,lamp(0));
+        p.add(new T.CylinderGeometry(radius+.004,radius-.051,.059,16),bronze,x,y-.051,z);
       }
-      p.add(new T.CylinderGeometry(.205,.198,.018,20),green,x,.009,z,lamp(0));
+      p.add(new T.CylinderGeometry(.205,.198,.018,16),green,x,.009,z,lamp(0));
     }
     // Paired aft ports and amber decelerators, independent circuits.
     p.add(new T.CylinderGeometry(.154,.187,.21,14).rotateX(PI/2),deep,s*.329,.532,2.025);
     p.add(new T.CylinderGeometry(.111,.126,.062,16).rotateX(PI/2),green,s*.329,.532,2.105,lamp(1));
     p.add(block(.198,.049,.048),0xff6138,s*.526,.625,1.995,lamp(2));
     p.add(block(.146,.037,.048),0xfbffd8,s*.314,.69,-1.998,lamp(0));
-    p.add(new T.CylinderGeometry(.06,.06,.091,10),trim,s*.225,speederSize.height-.0455,bar.z);
+    // Recessed red tracking lenses under the forward brass edge.
+    for(const z of [-1.905,-1.783]){
+      const x=s*(z< -1.8?.366:.438),y=z< -1.8?.878:1.032;
+      p.add(new T.CylinderGeometry(.062,.062,.047,12).rotateX(1.1).rotateY(-s*.44),unlit,x,y,z);
+      p.add(new T.SphereGeometry(.041,8,5),0xf32916,x+s*.016,y+.016,z-.019,lamp(0));
+    }
+    p.add(new T.CylinderGeometry(.06,.06,.091,10),trim,s*.225,1.84-.0455,bar.z);
   }
   p.box(bronze,0,.865,1.974,.69,.085,.372);
   const root=p.build('Hunter Speeder · V34',{metalness:.43,roughness:.48});
-  return {root,level};
+  for(const m of root.children as T.Mesh[])m.geometry.scale(sx,sy,sz);
+  // Pair of folding gravity arms. Their entire sweep remains inside the
+  // 1.70 m envelope, including the pilot's maximum offset on the bridge.
+  const arms=sides.map(side=>{
+    const f=new Panels();
+    f.add(new T.CylinderGeometry(.101,.096,.128,10),bronze,0,0,0);
+    f.add(new T.CylinderGeometry(.056,.056,.145,8),deep,0,0,0);
+    f.shell(iron,[[-.844,0,.026,.008,.008],[-.733,0,0,.063,.052],[-.356,0,0,.082,.084],
+      [-.085,0,0,.077,.068],[.028,0,0,.047,.049]]);
+    f.beam(trim,[side*.063,.027,-.719],[side*.068,.031,-.072],.024);
+    f.add(new T.BoxGeometry(.047,.021,.394),green,0,-.069,-.378);
+    const m=f.build('bras').children[0] as T.Mesh;
+    m.name='gravity-arm'+side;m.position.set(side*.564,.286,-1.352);
+    root.add(m);
+    return m;
+  });
+  const deploy=(v:number)=>{
+    const ratio=T.MathUtils.clamp(v,0,1);
+    for(let i=0;i<2;i++)arms[i].rotation.set(-.018-.052*ratio,sides[i]*(.264-.529*ratio),0,'YXZ');
+  };
+  deploy(0);
+  return {root,level,deploy};
 }
 
 export function cargoCase(kind:'sensor'|'record'){
@@ -144,7 +181,7 @@ export function cargoCase(kind:'sensor'|'record'){
     p.beam(light,[-.16,.104,.227],[.16,.336,.227],.018,true);
   }
   const g=p.build(kind==='sensor'?'Capteur de crue':'Relevé scellé');
-  g.position.set(0,.92,1.923);return g;
+  g.position.set(0,.9075*sy,1.96*sz);return g;
 }
 
 const down=new T.Vector3(0,-1,0),target=new T.Vector3(),axis=new T.Vector3(),pole=new T.Vector3(),
@@ -167,7 +204,8 @@ export type HoverSeat={body:T.Group;power:number;braking:boolean;turn:number};
 export function leanOnBars(hunter:T.Group,seat:HoverSeat){
   const body=hunter.children[0],scale=hunter.scale.y,rig=seat.body;
   body.position.set(0,.965,0);
-  const tilt=.49+.135*seat.power-(seat.braking?.063:0);
+  const tilt=1.112+.112*seat.power-(seat.braking?.071:0);
+  const {hip:{y:poseHeight,z:saddle},grip:bar,boot:peg}=sockets;
   body.rotation.set(-tilt,0,-.073*seat.turn);
   hunter.quaternion.copy(rig.quaternion);
   hunter.position.copy(rig.position).add(offset.set(0,poseHeight-.965*scale,saddle).applyQuaternion(rig.quaternion));
@@ -175,21 +213,22 @@ export function leanOnBars(hunter:T.Group,seat:HoverSeat){
   for(const s of sides){
     const arm=body.getObjectByName('shoulder'+s)!,fore=body.getObjectByName('elbow'+s)!;
     target.set(s*bar.x,bar.y-poseHeight,bar.z-saddle).multiplyScalar(1/scale).applyQuaternion(invBody);
-    reach(arm,fore,.411,target,pole.set(s*.8,-1,.3));
+    reach(arm,fore,.411,target,pole.set(s*1.35,-.67,.43).applyQuaternion(invBody));
     hold(hunter,s,true);
     const hip=body.getObjectByName('hip'+s)!,knee=body.getObjectByName('knee'+s)!,foot=body.getObjectByName('ankle'+s)!;
     target.set(s*peg.x,peg.y-poseHeight,peg.z-saddle).multiplyScalar(1/scale).applyQuaternion(invBody);
-    reach(hip,knee,.44,target,pole.set(s*.77,.27,-1));
+    reach(hip,knee,.44,target,pole.set(s*.93,-.62,-1.48).applyQuaternion(invBody));
     foot.quaternion.copy(hip.quaternion).multiply(knee.quaternion).invert().multiply(invBody);
   }
   for(const n of ['planet-neck','planet-visor']){
     const q=body.getObjectByName(n);
-    if(q)q.rotation.set(tilt*.83,0,0);
+    if(q)q.rotation.set(tilt*.907,0,0);
   }
 }
 /** Preserve every on-foot animation, even those which only key the X
  * component of the elbows and knees. Run once before handing back control. */
 export function releaseBars(hunter:T.Group){
+  for(const n of ['planet-neck','planet-visor'])hunter.children[0].getObjectByName(n)?.rotation.set(0,0,0);
   for(const s of sides){
     hold(hunter,s,false);
     for(const n of ['hip','knee','ankle','shoulder','elbow'])

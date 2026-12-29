@@ -8,6 +8,8 @@ const {outputFiles}=await build({
     export * from './app/game/spee/earthRegister';
     export * from './app/game/spee/expeditionArchive';
     export {FieldKit,FIELD_KEY} from './app/game/spee/fieldKit';
+    export {flightOwner,localOwner} from './app/game/spee/earthVisor';
+    export {HUNTERS} from './app/game/spee/yautjaRoster';
     export {Expedition} from './app/game/spee/Expedition';
     export * from './app/game/spee/galaxyRoutes';
     export {landingPad,newFlight,flightAction,flightFrame,stepFlight} from './app/game/spee/planetFlight';
@@ -22,7 +24,7 @@ const {outputFiles}=await build({
     export {createSpeeStore} from './app/game/spee/storage';
   `},bundle:true,format:'esm',platform:'node',write:false,
 });
-const {FieldKit,FIELD_KEY,packExpedition,openExpedition,restoreExpedition,Expedition,earthSites,EARTH_REGISTER,newRegister,isRegister,readRegister,keepRegister,assignSite,activeSite,patrol,
+const {flightOwner,localOwner,HUNTERS,FieldKit,FIELD_KEY,packExpedition,openExpedition,restoreExpedition,Expedition,earthSites,EARTH_REGISTER,newRegister,isRegister,readRegister,keepRegister,assignSite,activeSite,patrol,
   fieldReading,inspectMark,advanceRegister,landingPad,newFlight,flightAction,flightFrame,stepFlight,
   surfacePoint,advanceGeo,inverseGeo,START_JD,position,neutral,newSpace,separate,validSpace,createSpeeState,createSpeeStore,
   departSystem,startVoyage,navigate,starInfo,starCommand,starTarget,STAR_SYSTEMS,STAR_RETURN_COST,starEntryCost,
@@ -102,9 +104,11 @@ for(const site of earthSites){
     // pilot, so it cannot rediscover the transition or credit the report.
     let saves=0;
     const game=Object.assign(Object.create(Expedition.prototype),{
+      state:createSpeeState(),flightCabinet:flightOwner(HUNTERS[0].id,s.mask),
       globeFlight:s,register:r,keepField(){saves++;},rememberFlight(){},refresh(){},
     });
     game.planetAction('interact');assert.ok(!s.onFoot);
+    assert.ok(localOwner(game.flightCabinet));
     assert.equal(saves,1);assert.match(game.scanResult,/Rapport déposé/);
     assert.deepEqual(r.reports,[{id:site.id,jd:s.jd,seen:false}]);assert.ok(isRegister(r));
   });

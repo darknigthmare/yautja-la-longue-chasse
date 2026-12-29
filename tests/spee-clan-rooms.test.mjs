@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 
 const {outputFiles} = await build({stdin: {resolveDir: fileURLToPath(new URL('../app/game/spee/', import.meta.url)),
-  contents: `export * from './clanDeck'; export * from './ClanRooms'; export * as T from 'three'; export * from './clanRelief';
+  contents: `export * from './clanDeck'; export * from './vivariumPlan'; export * from './ClanRooms'; export * as T from 'three'; export * from './clanRelief';
     export {hangarBlocked} from './Hangar'; export {atTrophyWall} from './exoTrophies';`},
   bundle: true, format: 'esm', platform: 'node', write: false, loader: {'.json': 'json'}});
 const deck = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
@@ -13,15 +13,23 @@ const {clanDeck, clanRoom, clanBlocked, clanRoof, clanPlace, atClanTable, gateOp
 /** Every point a hunter can reach on foot from the hangar, by steps of 40 cm. */
 function reached() {
   const step = .4, seen = new Set(), queue = [[0, 18]], key = (x, z) => Math.round(x / step) + ':' + Math.round(z / step);
+  let paddock = 0;
   for (seen.add(key(0, 18)); queue.length;) {
     const [x, z] = queue.pop();
     for (const [dx, dz] of [[step, 0], [-step, 0], [0, step], [0, -step]]) {
       const p = [x + dx, z + dz], k = key(...p);
       if (p[1] < 17 || seen.has(k) || hangarBlocked(...p)) continue;
+      if (deck.inVivarium(...p, clanDeck.body)) {
+        const [u, v] = p;
+        assert.ok((u >= 40 && u <= 94 && v >= 44 && v <= 96) ||
+          (u >= 16.20 && u <= 40 + clanDeck.body && v >= 65.7 - clanDeck.body && v <= 69.09));
+        assert.ok(!deck.vivariumObstacle(...p, clanDeck.body));
+        paddock++;
+      }
       seen.add(k); queue.push(p);
     }
   }
-  return {at: (x, z) => seen.has(key(x, z)), size: seen.size};
+  return {at: (x, z) => seen.has(key(x, z)), size: seen.size, paddock};
 }
 
 test('from the hangar the hunter walks to every room and never leaves the hull', () => {
@@ -31,12 +39,16 @@ test('from the hangar the hunter walks to every room and never leaves the hull',
   // service wings can add at most their footprint to the original hull.
   const {service,plant}=clanDeck;
   const cells=2*Math.ceil((plant.end-service.end)/.4)*Math.ceil((service.back-service.front)/.4);
-  assert.ok(path.size<32000+cells, String(path.size));
+  assert.ok(path.at(deck.wingStop.x, deck.wingStop.z));
+  // The former vacuum at (60, 60) is now the passage between the pens.
+  assert.ok(!clanBlocked(60, 60) && path.at(60, 60));
+  for (const pen of deck.paddocks) assert.ok(!path.at(pen.x, pen.z));
+  assert.ok(path.paddock > 0 && path.size - path.paddock < 32000 + cells, String(path.size));
   for(let z=service.front;z<=service.back;z+=.4){
     for(const x of [-plant.end,plant.end,plant.outer])assert.ok(clanBlocked(x,z)&&!path.at(x,z));
   }
   assert.ok(!path.at(34,62));
-  for (const [x, z] of [[4, 24], [-17, 47], [18, 43], [-44, 43], [4, 60], [0, 141], [60, 60]]) assert.ok(clanBlocked(x, z) && !path.at(x, z), `${x}, ${z}`);
+  for (const [x, z] of [[4, 24], [-17, 47], [18, 43], [-44, 43], [4, 60], [0, 141], [60, 43], [60, 97], [95, 60], [39, 60]]) assert.ok(clanBlocked(x, z) && !path.at(x, z), `${x}, ${z}`);
 });
 test('pillars, table, seats and bones are solid', () => {
   for (const p of deck.clanPillars) assert.ok(clanBlocked(p.x, p.z));

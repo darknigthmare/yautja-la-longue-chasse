@@ -2473,7 +2473,7 @@ export class Expedition {
             }
             if(flown&&(flown.lat!==s.space!.exo!.lat||flown.lon!==s.space!.exo!.lon))this.leaps.halt();
             if(s.space){this.duelStep(s.space,1/60);this.findStep(s.space,1/60);}
-            this.hunting.waterproof=hunterLook(this.hunters.id).veil==='ember';this.hunting.kitOfCare=hunterLook(this.hunters.id).care??'field';this.hunting.rites=this.rites;this.hunting.gear=this.gear.effects;this.hunting.kit=this.arsenal.kit;
+            this.hunting.waterproof=hunterLook(this.hunters.id).veil==='ember';this.hunting.kitOfCare=hunterLook(this.hunters.id).care??'field';this.hunting.rites=this.rites;this.hunting.kit=this.arsenal.kit;
             if(wild&&s.space?.exo){
               for(const foe of [this.wild,this.titans,this.cities,this.banned,this.mounts,this.reserve,this.arena,this.clash])this.hunting.suffer(foe.takeHarm());
               const {range}=this.hunting.kit.ranged,log=s.space;
@@ -2488,6 +2488,7 @@ export class Expedition {
               if(landing?.harm)this.hunting.suffer([{id:'fall',damage:Math.round(landing.harm*(this.mounts.riding?.5:1))}]);
               if(landing?.blade&&landing.fallen>=leapTuning.plunge.minM)this.hunting.act('plunge');
               this.bay.sweep(s.bay,s.space);
+              this.hunting.gear=this.gear.effects;
               s.space=this.hunting.step(s.space,missionJD(s),1/60,!riding&&this.inputs.holding&&!this.titans.aloft&&!this.leaps.busy&&!this.mounts.aloft,this.titans.aloft,this.leaps.body,{saddle:this.mounts.saddle,ram:this.mounts.ram,hound:this.hounds.presence(s.space),party:this.party.presence(s.space)});
               if(riding&&!homeGround(s.space))leaveMachine(s.provinces);
               if(s.survivor&&s.space.exo&&(this.hunting.turn.length||s.survivor.mask.unit?.operation)&&assess(s.survivor,this.hunting,

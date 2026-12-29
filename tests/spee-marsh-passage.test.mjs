@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
+import catalogue from '../app/game/systems/mobility/catalogue-source/01-10.json' with {type:'json'};
 const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './marshPassage';
     export {flood,marshContact} from './marshBanks';
     export {localChart} from './ExoGround';
     export {SpeederView,propulsion} from './SpeederView';
-    export {leanOnBars,releaseBars,speederBody,speederSize} from './HunterSpeederModel';
+    export {leanOnBars,releaseBars,speederBody,speederSize,sockets} from './HunterSpeederModel';
     export {HUNTERS,yautja} from './yautjaHunter';
     export {Vector3,Box3} from 'three';
     export * from '../systems/hunterSpeeder';
@@ -190,22 +191,34 @@ test('Chaussée · les dalles, l’eau et le bois rencontrés par les bottes par
 test('Chaussée · coque V34 mesurée, quatre appuis du pilote sur les commandes et retour des articulations à pied',()=>{
   const rig=w.speederBody(),body=rig.root;
   const size=new w.Box3().setFromObject(body).getSize(new w.Vector3());
-  close(size.z,200*U,.0001);close(size.x,w.speederSize.width);close(size.y,80*U);
+  const spec=catalogue.find(x=>x.id==='hunter_speeder');
+  const [length,width,height]=spec.dimensions.split(' × ').map(v=>parseFloat(v.replace(',','.')));
+  assert.deepEqual(w.speederSize,{length,width,height});
+  close(size.z,length,.0001);close(size.x,width);close(size.y,height);
   assert.ok(size.x/2+56*U<w.spans.deck/2);
-  assert.equal(body.children.length,2);
+  const blade=body.getObjectByName('gravity-arm1'),point=new w.Vector3(0,0,-.8);
+  const closed=blade.localToWorld(point.clone());
+  for(let i=0;i<=30;i++){
+    rig.deploy(i/30);
+    const sweep=new w.Box3().setFromObject(body,true).getSize(new w.Vector3());
+    for(const axis of ['x','y','z'])close(sweep[axis],size[axis],.0001);
+  }
+  assert.ok(blade.localToWorld(point.clone()).x>closed.x+.4);
+  assert.equal(body.children.length,4);
   assert.ok(body.children.reduce((n,g)=>n+g.geometry.attributes.position.count/3,0)<11000);
   const ordered=[...w.HUNTERS].sort((a,b)=>a.height-b.height);
   body.rotation.set(-.11,2.1,.12);body.position.set(1,2,-3);body.updateMatrixWorld();
   for(const look of [ordered[0],ordered[18],ordered.at(-1)]){
     const h=w.yautja(look.id);
-    for(const power of [0,1]){
-      w.leanOnBars(h,{body,power,braking:!power,turn:1});h.updateMatrixWorld(true);
+    for(const power of [0,1])for(const turn of [-1,0,1]){
+      w.leanOnBars(h,{body,power,braking:!power,turn});h.updateMatrixWorld(true);
+      assert.ok(-h.children[0].rotation.x>1);
       for(const side of [-1,1]){
         const elbow=h.getObjectByName('elbow'+side),foot=h.getObjectByName('ankle'+side);
         const a=body.worldToLocal(elbow.localToWorld(new w.Vector3(0,-.411,0)));
         const b=body.worldToLocal(foot.localToWorld(new w.Vector3()));
-        close(a.distanceTo(new w.Vector3(side*.41,1.66,-.595)),0,.0001);
-        close(b.distanceTo(new w.Vector3(side*.562,.665,-.012)),0,.0001);
+        close(a.distanceTo(new w.Vector3(side*.438,.921,-.882)),0,.0001);
+        close(b.distanceTo(new w.Vector3(side*.687,.475,.693)),0,.0001);
         assert.equal(elbow.getObjectByName('hand-grip').visible,true);
       }
     }

@@ -138,7 +138,12 @@ function berth() {
   b.box(blue, 0, 3.36, 20.19, 3.65, .072, .029, true);
   const room=b.build('clan-ship-berth');
   const metal=(room.children[0] as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>).material;
-  metal.onBeforeCompile=shader=>{
+  // Panels gives this metal its grain and array texture. Keep the sampler
+  // and give the deck a distinct shader, whichever hull is drawn first.
+  const grain=metal.onBeforeCompile,key=metal.customProgramCacheKey();
+  metal.customProgramCacheKey=()=>key+'-berth';
+  metal.onBeforeCompile=function(shader,renderer){
+    grain.call(this,shader,renderer);
     shader.vertexShader='varying vec3 bay;\n'+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\n bay=position;');
     shader.fragmentShader='varying vec3 bay;\n'+shader.fragmentShader.replace('#include <color_fragment>',`

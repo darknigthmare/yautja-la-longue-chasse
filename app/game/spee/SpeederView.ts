@@ -2,7 +2,7 @@ import * as T from 'three';
 import {SPEEDER_QUAYS as docks,SPEEDER_FORDS as fords,type HunterSpeeder} from '../systems/hunterSpeeder';
 import {U} from './regionalLand';
 import {centre,roadPoint,causeway,machine,speederHeading} from './marshPassage';
-import {cargoCase,speederBody,type HoverSeat} from './HunterSpeederModel';
+import {cargoCase,speederBody,sockets,type HoverSeat} from './HunterSpeederModel';
 import {rangeTo} from './exoTerrain';
 import type {HomeScene} from './exoHomeSession';
 import type {ExoChart} from './ExoGround';
@@ -12,19 +12,20 @@ const {sin,cos}=Math;
 const wakeMaterial=(color:number)=>new T.MeshBasicMaterial({color,toneMapped:false,transparent:true,
   depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide});
 function lights(body:T.Group){
+  const {lift,thrust}=sockets;
   const jet=new T.Group(),pulse=wakeMaterial(0x9dfa6b),swirl=wakeMaterial(0x97e381);
   // One cone along +Z for each port. Pitch, yaw, roll and reversal all
   // belong to the same parent as the physical nozzle.
-  const trail=new T.ConeGeometry(.102,1,16,1,true).rotateX(Math.PI/2).translate(0,0,.5);
+  const trail=new T.ConeGeometry(.108,1,16,1,true).rotateX(Math.PI/2).scale(1,.52,1).translate(0,0,.5);
   for(const s of [-1,1]){
     const col=new T.Mesh(trail,pulse);
-    col.position.x=s*.329;jet.add(col);
-    for(const z of [-1.144,1.119]){
+    col.position.x=s*thrust.x;jet.add(col);
+    for(const z of [lift.front,lift.back]){
       const glow=new T.Mesh(new T.ConeGeometry(.422,.345,16,1,true),swirl);
-      glow.position.set(s*.367,-.063,z);body.add(glow);
+      glow.position.set(s*lift.x,-.063,z);body.add(glow);
     }
   }
-  jet.position.set(0,.532,2.139);body.add(jet);
+  jet.position.set(0,thrust.y,thrust.z);body.add(jet);
   const plate=new T.PlaneGeometry(1,1).rotateX(-Math.PI/2);
   const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{lift:{value:0}},
     vertexShader:`varying vec2 coord;
@@ -39,14 +40,14 @@ function lights(body:T.Group){
       gl_FragColor=vec4(.27*halo,.83*halo,.15*halo,max(.49*shadow,halo));
       #include <colorspace_fragment>
     }`});
-  const disc=new T.Mesh(plate,mat);disc.scale.set(2.55,1,5.1);
+  const disc=new T.Mesh(plate,mat);disc.scale.set(2.65,1,5.4);
   return {jet,pulse,swirl,disc};
 }
 function vehicle(){
-  const {root,level}=speederBody(),sensor=cargoCase('sensor'),record=cargoCase('record');
+  const {root,level,deploy}=speederBody(),sensor=cargoCase('sensor'),record=cargoCase('record');
   root.add(sensor,record);
   const fx=lights(root);
-  return {root,level,sensor,record,...fx};
+  return {root,level,deploy,sensor,record,...fx};
 }
 type Bike=ReturnType<typeof vehicle>;
 type Mooring={root:T.Group;x:number};
@@ -129,6 +130,7 @@ export class SpeederView{
         body.visible=true;
         angle.set(.041*power-.114*brake+.041*rise,-heading,-turn*.14);
         body.quaternion.setFromEuler(angle);
+        bike.deploy(warm);
         bike.level.set(warm,Math.min(1,thrust*1.67),brake,0);
         bike.jet.visible=thrust>.015;
         bike.jet.scale.z=.167+.87*thrust*(still?1:1+.08*sin(this.time.value*56));

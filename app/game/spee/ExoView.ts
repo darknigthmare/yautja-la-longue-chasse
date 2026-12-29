@@ -347,13 +347,13 @@ export class ExoView{
     else this.race.dispose();
     if(chart)this.life.hounds.update(foot?hunt?.hounds:undefined,{chart,surface,time:f.time,dt,thermal:!!hunt?.session.thermal});
     // The view follows the height of the saddle, never its shaking.
-    const feet=bike?bike.body.position.clone().add(new T.Vector3(0,third?.536:.462,0)):hang?this.carried(hang.p,dt):seat?ground.clone().setY(ground.y+seat.high-.9):ground;
+    const feet=bike?bike.body.position.clone().add(new T.Vector3(0,third?.058:-.532,0)):hang?this.carried(hang.p,dt):seat?ground.clone().setY(ground.y+seat.high-.9):ground;
     const sunk=this.leap.update(jump,foot?hunt?.leapt:undefined,dt,this.world.still.matches);
     if(foot&&chart)for(const c of hunt?.leapt??[])this.life.fx.thump(c.type==='land'?pos:feet,kicked(c));
     this.mounted=!!hang;
     const cameraTarget=feet.clone().add(new T.Vector3(0,h-sunk*(third?.45:1),0));
     const downward=T.MathUtils.smoothstep(Math.log10(h+1),1.2,5);
-    const tilt=bike?third?.196:.2:at?(at.open?.38:.13):third?(hang?hang.seat.limb?.12:.42:foot?hunt?.2:.32:.27):foot?hunt?.06:.2:.12;
+    const tilt=bike?third?.172:.197:at?(at.open?.38:.13):third?(hang?hang.seat.limb?.12:.42:foot?hunt?.2:.32:.27):foot?hunt?.06:.2:.12;
     const lean=T.MathUtils.clamp(e.pitch-tilt-downward*1.04,-1.47,1.3);
     const span=third?at?3.05:(bike?7.34:hang?6.8:seat?6.3:foot?4.7:23)*Math.max(1,.95/c.aspect):0;
     // At work on a body the view goes round to see the hands; it steps back for what goes up.
@@ -374,7 +374,7 @@ export class ExoView{
     if(!foot&&!third)c.position.copy(this.seat.eye).applyQuaternion(c.quaternion);
     else c.position.set(-Math.sin(look)*reach,(foot?(third?1.5-.84*this.knee:1.88):2)-arm*Math.sin(pitch),
       Math.cos(look)*reach);
-    if(bike&&!third)c.position.add(new T.Vector3(0,0,.26).applyQuaternion(bike.body.quaternion));
+    if(bike&&!third)c.position.add(new T.Vector3(0,0,-.174).applyQuaternion(bike.body.quaternion));
     if(foot&&third){
       // Along a wall the view passes to the open shoulder.
       const wide=bike?0:at?.64:hunt?1.55:1.13;
