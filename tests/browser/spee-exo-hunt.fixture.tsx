@@ -452,7 +452,15 @@ function pieces(){
   register.pieces=rows.map(([part,state,worn],i)=>({...w,id:'corps-'+i+'/'+part,part,niche:i%3===1?'alpha':'stalker',jd,quality:'blooded',state,worn,studied:false}));
   if(!validRites(register))throw Error('Registre des rites refusé');localStorage.setItem(RITES_KEY,JSON.stringify(register));
 }
-Object.assign(globalThis,{speePieces:pieces,
+/** Read the real committed slot. Never let a browser key from an earlier
+ * session satisfy a check of the currently loaded player's progress. */
+async function savedRecord(key:string) {
+  const s=await createSpeeStore().load();
+  const entry=key===GEAR_KEY?s?.survivor?.gear:
+    key==='spee.exo.hunter'&&s?.survivor?{version:1,hunter:s.survivor.hunter}:s?.records?.entries[key];
+  return entry===undefined?null:JSON.stringify(entry);
+}
+Object.assign(globalThis,{speeRecord:savedRecord,speePieces:pieces,
   /** A war already declared, so that its map is known beforehand. */
   /** `won`: every point but the chief's is already taken, one true result after the other. */
   speeWar(clan:string,entropy:number,won=false){

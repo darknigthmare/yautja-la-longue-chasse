@@ -44,6 +44,7 @@ import {validSolarCuts,type SolarCut} from './solarExcavation';
 import { createTerrain, type TerrainModel } from './terrainModel';
 import { atmosphere, orbitArc, BURN_TIME, INTERFACE, START_JD, timeRate, vehicle, verticalStep, type Insertion } from './physics';
 import { weather } from './weather';
+import {validPersonalRecords,type PersonalRecords} from './personalRecords';
 import { readableClue, trail } from './tracking';
 import { walkingRoute, walkPilot, walkGuide } from './rivieraWalk';
 import { hasOSM } from './osm';
@@ -77,6 +78,7 @@ const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 export const SOCKET=WINCH_SOCKET;
 export const ORBIT_HEIGHT=408000;
 export interface SpeeState {
+  records?:PersonalRecords;
   survivor?:Survivor;
   watch?:Watch;
   shipLife?:ShipLife;
@@ -215,6 +217,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
   if(s.provinces!==undefined&&!validTravels(s,s.provinces))return false;
   if(s.pursuit!==undefined&&!validReserve(s,s.pursuit))return false;
   if(s.civic!==undefined&&!validCivic(s,s.civic))return false;
+  if(s.records!==undefined&&!validPersonalRecords(s.records))return false;
   if(s.survivor!==undefined&&!validSurvivor(s.survivor))return false;
   if((s.sortie?.release==='spear'||s.sortie?.drop?.kind==='spear'||s.sortie?.spear)&&!hasLauncher(s))return false;
   if(s.racing!==undefined&&!validRacing(s,s.racing))return false;

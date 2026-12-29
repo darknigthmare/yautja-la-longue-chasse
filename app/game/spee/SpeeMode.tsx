@@ -356,6 +356,7 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
       <div className={css.eyebrow}>SPEE · {f.unplanned?'Vol libre':f.site.name}</div>
       <h2>Exploration en pause</h2>
       {f.mapWarning&&<p role="alert">{f.mapWarning} Les autres secteurs restent disponibles.</p>}
+      {game.recordsWarning&&<p role="status">{game.recordsWarning}</p>}
       {f.problem&&<p role="alert">{f.problem}</p>}
       <div className={css.row}>
         {f.problem?<button disabled={busy} onClick={()=>void game.save()}>Réessayer la sauvegarde</button>:
@@ -405,7 +406,7 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
         <p>Les distances sont en mètres. Les extraits OSM sont historiques et certains gabarits sont estimés. Hors des cartes installées, les décors sont générés. Les reliefs des 29 mondes hors Terre sont simulés. Le transit utilise une propulsion fictive et une vue agrandie de la cible.</p>
         <p>Sur Terre, un arc guidé relie l’orbite à 120 km d’altitude. L’atmosphère standard et les caractéristiques fictives des appareils produisent une trajectoire de jeu. Le mode temps réel désactive l’accélération automatique.</p>
       </details>
-      <Archives store={game.store} state={f.s} register={f.register} onLoad={(s,r,local)=>game.load(s,r,local)} onBusy={v=>{game.setBusy(v);setBusy(v);}}/>
+      <Archives store={game.store} state={f.s} forArchive={()=>game.forArchive()} register={f.register} onLoad={(s,r,local)=>game.load(s,r,local)} onBusy={v=>{game.setBusy(v);setBusy(v);}}/>
       <small>Les relevés restent dans SPEE. La campagne et The Isles conservent leurs propres sauvegardes.</small>
     </div>
   </section>;

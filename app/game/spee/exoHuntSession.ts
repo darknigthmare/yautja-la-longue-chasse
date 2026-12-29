@@ -18,7 +18,7 @@ import {finishing,
   createExoHunt, exoCoreReady, exoResidentControl, readExoSight, stepExoHunt,
   type ExoHunt, type ExoHuntInput, type ExoHuntAction, type ExoHuntEvent, type ExoSight,
 } from './exoHunt';
-import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState} from './exoHuntState';
+import {EXO_HUNT_KEY, encodeExoHuntState, readExoHuntState, newExoHuntState} from './exoHuntState';
 import {codeStanding, isFault, worldCode} from './exoHonor';
 import {FirstOuting} from './exoFirstOuting';
 import type {PartnerPose} from './exoPartySession';
@@ -172,8 +172,8 @@ export class ExoHuntSession {
   /** Bytes that this version cannot read are never replaced. */
   private locked = false;
 
-  constructor(private readonly store: Store | null = browserStore()) {
-    this.body = new ExoBodySession(store);
+  constructor(private readonly store: Store | null = browserStore(), body = new ExoBodySession(store)) {
+    this.body = body;
     let raw: string | null = null;
     try { raw = store?.getItem(EXO_HUNT_KEY) ?? null; } catch { this.unsaved = true; }
     const slot = readExoHuntState(raw);
@@ -505,8 +505,10 @@ export class ExoHuntSession {
     if (this.locked || !this.store) return !this.locked;
     try {
       const current = this.store.getItem(EXO_HUNT_KEY);
-      // Someone who never set foot on a distant world leaves no trace of a hunt.
-      if (current === null && !this.hunt.save.tick) return true;
+      // Even at tick zero the infirmary can spend or supply a kit. A visit
+      // with no change of any kind must leave the register untouched.
+      if (current === null && !this.hunt.save.tick &&
+          JSON.stringify(this.hunt.save) === JSON.stringify(newExoHuntState())) return true;
       const text = encodeExoHuntState(this.hunt.save, current);
       if (text !== null && text !== current) this.store.setItem(EXO_HUNT_KEY, text);
       this.unsaved = text === null;

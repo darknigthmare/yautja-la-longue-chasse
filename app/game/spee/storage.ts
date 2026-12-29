@@ -25,6 +25,7 @@ const TRACKING = 'spee/local-v4/' + TERRAIN;
 const EXPLORATION = 'spee/local-v3/' + TERRAIN;
 const EARTH_ONLY = 'spee/local-v2/' + TERRAIN;
 const PREVIOUS = [RIVIERA, TRACKING, EXPLORATION, EARTH_ONLY, 'spee/local-v1', 'spee/local-v1/' + TERRAIN];
+import {RECORD_BYTES,recordSize,type PersonalRecords} from './personalRecords';
 export const MAX_SPEE_BYTES = 512 * 1024;
 const encoder = new TextEncoder();
 const invalid = () => new Error('Données SPEE invalides ou incomplètes. Le fichier est conservé.');
@@ -32,19 +33,21 @@ const validId = (id: unknown): id is string => typeof id === 'string' && /^[a-zA
 
 type Preview = { slotId: string; revision: number; state: SpeeState; migrated: boolean };
 
-function checkSize(text:string,pages?:SystemPage[],beforeParse=false) {
+function checkSize(text:string,pages?:SystemPage[],records?:PersonalRecords,beforeParse=false) {
   if(typeof text!=='string')throw invalid();
-  // Only the archive earns extra space. Arbitrary data or an oversized
-  // live scene must still fail the original 512 KiB contract.
-  const limit=MAX_SPEE_BYTES+(beforeParse&&text.includes('"systemArchive"')?SHELF_BYTES:
+  // Only bytes actually present in the two validated sections earn space.
+  // Overlong scenes must still fail the original 512 KiB contract.
+  const extra=beforeParse&&text.includes('"records"')?RECORD_BYTES:
+    records?Math.min(RECORD_BYTES,recordSize(records)):0;
+  const limit=MAX_SPEE_BYTES+extra+(beforeParse&&text.includes('"systemArchive"')?SHELF_BYTES:
     Array.isArray(pages)?Math.min(SHELF_BYTES,archiveSize(pages)):0);
   if(text.length>limit||encoder.encode(text).length>limit)
-    throw new Error('Limite SPEE dépassée · mission 512 Kio et systèmes archivés 6 Mio.');
+    throw new Error('Limite SPEE dépassée · mission 512 Kio, registres 4 Mio et systèmes archivés 6 Mio.');
 }
 
 // Keep unknown fields out of portable files, including values inherited from
 // a different game mode. The simulation owns the actual gameplay constraints.
-const shape = {...createSpeeState(),space:undefined,sortie:undefined,solarCuts:undefined,watch:undefined,guests:undefined,bay:undefined,stable:undefined,racing:undefined,civic:undefined,provinces:undefined,survivor:undefined,kennel:undefined,pursuit:undefined,shipDamage:undefined,shipLife:undefined,hullWalk:undefined,underway:undefined};
+const shape = {...createSpeeState(),space:undefined,sortie:undefined,solarCuts:undefined,watch:undefined,guests:undefined,bay:undefined,stable:undefined,racing:undefined,civic:undefined,provinces:undefined,survivor:undefined,records:undefined,kennel:undefined,pursuit:undefined,shipDamage:undefined,shipLife:undefined,hullWalk:undefined,underway:undefined};
 function checkState(state: unknown, legacy=false): asserts state is SpeeState {
   const known = (obj: object, model: object) => Object.keys(obj).every(k => Object.hasOwn(model, k));
   if (!isSpeeState(state) || !known(state, shape) || !known(state.manifest, shape.manifest) ||
@@ -112,17 +115,17 @@ async function encode(profileId: string, slotId: string, revision: number, state
     schema: SCHEMA, worldKey: WORLD, catalog: CATALOG, profileId, slotId,
     revision, activeGameSeconds: state.time, payload: state,
   });
-  checkSize(body,state.space?.systemArchive);
+  checkSize(body,state.space?.systemArchive,state.records);
   const text = JSON.stringify({ ...JSON.parse(body), sha256: await digest(body) });
-  checkSize(text,state.space?.systemArchive);
+  checkSize(text,state.space?.systemArchive,state.records);
   return text;
 }
 
 async function decode(text: string, profileId: string, expectedSlot?: string): Promise<Preview> {
-  checkSize(text,undefined,true);
+  checkSize(text,undefined,undefined,true);
   let data;
   try { data = JSON.parse(text); } catch { throw invalid(); }
-  if(text.length>MAX_SPEE_BYTES/3)checkSize(text,data?.payload?.space?.systemArchive);
+  if(text.length>MAX_SPEE_BYTES/3)checkSize(text,data?.payload?.space?.systemArchive,data?.payload?.records);
   if (data?.schema !== SCHEMA) throw new Error('Format ou version SPEE non pris en charge.');
   if (data.profileId !== profileId) throw new Error('Ce fichier appartient à un autre profil SPEE.');
   const migrated = PREVIOUS.includes(data.catalog);

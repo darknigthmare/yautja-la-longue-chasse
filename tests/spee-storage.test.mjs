@@ -200,17 +200,22 @@ test('IndexedDB serializes two tabs, rotates backups, refuses corrupt saves and 
       }), /changé/);
 
       const revisions = await a.evaluate(async () => {
-        const next = { ...window.initial, time: 3 };
+        const guard = {version:1,guard:30};
+        const records = {version:1,entries:{'spee.exo.exposure':guard}};
+        const next = { ...window.initial, time: 3, records };
         const first = window.store.save(next);
         next.time++;
+        guard.guard=40;
         const second = window.store.save(next);
         next.time++;
+        guard.guard=50;
         return Promise.all([first, second]);
       });
       assert.deepEqual(revisions, [2,3]);
       assert.equal((await b.evaluate(() => window.store.load())).time, 4);
       const backup = await a.evaluate(() => window.store.previousCopy());
       assert.equal(JSON.parse(backup).payload.time, 3);
+      assert.equal(JSON.parse(backup).payload.records.entries['spee.exo.exposure'].guard,30);
 
       // Inject failures after the read, both before and after the write request.
       for (const fault of ['QuotaExceededError', 'abort']) {
@@ -222,12 +227,18 @@ test('IndexedDB serializes two tabs, rotates backups, refuses corrupt saves and 
             this.transaction.abort();
             return request;
           };
-          try { return await window.store.save({ ...window.initial, time: 5 }); }
+          const records={version:1,entries:{
+            'spee.exo.exposure':{version:1,guard:50},
+            'spee.exo.first-outing':{version:1,phase:'done',read:0,hurt:0,result:null}
+          }};
+          try { return await window.store.save({ ...window.initial, time: 5, records }); }
           catch (error) { return error.message; }
           finally { IDBObjectStore.prototype.put = put; }
         }, fault);
         assert.match(message, /insuffisant|indisponible/);
-        assert.equal((await b.evaluate(() => window.store.load())).time, 4);
+        const intact=await b.evaluate(() => window.store.load());
+        assert.equal(intact.time, 4);
+        assert.deepEqual(intact.records.entries,{'spee.exo.exposure':{version:1,guard:40}});
         assert.equal(await b.evaluate(() => window.store.previousCopy()), backup);
       }
 
@@ -237,6 +248,7 @@ test('IndexedDB serializes two tabs, rotates backups, refuses corrupt saves and 
       const copy = await b.evaluate(t => window.store.importCopy(t), backup);
       assert.notEqual(copy.slotId, 'main');
       assert.equal(copy.state.time, 3);
+      assert.equal(copy.state.records.entries['spee.exo.exposure'].guard,30);
       assert.equal((await a.evaluate(id => window.store.load(id), copy.slotId)).time, 3);
       assert.deepEqual(await b.evaluate(() => window.spee.createSpeeStore('other').listSlots()), []);
       assert.equal((await a.evaluate(() => window.store.load())).time, 4);

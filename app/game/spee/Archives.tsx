@@ -7,11 +7,13 @@ import {starSystem} from './starCatalog';
 import type {PageInfo} from './systemVolume';
 import type { Register } from './earthRegister';
 import {archiveSize,systemReport} from './systemMemory';
+import {personalSummary} from './personalRecords';
 import styles from './Archives.module.css';
 
 type Props = {
   store: SpeeStore;
   state: SpeeState;
+  forArchive?: () => SpeeState;
   register?: Register;
   onLoad: (state: SpeeState, register?: Register, localResume?:boolean) => void;
   onBusy?: (busy: boolean) => void;
@@ -120,7 +122,15 @@ function Worlds({state,store,sample,count}:Shelf){
   </details>;
 }
 
-export default function Archives({ store, state, register, onLoad, onBusy }: Props) {
+function HunterRecords({state}:{state:SpeeState}) {
+  const personal = personalSummary(state.records);
+  if (!personal?.count) return null;
+  return <p data-hunt-records={personal.count}>
+    Honneur {personal.honor} · Trophées {personal.trophies} · Mondes étudiés {personal.worlds}
+  </p>;
+}
+
+export default function Archives({ store, state, register, onLoad, onBusy, forArchive }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const importButton = useRef<HTMLButtonElement>(null);
@@ -172,7 +182,7 @@ export default function Archives({ store, state, register, onLoad, onBusy }: Pro
   }
 
   async function download(whole = false) {
-    const file=await store.exportFile(state,whole?register:undefined);
+    const file=await store.exportFile(forArchive?.()??state,whole?register:undefined);
     const link = document.createElement('a');
     link.href = URL.createObjectURL(file);
     link.download = (whole ? 'spee-expedition-' : 'spee-') + store.slotId + '-r' + (store.revision || 1) + (file.type==='application/json'?'.json':'.spee');
@@ -200,6 +210,7 @@ export default function Archives({ store, state, register, onLoad, onBusy }: Pro
         <h2>Sauvegardes SPEE</h2>
         <small>{slotName(store.slotId)} · {store.revision ? 'révision ' + store.revision : 'non enregistrée'}</small>
       </div>
+      {!preview&&<HunterRecords state={state}/>}
       {!preview&&<Worlds key={store.slotId} state={state} store={store}/>}
       <fieldset className={styles.actions} disabled={busy || !!preview}>
         {slots.length > 0 && (
@@ -230,13 +241,14 @@ export default function Archives({ store, state, register, onLoad, onBusy }: Pro
               void run(() => inspect(file));
             }} />
           {register && <button type="button" data-spee-action="save-all" onClick={() => run(() => download(true))}>Expédition complète ↓</button>}
-          <small>Mission active · 512 Kio. Les mondes utilisent l’espace disponible. Garde une copie JSON ou .spee hors du navigateur.</small>
+          <small>Mission active · 512 Kio. Registres du chasseur · 4 Mio. Les mondes utilisent l’espace disponible. Garde une copie JSON ou .spee hors du navigateur.</small>
         </div>
       </fieldset>
       {preview && (
         <div className={styles.preview}>
           <h3 ref={title} tabIndex={-1}>Aperçu · {slotName(preview.slotId)} · révision {preview.revision}</h3>
           <p>{describe(preview.state)}</p>
+          <HunterRecords state={preview.state}/>
           <Worlds state={preview.state} sample={preview.worldSample} count={preview.worldCount}/>
           {preview.migrated && <small>Ancienne sauvegarde adaptée au vol par vaisseau.</small>}
           <small>La mission d’origine reste disponible. La copie devient la partie active.</small>

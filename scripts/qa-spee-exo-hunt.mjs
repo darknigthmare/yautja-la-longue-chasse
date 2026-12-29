@@ -40,7 +40,7 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   const context=await browser.newContext({viewport:{width:size[0],height:size[1]},hasTouch:touch,isMobile:touch,
     reducedMotion:reduced?'reduce':'no-preference',serviceWorkers:'block'});
   const page=await context.newPage();
-  page.setDefaultTimeout(20000);pages.set(name,page);
+  page.setDefaultTimeout(Number(process.env.SPEE_QA_TIMEOUT)||20000);pages.set(name,page);
   page.on('pageerror',e=>errors.push(name+' · '+e.message));
   page.on('response',r=>{if(r.status()===404)console.log('404',new URL(r.url()).pathname);});
   page.on('console',m=>{if(m.type()==='error')errors.push(name+' · '+m.text().slice(0,300));});
@@ -137,7 +137,7 @@ async function open(name,{size:full=[1280,720],touch=false,reduced=false,preview
   };
   // Timed fights run on the light tier: software rendering must not decide them.
   const start=async stage=>{await page.evaluate(s=>window.speeStage(s),{quality:process.env.SPEE_QA_QUALITY||'eco',...stage});await mount();};
-  const save=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.hunt')));
+  const save=()=>page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.hunt')));
   /** Freeze a gesture that lasts a tenth of a second. */
   const gesture=async (press,name,label)=>{
     await page.evaluate(s=>window.speeHold(s),'[data-hunt-gesture='+name+']');
@@ -245,7 +245,7 @@ async function reserveHunt(id,name,views,then){
   const wait=s=>page.locator(s).first().waitFor({state:'attached'});
   await page.evaluate(s=>window.speeAboard(s),{x:-19.4,z:129.8,yaw:2.52});await page.evaluate(()=>window.speeMount());
   await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1200);
-  const purse=()=>page.evaluate(()=>localStorage.getItem('spee.exo.hunt')),before=await purse();
+  const purse=()=>page.evaluate(async()=>await window.speeRecord('spee.exo.hunt')),before=await purse();
   await page.getByText('Conseil de la réserve').first().waitFor();await key('e');await wait('[data-reserve="council"]');await pause(800);
   await page.locator(`[data-reserve-world="${id}"]`).click();await page.locator('[data-reserve-prey="marek-toll"]').click();await page.locator('[data-reserve-prey="ilya-rhen"]').click();
   await page.getByLabel('Avance laissée').selectOption('0');await g.shot('219-conseil-'+id);
@@ -275,7 +275,7 @@ async function reserveHunt(id,name,views,then){
 async function arenaNight(){
   const g=await open('arene'),{page,key,pause}=g;page.setDefaultTimeout(120000);
   const wait=s=>page.locator(s).first().waitFor({state:'attached'}),stand=(at,look,rest=1800)=>page.evaluate(([a,l])=>window.speeReserve.stand(a[0],a[1],l),[at,look]).then(()=>pause(rest));
-  const honour=()=>page.evaluate(()=>{const v=localStorage.getItem('spee.exo.hunt');return v?JSON.parse(v).honor:0;}),before=await honour();
+  const honour=()=>page.evaluate(async()=>{const v=await window.speeRecord('spee.exo.hunt');return v?JSON.parse(v).honor:0;}),before=await honour();
   await page.evaluate(s=>window.speeAboard(s),{x:19.4,z:129.8,yaw:-2.52});await page.evaluate(()=>window.speeMount());
   await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1200);
   await page.getByText('Descendre à la Fosse').first().waitFor();await key('e');await wait('[data-arena="ground"]');await pause(3000);await g.shot('250-route-des-noms');
@@ -292,7 +292,7 @@ async function arenaNight(){
     if(['tell','strike'].includes(s.mode))await key(' ');else await key('f');await pause(180);
   }
   await wait('[data-arena="won"][role="dialog"]');await pause(800);await g.shot('260-victoire');
-  const log=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.arena')));assert.equal(log.won,1);assert.equal(await honour(),before);
+  const log=await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.arena')));assert.equal(log.won,1);assert.equal(await honour(),before);
   await page.getByRole('button',{name:'Revenir au conseil'}).click();await wait('[data-event="rang-1-relais"]:enabled');await page.getByRole('button',{name:'Rester sur le sable'}).first().click();
   await stand([-5,12],[4,-14]);await g.shot('261-cercle-et-cube');await stand([0,6],[0,-28]);await g.shot('262-tribune');await page.evaluate(()=>window.speeReserve.face(-62,64,'reserve-lune'));await pause(1800);await g.shot('263-lune');await stand([9,103],[0,91]);await g.shot('264-entrainement');await stand([3,95],[0,91]);await wait('[data-arena-hears]');
   await key('e');await wait('[data-arena="council"]');await page.locator('[data-arena-leave]').click();await wait('[data-spee="hangar"]');await pause(900);await g.shot('265-retour');await g.context.close();
@@ -509,7 +509,7 @@ const scenes={
       await page.locator('[data-arm=great-axe]').click();await page.locator('[data-arm=great-axe][data-worn]').waitFor();
       await page.locator('[data-arm=scimitar]').click();await page.locator('[data-arm=scimitar][data-worn]').waitFor();
       await page.locator('[data-arm=great-bow]').click();await page.locator('[data-arm=great-bow][data-worn]').waitFor();await g.shot('244-ratelier-choix-'+name);
-      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.arsenal'))),{version:2,main:'great-axe',wrist:'scimitar',caster:'jungle-caster',ranged:'great-bow'});
+      assert.deepEqual(await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.arsenal'))),{version:2,main:'great-axe',wrist:'scimitar',caster:'jungle-caster',ranged:'great-bow'});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await g.context.close();
     }
@@ -524,7 +524,7 @@ const scenes={
       await g.shot('260-chasseurs-'+name);
       const ids=await page.locator('[data-hunter]').evaluateAll(l=>l.map(e=>e.dataset.hunter)),id=process.env.SPEE_QA_CHASSEUR??ids[6];
       await page.locator('[data-hunter='+id+']').click();await page.locator('[data-hunter='+id+'][data-worn]').waitFor();
-      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.hunter'))),{version:1,hunter:id});
+      assert.deepEqual(await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.hunter'))),{version:1,hunter:id});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await g.shot('261-chasseur-choisi-'+name);
       await page.keyboard.press('Escape');await g.pause?.(900);await g.shot('262-chasseur-terrain-'+name);
@@ -656,8 +656,8 @@ const scenes={
     // A fresh predator leaves the hunter on the ground: it gets its name there.
     const n=await open('rivale-nee');
     await n.start({...home,third:true,animals:[{...stalker(9),niche:'alpha'}],surveyed:['alpha'],hunt:{health:14}});
-    await n.page.waitForFunction(()=>localStorage.getItem('spee.exo.rivals'),null,{timeout:90000,polling:100});
-    const [born]=await n.page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.rivals')).beasts);
+    await n.page.waitForFunction(async()=>await window.speeRecord('spee.exo.rivals'),null,{timeout:90000,polling:100});
+    const [born]=await n.page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.rivals')).beasts);
     assert.equal(born.origin,'victor');assert.equal(born.wins,1);await n.shot('213-rivale-nommee');await n.context.close();
   },
   async lancer(){
@@ -740,12 +740,12 @@ const scenes={
   },
   async recolte(){
     // Dig one outcrop, read the bag far from the ship, then forge on the deck.
-    const g=await open('recolte'),{page}=g,gear=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')));
+    const g=await open('recolte'),{page}=g,gear=()=>page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.gear')));
     page.setDefaultTimeout(40000);
     await g.start({...home,third:false,vein:true,animals:[]});
     await page.locator('[data-exo-action="harvest"]').waitFor();await g.turn(0,-.3,.3);await g.pause(200);await g.shot('60-filon');
     await g.key('t');await g.key('t');await g.key('t');await g.at('[data-hunt-vision=relief]');await g.pause(300);await g.shot('61-releve');
-    await g.key('e');await page.waitForFunction(()=>localStorage.getItem('spee.exo.gear'));
+    await g.key('e');await page.waitForFunction(async()=>await window.speeRecord('spee.exo.gear'));
     const dug=await gear(),n=Object.values(dug.bag).reduce((a,b)=>a+b,0);
     assert.equal(dug.taken.length,1);assert.ok(n>0);
     assert.equal(await page.locator('[data-exo-action="harvest"]').count(),0);await g.shot('62-extrait');
@@ -763,7 +763,7 @@ const scenes={
     await ship.getByRole('button',{name:'Équipement',exact:true}).click();
     await ship.locator('[data-gear=coil]').getByRole('button',{name:'Forger'}).click();await ship.locator('[data-gear=coil][data-owned=true]').waitFor();
     await deck.shot('64-forge');
-    const made=await ship.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')));assert.deepEqual(made.gear,['coil']);assert.deepEqual(made.bag,{metal:5,crystal:3,resin:4});
+    const made=await ship.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.gear')));assert.deepEqual(made.gear,['coil']);assert.deepEqual(made.bag,{metal:5,crystal:3,resin:4});
     await deck.context.close();
   },
   async recoltetactile(){
@@ -781,7 +781,7 @@ const scenes={
   },
   async camp(){
     // A talk at someone's fire, then a shelter of one's own under a night sky.
-    const g=await open('camp'),{page}=g,book=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.camp')));
+    const g=await open('camp'),{page}=g,book=()=>page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.camp')));
     page.setDefaultTimeout(40000);
     const who=process.env.SPEE_QA_WHO||'varekh',sky={biome:'jungle',sun:-.18,cover:.3};
     await g.start({...home,sky,fire:who,animals:[],third:true,quality:'high',gear:{bag:{metal:4,crystal:2,resin:5},gear:[]}});
@@ -794,20 +794,20 @@ const scenes={
     const own=await open('camp-abri'),p=own.page;p.setDefaultTimeout(40000);
     await own.start({...home,sky,fire:'none',animals:[],third:true,quality:'high',hunt:{health:40,kits:1,charge:20},gear:{bag:{metal:4,crystal:2,resin:5},gear:[]}});
     await p.locator('[data-exo-action="camp"]').waitFor();await own.key('k');
-    await p.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.camp')||'{}').camp);await own.pause(500);await own.shot('83-camp');
-    const bag=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')).bag);
+    await p.waitForFunction(async()=>JSON.parse(await window.speeRecord('spee.exo.camp')||'{}').camp);await own.pause(500);await own.shot('83-camp');
+    const bag=()=>p.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.gear')).bag);
     assert.deepEqual(await bag(),{metal:2,crystal:2,resin:2});
     await p.keyboard.down('w');await own.pause(900);await p.keyboard.up('w');
     await p.locator('[data-exo-action="rest"]').waitFor();await own.key('e');await p.waitForFunction(()=>document.querySelector('[data-hunt-health]')?.dataset.huntHealth==='100');
     assert.equal((await bag()).resin,1);await own.shot('84-veille');
-    await own.key('k');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.camp')).camp===null);
+    await own.key('k');await p.waitForFunction(async()=>JSON.parse(await window.speeRecord('spee.exo.camp')).camp===null);
     assert.equal((await bag()).metal,4);
     await own.context.close();
   },
   /** The wreck: the mask is read, the charge is set, the ground is bare. */
   async effacer(){
     const sky={biome:'jungle',sun:.5,cover:.4},base={...home,sky,animals:[],third:true,quality:'high',gear:{bag:{metal:0,crystal:0,resin:3},gear:[]}};
-    const g=await open('effacer'),{page}=g,step=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.missions')).active.step);page.setDefaultTimeout(60000);
+    const g=await open('effacer'),{page}=g,step=()=>page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.missions')).active.step);page.setDefaultTimeout(60000);
     await g.start({...base,errand:{kind:'wreck',step:'read',from:'body',distance:1.5,side:1.2}});
     await page.locator('[data-exo-action="errand"]').waitFor();await g.pause(500);await g.shot('410-corps');await g.key('e');
     for(let i=0;i<3;i++){await g.pause(i?1500:2200);await page.locator('[data-mission-memory="'+i+'"]').waitFor();await g.shot('411-memoire-'+(i+1));await g.key('e');}
@@ -826,7 +826,7 @@ const scenes={
     await g.start({...home,sky:{biome:'jungle',sun:.4,cover:.3},animals:[],third:true,quality:'high',gear:{bag:{metal:0,crystal:0,resin:3},gear:[]},errand:{kind:'kin',step:'tend',from:'body',distance:2.6,side:.5,ship:17}});
     await page.locator('[data-exo-action="errand"]').waitFor();await g.pause(500);await g.shot('420-blesse');await g.key('e');
     await until(g,'ship');await g.pause(1200);await g.shot('421-il-marche');
-    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')).bag.resin),1);
+    assert.equal(await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.gear')).bag.resin),1);
     await until(g,'report');await g.shot('422-a-bord');await g.context.close();
   },
   /** The board in the book, then the same gestures under a thumb. */
@@ -923,7 +923,7 @@ const scenes={
     }
     await page.locator('[data-duel-note]').waitFor();await g.pause(250);await g.shot('75-victoire');
     console.log(JSON.stringify(last));
-    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.star.duels'))),gear=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.gear')));
+    const saved=await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.star.duels'))),gear=await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.gear')));
     assert.equal(saved?.wins.length,1);assert.equal(gear.bag.metal,2);
     await g.context.close();
   },
@@ -1036,7 +1036,7 @@ const scenes={
     const wait=s=>page.locator(s).first().waitFor({state:'attached'});
     await page.evaluate(s=>window.speeAboard(s),{x:0,z:133.4,yaw:Math.PI});await page.evaluate(()=>window.speeMount());
     await wait('[data-spee="atlas"]');await page.locator('[data-spee-action="interact"]').click();await pause(1500);
-    const purse=()=>page.evaluate(()=>localStorage.getItem('spee.exo.hunt')),before=await purse();
+    const purse=()=>page.evaluate(async()=>await window.speeRecord('spee.exo.hunt')),before=await purse();
     await page.keyboard.down('w');await page.getByText('Conseil de guerre').first().waitFor();await page.keyboard.up('w');await g.shot('210-porte-de-guerre');
     await key('e');await page.getByRole('button',{name:'Siège d’entraînement'}).click();await wait('[data-siege="briefing"]');await pause(2500);await g.shot('211-conseil');
     await page.getByRole('button',{name:'Lancer l’assaut'}).click();await wait('[data-siege="approche"]');
@@ -1045,7 +1045,7 @@ const scenes={
     await key('t');await page.locator('[data-shelter]:not([data-shelter=unread])').first().waitFor({state:'attached'});await g.shot('213-balayage');
     await key('g');await page.locator('[data-war=cloak][aria-pressed=true]').waitFor();
     await key('x');await page.getByText('Appuie de nouveau').waitFor();await key('x');await wait('[data-siege="retreat"]');await g.shot('214-compte-rendu');
-    const war=await page.evaluate(()=>JSON.parse(localStorage.getItem('yautja-spee-war-v1')));
+    const war=await page.evaluate(async()=>JSON.parse(await window.speeRecord('yautja-spee-war-v1')));
     assert.equal(war.sieges.length,1);assert.equal(war.sieges[0].outcome,'retreat');
     await page.getByRole('button',{name:'Revenir au vaisseau'}).click();await wait('[data-spee="hangar"]');await pause(1200);await g.shot('215-retour');
     assert.equal(await purse(),before);
@@ -1194,7 +1194,7 @@ const scenes={
       await page.keyboard.down('e');await during(18,'248-corde-lancee');await during(62,'249-corps-hisse');await page.waitForFunction(()=>document.querySelector('[data-rites]')?.dataset.rites!=='hang',null,{timeout:60000});await page.keyboard.up('e');
     }
     await pause(500);await g.shot('250-se-balance');await pause(9000);await g.shot('251-suspendu');
-    const row=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.rites'))?.bodies[0]);report.hung=row;assert.ok(!row||row.high>2.7);
+    const row=await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.rites'))?.bodies[0]);report.hung=row;assert.ok(!row||row.high>2.7);
     await g.context.close();
   },
   /** At the bench: clean a piece by its signs, wear three, and look at them on the hunter. */
@@ -1213,7 +1213,7 @@ const scenes={
     await pause(1500);await g.shot('255-piece-propre');await page.getByRole('button',{name:'Poser la pièce'}).click();await page.getByText('Pièce nettoyée').waitFor();
     await page.locator('[data-piece="horn"]').getByRole('button',{name:'Porter'}).click();await wait('[data-bench-worn="3"]');await g.shot('256-trois-portes');
     await page.getByRole('button',{name:'Quitter l’atelier'}).click();await wait('[data-spee="hangar"]');await pause(500);await g.shot('257-pare-de-trois');
-    const kept=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.rites')));assert.equal(kept.pieces.filter(p=>p.worn).length,3);assert.equal(kept.pieces.filter(p=>p.state==='raw').length,0);
+    const kept=await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.rites')));assert.equal(kept.pieces.filter(p=>p.worn).length,3);assert.equal(kept.pieces.filter(p=>p.state==='raw').length,0);
     await g.context.close();
   },
   async passerelle(){await clanRooms(['passerelle','hall']);},
@@ -1278,7 +1278,7 @@ const scenes={
     assert.ok(await page.locator('[data-stela] svg[aria-label="signe inconnu"]').count()>0);
     await g.shot('37-lecture');
     await key('e');await page.locator('[data-stela]').waitFor({state:'detached'});
-    const kept=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.ruins')));
+    const kept=await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.ruins')));
     assert.equal(kept.visits[0].read.length,1);
     await g.context.close();
   },
@@ -1323,7 +1323,7 @@ const scenes={
     // Promise on the deck, then a kept word: accept, reload the page with the deed done, report.
     const g=await open('appels'),{page,pause}=g;
     page.setDefaultTimeout(40000);
-    const calls=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.calls')));
+    const calls=()=>page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.calls')));
     const aboard=async()=>{
       await page.evaluate(()=>window.speeMount());await page.locator('[data-spee-action="interact"]').click();
       await page.locator('[data-spee-action="trophies"]').click();
@@ -1463,7 +1463,7 @@ const scenes={
     await g.start({...home,city:{style,sun:-.4,at:[5,2.6],look:[5,8]},animals:[],third:true,quality:'high',hunt:{health:100,kits:3}});
     await page.locator('[data-exo-action=consult]').waitFor();await g.shot('200-borne');
     await g.key('e');await page.locator('[data-city-notice]').waitFor();await g.shot('201-avis');
-    await g.key('e');await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.cities')||'{}').contract);
+    await g.key('e');await page.waitForFunction(async()=>JSON.parse(await window.speeRecord('spee.exo.cities')||'{}').contract);
     await page.keyboard.down('s');await page.locator('[data-city-wanted]').waitFor();await g.pause(500);await page.keyboard.up('s');await g.pause(400);await g.shot('202-piste');
     report.avis=await page.evaluate(()=>({...document.querySelector('[data-city-wanted]').dataset}));
     await g.context.close();
@@ -1487,7 +1487,7 @@ const scenes={
     const g=await open('citetactile',{size:[390,844],touch:true}),{page}=g;page.setDefaultTimeout(60000);
     await g.start({...home,city:{style:'ivoire',sun:.45,at:[5,2.6],look:[5,8]},animals:[],quality:'eco'});
     await page.locator('[data-exo-action=consult]').tap();await page.locator('[data-city-notice]').waitFor();await g.shot('207-avis-390');
-    await page.locator('[data-city-notice] button').tap();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.cities')||'{}').contract);
+    await page.locator('[data-city-notice] button').tap();await page.waitForFunction(async()=>JSON.parse(await window.speeRecord('spee.exo.cities')||'{}').contract);
     await g.pause(400);await g.shot('208-apres-390');report.citetactile=await g.overlaps();
     await g.context.close();
   },
@@ -1582,7 +1582,7 @@ const scenes={
       const g=await open('page-compagnons',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(90000);await g.start({...near,party:['vek'],animals:[],hunt:{health:100,kits:1}});
       await page.keyboard.press('l');await page.getByRole('button',{name:'Chasseur',exact:true}).click();await g.pause(400);await g.shot('276-page');
       await page.locator('[data-partner-ask=saar]').click();await page.locator('[data-partner-ask=saar][aria-pressed=true]').waitFor();
-      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.party'))),{version:1,along:['saar','vek']});await g.context.close();
+      assert.deepEqual(await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.party'))),{version:1,along:['saar','vek']});await g.context.close();
     }
     if(pick.includes('tactile'))for(const [name,size] of [['portrait',[390,844]],['couche',[844,390]]]){
       const g=await open('compagnons-'+name,{size,touch:true}),{page}=g;page.setDefaultTimeout(120000);await g.start({...near,party:null,quality:'eco',animals:[],hunt:{health:100,kits:1}});await there(page);
@@ -1639,7 +1639,7 @@ const scenes={
         await g.pause(500);await g.shot('405-cratere-jour');
         await page.keyboard.down('w');await page.locator('[data-exo-action=harvest]').waitFor({state:'attached'});await page.keyboard.up('w');await g.shot('406-ramasser');
         await g.key('e');await page.locator('[data-exo-action=harvest]').waitFor({state:'detached'});await g.pause(300);await g.shot('407-pris');
-        const raw=JSON.parse(await page.evaluate(()=>localStorage.getItem('spee.exo.events')));assert.equal(raw.taken.length,1);
+        const raw=JSON.parse(await page.evaluate(async()=>await window.speeRecord('spee.exo.events')));assert.equal(raw.taken.length,1);
       }
       await g.context.close();
     }
@@ -1701,7 +1701,7 @@ const scenes={
   },
   /** A plant that feels steps: it warns, strikes, is cut down and kept as a specimen. */
   async plantes(){
-    const g=await open('plantes',{size:[1280,720]}),{page}=g,book=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.naturalist')||'null'));
+    const g=await open('plantes',{size:[1280,720]}),{page}=g,book=()=>page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.naturalist')||'null'));
     page.setDefaultTimeout(60000);
     await g.start({...home,sky:{biome:process.env.SPEE_QA_BIOME||'jungle',sun:.6,cover:.3},snare:process.env.SPEE_QA_PLANT||'any',animals:[],third:false,quality:'high',hunt:{health:100,kits:1}});
     await page.locator('[data-snare]').waitFor();await g.pause(300);await g.shot('110-plante');
@@ -1712,7 +1712,7 @@ const scenes={
     for(let i=0;i<30&&!await page.locator('[data-snare-gather]').count();i++){await g.key('f');await g.pause(500);}
     await page.locator('[data-snare-gather]').waitFor();await g.shot('112-abattue');
     await page.keyboard.down('e');await page.locator('[data-snare-gather]').waitFor({state:'detached'});await page.keyboard.up('e');
-    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.naturalist')||'{}').flora?.length===1);
+    await page.waitForFunction(async()=>JSON.parse(await window.speeRecord('spee.exo.naturalist')||'{}').flora?.length===1);
     const kept=await book();assert.equal(kept.flora[0].count,1);assert.equal(kept.cut.length,1);
     await g.key('l');await page.getByRole('button',{name:'Herbier'}).click();await page.locator('[data-book-flora]').waitFor();await g.shot('113-herbier');
     await g.context.close();
@@ -1723,7 +1723,7 @@ const scenes={
     const g=await open('hameau',{size:[1280,720]}),{page}=g;page.setDefaultTimeout(60000);
     await g.start({...home,sky,hamlet:27,animals:[],third:false,quality:'high'});
     await page.locator('[data-hamlet-range]').waitFor();await g.pause(500);await g.shot('120-toits');
-    await page.keyboard.down('w');await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.naturalist')||'{}').met?.length===1);await page.keyboard.up('w');
+    await page.keyboard.down('w');await page.waitForFunction(async()=>JSON.parse(await window.speeRecord('spee.exo.naturalist')||'{}').met?.length===1);await page.keyboard.up('w');
     await g.pause(300);await g.shot('121-rencontre');
     await g.key('l');await page.getByRole('button',{name:'Peuples'}).click();await page.locator('[data-book-people]').waitFor();await g.shot('122-peuples');
     await g.context.close();
@@ -1746,7 +1746,7 @@ const scenes={
     page.setDefaultTimeout(90000);
     await g.start({...home,sky:{biome,sun:.5,cover:.35,titan:plan},titan:{plan,distance:+(process.env.SPEE_QA_RANGE||95),side:1},third:true,quality:'high',animals:[],hunt:{health:100}});
     await page.locator('[data-titan]').waitFor();await g.pause(500);await g.shot('140-'+plan+'-horizon');
-    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('spee.exo.colossi')||'{}').seen?.length===1);
+    await page.waitForFunction(async()=>JSON.parse(await window.speeRecord('spee.exo.colossi')||'{}').seen?.length===1);
     await g.shot('141-'+plan+'-observe');
     await g.key('l');await page.getByRole('button',{name:'Colosses'}).click();await page.locator('[data-book-titan]').waitFor();await g.shot('142-registre');
     await g.context.close();
@@ -1941,7 +1941,7 @@ const scenes={
     let s=await b.fight({until:v=>v.mode==='strike'});await g.shot('253-duel');
     s=await b.fight({until:v=>v.mode==='down'||v.oath==='broken'});report.defi=s;await g.pause(800);await b.face();await g.shot('254-'+(s.oath==='broken'?'parjure':'genou'));
     if(s.oath==='sworn'){await b.reach();await page.keyboard.down('e');await page.waitForFunction(()=>/Duel gagné/.test(document.body.textContent),null,{polling:50});await page.keyboard.up('e');
-      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('spee.exo.banned')||'null'));report.defiSaved=saved;}
+      const saved=await page.evaluate(async()=>JSON.parse(await window.speeRecord('spee.exo.banned')||'null'));report.defiSaved=saved;}
     await g.pause(500);await g.shot('255-fin');
     await g.context.close();
   },
@@ -2091,9 +2091,10 @@ try{
     try{await run();report[name]={...report[name],seconds:(Date.now()-t)/1000};}
     catch(e){
       failed.push(name+' · '+String(e.message).slice(0,300));
-      const page=pages.get(name);
+      const page=pages.get(name)??[...pages].reverse().find(([id,p])=>id.startsWith(name+'-')&&!p.isClosed())?.[1];
+      console.error(String(e.stack).split('\n').slice(0,6).join('\n').slice(0,1100));
       if(page&&!page.isClosed()){
-        failed.push(name+' · '+JSON.stringify(await page.evaluate(()=>({...document.querySelector('[data-hunt-health]')?.dataset}))));
+        failed.push(name+' · '+JSON.stringify(await page.evaluate(()=>({...document.querySelector('[data-hunt-health]')?.dataset,screen:document.body.innerText.slice(0,240)}))));
         await page.screenshot({path:join(output,'echec-'+name+'.jpg'),type:'jpeg',quality:70}).catch(()=>{});
         await page.context().close();
       }

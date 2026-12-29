@@ -46,6 +46,8 @@ import type {ReserveCall} from './ReserveHud';
 import {WarSiegeSession,type WarCall} from './warSiege';
 import {WarSiegeView} from './WarSiegeView';
 import {enterStation,stationAction,stationLook,type StationAction} from './stationInterior';
+import {PersonalShelf,oldRecords} from './personalRecords';
+import {ExoBodySession} from './exoBody';
 import {ExoHuntSession,exoWorldOf} from './exoHuntSession';
 import {CallSlot,acceptCall,callProgress,callRank,dropCall,reportCall} from './exoCalls';
 import type {CallAction} from './ClanCalls';
@@ -255,43 +257,43 @@ export class Expedition {
   private readonly deckGuide=new DeckGuide();
   private sortieNote?:{until:number;text:string};
   private deckNotice?:{until:number;text:string};
-  private readonly hunting=new ExoHuntSession();
+  private hunting!:ExoHuntSession;
   /** Ancient sites of distant worlds: what stands nearby and what has been read. */
-  private readonly ruins=new ExoRuinSession();
+  private ruins!:ExoRuinSession;
   private readonly gear=new ExoGearSession();
-  private readonly camps=new ExoCampSession(this.gear);
-  private readonly missions=new ExoMissionSession(this.gear);
-  private readonly climate=new ExoClimateSession();
-  private readonly dated=new ExoEventSession();
-  private readonly wrath=new ExoWrathSession();
-  private readonly arsenal=new ArsenalSession();
+  private camps!:ExoCampSession;
+  private missions!:ExoMissionSession;
+  private climate!:ExoClimateSession;
+  private dated!:ExoEventSession;
+  private wrath!:ExoWrathSession;
+  private arsenal!:ArsenalSession;
   private readonly hunters=new HunterSession();
-  private readonly wild=new ExoWildSession();
-  private readonly rivals=new ExoRivalSession();
-  private readonly titans=new ExoTitanSession();
+  private wild!:ExoWildSession;
+  private rivals!:ExoRivalSession;
+  private titans!:ExoTitanSession;
   private readonly mounts=new ExoMountSession();
   private readonly bay=new BaySession();
   private readonly hounds=new ExoHoundSession();
-  private readonly party=new ExoPartySession();
+  private party!:ExoPartySession;
   private readonly leaps=new ExoLeapSession();
-  private readonly cities=new ExoCitySession();
-  private readonly duels=new StarDuelSession();
+  private cities!:ExoCitySession;
+  private duels!:StarDuelSession;
   private readonly damage=new StarDamageSession();
-  private readonly finds=new SpaceFindSession();
-  private readonly banned=new ExoBannedSession();
+  private finds!:SpaceFindSession;
+  private banned!:ExoBannedSession;
   private sweeping=false;
   private launching?:DuelSpecial;
   private fleeing=false;
   /** Promises made to the elders of the ship. */
-  private readonly calls=new CallSlot();
-  private readonly hearings=new HearingSlot();
-  private readonly mandates=new ExoMandateSession(this.gear);
+  private calls!:CallSlot;
+  private hearings!:HearingSlot;
+  private mandates!:ExoMandateSession;
   /** What becomes of the bodies, and of what is taken from them. */
-  private rites=new ExoRitesSession();
+  private rites!:ExoRitesSession;
   /** The hunt of a reserve: council in the great hall, then an open country on a real planet. */
   private readonly reserve=new ExoReserveSession();
   /** The arena: its council stands on the ground, not in the hall. */
-  private readonly arena=new ExoArenaSession();
+  private arena!:ExoArenaSession;
   /** The first city: its doors, its people and what they say. */
   private readonly homeland=new ExoHomeSession();
   private readonly visits=new CivicSession();
@@ -303,7 +305,7 @@ export class Expedition {
   /** The siege of the clan war, behind the middle door of the great hall. The ship waits meanwhile. */
   private siege?:{w:WarSiegeSession;view:WarSiegeView;begun:boolean;/** The mark of the war map it was fought for. */order?:WarOrder};
   /** The war of the clans: the map in the hall, then a battle at a time on the ground of its world. */
-  private readonly clash=new ExoWarSession();
+  private clash!:ExoWarSession;
   private table?:{view:WarMapView;clan:string;point?:string;refusal:string;report:WarReport|null};
   private book=false;
   private directory:'earth'|'galaxy'|null=null;
@@ -871,7 +873,7 @@ export class Expedition {
     const log=this.bridge,busy=!!log?.exo&&(this.hunting.hunted(log)||this.hunting.away||this.titans.aloft||this.mounts.breaking);
     if(busy||!this.arsenal.choose(slot,id))return;
     this.hunting.kit=this.arsenal.kit;this.sound.toggled(true);this.refresh();
-    if(rack)void this.save();
+    void this.save();
   }
   private get workshop():Workshop{
     const s=this.state;
@@ -1257,10 +1259,67 @@ export class Expedition {
     this.refresh();
   }
 
+  private connectPersonal(){
+    this.hunting.kit=this.arsenal.kit;this.hunting.gear=this.gear.effects;this.hunting.rites=this.rites;
+    this.damage.say=this.duels.tell;
+    this.climate.say=(text,good)=>this.hunting.tell(text,good);
+    this.hunting.among=air=>this.dated.shade(air);
+    this.world.hunterId=this.hunters.id;this.banned.own=this.hunters.id;this.banned.wrecked=w=>beaten(this.duels.register,w);this.duels.gone=this.banned.fell;
+    this.banned.outcast=()=>!!this.hearings.register.exile;this.banned.sought=this.mandates.seeks;this.mandates.met=()=>this.banned.register;
+    this.banned.chased=()=>pursued(this.hearings.register,this.hunting.hunt.save,mandateTuning.law.after);
+    this.banned.verdict=(what,w)=>{if(what==='law')this.hearings.register=faced(this.hearings.register);else this.mandates.settle(w,what==='bound');};
+  }
+  private personal!:PersonalShelf;
+  get recordsWarning(){return this.personal.warning;}
+  private openPersonal(s:SpeeState,local:boolean) {
+    // Older imports may predate the slot field. Copies have never owned the
+    // old browser keys, including after closing before their first save.
+    const legacy=local&&!this.store.slotId.startsWith('copy-')?oldRecords():null;
+    const shelf=this.personal=new PersonalShelf(s,legacy);
+    this.hunting=new ExoHuntSession(shelf,new ExoBodySession(legacy));
+    this.ruins=new ExoRuinSession(shelf);
+    this.camps=new ExoCampSession(this.gear,shelf);
+    this.missions=new ExoMissionSession(this.gear,shelf);
+    this.climate=new ExoClimateSession(shelf);
+    this.dated=new ExoEventSession(shelf);
+    this.wrath=new ExoWrathSession(shelf);
+    this.arsenal=new ArsenalSession(shelf);
+    this.wild=new ExoWildSession(shelf);
+    this.rivals=new ExoRivalSession(shelf);
+    this.titans=new ExoTitanSession(shelf);
+    this.party=new ExoPartySession(shelf);
+    this.cities=new ExoCitySession(shelf);
+    this.duels=new StarDuelSession(shelf);
+    this.finds=new SpaceFindSession(shelf);
+    this.banned=new ExoBannedSession(shelf);
+    this.calls=new CallSlot(shelf);
+    this.hearings=new HearingSlot(shelf);
+    this.mandates=new ExoMandateSession(this.gear,shelf);
+    this.rites=new ExoRitesSession(shelf);
+    this.clash=new ExoWarSession(shelf);
+    this.arena=new ExoArenaSession(shelf);
+  }
+  /** Pause publishes a frame before its asynchronous save. Read the actual
+   * registers when exporting, even if a disk write has just been refused. */
+  forArchive(){
+    const writes=[
+      this.arena.persist(),
+      this.hunting.persist(),this.ruins.persist(),this.camps.persist(),this.missions.persist(),
+      this.climate.persist(),this.dated.persist(),this.wrath.persist(),this.wild.persist(),
+      this.rivals.persist(),this.titans.persist(),this.party.persist(),this.cities.persist(),
+      this.duels.persist(),this.finds.persist(),this.banned.persist(),this.calls.persist(),
+      this.hearings.persist(),this.mandates.persist(),this.rites.persist(),this.clash.persist(),
+    ];
+    this.personal.check();
+    if(writes.some(ok=>ok===false))throw new Error('Un registre de chasse ne peut pas être enregistré. La version précédente est conservée.');
+    return this.state;
+  }
+
   constructor(canvas:HTMLCanvasElement,private state:SpeeState,readonly store:SpeeStore,
     private publish:(f:Frame)=>void,private fail:(cause:unknown)=>void,initialError:string,private mapWarning='',
     private readonly selectedShipId?:string) {
     prepareHangarHull(state,selectedShipId);
+    this.openPersonal(state,store.revision>0);
     bindSurvivor(state,this.hunting,this.gear,this.hunters,store.revision>0);
     this.damage.bind(state,store.revision>0);this.arena.bind(state);this.reserve.bind(state,store.revision>0);
     this.mounts.bind(state,store.revision>0);this.hounds.bind(state,store.revision>0);
@@ -1280,13 +1339,7 @@ export class Expedition {
       if(this.canPlan&&'id' in point)this.select(point.id===VIADUCT.id?VIADUCT:point as Site);
       else this.probe(point);
     });
-    this.damage.say=this.duels.tell;
-    this.climate.say=(text,good)=>this.hunting.tell(text,good);
-    this.hunting.among=air=>this.dated.shade(air);
-    this.world.hunterId=this.hunters.id;this.banned.own=this.hunters.id;this.banned.wrecked=w=>beaten(this.duels.register,w);this.duels.gone=this.banned.fell;
-    this.banned.outcast=()=>!!this.hearings.register.exile;this.banned.sought=this.mandates.seeks;this.mandates.met=()=>this.banned.register;
-    this.banned.chased=()=>pursued(this.hearings.register,this.hunting.hunt.save,mandateTuning.law.after);
-    this.banned.verdict=(what,w)=>{if(what==='law')this.hearings.register=faced(this.hearings.register);else this.mandates.settle(w,what==='bound');};
+    this.connectPersonal();
     startEarthSources(this.quality==='eco');
     this.world.quality(this.quality);
     this.restoreFreeFlight();
@@ -1618,7 +1671,7 @@ export class Expedition {
       canTransfer:!flight.drop&&!flight.release&&flight.deck!=='tunnel'&&flight.deck!=='train'&&!info.recall.active&&!info.operation.active&&!info.water&&!s.visited&&['hangar','cockpit','orbit'].includes(s.phase)&&!!planetarySite({...flight,altitude:0})}:null;
     const resumeFlight=this.flightBackup?{lat:this.flightBackup.lat,lon:this.flightBackup.lon,altitude:this.flightBackup.altitude}:null;
     const groundPoint=this.onGlobe&&earth&&!this.solarOpen?surfacePoint(pos.lat,pos.lon):null;
-    // Exports are made from the pause frame and must retain the full archive.
+    // Avoid copying the hunter’s records on every HUD update.
     const beacon=s.space&&courier(s.space);
     const hudState=!this.paused&&s.space&&(s.space.derelicts||s.space.biosphere||s.space.systemArchive||s.space.cityMemory)?
       {...s,space:{...s.space,derelicts:beacon?[beacon]:undefined,cityMemory:undefined,systemArchive:undefined,biosphere:biosphereForHud(s.space)}}:s;
@@ -1641,7 +1694,7 @@ export class Expedition {
       practice:raceRefusal(s,this.mounts.racingSeat,this.tournamentRank,true),
       enter:raceRefusal(s,this.mounts.racingSeat,this.tournamentRank,false),
     }:undefined,companion:wild?this.bay.note(s):undefined,aboard,canWalkDeck,far:far?{name:far.star.name,cost:far.star.id===HOME_STAR?STAR_RETURN_COST:starEntryCost(!!s.space!.skiff)}:null,bench:this.rites.open?this.rites.bench():null,rites:wild?this.rites.readout(wild,this.hunting.hunt):null,hall:this.hall?{...this.hall,register:this.reserve.register,warning:this.reserve.warning}:null,reserve:wild?this.reserve.readout(wild):null,arena:wild?this.arena.readout(wild):null,home:wild?this.homeland.readout(wild):null,pit:this.pit?{register:this.arena.register,warning:this.arena.warning,result:this.arena.result}:null,clash:wild?this.clash.readout(wild):null,table:this.table?{clan:this.table.clan,point:this.table.point,refusal:this.table.refusal,report:this.table.report,register:this.clash.register,warning:this.clash.warning}:null,siege:this.siege?{begun:this.siege.begun,...this.siege.w.readout()}:null,duel:stellar?this.duels.readout(stellar):null,damage:stellar?this.damage.readout(stellar,this.gear.register.bag):null,finds:stellar?this.finds.readout(stellar):null,eventBook:this.book?{lived:this.wrath.register.lived.length,followed:this.dated.register.followed.length,stones:this.dated.register.taken.length}:null,findBook:this.book?structuredClone(this.finds.register):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,wrist:wild?{...this.wrist}:null,leap:s.phase==='space'&&s.space?.exo?.onFoot?this.leaps.readout(s.space):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.lode(wild):null,event:wild?this.dated.readout(wild):null,wrath:wild?this.wrath.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,climate:wild?this.climate.readout():null,mission:s.phase==='space'?this.errandAt(s.space):null,mandateBook:this.book?{register:structuredClone(this.mandates.register),met:structuredClone(this.banned.register),order:this.mandates.readout(s.space)?.order??'',warning:this.mandates.warning,locked:this.mandates.locked}:null,missionBook:this.book?{register:structuredClone(this.missions.register),order:this.missions.readout(s.space)?.order??'',warning:this.missions.warning,locked:this.missions.locked}:null,wild:wild?this.outdoors(wild,missionJD(s)):null,banned:wild?this.banned.readout(wild,this.hunting.vision):null,bannedBook:this.book?{register:structuredClone(this.banned.register),warning:this.banned.warning}:null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,mount:wild?this.mounts.readout(wild,this.hunting.hunt):null,hound:wild?this.hounds.readout(wild):null,party:wild?this.party.readout(wild):null,partyBook:this.book?this.party.book():null,kennelBook:this.book?this.hounds.book(exoTrophies(this.hunting.hunt.save).length):null,mountBook:this.book?{list:this.mounts.book(),warning:this.mounts.warning,free:!this.mounts.aloft}:null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
-      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,bookPage:this.bookPage,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.away?'Reprenez d’abord ce que vous avez lancé':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,kinBook:this.book?{id:this.hunters.id,warning:this.hunters.warning}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,summoned:s.phase==='hangar'&&!this.hearings.locked&&summons(this.hearings.register,this.hunting.hunt.save).length>0,honorBook:this.book?{register:structuredClone(this.hearings.register),locked:this.hearings.locked,marks:this.calls.register.done.length}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(hudState),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
+      huntBook:this.book?structuredClone(this.hunting.hunt.save):null,bookPage:this.bookPage,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.away?'Reprenez d’abord ce que vous avez lancé':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,kinBook:this.book?{id:this.hunters.id,warning:this.hunters.warning}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,summoned:s.phase==='hangar'&&!this.hearings.locked&&summons(this.hearings.register,this.hunting.hunt.save).length>0,honorBook:this.book?{register:structuredClone(this.hearings.register),locked:this.hearings.locked,marks:this.calls.register.done.length}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(this.paused?hudState:{...hudState,records:undefined}),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
       visibility:this.counter?this.globalView?.visibilityStats:undefined,
@@ -1762,7 +1815,7 @@ export class Expedition {
   }
   private lay(order?:WarOrder){
     this.table?.view.dispose();this.table=undefined;
-    this.siege={w:new WarSiegeSession(Date.now()>>>0,missionJD(this.state)),view:new WarSiegeView(this.world.hunterId,this.world.still.matches),begun:false,order};
+    this.siege={w:new WarSiegeSession(Date.now()>>>0,missionJD(this.state),this.personal),view:new WarSiegeView(this.world.hunterId,this.world.still.matches),begun:false,order};
   }
   /** All scripted hall departures use the same validated page as a manual descent. */
   private carry(log:SpaceLog,after:()=>void){
@@ -2020,8 +2073,10 @@ export class Expedition {
     this.deckGuide.stop();this.deckNotice=undefined;
     this.descent=this.approaching=undefined;
     this.sortieNote=undefined;
+    this.openPersonal(s,localResume);
+    this.siege?.view.dispose();this.siege=undefined;
     bindSurvivor(s,this.hunting,this.gear,this.hunters,localResume);
-    this.world.hunterId=this.hunters.id;this.banned.own=this.hunters.id;this.globalView?.wear(this.hunters.id);
+    this.connectPersonal();this.globalView?.wear(this.hunters.id);
     this.visits.reset();this.chamberView?.dispose();this.chamberView=undefined;
     this.state=s;this.book=false;this.hunting.reset();this.wrist={open:false,pick:0,last:null};this.duels.reset();this.damage.bind(s,localResume);this.arena.bind(s);this.finds.reset();this.banned.reset();this.reserve.bind(s,localResume);this.reserveEnd=0;this.arena.reset();this.clash.reset();this.table?.view.dispose();this.table=undefined;this.homeland.reset();this.pit=false;this.rites.reset();this.hall=undefined;this.hallMemory=undefined;this.ruins.close();this.camps.close();this.missions.reset();this.climate.reset();this.dated.reset();this.wrath.reset();this.wild.reset();this.rivals.reset();this.titans.reset();this.mounts.bind(s,localResume);this.hounds.bind(s,localResume);this.bay.reset();this.party.reset();this.leaps.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
@@ -2032,8 +2087,10 @@ export class Expedition {
   async save() {
     const state=this.state;
     this.savedAt=state.time;
-    this.hunting.persist();this.ruins.persist();this.gear.persist();this.duels.persist();this.damage.persist();this.finds.persist();this.banned.persist();this.reserve.persist();this.arena.persist();this.clash.persist();this.rites.persist();this.camps.persist();this.missions.persist();this.climate.persist();this.dated.persist();this.wrath.persist();this.calls.persist();this.mandates.persist();this.hearings.persist();this.wild.persist();this.rivals.persist();this.titans.persist();this.mounts.persist();this.hounds.persist();this.party.persist();this.cities.persist();
     try {
+      this.forArchive();
+      this.gear.persist();this.damage.persist();this.reserve.persist();
+      this.mounts.persist();this.hounds.persist();
       const pending=!!state.space?.systemArchive;
       await this.store.save(state);
       if (state===this.state&&(this.problem||pending&&this.paused)) {this.problem='';this.refresh();}
