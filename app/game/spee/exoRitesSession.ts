@@ -1,3 +1,4 @@
+import {cutGesture,cutsWithTool,edgeBlock,edgeTime,kitLoad,prepareCut,recordCut,unloadKit,type FlayingKit,type Method} from './flayingKit';
 import {hangHeight, awe, benchStep, carcassAt, doneOn, layDown, newRitesRegister, omensOn, performRite, placeOf, readRites, respect, RITES_KEY, ritesFor, ritesTuning as data, studyPiece, tradePiece, validRites, wearPiece, workPiece, wornPieces, type Omen, type Piece, type Quality, type Rite, type RitesRegister} from './exoRites';
 import {exoHuntBody, exoSpecies} from './exoBestiary';
 import type {ExoHunt, ExoHuntEvent} from './exoHunt';
@@ -14,7 +15,7 @@ import type {WildTurn} from './exoWildSession';
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 function browserStore(): Store | null { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; } }
 export type BenchAction = {type: 'worked'; id: string; grade: Quality} | {type: 'wear' | 'study' | 'trade'; id: string} | {type: 'leave'};
-export type RitesReadout = {rite: {id: Rite; name: string; progress: number; index: number; count: number} | null; offered: number; fear: number; staged: number; carried?: true; /** Nearest thing that can hold the rope, bearing from the heading. */ anchor?: {name: string; distance: number; turn: number; ready: boolean}};
+export type RitesReadout = {tool?:{method:Method;edge:number;mass:number;volume:number;seconds:number}|string;rite: {id: Rite; name: string; progress: number; index: number; count: number} | null; offered: number; fear: number; staged: number; carried?: true; /** Nearest thing that can hold the rope, bearing from the heading. */ anchor?: {name: string; distance: number; turn: number; ready: boolean}};
 export type BenchReadout = {pieces: (Piece & {species: string; step: 'clean' | 'prepare' | null; known: boolean})[]; respect: number; worn: number; notice: string; warning: string};
 
 /** A body stays on the ground as long as it is drawn. */
@@ -42,6 +43,36 @@ export class ExoRitesSession {
     let raw: string | null = null; try { raw = store?.getItem(RITES_KEY) ?? null; } catch { this.failed = true; }
     const read = readRites(raw); this.locked = !read; this.register = read ?? newRitesRegister();
   }
+  private field?:()=>FlayingKit|undefined;
+  private loaded?:{kit:FlayingKit;uses:number;load:ReturnType<typeof kitLoad>};
+  bind(get:()=>FlayingKit|undefined){this.field=get;this.loaded=undefined;}
+  get missing(){return this.field?edgeBlock(this.field()):null;}
+  load(takes:readonly ExoTake[]){
+    const kit=this.field?.();
+    if(!kit)return;
+    if(this.loaded?.kit!==kit||this.loaded.uses!==kit.cuts.length){
+      this.loaded={kit,uses:kit.cuts.length,load:kitLoad(kit,takes)};
+    }
+    return this.loaded.load;
+  }
+  unload(){
+    const kit=this.field?.();
+    if(kit)unloadKit(kit);
+    this.loaded=undefined;
+  }
+  method(){
+    const k=this.field?.();
+    if(!k||this.missing||this.busy||this.carried)return false;
+    k.method=k.method==='quick'?'careful':'quick';
+    return true;
+  }
+  private offer(t:ExoTake,hunt:ExoHunt){
+    const choices=ritesFor(this.register,t,this.anatomy(t),this.holdFor(t));
+    const k=this.field?.();
+    if(!k)return choices;
+    const take=hunt.save.takes.indexOf(t);
+    return choices.filter(r=>!cutsWithTool(r)||!k.cuts.some(c=>c.take===take&&c.part===r));
+  }
   get warning() { return this.locked ? 'Registre des rites illisible par cette version ; il est conservé.' : this.failed ? 'Registre des rites non enregistré.' : ''; }
   /** What the beasts make of the hunter: worn trophies, and the bodies they found. */
   get awe() { return Math.min(data.worn.fleeCeiling, awe(this.register) + this.fear * data.found.fearFlee); }
@@ -65,7 +96,13 @@ export class ExoRitesSession {
   private rope: Support | null = null;
   get wantsRope() { return !!this.carried || this.pick === 'hang'; }
   /** The gesture under way on this body, from 0 to 1. */
-  gesture(id?: string) { return this.pick && this.time > 0 && (id === undefined || id === this.body) ? {rite: this.pick, body: this.body!, hold: this.pick === 'hang' ? this.rope : null, k: Math.min(1, this.time / data.rites[this.pick].seconds)} : undefined; }
+  gesture(id?: string) {
+    if(!this.pick||this.time<=0||!this.body||id!==undefined&&id!==this.body)return;
+    const method=cutsWithTool(this.pick)?this.field?.()?.method:undefined;
+    return {rite:this.pick,body:this.body,hold:this.pick==='hang'?this.rope:null,
+      technique:method&&cutsWithTool(this.pick)?cutGesture(this.body,this.pick,method):undefined,
+      k:Math.min(1,this.time/data.rites[this.pick].seconds)};
+  }
   private drop(log: SpaceLog, hunt: ExoHunt) {
     const t = hunt.save.takes.find(v => v.id === this.carried); if (t && log.exo) this.register = layDown(this.register, t, log.exo);
     this.carried = null; this.pick = null; this.time = 0;
@@ -78,7 +115,7 @@ export class ExoRitesSession {
       if (t && ritesFor(this.register, t, this.anatomy(t), this.holdFor(t)).includes('hang')) { this.pick = 'hang'; this.body = t.id; }
       return true;
     }
-    const t = this.at(log, hunt), all = t ? ritesFor(this.register, t, this.anatomy(t), this.holdFor(t)) : []; this.time = 0;
+    const t = this.at(log, hunt), all = t ? this.offer(t,hunt) : []; this.time = 0;
     if (!t || !all.length) { this.pick = null; return false; }
     this.pick = this.pick && this.body === t.id ? all[all.indexOf(this.pick) + 1] ?? null : all[0]; this.body = t.id; return true;
   }
@@ -91,11 +128,19 @@ export class ExoRitesSession {
     const t = this.at(log, hunt); if (!t || t.id !== this.body) { this.pick = null; this.time = 0; return null; }
     if (!now.holding || now.events.some(e => e.type === 'hurt')) { this.time = 0; return null; }
     if (this.pick === 'hang') { this.rope = this.holdFor(t); if (!this.rope) { this.pick = null; this.time = 0; return null; } }
-    this.time += now.seconds * (hunt.tech.flay ? 2 : 1);
+    const kit=this.field?.(),cut=!!this.field&&cutsWithTool(this.pick);
+    if(cut&&(!kit||edgeBlock(kit)||this.locked)){
+      this.time=0;this.pick=null;
+      return {text:this.warning||edgeBlock(kit)!,good:false};
+    }
+    this.time+=now.seconds*(hunt.tech.flay?2:1)/(cut?edgeTime(kit!):1);
     const rule = data.rites[this.pick]; if (this.time < rule.seconds) return null;
     if (this.pick === 'carry') { this.carried = t.id; this.pick = null; this.time = 0; return {text: rule.done, good: true}; }
+    const paid=cut&&cutsWithTool(this.pick)?prepareCut(kit,hunt.save.takes,t,this.pick):null;
+    if(typeof paid==='string'){this.time=0;this.pick=null;return {text:paid,good:false};}
     const a = this.anatomy(t), hold = this.pick === 'hang' ? this.rope : this.holdFor(t), next = performRite(this.register, t, this.pick, a, now.jd, hold), done = next !== this.register; this.register = next; this.time = 0;
-    this.pick = ritesFor(next, t, a, hold)[0] ?? null; if (this.pick === 'erase' || this.pick === 'carry') this.pick = null;
+    if(done&&kit&&paid)recordCut(kit,paid);
+    this.pick = this.offer(t,hunt)[0] ?? null; if (this.pick === 'erase' || this.pick === 'carry') this.pick = null;
     return done ? {text: rule.done, good: true} : null;
   }
   placeOf(t: ExoTake) { return placeOf(this.register, t); }
@@ -113,8 +158,11 @@ export class ExoRitesSession {
   readout(log: SpaceLog, hunt: ExoHunt): RitesReadout | null {
     if (this.carried) return {offered: 0, fear: Math.round(this.fear), staged: 0, rite: null, carried: true, anchor: this.pointed(log, hunt.save.takes.find(v => v.id === this.carried))};
     const t = this.at(log, hunt); if (!t && this.fear < 1) return null;
-    const all = t ? ritesFor(this.register, t, this.anatomy(t), this.holdFor(t)) : [];
-    return {offered: all.length, fear: Math.round(this.fear), staged: this.omens(log, hunt).filter(o => o.fear > 4).length,
+    const all=t?this.offer(t,hunt):[],k=this.field?.();
+    const load=k&&this.pick&&cutsWithTool(this.pick)?this.load(hunt.save.takes):undefined;
+    const tool=this.pick&&cutsWithTool(this.pick)?this.missing??(k&&load?{method:k.method,edge:k.harvest.toolCondition,
+      mass:load.massKg,volume:load.volumeUnits,seconds:data.rites[this.pick].seconds*edgeTime(k)/(hunt.tech.flay?2:1)}:undefined):undefined;
+    return {tool,offered: all.length, fear: Math.round(this.fear), staged: this.omens(log, hunt).filter(o => o.fear > 4).length,
       rite: this.pick && t ? {id: this.pick, name: data.rites[this.pick].name, progress: this.time / data.rites[this.pick].seconds, index: all.indexOf(this.pick) + 1, count: all.length} : null};
   }
 

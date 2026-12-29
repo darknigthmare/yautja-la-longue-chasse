@@ -220,11 +220,11 @@ export function isSpeeState(value:unknown):value is SpeeState {
   if(![s.player,s.ship,s.zone,s.origin].every(p=>p&&finite(p.x,-10000,10000)&&finite(p.z,-10000,10000)
     &&finite(p.y,-1000,20000000))) return false;
   if(s.stable!==undefined&&!validMounts(s.stable)||s.kennel!==undefined&&!validHounds(s.kennel))return false;
+  if(s.records!==undefined&&!validPersonalRecords(s.records))return false;
   if(s.provinces!==undefined&&!validTravels(s,s.provinces))return false;
   if(s.surveys!==undefined&&!validSurveys(s,s.surveys))return false;
   if(s.pursuit!==undefined&&!validReserve(s,s.pursuit))return false;
   if(s.civic!==undefined&&!validCivic(s,s.civic))return false;
-  if(s.records!==undefined&&!validPersonalRecords(s.records))return false;
   if(s.earthDuty!==undefined&&!validDuty(s.earthDuty))return false;
   if(s.survivor!==undefined&&!validSurvivor(s.survivor))return false;
   if((s.sortie?.release==='spear'||s.sortie?.drop?.kind==='spear'||s.sortie?.spear)&&!hasLauncher(s))return false;

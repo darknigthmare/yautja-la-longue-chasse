@@ -178,7 +178,7 @@ export function ExoHud({trail,sign,field,visor,companion,skip,rites,reserve,aren
     {hunting&&!streetWalk&&hunt.tech&&!camp?.talk&&!mission?.memory&&gauntlet&&<TechLine tech={hunt.tech} trail={hunt.trail}/>}
     {hunting&&hunt.tech&&!camp?.talk&&gauntlet&&wrist?.open&&<GauntletPanel tech={hunt.tech} wrist={wrist} press={gauntlet}/>}
     {wild&&hunting&&(!reading||town?.notice)&&hold&&<WildPanel wild={wild} hold={hold} consult={action=>consult?.(action)} quiet={!hunt.sight&&!hunt.threats.length}/>}
-    {rites&&hunting&&hold&&!reading&&!camp?.talk&&!hunt.threats.length&&<RitesPanel r={rites} hold={hold} next={()=>hunter?.('rite')} free={!hunt.trophy}/>}
+    {rites&&hunting&&hold&&!reading&&!camp?.talk&&!hunt.threats.length&&<RitesPanel r={rites} method={()=>hunter?.('rite:method')} hold={hold} next={()=>hunter?.('rite')} free={!hunt.trophy}/>}
     {reserve&&hunting&&hold&&!reading&&<ReservePanel r={reserve} hold={hold}/>}
     {home&&hunting&&!reading&&<HomePanel r={home} street={street} guide={guide} act={()=>knock?.()} load={()=>knock?.(true)}/>}
     {arena&&hunting&&!reading&&<ArenaPanel r={arena} ask={extra=>council?.(extra)}/>}

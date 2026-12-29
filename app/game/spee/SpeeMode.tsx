@@ -192,7 +192,7 @@ function Pad({game,flight,leap,space}:{game:Expedition;flight:boolean;leap?:stri
 function Hud({f,game}:View) {
   if(f.siege)return <SiegeHud s={f.siege} act={c=>game.warCall(c)} pad={<Pad game={game} flight={false}/>}/>;
   if(f.table)return <WarCouncil t={f.table} call={c=>game.tableCall(c)}/>;
-  if(f.bench)return <BenchPanel bench={f.bench} call={a=>game.benchCall(a)} show={game.benchShow}/>;
+  if(f.bench)return <BenchPanel tools={game.tools()} bench={f.bench} call={a=>game.benchCall(a)} show={game.benchShow}/>;
   if(f.pit)return f.pit.result?<ArenaResultPanel result={f.pit.result} call={c=>game.arenaCall(c)}/>:<ArenaCouncil call={c=>game.arenaCall(c)} register={f.pit.register} warning={f.pit.warning}/>;
   if(f.hall)return f.hall.report?<ReserveReportPanel report={f.hall.report} call={c=>game.reserveCall(c)}/>:<ReserveCouncil call={c=>game.reserveCall(c)} register={f.hall.register} warning={f.hall.warning} refusal={f.hall.refusal}/>;
   const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
@@ -458,7 +458,7 @@ export default function SpeeMode({onExit,selectedShipId}:{onExit:()=>void;select
       <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>
       {error&&<p role="alert">{error} Le mode 3D nécessite WebGL 2.</p>}
       <button onClick={onExit}>Retour au menu</button>
-    </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.huntBook?<ExoHuntBook alcoves={f.alcoves?{plan:f.alcoves,install:game.enlargeHall}:undefined} clinic={f.s.survivor&&f.workshop?{p:f.s.survivor,at:f.workshop,renderer:game.inspectionRenderer,
+    </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.huntBook?<ExoHuntBook tools={game.tools()} alcoves={f.alcoves?{plan:f.alcoves,install:game.enlargeHall}:undefined} clinic={f.s.survivor&&f.workshop?{p:f.s.survivor,at:f.workshop,renderer:game.inspectionRenderer,
       ask:game.assist,fit:game.tailor,repair:game.restoreMask}:undefined} race={f.qualify?{book:f.s.racing,ask:game.race,qualify:f.qualify}:undefined} bay={{state:f.s,order:game.manageBay}} save={f.huntBook} first={f.bookPage} ruins={f.ruinBook} duels={f.duelBook} finds={f.findBook} events={f.eventBook} banned={f.bannedBook} gear={f.gearBook} arms={f.armsBook} arm={(slot,id)=>game.arm(slot,id)} kin={f.kinBook} wear={id=>game.wear(id)} equip={a=>game.equip(a)} calls={f.callBook} honor={f.honorBook} plead={a=>game.plead(a)} mandates={f.mandateBook} mandate={a=>game.mandate(a)} missions={f.missionBook} mission={a=>game.mission(a)} wild={f.wildBook} rivals={f.rivalBook} titans={f.titanBook} mounts={f.mountBook} stable={a=>game.stable(a)} party={f.partyBook} partner={(id,comes)=>game.partner(id,comes)} hounds={f.kennelBook} kennel={a=>game.kennel(a)} cities={f.cityBook} aboard={f.s.phase==='hangar'} answer={a=>game.answer(a)} here={exoWorldOf(f.s.space)} onClose={()=>game.huntBook()}/>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<><PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>{!f.planet.chart&&<FieldSignal f={f}/>}</>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
       {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
       <header data-atlas-block className={css.header} data-watching={!!f.s.bay?.trial||!!f.race||undefined}>

@@ -199,6 +199,7 @@ export class ExoHuntSession {
 
   /** Edges. The rules decide whether the gesture is accepted on their next tick. */
   act(action: ExoHuntAction) {
+    if(action==='tech:flayer'&&this.rites?.missing){this.say(this.rites.missing,'warn');return;}
     if (action === 'scan' && this.presence.faceless) { this.say(BARE, 'warn'); return; }
     this.action = action;
     if (action !== 'dodge') return;
@@ -248,7 +249,8 @@ export class ExoHuntSession {
     this.last = {forward: c.forward, right: c.right};
     if (!log.exo?.onFoot) return c;
     // An open leg shortens every step, the leap aside included.
-    const pace=Math.min(this.recoveryRate,this.body.effects.pace);
+    const load=this.rites?.load(this.hunt.save.takes);
+    const pace=Math.min(this.recoveryRate,this.body.effects.pace)*(load?.movementMultiplier??1);
     if(pace<1)c={...c,stride:pace};
     // The weight of the heavy cut carries the body into it, up to arm's length.
     const swing = this.hunt.blade;
@@ -307,7 +309,8 @@ export class ExoHuntSession {
     const said = this.presence.step(seconds, {onFoot: !!world && !!log.exo?.onFoot, broken: (log.exo?.motion ?? 0) > .05 || !!this.action || holding || perched || !!leap?.high || !!mount?.saddle || !!this.hunt.blade || !!this.hunt.guard || !!this.hunt.healUntil || this.hunt.save.tick < this.hunt.dodgeUntil});
     if (said) { this.cry = said; if (said.shows) this.veil = false; this.events.push({type: 'presence', state: said.id as 'roar', tick: this.hunt.save.tick}); }
     const input = {jd,stature:this.stature, body: this.body.effects, breath: this.breath * this.body.effects.breath * (this.presence.faceless ? presenceTuning.bareBreath : 1), maskOn: !this.presence.faceless, taunt: this.cry, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd), gear: this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, intercept:this.intercept, rival: this.rival, omens: this.rites?.omens(log, this.hunt), awe: this.rites?.awe, insight: this.rites?.insight, ...leap, ...mount};
+      wind: world && exoWind(world, jd), gear: this.gear && this.rites ?
+        {...this.gear,steps:this.gear.steps*(this.rites.load(this.hunt.save.takes)?.noiseMultiplier??1)}:this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, intercept:this.intercept, rival: this.rival, omens: this.rites?.omens(log, this.hunt), awe: this.rites?.awe, insight: this.rites?.insight, ...leap, ...mount};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
     if (turn.hunt.save.tick !== this.hunt.save.tick || !world) { this.harm = []; this.cry = undefined; }

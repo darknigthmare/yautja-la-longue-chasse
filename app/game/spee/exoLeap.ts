@@ -25,7 +25,7 @@ export const plungeDamage = (fallen: number) => Math.round(Math.min(plunge.most,
 
 export type LeapInput = {
   /** Height of a take-off above the soil; a descending sole may meet a one-way deck. */
-  lift?:number; support?:(point:ExoPoint,upper:number)=>number|undefined;
+  jumpMultiplier?:number;lift?:number; support?:(point:ExoPoint,upper:number)=>number|undefined;
   forward: number; right: number; sprint: boolean; heading: number; held: boolean;
   /** The legs of a mount instead of the hunter's: its pace, and its spring. */ mount?: {pace: number; power: number}};
 export type Landing = {
@@ -52,7 +52,7 @@ function slopeAt(at: ExoPoint, terrain: ExoTerrain) {
 }
 
 export function launch(at: ExoPoint, terrain: ExoTerrain, g: number, charge: number, i: LeapInput): Extract<Leap, {phase: 'air'}> {
-  const y = terrain.footing(at)+(i.lift??0), speed = takeOff(g, charge) * Math.sqrt(i.mount?.power ?? 1), drive = Math.min(1, Math.hypot(i.forward, i.right));
+  const y = terrain.footing(at)+(i.lift??0), speed = takeOff(g, charge) * (i.mount?Math.sqrt(i.mount.power):i.jumpMultiplier??1), drive = Math.min(1, Math.hypot(i.forward, i.right));
   let bearing = wrap(i.heading + (drive ? Math.atan2(i.right, i.forward) : 0));
   let pace = i.mount ? i.mount.pace + between(push, charge) * (i.mount.pace > .5 ? .5 : 0) : drive * ((i.sprint ? 7.4 : 3.85) * tuning.runKeep + between(push, charge));
   const face = slopeAt(at, terrain);

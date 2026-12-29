@@ -30,6 +30,7 @@ import {deckAction,deckOptions,hasLauncher,serviceAt,type DeckAction,type Stop} 
 import {atArenaDoor,atReserveDoor,atWarDoor,clanPlace} from './clanDeck';
 import {atTrophyWall} from './exoTrophies';
 import type {BenchWork} from './ExoBenchView';
+import {atToolBench,toolDesk,type ToolCall} from './fieldBench';
 import {ExoRitesSession,type BenchAction} from './exoRitesSession';
 import {deployment,fallCue,fallSpeed} from './reserveFlight';
 import {ExoReserveSession,type ReserveReport} from './exoReserveSession';
@@ -718,7 +719,7 @@ export class Expedition {
   huntBook(page?:'forge'|'arms'|'vivarium'|'mounts'|'clinic'|'wall'|'species'|'honor'){
     if(this.state.bay?.trial&&!this.book)return;
     if(!this.book&&(this.paused||this.busy||this.framing||!this.active||!this.bridge?.exo&&this.state.phase!=='hangar'))return;
-    this.book=!this.book;this.bookPage=page;this.last=0;this.refresh();
+    this.toolNotice='';this.book=!this.book;this.bookPage=page;this.last=0;this.refresh();
   }
   /** The page asked by a door of the city. */
   private bookPage?:'forge'|'arms'|'vivarium'|'mounts'|'clinic'|'wall'|'species'|'honor';
@@ -769,6 +770,13 @@ export class Expedition {
       if(this.camps.talking||this.titans.aloft||log.exo.underground)return;
       if(this.hunting.hunt.tech.lost){this.hunting.act('tech:map');return;}
       this.wrist.open=true;this.sound.toggled(true);this.refresh();return;
+    }
+    if(action==='rite:method'){
+      if(this.rites.method()){
+        this.hunting.tell(this.state.provinces?.tool?.method==='quick'?'Geste rapide':'Geste soigneux',true);
+        this.refresh();void this.save();
+      }else this.hunting.tell(this.rites.missing??'Terminez le geste en cours',false);
+      return;
     }
     if(action==='rite'){
       if(this.titans.aloft||this.mounts.aloft||this.leaps.busy||this.camps.talking)return;
@@ -1458,6 +1466,7 @@ export class Expedition {
 
   private connectPersonal(){
     this.hunting.kit=this.arsenal.kit;this.hunting.gear=this.gear.effects;this.hunting.rites=this.rites;
+    this.rites.bind(()=>this.state.provinces?.tool);this.toolNotice='';
     this.damage.say=this.duels.tell;
     this.climate.say=(text,good)=>this.hunting.tell(text,good);
     this.hunting.among=air=>this.dated.shade(air);
@@ -1501,6 +1510,7 @@ export class Expedition {
   /** Pause publishes a frame before its asynchronous save. Read the actual
    * registers when exporting, even if a disk write has just been refused. */
   forArchive(){
+    if(this.state.phase!=='space'||!this.state.space?.exo?.onFoot)this.rites.unload();
     const writes=[
       this.arena.persist(),
       this.hunting.persist(),this.ruins.persist(),this.camps.persist(),this.missions.persist(),
@@ -2104,6 +2114,21 @@ export class Expedition {
   /** The work at the bench as the mini-game stands now, for the picture. */
   benchShow=(work:BenchWork|null)=>{this.world.bench=work;};
   /** The bench keeps the ship waiting: nothing else moves meanwhile. */
+  private toolNotice='';
+  tools(){
+    if(!this.rites.open&&!this.book)return;
+    return toolDesk(this.state,this.rites.register,this.hunting.hunt.save.takes,this.toolNotice,this.toolCall);
+  }
+  private toolCall=(a:ToolCall)=>{
+    if(this.disposed||this.busy||this.exiting||this.paused||!this.rites.open&&!this.book)return;
+    const r=atToolBench(this.state,this.rites.register,this.hunting.hunt.save.takes,a);
+    this.toolNotice=r.message;
+    if(r.ok){
+      if(this.rites.missing)this.hunting.hunt.tech.flay=false;
+      this.sound.trophy();void this.save();
+    }else this.sound.toggled(false);
+    this.refresh();
+  };
   benchCall(a:BenchAction) {
     if(!this.rites.open||this.paused)return;
     const paid=this.rites.answer(a);
@@ -2577,7 +2602,7 @@ export class Expedition {
     if(s.phase==='hangar'&&action==='interact'&&this.hunting.hang(s.player,missionJD(s))){
       this.sound.trophy();this.refresh();void this.save();return;
     }
-    if(s.phase==='hangar'&&action==='interact'&&this.bench){this.rites.open=true;this.sound.toggled(true);this.refresh();return;}
+    if(s.phase==='hangar'&&action==='interact'&&this.bench){this.toolNotice='';this.rites.unload();this.rites.open=true;this.sound.toggled(true);this.refresh();return;}
     if(s.underway&&action==='interact')return;
     if(s.phase==='hangar'&&action==='interact'&&atWarDoor(s.player)){this.war();return;}
     if(s.phase==='hangar'&&action==='interact'&&atArenaDoor(s.player)&&!s.visited){this.toArena();return;}
@@ -2835,7 +2860,7 @@ export class Expedition {
               controls.brake=this.inputs.braking;
               if(Math.abs(motor.course.speed)>=6)this.visits.stopDrive=undefined;
             }
-            step(s,riding?controls:wild?this.wrath.controls(this.leaps.controls(this.mounts.controls(this.titans.controls(this.wild.controls(this.hunting.controls(controls,wild))),controls,wild,this.leaps.airborne),this.mounts.legs)):this.duels.active?{...controls,sprint:true,duel:true,yaw:controls.yaw/Math.sqrt(this.duels.optics),pitch:controls.pitch/Math.sqrt(this.duels.optics)}:this.deckGuide.goal?this.deckGuide.drive(s,controls):this.limp(controls),this.world.ground,
+            step(s,riding?controls:wild?this.wrath.controls(this.leaps.controls(this.mounts.controls(this.titans.controls(this.wild.controls(this.hunting.controls(controls,wild))),controls,wild,this.leaps.airborne),this.mounts.legs,this.rites.load(this.hunting.hunt.save.takes))):this.duels.active?{...controls,sprint:true,duel:true,yaw:controls.yaw/Math.sqrt(this.duels.optics),pitch:controls.pitch/Math.sqrt(this.duels.optics)}:this.deckGuide.goal?this.deckGuide.drive(s,controls):this.limp(controls),this.world.ground,
               time=>{this.accumulator+=time;},wild&&this.bay.control(this.hunting.hunt,this.hunting.control(wild)),wild&&this.surroundings(wild));
             if(motor&&loaded!==motor.course.cargoKg){this.refresh();void this.save();}
             if(this.reserve.hunt&&!s.space?.exo){

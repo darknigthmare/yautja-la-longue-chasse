@@ -20,6 +20,7 @@ type Breath = {tied: boolean; spend(cost: number, restTicks: number): boolean} |
 export class ExoLeapSession {
   /** Share of the gravity of the world that a tide leaves here. */
   pull = 1;
+  private ascent=1;
   private leap: Leap | null = null;
   private cable?: Cable;
   /** Limbs that carry a body, as the trees around are drawn. */
@@ -86,7 +87,7 @@ export class ExoLeapSession {
     }
     const tree = this.way === undefined && !entry?.site.lanes && treeAhead(this.limbs, p.e, p.b.radius);
     if (tree) {
-      if (breath && !breath.spend(canopyTuning.cost.climb, canopyTuning.restTicks)) return false;
+      if (breath && !breath.spend(Math.ceil(canopyTuning.cost.climb*this.ascent), canopyTuning.restTicks)) return false;
       this.enter(setOff('climb', facingBark(tree, p.e, p.b.radius), {lat: p.e.lat, lon: p.e.lon, y: p.terrain.footing(p.e)}, p.b.radius, false));
       return true;
     }
@@ -114,7 +115,7 @@ export class ExoLeapSession {
       if (forward < -.4 && c.ticks > 12) return this.enter({...setOff('down', c.limb, c.limb, radius, false), seconds: .2 + (c.limb.y - terrain.footing(c.limb.root)) / canopyTuning.slideMps});
       if (c.ticks < canopyTuning.settleTicks || c.wait || Math.hypot(forward, right) < .4 || forward < -.4) return;
       const to = nextLimb(this.limbs, c.limb, e.heading + Math.atan2(right, forward), radius, [c.limb, c.last]) ?? nextLimb(this.limbs, c.limb, e.heading + Math.atan2(right, forward), radius, [c.limb]);
-      if (!to || breath && !breath.spend(canopyTuning.cost.hop, canopyTuning.restTicks)) { c.wait = canopyTuning.retryTicks; return; }
+      if (!to || breath && !breath.spend(Math.ceil(canopyTuning.cost.hop*this.ascent), canopyTuning.restTicks)) { c.wait = canopyTuning.retryTicks; return; }
       return this.enter(setOff('hop', to, c.limb, radius, sprint, c.limb, !c.foot));
     }
     c.k = Math.min(1, c.ticks / (c.seconds * leapTuning.hz));
@@ -160,9 +161,11 @@ export class ExoLeapSession {
   ready() { if (this.leap?.phase !== 'air' || this.leap.blade) return false; this.leap = {...this.leap, blade: true}; return true; }
 
   /** The ground no longer answers the feet; the head still turns. */
-  controls(c: Controls, legs?: {pace: number; heading: number; power: number}): Controls {
+  controls(c: Controls, legs?: {pace: number; heading: number; power: number},
+    load?:{jumpMultiplier:number;climbStaminaMultiplier:number}): Controls {
+    this.ascent=legs?1:load?.climbStaminaMultiplier??1;
     // A mount leaps along its own heading, whatever the rider looks at.
-    this.drive = {...this.drive, forward: legs ? 1 : c.forward, right: legs ? 0 : c.right, sprint: c.sprint, mount: legs && {pace: legs.pace, power: legs.power}};
+    this.drive = {...this.drive,jumpMultiplier:legs?1:load?.jumpMultiplier, forward: legs ? 1 : c.forward, right: legs ? 0 : c.right, sprint: c.sprint, mount: legs && {pace: legs.pace, power: legs.power}};
     this.way = legs?.heading;
     if (!this.leap || legs && this.leap.phase === 'crouch') return c;
     return {...c, forward: 0, right: 0, sprint: false, ...this.airborne&&{airborne:true}, ...c.ride && {ride: {...c.ride, pace: 0}}};
