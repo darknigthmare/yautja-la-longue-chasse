@@ -1,3 +1,5 @@
+import {validTrails} from './trailChecks';
+import {trailTotals} from './trailRewards';
 import {
   createHomeworldRegionV68,normalizeHomeworldRegionV68,homeworldRegionInteractionV68,
   stepHomeworldRegionV68,regionInteractionDialogueV68,acknowledgeHomeworldRegionEventV68,
@@ -39,6 +41,7 @@ export type Journey={serial:number;run:Run};
 export type LocalRoom={id:RegionId;yaw:number;pitch:number};
 export type Destination={region:RegionId;goal:string};
 export type Travels={
+  trails?:import('./trailState').TrailBook;
   version:1;
   trips:Partial<Record<RegionId,Journey>>;
   routes:Partial<Record<RegionId,number>>;
@@ -122,12 +125,13 @@ function unchanged(x:unknown,y:unknown):boolean{
     unchanged((x as Record<string,unknown>)[k],(y as Record<string,unknown>)[k]));
 }
 export function validTravels(s:SpeeState,b:Travels){
-  if(!allowed(b,['version','trips','routes','house','life','scenes','inside','mark','envoy','stock','survey','speeder','contracts','contractPin','motors'])||b.version!==1||
+  if(!allowed(b,['version','trips','routes','house','life','scenes','inside','mark','envoy','stock','survey','speeder','contracts','contractPin','motors','trails'])||b.version!==1||
     !allowed(b.trips,towns.map(t=>t.id))||!allowed(b.routes,towns.map(t=>t.id))||
     !b.house||!unchanged(b.house,normalizeResidenceV149(b.house))||
     !b.life||!unchanged(b.life,normalizeResidenceLifeV150(b.life))||
     !b.scenes||!unchanged(b.scenes,normalizeResidenceScenesV154(b.scenes))||
     b.survey!==undefined&&!validSurvey(b.survey)||b.mark!==undefined&&!validDestination(b.mark))return false;
+  if(b.trails!==undefined&&!validTrails(s,b.trails))return false;
   const mounted=b.speeder?.mounted;
   if(mounted&&(s.phase!=='space'||s.civic?.inside||b.inside||s.racing?.run||s.survivor?.mask.unit?.operation)||
     !checkMachine(b,mounted?homeGround(s.space):undefined))return false;
@@ -257,7 +261,7 @@ export function clanMarks(b:Travels){
   let spent=0;
   for(const [id,q] of Object.entries(b.scenes.scenes))if(q.choice!==null)
     spent+=sceneMaterialNeedsV158(id,q.choice).reduce((n,item)=>n+item.quantity,0);
-  return MATERIAL_PRICE_V158*(issued-items-spent)+(b.contracts?contractMarksV68(b.contracts):0)+(b.motors?netGarage(b.motors):0);
+  return trailTotals(b.trails).marks+MATERIAL_PRICE_V158*(issued-items-spent)+(b.contracts?contractMarksV68(b.contracts):0)+(b.motors?netGarage(b.motors):0);
 }
 function validStock(b:Travels){
   const p=b.stock===undefined?emptyPathObjectsV158():b.stock;

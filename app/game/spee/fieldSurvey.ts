@@ -75,7 +75,7 @@ const overSite=(s:SpeeState,id:string)=>{
 };
 export function openSurvey(s:SpeeState,order:SurveyOrder):FieldReply{
   if(!overSite(s,order.bodyId))return no('Rejoindre l’orbite de la planète.');
-  if(s.surveys?.walk)return no('Un départ est déjà inscrit au journal.');
+  if(s.provinces?.trails?.active||s.surveys?.walk)return no('Un départ est déjà inscrit au journal.');
   const result=host.beginPlanetaryExpeditionV4(s.surveys?.log,owner,order,
     {elapsedGameMsAtDeparture:Math.min(Math.floor(s.physical*1000),31_557_600_000_000)});
   if(!result.accepted)return no(result.message);

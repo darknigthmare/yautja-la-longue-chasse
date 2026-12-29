@@ -14,6 +14,7 @@ import { clanBlocked, clanDeck, clanRoof, gateOpening } from './clanDeck';
 import {PieceShelf,wearTrophies} from './ExoRitesView';
 import {ExoBenchView,type BenchWork} from './ExoBenchView';
 import type {Piece} from './exoRites';
+import {TrailPrizes} from './TrailPrizes';
 import { wallBays, TrophyWall } from './TrophyWall';
 import { atTrophyWall, type ExoTake } from './exoTrophies';
 import {become,unmask} from './yautjaHunter';
@@ -60,6 +61,7 @@ export class World {
   dress?:DressView;
   private suited?:T.Group;
   private wall?:TrophyWall;
+  private readonly prizes=new TrailPrizes();
   readonly still=window.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false};
   /** Register of the hunt, shown on the aft wall of the hangar. */
   takes:readonly ExoTake[]=[];
@@ -82,7 +84,7 @@ export class World {
   setHull(spec:FlagshipHullSpec) {
     if(spec===this.spec)return;
     this.instruments?.dispose();this.instruments=undefined;
-    this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.room=undefined;
+    this.prizes.dispose();this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.room=undefined;
     this.deployment?.dispose();this.deployment=undefined;
     this.ship?.removeFromParent();
     this.ship?.traverse(obj=>{
@@ -573,6 +575,7 @@ export class World {
       } else this.walk(s,moving,true);
       if(s.phase==='hangar')this.room!.enter(s.player,s.time,cam,h*this.renderer.getPixelRatio(),()=>new ClanRooms(),s.watch,s.shipLife,!!s.underway,arms,s.bay,this.orbit.bayMaps.noise);
       if(this.pieces.length||this.shelf){(this.shelf??=new PieceShelf(this.room!.root,wallBays)).update(this.pieces);}
+      this.prizes.update(this.room!.root,s.provinces?.trails);
       if(this.takes.length||this.wall){
         this.wall??=new TrophyWall(this.room!.root);
         this.wall.update(this.takes,s.time,cam,s.phase==='hangar'&&atTrophyWall(s.player),this.still.matches,!!s.provinces?.motors?.ledger.trophyHallRefit);
@@ -580,7 +583,7 @@ export class World {
     } else {
       this.prepare(s);
       if(!high){
-        this.wall?.dispose();this.wall=undefined;this.shelf?.dispose();this.shelf=undefined;this.room?.dispose();this.room=undefined;
+        this.prizes.dispose();this.wall?.dispose();this.wall=undefined;this.shelf?.dispose();this.shelf=undefined;this.room?.dispose();this.room=undefined;
         if(mapped){
           this.relief??=new RemoteTerrain();
           this.relief.foreground(this.scene,s,this.ground!,new T.Vector3().copy(surfaceSun(site,jd)));
@@ -679,7 +682,7 @@ export class World {
   dispose() {
     this.plate.dispose();this.orbit.dispose();this.other.dispose();this.lamp.dispose();
     this.instruments?.dispose();
-    this.benchView?.dispose();this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();this.relief?.dispose();
+    this.benchView?.dispose();this.prizes.dispose();this.wall?.dispose();this.wall=undefined;this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();this.relief?.dispose();
     this.scene.traverse(obj=>{
       if(obj instanceof T.Mesh) {
         obj.geometry.dispose();

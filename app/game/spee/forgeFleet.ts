@@ -70,7 +70,7 @@ export function departures(d:MotorDesk){
     {need:permit?.recovered?'Carcasse déjà rapportée.':!carrier?'Agrandis la salle des trophées du vaisseau.':
       !permit?'Demande le mandat au comptoir.':carrier.condition<70||carrier.energy<80?'Coque à 70 % et énergie à 80 % requises.':undefined});
   add(SKIMMER,'dunes-crossing','Piste des dunes','Sur le sable la poussée reste franche. Sur la roche, compense le vent de travers.',
-    {need:!l?.sandSkimmer?'Mandibules de la Matriarche de Serekh-9 requises.':undefined});
+    {need:!l?.sandSkimmer?d.mandibles?'Retire le Skimmer au comptoir des Forges.':'Mandibules de la Matriarche de Serekh-9 requises.':undefined});
   return list;
 }
 export function exchanges(d:MotorDesk):Offer[]{
@@ -87,6 +87,10 @@ export function exchanges(d:MotorDesk):Offer[]{
     hint:'Un exemplaire indépendant avec son propre noyau, son compteur, ses modules et sa livrée.',
     action:{type:count?'buy-chassis-v21':'buy',modelId:BIKE,expectedCost:bike.purchasePrice!},
     reason:need??(count>=CHASSIS_LIMIT_PER_MODEL_V21?'Trois exemplaires déjà inscrits.':undefined)});
+  if(!l?.sandSkimmer)out.push({name:'Recevoir le Skimmer des dunes',
+    hint:'Après le retour de Serekh-9, le clan confie le Skimmer au vainqueur. Les mandibules restent au mur du hangar.',
+    action:d.mandibles?{type:'claim-sand-skimmer',trophyId:d.mandibles.trophyId}:undefined,
+    reason:need??(!d.mandibles?'Achève la chasse de la Matriarche et rejoins l’orbite.':undefined)});
   if(!l?.trophyHallRefit)out.push({name:'Porteur personnel',
     hint:'Sur le vaisseau, expose une prise puis investis '+TROPHY_HALL_REFIT_MARKS+' marques près du mur. Deux alcôves et un porteur accompagnent les travaux.'});
   if(!permit)out.push({name:'Demander le mandat des Anciens',

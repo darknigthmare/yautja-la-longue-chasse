@@ -1,3 +1,4 @@
+import {trailOrbit,trailStride} from './trailHost';
 import {validSurveys,surveyOrbit,surveyPace,type SurveyBook} from './fieldSurvey';
 import {archiveSurvey} from './regionalSurvey';
 import {driveTick} from './convoy';
@@ -1038,9 +1039,9 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
       }
       const riding=driveTick(s,c)||driveMachine(s,c);
       const prior=field&&log.exo.onFoot?{lat:log.exo.lat,lon:log.exo.lon,floor:log.exo.floor}:undefined;
-      const pace=surveyPace(s);
+      const pace=s.provinces?.trails?.active?trailStride(s):surveyPace(s);
       stepExo(log,pace===1?c:{...c,stride:(c.stride??1)*pace},dt,controlled,around,s.guests?.active,!!inside||!!s.provinces?.inside||riding,visiting(s),s.provinces?.speeder,s.provinces?.motors?.ledger.active??undefined);s.physical+=dt;s.thrust=0;
-      if(!log.exo)surveyOrbit(s);
+      if(!log.exo){surveyOrbit(s);trailOrbit(s);}
       if(field&&prior)holdPackage(log,field,prior);
       if(log.exo?.onFoot)stepVillage(s);
       else if(!log.exo||log.exo.altitude>=1000)archiveSurvey(s.provinces);

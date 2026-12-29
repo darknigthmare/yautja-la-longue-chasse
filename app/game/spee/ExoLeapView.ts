@@ -119,3 +119,40 @@ export class LeapView {
 }
 /** Dust thrown by the feet, from 0 to 1. */
 export const kicked = (c: LeapCue) => c.type === 'leap' ? .25 + .5 * c.charge : c.type === 'land' ? clamp((c.speed - 2) / leapTuning.harm.freeMps, .12, 1.3) : 0;
+
+/** Measured clearance above the sole. Fold both knees first. At a
+ * crawl, alternate the extended forearm and the opposite knee. */
+export function lowPose(hunter:T.Group,room:number,time:number,pace:number){
+  const k=1-smoothstep(room,1.31,2.38);
+  if(k<=0)return;
+  const flat=1-smoothstep(room,.72,1.42);
+  const stroke=Math.sin(time*7)*Math.min(1,pace*.24);
+  take(hunter,{lean:lerp(-.89,-1.545,flat),drop:0,joints:s=>{
+    const lead=s*stroke,reach=smoothstep(flat,.05,1);
+    return {
+      shoulder:[lerp(.9+lead*.21,2.53+lead*.5,reach),s*(.33+.21*reach)],
+      elbow:[.57+.12*lead+.53*reach,0],
+      hip:[lerp(2.07+.42*lead,.39+.35*lead,flat),s*lerp(.34,.48,flat)],
+      knee:[lerp(-2.31-.33*lead,-.55-.42*lead,flat),0],
+      ankle:[lerp(.93,-.62,flat),0]
+    };
+  }},k);
+  const hip=hunter.children[0].position;
+  hip.y=lerp(hip.y,lerp(.494,.305,flat),k);
+}
+
+/** The taking hand follows the same clock as the six actual inputs. */
+export function claimPose(hunter:T.Group,rite:import('../systems/trophyRitual').TrophyRitualState|null,lift:number){
+  const pulse=rite?.phase==='cue'?Math.sin(Math.min(1,rite.cueElapsedSeconds/.54)*Math.PI):0;
+  const hold=rite?.sequence[rite.cueIndex];
+  const k=rite?smoothstep(rite.elapsedSeconds,0,.24):1;
+  take(hunter,{lean:lerp(-.63-.15*pulse,.12,lift),drop:.48*(1-lift),joints:s=>{
+    const hand=(s<0)===(hold==='left'||hold==='interact');
+    return {
+      shoulder:[lerp(1.02+(hand?.4:-.13)*pulse,s>0?2.81:-.37,lift),s*(.19+.23*lift)],
+      elbow:[lerp(.34+(hand?0:.44),s>0?.51:.16,lift),0],
+      hip:[lerp(s>0?1.83:1,.17,lift),s*.25],
+      knee:[lerp(s>0?-1.78:-2.3,-.24,lift),0],ankle:[.57*(1-lift),0]
+    };
+  }},k);
+}

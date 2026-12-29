@@ -336,7 +336,8 @@ export function mobilityMaintenanceQuoteV266(state:MobilityLedger,id:string,
 // campaign mission ID. Only a complete hunt proof can pass the desert gate.
 type MobilityTrophy = SaveGame['trophies'][number];
 export type MobilityCampaignEvidence = Partial<Pick<SaveGame,
-  'missionProgress'|'trophyUsagesV147'|'companionResidence'|'justice'|'tribunalV147'|'homeworld'>> & {
+  'trophyUsagesV147'|'companionResidence'|'justice'|'tribunalV147'|'homeworld'>> & {
+    missionProgress?: Partial<Record<keyof SaveGame['missionProgress'],Pick<import('../../types').MissionProgress,'status'|'completions'>>>;
     trophies?: readonly (Pick<MobilityTrophy,'id'|'claimedAt'> & Partial<MobilityTrophy>)[];
   };
 const derelictClanAccessV23=(campaign:MobilityCampaignEvidence):boolean=>

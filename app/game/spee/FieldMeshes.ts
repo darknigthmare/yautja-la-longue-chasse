@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {fieldSight} from './fieldSight';
 import {courseScenery} from './LaneScenery';
 import {Panels} from './Panels';
 import {CAMP_OFFSET,fieldBand,fieldX,riseAt,type FieldLayout} from './fieldLayout';
@@ -230,6 +231,7 @@ function fieldPaint(u:FieldLayout,far:boolean){
 export function fieldParts(u:FieldLayout){
   return fieldPaint(u,false).children.map(o=>{
     const mesh=o as T.Mesh<T.BufferGeometry,T.Material>;
+    if(mesh.geometry.getAttribute('normal'))fieldSight(mesh.geometry);
     mesh.material.dispose();return mesh.geometry;
   });
 }

@@ -76,6 +76,8 @@ export type ExoHuntInput = {
   rival?: RivalEdge;
   /** Distance of a foe in the axis that is no resident of this world: a sentinel, a colossus. */
   mark?: number;
+  /** Range to the first body in an adjacent encounter for this weapon. */
+  intercept?:(reachM:number,arc:number,ranged:boolean)=>number;
   /** High on a colossus: nothing on the ground sees or reaches the hunter. */
   perched?: boolean;
   /** Height of the feet over the ground during a leap, how loud a landing was, and the metres a ready blade fell. */
@@ -325,15 +327,16 @@ function clearRay(frame: Frame, distance: number, bearing: number, rise: number)
 
 const lift = ({hunt}: Frame, {id}: Target) => hunt.rise[id] ?? 0;
 /** `deep`: it reads or shakes the ground itself. A blow that staggers does too. */
-function aimAt(frame: Frame, profile: {range: number; halfArcDeg: number; deep?: boolean; staggerTicks?: number}, beyond?: readonly string[]) {
+function aimAt(frame: Frame, profile: {range: number; halfArcDeg: number; deep?: boolean; staggerTicks?: number}, beyond?: readonly string[], ranged = false) {
   const {e, terrain} = frame;
+  const front=frame.input.intercept?.(profile.range,profile.halfArcDeg*rad,ranged)??Infinity;
   let best: {target: Target; distance: number} | undefined;
   for (const target of frame.targets) {
     if (target.a.energy <= 0 || beyond?.includes(target.id)) continue;
     const {distance: flat, bearing} = rangeTo(e, target.a, terrain.radius), high = lift(frame, target);
     if (buried(high) && !profile.deep && !profile.staggerTicks) continue;
     const distance = high > 1 ? Math.hypot(flat, high) : flat;
-    if (distance > profile.range || (best && distance >= best.distance)) continue;
+    if (distance >= front || distance > profile.range || (best && distance >= best.distance)) continue;
     const half = profile.halfArcDeg * rad;
     if (Math.abs(wrap(bearing - e.heading)) > half) continue;
     const rise = terrain.sample(target.a) + aim.targetM + Math.max(0, high) - e.floor - above(frame) - aim.eyeM;
@@ -420,7 +423,7 @@ function strike(frame: Frame, weapon: ExoWeapon, profile: Blow, family: ExoWeapo
 type Contact = {target: Target; distance: number; apart?: boolean; /** A machine struck alone: no merit in it. */ cold?: boolean};
 function wounded(frame: Frame, weapon: ExoWeapon, profile: Blow, family: ExoWeapon, met: string[], by?: string, given?: Contact) {
   const {hunt} = frame;
-  const contact = given ?? aimAt(frame, profile, met);
+  const contact = given ?? aimAt(frame, profile, met, weapon==='plasma'||weapon==='lance'&&!hunt.blade||!!by);
   const cloaked = hunt.cloaked;
   // Judge the approach before the noise and flash. The first wound, not the
   // finishing blow alone, is evidence of a successful stalk.
@@ -920,7 +923,8 @@ function throwSpear(frame: Frame, cast: ReturnType<typeof castOf>) {
   const {hunt, input} = frame, s = hunt.save;
   if (s.stamina < cast.cost) return emit(frame, {type: 'refused', reason: 'stamina'});
   s.stamina -= cast.cost; hunt.restUntil = s.tick + hunter.restTicks; hunt.nextShot = s.tick + cast.cooldown;
-  const prey = aimAt(frame, cast), far = Math.min(cast.fallM, input.mark ?? cast.fallM);
+  const prey = aimAt(frame, cast,undefined,true);
+  const far = Math.min(cast.fallM,input.mark??Infinity,input.intercept?.(cast.range,cast.halfArcDeg*rad,true)??Infinity);
   hunt.spear = {...prey ? point(prey.target.a) : ahead(frame, far), tick: s.tick};
   emit(frame, {type: 'throw'});
   if (!strike(frame, 'lance', cast)) emit(frame, {type: 'miss', weapon: 'lance'});
@@ -957,14 +961,14 @@ function fireOne(frame: Frame) {
   }
   hunt.fired = {slot: v.slot, id: w.id, tick: now};
   v.next = now + (w.volley?.[1] ?? 0); if (!--v.left) hunt.volley = null;
-  const contact = aimAt(frame, w, w.spread ? v.met : undefined) ?? (w.spread ? aimAt(frame, w) : undefined);
+  const contact = aimAt(frame, w, w.spread ? v.met : undefined, true) ?? (w.spread ? aimAt(frame, w, undefined, true) : undefined);
   emit(frame, {type: v.slot === 'caster' ? 'plasma' : 'launch', by: w.id, blow: {range, halfArcDeg, damage}, ...noise < 20 && {quiet: true}, ...contact && {aim: contact.target.id}});
   if (w.blast) {
     // Lobbed at whoever is in the reticle, else where the gaze meets the ground.
     hunt.fuses.push({...contact ? point(contact.target.a) : toss(frame, gadgetThrow(range, e.pitch, aim.eyeM)), id: w.id, from: now, at: now + Math.round(((v.alt && (farSecond(w) as {fuse?: number}).fuse) || w.blast[1]) * clock.hz)});
     return;
   }
-  const far = Math.min(range, input.mark ?? range), end = contact ? point(contact.target.a) : ahead(frame, far);
+  const far = Math.min(range, input.mark ?? range, input.intercept?.(range,halfArcDeg*rad,true)??Infinity), end = contact ? point(contact.target.a) : ahead(frame, far);
   if (w.chain) {
     reveal(frame); frame.noise = noise;
     hunt.flight = {id: w.id, at: point(e), prey: contact?.target.id ?? null, to: end, hits: [], left: w.chain[0], since: now, next: now + leg(w, rangeTo(e, end, terrain.radius).distance), home: false};
@@ -1117,7 +1121,11 @@ function command(frame: Frame, action: ExoHuntAction) {
   if (action === 'lance' && hunt.spear) return emit(frame, {type: 'refused', reason: 'spear'});
   if (action === 'lance' && (!input.kit || input.kit.main.thrown)) {
     const reach = armProfile('lance', input.kit), fly = castOf(input.kit);
-    if (!aimAt(frame, reach) && !(input.mark! <= reach.range) && (input.mark! <= fly.range || aimAt(frame, fly))) return throwSpear(frame, fly);
+    const near = Math.min(input.mark??Infinity,input.intercept?.(reach.range,reach.halfArcDeg*rad,false)??Infinity);
+    if (near>reach.range&&!aimAt(frame,reach)) {
+      const far = Math.min(input.mark??Infinity,input.intercept?.(fly.range,fly.halfArcDeg*rad,true)??Infinity);
+      if(far<=fly.range||aimAt(frame,fly,undefined,true))return throwSpear(frame,fly);
+    }
   }
   if (action === 'dodge' || action === 'blade' || action === 'heavy' || action === 'lance' || action === 'parry') {
     if (action === 'dodge' && s.tick < hunt.nextDodge) return emit(frame, {type: 'refused', reason: 'busy'});

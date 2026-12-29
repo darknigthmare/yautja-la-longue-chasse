@@ -2,11 +2,18 @@ import * as T from 'three';
 import {alignFrame,type ExoChart} from './ExoGround';
 import {figures} from './FigureStream';
 import {stepBack} from './roofView';
+import {obstructed} from './fieldSight';
 import type {FieldSite} from './fieldAtlas';
 import type {ExoSurface} from './exoSurface';
 import type {surveyStatus} from './fieldSurvey';
 import {LaneWater} from './LaneWater';
-import {insideLane,shoreHeight} from './fieldLanes';
+import {insideLane,overhead,shoreHeight} from './fieldLanes';
+import type {FloraUniforms} from './exoFlora';
+import type {ExoVision} from './exoVision';
+import type {HuntScene} from './exoHuntSession';
+import {TrailForces} from './TrailForces';
+import {TrailSignals} from './TrailSignals';
+import {TrailMarkers} from './TrailMarkers';
 import {FieldFigures} from './FieldFigures';
 import {fieldArt} from './FieldMeshes';
 import {fieldBand,fieldLayout,fieldX,type FieldLayout} from './fieldLayout';
@@ -67,6 +74,7 @@ export class FieldView{
   private channel?:LaneWater;
   private detail?:T.Group;
   private crowd=new FieldFigures();
+  private hunt?:{run:string;forces:TrailForces;signals:TrailSignals;markers:TrailMarkers};
   private cue=signal();
   private bad=threshold();
   private away=0;
@@ -84,15 +92,25 @@ export class FieldView{
     const p=vertex.copy(camera).applyMatrix4(this.inverse);
     return p.y<0&&shoreHeight(l,p.x,p.z)<-.024?Math.max(0,-p.y):0;
   }
+  clearance(e:ExoSurface,rise:number){
+    const g=this.site;
+    if(!this.landed||!g?.lanes)return Infinity;
+    const {x,z}=g.local(e);
+    return overhead(g.lanes,x,z,e.floor-g.origin.level+rise,.31);
+  }
   /** Stop the eye before a wall or lintel, even through the side of
    * the doorway. A solid roof also protects the player from the weather. */
-  clip(p:T.Vector3,offset:T.Vector3){
+  clip(p:T.Vector3,offset:T.Vector3,room=Infinity){
     const g=this.site,chart=this.landed;
     if(!g||!chart)return false;
+    eye.y=Math.min(1.92,Math.max(.26,room-.25));
     const k=stepBack(eye,offset,(x,y,z)=>{
       const u=x+p.x,v=z+p.z;
       const local=vertex.set(u,y+p.y,v).applyMatrix4(this.inverse);
       if(g.lanes?.decks.some(d=>local.y>d.y-d.h-.09&&local.y<d.y+.09&&insideLane(d,local.x,local.z,.14)))return true;
+      if(this.detail?.visible)for(const m of this.detail.children){
+        if(m instanceof T.Mesh&&obstructed(m.geometry,local))return true;
+      }
       const roof=g.under(local.x,local.z,.14);
       if(roof&&local.y>roof.bottom-.18&&local.y<roof.top+.18)return true;
       const box=g.solid(local.x,local.z,.18);
@@ -101,7 +119,8 @@ export class FieldView{
     offset.lerp(eye,1-k);
     return offset.distanceTo(eye)<.68;
   }
-  update(e:ExoSurface,chart:ExoChart|undefined,h:number,c:Reading,time:number,dt:number,still:boolean){
+  update(e:ExoSurface,chart:ExoChart|undefined,h:number,c:Reading,time:number,dt:number,still:boolean,
+    trail?:HuntScene['trail'],vision:ExoVision='bare',flora?:FloraUniforms){
     const found=h<1250&&!e.underground&&chart?.terrain.fields?.locate(e,1090);
     this.root.visible=!!found;
     this.underfoot=undefined;
@@ -133,6 +152,20 @@ export class FieldView{
     }
     if(this.detail)this.detail.visible=d<(this.detail.visible?282:235);
     this.shell!.visible=!this.detail?.visible;
+    const q=trail?.p.site.id===g.id&&e.onFoot&&d<138?trail:undefined;
+    if(this.hunt&&this.hunt.run!==q?.t.run)this.endTrail();
+    if(q&&flora){
+      if(!this.hunt){
+        const forces=new TrailForces(flora),signals=new TrailSignals(),markers=new TrailMarkers(q.p);
+        this.hunt={run:q.t.run,forces,signals,markers};
+        this.root.add(markers.root,signals.root,forces.root);
+      }
+      const {markers,signals,forces}=this.hunt;
+      const clock=still?0:time;
+      forces.update(q.p,q.t,{x,z},clock,dt,vision);
+      signals.update(q.p,q.t,clock);
+      markers.update(q.p,q.t,clock);
+    }
     const reading=c?.site.id===g.id?c:undefined;
     this.crowd.update(h<125&&e.onFoot?reading:undefined,
       (x,z)=>chart.terrain.sample(g.point(x,z))-g.origin.level,still?0:time,dt);
@@ -176,7 +209,12 @@ export class FieldView{
     }
     gas.instanceMatrix.needsUpdate=true;
   }
+  private endTrail(){
+    this.hunt?.signals.dispose();this.hunt?.markers.dispose();this.hunt?.forces.dispose();
+    this.hunt=undefined;
+  }
   private clear(){
+    this.endTrail();
     this.crowd.dispose();
     if(this.channel)disposeField(this.channel.root);
     this.channel=undefined;

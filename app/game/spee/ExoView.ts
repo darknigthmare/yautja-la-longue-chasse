@@ -18,6 +18,9 @@ import {Deployment} from './Deployment';
 import {StreetCamera} from './StreetCamera';
 import {LandingCamera} from './LandingCamera';
 import {RaceView} from './RaceView';
+import {trailWeather} from './trailGround';
+import {prize,disposePrize} from './TrailPrizes';
+import {display,ferryPose,saluting} from './trailExtract';
 import {FieldView} from './FieldView';
 import {ExoGround,palette,type ExoChart} from './ExoGround';
 import {gravityOf} from './exoLeap';
@@ -72,7 +75,7 @@ import {starLanding,type StarNode} from './starflight';
 import {createShip,landingConfiguration,setShipFlying} from './models';
 import type {World} from './World';
 import {CanopyTrail} from './ExoCanopyView';
-import {LeapView,kicked,passagePose} from './ExoLeapView';
+import {LeapView,kicked,passagePose,claimPose,lowPose} from './ExoLeapView';
 import {ConvoyView} from './ConvoyView';
 import {SpeederView} from './SpeederView';
 import {leanOnBars,releaseBars,gripsOnly} from './HunterSpeederModel';
@@ -119,6 +122,7 @@ export class ExoView{
   private readonly spray=new Spray(1200);
   private warmed=false;
   private readonly hunter:T.Group;
+  private taking?:{run:string;model:T.Group};
   private readonly combat=new ExoCombatView();
   mechanics(){return this.combat.noises.splice(0);}
   private readonly rites=new RitesGround();
@@ -308,7 +312,8 @@ export class ExoView{
     if(!b||!this.world.fit(dt))return;
     const {renderer}=this.world,c=this.camera,size=renderer.getSize(this.size);
     // On a colossus the view always steps back.
-    const mount=e.onFoot?hunt?.wild?.titans?.seat:undefined,shows=e.onFoot&&hunt?.session.presence,posing=!!shows&&!!shows.posture&&shows.posture.id!=='perch',masking=!!shows&&shows.mask>0&&shows.mask<1,caring=e.onFoot&&!!hunt?.session.hunt.healUntil,third=!!airdrop||s.third||!!mount||posing||masking||caring;
+    const taking=e.onFoot&&hunt?.trail&&(hunt.trail.t.ritual||saluting(hunt.trail.t))?hunt.trail.t:undefined;
+    const mount=e.onFoot?hunt?.wild?.titans?.seat:undefined,shows=e.onFoot&&hunt?.session.presence,posing=!!shows&&!!shows.posture&&shows.posture.id!=='perch',masking=!!shows&&shows.mask>0&&shows.mask<1,caring=e.onFoot&&!!hunt?.session.hunt.healUntil,third=!!airdrop||!!taking||s.third||!!mount||posing||masking||caring;
     this.world.firstPerson=!third;
     c.aspect=size.x/size.y;
     c.fov=third?64:72;
@@ -320,7 +325,8 @@ export class ExoView{
       this.touchdown=0;this.clearance=e.altitude;
     }
     const h=this.clearance*(1-T.MathUtils.smoothstep(this.touchdown,0,1));
-    const flying=!foot&&h>.01;
+    const transit=hunt?.trail&&ferryPose(hunt.trail.p,hunt.trail.t,e);
+    const flying=transit?transit.y>.01:!foot&&h>.01;
     const climb=this.previousHeight!==undefined&&dt>0?(h-this.previousHeight)/dt:0;
     this.previousHeight=h;
     const terrainFade=1-T.MathUtils.smoothstep(h,5100,11700);
@@ -333,7 +339,7 @@ export class ExoView{
     }
     const chart=terrainFade>0?this.ground.update(e,b,this.terrain,h,patch):undefined;
     this.ground.mesh.visible=!!chart;
-    this.fields.update(e,chart,h,hunt?.field,f.time,dt,this.world.still.matches);
+    this.fields.update(e,chart,h,hunt?.field,f.time,dt,this.world.still.matches,hunt?.trail,hunt?.session.vision,this.ground.flora);
     for(const skin of [this.ground.mesh.material,this.ground.far.material]){
       skin.opacity=terrainFade;
       if(skin.transparent!==(terrainFade<1)){skin.transparent=terrainFade<1;skin.needsUpdate=true;}
@@ -378,6 +384,7 @@ export class ExoView{
     const sunk=this.leap.update(jump,foot?hunt?.leapt:undefined,dt,this.world.still.matches);
     if(foot&&chart)for(const c of hunt?.leapt??[])this.life.fx.thump(c.type==='land'?pos:feet,kicked(c));
     this.mounted=!!hang;
+    const clearance=foot&&!hang&&!seat&&!bike&&!flown&&!airdrop&&!at?this.fields.clearance(e,rise):Infinity;
     const cameraTarget=feet.clone().add(new T.Vector3(0,h-sunk*(third?.45:1),0));
     const load=third&&truck?.load;
     // The aft buffers are about 32 m behind the driver. Centre the
@@ -392,9 +399,9 @@ export class ExoView{
     // At work on a body the view goes round to see the hands; it steps back for what goes up.
     const work=foot&&third?hunt?.session.rites?.gesture():undefined;
     // A posture and a face are seen from the front.
-    this.facing+=(Number((posing||masking||caring)&&!at&&!hang&&!seat)-this.facing)*(this.world.still.matches?1:1-Math.exp(-dt*(posing||masking||caring?4.6:3.2)));
+    this.facing+=(Number((posing||masking||caring||!!taking)&&!at&&!hang&&!seat)-this.facing)*(this.world.still.matches?1:1-Math.exp(-dt*(posing||masking||caring?4.6:3.2)));
     // On one knee, the wound and the open case hold the middle of the view.
-    this.knee+=(Number(caring&&this.facing>.02)-this.knee)*(this.world.still.matches?1:1-Math.exp(-dt*3.6));
+    this.knee+=(Number((caring||!!taking?.ritual)&&this.facing>.02)-this.knee)*(this.world.still.matches?1:1-Math.exp(-dt*3.6));
     this.aside+=(Number(!!work)-this.aside)*(1-Math.exp(-dt*3.4));this.lofty+=(Number(work?.rite==='hang')-this.lofty)*(1-Math.exp(-dt*2.6));
     // Low and close, across the body, facing the hands; from the side for a body that goes up.
     const spot=work&&chart?this.workAt(hunt!.session,chart):undefined,near=this.aside*(1-this.lofty);
@@ -408,6 +415,7 @@ export class ExoView{
     if(!foot&&!third)c.position.copy(this.seat.eye).applyQuaternion(c.quaternion);
     else c.position.set(-Math.sin(look)*reach,(foot?(third?1.5-.84*this.knee:1.88):2)-arm*Math.sin(pitch),
       Math.cos(look)*reach);
+    if(!third&&Number.isFinite(clearance))c.position.y=Math.min(c.position.y,Math.max(.26,clearance-.25));
     if(bike&&!third)c.position.add(new T.Vector3(0,0,driver?.eye.z??-.174).applyQuaternion(bike.body.quaternion));
     if(foot&&third){
       // Along a wall the view passes to the open shoulder.
@@ -449,14 +457,14 @@ export class ExoView{
     if(foot&&chart&&boots&&country&&third&&!e.underground&&!airdrop&&!bike&&!seat&&!hang&&!at&&!this.world.firstPerson){
       this.world.firstPerson=this.street.clip(boots,c.position,chart.yaw(country.point(0,0),0),h,dt,this.world.still.matches);
     }else this.street.release();
-    if(chart&&foot&&third&&e.ship&&!airdrop&&!at&&!this.world.firstPerson){
+    if(chart&&foot&&third&&e.ship&&!transit&&!airdrop&&!at&&!this.world.firstPerson){
       this.world.firstPerson=this.mooring.clip(c.position,cameraTarget,chart.position(e.ship),
         chart.yaw(e.ship,e.ship.heading),this.craft,dt,this.world.still.matches);
     }else this.mooring.release();
     if(foot&&third&&this.rig&&!this.world.firstPerson){
       this.world.firstPerson=this.rig.clearEye(c.position,cameraTarget,dt,this.world.still.matches);
     }
-    if(chart&&foot&&third&&!this.world.firstPerson)this.world.firstPerson=this.fields.clip(cameraTarget,c.position);
+    if(chart&&foot&&third&&!this.world.firstPerson)this.world.firstPerson=this.fields.clip(cameraTarget,c.position,clearance);
     const clear=renderer.autoClear,reset=renderer.info.autoReset;
     renderer.info.autoReset=false;renderer.info.reset();
     const framed=this.world.finish.begin(renderer,this.world.tier);
@@ -482,7 +490,11 @@ export class ExoView{
       soil.wet.value=weather.wet;soil.ripples.value=weather.falling==='sand'?1:0;
       soil.loose.value=frosty?.45*(weather.snow??1)+.4*weather.fall:dusty?.18+.3*weather.fall:0;
       soil.looseTint.value.setHex(frosty?0xe9f3f8:weather.falling==='ash'?0x4a4443:tint[1]);
-      this.fog.color.copy(air.horizon);this.fog.density=air.uniforms.exoHaze.value;
+      const spores=hunt?.trail?trailWeather(hunt.trail.t)?.veil??0:0;
+      if(spores>0)air.uniforms.exoHaze.value+=spores*(vision==='heat'?.028:.079);
+      this.fog.color.copy(air.horizon);
+      if(spores>0)this.fog.color.lerp(new T.Color(0x865477),spores);
+      this.fog.density=air.uniforms.exoHaze.value;
 
       c.position.add(cameraTarget);
       if(session)c.position.add(this.combat.shake(f.time,this.jolt));
@@ -510,25 +522,29 @@ export class ExoView{
       this.craft.visible=!e.ship||rangeTo(e,e.ship,b.radius).distance<1600;
       const seated=!foot&&!third;
       if(this.craft.visible){
-        const vehicle=e.ship??e;
-        this.craft.position.copy(e.ship&&chart?chart.position(e.ship):cameraTarget);
+        const vehicle=transit?{...transit.point,heading:transit.yaw}:e.ship??e;
+        const under=e.ship&&chart?chart.position(vehicle):cameraTarget;
+        this.craft.position.copy(under);if(transit)this.craft.position.y+=transit.y;
         if(seated)this.craft.quaternion.copy(c.quaternion);
         else this.craft.rotation.set(0,-(chart?.yaw(vehicle,vehicle.heading)??yaw),0);
-        const config=landingConfiguration(h),hover=e.phase==='ascent'?.82:e.phase==='approach'?.24:.42;
-        const jets=deckJets(controls,this.craft.quaternion,yaw,flying?hover:0);
+        const config=landingConfiguration(transit?.y??h),hover=e.phase==='ascent'?.82:e.phase==='approach'?.24:.42;
+        const course=transit&&chart?chart.yaw(transit.point,transit.bearing):yaw;
+        const jets=transit?deckJets({forward:transit.forward,right:0,lift:0,sprint:true},
+          this.craft.quaternion,course,transit.thrust):deckJets(controls,this.craft.quaternion,yaw,flying?hover:0);
         const power=flying?Math.hypot(jets.cruise,jets.side,jets.thrust):0;
-        setShipFlying(this.craft,flying,foot,true,config,this.rotor.sample(f.time,flying?jets.cruise:0,flying?jets.thrust:0),flying?jets:undefined);
+        setShipFlying(this.craft,flying,foot&&!transit,true,config,this.rotor.sample(f.time,flying?jets.cruise:0,flying?jets.thrust:0),flying?jets:undefined);
         this.seat.update(seated,seated,c.aspect,flying?jets.cruise:0,0,0);
         this.instruments.update({time:f.time,heading:e.heading,pitch,agl:h,altitude:h,third:third,onFoot:foot},
           c.aspect,power,config.gear,0);
-        if(flying&&third){
-          const bearing=yaw+Math.atan2(controls?.right??0,controls?.forward??0);
-          const velocity={x:e.motion*Math.sin(bearing),y:climb,z:-e.motion*Math.cos(bearing)};
-          this.drive.update({time:f.time,dust:pos,ship:{model:this.craft,velocity,...jets},
+        if(flying&&(third||transit)){
+          const bearing=transit?course:yaw+Math.atan2(controls?.right??0,controls?.forward??0);
+          const motion=transit?.speed??e.motion;
+          const velocity={x:motion*Math.sin(bearing),y:transit?.climb??climb,z:-motion*Math.cos(bearing)};
+          this.drive.update({time:f.time,dust:transit?under:pos,ship:{model:this.craft,velocity,...jets},
             environment:{vacuum:h>18000,density:1-seenFromAbove(h),gravity:gravityOf(b),ground:tint[1]}});
         }
       }
-      if(!this.craft.visible||!flying||!third)this.drive.hide();
+      if(!this.craft.visible||!flying||!third&&!transit)this.drive.hide();
       // Water thrown up by the hull and by the stride, wherever a river runs.
       this.spray.step(dt,size.y*renderer.getPixelRatio(),air.fill.color,air.fill.intensity,air.key);
       if(masked)this.spray.root.visible=false;
@@ -647,6 +663,21 @@ export class ExoView{
         hunter:this.hunter,places:this.life.places,decoy:session.hunt.decoy?chart.position(session.hunt.decoy):undefined,
         spear:session.hunt.spear&&!hunt?.hounds?.hounds.some(h=>h.carries)?chart.position(session.hunt.spear).setY(surface(chart.position(session.hunt.spear).x,chart.position(session.hunt.spear).z)):undefined});
       else{this.combat.root.visible=false;this.combat.flash.intensity=0;}
+      if(this.taking&&(!taking||taking.run!==this.taking.run)){
+        disposePrize(this.taking.model);this.taking=undefined;
+      }
+      if(taking&&saluting(taking)&&!this.taking){
+        const model=prize(taking.mission);
+        model.position.set(0,-.418,0);
+        this.hunter.getObjectByName('elbow1')!.add(model);
+        this.taking={run:taking.run,model};
+      }
+      if(this.taking){
+        this.taking.model.rotation.x=this.world.still.matches?0:.085*Math.sin(f.time*3);
+        this.taking.model.rotation.y=Math.PI;
+      }
+      if(this.hunter.visible&&taking)claimPose(this.hunter,taking.ritual,display(taking));
+      if(this.hunter.visible&&clearance<2.38)lowPose(this.hunter,clearance,this.world.still.matches?0:f.time,e.motion);
       if(airdrop&&this.hunter.visible)dropPose(this.hunter,airdrop.rider);
       if(shown)this.presence!.mask(shown);
       else if(foot&&session?.presence.kit?.anchor)unmask(this.hunter,session.presence.mask);
@@ -709,7 +740,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.fields.dispose();this.rig?.dispose();this.visor.dispose();this.sight.dispose();this.race.dispose();this.mooring.dispose();
+    disposePrize(this.taking?.model);this.fields.dispose();this.rig?.dispose();this.visor.dispose();this.sight.dispose();this.race.dispose();this.mooring.dispose();
     this.spray.dispose();this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.party.dispose();this.arena.dispose();this.clash.dispose();this.city.dispose();this.speeder.dispose();this.convoy.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{

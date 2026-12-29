@@ -5,7 +5,7 @@ import {planetaryFaunaCanObserveV4,type PlanetaryFaunaAtDepartureV4,
   type PlanetaryFaunaEncounterV4} from '../systems/planetaryFaunaV4';
 import type {blowIn} from './exoHunt';
 import {wrap} from './bodyFrame';
-import {insideLane} from './fieldLanes';
+import {insideLane,overhead} from './fieldLanes';
 import {FIELD_SCALE as U,fieldX,type FieldSite,type FieldXY} from './fieldAtlas';
 
 export type FieldDamage={id:string;damage:number};
@@ -86,18 +86,25 @@ export function observeContact(site:FieldSite,eye:FieldEye,health:number,a:Conta
   // native LOS check still owns both thresholds (230 and 160 units).
   return planetaryFaunaCanObserveV4({x:0,y:0,width:0,height:0,health},
     {active:true,alive:a.hp>0,health:a.hp,x:d/U,y:(h-y)/U,width:0,height:0},
-    lineClear(site,eye,1.77+eye.high,a,p.height*.65));
+    lineClear(site,eye,shoulder(site,eye,1.77),a,p.height*.65));
 }
 
+/** A suit bends under a deck. A projectile leaves from the lowered
+ * shoulder and cannot pass through the slab itself. */
+export function shoulder(site:FieldSite,eye:FieldEye,base=1.58){
+  const lanes=site.lanes;
+  const room=lanes?overhead(lanes,eye.x,eye.z,site.height(eye.x,eye.z)-site.origin.level+eye.high):Infinity;
+  return eye.high+Math.max(.26,Math.min(base,room-.27));
+}
 export function inReach(site:FieldSite,eye:FieldEye,a:FieldXY,height:number,width:number,
-  blow:NonNullable<FieldInput['blow']>){
+  blow:Pick<NonNullable<FieldInput['blow']>,'reachM'|'arc'|'weapon'|'struck'>,lift=0){
   const d=distance(eye,a);
   if(blow.struck||d>blow.reachM+width/2||Math.abs(delta(eye,a))>blow.arc+Math.atan2(width*.4,d))return false;
-  const y=site.height(eye.x,eye.z)+eye.high+1.58;
-  const floor=site.height(a.x,a.z),aim=y+Math.tan(eye.pitch)*d;
+  const origin=shoulder(site,eye),y=site.height(eye.x,eye.z)+origin;
+  const floor=site.height(a.x,a.z)+lift,aim=y+Math.tan(eye.pitch)*d;
   const tolerance=blow.weapon==='plasma'?.36:1.48;
   if(aim<floor-tolerance||aim>floor+height+tolerance)return false;
-  return lineClear(site,eye,eye.high+1.58,a,height*.6);
+  return lineClear(site,eye,origin,a,lift+height*.6);
 }
 export function stepContacts(site:FieldSite,eye:FieldEye,input:FieldInput,crew:Contact[],
   plans:ContactPlan[],reached:number,tick:number,harm:FieldDamage[]){

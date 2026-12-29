@@ -14,6 +14,7 @@ const packed=await build({stdin:{resolveDir,contents:`
   export {focus,yautja} from './yautjaHunter';
   export {indicesOf} from './sculpt';
   export {carved} from './civicEffigy';
+  export {distinctForm} from './TrailPatterns';
   export {animateHunter} from './animateHunter';
 `},write:false,bundle:true,platform:'node',format:'esm',footer:{js:'//# sourceURL=spee-figure-stream.mjs'}});
 const moduleUrl='data:text/javascript;base64,'+Buffer.from(packed.outputFiles[0].contents).toString('base64');
@@ -154,5 +155,56 @@ test('Forges · une réservation précharge uniquement la dernière aire sans co
     assert.equal(next.length,4);assert.equal(stream.waiting,0);
     assert.equal(stream.returned.size,0);
     for(const g of next)g.dispose();
+  }finally{stream.dispose();}
+});
+
+test('Réserves · treize anatomies articulées traversent le worker sans reconstruire la géométrie',async t=>{
+  const worker=create();t.after(()=>worker.terminate());
+  for(const [i,cast] of ['swamp-hydra','desert-sandmaw','ocean-leviathan','fungal-hivemind','ruins-ancient-guardian',
+    'deep-lantern','storm-eel','wavefin','hunter-manta','razor-shark',
+    'jungle-smuggler-drone','excavation-drone','sentinel-drone'].entries()){
+    const detail=i<5?1:.65,subject={cast,style:'beast',detail};
+    const {data,bytes}=await exchange(worker,pulled.order(subject));
+    const [prepared]=pulled.receive(data);
+    assert.ok(bytes<4*1024*1024,cast);
+    const rig=pulled.distinctForm(cast,{name:cast,w:2.6,h:2.4,detail,prepared});
+    const {mesh}=rig;
+    assert.equal(mesh.geometry,prepared);
+    assert.ok(prepared.attributes.position.array.every(Number.isFinite));
+    const joints=mesh.skeleton.bones.length;
+    assert.ok(prepared.attributes.skinIndex.array.every(j=>j<joints));
+    const bounds=prepared.boundingBox;
+    assert.ok(Math.abs((bounds.max.y-bounds.min.y)*mesh.scale.y-2.4)<.00001);
+    assert.ok(Math.abs(mesh.position.y+bounds.min.y*mesh.scale.y)<.00001);
+    let first;
+    for(const phase of [1,2,3]){
+      rig.run({clock:phase,gait:phase*1.1,stride:.8,warn:phase===2?1:0,strike:phase===3?1:0,
+        hurt:.6,down:phase===3?1:0,phase,lift:0});
+      mesh.updateMatrixWorld(true);mesh.skeleton.update();
+      const poses=mesh.skeleton.boneMatrices;
+      assert.ok(poses.every(Number.isFinite),cast);
+      if(!first)first=poses.slice();
+      else assert.ok(poses.some((x,i)=>Math.abs(x-first[i])>.001),cast);
+    }
+    rig.dispose();
+  }
+});
+test('Réserves · trois formes préchargées au maximum et transfert à un seul acteur',()=>{
+  let worker,job;
+  const stream=new pulled.FigureStream(()=>worker={postMessage(q){job=q;},terminate(){}});
+  try{
+    let freed=0;
+    for(const cast of ['swamp-hydra','desert-sandmaw','ocean-leviathan','fungal-hivemind']){
+      stream.prepareBeast(cast,1,7);stream.prepareBeast(cast,1,7);
+      assert.equal(stream.waiting,1);
+      worker.onmessage({data:local.bake(job)});
+      stream.returned.get('beast/'+cast+'/1')[0].addEventListener('dispose',()=>freed++);
+    }
+    assert.equal(freed,1);assert.equal(stream.returned.size,3);
+    const q={cast:'fungal-hivemind',style:'beast',detail:1};
+    const delivered=stream.statue(q,1);
+    assert.equal(stream.statue(q,1),undefined);
+    assert.equal(stream.waiting,1);stream.dispose();assert.equal(freed,3);
+    delivered[0].dispose();assert.equal(freed,4);
   }finally{stream.dispose();}
 });

@@ -130,7 +130,7 @@ Les traits turquoise au sol indiquent un itinéraire possible. L’anneau orange
 | Grav-Sled | 2,30 × 0,80 × 0,35 m | 25 kg. Un tour réussi donne le permis. Au rang Blooded, un tour d’initiation réussi donne aussi droit au châssis, avec son usure. Retire-le aux Forges. |
 | Glisseur de clan | 4,20 × 1,50 × 1,45 m | 420 marques. La première livraison rapporte 30 marques et donne droit à un échangeur. Le ravin des épaves fournit une pièce de blindage. |
 | Porteur de trophées | 3,40 × 1,80 × 0,90 m | Une prise exposée permet le prêt pour le coffre de 75 kg. Le porteur personnel accepte aussi la carcasse de 150 kg sur mandat des Anciens. |
-| Glisseur des dunes | 5,40 × 2,40 × 1,10 m | La piste vérifie la provenance des mandibules de la Matriarche de Serekh-9. L’accès depuis une nouvelle partie SPEE reste à ouvrir. |
+| Glisseur des dunes | 5,40 × 2,40 × 1,10 m | Permis et rang Blooded. Après la victoire sur la Matriarche de Serekh-9, retire le Skimmer au comptoir. La piste des dunes impose le vent de travers et un chargement de 25 kg. |
 
 Le comptoir permet de repeindre la coque, les liserés et les feux, de recharger, de réparer et d’installer quatre modules de trois niveaux. Chaque exemplaire garde son état. Pour une carcasse complète, choisis entre la restituer au clan ou financer sa restauration. Le châssis restauré revient avec 20 % de coque et 5 % d’énergie.
 
@@ -178,6 +178,41 @@ Les huit [plans de campagne](../../app/game/systems/worldBlueprints.ts) donnent 
 
 Contrôle local avec `SPEE_V34_ALL=1 node --test tests/spee-field-traversal.test.mjs tests/spee-field-art.test.mjs`. Le test parcourt les prises atteignables depuis le sol ou l’eau et contrôle les positions de toutes les plateformes. Il échantillonne les appuis par placement direct et vérifie aussi la conservation de l’élan et le rechargement en suspension.
 
+### Les huit prises du registre
+
+En orbite stable au-dessus d’**Oseris-IV**, ouvre **1** puis choisis **Engager la chasse**. Le carnet donne le mandat, les risques et les conditions du code. Chaque retour réussi ouvre la planète suivante. Si tu as déjà inscrit une reconnaissance, termine-la ou confirme le repli avant de repartir.
+
+1. Choisis **Survoler l’aire de pose**. **N** engage la descente. Tu gardes la main sur le cap et la poussée. Sous 40 m, **E** amorce la pose. Une autre pression te met à pied.
+2. Relève les trois indices avec **X**. Une pile peut te masquer un indice à portée. Décale-toi et vérifie aussi la hauteur. **E** récupère les objets. Le carnet indique le nombre de prises nécessaires avant de franchir le dernier seuil.
+3. Observe la cible avant de la frapper. Les témoins orange annoncent une attaque. Sors de l’axe, garde assez d’endurance pour **Espace** ou cherche un couvert. Les lames, la lance et les tirs partagent les mêmes réserves que la chasse libre.
+4. Prends appui au sol près du corps puis presse **E**. Exécute les six gestes quand le curseur atteint la zone claire. **Q** ou **A** vers la gauche, **D** vers la droite, **F** pour les lames, **E** pour valider. Sur écran tactile, presse directement le geste. Après une interruption, reviens au corps.
+5. Le chasseur lève la prise et la navette vide rejoint le point de sortie. Son trajet dure douze secondes si l’aire est libre. Laisse la place au train, confirme la balise avec **E** puis approche de la rampe et embarque. Remonte en orbite pour que le clan inscrive la victoire.
+
+| Monde et cible | À suivre sur place | Trophée |
+|---|---|---|
+| Oseris-IV · Commandante Vey | Récupère un objet. Les fusées peuvent révéler le camouflage. | Insigne de Vey |
+| Nivalis-K · Cryostalker Alpha | Quatre prises. Attire la charge vers les piliers pour fissurer les plaques. | Crâne de Cryostalker |
+| Cinder-12 · Le Bad Blood | Trois récupérations. Si la purge démarre, coupe les trois consoles en moins de 45 s, même après la chute de la cible. | Masque du Paria |
+| Naraka-Delta · Hydre de vase | Surveille les trois têtes et contourne les flaques laissées par la bile. | Crâne trifide de l’Hydre |
+| Serekh-9 · Matriarche Sandmaw | Les vibrations portent dans le sable. Quitte la zone d’émergence. | Mandibules de Sandmaw |
+| Pelagos-M · Léviathan abyssal | Garde une esquive pour le sonar et surveille le chenal. | Crête du Léviathan |
+| Mycora-V · Cœur-Mère mycélien | Sors de la voie touchée par les spores. | Noyau du Cœur-Mère |
+| Acheron-Sigma · Gardien d’obsidienne | Alterne les armes et romps la ligne de vue lorsque le champ se charge. | Masque du Gardien |
+
+À partir de Naraka-Delta, chaque mandat demande six prises et deux récupérations avant le combat final. **Retour au clan** rappelle les scores, les marques et l’honneur. La première prise de chaque monde est exposée au hangar. Rejouer peut améliorer la qualité et le record. Le rang exige toujours ses épreuves. Aux Forges, le permis et le rang Blooded permettent de réclamer le Skimmer après le retour de Serekh-9. Le clan vérifie l’identité et la date de la prise avant la remise.
+
+#### Sources et limites
+
+Les [ordres du jeu](../../app/game/data.ts), les [plans](../../app/game/systems/worldBlueprints.ts) et les [destinations](../../app/game/systems/planetaryDestinationsV1.ts) fixent les associations de la [fiche V3.4](SPEE_Reserves_V34.md). Les règles de combat partagent les [phases des chefs](../../app/game/systems/huntSystems.ts), leurs [attaques propres](../../app/game/systems/expansionBossSignaturesV1.ts), les [dangers](../../app/game/systems/huntCourseV1.ts), le [rite](../../app/game/systems/trophyRitual.ts) et le [calcul de l’honneur](../../app/game/systems/honorProgressionV166.ts). Les vingt-quatre indices et les quatorze objets se rapportent aux huit mandats de ce registre.
+
+Les silhouettes articulées, leurs volumes en profondeur et les huit trophées en relief interprètent les illustrations et les gabarits de ce dépôt. Certaines espèces partagent une anatomie. Les trajectoires latérales, les appuis, la ligne de vue, les zones d’impact en profondeur et le vol de la navette vide relèvent de la mise en scène 3D. Le logiciel vérifie l’échelle des plans et les règles de progression. Il ne garantit pas une ressemblance visuelle exacte sous tous les angles.
+
+#### Rejouer les contrôles
+
+- `SPEE_V34_ALL=1 node --test --test-concurrency=1 tests/spee-field-trails.test.mjs tests/spee-field-art.test.mjs tests/spee-figure-stream.test.mjs tests/spee-convoy.test.mjs`
+- Le pilote d’essai reprend le carnet entre les huit départs. Chaque sortie commence avec un chasseur reposé, dans une nouvelle simulation du vol. Les trajets orbitaux sont accélérés. Au sol, le chasseur marche, combat, accomplit le rite et embarque par les commandes du moteur. Les durées de ce parcours sont des mesures de simulation.
+- Les contrôles de sauvegarde portent sur les étapes, les positions, les états des combattants, les délais de la navette et les justificatifs du garage. Un justificatif incohérent entraîne le refus de l’import.
+
 ## Contrôles de référence
 
 | Scénario | Critère contrôlé |
@@ -203,9 +238,12 @@ Contrôle local avec `SPEE_V34_ALL=1 node --test tests/spee-field-traversal.test
 | Speeder | Gabarit de la coque et des bras sur 31 positions, quatre appuis du pilote, fret, aller-retour et reprise. |
 | Forges et dépôt | Aller-retour à pied au pas de 1/60 s. 39 156 points de l’aire de manœuvre au niveau du sol prévu. Gabarits fermés mesurés sur les quatre modèles. Contrôles de l’interface de 320 à 1 270 px de large. |
 | Convoi | Huit horaires de départ sur le parcours lourd. En jeu, attelage de 150 kg, virages en vue haute, retour sans collision, remise puis reprise de la sauvegarde. Les essais par navigateur placent le pilote au dépôt et rejouent les commandes. |
+| Skimmer des dunes | Les huit prises du registre apparaissent au hangar. Après attribution aux Forges, essai en jeu avec une caisse de 25 kg, passage des balises sans collision, remise au dépôt puis export et reprise de la partie. Le contrôle place le pilote aux Forges puis à la piste. |
 | Chargement à distance | Sur la piste d’initiation, le décor et les deux porteurs passent ensemble de 28 702 à 174 triangles au loin. La cour reste prête dans toutes les directions. |
 | Registre | 120 régions, dont 40 couvertes. 152 616 sondages tous les 20 cm au plus. Contrôle de la caméra dans le passage, du seuil, des deux voies et des positions après déplacement de l’origine flottante. |
 | Oseris-II | Dans Chromium, inscription de la voie haute, survol, descente, pose, sortie à pied, sept étapes, retour à bord, rapport en orbite et ouverture de la deuxième région. |
+| Chasses du registre | Huit retours victorieux en 46 999 pas de simulation au sol. Le [journal d’essai](../../tests/fixtures/spee-chasses-v34.json) contient 24 indices, 14 récupérations, 41 prises secondaires, 3 consoles et 48 gestes. Ces huit parcours rapportent ensemble 4 451 marques et 3 161 points d’honneur. |
+| Rite de Vey | Dans Chromium, quatre gestes au clavier et deux par les boutons du jeu. Contrôle du centre de chaque bouton de 320 à 1 180 px de large, en portrait et en paysage. |
 | Mur des trophées | Essai en soute avec 76 prises. Le passage de quatre à six alcôves coûte 120 marques. Après rechargement, les 72 supports et le porteur attribué restent disponibles. |
 
 Les compteurs de [progression](../progression.json) portent sur des écarts définis à l’avance. La couverture exhaustive des variantes, arènes et cages reste à contrôler. Les mesures de rendu logiciel servent à repérer des défauts. Une fréquence d’images sur machine de jeu exige une mesure sur ce matériel.

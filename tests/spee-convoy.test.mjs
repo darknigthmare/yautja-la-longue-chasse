@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
@@ -550,4 +551,40 @@ test('Porteurs · priorité et virages du convoi à huit horaires, sans séquenc
     assert.ok(w.mobilityCoursePassed(a.course));
     assert.equal(a.course.impacts,0);assert.equal(a.course.towV24.integrity,100);
   }
+});
+
+test('Serekh-9 · mandibules authentiques, remise unique au comptoir et traversée chargée du Skimmer',()=>{
+  const q=pilot(),{s,forge,choose,exit}=q;
+  const log=JSON.parse(readFileSync(new URL('fixtures/spee-chasses-v34.json',import.meta.url)));
+  const b=w.travelBook(s);
+  b.trails={version:1,serial:4,result:'success',active:null,log:log.slice(0,4)};
+  const claim={type:'claim-sand-skimmer',trophyId:'spee-desert-sandmaw-5'};
+  forge();choose(claim,false);exit();
+  q.start();lap(q);
+  forge();choose(claim,false);
+  b.trails.log.push(log[4]);b.trails.serial=5;
+  round(s);
+  const d=w.motorDesk(s,adult,0),marks=w.clanMarks(b);
+  const get=w.exchanges(d).find(o=>o.action?.type===claim.type);
+  assert.ok(get&&!get.reason);assert.deepEqual(get.action,claim);
+  choose({...claim,trophyId:claim.trophyId+'0'},false);
+  choose(get.action);choose(claim,false);exit();
+  const ledger=b.motors.ledger;
+  assert.equal(ledger.owned.filter(v=>v.id===w.SKIMMER).length,1);
+  assert.equal(w.clanMarks(b),marks);
+  assert.equal(ledger.sandSkimmer.trophyId,claim.trophyId);
+  for(const twist of [v=>v.sandSkimmer.trophyId='import',v=>delete v.sandSkimmer,
+    v=>v.sandSkimmer.claimedAt='2020-05-01T04:55:32.000Z']){
+    const altered=round(s);twist(altered.provinces.motors.ledger);
+    assert.ok(!w.isSpeeState(altered));
+  }
+  const offer=w.departures(w.motorDesk(s,adult,0)).find(o=>o.model===w.SKIMMER).offer;
+  assert.ok(!offer.reason);assert.equal(offer.action.route,'dunes-crossing');
+  q.start(offer.action);
+  const loaded=lap(q);
+  assert.equal(w.mountedRun(loaded.provinces).course.cargoKg,25);
+  assert.equal(b.motors.ledger.lastReport.route,'dunes-crossing');
+  assert.equal(b.motors.ledger.lastReport.result,'passed');
+  assert.equal(w.clanMarks(b),marks);
+  assert.deepEqual(b.trails.log,log.slice(0,5));
 });

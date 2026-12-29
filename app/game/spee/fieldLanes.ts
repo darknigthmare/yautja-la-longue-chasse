@@ -97,3 +97,11 @@ export function headroom(l:Lanes,x:number,z:number){
   }
   return clearance;
 }
+
+/** Remaining vertical clearance above the soles. An upper platform
+ * counts only from below, including while climbing onto a lower one. */
+export function overhead(l:Lanes,x:number,z:number,sole:number,r=.16){
+  let low=Infinity;
+  for(const a of l.decks)if(a.y>sole+.02&&insideLane(a,x,z,r))low=Math.min(low,a.y-a.h-sole);
+  return low;
+}

@@ -14,7 +14,7 @@ function start(){
   if(!import.meta.url)return;
   return new Worker(new URL('./shapeWorker.ts',import.meta.url),{type:'module',name:'SPEE · sculptures'});
 }
-const id=(r:Sculpt)=>'cast' in r?r.style+'/'+r.cast:'role' in r?'role/'+r.role:'look/'+r.look;
+const id=(r:Sculpt)=>'cast' in r?r.style+'/'+r.cast+(r.style==='beast'?'/'+r.detail:''):'role' in r?'role/'+r.role:'look/'+r.look;
 type Job={subject:Sculpt;uid:string;priority:number;seen:number};
 type Response={data:Shipment;bytes:number}|null;
 /** A single sculptor for the city, its halls and the villages. Work has
@@ -52,6 +52,12 @@ export class FigureStream{
   prepareSite(layout:import('./fieldLayout').FieldLayout){
     const target:Statue={cast:layout.id,style:'site',layout},uid=id(target);
     if(!this.disabled&&!this.returned.has(uid)&&!this.failed.has(uid))this.ask(target,265**2);
+  }
+  /** Never consume a prepared mesh from the orbital desk. It belongs
+   * to the first live actor to reach the camera bubble. */
+  prepareBeast(cast:string,detail:number,priority:number){
+    const target:Statue={cast,style:'beast',detail},uid=id(target);
+    if(!this.disabled&&!this.returned.has(uid)&&!this.failed.has(uid))this.ask(target,priority);
   }
   prepareDepot(route?:MobilityRoute){
     const target:Statue={cast:route??'practice',style:'depot'},uid=id(target);
@@ -108,6 +114,15 @@ export class FigureStream{
           if(!uid.startsWith(group))continue;
           for(const g of parts)g.dispose();
           this.returned.delete(uid);
+        }
+        // A pilot can leave while the worker is preparing a body. Keep
+        // a bounded queue of unused skins, each with a single owner.
+        if(q.uid.startsWith('beast/')){
+          const waiting=[...this.returned.keys()].filter(k=>k.startsWith('beast/'));
+          if(waiting.length>=3){
+            for(const g of this.returned.get(waiting[0])!)g.dispose();
+            this.returned.delete(waiting[0]);
+          }
         }
         this.returned.set(q.uid,assets);
       }

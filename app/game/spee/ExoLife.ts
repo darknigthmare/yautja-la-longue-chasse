@@ -20,6 +20,19 @@ export type LivePose = {stride?: number; walk?: number; pitch?: number; gape?: n
 type Pool = {draw: T.InstancedMesh; lit: T.Material; slots: T.InstancedBufferAttribute[]};
 const SLOTS = Object.entries(LIVE_SLOTS);
 
+const bodySize=new T.Vector3(),fit=new T.Matrix4(),restMatrix=new T.Matrix4();
+/** Mission envelopes describe the forward axis (−Z) and the height.
+ * Derive a separate fit for each LOD, feet on the authored support. */
+export function fitLineage(g:T.BufferGeometry,frame:T.Matrix4,envelope:{height:number;width:number},out:T.Matrix4){
+  if(!g.boundingBox)g.computeBoundingBox();
+  const box=g.boundingBox!;
+  box.getSize(bodySize);
+  if(bodySize.z<1e-6||bodySize.y<1e-6)return out.copy(frame);
+  const h=envelope.height/bodySize.y,d=envelope.width/bodySize.z,w=Math.min(h*1.35,d);
+  fit.makeScale(w,h,d).setPosition(-.5*w*(box.min.x+box.max.x),-h*box.min.y,-.5*d*(box.min.z+box.max.z));
+  return out.multiplyMatrices(frame,fit);
+}
+
 /** One batch per species and per distance. A body is sculpted once, when it first comes into sight. */
 export class LivingPools {
   readonly root = new T.Group();
@@ -69,13 +82,14 @@ export class LivingPools {
     second.set(l.hues[1]); tone.setXYZW(i, second.r, second.g, second.b, l.kingdom === 'titan' ? scale * .62 : 1);
   }
   /** Draws one individual. `heat` is the colour of its warmth when the mask reads it; `mind` what the lens of the living finds. */
-  add(l: Lineage, lod: number, o: T.Matrix4, tint: T.Color, pose: LivePose, mark = 1, scale = 1, heat?: number, mind = calm, variant = l.id) {
+  add(l: Lineage, lod: number, o: T.Matrix4, tint: T.Color, pose: LivePose, mark = 1, scale = 1, heat?: number, mind = calm, variant = l.id, envelope?:{height:number;width:number}) {
     const capacity=ROOM[l.kingdom],both=l.kingdom==='plant'||l.kingdom==='snare'||l.kingdom==='titan';
     lod=this.renderLevel(variant,lod,capacity[lod],both,{kind:'life',lineage:l},(l.kingdom==='plant'?25:1)+lod*12);
     const p = this.pool(variant + '/' + lod, lod===2?capacity[0]+capacity[1]+capacity[2]:capacity[lod], both, () => lineageBody(l, GRAIN[lod]));
     const {film} = this, hot = film !== null && heat !== undefined;
     p.draw.material = hot ? this.films[film] : p.lit;
-    this.put(p, o, hot ? warmth.setHex(film === 'heat' ? heat : film === 'current' ? charged : mind) : tint, l, pose, mark, scale);
+    const frame=envelope?fitLineage(p.draw.geometry,o,envelope,restMatrix):o;
+    this.put(p, frame, hot ? warmth.setHex(film === 'heat' ? heat : film === 'current' ? charged : mind) : tint, l, pose, mark, scale);
   }
   home(l: People, lod: number, o: T.Matrix4) {
     lod=this.renderLevel('home/'+l.id,lod,24,true,{kind:'home',people:l},20+lod*20);

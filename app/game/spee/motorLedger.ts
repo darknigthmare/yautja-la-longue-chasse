@@ -1,5 +1,5 @@
 import {
-  actGarage,createMobilityLedger,inspectGarage,FORGE_DELIVERY_MODEL as BIKE,
+  actGarage,createMobilityLedger,inspectGarage,mobilitySandSkimmerProof,FORGE_DELIVERY_MODEL as BIKE,
   FORGE_DELIVERY_MARKS,TROPHY_HALL_REFIT_MARKS,
   type MobilityOrder,type MobilityLedger,type OwnedMobility,type MobilityRun,
 } from '../systems/mobility/garageLedger';
@@ -34,7 +34,7 @@ export type MotorPool={
 };
 export type Delivery=Extract<MobilityOrder,{type:'start'}>;
 export type ShopCommand=Exclude<MobilityOrder,{type:'drive'|'return'|'recover'|'open-travel'|'refit-trophy-hall'|
-  'claim-canopy-v262'|'claim-serpent-bike'|'claim-sand-skimmer'}>;
+  'claim-canopy-v262'|'claim-serpent-bike'}>;
 export function mountedRun(b?:Travels){
   return b?.motors&&!b.motors.waiting?b.motors.ledger.active??undefined:undefined;
 }
@@ -105,14 +105,19 @@ export function validMotors(s:SpeeState,b:Travels,p?:XZ){
   if(q.initiation!==undefined&&(earned||!validMobilityCourse(q.initiation)||!mobilityCoursePassed(q.initiation)||
     !plausible(q.initiation)))return false;
   if(l.circulationPermit!==!!(earned||q.initiation)||earned&&!plausible(earned)||
-    l.serpentHuntRewardV1||l.canopyTrainingV262||l.sandSkimmer)return false;
+    l.serpentHuntRewardV1||l.canopyTrainingV262)return false;
+  if(l.sandSkimmer){
+    const proof=mobilitySandSkimmerProof(mandibles(b),l.sandSkimmer.trophyId);
+    if(!proof||proof.claimedAt!==l.sandSkimmer.claimedAt)return false;
+  }
   const last=l.lastReport;
   if((last?.runId??0)!==l.nextRunId-(a?2:1)||last&&(
     last.distance>4*last.ticks+.001||last.impacts>Math.ceil(last.ticks/42)||
     last.result==='passed'&&(last.ticks<600||last.distance+50.001<shortestRun(3,{x:140,y:490},last.route))
   ))return false;
   if(l.nextRunId>l.revision+1||!!l.trophyHallRefit!==l.owned.some(o=>o.id===CARRIER)||
-    l.owned.some(o=>![BIKE,CARRIER,SLED].includes(o.id)))return false;
+    !!l.sandSkimmer!==l.owned.some(o=>o.id===SKIMMER&&o.acquiredBy==='quest')||
+    l.owned.some(o=>o.id===SKIMMER?o.acquiredBy!=='quest':![BIKE,CARRIER,SLED].includes(o.id)))return false;
   const {spent,minimum}=accountedMarks(l);
   if(!Number.isSafeInteger(q.serviceMarks)||q.serviceMarks<minimum||l.spentMarks!==spent+q.serviceMarks||
     l.owned.length&&!l.circulationPermit||l.repairCount>l.revision||l.recoveryCount>=l.nextRunId||
@@ -134,6 +139,19 @@ export function validMotors(s:SpeeState,b:Travels,p?:XZ){
   return (p.x-loc.x)**2+(p.z-loc.z)**2<1e-8&&apron(p.x,p.z)<0;
 }
 const dateAt=(jd:number)=>new Date((jd-2440587.5)*86400000).toISOString();
+/** The first set stays on the wall across replays, even when a later
+ * hunt improves the score. Only a completed orbital return is evidence. */
+function mandibles(b?:Travels){
+  const hunts=b?.trails?.log.filter(t=>t.mission==='desert-sandmaw'),q=hunts?.[0];
+  if(!q||!hunts||q.claim===null||q.aboard===null)return {};
+  const claimedAt=dateAt(q.date);
+  return {
+    missionProgress:{'desert-sandmaw':{status:'completed' as const,completions:hunts.length}},
+    trophies:[{id:'spee-desert-sandmaw-'+q.serial,claimedAt,missionId:q.mission,
+      definitionId:'trophy-desert-sandmaw',targetKind:'beast' as const,partId:'skull' as const}],
+  };
+}
+export const skimmerProof=(b?:Travels)=>mobilitySandSkimmerProof(mandibles(b));
 function displayed(t?:ExoTake){
   if(!t||t.hungJd===null||t.takenJd===null||t.value<=0)return {};
   const claimedAt=dateAt(t.takenJd),since=dateAt(t.hungJd);
@@ -150,7 +168,8 @@ export function resolveMotor(s:SpeeState,q:MotorPool|undefined,marks:number,pilo
     return {message:'Limite du registre des convois atteinte.'};
   const profile={hunterName:pilot.hunterName,rankId:pilot.rankId,honor:pilot.honor,clanMarks:marks,playTimeSeconds:s.time};
   const ship=order.type==='refit-trophy-hall';
-  const result=actGarage({createdAt:prior.ownerCreatedAt,profile,mobilityV1:prior,prologue:null,...displayed(pilot.display)},
+  const evidence=order.type==='claim-sand-skimmer'?mandibles(s.provinces):displayed(pilot.display);
+  const result=actGarage({createdAt:prior.ownerCreatedAt,profile,mobilityV1:prior,prologue:null,...evidence},
     {...order,ownerCreatedAt:prior.ownerCreatedAt,expectedRevision:prior.revision},{atPersonalTrophyHall:ship});
   if(!result.accepted||!result.state)return {message:result.message};
   const consumed=['paint','repair','recharge','maintenance-v266','settle-recovery'].includes(order.type);

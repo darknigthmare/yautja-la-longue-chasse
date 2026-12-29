@@ -16,6 +16,24 @@ const {outputFiles}=await build({
     export {grasp,validPerch,findGrip,letGo} from './fieldTraversal';
     export {deckBelow,courseX,shoreHeight} from './fieldLanes';
     export {ExoLeapSession} from './exoLeapSession';
+    export {enlist,activeTrail,trailCue,trailBerth,trailGesture,standDown} from './trailHost';
+    export {trailPlan,trailWorlds,intersectsDeck} from './trailPlan';
+    export {deployed,stage} from './trailState';
+    export {trailAim,trailHand,trailTurn} from './trailSession';
+    export {trailWeather,hazardBand} from './trailGround';
+    export {advance} from './trailFight';
+    export {distance,towards} from './fieldActors';
+    export {trailTotals,trailStanding} from './trailRewards';
+    export {ArsenalSession} from './exoArsenal';
+    export {ExoHuntSession} from './exoHuntSession';
+    export {apron} from './trailExtract';
+    export {MISSION_BY_ID} from '../data';
+    export {skimmerProof,validMotors,resolveMotor,SKIMMER,SLED} from './motorLedger';
+    export {travelBook,clanMarks} from './regionalTravels';
+    export {exchanges,departures} from './forgeFleet';
+    export {motorDesk} from './convoy';
+    export {createMobilityLedger} from '../systems/mobility/garageLedger';
+    export {mobilityCourseLayout,mobilityCoursePassed,createMobilityCourse,stepMobilityCourse} from '../systems/mobility/course';
     export {rangeTo,wrap} from './bodyFrame';
     export {PLANETARY_DESTINATIONS_V1,planetaryDestinationV1} from '../systems/planetaryDestinationsV1';
   `},bundle:true,format:'esm',platform:'node',write:false,footer:{js:'//# sourceURL=spee-missions.mjs'},

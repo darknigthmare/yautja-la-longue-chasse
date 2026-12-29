@@ -28,7 +28,9 @@ const captured=(g:T.Group)=>{
     for(const material of materials)material.dispose();
   };
 };
-const uniform=(p:ContactPlan):Who=>p.kind==='common--colonial-patrol'?
+type FigurePlan=Pick<ContactPlan,'id'|'name'|'height'|'width'|'ranged'|'speed'|'kind'>;
+type Attire={look?:string;who?:Who};
+const uniform=(p:FigurePlan):Who=>p.kind==='common--colonial-patrol'?
   {body:'proie-milicien',weapon:'lourd',skin:'#9a7850',coat:'#47513d',legs:'#455039',hair:'#48371e'}:
   {body:'proie-mercenaire',weapon:'court',skin:'#ccaf75',coat:'#d6c6a9',legs:'#b5b39a',hair:'#cfae7c'};
 
@@ -46,12 +48,12 @@ export function fitContact(body:T.Group,skin:HumanSkin,height:number){
   body.scale.setScalar(height/(skin.k*span));
   return -height*bounds.min.y/span;
 }
-function makeFigure(parent:T.Group,p:ContactPlan){
+export function makeFigure(parent:T.Group,p:FigurePlan,attire?:Attire){
   const root=new T.Group();
   root.name=p.name;parent.add(root);
-  const foe=p.kind===exiled,person=p.ranged||foe;
+  const foe=p.kind===exiled,person=p.ranged||foe||!!attire?.who;
   const beast=person?undefined:wanderer(p.kind,p.height,p.width);
-  const body=!person?undefined:foe?yautja(suit):human('marine',p.height);
+  const body=!person?undefined:foe?yautja(attire?.look??suit):human(attire?.who?.weapon==='precision'?'sniper':'marine',p.height);
   let release:undefined|(()=>void),sole=0;
   const plate=new T.Mesh(new T.RingGeometry(.91,1,32).rotateX(-Math.PI/2),
     new T.MeshBasicMaterial({color:0xffae5c,transparent:true,opacity:.76,depthWrite:false,toneMapped:false}));
@@ -64,9 +66,9 @@ function makeFigure(parent:T.Group,p:ContactPlan){
     else void dressHuman(body,p.id,skin=>{
       release?.();release=captured(body);
       sole=fitContact(body,skin,p.height);
-    },uniform(p));
+    },attire?.who??uniform(p));
   }
-  const beam=p.ranged?new T.Mesh(new T.CylinderGeometry(.012,.026,1,6).rotateX(Math.PI*.5),
+  const beam=p.ranged&&!attire?new T.Mesh(new T.CylinderGeometry(.012,.026,1,6).rotateX(Math.PI*.5),
     new T.MeshBasicMaterial({color:0xffb76e,toneMapped:false,transparent:true,opacity:.83,depthWrite:false})):null;
   if(beam)parent.add(beam);
   let mode:Contact['state']='patrol',gait=0,motion=0,laid=0,previous:FieldXY|undefined;
@@ -126,7 +128,7 @@ function makeFigure(parent:T.Group,p:ContactPlan){
     release?.();plate.geometry.dispose();plate.material.dispose();
     if(beam){beam.removeFromParent();beam.geometry.dispose();beam.material.dispose();}
   }
-  return {show,dispose,root};
+  return {show,dispose,root,body};
 }
 export class FieldFigures{
   readonly root=new T.Group();

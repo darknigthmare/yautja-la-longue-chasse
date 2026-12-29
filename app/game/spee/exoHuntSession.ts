@@ -160,6 +160,7 @@ export class ExoHuntSession {
   draw?: LauncherSlot;
   /** Distance of a foe in the axis that the rules of the fauna do not know. */
   mark?: number;
+  intercept?: ExoHuntInput['intercept'];
   /** The enemy of this world: what it knows, then what is shown of it. */
   rival?: RivalEdge;
   known?: RivalMark;
@@ -173,6 +174,7 @@ export class ExoHuntSession {
   private time = 0;
   private notice: HuntNotice | null = null;
   private unsaved = false;
+  earnedAbroad?:()=>number;
   /** Bytes that this version cannot read are never replaced. */
   private locked = false;
 
@@ -305,7 +307,7 @@ export class ExoHuntSession {
     const said = this.presence.step(seconds, {onFoot: !!world && !!log.exo?.onFoot, broken: (log.exo?.motion ?? 0) > .05 || !!this.action || holding || perched || !!leap?.high || !!mount?.saddle || !!this.hunt.blade || !!this.hunt.guard || !!this.hunt.healUntil || this.hunt.save.tick < this.hunt.dodgeUntil});
     if (said) { this.cry = said; if (said.shows) this.veil = false; this.events.push({type: 'presence', state: said.id as 'roar', tick: this.hunt.save.tick}); }
     const input = {jd,stature:this.stature, body: this.body.effects, breath: this.breath * this.body.effects.breath * (this.presence.faceless ? presenceTuning.bareBreath : 1), maskOn: !this.presence.faceless, taunt: this.cry, action: this.action, cloak: this.veil, harvest: holding && !!this.trophy(log),
-      wind: world && exoWind(world, jd), gear: this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, rival: this.rival, omens: this.rites?.omens(log, this.hunt), awe: this.rites?.awe, insight: this.rites?.insight, ...leap, ...mount};
+      wind: world && exoWind(world, jd), gear: this.gear, kit: this.kit, draw: this.draw, fires: this.fires, crowd: this.crowd, harm: this.harm, air: this.air, perched, mark: this.mark, intercept:this.intercept, rival: this.rival, omens: this.rites?.omens(log, this.hunt), awe: this.rites?.awe, insight: this.rites?.insight, ...leap, ...mount};
     this.action = undefined;
     const turn = stepExoHunt(this.hunt, log, input, seconds);
     if (turn.hunt.save.tick !== this.hunt.save.tick || !world) { this.harm = []; this.cry = undefined; }
@@ -431,14 +433,20 @@ export class ExoHuntSession {
     }
   }
 
-  /** Consumable once per drawn frame. Reading never advances the clock. */
+  /** Read-only rank projection. Local trophies remain the sole source
+   * of the saved wildlife honour and the trials of the Council. */
+  get standing(){
+    const save=this.hunt.save;
+    const credit=this.earnedAbroad?.()??0;
+    return credit?{...save,honor:save.honor+credit}:save;
+  }
   /** Trophies wait for the hunter to carry them to the wall. Nothing hangs by itself. */
   hang(at: {x: number; z: number}, jd: number) {
     if (!atTrophyWall(at)) return false;
     const count = exoCarried(this.hunt.save).length, save = hangExoTrophies(this.hunt.save, jd);
     if (save === this.hunt.save) return false;
     this.hunt = {...this.hunt, save};
-    this.say((count > 1 ? count + ' trophées rejoignent' : 'Le trophée rejoint') + ' le mur · Honneur ' + save.honor, 'good');
+    this.say((count > 1 ? count + ' trophées rejoignent' : 'Le trophée rejoint') + ' le mur · Honneur ' + this.standing.honor, 'good');
     return true;
   }
   /** Word from another part of the expedition, on the same line of the mask. */
@@ -539,7 +547,7 @@ export class ExoHuntSession {
       ? heatContrast(seen.sight.card.thermalDeltaK, exoWeather(exoHuntBody(world)!, log.exo, log.interstellar!.time).fall) : undefined;
     const {hz} = tuning.clock;
     return {
-      ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: save.honor,
+      ...seen, health: save.health, stamina: save.stamina, charge: save.charge, kits: save.kits, honor: this.standing.honor,
       gesture: this.hunt.blade?.phase ?? (this.hunt.guard ? save.tick < this.hunt.guard.until ? 'guard' : 'open' : undefined) ?? (this.hunt.swell ? 'swell' : this.hunt.fired && save.tick - this.hunt.fired.tick < 14 ? 'shot' : undefined),
       outing: this.outing.readout, presence: this.presence.readout(), veil: this.veil, cloaked: this.hunt.cloaked, thermal: this.thermal, vision: this.vision, contrast,
       wounds: this.body.register.wounds.map(w => ({slot: w.slot, name: slotName(w.slot), severity: w.severity})),
@@ -570,5 +578,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {field?:ReturnType<typeof import('./fieldSurvey').surveyStatus>;racetrack?:import('./mountedRace').TimeTrial;companion?:import('./BaySession').BayPose; party?: PartnerPose[]; reserve?: ReserveScene | null; arena?: ArenaScene | null; /** A battle of the clan war, and whose banners stand there. */ clash?: WarScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
+export type HuntScene = {trail?:ReturnType<typeof import('./trailHost').trailScene>;field?:ReturnType<typeof import('./fieldSurvey').surveyStatus>;racetrack?:import('./mountedRace').TimeTrial;companion?:import('./BaySession').BayPose; party?: PartnerPose[]; reserve?: ReserveScene | null; arena?: ArenaScene | null; /** A battle of the clan war, and whose banners stand there. */ clash?: WarScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

@@ -8,6 +8,7 @@ const packed=await build({stdin:{resolveDir:fileURLToPath(new URL('../app/game/s
   export {fieldAtlas} from './fieldAtlas';
   export {fieldLayout,fieldBand} from './fieldLayout';
   export {fieldArt} from './FieldMeshes';
+  export {obstructed} from './fieldSight';
   export {alignSite,disposeField,FieldView} from './FieldView';
   export {FieldFigures} from './FieldFigures';
   export {wanderer} from './FieldWander';
@@ -18,7 +19,7 @@ const packed=await build({stdin:{resolveDir:fileURLToPath(new URL('../app/game/s
   export {contactPlan,newContact} from './fieldActors';
   export {PLANETARY_FAUNA_SITES_V4,planetaryFaunaEncountersV4,initialPlanetaryFaunaV4} from '../systems/planetaryFaunaV4';
 `},write:false,bundle:true,platform:'node',format:'esm',footer:{js:'//# sourceURL=spee-field-view.mjs'}});
-const {Matrix4,Vector3,fieldAtlas,fieldLayout,fieldBand,fieldArt,alignSite,disposeField,FieldView,FieldFigures,wanderer,makeTerrain,
+const {Matrix4,Vector3,fieldAtlas,fieldLayout,fieldBand,fieldArt,obstructed,alignSite,disposeField,FieldView,FieldFigures,wanderer,makeTerrain,
   localChart,STAR_SYSTEMS,order,bake,receive,contactPlan,newContact,PLANETARY_FAUNA_SITES_V4,planetaryFaunaEncountersV4,
   initialPlanetaryFaunaV4}=await import('data:text/javascript;base64,'+Buffer.from(packed.outputFiles[0].contents).toString('base64'));
 
@@ -128,4 +129,26 @@ test('Les six silhouettes du carnet avancent, arment puis tombent. Les trois ani
     crowd.root.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite)));
   }
   crowd.dispose();assert.equal(crowd.root.children.length,0);
+});
+
+test('Réserves · la caméra suit les traverses fines des passerelles reçues du worker',()=>{
+  let worlds=0,probes=0;
+  for(const {site} of sites){
+    if(!site.mission)continue;
+    const packet=bake(order({cast:site.id,style:'site',layout:fieldLayout(site)}));
+    const pieces=receive(structuredClone(packet.data,{transfer:packet.transfers}));
+    const g=pieces.find(p=>p.userData.sight),pos=g.attributes.position;
+    assert.ok(g.userData.sight.length<pos.count);
+    assert.ok(!obstructed(g,new Vector3(-350,850,77),1));
+    const v=new Vector3(),u=new Vector3(),d=new Vector3();
+    for(let i=0;i<pos.count-2;i+=333){
+      v.fromBufferAttribute(pos,i);u.fromBufferAttribute(pos,i+1);d.fromBufferAttribute(pos,i+2);
+      v.add(u).add(d).multiplyScalar(1/3);
+      assert.ok(obstructed(g,v,.001),site.id+' #'+i);
+      probes++;
+    }
+    for(const piece of pieces)piece.dispose();
+    worlds++;
+  }
+  assert.equal(worlds,8);assert.ok(probes>600);
 });

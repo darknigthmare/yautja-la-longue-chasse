@@ -1,6 +1,6 @@
 {
   "note": "Écarts relevés lors de la relecture des deux bibles, le 22 décembre 2026. Un écart passe à « fait » seulement quand son lot est écrit, testé et vu à l’écran.",
-  "lotSPEE": "21 · Méridiens. Les systèmes modifiés se conservent sur disque par partie. La limite globale du nombre de systèmes est levée. Le quota du support et les budgets par système restent actifs. Les 15 tenues spéciales du registre alimentent l’atelier. Le hangar des convois est accessible aux Forges profondes. Les 120 régions de reconnaissance disposent de deux voies chacune. Les huit cartes de chasse conservent leurs plateformes et prises. Le Skimmer attend la preuve de chasse de Serekh-9. L’inventaire exhaustif des variantes, arènes et cages reste ouvert.",
+  "lotSPEE": "21 · Méridiens. Les systèmes modifiés se conservent sur disque par partie. La limite globale du nombre de systèmes est levée. Le quota du support et les budgets par système restent actifs. Les 15 tenues spéciales du registre alimentent l’atelier. Le hangar des convois est accessible aux Forges profondes. Les 120 régions de reconnaissance disposent de deux voies chacune. Les huit cartes de chasse conservent leurs plateformes et prises. Les trois premières chasses et les cinq extensions se jouent en 3D jusqu’au retour orbital. Le permis, le rang et les mandibules de Serekh-9 ouvrent le Skimmer aux Forges. L’inventaire exhaustif des variantes, arènes et cages reste ouvert.",
   "parties": [
     {
       "nom": "Partie 1 · campagne",
@@ -95,7 +95,7 @@
         {"titre": "Atelier de trophées", "etat": "fait"},
         {"titre": "Usages des trophées", "etat": "fait"},
         {"titre": "Code et défi par planète", "etat": "fait"},
-        {"titre": "Grandes proies à phases", "etat": "reste"},
+        {"titre": "Grandes proies à phases", "etat": "fait"},
         {"titre": "Proie qui fuit et revient", "etat": "fait"},
         {"titre": "Canopée, lianes, planeur", "etat": "reste"},
         {"titre": "Climat et dangers", "etat": "fait"},
@@ -142,7 +142,7 @@
         {"titre": "Expéditions et camps", "etat": "fait"},
         {"titre": "Chasses terrestres", "etat": "reste"},
         {"titre": "Époques", "etat": "reste"},
-        {"titre": "Chasses d’extension", "etat": "reste"},
+        {"titre": "Chasses d’extension", "etat": "fait"},
         {"titre": "Coopération réseau", "etat": "reste"},
         {"titre": "Base d’ancien", "etat": "reste"}
       ]

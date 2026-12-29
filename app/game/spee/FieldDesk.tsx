@@ -5,6 +5,7 @@ import {planetaryLogisticsV4,planetaryRegionProgressV4,planetaryRegionAvailableV
 import {planetaryFaunaEncountersV4} from '../systems/planetaryFaunaV4';
 import {CAMP_OFFSET,fieldAtlas,fieldBand,fieldX,type FieldSite} from './fieldAtlas';
 import {lane} from './fieldLanes';
+import {TrailDesk,TrailLog} from './TrailDesk';
 import {activeSurvey} from './fieldSurvey';
 import {ARC_COST} from './orbitalArc';
 import type {Expedition,Frame} from './Expedition';
@@ -35,7 +36,7 @@ export function PlateLine({game,f,body:b}:{body:StarNode}&Props){
   const labelled=b.id===starSystem(d.systemId)?.entry||identified(log,b.id);
   const local=flight?.systemId===d.systemId,here=local&&starLanding(flight)?.id===b.id;
   const plate=here&&flight.mode!=='boost'&&!f.duel?.fight;
-  const pending=f.s.surveys?.log.active?.bodyId===b.id;
+  const pending=f.s.surveys?.log.active?.bodyId===b.id||!!d.missionId&&f.s.provinces?.trails?.active?.mission===d.missionId;
   const aim=()=>{
     if(plate)return game.directoryMode('sites');
     game.stellarTarget(b.id);game.directoryMode(null);
@@ -167,16 +168,16 @@ function OpenWalk({game,f,body:b,trip:c}:{body:StarNode;trip:NonNullable<ReturnT
 }
 
 /** Terrain survey only. No target, patrol or hidden evidence on this chart. */
-function Course({site,game}:{site:FieldSite;game:Expedition}){
+function Course({site,game,free}:{site:FieldSite;game:Expedition;free:boolean}){
   const [index,focus]=useState(0),[message,warn]=useState('');
   const w=site.blueprint!,l=site.lanes!,r=w.routes[index],z=lane(w,r.id);
   const x=fieldX(r.startX),end=fieldX(r.endX);
   return <section data-course={site.mission}>
     <div className={sheet.pads}>
       <code>{coords(site.parking())}</code>
-    <button className={base.primary} data-order="preview" onClick={()=>warn(game.fieldOrder({do:'preview',bodyId:site.body}))}>
-      Survoler l’aire de pose · {ARC_COST} %
-    </button>
+    {free&&<button className={base.primary} data-order="preview" onClick={()=>warn(game.fieldOrder({do:'preview',bodyId:site.body}))}>
+      Survol libre · {ARC_COST} %
+    </button>}
     {message&&<strong role="status">{message}</strong>}
     </div>
     <svg viewBox="-12 -23 186 63" className={sheet.plan} role="img" aria-label="Les quatre voies de la réserve">
@@ -206,7 +207,8 @@ function Course({site,game}:{site:FieldSite;game:Expedition}){
 
 export function FieldDesk({game,f}:Props){
   const log=f.s.space!,flight=log.interstellar!,b=starLanding(flight),c=activeSurvey(f.s);
-  const [selected,choose]=useState(0);
+  const [selected,choose]=useState(0),[history,archive]=useState(false);
+  const trail=f.s.provinces?.trails?.active;
   const d=planetaryDestinationV1(b?.id);
   if(!b||!d)return null;
   const name=calledAs({...b,known:identified(log,b.id)});
@@ -218,18 +220,26 @@ export function FieldDesk({game,f}:Props){
     <div className={css.list}>
       <small>{name}</small>
       {regions.length>0&&<small>{count(f,id)} voies sur 6　·　Kits {supply?.available??0}</small>}
-      {c?<button disabled aria-pressed="true"><b>›</b>Sortie en cours</button>:
-        regions.map((v,i)=><button key={v.id} aria-pressed={i===selected} data-plate={i+1} onClick={()=>choose(i)}>
+      {(trail||course)&&!c?<button aria-pressed={!history} onClick={()=>archive(false)}>
+        <b>›</b>{trail?'Chasse en cours':'Territoire de chasse'}</button>:
+        c?<button onClick={()=>archive(false)} aria-pressed={!history}><b>›</b>Sortie en cours</button>:
+        regions.map((v,i)=><button key={v.id} aria-pressed={!history&&i===selected} data-plate={i+1} onClick={()=>{choose(i);archive(false);}}>
           <b>0{i+1}</b>{v.name}
           <span>{planetaryRegionAvailableV4(record,v.id)?(record?.regions[v.id]?.completedRouteIds.length??0)+'/2':'—'}</span>
         </button>)}
+      {(course||trail||!!f.s.provinces?.trails?.log.length)&&
+        <button data-order="history" aria-pressed={history} onClick={()=>archive(true)}><b>Σ</b>Retour au clan</button>}
       <button onClick={()=>game.directoryMode('galaxy')}><b>Y</b>Routes</button>
     </div>
-    {c?<OpenWalk game={game} f={f} body={b} trip={c} key={c.w.run}/>:
+    {history?<TrailLog f={f}/>:c?<OpenWalk game={game} f={f} body={b} trip={c} key={c.w.run}/>:
+      trail||course?<div className={css.page}>
+        <TrailDesk game={game} f={f} mission={course?.mission} key={trail?.run??id}/>
+        {course&&(!trail||trail.mission===course.mission)&&<Course site={course} game={game} free={!trail}/>}
+      </div>:
       r&&site?<Region game={game} f={f} site={site} region={r} key={r.id}/>:
       <div className={css.page}><div className={css.heading}><small>{d.access==='orbital-only'?'Observation orbitale':'Territoire de chasse'}</small>
         <h2>{name}</h2></div><p>{d.accessReason}</p>
-        {course?<Course site={course} game={game}/>:<p>La navigation libre et le registre des sorties sont indépendants.</p>}
+        <p>La navigation libre et le registre des sorties sont indépendants.</p>
       </div>}
   </div>;
 }

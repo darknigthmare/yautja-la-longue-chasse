@@ -12,7 +12,7 @@ export class FieldSculpt{
   private readonly shapes:T.BufferGeometry[]=[];
   readonly bones:T.Bone[]=[];
   readonly root=this.hinge([0,0,0]);
-  constructor(private detail=1){}
+  constructor(private detail=1,private readonly prepared?:T.BufferGeometry){}
   hinge(at:Point,parent?:Hinge){
     const bone=new T.Bone(),index=this.bones.length;
     this.bones.push(bone);
@@ -34,12 +34,14 @@ export class FieldSculpt{
     this.shapes.push(h);
   }
   ball(j:Hinge,c:number,at:Point,r:Point,tilt=0,steps=11){
+    if(this.prepared)return;
     const n=Math.max(5,Math.round(steps*this.detail));
     const g=new T.SphereGeometry(1,n,Math.max(3,Math.floor(n*.61))).scale(...r);
     if(tilt)g.rotateZ(tilt);
     this.put(g.translate(...at),j,c);
   }
   rod(j:Hinge,c:number,start:Point,end:Point,r:number,w=r,steps=7){
+    if(this.prepared)return;
     const v=vector(start),b=vector(end),d=v.distanceTo(b);
     if(d<1e-6)return;
     const g=new T.CylinderGeometry(w,r,d,Math.max(4,Math.round(steps*this.detail)));
@@ -48,15 +50,49 @@ export class FieldSculpt{
     v.lerp(b,.5);
     this.put(g.translate(v.x,v.y,v.z),j,c);
   }
+  /** Swept scales. Both the root and the tip cross the centreline
+   * of the attachment, so the joint stays closed as it moves. */
+  scale(j:Hinge,c:number,at:Point,r:Point,tilt:number,bank=0,yaw=0){
+    if(this.prepared)return;
+    const n=this.detail>.64?11:7;
+    const g=new T.SphereGeometry(1,n,Math.round(n*.6)),a=g.attributes.position;
+    for(let i=0;i<a.count;i++){
+      const x=a.getX(i),t=(1+x)*.5;
+      a.setXYZ(i,x,a.getY(i)*(.73+.52*t)-.46*x*x,a.getZ(i)*(.57+.82*t));
+    }
+    g.scale(...r).computeVertexNormals();
+    g.rotateZ(tilt).rotateX(bank).rotateY(yaw);
+    this.put(g.translate(...at),j,c);
+  }
+  block(j:Hinge,c:number,at:Point,size:Point,tilt=0,turn=0,bank=0){
+    if(this.prepared)return;
+    const g=new T.CylinderGeometry(.496,.55,1,8,1);
+    g.rotateY(Math.PI/8).scale(...size).rotateX(bank).rotateZ(tilt).rotateY(turn);
+    this.put(g.translate(...at),j,c);
+  }
+  /** Two-sided folded membrane. Give each side independent normals. */
+  web(j:Hinge,c:number,base:Point,ribs:Point[]){
+    if(this.prepared)return;
+    const g=new T.BufferGeometry(),vertices:number[]=[],triangles:number[]=[];
+    for(const face of [1,-1]){
+      const root=vertices.length/3;
+      vertices.push(...base);
+      for(const q of ribs)vertices.push(...q);
+      for(let i=1;i<ribs.length;i++)triangles.push(root,root+i+(face<0?1:0),root+i+(face<0?0:1));
+    }
+    g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+    g.setIndex(triangles);g.computeVertexNormals();this.put(g,j,c);
+  }
   band(j:Hinge,c:number,at:Point,r:number,w:number){
+    if(this.prepared)return;
     const n=Math.max(6,Math.round(16*this.detail));
     this.put(new T.TorusGeometry(r,w,5,n).rotateY(Math.PI*.5).translate(...at),j,c);
   }
   finish(name:string,metal=.12){
-    const g=mergeGeometries(this.shapes);
+    const g=this.prepared??mergeGeometries(this.shapes);
     for(const shape of this.shapes)shape.dispose();
     this.shapes.length=0;
-    g.computeBoundingSphere();
+    if(!g.boundingSphere)g.computeBoundingSphere();
     const m=clad(new T.MeshStandardMaterial({vertexColors:true,roughness:.56,metalness:metal}),'hide',.38,.33);
     const mesh=new T.SkinnedMesh(g,m);
     mesh.name=name;mesh.add(this.root.bone);

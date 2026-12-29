@@ -8,7 +8,7 @@ import {
 import {mobilityDefinition} from '../systems/mobility/catalogue';
 import {towRigCollisionV24} from '../systems/mobility/towRigV24';
 import {M,departure,serviceTraffic,priorityReady,padAt,apron,bearing} from './convoyPad';
-import {BIKE,CARRIER,SLED,mountedRun,resolveMotor,type Motorist,type ShopCommand} from './motorLedger';
+import {BIKE,CARRIER,SLED,skimmerProof,mountedRun,resolveMotor,type Motorist,type ShopCommand} from './motorLedger';
 import {homeGround,clanMarks,travelBook,type Travels} from './regionalTravels';
 import {byDoor} from './civicDoors';
 import {facing,walkable} from './civicWalk';
@@ -27,7 +27,7 @@ export type WorkshopOrder={order:'open'|'back'}|
 export type DriverOrder={order:'mount'|'lift'|'finish'|'tow';runId:number};
 const range=(p:XZ,q:XZ)=>Math.hypot(p.x-q.x,p.z-q.z);
 const counter='forge-service';
-const allow=new Set(['start','claim-training','claim-forge-cooling','upgrade','repair','recharge','maintenance-v266',
+const allow=new Set(['start','claim-training','claim-sand-skimmer','claim-forge-cooling','upgrade','repair','recharge','maintenance-v266',
   'settle-recovery','paint','buy','buy-chassis-v21','install-wreck-armor-v22','authorize-derelict-v23',
   'commission-derelict-v23','return-derelict-to-clan-v23']);
 export const deskName=(model:string)=>model===BIKE?'Glisseur de clan':model===CARRIER?'Porteur de trophées':
@@ -49,7 +49,7 @@ export function motorGuide(s:SpeeState,outbound:boolean){
 }
 export function motorDesk(s:SpeeState,actor:Motorist,revision:number,note?:{message:string;ok:boolean}){
   const b=s.provinces;
-  return {actor,ledger:b?.motors?.ledger,marks:b?clanMarks(b):0,revision,note};
+  return {actor,mandibles:skimmerProof(b),ledger:b?.motors?.ledger,marks:b?clanMarks(b):0,revision,note};
 }
 export type MotorDesk=ReturnType<typeof motorDesk>;
 const clean=(line:string)=>line.replaceAll(' : ',' · ').replace(/ ; (\p{Ll})/gu,(_,a:string)=>'. '+a.toLocaleUpperCase('fr-FR'));
