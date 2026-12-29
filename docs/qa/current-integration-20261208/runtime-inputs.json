@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10340,
-  "bytes": 3703410432,
+  "files": 10357,
+  "bytes": 3703533684,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11620,18 +11620,18 @@
     },
     {
       "path": "app/game/spee/ExoGrass.ts",
-      "bytes": 10630,
-      "sha256": "3ea1a9394335f968834c373b0666501fbdf643c1287d6e3c4ffb001674b9e7b4"
+      "bytes": 10765,
+      "sha256": "e787cbeaddb647ba14ae96c3715cbec6e98a82c434c3990533ec05289c6593ad"
     },
     {
       "path": "app/game/spee/ExoGround.ts",
-      "bytes": 28349,
-      "sha256": "96ef312fde743f0eae651d1144bd51d574a5ba08674487035c18094fba38e00c"
+      "bytes": 28708,
+      "sha256": "9c8db66b966ffe113e46132ba362a00f77d2f353aee28409f6847a8f68b9ec0f"
     },
     {
       "path": "app/game/spee/ExoHabitat.ts",
-      "bytes": 40389,
-      "sha256": "62d203cd7d8eaad9758a9642fd11e6e51e96cbf6d87b58d2f8deff218e6f94c4"
+      "bytes": 40438,
+      "sha256": "87b41e79aca98837a5007983b76fa775f0c28bc50d4435513191b8a4abdb3196"
     },
     {
       "path": "app/game/spee/ExoHandPoses.ts",
@@ -11660,13 +11660,13 @@
     },
     {
       "path": "app/game/spee/ExoHud.module.css",
-      "bytes": 2545,
-      "sha256": "ee0c205a7604db74ad3057b299157e54b90ff4b12dbf79bf6e593753bd087051"
+      "bytes": 3475,
+      "sha256": "6c69344ee430576b2fa7f0b6aee3f51e2e520ce1c3e94556daa17d6f38164571"
     },
     {
       "path": "app/game/spee/ExoHud.tsx",
-      "bytes": 21317,
-      "sha256": "1f07d5bdbab8439716b568c494afecbc56e589cc47d1004d7f00daa3faa83032"
+      "bytes": 21647,
+      "sha256": "c8252a4d4c8d742b4534f798f9a8a72678abb72c69d674c256576fc32bf6dd44"
     },
     {
       "path": "app/game/spee/ExoHunt.module.css",
@@ -11860,8 +11860,8 @@
     },
     {
       "path": "app/game/spee/ExoView.ts",
-      "bytes": 49850,
-      "sha256": "8161bae4286ae071b2b7f9369d61ae6bf4c8e1249b494b161695aa746e1909e2"
+      "bytes": 50280,
+      "sha256": "db64d8b7f48d064f91f39be4608c2c3af06cb4bfb3bdb17e9c1be794704f8a62"
     },
     {
       "path": "app/game/spee/ExoWarView.ts",
@@ -11880,8 +11880,8 @@
     },
     {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 165560,
-      "sha256": "db38ff215be1e898fdc0e39a085a510b368f1d3bfca83783f14111bceeb1810d"
+      "bytes": 169253,
+      "sha256": "e8e1ab762fc2e84f392f9e340f0a4d3646e42800eecc44fa8af48780f12d1b4a"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -11890,13 +11890,33 @@
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.tsx",
-      "bytes": 18226,
-      "sha256": "2509ba68cac0c7e3310b262b86ff96fade50ccca47b74fab0b46b56d26916e9e"
+      "bytes": 18704,
+      "sha256": "e4256757dce48d34262f21d071d9269d87f44d3c6c41c7d029a6b0b7219422da"
     },
     {
       "path": "app/game/spee/FieldBaseControls.tsx",
       "bytes": 7733,
       "sha256": "9205eed7a84836e3fce6b85b5e9b4ba1c231a95055f8b5a337642ad449d47b6e"
+    },
+    {
+      "path": "app/game/spee/FieldBearing.tsx",
+      "bytes": 2131,
+      "sha256": "2ffc67ca6ae22b08c93afca85d2d4cb270637483e49611a6f8bcdf1bb8737263"
+    },
+    {
+      "path": "app/game/spee/FieldDesk.module.css",
+      "bytes": 1334,
+      "sha256": "030e53dbb58e35ad71a1a6509b3d69565bb1419923e636db29ebdc42535720a5"
+    },
+    {
+      "path": "app/game/spee/FieldDesk.tsx",
+      "bytes": 12257,
+      "sha256": "1d29bc8248d9bd6e96b4242b688efc2281ecf1a52f17e8a0472742e34c9cdcef"
+    },
+    {
+      "path": "app/game/spee/FieldFigures.ts",
+      "bytes": 7060,
+      "sha256": "76c510a60f5f328aab3562416422ce5cc44a03010900aba025a49725d06093c0"
     },
     {
       "path": "app/game/spee/FieldKitPanel.module.css",
@@ -11907,6 +11927,11 @@
       "path": "app/game/spee/FieldKitPanel.tsx",
       "bytes": 15357,
       "sha256": "9738ec97cffd143b32c05d5026b52d16b9e8e7e02bcf2731f41cb2b6e6472990"
+    },
+    {
+      "path": "app/game/spee/FieldMeshes.ts",
+      "bytes": 10329,
+      "sha256": "3c07e73318e5cbba6bb265e4484382f0bfb437ae8bf2520079e00d5eb5a508ed"
     },
     {
       "path": "app/game/spee/FieldObjects.ts",
@@ -11924,9 +11949,29 @@
       "sha256": "8e0a607dcc4bbad49e7b0571d47360ca523d27bd4c60231867af4027c76e8be0"
     },
     {
+      "path": "app/game/spee/FieldSculpt.ts",
+      "bytes": 2996,
+      "sha256": "f9e9c52815cc5a09dc86d2c225b900bdb2545872a6e65e1cef0bfb08b9772860"
+    },
+    {
+      "path": "app/game/spee/FieldSoil.ts",
+      "bytes": 3322,
+      "sha256": "205b92a07cf4025f7b7ffb382fbd827c1f77d138547819f087440b6b84035b25"
+    },
+    {
+      "path": "app/game/spee/FieldView.ts",
+      "bytes": 7455,
+      "sha256": "fdbd3f361be8a5bf64e6393c8f1d79da9ecd3a6191c2aa6bfd9ae6b0b9596b93"
+    },
+    {
+      "path": "app/game/spee/FieldWander.ts",
+      "bytes": 7382,
+      "sha256": "fc2446fc4c17b55e4ceeeed9577f2f5bc3e9b50a3283de35101113cab8611223"
+    },
+    {
       "path": "app/game/spee/FigureStream.ts",
-      "bytes": 5191,
-      "sha256": "7015748c955c938cf622176446fe3f25f50c1d74b6c37e39a23e390fe6eeb24d"
+      "bytes": 5477,
+      "sha256": "12d9bc9f29887f537ec221e6074a9a037978876aa2fa4de7911bc5b6d7424836"
     },
     {
       "path": "app/game/spee/Finish.ts",
@@ -12465,8 +12510,8 @@
     },
     {
       "path": "app/game/spee/SpeeMode.tsx",
-      "bytes": 47926,
-      "sha256": "5ad6da4cfa30be43ac128b5531c43a62ce7c503a461b70dac9e987e6a5dfedaa"
+      "bytes": 47942,
+      "sha256": "8aa842f75a661aefcea46d9695ab707e742684f76bada5ab4a93bcf6f7d2c8d4"
     },
     {
       "path": "app/game/spee/SpeedDisplay.tsx",
@@ -12837,6 +12882,11 @@
       "path": "app/game/spee/bodyDEM.ts",
       "bytes": 7721,
       "sha256": "fea6a1aca0e0ed9918495ae2c0f9307a3786f0113652e14abf6d5fd67302728b"
+    },
+    {
+      "path": "app/game/spee/bodyFrame.ts",
+      "bytes": 1939,
+      "sha256": "9130569b6ebda15354d381c5405337b7629c6efa68ed17b79243749530f62637"
     },
     {
       "path": "app/game/spee/bodySky.ts",
@@ -13374,6 +13424,11 @@
       "sha256": "62fd46965d61b31ceaaceee5eff3e8d18b5e13d127ecacc2558b7b90fcb05bc5"
     },
     {
+      "path": "app/game/spee/data/fieldSites.json",
+      "bytes": 19261,
+      "sha256": "530bf18ab908e404400eb0d7c217cce413d8670b86fef25e1f07874693c336f6"
+    },
+    {
       "path": "app/game/spee/data/gazetteer.json",
       "bytes": 138937,
       "sha256": "2caa7d5449b7afff7ae8d140d57c9df4ae5053bb225a063db72ca853f42efb22"
@@ -13815,8 +13870,8 @@
     },
     {
       "path": "app/game/spee/exoClimateSession.ts",
-      "bytes": 7426,
-      "sha256": "f8c8ce68d583810136876262ff5e1e4dc8e0c2e6c52b02d152965ab13773cc21"
+      "bytes": 7525,
+      "sha256": "d969e26e1c142e3982a0e85d58f62cebb9ff9fea7c360b9ca2dcddccac2f4e72"
     },
     {
       "path": "app/game/spee/exoClinic.ts",
@@ -13930,8 +13985,8 @@
     },
     {
       "path": "app/game/spee/exoHuntSession.ts",
-      "bytes": 37765,
-      "sha256": "562262c324555d6c5ae080709184b815c1625112a8c13a3e0689a0fef075a0b7"
+      "bytes": 37974,
+      "sha256": "f216b0011373b4d226f388e9ff545e8c6bc5fae04f42646016e880849bd7b009"
     },
     {
       "path": "app/game/spee/exoHuntState.ts",
@@ -13965,8 +14020,8 @@
     },
     {
       "path": "app/game/spee/exoLeapSession.ts",
-      "bytes": 15390,
-      "sha256": "2d0d9486bec739bd29f51ddf6a70ccec4468ae068753e74b664f6ba60658c921"
+      "bytes": 15715,
+      "sha256": "dbe8ee485ab8a8c2ebc747ebb52a8781de7db9974e9693633475bf3616596fdc"
     },
     {
       "path": "app/game/spee/exoLineages.ts",
@@ -14160,8 +14215,8 @@
     },
     {
       "path": "app/game/spee/exoSurface.ts",
-      "bytes": 17331,
-      "sha256": "63d53c5beb795d2b044aef4daa781c2396606f8ff2772ffa475c6f1876aa9226"
+      "bytes": 17709,
+      "sha256": "648391269558310e445456c1d944d5257b2308dc89fc41531a77bc5c50841b28"
     },
     {
       "path": "app/game/spee/exoTech.ts",
@@ -14175,8 +14230,8 @@
     },
     {
       "path": "app/game/spee/exoTerrain.ts",
-      "bytes": 10648,
-      "sha256": "bf0027a9b4cb3d506c570ff63f9501f4d9b49969eef3a9116ccd3de83402a380"
+      "bytes": 9257,
+      "sha256": "6288f64223b1e39e3a8cd48f64c8fdb76f47624b7c14a79e7fe4c6274c2c28af"
     },
     {
       "path": "app/game/spee/exoTitanRide.ts",
@@ -14264,9 +14319,19 @@
       "sha256": "5414a9fbb2614f32b98cc28373418928257cdee0059d14eda82b6359b08d5b24"
     },
     {
+      "path": "app/game/spee/fieldActors.ts",
+      "bytes": 7743,
+      "sha256": "8fcdee542ad9de02809ba8299950d24bb52b4cbeaf54f6153ea3c17fd7df3301"
+    },
+    {
       "path": "app/game/spee/fieldArchitecture.ts",
       "bytes": 6969,
       "sha256": "f67db48cd5e9ba8151a3ee654c3d3b7672ddf5559addec190ecaf9ac4960486e"
+    },
+    {
+      "path": "app/game/spee/fieldAtlas.ts",
+      "bytes": 9730,
+      "sha256": "a26be5879dfea715c39ad96193f84371a41fe5ebaf9d42ec46317839142924e4"
     },
     {
       "path": "app/game/spee/fieldCamera.ts",
@@ -14284,6 +14349,11 @@
       "sha256": "5081eb752607a2fe080d639ffff6dd0760812127ad6ccb64717b40605e332d53"
     },
     {
+      "path": "app/game/spee/fieldLayout.ts",
+      "bytes": 953,
+      "sha256": "a6fe185996723f09ce580246eb99b790f778fd6bc7a6f7a9b496733c263ce492"
+    },
+    {
       "path": "app/game/spee/fieldLog.ts",
       "bytes": 3464,
       "sha256": "841b65edd1097055fdfb05bd82aa8bb9d3db7d36b657c825d9304c50b9372de0"
@@ -14292,6 +14362,11 @@
       "path": "app/game/spee/fieldStone.ts",
       "bytes": 5452,
       "sha256": "2694b0250f57602cc184c39913e339696df8620eb653c91571312c512383b1d9"
+    },
+    {
+      "path": "app/game/spee/fieldSurvey.ts",
+      "bytes": 14659,
+      "sha256": "f76a238f007c67db12dc036e28c2cc4add9723dd6cffa6ad4ca76f71c356716a"
     },
     {
       "path": "app/game/spee/flagshipFlight.ts",
@@ -14562,6 +14637,11 @@
       "path": "app/game/spee/navigation.ts",
       "bytes": 6313,
       "sha256": "9092711d9491689c516c8da37686b2aa7884cb4916ae9955df0da81e07c70ede"
+    },
+    {
+      "path": "app/game/spee/orbitalArc.ts",
+      "bytes": 2838,
+      "sha256": "65c9cb6255c09792f1d4b30b218505c9d7c08c1b3f375ad4b5ec17b498824439"
     },
     {
       "path": "app/game/spee/orbitalSpear.ts",
@@ -15010,8 +15090,8 @@
     },
     {
       "path": "app/game/spee/shapeLibrary.ts",
-      "bytes": 4180,
-      "sha256": "1b6240f2089bc68d052a3ec7f7dc1fcdcce8e243009899b46abede6081bdf5a7"
+      "bytes": 4354,
+      "sha256": "a96b491a8f17d64a6a60e6a874b19a3e312d3b60fbfa343249408c7b5a93c129"
     },
     {
       "path": "app/game/spee/shapeTransfer.ts",
@@ -15050,8 +15130,8 @@
     },
     {
       "path": "app/game/spee/simulation.ts",
-      "bytes": 60802,
-      "sha256": "67943116529dc9aabea6a4ab0ba04a6cd235a133c0d84d32f57e04fe6b702d8b"
+      "bytes": 61085,
+      "sha256": "7f8c9161d04c1d687899df75dc4fade5c9a2f6ac705310d4b9455f5663774fea"
     },
     {
       "path": "app/game/spee/skyline.ts",
@@ -15175,8 +15255,8 @@
     },
     {
       "path": "app/game/spee/starflight.ts",
-      "bytes": 22313,
-      "sha256": "677510381f128d6f9ea2579b2a9c72c0cd7168fa0d114af59783d890f39db19f"
+      "bytes": 24790,
+      "sha256": "528101c425fe3079996e02ca310daca88cbe4986212aa431c06fd08fc9627880"
     },
     {
       "path": "app/game/spee/stationHall.ts",
@@ -15205,8 +15285,8 @@
     },
     {
       "path": "app/game/spee/storage.ts",
-      "bytes": 22851,
-      "sha256": "cc77f94bb2a920227b6e2481e1782e139f9d42a495e56d891f374ac0896151e9"
+      "bytes": 22869,
+      "sha256": "69490d123081767ae9ed8fb7b163ac2b5450cc5849f96d75029563fb6a056783"
     },
     {
       "path": "app/game/spee/storeys.ts",
@@ -20605,8 +20685,8 @@
     },
     {
       "path": "app/game/systems/planetaryExpeditionV4.ts",
-      "bytes": 37407,
-      "sha256": "17c55a514a726a93aa2c9ab2fe33995f5585f551f28f5dd417ae8f3e5293a59d"
+      "bytes": 1250,
+      "sha256": "29833a37269a7a20345c0fd402a747eab108f49a2d7569edd2a1acb82bb2a7a1"
     },
     {
       "path": "app/game/systems/planetaryFaunaV3.ts",
@@ -20622,6 +20702,11 @@
       "path": "app/game/systems/planetaryJournalV2.ts",
       "bytes": 2317,
       "sha256": "e44c6b1760f30d132071d3439d1406e83f3d0a1dbc068ab9272475c52348e80b"
+    },
+    {
+      "path": "app/game/systems/planetaryJournalV4.ts",
+      "bytes": 38742,
+      "sha256": "dd9ee469651e0efca8cf6dba49b0784dc125c36141497e6b33e59339831c9401"
     },
     {
       "path": "app/game/systems/planetaryOrbitCatalogueV1.ts",
