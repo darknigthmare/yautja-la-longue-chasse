@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPEE 20 · Atlas de la Terre</title>
+<title>SPEE 21 · Atlas de la Terre</title>
 <style>
 *{box-sizing:border-box}html{background:#041017;color:#f2fbff;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
 body{max-width:1512px;margin:auto;padding:clamp(16px,3vw,42px)}
@@ -62,7 +62,7 @@ aside>section{width:100%}select{margin-bottom:0}form{padding-top:12px}form butto
 <div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
 <circle cx="30" cy="30" r="20"/><ellipse cx="30" cy="30" rx="30" ry="9" transform="rotate(-32 30 30)"/>
 <ellipse cx="30" cy="30" rx="9" ry="20" transform="rotate(-32 30 30)"/><circle cx="49" cy="13" r="3" fill="currentColor"/></svg>
-<div><div class="wordmark">S P E E　 /　 Exploration　 10</div><h1>Atlas de la Terre</h1></div></div>
+<div><div class="wordmark">S P E E　 /　 Méridiens　 21</div><h1>Atlas de la Terre</h1></div></div>
 <nav aria-label="Couches"><button data-layer id="hydro" aria-pressed="true">Hydrographie</button><button data-layer id="cover" aria-pressed="false">Milieux</button><button data-layer id="height" aria-pressed="false">Relief et fonds marins</button></nav>
 </header>
 <main>
@@ -100,7 +100,7 @@ aside>section{width:100%}select{margin-bottom:0}form{padding-top:12px}form butto
 <footer>
 <details><summary>Mesures, sources et licences</summary>
 <p>Les mesures correspondent à la position du repère. La vue mondiale utilise 1 036 800 sondes espacées de 0,25° (environ 28 km à l’équateur). Les agrandissements recalculent le terrain. En hydrographie, les rivières fines et les petits lacs sont épaissis pour rester visibles. Une touche très proche peut déplacer le repère sur leur tracé. Dans le plan de vol du jeu, utilise P pour reporter les deux coordonnées.</p>
-<p>Océan · 693 175　 Glaces · 148 177　 Montagne · 10 566　 Désert · 44 806　 Prairie · 76 053　 Forêt · 59 706　 Zone humide · 970　 Lac · 2 832　 Réservoir · 380　 Cours d’eau · 135</p>
+<p>Océan · 693 175　 Glaces · 148 177　 Montagne · 10 566　 Désert · 44 806　 Prairie · 76 053　 Forêt · 59 705　 Zone humide · 971　 Lac · 2 832　 Réservoir · 380　 Cours d’eau · 135</p>
 <p>La grille NOAA donne le relief et les profondeurs historiques. Les milieux, largeurs et niveaux simulés sont indicatifs. Une cote historique sous le niveau marin peut différer de la surface jouable. Usage ludique uniquement.</p>
 <pre>Lacs et réservoirs · Natural Earth 1:10M · Nathaniel V. Kelso, Tom Patterson, NACIS · Domaine public.
 Niveaux historiques, sélection et rapprochement SPEE · Wolfgang May, MONDIAL, Université de Göttingen. https://www.dbis.informatik.uni-goettingen.de/Mondial/ · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
@@ -111,32 +111,48 @@ Ports · © OpenStreetMap contributors · https://www.openstreetmap.org/copyrigh
 <pre id="credits"></pre>
 </details>
 </footer>
+
+<div id="load-spee" role="status" style="position:fixed;inset:auto 0 0;padding:16px;background:#08222c;color:#b1f5ed;text-align:center;font:15px system-ui;z-index:10000">SPEE · Lecture des données locales…</div>
 <script>window.speeData=[]</script>
 <script src="Donnees/Terre-01.js"></script>
 <script src="Donnees/Terre-02.js"></script>
 <script src="Donnees/Terre-03.js"></script>
 <script src="Donnees/Terre-04.js"></script>
 <script src="Donnees/Terre-05.js"></script>
-<script>
-(async()=>{
- try{
-   if(window.speeData.length!==5)throw Error('Archive incomplète');
-   const packed=Uint8Array.from(atob(window.speeData.join('')),c=>c.charCodeAt(0));
-   delete window.speeData;
-   const body=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
-   const buf=await new Response(body).arrayBuffer();
-   if(window.crypto?.subtle){
-     const hash=await crypto.subtle.digest('SHA-256',buf);
-     if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!=='d627e710773dc662e23cc131d20e019ddb0584ff5a941cb522f649204f80845e')throw Error('Fichier endommagé');
-   }
-   const script=document.createElement('script');
-   script.textContent=new TextDecoder().decode(buf);
-   document.body.appendChild(script);
- }catch(e){
-   const msg=document.createElement('p');
-   msg.textContent='SPEE · Extrais toute l’archive avec le dossier Donnees puis ouvre le fichier dans un navigateur récent. '+e.message;
-   msg.style.cssText='position:fixed;inset:10%;color:white;background:#091724;padding:24px;z-index:10000';
-   document.body.appendChild(msg);
- }
-})();
-</script></body></html>
+<script src="Donnees/Terre-06.js"></script>
+<script>(async function unpack(length,signature){
+  const progress=document.getElementById('load-spee');
+  try{
+    if(window.speeData?.length!==length)throw Error('Archive incomplète.');
+    const fragments=window.speeData;
+    delete window.speeData;
+    // Unpack one short base64 string at a time. Avoid a 40 MiB array
+    // of boxed characters on old browsers without fromBase64.
+    const bins=[];
+    while(fragments.length){
+      const base64=fragments.shift();
+      if(Uint8Array.fromBase64)bins.push(Uint8Array.fromBase64(base64));
+      else{
+        const str=atob(base64),bytes=new Uint8Array(str.length);
+        for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i);
+        bins.push(bytes);
+      }
+    }
+    const body=new Blob(bins).stream().pipeThrough(new DecompressionStream('gzip'));
+    bins.length=0;
+    const buf=await new Response(body).arrayBuffer();
+    if(window.crypto?.subtle){
+      const hash=await crypto.subtle.digest('SHA-256',buf);
+      if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==signature)
+        throw Error('Fichier endommagé.');
+    }
+    const script=document.createElement('script');
+    script.textContent=new TextDecoder('utf-8',{fatal:true}).decode(buf);
+    document.body.appendChild(script);
+    script.remove();progress.remove();
+  }catch(error){
+    progress.setAttribute('role','alert');
+    progress.textContent='SPEE · Extrais toute l’archive avec les dossiers Donnees et Medias puis ouvre le fichier dans un navigateur récent. '+error.message;
+  }
+})(6,"d39152724b406df979a8dc2dcf40b7446068cd2ef73afeb1a0dc3a518b6201f7");</script>
+</body></html>

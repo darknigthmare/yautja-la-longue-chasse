@@ -1,66 +1,45 @@
-# SPEE 20 · Horizons
+# SPEE 21 · Méridiens
 
-[Télécharger le jeu, la carte mondiale, la bible et le classeur](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-20-hors-ligne.zip)
+[Télécharger le jeu, les neuf départs, la carte, la bible et le classeur](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-21-hors-ligne.zip)
 
-![Opération de secours à bâbord](SPEE-Coque.png)
+![Au guidon du Hunter Speeder dans les marais](SPEE-Speeder.png)
 
-## Lancement
+## Premier départ
 
-Extrais **toute** l’archive. Conserve les répertoires **Donnees** et **Medias** à côté de **SPEE.html**. Ouvre cette page dans un navigateur récent compatible WebGL 2, Web Crypto et IndexedDB. Si le navigateur restreint les fichiers locaux, lance le serveur suivant dans le dossier décompressé et ouvre [le jeu sur cet ordinateur](http://127.0.0.1:8000/SPEE.html).
+1. Extrais **tout** le ZIP dans un même dossier. Laisse **Medias** et **Donnees** à côté de **SPEE.html**.
+2. Ouvre **SPEE.html** dans un navigateur récent doté de WebGL 2, IndexedDB, Web Crypto et DecompressionStream.
+3. Depuis la pause, sélectionne **Importer un fichier**. Choisis l’un des [neuf départs facultatifs](Departs/Lire-avant-de-jouer.txt), puis **Créer et charger la copie**. Tu peux aussi partir avec ta propre expédition.
+
+Si ton navigateur limite les fichiers locaux, lance la commande suivante dans le dossier décompressé puis ouvre [le jeu sur cet ordinateur](http://127.0.0.1:8000/SPEE.html).
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Le navigateur associe la partie à une adresse et à un profil. Avant de changer de version, exporte **Expédition complète** dans la pause générale. Importe le fichier dans une copie et vérifie ta partie avant de reprendre.
+Le navigateur associe chaque partie à une adresse et à un profil. Avant de changer de version, d’adresse ou d’ordinateur, exporte ton expédition depuis la pause. Pour les grandes parties, conserve le fichier **.spee** entier. Importe la copie et contrôle tes réserves avant de supprimer l’ancienne partie.
 
-Le jeu fonctionne hors connexion. Les fonds et les textures planétaires embarqués sont lus à la demande. Avec une connexion active, le zoom et l’approche terrestre activent par défaut les images Sentinel-2 cloudless 2016 d’EOX et la voirie OpenStreetMap via OpenFreeMap. Ces services reçoivent les numéros des tuiles consultées et l’adresse réseau. Les deux préférences sont indépendantes. Pour une session entièrement locale, coupe le réseau avant le lancement ou désactive ces sources avant de choisir un lieu.
+## Trois points d’entrée
 
-## Essayer une mission
+| Départ | À faire |
+|---|---|
+| 04 · Speeder | Lis les consignes, charge le capteur avant de monter, teste le freinage et passe les deux gués. V alterne le guidon et la vue arrière. |
+| 05 · Capitale | Franchis le seuil avec E et cherche un artisan. Sors et consulte le plan avec P. |
+| 09 · Appel | Pilote jusqu’au transport et freine vers 180 m. Quand la vitesse et la distance le permettent, M engage l’amarrage. Explore le pont. |
 
-Le dossier [Departs](Departs) contient trois sauvegardes de démonstration pour le profil local. Ouvre la pause, choisis **Importer un fichier**, sélectionne un des fichiers JSON et clique sur **Créer et charger la copie**. La partie d’origine reste disponible.
+![Au-dessus de la Seine, volumes urbains estimés hors connexion](SPEE-Terre.png)
 
-| Fichier | Point de départ | Premier geste |
-| --- | --- | --- |
-| 01-Babord.json | Harnais à 46 m | Presse E et reste immobile trois secondes |
-| 02-Tribord.json | Harnais à 63 m | Presse E puis rejoins le canon à 92 m |
-| 03-Faucon.json | Chasse à pied sur une exoplanète | Presse 7 puis 6 sur la page Machines |
+## De l’orbite au sol
 
-Les secours commencent après préparation du sas avec un renfort. Ils sont indépendants. Voir [les commandes des trois exercices](Departs/Lire-avant-de-jouer.txt).
+Depuis l’atlas, entre dans le vol planétaire et ouvre la carte avec **P**. Sélectionne un lieu ou indique des coordonnées. Les données détaillées se chargent autour de ta position. Les villes hors ligne sont estimées à partir des mesures de densité et de hauteur du bâti. Les bâtiments, les intérieurs, les véhicules et les habitants comportent des parties générées. La Terre reste protégée.
 
-## Secours en vol
+La carte embarquée et le jeu fonctionnent hors connexion. Quand le réseau est actif, l’approche et le zoom peuvent demander des tuiles de relief, des images et des plans aux services de carte. Il s’agit notamment de Sentinel-2 cloudless d’EOX, OpenAerialMap, des services nationaux d’orthophotographie, du relief Terrarium, d’OpenStreetMap via OpenFreeMap et d’Overture. Les serveurs concernés reçoivent l’adresse réseau et les requêtes correspondant aux zones consultées. Pour rester entièrement hors ligne, coupe le réseau avant le lancement.
 
-1. Dans le hangar, prends le vaisseau-mère et passe sur la passerelle à pied en vol libre. Confie les réserves à l’intendance dans les quartiers. Vérifie la gravité aux machines.
-2. Prépare un renfort, mets le masque et décompresse le sas. Dans le caisson pose le joint puis choisis **Sortir sur la coque**.
-3. Rejoins la voie **G** à bâbord ou **F** à tribord. Avance avec **Z** ou **W**. Le harnais se trouve à 46 ou 63 mètres. Quand le secouriste arrive, arrête-toi, presse **E** et reste immobile trois secondes.
-4. Le secouriste ramène le blessé. Contrôle les prises du canon et du propulseur à 92 et 152 mètres. **B** détache les semelles, **H** stabilise et **R** rappelle le chariot.
+## Dans le dossier
 
-![Retour vers la trappe](SPEE-Remorquage.png)
+- **SPEE-Bible.html** présente le chapitre 21, les commandes, les sources et 18 captures du jeu. Explore les dix coupes de terrain puis vérifie la position du poser dans le simulateur.
+- **SPEE-Carte.html** permet de sonder le relief mondial localement.
+- **SPEE-21-suivi.xlsx** contient 45 feuilles dont cinq parcours de vérification et le relevé des données géographiques.
+- **SHA256SUMS.txt** permet de contrôler les fichiers après extraction. Sur un système équipé de sha256sum, exécute `sha256sum -c SHA256SUMS.txt` dans le dossier.
+- Les plans **Larvotto.geojson** et **Riviera.geojson** sont des exemples d’import local.
 
-## En chasse
-
-Sur une exoplanète à pied, ouvre le bracelet avec **7**. Lance le faucon dans *Machines* avec **6**. Ouvre de nouveau le bracelet puis passe à *Expédition* avec **Tab**. Choisis **8** pour reconnaître, **9** pour escorter ou **0** pour surveiller. Les quatre premières touches déploient la cosse, le gaz, les menottes et le brouilleur.
-
-![Troisième page du bracelet](SPEE-Bracelet.png)
-
-Le menu de pause propose **Mémoire des mondes** dès que des travaux ou des habitats ont été enregistrés. La réserve des systèmes inactifs atteint au maximum 6 Mio et 192 pages. L’export de mission ne comprend pas le registre local des avaries.
-
-## Terre et performances
-
-Le globe entier reste sélectionnable et protégé. Les cinq districts intégrés réunissent 355 plans de jeu possibles, dont 271 irréguliers. Sur place, **M** affiche les portes compatibles. Ces intérieurs sont fictifs. L’anticipation des fichiers photogrammétriques s’applique aux relevés locaux disponibles.
-
-![Traversée dans la scène de contrôle](SPEE-Terre.png)
-
-Le rendu indirect de six familles de surfaces peut se replier sur WebGL. Les mesures sur carte graphique physique restent à effectuer.
-
-## Fichiers
-
-- **SPEE-Bible.html** contient le chapitre 20, la coupe interactive et les cinq fiches de terrain de cette version.
-- **SPEE-Carte.html** est un atlas d’étude autonome.
-- **SPEE-20-suivi.xlsx** contient 38 feuilles, dont les 27 nouveaux contrôles manuels et les dix commandes de la troisième page.
-- **SPEE-Guide.txt** contient les raccourcis et les étapes de cette version. Les deux extraits GeoJSON servent aux importations locales.
-- **SHA256SUMS.txt** donne les empreintes des fichiers. Les dossiers Donnees et Medias sont des fragments du jeu.
-
-Données dérivées de [© contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. [Accès aux données routières et reproduction](https://github.com/darknigthmare/yautja-la-longue-chasse/blob/codex/spee-20-horizons/docs/spee-livraison/terre-20.md).
-
-[Sources du jeu et tests](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/codex/spee-20-horizons)
+[Code source et documentation](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/codex/spee-21-meridiens) · [Données terrestres, résolutions et crédits](https://github.com/darknigthmare/yautja-la-longue-chasse/blob/codex/spee-21-meridiens/docs/spee/SPEE_Terre_Sources_21.md)
